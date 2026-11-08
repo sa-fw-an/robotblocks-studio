@@ -13,7 +13,7 @@ export type OpenerResult =
   | { kind: 'handled' }
   | { kind: 'problem'; key: string };
 
-/** A way to open a file that isn't a RobotBlocks project, like a MIDI file, from Open a file… or a drop (05 §11.3). */
+/** A way to open a file that isn't a RobotBlocks project, like a MIDI file, from Open a file… or a drop. */
 export type FileOpener = {
   /** File endings this opener reads, lower case with the dot, like '.mid'. */
   extensions: readonly string[];
@@ -21,7 +21,7 @@ export type FileOpener = {
   open(file: OpenedFile): Promise<OpenerResult>;
 };
 
-/** Opening other kinds of files through the app's one Open a file… (05 §11.3). */
+/** Opening other kinds of files through the app's one Open a file…. */
 export type FilesApi = {
   /** Adds a file opener. Gives back a function that removes it; it is removed anyway when the plugin stops. */
   addOpener(opener: FileOpener): () => void;

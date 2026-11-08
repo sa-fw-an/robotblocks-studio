@@ -34,7 +34,7 @@ function isStack(value: unknown): boolean {
   return isFields(value) && isText(value.top) && isNumber(value.x) && isNumber(value.y);
 }
 
-// Unknown fields are allowed and kept: a newer app may have written them (05 §9.2).
+// Unknown fields are allowed and kept: a newer app may have written them.
 export function isBlock(value: unknown): boolean {
   if (!isFields(value) || !isText(value.name)) return false;
   return (

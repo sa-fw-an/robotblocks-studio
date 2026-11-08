@@ -10,12 +10,12 @@ import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } fro
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
 const MEGABYTE = 1024 * 1024;
-const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits (05 §12)
-// The same entry limit as a save file, and a total a browser tab can hold (10 §7.5).
+const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits
+// The same entry limit as a save file, and a total a browser tab can hold.
 const MAX_BACKUP_ENTRIES = 1000;
 const MAX_BACKUP_BYTES = 500 * MEGABYTE;
 
-/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded (10 §7.5). */
+/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded. */
 export async function exportAll(database: Database): Promise<Uint8Array> {
   const entries: Record<string, Uint8Array> = {};
   for (const summary of await listProjects(database)) {
@@ -87,7 +87,7 @@ function unpackBackup(backupBytes: Uint8Array): Record<string, Uint8Array> {
   }
 }
 
-// Checked before unpacking, so a "zip bomb" never gets unpacked (05 §12).
+// Checked before unpacking, so a "zip bomb" never gets unpacked.
 function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
   if (entries.length > MAX_BACKUP_ENTRIES) throw new ProjectFileError('tooManyFiles');
   const sizes = entries

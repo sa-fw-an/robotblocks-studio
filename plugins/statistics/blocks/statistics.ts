@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A click opens the Statistics tool (04 §11.4).
+// A click opens the Statistics tool.
 export default defineBlock({
   name: 'statistics',
   palette: 'tools.tools',

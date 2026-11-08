@@ -37,7 +37,7 @@ import { pressSelectionKey } from './selection-keys';
 import type { GroupDrag } from './workspace-view';
 import { WorkspaceGrid } from './workspace-grid';
 
-// Where keyboard move mode would drop the blocks now (08 §13.3).
+// Where keyboard move mode would drop the blocks now.
 type DropPreview = { spot: Spot; point: Position; width: number };
 
 const KEYBOARD_MARK_WIDTH = 120;
@@ -59,7 +59,7 @@ function useWorkspaceSize(editor: BlockEditor): Size {
   return size;
 }
 
-// Highlights are applied once per screen frame, so a glow costs a class change at most (07 §5, 08 §12).
+// Highlights are applied once per screen frame, so a glow costs a class change at most.
 function useHighlightFrames(editor: BlockEditor): void {
   const showFrame = useCallback(() => {
     editor.feedback.showDueHighlights();
@@ -67,7 +67,7 @@ function useHighlightFrames(editor: BlockEditor): void {
   useScreenFrames(showFrame);
 }
 
-// Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first (08 §15).
+// Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first.
 // A press on the workspace focuses what it pressed; panning then would move it from under the finger.
 function useFocusInView(editor: BlockEditor): void {
   useEffect(() => {
@@ -95,7 +95,7 @@ function useFocusInView(editor: BlockEditor): void {
   }, [editor]);
 }
 
-// Keyboard move mode shows a bar or an outlined slot where the blocks would drop (08 §13.3).
+// Keyboard move mode shows a bar or an outlined slot where the blocks would drop.
 function useKeyboardPreview(editor: BlockEditor, project: Project): DropPreview | undefined {
   const keyboardMove = useKeyboardMove();
   if (keyboardMove === undefined) return undefined;
@@ -106,7 +106,7 @@ function useKeyboardPreview(editor: BlockEditor, project: Project): DropPreview 
 }
 
 // The parts of a drag the world draws. Each stays the same object while only the pointer moves,
-// so following the pointer redraws only the ghost (08 §15).
+// so following the pointer redraws only the ghost.
 function useDragParts(editor: BlockEditor) {
   return {
     moving: useStore(editor.workspace, (state) => state.drag?.moving),
@@ -119,7 +119,7 @@ function useDragParts(editor: BlockEditor) {
 type DragParts = ReturnType<typeof useDragParts>;
 
 // While dragging, the world shows the project as the drop would leave it: the blocks below a spot
-// move down to make room, and a slot grows to fit. Away from any spot, it shows the blocks lifted out (08 §6.3).
+// move down to make room, and a slot grows to fit. Away from any spot, it shows the blocks lifted out.
 function useShownProject(editor: BlockEditor, project: Project, drag: DragParts): Project {
   const { moving, lifted, target } = drag;
   return useMemo(() => {
@@ -169,7 +169,7 @@ function useWorkspaceStatus(
   );
 }
 
-// The blocks a drag moves, which show faded where they would drop, or where they were for several (08 §6.3, §8).
+// The blocks a drag moves, which show faded where they would drop, or where they were for several.
 function listDraggedIds(
   project: Project,
   moving: MovingBlocks | undefined,
@@ -180,7 +180,7 @@ function listDraggedIds(
   return listMovingIds(project, moving);
 }
 
-// Which stack each block is in, so a glow or a target slot redraws only its own stack (08 §12).
+// Which stack each block is in, so a glow or a target slot redraws only its own stack.
 function useStackOfBlock(layouts: readonly StackLayout[]): ReadonlyMap<BlockId, BlockId> {
   return useMemo(
     () =>
@@ -198,7 +198,7 @@ function useRunningByStack(
   stackOf: ReadonlyMap<BlockId, BlockId>,
 ): ReadonlyMap<BlockId, ReadonlySet<BlockId>> {
   const running = useStore(editor.feedback.store, (state) => state.running);
-  // A block a tool asked to show glows the same way (09 §6.2).
+  // A block a tool asked to show glows the same way.
   const flashing = useStore(editor.view, (state) => state.flashing);
   return useMemo(() => {
     const byStack = new Map<BlockId, Set<BlockId>>();
@@ -213,7 +213,7 @@ function useRunningByStack(
   }, [running, flashing, stackOf]);
 }
 
-// Stack spots show a bar where the blocks will go; slot spots get a thick outline instead (08 §6.3).
+// Stack spots show a bar where the blocks will go; slot spots get a thick outline instead.
 function DropMark(props: { preview: DropPreview | undefined }) {
   const { preview } = props;
   if (preview === undefined || preview.spot.kind === 'slot') return null;
@@ -221,7 +221,7 @@ function DropMark(props: { preview: DropPreview | undefined }) {
   return <div className="rbs-drop-mark" style={style} />;
 }
 
-// The world layer holds every stack, laid out once at 100%; zoom is one CSS scale on it (08 §7).
+// The world layer holds every stack, laid out once at 100%; zoom is one CSS scale on it.
 function World(props: { editor: BlockEditor; project: Project }) {
   const { editor, project } = props;
   const camera = useStore(editor.workspace, (state) => state.camera);
@@ -303,7 +303,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
           openWorkspaceMenu(editor, { x: event.clientX, y: event.clientY });
         }}
         onKeyDown={(event) => {
-          // A selection takes the keys first, except in keyboard move mode, which owns its keys (08 §13.3).
+          // A selection takes the keys first, except in keyboard move mode, which owns its keys.
           const isMoving = access.moveStore.getState().move !== undefined;
           if (!isMoving && pressSelectionKey(editor, access.announcer, event)) return;
           tree.onKeyDown(event);
@@ -317,7 +317,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   );
 }
 
-/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
+/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space. */
 export function Workspace({ editor }: { editor: BlockEditor }) {
   return (
     <ThumbnailsContext value={editor.thumbnails}>

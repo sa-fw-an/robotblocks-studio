@@ -110,7 +110,7 @@ function useRovingFocus(stepCount: number) {
     const move = MOVES[event.key];
     if (move === undefined || event.shiftKey) return;
     event.preventDefault();
-    // In right to left, the first step is on the right, so the arrows follow the screen (09 §9.5).
+    // In right to left, the first step is on the right, so the arrows follow the screen.
     const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
     const steps = isRightToLeft ? -move.steps : move.steps;
     const next = {
@@ -125,7 +125,7 @@ function useRovingFocus(stepCount: number) {
   return { focused, setFocused, table, onKeyDown };
 }
 
-/** The grid: a row for each semitone above the note, a column for each step. One Tab stop; the arrow keys move inside (09 §13). */
+/** The grid: a row for each semitone above the note, a column for each step. One Tab stop; the arrow keys move inside. */
 export function ArpeggioGrid({ api, marks, soundingStep, toggle }: GridProps): ReactNode {
   const { focused, setFocused, table, onKeyDown } = useRovingFocus(marks.length);
   return (

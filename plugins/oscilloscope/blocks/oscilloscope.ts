@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A click opens the Oscilloscope (04 §11.4).
+// A click opens the Oscilloscope.
 export default defineBlock({
   name: 'oscilloscope',
   palette: 'tools.tools',

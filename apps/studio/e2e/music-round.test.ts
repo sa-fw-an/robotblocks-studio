@@ -47,7 +47,7 @@ async function playRound(page: Page): Promise<Recording> {
   return { ...recording, noteStarts: oneStartPerNote(recording.noteStarts) };
 }
 
-test('the 12 §7 demo, a turtle round: Drawing and notes line up (visual and sound bookings share the same times).', async ({
+test('a turtle round: Drawing and notes line up (visual and sound bookings share the same times).', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -110,7 +110,7 @@ test('the demo round with the page kept busy: no note is late on its own, the ru
 
   const recording = await playRound(page);
 
-  // A late note would land later than the next one's shift: a slide moves every later note the same (07 §4.3).
+  // A late note would land later than the next one's shift: a slide moves every later note the same.
   const lateBy = lateness(recording);
   expect(lateBy).toHaveLength(NOTES_IN_ROUND);
   lateBy.slice(1).forEach((later, index) => {

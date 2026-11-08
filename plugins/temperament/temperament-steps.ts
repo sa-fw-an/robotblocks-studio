@@ -10,7 +10,7 @@ const SEMITONES_PER_OCTAVE = 12;
 const RATIO_DECIMALS = 4;
 const OCTAVE_TEXT = '2/1';
 
-// Just intonation and Pythagorean tuning, written as people type music's custom temperament (07 §8).
+// Just intonation and Pythagorean tuning, written as people type music's custom temperament.
 const WRITTEN_RATIOS: Record<string, string> = {
   just: '1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8',
   pythagorean: '1/1 256/243 9/8 32/27 81/64 4/3 729/512 3/2 128/81 27/16 16/9 243/128',

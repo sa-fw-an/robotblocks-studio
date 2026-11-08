@@ -26,7 +26,7 @@ function hearMessage(data: Uint8Array | null, hands: KeyHands): void {
   else if (kind === NOTE_OFF || kind === NOTE_ON) hands.releaseKey(pitchKey(note - MIDI_C0));
 }
 
-/** Web MIDI input, when the browser has it: the keyboard asks only when the user presses Connect (11 §6.1). */
+/** Web MIDI input, when the browser has it: the keyboard asks only when the user presses Connect. */
 export function useMidi(hands: KeyHands) {
   const [state, setState] = useState<MidiState>(() =>
     'requestMIDIAccess' in navigator ? 'ready' : 'missing',

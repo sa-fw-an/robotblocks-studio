@@ -42,7 +42,7 @@ export function findMoveKind(text: string | null): TurtleMoved['kind'] | undefin
 /** A move block's numbers by slot name, like `{ steps: 100 }`, or the words that say why they can't change here. */
 export type MoveNumbers = { numbers: Record<string, number> } | { cantEdit: string };
 
-/** Reads the numbers typed into a move's block, to show in the number box; only numbers typed in can change (11 §6.4). */
+/** Reads the numbers typed into a move's block, to show in the number box; only numbers typed in can change. */
 export function readMoveNumbers(api: PluginApi, { block, kind }: MoveTarget): MoveNumbers {
   const project = api.program.read();
   const numbers: Record<string, number> = {};

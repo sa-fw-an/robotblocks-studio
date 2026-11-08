@@ -4,7 +4,7 @@ import { keyId, keyText } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 import type { KeyHands } from './use-midi';
 
-// As tall as a black key, so they are easy to press too (09 §8.1).
+// As tall as a black key, so they are easy to press too.
 const KEY_HEIGHT = 100;
 const KEY_MIN_WIDTH = 64;
 

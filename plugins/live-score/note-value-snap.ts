@@ -1,7 +1,7 @@
 import { fractionToNumber, makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
-// A length changed on the score snaps to one of these, longest first: 1, 1/2 … 1/32 (11 §6.4).
+// A length changed on the score snaps to one of these, longest first: 1, 1/2 … 1/32.
 const SNAP_VALUES = [1, 2, 4, 8, 16, 32].map((bottom) => makeFraction(1, bottom));
 const SHORTEST_VALUE = makeFraction(1, 32);
 

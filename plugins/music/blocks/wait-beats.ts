@@ -11,7 +11,7 @@ export default defineBlock({
   slots: {
     beats: { type: 'fraction', default: 1, rules: { more: 0 }, quickPicks: [1, 2, 4, '1/2'] },
   },
-  // Waits this many beats of this turtle's meter, keeping its place in the music exact (11 §4).
+  // Waits this many beats of this turtle's meter, keeping its place in the music exact.
   *run(ctx, { beats }) {
     const player = playerForBlock(ctx);
     const { beatValue } = meterOf(player.settings, ctx.memory(musicMemory));

@@ -7,11 +7,11 @@ import noFeatureWords from './scripts/no-feature-words.ts';
 const USER_TEXT_RULES = [
   {
     selector: 'JSXText[value=/\\S/]',
-    message: 'Words shown to users come from text/ files (09 §9).',
+    message: 'Words shown to users come from text/ files.',
   },
   {
     selector: 'JSXAttribute[name.name=/^(title|alt|placeholder|aria-label)$/] > Literal',
-    message: 'Words shown to users come from text/ files (09 §9).',
+    message: 'Words shown to users come from text/ files.',
   },
 ];
 
@@ -19,18 +19,18 @@ const COLOR_VALUE = '/#[0-9a-fA-F]{3,8}\\b|\\b(rgb|hsl)a?\\(/';
 const COLOR_RULES = [
   {
     selector: `Literal[value=${COLOR_VALUE}]`,
-    message: "Colour values live only in a plugin's colors.ts or a base theme file (04 §9).",
+    message: "Colour values live only in a plugin's colors.ts or a base theme file.",
   },
   {
     selector: `TemplateElement[value.raw=${COLOR_VALUE}]`,
-    message: "Colour values live only in a plugin's colors.ts or a base theme file (04 §9).",
+    message: "Colour values live only in a plugin's colors.ts or a base theme file.",
   },
 ];
 
 const NO_MATH_RANDOM = {
   object: 'Math',
   property: 'random',
-  message: 'Use ctx.random(), so runs repeat (06 §10).',
+  message: 'Use ctx.random(), so runs repeat.',
 };
 
 export default defineConfig([
@@ -45,7 +45,7 @@ export default defineConfig([
   ]),
   {
     linterOptions: {
-      // Nobody switches a rule off with a comment. Change the rule in review instead (12 §4).
+      // Nobody switches a rule off with a comment. Change the rule in review instead.
       noInlineConfig: true,
     },
   },
@@ -88,18 +88,18 @@ export default defineConfig([
     rules: { 'no-restricted-syntax': ['error', ...USER_TEXT_RULES] },
   },
   {
-    // Only program timing must use the clock. UI code may use page timers (13 §5).
+    // Only program timing must use the clock. UI code may use page timers.
     files: ['base/engine/**', 'plugins/*/blocks/**'],
     rules: {
       'no-restricted-properties': [
         'error',
         NO_MATH_RANDOM,
-        { object: 'Date', property: 'now', message: 'Use the clock for program time (07 §3).' },
+        { object: 'Date', property: 'now', message: 'Use the clock for program time.' },
       ],
       'no-restricted-globals': [
         'error',
-        { name: 'setTimeout', message: 'Use the clock for program time (07 §3).' },
-        { name: 'setInterval', message: 'Use the clock for program time (07 §3).' },
+        { name: 'setTimeout', message: 'Use the clock for program time.' },
+        { name: 'setInterval', message: 'Use the clock for program time.' },
       ],
     },
   },

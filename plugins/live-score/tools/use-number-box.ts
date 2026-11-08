@@ -14,7 +14,7 @@ export type MoveBox = MoveTarget & {
   top: number;
 };
 
-/** The small number box a turtle move opens with a double-click or F2: open it on a note, write what was typed, or close it (11 §6.4). `zoom` is how big the score is drawn. */
+/** The small number box a turtle move opens with a double-click or F2: open it on a note, write what was typed, or close it. `zoom` is how big the score is drawn. */
 export function useNumberBox(
   api: PluginApi,
   contentRef: RefObject<HTMLDivElement | null>,

@@ -22,7 +22,7 @@ function hertzOf(pitch: { name: string; octave: number }, pitches: MusicPitchesS
   return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
 }
 
-// A pitch slot saves `{ name, octave }`; a plugged block reads as no stair (04 §11.4).
+// A pitch slot saves `{ name, octave }`; a plugged block reads as no stair.
 function readPitchHertz(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
   if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
   const { name, octave } = slot;

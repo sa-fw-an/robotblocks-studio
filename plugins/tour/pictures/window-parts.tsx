@@ -25,7 +25,7 @@ function PictureButton(props: { find: Find; icon: IconName; words: string; isLit
   return props.isLit ? <span className="tour-lit">{button}</span> : button;
 }
 
-/** The toolbar's run tray, drawn with the very buttons the toolbar uses (09 §5). */
+/** The toolbar's run tray, drawn with the very buttons the toolbar uses. */
 export function RunTray(props: { find: Find; lit: 'play' | 'stop' | 'step' | 'slow' }): ReactNode {
   const { find } = props;
   const words = {
@@ -145,7 +145,7 @@ const WORKSPACE_BUTTONS: PictureRow[] = [
   { icon: 'plus', words: 'zoomIn' },
 ];
 
-/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in (08 §8). */
+/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in. */
 export function WorkspaceButtons(props: { find: Find; lit: string }): ReactNode {
   return (
     <div className="rbs-workspace-buttons tour-workspace-buttons">

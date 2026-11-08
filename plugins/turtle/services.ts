@@ -1,6 +1,6 @@
 import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 
-/** Where a turtle is and how it looks, as a copy another plugin may read (11 §5.3). */
+/** Where a turtle is and how it looks, as a copy another plugin may read. */
 export type TurtleFacts = {
   x: number;
   y: number;
@@ -11,7 +11,7 @@ export type TurtleFacts = {
 };
 
 // It draws through the calling block's ctx, so a caller of `moveTo` or `setShellHue` needs stage too.
-/** The `turtle` service: other threads' turtles, for ensemble's blocks, and the turtle's picture (11 §5.3, §6.3). */
+/** The `turtle` service: other threads' turtles, for ensemble's blocks, and the turtle's picture. */
 export type TurtleService = {
   /** The facts of this stack's turtle. A turtle that never moved is at home; a finished thread's turtle keeps its last values. */
   read(ctx: BlockCtx, stack: BlockId): TurtleFacts;

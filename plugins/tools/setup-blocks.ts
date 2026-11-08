@@ -14,7 +14,7 @@ function walkChain(project: Project, first: BlockId | undefined, found: FoundBlo
   }
 }
 
-/** Every block in the tool block's mouth, top to bottom, with the blocks inside them (04 §11.4). */
+/** Every block in the tool block's mouth, top to bottom, with the blocks inside them. */
 export function listSetup(project: Project, toolBlock: BlockId | undefined): FoundBlock[] {
   if (toolBlock === undefined) return [];
   const found: FoundBlock[] = [];

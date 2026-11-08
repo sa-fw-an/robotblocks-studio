@@ -35,7 +35,7 @@ export function findSpotPoint(spot: Spot, layouts: readonly StackLayout[]): Posi
   return spotPoint(spot, indexBoxes(layouts));
 }
 
-// Above a stack, the bottom of the moving blocks meets it; a moving Start meets it with its mouth (08 §6.2).
+// Above a stack, the bottom of the moving blocks meets it; a moving Start meets it with its mouth.
 function movingOffset(spot: Spot, chunk: StackLayout): Position {
   if (spot.kind !== 'aboveStack') return { x: 0, y: 0 };
   const topBox = chunk.boxes.find((box) => box.id === chunk.top);
@@ -56,7 +56,7 @@ export function placeSpots(
   });
 }
 
-/** The closest spot within `reach` world px of the moving blocks at `corner`, or none (08 §6.2). */
+/** The closest spot within `reach` world px of the moving blocks at `corner`, or none. */
 export function findNearestTarget(
   targets: readonly SpotTarget[],
   corner: Position,
@@ -69,7 +69,7 @@ export function findNearestTarget(
       corner.x + target.offset.x - target.point.x,
       corner.y + target.offset.y - target.point.y,
     );
-    // On a tie a slot wins over a stack spot (08 §6.2 step 4).
+    // On a tie a slot wins over a stack spot.
     const isTieWinner = target.spot.kind === 'slot' && nearest?.spot.kind !== 'slot';
     const isNearer = nearest === undefined ? distance <= reach : distance < nearestDistance;
     if (!isNearer && !(distance === nearestDistance && isTieWinner)) continue;

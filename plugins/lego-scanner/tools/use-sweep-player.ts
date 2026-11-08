@@ -12,7 +12,7 @@ const SECONDS_PER_MINUTE = 60;
 const COLUMNS_PER_QUARTER_NOTE = 2;
 const MILLISECONDS_PER_SECOND = 1000;
 
-/** How long one column lasts: a 1/8 note at the project's tempo, which counts quarter notes a minute (07 §7). */
+/** How long one column lasts: a 1/8 note at the project's tempo, which counts quarter notes a minute. */
 export function columnSeconds(api: PluginApi): number {
   const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
   return SECONDS_PER_MINUTE / tempo / COLUMNS_PER_QUARTER_NOTE;

@@ -14,7 +14,7 @@ export default defineBlock({
     },
   },
   belongsInside: ['music.note'],
-  // Noise has no pitch, so music adds it to the note the way it adds a drum (11 §5.6).
+  // Noise has no pitch, so music adds it to the note the way it adds a drum.
   *run(ctx, { noise }) {
     const music = ctx.service<MusicService>('music');
     yield* music.playDrum(ctx, findInstrument(ctx, noise, NOISES));

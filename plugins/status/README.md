@@ -20,7 +20,7 @@ value the blocks inside the status block pick.
   fields. A value block shows the status field of its own full name, so any plugin can add one.
   Changes to these blocks show at once, even while the tool is open.
 - With none picked, the columns are every field any running thread shows, like `music.tempo`.
-- Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts` (06 §5.1):
+- Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts`:
   music lists its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
   name key. The plugin has words for these fields; any other field shows its short name.
 - Values are read by their plain shape: a fraction shows as `1/4`, a pitch as `sol 4`, a value

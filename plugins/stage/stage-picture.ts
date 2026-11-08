@@ -10,14 +10,14 @@ import type {
   StageStartedEffect,
 } from './services';
 
-/** The grids the stage can show behind the drawing (11 §5.2). */
+/** The grids the stage can show behind the drawing. */
 export const GRID_KINDS = ['none', 'cartesian', 'polar', 'cartesian-polar'] as const;
 export type GridKind = (typeof GRID_KINDS)[number];
 
 /** The grid the stage shows: one of its own, or a row grid another plugin gave. */
 export type StageGrid = GridKind | StageRowGrid;
 
-/** What is on the stage now. Only booked changes that are due, and Play's reset, change it (07 §5). */
+/** What is on the stage now. Only booked changes that are due, and Play's reset, change it. */
 export type StagePicture = {
   // Undefined shows the "default background" setting.
   background: StageColor | undefined;
@@ -183,7 +183,7 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
   );
 }
 
-/** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing (06 §3). */
+/** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing. */
 export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): void {
   picture.sprites.clear();
   picture.costumes.clear();

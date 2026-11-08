@@ -3,7 +3,7 @@ import type { BlockRegistry } from './moving-blocks';
 import { findPlaces, findStackTop } from './project-places';
 import type { Places } from './project-places';
 
-// The full names of every block whose mouth this block sits in, however deep (04 §7).
+// The full names of every block whose mouth this block sits in, however deep.
 function listNamesAround(project: Project, places: Places, id: BlockId): string[] {
   const names: string[] = [];
   let place = places.get(id);
@@ -15,7 +15,7 @@ function listNamesAround(project: Project, places: Places, id: BlockId): string[
   return names;
 }
 
-// An action may be called from the right place, so blocks in one get no warning (04 §7).
+// An action may be called from the right place, so blocks in one get no warning.
 function isInAction(
   project: Project,
   registry: BlockRegistry,
@@ -27,7 +27,7 @@ function isInAction(
   return definition?.shape === 'start' && definition.trigger === 'call';
 }
 
-/** Blocks with a "belongs inside" hint that sit outside every block they belong in. They snap anyway, with a warning (04 §7). */
+/** Blocks with a "belongs inside" hint that sit outside every block they belong in. They snap anyway, with a warning. */
 export function listMisplacedBlocks(project: Project, registry: BlockRegistry): Set<BlockId> {
   const places = findPlaces(project);
   const misplaced = new Set<BlockId>();

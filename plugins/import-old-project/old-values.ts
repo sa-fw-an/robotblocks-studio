@@ -26,7 +26,7 @@ const NOISE_IDS: Record<string, string> = {
   noise3: 'pink-noise',
 };
 
-// The old colour value blocks, as the hues our colour slots read (11 §7.1). The old app loads
+// The old colour value blocks, as the hues our colour slots read. The old app loads
 // white and black as the numbers 100 and 0, so they work as a shade too.
 const COLOR_HUES: Record<string, number> = {
   red: 0,

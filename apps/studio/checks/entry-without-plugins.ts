@@ -8,7 +8,7 @@ export type BuiltChunk = {
   moduleIds: readonly string[];
 };
 
-// A plugin's plugin.ts is small plain data that belongs in the entry; its other files never do (10 §3.2, §3.3).
+// A plugin's plugin.ts is small plain data that belongs in the entry; its other files never do.
 const PLUGIN_CODE = /\/plugins\/[^/]+\/(?!plugin\.ts$)/;
 
 function loadedAtStart(chunks: readonly BuiltChunk[]): BuiltChunk[] {
@@ -33,7 +33,7 @@ export function findPluginCodeInEntry(chunks: readonly BuiltChunk[]): string[] {
   );
 }
 
-/** Fails the build when plugin code ends up in the entry, so a plugin only loads when it is turned on (10 §3.3). */
+/** Fails the build when plugin code ends up in the entry, so a plugin only loads when it is turned on. */
 export function entryWithoutPlugins(): Plugin {
   return {
     name: 'entry-without-plugins',

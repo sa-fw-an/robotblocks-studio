@@ -17,7 +17,7 @@ export type ConvertedProject = {
 /** The new project's own details: its id, its title, and the time it was made, as ISO text in UTC. */
 export type ProjectDetails = { id: string; title: string; now: string };
 
-/** Turns an old project's blocks into our project (05 §3), with a placeholder for each block we lack. */
+/** Turns an old project's blocks into our project, with a placeholder for each block we lack. */
 export function convertOldProject(
   blocks: OldBlock[],
   files: KeptFiles,
@@ -39,8 +39,8 @@ export function convertOldProject(
     if (block.connections[0] === null) convertStack(conversion, block);
   }
   copyCollapsed(conversion);
-  // No plugins are listed, so no upgrade step runs on blocks already in today's form (05 §8.1).
-  // Saving lists them. A plugin can't read the app's version, so the app field stays empty (05 §3.3).
+  // No plugins are listed, so no upgrade step runs on blocks already in today's form.
+  // Saving lists them. A plugin can't read the app's version, so the app field stays empty.
   const project: Project = {
     format: 1,
     id: details.id,

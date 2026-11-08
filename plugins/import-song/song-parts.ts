@@ -24,7 +24,7 @@ export function songParts(api: PluginApi, song: ImportedSong): SongPart[] {
   });
 }
 
-/** Adds the chosen parts' Start stacks side by side, in one edit step, so one undo takes them all back (05 §4.3). */
+/** Adds the chosen parts' Start stacks side by side, in one edit step, so one undo takes them all back. */
 export function addParts(api: PluginApi, parts: readonly SongPart[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const chosen = parts.filter((part) => part.isChosen);

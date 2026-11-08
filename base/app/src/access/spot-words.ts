@@ -11,7 +11,7 @@ function withHolder(reading: Reading, words: string, place: BlockPlace | undefin
   return `${words}, ${describeHolder(reading, place.holder)}`;
 }
 
-/** Says where moving blocks will drop, like "after forward 100, inside repeat 4" (08 §13.3). */
+/** Says where moving blocks will drop, like "after forward 100, inside repeat 4". */
 export function describeSpot(
   reading: Reading,
   places: ReadonlyMap<BlockId, BlockPlace>,

@@ -4,7 +4,7 @@ import { findAction } from './actions';
 import memory from './memory';
 import { isSameName } from './names';
 
-// A broadcast is a trigger, not a plugin message: the program talking to itself (06 §6.4).
+// A broadcast is a trigger, not a plugin message: the program talking to itself.
 export const BROADCAST_TRIGGER = 'logic.broadcast';
 
 export const BROADCAST_NAME_SLOT = {

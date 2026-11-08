@@ -3,9 +3,9 @@ import type { Locator, Page } from '@playwright/test';
 import { inWorkspace, mouseDrag, openApp, paletteBlock, workspace } from './app-page';
 import type { Point } from './app-page';
 
-// A drop lands this far from its spot, well inside the snap distance (08 §6.2).
+// A drop lands this far from its spot, well inside the snap distance.
 const NEAR_SPOT = 12;
-// Long enough to see a whole glide, which takes about 140 ms (08 §6.4).
+// Long enough to see a whole glide, which takes about 140 ms.
 const WATCH_MILLISECONDS = 400;
 const TOLERANCE_PX = 0.01;
 

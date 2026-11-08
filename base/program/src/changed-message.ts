@@ -3,7 +3,7 @@ import { compareText } from './block-order';
 
 export type ChangeSource = EditStep['source'] | 'undo' | 'redo';
 
-// What `program.changed` carries, so listeners redraw only what changed (05 §5).
+// What `program.changed` carries, so listeners redraw only what changed.
 export type ChangedMessage = {
   label: string;
   source: ChangeSource;

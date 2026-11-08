@@ -18,7 +18,7 @@ export function readStartingFrequencies(api: PluginApi, toolBlock: BlockId | und
   return readSetupFrequencies(tools.listSetup(api.program.read(), toolBlock));
 }
 
-/** Plays a frequency now for `beats` beats at the project's tempo (07 §7), as a preview. */
+/** Plays a frequency now for `beats` beats at the project's tempo, as a preview. */
 export function playTone(api: PluginApi, hz: number, beats: number): void {
   const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
   api.services.get<SoundService>('sound').playNow({
@@ -39,7 +39,7 @@ function noteBlock(hz: number): NewBlock {
   };
 }
 
-/** Writes an action holding a 1/8 note of each slider's frequency, in order, in one edit step (05 §4.3). */
+/** Writes an action holding a 1/8 note of each slider's frequency, in order, in one edit step. */
 export function saveFrequencies(api: PluginApi, frequencies: readonly number[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');

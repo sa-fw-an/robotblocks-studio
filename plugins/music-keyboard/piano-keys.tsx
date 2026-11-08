@@ -2,7 +2,7 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import type { MusicKeyService } from '../music/services';
 import type { PianoKey } from './key-layout';
 
-// Even black keys are full touch targets (09 §8.1); the keys scroll sideways on a narrow screen.
+// Even black keys are full touch targets; the keys scroll sideways on a narrow screen.
 const WHITE_WIDTH = 64;
 const WHITE_HEIGHT = 160;
 const BLACK_WIDTH = 44;

@@ -39,29 +39,29 @@ import type { Highlight } from './visual-queue';
 export type Engine = {
   status(): RunState;
   play(seed: number): Promise<void>;
-  // The seed is used only when the click starts a new run (06 §3).
+  // The seed is used only when the click starts a new run.
   clickStack(top: BlockId, seed: number): Promise<void>;
   stop(): void;
   pause(): void;
   resume(): void;
-  // The seed is used only when Step starts a run, as Play does (06 §11).
+  // The seed is used only when Step starts a run, as Play does.
   step(seed: number): Promise<void>;
   setSlow(secondsPerBlock: number | undefined): void;
   trigger: EngineApi['trigger'];
-  // Run time stands still until `ready` settles, then every thread carries on in step (07 §10.2).
+  // Run time stands still until `ready` settles, then every thread carries on in step.
   holdRunUntil(ready: Promise<unknown>): Promise<void>;
-  // The Program calls this after every edit step (06 §14).
+  // The Program calls this after every edit step.
   checkRunningBlocks(): void;
-  // The App calls this on every screen frame and draws what it gets (07 §5).
+  // The App calls this on every screen frame and draws what it gets.
   takeDueHighlights(): Highlight[];
-  // The App calls this on every screen frame too: it shows every drawing that is due (07 §5).
+  // The App calls this on every screen frame too: it shows every drawing that is due.
   showDueDrawings(): void;
   time: TimeApi;
-  // Every thread of the live run, for the Status tool (11 §6.1).
+  // Every thread of the live run, for the Status tool.
   listThreads(): ThreadStatus[];
-  // A headless render of the project in `program`, a throwaway copy (06 §15, §16).
+  // A headless render of the project in `program`, a throwaway copy.
   render(program: ProgramApi, options?: RenderOptions): Promise<HeadlessResult>;
-  // True only while a render runs blocks, so booking services know to record (07 §13.2).
+  // True only while a render runs blocks, so booking services know to record.
   isRendering(): boolean;
   // The Kernel has already checked the name belongs to the plugin that records it.
   record(booking: Booking): void;
@@ -110,7 +110,7 @@ function makeTimeApi(live: LiveRun): TimeApi {
   };
 }
 
-// The seed is the one asked for, else the project's fixed `app.seed`, else 0 (06 §10).
+// The seed is the one asked for, else the project's fixed `app.seed`, else 0.
 function renderSeed(program: ProgramApi, options: RenderOptions): number {
   const fixedSeed = program.read().settings.app?.seed;
   return options.seed ?? (typeof fixedSeed === 'number' ? fixedSeed : 0);

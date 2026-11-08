@@ -22,7 +22,7 @@ type EditsSetup = {
   pick: (step: number | undefined) => void;
 };
 
-// Each action is one edit step, so one undo takes it back (05 §4.3). Music says no to a list that breaks its rules.
+// Each action is one edit step, so one undo takes it back. Music says no to a list that breaks its rules.
 function saveCustom(api: PluginApi, custom: CustomTemperament, label: string): boolean {
   const tuning = api.services.get<MusicTuningService>('music.tuning');
   const changes = tuning.customTemperamentChanges(custom);

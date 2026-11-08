@@ -19,7 +19,7 @@ const PRESET_ICONS: Record<string, string> = {
   studio: 'tool',
 };
 
-/** The shipped presets as cards, with their words from the presets' text file (09 §5.1). */
+/** The shipped presets as cards, with their words from the presets' text file. */
 export function listPresetCards(findText: FindText): PresetCard[] {
   return SHIPPED_PRESETS.map((preset) => ({
     id: preset.id,
@@ -29,7 +29,7 @@ export function listPresetCards(findText: FindText): PresetCard[] {
   }));
 }
 
-// A preset opened from a file shows as one more card, with the name its teacher gave it (03 §11.5).
+// A preset opened from a file shows as one more card, with the name its teacher gave it.
 function listCardsWith(chosen: Preset, findText: FindText): PresetCard[] {
   const cards = listPresetCards(findText);
   if (cards.some((card) => card.id === chosen.id)) return cards;
@@ -43,7 +43,7 @@ type PluginsDialogProps = {
   close: () => void;
 };
 
-/** The Plugins and presets screen, joined to the plugin set: every change is stored and rebuilds the app (03 §11). */
+/** The Plugins and presets screen, joined to the plugin set: every change is stored and rebuilds the app. */
 export function PluginsDialog({
   pluginSet,
   project,

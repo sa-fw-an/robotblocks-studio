@@ -1,7 +1,7 @@
 import type { PluginMemory } from '@rbs/plugin-api';
 import type { StagePoint } from '../stage/services';
 
-/** One turtle: where it is, which way it faces, and its pen (11 §5.3). */
+/** One turtle: where it is, which way it faces, and its pen. */
 export type Turtle = {
   // The top block id of the stack this turtle belongs to.
   stack: string;
@@ -27,7 +27,7 @@ export type Turtle = {
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
 // that is stopped halfway through a mouth never leaves its turtle stuck in that mode.
 type TurtleThreadMemory = {
-  // The stack whose turtle this thread drives: its home stack (06 §5.1).
+  // The stack whose turtle this thread drives: its home stack.
   turtle: string;
   // The corners of the shape being filled, or null when no `fill` is running.
   fillPoints: StagePoint[] | null;
@@ -52,7 +52,7 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     isWrapping: false,
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
-  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these (11 §6.1).
+  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these.
   // A turtle not made yet is at home: the centre, facing up.
   statusFields: (thread, shared) => {
     const turtle = shared.turtles[thread.turtle];

@@ -24,7 +24,7 @@ const toneBlock = defineBlock({
   },
 });
 
-/** A throwaway test plugin for the sound check page: one block that books a tone on time (12 §5). */
+/** A throwaway test plugin for the sound check page: one block that books a tone on time. */
 export const beepPlugin: CatalogEntry = {
   info: {
     name: 'beep',

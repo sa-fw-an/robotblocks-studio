@@ -25,7 +25,7 @@ export default defineBlock({
     const music = ctx.service<MusicService>('music');
     const replacedDrum = music.setDrumForPitches(ctx, findInstrument(ctx, drum));
     const signal = yield* ctx.runMouth('do');
-    // Put back what was there, so a set-drum inside another set-drum ends cleanly (11 §5.6).
+    // Put back what was there, so a set-drum inside another set-drum ends cleanly.
     music.setDrumForPitches(ctx, replacedDrum);
     return signal;
   },

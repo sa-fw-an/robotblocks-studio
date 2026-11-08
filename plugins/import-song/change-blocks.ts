@@ -9,7 +9,7 @@ export type Key = { tonic: string; mode: string };
 /** A block that changes the tempo, meter or key, at the step it happens on. */
 export type TimedChange = { step: number; block: NewBlock };
 
-// The music plugin keeps tempos to 30–1000 quarter notes a minute (07 §7).
+// The music plugin keeps tempos to 30–1000 quarter notes a minute.
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 const TEMPO_HUNDREDTHS = 100;

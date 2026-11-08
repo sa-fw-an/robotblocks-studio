@@ -6,7 +6,7 @@ const wordsFiles = import.meta.glob<PlainObject>('./text/*.json', {
   import: 'default',
 });
 
-/** The preset cards' words for each language, by language code (09 §9.1). */
+/** The preset cards' words for each language, by language code. */
 export const PRESET_WORDS: Readonly<Record<string, PlainObject>> = Object.fromEntries(
   Object.entries(wordsFiles).map(([path, words]) => [
     path.replace(/^.*\/(.+)\.json$/, '$1'),

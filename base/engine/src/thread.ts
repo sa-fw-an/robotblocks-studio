@@ -5,10 +5,10 @@ type ActiveBlock = { block: BlockId; top: BlockId };
 
 export type Thread = {
   info: ThreadInfo;
-  // Where this thread has got to, in run time (06 §4).
+  // Where this thread has got to, in run time.
   time: number;
   turn: number;
-  // Each plugin's thread memory, by plugin name (06 §5).
+  // Each plugin's thread memory, by plugin name.
   memory: Map<string, PlainObject>;
   helperOwner: ThreadId | undefined;
   generator: MayPause<Signal | undefined> | undefined;
@@ -18,8 +18,8 @@ export type Thread = {
   hasEnded: boolean;
   blocksSinceWait: number;
   activeBlocks: ActiveBlock[];
-  // The blocks that ran a stack inside this thread, outermost first (06 §13).
+  // The blocks that ran a stack inside this thread, outermost first.
   calledFrom: BlockId[];
-  // How many backward mouths this thread is inside. Stacks run inside one run backward too (06 §7.3).
+  // How many backward mouths this thread is inside. Stacks run inside one run backward too.
   backwardDepth: number;
 };

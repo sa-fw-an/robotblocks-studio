@@ -7,7 +7,7 @@ import { ProjectActions } from './ProjectActions';
 import { listSettingSections } from './setting-sections';
 import { SettingsScreen } from './SettingsScreen';
 
-// The settings screen lists the App's own sections, then one per plugin (09 §12).
+// The settings screen lists the App's own sections, then one per plugin.
 function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
   const { kernel } = props;
   const sections = listSettingSections(
@@ -46,7 +46,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
 }
 
-/** The gear button and the screen it opens, with the project actions as its first section (09 §5, §12). */
+/** The gear button and the screen it opens, with the project actions as its first section. */
 export function SettingsButton(props: AppWindowProps): ReactNode {
   const [isOpen, setIsOpen] = useState(false);
   return (

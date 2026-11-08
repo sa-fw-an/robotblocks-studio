@@ -41,7 +41,7 @@ function SlidePictureView(props: MotionProps & { api: PluginApi; slide: Slide })
   );
 }
 
-// Keyed by slide, so the words rise in. The live region around them stays, so each slide is read out (09 §13.1).
+// Keyed by slide, so the words rise in. The live region around them stays, so each slide is read out.
 function SlideWords(
   props: MotionProps & { api: PluginApi; slide: Slide; number: number },
 ): ReactNode {
@@ -158,7 +158,7 @@ function DontShowAgain({ api }: { api: PluginApi }): ReactNode {
   );
 }
 
-// The arrow keys follow the reading direction; Escape closes the tour only and must not also stop the program (09 §7.1).
+// The arrow keys follow the reading direction; Escape closes the tour only and must not also stop the program.
 function handleKeys(event: KeyboardEvent, props: SlidesProps): void {
   const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
   const backward = forward === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';

@@ -19,7 +19,7 @@ function squareSize(left: number, nextLeft: number | undefined): number {
   return Math.max(SMALLEST_SQUARE, Math.min(SQUARE_SIZE, room));
 }
 
-/** The path strip above a turtle clef: one small square per bar, showing the drawing up to that bar's end, its own lines in the accent colour (11 §6.4). */
+/** The path strip above a turtle clef: one small square per bar, showing the drawing up to that bar's end, its own lines in the accent colour. */
 export function PathStrip({ squares, width }: { squares: StripSquare[]; width: number }) {
   const lefts = squares.map(squareLeft);
   return (

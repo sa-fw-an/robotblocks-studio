@@ -30,7 +30,7 @@ export const ONE_SILENT_FRAME: RenderedSound = {
   channels: [new Float32Array(1), new Float32Array(1)],
 };
 
-// A plugin's tests may not import another plugin, so `sound` is a stand-in that keeps what it is asked (03 §13).
+// A plugin's tests may not import another plugin, so `sound` is a stand-in that keeps what it is asked.
 function soundStandIn(offlineRenders: OfflineRender[]) {
   const renderer: SoundRenderService = {
     renderOffline(bookings, seconds, sampleRate) {

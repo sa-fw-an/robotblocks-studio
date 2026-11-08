@@ -1,4 +1,4 @@
-# Git hooks. They run on your computer; CI runs the same checks again (13 §9.3).
+# Git hooks. They run on your computer; CI runs the same checks again.
 
 commit-msg:
   jobs:

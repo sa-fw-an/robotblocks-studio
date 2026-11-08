@@ -4,14 +4,14 @@ import type { BlockEditor } from './block-editor';
 import { makeDeleteManyStep, makeGroupMoveStep } from './block-steps';
 import { putInTrash } from './trash';
 
-// Each selected block keeps the place it is drawn at, so a paste keeps the selection's layout (08 §8).
+// Each selected block keeps the place it is drawn at, so a paste keeps the selection's layout.
 function copySelectionText(editor: BlockEditor, tops: readonly BlockId[]): string {
   const project = editor.source.read();
   const stacks = tops.map((top) => ({ top, ...findBlockPosition(editor, top) }));
   return editor.fragments.copy({ ...project, stacks }, tops);
 }
 
-/** Deletes every selected block with the blocks below it as one edit step. Each goes into the trash on its own (08 §8, §9). */
+/** Deletes every selected block with the blocks below it as one edit step. Each goes into the trash on its own. */
 export function deleteSelection(editor: BlockEditor, tops: readonly BlockId[]): void {
   const project = editor.source.read();
   const items = tops.map((top) => makeTrashItem(editor, project, top));
@@ -20,18 +20,18 @@ export function deleteSelection(editor: BlockEditor, tops: readonly BlockId[]): 
   editor.view.setState({ selection: [] });
 }
 
-/** Copies the selected blocks to the clipboard as one fragment (08 §8). */
+/** Copies the selected blocks to the clipboard as one fragment. */
 export async function copySelection(editor: BlockEditor, tops: readonly BlockId[]): Promise<void> {
   await putOnClipboard(editor, copySelectionText(editor, tops));
 }
 
-/** Copies the selected blocks, then deletes them as one edit step (08 §8). */
+/** Copies the selected blocks, then deletes them as one edit step. */
 export function cutSelection(editor: BlockEditor, tops: readonly BlockId[]): void {
   void copySelection(editor, tops);
   deleteSelection(editor, tops);
 }
 
-/** Copies the selected blocks a little to the right and below as one edit step. The copies become the selection (08 §8). */
+/** Copies the selected blocks a little to the right and below as one edit step. The copies become the selection. */
 export async function duplicateSelection(
   editor: BlockEditor,
   tops: readonly BlockId[],
@@ -49,7 +49,7 @@ export async function duplicateSelection(
   editor.view.setState({ selection: step.focus });
 }
 
-/** Moves the selected blocks by `moved` world px, keeping their layout, as one edit step (08 §8). */
+/** Moves the selected blocks by `moved` world px, keeping their layout, as one edit step. */
 export function moveSelection(
   editor: BlockEditor,
   tops: readonly BlockId[],

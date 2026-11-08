@@ -20,11 +20,11 @@ import type { BlockBox, SlotBox } from './layout-types';
 /** A slot spot that a drop would fill now. */
 export type SlotTarget = Extract<Spot, { kind: 'slot' }>;
 
-/** What a block shows about the run, the drag and the selection, beside its own looks (08 §6.3, §8, §12). */
+/** What a block shows about the run, the drag and the selection, beside its own looks. */
 type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
-  // On a collapsed block: the words of a failure in a block it hides (08 §12).
+  // On a collapsed block: the words of a failure in a block it hides.
   hiddenFailure: string | undefined;
   isMisplaced: boolean;
   isSelected: boolean;
@@ -38,7 +38,7 @@ export type BlockActions = {
   onMenu: (box: BlockBox, at: { x: number; y: number }) => void;
   // A click on a value box: from a key or a screen reader (`isFromKey`), or the click after a press.
   onSlotClick: (box: BlockBox, slot: SlotBox, isFromKey: boolean) => void;
-  // A press on a typed value: a tap opens its picker, a drag pulls the value out (08 §6.1).
+  // A press on a typed value: a tap opens its picker, a drag pulls the value out.
   onValuePress: (box: BlockBox, slot: SlotBox, event: ReactPointerEvent) => void;
   onWarningTap: (box: BlockBox) => void;
   onHiddenCountTap: (box: BlockBox) => void;
@@ -51,8 +51,8 @@ function blockClass(status: BlockStatus): string {
   return classes.join(' ');
 }
 
-// The red error shows in a speech bubble beside the block, with the plugin's kid-friendly words (08 §12).
-// It is no live region: the one announcer says it once (09 §13.1), and the block's description repeats it.
+// The red error shows in a speech bubble beside the block, with the plugin's kid-friendly words.
+// It is no live region: the one announcer says it once, and the block's description repeats it.
 function FailureBubble(props: { id: string; box: BlockBox; failure: string | undefined }) {
   if (props.failure === undefined) return null;
   return (
@@ -62,7 +62,7 @@ function FailureBubble(props: { id: string; box: BlockBox; failure: string | und
   );
 }
 
-// A screen reader says the block's error and warning after its name (08 §14).
+// A screen reader says the block's error and warning after its name.
 function describedBy(id: string, props: BlockViewProps): string | undefined {
   const ids = [];
   if (props.failure !== undefined) ids.push(`${id}-failure`);
@@ -86,7 +86,7 @@ function Slots(props: { box: BlockBox; target: SlotTarget | undefined; actions: 
   ));
 }
 
-// A tap on the "…3" badge expands the block. Out of the Tab order: the keyboard's C key does the same (08 §13.3).
+// A tap on the "…3" badge expands the block. Out of the Tab order: the keyboard's C key does the same.
 function HiddenCount(props: { box: BlockBox; words: string; actions: BlockActions }) {
   const { box, actions } = props;
   if (box.hidden === undefined) return null;
@@ -111,14 +111,14 @@ function HiddenCount(props: { box: BlockBox; words: string; actions: BlockAction
 
 type BlockViewProps = BlockStatus & {
   box: BlockBox;
-  // Where the block's stack is in the world, so the block knows when it moved (08 §6.4).
+  // Where the block's stack is in the world, so the block knows when it moved.
   stackPlace: { x: number; y: number };
   actions: BlockActions;
   warningWords: string;
   expandWords: string;
 };
 
-// The block's tree-item props for the keyboard, and its element for the glide when it moves (08 §6.4, §14).
+// The block's tree-item props for the keyboard, and its element for the glide when it moves.
 function useBlockElement(box: BlockBox, stackPlace: { x: number; y: number }) {
   const element = useRef<HTMLDivElement>(null);
   const keyboard = useBlockKeyboard(box.id);
@@ -134,8 +134,8 @@ function useBlockElement(box: BlockBox, stackPlace: { x: number; y: number }) {
   return { ...keyboard, ref };
 }
 
-// Drawn again only when one of its props changes, so a glow redraws just the glowing blocks (08 §12).
-/** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). It is a tree item for the keyboard (08 §14). */
+// Drawn again only when one of its props changes, so a glow redraws just the glowing blocks.
+/** One block: a real page element holding its SVG outline, its words and its slots. It is a tree item for the keyboard. */
 export const BlockView = memo(function BlockView(props: BlockViewProps) {
   const { box, actions } = props;
   const id = useId();

@@ -11,7 +11,7 @@ export default defineBlock({
   slots: {
     hue: { type: 'number', default: 0, quickPicks: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90] },
   },
-  // Hue goes round the colour wheel, so 110 is the same as 10 (11 §9).
+  // Hue goes round the colour wheel, so 110 is the same as 10.
   run(ctx, { hue }) {
     findTurtle(ctx).hue = wrapIntoRange(hue, 0, HUES);
   },

@@ -5,7 +5,7 @@ import type { FoundBlock } from '../tools/services';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
-// A pitch slot saves `{ name, octave }`, like `{ name: 'sol', octave: 4 }`; a plugged block reads as no key (04 §11.4).
+// A pitch slot saves `{ name, octave }`, like `{ name: 'sol', octave: 4 }`; a plugged block reads as no key.
 function semitoneOfPitch(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
   if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
   const { name, octave } = slot;

@@ -55,7 +55,7 @@ export function KeyboardButtons(props: ButtonsProps): ReactNode {
   );
 }
 
-/** The MIDI button, when the browser has Web MIDI: it asks for MIDI only when pressed (11 §6.1). */
+/** The MIDI button, when the browser has Web MIDI: it asks for MIDI only when pressed. */
 export function MidiButton({
   api,
   state,

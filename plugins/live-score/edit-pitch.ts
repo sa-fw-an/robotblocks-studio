@@ -54,7 +54,7 @@ function writesPitch(project: Project, block: BlockId, pitch: SavedPitch): boole
   return saved?.name === pitch.name && saved.octave === pitch.octave;
 }
 
-// Every head these blocks gave moves at once; the score draws what played, so it steps what played (11 §6.4).
+// Every head these blocks gave moves at once; the score draws what played, so it steps what played.
 function moveHeads(keeper: ScoreKeeper, blocks: BlockId[], steps: number, semitones: number) {
   let movedText = '';
   for (const pitch of headsOf(keeper, blocks)) {

@@ -14,7 +14,7 @@ function flashBlock(editor: BlockEditor, block: BlockId): void {
 }
 
 /** Glides the view to a block when it is out of view, as for a failed block, then makes it glow for a moment.
- * It selects nothing and changes nothing in the project (09 §6.2). */
+ * It selects nothing and changes nothing in the project. */
 export function showBlock(editor: BlockEditor, block: BlockId): void {
   const layouts = editor.layoutsFor(editor.source.read());
   const target = isBlockInView(editor, layouts, block)

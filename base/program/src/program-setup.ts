@@ -7,9 +7,9 @@ export type InstalledPlugin = {
   adjustIncoming?: PluginContents['adjustIncoming'];
 };
 
-// The Program takes what it needs from the Kernel as plain inputs, so tests need no Kernel (05 §14).
+// The Program takes what it needs from the Kernel as plain inputs, so tests need no Kernel.
 export type ProgramSetup = {
-  // Plugins that are on, in load order: upgrades run in this order (05 §8.1).
+  // Plugins that are on, in load order: upgrades run in this order.
   plugins: readonly InstalledPlugin[];
   findBlock(fullName: string): BlockDefinition | undefined;
   send(messageName: string, data: PlainValue): void;

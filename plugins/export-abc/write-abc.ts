@@ -78,7 +78,7 @@ function partBody(part: ScorePart, index: number): string {
   return [`[V:${String(index + 1)}] ${head}`, ...lines].join('\n');
 }
 
-/** Writes a score as ABC text: one voice for each part, each bar ending in a bar line (11 §6.2). */
+/** Writes a score as ABC text: one voice for each part, each bar ending in a bar line. */
 export function writeAbc(score: Score): string {
   const firstKey = score.parts[0]?.key;
   const header = [

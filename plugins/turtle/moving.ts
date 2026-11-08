@@ -13,7 +13,7 @@ export type Move = { dx: number; dy: number };
 
 const HOLLOW_EDGE_SIZE = 1;
 
-// Only the part on the stage is drawn; with wrap on, the line comes back on the other side (11 §9).
+// Only the part on the stage is drawn; with wrap on, the line comes back on the other side.
 function piecesOf(segment: Segment, edges: StageEdges, isWrapping: boolean): Segment[] {
   if (isWrapping) return wrapAcrossEdges(segment, edges);
   const clipped = clipToEdges(segment, edges);
@@ -53,7 +53,7 @@ function addFillCorner(fillPoints: StagePoint[], from: StagePoint, to: StagePoin
   fillPoints.push(to);
 }
 
-/** Moves the turtle by each move in turn. Its memory changes now; its lines are booked at this thread's run time (07 §5). */
+/** Moves the turtle by each move in turn. Its memory changes now; its lines are booked at this thread's run time. */
 export function moveTurtle(ctx: BlockCtx, turtle: Turtle, moves: readonly Move[]): void {
   const modes = ctx.memory(memory);
   const edges = ctx.service<StageService>('stage').edges();

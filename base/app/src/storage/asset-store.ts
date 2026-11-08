@@ -2,8 +2,8 @@ import type { AddedFile, AssetsApi, ProjectAsset } from '@rbs/plugin-api';
 import { hashBytes } from './asset-blobs';
 import type { Database } from './database';
 
-const MOST_ASSET_BYTES = 20 * 1024 * 1024; // 05 §12, not final
-// The common picture and sound types, and JSON or plain text for data files; anything else is refused (05 §12).
+const MOST_ASSET_BYTES = 20 * 1024 * 1024;
+// The common picture and sound types, and JSON or plain text for data files; anything else is refused.
 const ASSET_TYPES = [
   'image/png',
   'image/jpeg',
@@ -29,7 +29,7 @@ function checkAddedFile(file: AddedFile): void {
   if (file.bytes.length > MOST_ASSET_BYTES) throw new Error(`${file.name} is over 20 MB`);
 }
 
-// The id comes from the bytes, so adding the same file twice gives the same entry (05 §3.4).
+// The id comes from the bytes, so adding the same file twice gives the same entry.
 function makeEntry(file: AddedFile, hash: string): ProjectAsset {
   const id = `a${hash.slice(0, ID_HASH_LENGTH)}`;
   const extension = EXTENSION.exec(file.name.toLowerCase())?.[0] ?? '';
@@ -37,7 +37,7 @@ function makeEntry(file: AddedFile, hash: string): ProjectAsset {
   return { id, name, type, size: file.bytes.length, hash, file: `assets/${id}${extension}` };
 }
 
-/** Keeps the pictures and sounds users add in this browser's database, once each, by hash (10 §7.1). */
+/** Keeps the pictures and sounds users add in this browser's database, once each, by hash. */
 export function makeAssetStore(database: Database): AssetsApi {
   return {
     async store(file) {

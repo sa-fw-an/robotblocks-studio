@@ -14,7 +14,7 @@ import type { HiddenProblem } from './hidden-blocks';
 import { failureSentence } from './run-feedback';
 import type { Failure } from './run-feedback';
 
-/** Each collapsed block that hides a failed block, with that failure's words, for its red badge (08 §12). */
+/** Each collapsed block that hides a failed block, with that failure's words, for its red badge. */
 export function useHiddenFailures(
   editor: BlockEditor,
   project: Project,
@@ -32,7 +32,7 @@ export function useHiddenFailures(
   }, [editor, project, failed]);
 }
 
-// The first failed block that can't be seen: inside a collapsed block, or outside the view (08 §12).
+// The first failed block that can't be seen: inside a collapsed block, or outside the view.
 function findUnseenProblem(
   editor: BlockEditor,
   project: Project,
@@ -52,7 +52,7 @@ function findUnseenProblem(
 function showProblem(editor: BlockEditor, problem: HiddenProblem): void {
   const { block, hiding } = problem;
   if (hiding.length > 0) editor.source.apply(makeExpandStep(hiding, [block]));
-  // Page focus goes into the blocks first, so the roving focus follows to the block once it is drawn (08 §13.3).
+  // Page focus goes into the blocks first, so the roving focus follows to the block once it is drawn.
   const focusBlock = () => {
     editor.elements.workspace?.focus();
     editor.view.setState({ focus: { block } });
@@ -67,12 +67,12 @@ function showProblem(editor: BlockEditor, problem: HiddenProblem): void {
 
 type NoticeProps = {
   editor: BlockEditor;
-  // On a phone the notice sits in the Panels tab, so Show me first switches to the Blocks tab (09 §4).
+  // On a phone the notice sits in the Panels tab, so Show me first switches to the Blocks tab.
   showBlocks: () => void;
 };
 
 /** "Problem in play — Show me" in the status bar while a failed block can't be seen: a collapsed block hides it,
- * or it is outside the view. Show me expands it and brings it into view, and puts focus on it (08 §12). */
+ * or it is outside the view. Show me expands it and brings it into view, and puts focus on it. */
 export function HiddenProblemNotice({ editor, showBlocks }: NoticeProps): ReactNode {
   const project = useSyncExternalStore(
     (listener) => editor.source.subscribe(listener),

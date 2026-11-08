@@ -1,6 +1,6 @@
 import type { Clock } from '@rbs/plugin-api';
 
-// The engine has no timer of its own. The App layer hands it one; tests hand it the test clock (07 §3.1).
+// The engine has no timer of its own. The App layer hands it one; tests hand it the test clock.
 export type WakeUpTimer = {
   start(onTick: () => void): void;
   stop(): void;

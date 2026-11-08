@@ -26,7 +26,7 @@ function sizeOf(area: Area): number {
   return widthOf(area) * heightOf(area);
 }
 
-// The page elements drawn over the blocks, like the stage card and the corner buttons, that show now (08 §12).
+// The page elements drawn over the blocks, like the stage card and the corner buttons, that show now.
 function listCovers(workspace: HTMLElement, page: DOMRect): Area[] {
   const isMirrored = isRightToLeft(workspace);
   const covers: Area[] = [];
@@ -94,7 +94,7 @@ function measureWorkspace(editor: BlockEditor): { whole: Area; covers: Area[] } 
   return { whole, covers: listCovers(workspace, page) };
 }
 
-/** True when the whole block shows in the workspace, clear of the stage card and the corner buttons (08 §12).
+/** True when the whole block shows in the workspace, clear of the stage card and the corner buttons.
  * A block that is not laid out, or a workspace not yet on the page, counts as shown: there is nothing to bring in. */
 export function isBlockInView(
   editor: BlockEditor,
@@ -115,7 +115,7 @@ export function isBlockInView(
 }
 
 /** The view that shows the block in the middle of the biggest clear part of the workspace.
- * It zooms out only when the block would not fit, never past 25% (08 §7, §12). */
+ * It zooms out only when the block would not fit, never past 25%. */
 export function findCameraShowing(
   editor: BlockEditor,
   layouts: readonly StackLayout[],

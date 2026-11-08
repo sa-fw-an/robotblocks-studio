@@ -19,7 +19,7 @@ function findErrorCodes(): string[] {
   return [...new Set(codes)].sort();
 }
 
-test('"every first-release block in section 5 exists": the stage blocks of 11 §5.2', () => {
+test('every first-release stage block exists', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(
     [
       'set-background',

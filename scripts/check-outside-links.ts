@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const LINK = /https?:\/\/[^\s"'`<>()\\]+/g;
 const TEXT_FILE = /\.(html|js|css|json|webmanifest|svg|txt)$/;
 
-// Addresses that are only words or names inside a file, never something the app fetches (10 §4).
+// Addresses that are only words or names inside a file, never something the app fetches.
 const ALLOWED_STARTS = [
   'http://www.w3.org/', // SVG and XML namespace names
   'https://react.dev/errors/', // React's error messages

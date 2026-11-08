@@ -15,7 +15,7 @@ import { PlayerView } from './PlayerView';
 import words from './text/en.json';
 import './player.css';
 
-// The project in the page is data from outside the code, so its plugin list is checked here (05 §12).
+// The project in the page is data from outside the code, so its plugin list is checked here.
 function readPluginNames(projectText: string): string[] {
   const data: unknown = JSON.parse(projectText);
   if (typeof data !== 'object' || data === null || !('plugins' in data)) return [];

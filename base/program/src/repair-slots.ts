@@ -30,7 +30,7 @@ const VALUE_CHECKS: Record<string, (value: ProjectSlotValue) => boolean> = {
   file: (value) => assetIdOf(value) !== undefined,
 };
 
-// Checks only the value's type, as the open check asks; rules like `min` are checked by the editor (04 §5.3).
+// Checks only the value's type, as the open check asks; rules like `min` are checked by the editor.
 function fitsOneValue(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
   if (pluggedBlockId(value) !== undefined) return true;
   if (value === null && canBeEmpty) return true;
@@ -45,7 +45,7 @@ function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boo
   return isList(value) && value.every((item) => fitsOneValue(slot, item, canBeEmpty));
 }
 
-// An empty slot, saved as null, is one a plugged block left. A plain value block's slot never takes one (04 §4.4, §5.1).
+// An empty slot, saved as null, is one a plugged block left. A plain value block's slot never takes one.
 function canSlotsBeEmpty(definition: BlockDefinition): boolean {
   return !('plain' in definition && definition.plain === true);
 }
@@ -78,7 +78,7 @@ function repairBlockSlots(
   return problems;
 }
 
-// A slot the project doesn't have yet gets its default, unreported; a value that doesn't fit is reset (05 §6).
+// A slot the project doesn't have yet gets its default, unreported; a value that doesn't fit is reset.
 export function repairSlots(project: Project, setup: ProgramSetup): OpenProblem[] {
   return sortedBlocks(project).flatMap((entry) => repairBlockSlots(project, entry, setup));
 }

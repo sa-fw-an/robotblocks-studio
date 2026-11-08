@@ -36,7 +36,7 @@ export function findAction(ctx: BlockCtx, name: string): FoundStack {
   return action;
 }
 
-// Looked up by name at call time, so an edited action is used on its next call (06 §6.3).
+// Looked up by name at call time, so an edited action is used on its next call.
 export function* runAction(
   ctx: BlockCtx,
   name: string,

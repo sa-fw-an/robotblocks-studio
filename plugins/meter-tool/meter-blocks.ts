@@ -14,7 +14,7 @@ function readStrongBeats(setup: readonly FoundBlock[], beats: number): number[] 
   return [...strongBeats].toSorted((left, right) => left - right);
 }
 
-/** The meter of the first `set-meter` block inside the tool block, else 4/4, with the strong beats of its `on-strong-beat` blocks, else the meter's own (04 §11.4). */
+/** The meter of the first `set-meter` block inside the tool block, else 4/4, with the strong beats of its `on-strong-beat` blocks, else the meter's own. */
 export function readSetupMeter(api: PluginApi, toolBlock: BlockId | undefined): ToolMeter {
   const tools = api.services.get<ToolsService>('tools');
   const setup = tools.listSetup(api.program.read(), toolBlock);
@@ -37,7 +37,7 @@ export function meterBlocks(meter: ToolMeter): NewBlock[] {
   return [setMeter, ...strongBeats];
 }
 
-/** Writes the meter's blocks in one edit step, so one undo takes them back (05 §4.3). */
+/** Writes the meter's blocks in one edit step, so one undo takes them back. */
 export function makeMeterBlocks(api: PluginApi, meter: ToolMeter): void {
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(

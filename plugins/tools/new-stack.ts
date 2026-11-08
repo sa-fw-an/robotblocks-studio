@@ -6,7 +6,7 @@ const ID_START = 'tool';
 const STACK_GAP_X = 320;
 const FIRST_STACK = { x: 40, y: 40 };
 
-// Ids only need to be unique in this project (05 §3.1), so a counter that skips taken ids is enough.
+// Ids only need to be unique in this project, so a counter that skips taken ids is enough.
 function makeIdMaker(project: Project): () => BlockId {
   let number = 0;
   return () => {
@@ -44,7 +44,7 @@ function placeBesideOthers(project: Project): { x: number; y: number } {
   return { x: rightmost + STACK_GAP_X, y: highest };
 }
 
-/** One edit step that adds each list of blocks as a new stack, side by side: one tool action is one undo (05 §4.3). */
+/** One edit step that adds each list of blocks as a new stack, side by side: one tool action is one undo. */
 export function addStacksStep(
   project: Project,
   stacks: readonly (readonly NewBlock[])[],

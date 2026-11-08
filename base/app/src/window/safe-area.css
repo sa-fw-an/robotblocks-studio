@@ -24,7 +24,7 @@
 }
 
 /* A full-screen dialog scrolls under its header, so the header covers the notch and its words sit below it.
-   The Plugins screen opens outside the window, so the phone sizes choose it too; they are the phone view's sizes (09 §4). */
+   The Plugins screen opens outside the window, so the phone sizes choose it too; they are the phone view's sizes. */
 @media (max-width: 599px), (max-height: 499px) {
   .rbs-window[data-phone-view] .rbs-dialog,
   .rbs-dialog.rbs-plugins-screen {

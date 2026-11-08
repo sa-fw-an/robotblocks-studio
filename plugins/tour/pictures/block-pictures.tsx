@@ -7,7 +7,7 @@ import type { Find } from './window-parts';
 // Room round the blocks, so their outlines and the tab under the last one aren't cut off.
 const EDGE = 2;
 
-/** Blocks drawn at the block editor's own size. Right to left mirrors them, as the workspace does (08 §4.3). */
+/** Blocks drawn at the block editor's own size. Right to left mirrors them, as the workspace does. */
 function BlockArt(props: { width: number; height: number; children: ReactNode }): ReactNode {
   const width = props.width + 2 * EDGE;
   const height = props.height + 2 * EDGE + NOTCH_DEPTH;

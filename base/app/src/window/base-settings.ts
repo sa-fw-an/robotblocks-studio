@@ -11,7 +11,7 @@ const THEME: SettingDefinition = {
   choices: ['light', 'dark', 'high-contrast', 'system'],
 };
 
-// Its choices are the languages the base has words for (09 §9.1).
+// Its choices are the languages the base has words for.
 function languageSetting(languages: readonly string[]): SettingDefinition {
   return {
     name: 'language',
@@ -56,10 +56,10 @@ const SLOW_SPEED: SettingDefinition = {
   scope: 'user',
   type: 'number',
   default: 0.5,
-  rules: { min: 0.1, max: 2 }, // 09 §12
+  rules: { min: 0.1, max: 2 },
 };
 
-/** The App's own settings, by full name like `app.theme`. A language is a choice when the base has its file (09 §9.1, §12). */
+/** The App's own settings, by full name like `app.theme`. A language is a choice when the base has its file. */
 export function listBaseSettings(languages: readonly string[]): Map<string, SettingDefinition> {
   const definitions = [
     THEME,

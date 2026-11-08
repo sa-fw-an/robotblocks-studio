@@ -9,7 +9,7 @@ import {
 } from './big-project';
 
 const STACK_GAP = 260;
-// The goal is 60 frames a second, about 16 ms a frame (08 §15). Only a clear slowdown fails the test.
+// The goal is 60 frames a second, about 16 ms a frame. Only a clear slowdown fails the test.
 const CLEAR_SLOWDOWN_MS = 33;
 const WHEEL_TURNS = 30;
 
@@ -20,7 +20,7 @@ const THOUSAND_BLOCKS = [...Array(100).keys()].map((stack) => ({
   blocks: 10,
 }));
 
-test('1,000 blocks: scrolling and dragging stay smooth (a goal, 08 §15)', async ({ page }) => {
+test('1,000 blocks: scrolling and dragging stay smooth (a goal)', async ({ page }) => {
   await openApp(page);
   const title = 'A thousand blocks';
   await openBigProject(page, title, makeBigProject(title, THOUSAND_BLOCKS, 1));

@@ -39,7 +39,7 @@ function savedNames(mounted: MountedEditor): string[] {
   return readMyBlocks(mounted.userSettings.read()).map((myBlock) => myBlock.name);
 }
 
-test('"Save to My Blocks" asks for a name and keeps a copy in the browser, never in the project (08 §9)', async () => {
+test('"Save to My Blocks" asks for a name and keeps a copy in the browser, never in the project', async () => {
   const mounted = await mountEditor(project);
   const before = mounted.source.read();
 

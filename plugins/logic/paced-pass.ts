@@ -2,10 +2,10 @@ import type { BlockCtx, MayPause, Signal } from '@rbs/plugin-api';
 import { runLoop, sendPassStarted } from './pass-started';
 import { BREAK } from './signals';
 
-// One screen frame of run time (06 §7.3).
+// One screen frame of run time.
 export const FRAME_SECONDS = 1 / 60;
 
-/** Runs pass number `pass` of an endless-style loop's mouth, and says it began. A pass that took no run time waits one frame, so each pass is seen on the stage (06 §12). */
+/** Runs pass number `pass` of an endless-style loop's mouth, and says it began. A pass that took no run time waits one frame, so each pass is seen on the stage. */
 export function* runPacedPass(ctx: BlockCtx, pass: number): MayPause<Signal | undefined> {
   sendPassStarted(ctx, pass);
   const passStart = ctx.now();

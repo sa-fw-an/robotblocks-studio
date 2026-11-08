@@ -1,5 +1,5 @@
 /* The trash panel: a picture of each deleted stack with Restore and Delete forever, and Empty trash,
-   which asks first (08 §9). It grows to a set size, then its list scrolls. */
+   which asks first. It grows to a set size, then its list scrolls. */
 
 /* It opens over the stage card, which sits above the trash button. */
 .rbs-trash-panel {
@@ -134,7 +134,7 @@
   }
 }
 
-/* On a phone the trash is a sheet across the bottom of the workspace (08 §13.2). */
+/* On a phone the trash is a sheet across the bottom of the workspace. */
 .rbs-window[data-phone-view] .rbs-trash-panel {
   inset-inline: 0;
   bottom: 0;

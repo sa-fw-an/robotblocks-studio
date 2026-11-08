@@ -5,13 +5,13 @@ import { catalog } from '../src/catalog';
 import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
-// Ten minutes and a little more, so a 10-minute song is never cut short (06 §16).
+// Ten minutes and a little more, so a 10-minute song is never cut short.
 const MOST_SECONDS = 700;
 
 /** What the fake sound service was asked to book. */
 export type Bookings = { notes: NoteBooking[]; hits: HitBooking[] };
 
-// A stand-in for the sound plugin that writes down every booking, so tests make no sound (12 §11).
+// A stand-in for the sound plugin that writes down every booking, so tests make no sound.
 function makeRecordingSound(bookings: Bookings): CatalogEntry {
   const sound: SoundService = {
     registerInstrument: () => undefined,

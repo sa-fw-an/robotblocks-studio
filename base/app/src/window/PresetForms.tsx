@@ -6,7 +6,7 @@ import { fileNameFor } from '../storage/project-files';
 import { FileButton } from './FileButton';
 import { fillWords } from './language-files';
 
-/** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app (03 §11.5). */
+/** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app. */
 export type PresetActions = {
   /** The preset file's text for the plugins that are on now and the user's settings, named `name`. */
   save(name: string): string;
@@ -16,7 +16,7 @@ export type PresetActions = {
 
 type PresetFormProps = { presets: PresetActions; findText: FindText };
 
-/** Saves the plugins that are on now as a preset file to share with a class (03 §11.5). */
+/** Saves the plugins that are on now as a preset file to share with a class. */
 export function SavePresetForm({ presets, findText }: PresetFormProps): ReactNode {
   const nameId = useId();
   const [name, setName] = useState('');
@@ -74,7 +74,7 @@ function SwitchDialog({ found, findText, answer }: SwitchDialogProps): ReactNode
   );
 }
 
-/** Opens a preset file, then asks before switching to it; the project stays open (03 §11.5). */
+/** Opens a preset file, then asks before switching to it; the project stays open. */
 export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetFormProps): ReactNode {
   const [found, setFound] = useState<Found | undefined>(undefined);
   const [problem, setProblem] = useState('');

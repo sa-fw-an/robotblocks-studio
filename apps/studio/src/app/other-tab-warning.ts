@@ -1,4 +1,4 @@
-/** Whether this project is open in another tab too: storage sets it, the window shows it (10 §7). */
+/** Whether this project is open in another tab too: storage sets it, the window shows it. */
 export type OtherTabWarning = {
   show: () => void;
   read: () => boolean;

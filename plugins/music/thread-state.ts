@@ -25,13 +25,13 @@ import {
 } from './settings';
 import { EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf } from './temperaments';
 
-/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000 (07 §7). */
+/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000. */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
   const quarters = (beatsPerMinute * beatValue.top * QUARTERS_PER_WHOLE_NOTE) / beatValue.bottom;
   return Math.min(Math.max(quarters, LOWEST_TEMPO), HIGHEST_TEMPO);
 }
 
-/** The thread's own tempo, or else the master tempo at that run time, or else the setting (07 §7). */
+/** The thread's own tempo, or else the master tempo at that run time, or else the setting. */
 export function tempoAt(
   ctx: BlockCtx,
   settings: SettingsReader,

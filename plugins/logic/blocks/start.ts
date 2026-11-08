@@ -9,7 +9,7 @@ export default defineBlock({
     name: 'logic.start',
     inside: { do: [{ name: 'logic.print', slots: { value: 'hello' } }] },
   },
-  // A start block has no name at first, so the slot hides until a name is added (08 §4.2).
+  // A start block has no name at first, so the slot hides until a name is added.
   slots: { name: { type: 'text', default: '', optional: true } },
   trigger: 'play',
 });

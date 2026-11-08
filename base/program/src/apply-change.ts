@@ -14,7 +14,7 @@ function getBlock(project: Project, id: BlockId): ProjectBlock {
   return block;
 }
 
-// Each change checks that the project still holds its `before`, so its reverse is always right (05 §4.1).
+// Each change checks that the project still holds its `before`, so its reverse is always right.
 function checkBefore(isSame: boolean, what: string): void {
   if (!isSame) throw new Error(`${what} doesn't match the project`);
 }
@@ -62,7 +62,7 @@ function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSe
   slots[change.slot] = structuredClone(change.after);
 }
 
-// Only a block with a mouth folds: there is nothing to hide on any other (08 §7).
+// Only a block with a mouth folds: there is nothing to hide on any other.
 function setCollapsed(
   project: Project,
   change: ChangeOf<'setCollapsed'>,
@@ -149,7 +149,7 @@ function applyStackChange(project: Project, change: Change): void {
       moveStack(project, change);
       break;
     default:
-      // Edit steps come from plugins, so a change the types rule out can still arrive (05 §4.1).
+      // Edit steps come from plugins, so a change the types rule out can still arrive.
       throw new Error(`There is no kind of change like ${JSON.stringify(change)}`);
   }
 }

@@ -1,4 +1,4 @@
-// The same limits as music's tempo blocks (07 §7).
+// The same limits as music's tempo blocks.
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 // The faster and slower buttons change the tempo by a tenth.

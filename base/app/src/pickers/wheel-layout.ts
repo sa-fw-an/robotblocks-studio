@@ -15,7 +15,7 @@ export type WheelLayout = { rings: RingLayout[]; radius: number };
 
 /** The middle holds the typed-value box and OK. */
 export const MIDDLE_RADIUS_PX = 84;
-// Each ring is at least 56 px deep, more than the 44 px touch minimum (08 §11.2).
+// Each ring is at least 56 px deep, more than the 44 px touch minimum.
 const RING_DEPTH_PX = 56;
 // A ring whose words don't fit grows deeper, a step at a time, up to the deepest.
 const DEPTH_STEP_PX = 8;

@@ -5,15 +5,15 @@ import type { AreaSize, CardPlace } from './card-place';
 import { NARROWEST_PX } from './palette-width';
 import type { BarLayout } from './palette-width';
 
-/** What the window remembers about the palette bar for one layout: in its side bar or floating, and where (08 §5). */
+/** What the window remembers about the palette bar for one layout: in its side bar or floating, and where. */
 export type PaletteCardMemory = { isFloating: boolean; place?: CardPlace };
 
-// The floating bar sizes like a tool window: its own width and height, never smaller than this (09 §6.2).
+// The floating bar sizes like a tool window: its own width and height, never smaller than this.
 const SMALLEST_CARD = { width: NARROWEST_PX, height: 160 };
 // Its first place keeps this gap from the workspace's edges.
 const EDGE_GAP_PX = 16;
 
-/** The user setting that remembers the floating palette bar. One per layout, never in the project (09 §12). */
+/** The user setting that remembers the floating palette bar. One per layout, never in the project. */
 export function paletteCardSetting(layout: BarLayout): string {
   return `app.paletteCard.${layout}`;
 }

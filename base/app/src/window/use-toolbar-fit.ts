@@ -21,7 +21,7 @@ function readPixels(value: string): number {
   return Number.isNaN(pixels) ? 0 : pixels;
 }
 
-// Everything that stays put: the base's items and the pieces with no `act`, which can't move (09 §3.2).
+// Everything that stays put: the base's items and the pieces with no `act`, which can't move.
 function measureFixedItems(side: Element | null, movable: readonly string[]): number[] {
   if (side === null) return [];
   const items = [...side.querySelectorAll<HTMLElement>(':scope > [data-rbs-target]')];
@@ -50,7 +50,7 @@ function measureToolbar(header: HTMLElement, movable: readonly string[]): Toolba
   };
 }
 
-// Only a piece with an `act` can move: More presses it by that act (09 §3.2).
+// Only a piece with an `act` can move: More presses it by that act.
 function movableOf(pieces: PlacedPiece[]): PlacedPiece[] {
   return pieces.filter((placed) => placed.piece.act !== undefined);
 }
@@ -79,7 +79,7 @@ function isSameList(first: string[], second: string[]): boolean {
   return first.length === second.length && first.every((name, index) => name === second[index]);
 }
 
-/** Which plugin pieces don't fit in the toolbar and move into More. It decides again when the toolbar changes size (09 §3.2). */
+/** Which plugin pieces don't fit in the toolbar and move into More. It decides again when the toolbar changes size. */
 export function usePiecesToMove(header: HTMLElement | null, pieces: ToolbarPieces): string[] {
   const [moved, setMoved] = useState<string[]>([]);
   const [, setToolbarWidth] = useState(0);

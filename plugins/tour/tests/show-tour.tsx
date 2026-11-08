@@ -70,7 +70,7 @@ export async function showTourButton(userValues: Record<string, PlainValue> = {}
 
 /** Sends the base's `app.welcomed`, as the App does once the welcome is answered. */
 export async function answerWelcome(kernel: Awaited<ReturnType<typeof showTourButton>>) {
-  // Messages arrive a moment after they are sent (03 §7).
+  // Messages arrive a moment after they are sent.
   await act(async () => {
     kernel.messages.send('app.welcomed', {});
     await Promise.resolve();

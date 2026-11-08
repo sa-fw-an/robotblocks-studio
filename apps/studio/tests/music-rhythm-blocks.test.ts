@@ -9,7 +9,7 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test" (12 §8), for the Rhythm palette.
+// Each test is one of "Every music block in 11 has a golden timing test", for the Rhythm palette.
 
 test('golden timing: multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/4, exactly', async () => {
   const { messages } = await runStacks([

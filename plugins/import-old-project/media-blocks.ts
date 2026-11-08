@@ -28,7 +28,7 @@ function mediaPicture(conversion: Conversion, block: OldBlock): Made {
   return { id: ourId(block), nextDock: null };
 }
 
-// A picture written straight into the slot becomes an image block of the kept picture; a web address is left out (10 §4).
+// A picture written straight into the slot becomes an image block of the kept picture; a web address is left out.
 function pictureSlot(
   conversion: Conversion,
   block: OldBlock,

@@ -4,7 +4,7 @@ import type { RunSource } from '@rbs/app';
 import type { Base } from '../start-base';
 import words from './text/en.json';
 
-// Booked drawings show on screen frames, as in the app's window (07 §5).
+// Booked drawings show on screen frames, as in the app's window.
 function useDrawingFrames(base: Base): void {
   useEffect(() => {
     let frame = 0;
@@ -19,7 +19,7 @@ function useDrawingFrames(base: Base): void {
   }, [base]);
 }
 
-// Every piece a plugin puts in the stage space, like the stage itself (09 §3.2).
+// Every piece a plugin puts in the stage space, like the stage itself.
 function StagePieces({ base }: { base: Base }): ReactNode {
   const pieces = [...base.kernel.registry.pieces].filter(([, piece]) => piece.space === 'stage');
   return pieces.map(([fullName, piece]) => {
@@ -30,7 +30,7 @@ function StagePieces({ base }: { base: Base }): ReactNode {
   });
 }
 
-/** The play-only page: the project's title, one Play/Stop button, and the stage. No editor (05 §11.4). */
+/** The play-only page: the project's title, one Play/Stop button, and the stage. No editor. */
 export function PlayerView(props: { base: Base; run: RunSource; title: string }): ReactNode {
   const { base, run } = props;
   const status = useSyncExternalStore(run.subscribe, () => run.read().status);

@@ -13,7 +13,7 @@ import { readSavedValue } from './slot-value';
 
 type StartStack = { top: BlockId; block: ProjectBlock; definition: StartBlock };
 
-// Every stack whose top is a Start block, in stack order (05 §3.2).
+// Every stack whose top is a Start block, in stack order.
 function listStartStacks(state: EngineState): StartStack[] {
   const project = state.readProject();
   const found: StartStack[] = [];
@@ -65,7 +65,7 @@ export function findPlayStacks(state: EngineState): BlockId[] {
     .map((stack) => stack.top);
 }
 
-// An outside trigger stack keeps a run listening after all threads end (06 §6.1).
+// An outside trigger stack keeps a run listening after all threads end.
 export function isListening(state: EngineState): boolean {
   return listStartStacks(state).some((stack) => {
     const trigger = stack.definition.trigger;

@@ -101,7 +101,7 @@ export function abcText(text: string): string {
     .replace(/[\r\n]+/g, ' ');
 }
 
-// A percussion line names its sound above the note where the sound changes (11 §6.4).
+// A percussion line names its sound above the note where the sound changes.
 function lineName(note: WrittenNote, place: PartPlace): string {
   const names = note.drums.map((drum) => drum.name).join(' + ');
   if (!place.isPercussionLine || names === '' || names === place.shownName) return '';

@@ -26,7 +26,7 @@ export const turtleService: TurtleService = {
     moveTurtle(ctx, turtle, [{ dx: x - turtle.x, dy: y - turtle.y }]);
   },
   setShellHue(ctx, hue) {
-    // The shell colours follow the pen hues of turtles 0 to 9: hue 0, 10, 20… 90 (11 §5.3).
+    // The shell colours follow the pen hues of turtles 0 to 9: hue 0, 10, 20… 90.
     const turtle = findTurtle(ctx);
     const step = Math.round(wrapIntoRange(hue, 0, HUE_TURN) / HUE_STEP_PER_TURTLE);
     turtle.shell = step % PEN_COLORS;

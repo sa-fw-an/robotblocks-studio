@@ -1,4 +1,4 @@
-/** The stores in the browser database (10 §7.1). `appState` holds what the app keeps for itself, like the last opened project. `backups` holds each project's stored text from before its last upgrade (05 §8.1). `fileHandles` holds each project's device file, for Save (10 §8). */
+/** The stores in the browser database. `appState` holds what the app keeps for itself, like the last opened project. `backups` holds each project's stored text from before its last upgrade. `fileHandles` holds each project's device file, for Save. */
 export type StoreName =
   | 'projectList'
   | 'projects'
@@ -31,11 +31,11 @@ export type Database = {
   readAll(store: StoreName): Promise<[string, unknown][]>;
   // Just the keys, so listing the stored files doesn't read every file's bytes.
   readKeys(store: StoreName): Promise<string[]>;
-  // All writes in one transaction, so a crash leaves either the old copy or the new one, never half (10 §7.2).
+  // All writes in one transaction, so a crash leaves either the old copy or the new one, never half.
   write(writes: readonly Write[]): Promise<void>;
 };
 
-/** The database and channel name for this app folder, so two copies on one site never share storage (10 §4). */
+/** The database and channel name for this app folder, so two copies on one site never share storage. */
 export function storageName(pageUrl: string): string {
   return `robotblocks:${new URL('./', pageUrl).pathname}`;
 }

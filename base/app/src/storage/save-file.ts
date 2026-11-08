@@ -5,7 +5,7 @@ import type { FilePickers } from './file-pickers';
 import { fileNameFor } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
-/** Save writes back to the project's own file when it has one; Save as always asks for a new file (10 §8). */
+/** Save writes back to the project's own file when it has one; Save as always asks for a new file. */
 export type SaveWay = 'save' | 'saveAs';
 
 /** The words saving needs: the name of an untitled project, and the file type's name in the picker. */
@@ -27,7 +27,7 @@ async function isStillThere(handle: FileSystemFileHandle): Promise<boolean> {
   }
 }
 
-// The kept file, if the user lets the app write to it and it is still there. Otherwise Save as asks (10 §8).
+// The kept file, if the user lets the app write to it and it is still there. Otherwise Save as asks.
 async function findKeptFile(storage: SaveStorage, project: Project, way: SaveWay) {
   if (way === 'saveAs') return undefined;
   const kept = await storage.fileHandleOf(project.id);
@@ -56,7 +56,7 @@ async function writeFile(handle: FileSystemFileHandle, bytes: Uint8Array): Promi
   await writable.close();
 }
 
-/** Saves the open project to a file on the device. Without file pickers it downloads a new file each time (10 §8). */
+/** Saves the open project to a file on the device. Without file pickers it downloads a new file each time. */
 export async function saveProjectFile(
   storage: SaveStorage,
   words: SaveWords,

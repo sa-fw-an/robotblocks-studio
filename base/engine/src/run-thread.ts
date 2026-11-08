@@ -18,12 +18,12 @@ function isStackOverflow(error: unknown): boolean {
 
 function toBlockFailure(thread: Thread, error: unknown): BlockFailure {
   if (error instanceof BlockFailure) return error;
-  // Deep recursion can run out of stack before the depth limit, depending on the browser (06 §12).
+  // Deep recursion can run out of stack before the depth limit, depending on the browser.
   if (isStackOverflow(error) && thread.calledFrom.length > 0) return new BlockFailure('tooDeep');
   return new BlockFailure('pluginBug', { detail: String(error) });
 }
 
-// Only the failing thread ends; everything else keeps going (06 §13).
+// Only the failing thread ends; everything else keeps going.
 function failThread(state: EngineState, thread: Thread, error: unknown): void {
   const block = thread.activeBlocks.at(-1)?.block ?? thread.info.stack;
   const failure = toBlockFailure(thread, error);
@@ -43,7 +43,7 @@ function applyPause(state: EngineState, thread: Thread, pause: Pause): void {
     thread.isHeld = false;
     return;
   }
-  // Each real pause gets a new turn number, so ties go to whoever waited first (06 §8).
+  // Each real pause gets a new turn number, so ties go to whoever waited first.
   thread.turn = state.nextTurn++;
   thread.blocksSinceWait = 0;
   if (pause.kind === 'threads') {
@@ -66,7 +66,7 @@ function resume(
   }
 }
 
-// Runs one thread until it pauses, ends or fails (06 §8).
+// Runs one thread until it pauses, ends or fails.
 export function runThread(state: EngineState, thread: Thread): void {
   state.currentTime = thread.time;
   const result = resume(state, thread);

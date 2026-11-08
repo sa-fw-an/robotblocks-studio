@@ -70,7 +70,7 @@ function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProbl
   return problems;
 }
 
-// The link repairs of 05 §6, in an order where each one can trust the ones before it.
+// The link repairs, in an order where each one can trust the ones before it.
 export function repairLinks(project: Project, setup: ProgramSetup): OpenProblem[] {
   const brokenLinks = removeBrokenLinks(project);
   const badStacks = removeBadStacks(project);

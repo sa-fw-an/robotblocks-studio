@@ -7,7 +7,7 @@ import { readTestFile } from './test-base';
 const SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM = 240; // 4 quarter notes × 60 seconds
 const DEFAULT_TEMPO = 90;
 
-// The run time of a place in the music, in whole notes, worked out fresh from the fraction (07 §6.3).
+// The run time of a place in the music, in whole notes, worked out fresh from the fraction.
 function secondsAt(top: number, bottom: number): number {
   return (top * SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM) / (bottom * DEFAULT_TEMPO);
 }

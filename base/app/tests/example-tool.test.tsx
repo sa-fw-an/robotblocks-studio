@@ -19,7 +19,7 @@ test('"Every tool that writes blocks undoes in one step": the example tool adds 
     slots: { far: 4 },
   });
 
-  // Ctrl+Z works inside a tool window too (09 §6.2, §7.1).
+  // Ctrl+Z works inside a tool window too.
   fireEvent.keyDown(screen.getByRole('dialog', { name: 'Adder' }), { key: 'z', ctrlKey: true });
   expect(shown.program.read().blocks).toEqual(blocksBefore);
   expect(shown.program.canUndo()).toBe(false);

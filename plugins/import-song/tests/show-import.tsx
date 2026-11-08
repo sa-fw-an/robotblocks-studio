@@ -20,7 +20,7 @@ export type ToolRecord = {
   openedTools: string[];
 };
 
-// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+// A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(
   name: string,
   start?: PluginContents['start'],

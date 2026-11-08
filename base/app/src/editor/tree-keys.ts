@@ -5,7 +5,7 @@ import { keyAsLeftToRight } from '../reading-direction';
 /** Opens or closes the row with this key. */
 export type ToggleRow = (key: string, isOpen: boolean) => void;
 
-// Only letters and digits jump to a row, so keys like `/` and `!` still reach the editor (08 §13.3).
+// Only letters and digits jump to a row, so keys like `/` and `!` still reach the editor.
 const TYPED_LETTER = /^[\p{L}\p{N}]$/u;
 
 // The focused row, every row shown, and where the focused row sits among them.
@@ -103,14 +103,14 @@ export function pressTreeKey(event: KeyboardEvent<HTMLElement>, toggle: ToggleRo
   if (row === undefined) return;
   const rows = shownRows(event.currentTarget);
   const place = { row, rows, index: rows.indexOf(row) };
-  // In a right-to-left language the tree opens towards the left (09 §9).
+  // In a right-to-left language the tree opens towards the left.
   const key = keyAsLeftToRight(event);
   const wasUsed =
     moveFocus(key, place) || openOrClose(key, place, toggle) || pressTypedKey(event, place, toggle);
   if (wasUsed) event.preventDefault();
 }
 
-/** One row of the tree is in the Tab order at a time: the last one focused, or else the first (08 §13.3). */
+/** One row of the tree is in the Tab order at a time: the last one focused, or else the first. */
 export function useRovingRow(shownKeys: string[]) {
   const [focusedKey, setFocusedKey] = useState<string | undefined>(undefined);
   const tabKey =

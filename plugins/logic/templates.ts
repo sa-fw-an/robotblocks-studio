@@ -1,6 +1,6 @@
 import type { TemplateDefinition } from '@rbs/plugin-api';
 
-/** Logic's templates: small ready-made stacks on the palette (04 §11.2). */
+/** Logic's templates: small ready-made stacks on the palette. */
 export const LOGIC_TEMPLATES: TemplateDefinition[] = [
   // Switch comes with one case and a default inside, so its shape is clear.
   {

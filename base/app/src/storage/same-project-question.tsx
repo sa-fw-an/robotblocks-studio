@@ -9,7 +9,7 @@ export type SameProjectQuestionProps = {
   onAnswer: (choice: SameProjectChoice) => void;
 };
 
-/** Asks "Replace it" or "Keep both" when a project with the same id is already stored (05 §11.3). */
+/** Asks "Replace it" or "Keep both" when a project with the same id is already stored. */
 export function SameProjectQuestion({ title, findText, onAnswer }: SameProjectQuestionProps) {
   const textId = useId();
   return (

@@ -187,7 +187,7 @@ test('clicking an example twice opens only one copy', async () => {
   expect(readCount).toBe(1);
 });
 
-test('Plugins and presets in Settings closes Settings and opens the plugins screen (09 §5)', async () => {
+test('Plugins and presets in Settings closes Settings and opens the plugins screen', async () => {
   const { openedPlugins } = await showWindow();
 
   fireEvent.click(within(openSettings()).getByRole('button', { name: 'Plugins and presets…' }));

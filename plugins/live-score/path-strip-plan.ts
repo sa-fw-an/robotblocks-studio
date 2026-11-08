@@ -21,7 +21,7 @@ function barOfMove(move: TurtleMoved, firstBar: number, barLines: readonly BarLi
   return bar;
 }
 
-/** Lays out a thread's path strip: one square per bar, each showing the drawing up to that bar's end, with that bar's own lines apart (11 §6.4). */
+/** Lays out a thread's path strip: one square per bar, each showing the drawing up to that bar's end, with that bar's own lines apart. */
 export function planPathStrip(
   moves: readonly TurtleMoved[],
   firstBar: number,

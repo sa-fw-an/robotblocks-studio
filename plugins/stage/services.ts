@@ -1,20 +1,20 @@
 import type { Booking, Value } from '@rbs/plugin-api';
 import type { StageContext } from './paint-drawing';
 
-/** A point on the stage in stage units, not pixels: the origin is in the middle and y goes up (11 §5.2). */
+/** A point on the stage in stage units, not pixels: the origin is in the middle and y goes up. */
 export type StagePoint = { x: number; y: number };
 
-/** A colour as three numbers, each 0 to 100: hue goes round the colour wheel, shade from black to white, grey from grey to full colour (11 §5.3). */
+/** A colour as three numbers, each 0 to 100: hue goes round the colour wheel, shade from black to white, grey from grey to full colour. */
 export type StageColor = { hue: number; shade: number; grey: number };
 
 /** How a line is drawn. `translucency` is 0 (solid) to 100 (see-through). */
 export type StagePen = { color: StageColor; translucency: number; size: number };
 
-/** One change to the drawing, booked at a run time (07 §5). */
+/** One change to the drawing, booked at a run time. */
 export type StageDrawing =
   // A line through these points. Arcs and curves are sent as many short steps.
   | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen }
-  // A shape filled in. An open shape is closed from the last point to the first (11 §9).
+  // A shape filled in. An open shape is closed from the last point to the first.
   | { kind: 'fill'; points: readonly StagePoint[]; color: StageColor; translucency: number }
   // `heading` is in degrees, clockwise from up; `size` is in stage units.
   | {
@@ -34,7 +34,7 @@ export type StageSpriteLayer = 'scene' | 'actor';
 
 /** A picture that moves over the drawing, like a turtle. The stage only draws it: it has no idea what it is. */
 export type StageSprite = {
-  // A picture the plugin ships, imported in its main.ts so it has a hashed URL (10 §3.2).
+  // A picture the plugin ships, imported in its main.ts so it has a hashed URL.
   image: string;
   at: StagePoint;
   heading: number;
@@ -55,7 +55,7 @@ export type StageShownSprite = {
   effect?: StageStartedEffect;
 };
 
-/** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */
+/** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play. */
 export type StageBookings = {
   'stage.drawing': StageDrawing;
   'stage.sprite': { id: string; sprite: StageSprite };
@@ -77,17 +77,17 @@ export type StageBookingName = keyof StageBookings;
 /** The edges of the stage, in stage units. */
 export type StageEdges = { left: number; right: number; top: number; bottom: number };
 
-/** The `stage` service: draw on the one shared picture, in time with the sound (11 §5.2). */
+/** The `stage` service: draw on the one shared picture, in time with the sound. */
 export type StageService = {
-  /** Books a change to the drawing at a run time, so it shows with the sounds booked then (07 §5). */
+  /** Books a change to the drawing at a run time, so it shows with the sounds booked then. */
   draw(at: number, drawing: StageDrawing): void;
   /** Books where a sprite is, by an id the caller picks. The first booking for an id shows it. */
   showSprite(at: number, id: string, sprite: StageSprite): void;
   /** Books taking a sprite off the stage. */
   hideSprite(at: number, id: string): void;
-  /** The edges of the stage, so a turtle can wrap round or stop at the edge (11 §9). */
+  /** The edges of the stage, so a turtle can wrap round or stop at the edge. */
   edges(): StageEdges;
-  /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
+  /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one. */
   readColor(value: Value): StageColor | undefined;
   /** The screen colour of a colour, each of red, green and blue 0 to 255. */
   colorToRgb(color: StageColor): { red: number; green: number; blue: number };
@@ -113,7 +113,7 @@ export type StageCanvas = {
   height: number;
 };
 
-/** The `stage.picture` service: the stage's own picture rules, so a picture exporter saves what Play shows (11 §6.2). */
+/** The `stage.picture` service: the stage's own picture rules, so a picture exporter saves what Play shows. */
 export type StagePictureService = {
   /** The CSS colour, like `#ff0068`, of a stage colour. */
   colorToCss(color: StageColor): string;
@@ -134,7 +134,7 @@ export type StageFilm = {
 /** A picture a sprite wears instead of its own, like a turtle's avatar. `size` is its width in stage units. */
 export type StageCostume = { image: string; size: number };
 
-/** The `stage.sprites` service: what other plugins may do with sprites they didn't book, like a turtle's (11 §6.3). */
+/** The `stage.sprites` service: what other plugins may do with sprites they didn't book, like a turtle's. */
 export type StageSpritesService = {
   /** Books dressing a sprite in another picture by its id, or back in its own picture with undefined. */
   setCostume(at: number, id: string, costume: StageCostume | undefined): void;
@@ -151,7 +151,7 @@ export type StagePointerEvent = {
   sprite: string | undefined;
 };
 
-/** The `stage.pointer` service: the pointer over the stage, for the sensors plugin's blocks (11 §6.3). */
+/** The `stage.pointer` service: the pointer over the stage, for the sensors plugin's blocks. */
 export type StagePointerService = {
   /** Where the pointer is, in stage units, and whether a button is down; undefined while it is off the stage. */
   read(): { at: StagePoint; isDown: boolean } | undefined;
@@ -194,7 +194,7 @@ export type StageRowGrid = {
   marks: readonly StageGridMark[];
 };
 
-/** The `stage.grids` service: grids other plugins make, shown in place of the stage's own grid (11 §5.2). */
+/** The `stage.grids` service: grids other plugins make, shown in place of the stage's own grid. */
 export type StageGridsService = {
   /** Books showing a row grid at a run time. A `show-grid` block puts the stage's own grid back. */
   showRowGrid(at: number, grid: StageRowGrid): void;

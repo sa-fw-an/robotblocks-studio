@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { exportWith, startExportBase } from './export-base';
 
-// Each project and the golden file its MIDI export must match, byte for byte (12 §9).
+// Each project and the golden file its MIDI export must match, byte for byte.
 const GOLDEN_PROJECTS = [
   { project: 'export-song.json', golden: 'export-song.mid' },
   { project: 'music-tempo-changes.json', golden: 'music-tempo-changes.mid' },

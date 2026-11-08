@@ -25,7 +25,7 @@ export default defineBlock({
   },
   slots: { value: noteValueSlot('1/4') },
   mouths: ['do'],
-  // The mouth really runs, so repeat, actions and variables work inside a note (11 §5.5).
+  // The mouth really runs, so repeat, actions and variables work inside a note.
   *run(ctx, { value }) {
     const built = startNote(ctx.memory(musicMemory), noteValueOrFail(ctx, value), ctx.block);
     const signal = yield* collectNote(ctx, built);

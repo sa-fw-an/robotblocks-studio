@@ -14,7 +14,7 @@ import { hasSomethingOpen } from './workspace-keys';
 
 type SelectionKey = 'delete' | 'copy' | 'cut' | 'duplicate' | 'clear';
 
-// Keys pressed with Ctrl or Cmd (08 §13.3). `A` selects all; the others act on the selection.
+// Keys pressed with Ctrl or Cmd. `A` selects all; the others act on the selection.
 const COMMAND_KEYS: Record<string, SelectionKey | 'all'> = {
   a: 'all',
   c: 'copy',
@@ -34,7 +34,7 @@ function readSelectionKey(event: KeyboardEvent): SelectionKey | 'all' | undefine
   return PLAIN_KEYS[event.key];
 }
 
-// What each key does to the selection, and the text key of the words the screen reader then hears (08 §14).
+// What each key does to the selection, and the text key of the words the screen reader then hears.
 const SELECTION_ACTIONS: Record<
   SelectionKey,
   { act: (editor: BlockEditor, tops: BlockId[]) => void; words: string }
@@ -57,7 +57,7 @@ const SELECTION_ACTIONS: Record<
   },
 };
 
-/** `Ctrl/Cmd A`, and Delete, copy, cut, duplicate and Escape on a selection (08 §8, §13.3). True when the key was used. */
+/** `Ctrl/Cmd A`, and Delete, copy, cut, duplicate and Escape on a selection. True when the key was used. */
 // With nothing selected, the keys are left to the focused block.
 export function pressSelectionKey(
   editor: BlockEditor,
@@ -74,7 +74,7 @@ export function pressSelectionKey(
     return true;
   }
   const tops = listSelectedTops(project, editor.view.getState().selection);
-  // Escape closes an open menu or picker before it clears the selection (09 §7.1).
+  // Escape closes an open menu or picker before it clears the selection.
   if (tops.length === 0 || (key === 'clear' && hasSomethingOpen(editor))) return false;
   event.preventDefault();
   SELECTION_ACTIONS[key].act(editor, tops);

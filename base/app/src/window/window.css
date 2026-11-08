@@ -1,4 +1,4 @@
-/* The window's layout. Colours come only from the theme's CSS variables (09 §8). */
+/* The window's layout. Colours come only from the theme's CSS variables. */
 
 /* The window fills the page, so the page itself has no margin to scroll. */
 body {
@@ -73,7 +73,7 @@ body {
   stroke-width: 1.5;
 }
 
-/* Skip links show only when focused (09 §13.1). */
+/* Skip links show only when focused. */
 .rbs-skip-links a {
   position: absolute;
   inset-inline-start: var(--rbs-gap);
@@ -91,7 +91,7 @@ body {
   top: var(--rbs-gap);
 }
 
-/* A file held over the window: a calm accent line inside its edge and a faint tint, which take no presses (05 §11.3). */
+/* A file held over the window: a calm accent line inside its edge and a faint tint, which take no presses. */
 .rbs-window[data-file-over]::after {
   content: '';
   position: fixed;

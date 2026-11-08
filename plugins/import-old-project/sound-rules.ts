@@ -1,7 +1,7 @@
 import type { BlockRule } from './block-rule';
 import { asText, toIntervalId } from './old-values';
 
-/** Keys, intervals, tone, ornaments, volume and drums (11 §5.5, §5.6), by old block name. Set key is in music-specials.ts. */
+/** Keys, intervals, tone, ornaments, volume and drums, by old block name. Set key is in music-specials.ts. */
 export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
   movable: { name: 'music.movable-do', slots: ['on'] },
   interval: { name: 'music.scalar-interval', slots: ['steps'], mouths: ['do'] },

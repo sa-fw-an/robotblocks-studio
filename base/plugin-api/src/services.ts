@@ -1,8 +1,8 @@
 // The type rides along only so get<SoundService>('sound') gives back a SoundService; any text is a valid name.
-/** A service's name, like `sound`. Write the service's type in the angle brackets when you ask for it (03 §6). */
+/** A service's name, like `sound`. Write the service's type in the angle brackets when you ask for it. */
 export type ServiceName<Service> = string & { readonly serviceType?: Service };
 
-/** Sharing services between plugins: "do this for me" (03 §6). */
+/** Sharing services between plugins: "do this for me". */
 export type ServicesApi = {
   /** Shares a service under a name this plugin owns. Only allowed during `start`. */
   provide(name: string, service: object): void;

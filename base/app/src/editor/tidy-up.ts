@@ -7,7 +7,7 @@ const TIDY_START = 40;
 const TIDY_GAP = 40;
 const TIDY_COLUMN_HEIGHT = 800;
 
-/** Puts every stack in neat columns, in reading order, as one edit step (08 §7). */
+/** Puts every stack in neat columns, in reading order, as one edit step. */
 export function makeTidyStep(project: Project, layouts: readonly StackLayout[]): EditStep {
   const builder = startStep(project);
   let x = TIDY_START;

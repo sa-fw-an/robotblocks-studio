@@ -2,18 +2,18 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { AssetsApi, PlainValue, Project } from '@rbs/plugin-api';
 import { bytesToBase64 } from './embedded-assets';
 
-/** The id of the element in the play-only page that holds the project and its files as JSON (05 §11.4). */
+/** The id of the element in the play-only page that holds the project and its files as JSON. */
 export const PROJECT_ELEMENT_ID = 'rbs-project';
 
 const EMPTY_PROJECT_ELEMENT = `<script type="application/json" id="${PROJECT_ELEMENT_ID}"></script>`;
 const PAGE_TITLE = /<title>[^<]*<\/title>/;
-// The page is 2–3 MB, so the service worker keeps it on first use, not in the shell; then export works offline (10 §5.1).
+// The page is 2–3 MB, so the service worker keeps it on first use, not in the shell; then export works offline.
 const PLAYER_PAGE_URL = './assets/player/player.html';
 
 /** What the play-only page reads from its element: the project file's text, and its files' base64 by asset id. */
 export type PlayerData = { projectText: string; assetFiles: Map<string, string> };
 
-// JSON reads `\u003c` back as "<", so no words in the project can end the script element early (05 §12).
+// JSON reads `\u003c` back as "<", so no words in the project can end the script element early.
 function playerDataAsJson(project: Project, assetFiles: ReadonlyMap<string, string>): string {
   const data = { project, assets: Object.fromEntries(assetFiles) };
   return JSON.stringify(data).replaceAll('<', '\\u003c');
@@ -43,7 +43,7 @@ export function fillPlayerPage(
     .replace(PAGE_TITLE, () => `<title>${escapeHtml(project.title)}</title>`);
 }
 
-// A file this browser lacks stays out, so its block shows "missing file" in the page too (05 §12).
+// A file this browser lacks stays out, so its block shows "missing file" in the page too.
 async function readAssetFiles(
   project: Project,
   assets: Pick<AssetsApi, 'read'>,
@@ -75,7 +75,7 @@ function readAssetTexts(value: PlainValue | undefined): Map<string, string> {
   return assetFiles;
 }
 
-/** Reads the page's element text back. It came from a file, so each part is checked (05 §12). */
+/** Reads the page's element text back. It came from a file, so each part is checked. */
 export function readPlayerData(elementText: string): PlayerData {
   // JSON.parse only ever makes plain values; this is the page's checked boundary.
   const data = JSON.parse(elementText) as PlainValue;

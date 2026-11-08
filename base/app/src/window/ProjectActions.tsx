@@ -24,29 +24,29 @@ export type ProjectActionsProps = {
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
   examples: readonly ExampleProject[];
-  // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
+  // The Plugins and presets screen is the join's, since it rebuilds the app.
   openPlugins: () => void;
   closeSettings: () => void;
-  // Export… lists the plugins' exporters; Tools… lists their tools (09 §6, §7).
+  // Export… lists the plugins' exporters; Tools… lists their tools.
   exportParts: ExportParts;
   // The plugins that are on, so each export shows its plugin's icon.
   plugins: readonly PluginInfo[];
   openTool: (tool: string) => void;
-  // Teachers save the plugins that are on as a preset file, and students open it (03 §11.5).
+  // Teachers save the plugins that are on as a preset file, and students open it.
   presets: PresetActions;
   // A merged project's blocks go beside the open project's; the editor knows how big those are.
   mergeSpot: () => Position;
-  // Install app shows only while the browser offers it (10 §9).
+  // Install app shows only while the browser offers it.
   installOffer: InstallOffer;
-  // A file that can't be opened or saved says so here (09 §10).
+  // A file that can't be opened or saved says so here.
   notifications: Pick<NotificationStore, 'notify'>;
-  // A file opener's own lines about the file it opened go in the open report (05 §11.3).
+  // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 type ProjectAction = { words: string; icon: IconName; act: () => void };
 
-// Export… and Tools… show only when a plugin adds something to them, so every item works (09 §7).
+// Export… and Tools… show only when a plugin adds something to them, so every item works.
 function listPluginActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog) => void) {
   const { registry } = props.exportParts.kernel;
   const actions: ProjectAction[] = [];
@@ -78,7 +78,7 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
   }));
 }
 
-// Save as… shows only where the browser has file pickers; elsewhere every save is a new download (10 §8).
+// Save as… shows only where the browser has file pickers; elsewhere every save is a new download.
 function listSaveActions(findText: FindText, save: FileActions['save']): ProjectAction[] {
   const saveToFile: ProjectAction = {
     words: findText('window.project.saveToFile'),
@@ -98,7 +98,7 @@ function listSaveActions(findText: FindText, save: FileActions['save']): Project
   return [saveToFile, saveAs];
 }
 
-// Shown only while the browser offers to install, so it never shows in Safari or Firefox, or once installed (10 §9).
+// Shown only while the browser offers to install, so it never shows in Safari or Firefox, or once installed.
 function listInstallActions(props: ProjectActionsProps, isOffered: boolean): ProjectAction[] {
   if (!isOffered) return [];
   const act = () => void props.installOffer.install();
@@ -146,7 +146,7 @@ function listActions(
   ];
 }
 
-/** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings (09 §5, §7.1, §12). */
+/** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings. */
 export function ProjectActions(props: ProjectActionsProps): ReactNode {
   const [dialog, setDialog] = useState<OpenDialog>();
   const files = useFileActions({ ...props, registry: props.exportParts.kernel.registry });

@@ -9,7 +9,7 @@ export const DICTIONARY_NAME_SLOTS = {
 // This name would change how every object works, so it can't be a name or a key.
 const RESERVED_KEY = '__proto__';
 
-// Trim, then simple lowercase, so dictionary names match like variable names do (06 §6.2).
+// Trim, then simple lowercase, so dictionary names match like variable names do.
 function nameKey(name: string): string {
   return name.trim().toLowerCase();
 }

@@ -12,7 +12,7 @@ const SCREEN_READER_ONLY: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-/** The one polite and one assertive live region for the whole app. Mount it once (09 §13.1). */
+/** The one polite and one assertive live region for the whole app. Mount it once. */
 export function LiveRegions({ announcer }: { announcer: Announcer }) {
   const subscribe = useCallback(
     (listener: () => void) => announcer.subscribe(listener),

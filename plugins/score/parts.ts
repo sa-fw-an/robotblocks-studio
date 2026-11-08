@@ -98,7 +98,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
   return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
 }
 
-// The drum kit staff holds the kit's sounds; the percussion line every other sound (11 §6.4).
+// The drum kit staff holds the kit's sounds; the percussion line every other sound.
 /** A thread's drum kit (`kit`) or percussion line (`line`) as one part, or undefined when it played none there. */
 export function drumPart(
   thread: PlayedThread,

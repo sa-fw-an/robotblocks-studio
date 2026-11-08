@@ -10,32 +10,32 @@ import {
 import { findPreset } from '../presets/shipped-presets';
 import type { Base } from '../start-base';
 
-/** The plugin set now: the preset, the user's changes on top, and the base built for them (03 §11). */
+/** The plugin set now: the preset, the user's changes on top, and the base built for them. */
 export type PluginSetView = { base: Base; preset: Preset; changes: PresetChanges };
 
-/** Holds the plugin set, stores each change of it, and rebuilds the base for it (03 §11.2, §11.3). */
+/** Holds the plugin set, stores each change of it, and rebuilds the base for it. */
 export type PluginSet = {
   read: () => PluginSetView;
   /** Calls `listener` after every rebuild. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Switches preset. The user's changes stay on top of the new one (03 §11.3). Settles once the app is built for it. */
+  /** Switches preset. The user's changes stay on top of the new one. Settles once the app is built for it. */
   choosePreset: (id: string) => Promise<void>;
-  /** Turns these plugins on, as the user's own change; their needs come with them (03 §11.1). */
+  /** Turns these plugins on, as the user's own change; their needs come with them. */
   turnOn: (plugins: readonly string[]) => void;
-  /** Turns these plugins off, as the user's own change (03 §11.1). */
+  /** Turns these plugins off, as the user's own change. */
   turnOff: (plugins: readonly string[]) => void;
-  /** Clears the user's changes (03 §11.3). */
+  /** Clears the user's changes. */
   resetToPreset: () => void;
-  /** Switches to a preset opened from a file, keeps it in browser storage, and clears the user's changes (03 §11.5). */
+  /** Switches to a preset opened from a file, keeps it in browser storage, and clears the user's changes. */
   openPreset: (preset: Preset) => void;
 };
 
 type PluginSetParts = {
   first: PluginSetView;
   userSettings: UserSettings;
-  // Step 2 of 03 §11.2, and saving any waiting change first (10 §7.2).
+  // The second step of a rebuild: finish the edit in progress, and save any waiting change first.
   beforeRebuild: () => Promise<void>;
-  // Keeps the new set's plugin files for offline use (10 §5.2).
+  // Keeps the new set's plugin files for offline use.
   afterRebuild: () => void;
 };
 
@@ -54,7 +54,7 @@ function isBuiltFor(view: PluginSetView, wanted: Wanted): boolean {
   return view.preset === wanted.preset && view.changes === wanted.changes;
 }
 
-// A change during a rebuild waits, and quick changes share one rebuild (03 §11.2, §15).
+// A change during a rebuild waits, and quick changes share one rebuild.
 async function rebuildUntilBuilt(state: SetState, parts: PluginSetParts): Promise<void> {
   state.isRebuilding = true;
   try {
@@ -84,7 +84,7 @@ function want(state: SetState, parts: PluginSetParts, wanted: Wanted): Promise<v
   return state.building;
 }
 
-// A student gets the teacher's set exactly, so the user's changes are cleared (03 §11.5).
+// A student gets the teacher's set exactly, so the user's changes are cleared.
 // A preset opened again from a file replaces the one with its id.
 function openFromFile(state: SetState, parts: PluginSetParts, preset: Preset): void {
   const { userSettings } = parts;

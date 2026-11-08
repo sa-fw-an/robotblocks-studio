@@ -58,7 +58,7 @@ export const NOISES: readonly Noise[] = [
   { id: 'brown-noise', synth: 'brown-noise' },
 ];
 
-/** The address of a kit sound's recording. The build copies it next to the app, with a hashed name (10 §3.3). */
+/** The address of a kit sound's recording. The build copies it next to the app, with a hashed name. */
 export function sampleUrl(sound: KitSound): string {
   return new URL(`./samples/${sound.id}.mp3`, import.meta.url).href;
 }

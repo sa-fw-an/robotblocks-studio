@@ -25,7 +25,7 @@ export default defineBlock({
     const signal = yield* ctx.runMouth('do');
     const corners = modes.fillPoints;
     modes.fillPoints = null;
-    // With the pen up nothing was drawn, so there is nothing to fill (11 §9).
+    // With the pen up nothing was drawn, so there is nothing to fill.
     if (corners.length < FEWEST_CORNERS) return signal;
     const { color, translucency } = penOf(findTurtle(ctx));
     ctx.service<StageService>('stage').draw(ctx.now(), {

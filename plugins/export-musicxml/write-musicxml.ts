@@ -11,7 +11,7 @@ import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
 import { xmlText } from './xml-text';
 
-// No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
+// No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element.
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
 // The modes MusicXML names. Others are written as the major or minor key that gives their signature.
 const MUSICXML_MODES = [
@@ -141,7 +141,7 @@ function partListEntry(part: ScorePart, index: number): string {
   return `    <score-part id="${id}"><part-name>${xmlText(part.name)}</part-name>${instruments}</score-part>`;
 }
 
-/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open (11 §6.2). */
+/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open. */
 export function writeMusicXml(score: Score): string {
   const lines = [
     XML_HEAD,

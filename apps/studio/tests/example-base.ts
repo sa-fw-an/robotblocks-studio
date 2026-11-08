@@ -67,7 +67,7 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     silence: () => undefined,
     stopInstrument: () => undefined,
   };
-  // A headless run never opens the microphone, so it always hears silence (07 §13.2).
+  // A headless run never opens the microphone, so it always hears silence.
   const mic: SoundMicService = {
     open: () => Promise.resolve(false),
     read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
@@ -104,7 +104,7 @@ function fakeSprites(stage: FakeStage): StageSpritesService {
   };
 }
 
-// The real stage plugin's blocks, but its service is the fake that records each drawing (12 §7).
+// The real stage plugin's blocks, but its service is the fake that records each drawing.
 // The real run hooks look after the real picture, so they are left out with it.
 function withFakeStage(stage: FakeStage): CatalogEntry {
   const realStage = catalog.find((entry) => entry.info.name === 'stage');
@@ -148,7 +148,7 @@ function readFailure(message: SentMessage, blockNameOf: (id: string) => string) 
   return { blockName: blockNameOf(id), code: typeof data.code === 'string' ? data.code : '' };
 }
 
-/** Opens an example with every plugin, a recording sound and a fake stage, and renders it with no screen, as an export does (06 §16). */
+/** Opens an example with every plugin, a recording sound and a fake stage, and renders it with no screen, as an export does. */
 export async function runExample(fileText: string): Promise<ExampleRun> {
   const notes: (NoteBooking | HitBooking)[] = [];
   const stage = makeFakeStage();

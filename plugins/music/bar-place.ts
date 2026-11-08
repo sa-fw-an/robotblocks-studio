@@ -2,7 +2,7 @@ import { addFractions, divideFractions, makeFraction, subtractFractions } from '
 import type { Fraction } from '@rbs/plugin-api';
 import type { Meter } from './memory';
 
-// Beats and bars count from the end of the pickup; a place inside the pickup is in "bar 0" (07 §7).
+// Beats and bars count from the end of the pickup; a place inside the pickup is in "bar 0".
 function beatsAfterPickup(place: Fraction, pickup: Fraction, meter: Meter): Fraction | null {
   const afterPickup = subtractFractions(place, pickup);
   if (afterPickup.top < 0) return null;

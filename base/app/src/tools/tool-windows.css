@@ -1,6 +1,6 @@
-/* Tool windows. Colours come only from the theme's CSS variables (09 §8). */
+/* Tool windows. Colours come only from the theme's CSS variables. */
 
-/* The floating windows' layer covers the workspace, so maximize fills it; only the windows take presses (09 §6.2). */
+/* The floating windows' layer covers the workspace, so maximize fills it; only the windows take presses. */
 .rbs-tool-layer {
   position: absolute;
   inset: 0;
@@ -23,18 +23,18 @@
   display: none;
 }
 
-/* A floating window floats over the window, so it gets the one soft shadow (09 §8.3). */
+/* A floating window floats over the window, so it gets the one soft shadow. */
 .rbs-tool-window[data-mode='floating'] {
   position: absolute;
   box-shadow: var(--rbs-shadow);
 }
 
-/* Maximize fills the workspace (09 §6.2). */
+/* Maximize fills the workspace. */
 .rbs-tool-window[data-mode='floating'][data-maximized] {
   inset: 0;
 }
 
-/* On a phone a tool is a full-screen sheet (09 §6.1). */
+/* On a phone a tool is a full-screen sheet. */
 .rbs-tool-window[data-mode='sheet'] {
   position: fixed;
   inset: 0;
@@ -47,7 +47,7 @@
   outline-offset: -2px;
 }
 
-/* Dragging the title bar moves the window, so the browser must not scroll the page (08 §13.1). */
+/* Dragging the title bar moves the window, so the browser must not scroll the page. */
 .rbs-tool-header {
   display: flex;
   flex: none;
@@ -92,7 +92,7 @@
   font-size: var(--rbs-text-md);
 }
 
-/* A tool's own controls are full touch targets in the theme's colours, like the dialogs' (09 §8.1). */
+/* A tool's own controls are full touch targets in the theme's colours, like the dialogs'. */
 .rbs-tool-body :is(button, input, select) {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
@@ -114,14 +114,14 @@
   color: var(--ui-textOnColor);
 }
 
-/* A tool's main action, like Save, wears the accent colour too (09 §6.4). */
+/* A tool's main action, like Save, wears the accent colour too. */
 .rbs-tool-body button.rbs-tool-main {
   border-color: var(--ui-accent);
   background: var(--ui-accent);
   color: var(--ui-textOnColor);
 }
 
-/* Only a real mouse hovers; hovering changes only the border (09 §8.3). */
+/* Only a real mouse hovers; hovering changes only the border. */
 @media (hover: hover) {
   .rbs-tool-body button:not(:disabled, [aria-pressed='true'], .rbs-tool-main):hover {
     border-color: var(--rbs-border-strong);
@@ -148,7 +148,7 @@
   text-align: start;
 }
 
-/* A tool's parts in a column, a little apart (09 §6.4). */
+/* A tool's parts in a column, a little apart. */
 .rbs-tool-stack {
   display: flex;
   flex-direction: column;
@@ -157,7 +157,7 @@
   padding: 0.75rem;
 }
 
-/* A row of a tool's controls that wraps when the window is narrow (09 §6.4). */
+/* A row of a tool's controls that wraps when the window is narrow. */
 .rbs-tool-row {
   display: flex;
   flex-wrap: wrap;
@@ -165,7 +165,7 @@
   gap: 0.5rem;
 }
 
-/* A framed part of a tool, like its grid or a group of settings (09 §6.4). */
+/* A framed part of a tool, like its grid or a group of settings. */
 .rbs-tool-box {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);

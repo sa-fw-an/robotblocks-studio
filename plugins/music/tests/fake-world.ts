@@ -34,7 +34,7 @@ type FakeSetup = {
   services?: Record<string, object>;
 };
 
-/** A fake sound service that writes down every booking, so tests make no sound (12 §11). */
+/** A fake sound service that writes down every booking, so tests make no sound. */
 export type FakeSound = SoundService & {
   notes: NoteBooking[];
   hits: HitBooking[];

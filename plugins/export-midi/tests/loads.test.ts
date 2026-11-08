@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so its need is a stand-in (03 §13).
+// A plugin's tests may not import another plugin, so its need is a stand-in.
 const musicStandIn = {
   info: {
     name: 'music',

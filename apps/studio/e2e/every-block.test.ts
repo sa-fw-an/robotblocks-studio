@@ -65,7 +65,7 @@ function valueBoxes(block: Locator): Locator {
   return block.locator('button[data-slot]');
 }
 
-// A row adds the blocks it draws: one block, or a template's whole stack, like switch with a case and a default (04 §11.2).
+// A row adds the blocks it draws: one block, or a template's whole stack, like switch with a case and a default.
 function countDrawnBlocks(paletteBlock: Locator): Promise<number> {
   return paletteBlock.locator('.rbs-block').count();
 }
@@ -163,7 +163,7 @@ async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
   await expect(workspaceBlocks(page)).toHaveCount(0);
 }
 
-// P goes back to the palette block used last; one ArrowDown is the next block (08 §13.3).
+// P goes back to the palette block used last; one ArrowDown is the next block.
 test(`${DONE_WHEN} (keyboard)`, async ({ page }) => {
   test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
   await openApp(page);

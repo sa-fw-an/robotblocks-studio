@@ -1,7 +1,7 @@
 import type { JumpMark } from '../import-song/services';
 import type { AbcVoice } from './abc-voice';
 
-// The ABC decorations (2.1 §4.14, and 2.2's al Fine and al Coda) that make play jump. `!dacoda!`
+// The ABC decorations (ABC 2.1 section 4.14, and 2.2's al Fine and al Coda) that make play jump. `!dacoda!`
 // is the words "Da Coda", which sheet music writes where play goes on to the coda.
 export const JUMP_DECORATIONS = new Map<string, JumpMark>([
   ['segno', 'segno'],

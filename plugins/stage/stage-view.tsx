@@ -35,7 +35,7 @@ function fitCanvases(holder: HTMLElement, canvases: HTMLCanvasElement[], painter
 
 type Canvases = { holder: HTMLElement; drawing: HTMLCanvasElement; sprites: HTMLCanvasElement };
 
-// The run time now, from the run's clock: blocks book a little ahead of it (07 §4).
+// The run time now, from the run's clock: blocks book a little ahead of it.
 function makeRunClock(api: PluginApi): RunClock {
   return {
     isPaused: () => api.engine.status() === 'paused',
@@ -78,7 +78,7 @@ function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
   };
 }
 
-/** The stage piece: the drawing with the sprites on top, painted once per batch of due changes (07 §5). */
+/** The stage piece: the drawing with the sprites on top, painted once per batch of due changes. */
 export function StageView({ api }: PieceProps): ReactNode {
   const holderRef = useRef<HTMLDivElement>(null);
   const drawingRef = useRef<HTMLCanvasElement>(null);

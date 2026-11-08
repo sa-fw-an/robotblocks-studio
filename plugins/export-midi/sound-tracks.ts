@@ -28,7 +28,7 @@ const IN_TUNE_SEMITONES = 0.01;
 const LOUDEST_VOLUME = 100;
 const HIGHEST_VELOCITY = 127;
 
-// Pitches between MIDI keys play the nearest key, bent to the pitch (07 §13.2).
+// Pitches between MIDI keys play the nearest key, bent to the pitch.
 function keyAndBend(hz: number): { key: number; bend: number } {
   const exactKey = MIDDLE_A_KEY + SEMITONES_PER_OCTAVE * Math.log2(hz / MIDDLE_A_HZ);
   const key = Math.round(exactKey);
@@ -65,7 +65,7 @@ function addSound(
 function groupByChannel(bookings: readonly Booking[]): SoundTrack[] {
   const tracks: Tracks = new Map();
   for (const booking of bookings) {
-    // The sound plugin records exactly HitBooking and NoteBooking under these names (07 §13.2).
+    // The sound plugin records exactly HitBooking and NoteBooking under these names.
     if (booking.name === 'sound.hit') {
       const hit = booking.data as HitBooking;
       addSound(tracks, hit, hitSound(hit), true);

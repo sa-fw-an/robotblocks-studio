@@ -40,7 +40,7 @@ export function NameField(props: ControlProps): ReactNode {
   );
 }
 
-// Keeps the file's bytes in this browser, then puts it in the project with one edit step (05 §3.4).
+// Keeps the file's bytes in this browser, then puts it in the project with one edit step.
 async function addFile(props: ControlProps, file: File): Promise<void> {
   const { api, top } = props;
   const bytes = new Uint8Array(await file.arrayBuffer());

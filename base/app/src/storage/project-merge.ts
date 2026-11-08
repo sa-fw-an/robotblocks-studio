@@ -9,10 +9,10 @@ import * as store from './project-store';
 /** What a merge works with: the stored projects and files, and the open project. */
 export type MergeParts = { database: Database; program: Program };
 
-// The undo label, a text key like every step label (05 §4.5).
+// The undo label, a text key like every step label.
 const MERGE_LABEL = 'storage.openChoice.mergeStep';
 
-// The files are stored first, so the merge finds their bytes and adds them to this project (05 §10).
+// The files are stored first, so the merge finds their bytes and adds them to this project.
 async function mergeText(parts: MergeParts, projectText: string, at: Position) {
   const storedAssetHashes = await listBlobHashes(parts.database);
   const merge = { label: MERGE_LABEL, at, makeId: makeBlockId, storedAssetHashes };

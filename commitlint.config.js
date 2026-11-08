@@ -6,7 +6,7 @@ const FIXED_SCOPES = ['repo', 'docs', 'ci', 'deps'];
 const PACKAGE_FOLDERS = ['apps', 'base', 'plugins'];
 const MAX_HEADER_LENGTH = 72;
 
-// Each package folder is a scope, so a new plugin gets its scope by existing (13 §9.1).
+// Each package folder is a scope, so a new plugin gets its scope by existing.
 function listPackageNames() {
   const folderPaths = PACKAGE_FOLDERS.map((folder) => join(import.meta.dirname, folder));
   return folderPaths

@@ -25,7 +25,7 @@ export function cantEditWords(api: PluginApi, reading: SlotReading): string {
   return api.text.find(reading.kind === 'plugged' ? 'edit.fromBlocks' : 'edit.onlyInBlocks');
 }
 
-/** One edit step from the score that sets some slots of one block, so one undo takes it back (05 §4). */
+/** One edit step from the score that sets some slots of one block, so one undo takes it back. */
 export function slotsStep(
   blockId: BlockId,
   before: Record<string, PlainValue>,

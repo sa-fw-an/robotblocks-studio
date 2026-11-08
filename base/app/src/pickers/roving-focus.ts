@@ -19,7 +19,7 @@ const STEP_BY_ARROW: Record<string, number> = {
   ArrowUp: -1,
 };
 
-// One item is in the Tab order at a time; arrows move round the items, Enter or Space picks (08 §13.3).
+// One item is in the Tab order at a time; arrows move round the items, Enter or Space picks.
 export function useRovingFocus(count: number, startIndex: number): RovingFocus {
   const [focusIndex, setFocusIndex] = useState(startIndex);
   const elements = useRef<(Focusable | null)[]>([]);

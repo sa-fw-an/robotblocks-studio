@@ -51,7 +51,7 @@ test('Enter on a palette block picks it up in move mode, and Enter in the worksp
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(3);
 });
 
-test('Enter on a palette template picks up its whole stack, and Enter drops it as one edit step (04 §11.2)', async () => {
+test('Enter on a palette template picks up its whole stack, and Enter drops it as one edit step', async () => {
   const mounted = await mountEditor(project);
   const user = userEvent.setup();
 
@@ -125,7 +125,7 @@ function paletteRow(name: string): HTMLElement {
   return within(screen.getByRole('tree', { name: 'Palettes' })).getByRole('treeitem', { name });
 }
 
-// The palette tree's rows in the Tab order: there is always exactly one (08 §13.3).
+// The palette tree's rows in the Tab order: there is always exactly one.
 function paletteTabStops(): HTMLElement[] {
   const tree = screen.getByRole('tree', { name: 'Palettes' });
   return [...tree.querySelectorAll<HTMLElement>('[tabindex="0"]')];

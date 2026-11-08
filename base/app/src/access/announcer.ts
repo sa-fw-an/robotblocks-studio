@@ -1,10 +1,10 @@
-/** Polite words wait until the screen reader is free; assertive words, like errors, cut in (08 §14). */
+/** Polite words wait until the screen reader is free; assertive words, like errors, cut in. */
 export type Loudness = 'polite' | 'assertive';
 
 /** What each of the two live regions says right now. */
 type Announcements = Record<Loudness, string>;
 
-/** The app's one shared voice for screen readers (09 §13.1). Everything speaks through `announce`. */
+/** The app's one shared voice for screen readers. Everything speaks through `announce`. */
 export type Announcer = {
   announce: (words: string, loudness?: Loudness) => void;
   read(): Announcements;
@@ -16,7 +16,7 @@ function makeDifferent(words: string, before: string): string {
   return words === before ? `${words}\u00A0` : words;
 }
 
-/** Makes the announcer. Words announced in the same moment are merged into one message (08 §14). */
+/** Makes the announcer. Words announced in the same moment are merged into one message. */
 export function makeAnnouncer(): Announcer {
   let announcements: Announcements = { polite: '', assertive: '' };
   const waiting: Record<Loudness, string[]> = { polite: [], assertive: [] };

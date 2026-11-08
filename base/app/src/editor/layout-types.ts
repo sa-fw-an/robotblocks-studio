@@ -5,7 +5,7 @@ import type { PieceCache } from './block-pieces';
 import type { FileFace } from './file-face';
 import type { FindSlotType } from './value-fit';
 
-/** Gives the width in px of words at a font size. Text widths are cached by the caller (08 §15). */
+/** Gives the width in px of words at a font size. Text widths are cached by the caller. */
 export type MeasureText = (text: string, fontSize: number) => number;
 
 /** Everything the layout reads: the project, each block's look, and how wide words are. */
@@ -18,28 +18,28 @@ export type LayoutParts = {
   pieces: PieceCache;
 };
 
-/** Where one slot's content sits: a plugged block, or the value box of its typed value (04 §9.1). */
+/** Where one slot's content sits: a plugged block, or the value box of its typed value. */
 export type SlotBox = {
   slot: string;
   index: number | undefined;
   x: number;
   y: number;
-  // The slot's short name, shown beside it when the block has two or more slots (04 §10).
+  // The slot's short name, shown beside it when the block has two or more slots.
   name: string | undefined;
   plugged: BlockId | undefined;
   // The typed value as words, and the outline of its value box. Unset when a block is plugged in.
   fullText: string;
   boxOutline: string;
   boxWidth: number;
-  // Set only on a file slot: an icon, a thumbnail or a name in place of plain words (08 §4.2).
+  // Set only on a file slot: an icon, a thumbnail or a name in place of plain words.
   file: FileFace | undefined;
-  // An empty slot: a plugged block left it, and it holds no value until one is picked or plugged in (04 §5.1).
+  // An empty slot: a plugged block left it, and it holds no value until one is picked or plugged in.
   isEmpty: boolean;
-  // The slot of a plain value block: the whole block is its value box (04 §4.4).
+  // The slot of a plain value block: the whole block is its value box.
   isWholeBlock: boolean;
 };
 
-/** The "…3" badge on a collapsed block: its words, and where it sits from the block's left edge (08 §4.4). */
+/** The "…3" badge on a collapsed block: its words, and where it sits from the block's left edge. */
 export type HiddenBadge = { words: string; left: number; width: number };
 
 /** One drawn block: where it sits in its stack, its outline, words and slots. */
@@ -74,6 +74,6 @@ export type StackLayout = {
   width: number;
   height: number;
   boxes: BlockBox[];
-  // The pieces of the stack's own blocks, so an unchanged stack keeps its layout object (08 §15).
+  // The pieces of the stack's own blocks, so an unchanged stack keeps its layout object.
   pieces: readonly Piece[];
 };

@@ -1,13 +1,13 @@
 type InstallPromptEvent = Event & { prompt: () => Promise<unknown> };
 
-// Chrome and Edge's install offer, which TypeScript's browser types leave out (10 §9).
+// Chrome and Edge's install offer, which TypeScript's browser types leave out.
 declare global {
   interface WindowEventMap {
     beforeinstallprompt: InstallPromptEvent;
   }
 }
 
-/** Whether the browser offers to install the app, and a way to say yes (09 §5, 10 §9). */
+/** Whether the browser offers to install the app, and a way to say yes. */
 export type InstallOffer = {
   isOffered: () => boolean;
   subscribe: (listener: () => void) => () => void;

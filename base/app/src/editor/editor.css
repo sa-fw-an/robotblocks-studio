@@ -1,4 +1,4 @@
-/* The block editor's looks. Colours come only from the theme's CSS variables (08 §4.1, 09 §8). */
+/* The block editor's looks. Colours come only from the theme's CSS variables. */
 
 .rbs-editor-workspace {
   position: relative;
@@ -8,7 +8,7 @@
   background: var(--ui-bg);
 }
 
-/* The browser must not scroll or zoom the page while blocks are dragged or the view is pinched (08 §13.1). */
+/* The browser must not scroll or zoom the page while blocks are dragged or the view is pinched. */
 .rbs-surface {
   position: absolute;
   inset: 0;
@@ -64,7 +64,7 @@
   filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ui-text) 22%, transparent));
 }
 
-/* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp (04 §9.1). */
+/* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp. */
 .rbs-outline path,
 .rbs-value-box path {
   stroke-width: 2px;
@@ -109,7 +109,7 @@
   touch-action: none;
 }
 
-/* A plain value block's value sits on its own coloured body, so it takes the block's text colour (04 §4.4). */
+/* A plain value block's value sits on its own coloured body, so it takes the block's text colour. */
 .rbs-block .rbs-value-box.is-whole-block {
   color: inherit;
 }
@@ -127,12 +127,12 @@
   padding-inline-start: 12px;
   text-align: center;
   white-space: nowrap;
-  /* Numbers, fractions and note names read left to right in every language; words keep their own way (08 §4.3). */
+  /* Numbers, fractions and note names read left to right in every language; words keep their own way. */
   unicode-bidi: plaintext;
 }
 
 /* A file slot shows an icon or a thumbnail beside its words. The icon is quiet, and so are the words
-   that say what an empty slot wants, so they read as a hint, not a value (08 §4.2). */
+   that say what an empty slot wants, so they read as a hint, not a value. */
 .rbs-value-box span.rbs-file-face {
   display: flex;
   align-items: center;
@@ -157,7 +157,7 @@
   object-fit: contain;
 }
 
-/* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots (08 §4.3).
+/* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots.
    Their words are flipped back, so they still read. The drag ghost mirrors itself in drag-ghost.tsx. */
 [dir='rtl'] .rbs-surface,
 [dir='rtl'] .rbs-palette-block,
@@ -175,7 +175,7 @@
 }
 
 /* A drop target's outline and a selection ring fade in, so you see what changed without a jump.
-   The running glow has no fade: it must line up with the sound (07 §5). */
+   The running glow has no fade: it must line up with the sound. */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-block .rbs-value-box,
   .rbs-outline {
@@ -189,7 +189,7 @@
   opacity: 0.35;
 }
 
-/* A selected block gets a 2 px ring in the focus colour that follows its shape (08 §8). */
+/* A selected block gets a 2 px ring in the focus colour that follows its shape. */
 .rbs-block.is-selected > .rbs-outline {
   filter: drop-shadow(2px 0 0 var(--ui-focus)) drop-shadow(-2px 0 0 var(--ui-focus))
     drop-shadow(0 2px 0 var(--ui-focus)) drop-shadow(0 -2px 0 var(--ui-focus));
@@ -239,7 +239,7 @@
   font-weight: bold;
 }
 
-/* The "…3" badge on a collapsed block: a soft tint of the block's own text colour, centred in its row (08 §4.4). */
+/* The "…3" badge on a collapsed block: a soft tint of the block's own text colour, centred in its row. */
 .rbs-block .rbs-hidden-count {
   position: absolute;
   height: 20px;
@@ -263,7 +263,7 @@
   outline: var(--rbs-focus-outline);
 }
 
-/* A collapsed block that hides a failed block shows this red badge on its top corner (08 §12). */
+/* A collapsed block that hides a failed block shows this red badge on its top corner. */
 .rbs-hidden-failure {
   position: absolute;
   top: -10px;
@@ -326,7 +326,7 @@
   outline-offset: 2px;
 }
 
-/* A plugged-in Value's slot is a small spot at its plug, so the keyboard can stand on the slot (08 §11.3). */
+/* A plugged-in Value's slot is a small spot at its plug, so the keyboard can stand on the slot. */
 .rbs-plugged-slot {
   position: absolute;
   width: 12px;

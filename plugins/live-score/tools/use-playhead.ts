@@ -17,7 +17,7 @@ export type Playhead = {
   onScroll: () => void;
 };
 
-/** The run time sounding now, from the audio clock: notes are booked a little ahead of their sound (07 §4). */
+/** The run time sounding now, from the audio clock: notes are booked a little ahead of their sound. */
 export function runTimeNow(api: PluginApi): number {
   return api.time.now() - api.time.toClockTime(0);
 }

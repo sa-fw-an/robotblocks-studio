@@ -20,7 +20,7 @@ function toValue(item: unknown): Value {
   return JSON.stringify(item);
 }
 
-// Only JSON.parse reads the text: nothing in it is ever run (05 §7.4).
+// Only JSON.parse reads the text: nothing in it is ever run.
 function parseJson(ctx: BlockCtx, text: string, failCode: string): unknown {
   try {
     return JSON.parse(text);

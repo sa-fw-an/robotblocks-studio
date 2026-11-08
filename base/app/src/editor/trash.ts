@@ -6,7 +6,7 @@ import type { Fragments } from './fragments';
 import { keepTrash, readKeptTrash } from './trash-keeping';
 import type { ViewStates } from './trash-keeping';
 
-// The trash keeps the last 50 deletes per project; the oldest drop off (08 §9).
+// The trash keeps the last 50 deletes per project; the oldest drop off.
 const TRASH_LIMIT = 50;
 // A restored stack that would land exactly on another one is moved by this much, until the place is free.
 const RESTORE_NUDGE = 20;
@@ -28,7 +28,7 @@ type TrashState = {
   projectId?: string;
 };
 
-/** The trash is editor view state, like zoom and pan, kept per project in this browser, newest first (08 §3, §9). */
+/** The trash is editor view state, like zoom and pan, kept per project in this browser, newest first. */
 export type Trash = StoreApi<TrashState>;
 
 // The open project may change while its trash loads; then the newer open loads its own.
@@ -55,7 +55,7 @@ function keepEveryChange(trash: Trash, viewStates: ViewStates): void {
   });
 }
 
-/** Makes the trash of the open project. Undoing a delete takes it back out, and each project has its own trash (08 §9). */
+/** Makes the trash of the open project. Undoing a delete takes it back out, and each project has its own trash. */
 export function makeTrash(
   source: Pick<ProjectSource, 'read' | 'subscribe'>,
   viewStates: ViewStates,
@@ -87,7 +87,7 @@ function findFreePlace(project: Project, at: Position): Position {
   return place;
 }
 
-/** Puts a trash item back as a stack where it was, or next to it, as one "add" edit step with new ids (08 §9). */
+/** Puts a trash item back as a stack where it was, or next to it, as one "add" edit step with new ids. */
 export async function restoreFromTrash(
   trash: Trash,
   item: TrashItem,
@@ -101,7 +101,7 @@ export async function restoreFromTrash(
   takeOutOfTrash(trash, item);
 }
 
-/** Takes one item out of the trash: after a restore, or for good with "Delete forever" (08 §9). */
+/** Takes one item out of the trash: after a restore, or for good with "Delete forever". */
 export function takeOutOfTrash(trash: Trash, item: TrashItem): void {
   trash.setState((state) => ({ items: state.items.filter((other) => other !== item) }));
 }

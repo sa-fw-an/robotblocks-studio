@@ -7,9 +7,9 @@ import { isListening } from './stack-lookup';
 import type { Thread } from './thread';
 import { showDueDrawings } from './visual-queue';
 
-const TICK_BUDGET_MILLISECONDS = 8; // 06 §9, not final
+const TICK_BUDGET_MILLISECONDS = 8;
 
-// If the next thread is already in the past, the whole run slides later together (07 §4.3).
+// If the next thread is already in the past, the whole run slides later together.
 function catchUpIfBehind(live: LiveRun): void {
   const next = nextThread(live.state);
   if (next === undefined) return;
@@ -26,12 +26,12 @@ function runToHorizon(live: LiveRun): void {
     const thread = nextThread(live.state);
     if (thread === undefined || thread.time > horizon) return;
     runThread(live.state, thread);
-    // A loop with no waits can never freeze the page: stop when the budget is used (06 §9).
+    // A loop with no waits can never freeze the page: stop when the budget is used.
     if (performance.now() - tickStart >= TICK_BUDGET_MILLISECONDS) return;
   }
 }
 
-// Runs the next block in sort order, in whichever thread, then holds again (06 §11).
+// Runs the next block in sort order, in whichever thread, then holds again.
 export function runOneBlock(live: LiveRun): void {
   const { state } = live;
   state.blocksAllowed = 1;
@@ -40,7 +40,7 @@ export function runOneBlock(live: LiveRun): void {
   let thread = nextThread(state);
   while (thread !== undefined && state.blocksAllowed === 1 && !triedThreads.has(thread)) {
     triedThreads.add(thread);
-    // Its sounds happen right away: Step moves the offset, never run time (07 §4.4).
+    // Its sounds happen right away: Step moves the offset, never run time.
     live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS - thread.time;
     freezeAtRunTime(live, thread.time);
     runThread(state, thread);
@@ -56,8 +56,8 @@ function runSlowStep(live: LiveRun, slowSeconds: number): void {
   runOneBlock(live);
 }
 
-// Finish once nothing is left to run or listen for, and the last booked moment is heard (06 §3).
-// Heard means out of the speakers, so the last drawing is due too (07 §5).
+// Finish once nothing is left to run or listen for, and the last booked moment is heard.
+// Heard means out of the speakers, so the last drawing is due too.
 export function finishIfDone(live: LiveRun): void {
   const { state } = live;
   if (live.status === 'stopped' || state.threads.size > 0 || isListening(state)) return;

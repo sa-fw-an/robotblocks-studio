@@ -1,7 +1,7 @@
 import type { ExampleProject } from '@rbs/app';
 import exampleList from '../../examples/examples.json' with { type: 'json' };
 
-// Each example file loads only when it is picked, so the examples add nothing to the app's start (10 §3.2).
+// Each example file loads only when it is picked, so the examples add nothing to the app's start.
 const exampleFiles = import.meta.glob<string>(
   ['../../examples/*.json', '!../../examples/examples.json'],
   { query: '?raw', import: 'default' },

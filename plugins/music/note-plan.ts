@@ -15,7 +15,7 @@ import { pitchShiftOf } from './pitch-shift';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
-// Sounds people can't hear are not played; the thread still keeps its timing (07 §8).
+// Sounds people can't hear are not played; the thread still keeps its timing.
 const LOWEST_HEARD_HZ = 20;
 const HIGHEST_HEARD_HZ = 20_000;
 const LOWEST_VOLUME = 0;
@@ -95,7 +95,7 @@ function glideOf(
   return { fromRatio: fromHz / first.hz, seconds: secondsFor(glide.length, bpm) };
 }
 
-// Each drum plays at its own volume from `set-drum-volume`, else at the thread's volume (11 §5.6).
+// Each drum plays at its own volume from `set-drum-volume`, else at the thread's volume.
 function drumVolumesOf(thread: MusicThreadMemory, drums: PlannedNote['drums'], volume: number) {
   return Object.fromEntries(drums.map(({ drum }) => [drum, thread.drumVolumes[drum] ?? volume]));
 }

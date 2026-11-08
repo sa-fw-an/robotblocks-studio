@@ -27,7 +27,7 @@ function numberProblem(rules: SlotRules, number: number, findText: FindText): st
   return undefined;
 }
 
-/** Says, in friendly words, which slot rule the value breaks, or gives undefined when it keeps them all (04 §5.3). */
+/** Says, in friendly words, which slot rule the value breaks, or gives undefined when it keeps them all. */
 export function findRuleProblem(
   rules: SlotRules,
   value: PlainValue,

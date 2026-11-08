@@ -35,7 +35,7 @@ function TupletCounts({ words, makeTuplet }: TupletCountsProps) {
 
 type NoteActionsProps = { api: PluginApi; picked: PickedNote; say: (words: string) => void };
 
-/** The picked note's buttons in the toolbar: Tie, as T does, and Tuplet…, which offers how many notes, as the digit keys do. So a phone can tie and make tuplets without a keyboard (11 §6.4). */
+/** The picked note's buttons in the toolbar: Tie, as T does, and Tuplet…, which offers how many notes, as the digit keys do. So a phone can tie and make tuplets without a keyboard. */
 export function NoteActions({ api, picked, say }: NoteActionsProps) {
   const [isTupletOpen, setIsTupletOpen] = useState(false);
   const keeper = findScoreKeeper(api);

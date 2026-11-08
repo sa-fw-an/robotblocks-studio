@@ -1,4 +1,4 @@
-/* The Sampler tool. Colours come only from the theme's CSS variables (09 §8). */
+/* The Sampler tool. Colours come only from the theme's CSS variables. */
 
 .sampler-tool p {
   margin: 0;
@@ -41,7 +41,7 @@
   color: var(--ui-muted);
 }
 
-/* The file input itself is hidden; its label is the button people press, drawn like the tool's buttons (09 §6.4). */
+/* The file input itself is hidden; its label is the button people press, drawn like the tool's buttons. */
 .sampler-upload {
   display: inline-flex;
   align-items: center;
@@ -71,7 +71,7 @@
   outline-offset: 1px;
 }
 
-/* The tuner and the cents slider, framed like the Timbre tool's parts (09 §6.4). */
+/* The tuner and the cents slider, framed like the Timbre tool's parts. */
 .sampler-tuning {
   display: grid;
   gap: 0.5rem;

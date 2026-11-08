@@ -18,7 +18,7 @@ Blocks that build blocks while the program runs. Its palette is called "Program"
 - `move-block` moves a loose stack in the workspace.
 - `delete-block` deletes a block and everything below it and inside it.
 
-Blocks are found by id, never by place (04 §11.5). Every change is one edit step, and the engine
+Blocks are found by id, never by place. Every change is one edit step, and the engine
 groups one run's steps into one undo step, "Changes made while running". A running block can't
 be deleted or unhooked, and a run makes at most 5,000 edits. A headless render, like an export,
 edits a throwaway copy of the project.

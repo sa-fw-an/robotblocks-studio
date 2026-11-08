@@ -1,7 +1,7 @@
 import type { ColorDefaults } from '@rbs/plugin-api';
 import type { StageColor } from './services';
 
-// The default colour for the palette, the light theme's graphics blue. Each theme has its own table (04 §9).
+// The default colour for the palette, the light theme's graphics blue. Each theme has its own table.
 export default {
   stage: '#92A9FF',
 } satisfies ColorDefaults;

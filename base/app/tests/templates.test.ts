@@ -49,7 +49,7 @@ async function wavesEntries(contents: PluginContents, isShown = SHOW_ALL) {
   return (waves?.entries ?? []).map((entry) => `${entry.kind} ${entry.fullName}`);
 }
 
-test('a template sits on its palette right after its top block (04 §11.2)', async () => {
+test('a template sits on its palette right after its top block', async () => {
   expect(await wavesEntries(withTemplates(FAR_SWIM))).toEqual([
     'block sea.start',
     'block sea.swim',

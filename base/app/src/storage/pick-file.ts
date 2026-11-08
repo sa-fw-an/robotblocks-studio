@@ -2,7 +2,7 @@ import type { ListedOpener } from '@rbs/kernel';
 import { findFilePickers, unlessCancelled } from './file-pickers';
 import type { FilePickers } from './file-pickers';
 
-/** Our own project file endings: save files, and plain project data (05 §7). */
+/** Our own project file endings: save files, and plain project data. */
 export const PROJECT_ENDINGS: readonly string[] = ['.rbs', '.json'];
 
 /** The endings the open pickers offer: our projects', then every ending the plugins' file openers read. */
@@ -11,7 +11,7 @@ export function listOpenEndings(openers: readonly ListedOpener[]): string[] {
   return [...new Set([...PROJECT_ENDINGS, ...openerEndings])];
 }
 
-/** A picked file. Where the browser has file pickers, `handle` lets Save write back to it (10 §8). */
+/** A picked file. Where the browser has file pickers, `handle` lets Save write back to it. */
 export type PickedFile = { file: File; handle: FileSystemFileHandle | undefined };
 
 // The browser's plain file picker, for browsers without the newer pickers (Safari, Firefox).

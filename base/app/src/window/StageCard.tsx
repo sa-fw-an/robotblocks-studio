@@ -16,15 +16,15 @@ import { useStageMemory } from './use-stage-memory';
 import type { UserSettings } from './user-settings';
 import './stage-card.css';
 
-// A tablet in portrait docks the card across the top of the workspace (09 §4).
+// A tablet in portrait docks the card across the top of the workspace.
 const DOCKED_QUERY = '(max-width: 1023px) and (orientation: portrait)';
 // Used when a stage piece gives no aspect ratio of its own.
 const DEFAULT_STAGE_RATIO = 4 / 3;
 
 type StageCardProps = { pieces: PlacedPiece[]; parts: PieceParts; userSettings: UserSettings };
 
-// The ratio is a CSS variable, so the card and the full-screen letterbox both keep it (09 §4.1).
-// The card's CSS keeps it above the workspace buttons too (09 §3.3).
+// The ratio is a CSS variable, so the card and the full-screen letterbox both keep it.
+// The card's CSS keeps it above the workspace buttons too.
 type CardStyle = CSSProperties & { '--rbs-stage-ratio': number; '--rbs-buttons-room': string };
 
 function cardStyle(ratio: number, place: CardPlace | undefined): CardStyle {
@@ -40,7 +40,7 @@ type StageBodyProps = {
   parts: PieceParts;
 };
 
-// The piece stays on the page while the card is hidden, so its drawing is kept (09 §4.1).
+// The piece stays on the page while the card is hidden, so its drawing is kept.
 function StageBody({ chosen, tabId, isHidden, parts }: StageBodyProps): ReactNode {
   return (
     <div className="rbs-stage-body" hidden={isHidden}>
@@ -56,7 +56,7 @@ function StageBody({ chosen, tabId, isHidden, parts }: StageBodyProps): ReactNod
   );
 }
 
-// The card's height follows its width, because the stage keeps its aspect ratio (09 §4.1).
+// The card's height follows its width, because the stage keeps its aspect ratio.
 function useStageFit(ratio: number) {
   return useCallback(
     (card: HTMLElement, place: CardPlace) => {
@@ -72,7 +72,7 @@ type ShownCardProps = StageCardProps & {
   choose: (placed: PlacedPiece) => void;
   memory: StageCardMemory;
   remember: (next: StageCardMemory) => void;
-  // Docked on a portrait tablet, or filling the Stage tab on a phone: it can't move (09 §4).
+  // Docked on a portrait tablet, or filling the Stage tab on a phone: it can't move.
   isFixed: boolean;
   // On a phone the stage has its own tab, so there is nothing to hide it from.
   canHide: boolean;
@@ -100,7 +100,7 @@ function ShownCard(props: ShownCardProps): ReactNode {
       className="rbs-card rbs-stage-card"
       data-rbs-target="stage"
       data-mode={memory.mode}
-      // A failed block behind the card counts as out of view (08 §12). Full screen and a phone's Stage tab hide all blocks.
+      // A failed block behind the card counts as out of view. Full screen and a phone's Stage tab hide all blocks.
       data-covers-blocks={memory.mode !== 'full' && props.canHide ? '' : undefined}
       aria-label={parts.findText('window.spaces.stage')}
       data-space
@@ -120,15 +120,15 @@ function ShownCard(props: ShownCardProps): ReactNode {
   );
 }
 
-/** The stage card: the stage pieces in a card over the workspace that moves, resizes, goes full screen or hides (09 §3.3, §4.1). */
+/** The stage card: the stage pieces in a card over the workspace that moves, resizes, goes full screen or hides. */
 export function StageCard(props: StageCardProps): ReactNode {
   const size = useLayoutSize();
   const isDocked = useMediaQuery(DOCKED_QUERY);
   const [memory, remember] = useStageMemory(props.userSettings, size);
-  // The lowest order is the first tab and the default one (09 §3.2).
+  // The lowest order is the first tab and the default one.
   const [chosenName, setChosenName] = useState(props.pieces[0]?.fullName);
   const chosen = props.pieces.find((placed) => placed.fullName === chosenName) ?? props.pieces[0];
-  // With no stage piece the card is not shown (09 §3.2).
+  // With no stage piece the card is not shown.
   if (chosen === undefined) return null;
   return (
     <ShownCard

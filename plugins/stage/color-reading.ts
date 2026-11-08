@@ -3,7 +3,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { colorFromHex } from './color-model';
 import type { StageColor } from './services';
 
-// A hue on its own gets a new turtle's shade and grey, so `set color 70` looks as lessons expect (11 §5.3).
+// A hue on its own gets a new turtle's shade and grey, so `set color 70` looks as lessons expect.
 const HUE_SHADE = 50;
 const HUE_GREY = 100;
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
@@ -39,7 +39,7 @@ function isColorObject(value: PlainValue): value is StageColor {
   return typeof hue === 'number' && typeof shade === 'number' && typeof grey === 'number';
 }
 
-// A number is a hue, text is read as typed, a colour value is kept (04 §6.1).
+// A number is a hue, text is read as typed, a colour value is kept.
 /** Reads any value as a colour, or gives undefined when it isn't one. */
 export function readColor(value: PlainValue): StageColor | undefined {
   if (typeof value === 'number') return colorFromHue(value);

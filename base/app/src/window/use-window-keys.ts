@@ -20,13 +20,13 @@ export type WindowKeyParts = {
   project: ProjectSource;
   announcer: Pick<Announcer, 'announce'>;
   findText: FindText;
-  // Keys nothing else used go to plugins as base messages, like a sensors plugin's key blocks (11 §6.3).
+  // Keys nothing else used go to plugins as base messages, like a sensors plugin's key blocks.
   messages: Pick<Kernel['messages'], 'send'>;
   userSettings: Pick<UserSettings, 'read' | 'change'>;
   files: Pick<FileActions, 'save' | 'open'>;
 };
 
-// Arriving in the workspace says how many blocks it holds, like "Workspace, 12 blocks" (09 §13.1).
+// Arriving in the workspace says how many blocks it holds, like "Workspace, 12 blocks".
 // Other spaces are read by their name as they take focus.
 function announceSpace(workspace: HTMLElement | undefined, parts: WindowKeyParts): void {
   if (workspace?.id !== 'rbs-workspace') return;
@@ -84,13 +84,13 @@ function doAction(action: WindowKeyAction, parts: WindowKeyParts, root: HTMLElem
   }
 }
 
-// A key nothing else used is news for plugins; they turn it into a trigger at the horizon (06 §6.1).
+// A key nothing else used is news for plugins; they turn it into a trigger at the horizon.
 function tellPlugins(event: KeyboardEvent, parts: WindowKeyParts, name: string): void {
   if (!isKeyForPlugins(event)) return;
   parts.messages.send(name, { key: event.key, code: event.code });
 }
 
-/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused (09 §5, §7.1). */
+/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused. */
 export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: WindowKeyParts): void {
   const { run, engine, project, announcer, findText, messages, userSettings, files } = parts;
   useEffect(() => {

@@ -7,16 +7,16 @@ import type { FindText } from '../find-text';
 export type UpdatePromptProps = {
   /** A new version is downloaded and waiting. */
   isUpdateReady: boolean;
-  /** A file this version needs is gone from the host after a deploy (10 §6.3). */
+  /** A file this version needs is gone from the host after a deploy. */
   isFileMissing: boolean;
   isRunning: boolean;
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
-  /** Stops the run, saves, then reloads into the new version (10 §6.2). */
+  /** Stops the run, saves, then reloads into the new version. */
   onReload: () => void;
 };
 
-/** "A new version is ready. Reload when you're done?" It waits while a program runs, and never reloads by itself (10 §6). */
+/** "A new version is ready. Reload when you're done?" It waits while a program runs, and never reloads by itself. */
 export function UpdatePrompt(props: UpdatePromptProps) {
   const { findText } = props;
   const [isClosed, setIsClosed] = useState(false);
@@ -24,7 +24,7 @@ export function UpdatePrompt(props: UpdatePromptProps) {
   const words = findText(props.isFileMissing ? 'storage.updateNeeded' : 'storage.updateReady');
   useAnnounceOnce(isShown, words, props.announcer);
   if (!isShown) return null;
-  // A missing file means this version can't go on, so then there is no Later (10 §6.3).
+  // A missing file means this version can't go on, so then there is no Later.
   const later = {
     words: findText('storage.later'),
     press: () => {

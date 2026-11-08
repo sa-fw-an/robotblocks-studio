@@ -1,10 +1,10 @@
 import type { PlainObject, PlainValue } from './plain-value';
 import type { BlockId } from './project';
 
-/** A thread's id: 1, 2, 3… in the order threads were made in this run, never reused (06 §4). */
+/** A thread's id: 1, 2, 3… in the order threads were made in this run, never reused. */
 export type ThreadId = number;
 
-/** What a block may know about its own thread (06 §4). */
+/** What a block may know about its own thread. */
 export type ThreadInfo = {
   id: ThreadId;
   name: string;
@@ -15,10 +15,10 @@ export type ThreadInfo = {
   home: BlockId;
 };
 
-/** Whether a program is running now (06 §11). */
+/** Whether a program is running now. */
 export type RunState = 'stopped' | 'running' | 'paused';
 
-/** A running thread as the Status tool and ensemble see it (06 §5.1, 11 §6.1). */
+/** A running thread as the Status tool and ensemble see it. */
 export type ThreadStatus = ThreadInfo & {
   // The run time it has reached, in seconds.
   time: number;
@@ -26,19 +26,19 @@ export type ThreadStatus = ThreadInfo & {
   fields: Record<string, PlainValue>;
 };
 
-/** A plain value a block returns to cut a mouth short, like `'break'` or `{ return: 5 }` (06 §7.2). */
+/** A plain value a block returns to cut a mouth short, like `'break'` or `{ return: 5 }`. */
 export type Signal = string | PlainObject;
 
-/** What a paused block hands the engine through `yield*`. Blocks never make one; only the engine reads it (06 §7). */
+/** What a paused block hands the engine through `yield*`. Blocks never make one; only the engine reads it. */
 export type Pause = { kind: 'until'; time: number } | { kind: 'threads'; ids: readonly ThreadId[] };
 
-/** A run that may pause: call it with `yield*` (06 §7.1). */
+/** A run that may pause: call it with `yield*`. */
 export type MayPause<Result> = Generator<Pause, Result, unknown>;
 
 // A run that never pauses has no `yield`, and lint bans a generator without one, so it may return straight away.
-/** What a block's run gives back: its result now, or a generator to call with `yield*` if it may pause (06 §7.1). */
+/** What a block's run gives back: its result now, or a generator to call with `yield*` if it may pause. */
 export type RunResult<Result> = Result | MayPause<Result>;
 
 // A run with no `return` gives back void, so both forms are allowed.
-/** What a Command, Holder or End block's run gives back: a signal, or nothing (06 §7.2). */
+/** What a Command, Holder or End block's run gives back: a signal, or nothing. */
 export type SignalRun = RunResult<Signal | undefined> | RunResult<void>;

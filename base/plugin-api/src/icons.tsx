@@ -30,12 +30,12 @@ const ICON_PATHS = {
   blocks: 'M4 5h10v5H4zM4 14h16v5H4z',
   stage: 'M3 5h18v14H3zM7 15l3-4 3 3 2-2 3 3',
   panels: 'M3 4h18v16H3zM15 4v16',
-  // The tool window's own buttons (09 §6.2).
+  // The tool window's own buttons.
   rollUp: 'M6 15l6-6 6 6',
   rollDown: 'M6 9l6 6 6-6',
   maximize: 'M5 5h14v14H5z',
   restore: 'M8 8h11v11H8zM5 16V5h11',
-  // A tool names one of these as its icon; a name not here shows the plain tool icon (03 §4.1).
+  // A tool names one of these as its icon; a name not here shows the plain tool icon.
   tool: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',
   grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
   ruler: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4',
@@ -49,7 +49,7 @@ const ICON_PATHS = {
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
-  // A palette names one of these, or any icon above, to show beside its name (08 §5).
+  // A palette names one of these, or any icon above, to show beside its name.
   loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
   bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
   box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
@@ -104,7 +104,7 @@ const ICON_PATHS = {
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
 };
 
-/** Whether a name is one of the window's icons, like the icon a tool names (03 §4.1). */
+/** Whether a name is one of the window's icons, like the icon a tool names. */
 export function isIconName(name: string | undefined): name is IconName {
   return name !== undefined && name in ICON_PATHS;
 }
@@ -138,7 +138,7 @@ type IconButtonProps = {
   isDisabled?: boolean;
 };
 
-/** A button that shows only an icon. Its words show as a tip on hover and on keyboard focus (09 §11.2). */
+/** A button that shows only an icon. Its words show as a tip on hover and on keyboard focus. */
 export function IconButton({
   icon,
   label,

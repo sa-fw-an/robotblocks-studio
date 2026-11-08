@@ -42,7 +42,7 @@ export function paintEndPicture(
   paintSpritesOnTop(frame, picture.sprites, findImage, { runTime, isMotionReduced: false });
 }
 
-/** The `stage.picture` service, for picture exporters (11 §6.2). */
+/** The `stage.picture` service, for picture exporters. */
 export function makePictureService(api: PluginApi): StagePictureService {
   return {
     colorToCss,

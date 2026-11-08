@@ -22,9 +22,9 @@ export type ShownTool = { open: OpenTool; definition: ToolDefinition; api: Plugi
 type ToolFrameProps = ToolFrameParts & {
   shown: ShownTool;
   mode: ToolWindowMode;
-  // Stacked by z-index, so a window never moves in the page and keeps its focus (09 §6.2).
+  // Stacked by z-index, so a window never moves in the page and keeps its focus.
   layer: number;
-  // On a phone only the top sheet shows (09 §14).
+  // On a phone only the top sheet shows.
   isHidden: boolean;
   memory: ToolMemory;
   place: ToolPlace;
@@ -33,7 +33,7 @@ type ToolFrameProps = ToolFrameParts & {
 
 type Frame = ReturnType<typeof useToolFrame>;
 
-// What the tool's view may do with its own window (09 §6.2).
+// What the tool's view may do with its own window.
 function makeToolWindow(props: ToolFrameProps): ToolWindow {
   const { store, userSettings, shown, mode } = props;
   const { tool, openedFrom } = shown.open;
@@ -142,7 +142,7 @@ function FrameInside(props: ToolFrameProps & { frame: Frame; titleId: string }):
   );
 }
 
-/** One tool window: floating, docked or a phone sheet. A dialog that takes focus when it opens, closes on Escape and gives focus back (09 §6). */
+/** One tool window: floating, docked or a phone sheet. A dialog that takes focus when it opens, closes on Escape and gives focus back. */
 export function ToolFrame(props: ToolFrameProps): ReactNode {
   const { store, shown, mode } = props;
   const { tool } = shown.open;

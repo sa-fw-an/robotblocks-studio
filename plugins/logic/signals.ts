@@ -1,7 +1,7 @@
 import type { Signal, Value } from '@rbs/plugin-api';
 import { isValue } from './values';
 
-// `stop` gives this signal: it leaves the loop or action it is in (06 §7.2).
+// `stop` gives this signal: it leaves the loop or action it is in.
 export const BREAK = 'break';
 
 export function readReturnValue(signal: Signal | undefined): Value | undefined {

@@ -31,7 +31,7 @@ export type LiveLoopEnd = {
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
-  // Counted from 1, in the order the threads started (06 §5).
+  // Counted from 1, in the order the threads started.
   id: number;
   // The name of its Start block; empty when it has none.
   name: string;
@@ -55,7 +55,7 @@ export type LiveScore = {
   threads: LiveThread[];
   startedCount: number;
   isRunOver: boolean;
-  // Their notes show dashed until the next Play plays them for real (11 §6.4).
+  // Their notes show dashed until the next Play plays them for real.
   changedBlocks: Set<BlockId>;
 };
 
@@ -64,7 +64,7 @@ export function makeScore(): LiveScore {
   return { threads: [], startedCount: 0, isRunOver: true, changedBlocks: new Set() };
 }
 
-// The engine starts a run's first threads just before it sends `run.started` (06 §3), so the
+// The engine starts a run's first threads just before it sends `run.started`, so the
 // score empties at whichever comes first after the last run ended.
 function startRunIfOver(score: LiveScore): void {
   if (!score.isRunOver) return;
@@ -167,7 +167,7 @@ function hearLoopEnd(score: LiveScore, message: SentMessage): void {
   });
 }
 
-// Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
+// Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.
 function hearThreadStart(score: LiveScore, message: SentMessage): void {
   startRunIfOver(score);
   score.startedCount += 1;
@@ -176,7 +176,7 @@ function hearThreadStart(score: LiveScore, message: SentMessage): void {
   thread.stack = readThreadStack(message.data);
 }
 
-// Stop leaves the score on screen until the next Play (11 §6.4).
+// Stop leaves the score on screen until the next Play.
 function hearRunEnd(score: LiveScore): void {
   score.isRunOver = true;
 }
@@ -195,7 +195,7 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   'logic.loopEnded': hearLoopEnd,
 };
 
-/** The messages the Live score listens to (11 §6.4). */
+/** The messages the Live score listens to. */
 export const HEARD_MESSAGES = Object.keys(HEARERS);
 
 /** Adds what one message says to the score. A new run empties it. */

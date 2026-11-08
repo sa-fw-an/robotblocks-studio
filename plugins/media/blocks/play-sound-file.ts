@@ -4,7 +4,7 @@ import type { MediaService } from '../media-state';
 
 // The volume a sound file plays at, the same 0 to 100 numbers the volume blocks use.
 const FILE_VOLUME = 50;
-// A hit's length only matters for a stolen voice; a sound file always plays to its end (07 §9.1).
+// A hit's length only matters for a stolen voice; a sound file always plays to its end.
 const FILE_LENGTH = 1;
 
 export default defineBlock({

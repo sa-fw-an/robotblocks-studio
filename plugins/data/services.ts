@@ -1,6 +1,6 @@
 import type { BlockCtx, BlockId, PlainValue, Value } from '@rbs/plugin-api';
 
-/** The `data` service: the heaps, for other plugins' blocks, and saving and loading files for data's own blocks (11 §6.3). */
+/** The `data` service: the heaps, for other plugins' blocks, and saving and loading files for data's own blocks. */
 export type DataService = {
   /** The entry at this place, counting from 1, in the heap of another stack's thread. */
   readHeapEntry(ctx: BlockCtx, stack: BlockId, index: number): Value;

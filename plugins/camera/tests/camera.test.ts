@@ -126,7 +126,7 @@ test('a run that finishes by itself lets go of the camera', async () => {
   const world = await openCamera();
 
   world.kernel.messages.send('run.finished', {});
-  await Promise.resolve(); // Messages arrive after the current step (03 §7).
+  await Promise.resolve(); // Messages arrive after the current step.
 
   expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
 });

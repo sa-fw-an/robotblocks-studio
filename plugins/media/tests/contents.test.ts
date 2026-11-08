@@ -14,7 +14,7 @@ test('main.ts lists every block file, each under its own file name', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
 });
 
-test('"every block in 11 §6.3 exists": the media blocks, with show and costume', () => {
+test('every media block exists: the media blocks, with show and costume', () => {
   expect(blocks.map((block) => [block.name, block.shape])).toEqual([
     ['image', 'value'],
     ['show', 'command'],

@@ -15,7 +15,7 @@ and record them into note blocks.
   key, each `drums.play-drum` a drum key and each `music.hertz` a key at that frequency. Piano keys
   go low to high, then drum keys, then hertz keys low to high; each key shows once. So a mouth
   holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
-  gives no key (04 §11.4).
+  gives no key.
 - With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
   C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
   The keys scroll sideways on a narrow screen. Keys and recorded notes are named as they are

@@ -5,7 +5,7 @@ import type { StagePointerEvent, StagePointerService } from '../stage/services';
 import { keyCodeOf } from './key-codes';
 import type { SensorState } from './sensor-state';
 
-// A turtle's sprite id is `turtle.` and its stack's top block id (11 §6.3).
+// A turtle's sprite id is `turtle.` and its stack's top block id.
 const TURTLE_SPRITE = 'turtle.';
 
 // Which of this plugin's triggers each pointer event on a turtle starts.
@@ -40,12 +40,12 @@ function hearPointer(api: PluginApi, event: StagePointerEvent): void {
   if (event.kind === 'click') api.engine.trigger('sensors.stageClicked', {});
   const stack = turtleStackOf(event.sprite);
   if (stack === undefined) return;
-  // The event's stack runs as the turtle under the pointer, as `listen` does (06 §6.1).
+  // The event's stack runs as the turtle under the pointer, as `listen` does.
   const turtle = turtleNameOf(api, stack);
   api.engine.trigger(TURTLE_TRIGGERS[event.kind], { turtle }, { home: stack });
 }
 
-/** Turns key presses and the pointer on the stage into this plugin's outside triggers (06 §6.1). Gives back a stop. */
+/** Turns key presses and the pointer on the stage into this plugin's outside triggers. Gives back a stop. */
 export function listenOutside(api: PluginApi, state: SensorState): () => void {
   api.messages.on('app.keyPressed', (message) => {
     const key = readKey(message);

@@ -28,11 +28,11 @@ export type MyProjectsProps = {
   storage: ProjectStorage;
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
-  /** Called after a project opens, merges or a new one starts, with what the open check found (05 §6). */
+  /** Called after a project opens, merges or a new one starts, with what the open check found. */
   onOpened: (problems: OpenProblem[]) => void;
   /** Where a merged project's blocks go: beside the open project's blocks, not on them. */
   mergeSpot: () => Position;
-  /** The plugins' file openers, for files that aren't our projects (05 §11.3). */
+  /** The plugins' file openers, for files that aren't our projects. */
   registry: Pick<Registry, 'fileOpeners'>;
   /** Where the file openers' own lines are shown. */
   openReport: Pick<OpenReport, 'showPluginLines'>;
@@ -74,7 +74,7 @@ function BackupButtons(props: {
   );
 }
 
-// The project as it was before an upgrade, as a save file, so it can still open in an older app (05 §8.1).
+// The project as it was before an upgrade, as a save file, so it can still open in an older app.
 async function downloadOldVersion(storage: ProjectStorage, findText: FindText, id: string) {
   const file = await storage.upgradeBackupFile(id, findText('storage.untitled'));
   downloadFile(file.fileName, file.bytes, 'application/zip');
@@ -136,7 +136,7 @@ type OpenFileButtonProps = {
   open: (picked: PickedFile) => void;
 };
 
-// Where the browser has file pickers, the picker keeps the file, so Save can write back to it (10 §8).
+// Where the browser has file pickers, the picker keeps the file, so Save can write back to it.
 function OpenFileButton({ findText, endings, open }: OpenFileButtonProps) {
   const label = findText('storage.openFile');
   async function pick(): Promise<void> {
@@ -190,7 +190,7 @@ function openingActions(asking: Asking, attempt: Attempt) {
   };
 }
 
-/** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups (09 §5, 05 §11.2). */
+/** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups. */
 export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
   const { listed, pendingChoice, problemText, choose, attempt } = useMyProjects(props);

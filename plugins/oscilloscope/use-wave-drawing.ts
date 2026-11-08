@@ -6,7 +6,7 @@ import { wavePoints } from './wave-points';
 
 const LINE_WIDTH = 2;
 
-// A canvas needs real colours, so it reads the theme's CSS variables at draw time (09 §8).
+// A canvas needs real colours, so it reads the theme's CSS variables at draw time.
 function themeColor(canvas: HTMLCanvasElement, variable: string): string {
   return getComputedStyle(canvas).getPropertyValue(variable);
 }

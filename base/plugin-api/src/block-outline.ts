@@ -18,10 +18,10 @@ import {
   VALUE_CORNER_RADIUS,
 } from './block-geometry';
 
-/** A dent in the right edge where a slot's value plugs in: round for a yes/no slot (04 §9.1). */
+/** A dent in the right edge where a slot's value plugs in: round for a yes/no slot. */
 export type SocketKind = 'plain' | 'round';
 
-/** The sizes the outline is drawn from. Sizes in, path out: it knows nothing about what a block does (08 §4.1). */
+/** The sizes the outline is drawn from. Sizes in, path out: it knows nothing about what a block does. */
 export type OutlinePlan = {
   shape: Shape;
   // The block's own width, without what sits in its slots. A Value's plug is inside it, on the left.
@@ -50,7 +50,7 @@ function tab(x: number): string {
   return `H ${x + NOTCH_WIDTH} v ${NOTCH_DEPTH} h ${-NOTCH_WIDTH} v ${-NOTCH_DEPTH}`;
 }
 
-// The T-shaped dent going down the right edge at `right`, centred on its row (04 §9.1).
+// The T-shaped dent going down the right edge at `right`, centred on its row.
 function socket(right: number, top: number, kind: SocketKind): string {
   const middle = top + ROW_HEIGHT / 2;
   if (kind === 'round') {
@@ -65,7 +65,7 @@ function socket(right: number, top: number, kind: SocketKind): string {
   ].join(' ');
 }
 
-// The last mouth is closed by a short foot; a mouth with another below it, by a bar as wide as the block (04 §9.1).
+// The last mouth is closed by a short foot; a mouth with another below it, by a bar as wide as the block.
 function mouth(right: number, space: { top: number; bottom: number }, barRight: number): string {
   const inside = ARM_WIDTH + MOUTH_CORNER_RADIUS;
   return [
@@ -93,7 +93,7 @@ function rightEdge(plan: OutlinePlan): string {
   return [...sockets, ...mouths].join(' ');
 }
 
-// A Start has a pointed cap above its notch and nothing above it; the others have the notch (04 §4).
+// A Start has a pointed cap above its notch and nothing above it; the others have the notch.
 function topEdge(plan: OutlinePlan): string {
   const right = plan.bodyWidth;
   if (plan.shape === 'start') {
@@ -104,7 +104,7 @@ function topEdge(plan: OutlinePlan): string {
   return `M 0 ${CORNER_RADIUS} ${corner(CORNER_RADIUS, 0)} ${notch(NOTCH_X)} H ${right - CORNER_RADIUS} ${corner(right, CORNER_RADIUS)}`;
 }
 
-// Start and End end in a point under the notch, so nothing can go below them (04 §4).
+// Start and End end in a point under the notch, so nothing can go below them.
 function bottomEdge(plan: OutlinePlan): string {
   const hasPoint = plan.shape === 'start' || plan.shape === 'end';
   const bottom = hasPoint ? plan.height - END_POINT_DEPTH : plan.height;
@@ -115,7 +115,7 @@ function bottomEdge(plan: OutlinePlan): string {
   return `V ${bottom - CORNER_RADIUS} ${corner(right - CORNER_RADIUS, bottom)} ${middle} H ${CORNER_RADIUS} ${corner(0, bottom - CORNER_RADIUS)} Z`;
 }
 
-// The plug going up the left edge at x = PLUG_WIDTH: a T for a Value, a round nose for a Yes/No (04 §9.1).
+// The plug going up the left edge at x = PLUG_WIDTH: a T for a Value, a round nose for a Yes/No.
 function plug(shape: Shape): string {
   const middle = ROW_HEIGHT / 2;
   if (shape === 'yes-no') {
@@ -134,7 +134,7 @@ function valueCorner(x: number, y: number): string {
   return `A ${VALUE_CORNER_RADIUS} ${VALUE_CORNER_RADIUS} 0 0 1 ${x} ${y}`;
 }
 
-// Values and value boxes have softly rounded corners, smaller than a block's (04 §9.1).
+// Values and value boxes have softly rounded corners, smaller than a block's.
 function valueOutline(plan: OutlinePlan): string {
   const { bodyWidth: right, height: bottom } = plan;
   const radius = VALUE_CORNER_RADIUS;
@@ -147,7 +147,7 @@ function valueOutline(plan: OutlinePlan): string {
   ].join(' ');
 }
 
-/** Draws a block's outline as one SVG path, from its shape and sizes (08 §4.1). */
+/** Draws a block's outline as one SVG path, from its shape and sizes. */
 export function drawOutline(plan: OutlinePlan): string {
   if (plan.shape === 'value' || plan.shape === 'yes-no') return valueOutline(plan);
   return `${topEdge(plan)} ${rightEdge(plan)} ${bottomEdge(plan)}`;

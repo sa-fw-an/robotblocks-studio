@@ -38,7 +38,7 @@ function nameFromFile(fileName: string): string {
   return fileName.replace(FILE_ENDING, '').replace(/[-_]+/g, ' ').trim();
 }
 
-// Only JSON.parse reads the text: nothing in it is ever run (05 §12). A checked boundary.
+// Only JSON.parse reads the text: nothing in it is ever run. A checked boundary.
 function parseJson(text: string): PlainValue | undefined {
   try {
     return JSON.parse(text) as PlainValue;

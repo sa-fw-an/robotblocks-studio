@@ -23,7 +23,7 @@ function undoChange(old: RulerState): RulerState {
   return before === undefined ? old : { rulers: before, history: old.history.slice(0, -1) };
 }
 
-// One click is one edit step, so one undo takes every block it wrote back (05 §4.3).
+// One click is one edit step, so one undo takes every block it wrote back.
 function saveRulers(
   api: PluginApi,
   rulers: Ruler[],

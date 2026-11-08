@@ -149,7 +149,7 @@ test('a plugin that adds two blocks with one name is switched off', async () => 
   expect(kernel.registry.blocks.size).toBe(0);
 });
 
-test("a block may sit in a palette of a plugin it needs, like a tool block in the tools' palette (03 §5)", async () => {
+test("a block may sit in a palette of a plugin it needs, like a tool block in the tools' palette", async () => {
   const toolBlock = { name: 'net-maker', palette: 'sea.waves', shape: 'command' } as const;
   const catalog = [
     makePlugin('sea'),
@@ -170,7 +170,7 @@ test("a block in the palette of a plugin it doesn't need is switched off with it
   expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
 });
 
-test('a template may use blocks of a plugin it needs, and sit in its palette (04 §11.2)', async () => {
+test('a template may use blocks of a plugin it needs, and sit in its palette', async () => {
   const template = {
     name: 'net-in-wave',
     palette: 'sea.waves',

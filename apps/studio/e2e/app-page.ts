@@ -28,13 +28,13 @@ export async function openApp(page: Page, path = '/'): Promise<void> {
   await expect(workspace(page)).toBeVisible();
 }
 
-/** Opens Settings and presses one of its project actions, like "My projects…" (09 §5). */
+/** Opens Settings and presses one of its project actions, like "My projects…". */
 export async function chooseProjectAction(page: Page, name: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
-/** Turns plugins on in Plugins and presets, saying Yes when one needs another (03 §11.1). One already on stays on. */
+/** Turns plugins on in Plugins and presets, saying Yes when one needs another. One already on stays on. */
 export async function turnOnPlugins(page: Page, titles: readonly string[]): Promise<void> {
   await chooseProjectAction(page, 'Plugins and presets…');
   const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
@@ -56,7 +56,7 @@ export function politeWords(page: Page): Promise<string> {
   return page.getByRole('status').first().innerText();
 }
 
-/** Chooses a language in Settings, as a user would. The new words show once their file has arrived (10 §3.2). */
+/** Chooses a language in Settings, as a user would. The new words show once their file has arrived. */
 export async function chooseLanguage(page: Page, language: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
@@ -67,7 +67,7 @@ export async function chooseLanguage(page: Page, language: string): Promise<void
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
 
-// Opening over a project with blocks asks "Replace or merge?" (05 §11); the helpers below replace, as opening did before.
+// Opening over a project with blocks asks "Replace or merge?"; the helpers below replace, as opening did before.
 // The question shows at once, or the dialog it was opened from closes, or another question shows.
 async function replaceIfAsked(page: Page, openedFrom: Locator): Promise<void> {
   const question = page.getByRole('alertdialog', { name: 'Replace or merge?' });
@@ -100,13 +100,13 @@ export async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.keyboard.press('Escape');
 }
 
-/** Checks Settings has closed and given focus back to its button (09 §7.1). */
+/** Checks Settings has closed and given focus back to its button. */
 export async function expectSettingsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
 }
 
-/** Takes Chrome's file pickers away, which Playwright can't answer, so files go up and down as in Safari and Firefox (10 §8). */
+/** Takes Chrome's file pickers away, which Playwright can't answer, so files go up and down as in Safari and Firefox. */
 export async function withoutFilePickers(page: Page): Promise<void> {
   await page.evaluate(() => {
     Object.assign(window, { showOpenFilePicker: undefined, showSaveFilePicker: undefined });
@@ -188,7 +188,7 @@ async function walkToPalette(page: Page, palette: Locator): Promise<void> {
   throw new Error('The keys never reached the palette');
 }
 
-/** With the keyboard alone: F6 to the palette bar, Tab into the tree, then open only this palette and go to its first block (09 §13.1). */
+/** With the keyboard alone: F6 to the palette bar, Tab into the tree, then open only this palette and go to its first block. */
 export async function choosePaletteWithKeys(page: Page, name: string): Promise<void> {
   const bar = page.getByRole('region', { name: 'Palettes' });
   const palette = paletteTree(page).getByRole('treeitem', { level: 2, name, exact: true });
@@ -253,7 +253,7 @@ export async function touchDrag(touches: CDPSession, from: Point, to: Point): Pr
   const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
     touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
   await touch('touchStart', [from]);
-  // The finger first moves sideways, so the palette's own up-and-down scrolling doesn't take it (08 §13.1).
+  // The finger first moves sideways, so the palette's own up-and-down scrolling doesn't take it.
   await touch('touchMove', [{ x: from.x + 20, y: from.y }]);
   for (let step = 1; step <= 8; step++) {
     const x = from.x + ((to.x - from.x) * step) / 8;

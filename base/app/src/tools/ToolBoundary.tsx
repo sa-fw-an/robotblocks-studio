@@ -9,7 +9,7 @@ type ToolBoundaryProps = {
   children: ReactNode;
 };
 
-/** Keeps a tool that throws from taking the window down: it says "This tool stopped working", with Reopen and Close (09 §6.2). */
+/** Keeps a tool that throws from taking the window down: it says "This tool stopped working", with Reopen and Close. */
 export function ToolBoundary(props: ToolBoundaryProps): ReactNode {
   const { failedWords, closeWords, reopenWords, close } = props;
   return (

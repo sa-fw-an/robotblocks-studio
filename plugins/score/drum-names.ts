@@ -4,7 +4,7 @@ import type { DrumHead, ScoreDrum } from './services';
 type KitPlace = { step: string; octave: number; head: DrumHead; lilypondName: string };
 
 // The standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars" gives it): drums
-// round, cymbals and hi-hat ×, ride bell and splash a diamond, cowbell a triangle (11 §6.4).
+// round, cymbals and hi-hat ×, ride bell and splash a diamond, cowbell a triangle.
 const KIT_PLACES: Record<string, KitPlace> = {
   'drums.kick': { step: 'F', octave: 4, head: 'normal', lilypondName: 'bassdrum' },
   'drums.bass-drum': { step: 'F', octave: 4, head: 'normal', lilypondName: 'acousticbassdrum' },

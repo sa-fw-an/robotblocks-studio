@@ -8,7 +8,7 @@ import { startPitchedVoice } from './tone-synths';
 import type { PitchedSynth } from './tone-synths';
 import type { ToneVoice } from './tone-voice';
 
-// Voices are counted as silent RELEASE_SECONDS after they end, so no release may be longer (07 §12.1).
+// Voices are counted as silent RELEASE_SECONDS after they end, so no release may be longer.
 function envelopeOf(design: SynthDesign): SynthDesign['envelope'] {
   return { ...design.envelope, release: Math.min(design.envelope.release, RELEASE_SECONDS) };
 }

@@ -15,7 +15,7 @@ function setupWithNoPlugins() {
   return { ...setup, findBlock: () => undefined };
 }
 
-test('a new setup keeps the project and its undo history (03 §11.2)', () => {
+test('a new setup keeps the project and its undo history', () => {
   const { program } = makeSmallProgram();
   program.apply(SET_TIMES_TO_5);
   const blocksBefore = program.read().blocks;
@@ -27,7 +27,7 @@ test('a new setup keeps the project and its undo history (03 §11.2)', () => {
   expect(program.read().blocks.b2?.slots).toEqual({ times: 4 });
 });
 
-test('blocks of a plugin the new setup lacks still save, with their plugin listed (05 §9.2)', () => {
+test('blocks of a plugin the new setup lacks still save, with their plugin listed', () => {
   const { program } = makeSmallProgram();
   const savedBefore = program.save();
 
@@ -36,7 +36,7 @@ test('blocks of a plugin the new setup lacks still save, with their plugin liste
   expect(program.save()).toBe(savedBefore);
 });
 
-test('a plugin the project uses stays listed after the new setup turns it off (05 §9.2)', () => {
+test('a plugin the project uses stays listed after the new setup turns it off', () => {
   const { setup } = makeSetup();
   const program = createProgram(setup, { ...makeSmallProgram().program.read(), plugins: [] });
 

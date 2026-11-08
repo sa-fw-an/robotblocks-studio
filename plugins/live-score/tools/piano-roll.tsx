@@ -12,7 +12,7 @@ const SHORTEST_BAR = 2;
 // The end of a bar can be dragged to change the note's length; this is how wide a grip it gives.
 const END_HANDLE_WIDTH = 6;
 
-// A pitch between two keys says in its tooltip how far it is from the nearest one (11 §6.4).
+// A pitch between two keys says in its tooltip how far it is from the nearest one.
 function barTitle(bar: RollBar, words: (key: string) => string): string {
   if (bar.centsFromKey === 0) return bar.text;
   const cents = `${bar.centsFromKey > 0 ? '+' : ''}${String(bar.centsFromKey)}`;
@@ -82,7 +82,7 @@ type PianoRollProps = {
   labels: Labels;
 };
 
-/** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. It carries its thread and top key, so a click on an empty spot can add a note there (11 §6.4). */
+/** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. It carries its thread and top key, so a click on an empty spot can add a note there. */
 export function PianoRoll({ thread, roll, barLines, width, labels }: PianoRollProps) {
   const height = rollHeight(roll);
   return (

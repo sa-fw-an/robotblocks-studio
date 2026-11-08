@@ -9,12 +9,12 @@ import { openProject, readTestFile, startTestBase } from './test-base';
 const NO_CHANGES: PresetChanges = { pluginsOn: [], pluginsOff: [] };
 const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
-// Every preset with every plugin in the catalog, so new plugins are tested as soon as they exist (12 §7).
+// Every preset with every plugin in the catalog, so new plugins are tested as soon as they exist.
 const PRESET_AND_PLUGIN = SHIPPED_PRESETS.flatMap((preset) =>
   CATALOG_INFOS.map((info) => ({ preset, plugin: info.name })),
 );
 
-// Studio lists plugins other lanes are still building; the Kernel turns those off (03 §10.2).
+// Studio lists plugins other lanes are still building; the Kernel turns those off.
 function notInCatalog(preset: Preset) {
   return preset.plugins
     .filter((plugin) => !CATALOG_INFOS.some((info) => info.name === plugin))
@@ -32,7 +32,7 @@ async function startPreset(preset: Preset) {
   return base;
 }
 
-// As the Plugins screen does: turning off also turns off what needs it (03 §11.1).
+// As the Plugins screen does: turning off also turns off what needs it.
 function flip(preset: Preset, base: Base, plugin: string): PresetChanges {
   const on = pluginsOn(base);
   if (!on.includes(plugin)) return turnPluginsOn(preset, NO_CHANGES, [plugin]);

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-/** Calls `showFrame` on every screen frame while the view is on the page (07 §5). */
+/** Calls `showFrame` on every screen frame while the view is on the page. */
 export function useScreenFrames(showFrame: () => void): void {
   useEffect(() => {
     let frame = 0;

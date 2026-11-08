@@ -3,7 +3,7 @@ const CHANNEL_MAX = 255;
 
 type Channels = [red: number, green: number, blue: number];
 
-// Plugins give colours as plain text, so each one is checked before use (04 §9).
+// Plugins give colours as plain text, so each one is checked before use.
 function readHexColor(color: string): Channels {
   if (!HEX_COLOR.test(color)) throw new Error(`"${color}" is not a colour like #D98A43`);
   const value = Number.parseInt(color.slice(1), 16);

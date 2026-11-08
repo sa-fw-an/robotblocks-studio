@@ -2,7 +2,7 @@ import type { PluginContents, PluginInfo } from '@rbs/plugin-api';
 import { makeCatalog } from '../make-catalog';
 
 // The play-only page only plays, so it leaves the exporters out: one of them, the video exporter,
-// brings a large library that would otherwise sit inside every exported page (05 §11.4).
+// brings a large library that would otherwise sit inside every exported page.
 const labels = import.meta.glob<PluginInfo>(
   ['../../../../plugins/*/plugin.ts', '!../../../../plugins/export-*/plugin.ts'],
   { eager: true, import: 'default' },

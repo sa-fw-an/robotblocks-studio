@@ -1,13 +1,13 @@
 import type { BlockId } from '@rbs/plugin-api';
 
-/** One open tool window. There is one per tool, named by the tool's full name (09 §6.2). */
+/** One open tool window. There is one per tool, named by the tool's full name. */
 export type OpenTool = {
   tool: string;
   openedFrom: BlockId | undefined;
   hasUnsavedWork: boolean;
   // How many windows were open before it: its first place steps by this, so coming to the front never moves it.
   openBefore: number;
-  // True while the window asks "close without making blocks?" (09 §6.2).
+  // True while the window asks "close without making blocks?".
   isAskingToClose: boolean;
 };
 
@@ -24,9 +24,9 @@ export type ToolStore = {
   askToClose: (tool: string) => void;
   /** The answer to that question: yes closes, no keeps the window open. */
   answerClose: (tool: string, isYes: boolean) => void;
-  /** Closes every window whose tool is no longer on, as after a plugin is turned off (09 §14). */
+  /** Closes every window whose tool is no longer on, as after a plugin is turned off. */
   closeAllBut: (tools: ReadonlySet<string>) => void;
-  /** Asks the window to show a block in the editor, for a plugin's `api.tools.showBlock` (09 §6.2). */
+  /** Asks the window to show a block in the editor, for a plugin's `api.tools.showBlock`. */
   showBlock: (block: BlockId) => void;
   /** Calls `listener` with each block a tool asks to show. Gives back a function that stops listening. */
   listenForShownBlocks: (listener: (block: BlockId) => void) => () => void;
@@ -38,7 +38,7 @@ function without(open: readonly OpenTool[], tool: string): OpenTool[] {
   return open.filter((shown) => shown.tool !== tool);
 }
 
-// The one clicked last is on top: it is drawn last (09 §6.2).
+// The one clicked last is on top: it is drawn last.
 function toFront(open: readonly OpenTool[], tool: string): readonly OpenTool[] {
   const shown = open.find((candidate) => candidate.tool === tool);
   if (shown === undefined || open.at(-1) === shown) return open;
@@ -62,7 +62,7 @@ function askToClose(open: readonly OpenTool[], tool: string): readonly OpenTool[
   return without(open, tool);
 }
 
-// Tools ask to show a block; the window listens and shows it (09 §6.2).
+// Tools ask to show a block; the window listens and shows it.
 function makeBlockShowing(): Pick<ToolStore, 'showBlock' | 'listenForShownBlocks'> {
   const listeners = new Set<(block: BlockId) => void>();
   return {

@@ -1,7 +1,7 @@
 import type { TurtleMoved } from './read-messages';
 import { timeX } from './timeline';
 
-/** The turtle clef's five lines, top to bottom: one kind of move per line (11 §6.4). */
+/** The turtle clef's five lines, top to bottom: one kind of move per line. */
 export const CLEF_LINES = ['forward', 'back', 'left', 'right', 'set'] as const;
 
 /** One move on the turtle clef: its line (0 is the top line), where it is drawn, and whether it is a small grace move. */
@@ -12,7 +12,7 @@ export type PlannedMove = { move: TurtleMoved; line: number; x: number; isGrace:
 const GRACE_HALF_ROOM = 6;
 const SET_GRACE_HALF_ROOM = 8;
 // A small lead-in after the clef: grace moves at the very start begin here, never under the
-// name column (11 §6.4).
+// name column.
 const LEAD_IN = 12;
 
 // An arc goes on the line of the way it turns: a positive angle turns right, as `right` does.

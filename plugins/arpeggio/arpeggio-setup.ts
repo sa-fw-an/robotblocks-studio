@@ -3,7 +3,7 @@ import type { BlockId, Project, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
 
-/** A pitch as the `music.pitch` slot saves it, like `{ name: 'do', octave: 4 }` (11 §9). */
+/** A pitch as the `music.pitch` slot saves it, like `{ name: 'do', octave: 4 }`. */
 type Pitch = { name: string; octave: number };
 
 /** A note in the tool block's mouth: its note value as the block saves it, like `1/16`, its pitch, and the pitch's hertz (undefined when its name isn't a pitch). */
@@ -16,7 +16,7 @@ const DEFAULT_COLUMNS = 4;
 const FEWEST_COLUMNS = 2;
 const MOST_COLUMNS = 20;
 
-// A plugged block reads as nothing: working it out needs a run (04 §11.4).
+// A plugged block reads as nothing: working it out needs a run.
 function readPitch(slot: ProjectSlotValue | undefined): Pitch | undefined {
   if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
   const { name, octave } = slot;

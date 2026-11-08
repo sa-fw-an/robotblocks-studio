@@ -3,7 +3,7 @@ import type { FindText } from '../find-text';
 import { Icon } from '@rbs/plugin-api';
 import { tabAfterArrow } from './tab-arrows';
 
-/** The one main area a phone shows at a time (09 §4). */
+/** The one main area a phone shows at a time. */
 export type PhoneView = 'blocks' | 'stage' | 'panels';
 
 // The window area each tab shows.
@@ -55,7 +55,7 @@ function ViewTabs({ views, chosen, choose, findText }: ViewTabsProps): ReactNode
   );
 }
 
-/** The phone's one bottom bar: the palette drawer's button, then the Blocks, Stage and Panels tabs (09 §4, 08 §13.2). */
+/** The phone's one bottom bar: the palette drawer's button, then the Blocks, Stage and Panels tabs. */
 export function PhoneBar(props: PhoneBarProps): ReactNode {
   const { isPaletteOpen, togglePalettes, findText } = props;
   return (

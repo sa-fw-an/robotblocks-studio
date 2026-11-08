@@ -13,7 +13,7 @@ type SettingRowProps = {
   change: (value: PlainValue) => void;
 };
 
-/** One row: the setting's name, a short line about it, where it is kept, and its control (09 §12). */
+/** One row: the setting's name, a short line about it, where it is kept, and its control. */
 export function SettingRow({
   entry,
   value,
@@ -25,7 +25,7 @@ export function SettingRow({
   const label = findText(definition.label);
   const helpKey = nearbyTextKey(definition, 'help');
   const help = findText(helpKey);
-  // Edit steps can't change project settings yet, so those are only shown (05 §5).
+  // Edit steps can't change project settings yet, so those are only shown.
   const isProject = definition.scope === 'project';
   return (
     <div className="rbs-setting-row">

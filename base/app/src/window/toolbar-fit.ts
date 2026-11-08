@@ -6,13 +6,13 @@ export type ToolbarPieceRoom = {
   width: number;
 };
 
-/** The toolbar's room and the widths of what never moves: the base's own items and the run controls (09 §3.2). */
+/** The toolbar's room and the widths of what never moves: the base's own items and the run controls. */
 export type ToolbarRoom = {
   // The width inside the toolbar's padding.
   room: number;
   baseStart: number[];
   baseEnd: number[];
-  // 0 when the run controls have their own row, as on an upright phone (09 §4).
+  // 0 when the run controls have their own row, as on an upright phone.
   run: number;
   // On a wide window the run controls sit in the middle, so both sides get the same room (toolbar.css).
   isRunCentered: boolean;
@@ -39,7 +39,7 @@ function fits(toolbar: ToolbarRoom, shown: ToolbarPieceRoom[], hasMore: boolean)
   return sides + run <= toolbar.room;
 }
 
-/** The full names of the plugin pieces that move into More: the highest `order` first, until the rest fit (09 §3.2). */
+/** The full names of the plugin pieces that move into More: the highest `order` first, until the rest fit. */
 export function choosePiecesToMove(toolbar: ToolbarRoom, pieces: ToolbarPieceRoom[]): string[] {
   // Sorting keeps the order of equal items, so pieces with one number keep their toolbar order.
   const shown = [...pieces].sort((first, second) => first.order - second.order);

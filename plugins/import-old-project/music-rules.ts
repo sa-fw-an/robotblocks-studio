@@ -8,7 +8,7 @@ function toPitchFormat(value: PlainValue | undefined): PlainValue {
   return format.replace(/\s+/g, '-');
 }
 
-/** Rhythm, meter and pitch (11 §5.5), by old block name. */
+/** Rhythm, meter and pitch, by old block name. */
 export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   newnote: { name: 'music.note', slots: ['value'], mouths: ['do'] },
   rest2: { name: 'music.rest' },

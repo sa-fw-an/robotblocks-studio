@@ -130,7 +130,7 @@ function fractionIn(data: PlainObject, field: string): Fraction | undefined {
   return typeof text === 'string' ? readFraction(text) : undefined;
 }
 
-// Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
+// Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks`.
 // A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in the lists they name.
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');

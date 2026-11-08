@@ -92,7 +92,7 @@ type SoundProps = {
   labels: Labels;
 };
 
-/** One sound's head: a button carrying the block that gave it, so it can be found and changed (11 §6.4). */
+/** One sound's head: a button carrying the block that gave it, so it can be found and changed. */
 export function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
   const x = timeX(note.at);
   const y = stepY(range, sound.step);

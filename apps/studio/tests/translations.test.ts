@@ -3,7 +3,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 
-// Every words file: each plugin's, the base's and the preset cards' (09 §9.1).
+// Every words file: each plugin's, the base's and the preset cards'.
 const WORDS_FILES = import.meta.glob<PlainObject>(
   [
     '../../../plugins/*/text/*.json',
@@ -15,7 +15,7 @@ const WORDS_FILES = import.meta.glob<PlainObject>(
 );
 
 const MARK = /\{\w+\}/g;
-// Spanish and Arabic were written for this app, so they have every key. The others were imported and fall back to English (09 §9.2).
+// Spanish and Arabic were written for this app, so they have every key. The others were imported and fall back to English.
 const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 type Translation = { path: string; words: PlainObject; english: PlainObject };
@@ -79,7 +79,7 @@ test.each(translations)('$path keeps every {mark} of the English words', (transl
   expect(changed).toEqual([]);
 });
 
-// 09 §9.4: "A translation must give a name for every slot; tests check this."
+// A translation must give a name for every slot, so a screen reader can say it.
 test.each(translations)('$path names every slot of each block it labels', (translation) => {
   const unnamed: string[] = [];
   for (const [block, entry] of Object.entries(translation.words)) {

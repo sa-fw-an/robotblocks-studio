@@ -66,7 +66,7 @@ async function askAndRecord(devices: RecordingDevices, state: RecordingState): P
   return true;
 }
 
-// The microphone is let go as soon as the clip is made (04 §11.6).
+// The microphone is let go as soon as the clip is made.
 async function stopRecording(state: RecordingState): Promise<RecordedClip | undefined> {
   const { stream, recorder } = state;
   state.isWanted = false;

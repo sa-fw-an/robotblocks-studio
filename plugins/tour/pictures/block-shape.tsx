@@ -32,7 +32,7 @@ function guessWidth(words: string): number {
   return words.length * BLOCK_FONT_SIZE * LETTER_WIDTH_SHARE;
 }
 
-/** How wide a block's body is drawn, by the block editor's rule (04 §9.1). */
+/** How wide a block's body is drawn, by the block editor's rule. */
 function measureBlock(words: string, value?: string): number {
   const plugRoom = value === undefined ? 0 : PLUG_WIDTH;
   return Math.ceil(Math.max(MIN_BODY_WIDTH, guessWidth(words) + 2 * TEXT_PADDING + plugRoom));
@@ -73,7 +73,7 @@ function outline(props: BlockShapeProps, bodyWidth: number): string {
   });
 }
 
-// The value box sits in the socket, drawn in the window's panel colour like the block editor's (08 §4.1).
+// The value box sits in the socket, drawn in the window's panel colour like the block editor's.
 function ValueBox(props: { value: string; x: number; y: number; stroke: string }): ReactNode {
   const { value, x, y } = props;
   const width = measureValueBox(value);

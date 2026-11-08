@@ -42,7 +42,7 @@ function rowProps({ index, isTabStop }: MyBlockRowProps) {
   };
 }
 
-// A plugin it needs is off: greyed out with that plugin's name, and it can't be used (08 §9).
+// A plugin it needs is off: greyed out with that plugin's name, and it can't be used.
 function UnusableRow(props: RowParts & { pluginsOff: string[] }) {
   const { editor, myBlock, remove } = props;
   const needs = fillWords(editor.findText('editor.myBlocks.needs'), {
@@ -63,7 +63,7 @@ function UnusableRow(props: RowParts & { pluginsOff: string[] }) {
   );
 }
 
-// Tap or Enter adds plain copies in view; a drag takes them out, like a palette block (08 §5, §9).
+// Tap or Enter adds plain copies in view; a drag takes them out, like a palette block.
 function UsableRow(props: RowParts & { layout: StackLayout }) {
   const { editor, myBlock, remove } = props;
   const scale = useStore(editor.workspace, (state) => state.blockScale);
@@ -97,7 +97,7 @@ function useMyBlockLayout(editor: BlockEditor, text: string) {
   }, [editor, text]);
 }
 
-/** One My Block in the palette tree. Delete takes it out of My Blocks; projects keep their copies (08 §9). */
+/** One My Block in the palette tree. Delete takes it out of My Blocks; projects keep their copies. */
 export function MyBlockRow(props: MyBlockRowProps) {
   const { editor, index } = props;
   const drawn = useMyBlockLayout(editor, props.myBlock.text);

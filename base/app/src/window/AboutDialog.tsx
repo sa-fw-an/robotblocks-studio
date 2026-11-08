@@ -5,7 +5,7 @@ import { WindowDialog } from './WindowDialog';
 
 type AboutDialogProps = { findText: FindText; appVersion: string; close: () => void };
 
-/** About: the app's name and version, its licence in plain words, and thanks to the work it is built on (09 §11). */
+/** About: the app's name and version, its licence in plain words, and thanks to the work it is built on. */
 export function AboutDialog({ findText, appVersion, close }: AboutDialogProps): ReactNode {
   return (
     <WindowDialog

@@ -55,7 +55,7 @@ function passMoments(
   }));
 }
 
-// A page timer is fine here: it is a preview in the tool, not program timing (13 §5).
+// A page timer is fine here: it is a preview in the tool, not program timing.
 function later(timers: Set<Timer>, seconds: number, happen: () => void): void {
   const timer = setTimeout(() => {
     timers.delete(timer);

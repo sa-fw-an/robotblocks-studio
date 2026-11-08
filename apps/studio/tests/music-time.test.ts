@@ -14,7 +14,7 @@ function lastEnd(bookings: Bookings, thread: number): number {
   return last === undefined ? 0 : last.at + last.length;
 }
 
-// A stand-in for a turtle: each mark books its drawing at the thread's run time, as turtle moves do (07 §5).
+// A stand-in for a turtle: each mark books its drawing at the thread's run time, as turtle moves do.
 function makeMarker(marks: number[]) {
   return makeTestPlugin(
     'marker',

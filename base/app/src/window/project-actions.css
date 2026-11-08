@@ -1,4 +1,4 @@
-/* Settings' Project section: one list of actions, each a row with a small arrow at its end (09 §5).
+/* Settings' Project section: one list of actions, each a row with a small arrow at its end.
    Its bordered list look is shared with My Projects' list (look.css). */
 .rbs-project-actions {
   display: flex;

@@ -42,7 +42,7 @@ export function keySignature(tonicName: string, modeName: string): ScoreKey {
   };
 }
 
-/** The project's key settings, which a thread uses until a `set-key` block runs (11 §5.5). */
+/** The project's key settings, which a thread uses until a `set-key` block runs. */
 export function keyOfSettings(project: Pick<Project, 'settings'>): ScoreKey {
   const settings = project.settings.music ?? {};
   const key = typeof settings.key === 'string' ? settings.key : 'C';

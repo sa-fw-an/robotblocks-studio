@@ -1,6 +1,6 @@
 import type { PlainValue } from './plain-value';
 
-/** One block of a template: its full name, its slot values, and the blocks plugged in and inside it (04 §11.2). */
+/** One block of a template: its full name, its slot values, and the blocks plugged in and inside it. */
 export type TemplateBlock = {
   // A full name, like `logic.case`: one of the plugin's own blocks or a block of a plugin it needs.
   name: string;
@@ -12,7 +12,7 @@ export type TemplateBlock = {
   inside?: Record<string, readonly TemplateBlock[]>;
 };
 
-/** A palette entry that drops in a small ready-made stack. Plain data; its words are `<plugin>.templates.<name>` (04 §11.2). */
+/** A palette entry that drops in a small ready-made stack. Plain data; its words are `<plugin>.templates.<name>`. */
 export type TemplateDefinition = {
   name: string;
   // Like a block's: this plugin's palette by short name, or a palette of a plugin it needs by full name.

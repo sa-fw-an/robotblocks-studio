@@ -1,7 +1,7 @@
 import { fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction, WheelRing } from '@rbs/plugin-api';
 
-// The note wheel: 1/1 to 1/64 on the inside, then plain, dotted or triplet (11 §5.5).
+// The note wheel: 1/1 to 1/64 on the inside, then plain, dotted or triplet.
 const NOTE_RING = 0;
 const NOTE_BOTTOMS = [1, 2, 4, 8, 16, 32, 64];
 // A dot makes a note half as long again; a triplet fits three notes in the time of two.

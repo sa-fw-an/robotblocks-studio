@@ -4,7 +4,7 @@ import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import type { BlockEditor } from './block-editor';
 import { everyOpeningRow, PaletteTree } from './palette-tree';
 
-// A block by its label; a template by its own words and its top block's label (04 §11.2).
+// A block by its label; a template by its own words and its top block's label.
 function entryWords(editor: BlockEditor, entry: PaletteEntry): string[] {
   if (entry.kind === 'block') return [editor.findLook(entry.fullName)?.text.label ?? ''];
   const topBlock = editor.registry.templates.get(entry.fullName)?.block.name ?? '';
@@ -14,7 +14,7 @@ function entryWords(editor: BlockEditor, entry: PaletteEntry): string[] {
   ];
 }
 
-// Search matches the words in the current language and the full name, like `logic.repeat` (08 §5).
+// Search matches the words in the current language and the full name, like `logic.repeat`.
 function matchesSearch(editor: BlockEditor, entry: PaletteEntry, words: string): boolean {
   return [...entryWords(editor, entry), entry.fullName].some((text) =>
     text.toLowerCase().includes(words),
@@ -47,7 +47,7 @@ function useClosedRows(query: string) {
   return { closedKeys, toggle };
 }
 
-/** The blocks and templates a search found, in their plugins and palettes, all opened (08 §5). The stored open rows are untouched, so the tree comes back as it was. */
+/** The blocks and templates a search found, in their plugins and palettes, all opened. The stored open rows are untouched, so the tree comes back as it was. */
 export function SearchTree({ editor, query }: { editor: BlockEditor; query: string }) {
   const { closedKeys, toggle } = useClosedRows(query);
   const groups = searchGroups(editor, query);

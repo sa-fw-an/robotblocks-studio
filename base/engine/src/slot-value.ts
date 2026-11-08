@@ -30,7 +30,7 @@ function toText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
   if (isFraction(value)) return fractionToText(value);
-  // Fixed words, not translated, so a program acts the same in every language (04 §18).
+  // Fixed words, not translated, so a program acts the same in every language.
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
   throw new BlockFailure('needsText', { value });
 }
@@ -40,7 +40,7 @@ function toYesNo(value: Value): boolean {
   throw new BlockFailure('needsYesNo', { value });
 }
 
-// Turns a value into what the slot type promises the block (04 §6.1).
+// Turns a value into what the slot type promises the block.
 function convertForSlot(slot: SlotDefinition, value: Value): Value {
   switch (slot.type) {
     case 'number':
@@ -93,7 +93,7 @@ function fixNumber(rules: SlotRules, number: number): number {
   return fixed;
 }
 
-// A plugged value is checked against the slot rules when the block runs (04 §5.3).
+// A plugged value is checked against the slot rules when the block runs.
 export function checkPluggedValue(slot: SlotDefinition, value: Value): Value {
   const converted = convertForSlot(slot, value);
   const broken = slot.rules === undefined ? undefined : findBrokenRule(slot.rules, converted);

@@ -2,7 +2,7 @@ import type { WheelRing } from '@rbs/plugin-api';
 import { EAST_INDIAN, LETTERS, readPitchName, SOLFEGE, writePitchName } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
 
-// Inside out, like a pitch wheel: name, then sharps and flats, then octave (08 §11.2).
+// Inside out, like a pitch wheel: name, then sharps and flats, then octave.
 const NAME_RING = 0;
 const ACCIDENTAL_RING = 1;
 const ACCIDENTAL_SIGNS = ['♭♭', '♭', '♮', '♯', '♯♯'];

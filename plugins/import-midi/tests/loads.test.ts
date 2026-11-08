@@ -7,7 +7,7 @@ import contents from '../main';
 import info from '../plugin';
 
 // A plugin's tests may not import another plugin, so its need is a stand-in that keeps the readers,
-// and the api each was added with (03 §13).
+// and the api each was added with.
 function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] = []) {
   const service: Pick<ImportSongService, 'addReader' | 'instrumentOf' | 'drumOf'> = {
     addReader: (reader, readerApi) => {

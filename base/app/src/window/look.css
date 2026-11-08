@@ -1,7 +1,7 @@
-/* The window's shared shapes, shadow, type and motion. Colours stay in the theme files (09 §8). */
+/* The window's shared shapes, shadow, type and motion. Colours stay in the theme files. */
 
 :root {
-  --rbs-touch: 2.75rem; /* 44 px: the smallest touch target (09 §8.1) */
+  --rbs-touch: 2.75rem; /* 44 px: the smallest touch target */
   --rbs-gap: 0.5rem;
   --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   /* Badges and tags are small rounded boxes, never pills; controls and panels round a little more. */
@@ -44,7 +44,7 @@
   --rbs-motion-draw: 500ms;
   /* A dropped block, and the blocks that make room, glide into place: quick, easing out, never past the spot. */
   --rbs-motion-settle: 140ms;
-  /* "Show me" pans the view calmly to a failed block (08 §12). */
+  /* "Show me" pans the view calmly to a failed block. */
   --rbs-motion-pan: 350ms;
 }
 
@@ -99,7 +99,7 @@
 /* The shared looks below use :where(), which adds no weight, so a rule for one panel or control
    always wins over them, whichever file loads first. */
 
-/* Every floating panel and card: a thin edge, panel corners and the panel colour (09 §8.3). */
+/* Every floating panel and card: a thin edge, panel corners and the panel colour. */
 :where(.rbs-picker-panel, .rbs-dialog, .rbs-bubble, .rbs-trash-panel, .rbs-card) {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -108,7 +108,7 @@
 }
 
 /* The quiet control with a thin edge, in tools, Settings, the trash, the My Blocks form and the palette
-   search (09 §8.1). */
+   search. */
 :where(
   .rbs-search,
   .rbs-tool-body :is(button, input, select),
@@ -148,7 +148,7 @@
   color: var(--ui-text);
 }
 
-/* A choice card, in the welcome and in Plugins and presets: an icon tile, then its words (09 §5.1, §11.4). */
+/* A choice card, in the welcome and in Plugins and presets: an icon tile, then its words. */
 :where(.rbs-preset-card, .rbs-welcome-choices button) {
   display: flex;
   align-items: flex-start;
@@ -179,7 +179,7 @@
   box-shadow: inset 0 0 0 1px var(--ui-accent);
 }
 
-/* A quiet button with no edge, like the Settings sections (09 §8.1). */
+/* A quiet button with no edge, like the Settings sections. */
 .rbs-settings-group button {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
@@ -193,7 +193,7 @@
   cursor: pointer;
 }
 
-/* A resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
+/* A resize corner is a full touch target at the inline end, so it mirrors in right to left. */
 .rbs-tool-resize,
 .rbs-card-resize {
   position: absolute;

@@ -12,10 +12,10 @@ import { makeTestPlugin, readTestFile } from './test-base';
 
 // Three voices, each singing the 14 notes of the round's first half.
 const NOTES_IN_ROUND = 3 * 14;
-// The real stage's edges, so no voice's lines fall off it (11 §5.2).
+// The real stage's edges, so no voice's lines fall off it.
 const STAGE_EDGES = { left: -600, right: 600, top: 450, bottom: -450 };
 
-// The real turtle plugin, drawing on a fake stage that records each booking and its time (12 §7).
+// The real turtle plugin, drawing on a fake stage that records each booking and its time.
 async function runRound(stage: FakeStage) {
   const turtle = catalog.filter((entry) => entry.info.name === 'turtle');
   const fakeStage = makeTestPlugin('stage', [], {

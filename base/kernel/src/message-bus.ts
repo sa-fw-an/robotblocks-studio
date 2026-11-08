@@ -1,6 +1,6 @@
 import type { PlainValue, SentMessage } from '@rbs/plugin-api';
 
-// Stops a listener that keeps sending what it hears from looping for ever (03 §7).
+// Stops a listener that keeps sending what it hears from looping for ever.
 const MESSAGE_LIMIT_PER_DELIVERY = 1000;
 
 type Listener = {
@@ -38,19 +38,19 @@ function deliver(message: SentMessage, listeners: Listener[], reportError: Repor
     try {
       listener.hear(message);
     } catch (error) {
-      // A listener that throws is skipped; the others still hear the message (03 §7).
+      // A listener that throws is skipped; the others still hear the message.
       const listenerName = listener.plugin ?? 'the base';
       reportError(new Error(`${listenerName} failed on ${message.name}`, { cause: error }));
     }
   }
 }
 
-// A copy, so freezing it never freezes the sender's own object (03 §7).
+// A copy, so freezing it never freezes the sender's own object.
 function frozenCopy(message: SentMessage): SentMessage {
   return { ...message, data: freezeAll(structuredClone(message.data)) };
 }
 
-// Only echoes count toward the limit, so a run that prints a lot never loses output (03 §7).
+// Only echoes count toward the limit, so a run that prints a lot never loses output.
 function deliverAll(
   waiting: Waiting[],
   readListeners: () => Listener[],
@@ -90,7 +90,7 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
       waiting.push({ message: frozenCopy(message), isEcho: isDelivering });
       if (isDeliveryBooked || isDelivering) return;
       isDeliveryBooked = true;
-      // Delivered after the sender's current step, never in the middle of another listener (03 §7).
+      // Delivered after the sender's current step, never in the middle of another listener.
       queueMicrotask(deliverWaiting);
     },
     on(name, hear, plugin) {

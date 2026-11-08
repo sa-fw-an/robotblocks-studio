@@ -30,7 +30,7 @@ test('a file that is not a preset is refused', () => {
   expect(() => readPresetFile(JSON.stringify({ format: 'rbs-project' }))).toThrow();
 });
 
-test('a plugin with both only and hide uses only (03 §10.2)', () => {
+test('a plugin with both only and hide uses only', () => {
   const preset = readPresetFile(presetFile({ blocks: { logic: { only: ['if'], hide: ['if'] } } }));
   expect(preset.blocks.logic).toEqual({ only: ['if'] });
 });
@@ -43,12 +43,12 @@ test('only shows just its blocks, hide shows all but its blocks, other plugins s
   expect(isBlockShown(YEAR_3, 'paint.brush')).toBe(true);
 });
 
-test("the user's changes sit on top of the preset's plugins (03 §11.3)", () => {
+test("the user's changes sit on top of the preset's plugins", () => {
   const chosen = choosePlugins(YEAR_3, { pluginsOn: ['paint', 'logic'], pluginsOff: ['poems'] });
   expect(chosen).toEqual(['logic', 'paint']);
 });
 
-test('opening a project sorts the plugins it uses that are off (03 §11.4)', () => {
+test('opening a project sorts the plugins it uses that are off', () => {
   const catalog = [makePlugin('logic'), makePlugin('paint')].map((entry) => entry.info);
   const offer = findPluginsToOffer(['logic', 'paint', 'robot'], catalog, ['logic']);
   expect(offer).toEqual({ canTurnOn: ['paint'], notInCatalog: ['robot'] });

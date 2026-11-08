@@ -63,7 +63,7 @@ function writtenDrawing(
   );
 }
 
-// The first instrument names the staff; each later one is written above it, like "to Flute" (11 §6.4).
+// The first instrument names the staff; each later one is written above it, like "to Flute".
 function instrumentWords(parts: StaffParts): { first?: string; marks: InstrumentMark[] } {
   const { api, labels } = parts;
   const [first, ...later] = instrumentChanges(parts.thread.notes);
@@ -74,7 +74,7 @@ function instrumentWords(parts: StaffParts): { first?: string; marks: Instrument
   return first === undefined ? { marks } : { first: instrumentName(api, first.instrument), marks };
 }
 
-// One switch turns every pitch staff into a piano roll (11 §6.4).
+// One switch turns every pitch staff into a piano roll.
 function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined {
   const { api, thread, written, bars, width, labels } = parts;
   if (written.pitch === undefined) return undefined;
@@ -105,7 +105,7 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
   };
 }
 
-// Sounds outside the drum kit go on a one-line staff under it, each named (11 §6.4).
+// Sounds outside the drum kit go on a one-line staff under it, each named.
 function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined {
   if (parts.written.line === undefined) return undefined;
   const plan = planWrittenStaff(parts.written.line, 'line', parts.written.tempo);
@@ -116,7 +116,7 @@ function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined
   };
 }
 
-// A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
+// A thread's staves, top to bottom; a staff shows only once something lands on it.
 function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   const { thread, bars, width, labels } = parts;
   const staves: Staff[] = [];
@@ -162,7 +162,7 @@ type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number; isPi
 
 const NOTHING_WRITTEN: HeardScore = { tempo: 0 };
 
-// The score plugin writes the notes by the exporters' rules; its bars are the bar lines (11 §6.4).
+// The score plugin writes the notes by the exporters' rules; its bars are the bar lines.
 export function writeThread(
   api: PluginApi,
   thread: LiveThread,

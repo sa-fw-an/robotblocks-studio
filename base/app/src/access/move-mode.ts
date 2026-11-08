@@ -17,20 +17,20 @@ function announceSpot(state: AccessState, move: KeyboardMove): void {
   const spot = move.spots[move.index];
   if (spot === undefined) return;
   const words = describeSpot(state.reading, state.places, spot);
-  // The only spot left is said to be the only choice (08 §16).
+  // The only spot left is said to be the only choice.
   const onlyChoice = state.findText('access.onlyChoice');
   state.announcer.announce(
     move.spots.length === 1 ? fillWords(onlyChoice, { spot: words }) : words,
   );
 }
 
-// A new block starts just after the focused block, so "adds it at the focused spot" holds (08 §13.3 "P").
+// A new block starts just after the focused block, so "adds it at the focused spot" holds.
 function findStartIndex(spots: Spot[], focused: BlockId | undefined): number {
   const index = spots.findIndex((spot) => spot.kind === 'next' && spot.block === focused);
   return Math.max(index, 0);
 }
 
-/** Picks up blocks into move mode and says where they would drop (08 §13.3). */
+/** Picks up blocks into move mode and says where they would drop. */
 export function startMove(state: AccessState, moving: Moving): void {
   const name = nameMoving(state, moving);
   const spots = state.rules.findSpots(state.project, moving);
@@ -53,7 +53,7 @@ export function stepMove(state: AccessState, move: KeyboardMove, by: number): vo
   announceSpot(state, moved);
 }
 
-/** Drops on the chosen spot as one edit step, or as none when nothing would change (08 §6.4). */
+/** Drops on the chosen spot as one edit step, or as none when nothing would change. */
 export function dropMove(state: AccessState, move: KeyboardMove): void {
   const spot = move.spots[move.index];
   state.moveStore.setState({ move: undefined });
@@ -70,7 +70,7 @@ export function dropMove(state: AccessState, move: KeyboardMove): void {
   state.announcer.announce(fillWords(state.findText('access.moved'), { block: name }));
 }
 
-/** Leaves move mode with nothing changed (08 §13.3 "Escape"). */
+/** Leaves move mode with nothing changed. */
 export function cancelMove(state: Pick<AccessState, 'moveStore' | 'announcer' | 'findText'>): void {
   state.moveStore.setState({ move: undefined });
   state.announcer.announce(state.findText('access.moveCancelled'));

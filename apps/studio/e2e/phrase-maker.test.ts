@@ -18,9 +18,7 @@ async function markMelody(tool: Locator): Promise<void> {
   }
 }
 
-test('build a melody in Phrase Maker, save it, undo it, redo it, and play it (12 §9 demo)', async ({
-  page,
-}) => {
+test('build a melody in Phrase Maker, save it, undo it, redo it, and play it', async ({ page }) => {
   const tool = await openTool(page, 'Phrase Maker');
   const blocksBefore = await workspaceBlocks(page).count();
 

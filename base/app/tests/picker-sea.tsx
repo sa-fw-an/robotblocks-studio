@@ -4,7 +4,7 @@ import { SEA_CONTENTS } from './test-base';
 
 const WAVE_SIZES = ['small', 'big'];
 
-// A plugin's own picker, built on the Wheel the editor hands it, with no editor changes (08 §19).
+// A plugin's own picker, built on the Wheel the editor hands it, with no editor changes.
 function WavePicker(props: PickerProps) {
   const { Wheel } = props.parts;
   const picked = typeof props.value === 'string' ? props.value : undefined;
@@ -34,7 +34,7 @@ const WAVE: SlotTypeDefinition = {
 
 type SeaService = { echo: (word: string) => string };
 
-// Shows what its plugin's service says about the slot's picker options (08 §11.1).
+// Shows what its plugin's service says about the slot's picker options.
 function TidePicker(props: PickerProps) {
   const sea = props.api.services.get<SeaService>('sea');
   const order = props.pickerOptions.order;
@@ -49,7 +49,7 @@ const TIDE: SlotTypeDefinition = {
   picker: TidePicker,
 };
 
-// No picker: the slot is edited as typed text, read the slot type's own way (08 §11.1).
+// No picker: the slot is edited as typed text, read the slot type's own way.
 const DEPTH: SlotTypeDefinition = {
   name: 'depth',
   holds: 'number',

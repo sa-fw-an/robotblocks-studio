@@ -11,7 +11,7 @@ import { secondsAt } from './beat-time';
 import musicMemory from './memory';
 import type { BeatHook, HelperStart, Meter, MusicThreadMemory, TempoStretch } from './memory';
 
-// Actions belong to logic, so music finds them by the Start block's full name (06 §6.3).
+// Actions belong to logic, so music finds them by the Start block's full name.
 const ACTION_BLOCK = 'logic.action';
 
 function isSameName(first: string, second: string): boolean {
@@ -36,7 +36,7 @@ function replaces(newHook: BeatHook, oldHook: BeatHook): boolean {
   return true;
 }
 
-/** Records a beat hook in this thread's music memory, in place of one it replaces (11 §5.5). */
+/** Records a beat hook in this thread's music memory, in place of one it replaces. */
 export function addBeatHook(ctx: BlockCtx, hook: BeatHook): void {
   if (findActionStack(ctx, hook.action) === undefined) ctx.fail('noAction', { name: hook.action });
   const thread = ctx.memory(musicMemory);
@@ -56,7 +56,7 @@ function firstBeatFrom(place: Fraction, pickup: Fraction, beatValue: Fraction): 
   return Math.ceil(beats.top / beats.bottom);
 }
 
-// Every beat that starts inside the note, counted exactly from the end of the pickup (07 §7).
+// Every beat that starts inside the note, counted exactly from the end of the pickup.
 function beatTimesInside(note: NoteSpan, pickup: Fraction): number[] {
   const { beatValue } = note.meter;
   const times: number[] = [];
@@ -131,7 +131,7 @@ function noteStartOf(thread: MusicThreadMemory, note: NoteSpan): NoteStart {
   };
 }
 
-/** The actions this thread's beat hooks start while a note plays, earliest first (11 §5.5). */
+/** The actions this thread's beat hooks start while a note plays, earliest first. */
 export function findHelperStarts(
   ctx: BlockCtx,
   thread: MusicThreadMemory,
@@ -157,7 +157,7 @@ function startBeatHelper(ctx: BlockCtx, stack: BlockId): void {
   ctx.sharedMemory(musicMemory).beatHelperOwners[String(helper)] = ctx.thread.id;
 }
 
-/** Waits to the end of a note, starting each action at its exact time on the way (06 §5.2). */
+/** Waits to the end of a note, starting each action at its exact time on the way. */
 export function* waitThroughNote(
   ctx: BlockCtx,
   note: { end: number; helperStarts: readonly HelperStart[] },

@@ -16,7 +16,7 @@ export function instrumentFromText(text: string): string | undefined {
   return name.includes('.') ? name : `${OWN_PREFIX}${name}`;
 }
 
-// Other plugins' words can't be looked up, so their instruments show by full name (09 §9).
+// Other plugins' words can't be looked up, so their instruments show by full name.
 /** An instrument's words in the language shown, as the instrument picker shows them. */
 export function instrumentWord(api: PluginApi, instrument: string): string {
   const text = instrumentToText(instrument);

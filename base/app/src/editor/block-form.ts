@@ -9,25 +9,25 @@ import type {
   ValueTypeName,
 } from '@rbs/plugin-api';
 
-/** Finds a block's definition by full name, like the Kernel registry's `blocks.get`; undefined for a placeholder (05 §9). */
+/** Finds a block's definition by full name, like the Kernel registry's `blocks.get`; undefined for a placeholder. */
 export type FindBlock = (fullName: string) => BlockDefinition | undefined;
 
 /** What the editor needs to know about one block in the project: its shape, mouths, slots and what it gives. */
 export type BlockForm = {
   shape: Shape;
-  // The mouths that show: none while the block is collapsed (08 §4.4).
+  // The mouths that show: none while the block is collapsed.
   mouths: readonly string[];
   slots: SlotDefinitions;
   // What a Value gives. A Yes/No gives yes/no; other shapes give nothing.
   gives: ValueTypeName | undefined;
-  // A block whose plugin is off: it can be moved and deleted, but not edited (05 §9.1).
+  // A block whose plugin is off: it can be moved and deleted, but not edited.
   isPlaceholder: boolean;
-  // A plain value block, drawn as its one value; nothing plugs into it (04 §4.4).
+  // A plain value block, drawn as its one value; nothing plugs into it.
   isPlain: boolean;
   belongsInside: readonly string[];
 };
 
-/** Whether an optional slot is hidden now: it holds its default, so it isn't drawn or read out (08 §4.2). */
+/** Whether an optional slot is hidden now: it holds its default, so it isn't drawn or read out. */
 export function isSlotHidden(
   definition: SlotDefinition,
   saved: ProjectSlotValue | undefined,
@@ -35,7 +35,7 @@ export function isSlotHidden(
   return definition.optional === true && (saved === undefined || saved === definition.default);
 }
 
-/** Whether a block is a plain value block, drawn as its one value (04 §4.4). */
+/** Whether a block is a plain value block, drawn as its one value. */
 export function isPlainBlock(definition: BlockDefinition): boolean {
   return (
     (definition.shape === 'value' || definition.shape === 'yes-no') && definition.plain === true
@@ -48,7 +48,7 @@ function givesOf(definition: BlockDefinition): ValueTypeName | undefined {
   return undefined;
 }
 
-// A placeholder's shape is guessed in 05 §9.1's order: mouths make a Holder, a slot makes a Value.
+// A placeholder's shape is guessed in this order: mouths make a Holder, a slot makes a Value.
 function guessPlaceholder(block: ProjectBlock, isInSlot: boolean): BlockForm {
   const mouths = Object.keys(block.inside ?? {});
   const shape = mouths.length > 0 ? 'holder' : isInSlot ? 'value' : 'command';
@@ -67,7 +67,7 @@ function guessPlaceholder(block: ProjectBlock, isInSlot: boolean): BlockForm {
   };
 }
 
-/** Reads a project block's form from its definition, or guesses it for a placeholder (05 §9.1). */
+/** Reads a project block's form from its definition, or guesses it for a placeholder. */
 export function readBlockForm(
   findBlock: FindBlock,
   block: ProjectBlock,

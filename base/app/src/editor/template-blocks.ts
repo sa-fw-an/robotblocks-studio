@@ -45,7 +45,7 @@ function buildBlock(building: Building, template: TemplateBlock, next?: BlockId)
   return id;
 }
 
-/** A stack of template blocks, like a block's example, as new blocks with new ids. Undefined while a block it uses is off (04 §3). */
+/** A stack of template blocks, like a block's example, as new blocks with new ids. Undefined while a block it uses is off. */
 export function stackToMoving(
   registry: Pick<Registry, 'blocks'>,
   project: Project,
@@ -58,7 +58,7 @@ export function stackToMoving(
   return { kind: 'new', top: topId, blocks: building.made };
 }
 
-/** A template as new blocks with new ids, to drag or add like a palette block. Undefined while a block it uses is off (04 §11.2). */
+/** A template as new blocks with new ids, to drag or add like a palette block. Undefined while a block it uses is off. */
 export function templateToMoving(
   registry: Pick<Registry, 'blocks' | 'templates'>,
   project: Project,

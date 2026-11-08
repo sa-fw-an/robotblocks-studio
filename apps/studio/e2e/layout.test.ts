@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 
-// The window fills the page exactly: nothing sticks out to make the page scroll (09 §4).
+// The window fills the page exactly: nothing sticks out to make the page scroll.
 function pageOverflow(page: Page) {
   return page.evaluate(() => {
     const root = document.documentElement;
@@ -26,7 +26,7 @@ test.describe('phone', () => {
   });
 });
 
-// True when the stage card's box and the workspace's trash, Home and zoom buttons meet (09 §3.3).
+// True when the stage card's box and the workspace's trash, Home and zoom buttons meet.
 async function cardMeetsButtons(page: Page): Promise<boolean> {
   const card = await page.locator('.rbs-stage-card').boundingBox();
   const buttons = await page.locator('.rbs-workspace-buttons').boundingBox();

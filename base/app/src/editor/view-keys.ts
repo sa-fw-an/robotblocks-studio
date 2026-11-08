@@ -13,7 +13,7 @@ const PAN_ARROWS: Record<string, { x: number; y: number }> = {
   ArrowDown: { x: 0, y: -KEY_PAN_STEP },
 };
 
-// Alt + arrows pan the view without moving focus (08 §13.3).
+// Alt + arrows pan the view without moving focus.
 function pressPanKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   if (!event.altKey || event.ctrlKey || event.metaKey) return false;
   const moved = PAN_ARROWS[event.key];
@@ -30,7 +30,7 @@ function zoomFor(code: string): 'in' | 'out' | 'reset' | undefined {
   return undefined;
 }
 
-// Ctrl/Cmd Alt + / − / 0. Plain Ctrl/Cmd + / − / 0 stay the browser's own page zoom (08 §7).
+// Ctrl/Cmd Alt + / − / 0. Plain Ctrl/Cmd + / − / 0 stay the browser's own page zoom.
 function pressZoomKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   if (!(event.ctrlKey || event.metaKey) || !event.altKey) return false;
   const zoom = zoomFor(event.code);
@@ -58,7 +58,7 @@ function pressPlainKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return false;
 }
 
-/** The keys that change the view, not the project: Alt + arrows, the zoom keys, `Shift 1` and `/` (08 §13.3). Gives back true when the key was one of them. */
+/** The keys that change the view, not the project: Alt + arrows, the zoom keys, `Shift 1` and `/`. Gives back true when the key was one of them. */
 export function pressViewKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   const isOurs =
     pressPanKey(editor, event) || pressZoomKey(editor, event) || pressPlainKey(editor, event);

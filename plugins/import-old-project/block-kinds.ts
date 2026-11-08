@@ -50,7 +50,7 @@ export const FRACTION_SLOTS: ReadonlySet<string> = new Set([
   'logic.divide right',
 ]);
 
-/** Old blocks that only shape the old app's layout. They are left out and the blocks below move up (11 §7.1). */
+/** Old blocks that only shape the old app's layout. They are left out and the blocks below move up. */
 export const SEE_THROUGH_BLOCKS: ReadonlySet<string> = new Set([
   'vspace',
   'hspace',

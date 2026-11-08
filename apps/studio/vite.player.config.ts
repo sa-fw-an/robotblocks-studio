@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { oneFilePage } from './checks/one-file-page.ts';
 
-// The play-only page is built first, as one HTML file; the app's build then ships it (05 §11.4).
+// The play-only page is built first, as one HTML file; the app's build then ships it.
 export default defineConfig({
   base: './',
   plugins: [react(), oneFilePage()],

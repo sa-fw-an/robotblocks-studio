@@ -3,20 +3,20 @@ import type { ExportCtx, Project } from '@rbs/plugin-api';
 import { pluginOfName } from '../full-name';
 import { fileNameFor } from '../storage/project-files';
 
-// A program with `forever` is cut here unless the exporter asks for another length (07 §13.2).
+// A program with `forever` is cut here unless the exporter asks for another length.
 const EXPORT_SECONDS = 60;
 
 /** What an export needs from the App: the plugins, the project, the last run's seed and a way to keep runs away. */
 export type ExportParts = {
   kernel: Pick<Kernel, 'registry' | 'apiFor'>;
   readProject: () => Project;
-  // The seed of the last run, so the export matches what was heard (07 §13.2).
+  // The seed of the last run, so the export matches what was heard.
   lastSeed: () => number | undefined;
-  // Stops the run and starts none until `work` is done: the render uses the same plugins as live play (06 §16).
+  // Stops the run and starts none until `work` is done: the render uses the same plugins as live play.
   whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
-  // The editor that lays out the blocks is the join's, so it draws the picture (11 §6.2).
+  // The editor that lays out the blocks is the join's, so it draws the picture.
   blocksPicture: () => string;
-  // The play-only page is built by the join, so the join puts the project in it (05 §11.4).
+  // The play-only page is built by the join, so the join puts the project in it.
   playerPage: (project: Project) => Promise<string>;
 };
 
@@ -29,7 +29,7 @@ async function toBytes(made: Blob | Uint8Array | string): Promise<Uint8Array> {
   return new Uint8Array(await made.arrayBuffer());
 }
 
-/** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file (05 §11, 07 §13.2). */
+/** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file. */
 export async function exportProject(
   parts: ExportParts,
   exporter: string,

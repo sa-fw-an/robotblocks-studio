@@ -9,7 +9,7 @@ export default defineBlock({
   palette: 'meter',
   shape: 'command',
   slots: TEMPO_SLOTS,
-  // Every thread that hasn't set its own tempo follows it from its next note on (07 §7).
+  // Every thread that hasn't set its own tempo follows it from its next note on.
   run(ctx, { bpm, 'beat-value': beatValue }) {
     const tempo = quarterNotesPerMinute(bpm, noteValueOrFail(ctx, beatValue));
     ctx.sharedMemory(musicMemory).masterTempo.push({ at: ctx.now(), bpm: tempo });

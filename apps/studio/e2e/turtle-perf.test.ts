@@ -6,7 +6,7 @@ const TURTLES = 50;
 const MOVES = 600;
 const STACK_GAP = 260;
 const WATCH_MS = 3000;
-// The goal is about 16 ms a screen frame (12 §11). Only a clear slowdown fails the test.
+// The goal is about 16 ms a screen frame. Only a clear slowdown fails the test.
 const CLEAR_SLOWDOWN_MS = 33;
 
 type Blocks = Record<

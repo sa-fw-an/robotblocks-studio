@@ -3,7 +3,7 @@ import type { LanguageFiles } from '@rbs/app';
 import type { PlainObject } from '@rbs/plugin-api';
 import { loadPluginWords } from './plugin-words';
 
-/** One language's words: the base's own, and each plugin's by plugin name (09 §9.1). */
+/** One language's words: the base's own, and each plugin's by plugin name. */
 type WordsOfOneLanguage = { base: LanguageFiles; plugins: Record<string, PlainObject> };
 
 /** The words loaded so far. English and the language in use load at start; another loads when it is chosen. */
@@ -26,7 +26,7 @@ async function loadOneLanguage(
   return { base, plugins: pluginWords[language] ?? {} };
 }
 
-/** Loads English and the first language for these plugins, and gives back a way to load the others (10 §3.2). */
+/** Loads English and the first language for these plugins, and gives back a way to load the others. */
 export async function startLanguageWords(
   plugins: readonly string[],
   firstLanguage: string,
@@ -48,7 +48,7 @@ export async function startLanguageWords(
     loading.set(language, pending);
     return pending;
   }
-  // English is what every missing word falls back to, so it is always there (09 §9.2).
+  // English is what every missing word falls back to, so it is always there.
   const englishLoad = loadOneLanguage(plugins, 'en');
   loading.set(
     'en',

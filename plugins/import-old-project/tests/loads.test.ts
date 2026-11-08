@@ -54,7 +54,7 @@ test("a damaged file gives one of the plugin's own text keys, as the app looks t
 
   const opened = await opener?.open({ name: 'broken.tb', bytes });
 
-  // The app finds a problem's words as `<plugin>.<key>` (05 §11.3).
+  // The app finds a problem's words as `<plugin>.<key>`.
   const key = opened?.kind === 'problem' ? opened.key : '';
   expect(findFullKey(`${info.name}.${key}`)).toBe(findEnglish('damaged'));
 });

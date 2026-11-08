@@ -14,7 +14,7 @@ import { handleWorkspaceKey } from './workspace-keys';
 
 type FocusableElement = HTMLElement | SVGElement;
 
-/** Props a drawn part spreads on itself to take part in the roving focus (08 §13.3). */
+/** Props a drawn part spreads on itself to take part in the roving focus. */
 type FocusProps = {
   ref: (element: FocusableElement | null) => void;
   tabIndex: 0 | -1;
@@ -43,7 +43,7 @@ function useRovingFocus(target: Focus): FocusProps {
   return { ref, tabIndex: isTabStop ? 0 : -1, onFocus };
 }
 
-/** Props for the workspace element that holds every stack: the tree, its name, and the key handler (08 §14). */
+/** Props for the workspace element that holds every stack: the tree, its name, and the key handler. */
 export function useWorkspaceTree() {
   const { state, treeElement, hasFocusInside } = useAccess();
   const isEmpty = state.project.stacks.length === 0;
@@ -60,7 +60,7 @@ export function useWorkspaceTree() {
     ref,
     role: 'tree',
     'aria-label': state.findText(isEmpty ? 'access.emptyWorkspace' : 'access.workspace'),
-    // An empty workspace is still one Tab stop; otherwise its blocks are (08 §13.3).
+    // An empty workspace is still one Tab stop; otherwise its blocks are.
     tabIndex: isEmpty ? 0 : -1,
     onKeyDown: (event: KeyboardEvent) => {
       handleWorkspaceKey(state, event);
@@ -76,14 +76,14 @@ export function useWorkspaceTree() {
   };
 }
 
-/** Props for the element around one stack: a named group in the tree (08 §14). */
+/** Props for the element around one stack: a named group in the tree. */
 export function useStackGroup(top: BlockId) {
   const { state } = useAccess();
   const number = state.stackNumbers.get(top) ?? 0;
   return { role: 'group', 'aria-label': fillWords(state.findText('access.stack'), { number }) };
 }
 
-/** Props for one drawn block: a tree item with its label, place in the tree and roving focus (08 §14). The block view adds `aria-selected`. */
+/** Props for one drawn block: a tree item with its label, place in the tree and roving focus. The block view adds `aria-selected`. */
 export function useBlockKeyboard(id: BlockId) {
   const { state } = useAccess();
   const focusProps = useRovingFocus({ block: id });
@@ -102,14 +102,14 @@ export function useBlockKeyboard(id: BlockId) {
   };
 }
 
-/** Props for one drawn slot: a button read as "times: 4". Enter opens its picker (08 §14). */
+/** Props for one drawn slot: a button read as "times: 4". Enter opens its picker. */
 export function useSlotKeyboard(block: BlockId, slot: string) {
   const { state } = useAccess();
   const focusProps = useRovingFocus({ block, slot });
   return { ...focusProps, role: 'button', 'aria-label': describeSlot(state.reading, block, slot) };
 }
 
-/** What keyboard move mode is moving and the spot it would drop on now, for the drop preview (08 §13.3). */
+/** What keyboard move mode is moving and the spot it would drop on now, for the drop preview. */
 export function useKeyboardMove(): { moving: Moving; spot: Spot } | undefined {
   const { state } = useAccess();
   const move = useStore(state.moveStore, (store) => store.move);
@@ -117,7 +117,7 @@ export function useKeyboardMove(): { moving: Moving; spot: Spot } | undefined {
   return move === undefined || spot === undefined ? undefined : { moving: move.moving, spot };
 }
 
-/** Gives a function the palette calls on Enter: it adds that block or template in move mode, at the focused spot (08 §13.3 "P"). */
+/** Gives a function the palette calls on Enter: it adds that block or template in move mode, at the focused spot. */
 export function useStartAdding(): (moving: PaletteMoving) => void {
   const { state, treeElement, hasFocusInside } = useAccess();
   return (moving) => {

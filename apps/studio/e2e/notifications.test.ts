@@ -14,7 +14,7 @@ import {
 const FULL = "We couldn't save. Your browser is out of space. Download your project now.";
 const PHONE = { width: 390, height: 844 };
 
-// From now on every write to the browser's storage fails as if the disk were full (10 §7.4).
+// From now on every write to the browser's storage fails as if the disk were full.
 async function fillStorage(page: Page): Promise<void> {
   await page.evaluate(() => {
     IDBDatabase.prototype.transaction = () => {

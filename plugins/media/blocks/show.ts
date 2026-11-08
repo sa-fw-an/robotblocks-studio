@@ -23,7 +23,7 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
   });
 }
 
-// Fixed words for yes and no, as the engine reads them into text slots (04 §18).
+// Fixed words for yes and no, as the engine reads them into text slots.
 // A fraction shows as a decimal, as every shown number does.
 function toShownText(value: Value): string {
   if (typeof value === 'string') return value;

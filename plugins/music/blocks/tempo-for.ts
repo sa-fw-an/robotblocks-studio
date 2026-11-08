@@ -12,7 +12,7 @@ export default defineBlock({
   shape: 'holder',
   slots: TEMPO_SLOTS,
   mouths: ['do'],
-  // Only the notes inside play at this tempo; afterwards the thread goes back to its tempo before (07 §7).
+  // Only the notes inside play at this tempo; afterwards the thread goes back to its tempo before.
   *run(ctx, { bpm, 'beat-value': beatValue }) {
     const tempo = quarterNotesPerMinute(bpm, noteValueOrFail(ctx, beatValue));
     ctx.send('music.tempoChanged', { thread: ctx.thread.id, bpm: tempo, isMaster: false });

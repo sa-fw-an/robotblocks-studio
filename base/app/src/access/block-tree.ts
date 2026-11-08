@@ -5,10 +5,10 @@ import { sortStacks } from '../editor/project-places';
 import type { FindBlock } from '../editor/block-form';
 import type { BlockPlace } from './block-places';
 
-/** A block, or one slot on it, that the keyboard can stand on (08 §13.3). */
+/** A block, or one slot on it, that the keyboard can stand on. */
 export type Focus = NonNullable<EditorView['focus']>;
 
-/** The arrow-key steps through the workspace in navigate mode (08 §13.3). */
+/** The arrow-key steps through the workspace in navigate mode. */
 export type FocusStep =
   'down' | 'up' | 'inside' | 'outside' | 'stackStart' | 'stackEnd' | 'nextStack' | 'previousStack';
 
@@ -19,7 +19,7 @@ export type BlockTree = {
   findBlock: FindBlock;
 };
 
-// A block's children: each slot, then every block in each mouth (08 §13.3 "→").
+// A block's children: each slot, then every block in each mouth.
 function listChildren(tree: BlockTree, focus: Focus): Focus[] {
   const block = tree.project.blocks[focus.block];
   if (block === undefined) return [];
@@ -82,7 +82,7 @@ function stepToStack(tree: BlockTree, focus: Focus, by: number): Focus | undefin
   return stack === undefined || index === -1 ? undefined : { block: stack.top };
 }
 
-/** Where focus goes for one step, or undefined when there is nowhere to go and it stays (08 §13.3). */
+/** Where focus goes for one step, or undefined when there is nowhere to go and it stays. */
 export function findNextFocus(tree: BlockTree, focus: Focus, step: FocusStep): Focus | undefined {
   switch (step) {
     case 'down':

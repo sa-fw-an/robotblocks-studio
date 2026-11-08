@@ -128,7 +128,7 @@ export type HeardNote = {
 /** One thread's music as the Live score writes it: its pitches, its drum kit and its percussion line, each a part when it played any, and the tempo it starts at. */
 export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart; tempo: number };
 
-/** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score (11 §6.2, §6.4). */
+/** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
   /** Turns the `music.notePlayed` messages of a render of this project into a score. */
   read(project: Project, render: HeadlessRender): Score;

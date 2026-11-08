@@ -13,7 +13,7 @@ import contents from '../main';
 import info from '../plugin';
 import type { SensorsService } from '../sensor-state';
 
-// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+// A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
@@ -141,7 +141,7 @@ export async function startSensors(
     triggered,
     render,
     sensors: api.services.get<SensorsService>('sensors'),
-    // Messages are delivered after the sender's step (03 §7), so this waits for that.
+    // Messages are delivered after the sender's step, so this waits for that.
     pressKey: async (key: string) => {
       kernel.messages.send('app.keyPressed', { key, code: '' });
       await new Promise<void>((resolve) => {

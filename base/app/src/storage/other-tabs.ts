@@ -1,4 +1,4 @@
-/** Tells other tabs of this app which project is open here, and hears when it is open elsewhere (10 §7.2). */
+/** Tells other tabs of this app which project is open here, and hears when it is open elsewhere. */
 export type OtherTabs = {
   /** Call after a project opens in this tab. */
   announce(projectId: string): void;
@@ -7,7 +7,7 @@ export type OtherTabs = {
 
 type TabMessage = { kind: 'opened' | 'alsoOpen'; projectId: string };
 
-// Messages come from other tabs, which may run another app version, so they are checked (13 §3.3).
+// Messages come from other tabs, which may run another app version, so they are checked.
 function readMessage(data: unknown): TabMessage | undefined {
   if (typeof data !== 'object' || data === null) return undefined;
   if (!('kind' in data) || !('projectId' in data)) return undefined;
@@ -16,7 +16,7 @@ function readMessage(data: unknown): TabMessage | undefined {
   return typeof projectId === 'string' ? { kind, projectId } : undefined;
 }
 
-/** Only the tab that opened the project second gets `onOpenElsewhere`; the first tab keeps working (10 §15). */
+/** Only the tab that opened the project second gets `onOpenElsewhere`; the first tab keeps working. */
 export function watchOtherTabs(
   channelName: string,
   onOpenElsewhere: (projectId: string) => void,

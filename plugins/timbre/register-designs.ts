@@ -3,7 +3,7 @@ import type { SoundService } from '../sound/services';
 import { readDesigns } from './read-designs';
 
 // What each instrument was last added to the sound service as, so an unchanged one isn't added again.
-// Adding one again makes the sound service load it again, which holds a running program (07 §10.2).
+// Adding one again makes the sound service load it again, which holds a running program.
 let added = new Map<string, string>();
 
 /** Forgets what was added, for a fresh start with a fresh sound service. */

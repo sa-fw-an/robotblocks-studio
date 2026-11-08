@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
-const ONE_HOUR_MS = 3_600_000; // how often to look for a new version while online (10 §6.2)
+const ONE_HOUR_MS = 3_600_000; // how often to look for a new version while online
 
 /** Registers the service worker and watches for a new version or a missing file. Use it once, in the page's root. */
 export function useAppUpdate() {
@@ -18,7 +18,7 @@ export function useAppUpdate() {
     },
   });
 
-  // A plugin file deleted from the host after a deploy: no reload by ourselves, just the prompt (10 §6.3).
+  // A plugin file deleted from the host after a deploy: no reload by ourselves, just the prompt.
   useEffect(() => {
     function onPreloadError(): void {
       setIsFileMissing(true);
@@ -29,7 +29,7 @@ export function useAppUpdate() {
     };
   }, []);
 
-  /** Runs `beforeReload` (stop the run, flush autosave), then reloads into the new version (10 §6.2). */
+  /** Runs `beforeReload` (stop the run, flush autosave), then reloads into the new version. */
   async function reload(beforeReload: () => Promise<void>): Promise<void> {
     await beforeReload();
     if (isUpdateReady) await updateServiceWorker();

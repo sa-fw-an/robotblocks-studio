@@ -84,7 +84,7 @@ test('Stop and re-run: turtles go home; drawing clears unless "keep drawing" is 
 test('a hidden tab still draws: the wake-up timer shows due drawings when no screen frames come', async ({
   page,
 }) => {
-  // A hidden tab gets no screen frames (07 §5), so the page is told it is hidden and frames never come.
+  // A hidden tab gets no screen frames, so the page is told it is hidden and frames never come.
   await page.addInitScript(() => {
     Object.defineProperty(document, 'hidden', { get: () => true });
     window.requestAnimationFrame = () => 0;

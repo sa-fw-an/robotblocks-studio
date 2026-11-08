@@ -21,21 +21,21 @@ import {
 } from './voices';
 import type { Voice } from './voices';
 
-// The fade is short enough to be silent within about 50 ms of pressing Stop (07 §12.3).
+// The fade is short enough to be silent within about 50 ms of pressing Stop.
 const STOP_FADE_SECONDS = 0.03;
-const SHORTEST_SECONDS = 0.01; // 07 §12.1
+const SHORTEST_SECONDS = 0.01;
 export const LOUDEST_VOLUME = 100;
 const MIDDLE_VOLUME = 50;
 
 /** The `sound` service, plus what the plugin's own run hooks need. */
 export type FullSoundService = SoundService & {
-  // Resolves once the last Stop's fade has ended, so a new run never starts during it (07 §12.3).
+  // Resolves once the last Stop's fade has ended, so a new run never starts during it.
   untilQuiet(): Promise<void>;
-  // Every instrument added so far and where its sound comes from, so an offline render plays the same (07 §13.2).
+  // Every instrument added so far and where its sound comes from, so an offline render plays the same.
   instrumentSources(): Map<string, InstrumentSource>;
 };
 
-// Only these parts of the clock and the engine are used, so an offline render can hand in its own (07 §13.2).
+// Only these parts of the clock and the engine are used, so an offline render can hand in its own.
 type SoundTime = Pick<TimeApi, 'now' | 'toClockTime'>;
 type SoundEngine = Pick<EngineApi, 'isRendering' | 'record' | 'holdRunUntil'>;
 
@@ -100,7 +100,7 @@ function filesOf(source: InstrumentSource): string[] {
   }
 }
 
-// Resolves to whether the instrument loaded. A synth is ready at once; a failed file falls back (07 §10.3).
+// Resolves to whether the instrument loaded. A synth is ready at once; a failed file falls back.
 function loadOne(state: SoundState, instrument: string): Promise<boolean> {
   const source = state.registered.get(instrument);
   if (source === undefined || filesOf(source).length === 0) {
@@ -204,7 +204,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
 }
 
 function bookNow(state: SoundState, { at, ...sound }: Sound): void {
-  // A booking that is already late plays now, never in the past (07 §4.3).
+  // A booking that is already late plays now, never in the past.
   bookAt(state, sound, Math.max(state.time.toClockTime(at), state.time.now()));
 }
 
@@ -212,7 +212,7 @@ function loadedSource(state: SoundState, instrument: string): InstrumentSource {
   return state.loaded.get(instrument) ?? FALLBACK;
 }
 
-// A preview plays at once, outside any run, so nothing is held while it loads (08 §11.1).
+// A preview plays at once, outside any run, so nothing is held while it loads.
 function preview(
   state: SoundState,
   instrument: string,
@@ -227,7 +227,7 @@ function preview(
   else void loading.then(bookPreview);
 }
 
-// An instrument the scan before Play couldn't see loads now, while the whole run waits (07 §10.2).
+// An instrument the scan before Play couldn't see loads now, while the whole run waits.
 function loadMidRun(state: SoundState, instrument: string): void {
   state.loadsMidRun += 1;
   void state.engine.holdRunUntil(load(state, [instrument])).then(() => {
@@ -263,7 +263,7 @@ function listTuned(state: SoundState): string[] {
   return [...state.registered].filter(([, source]) => isTuned(source)).map(([name]) => name);
 }
 
-// In a headless render each booking is recorded instead, so an export hears what Play plays (07 §13.2).
+// In a headless render each booking is recorded instead, so an export hears what Play plays.
 function playNote(state: SoundState, note: NoteBooking): void {
   if (state.engine.isRendering()) state.engine.record('sound.note', note.at, note);
   else book(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));

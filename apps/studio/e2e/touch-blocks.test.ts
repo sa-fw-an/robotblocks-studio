@@ -15,14 +15,14 @@ import { TABLET, fingerDrag, fingerTap, openAppByTouch } from './touch-page';
 
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
-// Longer than a long press, which is 500 ms (08 §13.1).
+// Longer than a long press, which is 500 ms.
 const HOLD_MS = 700;
 // Long enough near an edge for the view to pan for many screen frames.
 const AT_EDGE_MS = 500;
-// How far from the workspace's right edge the finger stops, inside its 40 px auto-scroll band (08 §6.5).
+// How far from the workspace's right edge the finger stops, inside its 40 px auto-scroll band.
 const NEAR_EDGE = 10;
 
-// A start block, dragged sideways out of the drawer, which slides away (08 §13.2).
+// A start block, dragged sideways out of the drawer, which slides away.
 async function dragOutStart(page: Page): Promise<void> {
   await openPalettes(page);
   await choosePalette(page, 'Action');
@@ -72,7 +72,7 @@ test.describe('on a phone, a block from the palette', () => {
     await fingerDrag(page, forward, { x: start.x + INTO_MOUTH.x, y: start.y + INTO_MOUTH.y });
 
     await expect(workspaceBlocks(page)).toHaveCount(2);
-    // Inside the start block's mouth, it is one level deeper in the blocks tree (08 §14).
+    // Inside the start block's mouth, it is one level deeper in the blocks tree.
     const forwardBlock = workspace(page).getByRole('treeitem', { name: /^forward/ });
     await expect(forwardBlock).toHaveAttribute('aria-level', '2');
   });

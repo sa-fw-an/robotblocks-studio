@@ -6,7 +6,7 @@ import { clamp } from '../window/card-place';
 /** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size. */
 export type ToolPlace = { x: number; y: number; width: number; height: number };
 
-/** What the window remembers about one tool for one layout size: docked or floating, and where (09 §6.2). */
+/** What the window remembers about one tool for one layout size: docked or floating, and where. */
 export type ToolMemory = { isDocked: boolean; place?: ToolPlace };
 
 /** The smallest size a tool allows, and the size of the area it must stay inside. */
@@ -18,12 +18,12 @@ const CASCADE_STEP = 32;
 const FIRST_WIDTH = 420;
 const FIRST_HEIGHT = 320;
 
-/** The user setting that remembers every tool's window for one layout size. Never in the project (09 §6.2). */
+/** The user setting that remembers every tool's window for one layout size. Never in the project. */
 export function toolWindowsSetting(size: LayoutSize): string {
   return `app.toolWindows.${size}`;
 }
 
-/** The user setting that keeps what one tool saved, like its grid size (09 §12). */
+/** The user setting that keeps what one tool saved, like its grid size. */
 export function toolSavedSetting(tool: string): string {
   return `app.toolSaved.${tool}`;
 }
@@ -58,7 +58,7 @@ export function withToolMemory(
   return { ...all, [tool]: value };
 }
 
-/** The place moved and sized so the window fits: never smaller than the tool allows, and inside the area (09 §6.2). */
+/** The place moved and sized so the window fits: never smaller than the tool allows, and inside the area. */
 export function keepInside(place: ToolPlace, area: Size, smallest: Size): ToolPlace {
   const width = clamp(place.width, smallest.width, area.width);
   const height = clamp(place.height, smallest.height, area.height);

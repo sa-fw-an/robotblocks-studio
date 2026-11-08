@@ -5,7 +5,7 @@ import { createRandom } from './random';
 import { findPlayStacks } from './stack-lookup';
 import { startThreadFromOutside } from './threads';
 
-// The run waits for every plugin to get ready, like loading sounds (06 §3 step 2).
+// The run waits for every plugin to get ready, like loading sounds.
 export async function prepareRun(state: EngineState, run: RunInfo): Promise<void> {
   await Promise.all(
     state.plugins.map(
@@ -15,7 +15,7 @@ export async function prepareRun(state: EngineState, run: RunInfo): Promise<void
   );
 }
 
-// Thread ids, turns and the random numbers start again on every run (06 §3).
+// Thread ids, turns and the random numbers start again on every run.
 export function clearThreads(state: EngineState, seed: number): void {
   state.threads.clear();
   state.nextThreadId = 1;
@@ -27,7 +27,7 @@ export function clearThreads(state: EngineState, seed: number): void {
   state.random = createRandom(seed);
 }
 
-// Play's steps 3 to 7: clear, reset, start the Play stacks in stack order (06 §3).
+// Play's steps 3 to 7: clear, reset, start the Play stacks in stack order.
 export function startPlayRun(state: EngineState, seed: number, isHeadless: boolean): void {
   clearThreads(state, seed);
   state.sharedMemory = makeSharedMemory(state.memories);

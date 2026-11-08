@@ -33,7 +33,7 @@ test('stopping the plugins removes everything they added', async () => {
   expect([...kernel.registry.messages]).toEqual([]);
 });
 
-test("the base's listeners still hear messages after a rebuild (03 §11.2)", async () => {
+test("the base's listeners still hear messages after a rebuild", async () => {
   const kernel = await startTestPlugins(catalog, ['sea']);
   const heard: SentMessage[] = [];
   kernel.messages.on('app.hello', (message) => heard.push(message));

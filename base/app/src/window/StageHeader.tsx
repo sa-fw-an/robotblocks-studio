@@ -12,7 +12,7 @@ import type { StageButton } from './use-stage-modes';
 // One mode button: its name, icon, words, and the mode it changes to.
 type ModeButtonInfo = { name: StageButton; icon: IconName; label: string; next: StageMode };
 
-// The buttons each mode shows. The App owns these; a stage piece draws its own, like grid and clear (09 §3.3).
+// The buttons each mode shows. The App owns these; a stage piece draws its own, like grid and clear.
 const MODE_BUTTONS: Record<StageMode, ModeButtonInfo[]> = {
   card: [
     { name: 'full', icon: 'fullScreen', label: 'window.stageFullScreen', next: 'full' },
@@ -50,7 +50,7 @@ function modeButtons({ memory, modes, canHide, parts }: StageHeaderProps): CardB
 }
 
 /** The stage card's header: its name, which moves the card, the stage tabs, and the mode buttons. A hidden card
-    folds into just this bar (09 §3.3, §4.1). */
+    folds into just this bar. */
 export function StageHeader(props: StageHeaderProps): ReactNode {
   const { pieces, chosen, parts, memory, idStart } = props;
   const label = parts.findText('window.spaces.stage');

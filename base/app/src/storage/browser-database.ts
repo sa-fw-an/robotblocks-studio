@@ -20,7 +20,7 @@ function committed(transaction: IDBTransaction): Promise<void> {
     transaction.oncomplete = () => {
       resolve();
     };
-    // A full disk shows up here as a QuotaExceededError (10 §7.4).
+    // A full disk shows up here as a QuotaExceededError.
     transaction.onerror = () => {
       reject(transaction.error ?? new Error('A browser storage write failed'));
     };
@@ -80,7 +80,7 @@ function opened(request: IDBOpenDBRequest): Promise<IDBDatabase> {
   });
 }
 
-/** Opens this app folder's IndexedDB database. A database from a newer app version is refused, never deleted (10 §6.4). */
+/** Opens this app folder's IndexedDB database. A database from a newer app version is refused, never deleted. */
 export async function openBrowserDatabase(name: string): Promise<Database> {
   const request = indexedDB.open(name, DATABASE_VERSION);
   request.onupgradeneeded = () => {

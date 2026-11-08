@@ -5,7 +5,7 @@ import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 
-// The window puts the language's direction on the page; these tests do it by hand (09 §9.5).
+// The window puts the language's direction on the page; these tests do it by hand.
 beforeEach(() => {
   document.documentElement.dir = 'rtl';
 });

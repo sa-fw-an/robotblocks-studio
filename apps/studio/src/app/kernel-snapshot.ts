@@ -4,7 +4,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 /** The parts of the Kernel the window and the editor draw from. */
 export type KernelSnapshot = Pick<Kernel, 'registry' | 'plugins' | 'apiFor'>;
 
-/** The Kernel as the window draws it. A part can redraw during a rebuild with the pieces it was last given, so each plugin's api is kept until the new set is drawn (03 §11.2). */
+/** The Kernel as the window draws it. A part can redraw during a rebuild with the pieces it was last given, so each plugin's api is kept until the new set is drawn. */
 export function snapshotKernel(kernel: Kernel): KernelSnapshot {
   // A copy: stopping the plugins empties the Kernel's own list.
   const plugins = [...kernel.plugins];

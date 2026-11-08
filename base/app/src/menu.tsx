@@ -19,7 +19,7 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
-// Escape closes the menu only; it must not also stop the program (09 §7.1).
+// Escape closes the menu only; it must not also stop the program.
 function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
   if (event.key === 'Escape') {
     event.preventDefault();
@@ -52,7 +52,7 @@ type MenuProps = {
   opener?: HTMLElement | null;
 };
 
-/** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
+/** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it. */
 export function Menu(props: MenuProps) {
   const list = useRef<HTMLDivElement>(null);
   const spot = useMenuSpot(list, props.at);

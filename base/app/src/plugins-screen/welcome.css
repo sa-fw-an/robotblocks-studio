@@ -1,5 +1,5 @@
-/* The first-run welcome: a banner that asks who is using the app, with one card per preset (09 §11.4).
-   Colours come only from the theme's CSS variables (09 §8). */
+/* The first-run welcome: a banner that asks who is using the app, with one card per preset.
+   Colours come only from the theme's CSS variables. */
 
 .rbs-welcome {
   padding: 1rem 1.25rem 1.125rem;

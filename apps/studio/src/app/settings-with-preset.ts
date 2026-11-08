@@ -10,7 +10,7 @@ function joinValues(userValues: Values, preset: Preset): Values {
   return { ...presetValuesByFullName(preset.settings), ...userValues };
 }
 
-/** The user's settings with the preset's values underneath, so the window shows the preset's look until the user changes it (03 §12, 09 §8.1). */
+/** The user's settings with the preset's values underneath, so the window shows the preset's look until the user changes it. */
 export function withPresetUnderneath(
   userSettings: UserSettings,
   pluginSet: PluginSet,

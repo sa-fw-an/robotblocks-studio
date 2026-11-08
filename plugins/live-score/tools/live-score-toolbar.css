@@ -1,5 +1,5 @@
 /* The Live score's toolbar: quiet square icon buttons that show when they are on with a soft tint,
-   not a solid fill, so the score stays the loudest thing in the window (11 §6.4). Every control fits
+   not a solid fill, so the score stays the loudest thing in the window. Every control fits
    one row at the window's opening width; a narrow window wraps it. */
 
 .live-score .live-score-toolbar {

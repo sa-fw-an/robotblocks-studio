@@ -1,4 +1,4 @@
-// Import rules from 02 §1, 03 §14 and 13 §5. Each rule has a fixture in scripts/fixtures/imports.
+// The layer and plugin import rules. Each rule has a fixture in scripts/fixtures/imports.
 const NPM_TYPES = ['npm', 'npm-dev', 'npm-optional', 'npm-peer', 'npm-no-pkg', 'npm-unknown'];
 
 const LAYER_RULES = [
@@ -41,7 +41,7 @@ const PLUGIN_RULES = [
     to: { path: '^(base|apps)/', pathNot: '^base/plugin-api/' },
   },
   {
-    // A plugin's tests may also use the Kernel, to load the plugin with only its needs (03 §13).
+    // A plugin's tests may also use the Kernel, to load the plugin with only its needs.
     name: 'plugin-tests-import-only-plugin-api-and-kernel',
     from: { path: '^plugins/[^/]+/tests/' },
     to: { path: '^(base|apps)/', pathNot: '^base/(plugin-api|kernel)/' },

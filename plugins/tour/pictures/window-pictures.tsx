@@ -9,7 +9,7 @@ import type { Find, PictureRow } from './window-parts';
 
 const IGNORE = (): void => undefined;
 
-// Settings' Project actions in the window's order, with the window's icons (09 §5).
+// Settings' Project actions in the window's order, with the window's icons.
 const PROJECT_ACTIONS: PictureRow[] = [
   { icon: 'newFile', words: 'newProject' },
   { icon: 'folder', words: 'myProjects' },

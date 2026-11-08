@@ -8,7 +8,7 @@ function stepsToRun(plugin: InstalledPlugin, savedVersion: number) {
     .toSorted((first, second) => first.to - second.to);
 }
 
-// Runs on a copy, so a step that throws leaves the project as it was before this plugin (05 §13).
+// Runs on a copy, so a step that throws leaves the project as it was before this plugin.
 function upgradePlugin(
   project: Project,
   plugin: InstalledPlugin,
@@ -25,7 +25,7 @@ function upgradePlugin(
   return copy;
 }
 
-// Each plugin upgrades its own saved data, in load order, from its saved version up (05 §8.1).
+// Each plugin upgrades its own saved data, in load order, from its saved version up.
 export function runUpgrades(
   project: Project,
   plugins: readonly InstalledPlugin[],

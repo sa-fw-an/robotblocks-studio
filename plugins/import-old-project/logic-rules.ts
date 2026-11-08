@@ -1,7 +1,7 @@
 import { TWO_VALUES } from './block-rule';
 import type { BlockRule } from './block-rule';
 
-/** Flow, actions, boxes, numbers and yes/no (11 §5.1, §7.1), by old block name. Start and repeat are in flow-blocks.ts. */
+/** Flow, actions, boxes, numbers and yes/no, by old block name. Start and repeat are in flow-blocks.ts. */
 export const LOGIC_RULES: Readonly<Record<string, BlockRule>> = {
   action: { name: 'logic.action', slots: ['name'], mouths: ['do'] },
   hat: { name: 'logic.action', slots: ['name'], mouths: ['do'] },

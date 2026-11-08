@@ -3,7 +3,7 @@ import { startTimbre, timbreProject } from './start-timbre';
 
 const FM = { name: 'timbre.fm-synth', slots: { modulation: 5 } };
 
-// Messages arrive after the current step (03 §7).
+// Messages arrive after the current step.
 const messagesDelivered = () => Promise.resolve();
 
 test('opening a project adds each timbre block as a designed instrument of the sound service', async () => {

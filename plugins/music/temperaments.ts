@@ -26,7 +26,7 @@ function meantoneRatios(): number[] {
   return ratios;
 }
 
-// The temperaments 07 §8 lists, with two meantones. `equal` (12 steps) is the default.
+// The temperaments we offer, with two meantones. `equal` (12 steps) is the default.
 const BUILT_IN_RATIOS: Record<string, readonly number[]> = {
   equal: equalRatios(SEMITONES_PER_OCTAVE),
   just: INTERVAL_TEMPERAMENTS.just?.ratios ?? [],
@@ -43,7 +43,7 @@ const BUILT_IN_RATIOS: Record<string, readonly number[]> = {
 
 export const TEMPERAMENT_NAMES = [...Object.keys(BUILT_IN_RATIOS), CUSTOM_TEMPERAMENT];
 
-/** Equal temperament, 12 steps to the octave, from C4: the default (07 §8). */
+/** Equal temperament, 12 steps to the octave, from C4: the default. */
 export const EQUAL_TEMPERAMENT: Temperament = {
   name: 'equal',
   ratios: equalRatios(SEMITONES_PER_OCTAVE),
@@ -69,7 +69,7 @@ function readCustomOctave(text: string): number | undefined {
   return ratio !== undefined && ratio > 1 ? ratio : undefined;
 }
 
-/** Reads a custom list of ratios. People type it, so it is checked here: 1/1 first, each ratio bigger than the last, all below the custom octave (04 §6.1). */
+/** Reads a custom list of ratios. People type it, so it is checked here: 1/1 first, each ratio bigger than the last, all below the custom octave. */
 export function readCustomRatios(custom: CustomTemperamentText): number[] | undefined {
   const octave = readCustomOctave(custom.octave);
   if (octave === undefined) return undefined;
@@ -88,7 +88,7 @@ export function ratiosOf(
   return BUILT_IN_RATIOS[name];
 }
 
-/** The ratio a temperament repeats at: the custom octave for the custom one, else 2/1 (07 §8). */
+/** The ratio a temperament repeats at: the custom octave for the custom one, else 2/1. */
 export function octaveRatioOf(name: string, custom: CustomTemperamentText): number {
   if (name !== CUSTOM_TEMPERAMENT) return OCTAVE_RATIO;
   return readCustomOctave(custom.octave) ?? OCTAVE_RATIO;

@@ -11,7 +11,7 @@ import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
 
-/** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program (09 §7.1). */
+/** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
 export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
   if (event.key !== 'Escape') return;
   event.preventDefault();
@@ -34,7 +34,7 @@ function SquareButton(props: { kind: IconName; words: string; onPress: () => voi
 function TrashButton(props: { editor: BlockEditor }) {
   const { editor } = props;
   const isTrashOpen = useStore(editor.workspace, (state) => state.isTrashOpen);
-  // While blocks are dragged over it, the trash opens (08 §6.3).
+  // While blocks are dragged over it, the trash opens.
   const isOverTrash = useStore(editor.workspace, (state) => state.drag?.isOverTrash === true);
   return (
     <button
@@ -54,7 +54,7 @@ function TrashButton(props: { editor: BlockEditor }) {
   );
 }
 
-// Select mode: a tap selects and a drag on empty space draws a box. It is how touch users select (08 §8).
+// Select mode: a tap selects and a drag on empty space draws a box. It is how touch users select.
 function SelectButton(props: { editor: BlockEditor }) {
   const { editor } = props;
   const isSelecting = useStore(editor.workspace, (state) => state.isSelecting);
@@ -73,7 +73,7 @@ function SelectButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in (08 §8, 09 §3.3). */
+/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in. */
 export function WorkspaceButtons(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { findText } = editor;
@@ -112,12 +112,12 @@ type BubbleProps = {
   label: string;
   words: string;
   opener?: HTMLElement | null;
-  // A block's help shows its example under its words (04 §3).
+  // A block's help shows its example under its words.
   example?: (hide: () => void) => ReactNode;
 };
 
-// The bubble takes focus when it opens. Escape or Close shuts it and gives focus back to its block (09 §13.1).
-// A press outside shuts it and leaves focus where the press put it (08 §10).
+// The bubble takes focus when it opens. Escape or Close shuts it and gives focus back to its block.
+// A press outside shuts it and leaves focus where the press put it.
 function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
   const bubble = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -151,7 +151,7 @@ function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
   );
 }
 
-// A placeholder's help says which plugin it needs (08 §10).
+// A placeholder's help says which plugin it needs.
 function helpWords(editor: BlockEditor, blockName: string): string {
   const help = editor.findLook(blockName)?.text.help;
   if (help !== undefined) return help;
@@ -159,14 +159,14 @@ function helpWords(editor: BlockEditor, blockName: string): string {
   return fillWords(editor.findText('editor.needsPlugin'), { plugin });
 }
 
-/** The "belongs inside" message for a block, naming the block it works best in (08 §12). */
+/** The "belongs inside" message for a block, naming the block it works best in. */
 export function belongsInsideWords(editor: BlockEditor, blockName: string): string {
   const hint = editor.findLook(blockName)?.definition.belongsInside?.[0] ?? '';
   const block = editor.findLook(hint)?.text.label ?? hint;
   return fillWords(editor.findText('editor.belongsInside'), { block });
 }
 
-/** A block's help from its plugin's text, or the "belongs inside" message when its badge was tapped (08 §10, §12). */
+/** A block's help from its plugin's text, or the "belongs inside" message when its badge was tapped. */
 export function BlockBubble(props: { editor: BlockEditor }) {
   const { editor } = props;
   const helpBlock = useStore(editor.workspace, (state) => state.helpBlock);

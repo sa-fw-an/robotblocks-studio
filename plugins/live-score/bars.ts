@@ -20,7 +20,7 @@ function barsSince(count: BarCount, wholeNotesPlayed: Fraction): Fraction {
   return divideFractions(subtractFractions(wholeNotesPlayed, count.from), count.barLength);
 }
 
-/** How a thread counts bars from its first note, in its first meter: a pickup shorter than a bar comes before bar 1, as bar 0 (07 §7). */
+/** How a thread counts bars from its first note, in its first meter: a pickup shorter than a bar comes before bar 1, as bar 0. */
 export function startBars(pickup: Fraction | undefined, barLength: Fraction): BarCount {
   const isUsable = pickup !== undefined && fractionToNumber(pickup) < fractionToNumber(barLength);
   return { from: isUsable ? pickup : makeFraction(0, 1), firstBar: 1, barLength };

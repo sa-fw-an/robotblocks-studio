@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { inWorkspace, middleOf, mouseDrag, openApp, workspaceBlocks } from './app-page';
 
-test('Help ▸ Block help finds a block by its help words, and its example drags out as one undo step (09 §11.1)', async ({
+test('Help ▸ Block help finds a block by its help words, and its example drags out as one undo step', async ({
   page,
 }) => {
   await openApp(page);

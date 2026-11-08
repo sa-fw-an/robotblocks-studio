@@ -70,7 +70,7 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
   expect(rebuilt.program.read().plugins).toContainEqual({ name: 'snail', version: 1 });
 });
 
-test('turning the plugin back on makes its placeholders real blocks again (05 §9.2)', async () => {
+test('turning the plugin back on makes its placeholders real blocks again', async () => {
   const base = await startWithSnailProject();
 
   const off = await base.rebuild(WITHOUT_SNAIL);
@@ -81,7 +81,7 @@ test('turning the plugin back on makes its placeholders real blocks again (05 §
   expect(result.messages.map((message) => message.name)).toContain('snail.crawled');
 });
 
-test('A toggle rebuild keeps the project and undo (03 §18)', async () => {
+test('A toggle rebuild keeps the project and undo', async () => {
   const base = await startWithSnailProject();
   base.program.apply(CRAWL_TWO);
 
@@ -91,7 +91,7 @@ test('A toggle rebuild keeps the project and undo (03 §18)', async () => {
   expect(rebuilt.program.read().blocks.c1?.slots).toEqual({ steps: 1 });
 });
 
-test('a rebuild stops a running program first (03 §11.2)', async () => {
+test('a rebuild stops a running program first', async () => {
   const base = await startWithSnailProject();
   await base.engine.play(1);
 
@@ -124,7 +124,7 @@ function makeSlowPlugin() {
   };
 }
 
-test('a redraw or an edit during a rebuild still sees the old blocks (03 §11.2)', async () => {
+test('a redraw or an edit during a rebuild still sees the old blocks', async () => {
   const { slow, finishDownload } = makeSlowPlugin();
   const base = await startWithSnailProject([slow]);
 
@@ -138,7 +138,7 @@ test('a redraw or an edit during a rebuild still sees the old blocks (03 §11.2)
   await rebuilding;
 });
 
-// The Program lists the old set's plugins in the project, so autosave has nothing new to write (05 §9.2).
+// The Program lists the old set's plugins in the project, so autosave has nothing new to write.
 test('a rebuild leaves the saved file as it was, so autosave needs no new save', async () => {
   const base = await startWithSnailProject();
   const savedBefore = base.program.save();

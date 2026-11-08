@@ -8,10 +8,10 @@ import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
 
-/** The app's own version, written into every project it saves and shown in Help ▸ About (05 §3). */
+/** The app's own version, written into every project it saves and shown in Help ▸ About. */
 export const APP_VERSION = studioPackage.version;
 
-/** Which plugins to switch on, and the preset's starting settings (03 §10). The Kernel adds their needs. */
+/** Which plugins to switch on, and the preset's starting settings. The Kernel adds their needs. */
 type PluginChoice = {
   chosen: readonly string[];
   presetSettings: Readonly<Record<string, PlainObject>>;
@@ -36,31 +36,31 @@ type BaseSetup = PluginChoice & {
   changeUserSetting: BaseParts['changeUserSetting'];
   clock: Clock;
   timer: WakeUpTimer;
-  // The app's one screen-reader announcer, which plugins speak through (09 §13.1).
+  // The app's one screen-reader announcer, which plugins speak through.
   announce: BaseParts['announce'];
-  // The window's notifications, which plugins send with `api.notify` (09 §10).
+  // The window's notifications, which plugins send with `api.notify`.
   notify: BaseParts['notify'];
-  // Where the pictures and sounds users add are kept (05 §3.4).
+  // Where the pictures and sounds users add are kept.
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
 };
 
-/** Every layer of the base, wired together (02 §1). Copy and paste use the Program's setup too (05 §10). */
+/** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
   kernel: Kernel;
   program: Program;
   programSetup: ProgramSetup;
   engine: Engine;
   runParts: RunParts;
-  /** The added pictures and sounds kept for this page, as plugins read them, so the HTML export can put them in (05 §11.4). */
+  /** The added pictures and sounds kept for this page, as plugins read them, so the HTML export can put them in. */
   assets: BaseParts['assets'];
-  /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
+  /** The App hands over its words for the chosen language, and again whenever the language changes. */
   setWords(findText: (fullKey: string) => string): void;
-  /** The App hands over how it opens tool windows, once its window exists (09 §6.2). */
+  /** The App hands over how it opens tool windows, once its window exists. */
   setToolOpener(openTool: BaseParts['openTool']): void;
-  /** The App hands over how it shows a block in the editor, once its window exists (09 §6.2). */
+  /** The App hands over how it shows a block in the editor, once its window exists. */
   setBlockShower(showBlock: BaseParts['showBlock']): void;
-  /** Stops the run and every plugin, then loads a new set. The project and undo history stay (03 §11.2). Use the new base from then on. */
+  /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
 
@@ -81,7 +81,7 @@ function joined<Part>(part: Part | undefined): Part {
   return part;
 }
 
-// A render gets its own copy of the project, which tells no one about its edits (06 §15).
+// A render gets its own copy of the project, which tells no one about its edits.
 function makeThrowawayProgram(late: LateParts, project: Project): Program {
   const setup = { ...joined(late.programSetup), send: () => undefined };
   return createProgram(setup, structuredClone(project));
@@ -107,7 +107,7 @@ function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
-    // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
+    // Until the App hands over its words, a key stands in for its words, as when a word is missing.
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
     announce: setup.announce,
     notify: setup.notify,
@@ -190,7 +190,7 @@ type Layers = {
   setup: BaseSetup;
 };
 
-// The Engine is made for one plugin set, so a rebuild makes a new one (03 §11.2).
+// The Engine is made for one plugin set, so a rebuild makes a new one.
 function joinEngine(layers: Layers): Base {
   const { kernel, program, late, setup } = layers;
   const runParts = makeRunParts(kernel, program);
@@ -224,7 +224,7 @@ function joinEngine(layers: Layers): Base {
   };
 }
 
-// Steps 1, 3, 4 and 5 of 03 §11.2. The App finishes any edit in progress first (step 2).
+// A rebuild: stop every plugin, load the new set, then redraw the same project. The App finishes any edit in progress first.
 async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base> {
   const { late } = layers;
   late.engine?.stop();
@@ -239,7 +239,7 @@ async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base
   return joinEngine({ ...layers, kernel, programSetup });
 }
 
-/** Starts the Kernel with the chosen plugins, then makes the Program and the Engine (02 §1). */
+/** Starts the Kernel with the chosen plugins, then makes the Program and the Engine. */
 export async function startBase(setup: BaseSetup): Promise<Base> {
   const late: LateParts = { presetSettings: setup.presetSettings };
   const kernel = await startPlugins({
@@ -252,11 +252,11 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   late.programSetup = programSetup;
   const program = createProgram(programSetup, makeFirstProject());
   late.program = program;
-  // The Engine ends threads whose block an edit step took away (06 §14). The listener stays across rebuilds.
+  // The Engine ends threads whose block an edit step took away. The listener stays across rebuilds.
   kernel.messages.on('program.changed', () => {
     late.engine?.checkRunningBlocks();
   });
-  // A run's edits share one undo step until it stops or finishes (05 §4.4).
+  // A run's edits share one undo step until it stops or finishes.
   for (const ended of ['run.stopped', 'run.finished']) {
     kernel.messages.on(ended, () => {
       program.closeRunGroup();

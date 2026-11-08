@@ -81,7 +81,7 @@ function isEmptyScore(score: LiveScore): boolean {
   return score.threads.every((thread) => thread.notes.length + thread.moves.length === 0);
 }
 
-/** The Live score: what the program plays and draws, as sheet music, while it runs (11 §6.4). */
+/** The Live score: what the program plays and draws, as sheet music, while it runs. */
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
   const { zoom, playhead } = useZoomAndPlayhead(api, liveScore.score);

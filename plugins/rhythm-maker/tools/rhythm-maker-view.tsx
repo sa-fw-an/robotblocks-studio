@@ -8,7 +8,7 @@ import { RulerRow } from './ruler-row';
 import type { Words } from './ruler-row';
 import { useRhythmMaker } from './use-rhythm-maker';
 
-/** Finds the tool's words, putting values into marks like `{drum}` (09 §9.4). */
+/** Finds the tool's words, putting values into marks like `{drum}`. */
 function makeWords(api: PluginApi): Words {
   return (key, values = {}) =>
     api.text.find(`tool.${key}`).replace(/\{(\w+)\}/g, (mark, name: string) => {

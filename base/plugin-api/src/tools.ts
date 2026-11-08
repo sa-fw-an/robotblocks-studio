@@ -3,19 +3,19 @@ import type { PluginApi } from './api';
 import type { PlainValue } from './plain-value';
 import type { BlockId } from './project';
 
-/** How a tool window shows: floating over the window, docked in the side panels, or a full-screen sheet on a phone (09 §6.1). */
+/** How a tool window shows: floating over the window, docked in the side panels, or a full-screen sheet on a phone. */
 export type ToolWindowMode = 'floating' | 'docked' | 'sheet';
 
-/** What a tool's view may do with its own window (09 §6.2). */
+/** What a tool's view may do with its own window. */
 export type ToolWindow = {
-  // The tool block whose click opened this window, when a block opened it (04 §11.4).
+  // The tool block whose click opened this window, when a block opened it.
   openedFrom: BlockId | undefined;
   mode: ToolWindowMode;
-  // What this tool kept in this browser last time, like a grid size. Never kept in the project (09 §6.2).
+  // What this tool kept in this browser last time, like a grid size. Never kept in the project.
   saved: PlainValue | undefined;
   /** Keeps a plain value for this tool in this browser. */
   save(value: PlainValue): void;
-  /** Says whether the tool holds work not yet written as blocks, so closing asks first (09 §6.2). */
+  /** Says whether the tool holds work not yet written as blocks, so closing asks first. */
   setUnsavedWork(hasUnsavedWork: boolean): void;
   /** Closes this window. While the tool has unsaved work, it asks first. */
   close(): void;
@@ -24,20 +24,20 @@ export type ToolWindow = {
 /** What the App hands a tool's view: its plugin's own `api`, and its window. */
 export type ToolProps = { api: PluginApi; toolWindow: ToolWindow };
 
-/** A tool a plugin adds, shown in a tool window, like Phrase Maker (09 §6). */
+/** A tool a plugin adds, shown in a tool window, like Phrase Maker. */
 export type ToolDefinition = {
   name: string;
   // A full text key, like `phrase-maker.title`.
   title: string;
-  // The name of one of the base's tool icons. An unknown name shows the plain tool icon (03 §4.1).
+  // The name of one of the base's tool icons. An unknown name shows the plain tool icon.
   icon?: string;
   view: ComponentType<ToolProps>;
-  // In CSS pixels. The window can't be made smaller than this (09 §6.2).
+  // In CSS pixels. The window can't be made smaller than this.
   minWidth: number;
   minHeight: number;
 };
 
-/** Opening tool windows, and showing a block in the editor (09 §6.2). */
+/** Opening tool windows, and showing a block in the editor. */
 export type ToolsApi = {
   /** Opens one of this plugin's tools by short name, or brings its window to the front if it is open. */
   open(name: string, options?: { openedFrom?: BlockId }): void;

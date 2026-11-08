@@ -11,7 +11,7 @@ function toolbar(page: Page) {
   return page.getByRole('banner', { name: 'Toolbar' });
 }
 
-// No toolbar button may stick out past the toolbar's edges (09 §3.2).
+// No toolbar button may stick out past the toolbar's edges.
 async function buttonsOutside(page: Page): Promise<string[]> {
   return toolbar(page).evaluate((bar) => {
     const edges = bar.getBoundingClientRect();

@@ -1,4 +1,4 @@
-/* The phone layout: one main area at a time, chosen in the one bottom bar (09 §4). Colours come only from the theme's CSS variables (09 §8). */
+/* The phone layout: one main area at a time, chosen in the one bottom bar. Colours come only from the theme's CSS variables. */
 
 /* The run controls get their own row, so they stay visible on every tab. */
 .rbs-window[data-phone-view] .rbs-toolbar {
@@ -42,7 +42,7 @@
   text-align: center;
 }
 
-/* The palette bar is a drawer over the workspace, opened from the bottom bar (08 §13.2). */
+/* The palette bar is a drawer over the workspace, opened from the bottom bar. */
 .rbs-window[data-phone-view] .rbs-palette-bar {
   position: absolute;
   inset-block: 0;
@@ -52,7 +52,7 @@
   width: min(20rem, 85%);
 }
 
-/* It fades in; it closes at once, so a drag that closes it can drop where it was (08 §13.2). */
+/* It fades in; it closes at once, so a drag that closes it can drop where it was. */
 .rbs-window[data-palettes='open'] .rbs-palette-bar {
   display: flex;
 }
@@ -72,14 +72,14 @@
   display: block;
 }
 
-/* Tool sheets cover every tab, so their layer stays visible too (09 §6.1). */
+/* Tool sheets cover every tab, so their layer stays visible too. */
 .rbs-window[data-phone-view]:not([data-phone-view='blocks'])
   .rbs-workspace
   > :not(.rbs-stage-card, .rbs-tool-layer) {
   visibility: hidden;
 }
 
-/* The stage fills its tab and can't move. It stays on the page under the other tabs, so its drawing is kept (09 §4.1). */
+/* The stage fills its tab and can't move. It stays on the page under the other tabs, so its drawing is kept. */
 .rbs-window[data-phone-view] .rbs-stage-card:not([data-mode='full']) {
   position: absolute;
   inset: 0;
@@ -95,7 +95,7 @@
   visibility: visible;
 }
 
-/* Letterboxed in the tab, as in full screen (09 §4.1). */
+/* Letterboxed in the tab, as in full screen. */
 .rbs-window[data-phone-view] .rbs-stage-card .rbs-stage-body:not([hidden]) {
   display: flex;
   flex: 1;
@@ -133,7 +133,7 @@
   font-size: 1rem;
 }
 
-/* The one bottom bar: the palette drawer's button and the view tabs (09 §4). */
+/* The one bottom bar: the palette drawer's button and the view tabs. */
 .rbs-phone-bar {
   display: flex;
   padding-block-end: env(safe-area-inset-bottom);
@@ -216,7 +216,7 @@
 }
 
 /* Held sideways a phone is wide but short: the run controls share the toolbar's one row, and the bottom bar puts
-   each icon beside its word, so the blocks keep the height (09 §4). */
+   each icon beside its word, so the blocks keep the height. */
 @media (min-width: 600px) {
   .rbs-window[data-phone-view] .rbs-toolbar {
     flex-wrap: nowrap;

@@ -3,7 +3,7 @@ import { openAfterWelcome, openAtStartSetting } from './open-at-start';
 import { TourView } from './tour-view';
 import { openTour, startTourState } from './tour-state';
 
-// Just before the base's Settings button (900), so the two sit together at the end of the toolbar (09 §3.2).
+// Just before the base's Settings button (900), so the two sit together at the end of the toolbar.
 const TOUR_BUTTON_ORDER = 890;
 
 export default definePlugin({
@@ -19,7 +19,7 @@ export default definePlugin({
     },
   ],
   settings: [openAtStartSetting],
-  // Settings › Project opens the welcome tour again too (09 §11.3).
+  // Settings › Project opens the welcome tour again too.
   settingsActions: [
     {
       name: 'start',
@@ -30,7 +30,7 @@ export default definePlugin({
   ],
   start(api) {
     const tour = startTourState(api);
-    // The first visit: the welcome tour opens once the user has answered the welcome (09 §11.4).
+    // The first visit: the welcome tour opens once the user has answered the welcome.
     api.messages.on('app.welcomed', () => {
       openAfterWelcome(api, tour);
     });

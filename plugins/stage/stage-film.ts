@@ -24,7 +24,7 @@ function spriteImagesIn(bookings: readonly Booking[]): string[] {
     .map((booking) => (booking.data as StageBookings['stage.sprite']).sprite.image);
 }
 
-// Live play paints each booking when it falls due, on two canvases: the drawing, then sprites on top (07 §5).
+// Live play paints each booking when it falls due, on two canvases: the drawing, then sprites on top.
 /** Starts a film of a render's bookings on a canvas: the stage piece's own painter, fed the bookings in run time order. */
 export async function startFilm(
   api: PluginApi,

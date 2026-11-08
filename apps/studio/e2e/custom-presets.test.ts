@@ -56,7 +56,7 @@ function blockSizeChoice(settings: Locator, words: Words): Locator {
     .getByRole('radio', { name: words.large, exact: true });
 }
 
-// The teacher on Music: Drums off, bigger blocks, then Settings › Save as preset… (03 §11.5).
+// The teacher on Music: Drums off, bigger blocks, then Settings › Save as preset….
 async function saveMyClass(page: Page): Promise<string> {
   await openApp(page);
   const screen = await openPluginsScreen(page, ENGLISH);

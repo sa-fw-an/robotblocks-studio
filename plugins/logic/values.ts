@@ -9,14 +9,14 @@ export function isValue(plain: PlainValue): plain is Value {
 export function valueToText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
-  // Fixed words, not translated, so a program acts the same in every language (04 §18).
+  // Fixed words, not translated, so a program acts the same in every language.
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
   // Shown as a decimal, as every printed number is, though the maths inside stays exact.
   if (isFraction(value)) return String(fractionToNumber(value));
   return JSON.stringify(value);
 }
 
-/** A value as print and plus show it: another plugin's value as that plugin writes it, like a pitch as C4 (11 §5.1). */
+/** A value as print and plus show it: another plugin's value as that plugin writes it, like a pitch as C4. */
 export function valueToPrintedText(ctx: BlockCtx, value: Value): string {
   if (typeof value !== 'object' || isFraction(value)) return valueToText(value);
   return ctx.service<LogicService>('logic').printedText(ctx, value);
@@ -29,7 +29,7 @@ function valueToNumber(value: Value): number | undefined {
 }
 
 // Text like "3" or "1/3" counts as a number too, so a typed fraction stays exact. A number no
-// fraction equals stays a plain number (07 §6.2).
+// fraction equals stays a plain number.
 export function readNumberValue(value: Value): Fraction | number | undefined {
   if (typeof value === 'number') return exactFraction(value) ?? value;
   if (typeof value === 'string') return readFraction(value);

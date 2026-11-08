@@ -5,7 +5,7 @@ import type { SoundEffect, SynthDesign, SynthName } from './services';
 // longest fade any sound has: the AM, FM and duo synths fade out over 0.5 s.
 export const RELEASE_SECONDS = 0.5;
 
-/** What a voice plays: a synth, or a recording that is already loaded (07 §9.1). */
+/** What a voice plays: a synth, or a recording that is already loaded. */
 export type VoiceSound =
   | { kind: 'synth'; synth: SynthName }
   | { kind: 'designed-synth'; design: SynthDesign }
@@ -16,7 +16,7 @@ export type VoiceSound =
 
 /** One sound for the audio device to play. Times are clock times; `loudness` is 0 to 1. */
 export type VoiceRequest = {
-  // The booking's channel, so each thread's sound can be shown on its own (11 §6.1).
+  // The booking's channel, so each thread's sound can be shown on its own.
   channel: string;
   sound: VoiceSound;
   hz: number;
@@ -34,19 +34,19 @@ export type VoiceRequest = {
   pan?: number;
 };
 
-// The audio device is also the clock (07 §3.1). Tests use a recorded fake, never real audio.
+// The audio device is also the clock. Tests use a recorded fake, never real audio.
 export type SoundOutput = Clock & {
   // Fetches and decodes a recording, so voices can play it, and resolves to its length in seconds.
   // Fails if the file can't be had.
   loadSample(url: string): Promise<number>;
   startVoice(voice: VoiceRequest): number;
-  // Fades the voice out quickly from `at`, for voice stealing (07 §12.1).
+  // Fades the voice out quickly from `at`, for voice stealing.
   stopVoice(voice: number, at: number): void;
   setMasterVolume(loudness: number, at: number): void;
-  // Fades everything out now, then cuts every voice. Resolves once it is quiet (07 §12.3).
+  // Fades everything out now, then cuts every voice. Resolves once it is quiet.
   silence(fadeSeconds: number): Promise<void>;
   isUnlocked(): boolean;
-  // Called whenever sound turns on, or the system stops it, as for a phone call (07 §11).
+  // Called whenever sound turns on, or the system stops it, as for a phone call.
   onUnlockChange(listener: () => void): void;
   // Lets go of the audio nodes and the unlock listeners when the plugin is switched off.
   dispose(): void;

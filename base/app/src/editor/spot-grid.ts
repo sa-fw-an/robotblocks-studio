@@ -4,7 +4,7 @@ import type { SpotTarget } from './spot-targets';
 // The side of one square cell, in world px.
 const CELL_SIZE = 100;
 
-/** A drag's spot targets, sorted into square cells by where the moving blocks' corner must be to reach each one (08 §6.2). */
+/** A drag's spot targets, sorted into square cells by where the moving blocks' corner must be to reach each one. */
 export type SpotGrid = { targets: readonly SpotTarget[]; cells: Map<string, number[]> };
 
 function cellOf(value: number): number {

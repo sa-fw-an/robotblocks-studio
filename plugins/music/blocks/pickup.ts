@@ -13,7 +13,7 @@ export default defineBlock({
       quickPicks: [0, '1/8', '1/4', '1/2'],
     },
   },
-  // Notes in the first `length` whole notes come before bar 1, so beats and bars count from its end (07 §7).
+  // Notes in the first `length` whole notes come before bar 1, so beats and bars count from its end.
   run(ctx, { length }) {
     ctx.memory(musicMemory).pickup = nearestFraction(length);
   },

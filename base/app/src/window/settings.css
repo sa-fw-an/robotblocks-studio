@@ -1,4 +1,4 @@
-/* The settings screen is a window over the app. It is not modal, so Stop still works (09 §5). */
+/* The settings screen is a window over the app. It is not modal, so Stop still works. */
 .rbs-settings {
   position: fixed;
   inset-block: 5vh;
@@ -15,7 +15,7 @@
 }
 
 /* A rise kept after it ends keeps a `translate`, and that makes the panel the box its fixed dialogs are placed in.
-   Filling only before the start lets My Projects and the other dialogs cover the window (09 §4). */
+   Filling only before the start lets My Projects and the other dialogs cover the window. */
 .rbs-window .rbs-settings,
 .rbs-window .rbs-settings-page {
   animation-fill-mode: backwards;

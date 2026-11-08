@@ -30,7 +30,7 @@ export function readDrum(text: string): string | undefined {
   return findKitSound(text.trim())?.id;
 }
 
-// A slot's `pickerOptions.list` picks which sounds its wheel shows (08 §11.1).
+// A slot's `pickerOptions.list` picks which sounds its wheel shows.
 function listFor(pickerOptions: PlainObject): List {
   return pickerOptions.list === 'effects' ? 'effects' : 'drums';
 }

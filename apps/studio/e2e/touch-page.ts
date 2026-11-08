@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { middleOf, openApp } from './app-page';
 import type { Point } from './app-page';
 
-/** A tablet held sideways: big enough that tool windows float instead of filling the screen (09 §6.1). */
+/** A tablet held sideways: big enough that tool windows float instead of filling the screen. */
 export const TABLET = { width: 1024, height: 768 };
 
 /** Opens the app and picks a preset in the welcome with a finger, then closes the tour. */

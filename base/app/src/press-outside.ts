@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
-/** Closes a menu or panel when a press lands outside it, and outside the button that opened it, if given (08 §10). */
+/** Closes a menu or panel when a press lands outside it, and outside the button that opened it, if given. */
 export function useCloseOnPressOutside(
   inside: RefObject<HTMLElement | null>,
   close: () => void,

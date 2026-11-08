@@ -7,18 +7,18 @@ import type { Gesture } from './pan-zoom';
 import { cancelPress, followPress } from './pointer-press';
 import { makeBoxHandlers } from './selection-box';
 
-/** Opens the workspace menu at a point on the page (08 §7). */
+/** Opens the workspace menu at a point on the page. */
 export function openWorkspaceMenu(editor: BlockEditor, at: Position): void {
   editor.workspace.setState({ menu: { kind: 'workspace', at, world: screenToWorld(editor, at) } });
 }
 
-// Clicking empty space closes menus and clears the selection (08 §8).
+// Clicking empty space closes menus and clears the selection.
 function tapEmptySpace(editor: BlockEditor): void {
   editor.workspace.setState({ menu: undefined, helpBlock: undefined, warningBlock: undefined });
   editor.view.setState({ selection: [] });
 }
 
-// One finger or the mouse pans; a second finger makes it a pinch (08 §7, §13.1).
+// One finger or the mouse pans; a second finger makes it a pinch.
 function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPointerEvent): void {
   const point = { x: event.clientX, y: event.clientY };
   gesture.pointers.set(event.pointerId, point);
@@ -36,7 +36,7 @@ function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPoin
       openWorkspaceMenu(editor, at);
     },
   };
-  // Shift-drag, or a drag in select mode, draws a selection box; any other drag pans (08 §8).
+  // Shift-drag, or a drag in select mode, draws a selection box; any other drag pans.
   if (event.shiftKey || editor.workspace.getState().isSelecting) {
     followPress(event, makeBoxHandlers(editor, point, tapAndHold));
     return;

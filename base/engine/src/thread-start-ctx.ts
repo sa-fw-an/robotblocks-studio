@@ -4,7 +4,7 @@ import { readMemoryOf, useService } from './memory-and-services';
 import { makeRunProgram } from './run-edits';
 import type { Thread } from './thread';
 
-/** The part of a block's ctx a plugin's `threadStarted` hook gets for a new thread (06 §4.1). */
+/** The part of a block's ctx a plugin's `threadStarted` hook gets for a new thread. */
 export function makeThreadStartCtx(
   state: EngineState,
   thread: Thread,

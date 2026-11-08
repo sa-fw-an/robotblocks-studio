@@ -10,7 +10,7 @@ import type { ScoreKeeper } from './score-keeper';
 export type RollSpot = { thread: number; key: number; time: number };
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-// A new note is a quarter note, saved as a note value slot saves it (11 §6.4).
+// A new note is a quarter note, saved as a note value slot saves it.
 const NEW_NOTE_VALUE = '1/4';
 
 // The key is written as music saves a pitch: a letter, a sharp for a black key, and its octave.
@@ -59,7 +59,7 @@ export function addNote(api: PluginApi, keeper: ScoreKeeper, spot: RollSpot): st
   const thread = keeper.score.threads.find((candidate) => candidate.id === spot.thread);
   const found = thread === undefined ? undefined : findParent(project, thread, spot.time);
   if (found?.parent === undefined) return api.text.find('edit.onlyInBlocks');
-  // A block inside a repeat or a loop plays in many places, so "just after it" means nothing (D72).
+  // A block inside a repeat or a loop plays in many places, so "just after it" means nothing.
   if (found.before !== undefined && countPlays(keeper.score, found.before.block) !== 1) {
     return api.text.find('edit.notOnce');
   }

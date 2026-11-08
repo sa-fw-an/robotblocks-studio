@@ -11,8 +11,8 @@ import type { ProgramSetup } from './program-setup';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
 
-const HISTORY_LIMIT = 200; // not final (05 §4.5)
-// One run's edits share one undo step with this label, "Changes made while running" (05 §4.4).
+const HISTORY_LIMIT = 200; // not final
+// One run's edits share one undo step with this label, "Changes made while running".
 const RUN_GROUP_LABEL = 'program.changesWhileRunning';
 
 export type Program = ProgramApi & {
@@ -20,21 +20,21 @@ export type Program = ProgramApi & {
   redo(): void;
   canUndo(): boolean;
   canRedo(): boolean;
-  // Reads project.json text, replaces the project and clears the undo history (05 §4.5, §6).
+  // Reads project.json text, replaces the project and clears the undo history.
   open(fileText: string): OpenProblem[];
-  // Adds another project's blocks and files as one edit step, then sends `program.merged` with what the open check found (05 §11).
+  // Adds another project's blocks and files as one edit step, then sends `program.merged` with what the open check found.
   merge(fileText: string, place: PasteSetup): OpenProblem[];
-  // Gives project.json text (05 §7).
+  // Gives project.json text.
   save(): string;
-  // The title, the last-changed time and the app version are not edit steps, so they change no history (05 §4.2).
+  // The title, the last-changed time and the app version are not edit steps, so they change no history.
   // A new title sends `program.titleChanged`, so the title bar can show it.
   setTitle(title: string): void;
   setModified(modified: string): void;
-  // The version of the app that saves the project (05 §3.3).
+  // The version of the app that saves the project.
   setAppVersion(appVersion: string): void;
-  // A rebuild hands over the new plugin set; the project and its undo history stay (03 §11.2).
+  // A rebuild hands over the new plugin set; the project and its undo history stay.
   changeSetup(setup: ProgramSetup): void;
-  // The run stopped or finished: its next edits start a new undo step (05 §4.4).
+  // The run stopped or finished: its next edits start a new undo step.
   closeRunGroup(): void;
 };
 
@@ -47,12 +47,12 @@ type ProgramState = {
   isRunGroupOpen: boolean;
 };
 
-// Listeners hear this after the step is done, so an edit they make starts a new step (05 §5).
+// Listeners hear this after the step is done, so an edit they make starts a new step.
 function sendChanged(state: ProgramState, step: EditStep, source: ChangeSource): void {
   state.setup.send('program.changed', describeStep(step, source));
 }
 
-// A running program's edits join its open group, so one undo takes them all back (05 §4.4).
+// A running program's edits join its open group, so one undo takes them all back.
 function addToHistory(state: ProgramState, step: EditStep): void {
   const group = state.undoSteps.at(-1);
   if (step.source === 'run' && state.isRunGroupOpen && group !== undefined) {
@@ -75,7 +75,7 @@ function applyNewStep(state: ProgramState, step: EditStep): void {
   sendChanged(state, savedStep, savedStep.source);
 }
 
-// Better lose the undo history than leave the project broken (05 §4.5).
+// Better lose the undo history than leave the project broken.
 function applyFromHistory(state: ProgramState, step: EditStep, source: ChangeSource): void {
   try {
     state.project = applyStep(state.project, step, state.setup);
@@ -121,7 +121,7 @@ function merge(state: ProgramState, fileText: string, place: PasteSetup): OpenPr
 }
 
 function changeSetup(state: ProgramState, newSetup: ProgramSetup): void {
-  // The old set's plugins stay listed, so a plugin turned off keeps its version (05 §9.2).
+  // The old set's plugins stay listed, so a plugin turned off keeps its version.
   const plugins = listProjectPlugins(state.project, state.setup.plugins);
   state.project = { ...state.project, plugins };
   state.setup = newSetup;
@@ -154,7 +154,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
       state.project = { ...state.project, title };
       state.setup.send('program.titleChanged', { title });
     },
-    // Changed in place: views compare project objects, and the time is not something they show (05 §4.2).
+    // Changed in place: views compare project objects, and the time is not something they show.
     setModified: (modified) => {
       state.project.modified = modified;
     },

@@ -6,7 +6,7 @@ The WAV file is written by our own small code: 16-bit PCM, stereo, 44,100 sample
 ## How it works
 
 - It asks for a headless render of the project. The render's `sound.*` bookings are exactly what
-  live play books, so the file sounds the same as live play (07 §13.2).
+  live play books, so the file sounds the same as live play.
 - It hands those bookings to the sound plugin's `sound.render` service, which plays them into an
   offline audio graph through the same instruments, effects and limiter as live play.
 - A 1.5 s tail lets the last notes and effects fade out.

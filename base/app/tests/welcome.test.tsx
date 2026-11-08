@@ -32,7 +32,7 @@ function reduceMotion(): void {
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
 }
 
-test('"Welcome picks a preset" (09 §17)', async () => {
+test('"Welcome picks a preset"', async () => {
   const { chosen } = showWelcome();
 
   fireEvent.click(screen.getByRole('button', { name: /Small/ }));
@@ -70,7 +70,7 @@ test('with reduced motion the choice is made at once', () => {
   expect(chosen).toEqual(['small']);
 });
 
-test('the welcome asks who is using the app, without taking focus (09 §10.1)', () => {
+test('the welcome asks who is using the app, without taking focus', () => {
   showWelcome();
 
   expect(

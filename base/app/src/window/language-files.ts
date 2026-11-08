@@ -2,10 +2,10 @@ import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { LanguageFiles } from '../find-text';
 import english from '../../text/en.json' with { type: 'json' };
 
-/** The base's own English words, by topic, like `window` (09 §9.1). */
+/** The base's own English words, by topic, like `window`. */
 export const BASE_ENGLISH: LanguageFiles = english;
 
-/** Joins the base's words for one language with each plugin's `text/` file for it, by plugin name (09 §9.1). */
+/** Joins the base's words for one language with each plugin's `text/` file for it, by plugin name. */
 export function makeLanguageFiles(
   baseWords: LanguageFiles,
   pluginWords: Readonly<Record<string, PlainObject>>,
@@ -16,7 +16,7 @@ export function makeLanguageFiles(
   return { ...baseWords, ...pluginWords };
 }
 
-/** Puts values into words at their `{name}` marks, so a language can put them in any order (09 §9.4). */
+/** Puts values into words at their `{name}` marks, so a language can put them in any order. */
 export function fillWords(
   words: string,
   values: Readonly<Record<string, PlainValue | undefined>>,

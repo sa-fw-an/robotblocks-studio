@@ -10,7 +10,7 @@ import { readMyBlocks } from './my-blocks';
 import { SearchTree } from './palette-search';
 import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from './palette-tree';
 
-// Which rows of the palette tree are open is kept per user, not in the project (09 §12).
+// Which rows of the palette tree are open is kept per user, not in the project.
 const OPEN_ROWS_SETTING = 'app.paletteTree';
 
 type SearchBoxProps = {
@@ -20,7 +20,7 @@ type SearchBoxProps = {
   setQuery: (query: string) => void;
 };
 
-// The search box is a real text box, so screen readers and the keyboard reach it (08 §5).
+// The search box is a real text box, so screen readers and the keyboard reach it.
 // The clear button empties it and puts focus back in it, ready for new words.
 function SearchBox({ words, clearWords, query, setQuery }: SearchBoxProps) {
   const input = useRef<HTMLInputElement>(null);
@@ -127,7 +127,7 @@ function TreeTools({ editor, isAllOpen, toggleAll }: TreeToolsProps) {
 
 type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 
-/** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar` (09 §3.3). */
+/** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar`. */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
   const { openKeys, toggle, toggleAll, isAllOpen, myBlocks } = useOpenRows(editor, userSettings);

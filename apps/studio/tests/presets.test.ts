@@ -14,7 +14,7 @@ function readShippedFile(id: string): string {
   return readFileSync(new URL(`../../../presets/${id}.json`, import.meta.url), 'utf8');
 }
 
-// Every plugin the set needs, found by walking `needs` in the catalog (03 §8.1).
+// Every plugin the set needs, found by walking `needs` in the catalog.
 function withNeeds(chosen: readonly string[]): string[] {
   const set = new Set(chosen);
   for (const name of set) {
@@ -33,7 +33,7 @@ test.each(SHIPPED_PRESETS)('the shipped %s preset picks only plugins in the cata
   expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
 });
 
-test('the Studio preset picks exactly the plugins in the catalog (11 §8)', () => {
+test('the Studio preset picks exactly the plugins in the catalog', () => {
   const studio = readPresetFile(readShippedFile('studio'));
   expect(studio.plugins.toSorted()).toEqual(CATALOG_NAMES.toSorted());
 });
@@ -64,7 +64,7 @@ test.each(SHIPPED_PRESETS)(
   },
 );
 
-test("Music's palettes hide its advanced blocks, which still load (11 §8)", async () => {
+test("Music's palettes hide its advanced blocks, which still load", async () => {
   const music = readPresetFile(readShippedFile('music'));
   const base = await startTestBase(music.plugins);
   const groups = listPalettes(base.kernel, makeFindText({}, {}), (name) =>
@@ -80,7 +80,7 @@ test("Music's palettes hide its advanced blocks, which still load (11 §8)", asy
   expect(base.kernel.registry.blocks.has('music.free-time')).toBe(true);
 });
 
-test('Art stays sound-free (12 §7)', () => {
+test('Art stays sound-free', () => {
   const art = readPresetFile(readShippedFile('art'));
   expect(withNeeds(art.plugins)).not.toContain('sound');
 });

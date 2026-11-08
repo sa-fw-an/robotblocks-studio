@@ -43,7 +43,7 @@ function makeRings(api: PluginApi, family: Family, picked: string | undefined): 
   ];
 }
 
-/** The `sound.instrument` picker: a family on the inner ring, then an instrument, which plays a note (11 §5.4). */
+/** The `sound.instrument` picker: a family on the inner ring, then an instrument, which plays a note. */
 export function InstrumentPicker(props: PickerProps): ReactNode {
   const { api, parts } = props;
   const [picked, setPicked] = useState(typeof props.value === 'string' ? props.value : undefined);

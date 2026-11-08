@@ -4,13 +4,12 @@ import type { SaveState } from '../storage';
 import type { Database } from './database';
 import { projectWrites } from './project-store';
 
-// Timing from 10 §7.2.
 const QUIET_MS = 1000;
 const LONGEST_WAIT_MS = 5000;
 
-/** Saves the open project to browser storage shortly after every change (10 §7.2). */
+/** Saves the open project to browser storage shortly after every change. */
 export type Autosave = {
-  /** Saves now if anything is waiting. Call it before opening another project or reloading (10 §6.2). */
+  /** Saves now if anything is waiting. Call it before opening another project or reloading. */
   flush(): Promise<void>;
   onSaveState(listener: (state: SaveState) => void): () => void;
 };
@@ -62,7 +61,7 @@ function makeSaveTimers(save: () => Promise<void>) {
   };
 }
 
-// Phones and tablets kill hidden tabs without warning (10 §7.2).
+// Phones and tablets kill hidden tabs without warning.
 function saveWhenPageHides(flush: () => Promise<void>): void {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void flush();
@@ -77,7 +76,7 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
   const timers = makeSaveTimers(saveNow);
 
-  // A failed write keeps the project safe in memory; the banner asks for a download (10 §7.4).
+  // A failed write keeps the project safe in memory; the banner asks for a download.
   async function saveNow(): Promise<void> {
     timers.clear();
     saveStates.tell('saving');

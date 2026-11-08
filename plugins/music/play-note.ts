@@ -9,7 +9,7 @@ import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
 
-// A pitch or drum outside a note plays as a 1/4 note (11 §9).
+// A pitch or drum outside a note plays as a 1/4 note.
 const LONE_NOTE_VALUE = makeFraction(1, 4);
 
 /** A note of this value, played by this block, with nothing in it yet. */
@@ -38,7 +38,7 @@ export function startNote(
   return { ...emptyNote(noteLength(thread, beforeSwing), block), beforeSwing };
 }
 
-/** Runs a note Holder's mouth with `built` as the note being built, so the blocks inside add to it (11 §5.5). */
+/** Runs a note Holder's mouth with `built` as the note being built, so the blocks inside add to it. */
 export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Signal | undefined> {
   const thread = ctx.memory(musicMemory);
   const outer = thread.building;
@@ -70,7 +70,7 @@ function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
   if (built.namedPitches.length > 0) thread.lastNotePitches = built.namedPitches;
 }
 
-/** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
+/** Books a built note at this thread's exact time, says it played, and waits until it ends. */
 export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   rememberPitch(thread, built);
@@ -101,7 +101,7 @@ export function* waitNoteValue(player: Player, value: Fraction): MayPause<void> 
   yield* waitThroughNote(player.ctx, note);
 }
 
-/** Adds to the note this thread is building. Outside a note, it plays as a 1/4 note on its own (11 §9). */
+/** Adds to the note this thread is building. Outside a note, it plays as a 1/4 note on its own. */
 export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   if (thread.building !== null) {

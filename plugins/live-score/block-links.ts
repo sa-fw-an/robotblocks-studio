@@ -1,6 +1,6 @@
 import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 
-/** An edit step being built. Each change is also made on a copy of the project, so the next change knows its `before` (05 §4.1). */
+/** An edit step being built. Each change is also made on a copy of the project, so the next change knows its `before`. */
 export type LinkStep = { project: Project; changes: Change[] };
 
 /** Where a block hangs: the block above it, and whether it is that block's `next` or the first in one of its mouths. */
@@ -50,7 +50,7 @@ function placeOn(block: ProjectBlock, child: BlockId): LinkPlace | undefined {
   return found === undefined ? undefined : { kind: 'mouth', mouth: found[0] };
 }
 
-// The project keeps only downward links (05 §3.1), so a block's parent is found from them.
+// The project keeps only downward links, so a block's parent is found from them.
 function parentLinkOf(project: Project, id: BlockId): ParentLink | undefined {
   for (const [parent, block] of Object.entries(project.blocks)) {
     const place = placeOn(block, id);

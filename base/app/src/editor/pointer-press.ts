@@ -1,13 +1,13 @@
 import type { Position } from '@rbs/plugin-api';
 
-// A drag starts only after the pointer moves 4 px (mouse) or 8 px (touch); less is a tap (08 §6.1).
+// A drag starts only after the pointer moves 4 px (mouse) or 8 px (touch); less is a tap.
 const MOUSE_DRAG_DISTANCE = 4;
 const TOUCH_DRAG_DISTANCE = 8;
-// A long press is 500 ms, moving less than 8 px (08 §13.1).
+// A long press is 500 ms, moving less than 8 px.
 const LONG_PRESS_MILLISECONDS = 500;
 const LONG_PRESS_BUZZ_MILLISECONDS = 10;
 
-/** What a press on a block, a palette block or empty space turns into. Mouse, pen and touch use this one path (08 §13.1). */
+/** What a press on a block, a palette block or empty space turns into. Mouse, pen and touch use this one path. */
 export type PressHandlers = {
   onTap: () => void;
   onLongPress: (at: Position) => void;
@@ -15,7 +15,7 @@ export type PressHandlers = {
   onDragMove: (event: PointerEvent) => void;
   onDragEnd: (event: PointerEvent) => void;
   onDragCancel: () => void;
-  // True where a long press picks the press up instead of ending it: the next move drags in any direction (08 §13.1).
+  // True where a long press picks the press up instead of ending it: the next move drags in any direction.
   doesHoldPickUp?: boolean;
 };
 
@@ -48,7 +48,7 @@ function listenPlaces(press: Press): EventTarget[] {
   return [window, press.start.target];
 }
 
-// Only one press at a time: a second finger never moves the first block (08 §13.1, §16).
+// Only one press at a time: a second finger never moves the first block.
 let current: Press | undefined;
 
 function finish(press: Press): void {
@@ -64,7 +64,7 @@ function longPress(press: Press): void {
   if (press.stage !== 'pressing') return;
   if (press.handlers.doesHoldPickUp === true) press.stage = 'held';
   else finish(press);
-  // A short buzz where the device has one; Safari has no vibrate (08 §13.1).
+  // A short buzz where the device has one; Safari has no vibrate.
   if ('vibrate' in navigator) navigator.vibrate(LONG_PRESS_BUZZ_MILLISECONDS);
   press.handlers.onLongPress({ x: press.start.clientX, y: press.start.clientY });
 }
@@ -82,7 +82,7 @@ function move(press: Press, event: PointerEvent): void {
   if (press.stage === 'dragging') press.handlers.onDragMove(event);
 }
 
-// A cancel comes when the browser takes the pointer away, like a lost tab focus (08 §16).
+// A cancel comes when the browser takes the pointer away, like a lost tab focus.
 function end(press: Press, event: PointerEvent): void {
   const wasDragging = press.stage === 'dragging';
   // A press held and let go without moving is neither a tap nor a drag.
@@ -96,7 +96,7 @@ function end(press: Press, event: PointerEvent): void {
   else if (!wasHeld) press.handlers.onTap();
 }
 
-/** Ends the press now, as if the browser took the pointer away: a pinch starting takes over from it (08 §13.1). */
+/** Ends the press now, as if the browser took the pointer away: a pinch starting takes over from it. */
 export function cancelPress(): void {
   if (current === undefined) return;
   const wasDragging = current.stage === 'dragging';

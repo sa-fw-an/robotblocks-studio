@@ -88,7 +88,7 @@ function makePitchedSynth(
   }
 }
 
-// Vibrato moves the synth's detune, so it needs no extra effect node (07 §9.3).
+// Vibrato moves the synth's detune, so it needs no extra effect node.
 function addVibrato(synth: PitchedSynth, request: VoiceRequest): LFO | undefined {
   if (request.vibrato === undefined) return undefined;
   const cents = (request.vibrato.depth / FULL_AMOUNT) * CENTS_AT_FULL_DEPTH;

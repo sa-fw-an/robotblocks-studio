@@ -12,7 +12,7 @@ holds synth-design blocks; together they make an instrument named after the bloc
 | Tone (`music.tone`) | `oscillator`, `am-synth`, `fm-synth`, `duo-synth`, `envelope`, `filter`, `partial` |
 
 The synth-design blocks do nothing when they run. They only count inside a `timbre` block, straight
-in its mouth (11 §6.1, D49):
+in its mouth:
 
 - `oscillator` (`type`: sine, square, triangle or sawtooth; `partials`, default 6), `am-synth`
   (`harmonicity`, default 1), `fm-synth` (`modulation`, the modulation index, default 10) and

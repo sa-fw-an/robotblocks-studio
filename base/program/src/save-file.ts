@@ -2,7 +2,7 @@ import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { UnzipFileInfo } from 'fflate';
 import { ProjectFileError } from './read-project-file';
 
-/** The added sounds and pictures in a save file, by their path inside it, like `assets/a1.wav` (05 §3.4). */
+/** The added sounds and pictures in a save file, by their path inside it, like `assets/a1.wav`. */
 export type AssetFiles = ReadonlyMap<string, Uint8Array>;
 
 /** What a save file holds: the project.json text and its asset files. */
@@ -10,16 +10,15 @@ export type SaveFileContents = { projectText: string; assetFiles: AssetFiles };
 
 const PROJECT_ENTRY = 'project.json';
 const MEGABYTE = 1024 * 1024;
-// Limits from 05 §12, not final.
 const MAX_ASSET_BYTES = 20 * MEGABYTE;
 const MAX_ALL_ASSETS_BYTES = 100 * MEGABYTE;
 const MAX_PROJECT_BYTES = 20 * MEGABYTE;
 const MAX_ENTRIES = 1000;
-/** A fixed time in every zip entry, so the same project always makes the same bytes (05 §7.4). */
+/** A fixed time in every zip entry, so the same project always makes the same bytes. */
 export const ZIP_ENTRY_TIME = new Date(1980, 0, 1);
 const ZIP_START = [0x50, 0x4b];
 
-/** Packs project.json and its asset files into one `.rbs` save file (05 §7.1). */
+/** Packs project.json and its asset files into one `.rbs` save file. */
 export function writeSaveFile(contents: SaveFileContents): Uint8Array {
   const entries: Record<string, Uint8Array> = { [PROJECT_ENTRY]: strToU8(contents.projectText) };
   const paths = [...contents.assetFiles.keys()].toSorted();
@@ -34,7 +33,7 @@ function isZip(bytes: Uint8Array): boolean {
   return ZIP_START.every((byte, index) => bytes[index] === byte);
 }
 
-// A bare project.json is opened too, for tests and examples (05 §7.1).
+// A bare project.json is opened too, for tests and examples.
 function readBareText(bytes: Uint8Array): SaveFileContents {
   if (bytes.length > MAX_PROJECT_BYTES) throw new ProjectFileError('projectTooBig');
   try {
@@ -73,7 +72,7 @@ function checkSizes(projectBytes: number, assetSizes: readonly number[]): void {
   if (allAssetsBytes > MAX_ALL_ASSETS_BYTES) throw new ProjectFileError('assetsTooBig');
 }
 
-// Checked before unpacking, so a "zip bomb" or an odd path never gets unpacked (05 §12).
+// Checked before unpacking, so a "zip bomb" or an odd path never gets unpacked.
 function checkEntries(entries: readonly UnzipFileInfo[]): void {
   if (entries.length > MAX_ENTRIES) throw new ProjectFileError('tooManyFiles');
   if (!entries.every((entry) => isSafePath(entry.name))) throw new ProjectFileError('badPath');
@@ -94,7 +93,7 @@ function unzipAll(bytes: Uint8Array): Record<string, Uint8Array> {
   }
 }
 
-// A zip can claim a smaller size than an entry really has, so the real bytes are checked too (05 §12).
+// A zip can claim a smaller size than an entry really has, so the real bytes are checked too.
 function unpack(bytes: Uint8Array): SaveFileContents {
   const files = unzipAll(bytes);
   const assetFiles = new Map<string, Uint8Array>();
@@ -110,7 +109,7 @@ function unpack(bytes: Uint8Array): SaveFileContents {
   return { projectText: strFromU8(projectBytes), assetFiles };
 }
 
-/** Reads a `.rbs` save file, or a bare project.json, into its parts. Nothing in it is ever run (05 §7, §12). */
+/** Reads a `.rbs` save file, or a bare project.json, into its parts. Nothing in it is ever run. */
 export function readSaveFile(bytes: Uint8Array): SaveFileContents {
   if (!isZip(bytes)) return readBareText(bytes);
   checkEntries(listEntries(bytes));

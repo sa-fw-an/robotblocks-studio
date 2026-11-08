@@ -53,7 +53,7 @@ function spotsAlongChain(
   return spots;
 }
 
-// An End has no tab, so a stack ending in one only goes where nothing follows (04 §7).
+// An End has no tab, so a stack ending in one only goes where nothing follows.
 function stackSpotsFrom(search: SpotSearch, first: BlockId | undefined): Spot[] {
   return spotsAlongChain(search, first, (id, form) => {
     const spots = form.mouths.flatMap((mouth) => mouthSpots(search, id, mouth));
@@ -102,7 +102,7 @@ function valueSpotsFrom(search: SpotSearch, first: BlockId | undefined): Spot[] 
   ]);
 }
 
-// Above a stack: only on a loose stack whose top isn't a Start or a Value (08 §6.2).
+// Above a stack: only on a loose stack whose top isn't a Start or a Value.
 function aboveStackSpot(search: SpotSearch, top: BlockId): Spot[] {
   if (search.moving.has(top) || search.endsWithEnd) return [];
   const topShape = formOf(search.registry, search.project, search.places, top).shape;
@@ -140,7 +140,7 @@ function readMovingForm(
   };
 }
 
-/** Every valid spot for the moving blocks, in reading order, ending with a new stack at `newStackAt` (08 §6.2, §13.3). */
+/** Every valid spot for the moving blocks, in reading order, ending with a new stack at `newStackAt`. */
 export function findSpots(
   project: Project,
   registry: BlockRegistry,

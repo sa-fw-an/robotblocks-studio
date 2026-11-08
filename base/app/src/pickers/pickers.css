@@ -1,6 +1,6 @@
-/* The pickers' looks. Colours come only from the theme's CSS variables (08 §11, 09 §8). */
+/* The pickers' looks. Colours come only from the theme's CSS variables. */
 
-/* The backdrop sits over the workspace and takes the closing tap; the panel sits over it (08 §11.2). */
+/* The backdrop sits over the workspace and takes the closing tap; the panel sits over it. */
 .rbs-picker-backdrop {
   position: fixed;
   inset: 0;
@@ -13,7 +13,7 @@
   padding: 12px;
 }
 
-/* On a phone the picker is a bottom sheet across the whole width (08 §13.2). It scrolls if it is taller or wider than the screen. */
+/* On a phone the picker is a bottom sheet across the whole width. It scrolls if it is taller or wider than the screen. */
 .rbs-picker-panel.is-sheet {
   inset-inline: 0;
   bottom: 0;
@@ -71,7 +71,7 @@
   background: color-mix(in srgb, var(--ui-text) 25%, transparent);
 }
 
-/* Touch targets are at least 44 px on screen (08 §13.1). */
+/* Touch targets are at least 44 px on screen. */
 .rbs-picker-button {
   display: flex;
   align-items: center;
@@ -120,7 +120,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  /* Number keys keep their order in every language, like a phone's keypad (09 §9.5). */
+  /* Number keys keep their order in every language, like a phone's keypad. */
   direction: ltr;
 }
 
@@ -128,7 +128,7 @@
   width: 8em;
   min-height: 44px;
   padding-inline: 10px;
-  /* Typed numbers read left to right in every language; words keep their own way (08 §4.3). */
+  /* Typed numbers read left to right in every language; words keep their own way. */
   unicode-bidi: plaintext;
 }
 
@@ -154,7 +154,7 @@
   border-radius: 50%;
 }
 
-/* A wheel's List mode on a phone: each ring's label, then its choices in rows that wrap (08 §11.2). */
+/* A wheel's List mode on a phone: each ring's label, then its choices in rows that wrap. */
 .rbs-wheel-list {
   display: flex;
   flex-direction: column;
@@ -220,7 +220,7 @@
   stroke-width: 3px;
 }
 
-/* wheel.tsx sets each word's size to fit its wedge, measured in the block font, so the words use that font (08 §15). */
+/* wheel.tsx sets each word's size to fit its wedge, measured in the block font, so the words use that font. */
 .rbs-wheel-word {
   fill: var(--ui-text);
   font-family: sans-serif;

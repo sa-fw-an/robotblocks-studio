@@ -67,7 +67,7 @@ export default definePlugin({
   run: {
     reset(api, run) {
       const stage = findStage(api);
-      // A headless run has no screen, so it starts its own middle and sprites (06 §16).
+      // A headless run has no screen, so it starts its own middle and sprites.
       if (run.isHeadless) stage.rendered = makeRenderedPart();
       else resetStage(stage, api.settings.read(keepDrawingSetting));
     },

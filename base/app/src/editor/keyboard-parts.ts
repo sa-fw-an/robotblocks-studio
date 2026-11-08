@@ -14,12 +14,12 @@ import { findSpots } from './spots';
 import { templateToMoving } from './template-blocks';
 import { toWorld } from './workspace-view';
 
-// "New stack here" sits this far to the right of the stack it is beside (08 §13.3).
+// "New stack here" sits this far to the right of the stack it is beside.
 const NEW_STACK_GAP = 40;
 // With no stack to sit beside, a new stack goes near the top-left of the view, as a tapped palette block does.
 const VIEW_MARGIN = 40;
 
-// The keyboard picks up a block with every block below it, as a drag does (08 §6.1, §13.3).
+// The keyboard picks up a block with every block below it, as a drag does.
 function toMovingBlocks(
   editor: BlockEditor,
   project: Project,
@@ -34,7 +34,7 @@ function toMovingBlocks(
   return { kind: 'new', top: loose.top, blocks: loose.blocks };
 }
 
-// Beside the stack the moving blocks come from, or the stack with focus when adding a new block (08 §13.3).
+// Beside the stack the moving blocks come from, or the stack with focus when adding a new block.
 function findNewStackPlace(editor: BlockEditor, project: Project, moving: Moving): Position {
   const besideBlock = moving.kind === 'blocks' ? moving.top : editor.view.getState().focus?.block;
   const beside = editor
@@ -63,7 +63,7 @@ function makeEditRules(editor: BlockEditor): EditRules {
   };
 }
 
-// The block menu opens just under the block, as a right-click there would (08 §10).
+// The block menu opens just under the block, as a right-click there would.
 function openBlockMenu(editor: BlockEditor, block: BlockId): void {
   const element = editor.elements.workspace?.querySelector(`[data-block="${block}"]`);
   const rect = element?.getBoundingClientRect();
@@ -76,7 +76,7 @@ function openBlockMenu(editor: BlockEditor, block: BlockId): void {
 function makeEditorActions(editor: BlockEditor): EditorActions {
   return {
     runStack: editor.runStack,
-    // The same delete as the block menu's: just this block, into the trash (08 §8, §9).
+    // The same delete as the block menu's: just this block, into the trash.
     deleteBlock: (block) => {
       deleteBlocks(editor, block, true);
     },
@@ -102,7 +102,7 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
   };
 }
 
-/** Everything the keyboard layer needs, from one block editor and the app's one announcer (08 §13.3, §14). */
+/** Everything the keyboard layer needs, from one block editor and the app's one announcer. */
 export function makeKeyboardParts(editor: BlockEditor, announcer: Announcer): AccessParts {
   return {
     source: editor.source,

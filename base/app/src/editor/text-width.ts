@@ -17,7 +17,7 @@ function findPageCanvas(): HTMLCanvasElement {
   return pageCanvas;
 }
 
-/** Measures words with the page canvas. Each width is kept, so the same words are measured once (08 §15). */
+/** Measures words with the page canvas. Each width is kept, so the same words are measured once. */
 export function makePageTextMeasurer(): MeasureText {
   const context = findPageCanvas().getContext('2d');
   if (context === null) throw new Error('This browser cannot measure text on a canvas');

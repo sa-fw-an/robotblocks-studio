@@ -8,7 +8,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 |---|---|
 | Sensors | Starts `when-key-pressed`, `when-clicked`, `when-turtle-clicked`, `when-cursor-over`, `when-cursor-out`, `when-cursor-down`, `when-cursor-up`; values `key`, `key-code`, `mouse-x`, `mouse-y`, `mouse-down`, `time`, `pixel-color`, `answer`; command `ask` |
 
-- The Start blocks use outside triggers, so a run keeps listening until Stop (06 §6.1). Before Play, nothing happens.
+- The Start blocks use outside triggers, so a run keeps listening until Stop. Before Play, nothing happens.
 - `when-key-pressed` runs for its key (either case), or any key when its slot is empty. Escape and keys the editor or a text box uses never arrive (they are the app's). The key blocks say `readsKeys`, so while a run goes Space arrives too, instead of playing or stopping.
 - The turtle Starts (click, pointer over, pointer out, button down and button up) name a turtle by the name ensemble's blocks use for it (like "Yertle 2", or a `set-name`), or by its start block's name when ensemble is off, or any turtle when empty. A turtle is found by its sprite id, `turtle.` and its stack's top block id. The started stack runs as that turtle: the turtle's stack is its home stack, so its turtle and media blocks act on the turtle under the pointer.
 - `key-code` gives the old browser key code (65 for A, 37 for ←); reading it uses it up, so it is 0 until the next key. `key` is the key itself and stays.
@@ -23,7 +23,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 
 ## Services it gives
 
-- `sensors`, for its own blocks: the last key, the key code, the pointer, the colour at a point, and the questions. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) every value is the default (no key, no pointer, hue 0) and a question is answered with 0 at once, the answer before any (07 §13.2).
+- `sensors`, for its own blocks: the last key, the key code, the pointer, the colour at a point, and the questions. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) every value is the default (no key, no pointer, hue 0) and a question is answered with 0 at once, the answer before any.
 
 ## Messages it sends
 

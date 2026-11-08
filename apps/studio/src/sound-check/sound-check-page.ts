@@ -43,7 +43,7 @@ async function startPage(): Promise<void> {
     },
   });
   base.program.open(steadyBeat);
-  // Pressing Play is also the click that lets the browser start sound (07 §11).
+  // Pressing Play is also the click that lets the browser start sound.
   addButton(controls, words.play, () => {
     void base.engine.play(SEED);
   });

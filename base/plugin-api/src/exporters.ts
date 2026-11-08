@@ -2,18 +2,18 @@ import type { PluginApi } from './api';
 import type { HeadlessRender } from './headless-render';
 import type { Project } from './project';
 
-/** What an exporter's run gets besides the project: its plugin's `api`, and the headless render (05 §11, 07 §13.2). */
+/** What an exporter's run gets besides the project: its plugin's `api`, and the headless render. */
 export type ExportCtx = {
   api: PluginApi;
-  /** Renders the project being exported with no screen, using the seed of the last run. `maxTime` defaults to 60 s (07 §13.2). */
+  /** Renders the project being exported with no screen, using the seed of the last run. `maxTime` defaults to 60 s. */
   render(options?: { maxTime?: number }): Promise<HeadlessRender>;
-  /** An SVG picture of the project's blocks as the editor draws them, in the theme's colours (11 §6.2). */
+  /** An SVG picture of the project's blocks as the editor draws them, in the theme's colours. */
   blocksPicture(): string;
-  /** The app's play-only page as one standalone HTML file, with the project and its added files inside as data (05 §11.4). */
+  /** The app's play-only page as one standalone HTML file, with the project and its added files inside as data. */
   playerPage(): Promise<string>;
 };
 
-/** A file type a plugin can save the project as, listed in Settings › Project › Export (05 §2, 09 §7). */
+/** A file type a plugin can save the project as, listed in Settings › Project › Export. */
 export type ExporterDefinition = {
   name: string;
   // A full text key, like `export-midi.label`.

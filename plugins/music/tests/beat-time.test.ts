@@ -18,7 +18,7 @@ test('seconds are worked out fresh from the stretch start, so 900 quarter notes 
   expect(secondsAt(stretch, makeFraction(900, 4))).toBe(600);
 });
 
-test('a thread started mid-song starts its first stretch at its own time (07 §6.3)', () => {
+test('a thread started mid-song starts its first stretch at its own time', () => {
   const world = makeFakeWorld();
   const thread = world.ctx.memory(musicMemory);
 

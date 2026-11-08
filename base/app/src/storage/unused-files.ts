@@ -2,7 +2,7 @@ import type { Project } from '@rbs/plugin-api';
 import { STORE_NAMES } from './database';
 import type { Database, Write } from './database';
 
-// A stored file's key is its content hash: SHA-256 as 64 hex letters (05 §3.4).
+// A stored file's key is its content hash: SHA-256 as 64 hex letters.
 const HASH_IN_TEXT = /[0-9a-f]{64}/g;
 
 function hashesIn(value: unknown): string[] {
@@ -22,7 +22,7 @@ async function findUsedHashes(database: Database): Promise<Set<string>> {
   return used;
 }
 
-/** Deletes the stored files (blobs) that no stored data and not the open project use (10 §7.1). Gives back how many. */
+/** Deletes the stored files (blobs) that no stored data and not the open project use. Gives back how many. */
 export async function deleteUnusedFiles(
   database: Database,
   readOpenProject: () => Project,
@@ -45,7 +45,7 @@ function holdUntilTabCloses(): Promise<never> {
 
 /** Runs `cleanUp` only when no other tab of this app is open, since another tab may use a file it hasn't saved yet. Then holds a shared lock, so later tabs know this one is open. */
 export async function whenOnlyTab(lockName: string, cleanUp: () => Promise<unknown>) {
-  // Web Locks are missing over plain http (10 §13); then nothing is cleaned up.
+  // Web Locks are missing over plain http; then nothing is cleaned up.
   if (!('locks' in navigator)) return;
   await navigator.locks.request(lockName, { ifAvailable: true }, async (lock) => {
     if (lock !== null) await cleanUp();

@@ -13,7 +13,7 @@ function topLeftOf(stacks: readonly Stack[]): Position {
   };
 }
 
-/** Turns another project's file text into one edit step adding all its blocks and files, after the same open check as opening it. Its settings and plugin data stay behind (05 §11). */
+/** Turns another project's file text into one edit step adding all its blocks and files, after the same open check as opening it. Its settings and plugin data stay behind. */
 export function mergeProjectFile(
   text: string,
   target: Project,

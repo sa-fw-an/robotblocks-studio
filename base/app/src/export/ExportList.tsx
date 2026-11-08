@@ -18,7 +18,7 @@ type ExportListProps = {
   announcer: Pick<Announcer, 'announce'>;
 };
 
-// Makes one file at a time, and says how it went in the list and through the one announcer (09 §13.1).
+// Makes one file at a time, and says how it went in the list and through the one announcer.
 function useExport({ parts, findText, announcer }: ExportListProps) {
   const [isWorking, setIsWorking] = useState(false);
   const [status, setStatus] = useState('');
@@ -58,7 +58,7 @@ function listShown(props: ExportListProps, search: string) {
   );
 }
 
-/** One button per file type the plugins can export, A to Z, under a search box. Picking one makes the file and downloads it (09 §7). */
+/** One button per file type the plugins can export, A to Z, under a search box. Picking one makes the file and downloads it. */
 export function ExportList(props: ExportListProps): ReactNode {
   const { isWorking, status, exportAs } = useExport(props);
   const [search, setSearch] = useState('');

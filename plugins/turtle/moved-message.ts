@@ -2,7 +2,7 @@ import type { BlockCtx } from '@rbs/plugin-api';
 import type { Turtle } from './memory';
 import { findTurtle } from './turtles';
 
-/** What one move block did, with the numbers it used, for the `turtle.moved` message (11 §5.3). */
+/** What one move block did, with the numbers it used, for the `turtle.moved` message. */
 type Moved =
   | { kind: 'forward' | 'back' | 'left' | 'right'; amount: number }
   | { kind: 'arc'; angle: number; radius: number }
@@ -17,7 +17,7 @@ export function poseOf(turtle: Turtle): Pose {
   return { x: turtle.x, y: turtle.y, heading: turtle.heading };
 }
 
-/** Says what a move block did, where the turtle went and whether its pen drew, for the Live score (11 §6.4). */
+/** Says what a move block did, where the turtle went and whether its pen drew, for the Live score. */
 export function sendMoved(ctx: BlockCtx, from: Pose, moved: Moved): void {
   const turtle = findTurtle(ctx);
   ctx.send('turtle.moved', {

@@ -1,4 +1,4 @@
-// Equal temperament with A4 at 440 Hz, as music.pitches previews (07 §8).
+// Equal temperament with A4 at 440 Hz, as music.pitches previews.
 const A4_HZ = 440;
 const A4_SEMITONES_ABOVE_C0 = 57;
 const SEMITONES_PER_OCTAVE = 12;

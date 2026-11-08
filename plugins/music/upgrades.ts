@@ -38,7 +38,7 @@ function pluggedId(value: ProjectSlotValue | undefined): BlockId | undefined {
 }
 
 // Multiply note value has no slot for these blocks, so each becomes its own stack beside the old one.
-// Without a stack to stand beside, the block is left loose and repair-on-open moves it (05 §6).
+// Without a stack to stand beside, the block is left loose and repair-on-open moves it.
 function moveOutPluggedBlocks(
   project: Project,
   tupletId: BlockId,
@@ -71,5 +71,5 @@ function upgradeOldTuplets(project: Project): void {
   }
 }
 
-/** Music's upgrade steps, each tagged with the version it upgrades to (05 §8.1). */
+/** Music's upgrade steps, each tagged with the version it upgrades to. */
 export const upgrades: UpgradeStep[] = [{ to: 2, run: upgradeOldTuplets }];

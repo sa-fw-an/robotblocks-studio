@@ -22,7 +22,7 @@ function addSlotPlaces(places: Places, id: BlockId, slot: string, value: Project
   });
 }
 
-// The project only keeps downward links, so the places are worked out from them (05 §3.1).
+// The project only keeps downward links, so the places are worked out from them.
 export function findPlaces(project: Project): Places {
   const places: Places = new Map();
   for (const stack of project.stacks) {
@@ -50,7 +50,7 @@ export function listChain(
   return chain;
 }
 
-/** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ and tidy up follow (08 §7, §13.3). */
+/** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ and tidy up follow. */
 export function sortStacks<Placed extends Stack>(stacks: readonly Placed[]): Placed[] {
   return stacks.toSorted((first, second) => first.y - second.y || first.x - second.x);
 }

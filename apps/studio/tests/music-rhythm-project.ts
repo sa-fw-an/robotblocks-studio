@@ -39,7 +39,7 @@ export function times(count: number, made: TestBlock): TestBlock[] {
   return Array.from({ length: count }, () => made);
 }
 
-// Gives each block a short id and keeps it in `blocks`, the way a project file holds blocks (05 §3.1).
+// Gives each block a short id and keeps it in `blocks`, the way a project file holds blocks.
 function makeBlockList(blocks: Record<string, ProjectBlock>) {
   function addOne(made: TestBlock): string {
     const id = `b${String(Object.keys(blocks).length)}`;

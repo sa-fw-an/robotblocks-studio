@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
 
-// The kinds of file the asset store keeps (05 §12); the browser's picker shows only these. Data files are for data's load blocks.
+// The kinds of file the asset store keeps; the browser's picker shows only these. Data files are for data's load blocks.
 const ACCEPTED = 'image/*,audio/*,.json,.txt';
 
-/** Keeps a picked file in this browser and adds it to the project in one edit step, so one undo takes it away (05 §4). */
+/** Keeps a picked file in this browser and adds it to the project in one edit step, so one undo takes it away. */
 export async function addFile(api: PluginApi, file: File): Promise<void> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   // The store refuses a file that is too big or of a kind it doesn't keep; the user hears why and can pick another.
@@ -30,7 +30,7 @@ export async function addFile(api: PluginApi, file: File): Promise<void> {
 // The piece's file input, so its toolbar button and its More item both open the same browser picker.
 let fileInput: HTMLInputElement | null = null;
 
-/** Opens the browser's file picker: the piece's `act`, which its toolbar button and More item call (09 §3.2). */
+/** Opens the browser's file picker: the piece's `act`, which its toolbar button and More item call. */
 export function pickFile(): void {
   fileInput?.click();
 }

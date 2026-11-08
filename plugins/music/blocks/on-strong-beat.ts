@@ -10,7 +10,7 @@ export default defineBlock({
     beat: { type: 'number', default: 1, rules: { min: 1, whole: true }, quickPicks: [1, 2, 3, 4] },
     action: ACTION_SLOT,
   },
-  // Starts the action at the start of this beat of every bar, counted after the pickup (07 §7).
+  // Starts the action at the start of this beat of every bar, counted after the pickup.
   run(ctx, { beat, action }) {
     addBeatHook(ctx, { every: 'strong-beat', beat, action });
   },

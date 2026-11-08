@@ -17,31 +17,31 @@ import type { MessageBus } from './message-bus';
 import { isOwnedBy } from './registry';
 import type { Registry } from './registry';
 
-// The base's own topics. Any plugin may listen to them; only the base sends them (03 §7).
+// The base's own topics. Any plugin may listen to them; only the base sends them.
 const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
 
-/** A notification with its words found, as the window shows it (09 §10). */
+/** A notification with its words found, as the window shows it. */
 export type WindowNotification = {
   kind: NotificationKind;
   words: string;
   action?: { words: string; act: () => void };
 };
 
-/** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
+/** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api`. */
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'> & {
-  /** Opens a tool window by the tool's full name, like `phrase-maker.grid` (09 §6.2). */
+  /** Opens a tool window by the tool's full name, like `phrase-maker.grid`. */
   openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
-  /** Scrolls the editor to a block and flashes it, for `api.tools.showBlock` (09 §6.2). */
+  /** Scrolls the editor to a block and flashes it, for `api.tools.showBlock`. */
   showBlock(id: BlockId): void;
-  /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
+  /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default. */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
-  /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it (09 §12). */
+  /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it. */
   changeUserSetting(fullName: string, value: PlainValue): void;
-  /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
+  /** The words for a full text key, like `logic.title`, in the current language. */
   findText(fullKey: string): string;
-  /** Says words out loud through the app's one screen-reader announcer (09 §13.1). */
+  /** Says words out loud through the app's one screen-reader announcer. */
   announce(words: string, loudness?: 'polite' | 'assertive'): void;
-  /** Shows a notification in the window, which screen readers hear too (09 §10). */
+  /** Shows a notification in the window, which screen readers hear too. */
   notify(notification: WindowNotification): void;
 };
 
@@ -58,13 +58,13 @@ function isBaseTopic(topic: string): boolean {
   return BASE_TOPICS.includes(topic);
 }
 
-/** Throws unless the message is `<plugin>.<a short name in the plugin's messages>` (03 §7). */
+/** Throws unless the message is `<plugin>.<a short name in the plugin's messages>`. */
 export function checkCanSend(plugin: string, name: string, messages: readonly string[] = []): void {
   const isMine = ownerOf(name) === plugin && messages.includes(name.slice(plugin.length + 1));
   if (!isMine) throw new Error(`${plugin} can't send "${name}": it isn't in its messages`);
 }
 
-// A plugin may use only itself and the plugins it lists in needs or optional needs (03 §6, §7).
+// A plugin may use only itself and the plugins it lists in needs or optional needs.
 function canUse(info: PluginInfo, otherPlugin: string): boolean {
   if (otherPlugin === info.name || info.needs.includes(otherPlugin)) return true;
   return info.optionalNeeds?.includes(otherPlugin) ?? false;
@@ -93,7 +93,7 @@ function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
       checkCanUse(name);
       const service = registry.services.get(name);
       if (service === undefined) throw new Error(`${me} needs "${name}", but it is off`);
-      // The name carries the service's type, which comes from its provider's services.ts (03 §6).
+      // The name carries the service's type, which comes from its provider's services.ts.
       return service as Service;
     },
     find<Service>(name: ServiceName<Service>): Service | undefined {
@@ -106,12 +106,12 @@ function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
 function makeSettings(plugin: LoadedPlugin, base: BaseParts): SettingsApi {
   return {
     read<Setting extends SettingDefinition>(setting: Setting): Setting['default'] {
-      // The entry gives back the stored value only if it fits the setting, else its default (03 §12).
+      // The entry gives back the stored value only if it fits the setting, else its default.
       return base.readSetting(`${plugin.info.name}.${setting.name}`, setting) as Setting['default'];
     },
     change(setting, value) {
       const fullName = `${plugin.info.name}.${setting.name}`;
-      // The project changes only by edit steps, so a project setting can't change here (05 §4).
+      // The project changes only by edit steps, so a project setting can't change here.
       if (setting.scope !== 'user') throw new Error(`${fullName} is a project setting`);
       base.changeUserSetting(fullName, value);
     },
@@ -135,7 +135,7 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
   };
 }
 
-// A plugin records bookings only under its own names, like `stage.drawing` (07 §13.2).
+// A plugin records bookings only under its own names, like `stage.drawing`.
 function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
   const me = plugin.info.name;
   return {
@@ -149,14 +149,14 @@ function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
   };
 }
 
-// Every plugin's label names its title `<plugin>.title`; an unknown key comes back as itself (09 §9.2).
+// Every plugin's label names its title `<plugin>.title`; an unknown key comes back as itself.
 function findPluginTitle(base: BaseParts, plugin: string): string {
   const key = `${plugin}.title`;
   const words = base.findText(key);
   return words === key ? plugin : words;
 }
 
-// A plugin names its words by its own text keys, for the notification and for its action button (09 §10.2).
+// A plugin names its words by its own text keys, for the notification and for its action button.
 function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] {
   const find = (key: string) => base.findText(`${plugin.info.name}.${key}`);
   return (key, options = {}) => {
@@ -185,13 +185,13 @@ function makeFiles(plugin: LoadedPlugin, registry: Registry): FilesApi {
   };
 }
 
-/** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
+/** Makes the `api` object for one plugin. It knows who is calling, so it can check names. */
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
     services: makeServices(plugin, parts.registry),
     messages: makeMessages(plugin, parts.bus),
     settings: makeSettings(plugin, parts.base),
-    // A plugin finds only its own words: the Kernel puts its name in front of the key (03 §4.3).
+    // A plugin finds only its own words: the Kernel puts its name in front of the key.
     text: {
       find: (key) => parts.base.findText(`${plugin.info.name}.${key}`),
       pluginTitle: (name) => findPluginTitle(parts.base, name),
@@ -201,7 +201,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     time: parts.base.time,
     assets: parts.base.assets,
     files: makeFiles(plugin, parts.registry),
-    // A plugin opens only its own tools, by short name (03 §4.3).
+    // A plugin opens only its own tools, by short name.
     tools: {
       open: (name, options) => {
         parts.base.openTool(`${plugin.info.name}.${name}`, options);

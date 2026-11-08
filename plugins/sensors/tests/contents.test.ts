@@ -23,7 +23,7 @@ test('main.ts lists every block file, each under its own file name', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
 });
 
-test('"every block in 11 §6.3 exists": the sensors blocks, with ask and answer for typed input', () => {
+test('every sensors block exists: the sensors blocks, with ask and answer for typed input', () => {
   expect(blocks.map((block) => [block.name, block.shape])).toEqual([
     ['when-key-pressed', 'start'],
     ['when-clicked', 'start'],

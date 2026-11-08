@@ -38,7 +38,7 @@ async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Close settings' }).tap();
 }
 
-// Builds "start, forward 100" by touch: each block is dragged out of the drawer, which slides away (08 §13.2).
+// Builds "start, forward 100" by touch: each block is dragged out of the drawer, which slides away.
 async function buildProgram(page: Page): Promise<void> {
   const touches = await page.context().newCDPSession(page);
   await openPalettes(page);
@@ -60,7 +60,7 @@ async function buildProgram(page: Page): Promise<void> {
   await expect(workspaceBlocks(page)).toHaveCount(2);
 }
 
-// "Pickers open as bottom sheets" (08 §13.2).
+// "Pickers open as bottom sheets".
 async function editStepsInSheet(page: Page): Promise<void> {
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');
@@ -122,7 +122,7 @@ async function checkEveryView(page: Page): Promise<void> {
 async function expectMyProjectsStyled(myProjects: Locator): Promise<void> {
   await expect(myProjects.getByRole('heading')).toHaveCount(1);
   for (const picker of ['Open a file…', 'Import backup…']) {
-    // Chrome opens project files with its own picker, from a plain button (10 §8).
+    // Chrome opens project files with its own picker, from a plain button.
     const button = myProjects.locator('label, button', { hasText: picker });
     await expect(button).toHaveCSS('border-radius', '8px');
     expect((await roundedBox(button)).height).toBeGreaterThanOrEqual(44);

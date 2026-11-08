@@ -26,7 +26,7 @@ export function findNameSlots(
   });
 }
 
-/** The name keys of these slots. Names match after trimming and lowercase, as at run time (06 §6.2). */
+/** The name keys of these slots. Names match after trimming and lowercase, as at run time. */
 export function keysOf(slots: readonly NameSlot[]): Set<string> {
   return new Set(slots.map((slot) => nameKey(slot.name)));
 }

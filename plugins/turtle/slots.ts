@@ -1,6 +1,6 @@
 import type { SlotDefinition } from '@rbs/plugin-api';
 
-// Angles use the number slot, with the common angles as quick picks (11 §5.3).
+// Angles use the number slot, with the common angles as quick picks.
 const ANGLE_QUICK_PICKS = [30, 45, 60, 90, 120, 180];
 
 /** The slot for how far `forward` and `back` go, in stage units. */
@@ -19,7 +19,7 @@ export function angleSlot(degrees: number) {
   } satisfies SlotDefinition;
 }
 
-/** A slot for one of the pen's 0 to 100 numbers. A plugged value outside is clamped (11 §9). */
+/** A slot for one of the pen's 0 to 100 numbers. A plugged value outside is clamped. */
 export function percentSlot(percent: number) {
   return {
     type: 'number',

@@ -2,7 +2,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 
-// A plugin's tests may not import another plugin (03 §13), so this stands in for music's pitch reader:
+// A plugin's tests may not import another plugin, so this stands in for music's pitch reader:
 // solfège or a letter, then any flats (b), in equal temperament with A4 (semitone 57) at 440 Hz.
 const STEPS: Record<string, number> = {
   do: 0,

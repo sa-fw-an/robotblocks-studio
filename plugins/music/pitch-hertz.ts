@@ -21,7 +21,7 @@ export const C4_SEMITONE = 48;
 const SHARP_DEGREES = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
 const FLAT_DEGREES = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
 
-/** A tuning system: the ratio above its base pitch of each step in one octave, and the ratio it repeats at (07 §8). */
+/** A tuning system: the ratio above its base pitch of each step in one octave, and the ratio it repeats at. */
 export type Temperament = {
   name: string;
   ratios: readonly number[];
@@ -32,14 +32,14 @@ export type Temperament = {
 /** What turning a pitch into hertz depends on: the key and its scale, movable do, A4 and the temperament. */
 export type Tuning = {
   key: Key;
-  // Worked out from the key, or from a mode made with `define-mode` (11 §5.5).
+  // Worked out from the key, or from a mode made with `define-mode`.
   scale: Scale;
   isMovableDo: boolean;
   a4: number;
   temperament: Temperament;
 };
 
-// Fixed do is always C; movable do follows the key, so in A minor la is A and do is C (11 §9).
+// Fixed do is always C; movable do follows the key, so in A minor la is A and do is C.
 function stepOfName(name: PitchName, tuning: Tuning): number {
   if (!isSolfege(name)) return NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0;
   const syllable = SOLFEGE.indexOf(name.base);
@@ -54,7 +54,7 @@ export function semitoneOf(pitch: PitchValue, tuning: Tuning): number | undefine
   return pitch.octave * SEMITONES_PER_OCTAVE + stepOfName(name, tuning) + name.accidental;
 }
 
-/** Equal temperament, 12 steps to the octave: the default tuning (07 §8). */
+/** Equal temperament, 12 steps to the octave: the default tuning. */
 export function hertzOf(semitone: number, a4: number): number {
   return a4 * 2 ** ((semitone - A4_SEMITONE) / SEMITONES_PER_OCTAVE);
 }

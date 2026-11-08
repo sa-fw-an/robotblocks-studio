@@ -111,7 +111,7 @@ test('turning on a plugin whose needs are on turns it on at once', () => {
   expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
 });
 
-test("A toggle's on prompt lists the needs that are off, and Turn on turns them on (03 §11.1)", () => {
+test("A toggle's on prompt lists the needs that are off, and Turn on turns them on", () => {
   const calls = showScreen([]);
 
   fireEvent.click(pluginSwitch('Rhymes'));
@@ -135,7 +135,7 @@ test('Cancel in a toggle prompt changes nothing', () => {
   expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
-test("A toggle's off prompt lists the plugins that need it, and Turn off turns them all off (03 §11.1)", () => {
+test("A toggle's off prompt lists the plugins that need it, and Turn off turns them all off", () => {
   const calls = showScreen(['rhymes', 'speaker']);
 
   fireEvent.click(pluginSwitch('Speaker'));
@@ -148,7 +148,7 @@ test("A toggle's off prompt lists the plugins that need it, and Turn off turns t
   expect(calls.turnedOff).toEqual([['speaker', 'poems', 'rhymes']]);
 });
 
-test('turning off a plugin the project uses warns about placeholders (03 §11.1)', () => {
+test('turning off a plugin the project uses warns about placeholders', () => {
   showScreen(['paint'], ['paint']);
 
   fireEvent.click(pluginSwitch('Paint'));
@@ -157,7 +157,7 @@ test('turning off a plugin the project uses warns about placeholders (03 §11.1)
   expect(within(question).getByText(/grey placeholders/)).toBeTruthy();
 });
 
-test('a need that was added by itself is tagged with who needs it (03 §11.1)', () => {
+test('a need that was added by itself is tagged with who needs it', () => {
   showScreen(['poems']);
 
   expect(screen.getByText('needed by Poems')).toBeTruthy();
@@ -255,7 +255,7 @@ test('Turn all off turns every plugin off, in one change', () => {
   }
 });
 
-test('Turn all off asks first when the project uses a plugin, and Cancel keeps them on (03 §11.1)', () => {
+test('Turn all off asks first when the project uses a plugin, and Cancel keeps them on', () => {
   const calls = showScreen(['paint'], ['paint']);
 
   fireEvent.click(screen.getByRole('button', { name: 'Turn all off' }));

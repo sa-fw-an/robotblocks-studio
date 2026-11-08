@@ -16,7 +16,7 @@ const GRID_COLUMNS = 25;
 const WAIT_SECONDS = 0.25;
 const WHEEL_TURNS = 30;
 const RUN_WATCH_MS = 2000;
-// The goal is 60 frames a second, about 16 ms a frame (08 §15, 12 §11). The page runs 4 times
+// The goal is 60 frames a second, about 16 ms a frame. The page runs 4 times
 // slower beside other tests, so only a clear slowdown fails: 3 frames typical, or 15 for the slowest.
 const CLEAR_SLOWDOWN_MS = 50;
 const CLEAR_SLOWEST_FRAME_MS = 250;
@@ -87,7 +87,7 @@ function report(open: number, edit: number, measures: Measures): void {
   }
 }
 
-test.describe('5,000 blocks: scrolling and dragging stay smooth (a goal, 08 §15, 12 §11)', () => {
+test.describe('5,000 blocks: scrolling and dragging stay smooth (a goal)', () => {
   test.setTimeout(120_000);
 
   test('500 stacks of 10 blocks', async ({ page }) => {

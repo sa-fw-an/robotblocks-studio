@@ -21,7 +21,7 @@ import memory from './memory';
 import { listenOutside } from './outside-events';
 import { dropQuestions, findSensorState, startSensorState } from './sensor-state';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
+// `stop` is handed no api, so this is its only way to reach what `start` made.
 let stopListening: (() => void) | undefined;
 
 export default definePlugin({
@@ -46,7 +46,7 @@ export default definePlugin({
   palettes: [{ name: 'sensors', color: 'sensors', icon: 'cursor' }],
   colors,
   memory,
-  // Outside triggers keep a run listening until Stop (06 §6.1).
+  // Outside triggers keep a run listening until Stop.
   triggers: [
     { name: 'keyPressed', outside: true },
     { name: 'stageClicked', outside: true },

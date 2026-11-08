@@ -47,7 +47,7 @@ export default definePlugin({
     }
   },
   run: {
-    // Each sample's file is fetched and decoded before run time 0, so its first note is on time (07 §10.1).
+    // Each sample's file is fetched and decoded before run time 0, so its first note is on time.
     async prepare(api) {
       const instruments = await registerSamples(api);
       await api.services.get<SoundService>('sound').load(instruments);

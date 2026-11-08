@@ -12,7 +12,7 @@ function label(name: string, needs: string[]) {
   return { name, version: 1, api: PLUGIN_API_VERSION, title: name, description: '', needs };
 }
 
-// A tool plugin puts its tool block in the sea's palette, as tool plugins do with the Tools palette (11 §6.1).
+// A tool plugin puts its tool block in the sea's palette, as tool plugins do with the Tools palette.
 const NET: PluginContents = {
   blocks: [
     { name: 'net-maker', palette: 'sea.waves', shape: 'start', trigger: 'tool', tool: 'net' },
@@ -33,7 +33,7 @@ function startSeaAndNet() {
   });
 }
 
-test("a block can sit in a palette of a plugin it needs, after that palette's own blocks (03 §5)", async () => {
+test("a block can sit in a palette of a plugin it needs, after that palette's own blocks", async () => {
   const kernel = await startSeaAndNet();
 
   const waves = listPalettes(kernel, findText, SHOW_ALL)[0]?.palettes[0];

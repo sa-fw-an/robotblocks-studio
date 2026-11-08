@@ -14,7 +14,7 @@ test('main.ts lists every block file, each under its own file name', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
 });
 
-test('"every block in 11 §6.3 exists": the values loudness and pitch heard', () => {
+test('every mic block exists: the values loudness and pitch heard', () => {
   expect(blocks.map((block) => [block.name, block.shape])).toEqual([
     ['loudness', 'value'],
     ['pitch-heard', 'value'],

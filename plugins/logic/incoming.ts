@@ -35,7 +35,7 @@ function renameBroadcasts(incoming: Incoming): IncomingSlot[] {
   return renameClashing(incoming, BROADCAST_NAME_SLOT.options.kind, () => true);
 }
 
-/** Paste keeps events and variables shared, as the user is working in one program; a merge keeps both programs apart (05 §11). */
+/** Paste keeps events and variables shared, as the user is working in one program; a merge keeps both programs apart. */
 export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const actionSlots = renameActions(incoming);
   if (incoming.way === 'paste') return { slots: actionSlots };

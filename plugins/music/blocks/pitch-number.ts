@@ -20,7 +20,7 @@ export default defineBlock({
   },
   belongsInside: ['music.note'],
   // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, so 7 is G4; in `equal-19` each is a 19th of an octave.
-  // Named in solfège, so the trace is the same for every user; the pitch-names setting only changes the view (12 §11).
+  // Named in solfège, so the trace is the same for every user; the pitch-names setting only changes the view.
   *run(ctx, { number }) {
     const thread = ctx.memory(musicMemory);
     const tuning = tuningForBlock(ctx);

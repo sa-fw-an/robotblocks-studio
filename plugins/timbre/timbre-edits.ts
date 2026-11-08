@@ -9,7 +9,7 @@ import { TIMBRE_BLOCKS } from './timbre-blocks';
 const NEW_STACK_PLACE = { x: 40, y: 40 };
 const MOUTH = { kind: 'mouth', mouth: 'do' } as const;
 
-// Ids only need to be unique inside the project, so counting up from the block count is enough (05 §3.1).
+// Ids only need to be unique inside the project, so counting up from the block count is enough.
 function freeId(project: Project): BlockId {
   let number = Object.keys(project.blocks).length + 1;
   while (project.blocks[`timbre${number}`] !== undefined) number += 1;
@@ -29,7 +29,7 @@ function makeDesignBlock(name: string): ProjectBlock {
   return { name, slots: Object.fromEntries(values) };
 }
 
-// Every tool action is one edit step, so one undo takes it back (05 §4.3).
+// Every tool action is one edit step, so one undo takes it back.
 function makeStep(label: string, changes: Change[], focus: BlockId[]): EditStep {
   return { label: `timbre.edits.${label}`, source: 'tool', changes, focus };
 }

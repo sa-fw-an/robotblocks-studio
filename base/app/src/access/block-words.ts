@@ -51,7 +51,7 @@ function readBaseValue(reading: Reading, value: PlainValue): string {
   return String(value);
 }
 
-// A file slot says the file's name, or what it wants while empty, like "Choose a picture" (08 §4.2).
+// A file slot says the file's name, or what it wants while empty, like "Choose a picture".
 function readFile(
   reading: Reading,
   value: ProjectSlotValue | undefined,
@@ -61,7 +61,7 @@ function readFile(
   return asset?.name ?? wantedFileWords(slot, reading.findText);
 }
 
-// A plugin's slot type turns its own values into words, like "red" for a color (04 §5.2).
+// A plugin's slot type turns its own values into words, like "red" for a color.
 function readValue(
   reading: Reading,
   value: ProjectSlotValue | undefined,
@@ -86,12 +86,12 @@ function readSlotValue(
   return readValue(reading, value, slot?.type);
 }
 
-/** A block's name with its slot values, like "repeat 4": its label, then its values in slot order (08 §14). */
+/** A block's name with its slot values, like "repeat 4": its label, then its values in slot order. */
 export function nameBlock(reading: Reading, id: BlockId): string {
   const block = reading.project.blocks[id];
   if (block === undefined) return id;
   const look = reading.lookUp(block.name);
-  // A placeholder is named without its plugin, like `sparkle` for `extras.sparkle` (08 §4.4).
+  // A placeholder is named without its plugin, like `sparkle` for `extras.sparkle`.
   if (look === undefined) return shortNameOf(block.name);
   const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
@@ -102,7 +102,7 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   return fillWords(nameWithValues, { label: look.text.label, values: values.join(' ') });
 }
 
-/** A slot read out as "times: 4". Its picker opens with Enter (08 §14). */
+/** A slot read out as "times: 4". Its picker opens with Enter. */
 export function describeSlot(reading: Reading, id: BlockId, slot: string): string {
   const block = reading.project.blocks[id];
   const look = block === undefined ? undefined : reading.lookUp(block.name);
@@ -128,7 +128,7 @@ function describeShape(reading: Reading, definition: BlockDefinition): string {
   return `${shape}, ${fillWords(mouths, { count })}`;
 }
 
-/** Says which block holds this one, like "inside repeat 4" or "in test of if" (08 §14). */
+/** Says which block holds this one, like "inside repeat 4" or "in test of if". */
 export function describeHolder(reading: Reading, holder: Holder): string {
   const block = nameBlock(reading, holder.block);
   const look = reading.lookUp(reading.project.blocks[holder.block]?.name ?? '');
@@ -151,7 +151,7 @@ function describePlace(reading: Reading, id: BlockId, place: BlockPlace): string
   return [...holder, position];
 }
 
-// A collapsed block says so, and how many blocks it hides (08 §14).
+// A collapsed block says so, and how many blocks it hides.
 function describeCollapsed(reading: Reading, id: BlockId): string[] {
   if (reading.project.blocks[id]?.collapsed !== true) return [];
   const count = countHiddenBlocks(reading.project, id);
@@ -160,7 +160,7 @@ function describeCollapsed(reading: Reading, id: BlockId): string[] {
   return [collapsed, fillWords(reading.findText('access.hiddenBlocks'), { count })];
 }
 
-/** The whole label a screen reader hears on a block: name and values, shape, place, hidden blocks (08 §14). */
+/** The whole label a screen reader hears on a block: name and values, shape, place, hidden blocks. */
 export function describeBlock(reading: Reading, id: BlockId, place: BlockPlace): string {
   const name = nameBlock(reading, id);
   const look = reading.lookUp(reading.project.blocks[id]?.name ?? '');

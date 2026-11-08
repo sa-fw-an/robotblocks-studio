@@ -130,7 +130,7 @@ function marksText(marks: NoteMarks | undefined): string {
   return accent + words.map((word) => (word === '' ? '' : ` ${word}`)).join('');
 }
 
-// A percussion line names its sound above the note, small, where the sound changes (11 §6.4).
+// A percussion line names its sound above the note, small, where the sound changes.
 function nameMarkup(name: string | undefined): string {
   return name === undefined ? '' : `^\\markup \\small ${lilypondString(name)}`;
 }
@@ -209,7 +209,7 @@ function staffLine(part: ScorePart, index: number): string {
   return `    \\new ${staff} ${withBlock}\\${partIdentifier(index)}`;
 }
 
-/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave (11 §6.2). */
+/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. */
 export function writeLilypond(score: Score): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,

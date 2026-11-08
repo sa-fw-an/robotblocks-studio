@@ -19,7 +19,7 @@ test('typed text in a pitch slot is saved in the fixed form, or as hertz', () =>
   expect(pitchSlotType.fromText('loud')).toBeUndefined();
 });
 
-test('a pitch reaches a block as a saved pitch, text like C4, or a number of hertz (04 §6.1)', () => {
+test('a pitch reaches a block as a saved pitch, text like C4, or a number of hertz', () => {
   expect(readPitch({ name: 'Sol', octave: 4 })).toEqual({ name: 'sol', octave: 4 });
   expect(readPitch('C4')).toEqual({ name: 'C', octave: 4 });
   expect(readPitch(261.6)).toBe(261.6);

@@ -4,10 +4,10 @@ import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
 import type { MovingBlocks } from './moving-blocks';
 
-/** A stack the user saved to reuse: its name, and its blocks as fragment text. Plain data, never code (04 §13, 08 §9). */
+/** A stack the user saved to reuse: its name, and its blocks as fragment text. Plain data, never code. */
 export type MyBlock = { name: string; text: string };
 
-// Kept per user in this browser and shared by every project; never in a project (08 §9, 10 §7.1).
+// Kept per user in this browser and shared by every project; never in a project.
 const MY_BLOCKS_SETTING = 'app.myBlocks';
 
 function readMyBlock(value: PlainValue): MyBlock[] {
@@ -22,7 +22,7 @@ export function readMyBlocks(values: Readonly<Record<string, PlainValue>>): MyBl
   return Array.isArray(stored) ? stored.flatMap(readMyBlock) : [];
 }
 
-/** Saves a copy of the block and everything below and inside it as a My Block. The project doesn't change (08 §9). */
+/** Saves a copy of the block and everything below and inside it as a My Block. The project doesn't change. */
 export function saveMyBlock(editor: BlockEditor, block: BlockId, name: string): void {
   const text = editor.fragments.copy(editor.source.read(), [block]);
   const saved = readMyBlocks(editor.userSettings.read());
@@ -35,13 +35,13 @@ export function removeMyBlock(userSettings: UserSettings, index: number): void {
   void userSettings.change(MY_BLOCKS_SETTING, kept);
 }
 
-/** A My Block as new blocks with new ids, to drag or add like a palette block: plain copies (08 §9). */
+/** A My Block as new blocks with new ids, to drag or add like a palette block: plain copies. */
 export function myBlockToMoving(editor: BlockEditor, text: string): MovingBlocks | undefined {
   const loose = editor.fragments.toNewBlocks(text, editor.source.read());
   return loose === undefined ? undefined : { kind: 'new', ...loose };
 }
 
-/** The plugins a My Block uses that are off now, by name. While any is off, it can't be used (08 §9). */
+/** The plugins a My Block uses that are off now, by name. While any is off, it can't be used. */
 export function findPluginsOff(editor: BlockEditor, moving: MovingBlocks): string[] {
   if (moving.kind !== 'new') return [];
   const names = Object.values(moving.blocks).map((block) => block.name);

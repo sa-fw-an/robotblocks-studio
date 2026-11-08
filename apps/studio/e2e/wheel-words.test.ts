@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { smallControls } from './phone-page';
 import { openPicker, openWheel } from './stage-page';
 
-// A laptop, and the narrowest window that still draws wheels; a phone shows lists instead (08 §11.2).
+// A laptop, and the narrowest window that still draws wheels; a phone shows lists instead.
 const VIEWPORTS = [
   { width: 1280, height: 800 },
   { width: 600, height: 900 },

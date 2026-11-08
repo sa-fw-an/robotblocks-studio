@@ -4,10 +4,10 @@ import { writeWav } from './wav-file';
 
 // CD quality, the rate most music programs expect.
 const SAMPLE_RATE = 44100;
-// The last notes and effects fade out in this tail (07 §13.2).
+// The last notes and effects fade out in this tail.
 const TAIL_SECONDS = 1.5;
 // The offline renderer holds the whole song in memory, so a WAV is cut at 10 minutes on
-// computers and 3 minutes on phones and tablets (07 §13.2). A `forever` program is cut there too.
+// computers and 3 minutes on phones and tablets. A `forever` program is cut there too.
 const COMPUTER_LONGEST_SECONDS = 600;
 const TOUCH_LONGEST_SECONDS = 180;
 
@@ -23,7 +23,7 @@ export default definePlugin({
       label: 'export-wav.label',
       extension: 'wav',
       mimeType: 'audio/wav',
-      // One render finds what plays and how long; the sound plugin then plays exactly those bookings offline (07 §13.2).
+      // One render finds what plays and how long; the sound plugin then plays exactly those bookings offline.
       async run(_project, ctx) {
         const longest = longestSeconds();
         const render = await ctx.render({ maxTime: longest });

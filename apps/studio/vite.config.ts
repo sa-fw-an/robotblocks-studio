@@ -12,12 +12,12 @@ import { appPagePolicy } from './checks/page-security.ts';
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
 const WORDS_FILE = /\/text\/[^/]+\.json$/;
-// A library only one plugin loads, when it is used: the video exporter's MP4 writer (13 §3.4).
+// A library only one plugin loads, when it is used: the video exporter's MP4 writer.
 const PLUGIN_LIBRARY = /\/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(mediabunny)\//;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
 
-// Plugin code, examples and words files get their own folders, so the service worker can tell them from the shell (10 §3.3).
+// Plugin code, examples and words files get their own folders, so the service worker can tell them from the shell.
 function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
   const moduleId = chunk.facadeModuleId ?? '';
   const plugin = PLUGIN_MAIN.exec(moduleId)?.[1];
@@ -35,7 +35,7 @@ function assetFileName(asset: Rolldown.PreRenderedAsset): string {
   return isMedia ? 'assets/media/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]';
 }
 
-// Manifest URLs are relative, so one build installs from any folder (10 §9).
+// Manifest URLs are relative, so one build installs from any folder.
 const offline = VitePWA({
   strategies: 'injectManifest',
   srcDir: 'sw',
@@ -44,7 +44,7 @@ const offline = VitePWA({
   injectRegister: false,
   injectManifest: {
     globPatterns: BUILD_FILE_PATTERNS,
-    // Workbox leaves files over 2 MB out of the list; one sound may be up to 20 MB (05 §12).
+    // Workbox leaves files over 2 MB out of the list; one sound may be up to 20 MB.
     maximumFileSizeToCacheInBytes: MAX_LISTED_FILE_BYTES,
   },
   manifest: {
@@ -66,14 +66,14 @@ const offline = VitePWA({
 });
 
 export default defineConfig({
-  // Relative paths, so the app works from any folder on any static host (10 §4).
+  // Relative paths, so the app works from any folder on any static host.
   base: './',
   plugins: [react(), offline, entryWithoutPlugins(), shipPlayerPage(), appPagePolicy()],
   build: {
     // A small sound would be baked into the plugin's code; as a file it loads only when it is played.
     assetsInlineLimit: (file) => (SOUND_FILE.test(file) ? false : undefined),
     rolldownOptions: {
-      // The test pages are built next to the app (12 §5, §6).
+      // The test pages are built next to the app.
       input: ['index.html', 'bare.html', 'sound-check.html'],
       output: { chunkFileNames: chunkFileName, assetFileNames: assetFileName },
     },

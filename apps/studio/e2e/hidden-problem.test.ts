@@ -70,7 +70,7 @@ for (const phone of PHONES.slice(0, 1)) {
       await openTestProject(page, 'far-failure.json');
       await page.getByRole('button', { name: 'Play' }).tap();
       await showView(page, 'Panels');
-      // On a phone the status items sit in the Panels tab (09 §4).
+      // On a phone the status items sit in the Panels tab.
       const panels = page.getByRole('complementary', { name: 'Panels' });
       await expect(panels).toContainText('Problem in case');
 

@@ -3,7 +3,7 @@ import { HolderStack, OneBlock, StartStack } from './block-pictures';
 import { StageCard } from './window-parts';
 import type { Find } from './window-parts';
 
-// Pictures of the stage. They show the middle of the stage, in stage units, with y going up (11 §5.3).
+// Pictures of the stage. They show the middle of the stage, in stage units, with y going up.
 
 /** What other plugins give the pictures: the turtle's own picture and the stage's background colour. */
 export type StageLook = { turtlePicture: string | undefined; background: string | undefined };
@@ -11,7 +11,7 @@ export type StageLook = { turtlePicture: string | undefined; background: string 
 // The part of the 1200 × 900 stage the picture shows, round its middle, so the turtle is big enough to see.
 const SHOWN_WIDTH = 300;
 const SHOWN_HEIGHT = 225;
-// The turtle's size and shape on the stage, as the turtle plugin shows it (11 §5.3).
+// The turtle's size and shape on the stage, as the turtle plugin shows it.
 const TURTLE_WIDTH = 40;
 const TURTLE_HEIGHT = 50;
 const GRID_STEP = 50;

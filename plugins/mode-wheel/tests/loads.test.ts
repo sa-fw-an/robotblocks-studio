@@ -11,7 +11,7 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
 }
 
-// The tool block sits in the tools plugin's palette, so the stand-in has that palette (11 §6.1).
+// The tool block sits in the tools plugin's palette, so the stand-in has that palette.
 function startWithOnlyItsNeeds() {
   return startPlugins({
     catalog: [

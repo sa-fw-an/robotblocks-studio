@@ -6,7 +6,7 @@ import { findTriggeredStacks, readThreadName } from './stack-lookup';
 import type { Thread } from './thread';
 import { makeThreadStartCtx } from './thread-start-ctx';
 
-const MAX_THREADS = 500; // 06 §12
+const MAX_THREADS = 500;
 
 export type ThreadStart = {
   top: BlockId;
@@ -35,7 +35,7 @@ function makeThreadMemory(
   return memories;
 }
 
-// A stack runs as at most one thread for each home; a helper counts per owner (06 §4.1, §5.2).
+// A stack runs as at most one thread for each home; a helper counts per owner.
 function findRunningThread(state: EngineState, start: ThreadStart): Thread | undefined {
   const home = start.home ?? start.top;
   for (const thread of state.threads.values()) {
@@ -70,7 +70,7 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
     waitingFor: undefined,
     isHeld: false,
     hasEnded: false,
-    // The loop guard count passes on, so a stack can't dodge it by restarting itself (06 §12).
+    // The loop guard count passes on, so a stack can't dodge it by restarting itself.
     blocksSinceWait: start.starter?.blocksSinceWait ?? 0,
     activeBlocks: [],
     calledFrom: [],
@@ -112,7 +112,7 @@ export function endThread(state: EngineState, thread: Thread): void {
   wakeWaiters(state, thread);
 }
 
-// When a trigger starts several stacks, they start in stack order (06 §6.1).
+// When a trigger starts several stacks, they start in stack order.
 export function startTriggeredStacks(
   state: EngineState,
   name: string,

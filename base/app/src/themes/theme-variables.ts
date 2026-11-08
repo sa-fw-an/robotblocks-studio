@@ -37,7 +37,7 @@ function readableFill(defaultColor: string, theme: Theme): string {
   return toward;
 }
 
-/** The fallback rule: a colour name the theme doesn't list gets colours made from the plugin's default (09 §8). */
+/** The fallback rule: a colour name the theme doesn't list gets colours made from the plugin's default. */
 export function fallbackColors(defaultColor: string, theme: Theme): BlockColors {
   const fill = readableFill(defaultColor, theme);
   const stroke = mixColors(fill, BLACK, STROKE_SHADE);
@@ -64,7 +64,7 @@ function blockColorsFor(
 }
 
 /** Every CSS variable a theme sets, by variable name, for the window, the stage's brightness and each colour name
-    the plugins added, with block colours in the chosen block style (08 §4.1). */
+    the plugins added, with block colours in the chosen block style. */
 export function themeVariables(
   theme: Theme,
   colorDefaults: ReadonlyMap<string, string>,

@@ -3,7 +3,7 @@ import type { SoundService } from '../sound/services';
 import { readSamples } from './read-samples';
 import type { Sample } from './read-samples';
 
-// One address per sound file, by its content, so the sound service fetches each file once (07 §10.3).
+// One address per sound file, by its content, so the sound service fetches each file once.
 const fileAddresses = new Map<string, string>();
 // What each instrument was last added as. Adding one again makes the sound service load it again.
 let added = new Map<string, string>();

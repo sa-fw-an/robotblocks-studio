@@ -5,14 +5,14 @@ import { wrapIntoRange } from './wrap-into-range';
 export type Segment = { from: StagePoint; to: StagePoint };
 
 // A huge move with wrap on would cross the stage again and again; past this many crossings the
-// rest is skipped, so the page never freezes (11 §9).
+// rest is skipped, so the page never freezes.
 const MOST_CROSSINGS = 100;
 
 function pointAlong(from: StagePoint, dx: number, dy: number, share: number): StagePoint {
   return { x: from.x + dx * share, y: from.y + dy * share };
 }
 
-/** The part of a straight move that is on the stage, or undefined if none of it is (11 §9). */
+/** The part of a straight move that is on the stage, or undefined if none of it is. */
 export function clipToEdges(segment: Segment, edges: StageEdges): Segment | undefined {
   const { from, to } = segment;
   const dx = to.x - from.x;
@@ -51,7 +51,7 @@ function shareBeforeEdge(position: number, move: number, low: number, high: numb
   return Infinity;
 }
 
-// Cut at each edge, the rest goes on from the opposite edge in the same direction (11 §9).
+// Cut at each edge, the rest goes on from the opposite edge in the same direction.
 /** A straight move with wrap on: each time it reaches an edge, it carries on from the other side. */
 export function wrapAcrossEdges(segment: Segment, edges: StageEdges): Segment[] {
   const pieces: Segment[] = [];

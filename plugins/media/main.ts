@@ -19,7 +19,7 @@ import type { MediaState } from './media-state';
 import { adjustIncoming } from './incoming';
 import memory from './memory';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
+// `stop` is handed no api, so this is its only way to reach what `start` made.
 let startedState: MediaState | undefined;
 
 export default definePlugin({
@@ -58,7 +58,7 @@ export default definePlugin({
     startedState = undefined;
   },
   run: {
-    // A headless run loads the files too, so an export plays the sound files (07 §13.2).
+    // A headless run loads the files too, so an export plays the sound files.
     async prepare(api) {
       await loadProjectFiles(api, findMediaState(api));
     },

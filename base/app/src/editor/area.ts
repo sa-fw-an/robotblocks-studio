@@ -1,6 +1,6 @@
 import type { BlockBox, StackLayout } from './layout-types';
 
-/** A box by its four edges, in px: in the world, or in the workspace from its starting edge (08 §4.3). */
+/** A box by its four edges, in px: in the world, or in the workspace from its starting edge. */
 export type Area = { left: number; top: number; right: number; bottom: number };
 
 /** True when two areas share some space. Areas that only touch at an edge don't. */

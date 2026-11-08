@@ -2,7 +2,7 @@
 type FilePickerType = { description: string; accept: Record<string, string[]> };
 type WriteAccess = { mode: 'readwrite' };
 
-// Chrome and Edge's file pickers and file permissions, which TypeScript's browser types leave out (10 §8).
+// Chrome and Edge's file pickers and file permissions, which TypeScript's browser types leave out.
 // Other browsers have no pickers, so the window's two are optional.
 declare global {
   interface Window {
@@ -24,7 +24,7 @@ export type FilePickers = {
   save: (suggestedName: string, types: FilePickerType[]) => Promise<FileSystemFileHandle>;
 };
 
-/** The pickers, or undefined in a browser without them. Found by looking for them, never by the browser's name (10 §8). */
+/** The pickers, or undefined in a browser without them. Found by looking for them, never by the browser's name. */
 export function findFilePickers(): FilePickers | undefined {
   const { showOpenFilePicker, showSaveFilePicker } = window;
   if (showOpenFilePicker === undefined || showSaveFilePicker === undefined) return undefined;
@@ -49,7 +49,7 @@ export async function unlessCancelled<Result>(
 
 const WRITE_ACCESS: WriteAccess = { mode: 'readwrite' };
 
-/** Whether the user lets the app write to this file. After a restart the browser asks again (10 §8). */
+/** Whether the user lets the app write to this file. After a restart the browser asks again. */
 export async function mayWrite(handle: FileSystemFileHandle): Promise<boolean> {
   if ((await handle.queryPermission(WRITE_ACCESS)) === 'granted') return true;
   return (await handle.requestPermission(WRITE_ACCESS)) === 'granted';

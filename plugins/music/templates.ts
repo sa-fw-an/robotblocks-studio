@@ -158,7 +158,7 @@ const INTERVALS: TemplateDefinition[] = [
   },
 ];
 
-/** Music's templates (04 §11.2). */
+/** Music's templates. */
 export const MUSIC_TEMPLATES: TemplateDefinition[] = [
   ...RHYTHM,
   ...NOTE_LENGTHS,

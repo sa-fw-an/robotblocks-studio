@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import type { RefObject } from 'react';
 
-/** Keeps the score's frame at least as tall as its first staff row and the room below it, so a short window scrolls itself instead of cutting the staff off (11 §6.4). `roomBelow` is in drawn pixels. */
+/** Keeps the score's frame at least as tall as its first staff row and the room below it, so a short window scrolls itself instead of cutting the staff off. `roomBelow` is in drawn pixels. */
 export function useFirstRowFloor(frameRef: RefObject<HTMLDivElement | null>, roomBelow: number) {
   // After every drawing, and whenever the frame changes size, as a sideways scroll bar may come or go.
   useLayoutEffect(() => {

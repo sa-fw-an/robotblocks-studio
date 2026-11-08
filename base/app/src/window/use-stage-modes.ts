@@ -5,10 +5,10 @@ import type { StageCardMemory, StageMode } from './stage-card-place';
 /** The button that changes a mode back: full screen, leave full screen, hide, or show. */
 export type StageButton = 'full' | 'leave' | 'hide' | 'show';
 
-// Each mode change puts focus on the button that changes it back (09 §13.1).
+// Each mode change puts focus on the button that changes it back.
 const BUTTON_BACK: Record<StageMode, StageButton> = { full: 'leave', hidden: 'show', card: 'hide' };
 
-/** Switches the stage card between card, full screen and hidden, and moves focus to match (09 §4.1). */
+/** Switches the stage card between card, full screen and hidden, and moves focus to match. */
 export function useStageModes(
   card: HTMLElement | null,
   memory: StageCardMemory,
@@ -28,7 +28,7 @@ export function useStageModes(
     setFocusButton(button);
   }
 
-  // Esc leaves full screen before it does anything else, like stopping the program (09 §7.1, §14).
+  // Esc leaves full screen before it does anything else, like stopping the program.
   function leaveOnEscape(event: KeyboardEvent): void {
     if (memory.mode !== 'full' || event.key !== 'Escape') return;
     event.preventDefault();

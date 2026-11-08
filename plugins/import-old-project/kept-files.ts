@@ -11,7 +11,7 @@ export type StoreFile = (file: AddedFile) => Promise<ProjectAsset>;
 
 // The old app holds a picture or sound as a `data:` text: its type, then its bytes in base64.
 const DATA_TEXT = /^data:([a-z]+\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/]*={0,2})$/;
-// The picture and sound types our asset store keeps (05 §12), each with its file name ending.
+// The picture and sound types our asset store keeps, each with its file name ending.
 const FILE_ENDINGS: Record<string, string> = {
   'image/png': 'png',
   'image/jpeg': 'jpg',
@@ -25,7 +25,7 @@ const FILE_ENDINGS: Record<string, string> = {
   'audio/webm': 'webm',
   'audio/mp4': 'm4a',
 };
-// The asset store refuses a file over 20 MB (05 §12); base64 writes 3 bytes as 4 letters.
+// The asset store refuses a file over 20 MB; base64 writes 3 bytes as 4 letters.
 const MOST_BASE64_LETTERS = (20 * 1024 * 1024 * 4) / 3;
 const BASE64_BLOCK = 4;
 

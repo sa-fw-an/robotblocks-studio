@@ -5,10 +5,10 @@ import type { Meter } from './conductor';
 import { writeMidi } from './write-midi';
 import type { StartTiming } from './write-midi';
 
-// The music plugin's tempo and meter settings start at these (11 §5.5).
+// The music plugin's tempo and meter settings start at these.
 const MUSIC_START_TEMPO = 90;
 const MUSIC_START_METER: Meter = { numerator: 4, denominator: 4 };
-// A program with `forever` is cut here. A MIDI file stays small, so it may be as long as a WAV may (07 §13.2).
+// A program with `forever` is cut here. A MIDI file stays small, so it may be as long as a WAV may.
 const LONGEST_SECONDS = 600;
 
 // The project keeps the music plugin's settings by owner; they are another plugin's data, so they are checked.

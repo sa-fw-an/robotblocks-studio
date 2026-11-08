@@ -5,7 +5,7 @@ import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
 
-/** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift (07 §6.3). */
+/** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift. */
 export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number };
 
 /** How many beats make a bar, and the note value of one beat, like 4 and 1/4 for 4/4. */
@@ -18,7 +18,7 @@ type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number |
 /** One drum ready to play, by instrument name, and the block that gave it. */
 type SoundingDrum = { drum: string; block: BlockId };
 
-/** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
+/** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour`. */
 export type NoteBeingBuilt = {
   // The block that plays the note: a note block, or a pitch or drum played on its own.
   block: BlockId;
@@ -38,7 +38,7 @@ export type NoteBeingBuilt = {
   namedPitches: PitchValue[];
 };
 
-/** An action to start at a run time while a note plays (11 §5.5). "On every beat" starts it as a helper thread;
+/** An action to start at a run time while a note plays. "On every beat" starts it as a helper thread;
  * the note, strong beat and weak beat hooks run it inside this thread, on this turtle. */
 export type HelperStart = { time: number; stack: string; isInThread: boolean };
 
@@ -96,7 +96,7 @@ export type Articulation = { kind: 'staccato' | 'slur'; length: Fraction };
 
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
-/** The temperament a thread chose with `set-temperament`, and its base pitch (07 §8). */
+/** The temperament a thread chose with `set-temperament`, and its base pitch. */
 export type TemperamentChoice = { name: string; base: PitchValue };
 
 /** A mode made by `define-mode`: the steps above the tonic of each note, and how many steps make the octave it was made in. */
@@ -114,18 +114,18 @@ export type PitchChange =
   | { kind: 'scale-steps'; steps: number }
   | { kind: 'invert'; inversion: Inversion };
 
-/** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats (11 §5.5). */
+/** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats. */
 export type BeatHook =
   | { every: 'beat' | 'note' | 'weak-beat'; action: string }
   | { every: 'strong-beat'; beat: number; action: string };
 
-/** Music's memory for one thread: its place in the music, its sound, and the note it is building (11 §5.5). */
+/** Music's memory for one thread: its place in the music, its sound, and the note it is building. */
 export type MusicThreadMemory = {
-  // The thread's place in the music, in whole notes, kept exact (07 §6.2).
+  // The thread's place in the music, in whole notes, kept exact.
   wholeNotesPlayed: Fraction;
-  // Null until the first note, which starts it at the thread's own time (07 §6.3).
+  // Null until the first note, which starts it at the thread's own time.
   stretch: TempoStretch | null;
-  // How long the music before bar 1 is, in whole notes, from `pickup` (07 §7).
+  // How long the music before bar 1 is, in whole notes, from `pickup`.
   pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
   tempo: number | null;
@@ -159,7 +159,7 @@ export type MusicThreadMemory = {
   lastNotePitches: PitchValue[];
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
   lastNoteValue: Fraction | null;
-  // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
+  // From the drums plugin's `set-drum`: every pitch plays this drum instead.
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
   drumVolumes: Record<string, number>;
@@ -211,7 +211,7 @@ export type MusicThreadMemory = {
 const LOUDEST_MASTER_VOLUME = 100;
 
 type MusicSharedMemory = {
-  // A list of changes, so every thread that follows it gets a change at once (07 §7).
+  // A list of changes, so every thread that follows it gets a change at once.
   masterTempo: { at: number; bpm: number }[];
   // The last `set-master-volume`, which the `volume` block gives.
   masterVolume: number;
@@ -270,7 +270,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     ratio: 1,
     pitchBeforeLast: null,
   },
-  // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
+  // Made fresh on every Play, so the master tempo goes back to the setting.
   shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME, beatHelperOwners: {} },
   copyFromStarter: [
     'tempo',
@@ -284,7 +284,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'modes',
     'pitchNumberZero',
   ],
-  // For the status tool: where each thread is in the music, and how it sounds (11 §6.1).
+  // For the status tool: where each thread is in the music, and how it sounds.
   showInStatus: ['tempo', 'meter', 'key', 'instrument', 'volume', 'wholeNotesPlayed', 'lastPitch'],
 };
 

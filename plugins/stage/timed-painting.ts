@@ -6,7 +6,7 @@ export type RunClock = { isPaused: () => boolean; runTimeNow: () => number };
 /** Paints the stage as it shows at the run time now; `stop` stops asking for screen frames. */
 export type TimedPainting = { paintNow: () => void; stop: () => void };
 
-// An animated GIF picks its frame, and a sprite effect its look, by run time, so Pause and Step, which stop run time, hold them (07 §3.2).
+// An animated GIF picks its frame, and a sprite effect its look, by run time, so Pause and Step, which stop run time, hold them.
 /** Paints at the run time now, and again on every screen frame while an animated GIF or a sprite effect shows. */
 export function startTimedPainting(clock: RunClock, painter: StagePainter): TimedPainting {
   let runTime = 0;

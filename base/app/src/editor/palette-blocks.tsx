@@ -38,13 +38,13 @@ export function addToView(editor: BlockEditor, makeMoving: MakeMoving): void {
 }
 
 // A finger that moves more up or down than sideways is scrolling the palette list, not taking a
-// block out: the list keeps normal scrolling (08 §13.1), and on a phone a drag would close the drawer.
+// block out: the list keeps normal scrolling, and on a phone a drag would close the drawer.
 function isScrollingList(start: ReactPointerEvent, moved: PointerEvent): boolean {
   if (moved.pointerType === 'mouse') return false;
   return Math.abs(moved.clientY - start.clientY) > Math.abs(moved.clientX - start.clientX);
 }
 
-// Dragging a palette row out makes its new blocks, like a block with its slots' defaults (08 §5, §6.1).
+// Dragging a palette row out makes its new blocks, like a block with its slots' defaults.
 // A finger held still first picks the block up, so it then drags out in any direction, even up or down.
 function pressPaletteBlock(
   editor: BlockEditor,
@@ -53,7 +53,7 @@ function pressPaletteBlock(
   onPickUp: (isTakingOut: boolean) => void,
 ): void {
   if (event.button !== 0) return;
-  // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
+  // The grab is in world px, and the palette draws blocks at the block size.
   // Measured from the drawn block, not from its row, which is indented in the tree.
   const drawn = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
   const grab = findGrab(event, drawn, editor.workspace.getState().blockScale);
@@ -84,7 +84,7 @@ function pressPaletteBlock(
   });
 }
 
-/** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out (08 §5, §6.1).
+/** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out.
  * `onTakenOut` runs as a drag starts or a tap adds, so a help panel over the blocks can make way. */
 export function usePaletteRowPress(
   editor: BlockEditor,
@@ -111,7 +111,7 @@ export function usePaletteRowPress(
   };
 }
 
-/** A block's label and the values it shows, like "repeat 4", leaving out empty words: what a screen reader reads for its picture (08 §14). */
+/** A block's label and the values it shows, like "repeat 4", leaving out empty words: what a screen reader reads for its picture. */
 export function boxWords(box: BlockBox): string {
   return [box.label, ...box.slots.map((slot) => slot.fullText)].filter(Boolean).join(' ');
 }
@@ -135,7 +135,7 @@ export function usePaletteLayout(editor: BlockEditor, fullName: string) {
   }, [editor, fullName]);
 }
 
-/** The drawn blocks of a palette row, at the block size setting, as the workspace draws blocks at 100% (09 §8.1). */
+/** The drawn blocks of a palette row, at the block size setting, as the workspace draws blocks at 100%. */
 export function PaletteFrame({ layout, scale }: { layout: StackLayout; scale: number }) {
   return (
     <span
@@ -151,7 +151,7 @@ export function PaletteFrame({ layout, scale }: { layout: StackLayout; scale: nu
   );
 }
 
-// Enter adds the row at the focused spot, in keyboard move mode (08 §13.3 "P"); the key is then used up.
+// Enter adds the row at the focused spot, in keyboard move mode; the key is then used up.
 function takeEnter(event: KeyboardEvent): boolean {
   if (event.key !== 'Enter') return false;
   event.preventDefault();
@@ -165,7 +165,7 @@ export type PaletteRowPlace = {
   rowKey: string;
   // How deep the row sits in the palette tree: 3 under a plugin and a palette, 1 in search results.
   level: number;
-  // Only one row of the tree is in the Tab order at a time (08 §13.3).
+  // Only one row of the tree is in the Tab order at a time.
   isTabStop: boolean;
 };
 
@@ -175,7 +175,7 @@ type PaletteRowProps = PaletteRowPlace & {
   children: ReactNode;
 };
 
-/** One row in the palette tree, for a block or a template. Tap adds it, drag takes it out, Enter adds it at the focused spot (08 §5, §13.3). */
+/** One row in the palette tree, for a block or a template. Tap adds it, drag takes it out, Enter adds it at the focused spot. */
 export function PaletteRow(props: PaletteRowProps) {
   const startAdding = useStartAdding();
   const press = usePaletteRowPress(props.editor, props.makeMoving);
@@ -196,7 +196,7 @@ export function PaletteRow(props: PaletteRowProps) {
   );
 }
 
-/** One block in the palette tree, drawn with its slots' defaults (08 §5). */
+/** One block in the palette tree, drawn with its slots' defaults. */
 export function PaletteBlock(props: PaletteRowPlace & { fullName: string }) {
   const { editor, fullName } = props;
   const layout = usePaletteLayout(editor, fullName);

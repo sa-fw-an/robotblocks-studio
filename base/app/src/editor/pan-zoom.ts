@@ -9,7 +9,7 @@ const BUTTON_ZOOM_STEP = 1.25;
 const HOME_MARGIN = 40;
 const SHOW_MARGIN = 40;
 
-/** The pointers down on empty workspace, and the pinch they make when there are two (08 §13.1). */
+/** The pointers down on empty workspace, and the pinch they make when there are two. */
 export type Gesture = {
   pointers: Map<number, Position>;
   pinch: { distance: number; middle: Position; camera: Camera } | undefined;
@@ -23,7 +23,7 @@ function setCamera(editor: BlockEditor, camera: Camera): void {
   editor.workspace.setState({ camera });
 }
 
-// A point on the page, as px inside the workspace. A right-to-left workspace is mirrored, so x runs from its right edge (08 §4.3).
+// A point on the page, as px inside the workspace. A right-to-left workspace is mirrored, so x runs from its right edge.
 function inWorkspace(editor: BlockEditor, point: Position): Position {
   const workspace = editor.elements.workspace;
   if (workspace === null) return point;
@@ -53,7 +53,7 @@ function twoPointers(gesture: Gesture): [Position, Position] | undefined {
   return first === undefined || second === undefined ? undefined : [first, second];
 }
 
-/** Starts a pinch when a second finger touches empty workspace (08 §13.1). */
+/** Starts a pinch when a second finger touches empty workspace. */
 export function startPinch(editor: BlockEditor, gesture: Gesture): void {
   const pair = twoPointers(gesture);
   if (pair === undefined) return;
@@ -63,7 +63,7 @@ export function startPinch(editor: BlockEditor, gesture: Gesture): void {
   gesture.pinch = { distance, middle, camera: editor.workspace.getState().camera };
 }
 
-/** Two fingers zoom and pan at the same time (08 §13.1). */
+/** Two fingers zoom and pan at the same time. */
 export function movePinch(editor: BlockEditor, gesture: Gesture): void {
   const pair = twoPointers(gesture);
   if (pair === undefined || gesture.pinch === undefined) return;
@@ -75,7 +75,7 @@ export function movePinch(editor: BlockEditor, gesture: Gesture): void {
   setCamera(editor, { ...zoomed, x: zoomed.x + now.x - middle.x, y: zoomed.y + now.y - middle.y });
 }
 
-/** Ctrl/Cmd + wheel, or a trackpad pinch, zooms around the pointer; the plain wheel pans (08 §7). */
+/** Ctrl/Cmd + wheel, or a trackpad pinch, zooms around the pointer; the plain wheel pans. */
 export function turnWheel(editor: BlockEditor, event: WheelEvent): void {
   event.preventDefault();
   const camera = editor.workspace.getState().camera;
@@ -100,18 +100,18 @@ function zoomAroundMiddle(editor: BlockEditor, zoom: number): void {
   setCamera(editor, zoomAround(editor.workspace.getState().camera, middle, zoom));
 }
 
-/** The zoom buttons and keys zoom around the middle of the workspace (08 §7). */
+/** The zoom buttons and keys zoom around the middle of the workspace. */
 export function zoomStep(editor: BlockEditor, isIn: boolean): void {
   const camera = editor.workspace.getState().camera;
   zoomAroundMiddle(editor, isIn ? camera.zoom * BUTTON_ZOOM_STEP : camera.zoom / BUTTON_ZOOM_STEP);
 }
 
-/** Back to 100%, around the middle. 100% is larger when the block size setting is (08 §7, §13.2). */
+/** Back to 100%, around the middle. 100% is larger when the block size setting is. */
 export function resetZoom(editor: BlockEditor): void {
   zoomAroundMiddle(editor, editor.workspace.getState().blockScale);
 }
 
-/** Moves the view by screen px, keeping the zoom and the keyboard focus (08 §13.3 "Alt + arrows"). */
+/** Moves the view by screen px, keeping the zoom and the keyboard focus. */
 export function panView(editor: BlockEditor, moved: Position): void {
   const camera = editor.workspace.getState().camera;
   setCamera(editor, {
@@ -121,7 +121,7 @@ export function panView(editor: BlockEditor, moved: Position): void {
   });
 }
 
-/** Home fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100% (08 §7). */
+/** Home fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100%. */
 export function goHome(editor: BlockEditor): void {
   const layouts = editor.layoutsFor(editor.source.read());
   const rect = editor.elements.workspace?.getBoundingClientRect();
@@ -142,7 +142,7 @@ export function goHome(editor: BlockEditor): void {
   setCamera(editor, { x: HOME_MARGIN - left * zoom, y: HOME_MARGIN - top * zoom, zoom });
 }
 
-/** Pans so a block is on screen when it is not, keeping the zoom. Off-screen blocks are not drawn (08 §15). */
+/** Pans so a block is on screen when it is not, keeping the zoom. Off-screen blocks are not drawn. */
 export function panToBlock(editor: BlockEditor, block: BlockId): void {
   const rect = editor.elements.workspace?.getBoundingClientRect();
   const stack = editor

@@ -1,6 +1,6 @@
 import type { Booking, ThreadId } from '@rbs/plugin-api';
 
-/** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet (07 §9.3). */
+/** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet. */
 export type SynthName =
   | 'sine'
   | 'square'
@@ -11,7 +11,7 @@ export type SynthName =
   | 'duo'
   // The electronic synth: an AM synth with Tone's own settings.
   | 'electronic'
-  // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
+  // Noise that lasts the whole length of the sound, for the `play-noise` block.
   | 'white-noise'
   | 'pink-noise'
   | 'brown-noise';
@@ -23,7 +23,7 @@ export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth';
 export type FilterKind =
   'highpass' | 'lowpass' | 'bandpass' | 'highshelf' | 'lowshelf' | 'notch' | 'allpass' | 'peaking';
 
-/** An instrument made in the Timbre tool: which synth, its harmonics, envelope, filters and effects (11 §6.1). */
+/** An instrument made in the Timbre tool: which synth, its harmonics, envelope, filters and effects. */
 export type SynthDesign = {
   synth:
     // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
@@ -53,7 +53,7 @@ export type Recording = {
 };
 
 // `defaultVolume` is how loud volume 50 sounds, out of 100. It is 50 when left out.
-/** Where an instrument's sound comes from (07 §9.1, §10.3). Files load only when a project uses them. */
+/** Where an instrument's sound comes from. Files load only when a project uses them. */
 export type InstrumentSource =
   // Recorded notes, shifted to play any pitch. Each pitch plays the nearest recording.
   | { kind: 'sample'; recordings: Recording[]; defaultVolume?: number }
@@ -64,23 +64,23 @@ export type InstrumentSource =
   // A synth designed with the Timbre tool. A hit plays middle C.
   | { kind: 'designed-synth'; design: SynthDesign; defaultVolume?: number };
 
-/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow the chorus, tremolo and distortion blocks (07 §9.1). */
+/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow the chorus, tremolo and distortion blocks. */
 export type SoundEffect =
   | { kind: 'tremolo'; rateHz: number; depth: number }
   | { kind: 'chorus'; rateHz: number; delayMs: number; depth: number }
   | { kind: 'phaser'; rateHz: number; octaves: number; baseHz: number }
   | { kind: 'distortion'; amount: number };
 
-/** A sound with a pitch, booked at an exact run time (07 §9.1). */
+/** A sound with a pitch, booked at an exact run time. */
 export type NoteBooking = {
-  // One thread's line into the sound system. Voice stealing looks here first (07 §12.1).
+  // One thread's line into the sound system. Voice stealing looks here first.
   // It starts with the thread's id and a slash, like `3/sound.piano`, so the Oscilloscope can show each thread.
   channel: string;
   // An instrument's full name, like `sound.piano`.
   instrument: string;
   hz: number;
   at: number;
-  // In seconds. A sound shorter than about 10 ms sounds for 10 ms (07 §12.1).
+  // In seconds. A sound shorter than about 10 ms sounds for 10 ms.
   length: number;
   // 0 to 100, the same numbers the volume blocks use.
   volume: number;
@@ -96,7 +96,7 @@ export type NoteBooking = {
   pan?: number;
 };
 
-/** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time (07 §9.1). */
+/** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time. */
 export type HitBooking = {
   channel: string;
   instrument: string;
@@ -107,10 +107,10 @@ export type HitBooking = {
   pan?: number;
 };
 
-/** What loading found. A failed instrument falls back to a simple synth, so the music still plays (07 §10.3). */
+/** What loading found. A failed instrument falls back to a simple synth, so the music still plays. */
 export type LoadReport = { failed: string[] };
 
-/** The `sound` service: "play this sound at this time". Every `at` is a run time (07 §9). */
+/** The `sound` service: "play this sound at this time". Every `at` is a run time. */
 export type SoundService = {
   /** Adds an instrument by full name, like `sound.piano` or `drums.kick`. Nothing loads until it is needed. */
   registerInstrument(name: string, source: InstrumentSource): void;
@@ -118,9 +118,9 @@ export type SoundService = {
   listInstruments(): string[];
   /** The instruments that play a tune, for the instrument picker: no drum or effect recordings, and no noises. */
   listTunedInstruments(): string[];
-  /** Gets these instruments ready, for a `prepare` hook. An unknown name falls back to a simple synth (07 §10). */
+  /** Gets these instruments ready, for a `prepare` hook. An unknown name falls back to a simple synth. */
   load(instruments: readonly string[]): Promise<LoadReport>;
-  /** Books a note. A time already past plays at once, never earlier (07 §4.3). */
+  /** Books a note. A time already past plays at once, never earlier. */
   play(note: NoteBooking): void;
   /** Books a hit of a sound with no pitch, at the instrument's own `hz`. */
   hit(hit: HitBooking): void;
@@ -130,19 +130,19 @@ export type SoundService = {
   hitNow(hit: Omit<HitBooking, 'at'>): void;
   /** Fades out every voice of this instrument that sounds at run time `at`. A voice booked to start later still plays. */
   stopInstrument(instrument: string, at: number): void;
-  /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
+  /** Sets the volume of everything, 0 to 100, from this run time on. */
   setMasterVolume(volume: number, at: number): void;
-  /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
+  /** Fades out every sound in about 30 ms and cancels everything booked. */
   silence(): void;
 };
 
-/** The `sound.names` service: the words for each instrument, for the Live score's instrument names (11 §6.4). */
+/** The `sound.names` service: the words for each instrument, for the Live score's instrument names. */
 export type SoundNamesService = {
   /** An instrument's name in the language shown, by its full name: `sound.flute` gives "flute". Another plugin's instrument comes back by its full name. */
   nameOf(instrument: string): string;
 };
 
-/** What the sound plugin records in a headless render instead of playing, by booking name (07 §13.2). */
+/** What the sound plugin records in a headless render instead of playing, by booking name. */
 export type SoundBookings = {
   'sound.note': NoteBooking;
   'sound.hit': HitBooking;
@@ -154,7 +154,7 @@ export type SoundBookings = {
 /** Sound made offline: one list of samples per channel, left then right, each from -1 to 1. */
 export type RenderedSound = { sampleRate: number; channels: Float32Array[] };
 
-/** The `sound.render` service: turns a render's bookings into sound, faster than real time, with the same instruments as live play (07 §13.2). */
+/** The `sound.render` service: turns a render's bookings into sound, faster than real time, with the same instruments as live play. */
 export type SoundRenderService = {
   /** Loads every instrument the bookings name, plays them into an offline audio graph `seconds` long, and gives back the samples. Other bookings are skipped. */
   renderOffline(
@@ -167,13 +167,13 @@ export type SoundRenderService = {
 /** One thread's latest sound: samples from -1 to 1, oldest first. All 0 while it plays nothing. */
 export type ThreadWave = { thread: ThreadId; wave: Float32Array };
 
-/** The `sound.scope` service: the shape of each thread's sound now, for the Oscilloscope tool (11 §6.1). */
+/** The `sound.scope` service: the shape of each thread's sound now, for the Oscilloscope tool. */
 export type SoundScopeService = {
   /** One wave for each thread that has made a sound, in the order they first sounded: one per turtle. */
   readWaves(): ThreadWave[];
 };
 
-/** What the microphone hears now. All 0 while it is closed, refused, or in a headless render (07 §14). */
+/** What the microphone hears now. All 0 while it is closed, refused, or in a headless render. */
 export type MicReading = {
   // 0 to 100.
   loudness: number;
@@ -185,13 +185,13 @@ export type MicReading = {
 /** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
 export type RecordedClip = { bytes: Uint8Array; type: string };
 
-/** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler (07 §14). */
+/** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler. */
 export type SoundMicService = {
-  /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none (04 §11.6). */
+  /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none. */
   open(): Promise<boolean>;
   /** What it hears at this moment. */
   read(): MicReading;
-  /** Lets go of the microphone. Stop and turning the plugin off let go too (07 §14). */
+  /** Lets go of the microphone. Stop and turning the plugin off let go too. */
   close(): void;
   /** Starts recording a clip, after a click. Resolves to false if the user says no or there is no microphone. */
   startRecording(): Promise<boolean>;

@@ -36,7 +36,7 @@ async function saveAsMyBlock(page: Page, name: string): Promise<void> {
   await expect(form).toHaveCount(0);
 }
 
-test('a stack saved to My Blocks shows in the palette of a new project and drags out as plain copies (08 §9)', async ({
+test('a stack saved to My Blocks shows in the palette of a new project and drags out as plain copies', async ({
   page,
 }) => {
   await openApp(page);
@@ -53,9 +53,7 @@ test('a stack saved to My Blocks shows in the palette of a new project and drags
   await expect(workspaceBlocks(page).first()).toHaveAccessibleName(/^repeat 4/);
 });
 
-test('right to left, a My Block shows its name readable above its blocks (08 §4.3, §9)', async ({
-  page,
-}) => {
+test('right to left, a My Block shows its name readable above its blocks', async ({ page }) => {
   await openApp(page);
   await addRepeat(page);
   await saveAsMyBlock(page, 'Four times');

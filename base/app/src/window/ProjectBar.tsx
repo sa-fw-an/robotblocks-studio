@@ -87,7 +87,7 @@ function useRenaming({ project, storage }: ProjectTitleProps, title: string) {
   return { isRenaming, start, finish, button };
 }
 
-/** The project title with its save state under it (09 §3.3). Pressing the title renames the project. Saving owns the save state's words. */
+/** The project title with its save state under it. Pressing the title renames the project. Saving owns the save state's words. */
 export function ProjectTitle(props: ProjectTitleProps): ReactNode {
   const { project, findText } = props;
   const { title } = useProject(project);
@@ -119,7 +119,7 @@ export function ProjectTitle(props: ProjectTitleProps): ReactNode {
   );
 }
 
-/** Undo and Redo: they walk the edit steps (05 §4.5). Each is greyed when there is nothing to walk. */
+/** Undo and Redo: they walk the edit steps. Each is greyed when there is nothing to walk. */
 export function UndoRedo({ project, findText }: ProjectBarProps): ReactNode {
   // Each edit step makes a new project object, so reading it is enough to know when to draw again.
   useProject(project);

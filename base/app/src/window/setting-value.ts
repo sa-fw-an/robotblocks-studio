@@ -18,7 +18,7 @@ function isAllowed(definition: SettingDefinition, value: PlainValue): boolean {
   }
 }
 
-/** A stored value if it fits the setting, or else its default: unknown or broken values are ignored (03 §12). */
+/** A stored value if it fits the setting, or else its default: unknown or broken values are ignored. */
 export function settingValue(
   definition: SettingDefinition,
   stored: PlainValue | undefined,
@@ -27,7 +27,7 @@ export function settingValue(
   return definition.default;
 }
 
-/** Where a setting is kept: the user's values by full name, or the project's settings grouped by owner (05 §3). */
+/** Where a setting is kept: the user's values by full name, or the project's settings grouped by owner. */
 export function storedValue(
   fullName: string,
   definition: SettingDefinition,

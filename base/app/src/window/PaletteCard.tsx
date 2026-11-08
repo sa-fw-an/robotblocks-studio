@@ -27,7 +27,7 @@ function cardStyle(place: CardPlace | undefined): CSSProperties | undefined {
 }
 
 /** The palette bar popped out of its side bar: a card over the workspace that moves, resizes and folds like the
-    stage card (08 §5, 09 §4.1). Blocks drag out of it just as from the side bar. */
+    stage card. Blocks drag out of it just as from the side bar. */
 export function PaletteCard(props: PaletteCardProps): ReactNode {
   const [card, setCard] = useState<HTMLElement | null>(null);
   const moves = useCardMoves({
@@ -43,7 +43,7 @@ export function PaletteCard(props: PaletteCardProps): ReactNode {
       className="rbs-card rbs-palette-card"
       data-rbs-target="palette.bar"
       data-mode="card"
-      // A failed block behind the card counts as out of view (08 §12).
+      // A failed block behind the card counts as out of view.
       data-covers-blocks
       aria-label={props.title}
       data-space

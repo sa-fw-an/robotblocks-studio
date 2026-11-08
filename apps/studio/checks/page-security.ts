@@ -16,7 +16,7 @@ function hashesOf(html: string, pattern: RegExp): string {
   return [...html.matchAll(pattern)].map((match) => hashSource(match[1] ?? '')).join(' ');
 }
 
-// The draft in 10 §13. The sound service and the GIF reader fetch the page's own blob: and data: addresses.
+// The page's content security policy. The sound service and the GIF reader fetch the page's own blob: and data: addresses.
 function appPolicy(html: string): string {
   return [
     "default-src 'self'",
@@ -56,7 +56,7 @@ function withPolicy(html: string, policy: string): string {
   return html.replace(CHARSET_TAG, () => `${CHARSET_TAG}\n    ${tag}`);
 }
 
-/** The app page with its Content Security Policy, holding the hash of each inline script it has now (10 §13). */
+/** The app page with its Content Security Policy, holding the hash of each inline script it has now. */
 export function withAppPolicy(html: string): string {
   return withPolicy(html, appPolicy(html));
 }

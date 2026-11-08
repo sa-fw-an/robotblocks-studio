@@ -27,7 +27,7 @@ function FaceIcon({ face }: { face: FileFace }) {
   return face.icon === undefined ? null : <Icon name={face.icon} />;
 }
 
-/** A file slot's inside: what it wants while empty, a picture's thumbnail, or the file's name (08 §4.2).
+/** A file slot's inside: what it wants while empty, a picture's thumbnail, or the file's name.
  * It is a picture only: the slot's own name says the same words to screen readers. */
 export function FileFaceView(props: { face: FileFace; fullText: string }) {
   const { face, fullText } = props;

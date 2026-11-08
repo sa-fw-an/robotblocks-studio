@@ -54,7 +54,7 @@ function copy({ editor, block }: MenuFor): void {
   void copyToClipboard(editor, block);
 }
 
-// The menu's Delete is the Delete key's: just this block, and the blocks below move up (08 §8).
+// The menu's Delete is the Delete key's: just this block, and the blocks below move up.
 function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
@@ -82,12 +82,12 @@ function expandBlock({ editor, block }: MenuFor): void {
   editor.source.apply(makeFoldStep(editor.source.read(), block, false));
 }
 
-// Opens the form that names the copy (08 §9).
+// Opens the form that names the copy.
 function askMyBlockName({ editor, block }: MenuFor): void {
   editor.workspace.setState({ savingBlock: block });
 }
 
-// Items that don't apply are hidden, not greyed out, so the menu stays short (08 §10).
+// Items that don't apply are hidden, not greyed out, so the menu stays short.
 const BLOCK_MENU: readonly MenuEntry[] = [
   { words: 'editor.help', icon: 'help', isShown: always, act: showHelp },
   { words: 'editor.duplicate', icon: 'duplicate', isShown: always, act: duplicateWithBelow },
@@ -126,7 +126,7 @@ function home({ editor }: MenuFor): void {
   goHome(editor);
 }
 
-// Hidden when there is nothing to collapse or expand, as other items that don't apply are (08 §10).
+// Hidden when there is nothing to collapse or expand, as other items that don't apply are.
 function canCollapseAll({ editor }: MenuFor): boolean {
   return makeCollapseAllStep(editor.source.read(), findBlockOf(editor)).changes.length > 0;
 }
@@ -169,7 +169,7 @@ const WORKSPACE_MENU: readonly MenuEntry[] = [
   { words: 'editor.redo', icon: 'redo', isShown: canRedo, act: redo },
 ];
 
-// Adding an optional slot opens its picker; a picked value shows it (08 §4.2).
+// Adding an optional slot opens its picker; a picked value shows it.
 function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
   editor.view.setState({ openPicker: { block, slot }, focus: { block } });
 }
@@ -189,7 +189,7 @@ function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): 
   });
 }
 
-// Each optional slot gets "Add name" while it is hidden, or "Remove name" while it shows (08 §4.2, §10).
+// Each optional slot gets "Add name" while it is hidden, or "Remove name" while it shows.
 function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] {
   const saved = editor.source.read().blocks[block];
   const look = saved === undefined ? undefined : editor.findLook(saved.name);
@@ -210,7 +210,7 @@ function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] 
     });
 }
 
-/** The block menu or the workspace menu, whichever is open (08 §7, §10). */
+/** The block menu or the workspace menu, whichever is open. */
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
   const menu = useStore(editor.workspace, (state) => state.menu);

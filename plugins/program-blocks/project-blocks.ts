@@ -9,7 +9,7 @@ import type {
   SlotDefinitions,
 } from '@rbs/plugin-api';
 
-// Blocks are found by id, never by place in the workspace (04 §11.5).
+// Blocks are found by id, never by place in the workspace.
 /** The slot every program block uses for a block's id, as `make-block` gives it. */
 export const BLOCK_SLOTS = { block: { type: 'text', default: '' } } satisfies SlotDefinitions;
 

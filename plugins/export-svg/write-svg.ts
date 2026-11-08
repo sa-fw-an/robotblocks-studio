@@ -1,6 +1,6 @@
 import type { StageColor, StageDrawing, StageEndPicture, StagePoint } from '../stage/services';
 
-// The stage is 1200 by 900 stage units, with the origin in the middle and y going up (11 §5.2).
+// The stage is 1200 by 900 stage units, with the origin in the middle and y going up.
 const STAGE_WIDTH = 1200;
 const STAGE_HEIGHT = 900;
 const FULL_TRANSLUCENCY = 100;
@@ -18,7 +18,7 @@ const XML_ESCAPES: Record<string, string> = {
   "'": '&apos;',
 };
 
-// Words and fonts come from the project, so they are always written as text, never as markup (05 §12).
+// Words and fonts come from the project, so they are always written as text, never as markup.
 function escapeXml(text: string): string {
   return text.replace(/[&<>"']/g, (sign) => XML_ESCAPES[sign] ?? sign);
 }

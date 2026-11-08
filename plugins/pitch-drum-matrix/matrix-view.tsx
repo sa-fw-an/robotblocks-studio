@@ -15,7 +15,7 @@ function startMatrix(api: PluginApi, toolWindow: ToolWindow): Matrix {
   return readMatrix(tools.listSetup(api.program.read(), toolWindow.openedFrom));
 }
 
-// One edit step for every row's blocks, so one undo takes them all back (05 §4.3).
+// One edit step for every row's blocks, so one undo takes them all back.
 function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
   const blocks = matrixBlocks(matrix, {
     pitches: api.services.get<MusicPitchesService>('music.pitches'),

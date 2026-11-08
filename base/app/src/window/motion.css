@@ -38,7 +38,7 @@
   }
 
   /* The stage grows in slightly as it goes full screen, comes back or folds. It grows inside its own box and
-     never rises, so even mid-way it never reaches the workspace buttons below it (09 §3.3). */
+     never rises, so even mid-way it never reaches the workspace buttons below it. */
   .rbs-stage-card[data-mode='full'] {
     animation: rbs-appear var(--rbs-motion-calm) var(--rbs-ease-out) both;
   }

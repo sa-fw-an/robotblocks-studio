@@ -12,7 +12,7 @@ export const VARIABLE_NAME_SLOT = {
   options: { kind: 'logic.variable' },
 } satisfies SlotDefinition;
 
-// The variable list comes from a project file, so each entry is checked before use (05 §3.3).
+// The variable list comes from a project file, so each entry is checked before use.
 /** The saved variable list in logic's plugin data, or none when it isn't a list. */
 export function savedVariableList(logicData: PlainValue | undefined): readonly PlainValue[] {
   if (!isPlainObject(logicData)) return [];
@@ -36,7 +36,7 @@ function findVariableInfo(ctx: BlockCtx, name: string): VariableInfo | undefined
   return undefined;
 }
 
-// Global by default; "just for this thread" keeps one copy per thread (06 §6.2).
+// Global by default; "just for this thread" keeps one copy per thread.
 function variablesFor(ctx: BlockCtx, info: VariableInfo | undefined): Record<string, Value> {
   if (info?.isJustForThisThread === true) return ctx.memory(memory).variables;
   return ctx.sharedMemory(memory).variables;

@@ -19,7 +19,7 @@ function isMotionReduced(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// The chosen card shows it is picked while the welcome eases out; then the choice is made (09 §11.4).
+// The chosen card shows it is picked while the welcome eases out; then the choice is made.
 function useLeave(): {
   chosenId: string | undefined;
   leaveThen: (id: string, act: () => void) => void;
@@ -56,11 +56,11 @@ function WelcomeCard({ preset, isChosen, pick }: CardProps): ReactNode {
   );
 }
 
-/** The first-run welcome: who is using the app picks a preset, or Skip keeps the default (09 §11.4). */
+/** The first-run welcome: who is using the app picks a preset, or Skip keeps the default. */
 export function Welcome({ presets, findText, choose, skip }: WelcomeProps): ReactNode {
   const questionId = useId();
   const { chosenId, leaveThen } = useLeave();
-  // A banner, not a dialog: it never takes focus from the workspace (09 §10.1).
+  // A banner, not a dialog: it never takes focus from the workspace.
   return (
     <section
       className="rbs-notice rbs-welcome"

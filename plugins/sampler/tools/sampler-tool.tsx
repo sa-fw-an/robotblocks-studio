@@ -74,7 +74,7 @@ function PreviewButtons({ api, sample }: ControlProps): ReactNode {
   );
 }
 
-/** The Sampler tool: upload or record a sound, set the pitch it was recorded at, and play it as an instrument (11 §6.1). */
+/** The Sampler tool: upload or record a sound, set the pitch it was recorded at, and play it as an instrument. */
 export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
   useRedrawOnChange();
   const project = api.program.read();

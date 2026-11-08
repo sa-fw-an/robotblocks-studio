@@ -9,7 +9,7 @@ export default defineBlock({
   palette: 'meter',
   shape: 'value',
   gives: 'number',
-  // The beat of the bar this thread is on, from 1, counted from the exact place in the music (07 §7).
+  // The beat of the bar this thread is on, from 1, counted from the exact place in the music.
   run(ctx) {
     const thread = ctx.memory(musicMemory);
     return beatOfBar(thread.wholeNotesPlayed, thread.pickup, meterOf(settingsOf(ctx), thread));

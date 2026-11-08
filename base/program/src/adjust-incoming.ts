@@ -11,7 +11,7 @@ function setIncomingSlot(incoming: Project, { block, slot, value }: IncomingSlot
   found.slots = { ...found.slots, [slot]: structuredClone(value) };
 }
 
-/** Lets each plugin with `adjustIncoming` change the incoming slot values and its own plugin data, in load order (05 §10). */
+/** Lets each plugin with `adjustIncoming` change the incoming slot values and its own plugin data, in load order. */
 export function adjustIncoming(
   incoming: Project,
   target: Project,

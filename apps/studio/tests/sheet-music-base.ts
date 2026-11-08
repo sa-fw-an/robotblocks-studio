@@ -4,7 +4,7 @@ import type { NoteBooking, SoundService } from '../../../plugins/sound/services'
 import { makeEnglishFindText } from '../src/player/player-words';
 import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
 
-// A sound plugin that records each sound in a render, as the real one does, but needs no audio (07 §13.2).
+// A sound plugin that records each sound in a render, as the real one does, but needs no audio.
 const recordingSound = definePlugin({
   start(api) {
     const record = (name: string, at: number, data: NoteBooking | object) => {

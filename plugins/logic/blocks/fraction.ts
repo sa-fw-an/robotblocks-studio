@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A plain value block for an exact fraction, like 1/4, so a fraction needs no divide block (04 §4.4, §6.2).
+// A plain value block for an exact fraction, like 1/4, so a fraction needs no divide block.
 export default defineBlock({
   name: 'fraction',
   palette: 'number',

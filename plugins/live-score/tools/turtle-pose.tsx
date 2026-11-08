@@ -43,7 +43,7 @@ function TurtleGlyph() {
   );
 }
 
-/** A tiny turtle under each move, facing the heading the move left it with, as a dance score draws its figures (11 §6.4). */
+/** A tiny turtle under each move, facing the heading the move left it with, as a dance score draws its figures. */
 export function TurtlePoses({ moves, y }: { moves: PlannedMove[]; y: number }) {
   return (
     <g aria-hidden>

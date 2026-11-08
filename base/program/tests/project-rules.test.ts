@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { Change } from '@rbs/plugin-api';
 import { makeSmallProgram } from './test-setup';
 
-// Each step breaks one rule of 05 §3.5 or one change's `before`.
+// Each step breaks one project rule or one change's `before`.
 const BROKEN_STEPS: [string, Change[]][] = [
   [
     'a link to a block that does not exist',

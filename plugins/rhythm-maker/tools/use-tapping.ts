@@ -17,7 +17,7 @@ type TapsDone = (ruler: number, piece: number, taps: number[]) => void;
 
 type Timer = ReturnType<typeof setTimeout>;
 
-// A page timer is fine here: it is the tool's own count-in, not program timing (13 §5).
+// A page timer is fine here: it is the tool's own count-in, not program timing.
 function later(timers: Timer[], seconds: number, happen: () => void): void {
   timers.push(setTimeout(happen, seconds * MILLISECONDS_PER_SECOND));
 }

@@ -3,7 +3,7 @@ import highContrast from './high-contrast.json' with { type: 'json' };
 import { lightTheme } from './theme';
 import type { Theme } from './theme';
 
-/** The themes that ship, by the name the `app.theme` setting holds (09 §8). */
+/** The themes that ship, by the name the `app.theme` setting holds. */
 export const THEMES: Record<string, Theme> = {
   light: lightTheme,
   dark,

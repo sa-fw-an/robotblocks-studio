@@ -23,7 +23,7 @@ export default defineBlock({
   palette: 'program',
   shape: 'command',
   slots: BLOCK_SLOTS,
-  // A block that is running can't be deleted: the engine refuses it (06 §15).
+  // A block that is running can't be deleted: the engine refuses it.
   run(ctx, { block }) {
     const project = ctx.program.read();
     readBlock(ctx, project, block);

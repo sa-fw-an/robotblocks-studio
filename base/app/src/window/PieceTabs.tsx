@@ -53,10 +53,10 @@ export function TabList({
 
 type PieceTabsProps = { pieces: PlacedPiece[]; parts: PieceParts; label: string };
 
-/** Pieces that share one place, like two stages: one shows at a time, the others are tabs (09 §3.2). */
+/** Pieces that share one place, like two stages: one shows at a time, the others are tabs. */
 export function PieceTabs({ pieces, parts, label }: PieceTabsProps): ReactNode {
   const idStart = useId();
-  // The lowest order is the first tab and the default one (09 §3.2).
+  // The lowest order is the first tab and the default one.
   const [chosenName, setChosenName] = useState(pieces[0]?.fullName);
   const chosen = pieces.find((placed) => placed.fullName === chosenName) ?? pieces[0];
   if (chosen === undefined) return null;

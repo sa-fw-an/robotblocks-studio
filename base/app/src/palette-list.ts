@@ -3,10 +3,10 @@ import type { Kernel, Registry } from '@rbs/kernel';
 import type { PaletteDefinition, TemplateDefinition } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 
-/** One row of a palette: a block, or a template that drops in a small ready-made stack (04 §11.2), by full name. */
+/** One row of a palette: a block, or a template that drops in a small ready-made stack, by full name. */
 export type PaletteEntry = { kind: 'block' | 'template'; fullName: string };
 
-/** A palette as the palette bar shows it: its words, colour name, icon name and its entries, in order (08 §5). */
+/** A palette as the palette bar shows it: its words, colour name, icon name and its entries, in order. */
 export type PaletteLook = {
   fullName: string;
   title: string;
@@ -15,23 +15,23 @@ export type PaletteLook = {
   entries: PaletteEntry[];
 };
 
-/** One plugin's palettes, under the plugin's title, like Logic (08 §5). */
+/** One plugin's palettes, under the plugin's title, like Logic. */
 export type PaletteGroup = { plugin: string; title: string; palettes: PaletteLook[] };
 
-/** Whether a block shows on its palette, by full name. A preset can hide blocks that still load and run (03 §10.2). */
+/** Whether a block shows on its palette, by full name. A preset can hide blocks that still load and run. */
 type IsBlockShown = (fullName: string) => boolean;
 
 type PaletteParts = { registry: Registry; findText: FindText; isShown: IsBlockShown };
 
 type NamedTemplate = [fullName: string, template: TemplateDefinition];
 
-/** The full name of the palette a block sits in: its own plugin's, by short name, or one of its needs', by full name, like `tools.tools` (03 §5). */
+/** The full name of the palette a block sits in: its own plugin's, by short name, or one of its needs', by full name, like `tools.tools`. */
 export function paletteOfBlock(blockFullName: string, palette: string): string {
   if (palette.includes('.')) return palette;
   return `${blockFullName.slice(0, blockFullName.indexOf('.'))}.${palette}`;
 }
 
-/** The text key of a template's words, like `logic.templates.switch` for `logic.switch` (04 §11.2). */
+/** The text key of a template's words, like `logic.templates.switch` for `logic.switch`. */
 export function templateTextKey(templateFullName: string): string {
   const dot = templateFullName.indexOf('.');
   return `${templateFullName.slice(0, dot)}.templates.${templateFullName.slice(dot + 1)}`;
@@ -45,7 +45,7 @@ function listBlocksIn(parts: PaletteParts, paletteFullName: string): string[] {
     .filter(parts.isShown);
 }
 
-// A template shows only while every block it uses is on and shown (04 §11.2).
+// A template shows only while every block it uses is on and shown.
 function isTemplateShown(parts: PaletteParts, template: TemplateDefinition): boolean {
   return listTemplateBlocks(template.block).every(
     (block) => parts.registry.blocks.has(block.name) && parts.isShown(block.name),
@@ -64,7 +64,7 @@ function templateEntry([fullName]: NamedTemplate): PaletteEntry {
   return { kind: 'template', fullName };
 }
 
-// A block's place holds the template shown instead of it, or the block; then the templates built on it (08 §5).
+// A block's place holds the template shown instead of it, or the block; then the templates built on it.
 function entriesAt(block: string, templates: NamedTemplate[]): PaletteEntry[] {
   const instead = templates
     .filter(([, template]) => template.insteadOf === block)
@@ -107,7 +107,7 @@ function listPluginPalettes(parts: PaletteParts, plugin: string): PaletteLook[] 
     .filter((palette) => palette.entries.length > 0);
 }
 
-/** Every palette with shown entries, grouped by plugin in load order. A palette with none isn't shown (03 §10.2, 08 §5). */
+/** Every palette with shown entries, grouped by plugin in load order. A palette with none isn't shown. */
 export function listPalettes(
   kernel: Pick<Kernel, 'registry' | 'plugins'>,
   findText: FindText,

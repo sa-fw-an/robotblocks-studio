@@ -58,7 +58,7 @@ function playColumn(voice: Voice, grid: Grid, column: GridColumn, bpm: number): 
   }
 }
 
-// A page timer is fine here: it is a preview in the tool, not program timing (13 §5).
+// A page timer is fine here: it is a preview in the tool, not program timing.
 /** Plays every column in turn at the tempo, telling `showColumn` which one sounds, and undefined at the end. */
 export function playGrid(
   grid: Grid,
