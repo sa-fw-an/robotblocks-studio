@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The plan is in `docs/`. The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
+RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
@@ -8,17 +8,19 @@ RobotBlocks Studio is a block-based app to make music and drawings in the browse
 
 | Path | What |
 |---|---|
-| `docs/README.md` | Start here. Which doc covers which part, in reading order. |
-| `docs/glossary.md` | One word for one thing. Use these exact words in code, tests and docs. |
-| `docs/13-code-rules.md` | These rules in full, with good and bad examples. |
-| `docs/decisions.md` | The big decisions and why we made them. |
-| `docs/pages/` | The illustrated guide for people (HTML). Not a spec. **Local files only: never publish it online.** How it's built: `docs/pages/README.md`. |
+| `CONTRIBUTING.md` | Set up, make a change, commit. |
+| `handbook/README.md` | Start here. One how-to page per task: add a plugin, add a block, test, release. |
+| `handbook/words.md` | One word for one thing. Use these exact words in code, tests and docs. |
+| `handbook/no-slop.md` | These rules with good and bad examples. |
+| `base/AGENTS.md`, `plugins/AGENTS.md`, `apps/studio/AGENTS.md` | More rules for each area. |
 
-Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-offline.md` §3.1).
+Code lives in `apps/studio`, `base/*` and `plugins/*`.
+
+The maintainer also keeps design notes in `docs/`, which is not in the repo. If you have it, read the doc for the part you are changing too. `docs/pages/` is the illustrated guide: **local files only, never publish it online.**
 
 ## Before you write code
 
-1. Read the doc for the part you are changing. If it doesn't answer your question, stop and ask. Don't invent a design.
+1. Read the handbook page for your task. If it doesn't answer your question, stop and ask. Don't invent a design.
 2. Make the smallest change that does the job. One change, one idea.
 3. Search first (`rg`). Reuse what already exists.
 
@@ -27,7 +29,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 - Write the plainest code that works. No clever tricks, no metaprogramming, no home-made frameworks.
 - Build only what is needed now. No options, flags, layers or abstractions that today's code doesn't use. Copying three lines is fine. Make a helper when the third real use appears.
 - Keep pieces small. A function does one thing and fits on one screen (aim for 40 lines or fewer). A file holds one idea (aim for 300 lines or fewer).
-- Names say what a thing is: `noteLength`, not `nl`, `data2` or `tmp`. Yes/no values read like questions: `isRunning`, `hasMouth`. Use the glossary words. Code uses American spelling (`color`).
+- Names say what a thing is: `noteLength`, not `nl`, `data2` or `tmp`. Yes/no values read like questions: `isRunning`, `hasMouth`. Use the words in `handbook/words.md`. Code uses American spelling (`color`).
 - Prefer plain data and plain functions. Use a class only when something really keeps state and behaviour together.
 - Return early instead of nesting. No more than 3 levels of nesting.
 - Name your numbers: `const LOOK_AHEAD_SECONDS = 0.1`, defined once, in the file that owns it.
@@ -48,7 +50,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 ## Comments
 
 - Default to no comment. Good names and small functions already say *what* the code does.
-- Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule from the docs. Point to the doc: `// Use the raw audio time, not Tone.now() (07 §3.1).`
+- Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule from the docs. Point to the doc: `// Use the raw audio time, not Tone.now() (07 §3.1).` A number like `07 §3.1` is a section of the maintainer's design notes; if you don't have them, write the reason in plain words.
 - One line. Two at most. No banner blocks, no `// =====` dividers, no ASCII art.
 - Never restate the code (`// add 1 to i`), the types (`@param name the name`) or the history (`// new version`, `// fixed by X`). History belongs in git.
 - Each public export of `@rbs/plugin-api`, and each function in a plugin's `services.ts`, gets one short doc line saying what it is for.
@@ -74,15 +76,15 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 
 ## Docs
 
-- If your change alters a rule in `docs/`, update that doc in the same change. If code and docs disagree, stop and fix one of them.
-- Write in plain words. Short sentences. Explain a word before you use it. One word for one thing (`docs/glossary.md`).
+- If your change alters a rule in the handbook, a README or an `AGENTS.md`, update it in the same change. If code and docs disagree, stop and fix one of them.
+- Write in plain words. Short sentences. Explain a word before you use it. One word for one thing (`handbook/words.md`).
 
 ## Commits
 
 - Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
 - One commit, one idea. Every commit must stand on its own.
 - Today there is no remote: commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, changes go through pull requests, merged with a plain merge, never squashed or rebased.
-- Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. Full rules: `docs/13-code-rules.md` §9.
+- Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. How to commit: `CONTRIBUTING.md`.
 - `docs/` and `Context/` are local only and never committed.
 
 ## Before you say you're done
@@ -91,5 +93,5 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 - [ ] Did you add anything that nothing uses yet? Remove it.
 - [ ] Does any comment say what the code already says? Remove it.
 - [ ] Did you touch anything outside the task? Undo it.
-- [ ] Is every new word in the glossary, and every changed rule in its doc?
+- [ ] Is every new word in `handbook/words.md`, and every changed rule in its page?
 - [ ] Does `pnpm check` pass? Say exactly what you ran and what it printed.

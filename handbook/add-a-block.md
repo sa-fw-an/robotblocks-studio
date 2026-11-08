@@ -1,0 +1,162 @@
+# Add a block
+
+A block is one file in your plugin's `blocks/` folder. It exports one `defineBlock({...})`.
+
+## 1. Pick the shape
+
+| Shape | Use it for | Example |
+|---|---|---|
+| `command` | doing something | `turtle.forward` |
+| `holder` | a command with mouths that runs other blocks | `logic.repeat`, `logic.if` |
+| `start` | the top of a stack, started by Play or a trigger | `logic.start` |
+| `end` | nothing may go below it | `logic.stop` |
+| `value` | giving back a value | `logic.plus` |
+| `yes-no` | giving back yes or no | `logic.and` |
+
+## 2. Write the file
+
+Name the file after the block: `blocks/pause.ts` holds `pause`.
+
+```ts
+import { defineBlock } from '@rbs/plugin-api';
+
+export default defineBlock({
+  name: 'pause',
+  palette: 'wiggle',
+  shape: 'command',
+  slots: {
+    seconds: { type: 'number', default: 1, rules: { min: 0 }, quickPicks: [0.5, 1, 2] },
+  },
+  *run(ctx, { seconds }) {
+    if (seconds > 60) return ctx.fail('tooLong');
+    yield* ctx.wait(seconds);
+  },
+});
+```
+
+- `name` is the short name. Its full name is `wiggle.pause`.
+- `palette` is one of your palettes, or another plugin's by full name, like `tools.tools`.
+- `run` gets `ctx` and the slot values, already worked out.
+
+## 3. Slots
+
+```ts
+slots: {
+  steps: { type: 'number', default: 100, rules: { min: 0 }, quickPicks: [10, 50, 100] },
+}
+```
+
+| Field | Means |
+|---|---|
+| `type` | `number`, `fraction`, `text`, `yes-no`, `dropdown`, `name`, `anything`, `file`, or a plugin's type like `music.pitch` |
+| `default` | the value a new block starts with |
+| `rules` | `min`, `max`, `whole`, `allowed`, `notEmpty` |
+| `quickPicks` | ready-made choices in the picker |
+| `lazy: true` | not worked out before `run`. Ask for it with `yield* ctx.value('test')`. Use it when the block reads the slot many times, like `while`. |
+
+## 4. Run: does it wait?
+
+If `run` never waits, write a plain function and return the result:
+
+```ts
+run: (_ctx, { value }) => Math.abs(value),
+```
+
+If `run` waits or runs a mouth, write it as a generator (`*run`) and call each waiting step with `yield*`:
+
+```ts
+*run(ctx, { test }) {
+  if (!test) return;
+  return yield* ctx.runMouth('do');
+},
+```
+
+A holder lists its mouths with `mouths: ['do']`. Return what `runMouth` gives back, so `stop` and `return` inside it still work.
+
+## 5. What `ctx` gives you
+
+| Need | Use |
+|---|---|
+| wait | `yield* ctx.wait(seconds)` |
+| the thread's run time | `ctx.now()` |
+| a random number | `ctx.random()` |
+| run a mouth | `yield* ctx.runMouth('do')` |
+| your plugin's memory for this thread | `ctx.memory(memory)` |
+| another plugin's service | `ctx.service<StageService>('stage')` |
+| send a message | `ctx.send('wiggle.paused', data)` |
+| stop with a kind error | `ctx.fail('tooLong')` |
+
+## 6. Errors
+
+`ctx.fail('code')` stops the thread and turns the block red. Put the words under `errors` in `text/en.json`:
+
+```json
+"errors": { "tooLong": "Pause for 60 seconds or less." }
+```
+
+You can pass values for the message: `ctx.fail('tooLong', { most: 60 })` with `"Pause for {most} seconds or less."`.
+
+Don't `throw`. Don't `catch` an error you can't fix.
+
+## 7. Memory
+
+If a block must remember something for the rest of the run, add `memory.ts`:
+
+```ts
+import type { PluginMemory } from '@rbs/plugin-api';
+
+type WiggleThreadMemory = { count: number };
+
+const memory: PluginMemory<WiggleThreadMemory> = { thread: { count: 0 } };
+
+export default memory;
+```
+
+List it in `main.ts` (`memory,`) and read it in a block with `ctx.memory(memory).count`. Thread memory starts fresh for each thread. Use `shared` for values the whole run shares.
+
+## 8. Words
+
+Every block needs a label, a name for each slot, and a help line in `text/en.json`, `es.json` and `ar.json`:
+
+```json
+"pause": {
+  "label": "pause",
+  "slots": { "seconds": "seconds" },
+  "help": "Waits this many seconds."
+}
+```
+
+## 9. An example (for blocks beginners use)
+
+`example` is a small stack shown in the block's help, which a user can drag out:
+
+```ts
+example: {
+  name: 'logic.start',
+  inside: { do: [{ name: 'wiggle.pause', slots: { seconds: 2 } }] },
+},
+```
+
+## 10. List it and test it
+
+Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
+
+## Released names
+
+Once a block ships, its full name, its slot names and its mouth names never change. Users have projects that use them.
+
+To rename one: add the new name, and add an **upgrade step** that changes old projects. Raise `version` in `plugin.ts` by 1, and add the step to `upgrades` in `main.ts`:
+
+```ts
+upgrades: [{ to: 2, run(project) { /* change this plugin's old blocks in place */ } }],
+```
+
+See `plugins/music/upgrades.ts` for a real one.
+
+## Don't
+
+- **Don't** use `setTimeout`, `setInterval` or `Date.now()` in a block. Use `ctx.wait` and `ctx.now()`.
+- **Don't** use `Math.random()`. Use `ctx.random()`, so a run can be replayed.
+- **Don't** write a colour in a block. Use your palette's colour name.
+- **Don't** write words in code. Put them in `text/`.
+- **Don't** import another plugin's code. Ask for its service through `ctx.service`.

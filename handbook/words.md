@@ -1,0 +1,66 @@
+# Words
+
+Use these exact words in code, tests and pages. One word for one thing. If a word you need isn't here, ask before you make one up.
+
+## Blocks
+
+| Word | Means | Don't say |
+|---|---|---|
+| **block** | One piece you snap into a program, like `repeat`. | brick, node |
+| **full name** | `plugin.block`, like `turtle.forward`. Never changes once released. | id |
+| **stack** | A top block and everything below and inside it. | script, chain |
+| **shape** | Where a block connects. Six of them: Command, Holder, Start, End, Value, Yes/No. | type, kind |
+| **Command** | Snaps above and below, like `forward`. | statement |
+| **Holder** | A Command with one or more mouths, like `repeat`. | C-block, clamp |
+| **mouth** | The space inside a Holder or Start. One mouth is called `do`. | body, clamp |
+| **Start** | Wraps its whole stack, like `start` or `when I receive`. | hat |
+| **End** | Nothing goes below it, like `stop`. | cap |
+| **Value** | Plugs into a slot and gives back a value, like `random`. | reporter |
+| **Yes/No** | A Value that gives yes or no, like `and`. | boolean block |
+| **slot** | An editable space on a block, like the `4` in `repeat 4`. | argument, input, field |
+| **lazy slot** | A slot worked out only when the block asks, like the test in `while`. | |
+| **palette** | A group of blocks with one colour, like Graphics. | category, drawer |
+| **template** | A palette entry that drops in a small ready-made stack. | macro |
+| **picker** | The small window that opens to choose a slot's value. | widget |
+| **quick picks** | The ready-made choices a picker offers. | presets |
+| **trigger** | What starts a Start block: Play, a call, a tool click, or a named trigger. | event |
+| **placeholder** | A grey block that keeps a block whose plugin is off or unknown. | ghost |
+
+## Plugins
+
+| Word | Means | Don't say |
+|---|---|---|
+| **plugin** | One folder that adds one feature. | module, extension |
+| **base** | Everything in `base/`. Knows nothing about features. | core, framework |
+| **needs** | Plugins that must be on before this one starts. | dependencies |
+| **optional needs** | Plugins this one uses if they are on. | |
+| **service** | Functions one plugin shares with others. "Do this for me." | helper, manager |
+| **message** | A note that something happened, like `logic.printed`. | event, signal |
+| **`api`** | The object a plugin gets in `start`. Its only way to reach the base. | context |
+| **`ctx`** | The object a block's `run` gets. | context |
+| **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `threadEnded`, `stopped`. | callbacks |
+| **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
+| **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
+| **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
+
+## Projects
+
+| Word | Means | Don't say |
+|---|---|---|
+| **project** | One piece of work: blocks, stacks, settings, files. | document, sketch |
+| **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
+| **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
+| **asset** | A sound or picture file in a project. | attachment |
+| **upgrade step** | Code that turns a plugin's old saved data into today's form. | migration |
+
+## Running
+
+| Word | Means | Don't say |
+|---|---|---|
+| **thread** | One running stack, with its own run time and memory. | process, task |
+| **run time** | A thread's time in seconds, counted by the engine. | |
+| **thread memory** | A plugin's values for one thread, like the turtle it drives. | state |
+| **shared memory** | A plugin's values for the whole run. | global state |
+| **headless run** | A run with no screen and no waiting, for exports and tests. | |
+| **booking** | Something a block asks to happen at a run time, like a note or a line. | |
+| **red block** | A block that failed: it turns red with a kind message. | |

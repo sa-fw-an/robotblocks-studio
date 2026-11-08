@@ -1,0 +1,94 @@
+# Import and export
+
+Each file type is its own plugin, like `export-midi` or `import-abc`. Make one with `pnpm new-plugin` first ([add-a-plugin.md](add-a-plugin.md)).
+
+## Save to a new file type (exporter)
+
+An exporter shows up in **Settings › Export…**. Add it to `exporters` in `main.ts`:
+
+```ts
+export default definePlugin({
+  exporters: [
+    {
+      name: 'png',
+      label: 'export-png.label',
+      extension: 'png',
+      mimeType: 'image/png',
+      async run(_project, ctx) {
+        const render = await ctx.render();
+        return paintPng(ctx.api.services.get<StagePictureService>('stage.picture'), render);
+      },
+    },
+  ],
+});
+```
+
+`run` gets the project and a `ctx` with:
+
+| Use | Gives you |
+|---|---|
+| `ctx.render()` | a headless run of the project: every booking (notes, lines…) and message, with its run time |
+| `ctx.blocksPicture()` | an SVG picture of the blocks |
+| `ctx.playerPage()` | a standalone play-only HTML page |
+| `ctx.api` | your plugin's `api`, for services |
+
+Return a `Blob`, bytes or text. The app names the file after the project.
+
+Read from the **render**, not from the blocks. The render is what the program really did, so the file matches what the user heard and saw.
+
+## Open a new music file type (song reader)
+
+Music files (MIDI, ABC, MusicXML) all open in the Import Music window of the `import-song` plugin. Your plugin only reads the file into one shared song shape.
+
+1. Add `needs: ['import-song']` to `plugin.ts`.
+2. In `start`, add a reader:
+
+   ```ts
+   start(api) {
+     const importSong = api.services.get<ImportSongService>('import-song');
+     importSong.addReader({ extensions: ['.mid', '.midi'], read: readMyFile }, api);
+   },
+   ```
+
+3. `read(bytes)` gives back `{ songs: [...] }`, or `{ problem: 'textKey' }` for a broken file.
+
+See `plugins/import-midi/` for a small real one.
+
+## Open any other file type (file opener)
+
+For a file that becomes a whole project, add an opener with `api.files.addOpener`:
+
+```ts
+start(api) {
+  api.files.addOpener({ extensions: ['.wig'], open: openWiggleFile });
+},
+```
+
+`open(file)` gives back one of:
+
+- `{ kind: 'project', text, title }`: the project file text to open.
+- `{ kind: 'problem', key }`: a text key that says what is wrong.
+
+## Reading files safely
+
+A file comes from the user, so treat it as untrusted data:
+
+- Read it with a parser (`JSON.parse`, `DOMParser`, your own reader). Never `eval` it or run anything from it.
+- A broken file gives a **problem** with kind words. It never throws an error at the user.
+- A huge or looping file must not hang the app. Put a limit on sizes and stop on loops.
+
+## Convert by behaviour, not by name
+
+When you turn another app's block or event into ours, match what it **does when it runs**, not what it is called. Two blocks with the same name can act differently.
+
+- Read the other app's run-time code for that block: what it changes, and what it resets.
+- Pick our block or blocks that do the same.
+- Write a test that opens a small file and checks the project we make. Better: run it and check the result (see [testing.md](testing.md#run-a-block-in-the-real-app)).
+
+Don't test a conversion only against files that were made by the same conversion. They will always agree with it, even when both are wrong.
+
+## Test it
+
+- Keep a few small sample files in `tests/files/`.
+- Test that each opens, and that a broken one gives a problem.
+- For exporters, test the file's contents from a known project. See `apps/studio/tests/export-midi.test.ts`.

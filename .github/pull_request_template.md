@@ -6,5 +6,5 @@
 - [ ] Nothing I added is unused.
 - [ ] No comment says what the code already says.
 - [ ] Nothing outside the task changed.
-- [ ] Every new word is in the glossary, and every changed rule is in its doc.
+- [ ] Every new word is in `handbook/words.md`, and every changed rule is in its page.
 - [ ] `pnpm check` passes. What I ran and what it printed:
