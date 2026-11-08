@@ -16,7 +16,7 @@ RobotBlocks Studio is a block-based app to make music and drawings in the browse
 
 Code lives in `apps/studio`, `base/*` and `plugins/*`.
 
-The maintainer also keeps design notes in `docs/`, which is not in the repo. If you have it, read the doc for the part you are changing too. `docs/pages/` is the illustrated guide: **local files only, never publish it online.**
+The maintainer also keeps design notes in `docs/`, which is not in the repo. If you have it, read the doc for the part you are changing too, but never cite it in the repo. `docs/pages/` is the illustrated guide: **local files only, never publish it online.**
 
 ## Before you write code
 
@@ -50,7 +50,8 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 ## Comments
 
 - Default to no comment. Good names and small functions already say *what* the code does.
-- Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule from the docs. Point to the doc: `// Use the raw audio time, not Tone.now() (07 §3.1).` A number like `07 §3.1` is a section of the maintainer's design notes; if you don't have them, write the reason in plain words.
+- Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule a reader must keep. Say the reason itself in plain words: `// Use the raw audio time, not Tone.now(), so notes stay on the beat.`
+- Never point to a section or decision number of the design notes, like `07 section 3.1` written with a section sign, or `D72`. Readers of the repo can't open them. Lint stops section signs.
 - One line. Two at most. No banner blocks, no `// =====` dividers, no ASCII art.
 - Never restate the code (`// add 1 to i`), the types (`@param name the name`) or the history (`// new version`, `// fixed by X`). History belongs in git.
 - Each public export of `@rbs/plugin-api`, and each function in a plugin's `services.ts`, gets one short doc line saying what it is for.

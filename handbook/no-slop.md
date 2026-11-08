@@ -119,7 +119,7 @@ count += 1;
 // JavaScript's % keeps the sign of a negative number, so it is added back once to land inside.
 ```
 
-One line, two at most. No banners, no commented-out code, no `TODO` without an issue link. Each function in a `services.ts` gets one doc line saying what it is for.
+One line, two at most. No banners, no commented-out code, no `TODO` without an issue link. No pointers to sections or decision numbers of design notes: say the reason itself. Each function in a `services.ts` gets one doc line saying what it is for.
 
 ## Build only what is used now
 
