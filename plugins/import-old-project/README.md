@@ -50,6 +50,20 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
+## Where the result still differs
+
+Each rule copies what the old block does while running. These differences stay, because our
+blocks work this way on purpose:
+
+- **Scroll:** sideways is turned round to match, but our turtle moves with the drawing; the old one
+  stayed where it was on the screen.
+- **Clear:** our turtle goes home with a fresh pen, so its translucency resets. The old app kept it.
+- **The old set master volume holder** becomes our set volume holder, which changes only the
+  notes of its own stack, not every sound.
+- **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
+- **An arc with a negative radius** turns the block red here.
+- **Random between fractions** turns the block red here: its slots take whole numbers.
+
 ## Pictures and sounds
 
 Music Blocks keeps a picture or sound inside the project as a `data:` text (`kept-files.ts`). Each

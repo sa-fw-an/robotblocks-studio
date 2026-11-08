@@ -1,4 +1,3 @@
-import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { openAsProject } from './old-files';
 
@@ -19,7 +18,7 @@ test('adding to the old color sets our colour, so shade and grey reset as the ol
   });
 });
 
-test('the old background takes the whole pen colour, joined as the hue, shade, grey text ours reads', async () => {
+test('the old background takes the whole pen colour, through our pen colour block', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, ['background', {}], 0, 0, [0, null]],
@@ -27,21 +26,38 @@ test('the old background takes the whole pen colour, joined as the hue, shade, g
 
   const { project } = await openAsProject('background.tb', JSON.stringify(blocks));
 
-  const plus = (left: string, right: PlainValue) => ({
-    name: 'logic.plus',
-    slots: { left: { block: left }, right },
-  });
   expect(project.blocks.b1).toEqual({
     name: 'stage.set-background',
-    slots: { color: { block: 'b1j3' } },
+    slots: { color: { block: 'b1c' } },
   });
-  expect(project.blocks.b1j0).toEqual(plus('b1h', ', '));
-  expect(project.blocks.b1j1).toEqual(plus('b1j0', { block: 'b1s' }));
-  expect(project.blocks.b1j2).toEqual(plus('b1j1', ', '));
-  expect(project.blocks.b1j3).toEqual(plus('b1j2', { block: 'b1g' }));
-  expect(project.blocks.b1h).toEqual({ name: 'turtle.color' });
-  expect(project.blocks.b1s).toEqual({ name: 'turtle.shade' });
-  expect(project.blocks.b1g).toEqual({ name: 'turtle.grey' });
+  expect(project.blocks.b1c).toEqual({ name: 'turtle.pen-color' });
+});
+
+test('the old scroll moves the drawing the other way sideways, so a typed x changes sign', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['scrollxy', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['number', { value: 40 }], 0, 0, [1]],
+    [3, ['number', { value: 30 }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('scroll.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'stage.scroll', slots: { x: -40, y: 30 } });
+});
+
+test('an old scroll x worked out while running goes through a negative block', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['scrollxy', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['x', {}], 0, 0, [1]],
+    [3, ['number', { value: 0 }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('scroll-x.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1?.slots).toEqual({ x: { block: 'b1n' }, y: 0 });
+  expect(project.blocks.b1n).toEqual({ name: 'logic.negative', slots: { value: { block: 'b2' } } });
 });
 
 test('an old black or white value is the number the old app loads it as: 0 or 100', async () => {

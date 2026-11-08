@@ -40,7 +40,6 @@ export const ART_RULES: Readonly<Record<string, BlockRule>> = {
   // The old white and black blocks set the shade, as their macros do.
   white: { name: 'turtle.set-shade', fixed: { shade: 100 } },
   black: { name: 'turtle.set-shade', fixed: { shade: 0 } },
-  scrollxy: { name: 'stage.scroll', slots: ['x', 'y'] },
   width: { name: 'stage.width', isValue: true },
   height: { name: 'stage.height', isValue: true },
   toppos: { name: 'stage.top', isValue: true },

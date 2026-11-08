@@ -33,6 +33,7 @@ const PEN_COLORS: Record<string, PlainValue> = {
 // as our set colour does with a number, so a pen made black by shade 0 gets its colour back.
 const PRINT_RULE: BlockRule = { name: 'logic.print', slots: ['value'] };
 const SET_COLOR_RULE: BlockRule = { name: 'turtle.set-color', slots: ['color'] };
+const SCROLL_RULE: BlockRule = { name: 'stage.scroll', slots: ['x', 'y'] };
 
 // The old background with hue, shade and grey numbers fills the stage with that colour.
 function fillScreen(conversion: Conversion, block: OldBlock): Made {
@@ -48,21 +49,30 @@ function fillScreen(conversion: Conversion, block: OldBlock): Made {
   return { id: ourId(block), nextDock: docks[3] ?? null };
 }
 
-// The old background fills the stage with the turtle's whole pen colour. Our colour slot reads
-// text like "70, 50, 100" as hue, shade and grey, so plus blocks join the pen's three numbers.
+// The old background fills the stage with the turtle's whole pen colour.
 function backgroundFromPen(conversion: Conversion, block: OldBlock): Made {
-  addBlock(conversion, ourId(block, 'h'), { name: 'turtle.color' });
-  addBlock(conversion, ourId(block, 's'), { name: 'turtle.shade' });
-  addBlock(conversion, ourId(block, 'g'), { name: 'turtle.grey' });
-  const parts = [', ', { block: ourId(block, 's') }, ', ', { block: ourId(block, 'g') }];
-  let joined: PlainValue = { block: ourId(block, 'h') };
-  parts.forEach((part, index) => {
-    const id = ourId(block, `j${String(index)}`);
-    addBlock(conversion, id, { name: 'logic.plus', slots: { left: joined, right: part } });
-    joined = { block: id };
+  addBlock(conversion, ourId(block, 'c'), { name: 'turtle.pen-color' });
+  addBlock(conversion, ourId(block), {
+    name: 'stage.set-background',
+    slots: { color: { block: ourId(block, 'c') } },
   });
-  addBlock(conversion, ourId(block), { name: 'stage.set-background', slots: { color: joined } });
   return { id: ourId(block), nextDock: docksOf(block)[0] ?? null };
+}
+
+// The old scroll moves the drawing right for a positive x, and ours moves the view right, so x
+// changes sign. Up and down already match.
+function scroll(conversion: Conversion, block: OldBlock): Made {
+  const made = applyRule(conversion, block, SCROLL_RULE);
+  const slots = conversion.blocks[ourId(block)]?.slots;
+  const x = slots?.x;
+  if (slots === undefined || x === undefined) return made;
+  if (typeof x === 'number') {
+    slots.x = -x;
+    return made;
+  }
+  addBlock(conversion, ourId(block, 'n'), { name: 'logic.negative', slots: { value: x } });
+  slots.x = { block: ourId(block, 'n') };
+  return made;
 }
 
 // The end fill below a begin fill in the same stack, if there is one. A broken file may loop, so each block is looked at once.
@@ -121,6 +131,7 @@ function setColor(conversion: Conversion, block: OldBlock): Made {
 export const STAGE_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   fillscreen: fillScreen,
   background: backgroundFromPen,
+  scrollxy: scroll,
   beginfill: beginFill,
   print,
   setcolor: setColor,
