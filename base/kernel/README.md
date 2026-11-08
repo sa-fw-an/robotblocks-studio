@@ -1,0 +1,29 @@
+# Kernel (`@rbs/kernel`)
+
+Loads plugins and keeps what they add: blocks, palettes, services, messages and settings.
+
+It may import only the Plugin API.
+
+## What it does
+
+1. Reads every plugin's label (`plugin.ts`).
+2. Works out the load order: every plugin after the plugins it needs.
+3. Loads each chosen plugin's `main.ts`, adds its contents to the registry, and calls its `start(api)`.
+4. Turns a plugin off, with everything it needs or that needs it, and stops it cleanly.
+
+## Main files
+
+| File | What it does |
+|---|---|
+| `start-plugins.ts` | loads a set of plugins and starts them |
+| `load-order.ts` | sorts plugins so each starts after its needs |
+| `registry.ts` | the lists of everything the plugins that are on have added |
+| `make-api.ts` | makes the `api` object for one plugin |
+| `message-bus.ts` | carries messages from senders to listeners |
+| `plugin-toggles.ts` | which plugins turn on or off together |
+| `presets.ts` | reads presets: which plugins, blocks and settings |
+| `base-stand-ins.ts` | stand-ins for the other layers, for tests |
+
+## Tests
+
+`makeBaseStandIns()` and `startPlugins()` let a plugin's `loads.test.ts` start that plugin alone.
