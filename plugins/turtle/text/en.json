@@ -148,6 +148,10 @@
     "label": "grey",
     "help": "Gives the pen's grey, from 0 (grey) to 100 (full colour)."
   },
+  "pen-color": {
+    "label": "pen colour",
+    "help": "Gives the pen's whole colour: hue, shade and grey together. Plug it into set colour or background."
+  },
   "pen-size": {
     "label": "pen size",
     "help": "Gives how thick the pen draws."

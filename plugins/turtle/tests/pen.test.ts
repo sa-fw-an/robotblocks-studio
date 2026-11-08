@@ -3,6 +3,7 @@ import colorValue from '../blocks/color';
 import forward from '../blocks/forward';
 import greyValue from '../blocks/grey';
 import penBlue from '../blocks/pen-blue';
+import penColor from '../blocks/pen-color';
 import penDown from '../blocks/pen-down';
 import penGreen from '../blocks/pen-green';
 import penRed from '../blocks/pen-red';
@@ -48,6 +49,14 @@ test('set colour reads its slot through the stage and sets hue, shade and grey',
   expect([colorValue, shadeValue, greyValue].map((block) => runBlock(block, thread))).toEqual([
     40, 20, 60,
   ]);
+});
+
+test('pen colour gives hue, shade and grey together', () => {
+  const { thread } = startThread();
+
+  runBlock(setColor, thread, { color: { hue: 40, shade: 20, grey: 60 } });
+
+  expect(runBlock(penColor, thread)).toEqual({ hue: 40, shade: 20, grey: 60 });
 });
 
 test("set colour with something that isn't a colour stops with a kind error", () => {

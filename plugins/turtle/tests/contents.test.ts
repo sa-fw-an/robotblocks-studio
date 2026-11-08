@@ -42,6 +42,7 @@ const PEN_BLOCKS = [
   'color',
   'shade',
   'grey',
+  'pen-color',
   'pen-size',
   'pen-red',
   'pen-green',
