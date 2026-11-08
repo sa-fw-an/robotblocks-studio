@@ -1,0 +1,31 @@
+# Engine (`@rbs/engine`)
+
+Runs a program. Each stack runs as a thread with its own run time. The engine decides which thread goes next, and handles pause, step and stop.
+
+It may import only the layers below it: the Plugin API, the Kernel and the Program.
+
+## What it does
+
+- Starts the stacks that Play or a trigger starts, as threads.
+- Runs each block with its `ctx`, and pauses a thread when it waits.
+- Picks the thread with the earliest run time next, so every run gives the same order.
+- Turns a block's error into a red block, and stops only that thread.
+- Runs a project headless (no screen, no waiting) for exports and tests.
+
+## Main files
+
+| File | What it does |
+|---|---|
+| `engine.ts` | `createEngine`: the engine the app uses |
+| `scheduler.ts` | picks which thread runs next |
+| `block-runner.ts` | runs the blocks of one thread |
+| `block-ctx.ts` | makes the `ctx` a block's `run` gets |
+| `clock.ts` | the clock it is handed; tests use `createTestClock` |
+| `live-run.ts` | a run in the app: pause, resume, step, slow |
+| `headless.ts` | `runHeadless`: a run with no screen and no waiting |
+| `visual-queue.ts` | changes to the picture, applied when they are due |
+| `trace.ts` | `formatTrace`: a run written as text, for golden tests |
+
+## Rules
+
+The engine has no timer of its own. It never uses `Date.now()`, `setTimeout` or `setInterval` for program timing.
