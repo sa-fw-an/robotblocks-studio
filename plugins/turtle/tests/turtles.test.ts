@@ -80,7 +80,7 @@ test('a thread drives the turtle of its own stack, and starts with no fill, holl
 
   expect(firstMemory?.({ id: 3, name: '', stack: 's9', home: 's9' })).toEqual({
     turtle: 's9',
-    fillPoints: null,
+    fillParts: null,
     isHollow: false,
     isWrapping: false,
   });

@@ -22,6 +22,10 @@ Arcs and curves are drawn as many short straight steps. An arc takes one step fo
 A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much
 longer the way through its control points is than the straight way (`curves.ts`).
 
+A `fill` keeps the corners of each part drawn without lifting the pen; a pen-up move starts a new
+part, so separate shapes are never joined. It fills all parts as one shape at the end of its mouth,
+leaving out any part of fewer than 3 corners.
+
 Each line, fill and text a turtle draws names its stack as its `owner`, so `clear` takes away only
 that turtle's drawing; other turtles' drawings stay.
 

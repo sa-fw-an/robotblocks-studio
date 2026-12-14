@@ -49,9 +49,15 @@ function drawLines(ctx: BlockCtx, turtle: Turtle, lines: StagePoint[][]): void {
   }
 }
 
-function addFillCorner(fillPoints: StagePoint[], from: StagePoint, to: StagePoint): void {
-  if (fillPoints.length === 0) fillPoints.push(from);
-  fillPoints.push(to);
+// A move that starts where the last one ended goes on the same part; after a pen-up move a new part starts.
+function addFillCorner(fillParts: StagePoint[][], from: StagePoint, to: StagePoint): void {
+  const part = fillParts.at(-1);
+  const end = part?.at(-1);
+  if (part !== undefined && end !== undefined && isSamePoint(end, from)) {
+    part.push(to);
+    return;
+  }
+  fillParts.push([from, to]);
 }
 
 /** Moves the turtle by each move in turn. Its memory changes now; its lines are booked at this thread's run time. */
@@ -59,14 +65,14 @@ export function moveTurtle(ctx: BlockCtx, turtle: Turtle, moves: readonly Move[]
   const modes = ctx.memory(memory);
   const edges = ctx.service<StageService>('stage').edges();
   // Nothing wraps while a fill runs: a shape cut in pieces at the edges can't be filled.
-  const isWrapping = modes.isWrapping && modes.fillPoints === null;
+  const isWrapping = modes.isWrapping && modes.fillParts === null;
   const lines: StagePoint[][] = [];
   for (const { dx, dy } of moves) {
     const from = { x: turtle.x, y: turtle.y };
     const to = { x: from.x + dx, y: from.y + dy };
     if (turtle.isPenDown) {
       for (const piece of piecesOf({ from, to }, edges, isWrapping)) addPiece(lines, piece);
-      if (modes.fillPoints !== null) addFillCorner(modes.fillPoints, from, to);
+      if (modes.fillParts !== null) addFillCorner(modes.fillParts, from, to);
     }
     const end = isWrapping ? wrapPoint(to, edges) : to;
     turtle.x = end.x;

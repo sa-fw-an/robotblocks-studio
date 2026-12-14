@@ -29,8 +29,8 @@ export type Turtle = {
 type TurtleThreadMemory = {
   // The stack whose turtle this thread drives: its home stack.
   turtle: string;
-  // The corners of the shape being filled, or null when no `fill` is running.
-  fillPoints: StagePoint[] | null;
+  // The corners of the shape being filled, one list for each part drawn without lifting the pen, or null when no `fill` is running.
+  fillParts: StagePoint[][] | null;
   isHollow: boolean;
   isWrapping: boolean;
 };
@@ -47,7 +47,7 @@ type TurtleSharedMemory = {
 const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
   thread: (thread) => ({
     turtle: thread.home,
-    fillPoints: null,
+    fillParts: null,
     isHollow: false,
     isWrapping: false,
   }),

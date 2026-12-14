@@ -14,10 +14,10 @@ export type StagePen = { color: StageColor; translucency: number; size: number }
 export type StageDrawing =
   // A line through these points. Arcs and curves are sent as many short steps.
   | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen; owner?: string }
-  // A shape filled in. An open shape is closed from the last point to the first.
+  // A shape filled in, as one or more parts. An open part is closed from its last point to its first.
   | {
       kind: 'fill';
-      points: readonly StagePoint[];
+      parts: readonly (readonly StagePoint[])[];
       color: StageColor;
       translucency: number;
       owner?: string;
