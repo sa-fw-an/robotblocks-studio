@@ -1,11 +1,9 @@
 import { fractionToText } from '@rbs/plugin-api';
-import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
-import musicMemory from './memory';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
-import { isStackSilent } from './stack-sound';
+import { isThreadSilent } from './stack-sound';
 
 // One channel per thread and instrument, so one thread's sound never changes another's.
 function channelOf(player: Player, instrument: string): string {
@@ -81,15 +79,6 @@ function bookPitchParts(
   });
 }
 
-// The Start a thread's sounds belong to: its home, so a listen action follows the stack it listens for,
-// or for an on-every-beat helper, its owner's home. The helper keeps its own home, so it keeps its own turtle.
-function soundingStack(ctx: BlockCtx): BlockId {
-  const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
-  if (owner === undefined) return ctx.thread.home;
-  const ownerThread = ctx.listThreads().find((thread) => thread.id === owner);
-  return ownerThread?.home ?? ctx.thread.home;
-}
-
 /** Books every pitch and drum of a planned note with the sound service, at the note's exact start.
  * Inside a tie, `notesAfter` are the notes that follow it, which may hold its pitches on. */
 export function bookSounds(
@@ -98,7 +87,7 @@ export function bookSounds(
   notesAfter: readonly PlannedNote[],
 ): void {
   // Read at each note, so a stack muted or soloed while it plays changes at once.
-  if (isStackSilent(player.ctx.program.read(), soundingStack(player.ctx))) return;
+  if (isThreadSilent(player.ctx)) return;
   bookPitchParts(player, note, notesAfter);
   for (const { drum } of note.drums) {
     const hit: HitBooking = {
