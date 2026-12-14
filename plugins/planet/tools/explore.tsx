@@ -18,6 +18,13 @@ type ExploreProps = {
 
 type Found = { query: ListQuery; projects: SharedProject[]; hasMore: boolean };
 
+// Pages count from the newest, so a project published while someone reads moves the rest down one,
+// and the next page starts with one already shown. It is shown once.
+function addNew(earlier: SharedProject[], page: SharedProject[]): SharedProject[] {
+  const shown = new Set(earlier.map((project) => project.id));
+  return [...earlier, ...page.filter((project) => !shown.has(project.id))];
+}
+
 // A later page adds to the list; a new search starts it again.
 function useFound(planet: Planet) {
   const [found, setFound] = useState<Found>({ query: FIRST_QUERY, projects: [], hasMore: false });
@@ -30,7 +37,7 @@ function useFound(planet: Planet) {
     const earlier = query.page === 1 ? [] : found.projects;
     setFound({
       query,
-      projects: [...earlier, ...answer.value.projects],
+      projects: addNew(earlier, answer.value.projects),
       hasMore: answer.value.hasMore,
     });
     if (query.page === 1)
