@@ -1,4 +1,5 @@
 import type { Server } from 'node:http';
+import { connect } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test } from 'vitest';
 import { readConfig } from '../config.ts';
@@ -29,15 +30,26 @@ afterEach(() => {
 // Port 0 asks the system for any free port, so tests never clash.
 async function startOnFreePort(environment: Record<string, string>, features: Feature[]) {
   const server = makeServer(readConfig(environment), features);
-  await new Promise<void>((resolve) => server.listen(0, resolve));
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   running.push(server);
   // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
   const { port } = server.address() as AddressInfo;
-  return `http://localhost:${port}`;
+  return { address: `http://127.0.0.1:${port}`, port };
+}
+
+// Sends the start of a body, then hangs up before the rest.
+function hangUpMidBody(port: number): Promise<void> {
+  return new Promise((resolve) => {
+    const socket = connect(port, '127.0.0.1', () => {
+      socket.write('POST /echo HTTP/1.1\r\nHost: x\r\nContent-Length: 100\r\n\r\n{"hi"');
+      socket.destroy();
+      resolve();
+    });
+  });
 }
 
 test('GET /health says the server is up, with no features when none is on', async () => {
-  const address = await startOnFreePort({}, [ECHO]);
+  const { address } = await startOnFreePort({}, [ECHO]);
 
   const response = await fetch(`${address}/health`);
 
@@ -45,7 +57,7 @@ test('GET /health says the server is up, with no features when none is on', asyn
 });
 
 test('GET /health lists a feature once its variables are filled in', async () => {
-  const address = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
   const response = await fetch(`${address}/health`);
 
@@ -53,7 +65,7 @@ test('GET /health lists a feature once its variables are filled in', async () =>
 });
 
 test("a feature's route gets the body read as JSON", async () => {
-  const address = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
   const response = await fetch(`${address}/echo`, { method: 'POST', body: '{"hi":1}' });
 
@@ -61,7 +73,7 @@ test("a feature's route gets the body read as JSON", async () => {
 });
 
 test('a body that is not JSON gets 400', async () => {
-  const address = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
   const response = await fetch(`${address}/echo`, { method: 'POST', body: '{hi' });
 
@@ -69,7 +81,7 @@ test('a body that is not JSON gets 400', async () => {
 });
 
 test('a feature that is off has no routes: they answer 404', async () => {
-  const address = await startOnFreePort({}, [ECHO]);
+  const { address } = await startOnFreePort({}, [ECHO]);
 
   const response = await fetch(`${address}/echo`, { method: 'POST', body: '{}' });
 
@@ -77,7 +89,7 @@ test('a feature that is off has no routes: they answer 404', async () => {
 });
 
 test('a route that fails answers 500', async () => {
-  const address = await startOnFreePort({}, [BROKEN]);
+  const { address } = await startOnFreePort({}, [BROKEN]);
 
   const response = await fetch(`${address}/broken`);
 
@@ -85,7 +97,7 @@ test('a route that fails answers 500', async () => {
 });
 
 test("the browser's first ask from an allowed page gets the CORS headers", async () => {
-  const address = await startOnFreePort({ ALLOWED_ORIGINS: 'http://app.test' }, []);
+  const { address } = await startOnFreePort({ ALLOWED_ORIGINS: 'http://app.test' }, []);
 
   const response = await fetch(`${address}/health`, {
     method: 'OPTIONS',
@@ -94,4 +106,18 @@ test("the browser's first ask from an allowed page gets the CORS headers", async
 
   expect(response.status).toBe(204);
   expect(response.headers.get('access-control-allow-origin')).toBe('http://app.test');
+});
+
+test('a caller that hangs up mid-body never stops the server', async () => {
+  const { address, port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+  const unhandled: unknown[] = [];
+  const hear = (error: unknown) => unhandled.push(error);
+  process.on('unhandledRejection', hear);
+
+  await hangUpMidBody(port);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  process.off('unhandledRejection', hear);
+
+  expect(unhandled).toEqual([]);
+  expect((await fetch(`${address}/health`)).status).toBe(200);
 });
