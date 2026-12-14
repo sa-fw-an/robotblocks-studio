@@ -223,6 +223,7 @@ function staffLine(part: ScorePart, index: number): string {
 export function writeLilypond(score: Score): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,
+    ...score.rounded.map((line) => `% ${line}`),
     '',
     '\\header {',
     `  title = ${lilypondString(score.title)}`,

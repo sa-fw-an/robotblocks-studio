@@ -20,7 +20,7 @@ function scoreOf(part: Partial<ScorePart>, title = 'Song'): Score {
     measures: [],
     ...part,
   };
-  return { title, tempo: 90, parts: [whole] };
+  return { title, tempo: 90, parts: [whole], rounded: [] };
 }
 
 test('pitches use LilyPond names: is for sharp, es for flat, and an octave mark for each octave from C3', () => {

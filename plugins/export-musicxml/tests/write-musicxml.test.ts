@@ -21,7 +21,7 @@ function scoreOf(part: Partial<ScorePart>): Score {
     measures: [],
     ...part,
   };
-  return { title: '<Song>', tempo: 90, parts: [whole] };
+  return { title: '<Song>', tempo: 90, parts: [whole], rounded: [] };
 }
 
 test('a triplet eighth lasts 1 of the 3 divisions of a quarter note and carries its time modification', () => {

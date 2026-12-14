@@ -20,7 +20,7 @@ function scoreOf(part: Partial<ScorePart>): Score {
     measures: [],
     ...part,
   };
-  return { title: '100% fun', tempo: 120, parts: [whole] };
+  return { title: '100% fun', tempo: 120, parts: [whole], rounded: [] };
 }
 
 const B_FLAT = { step: 'B', alter: -1, octave: 4 };
