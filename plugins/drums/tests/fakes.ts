@@ -86,6 +86,7 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     findStacks: notInThisFake,
     runStack: notInThisFake,
     isLastBlockOf: notInThisFake,
+    stackDepth: 0,
     startThread: notInThisFake,
     stopThread: notInThisFake,
     program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },

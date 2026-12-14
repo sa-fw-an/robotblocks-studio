@@ -30,7 +30,9 @@ gives the action only its own inputs.
 
 A `do` that is the last block of the action it sits in hands its call back to that action's
 caller, which runs it next. So an action that ends with `do` of itself repeats forever, without
-getting deeper. A call made anywhere else, like inside an `if`, goes one deeper, and more than 100
+getting deeper. Only the run a `do` or `calc` started hands back: when an `on every note` or a
+`run block` runs the action's stack, its last `do` calls as usual. A call made anywhere else, like
+inside an `if`, goes one deeper, and more than 100
 deep stops that thread with an error.
 
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one

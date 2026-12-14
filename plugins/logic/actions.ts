@@ -52,7 +52,9 @@ export function* runAction(
   name: string,
   inputs: Value[],
 ): MayPause<Signal | undefined> {
-  const signal = yield* runCall(ctx, { action: findAction(ctx, name).id, inputs });
+  const action = findAction(ctx, name).id;
+  // The action's blocks run one stack deeper than the block calling it.
+  const signal = yield* runCall(ctx, { action, inputs, depth: ctx.stackDepth + 1 });
   let next = readNextCall(signal);
   if (next === undefined) return signal;
   // Each call handed back runs here in turn, so an action that ends by calling itself never gets deeper.
@@ -68,9 +70,13 @@ export function* callAction(
   inputs: Value[],
 ): MayPause<Signal | undefined> {
   const current = ctx.memory(memory).calls.at(-1);
-  if (current === undefined || !ctx.isLastBlockOf(current.action)) {
+  // Only the run that runAction started reads the handed-back call. Another run of the same
+  // action, like an on-every-note one, sits deeper and calls as usual.
+  const isHandedBack =
+    current !== undefined && current.depth === ctx.stackDepth && ctx.isLastBlockOf(current.action);
+  if (!isHandedBack) {
     yield* runAction(ctx, name, inputs);
     return undefined;
   }
-  return nextCallSignal({ action: findAction(ctx, name).id, inputs });
+  return nextCallSignal({ action: findAction(ctx, name).id, inputs, depth: current.depth });
 }

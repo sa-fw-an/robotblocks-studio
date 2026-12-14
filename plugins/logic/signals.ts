@@ -7,14 +7,15 @@ export const BREAK = 'break';
 
 // A `do` that ends its action gives this signal: run this call next, in place of the one ending.
 export function nextCallSignal(call: ActionCall): Signal {
-  return { callNext: call.action, inputs: call.inputs };
+  return { callNext: call.action, inputs: call.inputs, depth: call.depth };
 }
 
 export function readNextCall(signal: Signal | undefined): ActionCall | undefined {
   if (typeof signal !== 'object') return undefined;
-  const { callNext, inputs } = signal;
+  const { callNext, inputs, depth } = signal;
   if (typeof callNext !== 'string' || !Array.isArray(inputs)) return undefined;
-  return { action: callNext, inputs: inputs.filter(isValue) };
+  if (typeof depth !== 'number') return undefined;
+  return { action: callNext, inputs: inputs.filter(isValue), depth };
 }
 
 export function readReturnValue(signal: Signal | undefined): Value | undefined {

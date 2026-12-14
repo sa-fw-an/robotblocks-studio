@@ -78,6 +78,7 @@ export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
     findStacks: () => notInThisFake('findStacks'),
     runStack: () => notInThisFake('runStack'),
     isLastBlockOf: () => notInThisFake('isLastBlockOf'),
+    stackDepth: 0,
     startThread: () => notInThisFake('startThread'),
     stopThread: () => notInThisFake('stopThread'),
     program: {

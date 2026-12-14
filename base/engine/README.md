@@ -12,7 +12,7 @@ It may import only the layers below it: the Plugin API, the Kernel and the Progr
 - Guards against a loop that never waits: after 10,000 blocks with no wait, a thread waits 1/60 s of run time. That wait moves the thread's run time, so a thread that does that much work between two waits lands 1/60 s later than its blocks say. Waiting at the same run time instead would let a thread that never waits hold every later thread back forever, so the guard keeps moving time.
 - Turns a block's error into a red block, and stops only that thread.
 - Works out each slot to what its type promises. A number or fraction slot fails with `needsNumber` for words, Infinity and NaN.
-- Stops a stack run inside another (`ctx.runStack`) more than 100 deep with a `tooDeep` error. `ctx.isLastBlockOf` lets a plugin see that a block ends such a stack, so a call there can take that stack's place instead of going deeper.
+- Stops a stack run inside another (`ctx.runStack`) more than 100 deep with a `tooDeep` error. `ctx.stackDepth` says how deep a block runs, and `ctx.isLastBlockOf` lets a plugin see that a block ends such a stack, so a call there can take that stack's place instead of going deeper.
 - Runs a project headless (no screen, no waiting) for exports and tests.
 
 ## Main files
