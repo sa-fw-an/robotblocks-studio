@@ -34,6 +34,8 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/ai/` and `server/ai/` | the flows of `js/widgets/aidebugger.js`, `aiwidget.js` (its prompt for a tune in ABC notation) and `reflection.js` with `Reflection*.js`; the prompts are rewritten, and the key stays on the server |
 | `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
 | `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
+| `plugins/chord-builder/` | `js/widgets/chordbuilder.js`, `chordbuilder` in `js/blocks/WidgetBlocks.js` |
+| `plugins/code/` (the `mouse` method names, like `playNote`, `setXY` and `penUp`) | `js/js-export/interface.js`, `js/widgets/jseditor.js` |
 | `plugins/data/` | `js/blocks/HeapBlocks.js`, `js/blocks/DictBlocks.js`, `js/turtleactions/DictActions.js` |
 | `plugins/drums/kit.ts` | `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/ensemble/` | `js/blocks/EnsembleBlocks.js` |
@@ -105,6 +107,8 @@ app's text files, matched by their English words. Thank you to everyone who tran
 
 The recordings in `plugins/sound/samples/` and `plugins/drums/samples/` come from Music Blocks v3 by Sugar Labs (<https://github.com/sugarlabs/musicblocks>, `sounds/samples/*.js`), licensed AGPL-3.0-or-later as a whole. We turned its base64 WAV data into MP3 files and cut the silence at the start. Nothing else was changed.
 
+Eleven of the drum recordings were added to Music Blocks from Sonic Pi (<https://github.com/sonic-pi-net/sonic-pi>), whose drum samples come from freesound.org under Creative Commons 0 (CC0 1.0 Universal, public domain). They are marked "Sonic Pi" in the table below.
+
 The instrument base notes, the drum kit list and the default volumes come from its `js/utils/synthutils.js` (`SAMPLECENTERNO`, `MULTIPITCH`, `DRUMNAMES`, `DEFAULTSYNTHVOLUME`). Seven base notes were measured again and corrected: banjo, celeste, clarinet, harmonium, trumpet, tuba and xylophone.
 
 "Not recorded" below means the original file carries no note about where the sound came from or under what licence.
@@ -159,16 +163,27 @@ These five carry terms that may not allow sharing them freely. Check them before
 | File | Original file | Source note | Licence |
 | --- | --- | --- | --- |
 | `kick.mp3` | `kick.js` | Not recorded | Not recorded |
+| `heavy-kick.mp3` | `heavy_kick.js` | Sonic Pi: "Original sample: drum_heavy_kick (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
 | `snare.mp3` | `snare.js` | Not recorded | Not recorded |
+| `hard-snare.mp3` | `snare_hard.js` | Sonic Pi: "Original sample: drum_snare_hard (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `soft-snare.mp3` | `snare_soft.js` | Sonic Pi: "Original sample: drum_snare_soft (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `snare-roll.mp3` | `snare_roll.js` | Sonic Pi: "Original sample: drum_roll (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
 | `tom.mp3` | `tom.js` | Not recorded | Not recorded |
+| `high-tom.mp3` | `tom_hi.js` | Sonic Pi: "Original sample: drum_tom_hi_hard (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `mid-tom.mp3` | `tom_mid.js` | Sonic Pi: "Original sample: drum_tom_mid_soft (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `low-tom.mp3` | `tom_lo.js` | Sonic Pi: "Original sample: drum_tom_lo_hard (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
 | `floor-tom.mp3` | `floortom.js` | Not recorded | Not recorded |
 | `bass-drum.mp3` | `bassdrum.js` | "Bass Drum sample from <https://freewavesamples.com/bass-drum-1>" | Not recorded |
 | `cup-drum.mp3` | `cup.js` | Not recorded | Not recorded |
 | `darbuka-drum.mp3` | `darbuka.js` | Not recorded | Not recorded |
 | `taiko.mp3` | `japanese_drum.js` | "Japanese Drum sample from <https://audiostock.jp>. Modified from <https://freesound.org/people/whatsanickname4u/sounds/95624/>" | Not recorded |
 | `hi-hat.mp3` | `hihat.js` | Not recorded | Not recorded |
+| `closed-hi-hat.mp3` | `cymbal_closed.js` | Sonic Pi: "Original sample: drum_cymbal_closed (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `open-hi-hat.mp3` | `cymbal_open.js` | Sonic Pi: "Original sample: drum_cymbal_open (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
+| `pedal-hi-hat.mp3` | `cymbal_pedal.js` | Sonic Pi: "Original sample: drum_cymbal_pedal (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
 | `ride-bell.mp3` | `ridebell.js` | Not recorded | Not recorded |
 | `cow-bell.mp3` | `cowbell.js` | Not recorded | Not recorded |
+| `high-cow-bell.mp3` | `sonic_cowbell.js` | Sonic Pi: "Original sample: drum_cowbell (freesound.org / Sonic Pi)" | Creative Commons 0 (CC0 1.0 Universal) |
 | `triangle-bell.mp3` | `triangle.js` | Not recorded | Not recorded |
 | `finger-cymbals.mp3` | `fingercymbal.js` | Not recorded | Not recorded |
 | `chime.mp3` | `chime.js` | Not recorded | Not recorded |

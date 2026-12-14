@@ -44,9 +44,11 @@ the same score. It adds no blocks and nothing on screen.
   filling a whole bar is one whole-bar rest in any meter (`R1*3/4` in LilyPond, a measure rest
   in MusicXML, `Z` in ABC).
 - Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
-  gives it), in `drum-names.ts`. On the five-line drum kit staff: kick and bass drum F4 (bottom
-  space), floor tom A4, snare C5, clap × on C5, tom D5, cowbell a triangle on E5, ride bell a
-  diamond on F5, hi-hat × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
+  gives it), in `drum-names.ts`. On the five-line drum kit staff: pedal hi-hat × on D4 (below
+  the staff), kick, heavy kick and bass drum F4 (bottom space), floor tom A4, low tom B4, snare
+  and its hard, soft and roll kinds C5, clap × on C5, tom and mid tom D5, high tom E5, cowbell
+  and high cowbell a triangle on E5, ride bell a diamond on F5, hi-hat and its closed and open
+  kinds × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
   drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
   staff, the percussion line, named in words where the sound changes. Each drum carries its name
   in the language shown, from the `drums.names` service, and its LilyPond drum name.

@@ -7,7 +7,9 @@ import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
 import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
+import { semitoneFromHertz } from './pitch-hertz';
 import type { Player } from './player';
+import { A4_SETTING } from './settings';
 
 // A pitch or drum outside a note plays as a 1/4 note.
 const LONE_NOTE_VALUE = makeFraction(1, 4);
@@ -48,6 +50,19 @@ export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Sig
   return signal;
 }
 
+// The Status tool reads what each thread sounds at this moment, and what it sounded right before this note.
+function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
+  const thread = player.ctx.memory(musicMemory);
+  const a4 = player.settings.read(A4_SETTING);
+  const semitones = note.pitches.map((pitch) => semitoneFromHertz(pitch.hz, a4));
+  const last = thread.lastSounded;
+  const before = last !== null && last.end === note.start ? last.semitones : [];
+  thread.sounding = { semitones, since: note.start, before };
+  yield* waitThroughNote(player.ctx, note);
+  thread.sounding = null;
+  thread.lastSounded = { semitones, end: note.end };
+}
+
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
 function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
@@ -58,7 +73,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   bookSounds(player, note, []);
   sendNotePlayed(player, note);
   thread.lastNoteValue = note.noteValue;
-  yield* waitThroughNote(player.ctx, note);
+  yield* soundThroughNote(player, note);
 }
 
 // A note with no pitch, like a rest, makes the pitch before the last one the same as the last one.
@@ -120,6 +135,6 @@ export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note);
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
-    yield* waitThroughNote(player.ctx, note);
+    yield* soundThroughNote(player, note);
   }
 }

@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { endVoice, playBarLine, startEnding } from './abc-bar-lines';
+import { playDecoration, playStaccato } from './abc-decorations';
 import { playJump, shareJumps } from './abc-jumps';
 import { readVoiceField } from './abc-fields';
 import type { VoiceField } from './abc-fields';
@@ -30,6 +31,7 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
   return {
     name: field.name,
     isDrums: (field.isDrums ?? header.isDrums) || midi.isDrumChannel,
+    isOneLineStaff: field.isOneLineStaff ?? false,
     midi,
     signature: header.signature,
     meter: header.meter,
@@ -44,6 +46,10 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
     lastSound: undefined,
     graces: undefined,
     endings: [],
+    volume: undefined,
+    hairpin: undefined,
+    isStaccato: false,
+    isAccented: false,
   };
 }
 
@@ -55,6 +61,7 @@ function currentVoice(voices: TuneVoices, field?: VoiceField): AbcVoice {
   voices.byId.set(id, found);
   if (field !== undefined && field.name !== '') found.name = field.name;
   if (field?.isDrums !== undefined) found.isDrums = field.isDrums;
+  if (field?.isOneLineStaff === true) found.isOneLineStaff = true;
   return found;
 }
 
@@ -71,6 +78,8 @@ function playNotes(voice: AbcVoice, token: AbcToken, tools: ReaderTools): void {
   if (token.kind === 'tuplet') startTuplet(voice, token);
   if (token.kind === 'broken') playBroken(voice, token.before, token.after);
   if (token.kind === 'grace') playGrace(voice, token);
+  if (token.kind === 'staccato') playStaccato(voice);
+  if (token.kind === 'decoration') playDecoration(voice, token.name, tools);
 }
 
 function playMarks(voice: AbcVoice, token: AbcToken): void {

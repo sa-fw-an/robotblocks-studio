@@ -26,5 +26,14 @@
       "y": "y",
       "heading": "الاتجاه"
     }
+  },
+  "harmony": {
+    "label": "التآلف",
+    "consonant": "متوافق",
+    "dissonant": "متنافر",
+    "parallelFifths": "خماسيات متوازية",
+    "parallelOctaves": "أوكتافات متوازية",
+    "hiddenFifths": "خماسيات مخفية",
+    "hiddenOctaves": "أوكتافات مخفية"
   }
 }

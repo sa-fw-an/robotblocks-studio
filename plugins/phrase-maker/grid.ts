@@ -142,14 +142,10 @@ export function rowKey(row: GridRow): string {
 }
 
 // Each new row takes the first old row with the same key that no other new row took yet.
-function matchOldRows(
-  oldRows: readonly GridRow[],
-  newRows: readonly GridRow[],
-): Map<number, number> {
-  const unused = oldRows.map((row, index) => ({ key: rowKey(row), index }));
+function matchOldRows(oldKeys: readonly string[], newKeys: readonly string[]): Map<number, number> {
+  const unused = oldKeys.map((key, index) => ({ key, index }));
   const newIndexOf = new Map<number, number>();
-  newRows.forEach((row, newIndex) => {
-    const key = rowKey(row);
+  newKeys.forEach((key, newIndex) => {
     const old = unused.find((candidate) => candidate.key === key);
     if (old === undefined) return;
     newIndexOf.set(old.index, newIndex);
@@ -158,16 +154,25 @@ function matchOldRows(
   return newIndexOf;
 }
 
-/** Puts in new rows, as after an undo: marks stay on the rows still there, a row that is gone takes its marks with it, and a new row starts empty. */
-export function replaceRows(grid: Grid, rows: GridRow[]): Grid {
-  const newIndexOf = matchOldRows(grid.rows, rows);
-  const columns = grid.columns.map((column) => {
+/** Moves the marks from rows with the old keys to the rows with the same keys now. A mark whose row is gone goes too. */
+export function moveMarks(
+  columns: readonly GridColumn[],
+  oldKeys: readonly string[],
+  newKeys: readonly string[],
+): GridColumn[] {
+  const newIndexOf = matchOldRows(oldKeys, newKeys);
+  return columns.map((column) => {
     const marked = column.marked.flatMap((row) => {
       const moved = newIndexOf.get(row);
       return moved === undefined ? [] : [moved];
     });
     return { ...column, marked: marked.toSorted((first, second) => first - second) };
   });
+}
+
+/** Puts in new rows, as after an undo: marks stay on the rows still there, a row that is gone takes its marks with it, and a new row starts empty. */
+export function replaceRows(grid: Grid, rows: GridRow[]): Grid {
+  const columns = moveMarks(grid.columns, grid.rows.map(rowKey), rows.map(rowKey));
   return { ...grid, rows, columns };
 }
 

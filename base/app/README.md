@@ -9,7 +9,7 @@ It may import every layer below it.
 | Folder | What it holds |
 |---|---|
 | `src/window/` | the main window: top bar, run buttons, settings menu, dialogs |
-| `src/editor/` | the block editor: workspace, palettes, drag and drop, selection, trash |
+| `src/editor/` | the block editor: workspace, palettes, drag and drop, selection, trash, and the block and workspace menus (with the items plugins add to a block's menu) |
 | `src/pickers/` | the base's slot pickers: number pad, fraction wheel, lists, names and files |
 | `src/tools/` | tool windows that plugins open |
 | `src/plugins-screen/` | the Plugins and presets screen, and the first-run welcome |

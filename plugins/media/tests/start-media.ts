@@ -54,7 +54,11 @@ export type Happened = {
   visuals: (() => void)[];
 };
 
-function makeStandIns(happened: Happened, turtle: StageSprite | undefined): CatalogEntry[] {
+function makeStandIns(
+  happened: Happened,
+  turtle: StageSprite | undefined,
+  isMusicSilent: boolean,
+): CatalogEntry[] {
   const stage: Pick<StageService, 'draw' | 'showSprite' | 'hideSprite'> = {
     draw: (at, drawing) => happened.drawings.push({ at, drawing }),
     showSprite: (at, id, sprite) => happened.sprites.push({ at, id, sprite }),
@@ -80,6 +84,11 @@ function makeStandIns(happened: Happened, turtle: StageSprite | undefined): Cata
     standIn('sound', {
       start(api) {
         api.services.provide('sound', sound);
+      },
+    }),
+    standIn('music', {
+      start(api) {
+        api.services.provide('music', { isSilent: () => isMusicSilent });
       },
     }),
   ];
@@ -139,6 +148,8 @@ export async function startMedia(
     hasBytes?: boolean;
     turtle?: StageSprite;
     isSoundOn?: boolean;
+    // Music is on only when this is given: whether music's Mute or Solo silences the thread.
+    isMusicSilent?: boolean;
   } = {},
 ) {
   const happened = makeHappened();
@@ -148,9 +159,13 @@ export async function startMedia(
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      ...makeStandIns(happened, options.turtle),
+      ...makeStandIns(happened, options.turtle, options.isMusicSilent === true),
     ],
-    chosen: options.isSoundOn === false ? [info.name] : [info.name, 'sound'],
+    chosen: [
+      info.name,
+      ...(options.isSoundOn === false ? [] : ['sound']),
+      ...(options.isMusicSilent === undefined ? [] : ['music']),
+    ],
     base: makeBase(happened, project, options.hasBytes ?? true, render),
     reportError: (error) => {
       throw error;

@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import type { MusicService } from '../../music/services';
 import type { MediaService } from '../media-state';
 
 export default defineBlock({
@@ -6,8 +7,9 @@ export default defineBlock({
   palette: 'media',
   shape: 'command',
   slots: { text: { type: 'text', default: 'hello' } },
-  // The browser's own voice reads the text at the thread's run time.
+  // The browser's own voice reads the text at the thread's run time. A muted Start's stack keeps quiet.
   run(ctx, { text }) {
+    if (ctx.service<MusicService | undefined>('music')?.isSilent(ctx) === true) return;
     ctx.service<MediaService>('media').speak(ctx.now(), text);
   },
 });
