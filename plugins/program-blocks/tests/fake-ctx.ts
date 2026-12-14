@@ -64,6 +64,7 @@ function makeCtx(world: FakeWorld): BlockCtx {
       yield { kind: 'until', time: world.now };
       return undefined;
     },
+    isLastBlockOf: () => false,
     startThread: (top) => {
       world.started.push(top);
       return 2;

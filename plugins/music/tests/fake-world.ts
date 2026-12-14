@@ -132,6 +132,7 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
       yield* [];
       return undefined;
     },
+    isLastBlockOf: () => false,
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data, runTime: record.now });
     },

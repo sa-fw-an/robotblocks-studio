@@ -77,6 +77,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   findStacks(startBlock: string): FoundStack[];
   /** Runs that stack's blocks inside this thread, and gives back a signal if one came up. */
   runStack(top: BlockId): MayPause<Signal | undefined>;
+  /** Whether this block is the last to run in `top`, a stack this thread is running with `runStack`. */
+  isLastBlockOf(top: BlockId): boolean;
   /** Starts that stack as a new thread, at this thread's time unless `at` says otherwise. */
   startThread(top: BlockId, options?: StartThreadOptions): ThreadId;
   /** Ends another thread. */

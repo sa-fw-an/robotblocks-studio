@@ -30,6 +30,7 @@ export type BlockRunners = {
   value: (slot: string) => MayPause<Value>;
   runMouth: (mouth: string, options?: MouthOptions) => MayPause<Signal | undefined>;
   runStack: (top: BlockId) => MayPause<Signal | undefined>;
+  isLastBlockOf: (top: BlockId) => boolean;
 };
 
 function startHelperOrThread(
@@ -120,6 +121,7 @@ export function makeBlockCtx(
     listThreads: () => listThreads(state),
     setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     runStack: runners.runStack,
+    isLastBlockOf: runners.isLastBlockOf,
     pause: () => {
       state.pauseRun();
     },

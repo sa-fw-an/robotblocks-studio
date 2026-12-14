@@ -26,6 +26,11 @@ A `do` with no inputs, inside an action, passes on that action's inputs, so `inp
 in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,
 gives the action only its own inputs.
 
+A `do` that is the last block of the action it sits in hands its call back to that action's
+caller, which runs it next. So an action that ends with `do` of itself repeats forever, without
+getting deeper. A call made anywhere else, like inside an `if`, goes one deeper, and more than 100
+deep stops that thread with an error.
+
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
 is not paced, so a drawing made in a `repeat` still appears at once.
