@@ -192,3 +192,26 @@ test('changing the key to F major while the staircase is open names the stair la
 
   expect(stairTexts()).toEqual(['Play466.16 Hz, ti♭ 4, ratio 1/1']);
 });
+
+test('added stairs are kept: closing the staircase and opening it again from its block brings them back', async () => {
+  const record = await showStaircase([SOL_3]);
+  clickStair('sol 3');
+  cleanup();
+
+  await showStaircase([SOL_3], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual([
+    'Play294.00 Hz, re 4, ratio 3/2',
+    'Play196.00 Hz, sol 3, ratio 1/1',
+  ]);
+});
+
+test('kept stairs are not used once the stair they grew from is gone from the block', async () => {
+  const record = await showStaircase([SOL_3]);
+  clickStair('sol 3');
+  cleanup();
+
+  await showStaircase([DO_4], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual(['Play261.63 Hz, do 4, ratio 1/1']);
+});
