@@ -141,23 +141,28 @@ function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[]; rende
   return { engine, holds, render };
 }
 
+/** A services api that hands back whatever was provided under a name. */
+function makeFakeServices(): PluginApi['services'] {
+  const provided = new Map<string, object>();
+  return {
+    provide: (name, service) => provided.set(name, service),
+    get: <Service>(name: ServiceName<Service>): Service => {
+      const service = provided.get(name);
+      if (service === undefined) throw new Error(`No service called ${name}`);
+      // The test hands back the service provided under that name.
+      return service as Service;
+    },
+    find: () => undefined,
+  };
+}
+
 /** A plugin api whose services are the ones provided to it, with the given slot values in the project. */
 export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = []) {
-  const provided = new Map<string, object>();
   const clocks: Clock[] = [];
   const announced: string[] = [];
   const { engine, holds } = makeFakeEngine();
   const api: PluginApi = {
-    services: {
-      provide: (name, service) => provided.set(name, service),
-      get: <Service>(name: ServiceName<Service>): Service => {
-        const service = provided.get(name);
-        if (service === undefined) throw new Error(`No service called ${name}`);
-        // The test hands back the service provided under that name.
-        return service as Service;
-      },
-      find: () => undefined,
-    },
+    services: makeFakeServices(),
     messages: { send: () => undefined, on: () => undefined },
     settings: { read: (setting) => setting.default, change: notInTheseTests },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
