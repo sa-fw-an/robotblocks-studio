@@ -1,5 +1,6 @@
 import { fileHashesOf, MAX_SAVE_POINTS, newestFirst } from './save-point';
 import type { SavePoint, SavePointFiles } from './save-point';
+import { isStoredSavePoint } from './stored-save-point';
 
 const DATABASE_VERSION = 1;
 // One record per save point, by its id, found by its project's id. File bytes are apart, by hash.
@@ -47,19 +48,6 @@ function committed(transaction: IDBTransaction): Promise<void> {
   });
 }
 
-function hasText(value: object, field: string): boolean {
-  const found: unknown = Reflect.get(value, field);
-  return typeof found === 'string';
-}
-
-// What the browser gives back is checked, since another version of the app may have written it.
-function isSavePoint(value: unknown): value is SavePoint {
-  if (typeof value !== 'object' || value === null) return false;
-  const hasWords = ['id', 'name', 'made'].every((field) => hasText(value, field));
-  const project: unknown = Reflect.get(value, 'project');
-  return hasWords && typeof project === 'object' && project !== null;
-}
-
 function openDatabase(): Promise<IDBDatabase> {
   const request = indexedDB.open(databaseName(), DATABASE_VERSION);
   request.onupgradeneeded = () => {
@@ -72,13 +60,13 @@ function openDatabase(): Promise<IDBDatabase> {
 
 async function listOf(savePoints: IDBObjectStore, projectId: string): Promise<SavePoint[]> {
   const stored: unknown[] = await finished(savePoints.index(BY_PROJECT).getAll(projectId));
-  return newestFirst(stored.filter(isSavePoint));
+  return newestFirst(stored.filter(isStoredSavePoint));
 }
 
 // The bytes of these files go, unless a save point of any project still uses them.
 async function removeUnusedFiles(transaction: IDBTransaction, hashes: string[]): Promise<void> {
   const stored: unknown[] = await finished(transaction.objectStore(SAVE_POINTS).getAll());
-  const used = new Set(stored.filter(isSavePoint).flatMap(fileHashesOf));
+  const used = new Set(stored.filter(isStoredSavePoint).flatMap(fileHashesOf));
   const files = transaction.objectStore(FILES);
   for (const hash of hashes) if (!used.has(hash)) files.delete(hash);
 }
@@ -111,13 +99,13 @@ async function add(transaction: IDBTransaction, savePoint: SavePoint, files: Sav
 async function rename(transaction: IDBTransaction, id: string, name: string): Promise<void> {
   const savePoints = transaction.objectStore(SAVE_POINTS);
   const stored: unknown = await finished(savePoints.get(id));
-  if (isSavePoint(stored)) savePoints.put({ ...stored, name });
+  if (isStoredSavePoint(stored)) savePoints.put({ ...stored, name });
 }
 
 async function remove(transaction: IDBTransaction, id: string): Promise<void> {
   const savePoints = transaction.objectStore(SAVE_POINTS);
   const stored: unknown = await finished(savePoints.get(id));
-  if (!isSavePoint(stored)) return;
+  if (!isStoredSavePoint(stored)) return;
   savePoints.delete(id);
   await removeUnusedFiles(transaction, fileHashesOf(stored));
 }
