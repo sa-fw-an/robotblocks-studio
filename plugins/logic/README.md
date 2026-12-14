@@ -11,7 +11,7 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Flow | `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `wait-until`, `switch`, `case`, `default`, `stop` |
 | Action | `start`, `action`, `do`, `calc`, `input`, `return`, `when-i-receive`, `broadcast`, `broadcast-and-wait` |
 | Boxes | `set`, `get`, `change-by` |
-| Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `random`, `one-of`, `distance` |
+| Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `random`, `one-of`, `distance`, `keep-between`, `blend`, `rescale`, `gcd`, `lcm` |
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
@@ -29,6 +29,9 @@ gives the action only its own inputs.
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
 is not paced, so a drawing made in a `repeat` still appears at once.
+
+`random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
+with low 10 and high 0 still gives 10.
 
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.

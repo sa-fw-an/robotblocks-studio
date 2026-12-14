@@ -1,5 +1,6 @@
-import type { Project } from '@rbs/plugin-api';
+import type { PlainValue, Project } from '@rbs/plugin-api';
 import { convertStack, copyCollapsed } from './convert-blocks';
+import { ourId } from './conversion';
 import type { Conversion } from './conversion';
 import type { KeptFiles } from './kept-files';
 import type { OldBlock } from './old-block';
@@ -13,6 +14,14 @@ export type ConvertedProject = {
   leftOut: ReadonlySet<string>;
   unknownDrums: ReadonlySet<string>;
 };
+
+// A muted old start becomes a Start that music's Mute silences. Music keeps that list as its plugin data.
+function mutedStarts(conversion: Conversion): Record<string, PlainValue> {
+  const muted = [...conversion.oldBlocks.values()]
+    .filter((block) => block.isMuted && conversion.blocks[ourId(block)]?.name === 'logic.start')
+    .map((block) => ourId(block));
+  return muted.length === 0 ? {} : { music: { muted, soloed: [] } };
+}
 
 /** The new project's own details: its id, its title, and the time it was made, as ISO text in UTC. */
 export type ProjectDetails = { id: string; title: string; now: string };
@@ -50,7 +59,7 @@ export function convertOldProject(
     app: '',
     plugins: [],
     settings: {},
-    pluginData: {},
+    pluginData: mutedStarts(conversion),
     assets: files.assets,
     stacks: conversion.stacks,
     blocks: conversion.blocks,

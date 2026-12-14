@@ -53,3 +53,10 @@ test('a listen hears a broadcast sent at the same moment by a stack that ran fir
 
   expect(printedLines(result.messages)).toEqual(['100']);
 });
+
+test('gcd and keep-between work together in a running project', async () => {
+  const result = await runProjectFile('number-blocks.json');
+
+  expect(result.errors).toEqual([]);
+  expect(printedLines(result.messages)).toEqual(['5', '6']);
+});
