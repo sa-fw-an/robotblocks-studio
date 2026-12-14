@@ -50,7 +50,8 @@ export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Me
 }
 
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
-function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Temperament {
+/** The temperament a name and base pitch choose, with its ratios and the octave it repeats at. */
+export function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Temperament {
   const custom = readCustomTemperament(settings);
   const ratios = ratiosOf(choice.name, custom);
   if (ratios === undefined) return EQUAL_TEMPERAMENT;

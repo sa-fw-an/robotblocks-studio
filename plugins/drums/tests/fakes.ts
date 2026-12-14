@@ -51,6 +51,14 @@ function notInThisFake(): never {
   throw new Error('The drums blocks should not need this part of ctx');
 }
 
+function makeFakeRunMouth(happened: string[], mouthSignal?: Signal): BlockCtx['runMouth'] {
+  return function* (mouth) {
+    happened.push(`mouth ${mouth}`);
+    yield { kind: 'until', time: 0 };
+    return mouthSignal;
+  };
+}
+
 /** Makes a thread whose mouths give back `mouthSignal` when they run. */
 export function makeFakeThread(mouthSignal?: Signal): FakeThread {
   const happened: string[] = [];
@@ -58,11 +66,7 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
   const ctx: BlockCtx = {
     // The fake hands out its one service whatever type the block asks for.
     service: () => music as never,
-    *runMouth(mouth) {
-      happened.push(`mouth ${mouth}`);
-      yield { kind: 'until', time: 0 };
-      return mouthSignal;
-    },
+    runMouth: makeFakeRunMouth(happened, mouthSignal),
     fail(code, params) {
       throw new FakeFailure(code, params);
     },
@@ -85,6 +89,8 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     trigger: notInThisFake,
     findStacks: notInThisFake,
     runStack: notInThisFake,
+    isLastBlockOf: notInThisFake,
+    stackDepth: 0,
     startThread: notInThisFake,
     stopThread: notInThisFake,
     program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },

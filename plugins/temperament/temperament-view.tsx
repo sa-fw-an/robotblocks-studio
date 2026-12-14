@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicKeyService, MusicPitchesService, MusicTuningService } from '../music/services';
-import { BASE_NAMES, baseHertz, semitonesOfBase } from './base-pitch';
+import type { MusicKeyService, MusicTuningService } from '../music/services';
+import { BASE_NAMES, semitonesOfBase } from './base-pitch';
 import { EqualDivisionForm } from './equal-division-form';
 import { OctaveForm } from './octave-form';
 import { playHertz } from './play-steps';
@@ -163,7 +163,7 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
   const tuning = api.services.get<MusicTuningService>('music.tuning');
   const steps = stepsOf(choice.name, tuning);
   const shown = { steps, octave: octaveOf(choice.name, tuning) };
-  const baseHz = baseHertz(choice.base, api.services.get<MusicPitchesService>('music.pitches'));
+  const baseHz = tuning.baseHertz(choice.name, choice.base);
   const ratios = steps.map((step) => step.ratio);
   const player = usePlayAll(api, { baseHz, ratios, octaveRatio: shown.octave.ratio });
   const edit = useCustomEdits({ api, ...shown, pickedStep, pick: setPickedStep });

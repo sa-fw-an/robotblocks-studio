@@ -64,7 +64,7 @@ async function duplicateIntoMove(state: AccessState, block: BlockId): Promise<vo
   const copy = await state.actions.duplicateBlocks(block);
   if (copy === undefined) return;
   const withCopy = makeAccessState(state, state.source.read(), state.moveStore);
-  startMove(withCopy, { kind: 'blocks', top: copy });
+  startMove(withCopy, { kind: 'blocks', top: copy, justThis: false });
 }
 
 // U on a slot pulls its typed value out as a block beside the stack, then picks that up in move mode.
@@ -77,7 +77,7 @@ function pullOutValue(state: AccessState, block: BlockId, slot: string): void {
   }
   state.announcer.announce(fillWords(state.findText('access.pulledOut'), { slot: slotWords }));
   const withPulled = makeAccessState(state, state.source.read(), state.moveStore);
-  startMove(withPulled, { kind: 'blocks', top: pulled });
+  startMove(withPulled, { kind: 'blocks', top: pulled, justThis: false });
 }
 
 // C collapses or expands the focused block, and says which, as the menu's Collapse / Expand do.
@@ -110,6 +110,7 @@ function enterSlot(state: AccessState, block: string, slot: string): void {
 
 type BlockKey =
   | 'enter'
+  | 'moveJustThis'
   | 'delete'
   | 'run'
   | 'menu'
@@ -142,6 +143,7 @@ const COMMAND_KEYS: Record<string, BlockKey> = { x: 'cut', d: 'duplicate' };
 function readBlockKey(event: KeyboardEvent): BlockKey | undefined {
   if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) return 'menu';
   if (event.altKey) return undefined;
+  if (event.key === 'Enter' && event.shiftKey) return 'moveJustThis';
   if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[event.key.toLowerCase()];
   return PLAIN_KEYS[event.key];
 }
@@ -152,7 +154,14 @@ const BLOCK_KEY_ACTIONS: Record<
   (state: AccessState, focus: Focus) => void
 > = {
   enter: (state, focus) => {
-    if (focus.slot === undefined) startMove(state, { kind: 'blocks', top: focus.block });
+    if (focus.slot === undefined)
+      startMove(state, { kind: 'blocks', top: focus.block, justThis: false });
+    else enterSlot(state, focus.block, focus.slot);
+  },
+  // On a slot, Shift Enter opens it, as Enter does.
+  moveJustThis: (state, focus) => {
+    if (focus.slot === undefined)
+      startMove(state, { kind: 'blocks', top: focus.block, justThis: true });
     else enterSlot(state, focus.block, focus.slot);
   },
   delete: (state, focus) => {

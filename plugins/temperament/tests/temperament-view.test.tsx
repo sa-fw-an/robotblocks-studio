@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { countProjectChange } from '../project-changes';
 import { G_MAJOR_KEY } from './pitches-stand-in';
-import { showTemperament } from './show-temperament';
+import { JUST_C4_HZ, showTemperament } from './show-temperament';
 
 afterEach(cleanup);
 
@@ -44,6 +44,17 @@ test('pressing a step plays it at its hertz from the base pitch', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Play step 9' }));
 
   expect(record.played.at(-1)?.hz).toBeCloseTo(440);
+});
+
+test('in just intonation a step plays at the hertz music gives the base pitch: C4 is 264', async () => {
+  const record = await showTemperament();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Temperament' }), {
+    target: { value: 'just' },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play step 7' }));
+
+  expect(record.played.at(-1)?.hz).toBeCloseTo((JUST_C4_HZ * 3) / 2);
 });
 
 test('Stop still stops Play all while it plays the octave', async () => {

@@ -91,6 +91,8 @@ export type MusicTuningService = {
   customTemperament(): CustomTemperament;
   /** The changes that set the custom temperament to this, for the tool's own edit step. Undefined when it breaks the rules: 1/1 first, each ratio bigger than the last, all below the octave, which is above 1/1. */
   customTemperamentChanges(custom: CustomTemperament): Change[] | undefined;
+  /** The hertz music plays a temperament's base pitch at, like `{ name: 'C', octave: 4 }`, with the project's A4 setting: 264 for C4 in just intonation. */
+  baseHertz(name: string, base: { name: string; octave: number }): number;
 };
 
 /** The custom temperament as people write it: one ratio per step, like `1/1` or `1.0595`, and the ratio it repeats at, the octave space, like `2/1`. */

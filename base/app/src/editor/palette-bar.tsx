@@ -6,24 +6,27 @@ import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
-import { readMyBlocks } from './my-blocks';
-import { SearchTree } from './palette-search';
+import { readNumberedMyBlocks } from './my-blocks';
+import { addToView } from './palette-blocks';
+import { searchPalettes, SearchTree, topResult } from './palette-search';
+import type { SearchFound } from './palette-search';
 import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from './palette-tree';
 
 // Which rows of the palette tree are open is kept per user, not in the project.
 const OPEN_ROWS_SETTING = 'app.paletteTree';
 
 type SearchBoxProps = {
-  words: string;
-  clearWords: string;
+  editor: BlockEditor;
   query: string;
   setQuery: (query: string) => void;
+  onEnter: () => void;
 };
 
-// The search box is a real text box, so screen readers and the keyboard reach it.
+// A real text box, so screen readers and the keyboard reach it; Enter adds the top result.
 // The clear button empties it and puts focus back in it, ready for new words.
-function SearchBox({ words, clearWords, query, setQuery }: SearchBoxProps) {
+function SearchBox({ editor, query, setQuery, onEnter }: SearchBoxProps) {
   const input = useRef<HTMLInputElement>(null);
+  const words = editor.findText('editor.search');
   return (
     <div className="rbs-search-field">
       <Icon name="search" />
@@ -37,12 +40,18 @@ function SearchBox({ words, clearWords, query, setQuery }: SearchBoxProps) {
         onChange={(event) => {
           setQuery(event.target.value);
         }}
+        onKeyDown={(event) => {
+          // An Enter that ends a composition, as when typing Japanese, only finishes the word.
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          onEnter();
+        }}
       />
       {query !== '' && (
         <button
           type="button"
           className="rbs-search-clear"
-          aria-label={clearWords}
+          aria-label={editor.findText('editor.clearSearch')}
           onClick={() => {
             setQuery('');
             input.current?.focus();
@@ -85,7 +94,7 @@ function useShowOpenedPalette(editor: BlockEditor) {
 function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const openKeys = readOpenRows(values[OPEN_ROWS_SETTING], editor.palettes);
-  const myBlocks = readMyBlocks(values);
+  const myBlocks = readNumberedMyBlocks(values);
   const showOpenedPalette = useShowOpenedPalette(editor);
   function toggle(key: string, isOpen: boolean): void {
     // Read fresh, so rows opened one after another in one key press (`*`) all stay open.
@@ -125,13 +134,18 @@ function TreeTools({ editor, isAllOpen, toggleAll }: TreeToolsProps) {
   );
 }
 
+function addTopResult(editor: BlockEditor, found: SearchFound | undefined): void {
+  const makeMoving = found === undefined ? undefined : topResult(editor, found);
+  if (makeMoving !== undefined) addToView(editor, makeMoving);
+}
+
 type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar`. */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
   const { openKeys, toggle, toggleAll, isAllOpen, myBlocks } = useOpenRows(editor, userSettings);
-  const isSearching = query.trim() !== '';
+  const found = query.trim() === '' ? undefined : searchPalettes(editor, query, myBlocks);
   return (
     <nav
       ref={(element) => {
@@ -142,15 +156,19 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
     >
       <div className="rbs-search-row">
         <SearchBox
-          words={editor.findText('editor.search')}
-          clearWords={editor.findText('editor.clearSearch')}
+          editor={editor}
           query={query}
           setQuery={setQuery}
+          onEnter={() => {
+            addTopResult(editor, found);
+          }}
         />
-        {!isSearching && <TreeTools editor={editor} isAllOpen={isAllOpen} toggleAll={toggleAll} />}
+        {found === undefined && (
+          <TreeTools editor={editor} isAllOpen={isAllOpen} toggleAll={toggleAll} />
+        )}
       </div>
-      {isSearching ? (
-        <SearchTree editor={editor} query={query} />
+      {found !== undefined ? (
+        <SearchTree editor={editor} query={query} found={found} />
       ) : (
         <PaletteTree
           editor={editor}

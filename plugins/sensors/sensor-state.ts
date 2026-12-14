@@ -21,6 +21,7 @@ export type SensorsService = {
   takeKeyCode(): number;
   pointer(): { at: StagePoint; isDown: boolean } | undefined;
   colorAt(at: StagePoint): StageColor | undefined;
+  rgbAt(at: StagePoint): { red: number; green: number; blue: number } | undefined;
   ask(text: string): number;
   answerOf(questionId: number): string | undefined;
 };
@@ -90,6 +91,7 @@ function makeService(
     },
     pointer: () => (engine.isRendering() ? undefined : pointer.read()),
     colorAt: (at) => (engine.isRendering() ? undefined : pointer.colorAt(at)),
+    rgbAt: (at) => (engine.isRendering() ? undefined : pointer.rgbAt(at)),
     ask: (text) => ask(state, text, engine.isRendering()),
     answerOf: (questionId) => state.answers.get(questionId),
   };

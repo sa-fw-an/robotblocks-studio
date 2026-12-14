@@ -1,13 +1,17 @@
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { markStack } from '@rbs/program';
+import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { makeDeleteStep } from './block-steps';
+import { makeMoveStep } from './move-step';
 import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
 import type { TrashItem } from './trash';
 
 // A duplicate appears a little to the right and below the block it copies.
 const DUPLICATE_OFFSET = 20;
+// A block taken out of its stack sits this far to the right of that stack.
+const TAKE_OUT_GAP = 40;
 
 /** Where a block sits in the world now, from the stack layouts. */
 export function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
@@ -94,4 +98,19 @@ export async function pasteClipboard(editor: BlockEditor, at: Position): Promise
     editor.source.apply(step);
     return;
   }
+}
+
+/** Takes just this block out to a new stack beside its own, as one edit step: the blocks below close up.
+ * The menu's way to move one block, since only Alt-drag does it with a mouse. */
+export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
+  const project = editor.source.read();
+  const stack = editor
+    .layoutsFor(project)
+    .find((layout) => layout.boxes.some((box) => box.id === block));
+  if (stack === undefined) return;
+  const x = stack.x + stack.width + TAKE_OUT_GAP;
+  const spot: Spot = { kind: 'newStack', x, y: findBlockPosition(editor, block).y };
+  const moving = { kind: 'existing', block, justThis: true } as const;
+  const step = makeMoveStep(project, editor.registry, moving, spot);
+  if (step !== undefined) editor.source.apply(step);
 }

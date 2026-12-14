@@ -5,7 +5,7 @@ import { DialogBox, Icon } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { useCloseOnPressOutside } from '../press-outside';
 import { EmptyState } from '../window/EmptyState';
-import { emptyTrash } from './trash';
+import { emptyTrash, restoreAll } from './trash';
 import { TrashEntry } from './trash-item';
 import { closeOnEscape } from './workspace-panels';
 
@@ -58,6 +58,23 @@ function EmptyTrashButton(props: { editor: BlockEditor }) {
   );
 }
 
+// Restore all puts every item back as one edit step, so it needs no question: one undo takes it back.
+function RestoreAllButton(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  return (
+    <button
+      type="button"
+      className="rbs-trash-restore-all"
+      onClick={() => {
+        void restoreAll(editor.trash, editor);
+      }}
+    >
+      <Icon name="undo" />
+      {editor.findText('editor.restoreAll')}
+    </button>
+  );
+}
+
 function OpenTrash(props: { editor: BlockEditor }) {
   const { editor } = props;
   const panel = useRef<HTMLElement>(null);
@@ -84,7 +101,12 @@ function OpenTrash(props: { editor: BlockEditor }) {
           ))}
         </ul>
       )}
-      {items.length > 0 ? <EmptyTrashButton editor={editor} /> : null}
+      {items.length > 0 ? (
+        <div className="rbs-trash-footer">
+          <RestoreAllButton editor={editor} />
+          <EmptyTrashButton editor={editor} />
+        </div>
+      ) : null}
     </section>
   );
 }

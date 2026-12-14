@@ -21,10 +21,19 @@ in plain numbers. `plus`
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text like `"3.1"` is
 words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as that is how a
 project saves a fraction.
+An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
+for that" instead of giving Infinity.
 
 A `do` with no inputs, inside an action, passes on that action's inputs, so `input 1`
 in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,
 gives the action only its own inputs.
+
+A `do` that is the last block of the action it sits in hands its call back to that action's
+caller, which runs it next. So an action that ends with `do` of itself repeats forever, without
+getting deeper. Only the run a `do` or `calc` started hands back: when an `on every note` or a
+`run block` runs the action's stack, its last `do` calls as usual. A call made anywhere else, like
+inside an `if`, goes one deeper, and more than 100
+deep stops that thread with an error.
 
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
@@ -33,8 +42,18 @@ is not paced, so a drawing made in a `repeat` still appears at once.
 `random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
 with low 10 and high 0 still gives 10.
 
-`switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
-`case` and `default` only work inside a `switch`.
+`random` picks a whole number between its two numbers, so 1.5 to 3.5 gives 2 or 3; with no
+whole number between them, like 2.2 and 2.8, it gives the lower one. `repeat` counts only whole
+passes: `repeat 2.5` runs twice, and any number below 1 runs no times.
+
+Variable, action and broadcast names match whatever their case and spaces: the ends are trimmed
+and each run of spaces inside, non-breaking ones too, counts as one. So in a project made before
+this rule, `my  box` and `my box` are now one variable. Any name works, like
+`constructor`, except `__proto__`, which `set` stops with a kind message.
+
+`switch` runs the first `case` inside it whose value matches, or else the `default`. The `default`
+must be the last block in the switch: it runs if no case above it matched, so a case below it is
+never reached when it runs. `case` and `default` only work inside a `switch`.
 
 ## Needs
 
