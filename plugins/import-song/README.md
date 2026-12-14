@@ -96,8 +96,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   staccato or accented when one is (a chord marks it on one note), with the newest one's volume and
   hairpin. A piece with a note held into it or on out of it is never staccato. A rest, and a piece
   a tie holds a note into, play like the piece before, so a held note is never struck again.
-- **Tempos** are kept to the hundredth and to 30–1000, as the music plugin keeps them.
-- A note with no length is left out.
+- **Tempos** are kept to the hundredth and to 30–1000; a note with no length is left out.
 
 ## Needs
 
@@ -108,26 +107,16 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 ## Services it gives
 
-- `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader` and
-  `listReaders`; `instrumentOf(program)`, our nearest instrument for each General MIDI program
-  (0 to 127), like the harmonium for an organ and the koto for a harp, so every program the MIDI
-  exporter writes comes back as the instrument it came from; and `drumOf(key)`, the nearest kit
-  sound for each General MIDI drum key, like `snare` for 38 and `hard-snare` for 40 (a key with no
-  kit sound plays the kick). Both tables are in `general-midi.ts`.
-  - A key reads as the drum General MIDI names for it, like 47 as the mid tom. So sounds the MIDI
-    exporter writes with another's key come back as it: the heavy kick as the bass drum (35), the
-    soft snare and snare roll as the snare (38), the closed hi-hat as the hi-hat (42), the high
-    cow bell as the cow bell (56), the cup drum as the mid tom (47), the darbuka as the high tom
-    (50), and the tom as the floor tom (41).
-- `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by the standard drum
-  key the sheet music exporters write (pedal hi-hat D4 with a cross, kick F4, low tom B4, snare
-  C5, clap C5 with a cross, high tom E5, cow bell E5 with a triangle, hi-hat G5 with a cross …).
-  An empty head, or one the key doesn't use there, reads as the first sound there; an unused place
-  plays the kick.
-  - Sounds written at the same place with the same head come back as one: the heavy kick as the
-    kick, the hard snare, soft snare and snare roll as the snare, the mid tom as the tom, the high
-    cow bell as the cow bell, and the closed and open hi-hats as the hi-hat. A one-line staff
-    skips the pedal hi-hat, low tom and high tom places, so its sounds on B4 come back as the kick.
+- `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
+  `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
+  the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
+  MIDI names for a drum key, like `hard-snare` for 40; a key with no kit sound plays the kick).
+  Both are in `general-midi.ts`; a sound written with another's key comes back as that one.
+- `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
+  the standard drum key the sheet music exporters write (`staff-drums.ts`). An empty head reads as
+  the first sound there; an unused place plays the kick. Sounds written at one place with one head
+  come back as one (all snares as the snare). A one-line staff skips the newer kit places, so its
+  B4 still reads as the kick.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest

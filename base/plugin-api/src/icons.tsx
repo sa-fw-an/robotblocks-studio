@@ -99,6 +99,7 @@ const ICON_PATHS = {
   trash: 'M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
   plus: 'M12 5v14M5 12h14',
   minus: 'M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
   tidy: 'M4 6h10M4 12h16M4 18h12',
   home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5',
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
