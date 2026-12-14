@@ -52,6 +52,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **project** | One piece of work: blocks, stacks, settings, files. | document, sketch |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
+| **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, version, commit |
 | **asset** | A sound or picture file in a project. | attachment |
 | **upgrade step** | Code that turns a plugin's old saved data into today's form. | migration |
 
