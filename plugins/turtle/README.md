@@ -45,9 +45,13 @@ from its start up to where the turtle has got to as a growing line, which takes 
 before, and the last piece books the whole line, so the picture and the SVG end with one line per
 move. Each piece also moves the turtle's picture along; a turn turns it a little each piece, the
 short way round. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
-from the other side, where the turtle's picture jumps (`travel.ts`). Writing, fills and `clear` inside a note still happen as the note starts; `clear` also drops the
-moves kept earlier in that note. Inside a
-`tie` or `tuplet`, moves happen at once, as music collects those notes before it knows their times.
+from the other side, where the turtle's picture jumps (`travel.ts`).
+
+A `fill` inside a note fills its shape when the last move kept before it ends, once the outline is
+whole. Writing and `clear` inside a note still happen as the note starts; `clear` also drops the
+moves kept earlier in that note. Blocks that ask where the turtle is, like `pixel-color` and media's
+`show`, ask the `turtle` service, so they see where the kept moves end. Inside a `tie`, `tuplet` or
+`define-mode`, moves happen at once, as music plans no note for them while their blocks run.
 
 ## Playing turtles
 

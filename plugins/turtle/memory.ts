@@ -1,5 +1,5 @@
 import type { PluginMemory } from '@rbs/plugin-api';
-import type { StagePoint } from '../stage/services';
+import type { StageColor, StagePoint } from '../stage/services';
 import type { LineLook } from './hollow-outline';
 import type { TravelPiece } from './travel';
 
@@ -35,7 +35,12 @@ export type NoteStep = {
   end: StagePoint;
   heading: number;
   turned: number;
+  // The fills that end with this step, filled once its lines are whole.
+  fillsAfter: NoteFill[];
 };
+
+/** A fill kept inside a note: its shape's parts and its colour. */
+export type NoteFill = { parts: StagePoint[][]; color: StageColor; translucency: number };
 
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
 // that is stopped halfway through a mouth never leaves its turtle stuck in that mode.
