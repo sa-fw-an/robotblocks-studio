@@ -69,6 +69,13 @@
       "slots": {
         "name": "dive",
         "inputs": []
+      },
+      "next": "d2"
+    },
+    "d2": {
+      "name": "logic.print",
+      "slots": {
+        "value": "never"
       }
     },
     "s3": {
