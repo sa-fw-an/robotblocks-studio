@@ -85,3 +85,12 @@ test('a name or key JavaScript keeps for itself fails kindly', () => {
     new FakeFailure('reservedName'),
   );
 });
+
+test('a dictionary called constructor is a dictionary like any other', () => {
+  const ctx = makeFakeCtx(makeFakeRun());
+
+  runBlock(set, ctx, { name: 'constructor', key: 'a', value: 1 });
+
+  expect(runBlock(dictionary, ctx, { name: 'constructor' })).toBe('{"a":1}');
+  expect(Object.hasOwn(Object, 'a')).toBe(false);
+});

@@ -21,18 +21,18 @@ export function checkKey(ctx: BlockCtx, key: string): void {
 
 /** The dictionary with this name, or undefined if nothing was ever set in it. */
 export function findDictionary(ctx: BlockCtx, name: string): Record<string, Value> | undefined {
-  return ctx.sharedMemory(memory).dictionaries[nameKey(name)];
+  const dictionaries = ctx.sharedMemory(memory).dictionaries;
+  const key = nameKey(name);
+  // Only the dictionary's own entries, so a name like "constructor" never finds Object's.
+  return Object.hasOwn(dictionaries, key) ? dictionaries[key] : undefined;
 }
 
 /** The dictionary with this name, made empty the first time. */
 export function dictionaryFor(ctx: BlockCtx, name: string): Record<string, Value> {
-  const key = nameKey(name);
-  checkKey(ctx, key);
-  const dictionaries = ctx.sharedMemory(memory).dictionaries;
-  const found = dictionaries[key];
+  const found = findDictionary(ctx, name);
   if (found !== undefined) return found;
   const made: Record<string, Value> = {};
-  dictionaries[key] = made;
+  replaceDictionary(ctx, name, made);
   return made;
 }
 

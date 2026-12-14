@@ -33,6 +33,9 @@ is not paced, so a drawing made in a `repeat` still appears at once.
 `random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
 with low 10 and high 0 still gives 10.
 
+Variable names match whatever their case and outer spaces. Any name works, like
+`constructor`, except `__proto__`, which `set` stops with a kind message.
+
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.
 

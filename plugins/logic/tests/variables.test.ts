@@ -74,6 +74,18 @@ test('get fails kindly for a variable that is not in the list and was never set'
   );
 });
 
+test('get fails kindly for a variable called constructor that was never set', () => {
+  expect(() => runBlock(get, makeFakeWorld(), { name: 'constructor' })).toThrow(
+    new FakeFailure('noVariable', { name: 'constructor' }),
+  );
+});
+
+test('set fails kindly for the name JavaScript keeps for itself', () => {
+  expect(() => runBlock(set, makeFakeWorld(), { name: '__proto__', value: 5 })).toThrow(
+    new FakeFailure('reservedName', { name: '__proto__' }),
+  );
+});
+
 test('variable names match whatever their case and outer spaces', () => {
   const world = makeFakeWorld();
 
