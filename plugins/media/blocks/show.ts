@@ -32,12 +32,13 @@ function toShownText(value: Value): string {
   return isFraction(value) ? String(fractionToNumber(value)) : '';
 }
 
-// Text is drawn into the picture at the turtle, like `write`, so `clear` takes it away.
+// Text is drawn into the picture at the turtle, like `write`, owned by its stack, so that turtle's `clear` takes it away.
 function showText(ctx: BlockCtx, text: string, size: number): void {
   if (text === '') return;
   const turtle = findTurtle(ctx);
   const pen = { color: TEXT_COLOR, translucency: 0, size: 1 };
-  const drawing = { kind: 'text', text, size, font: TEXT_FONT, pen, ...turtle } as const;
+  const owner = ctx.thread.home;
+  const drawing = { kind: 'text', text, size, font: TEXT_FONT, pen, owner, ...turtle } as const;
   ctx.service<StageService>('stage').draw(ctx.now(), drawing);
 }
 

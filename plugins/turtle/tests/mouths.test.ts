@@ -94,6 +94,7 @@ test('hollow line draws the outline of a thick line with a thin pen', () => {
         { x: 5, y: 0 },
       ],
       pen: { color: { hue: 0, shade: 50, grey: 100 }, size: 1, translucency: 0 },
+      owner: 's1',
     },
   ]);
 });
@@ -108,6 +109,14 @@ test('lines after a hollow line are solid again', () => {
   expect(drawingsOn(run.stage)).toMatchObject([{ kind: 'line', pen: { size: 5 } }]);
 });
 
+test("every drawing names its turtle's stack, so clear takes away only that turtle's drawing", () => {
+  const run = makeFakeRun();
+  runBlock(forward, makeFakeThread(run, 's1'), { steps: 100 });
+  runBlock(forward, makeFakeThread(run, 's2'), { steps: 50 });
+
+  expect(drawingsOn(run.stage).map((drawing) => drawing.owner)).toEqual(['s1', 's2']);
+});
+
 test('clear books a clear and sends the turtle home with a fresh pen', () => {
   const run = makeFakeRun();
   const thread = makeFakeThread(run);
@@ -116,7 +125,7 @@ test('clear books a clear and sends the turtle home with a fresh pen', () => {
 
   runBlock(clear, thread);
 
-  expect(drawingsOn(run.stage).at(-1)).toEqual({ kind: 'clear' });
+  expect(drawingsOn(run.stage).at(-1)).toEqual({ kind: 'clear', owner: 's1' });
   expect(runBlock(yValue, thread)).toBe(0);
   expect(runBlock(penSizeValue, thread)).toBe(5);
 });

@@ -11,7 +11,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 - `image` has a file slot that chooses a picture added to the project. No file chosen gives no picture; bytes this browser lacks stop the block with "missing file".
 - `show` puts a picture at this thread's turtle, `size` steps wide, facing its way, as its own sprite; text or a number is drawn into the picture at the turtle, `size` steps tall, in black. A turtle that hasn't moved is at home.
 - `costume` dresses this thread's turtle in a picture, `size` steps wide (`stage.sprites`); no picture keeps its own look. Play takes it off.
-- `clear-media` takes off the pictures this turtle showed. Shown text is part of the drawing, so `clear` takes it away.
+- `clear-media` takes off the pictures this turtle showed. Shown text is part of the drawing, owned by the turtle's stack, so that turtle's `clear` takes it away.
 - `speak` reads text aloud with the browser's voice, at the thread's run time. Stop silences it. When music is on, a stack that music's Mute or Solo silences doesn't speak either.
 - `play-sound-file` plays an added sound on the sound clock, like a drum, so it keeps time with the notes.
 

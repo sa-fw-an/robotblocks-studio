@@ -7,11 +7,11 @@ export default defineBlock({
   name: 'clear',
   palette: 'graphics',
   shape: 'command',
-  // Clears the drawing, and this turtle goes home with a fresh pen.
+  // Clears this turtle's drawing, and it goes home with a fresh pen. Other turtles' drawings stay.
   run(ctx) {
     const turtle = findTurtle(ctx);
     Object.assign(turtle, makeTurtleAtHome(turtle.stack, turtle.number));
-    ctx.service<StageService>('stage').draw(ctx.now(), { kind: 'clear' });
+    ctx.service<StageService>('stage').draw(ctx.now(), { kind: 'clear', owner: turtle.stack });
     showTurtle(ctx, turtle);
   },
 });

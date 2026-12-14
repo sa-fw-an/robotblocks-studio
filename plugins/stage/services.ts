@@ -10,12 +10,18 @@ export type StageColor = { hue: number; shade: number; grey: number };
 /** How a line is drawn. `translucency` is 0 (solid) to 100 (see-through). */
 export type StagePen = { color: StageColor; translucency: number; size: number };
 
-/** One change to the drawing, booked at a run time. */
+/** One change to the drawing, booked at a run time. `owner` is an id the caller picks for what drew it, like a turtle's stack. */
 export type StageDrawing =
   // A line through these points. Arcs and curves are sent as many short steps.
-  | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen }
+  | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen; owner?: string }
   // A shape filled in. An open shape is closed from the last point to the first.
-  | { kind: 'fill'; points: readonly StagePoint[]; color: StageColor; translucency: number }
+  | {
+      kind: 'fill';
+      points: readonly StagePoint[];
+      color: StageColor;
+      translucency: number;
+      owner?: string;
+    }
   // `heading` is in degrees, clockwise from up; `size` is in stage units.
   | {
       kind: 'text';
@@ -25,9 +31,10 @@ export type StageDrawing =
       font: string;
       size: number;
       pen: StagePen;
+      owner?: string;
     }
-  // Clears the drawing, but not the background.
-  | { kind: 'clear' };
+  // Clears the drawing, but not the background. With an owner, it takes away only that owner's drawings.
+  | { kind: 'clear'; owner?: string };
 
 /** Where a sprite sits: `scene` sprites, like shown pictures, are painted under `actor` sprites, like turtles. */
 export type StageSpriteLayer = 'scene' | 'actor';
