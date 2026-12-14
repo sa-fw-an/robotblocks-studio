@@ -180,3 +180,9 @@ test('with no set-key inside the tool block, picking a key changes only the tool
   expect(record.applied).toEqual([]);
   expect(record.saved.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
 });
+
+test('the key list offers C flat major', async () => {
+  await showChordBuilder();
+
+  expect(screen.getByRole('option', { name: 'C♭ major' })).toBeDefined();
+});
