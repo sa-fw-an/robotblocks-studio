@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "p_lowandhigh",
+  "title": "Low and high",
+  "created": "2026-12-15T00:00:00Z",
+  "modified": "2026-12-15T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b1", "x": 20, "y": 20 },
+    { "top": "b5", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "Low" }, "inside": { "do": "b2" } },
+    "b2": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b3" } },
+    "b3": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b4" } },
+    "b4": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 2 } } },
+    "b5": { "name": "logic.start", "slots": { "name": "High" }, "inside": { "do": "b6" } },
+    "b6": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b7" } },
+    "b7": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b8" } },
+    "b8": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 6 } } }
+  }
+}

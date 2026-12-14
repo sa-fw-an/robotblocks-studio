@@ -33,3 +33,9 @@ test('the project key settings give the key a part starts in, C major without th
   });
   expect(keyOfSettings({ settings: {} }).fifths).toBe(0);
 });
+
+test('a key past seven sharps or flats takes the signature of the key that sounds the same', () => {
+  expect(keySignature('G#', 'major').fifths).toBe(-4);
+  expect(keySignature('Fb', 'major').fifths).toBe(4);
+  expect(keySignature('D#', 'major').fifths).toBe(-3);
+});

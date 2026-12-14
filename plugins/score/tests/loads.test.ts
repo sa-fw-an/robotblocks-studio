@@ -38,7 +38,8 @@ function startWithOnlyItsNeeds() {
   return startPlugins({
     catalog: [musicStandIn, { info, load: () => Promise.resolve(contents) }],
     chosen: ['music', info.name],
-    base: makeBaseStandIns(),
+    // The score words the pitches it rounds; here a text key stands for its words.
+    base: { ...makeBaseStandIns(), findText: (key: string) => key },
     reportError: (error) => {
       throw error;
     },
@@ -57,7 +58,12 @@ test('the plugin loads and starts with only its needs, and its score service rea
   const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
 
   expect(kernel.turnedOff).toEqual([]);
-  expect(score.read(EMPTY_PROJECT, EMPTY_RENDER)).toEqual({ title: 'Quiet', tempo: 90, parts: [] });
+  expect(score.read(EMPTY_PROJECT, EMPTY_RENDER)).toEqual({
+    title: 'Quiet',
+    tempo: 90,
+    parts: [],
+    rounded: [],
+  });
 });
 
 test('stopping the plugin leaves nothing behind', async () => {

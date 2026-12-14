@@ -1,3 +1,4 @@
+import { midiDrumKey } from './midi-drum-keys';
 import type { DrumHead, ScoreDrum } from './services';
 
 /** Where a kit sound sits on the drum kit staff, its head, and its LilyPond drum name. */
@@ -45,5 +46,6 @@ export function scoreDrum(instrument: string, nameOf: (instrument: string) => st
     name: nameOf(instrument),
     ...place,
     staff: kitPlace === undefined ? 'line' : 'kit',
+    midiKey: midiDrumKey(instrument),
   };
 }

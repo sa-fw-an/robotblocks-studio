@@ -402,6 +402,9 @@ importers:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../../base/plugin-api
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
     devDependencies:
       '@rbs/kernel':
         specifier: workspace:*

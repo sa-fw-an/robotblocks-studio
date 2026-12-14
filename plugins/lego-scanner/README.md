@@ -9,14 +9,16 @@ notes on a grid, to fix by hand, hear and keep as an action.
 |---|---|
 | Tools (`tools.tools`) | `lego-scanner` (Start, trigger `tool`): a click opens the Lego Scanner |
 
-The tool reads nothing from the block's mouth. Settings › Tools… opens it too.
+The `music.pitch` blocks in the block's mouth are the grid's rows (see below). Settings › Tools… opens it too.
 
 ## The tool
 
 - **Choose a picture** opens the browser's file picker for an image file. **Take a photo** takes
   one still photo from the camera; it shows only while the `camera` plugin is on.
-- **The grid** lies over the picture. Its 8 rows are the notes of the project's key and mode, from
-  the tonic in octave 4 up to the tonic an octave higher, the highest at the top. Each column is
+- **The grid** lies over the picture. With `music.pitch` blocks in the tool block's mouth, it has
+  one row for each pitch there, each pitch once, the highest at the top; a pitch slot with a block
+  plugged in gives no row. Without them, or opened from Settings › Tools…, its 8 rows are the notes
+  of the project's key and mode, from the tonic in octave 4 up to the tonic an octave higher. Each column is
   one 1/8 note. **Columns** sets 8, 16 (to start) or 32. With a picture the grid is scanned
   again; without one, the cells that still fit are kept. A picture reads left to right in every
   language, so the grid is never mirrored.
@@ -50,7 +52,7 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to write blocks.
+- `tools`: the Tools palette and the `tools` service, to read the tool block's mouth and write blocks.
 - `music`: the key's notes and their spelling (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
   (`music.pitches`), and the blocks it writes.
 - `sound`: plays the notes.

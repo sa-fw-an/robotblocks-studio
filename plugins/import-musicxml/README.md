@@ -59,6 +59,9 @@ None. Import Music's tool block is `import-song`'s.
   for the whole song; a drum part has no key.
 - **Measures:** in each measure, every part lasts as long as its longest part, so a part with an
   empty measure keeps in time with the others.
+- **A pickup** (`pickup.ts`): a first measure marked `implicit="yes"` (not counted) that is
+  shorter than the bar its time signature says becomes a `pickup` change, so bar lines fall where
+  the file has them. With no time signature it is no pickup.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
   endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
   `import-song` service's `playOrder` plays the measures in order. A backward repeat with
@@ -72,7 +75,9 @@ None. Import Music's tool block is `import-song`'s.
   before it, whatever its name. `playOrder` plays them.
 - **Drums:** a part on MIDI channel 10, with a percussion clef, or with `<unpitched>` notes is a
   drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
-  (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
+  (`midi-unpitched`), played as our nearest kit sound by `drumOfKeyAt`: the drum at the note's
+  staff place and head when that key is one of its keys (so the tom, key 41, and the splash, key
+  55, come back), else `drumOf`. Without one, the drum is read
   from its place on the staff and its `notehead`, by the standard drum key the sheet music
   exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, E5 the high tom,
   E5 with a triangle the cow bell, G5 with a cross the hi-hat. A place the key doesn't use plays
@@ -94,7 +99,7 @@ and a score whose repeats would play too long (more than 20000 measures).
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `instrumentOf`, `drumOf`, `drumOnStaff`, `graceLengths` and `volumeOf`.
+  `instrumentOf`, `drumOf`, `drumOfKeyAt`, `drumOnStaff`, `graceLengths` and `volumeOf`.
 
 ## Services it gives
 

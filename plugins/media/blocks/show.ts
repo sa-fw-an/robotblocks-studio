@@ -6,7 +6,7 @@ import type { TurtleService } from '../../turtle/services';
 import { TEXT_COLOR } from '../colors';
 import { readPicture } from '../media-state';
 import memory from '../memory';
-import { findTurtle } from '../turtle-sprite';
+import { drivenStack, findTurtle } from '../turtle-sprite';
 
 const TEXT_FONT = 'sans-serif';
 const DEGREES_TO_RADIANS = Math.PI / 180;
@@ -42,7 +42,7 @@ function writingOf(ctx: BlockCtx): { pen: StagePen; font: string } {
   return ctx.service<TurtleService | undefined>('turtle')?.writing(ctx) ?? { pen, font: TEXT_FONT };
 }
 
-// Text is drawn into the picture at the turtle, like `write`, so `clear` takes it away.
+// Text is drawn into the picture at the turtle, like `write`, owned by its stack, so that turtle's `clear` takes it away.
 // Each line sits one size below the one before, turned with the turtle.
 function showText(ctx: BlockCtx, text: string, size: number): void {
   if (text === '') return;
@@ -54,8 +54,20 @@ function showText(ctx: BlockCtx, text: string, size: number): void {
       x: at.x - Math.sin(turn) * size * index,
       y: at.y - Math.cos(turn) * size * index,
     };
-    const drawing = { kind: 'text', text: line, size, font, pen, at: lineAt, heading } as const;
-    ctx.service<StageService>('stage').draw(ctx.now(), drawing);
+    const owner = drivenStack(ctx);
+    const drawing = {
+      kind: 'text',
+      text: line,
+      size,
+      font,
+      pen,
+      at: lineAt,
+      heading,
+      owner,
+    } as const;
+    // Inside a note the turtle gets to its place across the note, so the words wait for it.
+    const isKept = ctx.service<TurtleService | undefined>('turtle')?.drawAfterMoves(ctx, drawing);
+    if (isKept !== true) ctx.service<StageService>('stage').draw(ctx.now(), drawing);
   });
 }
 

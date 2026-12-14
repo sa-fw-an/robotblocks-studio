@@ -149,10 +149,11 @@ function StemMove({ move, line }: { move: TurtleMoved; line: number }) {
   );
 }
 
-// Set heading is a large head with the degrees inside; set x/y is two stacked heads, x over y.
+// Set heading is a large head with the degrees inside; set x/y and bezier are two stacked heads, x over y.
 function SetMove({ move }: { move: TurtleMoved }) {
-  const heads = move.kind === 'setXY' ? [move.x, move.y] : [move.heading];
-  const firstY = move.kind === 'setXY' ? -BIG_HEAD_RADIUS : 0;
+  const isPlace = move.kind === 'setXY' || move.kind === 'bezier';
+  const heads = isPlace ? [move.x, move.y] : [move.heading];
+  const firstY = isPlace ? -BIG_HEAD_RADIUS : 0;
   return heads.map((value, index) => {
     const y = firstY + index * 2 * BIG_HEAD_RADIUS;
     return (

@@ -47,7 +47,8 @@
     "right": "right {amount}",
     "arc": "arc {angle}, radius {radius}",
     "setHeading": "set heading {heading}",
-    "setXY": "set x {x}, y {y}"
+    "setXY": "set x {x}, y {y}",
+    "bezier": "bezier to x {x}, y {y}"
   },
   "labels": {
     "note": "{sound}, {value}, bar {bar}, {thread}",

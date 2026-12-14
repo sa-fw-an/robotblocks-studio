@@ -6,7 +6,7 @@ import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '
 import type { CameraPhotoService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
-import type { NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -125,9 +125,9 @@ const PROJECT: Project = {
   blocks: {},
 };
 
-function fakeTools(record: ToolRecord): ToolsService {
+function fakeTools(record: ToolRecord, setup: FoundBlock[]): ToolsService {
   return {
-    listSetup: () => [],
+    listSetup: () => setup,
     addStackStep: (_project, _blocks, label) => ({ label, source: 'tool', changes: [], focus: [] }),
     addStacksStep: (_project, _stacks, label) => ({
       label,
@@ -155,11 +155,15 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function musicStandIns(record: ToolRecord, key: MusicKeyService): CatalogEntry[] {
+function musicStandIns(
+  record: ToolRecord,
+  key: MusicKeyService,
+  setup: FoundBlock[],
+): CatalogEntry[] {
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return [
     standIn('tools', (api) => {
-      api.services.provide('tools', fakeTools(record));
+      api.services.provide('tools', fakeTools(record, setup));
     }),
     standIn('music', (api) => {
       api.services.provide('music.tempo', { projectTempo: () => TEMPO });
@@ -177,6 +181,7 @@ function startTool(
   record: ToolRecord,
   camera: CameraPhotoService | undefined,
   key: MusicKeyService,
+  setup: FoundBlock[],
 ) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -192,7 +197,7 @@ function startTool(
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      ...musicStandIns(record, key),
+      ...musicStandIns(record, key, setup),
       cameraStandIn,
     ],
     chosen: camera === undefined ? [info.name] : [info.name, 'camera'],
@@ -203,8 +208,12 @@ function startTool(
   });
 }
 
-/** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. */
-export async function showScanner(camera?: CameraPhotoService, key = KEY) {
+/** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. `setup` is the blocks in its tool block's mouth. */
+export async function showScanner(
+  camera?: CameraPhotoService,
+  key = KEY,
+  setup: FoundBlock[] = [],
+) {
   const record: ToolRecord = {
     applied: [],
     written: [],
@@ -212,7 +221,7 @@ export async function showScanner(camera?: CameraPhotoService, key = KEY) {
     announced: [],
     unsavedWork: [],
   };
-  const kernel = await startTool(record, camera, key);
+  const kernel = await startTool(record, camera, key, setup);
   render(<ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

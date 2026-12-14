@@ -33,7 +33,7 @@ title, like one that isn't installed, shows its own name.
 | Note names used | Each pitch's words before its octave, like `sol` or `B♭`, once each, in the order first played. A pitch in hertz has no name. |
 | Notes in triplets, in quintuplets | Notes whose `noteValue` has 3 or 5 as the odd part of its bottom, as the score plugin reads tuplets. Shown only when there are some. |
 | Drum hits | Every drum in every `music.notePlayed` |
-| Turtles moved, turtles drew | `turtle.moved`: the straight distance from `from` to `to`, or for an `arc` the length round its circle. "Drew" counts only moves with `isPenDown`. |
+| Turtles moved, turtles drew | `turtle.moved`: the straight distance from `from` to `to`, for an `arc` the length round its circle, or for a `bezier` the `length` of its curve. "Drew" counts only moves with `isPenDown`. |
 | Run length | The render's `endTime`, in seconds |
 
 With none, it says "No notes played", "No drum hits" or "No turtle moves". If the run stopped at an

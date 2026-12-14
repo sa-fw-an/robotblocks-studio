@@ -19,6 +19,8 @@
       "instrument": "الآلة",
       "volume": "مستوى الصوت",
       "wholeNotesPlayed": "النوتات الكاملة المعزوفة",
+      "beat": "النبضة",
+      "bar": "رقم المازورة",
       "lastPitch": "آخر طبقة"
     },
     "turtle": {

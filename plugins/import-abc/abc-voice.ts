@@ -43,6 +43,8 @@ export type AbcVoice = {
   name: string;
   isDrums: boolean;
   isOneLineStaff: boolean;
+  // An octave clef like `treble-8` sounds each written note this many octaves away.
+  octaveShift: number;
   midi: VoiceMidi;
   signature: Signature;
   meter: Meter | 'none';
@@ -150,7 +152,7 @@ function soundNote(
     const drum = tools.drumOnStaff(note.letter, note.octave, '', voice.isOneLineStaff);
     return { ...placed, key, drum };
   }
-  const written = tools.writtenPitch(note.letter, alter, note.octave);
+  const written = tools.writtenPitch(note.letter, alter, note.octave + voice.octaveShift);
   return written === undefined ? undefined : { ...placed, ...written };
 }
 

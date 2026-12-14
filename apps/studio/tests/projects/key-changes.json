@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "p_keychanges",
+  "title": "Key changes",
+  "created": "2026-12-14T00:00:00Z",
+  "modified": "2026-12-14T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": { "music": { "key": "Bb", "mode": "major" } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b1", "x": 20, "y": 20 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "Keys" }, "inside": { "do": "b2" } },
+    "b2": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b3" },
+      "next": "b4"
+    },
+    "b3": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b4": { "name": "music.set-key", "slots": { "key": "A", "mode": "minor" }, "next": "b5" },
+    "b5": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b6" },
+      "next": "b7"
+    },
+    "b6": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b7": { "name": "music.set-key", "slots": { "key": "E", "mode": "dorian" }, "next": "b8" },
+    "b8": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b9" } },
+    "b9": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } }
+  }
+}

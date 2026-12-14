@@ -109,3 +109,35 @@ test('the old chord builder opens our Chord builder, in the key of the set key b
   expect(project.blocks.b0).toEqual({ name: 'chord-builder.chord-builder', inside: { do: 'b1' } });
   expect(project.blocks.b1).toEqual({ name: 'music.set-key', slots: { key: 'G', mode: 'minor' } });
 });
+
+test('the old LEGO bricks block opens our Lego Scanner, with its pitch blocks inside', async () => {
+  const blocks = [
+    [0, ['legobricks', {}], 0, 0, [null, 1, 4]],
+    [1, ['pitch', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['solfege', { value: 'mi' }], 0, 0, [1]],
+    [3, ['number', { value: 4 }], 0, 0, [1]],
+    [4, ['hiddennoflow', {}], 0, 0, [0, null]],
+  ];
+
+  const { project } = await openAsProject('lego.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'lego-scanner.lego-scanner', inside: { do: 'b1' } });
+  expect(project.blocks.b1?.name).toBe('music.pitch');
+});
+
+test('the old note to frequency gives the hertz of its name and octave, as our pitch to hertz does', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['print', {}], 0, 0, [0, 2, null]],
+    [2, ['tofrequency', {}], 0, 0, [1, 3, 4]],
+    [3, ['notename', { value: 'G' }], 0, 0, [2]],
+    [4, ['number', { value: 5 }], 0, 0, [2]],
+  ];
+
+  const { project } = await openAsProject('to-frequency.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b2).toEqual({
+    name: 'music.pitch-to-hertz',
+    slots: { pitch: { name: 'G', octave: 5 } },
+  });
+});

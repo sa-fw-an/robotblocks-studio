@@ -37,6 +37,7 @@ import penBlueBlock from './blocks/pen-blue';
 import type { MusicNotesService } from '../music/services';
 import colors from './colors';
 import memory from './memory';
+import { drawNoteSteps } from './note-steps';
 import { showPlaying } from './playing-turtle';
 import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
@@ -44,6 +45,7 @@ import { turtleService } from './turtle-service';
 
 // `stop` is handed no api, so this is its only way to reach what `start` began.
 let stopHearingNotes: (() => void) | undefined;
+let stopHearingNoteTimes: (() => void) | undefined;
 let stopHearingClicks: (() => void) | undefined;
 
 export default definePlugin({
@@ -97,11 +99,14 @@ export default definePlugin({
     stopHearingNotes = notes?.listen((ctx, start) => {
       showPlaying(api, ctx, start);
     });
+    stopHearingNoteTimes = notes?.listenToTimes(drawNoteSteps);
     stopHearingClicks = showStackOnClick(api);
   },
   stop() {
     stopHearingNotes?.();
     stopHearingNotes = undefined;
+    stopHearingNoteTimes?.();
+    stopHearingNoteTimes = undefined;
     stopHearingClicks?.();
     stopHearingClicks = undefined;
   },
