@@ -85,6 +85,9 @@ A holder lists its mouths with `mouths: ['do']`. Return what `runMouth` gives ba
 | another plugin's service | `ctx.service<StageService>('stage')` |
 | send a message | `ctx.send('wiggle.paused', data)` |
 | stop with a kind error | `ctx.fail('tooLong')` |
+| run another stack inside this thread | `yield* ctx.runStack(top)` |
+| how many `runStack` runs this block sits inside (0 for the thread's own stack) | `ctx.stackDepth` |
+| whether this block is the last to run in `top`, a stack run with `runStack` | `ctx.isLastBlockOf(top)` |
 
 ## 6. Errors
 
