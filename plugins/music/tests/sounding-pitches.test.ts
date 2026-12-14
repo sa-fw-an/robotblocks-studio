@@ -57,3 +57,11 @@ test('after a rest, a note lists nothing before it', () => {
 
   expect(soundingWhilePlaying(world)?.before).toEqual([]);
 });
+
+test('the Status tool sees the beat and bar the latest note started on', () => {
+  const world = makeFakeWorld({ mouths: [FIFTH, FIFTH, FIFTH, FIFTH, FIFTH, FIFTH] });
+  for (let played = 0; played < 6; played++) soundingWhilePlaying(world);
+
+  const thread = world.ctx.memory(musicMemory);
+  expect([thread.beat, thread.bar]).toEqual([{ top: 2, bottom: 1 }, 2]);
+});
