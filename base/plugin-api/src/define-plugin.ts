@@ -1,4 +1,5 @@
 import type { PluginApi } from './api';
+import type { BlockMenuItemDefinition } from './block-menu-items';
 import type { BlockDefinition } from './blocks';
 import type { ColorDefaults } from './colors';
 import type { ExporterDefinition } from './exporters';
@@ -46,6 +47,7 @@ export type PluginContents = {
   exporters?: ExporterDefinition[];
   settings?: SettingDefinition[];
   settingsActions?: SettingsActionDefinition[];
+  blockMenuItems?: BlockMenuItemDefinition[];
   run?: RunHooks;
   /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data. */
   adjustIncoming?: (incoming: Incoming) => IncomingChanges;

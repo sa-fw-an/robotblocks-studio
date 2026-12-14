@@ -1,0 +1,36 @@
+import { expect, test } from 'vitest';
+import type { Key } from '../keys';
+import { progressionBlocks } from '../write-blocks';
+
+test('the blocks start with set-key for the progression’s key and mode', () => {
+  const [setKey] = progressionBlocks({ key: { tonic: 'D', mode: 'minor' }, beats: [] });
+
+  expect(setKey).toEqual({ name: 'music.set-key', slots: { key: 'D', mode: 'minor' } });
+});
+
+test('each beat with a chord is a quarter note holding the chord’s pitches, spelled for the key', () => {
+  const key: Key = { tonic: 'D', mode: 'major' };
+
+  const [, note] = progressionBlocks({ key, beats: ['V7'] });
+
+  expect(note?.name).toBe('music.note');
+  expect(note?.slots).toEqual({ value: '1/4' });
+  expect(note?.inside?.do?.map((pitch) => pitch.slots?.pitch)).toEqual([
+    { name: 'A', octave: 4 },
+    { name: 'C#', octave: 5 },
+    { name: 'E', octave: 5 },
+    { name: 'G', octave: 5 },
+  ]);
+});
+
+test('an empty beat is a quarter note holding a rest', () => {
+  const key: Key = { tonic: 'C', mode: 'major' };
+
+  const [, , rest] = progressionBlocks({ key, beats: ['I', undefined] });
+
+  expect(rest).toEqual({
+    name: 'music.note',
+    slots: { value: '1/4' },
+    inside: { do: [{ name: 'music.rest' }] },
+  });
+});

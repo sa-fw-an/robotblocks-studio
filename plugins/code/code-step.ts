@@ -1,0 +1,117 @@
+import type {
+  BlockId,
+  Change,
+  EditStep,
+  Project,
+  ProjectBlock,
+  ProjectSlotValue,
+} from '@rbs/plugin-api';
+import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
+
+const ID_START = 'code';
+// Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
+const STACK_GAP_X = 320;
+const FIRST_STACK = { x: 40, y: 40 };
+
+type Adder = { changes: Change[]; makeId: () => BlockId };
+
+// Ids only need to be unique in this project, so a counter that skips taken ids is enough.
+function makeIdMaker(project: Project): () => BlockId {
+  let number = 0;
+  return () => {
+    do number += 1;
+    while (project.blocks[`${ID_START}${String(number)}`] !== undefined);
+    return `${ID_START}${String(number)}`;
+  };
+}
+
+function addItem(adder: Adder, item: ReadItem): ProjectSlotValue {
+  return 'plain' in item ? item.plain : { block: addBlock(adder, item.block) };
+}
+
+function addSlot(adder: Adder, slot: ReadSlot): ProjectSlotValue {
+  return 'list' in slot ? slot.list.map((item) => addItem(adder, item)) : addItem(adder, slot);
+}
+
+function addBlock(adder: Adder, read: ReadBlock, next?: BlockId): BlockId {
+  const id = adder.makeId();
+  const block: ProjectBlock = { name: read.name };
+  const slots = Object.entries(read.slots);
+  if (slots.length > 0) {
+    block.slots = Object.fromEntries(slots.map(([name, slot]) => [name, addSlot(adder, slot)]));
+  }
+  for (const [mouth, chain] of Object.entries(read.inside)) {
+    const top = addChain(adder, chain);
+    if (top !== undefined) block.inside = { ...block.inside, [mouth]: top };
+  }
+  if (next !== undefined) block.next = next;
+  if (read.collapsed === true) block.collapsed = true;
+  adder.changes.push({ kind: 'addBlock', id, block });
+  return id;
+}
+
+// Adds the chain from the bottom up, so each block knows the id of the one below it.
+function addChain(adder: Adder, chain: readonly ReadBlock[]): BlockId | undefined {
+  let below: BlockId | undefined;
+  for (const read of chain.toReversed()) below = addBlock(adder, read, below);
+  return below;
+}
+
+type Place = { x: number; y: number };
+
+// The stack the code view wrote as `stack3` is the old third stack. Any other name gives undefined.
+function oldStackIndex(name: string): number | undefined {
+  const found = /^stack(\d+)$/.exec(name);
+  return found === null ? undefined : Number(found[1]) - 1;
+}
+
+// The place of the `count`th stack that has no old place: right of the old stacks, one after another.
+function placeBeside(project: Project, count: number): Place {
+  if (project.stacks.length === 0) {
+    return { x: FIRST_STACK.x + (count - 1) * STACK_GAP_X, y: FIRST_STACK.y };
+  }
+  const rightmost = Math.max(...project.stacks.map((stack) => stack.x));
+  return { x: rightmost + count * STACK_GAP_X, y: FIRST_STACK.y };
+}
+
+// A stack keeps the place of the old stack its function is named after, even when the functions moved.
+function placeStacks(project: Project, stacks: readonly ReadStack[]): Place[] {
+  const taken = new Set<number>();
+  let besideCount = 0;
+  return stacks.map((stack) => {
+    const index = oldStackIndex(stack.name);
+    const old = index === undefined || taken.has(index) ? undefined : project.stacks[index];
+    if (index !== undefined && old !== undefined) {
+      taken.add(index);
+      return { x: old.x, y: old.y };
+    }
+    besideCount += 1;
+    return placeBeside(project, besideCount);
+  });
+}
+
+/** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. */
+export function replaceStacksStep(
+  project: Project,
+  stacks: readonly ReadStack[],
+  label: string,
+): EditStep {
+  const changes: Change[] = [];
+  project.stacks.toReversed().forEach((stack, reversedIndex) => {
+    changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
+  });
+  for (const [id, block] of Object.entries(project.blocks)) {
+    changes.push({ kind: 'removeBlock', id, block });
+  }
+  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const places = placeStacks(project, stacks);
+  const tops: BlockId[] = [];
+  stacks.forEach((stack, index) => {
+    const top = addChain(adder, stack.blocks);
+    const place = places[index];
+    if (top === undefined || place === undefined) return;
+    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    tops.push(top);
+  });
+  return { label, source: 'tool', changes, focus: tops };
+}

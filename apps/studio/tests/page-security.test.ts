@@ -47,14 +47,33 @@ test('a changed slash-fix script gets its new hash, never the old one', () => {
   expect(scriptSources).not.toContain(sha256Source(oldScript));
 });
 
-test('the app page allows nothing unsafe and no other site', () => {
+test('the app page allows nothing unsafe, and other sites only for calls to a server', () => {
   const policy = policyOf(withAppPolicy(APP_PAGE));
+  const withoutCalls = policy.replace(/connect-src [^;]*/, '');
 
   expect(policy).not.toContain('unsafe');
-  expect(policy).not.toMatch(/https?:/);
-  expect(directive(policy, 'connect-src')).toEqual(["'self'", 'blob:', 'data:']);
+  expect(withoutCalls).not.toMatch(/https?:/);
   expect(directive(policy, 'style-src')).toEqual(["'self'"]);
   expect(directive(policy, 'object-src')).toEqual(["'none'"]);
+});
+
+test('the app may call an https server, or a plain http server on this computer', () => {
+  const connectSources = directive(policyOf(withAppPolicy(APP_PAGE)), 'connect-src');
+
+  expect(connectSources).toEqual([
+    "'self'",
+    'blob:',
+    'data:',
+    'https:',
+    'http://localhost:*',
+    'http://127.0.0.1:*',
+  ]);
+});
+
+test('the app may call the server address it is built with, even on plain http', () => {
+  const page = withAppPolicy(APP_PAGE, 'http://192.168.1.20:8787/rbs');
+
+  expect(directive(policyOf(page), 'connect-src')).toContain('http://192.168.1.20:8787');
 });
 
 test('the policy comes right after the charset, before any script it covers', () => {

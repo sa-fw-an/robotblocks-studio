@@ -1,0 +1,93 @@
+/* The Code tool. Colours come only from the theme's CSS variables. */
+
+.code-tool {
+  height: 100%;
+}
+
+.code-lines {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: var(--rbs-gap);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.code-line {
+  display: block;
+  width: 100%;
+  min-height: 1.5em;
+  margin: 0;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: var(--rbs-radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: pre;
+}
+
+div.code-line {
+  cursor: default;
+}
+
+.code-shows-block {
+  cursor: pointer;
+  transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
+}
+
+div.code-shows-block:hover {
+  background: var(--ui-panel);
+}
+
+div.code-line[aria-selected='true'] {
+  background: var(--ui-panel);
+}
+
+div.code-line:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+.code-keyword {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.code-string {
+  color: var(--ui-success);
+}
+
+.code-number {
+  color: var(--ui-warning);
+}
+
+.code-comment,
+.code-unknown {
+  color: var(--ui-muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-shows-block {
+    transition: none;
+  }
+}
+
+textarea.code-lines {
+  resize: none;
+  white-space: pre;
+}
+
+.code-problem {
+  margin: 0;
+  color: var(--ui-error);
+}

@@ -174,6 +174,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
       readFile: notInTheseTests,
       openProject: notInTheseTests,
     },
+    server: { address: () => null },
   };
   return {
     api,

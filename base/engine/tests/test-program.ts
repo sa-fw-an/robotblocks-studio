@@ -21,6 +21,14 @@ export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId
   };
 }
 
+// Engine tests run through the real engine, so the api's own time stands still.
+const STILL_TIME: PluginApi['time'] = {
+  now: () => 0,
+  toClockTime: (runTime) => runTime,
+  provideClock: () => undefined,
+  bookVisual: () => undefined,
+};
+
 // No project files here: an opener is never asked, and no save file is made, read or opened.
 const NO_FILES: PluginApi['files'] = {
   addOpener: () => () => undefined,
@@ -57,18 +65,14 @@ export function makeApi(project: () => Project, services: Record<string, object>
       listThreads: () => [],
       record: () => undefined,
     },
-    time: {
-      now: () => 0,
-      toClockTime: (runTime) => runTime,
-      provideClock: () => undefined,
-      bookVisual: () => undefined,
-    },
+    time: STILL_TIME,
     tools: { open: () => undefined, showBlock: () => undefined },
     assets: {
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),
     },
     files: NO_FILES,
+    server: { address: () => null },
   };
 }
 

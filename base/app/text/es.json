@@ -228,6 +228,10 @@
       "slowSpeed": {
         "label": "Velocidad lenta",
         "help": "Segundos de espera entre bloques cuando Lento está activado."
+      },
+      "serverAddress": {
+        "label": "Dirección del servidor",
+        "help": "La dirección web del servidor que usan algunos complementos. Déjala vacía para usar la dirección que trae la app, si tiene una."
       }
     },
     "project": {
