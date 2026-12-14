@@ -94,8 +94,8 @@ export type ImportSongService = {
   instrumentOf(program: number): string;
   /** The nearest kit sound for a General MIDI drum key, like `snare` for 38. */
   drumOf(key: number): string;
-  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. */
-  drumOnStaff(step: string, octave: number, head: string): string;
+  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. A one-line percussion staff reads fewer places. */
+  drumOnStaff(step: string, octave: number, head: string, isOneLineStaff: boolean): string;
   /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
    * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
   playOrder(bars: readonly BarRepeat[]): number[] | undefined;

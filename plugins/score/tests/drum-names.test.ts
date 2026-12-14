@@ -38,6 +38,36 @@ test('the drum kit follows the standard drum key, bottom to top', () => {
   ]);
 });
 
+test('each kind of kick, snare, tom, hi hat and cowbell sits on the drum kit staff', () => {
+  const kit = [
+    'drums.pedal-hi-hat',
+    'drums.heavy-kick',
+    'drums.low-tom',
+    'drums.hard-snare',
+    'drums.soft-snare',
+    'drums.snare-roll',
+    'drums.mid-tom',
+    'drums.high-tom',
+    'drums.high-cow-bell',
+    'drums.closed-hi-hat',
+    'drums.open-hi-hat',
+  ];
+
+  expect(kit.map(placeOf)).toEqual([
+    'D4 x kit',
+    'F4 normal kit',
+    'B4 normal kit',
+    'C5 normal kit',
+    'C5 normal kit',
+    'C5 normal kit',
+    'D5 normal kit',
+    'E5 normal kit',
+    'E5 triangle kit',
+    'G5 x kit',
+    'G5 x kit',
+  ]);
+});
+
 test('every sound outside the drum kit goes on the percussion line, with a round head', () => {
   for (const sound of ['taiko', 'triangle-bell', 'gong', 'bubbles', 'duck', 'white-noise']) {
     expect(placeOf(`drums.${sound}`)).toBe('B4 normal line');

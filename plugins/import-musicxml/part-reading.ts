@@ -40,6 +40,7 @@ export type MeasureMusic = { notes: ImportedNote[]; changes: SongChange[]; lengt
 export type PartReading = {
   info: PartInfo;
   isDrums: boolean;
+  isOneLineStaff: boolean;
   tools: ReaderTools;
   // How many divisions make a quarter note; every duration is counted in them.
   divisions: number;

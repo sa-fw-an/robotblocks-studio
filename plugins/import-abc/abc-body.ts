@@ -30,6 +30,7 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
   return {
     name: field.name,
     isDrums: (field.isDrums ?? header.isDrums) || midi.isDrumChannel,
+    isOneLineStaff: field.isOneLineStaff ?? false,
     midi,
     signature: header.signature,
     meter: header.meter,
@@ -55,6 +56,7 @@ function currentVoice(voices: TuneVoices, field?: VoiceField): AbcVoice {
   voices.byId.set(id, found);
   if (field !== undefined && field.name !== '') found.name = field.name;
   if (field?.isDrums !== undefined) found.isDrums = field.isDrums;
+  if (field?.isOneLineStaff === true) found.isOneLineStaff = true;
   return found;
 }
 
