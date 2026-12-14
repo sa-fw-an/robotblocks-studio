@@ -177,3 +177,9 @@ test('a short first measure not marked implicit, or a full implicit one, is no p
   expect(changesOf(short)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
   expect(changesOf(full)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
 });
+
+test('an implicit first measure with no time signature is no pickup', () => {
+  const text = withImplicitFirst(onePart([DIVISIONS + note('G4', 2), note('C5', 6)]));
+
+  expect(changesOf(text)).not.toContainEqual(expect.objectContaining({ kind: 'pickup' }));
+});
