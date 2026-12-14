@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import forward from '../blocks/forward';
 import right from '../blocks/right';
+import wrap from '../blocks/wrap';
 import xValue from '../blocks/x';
 import { drawNoteSteps } from '../note-steps';
 import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
@@ -77,4 +78,23 @@ test('a note planned with nothing kept draws nothing', () => {
   drawNoteSteps(thread.ctx, 0, 1);
 
   expect(run.stage.bookings).toEqual([]);
+});
+
+test('with wrap on, a move inside a note goes up to the edge, then on from the other side, never across the middle', () => {
+  const { run, thread } = startInNote();
+  run.isInNote = false;
+  runBlock(forward, thread, { steps: 100 });
+  run.stage.bookings.length = 0;
+  run.isInNote = true;
+  thread.insideMouth = () => runBlock(forward, thread, { steps: 100 });
+  runBlock(wrap, thread, { mode: 'on' });
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const spriteYs = run.stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' ? [booking.sprite.at.y] : [],
+  );
+  expect(spriteYs.every((y) => y >= 100 || y <= -100)).toBe(true);
+  const firstLine = linesOn(run.stage)[0] ?? [];
+  expect(firstLine.every((point) => point.y >= 100)).toBe(true);
 });

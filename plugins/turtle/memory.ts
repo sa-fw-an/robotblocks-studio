@@ -1,5 +1,7 @@
 import type { PluginMemory } from '@rbs/plugin-api';
-import type { StagePen, StagePoint } from '../stage/services';
+import type { StagePoint } from '../stage/services';
+import type { LineLook } from './hollow-outline';
+import type { TravelPiece } from './travel';
 
 /** One turtle: where it is, which way it faces, and its pen. */
 export type Turtle = {
@@ -24,12 +26,13 @@ export type Turtle = {
   controlPoint2: StagePoint;
 };
 
-/** One move or turn made inside a note, kept until the note's times are known: the stack of the turtle that made it,
- * the lines it drew, the path the turtle went along, the way it faces at the end and how many degrees it turned on the way. */
+/** One move or turn made inside a note, kept until the note's times are known: its turtle's stack, the stretches it
+ * went along in order, how its lines look, where it ends and faces then, and the degrees it turned on the way. */
 export type NoteStep = {
   stack: string;
-  lines: { points: StagePoint[]; pen: StagePen }[];
-  path: StagePoint[];
+  pieces: TravelPiece[];
+  look: LineLook;
+  end: StagePoint;
   heading: number;
   turned: number;
 };
