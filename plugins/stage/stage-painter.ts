@@ -1,7 +1,7 @@
 import { paintBackdrop } from './paint-backdrop';
 import { paintDrawing, setStageUnits } from './paint-drawing';
 import type { StageContext, StageFrame } from './paint-drawing';
-import { paintSprites } from './paint-sprites';
+import { paintSpritesOnTop } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
 import type { StageColor } from './services';
 import { dressedSprites } from './stage-picture';
@@ -36,6 +36,13 @@ type Painted = {
   drawingCount: number;
 };
 
+// Leaves the canvas in stage units, ready to paint on.
+function clearCanvas(frame: StageFrame): void {
+  frame.context.setTransform(1, 0, 0, 1, 0, 0);
+  frame.context.clearRect(0, 0, frame.width, frame.height);
+  setStageUnits(frame);
+}
+
 // The backdrop has its own canvas, so a new background or grid leaves the drawing as it is.
 function paintBackdropCanvas(parts: PainterParts, frame: StageFrame, painted: Painted): void {
   const picture = parts.picture;
@@ -49,8 +56,7 @@ function paintDrawingCanvas(parts: PainterParts, frame: StageFrame, painted: Pai
   const picture = parts.picture;
   let firstNew = painted.drawingCount;
   if (painted.repaintCount !== picture.repaintCount) {
-    frame.context.setTransform(1, 0, 0, 1, 0, 0);
-    frame.context.clearRect(0, 0, frame.width, frame.height);
+    clearCanvas(frame);
     firstNew = 0;
   }
   setStageUnits(frame);
@@ -77,7 +83,11 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
     const sprites = dressedSprites(picture);
     const moment = { runTime, isMotionReduced: parts.isMotionReduced() };
-    return paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage, moment);
+    const spriteFrame = frameFor(parts.spriteContext);
+    clearCanvas(spriteFrame);
+    // Growing lines change every few frames, so they share the sprite canvas, which is painted afresh each time.
+    for (const drawing of picture.growing.values()) paintDrawing(spriteFrame.context, drawing);
+    return paintSpritesOnTop(spriteFrame, sprites, parts.findImage, moment);
   }
 
   return {

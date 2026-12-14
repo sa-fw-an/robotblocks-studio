@@ -26,6 +26,8 @@ export type StagePicture = {
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
   drawings: StageDrawing[];
+  // The line each owner is growing now, painted over the drawing until the owner's next drawing.
+  growing: Map<string, StageDrawing>;
   sprites: Map<string, StageSprite>;
   // Pictures some sprites wear instead of their own, by sprite id.
   costumes: Map<string, StageCostume>;
@@ -47,6 +49,7 @@ export function makePicture(): StagePicture {
     grid: 'none',
     middle: { x: 0, y: 0 },
     drawings: [],
+    growing: new Map(),
     sprites: new Map(),
     costumes: new Map(),
     pictureStarts: new Map(),
@@ -88,8 +91,15 @@ export function listenToPicture(picture: StagePicture, listener: () => void): ()
 }
 
 export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
+  const owner = drawing.owner;
+  if (drawing.kind === 'line' && drawing.isGrowing === true && owner !== undefined) {
+    picture.growing.set(owner, drawing);
+    changed(picture);
+    return;
+  }
+  if (owner !== undefined) picture.growing.delete(owner);
   if (drawing.kind === 'clear') {
-    const owner = drawing.owner;
+    if (owner === undefined) picture.growing.clear();
     picture.drawings =
       owner === undefined ? [] : picture.drawings.filter((kept) => kept.owner !== owner);
     changedWhole(picture);
@@ -200,6 +210,7 @@ export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): 
   picture.costumes.clear();
   picture.pictureStarts.clear();
   picture.effects.clear();
+  picture.growing.clear();
   if (!isKeepingDrawing) {
     picture.drawings = [];
     picture.background = undefined;

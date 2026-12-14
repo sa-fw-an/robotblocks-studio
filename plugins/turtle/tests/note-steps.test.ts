@@ -5,7 +5,7 @@ import wrap from '../blocks/wrap';
 import xValue from '../blocks/x';
 import { drawNoteSteps } from '../note-steps';
 import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
-import { linesOn } from './fake-stage';
+import { drawingsOn, linesOn } from './fake-stage';
 
 function startInNote() {
   const run = makeFakeRun();
@@ -97,4 +97,20 @@ test('with wrap on, a move inside a note goes up to the edge, then on from the o
   expect(spriteYs.every((y) => y >= 100 || y <= -100)).toBe(true);
   const firstLine = linesOn(run.stage)[0] ?? [];
   expect(firstLine.every((point) => point.y >= 100)).toBe(true);
+});
+
+test('a move inside a note grows as one line that replaces itself, and ends as one whole line', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const lines = drawingsOn(run.stage).flatMap((drawing) =>
+    drawing.kind === 'line' ? [drawing] : [],
+  );
+  const whole = lines.filter((line) => line.isGrowing !== true);
+  expect(lines.slice(0, -1).every((line) => line.isGrowing === true)).toBe(true);
+  expect(whole).toHaveLength(1);
+  expect(whole[0]?.points[0]).toEqual({ x: 0, y: 0 });
+  expect(whole[0]?.points.at(-1)?.y).toBeCloseTo(100);
 });

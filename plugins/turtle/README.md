@@ -40,8 +40,10 @@ is building a note (`isBuilding`), so each `forward`, `back`, `arc`, `bezier`, `
 `right` and `set-heading` changes the turtle's memory at once but keeps its lines and path in thread
 memory instead of booking them. When music plans the note it gives its start and end
 (`listenToTimes`), and the turtle books what it kept, one after another, each over an equal share of
-the note. Each share is drawn in pieces about 50 ms apart (at most 64), each piece adding the next
-part of the line and moving the turtle's picture along it; a turn turns it a little each piece, the
+the note. Each share is drawn in pieces about 50 ms apart (at most 64). Each piece books the line
+from its start up to where the turtle has got to as a growing line, which takes the place of the one
+before, and the last piece books the whole line, so the picture and the SVG end with one line per
+move. Each piece also moves the turtle's picture along; a turn turns it a little each piece, the
 short way round. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
 from the other side, where the turtle's picture jumps (`travel.ts`). Writing, fills and `clear` inside a note still happen as the note starts. Inside a
 `tie` or `tuplet`, moves happen at once, as music collects those notes before it knows their times.

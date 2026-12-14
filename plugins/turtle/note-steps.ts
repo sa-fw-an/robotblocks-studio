@@ -23,18 +23,34 @@ export function keepNoteStep(ctx: BlockCtx, step: NoteStep): void {
   ctx.memory(memory).noteSteps.push(step);
 }
 
+// Each piece shows the lines from the start up to where the turtle has got to. A line still growing replaces
+// the one before it, and is drawn for good once it is whole, so the picture ends with one line per line drawn.
+function drawLinesUpTo(ctx: BlockCtx, step: NoteStep, time: number, progress: Progress): void {
+  const stage = ctx.service<StageService>('stage');
+  const lines = linesWithPens(linesAlong(step.pieces, 0, progress.distance), step.look);
+  lines.forEach(({ points, pen }, index) => {
+    const isGrowing = index === lines.length - 1 && !progress.isDone;
+    if (index < progress.linesDone) return;
+    if (!isGrowing) progress.linesDone = index + 1;
+    const line = { kind: 'line', points, pen, owner: step.stack } as const;
+    stage.draw(time, isGrowing ? { ...line, isGrowing } : line);
+  });
+}
+
+// How far the turtle has got along a step, and how many of its lines are drawn for good.
+type Progress = { distance: number; isDone: boolean; linesDone: number };
+
 // Each piece draws the next part of the lines, in the order the turtle went, and puts the turtle where it has got to.
 function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): void {
-  const stage = ctx.service<StageService>('stage');
   const turtle = turtleOfStack(ctx, step.stack);
   const length = travelLength(step.pieces);
   const count = Math.min(MOST_PIECES, Math.max(1, Math.ceil(seconds / PIECE_SECONDS)));
+  const progress: Progress = { distance: 0, isDone: false, linesDone: 0 };
   for (let index = 0; index < count; index++) {
     const time = at + (index / count) * seconds;
-    const lines = linesAlong(step.pieces, (length * index) / count, (length * (index + 1)) / count);
-    for (const { points, pen } of linesWithPens(lines, step.look)) {
-      stage.draw(time, { kind: 'line', points, pen, owner: step.stack });
-    }
+    progress.distance = (length * (index + 1)) / count;
+    progress.isDone = index === count - 1;
+    drawLinesUpTo(ctx, step, time, progress);
     const share = (index + 1) / count;
     const heading = normalHeading(step.heading - step.turned * (1 - share));
     showTurtleAt(ctx, turtle, time, {
