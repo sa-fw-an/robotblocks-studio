@@ -1,4 +1,4 @@
-// What kind of word or sign a token is. `unknown` is one character the code view doesn't read.
+// What kind of word or sign a token is. `unknown` is the rest of the code from a character the code view doesn't read.
 type TokenKind = 'space' | 'comment' | 'string' | 'number' | 'name' | 'sign' | 'unknown';
 
 /** One piece of code text, and the line it starts on, counted from 1. */
@@ -20,7 +20,9 @@ function matchAt(text: string, start: number): { kind: TokenKind; text: string }
     const found = pattern.exec(text);
     if (found !== null) return { kind, text: found[0] };
   }
-  return { kind: 'unknown', text: text.charAt(start) };
+  // Reading stops at the first character it doesn't know: the rest is one unknown token.
+  // Going on could try each later quote against the whole rest of its line, which is slow.
+  return { kind: 'unknown', text: text.slice(start) };
 }
 
 /** Splits code text into tokens, spaces and comments included, so joining their text gives it back. */

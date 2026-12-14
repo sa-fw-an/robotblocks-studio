@@ -26,8 +26,9 @@ export function startReading(text: string): Reader {
     if (token.kind === 'comment' && token.text.startsWith(CANT_SHOW_MARK)) {
       throw new CodeProblem('problems.cantShow', token.line);
     }
-    if (token.kind === 'unknown')
-      throw new CodeProblem('problems.unexpected', token.line, { text: token.text });
+    if (token.kind === 'unknown') {
+      throw new CodeProblem('problems.unexpected', token.line, { text: token.text.charAt(0) });
+    }
   }
   const tokens = all.filter((token) => token.kind !== 'space' && token.kind !== 'comment');
   return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1 };
