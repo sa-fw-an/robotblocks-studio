@@ -84,15 +84,23 @@ function changesAt(grid: SongGrid, step: number, isDrums: boolean): NewBlock[] {
     .filter((block) => !isDrums || block.name !== 'music.set-key');
 }
 
+type StyledSegment = { segment: Segment; style: NoteStyle };
+
+// A tie keeps its style, so a held note is never struck again by a new holder.
+function nextStyle(last: StyledSegment | undefined, segment: Segment): NoteStyle {
+  if (last !== undefined && isHeldAcross(last.segment, segment)) return last.style;
+  return styleOf(segment, last?.style);
+}
+
 // Notes are gathered into runs that a held note joins, and runs into holders of one style; a new
 // style ends the run. The changes at step 0 are not here: they go first in the stack.
 function bodyBlocks(grid: SongGrid, segments: readonly Segment[], isDrums: boolean): NewBlock[] {
   const blocks: NewBlock[] = [];
   let styled: NewBlock[] = [];
   let run: NewBlock[] = [];
-  let last: { segment: Segment; style: NoteStyle } | undefined;
+  let last: StyledSegment | undefined;
   for (const segment of segments) {
-    const style = styleOf(segment, last?.style);
+    const style = nextStyle(last, segment);
     if (last !== undefined && !isSameStyle(last.style, style)) {
       blocks.push(...styledBlocks(last.style, [...styled, ...runBlocks(run)]));
       styled = [];

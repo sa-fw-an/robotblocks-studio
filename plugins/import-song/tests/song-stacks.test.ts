@@ -290,6 +290,41 @@ test('notes play inside a set-volume block of their volume, and a rest between t
   ]);
 });
 
+test('a long note under staccato notes is held whole, not cut short or struck again', () => {
+  const short = [E4, G4, E4 + 1].map((key, index) => ({
+    ...note(key, `${String(index)}/4`, '1/4'),
+    isStaccato: true,
+  }));
+  const song = { changes: [], parts: [part([note(48, '0', '3/4'), ...short])] };
+
+  const blocks = playedBlocks(song);
+
+  expect(blocks.filter((line) => !line.includes('music.pitch'))).toEqual([
+    'music.tie',
+    '  music.note 1/4',
+    '  music.note 1/4',
+    '  music.note 1/4',
+  ]);
+});
+
+test('a new volume under a held note waits for the held note to end', () => {
+  const held = { ...note(C4, '0', '1/2'), volume: 30 };
+  const louder = [note(E4, '1/4', '1/4'), note(G4, '1/2', '1/4')].map((each) => ({
+    ...each,
+    volume: 80,
+  }));
+  const song = { changes: [], parts: [part([held, ...louder])] };
+
+  expect(playedBlocks(song).filter((line) => !line.includes('music.pitch'))).toEqual([
+    'music.set-volume 30',
+    '  music.tie',
+    '    music.note 1/4',
+    '    music.note 1/4',
+    'music.set-volume 80',
+    '  music.note 1/4',
+  ]);
+});
+
 test('a drum part plays its kit sounds for their lengths, with no instrument or key', () => {
   const kick = { ...note(36, '0', '1/16'), drum: 'kick' };
   const snare = { ...note(38, '1/4', '1/16'), drum: 'snare' };
