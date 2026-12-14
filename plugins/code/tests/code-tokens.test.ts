@@ -25,6 +25,10 @@ test('each token knows its line and kind', () => {
   ]);
 });
 
-test('a character the code view does not read is one unknown token', () => {
-  expect(readTokens('#').map((token) => token.kind)).toEqual(['unknown']);
+test('reading stops at a character the code view does not read: the rest is one unknown token', () => {
+  expect(readTokens("x 'a b").map((token) => [token.kind, token.text])).toEqual([
+    ['name', 'x'],
+    ['space', ' '],
+    ['unknown', "'a b"],
+  ]);
 });

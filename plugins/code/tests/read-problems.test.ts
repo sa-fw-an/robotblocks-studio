@@ -27,8 +27,12 @@ test('code that is not a mouse call is refused, so nothing in it can run', () =>
   });
 });
 
-test('a sign outside the subset, like +, names its line', () => {
-  expect(problemOf(inStack('  await mouse.forward(1 + 2);')).line).toBe(2);
+test('a sign outside the subset, like +, names its line and only that sign', () => {
+  expect(problemOf(inStack('  await mouse.forward(1 + 2);'))).toEqual({
+    key: 'problems.unexpected',
+    line: 2,
+    marks: { text: '+' },
+  });
 });
 
 test('a method the code view does not know is named', () => {
