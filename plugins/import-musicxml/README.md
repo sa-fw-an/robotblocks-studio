@@ -36,8 +36,10 @@ None. Import Music's tool block is `import-song`'s.
 - **Staccato and dynamics** (`note-marks.ts`): a note whose `<articulations>` hold `<staccato/>`
   is staccato. A dynamics mark (ppp, pp, p, mp, mf, f, ff or fff), in a `<direction>` or in a
   note's `<notations>`, gives the volume the `import-song` service's `volumeOf` says to every note
-  of the part after it, in the file's order, until the next mark; one on a note holds from that
-  note on. Notes before the first mark play at music's starting volume. Import Music plays them in
+  of the part that starts at or after its time, until the next mark in time, so a mark in a second
+  voice after a `<backup>` counts from where it sits. A direction's `<offset>` moves its time; a
+  mark on a note counts from that note's start. Notes before the first mark play at music's
+  starting volume. Import Music plays them in
   `staccato` and `set-volume` blocks.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.

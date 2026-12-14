@@ -31,3 +31,24 @@ test('a dynamics mark on a note holds from that note on, and a mark no volume kn
 
   expect(notesOf(onePart([music]))).toEqual(['C4 0 1/4 volume 65', 'D4 1/4 1/4 volume 65']);
 });
+
+test('dynamics marks count from their time, not from where the file writes them', () => {
+  const voiceOne = note('C4', 1) + dynamics('f') + note('D4', 1);
+  const voiceTwo = '<backup><duration>2</duration></backup>' + dynamics('p') + note('E3', 2);
+
+  expect(notesOf(onePart([voiceOne + voiceTwo]))).toEqual([
+    'C4 0 1/4 volume 30',
+    'D4 1/4 1/4 volume 65',
+    'E3 0 1/2 volume 30',
+  ]);
+});
+
+test('a dynamics direction with an offset starts where the offset puts it', () => {
+  const later =
+    '<direction><direction-type><dynamics><f/></dynamics></direction-type><offset>1</offset></direction>';
+
+  expect(notesOf(onePart([later + note('C4', 1) + note('D4', 1)]))).toEqual([
+    'C4 0 1/4',
+    'D4 1/4 1/4 volume 65',
+  ]);
+});

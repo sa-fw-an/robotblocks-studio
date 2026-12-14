@@ -110,9 +110,7 @@ function playGraces(reading: PartReading, mainLength: Fraction): Fraction {
   let start = reading.at;
   waiting.graces.forEach((grace, index) => {
     const length = lengths[index] ?? NO_TIME;
-    for (const sound of grace.sounds) {
-      reading.music.notes.push({ start, length, ...sound, volume: reading.volume });
-    }
+    for (const sound of grace.sounds) reading.music.notes.push({ start, length, ...sound });
     start = addFractions(start, length);
   });
   return subtractFractions(start, reading.at);
@@ -140,13 +138,10 @@ export function readNote(reading: PartReading, note: Element): void {
   if (isSilent) return;
   const sound = noteSound(reading, note);
   if (sound === undefined) return;
-  // A dynamics mark written on the note holds from this note on.
-  reading.volume = dynamicsVolume(note, reading.tools) ?? reading.volume;
+  // A dynamics mark written on the note holds from this note's start on.
+  const volume = dynamicsVolume(note, reading.tools);
+  if (volume !== undefined) reading.volumeMarks.push({ at: reading.lastStart, volume });
   const played = { start: reading.lastStart, length: subtractFractions(length, reading.graceTime) };
-  const marks = {
-    isTiedToNext: isTiedOn(note),
-    isStaccato: isStaccato(note),
-    volume: reading.volume,
-  };
+  const marks = { isTiedToNext: isTiedOn(note), isStaccato: isStaccato(note) };
   reading.music.notes.push({ ...played, ...sound, ...marks });
 }

@@ -14,6 +14,7 @@ import type {
 } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
 import { dynamicsVolume } from './note-marks';
+import type { VolumeMark } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
@@ -57,8 +58,10 @@ export type PartReading = {
   // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
   graceTime: Fraction;
   graces: WaitingGraces | undefined;
-  // The volume of the last dynamics mark, which every note after it plays at, in the file's order.
+  // The volume the measure starts at: the last dynamics mark in time of the measures before.
   volume: number | undefined;
+  // The dynamics marks of the measure being read, each at its time.
+  volumeMarks: VolumeMark[];
   music: MeasureMusic;
 };
 
@@ -142,9 +145,17 @@ function readTempo(reading: PartReading, element: Element): void {
   reading.music.changes.push({ at: reading.at, kind: 'tempo', quartersPerMinute: tempo });
 }
 
-// A dynamics mark holds until the next one, from measure to measure.
+// `<offset>` places a direction this many divisions after (or before) where the measure has got to.
+function directionTime(reading: PartReading, direction: Element): Fraction {
+  const offset = childNumber(direction, 'offset') ?? 0;
+  const shift = wholeNotes(reading, Math.abs(offset));
+  return offset < 0 ? subtractFractions(reading.at, shift) : addFractions(reading.at, shift);
+}
+
 function readDynamics(reading: PartReading, direction: Element): void {
-  reading.volume = dynamicsVolume(direction, reading.tools) ?? reading.volume;
+  const volume = dynamicsVolume(direction, reading.tools);
+  if (volume === undefined) return;
+  reading.volumeMarks.push({ at: directionTime(reading, direction), volume });
 }
 
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
