@@ -1,0 +1,87 @@
+{
+  "title": "Planet",
+  "description": "Share projects online, and find, open and remix what others share.",
+  "checking": "Asking the server…",
+  "tryAgain": "Try again",
+  "publish": "Publish this project…",
+  "screens": {
+    "explore": "Explore",
+    "mine": "My projects"
+  },
+  "find": {
+    "words": "Words",
+    "tag": "Tag",
+    "order": "Order",
+    "newest": "Newest",
+    "remixed": "Most remixed",
+    "go": "Find",
+    "more": "Show more"
+  },
+  "card": {
+    "open": "Open",
+    "remix": "Remix",
+    "report": "Report…",
+    "tags": "Tags",
+    "remixes": "Remixes: {count}",
+    "noPicture": "No picture",
+    "pictureAlt": "The stage of “{title}”"
+  },
+  "mineList": {
+    "empty": "The projects you publish from this browser show here.",
+    "open": "Open",
+    "update": "Update with this project…",
+    "delete": "Delete…"
+  },
+  "publishDialog": {
+    "title": "Publish to Planet",
+    "updateTitle": "Update on Planet",
+    "name": "Title",
+    "description": "Description",
+    "tags": "Tags, split by spaces",
+    "remixOf": "This is a remix of “{title}”.",
+    "makingPicture": "Making a picture of the stage…",
+    "picture": "What the stage shows at the end of the project.",
+    "pictureAlt": "The stage at the end of the project",
+    "noPicture": "It is shared with no picture.",
+    "keyNote": "Only this browser can update or delete it later. If this site's data is cleared, or you use another browser, nobody can.",
+    "publish": "Publish",
+    "update": "Update",
+    "cancel": "Cancel"
+  },
+  "reportDialog": {
+    "title": "Report this project?",
+    "body": "Report “{title}” if it is unkind or unsafe. After a few reports it is hidden until someone checks it.",
+    "confirm": "Report",
+    "cancel": "Cancel"
+  },
+  "deleteDialog": {
+    "title": "Delete from Planet?",
+    "body": "“{title}” is taken off Planet for everyone. Your own copy stays in My projects in Settings.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "done": {
+    "working": "Working…",
+    "found": "Here are the projects found.",
+    "foundNone": "No projects found.",
+    "opened": "Opened.",
+    "remixOpened": "Opened as your remix. Change it, then publish it.",
+    "published": "Published. It is in My projects.",
+    "updated": "Updated on Planet.",
+    "deleted": "Deleted from Planet.",
+    "reported": "Reported. Thank you."
+  },
+  "problems": {
+    "noAnswer": "The server does not answer. Try again in a moment.",
+    "tooMany": "Too many at once. Wait a while, then try again.",
+    "wrongKey": "This browser can't change that project.",
+    "notFound": "That project is not on Planet any more.",
+    "badTitle": "Give it a title of up to 80 letters.",
+    "badDescription": "Keep the description to 1000 letters.",
+    "badTags": "Use up to 5 tags. Each is one word of letters, numbers or dashes.",
+    "badFile": "The project is too big to share. Try it with fewer sounds or pictures.",
+    "badThumbnail": "The picture of the stage is too big.",
+    "other": "Something went wrong on the server. Try again.",
+    "planetFull": "Planet is full for now. Ask whoever runs the server to make room."
+  }
+}
