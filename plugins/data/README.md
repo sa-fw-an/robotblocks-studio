@@ -29,6 +29,8 @@ How they behave:
 ## Needs
 
 - `logic`: the `show` blocks print through logic's `print` service.
+- Optional `turtle`: its `drivenStack` says whose heap to use, so inside ensemble's `as-thread`
+  the heap blocks use the named turtle's heap.
 
 ## Services it gives
 

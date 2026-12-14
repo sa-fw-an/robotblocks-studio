@@ -90,6 +90,18 @@ test('avatar dresses the home stack’s turtle when the thread runs another stac
   expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s1']);
 });
 
+test('avatar inside as-thread dresses the turtle this thread drives', async () => {
+  const world = await preparedMedia();
+  const picture = pictureOf(world);
+  const drivingS2 = { drivenStack: () => 's2' };
+  const service = (name: string) => (name === 'turtle' ? drivingS2 : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(costumeBlock, ctx, { size: 55, picture: picture as never });
+
+  expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s2']);
+});
+
 test('avatar only dresses the turtle: the turtle plugin puts it on the stage, not avatar', async () => {
   const world = await preparedMedia({ turtle: undefined });
 
