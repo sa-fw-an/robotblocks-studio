@@ -16,6 +16,16 @@ env:
   NODE_OPTIONS: --max-old-space-size=6144
 
 jobs:
+  # main only takes releases, so its pull requests must come from this repo's develop.
+  from-develop:
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "Pull requests into main must come from develop. Open this one into develop."
+          exit 1
+
   commits:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
