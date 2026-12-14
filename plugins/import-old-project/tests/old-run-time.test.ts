@@ -124,3 +124,20 @@ test('the old LEGO bricks block opens our Lego Scanner, with its pitch blocks in
   expect(project.blocks.b0).toEqual({ name: 'lego-scanner.lego-scanner', inside: { do: 'b1' } });
   expect(project.blocks.b1?.name).toBe('music.pitch');
 });
+
+test('the old note to frequency gives the hertz of its name and octave, as our pitch to hertz does', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['print', {}], 0, 0, [0, 2, null]],
+    [2, ['tofrequency', {}], 0, 0, [1, 3, 4]],
+    [3, ['notename', { value: 'G' }], 0, 0, [2]],
+    [4, ['number', { value: 5 }], 0, 0, [2]],
+  ];
+
+  const { project } = await openAsProject('to-frequency.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b2).toEqual({
+    name: 'music.pitch-to-hertz',
+    slots: { pitch: { name: 'G', octave: 5 } },
+  });
+});

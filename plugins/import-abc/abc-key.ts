@@ -4,8 +4,8 @@ type SongKey = { tonic: string; mode: string };
 /** A key signature: the key it names (none for `K:none`) and the sharps (1) or flats (-1) it gives each capital letter. */
 export type Signature = { key: SongKey | undefined; alters: Record<string, number> };
 
-/** What a `K:` field says: its signature and whether the staff is a drum staff, each only when it says so. */
-export type KeyField = { signature?: Signature; isDrums?: boolean };
+/** What a `K:` field says: its signature, whether the staff is a drum staff, and its clef's octave shift, each only when it says so. */
+export type KeyField = { signature?: Signature; isDrums?: boolean; octaveShift?: number };
 
 // ABC names a mode by its first three letters, any case; `m` alone is minor. Each mode's
 // signature is its tonic's major one moved this many fifths: D dorian has C major's (-2).
@@ -103,6 +103,15 @@ export function readIsDrums(words: readonly string[]): boolean | undefined {
   return clef === 'perc' || clef.startsWith('clef=perc');
 }
 
+/** How many octaves a `K:` or `V:` field's clef moves each written note: `clef=treble-8` sounds an
+ * octave lower, `clef=bass+8` an octave higher, any other clef 0. Undefined when it names no clef. */
+export function readOctaveShift(words: readonly string[]): number | undefined {
+  const clef = words.find((word) => word.startsWith('clef='));
+  if (clef === undefined) return undefined;
+  if (clef.endsWith('-8')) return -1;
+  return clef.endsWith('+8') ? 1 : 0;
+}
+
 /** Reads a `K:` field, like `K:Bb dorian clef=bass` or `K:D exp ^f ^c`. */
 export function readKeyField(value: string): KeyField {
   const words = value
@@ -111,8 +120,10 @@ export function readKeyField(value: string): KeyField {
     .filter((word) => word !== '');
   const signature = withAccidentals(readSignature(words), words);
   const isDrums = readIsDrums(words);
+  const octaveShift = readOctaveShift(words);
   return {
     ...(signature === undefined ? {} : { signature }),
     ...(isDrums === undefined ? {} : { isDrums }),
+    ...(octaveShift === undefined ? {} : { octaveShift }),
   };
 }

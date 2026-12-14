@@ -71,7 +71,10 @@ export function WrittenStaff(props: WrittenStaffProps) {
   const { clef, range } = plan;
   const tempoWords = (tempo: number) =>
     labels.words('tempoMark').replace('{bpm}', String(Math.round(tempo)));
-  const signatures = hasTempo ? { clef, range, tempoWords } : { clef, range };
+  const { meterNumbers } = labels;
+  const signatures = hasTempo
+    ? { clef, range, meterNumbers, tempoWords }
+    : { clef, range, meterNumbers };
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
       <StaffFrame clef={clef} range={range} barLines={barLines} width={width} labels={labels} />

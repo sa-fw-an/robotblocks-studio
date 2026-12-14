@@ -9,6 +9,7 @@ import { timeX } from '../timeline';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
 import { drawnPlace } from './drawn-place';
+import { meterNumbers } from './fake-score';
 
 afterEach(cleanup);
 
@@ -16,7 +17,7 @@ const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifth
 const D_MAJOR: ScoreKey = { tonic: { step: 'D', alter: 0 }, mode: 'major', fifths: 2 };
 const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
 const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
-const LABELS = { words: (key: string) => key, threadName: '' };
+const LABELS = { words: (key: string) => key, threadName: '', meterNumbers };
 // The gap an accidental leaves before its head, as the heads draw it.
 const ACCIDENTAL_GAP = 11;
 
@@ -87,4 +88,14 @@ test("on a grand staff the opening tempo mark starts inside the timeline, not un
   const tempo = document.querySelector('.live-score-tempo');
   expect(plan.clef).toBe('grand');
   expect(Number(tempo?.getAttribute('x'))).toBeGreaterThanOrEqual(0);
+});
+
+test("2 beats of 3/8 show as a 6/8 time signature, by the score service's rule", () => {
+  const sixEight = { beatsPerBar: 2, beatValue: makeFraction(3, 8) };
+  const measures = [{ notes: [wholeNote(0)] }];
+
+  drawStaff({ name: '', clef: 'treble', key: C_MAJOR, meter: sixEight, measures });
+
+  const numbers = [...document.querySelectorAll('.live-score-time')];
+  expect(numbers.map((number) => number.textContent)).toEqual(['6', '8']);
 });

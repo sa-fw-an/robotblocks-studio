@@ -26,6 +26,9 @@ function changeBlock(change: SongChange): NewBlock {
       change.beatValue.bottom === 1 ? change.beatValue.top : fractionToText(change.beatValue);
     return { name: 'music.set-meter', slots: { beats: change.beats, value } };
   }
+  if (change.kind === 'pickup') {
+    return { name: 'music.pickup', slots: { length: fractionToText(change.length) } };
+  }
   return { name: 'music.set-key', slots: { key: change.key.tonic, mode: change.key.mode } };
 }
 

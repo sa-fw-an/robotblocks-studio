@@ -4,23 +4,16 @@ import { expect, test } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so its need is a stand-in.
-const musicStandIn = {
-  info: {
-    name: 'music',
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-    needs: [],
-  },
-  load: () => Promise.resolve({}),
-};
+// A plugin's tests may not import another plugin, so each need is an empty stand-in.
+function standIn(name: string) {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve({}) };
+}
 
 function startWithOnlyItsNeeds() {
   return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, musicStandIn],
-    chosen: [info.name],
+    catalog: [standIn('music'), standIn('score'), { info, load: () => Promise.resolve(contents) }],
+    chosen: ['music', 'score', info.name],
     base: makeBaseStandIns(),
     reportError: (error) => {
       throw error;

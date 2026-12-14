@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ScoreKey, ScoreMeter } from '../../score/services';
+import type { MeterNumbers, ScoreKey, ScoreMeter } from '../../score/services';
 import type { BarLine } from '../bars';
 import { SIGN_WIDTH, TIME_GAP, TIME_WIDTH } from '../change-room';
 import { keyChangeSigns } from '../key-signature-signs';
@@ -17,8 +17,13 @@ const TEMPO_ABOVE = 16;
 // A change in the middle of a bar ends just before its note's accidental.
 const BEFORE_NOTE = 14;
 
-/** What a staff's signatures need: its clef and steps, and how a tempo reads, like "♩ = 90"; no tempo when another staff of the thread shows it. */
-type SignatureProps = { clef: Clef; range: StaffRange; tempoWords?: (tempo: number) => string };
+/** What a staff's signatures need: its clef and steps, the score service's rule for a time signature's numbers, and how a tempo reads, like "♩ = 90"; no tempo when another staff of the thread shows it. */
+type SignatureProps = {
+  clef: Clef;
+  range: StaffRange;
+  meterNumbers: MeterNumbers;
+  tempoWords?: (tempo: number) => string;
+};
 
 // A grand staff writes its key on both staves, one above the other.
 function keySignsByStaff(from: ScoreKey, to: ScoreKey | undefined, clef: Clef): KeySign[][] {
@@ -42,15 +47,15 @@ function KeySigns({ signs, x, range }: { signs: KeySign[]; x: number; range: Sta
 function TimeSignature({
   meter,
   x,
-  clef,
-  range,
+  props,
 }: {
   meter: ScoreMeter;
   x: number;
-  clef: Clef;
-  range: StaffRange;
+  props: SignatureProps;
 }) {
-  const numbers = [String(meter.beatsPerBar), String(meter.beatValue.bottom)];
+  const { clef, range } = props;
+  const { top, bottom } = props.meterNumbers(meter);
+  const numbers = [String(top), String(bottom)];
   return timeNumberFeet(clef, range).flatMap((feet) =>
     [feet.top, feet.bottom].map((foot, index) => (
       <text
@@ -96,7 +101,7 @@ function Signatures({ change, props }: { change: ChangeProps; props: SignaturePr
         <KeySigns key={index} signs={signs} x={change.x} range={range} />
       ))}
       {change.meter !== undefined && (
-        <TimeSignature meter={change.meter} x={meterX + TIME_WIDTH / 2} clef={clef} range={range} />
+        <TimeSignature meter={change.meter} x={meterX + TIME_WIDTH / 2} props={props} />
       )}
       {change.tempo !== undefined && <TempoMark tempo={change.tempo} x={change.x} props={props} />}
     </g>

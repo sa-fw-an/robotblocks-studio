@@ -2,7 +2,13 @@ import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
-import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
+import {
+  copyToClipboard,
+  deleteBlocks,
+  duplicateBlocks,
+  pasteClipboard,
+  takeOutJustThis,
+} from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { pluginIcon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
@@ -60,6 +66,10 @@ function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
 
+function takeOut({ editor, block }: MenuFor): void {
+  takeOutJustThis(editor, block);
+}
+
 function findBlockOf(editor: BlockEditor) {
   return (name: string) => editor.findLook(name)?.definition;
 }
@@ -98,6 +108,7 @@ const BLOCK_MENU: readonly MenuEntry[] = [
     isShown: hasBlockBelow,
     act: duplicateJustThis,
   },
+  { words: 'editor.takeOutJustThis', icon: 'popOut', isShown: hasBlockBelow, act: takeOut },
   { words: 'editor.copy', icon: 'copy', isShown: isRealBlock, act: copy },
   { words: 'editor.delete', icon: 'trash', isShown: always, act: deleteJustThis },
   { words: 'editor.collapse', icon: 'rollUp', isShown: canCollapseBlock, act: collapseBlock },

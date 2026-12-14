@@ -26,6 +26,7 @@ export type ReaderTools = Pick<
   | 'writtenPitch'
   | 'drumOnStaff'
   | 'drumOf'
+  | 'drumOfKeyAt'
   | 'instrumentOf'
   | 'playOrder'
   | 'graceLengths'
