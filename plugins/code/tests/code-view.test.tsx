@@ -18,22 +18,22 @@ const SQUARE = makeProject(
   ['b1'],
 );
 
-// A line's button is named by its code; the indent in front doesn't count.
-function lineButton(code: string): HTMLElement | undefined {
-  return screen.getAllByRole('button').find((button) => button.textContent.trim() === code);
+// A line is named by its code; the indent in front doesn't count.
+function codeLine(code: string): HTMLElement | undefined {
+  return screen.getAllByRole('option').find((line) => line.textContent.trim() === code);
 }
 
 test('the tool shows each block of the project as a line of code', async () => {
   await showCode(SQUARE);
 
-  expect(lineButton('await mouse.forward(100);')).toBeTruthy();
-  expect(lineButton('for (let i = 0; i < 4; i++) {')).toBeTruthy();
+  expect(codeLine('await mouse.forward(100);')).toBeTruthy();
+  expect(codeLine('for (let i = 0; i < 4; i++) {')).toBeTruthy();
 });
 
 test('a click on a line shows its block in the editor', async () => {
   const { record } = await showCode(SQUARE);
 
-  const line = lineButton('await mouse.right(90);');
+  const line = codeLine('await mouse.right(90);');
   if (line !== undefined) fireEvent.click(line);
 
   expect(record.shown).toEqual(['b3']);
@@ -44,8 +44,8 @@ test('the code follows a change to the project', async () => {
 
   await changeProject(makeProject({ b1: { name: 'turtle.pen-up' } }, ['b1']));
 
-  expect(lineButton('await mouse.penUp();')).toBeTruthy();
-  expect(lineButton('await mouse.forward(100);')).toBeUndefined();
+  expect(codeLine('await mouse.penUp();')).toBeTruthy();
+  expect(codeLine('await mouse.forward(100);')).toBeUndefined();
 });
 
 test('with no stacks the tool says there is nothing to show', async () => {
@@ -68,4 +68,35 @@ test('Copy code puts the whole code on the clipboard and says so', async () => {
     'async function stack1(mouse) {\n  await mouse.clear();\n}\n',
   );
   expect(record.said).toEqual(['Code copied.']);
+});
+
+test('the code is one tab stop, not one for each line', async () => {
+  await showCode(SQUARE);
+
+  const tabStops = screen.getAllByRole('option').filter((line) => line.tabIndex === 0);
+
+  expect(tabStops).toHaveLength(1);
+});
+
+test('the arrow keys move between lines, and Enter shows the block of the line', async () => {
+  const { record } = await showCode(SQUARE);
+  const list = screen.getByRole('listbox', { name: 'Code, one line per block' });
+
+  fireEvent.keyDown(list, { key: 'ArrowDown' });
+  fireEvent.keyDown(list, { key: 'ArrowDown' });
+  fireEvent.keyDown(list, { key: 'Enter' });
+
+  expect(document.activeElement?.textContent.trim()).toBe('await mouse.forward(100);');
+  expect(record.shown).toEqual(['b2']);
+});
+
+test('the code is written again only when the project changes, not each time the tool draws', async () => {
+  const { record } = await showCode(SQUARE);
+  const readsBefore = record.reads;
+
+  fireEvent.keyDown(screen.getByRole('listbox'), { key: 'End' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  expect(record.reads).toBe(readsBefore);
 });

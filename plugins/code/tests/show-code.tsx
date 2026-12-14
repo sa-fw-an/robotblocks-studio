@@ -13,6 +13,8 @@ type CodeRecord = {
   said: string[];
   applied: EditStep[];
   unsavedWork: boolean[];
+  // How many times the tool read the project.
+  reads: number;
 };
 
 function findEnglish(fullKey: string): string {
@@ -37,7 +39,7 @@ function fakeWindow(record: CodeRecord): ToolWindow {
 
 /** Shows the Code tool on a project, and gives a way to change the project as the Program would. */
 export async function showCode(project: Project) {
-  const record: CodeRecord = { shown: [], said: [], applied: [], unsavedWork: [] };
+  const record: CodeRecord = { shown: [], said: [], applied: [], unsavedWork: [], reads: 0 };
   const shown = { project };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -46,7 +48,10 @@ export async function showCode(project: Project) {
   base.notify = (notification) => record.said.push(notification.words);
   base.program = {
     ...base.program,
-    read: () => shown.project,
+    read: () => {
+      record.reads += 1;
+      return shown.project;
+    },
     apply: (step) => record.applied.push(step),
   };
   const kernel = await startPlugins({

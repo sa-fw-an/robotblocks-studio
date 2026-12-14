@@ -31,5 +31,6 @@
   },
   "blocksChanged": "The blocks changed while you edited the code. Making blocks now would undo that change.",
   "loadNewCode": "Load the new code",
-  "replaceAnyway": "Replace the blocks anyway"
+  "replaceAnyway": "Replace the blocks anyway",
+  "codeLabel": "Code, one line per block"
 }

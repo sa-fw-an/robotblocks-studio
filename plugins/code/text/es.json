@@ -31,5 +31,6 @@
   },
   "blocksChanged": "Los bloques cambiaron mientras editabas el código. Crear bloques ahora desharía ese cambio.",
   "loadNewCode": "Cargar el código nuevo",
-  "replaceAnyway": "Reemplazar los bloques de todos modos"
+  "replaceAnyway": "Reemplazar los bloques de todos modos",
+  "codeLabel": "Código, una línea por bloque"
 }

@@ -16,16 +16,18 @@ test('the Code tool shows the blocks as code, makes edited code into blocks, and
 }) => {
   const tool = await openTool(page, 'Code');
   await openExample(page, 'Turtle Graphics forward');
-  const code = tool.locator('pre');
+  const code = tool.getByRole('listbox', { name: 'Code, one line per block' });
   await expect(code).toContainText("await mouse.start('', async () => {");
-  await code.getByRole('button', { name: /await mouse\.forward\(100\);/ }).click();
+  await code.getByRole('option', { name: /await mouse\.forward\(100\);/ }).click();
   await expect(workspaceBlocks(page)).toHaveCount(2);
 
   await tool.getByRole('button', { name: 'Edit code' }).click();
   await tool.getByRole('textbox', { name: 'Code to make into blocks' }).fill(SQUARE);
   await tool.getByRole('button', { name: 'Make blocks' }).click();
   await expect(workspaceBlocks(page)).toHaveCount(4);
-  await expect(tool.locator('pre')).toContainText('for (let i = 0; i < 4; i++) {');
+  await expect(tool.getByRole('listbox', { name: 'Code, one line per block' })).toContainText(
+    'for (let i = 0; i < 4; i++) {',
+  );
 
   await tool.getByRole('button', { name: 'Edit code' }).press('ControlOrMeta+z');
   await expect(workspaceBlocks(page)).toHaveCount(2);
