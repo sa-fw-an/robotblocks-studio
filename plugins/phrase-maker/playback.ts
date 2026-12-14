@@ -5,16 +5,15 @@ import type { SoundService } from '../sound/services';
 import { hertzOfRow } from './grid';
 import type { Grid, GridColumn, GridRow } from './grid';
 
-// The preview plays at the project's tempo, in quarter notes a minute, with music's default instrument.
+// The preview plays at the project's tempo, in quarter notes a minute.
 const BEATS_PER_WHOLE_NOTE = 4;
 const SECONDS_PER_MINUTE = 60;
-const INSTRUMENT = 'sound.electronic-synth';
 const VOLUME = 50;
 const CHANNEL = 'phrase-maker';
 const MILLISECONDS_PER_SECOND = 1000;
 
-/** What the preview plays with: the sound service, and music's reader for the pitch rows' names. */
-export type Voice = { sound: SoundService; pitches: MusicPitchesService };
+/** What the preview plays with: the sound service, music's reader for the pitch rows' names, and the instrument for the pitch rows, by full name. */
+export type Voice = { sound: SoundService; pitches: MusicPitchesService; instrument: string };
 
 /** A preview that is playing. `stop` ends it early. */
 export type Playing = { stop(): void };
@@ -38,7 +37,8 @@ export function playRow(voice: Voice, row: GridRow, seconds: number): void {
   }
   const hz = hertzOfRow(row, pitches);
   if (hz === undefined) return;
-  sound.playNow({ channel: CHANNEL, instrument: INSTRUMENT, hz, length: seconds, volume: VOLUME });
+  const { instrument } = voice;
+  sound.playNow({ channel: CHANNEL, instrument, hz, length: seconds, volume: VOLUME });
 }
 
 /** When each column starts, in seconds from the first one, and last of all when the last one ends. */
