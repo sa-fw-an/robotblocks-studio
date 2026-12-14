@@ -33,7 +33,7 @@
 }
 
 /* A touch screen has no hover, and a tip near the edge would stick out of the page; the label stays for screen readers. */
-.rbs-window[data-phone-view] .rbs-icon-button[data-tip]::after {
+.rbs-window[data-phone-view] :is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
   display: none;
 }
 
