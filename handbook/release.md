@@ -42,7 +42,7 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
 4. Open a pull request from the release branch into `develop`. Merge it once CI passes.
 
-5. Open a pull request from `develop` into `main`. CI runs every check and the browser tests. Merge it once all pass, with a plain merge. When CI passes on `main`, the Deploy workflow puts the app online on GitHub Pages.
+5. Open a pull request from `develop` into `main`. CI runs every check and the browser tests. Merge it once all pass, with a plain merge. When everything passes on `main`, CI puts the app online on GitHub Pages.
 
 6. Tag `main`, with one line that says what the release brings, and push the tag:
 
