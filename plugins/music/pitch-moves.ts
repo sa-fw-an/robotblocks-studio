@@ -1,4 +1,5 @@
 import type { ChordNote } from './chords';
+import { edoPitchAt, edoStepsPerOctave } from './edo-steps';
 import type { Inversion } from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -14,6 +15,7 @@ import {
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { pitchAtPlace, placeOnScale } from './scale-places';
+import { edoStepsOfPitch } from './tuned-hertz';
 import {
   intervalInScale,
   scaleStepsBetween,
@@ -74,11 +76,26 @@ function scalarInvertPitch(pitch: PitchValue, center: number, tuning: Tuning): P
   return pitchAtPlace(mirrored, styleOf(pitch), tuning);
 }
 
-// Even mirrors around the center; odd around the half step above it; scalar by steps of the scale.
+// Each step is named by its letter, so in 19 steps do♯ mirrored around do is do♭, not ti.
+function edoInvertPitch(
+  pitch: PitchValue,
+  inversion: Inversion,
+  tuning: Tuning,
+  stepsPerOctave: number,
+): PitchValue {
+  const steps = edoStepsOfPitch(pitch, tuning, stepsPerOctave);
+  const center = edoStepsOfPitch(inversion.centerPitch, tuning, stepsPerOctave);
+  const mirrored = inversion.style === 'even' ? 2 * center - steps : 2 * center + 1 - steps;
+  return edoPitchAt(mirrored, styleOf(pitch), tuning, stepsPerOctave);
+}
+
+// Even mirrors around the center; odd around the half step (or the temperament's step) above it; scalar by steps of the scale.
 /** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
 export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
   const { center, style } = inversion;
   if (style === 'scalar') return scalarInvertPitch(pitch, center, tuning);
+  const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
+  if (stepsPerOctave !== undefined) return edoInvertPitch(pitch, inversion, tuning, stepsPerOctave);
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
   const mirrored = style === 'even' ? 2 * center - semitone : 2 * center + 1 - semitone;
