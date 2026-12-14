@@ -18,7 +18,7 @@ partOne = {
 }
 
 partTwo = {
-  \clef "bass_8"
+  \clef "bass"
   \key bes \major
   \time 3/4
   bes,2. |
