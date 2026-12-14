@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { ExporterDefinition } from '@rbs/plugin-api';
+import { openPlayerPage } from './open-page';
 
 // The app builds the play-only page and puts the project in it as data.
 const HTML_EXPORTER: ExporterDefinition = {
@@ -10,4 +11,13 @@ const HTML_EXPORTER: ExporterDefinition = {
   run: (_project, ctx) => ctx.playerPage(),
 };
 
-export default definePlugin({ exporters: [HTML_EXPORTER] });
+// A page this plugin saved opens again as its project.
+export default definePlugin({
+  exporters: [HTML_EXPORTER],
+  start(api) {
+    api.files.addOpener({
+      extensions: ['.html'],
+      open: (file) => openPlayerPage(file, (added) => api.assets.store(added)),
+    });
+  },
+});

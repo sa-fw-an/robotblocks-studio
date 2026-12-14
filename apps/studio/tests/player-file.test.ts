@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { makeEmptyProject } from '@rbs/program';
 import type { ProjectAsset } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { openPlayerPage } from '../../../plugins/export-html/open-page';
 import { makeEmbeddedAssets } from '../src/player/embedded-assets';
 import {
   PROJECT_ELEMENT_ID,
@@ -83,4 +84,15 @@ test('an exported page holds the added pictures and sounds, and the page reads t
   expect(await pageAssets.read(picture)).toEqual(bytes);
   expect(await pageAssets.read(lacking)).toBeUndefined();
   expect(readProjectBack(page)).toEqual(project);
+});
+
+test('the exported page opens again as the same project in the HTML plugin', async () => {
+  const project = makeProject('Song');
+  const bytes = new TextEncoder().encode(fillPlayerPage(PAGE, project, NO_FILES));
+
+  const opened = await openPlayerPage({ name: 'Song.html', bytes }, () =>
+    Promise.reject(new Error()),
+  );
+
+  expect(opened).toEqual({ kind: 'project', text: JSON.stringify(project) });
 });

@@ -1,5 +1,6 @@
 {
   "title": "Página web",
-  "description": "Guarda tu proyecto como una sola página web que lo reproduce, sin editor y sin instalar nada.",
-  "label": "Página web que lo reproduce (HTML)"
+  "description": "Guarda tu proyecto como una sola página web que lo reproduce, sin editor y sin instalar nada, y vuelve a abrir esa página como su proyecto.",
+  "label": "Página web que lo reproduce (HTML)",
+  "notOurPage": "Esa página web no contiene ningún proyecto. Abre una página que esta aplicación guardó con Exportar."
 }
