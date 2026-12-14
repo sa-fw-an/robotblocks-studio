@@ -81,6 +81,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
 function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
   thread.pitchBeforeLast = thread.lastPitch;
   thread.lastPitch = built.firstPitch ?? thread.lastPitch;
+  thread.lastHz = built.pitches[0]?.hz ?? thread.lastHz;
   thread.writtenBeforeLast = thread.lastWrittenPitch;
   thread.lastWrittenPitch = built.firstWrittenPitch ?? thread.lastWrittenPitch;
   if (built.namedPitches.length > 0) thread.lastNotePitches = built.namedPitches;

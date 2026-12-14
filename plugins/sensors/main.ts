@@ -13,6 +13,9 @@ import mouseYBlock from './blocks/mouse-y';
 import mouseDownBlock from './blocks/mouse-down';
 import timeBlock from './blocks/time';
 import pixelColorBlock from './blocks/pixel-color';
+import pixelRedBlock from './blocks/pixel-red';
+import pixelGreenBlock from './blocks/pixel-green';
+import pixelBlueBlock from './blocks/pixel-blue';
 import askBlock from './blocks/ask';
 import answerBlock from './blocks/answer';
 import { AskBox } from './ask-box';
@@ -40,6 +43,9 @@ export default definePlugin({
     mouseDownBlock,
     timeBlock,
     pixelColorBlock,
+    pixelRedBlock,
+    pixelGreenBlock,
+    pixelBlueBlock,
     askBlock,
     answerBlock,
   ],

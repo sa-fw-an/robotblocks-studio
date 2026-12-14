@@ -14,13 +14,14 @@ const FIELD_OF_BLOCK: Record<string, string> = {
   'music.bar-count': 'music.bar',
 };
 
-// Logic keeps each variable by its name key: trimmed, then lowercase.
+// Logic keeps each variable by its name key: trimmed, each run of spaces as one, then lowercase.
 function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefined {
   const block = project.blocks[valueBlock];
   if (block === undefined) return undefined;
   const name = block.slots?.name;
   if (block.name === 'logic.get' && typeof name === 'string') {
-    return { field: `logic.${name.trim().toLowerCase()}`, variableName: name };
+    const nameKey = name.trim().replace(/\s+/g, ' ').toLowerCase();
+    return { field: `logic.${nameKey}`, variableName: name };
   }
   return { field: FIELD_OF_BLOCK[block.name] ?? block.name };
 }

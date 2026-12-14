@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { toStagePoint } from '../pointer-watch';
 import type { StagePointerEvent, StagePointerService, StageSprite } from '../services';
-import { findPointer, movePointer, pressPointer, spriteAt } from '../stage-pointer';
+import { findPointer, leavePointer, movePointer, pressPointer, spriteAt } from '../stage-pointer';
 import { startStageWorld } from './stage-world';
 
 const TURTLE: StageSprite = {
@@ -52,15 +52,34 @@ test('a turtle is hit before a picture shown over it later', async () => {
   expect(spriteAt(world.stage.picture, { x: 300, y: 0 })).toBe('media.s1.1');
 });
 
-test('read gives where the pointer is and whether its button is down, or nothing off the stage', async () => {
+test('read gives where the pointer is and whether its button is down, or nothing before it came', async () => {
   const world = await startWithPointer();
   expect(world.pointerService.read()).toBeUndefined();
 
   pressPointer(world.pointer, world.stage.picture, { x: 5, y: 6 }, true);
 
   expect(world.pointerService.read()).toEqual({ at: { x: 5, y: 6 }, isDown: true });
-  movePointer(world.pointer, world.stage.picture, undefined);
-  expect(world.pointerService.read()).toBeUndefined();
+});
+
+test('leaving the stage keeps the last point but lets go of the button', async () => {
+  const world = await startWithPointer();
+  pressPointer(world.pointer, world.stage.picture, { x: 5, y: 6 }, true);
+
+  leavePointer(world.pointer);
+
+  expect(world.pointerService.read()).toEqual({ at: { x: 5, y: 6 }, isDown: false });
+});
+
+test('leaving the stage from over a sprite tells listeners it left the sprite', async () => {
+  const world = await startWithPointer();
+  movePointer(world.pointer, world.stage.picture, { x: 100, y: 0 });
+
+  leavePointer(world.pointer);
+
+  expect(world.heard.map((event) => [event.kind, event.sprite])).toEqual([
+    ['enterSprite', 'turtle.s1'],
+    ['leaveSprite', 'turtle.s1'],
+  ]);
 });
 
 test('moving onto a sprite and off it tells listeners it entered and left', async () => {
@@ -115,4 +134,21 @@ test('a clear pixel, or no stage on screen, gives the background colour', async 
   expect(world.pointerService.colorAt({ x: 0, y: 0 })).toEqual({ hue: 40, shade: 50, grey: 100 });
   world.pointer.readPixel = () => ({ red: 0, green: 0, blue: 0, alpha: 0 });
   expect(world.pointerService.colorAt({ x: 0, y: 0 })).toEqual({ hue: 40, shade: 50, grey: 100 });
+});
+
+test('a see-through pixel is blended with the background behind it', async () => {
+  const world = await startWithPointer();
+  world.service.setBackground(0, { hue: 0, shade: 100, grey: 0 });
+  world.showBooked();
+  world.pointer.readPixel = () => ({ red: 0, green: 0, blue: 0, alpha: 51 });
+
+  expect(world.pointerService.rgbAt({ x: 0, y: 0 })).toEqual({ red: 204, green: 204, blue: 204 });
+});
+
+test('a clear pixel gives the background in red, green and blue', async () => {
+  const world = await startWithPointer();
+  world.service.setBackground(0, { hue: 0, shade: 100, grey: 0 });
+  world.showBooked();
+
+  expect(world.pointerService.rgbAt({ x: 0, y: 0 })).toEqual({ red: 255, green: 255, blue: 255 });
 });
