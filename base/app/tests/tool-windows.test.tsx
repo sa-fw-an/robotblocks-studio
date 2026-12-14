@@ -279,3 +279,17 @@ test('opening an open tool from the Tools list keeps its view and work', async (
   expect(screen.getByText('keeper for b1')).toBeTruthy();
   expect(shown.toolStore.read()[0]?.openedFrom).toBe('b1');
 });
+
+test('a tool block clicked while the close question shows leaves the question as it was: Yes closes', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net', 'b1');
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+  shown.open('sea.net', 'b2');
+  // The question's Yes is the last Close button in the window.
+  const closeButtons = screen.getAllByRole('button', { name: 'Close' });
+  fireEvent.click(closeButtons[closeButtons.length - 1] ?? document.body);
+
+  expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
+});
