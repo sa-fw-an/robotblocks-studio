@@ -84,6 +84,9 @@ export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; f
 /** A time signature, like 3 beats of 1/4. */
 export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
 
+/** Gives the numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
+export type MeterNumbers = (meter: ScoreMeter) => { top: number; bottom: number };
+
 /** The pitches or the drums of one thread, as one staff. */
 export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
@@ -149,4 +152,6 @@ export type ScoreService = {
   placeDrum(instrument: string): ScoreDrum;
   /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
   keySignature(tonic: string, mode: string): ScoreKey;
+  /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
+  meterNumbers: MeterNumbers;
 };

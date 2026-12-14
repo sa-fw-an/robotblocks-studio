@@ -14,7 +14,8 @@ export default definePlugin({
       mimeType: 'text/vnd.abc',
       async run(project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-        return writeAbc(ctx.api.services.get<ScoreService>('score').read(project, render));
+        const scoreService = ctx.api.services.get<ScoreService>('score');
+        return writeAbc(scoreService.read(project, render), scoreService.meterNumbers);
       },
     },
   ],

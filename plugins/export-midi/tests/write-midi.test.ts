@@ -1,5 +1,6 @@
 import type { Booking, HeadlessRender, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { ScoreMeter } from '../../score/services';
 import { writeMidi } from '../write-midi';
 import type { StartTiming } from '../write-midi';
 import { readMidi } from './read-midi';
@@ -8,8 +9,12 @@ import { readMidi } from './read-midi';
 const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
 const MIDDLE_C_HZ = 261.6256;
 const A4_HZ = 440;
-// The score service gives each drum's key; a plugin's tests may not use another plugin, so this stands in.
+// The score service gives each drum's key and the meter rule; a plugin's tests may not use another plugin, so these stand in.
 const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
+const meterNumbers = (meter: ScoreMeter) => ({
+  top: meter.beatsPerBar * meter.beatValue.top,
+  bottom: meter.beatValue.bottom,
+});
 
 type TestNote = {
   thread?: number;
@@ -54,11 +59,13 @@ function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRend
 }
 
 function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
-  return readMidi(writeMidi(render(bookings, messages), START, [], drumKeyOf));
+  return readMidi(
+    writeMidi(render(bookings, messages), START, { keys: [], drumKeyOf, meterNumbers }),
+  );
 }
 
 test('the file is format 1 with 480 ticks to a quarter note, and starts with "MThd"', () => {
-  const bytes = writeMidi(render([note()]), START, [], drumKeyOf);
+  const bytes = writeMidi(render([note()]), START, { keys: [], drumKeyOf, meterNumbers });
   const file = readMidi(bytes);
 
   expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('MThd');
@@ -156,7 +163,7 @@ test('each key goes on its tick in the first track, flats as a negative byte and
     { seconds: 0, fifths: -2, isMinor: false },
     { seconds: 1, fifths: 0, isMinor: true },
   ];
-  const file = readMidi(writeMidi(render([note()]), START, keys, drumKeyOf));
+  const file = readMidi(writeMidi(render([note()]), START, { keys, drumKeyOf, meterNumbers }));
 
   expect(file.tracks[0]).toContainEqual({ tick: 0, bytes: [0xff, 0x59, 2, 0xfe, 0] });
   expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x59, 2, 0, 1] });

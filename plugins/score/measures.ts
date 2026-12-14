@@ -69,6 +69,11 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
   timeHeads(heads, event);
 }
 
+/** The numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
+export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number } {
+  return { top: meter.beatsPerBar * meter.beatValue.top, bottom: meter.beatValue.bottom };
+}
+
 /** How long one bar of a meter is, in whole notes. */
 export function barLengthOf(meter: ScoreMeter): Fraction {
   return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);

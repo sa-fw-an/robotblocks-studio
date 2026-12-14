@@ -1,6 +1,13 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { Score, ScoreDrum, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
+import type {
+  Score,
+  ScoreDrum,
+  ScoreKey,
+  ScoreMeter,
+  ScorePart,
+  WrittenNote,
+} from '../../score/services';
 import { writeAbc } from '../write-abc';
 
 const F_MAJOR: ScoreKey = { tonic: { step: 'F', alter: 0 }, mode: 'major', fifths: -1 };
@@ -10,6 +17,12 @@ function eighth(pitches: WrittenNote['pitches'], extra: Partial<WrittenNote> = {
   const value = makeFraction(1, 8);
   return { pitches, drums: [], value, dots: 0, length: value, isTiedToNext: false, ...extra };
 }
+
+// A plugin's tests may not use the score plugin's code, so its meter rule stands in here.
+const meterNumbers = (meter: ScoreMeter) => ({
+  top: meter.beatsPerBar * meter.beatValue.top,
+  bottom: meter.beatValue.bottom,
+});
 
 function scoreOf(part: Partial<ScorePart>): Score {
   const whole: ScorePart = {
@@ -32,7 +45,7 @@ test('the key gives B flat, so only a B natural needs a sign, and it lasts to th
     { notes: [eighth([B_NATURAL])] },
   ];
 
-  const text = writeAbc(scoreOf({ measures: bars }));
+  const text = writeAbc(scoreOf({ measures: bars }), meterNumbers);
 
   expect(text).toContain('B2 =B2 B2 | =B2 |]');
 });
@@ -45,7 +58,7 @@ test('a tuplet opens with its counts and a tie is a dash after the note', () => 
     eighth([B_FLAT], { tuplet: tuplet('last'), isTiedToNext: true }),
   ];
 
-  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }), meterNumbers);
 
   expect(text).toContain('(3:2:3B2 B2 B2-');
 });
@@ -55,7 +68,7 @@ test('a pitch two chords share is tied in the ABC file and the others are not', 
   const F5 = { step: 'F', alter: 0, octave: 5 };
   const notes = [eighth([B_FLAT, D5], { tiedPitches: [0] }), eighth([B_FLAT, F5])];
 
-  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }), meterNumbers);
 
   expect(text).toContain('[B-d]2 [Bf]2');
 });
@@ -63,13 +76,13 @@ test('a pitch two chords share is tied in the ABC file and the others are not', 
 test('a single pitch tied on its own to a chord is tied after its length', () => {
   const notes = [eighth([B_FLAT], { tiedPitches: [0] }), eighth([B_FLAT])];
 
-  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }), meterNumbers);
 
   expect(text).toContain('B2- B2');
 });
 
 test('the header names the voice, its clef and the key, and % in a title cannot start a comment', () => {
-  const text = writeAbc(scoreOf({ measures: [{ notes: [eighth([])] }] }));
+  const text = writeAbc(scoreOf({ measures: [{ notes: [eighth([])] }] }), meterNumbers);
 
   expect(text.split('\n').slice(0, 6)).toEqual([
     'X:1',
@@ -95,7 +108,10 @@ const GONG: ScoreDrum = {
 test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
   const barRest = eighth([], { value: makeFraction(1, 1), length: makeFraction(1, 1) });
 
-  const text = writeAbc(scoreOf({ measures: [{ notes: [{ ...barRest, isWholeBarRest: true }] }] }));
+  const text = writeAbc(
+    scoreOf({ measures: [{ notes: [{ ...barRest, isWholeBarRest: true }] }] }),
+    meterNumbers,
+  );
 
   expect(text).toContain('Z |]');
 });
@@ -103,7 +119,7 @@ test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
 test('a percussion line has one staff line and names its sound above the note where it changes', () => {
   const notes = [eighth([], { drums: [GONG] }), eighth([], { drums: [GONG] })];
 
-  const text = writeAbc(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }));
+  const text = writeAbc(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }), meterNumbers);
 
   expect(text).toContain('V:1 clef=perc stafflines=1 name="Fox"');
   expect(text).toContain('"^gong"B2 B2');

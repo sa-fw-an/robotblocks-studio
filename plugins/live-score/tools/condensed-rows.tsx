@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { HeardScore } from '../../score/services';
+import type { HeardScore, ScoreService } from '../../score/services';
 import type { BarLine } from '../bars';
 import { planCondensedScore } from '../condensed-score';
 import type { CondensedGrandStaff } from '../condensed-score';
@@ -27,7 +27,8 @@ type GrandRowProps = {
 // The grand staff takes its bar lines from the first part, as it takes its key and meter.
 function GrandRow({ api, grand, first, width, labelsOf }: GrandRowProps) {
   const name = api.text.find('condensed.name');
-  const labels = { words: (key: string) => api.text.find(key), threadName: name };
+  const { meterNumbers } = api.services.get<ScoreService>('score');
+  const labels = { words: (key: string) => api.text.find(key), threadName: name, meterNumbers };
   // The key comes from the first part, as the grand staff's signatures do.
   const keyPlan = { ...grand.plan, notes: grand.firstNotes };
   return (
@@ -88,9 +89,10 @@ function CondensedRowsDrawing({ api, score, width }: CondensedRowsProps) {
     return <p className="live-score-empty">{api.text.find('condensed.unavailable')}</p>;
   }
   const words = (key: string) => api.text.find(key);
+  const { meterNumbers } = api.services.get<ScoreService>('score');
   const labelsOf = (id: number) => {
     const found = threads.find(({ thread }) => thread.id === id)?.thread;
-    return { words, threadName: found === undefined ? '' : threadName(api, found) };
+    return { words, threadName: found === undefined ? '' : threadName(api, found), meterNumbers };
   };
   const first = threads.find(({ written }) => written.pitch !== undefined);
   const drummers = threads.filter(({ thread }) =>

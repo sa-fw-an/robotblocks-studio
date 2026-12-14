@@ -1,5 +1,7 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { MeterNumbers } from '../score/services';
+import type { FromScore } from './from-score';
 import type { KeyChange } from './key-changes';
 import type { MidiEvent } from './midi-file';
 import { tickAt } from './tempo-map';
@@ -47,14 +49,14 @@ export function readMeter(text: string): Meter | undefined {
   return { numerator, denominator };
 }
 
-// A bar of 2 beats of 3/8 is a meter of 6/8.
-function meterOf(data: PlainValue): Meter | undefined {
+// The score service's rule gives the numbers, like 6/8 for 2 beats of 3/8.
+function meterOf(data: PlainValue, meterNumbers: MeterNumbers): Meter | undefined {
   const beatsPerBar = numberIn(data, 'beatsPerBar');
-  const beatValue = textIn(data, 'beatValue');
+  const beatText = textIn(data, 'beatValue');
+  const beatValue = beatText === undefined ? undefined : readFraction(beatText);
   if (beatsPerBar === undefined || beatValue === undefined) return undefined;
-  const beat = readMeter(beatValue);
-  if (beat === undefined) return undefined;
-  return readMeter(`${String(beatsPerBar * beat.numerator)}/${String(beat.denominator)}`);
+  const { top, bottom } = meterNumbers({ beatsPerBar, beatValue });
+  return readMeter(`${String(top)}/${String(bottom)}`);
 }
 
 function tempoEvent(step: TempoStep): MidiEvent {
@@ -75,10 +77,12 @@ function meterEvents(
   messages: readonly SentMessage[],
   tempoMap: readonly TempoStep[],
   startMeter: Meter,
+  meterNumbers: MeterNumbers,
 ): MidiEvent[] {
   const events = [meterEvent(0, startMeter)];
   for (const message of messages) {
-    const meter = message.name === 'music.meterChanged' ? meterOf(message.data) : undefined;
+    const isMeter = message.name === 'music.meterChanged';
+    const meter = isMeter ? meterOf(message.data, meterNumbers) : undefined;
     if (meter === undefined) continue;
     const event = meterEvent(tickAt(tempoMap, message.runTime ?? 0), meter);
     // Two meters on one tick: the later one wins.
@@ -109,12 +113,12 @@ export function conductorTrack(
   messages: readonly SentMessage[],
   tempoMap: readonly TempoStep[],
   startMeter: Meter,
-  keys: readonly KeyChange[],
+  fromScore: Pick<FromScore, 'keys' | 'meterNumbers'>,
 ): MidiEvent[] {
   const events = [
     ...tempoMap.map(tempoEvent),
-    ...meterEvents(messages, tempoMap, startMeter),
-    ...keyEvents(keys, tempoMap),
+    ...meterEvents(messages, tempoMap, startMeter, fromScore.meterNumbers),
+    ...keyEvents(fromScore.keys, tempoMap),
   ];
   return events.sort((first, second) => first.tick - second.tick);
 }

@@ -81,7 +81,9 @@ the same score. It adds no blocks and nothing on screen.
   score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
   parts, each written note keeping its run time in seconds and the blocks that played it
   (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
-stack)` gives the stack's pickup for it, as `read` finds it. `keySignature(tonic, mode)` gives
+stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
+  signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
+  `keySignature(tonic, mode)` gives
   a key's sharps or flats, for the MIDI exporter. Types in `services.ts`.
 
 ## Messages it sends

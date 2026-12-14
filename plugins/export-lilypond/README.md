@@ -6,7 +6,7 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
 ## What the file holds
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
-- The meter as a bar holds it: 2 beats of 3/8 is written 6/8.
+- The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
 - Pitches between two keys are written at the nearest key. They are listed in a comment at the
   top of the file, with how many cents each is off, and a warning says to look there.
 - Octave clefs as `\clef "bass_8"` and `\clef "treble^8"`, with the notes at their sounding pitch.

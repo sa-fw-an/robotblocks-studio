@@ -46,7 +46,11 @@ function noteOf(value: string, bar: number): LiveNote {
   };
 }
 
-const LABELS = { words: findWord, threadName: 'turtle 1' };
+const LABELS = {
+  words: findWord,
+  threadName: 'turtle 1',
+  meterNumbers: () => ({ top: 4, bottom: 4 }),
+};
 
 test('a pitch reads out what it is and where, like "C 4, quarter note, bar 2, turtle 1"', () => {
   expect(pitchLabel(LABELS, 'C 4', noteOf('1/4', 2))).toBe('C 4, quarter note, bar 2, turtle 1');

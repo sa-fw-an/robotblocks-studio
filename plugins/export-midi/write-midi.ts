@@ -1,10 +1,9 @@
 import type { HeadlessRender } from '@rbs/plugin-api';
 import { conductorTrack, tempoChangesIn } from './conductor';
 import type { Meter } from './conductor';
-import type { KeyChange } from './key-changes';
+import type { FromScore } from './from-score';
 import { writeMidiFile } from './midi-file';
 import { soundTracks } from './sound-tracks';
-import type { DrumKeyOf } from './sound-tracks';
 import { threadNamesIn } from './track-names';
 import { makeTempoMap, tickAt, TICKS_PER_QUARTER } from './tempo-map';
 
@@ -15,12 +14,16 @@ export type StartTiming = { quartersPerMinute: number; meter: Meter };
 export function writeMidi(
   render: HeadlessRender,
   start: StartTiming,
-  keys: readonly KeyChange[],
-  drumKeyOf: DrumKeyOf,
+  fromScore: FromScore,
 ): Uint8Array {
   const tempoMap = makeTempoMap(start.quartersPerMinute, tempoChangesIn(render.messages));
-  const conductor = conductorTrack(render.messages, tempoMap, start.meter, keys);
+  const conductor = conductorTrack(render.messages, tempoMap, start.meter, fromScore);
   const tickOf = (seconds: number) => tickAt(tempoMap, seconds);
-  const tracks = soundTracks(render.bookings, tickOf, drumKeyOf, threadNamesIn(render.messages));
+  const tracks = soundTracks(
+    render.bookings,
+    tickOf,
+    fromScore.drumKeyOf,
+    threadNamesIn(render.messages),
+  );
   return writeMidiFile([conductor, ...tracks], TICKS_PER_QUARTER);
 }
