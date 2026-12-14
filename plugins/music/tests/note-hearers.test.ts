@@ -1,5 +1,6 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import arpeggio from '../blocks/arpeggio';
 import defineMode from '../blocks/define-mode';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
@@ -124,4 +125,20 @@ test('a note tells its note hearers before its times hearers, so a turtle shows 
   runBlock(note, world, { value: '1/4' });
 
   expect(told).toEqual(['played', 'times']);
+});
+
+test('an arpeggio tells its times once, from its first part to its last, so the moves inside share the whole note', () => {
+  const hearers = makeNoteHearers();
+  const times: number[][] = [];
+  hearers.listenToTimes((_ctx, start, end) => times.push([start, end]));
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'C4' }])],
+    services: { 'music.notes': hearers },
+  });
+
+  runBlock(arpeggio, world, { chord: 'major' });
+
+  expect(times).toHaveLength(1);
+  expect(times[0]?.[0]).toBe(0);
+  expect(times[0]?.[1]).toBeCloseTo(2);
 });
