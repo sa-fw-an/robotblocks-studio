@@ -300,6 +300,7 @@
         "menu": { "keys": "Shift+F10, Menu key", "action": "Block menu" },
         "palettes": { "keys": "P", "action": "Go to the palettes" },
         "search": { "keys": "/", "action": "Search the palettes" },
+        "searchAdd": { "keys": "Enter", "action": "In the search box: add the top result" },
         "pan": { "keys": "Alt+Arrow keys", "action": "Move the view" },
         "clipboard": { "keys": "Ctrl/Cmd+C, X, V, D", "action": "Copy, cut, paste, duplicate" },
         "zoom": { "keys": "Ctrl/Cmd+Alt++, −, 0", "action": "Zoom in, zoom out, back to 100%" },

@@ -34,6 +34,7 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
       'menu',
       'palettes',
       'search',
+      'searchAdd',
       'pan',
       'clipboard',
       'zoom',
