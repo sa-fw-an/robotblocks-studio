@@ -59,7 +59,9 @@ Settings › Tools… opens each tool too.
   Each answer goes back with the whole talk, and the mentor says one kind thing about it and asks
   the next question: what you made and why, what was hard, what you learned, what you would try next.
 - **The end:** after the third answer, or on **Sum up now**, the mentor sums up instead: a short list
-  of what you made and learned, and one idea to try next. **Talk again** starts over.
+  of what you made and learned, and one idea to try next. **Talk again** starts over. A talk sent to
+  sum up always ends with an answer: on **Sum up now**, the mentor's last question, not answered
+  yet, is left out of it, but stays in the window.
 - **Nothing is kept:** the talk lives only in the open window. The server keeps nothing either; the
   app sends the whole talk each time.
 - A failed ask leaves the talk as it was, with the answer still in its box, so you can send it again.

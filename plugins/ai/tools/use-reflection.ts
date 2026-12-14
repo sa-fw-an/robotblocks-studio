@@ -18,6 +18,23 @@ function mentorWords(api: PluginApi, result: AiAnswer): { said: string } | { wor
   return typeof said === 'string' ? { said } : { words: api.text.find('problems.badAnswer') };
 }
 
+// The talk to sum up ends with an answer: the mentor's last question, not answered yet, is left out.
+function answeredTalk(messages: TalkMessage[]): TalkMessage[] {
+  return messages.at(-1)?.role === 'mentor' ? messages.slice(0, -1) : messages;
+}
+
+// What the window shows once the mentor has answered: the talk and its new question; or, for a summary,
+// the talk with its last answer. Sum up now sends less than is shown, so then the shown talk stays.
+function talkAfter(
+  shown: TalkMessage[],
+  talk: TalkMessage[],
+  said: string,
+  isEnding: boolean,
+): TalkMessage[] {
+  if (!isEnding) return [...talk, { role: 'mentor', text: said }];
+  return talk.length > shown.length ? talk : shown;
+}
+
 /** A short talk with an AI mentor about the project, then a summary. Nothing is kept: closing the window ends it. */
 export function useReflection(api: PluginApi) {
   const [messages, setMessages] = useState<TalkMessage[]>([]);
@@ -35,7 +52,7 @@ export function useReflection(api: PluginApi) {
         return;
       }
       setAsking({ kind: 'answered', answer: { answer: text.said } });
-      setMessages(isEnding ? talk : [...talk, { role: 'mentor', text: text.said }]);
+      setMessages(talkAfter(messages, talk, text.said, isEnding));
       if (isEnding) setSummary(text.said);
     });
   };
@@ -53,7 +70,7 @@ export function useReflection(api: PluginApi) {
       send([...messages, { role: 'learner', text }], answerCount + 1 >= MOST_ANSWERS);
     },
     sumUp: () => {
-      send(messages, true);
+      send(answeredTalk(messages), true);
     },
     restart: () => {
       setMessages([]);
