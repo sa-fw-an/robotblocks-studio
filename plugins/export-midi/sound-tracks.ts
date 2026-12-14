@@ -1,6 +1,6 @@
 import type { Booking } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
-import { drumKeyOf, programOf } from './general-midi';
+import { programOf } from './general-midi';
 import type { MidiEvent } from './midi-file';
 
 /** One sound to write: its MIDI key, its pitch bend, and its run times in seconds. */
@@ -37,7 +37,10 @@ function keyAndBend(hz: number): { key: number; bend: number } {
   return { key, bend: Math.round(NO_BEND + (offKey / BEND_SEMITONES) * NO_BEND) };
 }
 
-function hitSound(hit: HitBooking): MidiSound {
+/** The General MIDI drum key a drum sound plays as, like 38 for `drums.snare`. */
+export type DrumKeyOf = (instrument: string) => number;
+
+function hitSound(hit: HitBooking, drumKeyOf: DrumKeyOf): MidiSound {
   const key = drumKeyOf(hit.instrument);
   return { key, bend: NO_BEND, at: hit.at, length: hit.length, volume: hit.volume };
 }
@@ -62,13 +65,13 @@ function addSound(
 }
 
 // One track per channel of the sound service, in the order the channels first sound.
-function groupByChannel(bookings: readonly Booking[]): SoundTrack[] {
+function groupByChannel(bookings: readonly Booking[], drumKeyOf: DrumKeyOf): SoundTrack[] {
   const tracks: Tracks = new Map();
   for (const booking of bookings) {
     // The sound plugin records exactly HitBooking and NoteBooking under these names.
     if (booking.name === 'sound.hit') {
       const hit = booking.data as HitBooking;
-      addSound(tracks, hit, hitSound(hit), true);
+      addSound(tracks, hit, hitSound(hit, drumKeyOf), true);
     }
     if (booking.name === 'sound.note') {
       const note = booking.data as NoteBooking;
@@ -124,9 +127,10 @@ function tunedChannel(tunedIndex: number): number {
 export function soundTracks(
   bookings: readonly Booking[],
   tickAt: (seconds: number) => number,
+  drumKeyOf: DrumKeyOf,
 ): MidiEvent[][] {
   let tunedCount = 0;
-  return groupByChannel(bookings).map((track) => {
+  return groupByChannel(bookings, drumKeyOf).map((track) => {
     if (track.isDrum) return trackEvents(track, DRUM_CHANNEL, tickAt);
     tunedCount += 1;
     return trackEvents(track, tunedChannel(tunedCount - 1), tickAt);

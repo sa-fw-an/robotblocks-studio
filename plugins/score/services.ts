@@ -6,7 +6,7 @@ export type ScorePitch = { step: string; alter: number; octave: number };
 /** A drum's note head shape, by MusicXML's names: `normal` is round, `x` a cross. */
 export type DrumHead = 'normal' | 'x' | 'diamond' | 'triangle';
 
-/** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, and its staff. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
+/** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, its staff, and its General MIDI drum key. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
 export type ScoreDrum = {
   instrument: string;
   name: string;
@@ -15,6 +15,7 @@ export type ScoreDrum = {
   octave: number;
   head: DrumHead;
   staff: 'kit' | 'line';
+  midiKey: number;
 };
 
 /** Notes played in the time of fewer, like 3 in the time of 2. `place` says where in the group this note is. */

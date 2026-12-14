@@ -8,6 +8,8 @@ import { readMidi } from './read-midi';
 const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
 const MIDDLE_C_HZ = 261.6256;
 const A4_HZ = 440;
+// The score service gives each drum's key; a plugin's tests may not use another plugin, so this stands in.
+const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
 
 type TestNote = {
   thread?: number;
@@ -52,11 +54,11 @@ function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRend
 }
 
 function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
-  return readMidi(writeMidi(render(bookings, messages), START, []));
+  return readMidi(writeMidi(render(bookings, messages), START, [], drumKeyOf));
 }
 
 test('the file is format 1 with 480 ticks to a quarter note, and starts with "MThd"', () => {
-  const bytes = writeMidi(render([note()]), START, []);
+  const bytes = writeMidi(render([note()]), START, [], drumKeyOf);
   const file = readMidi(bytes);
 
   expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('MThd');
@@ -81,31 +83,13 @@ test('each instrument plays as its General MIDI program, like violin as 40', () 
   expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xc0, 40] });
 });
 
-test('drums play on channel 10 with their General MIDI keys, like the snare as 38', () => {
+test('drums play on channel 10 with the drum keys they are given, like the snare as 38', () => {
   const file = readWritten([hit('1/drums.snare', 'drums.snare', 0)]);
 
   expect(file.tracks[1]?.slice(0, 2)).toEqual([
     { tick: 0, bytes: [0x99, 38, 127] },
     { tick: 240, bytes: [0x89, 38, 0] },
   ]);
-});
-
-test.each([
-  ['heavy-kick', 35],
-  ['hard-snare', 40],
-  ['soft-snare', 38],
-  ['snare-roll', 38],
-  ['high-tom', 50],
-  ['mid-tom', 47],
-  ['low-tom', 45],
-  ['closed-hi-hat', 42],
-  ['open-hi-hat', 46],
-  ['pedal-hi-hat', 44],
-  ['high-cow-bell', 56],
-])('the %s plays as General MIDI drum key %i', (drum, key) => {
-  const file = readWritten([hit(`1/drums.${drum}`, `drums.${drum}`, 0)]);
-
-  expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0x99, key, 127] });
 });
 
 test('each thread and instrument is its own track, on its own channel', () => {
@@ -164,7 +148,7 @@ test('each key goes on its tick in the first track, flats as a negative byte and
     { seconds: 0, fifths: -2, isMinor: false },
     { seconds: 1, fifths: 0, isMinor: true },
   ];
-  const file = readMidi(writeMidi(render([note()]), START, keys));
+  const file = readMidi(writeMidi(render([note()]), START, keys, drumKeyOf));
 
   expect(file.tracks[0]).toContainEqual({ tick: 0, bytes: [0xff, 0x59, 2, 0xfe, 0] });
   expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x59, 2, 0, 1] });
