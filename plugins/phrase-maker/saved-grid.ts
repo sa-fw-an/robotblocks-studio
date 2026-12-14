@@ -1,6 +1,6 @@
 import { fractionToText, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
-import { isLongEnough, rowKey } from './grid';
+import { isLongEnough, moveMarks, rowKey } from './grid';
 import type { Grid, GridColumn } from './grid';
 
 /** Where a kept grid belongs: a project, and the tool block in it, or '' when the window opened from Settings. */
@@ -49,20 +49,21 @@ function readColumn(saved: PlainValue, rowCount: number): GridColumn | undefined
   return saved.lyric === undefined ? { value, marked: uniqueMarks } : undefined;
 }
 
-function hasSameRows(saved: PlainValue | undefined, setup: Grid): boolean {
-  if (!isList(saved) || saved.length !== setup.rows.length) return false;
-  return setup.rows.every((row, index) => saved[index] === rowKey(row));
+function readRowKeys(saved: PlainValue | undefined): string[] | undefined {
+  if (!isList(saved)) return undefined;
+  const keys = saved.filter((key) => typeof key === 'string');
+  return keys.length === saved.length ? keys : undefined;
 }
 
-/** The grid kept for this place, when its rows haven't changed since; else the setup. */
+/** The grid kept for this place, with its marks moved onto the rows the tool block has now; else the setup. */
 export function restoreGrid(saved: PlainValue | undefined, place: GridPlace, setup: Grid): Grid {
   const kept = isList(saved) ? saved.find((grid) => isAt(grid, place)) : undefined;
-  if (!isPlainObject(kept)) return setup;
-  if (!hasSameRows(kept.rows, setup) || typeof kept.hasLyrics !== 'boolean') return setup;
-  if (!isList(kept.columns) || kept.columns.length === 0) return setup;
-  const rowCount = setup.rows.length;
-  const columns = kept.columns.map((column) => readColumn(column, rowCount));
+  if (!isPlainObject(kept) || typeof kept.hasLyrics !== 'boolean') return setup;
+  const keptRows = readRowKeys(kept.rows);
+  if (keptRows === undefined || !isList(kept.columns) || kept.columns.length === 0) return setup;
+  const columns = kept.columns.map((column) => readColumn(column, keptRows.length));
   const readable = columns.filter((column) => column !== undefined);
   if (readable.length !== kept.columns.length) return setup;
-  return { rows: setup.rows, columns: readable, hasLyrics: kept.hasLyrics };
+  const marked = moveMarks(readable, keptRows, setup.rows.map(rowKey));
+  return { rows: setup.rows, columns: marked, hasLyrics: kept.hasLyrics };
 }
