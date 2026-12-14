@@ -1,6 +1,7 @@
 import type { MayPause } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import note from '../blocks/note';
+import hertz from '../blocks/hertz';
 import pitch from '../blocks/pitch';
 import setPan from '../blocks/set-pan';
 import { makeMusicService } from '../music-service';
@@ -81,6 +82,18 @@ test('a pitch mapped to a drum plays that drum from then on, and the mapping pla
 
   expect(world.sound.notes).toEqual([]);
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick', at: 0 }]);
+});
+
+test('hertz map to a drum, and play it, by their nearest pitch', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([hertz, { hz: 391 }]), mouthOf([hertz, { hz: 393 }])],
+  });
+
+  runToEnd(musicFor(world).mapPitchesToDrum(world.ctx, 'drums.kick'));
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.notes).toEqual([]);
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick' }]);
 });
 
 test('a pitch not mapped to a drum still plays as a pitch', () => {
