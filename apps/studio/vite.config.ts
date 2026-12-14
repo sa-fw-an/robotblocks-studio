@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import type { Rolldown } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 // The config runs in Node before the build, so it reads the Light theme's file itself.
@@ -65,10 +65,17 @@ const offline = VitePWA({
   },
 });
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // Relative paths, so the app works from any folder on any static host.
   base: './',
-  plugins: [react(), offline, entryWithoutPlugins(), shipPlayerPage(), appPagePolicy()],
+  plugins: [
+    react(),
+    offline,
+    entryWithoutPlugins(),
+    shipPlayerPage(),
+    // The page's policy lets the app call the server address set in `.env.local`.
+    appPagePolicy(loadEnv(mode, import.meta.dirname).VITE_RBS_SERVER),
+  ],
   build: {
     // A small sound would be baked into the plugin's code; as a file it loads only when it is played.
     assetsInlineLimit: (file) => (SOUND_FILE.test(file) ? false : undefined),
@@ -78,4 +85,4 @@ export default defineConfig({
       output: { chunkFileNames: chunkFileName, assetFileNames: assetFileName },
     },
   },
-});
+}));

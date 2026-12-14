@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "p_chord_builder",
+  "title": "Chord builder",
+  "created": "2026-12-14T00:00:00Z",
+  "modified": "2026-12-14T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "chord-builder", "version": 1 }
+  ],
+  "settings": { "music": { "tempo": 120 } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "c1", "x": 40, "y": 40 }],
+  "blocks": {
+    "c1": {
+      "name": "chord-builder.chord-builder",
+      "slots": { "bars": 1 },
+      "inside": { "do": "c2" }
+    },
+    "c2": { "name": "music.set-key", "slots": { "key": "G", "mode": "major" } }
+  }
+}

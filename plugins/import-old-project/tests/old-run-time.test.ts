@@ -94,3 +94,18 @@ test('the old int rounds to the nearest whole number, so a half is added before 
     slots: { left: { block: 'b2' }, right: 0.5 },
   });
 });
+
+test('the old chord builder opens our Chord builder, in the key of the set key block inside it', async () => {
+  const blocks = [
+    [0, ['chordbuilder', {}], 0, 0, [null, 1, 4]],
+    [1, ['setkey2', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['notename', { value: 'G' }], 0, 0, [1]],
+    [3, ['modename', { value: 'minor' }], 0, 0, [1]],
+    [4, ['hiddennoflow', {}], 0, 0, [0, null]],
+  ];
+
+  const { project } = await openAsProject('chord-builder.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'chord-builder.chord-builder', inside: { do: 'b1' } });
+  expect(project.blocks.b1).toEqual({ name: 'music.set-key', slots: { key: 'G', mode: 'minor' } });
+});

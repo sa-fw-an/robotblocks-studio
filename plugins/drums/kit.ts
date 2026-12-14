@@ -11,8 +11,15 @@ type Noise = KitSound & { synth: SynthName };
 // Without one, volume 50 plays at 50.
 export const DRUMS: readonly KitSound[] = [
   { id: 'kick', defaultVolume: 100 },
+  { id: 'heavy-kick', defaultVolume: 100 },
   { id: 'snare' },
+  { id: 'hard-snare', defaultVolume: 100 },
+  { id: 'soft-snare', defaultVolume: 100 },
+  { id: 'snare-roll', defaultVolume: 100 },
   { id: 'tom', defaultVolume: 100 },
+  { id: 'high-tom', defaultVolume: 100 },
+  { id: 'mid-tom', defaultVolume: 100 },
+  { id: 'low-tom', defaultVolume: 100 },
   { id: 'floor-tom', defaultVolume: 100 },
   { id: 'bass-drum', defaultVolume: 100 },
   { id: 'cup-drum', defaultVolume: 100 },
@@ -22,8 +29,12 @@ export const DRUMS: readonly KitSound[] = [
 
 export const BELLS: readonly KitSound[] = [
   { id: 'hi-hat', defaultVolume: 100 },
+  { id: 'closed-hi-hat', defaultVolume: 100 },
+  { id: 'open-hi-hat', defaultVolume: 90 },
+  { id: 'pedal-hi-hat', defaultVolume: 90 },
   { id: 'ride-bell', defaultVolume: 100 },
   { id: 'cow-bell', defaultVolume: 100 },
+  { id: 'high-cow-bell', defaultVolume: 100 },
   { id: 'triangle-bell', defaultVolume: 60 },
   { id: 'finger-cymbals', defaultVolume: 70 },
   { id: 'chime', defaultVolume: 90 },

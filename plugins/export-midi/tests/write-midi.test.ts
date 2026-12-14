@@ -90,6 +90,24 @@ test('drums play on channel 10 with their General MIDI keys, like the snare as 3
   ]);
 });
 
+test.each([
+  ['heavy-kick', 35],
+  ['hard-snare', 40],
+  ['soft-snare', 38],
+  ['snare-roll', 38],
+  ['high-tom', 50],
+  ['mid-tom', 47],
+  ['low-tom', 45],
+  ['closed-hi-hat', 42],
+  ['open-hi-hat', 46],
+  ['pedal-hi-hat', 44],
+  ['high-cow-bell', 56],
+])('the %s plays as General MIDI drum key %i', (drum, key) => {
+  const file = readWritten([hit(`1/drums.${drum}`, `drums.${drum}`, 0)]);
+
+  expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0x99, key, 127] });
+});
+
 test('each thread and instrument is its own track, on its own channel', () => {
   const file = readWritten([
     note(),

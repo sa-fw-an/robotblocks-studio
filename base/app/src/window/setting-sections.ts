@@ -23,7 +23,11 @@ export const PROJECT_SECTION = 'project';
 
 const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
   { name: PROJECT_SECTION, icon: 'file', settings: [] },
-  { name: 'general', icon: 'slider', settings: ['app.language', 'app.slowSpeed'] },
+  {
+    name: 'general',
+    icon: 'slider',
+    settings: ['app.language', 'app.slowSpeed', 'app.serverAddress'],
+  },
   {
     name: 'look',
     icon: 'eye',

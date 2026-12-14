@@ -24,6 +24,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **picker** | The small window that opens to choose a slot's value. | widget |
 | **quick picks** | The ready-made choices a picker offers. | presets |
 | **trigger** | What starts a Start block: Play, a call, a tool click, or a named trigger. | event |
+| **code shape** | How the Code tool writes one block as JavaScript: its method name, slot order and mouths. | |
 | **placeholder** | A grey block that keeps a block whose plugin is off or unknown. | ghost |
 
 ## Plugins
@@ -41,6 +42,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `threadEnded`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
+| **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |
 | **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
 
 ## Projects
@@ -64,3 +66,12 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
+
+## Server
+
+| Word | Means | Don't say |
+|---|---|---|
+| **server** | The optional local program in `server/` that some plugins call, like for sharing projects. The app works without it. | backend, API |
+| **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
+| **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
+| **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |

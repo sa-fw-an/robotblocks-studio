@@ -2,6 +2,7 @@ packages:
   - apps/*
   - base/*
   - plugins/*
+  - server
 
 # lefthook installs its hooks through the "prepare" script instead.
 ignoredBuiltDependencies:

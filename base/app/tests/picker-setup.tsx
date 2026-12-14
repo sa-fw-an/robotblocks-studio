@@ -49,6 +49,7 @@ const NO_API: PluginApi = {
     readFile: notInThisTest,
     openProject: notInThisTest,
   },
+  server: { address: () => null },
 };
 
 type GivenProps = Partial<

@@ -38,6 +38,13 @@ type FakeApiSetup = {
   hearers?: NoteHearers;
 };
 
+const FAKE_TIME: PluginApi['time'] = {
+  now: () => CLOCK_NOW,
+  toClockTime: (runTime) => runTime + OFFSET,
+  provideClock: () => undefined,
+  bookVisual: () => undefined,
+};
+
 /** A fake of music's own api: its settings, its messages, its words, the clock and the sound service it needs. */
 export function makeFakeApi(setup: FakeApiSetup = {}) {
   const sound = setup.sound ?? makeFakeSound();
@@ -66,18 +73,14 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       listThreads: () => [],
       record: () => undefined,
     },
-    time: {
-      now: () => CLOCK_NOW,
-      toClockTime: (runTime) => runTime + OFFSET,
-      provideClock: () => undefined,
-      bookVisual: () => undefined,
-    },
+    time: FAKE_TIME,
     tools: { open: () => undefined, showBlock: () => undefined },
     assets: {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),
     },
     files: NO_FILES,
+    server: { address: () => null },
   };
   return { api, sound, sent };
 }
