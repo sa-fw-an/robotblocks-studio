@@ -63,6 +63,7 @@ function reopen(shown: OpenTool, openedFrom: BlockId): OpenTool {
 }
 
 // A window opened again from the Tools list just comes to the front, keeping its work.
+// So does one already asking its close question: that question is answered first.
 function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId): OpenTool[] {
   const shown = open.find((candidate) => candidate.tool === tool);
   const others = without(open, tool);
@@ -71,7 +72,7 @@ function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId)
     const fresh = { tool, openedFrom, hasUnsavedWork: false, openBefore, openCount: 0 };
     return [...others, { ...fresh, ...NOT_ASKING }];
   }
-  if (openedFrom === undefined) return [...others, shown];
+  if (openedFrom === undefined || shown.isAskingToClose) return [...others, shown];
   if (!shown.hasUnsavedWork) return [...others, reopen(shown, openedFrom)];
   return [...others, { ...shown, isAskingToClose: true, waitingBlock: openedFrom }];
 }
