@@ -27,5 +27,8 @@
     "nothingAfter": "Line {line}: nothing can come after {text}.",
     "loopName": "Line {line}: a repeat loop must use the name {text} in all three places.",
     "tooDeep": "Line {line}: the code is nested too deep to read."
-  }
+  },
+  "blocksChanged": "The blocks changed while you edited the code. Making blocks now would undo that change.",
+  "loadNewCode": "Load the new code",
+  "replaceAnyway": "Replace the blocks anyway"
 }

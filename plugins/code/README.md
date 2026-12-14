@@ -29,6 +29,9 @@ shows its block in the editor. The code can be edited and made back into blocks.
   of the project for the blocks it describes, in one edit step, so one undo brings the old
   blocks back (`make-blocks.ts`, `code-step.ts`). A new stack takes the place of the old stack
   with its number; any more go to the right. **Cancel** leaves the blocks as they were.
+- If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
+  tool says so and offers **Load the new code** or **Replace the blocks anyway**
+  (`tools/code-editor.tsx`).
 - The code is only read, never run. The reader knows only what the tool writes
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
   and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
