@@ -3,7 +3,7 @@ import type { PluginApi, ThreadStatus } from '@rbs/plugin-api';
 import { chordSymbol, findChord, isConsonant } from './chords';
 import { findHarmonyServices, keyNow, listChords } from './harmony-now';
 import type { ChordsNow, HarmonyServices } from './harmony-now';
-import { romanNumeral } from './roman-numerals';
+import { leadingNoteOf, romanNumeral } from './roman-numerals';
 import { findVoiceLeadingWarnings } from './voice-leading';
 
 const NO_VALUE = '–';
@@ -24,11 +24,12 @@ function harmonyParts(
   const semitones = chords.now.map((voice) => voice.semitones);
   if (semitones.length < 2) return [];
   const parts: string[] = [];
-  const chord = findChord(semitones);
+  const key = keyNow(threads, services);
+  const chord = findChord(semitones, leadingNoteOf(key));
   if (chord !== undefined) {
     const nameOf = (pitch: number) => withoutOctave(services.key.pitchWordsInProjectKey(pitch));
     parts.push(chordSymbol(chord, nameOf(chord.root), nameOf(chord.bass)));
-    parts.push(romanNumeral(chord, keyNow(threads, services)));
+    parts.push(romanNumeral(chord, key));
   }
   parts.push(
     api.text.find(isConsonant(semitones, chord) ? 'harmony.consonant' : 'harmony.dissonant'),

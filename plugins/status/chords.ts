@@ -68,17 +68,33 @@ function sameSteps(found: readonly number[], steps: readonly number[]): boolean 
   return found.length === steps.length && found.every((step, index) => step === steps[index]);
 }
 
-/** The chord these pitches (semitones above C0) make, with any doubling, or undefined for fewer than 3 pitch classes or no chord. */
-export function findChord(semitones: readonly number[]): FoundChord | undefined {
+// A diminished seventh sounds the same built on any of its notes, so it takes its root on the key's leading note when it has it.
+function rootOf(
+  pitches: readonly number[],
+  quality: ChordQuality,
+  leadingNote: number,
+  found: number,
+) {
+  if (quality !== 'diminished-7th') return found;
+  return pitches.find((pitch) => pitchClass(pitch) === leadingNote) ?? found;
+}
+
+/** The chord these pitches (semitones above C0) make, with any doubling, or undefined for fewer than 3 pitch classes or no chord.
+ * `leadingNote` is the pitch class a semitone below the key's tonic. */
+export function findChord(
+  semitones: readonly number[],
+  leadingNote: number,
+): FoundChord | undefined {
   const pitches = lowToHigh(semitones);
   const bass = pitches[0];
   const classes = new Set(pitches.map(pitchClass));
   if (bass === undefined || classes.size < 3) return undefined;
   // Trying the bass first names a chord as written in root position when any root fits, like an augmented triad.
-  for (const root of pitches) {
-    const found = stepsAbove(root, classes);
+  for (const candidate of pitches) {
+    const found = stepsAbove(candidate, classes);
     const chord = CHORD_STEPS.find(({ steps }) => sameSteps(found, steps));
     if (chord === undefined) continue;
+    const root = rootOf(pitches, chord.quality, leadingNote, candidate);
     const inversion = chord.steps.indexOf(pitchClass(bass - root));
     return { root, bass, quality: chord.quality, inversion, hasSeventh: chord.steps.length === 4 };
   }

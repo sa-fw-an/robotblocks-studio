@@ -35,7 +35,9 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 - **Chord:** three or more pitch classes that make a major, minor, diminished or augmented triad,
   or a dominant, major, minor, half-diminished or diminished seventh chord, in any inversion and
   with any doubling. It shows as a letter name, like `G7`, or `C/E` with E in the bass. When more
-  than one pitch could be the root, the bass is tried first, so C E G A is `Am7/C`.
+  than one pitch could be the root, the bass is tried first, so C E G A is `Am7/C`. A diminished
+  seventh sounds the same on any of its notes, so it takes its root on the key's leading note when
+  it has it: D F A♭ B in C minor is `vii°65`.
 - **Roman numeral:** in the first thread's key (from `set-key`), else the key settings. A mode
   with a minor third and no major third is a minor key. Small numerals for minor and diminished
   chords; `°`, `+`, `ø` and `maj` marks; figures `6` and `64` for triads, `7`, `65`, `43` and `42`

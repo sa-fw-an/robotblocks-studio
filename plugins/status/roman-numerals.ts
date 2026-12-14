@@ -76,6 +76,11 @@ export function isMinorMode(semitones: readonly number[]): boolean {
   return classes.includes(MINOR_THIRD) && !classes.includes(MAJOR_THIRD);
 }
 
+/** The pitch class of the key's leading note, a semitone below its tonic, where a diminished seventh takes its root. */
+export function leadingNoteOf(key: HarmonyKey): number {
+  return pitchClass(key.tonic - 1);
+}
+
 function degreeNumeral(degree: number, quality: ChordQuality, key: HarmonyKey): string {
   if (!key.isMinor) return MAJOR_KEY_DEGREES[degree] ?? '';
   // In minor the diminished chord on the raised seventh, the leading note, is written plain vii°, as harmonic minor gives it.
