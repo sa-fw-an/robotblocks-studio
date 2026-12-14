@@ -20,7 +20,7 @@ value the blocks inside the status block pick.
   fields. A value block shows the status field of its own full name, so any plugin can add one.
   Changes to these blocks show at once, even while the tool is open.
 - With none picked, the columns are every field any running thread shows, like `music.tempo`,
-  but `music.soundingHertz`, which only the Harmony row reads.
+  but `music.soundingSemitones`, which only the Harmony row reads.
 - Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts`:
   music lists its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
   name key. The plugin has words for these fields; any other field shows its short name.
@@ -30,7 +30,7 @@ value the blocks inside the status block pick.
 ## The Harmony row
 
 With music on, a Harmony row under the table shows the harmony all threads sound at this moment,
-read from music's `soundingHertz` field: each hertz, rounded to the nearest semitone, is one voice.
+read from music's `soundingSemitones` field: each pitch, as its nearest semitone, is one voice.
 
 - **Chord:** three or more pitch classes that make a major, minor, diminished or augmented triad,
   or a dominant, major, minor, half-diminished or diminished seventh chord, in any inversion and

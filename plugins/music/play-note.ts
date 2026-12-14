@@ -7,7 +7,9 @@ import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
 import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
+import { semitoneFromHertz } from './pitch-hertz';
 import type { Player } from './player';
+import { A4_SETTING } from './settings';
 
 // A pitch or drum outside a note plays as a 1/4 note.
 const LONE_NOTE_VALUE = makeFraction(1, 4);
@@ -48,12 +50,13 @@ export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Sig
   return signal;
 }
 
-// The Status tool reads what each thread sounds at this moment, so the hertz are cleared when the note ends.
+// The Status tool reads what each thread sounds at this moment, so the pitches are cleared when the note ends.
 function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
-  thread.soundingHertz = note.pitches.map((sounding) => sounding.hz);
+  const a4 = player.settings.read(A4_SETTING);
+  thread.soundingSemitones = note.pitches.map((sounding) => semitoneFromHertz(sounding.hz, a4));
   yield* waitThroughNote(player.ctx, note);
-  thread.soundingHertz = [];
+  thread.soundingSemitones = [];
 }
 
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.

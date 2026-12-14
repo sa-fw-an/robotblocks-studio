@@ -79,20 +79,14 @@ async function showStatus(
 }
 
 const LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-const C0_HERTZ = 16.3516;
 const C_MAJOR_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'].map((name) => ({ name, octave: 4 }));
 
-function hertzOf(semitones: number): number {
-  return C0_HERTZ * 2 ** (semitones / 12);
-}
-
-// A stand-in for music's services: the project in C major, letter names, and equal temperament.
+// A stand-in for music's services: the project in C major, and letter names.
 const MUSIC = {
   start(api: PluginApi) {
     api.services.provide('music.pitches', {
       semitonesOf: ({ name, octave }: { name: string; octave: number }) =>
         LETTERS.indexOf(name) + 12 * octave,
-      hertzOfSemitones: hertzOf,
     });
     api.services.provide('music.key', {
       scaleNotes: () => C_MAJOR_NOTES,
@@ -107,7 +101,7 @@ const MUSIC = {
 
 // A thread that sounds these pitches, as semitones above C0, now.
 function playing(id: number, semitones: number[], key: PlainValue = null): ThreadStatus {
-  const fields = { 'music.soundingHertz': semitones.map(hertzOf), 'music.key': key };
+  const fields = { 'music.soundingSemitones': semitones, 'music.key': key };
   return { id, name: `voice ${id}`, stack: `s${id}`, home: `s${id}`, time: 0, fields };
 }
 
@@ -223,8 +217,8 @@ test('without music, there is no Harmony row', async () => {
   expect(screen.queryByText('Harmony')).toBeNull();
 });
 
-test('with music, the default columns stay the same: the sounding hertz show only in the Harmony row', async () => {
-  const drummer = { ...DRUMMER, fields: { ...DRUMMER.fields, 'music.soundingHertz': [392] } };
+test('with music, the default columns stay the same: the sounding pitches show only in the Harmony row', async () => {
+  const drummer = { ...DRUMMER, fields: { ...DRUMMER.fields, 'music.soundingSemitones': [55] } };
   await showStatus({ now: [drummer] }, undefined, true);
 
   const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);

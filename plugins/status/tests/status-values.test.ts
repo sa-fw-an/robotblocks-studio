@@ -43,7 +43,7 @@ test('a whole-number fraction, like a variable counted up by change-by, shows as
   expect(valueText({ top: 4, bottom: 1 }, YES_NO)).toBe('4');
 });
 
-test('the sounding hertz, which only the Harmony row reads, are no column', () => {
+test('the sounding pitches, which only the Harmony row reads, are no column', () => {
   const threads: ThreadStatus[] = [
     {
       id: 1,
@@ -51,7 +51,7 @@ test('the sounding hertz, which only the Harmony row reads, are no column', () =
       stack: 's1',
       home: 's1',
       time: 0,
-      fields: { 'music.tempo': 90, 'music.soundingHertz': [392] },
+      fields: { 'music.tempo': 90, 'music.soundingSemitones': [55] },
     },
   ];
 

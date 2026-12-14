@@ -74,7 +74,7 @@ function HarmonyCells({
   threads: readonly ThreadStatus[];
   columnCount: number;
 }) {
-  const moments = useMoments(listVoices(threads, services.pitches));
+  const moments = useMoments(listVoices(threads));
   const parts = harmonyParts(api, services, threads, moments);
   return (
     <tfoot>
