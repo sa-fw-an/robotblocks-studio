@@ -115,6 +115,26 @@ test('"The stage window is resized mid-run": the drawing is painted again at the
   expect(countOf(callNames(drawingContext), 'stroke')).toBe(1);
 });
 
+test('a growing line is painted on the sprite canvas, so the drawing canvas never keeps it', () => {
+  const { picture, painter, drawingContext, spriteContext } = startPainter();
+
+  const growing: StageDrawing = {
+    kind: 'line',
+    points: [
+      { x: 0, y: 0 },
+      { x: 0, y: 10 },
+    ],
+    pen: PEN,
+    owner: 's1',
+    isGrowing: true,
+  };
+  addDrawing(picture, growing);
+  painter.paint(0);
+
+  expect(countOf(callNames(spriteContext), 'stroke')).toBe(1);
+  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
+});
+
 test('sprites are painted on their own canvas, on top of the drawing', () => {
   const { picture, painter, spriteContext } = startPainter();
   placeSprite(picture, 'stack-1', spriteOf('turtle.svg', 40, 'actor'), 0);

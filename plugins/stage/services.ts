@@ -12,8 +12,15 @@ export type StagePen = { color: StageColor; translucency: number; size: number }
 
 /** One change to the drawing, booked at a run time. `owner` is an id the caller picks for what drew it, like a turtle's stack. */
 export type StageDrawing =
-  // A line through these points. Arcs and curves are sent as many short steps.
-  | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen; owner?: string }
+  // A line through these points. Arcs and curves are sent as many short steps. A growing line shows over the
+  // drawing until its owner's next drawing takes its place, so a line can grow without piling up pieces.
+  | {
+      kind: 'line';
+      points: readonly StagePoint[];
+      pen: StagePen;
+      owner?: string;
+      isGrowing?: boolean;
+    }
   // A shape filled in, as one or more parts. An open part is closed from its last point to its first.
   | {
       kind: 'fill';

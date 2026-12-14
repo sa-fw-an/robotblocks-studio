@@ -4,7 +4,7 @@ import { colorToCss } from '../color-model';
 import { AXIS_COLOR } from '../colors';
 import { paintBackdrop } from '../paint-backdrop';
 import { paintDrawing, setStageUnits } from '../paint-drawing';
-import { paintSprites } from '../paint-sprites';
+import { paintSpritesOnTop } from '../paint-sprites';
 import type { StageDrawing, StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 
@@ -186,7 +186,7 @@ test('a sprite is drawn at its point, turned to its heading, keeping its picture
   };
   const image = new Image();
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), {
+  paintSpritesOnTop(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), {
     runTime: 0,
     isMotionReduced: false,
   });
@@ -205,7 +205,7 @@ test('a sprite whose picture has not loaded yet is skipped', () => {
     layer: 'actor',
   };
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => undefined, {
+  paintSpritesOnTop(frame, [{ sprite, shownAt: 0 }], () => undefined, {
     runTime: 0,
     isMotionReduced: false,
   });

@@ -62,6 +62,21 @@ test("a clear with an owner takes away only that owner's drawings", async () => 
   expect(world.stage.picture.drawings).toEqual([theirs]);
 });
 
+test("a growing line shows apart from the drawing until its owner's next line takes its place", async () => {
+  const world = await startStageWorld();
+  world.service.draw(0, { ...LINE, owner: 's1', isGrowing: true });
+  world.service.draw(0.1, { ...LINE, owner: 's1', isGrowing: true });
+  world.showBooked();
+  expect(world.stage.picture.drawings).toEqual([]);
+  expect([...world.stage.picture.growing.values()]).toHaveLength(1);
+
+  world.service.draw(0.2, { ...LINE, owner: 's1' });
+  world.showBooked();
+
+  expect(world.stage.picture.drawings).toEqual([{ ...LINE, owner: 's1' }]);
+  expect(world.stage.picture.growing.size).toBe(0);
+});
+
 test('sprites are shown and hidden at their booked times, by id', async () => {
   const world = await startStageWorld();
 
