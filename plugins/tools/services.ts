@@ -5,6 +5,8 @@ export type NewBlock = {
   name: string;
   slots?: Record<string, ProjectSlotValue>;
   inside?: Record<string, NewBlock[]>;
+  // A Value block plugged into a slot, by slot name, like `times` in a `hertz` block's `hz`.
+  plugged?: Record<string, NewBlock>;
 };
 
 /** A block of the project, with its id. */

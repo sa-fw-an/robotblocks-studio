@@ -8,10 +8,20 @@ the same score. It adds no blocks and nothing on screen.
 - It takes one headless render: the `music.notePlayed` messages for what played and the hertz
   each pitch sounded at, the `sound.note` bookings for the volume, and `run.threadStarted` for
   each thread's name.
+- A note with `isSilent` (from a muted or soloed-out stack) is left out, so sheet music follows
+  what you hear, like the MIDI and WAV exports.
 - Each thread gives up to three parts: one for its pitches, one for its drum kit, and one for its
   other sounds (the percussion line). A thread that played no notes gives none.
+- A pitch part's clef comes from its pitches: when their average is E2 or lower it is a bass clef
+  an octave down (`bass-8vb`), when A5 or higher a treble clef an octave up (`treble-8va`);
+  otherwise an average octave of 3 or lower is the bass clef, and higher the treble clef. The
+  pitches stay as they sound; each exporter writes the clef its own way.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
   Otherwise, as with movable do or a ratio, it is named from its hertz, with flats in a flat key.
+- A pitch half a cent or more from the nearest key is written at that key. The score's `rounded`
+  list has one line for each such pitch, by its hertz, with how many cents it is off, in the
+  language shown (`rounded-pitches.ts`). When there are any, `read` shows one warning that the
+  exported file lists them.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
   group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
@@ -22,6 +32,8 @@ the same score. It adds no blocks and nothing on screen.
 - A part starts with the key, meter and tempo its thread set before its first note
   (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
   The score's tempo is the first part's.
+- A key signature past seven sharps or flats takes the signature of the key that sounds the same:
+  G♯ major has the four flats of A♭ major (`key-signature.ts`).
 - A key, meter or tempo change later on is written just before the next note, and only when it
   changes something. A meter change starts a new bar, even when the bar before it is not full.
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
@@ -44,12 +56,15 @@ the same score. It adds no blocks and nothing on screen.
   filling a whole bar is one whole-bar rest in any meter (`R1*3/4` in LilyPond, a measure rest
   in MusicXML, `Z` in ABC).
 - Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
-  gives it), in `drum-names.ts`. On the five-line drum kit staff: kick and bass drum F4 (bottom
-  space), floor tom A4, snare C5, clap × on C5, tom D5, cowbell a triangle on E5, ride bell a
-  diamond on F5, hi-hat × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
+  gives it), in `drum-names.ts`. On the five-line drum kit staff: pedal hi-hat × on D4 (below
+  the staff), kick, heavy kick and bass drum F4 (bottom space), floor tom A4, low tom B4, snare
+  and its hard, soft and roll kinds C5, clap × on C5, tom and mid tom D5, high tom E5, cowbell
+  and high cowbell a triangle on E5, ride bell a diamond on F5, hi-hat and its closed and open
+  kinds × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
   drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
   staff, the percussion line, named in words where the sound changes. Each drum carries its name
-  in the language shown, from the `drums.names` service, and its LilyPond drum name.
+  in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
+  MIDI drum key, from `midi-drum-keys.ts` (a sound without one plays as the bass drum, 36).
 
 ## Not yet
 
@@ -64,13 +79,16 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum is
-  written (its name, place, head and staff), for the Live score. `writeHeard(project, notes,
-  pickup)` writes the notes one thread played so far, as the Live score heard them, by the same
-  rules as `read`: its pitches, drum kit and percussion line as parts, each written note keeping
-  its run time in seconds and the blocks that played it (`source`), so a note split into tied
-  heads gives each head its share. `pickupOf(project, stack)` gives the stack's pickup for it, as
-  `read` finds it. Types in `services.ts`.
+- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum
+  is written (its name, place, head, staff and General MIDI key), for the Live score.
+  `writeHeard(project, notes, pickup)` writes the notes one thread played so far, as the Live
+  score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
+  parts, each written note keeping its run time in seconds and the blocks that played it
+  (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
+stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
+  signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
+  `keySignature(tonic, mode)` gives
+  a key's sharps or flats, for the MIDI exporter. Types in `services.ts`.
 
 ## Messages it sends
 

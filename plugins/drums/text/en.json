@@ -6,7 +6,8 @@
   },
   "templates": {
     "set-drum": "set drum",
-    "note-drum": "note with drum"
+    "note-drum": "note with drum",
+    "map-pitch-to-drum": "map pitch to drum"
   },
   "errors": {
     "unknownDrum": "There's no drum, sound effect or noise called '{name}'."
@@ -21,16 +22,27 @@
   },
   "sounds": {
     "kick": "kick drum",
+    "heavy-kick": "heavy kick drum",
     "snare": "snare drum",
+    "hard-snare": "hard snare drum",
+    "soft-snare": "soft snare drum",
+    "snare-roll": "snare roll",
     "tom": "tom tom",
+    "high-tom": "high tom",
+    "mid-tom": "mid tom",
+    "low-tom": "low tom",
     "floor-tom": "floor tom",
     "bass-drum": "bass drum",
     "cup-drum": "cup drum",
     "darbuka-drum": "darbuka drum",
     "taiko": "taiko",
     "hi-hat": "hi hat",
+    "closed-hi-hat": "closed hi hat",
+    "open-hi-hat": "open hi hat",
+    "pedal-hi-hat": "pedal hi hat",
     "ride-bell": "ride bell",
     "cow-bell": "cow bell",
+    "high-cow-bell": "high cow bell",
     "triangle-bell": "triangle bell",
     "finger-cymbals": "finger cymbals",
     "chime": "chime",
@@ -91,7 +103,16 @@
   },
   "fixed-drum": {
     "label": "drum",
-    "slots": { "value": "drum" },
+    "slots": {
+      "value": "drum"
+    },
     "help": "A drum or a sound, like kick drum."
+  },
+  "map-pitch-to-drum": {
+    "label": "map pitch to drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
   }
 }

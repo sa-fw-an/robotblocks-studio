@@ -35,7 +35,43 @@ A tool is a window a user opens from a tool block or the Tools menu.
 
 3. To open it from a block, add a Start block with `trigger: 'tool'` and `tool: 'view'` on the `tools.tools` palette. See `plugins/status/` for a small real one.
 
+   `toolWindow.openedFrom` is the tool block it was opened from. Each click on a tool block draws the view fresh, so reading it once when the view starts is enough. If the tool has unsaved work, the window asks before it starts again.
+
+To keep work in this browser after the window closes, use `toolWindow`:
+
+- `saveWork(value)` keeps a plain value for the tool block that opened the window, in this
+  project. `savedWork` gives it back when the window opens again from that block. The newest 20
+  are kept. Check `savedWork` before you use it: it may be old or broken. See
+  `plugins/arpeggio/saved-marks.ts`.
+  Call `saveWork` only after the user changes something, never when the window opens, so
+  opening many tool blocks can't push out real work. See `plugins/arpeggio/use-arpeggio.ts`.
+- `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
+
+Neither is ever kept in the project.
+
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
+
+## Add an item to a block's menu
+
+A plugin can add an item to the menu that opens on one kind of block, even another plugin's block. Choosing the item makes one edit step, so undo takes it back. The plugin never changes the project itself: `act` gives back the step, and the app applies it.
+
+List it in `main.ts`:
+
+```ts
+blockMenuItems: [
+  {
+    name: 'hide',
+    block: 'logic.start',
+    label: 'wiggle.menu.hide',
+    icon: 'hide',
+    // Optional: the item shows a tick while this is true.
+    isTicked: (project, block) => isHidden(project, block),
+    act: (project, block) => makeHideStep(project, block),
+  },
+],
+```
+
+`label` is a full text key. `icon` names one of the base's icons. See `plugins/music/stack-sound.ts` for a real one.
 
 ## Words
 

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { useState } from 'react';
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import type { PluginContents, ToolDefinition, ToolProps } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -11,7 +12,7 @@ afterEach(() => {
 });
 
 // The net tool's words, as its text file would hold them.
-const NET_WORDS = { start: 'Start a grid', done: 'Done' };
+const NET_WORDS = { start: 'Start a grid', done: 'Done', keep: 'Keep a knot' };
 
 // A tool that shows what its window told it, and can mark unsaved work or close itself.
 function NetView({ api, toolWindow }: ToolProps) {
@@ -19,6 +20,15 @@ function NetView({ api, toolWindow }: ToolProps) {
     <div>
       <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}, ${toolWindow.mode}`}</p>
       <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
+      <p>{`kept ${toolWindow.savedWork === undefined ? 'nothing' : JSON.stringify(toolWindow.savedWork)}`}</p>
+      <button
+        type="button"
+        onClick={() => {
+          toolWindow.saveWork('knot');
+        }}
+      >
+        {NET_WORDS.keep}
+      </button>
       <button
         type="button"
         onClick={() => {
@@ -34,6 +44,24 @@ function NetView({ api, toolWindow }: ToolProps) {
         }}
       >
         {NET_WORDS.done}
+      </button>
+    </div>
+  );
+}
+
+// Like a real tool, it reads the block it was opened from once, when it is first drawn.
+function KeeperView({ toolWindow }: ToolProps) {
+  const [block] = useState(toolWindow.openedFrom);
+  return (
+    <div>
+      <p>{`keeper for ${block ?? 'nowhere'}`}</p>
+      <button
+        type="button"
+        onClick={() => {
+          toolWindow.setUnsavedWork(true);
+        }}
+      >
+        {NET_WORDS.start}
       </button>
     </div>
   );
@@ -58,7 +86,8 @@ const NET: ToolDefinition = {
   minHeight: 120,
 };
 const CRAB: ToolDefinition = { ...NET, name: 'crab', title: 'sea.crab', view: BrokenView };
-const SEA_WITH_TOOLS: PluginContents = { ...SEA_WITH_PIECES, tools: [NET, CRAB] };
+const KEEPER: ToolDefinition = { ...NET, name: 'keeper', title: 'sea.keeper', view: KeeperView };
+const SEA_WITH_TOOLS: PluginContents = { ...SEA_WITH_PIECES, tools: [NET, CRAB, KEEPER] };
 
 async function showWithTools() {
   const shown = await showWindow({ contents: SEA_WITH_TOOLS });
@@ -212,4 +241,78 @@ test('"sheets on phone": on a phone a tool is a full-screen sheet, and only the 
   expect(net.dataset.mode).toBe('sheet');
   expect(net.hidden).toBe(true);
   expect(screen.getByRole('dialog', { name: 'Crab' }).hidden).toBe(false);
+});
+
+test('a tool keeps its work for the tool block that opened it, and gets it back only from that block', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net', 'b7');
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.keep }));
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
+
+  shown.open('sea.net', 'b8');
+  expect(screen.getByText('kept nothing')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
+  shown.open('sea.net', 'b7');
+
+  expect(screen.getByText('kept "knot"')).toBeTruthy();
+});
+
+test('a click on a second tool block draws the tool fresh for that block', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.keeper', 'b1');
+
+  shown.open('sea.keeper', 'b2');
+
+  expect(screen.getByText('keeper for b2')).toBeTruthy();
+});
+
+test('with unsaved work, a click on another tool block asks first; Keep open keeps the work', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.keeper', 'b1');
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+
+  shown.open('sea.keeper', 'b2');
+  expect(screen.getByText('keeper for b1')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Keep open' }));
+
+  expect(screen.getByText('keeper for b1')).toBeTruthy();
+  expect(shown.toolStore.read()[0]?.openedFrom).toBe('b1');
+});
+
+test('with unsaved work, saying yes to the question opens the tool fresh for the new block', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.keeper', 'b1');
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+
+  shown.open('sea.keeper', 'b2');
+  // The question's Yes is the last Close button in the window.
+  const closeButtons = screen.getAllByRole('button', { name: 'Close' });
+  fireEvent.click(closeButtons[closeButtons.length - 1] ?? document.body);
+
+  expect(screen.getByText('keeper for b2')).toBeTruthy();
+  expect(shown.toolStore.read()[0]?.hasUnsavedWork).toBe(false);
+});
+
+test('opening an open tool from the Tools list keeps its view and work', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.keeper', 'b1');
+
+  shown.open('sea.keeper');
+
+  expect(screen.getByText('keeper for b1')).toBeTruthy();
+  expect(shown.toolStore.read()[0]?.openedFrom).toBe('b1');
+});
+
+test('a tool block clicked while the close question shows leaves the question as it was: Yes closes', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net', 'b1');
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+  shown.open('sea.net', 'b2');
+  // The question's Yes is the last Close button in the window.
+  const closeButtons = screen.getAllByRole('button', { name: 'Close' });
+  fireEvent.click(closeButtons[closeButtons.length - 1] ?? document.body);
+
+  expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
 });

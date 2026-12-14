@@ -1,13 +1,14 @@
 import type { Booking } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
-import { drumKeyOf, programOf } from './general-midi';
+import { programOf } from './general-midi';
 import type { MidiEvent } from './midi-file';
+import { trackNameEvents } from './track-names';
 
 /** One sound to write: its MIDI key, its pitch bend, and its run times in seconds. */
 type MidiSound = { key: number; bend: number; at: number; length: number; volume: number };
 
 /** The sounds of one channel of the sound service: one thread playing one instrument. */
-type SoundTrack = { instrument: string; isDrum: boolean; sounds: MidiSound[] };
+type SoundTrack = { channel: string; instrument: string; isDrum: boolean; sounds: MidiSound[] };
 
 const NOTE_OFF = 0x80;
 const NOTE_ON = 0x90;
@@ -37,7 +38,10 @@ function keyAndBend(hz: number): { key: number; bend: number } {
   return { key, bend: Math.round(NO_BEND + (offKey / BEND_SEMITONES) * NO_BEND) };
 }
 
-function hitSound(hit: HitBooking): MidiSound {
+/** The General MIDI drum key a drum sound plays as, like 38 for `drums.snare`. */
+export type DrumKeyOf = (instrument: string) => number;
+
+function hitSound(hit: HitBooking, drumKeyOf: DrumKeyOf): MidiSound {
   const key = drumKeyOf(hit.instrument);
   return { key, bend: NO_BEND, at: hit.at, length: hit.length, volume: hit.volume };
 }
@@ -56,19 +60,24 @@ function addSound(
 ): void {
   // A pitch MIDI has no key for can't be written; a silent sound would play at velocity 1.
   if (sound.key < 0 || sound.key > HIGHEST_KEY || sound.volume <= 0) return;
-  const track = tracks.get(booked.channel) ?? { instrument: booked.instrument, isDrum, sounds: [] };
+  const track = tracks.get(booked.channel) ?? {
+    channel: booked.channel,
+    instrument: booked.instrument,
+    isDrum,
+    sounds: [],
+  };
   track.sounds.push(sound);
   tracks.set(booked.channel, track);
 }
 
 // One track per channel of the sound service, in the order the channels first sound.
-function groupByChannel(bookings: readonly Booking[]): SoundTrack[] {
+function groupByChannel(bookings: readonly Booking[], drumKeyOf: DrumKeyOf): SoundTrack[] {
   const tracks: Tracks = new Map();
   for (const booking of bookings) {
     // The sound plugin records exactly HitBooking and NoteBooking under these names.
     if (booking.name === 'sound.hit') {
       const hit = booking.data as HitBooking;
-      addSound(tracks, hit, hitSound(hit), true);
+      addSound(tracks, hit, hitSound(hit, drumKeyOf), true);
     }
     if (booking.name === 'sound.note') {
       const note = booking.data as NoteBooking;
@@ -96,12 +105,14 @@ function inPlayOrder(first: MidiEvent, second: MidiEvent): number {
 
 function trackEvents(
   track: SoundTrack,
+  name: string,
   channel: number,
   tickAt: (seconds: number) => number,
 ): MidiEvent[] {
-  const events: MidiEvent[] = track.isDrum
-    ? []
-    : [{ tick: 0, bytes: [PROGRAM_CHANGE | channel, programOf(track.instrument)] }];
+  const events: MidiEvent[] = [...trackNameEvents(name)];
+  if (!track.isDrum) {
+    events.push({ tick: 0, bytes: [PROGRAM_CHANGE | channel, programOf(track.instrument)] });
+  }
   let bend = NO_BEND;
   for (const sound of track.sounds) {
     const start = tickAt(sound.at);
@@ -120,15 +131,19 @@ function tunedChannel(tunedIndex: number): number {
   return channel < DRUM_CHANNEL ? channel : channel + 1;
 }
 
-/** One MIDI track for each thread and instrument, from a render's sound bookings, with drums on channel 10. */
+/** One MIDI track for each thread and instrument, from a render's sound bookings, with drums on channel 10, named after its thread by `threadNames`. */
 export function soundTracks(
   bookings: readonly Booking[],
   tickAt: (seconds: number) => number,
+  drumKeyOf: DrumKeyOf,
+  threadNames: ReadonlyMap<string, string>,
 ): MidiEvent[][] {
   let tunedCount = 0;
-  return groupByChannel(bookings).map((track) => {
-    if (track.isDrum) return trackEvents(track, DRUM_CHANNEL, tickAt);
+  return groupByChannel(bookings, drumKeyOf).map((track) => {
+    // A channel starts with its thread's id and a slash, like `3/sound.piano`.
+    const name = threadNames.get(track.channel.split('/')[0] ?? '') ?? '';
+    if (track.isDrum) return trackEvents(track, name, DRUM_CHANNEL, tickAt);
     tunedCount += 1;
-    return trackEvents(track, tunedChannel(tunedCount - 1), tickAt);
+    return trackEvents(track, name, tunedChannel(tunedCount - 1), tickAt);
   });
 }

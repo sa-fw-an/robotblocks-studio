@@ -1,7 +1,9 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
+import type { ScoreService } from '../score/services';
 import { readMeter } from './conductor';
 import type { Meter } from './conductor';
+import { keyChangesIn } from './key-changes';
 import { writeMidi } from './write-midi';
 import type { StartTiming } from './write-midi';
 
@@ -31,7 +33,17 @@ export default definePlugin({
       mimeType: 'audio/midi',
       async run(project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-        return writeMidi(render, startTimingOf(project));
+        const score = ctx.api.services.get<ScoreService>('score');
+        const keys = keyChangesIn(project, render.messages, score);
+        const drumKeyOf = (instrument: string) => score.placeDrum(instrument).midiKey;
+        const fromScore = { keys, drumKeyOf, meterNumbers: score.meterNumbers };
+        const file = writeMidi(render, startTimingOf(project), fromScore);
+        // A file with no notes would only puzzle the user, so the export stops and says why.
+        if (file === undefined) {
+          ctx.api.notify('nothingToSave', { kind: 'warning' });
+          throw new Error('The project plays no note MIDI can write');
+        }
+        return file;
       },
     },
   ],

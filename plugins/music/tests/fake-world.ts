@@ -8,6 +8,7 @@ import type {
   PlainValue,
   PluginApi,
   PluginMemory,
+  Project,
   RunResult,
   SettingDefinition,
   Signal,
@@ -32,6 +33,9 @@ type FakeSetup = {
   stacks?: Record<string, FoundStack[]>;
   // Services other than sound, by name, like `stage.grids`. Music's own `music.notes` is a fresh one unless given here.
   services?: Record<string, object>;
+  // The project `ctx.program.read` gives. Left out, an empty one.
+  pluginData?: Project['pluginData'];
+  blocks?: Project['blocks'];
 };
 
 /** A fake sound service that writes down every booking, so tests make no sound. */
@@ -63,6 +67,8 @@ export function makeFakeSound(): FakeSound {
     setMasterVolume: (volume, at) => masterVolumes.push({ volume, at }),
     silence: () => undefined,
     stopInstrument: () => undefined,
+    holdNow: () => undefined,
+    releaseNow: () => undefined,
   };
 }
 
@@ -128,6 +134,8 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
       yield* [];
       return undefined;
     },
+    isLastBlockOf: () => false,
+    stackDepth: 0,
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data, runTime: record.now });
     },
@@ -150,13 +158,25 @@ function partsMusicNeverUses() {
     block: 'block1',
     trigger: () => notInThisFake('triggers'),
     stopThread: () => notInThisFake('stopThread'),
-    program: {
-      read: () => notInThisFake('project'),
-      apply: () => notInThisFake('edit steps'),
-      findSlotValues: () => notInThisFake('slot values'),
-    },
     pause: () => notInThisFake('pause'),
   } satisfies Partial<BlockCtx>;
+}
+
+function fakeProject(setup: FakeSetup): Project {
+  return {
+    format: 1,
+    id: 'fake',
+    title: '',
+    created: '',
+    modified: '',
+    app: '',
+    plugins: [],
+    settings: {},
+    pluginData: setup.pluginData ?? {},
+    assets: [],
+    stacks: [],
+    blocks: setup.blocks ?? {},
+  };
 }
 
 /** Makes a fake ctx for one thread at run time 0, with a fake sound service. */
@@ -194,6 +214,11 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
     // Cast: music asks for the sound service and its own note hearers by their types; a test hands in any other it needs, else it is off.
     service: (name) => (setup.services?.[name] ?? ownServices[name]) as never,
+    program: {
+      read: () => fakeProject(setup),
+      apply: () => notInThisFake('edit steps'),
+      findSlotValues: () => notInThisFake('slot values'),
+    },
     ...partsMusicNeverUses(),
   };
   return Object.assign(record, { ctx });

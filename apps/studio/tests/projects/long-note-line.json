@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "p_long_note_line",
+  "title": "A line across a long note",
+  "created": "2026-12-15T00:00:00Z",
+  "modified": "2026-12-15T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "note1" } },
+    "note1": { "name": "music.note", "slots": { "value": "4/1" }, "inside": { "do": "forward1" } },
+    "forward1": { "name": "turtle.forward", "slots": { "steps": 100 } }
+  }
+}

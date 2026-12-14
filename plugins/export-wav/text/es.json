@@ -1,5 +1,6 @@
 {
   "title": "Exportar WAV",
   "description": "Guarda el sonido de tu programa como un archivo WAV, hecho más rápido de lo que suena.",
-  "label": "Archivo de sonido WAV"
+  "label": "Archivo de sonido WAV",
+  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar."
 }

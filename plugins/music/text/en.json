@@ -51,6 +51,7 @@
   "errors": {
     "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
     "noteValueNotPositive": "A note length must be more than 0.",
+    "swingTooLong": "Swing's amount must be less than the note value it swings, or the second note of each pair has no length left.",
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
@@ -129,6 +130,8 @@
       "minor-blues": "minor blues",
       "major-blues": "major blues",
       "whole-tone": "whole tone",
+      "augmented": "augmented",
+      "prometheus": "prometheus",
       "minor-pentatonic": "minor pentatonic",
       "major-pentatonic": "major pentatonic",
       "alt-pentatonic": "alt pentatonic",
@@ -415,6 +418,8 @@
       "minor-blues": "minor blues",
       "major-blues": "major blues",
       "whole-tone": "whole tone",
+      "augmented": "augmented",
+      "prometheus": "prometheus",
       "minor-pentatonic": "minor pentatonic",
       "major-pentatonic": "major pentatonic",
       "alt-pentatonic": "alt pentatonic",
@@ -658,7 +663,7 @@
     "slots": {
       "semitones": "semitones"
     },
-    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0."
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone."
   },
   "scalar-transpose": {
     "label": "scalar transpose",
@@ -1070,5 +1075,9 @@
     "label": "instrument",
     "slots": { "value": "instrument" },
     "help": "An instrument, like piano."
+  },
+  "menu": {
+    "muted": "Mute",
+    "soloed": "Solo"
   }
 }

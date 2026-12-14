@@ -51,6 +51,8 @@ type NotePlayed = {
   hz: number[];
   // The hertz of the pitches a tie held on from the note before.
   heldHz: number[];
+  // A note of a muted or soloed-out stack, which exports leave out.
+  isSilent: boolean;
 };
 
 // A note's sounds are booked at the same run time as its message's `start`.
@@ -135,7 +137,18 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   const drums = textListIn(data, 'drums');
   const hz = numbersIn(data.hz);
   const heldHz = numbersIn(data.heldHz);
-  const fields = { thread, start, wholeNotesPlayed, noteValue, pitches, drums, hz, heldHz };
+  const isSilent = data.isSilent === true;
+  const fields = {
+    thread,
+    start,
+    wholeNotesPlayed,
+    noteValue,
+    pitches,
+    drums,
+    hz,
+    heldHz,
+    isSilent,
+  };
   return { ...fields, ...readMarkings(data) };
 }
 
@@ -166,7 +179,8 @@ export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
       waiting.set(changed.thread, { ...waiting.get(changed.thread), ...changed.change });
     }
     const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
-    if (played === undefined) continue;
+    // A silent note is skipped, so a change waits for the next note that is heard.
+    if (played === undefined || played.isSilent) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
     const note = readNote(played, volumes);

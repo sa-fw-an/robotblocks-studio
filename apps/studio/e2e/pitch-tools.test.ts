@@ -38,6 +38,13 @@ async function openToolBlock(page: Page, blockId: string, title: string): Promis
   return clickToolBlock(page, blockId, title);
 }
 
+// Presses Save as action and gives how many blocks the workspace had before.
+async function saveAsAction(page: Page, tool: Locator): Promise<number> {
+  const blocksBefore = await workspaceBlocks(page).count();
+  await tool.getByRole('button', { name: 'Save as action' }).click();
+  return blocksBefore;
+}
+
 test('a Pitch Staircase block opens stairs from its pitches, and Save as action writes them', async ({
   page,
 }) => {
@@ -48,11 +55,10 @@ test('a Pitch Staircase block opens stairs from its pitches, and Save as action 
   await tool.getByRole('button', { name: /^196\.00 Hz, sol 3/ }).click();
   await expect(stairs).toHaveCount(3);
   await expect(stairs.first()).toContainText('294.00 Hz');
-  const blocksBefore = await workspaceBlocks(page).count();
-  await tool.getByRole('button', { name: 'Save as action' }).click();
+  const blocksBefore = await saveAsAction(page, tool);
 
-  // The action and one block per stair.
-  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 4);
+  // The action, one block per stair, and a times block in the made stair's hertz (196 × 3/2).
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 3 + 1);
 });
 
 test('a Pitch Slider block opens a slider for each hertz block, moved by the arrow keys', async ({
@@ -68,8 +74,7 @@ test('a Pitch Slider block opens a slider for each hertz block, moved by the arr
 
   await first.press('Shift+ArrowUp');
   await expect(first).toHaveAttribute('aria-valuetext', '880.00 Hz');
-  const blocksBefore = await workspaceBlocks(page).count();
-  await tool.getByRole('button', { name: 'Save as action' }).click();
+  const blocksBefore = await saveAsAction(page, tool);
 
   // The action, then a note holding a hertz block for each slider.
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 5);
@@ -90,8 +95,7 @@ test('an Arpeggio block opens a grid of its steps; marks are made by keyboard an
     'aria-pressed',
     'true',
   );
-  const blocksBefore = await workspaceBlocks(page).count();
-  await tool.getByRole('button', { name: 'Save as action' }).click();
+  const blocksBefore = await saveAsAction(page, tool);
 
   // The action; step 1 is a transpose holding a note and its pitch; steps 2 and 3 a note and a rest each.
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 3 + 2 * 2);

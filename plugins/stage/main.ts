@@ -15,6 +15,7 @@ import colors from './colors';
 import { makePictureService } from './picture-service';
 import { backgroundSetting, keepDrawingSetting, readDefaultBackground } from './settings';
 import { findStage, makeRenderedPart, resetStage, startStage } from './stage-booking';
+import { dropGrowingLines } from './stage-picture';
 import { startGrids } from './stage-grids';
 import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
@@ -70,6 +71,10 @@ export default definePlugin({
       // A headless run has no screen, so it starts its own middle and sprites.
       if (run.isHeadless) stage.rendered = makeRenderedPart();
       else resetStage(stage, api.settings.read(keepDrawingSetting));
+    },
+    // Stop shows every booked drawing first, so a growing line has its whole line by now, unless none was booked.
+    stopped(api) {
+      dropGrowingLines(findStage(api).picture);
     },
   },
 });

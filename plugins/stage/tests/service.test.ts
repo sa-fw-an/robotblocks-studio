@@ -49,6 +49,44 @@ test('a booked clear empties the drawing but keeps the background', async () => 
   expect(world.stage.picture.background).toEqual({ hue: 40, shade: 50, grey: 100 });
 });
 
+test("a clear with an owner takes away only that owner's drawings", async () => {
+  const world = await startStageWorld();
+  const mine = { ...LINE, owner: 's1' };
+  const theirs = { ...LINE, owner: 's2' };
+  world.service.draw(0.5, mine);
+  world.service.draw(0.5, theirs);
+  world.service.draw(1, { kind: 'clear', owner: 's1' });
+
+  world.showBooked();
+
+  expect(world.stage.picture.drawings).toEqual([theirs]);
+});
+
+test("a growing line shows apart from the drawing until its owner's next line takes its place", async () => {
+  const world = await startStageWorld();
+  world.service.draw(0, { ...LINE, owner: 's1', isGrowing: true });
+  world.service.draw(0.1, { ...LINE, owner: 's1', isGrowing: true });
+  world.showBooked();
+  expect(world.stage.picture.drawings).toEqual([]);
+  expect([...world.stage.picture.growing.values()]).toHaveLength(1);
+
+  world.service.draw(0.2, { ...LINE, owner: 's1' });
+  world.showBooked();
+
+  expect(world.stage.picture.drawings).toEqual([{ ...LINE, owner: 's1' }]);
+  expect(world.stage.picture.growing.size).toBe(0);
+});
+
+test('Stop drops a line still growing, so the picture shows only what was drawn', async () => {
+  const world = await startStageWorld();
+  world.service.draw(0, { ...LINE, owner: 's1', isGrowing: true });
+  world.showBooked();
+
+  world.pressStop();
+
+  expect(world.stage.picture.growing.size).toBe(0);
+});
+
 test('sprites are shown and hidden at their booked times, by id', async () => {
   const world = await startStageWorld();
 

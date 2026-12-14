@@ -6,7 +6,7 @@
   },
   "rhythm-maker": {
     "label": "rhythm maker",
-    "help": "Click it to open the Rhythm Maker. Each set drum block inside makes a ruler, as long as the rhythm blocks inside it."
+    "help": "Click it to open the Rhythm Maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
   },
   "tool": {
     "rulers": "Rulers",

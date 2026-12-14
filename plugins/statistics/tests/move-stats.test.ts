@@ -13,6 +13,14 @@ test('a move counts the straight distance from where the turtle was to where it 
   expect(stats.stepsMoved).toBe(50);
 });
 
+test('a bezier counts the length of its curve', () => {
+  const stats = readMoveStats([
+    moved({ kind: 'bezier', length: 120, to: { x: 0, y: 100, heading: 0 } }),
+  ]);
+
+  expect(stats.stepsMoved).toBe(120);
+});
+
 test('moves with the pen up count as moved but not as drawn', () => {
   const stats = readMoveStats([
     moved({ kind: 'forward', to: { x: 0, y: 100, heading: 0 } }),

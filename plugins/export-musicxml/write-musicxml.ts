@@ -1,4 +1,5 @@
 import type {
+  MeterNumbers,
   Score,
   ScoreChange,
   ScoreKey,
@@ -6,7 +7,13 @@ import type {
   ScorePart,
   WrittenNote,
 } from '../score/services';
-import { drumIdsOf, isDrumPart, lineNameDirections, scoreInstruments } from './musicxml-drums';
+import {
+  drumIdsOf,
+  isDrumPart,
+  lineNameDirections,
+  midiInstruments,
+  scoreInstruments,
+} from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
 import { xmlText } from './xml-text';
@@ -28,6 +35,10 @@ const MUSICXML_MODES = [
 const CLEF_ELEMENTS: Record<ScorePart['clef'], string> = {
   treble: '<clef><sign>G</sign><line>2</line></clef>',
   bass: '<clef><sign>F</sign><line>4</line></clef>',
+  'bass-8vb':
+    '<clef><sign>F</sign><line>4</line><clef-octave-change>-1</clef-octave-change></clef>',
+  'treble-8va':
+    '<clef><sign>G</sign><line>2</line><clef-octave-change>1</clef-octave-change></clef>',
   percussion: '<clef><sign>percussion</sign></clef>',
   'percussion-line':
     '<clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details>',
@@ -63,13 +74,15 @@ function keyElement(key: ScoreKey): string {
   return `<key><fifths>${String(key.fifths)}</fifths><mode>${musicXmlMode(key.mode)}</mode></key>`;
 }
 
-function timeElement(meter: ScoreMeter): string {
-  return `<time><beats>${String(meter.beatsPerBar)}</beats><beat-type>${String(meter.beatValue.bottom)}</beat-type></time>`;
+function timeElement(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
+  const { top, bottom } = meterNumbers(meter);
+  return `<time><beats>${String(top)}</beats><beat-type>${String(bottom)}</beat-type></time>`;
 }
 
-function attributes(part: ScorePart, divisions: number): string {
+function attributes(part: ScorePart, divisions: number, meterNumbers: MeterNumbers): string {
   const key = isDrumPart(part) ? '' : keyElement(part.key);
-  return `<attributes><divisions>${String(divisions)}</divisions>${key}${timeElement(part.meter)}${CLEF_ELEMENTS[part.clef]}</attributes>`;
+  const time = timeElement(part.meter, meterNumbers);
+  return `<attributes><divisions>${String(divisions)}</divisions>${key}${time}${CLEF_ELEMENTS[part.clef]}</attributes>`;
 }
 
 function tempoDirection(tempo: number): string {
@@ -78,16 +91,25 @@ function tempoDirection(tempo: number): string {
 }
 
 // A change in the middle of a part comes just before its note: new attributes, then the tempo.
-function changeElements(change: ScoreChange | undefined, part: ScorePart): string[] {
+function changeElements(
+  change: ScoreChange | undefined,
+  part: ScorePart,
+  meterNumbers: MeterNumbers,
+): string[] {
   if (change === undefined) return [];
   const key = change.key === undefined || isDrumPart(part) ? '' : keyElement(change.key);
-  const time = change.meter === undefined ? '' : timeElement(change.meter);
+  const time = change.meter === undefined ? '' : timeElement(change.meter, meterNumbers);
   const elements = key + time === '' ? [] : [`<attributes>${key}${time}</attributes>`];
   return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
 }
 
-/** What every note of a part is written with: its divisions, drum ids and percussion-line names. */
-type PartWriting = { divisions: number; drumIds: DrumIds; names: string[][] };
+/** What every note of a part is written with: its divisions, drum ids, percussion-line names and the score service's meter rule. */
+type PartWriting = {
+  divisions: number;
+  drumIds: DrumIds;
+  names: string[][];
+  meterNumbers: MeterNumbers;
+};
 
 function noteLines(
   note: WrittenNote,
@@ -97,7 +119,7 @@ function noteLines(
 ) {
   const { divisions, drumIds } = writing;
   return [
-    ...changeElements(note.change, part),
+    ...changeElements(note.change, part, writing.meterNumbers),
     ...directionsBefore(note.marks),
     ...noteElements({ note, tiedBefore, divisions, drumIds }),
     ...directionsAfter(note.marks),
@@ -105,13 +127,19 @@ function noteLines(
 }
 
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.
-function partElement(part: ScorePart, index: number, tempo: number): string[] {
+function partElement(
+  part: ScorePart,
+  index: number,
+  tempo: number,
+  meterNumbers: MeterNumbers,
+): string[] {
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
-  const writing: PartWriting = { divisions, drumIds, names: lineNameDirections(part) };
+  const names = lineNameDirections(part);
+  const writing: PartWriting = { divisions, drumIds, names, meterNumbers };
   let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
-    const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
+    const opening = measureIndex === 0 ? [attributes(part, divisions, meterNumbers)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
     const notes = measure.notes.flatMap((note, place) => {
       const name = writing.names[measureIndex]?.[place] ?? '';
@@ -137,21 +165,24 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
 
 function partListEntry(part: ScorePart, index: number): string {
   const id = partId(index);
-  const instruments = scoreInstruments(part, drumIdsOf(part, id));
+  const ids = drumIdsOf(part, id);
+  const instruments = scoreInstruments(part, ids) + midiInstruments(part, ids);
   return `    <score-part id="${id}"><part-name>${xmlText(part.name)}</part-name>${instruments}</score-part>`;
 }
 
-/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open. */
-export function writeMusicXml(score: Score): string {
+/** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open. `meterNumbers` is the score service's. */
+export function writeMusicXml(score: Score, meterNumbers: MeterNumbers): string {
   const lines = [
     XML_HEAD,
+    // An XML comment may not hold two dashes in a row.
+    ...score.rounded.map((line) => `<!-- ${line.replaceAll('--', '- -')} -->`),
     '<score-partwise version="4.0">',
     `  <work><work-title>${xmlText(score.title)}</work-title></work>`,
     '  <identification><encoding><software>RobotBlocks Studio</software></encoding></identification>',
     '  <part-list>',
     ...score.parts.map(partListEntry),
     '  </part-list>',
-    ...score.parts.flatMap((part, index) => partElement(part, index, score.tempo)),
+    ...score.parts.flatMap((part, index) => partElement(part, index, score.tempo, meterNumbers)),
     '</score-partwise>',
   ];
   return `${lines.join('\n')}\n`;

@@ -183,7 +183,8 @@ export function writeThread(
 // The thread's name shows once, on its top staff.
 function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
   const name = threadName(api, thread);
-  const labels = { words: (key: string) => api.text.find(key), threadName: name };
+  const { meterNumbers } = api.services.get<ScoreService>('score');
+  const labels = { words: (key: string) => api.text.find(key), threadName: name, meterNumbers };
   const parts = { api, thread, ...writeThread(api, thread), width, labels };
   return threadStaves(parts, isPianoRoll).map((staff, index) => (
     <StaffRow

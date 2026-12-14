@@ -6,7 +6,8 @@
   },
   "templates": {
     "set-drum": "اضبط الطبل",
-    "note-drum": "نوتة مع طبل"
+    "note-drum": "نوتة مع طبل",
+    "map-pitch-to-drum": "اربط الطبقة بطبل"
   },
   "errors": {
     "unknownDrum": "لا يوجد طبل أو مؤثر صوتي أو ضجيج اسمه '{name}'."
@@ -21,16 +22,27 @@
   },
   "sounds": {
     "kick": "طبل القدم",
+    "heavy-kick": "طبل قدم ثقيل",
     "snare": "طبل السنير",
+    "hard-snare": "طبل سنير قوي",
+    "soft-snare": "طبل سنير ناعم",
+    "snare-roll": "دحرجة السنير",
     "tom": "طبل توم",
+    "high-tom": "توم حاد",
+    "mid-tom": "توم متوسط",
+    "low-tom": "توم غليظ",
     "floor-tom": "توم أرضي",
     "bass-drum": "طبل الباص",
     "cup-drum": "طبل الكوب",
     "darbuka-drum": "طبلة دربكة",
     "taiko": "تايكو",
     "hi-hat": "هاي هات",
+    "closed-hi-hat": "هاي هات مغلق",
+    "open-hi-hat": "هاي هات مفتوح",
+    "pedal-hi-hat": "هاي هات بالدواسة",
     "ride-bell": "جرس الصنج",
     "cow-bell": "جرس البقرة",
+    "high-cow-bell": "جرس بقرة حاد",
     "triangle-bell": "مثلث",
     "finger-cymbals": "صنوج الأصابع",
     "chime": "جرس رنان",
@@ -91,7 +103,16 @@
   },
   "fixed-drum": {
     "label": "طبل",
-    "slots": { "value": "طبل" },
+    "slots": {
+      "value": "طبل"
+    },
     "help": "طبل أو صوت، مثل الطبل الكبير."
+  },
+  "map-pitch-to-drum": {
+    "label": "اربط الطبقة بطبل",
+    "slots": {
+      "drum": "طبل"
+    },
+    "help": "من هنا فصاعدًا، كل طبقة بداخلها تعزف هذا الطبل بدلًا منها أينما جاءت، حتى ينتهي المكدس."
   }
 }

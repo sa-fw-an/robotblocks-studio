@@ -100,7 +100,19 @@ test('every due drawing is shown, oldest first, so no line is lost', async () =>
   expect(shown).toEqual(['first', 'second', 'third']);
 });
 
-test('stop throws away every booked drawing', async () => {
+test('stop shows every booked drawing at once, so the picture matches where things already are', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.play(1);
+  clock.advance(0);
+  engine.time.bookVisual(0.5, () => shown.push('line'));
+
+  engine.stop();
+
+  expect(shown).toEqual(['line']);
+});
+
+test('after stop, a drawing is never shown twice', async () => {
   const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
   const shown: string[] = [];
   await engine.play(1);
@@ -111,7 +123,7 @@ test('stop throws away every booked drawing', async () => {
   clock.advance(1);
   engine.showDueDrawings();
 
-  expect(shown).toEqual([]);
+  expect(shown).toEqual(['line']);
 });
 
 test('a drawing booked while plugins reset for Play is shown, not thrown away', async () => {

@@ -72,6 +72,18 @@
     "label": "pixel colour",
     "help": "The colour of the stage under the turtle, as a hue from 0 to 100."
   },
+  "pixel-red": {
+    "label": "pixel red",
+    "help": "The red part of the stage colour under the turtle, from 0 to 100."
+  },
+  "pixel-green": {
+    "label": "pixel green",
+    "help": "The green part of the stage colour under the turtle, from 0 to 100."
+  },
+  "pixel-blue": {
+    "label": "pixel blue",
+    "help": "The blue part of the stage colour under the turtle, from 0 to 100."
+  },
   "ask": {
     "label": "ask",
     "slots": { "question": "question" },

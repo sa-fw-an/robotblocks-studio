@@ -8,7 +8,7 @@ import { startStageWorld } from './stage-world';
 
 const PEN = { color: { hue: 0, shade: 50, grey: 100 }, translucency: 0, size: 4 };
 
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the drawing layer first, then the sprites.
+// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
 class FakeCanvas {
   static contexts: FakeContext[] = [];
   readonly context = makeFakeContext();
@@ -58,13 +58,13 @@ test('a frame shows only the drawings booked at or before its run time', async (
 
   film.paintAt(1);
 
-  expect(strokesOn(FakeCanvas.contexts[0])).toBe(2);
+  expect(strokesOn(FakeCanvas.contexts[1])).toBe(2);
 });
 
 test('each frame paints only the drawings that are new since the frame before', async () => {
   const { film } = await startTestFilm([lineAt(0, 0), lineAt(10, 1), lineAt(20, 2)]);
   film.paintAt(1);
-  const drawingLayer = FakeCanvas.contexts[0];
+  const drawingLayer = FakeCanvas.contexts[1];
   if (drawingLayer !== undefined) drawingLayer.calls.length = 0;
 
   film.paintAt(2);
@@ -77,13 +77,13 @@ test('bookings recorded out of time order show at their own run time', async () 
 
   film.paintAt(1);
 
-  expect(strokesOn(FakeCanvas.contexts[0])).toBe(1);
+  expect(strokesOn(FakeCanvas.contexts[1])).toBe(1);
 });
 
-test('each frame copies the drawing, then the sprites on top, onto the canvas', async () => {
+test('each frame copies the backdrop, the drawing, then the sprites on top, onto the canvas', async () => {
   const { film, canvas } = await startTestFilm([lineAt(0, 0)]);
 
   film.paintAt(0);
 
-  expect(callNames(canvas)).toEqual(['setTransform', 'drawImage', 'drawImage']);
+  expect(callNames(canvas)).toEqual(['setTransform', 'drawImage', 'drawImage', 'drawImage']);
 });

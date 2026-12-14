@@ -34,6 +34,9 @@ function makeBase(
     findText: (fullKey) => fullKey,
     time: {
       ...standIns.time,
+      // The run started at clock time 0, and it is that time now.
+      now: () => 0,
+      toClockTime: (runTime) => runTime,
       bookVisual: (at, show) => {
         bookings.push({ at, show });
       },
@@ -74,6 +77,9 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
     openProject: async () => {
       kernel.messages.send('program.opened', {});
       await Promise.resolve();
+    },
+    pressStop: () => {
+      contents.run?.stopped?.(api);
     },
     clickStack: async () => {
       await contents.run?.prepare?.(api, LIVE_RUN);

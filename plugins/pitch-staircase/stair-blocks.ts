@@ -15,6 +15,19 @@ export function readStartingStairs(api: PluginApi, toolBlock: BlockId | undefine
   return readSetupStairs(tools.listSetup(api.program.read(), toolBlock), pitches);
 }
 
+function roundHertz(hz: number): number {
+  return Math.round(hz * HUNDREDTHS) / HUNDREDTHS;
+}
+
+// A stair made by a ratio keeps it: its hertz are the first stair's hertz times the ratio, as a `times` block.
+function hertzBlock(stair: Stair): NewBlock {
+  if (stair.top === stair.bottom)
+    return { name: 'music.hertz', slots: { hz: roundHertz(stair.hz) } };
+  const ratio = `${String(stair.top)}/${String(stair.bottom)}`;
+  const times = { name: 'logic.times', slots: { left: roundHertz(stair.fromHz), right: ratio } };
+  return { name: 'music.hertz', plugged: { hz: times } };
+}
+
 // A stair that is a pitch of the scale is saved as a pitch block, else as a hertz block. The action can
 // play anywhere, so its pitches are spelled for the project's key setting.
 function stairBlock(stair: Stair, key: MusicKeyService): NewBlock {
@@ -22,7 +35,7 @@ function stairBlock(stair: Stair, key: MusicKeyService): NewBlock {
   if (cents === 0) {
     return { name: 'music.pitch', slots: { pitch: key.spellInProjectKey(semitones) } };
   }
-  return { name: 'music.hertz', slots: { hz: Math.round(stair.hz * HUNDREDTHS) / HUNDREDTHS } };
+  return hertzBlock(stair);
 }
 
 /** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step. */

@@ -1,8 +1,12 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import abs from '../blocks/abs';
+import blend from '../blocks/blend';
 import distance from '../blocks/distance';
 import divide from '../blocks/divide';
+import gcd from '../blocks/gcd';
+import keepBetween from '../blocks/keep-between';
+import lcm from '../blocks/lcm';
 import minus from '../blocks/minus';
 import mod from '../blocks/mod';
 import negative from '../blocks/negative';
@@ -10,6 +14,7 @@ import oneOf from '../blocks/one-of';
 import plus from '../blocks/plus';
 import power from '../blocks/power';
 import random from '../blocks/random';
+import rescale from '../blocks/rescale';
 import roundDown from '../blocks/round-down';
 import sqrt from '../blocks/sqrt';
 import times from '../blocks/times';
@@ -98,6 +103,20 @@ test('power fails kindly when there is no answer', () => {
   );
 });
 
+test('times fails kindly when the answer is too big to hold', () => {
+  expect(() => runBlock(times, makeFakeWorld(), { left: 1e200, right: 1e200 })).toThrow(
+    new FakeFailure('noAnswer', undefined),
+  );
+});
+
+test('plus, minus and divide fail kindly when the answer is too big to hold', () => {
+  const world = makeFakeWorld();
+  const fails = new FakeFailure('noAnswer', undefined);
+  expect(() => runBlock(plus, world, { left: 1e308, right: 1e308 })).toThrow(fails);
+  expect(() => runBlock(minus, world, { left: -1e308, right: 1e308 })).toThrow(fails);
+  expect(() => runBlock(divide, world, { left: 1e308, right: 1e-10 })).toThrow(fails);
+});
+
 test('sqrt gives back the square root', () => {
   expect(runBlock(sqrt, makeFakeWorld(), { value: 64 })).toBe(8);
 });
@@ -142,4 +161,64 @@ test('one-of uses ctx.random to pick one of its two values', () => {
 
 test('distance gives back how far apart two points are', () => {
   expect(runBlock(distance, makeFakeWorld(), { x1: 0, y1: 0, x2: 3, y2: 4 })).toBe(5);
+});
+
+test('keep-between leaves a number inside the range as it is', () => {
+  expect(runBlock(keepBetween, makeFakeWorld(), { value: 5, low: 0, high: 10 })).toBe(5);
+});
+
+test('keep-between moves a number outside the range to the nearest end', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(keepBetween, world, { value: 15, low: 0, high: 10 })).toBe(10);
+  expect(runBlock(keepBetween, world, { value: -3, low: 0, high: 10 })).toBe(0);
+});
+
+test('keep-between works when low and high are the other way round', () => {
+  expect(runBlock(keepBetween, makeFakeWorld(), { value: 15, low: 10, high: 0 })).toBe(10);
+});
+
+test('blend gives back the number part of the way from the first to the second', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(blend, world, { from: 0, to: 100, amount: 0 })).toBe(0);
+  expect(runBlock(blend, world, { from: 0, to: 100, amount: 0.25 })).toBe(25);
+  expect(runBlock(blend, world, { from: 20, to: 10, amount: 1 })).toBe(10);
+});
+
+test('rescale moves 5 from the range 0 to 10 onto the range 0 to 100 as 50', () => {
+  const slots = { value: 5, 'from-low': 0, 'from-high': 10, 'to-low': 0, 'to-high': 100 };
+  expect(runBlock(rescale, makeFakeWorld(), slots)).toBe(50);
+});
+
+test('rescale works when the new range runs downwards', () => {
+  const slots = { value: 2, 'from-low': 0, 'from-high': 10, 'to-low': 100, 'to-high': 0 };
+  expect(runBlock(rescale, makeFakeWorld(), slots)).toBe(80);
+});
+
+test('rescale fails kindly when from low and from high are the same', () => {
+  const slots = { value: 5, 'from-low': 3, 'from-high': 3, 'to-low': 0, 'to-high': 100 };
+  expect(() => runBlock(rescale, makeFakeWorld(), slots)).toThrow(
+    new FakeFailure('emptyRange', undefined),
+  );
+});
+
+test('gcd gives back the biggest whole number that divides both: 12 and 18 give 6', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(gcd, world, { left: 12, right: 18 })).toBe(6);
+  expect(runBlock(gcd, world, { left: -12, right: 0 })).toBe(12);
+});
+
+test('lcm gives back the smallest whole number both divide: 4 and 6 give 12', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(lcm, world, { left: 4, right: 6 })).toBe(12);
+  expect(runBlock(lcm, world, { left: -4, right: 6 })).toBe(12);
+  expect(runBlock(lcm, world, { left: 4, right: 0 })).toBe(0);
+});
+
+test('gcd and lcm fail kindly for a number that is not whole', () => {
+  expect(() => runBlock(gcd, makeFakeWorld(), { left: 2.5, right: 5 })).toThrow(
+    new FakeFailure('notWhole', { left: 2.5, right: 5 }),
+  );
+  expect(() => runBlock(lcm, makeFakeWorld(), { left: 4, right: 1.5 })).toThrow(
+    new FakeFailure('notWhole', { left: 4, right: 1.5 }),
+  );
 });

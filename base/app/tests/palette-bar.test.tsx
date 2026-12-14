@@ -116,14 +116,14 @@ test('search opens the palettes holding a match, even closed ones, and shows onl
   expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
 
   fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
-    target: { value: 'word' },
+    target: { value: 'sum' },
   });
 
   const results = screen.getByRole('tree', { name: 'Search results' });
   const sums = within(results).getByRole('treeitem', { name: 'Sums' });
   expect(sums.getAttribute('aria-expanded')).toBe('true');
   expect(within(results).queryByRole('treeitem', { name: 'Moves' })).toBeNull();
-  expect(shownBlocks(results)).toEqual(['word']);
+  expect(shownBlocks(results)).toEqual(['sum 0 0']);
 });
 
 test('clearing the search brings the tree back as it was, and search stores nothing', async () => {

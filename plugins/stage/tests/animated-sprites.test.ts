@@ -27,7 +27,7 @@ const ANIMATED: SpriteImage = {
   animation: { frames: FRAMES.map((image) => ({ image, delay: 10 })), plays: Infinity },
 };
 
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the drawing layer first, then the sprites.
+// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
 class FakeCanvas {
   static contexts: FakeContext[] = [];
   readonly context = makeFakeContext();
@@ -44,6 +44,7 @@ function startPainter(findImage: () => SpriteImage) {
   const spriteContext = makeFakeContext();
   const painter = makeStagePainter({
     picture,
+    backdropContext: makeFakeContext(),
     drawingContext: makeFakeContext(),
     spriteContext,
     findDefaultBackground: () => WHITE,
@@ -115,7 +116,7 @@ test('a film shows the GIF frame due at each run time, the same every time', asy
     });
     return [1, 1.4, 1.5, 2.2].map((runTime) => {
       film.paintAt(runTime);
-      return colorOf(FakeCanvas.contexts[1]?.drawnImages.at(-1));
+      return colorOf(FakeCanvas.contexts[2]?.drawnImages.at(-1));
     });
   };
 

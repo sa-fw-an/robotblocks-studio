@@ -21,12 +21,14 @@ function compareStarts(first: ImportedNote, second: ImportedNote): number {
 }
 
 // A tied note and the notes it ties into, one after another, as one note. A tie into nothing ends there.
+// Sheet music writes a tied note's staccato on its last note, so a staccato on any of them counts.
 function joinFrom(
   first: ImportedNote,
   byPlace: Map<string, ImportedNote[]>,
   joined: Set<ImportedNote>,
 ): ImportedNote {
   let length = first.length;
+  let isStaccato = first.isStaccato === true;
   let last = first;
   while (last.isTiedToNext === true) {
     const end = addFractions(last.start, last.length);
@@ -34,9 +36,10 @@ function joinFrom(
     if (next === undefined) break;
     joined.add(next);
     length = addFractions(length, next.length);
+    isStaccato ||= next.isStaccato === true;
     last = next;
   }
-  return { ...first, length, isTiedToNext: false };
+  return { ...first, length, isTiedToNext: false, isStaccato };
 }
 
 function joinPartTies(notes: readonly ImportedNote[]): ImportedNote[] {

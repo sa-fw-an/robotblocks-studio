@@ -22,6 +22,13 @@ test('dictionaries are shared by name between stacks, like variables, whatever t
   expect(runBlock(get, makeFakeCtx(run, 's2'), { name: ' notes ', key: 'first' })).toBe(4);
 });
 
+test('dictionary names match whatever spaces sit between their words', () => {
+  const run = makeFakeRun();
+  runBlock(set, makeFakeCtx(run), { name: 'my  notes', key: 'first', value: 4 });
+
+  expect(runBlock(get, makeFakeCtx(run), { name: 'my\u00a0notes', key: 'first' })).toBe(4);
+});
+
 test('get value gives 0 for a missing dictionary or key', () => {
   const ctx = makeFakeCtx(makeFakeRun());
   runBlock(set, ctx, { name: 'Notes', key: 'first', value: 4 });
@@ -84,4 +91,13 @@ test('a name or key JavaScript keeps for itself fails kindly', () => {
   expect(() => runBlock(set, ctx, { name: '__proto__', key: 'a', value: 1 })).toThrow(
     new FakeFailure('reservedName'),
   );
+});
+
+test('a dictionary called constructor is a dictionary like any other', () => {
+  const ctx = makeFakeCtx(makeFakeRun());
+
+  runBlock(set, ctx, { name: 'constructor', key: 'a', value: 1 });
+
+  expect(runBlock(dictionary, ctx, { name: 'constructor' })).toBe('{"a":1}');
+  expect(Object.hasOwn(Object, 'a')).toBe(false);
 });

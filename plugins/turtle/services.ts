@@ -1,4 +1,5 @@
 import type { BlockCtx, BlockId } from '@rbs/plugin-api';
+import type { StageDrawing, StagePen } from '../stage/services';
 
 /** Where a turtle is and how it looks, as a copy another plugin may read. */
 export type TurtleFacts = {
@@ -17,6 +18,10 @@ export type TurtleService = {
   read(ctx: BlockCtx, stack: BlockId): TurtleFacts;
   /** The stack whose turtle this thread drives now. */
   drivenStack(ctx: BlockCtx): BlockId;
+  /** The pen and font of the turtle this thread drives, as `write` uses them, so other plugins write text the same way. */
+  writing(ctx: BlockCtx): { pen: StagePen; font: string };
+  /** Inside a note, keeps a drawing, like shown words, to draw once the turtle's moves before it are drawn. False outside a note, or with no move kept: then draw it now. */
+  drawAfterMoves(ctx: BlockCtx, drawing: StageDrawing): boolean;
   /** From now on this thread drives the turtle of this stack. Gives back the stack it drove before, to give the turtle back. */
   drive(ctx: BlockCtx, stack: BlockId): BlockId;
   /** Moves this stack's turtle to x and y at this thread's run time, drawing a line if its pen is down. */

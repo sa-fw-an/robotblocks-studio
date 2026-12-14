@@ -102,6 +102,9 @@ function setSetting(setting: string, before: string, after: string): Change {
   return { kind: 'setSetting', plugin: 'music', setting, before, after };
 }
 
+/** The hertz music plays C4 at in just intonation. */
+export const JUST_C4_HZ = 264;
+
 // Music's meantone with 19 steps stands in as equal steps: the tool only shows what music gives.
 function fakeTuning(record: ToolRecord): MusicTuningService {
   return {
@@ -110,6 +113,11 @@ function fakeTuning(record: ToolRecord): MusicTuningService {
         ? Array.from({ length: 19 }, (_unused, step) => 2 ** (step / 19))
         : undefined,
     customTemperament: () => ({ ratios: record.custom, octave: record.octave }),
+    // Music's own hertz for C4 in just intonation, else equal temperament from A4 at 440 Hz.
+    baseHertz: (name, base) =>
+      name === 'just' && base.name === 'C' && base.octave === 4
+        ? JUST_C4_HZ
+        : PITCHES.hertzOfSemitones(PITCHES.semitonesOf(base) ?? 0),
     customTemperamentChanges: (custom) => {
       if (readRatios(custom) === undefined) return undefined;
       const ratios = setSetting(
@@ -139,6 +147,8 @@ function fakeWindow(record: ToolRecord): ToolWindow {
     openedFrom: 'tool1',
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,

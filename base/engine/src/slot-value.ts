@@ -10,8 +10,14 @@ import type { Fraction, ProjectSlotValue, SlotDefinition, SlotRules, Value } fro
 import { BlockFailure } from './block-failure';
 import type { EngineFailureCode } from './block-failure';
 
+// Infinity and NaN are not numbers any block can use, so they fail as words would.
+function checkFinite(number: number): number {
+  if (!Number.isFinite(number)) throw new BlockFailure('needsNumber', { value: String(number) });
+  return number;
+}
+
 function toNumber(value: Value): number {
-  if (typeof value === 'number') return value;
+  if (typeof value === 'number') return checkFinite(value);
   if (isFraction(value)) return fractionToNumber(value);
   const read = typeof value === 'string' ? readFraction(value) : undefined;
   if (read === undefined) throw new BlockFailure('needsNumber', { value });
@@ -20,7 +26,7 @@ function toNumber(value: Value): number {
 
 function toFraction(value: Value): Fraction | number {
   if (isFraction(value)) return value;
-  if (typeof value === 'number') return exactFraction(value) ?? value;
+  if (typeof value === 'number') return exactFraction(checkFinite(value)) ?? value;
   const read = typeof value === 'string' ? readFraction(value) : undefined;
   if (read === undefined) throw new BlockFailure('needsNumber', { value });
   return read;

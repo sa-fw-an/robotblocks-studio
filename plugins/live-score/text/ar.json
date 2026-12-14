@@ -47,7 +47,8 @@
     "right": "يمين {amount}",
     "arc": "قوس {angle}، نصف القطر {radius}",
     "setHeading": "تعيين الاتجاه {heading}",
-    "setXY": "تعيين س {x}، ص {y}"
+    "setXY": "تعيين س {x}، ص {y}",
+    "bezier": "منحنى بيزييه إلى س {x}، ص {y}"
   },
   "labels": {
     "note": "{sound}، {value}، المازورة {bar}، {thread}",

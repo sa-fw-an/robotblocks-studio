@@ -54,6 +54,13 @@ const slotBlocks = [
     },
   }),
   defineBlock({
+    name: 'endless',
+    palette: 'slots',
+    shape: 'value',
+    gives: 'number',
+    run: () => Number.POSITIVE_INFINITY,
+  }),
+  defineBlock({
     name: 'askTwice',
     palette: 'slots',
     shape: 'command',
@@ -120,6 +127,24 @@ test('a plugged text that is not a number fails the block it is plugged into', a
   expect(result.errors).toMatchObject([
     { data: { block: 'b1', code: 'needsNumber', params: { value: 'cat' } } },
   ]);
+});
+
+test('a plugged endless number fails in a number slot', async () => {
+  const result = await runBlock(
+    { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },
+    { v1: { name: 'slots.endless' } },
+  );
+
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'needsNumber' } }]);
+});
+
+test('a plugged endless number fails in a fraction slot', async () => {
+  const result = await runBlock(
+    { name: 'slots.showFraction', slots: { value: { block: 'v1' } } },
+    { v1: { name: 'slots.endless' } },
+  );
+
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'needsNumber' } }]);
 });
 
 test('a plugged value that breaks a slot rule fails with a kind error', async () => {

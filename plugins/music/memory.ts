@@ -15,6 +15,10 @@ export type Meter = { beatsPerBar: number; beatValue: Fraction };
  * and the semitones the Holders around that block raise its written pitch (null when not one even shift). */
 type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number | null };
 
+/** A note sounding now: each pitch as its nearest semitone above C0, the run time it started, and the pitches
+ * this thread sounded just before it (none after a gap), so the Harmony row compares one chord with the one before. */
+export type Sounding = { semitones: number[]; since: number; before: number[] };
+
 /** One drum ready to play, by instrument name, and the block that gave it. */
 type SoundingDrum = { drum: string; block: BlockId };
 
@@ -104,7 +108,12 @@ export type DefinedMode = { offsets: number[]; stepsPerOctave: number };
 
 /** An `invert` around a pitch: even, odd (around the half step above) or by scale steps. */
 // Scalar's center is its place on the key's scale (scale-places.ts), the others' semitones from C0.
-export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
+export type Inversion = {
+  center: number;
+  // Kept too, so a temperament like `equal-19` mirrors by its own steps.
+  centerPitch: PitchValue;
+  style: 'even' | 'odd' | 'scalar';
+};
 
 /** A change to every pitch inside a Holder: semitones (`transpose`), a sharp or flat added to its letter (`sharp`, `flat`), its letter's sign set (`accidental`), scale steps (`scalar-transpose`) or an `invert`. */
 export type PitchChange =
@@ -125,6 +134,9 @@ export type MusicThreadMemory = {
   wholeNotesPlayed: Fraction;
   // Null until the first note, which starts it at the thread's own time.
   stretch: TempoStretch | null;
+  // The beat of the bar and the bar the latest note or rest started on, for the Status tool, as `beat-count` and `bar-count` count them.
+  beat: Fraction;
+  bar: number;
   // How long the music before bar 1 is, in whole notes, from `pickup`.
   pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
@@ -151,22 +163,30 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
+  // The hertz the last note's first pitch sounded at, so a custom temperament's step can be read back.
+  lastHz: number | null;
   // The last note's first pitch as written, before the pitch Holders and set-octave moved it, and the note's before it.
   // Blocks that walk or measure the scale read these, so a transpose around them never moves a pitch twice.
   lastWrittenPitch: PitchValue | null;
   writtenBeforeLast: PitchValue | null;
   // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
+  // The note sounding now, null between notes, for the Status tool's Harmony row.
+  sounding: Sounding | null;
+  // The pitches of the last note that sounded and the run time it ended, so the next note knows what came before it.
+  lastSounded: { semitones: number[]; end: number } | null;
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
   lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead.
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
   drumVolumes: Record<string, number>;
+  // From the drums plugin's `map-pitch-to-drum`: a pitch named here, by its semitone, plays this drum from then on.
+  drumOfPitch: Record<string, string>;
+  // While `map-pitch-to-drum` runs its mouth, each pitch inside is mapped to this drum instead of played.
+  mappingDrum: string | null;
   // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
   instrumentVolumes: Record<string, number>;
-  // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as one list.
-  instrumentsInUse: string[];
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
@@ -223,6 +243,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   thread: {
     wholeNotesPlayed: { top: 0, bottom: 1 },
     stretch: null,
+    beat: { top: 1, bottom: 1 },
+    bar: 1,
     pickup: { top: 0, bottom: 1 },
     tempo: null,
     meter: null,
@@ -240,14 +262,18 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastHz: null,
     lastWrittenPitch: null,
     writtenBeforeLast: null,
     lastNotePitches: [],
+    sounding: null,
+    lastSounded: null,
     lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
+    drumOfPitch: {},
+    mappingDrum: null,
     instrumentVolumes: {},
-    instrumentsInUse: [],
     pan: 0,
     tied: null,
     beatHooks: [],
@@ -285,7 +311,18 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'pitchNumberZero',
   ],
   // For the status tool: where each thread is in the music, and how it sounds.
-  showInStatus: ['tempo', 'meter', 'key', 'instrument', 'volume', 'wholeNotesPlayed', 'lastPitch'],
+  showInStatus: [
+    'tempo',
+    'meter',
+    'key',
+    'instrument',
+    'volume',
+    'wholeNotesPlayed',
+    'beat',
+    'bar',
+    'lastPitch',
+    'sounding',
+  ],
 };
 
 export default memory;

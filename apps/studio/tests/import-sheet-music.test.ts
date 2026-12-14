@@ -80,3 +80,18 @@ test('an ABC tune with a repeat and two endings plays its bars in played order',
     '3.000 0.500 392.0',
   ]);
 });
+
+for (const { name, plugin, exporter, fileName } of FORMATS) {
+  test(`a pickup exported as ${name} comes back as a pickup block, so bar lines stay where they were`, async () => {
+    const { base: original } = await startExportBase('pickup.json', ['score', plugin]);
+    const file = await exportWith(original, `${plugin}.${exporter}`);
+    const imported = await startEmpty();
+
+    importInto(imported, fileName, file.bytes);
+
+    const pickups = Object.values(imported.program.read().blocks).filter(
+      (block) => block.name === 'music.pickup',
+    );
+    expect(pickups.map((block) => block.slots)).toEqual([{ length: '1/4' }]);
+  });
+}

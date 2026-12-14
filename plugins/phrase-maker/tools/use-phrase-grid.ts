@@ -1,4 +1,4 @@
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
@@ -10,8 +10,9 @@ import { spelledPitchWords } from '../pitches';
 import type { PitchWords } from '../pitches';
 import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
-import { readSetup } from '../read-setup';
+import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
+import { gridToSave, restoreGrid } from '../saved-grid';
 import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
@@ -36,6 +37,13 @@ function findOptional(api: PluginApi, sound: SoundService) {
     hasDrums: drums.length > 0,
     hasTurtle: api.services.find('turtle') !== undefined,
   };
+}
+
+// Without a set-instrument in the tool block's mouth, the preview plays music's default instrument.
+const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
+
+function previewInstrument(api: PluginApi, openedFrom: BlockId | undefined): string {
+  return readInstrument(api.program.read(), openedFrom) ?? DEFAULT_INSTRUMENT;
 }
 
 type Sounds = { voice: Voice; tempo: MusicTempoService };
@@ -76,10 +84,26 @@ function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
 
 type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlugins };
 
+// The window keeps the grid shown for its tool block, so closing and opening it again, or reloading the page, brings it back.
+function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
+  const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
+  const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
+  useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
+    toolWindow.saveWork(gridToSave(grid, setup));
+  }, [grid]);
+  return { grid, setGrid };
+}
+
 // The grid and the picked row or column. `change` changes them in the tool; `changeRows` also writes the rows.
 function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () => void) {
   const { openedFrom } = toolWindow;
-  const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, optional));
+  const { grid, setGrid } = useKeptGrid({ api, toolWindow, optional });
   const [selection, setSelection] = useState<Selection>(undefined);
   // The picked row may be gone after an undo, so nothing stays picked.
   const takeRows = useCallback((replace: (grid: Grid) => Grid) => {
@@ -114,7 +138,12 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
-  const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
+  const [instrument] = useState(() => previewInstrument(api, toolWindow.openedFrom));
+  const voice = {
+    sound,
+    pitches: api.services.get<MusicPitchesService>('music.pitches'),
+    instrument,
+  };
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
   const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };

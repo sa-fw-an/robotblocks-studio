@@ -37,7 +37,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
   value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
-  random between two solfège names, note in milliseconds, a transpose by part of a semitone (our
+  random between two solfège names, note to frequency (our pitch to hertz, from the same name and
+  octave), note in milliseconds, a transpose by part of a semitone (our
   transpose by ratio, as for the old 50 cents block), make block and connect blocks, the heap and
   dictionary loaders, and media.
 - **Left out:** the layout blocks (`vspace`, `hidden` …) and the blocks that save a drawing or a score
@@ -46,7 +47,10 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 - **A placeholder** for anything else: a block named `old-app.<old name>`, keeping its value as `value`,
   its arguments as `arg1`, `arg2` … and its clamps as `mouth1`, `mouth2` …. No plugin is called
   `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs
-. Pictures written into a placeholder's value are left out.
+  . Pictures written into a placeholder's value are left out.
+
+A start block the old app saved as muted (`"muted": true`) opens with music's **Mute** on, kept as
+music's plugin data. The old app saved no solo, so none comes over.
 
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
@@ -63,6 +67,8 @@ blocks work this way on purpose:
 - **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
 - **An arc with a negative radius** turns the block red here.
 - **Random between fractions** turns the block red here: its slots take whole numbers.
+- **Note to frequency** gives the exact hertz in the thread's temperament here; the old block
+  rounded it to a whole number.
 
 ## Pictures and sounds
 

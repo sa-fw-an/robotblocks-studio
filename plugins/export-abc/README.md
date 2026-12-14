@@ -5,9 +5,16 @@ of sheet music that many websites and programs show and play.
 
 ## What the file holds
 
+- Up to 10 minutes of the program: a `forever` program is cut there.
+- A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
+- The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
+- Pitches between two keys are written at the nearest key. They are listed in a comment at the
+  top of the file, with how many cents each is off, and a warning says to look there.
 - A header: the title, the unit length `L:1/16`, the tempo, one `V:` line for each part, and the
   first part's key.
-- Each part as a voice that sets its own meter, key and clef, four bars to a line.
+- Each part as a voice that sets its own meter, key and clef, four bars to a line. An octave clef
+  is `clef=bass-8` or `clef=treble+8`; ABC players sound its notes an octave from where they are
+  written, so each note is written an octave up (bass-8) or down (treble+8).
 - Accidentals only where the key and the bar don't already give them, as ABC carries them to the
   bar line.
 - Chords in `[ ]`, ties as `-`, rests as `z`, tuplets as `(3:2:3`. A pitch of a chord tied on its

@@ -2,8 +2,15 @@ import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
-import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
+import {
+  copyToClipboard,
+  deleteBlocks,
+  duplicateBlocks,
+  pasteClipboard,
+  takeOutJustThis,
+} from './block-actions';
 import type { BlockEditor } from './block-editor';
+import { pluginIcon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
@@ -59,6 +66,10 @@ function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
 
+function takeOut({ editor, block }: MenuFor): void {
+  takeOutJustThis(editor, block);
+}
+
 function findBlockOf(editor: BlockEditor) {
   return (name: string) => editor.findLook(name)?.definition;
 }
@@ -97,6 +108,7 @@ const BLOCK_MENU: readonly MenuEntry[] = [
     isShown: hasBlockBelow,
     act: duplicateJustThis,
   },
+  { words: 'editor.takeOutJustThis', icon: 'popOut', isShown: hasBlockBelow, act: takeOut },
   { words: 'editor.copy', icon: 'copy', isShown: isRealBlock, act: copy },
   { words: 'editor.delete', icon: 'trash', isShown: always, act: deleteJustThis },
   { words: 'editor.collapse', icon: 'rollUp', isShown: canCollapseBlock, act: collapseBlock },
@@ -210,6 +222,22 @@ function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] 
     });
 }
 
+// The items plugins add to this kind of block's menu. Each makes one edit step, applied here so it can be undone.
+function listPluginItems(editor: BlockEditor, block: BlockId): MenuItem[] {
+  const project = editor.source.read();
+  const name = project.blocks[block]?.name;
+  return [...editor.registry.blockMenuItems.values()]
+    .filter((item) => item.block === name)
+    .map((item) => ({
+      words: editor.findText(item.label),
+      icon: pluginIcon(item.icon),
+      isTicked: item.isTicked?.(project, block),
+      act: () => {
+        editor.source.apply(item.act(editor.source.read(), block));
+      },
+    }));
+}
+
 /** The block menu or the workspace menu, whichever is open. */
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
@@ -230,7 +258,10 @@ export function OpenMenu(props: { editor: BlockEditor }) {
         entry.act(menuFor);
       },
     }));
-  if (isBlock) items.push(...listOptionalSlotItems(editor, menu.block));
+  if (isBlock) {
+    items.push(...listOptionalSlotItems(editor, menu.block));
+    items.push(...listPluginItems(editor, menu.block));
+  }
   const close = (): void => {
     editor.workspace.setState({ menu: undefined });
   };

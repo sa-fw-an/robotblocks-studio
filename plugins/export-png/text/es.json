@@ -1,5 +1,6 @@
 {
   "title": "Exportar PNG",
   "description": "Guarda una imagen del escenario como un archivo PNG, tal como se ve el escenario al final de una ejecución.",
-  "label": "Imagen del escenario (PNG)"
+  "label": "Imagen del escenario (PNG)",
+  "labelNow": "Imagen del escenario tal como está ahora (PNG)"
 }

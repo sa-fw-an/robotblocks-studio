@@ -16,6 +16,8 @@ async function showPhraseMaker(openedFrom?: string) {
     openedFrom,
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: () => undefined,
     close: () => undefined,

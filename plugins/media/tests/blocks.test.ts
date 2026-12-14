@@ -9,6 +9,8 @@ import stopSoundFileBlock from '../blocks/stop-sound-file';
 import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
 import type { StageSprite } from '../../stage/services';
 
+const TURTLE_PEN = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
+
 const TURTLE: StageSprite = {
   image: 'turtle.svg',
   at: { x: 30, y: 40 },
@@ -90,6 +92,18 @@ test('avatar dresses the home stack’s turtle when the thread runs another stac
   expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s1']);
 });
 
+test('avatar inside as-thread dresses the turtle this thread drives', async () => {
+  const world = await preparedMedia();
+  const picture = pictureOf(world);
+  const drivingS2 = { drivenStack: () => 's2' };
+  const service = (name: string) => (name === 'turtle' ? drivingS2 : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(costumeBlock, ctx, { size: 55, picture: picture as never });
+
+  expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s2']);
+});
+
 test('avatar only dresses the turtle: the turtle plugin puts it on the stage, not avatar', async () => {
   const world = await preparedMedia({ turtle: undefined });
 
@@ -148,6 +162,87 @@ test('show draws text and numbers at the turtle, size steps tall', async () => {
   ]);
 });
 
+test('shown text is owned by the stack of the turtle the thread drives, so that turtle’s clear takes it', async () => {
+  const turtleFacts = {
+    drivenStack: () => 's9',
+    read: () => ({ x: 0, y: 0, heading: 0, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: () => false,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ kind: 'text', owner: 's9' });
+});
+
+test('show reads where the turtle really is from the turtle plugin, even while its picture moves later', async () => {
+  const turtleFacts = {
+    drivenStack: () => 's1',
+    read: () => ({ x: 50, y: 60, heading: 90, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: () => false,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ at: { x: 50, y: 60 }, heading: 90 });
+});
+
+test('show writes text in the pen colour and font of the turtle, one line under another', async () => {
+  const world = await preparedMedia();
+  const pen = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
+  const turtle = {
+    writing: () => ({ pen, font: 'serif' }),
+    drivenStack: () => 's1',
+    read: () => ({ ...TURTLE.at, heading: TURTLE.heading, hue: 0 }),
+    drawAfterMoves: () => false,
+  };
+  const service = (name: string) => (name === 'turtle' ? turtle : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(showBlock, ctx, { size: 10, what: 'one\ntwo' });
+  const turtleY = expect.closeTo(TURTLE.at.y) as number;
+
+  expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
+    { kind: 'text', text: 'one', font: 'serif', pen, at: TURTLE.at },
+    { kind: 'text', text: 'two', font: 'serif', pen, at: { x: TURTLE.at.x - 10, y: turtleY } },
+  ]);
+});
+
+test('show writes another plugin’s value as print shows it', async () => {
+  const world = await preparedMedia();
+  const logic = { printedText: () => 'C4' };
+  const service = (name: string) => (name === 'logic' ? logic : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(showBlock, ctx, { size: 24, what: { name: 'do', octave: 4 } });
+
+  expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
+    { kind: 'text', text: 'C4' },
+  ]);
+});
+
+test('show inside a note hands its words to the turtle, to draw once the moves before them are drawn', async () => {
+  const kept: unknown[] = [];
+  const turtleFacts = {
+    drivenStack: () => 's1',
+    read: () => ({ x: 0, y: 100, heading: 0, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: (_ctx: unknown, drawing: unknown) => kept.push(drawing) > 0,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings).toEqual([]);
+  expect(kept).toMatchObject([{ kind: 'text', text: 'hi', at: { x: 0, y: 100 } }]);
+});
+
 test('a turtle that hasn’t moved shows things at home', async () => {
   const world = await startMedia({ turtle: undefined });
   await world.prepare();
@@ -182,6 +277,7 @@ test('erase media in its main stack takes away pictures its turtle showed from a
 test('speak reads the text aloud with the browser’s voice when due, and Stop silences it', async () => {
   const speech = { speak: vi.fn(), cancel: vi.fn() };
   vi.stubGlobal('speechSynthesis', speech);
+  vi.stubGlobal('document', { documentElement: { lang: 'en' } });
   vi.stubGlobal(
     'SpeechSynthesisUtterance',
     class {
@@ -194,9 +290,38 @@ test('speak reads the text aloud with the browser’s voice when due, and Stop s
   expect(speech.speak).not.toHaveBeenCalled();
   for (const show of world.happened.visuals) show();
 
-  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello' });
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello', lang: 'en' });
   world.pressStop();
   expect(speech.cancel).toHaveBeenCalled();
+});
+
+test('speak uses the voice of the app’s language', async () => {
+  const speech = { speak: vi.fn(), cancel: vi.fn() };
+  vi.stubGlobal('speechSynthesis', speech);
+  vi.stubGlobal('document', { documentElement: { lang: 'es' } });
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      lang = '';
+      constructor(readonly text: string) {}
+    },
+  );
+  const world = await preparedMedia();
+
+  runBlock(speakBlock, world.ctx, { text: 'hola' });
+  for (const show of world.happened.visuals) show();
+
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hola', lang: 'es' });
+});
+
+test('speak keeps quiet in a stack that music mutes, and speaks when music lets it sound', async () => {
+  const silent = await startMedia({ isMusicSilent: true });
+  runBlock(speakBlock, silent.ctx, { text: 'hello' });
+  expect(silent.happened.visuals).toEqual([]);
+
+  const heard = await startMedia({ isMusicSilent: false });
+  runBlock(speakBlock, heard.ctx, { text: 'hello' });
+  expect(heard.happened.visuals).toHaveLength(1);
 });
 
 test('a headless render speaks nothing', async () => {

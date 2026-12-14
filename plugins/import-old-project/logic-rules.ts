@@ -49,6 +49,7 @@ export const LOGIC_RULES: Readonly<Record<string, BlockRule>> = {
   random: { name: 'logic.random', slots: ['from', 'to'], isValue: true },
   oneOf: { name: 'logic.one-of', slots: TWO_VALUES, isValue: true },
   distance: { name: 'logic.distance', slots: ['x1', 'y1', 'x2', 'y2'], isValue: true },
+  clampNumber: { name: 'logic.keep-between', slots: ['value', 'low', 'high'], isValue: true },
   equal: { name: 'logic.equal', slots: TWO_VALUES, isValue: true },
   not_equal_to: { name: 'logic.not-equal', slots: TWO_VALUES, isValue: true },
   less: { name: 'logic.less', slots: TWO_VALUES, isValue: true },

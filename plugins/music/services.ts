@@ -1,4 +1,4 @@
-import type { BlockCtx, Change, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
+import type { BlockCtx, Change, Fraction, MayPause, Signal, ThreadId } from '@rbs/plugin-api';
 
 /** What a thread has played so far, as the turtle pitch number, turtle notes played and turtle note value blocks read it. */
 export type PlayedSoFar = {
@@ -15,20 +15,31 @@ export type MusicService = {
   playDrum(ctx: BlockCtx, drum: string): MayPause<void>;
   /** From now on this thread plays each pitch as this drum, or as pitches again when undefined. Gives back the drum it replaced (`set-drum`). */
   setDrumForPitches(ctx: BlockCtx, drum: string | undefined): string | undefined;
+  /** Runs the block's `do` mouth without playing it, and from then on this thread plays each pitch named there as this drum, by instrument name (`map-pitch-to-drum`). */
+  mapPitchesToDrum(ctx: BlockCtx, drum: string): MayPause<Signal | undefined>;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+  /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
+  isSilent(ctx: BlockCtx): boolean;
 };
 
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
+
+/** Hears the run times a note starts and ends, sounding or not: the ctx of the block that played it. */
+export type NoteTimesHearer = (ctx: BlockCtx, start: number, end: number) => void;
 
 // Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
   /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
+  /** Whether this thread is running the blocks inside a note now, outside a tie or tuplet, so its times come once the note is planned. */
+  isBuilding(ctx: BlockCtx): boolean;
+  /** Calls `hear` once each note a thread built is planned, outside a tie or tuplet, with its start and end. Gives back a function that stops it. */
+  listenToTimes(hear: NoteTimesHearer): () => void;
 };
 
 /** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo. */
@@ -64,6 +75,12 @@ export type MusicKeyService = {
   spellingNow: () => string;
 };
 
+/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names. */
+export type MusicWordsService = {
+  /** The words for a pitch spelled as a pitch slot saves it, like `{ name: 'Bb', octave: 4 }`, in the pitch-names setting: `B♭ 4`, `ti♭ 4` or `ni♭ 4`. */
+  pitchWords(pitch: { name: string; octave: number }): string;
+};
+
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
 export type NamedMode = { name: string; semitones: readonly number[] };
 
@@ -81,6 +98,8 @@ export type MusicTuningService = {
   customTemperament(): CustomTemperament;
   /** The changes that set the custom temperament to this, for the tool's own edit step. Undefined when it breaks the rules: 1/1 first, each ratio bigger than the last, all below the octave, which is above 1/1. */
   customTemperamentChanges(custom: CustomTemperament): Change[] | undefined;
+  /** The hertz music plays a temperament's base pitch at, like `{ name: 'C', octave: 4 }`, with the project's A4 setting: 264 for C4 in just intonation. */
+  baseHertz(name: string, base: { name: string; octave: number }): number;
 };
 
 /** The custom temperament as people write it: one ratio per step, like `1/1` or `1.0595`, and the ratio it repeats at, the octave space, like `2/1`. */

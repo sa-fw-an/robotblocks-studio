@@ -28,6 +28,7 @@ import type { BlockBox, StackLayout } from './layout-types';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
 import { BlockBubble, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
+import { OffScreenMarks } from './off-screen-marks';
 import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
 import { useAnnounceSelection } from './announce-selection';
@@ -263,6 +264,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
 function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
   return (
     <>
+      <OffScreenMarks editor={editor} />
       <WorkspaceButtons editor={editor} />
       <TrashPanel editor={editor} />
       <BlockBubble editor={editor} />

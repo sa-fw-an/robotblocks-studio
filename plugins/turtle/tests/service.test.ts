@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import forward from '../blocks/forward';
 import right from '../blocks/right';
+import setFont from '../blocks/set-font';
 import xValue from '../blocks/x';
 import { turtleService } from '../turtle-service';
 import { turtlePicture } from '../turtle-picture';
@@ -45,6 +46,17 @@ test("driving another stack's turtle moves that turtle, and giving it back moves
   expect(turtleService.drivenStack(thread.ctx)).toBe('s1');
   expect(runBlock(xValue, thread)).toBe(0);
   expect(turtleService.read(thread.ctx, 's2').y).toBe(40);
+});
+
+test('the turtle service gives the pen and font of the turtle this thread drives', () => {
+  const run = makeFakeRun();
+  const thread = makeFakeThread(run, 's1');
+  runBlock(setFont, thread, { font: 'serif' });
+
+  const { pen, font } = turtleService.writing(thread.ctx);
+
+  expect(font).toBe('serif');
+  expect(pen.color).toEqual({ hue: 0, shade: 50, grey: 100 });
 });
 
 test("moving another stack's turtle draws its line", () => {

@@ -4,7 +4,7 @@ import { pieceTurns, pointAt, ringOf } from '../circle-geometry';
 import type { Ruler } from '../rulers';
 
 const RULER: Ruler = {
-  drum: 'snare',
+  sound: 'drums.snare',
   cells: [
     { value: makeFraction(1, 2), isRest: false },
     { value: makeFraction(1, 4), isRest: true },
@@ -21,7 +21,10 @@ test('each piece takes its share of the ring, so the pieces go once round', () =
 });
 
 test('a ruler longer than a whole note still goes once round', () => {
-  const long: Ruler = { drum: 'kick', cells: [{ value: makeFraction(2, 1), isRest: false }] };
+  const long: Ruler = {
+    sound: 'drums.kick',
+    cells: [{ value: makeFraction(2, 1), isRest: false }],
+  };
 
   expect(pieceTurns(long)).toEqual([{ from: 0, to: 1 }]);
 });

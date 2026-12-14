@@ -144,3 +144,83 @@ test('Empty trash asks in a dialog, and pressing inside it keeps the trash open'
   expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
   expect(mounted.editor.trash.getState().items).toHaveLength(2);
 });
+
+test('undoing a restore puts the item back in the trash, and redo takes it out again', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  fireEvent.click(within(items[1] ?? document.body).getByRole('button', { name: 'Restore' }));
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+
+  mounted.source.undo();
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1', 'go']);
+  });
+
+  mounted.source.redo();
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1']);
+  });
+});
+
+test('Restore all puts every item back as one edit step, and one undo puts them all in the trash again', async () => {
+  const { mounted } = await openTrashWithTwo();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Restore all' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(2);
+  });
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(4);
+  expect(mounted.editor.trash.getState().items).toEqual([]);
+  mounted.source.undo();
+  expect(mounted.source.read().stacks).toEqual([]);
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1', 'go']);
+  });
+});
+
+test('Restore all gives items deleted from the same place each a place of their own', async () => {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'b1', false);
+  const [deleted] = mounted.editor.trash.getState().items;
+  if (deleted === undefined) throw new Error('The delete is not in the trash');
+  mounted.editor.trash.setState({ items: [deleted, { ...deleted, top: 'b2' }] });
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Restore all' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(3);
+  });
+  const places = mounted.source.read().stacks.map((stack) => `${stack.x},${stack.y}`);
+  expect(new Set(places).size).toBe(3);
+});
+
+test('a double click on Restore puts the item back only once', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  const restore = within(items[0] ?? document.body).getByRole('button', { name: 'Restore' });
+
+  fireEvent.click(restore);
+  fireEvent.click(restore);
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(mounted.source.read().stacks).toHaveLength(1);
+});
+
+test('a double click on Restore all puts every item back only once', async () => {
+  const { mounted } = await openTrashWithTwo();
+  const restoreAllButton = screen.getByRole('button', { name: 'Restore all' });
+
+  fireEvent.click(restoreAllButton);
+  fireEvent.click(restoreAllButton);
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(2);
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(mounted.source.read().stacks).toHaveLength(2);
+});

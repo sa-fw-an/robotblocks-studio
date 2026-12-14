@@ -2,15 +2,11 @@ import { fractionToText, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
-/** The rulers as the tool window keeps them until it opens again, with the tool block they came from. */
-export function rulersToSave(
-  openedFrom: BlockId | undefined,
-  rulers: readonly Ruler[],
-): PlainValue {
+/** The rulers as the tool window keeps them for its tool block until it opens again. */
+export function rulersToSave(rulers: readonly Ruler[]): PlainValue {
   return {
-    from: openedFrom ?? '',
     rulers: rulers.map((ruler) => ({
-      drum: ruler.drum,
+      sound: ruler.sound,
       cells: ruler.cells.map((cell) => ({
         value: fractionToText(cell.value),
         isRest: cell.isRest,
@@ -28,28 +24,39 @@ function readCell(saved: PlainValue): RulerCell | undefined {
 }
 
 function readRuler(saved: PlainValue): Ruler | undefined {
-  if (!isPlainObject(saved) || typeof saved.drum !== 'string') return undefined;
+  if (!isPlainObject(saved) || typeof saved.sound !== 'string') return undefined;
   if (!Array.isArray(saved.cells) || saved.cells.length === 0) return undefined;
   const cells = saved.cells.map(readCell).filter((cell) => cell !== undefined);
-  return cells.length === saved.cells.length ? { drum: saved.drum, cells } : undefined;
+  return cells.length === saved.cells.length ? { sound: saved.sound, cells } : undefined;
 }
 
-function hasSameDrums(rulers: readonly Ruler[], setup: readonly Ruler[]): boolean {
+function hasSameSounds(rulers: readonly Ruler[], setup: readonly Ruler[]): boolean {
   return (
     rulers.length === setup.length &&
-    rulers.every((ruler, index) => ruler.drum === setup[index]?.drum)
+    rulers.every((ruler, index) => ruler.sound === setup[index]?.sound)
   );
 }
 
-/** The kept rulers, when they came from this tool block and its drums haven't changed since; else the setup. */
-export function restoreRulers(
-  saved: PlainValue | undefined,
-  openedFrom: BlockId | undefined,
-  setup: Ruler[],
-): Ruler[] {
-  if (!isPlainObject(saved) || saved.from !== (openedFrom ?? '')) return setup;
-  if (!Array.isArray(saved.rulers)) return setup;
+/** The kept rulers, when the tool block's sounds haven't changed since; else the setup. */
+export function restoreRulers(saved: PlainValue | undefined, setup: Ruler[]): Ruler[] {
+  if (!isPlainObject(saved) || !Array.isArray(saved.rulers)) return setup;
   const rulers = saved.rulers.map(readRuler).filter((ruler) => ruler !== undefined);
   const isWhole = rulers.length === saved.rulers.length;
-  return isWhole && hasSameDrums(rulers, setup) ? rulers : setup;
+  return isWhole && hasSameSounds(rulers, setup) ? rulers : setup;
+}
+
+// v0.8.9 kept one tool-wide value, `{ from, rulers }`, each ruler naming its drum by id, like `snare`.
+function upgradeRuler(old: PlainValue): PlainValue {
+  if (!isPlainObject(old) || typeof old.drum !== 'string') return old;
+  return { sound: `drums.${old.drum}`, cells: old.cells ?? [] };
+}
+
+/** Upgrade step: the rulers v0.8.9 kept for this tool block, in today's form, or undefined when it kept none for it. */
+export function upgradeOldRulers(
+  old: PlainValue | undefined,
+  openedFrom: BlockId | undefined,
+): PlainValue | undefined {
+  if (!isPlainObject(old) || old.from !== (openedFrom ?? '')) return undefined;
+  if (!Array.isArray(old.rulers)) return undefined;
+  return { rulers: old.rulers.map(upgradeRuler) };
 }

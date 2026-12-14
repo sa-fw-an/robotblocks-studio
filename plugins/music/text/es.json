@@ -51,6 +51,7 @@
   "errors": {
     "notNoteValue": "Una figura necesita ser un número, como 1/4, pero recibió '{value}'.",
     "noteValueNotPositive": "La duración de una nota debe ser mayor que 0.",
+    "swingTooLong": "La cantidad de swing debe ser menor que la figura a la que se aplica, o la segunda nota de cada par se queda sin duración.",
     "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
     "notInstrument": "'{value}' no es un instrumento.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
@@ -129,6 +130,8 @@
       "minor-blues": "blues menor",
       "major-blues": "blues mayor",
       "whole-tone": "tonos enteros",
+      "augmented": "aumentado",
+      "prometheus": "Prometeo",
       "minor-pentatonic": "pentatónico menor",
       "major-pentatonic": "pentatónico mayor",
       "alt-pentatonic": "pentatónico alterno",
@@ -415,6 +418,8 @@
       "minor-blues": "blues menor",
       "major-blues": "blues mayor",
       "whole-tone": "tonos enteros",
+      "augmented": "aumentado",
+      "prometheus": "Prometeo",
       "minor-pentatonic": "pentatónico menor",
       "major-pentatonic": "pentatónico mayor",
       "alt-pentatonic": "pentatónico alterno",
@@ -658,7 +663,7 @@
     "slots": {
       "semitones": "semitonos"
     },
-    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0."
+    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0. 0.5 es un cuarto de tono."
   },
   "scalar-transpose": {
     "label": "transportar en la escala",
@@ -1070,5 +1075,9 @@
     "label": "instrumento",
     "slots": { "value": "instrumento" },
     "help": "Un instrumento, como el piano."
+  },
+  "menu": {
+    "muted": "Silenciar",
+    "soloed": "Solo"
   }
 }

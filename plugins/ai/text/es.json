@@ -1,0 +1,71 @@
+{
+  "title": "Herramientas de IA",
+  "description": "Pide a una IA una pista cuando tu programa falla, una melodía hecha con pocas palabras, o habla de lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
+  "tools": {
+    "debugger": "Depurador IA",
+    "tune-maker": "Creador de melodías IA",
+    "reflection": "Reflexión IA"
+  },
+  "debugger": {
+    "label": "depurador IA",
+    "help": "Haz clic para abrir el Depurador IA: pregunta por qué falla tu programa y recibe una pista que lo explica."
+  },
+  "tune-maker": {
+    "label": "creador de melodías IA",
+    "help": "Haz clic para abrir el Creador de melodías IA: describe una melodía con pocas palabras y añade como bloques la melodía que crea."
+  },
+  "reflection": {
+    "label": "reflexión IA",
+    "help": "Haz clic para abrir Reflexión IA: después de crear un proyecto, un mentor te hace unas preguntas y luego resume lo que aprendiste."
+  },
+  "debug": {
+    "noError": "Ningún bloque ha fallado desde que pulsaste Reproducir. Aun así puedes preguntar por tu programa.",
+    "hasError": "Un bloque falló la última vez que pulsaste Reproducir. La IA ve cuál.",
+    "question": "¿Qué quieres saber?",
+    "example": "¿Por qué no suena mi melodía?",
+    "ask": "Pedir una pista",
+    "answered": "Aquí tienes una pista. Pruébala y pulsa Reproducir otra vez."
+  },
+  "tune": {
+    "wish": "¿Qué melodía hago?",
+    "example": "una melodía alegre en Do",
+    "make": "Crear una melodía",
+    "made": "Aquí está tu melodía, en notación ABC. Añádela para verla como bloques.",
+    "abc": "La melodía en notación ABC",
+    "add": "Añadir al proyecto",
+    "added": "La melodía se ha añadido como pilas de Inicio. Un deshacer la quita.",
+    "noReader": "No se puede leer la melodía: el plugin Archivos ABC está desactivado.",
+    "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra."
+  },
+  "reflect": {
+    "intro": "¿Has creado algo? Habla de ello con un mentor IA: unas preguntas y luego un resumen de lo que aprendiste. No se guarda nada al cerrar esta ventana.",
+    "start": "Empezar a hablar",
+    "talk": "Tu charla con el mentor",
+    "mentor": "Mentor",
+    "learner": "Tú",
+    "answer": "Tu respuesta",
+    "send": "Enviar",
+    "sumUp": "Resumir ahora",
+    "answered": "El mentor ha respondido.",
+    "summary": "Resumen",
+    "summed": "Esto es lo que creaste y aprendiste.",
+    "again": "Hablar otra vez"
+  },
+  "status": {
+    "checking": "Comprobando el servidor…",
+    "asking": "Pensando…"
+  },
+  "problems": {
+    "noAnswer": "El servidor no respondió. Comprueba que está en marcha y vuelve a intentarlo.",
+    "tooMany": "Han sido muchas preguntas. Espera un minuto y vuelve a preguntar.",
+    "badRequest": "La pregunta era demasiado larga o estaba vacía. Acórtala y vuelve a intentarlo.",
+    "badKey": "La IA no está bien preparada: la clave del servidor es incorrecta. Pregunta a quien lleva el servidor.",
+    "modelNotFound": "La IA no está bien preparada: el servidor nombra un modelo que no existe. Pregunta a quien lleva el servidor.",
+    "providerBusy": "La IA está ocupada ahora. Espera un minuto y vuelve a preguntar.",
+    "refused": "La IA no aceptó la pregunta. Prueba a preguntarlo con otras palabras.",
+    "providerDown": "La IA no responde ahora. Inténtalo más tarde.",
+    "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez.",
+    "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT.",
+    "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA."
+  }
+}

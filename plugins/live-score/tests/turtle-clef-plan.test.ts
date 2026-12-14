@@ -15,6 +15,13 @@ test('each kind of move has its own line: forward, back, left, right, then set',
   expect(plan.map(({ line }) => line)).toEqual([0, 1, 2, 3, 4, 4]);
 });
 
+test('a bezier goes on the set line, as set x/y does', () => {
+  const plan = planTurtleClef([move('bezier', 0, { x: 10, y: 20 })]);
+
+  expect(plan.map(({ line }) => line)).toEqual([4]);
+  expect(moveWords(move('bezier', 0, { x: 10, y: 20 }), (key) => key)).toBe('moves.bezier');
+});
+
 test('an arc goes on the right line when it turns right, and the left line when it turns left', () => {
   const plan = planTurtleClef([move('arc', 0, { angle: 90 }), move('arc', 1, { angle: -90 })]);
 

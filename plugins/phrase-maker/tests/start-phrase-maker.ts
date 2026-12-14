@@ -54,6 +54,8 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
     setMasterVolume: notInThisFake,
     silence: notInThisFake,
     stopInstrument: notInThisFake,
+    holdNow: notInThisFake,
+    releaseNow: notInThisFake,
   };
 }
 

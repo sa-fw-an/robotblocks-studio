@@ -107,3 +107,58 @@ test('an old set colour after shade 0 becomes our set colour, so the pen is colo
 
   expect(project.blocks.b3).toEqual({ name: 'turtle.set-color', slots: { color: 70 } });
 });
+
+test('a muted old start opens muted, as music keeps it, and other starts stay as they were', async () => {
+  const blocks = [
+    [0, ['start', { muted: true }], 0, 0, [null, null, null]],
+    [1, ['start', {}], 300, 0, [null, null, null]],
+  ];
+
+  const { project } = await openAsProject('muted.tb', JSON.stringify(blocks));
+
+  expect(project.pluginData).toEqual({ music: { muted: ['b0'], soloed: [] } });
+});
+
+test('an old project with no muted start keeps no music data', async () => {
+  const blocks = [[0, ['start', {}], 0, 0, [null, null, null]]];
+
+  const { project } = await openAsProject('plain.tb', JSON.stringify(blocks));
+
+  expect(project.pluginData).toEqual({});
+});
+
+test('an old clamp of a number becomes our keep-between, with the value, low and high in order', async () => {
+  const blocks = [
+    [0, ['print', {}], 0, 0, [null, 1, null]],
+    [1, ['clampNumber', {}], 0, 0, [0, 2, 3, 4]],
+    [2, ['number', { value: 150 }], 0, 0, [1]],
+    [3, ['number', { value: 0 }], 0, 0, [1]],
+    [4, ['text', { value: '100' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('clamp-number.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'logic.keep-between',
+    slots: { value: 150, low: 0, high: 100 },
+  });
+});
+
+test('the old red, green and blue blocks read the pixel under the turtle, as they did', async () => {
+  const blocks = [
+    [0, ['print', {}], 0, 0, [null, 1, 2]],
+    [1, ['getred', {}], 0, 0, [0]],
+    [2, ['print', {}], 0, 0, [0, 3, 4]],
+    [3, ['getgreen', {}], 0, 0, [2]],
+    [4, ['print', {}], 0, 0, [2, 5, null]],
+    [5, ['getblue', {}], 0, 0, [4]],
+  ];
+
+  const { project } = await openAsProject('pixels.tb', JSON.stringify(blocks));
+
+  expect([project.blocks.b1, project.blocks.b3, project.blocks.b5]).toEqual([
+    { name: 'sensors.pixel-red' },
+    { name: 'sensors.pixel-green' },
+    { name: 'sensors.pixel-blue' },
+  ]);
+});

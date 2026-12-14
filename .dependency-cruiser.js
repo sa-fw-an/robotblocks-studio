@@ -93,6 +93,25 @@ const LIBRARY_RULES = [
   },
 ];
 
+// The server runs on its own, outside the app: it uses only Node's built-in parts and its own files.
+const SERVER_RULES = [
+  {
+    name: 'server-uses-only-node-built-ins',
+    from: { path: '^server/', pathNot: '^server/tests/' },
+    to: { dependencyTypes: NPM_TYPES },
+  },
+  {
+    name: 'server-imports-no-app-code',
+    from: { path: '^server/' },
+    to: { path: '^(apps|base|plugins)/' },
+  },
+  {
+    name: 'nothing-imports-server',
+    from: { pathNot: '^server/' },
+    to: { path: '^server/' },
+  },
+];
+
 const SAFETY_RULES = [
   {
     name: 'no-circular',
@@ -109,7 +128,13 @@ const SAFETY_RULES = [
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 export default {
-  forbidden: [...LAYER_RULES, ...PLUGIN_RULES, ...LIBRARY_RULES, ...SAFETY_RULES].map((rule) => ({
+  forbidden: [
+    ...LAYER_RULES,
+    ...PLUGIN_RULES,
+    ...LIBRARY_RULES,
+    ...SERVER_RULES,
+    ...SAFETY_RULES,
+  ].map((rule) => ({
     severity: 'error',
     ...rule,
   })),

@@ -12,6 +12,10 @@ test('a message with a type, a scope and a summary passes', async () => {
   expect(await checkMessage('feat(studio): show the empty window')).toEqual([]);
 });
 
+test('the server folder is a scope', async () => {
+  expect(await checkMessage('feat(server): add the health route')).toEqual([]);
+});
+
 test('a message with no type fails', async () => {
   expect(await checkMessage('added stuff')).toContain('type-empty');
 });

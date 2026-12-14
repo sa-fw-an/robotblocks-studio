@@ -35,15 +35,28 @@ function makeFakeMusic(happened: string[]): MusicService {
       drumForPitches = drum;
       return replacedDrum;
     },
+    *mapPitchesToDrum(ctx, drum) {
+      happened.push(`map pitches to ${drum}`);
+      return yield* ctx.runMouth('do');
+    },
     setDrumVolume(_ctx, drum, volume) {
       happened.push(`volume of ${drum} is ${String(volume)}`);
     },
     readPlayed: () => notInThisFake(),
+    isSilent: () => notInThisFake(),
   };
 }
 
 function notInThisFake(): never {
   throw new Error('The drums blocks should not need this part of ctx');
+}
+
+function makeFakeRunMouth(happened: string[], mouthSignal?: Signal): BlockCtx['runMouth'] {
+  return function* (mouth) {
+    happened.push(`mouth ${mouth}`);
+    yield { kind: 'until', time: 0 };
+    return mouthSignal;
+  };
 }
 
 /** Makes a thread whose mouths give back `mouthSignal` when they run. */
@@ -53,11 +66,7 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
   const ctx: BlockCtx = {
     // The fake hands out its one service whatever type the block asks for.
     service: () => music as never,
-    *runMouth(mouth) {
-      happened.push(`mouth ${mouth}`);
-      yield { kind: 'until', time: 0 };
-      return mouthSignal;
-    },
+    runMouth: makeFakeRunMouth(happened, mouthSignal),
     fail(code, params) {
       throw new FakeFailure(code, params);
     },
@@ -80,6 +89,8 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     trigger: notInThisFake,
     findStacks: notInThisFake,
     runStack: notInThisFake,
+    isLastBlockOf: notInThisFake,
+    stackDepth: 0,
     startThread: notInThisFake,
     stopThread: notInThisFake,
     program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },
@@ -135,6 +146,8 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
     setMasterVolume: notInThisFake,
     silence: notInThisFake,
     stopInstrument: notInThisFake,
+    holdNow: notInThisFake,
+    releaseNow: notInThisFake,
   };
   return { sound, record };
 }

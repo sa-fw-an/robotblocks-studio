@@ -19,13 +19,15 @@ const NEW_STACK_GAP = 40;
 // With no stack to sit beside, a new stack goes near the top-left of the view, as a tapped palette block does.
 const VIEW_MARGIN = 40;
 
-// The keyboard picks up a block with every block below it, as a drag does.
+// The keyboard picks up a block with every block below it, as a drag does, or just the block.
 function toMovingBlocks(
   editor: BlockEditor,
   project: Project,
   moving: Moving,
 ): MovingBlocks | undefined {
-  if (moving.kind === 'blocks') return { kind: 'existing', block: moving.top, justThis: false };
+  if (moving.kind === 'blocks') {
+    return { kind: 'existing', block: moving.top, justThis: moving.justThis };
+  }
   if (moving.kind === 'template')
     return templateToMoving(editor.registry, project, moving.fullName);
   const definition = editor.registry.blocks.get(moving.fullName);
