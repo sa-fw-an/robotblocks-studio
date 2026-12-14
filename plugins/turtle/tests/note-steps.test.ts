@@ -1,0 +1,80 @@
+import { expect, test } from 'vitest';
+import forward from '../blocks/forward';
+import right from '../blocks/right';
+import xValue from '../blocks/x';
+import { drawNoteSteps } from '../note-steps';
+import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
+import { linesOn } from './fake-stage';
+
+function startInNote() {
+  const run = makeFakeRun();
+  run.isInNote = true;
+  return { run, thread: makeFakeThread(run) };
+}
+
+test('a move inside a note draws nothing until music plans the note', () => {
+  const { run, thread } = startInNote();
+
+  runBlock(forward, thread, { steps: 200 });
+
+  expect(run.stage.bookings).toEqual([]);
+  expect(runBlock(xValue, thread)).toBe(0);
+});
+
+test('forward 100 inside a 1 second note grows in pieces across the whole second', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const draws = run.stage.bookings.filter((booking) => booking.kind === 'draw');
+  expect(draws).toHaveLength(20);
+  expect(draws.at(-1)?.at).toBeCloseTo(0.95);
+  expect(linesOn(run.stage)[0]).toEqual([
+    { x: 0, y: 0 },
+    { x: 0, y: 5 },
+  ]);
+  expect(linesOn(run.stage).at(-1)?.at(-1)?.y).toBeCloseTo(100);
+});
+
+test('the turtle walks along the line as it draws, and ends at its end', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const sprites = run.stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' ? [booking] : [],
+  );
+  expect(sprites[0]?.sprite.at).toEqual({ x: 0, y: 5 });
+  expect(sprites.at(-1)?.sprite.at.y).toBeCloseTo(100);
+});
+
+test('moves and turns inside a note share its time one after another', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+  runBlock(right, thread, { degrees: 90 });
+  runBlock(forward, thread, { steps: 100 });
+
+  drawNoteSteps(thread.ctx, 0, 3);
+
+  const second = run.stage.bookings.find(
+    (booking) => booking.kind === 'draw' && booking.drawing.kind === 'line' && booking.at >= 2,
+  );
+  expect(second?.at).toBe(2);
+  expect(
+    second?.kind === 'draw' && second.drawing.kind === 'line' && second.drawing.points[0],
+  ).toEqual({ x: 0, y: 100 });
+  const turning = run.stage.bookings.find(
+    (booking) => booking.kind === 'showSprite' && booking.at === 1,
+  );
+  expect(turning?.kind === 'showSprite' && turning.sprite.heading).toBeCloseTo(4.5);
+});
+
+test('a note planned with nothing kept draws nothing', () => {
+  const { run, thread } = startInNote();
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  expect(run.stage.bookings).toEqual([]);
+});

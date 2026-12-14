@@ -83,6 +83,7 @@ test('a thread drives the turtle of its own stack, and starts with no fill, holl
     fillParts: null,
     isHollow: false,
     isWrapping: false,
+    noteSteps: [],
   });
 });
 

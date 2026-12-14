@@ -63,3 +63,32 @@ test('a hearer that stopped listening hears nothing more', () => {
 
   expect(heard).toEqual([{ thread: 1, start: 0 }]);
 });
+
+test('a note, even with no pitch, tells its times hearers its start and end once it is planned', () => {
+  const hearers = makeNoteHearers();
+  const times: number[][] = [];
+  hearers.listenToTimes((_ctx, start, end) => times.push([start, end]));
+  const world = makeFakeWorld({ services: { 'music.notes': hearers } });
+  world.now = 1;
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(times).toEqual([[1, 1 + 2 / 3]]);
+});
+
+test('a thread is building a note only while the blocks inside a note run', () => {
+  const hearers = makeNoteHearers();
+  const building: boolean[] = [];
+  function* noticeBuilding(ctx: BlockCtx) {
+    building.push(hearers.isBuilding(ctx));
+    return yield* mouthOf()(ctx);
+  }
+  const world = makeFakeWorld({
+    mouths: [noticeBuilding],
+    services: { 'music.notes': hearers },
+  });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect([...building, hearers.isBuilding(world.ctx)]).toEqual([true, false]);
+});
