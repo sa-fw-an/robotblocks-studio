@@ -73,3 +73,13 @@ button.code-line:focus-visible {
     transition: none;
   }
 }
+
+textarea.code-lines {
+  resize: none;
+  white-space: pre;
+}
+
+.code-problem {
+  margin: 0;
+  color: var(--ui-error);
+}

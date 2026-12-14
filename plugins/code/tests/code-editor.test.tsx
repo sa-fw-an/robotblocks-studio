@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { makeProject } from './make-project';
+import { showCode } from './show-code';
+
+afterEach(cleanup);
+
+const ONE_CLEAR = makeProject({ b1: { name: 'turtle.clear' } }, ['b1']);
+
+async function editCode(text: string) {
+  const shown = await showCode(ONE_CLEAR);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Code to make into blocks' }), {
+    target: { value: text },
+  });
+  return shown;
+}
+
+test('Edit code starts from the code the blocks write', async () => {
+  await showCode(ONE_CLEAR);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+
+  expect(screen.getByRole<HTMLTextAreaElement>('textbox').value).toBe(
+    'async function stack1(mouse) {\n  await mouse.clear();\n}\n',
+  );
+});
+
+test('Make blocks applies one step that swaps the old stack for the new blocks', async () => {
+  const { record } = await editCode('async function a(mouse) {\n  await mouse.penUp();\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  const [step] = record.applied;
+  expect(record.applied).toHaveLength(1);
+  expect(step?.label).toBe('code.steps.makeBlocks');
+  expect(step?.changes.map((change) => change.kind)).toEqual([
+    'removeStack',
+    'removeBlock',
+    'addBlock',
+    'addStack',
+  ]);
+  expect(record.said).toEqual(['The blocks now match the code.']);
+});
+
+test('code with a problem shows its line and changes nothing', async () => {
+  const { record } = await editCode('async function a(mouse) {\n  await mouse.fly(3);\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('alert').textContent).toBe(
+    "Line 2: “mouse.fly” isn't a block the code view knows.",
+  );
+  expect(record.applied).toEqual([]);
+});
+
+test('changed code is unsaved work until Cancel', async () => {
+  const { record } = await editCode('async function a(mouse) {\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  expect(record.unsavedWork).toEqual([true, false]);
+  expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
+});

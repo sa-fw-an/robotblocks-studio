@@ -143,7 +143,7 @@ Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](te
 
 ## Optional: show it in the Code tool
 
-The Code tool (`plugins/code/`) shows blocks as JavaScript. It writes only the blocks it has a **code shape** for; any other block shows as a `// !` line. To add yours, add an entry to the file for your plugin in `plugins/code/shapes/`, like `turtle-shapes.ts`:
+The Code tool (`plugins/code/`) shows blocks as JavaScript, and makes edited code back into blocks. It writes only the blocks it has a **code shape** for; any other block shows as a `// !` line, which can't be made back into blocks. To add yours, add an entry to the file for your plugin in `plugins/code/shapes/`, like `turtle-shapes.ts`:
 
 ```ts
 'wiggle.pause': {
@@ -154,7 +154,7 @@ The Code tool (`plugins/code/`) shows blocks as JavaScript. It writes only the b
 },
 ```
 
-List the slots and mouths in the same order, and with the same defaults, as the block. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
+List the slots and mouths in the same order, and with the same defaults, as the block. Pick a `method` no other block uses. Add `isStart: true` for a Start block and `isEnd: true` for an End block. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
 
 ## Released names
 

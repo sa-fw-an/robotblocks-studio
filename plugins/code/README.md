@@ -1,7 +1,7 @@
 # code plugin
 
 The Code tool: shows the project's stacks as JavaScript, one line per block. A click on a line
-shows its block in the editor.
+shows its block in the editor. The code can be edited and made back into blocks.
 
 ## The tool
 
@@ -21,13 +21,31 @@ shows its block in the editor.
 - The code is written again after every change to the project, undo and redo included.
 - **Copy code** puts the whole code on the clipboard.
 - Lines are coloured by a small reader that splits the code into words and signs
-  (`code-tokens.ts`). It never runs the code.
+  (`code-tokens.ts`).
+
+## Edit code
+
+- **Edit code** shows the code as text to change. **Make blocks** reads it and swaps every stack
+  of the project for the blocks it describes, in one edit step, so one undo brings the old
+  blocks back (`make-blocks.ts`, `code-step.ts`). A new stack takes the place of the old stack
+  with its number; any more go to the right. **Cancel** leaves the blocks as they were.
+- The code is only read, never run. The reader knows only what the tool writes
+  (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
+  and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
+- Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
+  says which line and what is wrong, and changes nothing. So is a `// !` line, a call with the
+  wrong parts (the tool shows how to write it), a Start block that isn't alone in its function,
+  a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
+  plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
+- A slot comes back holding the value written in the code, so a slot that wasn't saved before
+  is saved with its default after.
 
 ## Code shapes
 
 A **code shape** says how one block is written: its method name, its form, its slots in order
-with their defaults, and its mouths (`code-shape.ts`). The shapes are kept here, one file for
-each plugin that owns the blocks, in `shapes/`. `apps/studio/tests/code-shapes.test.ts` checks
+with their defaults, its mouths, and whether it is a Start or an End block (`code-shape.ts`).
+No two blocks share a method, so each call reads back as one block. The shapes are kept here,
+one file for each plugin that owns the blocks, in `shapes/`. `apps/studio/tests/code-shapes.test.ts` checks
 every shape against the real block.
 
 | File | Blocks |
