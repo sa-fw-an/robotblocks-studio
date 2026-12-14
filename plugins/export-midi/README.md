@@ -8,7 +8,8 @@ music programs. It is written by our own small code, with no library.
 - It asks for a headless render of the project (up to 10 minutes; a `forever` program is cut
   there), then writes the file from that one render, so it matches live play.
 - Notes come from the render's `sound.note` and `sound.hit` bookings, at their exact run times.
-- A project that plays no note or drum makes no file: a warning says there is nothing to save.
+- A project with no note or drum MIDI can write (none played, or each at volume 0 or out of
+  MIDI's range) makes no file: a warning says there is nothing to save.
 - Tempo and meter come from the render's `music.tempoChanged` and `music.meterChanged` messages,
   the meter's numbers by the score service's `meterNumbers`.
   The first track holds them. The run starts at the project's music tempo and meter settings, or
