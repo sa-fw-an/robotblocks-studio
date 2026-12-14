@@ -78,6 +78,9 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
       kernel.messages.send('program.opened', {});
       await Promise.resolve();
     },
+    pressStop: () => {
+      contents.run?.stopped?.(api);
+    },
     clickStack: async () => {
       await contents.run?.prepare?.(api, LIVE_RUN);
       render.isOn = false;
