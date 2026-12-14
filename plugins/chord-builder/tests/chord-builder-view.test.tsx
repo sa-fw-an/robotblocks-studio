@@ -225,3 +225,15 @@ test('a set-key block in dorian opens the tool in that dorian key, with its chor
     'VII',
   ]);
 });
+
+test('picking a famous progression fills the beats with its chords and keeps it', async () => {
+  const record = await showChordBuilder({ bars: 1 });
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Famous progressions' }), {
+    target: { value: 'pop' },
+  });
+
+  expect(beat(1, 2, 'V')).toBeDefined();
+  expect(beat(1, 4, 'IV')).toBeDefined();
+  expect(record.saved.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
+});

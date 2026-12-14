@@ -159,6 +159,16 @@
     "i°": "i°",
     "vii": "vii"
   },
+  "famous": "Famous progressions",
+  "pickFamous": "Fill with…",
+  "famousProgressions": {
+    "pop": "Pop (I–V–vi–IV)",
+    "twoFiveOne": "Jazz (ii–V–I)",
+    "fifties": "1950s (I–vi–IV–V)",
+    "blues": "Blues cadence (I–IV–I–V)",
+    "canon": "Canon (I–V–vi–iii–IV–I–IV–V)",
+    "modal": "Modal cadence (i–IV–i)"
+  },
   "grid": "Chord progression",
   "bar": "Bar",
   "cell": "Bar {bar}, beat {beat}: {chord}",

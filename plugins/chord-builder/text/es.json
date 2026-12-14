@@ -159,6 +159,16 @@
     "i°": "i°",
     "vii": "vii"
   },
+  "famous": "Progresiones famosas",
+  "pickFamous": "Rellenar con…",
+  "famousProgressions": {
+    "pop": "Pop (I–V–vi–IV)",
+    "twoFiveOne": "Jazz (ii–V–I)",
+    "fifties": "Años 50 (I–vi–IV–V)",
+    "blues": "Cadencia de blues (I–IV–I–V)",
+    "canon": "Canon (I–V–vi–iii–IV–I–IV–V)",
+    "modal": "Cadencia modal (i–IV–i)"
+  },
   "grid": "Progresión de acordes",
   "bar": "Compás",
   "cell": "Compás {bar}, pulso {beat}: {chord}",

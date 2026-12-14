@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { chordInMode, chordNames } from './chords';
+import { fillWith } from './famous-progressions';
+import type { FamousProgression } from './famous-progressions';
 import type { ChordName } from './chords';
 import { playChord } from './chord-sounds';
 import { writeSetupKey } from './key-step';
@@ -67,6 +69,9 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
     },
     changeBeatsPerBar: (beatsPerBar: number) => {
       change(changeBeatsPerBar(progression, beatsPerBar));
+    },
+    fill: (famous: FamousProgression) => {
+      change(fillWith(progression, famous));
     },
     clear: () => {
       change({ ...progression, beats: progression.beats.map(() => undefined) });
