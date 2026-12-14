@@ -74,6 +74,7 @@
   "cell": "المازورة {bar}، النبضة {beat}: {chord}",
   "empty": "فارغة",
   "steps": {
-    "makeChords": "إنشاء كتل الكوردات"
+    "makeChords": "إنشاء كتل الكوردات",
+    "changeKey": "تغيير المقام"
   }
 }
