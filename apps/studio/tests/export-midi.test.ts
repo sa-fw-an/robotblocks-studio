@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { readMidi } from '../../../plugins/export-midi/tests/read-midi';
 import { exportWith, startExportBase } from './export-base';
+import { readFile, startEmpty } from './import-base';
 
 // Each project and the golden file its MIDI export must match, byte for byte.
 const GOLDEN_PROJECTS = [
@@ -45,4 +46,13 @@ test('the MIDI file holds the project key and each key a set-key block changes t
   expect(conductor).toContainEqual({ tick: 0, bytes: [0xff, 0x59, 2, 0xfe, 0] });
   expect(conductor).toContainEqual({ tick: 480, bytes: [0xff, 0x59, 2, 0, 1] });
   expect(conductor).toContainEqual({ tick: 960, bytes: [0xff, 0x59, 2, 2, 0] });
+});
+
+test('each MIDI track is named after its thread, and Import Music reads the name back', async () => {
+  const { base } = await startExportBase('pickup.json');
+  const file = await exportWith(base, 'export-midi.midi');
+
+  const read = readFile(await startEmpty(), 'song.mid', file.bytes);
+
+  expect('songs' in read && read.songs[0]?.song.parts.map((part) => part.name)).toEqual(['Pickup']);
 });
