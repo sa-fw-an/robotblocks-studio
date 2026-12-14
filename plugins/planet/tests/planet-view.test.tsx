@@ -198,3 +198,18 @@ test('a full Planet is said in plain words when publishing', async () => {
     await screen.findByText('Planet is full for now. Ask whoever runs the server to make room.'),
   ).toBeTruthy();
 });
+
+test('Show more leaves out a project the first page already showed', async () => {
+  const second = { ...SHARED, id: 'a2', title: 'Square spiral' };
+  vi.stubGlobal('fetch', (url: string) => {
+    const isFirst = url.endsWith('page=1');
+    const projects = isFirst ? [SHARED] : [SHARED, second];
+    return Promise.resolve(Response.json({ projects, hasMore: isFirst }));
+  });
+  await showPlanet();
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
+
+  expect(await screen.findByRole('heading', { name: 'Square spiral' })).toBeTruthy();
+  expect(screen.getAllByRole('heading', { name: 'Rain song' })).toHaveLength(1);
+});
