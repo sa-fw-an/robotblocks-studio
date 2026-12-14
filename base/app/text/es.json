@@ -534,6 +534,7 @@
     "trashEmpty": "La papelera está vacía.",
     "restore": "Recuperar",
     "restoreAll": "Recuperar todo",
+    "showStack": "Mostrar la pila {stack}",
     "emptyTrash": "Vaciar papelera",
     "emptyTrashAsk": "¿Borrar estos bloques para siempre?",
     "emptyTrashYes": "Sí, vaciarla",

@@ -459,6 +459,7 @@
     "trashEmpty": "The trash is empty.",
     "restore": "Restore",
     "restoreAll": "Restore all",
+    "showStack": "Show the stack {stack}",
     "emptyTrash": "Empty trash",
     "emptyTrashAsk": "Delete these blocks for good?",
     "emptyTrashYes": "Yes, empty it",

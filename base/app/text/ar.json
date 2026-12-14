@@ -534,6 +534,7 @@
     "trashEmpty": "سلة المهملات فارغة.",
     "restore": "استرجع",
     "restoreAll": "استرجع الكل",
+    "showStack": "اعرض المجموعة {stack}",
     "emptyTrash": "أفرغ السلة",
     "emptyTrashAsk": "هل تحذف هذه الكتل نهائيًا؟",
     "emptyTrashYes": "نعم، أفرغها",
