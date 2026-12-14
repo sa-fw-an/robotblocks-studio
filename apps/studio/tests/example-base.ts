@@ -88,6 +88,7 @@ const OFF_STAGE_POINTER: StagePointerService = {
   read: () => undefined,
   listen: () => () => undefined,
   colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
+  rgbAt: () => ({ red: 255, green: 255, blue: 255 }),
 };
 
 // Costumes and effects need a picture, which a headless run never has; sprites are found from the fake's bookings.
