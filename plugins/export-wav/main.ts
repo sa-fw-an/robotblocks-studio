@@ -10,6 +10,8 @@ const TAIL_SECONDS = 1.5;
 // computers and 3 minutes on phones and tablets. A `forever` program is cut there too.
 const COMPUTER_LONGEST_SECONDS = 600;
 const TOUCH_LONGEST_SECONDS = 180;
+// The bookings that make a sound: a note or a drum hit.
+const SOUNDS = ['sound.note', 'sound.hit'];
 
 // A finger as the main pointer means a phone or a tablet.
 function longestSeconds(): number {
@@ -28,6 +30,11 @@ export default definePlugin({
         const longest = longestSeconds();
         const render = await ctx.render({ maxTime: longest });
         const bookings = render.bookings.filter((booking) => booking.name.startsWith('sound.'));
+        // A silent file would only puzzle the user, so the export stops and says why.
+        if (!bookings.some((booking) => SOUNDS.includes(booking.name))) {
+          ctx.api.notify('nothingToSave', { kind: 'warning' });
+          throw new Error('The project plays no sound');
+        }
         const seconds = Math.min(render.endTime + TAIL_SECONDS, longest);
         const renderer = ctx.api.services.get<SoundRenderService>('sound.render');
         return writeWav(await renderer.renderOffline(bookings, seconds, SAMPLE_RATE));

@@ -6,7 +6,7 @@ export type ScorePitch = { step: string; alter: number; octave: number };
 /** A drum's note head shape, by MusicXML's names: `normal` is round, `x` a cross. */
 export type DrumHead = 'normal' | 'x' | 'diamond' | 'triangle';
 
-/** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, and its staff. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
+/** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, its staff, and its General MIDI drum key. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
 export type ScoreDrum = {
   instrument: string;
   name: string;
@@ -15,6 +15,7 @@ export type ScoreDrum = {
   octave: number;
   head: DrumHead;
   staff: 'kit' | 'line';
+  midiKey: number;
 };
 
 /** Notes played in the time of fewer, like 3 in the time of 2. `place` says where in the group this note is. */
@@ -83,12 +84,16 @@ export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; f
 /** A time signature, like 3 beats of 1/4. */
 export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
 
+/** Gives the numbers a time signature shows for a meter: 2 beats of 3/8 shows 6 over 8. */
+export type MeterNumbers = (meter: ScoreMeter) => { top: number; bottom: number };
+
 /** The pitches or the drums of one thread, as one staff. */
 export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
   name: string;
-  // A drum kit has a five-line percussion staff; its percussion line has one line.
-  clef: 'treble' | 'bass' | 'percussion' | 'percussion-line';
+  // A drum kit has a five-line percussion staff; its percussion line has one line. A very low part is
+  // on a bass clef that sounds an octave down (`bass-8vb`), a very high one on a treble clef an octave up.
+  clef: 'treble' | 'bass' | 'bass-8vb' | 'treble-8va' | 'percussion' | 'percussion-line';
   // At the start of the part; later changes are on the notes.
   key: ScoreKey;
   meter: ScoreMeter;
@@ -103,6 +108,9 @@ export type Score = {
   // Quarter notes per minute at the start.
   tempo: number;
   parts: ScorePart[];
+  // One line for each pitch played between two keys, which is written at the nearest key, in the
+  // language shown, like `450 Hz is written as A4, +38.9 cents away.`, for the top of a file.
+  rounded: string[];
 };
 
 /** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. */
@@ -130,7 +138,7 @@ export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart;
 
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
-  /** Turns the `music.notePlayed` messages of a render of this project into a score. */
+  /** Turns the `music.notePlayed` messages of a render of this project into a score, for an exporter. With pitches between two keys it warns once that the file lists them. */
   read(project: Project, render: HeadlessRender): Score;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(
@@ -142,4 +150,8 @@ export type ScoreService = {
   pickupOf(project: Project, stack: string): Fraction | undefined;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
+  /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
+  keySignature(tonic: string, mode: string): ScoreKey;
+  /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
+  meterNumbers: MeterNumbers;
 };

@@ -159,3 +159,12 @@ export function randomPitchName(conversion: Conversion, block: OldBlock): Made |
   addBlock(conversion, ourId(block), { name: 'music.random-solfege', slots: { from, to } });
   return { id: ourId(block), nextDock: null };
 }
+
+/** The old note to frequency: our pitch to hertz, of the same name and octave. */
+export function convertToFrequency(conversion: Conversion, block: OldBlock): Made {
+  const [nameDock = null, octaveDock = null] = docksOf(block);
+  const pitch = readPitchPair(conversion, nameDock, octaveDock);
+  if (pitch === undefined) return placeholder(conversion, block, false);
+  addBlock(conversion, ourId(block), { name: 'music.pitch-to-hertz', slots: { pitch } });
+  return { id: ourId(block), nextDock: null };
+}
