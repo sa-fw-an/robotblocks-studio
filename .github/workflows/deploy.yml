@@ -1,6 +1,6 @@
 name: Deploy
 
-# A push to main only comes from a merged pull request, which CI has already checked.
+# Each release merged into main goes online. CI checked it in the release pull request.
 on:
   push:
     branches: [main]
