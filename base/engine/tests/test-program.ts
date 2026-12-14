@@ -29,6 +29,14 @@ const STILL_TIME: PluginApi['time'] = {
   bookVisual: () => undefined,
 };
 
+// No project files here: an opener is never asked, and no save file is made, read or opened.
+const NO_FILES: PluginApi['files'] = {
+  addOpener: () => () => undefined,
+  saveFile: () => Promise.reject(new Error('No save file here')),
+  readFile: () => Promise.reject(new Error('No save file here')),
+  openProject: () => Promise.reject(new Error('No save file here')),
+};
+
 // A plugin api for tests: it reads the project and gives the services handed in by name.
 export function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
   return {
@@ -63,7 +71,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),
     },
-    files: { addOpener: () => () => undefined },
+    files: NO_FILES,
     server: { address: () => null },
   };
 }

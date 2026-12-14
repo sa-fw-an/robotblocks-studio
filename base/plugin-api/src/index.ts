@@ -55,7 +55,7 @@ export {
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';
-export type { FileOpener, FilesApi, OpenedFile, OpenerResult } from './files';
+export type { FileOpener, FilesApi, OpenedFile, OpenerResult, ReadFileResult } from './files';
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';

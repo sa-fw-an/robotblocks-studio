@@ -85,3 +85,18 @@ test('a newer plugin version opens, keeps its version on save, and is reported',
   expect(program.read().blocks.b1?.slots).toEqual({ words: 'saved' });
   expect(JSON.parse(program.save())).toMatchObject({ plugins: [{ name: 'logic', version: 4 }] });
 });
+
+test('check upgrades project file text like open, but leaves the open project as it is', () => {
+  const logic: InstalledPlugin = {
+    name: 'logic',
+    version: 2,
+    upgrades: [{ to: 2, run: addToWords('-2') }],
+  };
+  const { setup } = makeSetup([logic]);
+  const program = createProgram(setup, makeProject({}, []));
+
+  const checked = program.check(savedAtVersion(1, 'saved'));
+
+  expect(checked.project.blocks.b1?.slots).toEqual({ words: 'saved-2' });
+  expect(program.read().blocks).toEqual({});
+});

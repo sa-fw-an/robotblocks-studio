@@ -46,6 +46,9 @@ type BaseSetup = PluginChoice & {
   reportError: (error: Error) => void;
 };
 
+/** The parts of browser storage that plugins reach through `api.files`. */
+type StorageParts = Pick<BaseParts, 'saveFile' | 'readFile'>;
+
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
   kernel: Kernel;
@@ -61,6 +64,10 @@ export type Base = {
   setToolOpener(openTool: BaseParts['openTool']): void;
   /** The App hands over how it shows a block in the editor, once its window exists. */
   setBlockShower(showBlock: BaseParts['showBlock']): void;
+  /** The App hands over its storage, once it has started. */
+  setStorage(storage: StorageParts): void;
+  /** The App hands over how its window opens save files, once the window exists. */
+  setProjectOpener(openProject: BaseParts['openProject']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -75,6 +82,8 @@ type LateParts = {
   findText?: (fullKey: string) => string;
   openTool?: BaseParts['openTool'];
   showBlock?: BaseParts['showBlock'];
+  storage?: StorageParts;
+  openProject?: BaseParts['openProject'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -86,6 +95,16 @@ function joined<Part>(part: Part | undefined): Part {
 function makeThrowawayProgram(late: LateParts, project: Project): Program {
   const setup = { ...joined(late.programSetup), send: () => undefined };
   return createProgram(setup, structuredClone(project));
+}
+
+function makeForwardingProgram(late: LateParts): BaseParts['program'] {
+  return {
+    read: () => joined(late.program).read(),
+    apply: (step) => {
+      joined(late.program).apply(step);
+    },
+    findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
+  };
 }
 
 function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
@@ -105,16 +124,6 @@ function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
   };
 }
 
-function makeForwardingProgram(late: LateParts): BaseParts['program'] {
-  return {
-    read: () => joined(late.program).read(),
-    apply: (step) => {
-      joined(late.program).apply(step);
-    },
-    findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
-  };
-}
-
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
@@ -129,6 +138,9 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     showBlock: (id) => {
       joined(late.showBlock)(id);
     },
+    saveFile: () => joined(late.storage).saveFile(),
+    readFile: (bytes) => joined(late.storage).readFile(bytes),
+    openProject: (file) => joined(late.openProject)(file),
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -229,6 +241,12 @@ function joinEngine(layers: Layers): Base {
     },
     setBlockShower: (showBlock) => {
       late.showBlock = showBlock;
+    },
+    setStorage: (storage) => {
+      late.storage = storage;
+    },
+    setProjectOpener: (openProject) => {
+      late.openProject = openProject;
     },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };
