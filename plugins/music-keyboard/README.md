@@ -31,7 +31,9 @@ and record them into note blocks.
 - A key sounds while it is held, on the mouth's instrument, in equal temperament from A4 = 440 Hz
   (the `sound` service's `holdNow`, then `releaseNow` when it is let go; each key has its own
   channel, so a chord's other keys sound on). A drum key hits its drum, which plays to its end.
-  The recording times the whole press. Keys pressed within 100 ms of each other are one chord.
+  The recording times the whole press. A computer key lets go of the key it played, even after
+  an octave change. Every held key is let go when the window loses focus or is hidden, and its
+  sound stops when the tool closes. Keys pressed within 100 ms of each other are one chord.
 - The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
   sixteenth or more becomes a rest.

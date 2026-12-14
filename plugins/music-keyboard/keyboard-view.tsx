@@ -55,15 +55,21 @@ function computerKey(event: KeyboardEvent, keys: readonly PianoKey[]): number | 
 }
 
 /** The tool's key handlers: the computer keys play and record like the on-screen keys. */
-function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
+function useComputerKeys(hands: KeyHands, keys: readonly PianoKey[]) {
+  // The key each computer key played, by its place, so letting go after an octave change lets go of that one.
+  const playedByCode = useRef(new Map<string, ToolKey>());
   return {
     onKeyDown: (event: KeyboardEvent) => {
       const semitone = computerKey(event, keys);
-      if (semitone !== undefined) hands.pressKey(pitchKey(semitone));
+      if (semitone === undefined || playedByCode.current.has(event.code)) return;
+      playedByCode.current.set(event.code, pitchKey(semitone));
+      hands.pressKey(pitchKey(semitone));
     },
     onKeyUp: (event: KeyboardEvent) => {
-      const semitone = semitoneOfComputerKey(event.code, keys);
-      if (semitone !== undefined) hands.releaseKey(pitchKey(semitone));
+      const played = playedByCode.current.get(event.code);
+      if (played === undefined) return;
+      playedByCode.current.delete(event.code);
+      hands.releaseKey(played);
     },
   };
 }
@@ -180,14 +186,10 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   );
   const { recorder, notes, edit, clear } = useKeyboardNotes(api, toolWindow, bpm, setup.instrument);
   const midi = useMidi(recorder);
+  const computerKeys = useComputerKeys(recorder, pianoKeys);
   const playback = usePlayback(api, notes, bpm, setup);
   return (
-    <div
-      tabIndex={0}
-      className="rbs-tool-stack"
-      style={NO_OUTLINE_STYLE}
-      {...computerKeyHandlers(recorder, pianoKeys)}
-    >
+    <div tabIndex={0} className="rbs-tool-stack" style={NO_OUTLINE_STYLE} {...computerKeys}>
       <KeyboardButtons
         api={api}
         octave={octave}

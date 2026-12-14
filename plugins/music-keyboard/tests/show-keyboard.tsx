@@ -142,6 +142,8 @@ export async function showKeyboard(
     kept: [],
   };
   const kernel = await startTool(setup, record, bpm, key);
-  render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
-  return record;
+  const shown = render(
+    <KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />,
+  );
+  return { ...record, unmount: shown.unmount };
 }
