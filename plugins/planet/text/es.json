@@ -43,7 +43,7 @@
     "picture": "Lo que muestra el escenario al final del proyecto.",
     "pictureAlt": "El escenario al final del proyecto",
     "noPicture": "Se comparte sin imagen.",
-    "keyNote": "Solo este navegador podrá actualizarlo o borrarlo después.",
+    "keyNote": "Solo este navegador podrá actualizarlo o borrarlo después. Si se borran los datos de este sitio, o usas otro navegador, nadie podrá.",
     "publish": "Publicar",
     "update": "Actualizar",
     "cancel": "Cancelar"

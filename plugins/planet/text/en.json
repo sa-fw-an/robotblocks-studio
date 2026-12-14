@@ -43,7 +43,7 @@
     "picture": "What the stage shows at the end of the project.",
     "pictureAlt": "The stage at the end of the project",
     "noPicture": "It is shared with no picture.",
-    "keyNote": "Only this browser can update or delete it later.",
+    "keyNote": "Only this browser can update or delete it later. If this site's data is cleared, or you use another browser, nobody can.",
     "publish": "Publish",
     "update": "Update",
     "cancel": "Cancel"

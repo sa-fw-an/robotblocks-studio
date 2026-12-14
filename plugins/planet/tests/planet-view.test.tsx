@@ -116,6 +116,9 @@ test('Publish sends the save file and keeps the owner key in this browser', asyn
 
   fireEvent.click(await screen.findByRole('button', { name: 'Publish this project…' }));
   await screen.findByText('It is shared with no picture.');
+  expect(
+    screen.getByText(/If this site's data is cleared, or you use another browser/),
+  ).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
 
   expect(await screen.findByText('Published. It is in My projects.')).toBeTruthy();
