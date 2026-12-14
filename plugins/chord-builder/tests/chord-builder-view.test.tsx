@@ -34,7 +34,44 @@ test('the grid has 4 beats for each bar of the tool block', async () => {
 test('a set-key block inside the tool block picks the key it starts in', async () => {
   await showChordBuilder({ setup: [SET_KEY_G] });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'G');
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major G');
+});
+
+test('a set-key block that says minor opens the tool in that minor key, with its chords', async () => {
+  const setKeyMinor = {
+    id: 'k1',
+    block: { name: 'music.set-key', slots: { key: 'F#', mode: 'minor' } },
+  };
+
+  await showChordBuilder({ setup: [setKeyMinor] });
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'minor F#');
+  const chords = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
+    'button',
+  );
+  expect(chords.map((chord) => chord.textContent)).toEqual([
+    'i',
+    'ii°',
+    'III',
+    'iv',
+    'v',
+    'V',
+    'V7',
+    'VI',
+    'VII',
+    'vii°',
+  ]);
+});
+
+test('changing to a minor key moves the placed chords to their minor numerals', async () => {
+  await showChordBuilder({ bars: 1 });
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
+    target: { value: 'minor A' },
+  });
+
+  expect(beat(1, 1, 'i').textContent).toBe('i');
 });
 
 test('picking a chord plays all its notes together', async () => {
@@ -55,7 +92,7 @@ test('pressing a beat places the picked chord, plays it and keeps it in this bro
   expect(beat(1, 2, 'IV').textContent).toBe('IV');
   expect(record.played).toHaveLength(6);
   expect(record.unsavedWork).toEqual([true]);
-  expect(record.saved.at(-1)).toEqual({ tonic: 'C', beats: ['', 'IV', '', ''] });
+  expect(record.saved.at(-1)).toEqual({ tonic: 'C', mode: 'major', beats: ['', 'IV', '', ''] });
 });
 
 test('pressing a beat that holds the picked chord empties it again', async () => {
@@ -68,9 +105,9 @@ test('pressing a beat that holds the picked chord empties it again', async () =>
 });
 
 test('the chords this browser kept come back when the tool opens', async () => {
-  await showChordBuilder({ saved: { tonic: 'D', beats: ['vi', '', '', 'V'] } });
+  await showChordBuilder({ saved: { tonic: 'D', mode: 'major', beats: ['vi', '', '', 'V'] } });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'D');
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major D');
   expect(beat(1, 1, 'vi')).toBeDefined();
   expect(beat(1, 4, 'V')).toBeDefined();
 });

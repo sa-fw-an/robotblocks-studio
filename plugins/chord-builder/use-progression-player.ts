@@ -8,7 +8,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 /** Plays each beat in turn, telling `hear` the beat sounding, then undefined at the end. Gives back a stop. */
 function playProgression(
   api: PluginApi,
-  { tonic, beats }: Progression,
+  { key, beats }: Progression,
   hear: (beat: number | undefined) => void,
 ): () => void {
   // Page timers are fine here: this is a preview, not program time.
@@ -16,7 +16,7 @@ function playProgression(
   // An empty beat plays nothing, but still takes its beat.
   const startBeat = (beat: number) => {
     const chord = beats[beat];
-    if (chord !== undefined) playChord(api, tonic, chord);
+    if (chord !== undefined) playChord(api, key, chord);
     hear(beat);
   };
   startBeat(0);

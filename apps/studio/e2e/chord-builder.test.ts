@@ -17,7 +17,7 @@ test('a Chord builder block opens its bars; placed chords are made into a stack 
   await expect(toolBlock).toHaveAttribute('aria-label', /^chord builder/);
   await toolBlock.click({ position: { x: 30, y: 12 } });
   const tool = page.getByRole('dialog', { name: 'Chord builder' });
-  await expect(tool.getByRole('combobox', { name: 'Key' })).toHaveValue('G');
+  await expect(tool.getByRole('combobox', { name: 'Key' })).toHaveValue('major G');
   expect(await seriousFailures(page)).toEqual([]);
 
   await tool.getByRole('button', { name: 'Bar 1, beat 1: empty' }).click();

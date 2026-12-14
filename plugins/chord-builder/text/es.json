@@ -1,6 +1,6 @@
 {
   "title": "Constructor de acordes",
-  "description": "Pon acordes por número romano en los pulsos de unos compases en una tonalidad mayor, escucha la progresión y guárdala como bloques.",
+  "description": "Pon acordes por número romano en los pulsos de unos compases en una tonalidad mayor o menor, escucha la progresión y guárdala como bloques.",
   "templates": {
     "chord-builder": "constructor de acordes"
   },
@@ -17,20 +17,39 @@
   "makeBlocks": "Crear bloques",
   "key": "Tonalidad",
   "keys": {
-    "C": "Do mayor",
-    "C#": "Do♯ mayor",
-    "Db": "Re♭ mayor",
-    "D": "Re mayor",
-    "Eb": "Mi♭ mayor",
-    "E": "Mi mayor",
-    "F": "Fa mayor",
-    "F#": "Fa♯ mayor",
-    "Gb": "Sol♭ mayor",
-    "G": "Sol mayor",
-    "Ab": "La♭ mayor",
-    "A": "La mayor",
-    "Bb": "Si♭ mayor",
-    "B": "Si mayor"
+    "major": {
+      "C": "Do mayor",
+      "C#": "Do♯ mayor",
+      "Db": "Re♭ mayor",
+      "D": "Re mayor",
+      "Eb": "Mi♭ mayor",
+      "E": "Mi mayor",
+      "F": "Fa mayor",
+      "F#": "Fa♯ mayor",
+      "Gb": "Sol♭ mayor",
+      "G": "Sol mayor",
+      "Ab": "La♭ mayor",
+      "A": "La mayor",
+      "Bb": "Si♭ mayor",
+      "B": "Si mayor"
+    },
+    "minor": {
+      "C": "Do menor",
+      "C#": "Do♯ menor",
+      "D": "Re menor",
+      "D#": "Re♯ menor",
+      "Eb": "Mi♭ menor",
+      "E": "Mi menor",
+      "F": "Fa menor",
+      "F#": "Fa♯ menor",
+      "G": "Sol menor",
+      "G#": "Sol♯ menor",
+      "Ab": "La♭ menor",
+      "A": "La menor",
+      "A#": "La♯ menor",
+      "Bb": "Si♭ menor",
+      "B": "Si menor"
+    }
   },
   "chords": "Acorde para poner",
   "chordNames": {
@@ -41,7 +60,14 @@
     "V": "V",
     "V7": "V7",
     "vi": "vi",
-    "vii°": "vii°"
+    "vii°": "vii°",
+    "i": "i",
+    "ii°": "ii°",
+    "III": "III",
+    "iv": "iv",
+    "v": "v",
+    "VI": "VI",
+    "VII": "VII"
   },
   "grid": "Progresión de acordes",
   "bar": "Compás",

@@ -1,36 +1,30 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import type { MusicKeyService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
-import { chordSemitones } from './chords';
+import { chordNotes } from './chords';
 import type { ChordName } from './chords';
-import { tonicSemitones } from './chord-sounds';
+import { spellNote } from './keys';
+import type { Key } from './keys';
 import type { Progression } from './progression';
-
-/** Spells a pitch this many semitones above C0 as a pitch slot saves it, like `{ name: 'fa#', octave: 4 }`. */
-export type SpellPitch = (semitones: number) => { name: string; octave: number };
 
 // Every beat is a quarter note.
 const BEAT_VALUE = '1/4';
 
-function beatBlocks(chord: ChordName | undefined, tonic: number, spell: SpellPitch): NewBlock[] {
+function beatBlocks(key: Key, chord: ChordName | undefined): NewBlock[] {
   if (chord === undefined) return [{ name: 'music.rest' }];
-  return chordSemitones(chord).map((semitones) => ({
+  return chordNotes(key.mode, chord).map((note) => ({
     name: 'music.pitch',
-    slots: { pitch: spell(tonic + semitones) },
+    slots: { pitch: spellNote(key, note) },
   }));
 }
 
-/** `set-key` for the progression's major key, then a quarter note for each beat: the chord's pitches played together, or a rest. */
-export function progressionBlocks(
-  progression: Progression,
-  tonic: number,
-  spell: SpellPitch,
-): NewBlock[] {
-  const setKey = { name: 'music.set-key', slots: { key: progression.tonic, mode: 'major' } };
-  const notes = progression.beats.map((chord) => ({
+// Pitches are written in letters: movable do never moves a letter, so they play as the tool previewed.
+/** `set-key` for the progression's key, then a quarter note for each beat: the chord's pitches played together, or a rest. */
+export function progressionBlocks({ key, beats }: Progression): NewBlock[] {
+  const setKey = { name: 'music.set-key', slots: { key: key.tonic, mode: key.mode } };
+  const notes = beats.map((chord) => ({
     name: 'music.note',
     slots: { value: BEAT_VALUE },
-    inside: { do: beatBlocks(chord, tonic, spell) },
+    inside: { do: beatBlocks(key, chord) },
   }));
   return [setKey, ...notes];
 }
@@ -38,12 +32,11 @@ export function progressionBlocks(
 /** Writes the progression as a new stack in one edit step, so one undo takes it back. */
 export function makeChordBlocks(api: PluginApi, progression: Progression): void {
   const tools = api.services.get<ToolsService>('tools');
-  // The stack sets its own key first, so its pitches are spelled for that key, like F♯ in D major.
-  const key = { tonic: progression.tonic, mode: 'major' };
-  const spell = (semitones: number) =>
-    api.services.get<MusicKeyService>('music.key').spellPitch(semitones, key);
-  const blocks = progressionBlocks(progression, tonicSemitones(api, progression.tonic), spell);
   api.program.apply(
-    tools.addStackStep(api.program.read(), blocks, 'chord-builder.steps.makeChords'),
+    tools.addStackStep(
+      api.program.read(),
+      progressionBlocks(progression),
+      'chord-builder.steps.makeChords',
+    ),
   );
 }

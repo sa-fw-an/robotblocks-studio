@@ -59,8 +59,13 @@ export function ChordBuilderView({ api, toolWindow }: ToolProps): ReactNode {
           toolWindow.setUnsavedWork(false);
         }}
       />
-      <KeyPicker api={api} tonic={progression.tonic} changeTonic={builder.changeTonic} />
-      <ChordButtons api={api} picked={builder.picked} pick={builder.pick} />
+      <KeyPicker api={api} chosen={progression.key} changeKey={builder.changeKey} />
+      <ChordButtons
+        api={api}
+        mode={progression.key.mode}
+        picked={builder.picked}
+        pick={builder.pick}
+      />
       <BeatGrid
         api={api}
         beats={progression.beats}
