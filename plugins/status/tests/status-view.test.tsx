@@ -222,3 +222,11 @@ test('without music, there is no Harmony row', async () => {
 
   expect(screen.queryByText('Harmony')).toBeNull();
 });
+
+test('with music, the default columns stay the same: the sounding hertz show only in the Harmony row', async () => {
+  const drummer = { ...DRUMMER, fields: { ...DRUMMER.fields, 'music.soundingHertz': [392] } };
+  await showStatus({ now: [drummer] }, undefined, true);
+
+  const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
+  expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);
+});
