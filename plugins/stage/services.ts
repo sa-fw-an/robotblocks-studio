@@ -159,6 +159,8 @@ export type StagePointerService = {
   listen(hear: (event: StagePointerEvent) => void): () => void;
   /** The colour of the picture at a point, for `pixel-color`. */
   colorAt(at: StagePoint): StageColor;
+  /** The screen red, green and blue (each 0 to 255) of the picture at a point, a see-through pixel blended with the background. */
+  rgbAt(at: StagePoint): { red: number; green: number; blue: number };
 };
 
 /** Which edge of the view a grid mark is held to. Its x is measured from that edge, so it stays in view after `scroll`. */

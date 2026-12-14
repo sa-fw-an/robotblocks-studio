@@ -135,3 +135,20 @@ test('a clear pixel, or no stage on screen, gives the background colour', async 
   world.pointer.readPixel = () => ({ red: 0, green: 0, blue: 0, alpha: 0 });
   expect(world.pointerService.colorAt({ x: 0, y: 0 })).toEqual({ hue: 40, shade: 50, grey: 100 });
 });
+
+test('a see-through pixel is blended with the background behind it', async () => {
+  const world = await startWithPointer();
+  world.service.setBackground(0, { hue: 0, shade: 100, grey: 0 });
+  world.showBooked();
+  world.pointer.readPixel = () => ({ red: 0, green: 0, blue: 0, alpha: 51 });
+
+  expect(world.pointerService.rgbAt({ x: 0, y: 0 })).toEqual({ red: 204, green: 204, blue: 204 });
+});
+
+test('a clear pixel gives the background in red, green and blue', async () => {
+  const world = await startWithPointer();
+  world.service.setBackground(0, { hue: 0, shade: 100, grey: 0 });
+  world.showBooked();
+
+  expect(world.pointerService.rgbAt({ x: 0, y: 0 })).toEqual({ red: 255, green: 255, blue: 255 });
+});

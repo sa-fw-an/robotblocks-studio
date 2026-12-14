@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { colorToRgb } from './color-formula';
 import { colorFromRgb } from './color-model';
 import type { StageColor, StagePoint, StagePointerEvent, StagePointerService } from './services';
 import { findStage } from './stage-booking';
@@ -29,11 +30,28 @@ export function findPointer(api: PluginApi): StagePointer {
   return pointer;
 }
 
-// A clear pixel shows the background behind the drawing, so that is its colour.
+const OPAQUE = 255;
+
+// A see-through pixel shows part of the background behind the drawing, so the two are mixed.
+function rgbAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
+  const behind = colorToRgb(background());
+  const pixel = pointer.readPixel?.(at);
+  if (pixel === undefined) return behind;
+  const amount = pixel.alpha / OPAQUE;
+  const mix = (front: number, back: number) => Math.round(front * amount + back * (1 - amount));
+  return {
+    red: mix(pixel.red, behind.red),
+    green: mix(pixel.green, behind.green),
+    blue: mix(pixel.blue, behind.blue),
+  };
+}
+
+// A clear pixel shows just the background, so that is its colour, exactly.
 function colorAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
   const pixel = pointer.readPixel?.(at);
   if (pixel === undefined || pixel.alpha === 0) return background();
-  return colorFromRgb(pixel.red, pixel.green, pixel.blue);
+  const { red, green, blue } = rgbAt(pointer, at, background);
+  return colorFromRgb(red, green, blue);
 }
 
 /** Gives the `stage.pointer` service. Call it in `start`, after `startStage`. */
@@ -56,6 +74,7 @@ export function startPointer(api: PluginApi, findBackground: () => StageColor): 
       };
     },
     colorAt: (at) => colorAt(pointer, at, () => picture.background ?? findBackground()),
+    rgbAt: (at) => rgbAt(pointer, at, () => picture.background ?? findBackground()),
   };
   api.services.provide('stage.pointer', service);
 }
