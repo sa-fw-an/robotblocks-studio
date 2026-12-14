@@ -14,6 +14,8 @@ export type SavePointStorage = {
   add(savePoint: SavePoint, saveFile: Uint8Array): Promise<SavePoint[]>;
   rename(projectId: string, id: string, name: string): Promise<SavePoint[]>;
   remove(projectId: string, id: string): Promise<SavePoint[]>;
+  // Every save point of a project, for when the project itself is deleted.
+  removeProject(projectId: string): Promise<SavePoint[]>;
   readSaveFile(id: string): Promise<Uint8Array | undefined>;
 };
 
@@ -107,6 +109,10 @@ async function remove(transaction: IDBTransaction, projectId: string, id: string
   );
 }
 
+async function removeProject(transaction: IDBTransaction, projectId: string): Promise<void> {
+  removeEach(transaction, await listOf(transaction.objectStore(SAVE_POINTS), projectId));
+}
+
 async function readSaveFile(database: IDBDatabase, id: string): Promise<Uint8Array | undefined> {
   const transaction = database.transaction(SAVE_FILES);
   const stored: unknown = await finished(transaction.objectStore(SAVE_FILES).get(id));
@@ -127,6 +133,8 @@ export async function openSavePointStorage(): Promise<SavePointStorage> {
       changeOf(projectId, (transaction) => rename(transaction, id, name)),
     remove: (projectId, id) =>
       changeOf(projectId, (transaction) => remove(transaction, projectId, id)),
+    removeProject: (projectId) =>
+      changeOf(projectId, (transaction) => removeProject(transaction, projectId)),
     readSaveFile: (id) => readSaveFile(database, id),
   };
 }

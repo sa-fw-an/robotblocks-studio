@@ -65,6 +65,18 @@ test('past the limit, the oldest save point and its save file go', async () => {
   expect(database.rows('saveFiles').has('s0')).toBe(false);
 });
 
+test("removing a project's save points leaves other projects' alone", async () => {
+  const { storage, database } = await openOnFake();
+  await storage.add(savePointNumber(1, 'p1'), SAVE_FILE);
+  await storage.add(savePointNumber(2, 'p2'), SAVE_FILE);
+
+  await storage.removeProject('p1');
+
+  expect(await storage.list('p1')).toEqual([]);
+  expect(await storage.list('p2')).toEqual([savePointNumber(2, 'p2')]);
+  expect([...database.rows('saveFiles').keys()]).toEqual(['s2']);
+});
+
 test('a stored save point that is not whole is skipped, so the list never breaks on it', async () => {
   const { storage, database } = await openOnFake();
   await storage.add(savePointNumber(1), SAVE_FILE);
