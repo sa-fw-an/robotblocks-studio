@@ -106,9 +106,7 @@ for (const size of SIZES) {
 
     test('Swiping sideways on Plugins and presets keeps its title and search box inside the gutter', async ({
       page,
-      browserName,
     }) => {
-      test.skip(browserName !== 'chromium', 'Raw touches are sent through Chromium only');
       const dialog = await openDialog(page, 'Plugins and presets…', 'Plugins and presets');
       const title = dialog.getByRole('heading', { name: 'Plugins and presets' });
       const search = dialog.getByRole('searchbox', { name: 'Find a plugin' });
