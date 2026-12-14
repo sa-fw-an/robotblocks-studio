@@ -223,6 +223,7 @@ test('erase media in its main stack takes away pictures its turtle showed from a
 test('speak reads the text aloud with the browser’s voice when due, and Stop silences it', async () => {
   const speech = { speak: vi.fn(), cancel: vi.fn() };
   vi.stubGlobal('speechSynthesis', speech);
+  vi.stubGlobal('document', { documentElement: { lang: 'en' } });
   vi.stubGlobal(
     'SpeechSynthesisUtterance',
     class {
@@ -235,9 +236,28 @@ test('speak reads the text aloud with the browser’s voice when due, and Stop s
   expect(speech.speak).not.toHaveBeenCalled();
   for (const show of world.happened.visuals) show();
 
-  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello' });
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello', lang: 'en' });
   world.pressStop();
   expect(speech.cancel).toHaveBeenCalled();
+});
+
+test('speak uses the voice of the app’s language', async () => {
+  const speech = { speak: vi.fn(), cancel: vi.fn() };
+  vi.stubGlobal('speechSynthesis', speech);
+  vi.stubGlobal('document', { documentElement: { lang: 'es' } });
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      lang = '';
+      constructor(readonly text: string) {}
+    },
+  );
+  const world = await preparedMedia();
+
+  runBlock(speakBlock, world.ctx, { text: 'hola' });
+  for (const show of world.happened.visuals) show();
+
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hola', lang: 'es' });
 });
 
 test('speak keeps quiet in a stack that music mutes, and speaks when music lets it sound', async () => {

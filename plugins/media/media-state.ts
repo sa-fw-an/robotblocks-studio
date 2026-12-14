@@ -90,7 +90,10 @@ function makeService(api: PluginApi, state: MediaState): MediaService {
       if (api.engine.isRendering()) return;
       state.hasSpoken = true;
       api.time.bookVisual(at, () => {
-        speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        const utterance = new SpeechSynthesisUtterance(text);
+        // Speak in the app's language, so Spanish words get a Spanish voice.
+        utterance.lang = document.documentElement.lang;
+        speechSynthesis.speak(utterance);
       });
     },
   };
