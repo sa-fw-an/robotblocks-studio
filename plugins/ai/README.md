@@ -20,7 +20,8 @@ Settings › Tools… opens each tool too.
   its button is off. Nothing else in the app changes.
 - **Asking** (`ask-ai.ts`): `askAi` posts JSON to one route of the server, like `/ai/debug`, and
   waits up to 70 seconds. The server's safe word for a problem, like `bad-key` or `too-many`, becomes
-  words of this plugin's own, under `problems` in `text/`.
+  words of this plugin's own, under `problems` in `text/`. An answer cut short by the model's token
+  limit (`too-long`) is never shown; the words say to pick a model that doesn't think first.
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's answer is shown as text,
   never as HTML. Only two marks are read: lines that start with `- ` make a list, and `**words**`
   are bold. An empty line starts a new paragraph.

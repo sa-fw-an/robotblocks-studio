@@ -16,6 +16,7 @@ test('a local provider needs no key, and the style is openai unless set', () => 
     model: 'llama3.2',
     style: 'openai',
     tokensField: 'max_tokens',
+    reasoningEffort: undefined,
   });
 });
 
@@ -34,4 +35,13 @@ test('AI_TOKENS_FIELD may name the newer max_completion_tokens, and nothing else
 
   expect(readAiConfig(newer)?.tokensField).toBe('max_completion_tokens');
   expect(() => readAiConfig({ ...newer, AI_TOKENS_FIELD: 'tokens' })).toThrow('AI_TOKENS_FIELD');
+});
+
+test('AI_REASONING_EFFORT is kept when it is a value providers take, and stops the server when not', () => {
+  const gemini = { AI_BASE_URL: 'http://x.test', AI_MODEL: 'm', AI_REASONING_EFFORT: 'none' };
+
+  expect(readAiConfig(gemini)?.reasoningEffort).toBe('none');
+  expect(() => readAiConfig({ ...gemini, AI_REASONING_EFFORT: 'lots' })).toThrow(
+    'AI_REASONING_EFFORT',
+  );
 });

@@ -1,7 +1,7 @@
 import type { AiConfig } from './ai-config.ts';
-import { anthropicCall, readAnthropicText } from './anthropic-style.ts';
+import { anthropicCall, isAnthropicCutShort, readAnthropicText } from './anthropic-style.ts';
 import type { ModelAnswer, ModelProblem, ModelRequest, ProviderCall } from './model-types.ts';
-import { openAiCall, readOpenAiText } from './openai-style.ts';
+import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts';
 
 // A model on a laptop, like one in Ollama, can take this long for a short answer.
 const MODEL_WAIT_MS = 60_000;
@@ -48,6 +48,10 @@ export async function askModel(config: AiConfig, request: ModelRequest): Promise
     return { problem: problemOf(response.status), detail: `HTTP ${String(response.status)}` };
   }
   const answer = await readAnswer(response);
+  // A thinking model can spend the whole limit thinking: half a sentence is not shown as an answer.
+  if (isAnthropic ? isAnthropicCutShort(answer) : isOpenAiCutShort(answer)) {
+    return { problem: 'too-long', detail: 'the answer ran out of tokens' };
+  }
   const text = isAnthropic ? readAnthropicText(answer) : readOpenAiText(answer);
   if (text === undefined || text.trim() === '') {
     return { problem: 'bad-answer', detail: 'no words in the answer' };

@@ -55,3 +55,13 @@ test('a server that does not answer gives the no-answer words', async () => {
     words: 'words for ai.problems.noAnswer',
   });
 });
+
+test('an answer cut short by the token limit gets its own words', async () => {
+  serverAnswers({ error: 'too-long' }, 502);
+  const api = await aiApi();
+
+  expect(await askAi(api, '/ai/debug', {})).toEqual({
+    isAnswered: false,
+    words: 'words for ai.problems.tooLong',
+  });
+});

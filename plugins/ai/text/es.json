@@ -64,6 +64,7 @@
     "providerBusy": "La IA está ocupada ahora. Espera un minuto y vuelve a preguntar.",
     "refused": "La IA no aceptó la pregunta. Prueba a preguntarlo con otras palabras.",
     "providerDown": "La IA no responde ahora. Inténtalo más tarde.",
-    "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez."
+    "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez.",
+    "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT."
   }
 }
