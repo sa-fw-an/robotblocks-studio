@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
 import { restoreAdded, stairsToSave } from './saved-stairs';
 import { readStartingStairs } from './stair-blocks';
@@ -18,7 +18,13 @@ function useKeptStairs({ api, toolWindow }: ToolProps) {
   });
   const [stairs, setStairs] = useState(first.stairs);
   const [added, setAdded] = useState<Stair[]>(first.added);
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
     toolWindow.saveWork(stairsToSave(added));
   }, [added]);
   return { stairs, setStairs, added, setAdded };
