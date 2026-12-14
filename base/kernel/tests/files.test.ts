@@ -27,3 +27,19 @@ test('a plugin reads a save file through the base', async () => {
   expect(result).toEqual({ problem: 'damaged' });
   expect(read).toEqual([bytes]);
 });
+
+test('a plugin hands save file bytes and a title to the base to open', async () => {
+  const opened: string[] = [];
+  const openProject = (file: { bytes: Uint8Array; title: string }) => {
+    opened.push(`${file.title}: ${String(file.bytes.length)} bytes`);
+    return Promise.resolve();
+  };
+  const kernel = await startWithBase([makePlugin('sea')], ['sea'], {
+    ...makeBaseStandIns(),
+    openProject,
+  });
+
+  await kernel.apiFor('sea').files.openProject({ bytes: new Uint8Array([1, 2]), title: 'Rain' });
+
+  expect(opened).toEqual(['Rain: 2 bytes']);
+});

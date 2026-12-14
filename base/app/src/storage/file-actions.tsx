@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { listFileOpeners } from '@rbs/kernel';
 import type { Registry } from '@rbs/kernel';
-import type { Position } from '@rbs/plugin-api';
+import type { FilesApi, Position } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
 import { fillWords } from '../window/language-files';
 import type { OpenReport } from '../window/open-report';
 import { openAnyFile } from './open-any-file';
-import { OpenChoiceQuestion, useOpenChoice } from './open-choice';
+import { OpenChoiceQuestion, openProjectBytes, useOpenChoice } from './open-choice';
 import type { OpenQuestion } from './open-choice';
 import { listOpenEndings, pickFileToOpen } from './pick-file';
 import type { PickedFile } from './pick-file';
@@ -24,6 +24,8 @@ export type FileActions = {
   open: () => void;
   /** Opens a file the user already has in hand, like one dropped on the window. */
   openFile: (file: File) => void;
+  /** Opens save file bytes a plugin hands over, for `api.files.openProject`. */
+  openProject: FilesApi['openProject'];
   /** The questions these actions ask. Draw it somewhere in the window. */
   dialogs: ReactNode;
 };
@@ -107,6 +109,11 @@ export function useFileActions(parts: FileActionsParts): FileActions {
     open: () => void open(),
     openFile: (file) => {
       openPicked({ file, handle: undefined });
+    },
+    openProject: async ({ bytes, title }) => {
+      const opening = { storage, askHowToOpen, mergeSpot };
+      const project = { bytes, title, handle: undefined };
+      await openProjectBytes(opening, project, choose).catch(fileProblems.showOpenProblem);
     },
     dialogs,
   };

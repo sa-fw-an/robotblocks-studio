@@ -65,6 +65,8 @@ export type Base = {
   setBlockShower(showBlock: BaseParts['showBlock']): void;
   /** The App hands over its storage, once it has started. */
   setStorage(storage: StorageParts): void;
+  /** The App hands over how its window opens save files, once the window exists. */
+  setProjectOpener(openProject: BaseParts['openProject']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -80,6 +82,7 @@ type LateParts = {
   openTool?: BaseParts['openTool'];
   showBlock?: BaseParts['showBlock'];
   storage?: StorageParts;
+  openProject?: BaseParts['openProject'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -136,6 +139,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     },
     saveFile: () => joined(late.storage).saveFile(),
     readFile: (bytes) => joined(late.storage).readFile(bytes),
+    openProject: (file) => joined(late.openProject)(file),
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -234,6 +238,9 @@ function joinEngine(layers: Layers): Base {
     },
     setStorage: (storage) => {
       late.storage = storage;
+    },
+    setProjectOpener: (openProject) => {
+      late.openProject = openProject;
     },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };
