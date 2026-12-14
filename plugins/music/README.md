@@ -21,7 +21,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Tone: `set-default-instrument`, `harmonic`, `tremolo`, `chorus`, `phaser`, `distortion`.
 - **Blocks (Step 4, Meter and Volume):**
   - Meter: `pickup`, `tempo-for`, `on-strong-beat`, `on-weak-beat`, `free-time`, values `bar-count`, `tempo`, `beat-factor`, `current-meter`.
-  - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`.
+  - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`. `set-instrument-volume` only sets that instrument's volume: it never changes which instrument plays.
 - **Blocks (Step 6):**
   - Pitch: value `random-solfege` (a random solfège name between two; sol to re goes on into the next octave).
   - Pitch: `show-staff` (staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
