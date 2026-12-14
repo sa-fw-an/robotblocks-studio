@@ -70,11 +70,11 @@ test("set instrument volume plays that instrument at its own volume, and others 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([90, 50]);
 });
 
-test('set instrument volume of an instrument not in use plays the notes after it on that one', () => {
+test('set instrument volume of an instrument not in use keeps the notes after it on the same one', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf(
-        [setInstrumentVolume, { instrument: 'sound.trumpet', volume: 50 }],
+        [setInstrumentVolume, { instrument: 'sound.trumpet', volume: 80 }],
         [pitch, { pitch: SOL_4 }],
       ),
     ],
@@ -82,7 +82,7 @@ test('set instrument volume of an instrument not in use plays the notes after it
 
   runBlock(setInstrument, world, { instrument: 'sound.saxophone' });
 
-  expect(world.sound.notes.map((booking) => booking.instrument)).toEqual(['sound.trumpet']);
+  expect(world.sound.notes.map((booking) => booking.instrument)).toEqual(['sound.saxophone']);
 });
 
 test('volume gives the master volume: 100 until set master volume runs', () => {
