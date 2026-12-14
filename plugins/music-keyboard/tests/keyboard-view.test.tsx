@@ -299,3 +299,33 @@ test('the recorded notes are kept: closing the keyboard and opening it again fro
 
   expect(recordedNotes()).toEqual(['do 4 · 1/4']);
 });
+
+test('a computer key let go after Octave up still lets go of the key it played', async () => {
+  const record = await showKeyboard();
+  const keys = screen.getByRole('group', { name: 'Piano keys' });
+  fireEvent.keyDown(keys, { code: 'KeyA' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Octave up' }));
+  fireEvent.keyUp(screen.getByRole('group', { name: 'Piano keys' }), { code: 'KeyA' });
+
+  expect(record.released).toEqual(['music-keyboard/pitch 48']);
+});
+
+test('closing the keyboard while a key is held lets go of its sound', async () => {
+  const record = await showKeyboard();
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'do 4' }), { pointerId: 1 });
+
+  record.unmount();
+
+  expect(record.released).toEqual(['music-keyboard/pitch 48']);
+});
+
+test('a held key is let go when the window loses focus', async () => {
+  const record = await showKeyboard();
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'do 4' }), { pointerId: 1 });
+
+  fireEvent.blur(window);
+
+  expect(record.released).toEqual(['music-keyboard/pitch 48']);
+  expect(recordedNotes()).toHaveLength(1);
+});
