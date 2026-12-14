@@ -3,9 +3,9 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
 import { corsHeaders } from './cors.ts';
 import { readJsonBody, writeJson } from './json.ts';
-import type { JsonValue, Reply } from './json.ts';
+import type { Reply } from './json.ts';
 import { findHandler } from './routes.ts';
-import type { Feature, Handler, Routes } from './routes.ts';
+import type { Feature, Handler, RouteRequest, Routes } from './routes.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
 const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
@@ -27,9 +27,9 @@ function listRoutes(config: Config, features: readonly Feature[]): Routes {
 }
 
 // The server is where a route's error ends: it answers 500 and writes the error for whoever runs it.
-async function runHandler(handler: Handler, url: URL, body: JsonValue | undefined): Promise<Reply> {
+async function runHandler(handler: Handler, request: RouteRequest): Promise<Reply> {
   try {
-    return await handler({ url, body });
+    return await handler(request);
   } catch (error) {
     process.stderr.write(`${String(error)}\n`);
     return SERVER_ERROR;
@@ -43,7 +43,12 @@ async function answerRoute(request: IncomingMessage, routes: Routes): Promise<Re
   const body = await readJsonBody(request);
   if (body.kind === 'bad-json') return BAD_JSON;
   if (body.kind === 'too-big') return TOO_BIG;
-  return runHandler(handler, url, body.kind === 'json' ? body.value : undefined);
+  return runHandler(handler, {
+    url,
+    body: body.kind === 'json' ? body.value : undefined,
+    // A closed connection has no address; it gets no answer anyway.
+    callerAddress: request.socket.remoteAddress ?? '',
+  });
 }
 
 async function answer(
