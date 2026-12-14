@@ -1,7 +1,7 @@
 import type { PlainValue } from '@rbs/plugin-api';
 
-/** One slot of a block, in the order the code writes it, with the value a block gets when the slot isn't saved. */
-export type SlotShape = { name: string; default: PlainValue };
+/** One slot of a block, in code order: its slot type, its default, and `many` for a slot that grows. */
+export type SlotShape = { name: string; type: string; default: PlainValue; many?: true };
 
 // A call is `await mouse.method(…)`, a value is `mouse.method(…)` inside a slot.
 type MethodForm = { form: 'call' | 'value'; method: string };
@@ -18,6 +18,8 @@ export type CodeShape = (MethodForm | JavaScriptForm) & {
   isStart?: true;
   // Nothing goes below an End block, like forever.
   isEnd?: true;
+  // A plain value block, like a number, whose slot is never empty.
+  isPlain?: true;
 };
 
 /** The code shapes of one plugin's blocks, by full name. */

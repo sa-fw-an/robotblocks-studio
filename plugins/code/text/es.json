@@ -26,7 +26,8 @@
     "startAlone": "Línea {line}: {text} debe ser el único bloque de su async function.",
     "nothingAfter": "Línea {line}: nada puede ir después de {text}.",
     "loopName": "Línea {line}: un bucle de repetir debe usar el nombre {text} en los tres lugares.",
-    "tooDeep": "Línea {line}: el código está anidado demasiado hondo para leerlo."
+    "tooDeep": "Línea {line}: el código está anidado demasiado hondo para leerlo.",
+    "notFit": "Línea {line}: el valor de «{text}» no encaja en este bloque."
   },
   "blocksChanged": "Los bloques cambiaron mientras editabas el código. Crear bloques ahora desharía ese cambio.",
   "loadNewCode": "Cargar el código nuevo",

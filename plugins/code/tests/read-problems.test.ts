@@ -102,3 +102,26 @@ test('an object that looks like a plugged block is refused, so code never links 
     marks: { text: 'block' },
   });
 });
+
+test('a value that does not fit its slot is refused, like text for the times of a repeat', () => {
+  expect(problemOf(inStack("  for (let i = 0; i < 'abc'; i++) {", '  }'))).toEqual({
+    key: 'problems.notFit',
+    line: 2,
+    marks: { text: 'times' },
+  });
+});
+
+test('a plain value block can not be left empty', () => {
+  expect(problemOf(inStack('  await mouse.print(mouse.number(null));'))).toMatchObject({
+    key: 'problems.notFit',
+    marks: { text: 'value' },
+  });
+});
+
+test('a slot that grows needs a list, and its items must fit', () => {
+  expect(problemOf(inStack("  await mouse.doAction('jump', 3);")).key).toBe('problems.notFit');
+});
+
+test('a fraction slot takes a fraction written as text, but not other text', () => {
+  expect(problemOf(inStack("  await mouse.changeBy('box', 'half');")).key).toBe('problems.notFit');
+});

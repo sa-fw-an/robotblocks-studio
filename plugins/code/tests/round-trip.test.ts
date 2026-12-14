@@ -100,3 +100,9 @@ test('a folded block comes back folded, marked at the end of its first line', ()
   expect(text).toContain('for (let i = 0; i < 4; i++) { // folded');
   expect(readTrees(text)).toEqual(stacksOf(project));
 });
+
+test('an empty slot left by unplugging a block reads back empty', () => {
+  const project = makeProject({ b1: { name: 'turtle.forward', slots: { steps: null } } }, ['b1']);
+
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project));
+});

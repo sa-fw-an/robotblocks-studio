@@ -11,7 +11,7 @@ function startValue(slot: SlotDefinition): PlainValue {
   return slot.many === undefined ? slot.default : Array(slot.many.count).fill(slot.default);
 }
 
-test("each code shape has the real block's slots, defaults and mouths, in the block's order", async () => {
+test("each code shape has the real block's slots, slot types, defaults and mouths, in the block's order", async () => {
   const base = await startTestBase(OWNERS);
 
   for (const [fullName, shape] of Object.entries(CODE_SHAPES)) {
@@ -19,12 +19,16 @@ test("each code shape has the real block's slots, defaults and mouths, in the bl
     if (definition === undefined) throw new Error(`No block called ${fullName}`);
     const slots = Object.entries(definition.slots ?? {}).map(([name, slot]) => ({
       name,
+      type: slot.type,
       default: startValue(slot),
+      ...(slot.many === undefined ? {} : { many: true }),
     }));
-    expect({ fullName, slots, mouths: mouthsOf(definition) }).toEqual({
+    const isPlain = 'plain' in definition && definition.plain === true;
+    expect({ fullName, slots, mouths: mouthsOf(definition), isPlain }).toEqual({
       fullName,
       slots: shape.slots,
       mouths: shape.mouths,
+      isPlain: shape.isPlain === true,
     });
   }
 });
