@@ -12,7 +12,7 @@ function keyValue(key: Key): string {
 
 type KeyPickerProps = { api: PluginApi; chosen: Key; changeKey: (key: Key) => void };
 
-/** The list of major and minor keys. The chords stay on their steps: a numeral means the same step in any key. */
+/** The list of keys in every mode. The chords stay on their steps: a numeral means the same step in any key. */
 export function KeyPicker({ api, chosen, changeKey }: KeyPickerProps): ReactNode {
   return (
     <label className="rbs-tool-row">

@@ -1,5 +1,16 @@
-/** A key's mode: the tool works in major and minor keys. */
-export type Mode = 'major' | 'minor';
+/** A key's mode: major, minor, or one of the other five church modes, by music's names. */
+export type Mode = 'major' | 'minor' | 'dorian' | 'phrygian' | 'lydian' | 'mixolydian' | 'locrian';
+
+/** Every mode the tool offers, in the order of its key list. */
+export const MODES: readonly Mode[] = [
+  'major',
+  'minor',
+  'dorian',
+  'phrygian',
+  'lydian',
+  'mixolydian',
+  'locrian',
+];
 
 /** A chord's Roman numeral, like `IV` or `ii°`. Big letters are major chords, small ones minor, ° diminished. */
 export type ChordName = string;
@@ -11,6 +22,11 @@ export type ChordNote = { step: number; semitones: number };
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
 const NATURAL_MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
 const HARMONIC_MINOR_SCALE = [0, 2, 3, 5, 7, 8, 11];
+const DORIAN_SCALE = [0, 2, 3, 5, 7, 9, 10];
+const PHRYGIAN_SCALE = [0, 1, 3, 5, 7, 8, 10];
+const LYDIAN_SCALE = [0, 2, 4, 6, 7, 9, 11];
+const MIXOLYDIAN_SCALE = [0, 2, 4, 5, 7, 9, 10];
+const LOCRIAN_SCALE = [0, 1, 3, 5, 6, 8, 10];
 const SEMITONES_PER_OCTAVE = 12;
 const STEPS_PER_OCTAVE = 7;
 // A chord stacks thirds: each note is two scale steps above the last.
@@ -22,6 +38,11 @@ type Chord = { name: ChordName; scale: readonly number[]; root: number; noteCoun
 
 function triad(name: ChordName, scale: readonly number[], root: number): Chord {
   return { name, scale, root, noteCount: 3 };
+}
+
+// A triad on each step of the scale, in order, named by its numeral: I on the tonic, ii on the second step…
+function triadsOf(scale: readonly number[], names: readonly ChordName[]): Chord[] {
+  return names.map((name, root) => triad(name, scale, root));
 }
 
 // In minor, V, V7 and vii° use the raised leading tone, so V is major and leads home to i.
@@ -48,6 +69,11 @@ const CHORDS: Record<Mode, readonly Chord[]> = {
     triad('VII', NATURAL_MINOR_SCALE, 6),
     triad('vii°', HARMONIC_MINOR_SCALE, 6),
   ],
+  dorian: triadsOf(DORIAN_SCALE, ['i', 'ii', 'III', 'IV', 'v', 'vi°', 'VII']),
+  phrygian: triadsOf(PHRYGIAN_SCALE, ['i', 'II', 'III', 'iv', 'v°', 'VI', 'vii']),
+  lydian: triadsOf(LYDIAN_SCALE, ['I', 'II', 'iii', 'iv°', 'V', 'vi', 'vii']),
+  mixolydian: triadsOf(MIXOLYDIAN_SCALE, ['I', 'ii', 'iii°', 'IV', 'v', 'vi', 'VII']),
+  locrian: triadsOf(LOCRIAN_SCALE, ['i°', 'II', 'iii', 'iv', 'V', 'VI', 'vii']),
 };
 
 // Steps past the seventh go on into the next octave: step 7 is the tonic an octave up.
@@ -59,6 +85,10 @@ function semitonesOfStep(scale: readonly number[], step: number): number {
 /** The Roman numerals of a mode's chords, in the order the tool shows them. */
 export function chordNames(mode: Mode): ChordName[] {
   return CHORDS[mode].map((chord) => chord.name);
+}
+
+export function isMode(value: unknown): value is Mode {
+  return MODES.some((mode) => mode === value);
 }
 
 export function isChordOf(mode: Mode, value: unknown): value is ChordName {
@@ -75,12 +105,11 @@ export function chordNotes(mode: Mode, name: ChordName): ChordNote[] {
   });
 }
 
-/** The chord with this name in the other mode, else the one on the same step with as many notes: I in minor is i. */
+/** The chord with this name in another mode, else the one on the same step, with as many notes when it has one: I in minor is i, V7 in dorian is v. */
 export function chordInMode(name: ChordName, mode: Mode): ChordName {
   if (isChordOf(mode, name)) return name;
-  const from = [...CHORDS.major, ...CHORDS.minor].find((chord) => chord.name === name);
-  const sameStep = CHORDS[mode].find(
-    (chord) => chord.root === from?.root && chord.noteCount === from.noteCount,
-  );
-  return sameStep?.name ?? name;
+  const from = MODES.flatMap((known) => CHORDS[known]).find((chord) => chord.name === name);
+  const onStep = CHORDS[mode].filter((chord) => chord.root === from?.root);
+  const sameSize = onStep.find((chord) => chord.noteCount === from?.noteCount);
+  return sameSize?.name ?? onStep[0]?.name ?? name;
 }

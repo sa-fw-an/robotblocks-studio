@@ -1,6 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
-import { chordInMode, isChordOf } from './chords';
+import { chordInMode, isChordOf, isMode } from './chords';
 import type { ChordName } from './chords';
 import { isKey } from './keys';
 import type { Key } from './keys';
@@ -48,7 +48,7 @@ export function progressionToSave({ key, beats }: Progression): PlainValue {
 export function readSavedProgression(saved: PlainValue | undefined): Progression | undefined {
   if (!isPlainObject(saved)) return undefined;
   const { tonic, mode, beats } = saved;
-  if (typeof tonic !== 'string' || (mode !== 'major' && mode !== 'minor')) return undefined;
+  if (typeof tonic !== 'string' || !isMode(mode)) return undefined;
   if (!isKey(tonic, mode) || !Array.isArray(beats)) return undefined;
   const isBeat = (beat: PlainValue) => beat === '' || isChordOf(mode, beat);
   if (!beats.every(isBeat)) return undefined;

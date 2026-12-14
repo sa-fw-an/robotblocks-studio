@@ -59,3 +59,12 @@ test('C flat major is offered, and its tonic is C flat 4, which sounds as B3', (
 test('in C flat major, IV is F flat, A flat, C flat', () => {
   expect(spell({ tonic: 'Cb', mode: 'major' }, 'IV')).toEqual(['Fb4', 'Ab4', 'Cb5']);
 });
+
+test('in D dorian, IV is G, B, D with no sharp or flat', () => {
+  expect(spell({ tonic: 'D', mode: 'dorian' }, 'IV')).toEqual(['G4', 'B4', 'D5']);
+});
+
+test('the modes are offered on every tonic set-key can name, so E sharp phrygian is not', () => {
+  expect(isKey('F#', 'mixolydian')).toBe(true);
+  expect(isKey('E#', 'phrygian')).toBe(false);
+});
