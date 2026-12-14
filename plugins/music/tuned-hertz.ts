@@ -108,6 +108,21 @@ export function stepHertz(step: number, tuning: Tuning): number {
   return hertzOf(baseSemitone, tuning.a4) * octaveRatio ** octaves * ratio;
 }
 
+/** The step of our own meantone or the custom list nearest some hertz, counted from the base pitch: `stepHertz` the other way. */
+export function stepOfHertz(hz: number, tuning: Tuning): number {
+  const { ratios, octaveRatio } = tuning.temperament;
+  const octaves = Math.floor(Math.log(hz / stepHertz(0, tuning)) / Math.log(octaveRatio));
+  const withinOctave = hz / stepHertz(octaves * ratios.length, tuning);
+  // The octave ratio closes the list, so a pitch just below the next octave rounds up to it.
+  const closing = [...ratios, octaveRatio];
+  const distance = (ratio: number) => Math.abs(Math.log(withinOctave / ratio));
+  const nearest = closing.reduce(
+    (best, ratio, index) => (distance(ratio) < distance(closing[best] ?? 1) ? index : best),
+    0,
+  );
+  return octaves * ratios.length + nearest;
+}
+
 /** The hertz of a pitch in the thread's temperament and A4 tuning, worked out for each kind of tuning. */
 export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   const semitone = semitoneOf(pitch, tuning) ?? 0;

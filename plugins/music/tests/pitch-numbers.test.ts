@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import note from '../blocks/note';
+import numberToOctave from '../blocks/number-to-octave';
 import numberToPitch from '../blocks/number-to-pitch';
+import pitch from '../blocks/pitch';
 import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
@@ -95,10 +97,17 @@ test('in equal-19 set-pitch-number-offset keeps its own step: after D♯4, 0 is 
   );
 });
 
-test('in a custom temperament of 24 steps pitch numbers 0 to 24 play every one of its steps', () => {
-  const quarterTones = Array.from({ length: 24 }, (_step, step) => String(2 ** (step / 24)));
-  const world = makeFakeWorld({ settings: { 'custom-temperament': quarterTones.join(' ') } });
+const QUARTER_TONES = Array.from({ length: 24 }, (_step, step) => String(2 ** (step / 24)));
+
+function inQuarterTones(
+  world = makeFakeWorld({ settings: { 'custom-temperament': QUARTER_TONES.join(' ') } }),
+) {
   runBlock(setTemperament, world, { temperament: 'custom', base: C4 });
+  return world;
+}
+
+test('in a custom temperament of 24 steps pitch numbers 0 to 24 play every one of its steps', () => {
+  const world = inQuarterTones();
   const steps = Array.from({ length: 25 }, (_step, step) => step);
 
   for (const number of steps) runBlock(pitchNumber, world, { number });
@@ -109,4 +118,45 @@ test('in a custom temperament of 24 steps pitch numbers 0 to 24 play every one o
   hertz.forEach((hz, index) => {
     expect(hz).toBeCloseTo(c4 * 2 ** ((steps[index] ?? 0) / 24), 2);
   });
+});
+
+test('in a custom temperament of 24 steps number-to-pitch plays what pitch-number plays', () => {
+  const world = inQuarterTones();
+
+  for (const number of [1, 13, -3]) {
+    runBlock(pitchNumber, world, { number });
+    runBlock(pitch, world, { pitch: Number(runBlock(numberToPitch, world, { number })) });
+  }
+
+  const hertz = world.sound.notes.map((booking) => booking.hz);
+  expect(hertz).toHaveLength(6);
+  for (let index = 0; index < hertz.length; index += 2) {
+    expect(hertz[index + 1]).toBeCloseTo(hertz[index] ?? 0, 10);
+  }
+});
+
+test('in a custom temperament of 24 steps pitch-as and number-to-octave read the steps back', () => {
+  const world = inQuarterTones();
+
+  for (const number of [1, 13, -3]) {
+    const numbered = Number(runBlock(numberToPitch, world, { number }));
+    expect(runBlock(pitchAs, world, { pitch: numbered, as: 'pitch-number' })).toBe(number);
+  }
+  expect(runBlock(pitchAs, world, { pitch: { name: 'D', octave: 4 }, as: 'pitch-number' })).toBe(4);
+  expect(runBlock(numberToOctave, world, { number: 23 })).toBe(4);
+  expect(runBlock(numberToOctave, world, { number: 24 })).toBe(5);
+});
+
+test('in a custom temperament of 24 steps another thread reads the last pitch as its step', () => {
+  const settings = { 'custom-temperament': QUARTER_TONES.join(' ') };
+  const player = inQuarterTones(
+    makeFakeWorld({ settings, mouths: [mouthOf([pitchNumber, { number: 13 }])] }),
+  );
+  runBlock(note, player, { value: '1/4' });
+  const reader = inQuarterTones();
+  reader.ctx.memoryOf = (_thread, definition) => player.ctx.memory(definition);
+
+  const music = makeMusicService(makeFakeApi({ sound: reader.sound, settings }).api);
+
+  expect(music.readPlayed(reader.ctx, 2)?.pitchNumber).toBe(13);
 });
