@@ -32,6 +32,7 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
     name: field.name,
     isDrums: (field.isDrums ?? header.isDrums) || midi.isDrumChannel,
     isOneLineStaff: field.isOneLineStaff ?? false,
+    octaveShift: field.octaveShift ?? header.octaveShift,
     midi,
     signature: header.signature,
     meter: header.meter,
@@ -53,15 +54,20 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
   };
 }
 
+function addVoiceField(voice: AbcVoice, field: VoiceField): void {
+  if (field.name !== '') voice.name = field.name;
+  if (field.isDrums !== undefined) voice.isDrums = field.isDrums;
+  if (field.isOneLineStaff === true) voice.isOneLineStaff = true;
+  if (field.octaveShift !== undefined) voice.octaveShift = field.octaveShift;
+}
+
 // A voice starts with what the tune's header says of it, and what its `V:` field in the music adds.
 function currentVoice(voices: TuneVoices, field?: VoiceField): AbcVoice {
   const id = voices.currentId;
   const named = voices.header.voices.find((each) => each.id === id);
   const found = voices.byId.get(id) ?? makeVoice(voices.header, named ?? { id, name: '' });
   voices.byId.set(id, found);
-  if (field !== undefined && field.name !== '') found.name = field.name;
-  if (field?.isDrums !== undefined) found.isDrums = field.isDrums;
-  if (field?.isOneLineStaff === true) found.isOneLineStaff = true;
+  if (field !== undefined) addVoiceField(found, field);
   return found;
 }
 
