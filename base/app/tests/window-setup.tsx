@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import type {
   EditStep,
+  FilesApi,
   PieceDefinition,
   PieceProps,
   PieceSpace,
@@ -25,7 +26,7 @@ import { connectRun } from '../src/window/run-source';
 import { loadUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
 import { makeBaseStandIns } from '@rbs/kernel';
-import type { BaseParts } from '@rbs/kernel';
+import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { Program } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
 import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
@@ -122,9 +123,12 @@ type WindowOptions = {
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
+// The parts that exist only later: the Program once it is made, and the window's way of opening save files.
+type LateParts = { program?: Program; openProject?: FilesApi['openProject'] };
+
 // The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
 // Plugins start before the Program exists, so their api reaches it once it is made, as in the app.
-function joinedProgram(late: { program?: Program }): BaseParts['program'] {
+function joinedProgram(late: LateParts): BaseParts['program'] {
   const program = (): Program => {
     if (late.program === undefined) throw new Error('The Program is not made yet');
     return late.program;
@@ -140,7 +144,7 @@ function joinedProgram(late: { program?: Program }): BaseParts['program'] {
 
 // The base parts the sea plugin gets: the Program once it is made, the window's tool store and its notifications.
 function makeWindowBase(
-  late: { program?: Program },
+  late: LateParts,
   toolStore: ToolStore,
   notifications: NotificationStore,
 ): BaseParts {
@@ -151,6 +155,10 @@ function makeWindowBase(
     openTool: toolStore.open,
     showBlock: toolStore.showBlock,
     notify: notifications.notify,
+    openProject: (file) => {
+      if (late.openProject === undefined) throw new Error('The window is not drawn yet');
+      return late.openProject(file);
+    },
   };
 }
 
@@ -160,15 +168,8 @@ function makeVoices() {
   return { announcer, notifications: makeNotificationStore(announcer) };
 }
 
-async function startWindowParts(options: WindowOptions) {
-  const late: { program?: Program } = {};
-  const toolStore = makeToolStore();
-  const voices = makeVoices();
-  const base = makeWindowBase(late, toolStore, voices.notifications);
-  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
-  const program = makeProgram(kernel);
-  late.program = program;
-  const project = connectProgram(program, kernel.messages);
+// The run buttons drive a fake engine, which reads the real Program.
+function connectFakeRun(kernel: Kernel, program: Program) {
   const messages = makeFakeMessages();
   const fakeEngine = makeFakeEngine(messages);
   const run = connectRun({
@@ -177,6 +178,19 @@ async function startWindowParts(options: WindowOptions) {
     readProject: () => program.read(),
     findBlock: (name) => kernel.registry.blocks.get(name),
   });
+  return { fakeEngine, run };
+}
+
+async function startWindowParts(options: WindowOptions) {
+  const late: LateParts = {};
+  const toolStore = makeToolStore();
+  const voices = makeVoices();
+  const base = makeWindowBase(late, toolStore, voices.notifications);
+  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
+  const program = makeProgram(kernel);
+  late.program = program;
+  const project = connectProgram(program, kernel.messages);
+  const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
   const userSettings = await loadUserSettings(fakeStorage.storage);
   const projectStorage = startProjectStorage({
@@ -186,6 +200,7 @@ async function startWindowParts(options: WindowOptions) {
     channelName: 'window-test',
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
+    messages: kernel.messages,
   });
   return {
     kernel,
@@ -198,6 +213,7 @@ async function startWindowParts(options: WindowOptions) {
     fakeStorage,
     toolStore,
     voices,
+    late,
   };
 }
 
@@ -263,6 +279,9 @@ function windowProps(
     presets: makeFakePresets(noted.switchedPresets),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
+    keepProjectOpener: (openProject: FilesApi['openProject']) => {
+      parts.late.openProject = openProject;
+    },
   };
 }
 
