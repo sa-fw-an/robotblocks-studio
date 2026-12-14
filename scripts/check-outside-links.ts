@@ -13,6 +13,8 @@ const ALLOWED_STARTS = [
   'https://www.webmproject.org/vp9/mp4/', // a mediabunny error message
   'https://aomediacodec.github.io/av1-isobmff/', // a mediabunny error message
   'https://www.w3.org/TR/webcodecs-', // mediabunny's error messages about codec names
+  'http://localhost:*', // the page policy's rule for a server on this computer
+  'http://127.0.0.1:*', // the same rule, by number
 ];
 
 /** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */

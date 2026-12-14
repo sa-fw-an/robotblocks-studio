@@ -36,6 +36,14 @@ The **server address** comes from, in this order:
 
 A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`.
 
+The built app's security rules (its Content Security Policy, in `apps/studio/checks/page-security.ts`) let it call only:
+
+- any `https://` address,
+- `http://localhost` and `http://127.0.0.1`, on any port,
+- the address in `VITE_RBS_SERVER`, if the app was built with one.
+
+So a plain `http://` address on another computer, typed in Settings, is blocked by the page. Use `https://`, or build the app with that address. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
+
 ## Switch off when there is no server
 
 Don't ask the server yourself. The `server-check` plugin does it once, with a short wait, and tells you why a feature is off.
