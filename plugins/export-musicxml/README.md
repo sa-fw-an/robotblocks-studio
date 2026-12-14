@@ -5,6 +5,7 @@ notation programs like MuseScore open as sheet music.
 
 ## What the file holds
 
+- Up to 10 minutes of the program: a `forever` program is cut there.
 - A MusicXML 4.0 partwise score: one `<part>` for each part of the score, named after its thread.
 - The first bar of each part sets the divisions, key, time signature and clef; the first part also
   sets the tempo. The last bar ends with a final bar line.

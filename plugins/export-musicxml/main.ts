@@ -2,6 +2,9 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { ScoreService } from '../score/services';
 import { writeMusicXml } from './write-musicxml';
 
+// A program with `forever` is cut here. A text file stays small, so it may be as long as a MIDI file may.
+const LONGEST_SECONDS = 600;
+
 export default definePlugin({
   exporters: [
     {
@@ -10,7 +13,7 @@ export default definePlugin({
       extension: 'musicxml',
       mimeType: 'application/vnd.recordare.musicxml+xml',
       async run(project, ctx) {
-        const render = await ctx.render();
+        const render = await ctx.render({ maxTime: LONGEST_SECONDS });
         return writeMusicXml(ctx.api.services.get<ScoreService>('score').read(project, render));
       },
     },
