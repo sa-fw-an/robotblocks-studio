@@ -102,3 +102,18 @@ test.each(FORMATS)(
     expect(drumsHeard(await heardNotes(imported))).toEqual(readBack);
   },
 );
+
+// line-and-kit-drums.json plays the gong, on the one-line percussion staff, then the low tom, on the
+// drum kit staff's B4. Both are written on B4, but only the kit staff reads the low tom there.
+test.each(FORMATS.filter(({ name }) => name !== 'MIDI'))(
+  'a percussion line exported as $name comes back as the kick, as before, and the kit staff as the low tom',
+  async ({ plugin, exporter, fileName }) => {
+    const { base: original } = await startExportBase('line-and-kit-drums.json', ['score', plugin]);
+    const file = await exportWith(original, `${plugin}.${exporter}`);
+    const imported = await startEmpty();
+
+    importInto(imported, fileName, file.bytes);
+
+    expect(drumsHeard(await heardNotes(imported))).toEqual(['kick', 'low-tom']);
+  },
+);

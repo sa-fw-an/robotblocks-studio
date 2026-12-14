@@ -70,7 +70,7 @@ function drumSound(reading: PartReading, note: Element): DrumSound {
   const { step, octave } = staffPlace(note);
   const head = childText(note, 'notehead') || 'normal';
   const key = tools.writtenPitch(step, 0, octave)?.key ?? 0;
-  return { key, drum: tools.drumOnStaff(step, octave, head) };
+  return { key, drum: tools.drumOnStaff(step, octave, head, reading.isOneLineStaff) };
 }
 
 function noteSound(reading: PartReading, note: Element): NoteSound | undefined {
