@@ -1,0 +1,118 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showChordBuilder, TEMPO } from './show-chord-builder';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+const SET_KEY_G = {
+  id: 'k1',
+  block: { name: 'music.set-key', slots: { key: 'G', mode: 'major' } },
+};
+const BEAT_MILLISECONDS = 60_000 / TEMPO;
+
+function beat(bar: number, number: number, chord: string): HTMLElement {
+  return screen.getByRole('button', {
+    name: `Bar ${String(bar)}, beat ${String(number)}: ${chord}`,
+  });
+}
+
+function pickChord(chord: string): void {
+  fireEvent.click(within(screen.getByRole('group', { name: 'Chord to place' })).getByText(chord));
+}
+
+test('the grid has 4 beats for each bar of the tool block', async () => {
+  await showChordBuilder({ bars: 3 });
+
+  const grid = screen.getByRole('table', { name: 'Chord progression' });
+  expect(within(grid).getAllByRole('button')).toHaveLength(12);
+});
+
+test('a set-key block inside the tool block picks the key it starts in', async () => {
+  await showChordBuilder({ setup: [SET_KEY_G] });
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'G');
+});
+
+test('picking a chord plays all its notes together', async () => {
+  const record = await showChordBuilder();
+
+  pickChord('V7');
+
+  expect(record.played).toHaveLength(4);
+  expect(record.played[0]?.hz).toBeCloseTo(392);
+});
+
+test('pressing a beat places the picked chord, plays it and keeps it in this browser', async () => {
+  const record = await showChordBuilder({ bars: 1 });
+  pickChord('IV');
+
+  fireEvent.click(beat(1, 2, 'empty'));
+
+  expect(beat(1, 2, 'IV').textContent).toBe('IV');
+  expect(record.played).toHaveLength(6);
+  expect(record.unsavedWork).toEqual([true]);
+  expect(record.saved.at(-1)).toEqual({ tonic: 'C', beats: ['', 'IV', '', ''] });
+});
+
+test('pressing a beat that holds the picked chord empties it again', async () => {
+  await showChordBuilder();
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  fireEvent.click(beat(1, 1, 'I'));
+
+  expect(beat(1, 1, 'empty').textContent).toBe('');
+});
+
+test('the chords this browser kept come back when the tool opens', async () => {
+  await showChordBuilder({ saved: { tonic: 'D', beats: ['vi', '', '', 'V'] } });
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'D');
+  expect(beat(1, 1, 'vi')).toBeDefined();
+  expect(beat(1, 4, 'V')).toBeDefined();
+});
+
+test('"Every tool that writes blocks undoes in one step": Make blocks writes the progression in one edit step', async () => {
+  const record = await showChordBuilder({ bars: 1, setup: [SET_KEY_G] });
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.applied[0]?.label).toBe('chord-builder.steps.makeChords');
+  const [setKey, chord, rest] = record.written[0] ?? [];
+  expect(setKey?.slots).toEqual({ key: 'G', mode: 'major' });
+  expect(chord?.inside?.do?.map((pitch) => pitch.slots?.pitch)).toEqual([
+    { name: 'G', octave: 4 },
+    { name: 'B', octave: 4 },
+    { name: 'D', octave: 5 },
+  ]);
+  expect(rest?.inside?.do).toEqual([{ name: 'music.rest' }]);
+  expect(record.written[0]).toHaveLength(5);
+  expect(record.unsavedWork.at(-1)).toBe(false);
+});
+
+test('Play plays each chord on its own beat and skips an empty beat', async () => {
+  const record = await showChordBuilder({ bars: 1 });
+  fireEvent.click(beat(1, 1, 'empty'));
+  pickChord('V');
+  fireEvent.click(beat(1, 3, 'empty'));
+  vi.useFakeTimers();
+  record.played.length = 0;
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  expect(record.played).toHaveLength(3);
+  act(() => {
+    vi.advanceTimersByTime(BEAT_MILLISECONDS);
+  });
+  expect(record.played).toHaveLength(3);
+  act(() => {
+    vi.advanceTimersByTime(BEAT_MILLISECONDS);
+  });
+
+  expect(record.played).toHaveLength(6);
+  expect(record.played.at(-1)?.length).toBe(BEAT_MILLISECONDS / 1000);
+});
