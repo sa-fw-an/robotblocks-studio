@@ -7,14 +7,15 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
+  Hairpin,
   ImportedNote,
   ImportSongService,
   SongChange,
   WrittenPitch,
 } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
-import { dynamicsVolume } from './note-marks';
-import type { VolumeMark } from './note-marks';
+import { dynamicsVolume, wedgeHairpin } from './note-marks';
+import type { TimedMark } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
@@ -61,7 +62,10 @@ export type PartReading = {
   // The volume the measure starts at: the last dynamics mark in time of the measures before.
   volume: number | undefined;
   // The dynamics marks of the measure being read, each at its time.
-  volumeMarks: VolumeMark[];
+  volumeMarks: TimedMark<number>[];
+  // The hairpin the measure starts under, and the wedges of the measure being read.
+  hairpin: Hairpin | undefined;
+  hairpinMarks: TimedMark<Hairpin | undefined>[];
   music: MeasureMusic;
 };
 
@@ -153,9 +157,11 @@ function directionTime(reading: PartReading, direction: Element): Fraction {
 }
 
 function readDynamics(reading: PartReading, direction: Element): void {
+  const at = directionTime(reading, direction);
   const volume = dynamicsVolume(direction, reading.tools);
-  if (volume === undefined) return;
-  reading.volumeMarks.push({ at: directionTime(reading, direction), volume });
+  if (volume !== undefined) reading.volumeMarks.push({ at, value: volume });
+  const hairpin = wedgeHairpin(direction);
+  if (hairpin !== null) reading.hairpinMarks.push({ at, value: hairpin });
 }
 
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace

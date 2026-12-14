@@ -52,3 +52,26 @@ test('a dynamics direction with an offset starts where the offset puts it', () =
     'D4 1/4 1/4 volume 65',
   ]);
 });
+
+test('a note with an accent articulation is accented', () => {
+  const accent = '<notations><articulations><accent/></articulations></notations>';
+
+  expect(notesOf(onePart([note('C4', 1, accent)]))).toEqual(['C4 0 1/4 accent']);
+});
+
+function wedge(type: string): string {
+  return `<direction><direction-type><wedge type="${type}"/></direction-type></direction>`;
+}
+
+test('a wedge puts the notes from its start to its stop under a hairpin, into the next measures', () => {
+  const measures = [
+    wedge('diminuendo') + note('C4', 1),
+    note('D4', 1) + wedge('stop') + note('E4', 1),
+  ];
+
+  expect(notesOf(onePart(measures))).toEqual([
+    'C4 0 1/4 decrescendo',
+    'D4 1/4 1/4 decrescendo',
+    'E4 1/2 1/4',
+  ]);
+});
