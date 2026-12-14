@@ -91,3 +91,23 @@ test("a dialog's close button shows its whole tip inside the dialog, not cut off
   });
   expect(isInside).toBe(true);
 });
+
+test('hovering a workspace corner button shows its words above it, inside the window', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  await zoomIn.hover();
+
+  const tip = await zoomIn.evaluate((button) => {
+    const own = button.getBoundingClientRect();
+    const style = getComputedStyle(button, '::after');
+    const right = own.left + parseFloat(style.left) + parseFloat(style.width);
+    const bottom = own.top + parseFloat(style.top) + parseFloat(style.height);
+    return { words: style.content, shown: style.visibility, isAbove: bottom <= own.top, right };
+  });
+  expect(tip).toMatchObject({ words: '"Zoom in"', shown: 'visible', isAbove: true });
+  expect(tip.right).toBeLessThanOrEqual(1280);
+});

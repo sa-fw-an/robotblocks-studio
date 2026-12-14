@@ -190,7 +190,7 @@
 
 /* An icon's words show on hover and on keyboard focus. The tip is always there but hidden,
    so it can grow out of its button and shrink back into it (motion.css). */
-.rbs-icon-button[data-tip]::after {
+:is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 0.375rem);
@@ -210,14 +210,14 @@
   transform-origin: 50% 0;
 }
 
-.rbs-icon-button[data-tip]:focus-visible::after {
+:is(.rbs-icon-button, .rbs-square-button)[data-tip]:focus-visible::after {
   opacity: 1;
   visibility: visible;
 }
 
 /* Only a real mouse hovers: a touch screen keeps a tapped button "hovered", so its tip would stay. */
 @media (hover: hover) {
-  .rbs-icon-button[data-tip]:hover::after {
+  :is(.rbs-icon-button, .rbs-square-button)[data-tip]:hover::after {
     opacity: 1;
     visibility: visible;
   }
@@ -227,10 +227,12 @@
    would cut a centred tip off. They grow from the button's end corner, which flips right to left. */
 :root {
   --rbs-tip-end-origin: 100% 0;
+  --rbs-tip-end-bottom-origin: 100% 100%;
 }
 
 [dir='rtl'] {
   --rbs-tip-end-origin: 0 0;
+  --rbs-tip-end-bottom-origin: 0 100%;
 }
 
 :is(
@@ -241,7 +243,7 @@
     .rbs-card-header,
     .rbs-tree-tools
   )
-  .rbs-icon-button[data-tip]::after {
+  :is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
   inset-inline-end: 0;
   transform-origin: var(--rbs-tip-end-origin);
 }
