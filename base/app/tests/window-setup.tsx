@@ -200,6 +200,7 @@ async function startWindowParts(options: WindowOptions) {
     channelName: 'window-test',
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
+    messages: kernel.messages,
   });
   return {
     kernel,

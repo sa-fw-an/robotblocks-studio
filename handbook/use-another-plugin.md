@@ -96,6 +96,8 @@ You don't need to stop listening. The app does it when your plugin is switched o
 
 Messages arrive just after the step that sent them, not at once.
 
+The app sends a few messages of its own under `app`. One is `app.projectDeleted`, with `{ id }`, when a stored project is deleted from My Projects. A plugin that keeps its own data for each project can let that project's data go.
+
 ## Message or service?
 
 | Use a | When |

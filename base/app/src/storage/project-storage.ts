@@ -1,4 +1,5 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
+import type { Kernel } from '@rbs/kernel';
 import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
 import type { Position, Project, ProjectAsset, ReadFileResult } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
@@ -32,6 +33,8 @@ export type ProjectStorageParts = {
   channelName: string;
   appVersion: string;
   onOpenElsewhere: (projectId: string) => void;
+  // A deleted project is told to plugins as `app.projectDeleted`.
+  messages: Pick<Kernel['messages'], 'send'>;
 };
 
 /** Everything My Projects, the app menu and the update prompt need from browser storage. */
@@ -152,6 +155,7 @@ async function deleteProject(running: Running, id: string): Promise<void> {
     else await openProject(running, other.id);
   }
   await store.deleteProject(running.database, id);
+  running.messages.send('app.projectDeleted', { id });
 }
 
 // Read back from browser storage, so it is checked before use.

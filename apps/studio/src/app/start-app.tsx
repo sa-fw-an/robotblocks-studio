@@ -71,6 +71,7 @@ async function startStorage(
     onOpenElsewhere: () => {
       parts.otherTab.show();
     },
+    messages: base.kernel.messages,
   });
   await storage.openLastProject();
   base.setStorage({

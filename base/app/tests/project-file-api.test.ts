@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
+import type { PlainValue } from '@rbs/plugin-api';
 import { readSaveFile, writeSaveFile } from '@rbs/program';
 import { hashBytes } from '../src/storage/asset-blobs';
 import { startStorage } from './storage-base';
-import { addSwim } from './test-base';
+import { addSwim, messagesDelivered } from './test-base';
 
 test('saveFile gives the same bytes Save writes, with the plugins the project uses listed', async () => {
   const { storage, source } = await startStorage();
@@ -51,4 +52,18 @@ test('readFile gives back the problem for a file that is not a project', async (
   const result = await storage.readFile(new TextEncoder().encode('not a project'));
 
   expect(result).toEqual({ problem: 'damaged' });
+});
+
+test('deleting a stored project tells plugins its id with app.projectDeleted', async () => {
+  const { storage, program, kernel } = await startStorage();
+  await storage.openLastProject();
+  const firstId = program.read().id;
+  await storage.newProject();
+  const heard: PlainValue[] = [];
+  kernel.messages.on('app.projectDeleted', (message) => heard.push(message.data));
+
+  await storage.deleteProject(firstId);
+  await messagesDelivered();
+
+  expect(heard).toEqual([{ id: firstId }]);
 });
