@@ -25,20 +25,42 @@ export function findHarmonyServices(api: PluginApi): HarmonyServices | undefined
   return { pitches, key, modes };
 }
 
-// The field comes from another plugin, so each pitch is checked before it is used.
+/** The chord all threads sound now, and the chord just before the last note started, each pitch a voice. */
+export type ChordsNow = { now: Voice[]; before: Voice[] };
+
+// One thread's note sounding now, as music lists it: its pitches, its start, and the pitches just before it.
+type ThreadSounding = { thread: number; semitones: number[]; since: number; before: number[] };
+
+// Notes that start together can differ by a rounding error in their run times.
+const SAME_MOMENT_SECONDS = 0.001;
+
+// The field comes from another plugin, so each part is checked before it is used.
 function semitonesList(field: PlainValue | undefined): number[] {
   if (!isList(field)) return [];
   return field.filter((semitones): semitones is number => Number.isInteger(semitones));
 }
 
-/** Every pitch any thread sounds now, as a voice named by its thread and its place in that thread's note. */
-export function listVoices(threads: readonly ThreadStatus[]): Voice[] {
-  return threads.flatMap((thread) =>
-    semitonesList(thread.fields['music.soundingSemitones']).map((semitones, index) => ({
-      voice: `${thread.id}.${index}`,
-      semitones,
-    })),
-  );
+function soundingOf(thread: ThreadStatus): ThreadSounding | undefined {
+  const field = thread.fields['music.sounding'];
+  if (!isPlainObject(field) || typeof field.since !== 'number') return undefined;
+  const semitones = semitonesList(field.semitones);
+  return { thread: thread.id, semitones, since: field.since, before: semitonesList(field.before) };
+}
+
+function voicesOf(thread: number, semitones: readonly number[]): Voice[] {
+  return semitones.map((pitch, index) => ({ voice: `${thread}.${index}`, semitones: pitch }));
+}
+
+/** The chord now, and the chord before it: a thread whose note started last gives its pitches before that note, the others the note they hold. */
+export function listChords(threads: readonly ThreadStatus[]): ChordsNow {
+  const soundings = threads.flatMap((thread) => soundingOf(thread) ?? []);
+  const lastStart = Math.max(...soundings.map((sounding) => sounding.since));
+  const before = soundings.flatMap((sounding) => {
+    const isNew = Math.abs(sounding.since - lastStart) < SAME_MOMENT_SECONDS;
+    return voicesOf(sounding.thread, isNew ? sounding.before : sounding.semitones);
+  });
+  const now = soundings.flatMap((sounding) => voicesOf(sounding.thread, sounding.semitones));
+  return { now, before };
 }
 
 // A thread's key from `set-key`, like `{ tonic: 'D', mode: 'dorian' }`; null when it follows the key settings.

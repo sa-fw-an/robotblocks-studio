@@ -99,9 +99,13 @@ const MUSIC = {
   },
 };
 
+// What a thread sounds now: its note's start, the pitches right before it, and its key.
+type Playing = { since?: number; before?: number[]; key?: PlainValue };
+
 // A thread that sounds these pitches, as semitones above C0, now.
-function playing(id: number, semitones: number[], key: PlainValue = null): ThreadStatus {
-  const fields = { 'music.soundingSemitones': semitones, 'music.key': key };
+function playing(id: number, semitones: number[], more: Playing = {}): ThreadStatus {
+  const sounding = { semitones, since: more.since ?? 0, before: more.before ?? [] };
+  const fields = { 'music.sounding': sounding, 'music.key': more.key ?? null };
   return { id, name: `voice ${id}`, stack: `s${id}`, home: `s${id}`, time: 0, fields };
 }
 
@@ -193,22 +197,47 @@ test('the Harmony row names the chord all threads sound now, its numeral in the 
 
 test('the Harmony row hears the chord in the first thread’s own key: D F A is iv in A minor', async () => {
   const aMinor = { tonic: 'A', mode: 'minor' };
-  await showStatus({ now: [playing(1, [50], aMinor), playing(2, [53, 57])] }, undefined, true);
+  await showStatus(
+    { now: [playing(1, [50], { key: aMinor }), playing(2, [53, 57])] },
+    undefined,
+    true,
+  );
 
   expect(harmonyRowText()).toBe('Dm · iv · consonant');
 });
 
 test('the Harmony row warns of parallel fifths when two threads move from one fifth to the next', async () => {
+  const fifthUp = [
+    playing(1, [38], { since: 1, before: [36] }),
+    playing(2, [45], { since: 1, before: [43] }),
+  ];
+  await showStatus({ now: fifthUp }, undefined, true);
+
+  expect(harmonyRowText()).toBe('consonant · parallel fifths');
+});
+
+test('a thread holding its note is heard holding it: one voice moving makes no parallel', async () => {
+  const holding = [playing(1, [36]), playing(2, [45], { since: 1, before: [43] })];
+  await showStatus({ now: holding }, undefined, true);
+
+  expect(harmonyRowText()).toBe('consonant');
+});
+
+test('the warnings compare chords that follow each other, not two screen refreshes with a short chord between', async () => {
   vi.useFakeTimers();
   const threads = { now: [playing(1, [36]), playing(2, [43])] };
   await showStatus(threads, undefined, true);
 
-  threads.now = [playing(1, [38]), playing(2, [45])];
+  // A short C3 B3 sounded between the refreshes, so D3 A3 follows a seventh in contrary motion.
+  threads.now = [
+    playing(1, [38], { since: 1, before: [36] }),
+    playing(2, [45], { since: 1, before: [47] }),
+  ];
   act(() => {
     vi.advanceTimersByTime(300);
   });
 
-  expect(harmonyRowText()).toBe('consonant · parallel fifths');
+  expect(harmonyRowText()).toBe('consonant');
 });
 
 test('without music, there is no Harmony row', async () => {
@@ -218,7 +247,10 @@ test('without music, there is no Harmony row', async () => {
 });
 
 test('with music, the default columns stay the same: the sounding pitches show only in the Harmony row', async () => {
-  const drummer = { ...DRUMMER, fields: { ...DRUMMER.fields, 'music.soundingSemitones': [55] } };
+  const drummer = {
+    ...DRUMMER,
+    fields: { ...DRUMMER.fields, 'music.sounding': { semitones: [55], since: 0, before: [] } },
+  };
   await showStatus({ now: [drummer] }, undefined, true);
 
   const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);

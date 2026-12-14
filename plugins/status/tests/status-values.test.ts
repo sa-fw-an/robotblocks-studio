@@ -51,7 +51,7 @@ test('the sounding pitches, which only the Harmony row reads, are no column', ()
       stack: 's1',
       home: 's1',
       time: 0,
-      fields: { 'music.tempo': 90, 'music.soundingSemitones': [55] },
+      fields: { 'music.tempo': 90, 'music.sounding': { semitones: [55], since: 0, before: [] } },
     },
   ];
 
