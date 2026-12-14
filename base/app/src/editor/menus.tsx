@@ -4,6 +4,7 @@ import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
+import { pluginIcon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
@@ -210,6 +211,22 @@ function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] 
     });
 }
 
+// The items plugins add to this kind of block's menu. Each makes one edit step, applied here so it can be undone.
+function listPluginItems(editor: BlockEditor, block: BlockId): MenuItem[] {
+  const project = editor.source.read();
+  const name = project.blocks[block]?.name;
+  return [...editor.registry.blockMenuItems.values()]
+    .filter((item) => item.block === name)
+    .map((item) => ({
+      words: editor.findText(item.label),
+      icon: pluginIcon(item.icon),
+      isTicked: item.isTicked?.(project, block),
+      act: () => {
+        editor.source.apply(item.act(editor.source.read(), block));
+      },
+    }));
+}
+
 /** The block menu or the workspace menu, whichever is open. */
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
@@ -230,7 +247,10 @@ export function OpenMenu(props: { editor: BlockEditor }) {
         entry.act(menuFor);
       },
     }));
-  if (isBlock) items.push(...listOptionalSlotItems(editor, menu.block));
+  if (isBlock) {
+    items.push(...listOptionalSlotItems(editor, menu.block));
+    items.push(...listPluginItems(editor, menu.block));
+  }
   const close = (): void => {
     editor.workspace.setState({ menu: undefined });
   };

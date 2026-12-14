@@ -3,6 +3,9 @@ import type { Fraction, PluginApi } from '@rbs/plugin-api';
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'fa#', octave: 4 }`. */
 export type SongPitch = { name: string; octave: number };
 
+/** A hairpin in sheet music: the notes under it get louder or softer. */
+export type Hairpin = 'crescendo' | 'decrescendo';
+
 /** One note of an imported part. Times are exact fractions of a whole note from the start of the song. */
 export type ImportedNote = {
   start: Fraction;
@@ -15,6 +18,14 @@ export type ImportedNote = {
   drum?: string;
   // The file ties it into the next note of its key, which starts as it ends. Import Music joins the two.
   isTiedToNext?: boolean;
+  // The file marks it staccato, so it sounds short.
+  isStaccato?: boolean;
+  // The file marks it with an accent, so it sounds louder.
+  isAccented?: boolean;
+  // It is under a hairpin: each note gets louder (crescendo) or softer (decrescendo).
+  hairpin?: Hairpin;
+  // How loud it plays, 0 to 100, from the file's dynamics marks. Without it, it plays at music's starting volume.
+  volume?: number;
 };
 
 /** One part of an imported song: it becomes one Start stack. */
@@ -94,8 +105,8 @@ export type ImportSongService = {
   instrumentOf(program: number): string;
   /** The nearest kit sound for a General MIDI drum key, like `snare` for 38. */
   drumOf(key: number): string;
-  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. */
-  drumOnStaff(step: string, octave: number, head: string): string;
+  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. A one-line percussion staff reads fewer places. */
+  drumOnStaff(step: string, octave: number, head: string, isOneLineStaff: boolean): string;
   /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
    * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
   playOrder(bars: readonly BarRepeat[]): number[] | undefined;
@@ -103,4 +114,6 @@ export type ImportSongService = {
   graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
   writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
+  /** The volume, 0 to 100, a dynamics mark like `mf` plays at, or undefined for a word that is no such mark. */
+  volumeOf(mark: string): number | undefined;
 };

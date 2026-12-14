@@ -23,8 +23,10 @@ files in `samples/`.
 
 Each sound is added to the `sound` service in `start`, by full name, like `drums.kick`.
 
-- Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
-- Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
+- Drums: `kick`, `heavy-kick`, `snare`, `hard-snare`, `soft-snare`, `snare-roll`, `tom`,
+  `high-tom`, `mid-tom`, `low-tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
+- Bells: `hi-hat`, `closed-hi-hat`, `open-hi-hat`, `pedal-hi-hat`, `ride-bell`, `cow-bell`,
+  `high-cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
 - Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
 - Animals, a family of their own: `cat`, `cricket`, `dog`, `duck`.
 - Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note.

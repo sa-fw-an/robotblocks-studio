@@ -41,6 +41,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `threadEnded`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
+| **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |
 | **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
 
 ## Projects
