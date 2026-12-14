@@ -15,6 +15,14 @@ test('a dot before a note or chord makes only it staccato', () => {
   ]);
 });
 
+test('a dot before a rest makes the note after the rest no staccato', () => {
+  expect(notesOf(tune('.z C'))).toEqual(['C4 1/4 1/4']);
+});
+
+test('a dotted bar line makes the note after it no staccato', () => {
+  expect(notesOf(tune('C .| D'))).toEqual(['C4 0 1/4', 'D4 1/4 1/4']);
+});
+
 test('a dynamics mark gives its volume to every note after it, until the next mark', () => {
   expect(notesOf(tune('C !p!D | E +f+F'))).toEqual([
     'C4 0 1/4',
