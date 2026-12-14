@@ -8,14 +8,9 @@ export default defineBlock({
   shape: 'command',
   slots: { instrument: INSTRUMENT_SLOT, volume: VOLUME_SLOT },
   // From here on, this turtle's notes on this instrument play at this volume instead of the note's.
+  // It never changes which instrument plays. The instrument slot makes it load before Play.
   run(ctx, { instrument, volume }) {
     if (typeof instrument !== 'string') return ctx.fail('notInstrument', { value: instrument });
-    const thread = ctx.memory(musicMemory);
-    thread.instrumentVolumes[instrument] = volume;
-    // An instrument this turtle isn't using yet joins its list, so its notes play on it from here on.
-    if (thread.instrumentsInUse.includes(instrument) || thread.defaultInstrument === instrument)
-      return;
-    thread.instrumentsInUse.push(instrument);
-    thread.instrument = instrument;
+    ctx.memory(musicMemory).instrumentVolumes[instrument] = volume;
   },
 });

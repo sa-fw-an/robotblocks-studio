@@ -108,7 +108,12 @@ export type DefinedMode = { offsets: number[]; stepsPerOctave: number };
 
 /** An `invert` around a pitch: even, odd (around the half step above) or by scale steps. */
 // Scalar's center is its place on the key's scale (scale-places.ts), the others' semitones from C0.
-export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
+export type Inversion = {
+  center: number;
+  // Kept too, so a temperament like `equal-19` mirrors by its own steps.
+  centerPitch: PitchValue;
+  style: 'even' | 'odd' | 'scalar';
+};
 
 /** A change to every pitch inside a Holder: semitones (`transpose`), a sharp or flat added to its letter (`sharp`, `flat`), its letter's sign set (`accidental`), scale steps (`scalar-transpose`) or an `invert`. */
 export type PitchChange =
@@ -155,6 +160,8 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
+  // The hertz the last note's first pitch sounded at, so a custom temperament's step can be read back.
+  lastHz: number | null;
   // The last note's first pitch as written, before the pitch Holders and set-octave moved it, and the note's before it.
   // Blocks that walk or measure the scale read these, so a transpose around them never moves a pitch twice.
   lastWrittenPitch: PitchValue | null;
@@ -177,8 +184,6 @@ export type MusicThreadMemory = {
   mappingDrum: string | null;
   // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
   instrumentVolumes: Record<string, number>;
-  // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as one list.
-  instrumentsInUse: string[];
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
@@ -252,6 +257,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastHz: null,
     lastWrittenPitch: null,
     writtenBeforeLast: null,
     lastNotePitches: [],
@@ -263,7 +269,6 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     drumOfPitch: {},
     mappingDrum: null,
     instrumentVolumes: {},
-    instrumentsInUse: [],
     pan: 0,
     tied: null,
     beatHooks: [],

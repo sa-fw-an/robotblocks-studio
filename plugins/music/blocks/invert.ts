@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { PITCH_SLOT } from '../block-slots';
 import type { Inversion } from '../memory';
-import { placeOfSlot, semitoneOfSlot, tuningForBlock } from '../pitch-for-blocks';
+import { pitchOfSlot, placeOfSlot, semitoneOfSlot, tuningForBlock } from '../pitch-for-blocks';
 import { runMouthWithPitchChange } from '../run-mouth-with';
 
 const STYLES: readonly Inversion['style'][] = ['even', 'odd', 'scalar'];
@@ -22,9 +22,10 @@ export default defineBlock({
     const tuning = tuningForBlock(ctx);
     const center =
       chosen === 'scalar' ? placeOfSlot(ctx, pitch, tuning) : semitoneOfSlot(ctx, pitch, tuning);
+    const centerPitch = pitchOfSlot(ctx, pitch, tuning);
     return yield* runMouthWithPitchChange(ctx, {
       kind: 'invert',
-      inversion: { center, style: chosen },
+      inversion: { center, centerPitch, style: chosen },
     });
   },
 });

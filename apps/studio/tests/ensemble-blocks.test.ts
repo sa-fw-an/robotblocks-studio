@@ -54,3 +54,17 @@ test('new turtle adds a named start stack to the project, and it runs', async ()
   const newTop = project.stacks.at(-1)?.top ?? '';
   expect(project.blocks[newTop]).toEqual({ name: 'logic.start', slots: { name: 'Gamera' } });
 });
+
+test('heap blocks inside as-thread use the heap of the turtle this thread drives', async () => {
+  const { printed } = await runStacks(
+    [block('data.push', { value: 'sol' })],
+    [
+      block('logic.wait', { seconds: 1 }),
+      block('ensemble.as-thread', { name: FIRST }, [block('data.push', { value: 'la' })]),
+      printOf('ensemble.thread-heap', { name: FIRST, index: 2 }),
+      printOf('data.length'),
+    ],
+  );
+
+  expect(printed).toEqual(['la', '0']);
+});

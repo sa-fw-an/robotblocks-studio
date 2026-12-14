@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { colorToRgb } from './color-formula';
 import { colorFromRgb } from './color-model';
 import type { StageColor, StagePoint, StagePointerEvent, StagePointerService } from './services';
 import { findStage } from './stage-booking';
@@ -10,7 +11,7 @@ export type Pixel = { red: number; green: number; blue: number; alpha: number };
 
 /** The pointer over one stage: where it is, what it is over, and who listens. */
 export type StagePointer = {
-  // Undefined while the pointer is off the stage.
+  // Undefined until the pointer first comes onto the stage; after that, its last point.
   at: StagePoint | undefined;
   isDown: boolean;
   // The sprite under the pointer, by id, so leaving it can be told.
@@ -29,11 +30,28 @@ export function findPointer(api: PluginApi): StagePointer {
   return pointer;
 }
 
-// A clear pixel shows the background behind the drawing, so that is its colour.
+const OPAQUE = 255;
+
+// A see-through pixel shows part of the background behind the drawing, so the two are mixed.
+function rgbAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
+  const behind = colorToRgb(background());
+  const pixel = pointer.readPixel?.(at);
+  if (pixel === undefined) return behind;
+  const amount = pixel.alpha / OPAQUE;
+  const mix = (front: number, back: number) => Math.round(front * amount + back * (1 - amount));
+  return {
+    red: mix(pixel.red, behind.red),
+    green: mix(pixel.green, behind.green),
+    blue: mix(pixel.blue, behind.blue),
+  };
+}
+
+// A clear pixel shows just the background, so that is its colour, exactly.
 function colorAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
   const pixel = pointer.readPixel?.(at);
   if (pixel === undefined || pixel.alpha === 0) return background();
-  return colorFromRgb(pixel.red, pixel.green, pixel.blue);
+  const { red, green, blue } = rgbAt(pointer, at, background);
+  return colorFromRgb(red, green, blue);
 }
 
 /** Gives the `stage.pointer` service. Call it in `start`, after `startStage`. */
@@ -56,6 +74,7 @@ export function startPointer(api: PluginApi, findBackground: () => StageColor): 
       };
     },
     colorAt: (at) => colorAt(pointer, at, () => picture.background ?? findBackground()),
+    rgbAt: (at) => rgbAt(pointer, at, () => picture.background ?? findBackground()),
   };
   api.services.provide('stage.pointer', service);
 }
@@ -74,20 +93,25 @@ function tell(pointer: StagePointer, event: StagePointerEvent): void {
   for (const hear of pointer.listeners) hear(event);
 }
 
-/** The pointer moved to a stage point, or off the stage with undefined: tells listeners about sprites it entered or left. */
-export function movePointer(
-  pointer: StagePointer,
-  picture: StagePicture,
-  at: StagePoint | undefined,
-): void {
-  pointer.at = at;
-  const sprite = at === undefined ? undefined : spriteAt(picture, at);
+// Tells listeners when the pointer, now at `where`, left one sprite or came over another.
+function changeSprite(pointer: StagePointer, sprite: string | undefined, where: StagePoint): void {
   if (sprite === pointer.overSprite) return;
   const left = pointer.overSprite;
   pointer.overSprite = sprite;
-  const where = at ?? { x: 0, y: 0 };
   if (left !== undefined) tell(pointer, { kind: 'leaveSprite', at: where, sprite: left });
   if (sprite !== undefined) tell(pointer, { kind: 'enterSprite', at: where, sprite });
+}
+
+/** The pointer moved to a stage point: tells listeners about sprites it entered or left. */
+export function movePointer(pointer: StagePointer, picture: StagePicture, at: StagePoint): void {
+  pointer.at = at;
+  changeSprite(pointer, spriteAt(picture, at), at);
+}
+
+/** The pointer left the stage: it keeps its last point, its button counts as up, and it leaves any sprite. */
+export function leavePointer(pointer: StagePointer): void {
+  pointer.isDown = false;
+  changeSprite(pointer, undefined, pointer.at ?? { x: 0, y: 0 });
 }
 
 /** A button went down or up at a stage point. Up after a down on the stage is also a click. */

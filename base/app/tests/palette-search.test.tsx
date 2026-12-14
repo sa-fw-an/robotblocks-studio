@@ -1,0 +1,90 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { mountEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+const emptyProject = makeToyProject({}, []);
+const oneStep = makeToyProject({ a: { name: 'toy.step', slots: { far: 1 } } }, [
+  { top: 'a', x: 0, y: 0 },
+]);
+
+function searchBox(): HTMLElement {
+  return screen.getByRole('searchbox', { name: 'Search blocks' });
+}
+
+function search(words: string): void {
+  fireEvent.change(searchBox(), { target: { value: words } });
+}
+
+// The blocks the search results show, in order, by the words a screen reader reads for each.
+function foundBlocks(): string[] {
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  return [...results.querySelectorAll('.rbs-palette-name')].map((name) => name.textContent);
+}
+
+test('search shows labels that start with the words, then a word that starts so, then slot names', async () => {
+  await mountEditor(emptyProject);
+
+  search('st');
+
+  expect(foundBlocks()).toEqual([
+    'start',
+    'step 0',
+    'stop',
+    'repeat a step: repeat 2, step 0',
+    'if no',
+  ]);
+});
+
+test('search finds a block by its slot names last, after blocks whose label matches', async () => {
+  await mountEditor(emptyProject);
+
+  search('word');
+
+  expect(foundBlocks()).toEqual(['word', 'say hi']);
+});
+
+test('Enter in the search box adds the top result in view as one edit step', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('word');
+
+  fireEvent.keyDown(searchBox(), { key: 'Enter' });
+
+  expect(Object.values(mounted.source.read().blocks)).toEqual([{ name: 'toy.word' }]);
+});
+
+test('Enter in the search box adds nothing when nothing is found', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('zzz');
+
+  fireEvent.keyDown(searchBox(), { key: 'Enter' });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('Enter that ends a typing composition, like for Japanese, adds nothing', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('word');
+
+  fireEvent.keyDown(searchBox(), { key: 'Enter', isComposing: true });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('search finds My Blocks by their names', async () => {
+  const mounted = await mountEditor(oneStep);
+  const step = mounted.editor.fragments.copy(oneStep, ['a']);
+  await mounted.userSettings.change('app.myBlocks', [
+    { name: 'Walk', text: step },
+    { name: 'Hop', text: step },
+  ]);
+
+  search('walk');
+
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  expect(results.textContent).toContain('Walk');
+  expect(results.textContent).not.toContain('Hop');
+});

@@ -30,6 +30,7 @@ export type BlockRunners = {
   value: (slot: string) => MayPause<Value>;
   runMouth: (mouth: string, options?: MouthOptions) => MayPause<Signal | undefined>;
   runStack: (top: BlockId) => MayPause<Signal | undefined>;
+  isLastBlockOf: (top: BlockId) => boolean;
 };
 
 function startHelperOrThread(
@@ -111,6 +112,7 @@ export function makeBlockCtx(
     waitForThreads: (ids) => waitForThreads(state, ids),
     random: () => state.random(),
     block: place.id,
+    stackDepth: thread.calledFrom.length,
     // That thread's memory was made from this same memory.ts, which is what gives it its type.
     memoryOf: <Memory extends PlainObject>(id: ThreadId, definition: PluginMemory<Memory>) => {
       const other = state.threads.get(id);
@@ -120,6 +122,7 @@ export function makeBlockCtx(
     listThreads: () => listThreads(state),
     setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     runStack: runners.runStack,
+    isLastBlockOf: runners.isLastBlockOf,
     pause: () => {
       state.pauseRun();
     },
