@@ -20,6 +20,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 
 - `stage`: the `stage.pointer` service for the mouse and clicks, and `stage.sprites` to find a turtle for `pixel-color`.
 - Optional `ensemble`: the `ensemble` service names a clicked turtle the way the ensemble blocks do.
+- Optional `turtle`: the `turtle` service tells `pixel-color` where the thread's turtle is now, even inside a note, whose moves the turtle's picture shows only later. Without it, `pixel-color` reads under the turtle's picture.
 
 ## Services it gives
 
