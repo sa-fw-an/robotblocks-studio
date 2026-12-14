@@ -9,7 +9,9 @@ of sheet music that many websites and programs show and play.
 - The meter as a bar holds it: 2 beats of 3/8 is written 6/8.
 - A header: the title, the unit length `L:1/16`, the tempo, one `V:` line for each part, and the
   first part's key.
-- Each part as a voice that sets its own meter, key and clef, four bars to a line.
+- Each part as a voice that sets its own meter, key and clef, four bars to a line. An octave clef
+  is `clef=bass-8` or `clef=treble+8`; ABC players sound its notes an octave from where they are
+  written, so each note is written an octave up (bass-8) or down (treble+8).
 - Accidentals only where the key and the bar don't already give them, as ABC carries them to the
   bar line.
 - Chords in `[ ]`, ties as `-`, rests as `z`, tuplets as `(3:2:3`. A pitch of a chord tied on its
