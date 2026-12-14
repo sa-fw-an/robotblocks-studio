@@ -1,6 +1,11 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi, ThreadStatus } from '@rbs/plugin-api';
-import type { MusicKeyService, MusicModesService, MusicPitchesService } from '../music/services';
+import type {
+  MusicKeyService,
+  MusicModesService,
+  MusicPitchesService,
+  MusicWordsService,
+} from '../music/services';
 import { letterOf } from './chord-letters';
 import { pitchClass } from './chords';
 import { isMinorMode } from './roman-numerals';
@@ -12,6 +17,7 @@ export type HarmonyServices = {
   pitches: MusicPitchesService;
   key: MusicKeyService;
   modes: MusicModesService;
+  words: MusicWordsService;
 };
 
 const SEMITONES_PER_OCTAVE = 12;
@@ -22,8 +28,11 @@ export function findHarmonyServices(api: PluginApi): HarmonyServices | undefined
   const pitches = api.services.find<MusicPitchesService>('music.pitches');
   const key = api.services.find<MusicKeyService>('music.key');
   const modes = api.services.find<MusicModesService>('music.modes');
-  if (pitches === undefined || key === undefined || modes === undefined) return undefined;
-  return { pitches, key, modes };
+  const words = api.services.find<MusicWordsService>('music.words');
+  if (pitches === undefined || key === undefined || modes === undefined || words === undefined) {
+    return undefined;
+  }
+  return { pitches, key, modes, words };
 }
 
 /** The chord all threads sound now, and the chord just before the last note started, each pitch a voice. */

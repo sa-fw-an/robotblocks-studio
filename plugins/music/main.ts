@@ -118,6 +118,7 @@ import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
+import { makeWordsService } from './words-service';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
 
@@ -254,6 +255,7 @@ export default definePlugin({
     api.services.provide('music.modes', { listModes });
     api.services.provide('music.key', makeKeyService(api));
     api.services.provide('music.notes', makeNoteHearers());
+    api.services.provide('music.words', makeWordsService(api));
     api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
   },
 });

@@ -52,7 +52,7 @@ type Setup = { inside: FoundBlock[]; blocks: Record<string, ProjectBlock> };
 async function showStatus(
   threads: { now: ThreadStatus[] },
   setup: Setup = { inside: [], blocks: {} },
-  hasMusic = false,
+  pitchNames?: PitchNames,
 ) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -67,9 +67,12 @@ async function showStatus(
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       { info: { ...tools, needs: [] }, load: () => Promise.resolve({ start }) },
-      { info: { ...tools, name: 'music', needs: [] }, load: () => Promise.resolve(MUSIC) },
+      {
+        info: { ...tools, name: 'music', needs: [] },
+        load: () => Promise.resolve(musicStandIn(pitchNames ?? 'letters')),
+      },
     ],
-    chosen: hasMusic ? [info.name, 'music'] : [info.name],
+    chosen: pitchNames === undefined ? [info.name] : [info.name, 'music'],
     base,
     reportError: (error) => {
       throw error;
@@ -81,8 +84,28 @@ async function showStatus(
 const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const C_MAJOR_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'].map((name) => ({ name, octave: 4 }));
 
-// A stand-in for music's services: the project in C major, and letter names.
-const MUSIC = {
+// The pitch-names setting, which the stand-in for music's words follows.
+type PitchNames = 'letters' | 'solfege';
+
+const SOLFEGE: Record<string, string> = {
+  C: 'do',
+  D: 're',
+  E: 'mi',
+  F: 'fa',
+  G: 'sol',
+  A: 'la',
+  B: 'ti',
+};
+
+function pitchWordsIn(pitchNames: PitchNames, pitch: { name: string; octave: number }): string {
+  const letter = pitch.name.charAt(0);
+  const base = pitchNames === 'solfege' ? (SOLFEGE[letter] ?? letter) : letter;
+  const signs = pitch.name.slice(1).replaceAll('b', '♭').replaceAll('#', '♯');
+  return `${base}${signs} ${String(pitch.octave)}`;
+}
+
+// A stand-in for music's services: the project in C major, and pitch names in letters or solfège.
+const musicStandIn = (pitchNames: PitchNames) => ({
   start(api: PluginApi) {
     api.services.provide('music.pitches', {
       semitonesOf: ({ name, octave }: { name: string; octave: number }) =>
@@ -95,8 +118,11 @@ const MUSIC = {
     api.services.provide('music.modes', {
       listModes: () => [{ name: 'minor', semitones: [0, 2, 3, 5, 7, 8, 10] }],
     });
+    api.services.provide('music.words', {
+      pitchWords: (pitch: { name: string; octave: number }) => pitchWordsIn(pitchNames, pitch),
+    });
   },
-};
+});
 
 // What a thread sounds now: its note's start, the pitches right before it, and its key.
 type Playing = { since?: number; before?: number[]; key?: PlainValue };
@@ -189,7 +215,7 @@ test('the picked columns follow the run while it plays', async () => {
 });
 
 test('the Harmony row names the chord all threads sound now, its numeral in the key and if it is consonant', async () => {
-  await showStatus({ now: [playing(1, [43]), playing(2, [47, 50, 53])] }, undefined, true);
+  await showStatus({ now: [playing(1, [43]), playing(2, [47, 50, 53])] }, undefined, 'letters');
 
   expect(harmonyRowText()).toBe('G7 · V7 · dissonant');
 });
@@ -199,7 +225,7 @@ test('the Harmony row hears the chord in the first thread’s own key: D F A is 
   await showStatus(
     { now: [playing(1, [50], { key: aMinor }), playing(2, [53, 57])] },
     undefined,
-    true,
+    'letters',
   );
 
   expect(harmonyRowText()).toBe('Dm · iv · consonant');
@@ -210,14 +236,14 @@ test('the Harmony row warns of parallel fifths when two threads move from one fi
     playing(1, [38], { since: 1, before: [36] }),
     playing(2, [45], { since: 1, before: [43] }),
   ];
-  await showStatus({ now: fifthUp }, undefined, true);
+  await showStatus({ now: fifthUp }, undefined, 'letters');
 
   expect(harmonyRowText()).toBe('consonant · parallel fifths');
 });
 
 test('a thread holding its note is heard holding it: one voice moving makes no parallel', async () => {
   const holding = [playing(1, [36]), playing(2, [45], { since: 1, before: [43] })];
-  await showStatus({ now: holding }, undefined, true);
+  await showStatus({ now: holding }, undefined, 'letters');
 
   expect(harmonyRowText()).toBe('consonant');
 });
@@ -225,7 +251,7 @@ test('a thread holding its note is heard holding it: one voice moving makes no p
 test('the warnings compare chords that follow each other, not two screen refreshes with a short chord between', async () => {
   vi.useFakeTimers();
   const threads = { now: [playing(1, [36]), playing(2, [43])] };
-  await showStatus(threads, undefined, true);
+  await showStatus(threads, undefined, 'letters');
 
   // A short C3 B3 sounded between the refreshes, so D3 A3 follows a seventh in contrary motion.
   threads.now = [
@@ -240,9 +266,15 @@ test('the warnings compare chords that follow each other, not two screen refresh
 });
 
 test('a chord is spelled in the key it is heard in: B♭ D F in C major is B♭, not A♯', async () => {
-  await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, true);
+  await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, 'letters');
 
   expect(harmonyRowText()).toBe('B♭ · ♭VII · consonant');
+});
+
+test('with solfège pitch names, B♭ D F in C major is named ti♭', async () => {
+  await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, 'solfege');
+
+  expect(harmonyRowText()).toBe('ti♭ · ♭VII · consonant');
 });
 
 test('a chord is spelled in the first thread’s own key: E♭ G B♭ in E♭ major is E♭ and I', async () => {
@@ -250,7 +282,7 @@ test('a chord is spelled in the first thread’s own key: E♭ G B♭ in E♭ ma
   await showStatus(
     { now: [playing(1, [51], { key: eFlatMajor }), playing(2, [55, 58])] },
     undefined,
-    true,
+    'letters',
   );
 
   expect(harmonyRowText()).toBe('E♭ · I · consonant');
@@ -267,7 +299,7 @@ test('with music, the default columns stay the same: the sounding pitches show o
     ...DRUMMER,
     fields: { ...DRUMMER.fields, 'music.sounding': { semitones: [55], since: 0, before: [] } },
   };
-  await showStatus({ now: [drummer] }, undefined, true);
+  await showStatus({ now: [drummer] }, undefined, 'letters');
 
   const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);

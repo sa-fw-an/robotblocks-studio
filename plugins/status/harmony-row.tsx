@@ -9,6 +9,14 @@ import { findVoiceLeadingWarnings } from './voice-leading';
 
 const NO_VALUE = '–';
 const PART_GAP = ' · ';
+// A chord's name has no octave, so its notes are named in any one octave and the octave is cut off.
+const NAMING_OCTAVE = 4;
+
+// The words end in the octave, like `B♭ 4`.
+function withoutOctave(words: string): string {
+  const space = words.lastIndexOf(' ');
+  return space === -1 ? words : words.slice(0, space);
+}
 
 function harmonyParts(
   api: PluginApi,
@@ -23,7 +31,9 @@ function harmonyParts(
   const chord = findChord(semitones, leadingNoteOf(key));
   if (chord !== undefined) {
     const letters = chordLetters(chord, key);
-    parts.push(chordSymbol(chord, letters.root, letters.bass));
+    const wordsOf = (name: string) =>
+      withoutOctave(services.words.pitchWords({ name, octave: NAMING_OCTAVE }));
+    parts.push(chordSymbol(chord, wordsOf(letters.root), wordsOf(letters.bass)));
     parts.push(romanNumeral(chord, key));
   }
   parts.push(

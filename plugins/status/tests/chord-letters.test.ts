@@ -24,22 +24,22 @@ test('a note name gives its letter, with any sign after it; anything else none',
 });
 
 test('in C major, B♭ D F is spelled B♭, not A♯', () => {
-  expect(lettersOf([46, 50, 53], C_MAJOR).root).toBe('B♭');
+  expect(lettersOf([46, 50, 53], C_MAJOR).root).toBe('Bb');
 });
 
 test('in C major, the chord on the raised fourth is spelled F♯', () => {
-  expect(lettersOf([54, 57, 60], C_MAJOR).root).toBe('F♯');
+  expect(lettersOf([54, 57, 60], C_MAJOR).root).toBe('F#');
 });
 
 test('in E♭ major, the tonic chord is E♭, not D♯', () => {
-  expect(lettersOf([51, 55, 58], E_FLAT_MAJOR).root).toBe('E♭');
+  expect(lettersOf([51, 55, 58], E_FLAT_MAJOR).root).toBe('Eb');
 });
 
 test('in A minor, the leading-note chord is G♯, not A♭', () => {
-  expect(lettersOf([56, 59, 62], A_MINOR).root).toBe('G♯');
+  expect(lettersOf([56, 59, 62], A_MINOR).root).toBe('G#');
 });
 
 test('the bass is spelled on its chord note: the third of E♭ major is G, the seventh of vii°7 in C minor is A♭', () => {
-  expect(lettersOf([43, 51, 58], E_FLAT_MAJOR)).toEqual({ root: 'E♭', bass: 'G' });
-  expect(lettersOf([44, 47, 50, 53], C_MINOR)).toEqual({ root: 'B', bass: 'A♭' });
+  expect(lettersOf([43, 51, 58], E_FLAT_MAJOR)).toEqual({ root: 'Eb', bass: 'G' });
+  expect(lettersOf([44, 47, 50, 53], C_MINOR)).toEqual({ root: 'B', bass: 'Ab' });
 });
