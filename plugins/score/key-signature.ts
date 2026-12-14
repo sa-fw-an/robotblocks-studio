@@ -17,6 +17,8 @@ const MODE_FIFTHS: Record<string, number> = {
 };
 const FIFTHS_PER_SHARP = 7;
 const MOST_SIGNS = 7;
+// Twelve fifths go round the circle back to the same pitch.
+const FIFTHS_IN_CIRCLE = 12;
 const MINOR_FIFTHS = -3;
 // Music's modes with a minor third but no major one, whose names don't say minor: ethiopian and geez are the
 // natural minor, minyo the minor pentatonic. They are written in their minor key, as music spells them.
@@ -38,7 +40,7 @@ export function keySignature(tonicName: string, modeName: string): ScoreKey {
   return {
     tonic: { step: tonic.step, alter: tonic.alter },
     mode,
-    fifths: Math.abs(fifths) > MOST_SIGNS ? 0 : fifths,
+    fifths: Math.abs(fifths) > MOST_SIGNS ? fifths - FIFTHS_IN_CIRCLE * Math.sign(fifths) : fifths,
   };
 }
 
