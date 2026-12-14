@@ -7,7 +7,9 @@ type Moved =
   | { kind: 'forward' | 'back' | 'left' | 'right'; amount: number }
   | { kind: 'arc'; angle: number; radius: number }
   | { kind: 'setHeading'; heading: number }
-  | { kind: 'setXY'; x: number; y: number };
+  | { kind: 'setXY'; x: number; y: number }
+  // `length` is how far the curve went, in steps, so a count of steps follows the curve, not the straight way.
+  | { kind: 'bezier'; x: number; y: number; length: number };
 
 /** Where a turtle stands and which way it faces, for the `from` and `to` of `turtle.moved`. */
 type Pose = { x: number; y: number; heading: number };

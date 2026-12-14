@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { bezierEndHeading, bezierMoves } from '../curves';
+import { bezierEndHeading, bezierMoves, lengthOf } from '../curves';
+import { poseOf, sendMoved } from '../moved-message';
 import { moveTurtle } from '../moving';
 import { findTurtle, normalHeading } from '../turtles';
 
@@ -16,7 +17,10 @@ export default defineBlock({
       control2: turtle.controlPoint2,
       end: { x, y },
     };
+    const from = poseOf(turtle);
+    const moves = bezierMoves(curve);
     turtle.heading = normalHeading(bezierEndHeading(curve));
-    moveTurtle(ctx, turtle, bezierMoves(curve));
+    moveTurtle(ctx, turtle, moves);
+    sendMoved(ctx, from, { kind: 'bezier', x, y, length: lengthOf(moves) });
   },
 });

@@ -47,7 +47,8 @@
     "right": "derecha {amount}",
     "arc": "arco {angle}, radio {radius}",
     "setHeading": "fijar rumbo {heading}",
-    "setXY": "fijar x {x}, y {y}"
+    "setXY": "fijar x {x}, y {y}",
+    "bezier": "bezier hasta x {x}, y {y}"
   },
   "labels": {
     "note": "{sound}, {value}, compás {bar}, {thread}",

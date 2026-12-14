@@ -18,6 +18,10 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
   turtle at home on the stage as soon as its thread starts, before any block runs. A stack
   with no `start` block shows its turtle the first time the turtle moves.
 
+Arcs and curves are drawn as many short straight steps. An arc takes one step for each 5 degrees.
+A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much
+longer the way through its control points is than the straight way (`curves.ts`).
+
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
 stage service, so drawing lines up with the sound.
 
@@ -68,9 +72,9 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
 
 ## Messages it sends
 
-- `turtle.moved`: each `forward`, `back`, `left`, `right`, `arc`, `set-heading` and `set-xy`
-  says what it did: `thread`, `block`, `kind` (`forward`, `back`, `left`, `right`, `arc`,
-  `setHeading` or `setXY`) and the numbers it used: `amount` (steps or degrees), `angle` and
-  `radius` for `arc`, `heading`, or `x` and `y`. It also says where the turtle was and where it
+- `turtle.moved`: each `forward`, `back`, `left`, `right`, `arc`, `set-heading`, `set-xy` and
+  `bezier` says what it did: `thread`, `block`, `kind` (`forward`, `back`, `left`, `right`, `arc`,
+  `setHeading`, `setXY` or `bezier`) and the numbers it used: `amount` (steps or degrees), `angle`
+  and `radius` for `arc`, `heading`, or `x` and `y`, and for `bezier` the `length` of its curve. It also says where the turtle was and where it
   went, `from` and `to` (each `{ x, y, heading }`, after any wrap), and `isPenDown`, for the Live
   score's path strip. A move through the `turtle` service sends none.
