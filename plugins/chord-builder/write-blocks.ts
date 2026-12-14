@@ -18,15 +18,16 @@ function beatBlocks(key: Key, chord: ChordName | undefined): NewBlock[] {
 }
 
 // Pitches are written in letters: movable do never moves a letter, so they play as the tool previewed.
-/** `set-key` for the progression's key, then a quarter note for each beat: the chord's pitches played together, or a rest. */
-export function progressionBlocks({ key, beats }: Progression): NewBlock[] {
+/** `set-key` for the progression's key, `set-meter` for its beats a bar, then a quarter note for each beat: the chord's pitches played together, or a rest. */
+export function progressionBlocks({ key, beatsPerBar, beats }: Progression): NewBlock[] {
   const setKey = { name: 'music.set-key', slots: { key: key.tonic, mode: key.mode } };
+  const setMeter = { name: 'music.set-meter', slots: { beats: beatsPerBar, value: BEAT_VALUE } };
   const notes = beats.map((chord) => ({
     name: 'music.note',
     slots: { value: BEAT_VALUE },
     inside: { do: beatBlocks(key, chord) },
   }));
-  return [setKey, ...notes];
+  return [setKey, setMeter, ...notes];
 }
 
 /** Writes the progression as a new stack in one edit step, so one undo takes it back. */

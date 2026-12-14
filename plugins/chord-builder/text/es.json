@@ -1,6 +1,6 @@
 {
   "title": "Constructor de acordes",
-  "description": "Pon acordes por número romano en los pulsos de unos compases en una tonalidad mayor o menor, escucha la progresión y guárdala como bloques.",
+  "description": "Pon acordes por número romano en los pulsos de unos compases en una tonalidad mayor, menor o modal, como Re dórico, escucha la progresión y guárdala como bloques.",
   "templates": {
     "chord-builder": "constructor de acordes"
   },
@@ -9,12 +9,13 @@
     "slots": {
       "bars": "compases"
     },
-    "help": "Haz clic para abrir el constructor de acordes, con tantos compases de 4 pulsos. Un bloque poner tonalidad dentro elige la tonalidad con la que empieza."
+    "help": "Haz clic para abrir el constructor de acordes, con tantos compases, de 4 pulsos salvo que elijas 2, 3 o 6. Un bloque poner tonalidad dentro elige la tonalidad con la que empieza."
   },
   "play": "Tocar",
   "stop": "Parar",
   "clear": "Borrar",
   "makeBlocks": "Crear bloques",
+  "beatsPerBar": "Pulsos por compás",
   "key": "Tonalidad",
   "keys": {
     "major": {
@@ -50,6 +51,87 @@
       "A#": "La♯ menor",
       "Bb": "Si♭ menor",
       "B": "Si menor"
+    },
+    "dorian": {
+      "C": "Do dórico",
+      "C#": "Do♯ dórico",
+      "Db": "Re♭ dórico",
+      "D": "Re dórico",
+      "D#": "Re♯ dórico",
+      "Eb": "Mi♭ dórico",
+      "E": "Mi dórico",
+      "F": "Fa dórico",
+      "F#": "Fa♯ dórico",
+      "G": "Sol dórico",
+      "G#": "Sol♯ dórico",
+      "Ab": "La♭ dórico",
+      "A": "La dórico",
+      "Bb": "Si♭ dórico",
+      "B": "Si dórico"
+    },
+    "phrygian": {
+      "C": "Do frigio",
+      "C#": "Do♯ frigio",
+      "D": "Re frigio",
+      "D#": "Re♯ frigio",
+      "Eb": "Mi♭ frigio",
+      "E": "Mi frigio",
+      "F": "Fa frigio",
+      "F#": "Fa♯ frigio",
+      "G": "Sol frigio",
+      "G#": "Sol♯ frigio",
+      "A": "La frigio",
+      "A#": "La♯ frigio",
+      "Bb": "Si♭ frigio",
+      "B": "Si frigio"
+    },
+    "lydian": {
+      "C": "Do lidio",
+      "Db": "Re♭ lidio",
+      "D": "Re lidio",
+      "Eb": "Mi♭ lidio",
+      "E": "Mi lidio",
+      "F": "Fa lidio",
+      "F#": "Fa♯ lidio",
+      "Gb": "Sol♭ lidio",
+      "G": "Sol lidio",
+      "Ab": "La♭ lidio",
+      "A": "La lidio",
+      "Bb": "Si♭ lidio",
+      "B": "Si lidio",
+      "Cb": "Do♭ lidio"
+    },
+    "mixolydian": {
+      "C": "Do mixolidio",
+      "C#": "Do♯ mixolidio",
+      "Db": "Re♭ mixolidio",
+      "D": "Re mixolidio",
+      "Eb": "Mi♭ mixolidio",
+      "E": "Mi mixolidio",
+      "F": "Fa mixolidio",
+      "F#": "Fa♯ mixolidio",
+      "Gb": "Sol♭ mixolidio",
+      "G": "Sol mixolidio",
+      "G#": "Sol♯ mixolidio",
+      "Ab": "La♭ mixolidio",
+      "A": "La mixolidio",
+      "Bb": "Si♭ mixolidio",
+      "B": "Si mixolidio"
+    },
+    "locrian": {
+      "C": "Do locrio",
+      "C#": "Do♯ locrio",
+      "D": "Re locrio",
+      "D#": "Re♯ locrio",
+      "E": "Mi locrio",
+      "F": "Fa locrio",
+      "F#": "Fa♯ locrio",
+      "G": "Sol locrio",
+      "G#": "Sol♯ locrio",
+      "A": "La locrio",
+      "A#": "La♯ locrio",
+      "Bb": "Si♭ locrio",
+      "B": "Si locrio"
     }
   },
   "chords": "Acorde para poner",
@@ -68,7 +150,24 @@
     "iv": "iv",
     "v": "v",
     "VI": "VI",
-    "VII": "VII"
+    "VII": "VII",
+    "II": "II",
+    "vi°": "vi°",
+    "v°": "v°",
+    "iv°": "iv°",
+    "iii°": "iii°",
+    "i°": "i°",
+    "vii": "vii"
+  },
+  "famous": "Progresiones famosas",
+  "pickFamous": "Rellenar con…",
+  "famousProgressions": {
+    "pop": "Pop (I–V–vi–IV)",
+    "twoFiveOne": "Jazz (ii–V–I)",
+    "fifties": "Años 50 (I–vi–IV–V)",
+    "blues": "Cadencia de blues (I–IV–I–V)",
+    "canon": "Canon (I–V–vi–iii–IV–I–IV–V)",
+    "modal": "Cadencia modal (i–IV–i)"
   },
   "grid": "Progresión de acordes",
   "bar": "Compás",

@@ -1,20 +1,27 @@
+import { MODES } from './chords';
 import type { ChordNote, Mode } from './chords';
 
 /** A key by music's names, as `set-key` saves it, like `{ tonic: 'F#', mode: 'minor' }`. */
 export type Key = { tonic: string; mode: Mode };
 
-// The keys with at most 7 sharps or flats, so every note has a plain spelling.
+// The keys with at most 7 sharps or flats, so every note has a plain spelling, whose tonic
+// `set-key` can name: so E♯ phrygian, F♭ lydian and B♯ and E♯ locrian are left out.
 const TONICS_OF_MODE: Record<Mode, readonly string[]> = {
   major: ['C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B', 'Cb'],
   minor: ['C', 'C#', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'Ab', 'A', 'A#', 'Bb', 'B'],
+  dorian: ['C', 'C#', 'Db', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'Ab', 'A', 'Bb', 'B'],
+  phrygian: ['C', 'C#', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'Bb', 'B'],
+  lydian: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B', 'Cb'],
+  mixolydian: ['C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'G#', 'Ab', 'A', 'Bb', 'B'],
+  locrian: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'Bb', 'B'],
 };
 
 function keysOf(mode: Mode): Key[] {
   return TONICS_OF_MODE[mode].map((tonic) => ({ tonic, mode }));
 }
 
-/** Every key the tool offers: the major keys, then the minor keys. */
-export const KEYS: readonly Key[] = [...keysOf('major'), ...keysOf('minor')];
+/** Every key the tool offers: the major keys, then the minor keys, then each other mode's. */
+export const KEYS: readonly Key[] = MODES.flatMap(keysOf);
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 // Semitones above C of each letter, in the same order.

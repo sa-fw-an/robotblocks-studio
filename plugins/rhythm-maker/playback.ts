@@ -1,7 +1,7 @@
 import { fractionToNumber, makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
-import { cellStarts } from './rulers';
+import { cellStarts, isDrumRuler } from './rulers';
 import type { Ruler } from './rulers';
 
 // The preview plays at the project's tempo, in quarter notes a minute: 4 of them make a whole note.
@@ -10,6 +10,8 @@ const SECONDS_PER_MINUTE = 60;
 const MILLISECONDS_PER_SECOND = 1000;
 const VOLUME = 50;
 const CHANNEL = 'rhythm-maker';
+// An instrument ruler plays middle C, as its saved notes do, in equal temperament from A4 = 440 Hz.
+const MIDDLE_C_HZ = 261.6256;
 
 /** Something the preview does at a moment, in seconds from the start of a pass. */
 type Moment = { seconds: number; happen: () => void };
@@ -33,12 +35,14 @@ export function wholeNotesIn(seconds: number, bpm: number): number {
   return seconds / secondsPerWholeNote(bpm);
 }
 
-/** Plays the drum once now, for this long. */
-export function hitDrum(sound: SoundService, drum: string, seconds: number): void {
-  sound.hitNow({ channel: CHANNEL, instrument: `drums.${drum}`, length: seconds, volume: VOLUME });
+/** Plays the ruler's sound once now, for this long: a drum's hit, or an instrument's middle C. */
+export function playRulerSound(sound: SoundService, ruler: Ruler, seconds: number): void {
+  const played = { channel: CHANNEL, instrument: ruler.sound, length: seconds, volume: VOLUME };
+  if (isDrumRuler(ruler)) sound.hitNow(played);
+  else sound.playNow({ ...played, hz: MIDDLE_C_HZ });
 }
 
-// Each piece lights up and plays its drum unless it is a rest.
+// Each piece lights up and plays its sound unless it is a rest.
 function passMoments(
   sound: SoundService,
   ruler: Ruler,
@@ -50,7 +54,7 @@ function passMoments(
     seconds: starts[index] ?? 0,
     happen: () => {
       showPiece(index);
-      if (!cell.isRest) hitDrum(sound, ruler.drum, secondsOf(cell.value, bpm));
+      if (!cell.isRest) playRulerSound(sound, ruler, secondsOf(cell.value, bpm));
     },
   }));
 }

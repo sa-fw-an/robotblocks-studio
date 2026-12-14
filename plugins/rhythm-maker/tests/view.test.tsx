@@ -14,15 +14,17 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function showRhythmMaker(bpm?: number, saved?: PlainValue) {
+async function showRhythmMaker(bpm?: number, saved?: PlainValue, oldSaved?: PlainValue) {
   const started = await startRhythmMaker(undefined, bpm);
   const unsavedWork: boolean[] = [];
   const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
     mode: 'floating',
-    saved,
-    save: (value) => kept.push(value),
+    saved: oldSaved,
+    save: () => undefined,
+    savedWork: saved,
+    saveWork: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -63,6 +65,25 @@ test('the rulers are remembered: closing the window and opening it again brings 
   await showRhythmMaker(undefined, kept.at(-1));
 
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
+});
+
+test('rulers kept by v0.8.9, in its one tool-wide setting, come back for their tool block', async () => {
+  const halves = [
+    { value: '1/2', isRest: false },
+    { value: '1/2', isRest: false },
+  ];
+  const wholeKick = [{ value: '1', isRest: false }];
+  const old = {
+    from: '',
+    rulers: [
+      { drum: 'snare', cells: halves },
+      { drum: 'kick', cells: wholeKick },
+    ],
+  };
+
+  await showRhythmMaker(undefined, undefined, old);
+
+  expect(pieceNames().slice(0, 2)).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
 });
 
 test('Rest silences a piece, Join ties it to the next, and Undo takes each change back', async () => {

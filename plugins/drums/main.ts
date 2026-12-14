@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import playDrumBlock from './blocks/play-drum';
 import setDrumBlock from './blocks/set-drum';
+import mapPitchToDrumBlock from './blocks/map-pitch-to-drum';
 import playEffectBlock from './blocks/play-effect';
 import playNoiseBlock from './blocks/play-noise';
 import setDrumVolumeBlock from './blocks/set-drum-volume';
@@ -57,6 +58,7 @@ export default definePlugin({
     playEffectBlock,
     playNoiseBlock,
     setDrumVolumeBlock,
+    mapPitchToDrumBlock,
   ],
   palettes: [{ name: 'drum', color: 'drum', icon: 'cylinder' }],
   templates: DRUMS_TEMPLATES,

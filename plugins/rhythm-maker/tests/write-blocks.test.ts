@@ -18,7 +18,7 @@ const WORDS = { rhythm: 'rhythm', drumAction: '{drum} action' };
 // A snare that plays two 1/4 notes then rests for a 1/2 note, and a kick on each 1/2 note.
 const RULERS: Ruler[] = [
   {
-    drum: 'snare',
+    sound: 'drums.snare',
     cells: [
       { value: QUARTER, isRest: false },
       { value: QUARTER, isRest: false },
@@ -26,7 +26,7 @@ const RULERS: Ruler[] = [
     ],
   },
   {
-    drum: 'kick',
+    sound: 'drums.kick',
     cells: [
       { value: HALF, isRest: false },
       { value: HALF, isRest: false },
@@ -75,7 +75,7 @@ test('pieces in a row with the same length and rest count as one run', () => {
 
 test('merging rulers keeps every place any ruler splits', () => {
   const triplet: Ruler = {
-    drum: 'tom',
+    sound: 'drums.tom',
     cells: Array.from({ length: 3 }, () => ({ value: makeFraction(1, 3), isRest: false })),
   };
   expect(mergedValues([RULERS[1] ?? triplet, triplet])).toEqual([
@@ -88,4 +88,35 @@ test('merging rulers keeps every place any ruler splits', () => {
 
 test('the actions go beside the tool block, or near the corner when no block opened the tool', () => {
   expect(placeFor(makeProject(), undefined)).toEqual({ x: 40, y: 40 });
+});
+
+test('an instrument ruler saves an action holding set-instrument, with middle C notes in its rhythm', () => {
+  const violin: Ruler = { sound: 'sound.violin', cells: [{ value: HALF, isRest: false }] };
+  const step = makeDrumMachineStep(makeProject(), [violin], WORDS, { x: 0, y: 0 });
+  expect(step.changes.slice(0, 4)).toEqual([
+    {
+      kind: 'addBlock',
+      id: 'rm1',
+      block: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+    },
+    {
+      kind: 'addBlock',
+      id: 'rm2',
+      block: { name: 'music.note', slots: { value: '1/2' }, inside: { do: 'rm1' } },
+    },
+    {
+      kind: 'addBlock',
+      id: 'rm3',
+      block: {
+        name: 'music.set-instrument',
+        slots: { instrument: 'sound.violin' },
+        inside: { do: 'rm2' },
+      },
+    },
+    {
+      kind: 'addBlock',
+      id: 'rm4',
+      block: { name: 'logic.action', slots: { name: 'violin action' }, inside: { do: 'rm3' } },
+    },
+  ]);
 });

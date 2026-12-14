@@ -148,3 +148,23 @@ test('with movable do on, the saved note plays the pitch the tool played', async
   const semitones = movableDoSemitones(firstSavedPitch(record.written)) ?? 0;
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
 });
+
+test('the marks are kept: closing the tool and opening it again from its block brings them back', async () => {
+  const record = await showArpeggio();
+  fireEvent.click(cell(2, 7));
+  cleanup();
+
+  await showArpeggio([], 4, record.kept.at(-1));
+
+  expect(isMarked(2, 7)).toBe(true);
+});
+
+test('kept marks are not used once the tool block has another number of steps', async () => {
+  const record = await showArpeggio();
+  fireEvent.click(cell(2, 7));
+  cleanup();
+
+  await showArpeggio([], 6, record.kept.at(-1));
+
+  expect(isMarked(2, 7)).toBe(false);
+});

@@ -1,5 +1,7 @@
 import type { BlockId, Project } from '@rbs/plugin-api';
 import type { FoundBlock } from '../tools/services';
+import { isMode } from './chords';
+import type { Mode } from './chords';
 import { isKey } from './keys';
 import type { Key } from './keys';
 
@@ -20,10 +22,16 @@ export function findSetKey(setup: readonly FoundBlock[]): FoundBlock | undefined
   return setup.find((found) => found.block.name === 'music.set-key');
 }
 
-/** The key of the first `set-key` block inside the tool block: minor when it says minor, else major. */
+// Aeolian is another name for minor. A mode the tool lacks, like a pentatonic one, opens as major.
+function readMode(mode: unknown): Mode {
+  if (mode === 'aeolian') return 'minor';
+  return isMode(mode) ? mode : 'major';
+}
+
+/** The key of the first `set-key` block inside the tool block, in its mode when the tool has it, else major. */
 export function readSetupKey(setup: readonly FoundBlock[]): Key | undefined {
   const slots = findSetKey(setup)?.block.slots;
   const tonic = slots?.key;
-  const mode = slots?.mode === 'minor' ? 'minor' : 'major';
+  const mode = readMode(slots?.mode);
   return typeof tonic === 'string' && isKey(tonic, mode) ? { tonic, mode } : undefined;
 }

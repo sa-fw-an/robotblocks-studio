@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { MusicService } from '../../music/services';
-import { findInstrument } from '../kit';
+import { DRUM_SLOT, findInstrument } from '../kit';
 
 export default defineBlock({
   name: 'play-drum',
@@ -13,7 +13,7 @@ export default defineBlock({
       do: [{ name: 'drums.play-drum' }, { name: 'drums.play-drum', slots: { drum: 'snare' } }],
     },
   },
-  slots: { drum: { type: 'drums.drum', default: 'kick', pickerOptions: { list: 'drums' } } },
+  slots: { drum: DRUM_SLOT },
   belongsInside: ['music.note'],
   *run(ctx, { drum }) {
     const music = ctx.service<MusicService>('music');

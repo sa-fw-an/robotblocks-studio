@@ -77,6 +77,7 @@ test('the blocks are set-tempo at the tempo, then a note for each note, with its
     ],
     120,
     spell,
+    undefined,
   );
 
   expect(blocks).toEqual([
@@ -103,6 +104,7 @@ test('hertz and drum keys write hertz and drum blocks inside their note', () => 
     ],
     90,
     spell,
+    undefined,
   );
 
   expect(blocks[1]?.inside?.do).toEqual([
@@ -118,4 +120,21 @@ test('the computer keys go by their place among the keys shown: A is the first w
   expect(semitoneOfComputerKey('KeyW', keys)).toBe(C4 + 8);
   expect(semitoneOfComputerKey('KeyS', keys)).toBe(C4 + 9);
   expect(semitoneOfComputerKey('Digit1', keys)).toBeUndefined();
+});
+
+test('with an instrument, the notes go inside a set-instrument of it, after set-tempo', () => {
+  const blocks = recordingBlocks([{ keys: [], sixteenths: 4 }], 90, spell, 'sound.violin');
+
+  expect(blocks).toEqual([
+    { name: 'music.set-tempo', slots: { bpm: 90, 'beat-value': '1/4' } },
+    {
+      name: 'music.set-instrument',
+      slots: { instrument: 'sound.violin' },
+      inside: {
+        do: [
+          { name: 'music.note', slots: { value: '1/4' }, inside: { do: [{ name: 'music.rest' }] } },
+        ],
+      },
+    },
+  ]);
 });

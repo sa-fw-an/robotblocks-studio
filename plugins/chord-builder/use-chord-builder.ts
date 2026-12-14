@@ -2,13 +2,17 @@ import { useState } from 'react';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { chordInMode, chordNames } from './chords';
+import { fillWith } from './famous-progressions';
+import type { FamousProgression } from './famous-progressions';
 import type { ChordName } from './chords';
 import { playChord } from './chord-sounds';
 import { writeSetupKey } from './key-step';
 import type { Key } from './keys';
 import {
+  changeBeatsPerBar,
   changeKey,
   emptyBeats,
+  FIRST_BEATS_PER_BAR,
   fitBeats,
   placeChord,
   progressionToSave,
@@ -19,16 +23,20 @@ import { readBarCount, readSetupKey } from './read-setup';
 
 const FIRST_KEY: Key = { tonic: 'C', mode: 'major' };
 
-// The bars come from the tool block. The key comes from a `set-key` inside it (picking a key
+// The bars come from the tool block; the beats in a bar from what this browser kept, else 4. The key comes from a `set-key` inside it (picking a key
 // writes it there), else from what this browser kept, else C major. The chords come from what this browser kept.
 function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
   const project = api.program.read();
   const barCount = readBarCount(project, toolWindow.openedFrom);
   const setup = api.services.get<ToolsService>('tools').listSetup(project, toolWindow.openedFrom);
   const saved = readSavedProgression(toolWindow.saved);
-  const kept = saved ?? { key: FIRST_KEY, beats: emptyBeats(barCount) };
+  const kept = saved ?? {
+    key: FIRST_KEY,
+    beatsPerBar: FIRST_BEATS_PER_BAR,
+    beats: emptyBeats(barCount, FIRST_BEATS_PER_BAR),
+  };
   const started = changeKey(kept, readSetupKey(setup) ?? kept.key);
-  return { ...started, beats: fitBeats(started.beats, barCount) };
+  return { ...started, beats: fitBeats(started.beats, barCount, started.beatsPerBar) };
 }
 
 /** The progression the tool shows, the chord picked to place next, and the changes a person makes. */
@@ -58,6 +66,12 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
       change(changeKey(progression, key));
       writeSetupKey(api, toolWindow.openedFrom, key);
       setPicked(chordInMode(picked, key.mode));
+    },
+    changeBeatsPerBar: (beatsPerBar: number) => {
+      change(changeBeatsPerBar(progression, beatsPerBar));
+    },
+    fill: (famous: FamousProgression) => {
+      change(fillWith(progression, famous));
     },
     clear: () => {
       change({ ...progression, beats: progression.beats.map(() => undefined) });
