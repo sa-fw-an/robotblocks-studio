@@ -46,7 +46,7 @@ function remove(parts: PlanetParts, request: RouteRequest): Reply {
 
 // Each IP address counts once per project, so one person can't hide a project alone.
 function report(parts: PlanetParts, request: RouteRequest): Reply {
-  if (!parts.reportLimit.isAllowed(request.callerAddress, Date.now())) return TOO_MANY;
+  if (!parts.mayReport(request.callerAddress)) return TOO_MANY;
   const id = idOf(request);
   if (findVisibleProject(parts.database, id) === undefined) return NOT_FOUND;
   const reports = addReport(parts.database, id, hashText(request.callerAddress));

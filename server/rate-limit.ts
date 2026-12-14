@@ -1,22 +1,30 @@
-/** Counts the calls from each IP address in a window of time. */
-export type RateLimit = {
-  /** True when this IP address may make one more call now, and counts the call. False when it made too many. */
-  isAllowed(ip: string, nowMs: number): boolean;
-};
+/** At most `most` calls from one caller in any `windowMs` milliseconds. */
+export type RateRule = { most: number; windowMs: number };
 
-/** A rate limit of at most `most` calls from one IP address in each window of `windowMs` milliseconds. */
-export function makeRateLimit(most: number, windowMs: number): RateLimit {
-  const windows = new Map<string, { startMs: number; count: number }>();
-  return {
-    isAllowed(ip, nowMs) {
-      const window = windows.get(ip);
-      if (window === undefined || nowMs - window.startMs >= windowMs) {
-        windows.set(ip, { startMs: nowMs, count: 1 });
-        return true;
-      }
-      if (window.count >= most) return false;
-      window.count += 1;
-      return true;
-    },
+/** Says whether a caller may make one more call now, and counts it when they may. */
+export type IsAllowed = (callerAddress: string) => boolean;
+
+// A caller with no call in the window is forgotten, so the list doesn't grow with every caller ever seen.
+function forgetQuietCallers(callTimes: Map<string, number[]>, time: number, windowMs: number) {
+  for (const [caller, times] of callTimes) {
+    if (times.every((at) => at <= time - windowMs)) callTimes.delete(caller);
+  }
+}
+
+/** Counts each caller's calls in the last window, for routes anyone can call. `callTimes` holds each
+ * caller's call times; a test may hand in its own to see who is kept. */
+export function makeRateLimit(
+  rule: RateRule,
+  now: () => number,
+  callTimes = new Map<string, number[]>(),
+): IsAllowed {
+  return (callerAddress) => {
+    const time = now();
+    const recent = (callTimes.get(callerAddress) ?? []).filter((at) => at > time - rule.windowMs);
+    const isAllowed = recent.length < rule.most;
+    if (isAllowed) recent.push(time);
+    callTimes.set(callerAddress, recent);
+    forgetQuietCallers(callTimes, time, rule.windowMs);
+    return isAllowed;
   };
 }

@@ -1,13 +1,13 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { Reply } from '../json.ts';
-import type { RateLimit } from '../rate-limit.ts';
+import type { IsAllowed } from '../rate-limit.ts';
 import type { RouteRequest } from '../routes.ts';
 
 /** What every Planet route shares: the database, the rate limits, and the admin key (empty when none is set). */
 export type PlanetParts = {
   database: DatabaseSync;
-  publishLimit: RateLimit;
-  reportLimit: RateLimit;
+  mayPublish: IsAllowed;
+  mayReport: IsAllowed;
   adminKey: string;
 };
 

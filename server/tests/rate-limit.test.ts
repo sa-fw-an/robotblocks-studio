@@ -1,9 +1,11 @@
 import { expect, test } from 'vitest';
-import { makeRateLimit } from '../ai/rate-limit.ts';
+import { makeRateLimit } from '../rate-limit.ts';
 
-test('a caller may ask 10 times a minute, then must wait', () => {
+const TEN_A_MINUTE = { most: 10, windowMs: 60_000 };
+
+test('a caller may call as often as the rule says, then must wait', () => {
   let time = 0;
-  const isAllowed = makeRateLimit(() => time);
+  const isAllowed = makeRateLimit(TEN_A_MINUTE, () => time);
 
   const firstTen = Array.from({ length: 10 }, () => isAllowed('10.0.0.1'));
 
@@ -14,20 +16,20 @@ test('a caller may ask 10 times a minute, then must wait', () => {
 });
 
 test('each caller has a limit of their own', () => {
-  const isAllowed = makeRateLimit(() => 0);
-  for (let ask = 0; ask < 10; ask += 1) isAllowed('10.0.0.1');
+  const isAllowed = makeRateLimit(TEN_A_MINUTE, () => 0);
+  for (let call = 0; call < 10; call += 1) isAllowed('10.0.0.1');
 
   expect(isAllowed('10.0.0.2')).toBe(true);
 });
 
-test('a caller with no ask in the last minute is forgotten', () => {
+test('a caller with no call in the window is forgotten', () => {
   let time = 0;
-  const askTimes = new Map<string, number[]>();
-  const isAllowed = makeRateLimit(() => time, askTimes);
+  const callTimes = new Map<string, number[]>();
+  const isAllowed = makeRateLimit(TEN_A_MINUTE, () => time, callTimes);
   isAllowed('10.0.0.1');
 
   time = 60_001;
   isAllowed('10.0.0.2');
 
-  expect([...askTimes.keys()]).toEqual(['10.0.0.2']);
+  expect([...callTimes.keys()]).toEqual(['10.0.0.2']);
 });
