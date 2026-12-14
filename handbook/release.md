@@ -32,7 +32,7 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
    All must pass. Don't release with a failing test.
 
-3. Make a release branch and set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
+3. Make a release branch and change only `version` in `apps/studio/package.json`. Saved projects and **Help › About** read the number from there.
 
    ```sh
    git switch -c release/0.8.8
@@ -52,6 +52,17 @@ Only maintainers make releases. A release is a version number and a git tag on `
    git tag -a v0.8.8 -m "v0.8.8: one line about what this release brings"
    git push origin v0.8.8
    ```
+
+7. Bring `develop` up to date with `main`, so the next round of work starts from the release. This pushes to `develop` directly, so only a repo admin can do it:
+
+   ```sh
+   git switch develop
+   git pull
+   git merge --ff-only origin/main
+   git push
+   ```
+
+   Right after a release this only moves `develop` forward, so both branches point at the same commit.
 
 ## While you work, and before a release
 

@@ -16,10 +16,10 @@ There are no servers, databases, paid services or secret keys. GitHub Actions an
 ## Give someone control
 
 1. **Add them to the repo.** GitHub **Settings › Collaborators › Add people**. They can then open pull requests and merge them once CI passes.
-2. **Make them an admin** if they should change settings, rules and Pages too. In a personal repo, move the repo to an organisation first (step 3), because only organisations have the admin role.
+2. **Make them an admin** if they should change settings, rules and Pages too. A personal repo has no admin role to give, so first move it into a GitHub organisation, then make them an admin there.
 3. **Or move the repo to them.** GitHub **Settings › General › Transfer ownership**. Issues, pull requests, stars and history move with it, and GitHub sends visitors from the old address to the new one.
 
-The branch rules let the repo admins skip them. After a move, check **Settings › Rules** lists the new owner's role.
+The branch rules let the repo admins skip them. After a move, check that **Settings › Rules › Rulesets** still lets the new owner skip them.
 
 ## Keep the app online after a move
 
@@ -43,7 +43,7 @@ What needs a person:
 
 - merging pull requests and making releases;
 - renewing the domain, if the app uses one;
-- updating dependencies when they get old.
+- updating dependencies when they get old: `pnpm outdated` lists them. Update a few at a time in a pull request, and run every check and the browser tests.
 
 ## Where to read next
 
