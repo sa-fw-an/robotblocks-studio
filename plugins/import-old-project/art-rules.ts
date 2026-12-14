@@ -34,9 +34,6 @@ export const ART_RULES: Readonly<Record<string, BlockRule>> = {
   shade: { name: 'turtle.shade', isValue: true },
   grey: { name: 'turtle.grey', isValue: true },
   pensize: { name: 'turtle.pen-size', isValue: true },
-  getred: { name: 'turtle.pen-red', isValue: true },
-  getgreen: { name: 'turtle.pen-green', isValue: true },
-  getblue: { name: 'turtle.pen-blue', isValue: true },
   // The old white and black blocks set the shade, as their macros do.
   white: { name: 'turtle.set-shade', fixed: { shade: 100 } },
   black: { name: 'turtle.set-shade', fixed: { shade: 0 } },

@@ -7,11 +7,16 @@ import keyCodeBlock from '../blocks/key-code';
 import mouseDownBlock from '../blocks/mouse-down';
 import mouseXBlock from '../blocks/mouse-x';
 import mouseYBlock from '../blocks/mouse-y';
+import pixelBlueBlock from '../blocks/pixel-blue';
 import pixelColorBlock from '../blocks/pixel-color';
+import pixelGreenBlock from '../blocks/pixel-green';
+import pixelRedBlock from '../blocks/pixel-red';
 import timeBlock from '../blocks/time';
 import { answerQuestion, findSensorState, firstQuestion } from '../sensor-state';
 import { makeFakeCtx, runBlock } from './fake-ctx';
 import { startSensors } from './start-sensors';
+
+const HOME = { x: 0, y: 0 };
 
 async function startBlocks(threadMemory = {}) {
   const world = await startSensors();
@@ -107,6 +112,15 @@ test('pixel colour inside as-thread reads under the turtle this thread drives', 
   expect(world.stage.readAt).toEqual([{ x: -30, y: 20 }]);
 });
 
+test('pixel red, green and blue give each part of the colour under the turtle, from 0 to 100', async () => {
+  const world = await startBlocks();
+
+  expect(runBlock(pixelRedBlock, world.ctx)).toBe(100);
+  expect(runBlock(pixelGreenBlock, world.ctx)).toBe(50);
+  expect(runBlock(pixelBlueBlock, world.ctx)).toBe(0);
+  expect(world.stage.readAt).toEqual([HOME, HOME, HOME]);
+});
+
 test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
   const memory = { answer: 0 };
   const world = await startBlocks(memory);
@@ -167,6 +181,7 @@ test('"Headless renders: sensors give defaults": no key, no pointer, and the ans
   expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
   expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
   expect(runBlock(pixelColorBlock, world.ctx)).toBe(0);
+  expect(runBlock(pixelRedBlock, world.ctx)).toBe(0);
   expect(runBlock(answerBlock, world.ctx)).toBe(0);
 });
 
