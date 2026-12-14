@@ -85,13 +85,9 @@ function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
     const place = { project: project.id, from: openedFrom ?? '' };
     const setup = readSetup(project, openedFrom, optional);
     const restored = restoreGrid(toolWindow.saved, place, setup);
-    return { place, setup, grid: restored, isRestored: restored !== setup };
+    return { place, setup, grid: restored };
   });
   const [grid, setGrid] = useState(first.grid);
-  // A kept grid is only in this browser, and only the newest are kept: closing asks first.
-  useEffect(() => {
-    if (first.isRestored) toolWindow.setUnsavedWork(true);
-  }, []);
   useEffect(() => {
     toolWindow.save(gridToSave(toolWindow.saved, first.place, grid, first.setup));
   }, [grid]);
