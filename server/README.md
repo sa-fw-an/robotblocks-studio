@@ -56,10 +56,10 @@ It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DAT
 
 | Route | What |
 |---|---|
-| `POST /planet/publish` | Body: `title`, `description`, `tags` (up to 5 short words), `project` (the project JSON) and `thumbnail` (a small PNG as a data URL, or `null`). Answers 201 `{ id, ownerKey }`. |
+| `POST /planet/publish` | Body: `title`, `description`, `tags` (up to 5 short words), `file` (the project's save file, as base64, up to 3 MB) and `thumbnail` (a small PNG as a data URL, or `null`). Answers 201 `{ id, ownerKey }`. |
 | `POST /planet/remix?id=` | Like publish, for a changed copy of project `id`. The new project records `remixedFrom`. |
-| `GET /planet/projects` | One page of 12, as `{ projects, hasMore }`, without the projects themselves. Query: `text` (words in the title or description), `tag`, `order` (`newest` or `remixed`) and `page`. |
-| `GET /planet/project?id=` | One project, with its `project` JSON. |
+| `GET /planet/projects` | One page of 12, as `{ projects, hasMore }`, without the save files. Query: `text` (words in the title or description), `tag`, `order` (`newest` or `remixed`) and `page`. |
+| `GET /planet/project?id=` | One project, with its save `file` as base64. |
 | `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
 | `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
 | `POST /planet/report?id=` | Counts a report, once per IP address. After 3 reports the project is hidden. |

@@ -1,4 +1,4 @@
-import type { JsonValue, Reply } from '../json.ts';
+import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 import type { Feature, Request } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
@@ -76,9 +76,8 @@ function list(parts: PlanetParts, request: Request): Reply {
 function getOne(parts: PlanetParts, request: Request): Reply {
   const found = findVisibleProject(parts.database, idOf(request));
   if (found === undefined) return NOT_FOUND;
-  // This server wrote the text with JSON.stringify, so it reads back as JSON.
-  const project = JSON.parse(found.project) as JsonValue;
-  return { status: 200, body: { ...found.summary, project } };
+  const file = Buffer.from(found.file).toString('base64');
+  return { status: 200, body: { ...found.summary, file } };
 }
 
 /** Sharing projects: publish, list and search, open one, remix, and the owner's and admin's changes. On when `PLANET=on`. */

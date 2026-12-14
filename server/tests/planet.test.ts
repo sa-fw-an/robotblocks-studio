@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { planet } from '../routes/planet.ts';
-import { ENTRY, PROJECT, call, publish, startPlanet } from './planet-setup.ts';
+import { ENTRY, SAVE_FILE, call, publish, startPlanet } from './planet-setup.ts';
 
 test('Planet is off until PLANET=on', () => {
   expect(planet.makeRoutes({})).toBeNull();
@@ -18,7 +18,7 @@ test('publish gives back an id and a secret owner key', async () => {
   expect(typeof ownerKey).toBe('string');
 });
 
-test('a published project opens with its words, its tags in lower case, and the project', async () => {
+test('a published project opens with its words, its tags in lower case, and its save file', async () => {
   const routes = startPlanet();
   const { id } = await publish(routes);
 
@@ -33,7 +33,7 @@ test('a published project opens with its words, its tags in lower case, and the 
     thumbnail: ENTRY.thumbnail,
     remixedFrom: null,
     remixes: 0,
-    project: PROJECT,
+    file: SAVE_FILE,
   });
 });
 
@@ -58,8 +58,18 @@ test.each([
   ['a description too long', { ...ENTRY, description: 'a'.repeat(1001) }, 'bad-description'],
   ['too many tags', { ...ENTRY, tags: ['a', 'b', 'c', 'd', 'e', 'f'] }, 'bad-tags'],
   ['a tag with a space', { ...ENTRY, tags: ['two words'] }, 'bad-tags'],
-  ['a project with no blocks', { ...ENTRY, project: { format: 1, stacks: [] } }, 'bad-project'],
-  ['a project that is text', { ...ENTRY, project: 'hello' }, 'bad-project'],
+  ['no save file', { ...ENTRY, file: null }, 'bad-file'],
+  ['a save file that is not base64', { ...ENTRY, file: 'not base64!' }, 'bad-file'],
+  [
+    'a save file that is not a zip',
+    { ...ENTRY, file: Buffer.from('{}').toString('base64') },
+    'bad-file',
+  ],
+  [
+    'a save file too big',
+    { ...ENTRY, file: Buffer.alloc(3_000_001, 0x50).toString('base64') },
+    'bad-file',
+  ],
   ['a JPEG thumbnail', { ...ENTRY, thumbnail: 'data:image/jpeg;base64,AAAA' }, 'bad-thumbnail'],
   [
     'a "PNG" that is not one',
@@ -83,7 +93,7 @@ test('publish takes no thumbnail', async () => {
   expect(reply.status).toBe(201);
 });
 
-test('the list shows the newest first, without the projects themselves', async () => {
+test('the list shows the newest first, without the save files', async () => {
   const routes = startPlanet();
   await publish(routes, 'First');
   await publish(routes, 'Second');
@@ -94,7 +104,7 @@ test('the list shows the newest first, without the projects themselves', async (
     projects: [{ title: 'Second' }, { title: 'First' }],
     hasMore: false,
   });
-  expect(JSON.stringify(reply.body)).not.toContain('"stacks"');
+  expect(JSON.stringify(reply.body)).not.toContain(SAVE_FILE);
 });
 
 test('the list finds words in the title or description', async () => {
