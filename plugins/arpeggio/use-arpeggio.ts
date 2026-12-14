@@ -9,18 +9,14 @@ import { playSound, useArpeggioPlayer } from './use-arpeggio-player';
 /** The grid the tool shows: the notes and steps from its tool block, each step's mark, and the player. */
 export function useArpeggio({ api, toolWindow }: ToolProps) {
   const [setup] = useState(() => readArpeggioSetup(api, toolWindow.openedFrom));
-  // The window keeps the marks, one grid for each tool block in each project, so opening it again brings them back.
-  const [place] = useState(() => ({
-    project: api.program.read().id,
-    from: toolWindow.openedFrom ?? '',
-  }));
+  // The window keeps the marks for its tool block, so opening it again from that block brings them back.
   const [marks, setMarks] = useState<Marks>(
     () =>
-      restoreMarks(toolWindow.saved, place, setup.columnCount) ??
+      restoreMarks(toolWindow.savedWork, setup.columnCount) ??
       Array.from({ length: setup.columnCount }, () => undefined),
   );
   useEffect(() => {
-    toolWindow.save(marksToSave(toolWindow.saved, place, marks));
+    toolWindow.saveWork(marksToSave(marks));
   }, [marks]);
   const player = useArpeggioPlayer(api);
   const change = (changed: Marks) => {

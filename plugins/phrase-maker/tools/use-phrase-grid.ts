@@ -84,19 +84,12 @@ function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
 
 type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlugins };
 
-// The window keeps the grid shown, so closing and opening it again, or reloading the page, brings it back.
+// The window keeps the grid shown for its tool block, so closing and opening it again, or reloading the page, brings it back.
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
-  const { openedFrom } = toolWindow;
-  const [first] = useState(() => {
-    const project = api.program.read();
-    const place = { project: project.id, from: openedFrom ?? '' };
-    const setup = readSetup(project, openedFrom, optional);
-    const restored = restoreGrid(toolWindow.saved, place, setup);
-    return { place, setup, grid: restored };
-  });
-  const [grid, setGrid] = useState(first.grid);
+  const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
+  const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
   useEffect(() => {
-    toolWindow.save(gridToSave(toolWindow.saved, first.place, grid, first.setup));
+    toolWindow.saveWork(gridToSave(grid, setup));
   }, [grid]);
   return { grid, setGrid };
 }

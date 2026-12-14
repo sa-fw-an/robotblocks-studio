@@ -42,8 +42,8 @@ and record them into note blocks.
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
   are added at the end.
 - **Play** plays the notes shown back at the tempo. **Clear** starts again.
-- The tool window keeps the notes shown (`app.toolSaved.music-keyboard.keys`) in this browser,
-  one recording for each tool block in each project, the newest 20 (`saved-notes.ts`). Closing
+- The tool window keeps the notes shown in this browser for its tool block (`toolWindow.saveWork`,
+  one recording for each tool block in each project, the newest 20; `saved-notes.ts`). Closing
   the tool and opening it again from the same block brings them back. They are never kept in the
   project.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,

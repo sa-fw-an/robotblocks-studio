@@ -15,19 +15,15 @@ export function useKeyboardNotes(
   bpm: number,
   instrument: string | undefined,
 ) {
-  // The window keeps the notes, one recording for each tool block in each project, so opening it again brings them back.
-  const [place] = useState(() => ({
-    project: api.program.read().id,
-    from: toolWindow.openedFrom ?? '',
-  }));
-  const [kept, setKept] = useState<RecordedNote[]>(() => restoreNotes(toolWindow.saved, place));
+  // The window keeps the notes for its tool block, so opening it again from that block brings them back.
+  const [kept, setKept] = useState<RecordedNote[]>(() => restoreNotes(toolWindow.savedWork));
   // Told from the press itself, not an effect: the App hands over a new toolWindow each time it draws.
   const recorder = useRecorder(api, instrument, () => {
     toolWindow.setUnsavedWork(true);
   });
   const notes = [...kept, ...recordNotes(recorder.presses, bpm)];
   useEffect(() => {
-    toolWindow.save(notesToSave(toolWindow.saved, place, notes));
+    toolWindow.saveWork(notesToSave(notes));
   }, [kept, recorder.presses, bpm]);
   return {
     recorder,

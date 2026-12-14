@@ -9,6 +9,7 @@ import { ToolBoundary } from './ToolBoundary';
 import { ToolHeader } from './ToolHeader';
 import { toolSavedSetting } from './tool-place';
 import type { ToolMemory, ToolPlace } from './tool-place';
+import { readWork, toolWorkSetting, withWork } from './tool-work';
 import type { OpenTool, ToolStore } from './tool-store';
 import { useToolFrame } from './use-tool-frame';
 import { moveWindow, resizeWindow } from './use-tool-moves';
@@ -37,11 +38,18 @@ type Frame = ReturnType<typeof useToolFrame>;
 function makeToolWindow(props: ToolFrameProps): ToolWindow {
   const { store, userSettings, shown, mode } = props;
   const { tool, openedFrom } = shown.open;
+  const place = { project: shown.api.program.read().id, from: openedFrom ?? '' };
+  const workSetting = toolWorkSetting(tool);
   return {
     openedFrom,
     mode,
     saved: userSettings.read()[toolSavedSetting(tool)],
     save: (value) => void userSettings.change(toolSavedSetting(tool), value),
+    savedWork: readWork(userSettings.read()[workSetting], place),
+    saveWork: (value) => {
+      const stored = userSettings.read()[workSetting];
+      void userSettings.change(workSetting, withWork(stored, place, value));
+    },
     setUnsavedWork: (hasUnsavedWork) => {
       store.setUnsavedWork(tool, hasUnsavedWork);
     },

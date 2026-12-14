@@ -3,28 +3,12 @@ import type { PlainValue } from '@rbs/plugin-api';
 import type { RecordedNote } from './recording';
 import type { ToolKey } from './tool-keys';
 
-/** Where a kept recording belongs: a project, and the tool block in it, or '' when the window opened from Settings. */
-export type NotesPlace = { project: string; from: string };
-
-// Only the newest are kept, so the setting stays small.
-const KEPT_RECORDINGS = 20;
-
-function isAt(kept: PlainValue, place: NotesPlace): boolean {
-  return isPlainObject(kept) && kept.project === place.project && kept.from === place.from;
-}
-
-/** The recorded notes the window keeps until it opens again: this place's first, in place of the ones kept before for it. */
-export function notesToSave(
-  saved: PlainValue | undefined,
-  place: NotesPlace,
-  notes: readonly RecordedNote[],
-): PlainValue {
-  const others = isList(saved) ? saved.filter((kept) => !isAt(kept, place)) : [];
-  const kept = notes.map((note) => ({
+/** The recorded notes as the tool window keeps them for its tool block until it opens again. */
+export function notesToSave(notes: readonly RecordedNote[]): PlainValue {
+  return notes.map((note) => ({
     keys: note.keys.map((key) => ({ ...key })),
     sixteenths: note.sixteenths,
   }));
-  return [{ ...place, notes: kept }, ...others].slice(0, KEPT_RECORDINGS);
 }
 
 function isWholeAbove0(value: PlainValue | undefined): value is number {
@@ -50,10 +34,9 @@ function readNote(kept: PlainValue): RecordedNote | undefined {
   return { keys, sixteenths: kept.sixteenths };
 }
 
-/** The notes kept for this place, when every one of them reads back; else none. */
-export function restoreNotes(saved: PlainValue | undefined, place: NotesPlace): RecordedNote[] {
-  const kept = isList(saved) ? saved.find((recording) => isAt(recording, place)) : undefined;
-  if (!isPlainObject(kept) || !isList(kept.notes)) return [];
-  const notes = kept.notes.map(readNote);
+/** The kept notes, when every one of them reads back; else none. */
+export function restoreNotes(kept: PlainValue | undefined): RecordedNote[] {
+  if (!isList(kept)) return [];
+  const notes = kept.map(readNote);
   return notes.every((note) => note !== undefined) ? notes : [];
 }

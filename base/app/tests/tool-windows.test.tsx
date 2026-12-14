@@ -11,7 +11,7 @@ afterEach(() => {
 });
 
 // The net tool's words, as its text file would hold them.
-const NET_WORDS = { start: 'Start a grid', done: 'Done' };
+const NET_WORDS = { start: 'Start a grid', done: 'Done', keep: 'Keep a knot' };
 
 // A tool that shows what its window told it, and can mark unsaved work or close itself.
 function NetView({ api, toolWindow }: ToolProps) {
@@ -19,6 +19,15 @@ function NetView({ api, toolWindow }: ToolProps) {
     <div>
       <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}, ${toolWindow.mode}`}</p>
       <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
+      <p>{`kept ${toolWindow.savedWork === undefined ? 'nothing' : JSON.stringify(toolWindow.savedWork)}`}</p>
+      <button
+        type="button"
+        onClick={() => {
+          toolWindow.saveWork('knot');
+        }}
+      >
+        {NET_WORDS.keep}
+      </button>
       <button
         type="button"
         onClick={() => {
@@ -212,4 +221,18 @@ test('"sheets on phone": on a phone a tool is a full-screen sheet, and only the 
   expect(net.dataset.mode).toBe('sheet');
   expect(net.hidden).toBe(true);
   expect(screen.getByRole('dialog', { name: 'Crab' }).hidden).toBe(false);
+});
+
+test('a tool keeps its work for the tool block that opened it, and gets it back only from that block', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net', 'b7');
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.keep }));
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
+
+  shown.open('sea.net', 'b8');
+  expect(screen.getByText('kept nothing')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
+  shown.open('sea.net', 'b7');
+
+  expect(screen.getByText('kept "knot"')).toBeTruthy();
 });

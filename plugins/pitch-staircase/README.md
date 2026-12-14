@@ -27,8 +27,9 @@ gives one stair. Without one there is a single stair at sol 3.
   project's tempo (`music.tempo`), through the `sound` service.
 - **Undo** takes back the last stair added; **Clear** takes back every stair added. The stairs
   from blocks stay.
-- The tool window keeps the stairs added (`app.toolSaved.pitch-staircase.staircase`) in this
-  browser, one staircase for each tool block in each project, the newest 20 (`saved-stairs.ts`).
+- The tool window keeps the stairs added in this browser for its tool block
+  (`toolWindow.saveWork`, one staircase for each tool block in each project, the newest 20;
+  `saved-stairs.ts`).
   Closing the tool and opening it again from the same block brings them back, Undo too, as long
   as each still grows from a stair the block gives. They are never kept in the project.
 - **Save as action** writes a `stair` action (`stair1`, `stair2`… when taken) holding a block

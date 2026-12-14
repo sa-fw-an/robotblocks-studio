@@ -11,19 +11,15 @@ import { playRow, useMatrixPlayer } from './use-matrix-player';
 
 const SCROLL_STYLE: CSSProperties = { overflowX: 'auto' };
 
-// The window keeps the marks, one matrix for each tool block in each project, so opening it again brings them back.
+// The window keeps the marks for its tool block, so opening it again from that block brings them back.
 function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
-  const [place] = useState(() => ({
-    project: api.program.read().id,
-    from: toolWindow.openedFrom ?? '',
-  }));
   const [matrix, setMatrix] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
     const setup = readMatrix(tools.listSetup(api.program.read(), toolWindow.openedFrom));
-    return restoreMarks(toolWindow.saved, place, setup);
+    return restoreMarks(toolWindow.savedWork, setup);
   });
   useEffect(() => {
-    toolWindow.save(marksToSave(toolWindow.saved, place, matrix));
+    toolWindow.saveWork(marksToSave(matrix));
   }, [matrix]);
   return { matrix, setMatrix };
 }

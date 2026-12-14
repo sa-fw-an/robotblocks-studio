@@ -21,8 +21,10 @@ async function showRhythmMaker(bpm?: number, saved?: PlainValue) {
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
     mode: 'floating',
-    saved,
-    save: (value) => kept.push(value),
+    saved: undefined,
+    save: () => undefined,
+    savedWork: saved,
+    saveWork: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };

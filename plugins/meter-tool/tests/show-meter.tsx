@@ -75,6 +75,8 @@ function fakeWindow(record: ToolRecord): ToolWindow {
     openedFrom: 'tool1',
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
