@@ -58,7 +58,14 @@ async function answer(
     response.writeHead(204, headers).end();
     return;
   }
-  writeJson(response, await answerRoute(request, routes), headers);
+  const reply = await answerRoute(request, routes);
+  writeJson(response, reply, headers);
+  // The rest of a too-big body is never read: hang up once the answer is sent.
+  if (reply === TOO_BIG) {
+    response.on('finish', () => {
+      request.destroy();
+    });
+  }
 }
 
 // Any error on the way, like a caller hanging up mid-body, ends here so it can never stop the server.

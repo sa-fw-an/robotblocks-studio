@@ -1,4 +1,5 @@
 import type { Server } from 'node:http';
+import { request as sendRequest } from 'node:http';
 import { connect } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test } from 'vitest';
@@ -120,4 +121,30 @@ test('a caller that hangs up mid-body never stops the server', async () => {
 
   expect(unhandled).toEqual([]);
   expect((await fetch(`${address}/health`)).status).toBe(200);
+});
+
+const OVER_THE_LIMIT = 'x'.repeat(5_000_001);
+
+// Starts a POST, sends this much of its body and never finishes it, then gives the status of the answer.
+function statusForUnfinishedBody(port: number, headers: Record<string, string>, piece: string) {
+  return new Promise<number | undefined>((resolve) => {
+    const options = { port, host: '127.0.0.1', method: 'POST', path: '/echo', headers };
+    const call = sendRequest(options, (answer) => {
+      resolve(answer.statusCode);
+    });
+    call.on('error', () => undefined);
+    call.write(piece);
+  });
+}
+
+test('a body that says it is over 5 MB gets 413 before it is read', async () => {
+  const { port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+
+  expect(await statusForUnfinishedBody(port, { 'content-length': '6000000' }, '{')).toBe(413);
+});
+
+test('a body with no length gets 413 as soon as it passes 5 MB, without waiting for its end', async () => {
+  const { port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+
+  expect(await statusForUnfinishedBody(port, {}, OVER_THE_LIMIT)).toBe(413);
 });
