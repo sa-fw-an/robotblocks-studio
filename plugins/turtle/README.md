@@ -65,6 +65,7 @@ turtles are playing (`playing-turtle.ts`):
   stage's `rise` effect), then leaves the stage. At most three ♪ float over one turtle at once, so
   quick tunes and many turtles stay light.
 
+The ♪ shows where the turtle is as the note starts, before the moves inside the note take it on.
 Both are booked at the note's run time, never on a page timer, so Pause holds them, Step moves them
 on, and a headless render records them for the Stage video and PNG exports. On a screen set to
 reduce motion, the stage brightens the turtle instead and shows no ♪. Music tells the turtle of each

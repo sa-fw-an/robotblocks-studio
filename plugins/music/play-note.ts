@@ -70,9 +70,10 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
     thread.tied.push(note);
     return;
   }
-  player.hearers.tellTimes(player.ctx, note.start, note.end);
   bookSounds(player, note, []);
   sendNotePlayed(player, note);
+  // After the note hearers, so a turtle shows it plays where the note starts, before it books the note's moves.
+  player.hearers.tellTimes(player.ctx, note.start, note.end);
   thread.lastNoteValue = note.noteValue;
   yield* soundThroughNote(player, note);
 }
