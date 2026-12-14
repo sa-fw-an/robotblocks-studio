@@ -24,10 +24,11 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-// No project files here: an opener is never asked, and there is no save file.
+// No project files here: an opener is never asked, and no save file is made or read.
 const NO_FILES: PluginApi['files'] = {
   addOpener: () => () => undefined,
   saveFile: () => Promise.reject(new Error('No save file here')),
+  readFile: () => Promise.reject(new Error('No save file here')),
 };
 
 type FakeApiSetup = {

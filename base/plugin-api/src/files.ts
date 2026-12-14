@@ -1,3 +1,5 @@
+import type { Project } from './project';
+
 /** A file to open, as the user chose or dropped it: its name and its bytes. */
 export type OpenedFile = { name: string; bytes: Uint8Array };
 
@@ -21,10 +23,15 @@ export type FileOpener = {
   open(file: OpenedFile): Promise<OpenerResult>;
 };
 
+/** A save file read without opening it: the checked project, or why it can't be read, like 'damaged' or 'newerFormat'. */
+export type ReadFileResult = { project: Project } | { problem: string };
+
 /** Opening other kinds of files through the app's one Open a file…, and the open project's own save file. */
 export type FilesApi = {
   /** Adds a file opener. Gives back a function that removes it; it is removed anyway when the plugin stops. */
   addOpener(opener: FileOpener): () => void;
   /** The open project's save file, with its added files: the same bytes Save writes. */
   saveFile(): Promise<Uint8Array>;
+  /** Reads save file bytes through the same upgrades and repairs as opening, without opening them. Their added files are kept in this browser, so the project's `assets` can go in with `addAsset` changes. */
+  readFile(bytes: Uint8Array): Promise<ReadFileResult>;
 };
