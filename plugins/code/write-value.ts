@@ -21,8 +21,8 @@ function writeKey(key: string): string {
   return BARE_KEY.test(key) ? key : writeText(key);
 }
 
-// A plain value as JavaScript, like `4`, `'1/4'` or `{ name: 'sol', octave: 4 }`.
-function writeLiteral(value: PlainValue): string {
+/** A plain value as JavaScript, like `4`, `'1/4'` or `{ name: 'sol', octave: 4 }`. */
+export function writeLiteral(value: PlainValue): string {
   if (typeof value === 'string') return writeText(value);
   if (typeof value === 'number' || typeof value === 'boolean') return String(value);
   if (value === null) return 'null';

@@ -6,8 +6,8 @@ import { canWriteStatement, writeArguments } from './write-expression';
 /** One line of the code, and the block it was written from, if any. */
 export type CodeLine = { text: string; block?: BlockId };
 
-// The mark at the start of a line that stands for a block the code can't show.
-const CANT_SHOW_MARK = '// !';
+/** The mark at the start of a line that stands for a block the code can't show. */
+export const CANT_SHOW_MARK = '// !';
 
 const INDENT = '  ';
 const LOOP_NAMES = ['i', 'j', 'k'];

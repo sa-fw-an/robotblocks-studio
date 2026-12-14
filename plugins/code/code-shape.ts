@@ -16,6 +16,8 @@ export type CodeShape = (MethodForm | JavaScriptForm) & {
   mouths: readonly string[];
   // A Start block may only be the top block of a stack.
   isStart?: true;
+  // Nothing goes below an End block, like forever.
+  isEnd?: true;
 };
 
 /** The code shapes of one plugin's blocks, by full name. */

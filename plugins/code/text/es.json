@@ -1,9 +1,31 @@
 {
   "title": "Código",
-  "description": "Muestra tus bloques como código JavaScript.",
+  "description": "Muestra tus bloques como código JavaScript y convierte el código editado de nuevo en bloques.",
   "copy": "Copiar código",
   "copied": "Código copiado.",
   "cantCopy": "El navegador no dejó copiar el código.",
   "noStacks": "Todavía no hay bloques. Añade algunos para ver su código aquí.",
-  "cantShow": "la vista de código todavía no puede mostrar este bloque ni los bloques que tiene dentro."
+  "cantShow": "la vista de código todavía no puede mostrar este bloque ni los bloques que tiene dentro.",
+  "edit": "Editar código",
+  "editLabel": "Código para convertir en bloques",
+  "makeBlocks": "Crear bloques",
+  "cancel": "Cancelar",
+  "madeBlocks": "Los bloques ahora coinciden con el código.",
+  "steps": {
+    "makeBlocks": "Crear bloques desde el código"
+  },
+  "problems": {
+    "cantShow": "La línea {line} representa un bloque que la vista de código no puede mostrar. Borra esa línea o sigue trabajando con los bloques.",
+    "unexpected": "Línea {line}: la vista de código no puede leer «{text}» aquí.",
+    "expected": "Línea {line}: la vista de código esperaba «{text}» aquí.",
+    "endOfCode": "Línea {line}: el código termina demasiado pronto. Comprueba que cada ( y { esté cerrado.",
+    "unknownMethod": "Línea {line}: «mouse.{text}» no es un bloque que la vista de código conozca.",
+    "wrongParts": "Línea {line}: este bloque tiene partes equivocadas. Escríbelo así: {text}",
+    "notCommand": "Línea {line}: este bloque da un valor, así que va dentro de otro bloque, como {text}.",
+    "notValue": "Línea {line}: «mouse.{text}» es un bloque propio, así que no puede ir dentro de ( ).",
+    "startAlone": "Línea {line}: {text} debe ser el único bloque de su async function.",
+    "nothingAfter": "Línea {line}: nada puede ir después de {text}.",
+    "loopName": "Línea {line}: un bucle de repetir debe usar el nombre {text} en los tres lugares.",
+    "tooDeep": "Línea {line}: el código está anidado demasiado hondo para leerlo."
+  }
 }

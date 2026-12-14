@@ -29,16 +29,26 @@ test("each code shape has the real block's slots, defaults and mouths, in the bl
   }
 });
 
-test('only value and yes/no blocks are written as values, and only Start blocks are marked as starts', async () => {
+test('only value and yes/no blocks are written as values, and only Start and End blocks are marked so', async () => {
   const base = await startTestBase(OWNERS);
 
   for (const [fullName, shape] of Object.entries(CODE_SHAPES)) {
     const blockShape = base.programSetup.findBlock(fullName)?.shape;
     const isValue = blockShape === 'value' || blockShape === 'yes-no';
-    expect({ fullName, isValue, isStart: blockShape === 'start' }).toEqual({
+    const isStart = blockShape === 'start';
+    expect({ fullName, isValue, isStart, isEnd: blockShape === 'end' }).toEqual({
       fullName,
       isValue: shape.form === 'value',
       isStart: shape.isStart === true,
+      isEnd: shape.isEnd === true,
     });
   }
+});
+
+test('no two blocks are written with the same method, so code reads back as one block', () => {
+  const methods = Object.values(CODE_SHAPES).flatMap((shape) =>
+    shape.form === 'call' || shape.form === 'value' ? [shape.method] : [],
+  );
+
+  expect(new Set(methods).size).toBe(methods.length);
 });
