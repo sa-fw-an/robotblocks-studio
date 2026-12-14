@@ -1,5 +1,6 @@
 import { fractionToNumber, fractionToText } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
+import { soundName } from '../rulers';
 import type { Ruler, RulerCell } from '../rulers';
 import type { Tapping } from './use-tapping';
 
@@ -36,7 +37,7 @@ export function pieceState(
   return shown.litPiece === piece ? 'playing' : undefined;
 }
 
-/** One ruler: its play button and drum, then its pieces, each a button that splits, joins, rests or taps. */
+/** One ruler: its play button and sound, then its pieces, each a button that splits, joins, rests or taps. */
 export function RulerRow(props: RulerRowProps): ReactNode {
   const { ruler, words } = props;
   const isPlaying = props.litPiece !== undefined;
@@ -48,12 +49,12 @@ export function RulerRow(props: RulerRowProps): ReactNode {
         aria-pressed={isPlaying}
         onClick={props.onPlay}
       >
-        {words(isPlaying ? 'stopRuler' : 'playRuler', { drum: ruler.drum })}
+        {words(isPlaying ? 'stopRuler' : 'playRuler', { drum: soundName(ruler) })}
       </button>
       <div className="rhythm-maker-pieces">
         {ruler.cells.map((cell, piece) => {
           const value = fractionToText(cell.value);
-          const label = { drum: ruler.drum, number: piece + 1, value };
+          const label = { drum: soundName(ruler), number: piece + 1, value };
           return (
             <button
               key={piece}

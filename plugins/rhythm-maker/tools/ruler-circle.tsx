@@ -2,6 +2,7 @@ import { fractionToText } from '@rbs/plugin-api';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { arcPath, pieceTurns, pointAt, ringOf } from '../circle-geometry';
 import type { PieceTurns, Ring } from '../circle-geometry';
+import { soundName } from '../rulers';
 import type { Ruler } from '../rulers';
 import { pieceState } from './ruler-row';
 import type { Words } from './ruler-row';
@@ -51,7 +52,7 @@ function PieceArc({ props, ruler, index, ring, piece, turns }: ArcProps): ReactN
   const cell = ruler.cells[piece];
   if (cell === undefined) return null;
   const value = fractionToText(cell.value);
-  const label = { drum: ruler.drum, number: piece + 1, value };
+  const label = { drum: soundName(ruler), number: piece + 1, value };
   const hasRoom =
     turns.to - turns.from > SMALLEST_LABELLED_TURN &&
     ring.outer - ring.inner > THINNEST_LABELLED_RING;
@@ -127,7 +128,7 @@ export function RulerCircle(props: RulerCircleProps): ReactNode {
               props.onPlay(index, ruler);
             }}
           >
-            {words(props.lit.has(index) ? 'stopRuler' : 'playRuler', { drum: ruler.drum })}
+            {words(props.lit.has(index) ? 'stopRuler' : 'playRuler', { drum: soundName(ruler) })}
           </button>
         ))}
       </div>

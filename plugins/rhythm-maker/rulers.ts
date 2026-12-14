@@ -10,8 +10,20 @@ import type { Fraction } from '@rbs/plugin-api';
 /** One piece of a ruler: how long it lasts, and whether it is silent. */
 export type RulerCell = { value: Fraction; isRest: boolean };
 
-/** One ruler: a drum, by its id like `snare`, and the pieces it is split into. */
-export type Ruler = { drum: string; cells: RulerCell[] };
+/** One ruler: the sound it plays, by full instrument name like `drums.snare` or `sound.violin`, and the pieces it is split into. */
+export type Ruler = { sound: string; cells: RulerCell[] };
+
+const DRUM_START = 'drums.';
+
+/** Whether a ruler plays a drum, which a hit plays, rather than an instrument, which plays a pitch. */
+export function isDrumRuler(ruler: Ruler): boolean {
+  return ruler.sound.startsWith(DRUM_START);
+}
+
+/** The ruler's sound as the tool names it: a drum by its id, like `snare`, an instrument by its short name, like `violin`. */
+export function soundName(ruler: Ruler): string {
+  return ruler.sound.slice(ruler.sound.indexOf('.') + 1);
+}
 
 // Pieces shorter than 1/256 are refused.
 const SHORTEST_BOTTOM = 256;

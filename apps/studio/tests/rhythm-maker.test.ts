@@ -33,14 +33,14 @@ const PROJECT = {
 const QUARTER = makeFraction(1, 4);
 const RULERS: Ruler[] = [
   {
-    drum: 'snare',
+    sound: 'drums.snare',
     cells: [
       { value: QUARTER, isRest: false },
       { value: QUARTER, isRest: false },
       { value: makeFraction(1, 2), isRest: true },
     ],
   },
-  { drum: 'kick', cells: [{ value: makeFraction(1, 1), isRest: false }] },
+  { sound: 'drums.kick', cells: [{ value: makeFraction(1, 1), isRest: false }] },
 ];
 const WORDS = { rhythm: 'rhythm', drumAction: '{drum} action' };
 
