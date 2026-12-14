@@ -143,3 +143,22 @@ test('an old clamp of a number becomes our keep-between, with the value, low and
     slots: { value: 150, low: 0, high: 100 },
   });
 });
+
+test('the old red, green and blue blocks read the pixel under the turtle, as they did', async () => {
+  const blocks = [
+    [0, ['print', {}], 0, 0, [null, 1, 2]],
+    [1, ['getred', {}], 0, 0, [0]],
+    [2, ['print', {}], 0, 0, [0, 3, 4]],
+    [3, ['getgreen', {}], 0, 0, [2]],
+    [4, ['print', {}], 0, 0, [2, 5, null]],
+    [5, ['getblue', {}], 0, 0, [4]],
+  ];
+
+  const { project } = await openAsProject('pixels.tb', JSON.stringify(blocks));
+
+  expect([project.blocks.b1, project.blocks.b3, project.blocks.b5]).toEqual([
+    { name: 'sensors.pixel-red' },
+    { name: 'sensors.pixel-green' },
+    { name: 'sensors.pixel-blue' },
+  ]);
+});

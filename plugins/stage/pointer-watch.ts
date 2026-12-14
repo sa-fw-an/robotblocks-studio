@@ -1,5 +1,5 @@
 import type { StagePoint } from './services';
-import { movePointer, pressPointer } from './stage-pointer';
+import { leavePointer, movePointer, pressPointer } from './stage-pointer';
 import type { Pixel, StagePointer } from './stage-pointer';
 import type { StagePicture } from './stage-picture';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
@@ -59,8 +59,7 @@ export function watchPointer({ holder, drawing, picture, pointer }: PointerParts
     pressPointer(pointer, picture, pointAt(event), false);
   };
   const onLeave = () => {
-    pointer.isDown = false;
-    movePointer(pointer, picture, undefined);
+    leavePointer(pointer);
   };
   holder.addEventListener('pointermove', onMove);
   holder.addEventListener('pointerdown', onDown);
