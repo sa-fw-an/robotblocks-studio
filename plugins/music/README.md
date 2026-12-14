@@ -29,6 +29,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
 - **Settings:** tempo, meter, key (18 keys), mode (43 modes, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`), custom octave (the ratio the custom temperament repeats at, `2/1` unless changed).
 - **Status:** each thread's `tempo`, `meter`, `key`, `instrument`, `volume`, `wholeNotesPlayed` and `lastPitch` are listed in `showInStatus`, so the Status tool shows them.
+- **Block menu items:** **Mute** and **Solo** on a `logic.start` block, each ticked while it is on. A muted stack's notes and drums make no sound; while any Start is soloed, only soloed stacks sound. Drawing, logic and `music.notePlayed` carry on. The choice is saved as music's plugin data, `{ muted, soloed }`, two lists of Start block ids, and is read at each note, so it changes a stack that is playing.
 - **Upgrades:** version 2 turns an old `tuplet` (notes in the time of) into `multiply-note-value`, which is what it did.
 
 ## How tuning works
@@ -56,6 +57,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 - **Inside a `tie` or a `tuplet`, only the notes keep time.** Each has to see all its notes before it can join or fit them, so it collects its notes first and books them when its mouth ends. While the mouth runs, the thread's time stays at the start. Anything else inside, like a turtle drawing or a print, happens at the start, not beside the note it sits next to. Keep drawing blocks outside a tie or tuplet.
 - **`backward` turns over only the blocks directly inside it.** A `repeat` inside runs its own blocks forwards.
+- **Mute and Solo silence only what music books.** A sound file played by the media plugin still sounds, and the Start shows no sign that it is muted or soloed: only the ticks in its menu do.
 - **`note-seconds` is not changed by the rhythm Holders** (`skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
 
 ## Staff grids

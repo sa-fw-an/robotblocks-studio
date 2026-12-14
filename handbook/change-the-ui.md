@@ -57,7 +57,7 @@ blockMenuItems: [
 ],
 ```
 
-`label` is a full text key. `icon` names one of the base's icons.
+`label` is a full text key. `icon` names one of the base's icons. See `plugins/music/stack-sound.ts` for a real one.
 
 ## Words
 

@@ -1070,5 +1070,9 @@
     "label": "instrumento",
     "slots": { "value": "instrumento" },
     "help": "Un instrumento, como el piano."
+  },
+  "menu": {
+    "muted": "Silenciar",
+    "soloed": "Solo"
   }
 }
