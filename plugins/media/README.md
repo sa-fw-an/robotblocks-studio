@@ -24,6 +24,7 @@ A toolbar button, "Add a picture, sound or data file…", picks a file, keeps it
 - `stage`: `stage` to show pictures and draw text, `stage.sprites` to find the turtle and dress it.
 - Optional: `sound`, to play sound files. With it off, `play-sound-file` stops with a kind error.
 - Optional: `music`, so `speak` keeps quiet in a stack that music's Mute or Solo silences.
+- Optional: `turtle`, whose `drivenStack` says which turtle `avatar` and `show` use, so inside ensemble's `as-thread` they use the named turtle.
 
 ## Value types
 

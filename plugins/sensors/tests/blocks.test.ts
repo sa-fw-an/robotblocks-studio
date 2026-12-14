@@ -86,6 +86,27 @@ test('pixel colour in an action run for a stack reads under that stack’s turtl
   expect(world.stage.readAt).toEqual([{ x: 100, y: 50 }]);
 });
 
+test('pixel colour inside as-thread reads under the turtle this thread drives', async () => {
+  const world = await startBlocks();
+  world.stage.sprites.set('turtle.s2', {
+    image: 'turtle.svg',
+    at: { x: -30, y: 20 },
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  });
+  const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
+  const services = {
+    sensors: world.sensors,
+    'stage.sprites': sprites,
+    turtle: { drivenStack: () => 's2' },
+  };
+
+  runBlock(pixelColorBlock, makeFakeCtx(services));
+
+  expect(world.stage.readAt).toEqual([{ x: -30, y: 20 }]);
+});
+
 test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
   const memory = { answer: 0 };
   const world = await startBlocks(memory);

@@ -8,5 +8,5 @@ export default {
   description: 'media.description',
   icon: 'image',
   needs: ['stage'],
-  optionalNeeds: ['sound', 'music'],
+  optionalNeeds: ['sound', 'music', 'turtle'],
 } satisfies PluginInfo;

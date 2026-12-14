@@ -1,12 +1,18 @@
-import type { BlockCtx } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 import type { StageSprite, StageSpritesService } from '../stage/services';
+import type { TurtleService } from '../turtle/services';
 
 // A turtle that hasn't moved yet is at home, facing up.
 const HOME = { at: { x: 0, y: 0 }, heading: 0 };
 
-/** The sprite id of this thread's turtle: `turtle.` and its home stack's top block id. */
+/** The stack whose turtle this thread drives: its home stack, unless `as-thread` lent it another. */
+function drivenStack(ctx: BlockCtx): BlockId {
+  return ctx.service<TurtleService | undefined>('turtle')?.drivenStack(ctx) ?? ctx.thread.home;
+}
+
+/** The sprite id of the turtle this thread drives: `turtle.` and that stack's top block id. */
 export function turtleSpriteId(ctx: BlockCtx): string {
-  return `turtle.${ctx.thread.home}`;
+  return `turtle.${drivenStack(ctx)}`;
 }
 
 /** Where this thread's turtle is and which way it faces, as the stage last booked it. */
