@@ -109,6 +109,13 @@ export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
   changed(picture);
 }
 
+/** Stop: a line still growing never got its whole line booked, so it goes, and the picture shows only what was drawn. */
+export function dropGrowingLines(picture: StagePicture): void {
+  if (picture.growing.size === 0) return;
+  picture.growing.clear();
+  changed(picture);
+}
+
 export function setBackground(picture: StagePicture, color: StageColor | undefined): void {
   picture.background = color;
   changedBackdrop(picture);

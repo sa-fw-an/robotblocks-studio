@@ -77,6 +77,16 @@ test("a growing line shows apart from the drawing until its owner's next line ta
   expect(world.stage.picture.growing.size).toBe(0);
 });
 
+test('Stop drops a line still growing, so the picture shows only what was drawn', async () => {
+  const world = await startStageWorld();
+  world.service.draw(0, { ...LINE, owner: 's1', isGrowing: true });
+  world.showBooked();
+
+  world.pressStop();
+
+  expect(world.stage.picture.growing.size).toBe(0);
+});
+
 test('sprites are shown and hidden at their booked times, by id', async () => {
   const world = await startStageWorld();
 
