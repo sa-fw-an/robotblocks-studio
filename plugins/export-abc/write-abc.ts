@@ -35,8 +35,9 @@ function keyField(key: ScoreKey): string {
   return key.tonic.step + (ACCIDENTAL_ENDINGS[key.tonic.alter] ?? '') + ending;
 }
 
+// A bar of 2 beats of 3/8 is written 6/8.
 function meterField(meter: ScoreMeter): string {
-  return `[M:${String(meter.beatsPerBar)}/${String(meter.beatValue.bottom)}]`;
+  return `[M:${String(meter.beatsPerBar * meter.beatValue.top)}/${String(meter.beatValue.bottom)}]`;
 }
 
 // The clef goes with the key, since a key change alone may set the clef back to treble.

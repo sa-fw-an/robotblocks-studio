@@ -63,8 +63,9 @@ function keyElement(key: ScoreKey): string {
   return `<key><fifths>${String(key.fifths)}</fifths><mode>${musicXmlMode(key.mode)}</mode></key>`;
 }
 
+// A bar of 2 beats of 3/8 is written 6/8.
 function timeElement(meter: ScoreMeter): string {
-  return `<time><beats>${String(meter.beatsPerBar)}</beats><beat-type>${String(meter.beatValue.bottom)}</beat-type></time>`;
+  return `<time><beats>${String(meter.beatsPerBar * meter.beatValue.top)}</beats><beat-type>${String(meter.beatValue.bottom)}</beat-type></time>`;
 }
 
 function attributes(part: ScorePart, divisions: number): string {
