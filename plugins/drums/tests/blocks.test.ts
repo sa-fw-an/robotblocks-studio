@@ -24,6 +24,14 @@ test('play-drum with a name the kit lacks stops the thread with a kind error', (
   expect(thread.happened).toEqual([]);
 });
 
+test('play-drum finds a drum named with capitals and spaces, like a Value block may give it', () => {
+  const thread = makeFakeThread();
+
+  runBlock(playDrum, thread, { drum: ' Floor Tom ' });
+
+  expect(thread.happened).toEqual(['play drums.floor-tom']);
+});
+
 test('play-effect asks music to play that sound effect', () => {
   const thread = makeFakeThread();
 

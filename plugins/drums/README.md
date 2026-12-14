@@ -41,7 +41,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Slot types
 
-- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel with drums or
+- `drums.drum` holds a kit sound's id as text, like `kick`. A name is found whatever its case
+  and spaces: ` Floor Tom ` plays `floor-tom`, also when a Value block gives it. Its picker is a wheel with drums or
   bells on the inner ring, then the sounds of that family. When the slot's `pickerOptions` is
   `{ list: 'effects' }`, the inner ring is sound effects or animals instead. Picking a sound
   plays it.
