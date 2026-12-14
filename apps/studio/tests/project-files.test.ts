@@ -34,3 +34,16 @@ test("a plugin's api.files.readFile reaches the App's storage", async () => {
 
   expect(await base.kernel.apiFor('sea').files.readFile(SAVED)).toEqual({ problem: 'damaged' });
 });
+
+test("a plugin's api.files.openProject reaches the window's way of opening files", async () => {
+  const base = await startSea();
+  const opened: string[] = [];
+  base.setProjectOpener((file) => {
+    opened.push(file.title);
+    return Promise.resolve();
+  });
+
+  await base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
+
+  expect(opened).toEqual(['Rain']);
+});

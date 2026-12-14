@@ -293,6 +293,9 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       presets={presets}
       installOffer={parts.installOffer}
       openReport={parts.openReport}
+      keepProjectOpener={(openProject) => {
+        set.base.setProjectOpener(openProject);
+      }}
     />
   );
 }
