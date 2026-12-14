@@ -39,15 +39,14 @@ function saveRulers(
   api.announce('tool.saved');
 }
 
-// The window keeps the rulers shown, so closing and opening it again brings them back.
+// The window keeps the rulers shown for its tool block, so closing and opening it again brings them back.
 function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
-  const { openedFrom } = toolWindow;
   const [state, setState] = useState<RulerState>(() => ({
-    rulers: restoreRulers(toolWindow.saved, openedFrom, setup),
+    rulers: restoreRulers(toolWindow.savedWork, setup),
     history: [],
   }));
   useEffect(() => {
-    toolWindow.save(rulersToSave(openedFrom, state.rulers));
+    toolWindow.saveWork(rulersToSave(state.rulers));
   }, [state.rulers]);
   return { state, setState };
 }

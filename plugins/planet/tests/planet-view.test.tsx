@@ -53,6 +53,8 @@ function makeToolWindow(saved?: PlainValue) {
     openedFrom: undefined,
     mode: 'floating',
     saved,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save,
     setUnsavedWork: () => undefined,
     close: () => undefined,

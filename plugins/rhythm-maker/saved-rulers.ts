@@ -1,14 +1,10 @@
 import { fractionToText, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { BlockId, PlainValue } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
-/** The rulers as the tool window keeps them until it opens again, with the tool block they came from. */
-export function rulersToSave(
-  openedFrom: BlockId | undefined,
-  rulers: readonly Ruler[],
-): PlainValue {
+/** The rulers as the tool window keeps them for its tool block until it opens again. */
+export function rulersToSave(rulers: readonly Ruler[]): PlainValue {
   return {
-    from: openedFrom ?? '',
     rulers: rulers.map((ruler) => ({
       sound: ruler.sound,
       cells: ruler.cells.map((cell) => ({
@@ -41,14 +37,9 @@ function hasSameSounds(rulers: readonly Ruler[], setup: readonly Ruler[]): boole
   );
 }
 
-/** The kept rulers, when they came from this tool block and its sounds haven't changed since; else the setup. */
-export function restoreRulers(
-  saved: PlainValue | undefined,
-  openedFrom: BlockId | undefined,
-  setup: Ruler[],
-): Ruler[] {
-  if (!isPlainObject(saved) || saved.from !== (openedFrom ?? '')) return setup;
-  if (!Array.isArray(saved.rulers)) return setup;
+/** The kept rulers, when the tool block's sounds haven't changed since; else the setup. */
+export function restoreRulers(saved: PlainValue | undefined, setup: Ruler[]): Ruler[] {
+  if (!isPlainObject(saved) || !Array.isArray(saved.rulers)) return setup;
   const rulers = saved.rulers.map(readRuler).filter((ruler) => ruler !== undefined);
   const isWhole = rulers.length === saved.rulers.length;
   return isWhole && hasSameSounds(rulers, setup) ? rulers : setup;

@@ -3,30 +3,13 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { isLongEnough, moveMarks, rowKey } from './grid';
 import type { Grid, GridColumn } from './grid';
 
-/** Where a kept grid belongs: a project, and the tool block in it, or '' when the window opened from Settings. */
-export type GridPlace = { project: string; from: string };
-
-// Only the newest grids are kept, so the setting stays small.
-const KEPT_GRIDS = 20;
-
-function isAt(kept: PlainValue, place: GridPlace): boolean {
-  return isPlainObject(kept) && kept.project === place.project && kept.from === place.from;
-}
-
 function valuesOf(grid: Grid): string[] {
   return grid.columns.map((column) => fractionToText(column.value));
 }
 
-/** The grids the tool window keeps until it opens again: this one first, in place of the one kept before for its place. `setup` is the grid the tool block set up. */
-export function gridToSave(
-  saved: PlainValue | undefined,
-  place: GridPlace,
-  grid: Grid,
-  setup: Grid,
-): PlainValue {
-  const others = isList(saved) ? saved.filter((kept) => !isAt(kept, place)) : [];
-  const kept = {
-    ...place,
+/** The grid as the tool window keeps it for its tool block until it opens again. `setup` is the grid the tool block set up. */
+export function gridToSave(grid: Grid, setup: Grid): PlainValue {
+  return {
     setupValues: valuesOf(setup),
     rows: grid.rows.map(rowKey),
     hasLyrics: grid.hasLyrics,
@@ -36,7 +19,6 @@ export function gridToSave(
       ...(column.lyric === undefined ? {} : { lyric: column.lyric }),
     })),
   };
-  return [kept, ...others].slice(0, KEPT_GRIDS);
 }
 
 function isRowNumber(saved: PlainValue, rowCount: number): saved is number {
@@ -69,9 +51,8 @@ function hasSameValues(saved: PlainValue | undefined, setup: Grid): boolean {
   return values.every((value, index) => value === setupValues[index]);
 }
 
-/** The grid kept for this place, with its marks moved onto the rows the tool block has now; else the setup. A change to the block's note values gives the setup too. */
-export function restoreGrid(saved: PlainValue | undefined, place: GridPlace, setup: Grid): Grid {
-  const kept = isList(saved) ? saved.find((grid) => isAt(grid, place)) : undefined;
+/** The kept grid, with its marks moved onto the rows the tool block has now; else the setup. A change to the block's note values gives the setup too. */
+export function restoreGrid(kept: PlainValue | undefined, setup: Grid): Grid {
   if (!isPlainObject(kept) || typeof kept.hasLyrics !== 'boolean') return setup;
   if (!hasSameValues(kept.setupValues, setup)) return setup;
   const keptRows = readTexts(kept.rows);

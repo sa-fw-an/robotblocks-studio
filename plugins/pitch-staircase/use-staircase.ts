@@ -9,18 +9,17 @@ import { useStairPlayer } from './use-stair-player';
 // The ratio boxes start at 3 and 2: a click adds the stair a fifth (3/2) above.
 const STARTING_RATIO: Ratio = { top: 3, bottom: 2 };
 
-// The window keeps the added stairs, one staircase for each tool block in each project, so opening it again brings them back.
+// The window keeps the added stairs for its tool block, so opening it again from that block brings them back.
 function useKeptStairs({ api, toolWindow }: ToolProps) {
   const [first] = useState(() => {
-    const place = { project: api.program.read().id, from: toolWindow.openedFrom ?? '' };
     const setup = readStartingStairs(api, toolWindow.openedFrom);
-    const added = restoreAdded(toolWindow.saved, place, setup);
-    return { place, added, stairs: added.reduce(addStair, setup) };
+    const added = restoreAdded(toolWindow.savedWork, setup);
+    return { added, stairs: added.reduce(addStair, setup) };
   });
   const [stairs, setStairs] = useState(first.stairs);
   const [added, setAdded] = useState<Stair[]>(first.added);
   useEffect(() => {
-    toolWindow.save(stairsToSave(toolWindow.saved, first.place, added));
+    toolWindow.saveWork(stairsToSave(added));
   }, [added]);
   return { stairs, setStairs, added, setAdded };
 }

@@ -18,6 +18,8 @@ function makeToolWindow(openedFrom?: string) {
     openedFrom,
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,

@@ -3,25 +3,9 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { hasStairAt, isInRange } from './stairs';
 import type { Stair } from './stairs';
 
-/** Where kept stairs belong: a project, and the tool block in it, or '' when the window opened from Settings. */
-export type StairsPlace = { project: string; from: string };
-
-// Only the newest are kept, so the setting stays small.
-const KEPT_STAIRCASES = 20;
-
-function isAt(kept: PlainValue, place: StairsPlace): boolean {
-  return isPlainObject(kept) && kept.project === place.project && kept.from === place.from;
-}
-
-/** The stairs the tool added, as the window keeps them until it opens again: in the order they were added, this place's first. */
-export function stairsToSave(
-  saved: PlainValue | undefined,
-  place: StairsPlace,
-  added: readonly Stair[],
-): PlainValue {
-  const others = isList(saved) ? saved.filter((kept) => !isAt(kept, place)) : [];
-  const stairs = added.map(({ fromHz, top, bottom }) => ({ fromHz, top, bottom }));
-  return [{ ...place, added: stairs }, ...others].slice(0, KEPT_STAIRCASES);
+/** The stairs the tool added, as the window keeps them for its tool block until it opens again: in the order they were added. */
+export function stairsToSave(added: readonly Stair[]): PlainValue {
+  return added.map(({ fromHz, top, bottom }) => ({ fromHz, top, bottom }));
 }
 
 function isCount(value: PlainValue | undefined): value is number {
@@ -38,14 +22,9 @@ function readStair(kept: PlainValue, setup: readonly Stair[]): Stair | undefined
   return isInRange(stair) ? stair : undefined;
 }
 
-/** The stairs added for this place, in the order they were added, when each still grows from a stair of the tool block; else none. */
-export function restoreAdded(
-  saved: PlainValue | undefined,
-  place: StairsPlace,
-  setup: readonly Stair[],
-): Stair[] {
-  const kept = isList(saved) ? saved.find((staircase) => isAt(staircase, place)) : undefined;
-  if (!isPlainObject(kept) || !isList(kept.added)) return [];
-  const added = kept.added.map((stair) => readStair(stair, setup));
+/** The kept stairs, in the order they were added, when each still grows from a stair of the tool block; else none. */
+export function restoreAdded(kept: PlainValue | undefined, setup: readonly Stair[]): Stair[] {
+  if (!isList(kept)) return [];
+  const added = kept.map((stair) => readStair(stair, setup));
   return added.every((stair) => stair !== undefined) ? added : [];
 }

@@ -77,6 +77,8 @@ function fakeWindow(saved: PlainValue | undefined, record: ModeWheelRecord): Too
     openedFrom: 'tool1',
     mode: 'floating',
     saved,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: (value) => record.saved.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
