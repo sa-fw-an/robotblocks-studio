@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
+import memory from '../memory';
 import { showTurtle } from '../sprites';
 import { findTurtle, makeTurtleAtHome } from '../turtles';
 
@@ -11,6 +12,8 @@ export default defineBlock({
   run(ctx) {
     const turtle = findTurtle(ctx);
     Object.assign(turtle, makeTurtleAtHome(turtle.stack, turtle.number));
+    // Moves kept earlier in this note would draw after the clear, so they go too.
+    ctx.memory(memory).noteSteps = [];
     ctx.service<StageService>('stage').draw(ctx.now(), { kind: 'clear', owner: turtle.stack });
     showTurtle(ctx, turtle);
   },
