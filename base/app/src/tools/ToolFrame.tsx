@@ -88,7 +88,9 @@ function ToolBody(props: ToolFrameProps): ReactNode {
   const View = shown.definition.view;
   return (
     <div className="rbs-tool-body">
+      {/* A new key each time a tool block opens it, so the tool is drawn fresh and reads its block again. */}
       <ToolBoundary
+        key={shown.open.openCount}
         failedWords={findText('window.tools.stopped')}
         closeWords={findText('window.tools.close')}
         reopenWords={findText('window.tools.reopen')}
