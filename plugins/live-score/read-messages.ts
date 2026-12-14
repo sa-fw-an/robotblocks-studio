@@ -41,7 +41,7 @@ export type NotePlayed = {
 };
 
 /** The turtle moves the turtle clef draws, as `turtle.moved` names them. */
-type MoveKind = 'forward' | 'back' | 'left' | 'right' | 'arc' | 'setHeading' | 'setXY';
+type MoveKind = 'forward' | 'back' | 'left' | 'right' | 'arc' | 'setHeading' | 'setXY' | 'bezier';
 
 const MOVE_KINDS: readonly MoveKind[] = [
   'forward',
@@ -51,6 +51,7 @@ const MOVE_KINDS: readonly MoveKind[] = [
   'arc',
   'setHeading',
   'setXY',
+  'bezier',
 ];
 
 /** Where a turtle stands, in stage units, and the way it faces, in degrees clockwise from up. */

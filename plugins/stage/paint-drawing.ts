@@ -72,6 +72,18 @@ function tracePoints(context: StageContext, points: readonly StagePoint[]): void
   });
 }
 
+// All parts are one path, so where they overlap the colour is laid down once.
+function traceParts(context: StageContext, parts: readonly (readonly StagePoint[])[]): void {
+  context.beginPath();
+  for (const part of parts) {
+    part.forEach((point, index) => {
+      if (index === 0) context.moveTo(point.x, point.y);
+      else context.lineTo(point.x, point.y);
+    });
+    context.closePath();
+  }
+}
+
 function usePen(context: StageContext, pen: StagePen): void {
   context.globalAlpha = opacity(pen.translucency);
   context.strokeStyle = colorToCss(pen.color);
@@ -106,8 +118,7 @@ export function paintDrawing(context: StageContext, drawing: StageDrawing): void
     case 'fill':
       context.globalAlpha = opacity(drawing.translucency);
       context.fillStyle = colorToCss(drawing.color);
-      tracePoints(context, drawing.points);
-      context.closePath();
+      traceParts(context, drawing.parts);
       context.fill();
       return;
     case 'text':

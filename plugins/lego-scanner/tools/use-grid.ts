@@ -5,14 +5,12 @@ import { emptyCells, resizeCells, toggleCell } from '../grid-notes';
 import type { Picture } from '../scan-picture';
 import { scanPicture } from '../scan-picture';
 
-// One row for each note of the key, from its tonic up to the tonic an octave higher.
-export const ROW_COUNT = 8;
 const STARTING_COLUMNS = 16;
 
 /** The grid's cells and its number of columns. Every change stops the player and marks unsaved work. */
-export function useGrid({ api, toolWindow }: ToolProps, stopPlayer: () => void) {
+export function useGrid({ api, toolWindow }: ToolProps, rowCount: number, stopPlayer: () => void) {
   const [columnCount, setColumnCount] = useState(STARTING_COLUMNS);
-  const [cells, setCells] = useState(() => emptyCells(ROW_COUNT, STARTING_COLUMNS));
+  const [cells, setCells] = useState(() => emptyCells(rowCount, STARTING_COLUMNS));
 
   const changeCells = (changed: Cells) => {
     stopPlayer();
@@ -20,7 +18,7 @@ export function useGrid({ api, toolWindow }: ToolProps, stopPlayer: () => void) 
     toolWindow.setUnsavedWork(true);
   };
   const scanInto = (pixels: Picture, columns: number) => {
-    changeCells(scanPicture(pixels, { rows: ROW_COUNT, columns }));
+    changeCells(scanPicture(pixels, { rows: rowCount, columns }));
   };
 
   return {

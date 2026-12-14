@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest';
 import arc from '../blocks/arc';
 import back from '../blocks/back';
+import bezier from '../blocks/bezier';
+import controlPoint1 from '../blocks/control-point-1';
+import controlPoint2 from '../blocks/control-point-2';
 import forward from '../blocks/forward';
 import left from '../blocks/left';
 import penUp from '../blocks/pen-up';
@@ -62,6 +65,18 @@ test('set heading and set xy say the heading and the place they set', () => {
     { thread: 1, block: 'block1', kind: 'setHeading', heading: 180 },
     { thread: 1, block: 'block1', kind: 'setXY', x: 20, y: -40 },
   ]);
+});
+
+test('bezier says where it went and how long its curve was', () => {
+  const thread = startThread();
+  runBlock(controlPoint1, thread, { x: 0, y: 30 });
+  runBlock(controlPoint2, thread, { x: 0, y: 60 });
+
+  runBlock(bezier, thread, { x: 0, y: 100 });
+
+  const [moved] = movedData(thread);
+  expect(moved).toMatchObject({ kind: 'bezier', x: 0, y: 100, to: { x: 0, y: 100 } });
+  expect((moved as { length: number }).length).toBeCloseTo(100);
 });
 
 test('turtle.moved names the block that moved', () => {

@@ -1,5 +1,6 @@
 {
   "title": "SVG export",
   "description": "Saves the stage's drawing as an SVG file: lines, fills and words as shapes that stay sharp at any size.",
-  "label": "Stage drawing (SVG)"
+  "label": "Stage drawing (SVG)",
+  "labelNow": "Stage drawing as it is now (SVG)"
 }

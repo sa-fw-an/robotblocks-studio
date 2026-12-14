@@ -19,6 +19,8 @@
       "instrument": "Instrumento",
       "volume": "Volumen",
       "wholeNotesPlayed": "Redondas tocadas",
+      "beat": "Pulso",
+      "bar": "Compás número",
       "lastPitch": "Última altura"
     },
     "turtle": {

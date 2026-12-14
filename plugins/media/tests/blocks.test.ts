@@ -9,6 +9,8 @@ import stopSoundFileBlock from '../blocks/stop-sound-file';
 import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
 import type { StageSprite } from '../../stage/services';
 
+const TURTLE_PEN = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
+
 const TURTLE: StageSprite = {
   image: 'turtle.svg',
   at: { x: 30, y: 40 },
@@ -160,10 +162,45 @@ test('show draws text and numbers at the turtle, size steps tall', async () => {
   ]);
 });
 
+test('shown text is owned by the stack of the turtle the thread drives, so that turtle’s clear takes it', async () => {
+  const turtleFacts = {
+    drivenStack: () => 's9',
+    read: () => ({ x: 0, y: 0, heading: 0, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: () => false,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ kind: 'text', owner: 's9' });
+});
+
+test('show reads where the turtle really is from the turtle plugin, even while its picture moves later', async () => {
+  const turtleFacts = {
+    drivenStack: () => 's1',
+    read: () => ({ x: 50, y: 60, heading: 90, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: () => false,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ at: { x: 50, y: 60 }, heading: 90 });
+});
+
 test('show writes text in the pen colour and font of the turtle, one line under another', async () => {
   const world = await preparedMedia();
   const pen = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
-  const turtle = { writing: () => ({ pen, font: 'serif' }), drivenStack: () => 's1' };
+  const turtle = {
+    writing: () => ({ pen, font: 'serif' }),
+    drivenStack: () => 's1',
+    read: () => ({ ...TURTLE.at, heading: TURTLE.heading, hue: 0 }),
+    drawAfterMoves: () => false,
+  };
   const service = (name: string) => (name === 'turtle' ? turtle : world.ctx.service(name));
   const ctx = { ...world.ctx, service } as typeof world.ctx;
 
@@ -187,6 +224,23 @@ test('show writes another plugin’s value as print shows it', async () => {
   expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
     { kind: 'text', text: 'C4' },
   ]);
+});
+
+test('show inside a note hands its words to the turtle, to draw once the moves before them are drawn', async () => {
+  const kept: unknown[] = [];
+  const turtleFacts = {
+    drivenStack: () => 's1',
+    read: () => ({ x: 0, y: 100, heading: 0, hue: 0 }),
+    writing: () => ({ pen: TURTLE_PEN, font: 'serif' }),
+    drawAfterMoves: (_ctx: unknown, drawing: unknown) => kept.push(drawing) > 0,
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings).toEqual([]);
+  expect(kept).toMatchObject([{ kind: 'text', text: 'hi', at: { x: 0, y: 100 } }]);
 });
 
 test('a turtle that hasn’t moved shows things at home', async () => {

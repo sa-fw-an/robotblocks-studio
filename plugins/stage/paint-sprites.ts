@@ -56,15 +56,3 @@ export function paintSpritesOnTop(
   }
   return isAnimated;
 }
-
-/** Clears the sprite canvas and paints every sprite as it shows at this moment. Gives back true while an animated picture or an effect is among them. */
-export function paintSprites(
-  frame: StageFrame,
-  sprites: Iterable<StageShownSprite>,
-  findImage: FindImage,
-  moment: PaintMoment,
-): boolean {
-  frame.context.setTransform(1, 0, 0, 1, 0, 0);
-  frame.context.clearRect(0, 0, frame.width, frame.height);
-  return paintSpritesOnTop(frame, sprites, findImage, moment);
-}
