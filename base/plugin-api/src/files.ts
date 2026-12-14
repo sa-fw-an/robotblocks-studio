@@ -21,8 +21,10 @@ export type FileOpener = {
   open(file: OpenedFile): Promise<OpenerResult>;
 };
 
-/** Opening other kinds of files through the app's one Open a file…. */
+/** Opening other kinds of files through the app's one Open a file…, and the open project's own save file. */
 export type FilesApi = {
   /** Adds a file opener. Gives back a function that removes it; it is removed anyway when the plugin stops. */
   addOpener(opener: FileOpener): () => void;
+  /** The open project's save file, with its added files: the same bytes Save writes. */
+  saveFile(): Promise<Uint8Array>;
 };

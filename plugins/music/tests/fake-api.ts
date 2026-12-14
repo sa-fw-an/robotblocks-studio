@@ -24,6 +24,12 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
+// No project files here: an opener is never asked, and there is no save file.
+const NO_FILES: PluginApi['files'] = {
+  addOpener: () => () => undefined,
+  saveFile: () => Promise.reject(new Error('No save file here')),
+};
+
 type FakeApiSetup = {
   settings?: Record<string, PlainValue>;
   sound?: FakeSound;
@@ -69,7 +75,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),
     },
-    files: { addOpener: () => () => undefined },
+    files: NO_FILES,
   };
   return { api, sound, sent };
 }

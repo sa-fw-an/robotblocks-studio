@@ -69,6 +69,14 @@ start(api) {
 - `{ kind: 'project', text, title }`: the project file text to open.
 - `{ kind: 'problem', key }`: a text key that says what is wrong.
 
+## Work with whole project files
+
+A plugin can reach the project's own save file (`.rbs`) through `api.files`:
+
+| Use | Gives you |
+|---|---|
+| `api.files.saveFile()` | the open project's save file as bytes: the same bytes **Save** writes, with its sounds and pictures, and with every plugin it uses listed |
+
 ## Reading files safely
 
 A file comes from the user, so treat it as untrusted data:

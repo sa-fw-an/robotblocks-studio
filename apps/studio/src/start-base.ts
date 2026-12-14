@@ -45,6 +45,9 @@ type BaseSetup = PluginChoice & {
   reportError: (error: Error) => void;
 };
 
+/** The parts of browser storage that plugins reach through `api.files`. */
+type StorageParts = Pick<BaseParts, 'saveFile'>;
+
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
   kernel: Kernel;
@@ -60,6 +63,8 @@ export type Base = {
   setToolOpener(openTool: BaseParts['openTool']): void;
   /** The App hands over how it shows a block in the editor, once its window exists. */
   setBlockShower(showBlock: BaseParts['showBlock']): void;
+  /** The App hands over its storage, once it has started. */
+  setStorage(storage: StorageParts): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -74,6 +79,7 @@ type LateParts = {
   findText?: (fullKey: string) => string;
   openTool?: BaseParts['openTool'];
   showBlock?: BaseParts['showBlock'];
+  storage?: StorageParts;
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -85,6 +91,16 @@ function joined<Part>(part: Part | undefined): Part {
 function makeThrowawayProgram(late: LateParts, project: Project): Program {
   const setup = { ...joined(late.programSetup), send: () => undefined };
   return createProgram(setup, structuredClone(project));
+}
+
+function makeForwardingProgram(late: LateParts): BaseParts['program'] {
+  return {
+    read: () => joined(late.program).read(),
+    apply: (step) => {
+      joined(late.program).apply(step);
+    },
+    findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
+  };
 }
 
 function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
@@ -118,6 +134,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     showBlock: (id) => {
       joined(late.showBlock)(id);
     },
+    saveFile: () => joined(late.storage).saveFile(),
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -125,13 +142,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
         project: joined(late.program).read(),
       }),
     changeUserSetting: setup.changeUserSetting,
-    program: {
-      read: () => joined(late.program).read(),
-      apply: (step) => {
-        joined(late.program).apply(step);
-      },
-      findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
-    },
+    program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
     time: {
       now: () => joined(late.engine).time.now(),
@@ -219,6 +230,9 @@ function joinEngine(layers: Layers): Base {
     },
     setBlockShower: (showBlock) => {
       late.showBlock = showBlock;
+    },
+    setStorage: (storage) => {
+      late.storage = storage;
     },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };
