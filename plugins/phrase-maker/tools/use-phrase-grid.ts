@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
@@ -88,7 +88,13 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
   const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
     toolWindow.saveWork(gridToSave(grid, setup));
   }, [grid]);
   return { grid, setGrid };

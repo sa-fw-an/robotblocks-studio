@@ -1,6 +1,8 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { replaceStacksStep } from '../../../plugins/code/code-step';
+import { isStackSilent } from '../../../plugins/music/stack-sound';
+import { makeProject } from '../../../plugins/code/tests/make-project';
 import { readCode } from '../../../plugins/code/read-code';
 import { CANT_SHOW_MARK, writeCode } from '../../../plugins/code/write-code';
 import { everyShapeProject } from '../../../plugins/code/tests/every-shape';
@@ -54,4 +56,24 @@ test('every example the code view can show fully goes from blocks to code to blo
   });
 
   expect(shown.length).toBeGreaterThanOrEqual(19);
+});
+
+test('a muted Start stays muted after Make blocks, and the other Start is not', async () => {
+  const base = await startTestBase(OWNERS);
+  const project = makeProject(
+    {
+      s1: { name: 'logic.start', slots: { name: '' }, inside: { do: 'c1' } },
+      c1: { name: 'turtle.clear' },
+      s2: { name: 'logic.start', slots: { name: '' }, inside: { do: 'c2' } },
+      c2: { name: 'turtle.clear' },
+    },
+    ['s1', 's2'],
+  );
+  openProjectData(base, { ...project, pluginData: { music: { muted: ['s1'], soloed: [] } } });
+
+  makeBlocksFromCode(base);
+  makeBlocksFromCode(base);
+  const after = base.program.read();
+
+  expect(after.stacks.map((stack) => isStackSilent(after, stack.top))).toEqual([true, false]);
 });

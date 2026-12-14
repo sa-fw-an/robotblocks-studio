@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
@@ -18,7 +18,13 @@ function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
     const setup = readMatrix(tools.listSetup(api.program.read(), toolWindow.openedFrom));
     return restoreMarks(toolWindow.savedWork, setup);
   });
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
     toolWindow.saveWork(marksToSave(matrix));
   }, [matrix]);
   return { matrix, setMatrix };

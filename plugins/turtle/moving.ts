@@ -7,7 +7,7 @@ import memory from './memory';
 import type { Turtle } from './memory';
 import { isInNote, keepNoteStep } from './note-steps';
 import { showTurtle } from './sprites';
-import { linesAlong, travelPieces } from './travel';
+import { isSamePoint, linesAlong, travelPieces } from './travel';
 import type { TravelPiece } from './travel';
 import { findTurtle, normalHeading, penOf } from './turtles';
 import { wrapIntoRange } from './wrap-into-range';
@@ -16,10 +16,6 @@ import { wrapIntoRange } from './wrap-into-range';
 export type Move = { dx: number; dy: number };
 
 const HALF_TURN = 180;
-
-function isSamePoint(first: StagePoint, second: StagePoint): boolean {
-  return first.x === second.x && first.y === second.y;
-}
 
 function lookOf(ctx: BlockCtx, turtle: Turtle): LineLook {
   const outlineWidth = ctx.memory(memory).isHollow ? turtle.penSize : null;
