@@ -9,11 +9,17 @@ import type { ToolKey } from './tool-keys';
 // The sound service books a whole note at once, so a press plays a short preview; recording times the real press.
 const PREVIEW_SECONDS = 0.5;
 const PREVIEW_VOLUME = 60;
-const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
+// Without a set-instrument in the tool block's mouth, the keys play music's default instrument.
+const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'music-keyboard';
 
-/** Plays a key at once for this many seconds, as a preview outside any run: a drum key hits its drum. */
-export function playKey(api: PluginApi, key: ToolKey, seconds: number): void {
+/** Plays a key at once for this many seconds on the instrument, or the default one, as a preview outside any run: a drum key hits its drum. */
+export function playKey(
+  api: PluginApi,
+  key: ToolKey,
+  seconds: number,
+  instrument: string | undefined,
+): void {
   const sound = api.services.get<SoundService>('sound');
   const preview = { channel: PREVIEW_CHANNEL, length: seconds, volume: PREVIEW_VOLUME };
   if (key.kind === 'drum') {
@@ -22,11 +28,15 @@ export function playKey(api: PluginApi, key: ToolKey, seconds: number): void {
   }
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const hz = key.kind === 'hertz' ? key.hertz : pitches.hertzOfSemitones(key.semitone);
-  sound.playNow({ ...preview, instrument: PREVIEW_INSTRUMENT, hz });
+  sound.playNow({ ...preview, instrument: instrument ?? DEFAULT_INSTRUMENT, hz });
 }
 
 /** The keys held now and every finished press. A key press plays and starts timing; letting go records it. */
-export function useRecorder(api: PluginApi, hearRecord: () => void) {
+export function useRecorder(
+  api: PluginApi,
+  instrument: string | undefined,
+  hearRecord: () => void,
+) {
   const [presses, setPresses] = useState<Press[]>([]);
   const [heldKeys, setHeldKeys] = useState<ToolKey[]>([]);
   // When each held key was pressed, by its id.
@@ -38,7 +48,7 @@ export function useRecorder(api: PluginApi, hearRecord: () => void) {
       if (startTimes.current.has(keyId(key))) return;
       startTimes.current.set(keyId(key), performance.now());
       setHeldKeys((held) => [...held, key]);
-      playKey(api, key, PREVIEW_SECONDS);
+      playKey(api, key, PREVIEW_SECONDS, instrument);
     },
     releaseKey: (key: ToolKey) => {
       const start = startTimes.current.get(keyId(key));
