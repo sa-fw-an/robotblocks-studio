@@ -100,6 +100,9 @@ test('a wrong key, a missing model and a busy provider each get their own safe w
 
   providerAnswers({}, 429);
   expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+
+  providerAnswers({}, 503);
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
 });
 
 test('a provider that does not answer is down, and the key is never in the problem', async () => {

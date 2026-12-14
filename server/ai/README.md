@@ -31,6 +31,19 @@ AI_MODEL=gemini-3.5-flash-lite
 AI_REASONING_EFFORT=none
 ```
 
+## Free models we tried
+
+On free tiers these worked best, in this order:
+
+- Groq `openai/gpt-oss-120b`: the best hints and tunes.
+- Groq `openai/gpt-oss-20b`.
+- Gemini `gemini-3.5-flash-lite`, with `AI_REASONING_EFFORT=none`.
+
+Free tiers often answer "busy" (HTTP 429 or 503). The server gives `provider-busy`, and the app
+says the AI is busy and to try again in a minute.
+
+## Its parts
+
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 60
   seconds, and gives the model's words, or a safe word for the problem: `bad-key`,

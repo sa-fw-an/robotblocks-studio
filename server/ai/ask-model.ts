@@ -9,7 +9,8 @@ const MODEL_WAIT_MS = 60_000;
 function problemOf(status: number): ModelProblem {
   if (status === 401 || status === 403) return 'bad-key';
   if (status === 404) return 'model-not-found';
-  if (status === 429) return 'provider-busy';
+  // Free tiers answer 429 when one caller asks too much, and 503 when everyone does.
+  if (status === 429 || status === 503) return 'provider-busy';
   if (status >= 400 && status < 500) return 'refused';
   return 'provider-down';
 }
