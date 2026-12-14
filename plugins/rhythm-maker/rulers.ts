@@ -15,9 +15,8 @@ export type Ruler = { drum: string; cells: RulerCell[] };
 
 // Pieces shorter than 1/256 are refused.
 const SHORTEST_BOTTOM = 256;
-// Each tap rounds to the nearest 1/16 note, and a piece that rounds to nothing becomes a 1/32 note.
+// Each tap rounds to the nearest 1/16 note.
 const TAP_STEPS = 16;
-const SHORTEST_TAP = makeFraction(1, 32);
 
 function replaceCells(ruler: Ruler, start: number, count: number, added: RulerCell[]): Ruler {
   return { ...ruler, cells: ruler.cells.toSpliced(start, count, ...added) };
@@ -57,11 +56,10 @@ export function joinWithNext(ruler: Ruler, cellIndex: number): Ruler {
 
 // Rounding each tap, not each gap, keeps small misses from adding up as the taps go on.
 function pieceUpToTap(used: Fraction, tap: number): Fraction {
-  const gap = subtractFractions(makeFraction(Math.round(tap * TAP_STEPS), TAP_STEPS), used);
-  return gap.top > 0 ? gap : SHORTEST_TAP;
+  return subtractFractions(makeFraction(Math.round(tap * TAP_STEPS), TAP_STEPS), used);
 }
 
-/** Splits a piece where the taps fell, in tap mode. Each tap is in whole notes after the piece starts. */
+/** Splits a piece where the taps fell, in tap mode. Each tap is in whole notes after the piece starts. A tap that rounds onto the last split, or the start, is ignored. */
 export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly number[]): Ruler {
   const cell = ruler.cells[cellIndex];
   if (cell === undefined) return ruler;
@@ -69,6 +67,7 @@ export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly numb
   let used = makeFraction(0, 1);
   for (const tap of taps) {
     const gap = pieceUpToTap(used, tap);
+    if (gap.top <= 0) continue;
     const after = addFractions(used, gap);
     if (compareFractions(after, cell.value) >= 0) break;
     values.push(gap);

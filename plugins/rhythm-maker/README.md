@@ -9,7 +9,7 @@ A click on a piece does what the mode says:
 - **Split**: cuts it into equal parts (2 unless the number box says otherwise, up to 128);
 - **Join**: ties it to the next piece;
 - **Rest**: makes it silent, or sounding again;
-- **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes.
+- **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes. A tap that rounds onto the start of the piece, or onto the tap before it, is ignored.
 
 **Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Circle view again shows the rows.
 
