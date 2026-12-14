@@ -3,6 +3,9 @@ import type { BlockId, PluginMemory, Value } from '@rbs/plugin-api';
 type SwitchState = {
   value: Value;
   isMatched: boolean;
+  // A default with a case after it waits: it runs on a second pass only if no case matched.
+  isDefaultWaiting: boolean;
+  isDefaultTurn: boolean;
 };
 
 type LogicThreadMemory = {

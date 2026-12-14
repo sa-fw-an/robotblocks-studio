@@ -76,7 +76,7 @@
   },
   "default": {
     "label": "si ninguno",
-    "help": "Va al final dentro de 'según'. Ejecuta los bloques de adentro si ningún caso de arriba coincidió."
+    "help": "Va dentro de 'según'. Ejecuta los bloques de adentro si ningún caso del 'según' coincidió."
   },
   "stop": {
     "label": "parar",
