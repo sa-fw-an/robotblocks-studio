@@ -6,7 +6,7 @@ Asks the shared server what it offers, so a plugin that needs the server can swi
 
 - `checkFeature(name)` reads the server address (`api.server.address()`), then asks the server's `GET /health` which features are on (`server-health.ts`).
 - It waits up to 3 seconds. No server, a slow server or a broken answer all give the reason `noAnswer`.
-- A good answer is kept for that address, so the server is asked once. A failed check asks again next time, so a server started later is found. A new address in Settings is asked again too.
+- A good answer is kept for that address for 60 seconds (`KEEP_ANSWER_MS`), so the server is not asked on every check, and a feature switched on at the server is found within a minute. A failed check asks again next time, so a server started later is found. A new address in Settings is asked again too.
 - How to run the server and how a plugin uses this service: [server-backed-plugins.md](../../handbook/server-backed-plugins.md).
 
 ## Needs

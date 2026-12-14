@@ -6,6 +6,7 @@ import type { ServerCheckService } from '../services';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 async function startServerCheck(address: string | null): Promise<ServerCheckService> {
@@ -66,7 +67,7 @@ test('a feature the server does not list is off', async () => {
   expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'featureOff' });
 });
 
-test('the server is asked once, and its good answer is kept', async () => {
+test('a good answer is kept, so the server is not asked again at once', async () => {
   const fetchFake = serverAnswers({ ok: true, features: ['ai'] });
   const check = await startServerCheck('http://localhost:8787');
 
@@ -80,4 +81,16 @@ test('whyOff gives the words for the reason, from this plugin', async () => {
   const check = await startServerCheck(null);
 
   expect(check.whyOff('noAnswer')).toBe('words for server-check.whyOff.noAnswer');
+});
+
+test('a kept answer goes stale after a minute, so the server is asked again', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const fetchFake = serverAnswers({ ok: true, features: ['ai'] });
+  const check = await startServerCheck('http://localhost:8787');
+
+  await check.checkFeature('ai');
+  vi.setSystemTime(Date.now() + 61_000);
+  await check.checkFeature('ai');
+
+  expect(fetchFake).toHaveBeenCalledTimes(2);
 });

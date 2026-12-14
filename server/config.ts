@@ -1,4 +1,6 @@
 const DEFAULT_PORT = 8787;
+// Only this computer can reach the server, unless HOST says otherwise.
+const DEFAULT_HOST = '127.0.0.1';
 const HIGHEST_PORT = 65535;
 // The dev app and the built app's preview, as Vite serves them.
 const DEFAULT_ORIGINS = 'http://localhost:5173,http://localhost:4173';
@@ -9,6 +11,7 @@ export type Environment = Readonly<Record<string, string | undefined>>;
 /** What the server needs to start. Each feature reads its own variables from `environment`. */
 export type Config = {
   port: number;
+  host: string;
   allowedOrigins: string[];
   environment: Environment;
 };
@@ -34,6 +37,8 @@ function readOrigins(text: string | undefined): string[] {
 export function readConfig(environment: Environment): Config {
   return {
     port: readPort(environment.PORT),
+    host:
+      environment.HOST === undefined || environment.HOST === '' ? DEFAULT_HOST : environment.HOST,
     allowedOrigins: readOrigins(environment.ALLOWED_ORIGINS),
     environment,
   };
