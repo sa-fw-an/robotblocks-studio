@@ -40,3 +40,24 @@ test('a drum name worked out while running stays plugged in', async () => {
   expect(project.blocks.b3?.slots).toEqual({ drum: { block: 'b4' } });
   expect(reportLines).toEqual([]);
 });
+
+test.each([
+  ['snare hard', 'hard-snare'],
+  ['snare soft', 'soft-snare'],
+  ['snare roll', 'snare-roll'],
+  ['heavy kick', 'heavy-kick'],
+  ['tom hi', 'high-tom'],
+  ['tom mid', 'mid-tom'],
+  ['tom lo', 'low-tom'],
+  ['cymbal closed', 'closed-hi-hat'],
+  ['cymbal open', 'open-hi-hat'],
+  ['cymbal pedal', 'pedal-hi-hat'],
+  ['sonic cowbell', 'high-cow-bell'],
+])('the old drum name %s becomes our %s, with nothing to report', async (oldName, drum) => {
+  const blocks = noteWithDrum([4, ['drumname', { value: oldName }], 0, 0, [3]]);
+
+  const { project, reportLines } = await openAsProject('drum.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b3?.slots).toEqual({ drum });
+  expect(reportLines).toEqual([]);
+});
