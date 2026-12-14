@@ -8,6 +8,6 @@ export default {
   description: 'sensors.description',
   icon: 'cursor',
   needs: ['stage'],
-  // A clicked turtle goes by its ensemble name when ensemble is on; turtle tells where a turtle is now.
+  // A clicked turtle goes by its ensemble name when ensemble is on; turtle says which one a thread drives.
   optionalNeeds: ['ensemble', 'turtle'],
 } satisfies PluginInfo;

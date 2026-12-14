@@ -17,6 +17,7 @@ import {
   withAccidental,
 } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
+import { OCTAVE_RATIO, SEMITONES_PER_OCTAVE } from './scales';
 import { nearestPitch, tunedHertz } from './tuned-hertz';
 import type { Player } from './player';
 import { tuningOf } from './thread-state';
@@ -48,6 +49,8 @@ type PitchTarget = {
   note: NoteBeingBuilt;
   tuning: Tuning;
   block: BlockId;
+  // What the hertz are multiplied by: the thread's ratio, and part of a semitone from `transpose`.
+  ratio: number;
 };
 
 // Inside the drums plugin's `set-drum`, every pitch plays that drum instead.
@@ -69,16 +72,16 @@ function addSound(target: PitchTarget, hz: number, text: string) {
 
 // Inside `neighbour`, each pitch also has the pitch a few scale steps (or semitones) away, for the note's middle part.
 function addNeighbour(target: PitchTarget, pitch: PitchValue) {
-  const { thread, tuning } = target;
+  const { thread, tuning, ratio } = target;
   if (thread.neighbour === null || thread.drumForPitches !== null) return;
   const { move, steps } = thread.neighbour;
   const neighbour =
     move === 'scalar' ? stepPitch(pitch, steps, tuning) : transposePitch(pitch, steps, tuning);
   if (semitoneOf(neighbour, tuning) === undefined) return;
-  const hz = tunedHertz(neighbour, tuning) * thread.ratio;
+  const hz = tunedHertz(neighbour, tuning) * ratio;
   target.note.neighbours.push({
     hz,
-    text: thread.ratio === 1 ? pitchToText(neighbour) : centsText(hz, tuning),
+    text: ratio === 1 ? pitchToText(neighbour) : centsText(hz, tuning),
     block: target.block,
     shift: pitchShiftOf(thread),
   });
@@ -86,39 +89,60 @@ function addNeighbour(target: PitchTarget, pitch: PitchValue) {
 
 // Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
 function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
-  const { thread, tuning } = target;
+  const { thread, tuning, ratio } = target;
   if (semitoneOf(pitch, tuning) === undefined) return;
-  const hz = tunedHertz(pitch, tuning) * thread.ratio;
+  const hz = tunedHertz(pitch, tuning) * ratio;
   target.note.namedPitches.push(pitch);
-  addSound(target, hz, thread.ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
+  addSound(target, hz, ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
   addNeighbour(target, pitch);
   for (const ratio of thread.ratioIntervals) {
     addSound(target, hz * ratio, centsText(hz * ratio, tuning));
   }
 }
 
+// A pitch moved by the pitch Holders, and the part of a semitone (like `transpose` 0.5) its name can't hold.
+type MovedPitch = { pitch: PitchValue; partSemitones: number };
+
 function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): PitchValue {
-  if (change.kind === 'semitones') return transposePitch(pitch, change.semitones, tuning);
+  if (change.kind === 'semitones')
+    return transposePitch(pitch, Math.trunc(change.semitones), tuning);
   if (change.kind === 'accidental') return alterPitch(pitch, change.semitones, tuning);
   if (change.kind === 'set-accidental') return withAccidental(pitch, change.accidental);
   if (change.kind === 'scale-steps') return stepPitch(pitch, change.steps, tuning);
   return invertPitch(pitch, change.inversion, tuning);
 }
 
+// An invert mirrors the part of a semitone too, so it goes the other way.
+function partAfter(partSemitones: number, change: PitchChange): number {
+  if (change.kind === 'semitones')
+    return partSemitones + change.semitones - Math.trunc(change.semitones);
+  if (change.kind === 'invert') return -partSemitones;
+  return partSemitones;
+}
+
 // A sharp or transposition inside an invert applies before the invert, and one outside after it: so the innermost goes first.
-function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
+function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MovedPitch {
   let changed = pitch;
+  let partSemitones = 0;
   for (const change of thread.pitchChanges.toReversed()) {
     changed = applyChange(changed, change, tuning);
+    partSemitones = partAfter(partSemitones, change);
   }
-  return { name: changed.name, octave: changed.octave + thread.octaveShift };
+  return {
+    pitch: { name: changed.name, octave: changed.octave + thread.octaveShift },
+    partSemitones,
+  };
 }
 
 /** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave` and kept to octaves 1 to 10. */
-function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
+function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MovedPitch {
   const moved = movedPitch(thread, pitch, tuning);
-  const octave = Math.min(Math.max(moved.octave, LOWEST_OCTAVE), HIGHEST_OCTAVE);
-  return { name: moved.name, octave };
+  const octave = Math.min(Math.max(moved.pitch.octave, LOWEST_OCTAVE), HIGHEST_OCTAVE);
+  return { pitch: { name: moved.pitch.name, octave }, partSemitones: moved.partSemitones };
+}
+
+function ratioOfPart(partSemitones: number): number {
+  return OCTAVE_RATIO ** (partSemitones / SEMITONES_PER_OCTAVE);
 }
 
 function addIntervals(target: PitchTarget, pitch: PitchValue) {
@@ -142,14 +166,17 @@ function addChangedPitch(target: PitchTarget, pitch: PitchValue) {
 // A block adds through its own player, so each sound knows the block that gave it.
 function targetOf(player: Player, note: NoteBeingBuilt): PitchTarget {
   const thread = player.ctx.memory(musicMemory);
-  return { thread, note, tuning: tuningOf(player.settings, thread), block: player.ctx.block };
+  const tuning = tuningOf(player.settings, thread);
+  return { thread, note, tuning, block: player.ctx.block, ratio: thread.ratio };
 }
 
 /** Adds a pitch to a note, changed by the pitch blocks around it, plus a pitch for each interval around it. */
 export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue): void {
-  const target = targetOf(player, note);
-  const { thread, tuning } = target;
-  const changed = changePitch(thread, pitch, tuning);
+  const plainTarget = targetOf(player, note);
+  const { thread, tuning } = plainTarget;
+  const moved = changePitch(thread, pitch, tuning);
+  const changed = moved.pitch;
+  const target = { ...plainTarget, ratio: plainTarget.ratio * ratioOfPart(moved.partSemitones) };
   const semitone = semitoneOf(changed, tuning);
   if (thread.definingMode !== null && semitone !== undefined) {
     thread.definingMode.push(pitchNumberOf(changed, thread, tuning));
@@ -189,13 +216,14 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
   // Hertz keep their own octave, so a pitch people can't hear stays unheard.
-  const changed = movedPitch(thread, nearest, tuning);
+  const moved = movedPitch(thread, nearest, tuning);
+  const changed = moved.pitch;
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)
     ? 1
     : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);
-  const changedHz = hz * shift * thread.ratio;
+  const changedHz = hz * shift * ratioOfPart(moved.partSemitones) * thread.ratio;
   addSound(target, changedHz, hertzText(changedHz));
   addIntervals(target, changed);
 }

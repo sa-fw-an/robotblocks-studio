@@ -3,7 +3,7 @@ import { moveTurtle } from './moving';
 import type { TurtleService } from './services';
 import { showTurtle } from './sprites';
 import { turtlePicture } from './turtle-picture';
-import { findTurtle, HUE_STEP_PER_TURTLE, PEN_COLORS, turtleOfStack } from './turtles';
+import { findTurtle, HUE_STEP_PER_TURTLE, PEN_COLORS, penOf, turtleOfStack } from './turtles';
 import { wrapIntoRange } from './wrap-into-range';
 
 const HUE_TURN = 100;
@@ -15,6 +15,10 @@ export const turtleService: TurtleService = {
     return { x, y, heading, hue };
   },
   drivenStack: (ctx) => ctx.memory(memory).turtle,
+  writing(ctx) {
+    const turtle = findTurtle(ctx);
+    return { pen: penOf(turtle), font: turtle.font };
+  },
   drive(ctx, stack) {
     const modes = ctx.memory(memory);
     const before = modes.turtle;

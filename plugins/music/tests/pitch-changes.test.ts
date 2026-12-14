@@ -103,6 +103,17 @@ test('a transpose inside an invert is mirrored, and one outside it is not', () =
   expect([...playedPitches(inside), ...playedPitches(outside)]).toEqual([['fa 4'], ['la 4']]);
 });
 
+test('part of a semitone inside an invert is mirrored too: D4 up 0.5 around C4 is 2.5 below C4', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([transpose, { semitones: 0.5 }]), mouthOf([pitch, { pitch: 're 4' }])],
+  });
+
+  runBlock(invert, world, { pitch: { name: 'do', octave: 4 }, style: 'even' });
+
+  const c4 = 440 * 2 ** (-9 / 12);
+  expect(world.sound.notes[0]?.hz).toBeCloseTo(c4 * 2 ** (-2.5 / 12), 10);
+});
+
 test('accidental with a choice it does not know stops the thread with an error', () => {
   expect(() => holderAroundPitch(accidental, { accidental: 'loud' }, 'sol 4')).toThrow(
     new FakeFailure('notChoice'),
@@ -116,6 +127,14 @@ test('transpose moves pitches by semitones, spelled to suit the key: 2 makes sol
   expect(playedPitches(holderAroundPitch(transpose, { semitones: -12 }, 'sol 4'))).toEqual([
     ['sol 3'],
   ]);
+});
+
+test('transpose by part of a semitone plays between the semitones: A4 up 1.5 is a quarter tone above A♯4', () => {
+  const quarterTone = holderAroundPitch(transpose, { semitones: 1.5 }, 'A4');
+  const quarterToneDown = holderAroundPitch(transpose, { semitones: -0.5 }, 'A4');
+
+  expect(quarterTone.sound.notes[0]?.hz).toBeCloseTo(440 * 2 ** (1.5 / 12), 10);
+  expect(quarterToneDown.sound.notes[0]?.hz).toBeCloseTo(440 * 2 ** (-0.5 / 12), 10);
 });
 
 test('scalar-transpose moves pitches along the scale: 1 makes sol into la, 2 makes ti into re', () => {

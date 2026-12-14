@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { pitchOfNumber } from '../pitch-for-blocks';
+import { octaveOfNumber } from '../pitch-for-blocks';
 
 export default defineBlock({
   name: 'number-to-octave',
@@ -8,5 +8,5 @@ export default defineBlock({
   gives: 'number',
   slots: { number: { type: 'number', default: 7 } },
   // The octave of the pitch `number-to-pitch` gives for the same number: 7 is sol 4, so 4.
-  run: (ctx, { number }) => pitchOfNumber(ctx, Math.floor(number)).octave,
+  run: (ctx, { number }) => octaveOfNumber(ctx, Math.floor(number)),
 });

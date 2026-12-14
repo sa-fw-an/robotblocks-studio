@@ -55,8 +55,8 @@ export type Happened = {
   visuals: (() => void)[];
 };
 
-/** The turtle plugin as media asks it: the stack a thread drives, and where that turtle is. */
-type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read'>;
+/** The turtle plugin as media asks it: the stack a thread drives, where that turtle is, and how it writes. */
+type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read' | 'writing'>;
 
 function makeStandIns(
   happened: Happened,

@@ -89,6 +89,14 @@ test('swing makes the first note of each pair longer and the second shorter, kee
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
 });
 
+test('swing by as much as its note value or more stops the thread with an error', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(2, '1/8') });
+
+  expect(() => runBlock(swing, world, { amount: '1/8', value: '1/8' })).toThrow('swingTooLong');
+  expect(() => runBlock(swing, world, { amount: '1/4', value: '1/8' })).toThrow('swingTooLong');
+  expect(noteValues(world)).toEqual([]);
+});
+
 test('swing leaves notes of other values alone, and they do not break the pair', () => {
   const world = makeFakeWorld({
     mouths: [
@@ -117,14 +125,6 @@ test('a define-mode inside swing does not start the pairs again', () => {
   runBlock(swing, world, { amount: '1/24', value: '1/8' });
 
   expect(noteValues(world)).toEqual(['1/6', '1/12']);
-});
-
-test('a swing amount longer than its note value makes the second note 0 long', () => {
-  const world = makeFakeWorld({ mouths: notesOfSol(2, '1/8') });
-
-  runBlock(swing, world, { amount: '1/4', value: '1/8' });
-
-  expect(noteValues(world)).toEqual(['3/8', '0']);
 });
 
 test('skip notes 2 plays one note, then 2 quiet ones that keep their time', () => {
