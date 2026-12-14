@@ -38,12 +38,13 @@ a stack's pickup and for edits.
 - **Turtle clef:** one kind of move per line, top to bottom: forward, back, left, right, set. A
   stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the turtle's own sides), its number above; an arc
   curves on the right line (positive angle) or left. Set heading is a big head with `heading`
-  inside, set x/y two stacked heads. Moves at one moment are grace moves just before it, in the
+  inside, set x/y and bezier two stacked heads (x over y). Moves at one moment are grace moves just before it, in the
   order they ran. Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading`, like a dance score's figures.
 - **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far. A row
   above the clef has one square per bar: the drawing up to that bar's end, its own lines in the
-  accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted.
+  accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted. A bezier
+  shows there as a straight line from `from` to `to`, as the message carries no control points.
 - **Keyboard and screen readers:** the score is one Tab stop. Left and Right go note to note in
   time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
   where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.
