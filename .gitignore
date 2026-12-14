@@ -14,3 +14,10 @@ docs/
 
 # Claude Code keeps its local settings and agent worktrees here.
 .claude/
+
+# The local server keeps its secrets and files here.
+server/.env
+server/data/
+
+# Build-time values for this computer only, like the server's address.
+apps/studio/.env.local

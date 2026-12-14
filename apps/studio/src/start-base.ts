@@ -7,6 +7,7 @@ import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
+import { chooseServerAddress } from './server-address';
 
 /** The app's own version, written into every project it saves and shown in Help ▸ About. */
 export const APP_VERSION = studioPackage.version;
@@ -147,6 +148,11 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
         project: joined(late.program).read(),
       }),
     changeUserSetting: setup.changeUserSetting,
+    serverAddress: () =>
+      chooseServerAddress(
+        setup.readUserValues()['app.serverAddress'],
+        import.meta.env.VITE_RBS_SERVER,
+      ),
     program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
     time: {

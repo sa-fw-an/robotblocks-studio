@@ -3,6 +3,7 @@ import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
+import { isThreadSilent } from './stack-sound';
 
 // One channel per thread and instrument, so one thread's sound never changes another's.
 function channelOf(player: Player, instrument: string): string {
@@ -85,6 +86,8 @@ export function bookSounds(
   note: PlannedNote,
   notesAfter: readonly PlannedNote[],
 ): void {
+  // Read at each note, so a stack muted or soloed while it plays changes at once.
+  if (isThreadSilent(player.ctx)) return;
   bookPitchParts(player, note, notesAfter);
   for (const { drum } of note.drums) {
     const hit: HitBooking = {

@@ -24,7 +24,9 @@
     "noInput": "Esta acción no recibió la entrada número {number}.",
     "divideByZero": "No se puede dividir entre cero.",
     "noAnswer": "No hay respuesta para eso.",
-    "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero."
+    "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero.",
+    "emptyRange": "«Desde bajo» y «desde alto» tienen que ser números distintos.",
+    "notWhole": "Los dos números tienen que ser enteros, pero son {left} y {right}."
   },
   "repeat": {
     "label": "repetir",
@@ -208,6 +210,37 @@
     "label": "distancia",
     "slots": { "x1": "x1", "y1": "y1", "x2": "x2", "y2": "y2" },
     "help": "Devuelve qué tan lejos están dos puntos."
+  },
+  "keep-between": {
+    "label": "mantener entre",
+    "slots": { "value": "número", "low": "bajo", "high": "alto" },
+    "help": "Devuelve el número, pero nunca menor que bajo ni mayor que alto: 15 mantenido entre 0 y 10 es 10. Bajo y alto pueden ir en cualquier orden."
+  },
+  "blend": {
+    "label": "mezclar",
+    "slots": { "from": "de", "to": "a", "amount": "cantidad" },
+    "help": "Devuelve un número a una parte del camino del primer número al segundo: cantidad 0 es el primero, 1 es el segundo, 0.5 es la mitad."
+  },
+  "rescale": {
+    "label": "reescalar",
+    "slots": {
+      "value": "número",
+      "from-low": "desde bajo",
+      "from-high": "desde alto",
+      "to-low": "hasta bajo",
+      "to-high": "hasta alto"
+    },
+    "help": "Pasa un número de un rango a otro: 5 está a mitad de 0 a 10, así que se vuelve 50, a mitad de 0 a 100."
+  },
+  "gcd": {
+    "label": "mcd",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Devuelve el mayor número entero que divide a los dos números: el mcd de 12 y 18 es 6."
+  },
+  "lcm": {
+    "label": "mcm",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Devuelve el menor número entero que los dos números dividen: el mcm de 4 y 6 es 12."
   },
   "and": {
     "label": "y",

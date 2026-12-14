@@ -1,5 +1,6 @@
 import type {
   BlockDefinition,
+  BlockMenuItemDefinition,
   ExporterDefinition,
   FileOpener,
   PaletteDefinition,
@@ -38,6 +39,7 @@ export type Registry = {
   exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
   settingsActions: Map<string, SettingsActionDefinition>;
+  blockMenuItems: Map<string, BlockMenuItemDefinition>;
   // These four are kept by plugin name, in load order.
   memory: Map<string, PluginMemory>;
   upgrades: Map<string, UpgradeStep[]>;
@@ -62,6 +64,7 @@ export function makeEmptyRegistry(): Registry {
     exporters: new Map(),
     settings: new Map(),
     settingsActions: new Map(),
+    blockMenuItems: new Map(),
     memory: new Map(),
     upgrades: new Map(),
     runHooks: new Map(),
@@ -133,6 +136,7 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
   addByFullName(registry.settingsActions, plugin, contents.settingsActions);
+  addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
   for (const message of contents.messages ?? []) registry.messages.add(`${plugin}.${message}`);
   if (contents.memory) registry.memory.set(plugin, contents.memory);
   if (contents.upgrades) registry.upgrades.set(plugin, contents.upgrades);
@@ -165,6 +169,7 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.exporters, plugin);
   removeOwned(registry.settings, plugin);
   removeOwned(registry.settingsActions, plugin);
+  removeOwned(registry.blockMenuItems, plugin);
   registry.memory.delete(plugin);
   registry.upgrades.delete(plugin);
   registry.runHooks.delete(plugin);
