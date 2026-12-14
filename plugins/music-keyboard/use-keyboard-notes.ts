@@ -8,10 +8,15 @@ import { useRecorder } from './use-recorder';
 export type NotesEdit = (notes: readonly RecordedNote[]) => RecordedNote[];
 
 /** The notes shown: those kept from the last edit of the table, then those played since, read at the tempo. */
-export function useKeyboardNotes(api: PluginApi, toolWindow: ToolWindow, bpm: number) {
+export function useKeyboardNotes(
+  api: PluginApi,
+  toolWindow: ToolWindow,
+  bpm: number,
+  instrument: string | undefined,
+) {
   const [kept, setKept] = useState<RecordedNote[]>([]);
   // Told from the press itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const recorder = useRecorder(api, () => {
+  const recorder = useRecorder(api, instrument, () => {
     toolWindow.setUnsavedWork(true);
   });
   const notes = [...kept, ...recordNotes(recorder.presses, bpm)];

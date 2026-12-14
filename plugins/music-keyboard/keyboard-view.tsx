@@ -9,7 +9,7 @@ import { FIRST_OCTAVE, semitoneOfComputerKey, showPianoKeys } from './key-layout
 import type { PianoKey } from './key-layout';
 import { PianoKeys } from './piano-keys';
 import { playRecording } from './play-recording';
-import { readKeys } from './read-setup';
+import { readInstrument, readKeys } from './read-setup';
 import { RecordedNotes } from './recorded-notes';
 import { recordingBlocks } from './recording';
 import type { RecordedNote } from './recording';
@@ -18,6 +18,7 @@ import type { ToolKey } from './tool-keys';
 import { useMidi } from './use-midi';
 import type { KeyHands } from './use-midi';
 import { useKeyboardNotes } from './use-keyboard-notes';
+import { playKey } from './use-recorder';
 import type { useRecorder } from './use-recorder';
 
 // The whole tool takes the computer keys, so it is focusable, but only its keys show the focus.
@@ -25,14 +26,22 @@ const NO_OUTLINE_STYLE: CSSProperties = { outline: 'none' };
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 
+/** What the tool block's mouth sets up: the keys, and the instrument they play, if it names one. */
+type Setup = { keys: ToolKey[]; instrument: string | undefined };
+
 /** Writes the recording as blocks in one edit step, so one undo takes it back. */
-function makeKeyboardBlocks(api: PluginApi, notes: readonly RecordedNote[], bpm: number): void {
+function makeKeyboardBlocks(
+  api: PluginApi,
+  notes: readonly RecordedNote[],
+  bpm: number,
+  instrument: string | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   // The new stack can go anywhere, so its pitches are spelled for the project's key setting.
   const key = api.services.get<MusicKeyService>('music.key');
   const step = tools.addStackStep(
     api.program.read(),
-    recordingBlocks(notes, bpm, (semitones) => key.spellInProjectKey(semitones)),
+    recordingBlocks(notes, bpm, (semitones) => key.spellInProjectKey(semitones), instrument),
     'music-keyboard.steps.makeNotes',
   );
   api.program.apply(step);
@@ -59,14 +68,15 @@ function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
   };
 }
 
-// The pitch, hertz and drum blocks in the tool block's mouth pick the keys.
-function useSetupKeys(api: PluginApi, toolWindow: ToolProps['toolWindow']): ToolKey[] {
-  const [setupKeys] = useState(() => {
+// The pitch, hertz and drum blocks in the tool block's mouth pick the keys, and a set-instrument their sound.
+function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
+  const [setup] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
     const pitches = api.services.get<MusicPitchesService>('music.pitches');
-    return readKeys(tools.listSetup(api.program.read(), toolWindow.openedFrom), pitches);
+    const found = tools.listSetup(api.program.read(), toolWindow.openedFrom);
+    return { keys: readKeys(found, pitches), instrument: readInstrument(found) };
   });
-  return setupKeys;
+  return setup;
 }
 
 type ShownKeysProps = {
@@ -110,7 +120,7 @@ function ShownKeys({ api, setupKeys, pianoKeys, recorder }: ShownKeysProps): Rea
 }
 
 /** Playing the recording back: whether it plays, and a press that starts or stops it. */
-function usePlayback(api: PluginApi, notes: readonly RecordedNote[], bpm: number) {
+function usePlayback(api: PluginApi, notes: readonly RecordedNote[], bpm: number, setup: Setup) {
   const [isPlaying, setIsPlaying] = useState(false);
   const stop = useRef<(() => void) | undefined>(undefined);
   useEffect(() => () => stop.current?.(), []);
@@ -120,7 +130,10 @@ function usePlayback(api: PluginApi, notes: readonly RecordedNote[], bpm: number
       return;
     }
     setIsPlaying(true);
-    stop.current = playRecording(api, notes, bpm, () => {
+    const play = (key: ToolKey, seconds: number) => {
+      playKey(api, key, seconds, setup.instrument);
+    };
+    stop.current = playRecording(play, notes, bpm, () => {
       stop.current = undefined;
       setIsPlaying(false);
     });
@@ -157,16 +170,17 @@ function TempoBox({
 
 /** The Music Keyboard tool: play keys on screen, on the computer keys or on a MIDI keyboard, and record them into note blocks. */
 export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
-  const setupKeys = useSetupKeys(api, toolWindow);
+  const setup = useSetup(api, toolWindow);
+  const setupKeys = setup.keys;
   const [octave, setOctave] = useState(FIRST_OCTAVE);
   const pianoKeys = showPianoKeys(setupKeys, octave);
   // The keyboard starts at the project's tempo; recorded lengths are read at the tempo in the box.
   const [bpm, setBpm] = useState(() =>
     api.services.get<MusicTempoService>('music.tempo').projectTempo(),
   );
-  const { recorder, notes, edit, clear } = useKeyboardNotes(api, toolWindow, bpm);
+  const { recorder, notes, edit, clear } = useKeyboardNotes(api, toolWindow, bpm, setup.instrument);
   const midi = useMidi(recorder);
-  const playback = usePlayback(api, notes, bpm);
+  const playback = usePlayback(api, notes, bpm, setup);
   return (
     <div
       tabIndex={0}
@@ -183,7 +197,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
         togglePlay={playback.togglePlay}
         clear={clear}
         make={() => {
-          makeKeyboardBlocks(api, notes, bpm);
+          makeKeyboardBlocks(api, notes, bpm, setup.instrument);
           toolWindow.setUnsavedWork(false);
         }}
       />

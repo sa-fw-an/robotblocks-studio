@@ -15,7 +15,8 @@ and record them into note blocks.
   key, each `drums.play-drum` a drum key and each `music.hertz` a key at that frequency. Piano keys
   go low to high, then drum keys, then hertz keys low to high; each key shows once. So a mouth
   holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
-  gives no key.
+  gives no key. The first `music.set-instrument` in the mouth picks the instrument the keys play;
+  without one they play the electronic synth.
 - With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
   C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
   The keys scroll sideways on a narrow screen. Keys and recorded notes are named as they are
@@ -27,8 +28,8 @@ and record them into note blocks.
   piano.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
-- A press plays a short preview (the electronic synth, equal temperament from A4 = 440 Hz); the
-  recording times the whole press. Keys pressed within 100 ms of each other are one chord.
+- A press plays a short preview (on the mouth's instrument, equal temperament from A4 = 440 Hz);
+  the recording times the whole press. Keys pressed within 100 ms of each other are one chord.
 - The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
   sixteenth or more becomes a rest.
@@ -39,8 +40,9 @@ and record them into note blocks.
 - **Play** plays the notes shown back at the tempo. **Clear** starts again.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
   with its keys' blocks (pitches, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
-  one edit step: one undo takes it back. Pitches are written in letters spelled for the project's
-  key setting, through music's `music.key` service: B♭ in F major, not A♯. A letter sounds the
+  one edit step: one undo takes it back. When the mouth names an instrument, the notes go inside
+  a `music.set-instrument` of it, so they play as the keys did. Pitches are written in letters
+  spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not A♯. A letter sounds the
   same with movable do on or off, so the blocks play the keys as pressed. The new stack can go
   anywhere, so the key setting is the only key the tool can know.
 - Not built: adding notes from the table, and the metronome.

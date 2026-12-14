@@ -205,6 +205,16 @@ test('Octave up moves the keys from the mouth an octave higher too', async () =>
   expect(pianoKeyNames()).toEqual(['do 5', 're 5', 'mi 5', 'fa 5', 'sol 5']);
 });
 
+test('a set-instrument in its mouth is the instrument the keys play', async () => {
+  const record = await showKeyboard([
+    { id: 'i1', block: { name: 'music.set-instrument', slots: { instrument: 'sound.violin' } } },
+  ]);
+
+  pressAQuarterNote('do 4');
+
+  expect(record.played[0]?.instrument).toBe('sound.violin');
+});
+
 test('hertz and drum blocks in its mouth add keys that play their sound', async () => {
   const record = await showKeyboard([
     { id: 'h1', block: { name: 'music.hertz', slots: { hz: 440 } } },
