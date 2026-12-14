@@ -85,3 +85,17 @@ test('a save point made just before another project opens stays with its own pro
   expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
   expect(state.shown.savePoints.map((savePoint) => savePoint.name)).toEqual(['p2 verse']);
 });
+
+test("deleting a project deletes its save points, and no other project's", async () => {
+  const { state, open, kernel } = await startSavePoints();
+  await addSavePoint(state, 'p1 verse');
+  open.project = projectWithId('p2');
+  await addSavePoint(state, 'p2 verse');
+
+  kernel.messages.send('app.projectDeleted', { id: 'p1' });
+
+  await vi.waitFor(async () => {
+    expect(await namesStoredFor('p1')).toEqual([]);
+  });
+  expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
+});

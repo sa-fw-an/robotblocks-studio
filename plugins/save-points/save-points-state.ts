@@ -1,3 +1,4 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { makeSavePoint } from './make-save-point';
 import { restoreSavePoint } from './restore-save-point';
@@ -88,6 +89,15 @@ export async function restoreFrom(
   return restoreSavePoint(state.api, saveFile);
 }
 
+// A deleted project's save points can never be restored, so they go too.
+async function forgetProject(state: SavePointsState, projectId: string): Promise<void> {
+  try {
+    await (await openStorage(state)).removeProject(projectId);
+  } catch {
+    state.api.notify('storageFailed', { kind: 'error' });
+  }
+}
+
 /** Calls `listener` whenever the shown save points change. Gives back a function that stops it. */
 export function listenToSavePoints(state: SavePointsState, listener: () => void): () => void {
   state.listeners.add(listener);
@@ -96,12 +106,16 @@ export function listenToSavePoints(state: SavePointsState, listener: () => void)
   };
 }
 
-/** Starts the state for this plugin. Opening another project shows that project's save points in an open tool. */
+/** Starts the state for this plugin. Opening another project shows that project's save points in an open tool; deleting a project deletes its save points. */
 export function startSavePointsState(api: PluginApi): void {
   const shown: ShownSavePoints = { status: 'loading', projectId: '', savePoints: [] };
   const state: SavePointsState = { api, storage: undefined, shown, listeners: new Set() };
   states.set(api, state);
   api.messages.on('program.opened', () => {
     if (state.listeners.size > 0) void loadSavePoints(state);
+  });
+  api.messages.on('app.projectDeleted', ({ data }) => {
+    const projectId = isPlainObject(data) ? data.id : undefined;
+    if (typeof projectId === 'string') void forgetProject(state, projectId);
   });
 }

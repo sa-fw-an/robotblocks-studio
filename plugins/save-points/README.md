@@ -29,6 +29,7 @@ they work offline.
   Then one edit step takes every stack, block and file out, sets the plugin data and settings
   that differ, and puts the read project's stacks, blocks and files in (`restore-step.ts`). So
   one Undo brings back the work from before it. The title stays as it is.
+- On `app.projectDeleted`, the deleted project's save points and their save files go too.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
 
