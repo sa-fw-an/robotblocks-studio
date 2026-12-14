@@ -149,3 +149,29 @@ test('the openai style sends reasoning_effort only when it is set', async () => 
     reasoning_effort: 'none',
   });
 });
+
+test('an account with no credit left is no-credit, not busy, whatever the provider', async () => {
+  const openAi = {
+    error: { message: 'You have no credits remaining', code: 'credit_balance_exhausted' },
+  };
+  providerAnswers(openAi, 429);
+  expect(await askModel(OPENAI, REQUEST)).toEqual({ problem: 'no-credit', detail: 'HTTP 429' });
+
+  providerAnswers({ error: { type: 'insufficient_quota', code: 'insufficient_quota' } }, 429);
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'no-credit' });
+
+  providerAnswers(
+    { type: 'error', error: { type: 'billing_error', message: 'Billing error' } },
+    400,
+  );
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'no-credit' });
+
+  providerAnswers({ error: { code: 402, message: 'Insufficient credits' } }, 402);
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'no-credit' });
+});
+
+test('a plain 429 rate limit is still busy', async () => {
+  providerAnswers({ error: { type: 'rate_limit_error', message: 'Rate limited' } }, 429);
+
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+});

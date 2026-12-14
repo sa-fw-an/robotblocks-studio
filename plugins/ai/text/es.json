@@ -65,6 +65,7 @@
     "refused": "La IA no aceptó la pregunta. Prueba a preguntarlo con otras palabras.",
     "providerDown": "La IA no responde ahora. Inténtalo más tarde.",
     "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez.",
-    "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT."
+    "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT.",
+    "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA."
   }
 }
