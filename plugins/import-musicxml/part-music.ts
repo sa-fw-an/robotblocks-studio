@@ -22,6 +22,15 @@ function isDrumPart(part: ScorePart): boolean {
   });
 }
 
+// Our exporter writes a percussion line as a staff with one line.
+function isOneLinePart(part: ScorePart): boolean {
+  return part.measures.some((measure) => {
+    if (measure === undefined) return false;
+    const lines = [...measure.getElementsByTagName('staff-details')];
+    return lines.some((details) => childText(details, 'staff-lines') === '1');
+  });
+}
+
 function readMeasure(reading: PartReading, measure: Element | undefined): MeasureMusic {
   reading.music = { notes: [], changes: [], length: NO_TIME };
   reading.at = NO_TIME;
@@ -40,6 +49,7 @@ export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
   const reading: PartReading = {
     info: part.info,
     isDrums,
+    isOneLineStaff: isOneLinePart(part),
     tools,
     divisions: DEFAULT_DIVISIONS,
     transpose: undefined,
