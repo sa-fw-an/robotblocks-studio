@@ -108,6 +108,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     trigger: () => notInThisFake('triggers'),
     findStacks: () => notInThisFake('findStacks'),
     runStack: () => notInThisFake('runStack'),
+    isLastBlockOf: () => notInThisFake('isLastBlockOf'),
     startThread: () => notInThisFake('startThread'),
     stopThread: () => notInThisFake('stopThread'),
     program: {
