@@ -7,9 +7,10 @@ import type { StageColor } from './services';
 import { dressedSprites } from './stage-picture';
 import type { StagePicture } from './stage-picture';
 
-/** What the painter paints from, and the two canvases it paints on: the drawing, and sprites on top. */
+/** What the painter paints from, and the three canvases it paints on: the backdrop, the drawing over it, and sprites on top. */
 export type PainterParts = {
   picture: StagePicture;
+  backdropContext: StageContext;
   drawingContext: StageContext;
   spriteContext: StageContext;
   // The "default background" setting, for a picture whose background no block has set.
@@ -28,19 +29,31 @@ export type StagePainter = {
   isAnimated(): boolean;
 };
 
-// What the drawing canvas shows now, so the next paint knows what is new.
-type Painted = { repaintCount: number | undefined; drawingCount: number };
+// What the backdrop and drawing canvases show now, so the next paint knows what is new.
+type Painted = {
+  repaintCount: number | undefined;
+  backdropCount: number | undefined;
+  drawingCount: number;
+};
+
+// The backdrop has its own canvas, so a new background or grid leaves the drawing as it is.
+function paintBackdropCanvas(parts: PainterParts, frame: StageFrame, painted: Painted): void {
+  const picture = parts.picture;
+  if (painted.backdropCount === picture.backdropCount) return;
+  paintBackdrop(frame, picture.background ?? parts.findDefaultBackground(), picture.grid);
+  painted.backdropCount = picture.backdropCount;
+}
 
 // Drawings only pile up, so a usual frame paints just the new ones on top of what is there.
 function paintDrawingCanvas(parts: PainterParts, frame: StageFrame, painted: Painted): void {
   const picture = parts.picture;
   let firstNew = painted.drawingCount;
-  if (painted.repaintCount === picture.repaintCount) {
-    setStageUnits(frame);
-  } else {
-    paintBackdrop(frame, picture.background ?? parts.findDefaultBackground(), picture.grid);
+  if (painted.repaintCount !== picture.repaintCount) {
+    frame.context.setTransform(1, 0, 0, 1, 0, 0);
+    frame.context.clearRect(0, 0, frame.width, frame.height);
     firstNew = 0;
   }
+  setStageUnits(frame);
   for (const drawing of picture.drawings.slice(firstNew)) {
     paintDrawing(frame.context, drawing);
   }
@@ -51,7 +64,7 @@ function paintDrawingCanvas(parts: PainterParts, frame: StageFrame, painted: Pai
 export function makeStagePainter(parts: PainterParts): StagePainter {
   const picture = parts.picture;
   let size = { width: 0, height: 0 };
-  const painted: Painted = { repaintCount: undefined, drawingCount: 0 };
+  const painted: Painted = { repaintCount: undefined, backdropCount: undefined, drawingCount: 0 };
   let lastRunTime = 0;
 
   function frameFor(context: StageContext): StageFrame {
@@ -60,6 +73,7 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
 
   function paint(runTime: number): boolean {
     lastRunTime = runTime;
+    paintBackdropCanvas(parts, frameFor(parts.backdropContext), painted);
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
     const sprites = dressedSprites(picture);
     const moment = { runTime, isMotionReduced: parts.isMotionReduced() };
@@ -71,6 +85,7 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
       size = { width, height };
       // A canvas forgets what was on it when its size changes, so everything is painted again.
       painted.repaintCount = undefined;
+      painted.backdropCount = undefined;
       paint(lastRunTime);
     },
     paint,

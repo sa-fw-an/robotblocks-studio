@@ -33,8 +33,10 @@ export type StagePicture = {
   pictureStarts: Map<string, { image: string; shownAt: number }>;
   // The newest effect on each sprite, by sprite id. Only Play and taking the sprite off end it.
   effects: Map<string, StageStartedEffect>;
-  // Goes up whenever the whole picture must be painted again, not just its newest drawings.
+  // Goes up whenever every drawing must be painted again, not just the newest: a clear, a scroll or Play.
   repaintCount: number;
+  // Goes up whenever the background or grid behind the drawing changes, which leaves the drawing as it is.
+  backdropCount: number;
   listeners: Set<() => void>;
   isChangeQueued: boolean;
 };
@@ -50,6 +52,7 @@ export function makePicture(): StagePicture {
     pictureStarts: new Map(),
     effects: new Map(),
     repaintCount: 0,
+    backdropCount: 0,
     listeners: new Set(),
     isChangeQueued: false,
   };
@@ -67,6 +70,12 @@ function changed(picture: StagePicture): void {
 
 function changedWhole(picture: StagePicture): void {
   picture.repaintCount += 1;
+  picture.backdropCount += 1;
+  changed(picture);
+}
+
+function changedBackdrop(picture: StagePicture): void {
+  picture.backdropCount += 1;
   changed(picture);
 }
 
@@ -92,12 +101,12 @@ export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
 
 export function setBackground(picture: StagePicture, color: StageColor | undefined): void {
   picture.background = color;
-  changedWhole(picture);
+  changedBackdrop(picture);
 }
 
 export function setGrid(picture: StagePicture, grid: StageGrid): void {
   picture.grid = grid;
-  changedWhole(picture);
+  changedBackdrop(picture);
 }
 
 export function setMiddle(picture: StagePicture, middle: StagePoint): void {
