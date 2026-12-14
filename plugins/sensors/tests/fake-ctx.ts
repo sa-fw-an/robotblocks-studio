@@ -4,8 +4,12 @@ function notInThisFake(): never {
   throw new Error('The sensors blocks use only service, memory, now and waitUntilTrue');
 }
 
-/** A ctx for one thread of the stack `s1` at run time 2.5, with these services and one thread memory. */
-export function makeFakeCtx(services: Record<string, object>, threadMemory: PlainObject = {}) {
+/** A ctx for one thread of the stack `s1` at run time 2.5, with these services and one thread memory.
+ * A service handed in as undefined is an optional need that is off. */
+export function makeFakeCtx(
+  services: Record<string, object | undefined>,
+  threadMemory: PlainObject = {},
+) {
   const ctx: BlockCtx = {
     value: notInThisFake,
     runMouth: notInThisFake,
@@ -26,8 +30,8 @@ export function makeFakeCtx(services: Record<string, object>, threadMemory: Plai
     listThreads: notInThisFake,
     setting: notInThisFake,
     service: (name) => {
+      if (!(name in services)) throw new Error(`No ${name} service in this fake`);
       const service = services[name];
-      if (service === undefined) throw new Error(`No ${name} service in this fake`);
       // The test hands in each service under its name, so it has the type the block asks for.
       return service as never;
     },
