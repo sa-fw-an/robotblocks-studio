@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
-import { corsHeaders } from './cors.ts';
+import { corsHeaders, mayChange } from './cors.ts';
 import { readJsonBody, writeJson } from './json.ts';
 import type { JsonValue, Reply } from './json.ts';
 import { findHandler } from './routes.ts';
@@ -11,6 +11,7 @@ import { makeHealthRoutes } from './routes/health.ts';
 const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
 const BAD_JSON: Reply = { status: 400, body: { error: 'bad-json' } };
 const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
+const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
 const SERVER_ERROR: Reply = { status: 500, body: { error: 'server-error' } };
 
 /** The health route plus the routes of every feature whose variables are filled in. */
@@ -58,7 +59,14 @@ async function answer(
     response.writeHead(204, headers).end();
     return;
   }
-  const reply = await answerRoute(request, routes);
+  const caller = {
+    method: request.method ?? 'GET',
+    contentType: request.headers['content-type'],
+    origin: request.headers.origin,
+  };
+  const reply = mayChange(caller, config.allowedOrigins)
+    ? await answerRoute(request, routes)
+    : FORBIDDEN;
   writeJson(response, reply, headers);
   // The rest of a too-big body is never read: hang up once the answer is sent.
   if (reply === TOO_BIG) {
