@@ -130,6 +130,25 @@ function defaultRows(hasDrums: boolean): GridRow[] {
   return hasDrums ? [...rows, { kind: 'drum', drum: DEFAULT_DRUM }] : rows;
 }
 
+function instrumentOf(block: ProjectBlock | undefined): string | undefined {
+  const instrument = block?.slots?.instrument;
+  const isSetInstrument = block?.name === 'music.set-instrument';
+  return isSetInstrument && typeof instrument === 'string' ? instrument : undefined;
+}
+
+/** The instrument of the first `set-instrument` in the tool block's mouth, which the preview plays; undefined when there is none. */
+export function readInstrument(
+  project: Project,
+  toolBlock: BlockId | undefined,
+): string | undefined {
+  const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
+  for (let id = top?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
+    const instrument = instrumentOf(project.blocks[id]);
+    if (instrument !== undefined) return instrument;
+  }
+  return undefined;
+}
+
 /** Builds the empty grid from the blocks in the tool block's mouth; the defaults fill what they leave out. */
 export function readSetup(
   project: Project,

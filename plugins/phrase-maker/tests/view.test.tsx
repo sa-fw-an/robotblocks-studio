@@ -89,6 +89,18 @@ test('marking a cell plays its pitch, and unmarking it plays nothing', async () 
   expect(cell('la 4', 3).getAttribute('aria-pressed')).toBe('false');
 });
 
+test('a set-instrument in the tool block mouth is the instrument the preview plays', async () => {
+  const project = makeToolProject([
+    { name: 'music.set-instrument', slots: { instrument: 'sound.violin' } },
+    { name: 'music.pitch', slots: { pitch: { name: 'la', octave: 4 } } },
+  ]);
+  const { record } = await showPhraseMaker(project, false, 't1');
+
+  fireEvent.click(cell('la 4', 1));
+
+  expect(record.notes[0]).toMatchObject({ hz: 440, instrument: 'sound.violin' });
+});
+
 test('Play plays the marked cells column by column, drums as hits, and then turns back into Play', async () => {
   const { record } = await showPhraseMaker();
   fireEvent.click(cell('snare', 2));
