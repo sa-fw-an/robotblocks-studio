@@ -1,5 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
-import { giveVolumes } from './note-marks';
+import { giveTimedMarks } from './note-marks';
 import { readNote } from './note-reading';
 import { readMeasureMark } from './part-reading';
 import type { MeasureMusic, PartReading, ReaderTools } from './part-reading';
@@ -29,11 +29,12 @@ function readMeasure(reading: PartReading, measure: Element | undefined): Measur
   reading.lastStart = NO_TIME;
   reading.graces = undefined;
   reading.volumeMarks = [];
+  reading.hairpinMarks = [];
   for (const child of measure?.children ?? []) {
     if (child.tagName === 'note') readNote(reading, child);
     else readMeasureMark(reading, child);
   }
-  giveVolumes(reading);
+  giveTimedMarks(reading);
   return reading.music;
 }
 
@@ -52,6 +53,8 @@ export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
     graces: undefined,
     volume: undefined,
     volumeMarks: [],
+    hairpin: undefined,
+    hairpinMarks: [],
     music: { notes: [], changes: [], length: NO_TIME },
   };
   return { part, isDrums, measures: part.measures.map((measure) => readMeasure(reading, measure)) };
