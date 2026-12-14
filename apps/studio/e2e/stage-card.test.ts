@@ -8,7 +8,7 @@ function stageFrame(page: Page) {
   return page.locator('.rbs-stage-frame');
 }
 
-// The drawing canvas's top-left pixel, as the project painted it, before any screen filter.
+// The backdrop canvas's top-left pixel, as the project painted it, before any screen filter.
 function cornerPixel(page: Page): Promise<number[]> {
   return stageFrame(page)
     .locator('canvas')

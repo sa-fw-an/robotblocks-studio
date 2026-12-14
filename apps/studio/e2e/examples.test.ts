@@ -9,6 +9,7 @@ import {
   workspaceBlocks,
 } from './app-page';
 import {
+  countBackdropPixels,
   countDrawnPixels,
   openTestProject,
   readRecording,
@@ -104,18 +105,18 @@ test("an example's pictures open with it and show as thumbnails in their file sl
   expect(width).toBeGreaterThan(0);
 });
 
-// Grand staff only shows a staff grid, so every drawn pixel is the grid; Zelda shows no grid.
+// Grand staff only shows a staff grid, which is painted on the backdrop; Zelda shows no grid.
 test("opening an example gives a fresh stage, without the last project's staff grid", async ({
   page,
 }) => {
   await openApp(page);
   await openTestProject(page, 'grand-staff.json');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
+  await expect.poll(() => countBackdropPixels(page)).toBeGreaterThan(0);
 
   await openExample(page, 'Zelda');
 
-  await expect.poll(() => countDrawnPixels(page)).toBe(0);
+  await expect.poll(() => countBackdropPixels(page)).toBe(0);
 });
 
 const WIDE_WINDOW = { width: 1440, height: 900 };
