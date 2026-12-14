@@ -9,6 +9,7 @@ import {
   PAGE_SIZE,
   addProject,
   findVisibleProject,
+  isVisibleProject,
   listProjects,
   openPlanetStore,
   storedBytes,
@@ -47,7 +48,7 @@ function isFull(parts: PlanetParts, entry: Entry): boolean {
 // A remix records the project it came from, which must be one others can see.
 function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string | null): Reply {
   if (!parts.mayPublish(request.callerAddress)) return TOO_MANY;
-  if (remixedFrom !== null && findVisibleProject(parts.database, remixedFrom) === undefined) {
+  if (remixedFrom !== null && !isVisibleProject(parts.database, remixedFrom)) {
     return NOT_FOUND;
   }
   const entry = readEntry(request.body);

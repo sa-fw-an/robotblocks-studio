@@ -178,6 +178,13 @@ export function findVisibleProject(
   return { summary: toSummary(row), file };
 }
 
+/** True when others can see this project. Reads only its id, never its save file. */
+export function isVisibleProject(database: DatabaseSync, id: string): boolean {
+  return (
+    database.prepare('SELECT id FROM projects WHERE id = ? AND hidden = 0').get(id) !== undefined
+  );
+}
+
 /** The hash of a project's owner key, hidden or not, or undefined when there is no such project. */
 export function findOwnerKeyHash(database: DatabaseSync, id: string): string | undefined {
   const row = database.prepare('SELECT owner_key_hash FROM projects WHERE id = ?').get(id);
