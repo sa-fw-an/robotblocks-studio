@@ -30,6 +30,9 @@ gives the action only its own inputs.
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
 is not paced, so a drawing made in a `repeat` still appears at once.
 
+`random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
+with low 10 and high 0 still gives 10.
+
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.
 

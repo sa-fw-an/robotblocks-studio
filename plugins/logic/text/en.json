@@ -25,7 +25,6 @@
     "divideByZero": "You can't divide by zero.",
     "noAnswer": "There's no answer for that.",
     "negativeSquareRoot": "You can't take the square root of {value}, because it is less than zero.",
-    "lowAboveHigh": "The low number, {low}, is bigger than the high number, {high}.",
     "emptyRange": "From low and from high need to be different numbers.",
     "notWhole": "Both numbers need to be whole numbers, but they are {left} and {right}."
   },
@@ -215,7 +214,7 @@
   "keep-between": {
     "label": "keep between",
     "slots": { "value": "number", "low": "low", "high": "high" },
-    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10."
+    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10. Low and high may be either way round."
   },
   "blend": {
     "label": "blend",
