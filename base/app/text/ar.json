@@ -87,6 +87,7 @@
     "selectionDuplicated": "تم تكرار الكتل المحددة"
   },
   "window": {
+    "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
     "languageName": "العربية",
     "direction": "rtl",
     "paletteWidth": "عرض شريط اللوحات",
