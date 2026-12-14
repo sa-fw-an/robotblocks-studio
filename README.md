@@ -11,8 +11,11 @@ You need Node 26 and pnpm 10.
 ```sh
 pnpm install     # also sets up the git hooks
 pnpm check       # format, types, lint and unit tests
-pnpm test:e2e    # opens the app in a real browser
+pnpm build       # builds the app into apps/studio/dist
+pnpm test:e2e    # opens the built app in Chrome
 ```
+
+The live app is at <https://rbs.safwansayeed.in>. Each release puts a new version there.
 
 ## How we work
 
@@ -26,4 +29,6 @@ Commit messages look like `type(scope): summary`, for example `feat(engine): add
 | scope | a folder name in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps` |
 | summary | 72 characters or fewer, no full stop at the end |
 
-A git hook refuses a commit that breaks these rules. Today there is no remote, so commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, CI checks every commit again, and pull requests are merged with a plain merge, never squashed, so every commit lands on `main` as it is.
+A git hook refuses a commit that breaks these rules.
+
+Work goes into `develop` through pull requests. A release is a pull request from `develop` into `main`, and merging it puts the app online. CI checks every pull request. How it all fits: [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md). Taking over the project: [handbook/hand-over.md](handbook/hand-over.md).
