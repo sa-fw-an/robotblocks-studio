@@ -27,7 +27,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Pitch: `show-staff` (staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
-- **Settings:** tempo, meter, key (18 keys), mode (43 modes, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`), custom octave (the ratio the custom temperament repeats at, `2/1` unless changed).
+- **Settings:** tempo, meter, key (18 keys), mode (45 modes, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`), custom octave (the ratio the custom temperament repeats at, `2/1` unless changed).
 - **Status:** each thread's `tempo`, `meter`, `key`, `instrument`, `volume`, `wholeNotesPlayed` and `lastPitch` are listed in `showInStatus`, so the Status tool shows them.
 - **Upgrades:** version 2 turns an old `tuplet` (notes in the time of) into `multiply-note-value`, which is what it did.
 
