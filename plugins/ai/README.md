@@ -1,6 +1,7 @@
 # ai plugin
 
-AI tools for learners: the AI Debugger gives a hint when a program goes wrong. Every tool asks
+AI tools for learners: the AI Debugger gives a hint when a program goes wrong, and the AI Tune
+Maker makes a tune from a few words. Every tool asks
 the shared server's `ai` server feature, which calls an AI provider; the key stays on the server,
 and the app never calls a provider itself.
 
@@ -8,7 +9,7 @@ and the app never calls a provider itself.
 
 | Palette | Blocks |
 |---|---|
-| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens the AI Debugger |
+| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens the AI Debugger. `tune-maker` (Start, trigger `tool`): a click opens the AI Tune Maker |
 
 Settings › Tools… opens each tool too.
 
@@ -39,10 +40,24 @@ Settings › Tools… opens each tool too.
 - **The hint:** the server asks the model to explain what goes wrong in a few short sentences, then
   give one hint or question that leads to the fix, not the whole answer.
 
+## The AI Tune Maker
+
+- **The wish:** what tune to make, like "a happy tune in C", up to 300 characters, sent to
+  `/ai/tune`. The server asks the model for a tune in ABC notation (plain text sheet music) of one
+  voice and single notes, and checks it lightly: from its `X:` line, with a `K:` key line.
+- **The tune** shows as ABC text in a box a keyboard can reach and scroll.
+- **Add to project** (`tune-song.ts`) reads the tune with the ABC reader Import Music has, from the
+  `import-abc` plugin (`listReaders`), then adds it with the `import-song` service's `addSong`: one
+  Start stack for each voice, in one edit step, so one undo takes it back. A tune the reader can't
+  read is said in the reader's own words, and nothing is added. The tune is data: it is only read,
+  never run.
+
 ## Needs
 
 - `tools`: the Tools palette.
 - `server-check`: to find the server and know whether it has the `ai` feature.
+- `import-song`: its `listReaders` and `addSong`, to turn a tune into blocks.
+- `import-abc`: so Import Music has its ABC reader.
 
 ## Services it gives
 

@@ -1,12 +1,17 @@
 {
   "title": "AI tools",
-  "description": "Ask an AI for a hint when your program goes wrong. Needs the shared server with its AI part set up.",
+  "description": "Ask an AI for a hint when your program goes wrong, or for a tune made from a few words. Needs the shared server with its AI part set up.",
   "tools": {
-    "debugger": "AI Debugger"
+    "debugger": "AI Debugger",
+    "tune-maker": "AI Tune Maker"
   },
   "debugger": {
     "label": "AI debugger",
     "help": "Click to open the AI Debugger: ask why your program goes wrong, and get a hint that explains."
+  },
+  "tune-maker": {
+    "label": "AI tune maker",
+    "help": "Click to open the AI Tune Maker: describe a tune in a few words, and add the tune it makes as blocks."
   },
   "debug": {
     "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
@@ -15,6 +20,17 @@
     "example": "Why doesn't my tune play?",
     "ask": "Ask for a hint",
     "answered": "Here is a hint. Try it, then press Play again."
+  },
+  "tune": {
+    "wish": "What tune shall I make?",
+    "example": "a happy tune in C",
+    "make": "Make a tune",
+    "made": "Here is your tune, in ABC notation. Add it to see it as blocks.",
+    "abc": "The tune in ABC notation",
+    "add": "Add to project",
+    "added": "The tune is added as Start stacks. One undo takes it back.",
+    "noReader": "The tune can't be read: the ABC Files plugin is off.",
+    "noNotes": "The tune has no notes to add. Try making another one."
   },
   "status": {
     "checking": "Checking the server…",

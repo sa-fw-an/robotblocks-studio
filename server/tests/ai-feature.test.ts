@@ -11,6 +11,9 @@ test('the ai feature is on with an AI address and model, and no key', () => {
   expect(ai.makeRoutes(OLLAMA)).not.toBeNull();
 });
 
-test('the ai feature answers the AI Debugger at POST /ai/debug', () => {
-  expect(Object.keys(ai.makeRoutes(OLLAMA) ?? {})).toContain('POST /ai/debug');
+test('the ai feature answers each AI tool at its own route', () => {
+  const routes = Object.keys(ai.makeRoutes(OLLAMA) ?? {});
+
+  expect(routes).toContain('POST /ai/debug');
+  expect(routes).toContain('POST /ai/tune');
 });

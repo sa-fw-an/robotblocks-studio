@@ -112,6 +112,7 @@ Its routes, one for each AI tool (`ai/*-tool.ts`):
 | Route | Body | Answer |
 | --- | --- | --- |
 | `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
+| `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, with a `K:` line; else 502 `bad-answer` |
 
 Try it with Ollama, on your own computer, with no key:
 

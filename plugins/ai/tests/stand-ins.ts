@@ -2,6 +2,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PluginContents } from '@rbs/plugin-api';
+import type { ImportedSong, ImportSongService, SongReader } from '../../import-song/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
 import info from '../plugin';
@@ -27,16 +28,54 @@ function serverCheckSaying(check: FeatureCheck): PluginContents {
   };
 }
 
-/** Starts the ai plugin with stand-ins for its needs; the server check gives `check`. */
+// A stand-in ABC reader: a text with a K: line is a song of one part, anything else a problem.
+const ABC_READER: SongReader = {
+  extensions: ['.abc'],
+  read: (bytes) =>
+    new TextDecoder().decode(bytes).includes('K:')
+      ? {
+          songs: [
+            {
+              title: '',
+              song: {
+                changes: [],
+                parts: [{ name: '', instrument: '', isDrums: false, notes: [] }],
+              },
+            },
+          ],
+        }
+      : { problem: 'noTune' },
+  findText: (key) => `the ABC reader says ${key}`,
+  announce: () => undefined,
+};
+
+// Import Music's stand-in keeps each song added, so a test can see it.
+function importSongKeeping(addedSongs: ImportedSong[]): PluginContents {
+  const service: Pick<ImportSongService, 'listReaders' | 'addSong'> = {
+    listReaders: () => [ABC_READER],
+    addSong: (song) => addedSongs.push(song),
+  };
+  return {
+    start: (api) => {
+      api.services.provide('import-song', service);
+    },
+  };
+}
+
+/** Starts the ai plugin with stand-ins for its needs; the server check gives `check`, and each
+ * song Import Music is asked to add goes in `addedSongs`. */
 export function startAi(
   check: FeatureCheck = { isOn: true, address: SERVER },
   base: BaseParts = makeBaseStandIns(),
+  addedSongs: ImportedSong[] = [],
 ) {
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
       standIn('server-check', serverCheckSaying(check)),
+      standIn('import-song', importSongKeeping(addedSongs)),
+      standIn('import-abc', {}),
     ],
     chosen: [info.name],
     base,

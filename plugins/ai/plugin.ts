@@ -7,5 +7,5 @@ export default {
   title: 'ai.title',
   description: 'ai.description',
   icon: 'sparkle',
-  needs: ['tools', 'server-check'],
+  needs: ['tools', 'server-check', 'import-song', 'import-abc'],
 } satisfies PluginInfo;
