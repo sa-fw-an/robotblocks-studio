@@ -34,11 +34,19 @@ The **server address** comes from, in this order:
 
 3. Neither: there is no server, and server-backed plugins switch off.
 
-A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`.
+A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`. Only an `http://` or `https://` address counts; one with a query (`?`) or a hash (`#`) is skipped.
+
+The built app's security rules (its Content Security Policy, in `apps/studio/checks/page-security.ts`) let it call only:
+
+- any `https://` address,
+- `http://localhost` and `http://127.0.0.1`, on any port,
+- the address in `VITE_RBS_SERVER`, if the app was built with one.
+
+So a plain `http://` address on another computer, typed in Settings, is blocked by the page. Use `https://`, or build the app with that address. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
 
 ## Switch off when there is no server
 
-Don't ask the server yourself. The `server-check` plugin does it once, with a short wait, and tells you why a feature is off.
+Don't ask the server yourself. The `server-check` plugin asks it, with a short wait, keeps a good answer for a minute, and tells you why a feature is off.
 
 1. Add it to `needs` in `plugin.ts`:
 
@@ -61,8 +69,14 @@ Don't ask the server yourself. The `server-check` plugin does it once, with a sh
      showMessage(serverCheck.whyOff(check.reason));
      return;
    }
-   await fetch(`${check.address}/projects`);
+   await fetch(`${check.address}/projects`, {
+     method: 'POST',
+     headers: { 'content-type': 'application/json' },
+     body: JSON.stringify(project),
+   });
    ```
+
+   Every call but a `GET` must send JSON, like this, or the server refuses it (403). The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
 `whyOff` gives words in the app's language for each reason:
 

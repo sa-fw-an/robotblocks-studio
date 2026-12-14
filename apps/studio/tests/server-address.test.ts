@@ -24,6 +24,23 @@ test('typed words that are not a web address are skipped', () => {
   expect(chooseServerAddress('ftp://files.test', undefined)).toBeNull();
 });
 
+test('an address keeps its path, so a server can live in a folder', () => {
+  expect(chooseServerAddress('https://example.test/rbs/', undefined)).toBe(
+    'https://example.test/rbs',
+  );
+});
+
+test('an address with a query or a hash is skipped', () => {
+  expect(chooseServerAddress('http://localhost:8787/?key=1', undefined)).toBeNull();
+  expect(chooseServerAddress('http://localhost:8787/#top', undefined)).toBeNull();
+});
+
+test('a name and password in the address are left out', () => {
+  expect(chooseServerAddress('http://me:secret@localhost:8787', undefined)).toBe(
+    'http://localhost:8787',
+  );
+});
+
 test('a plugin reads the address the person typed in Settings through api.server', async () => {
   let address: string | null = null;
   const reader = makeTestPlugin('reader', [], {

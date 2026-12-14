@@ -3,6 +3,8 @@ import type { ServerCheckService } from './services';
 
 // Long enough for a slow computer, short enough that a missing server doesn't hold a plugin up.
 const ANSWER_WAIT_MS = 3000;
+// A server's features change when someone edits its settings, so a kept answer goes stale after a minute.
+const KEEP_ANSWER_MS = 60_000;
 
 // The answer comes from outside the app, so it is checked: `{ ok: true, features: [...] }`.
 function readFeatures(answer: unknown): string[] | null {
@@ -29,13 +31,14 @@ async function askHealth(address: string): Promise<string[] | null> {
 
 /** Makes the `server-check` service for the server address the person has set now. */
 export function makeServerCheck(api: PluginApi): ServerCheckService {
-  let asked: { address: string; features: string[] } | undefined;
+  let asked: { address: string; features: string[]; askedAt: number } | undefined;
 
   async function featuresAt(address: string): Promise<string[] | null> {
-    if (asked?.address === address) return asked.features;
+    const isFresh = asked !== undefined && Date.now() - asked.askedAt < KEEP_ANSWER_MS;
+    if (isFresh && asked?.address === address) return asked.features;
     const features = await askHealth(address);
     // Only a good answer is kept, so a server started later is found on the next check.
-    if (features !== null) asked = { address, features };
+    if (features !== null) asked = { address, features, askedAt: Date.now() };
     return features;
   }
 
