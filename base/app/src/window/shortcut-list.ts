@@ -27,6 +27,7 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
       'homeEnd',
       'stacks',
       'enter',
+      'moveJustThis',
       'run',
       'delete',
       'collapse',
