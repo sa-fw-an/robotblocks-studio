@@ -1,5 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { KeyChange } from './key-changes';
 import type { MidiEvent } from './midi-file';
 import { tickAt } from './tempo-map';
 import type { TempoChange, TempoStep } from './tempo-map';
@@ -10,6 +11,7 @@ export type Meter = { numerator: number; denominator: number };
 const MICROSECONDS_PER_MINUTE = 60_000_000;
 const SET_TEMPO = [0xff, 0x51, 0x03];
 const TIME_SIGNATURE = [0xff, 0x58, 0x04];
+const KEY_SIGNATURE = [0xff, 0x59, 0x02];
 // The usual metronome click: 24 MIDI clocks, and 8 thirty-second notes to a quarter note.
 const CLOCKS_PER_CLICK = 24;
 const THIRTY_SECONDS_PER_QUARTER = 8;
@@ -86,12 +88,33 @@ function meterEvents(
   return events;
 }
 
-/** The first track: every tempo and meter of the run, in tick order. */
+// MIDI writes flats as a negative byte, so -2 is 0xfe.
+function keyEvent(tick: number, key: KeyChange): MidiEvent {
+  return { tick, bytes: [...KEY_SIGNATURE, key.fifths & 0xff, key.isMinor ? 1 : 0] };
+}
+
+function keyEvents(keys: readonly KeyChange[], tempoMap: readonly TempoStep[]): MidiEvent[] {
+  const events: MidiEvent[] = [];
+  for (const key of keys) {
+    const event = keyEvent(tickAt(tempoMap, key.seconds), key);
+    // Two keys on one tick: the later one wins.
+    if (events.at(-1)?.tick === event.tick) events.pop();
+    events.push(event);
+  }
+  return events;
+}
+
+/** The first track: every tempo, meter and key of the run, in tick order. */
 export function conductorTrack(
   messages: readonly SentMessage[],
   tempoMap: readonly TempoStep[],
   startMeter: Meter,
+  keys: readonly KeyChange[],
 ): MidiEvent[] {
-  const events = [...tempoMap.map(tempoEvent), ...meterEvents(messages, tempoMap, startMeter)];
+  const events = [
+    ...tempoMap.map(tempoEvent),
+    ...meterEvents(messages, tempoMap, startMeter),
+    ...keyEvents(keys, tempoMap),
+  ];
   return events.sort((first, second) => first.tick - second.tick);
 }

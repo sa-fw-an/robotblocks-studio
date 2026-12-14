@@ -2,6 +2,7 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { DrumsNamesService } from '../drums/services';
 import { scoreDrum } from './drum-names';
+import { keySignature } from './key-signature';
 import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
 import { writeHeard } from './write-heard';
@@ -16,6 +17,7 @@ function makeScoreService(api: PluginApi): ScoreService {
     writeHeard: (project, notes, pickup) => writeHeard(project, notes, pickup, nameOf),
     pickupOf: pickupOfStack,
     placeDrum: (instrument) => scoreDrum(instrument, nameOf),
+    keySignature,
   };
 }
 

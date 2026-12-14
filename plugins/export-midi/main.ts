@@ -1,7 +1,9 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
+import type { ScoreService } from '../score/services';
 import { readMeter } from './conductor';
 import type { Meter } from './conductor';
+import { keyChangesIn } from './key-changes';
 import { writeMidi } from './write-midi';
 import type { StartTiming } from './write-midi';
 
@@ -31,7 +33,9 @@ export default definePlugin({
       mimeType: 'audio/midi',
       async run(project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-        return writeMidi(render, startTimingOf(project));
+        const score = ctx.api.services.get<ScoreService>('score');
+        const keys = keyChangesIn(project, render.messages, score);
+        return writeMidi(render, startTimingOf(project), keys);
       },
     },
   ],

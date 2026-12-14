@@ -72,7 +72,8 @@ the same score. It adds no blocks and nothing on screen.
   rules as `read`: its pitches, drum kit and percussion line as parts, each written note keeping
   its run time in seconds and the blocks that played it (`source`), so a note split into tied
   heads gives each head its share. `pickupOf(project, stack)` gives the stack's pickup for it, as
-  `read` finds it. Types in `services.ts`.
+  `read` finds it. `keySignature(tonic, mode)` gives a key's sharps or flats, for the MIDI
+  exporter. Types in `services.ts`.
 
 ## Messages it sends
 
