@@ -21,6 +21,8 @@ in plain numbers. `plus`
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text like `"3.1"` is
 words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as that is how a
 project saves a fraction.
+An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
+for that" instead of giving Infinity.
 
 A `do` with no inputs, inside an action, passes on that action's inputs, so `input 1`
 in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,

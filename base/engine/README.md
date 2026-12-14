@@ -10,6 +10,7 @@ It may import only the layers below it: the Plugin API, the Kernel and the Progr
 - Runs each block with its `ctx`, and pauses a thread when it waits.
 - Picks the thread with the earliest run time next, so every run gives the same order.
 - Turns a block's error into a red block, and stops only that thread.
+- Works out each slot to what its type promises. A number or fraction slot fails with `needsNumber` for words, Infinity and NaN.
 - Stops a stack run inside another (`ctx.runStack`) more than 100 deep with a `tooDeep` error. `ctx.isLastBlockOf` lets a plugin see that a block ends such a stack, so a call there can take that stack's place instead of going deeper.
 - Runs a project headless (no screen, no waiting) for exports and tests.
 
