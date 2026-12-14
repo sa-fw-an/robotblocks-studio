@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi, ThreadStatus, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
+import { HarmonyRow } from './harmony-row';
 import { pickColumns } from './status-columns';
 import type { StatusColumn } from './status-columns';
 import { listFields, valueText } from './status-values';
@@ -74,6 +75,7 @@ export function StatusView({ api, toolWindow }: ToolProps): ReactNode {
             <ThreadRow key={thread.id} api={api} thread={thread} columns={columns} />
           ))}
         </tbody>
+        <HarmonyRow api={api} threads={threads} columnCount={columns.length + 1} />
       </table>
     </div>
   );

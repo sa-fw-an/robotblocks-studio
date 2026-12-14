@@ -144,7 +144,7 @@ test('A thread started by when-i-receive copies tempo, key, instrument and volum
   );
 });
 
-test('the Status tool shows each thread’s tempo, meter, key, instrument, volume, place in the music and last pitch', () => {
+test('the Status tool shows each thread’s tempo, meter, key, instrument, volume, place in the music, last pitch and the note sounding now', () => {
   const threadFields = Object.keys(typeof memory.thread === 'object' ? memory.thread : {});
 
   expect(memory.showInStatus).toEqual([
@@ -155,6 +155,7 @@ test('the Status tool shows each thread’s tempo, meter, key, instrument, volum
     'volume',
     'wholeNotesPlayed',
     'lastPitch',
+    'sounding',
   ]);
   expect(threadFields).toEqual(expect.arrayContaining([...(memory.showInStatus ?? [])]));
 });
