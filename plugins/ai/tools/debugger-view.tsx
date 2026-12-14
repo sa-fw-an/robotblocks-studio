@@ -25,6 +25,7 @@ export function DebuggerView({ api }: ToolProps): ReactNode {
           example: find('debug.example'),
           button: find('debug.ask'),
         }}
+        canAskEmpty={true}
         isOff={check.kind !== 'on' || asking.kind === 'asking'}
         onAsk={(question) => {
           ask(debugBody(api.program.read(), failure, question));

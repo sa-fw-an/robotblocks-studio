@@ -10,21 +10,25 @@ import { useReflection } from './use-reflection';
 
 type Talk = ReturnType<typeof useReflection>;
 
+function Summary(props: { api: PluginApi; summary: string; onRestart: () => void }) {
+  return (
+    <section className="rbs-tool-stack ai-form" aria-labelledby="ai-summary">
+      <h3 id="ai-summary">{props.api.text.find('reflect.summary')}</h3>
+      <AnswerText text={props.summary} />
+      <div className="rbs-tool-row">
+        <button type="button" onClick={props.onRestart}>
+          {props.api.text.find('reflect.again')}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 // Before the talk: a button to start it. During it: the answer box and Sum up. After it: the summary.
 function TalkControls({ api, talk, isOff }: { api: PluginApi; talk: Talk; isOff: boolean }) {
   const find = (key: string) => api.text.find(key);
   if (talk.summary !== undefined) {
-    return (
-      <section className="rbs-tool-stack ai-form" aria-labelledby="ai-summary">
-        <h3 id="ai-summary">{find('reflect.summary')}</h3>
-        <AnswerText text={talk.summary} />
-        <div className="rbs-tool-row">
-          <button type="button" onClick={talk.restart}>
-            {find('reflect.again')}
-          </button>
-        </div>
-      </section>
-    );
+    return <Summary api={api} summary={talk.summary} onRestart={talk.restart} />;
   }
   if (talk.messages.length === 0) {
     return (
@@ -40,6 +44,7 @@ function TalkControls({ api, talk, isOff }: { api: PluginApi; talk: Talk; isOff:
       <QuestionForm
         key={talk.messages.length}
         words={{ label: find('reflect.answer'), example: '', button: find('reflect.send') }}
+        canAskEmpty={false}
         isOff={isOff}
         onAsk={talk.answer}
       />

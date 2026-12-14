@@ -111,3 +111,17 @@ test('a failed ask keeps the talk as it was, and says why', async () => {
   expect(talkLines()).toEqual(['MentorWhat did you make?']);
   expect(screen.getByLabelText<HTMLInputElement>('Your answer').value).toBe('A tune');
 });
+
+test('Send is off while the answer box is empty or only spaces', async () => {
+  serverAnswers({ answer: 'What did you make?' });
+  await showTool(ReflectionView, MELODY);
+  await press('Start talking');
+  await screen.findByText('What did you make?');
+
+  const send = screen.getByRole('button', { name: 'Send' });
+  expect(send).toHaveProperty('disabled', true);
+  fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '   ' } });
+  expect(send).toHaveProperty('disabled', true);
+  fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'A tune' } });
+  expect(send).toHaveProperty('disabled', false);
+});

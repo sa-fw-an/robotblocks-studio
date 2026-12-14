@@ -41,3 +41,9 @@ test('a talk out of turn, too long, or summed up with no answer is refused', () 
     reflectTool.toRequest({ outline: '', messages: [QUESTION], isEnding: false }),
   ).toBeUndefined();
 });
+
+test('a blank answer is refused', () => {
+  const blank = [QUESTION, { role: 'learner', text: '  ' }];
+
+  expect(reflectTool.toRequest({ outline: '', messages: blank, isEnding: false })).toBeUndefined();
+});

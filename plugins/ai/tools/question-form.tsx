@@ -10,17 +10,21 @@ type QuestionWords = { label: string; example: string; button: string };
 type QuestionFormProps = {
   words: QuestionWords;
   isOff: boolean;
+  // The AI Debugger may be asked with an empty box; the other tools need words.
+  canAskEmpty: boolean;
   onAsk: (question: string) => void;
 };
 
-/** A one-line question box and its button. Enter asks too. */
-export function QuestionForm({ words, isOff, onAsk }: QuestionFormProps): ReactNode {
+/** A one-line question box and its button. Enter asks too. Its button is off while the box is empty, unless `canAskEmpty`. */
+export function QuestionForm({ words, isOff, canAskEmpty, onAsk }: QuestionFormProps): ReactNode {
   const [question, setQuestion] = useState('');
+  const isAskable = !isOff && (canAskEmpty || question.trim() !== '');
   return (
     <form
       className="rbs-tool-stack ai-form"
       onSubmit={(event) => {
         event.preventDefault();
+        if (!isAskable) return;
         onAsk(question);
       }}
     >
@@ -37,7 +41,7 @@ export function QuestionForm({ words, isOff, onAsk }: QuestionFormProps): ReactN
         />
       </label>
       <div className="rbs-tool-row">
-        <button type="submit" className="rbs-tool-main" disabled={isOff}>
+        <button type="submit" className="rbs-tool-main" disabled={!isAskable}>
           {words.button}
         </button>
       </div>

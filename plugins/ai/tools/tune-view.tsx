@@ -40,6 +40,7 @@ export function TuneView({ api }: ToolProps): ReactNode {
           example: find('tune.example'),
           button: find('tune.make'),
         }}
+        canAskEmpty={false}
         isOff={check.kind !== 'on' || asking.kind === 'asking'}
         onAsk={(wish) => {
           setAddedWords(undefined);
