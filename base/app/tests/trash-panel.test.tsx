@@ -196,3 +196,31 @@ test('Restore all gives items deleted from the same place each a place of their 
   const places = mounted.source.read().stacks.map((stack) => `${stack.x},${stack.y}`);
   expect(new Set(places).size).toBe(3);
 });
+
+test('a double click on Restore puts the item back only once', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  const restore = within(items[0] ?? document.body).getByRole('button', { name: 'Restore' });
+
+  fireEvent.click(restore);
+  fireEvent.click(restore);
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(mounted.source.read().stacks).toHaveLength(1);
+});
+
+test('a double click on Restore all puts every item back only once', async () => {
+  const { mounted } = await openTrashWithTwo();
+  const restoreAllButton = screen.getByRole('button', { name: 'Restore all' });
+
+  fireEvent.click(restoreAllButton);
+  fireEvent.click(restoreAllButton);
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(2);
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(mounted.source.read().stacks).toHaveLength(2);
+});
