@@ -18,6 +18,7 @@
 
 /* Hit targets are at least 44 × 44 px. */
 .rbs-square-button {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -45,6 +46,19 @@
   border-color: var(--ui-focus);
   background: var(--rbs-surface-selected);
   color: var(--ui-focus);
+}
+
+/* The tray sits at the bottom, so its tips show above the buttons. The last one hangs inward from the
+   button's end, so the window's edge can't cut it off. */
+.rbs-workspace-buttons .rbs-square-button[data-tip]::after {
+  top: auto;
+  bottom: calc(100% + 0.375rem);
+  transform-origin: 50% 100%;
+}
+
+.rbs-workspace-buttons .rbs-square-button[data-tip]:last-child::after {
+  inset-inline-end: 0;
+  transform-origin: var(--rbs-tip-end-bottom-origin);
 }
 
 .rbs-square-button:focus-visible {
