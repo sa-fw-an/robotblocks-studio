@@ -33,6 +33,12 @@ None. Import Music's tool block is `import-song`'s.
   play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
   before it. Grace notes before a rest, a backup or a forward are left out, and so are
   `steal-time` and `make-time`.
+- **Staccato and dynamics** (`note-marks.ts`): a note whose `<articulations>` hold `<staccato/>`
+  is staccato. A dynamics mark (ppp, pp, p, mp, mf, f, ff or fff), in a `<direction>` or in a
+  note's `<notations>`, gives the volume the `import-song` service's `volumeOf` says to every note
+  of the part after it, in the file's order, until the next mark; one on a note holds from that
+  note on. Notes before the first mark play at music's starting volume. Import Music plays them in
+  `staccato` and `set-volume` blocks.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
@@ -69,7 +75,8 @@ None. Import Music's tool block is `import-song`'s.
 
 ## Left out
 
-Dynamics, articulations and other marks, lyrics (there are no lyric blocks), `time-only` (a sound
+Other dynamics marks (like sfz and fp), `<sound dynamics>`, hairpins, articulations other
+than staccato, other marks, lyrics (there are no lyric blocks), `time-only` (a sound
 for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says
@@ -80,7 +87,7 @@ and a score whose repeats would play too long (more than 20000 measures).
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `instrumentOf`, `drumOf`, `drumOnStaff` and `graceLengths`.
+  `instrumentOf`, `drumOf`, `drumOnStaff`, `graceLengths` and `volumeOf`.
 
 ## Services it gives
 
