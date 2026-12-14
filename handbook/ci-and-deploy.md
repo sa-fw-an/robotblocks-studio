@@ -10,6 +10,8 @@ How changes are checked on GitHub, and how the app goes online.
 | `main` | Released versions only. Its only pull requests come from `develop`. |
 | your branch | One change. Made from `develop`, deleted after its pull request is merged. |
 
+After each release, `develop` catches up with `main` (step 7 of [release.md](release.md)).
+
 ## What CI checks
 
 CI (continuous integration) is a set of checks GitHub runs on its own machines. Ours is `.github/workflows/ci.yml`. It runs on every pull request into `develop` or `main`.
