@@ -33,7 +33,12 @@ function fitCanvases(holder: HTMLElement, canvases: HTMLCanvasElement[], painter
   painter.resize(width, height);
 }
 
-type Canvases = { holder: HTMLElement; drawing: HTMLCanvasElement; sprites: HTMLCanvasElement };
+type Canvases = {
+  holder: HTMLElement;
+  backdrop: HTMLCanvasElement;
+  drawing: HTMLCanvasElement;
+  sprites: HTMLCanvasElement;
+};
 
 // The run time now, from the run's clock: blocks book a little ahead of it.
 function makeRunClock(api: PluginApi): RunClock {
@@ -44,10 +49,11 @@ function makeRunClock(api: PluginApi): RunClock {
 }
 
 // Paints the picture after each batch of changes, whenever the card changes size, and on every screen frame while a GIF moves. Gives back a stop.
-function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
+function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: Canvases) {
   const stage = findStage(api);
   const painter = makeStagePainter({
     picture: stage.picture,
+    backdropContext: findContext(backdrop),
     drawingContext: findContext(drawing),
     spriteContext: findContext(sprites),
     findDefaultBackground: () => readDefaultBackground(api),
@@ -58,7 +64,7 @@ function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
   });
   const painting = startTimedPainting(makeRunClock(api), painter);
   const resizeWatch = new ResizeObserver(() => {
-    fitCanvases(holder, [drawing, sprites], painter);
+    fitCanvases(holder, [backdrop, drawing, sprites], painter);
     // A GIF already on the stage, as when the card moves, starts moving again from the run time now.
     painting.paintNow();
   });
@@ -78,16 +84,20 @@ function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
   };
 }
 
-/** The stage piece: the drawing with the sprites on top, painted once per batch of due changes. */
+/** The stage piece: the backdrop, the drawing over it and the sprites on top, painted once per batch of due changes. */
 export function StageView({ api }: PieceProps): ReactNode {
   const holderRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef<HTMLCanvasElement>(null);
   const spriteRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const [holder, drawing, sprites] = [holderRef.current, drawingRef.current, spriteRef.current];
-    if (holder === null || drawing === null || sprites === null) return;
-    return startPainting(api, { holder, drawing, sprites });
+    const holder = holderRef.current;
+    const backdrop = backdropRef.current;
+    const drawing = drawingRef.current;
+    const sprites = spriteRef.current;
+    if (holder === null || backdrop === null || drawing === null || sprites === null) return;
+    return startPainting(api, { holder, backdrop, drawing, sprites });
   }, [api]);
 
   return (
@@ -101,6 +111,7 @@ export function StageView({ api }: PieceProps): ReactNode {
         aspectRatio: `${STAGE_WIDTH} / ${STAGE_HEIGHT}`,
       }}
     >
+      <canvas ref={backdropRef} style={LAYER_STYLE} />
       <canvas ref={drawingRef} style={LAYER_STYLE} />
       <canvas ref={spriteRef} style={LAYER_STYLE} />
     </div>

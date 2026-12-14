@@ -37,7 +37,7 @@ const PROJECT = {
   },
 };
 
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the drawing layer first, then the sprites.
+// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
 class FakeCanvas {
   static contexts: FakeContext[] = [];
   readonly context = makeFakeContext();
@@ -100,7 +100,7 @@ test('the Stage video shows the shown GIF changing frame over time', async () =>
   });
 
   const colors = [0.2, 0.7].map((runTime) => {
-    const spriteLayer = FakeCanvas.contexts[1]?.drawnImages;
+    const spriteLayer = FakeCanvas.contexts[2]?.drawnImages;
     spriteLayer?.splice(0);
     film.paintAt(runTime);
     return colorOf(spriteLayer?.[0]);
