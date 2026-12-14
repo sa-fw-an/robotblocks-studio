@@ -5,6 +5,7 @@ import type {
   Project,
   ProjectBlock,
   ProjectSlotValue,
+  Stack,
 } from '@rbs/plugin-api';
 import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
 
@@ -33,8 +34,8 @@ function addSlot(adder: Adder, slot: ReadSlot): ProjectSlotValue {
   return 'list' in slot ? slot.list.map((item) => addItem(adder, item)) : addItem(adder, slot);
 }
 
-function addBlock(adder: Adder, read: ReadBlock, next?: BlockId): BlockId {
-  const id = adder.makeId();
+function addBlock(adder: Adder, read: ReadBlock, next?: BlockId, keptId?: BlockId): BlockId {
+  const id = keptId ?? adder.makeId();
   const block: ProjectBlock = { name: read.name };
   const slots = Object.entries(read.slots);
   if (slots.length > 0) {
@@ -51,9 +52,13 @@ function addBlock(adder: Adder, read: ReadBlock, next?: BlockId): BlockId {
 }
 
 // Adds the chain from the bottom up, so each block knows the id of the one below it.
-function addChain(adder: Adder, chain: readonly ReadBlock[]): BlockId | undefined {
+// The top block can keep an old id, so data kept for that block still finds it.
+function addChain(adder: Adder, chain: readonly ReadBlock[], topId?: BlockId): BlockId | undefined {
   let below: BlockId | undefined;
-  for (const read of chain.toReversed()) below = addBlock(adder, read, below);
+  chain.toReversed().forEach((read, index) => {
+    const isTop = index === chain.length - 1;
+    below = addBlock(adder, read, below, isTop ? topId : undefined);
+  });
   return below;
 }
 
@@ -74,17 +79,22 @@ function placeBeside(project: Project, count: number): Place {
   return { x: rightmost + count * STACK_GAP_X, y: FIRST_STACK.y };
 }
 
-// A stack keeps the place of the old stack its function is named after, even when the functions moved.
-function placeStacks(project: Project, stacks: readonly ReadStack[]): Place[] {
+// The old stack each new stack replaces: the one its function is named after, used once at most.
+function findOldStacks(project: Project, stacks: readonly ReadStack[]): (Stack | undefined)[] {
   const taken = new Set<number>();
-  let besideCount = 0;
   return stacks.map((stack) => {
     const index = oldStackIndex(stack.name);
-    const old = index === undefined || taken.has(index) ? undefined : project.stacks[index];
-    if (index !== undefined && old !== undefined) {
-      taken.add(index);
-      return { x: old.x, y: old.y };
-    }
+    if (index === undefined || taken.has(index)) return undefined;
+    taken.add(index);
+    return project.stacks[index];
+  });
+}
+
+// A stack keeps the place of the old stack it replaces, even when the functions moved.
+function placeStacks(project: Project, olds: readonly (Stack | undefined)[]): Place[] {
+  let besideCount = 0;
+  return olds.map((old) => {
+    if (old !== undefined) return { x: old.x, y: old.y };
     besideCount += 1;
     return placeBeside(project, besideCount);
   });
@@ -104,10 +114,12 @@ export function replaceStacksStep(
     changes.push({ kind: 'removeBlock', id, block });
   }
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
-  const places = placeStacks(project, stacks);
+  const olds = findOldStacks(project, stacks);
+  const places = placeStacks(project, olds);
   const tops: BlockId[] = [];
   stacks.forEach((stack, index) => {
-    const top = addChain(adder, stack.blocks);
+    // The top keeps the old top's id, so a Start's Mute, Solo and kept tool work stay with it.
+    const top = addChain(adder, stack.blocks, olds[index]?.top);
     const place = places[index];
     if (top === undefined || place === undefined) return;
     changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });

@@ -32,14 +32,19 @@ test('the step removes every old stack and block, last stack first', () => {
   ]);
 });
 
-test('a new stack takes the place of the old stack it is named after, with an id not used before', () => {
+test('a new stack takes the place and the top id of the old stack it is named after', () => {
   const step = replaceStacksStep(OLD, [stack('stack1')], 'label');
 
   expect(step.changes.slice(4)).toEqual([
-    { kind: 'addBlock', id: 'code2', block: { name: 'turtle.pen-down' } },
-    { kind: 'addStack', index: 0, stack: { top: 'code2', x: 40, y: 40 } },
+    { kind: 'addBlock', id: 'code1', block: { name: 'turtle.pen-down' } },
+    { kind: 'addStack', index: 0, stack: { top: 'code1', x: 40, y: 40 } },
   ]);
-  expect(step.focus).toEqual(['code2']);
+});
+
+test('only a stack named after an old one keeps its id; any other gets an id not used before', () => {
+  const step = replaceStacksStep(OLD, [stack('stack2'), stack('square')], 'label');
+
+  expect(step.focus).toEqual(['b2', 'code2']);
 });
 
 test('stacks keep their places by name when their functions change order', () => {

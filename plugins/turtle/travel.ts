@@ -9,7 +9,8 @@ function lengthOfPiece({ from, to }: Segment): number {
   return Math.hypot(to.x - from.x, to.y - from.y);
 }
 
-function isSamePoint(first: StagePoint, second: StagePoint): boolean {
+/** Whether two stage points are the very same place. */
+export function isSamePoint(first: StagePoint, second: StagePoint): boolean {
   return first.x === second.x && first.y === second.y;
 }
 

@@ -59,3 +59,12 @@ test('a window with nothing kept starts with no unsaved work', async () => {
 
   expect(unsavedWork).toEqual([]);
 });
+
+// Only the newest 20 kept works stay, so opening many tool blocks must not push out real work.
+test('opening the window keeps nothing until a cell is clicked', async () => {
+  const { kept } = await showPhraseMaker();
+
+  expect(kept).toEqual([]);
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 1' }));
+  expect(kept).toHaveLength(1);
+});
