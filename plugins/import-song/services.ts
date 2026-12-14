@@ -3,6 +3,9 @@ import type { Fraction, PluginApi } from '@rbs/plugin-api';
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'fa#', octave: 4 }`. */
 export type SongPitch = { name: string; octave: number };
 
+/** A hairpin in sheet music: the notes under it get louder or softer. */
+export type Hairpin = 'crescendo' | 'decrescendo';
+
 /** One note of an imported part. Times are exact fractions of a whole note from the start of the song. */
 export type ImportedNote = {
   start: Fraction;
@@ -17,6 +20,10 @@ export type ImportedNote = {
   isTiedToNext?: boolean;
   // The file marks it staccato, so it sounds short.
   isStaccato?: boolean;
+  // The file marks it with an accent, so it sounds louder.
+  isAccented?: boolean;
+  // It is under a hairpin: each note gets louder (crescendo) or softer (decrescendo).
+  hairpin?: Hairpin;
   // How loud it plays, 0 to 100, from the file's dynamics marks. Without it, it plays at music's starting volume.
   volume?: number;
 };

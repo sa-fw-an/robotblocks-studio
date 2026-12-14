@@ -55,8 +55,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
   its notes. A note has a start, a length, its MIDI key number (60 is middle C), and, when the file
   spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note
-  the file ties into the next one says so (`isTiedToNext`). A note may be staccato
-  (`isStaccato`) and have a volume, 0 to 100, from the file's dynamics marks (`volume`).
+  the file ties into the next one says so (`isTiedToNext`). A note may be staccato, accented, under
+  a hairpin (`crescendo` or `decrescendo`), and have a volume, 0 to 100, from dynamics marks.
 
 ## How a song becomes blocks
 
@@ -90,12 +90,12 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Changes later in the song** go between the notes, never inside a tie, so every note of a tie
   plays at one tempo. A note held across a change is struck again after it. At one time the last
   change of each kind wins, and a change to what already holds is left out.
-- **Staccato and volume:** pieces next to each other that play alike share one `music.staccato`
-  when staccato, inside one `music.set-volume` when they have a volume. A piece is staccato when a note that starts in it is (a chord
-  marks it on one note), unless a note is held into it or on out of it, which is never cut short.
-  It takes the volume of its newest note. A rest, and a piece a tie holds a note into, play like
-  the piece before, so a holder isn't broken and a held note is never struck again. A part with
-  no volume plays at music's starting volume, with no `set-volume`.
+- **Staccato, accents, hairpins and volume:** pieces next to each other that play alike share one
+  holder for each: `music.set-volume`, then `music.crescendo` or `music.decrescendo` (5 a note, as
+  music's own), `music.accent`, then `music.staccato`. A piece plays as the notes that start in it:
+  staccato or accented when one is (a chord marks it on one note), with the newest one's volume and
+  hairpin. A piece with a note held into it or on out of it is never staccato. A rest, and a piece
+  a tie holds a note into, play like the piece before, so a held note is never struck again.
 - **Tempos** are kept to the hundredth and to 30–1000, as the music plugin keeps them.
 - A note with no length is left out.
 
