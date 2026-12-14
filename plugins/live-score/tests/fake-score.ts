@@ -5,6 +5,7 @@ import type {
   HeardScore,
   ScoreDrum,
   ScoreMeasure,
+  ScoreMeter,
   ScorePart,
   ScorePitch,
   WrittenNote,
@@ -103,6 +104,11 @@ function partOf(
   const clef = clefs[kind];
   const part: ScorePart = { name: '', clef, key: C_MAJOR, meter: FOUR_FOUR, measures };
   return pickup === undefined ? part : { ...part, pickup };
+}
+
+/** The stand-in's `meterNumbers`, by the score service's rule: 2 beats of 3/8 shows 6 over 8. */
+export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number } {
+  return { top: meter.beatsPerBar * meter.beatValue.top, bottom: meter.beatValue.bottom };
 }
 
 /** The stand-in's `writeHeard`. */

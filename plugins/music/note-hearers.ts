@@ -1,12 +1,24 @@
 import type { BlockCtx } from '@rbs/plugin-api';
-import type { MusicNotesService, NoteHearer } from './services';
+import musicMemory from './memory';
+import type { MusicNotesService, NoteHearer, NoteTimesHearer } from './services';
 
-/** The `music.notes` service, with the part only music uses: telling every listener a note played. */
-export type NoteHearers = MusicNotesService & { tell(ctx: BlockCtx, start: number): void };
+/** The `music.notes` service, with the parts only music uses: telling every listener a note played, and its times. */
+export type NoteHearers = MusicNotesService & {
+  tell(ctx: BlockCtx, start: number): void;
+  tellTimes(ctx: BlockCtx, start: number, end: number): void;
+};
+
+// Inside a tie or tuplet the notes are only collected and wait for their mouth to end, so they don't count.
+// `define-mode` builds a note it never plays, so neither does it.
+function isBuilding(ctx: BlockCtx): boolean {
+  const thread = ctx.memory(musicMemory);
+  return thread.building !== null && thread.tied === null && thread.definingMode === null;
+}
 
 /** Makes the `music.notes` service. Call it once, in `start`. */
 export function makeNoteHearers(): NoteHearers {
   const hearers = new Set<NoteHearer>();
+  const timesHearers = new Set<NoteTimesHearer>();
   return {
     listen(hear) {
       hearers.add(hear);
@@ -14,8 +26,18 @@ export function makeNoteHearers(): NoteHearers {
         hearers.delete(hear);
       };
     },
+    isBuilding,
+    listenToTimes(hear) {
+      timesHearers.add(hear);
+      return () => {
+        timesHearers.delete(hear);
+      };
+    },
     tell(ctx, start) {
       for (const hear of hearers) hear(ctx, start);
+    },
+    tellTimes(ctx, start, end) {
+      for (const hear of timesHearers) hear(ctx, start, end);
     },
   };
 }

@@ -1,7 +1,7 @@
 import type { Booking, HeadlessRender } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { StageCanvas, StagePictureService } from '../../stage/services';
-import { paintPng } from '../paint-png';
+import { paintPng, paintPngNow } from '../paint-png';
 
 const BOOKINGS: Booking[] = [{ name: 'stage.background', runTime: 0, data: { hue: 0 } }];
 const RENDER: HeadlessRender = {
@@ -29,7 +29,8 @@ class FakeCanvas {
   }
 }
 
-type Painted = { bookings: readonly Booking[]; canvas: StageCanvas; endTime: number };
+// What the fake stage was asked to paint; `now` when it was asked for the stage as it is now.
+type Painted = { bookings: readonly Booking[] | 'now'; canvas: StageCanvas; endTime?: number };
 
 // A stage service that only notes what it was asked to paint.
 function makeFakeStage(painted: Painted[]): StagePictureService {
@@ -44,6 +45,13 @@ function makeFakeStage(painted: Painted[]): StagePictureService {
     },
     startFilm: () => {
       throw new Error('not used');
+    },
+    pictureNow: () => {
+      throw new Error('not used');
+    },
+    paintNow: (canvas) => {
+      painted.push({ bookings: 'now', canvas });
+      return Promise.resolve();
     },
   };
 }
@@ -72,4 +80,14 @@ test('the PNG shows the stage at the run time the render ended, so an animated G
   await paintPng(makeFakeStage(painted), RENDER);
 
   expect(painted[0]?.endTime).toBe(2.5);
+});
+
+test('the PNG of the stage now is the stage as it is, painted by the stage service, with no render', async () => {
+  vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+  const painted: Painted[] = [];
+
+  const file = await paintPngNow(makeFakeStage(painted));
+
+  expect(file.type).toBe('image/png');
+  expect(painted).toMatchObject([{ bookings: 'now', canvas: { width: 1200, height: 900 } }]);
 });

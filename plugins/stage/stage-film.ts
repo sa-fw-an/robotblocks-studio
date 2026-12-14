@@ -7,7 +7,7 @@ import { loadImages } from './sprite-images';
 import { makeStagePainter } from './stage-painter';
 import { makePicture } from './stage-picture';
 
-/** A hidden canvas the film paints one layer on, like the stage piece's drawing or sprite canvas. */
+/** A hidden canvas the film paints one layer on, like the stage piece's backdrop, drawing or sprite canvas. */
 type Layer = { canvas: OffscreenCanvas; context: StageContext };
 
 function makeLayer(width: number, height: number): Layer {
@@ -24,7 +24,7 @@ function spriteImagesIn(bookings: readonly Booking[]): string[] {
     .map((booking) => (booking.data as StageBookings['stage.sprite']).sprite.image);
 }
 
-// Live play paints each booking when it falls due, on two canvases: the drawing, then sprites on top.
+// Live play paints each booking when it falls due, on three canvases: the backdrop, the drawing, then sprites on top.
 /** Starts a film of a render's bookings on a canvas: the stage piece's own painter, fed the bookings in run time order. */
 export async function startFilm(
   api: PluginApi,
@@ -34,10 +34,12 @@ export async function startFilm(
   // Stable, so bookings at the same run time keep the order they were made in.
   const inTimeOrder = bookings.toSorted((first, second) => first.runTime - second.runTime);
   const picture = makePicture();
+  const backdrop = makeLayer(width, height);
   const drawing = makeLayer(width, height);
   const sprites = makeLayer(width, height);
   const painter = makeStagePainter({
     picture,
+    backdropContext: backdrop.context,
     drawingContext: drawing.context,
     spriteContext: sprites.context,
     findDefaultBackground: () => readDefaultBackground(api),
@@ -57,6 +59,7 @@ export async function startFilm(
       }
       painter.paint(runTime);
       context.setTransform(1, 0, 0, 1, 0, 0);
+      context.drawImage(backdrop.canvas, 0, 0);
       context.drawImage(drawing.canvas, 0, 0);
       context.drawImage(sprites.canvas, 0, 0);
     },

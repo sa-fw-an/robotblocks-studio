@@ -10,6 +10,8 @@ const FIELD_OF_BLOCK: Record<string, string> = {
   'music.current-pitch': 'music.lastPitch',
   'music.whole-notes-played': 'music.wholeNotesPlayed',
   'music.current-meter': 'music.meter',
+  'music.beat-count': 'music.beat',
+  'music.bar-count': 'music.bar',
 };
 
 // Logic keeps each variable by its name key: trimmed, each run of spaces as one, then lowercase.

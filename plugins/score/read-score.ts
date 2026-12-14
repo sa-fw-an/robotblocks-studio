@@ -4,10 +4,16 @@ import { drumPart, pitchedPart } from './parts';
 import type { NameOf, PartFrame } from './parts';
 import { pickupOfStack } from './pickup';
 import { readPlayedThreads } from './played-notes';
+import { roundedLines } from './rounded-pitches';
 import type { Score } from './services';
 
-/** Reads a render as a score: a part for each thread's pitches, its drum kit and its percussion line, in the order threads started. `nameOf` names the drums. */
-export function readScore(project: Project, render: HeadlessRender, nameOf: NameOf): Score {
+/** Reads a render as a score: a part for each thread's pitches, its drum kit and its percussion line, in the order threads started. `nameOf` names the drums; `roundedLine` words each pitch between two keys. */
+export function readScore(
+  project: Project,
+  render: HeadlessRender,
+  nameOf: NameOf,
+  roundedLine: string,
+): Score {
   const a4 = a4OfSetting(project);
   const playedThreads = readPlayedThreads(render).map((thread) => ({
     thread,
@@ -28,5 +34,6 @@ export function readScore(project: Project, render: HeadlessRender, nameOf: Name
     title: project.title,
     tempo: playedThreads[0]?.start.tempo ?? tempoOfSetting(project),
     parts,
+    rounded: roundedLines(playedThreads, a4, roundedLine),
   };
 }

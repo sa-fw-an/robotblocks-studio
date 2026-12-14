@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import type { StageSpritesService } from '../../stage/services';
+import type { TurtleService } from '../../turtle/services';
 import answerBlock from '../blocks/answer';
 import askBlock from '../blocks/ask';
 import keyBlock from '../blocks/key';
@@ -18,13 +19,20 @@ import { startSensors } from './start-sensors';
 
 const HOME = { x: 0, y: 0 };
 
-async function startBlocks(threadMemory = {}) {
+async function startBlocks(threadMemory = {}, turtle?: TurtleFacts) {
   const world = await startSensors();
   await world.prepare(false);
   const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
-  const services = { sensors: world.sensors, 'stage.sprites': sprites };
+  const services = {
+    sensors: world.sensors,
+    'stage.sprites': sprites,
+    ...(turtle === undefined ? {} : { turtle }),
+  };
   return { ...world, ctx: makeFakeCtx(services, threadMemory) };
 }
+
+// The turtle plugin as pixel colour asks it: the stack a thread drives, and where that turtle is.
+type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read'>;
 
 test('key gives the last key pressed, and empty text before any', async () => {
   const world = await startBlocks();
@@ -104,7 +112,7 @@ test('pixel colour inside as-thread reads under the turtle this thread drives', 
   const services = {
     sensors: world.sensors,
     'stage.sprites': sprites,
-    turtle: { drivenStack: () => 's2' },
+    turtle: { drivenStack: () => 's2', read: () => ({ x: -30, y: 20, heading: 0, hue: 0 }) },
   };
 
   runBlock(pixelColorBlock, makeFakeCtx(services));

@@ -27,6 +27,9 @@ const GOOD_NOTE = {
 };
 
 // Each drum's words, as the drums plugin would give them in English.
+// The words for each pitch between two keys, as the score plugin's text gives them.
+const ROUNDED_LINE = '{hz} Hz is written as {pitch}, {cents} cents away.';
+
 function nameOf(instrument: string): string {
   return instrument.replace('drums.', '');
 }
@@ -46,7 +49,7 @@ test('music messages with missing or wrong fields are skipped, and the good ones
     { name: 'music.notePlayed', data: { ...GOOD_NOTE, thread: 2 } },
   ]);
 
-  const score = readScore(PROJECT, render, nameOf);
+  const score = readScore(PROJECT, render, nameOf, ROUNDED_LINE);
 
   expect(score.tempo).toBe(90);
   expect(score.parts).toHaveLength(1);
@@ -74,6 +77,7 @@ test("the key, meter and tempo set before the first note are the part's start, n
       noteAt('0'),
     ]),
     nameOf,
+    ROUNDED_LINE,
   );
   const part = score.parts[0];
 
@@ -93,6 +97,7 @@ test('a key, meter or tempo change between notes goes on the next note', () => {
       noteAt('1/4'),
     ]),
     nameOf,
+    ROUNDED_LINE,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toMatchObject({
@@ -112,6 +117,7 @@ test('a change to what the part already has is not written', () => {
       noteAt('1/4'),
     ]),
     nameOf,
+    ROUNDED_LINE,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toBeUndefined();
@@ -127,6 +133,7 @@ test('a meter change starts a new bar, even after a bar that is not full', () =>
       noteAt('1/4', '3/4'),
     ]),
     nameOf,
+    ROUNDED_LINE,
   );
   const measures = score.parts[0]?.measures ?? [];
 
@@ -147,6 +154,7 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
       drumsAt('1/4', ['drums.dog']),
     ]),
     nameOf,
+    ROUNDED_LINE,
   );
   const instruments = (index: number) =>
     score.parts[index]?.measures[0]?.notes.map((note) => note.drums.map((drum) => drum.instrument));
@@ -157,7 +165,12 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
 });
 
 test('a drum carries its name from the drums plugin, for the exporters and the Live score', () => {
-  const score = readScore(PROJECT, renderOf([STARTED, drumsAt('0', ['drums.gong'])]), nameOf);
+  const score = readScore(
+    PROJECT,
+    renderOf([STARTED, drumsAt('0', ['drums.gong'])]),
+    nameOf,
+    ROUNDED_LINE,
+  );
 
   expect(score.parts[0]?.measures[0]?.notes[0]?.drums[0]?.name).toBe('gong');
 });
@@ -174,7 +187,7 @@ test("each pitch is spelled from the message's hertz, even when a tie held it an
   };
   const render = { ...renderOf([STARTED, chord]), bookings: [doOnly] };
 
-  const score = readScore(PROJECT, render, nameOf);
+  const score = readScore(PROJECT, render, nameOf, ROUNDED_LINE);
 
   expect(score.parts[0]?.measures[0]?.notes[0]?.pitches).toEqual([
     { step: 'G', alter: 0, octave: 4 },
@@ -197,7 +210,7 @@ test('a pitch two chords share is tied on its own, and the other pitches are not
     chordAt('1/4', ['sol 4', 'do 4'], [392, 261.63], [392]),
   ]);
 
-  const notes = readScore(PROJECT, render, nameOf).parts[0]?.measures[0]?.notes;
+  const notes = readScore(PROJECT, render, nameOf, ROUNDED_LINE).parts[0]?.measures[0]?.notes;
 
   expect(notes?.[0]).toMatchObject({ isTiedToNext: false, tiedPitches: [0] });
   expect(notes?.[1]?.tiedPitches).toBeUndefined();

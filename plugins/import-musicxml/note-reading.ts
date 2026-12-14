@@ -63,15 +63,17 @@ function staffPlace(note: Element): { step: string; octave: number } {
   return { step: childText(pitch, 'step'), octave: childNumber(pitch, 'octave') ?? MIDDLE_OCTAVE };
 }
 
-// A drum is known by its General MIDI drum key, else by its place on the staff and its head.
+// A drum is known by its General MIDI drum key, else by its place on the staff and its head. With a
+// key, the place still picks between drums that share it, like the clang and the splash.
 function drumSound(reading: PartReading, note: Element): DrumSound {
   const { tools } = reading;
-  const midiKey = drumKeyOf(reading, note);
-  if (midiKey !== undefined) return { key: midiKey, drum: tools.drumOf(midiKey) };
   const { step, octave } = staffPlace(note);
   const head = childText(note, 'notehead') || 'normal';
+  const placed = tools.drumOnStaff(step, octave, head, reading.isOneLineStaff);
+  const midiKey = drumKeyOf(reading, note);
+  if (midiKey !== undefined) return { key: midiKey, drum: tools.drumOfKeyAt(midiKey, placed) };
   const key = tools.writtenPitch(step, 0, octave)?.key ?? 0;
-  return { key, drum: tools.drumOnStaff(step, octave, head, reading.isOneLineStaff) };
+  return { key, drum: placed };
 }
 
 function noteSound(reading: PartReading, note: Element): NoteSound | undefined {

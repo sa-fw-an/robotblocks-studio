@@ -32,6 +32,29 @@ test("the rows are the key's eight notes, highest at the top, with 16 columns to
   expect(names.at(-1)).toBe('do 4, column 16, off');
 });
 
+test('the pitch blocks inside the tool block are the rows, highest at the top, each pitch once', async () => {
+  const pitchBlock = (name: string, octave: number) => ({
+    id: `${name}${String(octave)}`,
+    block: { name: 'music.pitch', slots: { pitch: { name, octave } } },
+  });
+  const setup = [
+    pitchBlock('mi', 4),
+    pitchBlock('sol', 5),
+    pitchBlock('do', 4),
+    pitchBlock('mi', 4),
+  ];
+
+  await showScanner(undefined, undefined, setup);
+
+  const names = cellNames();
+  expect(names).toHaveLength(3 * 16);
+  expect([names[0], names[16], names[32]]).toEqual([
+    'sol 5, column 1, off',
+    'mi 4, column 1, off',
+    'do 4, column 1, off',
+  ]);
+});
+
 test('the rows are named in the pitch names music gives, like letters when a person picked them', async () => {
   await showScanner(undefined, LETTERS_KEY);
 

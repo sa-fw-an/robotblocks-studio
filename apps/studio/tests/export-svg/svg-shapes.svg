@@ -3,7 +3,7 @@
 <polyline points="600,450 600,300" fill="none" stroke="#19c63c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
 <polyline points="600,300 729.9,375" fill="none" stroke="#19c63c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
 <polyline points="729.9,375 600,450" fill="none" stroke="#19c63c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-<polygon points="600,450 600,300 729.9,375 600,450" fill="#19c63c" opacity="0.5"/>
+<path d="M 600,450 600,300 729.9,375 600,450 Z" fill="#19c63c" opacity="0.5"/>
 <polyline points="300,250 300.3,243.03 301.22,236.11 302.73,229.29 304.82,222.64 307.5,216.19 310.72,210 314.47,204.11 318.72,198.58 323.43,193.43 328.58,188.72 334.11,184.47 340,180.72 346.19,177.5 352.64,174.82 359.29,172.73 366.11,171.22 373.03,170.3 380,170" fill="none" stroke="#19c63c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text transform="translate(380 170) rotate(90)" font-family="serif" font-size="32" fill="#19c63c">Tom &amp; &quot;Jerry&quot; &lt;3</text>
 </svg>

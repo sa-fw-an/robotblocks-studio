@@ -58,10 +58,12 @@ test('a scrolled view moves the drawing the other way', () => {
 test('a see-through fill gets an opacity, and numbers keep two decimals', () => {
   const fill = {
     kind: 'fill',
-    points: [
-      { x: 0.123, y: 0 },
-      { x: 10, y: 0 },
-      { x: 10, y: 10 },
+    parts: [
+      [
+        { x: 0.123, y: 0 },
+        { x: 10, y: 0 },
+        { x: 10, y: 10 },
+      ],
     ],
     color: COLOR,
     translucency: 25,
@@ -70,7 +72,7 @@ test('a see-through fill gets an opacity, and numbers keep two decimals', () => 
   const svg = writeSvg(pictureWith([fill]), toCss);
 
   expect(bodyOf(svg)).toEqual([
-    '<polygon points="600.12,450 610,450 610,440" fill="hue0" opacity="0.75"/>',
+    '<path d="M 600.12,450 610,450 610,440 Z" fill="hue0" opacity="0.75"/>',
   ]);
 });
 

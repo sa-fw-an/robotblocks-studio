@@ -10,12 +10,25 @@ export type StageColor = { hue: number; shade: number; grey: number };
 /** How a line is drawn. `translucency` is 0 (solid) to 100 (see-through). */
 export type StagePen = { color: StageColor; translucency: number; size: number };
 
-/** One change to the drawing, booked at a run time. */
+/** One change to the drawing, booked at a run time. `owner` is an id the caller picks for what drew it, like a turtle's stack. */
 export type StageDrawing =
-  // A line through these points. Arcs and curves are sent as many short steps.
-  | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen }
-  // A shape filled in. An open shape is closed from the last point to the first.
-  | { kind: 'fill'; points: readonly StagePoint[]; color: StageColor; translucency: number }
+  // A line through these points. Arcs and curves are sent as many short steps. A growing line shows over the
+  // drawing until its owner's next drawing takes its place, so a line can grow without piling up pieces.
+  | {
+      kind: 'line';
+      points: readonly StagePoint[];
+      pen: StagePen;
+      owner?: string;
+      isGrowing?: boolean;
+    }
+  // A shape filled in, as one or more parts. An open part is closed from its last point to its first.
+  | {
+      kind: 'fill';
+      parts: readonly (readonly StagePoint[])[];
+      color: StageColor;
+      translucency: number;
+      owner?: string;
+    }
   // `heading` is in degrees, clockwise from up; `size` is in stage units.
   | {
       kind: 'text';
@@ -25,9 +38,10 @@ export type StageDrawing =
       font: string;
       size: number;
       pen: StagePen;
+      owner?: string;
     }
-  // Clears the drawing, but not the background.
-  | { kind: 'clear' };
+  // Clears the drawing, but not the background. With an owner, it takes away only that owner's drawings.
+  | { kind: 'clear'; owner?: string };
 
 /** Where a sprite sits: `scene` sprites, like shown pictures, are painted under `actor` sprites, like turtles. */
 export type StageSpriteLayer = 'scene' | 'actor';
@@ -121,6 +135,10 @@ export type StagePictureService = {
   pictureAfter(bookings: readonly Booking[]): StageEndPicture;
   /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does at run time `endTime`. */
   paint(bookings: readonly Booking[], canvas: StageCanvas, endTime: number): Promise<void>;
+  /** What the stage shows on screen now, as a copy, so an exporter can save the stage as it is. */
+  pictureNow(): StageEndPicture;
+  /** Paints what the stage shows on screen now onto a canvas, sprites included, as they show at the run time now. */
+  paintNow(canvas: StageCanvas): Promise<void>;
   /** Starts a film of a render's bookings on a canvas, for a video. Sprite pictures load first. */
   startFilm(bookings: readonly Booking[], canvas: StageCanvas): Promise<StageFilm>;
 };

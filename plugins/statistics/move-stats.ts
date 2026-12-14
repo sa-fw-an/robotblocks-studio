@@ -12,7 +12,9 @@ function numberIn(data: PlainValue | undefined, field: string): number {
 }
 
 // An arc goes round part of a circle, so its length is that part of the circle, not the straight line across.
+// A bezier says how long its curve was.
 function stepsOf(data: PlainObject): number {
+  if (data.kind === 'bezier') return numberIn(data, 'length');
   if (data.kind === 'arc') {
     const angle = Math.abs(numberIn(data, 'angle'));
     return (angle / DEGREES_IN_HALF_TURN) * Math.PI * Math.abs(numberIn(data, 'radius'));

@@ -35,8 +35,11 @@ const recordingSound = definePlugin({
 
 const SHEET_MUSIC_PLUGINS = ['logic', 'music', 'drums', 'score'];
 
-/** Exports a project file from `projects/` with one exporter, by full name, and gives back the text. */
-export async function exportSheetMusic(projectFile: string, exporter: string): Promise<string> {
+/** Exports a project file from `projects/` with one exporter, by full name, and gives back the text and the words of each notification sent. */
+export async function exportSheetMusicNoticed(
+  projectFile: string,
+  exporter: string,
+): Promise<{ text: string; notified: string[] }> {
   const sound = makeTestPlugin('sound', [], recordingSound);
   const exporterPlugin = exporter.split('.')[0] ?? exporter;
   const base = await startTestBase([...SHEET_MUSIC_PLUGINS, exporterPlugin], [sound]);
@@ -58,5 +61,10 @@ export async function exportSheetMusic(projectFile: string, exporter: string): P
     exporter,
     'Untitled',
   );
-  return new TextDecoder().decode(file.bytes);
+  return { text: new TextDecoder().decode(file.bytes), notified: base.notified };
+}
+
+/** Exports a project file from `projects/` with one exporter, by full name, and gives back the text. */
+export async function exportSheetMusic(projectFile: string, exporter: string): Promise<string> {
+  return (await exportSheetMusicNoticed(projectFile, exporter)).text;
 }

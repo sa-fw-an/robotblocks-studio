@@ -64,7 +64,8 @@ function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
 }
 
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
-function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
+// `movesEnd` is when the whole note the blocks built ends, to share out its moves; null once they are shared out.
+function* playPlanned(player: Player, note: PlannedNote, movesEnd: number | null): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   if (thread.tied !== null) {
     thread.tied.push(note);
@@ -72,6 +73,8 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   }
   bookSounds(player, note, []);
   sendNotePlayed(player, note);
+  // After the note hearers, so a turtle shows it plays where the note starts, before it books the note's moves.
+  if (movesEnd !== null) player.hearers.tellTimes(player.ctx, note.start, movesEnd);
   thread.lastNoteValue = note.noteValue;
   yield* soundThroughNote(player, note);
 }
@@ -90,9 +93,13 @@ function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
 export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   rememberPitch(thread, built);
-  for (const chordPart of arpeggioParts(thread, built)) {
+  const parts = arpeggioParts(thread, built);
+  for (const [index, chordPart] of parts.entries()) {
     const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
-    yield* playPlanned(player, planNote(player, heard));
+    const note = planNote(player, heard);
+    // Each part of an arpeggio is as long as the first, so the moves inside share all of them.
+    const movesEnd = index === 0 ? note.start + (note.end - note.start) * parts.length : null;
+    yield* playPlanned(player, note, movesEnd);
   }
 }
 
@@ -103,7 +110,8 @@ export function* playSecondsNote(
   seconds: number,
 ): MayPause<void> {
   rememberPitch(player.ctx.memory(musicMemory), built);
-  yield* playPlanned(player, planSecondsNote(player, built, seconds));
+  const note = planSecondsNote(player, built, seconds);
+  yield* playPlanned(player, note, note.end);
 }
 
 /** Waits for a note value as a rest does, but says nothing played. Inside a tie, it is a rest. */

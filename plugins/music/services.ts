@@ -28,11 +28,18 @@ export type MusicService = {
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
 
+/** Hears the run times a note starts and ends, sounding or not: the ctx of the block that played it. */
+export type NoteTimesHearer = (ctx: BlockCtx, start: number, end: number) => void;
+
 // Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
   /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
+  /** Whether this thread is running the blocks inside a note now, outside a tie or tuplet, so its times come once the note is planned. */
+  isBuilding(ctx: BlockCtx): boolean;
+  /** Calls `hear` once each note a thread built is planned, outside a tie or tuplet, with its start and end. Gives back a function that stops it. */
+  listenToTimes(hear: NoteTimesHearer): () => void;
 };
 
 /** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo. */

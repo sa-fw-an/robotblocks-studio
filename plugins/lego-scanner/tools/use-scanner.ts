@@ -1,26 +1,36 @@
 import { useState } from 'react';
-import type { ToolProps } from '@rbs/plugin-api';
-import type { MusicKeyService } from '../../music/services';
+import type { BlockId, PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
+import type { ToolsService } from '../../tools/services';
 import { findNotes } from '../grid-notes';
+import { readSetupRows } from '../setup-rows';
 import { saveNotes } from '../write-blocks';
-import { ROW_COUNT, useGrid } from './use-grid';
+import { useGrid } from './use-grid';
 import { usePicture } from './use-picture';
 import { useSweepPlayer } from './use-sweep-player';
+
+// One row for each note of the key, from its tonic up to the tonic an octave higher.
+const KEY_ROW_COUNT = 8;
+
+// The pitch blocks in the tool block's mouth, else the key's notes. The highest pitch is the top row, as on a staff.
+function startingRows(api: PluginApi, toolBlock: BlockId | undefined) {
+  const setup = api.services.get<ToolsService>('tools').listSetup(api.program.read(), toolBlock);
+  const rows = readSetupRows(setup, api.services.get<MusicPitchesService>('music.pitches'));
+  if (rows.length > 0) return rows;
+  return api.services.get<MusicKeyService>('music.key').scaleNotes(KEY_ROW_COUNT).toReversed();
+}
 
 /** The Lego Scanner's grid, picture and player, and everything its buttons can do. */
 export function useScanner(props: ToolProps) {
   const { api, toolWindow } = props;
-  // The highest pitch is the top row, as on a staff.
-  const [pitches] = useState(() =>
-    api.services.get<MusicKeyService>('music.key').scaleNotes(ROW_COUNT).toReversed(),
-  );
+  const [pitches] = useState(() => startingRows(api, toolWindow.openedFrom));
   const [message, setMessage] = useState('noPicture');
   const say = (key: string) => {
     setMessage(key);
     api.announce(key);
   };
   const player = useSweepPlayer(api);
-  const grid = useGrid(props, player.stop);
+  const grid = useGrid(props, pitches.length, player.stop);
   const shown = usePicture(api, { scan: grid.scan, say });
 
   return {

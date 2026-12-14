@@ -35,18 +35,28 @@ export function stackOfSprite(sprite: string | undefined): BlockId | undefined {
   return sprite.slice(TURTLE_SPRITE.length);
 }
 
-/** Books the turtle's picture where the turtle is now, at this thread's run time. */
-export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
+/** Books the turtle's picture at a place, facing a heading, at a run time. */
+export function showTurtleAt(
+  ctx: Pick<BlockCtx, 'service'>,
+  turtle: Turtle,
+  at: number,
+  pose: { x: number; y: number; heading: number },
+): void {
   const stage = ctx.service<StageService>('stage');
   const id = turtleSpriteOf(turtle.stack);
   shownSprites(stage).add(id);
-  stage.showSprite(ctx.now(), id, {
+  stage.showSprite(at, id, {
     image: turtlePicture(turtle.shell),
-    at: { x: turtle.x, y: turtle.y },
-    heading: turtle.heading,
+    at: { x: pose.x, y: pose.y },
+    heading: pose.heading,
     size: TURTLE_SIZE,
     layer: 'actor',
   });
+}
+
+/** Books the turtle's picture where the turtle is now, at this thread's run time. */
+export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
+  showTurtleAt(ctx, turtle, ctx.now(), turtle);
 }
 
 /** Puts a start stack's turtle at home on the stage when its thread starts, unless it is already made. */

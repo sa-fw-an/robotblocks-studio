@@ -12,8 +12,8 @@ import type { Base } from '../src/start-base';
 const TICK_SECONDS = 0.025;
 const MOST_TICKS = 1000;
 
-// The base, its test clock, and the errors the Kernel skipped past.
-export type TestBase = Base & { clock: TestClock; errors: Error[] };
+// The base, its test clock, the errors the Kernel skipped past, and the words of each notification sent.
+export type TestBase = Base & { clock: TestClock; errors: Error[]; notified: string[] };
 
 export function readTestFile(name: string): string {
   return readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -78,6 +78,7 @@ export async function startTestBase(
 ): Promise<TestBase> {
   const clock = createTestClock();
   const errors: Error[] = [];
+  const notified: string[] = [];
   const base = await startBase({
     catalog: [...withoutReplaced(testCatalog, extraPlugins), ...extraPlugins],
     chosen,
@@ -87,11 +88,11 @@ export async function startTestBase(
     clock,
     timer: clock,
     announce: () => undefined,
-    notify: () => undefined,
+    notify: (notification) => notified.push(notification.words),
     assets: settings.assets ?? NO_ASSETS,
     reportError: (error) => errors.push(error),
   });
-  return { ...base, clock, errors };
+  return { ...base, clock, errors, notified };
 }
 
 // Opens project file text and checks it needed no repairs.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "p_silent",
+  "title": "Silent",
+  "created": "2026-12-15T00:00:00Z",
+  "modified": "2026-12-15T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [{ "name": "logic", "version": 1 }],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b1", "x": 20, "y": 20 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "Quiet" } }
+  }
+}

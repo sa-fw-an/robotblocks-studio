@@ -2,7 +2,15 @@
 import { expect, test } from 'vitest';
 import type { StageDrawing, StageSprite, StageSpriteLayer } from '../services';
 import { makeStagePainter } from '../stage-painter';
-import { addDrawing, listenToPicture, makePicture, placeSprite, setGrid } from '../stage-picture';
+import {
+  addDrawing,
+  listenToPicture,
+  makePicture,
+  placeSprite,
+  setBackground,
+  setGrid,
+  setMiddle,
+} from '../stage-picture';
 import { callNames, makeFakeContext } from './fake-context';
 
 const WHITE = { hue: 0, shade: 100, grey: 0 };
@@ -27,11 +35,13 @@ function spriteOf(image: string, size: number, layer: StageSpriteLayer): StageSp
 
 function startPainter() {
   const picture = makePicture();
+  const backdropContext = makeFakeContext();
   const drawingContext = makeFakeContext();
   const spriteContext = makeFakeContext();
   const image = new Image();
   const painter = makeStagePainter({
     picture,
+    backdropContext,
     drawingContext,
     spriteContext,
     findDefaultBackground: () => WHITE,
@@ -39,8 +49,9 @@ function startPainter() {
     findImage: () => ({ image, width: 40, height: 40 }),
   });
   painter.resize(1200, 900);
+  backdropContext.calls.length = 0;
   drawingContext.calls.length = 0;
-  return { picture, painter, drawingContext, spriteContext };
+  return { picture, painter, backdropContext, drawingContext, spriteContext };
 }
 
 function countOf(names: string[], wanted: string): number {
@@ -61,32 +72,67 @@ test('a usual frame paints only the drawings that are new since the last frame',
   expect(names).not.toContain('fillRect');
 });
 
-test('a new grid paints the whole picture again: backdrop, then every drawing', () => {
-  const { picture, painter, drawingContext } = startPainter();
+test('a new grid or background paints only the backdrop, and leaves every drawing as it is', () => {
+  const { picture, painter, backdropContext, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
   addDrawing(picture, lineFrom(10));
   painter.paint(0);
   drawingContext.calls.length = 0;
 
   setGrid(picture, 'cartesian');
+  setBackground(picture, WHITE);
+  painter.paint(0);
+
+  expect(callNames(backdropContext)).toContain('fillRect');
+  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
+});
+
+test('a scroll clears the drawing canvas and paints every drawing again where it now is', () => {
+  const { picture, painter, drawingContext } = startPainter();
+  addDrawing(picture, lineFrom(0));
+  addDrawing(picture, lineFrom(10));
+  painter.paint(0);
+  drawingContext.calls.length = 0;
+
+  setMiddle(picture, { x: 50, y: 0 });
   painter.paint(0);
 
   const names = callNames(drawingContext);
-  expect(names[1]).toBe('fillRect');
-  expect(countOf(names, 'stroke')).toBe(2 + 2);
+  expect(names).toContain('clearRect');
+  expect(countOf(names, 'stroke')).toBe(2);
 });
 
 test('"The stage window is resized mid-run": the drawing is painted again at the new size', () => {
-  const { picture, painter, drawingContext } = startPainter();
+  const { picture, painter, backdropContext, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
   painter.paint(0);
   drawingContext.calls.length = 0;
 
   painter.resize(600, 450);
 
-  expect(drawingContext.calls).toContain('fillRect(0, 0, 600, 450)');
+  expect(backdropContext.calls).toContain('fillRect(0, 0, 600, 450)');
   expect(drawingContext.calls).toContain('setTransform(0.5, 0, 0, -0.5, 300, 225)');
   expect(countOf(callNames(drawingContext), 'stroke')).toBe(1);
+});
+
+test('a growing line is painted on the sprite canvas, so the drawing canvas never keeps it', () => {
+  const { picture, painter, drawingContext, spriteContext } = startPainter();
+
+  const growing: StageDrawing = {
+    kind: 'line',
+    points: [
+      { x: 0, y: 0 },
+      { x: 0, y: 10 },
+    ],
+    pen: PEN,
+    owner: 's1',
+    isGrowing: true,
+  };
+  addDrawing(picture, growing);
+  painter.paint(0);
+
+  expect(countOf(callNames(spriteContext), 'stroke')).toBe(1);
+  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
 });
 
 test('sprites are painted on their own canvas, on top of the drawing', () => {

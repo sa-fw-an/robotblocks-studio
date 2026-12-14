@@ -67,8 +67,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
   Every voice starts at the start of the song, with every tempo, meter and key change at its time,
   so the voices stay together.
-- **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`), then
-  `set-instrument` holding the notes. A drum part has no instrument and no key.
+- **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`, `pickup`
+  for a short first bar), then `set-instrument` holding the notes. A drum part has no instrument and no key.
 - **Notes:** the part is cut wherever any note starts or ends. Each piece is one `music.note` with a
   `music.pitch` for each note sounding all through it, low to high, or a `music.rest` when none
   does. So notes that start together become a chord, and gaps become rests.
@@ -111,7 +111,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
   the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
   MIDI names for a drum key, like `hard-snare` for 40; a key with no kit sound plays the kick).
-  Both are in `general-midi.ts`; a sound written with another's key comes back as that one.
+  `drumOfKeyAt(key, placed)` keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by

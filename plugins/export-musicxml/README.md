@@ -5,7 +5,13 @@ notation programs like MuseScore open as sheet music.
 
 ## What the file holds
 
+- Up to 10 minutes of the program: a `forever` program is cut there.
+- The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
+- Pitches between two keys are written at the nearest key. They are listed in a comment at the
+  top of the file, with how many cents each is off, and a warning says to look there.
 - A MusicXML 4.0 partwise score: one `<part>` for each part of the score, named after its thread.
+- An octave clef carries `<clef-octave-change>` (-1 under the bass clef, 1 over the treble), with
+  the notes at their sounding pitch.
 - The first bar of each part sets the divisions, key, time signature and clef; the first part also
   sets the tempo. The last bar ends with a final bar line.
 - Divisions are the fewest that give every note a whole number of them, so tuplets are exact.
@@ -13,7 +19,8 @@ notation programs like MuseScore open as sheet music.
   `<chord/>`. Each `<note>` of a chord carries its own tie, so a pitch of a chord tied on its own
   starts its tie on that note only, and the tie stops on the same pitch in the next chord.
 - Drums as `<unpitched>` notes on their staff lines, in a part with a percussion clef. Each sound
-  is a `<score-instrument>` of its part, named in words, and each note points to it with
+  is a `<score-instrument>` of its part, named in words, with a `<midi-instrument>` that plays it
+  on channel 10 as its General MIDI drum key, and each note points to it with
   `<instrument>`; heads that aren't round have a `<notehead>` (`x`, `diamond`, `triangle`). The
   percussion line is a part with one staff line (`<staff-lines>1</staff-lines>`), its sound named
   above the note in small words where the sound changes.

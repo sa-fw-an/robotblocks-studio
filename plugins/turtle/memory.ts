@@ -1,5 +1,7 @@
 import type { PluginMemory } from '@rbs/plugin-api';
-import type { StagePoint } from '../stage/services';
+import type { StageDrawing, StagePoint } from '../stage/services';
+import type { LineLook } from './hollow-outline';
+import type { TravelPiece } from './travel';
 
 /** One turtle: where it is, which way it faces, and its pen. */
 export type Turtle = {
@@ -24,15 +26,30 @@ export type Turtle = {
   controlPoint2: StagePoint;
 };
 
+/** One move or turn made inside a note, kept until the note's times are known: its turtle's stack, the stretches it
+ * went along in order, how its lines look, where it ends and faces then, and the degrees it turned on the way. */
+export type NoteStep = {
+  stack: string;
+  pieces: TravelPiece[];
+  look: LineLook;
+  end: StagePoint;
+  heading: number;
+  turned: number;
+  // Fills and words made after this step in the note, drawn once its lines are whole.
+  drawingsAfter: StageDrawing[];
+};
+
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
 // that is stopped halfway through a mouth never leaves its turtle stuck in that mode.
 type TurtleThreadMemory = {
   // The stack whose turtle this thread drives: its home stack.
   turtle: string;
-  // The corners of the shape being filled, or null when no `fill` is running.
-  fillPoints: StagePoint[] | null;
+  // The corners of the shape being filled, one list for each part drawn without lifting the pen, or null when no `fill` is running.
+  fillParts: StagePoint[][] | null;
   isHollow: boolean;
   isWrapping: boolean;
+  // The moves and turns made inside the note being built, drawn once music plans the note.
+  noteSteps: NoteStep[];
 };
 
 type TurtleSharedMemory = {
@@ -47,9 +64,10 @@ type TurtleSharedMemory = {
 const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
   thread: (thread) => ({
     turtle: thread.home,
-    fillPoints: null,
+    fillParts: null,
     isHollow: false,
     isWrapping: false,
+    noteSteps: [],
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
   // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these.
