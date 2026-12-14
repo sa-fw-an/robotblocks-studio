@@ -25,6 +25,7 @@
     "pitch-staircase",
     "pitch-slider",
     "arpeggio",
+    "chord-builder",
     "oscilloscope",
     "live-score",
     "lego-scanner",
