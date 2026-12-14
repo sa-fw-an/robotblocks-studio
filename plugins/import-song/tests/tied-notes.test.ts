@@ -52,3 +52,14 @@ test('a tie into nothing leaves the note as it is', () => {
     '62 1/4 1/4',
   ]);
 });
+
+test('a tied note is staccato when its last note is, as sheet music writes it', () => {
+  const notes = [note(60, '0', '1/4', true), { ...note(60, '1/4', '1/4'), isStaccato: true }];
+
+  const song = joinTies({
+    changes: [],
+    parts: [{ name: '', instrument: 'sound.piano', isDrums: false, notes }],
+  });
+
+  expect(song.parts[0]?.notes.map((each) => each.isStaccato)).toEqual([true]);
+});

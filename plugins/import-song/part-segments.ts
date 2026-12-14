@@ -4,9 +4,15 @@ import { toSteps } from './song-steps';
 /** A note counted in steps: the steps it starts and ends on. */
 export type StepNote = { start: number; end: number; note: ImportedNote };
 
-/** A stretch of a part where nothing starts or ends: the notes that sound all through it (none is
- * a rest), or in a drum part the hits that start it, and the keys that sound on into the next one. */
-export type Segment = { from: number; to: number; notes: ImportedNote[]; heldKeys: number[] };
+/** A stretch of a part where nothing starts or ends: the notes that sound all through it (none is a rest),
+ * or in a drum part the hits that start it; which of them start with it; and the keys held on into the next. */
+export type Segment = {
+  from: number;
+  to: number;
+  notes: ImportedNote[];
+  starts: ImportedNote[];
+  heldKeys: number[];
+};
 
 /** The part's notes in steps, in start order. A note with no length is left out. */
 export function stepNotes(notes: readonly ImportedNote[], perWholeNote: number): StepNote[] {
@@ -54,10 +60,11 @@ export function findSegments(
       next += 1;
     }
     // A drum's recording plays to its end whatever the note's length, so a drum is never held.
-    if (isDrums) return { from, to, notes: starting.map(({ note }) => note), heldKeys: [] };
+    const starts = starting.map(({ note }) => note);
+    if (isDrums) return { from, to, notes: starts, starts, heldKeys: [] };
     sounding = [...sounding.filter((note) => note.end > from), ...starting];
     const heldKeys = keysOf(sounding.filter((note) => note.end > to));
-    return { from, to, notes: sounding.map(({ note }) => note), heldKeys };
+    return { from, to, notes: sounding.map(({ note }) => note), starts, heldKeys };
   });
 }
 

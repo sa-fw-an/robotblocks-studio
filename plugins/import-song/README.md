@@ -55,13 +55,14 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
   its notes. A note has a start, a length, its MIDI key number (60 is middle C), and, when the file
   spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note
-  the file ties into the next one says so (`isTiedToNext`).
+  the file ties into the next one says so (`isTiedToNext`). A note may be staccato, accented, under
+  a hairpin (`crescendo` or `decrescendo`), and have a volume, 0 to 100, from dynamics marks.
 
 ## How a song becomes blocks
 
 - **Ties first:** a tied note and the note of its key that starts as it ends become one long note,
   before anything else, so a tie across a bar line or a repeat is held once, and only the tied
-  pitch of a chord is joined. A tie into no note is dropped, and its note stays as it is.
+  pitch of a chord is joined; it is staccato when any note joined is. A tie into no note is dropped.
 - **One Start stack for each voice of each part**, so all play together at Play. Most parts have
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
   Every voice starts at the start of the song, with every tempo, meter and key change at its time,
@@ -89,6 +90,12 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Changes later in the song** go between the notes, never inside a tie, so every note of a tie
   plays at one tempo. A note held across a change is struck again after it. At one time the last
   change of each kind wins, and a change to what already holds is left out.
+- **Staccato, accents, hairpins and volume:** pieces next to each other that play alike share one
+  holder for each: `music.set-volume`, then `music.crescendo` or `music.decrescendo` (5 a note, as
+  music's own), `music.accent`, then `music.staccato`. A piece plays as the notes that start in it:
+  staccato or accented when one is (a chord marks it on one note), with the newest one's volume and
+  hairpin. A piece with a note held into it or on out of it is never staccato. A rest, and a piece
+  a tie holds a note into, play like the piece before, so a held note is never struck again.
 - **Tempos** are kept to the hundredth and to 30–1000, as the music plugin keeps them.
 - A note with no length is left out.
 
@@ -144,6 +151,9 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
   spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
   triple sharp sounds at the nearest key, spelled by the song's key.
+- `volumeOf(mark)`: the volume a dynamics mark plays at: ppp 10, pp 20, p 30, mp 40, mf 50 (music's
+  starting volume), f 65, ff 80, fff 95; undefined for any other word (`dynamic-volumes.ts`). Each
+  sits where the score plugin writes that mark, so an exported song reads back with its marks.
 
 ## Messages it sends
 

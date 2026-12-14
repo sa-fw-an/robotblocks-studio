@@ -8,6 +8,7 @@ import {
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   BarRepeat,
+  Hairpin,
   ImportedNote,
   ImportSongService,
   SongChange,
@@ -20,7 +21,13 @@ import type { AbcNote, AbcToken } from './abc-tokens';
 /** What the ABC reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
+  | 'writtenPitch'
+  | 'drumOnStaff'
+  | 'drumOf'
+  | 'instrumentOf'
+  | 'playOrder'
+  | 'graceLengths'
+  | 'volumeOf'
 >;
 
 /** One bar of a voice: its notes and changes, timed from the bar's start, how long it lasts, and its place in the repeats. */
@@ -57,6 +64,13 @@ export type AbcVoice = {
   graces: GraceToken | undefined;
   // The ending the bars now being written are in, like [1].
   endings: number[];
+  // The volume of the last dynamics mark, which every note after it plays at.
+  volume: number | undefined;
+  // The hairpin the voice's notes are under, from its start to its stop.
+  hairpin: Hairpin | undefined;
+  // A `.` or an accent was written, so the next note or chord is staccato or accented.
+  isStaccato: boolean;
+  isAccented: boolean;
 };
 
 type SoundToken = Extract<AbcToken, { kind: 'sound' }>;
@@ -119,7 +133,13 @@ function soundNote(
   tools: ReaderTools,
 ): ImportedNote | undefined {
   const { alter } = note;
-  const placed = { start, length, isTiedToNext: note.isTied };
+  const placed = {
+    start,
+    length,
+    isTiedToNext: note.isTied,
+    volume: voice.volume,
+    hairpin: voice.hairpin,
+  };
   if (voice.midi.isDrumChannel) {
     const key = tools.writtenPitch(note.letter, alter, note.octave)?.key ?? 0;
     return { ...placed, key, drum: tools.drumOf(key) };
@@ -166,10 +186,12 @@ export function playSound(voice: AbcVoice, token: SoundToken, tools: ReaderTools
     const place = note.letter + String(note.octave);
     const alter = alterOf(voice, note, place);
     const imported = soundNote(voice, { ...note, alter }, placed, tools);
-    if (imported !== undefined) notes.push(imported);
+    const { isStaccato, isAccented } = voice;
+    if (imported !== undefined) notes.push({ ...imported, isStaccato, isAccented });
     if (note.isTied) tied.set(place, alter);
   }
   voice.tiedAlters = tied;
+  clearNoteMarks(voice);
   voice.bar.notes.push(...graces.notes, ...notes);
   moveOn(voice, [...graces.notes, ...notes], length);
 }
@@ -179,9 +201,16 @@ export function playGrace(voice: AbcVoice, token: GraceToken): void {
   voice.graces = token;
 }
 
+// A staccato or accent is for the next note or chord only, so a rest after it ends it too.
+function clearNoteMarks(voice: AbcVoice): void {
+  voice.isStaccato = false;
+  voice.isAccented = false;
+}
+
 /** A rest of this many unit notes. */
 export function playRest(voice: AbcVoice, written: Fraction): void {
   voice.tiedAlters = new Map();
+  clearNoteMarks(voice);
   voice.graces = undefined;
   moveOn(voice, [], soundLength(voice, written));
 }
@@ -191,6 +220,7 @@ export function playBarRest(voice: AbcVoice, bars: number): void {
   const meter = voice.meter;
   const barLength = meter === 'none' ? makeFraction(1, 1) : makeFraction(meter.beats, meter.bottom);
   voice.tiedAlters = new Map();
+  clearNoteMarks(voice);
   moveOn(voice, [], multiplyFractions(barLength, makeFraction(bars, 1)));
 }
 
