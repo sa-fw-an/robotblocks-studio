@@ -46,7 +46,7 @@ So a plain `http://` address on another computer, typed in Settings, is blocked 
 
 ## Switch off when there is no server
 
-Don't ask the server yourself. The `server-check` plugin does it once, with a short wait, and tells you why a feature is off.
+Don't ask the server yourself. The `server-check` plugin asks it, with a short wait, keeps a good answer for a minute, and tells you why a feature is off.
 
 1. Add it to `needs` in `plugin.ts`:
 
