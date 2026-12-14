@@ -14,6 +14,7 @@
     "switch": "según"
   },
   "errors": {
+    "reservedName": "'{name}' no se puede usar como nombre de variable. Elige otro.",
     "noVariable": "No hay ninguna variable llamada '{name}'.",
     "variableNotNumber": "La variable '{name}' necesita tener un número para poder cambiarla.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
