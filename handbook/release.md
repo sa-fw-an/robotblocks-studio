@@ -22,15 +22,14 @@ Only maintainers make releases. A release is a version number and a git tag on `
    git status
    ```
 
-2. Run every check:
+2. Run the checks:
 
    ```sh
    pnpm check
    pnpm build
-   pnpm test:e2e
    ```
 
-   All must pass. Don't release with a failing test.
+   Both must pass. The browser tests run in CI at step 5, so you don't need to run them here.
 
 3. Make a release branch and set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
 
@@ -59,4 +58,4 @@ Only maintainers make releases. A release is a version number and a git tag on `
 |---|---|
 | after each small change | the tests for the part you touched |
 | before each commit | `pnpm check` |
-| before a release | `pnpm check`, `pnpm build`, `pnpm test:e2e` |
+| before a release | `pnpm check`, `pnpm build`; CI runs the browser tests |
