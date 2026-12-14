@@ -10,6 +10,9 @@ the same score. It adds no blocks and nothing on screen.
   each thread's name.
 - Each thread gives up to three parts: one for its pitches, one for its drum kit, and one for its
   other sounds (the percussion line). A thread that played no notes gives none.
+- A pitch part's clef comes from its average octave: 2 or lower is a bass clef an octave down
+  (`bass-8vb`), 3 the bass clef, 4 and 5 the treble clef, and 6 or higher a treble clef an octave
+  up (`treble-8va`). The pitches stay as they sound; each exporter writes the clef its own way.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
   Otherwise, as with movable do or a ratio, it is named from its hertz, with flats in a flat key.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes

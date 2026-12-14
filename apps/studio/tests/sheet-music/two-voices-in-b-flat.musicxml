@@ -31,7 +31,7 @@
   </part>
   <part id="P2">
     <measure number="1">
-      <attributes><divisions>1</divisions><key><fifths>-2</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line></clef></attributes>
+      <attributes><divisions>1</divisions><key><fifths>-2</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line><clef-octave-change>-1</clef-octave-change></clef></attributes>
       <note><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>3</duration><voice>1</voice><type>half</type><dot/></note>
     </measure>
     <measure number="2">

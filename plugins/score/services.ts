@@ -88,8 +88,9 @@ export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
 export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
   name: string;
-  // A drum kit has a five-line percussion staff; its percussion line has one line.
-  clef: 'treble' | 'bass' | 'percussion' | 'percussion-line';
+  // A drum kit has a five-line percussion staff; its percussion line has one line. A very low part is
+  // on a bass clef that sounds an octave down (`bass-8vb`), a very high one on a treble clef an octave up.
+  clef: 'treble' | 'bass' | 'bass-8vb' | 'treble-8va' | 'percussion' | 'percussion-line';
   // At the start of the part; later changes are on the notes.
   key: ScoreKey;
   meter: ScoreMeter;

@@ -34,6 +34,10 @@ const MUSICXML_MODES = [
 const CLEF_ELEMENTS: Record<ScorePart['clef'], string> = {
   treble: '<clef><sign>G</sign><line>2</line></clef>',
   bass: '<clef><sign>F</sign><line>4</line></clef>',
+  'bass-8vb':
+    '<clef><sign>F</sign><line>4</line><clef-octave-change>-1</clef-octave-change></clef>',
+  'treble-8va':
+    '<clef><sign>G</sign><line>2</line><clef-octave-change>1</clef-octave-change></clef>',
   percussion: '<clef><sign>percussion</sign></clef>',
   'percussion-line':
     '<clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details>',

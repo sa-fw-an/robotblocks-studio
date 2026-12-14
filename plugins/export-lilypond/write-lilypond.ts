@@ -17,6 +17,15 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
+// LilyPond's clef names; an octave clef keeps the notes at their sounding pitch. Drum staffs write no clef.
+const CLEF_NAMES: Record<ScorePart['clef'], string> = {
+  treble: 'treble',
+  bass: 'bass',
+  'bass-8vb': 'bass_8',
+  'treble-8va': 'treble^8',
+  percussion: 'percussion',
+  'percussion-line': 'percussion',
+};
 // The modes LilyPond knows by name. Others are written as major or minor.
 const LILYPOND_MODES = [
   'major',
@@ -164,7 +173,7 @@ function partialText(pickup: Fraction): string {
 }
 
 function partHead(part: ScorePart, tempo: number | undefined): string[] {
-  const head = isDrumPart(part) ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
+  const head = isDrumPart(part) ? [] : [`\\clef "${CLEF_NAMES[part.clef]}"`, keyText(part.key)];
   head.push(meterText(part.meter));
   // After the meter, since LilyPond prefers the meter before a partial.
   if (part.pickup !== undefined) head.push(partialText(part.pickup));

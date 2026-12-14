@@ -24,8 +24,15 @@ const ACCIDENTAL_ENDINGS: Record<number, string> = {
 const CLEFS: Record<ScorePart['clef'], string> = {
   treble: 'treble',
   bass: 'bass',
+  'bass-8vb': 'bass-8',
+  'treble-8va': 'treble+8',
   percussion: 'perc',
   'percussion-line': 'perc stafflines=1',
+};
+// ABC players sound each note under an octave clef an octave from where it is written.
+const OCTAVES_WRITTEN_ABOVE: Partial<Record<ScorePart['clef'], number>> = {
+  'bass-8vb': 1,
+  'treble-8va': -1,
 };
 const BARS_PER_LINE = 4;
 
@@ -65,6 +72,7 @@ function partBody(part: ScorePart, index: number): string {
     key: part.key,
     changeFields: (change) => changeFields(change, part.clef),
     isPercussionLine: part.clef === 'percussion-line',
+    octavesWrittenAbove: OCTAVES_WRITTEN_ABOVE[part.clef] ?? 0,
     shownName: '',
   };
   const bars = part.measures.map((measure) => measureText(measure, place));
