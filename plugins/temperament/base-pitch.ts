@@ -31,8 +31,3 @@ export function readBasePitch(
 export function semitonesOfBase(base: BasePitch): number {
   return base.octave * SEMITONES_PER_OCTAVE + BASE_NAMES.indexOf(base.name);
 }
-
-/** The base pitch's hertz in equal temperament, which the steps are multiplied from. */
-export function baseHertz(base: BasePitch, pitches: MusicPitchesService): number {
-  return pitches.hertzOfSemitones(semitonesOfBase(base));
-}
