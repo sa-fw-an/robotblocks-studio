@@ -87,6 +87,7 @@
     "selectionDuplicated": "Se duplicaron los bloques seleccionados"
   },
   "window": {
+    "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "languageName": "Español",
     "direction": "ltr",

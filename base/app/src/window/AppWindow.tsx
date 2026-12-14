@@ -21,6 +21,7 @@ import { useFileDrop } from './use-file-drop';
 import type { ExampleProject } from './ExamplesList';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
+import { PageTitle } from './PageTitle';
 import { PhoneBar } from './PhoneBar';
 import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
@@ -238,6 +239,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   return (
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />
+      <PageTitle project={props.project} findText={findText} />
       {props.notices}
       {drawToolbar(props, parts, {
         slowSeconds: settings.slowSpeed,
