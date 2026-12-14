@@ -9,7 +9,7 @@ bars, hear the progression, and keep it as blocks. Its block is `chord-builder`.
 |---|---|
 | Tools (`tools.tools`) | `chord-builder` (Start, trigger `tool`, slot `bars`): a click opens the Chord builder |
 
-`bars` is how many bars the tool shows, 4 beats each: a whole number from 1 to 16, else 4. The
+`bars` is how many bars the tool shows: a whole number from 1 to 16, else 4. The
 palette shows the block holding `music.set-key` C major. The key of the first `music.set-key`
 inside picks the key the tool starts in, in its mode when the tool has it (`aeolian` opens as
 minor), else major. Without one
@@ -34,6 +34,8 @@ it starts in the key this browser kept, else C major.
   - lydian: I, II, iii, iv°, V, vi, vii.
   - mixolydian: I, ii, iii°, IV, v, vi, VII.
   - locrian: i°, II, iii, iv, V, VI, vii.
+- **Beats in a bar** picks 2, 3, 4 or 6 beats a bar, 4 to start with. A change keeps the bars
+  and the chords in order, so the last chords may be cut off.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the
   picked chord there and plays it; pressing a beat that holds that chord empties it.
   **Clear** empties every beat.
@@ -43,13 +45,13 @@ it starts in the key this browser kept, else C major.
 - **Play** plays each beat in turn, a quarter note at the project's tempo (`music.tempo`); an
   empty beat is silent. Previews use the electronic synth, in equal temperament, with the
   tonic in octave 4 (`chord-sounds.ts`).
-- **Make blocks** writes a new stack in one edit step: `set-key` for the key, then a 1/4
-  `music.note` for each beat, holding the chord's `music.pitch` blocks, or a `music.rest` for an
-  empty beat (`write-blocks.ts`). Pitches are written in letters, each chord note one
+- **Make blocks** writes a new stack in one edit step: `set-key` for the key, `set-meter` with
+  the beats a bar of 1/4 notes, then a 1/4 `music.note` for each beat, holding the chord's
+  `music.pitch` blocks, or a `music.rest` for an empty beat (`write-blocks.ts`). Pitches are written in letters, each chord note one
   letter per scale step, so they are spelled for the key: F♯ in D major, F𝄪 (`F##`) as the
   leading tone of G♯ minor. Letters sound the same with movable do on or off.
-- The key and chords are kept in this browser after each change (`progression.ts`), so closing
-  and opening the tool brings them back. They are never kept in the project.
+- The key, the beats a bar and the chords are kept in this browser after each change
+  (`progression.ts`), so closing and opening the tool brings them back. They are never kept in the project.
 
 ## Needs
 

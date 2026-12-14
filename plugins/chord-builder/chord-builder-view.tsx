@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { BeatGrid } from './beat-grid';
-import { ChordButtons, KeyPicker } from './chord-picker';
+import { BeatsPicker, ChordButtons, KeyPicker } from './chord-picker';
 import { useChordBuilder } from './use-chord-builder';
 import { useProgressionPlayer } from './use-progression-player';
 import { makeChordBlocks } from './write-blocks';
@@ -38,6 +38,19 @@ function ToolButtons(props: ToolButtonsProps): ReactNode {
   );
 }
 
+type Builder = ReturnType<typeof useChordBuilder>;
+
+// The key list and the beats list, side by side.
+function KeyAndBeats({ api, builder }: { api: PluginApi; builder: Builder }): ReactNode {
+  const { key, beatsPerBar } = builder.progression;
+  return (
+    <div className="rbs-tool-row">
+      <KeyPicker api={api} chosen={key} changeKey={builder.changeKey} />
+      <BeatsPicker api={api} chosen={beatsPerBar} change={builder.changeBeatsPerBar} />
+    </div>
+  );
+}
+
 /** The Chord builder tool: pick a key, place chords by Roman numeral on the beats, hear them, and write them as blocks. */
 export function ChordBuilderView({ api, toolWindow }: ToolProps): ReactNode {
   const builder = useChordBuilder(api, toolWindow);
@@ -59,7 +72,7 @@ export function ChordBuilderView({ api, toolWindow }: ToolProps): ReactNode {
           toolWindow.setUnsavedWork(false);
         }}
       />
-      <KeyPicker api={api} chosen={progression.key} changeKey={builder.changeKey} />
+      <KeyAndBeats api={api} builder={builder} />
       <ChordButtons
         api={api}
         mode={progression.key.mode}
@@ -69,6 +82,7 @@ export function ChordBuilderView({ api, toolWindow }: ToolProps): ReactNode {
       <BeatGrid
         api={api}
         beats={progression.beats}
+        beatsPerBar={progression.beatsPerBar}
         soundingBeat={player.soundingBeat}
         placeOnBeat={builder.placeOnBeat}
       />

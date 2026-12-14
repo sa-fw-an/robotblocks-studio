@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { chordNames } from './chords';
 import type { ChordName, Mode } from './chords';
 import { KEYS } from './keys';
+import { BEAT_CHOICES } from './progression';
 import type { Key } from './keys';
 
 // A key as one option value, like `minor F#`.
@@ -27,6 +28,33 @@ export function KeyPicker({ api, chosen, changeKey }: KeyPickerProps): ReactNode
         {KEYS.map((key) => (
           <option key={keyValue(key)} value={keyValue(key)}>
             {api.text.find(`keys.${key.mode}.${key.tonic}`)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+type BeatsPickerProps = {
+  api: PluginApi;
+  chosen: number;
+  change: (beatsPerBar: number) => void;
+};
+
+/** The list of how many beats make a bar: 2, 3, 4 or 6. */
+export function BeatsPicker({ api, chosen, change }: BeatsPickerProps): ReactNode {
+  return (
+    <label className="rbs-tool-row">
+      {api.text.find('beatsPerBar')}
+      <select
+        value={chosen}
+        onChange={(event) => {
+          change(Number(event.target.value));
+        }}
+      >
+        {BEAT_CHOICES.map((choice) => (
+          <option key={choice} value={choice}>
+            {choice}
           </option>
         ))}
       </select>
