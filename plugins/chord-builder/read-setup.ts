@@ -15,9 +15,14 @@ export function readBarCount(project: Project, toolBlock: BlockId | undefined): 
   return isUsable && bars >= FEWEST_BARS && bars <= MOST_BARS ? bars : DEFAULT_BARS;
 }
 
+/** The first `set-key` block inside the tool block: the one whose key the tool reads and writes. */
+export function findSetKey(setup: readonly FoundBlock[]): FoundBlock | undefined {
+  return setup.find((found) => found.block.name === 'music.set-key');
+}
+
 /** The key of the first `set-key` block inside the tool block: minor when it says minor, else major. */
 export function readSetupKey(setup: readonly FoundBlock[]): Key | undefined {
-  const slots = setup.find((found) => found.block.name === 'music.set-key')?.block.slots;
+  const slots = findSetKey(setup)?.block.slots;
   const tonic = slots?.key;
   const mode = slots?.mode === 'minor' ? 'minor' : 'major';
   return typeof tonic === 'string' && isKey(tonic, mode) ? { tonic, mode } : undefined;

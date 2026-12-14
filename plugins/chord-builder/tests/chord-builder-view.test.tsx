@@ -153,3 +153,30 @@ test('Play plays each chord on its own beat and skips an empty beat', async () =
   expect(record.played).toHaveLength(6);
   expect(record.played.at(-1)?.length).toBe(BEAT_MILLISECONDS / 1000);
 });
+
+test('picking a key writes it into the tool block’s set-key in one edit step, so reopening shows it', async () => {
+  const record = await showChordBuilder({ setup: [SET_KEY_G] });
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
+    target: { value: 'minor D' },
+  });
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.applied[0]?.label).toBe('chord-builder.steps.changeKey');
+  expect(record.applied[0]?.changes.at(-1)).toEqual({
+    kind: 'addBlock',
+    id: 'k1',
+    block: { name: 'music.set-key', slots: { key: 'D', mode: 'minor' } },
+  });
+});
+
+test('with no set-key inside the tool block, picking a key changes only the tool', async () => {
+  const record = await showChordBuilder();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
+    target: { value: 'minor D' },
+  });
+
+  expect(record.applied).toEqual([]);
+  expect(record.saved.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
+});

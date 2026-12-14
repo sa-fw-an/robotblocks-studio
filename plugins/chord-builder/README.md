@@ -17,6 +17,9 @@ it starts in the key this browser kept, else C major.
 ## The tool
 
 - **Key** lists the 14 major and 15 minor keys with at most 7 sharps or flats (`keys.ts`).
+  Picking one writes it into the tool block's first `music.set-key`, in one edit step
+  (`key-step.ts`), so the block and the tool agree and reopening shows it. With no `set-key`
+  inside, only the tool changes.
 - The chord buttons are the numerals of the key's mode. Pressing one picks it to place next and
   plays it. Each chord stacks thirds on its step of the scale, so the scale decides its kind
   (`chords.ts`):

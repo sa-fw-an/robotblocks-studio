@@ -74,6 +74,7 @@
   "cell": "Compás {bar}, pulso {beat}: {chord}",
   "empty": "vacío",
   "steps": {
-    "makeChords": "Crear bloques de acordes"
+    "makeChords": "Crear bloques de acordes",
+    "changeKey": "Cambiar la tonalidad"
   }
 }

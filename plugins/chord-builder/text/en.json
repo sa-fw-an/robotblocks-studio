@@ -74,6 +74,7 @@
   "cell": "Bar {bar}, beat {beat}: {chord}",
   "empty": "empty",
   "steps": {
-    "makeChords": "Make chord blocks"
+    "makeChords": "Make chord blocks",
+    "changeKey": "Change the key"
   }
 }

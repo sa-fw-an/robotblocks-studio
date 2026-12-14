@@ -4,6 +4,7 @@ import type { ToolsService } from '../tools/services';
 import { chordInMode, chordNames } from './chords';
 import type { ChordName } from './chords';
 import { playChord } from './chord-sounds';
+import { writeSetupKey } from './key-step';
 import type { Key } from './keys';
 import {
   changeKey,
@@ -18,8 +19,8 @@ import { readBarCount, readSetupKey } from './read-setup';
 
 const FIRST_KEY: Key = { tonic: 'C', mode: 'major' };
 
-// The bars come from the tool block. The key comes from a `set-key` inside it, else from what
-// this browser kept, else C major. The chords come from what this browser kept.
+// The bars come from the tool block. The key comes from a `set-key` inside it (picking a key
+// writes it there), else from what this browser kept, else C major. The chords come from what this browser kept.
 function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
   const project = api.program.read();
   const barCount = readBarCount(project, toolWindow.openedFrom);
@@ -55,6 +56,7 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
     },
     changeKey: (key: Key) => {
       change(changeKey(progression, key));
+      writeSetupKey(api, toolWindow.openedFrom, key);
       setPicked(chordInMode(picked, key.mode));
     },
     clear: () => {
