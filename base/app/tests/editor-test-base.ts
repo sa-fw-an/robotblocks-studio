@@ -3,6 +3,7 @@ import type { Kernel } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, defineBlock } from '@rbs/plugin-api';
 import type {
   BlockId,
+  EditStep,
   PlainValue,
   PluginContents,
   Project,
@@ -138,6 +139,31 @@ const TOY_BLOCKS = [
   }),
 ];
 
+function isHushed(project: Project, block: BlockId): boolean {
+  return project.pluginData.toy === block;
+}
+
+// A block menu item that ticks on and off, kept as the toy plugin's data.
+const HUSH_ITEM = {
+  name: 'hush',
+  block: 'toy.start',
+  label: 'toy.hush',
+  isTicked: isHushed,
+  act: (project: Project, block: BlockId): EditStep => ({
+    label: 'toy.hush',
+    source: 'user',
+    changes: [
+      {
+        kind: 'setPluginData',
+        plugin: 'toy',
+        before: project.pluginData.toy,
+        after: isHushed(project, block) ? undefined : block,
+      },
+    ],
+    focus: [block],
+  }),
+};
+
 const TOY_CONTENTS: PluginContents = {
   blocks: TOY_BLOCKS,
   palettes: [
@@ -145,6 +171,7 @@ const TOY_CONTENTS: PluginContents = {
     { name: 'sums', color: 'sums' },
   ],
   colors: { moves: 'orange', sums: 'pink' },
+  blockMenuItems: [HUSH_ITEM],
   // A template right after its top block, repeat.
   templates: [
     {
@@ -158,6 +185,7 @@ const TOY_CONTENTS: PluginContents = {
 export const TOY_TEXT = {
   toy: {
     title: 'Toys',
+    hush: 'Hush',
     palettes: { moves: 'Moves', sums: 'Sums' },
     templates: { 'repeat-step': 'repeat a step' },
     errors: { tooFar: 'That is too far.' },

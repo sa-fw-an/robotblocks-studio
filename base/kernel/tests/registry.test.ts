@@ -99,6 +99,20 @@ const CONTRIBUTIONS: ContributionCase[] = [
     contents: { settingsActions: [{ name: 'dive', label: 'sea.dive', act: () => undefined }] },
     addedName: 'sea.dive',
   },
+  {
+    contribution: 'blockMenuItems',
+    contents: {
+      blockMenuItems: [
+        {
+          name: 'calm',
+          block: 'sea.wave',
+          label: 'sea.calm',
+          act: () => ({ label: 'sea.calm', source: 'user', changes: [], focus: [] }),
+        },
+      ],
+    },
+    addedName: 'sea.calm',
+  },
   { contribution: 'memory', contents: { memory: { shared: { fish: 0 } } }, addedName: 'sea' },
   {
     contribution: 'upgrades',
