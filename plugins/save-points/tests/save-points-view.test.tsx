@@ -16,9 +16,10 @@ vi.mock('../save-point-database', () => ({
   openSavePointStorage: () =>
     Promise.resolve({
       read: (projectId: string) => Promise.resolve([...(stored.get(projectId) ?? [])]),
-      write: (projectId: string, savePoints: readonly SavePoint[]) => {
+      change: (projectId: string, makeList: (savePoints: readonly SavePoint[]) => SavePoint[]) => {
+        const savePoints = makeList(stored.get(projectId) ?? []);
         stored.set(projectId, savePoints);
-        return Promise.resolve();
+        return Promise.resolve(savePoints);
       },
     }),
 }));

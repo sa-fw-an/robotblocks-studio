@@ -54,28 +54,31 @@ export async function loadSavePoints(state: SavePointsState): Promise<void> {
   }
 }
 
+// The list is changed as the browser has it now, not as the tool last showed it, and kept with the project it belongs to.
 async function changeList(
   state: SavePointsState,
+  projectId: string,
   makeList: (savePoints: readonly SavePoint[]) => SavePoint[],
 ): Promise<void> {
-  const { projectId } = state.shown;
-  const savePoints = makeList(state.shown.savePoints);
-  await (await openStorage(state)).write(projectId, savePoints);
-  show(state, { status: 'ready', projectId, savePoints });
+  const savePoints = await (await openStorage(state)).change(projectId, makeList);
+  // Another project may have opened meanwhile: its own list stays on show.
+  if (state.shown.projectId === projectId) show(state, { status: 'ready', projectId, savePoints });
 }
 
-/** Keeps the project as it is now as a new save point, first in the list. */
+/** Keeps the project as it is now as a new save point, first in its project's list. */
 export async function addSavePoint(state: SavePointsState, name: string): Promise<void> {
   const added = await makeSavePoint(state.api, name, new Date());
-  await changeList(state, (savePoints) => withNewSavePoint(savePoints, added));
+  await changeList(state, added.project.id, (savePoints) => withNewSavePoint(savePoints, added));
 }
 
 export function renameSavePoint(state: SavePointsState, id: string, name: string): Promise<void> {
-  return changeList(state, (savePoints) => withNewName(savePoints, id, name));
+  const { projectId } = state.shown;
+  return changeList(state, projectId, (savePoints) => withNewName(savePoints, id, name));
 }
 
 export function deleteSavePoint(state: SavePointsState, id: string): Promise<void> {
-  return changeList(state, (savePoints) => withoutSavePoint(savePoints, id));
+  const { projectId } = state.shown;
+  return changeList(state, projectId, (savePoints) => withoutSavePoint(savePoints, id));
 }
 
 /** Calls `listener` whenever the shown save points change. Gives back a function that stops it. */

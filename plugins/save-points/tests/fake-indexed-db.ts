@@ -1,5 +1,5 @@
 // Just enough of the browser's IndexedDB, kept in maps, for the save point storage to run in a test.
-// Requests finish on a later task, and a transaction completes once no request is left, as in a browser.
+// As in a browser, requests finish later, and write transactions take turns.
 
 type Listener = () => void;
 
@@ -30,6 +30,7 @@ class FakeTransaction extends FakeTarget {
   constructor(
     private readonly database: FakeDatabase,
     private readonly isAborted: boolean,
+    private readonly turn: { ready: Promise<void>; finish: () => void },
   ) {
     super();
   }
@@ -41,12 +42,14 @@ class FakeTransaction extends FakeTarget {
   request(work: () => unknown): FakeRequest {
     const request = new FakeRequest();
     this.pending += 1;
-    setTimeout(() => {
-      request.result = work();
-      this.pending -= 1;
-      request.onsuccess?.();
+    void this.turn.ready.then(() => {
       setTimeout(() => {
-        this.finishIfDone();
+        request.result = work();
+        this.pending -= 1;
+        request.onsuccess?.();
+        setTimeout(() => {
+          this.finishIfDone();
+        });
       });
     });
     return request;
@@ -54,6 +57,7 @@ class FakeTransaction extends FakeTarget {
 
   private finishIfDone(): void {
     if (this.pending > 0) return;
+    this.turn.finish();
     // A full disk shows up as an abort with a QuotaExceededError, after the requests themselves succeeded.
     if (this.isAborted) {
       this.error = new DOMException('The disk is full', 'QuotaExceededError');
@@ -83,6 +87,7 @@ class FakeDatabase {
   private stores = new Map<string, Map<string, unknown>>();
   // A test sets this to make every write fail as a full disk does.
   isFull = false;
+  private lastWrite = Promise.resolve();
 
   createObjectStore(name: string): void {
     this.stores.set(name, new Map());
@@ -95,7 +100,16 @@ class FakeDatabase {
   }
 
   transaction(_stores: string | string[], mode = 'readonly'): FakeTransaction {
-    return new FakeTransaction(this, mode === 'readwrite' && this.isFull);
+    if (mode !== 'readwrite') {
+      const turn = { ready: Promise.resolve(), finish: () => undefined };
+      return new FakeTransaction(this, false, turn);
+    }
+    const ready = this.lastWrite;
+    let finish: () => void = () => undefined;
+    this.lastWrite = new Promise((resolve) => {
+      finish = resolve;
+    });
+    return new FakeTransaction(this, this.isFull, { ready, finish });
   }
 }
 

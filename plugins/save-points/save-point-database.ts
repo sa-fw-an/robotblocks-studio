@@ -7,7 +7,11 @@ const STORE = 'savePoints';
 /** Reading and writing each project's save points in this browser. */
 export type SavePointStorage = {
   read(projectId: string): Promise<SavePoint[]>;
-  write(projectId: string, savePoints: readonly SavePoint[]): Promise<void>;
+  // Reads the list, changes it and writes it back in one transaction, so two changes at once never undo each other.
+  change(
+    projectId: string,
+    makeList: (savePoints: readonly SavePoint[]) => SavePoint[],
+  ): Promise<SavePoint[]>;
 };
 
 // Two copies of the app in different folders of one site keep their save points apart, like their projects.
@@ -58,23 +62,34 @@ async function readSavePoints(database: IDBDatabase, projectId: string): Promise
   return Array.isArray(stored) ? stored.filter(isSavePoint) : [];
 }
 
-async function writeSavePoints(
-  database: IDBDatabase,
-  projectId: string,
-  savePoints: readonly SavePoint[],
-): Promise<void> {
-  const transaction = database.transaction(STORE, 'readwrite');
-  transaction.objectStore(STORE).put(savePoints, projectId);
-  // A write counts once the browser has committed it, not just accepted it.
-  // A full disk aborts the transaction with a QuotaExceededError, and fires no error event.
-  await new Promise((resolve, reject) => {
+// A write counts once the browser has committed it, not just accepted it.
+// A full disk aborts the transaction with a QuotaExceededError, and fires no error event.
+function committed(transaction: IDBTransaction): Promise<void> {
+  return new Promise((resolve, reject) => {
     const fail = () => {
       reject(transaction.error ?? new Error('A save point write failed'));
     };
-    transaction.addEventListener('complete', resolve);
+    transaction.addEventListener('complete', () => {
+      resolve();
+    });
     transaction.addEventListener('error', fail);
     transaction.addEventListener('abort', fail);
   });
+}
+
+async function changeSavePoints(
+  database: IDBDatabase,
+  projectId: string,
+  makeList: (savePoints: readonly SavePoint[]) => SavePoint[],
+): Promise<SavePoint[]> {
+  const transaction = database.transaction(STORE, 'readwrite');
+  const commit = committed(transaction);
+  const objects = transaction.objectStore(STORE);
+  const stored: unknown = await finished(objects.get(projectId));
+  const savePoints = makeList(Array.isArray(stored) ? stored.filter(isSavePoint) : []);
+  objects.put(savePoints, projectId);
+  await commit;
+  return savePoints;
 }
 
 /** Opens the browser database that keeps save points. It is apart from the app's own, so the base never needs to know about it. */
@@ -82,6 +97,6 @@ export async function openSavePointStorage(): Promise<SavePointStorage> {
   const database = await openDatabase();
   return {
     read: (projectId) => readSavePoints(database, projectId),
-    write: (projectId, savePoints) => writeSavePoints(database, projectId, savePoints),
+    change: (projectId, makeList) => changeSavePoints(database, projectId, makeList),
   };
 }

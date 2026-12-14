@@ -42,7 +42,7 @@ test('a written save point is read back', async () => {
   useFakeIndexedDb();
   const storage = await openSavePointStorage();
 
-  await storage.write('p1', [SAVE_POINT]);
+  await storage.change('p1', () => [SAVE_POINT]);
 
   expect(await storage.read('p1')).toEqual([SAVE_POINT]);
 });
@@ -52,5 +52,5 @@ test('a write the browser aborts, like on a full disk, fails instead of waiting 
   const storage = await openSavePointStorage();
   database.isFull = true;
 
-  await expect(storage.write('p1', [SAVE_POINT])).rejects.toThrow('The disk is full');
+  await expect(storage.change('p1', () => [SAVE_POINT])).rejects.toThrow('The disk is full');
 });
