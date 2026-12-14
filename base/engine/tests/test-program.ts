@@ -21,6 +21,14 @@ export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId
   };
 }
 
+// Engine tests run through the real engine, so the api's own time stands still.
+const STILL_TIME: PluginApi['time'] = {
+  now: () => 0,
+  toClockTime: (runTime) => runTime,
+  provideClock: () => undefined,
+  bookVisual: () => undefined,
+};
+
 // A plugin api for tests: it reads the project and gives the services handed in by name.
 export function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
   return {
@@ -49,18 +57,14 @@ export function makeApi(project: () => Project, services: Record<string, object>
       listThreads: () => [],
       record: () => undefined,
     },
-    time: {
-      now: () => 0,
-      toClockTime: (runTime) => runTime,
-      provideClock: () => undefined,
-      bookVisual: () => undefined,
-    },
+    time: STILL_TIME,
     tools: { open: () => undefined, showBlock: () => undefined },
     assets: {
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),
     },
     files: { addOpener: () => () => undefined },
+    server: { address: () => null },
   };
 }
 

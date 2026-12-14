@@ -9,6 +9,7 @@
 | `apps/studio/` | The app itself: it starts the base, loads the plugins and builds the web page. |
 | `presets/` | Ready-made sets of plugins, like Music or Art. Plain JSON. |
 | `scripts/` | Repo tools: the lint checks and `pnpm new-plugin`. |
+| `server/` | The optional local server for plugins that need one. Plain Node, no libraries. See its [README](../server/README.md). |
 
 ## The base: five layers
 

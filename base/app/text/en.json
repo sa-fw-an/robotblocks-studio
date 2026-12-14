@@ -230,6 +230,10 @@
       "slowSpeed": {
         "label": "Slow speed",
         "help": "Seconds to wait between blocks when Slow is on."
+      },
+      "serverAddress": {
+        "label": "Server address",
+        "help": "The web address of the server some plugins use. Leave it empty to use the address the app came with, if any."
       }
     },
     "project": {

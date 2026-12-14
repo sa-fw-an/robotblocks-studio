@@ -59,6 +59,15 @@ const SLOW_SPEED: SettingDefinition = {
   rules: { min: 0.1, max: 2 },
 };
 
+// Empty means the address the app was built with, if any.
+const SERVER_ADDRESS: SettingDefinition = {
+  name: 'serverAddress',
+  label: 'window.settings.serverAddress.label',
+  scope: 'user',
+  type: 'text',
+  default: '',
+};
+
 /** The App's own settings, by full name like `app.theme`. A language is a choice when the base has its file. */
 export function listBaseSettings(languages: readonly string[]): Map<string, SettingDefinition> {
   const definitions = [
@@ -68,6 +77,7 @@ export function listBaseSettings(languages: readonly string[]): Map<string, Sett
     BLOCK_STYLE,
     BLOCK_SIZE,
     SLOW_SPEED,
+    SERVER_ADDRESS,
   ];
   return new Map(definitions.map((definition) => [`app.${definition.name}`, definition]));
 }

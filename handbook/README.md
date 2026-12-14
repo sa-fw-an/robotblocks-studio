@@ -20,6 +20,7 @@ How to change RobotBlocks Studio. Each page is one task. Read the one you need.
 | change a window, panel, picker or colour | [change-the-ui.md](change-the-ui.md) |
 | change the base (`base/`) | [change-the-base.md](change-the-base.md) |
 | open a new file type, or save to one | [import-export.md](import-export.md) |
+| make a plugin that uses the local server | [server-backed-plugins.md](server-backed-plugins.md) |
 | write or run tests | [testing.md](testing.md) |
 | ship a new version | [release.md](release.md) |
 | understand CI, branch rules or how the app goes online | [ci-and-deploy.md](ci-and-deploy.md) |
