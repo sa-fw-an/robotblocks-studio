@@ -42,15 +42,23 @@ function variablesFor(ctx: BlockCtx, info: VariableInfo | undefined): Record<str
   return ctx.sharedMemory(memory).variables;
 }
 
+// This name would change how every object works, so a variable can't have it.
+const RESERVED_NAME = '__proto__';
+
 export function readVariable(ctx: BlockCtx, name: string): Value {
   const info = findVariableInfo(ctx, name);
-  const stored = variablesFor(ctx, info)[nameKey(name)];
+  const variables = variablesFor(ctx, info);
+  const key = nameKey(name);
+  // Only the variables' own entries, so a name like "constructor" never finds Object's.
+  const stored = Object.hasOwn(variables, key) ? variables[key] : undefined;
   if (stored !== undefined) return stored;
   if (info === undefined) return ctx.fail('noVariable', { name });
   return info.startingValue;
 }
 
 export function writeVariable(ctx: BlockCtx, name: string, value: Value): void {
+  const key = nameKey(name);
+  if (key === RESERVED_NAME) ctx.fail('reservedName', { name });
   const info = findVariableInfo(ctx, name);
-  variablesFor(ctx, info)[nameKey(name)] = value;
+  variablesFor(ctx, info)[key] = value;
 }

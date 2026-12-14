@@ -5,11 +5,14 @@ type SwitchState = {
   isMatched: boolean;
 };
 
+/** One action call: the action's top block, its inputs, and the stack depth its blocks run at. */
+export type ActionCall = { action: BlockId; inputs: Value[]; depth: number };
+
 type LogicThreadMemory = {
   // "Just for this thread" variables, by name key.
   variables: Record<string, Value>;
-  // The inputs of each action call this thread is inside, newest last.
-  calls: Value[][];
+  // The action calls this thread is inside, newest last.
+  calls: ActionCall[];
   // The `switch` blocks this thread is inside, newest last, so a switch can sit inside a case.
   switches: SwitchState[];
 };

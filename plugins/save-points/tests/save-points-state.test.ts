@@ -1,0 +1,101 @@
+// @vitest-environment happy-dom
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { Project } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import contents from '../main';
+import info from '../plugin';
+import { openSavePointStorage } from '../save-point-database';
+import {
+  addSavePoint,
+  deleteSavePoint,
+  findSavePointsState,
+  loadSavePoints,
+} from '../save-points-state';
+import { makeFakeIndexedDb } from './fake-indexed-db';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function projectWithId(id: string): Project {
+  const project = { format: 1, id, title: '', created: '', modified: '', app: '' };
+  return {
+    ...project,
+    plugins: [],
+    settings: {},
+    pluginData: {},
+    assets: [],
+    stacks: [],
+    blocks: {},
+  };
+}
+
+// The plugin, started on a fake browser database, with an open project a test can swap.
+async function startSavePoints() {
+  vi.stubGlobal('indexedDB', makeFakeIndexedDb().indexedDB);
+  const open = { project: projectWithId('p1') };
+  const base = makeBaseStandIns();
+  base.program = { ...base.program, read: () => open.project };
+  base.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
+  base.notify = () => undefined;
+  const kernel = await startPlugins({
+    catalog: [{ info, load: () => Promise.resolve(contents) }],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  const state = findSavePointsState(kernel.apiFor('save-points'));
+  await loadSavePoints(state);
+  return { state, open, kernel };
+}
+
+async function namesStoredFor(projectId: string): Promise<string[]> {
+  const savePoints = await (await openSavePointStorage()).list(projectId);
+  return savePoints.map((savePoint) => savePoint.name);
+}
+
+test('deleting two save points quickly deletes both', async () => {
+  const { state } = await startSavePoints();
+  for (const name of ['a', 'b', 'c']) await addSavePoint(state, name);
+  const [first, second] = state.shown.savePoints.filter((savePoint) => savePoint.name !== 'b');
+
+  await Promise.all([
+    deleteSavePoint(state, first?.id ?? ''),
+    deleteSavePoint(state, second?.id ?? ''),
+  ]);
+
+  expect(await namesStoredFor('p1')).toEqual(['b']);
+  expect(state.shown.savePoints.map((savePoint) => savePoint.name)).toEqual(['b']);
+});
+
+test('a save point made just before another project opens stays with its own project', async () => {
+  const { state, open } = await startSavePoints();
+  open.project = projectWithId('p2');
+  await addSavePoint(state, 'p2 verse');
+  open.project = projectWithId('p1');
+  await loadSavePoints(state);
+
+  const adding = addSavePoint(state, 'p1 chorus');
+  open.project = projectWithId('p2');
+  await Promise.all([adding, loadSavePoints(state)]);
+
+  expect(await namesStoredFor('p1')).toEqual(['p1 chorus']);
+  expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
+  expect(state.shown.savePoints.map((savePoint) => savePoint.name)).toEqual(['p2 verse']);
+});
+
+test("deleting a project deletes its save points, and no other project's", async () => {
+  const { state, open, kernel } = await startSavePoints();
+  await addSavePoint(state, 'p1 verse');
+  open.project = projectWithId('p2');
+  await addSavePoint(state, 'p2 verse');
+
+  kernel.messages.send('app.projectDeleted', { id: 'p1' });
+
+  await vi.waitFor(async () => {
+    expect(await namesStoredFor('p1')).toEqual([]);
+  });
+  expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
+});

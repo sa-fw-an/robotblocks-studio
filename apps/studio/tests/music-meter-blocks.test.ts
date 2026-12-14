@@ -172,3 +172,12 @@ test('on every note runs its action in the same thread, so it reads the note sta
 
   expect(printedTexts(messages)).toEqual(['A4', 'C5']);
 });
+
+test('on every beat finds its action whatever spaces sit between the words, as logic does', async () => {
+  const { messages } = await runStacks(
+    [[block('music.on-every-beat', { action: 'my song' }), noteOf('1/4', 'la')]],
+    { 'my  song': [printOf('music.current-pitch')] },
+  );
+
+  expect(printedTexts(messages)).toEqual(['A4']);
+});

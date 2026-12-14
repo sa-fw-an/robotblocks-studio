@@ -83,11 +83,22 @@ function nextScaleNote(semitone: number, scale: Scale, direction: number): numbe
   return next;
 }
 
+// How many scale notes one octave holds, so a long walk can skip whole octaves.
+function notesPerOctave(scale: Scale): number {
+  const places = scale.offsets.map((offset) => withinSteps(offset, stepsPerOctaveOf(scale)));
+  return new Set(places).size;
+}
+
 /** Moves a pitch (in semitones from C0) by steps of the scale: from outside the scale, the first step lands on the scale. */
 export function stepAlongScale(semitone: number, scale: Scale, steps: number): number {
+  if (steps === 0) return semitone;
   const direction = Math.sign(steps);
-  let moved = semitone;
-  for (let step = 0; step < Math.abs(steps); step++) moved = nextScaleNote(moved, scale, direction);
+  // Each whole octave of scale steps moves one octave. At least one step is left to walk,
+  // so a pitch outside the scale still lands on it.
+  const wholeOctaves = Math.floor((Math.abs(steps) - 1) / notesPerOctave(scale));
+  let moved = semitone + direction * wholeOctaves * stepsPerOctaveOf(scale);
+  const stepsLeft = Math.abs(steps) - wholeOctaves * notesPerOctave(scale);
+  for (let step = 0; step < stepsLeft; step++) moved = nextScaleNote(moved, scale, direction);
   return moved;
 }
 
@@ -99,15 +110,15 @@ export function intervalInScale(semitone: number, scale: Scale, steps: number): 
   return semitone + stepAlongScale(anchor, scale, steps) - anchor;
 }
 
-// The walk stops at 100 steps.
-const MOST_STEPS_COUNTED = 100;
-
 /** How many scale steps it is from one pitch up to another, less than 0 going down: walking up from the lower one, a step that passes the higher one counts. */
 export function scaleStepsBetween(from: number, to: number, scale: Scale): number {
   if (from === to) return 0;
   const [lower, higher] = from < to ? [from, to] : [to, from];
-  let steps = 0;
-  for (let place = lower; place < higher && steps < MOST_STEPS_COUNTED; steps++) {
+  // Skip the whole octaves first, keeping more than one octave to walk, so the walk stays short.
+  const octaveSize = stepsPerOctaveOf(scale);
+  const wholeOctaves = Math.max(0, Math.floor((higher - lower) / octaveSize) - 1);
+  let steps = wholeOctaves * notesPerOctave(scale);
+  for (let place = lower + wholeOctaves * octaveSize; place < higher; steps++) {
     place = nextScaleNote(place, scale, 1);
   }
   return from < to ? steps : -steps;

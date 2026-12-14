@@ -62,7 +62,8 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
 
 - `turtle` (`services.ts`), for ensemble's blocks and the tour: `read` a stack's turtle (x, y, heading, hue;
   a finished thread's turtle keeps its last values), `drivenStack` and `drive` (which stack's
-  turtle a thread drives, for `as-thread`), `moveTo` another stack's turtle, and `setShellHue`
+  turtle a thread drives, for `as-thread`), `writing` (the pen and font `write` uses, for media's
+  `show`), `moveTo` another stack's turtle, and `setShellHue`
   (the shell colour of the turtle's picture), and `picture` (the image the stage shows for a
   turtle number, so the welcome tour's turtle slide is the real turtle).
 
