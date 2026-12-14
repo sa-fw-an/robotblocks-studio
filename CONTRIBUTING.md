@@ -26,7 +26,14 @@ The [handbook](handbook/README.md) has one short page for each kind of change: a
 
 ## Make a change
 
-1. Make a branch.
+1. Make a branch from `develop`:
+
+   ```sh
+   git switch develop
+   git pull
+   git switch -c feat/my-change
+   ```
+
 2. Make the smallest change that does the job. One change, one idea.
 3. Add a test that fails without your change.
 4. Run the tests for the part you touched:
@@ -42,6 +49,7 @@ The [handbook](handbook/README.md) has one short page for each kind of change: a
    ```
 
 6. Commit. The git hooks format your files and check the commit message.
+7. Push the branch and open a pull request into `develop`. CI runs format, types, lint, unit tests and the build. Merge it once CI passes, with a plain merge.
 
 ## Commit messages
 

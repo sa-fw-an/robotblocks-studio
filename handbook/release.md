@@ -1,6 +1,6 @@
 # Release
 
-Only maintainers make releases. A release is a version number and a git tag on `main`.
+Only maintainers make releases. A release is a version number and a git tag on `main`. Work collects on `develop`; `main` changes only when a release is merged into it.
 
 ## Version numbers
 
@@ -14,9 +14,11 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
 ## Steps
 
-1. Start from a clean `main`:
+1. Start from a clean, up-to-date `develop`:
 
    ```sh
+   git switch develop
+   git pull
    git status
    ```
 
@@ -30,18 +32,25 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
    All must pass. Don't release with a failing test.
 
-3. Set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
-
-4. Commit it on its own:
+3. Make a release branch and set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
 
    ```sh
+   git switch -c release/0.8.8
    git commit -am "chore(studio): set the app version to 0.8.8"
+   git push -u origin release/0.8.8
    ```
 
-5. Tag it, with one line that says what the release brings:
+4. Open a pull request from the release branch into `develop`. Merge it once CI passes.
+
+5. Open a pull request from `develop` into `main`. CI runs every check and the browser tests. Merge it once all pass, with a plain merge. When everything passes on `main`, CI puts the app online on GitHub Pages.
+
+6. Tag `main`, with one line that says what the release brings, and push the tag:
 
    ```sh
+   git switch main
+   git pull
    git tag -a v0.8.8 -m "v0.8.8: one line about what this release brings"
+   git push origin v0.8.8
    ```
 
 ## While you work, and before a release

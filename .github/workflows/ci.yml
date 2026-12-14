@@ -1,14 +1,31 @@
 name: CI
 
+# Pull requests into develop get the quick checks. Into main, the browser tests run too.
 on:
   pull_request:
+    branches: [develop, main]
   push:
-    branches: [main]
+    branches: [develop, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# Type-aware lint needs more than Node's default 2 GB on the runner.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
+  # main only takes releases, so its pull requests must come from this repo's develop.
+  from-develop:
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "Pull requests into main must come from develop. Open this one into develop."
+          exit 1
+
   commits:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -42,6 +59,7 @@ jobs:
       - run: pnpm build
 
   browser:
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -54,3 +72,34 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium webkit firefox
       - run: pnpm build
       - run: pnpm test:e2e
+
+  # Puts the app online once everything passes on main.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/studio/dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
