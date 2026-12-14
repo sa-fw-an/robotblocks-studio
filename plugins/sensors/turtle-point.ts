@@ -4,8 +4,7 @@ import type { TurtleService } from '../turtle/services';
 
 const HOME = { x: 0, y: 0 };
 
-// That is its home stack's turtle, unless `as-thread` lent it another.
-/** Where the turtle this thread drives stands; a turtle not on the stage yet is at home. */
+/** Where the turtle this thread drives stands (its home stack's, unless `as-thread` lent another); at home if not on the stage yet. */
 export function turtlePoint(ctx: BlockCtx): StagePoint {
   const stack =
     ctx.service<TurtleService | undefined>('turtle')?.drivenStack(ctx) ?? ctx.thread.home;
