@@ -60,7 +60,8 @@ export function readPitchName(text: string): ScorePitch | undefined {
   return { step: base.letter, alter, octave: Number(match[2]) };
 }
 
-function midiNumberOf(pitch: ScorePitch): number {
+/** A written pitch's MIDI number, where middle C (C4) is 60. */
+export function midiNumberOf(pitch: ScorePitch): number {
   const step = LETTER_STEPS[LETTERS.indexOf(pitch.step)] ?? 0;
   return (pitch.octave - OCTAVE_OF_MIDI_ZERO) * SEMITONES_PER_OCTAVE + step + pitch.alter;
 }
