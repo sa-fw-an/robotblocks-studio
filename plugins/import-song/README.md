@@ -55,7 +55,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
   its notes. A note has a start, a length, its MIDI key number (60 is middle C), and, when the file
   spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note
-  the file ties into the next one says so (`isTiedToNext`).
+  the file ties into the next one says so (`isTiedToNext`). A note may be staccato
+  (`isStaccato`) and have a volume, 0 to 100, from the file's dynamics marks (`volume`).
 
 ## How a song becomes blocks
 
@@ -89,6 +90,12 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Changes later in the song** go between the notes, never inside a tie, so every note of a tie
   plays at one tempo. A note held across a change is struck again after it. At one time the last
   change of each kind wins, and a change to what already holds is left out.
+- **Staccato and volume:** pieces next to each other that play alike go in one `music.staccato`
+  when their notes are staccato, inside one `music.set-volume` when they have a volume. A piece
+  where notes start together is staccato when any of them is, and takes the volume of the newest
+  note. A rest plays like the piece before it, so it doesn't break a holder. A note held into a
+  piece that plays otherwise is struck again there. A part with no volume plays at music's
+  starting volume, so it needs no `set-volume`.
 - **Tempos** are kept to the hundredth and to 30–1000, as the music plugin keeps them.
 - A note with no length is left out.
 
@@ -133,6 +140,10 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
   spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
   triple sharp sounds at the nearest key, spelled by the song's key.
+- `volumeOf(mark)`: the volume a dynamics mark plays at: ppp 10, pp 20, p 30, mp 40, mf 50 (music's
+  starting volume), f 65, ff 80, fff 95; undefined for any other word. Each sits in the eighth of
+  the volume range that the score plugin writes that mark for, so a song exported to sheet music
+  reads back with the same marks. The table is in `dynamic-volumes.ts`.
 
 ## Messages it sends
 
