@@ -37,6 +37,28 @@ A tool is a window a user opens from a tool block or the Tools menu.
 
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
 
+## Add an item to a block's menu
+
+A plugin can add an item to the menu that opens on one kind of block, even another plugin's block. Choosing the item makes one edit step, so undo takes it back. The plugin never changes the project itself: `act` gives back the step, and the app applies it.
+
+List it in `main.ts`:
+
+```ts
+blockMenuItems: [
+  {
+    name: 'hide',
+    block: 'logic.start',
+    label: 'wiggle.menu.hide',
+    icon: 'hide',
+    // Optional: the item shows a tick while this is true.
+    isTicked: (project, block) => isHidden(project, block),
+    act: (project, block) => makeHideStep(project, block),
+  },
+],
+```
+
+`label` is a full text key. `icon` names one of the base's icons. See `plugins/music/stack-sound.ts` for a real one.
+
 ## Words
 
 Every word on screen comes from `text/`. In a plugin, use `api.text.find('key')` with a key from your `text/en.json`. Add it to `es.json` and `ar.json` too.

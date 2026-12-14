@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { MODE_NAMES, listModes, modeOffsets } from '../modes';
 
 test('every mode is a choice, from the 7-note modes to the pentatonics and custom', () => {
-  expect(MODE_NAMES).toHaveLength(43);
+  expect(MODE_NAMES).toHaveLength(45);
   expect(MODE_NAMES).toEqual(
     expect.arrayContaining(['harmonic-minor', 'whole-tone', 'hirajoshi', 'bebop', 'custom']),
   );
@@ -41,6 +41,8 @@ test.each([
   { mode: 'minor-blues', notes: 'C E♭ F G♭ G B♭', semitones: [0, 3, 5, 6, 7, 10] },
   { mode: 'major-blues', notes: 'C D E♭ E G A', semitones: [0, 2, 3, 4, 7, 9] },
   { mode: 'whole-tone', notes: 'C D E F♯ G♯ A♯', semitones: [0, 2, 4, 6, 8, 10] },
+  { mode: 'augmented', notes: 'C E♭ E G A♭ B', semitones: [0, 3, 4, 7, 8, 11] },
+  { mode: 'prometheus', notes: 'C D E F♯ A B♭', semitones: [0, 2, 4, 6, 9, 10] },
   { mode: 'major-pentatonic', notes: 'C D E G A', semitones: [0, 2, 4, 7, 9] },
   { mode: 'minor-pentatonic', notes: 'C E♭ F G B♭', semitones: [0, 3, 5, 7, 10] },
   { mode: 'egyptian', notes: 'C D F G B♭', semitones: [0, 2, 5, 7, 10] },

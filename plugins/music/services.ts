@@ -19,6 +19,8 @@ export type MusicService = {
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+  /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
+  isSilent(ctx: BlockCtx): boolean;
 };
 
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
@@ -62,6 +64,12 @@ export type MusicKeyService = {
   listenToKeyChanges: (redraw: () => void) => () => void;
   /** How the project's key spells pitches now, as one text: a tool draws its pitch names again when it changes. */
   spellingNow: () => string;
+};
+
+/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names. */
+export type MusicWordsService = {
+  /** The words for a pitch spelled as a pitch slot saves it, like `{ name: 'Bb', octave: 4 }`, in the pitch-names setting: `B♭ 4`, `ti♭ 4` or `ni♭ 4`. */
+  pitchWords(pitch: { name: string; octave: number }): string;
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */

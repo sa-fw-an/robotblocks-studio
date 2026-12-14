@@ -18,6 +18,7 @@ export const NUMBERS_ONLY_BLOCKS: ReadonlySet<string> = new Set([
   'less_than_or_equal_to',
   'greater_than_or_equal_to',
   'distance',
+  'clampNumber',
   'namedarg',
   'arg',
 ]);

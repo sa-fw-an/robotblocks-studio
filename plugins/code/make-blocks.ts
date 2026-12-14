@@ -1,0 +1,22 @@
+import type { PluginApi } from '@rbs/plugin-api';
+import type { CodeProblem } from './code-reader';
+import { replaceStacksStep } from './code-step';
+import { readCode } from './read-code';
+
+// A replacer function puts the text in as it is: a `$&` typed in the code stays `$&`.
+function problemWords(api: PluginApi, problem: CodeProblem): string {
+  let words = api.text.find(problem.key).replace('{line}', () => String(problem.line));
+  for (const [mark, text] of Object.entries(problem.marks)) {
+    words = words.replace(`{${mark}}`, () => text);
+  }
+  return words;
+}
+
+/** Reads the code and swaps the project's stacks for its blocks in one undoable step. A problem changes nothing and gives its words. */
+export function makeBlocksFromCode(api: PluginApi, text: string): string | undefined {
+  const read = readCode(text);
+  if ('problem' in read) return problemWords(api, read.problem);
+  api.program.apply(replaceStacksStep(api.program.read(), read.stacks, 'code.steps.makeBlocks'));
+  api.announce('madeBlocks');
+  return undefined;
+}

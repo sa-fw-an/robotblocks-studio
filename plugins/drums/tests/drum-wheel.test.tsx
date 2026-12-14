@@ -78,6 +78,33 @@ test('picking the bells family shows the bells, and keeps the drum picked so far
   expect(previews).toEqual(['kick']);
 });
 
+test('each kind of snare, tom and hi hat sits next to the first one in its family', async () => {
+  await showDrumWheel({ list: 'drums' });
+
+  expect(wordsInRing('Sound').slice(0, 10)).toEqual([
+    'kick drum',
+    'heavy kick drum',
+    'snare drum',
+    'hard snare drum',
+    'soft snare drum',
+    'snare roll',
+    'tom tom',
+    'high tom',
+    'mid tom',
+    'low tom',
+  ]);
+  fireEvent.click(screen.getByRole('button', { name: 'Bells' }));
+  expect(wordsInRing('Sound').slice(0, 7)).toEqual([
+    'hi hat',
+    'closed hi hat',
+    'open hi hat',
+    'pedal hi hat',
+    'ride bell',
+    'cow bell',
+    'high cow bell',
+  ]);
+});
+
 test('a slot holding a bell opens the drum picker on the bells family', async () => {
   await showDrumWheel({ list: 'drums' }, 'gong');
 
