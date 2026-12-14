@@ -7,6 +7,8 @@ import {
   readCustomTemperament,
 } from './settings';
 import { ratiosOf, readCustomRatios } from './temperaments';
+import { defaultTuning, temperamentOf } from './thread-state';
+import { tunedHertz } from './tuned-hertz';
 
 function wordsOf(text: string): string[] {
   return text.trim().split(/[\s,]+/);
@@ -39,6 +41,12 @@ export function makeTuningService(api: PluginApi): MusicTuningService {
         changes.push(setSetting(api, CUSTOM_OCTAVE_SETTING, octave));
       }
       return changes;
+    },
+    // Worked out as a note on the base pitch plays, so the tool's steps sound as the blocks do.
+    baseHertz: (name, base) => {
+      const tuning = defaultTuning(api.settings);
+      const temperament = temperamentOf(api.settings, { name, base });
+      return tunedHertz(base, { ...tuning, temperament });
     },
   };
 }

@@ -3,7 +3,8 @@ import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { Temperament } from './pitch-hertz';
 import { FIFTH_SEMITONES, OCTAVE_RATIO, SEMITONES_PER_OCTAVE, withinOctave } from './scales';
 
-const CUSTOM_TEMPERAMENT = 'custom';
+/** The name of the temperament made from the custom ratios setting. */
+export const CUSTOM_TEMPERAMENT = 'custom';
 
 function equalRatios(stepsPerOctave: number): number[] {
   return Array.from({ length: stepsPerOctave }, (_ratio, step) => {

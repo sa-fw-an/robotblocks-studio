@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { Fraction, Value } from '@rbs/plugin-api';
-import { addNumbers } from '../number-maths';
+import { addNumbers, checkAnswer } from '../number-maths';
 import { readNumberValue, valueToPrintedText } from '../values';
 
 // Text is words, so "3.1" + 4 is "3.14". Only fraction text like "1/3" adds: that is how a
@@ -31,6 +31,6 @@ export default defineBlock({
     if (leftNumber === undefined || rightNumber === undefined) {
       return valueToPrintedText(ctx, left) + valueToPrintedText(ctx, right);
     }
-    return addNumbers(leftNumber, rightNumber);
+    return checkAnswer(ctx, addNumbers(leftNumber, rightNumber));
   },
 });
