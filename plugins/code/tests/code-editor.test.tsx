@@ -63,3 +63,13 @@ test('changed code is unsaved work until Cancel', async () => {
   expect(record.unsavedWork).toEqual([true, false]);
   expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
 });
+
+test('a problem shows the typed name as it is, even with $ signs in it', async () => {
+  await editCode('async function a(mouse) {\n  await mouse.$$(3);\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('alert').textContent).toBe(
+    "Line 2: “mouse.$$” isn't a block the code view knows.",
+  );
+});
