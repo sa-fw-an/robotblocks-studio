@@ -86,7 +86,7 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - One commit, one idea. Every commit must stand on its own.
 - Two long-lived branches: `develop` collects work, `main` holds only releases. Never commit to either directly.
 - Make a branch from `develop`, then open a pull request into `develop`. Merge it once CI passes, with a plain merge, never squashed or rebased.
-- A release is a pull request from `develop` into `main`. CI runs the browser tests too. Steps: `handbook/release.md`.
+- A release is a pull request from `develop` into `main`. CI runs the browser tests too, in Chrome only. Steps: `handbook/release.md`.
 - Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. How to commit: `CONTRIBUTING.md`.
 - `docs/` and `Context/` are local only and never committed.
 
