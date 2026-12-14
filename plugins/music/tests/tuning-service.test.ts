@@ -92,3 +92,18 @@ test('ratiosOf gives the meantones and the custom list', () => {
   expect(tuning.ratiosOf('custom')).toEqual([1, 9 / 8, 5 / 4]);
   expect(tuning.ratiosOf('nope')).toBeUndefined();
 });
+
+test('the base pitch plays at the hertz music gives it in each temperament and A4', () => {
+  const c4 = { name: 'C', octave: 4 };
+  const tuning = tuningWith({});
+
+  expect(tuning.baseHertz('just', c4)).toBeCloseTo(264, 10);
+  expect(tuning.baseHertz('equal-19', c4)).toBeCloseTo(440 * 2 ** (-14 / 19), 10);
+  expect(tuning.baseHertz('equal', { name: 'A', octave: 4 })).toBe(440);
+});
+
+test("the base pitch follows the project's A4 setting", () => {
+  const { api } = makeFakeApi({ settings: { a4: 432 } });
+
+  expect(makeTuningService(api).baseHertz('equal', { name: 'A', octave: 4 })).toBe(432);
+});
