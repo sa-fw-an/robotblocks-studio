@@ -36,7 +36,7 @@ class FakeTransaction extends FakeTarget {
   }
 
   objectStore(name: string): FakeObjectStore {
-    return new FakeObjectStore(this, this.database.rows(name));
+    return new FakeObjectStore(this, this.database.data(name));
   }
 
   request(work: () => unknown): FakeRequest {
@@ -68,35 +68,79 @@ class FakeTransaction extends FakeTarget {
   }
 }
 
+// What one object store holds: its rows by key, where a row's key is if it keeps it inside, and its indexes.
+type StoreData = {
+  keyPath: string | undefined;
+  indexes: Map<string, string>;
+  rows: Map<string, unknown>;
+};
+
+// Reads a path like `project.id` out of a row.
+function readPath(row: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>((value, part) => {
+    return typeof value === 'object' && value !== null ? Reflect.get(value, part) : undefined;
+  }, row);
+}
+
 class FakeObjectStore {
   constructor(
     private readonly transaction: FakeTransaction,
-    private readonly rows: Map<string, unknown>,
+    private readonly data: StoreData,
   ) {}
 
   get(key: string): FakeRequest {
-    return this.transaction.request(() => structuredClone(this.rows.get(key)));
+    return this.transaction.request(() => structuredClone(this.data.rows.get(key)));
   }
 
-  put(value: unknown, key: string): FakeRequest {
-    return this.transaction.request(() => this.rows.set(key, structuredClone(value)));
+  getAll(): FakeRequest {
+    return this.transaction.request(() => structuredClone([...this.data.rows.values()]));
+  }
+
+  put(value: unknown, key?: string): FakeRequest {
+    const rowKey = this.data.keyPath === undefined ? key : readPath(value, this.data.keyPath);
+    return this.transaction.request(() =>
+      this.data.rows.set(String(rowKey), structuredClone(value)),
+    );
+  }
+
+  delete(key: string): FakeRequest {
+    return this.transaction.request(() => this.data.rows.delete(key));
+  }
+
+  index(name: string) {
+    const path = this.data.indexes.get(name) ?? '';
+    const rowsWith = (wanted: unknown) =>
+      [...this.data.rows.values()].filter((row) => readPath(row, path) === wanted);
+    return {
+      getAll: (wanted: unknown) =>
+        this.transaction.request(() => structuredClone(rowsWith(wanted))),
+    };
   }
 }
 
 class FakeDatabase {
-  private stores = new Map<string, Map<string, unknown>>();
+  private stores = new Map<string, StoreData>();
   // A test sets this to make every write fail as a full disk does.
   isFull = false;
   private lastWrite = Promise.resolve();
 
-  createObjectStore(name: string): void {
-    this.stores.set(name, new Map());
+  createObjectStore(name: string, options: { keyPath?: string } = {}) {
+    const data: StoreData = { keyPath: options.keyPath, indexes: new Map(), rows: new Map() };
+    this.stores.set(name, data);
+    return {
+      createIndex: (index: string, path: string) => data.indexes.set(index, path),
+    };
   }
 
+  /** The rows of one store, so a test can look at what is kept or put a bad row in. */
   rows(name: string): Map<string, unknown> {
-    const rows = this.stores.get(name);
-    if (rows === undefined) throw new Error(`There is no store called ${name}`);
-    return rows;
+    return this.data(name).rows;
+  }
+
+  data(name: string): StoreData {
+    const data = this.stores.get(name);
+    if (data === undefined) throw new Error(`There is no store called ${name}`);
+    return data;
   }
 
   transaction(_stores: string | string[], mode = 'readonly'): FakeTransaction {

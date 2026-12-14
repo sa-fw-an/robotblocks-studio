@@ -2,7 +2,6 @@ import '../save-points.css';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import { restoreSavePoint } from '../restore-save-point';
 import { MAX_SAVE_POINTS } from '../save-point';
 import type { SavePoint } from '../save-point';
 import {
@@ -12,6 +11,7 @@ import {
   listenToSavePoints,
   loadSavePoints,
   renameSavePoint,
+  restoreFrom,
 } from '../save-points-state';
 import type { SavePointsState, ShownSavePoints } from '../save-points-state';
 import { DeleteDialog, NameDialog } from './save-point-dialogs';
@@ -35,8 +35,9 @@ function tellIfStorageFails(api: PluginApi, writing: Promise<void>, doneKey: str
   );
 }
 
-async function restore(api: PluginApi, savePoint: SavePoint): Promise<void> {
-  const isRestored = await restoreSavePoint(api, savePoint).catch(() => undefined);
+async function restore(state: SavePointsState, savePoint: SavePoint): Promise<void> {
+  const { api } = state;
+  const isRestored = await restoreFrom(state, savePoint).catch(() => undefined);
   if (isRestored === undefined) api.notify('restoreFailed', { kind: 'error' });
   else if (isRestored) api.notify('restored', { kind: 'success' });
   else api.notify('tooOld', { kind: 'warning' });
@@ -71,12 +72,13 @@ function SavePointDialog({ state, dialog, close }: DialogProps): ReactNode {
 }
 
 type ListProps = {
-  api: PluginApi;
+  state: SavePointsState;
   shown: ShownSavePoints;
   openDialog: (dialog: OpenDialog) => void;
 };
 
-function SavePointList({ api, shown, openDialog }: ListProps): ReactNode {
+function SavePointList({ state, shown, openDialog }: ListProps): ReactNode {
+  const { api } = state;
   if (shown.status !== 'ready') return <p>{api.text.find(shown.status)}</p>;
   if (shown.savePoints.length === 0) return <p>{api.text.find('empty')}</p>;
   return (
@@ -86,7 +88,7 @@ function SavePointList({ api, shown, openDialog }: ListProps): ReactNode {
           key={savePoint.id}
           api={api}
           savePoint={savePoint}
-          restore={() => void restore(api, savePoint)}
+          restore={() => void restore(state, savePoint)}
           rename={() => {
             openDialog({ kind: 'rename', savePoint });
           }}
@@ -125,7 +127,7 @@ export function SavePointsView({ api }: ToolProps): ReactNode {
           {api.text.find('make')}
         </button>
       </div>
-      <SavePointList api={api} shown={shown} openDialog={setDialog} />
+      <SavePointList state={state} shown={shown} openDialog={setDialog} />
       <p className="save-points-limit">{limit}</p>
       {dialog !== undefined && (
         <SavePointDialog

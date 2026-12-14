@@ -11,16 +11,34 @@ import english from '../text/en.json' with { type: 'json' };
 import { SavePointsView } from '../tools/save-points-view';
 
 // The tests keep save points in a plain map instead of the browser's database.
-const stored = new Map<string, readonly SavePoint[]>();
+const stored = new Map<string, SavePoint[]>();
+function changed(projectId: string, savePoints: SavePoint[]): Promise<SavePoint[]> {
+  stored.set(projectId, savePoints);
+  return Promise.resolve(savePoints);
+}
 vi.mock('../save-point-database', () => ({
   openSavePointStorage: () =>
     Promise.resolve({
-      read: (projectId: string) => Promise.resolve([...(stored.get(projectId) ?? [])]),
-      change: (projectId: string, makeList: (savePoints: readonly SavePoint[]) => SavePoint[]) => {
-        const savePoints = makeList(stored.get(projectId) ?? []);
-        stored.set(projectId, savePoints);
-        return Promise.resolve(savePoints);
+      list: (projectId: string) => Promise.resolve(stored.get(projectId) ?? []),
+      add: (savePoint: SavePoint) => {
+        const projectId = savePoint.project.id;
+        return changed(projectId, [savePoint, ...(stored.get(projectId) ?? [])]);
       },
+      rename: (projectId: string, id: string, name: string) => {
+        const savePoints = stored.get(projectId) ?? [];
+        return changed(
+          projectId,
+          savePoints.map((old) => (old.id === id ? { ...old, name } : old)),
+        );
+      },
+      remove: (projectId: string, id: string) => {
+        const savePoints = stored.get(projectId) ?? [];
+        return changed(
+          projectId,
+          savePoints.filter((old) => old.id !== id),
+        );
+      },
+      readFiles: () => Promise.resolve({}),
     }),
 }));
 

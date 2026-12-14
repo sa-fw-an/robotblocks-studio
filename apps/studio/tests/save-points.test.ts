@@ -24,10 +24,10 @@ function changeProject(api: PluginApi): void {
 
 test('restoring a save point brings back the project as it was', async () => {
   const { api } = await startDice();
-  const savePoint = await makeSavePoint(api, 'five rolls', MADE);
+  const { savePoint, files } = await makeSavePoint(api, 'five rolls', MADE);
   changeProject(api);
 
-  const isRestored = await restoreSavePoint(api, savePoint);
+  const isRestored = await restoreSavePoint(api, savePoint, files);
 
   expect(isRestored).toBe(true);
   expect(api.program.read().blocks).toEqual(savePoint.project.blocks);
@@ -36,11 +36,11 @@ test('restoring a save point brings back the project as it was', async () => {
 
 test('one undo after a restore brings back the work from before it', async () => {
   const { base, api } = await startDice();
-  const savePoint = await makeSavePoint(api, 'five rolls', MADE);
+  const { savePoint, files } = await makeSavePoint(api, 'five rolls', MADE);
   changeProject(api);
   const changed = structuredClone(api.program.read());
 
-  await restoreSavePoint(api, savePoint);
+  await restoreSavePoint(api, savePoint, files);
   base.program.undo();
 
   expect(api.program.read().blocks).toEqual(changed.blocks);
