@@ -5,6 +5,7 @@ import { drumOf, instrumentOf } from './general-midi';
 import { graceLengths } from './grace-notes';
 import { makeSongOpener } from './opened-songs';
 import { playOrder } from './play-order';
+import { addParts, songParts } from './song-parts';
 import type { ImportSongService, SongFileType, SongReader } from './services';
 import { volumeOf } from './dynamic-volumes';
 import { drumOnStaff } from './staff-drums';
@@ -48,6 +49,9 @@ export default definePlugin({
         readerApi.files.addOpener(makeSongOpener(api, reader));
       },
       listReaders: () => [...readers],
+      addSong: (song) => {
+        addParts(api, songParts(api, song));
+      },
       instrumentOf,
       drumOf,
       drumOnStaff,

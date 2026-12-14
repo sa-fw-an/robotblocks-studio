@@ -1,11 +1,12 @@
 import type { Environment } from './config.ts';
 import type { JsonValue, Reply } from './json.ts';
 
-/** What a route gets: the address it was called at, and the body already read as JSON. The body comes from outside: check it. */
-type Request = { url: URL; body: JsonValue | undefined };
+/** What a route gets: the address it was called at, the body already read as JSON, and the caller's
+ * network address, like `127.0.0.1`. The body comes from outside: check it. */
+export type RouteRequest = { url: URL; body: JsonValue | undefined; callerAddress: string };
 
 /** The code that answers one route. */
-export type Handler = (request: Request) => Promise<Reply>;
+export type Handler = (request: RouteRequest) => Promise<Reply>;
 
 /** Routes by method and path, like `'GET /health'`. A path has no parts that change: use `?name=` for those. */
 export type Routes = Readonly<Record<string, Handler>>;
