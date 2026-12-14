@@ -91,15 +91,20 @@ function intervalHertz(
   return baseHertz(base, baseSemitone, table, tuning.a4) * ratio * OCTAVE_RATIO ** octaves;
 }
 
-// Our own meantone and the custom list count steps from the base pitch, playing each pitch at its nearest step.
-// Each 12 semitones up is one more octave ratio, so a custom octave of 3/1 makes C5 three times C4.
-function stepHertz(semitone: number, tuning: Tuning): number {
+/** The step of our own meantone or the custom list nearest a semitone (from C0), counted from the base pitch. */
+export function stepOfSemitone(semitone: number, tuning: Tuning): number {
+  const { ratios, base } = tuning.temperament;
+  const baseSemitone = semitoneOf(base, tuning) ?? 0;
+  return Math.round(((semitone - baseSemitone) * ratios.length) / SEMITONES_PER_OCTAVE);
+}
+
+// Each octave of steps up is one more octave ratio, so a custom octave of 3/1 makes C5 three times C4.
+/** The hertz of a step of our own meantone or the custom list, counted from the base pitch, which keeps its equal-temperament hertz. */
+export function stepHertz(step: number, tuning: Tuning): number {
   const { ratios, octaveRatio, base } = tuning.temperament;
   const baseSemitone = semitoneOf(base, tuning) ?? 0;
-  const stepsPerOctave = ratios.length;
-  const step = Math.round(((semitone - baseSemitone) * stepsPerOctave) / SEMITONES_PER_OCTAVE);
-  const octaves = Math.floor(step / stepsPerOctave);
-  const ratio = ratios[step - octaves * stepsPerOctave] ?? 1;
+  const octaves = Math.floor(step / ratios.length);
+  const ratio = ratios[step - octaves * ratios.length] ?? 1;
   return hertzOf(baseSemitone, tuning.a4) * octaveRatio ** octaves * ratio;
 }
 
@@ -113,7 +118,8 @@ export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   const table = INTERVAL_TEMPERAMENTS[name];
   if (table !== undefined)
     return intervalHertz({ letter: letterPitch(pitch, tuning), semitone }, tuning, table);
-  return stepHertz(semitone, tuning);
+  // Our own meantone and the custom list play each pitch at its nearest step.
+  return stepHertz(stepOfSemitone(semitone, tuning), tuning);
 }
 
 const CENTS_PER_OCTAVE = 1200;

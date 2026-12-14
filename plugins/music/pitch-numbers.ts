@@ -3,7 +3,9 @@ import type { MusicThreadMemory } from './memory';
 import { C4_SEMITONE, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
-import { edoStepsOfPitch } from './tuned-hertz';
+import { SEMITONES_PER_OCTAVE } from './scales';
+import { CUSTOM_TEMPERAMENT } from './temperaments';
+import { edoStepsOfPitch, stepHertz, stepOfSemitone } from './tuned-hertz';
 
 /** The semitone (from C0) a pitch number names outside an equal temperament like `equal-19`: that many above pitch number 0. */
 export function semitoneOfNumber(
@@ -23,6 +25,19 @@ export function edoPitchOfNumber(
 ): PitchValue {
   const steps = edoStepsOfPitch(thread.pitchNumberZero, tuning, stepsPerOctave) + pitchNumber;
   return edoPitchAt(steps, 'solfege', tuning, stepsPerOctave);
+}
+
+// Its steps have no names, so a pitch number plays the step's own hertz. Undefined in every other temperament.
+/** The hertz a pitch number plays at in a custom temperament of other than 12 steps: that many steps above pitch number 0. */
+export function customHertzOfNumber(
+  pitchNumber: number,
+  thread: MusicThreadMemory,
+  tuning: Tuning,
+): number | undefined {
+  const { name, ratios } = tuning.temperament;
+  if (name !== CUSTOM_TEMPERAMENT || ratios.length === SEMITONES_PER_OCTAVE) return undefined;
+  const zeroStep = stepOfSemitone(semitoneOfNumber(0, thread, tuning), tuning);
+  return stepHertz(zeroStep + pitchNumber, tuning);
 }
 
 /** A pitch as a pitch number of this thread: semitones above its pitch number 0, or steps in an equal temperament like `equal-19`. */

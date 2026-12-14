@@ -94,3 +94,19 @@ test('in equal-19 set-pitch-number-offset keeps its own step: after D♯4, 0 is 
     0,
   );
 });
+
+test('in a custom temperament of 24 steps pitch numbers 0 to 24 play every one of its steps', () => {
+  const quarterTones = Array.from({ length: 24 }, (_step, step) => String(2 ** (step / 24)));
+  const world = makeFakeWorld({ settings: { 'custom-temperament': quarterTones.join(' ') } });
+  runBlock(setTemperament, world, { temperament: 'custom', base: C4 });
+  const steps = Array.from({ length: 25 }, (_step, step) => step);
+
+  for (const number of steps) runBlock(pitchNumber, world, { number });
+
+  const c4 = 440 * 2 ** (-9 / 12);
+  // The ratios typed as decimals are read as fractions, so the hertz are near, not exact.
+  const hertz = world.sound.notes.map((booking) => booking.hz);
+  hertz.forEach((hz, index) => {
+    expect(hz).toBeCloseTo(c4 * 2 ** ((steps[index] ?? 0) / 24), 2);
+  });
+});
