@@ -81,17 +81,19 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const { openedFrom } = toolWindow;
   const [first] = useState(() => {
-    const setup = readSetup(api.program.read(), openedFrom, optional);
-    const restored = restoreGrid(toolWindow.saved, openedFrom, setup);
-    return { grid: restored, isRestored: restored !== setup };
+    const project = api.program.read();
+    const place = { project: project.id, from: openedFrom ?? '' };
+    const setup = readSetup(project, openedFrom, optional);
+    const restored = restoreGrid(toolWindow.saved, place, setup);
+    return { place, grid: restored, isRestored: restored !== setup };
   });
   const [grid, setGrid] = useState(first.grid);
-  // There is one kept grid per tool, so another tool block's window would replace it: closing asks first.
+  // A kept grid is only in this browser, and only the newest are kept: closing asks first.
   useEffect(() => {
     if (first.isRestored) toolWindow.setUnsavedWork(true);
   }, []);
   useEffect(() => {
-    toolWindow.save(gridToSave(openedFrom, grid));
+    toolWindow.save(gridToSave(toolWindow.saved, first.place, grid));
   }, [grid]);
   return { grid, setGrid };
 }

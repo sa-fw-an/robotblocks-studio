@@ -1,12 +1,27 @@
-import { fractionToText, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { BlockId, PlainValue } from '@rbs/plugin-api';
+import { fractionToText, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
 import { isLongEnough, rowKey } from './grid';
 import type { Grid, GridColumn } from './grid';
 
-/** The grid as the tool window keeps it until it opens again, with the tool block it came from. */
-export function gridToSave(openedFrom: BlockId | undefined, grid: Grid): PlainValue {
-  return {
-    from: openedFrom ?? '',
+/** Where a kept grid belongs: a project, and the tool block in it, or '' when the window opened from Settings. */
+export type GridPlace = { project: string; from: string };
+
+// Only the newest grids are kept, so the setting stays small.
+const KEPT_GRIDS = 20;
+
+function isAt(kept: PlainValue, place: GridPlace): boolean {
+  return isPlainObject(kept) && kept.project === place.project && kept.from === place.from;
+}
+
+/** The grids the tool window keeps until it opens again: this one first, in place of the one kept before for its place. */
+export function gridToSave(
+  saved: PlainValue | undefined,
+  place: GridPlace,
+  grid: Grid,
+): PlainValue {
+  const others = isList(saved) ? saved.filter((kept) => !isAt(kept, place)) : [];
+  const kept = {
+    ...place,
     rows: grid.rows.map(rowKey),
     hasLyrics: grid.hasLyrics,
     columns: grid.columns.map((column) => ({
@@ -15,6 +30,7 @@ export function gridToSave(openedFrom: BlockId | undefined, grid: Grid): PlainVa
       ...(column.lyric === undefined ? {} : { lyric: column.lyric }),
     })),
   };
+  return [kept, ...others].slice(0, KEPT_GRIDS);
 }
 
 function isRowNumber(saved: PlainValue, rowCount: number): saved is number {
@@ -25,8 +41,7 @@ function isRowNumber(saved: PlainValue, rowCount: number): saved is number {
 function readColumn(saved: PlainValue, rowCount: number): GridColumn | undefined {
   if (!isPlainObject(saved) || typeof saved.value !== 'string') return undefined;
   const { marked } = saved;
-  if (!Array.isArray(marked)) return undefined;
-  if (!marked.every((row: PlainValue) => isRowNumber(row, rowCount))) return undefined;
+  if (!isList(marked) || !marked.every((row) => isRowNumber(row, rowCount))) return undefined;
   const uniqueMarks = [...new Set(marked)];
   const value = readFraction(saved.value);
   if (value === undefined || value.top <= 0 || !isLongEnough(value)) return undefined;
@@ -35,22 +50,19 @@ function readColumn(saved: PlainValue, rowCount: number): GridColumn | undefined
 }
 
 function hasSameRows(saved: PlainValue | undefined, setup: Grid): boolean {
-  if (!Array.isArray(saved) || saved.length !== setup.rows.length) return false;
+  if (!isList(saved) || saved.length !== setup.rows.length) return false;
   return setup.rows.every((row, index) => saved[index] === rowKey(row));
 }
 
-/** The kept grid, when it came from this tool block and its rows haven't changed since; else the setup. */
-export function restoreGrid(
-  saved: PlainValue | undefined,
-  openedFrom: BlockId | undefined,
-  setup: Grid,
-): Grid {
-  if (!isPlainObject(saved) || saved.from !== (openedFrom ?? '')) return setup;
-  if (!hasSameRows(saved.rows, setup) || typeof saved.hasLyrics !== 'boolean') return setup;
-  if (!Array.isArray(saved.columns) || saved.columns.length === 0) return setup;
+/** The grid kept for this place, when its rows haven't changed since; else the setup. */
+export function restoreGrid(saved: PlainValue | undefined, place: GridPlace, setup: Grid): Grid {
+  const kept = isList(saved) ? saved.find((grid) => isAt(grid, place)) : undefined;
+  if (!isPlainObject(kept)) return setup;
+  if (!hasSameRows(kept.rows, setup) || typeof kept.hasLyrics !== 'boolean') return setup;
+  if (!isList(kept.columns) || kept.columns.length === 0) return setup;
   const rowCount = setup.rows.length;
-  const columns = saved.columns.map((column: PlainValue) => readColumn(column, rowCount));
-  const kept = columns.filter((column) => column !== undefined);
-  if (kept.length !== saved.columns.length) return setup;
-  return { rows: setup.rows, columns: kept, hasLyrics: saved.hasLyrics };
+  const columns = kept.columns.map((column) => readColumn(column, rowCount));
+  const readable = columns.filter((column) => column !== undefined);
+  if (readable.length !== kept.columns.length) return setup;
+  return { rows: setup.rows, columns: readable, hasLyrics: kept.hasLyrics };
 }
