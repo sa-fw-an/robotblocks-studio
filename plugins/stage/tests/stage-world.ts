@@ -34,6 +34,9 @@ function makeBase(
     findText: (fullKey) => fullKey,
     time: {
       ...standIns.time,
+      // The run started at clock time 0, and it is that time now.
+      now: () => 0,
+      toClockTime: (runTime) => runTime,
       bookVisual: (at, show) => {
         bookings.push({ at, show });
       },

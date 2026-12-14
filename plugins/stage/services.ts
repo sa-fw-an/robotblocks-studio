@@ -128,6 +128,10 @@ export type StagePictureService = {
   pictureAfter(bookings: readonly Booking[]): StageEndPicture;
   /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does at run time `endTime`. */
   paint(bookings: readonly Booking[], canvas: StageCanvas, endTime: number): Promise<void>;
+  /** What the stage shows on screen now, as a copy, so an exporter can save the stage as it is. */
+  pictureNow(): StageEndPicture;
+  /** Paints what the stage shows on screen now onto a canvas, sprites included, as they show at the run time now. */
+  paintNow(canvas: StageCanvas): Promise<void>;
   /** Starts a film of a render's bookings on a canvas, for a video. Sprite pictures load first. */
   startFilm(bookings: readonly Booking[], canvas: StageCanvas): Promise<StageFilm>;
 };
