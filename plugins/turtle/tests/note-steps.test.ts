@@ -145,3 +145,16 @@ test('a fill inside a note fills its shape once the outline has grown whole, not
   expect(fillAt).toBeGreaterThan(4);
   expect(fillAt).toBeLessThan(5);
 });
+
+test('right 360 inside a note spins the turtle once round, not standing still', () => {
+  const { run, thread } = startInNote();
+  runBlock(right, thread, { degrees: 360 });
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const headings = run.stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' ? [booking.sprite.heading] : [],
+  );
+  expect(headings[9]).toBeCloseTo(180);
+  expect(headings.at(-1)).toBe(0);
+});
