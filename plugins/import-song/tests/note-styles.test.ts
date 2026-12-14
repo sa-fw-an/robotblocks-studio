@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { ImportedNote } from '../services';
 import { C4, E4, G4, note, part, playedBlocks } from './song-outline';
 
 test('staccato notes next to each other play inside one staccato block', () => {
@@ -39,6 +40,28 @@ test('notes play inside a set-volume block of their volume, and a rest between t
     '  music.staccato',
     '    music.note 1/4',
     '      music.pitch sol 4',
+  ]);
+});
+
+test('accented notes play inside an accent, and notes under a hairpin inside its crescendo', () => {
+  const growing: ImportedNote[] = [note(C4, '0', '1/4'), note(E4, '1/4', '1/4')].map((each) => ({
+    ...each,
+    hairpin: 'crescendo',
+  }));
+  const accented: ImportedNote = {
+    ...note(G4, '1/2', '1/4'),
+    hairpin: 'decrescendo',
+    isAccented: true,
+  };
+  const song = { changes: [], parts: [part([...growing, accented])] };
+
+  expect(playedBlocks(song).filter((line) => !line.includes('music.pitch'))).toEqual([
+    'music.crescendo 5',
+    '  music.note 1/4',
+    '  music.note 1/4',
+    'music.decrescendo 5',
+    '  music.accent',
+    '    music.note 1/4',
   ]);
 });
 
