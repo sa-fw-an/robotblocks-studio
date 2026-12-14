@@ -32,6 +32,10 @@ function addChain(
       const mouthTop = addChain(inside, makeId, changes);
       if (mouthTop !== undefined) block.inside = { ...block.inside, [mouth]: mouthTop };
     }
+    for (const [slot, plugged] of Object.entries(newBlock.plugged ?? {})) {
+      const pluggedId = addChain([plugged], makeId, changes);
+      if (pluggedId !== undefined) block.slots = { ...block.slots, [slot]: { block: pluggedId } };
+    }
     changes.push({ kind: 'addBlock', id: ids[index] ?? '', block });
   });
   return ids[0];
