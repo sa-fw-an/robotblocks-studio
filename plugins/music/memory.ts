@@ -160,6 +160,8 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
+  // The hertz the last note's first pitch sounded at, so a custom temperament's step can be read back.
+  lastHz: number | null;
   // The last note's first pitch as written, before the pitch Holders and set-octave moved it, and the note's before it.
   // Blocks that walk or measure the scale read these, so a transpose around them never moves a pitch twice.
   lastWrittenPitch: PitchValue | null;
@@ -251,6 +253,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastHz: null,
     lastWrittenPitch: null,
     writtenBeforeLast: null,
     lastNotePitches: [],
