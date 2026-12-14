@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import clear from '../blocks/clear';
+import fill from '../blocks/fill';
 import forward from '../blocks/forward';
 import right from '../blocks/right';
 import wrap from '../blocks/wrap';
@@ -124,4 +125,23 @@ test('clear inside a note takes away the moves kept before it in that note', () 
   drawNoteSteps(thread.ctx, 0, 1);
 
   expect(linesOn(run.stage)).toEqual([]);
+});
+
+test('a fill inside a note fills its shape once the outline has grown whole, not as the note starts', () => {
+  const { run, thread } = startInNote();
+  thread.insideMouth = () => {
+    for (let side = 0; side < 3; side++) {
+      runBlock(forward, thread, { steps: 100 });
+      runBlock(right, thread, { degrees: 120 });
+    }
+  };
+  runBlock(fill, thread);
+
+  drawNoteSteps(thread.ctx, 0, 6);
+
+  const fillAt = run.stage.bookings.find(
+    (booking) => booking.kind === 'draw' && booking.drawing.kind === 'fill',
+  )?.at;
+  expect(fillAt).toBeGreaterThan(4);
+  expect(fillAt).toBeLessThan(5);
 });

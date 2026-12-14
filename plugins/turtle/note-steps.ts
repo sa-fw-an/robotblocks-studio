@@ -2,7 +2,7 @@ import type { BlockCtx } from '@rbs/plugin-api';
 import type { MusicNotesService } from '../music/services';
 import type { StageService } from '../stage/services';
 import memory from './memory';
-import type { NoteStep } from './memory';
+import type { NoteFill, NoteStep } from './memory';
 import { linesWithPens } from './hollow-outline';
 import { linesAlong, pointAfter, travelLength } from './travel';
 import { showTurtleAt } from './sprites';
@@ -21,6 +21,14 @@ export function isInNote(ctx: BlockCtx): boolean {
 /** Keeps one move or turn made inside a note, to draw once the note's times are known. */
 export function keepNoteStep(ctx: BlockCtx, step: NoteStep): void {
   ctx.memory(memory).noteSteps.push(step);
+}
+
+/** Keeps a fill made inside a note, to fill once the last kept move's lines are whole. False when no move was kept. */
+export function keepNoteFill(ctx: BlockCtx, fill: NoteFill): boolean {
+  const last = ctx.memory(memory).noteSteps.findLast((step) => step.pieces.length > 0);
+  if (last === undefined) return false;
+  last.fillsAfter.push(fill);
+  return true;
 }
 
 // Each piece shows the lines from the start up to where the turtle has got to. A line still growing replaces
@@ -57,6 +65,11 @@ function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): v
       ...pointAfter(step.pieces, length * share, step.end),
       heading,
     });
+  }
+  const stage = ctx.service<StageService>('stage');
+  const lastTime = at + ((count - 1) / count) * seconds;
+  for (const fill of step.fillsAfter) {
+    stage.draw(lastTime, { kind: 'fill', ...fill, owner: step.stack });
   }
 }
 
