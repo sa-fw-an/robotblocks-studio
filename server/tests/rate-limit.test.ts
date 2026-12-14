@@ -19,3 +19,15 @@ test('each caller has a limit of their own', () => {
 
   expect(isAllowed('10.0.0.2')).toBe(true);
 });
+
+test('a caller with no ask in the last minute is forgotten', () => {
+  let time = 0;
+  const askTimes = new Map<string, number[]>();
+  const isAllowed = makeRateLimit(() => time, askTimes);
+  isAllowed('10.0.0.1');
+
+  time = 60_001;
+  isAllowed('10.0.0.2');
+
+  expect([...askTimes.keys()]).toEqual(['10.0.0.2']);
+});
