@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { makeEmptyProject } from '@rbs/program';
+import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import type { ProjectAsset } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
-import { openPlayerPage } from '../../../plugins/export-html/open-page';
+import { readPlayerPage } from '../../../plugins/export-html/open-page';
 import { makeEmbeddedAssets } from '../src/player/embedded-assets';
 import {
   PROJECT_ELEMENT_ID,
@@ -86,13 +86,23 @@ test('an exported page holds the added pictures and sounds, and the page reads t
   expect(readProjectBack(page)).toEqual(project);
 });
 
-test('the exported page opens again as the same project in the HTML plugin', async () => {
-  const project = makeProject('Song');
-  const bytes = new TextEncoder().encode(fillPlayerPage(PAGE, project, NO_FILES));
+test('the exported page reads back in the HTML plugin as a save file of the same project and files', () => {
+  const asset: ProjectAsset = {
+    id: 'a1',
+    name: 'cat.png',
+    type: 'image/png',
+    size: 3,
+    hash: 'h1',
+    file: 'assets/a1.png',
+  };
+  const project = { ...makeProject('Song'), assets: [asset] };
+  // "AQID" is the base64 of the bytes 1, 2, 3.
+  const page = fillPlayerPage(PAGE, project, new Map([['a1', 'AQID']]));
 
-  const opened = await openPlayerPage({ name: 'Song.html', bytes }, () =>
-    Promise.reject(new Error()),
-  );
+  const read = readPlayerPage(new TextEncoder().encode(page));
 
-  expect(opened).toEqual({ kind: 'project', text: JSON.stringify(project) });
+  if ('problem' in read) throw new Error(read.problem);
+  const saved = readSaveFile(read.bytes);
+  expect(JSON.parse(saved.projectText)).toEqual(project);
+  expect(saved.assetFiles.get('assets/a1.png')).toEqual(new Uint8Array([1, 2, 3]));
 });

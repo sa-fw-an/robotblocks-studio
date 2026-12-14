@@ -1,8 +1,8 @@
-import type { AddedFile, ProjectAsset } from '@rbs/plugin-api';
+import { strFromU8, unzipSync } from 'fflate';
 import { expect, test } from 'vitest';
-import { openPlayerPage } from '../open-page';
+import { readPlayerPage } from '../open-page';
 
-const PICTURE: ProjectAsset = {
+const PICTURE = {
   id: 'a123',
   name: 'cat.png',
   type: 'image/png',
@@ -17,33 +17,28 @@ function pageWith(elementText: string): Uint8Array {
   return new TextEncoder().encode(page);
 }
 
-function keepInto(kept: AddedFile[]) {
-  return (file: AddedFile) => {
-    kept.push(file);
-    return Promise.resolve(PICTURE);
-  };
-}
-
-test('a page this app exported opens again as its project, with its files kept', async () => {
-  const kept: AddedFile[] = [];
+test('a page this app exported reads back as a save file of its project and files', () => {
   // "AQID" is the base64 of the bytes 1, 2, 3.
   const data = JSON.stringify({ project: PROJECT, assets: { a123: 'AQID' } });
 
-  const result = await openPlayerPage({ name: 'song.html', bytes: pageWith(data) }, keepInto(kept));
+  const read = readPlayerPage(pageWith(data));
 
-  expect(result).toEqual({ kind: 'project', text: JSON.stringify(PROJECT) });
-  expect(kept).toEqual([{ name: 'cat.png', type: 'image/png', bytes: new Uint8Array([1, 2, 3]) }]);
+  if ('problem' in read) throw new Error(read.problem);
+  const entries = unzipSync(read.bytes);
+  expect(read.title).toBe('Song');
+  expect(strFromU8(entries['project.json'] ?? new Uint8Array())).toBe(JSON.stringify(PROJECT));
+  expect(entries['assets/a123.png']).toEqual(new Uint8Array([1, 2, 3]));
 });
 
-test('a page with no project, or a broken one, is a problem so another opener may read it', async () => {
+test('a page with no project, or a broken one, is a problem so another opener may read it', () => {
   const other = new TextEncoder().encode('<html><div class="code">[]</div></html>');
 
-  expect(await openPlayerPage({ name: 'a.html', bytes: other }, keepInto([]))).toEqual({
-    kind: 'problem',
-    key: 'notOurPage',
-  });
-  expect(await openPlayerPage({ name: 'b.html', bytes: pageWith('{') }, keepInto([]))).toEqual({
-    kind: 'problem',
-    key: 'notOurPage',
-  });
+  expect(readPlayerPage(other)).toEqual({ problem: 'notOurPage' });
+  expect(readPlayerPage(pageWith('{'))).toEqual({ problem: 'notOurPage' });
+});
+
+test('a file that is not base64 makes the page a problem, not an error', () => {
+  const data = JSON.stringify({ project: PROJECT, assets: { a123: 'not base64!' } });
+
+  expect(readPlayerPage(pageWith(data))).toEqual({ problem: 'notOurPage' });
 });
