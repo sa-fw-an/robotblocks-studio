@@ -153,7 +153,7 @@ export type StagePointerEvent = {
 
 /** The `stage.pointer` service: the pointer over the stage, for the sensors plugin's blocks. */
 export type StagePointerService = {
-  /** Where the pointer is, in stage units, and whether a button is down; undefined while it is off the stage. */
+  /** Where the pointer is, or was last on the stage, in stage units, and whether a button is down; undefined before it came. */
   read(): { at: StagePoint; isDown: boolean } | undefined;
   /** Hears each pointer event on the stage as it happens. Gives back a function that stops listening. */
   listen(hear: (event: StagePointerEvent) => void): () => void;

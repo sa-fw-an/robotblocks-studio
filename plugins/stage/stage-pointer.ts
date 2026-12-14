@@ -10,7 +10,7 @@ export type Pixel = { red: number; green: number; blue: number; alpha: number };
 
 /** The pointer over one stage: where it is, what it is over, and who listens. */
 export type StagePointer = {
-  // Undefined while the pointer is off the stage.
+  // Undefined until the pointer first comes onto the stage; after that, its last point.
   at: StagePoint | undefined;
   isDown: boolean;
   // The sprite under the pointer, by id, so leaving it can be told.
@@ -74,20 +74,25 @@ function tell(pointer: StagePointer, event: StagePointerEvent): void {
   for (const hear of pointer.listeners) hear(event);
 }
 
-/** The pointer moved to a stage point, or off the stage with undefined: tells listeners about sprites it entered or left. */
-export function movePointer(
-  pointer: StagePointer,
-  picture: StagePicture,
-  at: StagePoint | undefined,
-): void {
-  pointer.at = at;
-  const sprite = at === undefined ? undefined : spriteAt(picture, at);
+// Tells listeners when the pointer, now at `where`, left one sprite or came over another.
+function changeSprite(pointer: StagePointer, sprite: string | undefined, where: StagePoint): void {
   if (sprite === pointer.overSprite) return;
   const left = pointer.overSprite;
   pointer.overSprite = sprite;
-  const where = at ?? { x: 0, y: 0 };
   if (left !== undefined) tell(pointer, { kind: 'leaveSprite', at: where, sprite: left });
   if (sprite !== undefined) tell(pointer, { kind: 'enterSprite', at: where, sprite });
+}
+
+/** The pointer moved to a stage point: tells listeners about sprites it entered or left. */
+export function movePointer(pointer: StagePointer, picture: StagePicture, at: StagePoint): void {
+  pointer.at = at;
+  changeSprite(pointer, spriteAt(picture, at), at);
+}
+
+/** The pointer left the stage: it keeps its last point, its button counts as up, and it leaves any sprite. */
+export function leavePointer(pointer: StagePointer): void {
+  pointer.isDown = false;
+  changeSprite(pointer, undefined, pointer.at ?? { x: 0, y: 0 });
 }
 
 /** A button went down or up at a stage point. Up after a down on the stage is also a click. */
