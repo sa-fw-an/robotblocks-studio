@@ -70,6 +70,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
     thread.tied.push(note);
     return;
   }
+  player.hearers.tellTimes(player.ctx, note.start, note.end);
   bookSounds(player, note, []);
   sendNotePlayed(player, note);
   thread.lastNoteValue = note.noteValue;

@@ -1,5 +1,5 @@
 import type { PluginMemory } from '@rbs/plugin-api';
-import type { StagePoint } from '../stage/services';
+import type { StagePen, StagePoint } from '../stage/services';
 
 /** One turtle: where it is, which way it faces, and its pen. */
 export type Turtle = {
@@ -24,6 +24,16 @@ export type Turtle = {
   controlPoint2: StagePoint;
 };
 
+/** One move or turn made inside a note, kept until the note's times are known: the stack of the turtle that made it,
+ * the lines it drew, the path the turtle went along, the way it faces at the end and how many degrees it turned on the way. */
+export type NoteStep = {
+  stack: string;
+  lines: { points: StagePoint[]; pen: StagePen }[];
+  path: StagePoint[];
+  heading: number;
+  turned: number;
+};
+
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
 // that is stopped halfway through a mouth never leaves its turtle stuck in that mode.
 type TurtleThreadMemory = {
@@ -33,6 +43,8 @@ type TurtleThreadMemory = {
   fillParts: StagePoint[][] | null;
   isHollow: boolean;
   isWrapping: boolean;
+  // The moves and turns made inside the note being built, drawn once music plans the note.
+  noteSteps: NoteStep[];
 };
 
 type TurtleSharedMemory = {
@@ -50,6 +62,7 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     fillParts: null,
     isHollow: false,
     isWrapping: false,
+    noteSteps: [],
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
   // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these.

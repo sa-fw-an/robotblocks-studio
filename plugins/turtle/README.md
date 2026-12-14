@@ -32,6 +32,19 @@ that turtle's drawing; other turtles' drawings stay.
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
 stage service, so drawing lines up with the sound.
 
+## Moves inside a note
+
+Moves and turns inside a `note` take the note's time, as in `note 1 { forward 200 }`, which draws
+its line over one whole note (`note-steps.ts`). While the note's blocks run, music says the thread
+is building a note (`isBuilding`), so each `forward`, `back`, `arc`, `bezier`, `set-xy`, `left`,
+`right` and `set-heading` changes the turtle's memory at once but keeps its lines and path in thread
+memory instead of booking them. When music plans the note it gives its start and end
+(`listenToTimes`), and the turtle books what it kept, one after another, each over an equal share of
+the note. Each share is drawn in pieces about 50 ms apart (at most 64), each piece adding the next
+part of the line and moving the turtle's picture along it; a turn turns it a little each piece, the
+short way round. Writing, fills and `clear` inside a note still happen as the note starts. Inside a
+`tie` or `tuplet`, moves happen at once, as music collects those notes before it knows their times.
+
 ## Playing turtles
 
 When a thread plays a note or a drum hit, the turtle it drives shows it, so you can see which
@@ -67,7 +80,7 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
 ## Optional needs
 
 - `music`: its `music.notes` service tells the turtle of each note played, so the turtle shows it
-  plays. Without music, turtles only move and draw.
+  plays, and of each note's times, so moves inside a note draw across it. Without music, turtles only move and draw.
 
 ## Services it gives
 
