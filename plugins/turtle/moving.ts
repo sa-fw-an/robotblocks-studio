@@ -85,10 +85,9 @@ export function moveForward(ctx: BlockCtx, steps: number): void {
   moveTurtle(ctx, turtle, [{ dx: steps * Math.sin(facing), dy: steps * Math.cos(facing) }]);
 }
 
-/** Turns the turtle to face this heading, in degrees clockwise from up. Inside a note it turns across the note's time, the short way round. */
-export function turnTo(ctx: BlockCtx, degrees: number): void {
+// Inside a note the turtle's picture turns across the note's time, by `turned` degrees.
+function turn(ctx: BlockCtx, degrees: number, turned: number): void {
   const turtle = findTurtle(ctx);
-  const turned = wrapIntoRange(degrees - turtle.heading, -HALF_TURN, HALF_TURN);
   turtle.heading = normalHeading(degrees);
   if (isInNote(ctx)) {
     const { stack, x, y, heading } = turtle;
@@ -98,4 +97,15 @@ export function turnTo(ctx: BlockCtx, degrees: number): void {
     return;
   }
   showTurtle(ctx, turtle);
+}
+
+/** Turns the turtle to face this heading, in degrees clockwise from up. Inside a note it turns the short way round. */
+export function turnTo(ctx: BlockCtx, degrees: number): void {
+  const before = findTurtle(ctx).heading;
+  turn(ctx, degrees, wrapIntoRange(degrees - before, -HALF_TURN, HALF_TURN));
+}
+
+/** Turns the turtle by this many degrees, clockwise when more than 0. Inside a note it turns all the way, so 360 spins once. */
+export function turnBy(ctx: BlockCtx, degrees: number): void {
+  turn(ctx, findTurtle(ctx).heading + degrees, degrees);
 }
