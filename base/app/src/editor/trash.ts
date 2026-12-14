@@ -128,25 +128,29 @@ type RestoreParts = { source: Pick<ProjectSource, 'read' | 'apply'>; fragments: 
 // Each item is one stack, so the step's new tops are the items' tops, in order.
 async function restoreItems(
   trash: Trash,
-  items: readonly TrashItem[],
+  wanted: readonly TrashItem[],
   parts: RestoreParts,
   label: string,
 ): Promise<void> {
+  // The items leave the trash before the wait, so a second click can't restore them again.
+  const items = wanted.filter((item) => trash.getState().items.includes(item));
+  if (items.length === 0) return;
+  trash.setState((state) => ({ items: state.items.filter((other) => !items.includes(other)) }));
   const places = pickPlaces(parts.source.read(), items);
   const pieces = items.map((item, index) => ({ text: item.text, at: places[index] ?? item.at }));
   const step = await parts.fragments.pasteMany(pieces, label);
-  // A refused restore, like one over the block limit, leaves the items in the trash.
-  if (step === undefined) return;
+  // A refused restore, like one over the block limit, puts the items back in the trash.
+  if (step === undefined) {
+    trash.setState((state) => ({ items: newestFirst([...state.items, ...items]) }));
+    return;
+  }
   parts.source.apply(step);
   const restored = items.flatMap((item, index) => {
     const top = step.focus[index];
     return top === undefined ? [] : [{ top, item }];
   });
   // Only the newest restores are remembered, like the trash itself.
-  trash.setState((state) => ({
-    items: state.items.filter((other) => !items.includes(other)),
-    restored: [...restored, ...state.restored].slice(0, TRASH_LIMIT),
-  }));
+  trash.setState((state) => ({ restored: [...restored, ...state.restored].slice(0, TRASH_LIMIT) }));
 }
 
 /** Puts a trash item back as a stack where it was, or next to it, as one edit step. */
