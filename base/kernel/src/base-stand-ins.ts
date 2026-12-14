@@ -14,6 +14,9 @@ export function makeBaseStandIns(): BaseParts {
     notify: notJoinedYet,
     openTool: notJoinedYet,
     showBlock: notJoinedYet,
+    saveFile: notJoinedYet,
+    readFile: notJoinedYet,
+    openProject: notJoinedYet,
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: {

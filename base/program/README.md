@@ -8,6 +8,7 @@ It may import only the layers below it: the Plugin API and the Kernel.
 
 - Applies an edit step all or nothing, and keeps the undo history.
 - Opens a project file: read it, run each plugin's upgrade steps, then repair what it safely can.
+- Checks a project file the same way without opening it (`check`), for `api.files.readFile`.
 - Keeps a block whose plugin is off as a placeholder, so no work is lost.
 - Pastes and merges blocks from another project.
 - Writes the project back to a file.

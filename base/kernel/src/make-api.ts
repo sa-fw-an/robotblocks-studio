@@ -43,6 +43,12 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   announce(words: string, loudness?: 'polite' | 'assertive'): void;
   /** Shows a notification in the window, which screen readers hear too. */
   notify(notification: WindowNotification): void;
+  /** The open project's save file, for `api.files.saveFile`. */
+  saveFile: FilesApi['saveFile'];
+  /** Reads save file bytes without opening them, for `api.files.readFile`. */
+  readFile: FilesApi['readFile'];
+  /** Opens save file bytes the way Open a file… does, for `api.files.openProject`. */
+  openProject: FilesApi['openProject'];
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -170,8 +176,9 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
 }
 
 // The list is the plugin's own, made in load order by `register`, so openers keep that order.
-function makeFiles(plugin: LoadedPlugin, registry: Registry): FilesApi {
+function makeFiles(plugin: LoadedPlugin, parts: KernelParts): FilesApi {
   const me = plugin.info.name;
+  const registry = parts.registry;
   return {
     addOpener(opener) {
       const openers = registry.fileOpeners.get(me);
@@ -182,6 +189,9 @@ function makeFiles(plugin: LoadedPlugin, registry: Registry): FilesApi {
         if (at !== -1) openers.splice(at, 1);
       };
     },
+    saveFile: parts.base.saveFile,
+    readFile: parts.base.readFile,
+    openProject: parts.base.openProject,
   };
 }
 
@@ -200,7 +210,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     assets: parts.base.assets,
-    files: makeFiles(plugin, parts.registry),
+    files: makeFiles(plugin, parts),
     // A plugin opens only its own tools, by short name.
     tools: {
       open: (name, options) => {
