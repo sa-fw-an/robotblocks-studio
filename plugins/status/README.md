@@ -34,9 +34,10 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 
 - **Chord:** three or more pitch classes that make a major, minor, diminished or augmented triad,
   or a dominant, major, minor, half-diminished or diminished seventh chord, in any inversion and
-  with any doubling. It shows as a letter name, like `G7`, or `C/E` with E in the bass, spelled in
-  the key of the numeral: the root on the letter of its scale step, so B♭ D F in C major is `B♭`,
-  and the bass on its chord note's letter (`chord-letters.ts`). When more
+  with any doubling. It shows as its root's name, like `G7`, or `C/E` with E in the bass. The root
+  is spelled in the key of the numeral, on the letter of its scale step, so B♭ D F in C major is
+  B♭; the bass on its chord note's letter (`chord-letters.ts`). Music's `music.words` then shows
+  each in the person's pitch-names setting: `B♭` with letters, `ti♭` with solfège. When more
   than one pitch could be the root, the bass is tried first, so C E G A is `Am7/C`. A diminished
   seventh sounds the same on any of its notes, so it takes its root on the key's leading note when
   it has it: D F A♭ B in C minor is `vii°65`.
@@ -65,7 +66,8 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 ## Optional needs
 
 - `music`: the Harmony row reads the key's tonic and mode through `music.pitches`, `music.key`
-  and `music.modes`. Without music, it hides.
+  and `music.modes`, and names chords in the person's pitch names through `music.words`. Without
+  music, it hides.
 
 ## Services it gives
 

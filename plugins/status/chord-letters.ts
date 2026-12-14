@@ -16,15 +16,15 @@ export function letterOf(name: string): number | undefined {
   return letter === -1 ? undefined : letter;
 }
 
-// A pitch written on this letter, with the sharps or flats it needs, like B♭ for B lowered a semitone.
+// A pitch name on this letter, with the sharps or flats it needs, as a pitch slot saves it: `Bb` for B lowered a semitone.
 function spellOnLetter(semitones: number, letter: number): string {
   const natural = NATURAL_PITCH_CLASSES[letter] ?? 0;
   const raised = pitchClass(semitones - natural + HALF_OCTAVE) - HALF_OCTAVE;
-  const accidentals = raised > 0 ? '♯'.repeat(raised) : '♭'.repeat(-raised);
+  const accidentals = raised > 0 ? '#'.repeat(raised) : 'b'.repeat(-raised);
   return (LETTERS[letter] ?? '') + accidentals;
 }
 
-/** A chord's root and bass in letters, spelled from the key: the root on the letter of its scale step, the bass on its chord note's letter. */
+/** A chord's root and bass names in letters, like `Bb`, spelled from the key: the root on the letter of its scale step, the bass on its chord note's letter. */
 export function chordLetters(chord: FoundChord, key: HarmonyKey): { root: string; bass: string } {
   const rootLetter = (key.tonicLetter + rootStepOf(chord, key).step) % LETTER_COUNT;
   const bassLetter = (rootLetter + LETTERS_PER_CHORD_NOTE * chord.inversion) % LETTER_COUNT;
