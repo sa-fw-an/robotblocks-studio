@@ -110,3 +110,18 @@ test('a thread inside define-mode is not building a note, since define-mode play
 
   expect(building).toEqual([false]);
 });
+
+test('a note tells its note hearers before its times hearers, so a turtle shows it plays where the note starts', () => {
+  const hearers = makeNoteHearers();
+  const told: string[] = [];
+  hearers.listen(() => told.push('played'));
+  hearers.listenToTimes(() => told.push('times'));
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: 'C4' }])],
+    services: { 'music.notes': hearers },
+  });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(told).toEqual(['played', 'times']);
+});
