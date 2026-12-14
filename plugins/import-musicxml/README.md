@@ -59,6 +59,9 @@ None. Import Music's tool block is `import-song`'s.
   for the whole song; a drum part has no key.
 - **Measures:** in each measure, every part lasts as long as its longest part, so a part with an
   empty measure keeps in time with the others.
+- **A pickup** (`pickup.ts`): a first measure marked `implicit="yes"` (not counted) that is
+  shorter than a bar of its meter becomes a `pickup` change, so bar lines fall where the file has
+  them.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
   endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
   `import-song` service's `playOrder` plays the measures in order. A backward repeat with

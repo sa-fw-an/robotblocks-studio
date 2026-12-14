@@ -48,6 +48,8 @@ The file is read as UTF-8 text, without any library.
 - **Tuplets:** `(3abc` plays three in the time of two. `(p:q:r` plays the next r notes p in the
   time of q. With q left out: 2 in 3, 3 in 2, 4 in 3, 6 in 2, 8 in 3, and 5, 7 or 9 in 3 in a
   compound meter (6/8, 9/8, 12/8), else in 2.
+- **A pickup** (`abc-pickup.ts`): when the first voice's first bar ends at a bar line before a bar
+  of its meter is full, it becomes a `pickup` change, so bar lines fall where the file has them.
 - **Bar lines and repeats:** `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` (end and start), `::|` (play
   three times), and endings `[1`, `|2`, `:|2`, `[1,3` and `[1-3`. An ending lasts until a repeat
   sign or a double bar line. The `import-song` service's `playOrder` plays the bars in order.

@@ -38,11 +38,13 @@ export type ImportedPart = {
   notes: ImportedNote[];
 };
 
-/** A tempo (in quarter notes a minute), meter or key, from a time in whole notes on. */
+/** A tempo (in quarter notes a minute), meter, key or pickup, from a time in whole notes on. */
 export type SongChange = { at: Fraction } & (
   | { kind: 'tempo'; quartersPerMinute: number }
   | { kind: 'meter'; beats: number; beatValue: Fraction }
   | { kind: 'key'; key: { tonic: string; mode: string } }
+  // A short bar before bar 1, in whole notes; only at the start.
+  | { kind: 'pickup'; length: Fraction }
 );
 
 /** A song read from any music file, in one shape the same for every file type. */

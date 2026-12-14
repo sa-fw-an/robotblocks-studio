@@ -4,6 +4,7 @@ import type { ImportedPart, ImportedSong, SongChange, SongsRead } from '../impor
 import { barRepeats } from './bar-repeats';
 import { readPartMusic } from './part-music';
 import type { PartMusic } from './part-music';
+import { pickupOf } from './pickup';
 import type { ReaderTools } from './part-reading';
 import { scoreText } from './score-file';
 import { readScoreRoot, scoreParts, scoreTitle } from './score-parts';
@@ -55,7 +56,11 @@ function scoreSong(root: Element, tools: ReaderTools): ImportedSong | undefined 
   const timed = parts.map((music) => ({ music, ...timePart(music, order, lengths) }));
   const startTempo: SongChange = { at: NO_TIME, kind: 'tempo', quartersPerMinute: DEFAULT_TEMPO };
   return {
-    changes: [startTempo, ...timed.flatMap((part) => part.changes)],
+    changes: [
+      startTempo,
+      ...timed.flatMap((part) => part.changes),
+      ...pickupOf(parts, lengths[0] ?? NO_TIME),
+    ],
     parts: timed
       .filter((part) => part.notes.length > 0)
       .map(({ music, notes }) => ({
