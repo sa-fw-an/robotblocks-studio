@@ -22,14 +22,15 @@ Only maintainers make releases. A release is a version number and a git tag on `
    git status
    ```
 
-2. Run the checks:
+2. Run every check, the browser tests too. CI doesn't run the browser tests, so this is where they run:
 
    ```sh
    pnpm check
    pnpm build
+   pnpm test:e2e
    ```
 
-   Both must pass. The browser tests run in CI at step 5, so you don't need to run them here.
+   All must pass. Don't release with a failing test.
 
 3. Make a release branch and set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
 
@@ -41,7 +42,7 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
 4. Open a pull request from the release branch into `develop`. Merge it once CI passes.
 
-5. Open a pull request from `develop` into `main`. CI runs every check and the browser tests. Merge it once all pass, with a plain merge. The merge puts the app online on GitHub Pages ([ci-and-deploy.md](ci-and-deploy.md)).
+5. Open a pull request from `develop` into `main`. CI runs the quick checks. Merge it once they pass, with a plain merge. The merge puts the app online on GitHub Pages ([ci-and-deploy.md](ci-and-deploy.md)).
 
 6. Tag `main`, with one line that says what the release brings, and push the tag:
 
@@ -58,4 +59,4 @@ Only maintainers make releases. A release is a version number and a git tag on `
 |---|---|
 | after each small change | the tests for the part you touched |
 | before each commit | `pnpm check` |
-| before a release | `pnpm check`, `pnpm build`; CI runs the browser tests |
+| before a release | `pnpm check`, `pnpm build`, `pnpm test:e2e` |
