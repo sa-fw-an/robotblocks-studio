@@ -10,6 +10,7 @@
   "scripts": {
     "prepare": "lefthook install",
     "new-plugin": "node scripts/new-plugin.ts",
+    "server": "pnpm --filter @rbs/server start",
     "build": "pnpm --recursive build",
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
     "test": "vitest run",

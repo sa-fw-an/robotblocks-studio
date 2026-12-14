@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const COMMIT_TYPES = ['feat', 'fix', 'docs', 'test', 'refactor', 'build', 'ci', 'chore'];
-const FIXED_SCOPES = ['repo', 'docs', 'ci', 'deps'];
+const FIXED_SCOPES = ['repo', 'docs', 'ci', 'deps', 'server'];
 const PACKAGE_FOLDERS = ['apps', 'base', 'plugins'];
 const MAX_HEADER_LENGTH = 72;
 

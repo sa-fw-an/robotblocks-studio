@@ -15,6 +15,7 @@ It imports nothing from the other layers.
 | `ctx.ts` | `BlockCtx`, the object a block's `run` gets |
 | `api.ts` | `PluginApi`, the object a plugin's `start` gets |
 | `services.ts`, `messages.ts` | how plugins share services and send messages |
+| `server.ts` | `ServerApi`: where the shared server is, for plugins that call it |
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `run-hooks.ts` | functions the engine calls at moments of a run |

@@ -66,3 +66,12 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
+
+## Server
+
+| Word | Means | Don't say |
+|---|---|---|
+| **server** | The optional local program in `server/` that some plugins call, like for sharing projects. The app works without it. | backend, API |
+| **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
+| **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
+| **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |

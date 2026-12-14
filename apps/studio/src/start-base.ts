@@ -7,6 +7,7 @@ import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
+import { chooseServerAddress } from './server-address';
 
 /** The app's own version, written into every project it saves and shown in Help ▸ About. */
 export const APP_VERSION = studioPackage.version;
@@ -104,6 +105,16 @@ function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
   };
 }
 
+function makeForwardingProgram(late: LateParts): BaseParts['program'] {
+  return {
+    read: () => joined(late.program).read(),
+    apply: (step) => {
+      joined(late.program).apply(step);
+    },
+    findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
+  };
+}
+
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
@@ -125,13 +136,12 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
         project: joined(late.program).read(),
       }),
     changeUserSetting: setup.changeUserSetting,
-    program: {
-      read: () => joined(late.program).read(),
-      apply: (step) => {
-        joined(late.program).apply(step);
-      },
-      findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
-    },
+    serverAddress: () =>
+      chooseServerAddress(
+        setup.readUserValues()['app.serverAddress'],
+        import.meta.env.VITE_RBS_SERVER,
+      ),
+    program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
     time: {
       now: () => joined(late.engine).time.now(),

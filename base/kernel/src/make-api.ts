@@ -43,6 +43,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   announce(words: string, loudness?: 'polite' | 'assertive'): void;
   /** Shows a notification in the window, which screen readers hear too. */
   notify(notification: WindowNotification): void;
+  /** The shared server's address with no slash at the end, or null when none is set. */
+  serverAddress(): string | null;
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -201,6 +203,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     time: parts.base.time,
     assets: parts.base.assets,
     files: makeFiles(plugin, parts.registry),
+    server: { address: () => parts.base.serverAddress() },
     // A plugin opens only its own tools, by short name.
     tools: {
       open: (name, options) => {
