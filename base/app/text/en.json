@@ -295,6 +295,10 @@
         "homeEnd": { "keys": "Home, End", "action": "First or last block of the stack" },
         "stacks": { "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑", "action": "Next or previous stack" },
         "enter": { "keys": "Enter", "action": "Open a slot's picker, or pick up a block" },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "Pick up just this block, not the blocks below"
+        },
         "run": { "keys": "R", "action": "Run this stack" },
         "delete": { "keys": "Delete, Backspace", "action": "Delete the block" },
         "collapse": { "keys": "C", "action": "Collapse or expand the block" },
@@ -477,6 +481,7 @@
     },
     "duplicate": "Duplicate",
     "duplicateJustThis": "Duplicate just this block",
+    "takeOutJustThis": "Take out just this block",
     "copy": "Copy",
     "delete": "Delete",
     "addSlot": "Add {slot}",

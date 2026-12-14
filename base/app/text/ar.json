@@ -402,6 +402,10 @@
           "keys": "Enter",
           "action": "فتح منتقي الخانة، أو حمل كتلة"
         },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "احمل هذه الكتلة وحدها، دون الكتل التي تحتها"
+        },
         "run": {
           "keys": "R",
           "action": "تشغيل هذه الكومة"
@@ -552,6 +556,7 @@
     },
     "duplicate": "تكرار",
     "duplicateJustThis": "كرر هذه الكتلة وحدها",
+    "takeOutJustThis": "أخرج هذه الكتلة وحدها",
     "copy": "نسخ",
     "delete": "حذف",
     "addSlot": "أضف {slot}",

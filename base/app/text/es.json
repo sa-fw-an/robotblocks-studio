@@ -402,6 +402,10 @@
           "keys": "Intro",
           "action": "Abrir el selector de una ranura, o tomar un bloque"
         },
+        "moveJustThis": {
+          "keys": "Mayús+Intro",
+          "action": "Tomar solo este bloque, sin los de debajo"
+        },
         "run": {
           "keys": "R",
           "action": "Ejecutar esta pila"
@@ -552,6 +556,7 @@
     },
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar solo este bloque",
+    "takeOutJustThis": "Sacar solo este bloque",
     "copy": "Copiar",
     "delete": "Borrar",
     "addSlot": "Añadir {slot}",
