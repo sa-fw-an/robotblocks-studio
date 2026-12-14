@@ -36,6 +36,8 @@ async function startSavePoints() {
   const open = { project: projectWithId('p1') };
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: () => open.project };
+  base.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
+  base.notify = () => undefined;
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
@@ -46,7 +48,7 @@ async function startSavePoints() {
   });
   const state = findSavePointsState(kernel.apiFor('save-points'));
   await loadSavePoints(state);
-  return { state, open };
+  return { state, open, kernel };
 }
 
 async function namesStoredFor(projectId: string): Promise<string[]> {

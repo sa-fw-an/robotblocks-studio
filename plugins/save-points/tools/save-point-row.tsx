@@ -32,9 +32,8 @@ export function SavePointRow({
   rename,
   remove,
 }: SavePointRowProps): ReactNode {
-  const { name, made, project } = savePoint;
+  const { name, made, blockCount } = savePoint;
   const find = (key: string) => api.text.find(key).replace('{name}', name);
-  const blockCount = Object.keys(project.blocks).length;
   return (
     <li className="save-points-row">
       <div className="save-points-about">

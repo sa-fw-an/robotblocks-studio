@@ -1,6 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { canRestore, restoreStep } from '../restore-step';
+import { restoreStep } from '../restore-step';
 
 function projectWith(parts: Partial<Project>): Project {
   const project: Project = {
@@ -48,12 +48,4 @@ test('plugin data and settings change only where they differ', () => {
     { kind: 'setPluginData', plugin: 'logic', before: { boxes: 1 }, after: undefined },
     { kind: 'setSetting', plugin: 'music', setting: 'tempo', before: 90, after: 120 },
   ]);
-});
-
-test('a save point from an older version of a plugin the project uses cannot be restored', () => {
-  const now = projectWith({ plugins: [{ name: 'music', version: 2 }] });
-  const saved = projectWith({ plugins: [{ name: 'music', version: 1 }] });
-
-  expect(canRestore(now, saved)).toBe(false);
-  expect(canRestore(now, now)).toBe(true);
 });

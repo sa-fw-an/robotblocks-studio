@@ -1,20 +1,20 @@
-import { fileHashesOf, MAX_SAVE_POINTS, newestFirst } from './save-point';
-import type { SavePoint, SavePointFiles } from './save-point';
+import { MAX_SAVE_POINTS, newestFirst } from './save-point';
+import type { SavePoint } from './save-point';
 import { isStoredSavePoint } from './stored-save-point';
 
 const DATABASE_VERSION = 1;
-// One record per save point, by its id, found by its project's id. File bytes are apart, by hash.
+// One record per save point, by its id, found by its project's id. Its save file is apart, by the same id.
 const SAVE_POINTS = 'savePoints';
 const BY_PROJECT = 'byProject';
-const FILES = 'files';
+const SAVE_FILES = 'saveFiles';
 
 /** Each project's save points in this browser. Every change is one transaction and gives back the project's list, newest first. */
 export type SavePointStorage = {
   list(projectId: string): Promise<SavePoint[]>;
-  add(savePoint: SavePoint, files: SavePointFiles): Promise<SavePoint[]>;
+  add(savePoint: SavePoint, saveFile: Uint8Array): Promise<SavePoint[]>;
   rename(projectId: string, id: string, name: string): Promise<SavePoint[]>;
   remove(projectId: string, id: string): Promise<SavePoint[]>;
-  readFiles(savePoint: SavePoint): Promise<SavePointFiles>;
+  readSaveFile(id: string): Promise<Uint8Array | undefined>;
 };
 
 // Two copies of the app in different folders of one site keep their save points apart, like their projects.
@@ -52,8 +52,8 @@ function openDatabase(): Promise<IDBDatabase> {
   const request = indexedDB.open(databaseName(), DATABASE_VERSION);
   request.onupgradeneeded = () => {
     const savePoints = request.result.createObjectStore(SAVE_POINTS, { keyPath: 'id' });
-    savePoints.createIndex(BY_PROJECT, 'project.id');
-    request.result.createObjectStore(FILES);
+    savePoints.createIndex(BY_PROJECT, 'projectId');
+    request.result.createObjectStore(SAVE_FILES);
   };
   return finished(request);
 }
@@ -63,21 +63,13 @@ async function listOf(savePoints: IDBObjectStore, projectId: string): Promise<Sa
   return newestFirst(stored.filter(isStoredSavePoint));
 }
 
-// The bytes of these files go, unless a save point of any project still uses them.
-async function removeUnusedFiles(transaction: IDBTransaction, hashes: string[]): Promise<void> {
-  const stored: unknown[] = await finished(transaction.objectStore(SAVE_POINTS).getAll());
-  const used = new Set(stored.filter(isStoredSavePoint).flatMap(fileHashesOf));
-  const files = transaction.objectStore(FILES);
-  for (const hash of hashes) if (!used.has(hash)) files.delete(hash);
-}
-
 // Runs one change in a transaction on both stores, and gives back the project's list once it is committed.
 async function change(
   database: IDBDatabase,
   projectId: string,
   work: (transaction: IDBTransaction) => Promise<void>,
 ): Promise<SavePoint[]> {
-  const transaction = database.transaction([SAVE_POINTS, FILES], 'readwrite');
+  const transaction = database.transaction([SAVE_POINTS, SAVE_FILES], 'readwrite');
   const commit = committed(transaction);
   await work(transaction);
   const savePoints = await listOf(transaction.objectStore(SAVE_POINTS), projectId);
@@ -85,15 +77,20 @@ async function change(
   return savePoints;
 }
 
-// Past the limit, the oldest save points of the project go, and their files with them.
-async function add(transaction: IDBTransaction, savePoint: SavePoint, files: SavePointFiles) {
+function removeEach(transaction: IDBTransaction, savePoints: readonly SavePoint[]): void {
+  for (const { id } of savePoints) {
+    transaction.objectStore(SAVE_POINTS).delete(id);
+    transaction.objectStore(SAVE_FILES).delete(id);
+  }
+}
+
+// Past the limit, the oldest save points of the project go.
+async function add(transaction: IDBTransaction, savePoint: SavePoint, saveFile: Uint8Array) {
   const savePoints = transaction.objectStore(SAVE_POINTS);
-  for (const [hash, bytes] of Object.entries(files))
-    transaction.objectStore(FILES).put(bytes, hash);
+  transaction.objectStore(SAVE_FILES).put(saveFile, savePoint.id);
   savePoints.put(savePoint);
-  const dropped = (await listOf(savePoints, savePoint.project.id)).slice(MAX_SAVE_POINTS);
-  for (const old of dropped) savePoints.delete(old.id);
-  await removeUnusedFiles(transaction, dropped.flatMap(fileHashesOf));
+  const list = await listOf(savePoints, savePoint.projectId);
+  removeEach(transaction, list.slice(MAX_SAVE_POINTS));
 }
 
 async function rename(transaction: IDBTransaction, id: string, name: string): Promise<void> {
@@ -102,36 +99,34 @@ async function rename(transaction: IDBTransaction, id: string, name: string): Pr
   if (isStoredSavePoint(stored)) savePoints.put({ ...stored, name });
 }
 
-async function remove(transaction: IDBTransaction, id: string): Promise<void> {
-  const savePoints = transaction.objectStore(SAVE_POINTS);
-  const stored: unknown = await finished(savePoints.get(id));
-  if (!isStoredSavePoint(stored)) return;
-  savePoints.delete(id);
-  await removeUnusedFiles(transaction, fileHashesOf(stored));
+async function remove(transaction: IDBTransaction, projectId: string, id: string) {
+  const list = await listOf(transaction.objectStore(SAVE_POINTS), projectId);
+  removeEach(
+    transaction,
+    list.filter((savePoint) => savePoint.id === id),
+  );
 }
 
-async function readFiles(database: IDBDatabase, savePoint: SavePoint): Promise<SavePointFiles> {
-  const files = database.transaction(FILES).objectStore(FILES);
-  const found: SavePointFiles = {};
-  for (const hash of fileHashesOf(savePoint)) {
-    const bytes: unknown = await finished(files.get(hash));
-    if (bytes instanceof Uint8Array) found[hash] = bytes;
-  }
-  return found;
+async function readSaveFile(database: IDBDatabase, id: string): Promise<Uint8Array | undefined> {
+  const transaction = database.transaction(SAVE_FILES);
+  const stored: unknown = await finished(transaction.objectStore(SAVE_FILES).get(id));
+  return stored instanceof Uint8Array ? stored : undefined;
 }
 
 /** Opens the browser database that keeps save points. It is apart from the app's own, so the base never needs to know about it. */
 export async function openSavePointStorage(): Promise<SavePointStorage> {
   const database = await openDatabase();
+  const changeOf = (projectId: string, work: (transaction: IDBTransaction) => Promise<void>) =>
+    change(database, projectId, work);
   return {
     list: (projectId) =>
       listOf(database.transaction(SAVE_POINTS).objectStore(SAVE_POINTS), projectId),
-    add: (savePoint, files) =>
-      change(database, savePoint.project.id, (transaction) => add(transaction, savePoint, files)),
+    add: (savePoint, saveFile) =>
+      changeOf(savePoint.projectId, (transaction) => add(transaction, savePoint, saveFile)),
     rename: (projectId, id, name) =>
-      change(database, projectId, (transaction) => rename(transaction, id, name)),
+      changeOf(projectId, (transaction) => rename(transaction, id, name)),
     remove: (projectId, id) =>
-      change(database, projectId, (transaction) => remove(transaction, id)),
-    readFiles: (savePoint) => readFiles(database, savePoint),
+      changeOf(projectId, (transaction) => remove(transaction, projectId, id)),
+    readSaveFile: (id) => readSaveFile(database, id),
   };
 }
