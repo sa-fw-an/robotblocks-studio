@@ -19,7 +19,11 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it. Its
   mouths are left out.
 - A block folded in the editor has `// folded` at the end of its first line.
-- The code is written again after every change to the project, undo and redo included.
+- The code follows every change to the project, undo and redo included.
+- The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
+  move between lines; Enter, Space or a click on a line shows its block in the editor.
+- The code is written again only when the project changes, and each line is split into tokens
+  again only when the lines change.
 - **Copy code** puts the whole code on the clipboard.
 - Lines are coloured by a small reader that splits the code into words and signs
   (`code-tokens.ts`).

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { writeCode } from '../write-code';
 import type { CodeLine } from '../write-code';
@@ -20,6 +20,7 @@ function listen(draw: () => void): () => void {
 
 /** The project's code, written again after every change, undo and redo included. */
 export function useCodeLines(api: PluginApi): CodeLine[] {
-  useSyncExternalStore(listen, () => changeCount);
-  return writeCode(api.program.read(), api.text.find('cantShow'));
+  const count = useSyncExternalStore(listen, () => changeCount);
+  // Writing the code walks every block, so it is done again only when the count of changes moves.
+  return useMemo(() => writeCode(api.program.read(), api.text.find('cantShow')), [api, count]);
 }

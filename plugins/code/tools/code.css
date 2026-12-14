@@ -35,16 +35,24 @@
   white-space: pre;
 }
 
-button.code-line {
+div.code-line {
+  cursor: default;
+}
+
+.code-shows-block {
   cursor: pointer;
   transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
 }
 
-button.code-line:hover {
+div.code-shows-block:hover {
   background: var(--ui-panel);
 }
 
-button.code-line:focus-visible {
+div.code-line[aria-selected='true'] {
+  background: var(--ui-panel);
+}
+
+div.code-line:focus-visible {
   outline: 2px solid var(--ui-focus);
   outline-offset: -2px;
 }
@@ -69,7 +77,7 @@ button.code-line:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button.code-line {
+  .code-shows-block {
     transition: none;
   }
 }
