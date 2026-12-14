@@ -80,7 +80,9 @@ export function listenToPicture(picture: StagePicture, listener: () => void): ()
 
 export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
   if (drawing.kind === 'clear') {
-    picture.drawings = [];
+    const owner = drawing.owner;
+    picture.drawings =
+      owner === undefined ? [] : picture.drawings.filter((kept) => kept.owner !== owner);
     changedWhole(picture);
     return;
   }

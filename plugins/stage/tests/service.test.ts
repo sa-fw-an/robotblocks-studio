@@ -49,6 +49,19 @@ test('a booked clear empties the drawing but keeps the background', async () => 
   expect(world.stage.picture.background).toEqual({ hue: 40, shade: 50, grey: 100 });
 });
 
+test("a clear with an owner takes away only that owner's drawings", async () => {
+  const world = await startStageWorld();
+  const mine = { ...LINE, owner: 's1' };
+  const theirs = { ...LINE, owner: 's2' };
+  world.service.draw(0.5, mine);
+  world.service.draw(0.5, theirs);
+  world.service.draw(1, { kind: 'clear', owner: 's1' });
+
+  world.showBooked();
+
+  expect(world.stage.picture.drawings).toEqual([theirs]);
+});
+
 test('sprites are shown and hidden at their booked times, by id', async () => {
   const world = await startStageWorld();
 

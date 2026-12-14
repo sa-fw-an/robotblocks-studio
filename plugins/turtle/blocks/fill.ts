@@ -27,12 +27,14 @@ export default defineBlock({
     modes.fillPoints = null;
     // With the pen up nothing was drawn, so there is nothing to fill.
     if (corners.length < FEWEST_CORNERS) return signal;
-    const { color, translucency } = penOf(findTurtle(ctx));
+    const turtle = findTurtle(ctx);
+    const { color, translucency } = penOf(turtle);
     ctx.service<StageService>('stage').draw(ctx.now(), {
       kind: 'fill',
       points: corners,
       color,
       translucency,
+      owner: turtle.stack,
     });
     return signal;
   },

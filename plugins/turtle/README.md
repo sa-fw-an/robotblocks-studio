@@ -22,6 +22,9 @@ Arcs and curves are drawn as many short straight steps. An arc takes one step fo
 A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much
 longer the way through its control points is than the straight way (`curves.ts`).
 
+Each line, fill and text a turtle draws names its stack as its `owner`, so `clear` takes away only
+that turtle's drawing; other turtles' drawings stay.
+
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
 stage service, so drawing lines up with the sound.
 

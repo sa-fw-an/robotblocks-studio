@@ -41,9 +41,10 @@ function drawLines(ctx: BlockCtx, turtle: Turtle, lines: StagePoint[][]): void {
   for (const points of lines) {
     if (isHollow) {
       const pen = { ...penOf(turtle), size: HOLLOW_EDGE_SIZE };
-      stage.draw(ctx.now(), { kind: 'line', points: outlineOf(points, turtle.penSize), pen });
+      const outline = outlineOf(points, turtle.penSize);
+      stage.draw(ctx.now(), { kind: 'line', points: outline, pen, owner: turtle.stack });
     } else {
-      stage.draw(ctx.now(), { kind: 'line', points, pen: penOf(turtle) });
+      stage.draw(ctx.now(), { kind: 'line', points, pen: penOf(turtle), owner: turtle.stack });
     }
   }
 }

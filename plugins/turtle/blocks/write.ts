@@ -20,6 +20,7 @@ export default defineBlock({
       font: turtle.font,
       size,
       pen: penOf(turtle),
+      owner: turtle.stack,
     });
   },
 });
