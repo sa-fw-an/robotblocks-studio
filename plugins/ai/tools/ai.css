@@ -26,3 +26,18 @@
 .ai-form {
   padding: 0;
 }
+
+/* The tune in ABC notation: plain text that keeps its lines, scrolling when it is wide. */
+.ai-tune {
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  white-space: pre;
+}
+
+.ai-tune:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 1px;
+}

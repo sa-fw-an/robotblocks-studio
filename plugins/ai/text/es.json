@@ -1,12 +1,17 @@
 {
   "title": "Herramientas de IA",
-  "description": "Pide una pista a una IA cuando tu programa falla. Necesita el servidor compartido con su parte de IA preparada.",
+  "description": "Pide a una IA una pista cuando tu programa falla, o una melodía hecha con pocas palabras. Necesita el servidor compartido con su parte de IA preparada.",
   "tools": {
-    "debugger": "Depurador IA"
+    "debugger": "Depurador IA",
+    "tune-maker": "Creador de melodías IA"
   },
   "debugger": {
     "label": "depurador IA",
     "help": "Haz clic para abrir el Depurador IA: pregunta por qué falla tu programa y recibe una pista que lo explica."
+  },
+  "tune-maker": {
+    "label": "creador de melodías IA",
+    "help": "Haz clic para abrir el Creador de melodías IA: describe una melodía con pocas palabras y añade como bloques la melodía que crea."
   },
   "debug": {
     "noError": "Ningún bloque ha fallado desde que pulsaste Reproducir. Aun así puedes preguntar por tu programa.",
@@ -15,6 +20,17 @@
     "example": "¿Por qué no suena mi melodía?",
     "ask": "Pedir una pista",
     "answered": "Aquí tienes una pista. Pruébala y pulsa Reproducir otra vez."
+  },
+  "tune": {
+    "wish": "¿Qué melodía hago?",
+    "example": "una melodía alegre en Do",
+    "make": "Crear una melodía",
+    "made": "Aquí está tu melodía, en notación ABC. Añádela para verla como bloques.",
+    "abc": "La melodía en notación ABC",
+    "add": "Añadir al proyecto",
+    "added": "La melodía se ha añadido como pilas de Inicio. Un deshacer la quita.",
+    "noReader": "No se puede leer la melodía: el plugin Archivos ABC está desactivado.",
+    "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra."
   },
   "status": {
     "checking": "Comprobando el servidor…",

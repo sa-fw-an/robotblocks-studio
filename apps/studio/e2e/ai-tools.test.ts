@@ -1,6 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import type { Server } from 'node:http';
 import { expect, test } from '@playwright/test';
+import { workspaceBlocks } from './app-page';
 import { openAiTool, startAiServer, startFakeProvider } from './ai-page';
 
 // The built app lets its page call only its own address; these tests call the server on another port.
@@ -46,4 +47,19 @@ test('the AI Debugger is off, and says why, when no server address is set', asyn
 
   await expect(tool.getByRole('status')).toHaveText(/No server is set/);
   await expect(tool.getByRole('button', { name: 'Ask for a hint' })).toBeDisabled();
+});
+
+test('the AI Tune Maker shows the tune in ABC notation and adds it as blocks', async ({ page }) => {
+  const tool = await openAiTool(page, 'AI Tune Maker');
+  const blocksBefore = await workspaceBlocks(page).count();
+
+  await tool.getByRole('textbox', { name: 'What tune shall I make?' }).fill('a happy tune in C');
+  await tool.getByRole('button', { name: 'Make a tune' }).click();
+  await expect(tool.getByLabel('The tune in ABC notation')).toContainText('T:Happy');
+  await tool.getByRole('button', { name: 'Add to project' }).click();
+
+  await expect(tool.getByRole('status')).toHaveText(
+    'The tune is added as Start stacks. One undo takes it back.',
+  );
+  await expect(workspaceBlocks(page)).not.toHaveCount(blocksBefore);
 });
