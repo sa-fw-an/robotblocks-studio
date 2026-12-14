@@ -81,8 +81,15 @@ const SNARE: ScoreDrum = {
   octave: 5,
   head: 'normal',
   staff: 'kit',
+  midiKey: 38,
 };
-const HI_HAT: ScoreDrum = { ...SNARE, instrument: 'drums.hi-hat', name: 'hi hat', head: 'x' };
+const HI_HAT: ScoreDrum = {
+  ...SNARE,
+  instrument: 'drums.hi-hat',
+  name: 'hi hat',
+  head: 'x',
+  midiKey: 42,
+};
 const GONG: ScoreDrum = { ...SNARE, instrument: 'drums.gong', name: 'gong', staff: 'line' };
 const DOG: ScoreDrum = { ...GONG, instrument: 'drums.dog', name: 'dog' };
 
@@ -112,6 +119,16 @@ test('each drum is a named instrument of its part, and a hi-hat has an x note he
   );
   expect(text).toContain(
     '<instrument id="P1-I2"/><voice>1</voice><type>quarter</type><notehead>x</notehead>',
+  );
+});
+
+test('each drum plays on channel 10 as its General MIDI drum key, counted from 1', () => {
+  const measures = [{ notes: [hit([SNARE, HI_HAT])] }];
+
+  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }));
+
+  expect(text).toContain(
+    '</score-instrument><midi-instrument id="P1-I1"><midi-channel>10</midi-channel><midi-unpitched>39</midi-unpitched></midi-instrument><midi-instrument id="P1-I2"><midi-channel>10</midi-channel><midi-unpitched>43</midi-unpitched></midi-instrument></score-part>',
   );
 });
 

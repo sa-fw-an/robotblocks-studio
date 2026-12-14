@@ -51,7 +51,8 @@ the same score. It adds no blocks and nothing on screen.
   kinds × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
   drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
   staff, the percussion line, named in words where the sound changes. Each drum carries its name
-  in the language shown, from the `drums.names` service, and its LilyPond drum name.
+  in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
+  MIDI drum key, from `midi-drum-keys.ts` (a sound without one plays as the bass drum, 36).
 
 ## Not yet
 
@@ -67,7 +68,7 @@ the same score. It adds no blocks and nothing on screen.
 ## Services it gives
 
 - `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum is
-  written (its name, place, head and staff), for the Live score. `writeHeard(project, notes,
+  written (its name, place, head, staff and General MIDI key), for the Live score. `writeHeard(project, notes,
   pickup)` writes the notes one thread played so far, as the Live score heard them, by the same
   rules as `read`: its pitches, drum kit and percussion line as parts, each written note keeping
   its run time in seconds and the blocks that played it (`source`), so a note split into tied

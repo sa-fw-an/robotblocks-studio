@@ -6,7 +6,13 @@ import type {
   ScorePart,
   WrittenNote,
 } from '../score/services';
-import { drumIdsOf, isDrumPart, lineNameDirections, scoreInstruments } from './musicxml-drums';
+import {
+  drumIdsOf,
+  isDrumPart,
+  lineNameDirections,
+  midiInstruments,
+  scoreInstruments,
+} from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
 import { xmlText } from './xml-text';
@@ -138,7 +144,8 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
 
 function partListEntry(part: ScorePart, index: number): string {
   const id = partId(index);
-  const instruments = scoreInstruments(part, drumIdsOf(part, id));
+  const ids = drumIdsOf(part, id);
+  const instruments = scoreInstruments(part, ids) + midiInstruments(part, ids);
   return `    <score-part id="${id}"><part-name>${xmlText(part.name)}</part-name>${instruments}</score-part>`;
 }
 

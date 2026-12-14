@@ -99,6 +99,7 @@ const SNARE: ScoreDrum = {
   octave: 5,
   head: 'normal',
   staff: 'kit',
+  midiKey: 38,
 };
 const HI_HAT: ScoreDrum = { ...SNARE, lilypondName: 'hihat', step: 'G', head: 'x' };
 const GONG: ScoreDrum = {

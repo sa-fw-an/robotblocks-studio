@@ -35,7 +35,8 @@ export default definePlugin({
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
         const score = ctx.api.services.get<ScoreService>('score');
         const keys = keyChangesIn(project, render.messages, score);
-        return writeMidi(render, startTimingOf(project), keys);
+        const drumKeyOf = (instrument: string) => score.placeDrum(instrument).midiKey;
+        return writeMidi(render, startTimingOf(project), keys, drumKeyOf);
       },
     },
   ],

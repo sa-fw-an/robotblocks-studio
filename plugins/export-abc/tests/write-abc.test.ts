@@ -89,6 +89,7 @@ const GONG: ScoreDrum = {
   octave: 4,
   head: 'normal',
   staff: 'line',
+  midiKey: 52,
 };
 
 test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
