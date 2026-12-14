@@ -42,9 +42,15 @@ test('tapping splits a piece where the taps fell, rounded to 1/16 notes, and the
   expect(values(tapped)).toEqual([makeFraction(1, 4), makeFraction(1, 4), makeFraction(1, 2)]);
 });
 
-test('a tap right at the start makes a 1/32 piece, and taps past the end are dropped', () => {
+// A tap on the downbeat only marks where the piece already starts, so it must not make a sliver.
+test('a tap right at the start is ignored, and taps past the end are dropped', () => {
   const tapped = splitByTaps(WHOLE, 0, [0.001, 0.75, 1.2]);
-  expect(values(tapped)).toEqual([makeFraction(1, 32), makeFraction(23, 32), makeFraction(1, 4)]);
+  expect(values(tapped)).toEqual([makeFraction(3, 4), makeFraction(1, 4)]);
+});
+
+test('a second tap that rounds onto the first one is ignored', () => {
+  const tapped = splitByTaps(WHOLE, 0, [0.5, 0.51]);
+  expect(values(tapped)).toEqual([makeFraction(1, 2), makeFraction(1, 2)]);
 });
 
 test('each tap lands on the 1/16 note nearest to it, so steady taps a little off the beat do not drift', () => {
