@@ -5,6 +5,8 @@ import type { Ruler, RulerCell } from './rulers';
 // An empty Rhythm Maker block starts with a snare drum ruler and a kick drum ruler, each one whole note long.
 const DEFAULT_DRUMS = ['drums.snare', 'drums.kick'];
 const WHOLE_NOTE = makeFraction(1, 1);
+// A repeat inside a repeat could make a million pieces and freeze the page, so a ruler gets at most this many from repeats.
+const MOST_REPEATED_PIECES = 256;
 
 // A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
@@ -35,9 +37,12 @@ function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
     if (block?.name === 'music.rhythm') cells.push(...rhythmCells(block));
     if (block?.name !== 'logic.repeat') continue;
     const inside = readCells(project, block.inside?.do);
-    for (let pass = 0; pass < pieceCount(block, 'times'); pass++) cells.push(...inside);
+    const times = pieceCount(block, 'times');
+    for (let pass = 0; pass < times && cells.length < MOST_REPEATED_PIECES; pass++) {
+      cells.push(...inside);
+    }
   }
-  return cells;
+  return cells.slice(0, MOST_REPEATED_PIECES);
 }
 
 function wholeRuler(sound: string): Ruler {

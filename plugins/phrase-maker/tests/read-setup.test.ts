@@ -122,3 +122,13 @@ test('a repeat with a plain number gives its note values that many times, and no
     Array.from({ length: 3 }, () => makeFraction(1, 8)),
   );
 });
+
+test('a repeat of 1000 inside a repeat of 1000 gives at most 256 note values, so the page never freezes', () => {
+  const project = makeToolProject([
+    { name: 'logic.repeat', slots: { times: 1000 }, inside: { do: 'inner' } },
+  ]);
+  project.blocks.inner = { name: 'logic.repeat', slots: { times: 1000 }, inside: { do: 'r1' } };
+  project.blocks.r1 = { name: 'music.rhythm', slots: { count: 1, value: '1/8' } };
+
+  expect(readSetup(project, 't1', NO_DRUMS).columns).toHaveLength(256);
+});

@@ -98,12 +98,19 @@ function readValues(project: Project, block: ProjectBlock): Fraction[] {
   return [];
 }
 
+// A repeat inside a repeat could make a million notes and freeze the page, so a repeat gives at most this many.
+const MOST_REPEATED_VALUES = 256;
+
 // A repeat plays its mouth `times` times, so its note values come that many times. Rows are only
 // read from the tool block's own mouth, where changing a row writes it back.
 function repeatValues(project: Project, block: ProjectBlock): Fraction[] {
   const inside = readChain(project, block.inside?.do, { hasDrums: false, hasTurtle: false });
   const times = readCount(block.slots?.times);
-  return Array.from({ length: times }, () => inside.values).flat();
+  const values: Fraction[] = [];
+  for (let pass = 0; pass < times && values.length < MOST_REPEATED_VALUES; pass++) {
+    values.push(...inside.values);
+  }
+  return values.slice(0, MOST_REPEATED_VALUES);
 }
 
 function readChain(project: Project, first: BlockId | undefined, plugins: OptionalPlugins): Setup {
