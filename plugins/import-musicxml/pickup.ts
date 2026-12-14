@@ -11,13 +11,14 @@ function firstBarLength(parts: readonly PartMusic[]): Fraction | undefined {
   return multiplyFractions(makeFraction(meter.beats, 1), meter.beatValue);
 }
 
-/** A pickup at the start when the first measure is marked `implicit` (not counted) and is shorter than a bar of its meter. */
+/** A pickup at the start when the first measure is marked `implicit` (not counted) and is shorter than the bar its time signature says. With no time signature there is no bar to be short of, so no pickup. */
 export function pickupOf(parts: readonly PartMusic[], firstLength: Fraction): SongChange[] {
   const isImplicit = parts.some(
     (music) => music.part.measures[0]?.getAttribute('implicit') === 'yes',
   );
   const barLength = firstBarLength(parts);
-  if (!isImplicit || compareFractions(firstLength, makeFraction(0, 1)) <= 0) return [];
-  if (barLength !== undefined && compareFractions(firstLength, barLength) >= 0) return [];
+  if (!isImplicit || barLength === undefined) return [];
+  if (compareFractions(firstLength, makeFraction(0, 1)) <= 0) return [];
+  if (compareFractions(firstLength, barLength) >= 0) return [];
   return [{ at: makeFraction(0, 1), kind: 'pickup', length: firstLength }];
 }
