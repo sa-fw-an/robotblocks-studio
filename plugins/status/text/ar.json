@@ -19,12 +19,22 @@
       "instrument": "الآلة",
       "volume": "مستوى الصوت",
       "wholeNotesPlayed": "النوتات الكاملة المعزوفة",
-      "lastPitch": "آخر طبقة"
+      "lastPitch": "آخر طبقة",
+      "soundingHertz": "يُعزف الآن (هرتز)"
     },
     "turtle": {
       "x": "x",
       "y": "y",
       "heading": "الاتجاه"
     }
+  },
+  "harmony": {
+    "label": "التآلف",
+    "consonant": "متوافق",
+    "dissonant": "متنافر",
+    "parallelFifths": "خماسيات متوازية",
+    "parallelOctaves": "أوكتافات متوازية",
+    "hiddenFifths": "خماسيات مخفية",
+    "hiddenOctaves": "أوكتافات مخفية"
   }
 }
