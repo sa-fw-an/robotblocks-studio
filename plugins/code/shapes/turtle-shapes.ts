@@ -1,9 +1,9 @@
 import type { CodeShapes, SlotShape } from '../code-shape';
 
-const STEPS: SlotShape[] = [{ name: 'steps', default: 100 }];
+const STEPS: SlotShape[] = [{ name: 'steps', type: 'number', default: 100 }];
 
 function degrees(defaultValue: number): SlotShape[] {
-  return [{ name: 'degrees', default: defaultValue }];
+  return [{ name: 'degrees', type: 'number', default: defaultValue }];
 }
 
 /** How the turtle plugin's blocks are written as code. */
@@ -17,8 +17,8 @@ export const TURTLE_SHAPES: CodeShapes = {
     method: 'setXY',
     form: 'call',
     slots: [
-      { name: 'x', default: 0 },
-      { name: 'y', default: 0 },
+      { name: 'x', type: 'number', default: 0 },
+      { name: 'y', type: 'number', default: 0 },
     ],
     mouths: [],
   },
@@ -26,8 +26,8 @@ export const TURTLE_SHAPES: CodeShapes = {
     method: 'arc',
     form: 'call',
     slots: [
-      { name: 'angle', default: 90 },
-      { name: 'radius', default: 100 },
+      { name: 'angle', type: 'number', default: 90 },
+      { name: 'radius', type: 'number', default: 100 },
     ],
     mouths: [],
   },
@@ -37,21 +37,21 @@ export const TURTLE_SHAPES: CodeShapes = {
   'turtle.set-color': {
     method: 'setColor',
     form: 'call',
-    slots: [{ name: 'color', default: 0 }],
+    slots: [{ name: 'color', type: 'stage.color', default: 0 }],
     mouths: [],
   },
   'turtle.set-pen-size': {
     method: 'setPenSize',
     form: 'call',
-    slots: [{ name: 'size', default: 5 }],
+    slots: [{ name: 'size', type: 'number', default: 5 }],
     mouths: [],
   },
   'turtle.write': {
     method: 'write',
     form: 'call',
     slots: [
-      { name: 'text', default: 'hello' },
-      { name: 'size', default: 24 },
+      { name: 'text', type: 'text', default: 'hello' },
+      { name: 'size', type: 'number', default: 24 },
     ],
     mouths: [],
   },

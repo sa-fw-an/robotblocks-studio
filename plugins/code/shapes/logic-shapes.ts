@@ -1,12 +1,12 @@
 import type { CodeShapes, SlotShape } from '../code-shape';
 
-const TEST: SlotShape[] = [{ name: 'test', default: false }];
-const BOX_NAME: SlotShape = { name: 'name', default: 'box' };
+const TEST: SlotShape[] = [{ name: 'test', type: 'yes-no', default: false }];
+const BOX_NAME: SlotShape = { name: 'name', type: 'name', default: 'box' };
 
-function twoSlots(defaultValue: number | boolean): SlotShape[] {
+function twoSlots(type: string, defaultValue: number | boolean): SlotShape[] {
   return [
-    { name: 'left', default: defaultValue },
-    { name: 'right', default: defaultValue },
+    { name: 'left', type, default: defaultValue },
+    { name: 'right', type, default: defaultValue },
   ];
 }
 
@@ -15,14 +15,14 @@ export const LOGIC_SHAPES: CodeShapes = {
   'logic.start': {
     method: 'start',
     form: 'call',
-    slots: [{ name: 'name', default: '' }],
+    slots: [{ name: 'name', type: 'text', default: '' }],
     mouths: ['do'],
     isStart: true,
   },
   'logic.action': {
     method: 'action',
     form: 'call',
-    slots: [{ name: 'name', default: 'action' }],
+    slots: [{ name: 'name', type: 'name', default: 'action' }],
     mouths: ['do'],
     isStart: true,
   },
@@ -30,14 +30,14 @@ export const LOGIC_SHAPES: CodeShapes = {
     method: 'doAction',
     form: 'call',
     slots: [
-      { name: 'name', default: 'action' },
-      { name: 'inputs', default: [] },
+      { name: 'name', type: 'name', default: 'action' },
+      { name: 'inputs', type: 'anything', default: [], many: true },
     ],
     mouths: [],
   },
   'logic.repeat': {
     form: 'repeat',
-    slots: [{ name: 'times', default: 4 }],
+    slots: [{ name: 'times', type: 'number', default: 4 }],
     mouths: ['do'],
   },
   'logic.forever': { method: 'forever', form: 'call', slots: [], mouths: ['do'], isEnd: true },
@@ -49,61 +49,63 @@ export const LOGIC_SHAPES: CodeShapes = {
   'logic.wait': {
     method: 'wait',
     form: 'call',
-    slots: [{ name: 'seconds', default: 1 }],
+    slots: [{ name: 'seconds', type: 'number', default: 1 }],
     mouths: [],
   },
   'logic.print': {
     method: 'print',
     form: 'call',
-    slots: [{ name: 'value', default: 'hello' }],
+    slots: [{ name: 'value', type: 'anything', default: 'hello' }],
     mouths: [],
   },
   'logic.set': {
     method: 'set',
     form: 'call',
-    slots: [BOX_NAME, { name: 'value', default: 0 }],
+    slots: [BOX_NAME, { name: 'value', type: 'anything', default: 0 }],
     mouths: [],
   },
   'logic.change-by': {
     method: 'changeBy',
     form: 'call',
-    slots: [BOX_NAME, { name: 'by', default: 1 }],
+    slots: [BOX_NAME, { name: 'by', type: 'fraction', default: 1 }],
     mouths: [],
   },
   'logic.get': { method: 'get', form: 'value', slots: [BOX_NAME], mouths: [] },
   'logic.number': {
     method: 'number',
     form: 'value',
-    slots: [{ name: 'value', default: 100 }],
+    slots: [{ name: 'value', type: 'number', default: 100 }],
     mouths: [],
+    isPlain: true,
   },
   'logic.text': {
     method: 'text',
     form: 'value',
-    slots: [{ name: 'value', default: 'text' }],
+    slots: [{ name: 'value', type: 'text', default: 'text' }],
     mouths: [],
+    isPlain: true,
   },
-  'logic.plus': { method: 'plus', form: 'value', slots: twoSlots(1), mouths: [] },
-  'logic.minus': { method: 'minus', form: 'value', slots: twoSlots(1), mouths: [] },
-  'logic.times': { method: 'times', form: 'value', slots: twoSlots(1), mouths: [] },
-  'logic.divide': { method: 'divide', form: 'value', slots: twoSlots(1), mouths: [] },
-  'logic.less': { method: 'less', form: 'value', slots: twoSlots(0), mouths: [] },
-  'logic.more': { method: 'more', form: 'value', slots: twoSlots(0), mouths: [] },
-  'logic.equal': { method: 'equal', form: 'value', slots: twoSlots(0), mouths: [] },
-  'logic.and': { method: 'and', form: 'value', slots: twoSlots(false), mouths: [] },
-  'logic.or': { method: 'or', form: 'value', slots: twoSlots(false), mouths: [] },
+  'logic.plus': { method: 'plus', form: 'value', slots: twoSlots('anything', 1), mouths: [] },
+  'logic.minus': { method: 'minus', form: 'value', slots: twoSlots('fraction', 1), mouths: [] },
+  'logic.times': { method: 'times', form: 'value', slots: twoSlots('fraction', 1), mouths: [] },
+  'logic.divide': { method: 'divide', form: 'value', slots: twoSlots('fraction', 1), mouths: [] },
+  'logic.less': { method: 'less', form: 'value', slots: twoSlots('number', 0), mouths: [] },
+  'logic.more': { method: 'more', form: 'value', slots: twoSlots('number', 0), mouths: [] },
+  'logic.equal': { method: 'equal', form: 'value', slots: twoSlots('anything', 0), mouths: [] },
+  'logic.and': { method: 'and', form: 'value', slots: twoSlots('yes-no', false), mouths: [] },
+  'logic.or': { method: 'or', form: 'value', slots: twoSlots('yes-no', false), mouths: [] },
   'logic.not': {
     method: 'not',
     form: 'value',
-    slots: [{ name: 'value', default: false }],
+    slots: [{ name: 'value', type: 'yes-no', default: false }],
     mouths: [],
   },
   'logic.random': {
     method: 'random',
     form: 'value',
     slots: [
-      { name: 'from', default: 1 },
-      { name: 'to', default: 10 },
+      { name: 'from', type: 'number', default: 1 },
+      { name: 'to', type: 'number', default: 10 },
     ],
     mouths: [],
   },

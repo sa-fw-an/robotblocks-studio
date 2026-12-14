@@ -15,6 +15,7 @@ import {
 import type { Reader } from './code-reader';
 import type { Token } from './code-tokens';
 import type { ReadBlock, ReadItem, ReadSlot } from './read-block';
+import { fitsSlot } from './slot-check';
 import { writeExample } from './write-example';
 import { pluggedId } from './write-value';
 
@@ -69,7 +70,7 @@ function readLiteral(reader: Reader): PlainValue {
   throw new CodeProblem('problems.unexpected', token.line, { text: token.text });
 }
 
-/** The values read for a block, by slot name. A different number of values than slots is a problem. */
+/** The values read for a block, by slot name. A different number of values than slots, or a value that doesn't fit its slot, is a problem. */
 export function nameSlots(
   shape: CodeShape,
   values: readonly ReadSlot[],
@@ -79,9 +80,13 @@ export function nameSlots(
     throw new CodeProblem('problems.wrongParts', line, { text: writeExample(shape) });
   }
   const slots: Record<string, ReadSlot> = {};
-  values.forEach((value, index) => {
-    const name = shape.slots[index]?.name;
-    if (name !== undefined) slots[name] = value;
+  shape.slots.forEach((slot, index) => {
+    const value = values[index];
+    if (value === undefined) return;
+    if (!fitsSlot(slot, value, shape.isPlain !== true)) {
+      throw new CodeProblem('problems.notFit', line, { text: slot.name });
+    }
+    slots[slot.name] = value;
   });
   return slots;
 }

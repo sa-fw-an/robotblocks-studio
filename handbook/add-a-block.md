@@ -149,12 +149,12 @@ The Code tool (`plugins/code/`) shows blocks as JavaScript, and makes edited cod
 'wiggle.pause': {
   method: 'pause',
   form: 'call',
-  slots: [{ name: 'seconds', default: 1 }],
+  slots: [{ name: 'seconds', type: 'number', default: 1 }],
   mouths: [],
 },
 ```
 
-List the slots and mouths in the same order, and with the same defaults, as the block. Pick a `method` no other block uses. Add `isStart: true` for a Start block and `isEnd: true` for an End block. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
+List the slots and mouths in the same order, and with the same slot types and defaults, as the block. Pick a `method` no other block uses. Add `isStart: true` for a Start block, `isEnd: true` for an End block, `isPlain: true` for a plain value block, and `many: true` for a slot that grows. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
 
 ## Released names
 

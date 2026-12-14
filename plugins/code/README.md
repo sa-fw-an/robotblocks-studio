@@ -39,9 +39,10 @@ shows its block in the editor. The code can be edited and made back into blocks.
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
   and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
 - Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
-  says which line and what is wrong, and changes nothing. So is a `// !` line, a call with the
-  wrong parts (the tool shows how to write it), a Start block that isn't alone in its function,
-  a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
+  says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
+  slot, by the same checks opening a project file makes (`slot-check.ts`), a `// !` line, a
+  call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
+  its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
   plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
   is saved with its default after.
@@ -49,7 +50,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
 ## Code shapes
 
 A **code shape** says how one block is written: its method name, its form, its slots in order
-with their defaults, its mouths, and whether it is a Start or an End block (`code-shape.ts`).
+with their slot types and defaults, its mouths, and whether it is a Start, End or plain value
+block (`code-shape.ts`).
 No two blocks share a method, so each call reads back as one block. The shapes are kept here,
 one file for each plugin that owns the blocks, in `shapes/`. `apps/studio/tests/code-shapes.test.ts` checks
 every shape against the real block.

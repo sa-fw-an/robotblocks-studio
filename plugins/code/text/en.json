@@ -26,7 +26,8 @@
     "startAlone": "Line {line}: {text} must be the only block in its async function.",
     "nothingAfter": "Line {line}: nothing can come after {text}.",
     "loopName": "Line {line}: a repeat loop must use the name {text} in all three places.",
-    "tooDeep": "Line {line}: the code is nested too deep to read."
+    "tooDeep": "Line {line}: the code is nested too deep to read.",
+    "notFit": "Line {line}: the value for “{text}” doesn't fit this block."
   },
   "blocksChanged": "The blocks changed while you edited the code. Making blocks now would undo that change.",
   "loadNewCode": "Load the new code",
