@@ -24,7 +24,7 @@ It may import only the layers below it: the Plugin API, the Kernel and the Progr
 | `clock.ts` | the clock it is handed; tests use `createTestClock` |
 | `live-run.ts` | a run in the app: pause, resume, step, slow |
 | `headless.ts` | `runHeadless`: a run with no screen and no waiting |
-| `visual-queue.ts` | changes to the picture, applied when they are due |
+| `visual-queue.ts` | changes to the picture, applied when they are due. Stop shows every one already booked at once, and drops the booked highlights |
 | `trace.ts` | `formatTrace`: a run written as text, for golden tests |
 
 ## Rules
