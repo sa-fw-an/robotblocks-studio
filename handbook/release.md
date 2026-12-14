@@ -52,6 +52,16 @@ Only maintainers make releases. A release is a version number and a git tag on `
    git push origin v0.8.8
    ```
 
+7. Bring `develop` up to date with `main`, so the next round of work starts from the release:
+
+   ```sh
+   git switch develop
+   git merge main
+   git push
+   ```
+
+   Right after a release this only moves `develop` forward, so both branches point at the same commit.
+
 ## While you work, and before a release
 
 | When | Run |

@@ -10,6 +10,8 @@ How changes are checked on GitHub, and how the app goes online.
 | `main` | Released versions only. Its only pull requests come from `develop`. |
 | your branch | One change. Made from `develop`, deleted after its pull request is merged. |
 
+After each release, `develop` catches up with `main` (step 7 of [release.md](release.md)).
+
 ## What CI checks
 
 CI is `.github/workflows/ci.yml`. It runs on every pull request, never on a plain push.
@@ -27,7 +29,7 @@ The browser tests reuse the build from `checks`, and Chrome is kept between runs
 
 ## Branch rules
 
-Set on GitHub under **Settings › Rules**:
+Set on GitHub under **Settings › Rules › Rulesets**:
 
 - `develop` and `main` change only through pull requests, and only with plain merges.
 - A pull request into `develop` needs `checks` to pass. Into `main`, it needs `checks`, `browser` and `from-develop`.
