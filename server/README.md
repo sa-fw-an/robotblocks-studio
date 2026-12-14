@@ -46,6 +46,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `json.ts` | Reading a JSON body and sending a JSON answer. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `features.ts` | The list of every feature. |
+| `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /64, any other as itself. |
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
 | `routes/` | One file for each feature, plus `health.ts`. A bigger feature splits into files that start with its name, like `planet-store.ts`. |
 | `ai/` | The `ai` feature's parts: asking any AI provider, and each AI tool's question. |
@@ -64,10 +65,10 @@ It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DAT
 | `GET /planet/project?id=` | One project, with its save `file` as base64. |
 | `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
 | `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
-| `POST /planet/report?id=` | Counts a report, once per IP address. After 3 reports the project is hidden. |
+| `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. |
 | `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
 
-Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One IP address may publish 20 times and report 20 times an hour; more answers 429.
+Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429.
 
 ## Add a server feature
 
@@ -100,7 +101,7 @@ How routes work:
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
 - A call with any method but `GET` must send `content-type: application/json`, and come from a page in `ALLOWED_ORIGINS` or from no page at all, like `curl` or another program on this computer. Anything else gets 403. This stops another website from making the person's browser change things on the server: a page can't send JSON to another site without the browser asking the server first.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
-- `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask. Behind a proxy every call comes from the proxy, so all callers share one address, unless `TRUST_PROXY=yes`. Only set it when a proxy is really there: any caller can write `X-Forwarded-For`.
+- `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask. Behind a proxy every call comes from the proxy, so all callers share one address, unless `TRUST_PROXY=yes`. Only set it when a proxy is really there: any caller can write `X-Forwarded-For`. Rate limits and Planet's reports count callers by `callerGroup` (`caller-group.ts`): an IPv6 address by its /64, since one home or phone often holds a whole /64 and can change address inside it. So behind a proxy, or a school's shared internet (NAT), everyone shares one address and one limit, unless the proxy is trusted.
 - Answer `{ status, body }`. The server sends the body as JSON.
 - If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
 - Keep a feature's files in `DATA_DIR` (default `server/data/`).

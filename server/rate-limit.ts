@@ -1,3 +1,5 @@
+import { callerGroup } from './caller-group.ts';
+
 /** At most `most` calls from one caller in any `windowMs` milliseconds. */
 export type RateRule = { most: number; windowMs: number };
 
@@ -11,19 +13,20 @@ function forgetQuietCallers(callTimes: Map<string, number[]>, time: number, wind
   }
 }
 
-/** Counts each caller's calls in the last window, for routes anyone can call. `callTimes` holds each
- * caller's call times; a test may hand in its own to see who is kept. */
+/** Counts each caller's calls in the last window, by `callerGroup`, for routes anyone can call.
+ * `callTimes` holds each caller's call times; a test may hand in its own to see who is kept. */
 export function makeRateLimit(
   rule: RateRule,
   now: () => number,
   callTimes = new Map<string, number[]>(),
 ): IsAllowed {
   return (callerAddress) => {
+    const caller = callerGroup(callerAddress);
     const time = now();
-    const recent = (callTimes.get(callerAddress) ?? []).filter((at) => at > time - rule.windowMs);
+    const recent = (callTimes.get(caller) ?? []).filter((at) => at > time - rule.windowMs);
     const isAllowed = recent.length < rule.most;
     if (isAllowed) recent.push(time);
-    callTimes.set(callerAddress, recent);
+    callTimes.set(caller, recent);
     forgetQuietCallers(callTimes, time, rule.windowMs);
     return isAllowed;
   };
