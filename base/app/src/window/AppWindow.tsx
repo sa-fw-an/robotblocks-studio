@@ -16,6 +16,7 @@ import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
 import type { ExampleProject } from './ExamplesList';
 import type { DrawingEngine } from './due-visuals';
@@ -151,6 +152,7 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   useWindowKeys(rootRef, { ...props, files });
   const fileDrop = useFileDrop(files.openFile);
   useDrawingFrames(props.engine);
+  useFailureNotices(props.notifications, props.findText);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 

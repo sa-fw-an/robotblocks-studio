@@ -87,6 +87,7 @@
     "redid": "Redid: {label}"
   },
   "window": {
+    "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
     "languageName": "English",
     "direction": "ltr",
     "paletteWidth": "Palette bar width",

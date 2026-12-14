@@ -87,6 +87,7 @@
     "selectionDuplicated": "Se duplicaron los bloques seleccionados"
   },
   "window": {
+    "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",
