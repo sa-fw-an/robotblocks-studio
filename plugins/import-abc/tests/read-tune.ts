@@ -50,16 +50,24 @@ export function readSongs(text: string): NamedSong[] {
   return read.songs;
 }
 
+// The marks after a note's length, like ` tied staccato volume 30`.
+function marksOf(note: ImportedNote): string {
+  return [
+    note.isTiedToNext === true ? ' tied' : '',
+    note.isStaccato === true ? ' staccato' : '',
+    note.isAccented === true ? ' accent' : '',
+    note.hairpin === undefined ? '' : ` ${note.hairpin}`,
+    note.volume === undefined ? '' : ` volume ${String(note.volume)}`,
+  ].join('');
+}
+
 function describe(note: ImportedNote): string {
   const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
-  const tie = note.isTiedToNext === true ? ' tied' : '';
-  const staccato = note.isStaccato === true ? ' staccato' : '';
-  const volume = note.volume === undefined ? '' : ` volume ${String(note.volume)}`;
-  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}${staccato}${volume}`;
+  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${marksOf(note)}`;
 }
 
 /** Each note of a part of the first tune of an ABC file's text, as "pitch start length", in whole notes,
- * then its tie, staccato and volume. */
+ * then its tie, staccato, accent, hairpin and volume. */
 export function notesOf(text: string, part = 0): string[] {
   return (readSongs(text)[0]?.song.parts[part]?.notes ?? []).map(describe);
 }

@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { endVoice, playBarLine, startEnding } from './abc-bar-lines';
+import { playDecoration, playStaccato } from './abc-decorations';
 import { playJump, shareJumps } from './abc-jumps';
 import { readVoiceField } from './abc-fields';
 import type { VoiceField } from './abc-fields';
@@ -13,11 +14,9 @@ import {
   newBar,
   playBarRest,
   playBroken,
-  playDecoration,
   playGrace,
   playRest,
   playSound,
-  playStaccato,
   startOverlay,
   startTuplet,
 } from './abc-voice';
@@ -47,7 +46,9 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
     graces: undefined,
     endings: [],
     volume: undefined,
+    hairpin: undefined,
     isStaccato: false,
+    isAccented: false,
   };
 }
 

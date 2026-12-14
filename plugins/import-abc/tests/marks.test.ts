@@ -35,3 +35,15 @@ test('a dynamics mark gives its volume to every note after it, until the next ma
 test('a decoration that is no dynamics mark changes no volume', () => {
   expect(notesOf(tune('!p!C !trill!D'))).toEqual(['C4 0 1/4 volume 30', 'D4 1/4 1/4 volume 30']);
 });
+
+test('an accent marks only the next note', () => {
+  expect(notesOf(tune('!accent!C D'))).toEqual(['C4 0 1/4 accent', 'D4 1/4 1/4']);
+});
+
+test('a hairpin holds from its start to its stop, after its last note', () => {
+  expect(notesOf(tune('!<(!C D!<)! E'))).toEqual([
+    'C4 0 1/4 crescendo',
+    'D4 1/4 1/4 crescendo',
+    'E4 1/2 1/4',
+  ]);
+});
