@@ -1,3 +1,4 @@
+import { callerGroup } from '../caller-group.ts';
 import type { Reply } from '../json.ts';
 import type { RouteRequest, Routes } from '../routes.ts';
 import { readEntry, readKey } from './planet-input.ts';
@@ -44,12 +45,12 @@ function remove(parts: PlanetParts, request: RouteRequest): Reply {
   return DONE;
 }
 
-// Each IP address counts once per project, so one person can't hide a project alone.
+// Each caller counts once per project, so one person can't hide a project alone. One IPv6 network is one caller.
 function report(parts: PlanetParts, request: RouteRequest): Reply {
   if (!parts.mayReport(request.callerAddress)) return TOO_MANY;
   const id = idOf(request);
   if (findVisibleProject(parts.database, id) === undefined) return NOT_FOUND;
-  const reports = addReport(parts.database, id, hashText(request.callerAddress));
+  const reports = addReport(parts.database, id, hashText(callerGroup(request.callerAddress)));
   if (reports >= HIDE_AFTER_REPORTS) setHidden(parts.database, id, true);
   return DONE;
 }

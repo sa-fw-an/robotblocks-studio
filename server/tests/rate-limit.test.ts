@@ -33,3 +33,11 @@ test('a caller with no call in the window is forgotten', () => {
 
   expect([...callTimes.keys()]).toEqual(['10.0.0.2']);
 });
+
+test('addresses in one IPv6 /64 share one limit', () => {
+  const isAllowed = makeRateLimit({ most: 1, windowMs: 60_000 }, () => 0);
+  isAllowed('2001:db8:1:2::1');
+
+  expect(isAllowed('2001:db8:1:2::99')).toBe(false);
+  expect(isAllowed('2001:db8:1:3::1')).toBe(true);
+});

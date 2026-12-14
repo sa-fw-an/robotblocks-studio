@@ -96,6 +96,18 @@ test('one person reporting many times counts once', async () => {
   expect(project.status).toBe(200);
 });
 
+test('reports from addresses in one IPv6 /64 count once', async () => {
+  const routes = startPlanet();
+  const { id } = await publish(routes);
+
+  for (const ip of ['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:db8:1:2::3']) {
+    await call(routes, `POST /planet/report?id=${id}`, undefined, ip);
+  }
+  const project = await call(routes, `GET /planet/project?id=${id}`);
+
+  expect(project.status).toBe(200);
+});
+
 test('one IP address can report 20 times an hour, then gets 429', async () => {
   const routes = startPlanet();
   const { id } = await publish(routes);
