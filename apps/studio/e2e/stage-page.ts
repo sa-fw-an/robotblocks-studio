@@ -77,14 +77,28 @@ export function readRecording(page: Page): Promise<Recording> {
   });
 }
 
+// The stage has three canvases, bottom to top: backdrop, drawing, sprites.
+const BACKDROP_CANVAS = 0;
+const DRAWING_CANVAS = 1;
+const SPRITE_CANVAS = 2;
+
 function stageCanvases(page: Page): Locator {
   return page.getByRole('img', { name: 'The stage picture' }).locator('canvas');
 }
 
-/** How many pixels of the drawing differ from its top-left corner, which is background. */
+/** How many pixels of the drawing differ from its top-left corner, which is empty. */
 export function countDrawnPixels(page: Page): Promise<number> {
+  return countPixelsUnlikeCorner(page, DRAWING_CANVAS);
+}
+
+/** How many pixels of the backdrop (background and grids) differ from its top-left corner. */
+export function countBackdropPixels(page: Page): Promise<number> {
+  return countPixelsUnlikeCorner(page, BACKDROP_CANVAS);
+}
+
+function countPixelsUnlikeCorner(page: Page, canvasIndex: number): Promise<number> {
   return stageCanvases(page)
-    .first()
+    .nth(canvasIndex)
     .evaluate((canvas: HTMLCanvasElement) => {
       const context = canvas.getContext('2d');
       if (context === null) return 0;
@@ -103,7 +117,7 @@ export function countDrawnPixels(page: Page): Promise<number> {
 /** How far down the stage the turtles are, from 0 (top) to 1 (bottom): the middle of every sprite pixel. */
 export function spriteHeightShare(page: Page): Promise<number> {
   return stageCanvases(page)
-    .nth(1)
+    .nth(SPRITE_CANVAS)
     .evaluate((canvas: HTMLCanvasElement) => {
       const context = canvas.getContext('2d');
       if (context === null) return -1;
