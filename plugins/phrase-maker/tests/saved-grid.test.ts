@@ -28,7 +28,7 @@ const T1: GridPlace = { project: 'p1', from: 't1' };
 const T2: GridPlace = { project: 'p1', from: 't2' };
 
 function keep(place: GridPlace, grid: Grid) {
-  return gridToSave(undefined, place, grid);
+  return gridToSave(undefined, place, grid, SETUP);
 }
 
 test('kept cells come back when the same tool block opens the window again', () => {
@@ -40,7 +40,7 @@ test('cells kept from another tool block are not used', () => {
 });
 
 test('each tool block keeps its own grid, so opening another one does not lose it', () => {
-  const both = gridToSave(keep(T1, MARKED), T2, SETUP);
+  const both = gridToSave(keep(T1, MARKED), T2, SETUP, SETUP);
 
   expect(restoreGrid(both, T1, SETUP)).toEqual(MARKED);
 });
@@ -52,7 +52,7 @@ test('a tool block with the same name in another project does not get the grid',
 test('only the newest 20 grids are kept', () => {
   let saved = keep({ project: 'p1', from: 'b0' }, MARKED);
   for (let block = 1; block <= 20; block += 1) {
-    saved = gridToSave(saved, { project: 'p1', from: `b${block}` }, MARKED);
+    saved = gridToSave(saved, { project: 'p1', from: `b${block}` }, MARKED, SETUP);
   }
 
   expect(restoreGrid(saved, { project: 'p1', from: 'b0' }, SETUP)).toBe(SETUP);
@@ -78,6 +78,12 @@ test('a kept mark on a row the tool block no longer has is dropped, and the rest
   expect(restored.columns[0]?.lyric).toBe('twin');
 });
 
+test("when the tool block's note values have changed, the kept grid is not used", () => {
+  const halves: Grid = { ...SETUP, columns: [{ value: makeFraction(1, 2), marked: [] }] };
+
+  expect(restoreGrid(keep(T1, MARKED), T1, halves)).toBe(halves);
+});
+
 test('a cell marked twice in the kept data comes back marked once', () => {
   const kept = keep(T1, { ...SETUP, columns: [{ value: QUARTER, marked: [0, 0] }] });
 
@@ -87,6 +93,7 @@ test('a cell marked twice in the kept data comes back marked once', () => {
 test('kept data that is not a grid gives the setup', () => {
   const noColumns = {
     ...T1,
+    setupValues: ['1/4', '1/4'],
     rows: ['pitch:sol:4', 'drum:snare'],
     hasLyrics: false,
     columns: [],
