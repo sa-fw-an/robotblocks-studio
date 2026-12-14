@@ -58,6 +58,7 @@ const TOOL_RULES: Record<string, BlockRule> = {
   arpeggiomatrix: { name: 'arpeggio.arpeggio', slots: ['columns'], mouths: ['do'] },
   // The old block has no bars; its tool, like ours, opens with 4 bars of 4 beats.
   chordbuilder: { name: 'chord-builder.chord-builder', mouths: ['do'] },
+  legobricks: { name: 'lego-scanner.lego-scanner', mouths: ['do'] },
 };
 
 // Sensors, microphone, media and camera. The old keyboard gives a key code, like our key-code.

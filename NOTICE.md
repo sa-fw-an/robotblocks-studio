@@ -74,6 +74,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/tempo-tool/` | `js/widgets/tempo.js` |
 | `plugins/timbre/` | `js/widgets/timbre.js` |
 | `plugins/tour/slides.ts` | `HELPCONTENT` in `js/turtledefs.js` (told in our words) |
+| `plugins/turtle/curves.ts` | `_estimateBezierSteps` in `js/turtle-painter.js` (the bezier step count) |
 | `plugins/turtle/pen-color-part.ts` | `GetColorComponentBlock` in `js/blocks/SensorsBlocks.js` |
 | `server/routes/planet*.ts` (the ideas: a secret owner key kept in the browser instead of accounts, a thumbnail with each project, tags, and remixes that record their source) | `planet/js/ServerInterface.js`, `planet/js/Publisher.js` |
 

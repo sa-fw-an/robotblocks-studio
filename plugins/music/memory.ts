@@ -134,6 +134,9 @@ export type MusicThreadMemory = {
   wholeNotesPlayed: Fraction;
   // Null until the first note, which starts it at the thread's own time.
   stretch: TempoStretch | null;
+  // The beat of the bar and the bar the latest note or rest started on, for the Status tool, as `beat-count` and `bar-count` count them.
+  beat: Fraction;
+  bar: number;
   // How long the music before bar 1 is, in whole notes, from `pickup`.
   pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
@@ -236,6 +239,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   thread: {
     wholeNotesPlayed: { top: 0, bottom: 1 },
     stretch: null,
+    beat: { top: 1, bottom: 1 },
+    bar: 1,
     pickup: { top: 0, bottom: 1 },
     tempo: null,
     meter: null,
@@ -307,6 +312,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'instrument',
     'volume',
     'wholeNotesPlayed',
+    'beat',
+    'bar',
     'lastPitch',
     'sounding',
   ],

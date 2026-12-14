@@ -26,7 +26,7 @@ export default defineBlock({
     const from = poseOf(turtle);
     const moves = arcMoves(turtle.heading, angle, radius);
     turtle.heading = normalHeading(turtle.heading + angle);
-    moveTurtle(ctx, turtle, moves);
+    moveTurtle(ctx, turtle, moves, angle);
     sendMoved(ctx, from, { kind: 'arc', angle, radius });
   },
 });

@@ -1,6 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
 import memory from '../memory';
+import { drawAfterNoteMoves } from '../note-steps';
 import { findTurtle, penOf } from '../turtles';
 
 const FEWEST_CORNERS = 3;
@@ -20,20 +21,18 @@ export default defineBlock({
   *run(ctx) {
     const modes = ctx.memory(memory);
     // A fill inside a fill adds to the outer shape.
-    if (modes.fillPoints !== null) return yield* ctx.runMouth('do');
-    modes.fillPoints = [];
+    if (modes.fillParts !== null) return yield* ctx.runMouth('do');
+    modes.fillParts = [];
     const signal = yield* ctx.runMouth('do');
-    const corners = modes.fillPoints;
-    modes.fillPoints = null;
-    // With the pen up nothing was drawn, so there is nothing to fill.
-    if (corners.length < FEWEST_CORNERS) return signal;
-    const { color, translucency } = penOf(findTurtle(ctx));
-    ctx.service<StageService>('stage').draw(ctx.now(), {
-      kind: 'fill',
-      points: corners,
-      color,
-      translucency,
-    });
+    // A part with fewer corners is only a line, so there is nothing to fill.
+    const parts = modes.fillParts.filter((part) => part.length >= FEWEST_CORNERS);
+    modes.fillParts = null;
+    if (parts.length === 0) return signal;
+    const turtle = findTurtle(ctx);
+    const { color, translucency } = penOf(turtle);
+    const fill = { kind: 'fill', parts, color, translucency, owner: turtle.stack } as const;
+    // Inside a note the outline grows across the note, so the shape is filled once it is whole.
+    if (!drawAfterNoteMoves(ctx, fill)) ctx.service<StageService>('stage').draw(ctx.now(), fill);
     return signal;
   },
 });

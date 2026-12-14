@@ -4,7 +4,7 @@ import { colorToCss } from '../color-model';
 import { AXIS_COLOR } from '../colors';
 import { paintBackdrop } from '../paint-backdrop';
 import { paintDrawing, setStageUnits } from '../paint-drawing';
-import { paintSprites } from '../paint-sprites';
+import { paintSpritesOnTop } from '../paint-sprites';
 import type { StageDrawing, StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 
@@ -66,7 +66,12 @@ test('a line is stroked through its points in its pen colour, size and transluce
 
 test('"fill around an open shape": the shape is closed from the last point to the first', () => {
   const context = makeFakeContext();
-  const drawing: StageDrawing = { kind: 'fill', points: SQUARE, color: PEN.color, translucency: 0 };
+  const drawing: StageDrawing = {
+    kind: 'fill',
+    parts: [SQUARE],
+    color: PEN.color,
+    translucency: 0,
+  };
 
   paintDrawing(context, drawing);
 
@@ -79,6 +84,23 @@ test('"fill around an open shape": the shape is closed from the last point to th
     'fill',
   ]);
   expect(context.fillStyle).toBe(colorToCss(PEN.color));
+});
+
+test('a fill of two parts is one path, each part closed, filled once', () => {
+  const context = makeFakeContext();
+  const drawing: StageDrawing = {
+    kind: 'fill',
+    parts: [SQUARE, SQUARE],
+    color: PEN.color,
+    translucency: 0,
+  };
+
+  paintDrawing(context, drawing);
+
+  const names = callNames(context);
+  expect(names.filter((name) => name === 'beginPath')).toHaveLength(1);
+  expect(names.filter((name) => name === 'closePath')).toHaveLength(2);
+  expect(names.filter((name) => name === 'fill')).toHaveLength(1);
 });
 
 test('text is written at its point, turned to its heading, the right way up', () => {
@@ -164,7 +186,7 @@ test('a sprite is drawn at its point, turned to its heading, keeping its picture
   };
   const image = new Image();
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), {
+  paintSpritesOnTop(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), {
     runTime: 0,
     isMotionReduced: false,
   });
@@ -183,7 +205,7 @@ test('a sprite whose picture has not loaded yet is skipped', () => {
     layer: 'actor',
   };
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => undefined, {
+  paintSpritesOnTop(frame, [{ sprite, shownAt: 0 }], () => undefined, {
     runTime: 0,
     isMotionReduced: false,
   });

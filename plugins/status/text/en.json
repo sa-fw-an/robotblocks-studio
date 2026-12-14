@@ -19,6 +19,8 @@
       "instrument": "Instrument",
       "volume": "Volume",
       "wholeNotesPlayed": "Whole notes played",
+      "beat": "Beat",
+      "bar": "Bar",
       "lastPitch": "Last pitch"
     },
     "turtle": {

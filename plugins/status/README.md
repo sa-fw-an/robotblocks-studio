@@ -16,8 +16,8 @@ value the blocks inside the status block pick.
 - The blocks inside the status block pick the columns: each `logic.print` there adds a
   column for the value block plugged into it. A `logic.get` shows that variable; `turtle.x`,
   `turtle.y` and `turtle.heading` show where the thread's turtle is; `music.current-pitch`,
-  `music.whole-notes-played`, `music.current-meter`, `music.tempo` and `music.key` show music's
-  fields. A value block shows the status field of its own full name, so any plugin can add one.
+  `music.whole-notes-played`, `music.current-meter`, `music.beat-count`, `music.bar-count`,
+  `music.tempo` and `music.key` show music's fields. A value block shows the status field of its own full name, so any plugin can add one.
   Changes to these blocks show at once, even while the tool is open.
 - With none picked, the columns are every field any running thread shows, like `music.tempo`,
   but `music.sounding`, which only the Harmony row reads.

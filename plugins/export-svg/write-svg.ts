@@ -54,9 +54,9 @@ function writeDrawing(drawing: StageDrawing, middle: StagePoint, toCss: ColorToC
       return `<polyline points="${points}" fill="none" ${stroke} ${ends}${opacityOf(translucency)}/>`;
     }
     case 'fill': {
-      const points = writePoints(drawing.points, middle);
+      const path = drawing.parts.map((part) => `M ${writePoints(part, middle)} Z`).join(' ');
       const opacity = opacityOf(drawing.translucency);
-      return `<polygon points="${points}" fill="${toCss(drawing.color)}"${opacity}/>`;
+      return `<path d="${path}" fill="${toCss(drawing.color)}"${opacity}/>`;
     }
     case 'text': {
       const [x, y] = toSvgPoint(drawing.at, middle);

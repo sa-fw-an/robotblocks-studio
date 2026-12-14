@@ -19,8 +19,12 @@ export class FakeFailure extends Error {
   }
 }
 
-/** The run, as all threads see it: one stage and one shared memory per plugin. */
-export type FakeRun = { stage: FakeStage; shared: Map<PluginMemory, PlainObject> };
+/** The run, as all threads see it: one stage, one shared memory per plugin, and whether music is building a note. */
+export type FakeRun = {
+  stage: FakeStage;
+  shared: Map<PluginMemory, PlainObject>;
+  isInNote: boolean;
+};
 
 /** One thread in the fake run. A test sets `now` and what its mouths run. */
 export type FakeThread = {
@@ -34,7 +38,13 @@ export type FakeThread = {
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
-  return { stage, shared: new Map() };
+  return { stage, shared: new Map(), isInNote: false };
+}
+
+// Music's `music.notes` as a turtle block asks it: only whether a note is being built.
+function fakeService(run: FakeRun, name: string): object {
+  if (name === 'music.notes') return { isBuilding: () => run.isInNote };
+  return run.stage;
 }
 
 function notInThisFake(what: string): never {
@@ -97,7 +107,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
   const ctx: BlockCtx = {
     ...memoryParts(run, stack),
     now: () => thread.now,
-    service: () => run.stage as never,
+    service: (name) => fakeService(run, name) as never,
     runMouth: () => runFakeMouth(thread),
     fail: (code: string) => {
       throw new FakeFailure(code);
