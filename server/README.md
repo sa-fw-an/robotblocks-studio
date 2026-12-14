@@ -1,6 +1,6 @@
 # Server
 
-A small local server for the plugins that need one, like sharing projects or asking an AI model. The app works without it: those plugins switch off when no server answers.
+A small local server for the plugins that need one, like sharing projects or asking an AI model. The app works without it: those plugins switch off when no server answers. How a plugin finds the server and switches off: [server-backed-plugins.md](../handbook/server-backed-plugins.md).
 
 It is plain Node and TypeScript. It uses only Node's built-in parts (`node:http` and friends), never a library. Node runs the `.ts` files as they are, by stripping the types.
 

@@ -52,7 +52,8 @@
     "mic",
     "camera",
     "program-blocks",
-    "tour"
+    "tour",
+    "server-check"
   ],
   "blocks": {},
   "settings": {}

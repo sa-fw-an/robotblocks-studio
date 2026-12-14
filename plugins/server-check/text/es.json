@@ -1,0 +1,9 @@
+{
+  "title": "Comprobar el servidor",
+  "description": "Pregunta al servidor compartido qué ofrece, para que los complementos que lo necesitan se apaguen y digan por qué.",
+  "whyOff": {
+    "noAddress": "No hay ningún servidor. Escribe su dirección en Ajustes, en General.",
+    "noAnswer": "El servidor no responde. Comprueba que está en marcha y que su dirección en Ajustes es correcta.",
+    "featureOff": "El servidor responde, pero esta parte no está preparada."
+  }
+}
