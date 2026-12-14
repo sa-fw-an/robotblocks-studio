@@ -40,14 +40,18 @@ AI_REASONING_EFFORT=none
 - `ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`rate-limit.ts`), or
   gets 429 `too-many`; a caller quiet for a minute is forgotten. Behind a proxy, set `TRUST_PROXY`,
   or everyone shares one limit; a body with a field missing or too long gets 400 `bad-request`; a provider's
-  problem gets 502 with its safe word.
+  problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
+  can't read, the model is asked once more, told what was wrong; still wrong is 502 `bad-answer`.
+- `abc-check.ts`: what the app's ABC reader can read: a meter like `M:4/4` or `M:C`, a `K:` key
+  line, notes after it, and only the marks ABC uses. A sharp written `#` or a flat written as a
+  letter `b`, like `Bb`, is a problem to send back.
 
 Its routes, one for each AI tool (`*-tool.ts`):
 
 | Route | Body | Answer |
 | --- | --- | --- |
 | `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
-| `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, with a `K:` line; else 502 `bad-answer` |
+| `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`; else 502 `bad-answer` |
 | `POST /ai/reflect` | `{ outline, messages, isEnding }`: the project, the talk so far (up to 8 messages, mentor and learner by turns, mentor first, none blank) and whether to sum up | `{ answer }`: the mentor's next question, or the summary |
 
 The server keeps nothing of a talk: the app sends the whole talk each time.

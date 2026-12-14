@@ -81,3 +81,44 @@ test("a provider's problem gets 502 with only its safe word", async () => {
 
   expect(reply).toEqual({ status: 502, body: { error: 'bad-key' } });
 });
+
+// A tool that needs the model to say "fine".
+const NEEDS_FINE: AiTool = {
+  toRequest: () => ({
+    system: 'Say fine.',
+    messages: [{ role: 'user', text: 'Hi' }],
+    maxTokens: 10,
+  }),
+  toReply: (text) =>
+    text === 'fine' ? { status: 200, body: { answer: text } } : { problem: 'it must say fine' },
+};
+
+function providerSaysInTurn(texts: string[]) {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
+    Promise.resolve(Response.json({ choices: [{ message: { content: texts.shift() ?? '' } }] })),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
+
+test('an answer the tool cannot use is sent back once with its problem, and the fixed one is replied', async () => {
+  const fetchFake = providerSaysInTurn(['broken', 'fine']);
+  const route = makeAiRoute(CONFIG, () => true, NEEDS_FINE);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 200, body: { answer: 'fine' } });
+  const second = fetchFake.mock.calls[1]?.[1].body;
+  expect(typeof second === 'string' ? second : '').toContain('it must say fine');
+});
+
+test('an answer still broken after the second ask is a bad answer', async () => {
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+  const fetchFake = providerSaysInTurn(['broken', 'still broken']);
+  const route = makeAiRoute(CONFIG, () => true, NEEDS_FINE);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 502, body: { error: 'bad-answer' } });
+  expect(fetchFake).toHaveBeenCalledTimes(2);
+});

@@ -45,7 +45,8 @@ Settings › Tools… opens each tool too.
 
 - **The wish:** what tune to make, like "a happy tune in C", up to 300 characters, sent to
   `/ai/tune`. The server asks the model for a tune in ABC notation (plain text sheet music) of one
-  voice and single notes, and checks it lightly: from its `X:` line, with a `K:` key line.
+  voice and single notes, and checks the app's ABC reader can read it; if not, it asks the model once
+  more with what was wrong.
 - **The tune** shows as ABC text in a box a keyboard can reach and scroll.
 - **Add to project** (`tune-song.ts`) reads the tune with the ABC reader Import Music has, from the
   `import-abc` plugin (`listReaders`), then adds it with the `import-song` service's `addSong`: one
