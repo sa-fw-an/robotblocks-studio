@@ -33,6 +33,10 @@ is not paced, so a drawing made in a `repeat` still appears at once.
 `random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
 with low 10 and high 0 still gives 10.
 
+`random` picks a whole number between its two numbers, so 1.5 to 3.5 gives 2 or 3; with no
+whole number between them, like 2.2 and 2.8, it gives the lower one. `repeat` counts only whole
+passes: `repeat 2.5` runs twice, and any number below 1 runs no times.
+
 Variable names match whatever their case and outer spaces. Any name works, like
 `constructor`, except `__proto__`, which `set` stops with a kind message.
 
