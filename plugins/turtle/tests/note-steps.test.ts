@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import bezier from '../blocks/bezier';
 import clear from '../blocks/clear';
 import fill from '../blocks/fill';
 import forward from '../blocks/forward';
@@ -157,4 +158,17 @@ test('right 360 inside a note spins the turtle once round, not standing still', 
   );
   expect(headings[9]).toBeCloseTo(180);
   expect(headings.at(-1)).toBe(0);
+});
+
+test('bezier inside a note turns the turtle along the curve, not all at once', () => {
+  const { run, thread } = startInNote();
+
+  runBlock(bezier, thread, { x: 140, y: 0 });
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  const headings = run.stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' ? [booking.sprite.heading] : [],
+  );
+  const last = headings.at(-1) ?? 0;
+  expect(headings[0]).not.toBeCloseTo(last);
 });

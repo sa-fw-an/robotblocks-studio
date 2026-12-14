@@ -44,7 +44,8 @@ the note. Each share is drawn in pieces about 50 ms apart (at most 64). Each pie
 from its start up to where the turtle has got to as a growing line, which takes the place of the one
 before, and the last piece books the whole line, so the picture and the SVG end with one line per
 move. Each piece also moves the turtle's picture along; a turn turns it a little each piece:
-`right` and `left` all the way, so `right 360` spins once, and `set-heading` the short way round. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
+`right` and `left` all the way, so `right 360` spins once, and `set-heading` the short way round. An `arc` turns with its angle, and a `bezier` turns to its
+new heading the short way round, as the turtle goes along. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
 from the other side, where the turtle's picture jumps (`travel.ts`).
 
 A `fill` inside a note fills its shape when the last move kept before it ends, once the outline is
