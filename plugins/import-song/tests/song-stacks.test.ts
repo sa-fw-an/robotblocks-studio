@@ -1,59 +1,7 @@
-import { readFraction } from '@rbs/plugin-api';
-import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { NewBlock } from '../../tools/services';
-import type { ImportedNote, ImportedPart, ImportedSong, SongChange } from '../services';
+import type { ImportedNote, ImportedSong, SongChange } from '../services';
 import { songStacks } from '../song-stacks';
-
-const SHARP_NAMES = ['do', 'do#', 're', 're#', 'mi', 'fa', 'fa#', 'sol', 'sol#', 'la', 'la#', 'ti'];
-const C4 = 60;
-const E4 = 64;
-const G4 = 67;
-
-// A stand-in for music's spelling: sharps, and the key's tonic after the name, so a test sees which key spelled it.
-function spellPitch(semitones: number, key: { tonic: string }) {
-  const name = `${SHARP_NAMES[semitones % 12] ?? ''}${key.tonic === 'C' ? '' : ` in ${key.tonic}`}`;
-  return { name, octave: Math.floor(semitones / 12) };
-}
-
-function time(text: string): Fraction {
-  const fraction = readFraction(text);
-  if (fraction === undefined) throw new Error(`${text} is not a fraction`);
-  return fraction;
-}
-
-function note(key: number, start: string, length: string): ImportedNote {
-  return { key, start: time(start), length: time(length) };
-}
-
-function part(notes: ImportedNote[], more: Partial<ImportedPart> = {}): ImportedPart {
-  return { name: '', instrument: 'sound.piano', isDrums: false, notes, ...more };
-}
-
-// A pitch `{ name: 'do', octave: 4 }` reads as `do 4`.
-function slotText(value: ProjectSlotValue): string {
-  if (typeof value === 'string' || typeof value === 'number') return String(value);
-  if (typeof value !== 'object' || value === null) return '';
-  return Object.values(value)
-    .map((part) => JSON.stringify(part).replaceAll('"', ''))
-    .join(' ');
-}
-
-// Each block as a line, its slot values after its name, the blocks in its mouths indented below it.
-function outline(block: NewBlock, indent = ''): string[] {
-  const slots = Object.values(block.slots ?? {}).map(slotText);
-  const line = `${indent}${[block.name, ...slots].join(' ')}`;
-  const inside = Object.values(block.inside ?? {}).flat();
-  return [line, ...inside.flatMap((child) => outline(child, `${indent}  `))];
-}
-
-// The blocks inside the instrument of the first part's stack.
-function playedBlocks(song: ImportedSong): string[] {
-  const stack = songStacks(song, spellPitch)[0]?.stacks[0];
-  if (stack === undefined) return [];
-  const instrument = stack.inside?.do?.find((block) => block.name === 'music.set-instrument');
-  return (instrument?.inside?.do ?? []).flatMap((block) => outline(block));
-}
+import { C4, E4, G4, note, outline, part, playedBlocks, spellPitch, time } from './song-outline';
 
 test('notes one after another each become a note holding its pitch', () => {
   const song = { changes: [], parts: [part([note(C4, '0', '1/4'), note(E4, '1/4', '1/2')])] };
@@ -246,82 +194,6 @@ test('a change between two notes goes before the second', () => {
     'music.set-tempo 60 1/4',
     'music.note 1/4',
     '  music.pitch mi 4',
-  ]);
-});
-
-test('staccato notes next to each other play inside one staccato block', () => {
-  const short = [note(C4, '0', '1/4'), note(E4, '1/4', '1/4')].map((each) => ({
-    ...each,
-    isStaccato: true,
-  }));
-  const song = { changes: [], parts: [part([...short, note(G4, '1/2', '1/4')])] };
-
-  expect(playedBlocks(song)).toEqual([
-    'music.staccato',
-    '  music.note 1/4',
-    '    music.pitch do 4',
-    '  music.note 1/4',
-    '    music.pitch mi 4',
-    'music.note 1/4',
-    '  music.pitch sol 4',
-  ]);
-});
-
-test('notes play inside a set-volume block of their volume, and a rest between them keeps it', () => {
-  const quiet = [note(C4, '0', '1/4'), note(E4, '1/2', '1/4')].map((each) => ({
-    ...each,
-    volume: 30,
-  }));
-  const loud = { ...note(G4, '3/4', '1/4'), volume: 80, isStaccato: true };
-  const song = { changes: [], parts: [part([...quiet, loud])] };
-
-  expect(playedBlocks(song)).toEqual([
-    'music.set-volume 30',
-    '  music.note 1/4',
-    '    music.pitch do 4',
-    '  music.note 1/4',
-    '    music.rest',
-    '  music.note 1/4',
-    '    music.pitch mi 4',
-    'music.set-volume 80',
-    '  music.staccato',
-    '    music.note 1/4',
-    '      music.pitch sol 4',
-  ]);
-});
-
-test('a long note under staccato notes is held whole, not cut short or struck again', () => {
-  const short = [E4, G4, E4 + 1].map((key, index) => ({
-    ...note(key, `${String(index)}/4`, '1/4'),
-    isStaccato: true,
-  }));
-  const song = { changes: [], parts: [part([note(48, '0', '3/4'), ...short])] };
-
-  const blocks = playedBlocks(song);
-
-  expect(blocks.filter((line) => !line.includes('music.pitch'))).toEqual([
-    'music.tie',
-    '  music.note 1/4',
-    '  music.note 1/4',
-    '  music.note 1/4',
-  ]);
-});
-
-test('a new volume under a held note waits for the held note to end', () => {
-  const held = { ...note(C4, '0', '1/2'), volume: 30 };
-  const louder = [note(E4, '1/4', '1/4'), note(G4, '1/2', '1/4')].map((each) => ({
-    ...each,
-    volume: 80,
-  }));
-  const song = { changes: [], parts: [part([held, ...louder])] };
-
-  expect(playedBlocks(song).filter((line) => !line.includes('music.pitch'))).toEqual([
-    'music.set-volume 30',
-    '  music.tie',
-    '    music.note 1/4',
-    '    music.note 1/4',
-    'music.set-volume 80',
-    '  music.note 1/4',
   ]);
 });
 
