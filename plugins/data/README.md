@@ -12,6 +12,7 @@ A heap of values for each stack, and dictionaries of named values.
 How they behave:
 
 - `pop` on an empty heap gives 0, and `get` gives 0 for a missing dictionary or key.
+- Dictionary names match like variable names, whatever their case and spaces.
 - Any dictionary name or key works, like `constructor`, except `__proto__`, which `set`
   stops with a kind message.
 - `index` and `set-entry` count from 1; `index -1` is the last value. A place past the end
