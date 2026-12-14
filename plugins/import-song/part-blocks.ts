@@ -1,6 +1,8 @@
 import type { MusicKeyService } from '../music/services';
 import type { NewBlock } from '../tools/services';
 import type { Key, TimedChange } from './change-blocks';
+import { isSameStyle, styledBlocks, styleOf } from './note-styles';
+import type { NoteStyle } from './note-styles';
 import { findSegments, isHeldAcross, stepNotes } from './part-segments';
 import type { Segment, StepNote } from './part-segments';
 import type { ImportedPart, SongPitch } from './services';
@@ -82,22 +84,37 @@ function changesAt(grid: SongGrid, step: number, isDrums: boolean): NewBlock[] {
     .filter((block) => !isDrums || block.name !== 'music.set-key');
 }
 
-// Notes are gathered into runs that a held note joins. The changes at step 0 are not here:
-// they go first in the stack.
+type StyledSegment = { segment: Segment; style: NoteStyle };
+
+// A tie keeps its style, so a held note is never struck again by a new holder.
+function nextStyle(last: StyledSegment | undefined, segment: Segment): NoteStyle {
+  if (last !== undefined && isHeldAcross(last.segment, segment)) return last.style;
+  return styleOf(segment, last?.style);
+}
+
+// Notes are gathered into runs that a held note joins, and runs into holders of one style; a new
+// style ends the run. The changes at step 0 are not here: they go first in the stack.
 function bodyBlocks(grid: SongGrid, segments: readonly Segment[], isDrums: boolean): NewBlock[] {
   const blocks: NewBlock[] = [];
+  let styled: NewBlock[] = [];
   let run: NewBlock[] = [];
-  let last: Segment | undefined;
+  let last: StyledSegment | undefined;
   for (const segment of segments) {
-    if (last !== undefined && !isHeldAcross(last, segment)) {
-      blocks.push(...runBlocks(run));
+    const style = nextStyle(last, segment);
+    if (last !== undefined && !isSameStyle(last.style, style)) {
+      blocks.push(...styledBlocks(last.style, [...styled, ...runBlocks(run)]));
+      styled = [];
+      run = [];
+    } else if (last !== undefined && !isHeldAcross(last.segment, segment)) {
+      styled.push(...runBlocks(run));
       run = [];
     }
     const changes = segment.from === 0 ? [] : changesAt(grid, segment.from, isDrums);
     run.push(...changes, noteBlock(grid, segment, isDrums));
-    last = segment;
+    last = { segment, style };
   }
-  return [...blocks, ...runBlocks(run)];
+  if (last === undefined) return [];
+  return [...blocks, ...styledBlocks(last.style, [...styled, ...runBlocks(run)])];
 }
 
 // One voice's Start stack: the song's starting tempo, meter and key, then the part's instrument

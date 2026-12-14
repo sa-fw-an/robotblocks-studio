@@ -7,12 +7,15 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
+  Hairpin,
   ImportedNote,
   ImportSongService,
   SongChange,
   WrittenPitch,
 } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
+import { dynamicsVolume, wedgeHairpin } from './note-marks';
+import type { TimedMark } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
@@ -20,7 +23,13 @@ import { childNamed, childNumber, childrenNamed, childText } from './xml-element
 /** What the MusicXML reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
+  | 'writtenPitch'
+  | 'drumOnStaff'
+  | 'drumOf'
+  | 'instrumentOf'
+  | 'playOrder'
+  | 'graceLengths'
+  | 'volumeOf'
 >;
 
 /** What a note sounds: a pitch, or in a drum part a drum and its MIDI key. */
@@ -51,6 +60,13 @@ export type PartReading = {
   // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
   graceTime: Fraction;
   graces: WaitingGraces | undefined;
+  // The volume the measure starts at: the last dynamics mark in time of the measures before.
+  volume: number | undefined;
+  // The dynamics marks of the measure being read, each at its time.
+  volumeMarks: TimedMark<number>[];
+  // The hairpin the measure starts under, and the wedges of the measure being read.
+  hairpin: Hairpin | undefined;
+  hairpinMarks: TimedMark<Hairpin | undefined>[];
   music: MeasureMusic;
 };
 
@@ -134,6 +150,21 @@ function readTempo(reading: PartReading, element: Element): void {
   reading.music.changes.push({ at: reading.at, kind: 'tempo', quartersPerMinute: tempo });
 }
 
+// `<offset>` places a direction this many divisions after (or before) where the measure has got to.
+function directionTime(reading: PartReading, direction: Element): Fraction {
+  const offset = childNumber(direction, 'offset') ?? 0;
+  const shift = wholeNotes(reading, Math.abs(offset));
+  return offset < 0 ? subtractFractions(reading.at, shift) : addFractions(reading.at, shift);
+}
+
+function readDynamics(reading: PartReading, direction: Element): void {
+  const at = directionTime(reading, direction);
+  const volume = dynamicsVolume(direction, reading.tools);
+  if (volume !== undefined) reading.volumeMarks.push({ at, value: volume });
+  const hairpin = wedgeHairpin(direction);
+  if (hairpin !== null) reading.hairpinMarks.push({ at, value: hairpin });
+}
+
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
  * notes before a backup or forward lead to no note, so they are left out. */
 export function readMeasureMark(reading: PartReading, child: Element): void {
@@ -146,4 +177,5 @@ export function readMeasureMark(reading: PartReading, child: Element): void {
   if (child.tagName === 'forward') moveTo(reading, addFractions(reading.at, duration));
   if (child.tagName === 'attributes') readAttributes(reading, child);
   if (child.tagName === 'direction' || child.tagName === 'sound') readTempo(reading, child);
+  if (child.tagName === 'direction') readDynamics(reading, child);
 }

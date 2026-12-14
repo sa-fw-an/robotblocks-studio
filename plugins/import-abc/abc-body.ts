@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { endVoice, playBarLine, startEnding } from './abc-bar-lines';
+import { playDecoration, playStaccato } from './abc-decorations';
 import { playJump, shareJumps } from './abc-jumps';
 import { readVoiceField } from './abc-fields';
 import type { VoiceField } from './abc-fields';
@@ -45,6 +46,10 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
     lastSound: undefined,
     graces: undefined,
     endings: [],
+    volume: undefined,
+    hairpin: undefined,
+    isStaccato: false,
+    isAccented: false,
   };
 }
 
@@ -73,6 +78,8 @@ function playNotes(voice: AbcVoice, token: AbcToken, tools: ReaderTools): void {
   if (token.kind === 'tuplet') startTuplet(voice, token);
   if (token.kind === 'broken') playBroken(voice, token.before, token.after);
   if (token.kind === 'grace') playGrace(voice, token);
+  if (token.kind === 'staccato') playStaccato(voice);
+  if (token.kind === 'decoration') playDecoration(voice, token.name, tools);
 }
 
 function playMarks(voice: AbcVoice, token: AbcToken): void {
