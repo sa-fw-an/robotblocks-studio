@@ -62,6 +62,23 @@ test('each voice is a part named by its V: field, and all start together', () =>
   expect(notesOf(text, 1)).toEqual(['C3 0 1/2']);
 });
 
+test.each([
+  ['treble', 'C4'],
+  ['bass', 'C4'],
+  ['treble-8', 'C3'],
+  ['treble+8', 'C5'],
+  ['bass-8', 'C3'],
+  ['bass+8', 'C5'],
+])('a note written C under clef=%s sounds as %s', (clef, sounds) => {
+  expect(notesOf(`X:1\nL:1/4\nK:C clef=${clef}\nC\n`)).toEqual([`${sounds} 0 1/4`]);
+});
+
+test('an octave clef holds for its voice until a key field changes the clef', () => {
+  const text = 'X:1\nL:1/4\nV:1 clef=treble-8\nK:C\nC [K:C clef=treble+8] D [K:C clef=treble] E\n';
+
+  expect(notesOf(text)).toEqual(['C3 0 1/4', 'D5 1/4 1/4', 'E4 1/2 1/4']);
+});
+
 test('a voice on a percussion clef is a drum part, each note a drum by its staff place', () => {
   const text = 'X:1\nL:1/4\nV:1 clef=perc\nK:C\nF c\n';
   const part = readSongs(text)[0]?.song.parts[0];
