@@ -1,0 +1,9 @@
+{
+  "title": "Code",
+  "description": "Shows your blocks as JavaScript code.",
+  "copy": "Copy code",
+  "copied": "Code copied.",
+  "cantCopy": "The browser didn't let the code be copied.",
+  "noStacks": "No blocks yet. Add some blocks to see their code here.",
+  "cantShow": "the code view can't show this block, or the blocks inside it, yet."
+}

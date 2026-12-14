@@ -141,6 +141,21 @@ example: {
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
 
+## Optional: show it in the Code tool
+
+The Code tool (`plugins/code/`) shows blocks as JavaScript. It writes only the blocks it has a **code shape** for; any other block shows as a `// !` line. To add yours, add an entry to the file for your plugin in `plugins/code/shapes/`, like `turtle-shapes.ts`:
+
+```ts
+'wiggle.pause': {
+  method: 'pause',
+  form: 'call',
+  slots: [{ name: 'seconds', default: 1 }],
+  mouths: [],
+},
+```
+
+List the slots and mouths in the same order, and with the same defaults, as the block. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
+
 ## Released names
 
 Once a block ships, its full name, its slot names and its mouth names never change. Users have projects that use them.
