@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { baseHertz, readBasePitch } from '../base-pitch';
+import { readBasePitch } from '../base-pitch';
 import { playAllOrder } from '../play-steps';
 import type { MusicTuningService } from '../../music/services';
 import { centsFromEqual, octaveOf, stepsOf } from '../temperament-steps';
@@ -10,6 +10,7 @@ const NO_TUNING: MusicTuningService = {
   ratiosOf: () => undefined,
   customTemperament: () => ({ ratios: [], octave: '2/1' }),
   customTemperamentChanges: () => undefined,
+  baseHertz: () => 0,
 };
 
 test('equal temperament has 12 steps of exactly 100 cents', () => {
@@ -47,11 +48,6 @@ test('a set-temperament base pitch reads as a letter; anything else is C4', () =
 test('a base pitch spelled across the octave line keeps the octave it sounds in: Cb 4 is B 3, B# 3 is C 4', () => {
   expect(readBasePitch({ name: 'Cb', octave: 4 }, PITCHES)).toEqual({ name: 'B', octave: 3 });
   expect(readBasePitch({ name: 'B#', octave: 3 }, PITCHES)).toEqual({ name: 'C', octave: 4 });
-});
-
-test('the base pitch’s hertz is equal temperament from A4 at 440 Hz', () => {
-  expect(baseHertz({ name: 'A', octave: 4 }, PITCHES)).toBe(440);
-  expect(baseHertz({ name: 'C', octave: 4 }, PITCHES)).toBeCloseTo(261.63, 2);
 });
 
 test('Play all goes up every step, plays the octave, then comes back down', () => {

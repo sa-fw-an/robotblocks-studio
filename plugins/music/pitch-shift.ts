@@ -10,6 +10,8 @@ export function pitchShiftOf(thread: MusicThreadMemory): number | null {
   for (const change of thread.pitchChanges) {
     // An invert mirrors, scale steps follow the scale, and a set sign depends on the pitch's own sign.
     if (change.kind !== 'semitones' && change.kind !== 'accidental') return null;
+    // Part of a semitone moves by hertz too.
+    if (!Number.isInteger(change.semitones)) return null;
     semitones += change.semitones;
   }
   return semitones;

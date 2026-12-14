@@ -1,6 +1,11 @@
 import type { BlockCtx, MayPause, Value } from '@rbs/plugin-api';
 import { addPitch } from './add-pitch';
-import { edoPitchOfNumber, semitoneOfNumber } from './pitch-numbers';
+import {
+  customOctaveOfNumber,
+  customStepsPerOctave,
+  edoPitchOfNumber,
+  semitoneOfNumber,
+} from './pitch-numbers';
 import { edoStepsPerOctave } from './edo-steps';
 import musicMemory from './memory';
 import { modeOffsets } from './modes';
@@ -50,6 +55,13 @@ export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
     spelling,
     'flat',
   );
+}
+
+/** The octave of the pitch a pitch number names; in a custom temperament of other than 12 steps, of the step it plays. */
+export function octaveOfNumber(ctx: BlockCtx, pitchNumber: number): number {
+  const tuning = tuningForBlock(ctx);
+  if (customStepsPerOctave(tuning) === undefined) return pitchOfNumber(ctx, pitchNumber).octave;
+  return customOctaveOfNumber(pitchNumber, ctx.memory(musicMemory), tuning);
 }
 
 /** A pitch slot's value in semitones from C0; hertz go to the nearest semitone. Stops the thread when it isn't a pitch. */

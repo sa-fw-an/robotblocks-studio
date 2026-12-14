@@ -112,6 +112,16 @@ test('Stop while an instrument loads drops the notes still waiting', async () =>
   expect(events.filter((event) => event.kind === 'start')).toEqual([]);
 });
 
+test('after Stop during a mid-run load, the next run books a loaded note at once', async () => {
+  const { sound, events } = await makeTestSound();
+  sound.registerInstrument(PIANO, { kind: 'synth', synth: 'fm', hz: 262 });
+  sound.play({ ...TONE, instrument: PIANO, channel: 'a', hz: 440, at: 0, length: 1 });
+  sound.silence();
+
+  sound.play({ ...TONE, channel: 'b', hz: 660, at: 0, length: 1 });
+  expect(events.filter((event) => event.kind === 'start')).toHaveLength(1);
+});
+
 test('a preview plays right now on the clock, whatever the run offset, and holds no run', async () => {
   const { sound, events, holds, clock } = await makeTestSound(100);
   sound.registerInstrument(PIANO, { kind: 'synth', synth: 'fm', hz: 262 });
