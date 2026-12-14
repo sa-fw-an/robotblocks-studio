@@ -31,7 +31,7 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
    Both must pass. The browser tests run in CI at step 5, so you don't need to run them here.
 
-3. Make a release branch and set the version in `apps/studio/package.json`. A test checks that saved projects and **Help › About** show the same number.
+3. Make a release branch and change only `version` in `apps/studio/package.json`. Saved projects and **Help › About** read the number from there.
 
    ```sh
    git switch -c release/0.8.8
@@ -52,11 +52,12 @@ Only maintainers make releases. A release is a version number and a git tag on `
    git push origin v0.8.8
    ```
 
-7. Bring `develop` up to date with `main`, so the next round of work starts from the release:
+7. Bring `develop` up to date with `main`, so the next round of work starts from the release. This pushes to `develop` directly, so only a repo admin can do it:
 
    ```sh
    git switch develop
-   git merge main
+   git pull
+   git merge --ff-only origin/main
    git push
    ```
 

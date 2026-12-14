@@ -12,7 +12,7 @@ You need Node 26 and pnpm 10.
 pnpm install     # also sets up the git hooks
 pnpm check       # format, types, lint and unit tests
 pnpm build       # builds the app into apps/studio/dist
-pnpm test:e2e    # opens the built app in Chrome
+pnpm test:e2e    # opens the built app in Google Chrome, which must be installed
 ```
 
 The live app is at <https://rbs.safwansayeed.in>. Each release puts a new version there.
@@ -27,7 +27,7 @@ Commit messages look like `type(scope): summary`, for example `feat(engine): add
 |---|---|
 | type | `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore` |
 | scope | a folder name in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps` |
-| summary | 72 characters or fewer, no full stop at the end |
+| summary | 72 characters or fewer, small first letter, no full stop |
 
 A git hook refuses a commit that breaks these rules.
 

@@ -43,7 +43,7 @@ What needs a person:
 
 - merging pull requests and making releases;
 - renewing the domain, if the app uses one;
-- updating dependencies when they get old.
+- updating dependencies when they get old: `pnpm outdated` lists them. Update a few at a time in a pull request, and run every check and the browser tests.
 
 ## Where to read next
 
