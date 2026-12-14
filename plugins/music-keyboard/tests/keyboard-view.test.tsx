@@ -44,12 +44,13 @@ function pressAQuarterNote(key: string): void {
   fireEvent.pointerUp(pianoKey, { pointerId: 1 });
 }
 
-test('pressing a key plays it, and letting go records it with its length', async () => {
+test('pressing a key sounds it until it is let go, and letting go records it with its length', async () => {
   const record = await showKeyboard();
 
   pressAQuarterNote('do 4');
 
-  expect(record.played).toHaveLength(1);
+  expect(record.held).toHaveLength(1);
+  expect(record.released).toEqual(['music-keyboard/pitch 48']);
   expect(recordedNotes()).toEqual(['do 4 · 1/4']);
   expect(record.unsavedWork).toEqual([true]);
 });
@@ -57,7 +58,6 @@ test('pressing a key plays it, and letting go records it with its length', async
 test('Play plays each recorded note for its length, as the written blocks will', async () => {
   const record = await showKeyboard();
   pressAQuarterNote('do 4');
-  record.played.length = 0;
   vi.useFakeTimers();
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
@@ -74,7 +74,7 @@ test('the computer keys play too, by their place on the keyboard', async () => {
   fireEvent.keyDown(screen.getByRole('group', { name: 'Piano keys' }), { code: 'KeyW' });
 
   expect(screen.getByRole('button', { name: 're♭ 4' }).getAttribute('aria-pressed')).toBe('true');
-  expect(record.played).toHaveLength(1);
+  expect(record.held).toHaveLength(1);
 });
 
 test('Octave up moves every key an octave higher', async () => {
@@ -153,7 +153,7 @@ test('with movable do on, the written pitch plays the hertz the key played', asy
 
   const pitch = asPitch(firstWrittenSlot(record.written)) ?? { name: '', octave: 0 };
   const semitones = movableDoSemitones(pitch) ?? 0;
-  expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
+  expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.held[0]?.hz);
 });
 
 test('in F major the black key below B is named ti flat, as it is written, on the key and in the recording', async () => {
@@ -212,7 +212,7 @@ test('a set-instrument in its mouth is the instrument the keys play', async () =
 
   pressAQuarterNote('do 4');
 
-  expect(record.played[0]?.instrument).toBe('sound.violin');
+  expect(record.held[0]?.instrument).toBe('sound.violin');
 });
 
 test('hertz and drum blocks in its mouth add keys that play their sound', async () => {
@@ -227,7 +227,7 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
 
   expect(extraKeys.querySelectorAll('button')).toHaveLength(2);
   expect(screen.queryByRole('group', { name: 'Piano keys' })).toBeNull();
-  expect(record.played[0]?.hz).toBe(440);
+  expect(record.held[0]?.hz).toBe(440);
   expect(record.hits[0]?.instrument).toBe('drums.snare');
 });
 
