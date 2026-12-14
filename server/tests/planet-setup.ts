@@ -6,8 +6,8 @@ import type { JsonValue, Reply } from '../json.ts';
 import type { Routes } from '../routes.ts';
 import { planet } from '../routes/planet.ts';
 
-/** The smallest project the server takes. */
-export const PROJECT = { format: 1, title: 'Song', stacks: [], blocks: {} };
+/** A tiny "save file": only the two bytes every zip file starts with, which is what the server checks. */
+export const SAVE_FILE = Buffer.from([0x50, 0x4b, 3, 4, 0]).toString('base64');
 
 /** A tiny "picture": only the eight bytes every PNG starts with, which is what the server checks. */
 const PNG_THUMBNAIL = `data:image/png;base64,${Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0]).toString('base64')}`;
@@ -17,7 +17,7 @@ export const ENTRY = {
   title: 'My song',
   description: 'A short tune',
   tags: ['Drums', 'loop'],
-  project: PROJECT,
+  file: SAVE_FILE,
   thumbnail: PNG_THUMBNAIL,
 };
 

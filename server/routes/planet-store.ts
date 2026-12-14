@@ -8,14 +8,14 @@ const DATABASE_FILE = 'planet.sqlite';
 /** How many projects one page of the list holds. */
 export const PAGE_SIZE = 12;
 
-// `tags` is a JSON list of words. `remixed_from` is the id of the project this one was remixed from.
+// `tags` is a JSON list of words. `file` is the save file's bytes. `remixed_from` is the id of the project this one was remixed from.
 const TABLES = `
   CREATE TABLE IF NOT EXISTS projects (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
     description TEXT NOT NULL,
     tags TEXT NOT NULL,
-    project TEXT NOT NULL,
+    file BLOB NOT NULL,
     thumbnail TEXT,
     owner_key_hash TEXT NOT NULL,
     remixed_from TEXT,
@@ -108,7 +108,7 @@ export function addProject(
   const { entry } = added;
   database
     .prepare(
-      `INSERT INTO projects (id, title, description, tags, project, thumbnail, owner_key_hash, remixed_from, created, updated)
+      `INSERT INTO projects (id, title, description, tags, file, thumbnail, owner_key_hash, remixed_from, created, updated)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
@@ -116,7 +116,7 @@ export function addProject(
       entry.title,
       entry.description,
       JSON.stringify(entry.tags),
-      entry.project,
+      entry.file,
       entry.thumbnail,
       added.ownerKeyHash,
       added.remixedFrom,
@@ -154,16 +154,18 @@ export function listProjects(database: DatabaseSync, query: ListQuery): Summary[
   return rows.map(toSummary);
 }
 
-/** A project others can see, with its project JSON text, or undefined when there is none or it is hidden. */
+/** A project others can see, with its save file, or undefined when there is none or it is hidden. */
 export function findVisibleProject(
   database: DatabaseSync,
   id: string,
-): { summary: Summary; project: string } | undefined {
+): { summary: Summary; file: Uint8Array } | undefined {
   const row = database
-    .prepare(`SELECT ${SUMMARY_COLUMNS}, project FROM projects WHERE id = ? AND hidden = 0`)
+    .prepare(`SELECT ${SUMMARY_COLUMNS}, file FROM projects WHERE id = ? AND hidden = 0`)
     .get(id);
   if (row === undefined) return undefined;
-  return { summary: toSummary(row), project: textOf(row, 'project') };
+  const file = row.file;
+  if (!(file instanceof Uint8Array)) throw new Error('Planet column file is not bytes');
+  return { summary: toSummary(row), file };
 }
 
 /** The hash of a project's owner key, hidden or not, or undefined when there is no such project. */
@@ -172,18 +174,18 @@ export function findOwnerKeyHash(database: DatabaseSync, id: string): string | u
   return row === undefined ? undefined : textOf(row, 'owner_key_hash');
 }
 
-/** Puts a new title, description, tags, project and thumbnail in place of the old ones. */
+/** Puts a new title, description, tags, save file and thumbnail in place of the old ones. */
 export function updateProject(database: DatabaseSync, id: string, entry: Entry, now: string): void {
   database
     .prepare(
-      `UPDATE projects SET title = ?, description = ?, tags = ?, project = ?, thumbnail = ?, updated = ?
+      `UPDATE projects SET title = ?, description = ?, tags = ?, file = ?, thumbnail = ?, updated = ?
        WHERE id = ?`,
     )
     .run(
       entry.title,
       entry.description,
       JSON.stringify(entry.tags),
-      entry.project,
+      entry.file,
       entry.thumbnail,
       now,
       id,
