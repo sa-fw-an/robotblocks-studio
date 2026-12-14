@@ -15,6 +15,10 @@ Nothing.
 ## Services it gives
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
+  Previews play at once, outside any run: `playNow` and `hitNow` for a set length, and `holdNow` for a
+  note that sounds until `releaseNow(channel)` lets go of its channel, like a key held down (at
+  most 30 s). Before its instrument has loaded, a held note plays a short 0.5 s preview instead,
+  so a release can never come before the sound.
 - `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export. In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
 - `sound.mic`: the one microphone, shared by the mic blocks and the tuner. `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.
@@ -43,6 +47,7 @@ None yet.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.
 - In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played.
+- What a note or hit plays on each kind of source, and which files a source loads, is in `source-sounds.ts`.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - A note's loudness is its voice's fader level, never the synth's velocity: on the AM and FM synths a velocity also softens the modulator and changes the sound.

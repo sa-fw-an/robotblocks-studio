@@ -31,6 +31,8 @@ function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
     setMasterVolume: () => undefined,
     silence: () => undefined,
     stopInstrument: () => undefined,
+    holdNow: () => undefined,
+    releaseNow: () => undefined,
   };
   return { sound, calls };
 }

@@ -48,6 +48,8 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         hitNow: () => undefined,
         silence: () => undefined,
         stopInstrument: () => undefined,
+        holdNow: () => undefined,
+        releaseNow: () => undefined,
       };
       api.services.provide('sound', sound);
       api.services.provide('sound.render', {
