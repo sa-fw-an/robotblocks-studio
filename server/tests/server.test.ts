@@ -20,6 +20,13 @@ const BROKEN: Feature = {
   makeRoutes: () => ({ 'GET /broken': () => Promise.reject(new Error('broken on purpose')) }),
 };
 
+const WHO: Feature = {
+  name: 'who',
+  makeRoutes: () => ({
+    'GET /who': (request) => Promise.resolve({ status: 200, body: { ip: request.ip } }),
+  }),
+};
+
 const running: Server[] = [];
 
 afterEach(() => {
@@ -82,6 +89,14 @@ test('a route that fails answers 500', async () => {
   const response = await fetch(`${address}/broken`);
 
   expect(response.status).toBe(500);
+});
+
+test("a route gets the caller's IP address", async () => {
+  const address = await startOnFreePort({}, [WHO]);
+
+  const response = await fetch(`${address}/who`);
+
+  expect(await response.text()).toMatch(/127\.0\.0\.1|::1/);
 });
 
 test("the browser's first ask from an allowed page gets the CORS headers", async () => {

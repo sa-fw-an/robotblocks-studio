@@ -44,7 +44,27 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `json.ts` | Reading a JSON body and sending a JSON answer. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `features.ts` | The list of every feature. |
-| `routes/` | One file for each feature, plus `health.ts`. |
+| `rate-limit.ts` | Counts the calls from each IP address in a window of time, for routes anyone can call. |
+| `routes/` | One file for each feature, plus `health.ts`. A bigger feature splits into files that start with its name, like `planet-store.ts`. |
+
+## Planet
+
+Planet shares projects: anyone can publish one, find it, open it and remix it. There are no accounts. Publishing gives back a secret **owner key**; the app keeps it in that browser, and only it can update or delete the project. The server keeps only a hash of the key.
+
+It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DATA_DIR/planet.sqlite`, through Node's built-in `node:sqlite`.
+
+| Route | What |
+|---|---|
+| `POST /planet/publish` | Body: `title`, `description`, `tags` (up to 5 short words), `project` (the project JSON) and `thumbnail` (a small PNG as a data URL, or `null`). Answers 201 `{ id, ownerKey }`. |
+| `POST /planet/remix?id=` | Like publish, for a changed copy of project `id`. The new project records `remixedFrom`. |
+| `GET /planet/projects` | One page of 12, as `{ projects, hasMore }`, without the projects themselves. Query: `text` (words in the title or description), `tag`, `order` (`newest` or `remixed`) and `page`. |
+| `GET /planet/project?id=` | One project, with its `project` JSON. |
+| `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
+| `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
+| `POST /planet/report?id=` | Counts a report, once per IP address. After 3 reports the project is hidden. |
+| `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
+
+Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One IP address may publish 20 times and report 20 times an hour; more answers 429.
 
 ## Add a server feature
 

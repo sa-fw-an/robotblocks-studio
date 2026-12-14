@@ -1,8 +1,8 @@
 import type { Environment } from './config.ts';
 import type { JsonValue, Reply } from './json.ts';
 
-/** What a route gets: the address it was called at, and the body already read as JSON. The body comes from outside: check it. */
-type Request = { url: URL; body: JsonValue | undefined };
+/** What a route gets: the address it was called at, the body already read as JSON, and the caller's IP address. The body comes from outside: check it. */
+export type Request = { url: URL; body: JsonValue | undefined; ip: string };
 
 /** The code that answers one route. */
 export type Handler = (request: Request) => Promise<Reply>;
