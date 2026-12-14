@@ -1,4 +1,4 @@
-import type { BlockCtx, PlainValue, Value } from '@rbs/plugin-api';
+import type { BlockCtx, PlainValue, SlotDefinition, Value } from '@rbs/plugin-api';
 import type { SynthName } from '../sound/services';
 
 /** One sound of the kit: its id, saved in projects, and how loud volume 50 plays it, out of 100. */
@@ -60,6 +60,13 @@ export const ANIMALS: readonly KitSound[] = [
   { id: 'duck' },
 ];
 
+/** A slot naming a drum of the kit, the kick to start with, as the drum blocks have it. */
+export const DRUM_SLOT = {
+  type: 'drums.drum',
+  default: 'kick',
+  pickerOptions: { list: 'drums' },
+} satisfies SlotDefinition;
+
 /** Every sound a `drums.drum` slot can name: drums, then bells, then sound effects, then animals. */
 export const KIT: readonly KitSound[] = [...DRUMS, ...BELLS, ...EFFECTS, ...ANIMALS];
 
@@ -79,12 +86,19 @@ export function instrumentName(sound: KitSound): string {
   return `drums.${sound.id}`;
 }
 
-/** Finds the sound a slot value names in `sounds`, or undefined when it names none. */
+// A name typed or joined by blocks, like ` Hi Hat`, still finds `hi-hat`.
+function idOf(value: PlainValue): PlainValue {
+  if (typeof value !== 'string') return value;
+  return value.trim().toLowerCase().replaceAll(/\s+/g, '-');
+}
+
+/** Finds the sound a slot value names in `sounds`, or undefined when it names none. Case and spaces don't matter. */
 export function findKitSound(
   value: PlainValue,
   sounds: readonly KitSound[] = KIT,
 ): KitSound | undefined {
-  return sounds.find((sound) => sound.id === value);
+  const id = idOf(value);
+  return sounds.find((sound) => sound.id === id);
 }
 
 // A slot also takes a Value block, so a bad name can only be caught when the block runs.

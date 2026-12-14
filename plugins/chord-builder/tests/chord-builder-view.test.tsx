@@ -31,6 +31,17 @@ test('the grid has 4 beats for each bar of the tool block', async () => {
   expect(within(grid).getAllByRole('button')).toHaveLength(12);
 });
 
+test('picking 3 beats a bar gives each bar 3 beats', async () => {
+  await showChordBuilder({ bars: 2 });
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Beats in a bar' }), {
+    target: { value: '3' },
+  });
+
+  const grid = screen.getByRole('table', { name: 'Chord progression' });
+  expect(within(grid).getAllByRole('button')).toHaveLength(6);
+});
+
 test('a set-key block inside the tool block picks the key it starts in', async () => {
   await showChordBuilder({ setup: [SET_KEY_G] });
 
@@ -92,7 +103,12 @@ test('pressing a beat places the picked chord, plays it and keeps it in this bro
   expect(beat(1, 2, 'IV').textContent).toBe('IV');
   expect(record.played).toHaveLength(6);
   expect(record.unsavedWork).toEqual([true]);
-  expect(record.saved.at(-1)).toEqual({ tonic: 'C', mode: 'major', beats: ['', 'IV', '', ''] });
+  expect(record.saved.at(-1)).toEqual({
+    tonic: 'C',
+    mode: 'major',
+    beatsPerBar: 4,
+    beats: ['', 'IV', '', ''],
+  });
 });
 
 test('pressing a beat that holds the picked chord empties it again', async () => {
@@ -120,7 +136,7 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
 
   expect(record.applied).toHaveLength(1);
   expect(record.applied[0]?.label).toBe('chord-builder.steps.makeChords');
-  const [setKey, chord, rest] = record.written[0] ?? [];
+  const [setKey, , chord, rest] = record.written[0] ?? [];
   expect(setKey?.slots).toEqual({ key: 'G', mode: 'major' });
   expect(chord?.inside?.do?.map((pitch) => pitch.slots?.pitch)).toEqual([
     { name: 'G', octave: 4 },
@@ -128,7 +144,7 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
     { name: 'D', octave: 5 },
   ]);
   expect(rest?.inside?.do).toEqual([{ name: 'music.rest' }]);
-  expect(record.written[0]).toHaveLength(5);
+  expect(record.written[0]).toHaveLength(6);
   expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
@@ -185,4 +201,39 @@ test('the key list offers C flat major', async () => {
   await showChordBuilder();
 
   expect(screen.getByRole('option', { name: 'C♭ major' })).toBeDefined();
+});
+
+test('a set-key block in dorian opens the tool in that dorian key, with its chords', async () => {
+  const setKeyDorian = {
+    id: 'k1',
+    block: { name: 'music.set-key', slots: { key: 'D', mode: 'dorian' } },
+  };
+
+  await showChordBuilder({ setup: [setKeyDorian] });
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'dorian D');
+  const chords = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
+    'button',
+  );
+  expect(chords.map((chord) => chord.textContent)).toEqual([
+    'i',
+    'ii',
+    'III',
+    'IV',
+    'v',
+    'vi°',
+    'VII',
+  ]);
+});
+
+test('picking a famous progression fills the beats with its chords and keeps it', async () => {
+  const record = await showChordBuilder({ bars: 1 });
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Famous progressions' }), {
+    target: { value: 'pop' },
+  });
+
+  expect(beat(1, 2, 'V')).toBeDefined();
+  expect(beat(1, 4, 'IV')).toBeDefined();
+  expect(record.saved.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
 });

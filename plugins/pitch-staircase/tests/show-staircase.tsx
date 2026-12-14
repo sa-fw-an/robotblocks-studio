@@ -12,12 +12,13 @@ import { StaircaseView } from '../staircase-view';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
-/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played, and what its window kept. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
@@ -75,12 +76,14 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(record: ToolRecord): ToolWindow {
+function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
     openedFrom: 'tool1',
     mode: 'floating',
     saved: undefined,
     save: () => undefined,
+    savedWork: saved,
+    saveWork: (value) => record.kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -119,10 +122,15 @@ function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService
   });
 }
 
-/** Shows the Pitch Staircase with only its needs as stand-ins, opened from a tool block holding `setup`, in `key`. */
-export async function showStaircase(setup: FoundBlock[] = [], key = F_MAJOR_KEY) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [] };
+/** Shows the Pitch Staircase with only its needs as stand-ins, opened from a tool block holding `setup`, in `key`, with what its window kept before. */
+export async function showStaircase(
+  setup: FoundBlock[] = [],
+  key = F_MAJOR_KEY,
+  saved?: PlainValue,
+) {
+  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [], kept: [] };
   const kernel = await startTool(setup, record, key);
-  render(<StaircaseView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  const toolWindow = fakeWindow(record, saved);
+  render(<StaircaseView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);
   return record;
 }

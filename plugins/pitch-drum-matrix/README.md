@@ -20,8 +20,13 @@ re 4, and the kick drum, snare drum and ride bell.
   plays the pitch, then the drum a quarter of a second later.
 - **Play** goes down the rows, a second each, playing each marked row; the row playing is tinted.
 - **Clear** clears every mark.
-- **Make blocks** writes, for each marked row, `drums.set-drum` with its drum, holding a 1/4
-  `music.note` of its pitch, so the pitch plays as its drum. One edit step: one undo takes it back.
+- The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one
+  matrix for each tool block in each project, the newest 20; `saved-marks.ts`). Closing the
+  tool and opening it again from the same block brings them back, as long as the block's
+  pitches and drums are the same. They are never kept in the project.
+- **Make blocks** writes, for each marked row, `drums.map-pitch-to-drum` with its drum, holding
+  a `music.pitch` of its pitch, so from then on every note of that pitch in the stack plays the
+  drum instead. One edit step: one undo takes it back.
   Each pitch is written in letters spelled for the project's key setting, through music's
   `music.key` service: B♭ in F major, not la♯. A letter sounds the same with movable do on or
   off, so the blocks play the pitch the matrix previewed. The blocks can go anywhere, so the key

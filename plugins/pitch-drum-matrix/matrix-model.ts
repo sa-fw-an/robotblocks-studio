@@ -64,16 +64,12 @@ function spellPitch(pitch: MatrixPitch, speller: PitchSpeller): MatrixPitch {
   return semitones === undefined ? { ...pitch } : speller.key.spellInProjectKey(semitones);
 }
 
-/** For each row with a drum: `set-drum` holding a 1/4 note of the row's pitch, so the pitch plays as its drum. */
+/** For each row with a drum: `map-pitch-to-drum` holding the row's pitch, so from then on every note of that pitch plays its drum. */
 export function matrixBlocks(matrix: Matrix, speller: PitchSpeller): NewBlock[] {
   return matrix.pitches.flatMap((pitch, row) => {
     const drum = matrix.drumOfRow[row];
     if (drum === undefined) return [];
-    const note = {
-      name: 'music.note',
-      slots: { value: '1/4' },
-      inside: { do: [{ name: 'music.pitch', slots: { pitch: spellPitch(pitch, speller) } }] },
-    };
-    return [{ name: 'drums.set-drum', slots: { drum }, inside: { do: [note] } }];
+    const pitchBlock = { name: 'music.pitch', slots: { pitch: spellPitch(pitch, speller) } };
+    return [{ name: 'drums.map-pitch-to-drum', slots: { drum }, inside: { do: [pitchBlock] } }];
   });
 }

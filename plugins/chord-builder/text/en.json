@@ -1,6 +1,6 @@
 {
   "title": "Chord builder",
-  "description": "Place chords by Roman numeral on the beats of a few bars in a major or minor key, hear the progression, and keep it as blocks.",
+  "description": "Place chords by Roman numeral on the beats of a few bars in a major, minor or modal key, like D dorian, hear the progression, and keep it as blocks.",
   "templates": {
     "chord-builder": "chord builder"
   },
@@ -9,12 +9,13 @@
     "slots": {
       "bars": "bars"
     },
-    "help": "Click to open the Chord builder, with this many bars of 4 beats. A set key block inside picks the key it starts in."
+    "help": "Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
   },
   "play": "Play",
   "stop": "Stop",
   "clear": "Clear",
   "makeBlocks": "Make blocks",
+  "beatsPerBar": "Beats in a bar",
   "key": "Key",
   "keys": {
     "major": {
@@ -50,6 +51,87 @@
       "A#": "A♯ minor",
       "Bb": "B♭ minor",
       "B": "B minor"
+    },
+    "dorian": {
+      "C": "C dorian",
+      "C#": "C♯ dorian",
+      "Db": "D♭ dorian",
+      "D": "D dorian",
+      "D#": "D♯ dorian",
+      "Eb": "E♭ dorian",
+      "E": "E dorian",
+      "F": "F dorian",
+      "F#": "F♯ dorian",
+      "G": "G dorian",
+      "G#": "G♯ dorian",
+      "Ab": "A♭ dorian",
+      "A": "A dorian",
+      "Bb": "B♭ dorian",
+      "B": "B dorian"
+    },
+    "phrygian": {
+      "C": "C phrygian",
+      "C#": "C♯ phrygian",
+      "D": "D phrygian",
+      "D#": "D♯ phrygian",
+      "Eb": "E♭ phrygian",
+      "E": "E phrygian",
+      "F": "F phrygian",
+      "F#": "F♯ phrygian",
+      "G": "G phrygian",
+      "G#": "G♯ phrygian",
+      "A": "A phrygian",
+      "A#": "A♯ phrygian",
+      "Bb": "B♭ phrygian",
+      "B": "B phrygian"
+    },
+    "lydian": {
+      "C": "C lydian",
+      "Db": "D♭ lydian",
+      "D": "D lydian",
+      "Eb": "E♭ lydian",
+      "E": "E lydian",
+      "F": "F lydian",
+      "F#": "F♯ lydian",
+      "Gb": "G♭ lydian",
+      "G": "G lydian",
+      "Ab": "A♭ lydian",
+      "A": "A lydian",
+      "Bb": "B♭ lydian",
+      "B": "B lydian",
+      "Cb": "C♭ lydian"
+    },
+    "mixolydian": {
+      "C": "C mixolydian",
+      "C#": "C♯ mixolydian",
+      "Db": "D♭ mixolydian",
+      "D": "D mixolydian",
+      "Eb": "E♭ mixolydian",
+      "E": "E mixolydian",
+      "F": "F mixolydian",
+      "F#": "F♯ mixolydian",
+      "Gb": "G♭ mixolydian",
+      "G": "G mixolydian",
+      "G#": "G♯ mixolydian",
+      "Ab": "A♭ mixolydian",
+      "A": "A mixolydian",
+      "Bb": "B♭ mixolydian",
+      "B": "B mixolydian"
+    },
+    "locrian": {
+      "C": "C locrian",
+      "C#": "C♯ locrian",
+      "D": "D locrian",
+      "D#": "D♯ locrian",
+      "E": "E locrian",
+      "F": "F locrian",
+      "F#": "F♯ locrian",
+      "G": "G locrian",
+      "G#": "G♯ locrian",
+      "A": "A locrian",
+      "A#": "A♯ locrian",
+      "Bb": "B♭ locrian",
+      "B": "B locrian"
     }
   },
   "chords": "Chord to place",
@@ -68,7 +150,24 @@
     "iv": "iv",
     "v": "v",
     "VI": "VI",
-    "VII": "VII"
+    "VII": "VII",
+    "II": "II",
+    "vi°": "vi°",
+    "v°": "v°",
+    "iv°": "iv°",
+    "iii°": "iii°",
+    "i°": "i°",
+    "vii": "vii"
+  },
+  "famous": "Famous progressions",
+  "pickFamous": "Fill with…",
+  "famousProgressions": {
+    "pop": "Pop (I–V–vi–IV)",
+    "twoFiveOne": "Jazz (ii–V–I)",
+    "fifties": "1950s (I–vi–IV–V)",
+    "blues": "Blues cadence (I–IV–I–V)",
+    "canon": "Canon (I–V–vi–iii–IV–I–IV–V)",
+    "modal": "Modal cadence (i–IV–i)"
   },
   "grid": "Chord progression",
   "bar": "Bar",

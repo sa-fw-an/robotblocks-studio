@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { chordInMode, chordNotes } from '../chords';
+import { chordInMode, chordNames, chordNotes } from '../chords';
 import type { Mode } from '../chords';
 
 function semitonesOf(mode: Mode, name: string): number[] {
@@ -51,4 +51,22 @@ test('a chord moves to the other mode on the same step, keeping its name when it
   expect(chordInMode('ii°', 'major')).toBe('ii');
   expect(chordInMode('v', 'major')).toBe('V');
   expect(chordInMode('VII', 'major')).toBe('vii°');
+});
+
+test('the five other church modes name each triad by its kind on its step', () => {
+  expect(chordNames('dorian')).toEqual(['i', 'ii', 'III', 'IV', 'v', 'vi°', 'VII']);
+  expect(chordNames('phrygian')).toEqual(['i', 'II', 'III', 'iv', 'v°', 'VI', 'vii']);
+  expect(chordNames('lydian')).toEqual(['I', 'II', 'iii', 'iv°', 'V', 'vi', 'vii']);
+  expect(chordNames('mixolydian')).toEqual(['I', 'ii', 'iii°', 'IV', 'v', 'vi', 'VII']);
+  expect(chordNames('locrian')).toEqual(['i°', 'II', 'iii', 'iv', 'V', 'VI', 'vii']);
+});
+
+test('in dorian IV is a major triad from the raised sixth, and in lydian iv° diminished from the raised fourth', () => {
+  expect(semitonesOf('dorian', 'IV')).toEqual([5, 9, 12]);
+  expect(semitonesOf('lydian', 'iv°')).toEqual([6, 9, 12]);
+});
+
+test('a chord with no match of its size in the new mode takes the triad on its step', () => {
+  expect(chordInMode('V7', 'dorian')).toBe('v');
+  expect(chordInMode('IV', 'phrygian')).toBe('iv');
 });

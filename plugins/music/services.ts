@@ -1,4 +1,4 @@
-import type { BlockCtx, Change, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
+import type { BlockCtx, Change, Fraction, MayPause, Signal, ThreadId } from '@rbs/plugin-api';
 
 /** What a thread has played so far, as the turtle pitch number, turtle notes played and turtle note value blocks read it. */
 export type PlayedSoFar = {
@@ -15,6 +15,8 @@ export type MusicService = {
   playDrum(ctx: BlockCtx, drum: string): MayPause<void>;
   /** From now on this thread plays each pitch as this drum, or as pitches again when undefined. Gives back the drum it replaced (`set-drum`). */
   setDrumForPitches(ctx: BlockCtx, drum: string | undefined): string | undefined;
+  /** Runs the block's `do` mouth without playing it, and from then on this thread plays each pitch named there as this drum, by instrument name (`map-pitch-to-drum`). */
+  mapPitchesToDrum(ctx: BlockCtx, drum: string): MayPause<Signal | undefined>;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */

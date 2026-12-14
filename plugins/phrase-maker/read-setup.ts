@@ -89,12 +89,28 @@ function readValues(project: Project, block: ProjectBlock): Fraction[] {
     const count = readCount(slots.count);
     return fitIntoValue(repeatValue(count, makeFraction(1, 1)), value);
   }
+  if (block.name === 'logic.repeat') return repeatValues(project, block);
   if (block.name === 'music.tuplet') {
     // Only the note values inside a tuplet count, so its rows are never read.
     const inside = readChain(project, block.inside?.do, { hasDrums: false, hasTurtle: false });
     return fitIntoValue(inside.values, value);
   }
   return [];
+}
+
+// A repeat inside a repeat could make a million notes and freeze the page, so a repeat gives at most this many.
+const MOST_REPEATED_VALUES = 256;
+
+// A repeat plays its mouth `times` times, so its note values come that many times. Rows are only
+// read from the tool block's own mouth, where changing a row writes it back.
+function repeatValues(project: Project, block: ProjectBlock): Fraction[] {
+  const inside = readChain(project, block.inside?.do, { hasDrums: false, hasTurtle: false });
+  const times = readCount(block.slots?.times);
+  const values: Fraction[] = [];
+  for (let pass = 0; pass < times && values.length < MOST_REPEATED_VALUES; pass++) {
+    values.push(...inside.values);
+  }
+  return values.slice(0, MOST_REPEATED_VALUES);
 }
 
 function readChain(project: Project, first: BlockId | undefined, plugins: OptionalPlugins): Setup {
@@ -119,6 +135,25 @@ function defaultRows(hasDrums: boolean): GridRow[] {
     pitch: { name, octave: DEFAULT_OCTAVE },
   }));
   return hasDrums ? [...rows, { kind: 'drum', drum: DEFAULT_DRUM }] : rows;
+}
+
+function instrumentOf(block: ProjectBlock | undefined): string | undefined {
+  const instrument = block?.slots?.instrument;
+  const isSetInstrument = block?.name === 'music.set-instrument';
+  return isSetInstrument && typeof instrument === 'string' ? instrument : undefined;
+}
+
+/** The instrument of the first `set-instrument` in the tool block's mouth, which the preview plays; undefined when there is none. */
+export function readInstrument(
+  project: Project,
+  toolBlock: BlockId | undefined,
+): string | undefined {
+  const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
+  for (let id = top?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
+    const instrument = instrumentOf(project.blocks[id]);
+    if (instrument !== undefined) return instrument;
+  }
+  return undefined;
 }
 
 /** Builds the empty grid from the blocks in the tool block's mouth; the defaults fill what they leave out. */

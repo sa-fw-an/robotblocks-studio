@@ -37,6 +37,16 @@ A tool is a window a user opens from a tool block or the Tools menu.
 
    `toolWindow.openedFrom` is the tool block it was opened from. Each click on a tool block draws the view fresh, so reading it once when the view starts is enough. If the tool has unsaved work, the window asks before it starts again.
 
+To keep work in this browser after the window closes, use `toolWindow`:
+
+- `saveWork(value)` keeps a plain value for the tool block that opened the window, in this
+  project. `savedWork` gives it back when the window opens again from that block. The newest 20
+  are kept. Check `savedWork` before you use it: it may be old or broken. See
+  `plugins/arpeggio/saved-marks.ts`.
+- `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
+
+Neither is ever kept in the project.
+
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
 
 ## Add an item to a block's menu

@@ -31,6 +31,8 @@ function fakeWindow(record: CodeRecord): ToolWindow {
     openedFrom: undefined,
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,

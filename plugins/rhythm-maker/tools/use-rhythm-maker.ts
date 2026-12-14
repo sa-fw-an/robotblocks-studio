@@ -33,7 +33,7 @@ export function useRhythmMaker(api: PluginApi, toolWindow: ToolWindow) {
   const pressPiece = (index: number, ruler: Ruler, piece: number) => {
     preview.stop();
     if (mode !== 'tap') rulers.editRuler(index, changeFor(mode, parts, piece));
-    else if (tapping.tapping?.isListening === true) tapping.tap(ruler.drum);
+    else if (tapping.tapping?.isListening === true) tapping.tap(ruler);
     else tapping.start(ruler, index, piece);
   };
   const playAll = () => {

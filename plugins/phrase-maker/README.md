@@ -7,6 +7,9 @@ The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, 
 - `music.pitch`, `music.hertz` and `drums.play-drum` each add a row;
 - the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row;
 - `music.rhythm` adds its count of columns; `music.tuplet` and `music.simple-tuplet` add tuplet columns;
+- `logic.repeat` with a plain number adds the columns inside it that many times, at most 256
+  columns a repeat, so repeats inside repeats can't freeze the page. Rows come only
+  from the tool block's own mouth, where changing a row writes it back;
 - `logic.print` turns the lyrics row on.
 
 Plugged value blocks are skipped. Without rows or columns, the defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
@@ -23,7 +26,7 @@ Opened from a tool block, adding, changing, removing or sorting a row also chang
 
 The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
 
-The tool window keeps the grid (`app.toolSaved.phrase-maker.grid`) in this browser, one for each tool block in each project, so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. Only the newest 20 grids are kept. When the block's rows have changed since, marks stay on the rows still there (the same pitch, hertz, drum or drawing) and a removed row's marks go, as when the open tool follows its tool block. When the note values the block's rhythms set up have changed, the tool starts from the block again. A kept grid is only in this browser, not in the project: a window that brings cells back has unsaved work, and closing it asks first.
+The tool window keeps the grid in this browser for its tool block (`toolWindow.saveWork`, one for each tool block in each project, the newest 20), so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. When the block's rows have changed since, marks stay on the rows still there (the same pitch, hertz, drum or drawing) and a removed row's marks go, as when the open tool follows its tool block. When the note values the block's rhythms set up have changed, the tool starts from the block again. A kept grid is only in this browser, not in the project. Each tool block keeps its own, so a window that brings cells back has no unsaved work, and closing it does not ask.
 
 The parts, each in its own file:
 
@@ -34,7 +37,7 @@ The parts, each in its own file:
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
 - `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
-- `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
+- `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service). Pitch rows play on the instrument of the first `music.set-instrument` in the tool block's mouth, or the electronic synth without one;
 - `export-grid.ts`: the grid as a small web page;
 - `tools/`: the window's view; `grid-keys.ts` is where the arrow keys move the focus.
 

@@ -17,8 +17,10 @@ async function showPhraseMaker(saved?: PlainValue) {
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
     mode: 'floating',
-    saved,
-    save: (value) => kept.push(value),
+    saved: undefined,
+    save: () => undefined,
+    savedWork: saved,
+    saveWork: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -41,14 +43,15 @@ test('the marked cells are remembered: closing the window and opening it again b
   expect(isMarked('sol 4, note 2')).toBe(false);
 });
 
-test('a window that brings kept cells back has unsaved work, so closing it asks first', async () => {
+// Each tool block keeps its own grid, so a window that brings cells back loses nothing when it closes.
+test('a window that brings kept cells back has no unsaved work, so closing it does not ask', async () => {
   const { kept } = await showPhraseMaker();
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 1' }));
   cleanup();
 
   const { unsavedWork } = await showPhraseMaker(kept.at(-1));
 
-  expect(unsavedWork).toEqual([true]);
+  expect(unsavedWork).toEqual([]);
 });
 
 test('a window with nothing kept starts with no unsaved work', async () => {

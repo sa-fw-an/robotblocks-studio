@@ -35,6 +35,10 @@ function makeFakeMusic(happened: string[]): MusicService {
       drumForPitches = drum;
       return replacedDrum;
     },
+    *mapPitchesToDrum(ctx, drum) {
+      happened.push(`map pitches to ${drum}`);
+      return yield* ctx.runMouth('do');
+    },
     setDrumVolume(_ctx, drum, volume) {
       happened.push(`volume of ${drum} is ${String(volume)}`);
     },
@@ -142,6 +146,8 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
     setMasterVolume: notInThisFake,
     silence: notInThisFake,
     stopInstrument: notInThisFake,
+    holdNow: notInThisFake,
+    releaseNow: notInThisFake,
   };
   return { sound, record };
 }

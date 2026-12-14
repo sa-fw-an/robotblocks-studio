@@ -83,3 +83,28 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes eve
   expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
   expect(record.unsavedWork.at(-1)).toBe(false);
 });
+
+test('the marks are kept: closing the matrix and opening it again from its block brings them back', async () => {
+  const record = await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  cleanup();
+
+  await showMatrix([], undefined, record.kept.at(-1));
+
+  const cell = screen.getByRole('button', { name: 'mi 4, snare drum' });
+  expect(cell.getAttribute('aria-pressed')).toBe('true');
+});
+
+test('kept marks are not used once the block has other drums', async () => {
+  const record = await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  cleanup();
+  const tomOnly = [{ id: 'd1', block: { name: 'drums.play-drum', slots: { drum: 'tom' } } }];
+
+  await showMatrix(tomOnly, undefined, record.kept.at(-1));
+
+  const pressed = screen
+    .getAllByRole('button')
+    .filter((button) => button.getAttribute('aria-pressed') === 'true');
+  expect(pressed).toEqual([]);
+});

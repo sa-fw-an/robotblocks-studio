@@ -1,14 +1,27 @@
+import { makeFraction } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import musicMemory from './memory';
 import type { MusicThreadMemory } from './memory';
 import type { Tuning } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
 import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitch-numbers';
-import { addToNote } from './play-note';
+import { addToNote, emptyNote } from './play-note';
 import { playerForService } from './player';
 import { isThreadSilent } from './stack-sound';
 import type { MusicService } from './services';
 import { tuningOf } from './thread-state';
+
+// The pitches inside go into a note that never plays, as in `define-mode`; adding one maps it instead.
+const mapPitchesToDrum: MusicService['mapPitchesToDrum'] = function* (ctx, drum) {
+  const thread = ctx.memory(musicMemory);
+  const outer = { building: thread.building, mappingDrum: thread.mappingDrum };
+  thread.building = emptyNote(makeFraction(0, 1), ctx.block);
+  thread.mappingDrum = drum;
+  const signal = yield* ctx.runMouth('do');
+  thread.building = outer.building;
+  thread.mappingDrum = outer.mappingDrum;
+  return signal;
+};
 
 // A custom temperament's steps have no names, so its last step is read from the hertz it sounded at.
 function lastPitchNumber(
@@ -36,6 +49,7 @@ export function makeMusicService(api: PluginApi): MusicService {
       thread.drumForPitches = drum ?? null;
       return replaced;
     },
+    mapPitchesToDrum,
     setDrumVolume(ctx, drum, volume) {
       ctx.memory(musicMemory).drumVolumes[drum] = volume;
     },

@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { BEATS_PER_BAR } from './progression';
 import type { Beats } from './progression';
 
 const SCROLL_STYLE: CSSProperties = { overflowX: 'auto', maxWidth: '100%' };
@@ -11,14 +10,17 @@ const SOUNDING_CELL_STYLE: CSSProperties = {
   ...CELL_STYLE,
   background: 'var(--rbs-surface-selected)',
 };
-const BEAT_NUMBERS = Array.from({ length: BEATS_PER_BAR }, (_unused, beat) => beat + 1);
-
 type GridProps = {
   api: PluginApi;
   beats: Beats;
+  beatsPerBar: number;
   soundingBeat: number | undefined;
   placeOnBeat: (beat: number) => void;
 };
+
+function beatNumbers(beatsPerBar: number): number[] {
+  return Array.from({ length: beatsPerBar }, (_unused, beat) => beat + 1);
+}
 
 function cellLabel(api: PluginApi, bar: number, beat: number, chordWords: string): string {
   return api.text
@@ -31,14 +33,14 @@ function cellLabel(api: PluginApi, bar: number, beat: number, chordWords: string
 type BarProps = GridProps & { bar: number };
 
 // One bar: its number, then a button for each of its beats.
-function BarRow({ api, beats, soundingBeat, placeOnBeat, bar }: BarProps): ReactNode {
+function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: BarProps): ReactNode {
   return (
     <tr>
       <th scope="row" style={HEADER_STYLE}>
         {bar + 1}
       </th>
-      {BEAT_NUMBERS.map((number) => {
-        const beat = bar * BEATS_PER_BAR + number - 1;
+      {beatNumbers(beatsPerBar).map((number) => {
+        const beat = bar * beatsPerBar + number - 1;
         const chord = beats[beat];
         const chordWords = api.text.find(chord === undefined ? 'empty' : `chordNames.${chord}`);
         return (
@@ -62,8 +64,8 @@ function BarRow({ api, beats, soundingBeat, placeOnBeat, bar }: BarProps): React
 
 /** The bars, one row each, with a button for each beat showing its chord. Pressing one places the picked chord. */
 export function BeatGrid(props: GridProps): ReactNode {
-  const { api, beats } = props;
-  const bars = Array.from({ length: beats.length / BEATS_PER_BAR }, (_unused, bar) => bar);
+  const { api, beats, beatsPerBar } = props;
+  const bars = Array.from({ length: beats.length / beatsPerBar }, (_unused, bar) => bar);
   return (
     <div style={SCROLL_STYLE}>
       <table aria-label={api.text.find('grid')}>
@@ -72,7 +74,7 @@ export function BeatGrid(props: GridProps): ReactNode {
             <th scope="col" style={HEADER_STYLE}>
               {api.text.find('bar')}
             </th>
-            {BEAT_NUMBERS.map((number) => (
+            {beatNumbers(beatsPerBar).map((number) => (
               <th key={number} scope="col" style={HEADER_STYLE}>
                 {number}
               </th>

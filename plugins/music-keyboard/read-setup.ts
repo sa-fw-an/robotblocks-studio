@@ -41,6 +41,15 @@ function withoutRepeats(keys: readonly ToolKey[]): ToolKey[] {
   });
 }
 
+/** The instrument of the first `set-instrument` in the tool block's mouth, which the keys play; undefined when there is none. */
+export function readInstrument(setup: readonly FoundBlock[]): string | undefined {
+  for (const { block } of setup) {
+    const instrument = block.slots?.instrument;
+    if (block.name === 'music.set-instrument' && typeof instrument === 'string') return instrument;
+  }
+  return undefined;
+}
+
 /** The keys the pitch, hertz and drum blocks in the tool block's mouth ask for: piano keys low to high, then drums, then hertz keys low to high. Each key shows once. */
 export function readKeys(setup: readonly FoundBlock[], pitches: MusicPitchesService): ToolKey[] {
   const read = setup.map(({ block }) => readKey(block, pitches)).filter((key) => key !== undefined);

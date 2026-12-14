@@ -10,7 +10,7 @@ import { spelledPitchWords } from '../pitches';
 import type { PitchWords } from '../pitches';
 import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
-import { readSetup } from '../read-setup';
+import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
 import { gridToSave, restoreGrid } from '../saved-grid';
 import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
@@ -37,6 +37,13 @@ function findOptional(api: PluginApi, sound: SoundService) {
     hasDrums: drums.length > 0,
     hasTurtle: api.services.find('turtle') !== undefined,
   };
+}
+
+// Without a set-instrument in the tool block's mouth, the preview plays music's default instrument.
+const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
+
+function previewInstrument(api: PluginApi, openedFrom: BlockId | undefined): string {
+  return readInstrument(api.program.read(), openedFrom) ?? DEFAULT_INSTRUMENT;
 }
 
 type Sounds = { voice: Voice; tempo: MusicTempoService };
@@ -77,23 +84,12 @@ function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
 
 type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlugins };
 
-// The window keeps the grid shown, so closing and opening it again, or reloading the page, brings it back.
+// The window keeps the grid shown for its tool block, so closing and opening it again, or reloading the page, brings it back.
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
-  const { openedFrom } = toolWindow;
-  const [first] = useState(() => {
-    const project = api.program.read();
-    const place = { project: project.id, from: openedFrom ?? '' };
-    const setup = readSetup(project, openedFrom, optional);
-    const restored = restoreGrid(toolWindow.saved, place, setup);
-    return { place, setup, grid: restored, isRestored: restored !== setup };
-  });
-  const [grid, setGrid] = useState(first.grid);
-  // A kept grid is only in this browser, and only the newest are kept: closing asks first.
+  const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
+  const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
   useEffect(() => {
-    if (first.isRestored) toolWindow.setUnsavedWork(true);
-  }, []);
-  useEffect(() => {
-    toolWindow.save(gridToSave(toolWindow.saved, first.place, grid, first.setup));
+    toolWindow.saveWork(gridToSave(grid, setup));
   }, [grid]);
   return { grid, setGrid };
 }
@@ -136,7 +132,12 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
-  const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
+  const [instrument] = useState(() => previewInstrument(api, toolWindow.openedFrom));
+  const voice = {
+    sound,
+    pitches: api.services.get<MusicPitchesService>('music.pitches'),
+    instrument,
+  };
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
   const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };
