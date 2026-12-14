@@ -71,8 +71,13 @@ async function startStorage(
     onOpenElsewhere: () => {
       parts.otherTab.show();
     },
+    messages: base.kernel.messages,
   });
   await storage.openLastProject();
+  base.setStorage({
+    saveFile: () => storage.saveFile(),
+    readFile: (bytes) => storage.readFile(bytes),
+  });
   void keepLoadedFilesOffline();
   // At start, before any edit, no undo step can still need a file the projects no longer use.
   void storage.cleanUpUnusedFiles();

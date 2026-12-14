@@ -22,6 +22,13 @@ const BROKEN: Feature = {
   makeRoutes: () => ({ 'GET /broken': () => Promise.reject(new Error('broken on purpose')) }),
 };
 
+// Says who the server thinks is calling.
+const WHO: Feature = {
+  name: 'who',
+  makeRoutes: () => ({
+    'GET /who': (request) => Promise.resolve({ status: 200, body: request.callerAddress }),
+  }),
+};
 const JSON_TYPE = { 'content-type': 'application/json' };
 const running: Server[] = [];
 
@@ -112,6 +119,14 @@ test('a route that fails answers 500', async () => {
   expect(response.status).toBe(500);
 });
 
+test("a route gets the caller's IP address", async () => {
+  const { address } = await startOnFreePort({}, [WHO]);
+
+  const response = await fetch(`${address}/who`);
+
+  expect(await response.text()).toMatch(/127\.0\.0\.1|::1/);
+});
+
 test("the browser's first ask from an allowed page gets the CORS headers", async () => {
   const { address } = await startOnFreePort({ ALLOWED_ORIGINS: 'http://app.test' }, []);
 
@@ -199,4 +214,16 @@ test('a JSON POST from an allowed page runs', async () => {
   });
 
   expect(response.status).toBe(200);
+});
+
+test("X-Forwarded-For is the caller's address only when the server trusts a proxy", async () => {
+  const forwarded = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' };
+  const { address: trusting } = await startOnFreePort({ TRUST_PROXY: 'yes' }, [WHO]);
+  const { address: plain } = await startOnFreePort({}, [WHO]);
+
+  const viaProxy = await fetch(`${trusting}/who`, { headers: forwarded });
+  const direct = await fetch(`${plain}/who`, { headers: forwarded });
+
+  expect(await viaProxy.json()).toBe('203.0.113.7');
+  expect(await direct.json()).not.toBe('203.0.113.7');
 });

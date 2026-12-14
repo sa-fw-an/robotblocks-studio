@@ -1,6 +1,7 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
+import type { Kernel } from '@rbs/kernel';
 import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
-import type { Position, Project, ProjectAsset } from '@rbs/plugin-api';
+import type { Position, Project, ProjectAsset, ReadFileResult } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { blobWrites, listBlobHashes } from './asset-blobs';
@@ -16,6 +17,7 @@ import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './pr
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
+import { readFileWithoutOpening } from './read-file';
 import { deleteUnusedFiles, whenOnlyTab } from './unused-files';
 import { keepUpgradeBackup, listUpgradeBackups, upgradeBackupFile } from './upgrade-backup';
 import { makeUserSettings } from './user-settings';
@@ -31,6 +33,8 @@ export type ProjectStorageParts = {
   channelName: string;
   appVersion: string;
   onOpenElsewhere: (projectId: string) => void;
+  // A deleted project is told to plugins as `app.projectDeleted`.
+  messages: Pick<Kernel['messages'], 'send'>;
 };
 
 /** Everything My Projects, the app menu and the update prompt need from browser storage. */
@@ -44,6 +48,10 @@ export type ProjectStorage = {
   renameProject(id: string, title: string): Promise<void>;
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  /** The open project's save file, the same bytes Save writes, for `api.files.saveFile`. */
+  saveFile(): Promise<Uint8Array>;
+  /** Reads save file bytes without opening them, for `api.files.readFile`. */
+  readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
   fileHandleOf(id: string): Promise<FileSystemFileHandle | undefined>;
@@ -147,6 +155,7 @@ async function deleteProject(running: Running, id: string): Promise<void> {
     else await openProject(running, other.id);
   }
   await store.deleteProject(running.database, id);
+  running.messages.send('app.projectDeleted', { id });
 }
 
 // Read back from browser storage, so it is checked before use.
@@ -159,10 +168,14 @@ function keepFileHandle(database: Database, id: string, handle: FileSystemFileHa
   return database.write([{ store: 'fileHandles', key: id, value: handle }]);
 }
 
-async function saveToFile(running: Running, untitled: string) {
+function saveFile(running: Running): Promise<Uint8Array> {
   const project = running.program.read();
-  const bytes = await makeSaveFile(running.database, saveProjectText(running), project.assets);
-  return { fileName: fileNameFor(project.title, untitled, 'rbs'), bytes };
+  return makeSaveFile(running.database, saveProjectText(running), project.assets);
+}
+
+async function saveToFile(running: Running, untitled: string) {
+  const bytes = await saveFile(running);
+  return { fileName: fileNameFor(running.program.read().title, untitled, 'rbs'), bytes };
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files.
@@ -233,6 +246,20 @@ async function importBackupOver(
   if (storedIds.includes(openId)) await openProject(running, openId);
 }
 
+// Saving to and opening from save files, and the device files they were opened from.
+function makeFileActions(running: Running) {
+  return {
+    saveToFile: (untitled: string) => saveToFile(running, untitled),
+    saveFile: () => saveFile(running),
+    readFile: (bytes: Uint8Array) => readFileWithoutOpening(running, bytes),
+    openFromFile: (bytes: Uint8Array, choose: ChooseForSameProject) =>
+      openFromFile(running, bytes, choose),
+    fileHandleOf: (id: string) => fileHandleOf(running.database, id),
+    keepFileHandle: (id: string, handle: FileSystemFileHandle) =>
+      keepFileHandle(running.database, id, handle),
+  };
+}
+
 /** Starts autosave and the other-tab warning, and gives back the storage part's actions. */
 export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage {
   const autosave = startAutosave(parts);
@@ -249,10 +276,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     newProject: () => newProject(running),
     renameProject: (id, title) => renameProject(running, id, title),
     deleteProject: (id) => deleteProject(running, id),
-    saveToFile: (untitled) => saveToFile(running, untitled),
-    openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
-    fileHandleOf: (id) => fileHandleOf(parts.database, id),
-    keepFileHandle: (id, handle) => keepFileHandle(parts.database, id, handle),
+    ...makeFileActions(running),
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     mergeProject: (id, at) => mergeProject(parts, id, at),

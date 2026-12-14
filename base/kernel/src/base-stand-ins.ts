@@ -16,6 +16,9 @@ export function makeBaseStandIns(): BaseParts {
     showBlock: notJoinedYet,
     // With no upper layers there is no Settings to set a server in, so a plugin sees none and switches off.
     serverAddress: () => null,
+    saveFile: notJoinedYet,
+    readFile: notJoinedYet,
+    openProject: notJoinedYet,
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: {

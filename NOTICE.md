@@ -31,6 +31,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `base/engine/src/block-runner.ts` (backward mouths) | `js/blocks/ActionBlocks.js` |
 | `plugins/*/colors.ts` (palette colours) | the light theme's palette colours |
 | `plugins/*/templates.ts` and the tool templates in `plugins/*/main.ts` | the palette macros (`makeMacro`) in `js/blocks/*.js` |
+| `plugins/ai/` and `server/ai/` | the flows of `js/widgets/aidebugger.js`, `aiwidget.js` (its prompt for a tune in ABC notation) and `reflection.js` with `Reflection*.js`; the prompts are rewritten, and the key stays on the server |
 | `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
 | `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
 | `plugins/chord-builder/` | `js/widgets/chordbuilder.js`, `chordbuilder` in `js/blocks/WidgetBlocks.js` |
@@ -63,6 +64,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/program-blocks/` | `js/blocks/ProgramBlocks.js` |
 | `plugins/rhythm-maker/` | `js/widgets/rhythmruler.js` |
 | `plugins/sampler/` | `js/widgets/sampler.js` |
+| `plugins/save-points/` | the idea of marking a moment, and asking what changed, in `js/gitDropdown.js` (kept in the browser, with no server) |
 | `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/sensors/` | `js/blocks/SensorsBlocks.js` |
 | `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |
@@ -73,6 +75,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/timbre/` | `js/widgets/timbre.js` |
 | `plugins/tour/slides.ts` | `HELPCONTENT` in `js/turtledefs.js` (told in our words) |
 | `plugins/turtle/pen-color-part.ts` | `GetColorComponentBlock` in `js/blocks/SensorsBlocks.js` |
+| `server/routes/planet*.ts` (the ideas: a secret owner key kept in the browser instead of accounts, a thumbnail with each project, tags, and remixes that record their source) | `planet/js/ServerInterface.js`, `planet/js/Publisher.js` |
 
 ## Translations
 
