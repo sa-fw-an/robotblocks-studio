@@ -83,9 +83,11 @@ test('a project published to Planet shows in Explore and in My projects, and ope
       .getByRole('group', { name: 'Square spiral' })
       .getByRole('button', { name: 'Open' })
       .click();
+    // The workspace is empty, so nothing asks "Replace or merge?". The published project is this
+    // same project, so My Projects asks whether to replace it or keep both.
     await page
-      .getByRole('alertdialog', { name: 'Replace or merge?' })
-      .getByRole('button', { name: 'Replace', exact: true })
+      .getByRole('alertdialog', { name: 'This project is already in My Projects:' })
+      .getByRole('button', { name: 'Replace it' })
       .click();
     await expect(planet.getByRole('status')).toHaveText('Opened.');
   } finally {
