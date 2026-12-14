@@ -422,6 +422,7 @@
           "keys": "/",
           "action": "Buscar en las paletas"
         },
+        "searchAdd": { "keys": "Enter", "action": "En la búsqueda: añadir el primer resultado" },
         "pan": {
           "keys": "Alt+flechas",
           "action": "Mover la vista"
