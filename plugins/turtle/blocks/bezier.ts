@@ -3,6 +3,9 @@ import { bezierEndHeading, bezierMoves, lengthOf } from '../curves';
 import { poseOf, sendMoved } from '../moved-message';
 import { moveTurtle } from '../moving';
 import { findTurtle, normalHeading } from '../turtles';
+import { wrapIntoRange } from '../wrap-into-range';
+
+const HALF_TURN = 180;
 
 export default defineBlock({
   name: 'bezier',
@@ -20,7 +23,9 @@ export default defineBlock({
     const from = poseOf(turtle);
     const moves = bezierMoves(curve);
     turtle.heading = normalHeading(bezierEndHeading(curve));
-    moveTurtle(ctx, turtle, moves);
+    // Inside a note the turtle's picture turns to its new heading along the curve, the short way round.
+    const turned = wrapIntoRange(turtle.heading - from.heading, -HALF_TURN, HALF_TURN);
+    moveTurtle(ctx, turtle, moves, turned);
     sendMoved(ctx, from, { kind: 'bezier', x, y, length: lengthOf(moves) });
   },
 });
