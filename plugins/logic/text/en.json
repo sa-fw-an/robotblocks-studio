@@ -76,7 +76,7 @@
   },
   "default": {
     "label": "default",
-    "help": "Goes inside 'switch'. Runs the blocks inside if no case in the switch matched."
+    "help": "Goes last inside 'switch'. Runs the blocks inside if no case above it matched."
   },
   "stop": {
     "label": "stop",

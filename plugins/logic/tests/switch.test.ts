@@ -8,9 +8,7 @@ import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
 import type { FakeWorld } from './fake-ctx';
 
 function insideSwitch(world: FakeWorld, value: number | string) {
-  world.ctx
-    .memory(memory)
-    .switches.push({ value, isMatched: false, isDefaultWaiting: false, isDefaultTurn: false });
+  world.ctx.memory(memory).switches.push({ value, isMatched: false });
 }
 
 test('switch runs its mouth once and passes its signal up', () => {
