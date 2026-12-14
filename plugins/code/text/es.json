@@ -27,5 +27,8 @@
     "nothingAfter": "Línea {line}: nada puede ir después de {text}.",
     "loopName": "Línea {line}: un bucle de repetir debe usar el nombre {text} en los tres lugares.",
     "tooDeep": "Línea {line}: el código está anidado demasiado hondo para leerlo."
-  }
+  },
+  "blocksChanged": "Los bloques cambiaron mientras editabas el código. Crear bloques ahora desharía ese cambio.",
+  "loadNewCode": "Cargar el código nuevo",
+  "replaceAnyway": "Reemplazar los bloques de todos modos"
 }

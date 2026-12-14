@@ -73,3 +73,28 @@ test('a problem shows the typed name as it is, even with $ signs in it', async (
     "Line 2: “mouse.$$” isn't a block the code view knows.",
   );
 });
+
+test('when the blocks change during editing, Make blocks waits until the new code is loaded', async () => {
+  const { record, changeProject } = await editCode('async function a(mouse) {\n}');
+
+  await changeProject(makeProject({ b1: { name: 'turtle.pen-up' } }, ['b1']));
+
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Make blocks' }).disabled).toBe(
+    true,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Load the new code' }));
+  expect(screen.getByRole<HTMLTextAreaElement>('textbox').value).toBe(
+    'async function stack1(mouse) {\n  await mouse.penUp();\n}\n',
+  );
+  expect(record.applied).toEqual([]);
+  expect(record.unsavedWork.at(-1)).toBe(false);
+});
+
+test('Replace the blocks anyway makes the edited code into blocks after the blocks changed', async () => {
+  const { record, changeProject } = await editCode('async function a(mouse) {\n}');
+  await changeProject(makeProject({ b1: { name: 'turtle.pen-up' } }, ['b1']));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Replace the blocks anyway' }));
+
+  expect(record.applied).toHaveLength(1);
+});

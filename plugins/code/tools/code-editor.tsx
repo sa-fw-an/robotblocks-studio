@@ -6,28 +6,60 @@ import { makeBlocksFromCode } from '../make-blocks';
 type CodeEditorProps = {
   api: PluginApi;
   toolWindow: ToolWindow;
-  // The code as the blocks write it now, to tell whether the person changed anything.
+  // The code as the blocks write it now. It moves on when the project changes during editing.
   code: string;
   close: () => void;
 };
 
-function EditorButtons(props: { api: PluginApi; makeBlocks: () => void; cancel: () => void }) {
+type ButtonsProps = {
+  api: PluginApi;
+  isStale: boolean;
+  makeBlocks: () => void;
+  cancel: () => void;
+};
+
+function EditorButtons({ api, isStale, makeBlocks, cancel }: ButtonsProps): ReactNode {
   return (
-    <div role="toolbar" aria-label={props.api.text.find('title')} className="rbs-tool-row">
-      <button type="button" className="rbs-tool-main" onClick={props.makeBlocks}>
-        {props.api.text.find('makeBlocks')}
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
+      <button type="button" className="rbs-tool-main" disabled={isStale} onClick={makeBlocks}>
+        {api.text.find('makeBlocks')}
       </button>
-      <button type="button" onClick={props.cancel}>
-        {props.api.text.find('cancel')}
+      <button type="button" onClick={cancel}>
+        {api.text.find('cancel')}
       </button>
+    </div>
+  );
+}
+
+type StaleProps = { api: PluginApi; loadNewCode: () => void; replaceAnyway: () => void };
+
+// The blocks changed while the person edited, so Make blocks would undo that change without a word.
+function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode {
+  return (
+    <div role="alert" className="code-problem rbs-tool-stack">
+      <p>{api.text.find('blocksChanged')}</p>
+      <div className="rbs-tool-row">
+        <button type="button" onClick={loadNewCode}>
+          {api.text.find('loadNewCode')}
+        </button>
+        <button type="button" onClick={replaceAnyway}>
+          {api.text.find('replaceAnyway')}
+        </button>
+      </div>
     </div>
   );
 }
 
 /** Edits the code as plain text. Make blocks turns it back into the project's stacks. */
 export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): ReactNode {
+  const [startCode, setStartCode] = useState(code);
   const [text, setText] = useState(code);
   const [problem, setProblem] = useState<string | undefined>();
+  const changeText = (newText: string) => {
+    setText(newText);
+    setProblem(undefined);
+    toolWindow.setUnsavedWork(newText !== startCode);
+  };
   const stopEditing = () => {
     toolWindow.setUnsavedWork(false);
     close();
@@ -37,26 +69,38 @@ export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): R
     if (found === undefined) stopEditing();
     else setProblem(found);
   };
+  const loadNewCode = () => {
+    setStartCode(code);
+    setText(code);
+    setProblem(undefined);
+    toolWindow.setUnsavedWork(false);
+  };
+  const isStale = code !== startCode;
   return (
     <>
-      <EditorButtons api={api} makeBlocks={makeBlocks} cancel={stopEditing} />
+      <EditorButtons api={api} isStale={isStale} makeBlocks={makeBlocks} cancel={stopEditing} />
+      {isStale && <StaleNotice api={api} loadNewCode={loadNewCode} replaceAnyway={makeBlocks} />}
       {problem !== undefined && (
         <p role="alert" className="code-problem">
           {problem}
         </p>
       )}
-      <textarea
-        className="code-lines"
-        dir="ltr"
-        spellCheck={false}
-        aria-label={api.text.find('editLabel')}
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          setProblem(undefined);
-          toolWindow.setUnsavedWork(event.target.value !== code);
-        }}
-      />
+      <EditorText api={api} text={text} changeText={changeText} />
     </>
+  );
+}
+
+function EditorText(props: { api: PluginApi; text: string; changeText: (text: string) => void }) {
+  return (
+    <textarea
+      className="code-lines"
+      dir="ltr"
+      spellCheck={false}
+      aria-label={props.api.text.find('editLabel')}
+      value={props.text}
+      onChange={(event) => {
+        props.changeText(event.target.value);
+      }}
+    />
   );
 }
