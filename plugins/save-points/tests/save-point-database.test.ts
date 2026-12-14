@@ -97,3 +97,22 @@ test('a write the browser aborts, like on a full disk, fails instead of waiting 
 
   await expect(storage.add(savePointNumber(1), {})).rejects.toThrow('The disk is full');
 });
+
+test('a stored save point that is not whole is skipped, so the list never breaks on it', async () => {
+  const { storage, database } = await openOnFake();
+  await storage.add(savePointNumber(1), {});
+  const made = '2026-12-14T11:00:00.000Z';
+  database.rows('savePoints').set('bad', { id: 'bad', name: 'x', made, project: { id: 'p1' } });
+
+  const listed = await storage.list('p1');
+
+  expect(listed.map((savePoint) => savePoint.id)).toEqual(['s1']);
+});
+
+test('stored file bytes that are not bytes are left out of a restore', async () => {
+  const { storage, database } = await openOnFake();
+  await storage.add(savePointNumber(1, [PICTURE]), { h1: PICTURE_BYTES });
+  database.rows('files').set('h1', 'not bytes');
+
+  expect(await storage.readFiles(savePointNumber(1, [PICTURE]))).toEqual({});
+});
