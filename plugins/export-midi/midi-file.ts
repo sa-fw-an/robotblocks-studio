@@ -21,8 +21,8 @@ function fourBytes(value: number): number[] {
   return [(value >>> 24) & 0xff, (value >>> 16) & 0xff, ...twoBytes(value)];
 }
 
-// MIDI writes the ticks between events 7 bits a byte, biggest first, with the top bit set on every byte but the last.
-function variableLength(value: number): number[] {
+/** A number as MIDI writes the ticks between events and a meta event's length: 7 bits a byte, biggest first, the top bit set on every byte but the last. */
+export function variableLength(value: number): number[] {
   const bytes = [value & SEVEN_BITS];
   for (let rest = value >>> 7; rest > 0; rest >>>= 7) {
     bytes.unshift((rest & SEVEN_BITS) | MORE_BYTES_FOLLOW);

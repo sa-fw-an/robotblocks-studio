@@ -77,3 +77,24 @@ test('every sound outside the drum kit goes on the percussion line, with a round
 test('a drum gets its name from the words it is given', () => {
   expect(scoreDrum('drums.snare', () => 'snare drum').name).toBe('snare drum');
 });
+
+test.each([
+  ['snare', 38],
+  ['heavy-kick', 35],
+  ['hard-snare', 40],
+  ['soft-snare', 38],
+  ['snare-roll', 38],
+  ['high-tom', 50],
+  ['mid-tom', 47],
+  ['low-tom', 45],
+  ['closed-hi-hat', 42],
+  ['open-hi-hat', 46],
+  ['pedal-hi-hat', 44],
+  ['high-cow-bell', 56],
+])('the %s plays as General MIDI drum key %i', (drum, key) => {
+  expect(scoreDrum(`drums.${drum}`, nameOf).midiKey).toBe(key);
+});
+
+test('a sound with no General MIDI drum key plays as the bass drum, 36', () => {
+  expect(scoreDrum('drums.unknown', nameOf).midiKey).toBe(36);
+});

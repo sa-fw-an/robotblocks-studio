@@ -15,7 +15,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
-import { pickupOf, placeDrum, writeHeard } from './fake-score';
+import { meterNumbers, pickupOf, placeDrum, writeHeard } from './fake-score';
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { 'live-score': english };
@@ -74,7 +74,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       standIn('tools'),
       standIn('music'),
       standIn('score', (api) => {
-        api.services.provide('score', { placeDrum, writeHeard, pickupOf });
+        api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', makeSoundStandIn(played));

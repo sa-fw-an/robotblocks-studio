@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { drumOf, instrumentOf } from '../general-midi';
+import { drumOf, drumOfKeyAt, instrumentOf } from '../general-midi';
 
 // What the MIDI exporter writes for each of our instruments with a General MIDI program of its own.
 const EXPORTED_PROGRAMS: [string, number][] = [
@@ -70,4 +70,12 @@ test('the General MIDI toms, snares and hi-hats play our drum of the same name',
     'mid-tom',
     'high-tom',
   ]);
+});
+
+test('in a notation file the drum at the place wins when the key is one of its keys', () => {
+  expect(drumOfKeyAt(41, 'tom')).toBe('tom');
+  expect(drumOfKeyAt(55, 'splash')).toBe('splash');
+  expect(drumOfKeyAt(55, 'clang')).toBe('clang');
+  expect(drumOfKeyAt(38, 'tom')).toBe('snare');
+  expect([41, 55].map(drumOf)).toEqual(['floor-tom', 'clang']);
 });

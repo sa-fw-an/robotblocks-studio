@@ -56,9 +56,12 @@ function isTiedPitch(note: WrittenNote, place: number): boolean {
 }
 
 // A pitch of a chord tied on its own carries its - inside the brackets, right after it: [C-E]2.
-function soundText(note: WrittenNote, key: ScoreKey, written: BarAccidentals): string {
+function soundText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
   const sounds = [
-    ...note.pitches.map((pitch) => pitchText(pitch, key, written)),
+    ...note.pitches.map((pitch) => {
+      const octave = pitch.octave + place.octavesWrittenAbove;
+      return pitchText({ ...pitch, octave }, place.key, written);
+    }),
     ...note.drums.map((drum) => letterAndOctave(drum.step, drum.octave)),
   ];
   if (sounds.length === 0) return 'z';
@@ -84,12 +87,13 @@ function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: 
   return `(${String(tuplet.actual)}:${String(tuplet.normal)}:${String(lastIndex + 1)}`;
 }
 
-/** Where a part has got to: the key in force, which a key change moves on, how its changes are written, and on a percussion line the sound last named. */
+/** Where a part has got to: the key in force, which a key change moves on, how its changes are written, on a percussion line the sound last named, and how many octaves above its sound its clef writes each pitch. */
 export type PartPlace = {
   key: ScoreKey;
   changeFields: (change: ScoreChange) => string;
   isPercussionLine: boolean;
   shownName: string;
+  octavesWrittenAbove: number;
 };
 
 // ABC has no escape for % (it starts a comment), so it becomes the full-width ％.
@@ -135,7 +139,7 @@ function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals):
   // ABC's Z is a rest of one whole bar, in any meter.
   if (note.isWholeBarRest === true) return 'Z';
   const tie = isTiedAfter(note) ? '-' : '';
-  const sound = soundText(note, place.key, written) + lengthText(note) + tie;
+  const sound = soundText(note, place, written) + lengthText(note) + tie;
   return lineName(note, place) + marksBefore(note.marks) + sound + marksAfter(note.marks);
 }
 

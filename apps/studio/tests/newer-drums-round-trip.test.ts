@@ -19,6 +19,7 @@ const PLAYED = [
 ];
 
 // A sound written with another's General MIDI key, or at another's place and head, comes back as it.
+// MIDI and MusicXML keep each drum's key; ABC keeps only its place.
 const FORMATS = [
   {
     name: 'MIDI',
@@ -45,18 +46,20 @@ const FORMATS = [
     exporter: 'musicxml',
     fileName: 'song.musicxml',
     readBack: [
-      'kick',
-      'snare',
+      'bass-drum',
+      'hard-snare',
       'snare',
       'snare',
       'high-tom',
-      'tom',
+      'mid-tom',
       'low-tom',
       'hi-hat',
-      'hi-hat',
+      'open-hi-hat',
       'pedal-hi-hat',
       'cow-bell',
     ],
+    // The gong's General MIDI key, 52, is the Chinese cymbal, which reads back as the crash.
+    lineReadBack: ['crash', 'low-tom'],
   },
   {
     name: 'ABC',
@@ -76,6 +79,7 @@ const FORMATS = [
       'pedal-hi-hat',
       'cow-bell',
     ],
+    lineReadBack: ['kick', 'low-tom'],
   },
 ];
 
@@ -106,14 +110,14 @@ test.each(FORMATS)(
 // line-and-kit-drums.json plays the gong, on the one-line percussion staff, then the low tom, on the
 // drum kit staff's B4. Both are written on B4, but only the kit staff reads the low tom there.
 test.each(FORMATS.filter(({ name }) => name !== 'MIDI'))(
-  'a percussion line exported as $name comes back as the kick, as before, and the kit staff as the low tom',
-  async ({ plugin, exporter, fileName }) => {
+  'a percussion line exported as $name comes back as its key gives, and the kit staff as the low tom',
+  async ({ plugin, exporter, fileName, lineReadBack }) => {
     const { base: original } = await startExportBase('line-and-kit-drums.json', ['score', plugin]);
     const file = await exportWith(original, `${plugin}.${exporter}`);
     const imported = await startEmpty();
 
     importInto(imported, fileName, file.bytes);
 
-    expect(drumsHeard(await heardNotes(imported))).toEqual(['kick', 'low-tom']);
+    expect(drumsHeard(await heardNotes(imported))).toEqual(lineReadBack);
   },
 );
