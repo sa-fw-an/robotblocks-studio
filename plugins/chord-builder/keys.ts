@@ -5,7 +5,7 @@ export type Key = { tonic: string; mode: Mode };
 
 // The keys with at most 7 sharps or flats, so every note has a plain spelling.
 const TONICS_OF_MODE: Record<Mode, readonly string[]> = {
-  major: ['C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
+  major: ['C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B', 'Cb'],
   minor: ['C', 'C#', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'Ab', 'A', 'A#', 'Bb', 'B'],
 };
 

@@ -16,7 +16,7 @@ it starts in the key this browser kept, else C major.
 
 ## The tool
 
-- **Key** lists the 14 major and 15 minor keys with at most 7 sharps or flats (`keys.ts`).
+- **Key** lists the 15 major and 15 minor keys with at most 7 sharps or flats (`keys.ts`).
   Picking one writes it into the tool block's first `music.set-key`, in one edit step
   (`key-step.ts`), so the block and the tool agree and reopening shows it. With no `set-key`
   inside, only the tool changes.

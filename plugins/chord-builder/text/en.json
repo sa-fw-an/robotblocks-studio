@@ -31,7 +31,8 @@
       "Ab": "A♭ major",
       "A": "A major",
       "Bb": "B♭ major",
-      "B": "B major"
+      "B": "B major",
+      "Cb": "C♭ major"
     },
     "minor": {
       "C": "C minor",

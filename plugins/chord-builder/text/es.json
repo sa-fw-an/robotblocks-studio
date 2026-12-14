@@ -31,7 +31,8 @@
       "Ab": "La♭ mayor",
       "A": "La mayor",
       "Bb": "Si♭ mayor",
-      "B": "Si mayor"
+      "B": "Si mayor",
+      "Cb": "Do♭ mayor"
     },
     "minor": {
       "C": "Do menor",

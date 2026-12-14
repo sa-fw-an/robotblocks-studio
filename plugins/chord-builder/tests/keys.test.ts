@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { chordNotes } from '../chords';
 import type { ChordName } from '../chords';
-import { spellNote, tonicSemitones } from '../keys';
+import { isKey, spellNote, tonicSemitones } from '../keys';
 import type { Key } from '../keys';
 
 // Each pitch as letters and octave, like `F##5`, to read a whole chord at a glance.
@@ -49,4 +49,13 @@ test('in B flat minor, VI is G flat, B flat, D flat', () => {
 
 test('in D minor, i is D, F, A', () => {
   expect(spell({ tonic: 'D', mode: 'minor' }, 'i')).toEqual(['D4', 'F4', 'A4']);
+});
+
+test('C flat major is offered, and its tonic is C flat 4, which sounds as B3', () => {
+  expect(isKey('Cb', 'major')).toBe(true);
+  expect(tonicSemitones('Cb')).toBe(47);
+});
+
+test('in C flat major, IV is F flat, A flat, C flat', () => {
+  expect(spell({ tonic: 'Cb', mode: 'major' }, 'IV')).toEqual(['Fb4', 'Ab4', 'Cb5']);
 });
