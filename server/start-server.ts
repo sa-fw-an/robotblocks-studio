@@ -61,10 +61,19 @@ async function answer(
   writeJson(response, await answerRoute(request, routes), headers);
 }
 
+// Any error on the way, like a caller hanging up mid-body, ends here so it can never stop the server.
+function answerAfterError(response: ServerResponse, error: unknown): void {
+  process.stderr.write(`${String(error)}\n`);
+  if (response.headersSent || response.destroyed) return;
+  writeJson(response, SERVER_ERROR, {});
+}
+
 /** Makes the HTTP server with its routes. Call `listen` on it to start. */
 export function makeServer(config: Config, features: readonly Feature[]): Server {
   const routes = listRoutes(config, features);
   return createServer((request, response) => {
-    void answer(request, response, config, routes);
+    answer(request, response, config, routes).catch((error: unknown) => {
+      answerAfterError(response, error);
+    });
   });
 }

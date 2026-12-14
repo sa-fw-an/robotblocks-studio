@@ -8,6 +8,11 @@ test('an empty environment gives port 8787 and the dev app pages', () => {
   expect(config.allowedOrigins).toEqual(['http://localhost:5173', 'http://localhost:4173']);
 });
 
+test('the server listens only on this computer unless HOST says otherwise', () => {
+  expect(readConfig({}).host).toBe('127.0.0.1');
+  expect(readConfig({ HOST: '0.0.0.0' }).host).toBe('0.0.0.0');
+});
+
 test('PORT and ALLOWED_ORIGINS are read from the environment', () => {
   const config = readConfig({ PORT: '9000', ALLOWED_ORIGINS: 'http://a.test, http://b.test' });
 
