@@ -663,7 +663,7 @@
     "slots": {
       "semitones": "semitonos"
     },
-    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0."
+    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0. 0.5 es un cuarto de tono."
   },
   "scalar-transpose": {
     "label": "transportar en la escala",
