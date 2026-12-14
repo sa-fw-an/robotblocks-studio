@@ -15,8 +15,10 @@ export default defineBlock({
     low: { type: 'number', default: 0 },
     high: { type: 'number', default: 10 },
   },
-  run(ctx, { value, low, high }) {
-    if (low > high) return ctx.fail('lowAboveHigh', { low, high });
-    return Math.min(Math.max(value, low), high);
+  // Low and high may be the other way round, as in random, so old projects keep running.
+  run(_ctx, { value, low, high }) {
+    const lowest = Math.min(low, high);
+    const highest = Math.max(low, high);
+    return Math.min(Math.max(value, lowest), highest);
   },
 });

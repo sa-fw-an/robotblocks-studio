@@ -25,7 +25,6 @@
     "divideByZero": "No se puede dividir entre cero.",
     "noAnswer": "No hay respuesta para eso.",
     "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero.",
-    "lowAboveHigh": "El número bajo, {low}, es mayor que el número alto, {high}.",
     "emptyRange": "«Desde bajo» y «desde alto» tienen que ser números distintos.",
     "notWhole": "Los dos números tienen que ser enteros, pero son {left} y {right}."
   },
@@ -215,7 +214,7 @@
   "keep-between": {
     "label": "mantener entre",
     "slots": { "value": "número", "low": "bajo", "high": "alto" },
-    "help": "Devuelve el número, pero nunca menor que bajo ni mayor que alto: 15 mantenido entre 0 y 10 es 10."
+    "help": "Devuelve el número, pero nunca menor que bajo ni mayor que alto: 15 mantenido entre 0 y 10 es 10. Bajo y alto pueden ir en cualquier orden."
   },
   "blend": {
     "label": "mezclar",

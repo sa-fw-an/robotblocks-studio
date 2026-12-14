@@ -159,10 +159,8 @@ test('keep-between moves a number outside the range to the nearest end', () => {
   expect(runBlock(keepBetween, world, { value: -3, low: 0, high: 10 })).toBe(0);
 });
 
-test('keep-between fails kindly when low is above high', () => {
-  expect(() => runBlock(keepBetween, makeFakeWorld(), { value: 5, low: 10, high: 0 })).toThrow(
-    new FakeFailure('lowAboveHigh', { low: 10, high: 0 }),
-  );
+test('keep-between works when low and high are the other way round', () => {
+  expect(runBlock(keepBetween, makeFakeWorld(), { value: 15, low: 10, high: 0 })).toBe(10);
 });
 
 test('blend gives back the number part of the way from the first to the second', () => {
