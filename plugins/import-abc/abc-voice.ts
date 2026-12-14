@@ -8,6 +8,7 @@ import {
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   BarRepeat,
+  Hairpin,
   ImportedNote,
   ImportSongService,
   SongChange,
@@ -64,8 +65,11 @@ export type AbcVoice = {
   endings: number[];
   // The volume of the last dynamics mark, which every note after it plays at.
   volume: number | undefined;
-  // A `.` was written, so the next note or chord is staccato.
+  // The hairpin the voice's notes are under, from its start to its stop.
+  hairpin: Hairpin | undefined;
+  // A `.` or an accent was written, so the next note or chord is staccato or accented.
   isStaccato: boolean;
+  isAccented: boolean;
 };
 
 type SoundToken = Extract<AbcToken, { kind: 'sound' }>;
@@ -128,7 +132,13 @@ function soundNote(
   tools: ReaderTools,
 ): ImportedNote | undefined {
   const { alter } = note;
-  const placed = { start, length, isTiedToNext: note.isTied, volume: voice.volume };
+  const placed = {
+    start,
+    length,
+    isTiedToNext: note.isTied,
+    volume: voice.volume,
+    hairpin: voice.hairpin,
+  };
   if (voice.midi.isDrumChannel) {
     const key = tools.writtenPitch(note.letter, alter, note.octave)?.key ?? 0;
     return { ...placed, key, drum: tools.drumOf(key) };
@@ -173,11 +183,12 @@ export function playSound(voice: AbcVoice, token: SoundToken, tools: ReaderTools
     const place = note.letter + String(note.octave);
     const alter = alterOf(voice, note, place);
     const imported = soundNote(voice, { ...note, alter }, placed, tools);
-    if (imported !== undefined) notes.push({ ...imported, isStaccato: voice.isStaccato });
+    const { isStaccato, isAccented } = voice;
+    if (imported !== undefined) notes.push({ ...imported, isStaccato, isAccented });
     if (note.isTied) tied.set(place, alter);
   }
   voice.tiedAlters = tied;
-  voice.isStaccato = false;
+  clearNoteMarks(voice);
   voice.bar.notes.push(...graces.notes, ...notes);
   moveOn(voice, [...graces.notes, ...notes], length);
 }
@@ -187,20 +198,16 @@ export function playGrace(voice: AbcVoice, token: GraceToken): void {
   voice.graces = token;
 }
 
-/** `.`: the next note or chord is staccato. */
-export function playStaccato(voice: AbcVoice): void {
-  voice.isStaccato = true;
-}
-
-/** A decoration like `!p!`: a dynamics mark gives its volume to the voice's notes after it. Others are left out. */
-export function playDecoration(voice: AbcVoice, name: string, tools: ReaderTools): void {
-  voice.volume = tools.volumeOf(name) ?? voice.volume;
+// A staccato or accent is for the next note or chord only, so a rest after it ends it too.
+function clearNoteMarks(voice: AbcVoice): void {
+  voice.isStaccato = false;
+  voice.isAccented = false;
 }
 
 /** A rest of this many unit notes. */
 export function playRest(voice: AbcVoice, written: Fraction): void {
   voice.tiedAlters = new Map();
-  voice.isStaccato = false;
+  clearNoteMarks(voice);
   voice.graces = undefined;
   moveOn(voice, [], soundLength(voice, written));
 }
@@ -210,7 +217,7 @@ export function playBarRest(voice: AbcVoice, bars: number): void {
   const meter = voice.meter;
   const barLength = meter === 'none' ? makeFraction(1, 1) : makeFraction(meter.beats, meter.bottom);
   voice.tiedAlters = new Map();
-  voice.isStaccato = false;
+  clearNoteMarks(voice);
   moveOn(voice, [], multiplyFractions(barLength, makeFraction(bars, 1)));
 }
 
