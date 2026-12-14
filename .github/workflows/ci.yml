@@ -1,9 +1,12 @@
 name: CI
 
+# Pull requests into develop get the quick checks. Into main, the browser tests run too.
 on:
   pull_request:
+    branches: [develop, main]
   push:
-    branches: [main]
+    branches: [develop, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -42,6 +45,7 @@ jobs:
       - run: pnpm build
 
   browser:
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
