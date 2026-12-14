@@ -14,6 +14,8 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 - A name no turtle has stops the thread with a kind error: "Cannot find turtle".
 - `as-thread`: the named turtle runs the blocks inside, then this thread drives
   its own turtle again.
+- `stop-thread` stops every thread of the named turtle: its own stack, and stacks that run as
+  that turtle, like a click's.
 - `new-thread` adds an empty start stack with that name, with one edit step, and starts it. If
   the name is taken, it broadcasts the name instead.
 - `sync` waits until this thread's time reaches the named turtle's. Time

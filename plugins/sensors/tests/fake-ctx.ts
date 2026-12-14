@@ -26,6 +26,8 @@ export function makeFakeCtx(services: Record<string, object>, threadMemory: Plai
     listThreads: notInThisFake,
     setting: notInThisFake,
     service: (name) => {
+      // Turtle is an optional need, so with no turtle given its service is undefined, as in a real run.
+      if (name === 'turtle' && services[name] === undefined) return undefined as never;
       const service = services[name];
       if (service === undefined) throw new Error(`No ${name} service in this fake`);
       // The test hands in each service under its name, so it has the type the block asks for.

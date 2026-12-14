@@ -1,12 +1,15 @@
 import { defineBlock, fractionToNumber, isFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Value } from '@rbs/plugin-api';
-import type { StageService } from '../../stage/services';
+import type { LogicService } from '../../logic/services';
+import type { StagePen, StageService } from '../../stage/services';
+import type { TurtleService } from '../../turtle/services';
 import { TEXT_COLOR } from '../colors';
 import { readPicture } from '../media-state';
 import memory from '../memory';
 import { findTurtle } from '../turtle-sprite';
 
 const TEXT_FONT = 'sans-serif';
+const DEGREES_TO_RADIANS = Math.PI / 180;
 
 // Each picture is its own sprite, remembered by the turtle that showed it, for `clear-media`.
 function showPicture(ctx: BlockCtx, picture: string, size: number): void {
@@ -23,22 +26,37 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
   });
 }
 
-// Fixed words for yes and no, as the engine reads them into text slots.
-// A fraction shows as a decimal, as every shown number does.
-function toShownText(value: Value): string {
-  if (typeof value === 'string') return value;
-  if (typeof value === 'number') return String(value);
+// Fixed words for yes and no, as the engine reads them into text slots. Another plugin's value,
+// like a pitch, is written as print shows it; with logic off, a fraction still shows as a decimal.
+function toShownText(ctx: BlockCtx, value: Value): string {
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
+  if (typeof value !== 'object') return String(value);
+  const logic = ctx.service<LogicService | undefined>('logic');
+  if (logic !== undefined) return logic.printedText(ctx, value);
   return isFraction(value) ? String(fractionToNumber(value)) : '';
 }
 
+// Like `write`: the turtle's pen colour and font, or black sans-serif with the turtle plugin off.
+function writingOf(ctx: BlockCtx): { pen: StagePen; font: string } {
+  const pen = { color: TEXT_COLOR, translucency: 0, size: 1 };
+  return ctx.service<TurtleService | undefined>('turtle')?.writing(ctx) ?? { pen, font: TEXT_FONT };
+}
+
 // Text is drawn into the picture at the turtle, like `write`, so `clear` takes it away.
+// Each line sits one size below the one before, turned with the turtle.
 function showText(ctx: BlockCtx, text: string, size: number): void {
   if (text === '') return;
-  const turtle = findTurtle(ctx);
-  const pen = { color: TEXT_COLOR, translucency: 0, size: 1 };
-  const drawing = { kind: 'text', text, size, font: TEXT_FONT, pen, ...turtle } as const;
-  ctx.service<StageService>('stage').draw(ctx.now(), drawing);
+  const { at, heading } = findTurtle(ctx);
+  const { pen, font } = writingOf(ctx);
+  const turn = heading * DEGREES_TO_RADIANS;
+  text.split('\n').forEach((line, index) => {
+    const lineAt = {
+      x: at.x - Math.sin(turn) * size * index,
+      y: at.y - Math.cos(turn) * size * index,
+    };
+    const drawing = { kind: 'text', text: line, size, font, pen, at: lineAt, heading } as const;
+    ctx.service<StageService>('stage').draw(ctx.now(), drawing);
+  });
 }
 
 export default defineBlock({
@@ -52,7 +70,7 @@ export default defineBlock({
   // A picture at the turtle, `size` stage units wide, or text `size` units tall.
   run(ctx, { size, what }) {
     const picture = readPicture(what);
-    if (picture === undefined) showText(ctx, toShownText(what), size);
+    if (picture === undefined) showText(ctx, toShownText(ctx, what), size);
     else if (picture.picture !== '') showPicture(ctx, picture.picture, size);
   },
 });

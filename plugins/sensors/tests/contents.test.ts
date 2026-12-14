@@ -39,6 +39,9 @@ test('every sensors block exists: the sensors blocks, with ask and answer for ty
     ['mouse-down', 'yes-no'],
     ['time', 'value'],
     ['pixel-color', 'value'],
+    ['pixel-red', 'value'],
+    ['pixel-green', 'value'],
+    ['pixel-blue', 'value'],
     ['ask', 'command'],
     ['answer', 'value'],
   ]);
