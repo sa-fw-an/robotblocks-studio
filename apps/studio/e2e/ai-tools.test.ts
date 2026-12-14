@@ -4,8 +4,6 @@ import { expect, test } from '@playwright/test';
 import { workspaceBlocks } from './app-page';
 import { openAiTool, startAiServer, startFakeProvider } from './ai-page';
 
-// The built app lets its page call only its own address; these tests call the server on another port.
-test.use({ bypassCSP: true });
 // One server on one port for the whole file.
 test.describe.configure({ mode: 'serial' });
 
