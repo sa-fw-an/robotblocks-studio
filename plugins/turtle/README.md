@@ -42,7 +42,8 @@ memory instead of booking them. When music plans the note it gives its start and
 (`listenToTimes`), and the turtle books what it kept, one after another, each over an equal share of
 the note. Each share is drawn in pieces about 50 ms apart (at most 64), each piece adding the next
 part of the line and moving the turtle's picture along it; a turn turns it a little each piece, the
-short way round. Writing, fills and `clear` inside a note still happen as the note starts. Inside a
+short way round. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
+from the other side, where the turtle's picture jumps (`travel.ts`). Writing, fills and `clear` inside a note still happen as the note starts. Inside a
 `tie` or `tuplet`, moves happen at once, as music collects those notes before it knows their times.
 
 ## Playing turtles

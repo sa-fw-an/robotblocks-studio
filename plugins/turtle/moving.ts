@@ -1,53 +1,35 @@
 import type { BlockCtx } from '@rbs/plugin-api';
-import type { StageEdges, StagePoint, StageService } from '../stage/services';
-import { clipToEdges, wrapAcrossEdges, wrapPoint } from './edges';
-import type { Segment } from './edges';
-import { outlineOf } from './hollow-outline';
+import type { StagePoint, StageService } from '../stage/services';
+import { wrapPoint } from './edges';
+import { linesWithPens } from './hollow-outline';
+import type { LineLook } from './hollow-outline';
 import memory from './memory';
-import type { NoteStep, Turtle } from './memory';
+import type { Turtle } from './memory';
 import { isInNote, keepNoteStep } from './note-steps';
 import { showTurtle } from './sprites';
+import { linesAlong, travelPieces } from './travel';
+import type { TravelPiece } from './travel';
 import { findTurtle, normalHeading, penOf } from './turtles';
 import { wrapIntoRange } from './wrap-into-range';
 
 /** How far one straight move goes, across and up, in stage units. */
 export type Move = { dx: number; dy: number };
 
-const HOLLOW_EDGE_SIZE = 1;
 const HALF_TURN = 180;
-
-// Only the part on the stage is drawn; with wrap on, the line comes back on the other side.
-function piecesOf(segment: Segment, edges: StageEdges, isWrapping: boolean): Segment[] {
-  if (isWrapping) return wrapAcrossEdges(segment, edges);
-  const clipped = clipToEdges(segment, edges);
-  return clipped === undefined ? [] : [clipped];
-}
 
 function isSamePoint(first: StagePoint, second: StagePoint): boolean {
   return first.x === second.x && first.y === second.y;
 }
 
-// Pieces that meet become one line, so a forward or a whole arc is one booking.
-function addPiece(lines: StagePoint[][], piece: Segment): void {
-  const line = lines.at(-1);
-  const end = line?.at(-1);
-  if (line !== undefined && end !== undefined && isSamePoint(end, piece.from)) {
-    line.push(piece.to);
-    return;
-  }
-  lines.push([piece.from, piece.to]);
+function lookOf(ctx: BlockCtx, turtle: Turtle): LineLook {
+  const outlineWidth = ctx.memory(memory).isHollow ? turtle.penSize : null;
+  return { pen: penOf(turtle), outlineWidth };
 }
 
-// A hollow line is the outline of the line, drawn with a thin pen.
-function linesWithPens(ctx: BlockCtx, turtle: Turtle, lines: StagePoint[][]): NoteStep['lines'] {
-  if (!ctx.memory(memory).isHollow) return lines.map((points) => ({ points, pen: penOf(turtle) }));
-  const pen = { ...penOf(turtle), size: HOLLOW_EDGE_SIZE };
-  return lines.map((points) => ({ points: outlineOf(points, turtle.penSize), pen }));
-}
-
-function drawLines(ctx: BlockCtx, turtle: Turtle, lines: NoteStep['lines']): void {
+function drawLines(ctx: BlockCtx, turtle: Turtle, pieces: readonly TravelPiece[]): void {
   const stage = ctx.service<StageService>('stage');
-  for (const { points, pen } of lines) {
+  const lines = linesAlong(pieces, 0, Infinity);
+  for (const { points, pen } of linesWithPens(lines, lookOf(ctx, turtle))) {
     stage.draw(ctx.now(), { kind: 'line', points, pen, owner: turtle.stack });
   }
 }
@@ -75,27 +57,24 @@ export function moveTurtle(
   const edges = ctx.service<StageService>('stage').edges();
   // Nothing wraps while a fill runs: a shape cut in pieces at the edges can't be filled.
   const isWrapping = modes.isWrapping && modes.fillParts === null;
-  const lines: StagePoint[][] = [];
-  const path: StagePoint[] = [{ x: turtle.x, y: turtle.y }];
+  const pieces: TravelPiece[] = [];
+  const travelModes = { isWrapping, isPenDown: turtle.isPenDown };
   for (const { dx, dy } of moves) {
     const from = { x: turtle.x, y: turtle.y };
     const to = { x: from.x + dx, y: from.y + dy };
-    if (turtle.isPenDown) {
-      for (const piece of piecesOf({ from, to }, edges, isWrapping)) addPiece(lines, piece);
-      if (modes.fillParts !== null) addFillCorner(modes.fillParts, from, to);
-    }
+    pieces.push(...travelPieces({ from, to }, edges, travelModes));
+    if (turtle.isPenDown && modes.fillParts !== null) addFillCorner(modes.fillParts, from, to);
     const end = isWrapping ? wrapPoint(to, edges) : to;
     turtle.x = end.x;
     turtle.y = end.y;
-    path.push(end);
   }
-  const penLines = linesWithPens(ctx, turtle, lines);
   if (isInNote(ctx)) {
-    const { stack, heading } = turtle;
-    keepNoteStep(ctx, { stack, lines: penLines, path, heading, turned });
+    const { stack, x, y, heading } = turtle;
+    const look = lookOf(ctx, turtle);
+    keepNoteStep(ctx, { stack, pieces, look, end: { x, y }, heading, turned });
     return;
   }
-  drawLines(ctx, turtle, penLines);
+  drawLines(ctx, turtle, pieces);
   showTurtle(ctx, turtle);
 }
 
@@ -113,7 +92,8 @@ export function turnTo(ctx: BlockCtx, degrees: number): void {
   turtle.heading = normalHeading(degrees);
   if (isInNote(ctx)) {
     const { stack, x, y, heading } = turtle;
-    keepNoteStep(ctx, { stack, lines: [], path: [{ x, y }], heading, turned });
+    const look = lookOf(ctx, turtle);
+    keepNoteStep(ctx, { stack, pieces: [], look, end: { x, y }, heading, turned });
     return;
   }
   showTurtle(ctx, turtle);

@@ -3,7 +3,8 @@ import type { MusicNotesService } from '../music/services';
 import type { StageService } from '../stage/services';
 import memory from './memory';
 import type { NoteStep } from './memory';
-import { partOf, pointAlong } from './path-share';
+import { linesWithPens } from './hollow-outline';
+import { linesAlong, pointAfter, travelLength } from './travel';
 import { showTurtleAt } from './sprites';
 import { normalHeading, turtleOfStack } from './turtles';
 
@@ -22,20 +23,24 @@ export function keepNoteStep(ctx: BlockCtx, step: NoteStep): void {
   ctx.memory(memory).noteSteps.push(step);
 }
 
-// Each piece draws the next part of every line and puts the turtle at the end of that part.
+// Each piece draws the next part of the lines, in the order the turtle went, and puts the turtle where it has got to.
 function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): void {
   const stage = ctx.service<StageService>('stage');
   const turtle = turtleOfStack(ctx, step.stack);
+  const length = travelLength(step.pieces);
   const count = Math.min(MOST_PIECES, Math.max(1, Math.ceil(seconds / PIECE_SECONDS)));
   for (let index = 0; index < count; index++) {
-    const from = index / count;
-    const to = (index + 1) / count;
-    const time = at + from * seconds;
-    for (const { points, pen } of step.lines) {
-      stage.draw(time, { kind: 'line', points: partOf(points, from, to), pen, owner: step.stack });
+    const time = at + (index / count) * seconds;
+    const lines = linesAlong(step.pieces, (length * index) / count, (length * (index + 1)) / count);
+    for (const { points, pen } of linesWithPens(lines, step.look)) {
+      stage.draw(time, { kind: 'line', points, pen, owner: step.stack });
     }
-    const heading = normalHeading(step.heading - step.turned * (1 - to));
-    showTurtleAt(ctx, turtle, time, { ...pointAlong(step.path, to), heading });
+    const share = (index + 1) / count;
+    const heading = normalHeading(step.heading - step.turned * (1 - share));
+    showTurtleAt(ctx, turtle, time, {
+      ...pointAfter(step.pieces, length * share, step.end),
+      heading,
+    });
   }
 }
 
