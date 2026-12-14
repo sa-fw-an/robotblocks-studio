@@ -22,7 +22,8 @@ drawings that are new since the last frame. A new background or grid paints only
 project that changes its background often never paints its drawing again. A `clear`, a `scroll`, a
 resize and Play paint every drawing again, since each moves or removes drawings: the drawing
 canvas holds only what is in view, so a scroll back must paint what had slid out. `pixel-color`
-reads the drawing canvas, so where nothing is drawn it gives the background, grid lines included.
+reads the drawing canvas, and where nothing is drawn the backdrop canvas, so it sees the
+background and grid lines too (`pointer-watch.ts`).
 The SVG export does not paint: it writes every drawing since the last clear as vector shapes.
 
 ## Colours

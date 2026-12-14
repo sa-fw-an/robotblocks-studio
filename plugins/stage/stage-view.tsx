@@ -73,6 +73,7 @@ function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: C
   const stopWatching = watchPointer({
     holder,
     drawing,
+    backdrop,
     picture: stage.picture,
     pointer: findPointer(api),
   });

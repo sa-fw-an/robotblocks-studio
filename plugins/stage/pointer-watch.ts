@@ -22,7 +22,14 @@ export function toStagePoint(view: View, screenX: number, screenY: number): Stag
   };
 }
 
-function readPixel(canvas: HTMLCanvasElement, middle: StagePoint, at: StagePoint): Pixel {
+/** A canvas the pointer can read a pixel from: a stage layer, or a stand-in in a test. */
+export type PixelCanvas = {
+  width: number;
+  height: number;
+  getContext(kind: '2d'): Pick<CanvasRenderingContext2D, 'getImageData'> | null;
+};
+
+function readPixel(canvas: PixelCanvas, middle: StagePoint, at: StagePoint): Pixel {
   const context = canvas.getContext('2d');
   const { width, height } = canvas;
   const pixels = 1 / unitsPerPixel({ left: 0, top: 0, width, height, middle });
@@ -34,16 +41,28 @@ function readPixel(canvas: HTMLCanvasElement, middle: StagePoint, at: StagePoint
   return { red, green, blue, alpha };
 }
 
-/** The holder of the stage canvases, the drawing canvas, the picture and its pointer. */
+/** The pixel at a stage point: the drawing's, or where the drawing is clear, the backdrop's, grid lines included. */
+export function readStagePixel(
+  layers: { drawing: PixelCanvas; backdrop: PixelCanvas },
+  middle: StagePoint,
+  at: StagePoint,
+): Pixel {
+  const drawn = readPixel(layers.drawing, middle, at);
+  return drawn.alpha === 0 ? readPixel(layers.backdrop, middle, at) : drawn;
+}
+
+/** The holder of the stage canvases, the drawing and backdrop canvases, the picture and its pointer. */
 export type PointerParts = {
   holder: HTMLElement;
   drawing: HTMLCanvasElement;
+  backdrop: HTMLCanvasElement;
   picture: StagePicture;
   pointer: StagePointer;
 };
 
-/** Follows the pointer over the stage view and lets the pointer read the drawing. Gives back a stop. */
-export function watchPointer({ holder, drawing, picture, pointer }: PointerParts): () => void {
+/** Follows the pointer over the stage view and lets the pointer read the picture. Gives back a stop. */
+export function watchPointer(parts: PointerParts): () => void {
+  const { holder, picture, pointer } = parts;
   const pointAt = (event: PointerEvent) => {
     const box = holder.getBoundingClientRect();
     const view = { left: box.left, top: box.top, width: box.width, height: box.height };
@@ -66,7 +85,7 @@ export function watchPointer({ holder, drawing, picture, pointer }: PointerParts
   holder.addEventListener('pointerdown', onDown);
   holder.addEventListener('pointerup', onUp);
   holder.addEventListener('pointerleave', onLeave);
-  pointer.readPixel = (at) => readPixel(drawing, picture.middle, at);
+  pointer.readPixel = (at) => readStagePixel(parts, picture.middle, at);
   return () => {
     holder.removeEventListener('pointermove', onMove);
     holder.removeEventListener('pointerdown', onDown);
