@@ -20,3 +20,10 @@ test("a codec rule quoted in the video library's error messages is allowed", () 
 
   expect(findOutsideLinks(message)).toEqual([]);
 });
+
+test('the server address the app is built with is allowed', () => {
+  const built = 'fetch("http://localhost:8787/health")';
+
+  expect(findOutsideLinks(built, 'http://localhost:8787')).toEqual([]);
+  expect(findOutsideLinks(built)).toEqual(['http://localhost:8787/health']);
+});

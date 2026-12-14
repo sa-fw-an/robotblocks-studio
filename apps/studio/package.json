@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build -c vite.player.config.ts && vite build && node ../../scripts/check-outside-links.ts dist",
+    "build": "vite build -c vite.player.config.ts && vite build && node --env-file-if-exists=.env.local ../../scripts/check-outside-links.ts dist",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p sw"
   },

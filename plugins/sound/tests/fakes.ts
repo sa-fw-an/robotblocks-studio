@@ -169,6 +169,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     tools: { open: notInTheseTests, showBlock: notInTheseTests },
     assets: { store: notInTheseTests, read: notInTheseTests },
     files: { addOpener: notInTheseTests },
+    server: { address: () => null },
   };
   return {
     api,
