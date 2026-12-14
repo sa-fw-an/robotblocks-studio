@@ -40,6 +40,7 @@ function makeFakePointer(listeners: Set<PointerListener>): StagePointerService {
       };
     },
     colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
+    rgbAt: () => ({ red: 255, green: 255, blue: 255 }),
   };
 }
 

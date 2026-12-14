@@ -78,6 +78,7 @@ export const OFF_STAGE_POINTER: StagePointerService = {
   read: () => undefined,
   listen: () => () => undefined,
   colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
+  rgbAt: () => ({ red: 255, green: 255, blue: 255 }),
 };
 
 /** The `stage.sprites` service on a fake stage: each effect is recorded with the rest, and a sprite is found from the bookings. */

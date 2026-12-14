@@ -42,6 +42,12 @@ function makeServices(run: FakeRun): Record<string, object> {
   };
 }
 
+// Turtle is an optional need and is off here, so its service is undefined, as in a real run.
+function serviceIn(services: Record<string, object>, name: string): object | undefined {
+  if (name === 'turtle') return undefined;
+  return services[name] ?? notInThisFake(`service ${name}`);
+}
+
 // The fake keeps one shared memory per definition, made from that same definition, so the type matches.
 function sharedMemoryIn(run: FakeRun, definition: PluginMemory): PlainObject {
   const made = run.shared.get(definition) ?? structuredClone(definition.shared ?? {});
@@ -54,7 +60,7 @@ export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
   const services = makeServices(run);
   return {
     sharedMemory: (definition) => sharedMemoryIn(run, definition) as never,
-    service: (name) => (services[name] ?? notInThisFake(`service ${name}`)) as never,
+    service: (name) => serviceIn(services, name) as never,
     fail: (code: string) => {
       throw new FakeFailure(code);
     },

@@ -12,6 +12,9 @@ A heap of values for each stack, and dictionaries of named values.
 How they behave:
 
 - `pop` on an empty heap gives 0, and `get` gives 0 for a missing dictionary or key.
+- Dictionary names match like variable names, whatever their case and spaces.
+- Any dictionary name or key works, like `constructor`, except `__proto__`, which `set`
+  stops with a kind message.
 - `index` and `set-entry` count from 1; `index -1` is the last value. A place past the end
   first fills the gap with 0. Places are kept from 1 to 1,000.
 - A heap or a dictionary goes in and out of blocks as JSON text, like `[1, "sol"]` or
@@ -27,6 +30,8 @@ How they behave:
 ## Needs
 
 - `logic`: the `show` blocks print through logic's `print` service.
+- Optional `turtle`: its `drivenStack` says whose heap to use, so inside ensemble's `as-thread`
+  the heap blocks use the named turtle's heap.
 
 ## Services it gives
 

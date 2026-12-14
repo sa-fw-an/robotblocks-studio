@@ -42,8 +42,18 @@ is not paced, so a drawing made in a `repeat` still appears at once.
 `random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
 with low 10 and high 0 still gives 10.
 
-`switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
-`case` and `default` only work inside a `switch`.
+`random` picks a whole number between its two numbers, so 1.5 to 3.5 gives 2 or 3; with no
+whole number between them, like 2.2 and 2.8, it gives the lower one. `repeat` counts only whole
+passes: `repeat 2.5` runs twice, and any number below 1 runs no times.
+
+Variable, action and broadcast names match whatever their case and spaces: the ends are trimmed
+and each run of spaces inside, non-breaking ones too, counts as one. So in a project made before
+this rule, `my  box` and `my box` are now one variable. Any name works, like
+`constructor`, except `__proto__`, which `set` stops with a kind message.
+
+`switch` runs the first `case` inside it whose value matches, or else the `default`. The `default`
+must be the last block in the switch: it runs if no case above it matched, so a case below it is
+never reached when it runs. `case` and `default` only work inside a `switch`.
 
 ## Needs
 
