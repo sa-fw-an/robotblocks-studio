@@ -76,6 +76,7 @@ Then:
 How routes work:
 
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
+- A call with any method but `GET` must send `content-type: application/json`, and come from a page in `ALLOWED_ORIGINS` or from no page at all, like `curl` or another program on this computer. Anything else gets 403. This stops another website from making the person's browser change things on the server: a page can't send JSON to another site without the browser asking the server first.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
 - Answer `{ status, body }`. The server sends the body as JSON.
 - If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.

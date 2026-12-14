@@ -69,8 +69,14 @@ Don't ask the server yourself. The `server-check` plugin does it once, with a sh
      showMessage(serverCheck.whyOff(check.reason));
      return;
    }
-   await fetch(`${check.address}/projects`);
+   await fetch(`${check.address}/projects`, {
+     method: 'POST',
+     headers: { 'content-type': 'application/json' },
+     body: JSON.stringify(project),
+   });
    ```
+
+   Every call but a `GET` must send JSON, like this, or the server refuses it (403). The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
 `whyOff` gives words in the app's language for each reason:
 

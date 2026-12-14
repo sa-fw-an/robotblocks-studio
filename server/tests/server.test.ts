@@ -22,6 +22,7 @@ const BROKEN: Feature = {
   makeRoutes: () => ({ 'GET /broken': () => Promise.reject(new Error('broken on purpose')) }),
 };
 
+const JSON_TYPE = { 'content-type': 'application/json' };
 const running: Server[] = [];
 
 afterEach(() => {
@@ -42,7 +43,9 @@ async function startOnFreePort(environment: Record<string, string>, features: Fe
 function hangUpMidBody(port: number): Promise<void> {
   return new Promise((resolve) => {
     const socket = connect(port, '127.0.0.1', () => {
-      socket.write('POST /echo HTTP/1.1\r\nHost: x\r\nContent-Length: 100\r\n\r\n{"hi"');
+      socket.write(
+        'POST /echo HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 100\r\n\r\n{"hi"',
+      );
       socket.destroy();
       resolve();
     });
@@ -68,7 +71,11 @@ test('GET /health lists a feature once its variables are filled in', async () =>
 test("a feature's route gets the body read as JSON", async () => {
   const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
-  const response = await fetch(`${address}/echo`, { method: 'POST', body: '{"hi":1}' });
+  const response = await fetch(`${address}/echo`, {
+    method: 'POST',
+    headers: JSON_TYPE,
+    body: '{"hi":1}',
+  });
 
   expect(await response.json()).toEqual({ got: { hi: 1 } });
 });
@@ -76,7 +83,11 @@ test("a feature's route gets the body read as JSON", async () => {
 test('a body that is not JSON gets 400', async () => {
   const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
-  const response = await fetch(`${address}/echo`, { method: 'POST', body: '{hi' });
+  const response = await fetch(`${address}/echo`, {
+    method: 'POST',
+    headers: JSON_TYPE,
+    body: '{hi',
+  });
 
   expect(response.status).toBe(400);
 });
@@ -84,7 +95,11 @@ test('a body that is not JSON gets 400', async () => {
 test('a feature that is off has no routes: they answer 404', async () => {
   const { address } = await startOnFreePort({}, [ECHO]);
 
-  const response = await fetch(`${address}/echo`, { method: 'POST', body: '{}' });
+  const response = await fetch(`${address}/echo`, {
+    method: 'POST',
+    headers: JSON_TYPE,
+    body: '{}',
+  });
 
   expect(response.status).toBe(404);
 });
@@ -140,11 +155,48 @@ function statusForUnfinishedBody(port: number, headers: Record<string, string>, 
 test('a body that says it is over 5 MB gets 413 before it is read', async () => {
   const { port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
-  expect(await statusForUnfinishedBody(port, { 'content-length': '6000000' }, '{')).toBe(413);
+  expect(
+    await statusForUnfinishedBody(port, { ...JSON_TYPE, 'content-length': '6000000' }, '{'),
+  ).toBe(413);
 });
 
 test('a body with no length gets 413 as soon as it passes 5 MB, without waiting for its end', async () => {
   const { port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
-  expect(await statusForUnfinishedBody(port, {}, OVER_THE_LIMIT)).toBe(413);
+  expect(await statusForUnfinishedBody(port, JSON_TYPE, OVER_THE_LIMIT)).toBe(413);
+});
+
+test('a POST that is not JSON gets 403, so a form on another site cannot send it', async () => {
+  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+
+  const response = await fetch(`${address}/echo`, { method: 'POST', body: '{}' });
+
+  expect(response.status).toBe(403);
+});
+
+test('a POST from a page that is not allowed gets 403', async () => {
+  const { address } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
+
+  const response = await fetch(`${address}/echo`, {
+    method: 'POST',
+    headers: { ...JSON_TYPE, origin: 'http://other.test' },
+    body: '{}',
+  });
+
+  expect(response.status).toBe(403);
+});
+
+test('a JSON POST from an allowed page runs', async () => {
+  const { address } = await startOnFreePort(
+    { ECHO_ON: 'yes', ALLOWED_ORIGINS: 'http://app.test' },
+    [ECHO],
+  );
+
+  const response = await fetch(`${address}/echo`, {
+    method: 'POST',
+    headers: { ...JSON_TYPE, origin: 'http://app.test' },
+    body: '{}',
+  });
+
+  expect(response.status).toBe(200);
 });
