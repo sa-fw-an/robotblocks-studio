@@ -9,6 +9,7 @@ const CONFIG: AiConfig = {
   apiKey: 'k',
   model: 'm',
   style: 'openai',
+  tokensField: 'max_tokens',
 };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
