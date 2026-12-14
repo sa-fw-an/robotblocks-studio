@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { toStagePoint } from '../pointer-watch';
 import type { StagePointerEvent, StagePointerService, StageSprite } from '../services';
-import { findPointer, movePointer, pressPointer, spriteAt } from '../stage-pointer';
+import { findPointer, leavePointer, movePointer, pressPointer, spriteAt } from '../stage-pointer';
 import { startStageWorld } from './stage-world';
 
 const TURTLE: StageSprite = {
@@ -52,15 +52,34 @@ test('a turtle is hit before a picture shown over it later', async () => {
   expect(spriteAt(world.stage.picture, { x: 300, y: 0 })).toBe('media.s1.1');
 });
 
-test('read gives where the pointer is and whether its button is down, or nothing off the stage', async () => {
+test('read gives where the pointer is and whether its button is down, or nothing before it came', async () => {
   const world = await startWithPointer();
   expect(world.pointerService.read()).toBeUndefined();
 
   pressPointer(world.pointer, world.stage.picture, { x: 5, y: 6 }, true);
 
   expect(world.pointerService.read()).toEqual({ at: { x: 5, y: 6 }, isDown: true });
-  movePointer(world.pointer, world.stage.picture, undefined);
-  expect(world.pointerService.read()).toBeUndefined();
+});
+
+test('leaving the stage keeps the last point but lets go of the button', async () => {
+  const world = await startWithPointer();
+  pressPointer(world.pointer, world.stage.picture, { x: 5, y: 6 }, true);
+
+  leavePointer(world.pointer);
+
+  expect(world.pointerService.read()).toEqual({ at: { x: 5, y: 6 }, isDown: false });
+});
+
+test('leaving the stage from over a sprite tells listeners it left the sprite', async () => {
+  const world = await startWithPointer();
+  movePointer(world.pointer, world.stage.picture, { x: 100, y: 0 });
+
+  leavePointer(world.pointer);
+
+  expect(world.heard.map((event) => [event.kind, event.sprite])).toEqual([
+    ['enterSprite', 'turtle.s1'],
+    ['leaveSprite', 'turtle.s1'],
+  ]);
 });
 
 test('moving onto a sprite and off it tells listeners it entered and left', async () => {
