@@ -1,0 +1,70 @@
+{
+  "title": "AI tools",
+  "description": "Ask an AI for a hint when your program goes wrong, for a tune made from a few words, or to talk about what you made. Needs the shared server with its AI part set up.",
+  "tools": {
+    "debugger": "AI Debugger",
+    "tune-maker": "AI Tune Maker",
+    "reflection": "AI Reflection"
+  },
+  "debugger": {
+    "label": "AI debugger",
+    "help": "Click to open the AI Debugger: ask why your program goes wrong, and get a hint that explains."
+  },
+  "tune-maker": {
+    "label": "AI tune maker",
+    "help": "Click to open the AI Tune Maker: describe a tune in a few words, and add the tune it makes as blocks."
+  },
+  "reflection": {
+    "label": "AI reflection",
+    "help": "Click to open AI Reflection: after you make a project, a mentor asks you a few questions about it, then sums up what you learned."
+  },
+  "debug": {
+    "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
+    "hasError": "A block failed when you last pressed Play. The AI sees which one.",
+    "question": "What do you want to know?",
+    "example": "Why doesn't my tune play?",
+    "ask": "Ask for a hint",
+    "answered": "Here is a hint. Try it, then press Play again."
+  },
+  "tune": {
+    "wish": "What tune shall I make?",
+    "example": "a happy tune in C",
+    "make": "Make a tune",
+    "made": "Here is your tune, in ABC notation. Add it to see it as blocks.",
+    "abc": "The tune in ABC notation",
+    "add": "Add to project",
+    "added": "The tune is added as Start stacks. One undo takes it back.",
+    "noReader": "The tune can't be read: the ABC Files plugin is off.",
+    "noNotes": "The tune has no notes to add. Try making another one."
+  },
+  "reflect": {
+    "intro": "Made something? Talk about it with an AI mentor: a few questions, then a summary of what you learned. Nothing is kept once you close this window.",
+    "start": "Start talking",
+    "talk": "Your talk with the mentor",
+    "mentor": "Mentor",
+    "learner": "You",
+    "answer": "Your answer",
+    "send": "Send",
+    "sumUp": "Sum up now",
+    "answered": "The mentor answered.",
+    "summary": "Summary",
+    "summed": "Here is what you made and learned.",
+    "again": "Talk again"
+  },
+  "status": {
+    "checking": "Checking the server…",
+    "asking": "Thinking…"
+  },
+  "problems": {
+    "noAnswer": "The server did not answer. Check that it is running, then try again.",
+    "tooMany": "That was a lot of questions. Wait a minute, then ask again.",
+    "badRequest": "The question was too long or empty. Make it shorter and try again.",
+    "badKey": "The AI is not set up right: the server's key is wrong. Ask the person who runs the server.",
+    "modelNotFound": "The AI is not set up right: the server names a model that is not there. Ask the person who runs the server.",
+    "providerBusy": "The AI is busy right now. Wait a minute, then ask again.",
+    "refused": "The AI did not take the question. Try asking in other words.",
+    "providerDown": "The AI does not answer right now. Try again later.",
+    "badAnswer": "The AI's answer could not be read. Try again.",
+    "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT."
+  }
+}

@@ -1,6 +1,6 @@
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
-import type { Feature, Request } from '../routes.ts';
+import type { Feature, RouteRequest } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
 import { readEntry, readTag } from './planet-input.ts';
 import { hashText, makeOwnerKey, makeProjectId } from './planet-keys.ts';
@@ -26,8 +26,8 @@ const DEFAULT_DATA_DIR = 'data';
 const BAD_QUERY: Reply = { status: 400, body: { error: 'bad-query' } };
 
 // A remix records the project it came from, which must be one others can see.
-function publish(parts: PlanetParts, request: Request, remixedFrom: string | null): Reply {
-  if (!parts.publishLimit.isAllowed(request.ip, Date.now())) return TOO_MANY;
+function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string | null): Reply {
+  if (!parts.publishLimit.isAllowed(request.callerAddress, Date.now())) return TOO_MANY;
   if (remixedFrom !== null && findVisibleProject(parts.database, remixedFrom) === undefined) {
     return NOT_FOUND;
   }
@@ -63,7 +63,7 @@ function readListQuery(searchParams: URLSearchParams): ListQuery | undefined {
   return { text, tag, order: orderText, page };
 }
 
-function list(parts: PlanetParts, request: Request): Reply {
+function list(parts: PlanetParts, request: RouteRequest): Reply {
   const query = readListQuery(request.url.searchParams);
   if (query === undefined) return BAD_QUERY;
   const found = listProjects(parts.database, query);
@@ -73,7 +73,7 @@ function list(parts: PlanetParts, request: Request): Reply {
   };
 }
 
-function getOne(parts: PlanetParts, request: Request): Reply {
+function getOne(parts: PlanetParts, request: RouteRequest): Reply {
   const found = findVisibleProject(parts.database, idOf(request));
   if (found === undefined) return NOT_FOUND;
   const file = Buffer.from(found.file).toString('base64');

@@ -107,6 +107,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   exporter writes comes back as the instrument it came from; and `drumOf(key)`, the nearest kit
   sound for each General MIDI drum key, like `snare` for 38 and 40 (a key with no kit sound plays
   the kick). Both tables are in `general-midi.ts`.
+- `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
+  project** does, for a plugin that makes a song itself, like the `ai` plugin's AI Tune Maker.
 - `drumOnStaff(step, octave, head)`: the kit sound at a place on a drum staff, by the standard drum
   key the sheet music exporters write (kick F4, snare C5, clap C5 with a cross, hi-hat G5 …). A
   head the key doesn't use there reads as the first sound there; an unused place plays the kick.

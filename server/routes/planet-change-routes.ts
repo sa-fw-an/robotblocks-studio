@@ -1,5 +1,5 @@
 import type { Reply } from '../json.ts';
-import type { Request, Routes } from '../routes.ts';
+import type { RouteRequest, Routes } from '../routes.ts';
 import { readEntry, readKey } from './planet-input.ts';
 import { hashText, isSameSecret } from './planet-keys.ts';
 import { NOT_FOUND, TOO_MANY, idOf } from './planet-parts.ts';
@@ -20,7 +20,7 @@ const DONE: Reply = { status: 200, body: { ok: true } };
 const WRONG_KEY: Reply = { status: 403, body: { error: 'wrong-key' } };
 
 // Only the person with the owner key may change a project, hidden or not.
-function ownerCheck(parts: PlanetParts, request: Request): Reply | undefined {
+function ownerCheck(parts: PlanetParts, request: RouteRequest): Reply | undefined {
   const ownerKeyHash = findOwnerKeyHash(parts.database, idOf(request));
   if (ownerKeyHash === undefined) return NOT_FOUND;
   const ownerKey = readKey(request.body, 'ownerKey');
@@ -28,7 +28,7 @@ function ownerCheck(parts: PlanetParts, request: Request): Reply | undefined {
   return undefined;
 }
 
-function update(parts: PlanetParts, request: Request): Reply {
+function update(parts: PlanetParts, request: RouteRequest): Reply {
   const refused = ownerCheck(parts, request);
   if (refused !== undefined) return refused;
   const entry = readEntry(request.body);
@@ -37,7 +37,7 @@ function update(parts: PlanetParts, request: Request): Reply {
   return DONE;
 }
 
-function remove(parts: PlanetParts, request: Request): Reply {
+function remove(parts: PlanetParts, request: RouteRequest): Reply {
   const refused = ownerCheck(parts, request);
   if (refused !== undefined) return refused;
   deleteProject(parts.database, idOf(request));
@@ -45,17 +45,17 @@ function remove(parts: PlanetParts, request: Request): Reply {
 }
 
 // Each IP address counts once per project, so one person can't hide a project alone.
-function report(parts: PlanetParts, request: Request): Reply {
-  if (!parts.reportLimit.isAllowed(request.ip, Date.now())) return TOO_MANY;
+function report(parts: PlanetParts, request: RouteRequest): Reply {
+  if (!parts.reportLimit.isAllowed(request.callerAddress, Date.now())) return TOO_MANY;
   const id = idOf(request);
   if (findVisibleProject(parts.database, id) === undefined) return NOT_FOUND;
-  const reports = addReport(parts.database, id, hashText(request.ip));
+  const reports = addReport(parts.database, id, hashText(request.callerAddress));
   if (reports >= HIDE_AFTER_REPORTS) setHidden(parts.database, id, true);
   return DONE;
 }
 
 // With no ADMIN_KEY set, nobody is the admin.
-function setHiddenAsAdmin(parts: PlanetParts, request: Request, isHidden: boolean): Reply {
+function setHiddenAsAdmin(parts: PlanetParts, request: RouteRequest, isHidden: boolean): Reply {
   const adminKey = readKey(request.body, 'adminKey');
   if (parts.adminKey === '' || adminKey === undefined) return WRONG_KEY;
   if (!isSameSecret(adminKey, hashText(parts.adminKey))) return WRONG_KEY;

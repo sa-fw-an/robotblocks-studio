@@ -5,8 +5,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
-import { openApp, pickPreset, turnOnPlugins } from './app-page';
+import { openApp, pickPreset, setServerAddress, turnOnPlugins } from './app-page';
 import { showTool } from './tool-page';
 
 // The preview the e2e tests open, which the server must allow to call it.
@@ -37,22 +36,19 @@ async function startServer(dataDir: string): Promise<{ server: ChildProcess; add
       PLANET: 'on',
       ALLOWED_ORIGINS: APP_ORIGIN,
     },
+    stdio: 'ignore',
   });
-  await new Promise<void>((resolve) => {
-    server.stdout.on('data', (chunk: Buffer) => {
-      if (chunk.toString().includes('listening')) resolve();
-    });
-  });
-  return { server, address: `http://localhost:${String(port)}` };
-}
-
-async function setServerAddress(page: Page, address: string): Promise<void> {
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
-  await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
-  await page.keyboard.press('Escape');
-  await expect(settings).toHaveCount(0);
+  // The server listens on 127.0.0.1 only, so the address names it, not localhost, which may mean ::1.
+  const address = `http://127.0.0.1:${String(port)}`;
+  await expect
+    .poll(() =>
+      fetch(`${address}/health`).then(
+        (answer) => answer.ok,
+        () => false,
+      ),
+    )
+    .toBe(true);
+  return { server, address };
 }
 
 test('a project published to Planet shows in Explore and in My projects, and opens again', async ({

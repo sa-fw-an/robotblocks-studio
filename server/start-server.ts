@@ -5,7 +5,7 @@ import { corsHeaders, mayChange } from './cors.ts';
 import { readJsonBody, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
 import { findHandler } from './routes.ts';
-import type { Feature, Handler, Request, Routes } from './routes.ts';
+import type { Feature, Handler, RouteRequest, Routes } from './routes.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
 const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
@@ -28,7 +28,7 @@ function listRoutes(config: Config, features: readonly Feature[]): Routes {
 }
 
 // The server is where a route's error ends: it answers 500 and writes the error for whoever runs it.
-async function runHandler(handler: Handler, request: Request): Promise<Reply> {
+async function runHandler(handler: Handler, request: RouteRequest): Promise<Reply> {
   try {
     return await handler(request);
   } catch (error) {
@@ -37,7 +37,22 @@ async function runHandler(handler: Handler, request: Request): Promise<Reply> {
   }
 }
 
-async function answerRoute(request: IncomingMessage, routes: Routes): Promise<Reply> {
+// The caller's network address. A proxy puts the caller's own first in X-Forwarded-For; that header is
+// trusted only when TRUST_PROXY says a proxy is there, since any caller can write it.
+function callerAddressOf(request: IncomingMessage, trustsProxy: boolean): string {
+  const forwarded = request.headers['x-forwarded-for'];
+  const firstForwarded =
+    typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined;
+  if (trustsProxy && firstForwarded !== undefined && firstForwarded !== '') return firstForwarded;
+  // A closed connection has no address; it gets no answer anyway.
+  return request.socket.remoteAddress ?? '';
+}
+
+async function answerRoute(
+  request: IncomingMessage,
+  routes: Routes,
+  trustsProxy: boolean,
+): Promise<Reply> {
   const url = new URL(request.url ?? '/', 'http://localhost');
   const handler = findHandler(routes, request.method ?? 'GET', url.pathname);
   if (handler === undefined) return NOT_FOUND;
@@ -47,8 +62,7 @@ async function answerRoute(request: IncomingMessage, routes: Routes): Promise<Re
   return runHandler(handler, {
     url,
     body: body.kind === 'json' ? body.value : undefined,
-    // A closed connection has no address; the empty one still counts toward limits.
-    ip: request.socket.remoteAddress ?? '',
+    callerAddress: callerAddressOf(request, trustsProxy),
   });
 }
 
@@ -70,7 +84,7 @@ async function answer(
     origin: request.headers.origin,
   };
   const reply = mayChange(caller, config.allowedOrigins)
-    ? await answerRoute(request, routes)
+    ? await answerRoute(request, routes, config.trustsProxy)
     : FORBIDDEN;
   writeJson(response, reply, headers);
   // The rest of a too-big body is never read: hang up once the answer is sent.
