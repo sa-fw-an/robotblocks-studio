@@ -103,6 +103,17 @@ test('a transpose inside an invert is mirrored, and one outside it is not', () =
   expect([...playedPitches(inside), ...playedPitches(outside)]).toEqual([['fa 4'], ['la 4']]);
 });
 
+test('part of a semitone inside an invert is mirrored too: D4 up 0.5 around C4 is 2.5 below C4', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([transpose, { semitones: 0.5 }]), mouthOf([pitch, { pitch: 're 4' }])],
+  });
+
+  runBlock(invert, world, { pitch: { name: 'do', octave: 4 }, style: 'even' });
+
+  const c4 = 440 * 2 ** (-9 / 12);
+  expect(world.sound.notes[0]?.hz).toBeCloseTo(c4 * 2 ** (-2.5 / 12), 10);
+});
+
 test('accidental with a choice it does not know stops the thread with an error', () => {
   expect(() => holderAroundPitch(accidental, { accidental: 'loud' }, 'sol 4')).toThrow(
     new FakeFailure('notChoice'),
