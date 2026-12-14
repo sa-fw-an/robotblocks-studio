@@ -37,16 +37,30 @@ function parseJson(text: string): RequestBody {
   }
 }
 
-/** Reads a request's whole body as JSON. A body over the limit is read to its end but not kept. */
-export async function readJsonBody(request: IncomingMessage): Promise<RequestBody> {
-  const chunks: Buffer[] = [];
-  let size = 0;
-  for await (const chunk of request) {
-    if (!Buffer.isBuffer(chunk)) continue;
-    size += chunk.length;
-    if (size <= MOST_BODY_BYTES) chunks.push(chunk);
-  }
-  if (size > MOST_BODY_BYTES) return { kind: 'too-big' };
-  const text = Buffer.concat(chunks).toString('utf8');
+function readText(text: string): RequestBody {
   return text === '' ? { kind: 'empty' } : parseJson(text);
+}
+
+/** Reads a request's whole body as JSON. Reading stops as soon as the body is over the limit. */
+export function readJsonBody(request: IncomingMessage): Promise<RequestBody> {
+  if (Number(request.headers['content-length']) > MOST_BODY_BYTES) {
+    return Promise.resolve({ kind: 'too-big' });
+  }
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    // With no text encoding set, a request gives its body as Buffers.
+    request.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size <= MOST_BODY_BYTES) chunks.push(chunk);
+      else {
+        request.pause();
+        resolve({ kind: 'too-big' });
+      }
+    });
+    request.on('end', () => {
+      resolve(readText(Buffer.concat(chunks).toString('utf8')));
+    });
+    request.on('error', reject);
+  });
 }

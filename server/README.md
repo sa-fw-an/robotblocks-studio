@@ -78,7 +78,7 @@ How routes work:
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
 - Answer `{ status, body }`. The server sends the body as JSON.
-- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413, an unknown route gets 404.
+- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
 - Keep a feature's files in `DATA_DIR` (default `server/data/`).
 
 `node:sqlite` is built into Node 26, so a feature that keeps many records can use it without a library.
