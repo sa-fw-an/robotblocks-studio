@@ -5,7 +5,7 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset, turnOnPlugins } from './app-page';
+import { openApp, pickPreset, setServerAddress, turnOnPlugins } from './app-page';
 import { showTool } from './tool-page';
 
 /** The port our server listens on in these tests, apart from a server you may run yourself. */
@@ -70,11 +70,6 @@ export async function openAiTool(page: Page, title: string, address = AI_SERVER)
   await openApp(page);
   await pickPreset(page, 'Studio');
   await turnOnPlugins(page, ['AI tools']);
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
-  await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await setServerAddress(page, address);
   return showTool(page, title);
 }

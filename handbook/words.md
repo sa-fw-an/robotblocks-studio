@@ -76,4 +76,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
 | **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
+| **Planet** | The server feature for sharing projects: publish, find, open and remix them. | gallery, community |
+| **owner key** | The secret Planet gives back when you publish. Only it can update or delete that project. | password, token |
+| **remix** | A changed copy of someone's shared project, published as a new project that records where it came from. | fork |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |

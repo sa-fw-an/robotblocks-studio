@@ -119,6 +119,14 @@ test('a route that fails answers 500', async () => {
   expect(response.status).toBe(500);
 });
 
+test("a route gets the caller's IP address", async () => {
+  const { address } = await startOnFreePort({}, [WHO]);
+
+  const response = await fetch(`${address}/who`);
+
+  expect(await response.text()).toMatch(/127\.0\.0\.1|::1/);
+});
+
 test("the browser's first ask from an allowed page gets the CORS headers", async () => {
   const { address } = await startOnFreePort({ ALLOWED_ORIGINS: 'http://app.test' }, []);
 
