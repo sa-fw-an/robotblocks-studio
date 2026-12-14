@@ -21,10 +21,19 @@ in plain numbers. `plus`
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text like `"3.1"` is
 words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as that is how a
 project saves a fraction.
+An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
+for that" instead of giving Infinity.
 
 A `do` with no inputs, inside an action, passes on that action's inputs, so `input 1`
 in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,
 gives the action only its own inputs.
+
+A `do` that is the last block of the action it sits in hands its call back to that action's
+caller, which runs it next. So an action that ends with `do` of itself repeats forever, without
+getting deeper. Only the run a `do` or `calc` started hands back: when an `on every note` or a
+`run block` runs the action's stack, its last `do` calls as usual. A call made anywhere else, like
+inside an `if`, goes one deeper, and more than 100
+deep stops that thread with an error.
 
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
