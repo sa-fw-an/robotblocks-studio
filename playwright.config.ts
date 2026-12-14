@@ -9,7 +9,8 @@ export default defineConfig({
   testDir: 'apps/studio/e2e',
   // Each test opens its own page, so the tests inside one file can run side by side on separate workers too.
   fullyParallel: true,
-  use: { baseURL: `http://localhost:${PREVIEW_PORT}` },
+  // Google Chrome itself, as people use it, not Playwright's own build, which can't make AAC sound.
+  use: { baseURL: `http://localhost:${PREVIEW_PORT}`, channel: 'chrome' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: TOUCH_TESTS },
     // A phone the size of a Galaxy S25 Ultra; its browsers, Chrome and Samsung Internet, are Chromium.
