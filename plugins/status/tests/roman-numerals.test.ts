@@ -3,8 +3,8 @@ import { findChord } from '../chords';
 import { isMinorMode, leadingNoteOf, romanNumeral } from '../roman-numerals';
 import type { HarmonyKey } from '../roman-numerals';
 
-const C_MAJOR: HarmonyKey = { tonic: 48, isMinor: false };
-const A_MINOR: HarmonyKey = { tonic: 57, isMinor: true };
+const C_MAJOR: HarmonyKey = { tonic: 48, tonicLetter: 0, isMinor: false };
+const A_MINOR: HarmonyKey = { tonic: 57, tonicLetter: 5, isMinor: true };
 
 // The Roman numeral of the chord these pitches (semitones above C0) make.
 function numeralOf(semitones: number[], key: HarmonyKey): string {
@@ -73,7 +73,7 @@ test('a mode with a minor third and no major third is minor: natural minor and d
 });
 
 test('in C minor, D F Ab B is the leading-note seventh vii°65, not ii°7', () => {
-  const C_MINOR: HarmonyKey = { tonic: 48, isMinor: true };
+  const C_MINOR: HarmonyKey = { tonic: 48, tonicLetter: 0, isMinor: true };
 
   expect(numeralOf([50, 53, 56, 59], C_MINOR)).toBe('vii°65');
 });
