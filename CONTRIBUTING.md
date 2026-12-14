@@ -49,7 +49,7 @@ The [handbook](handbook/README.md) has one short page for each kind of change: a
    ```
 
 6. Commit. The git hooks format your files and check the commit message.
-7. Push the branch and open a pull request into `develop`. CI runs format, types, lint, unit tests and the build. Merge it once CI passes, with a plain merge.
+7. Push the branch and open a pull request into `develop`. CI runs format, types, lint, unit tests and the build. Merge it once CI passes, with a plain merge. How CI works: [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md).
 
 ## Commit messages
 
