@@ -1,9 +1,12 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { edoPitchOfNumber, semitoneOfNumber } from '../pitch-numbers';
+import { addHertz } from '../add-pitch';
+import { customHertzOfNumber, edoPitchOfNumber, semitoneOfNumber } from '../pitch-numbers';
 import { edoStepsPerOctave } from '../edo-steps';
 import musicMemory from '../memory';
 import { pitchFromSemitone } from '../pitch-hertz';
 import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
+import { addToNote } from '../play-note';
+import { playerForBlock } from '../player';
 
 export default defineBlock({
   name: 'pitch-number',
@@ -24,6 +27,14 @@ export default defineBlock({
   *run(ctx, { number }) {
     const thread = ctx.memory(musicMemory);
     const tuning = tuningForBlock(ctx);
+    // A custom temperament's own steps play as hertz, except inside define-mode, which counts semitones.
+    const customHz = customHertzOfNumber(number, thread, tuning);
+    if (customHz !== undefined && thread.definingMode === null) {
+      const player = playerForBlock(ctx);
+      return yield* addToNote(player, (note) => {
+        addHertz(player, note, customHz);
+      });
+    }
     const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
     const pitch =
       stepsPerOctave === undefined
