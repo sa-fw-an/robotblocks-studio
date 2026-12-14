@@ -12,8 +12,7 @@ export default defineBlock({
   *run(ctx, { value }) {
     const running = ctx.memory(memory).switches.at(-1);
     if (running === undefined) return ctx.fail('notInSwitch');
-    if (running.isMatched || running.isDefaultTurn) return;
-    if (!isSameValue(running.value, value)) return;
+    if (running.isMatched || !isSameValue(running.value, value)) return;
     running.isMatched = true;
     return yield* ctx.runMouth('do');
   },
