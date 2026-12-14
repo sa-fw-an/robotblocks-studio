@@ -41,3 +41,30 @@
   outline: var(--rbs-focus-outline);
   outline-offset: 1px;
 }
+
+.ai-talk {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-talk:empty {
+  display: none;
+}
+
+/* The learner's answers sit at the end of the line, the mentor's at the start. */
+.ai-message[data-role='learner'] {
+  margin-inline-start: 2rem;
+}
+
+.ai-message[data-role='mentor'] {
+  margin-inline-end: 2rem;
+}
+
+.ai h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

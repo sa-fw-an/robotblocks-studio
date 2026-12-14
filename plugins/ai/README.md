@@ -1,7 +1,7 @@
 # ai plugin
 
-AI tools for learners: the AI Debugger gives a hint when a program goes wrong, and the AI Tune
-Maker makes a tune from a few words. Every tool asks
+AI tools for learners: the AI Debugger gives a hint when a program goes wrong, the AI Tune Maker
+makes a tune from a few words, and AI Reflection talks about a finished project. Every tool asks
 the shared server's `ai` server feature, which calls an AI provider; the key stays on the server,
 and the app never calls a provider itself.
 
@@ -9,7 +9,7 @@ and the app never calls a provider itself.
 
 | Palette | Blocks |
 |---|---|
-| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens the AI Debugger. `tune-maker` (Start, trigger `tool`): a click opens the AI Tune Maker |
+| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens the AI Debugger. `tune-maker` (Start, trigger `tool`): a click opens the AI Tune Maker. `reflection` (Start, trigger `tool`): a click opens AI Reflection |
 
 Settings › Tools… opens each tool too.
 
@@ -51,6 +51,19 @@ Settings › Tools… opens each tool too.
   Start stack for each voice, in one edit step, so one undo takes it back. A tune the reader can't
   read is said in the reader's own words, and nothing is added. The tune is data: it is only read,
   never run.
+
+## AI Reflection
+
+- **The talk** (`tools/use-reflection.ts`): **Start talking** sends the project's outline to
+  `/ai/reflect`. The mentor (the model) says what it thinks the project does and asks one question.
+  Each answer goes back with the whole talk, and the mentor says one kind thing about it and asks
+  the next question: what you made and why, what was hard, what you learned, what you would try next.
+- **The end:** after the third answer, or on **Sum up now**, the mentor sums up instead: a short list
+  of what you made and learned, and one idea to try next. **Talk again** starts over.
+- **Nothing is kept:** the talk lives only in the open window. The server keeps nothing either; the
+  app sends the whole talk each time.
+- A failed ask leaves the talk as it was, with the answer still in its box, so you can send it again.
+- The talk is a list with `role="log"`, so a screen reader hears each new message.
 
 ## Needs
 

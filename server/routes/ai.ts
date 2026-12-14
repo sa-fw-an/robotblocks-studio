@@ -2,6 +2,7 @@ import { readAiConfig } from '../ai/ai-config.ts';
 import { makeAiRoute } from '../ai/ai-route.ts';
 import { debugTool } from '../ai/debug-tool.ts';
 import { makeRateLimit } from '../ai/rate-limit.ts';
+import { reflectTool } from '../ai/reflect-tool.ts';
 import { tuneTool } from '../ai/tune-tool.ts';
 import type { Feature } from '../routes.ts';
 
@@ -16,6 +17,7 @@ export const ai: Feature = {
     return {
       'POST /ai/debug': makeAiRoute(config, isAllowed, debugTool),
       'POST /ai/tune': makeAiRoute(config, isAllowed, tuneTool),
+      'POST /ai/reflect': makeAiRoute(config, isAllowed, reflectTool),
     };
   },
 };
