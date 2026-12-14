@@ -125,7 +125,8 @@ function soundNote(
   }
   if (voice.isDrums) {
     const key = tools.writtenPitch(note.letter, 0, note.octave)?.key ?? 0;
-    return { ...placed, key, drum: tools.drumOnStaff(note.letter, note.octave, 'normal') };
+    // ABC writes no note heads, so the head is left empty and the first sound at the place is read.
+    return { ...placed, key, drum: tools.drumOnStaff(note.letter, note.octave, '') };
   }
   const written = tools.writtenPitch(note.letter, alter, note.octave);
   return written === undefined ? undefined : { ...placed, ...written };
