@@ -62,11 +62,25 @@ test('Sum up asks for the summary and shows it, with nothing more to answer', as
   await sendAnswer('A tune');
   await screen.findByText('A tune');
 
-  serverAnswers({ answer: '- You made a tune.' });
+  const summing = serverAnswers({ answer: '- You made a tune.' });
   await press('Sum up now');
 
   await screen.findByRole('heading', { name: 'Summary' });
   expect(sentBody(fetchFake, 1)).toMatchObject({ isEnding: false });
+  // The mentor's second question is not answered, so it is left out: the talk ends with an answer.
+  expect(sentBody(summing)).toEqual({
+    outline: expect.any(String) as unknown,
+    messages: [
+      { role: 'mentor', text: 'What did you make?' },
+      { role: 'learner', text: 'A tune' },
+    ],
+    isEnding: true,
+  });
+  expect(talkLines()).toEqual([
+    'MentorWhat did you make?',
+    'YouA tune',
+    'MentorWhat did you make?',
+  ]);
   expect(screen.getByRole('status').textContent).toBe('Here is what you made and learned.');
   expect(screen.queryByLabelText('Your answer')).toBeNull();
 });
