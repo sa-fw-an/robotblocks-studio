@@ -1,0 +1,24 @@
+name: Idea
+description: A new block, plugin or change you would like.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: What you are trying to make, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How the app could help. A sketch of the blocks is welcome.
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Which plugin it belongs to
+      description: Leave empty if you are not sure.
+      placeholder: music
