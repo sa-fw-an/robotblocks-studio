@@ -65,6 +65,7 @@
     "refused": "The AI did not take the question. Try asking in other words.",
     "providerDown": "The AI does not answer right now. Try again later.",
     "badAnswer": "The AI's answer could not be read. Try again.",
-    "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT."
+    "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT.",
+    "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account."
   }
 }

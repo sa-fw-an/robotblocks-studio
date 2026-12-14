@@ -16,6 +16,7 @@ const PROBLEM_KEYS: Readonly<Record<string, string>> = {
   'provider-down': 'providerDown',
   'bad-answer': 'badAnswer',
   'too-long': 'tooLong',
+  'no-credit': 'noCredit',
 };
 
 /** What an AI route answered: its JSON, or words that say why there is no answer, ready to show. */

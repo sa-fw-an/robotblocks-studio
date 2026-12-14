@@ -65,3 +65,13 @@ test('an answer cut short by the token limit gets its own words', async () => {
     words: 'words for ai.problems.tooLong',
   });
 });
+
+test('an AI account with no credit left gets its own words, not busy', async () => {
+  serverAnswers({ error: 'no-credit' }, 502);
+  const api = await aiApi();
+
+  expect(await askAi(api, '/ai/debug', {})).toEqual({
+    isAnswered: false,
+    words: 'words for ai.problems.noCredit',
+  });
+});
