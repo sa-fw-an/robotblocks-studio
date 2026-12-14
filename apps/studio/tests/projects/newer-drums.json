@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "p_newdrums",
+  "title": "The newer drums",
+  "created": "2026-12-14T00:00:00Z",
+  "modified": "2026-12-14T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    },
+    {
+      "name": "drums",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "inside": {
+        "do": "n1"
+      }
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d1"
+      },
+      "next": "n2"
+    },
+    "d1": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "heavy-kick"
+      }
+    },
+    "n2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d2"
+      },
+      "next": "n3"
+    },
+    "d2": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "hard-snare"
+      }
+    },
+    "n3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d3"
+      },
+      "next": "n4"
+    },
+    "d3": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "soft-snare"
+      }
+    },
+    "n4": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d4"
+      },
+      "next": "n5"
+    },
+    "d4": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "snare-roll"
+      }
+    },
+    "n5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d5"
+      },
+      "next": "n6"
+    },
+    "d5": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "high-tom"
+      }
+    },
+    "n6": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d6"
+      },
+      "next": "n7"
+    },
+    "d6": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "mid-tom"
+      }
+    },
+    "n7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d7"
+      },
+      "next": "n8"
+    },
+    "d7": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "low-tom"
+      }
+    },
+    "n8": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d8"
+      },
+      "next": "n9"
+    },
+    "d8": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "closed-hi-hat"
+      }
+    },
+    "n9": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d9"
+      },
+      "next": "n10"
+    },
+    "d9": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "open-hi-hat"
+      }
+    },
+    "n10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d10"
+      },
+      "next": "n11"
+    },
+    "d10": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "pedal-hi-hat"
+      }
+    },
+    "n11": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d11"
+      }
+    },
+    "d11": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "high-cow-bell"
+      }
+    }
+  }
+}

@@ -33,6 +33,16 @@ None. Import Music's tool block is `import-song`'s.
   play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
   before it. Grace notes before a rest, a backup or a forward are left out, and so are
   `steal-time` and `make-time`.
+- **Staccato, accents, dynamics and hairpins** (`note-marks.ts`): a note whose `<articulations>`
+  hold `<staccato/>` is staccato, and one with `<accent/>` accented. A dynamics mark (ppp, pp, p,
+  mp, mf, f, ff or fff), in a `<direction>` or in a note's `<notations>`, gives the volume the
+  `import-song` service's `volumeOf` says to every note of the part that starts at or after its
+  time, until the next mark in time, so a mark in a second voice after a `<backup>` counts from
+  where it sits. A `<wedge>` (crescendo or diminuendo) puts the notes that start from it until its
+  stop under a crescendo or decrescendo hairpin, the same way. A direction's `<offset>` moves its
+  time; a mark on a note counts from that note's start. Notes before the first mark play at
+  music's starting volume. Import Music plays them in `set-volume`, `crescendo`, `decrescendo`,
+  `accent` and `staccato` blocks.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
@@ -64,12 +74,16 @@ None. Import Music's tool block is `import-song`'s.
   drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
   (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
   from its place on the staff and its `notehead`, by the standard drum key the sheet music
-  exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, G5 with a cross
-  the hi-hat. A place the key doesn't use plays the kick.
+  exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, E5 the high tom,
+  E5 with a triangle the cow bell, G5 with a cross the hi-hat. A place the key doesn't use plays
+  the kick. A staff with one line (`<staff-lines>1</staff-lines>`), a percussion line, skips the
+  pedal hi-hat, low tom and high tom places, so its notes on B4 play the kick.
 
 ## Left out
 
-Dynamics, articulations and other marks, lyrics (there are no lyric blocks), `time-only` (a sound
+Other dynamics marks (like sfz and fp), `<sound dynamics>`, a direction's `<voice>` (a mark
+counts for every voice of the part), articulations other than staccato and accent, other
+marks, lyrics (there are no lyric blocks), `time-only` (a sound
 for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says
@@ -80,7 +94,7 @@ and a score whose repeats would play too long (more than 20000 measures).
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `instrumentOf`, `drumOf`, `drumOnStaff` and `graceLengths`.
+  `instrumentOf`, `drumOf`, `drumOnStaff`, `graceLengths` and `volumeOf`.
 
 ## Services it gives
 

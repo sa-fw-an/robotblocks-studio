@@ -60,3 +60,14 @@ test('General MIDI drum keys play the matching kit sound', () => {
 test('a drum key no kit sound has plays as the kick', () => {
   expect(drumOf(100)).toBe('kick');
 });
+
+test('the General MIDI toms, snares and hi-hats play our drum of the same name', () => {
+  expect([40, 44, 45, 46, 47, 50].map(drumOf)).toEqual([
+    'hard-snare',
+    'pedal-hi-hat',
+    'low-tom',
+    'open-hi-hat',
+    'mid-tom',
+    'high-tom',
+  ]);
+});

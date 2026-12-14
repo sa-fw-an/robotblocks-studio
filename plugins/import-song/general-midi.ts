@@ -34,15 +34,22 @@ const INSTRUMENT_PROGRAMS: [string, number[]][] = [
   ['sound.banjo', [105, 106]],
 ];
 
-// Each kit sound and the General MIDI drum keys (on channel 10) it plays, nearest first when none matches.
+// Each kit sound and the General MIDI drum keys (channel 10) it plays. A key reads as the drum General
+// MIDI names for it, so the darbuka, which the MIDI exporter writes as 50, comes back as the high tom.
 const DRUM_KEYS: [string, number[]][] = [
   ['bass-drum', [35, 86, 87]],
   ['kick', [36]],
-  ['snare', [37, 38, 40]],
+  ['snare', [37, 38]],
+  ['hard-snare', [40]],
   ['clap', [27, 31, 32, 33, 39, 85]],
   ['floor-tom', [41, 43]],
-  ['tom', [45, 47, 48, 50, 65, 66]],
-  ['hi-hat', [42, 44, 46, 70]],
+  ['low-tom', [45]],
+  ['mid-tom', [47, 48]],
+  ['high-tom', [50]],
+  ['tom', [65, 66]],
+  ['hi-hat', [42, 70]],
+  ['pedal-hi-hat', [44]],
+  ['open-hi-hat', [46]],
   ['crash', [49, 52, 57]],
   ['ride-bell', [34, 51, 53, 59]],
   ['finger-cymbals', [54, 69, 83]],
