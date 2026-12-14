@@ -118,6 +118,14 @@ test('transpose moves pitches by semitones, spelled to suit the key: 2 makes sol
   ]);
 });
 
+test('transpose by part of a semitone plays between the semitones: A4 up 1.5 is a quarter tone above A♯4', () => {
+  const quarterTone = holderAroundPitch(transpose, { semitones: 1.5 }, 'A4');
+  const quarterToneDown = holderAroundPitch(transpose, { semitones: -0.5 }, 'A4');
+
+  expect(quarterTone.sound.notes[0]?.hz).toBeCloseTo(440 * 2 ** (1.5 / 12), 10);
+  expect(quarterToneDown.sound.notes[0]?.hz).toBeCloseTo(440 * 2 ** (-0.5 / 12), 10);
+});
+
 test('scalar-transpose moves pitches along the scale: 1 makes sol into la, 2 makes ti into re', () => {
   expect(playedPitches(holderAroundPitch(scalarTranspose, { steps: 1 }, 'sol 4'))).toEqual([
     ['la 4'],

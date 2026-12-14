@@ -663,7 +663,7 @@
     "slots": {
       "semitones": "semitones"
     },
-    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0."
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone."
   },
   "scalar-transpose": {
     "label": "scalar transpose",
