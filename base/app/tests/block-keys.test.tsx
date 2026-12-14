@@ -121,3 +121,29 @@ test('U on a slot whose value no block can hold says so and changes nothing', as
   expect(mounted.source.canUndo()).toBe(false);
   expect(mounted.announcer.read().polite).toBe("words: hi can't be pulled out");
 });
+
+test('Shift Enter picks up just this block: the blocks below stay where they are', async () => {
+  const mounted = await mountWithFocusOn('step 1');
+  const user = userEvent.setup();
+
+  await user.keyboard('{Shift>}{Enter}{/Shift}');
+  await settle();
+  expect(mounted.announcer.read().polite).toMatch(/^Moving step 1\./);
+  await user.keyboard('{ArrowDown}{Enter}');
+
+  const blocks = mounted.source.read().blocks;
+  expect(blocks.go?.inside?.do).toBe('a2');
+  expect(blocks.a1?.next).toBeUndefined();
+  expect(blocks.a2?.next).toBe('a1');
+});
+
+test('Shift Enter on a slot opens its picker, as Enter does', async () => {
+  await mountEditor(project);
+  act(() => {
+    screen.getByRole('button', { name: /^far: 1/ }).focus();
+  });
+
+  await userEvent.setup().keyboard('{Shift>}{Enter}{/Shift}');
+
+  expect(screen.getByRole('dialog', { name: 'far' })).toBeTruthy();
+});

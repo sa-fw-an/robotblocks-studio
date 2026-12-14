@@ -1,9 +1,10 @@
 import type { BlockId, EditStep, Project } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 
-/** What move mode carries: a block in the project with every block below it, a new block from a palette, or a palette's template. */
+/** What move mode carries: a block in the project with every block below it (or, with `justThis`, alone),
+ * a new block from a palette, or a palette's template. */
 export type Moving =
-  | { kind: 'blocks'; top: BlockId }
+  | { kind: 'blocks'; top: BlockId; justThis: boolean }
   | { kind: 'new'; fullName: string }
   | { kind: 'template'; fullName: string };
 

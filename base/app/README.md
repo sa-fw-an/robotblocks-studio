@@ -25,5 +25,6 @@ It may import every layer below it.
 - Words a user sees come from `text/`. Colours come from `src/themes/`.
 - Editor view state may use zustand. Nothing else in the base does.
 - Every control works with the keyboard and has a name a screen reader can say.
+- An error that nothing catches, or a failed promise nobody waits on, shows an error notice (`src/window/failure-notices.ts`). The browser's console keeps the details.
 
 How to change it: [change-the-ui.md](../../handbook/change-the-ui.md).

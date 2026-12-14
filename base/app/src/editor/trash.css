@@ -104,9 +104,11 @@
 }
 
 /* Empty trash stays at the bottom, under the list, whatever its length. */
-.rbs-trash-empty {
+.rbs-trash-footer {
   flex: none;
-  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 8px 8px 4px;
 }
 
