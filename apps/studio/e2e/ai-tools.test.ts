@@ -63,3 +63,18 @@ test('the AI Tune Maker shows the tune in ABC notation and adds it as blocks', a
   );
   await expect(workspaceBlocks(page)).not.toHaveCount(blocksBefore);
 });
+
+test('AI Reflection asks a question, takes an answer, and sums up', async ({ page }) => {
+  const tool = await openAiTool(page, 'AI Reflection');
+
+  await tool.getByRole('button', { name: 'Start talking' }).click();
+  const talk = tool.getByRole('log', { name: 'Your talk with the mentor' });
+  await expect(talk).toContainText('What did you make today?');
+  await tool.getByRole('textbox', { name: 'Your answer' }).fill('A happy tune');
+  await tool.getByRole('textbox', { name: 'Your answer' }).press('Enter');
+  await expect(talk).toContainText('A happy tune');
+  await tool.getByRole('button', { name: 'Sum up now' }).click();
+
+  await expect(tool.getByRole('heading', { name: 'Summary' })).toBeVisible();
+  await expect(tool.getByRole('listitem').last()).toHaveText('You learned about repeat.');
+});

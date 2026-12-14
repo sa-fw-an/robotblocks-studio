@@ -1,9 +1,10 @@
 {
   "title": "Herramientas de IA",
-  "description": "Pide a una IA una pista cuando tu programa falla, o una melodía hecha con pocas palabras. Necesita el servidor compartido con su parte de IA preparada.",
+  "description": "Pide a una IA una pista cuando tu programa falla, una melodía hecha con pocas palabras, o habla de lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
   "tools": {
     "debugger": "Depurador IA",
-    "tune-maker": "Creador de melodías IA"
+    "tune-maker": "Creador de melodías IA",
+    "reflection": "Reflexión IA"
   },
   "debugger": {
     "label": "depurador IA",
@@ -12,6 +13,10 @@
   "tune-maker": {
     "label": "creador de melodías IA",
     "help": "Haz clic para abrir el Creador de melodías IA: describe una melodía con pocas palabras y añade como bloques la melodía que crea."
+  },
+  "reflection": {
+    "label": "reflexión IA",
+    "help": "Haz clic para abrir Reflexión IA: después de crear un proyecto, un mentor te hace unas preguntas y luego resume lo que aprendiste."
   },
   "debug": {
     "noError": "Ningún bloque ha fallado desde que pulsaste Reproducir. Aun así puedes preguntar por tu programa.",
@@ -31,6 +36,20 @@
     "added": "La melodía se ha añadido como pilas de Inicio. Un deshacer la quita.",
     "noReader": "No se puede leer la melodía: el plugin Archivos ABC está desactivado.",
     "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra."
+  },
+  "reflect": {
+    "intro": "¿Has creado algo? Habla de ello con un mentor IA: unas preguntas y luego un resumen de lo que aprendiste. No se guarda nada al cerrar esta ventana.",
+    "start": "Empezar a hablar",
+    "talk": "Tu charla con el mentor",
+    "mentor": "Mentor",
+    "learner": "Tú",
+    "answer": "Tu respuesta",
+    "send": "Enviar",
+    "sumUp": "Resumir ahora",
+    "answered": "El mentor ha respondido.",
+    "summary": "Resumen",
+    "summed": "Esto es lo que creaste y aprendiste.",
+    "again": "Hablar otra vez"
   },
   "status": {
     "checking": "Comprobando el servidor…",

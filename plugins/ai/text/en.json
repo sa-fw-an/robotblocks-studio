@@ -1,9 +1,10 @@
 {
   "title": "AI tools",
-  "description": "Ask an AI for a hint when your program goes wrong, or for a tune made from a few words. Needs the shared server with its AI part set up.",
+  "description": "Ask an AI for a hint when your program goes wrong, for a tune made from a few words, or to talk about what you made. Needs the shared server with its AI part set up.",
   "tools": {
     "debugger": "AI Debugger",
-    "tune-maker": "AI Tune Maker"
+    "tune-maker": "AI Tune Maker",
+    "reflection": "AI Reflection"
   },
   "debugger": {
     "label": "AI debugger",
@@ -12,6 +13,10 @@
   "tune-maker": {
     "label": "AI tune maker",
     "help": "Click to open the AI Tune Maker: describe a tune in a few words, and add the tune it makes as blocks."
+  },
+  "reflection": {
+    "label": "AI reflection",
+    "help": "Click to open AI Reflection: after you make a project, a mentor asks you a few questions about it, then sums up what you learned."
   },
   "debug": {
     "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
@@ -31,6 +36,20 @@
     "added": "The tune is added as Start stacks. One undo takes it back.",
     "noReader": "The tune can't be read: the ABC Files plugin is off.",
     "noNotes": "The tune has no notes to add. Try making another one."
+  },
+  "reflect": {
+    "intro": "Made something? Talk about it with an AI mentor: a few questions, then a summary of what you learned. Nothing is kept once you close this window.",
+    "start": "Start talking",
+    "talk": "Your talk with the mentor",
+    "mentor": "Mentor",
+    "learner": "You",
+    "answer": "Your answer",
+    "send": "Send",
+    "sumUp": "Sum up now",
+    "answered": "The mentor answered.",
+    "summary": "Summary",
+    "summed": "Here is what you made and learned.",
+    "again": "Talk again"
   },
   "status": {
     "checking": "Checking the server…",

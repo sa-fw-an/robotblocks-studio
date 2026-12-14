@@ -16,4 +16,5 @@ test('the ai feature answers each AI tool at its own route', () => {
 
   expect(routes).toContain('POST /ai/debug');
   expect(routes).toContain('POST /ai/tune');
+  expect(routes).toContain('POST /ai/reflect');
 });

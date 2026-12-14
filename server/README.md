@@ -113,6 +113,9 @@ Its routes, one for each AI tool (`ai/*-tool.ts`):
 | --- | --- | --- |
 | `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
 | `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, with a `K:` line; else 502 `bad-answer` |
+| `POST /ai/reflect` | `{ outline, messages, isEnding }`: the project, the talk so far (up to 8 messages, mentor and learner by turns, mentor first) and whether to sum up | `{ answer }`: the mentor's next question, or the summary |
+
+The server keeps nothing of a talk: the app sends the whole talk each time.
 
 Try it with Ollama, on your own computer, with no key:
 

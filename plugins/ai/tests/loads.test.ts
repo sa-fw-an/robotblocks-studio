@@ -7,6 +7,7 @@ test('the plugin loads and starts with only its needs, and adds its tools', asyn
   expect(kernel.turnedOff).toEqual([]);
   expect(kernel.registry.tools.has('ai.debugger')).toBe(true);
   expect(kernel.registry.tools.has('ai.tune-maker')).toBe(true);
+  expect(kernel.registry.tools.has('ai.reflection')).toBe(true);
 });
 
 test('stopping the plugin leaves nothing behind', async () => {
