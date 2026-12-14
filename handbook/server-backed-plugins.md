@@ -78,6 +78,8 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
 
    Every call but a `GET` must send JSON, like this, or the server refuses it (403). The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
+   A real one: the `planet` plugin checks `planet` as its window opens, and says why when it is off (`plugins/planet/tools/use-server-feature.ts`).
+
 `whyOff` gives words in the app's language for each reason:
 
 | Reason | Means |

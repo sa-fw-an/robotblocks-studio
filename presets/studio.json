@@ -54,8 +54,11 @@
     "mic",
     "camera",
     "program-blocks",
+    "save-points",
     "tour",
-    "server-check"
+    "server-check",
+    "ai",
+    "planet"
   ],
   "blocks": {},
   "settings": {}

@@ -1,0 +1,49 @@
+import { expect, test } from 'vitest';
+import type { Base } from '../src/start-base';
+import { makeTestPlugin, startTestBase } from './test-base';
+
+const SAVED = new Uint8Array([1, 2, 3]);
+
+// Storage that gives back the same save file, and reads every file as damaged.
+function handOverStorage(base: Base): void {
+  base.setStorage({
+    saveFile: () => Promise.resolve(SAVED),
+    readFile: () => Promise.resolve({ problem: 'damaged' }),
+  });
+}
+
+async function startSea() {
+  const sea = makeTestPlugin('sea', [], {});
+  return startTestBase(['logic', 'sea'], [sea]);
+}
+
+test("a plugin's api.files.saveFile reaches the App's storage, and keeps reaching it after a rebuild", async () => {
+  const base = await startSea();
+  handOverStorage(base);
+
+  const before = await base.kernel.apiFor('sea').files.saveFile();
+  const rebuilt = await base.rebuild({ chosen: ['logic', 'sea'], presetSettings: {} });
+  const after = await rebuilt.kernel.apiFor('sea').files.saveFile();
+
+  expect([before, after]).toEqual([SAVED, SAVED]);
+});
+
+test("a plugin's api.files.readFile reaches the App's storage", async () => {
+  const base = await startSea();
+  handOverStorage(base);
+
+  expect(await base.kernel.apiFor('sea').files.readFile(SAVED)).toEqual({ problem: 'damaged' });
+});
+
+test("a plugin's api.files.openProject reaches the window's way of opening files", async () => {
+  const base = await startSea();
+  const opened: string[] = [];
+  base.setProjectOpener((file) => {
+    opened.push(file.title);
+    return Promise.resolve();
+  });
+
+  await base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
+
+  expect(opened).toEqual(['Rain']);
+});

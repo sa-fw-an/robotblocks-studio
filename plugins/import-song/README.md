@@ -112,11 +112,11 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
   MIDI names for a drum key, like `hard-snare` for 40; a key with no kit sound plays the kick).
   Both are in `general-midi.ts`; a sound written with another's key comes back as that one.
+- `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
+  project** does, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
-  the standard drum key the sheet music exporters write (`staff-drums.ts`). An empty head reads as
-  the first sound there; an unused place plays the kick. Sounds written at one place with one head
-  come back as one (all snares as the snare). A one-line staff skips the newer kit places, so its
-  B4 still reads as the kick.
+  the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the first
+  sound there, an unused place as the kick, and a one-line staff skips the newer kit places.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest
