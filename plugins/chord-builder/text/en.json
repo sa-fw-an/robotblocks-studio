@@ -1,6 +1,6 @@
 {
   "title": "Chord builder",
-  "description": "Place chords by Roman numeral on the beats of a few bars in a major key, hear the progression, and keep it as blocks.",
+  "description": "Place chords by Roman numeral on the beats of a few bars in a major or minor key, hear the progression, and keep it as blocks.",
   "templates": {
     "chord-builder": "chord builder"
   },
@@ -17,20 +17,39 @@
   "makeBlocks": "Make blocks",
   "key": "Key",
   "keys": {
-    "C": "C major",
-    "C#": "C♯ major",
-    "Db": "D♭ major",
-    "D": "D major",
-    "Eb": "E♭ major",
-    "E": "E major",
-    "F": "F major",
-    "F#": "F♯ major",
-    "Gb": "G♭ major",
-    "G": "G major",
-    "Ab": "A♭ major",
-    "A": "A major",
-    "Bb": "B♭ major",
-    "B": "B major"
+    "major": {
+      "C": "C major",
+      "C#": "C♯ major",
+      "Db": "D♭ major",
+      "D": "D major",
+      "Eb": "E♭ major",
+      "E": "E major",
+      "F": "F major",
+      "F#": "F♯ major",
+      "Gb": "G♭ major",
+      "G": "G major",
+      "Ab": "A♭ major",
+      "A": "A major",
+      "Bb": "B♭ major",
+      "B": "B major"
+    },
+    "minor": {
+      "C": "C minor",
+      "C#": "C♯ minor",
+      "D": "D minor",
+      "D#": "D♯ minor",
+      "Eb": "E♭ minor",
+      "E": "E minor",
+      "F": "F minor",
+      "F#": "F♯ minor",
+      "G": "G minor",
+      "G#": "G♯ minor",
+      "Ab": "A♭ minor",
+      "A": "A minor",
+      "A#": "A♯ minor",
+      "Bb": "B♭ minor",
+      "B": "B minor"
+    }
   },
   "chords": "Chord to place",
   "chordNames": {
@@ -41,7 +60,14 @@
     "V": "V",
     "V7": "V7",
     "vi": "vi",
-    "vii°": "vii°"
+    "vii°": "vii°",
+    "i": "i",
+    "ii°": "ii°",
+    "III": "III",
+    "iv": "iv",
+    "v": "v",
+    "VI": "VI",
+    "VII": "VII"
   },
   "grid": "Chord progression",
   "bar": "Bar",

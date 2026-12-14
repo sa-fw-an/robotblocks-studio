@@ -3,13 +3,13 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import { ChordBuilderView } from '../chord-builder-view';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
-import { KEY, PITCHES } from './music-stand-in';
 
 /** What the tool did: the steps it applied, the blocks it wrote, what it played and kept, and its unsaved work. */
 export type ToolRecord = {
@@ -25,6 +25,12 @@ export const TEMPO = 120;
 
 /** What the tool is opened with: the blocks inside its tool block, its bars, and what this browser kept. */
 export type Opening = { setup?: FoundBlock[]; bars?: number; saved?: PlainValue };
+
+// Music's pitch reader stand-in: equal temperament with A4 (57 semitones above C0) at 440 Hz.
+const PITCHES: MusicPitchesService = {
+  semitonesOf: () => undefined,
+  hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
+};
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
@@ -105,7 +111,6 @@ function startTool(opening: Opening, record: ToolRecord) {
       standIn('music', (api) => {
         api.services.provide('music.tempo', { projectTempo: () => TEMPO });
         api.services.provide('music.pitches', PITCHES);
-        api.services.provide('music.key', KEY);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
