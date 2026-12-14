@@ -31,6 +31,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `base/engine/src/block-runner.ts` (backward mouths) | `js/blocks/ActionBlocks.js` |
 | `plugins/*/colors.ts` (palette colours) | the light theme's palette colours |
 | `plugins/*/templates.ts` and the tool templates in `plugins/*/main.ts` | the palette macros (`makeMacro`) in `js/blocks/*.js` |
+| `plugins/ai/` and `server/ai/` | the flows of `js/widgets/aidebugger.js`, `aiwidget.js` (its prompt for a tune in ABC notation) and `reflection.js` with `Reflection*.js`; the prompts are rewritten, and the key stays on the server |
 | `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
 | `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
 | `plugins/chord-builder/` | `js/widgets/chordbuilder.js`, `chordbuilder` in `js/blocks/WidgetBlocks.js` |

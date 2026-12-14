@@ -55,7 +55,8 @@
     "camera",
     "program-blocks",
     "tour",
-    "server-check"
+    "server-check",
+    "ai"
   ],
   "blocks": {},
   "settings": {}
