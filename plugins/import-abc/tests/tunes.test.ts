@@ -203,3 +203,21 @@ test('the file header before the first tune holds for every tune', () => {
 test('a file with no X: line holds no tune', () => {
   expect(readText('just some words')).toEqual({ problem: 'noTune' });
 });
+
+test('a first bar shorter than the meter is a pickup at the start', () => {
+  const text = 'X:1\nM:3/4\nL:1/4\nK:C\nG | c2 e | d c B | c2 |]\n';
+
+  expect(changesOf(text)).toContainEqual({
+    ...AT_START,
+    kind: 'pickup',
+    length: { top: 1, bottom: 4 },
+  });
+});
+
+test('a full first bar, or a tune of one short bar, has no pickup', () => {
+  const kinds = (text: string) => readSongs(text)[0]?.song.changes.map((change) => change.kind);
+
+  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nc d e | c2 e |]\n')).not.toContain('pickup');
+  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nG\n')).not.toContain('pickup');
+  expect(kinds('X:1\nM:3/4\nL:1/4\nK:C\nG |]\n')).not.toContain('pickup');
+});

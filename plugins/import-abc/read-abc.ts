@@ -8,6 +8,7 @@ import type {
 } from '../import-song/services';
 import { readBody } from './abc-body';
 import { readHeader } from './abc-header';
+import { pickupOf } from './abc-pickup';
 import { splitTunes } from './abc-text';
 import type { AbcTune } from './abc-text';
 import type { AbcVoice, ReaderTools } from './abc-voice';
@@ -45,7 +46,7 @@ function voicePart({ voice, notes }: TimedVoice, tools: ReaderTools): ImportedPa
 }
 
 /** One ABC tune as a song: a part for each voice that plays notes, with the header's tempo, meter
- * and key, then every voice's changes, at their times. Undefined when it would play too long. */
+ * and key, then every voice's changes, at their times, and a pickup if the tune starts with one. Undefined when it would play too long. */
 function readTune(tune: AbcTune, tools: ReaderTools): NamedSong | undefined {
   const header = readHeader(tune.headerLines);
   const timed: TimedVoice[] = [];
@@ -57,7 +58,11 @@ function readTune(tune: AbcTune, tools: ReaderTools): NamedSong | undefined {
   return {
     title: header.title,
     song: {
-      changes: [...header.changes, ...timed.flatMap((voice) => voice.changes)],
+      changes: [
+        ...header.changes,
+        ...timed.flatMap((voice) => voice.changes),
+        ...pickupOf(header, timed[0]?.voice),
+      ],
       parts: timed
         .filter((voice) => voice.notes.length > 0)
         .map((voice) => voicePart(voice, tools)),

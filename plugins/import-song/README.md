@@ -67,7 +67,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
   Every voice starts at the start of the song, with every tempo, meter and key change at its time,
   so the voices stay together.
-- **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`), then
+- **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`, and
+  `pickup` when the file starts with a short bar), then
   `set-instrument` holding the notes. A drum part has no instrument and no key.
 - **Notes:** the part is cut wherever any note starts or ends. Each piece is one `music.note` with a
   `music.pitch` for each note sounding all through it, low to high, or a `music.rest` when none
