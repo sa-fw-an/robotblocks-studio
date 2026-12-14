@@ -42,8 +42,9 @@ and each run of spaces inside, non-breaking ones too, counts as one. So in a pro
 this rule, `my  box` and `my box` are now one variable. Any name works, like
 `constructor`, except `__proto__`, which `set` stops with a kind message.
 
-`switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
-`case` and `default` only work inside a `switch`.
+`switch` runs the first `case` inside it whose value matches, or else the `default`. The `default`
+must be the last block in the switch: it runs if no case above it matched, so a case below it is
+never reached when it runs. `case` and `default` only work inside a `switch`.
 
 ## Needs
 
