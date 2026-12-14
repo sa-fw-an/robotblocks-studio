@@ -27,3 +27,14 @@ test('the server address the app is built with is allowed', () => {
   expect(findOutsideLinks(built, 'http://localhost:8787')).toEqual([]);
   expect(findOutsideLinks(built)).toEqual(['http://localhost:8787/health']);
 });
+
+test("the page policy's rule for a server on this computer is allowed, but not a real local address", () => {
+  const policy = 'connect-src https: http://localhost:* http://127.0.0.1:*';
+
+  expect(findOutsideLinks(policy)).toEqual([]);
+  expect(findOutsideLinks('fetch("http://localhost:8787")')).toEqual(['http://localhost:8787']);
+});
+
+test('an empty server address allows nothing more', () => {
+  expect(findOutsideLinks('<a href="https://other.test/">', '')).toEqual(['https://other.test/']);
+});

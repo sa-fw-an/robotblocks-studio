@@ -13,3 +13,17 @@ export function corsHeaders(
     'access-control-allow-headers': 'content-type',
   };
 }
+
+const READ_ONLY_METHODS = ['GET', 'HEAD'];
+
+/** The parts of a request that say whether another page could have sent it without the person knowing. */
+type CallerParts = { method: string; contentType: string | undefined; origin: string | undefined };
+
+// A page can't send JSON to another site without the browser asking first, so other pages can't send these unseen.
+/** True when a call that changes things may run: it sends JSON, from an allowed page or from no page at all, like curl. */
+export function mayChange(caller: CallerParts, allowedOrigins: readonly string[]): boolean {
+  if (READ_ONLY_METHODS.includes(caller.method)) return true;
+  const type = (caller.contentType ?? '').split(';')[0]?.trim().toLowerCase();
+  if (type !== 'application/json') return false;
+  return caller.origin === undefined || allowedOrigins.includes(caller.origin);
+}
