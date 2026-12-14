@@ -9,9 +9,10 @@ export type NoteHearers = MusicNotesService & {
 };
 
 // Inside a tie or tuplet the notes are only collected and wait for their mouth to end, so they don't count.
+// `define-mode` builds a note it never plays, so neither does it.
 function isBuilding(ctx: BlockCtx): boolean {
   const thread = ctx.memory(musicMemory);
-  return thread.building !== null && thread.tied === null;
+  return thread.building !== null && thread.tied === null && thread.definingMode === null;
 }
 
 /** Makes the `music.notes` service. Call it once, in `start`. */
