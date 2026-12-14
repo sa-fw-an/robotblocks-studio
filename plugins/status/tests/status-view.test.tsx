@@ -304,3 +304,19 @@ test('with music, the default columns stay the same: the sounding pitches show o
   const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);
 });
+
+test('a variable column finds the variable whatever spaces sit between its words, as logic keeps it', async () => {
+  vi.useFakeTimers();
+  const spaced = {
+    ...PICKED,
+    blocks: { ...PICKED.blocks, v1: { name: 'logic.get', slots: { name: 'My  Score' } } },
+  };
+  const threads = { now: [{ ...DRUMMER, fields: { 'logic.my score': 7 } }] };
+  await showStatus(threads, spaced);
+
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+
+  expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['2.3', '7', '', '']);
+});
