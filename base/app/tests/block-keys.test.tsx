@@ -136,3 +136,14 @@ test('Shift Enter picks up just this block: the blocks below stay where they are
   expect(blocks.a1?.next).toBeUndefined();
   expect(blocks.a2?.next).toBe('a1');
 });
+
+test('Shift Enter on a slot opens its picker, as Enter does', async () => {
+  await mountEditor(project);
+  act(() => {
+    screen.getByRole('button', { name: /^far: 1/ }).focus();
+  });
+
+  await userEvent.setup().keyboard('{Shift>}{Enter}{/Shift}');
+
+  expect(screen.getByRole('dialog', { name: 'far' })).toBeTruthy();
+});
