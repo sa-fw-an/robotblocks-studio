@@ -24,6 +24,7 @@ function SquareButton(props: { kind: IconName; words: string; onPress: () => voi
       type="button"
       className="rbs-square-button"
       aria-label={props.words}
+      data-tip={props.words}
       onClick={props.onPress}
     >
       <Icon name={props.kind} />
@@ -44,6 +45,7 @@ function TrashButton(props: { editor: BlockEditor }) {
       type="button"
       className={isOverTrash ? 'rbs-square-button is-open' : 'rbs-square-button'}
       aria-label={editor.findText('editor.trash')}
+      data-tip={editor.findText('editor.trash')}
       aria-expanded={isTrashOpen}
       onClick={() => {
         editor.workspace.setState({ isTrashOpen: !isTrashOpen });
@@ -63,6 +65,7 @@ function SelectButton(props: { editor: BlockEditor }) {
       type="button"
       className="rbs-square-button"
       aria-label={editor.findText('editor.select')}
+      data-tip={editor.findText('editor.select')}
       aria-pressed={isSelecting}
       onClick={() => {
         editor.workspace.setState({ isSelecting: !isSelecting });

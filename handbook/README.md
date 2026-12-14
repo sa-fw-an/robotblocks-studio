@@ -22,6 +22,8 @@ How to change RobotBlocks Studio. Each page is one task. Read the one you need.
 | open a new file type, or save to one | [import-export.md](import-export.md) |
 | write or run tests | [testing.md](testing.md) |
 | ship a new version | [release.md](release.md) |
+| understand CI, branch rules or how the app goes online | [ci-and-deploy.md](ci-and-deploy.md) |
+| take over the project, or hand it to someone | [hand-over.md](hand-over.md) |
 | write a plugin's README | [plugin-readme-template.md](plugin-readme-template.md) |
 
 ## The rules

@@ -1,6 +1,6 @@
 name: CI
 
-# Pull requests into develop get the quick checks. Into main, the browser tests run too.
+# The quick checks for every pull request. The browser tests run on a maintainer's computer before a release.
 on:
   pull_request:
     branches: [develop, main]
@@ -15,6 +15,7 @@ env:
 jobs:
   # main only takes releases, so its pull requests must come from this repo's develop.
   from-develop:
+    name: From develop
     if: github.base_ref == 'main'
     runs-on: ubuntu-latest
     steps:
@@ -24,6 +25,7 @@ jobs:
           exit 1
 
   commits:
+    name: Commit messages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -39,6 +41,7 @@ jobs:
       - run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
   checks:
+    name: Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -53,34 +56,3 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
-
-  # Markdown and issue forms never reach the app, so a change to only those skips the browser tests.
-  app-changed:
-    if: github.base_ref == 'main'
-    runs-on: ubuntu-latest
-    outputs:
-      answer: ${{ steps.files.outputs.answer }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - id: files
-        run: |
-          app_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep -vE '\.md$|^\.github/ISSUE_TEMPLATE/' || true)
-          if [ -n "$app_files" ]; then echo "answer=yes" >> "$GITHUB_OUTPUT"; else echo "answer=no" >> "$GITHUB_OUTPUT"; fi
-
-  browser:
-    needs: app-changed
-    if: needs.app-changed.outputs.answer == 'yes'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm build
-      - run: pnpm test:e2e

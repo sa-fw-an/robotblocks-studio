@@ -113,7 +113,7 @@ Some tests compare a run with a saved `.trace` file in `apps/studio/tests/`. If 
 
 ## e2e tests
 
-e2e tests open the built app in Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. They run in CI on each pull request into `main`, unless it changes only Markdown. Build first:
+e2e tests open the built app in Google Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. CI doesn't run them, because GitHub's Linux machines differ from people's computers. Run them before each release, and after a change to touch, layout or sound. You need Google Chrome installed. Build first:
 
 ```sh
 pnpm build

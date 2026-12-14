@@ -29,4 +29,4 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 
 - Test a block by running a small project: `tests/projects/*.json` with `startTestBase` from `tests/test-base.ts`. See [testing.md](../../handbook/testing.md#run-a-block-in-the-real-app).
 - A `.trace` file is a saved golden run. If you change one on purpose, say why in the commit message.
-- e2e tests need a build first (`pnpm build`). Lane agents write e2e tests but don't run them. The maintainer runs e2e.
+- e2e tests need a build first (`pnpm build`). Lane agents write e2e tests but don't run them. The maintainer runs them before each release; CI doesn't.
