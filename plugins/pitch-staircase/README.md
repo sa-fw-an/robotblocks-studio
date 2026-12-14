@@ -29,7 +29,9 @@ gives one stair. Without one there is a single stair at sol 3.
   from blocks stay.
 - **Save as action** writes a `stair` action (`stair1`, `stair2`… when taken) holding a block
   per stair, highest first, in one edit step: a `music.pitch` when the stair is a pitch of the
-  scale, else a `music.hertz` with two decimals. Inside an action these play as 1/4 notes. A pitch
+  scale, else a `music.hertz`. A stair made by clicking gets its hertz from a `logic.times`
+  block: the first stair's hertz, with two decimals, times its ratio, like 196 × 3/2, so the
+  exact ratio shows in the blocks. A stair from a block keeps its hertz, with two decimals. Inside an action these play as 1/4 notes. A pitch
   is written in letters spelled for the project's key setting, through music's `music.key`
   service: B♭ in F major, not A♯. A letter sounds the same with movable do on or off, so the
   action plays the stairs as heard. The action can play anywhere, so the key setting is the only
