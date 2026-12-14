@@ -53,6 +53,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      # The browser tests reuse this build instead of making their own.
+      - if: github.base_ref == 'main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-build
+          path: apps/studio/dist
+          retention-days: 1
 
   # Markdown and issue forms never reach the app, so a change to only those skips the browser tests.
   app-changed:
@@ -69,10 +76,15 @@ jobs:
           app_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep -vE '\.md$|^\.github/ISSUE_TEMPLATE/' || true)
           if [ -n "$app_files" ]; then echo "answer=yes" >> "$GITHUB_OUTPUT"; else echo "answer=no" >> "$GITHUB_OUTPUT"; fi
 
-  browser:
-    needs: app-changed
+  # The browser tests are split into this many parts, each on its own machine at the same time.
+  browser-part:
+    needs: [app-changed, checks]
     if: needs.app-changed.outputs.answer == 'yes'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -81,6 +93,30 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm build
-      - run: pnpm test:e2e
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-build
+          path: apps/studio/dist
+      - id: playwright
+        run: echo "version=$(pnpm exec playwright --version)" >> "$GITHUB_OUTPUT"
+      - id: chrome
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: chrome-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.chrome.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      # The cache holds Chrome itself, but the system libraries it needs are installed each time.
+      - if: steps.chrome.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+      - run: pnpm test:e2e --shard=${{ matrix.part }}/4
+
+  # One check for all the parts, so the branch rule can ask for "browser".
+  browser:
+    if: always() && github.base_ref == 'main'
+    needs: browser-part
+    runs-on: ubuntu-latest
+    steps:
+      - if: needs.browser-part.result == 'failure' || needs.browser-part.result == 'cancelled'
+        run: exit 1
+      - run: echo "Browser tests ${{ needs.browser-part.result }}"
