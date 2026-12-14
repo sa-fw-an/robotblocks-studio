@@ -19,7 +19,9 @@ const ALLOWED_STARTS = [
 
 /** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */
 export function findOutsideLinks(fileText: string, serverAddress?: string): string[] {
-  const allowed = serverAddress === undefined ? ALLOWED_STARTS : [...ALLOWED_STARTS, serverAddress];
+  // An empty address is no address: every link starts with it, so it would let all of them through.
+  const hasServer = serverAddress !== undefined && serverAddress !== '';
+  const allowed = hasServer ? [...ALLOWED_STARTS, serverAddress] : ALLOWED_STARTS;
   const links = fileText.match(LINK) ?? [];
   return links.filter((link) => !allowed.some((start) => link.startsWith(start)));
 }
