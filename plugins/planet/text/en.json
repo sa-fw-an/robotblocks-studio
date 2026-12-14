@@ -81,6 +81,7 @@
     "badTags": "Use up to 5 tags. Each is one word of letters, numbers or dashes.",
     "badFile": "The project is too big to share. Try it with fewer sounds or pictures.",
     "badThumbnail": "The picture of the stage is too big.",
-    "other": "Something went wrong on the server. Try again."
+    "other": "Something went wrong on the server. Try again.",
+    "planetFull": "Planet is full for now. Ask whoever runs the server to make room."
   }
 }

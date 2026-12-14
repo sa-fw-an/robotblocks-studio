@@ -15,6 +15,7 @@ const PROBLEMS: Readonly<Record<string, string>> = {
   'bad-file': 'badFile',
   'bad-thumbnail': 'badThumbnail',
   'too-big': 'badFile',
+  'planet-full': 'planetFull',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */

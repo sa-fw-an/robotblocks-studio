@@ -3,11 +3,12 @@ import type { Reply } from '../json.ts';
 import type { IsAllowed } from '../rate-limit.ts';
 import type { RouteRequest } from '../routes.ts';
 
-/** What every Planet route shares: the database, the rate limits, and the admin key (empty when none is set). */
+/** What every Planet route shares: the database, the rate limits, the most bytes it keeps, and the admin key (empty when none is set). */
 export type PlanetParts = {
   database: DatabaseSync;
   mayPublish: IsAllowed;
   mayReport: IsAllowed;
+  maxBytes: number;
   adminKey: string;
 };
 

@@ -81,6 +81,7 @@
     "badTags": "Usa hasta 5 etiquetas. Cada una es una palabra de letras, números o guiones.",
     "badFile": "El proyecto es demasiado grande para compartir. Prueba con menos sonidos o imágenes.",
     "badThumbnail": "La imagen del escenario es demasiado grande.",
-    "other": "Algo salió mal en el servidor. Prueba de nuevo."
+    "other": "Algo salió mal en el servidor. Prueba de nuevo.",
+    "planetFull": "Planeta está lleno por ahora. Pide a quien lleva el servidor que haga sitio."
   }
 }
