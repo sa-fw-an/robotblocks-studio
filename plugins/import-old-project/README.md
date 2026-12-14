@@ -48,6 +48,9 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs
 . Pictures written into a placeholder's value are left out.
 
+A start block the old app saved as muted (`"muted": true`) opens with music's **Mute** on, kept as
+music's plugin data. The old app saved no solo, so none comes over.
+
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
 ## Where the result still differs
