@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../ai/ai-config.ts';
-import { makeAiRoute } from '../ai/ai-route.ts';
+import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
 import type { AiTool } from '../ai/ai-route.ts';
 import { readText } from '../ai/read-input.ts';
 
@@ -18,7 +18,7 @@ const REPEAT: AiTool = {
     if (say === undefined) return undefined;
     return { system: 'Repeat.', messages: [{ role: 'user', text: say }], maxTokens: 10 };
   },
-  toReply: (text) => ({ status: 200, body: { answer: text } }),
+  toReply: replyWithAnswer,
 };
 
 const URL_OF_ROUTE = new URL('http://localhost/ai/repeat');

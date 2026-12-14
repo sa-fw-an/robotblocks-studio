@@ -102,9 +102,16 @@ provider on your own computer. `.env.example` has the lines for each provider.
   seconds, and gives the model's words, or a safe word for the problem: `bad-key`,
   `model-not-found`, `provider-busy`, `refused`, `provider-down` or `bad-answer`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
+- `ai/child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
 - `ai/ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`rate-limit.ts`), or
   gets 429 `too-many`; a body with a field missing or too long gets 400 `bad-request`; a provider's
   problem gets 502 with its safe word.
+
+Its routes, one for each AI tool (`ai/*-tool.ts`):
+
+| Route | Body | Answer |
+| --- | --- | --- |
+| `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
 
 Try it with Ollama, on your own computer, with no key:
 

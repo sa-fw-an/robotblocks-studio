@@ -10,3 +10,7 @@ test('the ai feature is off without an AI address and model', () => {
 test('the ai feature is on with an AI address and model, and no key', () => {
   expect(ai.makeRoutes(OLLAMA)).not.toBeNull();
 });
+
+test('the ai feature answers the AI Debugger at POST /ai/debug', () => {
+  expect(Object.keys(ai.makeRoutes(OLLAMA) ?? {})).toContain('POST /ai/debug');
+});

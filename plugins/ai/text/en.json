@@ -1,0 +1,34 @@
+{
+  "title": "AI tools",
+  "description": "Ask an AI for a hint when your program goes wrong. Needs the shared server with its AI part set up.",
+  "tools": {
+    "debugger": "AI Debugger"
+  },
+  "debugger": {
+    "label": "AI debugger",
+    "help": "Click to open the AI Debugger: ask why your program goes wrong, and get a hint that explains."
+  },
+  "debug": {
+    "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
+    "hasError": "A block failed when you last pressed Play. The AI sees which one.",
+    "question": "What do you want to know?",
+    "example": "Why doesn't my tune play?",
+    "ask": "Ask for a hint",
+    "answered": "Here is a hint. Try it, then press Play again."
+  },
+  "status": {
+    "checking": "Checking the server…",
+    "asking": "Thinking…"
+  },
+  "problems": {
+    "noAnswer": "The server did not answer. Check that it is running, then try again.",
+    "tooMany": "That was a lot of questions. Wait a minute, then ask again.",
+    "badRequest": "The question was too long or empty. Make it shorter and try again.",
+    "badKey": "The AI is not set up right: the server's key is wrong. Ask the person who runs the server.",
+    "modelNotFound": "The AI is not set up right: the server names a model that is not there. Ask the person who runs the server.",
+    "providerBusy": "The AI is busy right now. Wait a minute, then ask again.",
+    "refused": "The AI did not take the question. Try asking in other words.",
+    "providerDown": "The AI does not answer right now. Try again later.",
+    "badAnswer": "The AI's answer could not be read. Try again."
+  }
+}
