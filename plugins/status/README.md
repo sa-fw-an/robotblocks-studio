@@ -26,9 +26,37 @@ value the blocks inside the status block pick.
 - Values are read by their plain shape: a fraction shows as `1/4`, a pitch as `sol 4`, a value
   not set yet (like a tempo that follows the master tempo) as `–`, anything else as its parts.
 
+## The Harmony row
+
+With music on, a Harmony row under the table shows the harmony all threads sound at this moment,
+read from music's `soundingHertz` field: each hertz, rounded to the nearest semitone, is one voice.
+
+- **Chord:** three or more pitch classes that make a major, minor, diminished or augmented triad,
+  or a dominant, major, minor, half-diminished or diminished seventh chord, in any inversion and
+  with any doubling. It shows as a letter name, like `G7`, or `C/E` with E in the bass. When more
+  than one pitch could be the root, the bass is tried first, so C E G A is `Am7/C`.
+- **Roman numeral:** in the first thread's key (from `set-key`), else the key settings. A mode
+  with a minor third and no major third is a minor key. Small numerals for minor and diminished
+  chords; `°`, `+`, `ø` and `maj` marks; figures `6` and `64` for triads, `7`, `65`, `43` and `42`
+  for seventh chords. A root outside the scale (natural minor in a minor key) gets a `♭` or `♯`,
+  like `♭VI` in C major. In minor the diminished chord on the leading note is plain `vii°`.
+- **Consonant or dissonant:** consonant when every interval above the bass is a unison, third,
+  fifth, sixth or octave, and every interval between upper voices is one of those or a fourth.
+  The augmented triad is dissonant, though its semitones sound like a minor sixth.
+- **Warnings**, from the chord before to the chord now. A voice is one pitch of one thread.
+  Parallel fifths or octaves: two voices move the same way from a perfect fifth or octave
+  (compound and unison included) to the same one. Hidden fifths or octaves: the outer voices move
+  the same way into a fifth or octave they did not form before, and the top voice leaps.
+- The row reads four times a second, so a note shorter than that may be missed.
+
 ## Needs
 
 - `tools`: the Tools palette, and the `tools` service to read the blocks inside the status block.
+
+## Optional needs
+
+- `music`: the `music.pitches`, `music.key` and `music.modes` services for the Harmony row, which
+  hides without music.
 
 ## Services it gives
 

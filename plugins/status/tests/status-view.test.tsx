@@ -52,6 +52,7 @@ type Setup = { inside: FoundBlock[]; blocks: Record<string, ProjectBlock> };
 async function showStatus(
   threads: { now: ThreadStatus[] },
   setup: Setup = { inside: [], blocks: {} },
+  hasMusic = false,
 ) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -66,14 +67,52 @@ async function showStatus(
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       { info: { ...tools, needs: [] }, load: () => Promise.resolve({ start }) },
+      { info: { ...tools, name: 'music', needs: [] }, load: () => Promise.resolve(MUSIC) },
     ],
-    chosen: [info.name],
+    chosen: hasMusic ? [info.name, 'music'] : [info.name],
     base,
     reportError: (error) => {
       throw error;
     },
   });
   render(<StatusView api={kernel.apiFor('status')} toolWindow={TOOL_WINDOW} />);
+}
+
+const LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const C0_HERTZ = 16.3516;
+const C_MAJOR_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'].map((name) => ({ name, octave: 4 }));
+
+function hertzOf(semitones: number): number {
+  return C0_HERTZ * 2 ** (semitones / 12);
+}
+
+// A stand-in for music's services: the project in C major, letter names, and equal temperament.
+const MUSIC = {
+  start(api: PluginApi) {
+    api.services.provide('music.pitches', {
+      semitonesOf: ({ name, octave }: { name: string; octave: number }) =>
+        LETTERS.indexOf(name) + 12 * octave,
+      hertzOfSemitones: hertzOf,
+    });
+    api.services.provide('music.key', {
+      scaleNotes: () => C_MAJOR_NOTES,
+      pitchWordsInProjectKey: (semitones: number) =>
+        `${LETTERS[semitones % 12] ?? ''} ${Math.floor(semitones / 12)}`,
+    });
+    api.services.provide('music.modes', {
+      listModes: () => [{ name: 'minor', semitones: [0, 2, 3, 5, 7, 8, 10] }],
+    });
+  },
+};
+
+// A thread that sounds these pitches, as semitones above C0, now.
+function playing(id: number, semitones: number[], key: PlainValue = null): ThreadStatus {
+  const fields = { 'music.soundingHertz': semitones.map(hertzOf), 'music.key': key };
+  return { id, name: `voice ${id}`, stack: `s${id}`, home: `s${id}`, time: 0, fields };
+}
+
+function harmonyRowText(): string | null {
+  return screen.getByText('Harmony').nextElementSibling?.textContent ?? null;
 }
 
 const DRUMMER: ThreadStatus = {
@@ -150,4 +189,36 @@ test('the picked columns follow the run while it plays', async () => {
     '50',
     '',
   ]);
+});
+
+test('the Harmony row names the chord all threads sound now, its numeral in the key and if it is consonant', async () => {
+  await showStatus({ now: [playing(1, [43]), playing(2, [47, 50, 53])] }, undefined, true);
+
+  expect(harmonyRowText()).toBe('G7 · V7 · dissonant');
+});
+
+test('the Harmony row hears the chord in the first thread’s own key: D F A is iv in A minor', async () => {
+  const aMinor = { tonic: 'A', mode: 'minor' };
+  await showStatus({ now: [playing(1, [50], aMinor), playing(2, [53, 57])] }, undefined, true);
+
+  expect(harmonyRowText()).toBe('Dm · iv · consonant');
+});
+
+test('the Harmony row warns of parallel fifths when two threads move from one fifth to the next', async () => {
+  vi.useFakeTimers();
+  const threads = { now: [playing(1, [36]), playing(2, [43])] };
+  await showStatus(threads, undefined, true);
+
+  threads.now = [playing(1, [38]), playing(2, [45])];
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+
+  expect(harmonyRowText()).toBe('consonant · parallel fifths');
+});
+
+test('without music, there is no Harmony row', async () => {
+  await showStatus({ now: [DRUMMER] });
+
+  expect(screen.queryByText('Harmony')).toBeNull();
 });

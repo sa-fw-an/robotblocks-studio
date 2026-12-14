@@ -157,6 +157,8 @@ export type MusicThreadMemory = {
   writtenBeforeLast: PitchValue | null;
   // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
+  // The hertz of each pitch of the note sounding now, empty between notes, for the Status tool's Harmony row.
+  soundingHertz: number[];
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
   lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead.
@@ -243,6 +245,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     lastWrittenPitch: null,
     writtenBeforeLast: null,
     lastNotePitches: [],
+    soundingHertz: [],
     lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
@@ -285,7 +288,16 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'pitchNumberZero',
   ],
   // For the status tool: where each thread is in the music, and how it sounds.
-  showInStatus: ['tempo', 'meter', 'key', 'instrument', 'volume', 'wholeNotesPlayed', 'lastPitch'],
+  showInStatus: [
+    'tempo',
+    'meter',
+    'key',
+    'instrument',
+    'volume',
+    'wholeNotesPlayed',
+    'lastPitch',
+    'soundingHertz',
+  ],
 };
 
 export default memory;

@@ -48,6 +48,14 @@ export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Sig
   return signal;
 }
 
+// The Status tool reads what each thread sounds at this moment, so the hertz are cleared when the note ends.
+function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
+  const thread = player.ctx.memory(musicMemory);
+  thread.soundingHertz = note.pitches.map((sounding) => sounding.hz);
+  yield* waitThroughNote(player.ctx, note);
+  thread.soundingHertz = [];
+}
+
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
 function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
@@ -58,7 +66,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   bookSounds(player, note, []);
   sendNotePlayed(player, note);
   thread.lastNoteValue = note.noteValue;
-  yield* waitThroughNote(player.ctx, note);
+  yield* soundThroughNote(player, note);
 }
 
 // A note with no pitch, like a rest, makes the pitch before the last one the same as the last one.
@@ -120,6 +128,6 @@ export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note);
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
-    yield* waitThroughNote(player.ctx, note);
+    yield* soundThroughNote(player, note);
   }
 }
