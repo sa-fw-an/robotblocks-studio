@@ -186,3 +186,26 @@ test('the key list offers C flat major', async () => {
 
   expect(screen.getByRole('option', { name: 'C♭ major' })).toBeDefined();
 });
+
+test('a set-key block in dorian opens the tool in that dorian key, with its chords', async () => {
+  const setKeyDorian = {
+    id: 'k1',
+    block: { name: 'music.set-key', slots: { key: 'D', mode: 'dorian' } },
+  };
+
+  await showChordBuilder({ setup: [setKeyDorian] });
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'dorian D');
+  const chords = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
+    'button',
+  );
+  expect(chords.map((chord) => chord.textContent)).toEqual([
+    'i',
+    'ii',
+    'III',
+    'IV',
+    'v',
+    'vi°',
+    'VII',
+  ]);
+});
