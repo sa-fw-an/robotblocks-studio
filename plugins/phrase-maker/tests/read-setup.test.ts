@@ -99,3 +99,26 @@ test('drawing blocks with plain numbers make drawing rows when the turtle plugin
   ]);
   expect(readSetup(project, 't1', NO_DRUMS).rows).toHaveLength(5);
 });
+
+test('a repeat with a plain number gives its note values that many times, and no rows', () => {
+  const project = makeToolProject([
+    { name: 'logic.repeat', slots: { times: 3 }, inside: { do: 'p1' } },
+  ]);
+  project.blocks.p1 = {
+    name: 'music.pitch',
+    slots: { pitch: { name: 'do', octave: 4 } },
+    next: 'r1',
+  };
+  project.blocks.r1 = { name: 'music.rhythm', slots: { count: 1, value: '1/8' } };
+  const grid = readSetup(project, 't1', NO_DRUMS);
+  expect(grid.rows.map((row) => row.kind === 'pitch' && row.pitch.name)).toEqual([
+    'ti',
+    'la',
+    'sol',
+    'mi',
+    're',
+  ]);
+  expect(grid.columns.map((column) => column.value)).toEqual(
+    Array.from({ length: 3 }, () => makeFraction(1, 8)),
+  );
+});

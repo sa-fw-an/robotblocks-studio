@@ -2,7 +2,7 @@
 
 The Rhythm Maker tool. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
 
-The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. A `logic.repeat` with a plain number inside it adds the pieces in its mouth that many times. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
 
 A click on a piece does what the mode says:
 

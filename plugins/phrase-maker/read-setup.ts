@@ -89,12 +89,21 @@ function readValues(project: Project, block: ProjectBlock): Fraction[] {
     const count = readCount(slots.count);
     return fitIntoValue(repeatValue(count, makeFraction(1, 1)), value);
   }
+  if (block.name === 'logic.repeat') return repeatValues(project, block);
   if (block.name === 'music.tuplet') {
     // Only the note values inside a tuplet count, so its rows are never read.
     const inside = readChain(project, block.inside?.do, { hasDrums: false, hasTurtle: false });
     return fitIntoValue(inside.values, value);
   }
   return [];
+}
+
+// A repeat plays its mouth `times` times, so its note values come that many times. Rows are only
+// read from the tool block's own mouth, where changing a row writes it back.
+function repeatValues(project: Project, block: ProjectBlock): Fraction[] {
+  const inside = readChain(project, block.inside?.do, { hasDrums: false, hasTurtle: false });
+  const times = readCount(block.slots?.times);
+  return Array.from({ length: times }, () => inside.values).flat();
 }
 
 function readChain(project: Project, first: BlockId | undefined, plugins: OptionalPlugins): Setup {

@@ -14,23 +14,28 @@ function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined
   return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
 }
 
-// A rhythm block's count of pieces, or none when its count isn't a whole number above 0.
-function pieceCount(block: ProjectBlock): number {
-  const count = block.slots?.count;
+// A rhythm block's count, or a repeat's times, or none when it isn't a plain whole number above 0.
+function pieceCount(block: ProjectBlock, slot: 'count' | 'times'): number {
+  const count = block.slots?.[slot];
   if (typeof count !== 'number' || !Number.isInteger(count)) return 0;
   return Math.max(count, 0);
 }
 
-// Each rhythm block in a set-drum's mouth adds its count of pieces.
+function rhythmCells(block: ProjectBlock): RulerCell[] {
+  const value = readNoteValue(block.slots?.value);
+  if (value === undefined) return [];
+  return Array.from({ length: pieceCount(block, 'count') }, () => ({ value, isRest: false }));
+}
+
+// Each rhythm block in a set-drum's mouth adds its count of pieces. A repeat adds its mouth's pieces `times` times.
 function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
   const cells: RulerCell[] = [];
   for (let id = first; id !== undefined; id = project.blocks[id]?.next) {
     const block = project.blocks[id];
-    if (block?.name !== 'music.rhythm') continue;
-    const value = readNoteValue(block.slots?.value);
-    if (value === undefined) continue;
-    const count = pieceCount(block);
-    for (let piece = 0; piece < count; piece++) cells.push({ value, isRest: false });
+    if (block?.name === 'music.rhythm') cells.push(...rhythmCells(block));
+    if (block?.name !== 'logic.repeat') continue;
+    const inside = readCells(project, block.inside?.do);
+    for (let pass = 0; pass < pieceCount(block, 'times'); pass++) cells.push(...inside);
   }
   return cells;
 }
