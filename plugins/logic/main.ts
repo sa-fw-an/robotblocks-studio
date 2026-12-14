@@ -36,6 +36,11 @@ import roundDownBlock from './blocks/round-down';
 import randomBlock from './blocks/random';
 import oneOfBlock from './blocks/one-of';
 import distanceBlock from './blocks/distance';
+import keepBetweenBlock from './blocks/keep-between';
+import blendBlock from './blocks/blend';
+import rescaleBlock from './blocks/rescale';
+import gcdBlock from './blocks/gcd';
+import lcmBlock from './blocks/lcm';
 import andBlock from './blocks/and';
 import orBlock from './blocks/or';
 import notBlock from './blocks/not';
@@ -104,6 +109,11 @@ export default definePlugin({
     randomBlock,
     oneOfBlock,
     distanceBlock,
+    keepBetweenBlock,
+    blendBlock,
+    rescaleBlock,
+    gcdBlock,
+    lcmBlock,
     andBlock,
     orBlock,
     notBlock,
