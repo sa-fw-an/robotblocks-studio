@@ -55,3 +55,9 @@ test("a tune the ABC reader can't read is said in the reader's words, and nothin
   expect(addedSongs).toEqual([]);
   expect(screen.getByRole('status').textContent).toBe('the ABC reader says noTune');
 });
+
+test('Make a tune is off until a wish is typed', async () => {
+  await showTool(TuneView, MELODY);
+
+  expect(screen.getByRole('button', { name: 'Make a tune' })).toHaveProperty('disabled', true);
+});

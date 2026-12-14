@@ -64,6 +64,8 @@ Settings › Tools… opens each tool too.
   yet, is left out of it, but stays in the window.
 - **Nothing is kept:** the talk lives only in the open window. The server keeps nothing either; the
   app sends the whole talk each time.
+- **Send** is off while the answer box is empty or only spaces; the server refuses a blank message
+  too. So is **Make a tune** in the AI Tune Maker. The AI Debugger may be asked with an empty box.
 - A failed ask leaves the talk as it was, with the answer still in its box, so you can send it again.
 - The talk is a list with `role="log"`, so a screen reader hears each new message.
 

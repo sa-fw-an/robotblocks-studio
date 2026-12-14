@@ -40,7 +40,8 @@ function readTalk(body: JsonValue | undefined): TalkMessage[] | undefined {
     const role = index % 2 === 0 ? 'mentor' : 'learner';
     const text = fieldOf(message, 'text');
     if (fieldOf(message, 'role') !== role || typeof text !== 'string') return undefined;
-    if (text.length > MOST_MESSAGE_CHARACTERS) return undefined;
+    // A blank message is refused: some providers, like Anthropic, refuse one too.
+    if (text.trim() === '' || text.length > MOST_MESSAGE_CHARACTERS) return undefined;
     talk.push({ role, text });
   }
   return talk;
