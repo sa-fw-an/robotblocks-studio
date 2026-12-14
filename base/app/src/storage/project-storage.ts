@@ -1,6 +1,6 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
-import type { Position, Project, ProjectAsset } from '@rbs/plugin-api';
+import type { Position, Project, ProjectAsset, ReadFileResult } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { blobWrites, listBlobHashes } from './asset-blobs';
@@ -16,6 +16,7 @@ import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './pr
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
+import { readFileWithoutOpening } from './read-file';
 import { deleteUnusedFiles, whenOnlyTab } from './unused-files';
 import { keepUpgradeBackup, listUpgradeBackups, upgradeBackupFile } from './upgrade-backup';
 import { makeUserSettings } from './user-settings';
@@ -46,6 +47,8 @@ export type ProjectStorage = {
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   /** The open project's save file, the same bytes Save writes, for `api.files.saveFile`. */
   saveFile(): Promise<Uint8Array>;
+  /** Reads save file bytes without opening them, for `api.files.readFile`. */
+  readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
   fileHandleOf(id: string): Promise<FileSystemFileHandle | undefined>;
@@ -244,6 +247,7 @@ function makeFileActions(running: Running) {
   return {
     saveToFile: (untitled: string) => saveToFile(running, untitled),
     saveFile: () => saveFile(running),
+    readFile: (bytes: Uint8Array) => readFileWithoutOpening(running, bytes),
     openFromFile: (bytes: Uint8Array, choose: ChooseForSameProject) =>
       openFromFile(running, bytes, choose),
     fileHandleOf: (id: string) => fileHandleOf(running.database, id),

@@ -46,7 +46,7 @@ type BaseSetup = PluginChoice & {
 };
 
 /** The parts of browser storage that plugins reach through `api.files`. */
-type StorageParts = Pick<BaseParts, 'saveFile'>;
+type StorageParts = Pick<BaseParts, 'saveFile' | 'readFile'>;
 
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
@@ -135,6 +135,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       joined(late.showBlock)(id);
     },
     saveFile: () => joined(late.storage).saveFile(),
+    readFile: (bytes) => joined(late.storage).readFile(bytes),
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),

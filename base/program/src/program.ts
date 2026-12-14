@@ -22,6 +22,8 @@ export type Program = ProgramApi & {
   canRedo(): boolean;
   // Reads project.json text, replaces the project and clears the undo history.
   open(fileText: string): OpenProblem[];
+  // Reads project.json text the way `open` does, with upgrades and repairs, but leaves the open project as it is.
+  check(fileText: string): { project: Project; problems: OpenProblem[] };
   // Adds another project's blocks and files as one edit step, then sends `program.merged` with what the open check found.
   merge(fileText: string, place: PasteSetup): OpenProblem[];
   // Gives project.json text.
@@ -148,6 +150,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     canUndo: () => state.undoSteps.length > 0,
     canRedo: () => state.redoSteps.length > 0,
     open: (fileText) => open(state, fileText),
+    check: (fileText) => openProjectFile(fileText, state.setup),
     merge: (fileText, place) => merge(state, fileText, place),
     save: () => writeProjectFile(state.project, state.setup),
     setTitle: (title) => {

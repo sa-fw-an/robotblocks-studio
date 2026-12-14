@@ -45,6 +45,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   notify(notification: WindowNotification): void;
   /** The open project's save file, for `api.files.saveFile`. */
   saveFile: FilesApi['saveFile'];
+  /** Reads save file bytes without opening them, for `api.files.readFile`. */
+  readFile: FilesApi['readFile'];
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -186,6 +188,7 @@ function makeFiles(plugin: LoadedPlugin, parts: KernelParts): FilesApi {
       };
     },
     saveFile: parts.base.saveFile,
+    readFile: parts.base.readFile,
   };
 }
 

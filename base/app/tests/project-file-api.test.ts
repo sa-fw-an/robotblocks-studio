@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
-import { readSaveFile } from '@rbs/program';
+import { readSaveFile, writeSaveFile } from '@rbs/program';
+import { hashBytes } from '../src/storage/asset-blobs';
 import { startStorage } from './storage-base';
 import { addSwim } from './test-base';
 
@@ -16,4 +17,38 @@ test('saveFile gives the same bytes Save writes, with the plugins the project us
   expect(JSON.parse(readSaveFile(bytes).projectText)).toMatchObject({
     plugins: [{ name: 'sea', version: 1 }],
   });
+});
+
+test('readFile gives back the checked project and keeps its files, but opens nothing', async () => {
+  const bell = new Uint8Array([1, 2, 3, 4]);
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const openId = program.read().id;
+  const hash = await hashBytes(bell);
+  const asset = {
+    id: 'a1',
+    name: 'bell.wav',
+    type: 'audio/wav',
+    size: 4,
+    hash,
+    file: 'assets/a1.wav',
+  };
+  const projectText = JSON.stringify({ ...program.read(), id: 'p_bell', assets: [asset] });
+  const file = writeSaveFile({ projectText, assetFiles: new Map([['assets/a1.wav', bell]]) });
+
+  const result = await storage.readFile(file);
+
+  expect(result).toMatchObject({ project: { id: 'p_bell', assets: [asset] } });
+  expect(await storage.storedAssetHashes()).toEqual(new Set([hash]));
+  expect(program.read().id).toBe(openId);
+  expect(await storage.listProjects()).toHaveLength(1);
+});
+
+test('readFile gives back the problem for a file that is not a project', async () => {
+  const { storage } = await startStorage();
+  await storage.openLastProject();
+
+  const result = await storage.readFile(new TextEncoder().encode('not a project'));
+
+  expect(result).toEqual({ problem: 'damaged' });
 });
