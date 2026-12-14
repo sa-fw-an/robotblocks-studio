@@ -26,6 +26,8 @@ const recordingSound = definePlugin({
       hitNow: () => undefined,
       silence: () => undefined,
       stopInstrument: () => undefined,
+      holdNow: () => undefined,
+      releaseNow: () => undefined,
     };
     api.services.provide('sound', sound);
   },

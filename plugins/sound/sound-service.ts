@@ -1,13 +1,12 @@
 import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
-import { pickRecording } from './recordings';
+import { asHit, asNote, filesOf, isTuned } from './source-sounds';
 import type {
   HitBooking,
   InstrumentSource,
   LoadReport,
   NoteBooking,
   SoundService,
-  SynthName,
 } from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import {
@@ -80,26 +79,6 @@ function toLoudness(volume: number, defaultVolume = MIDDLE_VOLUME): number {
   return level / LOUDEST_VOLUME;
 }
 
-const NOISES: readonly SynthName[] = ['white-noise', 'pink-noise', 'brown-noise'];
-
-// A drum or effect recording, or a noise, has no pitch of its own, so it can't play a tune.
-function isTuned(source: InstrumentSource): boolean {
-  if (source.kind === 'unpitched-sample') return false;
-  return source.kind !== 'synth' || !NOISES.includes(source.synth);
-}
-
-function filesOf(source: InstrumentSource): string[] {
-  switch (source.kind) {
-    case 'sample':
-      return source.recordings.map((recording) => recording.url);
-    case 'unpitched-sample':
-      return [source.url];
-    case 'synth':
-    case 'designed-synth':
-      return [];
-  }
-}
-
 // Resolves to whether the instrument loaded. A synth is ready at once; a failed file falls back.
 function loadOne(state: SoundState, instrument: string): Promise<boolean> {
   const source = state.registered.get(instrument);
@@ -132,30 +111,6 @@ function load(state: SoundState, instruments: readonly string[]): Promise<LoadRe
   return Promise.all(loads).then((results) => ({
     failed: notLoaded.filter((_instrument, index) => results[index] !== true),
   }));
-}
-
-// A note on a sampled instrument plays the recording nearest its pitch, shifted to it.
-function voiceSoundFor(source: InstrumentSource, hz: number): VoiceSound {
-  switch (source.kind) {
-    case 'sample':
-      return { kind: 'sample', ...pickRecording(source.recordings, hz) };
-    case 'unpitched-sample':
-      return { kind: 'unpitched-sample', url: source.url };
-    case 'synth':
-      return { kind: 'synth', synth: source.synth };
-    case 'designed-synth':
-      return { kind: 'designed-synth', design: source.design };
-  }
-}
-
-// What a note at `hz` plays on this instrument, and how loud its volume 50 is.
-function asNote(source: InstrumentSource, hz: number) {
-  return { sound: voiceSoundFor(source, hz), hz, defaultVolume: source.defaultVolume };
-}
-
-// A hit has no pitch of its own: a synth plays its `hz`, a pitched recording plays middle C.
-function asHit(source: InstrumentSource) {
-  return asNote(source, source.kind === 'synth' ? source.hz : MIDDLE_C_HZ);
 }
 
 function makeRoom(state: SoundState, channel: string, start: number, end: number): void {
@@ -210,6 +165,23 @@ function bookNow(state: SoundState, { at, ...sound }: Sound): void {
 
 function loadedSource(state: SoundState, instrument: string): InstrumentSource {
   return state.loaded.get(instrument) ?? FALLBACK;
+}
+
+// A held preview sounds until it is let go, or this long at most. Before its instrument has loaded,
+// the release could come before the sound, so the first press plays a short preview instead.
+const LONGEST_HOLD_SECONDS = 30;
+const FIRST_PRESS_SECONDS = 0.5;
+
+function hold(state: SoundState, note: Untimed<Omit<NoteBooking, 'length'>>): void {
+  const length = state.loaded.has(note.instrument) ? LONGEST_HOLD_SECONDS : FIRST_PRESS_SECONDS;
+  preview(state, note.instrument, (source) => ({ ...note, length, ...asNote(source, note.hz) }));
+}
+
+function release(state: SoundState, channel: string): void {
+  const now = state.time.now();
+  const sounding = soundingDuring(state.voices, now, now);
+  const held = sounding.filter((voice) => voice.channel === channel && voice.end > now);
+  stopVoices(state, held, now);
 }
 
 // A preview plays at once, outside any run, so nothing is held while it loads.
@@ -320,6 +292,26 @@ function makeState(time: SoundTime, engine: SoundEngine, output: SoundOutput): S
   };
 }
 
+// The previews a picker or a tool plays at once, outside any run.
+function makePreviews(
+  state: SoundState,
+): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'releaseNow'> {
+  return {
+    playNow: (note) => {
+      preview(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
+    },
+    hitNow: (hit) => {
+      preview(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
+    },
+    holdNow: (note) => {
+      hold(state, note);
+    },
+    releaseNow: (channel) => {
+      release(state, channel);
+    },
+  };
+}
+
 export function makeSoundService(
   time: SoundTime,
   engine: SoundEngine,
@@ -339,12 +331,7 @@ export function makeSoundService(
     hit: (hit) => {
       playHit(state, hit);
     },
-    playNow: (note) => {
-      preview(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
-    },
-    hitNow: (hit) => {
-      preview(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
-    },
+    ...makePreviews(state),
     stopInstrument: (instrument, at) => {
       stopInstrument(state, instrument, at);
     },

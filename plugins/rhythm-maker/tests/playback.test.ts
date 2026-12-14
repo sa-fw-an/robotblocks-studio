@@ -18,6 +18,8 @@ function recordingSound(played: string[]): SoundService {
     play: notUsed,
     hit: notUsed,
     stopInstrument: notUsed,
+    holdNow: notUsed,
+    releaseNow: notUsed,
     setMasterVolume: notUsed,
     silence: notUsed,
   };
