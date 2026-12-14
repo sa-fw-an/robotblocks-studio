@@ -1,0 +1,25 @@
+import { expect, test } from 'vitest';
+import { readConfig } from '../config.ts';
+
+test('an empty environment gives port 8787 and the dev app pages', () => {
+  const config = readConfig({});
+
+  expect(config.port).toBe(8787);
+  expect(config.allowedOrigins).toEqual(['http://localhost:5173', 'http://localhost:4173']);
+});
+
+test('PORT and ALLOWED_ORIGINS are read from the environment', () => {
+  const config = readConfig({ PORT: '9000', ALLOWED_ORIGINS: 'http://a.test, http://b.test' });
+
+  expect(config.port).toBe(9000);
+  expect(config.allowedOrigins).toEqual(['http://a.test', 'http://b.test']);
+});
+
+test('a PORT that is not a port stops the server from starting', () => {
+  expect(() => readConfig({ PORT: 'eighty' })).toThrow('PORT');
+  expect(() => readConfig({ PORT: '70000' })).toThrow('PORT');
+});
+
+test('the whole environment is kept for the features to read', () => {
+  expect(readConfig({ AI_MODEL: 'small' }).environment.AI_MODEL).toBe('small');
+});
