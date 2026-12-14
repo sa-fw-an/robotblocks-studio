@@ -63,8 +63,8 @@ type SoundState = {
   recordingSeconds: Map<string, number>;
   voices: Voice[];
   // How many instruments are loading mid-run. Until none are, bookings wait in `waiting`.
-  loadsMidRun: number;
-  waiting: (() => void)[];
+  // Stop starts a fresh count, so a load from a stopped run never holds up the next run.
+  midRun: { loads: number; waiting: (() => void)[] };
   quiet: Promise<void>;
 };
 
@@ -229,12 +229,13 @@ function preview(
 
 // An instrument the scan before Play couldn't see loads now, while the whole run waits.
 function loadMidRun(state: SoundState, instrument: string): void {
-  state.loadsMidRun += 1;
+  const midRun = state.midRun;
+  midRun.loads += 1;
   void state.engine.holdRunUntil(load(state, [instrument])).then(() => {
-    state.loadsMidRun -= 1;
-    if (state.loadsMidRun > 0) return;
-    const waiting = state.waiting;
-    state.waiting = [];
+    midRun.loads -= 1;
+    if (midRun.loads > 0) return;
+    const waiting = midRun.waiting;
+    midRun.waiting = [];
     for (const bookWaiting of waiting) bookWaiting();
   });
 }
@@ -249,7 +250,7 @@ function book(
     bookNow(state, makeSound(loadedSource(state, instrument)));
   };
   // Every booking waits while something loads, so all of them move with the held run.
-  if (state.loadsMidRun > 0) state.waiting.push(bookLoaded);
+  if (state.midRun.loads > 0) state.midRun.waiting.push(bookLoaded);
   else bookLoaded();
 }
 
@@ -285,7 +286,7 @@ function stopInstrument(state: SoundState, instrument: string, at: number): void
     stopVoices(state, voicesOfAt(state.voices, instrument, clockAt), clockAt);
   };
   // While something loads mid-run, bookings wait, so the stop waits behind them.
-  if (state.loadsMidRun > 0) state.waiting.push(stopNow);
+  if (state.midRun.loads > 0) state.midRun.waiting.push(stopNow);
   else stopNow();
 }
 
@@ -300,7 +301,8 @@ function setMasterVolume(state: SoundState, volume: number, at: number): void {
 
 function silence(state: SoundState): void {
   state.voices = [];
-  state.waiting = [];
+  state.midRun.waiting = [];
+  state.midRun = { loads: 0, waiting: [] };
   state.quiet = state.output.silence(STOP_FADE_SECONDS);
 }
 
@@ -314,8 +316,7 @@ function makeState(time: SoundTime, engine: SoundEngine, output: SoundOutput): S
     loading: new Map(),
     recordingSeconds: new Map(),
     voices: [],
-    loadsMidRun: 0,
-    waiting: [],
+    midRun: { loads: 0, waiting: [] },
     quiet: Promise.resolve(),
   };
 }
