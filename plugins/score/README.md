@@ -8,6 +8,8 @@ the same score. It adds no blocks and nothing on screen.
 - It takes one headless render: the `music.notePlayed` messages for what played and the hertz
   each pitch sounded at, the `sound.note` bookings for the volume, and `run.threadStarted` for
   each thread's name.
+- A note with `isSilent` (from a muted or soloed-out stack) is left out, so sheet music follows
+  what you hear, like the MIDI and WAV exports.
 - Each thread gives up to three parts: one for its pitches, one for its drum kit, and one for its
   other sounds (the percussion line). A thread that played no notes gives none.
 - A pitch part's clef comes from its pitches: when their average is E2 or lower it is a bass clef
