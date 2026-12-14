@@ -24,7 +24,7 @@ A toolbar button, "Add a picture, sound or data file…", picks a file, keeps it
 - `stage`: `stage` to show pictures and draw text, `stage.sprites` to find the turtle and dress it.
 - Optional: `sound`, to play sound files. With it off, `play-sound-file` stops with a kind error.
 - Optional: `music`, so `speak` keeps quiet in a stack that music's Mute or Solo silences.
-- Optional: `turtle`, whose `drivenStack` says which turtle `avatar` and `show` use, so inside ensemble's `as-thread` they use the named turtle, whose `writing` gives `show` the pen colour and font, and whose `read` says where that turtle is now, even inside a note, whose moves the turtle's picture shows only later (without it, `show` puts things at the turtle's picture).
+- Optional: `turtle`, whose `drivenStack` says which turtle `avatar` and `show` use, so inside ensemble's `as-thread` they use the named turtle, whose `writing` gives `show` the pen colour and font, whose `drawAfterMoves` keeps `show`'s words inside a note until the turtle's moves before them are drawn, and whose `read` says where that turtle is now, even inside a note, whose moves the turtle's picture shows only later (without it, `show` puts things at the turtle's picture).
 - Optional: `logic`, whose `printedText` writes another plugin's value for `show`.
 
 ## Value types

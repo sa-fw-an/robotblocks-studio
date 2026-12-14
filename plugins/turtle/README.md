@@ -48,8 +48,9 @@ move. Each piece also moves the turtle's picture along; a turn turns it a little
 new heading the short way round, as the turtle goes along. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
 from the other side, where the turtle's picture jumps (`travel.ts`).
 
-A `fill` inside a note fills its shape when the last move kept before it ends, once the outline is
-whole. Writing and `clear` inside a note still happen as the note starts; `clear` also drops the
+A `fill` inside a note fills its shape, and `write` writes its words, when the last move kept before
+it ends, so the outline is whole and the turtle is where the words go; with no move kept before it,
+it draws as the note starts. `clear` inside a note still happens as the note starts, and drops the
 moves kept earlier in that note. Blocks that ask where the turtle is, like `pixel-color` and media's
 `show`, ask the `turtle` service, so they see where the kept moves end. Inside a `tie`, `tuplet` or
 `define-mode`, moves happen at once, as music plans no note for them while their blocks run.
@@ -97,7 +98,8 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
 - `turtle` (`services.ts`), for ensemble's blocks and the tour: `read` a stack's turtle (x, y, heading, hue;
   a finished thread's turtle keeps its last values), `drivenStack` and `drive` (which stack's
   turtle a thread drives, for `as-thread`), `writing` (the pen and font `write` uses, for media's
-  `show`), `moveTo` another stack's turtle, and `setShellHue`
+  `show`), `drawAfterMoves` (inside a note, keeps a drawing like `show`'s words to draw with the
+  moves before it, as `write` does), `moveTo` another stack's turtle, and `setShellHue`
   (the shell colour of the turtle's picture), and `picture` (the image the stage shows for a
   turtle number, so the welcome tour's turtle slide is the real turtle).
 

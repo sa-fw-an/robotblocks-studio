@@ -1,5 +1,6 @@
 import memory from './memory';
 import { moveTurtle } from './moving';
+import { drawAfterNoteMoves } from './note-steps';
 import type { TurtleService } from './services';
 import { showTurtle } from './sprites';
 import { turtlePicture } from './turtle-picture';
@@ -19,6 +20,7 @@ export const turtleService: TurtleService = {
     const turtle = findTurtle(ctx);
     return { pen: penOf(turtle), font: turtle.font };
   },
+  drawAfterMoves: drawAfterNoteMoves,
   drive(ctx, stack) {
     const modes = ctx.memory(memory);
     const before = modes.turtle;

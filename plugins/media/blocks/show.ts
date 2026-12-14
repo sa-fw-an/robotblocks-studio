@@ -65,7 +65,9 @@ function showText(ctx: BlockCtx, text: string, size: number): void {
       heading,
       owner,
     } as const;
-    ctx.service<StageService>('stage').draw(ctx.now(), drawing);
+    // Inside a note the turtle gets to its place across the note, so the words wait for it.
+    const isKept = ctx.service<TurtleService | undefined>('turtle')?.drawAfterMoves(ctx, drawing);
+    if (isKept !== true) ctx.service<StageService>('stage').draw(ctx.now(), drawing);
   });
 }
 
