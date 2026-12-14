@@ -78,7 +78,7 @@ async function showStatus(
   render(<StatusView api={kernel.apiFor('status')} toolWindow={TOOL_WINDOW} />);
 }
 
-const LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const C_MAJOR_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'].map((name) => ({ name, octave: 4 }));
 
 // A stand-in for music's services: the project in C major, and letter names.
@@ -86,12 +86,11 @@ const MUSIC = {
   start(api: PluginApi) {
     api.services.provide('music.pitches', {
       semitonesOf: ({ name, octave }: { name: string; octave: number }) =>
-        LETTERS.indexOf(name) + 12 * octave,
+        (LETTER_STEPS[name.charAt(0)] ?? 0) + (name.endsWith('b') ? -1 : 0) + 12 * octave,
     });
     api.services.provide('music.key', {
       scaleNotes: () => C_MAJOR_NOTES,
-      pitchWordsInProjectKey: (semitones: number) =>
-        `${LETTERS[semitones % 12] ?? ''} ${Math.floor(semitones / 12)}`,
+      spellInProjectKey: () => ({ name: 'C', octave: 4 }),
     });
     api.services.provide('music.modes', {
       listModes: () => [{ name: 'minor', semitones: [0, 2, 3, 5, 7, 8, 10] }],
@@ -238,6 +237,23 @@ test('the warnings compare chords that follow each other, not two screen refresh
   });
 
   expect(harmonyRowText()).toBe('consonant');
+});
+
+test('a chord is spelled in the key it is heard in: B♭ D F in C major is B♭, not A♯', async () => {
+  await showStatus({ now: [playing(1, [46]), playing(2, [50, 53])] }, undefined, true);
+
+  expect(harmonyRowText()).toBe('B♭ · ♭VII · consonant');
+});
+
+test('a chord is spelled in the first thread’s own key: E♭ G B♭ in E♭ major is E♭ and I', async () => {
+  const eFlatMajor = { tonic: 'Eb', mode: 'major' };
+  await showStatus(
+    { now: [playing(1, [51], { key: eFlatMajor }), playing(2, [55, 58])] },
+    undefined,
+    true,
+  );
+
+  expect(harmonyRowText()).toBe('E♭ · I · consonant');
 });
 
 test('without music, there is no Harmony row', async () => {

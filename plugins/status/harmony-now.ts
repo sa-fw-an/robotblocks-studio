@@ -1,6 +1,7 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi, ThreadStatus } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicModesService, MusicPitchesService } from '../music/services';
+import { letterOf } from './chord-letters';
 import { pitchClass } from './chords';
 import { isMinorMode } from './roman-numerals';
 import type { HarmonyKey } from './roman-numerals';
@@ -72,9 +73,10 @@ function keyOfThread(
   const { tonic, mode } = field;
   if (typeof tonic !== 'string' || typeof mode !== 'string') return undefined;
   const tonicSemitones = services.pitches.semitonesOf({ name: tonic, octave: TONIC_OCTAVE });
-  if (tonicSemitones === undefined) return undefined;
+  const tonicLetter = letterOf(tonic);
+  if (tonicSemitones === undefined || tonicLetter === undefined) return undefined;
   const modeSemitones = services.modes.listModes().find(({ name }) => name === mode)?.semitones;
-  return { tonic: tonicSemitones, isMinor: isMinorMode(modeSemitones ?? []) };
+  return { tonic: tonicSemitones, tonicLetter, isMinor: isMinorMode(modeSemitones ?? []) };
 }
 
 // Twelve notes up from the tonic reach its octave in every mode, so they hold each of the mode's notes.
@@ -82,7 +84,10 @@ function keyOfProject(services: HarmonyServices): HarmonyKey {
   const notes = services.key.scaleNotes(SEMITONES_PER_OCTAVE);
   const semitones = notes.flatMap((note) => services.pitches.semitonesOf(note) ?? []);
   const tonic = semitones[0] ?? 0;
-  return { tonic, isMinor: isMinorMode(semitones.map((note) => pitchClass(note - tonic))) };
+  // Letters spell the tonic as the key settings name it, like E♭ rather than D♯.
+  const tonicLetter = letterOf(services.key.spellInProjectKey(tonic).name) ?? 0;
+  const isMinor = isMinorMode(semitones.map((note) => pitchClass(note - tonic)));
+  return { tonic, tonicLetter, isMinor };
 }
 
 /** The key the harmony is heard in: the first thread's key, else the project's key settings. */

@@ -1,43 +1,22 @@
 import { pitchClass } from './chords';
 import type { ChordQuality, FoundChord } from './chords';
 
-/** The key a chord is heard in: its tonic as semitones above C0, and whether its mode has a minor third. */
-export type HarmonyKey = { tonic: number; isMinor: boolean };
+/** The key a chord is heard in: its tonic as semitones above C0, its tonic's letter (0 for C to 6 for B), and whether its mode has a minor third. */
+export type HarmonyKey = { tonic: number; tonicLetter: number; isMinor: boolean };
+
+/** The scale step (0 for the tonic to 6) a chord's root is named after, and the semitones it is raised (more than 0) or lowered (less than 0) from that step of the key's scale. */
+export type RootStep = { step: number; alteration: number };
 
 const MINOR_THIRD = 3;
 const MAJOR_THIRD = 4;
-const LEADING_NOTE = 11;
 
-// The numeral for a root this many semitones above the tonic. A flat or sharp marks a root outside the key's scale,
-// natural minor in a minor key.
-const MAJOR_KEY_DEGREES = [
-  'I',
-  '♭II',
-  'II',
-  '♭III',
-  'III',
-  'IV',
-  '♯IV',
-  'V',
-  '♭VI',
-  'VI',
-  '♭VII',
-  'VII',
-];
-const MINOR_KEY_DEGREES = [
-  'I',
-  '♭II',
-  'II',
-  'III',
-  '♯III',
-  'IV',
-  '♯IV',
-  'V',
-  'VI',
-  '♯VI',
-  'VII',
-  '♯VII',
-];
+const SEVENTH_STEP = 6;
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+// The scale step, 0 for the tonic to 6, that a root this many semitones above the tonic is named after.
+const STEP_OF_DEGREE = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6];
+// The semitones above the tonic of each step of the key's scale: major, or natural minor in a minor key.
+const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
+const NATURAL_MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
 
 const SMALL_NUMERAL_QUALITIES: ChordQuality[] = [
   'minor',
@@ -81,16 +60,27 @@ export function leadingNoteOf(key: HarmonyKey): number {
   return pitchClass(key.tonic - 1);
 }
 
-function degreeNumeral(degree: number, quality: ChordQuality, key: HarmonyKey): string {
-  if (!key.isMinor) return MAJOR_KEY_DEGREES[degree] ?? '';
+/** The scale step a chord's root is named after in a key, like step 6 lowered by 1 for B♭ in C major. */
+export function rootStepOf(chord: FoundChord, key: HarmonyKey): RootStep {
+  const degree = pitchClass(chord.root - key.tonic);
+  const step = STEP_OF_DEGREE[degree] ?? 0;
+  const scale = key.isMinor ? NATURAL_MINOR_SCALE : MAJOR_SCALE;
+  return { step, alteration: degree - (scale[step] ?? 0) };
+}
+
+function degreeNumeral(chord: FoundChord, key: HarmonyKey): string {
+  const { step, alteration } = rootStepOf(chord, key);
+  const numeral = NUMERALS[step] ?? '';
   // In minor the diminished chord on the raised seventh, the leading note, is written plain vii°, as harmonic minor gives it.
-  if (degree === LEADING_NOTE && DIMINISHED_QUALITIES.includes(quality)) return 'VII';
-  return MINOR_KEY_DEGREES[degree] ?? '';
+  const isLeadingNoteChord =
+    key.isMinor && step === SEVENTH_STEP && DIMINISHED_QUALITIES.includes(chord.quality);
+  if (alteration === 0 || isLeadingNoteChord) return numeral;
+  return (alteration > 0 ? '♯' : '♭') + numeral;
 }
 
 /** A chord's Roman numeral in a key, with its quality and inversion: `V7` in C major, `iv` in A minor, `I6` with the third in the bass. */
 export function romanNumeral(chord: FoundChord, key: HarmonyKey): string {
-  const numeral = degreeNumeral(pitchClass(chord.root - key.tonic), chord.quality, key);
+  const numeral = degreeNumeral(chord, key);
   const isSmall = SMALL_NUMERAL_QUALITIES.includes(chord.quality);
   const figures = chord.hasSeventh ? SEVENTH_FIGURES : TRIAD_FIGURES;
   const figure = figures[chord.inversion] ?? '';
