@@ -45,29 +45,22 @@ test('Clear clears every mark and keeps the rows', () => {
   expect(cleared.pitches).toHaveLength(3);
 });
 
-test('each marked row becomes a set-drum holding a 1/4 note of its pitch, in letters', () => {
+// map-pitch-to-drum lasts for the rest of the stack, so every later note of the pitch plays the drum.
+test('each marked row becomes a map-pitch-to-drum holding its pitch, in letters', () => {
   const matrix = markCell(readMatrix([]), 1, 'kick');
 
   expect(matrixBlocks(matrix, SPELLER)).toEqual([
     {
-      name: 'drums.set-drum',
+      name: 'drums.map-pitch-to-drum',
       slots: { drum: 'kick' },
-      inside: {
-        do: [
-          {
-            name: 'music.note',
-            slots: { value: '1/4' },
-            inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } }] },
-          },
-        ],
-      },
+      inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } }] },
     },
   ]);
 });
 
-// The pitch inside the note of the first set-drum the matrix writes.
+// The pitch inside the first map-pitch-to-drum the matrix writes.
 function firstPitch(matrix: Matrix) {
-  return matrixBlocks(matrix, SPELLER)[0]?.inside?.do?.[0]?.inside?.do?.[0]?.slots?.pitch;
+  return matrixBlocks(matrix, SPELLER)[0]?.inside?.do?.[0]?.slots?.pitch;
 }
 
 test('in F major a black-key row is written as B flat, not la sharp', () => {
