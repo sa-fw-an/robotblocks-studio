@@ -116,6 +116,7 @@ import { makeKeyService } from './key-service';
 import { makeNoteHearers } from './note-hearers';
 import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
+import { STACK_SOUND_ITEMS } from './stack-sound';
 import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
 import { makeWordsService } from './words-service';
@@ -247,6 +248,7 @@ export default definePlugin({
   messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
   upgrades,
+  blockMenuItems: STACK_SOUND_ITEMS,
   start(api) {
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));

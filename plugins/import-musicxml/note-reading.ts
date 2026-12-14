@@ -2,6 +2,7 @@ import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { WrittenPitch } from '../import-song/services';
 import { concertPitch } from './concert-pitch';
+import { dynamicsVolume, hasArticulation } from './note-marks';
 import { moveTo, wholeNotes } from './part-reading';
 import type { NoteSound, PartReading } from './part-reading';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
@@ -70,7 +71,7 @@ function drumSound(reading: PartReading, note: Element): DrumSound {
   const { step, octave } = staffPlace(note);
   const head = childText(note, 'notehead') || 'normal';
   const key = tools.writtenPitch(step, 0, octave)?.key ?? 0;
-  return { key, drum: tools.drumOnStaff(step, octave, head) };
+  return { key, drum: tools.drumOnStaff(step, octave, head, reading.isOneLineStaff) };
 }
 
 function noteSound(reading: PartReading, note: Element): NoteSound | undefined {
@@ -137,6 +138,14 @@ export function readNote(reading: PartReading, note: Element): void {
   if (isSilent) return;
   const sound = noteSound(reading, note);
   if (sound === undefined) return;
+  // A dynamics mark written on the note holds from this note's start on.
+  const volume = dynamicsVolume(note, reading.tools);
+  if (volume !== undefined) reading.volumeMarks.push({ at: reading.lastStart, value: volume });
   const played = { start: reading.lastStart, length: subtractFractions(length, reading.graceTime) };
-  reading.music.notes.push({ ...played, ...sound, isTiedToNext: isTiedOn(note) });
+  const marks = {
+    isTiedToNext: isTiedOn(note),
+    isStaccato: hasArticulation(note, 'staccato'),
+    isAccented: hasArticulation(note, 'accent'),
+  };
+  reading.music.notes.push({ ...played, ...sound, ...marks });
 }

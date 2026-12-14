@@ -19,6 +19,8 @@ export type MusicService = {
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+  /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
+  isSilent(ctx: BlockCtx): boolean;
 };
 
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */

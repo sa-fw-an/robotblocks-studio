@@ -6,6 +6,7 @@ import { graceLengths } from './grace-notes';
 import { makeSongOpener } from './opened-songs';
 import { playOrder } from './play-order';
 import type { ImportSongService, SongFileType, SongReader } from './services';
+import { volumeOf } from './dynamic-volumes';
 import { drumOnStaff } from './staff-drums';
 import { ImportView } from './tools/import-view';
 import { writtenPitch } from './written-pitch';
@@ -53,6 +54,7 @@ export default definePlugin({
       graceLengths,
       playOrder,
       writtenPitch,
+      volumeOf,
     };
     api.services.provide('import-song', service);
   },
