@@ -61,6 +61,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/program-blocks/` | `js/blocks/ProgramBlocks.js` |
 | `plugins/rhythm-maker/` | `js/widgets/rhythmruler.js` |
 | `plugins/sampler/` | `js/widgets/sampler.js` |
+| `plugins/save-points/` | the idea of marking a moment, and asking what changed, in `js/gitDropdown.js` (kept in the browser, with no server) |
 | `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/sensors/` | `js/blocks/SensorsBlocks.js` |
 | `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |

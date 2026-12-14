@@ -1,0 +1,42 @@
+/* The Save points tool. Colours come only from the theme's CSS variables. */
+
+.save-points-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each save point is a row: its name and time, then its buttons, which wrap below on a narrow window. */
+.save-points-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.save-points-row + .save-points-row {
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.save-points-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.save-points-about strong {
+  overflow-wrap: anywhere;
+}
+
+.save-points-about time,
+.save-points-about span,
+.save-points-limit {
+  color: var(--ui-muted);
+}
+
+.save-points-limit {
+  margin: 0;
+}
