@@ -10,6 +10,7 @@ const CONFIG: AiConfig = {
   model: 'm',
   style: 'openai',
   tokensField: 'max_tokens',
+  reasoningEffort: undefined,
 };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.

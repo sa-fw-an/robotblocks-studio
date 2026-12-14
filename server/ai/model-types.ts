@@ -6,7 +6,13 @@ export type ModelRequest = { system: string; messages: ModelMessage[]; maxTokens
 
 /** Why the model gave no answer, as a word safe to send to the app: never the key or the provider's own words. */
 export type ModelProblem =
-  'bad-key' | 'model-not-found' | 'provider-busy' | 'refused' | 'provider-down' | 'bad-answer';
+  | 'bad-key'
+  | 'model-not-found'
+  | 'provider-busy'
+  | 'refused'
+  | 'provider-down'
+  | 'bad-answer'
+  | 'too-long';
 
 /** The model's answer as text, or why there is none, with a detail for whoever runs the server, like `HTTP 401`. */
 export type ModelAnswer = { text: string } | { problem: ModelProblem; detail: string };

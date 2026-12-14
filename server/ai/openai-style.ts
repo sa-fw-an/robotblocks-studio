@@ -11,10 +11,14 @@ export function openAiCall(config: AiConfig, request: ModelRequest): ProviderCal
     { role: 'system', content: request.system },
     ...request.messages.map((message) => ({ role: message.role, content: message.text })),
   ];
+  const body = { model: config.model, messages, [config.tokensField]: request.maxTokens };
   return {
     url: `${config.baseUrl}/chat/completions`,
     headers,
-    body: { model: config.model, messages, [config.tokensField]: request.maxTokens },
+    body:
+      config.reasoningEffort === undefined
+        ? body
+        : { ...body, reasoning_effort: config.reasoningEffort },
   };
 }
 
@@ -24,4 +28,10 @@ export function readOpenAiText(answer: unknown): string | undefined {
   if (!Array.isArray(choices)) return undefined;
   const content = fieldOf(fieldOf(choices[0], 'message'), 'content');
   return typeof content === 'string' ? content : undefined;
+}
+
+/** True when the answer stopped because it ran out of tokens (`finish_reason` is `length`), so its words are cut short. */
+export function isOpenAiCutShort(answer: unknown): boolean {
+  const choices = fieldOf(answer, 'choices');
+  return Array.isArray(choices) && fieldOf(choices[0], 'finish_reason') === 'length';
 }

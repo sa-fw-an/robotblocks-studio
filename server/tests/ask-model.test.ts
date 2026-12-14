@@ -9,6 +9,7 @@ const OPENAI: AiConfig = {
   model: 'small',
   style: 'openai',
   tokensField: 'max_tokens',
+  reasoningEffort: undefined,
 };
 const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
 const REQUEST: ModelRequest = {
@@ -116,4 +117,32 @@ test('an answer of another shape, or with no words, is a bad answer', async () =
 
   providerAnswers({ content: [{ type: 'text', text: '  ' }] });
   expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'bad-answer' });
+});
+
+test('an answer cut short by the token limit is too-long, not half a sentence', async () => {
+  providerAnswers({
+    choices: [
+      {
+        message: { content: 'Your turtle is drawing four sides, but it is not' },
+        finish_reason: 'length',
+      },
+    ],
+  });
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'too-long' });
+
+  providerAnswers({ content: [], stop_reason: 'max_tokens' });
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'too-long' });
+});
+
+test('the openai style sends reasoning_effort only when it is set', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel(OPENAI, REQUEST);
+  await askModel({ ...OPENAI, reasoningEffort: 'none' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).not.toHaveProperty('reasoning_effort');
+  const [, init] = fetchFake.mock.calls[1] ?? ['', {}];
+  expect(JSON.parse(typeof init.body === 'string' ? init.body : '{}')).toMatchObject({
+    reasoning_effort: 'none',
+  });
 });

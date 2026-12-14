@@ -37,3 +37,8 @@ export function readAnthropicText(answer: unknown): string | undefined {
     .filter((text) => typeof text === 'string');
   return texts.length === 0 ? undefined : texts.join('\n');
 }
+
+/** True when the answer stopped because it ran out of tokens (`stop_reason` is `max_tokens`), so its words are cut short. */
+export function isAnthropicCutShort(answer: unknown): boolean {
+  return fieldOf(answer, 'stop_reason') === 'max_tokens';
+}

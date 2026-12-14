@@ -13,7 +13,12 @@ export type AiConfig = {
   model: string;
   style: AiStyle;
   tokensField: TokensField;
+  // How much a thinking model thinks first, sent as `reasoning_effort` in the openai style; undefined sends none.
+  reasoningEffort: string | undefined;
 };
+
+// The values providers take for `reasoning_effort`; each provider takes some of them.
+const REASONING_EFFORTS = ['none', 'minimal', 'low', 'medium', 'high'];
 
 function readStyle(text: string | undefined): AiStyle {
   if (text === undefined || text.trim() === '') return 'openai';
@@ -29,6 +34,15 @@ function readTokensField(text: string | undefined): TokensField {
   throw new Error(`AI_TOKENS_FIELD must be max_tokens or max_completion_tokens, not "${field}"`);
 }
 
+function readReasoningEffort(text: string | undefined): string | undefined {
+  if (text === undefined || text.trim() === '') return undefined;
+  const effort = text.trim();
+  if (REASONING_EFFORTS.includes(effort)) return effort;
+  throw new Error(
+    `AI_REASONING_EFFORT must be one of ${REASONING_EFFORTS.join(', ')}, not "${effort}"`,
+  );
+}
+
 /** The AI settings, or null while AI_BASE_URL or AI_MODEL is empty, so the ai feature stays off. */
 export function readAiConfig(environment: Environment): AiConfig | null {
   const baseUrl = (environment.AI_BASE_URL ?? '').trim().replace(/\/+$/, '');
@@ -41,5 +55,6 @@ export function readAiConfig(environment: Environment): AiConfig | null {
     model,
     style: readStyle(environment.AI_STYLE),
     tokensField: readTokensField(environment.AI_TOKENS_FIELD),
+    reasoningEffort: readReasoningEffort(environment.AI_REASONING_EFFORT),
   };
 }
