@@ -179,3 +179,20 @@ test('Restore all puts every item back as one edit step, and one undo puts them 
     expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1', 'go']);
   });
 });
+
+test('Restore all gives items deleted from the same place each a place of their own', async () => {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'b1', false);
+  const [deleted] = mounted.editor.trash.getState().items;
+  if (deleted === undefined) throw new Error('The delete is not in the trash');
+  mounted.editor.trash.setState({ items: [deleted, { ...deleted, top: 'b2' }] });
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Restore all' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(3);
+  });
+  const places = mounted.source.read().stacks.map((stack) => `${stack.x},${stack.y}`);
+  expect(new Set(places).size).toBe(3);
+});

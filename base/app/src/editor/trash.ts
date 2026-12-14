@@ -104,12 +104,22 @@ export function putInTrash(trash: Trash, item: TrashItem): void {
   trash.setState((state) => ({ items: [item, ...state.items].slice(0, TRASH_LIMIT) }));
 }
 
-function findFreePlace(project: Project, at: Position): Position {
+function findFreePlace(taken: readonly Position[], at: Position): Position {
   let place = at;
-  while (project.stacks.some((stack) => stack.x === place.x && stack.y === place.y)) {
+  while (taken.some((other) => other.x === place.x && other.y === place.y)) {
     place = { x: place.x + RESTORE_NUDGE, y: place.y + RESTORE_NUDGE };
   }
   return place;
+}
+
+// Each item's place counts as taken for the items after it, so two never land on one spot.
+function pickPlaces(project: Project, items: readonly TrashItem[]): Position[] {
+  const taken: Position[] = project.stacks.map((stack) => ({ x: stack.x, y: stack.y }));
+  return items.map((item) => {
+    const place = findFreePlace(taken, item.at);
+    taken.push(place);
+    return place;
+  });
 }
 
 type RestoreParts = { source: Pick<ProjectSource, 'read' | 'apply'>; fragments: Fragments };
@@ -122,8 +132,8 @@ async function restoreItems(
   parts: RestoreParts,
   label: string,
 ): Promise<void> {
-  const project = parts.source.read();
-  const pieces = items.map((item) => ({ text: item.text, at: findFreePlace(project, item.at) }));
+  const places = pickPlaces(parts.source.read(), items);
+  const pieces = items.map((item, index) => ({ text: item.text, at: places[index] ?? item.at }));
   const step = await parts.fragments.pasteMany(pieces, label);
   // A refused restore, like one over the block limit, leaves the items in the trash.
   if (step === undefined) return;
