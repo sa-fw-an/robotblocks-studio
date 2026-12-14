@@ -3,6 +3,7 @@ import bezier from '../blocks/bezier';
 import clear from '../blocks/clear';
 import fill from '../blocks/fill';
 import forward from '../blocks/forward';
+import write from '../blocks/write';
 import right from '../blocks/right';
 import wrap from '../blocks/wrap';
 import xValue from '../blocks/x';
@@ -171,4 +172,19 @@ test('bezier inside a note turns the turtle along the curve, not all at once', (
   );
   const last = headings.at(-1) ?? 0;
   expect(headings[0]).not.toBeCloseTo(last);
+});
+
+test('write inside a note writes once the move before it is drawn, not as the note starts', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+  runBlock(write, thread, { text: 'hi', size: 24 });
+  runBlock(forward, thread, { steps: 50 });
+
+  drawNoteSteps(thread.ctx, 0, 2);
+
+  const words = run.stage.bookings.find(
+    (booking) => booking.kind === 'draw' && booking.drawing.kind === 'text',
+  );
+  expect(words?.at).toBeGreaterThan(0.9);
+  expect(words?.at).toBeLessThan(1);
 });

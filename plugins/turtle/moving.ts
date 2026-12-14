@@ -71,7 +71,7 @@ export function moveTurtle(
   if (isInNote(ctx)) {
     const { stack, x, y, heading } = turtle;
     const look = lookOf(ctx, turtle);
-    keepNoteStep(ctx, { stack, pieces, look, end: { x, y }, heading, turned, fillsAfter: [] });
+    keepNoteStep(ctx, { stack, pieces, look, end: { x, y }, heading, turned, drawingsAfter: [] });
     return;
   }
   drawLines(ctx, turtle, pieces);
@@ -92,7 +92,7 @@ function turn(ctx: BlockCtx, degrees: number, turned: number): void {
   if (isInNote(ctx)) {
     const { stack, x, y, heading } = turtle;
     const look = lookOf(ctx, turtle);
-    const step = { stack, pieces: [], look, end: { x, y }, heading, turned, fillsAfter: [] };
+    const step = { stack, pieces: [], look, end: { x, y }, heading, turned, drawingsAfter: [] };
     keepNoteStep(ctx, step);
     return;
   }

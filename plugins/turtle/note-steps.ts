@@ -1,8 +1,8 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import type { MusicNotesService } from '../music/services';
-import type { StageService } from '../stage/services';
+import type { StageDrawing, StageService } from '../stage/services';
 import memory from './memory';
-import type { NoteFill, NoteStep } from './memory';
+import type { NoteStep } from './memory';
 import { linesWithPens } from './hollow-outline';
 import { linesAlong, pointAfter, travelLength } from './travel';
 import { showTurtleAt } from './sprites';
@@ -23,11 +23,13 @@ export function keepNoteStep(ctx: BlockCtx, step: NoteStep): void {
   ctx.memory(memory).noteSteps.push(step);
 }
 
-/** Keeps a fill made inside a note, to fill once the last kept move's lines are whole. False when no move was kept. */
-export function keepNoteFill(ctx: BlockCtx, fill: NoteFill): boolean {
+/** Inside a note, keeps a fill or words to draw once the last move kept before them is whole. False when there is
+ * no such move, outside a note too, so the caller draws them now. */
+export function drawAfterNoteMoves(ctx: BlockCtx, drawing: StageDrawing): boolean {
+  if (!isInNote(ctx)) return false;
   const last = ctx.memory(memory).noteSteps.findLast((step) => step.pieces.length > 0);
   if (last === undefined) return false;
-  last.fillsAfter.push(fill);
+  last.drawingsAfter.push(drawing);
   return true;
 }
 
@@ -68,9 +70,7 @@ function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): v
   }
   const stage = ctx.service<StageService>('stage');
   const lastTime = at + ((count - 1) / count) * seconds;
-  for (const fill of step.fillsAfter) {
-    stage.draw(lastTime, { kind: 'fill', ...fill, owner: step.stack });
-  }
+  for (const drawing of step.drawingsAfter) stage.draw(lastTime, drawing);
 }
 
 /** Draws the moves and turns kept inside a note one after another, each over an equal share of the note. */

@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
 import memory from '../memory';
-import { isInNote, keepNoteFill } from '../note-steps';
+import { drawAfterNoteMoves } from '../note-steps';
 import { findTurtle, penOf } from '../turtles';
 
 const FEWEST_CORNERS = 3;
@@ -30,10 +30,9 @@ export default defineBlock({
     if (parts.length === 0) return signal;
     const turtle = findTurtle(ctx);
     const { color, translucency } = penOf(turtle);
-    // Inside a note the outline grows across the note, so the shape is filled once it is whole.
-    if (isInNote(ctx) && keepNoteFill(ctx, { parts, color, translucency })) return signal;
     const fill = { kind: 'fill', parts, color, translucency, owner: turtle.stack } as const;
-    ctx.service<StageService>('stage').draw(ctx.now(), fill);
+    // Inside a note the outline grows across the note, so the shape is filled once it is whole.
+    if (!drawAfterNoteMoves(ctx, fill)) ctx.service<StageService>('stage').draw(ctx.now(), fill);
     return signal;
   },
 });

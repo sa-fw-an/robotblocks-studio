@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
+import { drawAfterNoteMoves } from '../note-steps';
 import { findTurtle, penOf } from '../turtles';
 
 export default defineBlock({
@@ -12,7 +13,7 @@ export default defineBlock({
   },
   run(ctx, { text, size }) {
     const turtle = findTurtle(ctx);
-    ctx.service<StageService>('stage').draw(ctx.now(), {
+    const words = {
       kind: 'text',
       at: { x: turtle.x, y: turtle.y },
       text,
@@ -21,6 +22,8 @@ export default defineBlock({
       size,
       pen: penOf(turtle),
       owner: turtle.stack,
-    });
+    } as const;
+    // Inside a note the turtle gets to its place across the note, so the words wait for it.
+    if (!drawAfterNoteMoves(ctx, words)) ctx.service<StageService>('stage').draw(ctx.now(), words);
   },
 });
