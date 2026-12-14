@@ -65,12 +65,15 @@ async function writeSavePoints(
 ): Promise<void> {
   const transaction = database.transaction(STORE, 'readwrite');
   transaction.objectStore(STORE).put(savePoints, projectId);
-  // A write counts once the browser has committed it, not just accepted it. A full disk fails here.
+  // A write counts once the browser has committed it, not just accepted it.
+  // A full disk aborts the transaction with a QuotaExceededError, and fires no error event.
   await new Promise((resolve, reject) => {
-    transaction.addEventListener('complete', resolve);
-    transaction.addEventListener('error', () => {
+    const fail = () => {
       reject(transaction.error ?? new Error('A save point write failed'));
-    });
+    };
+    transaction.addEventListener('complete', resolve);
+    transaction.addEventListener('error', fail);
+    transaction.addEventListener('abort', fail);
   });
 }
 
