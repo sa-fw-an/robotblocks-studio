@@ -41,7 +41,7 @@ test.each([
   { mode: 'minor-blues', notes: 'C E♭ F G♭ G B♭', semitones: [0, 3, 5, 6, 7, 10] },
   { mode: 'major-blues', notes: 'C D E♭ E G A', semitones: [0, 2, 3, 4, 7, 9] },
   { mode: 'whole-tone', notes: 'C D E F♯ G♯ A♯', semitones: [0, 2, 4, 6, 8, 10] },
-  { mode: 'augmented', notes: 'C D♯ E G A♭ B', semitones: [0, 3, 4, 7, 8, 11] },
+  { mode: 'augmented', notes: 'C E♭ E G A♭ B', semitones: [0, 3, 4, 7, 8, 11] },
   { mode: 'prometheus', notes: 'C D E F♯ A B♭', semitones: [0, 2, 4, 6, 9, 10] },
   { mode: 'major-pentatonic', notes: 'C D E G A', semitones: [0, 2, 4, 7, 9] },
   { mode: 'minor-pentatonic', notes: 'C E♭ F G B♭', semitones: [0, 3, 5, 7, 10] },
