@@ -34,8 +34,8 @@ const INSTRUMENT_PROGRAMS: [string, number[]][] = [
   ['sound.banjo', [105, 106]],
 ];
 
-// Each kit sound and the General MIDI drum keys (channel 10) it plays. A key reads as the drum General
-// MIDI names for it, so the darbuka, which the MIDI exporter writes as 50, comes back as the high tom.
+// Each kit sound and its General MIDI drum keys. A key reads as the first drum listed for it, so the
+// darbuka (exported as 50) is the high tom; a later one only where a notation file places that drum.
 const DRUM_KEYS: [string, number[]][] = [
   ['bass-drum', [35, 86, 87]],
   ['kick', [36]],
@@ -46,7 +46,7 @@ const DRUM_KEYS: [string, number[]][] = [
   ['low-tom', [45]],
   ['mid-tom', [47, 48]],
   ['high-tom', [50]],
-  ['tom', [65, 66]],
+  ['tom', [65, 66, 41]],
   ['hi-hat', [42, 70]],
   ['pedal-hi-hat', [44]],
   ['open-hi-hat', [46]],
@@ -54,6 +54,7 @@ const DRUM_KEYS: [string, number[]][] = [
   ['ride-bell', [34, 51, 53, 59]],
   ['finger-cymbals', [54, 69, 83]],
   ['clang', [55]],
+  ['splash', [55]],
   ['cow-bell', [56, 67, 68]],
   ['slap', [28, 29, 30, 58, 73, 74, 75, 76, 77]],
   ['cup-drum', [60, 61]],
@@ -77,4 +78,10 @@ export function instrumentOf(program: number): string {
 export function drumOf(key: number): string {
   const found = DRUM_KEYS.find(([, keys]) => keys.includes(key));
   return found?.[0] ?? DEFAULT_DRUM;
+}
+
+/** The kit sound for a General MIDI drum key in a notation file: the drum written at the note's place when the key is one of its keys, else `drumOf`. */
+export function drumOfKeyAt(key: number, placed: string): string {
+  const placedKeys = DRUM_KEYS.find(([drum]) => drum === placed)?.[1] ?? [];
+  return placedKeys.includes(key) ? placed : drumOf(key);
 }

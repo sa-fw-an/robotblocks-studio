@@ -26,6 +26,7 @@ const TOOLS: ReaderTools = {
   },
   drumOnStaff: (step, octave, head) => `${head} head on ${step}${String(octave)}`,
   drumOf: (key) => `drum key ${String(key)}`,
+  drumOfKeyAt: (key) => `drum key ${String(key)}`,
   instrumentOf: (program) => `program ${String(program)}`,
   playOrder: (bars) => {
     handedBars.push([...bars]);
