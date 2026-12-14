@@ -1,5 +1,7 @@
 import type { Booking, HeadlessRender, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { ScoreMeter } from '../../score/services';
+import type { KeyChange } from '../key-changes';
 import { writeMidi } from '../write-midi';
 import type { StartTiming } from '../write-midi';
 import { readMidi } from './read-midi';
@@ -8,6 +10,12 @@ import { readMidi } from './read-midi';
 const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
 const MIDDLE_C_HZ = 261.6256;
 const A4_HZ = 440;
+// The score service gives each drum's key and the meter rule; a plugin's tests may not use another plugin, so these stand in.
+const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
+const meterNumbers = (meter: ScoreMeter) => ({
+  top: meter.beatsPerBar * meter.beatValue.top,
+  bottom: meter.beatValue.bottom,
+});
 
 type TestNote = {
   thread?: number;
@@ -51,12 +59,19 @@ function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRend
   return { bookings, messages, endReason: 'finished', endTime: 4 };
 }
 
+// The written file, which every test here expects, since each plays a note MIDI can write.
+function fileOf(made: HeadlessRender, keys: readonly KeyChange[] = []): Uint8Array {
+  const file = writeMidi(made, START, { keys, drumKeyOf, meterNumbers });
+  if (file === undefined) throw new Error('No note was written');
+  return file;
+}
+
 function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
-  return readMidi(writeMidi(render(bookings, messages), START));
+  return readMidi(fileOf(render(bookings, messages)));
 }
 
 test('the file is format 1 with 480 ticks to a quarter note, and starts with "MThd"', () => {
-  const bytes = writeMidi(render([note()]), START);
+  const bytes = fileOf(render([note()]));
   const file = readMidi(bytes);
 
   expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('MThd');
@@ -81,13 +96,21 @@ test('each instrument plays as its General MIDI program, like violin as 40', () 
   expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xc0, 40] });
 });
 
-test('drums play on channel 10 with their General MIDI keys, like the snare as 38', () => {
+test('drums play on channel 10 with the drum keys they are given, like the snare as 38', () => {
   const file = readWritten([hit('1/drums.snare', 'drums.snare', 0)]);
 
   expect(file.tracks[1]?.slice(0, 2)).toEqual([
     { tick: 0, bytes: [0x99, 38, 127] },
     { tick: 240, bytes: [0x89, 38, 0] },
   ]);
+});
+
+test('each track starts with the name of its thread from its Start block; a thread with none has no name', () => {
+  const started = (name: string) => message('run.threadStarted', 0, { stack: 's', name });
+  const file = readWritten([note(), note({ thread: 2 })], [started('Tune'), started('')]);
+
+  expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xff, 0x03, 4, 84, 117, 110, 101] });
+  expect(file.tracks[2]?.[0]?.bytes[0]).toBe(0xc1);
 });
 
 test('each thread and instrument is its own track, on its own channel', () => {
@@ -141,6 +164,26 @@ test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cann
   expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
 });
 
+test('a run whose notes are all silent or out of range writes no file', () => {
+  const silent = note({ volume: 0 });
+  const tooHigh = note({ hz: 20_000, at: 1 });
+
+  expect(writeMidi(render([silent, tooHigh]), START, { keys: [], drumKeyOf, meterNumbers })).toBe(
+    undefined,
+  );
+});
+
+test('each key goes on its tick in the first track, flats as a negative byte and minor marked', () => {
+  const keys = [
+    { seconds: 0, fifths: -2, isMinor: false },
+    { seconds: 1, fifths: 0, isMinor: true },
+  ];
+  const file = readMidi(fileOf(render([note()]), keys));
+
+  expect(file.tracks[0]).toContainEqual({ tick: 0, bytes: [0xff, 0x59, 2, 0xfe, 0] });
+  expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x59, 2, 0, 1] });
+});
+
 test('a pitch between two keys plays the nearest key, bent to the pitch', () => {
   const eighthToneAboveA = A4_HZ * 2 ** (0.25 / 12);
   const file = readWritten([note({ hz: eighthToneAboveA }), note({ at: 1 })]);
@@ -181,7 +224,8 @@ test('a silent note, at volume 0, is not written, so it is not heard at velocity
 test('other bookings, like drawings, are not written', () => {
   const drawing: Booking = { name: 'stage.drawing', runTime: 0, data: { kind: 'clear' } };
 
-  const file = readWritten([drawing]);
+  const file = readWritten([note(), drawing]);
 
-  expect(file.tracks).toHaveLength(1);
+  // The first track holds the tempo and meter; the note's track is the only other.
+  expect(file.tracks).toHaveLength(2);
 });

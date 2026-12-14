@@ -128,6 +128,10 @@ export type SoundService = {
   playNow(note: Omit<NoteBooking, 'at'>): void;
   /** Plays a preview hit right now, outside any run, for pickers. */
   hitNow(hit: Omit<HitBooking, 'at'>): void;
+  /** Starts a preview right now that sounds until `releaseNow` lets go of its channel, like a key held down. */
+  holdNow(note: Omit<NoteBooking, 'at' | 'length'>): void;
+  /** Fades out every preview on this channel that sounds now, like a key let go. */
+  releaseNow(channel: string): void;
   /** Fades out every voice of this instrument that sounds at run time `at`. A voice booked to start later still plays. */
   stopInstrument(instrument: string, at: number): void;
   /** Sets the volume of everything, 0 to 100, from this run time on. */

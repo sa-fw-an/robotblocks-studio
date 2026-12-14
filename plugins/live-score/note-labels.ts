@@ -1,6 +1,6 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { ScorePitch } from '../score/services';
+import type { MeterNumbers, ScorePitch } from '../score/services';
 import { ACCIDENTAL_SIGNS } from './accidentals';
 import type { LiveNote } from './live-score';
 import { moveWords, numberText } from './move-words';
@@ -9,8 +9,12 @@ import type { NoteHead } from './note-heads';
 import type { TurtleMoved } from './read-messages';
 import type { PlannedNote } from './written-notes';
 
-/** What every note's spoken name needs: the plugin's words, and the name of the thread it belongs to. */
-export type Labels = { words: (key: string) => string; threadName: string };
+/** What every note's spoken name needs: the plugin's words, and the name of the thread it belongs to; and the score service's rule for a time signature's numbers. */
+export type Labels = {
+  words: (key: string) => string;
+  threadName: string;
+  meterNumbers: MeterNumbers;
+};
 
 // The word for each plain note value, by its bottom: 4 is a quarter note.
 const VALUE_WORDS: Record<number, string> = {

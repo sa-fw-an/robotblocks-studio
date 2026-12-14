@@ -85,6 +85,9 @@ A holder lists its mouths with `mouths: ['do']`. Return what `runMouth` gives ba
 | another plugin's service | `ctx.service<StageService>('stage')` |
 | send a message | `ctx.send('wiggle.paused', data)` |
 | stop with a kind error | `ctx.fail('tooLong')` |
+| run another stack inside this thread | `yield* ctx.runStack(top)` |
+| how many `runStack` runs this block sits inside (0 for the thread's own stack) | `ctx.stackDepth` |
+| whether this block is the last to run in `top`, a stack run with `runStack` | `ctx.isLastBlockOf(top)` |
 
 ## 6. Errors
 
@@ -140,6 +143,21 @@ example: {
 ## 10. List it and test it
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
+
+## Optional: show it in the Code tool
+
+The Code tool (`plugins/code/`) shows blocks as JavaScript, and makes edited code back into blocks. It writes only the blocks it has a **code shape** for; any other block shows as a `// !` line, which can't be made back into blocks. To add yours, add an entry to the file for your plugin in `plugins/code/shapes/`, like `turtle-shapes.ts`:
+
+```ts
+'wiggle.pause': {
+  method: 'pause',
+  form: 'call',
+  slots: [{ name: 'seconds', type: 'number', default: 1 }],
+  mouths: [],
+},
+```
+
+List the slots and mouths in the same order, and with the same slot types and defaults, as the block. Pick a `method` no other block uses. Add `isStart: true` for a Start block, `isEnd: true` for an End block, `isPlain: true` for a plain value block, and `many: true` for a slot that grows. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
 
 ## Released names
 

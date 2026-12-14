@@ -1,12 +1,18 @@
 import { addFractions, fractionToNumber, makeFraction, readFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { readIsDrums } from './abc-key';
+import { readIsDrums, readOctaveShift } from './abc-key';
 
 /** A meter, like 6 beats of 1/8. */
 export type Meter = { beats: number; bottom: number };
 
 /** What a `V:` field says: the voice's id, its name ('' when none), and whether it is a drum staff, when it says so. */
-export type VoiceField = { id: string; name: string; isDrums?: boolean };
+export type VoiceField = {
+  id: string;
+  name: string;
+  isDrums?: boolean;
+  isOneLineStaff?: boolean;
+  octaveShift?: number;
+};
 
 const QUARTERS_PER_WHOLE = 4;
 // A meter's bottom number is a power of 2; past 64 it is a broken file, not music. So is a meter of more than 64 beats.
@@ -71,5 +77,14 @@ export function readVoiceField(value: string): VoiceField {
   const name = (match?.[1] ?? match?.[2] ?? '').trim();
   const words = value.replace(QUOTED, ' ').trim().split(/\s+/);
   const isDrums = readIsDrums(words);
-  return { id: words[0] ?? '', name, ...(isDrums === undefined ? {} : { isDrums }) };
+  // Our exporter writes a percussion line as a voice with one staff line.
+  const isOneLineStaff = words.includes('stafflines=1');
+  const octaveShift = readOctaveShift(words);
+  return {
+    id: words[0] ?? '',
+    name,
+    ...(isDrums === undefined ? {} : { isDrums }),
+    isOneLineStaff,
+    ...(octaveShift === undefined ? {} : { octaveShift }),
+  };
 }

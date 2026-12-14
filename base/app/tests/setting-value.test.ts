@@ -49,6 +49,12 @@ test('a project setting is read from the project settings under its plugin', () 
   expect(storedValue('sea.depth', DEPTH, {}, project)).toBe(8);
 });
 
+test('the server address is a text setting that starts empty, so no server is set', () => {
+  const serverAddress = listBaseSettings(['en']).get('app.serverAddress');
+
+  expect(serverAddress).toMatchObject({ type: 'text', scope: 'user', default: '' });
+});
+
 test('the language setting offers each language the base has words for', () => {
   const language = listBaseSettings(['en', 'es']).get('app.language');
 

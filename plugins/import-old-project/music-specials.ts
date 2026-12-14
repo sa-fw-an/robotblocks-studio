@@ -6,7 +6,7 @@ import { applyRule, convertByRule, convertChain, placeholder, slotValue } from '
 import { addBlock, docksOf, findBlock, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import type { OldBlock } from './old-block';
-import { convertPitch, randomPitchName, readPitchPair } from './pitch-blocks';
+import { convertPitch, convertToFrequency, randomPitchName, readPitchPair } from './pitch-blocks';
 
 const SET_KEY_RULE: BlockRule = { name: 'music.set-key', slots: ['key', 'mode'] };
 const TRANSPOSE_RULE: BlockRule = { name: 'music.transpose', slots: ['semitones'], mouths: ['do'] };
@@ -137,6 +137,7 @@ function noteInMilliseconds(conversion: Conversion, block: OldBlock): Made {
 /** The pitch, rhythm and key blocks that need more than a plain rule, by old block name. */
 export const MUSIC_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   pitch: convertPitch,
+  tofrequency: convertToFrequency,
   setkey2: setKey,
   settransposition: semitoneTranspose,
   mypitch: currentPitchNumber,

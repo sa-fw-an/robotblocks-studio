@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
-import { hitDrum, secondsOf, wholeNotesIn } from '../playback';
+import { playRulerSound, secondsOf, wholeNotesIn } from '../playback';
 import type { Ruler } from '../rulers';
 
 // Tapping counts in with four hits across the piece, then listens for taps for as long as the piece lasts.
@@ -22,15 +22,15 @@ function later(timers: Timer[], seconds: number, happen: () => void): void {
   timers.push(setTimeout(happen, seconds * MILLISECONDS_PER_SECOND));
 }
 
-function countIn(sound: SoundService, drum: string, seconds: number, timers: Timer[]): void {
+function countIn(sound: SoundService, ruler: Ruler, seconds: number, timers: Timer[]): void {
   for (let hit = 0; hit < COUNT_IN_HITS; hit++) {
     later(timers, (seconds * hit) / COUNT_IN_HITS, () => {
-      hitDrum(sound, drum, TAP_HIT_SECONDS);
+      playRulerSound(sound, ruler, TAP_HIT_SECONDS);
     });
   }
 }
 
-/** Tap mode: a count-in on the piece's drum at the project's tempo, then each tap on the piece is kept until it ends. */
+/** Tap mode: a count-in on the piece's sound at the project's tempo, then each tap on the piece is kept until it ends. */
 export function useTapping(sound: SoundService, tempo: MusicTempoService, onDone: TapsDone) {
   const [tapping, setTapping] = useState<Tapping | undefined>(undefined);
   const timers = useRef<Timer[]>([]);
@@ -52,7 +52,7 @@ export function useTapping(sound: SoundService, tempo: MusicTempoService, onDone
     const bpm = tempo.projectTempo();
     const seconds = secondsOf(cell.value, bpm);
     setTapping({ ruler: rulerIndex, piece, isListening: false });
-    countIn(sound, ruler.drum, seconds, timers.current);
+    countIn(sound, ruler, seconds, timers.current);
     later(timers.current, seconds, () => {
       taps.current = [];
       listenedFrom.current = performance.now();
@@ -64,9 +64,9 @@ export function useTapping(sound: SoundService, tempo: MusicTempoService, onDone
       cancel();
     });
   };
-  const tap = (drum: string) => {
+  const tap = (ruler: Ruler) => {
     taps.current.push((performance.now() - listenedFrom.current) / MILLISECONDS_PER_SECOND);
-    hitDrum(sound, drum, TAP_HIT_SECONDS);
+    playRulerSound(sound, ruler, TAP_HIT_SECONDS);
   };
   return { tapping, start, tap };
 }

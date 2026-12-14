@@ -34,10 +34,6 @@ function lineTimes(stage: FakeStage): number[] {
   );
 }
 
-function sortedTimes(times: number[]): number[] {
-  return times.toSorted((first, second) => first - second);
-}
-
 test('golden song: a three-voice round where every voice is a turtle matches its trace', async () => {
   const result = await runRound(makeFakeStage(STAGE_EDGES));
 
@@ -52,9 +48,12 @@ test('Drawing and notes line up (visual and sound bookings share the same times)
 
   const { bookings } = await runRound(stage);
 
+  // Each line inside a note starts as the note starts, and grows in pieces across it.
   const noteTimes = bookings.notes.map((booking) => booking.at);
+  const lines = lineTimes(stage);
   expect(noteTimes).toHaveLength(NOTES_IN_ROUND);
-  expect(sortedTimes(lineTimes(stage))).toEqual(sortedTimes(noteTimes));
+  expect(lines).toEqual(expect.arrayContaining(noteTimes));
+  expect(lines.length).toBeGreaterThan(noteTimes.length);
 });
 
 test('a headless render sends turtle.moved for each move, with its block and numbers', async () => {

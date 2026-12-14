@@ -56,6 +56,9 @@ const TOOL_RULES: Record<string, BlockRule> = {
   pitchstaircase: { name: 'pitch-staircase.pitch-staircase', mouths: ['do'] },
   pitchslider: { name: 'pitch-slider.pitch-slider', mouths: ['do'] },
   arpeggiomatrix: { name: 'arpeggio.arpeggio', slots: ['columns'], mouths: ['do'] },
+  // The old block has no bars; its tool, like ours, opens with 4 bars of 4 beats.
+  chordbuilder: { name: 'chord-builder.chord-builder', mouths: ['do'] },
+  legobricks: { name: 'lego-scanner.lego-scanner', mouths: ['do'] },
 };
 
 // Sensors, microphone, media and camera. The old keyboard gives a key code, like our key-code.
@@ -66,6 +69,9 @@ const SENSORS_MEDIA_RULES: Record<string, BlockRule> = {
   mousebutton: { name: 'sensors.mouse-down', isValue: true },
   time: { name: 'sensors.time', isValue: true },
   getcolorpixel: { name: 'sensors.pixel-color', isValue: true },
+  getred: { name: 'sensors.pixel-red', isValue: true },
+  getgreen: { name: 'sensors.pixel-green', isValue: true },
+  getblue: { name: 'sensors.pixel-blue', isValue: true },
   input: { name: 'sensors.ask', slots: ['question'] },
   inputvalue: { name: 'sensors.answer', isValue: true },
   loudness: { name: 'mic.loudness', isValue: true },

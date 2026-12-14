@@ -128,3 +128,28 @@ test('the service paints a render with no sprites onto a canvas', async () => {
 
   expect(callNames(context)).toContain('stroke');
 });
+
+test('the picture now is what the stage shows, kept as it was when asked', async () => {
+  const world = await startStageWorld();
+  const service = world.api.services.get<StagePictureService>('stage.picture');
+  world.service.draw(0, line(0));
+  world.showBooked();
+
+  const picture = service.pictureNow();
+  world.service.draw(1, line(10));
+  world.showBooked();
+
+  expect(picture.drawings).toEqual([line(0)]);
+});
+
+test('the service paints the stage as it is now onto a canvas', async () => {
+  const world = await startStageWorld();
+  const service = world.api.services.get<StagePictureService>('stage.picture');
+  world.service.draw(0, line(0));
+  world.showBooked();
+  const context = makeFakeContext();
+
+  await service.paintNow({ context, width: 1200, height: 900 });
+
+  expect(callNames(context)).toContain('stroke');
+});

@@ -20,6 +20,7 @@ export async function startStorage(database: MemoryDatabase = makeMemoryDatabase
     channelName: `test-${channelCount}`,
     appVersion: '0.1.0',
     onOpenElsewhere: (projectId) => openElsewhere.push(projectId),
+    messages: kernel.messages,
   });
   return { kernel, database, program, source, storage, openElsewhere };
 }

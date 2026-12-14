@@ -67,3 +67,19 @@ test('bezier curves to its end point and faces away from control point 2', () =>
   expect(heading).toBeCloseTo(90);
   expect(linesOn(run.stage)[0]?.[0]).toEqual({ x: 0, y: 0 });
 });
+
+test('a bezier that bends more is drawn with more steps', () => {
+  const flat = makeFakeRun();
+  const flatThread = makeFakeThread(flat);
+  runBlock(controlPoint1, flatThread, { x: 0, y: 30 });
+  runBlock(controlPoint2, flatThread, { x: 0, y: 60 });
+  runBlock(bezier, flatThread, { x: 0, y: 100 });
+  const bent = makeFakeRun();
+  const bentThread = makeFakeThread(bent);
+  runBlock(controlPoint1, bentThread, { x: 400, y: 0 });
+  runBlock(controlPoint2, bentThread, { x: -400, y: 100 });
+  runBlock(bezier, bentThread, { x: 0, y: 100 });
+
+  expect(linesOn(flat.stage)[0]).toHaveLength(13);
+  expect(linesOn(bent.stage)[0]?.length).toBeGreaterThan(60);
+});

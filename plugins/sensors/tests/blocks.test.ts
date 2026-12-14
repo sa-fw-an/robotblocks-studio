@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import type { StageSpritesService } from '../../stage/services';
+import type { TurtleService } from '../../turtle/services';
 import answerBlock from '../blocks/answer';
 import askBlock from '../blocks/ask';
 import keyBlock from '../blocks/key';
@@ -7,19 +8,31 @@ import keyCodeBlock from '../blocks/key-code';
 import mouseDownBlock from '../blocks/mouse-down';
 import mouseXBlock from '../blocks/mouse-x';
 import mouseYBlock from '../blocks/mouse-y';
+import pixelBlueBlock from '../blocks/pixel-blue';
 import pixelColorBlock from '../blocks/pixel-color';
+import pixelGreenBlock from '../blocks/pixel-green';
+import pixelRedBlock from '../blocks/pixel-red';
 import timeBlock from '../blocks/time';
 import { answerQuestion, findSensorState, firstQuestion } from '../sensor-state';
 import { makeFakeCtx, runBlock } from './fake-ctx';
 import { startSensors } from './start-sensors';
 
-async function startBlocks(threadMemory = {}) {
+const HOME = { x: 0, y: 0 };
+
+async function startBlocks(threadMemory = {}, turtle?: TurtleFacts) {
   const world = await startSensors();
   await world.prepare(false);
   const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
-  const services = { sensors: world.sensors, 'stage.sprites': sprites };
+  const services = {
+    sensors: world.sensors,
+    'stage.sprites': sprites,
+    ...(turtle === undefined ? {} : { turtle }),
+  };
   return { ...world, ctx: makeFakeCtx(services, threadMemory) };
 }
+
+// The turtle plugin as pixel colour asks it: the stack a thread drives, and where that turtle is.
+type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read'>;
 
 test('key gives the last key pressed, and empty text before any', async () => {
   const world = await startBlocks();
@@ -86,6 +99,36 @@ test('pixel colour in an action run for a stack reads under that stack’s turtl
   expect(world.stage.readAt).toEqual([{ x: 100, y: 50 }]);
 });
 
+test('pixel colour inside as-thread reads under the turtle this thread drives', async () => {
+  const world = await startBlocks();
+  world.stage.sprites.set('turtle.s2', {
+    image: 'turtle.svg',
+    at: { x: -30, y: 20 },
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  });
+  const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
+  const services = {
+    sensors: world.sensors,
+    'stage.sprites': sprites,
+    turtle: { drivenStack: () => 's2', read: () => ({ x: -30, y: 20, heading: 0, hue: 0 }) },
+  };
+
+  runBlock(pixelColorBlock, makeFakeCtx(services));
+
+  expect(world.stage.readAt).toEqual([{ x: -30, y: 20 }]);
+});
+
+test('pixel red, green and blue give each part of the colour under the turtle, from 0 to 100', async () => {
+  const world = await startBlocks();
+
+  expect(runBlock(pixelRedBlock, world.ctx)).toBe(100);
+  expect(runBlock(pixelGreenBlock, world.ctx)).toBe(50);
+  expect(runBlock(pixelBlueBlock, world.ctx)).toBe(0);
+  expect(world.stage.readAt).toEqual([HOME, HOME, HOME]);
+});
+
 test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
   const memory = { answer: 0 };
   const world = await startBlocks(memory);
@@ -146,6 +189,7 @@ test('"Headless renders: sensors give defaults": no key, no pointer, and the ans
   expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
   expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
   expect(runBlock(pixelColorBlock, world.ctx)).toBe(0);
+  expect(runBlock(pixelRedBlock, world.ctx)).toBe(0);
   expect(runBlock(answerBlock, world.ctx)).toBe(0);
 });
 

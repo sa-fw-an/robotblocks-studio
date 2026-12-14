@@ -3,7 +3,9 @@ import type { Move } from './moving';
 
 // Arcs and curves are sent to the stage as many short straight moves (StageDrawing 'line').
 const ARC_STEP_DEGREES = 5;
-const BEZIER_STEPS = 32;
+// A bezier gets more steps the more it bends, so a big curve stays smooth and a small one stays light.
+const FEWEST_BEZIER_STEPS = 12;
+const BEZIER_STEPS_PER_ROOT_BEND = 3;
 
 function toRadians(degrees: number): number {
   return (degrees * Math.PI) / 180;
@@ -55,13 +57,32 @@ function bezierPoint(curve: Bezier, share: number): StagePoint {
   return { x, y };
 }
 
+function distance(from: StagePoint, to: StagePoint): number {
+  return Math.hypot(to.x - from.x, to.y - from.y);
+}
+
+// The bend is how much longer the way through the control points is than the straight way.
+function bezierStepCount(curve: Bezier): number {
+  const { start, control1, control2, end } = curve;
+  const throughControls =
+    distance(start, control1) + distance(control1, control2) + distance(control2, end);
+  const bend = throughControls - distance(start, end);
+  return Math.max(FEWEST_BEZIER_STEPS, Math.ceil(Math.sqrt(bend) * BEZIER_STEPS_PER_ROOT_BEND));
+}
+
 /** The moves along a bezier curve from `start` to `end`, pulled towards the two control points. */
 export function bezierMoves(curve: Bezier): Move[] {
+  const stepCount = bezierStepCount(curve);
   const points: StagePoint[] = [];
-  for (let index = 1; index <= BEZIER_STEPS; index++) {
-    points.push(bezierPoint(curve, index / BEZIER_STEPS));
+  for (let index = 1; index <= stepCount; index++) {
+    points.push(bezierPoint(curve, index / stepCount));
   }
   return movesThrough(points, curve.start);
+}
+
+/** How long a list of moves is, in steps, added up along the way. */
+export function lengthOf(moves: readonly Move[]): number {
+  return moves.reduce((total, { dx, dy }) => total + Math.hypot(dx, dy), 0);
 }
 
 /** The way a bezier curve faces where it ends: from the second control point towards the end. */

@@ -12,6 +12,16 @@ export const DRUMS_TEMPLATES: TemplateDefinition[] = [
     },
     insteadOf: 'drums.set-drum',
   },
+  // Map pitch to drum shows holding sol 4, as the old app's block did.
+  {
+    name: 'map-pitch-to-drum',
+    palette: 'drum',
+    block: {
+      name: 'drums.map-pitch-to-drum',
+      inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } }] },
+    },
+    insteadOf: 'drums.map-pitch-to-drum',
+  },
   // "Note value drum", on the rhythm palette: a 1/4 note holding a drum.
   {
     name: 'note-drum',

@@ -1,55 +1,69 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService } from '../music/services';
-import type { SoundService } from '../sound/services';
+import { holdKey, letGoOfKey } from './key-sounds';
 import type { Press } from './recording';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
-// The sound service books a whole note at once, so a press plays a short preview; recording times the real press.
-const PREVIEW_SECONDS = 0.5;
-const PREVIEW_VOLUME = 60;
-const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
-const PREVIEW_CHANNEL = 'music-keyboard';
+/** A key held down now, and when it was pressed. */
+type HeldKey = { key: ToolKey; start: number };
+type HeldKeys = { current: Map<string, HeldKey> };
 
-/** Plays a key at once for this many seconds, as a preview outside any run: a drum key hits its drum. */
-export function playKey(api: PluginApi, key: ToolKey, seconds: number): void {
-  const sound = api.services.get<SoundService>('sound');
-  const preview = { channel: PREVIEW_CHANNEL, length: seconds, volume: PREVIEW_VOLUME };
-  if (key.kind === 'drum') {
-    sound.hitNow({ ...preview, instrument: `drums.${key.drum}` });
-    return;
-  }
-  const pitches = api.services.get<MusicPitchesService>('music.pitches');
-  const hz = key.kind === 'hertz' ? key.hertz : pitches.hertzOfSemitones(key.semitone);
-  sound.playNow({ ...preview, instrument: PREVIEW_INSTRUMENT, hz });
+// A key let go while the page has no focus sends no key up, so every held key is let go then.
+// Closing the tool lets go of their sounds too.
+function useLetGoWhenAway(api: PluginApi, held: HeldKeys, releaseKey: (key: ToolKey) => void) {
+  // The page listeners are added once, so they call the newest `releaseKey` through a ref.
+  const latestRelease = useRef(releaseKey);
+  latestRelease.current = releaseKey;
+  useEffect(() => {
+    const letGo = () => {
+      for (const { key } of [...held.current.values()]) latestRelease.current(key);
+    };
+    const letGoWhenHidden = () => {
+      if (document.visibilityState === 'hidden') letGo();
+    };
+    window.addEventListener('blur', letGo);
+    document.addEventListener('visibilitychange', letGoWhenHidden);
+    return () => {
+      window.removeEventListener('blur', letGo);
+      document.removeEventListener('visibilitychange', letGoWhenHidden);
+      for (const { key } of held.current.values()) letGoOfKey(api, key);
+    };
+  }, []);
 }
 
-/** The keys held now and every finished press. A key press plays and starts timing; letting go records it. */
-export function useRecorder(api: PluginApi, hearRecord: () => void) {
+/** The keys held now and every finished press. A key press starts its sound and its timing; letting go ends the sound and records it. */
+export function useRecorder(
+  api: PluginApi,
+  instrument: string | undefined,
+  hearRecord: () => void,
+) {
   const [presses, setPresses] = useState<Press[]>([]);
   const [heldKeys, setHeldKeys] = useState<ToolKey[]>([]);
-  // When each held key was pressed, by its id.
-  const startTimes = useRef(new Map<string, number>());
+  // Each key held now, by its id.
+  const held = useRef(new Map<string, HeldKey>());
+  const releaseKey = (key: ToolKey) => {
+    const start = held.current.get(keyId(key))?.start;
+    if (start === undefined) return;
+    held.current.delete(keyId(key));
+    letGoOfKey(api, key);
+    setHeldKeys((keys) => keys.filter((heldKey) => keyId(heldKey) !== keyId(key)));
+    const press = { key, start, end: performance.now() };
+    // Several keys of a chord can be let go before the next screen update, so each adds to the newest list.
+    setPresses((recorded) => [...recorded, press]);
+    hearRecord();
+  };
+  useLetGoWhenAway(api, held, releaseKey);
   return {
     presses,
     heldKeys,
     pressKey: (key: ToolKey) => {
-      if (startTimes.current.has(keyId(key))) return;
-      startTimes.current.set(keyId(key), performance.now());
-      setHeldKeys((held) => [...held, key]);
-      playKey(api, key, PREVIEW_SECONDS);
+      if (held.current.has(keyId(key))) return;
+      held.current.set(keyId(key), { key, start: performance.now() });
+      setHeldKeys((keys) => [...keys, key]);
+      holdKey(api, key, instrument);
     },
-    releaseKey: (key: ToolKey) => {
-      const start = startTimes.current.get(keyId(key));
-      if (start === undefined) return;
-      startTimes.current.delete(keyId(key));
-      setHeldKeys((held) => held.filter((heldKey) => keyId(heldKey) !== keyId(key)));
-      const press = { key, start, end: performance.now() };
-      // Several keys of a chord can be let go before the next screen update, so each adds to the newest list.
-      setPresses((recorded) => [...recorded, press]);
-      hearRecord();
-    },
+    releaseKey,
     forget: () => {
       setPresses([]);
     },

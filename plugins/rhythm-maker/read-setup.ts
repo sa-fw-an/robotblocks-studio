@@ -3,8 +3,10 @@ import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from 
 import type { Ruler, RulerCell } from './rulers';
 
 // An empty Rhythm Maker block starts with a snare drum ruler and a kick drum ruler, each one whole note long.
-const DEFAULT_DRUMS = ['snare', 'kick'];
+const DEFAULT_DRUMS = ['drums.snare', 'drums.kick'];
 const WHOLE_NOTE = makeFraction(1, 1);
+// A repeat inside a repeat could make a million pieces and freeze the page, so a ruler gets at most this many from repeats.
+const MOST_REPEATED_PIECES = 256;
 
 // A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
@@ -14,39 +16,55 @@ function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined
   return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
 }
 
-// A rhythm block's count of pieces, or none when its count isn't a whole number above 0.
-function pieceCount(block: ProjectBlock): number {
-  const count = block.slots?.count;
+// A rhythm block's count, or a repeat's times, or none when it isn't a plain whole number above 0.
+function pieceCount(block: ProjectBlock, slot: 'count' | 'times'): number {
+  const count = block.slots?.[slot];
   if (typeof count !== 'number' || !Number.isInteger(count)) return 0;
   return Math.max(count, 0);
 }
 
-// Each rhythm block in a set-drum's mouth adds its count of pieces.
+function rhythmCells(block: ProjectBlock): RulerCell[] {
+  const value = readNoteValue(block.slots?.value);
+  if (value === undefined) return [];
+  return Array.from({ length: pieceCount(block, 'count') }, () => ({ value, isRest: false }));
+}
+
+// Each rhythm block in a set-drum's mouth adds its count of pieces. A repeat adds its mouth's pieces `times` times.
 function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
   const cells: RulerCell[] = [];
   for (let id = first; id !== undefined; id = project.blocks[id]?.next) {
     const block = project.blocks[id];
-    if (block?.name !== 'music.rhythm') continue;
-    const value = readNoteValue(block.slots?.value);
-    if (value === undefined) continue;
-    const count = pieceCount(block);
-    for (let piece = 0; piece < count; piece++) cells.push({ value, isRest: false });
+    if (block?.name === 'music.rhythm') cells.push(...rhythmCells(block));
+    if (block?.name !== 'logic.repeat') continue;
+    const inside = readCells(project, block.inside?.do);
+    const times = pieceCount(block, 'times');
+    for (let pass = 0; pass < times && cells.length < MOST_REPEATED_PIECES; pass++) {
+      cells.push(...inside);
+    }
   }
-  return cells;
+  return cells.slice(0, MOST_REPEATED_PIECES);
 }
 
-function wholeRuler(drum: string): Ruler {
-  return { drum, cells: [{ value: WHOLE_NOTE, isRest: false }] };
+function wholeRuler(sound: string): Ruler {
+  return { sound, cells: [{ value: WHOLE_NOTE, isRest: false }] };
+}
+
+// A set-drum plays its drum, and a set-instrument its instrument. A plugged slot is skipped.
+function soundOf(block: ProjectBlock | undefined): string | undefined {
+  const { drum, instrument } = block?.slots ?? {};
+  if (block?.name === 'drums.set-drum' && typeof drum === 'string') return `drums.${drum}`;
+  if (block?.name === 'music.set-instrument' && typeof instrument === 'string') return instrument;
+  return undefined;
 }
 
 function readRuler(project: Project, block: ProjectBlock | undefined): Ruler | undefined {
-  const drum = block?.slots?.drum;
-  if (block?.name !== 'drums.set-drum' || typeof drum !== 'string') return undefined;
-  const cells = readCells(project, block.inside?.do);
-  return cells.length > 0 ? { drum, cells } : wholeRuler(drum);
+  const sound = soundOf(block);
+  if (sound === undefined) return undefined;
+  const cells = readCells(project, block?.inside?.do);
+  return cells.length > 0 ? { sound, cells } : wholeRuler(sound);
 }
 
-/** Builds the rulers from the set-drum blocks in the tool block's mouth: one ruler each, split by their rhythm blocks. */
+/** Builds the rulers from the set-drum and set-instrument blocks in the tool block's mouth: one ruler each, split by their rhythm blocks. */
 export function readRulers(project: Project, toolBlock: BlockId | undefined): Ruler[] {
   const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
   const rulers: Ruler[] = [];

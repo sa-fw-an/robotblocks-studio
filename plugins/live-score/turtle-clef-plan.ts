@@ -16,8 +16,11 @@ const SET_GRACE_HALF_ROOM = 8;
 const LEAD_IN = 12;
 
 // An arc goes on the line of the way it turns: a positive angle turns right, as `right` does.
+// A bezier goes to a place, like set x/y, so it is on the set line.
 function lineOf(move: TurtleMoved): number {
-  if (move.kind === 'setHeading' || move.kind === 'setXY') return CLEF_LINES.indexOf('set');
+  if (move.kind === 'setHeading' || move.kind === 'setXY' || move.kind === 'bezier') {
+    return CLEF_LINES.indexOf('set');
+  }
   if (move.kind === 'arc') return CLEF_LINES.indexOf((move.angle ?? 0) < 0 ? 'left' : 'right');
   return CLEF_LINES.indexOf(move.kind);
 }

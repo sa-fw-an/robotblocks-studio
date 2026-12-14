@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { divideNumbers, toPlainNumber } from '../number-maths';
+import { checkAnswer, divideNumbers, toPlainNumber } from '../number-maths';
 import { TWO_FRACTIONS } from '../slot-pairs';
 
 export default defineBlock({
@@ -10,6 +10,6 @@ export default defineBlock({
   slots: TWO_FRACTIONS,
   run(ctx, { left, right }) {
     if (toPlainNumber(right) === 0) return ctx.fail('divideByZero');
-    return divideNumbers(left, right);
+    return checkAnswer(ctx, divideNumbers(left, right));
   },
 });

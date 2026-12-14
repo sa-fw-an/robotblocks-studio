@@ -7,7 +7,7 @@ files in `samples/`.
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume` |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume`, `map-pitch-to-drum` (Holder) |
 
 - `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
   built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
@@ -15,6 +15,11 @@ files in `samples/`.
   lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
   there before.
+- `map-pitch-to-drum` plays nothing itself. From then on, for the rest of the thread, every pitch
+  that its mouth names plays its drum instead, wherever it comes: map sol 4 to the kick, and every
+  later sol 4 is a kick. A `music.hertz` maps, and plays the drum, by its nearest pitch. A `set-drum` around a pitch still wins. The palette shows it holding
+  sol 4. The table lives in music's thread memory, set through the `music` service. The old
+  app's `mapdrum` opens as this block.
 - `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
   here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
   volume lives in music's thread memory, set through the `music` service.
@@ -23,8 +28,10 @@ files in `samples/`.
 
 Each sound is added to the `sound` service in `start`, by full name, like `drums.kick`.
 
-- Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
-- Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
+- Drums: `kick`, `heavy-kick`, `snare`, `hard-snare`, `soft-snare`, `snare-roll`, `tom`,
+  `high-tom`, `mid-tom`, `low-tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
+- Bells: `hi-hat`, `closed-hi-hat`, `open-hi-hat`, `pedal-hi-hat`, `ride-bell`, `cow-bell`,
+  `high-cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
 - Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
 - Animals, a family of their own: `cat`, `cricket`, `dog`, `duck`.
 - Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note.
@@ -39,7 +46,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Slot types
 
-- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel with drums or
+- `drums.drum` holds a kit sound's id as text, like `kick`. A name is found whatever its case
+  and spaces: ` Floor Tom ` plays `floor-tom`, also when a Value block gives it. Its picker is a wheel with drums or
   bells on the inner ring, then the sounds of that family. When the slot's `pickerOptions` is
   `{ list: 'effects' }`, the inner ring is sound effects or animals instead. Picking a sound
   plays it.

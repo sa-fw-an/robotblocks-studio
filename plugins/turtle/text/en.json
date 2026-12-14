@@ -60,7 +60,7 @@
   },
   "clear": {
     "label": "clear",
-    "help": "Clears the drawing and sends the turtle home with a fresh pen."
+    "help": "Clears this turtle's drawing and sends it home with a fresh pen. Other turtles' drawings stay."
   },
   "wrap": {
     "label": "wrap",

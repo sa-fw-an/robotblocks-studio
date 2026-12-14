@@ -23,6 +23,8 @@ async function openFromBlock(project: Project) {
     openedFrom: 't1',
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: () => undefined,
     close: () => undefined,

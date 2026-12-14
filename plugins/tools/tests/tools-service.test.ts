@@ -68,6 +68,24 @@ test('a written stack is one edit step: its blocks with fresh ids, then the stac
   });
 });
 
+test('a Value block plugged into a slot is written as its own block, and the slot points to it', () => {
+  const times = { name: 'logic.times', slots: { left: 196, right: '3/2' } };
+  const step = addStackStep(
+    makeProject(),
+    [{ name: 'music.hertz', plugged: { hz: times } }],
+    'tool.save',
+  );
+
+  expect(step.changes.slice(0, 2)).toEqual([
+    { kind: 'addBlock', id: 'tool3', block: times },
+    {
+      kind: 'addBlock',
+      id: 'tool2',
+      block: { name: 'music.hertz', slots: { hz: { block: 'tool3' } } },
+    },
+  ]);
+});
+
 function actionName(step: EditStep): unknown {
   const added = step.changes.find(
     (change) => change.kind === 'addBlock' && change.block.name === 'logic.action',

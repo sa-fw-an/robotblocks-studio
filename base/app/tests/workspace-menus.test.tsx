@@ -49,6 +49,28 @@ test('Duplicate copies the block and the blocks below it as one new stack', asyn
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(6);
 });
 
+test('Take out just this block moves only it to a new stack beside, as one edit step', async () => {
+  const mounted = await mountEditor(project);
+
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Take out just this block' }));
+
+  const after = mounted.source.read();
+  expect(after.blocks.go?.inside?.do).toBe('a2');
+  expect(after.stacks.map((stack) => stack.top)).toContain('a1');
+  expect(after.blocks.a1?.next).toBeUndefined();
+  mounted.source.undo();
+  expect(mounted.source.read().blocks.go?.inside?.do).toBe('a1');
+});
+
+test('Take out just this block is not offered for a block with nothing below it', async () => {
+  await mountEditor(project);
+
+  fireEvent.contextMenu(findBlock('say hi'), { clientX: 20, clientY: 20 });
+
+  expect(screen.queryByRole('menuitem', { name: 'Take out just this block' })).toBeNull();
+});
+
 test('a long press opens the block menu, for touch', async () => {
   vi.useFakeTimers();
   await mountEditor(project);

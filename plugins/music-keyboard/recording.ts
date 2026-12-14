@@ -72,11 +72,12 @@ function keyBlock(key: ToolKey, spell: SpellPitch): NewBlock {
   return { name: 'drums.play-drum', slots: { drum: key.drum } };
 }
 
-/** The blocks for the recording: `set-tempo` at its tempo, then a `note` for each note, holding its keys' blocks or a rest. */
+/** The blocks for the recording: `set-tempo` at its tempo, then a `note` for each note, holding its keys' blocks or a rest. With an instrument, the notes go inside a `set-instrument` of it. */
 export function recordingBlocks(
   notes: readonly RecordedNote[],
   bpm: number,
   spell: SpellPitch,
+  instrument: string | undefined,
 ): NewBlock[] {
   const tempo = { name: 'music.set-tempo', slots: { bpm, 'beat-value': '1/4' } };
   const noteBlocks = notes.map((note) => {
@@ -88,5 +89,7 @@ export function recordingBlocks(
       inside: { do: inside },
     };
   });
-  return [tempo, ...noteBlocks];
+  if (instrument === undefined) return [tempo, ...noteBlocks];
+  const setInstrument = { name: 'music.set-instrument', slots: { instrument } };
+  return [tempo, { ...setInstrument, inside: { do: noteBlocks } }];
 }

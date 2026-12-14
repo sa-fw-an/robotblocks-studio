@@ -17,6 +17,7 @@
     "tempo-tool",
     "status",
     "statistics",
+    "code",
     "timbre",
     "temperament",
     "mode-wheel",
@@ -25,6 +26,7 @@
     "pitch-staircase",
     "pitch-slider",
     "arpeggio",
+    "chord-builder",
     "oscilloscope",
     "live-score",
     "lego-scanner",
@@ -52,7 +54,11 @@
     "mic",
     "camera",
     "program-blocks",
-    "tour"
+    "save-points",
+    "tour",
+    "server-check",
+    "ai",
+    "planet"
   ],
   "blocks": {},
   "settings": {}

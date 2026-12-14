@@ -6,8 +6,8 @@ a stack's pickup and for edits.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                             |
+| --------------------- | ------------------------------------------------------------------ |
 | Tools (`tools.tools`) | `live-score` (Start, trigger `tool`): a click opens the Live score |
 
 ## The tool
@@ -21,7 +21,7 @@ a stack's pickup and for edits.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
   by themselves. Time flows left to right in every language, as sheet music is written.
 - **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
-  key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
+  key, time signature (its numbers by the service's `meterNumbers`) and tempo at the start and where they change, rests (whole-bar ones too),
   ties, tuplets; accidentals by the bar, beams by the beat, stems by the note farthest from the
   middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
@@ -38,12 +38,13 @@ a stack's pickup and for edits.
 - **Turtle clef:** one kind of move per line, top to bottom: forward, back, left, right, set. A
   stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the turtle's own sides), its number above; an arc
   curves on the right line (positive angle) or left. Set heading is a big head with `heading`
-  inside, set x/y two stacked heads. Moves at one moment are grace moves just before it, in the
+  inside, set x/y and bezier two stacked heads (x over y). Moves at one moment are grace moves just before it, in the
   order they ran. Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading`, like a dance score's figures.
 - **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far. A row
   above the clef has one square per bar: the drawing up to that bar's end, its own lines in the
-  accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted.
+  accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted. A bezier
+  shows there as a straight line from `from` to `to`, as the message carries no control points.
 - **Keyboard and screen readers:** the score is one Tab stop. Left and Right go note to note in
   time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
   where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.

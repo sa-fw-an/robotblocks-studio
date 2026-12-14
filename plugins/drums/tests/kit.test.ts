@@ -9,43 +9,56 @@ const LIVE_RUN = { isHeadless: false };
 const drumSlotType = contents.slotTypes?.[0];
 const SAMPLES_FOLDER = new URL('../samples/', import.meta.url);
 
+const KIT_AND_NOISES = [
+  'drums.kick',
+  'drums.heavy-kick',
+  'drums.snare',
+  'drums.hard-snare',
+  'drums.soft-snare',
+  'drums.snare-roll',
+  'drums.tom',
+  'drums.high-tom',
+  'drums.mid-tom',
+  'drums.low-tom',
+  'drums.floor-tom',
+  'drums.bass-drum',
+  'drums.cup-drum',
+  'drums.darbuka-drum',
+  'drums.taiko',
+  'drums.hi-hat',
+  'drums.closed-hi-hat',
+  'drums.open-hi-hat',
+  'drums.pedal-hi-hat',
+  'drums.ride-bell',
+  'drums.cow-bell',
+  'drums.high-cow-bell',
+  'drums.triangle-bell',
+  'drums.finger-cymbals',
+  'drums.chime',
+  'drums.gong',
+  'drums.clang',
+  'drums.crash',
+  'drums.bottle',
+  'drums.clap',
+  'drums.slap',
+  'drums.splash',
+  'drums.bubbles',
+  'drums.raindrop',
+  'drums.cat',
+  'drums.cricket',
+  'drums.dog',
+  'drums.duck',
+  'drums.white-noise',
+  'drums.pink-noise',
+  'drums.brown-noise',
+];
+
 test('starting adds the full kit, animals too, as recordings, then the noises as synths', async () => {
   const { record } = await startDrums();
 
-  expect(record.registered.map((instrument) => instrument.name)).toEqual([
-    'drums.kick',
-    'drums.snare',
-    'drums.tom',
-    'drums.floor-tom',
-    'drums.bass-drum',
-    'drums.cup-drum',
-    'drums.darbuka-drum',
-    'drums.taiko',
-    'drums.hi-hat',
-    'drums.ride-bell',
-    'drums.cow-bell',
-    'drums.triangle-bell',
-    'drums.finger-cymbals',
-    'drums.chime',
-    'drums.gong',
-    'drums.clang',
-    'drums.crash',
-    'drums.bottle',
-    'drums.clap',
-    'drums.slap',
-    'drums.splash',
-    'drums.bubbles',
-    'drums.raindrop',
-    'drums.cat',
-    'drums.cricket',
-    'drums.dog',
-    'drums.duck',
-    'drums.white-noise',
-    'drums.pink-noise',
-    'drums.brown-noise',
-  ]);
+  expect(record.registered.map((instrument) => instrument.name)).toEqual(KIT_AND_NOISES);
   const kinds = record.registered.map((instrument) => instrument.source.kind);
-  expect(kinds).toEqual([...Array<string>(27).fill('unpitched-sample'), 'synth', 'synth', 'synth']);
+  expect(kinds).toEqual([...Array<string>(38).fill('unpitched-sample'), 'synth', 'synth', 'synth']);
 });
 
 test('every kit sound plays a recording that is a file in samples/, and every file there is used', async () => {

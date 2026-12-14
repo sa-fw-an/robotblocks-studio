@@ -60,7 +60,7 @@
   },
   "clear": {
     "label": "borrar",
-    "help": "Borra el dibujo y manda la tortuga a casa con un lápiz nuevo."
+    "help": "Borra el dibujo de esta tortuga y la manda a casa con un lápiz nuevo. Los dibujos de las demás tortugas se quedan."
   },
   "wrap": {
     "label": "dar la vuelta",

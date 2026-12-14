@@ -5,16 +5,27 @@ import type { Conversion } from './conversion';
 /** Every sound our drums kit has, as `KIT` in plugins/drums/kit.ts lists them. A studio test keeps the two the same. */
 export const KIT_SOUND_IDS: readonly string[] = [
   'kick',
+  'heavy-kick',
   'snare',
+  'hard-snare',
+  'soft-snare',
+  'snare-roll',
   'tom',
+  'high-tom',
+  'mid-tom',
+  'low-tom',
   'floor-tom',
   'bass-drum',
   'cup-drum',
   'darbuka-drum',
   'taiko',
   'hi-hat',
+  'closed-hi-hat',
+  'open-hi-hat',
+  'pedal-hi-hat',
   'ride-bell',
   'cow-bell',
+  'high-cow-bell',
   'triangle-bell',
   'finger-cymbals',
   'chime',
@@ -40,6 +51,7 @@ const OLD_DEFAULT_DRUM = 'kick';
 const DRUM_SLOTS: ReadonlySet<string> = new Set([
   'drums.play-drum drum',
   'drums.set-drum drum',
+  'drums.map-pitch-to-drum drum',
   'drums.play-effect effect',
 ]);
 

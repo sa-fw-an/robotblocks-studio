@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { mountEditor } from './editor-mount';
+import type { MountedEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+// A start block in view, a step far to the right and a say far below. The workspace is 800 by 600.
+const project = makeToyProject(
+  {
+    go: { name: 'toy.start' },
+    a1: { name: 'toy.step', slots: { far: 1 } },
+    b1: { name: 'toy.say', slots: { words: 'hi' } },
+  },
+  [
+    { top: 'go', x: 100, y: 100 },
+    { top: 'a1', x: 3000, y: 200 },
+    { top: 'b1', x: 200, y: 4000 },
+  ],
+);
+
+// The marks are measured each time they draw, so a small pan shows them in the test's 800 by 600 workspace.
+function panALittle(mounted: MountedEditor): void {
+  act(() => {
+    mounted.editor.workspace.setState({ camera: { x: -1, y: -1, zoom: 1 } });
+  });
+}
+
+function mark(name: string): HTMLElement {
+  return screen.getByRole('button', { name: `Show the stack ${name}` });
+}
+
+test('each stack outside the view gets a mark at the edge it is beyond, and a stack in view gets none', async () => {
+  panALittle(await mountEditor(project));
+
+  expect(mark('step 1').dataset.side).toBe('end');
+  expect(mark('say hi').dataset.side).toBe('down');
+  expect(screen.queryByRole('button', { name: 'Show the stack start' })).toBeNull();
+});
+
+test('a mark sits along its edge across from the stack', async () => {
+  panALittle(await mountEditor(project));
+
+  expect(mark('step 1').style.top).not.toBe('');
+  expect(mark('say hi').style.insetInlineStart).not.toBe('');
+});
+
+test('pressing a mark brings its stack into view, and its mark goes', async () => {
+  const mounted = await mountEditor(project);
+  panALittle(mounted);
+
+  fireEvent.click(mark('step 1'));
+
+  expect(mounted.editor.workspace.getState().camera.x).toBeLessThan(-2000);
+  expect(screen.queryByRole('button', { name: 'Show the stack step 1' })).toBeNull();
+});
+
+test('the marks stay out of the Tab order but keep their names, since Ctrl+arrow keys go between stacks', async () => {
+  panALittle(await mountEditor(project));
+
+  expect(mark('step 1').tabIndex).toBe(-1);
+  expect(mark('say hi').tabIndex).toBe(-1);
+});

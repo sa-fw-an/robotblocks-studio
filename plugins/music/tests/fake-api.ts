@@ -24,10 +24,25 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
+// No project files here: an opener is never asked, and no save file is made, read or opened.
+const NO_FILES: PluginApi['files'] = {
+  addOpener: () => () => undefined,
+  saveFile: () => Promise.reject(new Error('No save file here')),
+  readFile: () => Promise.reject(new Error('No save file here')),
+  openProject: () => Promise.reject(new Error('No save file here')),
+};
+
 type FakeApiSetup = {
   settings?: Record<string, PlainValue>;
   sound?: FakeSound;
   hearers?: NoteHearers;
+};
+
+const FAKE_TIME: PluginApi['time'] = {
+  now: () => CLOCK_NOW,
+  toClockTime: (runTime) => runTime + OFFSET,
+  provideClock: () => undefined,
+  bookVisual: () => undefined,
 };
 
 /** A fake of music's own api: its settings, its messages, its words, the clock and the sound service it needs. */
@@ -58,18 +73,14 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       listThreads: () => [],
       record: () => undefined,
     },
-    time: {
-      now: () => CLOCK_NOW,
-      toClockTime: (runTime) => runTime + OFFSET,
-      provideClock: () => undefined,
-      bookVisual: () => undefined,
-    },
+    time: FAKE_TIME,
     tools: { open: () => undefined, showBlock: () => undefined },
     assets: {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),
     },
-    files: { addOpener: () => () => undefined },
+    files: NO_FILES,
+    server: { address: () => null },
   };
   return { api, sound, sent };
 }

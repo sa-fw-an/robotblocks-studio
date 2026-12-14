@@ -112,7 +112,7 @@ test('Play chord plays every stair at once', async () => {
   expect(record.played.map((note) => Math.round(note.hz))).toEqual([262, 196]);
 });
 
-test('"Every tool that writes blocks undoes in one step": Save as action writes a stair action of pitch and hertz blocks, highest first', async () => {
+test('"Every tool that writes blocks undoes in one step": Save as action writes a stair action of pitch and hertz blocks, highest first, each made stair as its first stair hertz times its ratio', async () => {
   const record = await showStaircase([SOL_3]);
   clickStair('sol 3');
 
@@ -126,7 +126,10 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
         slots: { name: 'stair' },
         inside: {
           do: [
-            { name: 'music.hertz', slots: { hz: 294 } },
+            {
+              name: 'music.hertz',
+              plugged: { hz: { name: 'logic.times', slots: { left: 196, right: '3/2' } } },
+            },
             { name: 'music.pitch', slots: { pitch: { name: 'G', octave: 3 } } },
           ],
         },
@@ -188,4 +191,27 @@ test('changing the key to F major while the staircase is open names the stair la
   act(changeToFMajor);
 
   expect(stairTexts()).toEqual(['Play466.16 Hz, ti♭ 4, ratio 1/1']);
+});
+
+test('added stairs are kept: closing the staircase and opening it again from its block brings them back', async () => {
+  const record = await showStaircase([SOL_3]);
+  clickStair('sol 3');
+  cleanup();
+
+  await showStaircase([SOL_3], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual([
+    'Play294.00 Hz, re 4, ratio 3/2',
+    'Play196.00 Hz, sol 3, ratio 1/1',
+  ]);
+});
+
+test('kept stairs are not used once the stair they grew from is gone from the block', async () => {
+  const record = await showStaircase([SOL_3]);
+  clickStair('sol 3');
+  cleanup();
+
+  await showStaircase([DO_4], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual(['Play261.63 Hz, do 4, ratio 1/1']);
 });

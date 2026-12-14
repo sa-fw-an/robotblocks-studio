@@ -24,7 +24,7 @@ const SPRITE: StageSprite = {
 };
 const GROW: StageSpriteEffect = { kind: 'grow', seconds: 0.2 };
 
-// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the drawing layer first, then the sprites.
+// A stand-in for the browser's OffscreenCanvas, keeping each context it makes: the backdrop layer, the drawing layer, then the sprites.
 class FakeCanvas {
   static contexts: FakeContext[] = [];
   readonly context = makeFakeContext();
@@ -42,6 +42,7 @@ function startPainter(isMotionReduced = false) {
   const image = new Image();
   const painter = makeStagePainter({
     picture,
+    backdropContext: makeFakeContext(),
     drawingContext: makeFakeContext(),
     spriteContext,
     findDefaultBackground: () => WHITE,
@@ -144,7 +145,7 @@ test('a render records the effect, and its film shows it at its run time and not
     width: 1200,
     height: 900,
   });
-  const spriteLayer = FakeCanvas.contexts[1];
+  const spriteLayer = FakeCanvas.contexts[2];
   const sizeAt = (runTime: number) => {
     film.paintAt(runTime);
     return paintCalls(spriteLayer).at(-1);

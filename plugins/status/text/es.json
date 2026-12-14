@@ -19,6 +19,8 @@
       "instrument": "Instrumento",
       "volume": "Volumen",
       "wholeNotesPlayed": "Redondas tocadas",
+      "beat": "Pulso",
+      "bar": "Compás número",
       "lastPitch": "Última altura"
     },
     "turtle": {
@@ -26,5 +28,14 @@
       "y": "y",
       "heading": "Dirección"
     }
+  },
+  "harmony": {
+    "label": "Armonía",
+    "consonant": "consonante",
+    "dissonant": "disonante",
+    "parallelFifths": "quintas paralelas",
+    "parallelOctaves": "octavas paralelas",
+    "hiddenFifths": "quintas ocultas",
+    "hiddenOctaves": "octavas ocultas"
   }
 }

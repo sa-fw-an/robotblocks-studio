@@ -6,7 +6,8 @@
   },
   "templates": {
     "set-drum": "poner tambor",
-    "note-drum": "nota con tambor"
+    "note-drum": "nota con tambor",
+    "map-pitch-to-drum": "asignar altura a tambor"
   },
   "errors": {
     "unknownDrum": "No hay ningún tambor, efecto de sonido ni ruido llamado '{name}'."
@@ -21,16 +22,27 @@
   },
   "sounds": {
     "kick": "bombo",
+    "heavy-kick": "bombo potente",
     "snare": "redoblante",
+    "hard-snare": "redoblante fuerte",
+    "soft-snare": "redoblante suave",
+    "snare-roll": "redoble",
     "tom": "tom",
+    "high-tom": "tom agudo",
+    "mid-tom": "tom medio",
+    "low-tom": "tom grave",
     "floor-tom": "tom de piso",
     "bass-drum": "bombo grande",
     "cup-drum": "tambor de copa",
     "darbuka-drum": "darbuka",
     "taiko": "taiko",
     "hi-hat": "charles",
+    "closed-hi-hat": "charles cerrado",
+    "open-hi-hat": "charles abierto",
+    "pedal-hi-hat": "charles de pedal",
     "ride-bell": "campana del ride",
     "cow-bell": "cencerro",
+    "high-cow-bell": "cencerro agudo",
     "triangle-bell": "triángulo",
     "finger-cymbals": "crótalos",
     "chime": "carillón",
@@ -91,7 +103,16 @@
   },
   "fixed-drum": {
     "label": "tambor",
-    "slots": { "value": "tambor" },
+    "slots": {
+      "value": "tambor"
+    },
     "help": "Un tambor o un sonido, como el bombo."
+  },
+  "map-pitch-to-drum": {
+    "label": "asignar altura a tambor",
+    "slots": {
+      "drum": "tambor"
+    },
+    "help": "Desde aquí, cada altura de adentro toca este tambor en su lugar, donde aparezca, hasta que acabe la pila."
   }
 }

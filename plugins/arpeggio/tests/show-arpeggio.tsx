@@ -11,12 +11,13 @@ import { ArpeggioView } from '../arpeggio-view';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
-/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played, and what its window kept. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
@@ -74,12 +75,14 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(record: ToolRecord): ToolWindow {
+function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
     openedFrom: 'tool1',
     mode: 'floating',
     saved: undefined,
     save: () => undefined,
+    savedWork: saved,
+    saveWork: (value) => record.kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -121,10 +124,11 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
   });
 }
 
-/** Shows the Arpeggio tool with only its needs as stand-ins, opened from a tool block with `columns` steps holding `setup`. */
-export async function showArpeggio(setup: FoundBlock[] = [], columns = 4) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [] };
+/** Shows the Arpeggio tool with only its needs as stand-ins, opened from a tool block with `columns` steps holding `setup`, with what its window kept before. */
+export async function showArpeggio(setup: FoundBlock[] = [], columns = 4, saved?: PlainValue) {
+  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [], kept: [] };
   const kernel = await startTool(setup, record, columns);
-  render(<ArpeggioView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  const toolWindow = fakeWindow(record, saved);
+  render(<ArpeggioView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);
   return record;
 }

@@ -72,6 +72,18 @@
     "label": "color del píxel",
     "help": "El color del escenario bajo la tortuga, como un tono de 0 a 100."
   },
+  "pixel-red": {
+    "label": "rojo del píxel",
+    "help": "La parte roja del color del escenario bajo la tortuga, de 0 a 100."
+  },
+  "pixel-green": {
+    "label": "verde del píxel",
+    "help": "La parte verde del color del escenario bajo la tortuga, de 0 a 100."
+  },
+  "pixel-blue": {
+    "label": "azul del píxel",
+    "help": "La parte azul del color del escenario bajo la tortuga, de 0 a 100."
+  },
   "ask": {
     "label": "preguntar",
     "slots": { "question": "pregunta" },

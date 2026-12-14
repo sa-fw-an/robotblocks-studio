@@ -98,6 +98,18 @@ test('in a 19-note mode of equal-19 scalar invert mirrors by its steps: re 4 aro
   expect(playedNames(world)).toEqual(['ti♭ 3']);
 });
 
+test('in equal-19 even and odd invert mirror by its steps: do♯ 4 around do 4 is do♭ 4', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: 'do# 4' }]), mouthOf([pitch, { pitch: 'do# 4' }])],
+  });
+  runBlock(setTemperament, world, { temperament: 'equal-19', base: C4 });
+
+  runBlock(invert, world, { pitch: 'do 4', style: 'even' });
+  runBlock(invert, world, { pitch: 'do 4', style: 'odd' });
+
+  expect(playedNames(world)).toEqual(['do♭ 4', 'do 4']);
+});
+
 test('in a 19-note mode of equal-19 measure-scalar counts its steps: do 4 to mi 4 is 6', () => {
   const world = inEqual19Mode(ALL_19);
 

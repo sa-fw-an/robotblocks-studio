@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "p_sixeight",
+  "title": "Six eight",
+  "created": "2026-12-14T00:00:00Z",
+  "modified": "2026-12-14T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b1", "x": 20, "y": 20 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "Jig" }, "inside": { "do": "b2" } },
+    "b2": { "name": "music.set-meter", "slots": { "beats": 2, "value": "3/8" }, "next": "b3" },
+    "b3": { "name": "logic.repeat", "slots": { "times": 6 }, "inside": { "do": "b4" } },
+    "b4": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b5" } },
+    "b5": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } }
+  }
+}

@@ -1,6 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, Position, Project } from '@rbs/plugin-api';
-import { useRef, useSyncExternalStore } from 'react';
+import type { BlockId, FilesApi, Position, Project } from '@rbs/plugin-api';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -16,10 +16,12 @@ import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
 import type { ExampleProject } from './ExamplesList';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
+import { PageTitle } from './PageTitle';
 import { PhoneBar } from './PhoneBar';
 import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
@@ -105,6 +107,8 @@ export type AppWindowProps = {
   installOffer: InstallOffer;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  // The window hands its way of opening save files to the join, for a plugin's `api.files.openProject`.
+  keepProjectOpener: (openProject: FilesApi['openProject']) => void;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -142,9 +146,14 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     storage: props.projectStorage,
     registry: props.kernel.registry,
   });
+  // Handed over after every draw, so the plugin's call always reaches this draw's questions.
+  useEffect(() => {
+    props.keepProjectOpener(files.openProject);
+  });
   useWindowKeys(rootRef, { ...props, files });
   const fileDrop = useFileDrop(files.openFile);
   useDrawingFrames(props.engine);
+  useFailureNotices(props.notifications, props.findText);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
@@ -230,6 +239,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   return (
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />
+      <PageTitle project={props.project} findText={findText} />
       {props.notices}
       {drawToolbar(props, parts, {
         slowSeconds: settings.slowSpeed,

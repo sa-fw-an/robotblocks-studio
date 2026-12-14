@@ -1,0 +1,650 @@
+{
+  "format": 1,
+  "id": "p_everydrum",
+  "title": "Every drum",
+  "created": "2026-12-15T00:00:00Z",
+  "modified": "2026-12-15T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 2
+    },
+    {
+      "name": "drums",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": "Every drum"
+      },
+      "inside": {
+        "do": "n1"
+      }
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d1"
+      },
+      "next": "n2"
+    },
+    "d1": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "kick"
+      }
+    },
+    "n2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d2"
+      },
+      "next": "n3"
+    },
+    "d2": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "heavy-kick"
+      }
+    },
+    "n3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d3"
+      },
+      "next": "n4"
+    },
+    "d3": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "snare"
+      }
+    },
+    "n4": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d4"
+      },
+      "next": "n5"
+    },
+    "d4": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "hard-snare"
+      }
+    },
+    "n5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d5"
+      },
+      "next": "n6"
+    },
+    "d5": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "soft-snare"
+      }
+    },
+    "n6": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d6"
+      },
+      "next": "n7"
+    },
+    "d6": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "snare-roll"
+      }
+    },
+    "n7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d7"
+      },
+      "next": "n8"
+    },
+    "d7": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "tom"
+      }
+    },
+    "n8": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d8"
+      },
+      "next": "n9"
+    },
+    "d8": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "high-tom"
+      }
+    },
+    "n9": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d9"
+      },
+      "next": "n10"
+    },
+    "d9": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "mid-tom"
+      }
+    },
+    "n10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d10"
+      },
+      "next": "n11"
+    },
+    "d10": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "low-tom"
+      }
+    },
+    "n11": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d11"
+      },
+      "next": "n12"
+    },
+    "d11": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "floor-tom"
+      }
+    },
+    "n12": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d12"
+      },
+      "next": "n13"
+    },
+    "d12": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "bass-drum"
+      }
+    },
+    "n13": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d13"
+      },
+      "next": "n14"
+    },
+    "d13": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "cup-drum"
+      }
+    },
+    "n14": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d14"
+      },
+      "next": "n15"
+    },
+    "d14": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "darbuka-drum"
+      }
+    },
+    "n15": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d15"
+      },
+      "next": "n16"
+    },
+    "d15": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "taiko"
+      }
+    },
+    "n16": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d16"
+      },
+      "next": "n17"
+    },
+    "d16": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "hi-hat"
+      }
+    },
+    "n17": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d17"
+      },
+      "next": "n18"
+    },
+    "d17": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "closed-hi-hat"
+      }
+    },
+    "n18": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d18"
+      },
+      "next": "n19"
+    },
+    "d18": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "open-hi-hat"
+      }
+    },
+    "n19": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d19"
+      },
+      "next": "n20"
+    },
+    "d19": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "pedal-hi-hat"
+      }
+    },
+    "n20": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d20"
+      },
+      "next": "n21"
+    },
+    "d20": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "ride-bell"
+      }
+    },
+    "n21": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d21"
+      },
+      "next": "n22"
+    },
+    "d21": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "cow-bell"
+      }
+    },
+    "n22": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d22"
+      },
+      "next": "n23"
+    },
+    "d22": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "high-cow-bell"
+      }
+    },
+    "n23": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d23"
+      },
+      "next": "n24"
+    },
+    "d23": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "triangle-bell"
+      }
+    },
+    "n24": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d24"
+      },
+      "next": "n25"
+    },
+    "d24": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "finger-cymbals"
+      }
+    },
+    "n25": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d25"
+      },
+      "next": "n26"
+    },
+    "d25": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "chime"
+      }
+    },
+    "n26": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d26"
+      },
+      "next": "n27"
+    },
+    "d26": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "gong"
+      }
+    },
+    "n27": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d27"
+      },
+      "next": "n28"
+    },
+    "d27": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "clang"
+      }
+    },
+    "n28": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d28"
+      },
+      "next": "n29"
+    },
+    "d28": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "crash"
+      }
+    },
+    "n29": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d29"
+      },
+      "next": "n30"
+    },
+    "d29": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "bottle"
+      }
+    },
+    "n30": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d30"
+      },
+      "next": "n31"
+    },
+    "d30": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "clap"
+      }
+    },
+    "n31": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d31"
+      },
+      "next": "n32"
+    },
+    "d31": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "slap"
+      }
+    },
+    "n32": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d32"
+      },
+      "next": "n33"
+    },
+    "d32": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "splash"
+      }
+    },
+    "n33": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d33"
+      },
+      "next": "n34"
+    },
+    "d33": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "bubbles"
+      }
+    },
+    "n34": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d34"
+      },
+      "next": "n35"
+    },
+    "d34": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "raindrop"
+      }
+    },
+    "n35": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d35"
+      },
+      "next": "n36"
+    },
+    "d35": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "cat"
+      }
+    },
+    "n36": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d36"
+      },
+      "next": "n37"
+    },
+    "d36": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "cricket"
+      }
+    },
+    "n37": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d37"
+      },
+      "next": "n38"
+    },
+    "d37": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "dog"
+      }
+    },
+    "n38": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "d38"
+      }
+    },
+    "d38": {
+      "name": "drums.play-drum",
+      "slots": {
+        "drum": "duck"
+      }
+    }
+  }
+}

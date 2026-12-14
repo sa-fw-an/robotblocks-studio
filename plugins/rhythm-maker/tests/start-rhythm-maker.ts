@@ -43,6 +43,8 @@ function makeFakeSound(asked: Asked): SoundService {
     setMasterVolume: notInThisFake,
     silence: notInThisFake,
     stopInstrument: notInThisFake,
+    holdNow: notInThisFake,
+    releaseNow: notInThisFake,
   };
 }
 

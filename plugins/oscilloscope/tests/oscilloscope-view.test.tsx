@@ -33,6 +33,8 @@ const TOOL_WINDOW: ToolWindow = {
   openedFrom: undefined,
   mode: 'floating',
   saved: undefined,
+  savedWork: undefined,
+  saveWork: () => undefined,
   save: () => undefined,
   setUnsavedWork: () => undefined,
   close: () => undefined,

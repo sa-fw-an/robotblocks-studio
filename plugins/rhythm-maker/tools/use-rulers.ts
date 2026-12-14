@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BlockId, EditStep, PluginApi, Position, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler } from '../rulers';
-import { restoreRulers, rulersToSave } from '../saved-rulers';
+import { restoreRulers, rulersToSave, upgradeOldRulers } from '../saved-rulers';
 import { makeDrumMachineStep, makeRhythmsStep, placeFor } from '../write-blocks';
 import type { SaveWords } from '../write-blocks';
 
@@ -39,15 +39,21 @@ function saveRulers(
   api.announce('tool.saved');
 }
 
-// The window keeps the rulers shown, so closing and opening it again brings them back.
+// The window keeps the rulers shown for its tool block, so closing and opening it again brings them back.
+// Rulers v0.8.9 kept in its one tool-wide setting are read once, when this block has none of its own.
 function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
-  const { openedFrom } = toolWindow;
-  const [state, setState] = useState<RulerState>(() => ({
-    rulers: restoreRulers(toolWindow.saved, openedFrom, setup),
-    history: [],
-  }));
+  const [state, setState] = useState<RulerState>(() => {
+    const kept = toolWindow.savedWork ?? upgradeOldRulers(toolWindow.saved, toolWindow.openedFrom);
+    return { rulers: restoreRulers(kept, setup), history: [] };
+  });
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
-    toolWindow.save(rulersToSave(openedFrom, state.rulers));
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
+    toolWindow.saveWork(rulersToSave(state.rulers));
   }, [state.rulers]);
   return { state, setState };
 }

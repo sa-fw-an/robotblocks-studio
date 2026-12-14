@@ -7,6 +7,9 @@ import type { MovingBlocks } from './moving-blocks';
 /** A stack the user saved to reuse: its name, and its blocks as fragment text. Plain data, never code. */
 export type MyBlock = { name: string; text: string };
 
+/** A My Block with its place in the saved list, so a row a search shows still removes the right one. */
+export type NumberedMyBlock = { myBlock: MyBlock; index: number };
+
 // Kept per user in this browser and shared by every project; never in a project.
 const MY_BLOCKS_SETTING = 'app.myBlocks';
 
@@ -20,6 +23,13 @@ function readMyBlock(value: PlainValue): MyBlock[] {
 export function readMyBlocks(values: Readonly<Record<string, PlainValue>>): MyBlock[] {
   const stored = values[MY_BLOCKS_SETTING];
   return Array.isArray(stored) ? stored.flatMap(readMyBlock) : [];
+}
+
+/** The user's My Blocks, each with its place in the saved list. */
+export function readNumberedMyBlocks(
+  values: Readonly<Record<string, PlainValue>>,
+): NumberedMyBlock[] {
+  return readMyBlocks(values).map((myBlock, index) => ({ myBlock, index }));
 }
 
 /** Saves a copy of the block and everything below and inside it as a My Block. The project doesn't change. */

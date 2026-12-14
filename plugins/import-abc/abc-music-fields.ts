@@ -8,6 +8,7 @@ import type { AbcVoice } from './abc-voice';
 function playKey(voice: AbcVoice, value: string): void {
   const field = readKeyField(value);
   if (field.isDrums !== undefined) voice.isDrums = field.isDrums;
+  if (field.octaveShift !== undefined) voice.octaveShift = field.octaveShift;
   if (field.signature === undefined) return;
   voice.signature = field.signature;
   voice.barAccidentals = new Map();

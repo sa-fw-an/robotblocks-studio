@@ -26,6 +26,8 @@ export type StagePicture = {
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
   drawings: StageDrawing[];
+  // The line each owner is growing now, painted over the drawing until the owner's next drawing.
+  growing: Map<string, StageDrawing>;
   sprites: Map<string, StageSprite>;
   // Pictures some sprites wear instead of their own, by sprite id.
   costumes: Map<string, StageCostume>;
@@ -33,8 +35,10 @@ export type StagePicture = {
   pictureStarts: Map<string, { image: string; shownAt: number }>;
   // The newest effect on each sprite, by sprite id. Only Play and taking the sprite off end it.
   effects: Map<string, StageStartedEffect>;
-  // Goes up whenever the whole picture must be painted again, not just its newest drawings.
+  // Goes up whenever every drawing must be painted again, not just the newest: a clear, a scroll or Play.
   repaintCount: number;
+  // Goes up whenever the background or grid behind the drawing changes, which leaves the drawing as it is.
+  backdropCount: number;
   listeners: Set<() => void>;
   isChangeQueued: boolean;
 };
@@ -45,11 +49,13 @@ export function makePicture(): StagePicture {
     grid: 'none',
     middle: { x: 0, y: 0 },
     drawings: [],
+    growing: new Map(),
     sprites: new Map(),
     costumes: new Map(),
     pictureStarts: new Map(),
     effects: new Map(),
     repaintCount: 0,
+    backdropCount: 0,
     listeners: new Set(),
     isChangeQueued: false,
   };
@@ -67,6 +73,12 @@ function changed(picture: StagePicture): void {
 
 function changedWhole(picture: StagePicture): void {
   picture.repaintCount += 1;
+  picture.backdropCount += 1;
+  changed(picture);
+}
+
+function changedBackdrop(picture: StagePicture): void {
+  picture.backdropCount += 1;
   changed(picture);
 }
 
@@ -79,8 +91,17 @@ export function listenToPicture(picture: StagePicture, listener: () => void): ()
 }
 
 export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
+  const owner = drawing.owner;
+  if (drawing.kind === 'line' && drawing.isGrowing === true && owner !== undefined) {
+    picture.growing.set(owner, drawing);
+    changed(picture);
+    return;
+  }
+  if (owner !== undefined) picture.growing.delete(owner);
   if (drawing.kind === 'clear') {
-    picture.drawings = [];
+    if (owner === undefined) picture.growing.clear();
+    picture.drawings =
+      owner === undefined ? [] : picture.drawings.filter((kept) => kept.owner !== owner);
     changedWhole(picture);
     return;
   }
@@ -88,14 +109,21 @@ export function addDrawing(picture: StagePicture, drawing: StageDrawing): void {
   changed(picture);
 }
 
+/** Stop: a line still growing never got its whole line booked, so it goes, and the picture shows only what was drawn. */
+export function dropGrowingLines(picture: StagePicture): void {
+  if (picture.growing.size === 0) return;
+  picture.growing.clear();
+  changed(picture);
+}
+
 export function setBackground(picture: StagePicture, color: StageColor | undefined): void {
   picture.background = color;
-  changedWhole(picture);
+  changedBackdrop(picture);
 }
 
 export function setGrid(picture: StagePicture, grid: StageGrid): void {
   picture.grid = grid;
-  changedWhole(picture);
+  changedBackdrop(picture);
 }
 
 export function setMiddle(picture: StagePicture, middle: StagePoint): void {
@@ -189,6 +217,7 @@ export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): 
   picture.costumes.clear();
   picture.pictureStarts.clear();
   picture.effects.clear();
+  picture.growing.clear();
   if (!isKeepingDrawing) {
     picture.drawings = [];
     picture.background = undefined;

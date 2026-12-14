@@ -8,7 +8,7 @@ import type {
   Project,
   ProjectBlock,
 } from '@rbs/plugin-api';
-import { cellStarts } from './rulers';
+import { cellStarts, isDrumRuler, soundName } from './rulers';
 import type { Ruler, RulerCell } from './rulers';
 
 // Ids only need to be new inside this project. Numbered ids keep the golden files the same each time.
@@ -134,18 +134,34 @@ export function makeRhythmsStep(
   return finish(writer, 'rhythm-maker.steps.saveRhythms');
 }
 
-// A note holding the drum, or a rest; several in a row go in a repeat.
-function runBlock(writer: Writer, drum: string, run: Run): ProjectBlock {
-  const sound: ProjectBlock = run.isRest
-    ? { name: 'music.rest' }
-    : { name: 'drums.play-drum', slots: { drum } };
+// An instrument ruler's notes play middle C, a pitch letters spell the same in every key.
+const MIDDLE_C = { name: 'C', octave: 4 };
+
+// What a sounding piece holds: a drum hit, or a pitch the instrument around it plays.
+function soundBlock(ruler: Ruler): ProjectBlock {
+  if (isDrumRuler(ruler)) return { name: 'drums.play-drum', slots: { drum: soundName(ruler) } };
+  return { name: 'music.pitch', slots: { pitch: MIDDLE_C } };
+}
+
+// A note holding the sound, or a rest; several in a row go in a repeat.
+function runBlock(writer: Writer, ruler: Ruler, run: Run): ProjectBlock {
+  const sound = run.isRest ? { name: 'music.rest' } : soundBlock(ruler);
   const value = fractionToText(run.value);
   const note = { name: 'music.note', slots: { value }, inside: { do: add(writer, sound) } };
   if (run.count === 1) return note;
   return { name: 'logic.repeat', slots: { times: run.count }, inside: { do: add(writer, note) } };
 }
 
-/** The one edit step "Save drum machine" applies: an action for each ruler, playing its drum in its rhythm. */
+// An instrument ruler's notes go inside a set-instrument, so they play on that instrument.
+function rulerBlocks(writer: Writer, ruler: Ruler): ProjectBlock[] {
+  const notes = runsOf(ruler.cells).map((run) => runBlock(writer, ruler, run));
+  if (isDrumRuler(ruler)) return notes;
+  const first = addChain(writer, notes);
+  const setInstrument = { name: 'music.set-instrument', slots: { instrument: ruler.sound } };
+  return [first === undefined ? setInstrument : { ...setInstrument, inside: { do: first } }];
+}
+
+/** The one edit step "Save drum machine" applies: an action for each ruler, playing its sound in its rhythm. */
 export function makeDrumMachineStep(
   project: Project,
   rulers: readonly Ruler[],
@@ -154,9 +170,9 @@ export function makeDrumMachineStep(
 ): EditStep {
   const writer = makeWriter(project);
   rulers.forEach((ruler, index) => {
-    const blocks = runsOf(ruler.cells).map((run) => runBlock(writer, ruler.drum, run));
-    const name = words.drumAction.replace('{drum}', ruler.drum);
-    addAction(writer, name, blocks, { x: at.x + index * GAP_BETWEEN_ACTIONS, y: at.y });
+    const name = words.drumAction.replace('{drum}', soundName(ruler));
+    const place = { x: at.x + index * GAP_BETWEEN_ACTIONS, y: at.y };
+    addAction(writer, name, rulerBlocks(writer, ruler), place);
   });
   return finish(writer, 'rhythm-maker.steps.saveDrumMachine');
 }

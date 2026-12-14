@@ -87,6 +87,8 @@
     "selectionDuplicated": "Se duplicaron los bloques seleccionados"
   },
   "window": {
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",
@@ -228,6 +230,10 @@
       "slowSpeed": {
         "label": "Velocidad lenta",
         "help": "Segundos de espera entre bloques cuando Lento está activado."
+      },
+      "serverAddress": {
+        "label": "Dirección del servidor",
+        "help": "La dirección web del servidor que usan algunos complementos. Déjala vacía para usar la dirección que trae la app, si tiene una."
       }
     },
     "project": {
@@ -396,6 +402,10 @@
           "keys": "Intro",
           "action": "Abrir el selector de una ranura, o tomar un bloque"
         },
+        "moveJustThis": {
+          "keys": "Mayús+Intro",
+          "action": "Tomar solo este bloque, sin los de debajo"
+        },
         "run": {
           "keys": "R",
           "action": "Ejecutar esta pila"
@@ -418,6 +428,7 @@
           "keys": "/",
           "action": "Buscar en las paletas"
         },
+        "searchAdd": { "keys": "Enter", "action": "En la búsqueda: añadir el primer resultado" },
         "pan": {
           "keys": "Alt+flechas",
           "action": "Mover la vista"
@@ -522,6 +533,8 @@
     "trash": "Papelera",
     "trashEmpty": "La papelera está vacía.",
     "restore": "Recuperar",
+    "restoreAll": "Recuperar todo",
+    "showStack": "Mostrar la pila {stack}",
     "emptyTrash": "Vaciar papelera",
     "emptyTrashAsk": "¿Borrar estos bloques para siempre?",
     "emptyTrashYes": "Sí, vaciarla",
@@ -545,6 +558,7 @@
     },
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar solo este bloque",
+    "takeOutJustThis": "Sacar solo este bloque",
     "copy": "Copiar",
     "delete": "Borrar",
     "addSlot": "Añadir {slot}",
@@ -571,6 +585,7 @@
       "move": "Mover bloques",
       "delete": "Borrar bloques",
       "restore": "Recuperar bloques",
+      "restoreAll": "Recuperar todos los bloques",
       "duplicate": "Duplicar bloques",
       "paste": "Pegar bloques",
       "tidy": "Ordenar",

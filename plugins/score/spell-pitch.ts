@@ -10,6 +10,7 @@ const LETTER_STEPS = [0, 2, 4, 5, 7, 9, 11];
 const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const FLAT_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 const SEMITONES_PER_OCTAVE = 12;
+const CENTS_PER_SEMITONE = 100;
 const A4_MIDI_NUMBER = 69;
 // MIDI numbers count from C in octave -1.
 const OCTAVE_OF_MIDI_ZERO = -1;
@@ -59,13 +60,24 @@ export function readPitchName(text: string): ScorePitch | undefined {
   return { step: base.letter, alter, octave: Number(match[2]) };
 }
 
-function midiNumberOf(pitch: ScorePitch): number {
+/** A written pitch's MIDI number, where middle C (C4) is 60. */
+export function midiNumberOf(pitch: ScorePitch): number {
   const step = LETTER_STEPS[LETTERS.indexOf(pitch.step)] ?? 0;
   return (pitch.octave - OCTAVE_OF_MIDI_ZERO) * SEMITONES_PER_OCTAVE + step + pitch.alter;
 }
 
+function exactMidiNumber(hz: number, a4: number): number {
+  return A4_MIDI_NUMBER + SEMITONES_PER_OCTAVE * Math.log2(hz / a4);
+}
+
 function nearestMidiNumber(hz: number, a4: number): number {
-  return Math.round(A4_MIDI_NUMBER + SEMITONES_PER_OCTAVE * Math.log2(hz / a4));
+  return Math.round(exactMidiNumber(hz, a4));
+}
+
+/** How many cents a pitch in hertz sounds above the nearest key, from -50 to 50. */
+export function centsOffKey(hz: number, a4: number): number {
+  const exact = exactMidiNumber(hz, a4);
+  return (exact - Math.round(exact)) * CENTS_PER_SEMITONE;
 }
 
 function spellMidiNumber(midiNumber: number, isFlat: boolean): ScorePitch {

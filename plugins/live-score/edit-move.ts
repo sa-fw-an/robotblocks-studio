@@ -29,6 +29,13 @@ const MOVE_BLOCKS: Record<TurtleMoved['kind'], { block: string; numbers: MoveNum
       { slot: 'y', field: 'y' },
     ],
   },
+  bezier: {
+    block: 'turtle.bezier',
+    numbers: [
+      { slot: 'x', field: 'x' },
+      { slot: 'y', field: 'y' },
+    ],
+  },
 };
 
 /** A move on the score: its turtle block and what kind of move it made. */

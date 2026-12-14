@@ -18,6 +18,8 @@ function makeToolWindow(openedFrom?: string) {
     openedFrom,
     mode: 'floating',
     saved: undefined,
+    savedWork: undefined,
+    saveWork: () => undefined,
     save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
@@ -87,6 +89,18 @@ test('marking a cell plays its pitch, and unmarking it plays nothing', async () 
   expect(record.notes).toHaveLength(1);
   expect(record.notes[0]).toMatchObject({ hz: 440, instrument: 'sound.electronic-synth' });
   expect(cell('la 4', 3).getAttribute('aria-pressed')).toBe('false');
+});
+
+test('a set-instrument in the tool block mouth is the instrument the preview plays', async () => {
+  const project = makeToolProject([
+    { name: 'music.set-instrument', slots: { instrument: 'sound.violin' } },
+    { name: 'music.pitch', slots: { pitch: { name: 'la', octave: 4 } } },
+  ]);
+  const { record } = await showPhraseMaker(project, false, 't1');
+
+  fireEvent.click(cell('la 4', 1));
+
+  expect(record.notes[0]).toMatchObject({ hz: 440, instrument: 'sound.violin' });
 });
 
 test('Play plays the marked cells column by column, drums as hits, and then turns back into Play', async () => {
