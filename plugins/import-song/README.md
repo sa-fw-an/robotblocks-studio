@@ -112,15 +112,15 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
     soft snare and snare roll as the snare (38), the closed hi-hat as the hi-hat (42), the high
     cow bell as the cow bell (56), the cup drum as the mid tom (47), the darbuka as the high tom
     (50), and the tom as the floor tom (41).
-- `drumOnStaff(step, octave, head)`: the kit sound at a place on a drum staff, by the standard drum
+- `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by the standard drum
   key the sheet music exporters write (pedal hi-hat D4 with a cross, kick F4, low tom B4, snare
   C5, clap C5 with a cross, high tom E5, cow bell E5 with a triangle, hi-hat G5 with a cross …).
   An empty head, or one the key doesn't use there, reads as the first sound there; an unused place
   plays the kick.
   - Sounds written at the same place with the same head come back as one: the heavy kick as the
     kick, the hard snare, soft snare and snare roll as the snare, the mid tom as the tom, the high
-    cow bell as the cow bell, and the closed and open hi-hats as the hi-hat. A percussion line's
-    sounds, all written on B4, come back as the low tom.
+    cow bell as the cow bell, and the closed and open hi-hats as the hi-hat. A one-line staff
+    skips the pedal hi-hat, low tom and high tom places, so its sounds on B4 come back as the kick.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest

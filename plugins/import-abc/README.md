@@ -69,7 +69,8 @@ The file is read as UTF-8 text, without any library.
 - **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
   by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,
   C5 snare, G5 hi-hat …). ABC has no note heads, so each place reads as its first sound in the
-  key: C5 is the snare, not the clap, and E5 the cow bell, not the high tom.
+  key: C5 is the snare, not the clap, and E5 the cow bell, not the high tom. A voice with
+  `stafflines=1`, a percussion line, doesn't read the pedal hi-hat, low tom or high tom places.
 - **Instruments** (`abc-midi.ts`): `%%MIDI program 40` (or `%%MIDI program 2 40`, its channel
   first) gives a voice its General MIDI program, 0 to 127 as abc2midi counts, played as our nearest
   instrument by the `import-song` service's `instrumentOf`. In the header, a `%%MIDI` line after a

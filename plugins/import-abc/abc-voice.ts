@@ -35,6 +35,7 @@ export type AbcBar = {
 export type AbcVoice = {
   name: string;
   isDrums: boolean;
+  isOneLineStaff: boolean;
   midi: VoiceMidi;
   signature: Signature;
   meter: Meter | 'none';
@@ -126,7 +127,8 @@ function soundNote(
   if (voice.isDrums) {
     const key = tools.writtenPitch(note.letter, 0, note.octave)?.key ?? 0;
     // ABC writes no note heads, so the head is left empty and the first sound at the place is read.
-    return { ...placed, key, drum: tools.drumOnStaff(note.letter, note.octave, '') };
+    const drum = tools.drumOnStaff(note.letter, note.octave, '', voice.isOneLineStaff);
+    return { ...placed, key, drum };
   }
   const written = tools.writtenPitch(note.letter, alter, note.octave);
   return written === undefined ? undefined : { ...placed, ...written };
