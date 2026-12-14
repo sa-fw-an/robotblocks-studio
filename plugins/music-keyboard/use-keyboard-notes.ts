@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { recordNotes } from './recording';
 import type { RecordedNote } from './recording';
@@ -22,7 +22,13 @@ export function useKeyboardNotes(
     toolWindow.setUnsavedWork(true);
   });
   const notes = [...kept, ...recordNotes(recorder.presses, bpm)];
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
     toolWindow.saveWork(notesToSave(notes));
   }, [kept, recorder.presses, bpm]);
   return {

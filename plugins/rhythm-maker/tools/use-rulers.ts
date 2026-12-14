@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BlockId, EditStep, PluginApi, Position, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler } from '../rulers';
@@ -46,7 +46,13 @@ function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
     const kept = toolWindow.savedWork ?? upgradeOldRulers(toolWindow.saved, toolWindow.openedFrom);
     return { rulers: restoreRulers(kept, setup), history: [] };
   });
+  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  const isOpening = useRef(true);
   useEffect(() => {
+    if (isOpening.current) {
+      isOpening.current = false;
+      return;
+    }
     toolWindow.saveWork(rulersToSave(state.rulers));
   }, [state.rulers]);
   return { state, setState };
