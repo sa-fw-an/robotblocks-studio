@@ -158,9 +158,11 @@ const BLOCK_KEY_ACTIONS: Record<
       startMove(state, { kind: 'blocks', top: focus.block, justThis: false });
     else enterSlot(state, focus.block, focus.slot);
   },
+  // On a slot, Shift Enter opens it, as Enter does.
   moveJustThis: (state, focus) => {
     if (focus.slot === undefined)
       startMove(state, { kind: 'blocks', top: focus.block, justThis: true });
+    else enterSlot(state, focus.block, focus.slot);
   },
   delete: (state, focus) => {
     if (focus.slot === undefined) deleteBlock(state, focus);
