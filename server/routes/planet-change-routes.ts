@@ -9,7 +9,7 @@ import {
   addReport,
   deleteProject,
   findOwnerKeyHash,
-  findVisibleProject,
+  isVisibleProject,
   setHidden,
   updateProject,
 } from './planet-store.ts';
@@ -49,7 +49,7 @@ function remove(parts: PlanetParts, request: RouteRequest): Reply {
 function report(parts: PlanetParts, request: RouteRequest): Reply {
   if (!parts.mayReport(request.callerAddress)) return TOO_MANY;
   const id = idOf(request);
-  if (findVisibleProject(parts.database, id) === undefined) return NOT_FOUND;
+  if (!isVisibleProject(parts.database, id)) return NOT_FOUND;
   const reports = addReport(parts.database, id, hashText(callerGroup(request.callerAddress)));
   if (reports >= HIDE_AFTER_REPORTS) setHidden(parts.database, id, true);
   return DONE;
