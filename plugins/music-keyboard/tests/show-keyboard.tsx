@@ -12,7 +12,7 @@ import { KeyboardView } from '../keyboard-view';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
-/** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played, and the keys it held and let go of. */
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played, the keys it held and let go of, and what its window kept. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
@@ -21,6 +21,7 @@ export type ToolRecord = {
   released: string[];
   hits: Omit<HitBooking, 'at'>[];
   unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -75,12 +76,12 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(record: ToolRecord): ToolWindow {
+function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
     openedFrom: 'tool1',
     mode: 'floating',
-    saved: undefined,
-    save: () => undefined,
+    saved,
+    save: (value) => record.kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -123,8 +124,13 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
   });
 }
 
-/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`. */
-export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90, key = F_MAJOR_KEY) {
+/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`, with what its window kept before. */
+export async function showKeyboard(
+  setup: FoundBlock[] = [],
+  bpm = 90,
+  key = F_MAJOR_KEY,
+  saved?: PlainValue,
+) {
   const record: ToolRecord = {
     applied: [],
     written: [],
@@ -133,8 +139,9 @@ export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90, key = F_M
     released: [],
     hits: [],
     unsavedWork: [],
+    kept: [],
   };
   const kernel = await startTool(setup, record, bpm, key);
-  render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
   return record;
 }

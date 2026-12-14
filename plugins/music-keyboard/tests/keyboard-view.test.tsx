@@ -289,3 +289,13 @@ test('the tempo box starts at the project tempo', async () => {
     '120',
   );
 });
+
+test('the recorded notes are kept: closing the keyboard and opening it again from its block brings them back', async () => {
+  const record = await showKeyboard();
+  pressAQuarterNote('do 4');
+  cleanup();
+
+  await showKeyboard([], 90, undefined, record.kept.at(-1));
+
+  expect(recordedNotes()).toEqual(['do 4 · 1/4']);
+});

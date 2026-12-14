@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { recordNotes } from './recording';
 import type { RecordedNote } from './recording';
+import { notesToSave, restoreNotes } from './saved-notes';
 import { useRecorder } from './use-recorder';
 
 /** A change to the note table, like splitting one note. */
@@ -14,12 +15,20 @@ export function useKeyboardNotes(
   bpm: number,
   instrument: string | undefined,
 ) {
-  const [kept, setKept] = useState<RecordedNote[]>([]);
+  // The window keeps the notes, one recording for each tool block in each project, so opening it again brings them back.
+  const [place] = useState(() => ({
+    project: api.program.read().id,
+    from: toolWindow.openedFrom ?? '',
+  }));
+  const [kept, setKept] = useState<RecordedNote[]>(() => restoreNotes(toolWindow.saved, place));
   // Told from the press itself, not an effect: the App hands over a new toolWindow each time it draws.
   const recorder = useRecorder(api, instrument, () => {
     toolWindow.setUnsavedWork(true);
   });
   const notes = [...kept, ...recordNotes(recorder.presses, bpm)];
+  useEffect(() => {
+    toolWindow.save(notesToSave(toolWindow.saved, place, notes));
+  }, [kept, recorder.presses, bpm]);
   return {
     recorder,
     notes,
