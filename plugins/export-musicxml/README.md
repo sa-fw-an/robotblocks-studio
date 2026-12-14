@@ -6,6 +6,7 @@ notation programs like MuseScore open as sheet music.
 ## What the file holds
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
+- The meter as a bar holds it: 2 beats of 3/8 is written 6/8.
 - A MusicXML 4.0 partwise score: one `<part>` for each part of the score, named after its thread.
 - The first bar of each part sets the divisions, key, time signature and clef; the first part also
   sets the tempo. The last bar ends with a final bar line.

@@ -89,8 +89,9 @@ function keyText(key: ScoreKey): string {
   return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${lilypondMode(key.mode)}`;
 }
 
+// A bar of 2 beats of 3/8 is written 6/8.
 function meterText(meter: ScoreMeter): string {
-  return `\\time ${String(meter.beatsPerBar)}/${String(meter.beatValue.bottom)}`;
+  return `\\time ${String(meter.beatsPerBar * meter.beatValue.top)}/${String(meter.beatValue.bottom)}`;
 }
 
 // LilyPond only takes a whole number of beats per minute.

@@ -6,6 +6,7 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
 ## What the file holds
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
+- The meter as a bar holds it: 2 beats of 3/8 is written 6/8.
 - A header with the project title, then one music block for each part of the score: clef, key,
   time signature, then one bar per line, each ending in a `|` bar check.
 - Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
