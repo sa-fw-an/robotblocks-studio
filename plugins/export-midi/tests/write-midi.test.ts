@@ -92,6 +92,14 @@ test('drums play on channel 10 with the drum keys they are given, like the snare
   ]);
 });
 
+test('each track starts with the name of its thread from its Start block; a thread with none has no name', () => {
+  const started = (name: string) => message('run.threadStarted', 0, { stack: 's', name });
+  const file = readWritten([note(), note({ thread: 2 })], [started('Tune'), started('')]);
+
+  expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xff, 0x03, 4, 84, 117, 110, 101] });
+  expect(file.tracks[2]?.[0]?.bytes[0]).toBe(0xc1);
+});
+
 test('each thread and instrument is its own track, on its own channel', () => {
   const file = readWritten([
     note(),

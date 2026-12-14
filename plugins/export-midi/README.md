@@ -14,7 +14,8 @@ music programs. It is written by our own small code, with no library.
 - Keys come from the project's music key setting and the render's `music.keyChanged` messages,
   as key signatures in the first track. The score service gives each key's sharps or flats.
   MIDI knows only major and minor, so another mode keeps its signature and is called major.
-- Each channel of the sound service (one thread playing one instrument) is one track. Tuned
+- Each channel of the sound service (one thread playing one instrument) is one track,
+  named after its thread's Start block (a meta track name event, in UTF-8). Tuned
   tracks get MIDI channels 1 to 9 and 11 to 16 in turn, sharing them after 15 tracks. Hits play
   on the drum channel, 10.
 - Each instrument plays as a General MIDI program, from the table in `general-midi.ts`. Each drum
