@@ -25,23 +25,18 @@ export function findHarmonyServices(api: PluginApi): HarmonyServices | undefined
   return { pitches, key, modes };
 }
 
-// The field comes from another plugin, so each hertz is checked before it is used.
-function hertzList(field: PlainValue | undefined): number[] {
+// The field comes from another plugin, so each pitch is checked before it is used.
+function semitonesList(field: PlainValue | undefined): number[] {
   if (!isList(field)) return [];
-  return field.filter((hertz): hertz is number => typeof hertz === 'number' && hertz > 0);
+  return field.filter((semitones): semitones is number => Number.isInteger(semitones));
 }
 
 /** Every pitch any thread sounds now, as a voice named by its thread and its place in that thread's note. */
-export function listVoices(
-  threads: readonly ThreadStatus[],
-  pitches: MusicPitchesService,
-): Voice[] {
-  // Rounding to the nearest semitone names a pitch in any temperament by its nearest equal-tempered one.
-  const hertzOfC0 = pitches.hertzOfSemitones(0);
+export function listVoices(threads: readonly ThreadStatus[]): Voice[] {
   return threads.flatMap((thread) =>
-    hertzList(thread.fields['music.soundingHertz']).map((hertz, index) => ({
+    semitonesList(thread.fields['music.soundingSemitones']).map((semitones, index) => ({
       voice: `${thread.id}.${index}`,
-      semitones: Math.round(SEMITONES_PER_OCTAVE * Math.log2(hertz / hertzOfC0)),
+      semitones,
     })),
   );
 }
