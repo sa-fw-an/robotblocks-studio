@@ -19,7 +19,8 @@ value the blocks inside the status block pick.
   `music.whole-notes-played`, `music.current-meter`, `music.tempo` and `music.key` show music's
   fields. A value block shows the status field of its own full name, so any plugin can add one.
   Changes to these blocks show at once, even while the tool is open.
-- With none picked, the columns are every field any running thread shows, like `music.tempo`.
+- With none picked, the columns are every field any running thread shows, like `music.tempo`,
+  but `music.soundingHertz`, which only the Harmony row reads.
 - Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts`:
   music lists its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
   name key. The plugin has words for these fields; any other field shows its short name.

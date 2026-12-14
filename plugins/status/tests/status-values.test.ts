@@ -42,3 +42,18 @@ test('the columns are every field any thread shows, in the order they first appe
 test('a whole-number fraction, like a variable counted up by change-by, shows as the number', () => {
   expect(valueText({ top: 4, bottom: 1 }, YES_NO)).toBe('4');
 });
+
+test('the sounding hertz, which only the Harmony row reads, are no column', () => {
+  const threads: ThreadStatus[] = [
+    {
+      id: 1,
+      name: 'a',
+      stack: 's1',
+      home: 's1',
+      time: 0,
+      fields: { 'music.tempo': 90, 'music.soundingHertz': [392] },
+    },
+  ];
+
+  expect(listFields(threads)).toEqual(['music.tempo']);
+});

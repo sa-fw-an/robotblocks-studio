@@ -19,8 +19,7 @@
       "instrument": "Instrumento",
       "volume": "Volumen",
       "wholeNotesPlayed": "Redondas tocadas",
-      "lastPitch": "Última altura",
-      "soundingHertz": "Sonando (Hz)"
+      "lastPitch": "Última altura"
     },
     "turtle": {
       "x": "x",

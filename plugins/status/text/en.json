@@ -19,8 +19,7 @@
       "instrument": "Instrument",
       "volume": "Volume",
       "wholeNotesPlayed": "Whole notes played",
-      "lastPitch": "Last pitch",
-      "soundingHertz": "Sounding (Hz)"
+      "lastPitch": "Last pitch"
     },
     "turtle": {
       "x": "x",
