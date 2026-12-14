@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+# Type-aware lint needs more than Node's default 2 GB on the runner.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
   commits:
     if: github.event_name == 'pull_request'
