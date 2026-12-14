@@ -50,13 +50,17 @@ export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Sig
   return signal;
 }
 
-// The Status tool reads what each thread sounds at this moment, so the pitches are cleared when the note ends.
+// The Status tool reads what each thread sounds at this moment, and what it sounded right before this note.
 function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   const a4 = player.settings.read(A4_SETTING);
-  thread.soundingSemitones = note.pitches.map((sounding) => semitoneFromHertz(sounding.hz, a4));
+  const semitones = note.pitches.map((pitch) => semitoneFromHertz(pitch.hz, a4));
+  const last = thread.lastSounded;
+  const before = last !== null && last.end === note.start ? last.semitones : [];
+  thread.sounding = { semitones, since: note.start, before };
   yield* waitThroughNote(player.ctx, note);
-  thread.soundingSemitones = [];
+  thread.sounding = null;
+  thread.lastSounded = { semitones, end: note.end };
 }
 
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.

@@ -15,6 +15,10 @@ export type Meter = { beatsPerBar: number; beatValue: Fraction };
  * and the semitones the Holders around that block raise its written pitch (null when not one even shift). */
 type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number | null };
 
+/** A note sounding now: each pitch as its nearest semitone above C0, the run time it started, and the pitches
+ * this thread sounded just before it (none after a gap), so the Harmony row compares one chord with the one before. */
+export type Sounding = { semitones: number[]; since: number; before: number[] };
+
 /** One drum ready to play, by instrument name, and the block that gave it. */
 type SoundingDrum = { drum: string; block: BlockId };
 
@@ -157,8 +161,10 @@ export type MusicThreadMemory = {
   writtenBeforeLast: PitchValue | null;
   // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
-  // Each pitch of the note sounding now as its nearest semitone above C0, empty between notes, for the Status tool's Harmony row.
-  soundingSemitones: number[];
+  // The note sounding now, null between notes, for the Status tool's Harmony row.
+  sounding: Sounding | null;
+  // The pitches of the last note that sounded and the run time it ended, so the next note knows what came before it.
+  lastSounded: { semitones: number[]; end: number } | null;
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
   lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead.
@@ -245,7 +251,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     lastWrittenPitch: null,
     writtenBeforeLast: null,
     lastNotePitches: [],
-    soundingSemitones: [],
+    sounding: null,
+    lastSounded: null,
     lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
@@ -296,7 +303,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'volume',
     'wholeNotesPlayed',
     'lastPitch',
-    'soundingSemitones',
+    'sounding',
   ],
 };
 

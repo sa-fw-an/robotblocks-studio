@@ -30,7 +30,7 @@ export function valueText(value: PlainValue, yesNo: { yes: string; no: string })
 }
 
 // The Harmony row reads these, so the table leaves them out of its columns.
-const HARMONY_ONLY_FIELDS = ['music.soundingSemitones'];
+const HARMONY_ONLY_FIELDS = ['music.sounding'];
 
 /** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear, but those only the Harmony row reads. */
 export function listFields(threads: readonly ThreadStatus[]): string[] {
