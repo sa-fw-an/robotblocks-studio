@@ -31,3 +31,8 @@ export function makeAiRoute(
     return { status: 502, body: { error: answer.problem } };
   };
 }
+
+/** The reply of a tool that shows the model's words as they are: `{ answer }`. */
+export function replyWithAnswer(text: string): Reply {
+  return { status: 200, body: { answer: text } };
+}

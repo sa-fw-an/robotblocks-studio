@@ -1,0 +1,34 @@
+{
+  "title": "Herramientas de IA",
+  "description": "Pide una pista a una IA cuando tu programa falla. Necesita el servidor compartido con su parte de IA preparada.",
+  "tools": {
+    "debugger": "Depurador IA"
+  },
+  "debugger": {
+    "label": "depurador IA",
+    "help": "Haz clic para abrir el Depurador IA: pregunta por qué falla tu programa y recibe una pista que lo explica."
+  },
+  "debug": {
+    "noError": "Ningún bloque ha fallado desde que pulsaste Reproducir. Aun así puedes preguntar por tu programa.",
+    "hasError": "Un bloque falló la última vez que pulsaste Reproducir. La IA ve cuál.",
+    "question": "¿Qué quieres saber?",
+    "example": "¿Por qué no suena mi melodía?",
+    "ask": "Pedir una pista",
+    "answered": "Aquí tienes una pista. Pruébala y pulsa Reproducir otra vez."
+  },
+  "status": {
+    "checking": "Comprobando el servidor…",
+    "asking": "Pensando…"
+  },
+  "problems": {
+    "noAnswer": "El servidor no respondió. Comprueba que está en marcha y vuelve a intentarlo.",
+    "tooMany": "Han sido muchas preguntas. Espera un minuto y vuelve a preguntar.",
+    "badRequest": "La pregunta era demasiado larga o estaba vacía. Acórtala y vuelve a intentarlo.",
+    "badKey": "La IA no está bien preparada: la clave del servidor es incorrecta. Pregunta a quien lleva el servidor.",
+    "modelNotFound": "La IA no está bien preparada: el servidor nombra un modelo que no existe. Pregunta a quien lleva el servidor.",
+    "providerBusy": "La IA está ocupada ahora. Espera un minuto y vuelve a preguntar.",
+    "refused": "La IA no aceptó la pregunta. Prueba a preguntarlo con otras palabras.",
+    "providerDown": "La IA no responde ahora. Inténtalo más tarde.",
+    "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez."
+  }
+}
