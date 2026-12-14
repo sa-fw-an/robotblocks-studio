@@ -15,7 +15,7 @@ function musicFor(world: FakeWorld) {
   return makeMusicService(makeFakeApi({ sound: world.sound }).api);
 }
 
-function runToEnd(run: MayPause<void>): void {
+function runToEnd(run: MayPause<unknown>): void {
   for (;;) {
     if (run.next().done === true) return;
   }
@@ -69,6 +69,33 @@ test('set drum for pitches makes every pitch play that drum, and gives back the 
 
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick' }]);
   expect(world.sound.notes).toMatchObject([{ at: 2 / 3 }]);
+});
+
+test('a pitch mapped to a drum plays that drum from then on, and the mapping plays nothing itself', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }]), mouthOf([pitch, { pitch: SOL_4 }])],
+  });
+
+  runToEnd(musicFor(world).mapPitchesToDrum(world.ctx, 'drums.kick'));
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.notes).toEqual([]);
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick', at: 0 }]);
+});
+
+test('a pitch not mapped to a drum still plays as a pitch', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: { name: 'la', octave: 4 } }]),
+    ],
+  });
+
+  runToEnd(musicFor(world).mapPitchesToDrum(world.ctx, 'drums.kick'));
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.hits).toEqual([]);
+  expect(world.sound.notes).toHaveLength(1);
 });
 
 test('a drum volume makes that drum play at its own volume, and leaves other drums at the note volume', () => {

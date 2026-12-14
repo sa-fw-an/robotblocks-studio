@@ -171,6 +171,8 @@ export type MusicThreadMemory = {
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
   drumVolumes: Record<string, number>;
+  // From the drums plugin's `map-pitch-to-drum`: a pitch named here, by its semitone, plays this drum from then on.
+  drumOfPitch: Record<string, string>;
   // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
   instrumentVolumes: Record<string, number>;
   // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as one list.
@@ -256,6 +258,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
+    drumOfPitch: {},
     instrumentVolumes: {},
     instrumentsInUse: [],
     pan: 0,

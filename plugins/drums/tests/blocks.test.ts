@@ -4,6 +4,7 @@ import playDrum from '../blocks/play-drum';
 import playEffect from '../blocks/play-effect';
 import playNoise from '../blocks/play-noise';
 import setDrum from '../blocks/set-drum';
+import mapPitchToDrum from '../blocks/map-pitch-to-drum';
 import setDrumVolume from '../blocks/set-drum-volume';
 import { FakeFailure, makeFakeThread, runBlock } from './fakes';
 
@@ -55,6 +56,14 @@ test('a set-drum inside another set-drum puts back the outer drum when it ends',
   runBlock(setDrum, thread, { drum: 'tom' });
 
   expect(thread.happened.at(-1)).toBe('pitches play drums.kick');
+});
+
+test('map-pitch-to-drum asks music to map the pitches in its mouth to that drum', () => {
+  const thread = makeFakeThread();
+
+  runBlock(mapPitchToDrum, thread, { drum: 'kick' });
+
+  expect(thread.happened).toEqual(['map pitches to drums.kick', 'mouth do']);
 });
 
 test('set-drum passes on a signal from its mouth, like a break', () => {

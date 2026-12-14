@@ -61,3 +61,27 @@ test.each([
   expect(project.blocks.b3?.slots).toEqual({ drum });
   expect(reportLines).toEqual([]);
 });
+
+test('map pitch to drum comes in with its drum and the pitch inside it', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'mapdrum', 0, 0, [0, 2, 3, 6]],
+    [2, ['drumname', { value: 'kick drum' }], 0, 0, [1]],
+    [3, 'pitch', 0, 0, [1, 4, 5, null]],
+    [4, ['solfege', { value: 'sol' }], 0, 0, [3]],
+    [5, ['number', { value: 4 }], 0, 0, [3]],
+    [6, 'hidden', 0, 0, [1, null]],
+  ];
+
+  const { project } = await openAsProject('map.tb', JSON.stringify(blocks));
+
+  const mapped = Object.values(project.blocks).find(
+    (block) => block.name === 'drums.map-pitch-to-drum',
+  );
+  expect(mapped?.slots).toEqual({ drum: 'kick' });
+  const inside = project.blocks[mapped?.inside?.do ?? ''];
+  expect(inside).toMatchObject({
+    name: 'music.pitch',
+    slots: { pitch: { name: 'sol', octave: 4 } },
+  });
+});

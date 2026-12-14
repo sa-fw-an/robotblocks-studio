@@ -72,7 +72,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 ## Services it gives
 
-- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`); lets media's `speak` keep quiet in a stack Mute or Solo silences (`isSilent`). Types in `services.ts`.
+- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, map pitches to a drum for the rest of the thread (`mapPitchesToDrum`: the pitches in the block's mouth are collected, not played, and kept by semitone in the thread's memory, so each later pitch on one of them plays the drum unless a `set-drum` is around it), and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`); lets media's `speak` keep quiet in a stack Mute or Solo silences (`isSilent`). Types in `services.ts`.
 - `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament and its octave (two project settings) with `setSetting` changes in its own edit step. The octave's change is only made when it changes.
 - `music.pitches`: reads a pitch saved in a tool's blocks, like `sol 4`, `fa#` or `Bb`, as semitones above C0 (fixed do), and gives the hertz a tool previews it at (equal temperament, A4 at 440 Hz). Every tool reads pitch names this one way.
 - `music.modes`: lists the modes, by music's names, with the semitones above the tonic of each note, so the Mode wheel loads the same modes `set-key` knows.

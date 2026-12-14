@@ -15,7 +15,7 @@ test('main.ts lists every block file, each under its own file name', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
 });
 
-test('the Drum palette has the first-release blocks, the drum value, then play-noise and set-drum-volume', () => {
+test('the Drum palette has the first-release blocks, the drum value, then play-noise, set-drum-volume and map-pitch-to-drum', () => {
   expect(blocks.map((block) => [block.name, block.shape, block.palette])).toEqual([
     ['play-drum', 'command', 'drum'],
     ['fixed-drum', 'value', 'drum'],
@@ -23,6 +23,7 @@ test('the Drum palette has the first-release blocks, the drum value, then play-n
     ['play-effect', 'command', 'drum'],
     ['play-noise', 'command', 'drum'],
     ['set-drum-volume', 'command', 'drum'],
+    ['map-pitch-to-drum', 'holder', 'drum'],
   ]);
 });
 
@@ -40,7 +41,7 @@ test('every drums.drum slot starts on a kit sound', () => {
   const slots = blocks.flatMap((block) => Object.values(block.slots ?? {}));
   const drumSlots = slots.filter((slot) => slot.type === 'drums.drum');
 
-  expect(drumSlots).toHaveLength(5);
+  expect(drumSlots).toHaveLength(6);
   for (const slot of drumSlots) expect(KIT.map((sound) => sound.id)).toContain(slot.default);
 });
 
