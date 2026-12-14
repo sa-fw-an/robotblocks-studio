@@ -14,14 +14,17 @@ they work offline.
 
 ## How it works
 
-- Each save point is a copy of the whole project plus the bytes of its pictures and sounds
-  (`make-save-point.ts`). The bytes go with it because the app deletes stored files no project
-  uses each time it starts.
-- Save points live in their own IndexedDB database, apart from the app's projects, with one
-  entry per project id (`save-point-database.ts`). A copy of the app in another folder of the
-  same site has its own.
-- A project keeps at most `MAX_SAVE_POINTS` (50). A new one past the limit drops the oldest
-  (`save-point.ts`).
+- Each save point is a copy of the whole project (`make-save-point.ts`). The bytes of its
+  pictures and sounds are kept too, because the app deletes stored files no project uses each
+  time it starts.
+- Save points live in their own IndexedDB database, apart from the app's projects
+  (`save-point-database.ts`). Each save point is one record, found by its project's id. File
+  bytes are kept once each, by hash, in a second store that all save points share; bytes no save
+  point uses any more are deleted. The list never reads file bytes: only a restore does.
+- Each change (make, rename, delete) is one transaction that reads what the browser has now, so
+  two tabs or two quick clicks never undo each other.
+- A project keeps at most `MAX_SAVE_POINTS` (50). A new one past the limit drops the oldest.
+  A copy of the app in another folder of the same site has its own database.
 - Restore is one edit step: it takes every stack, block and file out, sets the plugin data and
   settings that differ, and puts the saved stacks, blocks and files in (`restore-step.ts`). So one
   Undo brings back the work from before it. The title stays as it is.

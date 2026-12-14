@@ -1,6 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import { makeSavePoint } from './make-save-point';
-import { withNewName, withNewSavePoint, withoutSavePoint } from './save-point';
+import { restoreSavePoint } from './restore-save-point';
 import type { SavePoint } from './save-point';
 import { openSavePointStorage } from './save-point-database';
 import type { SavePointStorage } from './save-point-database';
@@ -45,7 +45,7 @@ export async function loadSavePoints(state: SavePointsState): Promise<void> {
   const projectId = state.api.program.read().id;
   show(state, { status: 'loading', projectId, savePoints: [] });
   try {
-    const savePoints = await (await openStorage(state)).read(projectId);
+    const savePoints = await (await openStorage(state)).list(projectId);
     // Another project may have opened while this one's list was read.
     if (state.shown.projectId === projectId)
       show(state, { status: 'ready', projectId, savePoints });
@@ -54,31 +54,34 @@ export async function loadSavePoints(state: SavePointsState): Promise<void> {
   }
 }
 
-// The list is changed as the browser has it now, not as the tool last showed it, and kept with the project it belongs to.
-async function changeList(
-  state: SavePointsState,
-  projectId: string,
-  makeList: (savePoints: readonly SavePoint[]) => SavePoint[],
-): Promise<void> {
-  const savePoints = await (await openStorage(state)).change(projectId, makeList);
-  // Another project may have opened meanwhile: its own list stays on show.
+// Shows the list a change gave back, unless another project opened meanwhile: its own list stays on show.
+function showChanged(state: SavePointsState, projectId: string, savePoints: SavePoint[]): void {
   if (state.shown.projectId === projectId) show(state, { status: 'ready', projectId, savePoints });
 }
 
 /** Keeps the project as it is now as a new save point, first in its project's list. */
 export async function addSavePoint(state: SavePointsState, name: string): Promise<void> {
-  const added = await makeSavePoint(state.api, name, new Date());
-  await changeList(state, added.project.id, (savePoints) => withNewSavePoint(savePoints, added));
+  const { savePoint, files } = await makeSavePoint(state.api, name, new Date());
+  const savePoints = await (await openStorage(state)).add(savePoint, files);
+  showChanged(state, savePoint.project.id, savePoints);
 }
 
-export function renameSavePoint(state: SavePointsState, id: string, name: string): Promise<void> {
+export async function renameSavePoint(state: SavePointsState, id: string, name: string) {
   const { projectId } = state.shown;
-  return changeList(state, projectId, (savePoints) => withNewName(savePoints, id, name));
+  const savePoints = await (await openStorage(state)).rename(projectId, id, name);
+  showChanged(state, projectId, savePoints);
 }
 
-export function deleteSavePoint(state: SavePointsState, id: string): Promise<void> {
+export async function deleteSavePoint(state: SavePointsState, id: string): Promise<void> {
   const { projectId } = state.shown;
-  return changeList(state, projectId, (savePoints) => withoutSavePoint(savePoints, id));
+  const savePoints = await (await openStorage(state)).remove(projectId, id);
+  showChanged(state, projectId, savePoints);
+}
+
+/** Reads the save point's file bytes, which the list leaves out, and restores it. Gives back false when it is from older plugins. */
+export async function restoreFrom(state: SavePointsState, savePoint: SavePoint): Promise<boolean> {
+  const files = await (await openStorage(state)).readFiles(savePoint);
+  return restoreSavePoint(state.api, savePoint, files);
 }
 
 /** Calls `listener` whenever the shown save points change. Gives back a function that stops it. */

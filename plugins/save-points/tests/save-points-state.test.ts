@@ -50,7 +50,7 @@ async function startSavePoints() {
 }
 
 async function namesStoredFor(projectId: string): Promise<string[]> {
-  const savePoints = await (await openSavePointStorage()).read(projectId);
+  const savePoints = await (await openSavePointStorage()).list(projectId);
   return savePoints.map((savePoint) => savePoint.name);
 }
 
