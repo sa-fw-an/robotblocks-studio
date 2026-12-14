@@ -14,7 +14,8 @@ export default definePlugin({
       mimeType: 'application/vnd.recordare.musicxml+xml',
       async run(project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-        return writeMusicXml(ctx.api.services.get<ScoreService>('score').read(project, render));
+        const scoreService = ctx.api.services.get<ScoreService>('score');
+        return writeMusicXml(scoreService.read(project, render), scoreService.meterNumbers);
       },
     },
   ],

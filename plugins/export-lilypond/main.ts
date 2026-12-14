@@ -14,7 +14,8 @@ export default definePlugin({
       mimeType: 'text/x-lilypond',
       async run(project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-        return writeLilypond(ctx.api.services.get<ScoreService>('score').read(project, render));
+        const scoreService = ctx.api.services.get<ScoreService>('score');
+        return writeLilypond(scoreService.read(project, render), scoreService.meterNumbers);
       },
     },
   ],

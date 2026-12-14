@@ -43,7 +43,8 @@ export default definePlugin({
         const score = ctx.api.services.get<ScoreService>('score');
         const keys = keyChangesIn(project, render.messages, score);
         const drumKeyOf = (instrument: string) => score.placeDrum(instrument).midiKey;
-        return writeMidi(render, startTimingOf(project), keys, drumKeyOf);
+        const fromScore = { keys, drumKeyOf, meterNumbers: score.meterNumbers };
+        return writeMidi(render, startTimingOf(project), fromScore);
       },
     },
   ],
