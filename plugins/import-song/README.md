@@ -62,7 +62,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 - **Ties first:** a tied note and the note of its key that starts as it ends become one long note,
   before anything else, so a tie across a bar line or a repeat is held once, and only the tied
-  pitch of a chord is joined. A tie into no note is dropped, and its note stays as it is.
+  pitch of a chord is joined; it is staccato when any note joined is. A tie into no note is dropped.
 - **One Start stack for each voice of each part**, so all play together at Play. Most parts have
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
   Every voice starts at the start of the song, with every tempo, meter and key change at its time,
