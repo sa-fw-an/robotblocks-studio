@@ -5,8 +5,8 @@ type SwitchState = {
   isMatched: boolean;
 };
 
-/** One action call: the action's top block and the inputs it was given. */
-export type ActionCall = { action: BlockId; inputs: Value[] };
+/** One action call: the action's top block, its inputs, and the stack depth its blocks run at. */
+export type ActionCall = { action: BlockId; inputs: Value[]; depth: number };
 
 type LogicThreadMemory = {
   // "Just for this thread" variables, by name key.

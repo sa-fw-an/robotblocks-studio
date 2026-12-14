@@ -148,7 +148,7 @@ function memoryParts(
 function stackParts(
   record: FakeRecord,
   setup: FakeSetup,
-): Pick<BlockCtx, 'trigger' | 'findStacks' | 'runStack' | 'isLastBlockOf'> {
+): Pick<BlockCtx, 'trigger' | 'findStacks' | 'runStack' | 'isLastBlockOf' | 'stackDepth'> {
   return {
     trigger: (name, data) => {
       record.triggered.push({ name, data });
@@ -162,6 +162,7 @@ function stackParts(
     },
     // The fake runs no real stacks, so no block ends one.
     isLastBlockOf: () => false,
+    stackDepth: 0,
   };
 }
 

@@ -112,6 +112,7 @@ export function makeBlockCtx(
     waitForThreads: (ids) => waitForThreads(state, ids),
     random: () => state.random(),
     block: place.id,
+    stackDepth: thread.calledFrom.length,
     // That thread's memory was made from this same memory.ts, which is what gives it its type.
     memoryOf: <Memory extends PlainObject>(id: ThreadId, definition: PluginMemory<Memory>) => {
       const other = state.threads.get(id);
