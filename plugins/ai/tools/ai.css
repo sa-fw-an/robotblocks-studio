@@ -1,0 +1,70 @@
+/* The AI tools. Colours come only from the theme's CSS variables. */
+
+.ai p {
+  margin: 0;
+}
+
+.ai-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ai-answer {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.ai-answer ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* A form inside a tool's column: its own gap, but no second padding. */
+.ai-form {
+  padding: 0;
+}
+
+/* The tune in ABC notation: plain text that keeps its lines, scrolling when it is wide. */
+.ai-tune {
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  white-space: pre;
+}
+
+.ai-tune:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 1px;
+}
+
+.ai-talk {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-talk:empty {
+  display: none;
+}
+
+/* The learner's answers sit at the end of the line, the mentor's at the start. */
+.ai-message[data-role='learner'] {
+  margin-inline-start: 2rem;
+}
+
+.ai-message[data-role='mentor'] {
+  margin-inline-end: 2rem;
+}
+
+.ai h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

@@ -17,6 +17,16 @@ const DRUM_IDS: Record<string, string> = {
   'tom tom': 'tom',
   'floor tom tom': 'floor-tom',
   'japanese drum': 'taiko',
+  'snare hard': 'hard-snare',
+  'snare soft': 'soft-snare',
+  'snare roll': 'snare-roll',
+  'tom hi': 'high-tom',
+  'tom mid': 'mid-tom',
+  'tom lo': 'low-tom',
+  'cymbal closed': 'closed-hi-hat',
+  'cymbal open': 'open-hi-hat',
+  'cymbal pedal': 'pedal-hi-hat',
+  'sonic cowbell': 'high-cow-bell',
 };
 
 // The old noise blocks save their noise by its sound's name, not its words.

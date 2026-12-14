@@ -10,6 +10,12 @@ const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 
 /** The bars each file's repeats were handed over as, for the tests of repeat signs. */
 export const handedBars: BarRepeat[][] = [];
 
+// In the stand-ins, p and f are the only dynamics marks.
+const MARK_VOLUMES = new Map([
+  ['p', 30],
+  ['f', 65],
+]);
+
 // A plugin's tests may not use another plugin's code, so these stand in for import-song's:
 // a pitch is named by its letter, signs and octave; drums and programs by their numbers; bars play once each.
 const TOOLS: ReaderTools = {
@@ -30,6 +36,7 @@ const TOOLS: ReaderTools = {
       if (isSlashed) return CRUSHED;
       return length ?? multiplyFractions(main, makeFraction(1, 2 * written.length));
     }),
+  volumeOf: (mark) => MARK_VOLUMES.get(mark),
 };
 
 /** What the reader makes of a file's bytes. */
@@ -46,13 +53,23 @@ export function readSong(text: string): NamedSong {
   return song;
 }
 
-function describe(note: ImportedNote): string {
-  const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
-  const tie = note.isTiedToNext === true ? ' tied' : '';
-  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}`;
+// The marks after a note's length, like ` tied staccato volume 30`.
+function marksOf(note: ImportedNote): string {
+  return [
+    note.isTiedToNext === true ? ' tied' : '',
+    note.isStaccato === true ? ' staccato' : '',
+    note.isAccented === true ? ' accent' : '',
+    note.hairpin === undefined ? '' : ` ${note.hairpin}`,
+    note.volume === undefined ? '' : ` volume ${String(note.volume)}`,
+  ].join('');
 }
 
-/** Each note of a part, as "pitch start length", in whole notes. */
+function describe(note: ImportedNote): string {
+  const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
+  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${marksOf(note)}`;
+}
+
+/** Each note of a part, as "pitch start length", in whole notes, then its tie, staccato, accent, hairpin and volume. */
 export function notesOf(text: string, part = 0): string[] {
   return (readSong(text).song.parts[part]?.notes ?? []).map(describe);
 }

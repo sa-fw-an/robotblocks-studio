@@ -34,6 +34,9 @@ test.each([
   },
   { fixture: 'plugins/music/uses-node.ts', rule: 'plugin-uses-only-allowed-libraries' },
   { fixture: 'plugins/cycle/first.ts', rule: 'no-circular' },
+  { fixture: 'server/uses-library.ts', rule: 'server-uses-only-node-built-ins' },
+  { fixture: 'server/uses-plugin.ts', rule: 'server-imports-no-app-code' },
+  { fixture: 'base/kernel/uses-server.ts', rule: 'nothing-imports-server' },
 ])('$fixture breaks $rule', async ({ fixture, rule }) => {
   expect(await findBrokenRules(fixture)).toContain(rule);
 });
@@ -48,4 +51,8 @@ test("a plugin's tests may use test libraries", async () => {
 
 test("a plugin's tests may use the Kernel", async () => {
   expect(await findBrokenRules('plugins/music/tests/uses-kernel.test.ts')).toEqual([]);
+});
+
+test("the server may use Node's built-in parts", async () => {
+  expect(await findBrokenRules('server/uses-node.ts')).toEqual([]);
 });

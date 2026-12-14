@@ -29,9 +29,12 @@ export function valueText(value: PlainValue, yesNo: { yes: string; no: string })
   return parts.length === 0 ? NO_VALUE : parts.join(' ');
 }
 
-/** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear. */
+// The Harmony row reads these, so the table leaves them out of its columns.
+const HARMONY_ONLY_FIELDS = ['music.sounding'];
+
+/** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear, but those only the Harmony row reads. */
 export function listFields(threads: readonly ThreadStatus[]): string[] {
   const fields = new Set<string>();
   for (const thread of threads) for (const field of Object.keys(thread.fields)) fields.add(field);
-  return [...fields];
+  return [...fields].filter((field) => !HARMONY_ONLY_FIELDS.includes(field));
 }
