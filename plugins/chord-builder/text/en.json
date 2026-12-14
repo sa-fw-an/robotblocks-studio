@@ -9,12 +9,13 @@
     "slots": {
       "bars": "bars"
     },
-    "help": "Click to open the Chord builder, with this many bars of 4 beats. A set key block inside picks the key it starts in."
+    "help": "Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
   },
   "play": "Play",
   "stop": "Stop",
   "clear": "Clear",
   "makeBlocks": "Make blocks",
+  "beatsPerBar": "Beats in a bar",
   "key": "Key",
   "keys": {
     "major": {
