@@ -1,4 +1,5 @@
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
+import type { ChangedMessage } from '@rbs/program';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { ProjectSource } from '../project-source';
@@ -22,8 +23,13 @@ export type TrashItem = {
   deletedAt: number;
 };
 
+// A restored item and the top block its restore added, so undoing the restore can put the item back.
+type Restored = { top: BlockId; item: TrashItem };
+
 type TrashState = {
   items: TrashItem[];
+  // Restores made since the project opened. Not kept: undo only reaches this visit's steps.
+  restored: Restored[];
   // The project this trash belongs to; undefined while its kept trash is still loading.
   projectId?: string;
 };
@@ -39,7 +45,7 @@ async function loadTrash(
   viewStates: ViewStates,
 ): Promise<void> {
   const projectId = source.read().id;
-  trash.setState({ items: [], projectId: undefined });
+  trash.setState({ items: [], restored: [], projectId: undefined });
   const kept = await readKeptTrash(viewStates, projectId);
   if (source.read().id !== projectId) return;
   const items = [...trash.getState().items, ...kept].slice(0, TRASH_LIMIT);
@@ -55,12 +61,33 @@ function keepEveryChange(trash: Trash, viewStates: ViewStates): void {
   });
 }
 
-/** Makes the trash of the open project. Undoing a delete takes it back out, and each project has its own trash. */
+function newestFirst(items: readonly TrashItem[]): TrashItem[] {
+  return items.toSorted((first, second) => second.deletedAt - first.deletedAt);
+}
+
+// Undoing a delete takes its item out of the trash; undoing a restore puts its item back in,
+// and redoing that restore takes it out again.
+function followUndoAndRedo(trash: Trash, change: ChangedMessage): void {
+  const { items, restored } = trash.getState();
+  const added = new Set(change.added);
+  if (change.source === 'undo') {
+    const removed = new Set(change.removed);
+    const back = restored.filter(({ top }) => removed.has(top)).map(({ item }) => item);
+    const kept = items.filter((item) => !added.has(item.top));
+    trash.setState({ items: newestFirst([...kept, ...back]) });
+  }
+  if (change.source === 'redo') {
+    const again = new Set(restored.filter(({ top }) => added.has(top)).map(({ item }) => item));
+    trash.setState({ items: items.filter((item) => !again.has(item)) });
+  }
+}
+
+/** Makes the trash of the open project. Undo and redo of a delete or a restore move its item in or out, and each project has its own trash. */
 export function makeTrash(
   source: Pick<ProjectSource, 'read' | 'subscribe'>,
   viewStates: ViewStates,
 ): Trash {
-  const trash = createStore<TrashState>()(() => ({ items: [] }));
+  const trash = createStore<TrashState>()(() => ({ items: [], restored: [] }));
   keepEveryChange(trash, viewStates);
   void loadTrash(trash, source, viewStates);
   source.subscribe((update) => {
@@ -68,9 +95,7 @@ export function makeTrash(
       void loadTrash(trash, source, viewStates);
       return;
     }
-    if (update.kind !== 'changed' || update.change.source !== 'undo') return;
-    const added = new Set(update.change.added);
-    trash.setState({ items: trash.getState().items.filter((item) => !added.has(item.top)) });
+    if (update.kind === 'changed') followUndoAndRedo(trash, update.change);
   });
   return trash;
 }
@@ -99,6 +124,12 @@ export async function restoreFromTrash(
   if (step === undefined) return;
   parts.source.apply(step);
   takeOutOfTrash(trash, item);
+  const top = step.focus[0];
+  if (top === undefined) return;
+  // Only the newest restores are remembered, like the trash itself.
+  trash.setState((state) => ({
+    restored: [{ top, item }, ...state.restored].slice(0, TRASH_LIMIT),
+  }));
 }
 
 /** Takes one item out of the trash: after a restore, or for good with "Delete forever". */

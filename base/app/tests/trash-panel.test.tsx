@@ -144,3 +144,21 @@ test('Empty trash asks in a dialog, and pressing inside it keeps the trash open'
   expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
   expect(mounted.editor.trash.getState().items).toHaveLength(2);
 });
+
+test('undoing a restore puts the item back in the trash, and redo takes it out again', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  fireEvent.click(within(items[1] ?? document.body).getByRole('button', { name: 'Restore' }));
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+
+  mounted.source.undo();
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1', 'go']);
+  });
+
+  mounted.source.redo();
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1']);
+  });
+});
