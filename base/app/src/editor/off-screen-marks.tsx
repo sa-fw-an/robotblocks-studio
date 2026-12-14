@@ -105,6 +105,8 @@ export function OffScreenMarks({ editor }: { editor: BlockEditor }) {
       key={mark.top}
       type="button"
       className="rbs-off-screen-mark"
+      // Out of the Tab order: the keyboard goes between stacks with Ctrl or Cmd and the up and down arrows.
+      tabIndex={-1}
       data-side={mark.side}
       aria-label={fillWords(editor.findText('editor.showStack'), { stack: mark.words })}
       style={markPlace(mark)}

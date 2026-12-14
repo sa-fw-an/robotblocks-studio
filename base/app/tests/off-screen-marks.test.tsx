@@ -56,3 +56,10 @@ test('pressing a mark brings its stack into view, and its mark goes', async () =
   expect(mounted.editor.workspace.getState().camera.x).toBeLessThan(-2000);
   expect(screen.queryByRole('button', { name: 'Show the stack step 1' })).toBeNull();
 });
+
+test('the marks stay out of the Tab order but keep their names, since Ctrl+arrow keys go between stacks', async () => {
+  panALittle(await mountEditor(project));
+
+  expect(mark('step 1').tabIndex).toBe(-1);
+  expect(mark('say hi').tabIndex).toBe(-1);
+});
