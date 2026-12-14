@@ -32,6 +32,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `PORT` | The port. Default 8787. |
 | `HOST` | Who can reach the server. Default `127.0.0.1`: this computer only. `0.0.0.0` lets other computers on the network in. |
 | `ALLOWED_ORIGINS` | The app pages allowed to call the server, split by commas. Default: the dev app and the preview. |
+| `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the first one in the proxy's `X-Forwarded-For` header. Default: off. |
 | others | Each feature reads its own, like `AI_MODEL`. |
 
 ## Files
@@ -39,7 +40,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | File | What |
 |---|---|
 | `main.ts` | Reads the settings and starts listening. |
-| `config.ts` | Reads `PORT` and `ALLOWED_ORIGINS`, and keeps the rest for the features. |
+| `config.ts` | Reads `PORT`, `HOST`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. |
 | `start-server.ts` | Makes the HTTP server: CORS, finding the route, reading the body, answering. |
 | `routes.ts` | The types of a route and a feature, and `findHandler`. |
 | `json.ts` | Reading a JSON body and sending a JSON answer. |
@@ -79,7 +80,7 @@ How routes work:
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
 - A call with any method but `GET` must send `content-type: application/json`, and come from a page in `ALLOWED_ORIGINS` or from no page at all, like `curl` or another program on this computer. Anything else gets 403. This stops another website from making the person's browser change things on the server: a page can't send JSON to another site without the browser asking the server first.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
-- `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask.
+- `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask. Behind a proxy every call comes from the proxy, so all callers share one address, unless `TRUST_PROXY=yes`. Only set it when a proxy is really there: any caller can write `X-Forwarded-For`.
 - Answer `{ status, body }`. The server sends the body as JSON.
 - If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
 - Keep a feature's files in `DATA_DIR` (default `server/data/`).
@@ -106,7 +107,8 @@ provider on your own computer. `.env.example` has the lines for each provider.
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - `ai/child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
 - `ai/ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`rate-limit.ts`), or
-  gets 429 `too-many`; a body with a field missing or too long gets 400 `bad-request`; a provider's
+  gets 429 `too-many`; a caller quiet for a minute is forgotten. Behind a proxy, set `TRUST_PROXY`,
+  or everyone shares one limit; a body with a field missing or too long gets 400 `bad-request`; a provider's
   problem gets 502 with its safe word.
 
 Its routes, one for each AI tool (`ai/*-tool.ts`):

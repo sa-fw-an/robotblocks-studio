@@ -28,3 +28,8 @@ test('a PORT that is not a port stops the server from starting', () => {
 test('the whole environment is kept for the features to read', () => {
   expect(readConfig({ AI_MODEL: 'small' }).environment.AI_MODEL).toBe('small');
 });
+
+test('the server trusts a proxy only when TRUST_PROXY is yes', () => {
+  expect(readConfig({}).trustsProxy).toBe(false);
+  expect(readConfig({ TRUST_PROXY: 'yes' }).trustsProxy).toBe(true);
+});
