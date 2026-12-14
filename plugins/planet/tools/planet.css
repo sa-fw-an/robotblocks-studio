@@ -1,0 +1,115 @@
+/* The Planet tool. Colours come only from the theme's CSS variables. */
+
+.planet-message {
+  margin: 0;
+  color: var(--ui-muted);
+}
+
+.planet-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rbs-gap);
+  align-items: center;
+}
+
+.planet-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--rbs-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.planet-card h3,
+.planet-card p {
+  margin: 0;
+}
+
+.planet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-tags li {
+  padding: 0 0.375rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  color: var(--ui-muted);
+}
+
+.planet-card h3 {
+  font-size: 0.9375rem;
+}
+
+/* The stage's shape, 4 by 3, whether there is a picture or not. */
+.planet-thumbnail {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+  color: var(--ui-muted);
+  object-fit: contain;
+}
+
+.planet-mine {
+  display: grid;
+  gap: var(--rbs-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-mine li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rbs-gap);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planet-form {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.planet-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--rbs-radius-control);
+  color: var(--ui-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.planet-preview {
+  margin: 0.5rem 0 0;
+}
+
+.planet-preview img {
+  display: block;
+  width: 12rem;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rbs-radius-control);
+}
+
+.planet-preview figcaption {
+  margin-block-start: 0.25rem;
+  color: var(--ui-muted);
+}

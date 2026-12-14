@@ -1,4 +1,5 @@
 import type { BlockCtx, BlockId, Value } from '@rbs/plugin-api';
+import type { TurtleService } from '../turtle/services';
 import memory from './memory';
 
 // A heap holds at most 1,000 entries.
@@ -16,14 +17,19 @@ export function heapOfStack(ctx: BlockCtx, stack: BlockId): Value[] {
   return made;
 }
 
-/** The heap of this thread's home stack. Actions run inside the caller's thread, so they share it. */
+/** The stack whose turtle this thread drives: its home stack, unless `as-thread` lent it another. */
+function drivenStack(ctx: BlockCtx): BlockId {
+  return ctx.service<TurtleService | undefined>('turtle')?.drivenStack(ctx) ?? ctx.thread.home;
+}
+
+/** The heap of the turtle this thread drives. Actions run inside the caller's thread, so they share it. */
 export function heapOf(ctx: BlockCtx): Value[] {
-  return heapOfStack(ctx, ctx.thread.home);
+  return heapOfStack(ctx, drivenStack(ctx));
 }
 
 /** Puts these entries in place of this thread's heap. */
 export function replaceHeap(ctx: BlockCtx, entries: Value[]): void {
-  ctx.sharedMemory(memory).heaps[ctx.thread.home] = entries;
+  ctx.sharedMemory(memory).heaps[drivenStack(ctx)] = entries;
 }
 
 /** A place in the heap, counting from 1, kept from 1 to 1,000. */
