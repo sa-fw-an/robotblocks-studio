@@ -9,11 +9,14 @@ import { growOrigin } from './popup-motion';
 import { useCloseOnPressOutside } from './press-outside';
 import { isRightToLeft } from './reading-direction';
 
-/** One item of a menu: its words, its icon, and what picking it does. */
-export type MenuItem = { words: string; icon: IconName; act: () => void };
+/** One item of a menu: its words, its icon, and what picking it does. An item with `isTicked` can show a tick. */
+export type MenuItem = { words: string; icon: IconName; act: () => void; isTicked?: boolean };
+
+// An item that can be ticked is a menu checkbox, so a screen reader says whether it is on.
+const ITEM_ROLES = '[role="menuitem"], [role="menuitemcheckbox"]';
 
 function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
-  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(ITEM_ROLES)];
   const index = items.findIndex((item) => item === document.activeElement);
   const step = event.key === 'ArrowDown' ? 1 : -1;
   items[(index + step + items.length) % items.length]?.focus();
@@ -59,7 +62,7 @@ export function Menu(props: MenuProps) {
   useContractOnClose(list);
   useFocusReturn();
   useEffect(() => {
-    list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
+    list.current?.querySelector<HTMLButtonElement>(ITEM_ROLES)?.focus();
   }, []);
   useCloseOnPressOutside(list, props.close, props.opener);
   return (
@@ -77,7 +80,8 @@ export function Menu(props: MenuProps) {
         <button
           key={item.words}
           type="button"
-          role="menuitem"
+          role={item.isTicked === undefined ? 'menuitem' : 'menuitemcheckbox'}
+          aria-checked={item.isTicked}
           onClick={() => {
             props.opener?.focus();
             props.close();
@@ -86,6 +90,7 @@ export function Menu(props: MenuProps) {
         >
           <Icon name={item.icon} />
           {item.words}
+          {item.isTicked === true && <Icon name="check" />}
         </button>
       ))}
     </div>

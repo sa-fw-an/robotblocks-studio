@@ -19,6 +19,7 @@ It imports nothing from the other layers.
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app |
+| `block-menu-items.ts` | items a plugin adds to a block's menu |
 
 ## Rules
 

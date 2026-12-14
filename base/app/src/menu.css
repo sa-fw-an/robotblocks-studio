@@ -46,3 +46,9 @@
   flex: none;
   color: var(--ui-muted);
 }
+
+/* The tick of an item that is on sits at the row's end. */
+.rbs-menu .rbs-icon-check {
+  margin-inline-start: auto;
+  color: var(--ui-text);
+}
