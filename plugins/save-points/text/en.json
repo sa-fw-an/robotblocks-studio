@@ -26,7 +26,6 @@
   "deleted": "Save point deleted.",
   "restored": "Save point restored. Undo brings back what you had before.",
   "restoreStep": "Restore save point",
-  "tooOld": "This save point was made with older plugins, so it can't come back.",
-  "restoreFailed": "The save point couldn't be restored. Your project is as it was.",
+  "restoreFailed": "This save point can't be restored. Your project is as it was.",
   "storageFailed": "The save points couldn't be written in this browser. Its storage may be full."
 }

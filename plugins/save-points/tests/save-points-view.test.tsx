@@ -12,6 +12,7 @@ import { SavePointsView } from '../tools/save-points-view';
 
 // The tests keep save points in a plain map instead of the browser's database.
 const stored = new Map<string, SavePoint[]>();
+const SAVE_FILE = new Uint8Array([1, 2, 3]);
 function changed(projectId: string, savePoints: SavePoint[]): Promise<SavePoint[]> {
   stored.set(projectId, savePoints);
   return Promise.resolve(savePoints);
@@ -21,7 +22,7 @@ vi.mock('../save-point-database', () => ({
     Promise.resolve({
       list: (projectId: string) => Promise.resolve(stored.get(projectId) ?? []),
       add: (savePoint: SavePoint) => {
-        const projectId = savePoint.project.id;
+        const { projectId } = savePoint;
         return changed(projectId, [savePoint, ...(stored.get(projectId) ?? [])]);
       },
       rename: (projectId: string, id: string, name: string) => {
@@ -38,7 +39,7 @@ vi.mock('../save-point-database', () => ({
           savePoints.filter((old) => old.id !== id),
         );
       },
-      readFiles: () => Promise.resolve({}),
+      readSaveFile: () => Promise.resolve(SAVE_FILE),
     }),
 }));
 
@@ -87,6 +88,8 @@ async function showSavePoints() {
   base.announce = () => undefined;
   base.notify = () => undefined;
   base.program = { ...base.program, read: () => PROJECT, apply: (step) => applied.push(step) };
+  base.saveFile = () => Promise.resolve(SAVE_FILE);
+  base.readFile = () => Promise.resolve({ project: PROJECT });
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],

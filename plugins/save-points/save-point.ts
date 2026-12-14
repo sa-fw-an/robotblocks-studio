@@ -1,24 +1,15 @@
-import type { Project } from '@rbs/plugin-api';
-
-/** A copy of the whole project, kept in this browser under a name, to go back to later. */
+/** A named moment of a project, kept in this browser to go back to later. Its save file is kept apart, so the list never loads it. */
 export type SavePoint = {
   id: string;
+  projectId: string;
   name: string;
   // When it was made, as an ISO date and time.
   made: string;
-  project: Project;
+  blockCount: number;
 };
-
-/** The bytes of a save point's pictures and sounds, by hash. Kept apart, once each, so the list never loads them. */
-export type SavePointFiles = Record<string, Uint8Array>;
 
 // Enough to go back a long way, small enough that one project can't fill the browser's storage.
 export const MAX_SAVE_POINTS = 50;
-
-/** The hashes of the files a save point's project uses. */
-export function fileHashesOf(savePoint: SavePoint): string[] {
-  return savePoint.project.assets.map((asset) => asset.hash);
-}
 
 /** The save points with the newest first. */
 export function newestFirst(savePoints: readonly SavePoint[]): SavePoint[] {

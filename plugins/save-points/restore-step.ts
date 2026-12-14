@@ -76,12 +76,3 @@ export function restoreStep(current: Project, saved: Project): EditStep {
     focus: [],
   };
 }
-
-/** Whether the saved project has the same file format and plugin versions as the project now. Upgrade steps only run when a project opens, so an older save point can't come back. */
-export function canRestore(current: Project, saved: Project): boolean {
-  if (current.format !== saved.format) return false;
-  return saved.plugins.every((savedPlugin) => {
-    const plugin = current.plugins.find((entry) => entry.name === savedPlugin.name);
-    return plugin === undefined || plugin.version === savedPlugin.version;
-  });
-}

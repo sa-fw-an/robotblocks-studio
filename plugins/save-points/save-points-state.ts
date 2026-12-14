@@ -61,9 +61,9 @@ function showChanged(state: SavePointsState, projectId: string, savePoints: Save
 
 /** Keeps the project as it is now as a new save point, first in its project's list. */
 export async function addSavePoint(state: SavePointsState, name: string): Promise<void> {
-  const { savePoint, files } = await makeSavePoint(state.api, name, new Date());
-  const savePoints = await (await openStorage(state)).add(savePoint, files);
-  showChanged(state, savePoint.project.id, savePoints);
+  const { savePoint, saveFile } = await makeSavePoint(state.api, name, new Date());
+  const savePoints = await (await openStorage(state)).add(savePoint, saveFile);
+  showChanged(state, savePoint.projectId, savePoints);
 }
 
 export async function renameSavePoint(state: SavePointsState, id: string, name: string) {
@@ -78,10 +78,14 @@ export async function deleteSavePoint(state: SavePointsState, id: string): Promi
   showChanged(state, projectId, savePoints);
 }
 
-/** Reads the save point's file bytes, which the list leaves out, and restores it. Gives back false when it is from older plugins. */
-export async function restoreFrom(state: SavePointsState, savePoint: SavePoint): Promise<boolean> {
-  const files = await (await openStorage(state)).readFiles(savePoint);
-  return restoreSavePoint(state.api, savePoint, files);
+/** Reads the save point's save file, which the list leaves out, and restores it. Gives back the problem when it can't be restored. */
+export async function restoreFrom(
+  state: SavePointsState,
+  savePoint: SavePoint,
+): Promise<string | undefined> {
+  const saveFile = await (await openStorage(state)).readSaveFile(savePoint.id);
+  if (saveFile === undefined) return 'missing';
+  return restoreSavePoint(state.api, saveFile);
 }
 
 /** Calls `listener` whenever the shown save points change. Gives back a function that stops it. */

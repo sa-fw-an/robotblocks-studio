@@ -14,26 +14,21 @@ they work offline.
 
 ## How it works
 
-- Each save point is a copy of the whole project (`make-save-point.ts`). The bytes of its
-  pictures and sounds are kept too, because the app deletes stored files no project uses each
-  time it starts.
+- A save point keeps the project's save file from `api.files.saveFile()`: the same bytes Save
+  writes, sounds and pictures included (`make-save-point.ts`). Beside it go the name, the time,
+  the project's id and its block count for the list.
 - Save points live in their own IndexedDB database, apart from the app's projects
-  (`save-point-database.ts`). Each save point is one record, found by its project's id. File
-  bytes are kept once each, by hash, in a second store that all save points share; bytes no save
-  point uses any more are deleted. The list never reads file bytes: only a restore does.
+  (`save-point-database.ts`). Each save point is one small record, found by its project's id;
+  its save file is in a second store, read only by a restore. A copy of the app in another
+  folder of the same site has its own database.
 - Each change (make, rename, delete) is one transaction that reads what the browser has now, so
   two tabs or two quick clicks never undo each other.
 - A project keeps at most `MAX_SAVE_POINTS` (50). A new one past the limit drops the oldest.
-  A copy of the app in another folder of the same site has its own database.
-- Restore is one edit step: it takes every stack, block and file out, sets the plugin data and
-  settings that differ, and puts the saved stacks, blocks and files in (`restore-step.ts`). So one
-  Undo brings back the work from before it. The title stays as it is.
-- Upgrade steps run only when a project opens, and a plugin can't run them. So a save point
-  whose plugin list names an older version of a plugin than the open project's list does can't
-  be restored; the tool says so (`canRestore`). The open project's list names only the plugins it
-  was last opened with, so a plugin first used since then isn't checked.
-- Deleting a project leaves its save points in this browser: a plugin can't see which projects
-  exist.
+- Restore reads the save file with `api.files.readFile()`, which runs the same upgrades and
+  repairs as opening, so an older save point comes back upgraded (`restore-save-point.ts`).
+  Then one edit step takes every stack, block and file out, sets the plugin data and settings
+  that differ, and puts the read project's stacks, blocks and files in (`restore-step.ts`). So
+  one Undo brings back the work from before it. The title stays as it is.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
 

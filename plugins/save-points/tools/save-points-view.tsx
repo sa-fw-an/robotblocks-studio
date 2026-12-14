@@ -37,10 +37,9 @@ function tellIfStorageFails(api: PluginApi, writing: Promise<void>, doneKey: str
 
 async function restore(state: SavePointsState, savePoint: SavePoint): Promise<void> {
   const { api } = state;
-  const isRestored = await restoreFrom(state, savePoint).catch(() => undefined);
-  if (isRestored === undefined) api.notify('restoreFailed', { kind: 'error' });
-  else if (isRestored) api.notify('restored', { kind: 'success' });
-  else api.notify('tooOld', { kind: 'warning' });
+  const problem = await restoreFrom(state, savePoint).catch(() => 'failed');
+  if (problem === undefined) api.notify('restored', { kind: 'success' });
+  else api.notify('restoreFailed', { kind: 'error' });
 }
 
 type DialogProps = { state: SavePointsState; dialog: OpenDialog; close: () => void };
