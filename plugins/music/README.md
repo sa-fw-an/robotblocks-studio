@@ -57,7 +57,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 - **Inside a `tie` or a `tuplet`, only the notes keep time.** Each has to see all its notes before it can join or fit them, so it collects its notes first and books them when its mouth ends. While the mouth runs, the thread's time stays at the start. Anything else inside, like a turtle drawing or a print, happens at the start, not beside the note it sits next to. Keep drawing blocks outside a tie or tuplet.
 - **`backward` turns over only the blocks directly inside it.** A `repeat` inside runs its own blocks forwards.
-- **Mute and Solo silence only notes and drums.** A sound file played by the media plugin still sounds. Paste, duplicate and merge don't carry a Start's mute or solo to the new blocks. The Start shows no sign that it is muted or soloed: only the ticks in its menu do.
+- **Mute and Solo silence only notes, drums and media's `speak`.** A sound file played by the media plugin still sounds. Paste, duplicate and merge don't carry a Start's mute or solo to the new blocks. The Start shows no sign that it is muted or soloed: only the ticks in its menu do.
 - **`note-seconds` is not changed by the rhythm Holders** (`skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
 
 ## Staff grids
@@ -72,7 +72,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 ## Services it gives
 
-- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`). Types in `services.ts`.
+- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`); lets media's `speak` keep quiet in a stack Mute or Solo silences (`isSilent`). Types in `services.ts`.
 - `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament and its octave (two project settings) with `setSetting` changes in its own edit step. The octave's change is only made when it changes.
 - `music.pitches`: reads a pitch saved in a tool's blocks, like `sol 4`, `fa#` or `Bb`, as semitones above C0 (fixed do), and gives the hertz a tool previews it at (equal temperament, A4 at 440 Hz). Every tool reads pitch names this one way.
 - `music.modes`: lists the modes, by music's names, with the semitones above the tonic of each note, so the Mode wheel loads the same modes `set-key` knows.

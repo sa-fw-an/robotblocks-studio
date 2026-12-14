@@ -1,5 +1,7 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
+import musicMemory from './memory';
 import type {
+  BlockCtx,
   BlockId,
   BlockMenuItemDefinition,
   EditStep,
@@ -33,6 +35,20 @@ export function isStackSilent(project: Project, stack: BlockId): boolean {
   // A soloed Start that was deleted leaves its id behind, so it must not silence the rest.
   const isAnySoloed = soloed.some((id) => project.blocks[id] !== undefined);
   return isAnySoloed && !soloed.includes(stack);
+}
+
+// The Start a thread's sounds belong to: its home, so a listen action follows the stack it listens for,
+// or for an on-every-beat helper, its owner's home. The helper keeps its own home, so it keeps its own turtle.
+function soundingStack(ctx: BlockCtx): BlockId {
+  const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
+  if (owner === undefined) return ctx.thread.home;
+  const ownerThread = ctx.listThreads().find((thread) => thread.id === owner);
+  return ownerThread?.home ?? ctx.thread.home;
+}
+
+/** Whether this thread's sounds are dropped, read from the project now, so a change mid-run counts at once. */
+export function isThreadSilent(ctx: BlockCtx): boolean {
+  return isStackSilent(ctx.program.read(), soundingStack(ctx));
 }
 
 // Turns the choice on or off for this Start, as one edit step. Ids of deleted blocks are dropped on the way.

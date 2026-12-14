@@ -199,6 +199,16 @@ test('speak reads the text aloud with the browser’s voice when due, and Stop s
   expect(speech.cancel).toHaveBeenCalled();
 });
 
+test('speak keeps quiet in a stack that music mutes, and speaks when music lets it sound', async () => {
+  const silent = await startMedia({ isMusicSilent: true });
+  runBlock(speakBlock, silent.ctx, { text: 'hello' });
+  expect(silent.happened.visuals).toEqual([]);
+
+  const heard = await startMedia({ isMusicSilent: false });
+  runBlock(speakBlock, heard.ctx, { text: 'hello' });
+  expect(heard.happened.visuals).toHaveLength(1);
+});
+
 test('a headless render speaks nothing', async () => {
   const world = await startMedia();
   await world.prepare(true);
