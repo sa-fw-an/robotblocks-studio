@@ -3,10 +3,12 @@ import { expect, test } from 'vitest';
 import type { Ruler } from '../rulers';
 import { restoreRulers, rulersToSave } from '../saved-rulers';
 
-const SETUP: Ruler[] = [{ drum: 'snare', cells: [{ value: makeFraction(1, 1), isRest: false }] }];
+const SETUP: Ruler[] = [
+  { sound: 'drums.snare', cells: [{ value: makeFraction(1, 1), isRest: false }] },
+];
 const SPLIT: Ruler[] = [
   {
-    drum: 'snare',
+    sound: 'drums.snare',
     cells: [
       { value: makeFraction(1, 2), isRest: false },
       { value: makeFraction(1, 2), isRest: true },
@@ -23,14 +25,14 @@ test('rulers kept from another tool block are not used', () => {
 });
 
 test('kept rulers whose drums no longer match the tool block are not used', () => {
-  const kick = [{ ...SETUP[0], drum: 'kick', cells: SPLIT[0]?.cells ?? [] }];
+  const kick = [{ ...SETUP[0], sound: 'drums.kick', cells: SPLIT[0]?.cells ?? [] }];
 
   expect(restoreRulers(rulersToSave('b1', kick), 'b1', SETUP)).toBe(SETUP);
 });
 
 test('kept data that is not rulers gives the setup', () => {
-  expect(restoreRulers({ from: 'b1', rulers: [{ drum: 'snare', cells: [] }] }, 'b1', SETUP)).toBe(
-    SETUP,
-  );
+  expect(
+    restoreRulers({ from: 'b1', rulers: [{ sound: 'drums.snare', cells: [] }] }, 'b1', SETUP),
+  ).toBe(SETUP);
   expect(restoreRulers('rulers', 'b1', SETUP)).toBe(SETUP);
 });

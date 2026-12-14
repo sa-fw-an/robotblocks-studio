@@ -7,8 +7,8 @@ const WHOLE = { value: makeFraction(1, 1), isRest: false };
 
 test('an empty Rhythm Maker starts with two rulers: a snare drum and a kick drum, each a whole note', () => {
   expect(readRulers(makeProject(), undefined)).toEqual([
-    { drum: 'snare', cells: [WHOLE] },
-    { drum: 'kick', cells: [WHOLE] },
+    { sound: 'drums.snare', cells: [WHOLE] },
+    { sound: 'drums.kick', cells: [WHOLE] },
   ]);
 });
 
@@ -22,8 +22,11 @@ test('each set-drum block inside the tool block makes a ruler, split by the rhyt
   });
   const quarter = { value: makeFraction(1, 4), isRest: false };
   expect(readRulers(project, 't1')).toEqual([
-    { drum: 'hi-hat', cells: [quarter, quarter, { value: makeFraction(1, 2), isRest: false }] },
-    { drum: 'kick', cells: [WHOLE] },
+    {
+      sound: 'drums.hi-hat',
+      cells: [quarter, quarter, { value: makeFraction(1, 2), isRest: false }],
+    },
+    { sound: 'drums.kick', cells: [WHOLE] },
   ]);
 });
 
@@ -45,6 +48,20 @@ test('a repeat with a plain number inside a set-drum adds its pieces that many t
   });
   const eighth = { value: makeFraction(1, 8), isRest: false };
   expect(readRulers(project, 't1')).toEqual([
-    { drum: 'kick', cells: [eighth, eighth, eighth, eighth] },
+    { sound: 'drums.kick', cells: [eighth, eighth, eighth, eighth] },
   ]);
+});
+
+test('each set-instrument block inside the tool block makes an instrument ruler', () => {
+  const project = makeProject({
+    t1: { name: 'rhythm-maker.rhythm-maker', inside: { do: 'i1' } },
+    i1: {
+      name: 'music.set-instrument',
+      slots: { instrument: 'sound.violin' },
+      inside: { do: 'r1' },
+    },
+    r1: { name: 'music.rhythm', slots: { count: 2, value: '1/2' } },
+  });
+  const half = { value: makeFraction(1, 2), isRest: false };
+  expect(readRulers(project, 't1')).toEqual([{ sound: 'sound.violin', cells: [half, half] }]);
 });

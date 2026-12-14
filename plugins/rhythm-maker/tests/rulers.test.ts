@@ -4,7 +4,10 @@ import { expect, test } from 'vitest';
 import { canSplit, cellStarts, joinWithNext, splitByTaps, splitCell, toggleRest } from '../rulers';
 import type { Ruler } from '../rulers';
 
-const WHOLE: Ruler = { drum: 'snare', cells: [{ value: makeFraction(1, 1), isRest: false }] };
+const WHOLE: Ruler = {
+  sound: 'drums.snare',
+  cells: [{ value: makeFraction(1, 1), isRest: false }],
+};
 
 function values(ruler: Ruler): Fraction[] {
   return ruler.cells.map((cell) => cell.value);
@@ -16,7 +19,10 @@ test('clicking a whole-note ruler in Split mode cuts it into two 1/2 pieces', ()
 
 test('splitting in 3 makes a triplet, and pieces shorter than 1/256 are refused', () => {
   expect(values(splitCell(WHOLE, 0, 3))).toEqual(Array(3).fill(makeFraction(1, 3)));
-  const short: Ruler = { drum: 'kick', cells: [{ value: makeFraction(1, 128), isRest: false }] };
+  const short: Ruler = {
+    sound: 'drums.kick',
+    cells: [{ value: makeFraction(1, 128), isRest: false }],
+  };
   expect(canSplit(short, 0, 2)).toBe(true);
   expect(splitCell(short, 0, 4)).toBe(short);
 });

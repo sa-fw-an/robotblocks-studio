@@ -2,7 +2,7 @@
 
 The Rhythm Maker tool. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
 
-The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. A `logic.repeat` with a plain number inside it adds the pieces in its mouth that many times. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a drum ruler, and each `music.set-instrument` an instrument ruler, as long as the `music.rhythm` blocks inside it. An instrument ruler plays middle C on its instrument. A `logic.repeat` with a plain number inside it adds the pieces in its mouth that many times. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
 
 A click on a piece does what the mode says:
 
@@ -15,16 +15,16 @@ A click on a piece does what the mode says:
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 
-The tool window keeps the rulers (`app.toolSaved.rhythm-maker.ruler`), so closing it and opening it again from the same tool block brings them back. Kept rulers are used only while the block's drums are the same; **Clear** goes back to the block's setup.
+The tool window keeps the rulers (`app.toolSaved.rhythm-maker.ruler`), so closing it and opening it again from the same tool block brings them back. Kept rulers are used only while the block's drums and instruments are the same; **Clear** goes back to the block's setup.
 
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
 - **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
-- **Save drum machine**: an action for each ruler, of `music.note` blocks holding its drum or a rest, with `logic.repeat` around pieces in a row that are alike.
+- **Save drum machine**: an action for each ruler, of `music.note` blocks holding its drum or a rest, with `logic.repeat` around pieces in a row that are alike. An instrument ruler's notes hold middle C (`music.pitch` C 4) and sit inside a `music.set-instrument` of its instrument.
 
 The parts, each in its own file:
 
-- `rulers.ts`: the ruler model, plain data and plain functions;
+- `rulers.ts`: the ruler model, plain data and plain functions. A ruler names its sound by full instrument name, like `drums.snare` or `sound.violin`;
 - `circle-geometry.ts`: where each ring and arc of the circle view goes;
 - `read-setup.ts`: the tool block's blocks into rulers;
 - `write-blocks.ts`: the rulers into one edit step;
@@ -34,7 +34,7 @@ The parts, each in its own file:
 ## Needs
 
 - `tools`: its block sits in the Tools palette.
-- `sound`: the preview plays through `hitNow`.
+- `sound`: the preview plays drums through `hitNow` and instruments through `playNow`.
 - `music`, `drums`: the saved blocks are rhythm, note and drum blocks.
 - `logic`: the saved blocks are in `logic.action`s, with `logic.repeat`.
 
