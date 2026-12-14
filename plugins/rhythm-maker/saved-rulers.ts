@@ -1,5 +1,5 @@
 import { fractionToText, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
+import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
 /** The rulers as the tool window keeps them for its tool block until it opens again. */
@@ -43,4 +43,20 @@ export function restoreRulers(saved: PlainValue | undefined, setup: Ruler[]): Ru
   const rulers = saved.rulers.map(readRuler).filter((ruler) => ruler !== undefined);
   const isWhole = rulers.length === saved.rulers.length;
   return isWhole && hasSameSounds(rulers, setup) ? rulers : setup;
+}
+
+// v0.8.9 kept one tool-wide value, `{ from, rulers }`, each ruler naming its drum by id, like `snare`.
+function upgradeRuler(old: PlainValue): PlainValue {
+  if (!isPlainObject(old) || typeof old.drum !== 'string') return old;
+  return { sound: `drums.${old.drum}`, cells: old.cells ?? [] };
+}
+
+/** Upgrade step: the rulers v0.8.9 kept for this tool block, in today's form, or undefined when it kept none for it. */
+export function upgradeOldRulers(
+  old: PlainValue | undefined,
+  openedFrom: BlockId | undefined,
+): PlainValue | undefined {
+  if (!isPlainObject(old) || old.from !== (openedFrom ?? '')) return undefined;
+  if (!Array.isArray(old.rulers)) return undefined;
+  return { rulers: old.rulers.map(upgradeRuler) };
 }
