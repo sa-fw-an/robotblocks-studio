@@ -9,6 +9,10 @@ export type OpenTool = {
   openBefore: number;
   // True while the window asks "close without making blocks?".
   isAskingToClose: boolean;
+  // A tool block clicked while the tool had unsaved work: yes to the question opens it fresh for that block.
+  waitingBlock: BlockId | undefined;
+  // How many times a tool block opened it: the tool's view is drawn fresh each time, so it reads its block again.
+  openCount: number;
 };
 
 /** The open tool windows, the last one on top, and the ways to change them. Tools also ask it to show a block. */
@@ -16,7 +20,8 @@ export type ToolStore = {
   read: () => readonly OpenTool[];
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Opens a tool, or brings its open window to the front. */
+  /** Opens a tool, or brings its open window to the front. From a tool block it draws the tool fresh for
+   * that block, asking first while the tool has unsaved work. */
   open: (tool: string, options?: { openedFrom?: BlockId }) => void;
   bringToFront: (tool: string) => void;
   setUnsavedWork: (tool: string, hasUnsavedWork: boolean) => void;
@@ -49,11 +54,35 @@ function update(open: readonly OpenTool[], tool: string, fields: Partial<OpenToo
   return open.map((shown) => (shown.tool === tool ? { ...shown, ...fields } : shown));
 }
 
+// Not asking the close question, with no tool block waiting.
+const NOT_ASKING = { isAskingToClose: false, waitingBlock: undefined };
+
+function reopen(shown: OpenTool, openedFrom: BlockId): OpenTool {
+  const openCount = shown.openCount + 1;
+  return { ...shown, ...NOT_ASKING, openedFrom, openCount, hasUnsavedWork: false };
+}
+
+// A window opened again from the Tools list just comes to the front, keeping its work.
 function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId): OpenTool[] {
   const shown = open.find((candidate) => candidate.tool === tool);
-  const openBefore = open.length;
-  const fresh = { tool, openedFrom, hasUnsavedWork: false, openBefore, isAskingToClose: false };
-  return [...without(open, tool), shown === undefined ? fresh : { ...shown, openedFrom }];
+  const others = without(open, tool);
+  if (shown === undefined) {
+    const openBefore = open.length;
+    const fresh = { tool, openedFrom, hasUnsavedWork: false, openBefore, openCount: 0 };
+    return [...others, { ...fresh, ...NOT_ASKING }];
+  }
+  if (openedFrom === undefined) return [...others, shown];
+  if (!shown.hasUnsavedWork) return [...others, reopen(shown, openedFrom)];
+  return [...others, { ...shown, isAskingToClose: true, waitingBlock: openedFrom }];
+}
+
+// Yes closes the window, or opens it fresh for the tool block that was waiting; No keeps it as it is.
+function answerClose(open: readonly OpenTool[], tool: string, isYes: boolean): OpenTool[] {
+  const shown = open.find((candidate) => candidate.tool === tool);
+  if (shown === undefined) return [...open];
+  if (!isYes) return update(open, tool, NOT_ASKING);
+  if (shown.waitingBlock === undefined) return without(open, tool);
+  return update(open, tool, reopen(shown, shown.waitingBlock));
 }
 
 function askToClose(open: readonly OpenTool[], tool: string): readonly OpenTool[] {
@@ -108,7 +137,7 @@ export function makeToolStore(): ToolStore {
       change((now) => askToClose(now, tool));
     },
     answerClose: (tool, isYes) => {
-      change((now) => (isYes ? without(now, tool) : update(now, tool, { isAskingToClose: false })));
+      change((now) => answerClose(now, tool, isYes));
     },
     closeAllBut: (tools) => {
       change((now) => now.filter((shown) => tools.has(shown.tool)));
