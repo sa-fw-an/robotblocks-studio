@@ -124,6 +124,13 @@ function workOutLazySlot(
   return workOutOneValue(run, slot, readSlot(block, name, slot));
 }
 
+// Only a stack run through runStack has calledFrom filled. A backward run ends at its first block.
+function isLastBlockOf(run: StackRun, id: BlockId, top: BlockId): boolean {
+  const { thread, state } = run;
+  if (run.top !== top || thread.calledFrom.length === 0 || thread.backwardDepth > 0) return false;
+  return listChain(run, firstBlockOfStack(state, top)).at(-1) === id;
+}
+
 function* runStackInThread(
   run: StackRun,
   caller: BlockId,
@@ -156,6 +163,7 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
       value: (name) => workOutLazySlot(run, block, definition, name),
       runMouth: (mouth, options) => runMouth(run, id, mouth, options),
       runStack: (top) => runStackInThread(run, id, top),
+      isLastBlockOf: (top) => isLastBlockOf(run, id, top),
     },
   );
   return { definition, ctx, slots };

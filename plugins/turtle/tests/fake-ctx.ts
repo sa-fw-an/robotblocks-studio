@@ -88,6 +88,14 @@ function memoryParts(
   };
 }
 
+function makeNoProgram(): BlockCtx['program'] {
+  return {
+    read: () => notInThisFake('project'),
+    apply: () => notInThisFake('edit steps'),
+    findSlotValues: () => notInThisFake('slot values'),
+  };
+}
+
 /** A thread that runs the stack `stack`, at run time 0, in this fake run. */
 export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
   const thread: ThreadTiming = {
@@ -118,13 +126,11 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     trigger: () => notInThisFake('triggers'),
     findStacks: () => notInThisFake('findStacks'),
     runStack: () => notInThisFake('runStack'),
+    isLastBlockOf: () => notInThisFake('isLastBlockOf'),
+    stackDepth: 0,
     startThread: () => notInThisFake('startThread'),
     stopThread: () => notInThisFake('stopThread'),
-    program: {
-      read: () => notInThisFake('project'),
-      apply: () => notInThisFake('edit steps'),
-      findSlotValues: () => notInThisFake('slot values'),
-    },
+    program: makeNoProgram(),
     pause: () => notInThisFake('pause'),
   };
   return Object.assign(thread, { ctx });

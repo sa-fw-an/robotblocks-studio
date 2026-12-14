@@ -103,6 +103,20 @@ test('power fails kindly when there is no answer', () => {
   );
 });
 
+test('times fails kindly when the answer is too big to hold', () => {
+  expect(() => runBlock(times, makeFakeWorld(), { left: 1e200, right: 1e200 })).toThrow(
+    new FakeFailure('noAnswer', undefined),
+  );
+});
+
+test('plus, minus and divide fail kindly when the answer is too big to hold', () => {
+  const world = makeFakeWorld();
+  const fails = new FakeFailure('noAnswer', undefined);
+  expect(() => runBlock(plus, world, { left: 1e308, right: 1e308 })).toThrow(fails);
+  expect(() => runBlock(minus, world, { left: -1e308, right: 1e308 })).toThrow(fails);
+  expect(() => runBlock(divide, world, { left: 1e308, right: 1e-10 })).toThrow(fails);
+});
+
 test('sqrt gives back the square root', () => {
   expect(runBlock(sqrt, makeFakeWorld(), { value: 64 })).toBe(8);
 });

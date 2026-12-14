@@ -38,6 +38,8 @@ export function makeFakeCtx(services: Record<string, object>, threadMemory: Plai
     trigger: notInThisFake,
     findStacks: notInThisFake,
     runStack: notInThisFake,
+    isLastBlockOf: notInThisFake,
+    stackDepth: 0,
     startThread: notInThisFake,
     stopThread: notInThisFake,
     program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },
