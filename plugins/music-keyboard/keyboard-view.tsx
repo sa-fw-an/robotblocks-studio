@@ -18,7 +18,7 @@ import type { ToolKey } from './tool-keys';
 import { useMidi } from './use-midi';
 import type { KeyHands } from './use-midi';
 import { useKeyboardNotes } from './use-keyboard-notes';
-import { playKey } from './use-recorder';
+import { playKey } from './key-sounds';
 import type { useRecorder } from './use-recorder';
 
 // The whole tool takes the computer keys, so it is focusable, but only its keys show the focus.

@@ -28,8 +28,10 @@ and record them into note blocks.
   piano.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
-- A press plays a short preview (on the mouth's instrument, equal temperament from A4 = 440 Hz);
-  the recording times the whole press. Keys pressed within 100 ms of each other are one chord.
+- A key sounds while it is held, on the mouth's instrument, in equal temperament from A4 = 440 Hz
+  (the `sound` service's `holdNow`, then `releaseNow` when it is let go; each key has its own
+  channel, so a chord's other keys sound on). A drum key hits its drum, which plays to its end.
+  The recording times the whole press. Keys pressed within 100 ms of each other are one chord.
 - The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
   sixteenth or more becomes a rest.
