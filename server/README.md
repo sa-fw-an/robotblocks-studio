@@ -46,7 +46,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `json.ts` | Reading a JSON body and sending a JSON answer. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `features.ts` | The list of every feature. |
-| `rate-limit.ts` | Counts the calls from each IP address in a window of time, for routes anyone can call. |
+| `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
 | `routes/` | One file for each feature, plus `health.ts`. A bigger feature splits into files that start with its name, like `planet-store.ts`. |
 | `ai/` | The `ai` feature's parts: asking any AI provider, and each AI tool's question. |
 

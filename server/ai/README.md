@@ -50,7 +50,7 @@ says the AI is busy and to try again in a minute.
   `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer` or `too-long`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
-- `ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`rate-limit.ts`), or
+- `ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`../rate-limit.ts`), or
   gets 429 `too-many`; a caller quiet for a minute is forgotten. Behind a proxy, set `TRUST_PROXY`,
   or everyone shares one limit; a body with a field missing or too long gets 400 `bad-request`; a provider's
   problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
