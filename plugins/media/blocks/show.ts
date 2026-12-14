@@ -4,7 +4,7 @@ import type { StageService } from '../../stage/services';
 import { TEXT_COLOR } from '../colors';
 import { readPicture } from '../media-state';
 import memory from '../memory';
-import { findTurtle } from '../turtle-sprite';
+import { drivenStack, findTurtle } from '../turtle-sprite';
 
 const TEXT_FONT = 'sans-serif';
 
@@ -37,7 +37,7 @@ function showText(ctx: BlockCtx, text: string, size: number): void {
   if (text === '') return;
   const turtle = findTurtle(ctx);
   const pen = { color: TEXT_COLOR, translucency: 0, size: 1 };
-  const owner = ctx.thread.home;
+  const owner = drivenStack(ctx);
   const drawing = { kind: 'text', text, size, font: TEXT_FONT, pen, owner, ...turtle } as const;
   ctx.service<StageService>('stage').draw(ctx.now(), drawing);
 }

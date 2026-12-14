@@ -148,6 +148,19 @@ test('show draws text and numbers at the turtle, size steps tall', async () => {
   ]);
 });
 
+test('shown text is owned by the stack of the turtle the thread drives, so that turtle’s clear takes it', async () => {
+  const turtleFacts = {
+    drivenStack: () => 's9',
+    read: () => ({ x: 0, y: 0, heading: 0, hue: 0 }),
+  };
+  const world = await startMedia({ turtleFacts });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ kind: 'text', owner: 's9' });
+});
+
 test('a turtle that hasn’t moved shows things at home', async () => {
   const world = await startMedia({ turtle: undefined });
   await world.prepare();

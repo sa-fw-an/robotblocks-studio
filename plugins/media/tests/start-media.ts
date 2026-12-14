@@ -13,6 +13,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { HitBooking, SoundService } from '../../sound/services';
 import type { StageDrawing, StageService, StageSprite } from '../../stage/services';
+import type { TurtleService } from '../../turtle/services';
 import contents from '../main';
 import memory from '../memory';
 import info from '../plugin';
@@ -54,10 +55,14 @@ export type Happened = {
   visuals: (() => void)[];
 };
 
+/** The turtle plugin as media asks it: the stack a thread drives, and where that turtle is. */
+type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read'>;
+
 function makeStandIns(
   happened: Happened,
   turtle: StageSprite | undefined,
   isMusicSilent: boolean,
+  turtleFacts: TurtleFacts | undefined,
 ): CatalogEntry[] {
   const stage: Pick<StageService, 'draw' | 'showSprite' | 'hideSprite'> = {
     draw: (at, drawing) => happened.drawings.push({ at, drawing }),
@@ -86,9 +91,21 @@ function makeStandIns(
         api.services.provide('sound', sound);
       },
     }),
+    ...optionalStandIns(isMusicSilent, turtleFacts),
+  ];
+}
+
+// Music and turtle are on only when a test asks for them.
+function optionalStandIns(isMusicSilent: boolean, turtleFacts: TurtleFacts | undefined) {
+  return [
     standIn('music', {
       start(api) {
         api.services.provide('music', { isSilent: () => isMusicSilent });
+      },
+    }),
+    standIn('turtle', {
+      start(api) {
+        if (turtleFacts !== undefined) api.services.provide('turtle', turtleFacts);
       },
     }),
   ];
@@ -141,17 +158,28 @@ function makeHappened(): Happened {
   };
 }
 
+type MediaOptions = {
+  assets?: ProjectAsset[];
+  hasBytes?: boolean;
+  turtle?: StageSprite;
+  isSoundOn?: boolean;
+  // Music is on only when this is given: whether music's Mute or Solo silences the thread.
+  isMusicSilent?: boolean;
+  // The turtle plugin is on only when this is given.
+  turtleFacts?: TurtleFacts;
+};
+
+function chosenPlugins(options: MediaOptions): string[] {
+  return [
+    info.name,
+    ...(options.isSoundOn === false ? [] : ['sound']),
+    ...(options.isMusicSilent === undefined ? [] : ['music']),
+    ...(options.turtleFacts === undefined ? [] : ['turtle']),
+  ];
+}
+
 /** Starts media with stand-in stage and sound; the turtle `s1` stands where `turtle` says, if anywhere. */
-export async function startMedia(
-  options: {
-    assets?: ProjectAsset[];
-    hasBytes?: boolean;
-    turtle?: StageSprite;
-    isSoundOn?: boolean;
-    // Music is on only when this is given: whether music's Mute or Solo silences the thread.
-    isMusicSilent?: boolean;
-  } = {},
-) {
+export async function startMedia(options: MediaOptions = {}) {
   const happened = makeHappened();
   const project = projectWith(options.assets ?? []);
   // A headless render the test can switch on, as the engine does while one runs blocks.
@@ -159,13 +187,14 @@ export async function startMedia(
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      ...makeStandIns(happened, options.turtle, options.isMusicSilent === true),
+      ...makeStandIns(
+        happened,
+        options.turtle,
+        options.isMusicSilent === true,
+        options.turtleFacts,
+      ),
     ],
-    chosen: [
-      info.name,
-      ...(options.isSoundOn === false ? [] : ['sound']),
-      ...(options.isMusicSilent === undefined ? [] : ['music']),
-    ],
+    chosen: chosenPlugins(options),
     base: makeBase(happened, project, options.hasBytes ?? true, render),
     reportError: (error) => {
       throw error;
