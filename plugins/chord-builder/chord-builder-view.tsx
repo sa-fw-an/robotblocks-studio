@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { BeatGrid } from './beat-grid';
-import { BeatsPicker, ChordButtons, KeyPicker } from './chord-picker';
+import { BeatsPicker, ChordButtons, FamousPicker, KeyPicker } from './chord-picker';
 import { useChordBuilder } from './use-chord-builder';
 import { useProgressionPlayer } from './use-progression-player';
 import { makeChordBlocks } from './write-blocks';
@@ -40,13 +40,14 @@ function ToolButtons(props: ToolButtonsProps): ReactNode {
 
 type Builder = ReturnType<typeof useChordBuilder>;
 
-// The key list and the beats list, side by side.
+// The key list, the beats list and the famous progressions, side by side.
 function KeyAndBeats({ api, builder }: { api: PluginApi; builder: Builder }): ReactNode {
   const { key, beatsPerBar } = builder.progression;
   return (
     <div className="rbs-tool-row">
       <KeyPicker api={api} chosen={key} changeKey={builder.changeKey} />
       <BeatsPicker api={api} chosen={beatsPerBar} change={builder.changeBeatsPerBar} />
+      <FamousPicker api={api} fill={builder.fill} />
     </div>
   );
 }

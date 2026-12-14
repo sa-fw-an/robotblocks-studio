@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { chordNames } from './chords';
 import type { ChordName, Mode } from './chords';
+import { FAMOUS_PROGRESSIONS } from './famous-progressions';
+import type { FamousProgression } from './famous-progressions';
 import { KEYS } from './keys';
 import { BEAT_CHOICES } from './progression';
 import type { Key } from './keys';
@@ -55,6 +57,31 @@ export function BeatsPicker({ api, chosen, change }: BeatsPickerProps): ReactNod
         {BEAT_CHOICES.map((choice) => (
           <option key={choice} value={choice}>
             {choice}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+type FamousPickerProps = { api: PluginApi; fill: (famous: FamousProgression) => void };
+
+/** The list of famous progressions: picking one fills the beats with it. The list then shows its first line again. */
+export function FamousPicker({ api, fill }: FamousPickerProps): ReactNode {
+  return (
+    <label className="rbs-tool-row">
+      {api.text.find('famous')}
+      <select
+        value=""
+        onChange={(event) => {
+          const famous = FAMOUS_PROGRESSIONS.find((known) => known.name === event.target.value);
+          if (famous !== undefined) fill(famous);
+        }}
+      >
+        <option value="">{api.text.find('pickFamous')}</option>
+        {FAMOUS_PROGRESSIONS.map((famous) => (
+          <option key={famous.name} value={famous.name}>
+            {api.text.find(`famousProgressions.${famous.name}`)}
           </option>
         ))}
       </select>

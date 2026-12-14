@@ -34,6 +34,11 @@ it starts in the key this browser kept, else C major.
   - lydian: I, II, iii, iv°, V, vi, vii.
   - mixolydian: I, ii, iii°, IV, v, vi, VII.
   - locrian: i°, II, iii, iv, V, VI, vii.
+- **Famous progressions** fills the beats from the first with a well-known progression, one
+  chord a beat, and empties the rest: pop (I–V–vi–IV), jazz (ii–V–I), 1950s (I–vi–IV–V), blues
+  cadence (I–IV–I–V), canon (I–V–vi–iii–IV–I–IV–V) and modal cadence (i–IV–i)
+  (`famous-progressions.ts`). Each chord takes its step in the key's mode, so ii–V–I is ii°–V–i
+  in minor. Chords past the last beat are left out.
 - **Beats in a bar** picks 2, 3, 4 or 6 beats a bar, 4 to start with. A change keeps the bars
   and the chords in order, so the last chords may be cut off.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the

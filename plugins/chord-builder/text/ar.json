@@ -159,6 +159,16 @@
     "i°": "i°",
     "vii": "vii"
   },
+  "famous": "تتابعات مشهورة",
+  "pickFamous": "املأ بـ…",
+  "famousProgressions": {
+    "pop": "بوب (I–V–vi–IV)",
+    "twoFiveOne": "جاز (ii–V–I)",
+    "fifties": "الخمسينيات (I–vi–IV–V)",
+    "blues": "قفلة البلوز (I–IV–I–V)",
+    "canon": "كانون (I–V–vi–iii–IV–I–IV–V)",
+    "modal": "قفلة مقامية (i–IV–i)"
+  },
   "grid": "تتابع الكوردات",
   "bar": "المازورة",
   "cell": "المازورة {bar}، النبضة {beat}: {chord}",
