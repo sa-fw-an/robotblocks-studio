@@ -15,10 +15,11 @@ const ALLOWED_STARTS = [
   'https://www.w3.org/TR/webcodecs-', // mediabunny's error messages about codec names
 ];
 
-/** Every outside address in a built file that is not on the allow list. */
-export function findOutsideLinks(fileText: string): string[] {
+/** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */
+export function findOutsideLinks(fileText: string, serverAddress?: string): string[] {
+  const allowed = serverAddress === undefined ? ALLOWED_STARTS : [...ALLOWED_STARTS, serverAddress];
   const links = fileText.match(LINK) ?? [];
-  return links.filter((link) => !ALLOWED_STARTS.some((start) => link.startsWith(start)));
+  return links.filter((link) => !allowed.some((start) => link.startsWith(start)));
 }
 
 function listTextFiles(folder: string): string[] {
@@ -27,9 +28,11 @@ function listTextFiles(folder: string): string[] {
 }
 
 // Run after the build: `node scripts/check-outside-links.ts apps/studio/dist`.
+// The app's build passes `--env-file-if-exists=.env.local`, so a server address set there is allowed.
 function checkFolder(folder: string): void {
   for (const path of listTextFiles(folder)) {
-    for (const link of findOutsideLinks(readFileSync(path, 'utf8'))) {
+    const fileText = readFileSync(path, 'utf8');
+    for (const link of findOutsideLinks(fileText, process.env.VITE_RBS_SERVER)) {
       process.stderr.write(`${path}  links outside the app: ${link}\n`);
       process.exitCode = 1;
     }
