@@ -11,6 +11,11 @@ export const TWO_NUMBERS = {
   right: { type: 'number', default: 0 },
 } satisfies SlotDefinitions;
 
+export const TWO_WHOLE_NUMBERS = {
+  left: { type: 'number', default: 4, rules: { whole: true } },
+  right: { type: 'number', default: 6, rules: { whole: true } },
+} satisfies SlotDefinitions;
+
 export const TWO_YES_NOS = {
   left: { type: 'yes-no', default: false },
   right: { type: 'yes-no', default: false },
