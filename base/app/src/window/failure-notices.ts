@@ -10,10 +10,15 @@ export function useFailureNotices(notifications: NotificationStore, findText: Fi
     const showNotice = () => {
       notifications.notify({ kind: 'error', words: findText('window.uncaughtFailure') });
     };
-    window.addEventListener('error', showNotice);
+    // An error event with no error is browser noise, like a resize loop warning or another
+    // site's "Script error.", which nothing in the app can act on.
+    const showErrorNotice = (event: ErrorEvent) => {
+      if (event.error !== undefined && event.error !== null) showNotice();
+    };
+    window.addEventListener('error', showErrorNotice);
     window.addEventListener('unhandledrejection', showNotice);
     return () => {
-      window.removeEventListener('error', showNotice);
+      window.removeEventListener('error', showErrorNotice);
       window.removeEventListener('unhandledrejection', showNotice);
     };
   }, [notifications, findText]);

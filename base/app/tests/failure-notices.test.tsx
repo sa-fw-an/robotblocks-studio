@@ -41,3 +41,13 @@ test('the notice is left to the browser too: the error is not hidden from its co
 
   expect(event.defaultPrevented).toBe(false);
 });
+
+test('an error event with no error, like a resize loop warning or "Script error.", shows nothing', async () => {
+  const { notifications } = await showWindow();
+
+  act(() => {
+    window.dispatchEvent(new ErrorEvent('error', { message: 'Script error.' }));
+  });
+
+  expect(shownWords(notifications)).toEqual([]);
+});
