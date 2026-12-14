@@ -40,8 +40,10 @@ passes: `repeat 2.5` runs twice, and any number below 1 runs no times.
 Variable names match whatever their case and outer spaces. Any name works, like
 `constructor`, except `__proto__`, which `set` stops with a kind message.
 
-`switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
-`case` and `default` only work inside a `switch`.
+`switch` runs the first `case` inside it whose value matches, or else the `default`, wherever the
+`default` sits. A `default` with a case below it waits: if no case matched, the switch runs its
+blocks a second time and only the `default` takes its turn (any other block in the switch runs
+again too). `case` and `default` only work inside a `switch`.
 
 ## Needs
 

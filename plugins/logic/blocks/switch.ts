@@ -9,8 +9,14 @@ export default defineBlock({
   mouths: ['do'],
   *run(ctx, { value }) {
     const switches = ctx.memory(memory).switches;
-    switches.push({ value, isMatched: false });
-    const signal = yield* ctx.runMouth('do');
+    const running = { value, isMatched: false, isDefaultWaiting: false, isDefaultTurn: false };
+    switches.push(running);
+    let signal = yield* ctx.runMouth('do');
+    // No case matched, so a default that waited for the cases after it runs now.
+    if (signal === undefined && !running.isMatched && running.isDefaultWaiting) {
+      running.isDefaultTurn = true;
+      signal = yield* ctx.runMouth('do');
+    }
     switches.pop();
     return signal;
   },
