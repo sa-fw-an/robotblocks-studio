@@ -1,0 +1,80 @@
+# Server-backed plugins
+
+Most plugins work alone in the browser. A few need a server: sharing projects with others, or asking an AI model. This page shows how such a plugin finds the server, and how it switches off when there is none.
+
+The app must always work without a server. A plugin that needs one switches off its own parts and says why; everything else keeps working.
+
+## Run the server on your computer
+
+The server lives in `server/`. It is plain Node, with no libraries.
+
+```sh
+cp server/.env.example server/.env   # once; fill in what you need
+pnpm server
+```
+
+It listens at `http://localhost:8787`. Each part of it, like sharing, is a **server feature**, which is on only when its lines in `server/.env` are filled in. To see which are on:
+
+```sh
+curl http://localhost:8787/health
+```
+
+How to add a server feature: [server/README.md](../server/README.md).
+
+## Tell the app where the server is
+
+The **server address** comes from, in this order:
+
+1. **Settings ▸ General ▸ Server address**, typed by the person using the app.
+2. `VITE_RBS_SERVER` in `apps/studio/.env.local`, read by `pnpm build` and the dev server. Git never keeps that file. The build's check for outside addresses allows this one.
+
+   ```sh
+   VITE_RBS_SERVER=http://localhost:8787
+   ```
+
+3. Neither: there is no server, and server-backed plugins switch off.
+
+A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`.
+
+## Switch off when there is no server
+
+Don't ask the server yourself. The `server-check` plugin does it once, with a short wait, and tells you why a feature is off.
+
+1. Add it to `needs` in `plugin.ts`:
+
+   ```ts
+   needs: ['server-check'],
+   ```
+
+2. Import its service type:
+
+   ```ts
+   import type { ServerCheckService } from '../server-check/services';
+   ```
+
+3. Check your server feature before you use it, like when your tool opens:
+
+   ```ts
+   const serverCheck = api.services.get<ServerCheckService>('server-check');
+   const check = await serverCheck.checkFeature('share');
+   if (!check.isOn) {
+     showMessage(serverCheck.whyOff(check.reason));
+     return;
+   }
+   await fetch(`${check.address}/projects`);
+   ```
+
+`whyOff` gives words in the app's language for each reason:
+
+| Reason | Means |
+|---|---|
+| `noAddress` | No server address is set. |
+| `noAnswer` | The server does not answer in time, or its answer is broken. |
+| `featureOff` | The server answers, but this server feature is not set up. |
+
+A failed check is not kept, so once the person starts the server or fixes the address, the next check finds it.
+
+## Don't
+
+- **Don't** let a plugin break, or block the app, when there is no server.
+- **Don't** put keys or secrets in the app. They stay in `server/.env`, and only the server uses them.

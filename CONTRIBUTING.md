@@ -20,6 +20,8 @@ pnpm build
 pnpm --filter @rbs/studio preview
 ```
 
+Some plugins, like sharing projects, need the small local server. Start it with `pnpm server`; how it works is in [handbook/server-backed-plugins.md](handbook/server-backed-plugins.md).
+
 ## Find your task in the handbook
 
 The [handbook](handbook/README.md) has one short page for each kind of change: add a plugin, add a block, use another plugin, change the UI, write an importer, test, release. Read the page for your task before you write code.
