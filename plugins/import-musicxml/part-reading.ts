@@ -13,6 +13,7 @@ import type {
   WrittenPitch,
 } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
+import { dynamicsVolume } from './note-marks';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
@@ -20,7 +21,13 @@ import { childNamed, childNumber, childrenNamed, childText } from './xml-element
 /** What the MusicXML reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
+  | 'writtenPitch'
+  | 'drumOnStaff'
+  | 'drumOf'
+  | 'instrumentOf'
+  | 'playOrder'
+  | 'graceLengths'
+  | 'volumeOf'
 >;
 
 /** What a note sounds: a pitch, or in a drum part a drum and its MIDI key. */
@@ -50,6 +57,8 @@ export type PartReading = {
   // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
   graceTime: Fraction;
   graces: WaitingGraces | undefined;
+  // The volume of the last dynamics mark, which every note after it plays at, in the file's order.
+  volume: number | undefined;
   music: MeasureMusic;
 };
 
@@ -133,6 +142,11 @@ function readTempo(reading: PartReading, element: Element): void {
   reading.music.changes.push({ at: reading.at, kind: 'tempo', quartersPerMinute: tempo });
 }
 
+// A dynamics mark holds until the next one, from measure to measure.
+function readDynamics(reading: PartReading, direction: Element): void {
+  reading.volume = dynamicsVolume(direction, reading.tools) ?? reading.volume;
+}
+
 /** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
  * notes before a backup or forward lead to no note, so they are left out. */
 export function readMeasureMark(reading: PartReading, child: Element): void {
@@ -145,4 +159,5 @@ export function readMeasureMark(reading: PartReading, child: Element): void {
   if (child.tagName === 'forward') moveTo(reading, addFractions(reading.at, duration));
   if (child.tagName === 'attributes') readAttributes(reading, child);
   if (child.tagName === 'direction' || child.tagName === 'sound') readTempo(reading, child);
+  if (child.tagName === 'direction') readDynamics(reading, child);
 }

@@ -47,6 +47,7 @@ export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
     lastStart: NO_TIME,
     graceTime: NO_TIME,
     graces: undefined,
+    volume: undefined,
     music: { notes: [], changes: [], length: NO_TIME },
   };
   return { part, isDrums, measures: part.measures.map((measure) => readMeasure(reading, measure)) };
