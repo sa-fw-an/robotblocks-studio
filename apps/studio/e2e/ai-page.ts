@@ -10,7 +10,8 @@ import { showTool } from './tool-page';
 
 /** The port our server listens on in these tests, apart from a server you may run yourself. */
 const AI_SERVER_PORT = 8797;
-const AI_SERVER = `http://localhost:${String(AI_SERVER_PORT)}`;
+// The server listens on 127.0.0.1 only, so the address names it, not localhost, which may mean ::1.
+const AI_SERVER = `http://127.0.0.1:${String(AI_SERVER_PORT)}`;
 const PREVIEW_PAGE = 'http://localhost:4173';
 
 /** What the fake AI provider says, chosen by words in the tool's rules. */
