@@ -80,10 +80,16 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 // The window keeps the grid shown, so closing and opening it again, or reloading the page, brings it back.
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const { openedFrom } = toolWindow;
-  const [grid, setGrid] = useState(() => {
+  const [first] = useState(() => {
     const setup = readSetup(api.program.read(), openedFrom, optional);
-    return restoreGrid(toolWindow.saved, openedFrom, setup);
+    const restored = restoreGrid(toolWindow.saved, openedFrom, setup);
+    return { grid: restored, isRestored: restored !== setup };
   });
+  const [grid, setGrid] = useState(first.grid);
+  // There is one kept grid per tool, so another tool block's window would replace it: closing asks first.
+  useEffect(() => {
+    if (first.isRestored) toolWindow.setUnsavedWork(true);
+  }, []);
   useEffect(() => {
     toolWindow.save(gridToSave(openedFrom, grid));
   }, [grid]);
