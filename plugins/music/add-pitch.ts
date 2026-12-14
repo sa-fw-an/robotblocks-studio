@@ -85,8 +85,16 @@ function addNeighbour(target: PitchTarget, pitch: PitchValue) {
 }
 
 // A pitch `map-pitch-to-drum` named plays its drum instead, unless a `set-drum` around it picks one.
-function mappedDrumOf(thread: MusicThreadMemory, semitone: number): string | undefined {
-  return thread.drumForPitches === null ? thread.drumOfPitch[String(semitone)] : undefined;
+function mappedDrumOf(thread: MusicThreadMemory, semitone: number | undefined): string | undefined {
+  if (semitone === undefined || thread.drumForPitches !== null) return undefined;
+  return thread.drumOfPitch[String(semitone)];
+}
+
+// Inside `map-pitch-to-drum` a pitch is mapped to its drum, by semitone, and not played. Gives back whether it was.
+function mapToDrum(thread: MusicThreadMemory, semitone: number | undefined): boolean {
+  if (thread.mappingDrum === null || semitone === undefined) return false;
+  thread.drumOfPitch[String(semitone)] = thread.mappingDrum;
+  return true;
 }
 
 // Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
@@ -166,6 +174,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
     thread.definingMode.push(pitchNumberOf(changed, thread, tuning));
     return;
   }
+  if (mapToDrum(thread, semitone)) return;
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= pitch;
   if (thread.arpeggio.length === 0) {
@@ -201,6 +210,14 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
   // Hertz keep their own octave, so a pitch people can't hear stays unheard.
   const changed = movedPitch(thread, nearest, tuning);
+  // Hertz map to a drum, and play one, by their nearest pitch.
+  const semitone = semitoneOf(changed, tuning);
+  if (mapToDrum(thread, semitone)) return;
+  const mappedDrum = mappedDrumOf(thread, semitone);
+  if (mappedDrum !== undefined) {
+    note.drums.push({ drum: mappedDrum, block: target.block });
+    return;
+  }
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)
