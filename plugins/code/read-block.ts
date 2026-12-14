@@ -12,4 +12,9 @@ export type ReadBlock = {
   line: number;
   slots: Record<string, ReadSlot>;
   inside: Record<string, ReadBlock[]>;
+  // Folded to its top row in the editor, written as `// folded` at the end of its first line.
+  collapsed?: true;
 };
+
+/** One stack read from the code: its function's name, like `stack2`, and its blocks, top to bottom. */
+export type ReadStack = { name: string; blocks: ReadBlock[] };

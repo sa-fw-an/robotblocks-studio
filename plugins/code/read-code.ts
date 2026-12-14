@@ -11,23 +11,26 @@ import {
   takeText,
 } from './code-reader';
 import type { Reader } from './code-reader';
-import type { ReadBlock, ReadSlot } from './read-block';
+import type { ReadBlock, ReadSlot, ReadStack } from './read-block';
 import { nameSlots, readSlot } from './read-value';
 import { writeExample } from './write-example';
 
 // What one argument of a call is: a slot's value, or a mouth written as `async () => { … }`.
 type Argument = { slot: ReadSlot } | { mouth: ReadBlock[] };
 
-function makeBlock(
-  name: string,
-  shape: CodeShape,
-  parts: { line: number; values: ReadSlot[]; mouths: ReadBlock[][] },
-): ReadBlock {
+// What a block is made of, as read: its first line, its slots' values and its mouths' blocks.
+type BlockParts = { line: number; values: ReadSlot[]; mouths: ReadBlock[][] };
+
+function makeBlock(reader: Reader, name: string, shape: CodeShape, parts: BlockParts): ReadBlock {
   const inside: Record<string, ReadBlock[]> = {};
   shape.mouths.forEach((mouth, index) => {
     inside[mouth] = parts.mouths[index] ?? [];
   });
-  return { name, line: parts.line, slots: nameSlots(shape, parts.values, parts.line), inside };
+  const slots = nameSlots(shape, parts.values, parts.line);
+  const block: ReadBlock = { name, line: parts.line, slots, inside };
+  // Only a block with a mouth folds.
+  if (shape.mouths.length > 0 && reader.foldedLines.has(parts.line)) block.collapsed = true;
+  return block;
 }
 
 // A Start block is only ever alone at the top of a stack.
@@ -108,7 +111,12 @@ function readCall(reader: Reader): ReadBlock {
   }
   const args = readArguments(reader, method.line);
   takeIfNext(reader, ';');
-  return makeBlock(found.fullName, found.shape, splitArguments(args, found.shape, method.line));
+  return makeBlock(
+    reader,
+    found.fullName,
+    found.shape,
+    splitArguments(args, found.shape, method.line),
+  );
 }
 
 // `( test )` after if or while.
@@ -139,15 +147,20 @@ function readRepeat(reader: Reader, line: number): ReadBlock {
   readLoopName(reader, name);
   takeText(reader, '++');
   takeText(reader, ')');
-  return makeJavaScriptBlock('repeat', { line, values: [times], mouths: [readBody(reader)] });
+  return makeJavaScriptBlock(reader, 'repeat', {
+    line,
+    values: [times],
+    mouths: [readBody(reader)],
+  });
 }
 
 function makeJavaScriptBlock(
+  reader: Reader,
   form: 'repeat' | 'if' | 'if-else' | 'while',
-  parts: { line: number; values: ReadSlot[]; mouths: ReadBlock[][] },
+  parts: BlockParts,
 ): ReadBlock {
   const found = findForm(form);
-  return makeBlock(found.fullName, found.shape, parts);
+  return makeBlock(reader, found.fullName, found.shape, parts);
 }
 
 /** Reads `if (test) { … }`, with `else { … }` after it for if-else. */
@@ -155,8 +168,8 @@ function readIf(reader: Reader, line: number): ReadBlock {
   const values = [readTest(reader)];
   const then = readBody(reader);
   if (!takeIfNext(reader, 'else'))
-    return makeJavaScriptBlock('if', { line, values, mouths: [then] });
-  return makeJavaScriptBlock('if-else', { line, values, mouths: [then, readBody(reader)] });
+    return makeJavaScriptBlock(reader, 'if', { line, values, mouths: [then] });
+  return makeJavaScriptBlock(reader, 'if-else', { line, values, mouths: [then, readBody(reader)] });
 }
 
 function readStatement(reader: Reader): ReadBlock {
@@ -166,29 +179,29 @@ function readStatement(reader: Reader): ReadBlock {
   if (takeIfNext(reader, 'if')) return readIf(reader, line);
   if (!takeIfNext(reader, 'while')) return readCall(reader);
   const values = [readTest(reader)];
-  return makeJavaScriptBlock('while', { line, values, mouths: [readBody(reader)] });
+  return makeJavaScriptBlock(reader, 'while', { line, values, mouths: [readBody(reader)] });
 }
 
 // `async function stack1(mouse) { … }`: the name may be any name.
-function readStack(reader: Reader): ReadBlock[] {
+function readStack(reader: Reader): ReadStack {
   takeText(reader, 'async');
   takeText(reader, 'function');
-  takeName(reader);
+  const name = takeName(reader).text;
   takeText(reader, '(');
   takeText(reader, 'mouse');
   takeText(reader, ')');
-  return readBody(reader, true);
+  return { name, blocks: readBody(reader, true) };
 }
 
-function readStacks(text: string): ReadBlock[][] {
+function readStacks(text: string): ReadStack[] {
   const reader = startReading(text);
-  const stacks: ReadBlock[][] = [];
+  const stacks: ReadStack[] = [];
   while (peek(reader) !== undefined) stacks.push(readStack(reader));
-  return stacks.filter((stack) => stack.length > 0);
+  return stacks.filter((stack) => stack.blocks.length > 0);
 }
 
 /** Reads the code into stacks of blocks, top to bottom, or gives the first problem. The code is only read, never run. */
-export function readCode(text: string): { stacks: ReadBlock[][] } | { problem: CodeProblem } {
+export function readCode(text: string): { stacks: ReadStack[] } | { problem: CodeProblem } {
   try {
     return { stacks: readStacks(text) };
   } catch (error) {

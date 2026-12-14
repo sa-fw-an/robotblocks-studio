@@ -9,6 +9,9 @@ export type CodeLine = { text: string; block?: BlockId };
 /** The mark at the start of a line that stands for a block the code can't show. */
 export const CANT_SHOW_MARK = '// !';
 
+/** The comment at the end of a block's first line that says the block is folded in the editor. */
+export const FOLDED_MARK = '// folded';
+
 const INDENT = '  ';
 const LOOP_NAMES = ['i', 'j', 'k'];
 
@@ -30,6 +33,11 @@ function inside(place: Place): Place {
   return { ...place, depth: place.depth + 1 };
 }
 
+// The first line of a block with a mouth, with the folded mark when it is folded.
+function openingLine(block: ProjectBlock, opening: string): string {
+  return block.collapsed === true ? `${opening} ${FOLDED_MARK}` : opening;
+}
+
 // One block being written: where it is, and how it is written.
 type Spot = { id: BlockId; block: ProjectBlock; shape: CodeShape; place: Place };
 
@@ -42,7 +50,8 @@ function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
     addLine(writer, place, `${call}${args.join(', ')});`, id);
     return;
   }
-  addLine(writer, place, `${call}${[...args, 'async () => {'].join(', ')}`, id);
+  const opening = `${call}${[...args, 'async () => {'].join(', ')}`;
+  addLine(writer, place, openingLine(block, opening), id);
   shape.mouths.forEach((mouth, index) => {
     if (index > 0) addLine(writer, place, '}, async () => {', id);
     writeChain(writer, block.inside?.[mouth], inside(place));
@@ -53,7 +62,7 @@ function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
 // A block written as plain JavaScript: `opening {`, its mouths split by `} else {`, then `}`.
 function writeBraces(writer: Writer, spot: Spot, opening: string, inner: Place): void {
   const { id, block, shape, place } = spot;
-  addLine(writer, place, `${opening} {`, id);
+  addLine(writer, place, openingLine(block, `${opening} {`), id);
   shape.mouths.forEach((mouth, index) => {
     if (index > 0) addLine(writer, place, '} else {', id);
     writeChain(writer, block.inside?.[mouth], inner);

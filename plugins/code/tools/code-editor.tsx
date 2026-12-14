@@ -50,6 +50,15 @@ function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode
   );
 }
 
+function ProblemLine({ problem }: { problem: string | undefined }): ReactNode {
+  if (problem === undefined) return null;
+  return (
+    <p role="alert" className="code-problem">
+      {problem}
+    </p>
+  );
+}
+
 /** Edits the code as plain text. Make blocks turns it back into the project's stacks. */
 export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): ReactNode {
   const [startCode, setStartCode] = useState(code);
@@ -65,6 +74,11 @@ export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): R
     close();
   };
   const makeBlocks = () => {
+    // The same code as the blocks write gives the same blocks, so new ids would only add an undo step.
+    if (text === code) {
+      stopEditing();
+      return;
+    }
     const found = makeBlocksFromCode(api, text);
     if (found === undefined) stopEditing();
     else setProblem(found);
@@ -80,11 +94,7 @@ export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): R
     <>
       <EditorButtons api={api} isStale={isStale} makeBlocks={makeBlocks} cancel={stopEditing} />
       {isStale && <StaleNotice api={api} loadNewCode={loadNewCode} replaceAnyway={makeBlocks} />}
-      {problem !== undefined && (
-        <p role="alert" className="code-problem">
-          {problem}
-        </p>
-      )}
+      <ProblemLine problem={problem} />
       <EditorText api={api} text={text} changeText={changeText} />
     </>
   );

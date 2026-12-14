@@ -1,6 +1,6 @@
 import { readTokens } from './code-tokens';
 import type { Token } from './code-tokens';
-import { CANT_SHOW_MARK } from './write-code';
+import { CANT_SHOW_MARK, FOLDED_MARK } from './write-code';
 
 // Deeper than any program a person writes, and shallow enough that reading never runs out of stack.
 const MOST_DEPTH = 200;
@@ -16,8 +16,14 @@ export class CodeProblem extends Error {
   }
 }
 
-/** The tokens still to read, without spaces and comments, and how deeply nested the reading is now. */
-export type Reader = { tokens: Token[]; next: number; depth: number; lastLine: number };
+/** The tokens still to read, without spaces and comments, how deeply nested the reading is now, and the lines marked folded. */
+export type Reader = {
+  tokens: Token[];
+  next: number;
+  depth: number;
+  lastLine: number;
+  foldedLines: Set<number>;
+};
 
 /** A reader for code text. A `// !` line, or a character the code view doesn't read, is a problem. */
 export function startReading(text: string): Reader {
@@ -31,7 +37,11 @@ export function startReading(text: string): Reader {
     }
   }
   const tokens = all.filter((token) => token.kind !== 'space' && token.kind !== 'comment');
-  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1 };
+  const folded = all.filter(
+    (token) => token.kind === 'comment' && token.text.trim() === FOLDED_MARK,
+  );
+  const foldedLines = new Set(folded.map((token) => token.line));
+  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines };
 }
 
 /** The next token, without taking it, or undefined at the end. */

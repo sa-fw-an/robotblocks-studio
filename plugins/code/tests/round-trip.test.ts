@@ -14,7 +14,7 @@ function textOf(project: ReturnType<typeof makeProject>): string {
 function readTrees(text: string) {
   const read = readCode(text);
   if ('problem' in read) throw read.problem;
-  return read.stacks.map((chain) => chain.map(readTree));
+  return read.stacks.map((stack) => stack.blocks.map(readTree));
 }
 
 test('blocks to code to blocks gives the same blocks, for every block the code view can write', () => {
@@ -84,4 +84,19 @@ test('code a person typed, with comments, other spacing and no semicolons, still
       },
     ],
   ]);
+});
+
+test('a folded block comes back folded, marked at the end of its first line', () => {
+  const project = makeProject(
+    {
+      b1: { name: 'logic.repeat', collapsed: true, inside: { do: 'b2' } },
+      b2: { name: 'music.note', collapsed: true, inside: { do: 'b3' } },
+      b3: { name: 'turtle.clear' },
+    },
+    ['b1'],
+  );
+  const text = textOf(project);
+
+  expect(text).toContain('for (let i = 0; i < 4; i++) { // folded');
+  expect(readTrees(text)).toEqual(stacksOf(project));
 });
