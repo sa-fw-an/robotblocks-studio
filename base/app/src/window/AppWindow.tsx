@@ -1,6 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, Position, Project } from '@rbs/plugin-api';
-import { useRef, useSyncExternalStore } from 'react';
+import type { BlockId, FilesApi, Position, Project } from '@rbs/plugin-api';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -105,6 +105,8 @@ export type AppWindowProps = {
   installOffer: InstallOffer;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  // The window hands its way of opening save files to the join, for a plugin's `api.files.openProject`.
+  keepProjectOpener: (openProject: FilesApi['openProject']) => void;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -141,6 +143,10 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     ...props,
     storage: props.projectStorage,
     registry: props.kernel.registry,
+  });
+  // Handed over after every draw, so the plugin's call always reaches this draw's questions.
+  useEffect(() => {
+    props.keepProjectOpener(files.openProject);
   });
   useWindowKeys(rootRef, { ...props, files });
   const fileDrop = useFileDrop(files.openFile);
