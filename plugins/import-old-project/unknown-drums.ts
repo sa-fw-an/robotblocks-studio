@@ -51,6 +51,7 @@ const OLD_DEFAULT_DRUM = 'kick';
 const DRUM_SLOTS: ReadonlySet<string> = new Set([
   'drums.play-drum drum',
   'drums.set-drum drum',
+  'drums.map-pitch-to-drum drum',
   'drums.play-effect effect',
 ]);
 

@@ -37,6 +37,7 @@ export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
   notevolumefactor: { name: 'music.volume', isValue: true },
   playdrum: { name: 'drums.play-drum', slots: ['drum'] },
   setdrum: { name: 'drums.set-drum', slots: ['drum'], mouths: ['do'] },
+  mapdrum: { name: 'drums.map-pitch-to-drum', slots: ['drum'], mouths: ['do'] },
   playeffect: { name: 'drums.play-effect', slots: ['effect'] },
   playnoise: { name: 'drums.play-noise', slots: ['noise'] },
 };

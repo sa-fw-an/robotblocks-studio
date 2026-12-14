@@ -7,7 +7,7 @@ files in `samples/`.
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume` |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume`, `map-pitch-to-drum` (Holder) |
 
 - `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
   built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
@@ -15,6 +15,11 @@ files in `samples/`.
   lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
   there before.
+- `map-pitch-to-drum` plays nothing itself. From then on, for the rest of the thread, every pitch
+  that its mouth names plays its drum instead, wherever it comes: map sol 4 to the kick, and every
+  later sol 4 is a kick. A `set-drum` around a pitch still wins. The palette shows it holding
+  sol 4. The table lives in music's thread memory, set through the `music` service. The old
+  app's `mapdrum` opens as this block.
 - `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
   here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
   volume lives in music's thread memory, set through the `music` service.

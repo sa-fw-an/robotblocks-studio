@@ -1,4 +1,4 @@
-import type { BlockCtx, PlainValue, Value } from '@rbs/plugin-api';
+import type { BlockCtx, PlainValue, SlotDefinition, Value } from '@rbs/plugin-api';
 import type { SynthName } from '../sound/services';
 
 /** One sound of the kit: its id, saved in projects, and how loud volume 50 plays it, out of 100. */
@@ -59,6 +59,13 @@ export const ANIMALS: readonly KitSound[] = [
   { id: 'dog' },
   { id: 'duck' },
 ];
+
+/** A slot naming a drum of the kit, the kick to start with, as the drum blocks have it. */
+export const DRUM_SLOT = {
+  type: 'drums.drum',
+  default: 'kick',
+  pickerOptions: { list: 'drums' },
+} satisfies SlotDefinition;
 
 /** Every sound a `drums.drum` slot can name: drums, then bells, then sound effects, then animals. */
 export const KIT: readonly KitSound[] = [...DRUMS, ...BELLS, ...EFFECTS, ...ANIMALS];

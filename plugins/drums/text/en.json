@@ -6,7 +6,8 @@
   },
   "templates": {
     "set-drum": "set drum",
-    "note-drum": "note with drum"
+    "note-drum": "note with drum",
+    "map-pitch-to-drum": "map pitch to drum"
   },
   "errors": {
     "unknownDrum": "There's no drum, sound effect or noise called '{name}'."
@@ -102,7 +103,16 @@
   },
   "fixed-drum": {
     "label": "drum",
-    "slots": { "value": "drum" },
+    "slots": {
+      "value": "drum"
+    },
     "help": "A drum or a sound, like kick drum."
+  },
+  "map-pitch-to-drum": {
+    "label": "map pitch to drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
   }
 }

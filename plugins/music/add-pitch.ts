@@ -84,12 +84,23 @@ function addNeighbour(target: PitchTarget, pitch: PitchValue) {
   });
 }
 
+// A pitch `map-pitch-to-drum` named plays its drum instead, unless a `set-drum` around it picks one.
+function mappedDrumOf(thread: MusicThreadMemory, semitone: number): string | undefined {
+  return thread.drumForPitches === null ? thread.drumOfPitch[String(semitone)] : undefined;
+}
+
 // Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
 function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
   const { thread, tuning } = target;
-  if (semitoneOf(pitch, tuning) === undefined) return;
-  const hz = tunedHertz(pitch, tuning) * thread.ratio;
+  const semitone = semitoneOf(pitch, tuning);
+  if (semitone === undefined) return;
   target.note.namedPitches.push(pitch);
+  const mappedDrum = mappedDrumOf(thread, semitone);
+  if (mappedDrum !== undefined) {
+    target.note.drums.push({ drum: mappedDrum, block: target.block });
+    return;
+  }
+  const hz = tunedHertz(pitch, tuning) * thread.ratio;
   addSound(target, hz, thread.ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
   addNeighbour(target, pitch);
   for (const ratio of thread.ratioIntervals) {
