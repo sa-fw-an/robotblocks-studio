@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { subtractNumbers } from '../number-maths';
+import { checkAnswer, subtractNumbers } from '../number-maths';
 import { TWO_FRACTIONS } from '../slot-pairs';
 
 export default defineBlock({
@@ -8,5 +8,5 @@ export default defineBlock({
   shape: 'value',
   gives: 'number',
   slots: TWO_FRACTIONS,
-  run: (_ctx, { left, right }) => subtractNumbers(left, right),
+  run: (ctx, { left, right }) => checkAnswer(ctx, subtractNumbers(left, right)),
 });
