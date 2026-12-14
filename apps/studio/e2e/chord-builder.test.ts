@@ -26,6 +26,6 @@ test('a Chord builder block opens its bars; placed chords are made into a stack 
   const blocksBefore = await workspaceBlocks(page).count();
   await tool.getByRole('button', { name: 'Make blocks' }).click();
 
-  // set-key, then 4 notes: I (3 pitches), a rest, V7 (4 pitches), a rest.
-  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 4 + 3 + 1 + 4 + 1);
+  // set-key, set-meter, then 4 notes: I (3 pitches), a rest, V7 (4 pitches), a rest.
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 1 + 4 + 3 + 1 + 4 + 1);
 });
