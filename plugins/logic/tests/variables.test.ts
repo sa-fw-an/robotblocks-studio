@@ -94,6 +94,14 @@ test('variable names match whatever their case and outer spaces', () => {
   expect(runBlock(get, world, { name: 'score' })).toBe(5);
 });
 
+test('variable names match whatever spaces sit between their words', () => {
+  const world = makeFakeWorld();
+
+  runBlock(set, world, { name: 'my  box', value: 5 });
+
+  expect(runBlock(get, world, { name: 'my\u00a0box' })).toBe(5);
+});
+
 test('a broken entry in the variable list is left out', () => {
   const world = makeFakeWorld(withVariables([{ name: 7 }, 'lives', null]));
 
