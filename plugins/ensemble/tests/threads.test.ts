@@ -57,6 +57,16 @@ test("stop turtle stops each running thread of the named turtle's stack", () => 
   expect(world.stopped).toEqual([2, 3]);
 });
 
+test("stop turtle also stops threads that run as that turtle, like a click's", () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+  const clickThread = { ...runningThread(4, 'c1', 0), home: 's2' };
+  world.threads = [runningThread(1, 's1', 0), clickThread];
+
+  runBlock(stopThread, world, { name: 'Myrtle' });
+
+  expect(world.stopped).toEqual([4]);
+});
+
 test("turtle sync waits until this thread reaches the named turtle's time", () => {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
   world.threads = [runningThread(2, 's2', 1.5)];
