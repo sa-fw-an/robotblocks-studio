@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "p_number_blocks",
+  "title": "Number blocks",
+  "created": "2026-12-14T00:00:00Z",
+  "modified": "2026-12-14T00:00:00Z",
+  "app": "0.8.9",
+  "plugins": [{ "name": "logic", "version": 1 }],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "p1" } },
+    "p1": { "name": "logic.print", "slots": { "value": { "block": "k1" } }, "next": "p2" },
+    "k1": {
+      "name": "logic.keep-between",
+      "slots": { "value": { "block": "g2" }, "low": 0, "high": 5 }
+    },
+    "g2": { "name": "logic.gcd", "slots": { "left": 12, "right": 18 } },
+    "p2": { "name": "logic.print", "slots": { "value": { "block": "g1" } } },
+    "g1": { "name": "logic.gcd", "slots": { "left": 12, "right": 18 } }
+  }
+}

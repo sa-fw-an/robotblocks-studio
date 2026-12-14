@@ -23,11 +23,14 @@ Opened from a tool block, adding, changing, removing or sorting a row also chang
 
 The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
 
+The tool window keeps the grid (`app.toolSaved.phrase-maker.grid`) in this browser, one for each tool block in each project, so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. Only the newest 20 grids are kept. When the block's rows have changed since, marks stay on the rows still there (the same pitch, hertz, drum or drawing) and a removed row's marks go, as when the open tool follows its tool block. When the note values the block's rhythms set up have changed, the tool starts from the block again. A kept grid is only in this browser, not in the project: a window that brings cells back has unsaved work, and closing it asks first.
+
 The parts, each in its own file:
 
 - `grid.ts`, `column-edits.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
 - `drawing-rows.ts`: the drawing blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
+- `saved-grid.ts`: the grid the tool window keeps, and reading it back;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
 - `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
