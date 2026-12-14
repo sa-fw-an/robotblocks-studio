@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import clear from '../blocks/clear';
 import forward from '../blocks/forward';
 import right from '../blocks/right';
 import wrap from '../blocks/wrap';
@@ -113,4 +114,14 @@ test('a move inside a note grows as one line that replaces itself, and ends as o
   expect(whole).toHaveLength(1);
   expect(whole[0]?.points[0]).toEqual({ x: 0, y: 0 });
   expect(whole[0]?.points.at(-1)?.y).toBeCloseTo(100);
+});
+
+test('clear inside a note takes away the moves kept before it in that note', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+  runBlock(clear, thread);
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  expect(linesOn(run.stage)).toEqual([]);
 });
