@@ -104,6 +104,19 @@ test('scale steps between two pitches count walking up: an overshoot counts as a
   expect(scaleStepsBetween(c4 + 4, c4 + 1, C_MAJOR.scale)).toBe(-2);
 });
 
+test('a scalar step of a billion moves whole octaves at once', () => {
+  const c4 = 48;
+  const steps = 1_000_000_000;
+  expect(stepAlongScale(c4, C_MAJOR.scale, steps * 7)).toBe(c4 + steps * 12);
+  expect(stepAlongScale(c4 + 1, C_MAJOR.scale, -(steps * 7 + 1))).toBe(c4 - steps * 12);
+});
+
+test('scale steps between pitches far apart count every step: C1 to C10 is 108 semitones', () => {
+  const chromatic = { tonic: 0, offsets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] };
+  expect(scaleStepsBetween(12, 120, chromatic)).toBe(108);
+  expect(scaleStepsBetween(121, 13, C_MAJOR.scale)).toBe(-64);
+});
+
 test('walking up the G major scale crosses into the next octave at C', () => {
   let pitch = { name: 'G', octave: 4 };
   const names: string[] = [];

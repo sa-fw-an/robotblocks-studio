@@ -9,9 +9,9 @@ export const DICTIONARY_NAME_SLOTS = {
 // This name would change how every object works, so it can't be a name or a key.
 const RESERVED_KEY = '__proto__';
 
-// Trim, then simple lowercase, so dictionary names match like variable names do.
+// Trim, squash runs of spaces, then simple lowercase, so dictionary names match like variable names do.
 function nameKey(name: string): string {
-  return name.trim().toLowerCase();
+  return name.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 /** Stops the thread kindly if this key is the one JavaScript keeps for itself. */
@@ -21,18 +21,18 @@ export function checkKey(ctx: BlockCtx, key: string): void {
 
 /** The dictionary with this name, or undefined if nothing was ever set in it. */
 export function findDictionary(ctx: BlockCtx, name: string): Record<string, Value> | undefined {
-  return ctx.sharedMemory(memory).dictionaries[nameKey(name)];
+  const dictionaries = ctx.sharedMemory(memory).dictionaries;
+  const key = nameKey(name);
+  // Only the dictionary's own entries, so a name like "constructor" never finds Object's.
+  return Object.hasOwn(dictionaries, key) ? dictionaries[key] : undefined;
 }
 
 /** The dictionary with this name, made empty the first time. */
 export function dictionaryFor(ctx: BlockCtx, name: string): Record<string, Value> {
-  const key = nameKey(name);
-  checkKey(ctx, key);
-  const dictionaries = ctx.sharedMemory(memory).dictionaries;
-  const found = dictionaries[key];
+  const found = findDictionary(ctx, name);
   if (found !== undefined) return found;
   const made: Record<string, Value> = {};
-  dictionaries[key] = made;
+  replaceDictionary(ctx, name, made);
   return made;
 }
 

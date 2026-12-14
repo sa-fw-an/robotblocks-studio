@@ -14,6 +14,7 @@
     "switch": "switch"
   },
   "errors": {
+    "reservedName": "'{name}' can't be used as a variable name. Please choose another.",
     "noVariable": "There's no variable called '{name}'.",
     "variableNotNumber": "The variable '{name}' needs to hold a number to change it.",
     "noAction": "There's no action called '{name}'.",
@@ -75,7 +76,7 @@
   },
   "default": {
     "label": "default",
-    "help": "Goes last inside 'switch'. Runs the blocks inside if no case above it matched."
+    "help": "Must be the last block inside 'switch'. Runs the blocks inside if no case above it matched."
   },
   "stop": {
     "label": "stop",
