@@ -34,7 +34,7 @@ The **server address** comes from, in this order:
 
 3. Neither: there is no server, and server-backed plugins switch off.
 
-A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`.
+A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`. Only an `http://` or `https://` address counts; one with a query (`?`) or a hash (`#`) is skipped.
 
 The built app's security rules (its Content Security Policy, in `apps/studio/checks/page-security.ts`) let it call only:
 
