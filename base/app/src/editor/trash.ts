@@ -112,24 +112,45 @@ function findFreePlace(project: Project, at: Position): Position {
   return place;
 }
 
-/** Puts a trash item back as a stack where it was, or next to it, as one "add" edit step with new ids. */
+type RestoreParts = { source: Pick<ProjectSource, 'read' | 'apply'>; fragments: Fragments };
+
+// Each item comes back as one stack where it was, or next to it, all in one "add" edit step with new ids.
+// Each item is one stack, so the step's new tops are the items' tops, in order.
+async function restoreItems(
+  trash: Trash,
+  items: readonly TrashItem[],
+  parts: RestoreParts,
+  label: string,
+): Promise<void> {
+  const project = parts.source.read();
+  const pieces = items.map((item) => ({ text: item.text, at: findFreePlace(project, item.at) }));
+  const step = await parts.fragments.pasteMany(pieces, label);
+  // A refused restore, like one over the block limit, leaves the items in the trash.
+  if (step === undefined) return;
+  parts.source.apply(step);
+  const restored = items.flatMap((item, index) => {
+    const top = step.focus[index];
+    return top === undefined ? [] : [{ top, item }];
+  });
+  // Only the newest restores are remembered, like the trash itself.
+  trash.setState((state) => ({
+    items: state.items.filter((other) => !items.includes(other)),
+    restored: [...restored, ...state.restored].slice(0, TRASH_LIMIT),
+  }));
+}
+
+/** Puts a trash item back as a stack where it was, or next to it, as one edit step. */
 export async function restoreFromTrash(
   trash: Trash,
   item: TrashItem,
-  parts: { source: Pick<ProjectSource, 'read' | 'apply'>; fragments: Fragments },
+  parts: RestoreParts,
 ): Promise<void> {
-  const at = findFreePlace(parts.source.read(), item.at);
-  const step = await parts.fragments.paste(item.text, at, 'editor.steps.restore');
-  // A refused restore, like one over the block limit, leaves the item in the trash.
-  if (step === undefined) return;
-  parts.source.apply(step);
-  takeOutOfTrash(trash, item);
-  const top = step.focus[0];
-  if (top === undefined) return;
-  // Only the newest restores are remembered, like the trash itself.
-  trash.setState((state) => ({
-    restored: [{ top, item }, ...state.restored].slice(0, TRASH_LIMIT),
-  }));
+  await restoreItems(trash, [item], parts, 'editor.steps.restore');
+}
+
+/** Puts every trash item back, each where it was, as one edit step: one undo takes them all back. */
+export async function restoreAll(trash: Trash, parts: RestoreParts): Promise<void> {
+  await restoreItems(trash, trash.getState().items, parts, 'editor.steps.restoreAll');
 }
 
 /** Takes one item out of the trash: after a restore, or for good with "Delete forever". */

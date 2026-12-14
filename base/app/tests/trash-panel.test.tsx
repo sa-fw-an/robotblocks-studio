@@ -162,3 +162,20 @@ test('undoing a restore puts the item back in the trash, and redo takes it out a
     expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1']);
   });
 });
+
+test('Restore all puts every item back as one edit step, and one undo puts them all in the trash again', async () => {
+  const { mounted } = await openTrashWithTwo();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Restore all' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(2);
+  });
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(4);
+  expect(mounted.editor.trash.getState().items).toEqual([]);
+  mounted.source.undo();
+  expect(mounted.source.read().stacks).toEqual([]);
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1', 'go']);
+  });
+});

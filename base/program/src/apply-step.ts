@@ -4,7 +4,7 @@ import { checkProjectRules } from './project-rules';
 import type { ProgramSetup } from './program-setup';
 import { isSameValue } from './same-value';
 
-// All or nothing: the changes go on a copy, and the copy is used only if every rule still holds.
+/** The project after one edit step. All or nothing: the changes go on a copy, used only if every rule still holds. */
 export function applyStep(project: Project, step: EditStep, setup: ProgramSetup): Project {
   const copy = structuredClone(project);
   for (const change of step.changes) applyChange(copy, change, setup);
