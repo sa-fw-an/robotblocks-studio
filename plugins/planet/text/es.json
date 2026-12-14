@@ -1,0 +1,86 @@
+{
+  "title": "Planeta",
+  "description": "Comparte proyectos en línea, y busca, abre y remezcla lo que comparten otros.",
+  "checking": "Preguntando al servidor…",
+  "tryAgain": "Probar de nuevo",
+  "publish": "Publicar este proyecto…",
+  "screens": {
+    "explore": "Explorar",
+    "mine": "Mis proyectos"
+  },
+  "find": {
+    "words": "Palabras",
+    "tag": "Etiqueta",
+    "order": "Orden",
+    "newest": "Más nuevos",
+    "remixed": "Más remezclados",
+    "go": "Buscar",
+    "more": "Mostrar más"
+  },
+  "card": {
+    "open": "Abrir",
+    "remix": "Remezclar",
+    "report": "Denunciar…",
+    "tags": "Etiquetas",
+    "remixes": "Remezclas: {count}",
+    "noPicture": "Sin imagen",
+    "pictureAlt": "El escenario de «{title}»"
+  },
+  "mineList": {
+    "empty": "Aquí aparecen los proyectos que publicas desde este navegador.",
+    "open": "Abrir",
+    "update": "Actualizar con este proyecto…",
+    "delete": "Borrar…"
+  },
+  "publishDialog": {
+    "title": "Publicar en Planeta",
+    "updateTitle": "Actualizar en Planeta",
+    "name": "Título",
+    "description": "Descripción",
+    "tags": "Etiquetas, separadas por espacios",
+    "remixOf": "Es una remezcla de «{title}».",
+    "makingPicture": "Haciendo una imagen del escenario…",
+    "picture": "Lo que muestra el escenario al final del proyecto.",
+    "pictureAlt": "El escenario al final del proyecto",
+    "noPicture": "Se comparte sin imagen.",
+    "keyNote": "Solo este navegador podrá actualizarlo o borrarlo después.",
+    "publish": "Publicar",
+    "update": "Actualizar",
+    "cancel": "Cancelar"
+  },
+  "reportDialog": {
+    "title": "¿Denunciar este proyecto?",
+    "body": "Denuncia «{title}» si es desagradable o peligroso. Tras algunas denuncias se oculta hasta que alguien lo revise.",
+    "confirm": "Denunciar",
+    "cancel": "Cancelar"
+  },
+  "deleteDialog": {
+    "title": "¿Borrar de Planeta?",
+    "body": "«{title}» se quita de Planeta para todos. Tu copia sigue en Mis proyectos, en Ajustes.",
+    "confirm": "Borrar",
+    "cancel": "Cancelar"
+  },
+  "done": {
+    "working": "Trabajando…",
+    "found": "Estos son los proyectos encontrados.",
+    "foundNone": "No se encontró ningún proyecto.",
+    "opened": "Abierto.",
+    "remixOpened": "Abierto como tu remezcla. Cámbialo y luego publícalo.",
+    "published": "Publicado. Está en Mis proyectos.",
+    "updated": "Actualizado en Planeta.",
+    "deleted": "Borrado de Planeta.",
+    "reported": "Denunciado. Gracias."
+  },
+  "problems": {
+    "noAnswer": "El servidor no responde. Prueba de nuevo en un momento.",
+    "tooMany": "Demasiados a la vez. Espera un rato y prueba de nuevo.",
+    "wrongKey": "Este navegador no puede cambiar ese proyecto.",
+    "notFound": "Ese proyecto ya no está en Planeta.",
+    "badTitle": "Dale un título de hasta 80 letras.",
+    "badDescription": "La descripción puede tener hasta 1000 letras.",
+    "badTags": "Usa hasta 5 etiquetas. Cada una es una palabra de letras, números o guiones.",
+    "badFile": "El proyecto es demasiado grande para compartir. Prueba con menos sonidos o imágenes.",
+    "badThumbnail": "La imagen del escenario es demasiado grande.",
+    "other": "Algo salió mal en el servidor. Prueba de nuevo."
+  }
+}
