@@ -17,7 +17,8 @@ import { toWorld } from './workspace-view';
 // A block added with a tap or Enter lands near the top-left of the view, not on top of the last one.
 const ADD_MARGIN = 40;
 
-function newBlocks(editor: BlockEditor, fullName: string): MovingBlocks | undefined {
+/** A new block with its slots' defaults, as a palette row adds it. */
+export function newBlocks(editor: BlockEditor, fullName: string): MovingBlocks | undefined {
   const definition = editor.registry.blocks.get(fullName);
   if (definition === undefined) return undefined;
   const loose = makeNewBlock(fullName, definition, editor.source.read());

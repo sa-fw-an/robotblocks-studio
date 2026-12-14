@@ -109,3 +109,49 @@
     background: var(--rbs-surface-hover);
   }
 }
+
+/* A mark for a stack outside the view: a quiet arrow on the edge, pointing at the stack. */
+.rbs-off-screen-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+
+.rbs-off-screen-mark[data-side='start'] .rbs-icon {
+  transform: rotate(180deg);
+}
+
+.rbs-off-screen-mark[data-side='up'] .rbs-icon {
+  transform: rotate(-90deg);
+}
+
+.rbs-off-screen-mark[data-side='down'] .rbs-icon {
+  transform: rotate(90deg);
+}
+
+/* In right to left, start is on the right, so the side arrows turn round. */
+[dir='rtl'] .rbs-off-screen-mark[data-side='start'] .rbs-icon {
+  transform: none;
+}
+
+[dir='rtl'] .rbs-off-screen-mark[data-side='end'] .rbs-icon {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .rbs-off-screen-mark:hover {
+    color: var(--ui-text);
+  }
+}
+
+.rbs-off-screen-mark:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
