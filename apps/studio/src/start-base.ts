@@ -155,17 +155,21 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       ),
     program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
-    time: {
-      now: () => joined(late.engine).time.now(),
-      toClockTime: (runTime) => joined(late.engine).time.toClockTime(runTime),
-      // The sound plugin hands over its clock in start, so it is kept until the Engine exists.
-      provideClock: (clock) => {
-        late.providedClock = clock;
-        late.engine?.time.provideClock(clock);
-      },
-      bookVisual: (runTime, show) => {
-        joined(late.engine).time.bookVisual(runTime, show);
-      },
+    time: makeForwardingTime(late),
+  };
+}
+
+function makeForwardingTime(late: LateParts): BaseParts['time'] {
+  return {
+    now: () => joined(late.engine).time.now(),
+    toClockTime: (runTime) => joined(late.engine).time.toClockTime(runTime),
+    // The sound plugin hands over its clock in start, so it is kept until the Engine exists.
+    provideClock: (clock) => {
+      late.providedClock = clock;
+      late.engine?.time.provideClock(clock);
+    },
+    bookVisual: (runTime, show) => {
+      joined(late.engine).time.bookVisual(runTime, show);
     },
   };
 }
