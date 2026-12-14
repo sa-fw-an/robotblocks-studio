@@ -87,6 +87,7 @@
     "redid": "Redid: {label}"
   },
   "window": {
+    "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
     "languageName": "English",
     "direction": "ltr",
