@@ -79,12 +79,19 @@ export function instrumentName(sound: KitSound): string {
   return `drums.${sound.id}`;
 }
 
-/** Finds the sound a slot value names in `sounds`, or undefined when it names none. */
+// A name typed or joined by blocks, like ` Hi Hat`, still finds `hi-hat`.
+function idOf(value: PlainValue): PlainValue {
+  if (typeof value !== 'string') return value;
+  return value.trim().toLowerCase().replaceAll(/\s+/g, '-');
+}
+
+/** Finds the sound a slot value names in `sounds`, or undefined when it names none. Case and spaces don't matter. */
 export function findKitSound(
   value: PlainValue,
   sounds: readonly KitSound[] = KIT,
 ): KitSound | undefined {
-  return sounds.find((sound) => sound.id === value);
+  const id = idOf(value);
+  return sounds.find((sound) => sound.id === id);
 }
 
 // A slot also takes a Value block, so a bad name can only be caught when the block runs.
