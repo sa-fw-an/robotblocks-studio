@@ -33,6 +33,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/*/templates.ts` and the tool templates in `plugins/*/main.ts` | the palette macros (`makeMacro`) in `js/blocks/*.js` |
 | `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
 | `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
+| `plugins/code/` (the `mouse` method names, like `playNote`, `setXY` and `penUp`) | `js/js-export/interface.js`, `js/widgets/jseditor.js` |
 | `plugins/data/` | `js/blocks/HeapBlocks.js`, `js/blocks/DictBlocks.js`, `js/turtleactions/DictActions.js` |
 | `plugins/drums/kit.ts` | `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/ensemble/` | `js/blocks/EnsembleBlocks.js` |

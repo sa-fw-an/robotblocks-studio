@@ -1,0 +1,9 @@
+{
+  "title": "Código",
+  "description": "Muestra tus bloques como código JavaScript.",
+  "copy": "Copiar código",
+  "copied": "Código copiado.",
+  "cantCopy": "El navegador no dejó copiar el código.",
+  "noStacks": "Todavía no hay bloques. Añade algunos para ver su código aquí.",
+  "cantShow": "la vista de código todavía no puede mostrar este bloque ni los bloques que tiene dentro."
+}
