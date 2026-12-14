@@ -24,10 +24,12 @@ function readStackSound(project: Project): StackSound {
   return { muted: readIds(data.muted), soloed: readIds(data.soloed) };
 }
 
-/** Whether a stack's sounds are dropped: it is muted, or another stack is soloed and it is not. */
+/** Whether a Start's stack is silent: it is muted, or another Start is soloed and it is not. */
 export function isStackSilent(project: Project, stack: BlockId): boolean {
   const { muted, soloed } = readStackSound(project);
   if (muted.includes(stack)) return true;
+  // Solo picks among Starts only, so a "when I receive" or sensor stack keeps sounding.
+  if (project.blocks[stack]?.name !== START_BLOCK) return false;
   // A soloed Start that was deleted leaves its id behind, so it must not silence the rest.
   const isAnySoloed = soloed.some((id) => project.blocks[id] !== undefined);
   return isAnySoloed && !soloed.includes(stack);
