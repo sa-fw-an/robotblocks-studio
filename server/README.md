@@ -45,6 +45,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `features.ts` | The list of every feature. |
 | `routes/` | One file for each feature, plus `health.ts`. |
+| `ai/` | The `ai` feature's parts: asking any AI provider, and each AI tool's question. |
 
 ## Add a server feature
 
@@ -76,11 +77,45 @@ How routes work:
 
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
+- `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask.
 - Answer `{ status, body }`. The server sends the body as JSON.
 - If a route throws, the server answers 500 with `{ "error": "server-error" }`. Broken JSON gets 400, a body over 5 MB gets 413, an unknown route gets 404.
 - Keep a feature's files in `DATA_DIR` (default `server/data/`).
 
 `node:sqlite` is built into Node 26, so a feature that keeps many records can use it without a library.
+
+## The ai feature
+
+The AI tools ask an AI model through the server, so the key stays in `server/.env`. It works with
+any **AI provider** (the service or local program that runs the model) in one of two styles, set by
+`AI_STYLE`:
+
+- `openai`: Chat Completions, which OpenAI, Groq, OpenRouter, Together, Ollama, LM Studio and vLLM
+  all take. A call goes to `AI_BASE_URL/chat/completions`.
+- `anthropic`: Anthropic's Messages API. A call goes to `AI_BASE_URL/messages`.
+
+It is on when `AI_BASE_URL` and `AI_MODEL` are filled in; `AI_API_KEY` may stay empty for a
+provider on your own computer. `.env.example` has the lines for each provider.
+
+- `ai/ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
+  provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 60
+  seconds, and gives the model's words, or a safe word for the problem: `bad-key`,
+  `model-not-found`, `provider-busy`, `refused`, `provider-down` or `bad-answer`. The key and the
+  provider's own words never reach the app; the server writes only the problem and the HTTP status.
+- `ai/ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`rate-limit.ts`), or
+  gets 429 `too-many`; a body with a field missing or too long gets 400 `bad-request`; a provider's
+  problem gets 502 with its safe word.
+
+Try it with Ollama, on your own computer, with no key:
+
+```sh
+ollama pull llama3.2
+# in server/.env:
+#   AI_BASE_URL=http://localhost:11434/v1
+#   AI_MODEL=llama3.2
+pnpm server
+curl http://localhost:8787/health   # "features": ["ai"]
+```
 
 ## Test
 

@@ -1,0 +1,25 @@
+import { expect, test } from 'vitest';
+import { readAiConfig } from '../ai/ai-config.ts';
+
+test('the ai feature is off until both the address and the model are filled in', () => {
+  expect(readAiConfig({})).toBeNull();
+  expect(readAiConfig({ AI_BASE_URL: 'http://localhost:11434/v1' })).toBeNull();
+  expect(readAiConfig({ AI_MODEL: 'llama3.2' })).toBeNull();
+});
+
+test('a local provider needs no key, and the style is openai unless set', () => {
+  const config = readAiConfig({ AI_BASE_URL: 'http://localhost:11434/v1/', AI_MODEL: 'llama3.2' });
+
+  expect(config).toEqual({
+    baseUrl: 'http://localhost:11434/v1',
+    apiKey: '',
+    model: 'llama3.2',
+    style: 'openai',
+  });
+});
+
+test('an AI_STYLE that is not openai or anthropic stops the server from starting', () => {
+  const environment = { AI_BASE_URL: 'http://x.test', AI_MODEL: 'm', AI_STYLE: 'gemini' };
+
+  expect(() => readAiConfig(environment)).toThrow('AI_STYLE');
+});
