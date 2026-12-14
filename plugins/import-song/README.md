@@ -90,12 +90,12 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Changes later in the song** go between the notes, never inside a tie, so every note of a tie
   plays at one tempo. A note held across a change is struck again after it. At one time the last
   change of each kind wins, and a change to what already holds is left out.
-- **Staccato and volume:** pieces next to each other that play alike go in one `music.staccato`
-  when their notes are staccato, inside one `music.set-volume` when they have a volume. A piece
-  where notes start together is staccato when any of them is, and takes the volume of the newest
-  note. A rest plays like the piece before it, so it doesn't break a holder. A note held into a
-  piece that plays otherwise is struck again there. A part with no volume plays at music's
-  starting volume, so it needs no `set-volume`.
+- **Staccato and volume:** pieces next to each other that play alike share one `music.staccato`
+  when staccato, inside one `music.set-volume` when they have a volume. A piece is staccato when a note that starts in it is (a chord
+  marks it on one note), unless a note is held into it or on out of it, which is never cut short.
+  It takes the volume of its newest note. A rest, and a piece a tie holds a note into, play like
+  the piece before, so a holder isn't broken and a held note is never struck again. A part with
+  no volume plays at music's starting volume, with no `set-volume`.
 - **Tempos** are kept to the hundredth and to 30–1000, as the music plugin keeps them.
 - A note with no length is left out.
 
@@ -141,9 +141,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
   triple sharp sounds at the nearest key, spelled by the song's key.
 - `volumeOf(mark)`: the volume a dynamics mark plays at: ppp 10, pp 20, p 30, mp 40, mf 50 (music's
-  starting volume), f 65, ff 80, fff 95; undefined for any other word. Each sits in the eighth of
-  the volume range that the score plugin writes that mark for, so a song exported to sheet music
-  reads back with the same marks. The table is in `dynamic-volumes.ts`.
+  starting volume), f 65, ff 80, fff 95; undefined for any other word (`dynamic-volumes.ts`). Each
+  sits where the score plugin writes that mark, so an exported song reads back with its marks.
 
 ## Messages it sends
 

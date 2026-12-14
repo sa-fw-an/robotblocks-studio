@@ -5,13 +5,20 @@ import type { Segment } from './part-segments';
  * gives none yet), and whether they are staccato. */
 export type NoteStyle = { volume: number | undefined; isStaccato: boolean };
 
-/** A segment's style, by its notes. The newest note's volume wins, so a held note doesn't hide a
- * new mark. A rest keeps the style before it, so it doesn't break a staccato or volume holder. */
+// Sheet music marks a chord's staccato on one of its notes, so one is enough. A note held from
+// before or on after the segment is never cut short.
+function isStaccatoSegment(segment: Segment): boolean {
+  const isHeld = segment.heldKeys.length > 0 || segment.starts.length < segment.notes.length;
+  return !isHeld && segment.starts.some((note) => note.isStaccato === true);
+}
+
+/** A segment's style, by the notes that start in it; the newest one's volume wins. A segment
+ * where no note starts, like a rest, keeps the style before it, so it doesn't break a holder. */
 export function styleOf(segment: Segment, before: NoteStyle | undefined): NoteStyle {
-  if (segment.notes.length === 0 && before !== undefined) return before;
+  if (segment.starts.length === 0 && before !== undefined) return before;
   return {
-    volume: segment.notes.findLast((note) => note.volume !== undefined)?.volume,
-    isStaccato: segment.notes.some((note) => note.isStaccato === true),
+    volume: segment.starts.findLast((note) => note.volume !== undefined)?.volume,
+    isStaccato: isStaccatoSegment(segment),
   };
 }
 
