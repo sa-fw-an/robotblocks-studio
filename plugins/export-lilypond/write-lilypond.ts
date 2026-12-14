@@ -1,6 +1,7 @@
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   HairpinKind,
+  MeterNumbers,
   NoteMarks,
   Score,
   ScoreChange,
@@ -17,6 +18,15 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
+// LilyPond's clef names; an octave clef keeps the notes at their sounding pitch. Drum staffs write no clef.
+const CLEF_NAMES: Record<ScorePart['clef'], string> = {
+  treble: 'treble',
+  bass: 'bass',
+  'bass-8vb': 'bass_8',
+  'treble-8va': 'treble^8',
+  percussion: 'percussion',
+  'percussion-line': 'percussion',
+};
 // The modes LilyPond knows by name. Others are written as major or minor.
 const LILYPOND_MODES = [
   'major',
@@ -89,8 +99,9 @@ function keyText(key: ScoreKey): string {
   return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${lilypondMode(key.mode)}`;
 }
 
-function meterText(meter: ScoreMeter): string {
-  return `\\time ${String(meter.beatsPerBar)}/${String(meter.beatValue.bottom)}`;
+function meterText(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
+  const { top, bottom } = meterNumbers(meter);
+  return `\\time ${String(top)}/${String(bottom)}`;
 }
 
 // LilyPond only takes a whole number of beats per minute.
@@ -99,11 +110,15 @@ function tempoText(tempo: number): string {
 }
 
 // A change in the middle of a part is written just before its note; a drum staff has no key.
-function changeText(change: ScoreChange | undefined, part: ScorePart): string {
+function changeText(
+  change: ScoreChange | undefined,
+  part: ScorePart,
+  meterNumbers: MeterNumbers,
+): string {
   if (change === undefined) return '';
   const words = [
     change.key === undefined || isDrumPart(part) ? '' : keyText(change.key),
-    change.meter === undefined ? '' : meterText(change.meter),
+    change.meter === undefined ? '' : meterText(change.meter, meterNumbers),
     change.tempo === undefined ? '' : tempoText(change.tempo),
   ];
   return words
@@ -144,10 +159,10 @@ function soundAndDuration(note: WrittenNote): string {
   return top === bottom ? 'R1' : `R1*${String(top)}/${String(bottom)}`;
 }
 
-function noteText(note: WrittenNote, part: ScorePart, name: string | undefined): string {
+// `change` is the note's key, meter and tempo change, already written.
+function noteText(note: WrittenNote, change: string, name: string | undefined): string {
   const tie = isTiedAfter(note) ? ' ~' : '';
   const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(name) + tie;
-  const change = changeText(note.change, part);
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;
   const opening = `${change}\\tuplet ${String(tuplet.actual)}/${String(tuplet.normal)} { `;
@@ -162,9 +177,13 @@ function partialText(pickup: Fraction): string {
   return `\\partial ${String(pickup.bottom)}${count}`;
 }
 
-function partHead(part: ScorePart, tempo: number | undefined): string[] {
-  const head = isDrumPart(part) ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
-  head.push(meterText(part.meter));
+function partHead(
+  part: ScorePart,
+  tempo: number | undefined,
+  meterNumbers: MeterNumbers,
+): string[] {
+  const head = isDrumPart(part) ? [] : [`\\clef "${CLEF_NAMES[part.clef]}"`, keyText(part.key)];
+  head.push(meterText(part.meter, meterNumbers));
   // After the meter, since LilyPond prefers the meter before a partial.
   if (part.pickup !== undefined) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
@@ -189,14 +208,22 @@ function namesToShow(part: ScorePart): (string | undefined)[][] {
   );
 }
 
-function partMusic(part: ScorePart, index: number, tempo: number | undefined): string {
+function partMusic(
+  part: ScorePart,
+  index: number,
+  tempo: number | undefined,
+  meterNumbers: MeterNumbers,
+): string {
   const opening = isDrumPart(part) ? '\\drummode {' : '{';
   const names = namesToShow(part);
   const bars = part.measures.map((measure, bar) => {
-    const notes = measure.notes.map((note, place) => noteText(note, part, names[bar]?.[place]));
+    const notes = measure.notes.map((note, place) => {
+      const change = changeText(note.change, part, meterNumbers);
+      return noteText(note, change, names[bar]?.[place]);
+    });
     return `  ${notes.join(' ')} |`;
   });
-  const head = partHead(part, tempo).map((line) => `  ${line}`);
+  const head = partHead(part, tempo, meterNumbers).map((line) => `  ${line}`);
   const lines = [`${partIdentifier(index)} = ${opening}`, ...head, ...bars, '  \\bar "|."', '}'];
   return lines.join('\n');
 }
@@ -209,10 +236,11 @@ function staffLine(part: ScorePart, index: number): string {
   return `    \\new ${staff} ${withBlock}\\${partIdentifier(index)}`;
 }
 
-/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. */
-export function writeLilypond(score: Score): string {
+/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. `meterNumbers` is the score service's. */
+export function writeLilypond(score: Score, meterNumbers: MeterNumbers): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,
+    ...score.rounded.map((line) => `% ${line}`),
     '',
     '\\header {',
     `  title = ${lilypondString(score.title)}`,
@@ -220,7 +248,7 @@ export function writeLilypond(score: Score): string {
     '}',
   ];
   const parts = score.parts.map((part, index) =>
-    partMusic(part, index, index === 0 ? score.tempo : undefined),
+    partMusic(part, index, index === 0 ? score.tempo : undefined, meterNumbers),
   );
   const staves = score.parts.map(staffLine);
   const scoreBlock = [

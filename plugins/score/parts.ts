@@ -7,11 +7,14 @@ import { eventsOf } from './part-events';
 import type { PartState } from './part-events';
 import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
 import type { NoteSource, ScoreDrum, ScorePart, ScorePitch } from './services';
-import { spellPitch } from './spell-pitch';
+import { midiNumberOf, spellPitch } from './spell-pitch';
 import type { ScoreEvent } from './tuplets';
 
-// A part whose pitches sit mostly in octave 3 or lower is written in the bass clef.
+// A part mostly in octave 3 or lower is on the bass clef. An average pitch of E2 or lower, or A5 or
+// higher, sits far off the staff, so an octave clef saves the many ledger lines.
 const HIGHEST_BASS_OCTAVE = 3;
+const HIGHEST_BASS_8VB_MIDI_NUMBER = 40;
+const LOWEST_TREBLE_8VA_MIDI_NUMBER = 81;
 
 /** Gives a drum's words in the language shown, by its full instrument name. */
 export type NameOf = (instrument: string) => string;
@@ -26,6 +29,10 @@ export type PartFrame = {
 };
 
 function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
+  const midiNumbers = pitches.reduce((total, pitch) => total + midiNumberOf(pitch), 0);
+  const averagePitch = midiNumbers / pitches.length;
+  if (averagePitch <= HIGHEST_BASS_8VB_MIDI_NUMBER) return 'bass-8vb';
+  if (averagePitch >= LOWEST_TREBLE_8VA_MIDI_NUMBER) return 'treble-8va';
   const octaves = pitches.reduce((total, pitch) => total + pitch.octave, 0);
   return Math.round(octaves / pitches.length) <= HIGHEST_BASS_OCTAVE ? 'bass' : 'treble';
 }

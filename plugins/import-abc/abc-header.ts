@@ -15,6 +15,8 @@ export type TuneHeader = {
   meter: Meter | 'none';
   unit: Fraction;
   isDrums: boolean;
+  // How many octaves the header's clef moves each written note, like -1 for `treble-8`.
+  octaveShift: number;
   voices: VoiceField[];
   // How MIDI plays every voice, and each voice the header's `%%MIDI` lines name, by voice id.
   midi: VoiceMidi;
@@ -83,19 +85,27 @@ function startChanges(
   return changes;
 }
 
+// With no `K:` there is no key signature, no drum staff and no octave clef.
+function headerKey(text: string): Pick<TuneHeader, 'signature' | 'isDrums' | 'octaveShift'> {
+  const key = readKeyField(text);
+  return {
+    signature: key.signature ?? NO_SIGNATURE,
+    isDrums: key.isDrums ?? false,
+    octaveShift: key.octaveShift ?? 0,
+  };
+}
+
 /** Reads a tune's header lines. With no `M:` the tune is in free time; with no `L:` the unit note is
  * 1/16 for a meter under 3/4, else 1/8; with no `K:` there is no key signature. */
 export function readHeader(lines: readonly string[]): TuneHeader {
   const fields = readFields(lines);
   const meter = readMeter(fields.meter ?? 'none') ?? 'none';
   const unit = readNoteLength(fields.unit ?? '') ?? defaultUnit(meter);
-  const key = readKeyField(fields.key ?? '');
   const header = {
     title: fields.title ?? '',
-    signature: key.signature ?? NO_SIGNATURE,
+    ...headerKey(fields.key ?? ''),
     meter,
     unit,
-    isDrums: key.isDrums ?? false,
     voices: fields.voices,
     midi: fields.midi,
     voiceMidi: fields.voiceMidi,

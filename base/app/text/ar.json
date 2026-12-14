@@ -87,6 +87,8 @@
     "selectionDuplicated": "تم تكرار الكتل المحددة"
   },
   "window": {
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
     "languageName": "العربية",
     "direction": "rtl",
     "paletteWidth": "عرض شريط اللوحات",
@@ -400,6 +402,10 @@
           "keys": "Enter",
           "action": "فتح منتقي الخانة، أو حمل كتلة"
         },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "احمل هذه الكتلة وحدها، دون الكتل التي تحتها"
+        },
         "run": {
           "keys": "R",
           "action": "تشغيل هذه الكومة"
@@ -422,6 +428,7 @@
           "keys": "/",
           "action": "البحث في اللوحات"
         },
+        "searchAdd": { "keys": "Enter", "action": "في مربع البحث: أضف أول نتيجة" },
         "pan": {
           "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
@@ -526,6 +533,8 @@
     "trash": "سلة المهملات",
     "trashEmpty": "سلة المهملات فارغة.",
     "restore": "استرجع",
+    "restoreAll": "استرجع الكل",
+    "showStack": "اعرض المجموعة {stack}",
     "emptyTrash": "أفرغ السلة",
     "emptyTrashAsk": "هل تحذف هذه الكتل نهائيًا؟",
     "emptyTrashYes": "نعم، أفرغها",
@@ -549,6 +558,7 @@
     },
     "duplicate": "تكرار",
     "duplicateJustThis": "كرر هذه الكتلة وحدها",
+    "takeOutJustThis": "أخرج هذه الكتلة وحدها",
     "copy": "نسخ",
     "delete": "حذف",
     "addSlot": "أضف {slot}",
@@ -575,6 +585,7 @@
       "move": "تحريك كتل",
       "delete": "حذف كتل",
       "restore": "استرجاع كتل",
+      "restoreAll": "استرجاع كل الكتل",
       "duplicate": "تكرار كتل",
       "paste": "لصق كتل",
       "tidy": "ترتيب",

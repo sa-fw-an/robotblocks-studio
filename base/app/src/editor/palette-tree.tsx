@@ -4,7 +4,7 @@ import { blockColorVariables } from '../themes/theme';
 import { Icon, isIconName } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
-import type { MyBlock } from './my-blocks';
+import type { NumberedMyBlock } from './my-blocks';
 import { PaletteBlock } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
 import { PaletteTemplate } from './palette-templates';
@@ -40,16 +40,19 @@ function EntryRow({ entry, ...props }: EntryRowProps) {
 }
 
 /** Every row that opens: each plugin, each palette, and My Blocks once there is one. */
-export function everyOpeningRow(groups: PaletteGroup[], myBlocks: readonly MyBlock[]): string[] {
+export function everyOpeningRow(
+  groups: PaletteGroup[],
+  myBlocks: readonly NumberedMyBlock[],
+): string[] {
   const rows = groups.flatMap((group) => [groupKey(group), ...group.palettes.map(paletteKey)]);
   return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
 }
 
 // My Blocks come last, under their own heading, once there is one.
-function listMyBlockKeys(myBlocks: readonly MyBlock[], openKeys: string[]): string[] {
+function listMyBlockKeys(myBlocks: readonly NumberedMyBlock[], openKeys: string[]): string[] {
   if (myBlocks.length === 0) return [];
   if (!openKeys.includes(MY_BLOCKS_KEY)) return [MY_BLOCKS_KEY];
-  return [MY_BLOCKS_KEY, ...myBlocks.map((_myBlock, index) => myBlockKey(index))];
+  return [MY_BLOCKS_KEY, ...myBlocks.map(({ index }) => myBlockKey(index))];
 }
 
 // Every row the tree draws now, in reading order: rows inside a closed row are not drawn.
@@ -115,7 +118,7 @@ type PaletteTreeProps = {
   label: string;
   openKeys: string[];
   toggle: ToggleRow;
-  myBlocks: readonly MyBlock[];
+  myBlocks: readonly NumberedMyBlock[];
 };
 
 type RowsParts = PaletteTreeProps & { tabKey: string | undefined };
@@ -184,7 +187,7 @@ function myBlockRows(parts: RowsParts) {
     />
   );
   if (!isOpen) return [row];
-  const blocks = myBlocks.map((myBlock, index) => (
+  const blocks = myBlocks.map(({ myBlock, index }) => (
     <MyBlockRow
       key={myBlockKey(index)}
       editor={editor}

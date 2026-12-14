@@ -46,6 +46,7 @@ export const SEA_WORDS: PlainObject = {
   broken: 'Broken',
   net: 'Net',
   crab: 'Crab',
+  keeper: 'Keeper',
   adder: 'Adder',
   count: 'Count',
   rendered: 'Rendered',

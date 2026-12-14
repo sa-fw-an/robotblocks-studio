@@ -6,8 +6,8 @@ a stack's pickup and for edits.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                             |
+| --------------------- | ------------------------------------------------------------------ |
 | Tools (`tools.tools`) | `live-score` (Start, trigger `tool`): a click opens the Live score |
 
 ## The tool
@@ -21,7 +21,7 @@ a stack's pickup and for edits.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
   by themselves. Time flows left to right in every language, as sheet music is written.
 - **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
-  key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
+  key, time signature (its numbers by the service's `meterNumbers`) and tempo at the start and where they change, rests (whole-bar ones too),
   ties, tuplets; accidentals by the bar, beams by the beat, stems by the note farthest from the
   middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by

@@ -4,6 +4,8 @@ import { xmlText } from './xml-text';
 /** Each sound of a drum part and its MusicXML instrument id, like `P2-I1`, in the order first played. */
 export type DrumIds = Map<string, string>;
 
+const DRUM_CHANNEL = 10;
+
 /** True for a drum kit part and a percussion line, which have no key. */
 export function isDrumPart(part: ScorePart): boolean {
   return part.clef === 'percussion' || part.clef === 'percussion-line';
@@ -28,6 +30,17 @@ export function scoreInstruments(part: ScorePart, ids: DrumIds): string {
     .map((drum) => {
       const id = ids.get(drum.instrument) ?? '';
       return `<score-instrument id="${id}"><instrument-name>${xmlText(drum.name)}</instrument-name></score-instrument>`;
+    })
+    .join('');
+}
+
+// MusicXML counts drum keys from 1, so General MIDI's 36 is written 37.
+/** The `<midi-instrument>` elements of a part: each sound it plays on the drum channel, 10, as its General MIDI drum key, so a notation program plays it. */
+export function midiInstruments(part: ScorePart, ids: DrumIds): string {
+  return partDrums(part)
+    .map((drum) => {
+      const id = ids.get(drum.instrument) ?? '';
+      return `<midi-instrument id="${id}"><midi-channel>${String(DRUM_CHANNEL)}</midi-channel><midi-unpitched>${String(drum.midiKey + 1)}</midi-unpitched></midi-instrument>`;
     })
     .join('');
 }

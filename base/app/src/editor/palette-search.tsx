@@ -2,38 +2,99 @@ import { useState } from 'react';
 import { templateTextKey } from '../palette-list';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import type { BlockEditor } from './block-editor';
+import { findPluginsOff, myBlockToMoving } from './my-blocks';
+import type { NumberedMyBlock } from './my-blocks';
+import { newBlocks } from './palette-blocks';
+import type { MakeMoving } from './palette-blocks';
 import { everyOpeningRow, PaletteTree } from './palette-tree';
+import { bestRank, byRank, rankFullName, rankLabel, SLOT_NAME } from './search-rank';
+import type { Ranked } from './search-rank';
+import { templateToMoving } from './template-blocks';
 
-// A block by its label; a template by its own words and its top block's label.
-function entryWords(editor: BlockEditor, entry: PaletteEntry): string[] {
-  if (entry.kind === 'block') return [editor.findLook(entry.fullName)?.text.label ?? ''];
-  const topBlock = editor.registry.templates.get(entry.fullName)?.block.name ?? '';
-  return [
-    editor.findText(templateTextKey(entry.fullName)),
-    editor.findLook(topBlock)?.text.label ?? '',
-  ];
+/** What a search found: palettes with only their matching entries, and the matching My Blocks, best first. */
+export type SearchFound = { groups: PaletteGroup[]; myBlocks: NumberedMyBlock[] };
+
+// A template is found by its own words and by its top block.
+function topBlockName(editor: BlockEditor, entry: PaletteEntry): string {
+  if (entry.kind === 'block') return entry.fullName;
+  return editor.registry.templates.get(entry.fullName)?.block.name ?? '';
 }
 
-// Search matches the words in the current language and the full name, like `logic.repeat`.
-function matchesSearch(editor: BlockEditor, entry: PaletteEntry, words: string): boolean {
-  return [...entryWords(editor, entry), entry.fullName].some((text) =>
-    text.toLowerCase().includes(words),
+function entryLabels(editor: BlockEditor, entry: PaletteEntry): string[] {
+  const topLabel = editor.findLook(topBlockName(editor, entry))?.text.label ?? '';
+  if (entry.kind === 'block') return [topLabel];
+  return [editor.findText(templateTextKey(entry.fullName)), topLabel];
+}
+
+// Search matches the words in the current language and the full name, like `logic.repeat`,
+// then, last of all, the names of the top block's slots.
+function rankEntry(editor: BlockEditor, entry: PaletteEntry, words: string): number | undefined {
+  const labelRanks = entryLabels(editor, entry).map((label) => rankLabel(label, words));
+  const rank = bestRank([...labelRanks, rankFullName(entry.fullName, words)]);
+  if (rank !== undefined) return rank;
+  const slots = editor.findLook(topBlockName(editor, entry))?.text.slots ?? {};
+  const isSlotMatch = Object.values(slots).some((slot) => slot.toLowerCase().includes(words));
+  return isSlotMatch ? SLOT_NAME : undefined;
+}
+
+// A palette with only its matching entries, best first, ranked by its best entry.
+function rankPalette(editor: BlockEditor, palette: PaletteLook, words: string) {
+  const found: Ranked<PaletteEntry>[] = palette.entries.flatMap((entry) => {
+    const rank = rankEntry(editor, entry, words);
+    return rank === undefined ? [] : [{ item: entry, rank }];
+  });
+  if (found.length === 0) return [];
+  const entries = byRank(found);
+  return [{ item: { ...palette, entries }, rank: Math.min(...found.map(({ rank }) => rank)) }];
+}
+
+// A plugin with only its palettes that found something, ranked by its best palette.
+function rankGroup(editor: BlockEditor, group: PaletteGroup, words: string) {
+  const found = group.palettes.flatMap((palette) => rankPalette(editor, palette, words));
+  if (found.length === 0) return [];
+  const palettes = byRank(found);
+  return [{ item: { ...group, palettes }, rank: Math.min(...found.map(({ rank }) => rank)) }];
+}
+
+function rankMyBlocks(myBlocks: readonly NumberedMyBlock[], words: string): NumberedMyBlock[] {
+  return byRank(
+    myBlocks.flatMap((numbered) => {
+      const rank = rankLabel(numbered.myBlock.name, words);
+      return rank === undefined ? [] : [{ item: numbered, rank }];
+    }),
   );
 }
 
-// A palette with only the entries that match; a palette or plugin with none is left out.
-function searchGroups(editor: BlockEditor, query: string): PaletteGroup[] {
+/** Searches the palettes and My Blocks, best match first. */
+export function searchPalettes(
+  editor: BlockEditor,
+  query: string,
+  myBlocks: readonly NumberedMyBlock[],
+): SearchFound {
   const words = query.trim().toLowerCase();
-  function keepMatches(palette: PaletteLook): PaletteLook {
-    const entries = palette.entries.filter((entry) => matchesSearch(editor, entry, words));
-    return { ...palette, entries };
-  }
-  return editor.palettes
-    .map((group) => ({
-      ...group,
-      palettes: group.palettes.map(keepMatches).filter((palette) => palette.entries.length > 0),
-    }))
-    .filter((group) => group.palettes.length > 0);
+  const groups = byRank(editor.palettes.flatMap((group) => rankGroup(editor, group, words)));
+  return { groups, myBlocks: rankMyBlocks(myBlocks, words) };
+}
+
+function entryToMoving(editor: BlockEditor, entry: PaletteEntry) {
+  if (entry.kind === 'block') return newBlocks(editor, entry.fullName);
+  return templateToMoving(editor.registry, editor.source.read(), entry.fullName);
+}
+
+// A My Block that needs a plugin that is off can't be used, just like its row.
+function usableMyBlock(editor: BlockEditor, text: string) {
+  const moving = myBlockToMoving(editor, text);
+  if (moving === undefined || findPluginsOff(editor, moving).length > 0) return undefined;
+  return moving;
+}
+
+/** Makes the blocks of the first row the search shows, or undefined when it found nothing. */
+export function topResult(editor: BlockEditor, found: SearchFound): MakeMoving | undefined {
+  const entry = found.groups[0]?.palettes[0]?.entries[0];
+  if (entry !== undefined) return () => entryToMoving(editor, entry);
+  const myBlock = found.myBlocks[0]?.myBlock;
+  if (myBlock !== undefined) return () => usableMyBlock(editor, myBlock.text);
+  return undefined;
 }
 
 // Rows closed during a search belong to that search only: new words open every row again.
@@ -47,14 +108,16 @@ function useClosedRows(query: string) {
   return { closedKeys, toggle };
 }
 
+type SearchTreeProps = { editor: BlockEditor; query: string; found: SearchFound };
+
 /** The blocks and templates a search found, in their plugins and palettes, all opened. The stored open rows are untouched, so the tree comes back as it was. */
-export function SearchTree({ editor, query }: { editor: BlockEditor; query: string }) {
+export function SearchTree({ editor, query, found }: SearchTreeProps) {
   const { closedKeys, toggle } = useClosedRows(query);
-  const groups = searchGroups(editor, query);
-  if (groups.length === 0) {
+  const { groups, myBlocks } = found;
+  if (groups.length === 0 && myBlocks.length === 0) {
     return <p className="rbs-search-empty">{editor.findText('editor.noResults')}</p>;
   }
-  const openKeys = everyOpeningRow(groups, []).filter((key) => !closedKeys.includes(key));
+  const openKeys = everyOpeningRow(groups, myBlocks).filter((key) => !closedKeys.includes(key));
   return (
     <PaletteTree
       editor={editor}
@@ -62,7 +125,7 @@ export function SearchTree({ editor, query }: { editor: BlockEditor; query: stri
       label={editor.findText('editor.searchResults')}
       openKeys={openKeys}
       toggle={toggle}
-      myBlocks={[]}
+      myBlocks={myBlocks}
     />
   );
 }
