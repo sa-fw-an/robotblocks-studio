@@ -249,6 +249,47 @@ test('a change between two notes goes before the second', () => {
   ]);
 });
 
+test('staccato notes next to each other play inside one staccato block', () => {
+  const short = [note(C4, '0', '1/4'), note(E4, '1/4', '1/4')].map((each) => ({
+    ...each,
+    isStaccato: true,
+  }));
+  const song = { changes: [], parts: [part([...short, note(G4, '1/2', '1/4')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.staccato',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+    '  music.note 1/4',
+    '    music.pitch mi 4',
+    'music.note 1/4',
+    '  music.pitch sol 4',
+  ]);
+});
+
+test('notes play inside a set-volume block of their volume, and a rest between them keeps it', () => {
+  const quiet = [note(C4, '0', '1/4'), note(E4, '1/2', '1/4')].map((each) => ({
+    ...each,
+    volume: 30,
+  }));
+  const loud = { ...note(G4, '3/4', '1/4'), volume: 80, isStaccato: true };
+  const song = { changes: [], parts: [part([...quiet, loud])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.set-volume 30',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+    '  music.note 1/4',
+    '    music.rest',
+    '  music.note 1/4',
+    '    music.pitch mi 4',
+    'music.set-volume 80',
+    '  music.staccato',
+    '    music.note 1/4',
+    '      music.pitch sol 4',
+  ]);
+});
+
 test('a drum part plays its kit sounds for their lengths, with no instrument or key', () => {
   const kick = { ...note(36, '0', '1/16'), drum: 'kick' };
   const snare = { ...note(38, '1/4', '1/16'), drum: 'snare' };

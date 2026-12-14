@@ -15,6 +15,10 @@ export type ImportedNote = {
   drum?: string;
   // The file ties it into the next note of its key, which starts as it ends. Import Music joins the two.
   isTiedToNext?: boolean;
+  // The file marks it staccato, so it sounds short.
+  isStaccato?: boolean;
+  // How loud it plays, 0 to 100, from the file's dynamics marks. Without it, it plays at music's starting volume.
+  volume?: number;
 };
 
 /** One part of an imported song: it becomes one Start stack. */
@@ -103,4 +107,6 @@ export type ImportSongService = {
   graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
   writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
+  /** The volume, 0 to 100, a dynamics mark like `mf` plays at, or undefined for a word that is no such mark. */
+  volumeOf(mark: string): number | undefined;
 };
