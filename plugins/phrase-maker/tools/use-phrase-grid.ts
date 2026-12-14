@@ -1,4 +1,4 @@
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
@@ -12,6 +12,7 @@ import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
+import { gridToSave, restoreGrid } from '../saved-grid';
 import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
@@ -76,10 +77,23 @@ function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
 
 type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlugins };
 
+// The window keeps the grid shown, so closing and opening it again, or reloading the page, brings it back.
+function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
+  const { openedFrom } = toolWindow;
+  const [grid, setGrid] = useState(() => {
+    const setup = readSetup(api.program.read(), openedFrom, optional);
+    return restoreGrid(toolWindow.saved, openedFrom, setup);
+  });
+  useEffect(() => {
+    toolWindow.save(gridToSave(openedFrom, grid));
+  }, [grid]);
+  return { grid, setGrid };
+}
+
 // The grid and the picked row or column. `change` changes them in the tool; `changeRows` also writes the rows.
 function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () => void) {
   const { openedFrom } = toolWindow;
-  const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, optional));
+  const { grid, setGrid } = useKeptGrid({ api, toolWindow, optional });
   const [selection, setSelection] = useState<Selection>(undefined);
   // The picked row may be gone after an undo, so nothing stays picked.
   const takeRows = useCallback((replace: (grid: Grid) => Grid) => {
