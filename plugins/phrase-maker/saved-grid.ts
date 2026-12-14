@@ -27,10 +27,11 @@ function readColumn(saved: PlainValue, rowCount: number): GridColumn | undefined
   const { marked } = saved;
   if (!Array.isArray(marked)) return undefined;
   if (!marked.every((row: PlainValue) => isRowNumber(row, rowCount))) return undefined;
+  const uniqueMarks = [...new Set(marked)];
   const value = readFraction(saved.value);
   if (value === undefined || value.top <= 0 || !isLongEnough(value)) return undefined;
-  if (typeof saved.lyric === 'string') return { value, marked, lyric: saved.lyric };
-  return saved.lyric === undefined ? { value, marked } : undefined;
+  if (typeof saved.lyric === 'string') return { value, marked: uniqueMarks, lyric: saved.lyric };
+  return saved.lyric === undefined ? { value, marked: uniqueMarks } : undefined;
 }
 
 function hasSameRows(saved: PlainValue | undefined, setup: Grid): boolean {

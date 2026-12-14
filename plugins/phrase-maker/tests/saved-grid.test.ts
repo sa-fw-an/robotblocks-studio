@@ -38,6 +38,12 @@ test('kept cells whose rows no longer match the tool block are not used', () => 
   expect(restoreGrid(gridToSave('t1', otherRows), 't1', SETUP)).toBe(SETUP);
 });
 
+test('a cell marked twice in the kept data comes back marked once', () => {
+  const kept = gridToSave('t1', { ...SETUP, columns: [{ value: QUARTER, marked: [0, 0] }] });
+
+  expect(restoreGrid(kept, 't1', SETUP).columns).toEqual([{ value: QUARTER, marked: [0] }]);
+});
+
 test('kept data that is not a grid gives the setup', () => {
   const noColumns = {
     from: 't1',

@@ -23,7 +23,7 @@ Opened from a tool block, adding, changing, removing or sorting a row also chang
 
 The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
 
-The tool window keeps the grid (`app.toolSaved.phrase-maker.grid`) in this browser, so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. Kept cells are used only while the block's rows are the same.
+The tool window keeps the grid (`app.toolSaved.phrase-maker.grid`) in this browser, so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. Kept cells are used only while the block's rows are the same. There is one kept grid for the tool, so another tool block's window would replace it: a window that brings cells back has unsaved work, and closing it asks first.
 
 The parts, each in its own file:
 
