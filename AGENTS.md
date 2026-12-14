@@ -84,7 +84,9 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 
 - Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
 - One commit, one idea. Every commit must stand on its own.
-- Today there is no remote: commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, changes go through pull requests, merged with a plain merge, never squashed or rebased.
+- Two long-lived branches: `develop` collects work, `main` holds only releases. Never commit to either directly.
+- Make a branch from `develop`, then open a pull request into `develop`. Merge it once CI passes, with a plain merge, never squashed or rebased.
+- A release is a pull request from `develop` into `main`. CI runs the browser tests too. Steps: `handbook/release.md`.
 - Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. How to commit: `CONTRIBUTING.md`.
 - `docs/` and `Context/` are local only and never committed.
 
