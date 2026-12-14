@@ -160,6 +160,35 @@ test('show draws text and numbers at the turtle, size steps tall', async () => {
   ]);
 });
 
+test('show writes text in the pen colour and font of the turtle, one line under another', async () => {
+  const world = await preparedMedia();
+  const pen = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
+  const turtle = { writing: () => ({ pen, font: 'serif' }), drivenStack: () => 's1' };
+  const service = (name: string) => (name === 'turtle' ? turtle : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(showBlock, ctx, { size: 10, what: 'one\ntwo' });
+  const turtleY = expect.closeTo(TURTLE.at.y) as number;
+
+  expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
+    { kind: 'text', text: 'one', font: 'serif', pen, at: TURTLE.at },
+    { kind: 'text', text: 'two', font: 'serif', pen, at: { x: TURTLE.at.x - 10, y: turtleY } },
+  ]);
+});
+
+test('show writes another plugin’s value as print shows it', async () => {
+  const world = await preparedMedia();
+  const logic = { printedText: () => 'C4' };
+  const service = (name: string) => (name === 'logic' ? logic : world.ctx.service(name));
+  const ctx = { ...world.ctx, service } as typeof world.ctx;
+
+  runBlock(showBlock, ctx, { size: 24, what: { name: 'do', octave: 4 } });
+
+  expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
+    { kind: 'text', text: 'C4' },
+  ]);
+});
+
 test('a turtle that hasn’t moved shows things at home', async () => {
   const world = await startMedia({ turtle: undefined });
   await world.prepare();
