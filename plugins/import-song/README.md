@@ -105,11 +105,22 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   `listReaders`; `instrumentOf(program)`, our nearest instrument for each General MIDI program
   (0 to 127), like the harmonium for an organ and the koto for a harp, so every program the MIDI
   exporter writes comes back as the instrument it came from; and `drumOf(key)`, the nearest kit
-  sound for each General MIDI drum key, like `snare` for 38 and 40 (a key with no kit sound plays
-  the kick). Both tables are in `general-midi.ts`.
+  sound for each General MIDI drum key, like `snare` for 38 and `hard-snare` for 40 (a key with no
+  kit sound plays the kick). Both tables are in `general-midi.ts`.
+  - A key reads as the drum General MIDI names for it, like 47 as the mid tom. So sounds the MIDI
+    exporter writes with another's key come back as it: the heavy kick as the bass drum (35), the
+    soft snare and snare roll as the snare (38), the closed hi-hat as the hi-hat (42), the high
+    cow bell as the cow bell (56), the cup drum as the mid tom (47), the darbuka as the high tom
+    (50), and the tom as the floor tom (41).
 - `drumOnStaff(step, octave, head)`: the kit sound at a place on a drum staff, by the standard drum
-  key the sheet music exporters write (kick F4, snare C5, clap C5 with a cross, hi-hat G5 …). A
-  head the key doesn't use there reads as the first sound there; an unused place plays the kick.
+  key the sheet music exporters write (pedal hi-hat D4 with a cross, kick F4, low tom B4, snare
+  C5, clap C5 with a cross, high tom E5, cow bell E5 with a triangle, hi-hat G5 with a cross …).
+  An empty head, or one the key doesn't use there, reads as the first sound there; an unused place
+  plays the kick.
+  - Sounds written at the same place with the same head come back as one: the heavy kick as the
+    kick, the hard snare, soft snare and snare roll as the snare, the mid tom as the tom, the high
+    cow bell as the cow bell, and the closed and open hi-hats as the hi-hat. A percussion line's
+    sounds, all written on B4, come back as the low tom.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest

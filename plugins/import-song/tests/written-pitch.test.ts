@@ -28,3 +28,15 @@ test('the drum staff reads by the standard drum key: a cross on C5 is the clap, 
   expect(drumOnStaff('G', 5, 'normal')).toBe('hi-hat');
   expect(drumOnStaff('D', 3, 'normal')).toBe('kick');
 });
+
+test('the drum staff reads the pedal hi-hat below it, and the low and high toms', () => {
+  expect(drumOnStaff('D', 4, 'x')).toBe('pedal-hi-hat');
+  expect(drumOnStaff('B', 4, 'normal')).toBe('low-tom');
+  expect(drumOnStaff('E', 5, 'normal')).toBe('high-tom');
+  expect(drumOnStaff('E', 5, 'triangle')).toBe('cow-bell');
+});
+
+test('a drum with no head reads as the first sound at its place', () => {
+  expect(drumOnStaff('C', 5, '')).toBe('snare');
+  expect(drumOnStaff('E', 5, '')).toBe('cow-bell');
+});

@@ -64,8 +64,9 @@ None. Import Music's tool block is `import-song`'s.
   drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
   (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
   from its place on the staff and its `notehead`, by the standard drum key the sheet music
-  exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, G5 with a cross
-  the hi-hat. A place the key doesn't use plays the kick.
+  exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, E5 the high tom,
+  E5 with a triangle the cow bell, G5 with a cross the hi-hat. A place the key doesn't use plays
+  the kick.
 
 ## Left out
 

@@ -19,7 +19,8 @@ const KIT_PLACES: Record<string, KitPlace> = {
   'drums.clap': { step: 'C', octave: 5, head: 'x', lilypondName: 'handclap' },
   'drums.tom': { step: 'D', octave: 5, head: 'normal', lilypondName: 'lowmidtom' },
   'drums.mid-tom': { step: 'D', octave: 5, head: 'normal', lilypondName: 'lowmidtom' },
-  // The high tom shares the top space with the cowbell; their heads tell them apart.
+  // The high tom shares the top space with the cowbell. MusicXML and LilyPond tell them apart by
+  // the head; ABC has no heads, so there both read back as the cowbell.
   'drums.high-tom': { step: 'E', octave: 5, head: 'normal', lilypondName: 'hightom' },
   'drums.cow-bell': { step: 'E', octave: 5, head: 'triangle', lilypondName: 'cowbell' },
   'drums.high-cow-bell': { step: 'E', octave: 5, head: 'triangle', lilypondName: 'cowbell' },
