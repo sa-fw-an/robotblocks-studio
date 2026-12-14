@@ -10,6 +10,12 @@ const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 
 /** The bars each voice's repeats were handed over as, for the tests of repeat signs. */
 export const handedBars: BarRepeat[][] = [];
 
+// In the stand-ins, p and f are the only dynamics marks.
+const MARK_VOLUMES = new Map([
+  ['p', 30],
+  ['f', 65],
+]);
+
 // A plugin's tests may not use another plugin's code, so these stand in for import-song's:
 // a pitch is named by its letter, signs and octave, a drum by its staff place, and bars play once each.
 const TOOLS: ReaderTools = {
@@ -29,6 +35,7 @@ const TOOLS: ReaderTools = {
     written.map(() =>
       isSlashed ? CRUSHED : multiplyFractions(main, makeFraction(1, 2 * written.length)),
     ),
+  volumeOf: (mark) => MARK_VOLUMES.get(mark),
 };
 
 /** What the reader makes of an ABC file's text. */
@@ -46,10 +53,13 @@ export function readSongs(text: string): NamedSong[] {
 function describe(note: ImportedNote): string {
   const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
   const tie = note.isTiedToNext === true ? ' tied' : '';
-  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}`;
+  const staccato = note.isStaccato === true ? ' staccato' : '';
+  const volume = note.volume === undefined ? '' : ` volume ${String(note.volume)}`;
+  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}${staccato}${volume}`;
 }
 
-/** Each note of a part of the first tune of an ABC file's text, as "pitch start length", in whole notes. */
+/** Each note of a part of the first tune of an ABC file's text, as "pitch start length", in whole notes,
+ * then its tie, staccato and volume. */
 export function notesOf(text: string, part = 0): string[] {
   return (readSongs(text)[0]?.song.parts[part]?.notes ?? []).map(describe);
 }

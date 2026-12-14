@@ -228,13 +228,15 @@ function readMarks(scanner: Scanner, written: string): AbcToken[] | undefined {
   return [{ kind: 'overlay' }];
 }
 
-// A decoration `!D.C.!` (or `+D.C.+`, the older way) is a jump when it names one; others are read past.
+// A decoration `!D.C.!` (or `+D.C.+`, the older way) is a jump when it names one.
+// With no closing mark on the line, it is read past.
 function readDecoration(scanner: Scanner, mark: string): AbcToken[] {
   const end = scanner.text.indexOf(mark, scanner.at + 1);
-  const jump =
-    end === -1 ? undefined : JUMP_DECORATIONS.get(scanner.text.slice(scanner.at + 1, end));
+  const name = end === -1 ? '' : scanner.text.slice(scanner.at + 1, end);
   skipPast(scanner, mark);
-  return jump === undefined ? [] : [{ kind: 'jump', jump }];
+  const jump = JUMP_DECORATIONS.get(name);
+  if (jump !== undefined) return [{ kind: 'jump', jump }];
+  return name === '' ? [] : [{ kind: 'decoration', name }];
 }
 
 // The notes between `{` and `}`; the lengths written there are left out, as ABC leaves them to the player.
@@ -258,6 +260,10 @@ function readGrace(scanner: Scanner): AbcToken[] {
 function readTokens(scanner: Scanner, written: string): AbcToken[] {
   if (written === '!' || written === '+') return readDecoration(scanner, written);
   if (written === '{') return readGrace(scanner);
+  if (written === '.') {
+    scanner.at += 1;
+    return [{ kind: 'staccato' }];
+  }
   const closing = SKIPPED_BETWEEN[written];
   if (closing !== undefined) {
     skipPast(scanner, closing);
@@ -268,7 +274,7 @@ function readTokens(scanner: Scanner, written: string): AbcToken[] {
   if ('zxZX'.includes(written)) return [readRest(scanner)];
   const note = readNote(scanner);
   if (note !== undefined) return [{ kind: 'sound', notes: [note] }];
-  // Anything else is read past: spaces, slurs, a decoration like . or ~, a line's ending \.
+  // Anything else is read past: spaces, slurs, a decoration like ~, a line's ending \.
   scanner.at += 1;
   return [];
 }

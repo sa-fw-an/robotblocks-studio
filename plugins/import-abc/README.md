@@ -59,6 +59,11 @@ The file is read as UTF-8 text, without any library.
   together. `playOrder` plays them: after the jump, repeats play once, with their last ending.
   ABC writes the coda sign at both places, so the first of two `!coda!` is where play goes on to
   the second, unless the tune writes `!dacoda!`.
+- **Staccato and dynamics:** `.` before a note or chord makes it staccato. A dynamics mark
+  `!ppp!`, `!pp!`, `!p!`, `!mp!`, `!mf!`, `!f!`, `!ff!` or `!fff!` (or `+p+`, the older way) gives
+  the volume the `import-song` service's `volumeOf` says to every note of its voice after it,
+  until the next mark. Notes before the first mark play at music's starting volume. Import Music
+  plays them in `staccato` and `set-volume` blocks.
 - **Voices** (`abc-body.ts`): each `V:` voice is a part, named by its `name=` or `nm=`, switched to
   by a `V:` line or an inline `[V:1]`. Music before any `V:` is the header's first voice. `&`
   starts more music from the start of the bar, in the same part; Import Music gives it a voice of
@@ -81,7 +86,8 @@ The file is read as UTF-8 text, without any library.
 
 ## Left out
 
-Decorations other than jumps (`!…!`, `+…+`, `.`, `~` and the letters H to W), annotations and
+Decorations other than jumps, staccato and the dynamics marks above (like `!trill!`, `!sfz!`,
+`!crescendo(!`, `~` and the letters H to W), annotations and
 chord names `"…"` (so jumps written as words, like `"D.C."`, are left out too), slurs, lyrics
 `w:` and `W:` (there are no lyric blocks), other fields and `%%` directives, `P:` parts played in
 an order (the music plays as written), the multi-bar overlay `(&…&)`, `transpose=` and `octave=`.
@@ -94,7 +100,7 @@ A file with no `X:` line holds no tune. A tune whose repeats would play too long
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `drumOnStaff`, `drumOf`, `instrumentOf` and `graceLengths`.
+  `drumOnStaff`, `drumOf`, `instrumentOf`, `graceLengths` and `volumeOf`.
 
 ## Services it gives
 

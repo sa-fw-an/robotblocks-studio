@@ -13,9 +13,11 @@ import {
   newBar,
   playBarRest,
   playBroken,
+  playDecoration,
   playGrace,
   playRest,
   playSound,
+  playStaccato,
   startOverlay,
   startTuplet,
 } from './abc-voice';
@@ -44,6 +46,8 @@ function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
     lastSound: undefined,
     graces: undefined,
     endings: [],
+    volume: undefined,
+    isStaccato: false,
   };
 }
 
@@ -71,6 +75,8 @@ function playNotes(voice: AbcVoice, token: AbcToken, tools: ReaderTools): void {
   if (token.kind === 'tuplet') startTuplet(voice, token);
   if (token.kind === 'broken') playBroken(voice, token.before, token.after);
   if (token.kind === 'grace') playGrace(voice, token);
+  if (token.kind === 'staccato') playStaccato(voice);
+  if (token.kind === 'decoration') playDecoration(voice, token.name, tools);
 }
 
 function playMarks(voice: AbcVoice, token: AbcToken): void {

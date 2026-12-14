@@ -20,7 +20,13 @@ import type { AbcNote, AbcToken } from './abc-tokens';
 /** What the ABC reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
+  | 'writtenPitch'
+  | 'drumOnStaff'
+  | 'drumOf'
+  | 'instrumentOf'
+  | 'playOrder'
+  | 'graceLengths'
+  | 'volumeOf'
 >;
 
 /** One bar of a voice: its notes and changes, timed from the bar's start, how long it lasts, and its place in the repeats. */
@@ -56,6 +62,10 @@ export type AbcVoice = {
   graces: GraceToken | undefined;
   // The ending the bars now being written are in, like [1].
   endings: number[];
+  // The volume of the last dynamics mark, which every note after it plays at.
+  volume: number | undefined;
+  // A `.` was written, so the next note or chord is staccato.
+  isStaccato: boolean;
 };
 
 type SoundToken = Extract<AbcToken, { kind: 'sound' }>;
@@ -118,7 +128,7 @@ function soundNote(
   tools: ReaderTools,
 ): ImportedNote | undefined {
   const { alter } = note;
-  const placed = { start, length, isTiedToNext: note.isTied };
+  const placed = { start, length, isTiedToNext: note.isTied, volume: voice.volume };
   if (voice.midi.isDrumChannel) {
     const key = tools.writtenPitch(note.letter, alter, note.octave)?.key ?? 0;
     return { ...placed, key, drum: tools.drumOf(key) };
@@ -163,10 +173,11 @@ export function playSound(voice: AbcVoice, token: SoundToken, tools: ReaderTools
     const place = note.letter + String(note.octave);
     const alter = alterOf(voice, note, place);
     const imported = soundNote(voice, { ...note, alter }, placed, tools);
-    if (imported !== undefined) notes.push(imported);
+    if (imported !== undefined) notes.push({ ...imported, isStaccato: voice.isStaccato });
     if (note.isTied) tied.set(place, alter);
   }
   voice.tiedAlters = tied;
+  voice.isStaccato = false;
   voice.bar.notes.push(...graces.notes, ...notes);
   moveOn(voice, [...graces.notes, ...notes], length);
 }
@@ -174,6 +185,16 @@ export function playSound(voice: AbcVoice, token: SoundToken, tools: ReaderTools
 /** `{g}`: grace notes, played before the next note, in its time. Before a rest they are left out. */
 export function playGrace(voice: AbcVoice, token: GraceToken): void {
   voice.graces = token;
+}
+
+/** `.`: the next note or chord is staccato. */
+export function playStaccato(voice: AbcVoice): void {
+  voice.isStaccato = true;
+}
+
+/** A decoration like `!p!`: a dynamics mark gives its volume to the voice's notes after it. Others are left out. */
+export function playDecoration(voice: AbcVoice, name: string, tools: ReaderTools): void {
+  voice.volume = tools.volumeOf(name) ?? voice.volume;
 }
 
 /** A rest of this many unit notes. */
