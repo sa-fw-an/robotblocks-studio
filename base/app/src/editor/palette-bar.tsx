@@ -41,7 +41,8 @@ function SearchBox({ editor, query, setQuery, onEnter }: SearchBoxProps) {
           setQuery(event.target.value);
         }}
         onKeyDown={(event) => {
-          if (event.key !== 'Enter') return;
+          // An Enter that ends a composition, as when typing Japanese, only finishes the word.
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
           event.preventDefault();
           onEnter();
         }}

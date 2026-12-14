@@ -65,6 +65,15 @@ test('Enter in the search box adds nothing when nothing is found', async () => {
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
 });
 
+test('Enter that ends a typing composition, like for Japanese, adds nothing', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('word');
+
+  fireEvent.keyDown(searchBox(), { key: 'Enter', isComposing: true });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
 test('search finds My Blocks by their names', async () => {
   const mounted = await mountEditor(oneStep);
   const step = mounted.editor.fragments.copy(oneStep, ['a']);
