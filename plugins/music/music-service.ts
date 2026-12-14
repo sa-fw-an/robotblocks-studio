@@ -4,6 +4,7 @@ import { FIRST_PITCH } from './pitch-names';
 import { pitchNumberOf } from './pitch-numbers';
 import { addToNote } from './play-note';
 import { playerForService } from './player';
+import { isThreadSilent } from './stack-sound';
 import type { MusicService } from './services';
 import { tuningOf } from './thread-state';
 
@@ -24,6 +25,7 @@ export function makeMusicService(api: PluginApi): MusicService {
     setDrumVolume(ctx, drum, volume) {
       ctx.memory(musicMemory).drumVolumes[drum] = volume;
     },
+    isSilent: isThreadSilent,
     readPlayed(ctx, thread) {
       const other = ctx.memoryOf(thread, musicMemory);
       if (other === undefined) return undefined;

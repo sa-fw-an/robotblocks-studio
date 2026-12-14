@@ -29,6 +29,10 @@ export type AbcToken =
   | { kind: 'overlay' }
   // A decoration like `!D.C.!` or `!segno!` that makes play jump.
   | { kind: 'jump'; jump: JumpMark }
+  // `.` before a note or chord: it is staccato.
+  | { kind: 'staccato' }
+  // Any other decoration, by its name, like `p` for `!p!`.
+  | { kind: 'decoration'; name: string }
   // `{g}` grace notes before the next note, or `{/g}`, slashed: an acciaccatura.
   | { kind: 'grace'; isSlashed: boolean; notes: AbcNote[] }
   // A `%%MIDI` line, like `%%MIDI program 40`.

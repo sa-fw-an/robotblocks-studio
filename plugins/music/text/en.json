@@ -129,6 +129,8 @@
       "minor-blues": "minor blues",
       "major-blues": "major blues",
       "whole-tone": "whole tone",
+      "augmented": "augmented",
+      "prometheus": "prometheus",
       "minor-pentatonic": "minor pentatonic",
       "major-pentatonic": "major pentatonic",
       "alt-pentatonic": "alt pentatonic",
@@ -415,6 +417,8 @@
       "minor-blues": "minor blues",
       "major-blues": "major blues",
       "whole-tone": "whole tone",
+      "augmented": "augmented",
+      "prometheus": "prometheus",
       "minor-pentatonic": "minor pentatonic",
       "major-pentatonic": "major pentatonic",
       "alt-pentatonic": "alt pentatonic",
@@ -1070,5 +1074,9 @@
     "label": "instrument",
     "slots": { "value": "instrument" },
     "help": "An instrument, like piano."
+  },
+  "menu": {
+    "muted": "Mute",
+    "soloed": "Solo"
   }
 }

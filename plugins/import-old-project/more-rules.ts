@@ -56,6 +56,8 @@ const TOOL_RULES: Record<string, BlockRule> = {
   pitchstaircase: { name: 'pitch-staircase.pitch-staircase', mouths: ['do'] },
   pitchslider: { name: 'pitch-slider.pitch-slider', mouths: ['do'] },
   arpeggiomatrix: { name: 'arpeggio.arpeggio', slots: ['columns'], mouths: ['do'] },
+  // The old block has no bars; its tool, like ours, opens with 4 bars of 4 beats.
+  chordbuilder: { name: 'chord-builder.chord-builder', mouths: ['do'] },
 };
 
 // Sensors, microphone, media and camera. The old keyboard gives a key code, like our key-code.

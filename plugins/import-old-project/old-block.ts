@@ -9,25 +9,33 @@ export type OldBlock = {
   value: PlainValue | undefined;
   // The old app writes `["action", { "collapsed": true }]` for a stack folded to its top block.
   isCollapsed: boolean;
+  // The old app writes `"muted": true` on a start block whose turtle is muted.
+  isMuted: boolean;
   x: number;
   y: number;
   // The block above or around it first, then its docks in the old app's order.
   connections: (number | null)[];
 };
 
-type NameAndValue = Pick<OldBlock, 'name' | 'value' | 'isCollapsed'>;
+type NameAndValue = Pick<OldBlock, 'name' | 'value' | 'isCollapsed' | 'isMuted'>;
 
 function isConnections(value: PlainValue | undefined): value is (number | null)[] {
   return isList(value) && value.every((item) => item === null || typeof item === 'number');
 }
 
 function readNameAndValue(entry: PlainValue | undefined): NameAndValue | undefined {
-  if (typeof entry === 'string') return { name: entry, value: undefined, isCollapsed: false };
+  const plain = { value: undefined, isCollapsed: false, isMuted: false };
+  if (typeof entry === 'string') return { ...plain, name: entry };
   if (!isList(entry) || typeof entry[0] !== 'string') return undefined;
   // Newer files write `["number", { "value": 4 }]`; the oldest write `["number", 4]`.
   const extra = entry[1];
-  if (!isPlainObject(extra)) return { name: entry[0], value: extra, isCollapsed: false };
-  return { name: entry[0], value: extra.value, isCollapsed: extra.collapsed === true };
+  if (!isPlainObject(extra)) return { ...plain, name: entry[0], value: extra };
+  return {
+    name: entry[0],
+    value: extra.value,
+    isCollapsed: extra.collapsed === true,
+    isMuted: extra.muted === true,
+  };
 }
 
 function readPlace(value: PlainValue | undefined): number {

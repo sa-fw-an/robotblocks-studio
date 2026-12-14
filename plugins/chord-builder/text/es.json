@@ -1,0 +1,81 @@
+{
+  "title": "Constructor de acordes",
+  "description": "Pon acordes por número romano en los pulsos de unos compases en una tonalidad mayor o menor, escucha la progresión y guárdala como bloques.",
+  "templates": {
+    "chord-builder": "constructor de acordes"
+  },
+  "chord-builder": {
+    "label": "constructor de acordes",
+    "slots": {
+      "bars": "compases"
+    },
+    "help": "Haz clic para abrir el constructor de acordes, con tantos compases de 4 pulsos. Un bloque poner tonalidad dentro elige la tonalidad con la que empieza."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "clear": "Borrar",
+  "makeBlocks": "Crear bloques",
+  "key": "Tonalidad",
+  "keys": {
+    "major": {
+      "C": "Do mayor",
+      "C#": "Do♯ mayor",
+      "Db": "Re♭ mayor",
+      "D": "Re mayor",
+      "Eb": "Mi♭ mayor",
+      "E": "Mi mayor",
+      "F": "Fa mayor",
+      "F#": "Fa♯ mayor",
+      "Gb": "Sol♭ mayor",
+      "G": "Sol mayor",
+      "Ab": "La♭ mayor",
+      "A": "La mayor",
+      "Bb": "Si♭ mayor",
+      "B": "Si mayor",
+      "Cb": "Do♭ mayor"
+    },
+    "minor": {
+      "C": "Do menor",
+      "C#": "Do♯ menor",
+      "D": "Re menor",
+      "D#": "Re♯ menor",
+      "Eb": "Mi♭ menor",
+      "E": "Mi menor",
+      "F": "Fa menor",
+      "F#": "Fa♯ menor",
+      "G": "Sol menor",
+      "G#": "Sol♯ menor",
+      "Ab": "La♭ menor",
+      "A": "La menor",
+      "A#": "La♯ menor",
+      "Bb": "Si♭ menor",
+      "B": "Si menor"
+    }
+  },
+  "chords": "Acorde para poner",
+  "chordNames": {
+    "I": "I",
+    "ii": "ii",
+    "iii": "iii",
+    "IV": "IV",
+    "V": "V",
+    "V7": "V7",
+    "vi": "vi",
+    "vii°": "vii°",
+    "i": "i",
+    "ii°": "ii°",
+    "III": "III",
+    "iv": "iv",
+    "v": "v",
+    "VI": "VI",
+    "VII": "VII"
+  },
+  "grid": "Progresión de acordes",
+  "bar": "Compás",
+  "cell": "Compás {bar}, pulso {beat}: {chord}",
+  "empty": "vacío",
+  "steps": {
+    "makeChords": "Crear bloques de acordes",
+    "changeKey": "Cambiar la tonalidad"
+  }
+}
