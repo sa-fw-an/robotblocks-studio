@@ -24,8 +24,9 @@ tool starts with. Without one it shows equal temperament from C4.
   (1902 cents) there are 20 ticks. The table gives each step's ratio, cents, hertz from the base pitch,
   and the nearest equal semitone with how many cents off it is.
 - Pressing a dot or a step's button plays it. **Play all** plays up every step, the octave (the
-  custom octave for `custom`), then down, 0.3 s each, on the electronic synth. The base pitch's hertz is equal temperament from
-  A4 = 440 Hz.
+  custom octave for `custom`), then down, 0.3 s each, on the electronic synth. The base pitch's hertz comes from music's
+  `music.tuning` service: what a note on it plays in that temperament, with the project's A4
+  setting, so C4 is 264 Hz in just intonation. Each step sounds as the blocks play it.
 - **Make blocks** writes `music.set-temperament` with the temperament and base pitch, in one
   edit step: one undo takes it back. The base pitch is written in letters spelled for the project's
   key setting, through music's `music.key` service: B♭ in F major, not A♯.
@@ -68,8 +69,8 @@ tool starts with. Without one it shows equal temperament from C4.
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes, the `music.tuning` service for its temperaments, and
-  `music.key` to spell and name pitches.
+- `music`: the blocks it reads and writes, the `music.tuning` service for its temperaments and
+  their base pitch's hertz, and `music.key` to spell and name pitches.
 - `sound`: plays the steps.
 
 ## Services it gives
