@@ -200,6 +200,7 @@ export function playDecoration(voice: AbcVoice, name: string, tools: ReaderTools
 /** A rest of this many unit notes. */
 export function playRest(voice: AbcVoice, written: Fraction): void {
   voice.tiedAlters = new Map();
+  voice.isStaccato = false;
   voice.graces = undefined;
   moveOn(voice, [], soundLength(voice, written));
 }
@@ -209,6 +210,7 @@ export function playBarRest(voice: AbcVoice, bars: number): void {
   const meter = voice.meter;
   const barLength = meter === 'none' ? makeFraction(1, 1) : makeFraction(meter.beats, meter.bottom);
   voice.tiedAlters = new Map();
+  voice.isStaccato = false;
   moveOn(voice, [], multiplyFractions(barLength, makeFraction(bars, 1)));
 }
 

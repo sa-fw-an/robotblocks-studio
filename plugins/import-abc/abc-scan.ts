@@ -260,9 +260,10 @@ function readGrace(scanner: Scanner): AbcToken[] {
 function readTokens(scanner: Scanner, written: string): AbcToken[] {
   if (written === '!' || written === '+') return readDecoration(scanner, written);
   if (written === '{') return readGrace(scanner);
+  // `.|` is a dotted bar line, not a staccato.
   if (written === '.') {
     scanner.at += 1;
-    return [{ kind: 'staccato' }];
+    return scanner.text[scanner.at] === '|' ? [] : [{ kind: 'staccato' }];
   }
   const closing = SKIPPED_BETWEEN[written];
   if (closing !== undefined) {
