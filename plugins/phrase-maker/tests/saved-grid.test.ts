@@ -2,6 +2,7 @@ import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../grid';
 import { gridToSave, restoreGrid } from '../saved-grid';
+import type { GridPlace } from '../saved-grid';
 
 const QUARTER = makeFraction(1, 4);
 const SETUP: Grid = {
@@ -23,37 +24,63 @@ const MARKED: Grid = {
   ],
   hasLyrics: true,
 };
+const T1: GridPlace = { project: 'p1', from: 't1' };
+const T2: GridPlace = { project: 'p1', from: 't2' };
+
+function keep(place: GridPlace, grid: Grid) {
+  return gridToSave(undefined, place, grid);
+}
 
 test('kept cells come back when the same tool block opens the window again', () => {
-  expect(restoreGrid(gridToSave('t1', MARKED), 't1', SETUP)).toEqual(MARKED);
+  expect(restoreGrid(keep(T1, MARKED), T1, SETUP)).toEqual(MARKED);
 });
 
 test('cells kept from another tool block are not used', () => {
-  expect(restoreGrid(gridToSave('t2', MARKED), 't1', SETUP)).toBe(SETUP);
+  expect(restoreGrid(keep(T2, MARKED), T1, SETUP)).toBe(SETUP);
+});
+
+test('each tool block keeps its own grid, so opening another one does not lose it', () => {
+  const both = gridToSave(keep(T1, MARKED), T2, SETUP);
+
+  expect(restoreGrid(both, T1, SETUP)).toEqual(MARKED);
+});
+
+test('a tool block with the same name in another project does not get the grid', () => {
+  expect(restoreGrid(keep(T1, MARKED), { project: 'p2', from: 't1' }, SETUP)).toBe(SETUP);
+});
+
+test('only the newest 20 grids are kept', () => {
+  let saved = keep({ project: 'p1', from: 'b0' }, MARKED);
+  for (let block = 1; block <= 20; block += 1) {
+    saved = gridToSave(saved, { project: 'p1', from: `b${block}` }, MARKED);
+  }
+
+  expect(restoreGrid(saved, { project: 'p1', from: 'b0' }, SETUP)).toBe(SETUP);
+  expect(restoreGrid(saved, { project: 'p1', from: 'b1' }, SETUP)).toEqual(MARKED);
 });
 
 test('kept cells whose rows no longer match the tool block are not used', () => {
   const otherRows: Grid = { ...MARKED, rows: [...SETUP.rows].reverse() };
 
-  expect(restoreGrid(gridToSave('t1', otherRows), 't1', SETUP)).toBe(SETUP);
+  expect(restoreGrid(keep(T1, otherRows), T1, SETUP)).toBe(SETUP);
 });
 
 test('a cell marked twice in the kept data comes back marked once', () => {
-  const kept = gridToSave('t1', { ...SETUP, columns: [{ value: QUARTER, marked: [0, 0] }] });
+  const kept = keep(T1, { ...SETUP, columns: [{ value: QUARTER, marked: [0, 0] }] });
 
-  expect(restoreGrid(kept, 't1', SETUP).columns).toEqual([{ value: QUARTER, marked: [0] }]);
+  expect(restoreGrid(kept, T1, SETUP).columns).toEqual([{ value: QUARTER, marked: [0] }]);
 });
 
 test('kept data that is not a grid gives the setup', () => {
   const noColumns = {
-    from: 't1',
+    ...T1,
     rows: ['pitch:sol:4', 'drum:snare'],
     hasLyrics: false,
     columns: [],
   };
   const outsideRows = { ...MARKED, columns: [{ value: QUARTER, marked: [2] }] };
 
-  expect(restoreGrid(gridToSave('t1', outsideRows), 't1', SETUP)).toBe(SETUP);
-  expect(restoreGrid(noColumns, 't1', SETUP)).toBe(SETUP);
-  expect(restoreGrid('grid', 't1', SETUP)).toBe(SETUP);
+  expect(restoreGrid(keep(T1, outsideRows), T1, SETUP)).toBe(SETUP);
+  expect(restoreGrid([noColumns], T1, SETUP)).toBe(SETUP);
+  expect(restoreGrid('grid', T1, SETUP)).toBe(SETUP);
 });
