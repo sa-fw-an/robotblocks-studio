@@ -1,12 +1,26 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import musicMemory from './memory';
+import type { MusicThreadMemory } from './memory';
+import type { Tuning } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
-import { pitchNumberOf } from './pitch-numbers';
+import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitch-numbers';
 import { addToNote } from './play-note';
 import { playerForService } from './player';
 import { isThreadSilent } from './stack-sound';
 import type { MusicService } from './services';
 import { tuningOf } from './thread-state';
+
+// A custom temperament's steps have no names, so its last step is read from the hertz it sounded at.
+function lastPitchNumber(
+  other: MusicThreadMemory,
+  reader: MusicThreadMemory,
+  tuning: Tuning,
+): number {
+  if (customStepsPerOctave(tuning) !== undefined && other.lastHz !== null) {
+    return customNumberOfHertz(other.lastHz, reader, tuning);
+  }
+  return pitchNumberOf(other.lastPitch ?? FIRST_PITCH, reader, tuning);
+}
 
 /** Makes the `music` service. Each call acts on the calling block's thread, through that block's ctx. */
 export function makeMusicService(api: PluginApi): MusicService {
@@ -31,7 +45,7 @@ export function makeMusicService(api: PluginApi): MusicService {
       if (other === undefined) return undefined;
       const tuning = tuningOf(api.settings, other);
       return {
-        pitchNumber: pitchNumberOf(other.lastPitch ?? FIRST_PITCH, ctx.memory(musicMemory), tuning),
+        pitchNumber: lastPitchNumber(other, ctx.memory(musicMemory), tuning),
         wholeNotesPlayed: other.wholeNotesPlayed,
         noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
       };

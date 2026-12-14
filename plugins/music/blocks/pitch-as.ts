@@ -2,13 +2,14 @@ import { defineBlock } from '@rbs/plugin-api';
 import type { Tuning } from '../pitch-hertz';
 import { PITCH_SLOT } from '../block-slots';
 import musicMemory from '../memory';
+import type { MusicThreadMemory } from '../memory';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import { pitchFact, PITCH_FACTS } from '../pitch-facts';
 import { letterNameOf } from '../letter-name';
 import { pitchToText } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
-import { pitchNumberOf } from '../pitch-numbers';
+import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from '../pitch-numbers';
 import { readPitch } from '../pitch-value';
 import { placeOnScale } from '../scale-places';
 import { tunedHertz } from '../tuned-hertz';
@@ -26,6 +27,19 @@ function namedPitch(pitch: PitchValue | number, semitone: number, tuning: Tuning
 
 function placeOfPitch(pitch: PitchValue | number, semitone: number, tuning: Tuning): number {
   return placeOnScale(namedPitch(pitch, semitone, tuning), tuning) ?? semitone;
+}
+
+// In a custom temperament of other than 12 steps, hertz count as their nearest step.
+function pitchNumberOfRead(
+  read: PitchValue | number,
+  semitone: number,
+  thread: MusicThreadMemory,
+  tuning: Tuning,
+): number {
+  if (typeof read === 'number' && customStepsPerOctave(tuning) !== undefined) {
+    return customNumberOfHertz(read, thread, tuning);
+  }
+  return pitchNumberOf(namedPitch(read, semitone, tuning), thread, tuning);
 }
 
 export default defineBlock({
@@ -49,9 +63,8 @@ export default defineBlock({
     const semitone = semitoneOfPitch(read, tuning);
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
-    if (as === 'pitch-number') {
-      return pitchNumberOf(namedPitch(read, semitone, tuning), ctx.memory(musicMemory), tuning);
-    }
+    if (as === 'pitch-number')
+      return pitchNumberOfRead(read, semitone, ctx.memory(musicMemory), tuning);
     // A named pitch keeps its own spelling, so number-to-pitch 6 stays G♭, not F♯.
     const isSpelled = as === 'alphabet' && typeof read !== 'number';
     const place = placeOfPitch(read, semitone, tuning);
