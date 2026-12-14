@@ -8,6 +8,7 @@ const OPENAI: AiConfig = {
   apiKey: 'secret-key',
   model: 'small',
   style: 'openai',
+  tokensField: 'max_tokens',
 };
 const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
 const REQUEST: ModelRequest = {
@@ -52,6 +53,15 @@ test('the openai style sends a Chat Completions call with the rules as the syste
       { role: 'user', content: 'Hello' },
     ],
   });
+});
+
+test('the openai style can name the longest answer max_completion_tokens, for newer OpenAI models', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel({ ...OPENAI, tokensField: 'max_completion_tokens' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).toMatchObject({ max_completion_tokens: 100 });
+  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
 });
 
 test('the openai style sends no key when none is set, as a local provider needs none', async () => {

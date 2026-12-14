@@ -14,8 +14,7 @@ export function openAiCall(config: AiConfig, request: ModelRequest): ProviderCal
   return {
     url: `${config.baseUrl}/chat/completions`,
     headers,
-    // Most providers that copy OpenAI know only `max_tokens`, not the newer `max_completion_tokens`.
-    body: { model: config.model, messages, max_tokens: request.maxTokens },
+    body: { model: config.model, messages, [config.tokensField]: request.maxTokens },
   };
 }
 

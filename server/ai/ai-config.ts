@@ -3,14 +3,30 @@ import type { Environment } from '../config.ts';
 /** How a provider expects to be called: `openai` is Chat Completions, which most providers copy; `anthropic` is Messages. */
 type AiStyle = 'openai' | 'anthropic';
 
+/** The openai style's name for the longest answer: most providers know only `max_tokens`; newer OpenAI models want `max_completion_tokens`. */
+type TokensField = 'max_tokens' | 'max_completion_tokens';
+
 /** Where the AI model is and how to call it. The key stays on the server: it is never written out or sent to the app. */
-export type AiConfig = { baseUrl: string; apiKey: string; model: string; style: AiStyle };
+export type AiConfig = {
+  baseUrl: string;
+  apiKey: string;
+  model: string;
+  style: AiStyle;
+  tokensField: TokensField;
+};
 
 function readStyle(text: string | undefined): AiStyle {
   if (text === undefined || text.trim() === '') return 'openai';
   const style = text.trim();
   if (style === 'openai' || style === 'anthropic') return style;
   throw new Error(`AI_STYLE must be openai or anthropic, not "${style}"`);
+}
+
+function readTokensField(text: string | undefined): TokensField {
+  if (text === undefined || text.trim() === '') return 'max_tokens';
+  const field = text.trim();
+  if (field === 'max_tokens' || field === 'max_completion_tokens') return field;
+  throw new Error(`AI_TOKENS_FIELD must be max_tokens or max_completion_tokens, not "${field}"`);
 }
 
 /** The AI settings, or null while AI_BASE_URL or AI_MODEL is empty, so the ai feature stays off. */
@@ -24,5 +40,6 @@ export function readAiConfig(environment: Environment): AiConfig | null {
     apiKey: (environment.AI_API_KEY ?? '').trim(),
     model,
     style: readStyle(environment.AI_STYLE),
+    tokensField: readTokensField(environment.AI_TOKENS_FIELD),
   };
 }

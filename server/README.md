@@ -100,6 +100,12 @@ any **AI provider** (the service or local program that runs the model) in one of
 It is on when `AI_BASE_URL` and `AI_MODEL` are filled in; `AI_API_KEY` may stay empty for a
 provider on your own computer. `.env.example` has the lines for each provider.
 
+Choose a plain chat model. A reasoning model (OpenAI's o-series and GPT-5, or a Claude model with
+thinking on) thinks before it answers, and its thinking counts towards each tool's small answer
+limit (300 to 800 tokens), so it may run out and give no answer (`bad-answer`). The openai style
+names that limit `max_tokens`, which most providers know; newer OpenAI models want
+`max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
+
 - `ai/ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 60
   seconds, and gives the model's words, or a safe word for the problem: `bad-key`,
