@@ -1,5 +1,6 @@
 import type { PlainValue, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { openAsProject } from '../../../plugins/import-old-project/tests/old-files';
 import { runMusicText } from './music-base';
 import { block, noteOf, projectText } from './music-rhythm-project';
 import type { TestBlock } from './music-rhythm-project';
@@ -72,4 +73,26 @@ test('a "when I receive" stack still sounds while a Start is soloed', async () =
   const hertz = await bookedHertz(makeProject(stacks, receiver, { soloed: [0] }, ['go']));
 
   expect(hertz).toEqual([LA_4_HZ]);
+});
+
+// One quarter note of sol 4 in an old start block, muted or not.
+function oldSong(isMuted: boolean) {
+  return [
+    [0, ['start', isMuted ? { muted: true } : {}], 0, 0, [null, 1, null]],
+    [1, ['newnote', {}], 0, 0, [0, 2, 4, null]],
+    [2, ['divide', {}], 0, 0, [1, 5, 6]],
+    [5, ['number', { value: 1 }], 0, 0, [2]],
+    [6, ['number', { value: 4 }], 0, 0, [2]],
+    [4, ['pitch', {}], 0, 0, [1, 7, 8, null]],
+    [7, ['solfege', { value: 'sol' }], 0, 0, [4]],
+    [8, ['number', { value: 4 }], 0, 0, [4]],
+  ];
+}
+
+test('an old project saved with a muted start opens muted, so its notes make no sound', async () => {
+  const plain = await openAsProject('song.tb', JSON.stringify(oldSong(false)));
+  const muted = await openAsProject('muted.tb', JSON.stringify(oldSong(true)));
+
+  expect(await bookedHertz(JSON.stringify(plain.project))).toHaveLength(1);
+  expect(await bookedHertz(JSON.stringify(muted.project))).toEqual([]);
 });

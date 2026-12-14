@@ -107,3 +107,22 @@ test('an old set colour after shade 0 becomes our set colour, so the pen is colo
 
   expect(project.blocks.b3).toEqual({ name: 'turtle.set-color', slots: { color: 70 } });
 });
+
+test('a muted old start opens muted, as music keeps it, and other starts stay as they were', async () => {
+  const blocks = [
+    [0, ['start', { muted: true }], 0, 0, [null, null, null]],
+    [1, ['start', {}], 300, 0, [null, null, null]],
+  ];
+
+  const { project } = await openAsProject('muted.tb', JSON.stringify(blocks));
+
+  expect(project.pluginData).toEqual({ music: { muted: ['b0'], soloed: [] } });
+});
+
+test('an old project with no muted start keeps no music data', async () => {
+  const blocks = [[0, ['start', {}], 0, 0, [null, null, null]]];
+
+  const { project } = await openAsProject('plain.tb', JSON.stringify(blocks));
+
+  expect(project.pluginData).toEqual({});
+});
