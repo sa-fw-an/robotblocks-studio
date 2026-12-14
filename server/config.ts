@@ -13,6 +13,8 @@ export type Config = {
   port: number;
   host: string;
   allowedOrigins: string[];
+  // Behind a proxy every call comes from the proxy's address; then the caller's own is in X-Forwarded-For.
+  trustsProxy: boolean;
   environment: Environment;
 };
 
@@ -40,6 +42,7 @@ export function readConfig(environment: Environment): Config {
     host:
       environment.HOST === undefined || environment.HOST === '' ? DEFAULT_HOST : environment.HOST,
     allowedOrigins: readOrigins(environment.ALLOWED_ORIGINS),
+    trustsProxy: environment.TRUST_PROXY === 'yes',
     environment,
   };
 }

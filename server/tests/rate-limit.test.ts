@@ -1,22 +1,33 @@
 import { expect, test } from 'vitest';
-import { makeRateLimit } from '../rate-limit.ts';
+import { makeRateLimit } from '../ai/rate-limit.ts';
 
-test('an IP address may call as often as the limit, then not', () => {
-  const limit = makeRateLimit(2, 1000);
+test('a caller may ask 10 times a minute, then must wait', () => {
+  let time = 0;
+  const isAllowed = makeRateLimit(() => time);
 
-  expect([0, 1, 2].map((nowMs) => limit.isAllowed('a', nowMs))).toEqual([true, true, false]);
+  const firstTen = Array.from({ length: 10 }, () => isAllowed('10.0.0.1'));
+
+  expect(firstTen.every((allowed) => allowed)).toBe(true);
+  expect(isAllowed('10.0.0.1')).toBe(false);
+  time = 60_001;
+  expect(isAllowed('10.0.0.1')).toBe(true);
 });
 
-test('each IP address has its own count', () => {
-  const limit = makeRateLimit(1, 1000);
-  limit.isAllowed('a', 0);
+test('each caller has a limit of their own', () => {
+  const isAllowed = makeRateLimit(() => 0);
+  for (let ask = 0; ask < 10; ask += 1) isAllowed('10.0.0.1');
 
-  expect(limit.isAllowed('b', 0)).toBe(true);
+  expect(isAllowed('10.0.0.2')).toBe(true);
 });
 
-test('a new window starts the count again', () => {
-  const limit = makeRateLimit(1, 1000);
-  limit.isAllowed('a', 0);
+test('a caller with no ask in the last minute is forgotten', () => {
+  let time = 0;
+  const askTimes = new Map<string, number[]>();
+  const isAllowed = makeRateLimit(() => time, askTimes);
+  isAllowed('10.0.0.1');
 
-  expect(limit.isAllowed('a', 1000)).toBe(true);
+  time = 60_001;
+  isAllowed('10.0.0.2');
+
+  expect([...askTimes.keys()]).toEqual(['10.0.0.2']);
 });

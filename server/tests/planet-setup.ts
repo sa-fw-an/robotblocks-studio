@@ -41,13 +41,13 @@ export function call(
   routes: Routes,
   route: string,
   body?: JsonValue,
-  ip = '127.0.0.1',
+  callerAddress = '127.0.0.1',
 ): Promise<Reply> {
   const [method = '', address = ''] = route.split(' ');
   const url = new URL(address, 'http://localhost');
   const handler = routes[`${method} ${url.pathname}`];
   if (handler === undefined) throw new Error(`No route ${route}`);
-  return handler({ url, body, ip });
+  return handler({ url, body, callerAddress });
 }
 
 /** Publishes the good entry with a title, and gives back its id and owner key. */

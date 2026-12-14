@@ -1,0 +1,151 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import type { AiConfig } from '../ai/ai-config.ts';
+import { askModel } from '../ai/ask-model.ts';
+import type { ModelRequest } from '../ai/model-types.ts';
+
+const OPENAI: AiConfig = {
+  baseUrl: 'https://provider.test/v1',
+  apiKey: 'secret-key',
+  model: 'small',
+  style: 'openai',
+  tokensField: 'max_tokens',
+  reasoningEffort: undefined,
+};
+const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
+const REQUEST: ModelRequest = {
+  system: 'Be kind.',
+  messages: [{ role: 'user', text: 'Hello' }],
+  maxTokens: 100,
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+/** Stands in for the provider: answers every call with this JSON and status, and keeps the calls. */
+function providerAnswers(answer: unknown, status = 200) {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
+    Promise.resolve(Response.json(answer, { status })),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
+
+function sentCall(fetchFake: ReturnType<typeof providerAnswers>) {
+  const [url, init] = fetchFake.mock.calls[0] ?? ['', {}];
+  const body = typeof init.body === 'string' ? init.body : '';
+  return { url, headers: init.headers, body: JSON.parse(body) as unknown };
+}
+
+test('the openai style sends a Chat Completions call with the rules as the system message', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: ' Hi! ' } }] });
+
+  const answer = await askModel(OPENAI, REQUEST);
+
+  expect(answer).toEqual({ text: 'Hi!' });
+  const call = sentCall(fetchFake);
+  expect(call.url).toBe('https://provider.test/v1/chat/completions');
+  expect(call.headers).toMatchObject({ authorization: 'Bearer secret-key' });
+  expect(call.body).toEqual({
+    model: 'small',
+    max_tokens: 100,
+    messages: [
+      { role: 'system', content: 'Be kind.' },
+      { role: 'user', content: 'Hello' },
+    ],
+  });
+});
+
+test('the openai style can name the longest answer max_completion_tokens, for newer OpenAI models', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel({ ...OPENAI, tokensField: 'max_completion_tokens' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).toMatchObject({ max_completion_tokens: 100 });
+  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
+});
+
+test('the openai style sends no key when none is set, as a local provider needs none', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel({ ...OPENAI, apiKey: '' }, REQUEST);
+
+  expect(sentCall(fetchFake).headers).not.toHaveProperty('authorization');
+});
+
+test('the anthropic style sends a Messages call with its version and key headers', async () => {
+  const fetchFake = providerAnswers({ content: [{ type: 'text', text: 'Hi from the model' }] });
+
+  const answer = await askModel(ANTHROPIC, REQUEST);
+
+  expect(answer).toEqual({ text: 'Hi from the model' });
+  const call = sentCall(fetchFake);
+  expect(call.url).toBe('https://provider.test/v1/messages');
+  expect(call.headers).toMatchObject({ 'x-api-key': 'secret-key' });
+  expect(call.headers).toHaveProperty('anthropic-version');
+  expect(call.body).toEqual({
+    model: 'small',
+    max_tokens: 100,
+    system: 'Be kind.',
+    messages: [{ role: 'user', content: 'Hello' }],
+  });
+});
+
+test('a wrong key, a missing model and a busy provider each get their own safe word', async () => {
+  providerAnswers({ error: { message: 'Incorrect API key secret-key' } }, 401);
+  expect(await askModel(OPENAI, REQUEST)).toEqual({ problem: 'bad-key', detail: 'HTTP 401' });
+
+  providerAnswers({ error: { message: 'no such model' } }, 404);
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'model-not-found' });
+
+  providerAnswers({}, 429);
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+
+  providerAnswers({}, 503);
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+});
+
+test('a provider that does not answer is down, and the key is never in the problem', async () => {
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('fetch failed')));
+
+  const answer = await askModel(OPENAI, REQUEST);
+
+  expect(answer).toMatchObject({ problem: 'provider-down' });
+  expect(JSON.stringify(answer)).not.toContain('secret-key');
+});
+
+test('an answer of another shape, or with no words, is a bad answer', async () => {
+  providerAnswers({ something: 'else' });
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'bad-answer' });
+
+  providerAnswers({ content: [{ type: 'text', text: '  ' }] });
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'bad-answer' });
+});
+
+test('an answer cut short by the token limit is too-long, not half a sentence', async () => {
+  providerAnswers({
+    choices: [
+      {
+        message: { content: 'Your turtle is drawing four sides, but it is not' },
+        finish_reason: 'length',
+      },
+    ],
+  });
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'too-long' });
+
+  providerAnswers({ content: [], stop_reason: 'max_tokens' });
+  expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'too-long' });
+});
+
+test('the openai style sends reasoning_effort only when it is set', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel(OPENAI, REQUEST);
+  await askModel({ ...OPENAI, reasoningEffort: 'none' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).not.toHaveProperty('reasoning_effort');
+  const [, init] = fetchFake.mock.calls[1] ?? ['', {}];
+  expect(JSON.parse(typeof init.body === 'string' ? init.body : '{}')).toMatchObject({
+    reasoning_effort: 'none',
+  });
+});
