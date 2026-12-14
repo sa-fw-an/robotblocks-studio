@@ -136,6 +136,8 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     // Only inside a tie that holds a pitch: the blocks each pitch is held on from, so the Live score changes them too.
     ...(note.heldFromBlocks.length === 0 ? {} : { heldFromBlocks: note.heldFromBlocks }),
     ...shiftFields(note),
+    // Only in a muted or soloed-out stack, so exports leave out what isn't heard.
+    ...(isThreadSilent(player.ctx) ? { isSilent: true } : {}),
   });
   const isSounding = note.pitches.length > 0 || note.drums.length > 0;
   if (isSounding) player.hearers.tell(player.ctx, note.start);
