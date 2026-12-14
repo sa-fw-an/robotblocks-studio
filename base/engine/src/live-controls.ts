@@ -13,7 +13,7 @@ import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
 import { isToolStack } from './stack-lookup';
-import { clearVisualQueue } from './visual-queue';
+import { clearVisualQueue, showDueDrawings } from './visual-queue';
 import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
 
 // The clock is picked at the start of each run; an audio clock that isn't ready falls back.
@@ -61,6 +61,8 @@ export function stop(live: LiveRun): void {
   }
   if (live.status === 'stopped') return;
   for (const thread of [...live.state.threads.values()]) endThread(live.state, thread);
+  // Sprites have already moved to where their booked drawings end, so the picture catches up now.
+  showDueDrawings(live.visuals, Infinity);
   runStoppedHooks(live);
   live.status = 'stopped';
   clearVisualQueue(live.visuals);
