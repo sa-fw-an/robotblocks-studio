@@ -126,3 +126,20 @@ test('an old project with no muted start keeps no music data', async () => {
 
   expect(project.pluginData).toEqual({});
 });
+
+test('an old clamp of a number becomes our keep-between, with the value, low and high in order', async () => {
+  const blocks = [
+    [0, ['print', {}], 0, 0, [null, 1, null]],
+    [1, ['clampNumber', {}], 0, 0, [0, 2, 3, 4]],
+    [2, ['number', { value: 150 }], 0, 0, [1]],
+    [3, ['number', { value: 0 }], 0, 0, [1]],
+    [4, ['text', { value: '100' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('clamp-number.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'logic.keep-between',
+    slots: { value: 150, low: 0, high: 100 },
+  });
+});
