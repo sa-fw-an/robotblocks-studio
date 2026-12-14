@@ -196,6 +196,21 @@ test('the print blocks inside the status block pick the columns: a variable, x a
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Score', 'x', 'Last pitch']);
 });
 
+test('beat-count and bar-count pick the beat and bar music gives', async () => {
+  const fields = { 'music.beat': { top: 3, bottom: 1 }, 'music.bar': 2 };
+  await showStatus(
+    { now: [{ ...DRUMMER, fields }] },
+    {
+      inside: [printOf('p1', 'b1'), printOf('p2', 'b2')],
+      blocks: { b1: { name: 'music.beat-count' }, b2: { name: 'music.bar-count' } },
+    },
+  );
+
+  const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
+  expect(headers).toEqual(['Turtle', 'Time (s)', 'Beat', 'Bar']);
+  expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['2.3', '3', '2']);
+});
+
 test('the picked columns follow the run while it plays', async () => {
   vi.useFakeTimers();
   const threads = { now: [{ ...DRUMMER, fields: { 'logic.score': 1, 'turtle.x': 0 } }] };
