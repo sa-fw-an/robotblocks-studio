@@ -1,4 +1,6 @@
 {
   "title": "Sheet music reader",
-  "description": "Reads the notes a project plays as sheet music, for the LilyPond, ABC and MusicXML exports."
+  "description": "Reads the notes a project plays as sheet music, for the LilyPond, ABC and MusicXML exports.",
+  "roundedPitch": "{hz} Hz is written as {pitch}, {cents} cents away.",
+  "roundedPitches": "Some pitches fall between two keys, so they are written at the nearest key. The top of the file lists them, with how many cents each is off."
 }

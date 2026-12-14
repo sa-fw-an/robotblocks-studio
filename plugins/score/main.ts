@@ -13,7 +13,12 @@ function makeScoreService(api: PluginApi): ScoreService {
   const nameOf = (instrument: string) =>
     api.services.find<DrumsNamesService>('drums.names')?.nameOf(instrument) ?? instrument;
   return {
-    read: (project, render) => readScore(project, render, nameOf),
+    read(project, render) {
+      const score = readScore(project, render, nameOf, api.text.find('roundedPitch'));
+      // The exporters list each pitch between two keys at the top of the file; the warning says to look there.
+      if (score.rounded.length > 0) api.notify('roundedPitches', { kind: 'warning' });
+      return score;
+    },
     writeHeard: (project, notes, pickup) => writeHeard(project, notes, pickup, nameOf),
     pickupOf: pickupOfStack,
     placeDrum: (instrument) => scoreDrum(instrument, nameOf),

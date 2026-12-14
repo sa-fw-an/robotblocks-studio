@@ -92,6 +92,7 @@ export function writeAbc(score: Score): string {
   const firstKey = score.parts[0]?.key;
   const header = [
     'X:1',
+    ...score.rounded.map((line) => `% ${line}`),
     `T:${abcText(score.title)}`,
     `L:1/${String(UNIT_BOTTOM)}`,
     `Q:1/4=${String(Math.round(score.tempo))}`,

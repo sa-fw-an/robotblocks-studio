@@ -7,6 +7,8 @@ of sheet music that many websites and programs show and play.
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
 - The meter as a bar holds it: 2 beats of 3/8 is written 6/8.
+- Pitches between two keys are written at the nearest key. They are listed in a comment at the
+  top of the file, with how many cents each is off, and a warning says to look there.
 - A header: the title, the unit length `L:1/16`, the tempo, one `V:` line for each part, and the
   first part's key.
 - Each part as a voice that sets its own meter, key and clef, four bars to a line. An octave clef

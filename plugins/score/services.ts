@@ -105,6 +105,9 @@ export type Score = {
   // Quarter notes per minute at the start.
   tempo: number;
   parts: ScorePart[];
+  // One line for each pitch played between two keys, which is written at the nearest key, in the
+  // language shown, like `450 Hz is written as A4, +38.9 cents away.`, for the top of a file.
+  rounded: string[];
 };
 
 /** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. */
@@ -132,7 +135,7 @@ export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart;
 
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
-  /** Turns the `music.notePlayed` messages of a render of this project into a score. */
+  /** Turns the `music.notePlayed` messages of a render of this project into a score, for an exporter. With pitches between two keys it warns once that the file lists them. */
   read(project: Project, render: HeadlessRender): Score;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(

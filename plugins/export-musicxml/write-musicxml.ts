@@ -157,6 +157,8 @@ function partListEntry(part: ScorePart, index: number): string {
 export function writeMusicXml(score: Score): string {
   const lines = [
     XML_HEAD,
+    // An XML comment may not hold two dashes in a row.
+    ...score.rounded.map((line) => `<!-- ${line.replaceAll('--', '- -')} -->`),
     '<score-partwise version="4.0">',
     `  <work><work-title>${xmlText(score.title)}</work-title></work>`,
     '  <identification><encoding><software>RobotBlocks Studio</software></encoding></identification>',

@@ -15,6 +15,10 @@ the same score. It adds no blocks and nothing on screen.
   up (`treble-8va`). The pitches stay as they sound; each exporter writes the clef its own way.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
   Otherwise, as with movable do or a ratio, it is named from its hertz, with flats in a flat key.
+- A pitch half a cent or more from the nearest key is written at that key. The score's `rounded`
+  list has one line for each such pitch, by its hertz, with how many cents it is off, in the
+  language shown (`rounded-pitches.ts`). When there are any, `read` shows one warning that the
+  exported file lists them.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
   group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
@@ -70,14 +74,14 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum is
-  written (its name, place, head, staff and General MIDI key), for the Live score. `writeHeard(project, notes,
-  pickup)` writes the notes one thread played so far, as the Live score heard them, by the same
-  rules as `read`: its pitches, drum kit and percussion line as parts, each written note keeping
-  its run time in seconds and the blocks that played it (`source`), so a note split into tied
-  heads gives each head its share. `pickupOf(project, stack)` gives the stack's pickup for it, as
-  `read` finds it. `keySignature(tonic, mode)` gives a key's sharps or flats, for the MIDI
-  exporter. Types in `services.ts`.
+- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum
+  is written (its name, place, head, staff and General MIDI key), for the Live score.
+  `writeHeard(project, notes, pickup)` writes the notes one thread played so far, as the Live
+  score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
+  parts, each written note keeping its run time in seconds and the blocks that played it
+  (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
+stack)` gives the stack's pickup for it, as `read` finds it. `keySignature(tonic, mode)` gives
+  a key's sharps or flats, for the MIDI exporter. Types in `services.ts`.
 
 ## Messages it sends
 
