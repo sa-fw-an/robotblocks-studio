@@ -35,3 +35,16 @@ test('plugged value blocks and other blocks are skipped, since working them out 
   });
   expect(readRulers(project, 't1')).toHaveLength(2);
 });
+
+test('a repeat with a plain number inside a set-drum adds its pieces that many times', () => {
+  const project = makeProject({
+    t1: { name: 'rhythm-maker.rhythm-maker', inside: { do: 'd1' } },
+    d1: { name: 'drums.set-drum', slots: { drum: 'kick' }, inside: { do: 'l1' } },
+    l1: { name: 'logic.repeat', slots: { times: 2 }, inside: { do: 'r1' } },
+    r1: { name: 'music.rhythm', slots: { count: 2, value: '1/8' } },
+  });
+  const eighth = { value: makeFraction(1, 8), isRest: false };
+  expect(readRulers(project, 't1')).toEqual([
+    { drum: 'kick', cells: [eighth, eighth, eighth, eighth] },
+  ]);
+});
