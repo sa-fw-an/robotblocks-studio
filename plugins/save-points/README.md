@@ -28,8 +28,12 @@ they work offline.
 - Restore is one edit step: it takes every stack, block and file out, sets the plugin data and
   settings that differ, and puts the saved stacks, blocks and files in (`restore-step.ts`). So one
   Undo brings back the work from before it. The title stays as it is.
-- Upgrade steps run only when a project opens, so a save point made with an older version of a
-  plugin the project uses can't be restored; the tool says so (`canRestore`).
+- Upgrade steps run only when a project opens, and a plugin can't run them. So a save point
+  whose plugin list names an older version of a plugin than the open project's list does can't
+  be restored; the tool says so (`canRestore`). The open project's list names only the plugins it
+  was last opened with, so a plugin first used since then isn't checked.
+- Deleting a project leaves its save points in this browser: a plugin can't see which projects
+  exist.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
 
