@@ -7,5 +7,5 @@ export default {
   title: 'export-midi.title',
   description: 'export-midi.description',
   icon: 'keys',
-  needs: ['music'],
+  needs: ['music', 'score'],
 } satisfies PluginInfo;

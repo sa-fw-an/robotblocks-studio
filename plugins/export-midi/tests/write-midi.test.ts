@@ -52,11 +52,11 @@ function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRend
 }
 
 function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
-  return readMidi(writeMidi(render(bookings, messages), START));
+  return readMidi(writeMidi(render(bookings, messages), START, []));
 }
 
 test('the file is format 1 with 480 ticks to a quarter note, and starts with "MThd"', () => {
-  const bytes = writeMidi(render([note()]), START);
+  const bytes = writeMidi(render([note()]), START, []);
   const file = readMidi(bytes);
 
   expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('MThd');
@@ -157,6 +157,17 @@ test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cann
 
   expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x58, 4, 6, 3, 24, 8] });
   expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
+});
+
+test('each key goes on its tick in the first track, flats as a negative byte and minor marked', () => {
+  const keys = [
+    { seconds: 0, fifths: -2, isMinor: false },
+    { seconds: 1, fifths: 0, isMinor: true },
+  ];
+  const file = readMidi(writeMidi(render([note()]), START, keys));
+
+  expect(file.tracks[0]).toContainEqual({ tick: 0, bytes: [0xff, 0x59, 2, 0xfe, 0] });
+  expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x59, 2, 0, 1] });
 });
 
 test('a pitch between two keys plays the nearest key, bent to the pitch', () => {

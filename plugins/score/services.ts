@@ -142,4 +142,6 @@ export type ScoreService = {
   pickupOf(project: Project, stack: string): Fraction | undefined;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
+  /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
+  keySignature(tonic: string, mode: string): ScoreKey;
 };

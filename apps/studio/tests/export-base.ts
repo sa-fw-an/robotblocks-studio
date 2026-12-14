@@ -60,7 +60,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
   });
 }
 
-/** The real logic, music, drums and exporter plugins, and any more named, with a sound plugin that keeps its bookings, and a project from `projects/` open. */
+/** The real logic, music, drums, score and exporter plugins, and any more named, with a sound plugin that keeps its bookings, and a project from `projects/` open. */
 export async function startExportBase(
   projectFile: string,
   morePlugins: string[] = [],
@@ -74,6 +74,7 @@ export async function startExportBase(
     'sound',
     'music',
     'drums',
+    'score',
     'export-midi',
     'export-wav',
     ...morePlugins,
