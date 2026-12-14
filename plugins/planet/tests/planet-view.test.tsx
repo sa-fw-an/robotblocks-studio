@@ -182,3 +182,19 @@ test('a problem the server names is said in plain words', async () => {
 
   expect(await screen.findByText('Too many at once. Wait a while, then try again.')).toBeTruthy();
 });
+
+test('a full Planet is said in plain words when publishing', async () => {
+  fakeServer(LIST);
+  await showPlanet();
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(Response.json({ error: 'planet-full' }, { status: 507 })),
+  );
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Publish this project…' }));
+  await screen.findByText('It is shared with no picture.');
+  fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
+
+  expect(
+    await screen.findByText('Planet is full for now. Ask whoever runs the server to make room.'),
+  ).toBeTruthy();
+});

@@ -199,3 +199,17 @@ test('one IP address can publish 20 times an hour, then gets 429', async () => {
   expect(tooMany.status).toBe(429);
   expect(otherAddress.status).toBe(201);
 });
+
+test('a full Planet refuses new projects with planet-full', async () => {
+  // Room for one test entry: its 5-byte save file and its small picture.
+  const routes = startPlanet({ PLANET_MAX_BYTES: '60' });
+  await publish(routes);
+
+  const reply = await call(routes, 'POST /planet/publish', ENTRY);
+
+  expect(reply).toEqual({ status: 507, body: { error: 'planet-full' } });
+});
+
+test('a PLANET_MAX_BYTES that is not a number stops the server from starting', () => {
+  expect(() => startPlanet({ PLANET_MAX_BYTES: 'lots' })).toThrow('PLANET_MAX_BYTES');
+});

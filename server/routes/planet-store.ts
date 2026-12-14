@@ -94,6 +94,16 @@ function toSummary(row: Row): Summary {
   };
 }
 
+/** How many bytes the shared save files and pictures take, all together. */
+export function storedBytes(database: DatabaseSync): number {
+  const row = database
+    .prepare(
+      'SELECT COALESCE(SUM(LENGTH(file) + COALESCE(LENGTH(thumbnail), 0)), 0) AS bytes FROM projects',
+    )
+    .get();
+  return Number(row?.bytes);
+}
+
 /** Adds a newly published project. */
 export function addProject(
   database: DatabaseSync,

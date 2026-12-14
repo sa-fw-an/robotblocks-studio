@@ -3,6 +3,7 @@ import { makeRateLimit } from '../rate-limit.ts';
 import type { Feature, RouteRequest } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
 import { readEntry, readTag } from './planet-input.ts';
+import type { Entry } from './planet-input.ts';
 import { hashText, makeOwnerKey, makeProjectId } from './planet-keys.ts';
 import {
   PAGE_SIZE,
@@ -10,6 +11,7 @@ import {
   findVisibleProject,
   listProjects,
   openPlanetStore,
+  storedBytes,
 } from './planet-store.ts';
 import type { ListQuery } from './planet-store.ts';
 import { NOT_FOUND, TOO_MANY, idOf } from './planet-parts.ts';
@@ -22,8 +24,25 @@ const REPORTS_PER_HOUR = { most: 20, windowMs: HOUR_MS };
 const MOST_SEARCH_CHARS = 100;
 const MOST_PAGES = 1000;
 const DEFAULT_DATA_DIR = 'data';
+// Enough for thousands of projects, small enough for a little server's disk. PLANET_MAX_BYTES changes it.
+const DEFAULT_MAX_BYTES = 500_000_000;
 
 const BAD_QUERY: Reply = { status: 400, body: { error: 'bad-query' } };
+const FULL: Reply = { status: 507, body: { error: 'planet-full' } };
+
+function readMaxBytes(text: string | undefined): number {
+  if (text === undefined || text === '') return DEFAULT_MAX_BYTES;
+  const bytes = Number(text);
+  if (!Number.isInteger(bytes) || bytes < 1) {
+    throw new Error(`PLANET_MAX_BYTES must be a whole number above 0, not "${text}"`);
+  }
+  return bytes;
+}
+
+function isFull(parts: PlanetParts, entry: Entry): boolean {
+  const entryBytes = entry.file.length + (entry.thumbnail?.length ?? 0);
+  return storedBytes(parts.database) + entryBytes > parts.maxBytes;
+}
 
 // A remix records the project it came from, which must be one others can see.
 function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string | null): Reply {
@@ -33,6 +52,7 @@ function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string 
   }
   const entry = readEntry(request.body);
   if (!entry.isOk) return { status: 400, body: { error: entry.error } };
+  if (isFull(parts, entry.value)) return FULL;
   const id = makeProjectId();
   const ownerKey = makeOwnerKey();
   addProject(parts.database, {
@@ -90,6 +110,7 @@ export const planet: Feature = {
       database: openPlanetStore(dataDir === '' ? DEFAULT_DATA_DIR : dataDir),
       mayPublish: makeRateLimit(PUBLISHES_PER_HOUR, Date.now),
       mayReport: makeRateLimit(REPORTS_PER_HOUR, Date.now),
+      maxBytes: readMaxBytes(environment.PLANET_MAX_BYTES),
       adminKey: environment.ADMIN_KEY ?? '',
     };
     return {

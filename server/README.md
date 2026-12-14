@@ -68,7 +68,7 @@ It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DAT
 | `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. |
 | `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
 
-Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429.
+Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429. When the save files and pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish and remix answer 507 `{ "error": "planet-full" }`.
 
 ## Add a server feature
 
