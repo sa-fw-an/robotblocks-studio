@@ -1,5 +1,6 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import defineMode from '../blocks/define-mode';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import { makeMusicService } from '../music-service';
@@ -91,4 +92,21 @@ test('a thread is building a note only while the blocks inside a note run', () =
   runBlock(note, world, { value: '1/4' });
 
   expect([...building, hearers.isBuilding(world.ctx)]).toEqual([true, false]);
+});
+
+test('a thread inside define-mode is not building a note, since define-mode plays none', () => {
+  const hearers = makeNoteHearers();
+  const building: boolean[] = [];
+  function* noticeBuilding(ctx: BlockCtx) {
+    building.push(hearers.isBuilding(ctx));
+    return yield* mouthOf()(ctx);
+  }
+  const world = makeFakeWorld({
+    mouths: [noticeBuilding],
+    services: { 'music.notes': hearers },
+  });
+
+  runBlock(defineMode, world, { name: 'mine' });
+
+  expect(building).toEqual([false]);
 });
