@@ -15,6 +15,8 @@ pnpm build       # builds the app into apps/studio/dist
 pnpm test:e2e    # opens the built app in Google Chrome, which must be installed
 ```
 
+Some plugins, like sharing projects, need the small local server in [server/](server/README.md). Start it with `pnpm server`. The app works without it.
+
 The live app is at <https://rbs.safwansayeed.in>. Each release puts a new version there.
 
 ## How we work
@@ -26,7 +28,7 @@ Commit messages look like `type(scope): summary`, for example `feat(engine): add
 | Part | Allowed |
 |---|---|
 | type | `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore` |
-| scope | a folder name in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps` |
+| scope | a folder name in `apps/`, `base/` or `plugins/`, or `server`, `repo`, `docs`, `ci`, `deps` |
 | summary | 72 characters or fewer, small first letter, no full stop |
 
 A git hook refuses a commit that breaks these rules.

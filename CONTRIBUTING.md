@@ -60,7 +60,7 @@ type(scope): summary
 | Part | Allowed |
 |---|---|
 | type | `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore` |
-| scope | a folder name in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps` |
+| scope | a folder name in `apps/`, `base/` or `plugins/`, or `server`, `repo`, `docs`, `ci`, `deps` |
 | summary | 72 characters or fewer, small first letter, no full stop |
 
 Examples:

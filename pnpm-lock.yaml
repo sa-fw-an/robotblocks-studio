@@ -1078,6 +1078,8 @@ importers:
         specifier: workspace:*
         version: link:../../base/kernel
 
+  server: {}
+
 packages:
 
   '@apideck/better-ajv-errors@0.3.7':
