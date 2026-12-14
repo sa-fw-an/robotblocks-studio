@@ -7,7 +7,8 @@ The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, 
 - `music.pitch`, `music.hertz` and `drums.play-drum` each add a row;
 - the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row;
 - `music.rhythm` adds its count of columns; `music.tuplet` and `music.simple-tuplet` add tuplet columns;
-- `logic.repeat` with a plain number adds the columns inside it that many times. Rows come only
+- `logic.repeat` with a plain number adds the columns inside it that many times, at most 256
+  columns a repeat, so repeats inside repeats can't freeze the page. Rows come only
   from the tool block's own mouth, where changing a row writes it back;
 - `logic.print` turns the lyrics row on.
 

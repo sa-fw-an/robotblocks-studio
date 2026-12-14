@@ -65,3 +65,15 @@ test('each set-instrument block inside the tool block makes an instrument ruler'
   const half = { value: makeFraction(1, 2), isRest: false };
   expect(readRulers(project, 't1')).toEqual([{ sound: 'sound.violin', cells: [half, half] }]);
 });
+
+test('a repeat of 1000 inside a repeat of 1000 gives at most 256 pieces, so the page never freezes', () => {
+  const project = makeProject({
+    t1: { name: 'rhythm-maker.rhythm-maker', inside: { do: 'd1' } },
+    d1: { name: 'drums.set-drum', slots: { drum: 'kick' }, inside: { do: 'l1' } },
+    l1: { name: 'logic.repeat', slots: { times: 1000 }, inside: { do: 'l2' } },
+    l2: { name: 'logic.repeat', slots: { times: 1000 }, inside: { do: 'r1' } },
+    r1: { name: 'music.rhythm', slots: { count: 1, value: '1/8' } },
+  });
+
+  expect(readRulers(project, 't1')[0]?.cells).toHaveLength(256);
+});
