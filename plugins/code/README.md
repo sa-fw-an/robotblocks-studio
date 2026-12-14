@@ -18,6 +18,7 @@ shows its block in the editor. The code can be edited and made back into blocks.
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it. Its
   mouths are left out.
+- A block folded in the editor has `// folded` at the end of its first line.
 - The code is written again after every change to the project, undo and redo included.
 - **Copy code** puts the whole code on the clipboard.
 - Lines are coloured by a small reader that splits the code into words and signs
@@ -27,8 +28,10 @@ shows its block in the editor. The code can be edited and made back into blocks.
 
 - **Edit code** shows the code as text to change. **Make blocks** reads it and swaps every stack
   of the project for the blocks it describes, in one edit step, so one undo brings the old
-  blocks back (`make-blocks.ts`, `code-step.ts`). A new stack takes the place of the old stack
-  with its number; any more go to the right. **Cancel** leaves the blocks as they were.
+  blocks back (`make-blocks.ts`, `code-step.ts`). A function named like `stack2` takes the place
+  of the old second stack, even if the functions moved; any other stack goes to the right.
+  A block with `// folded` at the end of its first line stays folded. Code that is the same as
+  the blocks write changes nothing. **Cancel** leaves the blocks as they were.
 - If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
   (`tools/code-editor.tsx`).

@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
+import type { EditStep } from '@rbs/plugin-api';
 import { replaceStacksStep } from '../code-step';
+import type { ReadBlock, ReadStack } from '../read-block';
 import { makeProject } from './make-project';
 
 const OLD = makeProject({ code1: { name: 'turtle.clear' }, b2: { name: 'turtle.pen-up' } }, [
@@ -8,6 +10,16 @@ const OLD = makeProject({ code1: { name: 'turtle.clear' }, b2: { name: 'turtle.p
 ]);
 
 const PEN_DOWN = { name: 'turtle.pen-down', line: 2, slots: {}, inside: {} };
+
+function stack(name: string, blocks: ReadBlock[] = [PEN_DOWN]): ReadStack {
+  return { name, blocks };
+}
+
+function placesOf(step: EditStep): number[][] {
+  return step.changes.flatMap((change) =>
+    change.kind === 'addStack' ? [[change.stack.x, change.stack.y]] : [],
+  );
+}
 
 test('the step removes every old stack and block, last stack first', () => {
   const step = replaceStacksStep(OLD, [], 'label');
@@ -20,8 +32,8 @@ test('the step removes every old stack and block, last stack first', () => {
   ]);
 });
 
-test('a new stack takes the place of the old stack with its number, with an id not used before', () => {
-  const step = replaceStacksStep(OLD, [[PEN_DOWN]], 'label');
+test('a new stack takes the place of the old stack it is named after, with an id not used before', () => {
+  const step = replaceStacksStep(OLD, [stack('stack1')], 'label');
 
   expect(step.changes.slice(4)).toEqual([
     { kind: 'addBlock', id: 'code2', block: { name: 'turtle.pen-down' } },
@@ -30,17 +42,35 @@ test('a new stack takes the place of the old stack with its number, with an id n
   expect(step.focus).toEqual(['code2']);
 });
 
-test('a stack more than the old project had goes to the right of the others', () => {
-  const step = replaceStacksStep(OLD, [[PEN_DOWN], [PEN_DOWN], [PEN_DOWN]], 'label');
+test('stacks keep their places by name when their functions change order', () => {
+  const step = replaceStacksStep(OLD, [stack('stack2'), stack('stack1')], 'label');
 
-  const places = step.changes.flatMap((change) =>
-    change.kind === 'addStack' ? [[change.stack.x, change.stack.y]] : [],
-  );
-  expect(places).toEqual([
-    [40, 40],
+  expect(placesOf(step)).toEqual([
     [340, 40],
-    [660, 40],
+    [40, 40],
   ]);
+});
+
+test('a stack with a new name, or a name used twice, goes to the right of the old stacks', () => {
+  const step = replaceStacksStep(OLD, [stack('stack1'), stack('stack1'), stack('square')], 'label');
+
+  expect(placesOf(step)).toEqual([
+    [40, 40],
+    [660, 40],
+    [980, 40],
+  ]);
+});
+
+test('a folded block stays folded', () => {
+  const folded = { ...PEN_DOWN, name: 'logic.forever', collapsed: true as const };
+
+  const step = replaceStacksStep(makeProject({}, []), [stack('stack1', [folded])], 'label');
+
+  expect(step.changes[0]).toEqual({
+    kind: 'addBlock',
+    id: 'code1',
+    block: { name: 'logic.forever', collapsed: true },
+  });
 });
 
 test('blocks in a mouth and plugged into a slot get their own ids and links', () => {
@@ -51,7 +81,11 @@ test('blocks in a mouth and plugged into a slot get their own ids and links', ()
     inside: { do: [PEN_DOWN, PEN_DOWN] },
   };
 
-  const added = replaceStacksStep(makeProject({}, []), [[repeat]], 'label').changes;
+  const added = replaceStacksStep(
+    makeProject({}, []),
+    [stack('stack1', [repeat])],
+    'label',
+  ).changes;
 
   expect(added).toEqual([
     { kind: 'addBlock', id: 'code2', block: { name: 'logic.random' } },

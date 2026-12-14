@@ -6,7 +6,7 @@ import type {
   ProjectBlock,
   ProjectSlotValue,
 } from '@rbs/plugin-api';
-import type { ReadBlock, ReadItem, ReadSlot } from './read-block';
+import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
 
 const ID_START = 'code';
 // Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
@@ -45,6 +45,7 @@ function addBlock(adder: Adder, read: ReadBlock, next?: BlockId): BlockId {
     if (top !== undefined) block.inside = { ...block.inside, [mouth]: top };
   }
   if (next !== undefined) block.next = next;
+  if (read.collapsed === true) block.collapsed = true;
   adder.changes.push({ kind: 'addBlock', id, block });
   return id;
 }
@@ -56,36 +57,61 @@ function addChain(adder: Adder, chain: readonly ReadBlock[]): BlockId | undefine
   return below;
 }
 
-// A new stack takes the place of the old stack at its number; any more go to the right of them.
-function placeOf(project: Project, index: number): { x: number; y: number } {
-  const old = project.stacks[index];
-  if (old !== undefined) return { x: old.x, y: old.y };
+type Place = { x: number; y: number };
+
+// The stack the code view wrote as `stack3` is the old third stack. Any other name gives undefined.
+function oldStackIndex(name: string): number | undefined {
+  const found = /^stack(\d+)$/.exec(name);
+  return found === null ? undefined : Number(found[1]) - 1;
+}
+
+// The place of the `count`th stack that has no old place: right of the old stacks, one after another.
+function placeBeside(project: Project, count: number): Place {
   if (project.stacks.length === 0) {
-    return { x: FIRST_STACK.x + index * STACK_GAP_X, y: FIRST_STACK.y };
+    return { x: FIRST_STACK.x + (count - 1) * STACK_GAP_X, y: FIRST_STACK.y };
   }
   const rightmost = Math.max(...project.stacks.map((stack) => stack.x));
-  const extra = index - project.stacks.length + 1;
-  return { x: rightmost + extra * STACK_GAP_X, y: FIRST_STACK.y };
+  return { x: rightmost + count * STACK_GAP_X, y: FIRST_STACK.y };
+}
+
+// A stack keeps the place of the old stack its function is named after, even when the functions moved.
+function placeStacks(project: Project, stacks: readonly ReadStack[]): Place[] {
+  const taken = new Set<number>();
+  let besideCount = 0;
+  return stacks.map((stack) => {
+    const index = oldStackIndex(stack.name);
+    const old = index === undefined || taken.has(index) ? undefined : project.stacks[index];
+    if (index !== undefined && old !== undefined) {
+      taken.add(index);
+      return { x: old.x, y: old.y };
+    }
+    besideCount += 1;
+    return placeBeside(project, besideCount);
+  });
 }
 
 /** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. */
 export function replaceStacksStep(
   project: Project,
-  stacks: readonly ReadBlock[][],
+  stacks: readonly ReadStack[],
   label: string,
 ): EditStep {
   const changes: Change[] = [];
   project.stacks.toReversed().forEach((stack, reversedIndex) => {
     changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
   });
-  for (const [id, block] of Object.entries(project.blocks))
+  for (const [id, block] of Object.entries(project.blocks)) {
     changes.push({ kind: 'removeBlock', id, block });
+  }
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
-  const tops = stacks.flatMap((chain, index) => {
-    const top = addChain(adder, chain);
-    if (top === undefined) return [];
-    changes.push({ kind: 'addStack', index, stack: { top, ...placeOf(project, index) } });
-    return [top];
+  const places = placeStacks(project, stacks);
+  const tops: BlockId[] = [];
+  stacks.forEach((stack, index) => {
+    const top = addChain(adder, stack.blocks);
+    const place = places[index];
+    if (top === undefined || place === undefined) return;
+    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    tops.push(top);
   });
   return { label, source: 'tool', changes, focus: tops };
 }

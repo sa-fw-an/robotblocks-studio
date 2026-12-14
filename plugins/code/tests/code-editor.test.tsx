@@ -98,3 +98,13 @@ test('Replace the blocks anyway makes the edited code into blocks after the bloc
 
   expect(record.applied).toHaveLength(1);
 });
+
+test('Make blocks with the code unchanged changes nothing and adds no undo step', async () => {
+  const { record } = await showCode(ONE_CLEAR);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.applied).toEqual([]);
+  expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
+});

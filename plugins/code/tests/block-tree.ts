@@ -9,6 +9,7 @@ export type BlockTree = {
   name: string;
   slots: Record<string, TreeValue>;
   inside: Record<string, BlockTree[]>;
+  collapsed?: true;
 };
 type TreeValue = PlainValue | BlockTree | TreeValue[];
 
@@ -37,7 +38,9 @@ function treeOf(project: Project, id: BlockId): BlockTree {
   }
   const inside: Record<string, BlockTree[]> = {};
   for (const mouth of shape.mouths) inside[mouth] = chainOf(project, block.inside?.[mouth]);
-  return { name: block.name, slots, inside };
+  const tree: BlockTree = { name: block.name, slots, inside };
+  if (block.collapsed === true) tree.collapsed = true;
+  return tree;
 }
 
 /** Every stack of a project as a list of trees, top to bottom. */
@@ -61,5 +64,7 @@ export function readTree(block: ReadBlock): BlockTree {
   const inside = Object.fromEntries(
     Object.entries(block.inside).map(([mouth, chain]) => [mouth, chain.map(readTree)]),
   );
-  return { name: block.name, slots, inside };
+  const tree: BlockTree = { name: block.name, slots, inside };
+  if (block.collapsed === true) tree.collapsed = true;
+  return tree;
 }
