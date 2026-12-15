@@ -40,7 +40,7 @@ function ViewButtons({ api, code, hasLines, edit }: ViewButtonsProps): ReactNode
 
 /** The Code tool: the project's stacks as JavaScript. A click on a line shows its block; Edit code changes the blocks. */
 export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
-  const lines = useCodeLines(api);
+  const { lines, tops } = useCodeLines(api);
   const [isEditing, setIsEditing] = useState(false);
   const code = `${lines.map((line) => line.text).join('\n')}\n`;
   const edit = () => {
@@ -52,7 +52,7 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
     };
     return (
       <div className="rbs-tool-stack code-tool">
-        <CodeEditor api={api} toolWindow={toolWindow} code={code} close={close} />
+        <CodeEditor api={api} toolWindow={toolWindow} code={code} tops={tops} close={close} />
       </div>
     );
   }
