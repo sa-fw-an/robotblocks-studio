@@ -13,7 +13,7 @@ bars, hear the progression, and keep it as blocks. Its block is `chord-builder`.
 palette shows the block holding `music.set-key` C major. The key of the first `music.set-key`
 inside picks the key the tool starts in, in its mode when the tool has it (`aeolian` opens as
 minor), else major. Without one
-it starts in the key this browser kept, else C major.
+it starts in the key kept for that tool block, else C major.
 
 ## The tool
 
@@ -55,8 +55,10 @@ it starts in the key this browser kept, else C major.
   `music.pitch` blocks, or a `music.rest` for an empty beat (`write-blocks.ts`). Pitches are written in letters, each chord note one
   letter per scale step, so they are spelled for the key: F♯ in D major, F𝄪 (`F##`) as the
   leading tone of G♯ minor. Letters sound the same with movable do on or off.
-- The key, the beats a bar and the chords are kept in this browser after each change
-  (`progression.ts`), so closing and opening the tool brings them back. They are never kept in the project.
+- The key, the beats a bar and the chords are kept in this browser for the tool block after each
+  change (`toolWindow.saveWork`, one for each tool block in each project, the newest 20;
+  `progression.ts`), so closing the tool and opening it again from the same tool block brings them
+  back. Opening the tool is no change, so it keeps nothing. They are never kept in the project.
 
 ## Needs
 
