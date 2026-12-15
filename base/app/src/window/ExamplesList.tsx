@@ -28,9 +28,11 @@ type ExamplesListProps = {
 };
 
 // Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
-function problemText(error: unknown, findText: FindText): string {
+// The browser says a fetch failed with a TypeError. Any other error is a bug, so it has no words.
+function problemText(error: unknown, findText: FindText): string | undefined {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
-  return findText('window.examples.openFailed');
+  if (error instanceof TypeError) return findText('window.examples.openFailed');
+  return undefined;
 }
 
 // Opens one example at a time, and keeps the words of the last problem. Cancel opens nothing.
@@ -55,11 +57,15 @@ function useExampleOpen(props: ExamplesListProps) {
       if (problems === undefined) setIsOpening(false);
       else onOpened();
     } catch (error) {
-      // The problem is said once through the one announcer, not by a live region of its own.
+      setIsOpening(false);
       const words = problemText(error, findText);
+      if (words === undefined) {
+        window.reportError(error);
+        return;
+      }
+      // The problem is said once through the one announcer, not by a live region of its own.
       setProblem(words);
       announcer.announce(words, 'assertive');
-      setIsOpening(false);
     }
   }
   return { isOpening, problem, open, question };
