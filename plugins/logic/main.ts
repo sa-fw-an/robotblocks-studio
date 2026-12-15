@@ -160,20 +160,16 @@ export default definePlugin({
   ],
   start(api) {
     startPrintedLine(api);
-    const valueTexts: ValueText[] = [];
+    let pluginValueText: ValueText | undefined;
     const service: LogicService = {
       print(ctx, text) {
         ctx.sendFrom(api, 'logic.printed', { text, thread: ctx.thread.id });
       },
       addValueText(toText) {
-        valueTexts.push(toText);
+        pluginValueText = toText;
       },
       printedText(ctx, value) {
-        for (const toText of valueTexts) {
-          const text = toText(ctx, value);
-          if (text !== undefined) return text;
-        }
-        return valueToText(value);
+        return pluginValueText?.(ctx, value) ?? valueToText(value);
       },
     };
     api.services.provide('logic', service);

@@ -7,7 +7,7 @@ export type ValueText = (ctx: BlockCtx, value: PlainObject) => string | undefine
 export type LogicService = {
   /** Shows this text as a `print` block would, for the block's thread, so a `show` block of another plugin prints too. */
   print(ctx: BlockCtx, text: string): void;
-  /** Lets another plugin say how its values print, like music's pitch as C4. Call it in `start`. */
+  /** Lets one other plugin say how its values print, like music's pitch as C4. Call it in `start`; a later call replaces it. */
   addValueText(toText: ValueText): void;
   /** A plugin value as print and plus show it: as the plugin that owns it writes it, else as its JSON. */
   printedText(ctx: BlockCtx, value: PlainObject): string;
