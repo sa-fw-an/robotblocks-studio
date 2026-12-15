@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
 import { readArpeggioSetup } from './arpeggio-blocks';
 import type { Marks } from './marks';
@@ -15,18 +15,11 @@ export function useArpeggio({ api, toolWindow }: ToolProps) {
       restoreMarks(toolWindow.savedWork, setup.columnCount) ??
       Array.from({ length: setup.columnCount }, () => undefined),
   );
-  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
-  const isOpening = useRef(true);
-  useEffect(() => {
-    if (isOpening.current) {
-      isOpening.current = false;
-      return;
-    }
-    toolWindow.saveWork(marksToSave(marks));
-  }, [marks]);
   const player = useArpeggioPlayer(api);
+  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
   const change = (changed: Marks) => {
     setMarks(changed);
+    toolWindow.saveWork(marksToSave(changed));
     toolWindow.setUnsavedWork(true);
   };
   // A new mark plays the first note moved up to it.
