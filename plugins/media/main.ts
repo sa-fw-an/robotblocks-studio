@@ -36,7 +36,6 @@ export default definePlugin({
   adjustIncoming,
   colors,
   memory,
-  valueTypes: [{ name: 'picture', toText: () => '' }],
   pieces: [
     {
       name: 'add-file',

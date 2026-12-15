@@ -14,7 +14,6 @@ import type { SettingsActionDefinition } from './settings-actions';
 import type { SlotTypeDefinition } from './slots';
 import type { TemplateDefinition } from './templates';
 import type { ToolDefinition } from './tools';
-import type { ValueTypeDefinition } from './values';
 
 /** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening. */
 export type TriggerDefinition = { name: string; outside?: boolean };
@@ -36,7 +35,6 @@ export type PluginContents = {
   // From colors.ts. The theme decides the real colours; these are only for names it doesn't list.
   colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];
-  valueTypes?: ValueTypeDefinition[];
   memory?: PluginMemory;
   // Short names; the Kernel adds the plugin's name in front, like `logic.printed`.
   messages?: string[];
