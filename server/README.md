@@ -32,7 +32,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `PORT` | The port. Default 8787. |
 | `HOST` | Who can reach the server. Default `127.0.0.1`: this computer only. `0.0.0.0` lets other computers on the network in. |
 | `ALLOWED_ORIGINS` | The app pages allowed to call the server, split by commas. Default: the dev app and the preview. |
-| `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the first one in the proxy's `X-Forwarded-For` header. Default: off. |
+| `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the last one in the `X-Forwarded-For` header, the one the proxy adds. A caller can write the ones before it, so they are never used. Default: off. |
 | others | Each feature reads its own, like `AI_MODEL`. |
 
 ## Files
@@ -65,10 +65,10 @@ It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DAT
 | `GET /planet/project?id=` | One project, with its save `file` as base64. |
 | `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
 | `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
-| `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. |
+| `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. The server keeps who reported only as an HMAC (a hash with a secret) of the address, with a random secret it makes once and keeps in the database. |
 | `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
 
-Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429. When the save files and pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish and remix answer 507 `{ "error": "planet-full" }`.
+Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429. When the save files and pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish, remix and an update that makes a project bigger answer 507 `{ "error": "planet-full" }`.
 
 ## Add a server feature
 
