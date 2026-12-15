@@ -273,7 +273,6 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       engine={set.base.engine}
       run={parts.run}
       project={parts.source}
-      storage={parts.storage.appStorage}
       userSettings={parts.userSettings}
       findText={findText}
       appVersion={APP_VERSION}

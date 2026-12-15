@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
-import type { SoundService } from '../sound/services';
+import type { PreviewStep, SoundService } from '../sound/services';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'pitch-staircase';
 const PREVIEW_VOLUME = 50;
-const MILLISECONDS_PER_SECOND = 1000;
 const SECONDS_PER_MINUTE = 60;
 
 /** What is playing now: nothing, one stair, the chord of all stairs, or the scale up and down. */
@@ -34,44 +33,40 @@ function beatSeconds(api: PluginApi): number {
   return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
 }
 
-function playHertz(api: PluginApi, hz: number): void {
-  api.services.get<SoundService>('sound').playNow({
+function previewStep(places: number[], hertz: readonly number[], seconds: number): PreviewStep {
+  const notes = places.map((place) => ({
     channel: PREVIEW_CHANNEL,
     instrument: PREVIEW_INSTRUMENT,
-    hz,
-    length: beatSeconds(api),
+    hz: hertz[place] ?? 0,
+    length: seconds,
     volume: PREVIEW_VOLUME,
-  });
+  }));
+  return { seconds, notes, hits: [] };
 }
 
-/** Plays stairs with page timers (a preview, not program time) and says which stairs sound now, by place. */
+/** Plays stairs as a preview on the sound clock and says which stairs sound now, by place. */
 export function useStairPlayer(api: PluginApi) {
   const [playing, setPlaying] = useState<Playing>(undefined);
   const [sounding, setSounding] = useState<number[]>([]);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // The stop of the preview playing now. Stopping one that ended does nothing.
+  const stopPreview = useRef<() => void>(() => undefined);
 
   const stop = () => {
-    for (const timer of timers.current) clearTimeout(timer);
-    timers.current = [];
-    setPlaying(undefined);
-    setSounding([]);
+    stopPreview.current();
   };
   useEffect(() => stop, []);
 
-  // The first beat sounds at once; the player stops after the last.
   const play = (kind: Playing, steps: Steps, hertz: readonly number[]) => {
     stop();
     setPlaying(kind);
-    const beat = beatSeconds(api) * MILLISECONDS_PER_SECOND;
-    steps.forEach((places, index) => {
-      const sound = () => {
-        for (const place of places) playHertz(api, hertz[place] ?? 0);
-        setSounding(places);
-      };
-      if (index === 0) sound();
-      else timers.current.push(setTimeout(sound, index * beat));
-    });
-    timers.current.push(setTimeout(stop, steps.length * beat));
+    const seconds = beatSeconds(api);
+    const previewSteps = steps.map((places) => previewStep(places, hertz, seconds));
+    stopPreview.current = api.services
+      .get<SoundService>('sound')
+      .playPreview(previewSteps, (step) => {
+        setSounding(step === undefined ? [] : (steps[step] ?? []));
+        if (step === undefined) setPlaying(undefined);
+      });
   };
 
   return { playing, sounding, stop, play };

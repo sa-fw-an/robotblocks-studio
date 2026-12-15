@@ -75,6 +75,16 @@ test('a new name is written once typing is done', async () => {
   expect(calls.steps[0]?.changes[0]).toMatchObject({ slot: 'name', after: 'my voice' });
 });
 
+test('the Enter that finishes a Japanese word does not write the name yet', async () => {
+  const { calls } = await showTool(samplerProject([VOICE]));
+  const name = screen.getByLabelText('sampler.sample-instrument.slots.name');
+
+  fireEvent.change(name, { target: { value: 'こえ' } });
+  fireEvent.keyDown(name, { key: 'Enter', isComposing: true });
+
+  expect(calls.steps).toHaveLength(0);
+});
+
 test('Play the sound plays the sample at the pitch it was recorded at, so it sounds as recorded', async () => {
   const { calls } = await showTool(samplerProject([VOICE]));
 
