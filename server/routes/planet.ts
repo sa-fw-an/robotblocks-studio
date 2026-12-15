@@ -3,19 +3,18 @@ import { makeRateLimit } from '../rate-limit.ts';
 import type { Feature, RouteRequest } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
 import { readEntry, readTag } from './planet-input.ts';
-import type { Entry } from './planet-input.ts';
-import { hashText, makeOwnerKey, makeProjectId } from './planet-keys.ts';
+import { hashText, makeOwnerKey, makeProjectId, makeReportSecret } from './planet-keys.ts';
 import {
   PAGE_SIZE,
   addProject,
   findVisibleProject,
   isVisibleProject,
+  keepReportSecret,
   listProjects,
   openPlanetStore,
-  storedBytes,
 } from './planet-store.ts';
 import type { ListQuery } from './planet-store.ts';
-import { NOT_FOUND, TOO_MANY, idOf } from './planet-parts.ts';
+import { FULL, NOT_FOUND, TOO_MANY, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -29,7 +28,6 @@ const DEFAULT_DATA_DIR = 'data';
 const DEFAULT_MAX_BYTES = 500_000_000;
 
 const BAD_QUERY: Reply = { status: 400, body: { error: 'bad-query' } };
-const FULL: Reply = { status: 507, body: { error: 'planet-full' } };
 
 function readMaxBytes(text: string | undefined): number {
   if (text === undefined || text === '') return DEFAULT_MAX_BYTES;
@@ -40,11 +38,6 @@ function readMaxBytes(text: string | undefined): number {
   return bytes;
 }
 
-function isFull(parts: PlanetParts, entry: Entry): boolean {
-  const entryBytes = entry.file.length + (entry.thumbnail?.length ?? 0);
-  return storedBytes(parts.database) + entryBytes > parts.maxBytes;
-}
-
 // A remix records the project it came from, which must be one others can see.
 function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string | null): Reply {
   if (!parts.mayPublish(request.callerAddress)) return TOO_MANY;
@@ -53,7 +46,7 @@ function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string 
   }
   const entry = readEntry(request.body);
   if (!entry.isOk) return { status: 400, body: { error: entry.error } };
-  if (isFull(parts, entry.value)) return FULL;
+  if (isFull(parts, entry.value, 0)) return FULL;
   const id = makeProjectId();
   const ownerKey = makeOwnerKey();
   addProject(parts.database, {
@@ -107,12 +100,14 @@ export const planet: Feature = {
   makeRoutes(environment) {
     if (environment.PLANET !== 'on') return null;
     const dataDir = environment.DATA_DIR ?? '';
+    const database = openPlanetStore(dataDir === '' ? DEFAULT_DATA_DIR : dataDir);
     const parts: PlanetParts = {
-      database: openPlanetStore(dataDir === '' ? DEFAULT_DATA_DIR : dataDir),
+      database,
       mayPublish: makeRateLimit(PUBLISHES_PER_HOUR, Date.now),
       mayReport: makeRateLimit(REPORTS_PER_HOUR, Date.now),
       maxBytes: readMaxBytes(environment.PLANET_MAX_BYTES),
       adminKey: environment.ADMIN_KEY ?? '',
+      reportSecret: keepReportSecret(database, makeReportSecret()),
     };
     return {
       'POST /planet/publish': (request) => Promise.resolve(publish(parts, request, null)),
