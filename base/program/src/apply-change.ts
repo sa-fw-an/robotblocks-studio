@@ -14,6 +14,13 @@ function getBlock(project: Project, id: BlockId): ProjectBlock {
   return block;
 }
 
+// The block is shared with the project before the step, so a change works on its own copy.
+function getBlockToChange(project: Project, id: BlockId): ProjectBlock {
+  const block = structuredClone(getBlock(project, id));
+  project.blocks[id] = block;
+  return block;
+}
+
 // Each change checks that the project still holds its `before`, so its reverse is always right.
 function checkBefore(isSame: boolean, what: string): void {
   if (!isSame) throw new Error(`${what} doesn't match the project`);
@@ -34,7 +41,7 @@ function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
 }
 
 function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSetup): void {
-  const parent = getBlock(project, change.parent);
+  const parent = getBlockToChange(project, change.parent);
   checkBefore(readLink(parent, change.place) === change.before, `The link on ${change.parent}`);
   if (change.place.kind === 'next') {
     if (change.after === undefined) delete parent.next;
@@ -49,7 +56,7 @@ function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSe
 }
 
 function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSetup): void {
-  const block = getBlock(project, change.id);
+  const block = getBlockToChange(project, change.id);
   const definition = findDefinition(project, block, setup);
   if (definition !== undefined && definition.slots?.[change.slot] === undefined) {
     throw new Error(`Block ${change.id} has no slot called ${change.slot}`);
@@ -68,7 +75,7 @@ function setCollapsed(
   change: ChangeOf<'setCollapsed'>,
   setup: ProgramSetup,
 ): void {
-  const block = getBlock(project, change.id);
+  const block = getBlockToChange(project, change.id);
   checkBefore((block.collapsed === true) === change.before, `Block ${change.id}'s folding`);
   const definition = findDefinition(project, block, setup);
   if (change.after && definition !== undefined && mouthsOf(definition).length === 0) {
@@ -91,11 +98,11 @@ function removeStack(project: Project, change: ChangeOf<'removeStack'>): void {
 }
 
 function moveStack(project: Project, change: ChangeOf<'moveStack'>): void {
-  const stack = project.stacks.find((candidate) => candidate.top === change.top);
+  const index = project.stacks.findIndex((candidate) => candidate.top === change.top);
+  const stack = project.stacks[index];
   if (stack === undefined) throw new Error(`No stack starts with block ${change.top}`);
   checkBefore(stack.x === change.before.x && stack.y === change.before.y, `Stack ${change.top}`);
-  stack.x = change.after.x;
-  stack.y = change.after.y;
+  project.stacks[index] = { ...stack, x: change.after.x, y: change.after.y };
 }
 
 function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): void {
@@ -154,7 +161,7 @@ function applyStackChange(project: Project, change: Change): void {
   }
 }
 
-// Changes the project in place. Only call it on a copy: `applyStep` throws the copy away on error.
+// Changes the project in place. Only call it on the copy `applyStep` makes: it throws the copy away on error.
 export function applyChange(project: Project, change: Change, setup: ProgramSetup): void {
   switch (change.kind) {
     case 'addBlock':
