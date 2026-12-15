@@ -32,5 +32,7 @@
   "blocksChanged": "The blocks changed while you edited the code. Making blocks now would undo that change.",
   "loadNewCode": "Load the new code",
   "replaceAnyway": "Replace the blocks anyway",
-  "codeLabel": "Code, one line per block"
+  "codeLabel": "Code, one line per block",
+  "exportLabel": "JavaScript code",
+  "nothingToSave": "No blocks yet, so there is no code to save."
 }

@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { CodeView } from './tools/code-view';
 import { countProjectChange } from './tools/use-code-lines';
+import { joinCode, writeCode } from './write-code';
 
 // Wide enough for a few levels of indented code; long lines scroll inside the window.
 const MIN_WIDTH = 420;
@@ -15,6 +16,22 @@ export default definePlugin({
       view: CodeView,
       minWidth: MIN_WIDTH,
       minHeight: MIN_HEIGHT,
+    },
+  ],
+  exporters: [
+    {
+      name: 'js',
+      label: 'code.exportLabel',
+      extension: 'js',
+      mimeType: 'text/javascript',
+      // The same code the Code tool shows, so the file and the tool always agree.
+      run(project, ctx) {
+        if (project.stacks.length === 0) {
+          ctx.api.notify('nothingToSave', { kind: 'warning' });
+          return Promise.resolve(undefined);
+        }
+        return Promise.resolve(joinCode(writeCode(project, ctx.api.text.find('cantShow'))));
+      },
     },
   ],
   start(api) {
