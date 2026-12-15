@@ -1,6 +1,7 @@
 import type { Pause, Signal } from '@rbs/plugin-api';
 import { BlockFailure, countFailure } from './block-failure';
 import { runStack } from './block-runner';
+import { logInDevelopment } from './dev-log';
 import { sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
@@ -20,6 +21,8 @@ function toBlockFailure(thread: Thread, error: unknown): BlockFailure {
   if (error instanceof BlockFailure) return error;
   // Deep recursion can run out of stack before the depth limit, depending on the browser.
   if (isStackOverflow(error) && thread.calledFrom.length > 0) return new BlockFailure('tooDeep');
+  // The red block shows only the message; the trace goes to the console for the plugin's author.
+  logInDevelopment('A block crashed:', error);
   return new BlockFailure('pluginBug', { detail: String(error) });
 }
 

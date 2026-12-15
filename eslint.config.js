@@ -84,6 +84,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['base/engine/src/dev-log.ts'],
+    rules: { 'no-console': 'off' },
+  },
+  {
     files: ['plugins/**/colors.ts'],
     rules: { 'no-restricted-syntax': ['error', ...USER_TEXT_RULES] },
   },

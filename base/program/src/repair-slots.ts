@@ -22,6 +22,15 @@ function canSlotsBeEmpty(definition: BlockDefinition): boolean {
   return !('plain' in definition && definition.plain === true);
 }
 
+// Whether opening a project keeps this value in the block's slot.
+export function fitsBlockSlot(
+  definition: BlockDefinition,
+  slot: SlotDefinition,
+  value: ProjectSlotValue,
+): boolean {
+  return fitsSlot(slot, value, canSlotsBeEmpty(definition));
+}
+
 function defaultValueOf(slot: SlotDefinition): ProjectSlotValue {
   if (slot.many === undefined) return slot.default;
   return Array.from({ length: slot.many.count }, () => slot.default);

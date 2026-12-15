@@ -18,6 +18,7 @@ It imports nothing from the other layers.
 | `server.ts` | `ServerApi`: where the shared server is, for plugins that call it |
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
+| `project-links.ts` | `listChain` and `findParentLink`: read how a project's blocks hang together |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
