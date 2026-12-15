@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
 import { TimbreTool } from '../tools/timbre-tool';
 import { startTimbre, timbreProject } from './start-timbre';
@@ -8,13 +9,8 @@ import { startTimbre, timbreProject } from './start-timbre';
 afterEach(cleanup);
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 'top',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 async function showTool(project: Project) {

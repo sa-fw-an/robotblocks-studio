@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PlanetView } from '../tools/planet-view';
@@ -50,13 +51,9 @@ function projectWithId(id: string): Project {
 function makeToolWindow(saved?: PlainValue) {
   const save = vi.fn();
   const toolWindow: ToolWindow = {
-    openedFrom: undefined,
+    ...makeToolWindowStandIn(),
     saved,
-    savedWork: undefined,
-    saveWork: () => undefined,
     save,
-    setUnsavedWork: () => undefined,
-    close: () => undefined,
   };
   return { toolWindow, save };
 }

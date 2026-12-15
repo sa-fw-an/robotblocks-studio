@@ -1011,6 +1011,9 @@ importers:
         specifier: ^15.1.22
         version: 15.1.22
     devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2

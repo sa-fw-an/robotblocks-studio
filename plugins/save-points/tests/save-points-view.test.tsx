@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -57,15 +57,7 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 const PROJECT: Project = {
   format: 1,

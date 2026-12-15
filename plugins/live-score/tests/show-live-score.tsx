@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
@@ -31,15 +31,7 @@ function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
 }
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 /** What the sound stand-in was asked to play, by its function's name. */
 type PlayedSound = { called: string; booking: PlainObject };

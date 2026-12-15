@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
@@ -219,15 +220,18 @@ function makeBlockCtx(services: {
 }) {
   const shared: PlainObject = structuredClone(memory.shared ?? {});
   // Only what the media blocks use: their services, the run time, the thread and shared memory.
-  const ctx = {
+  const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     now: () => 1.5,
     thread: { id: 7, name: 'Stack 1', stack: 's1', home: 's1' },
-    service: (name: string) => services.find(name),
-    sharedMemory: () => shared,
-    fail: (code: string) => {
+    // Each block names the service type it wants; the test hands in that service.
+    service: (name) => services.find(name) as never,
+    // The shared memory is made from media's own memory.ts, so it has the type media asks for.
+    sharedMemory: () => shared as never,
+    fail: (code) => {
       throw new FakeFailure(code);
     },
-  } as unknown as BlockCtx;
+  };
   return ctx;
 }
 
