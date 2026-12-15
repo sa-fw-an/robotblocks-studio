@@ -29,7 +29,7 @@ export async function remixTask(parts: TaskParts, project: NamedProject) {
   const problem = await openShared(parts.api, parts.address, project);
   if (problem !== undefined) return problem;
   const opened = parts.api.program.read().id;
-  // Cancel or Merge leaves the same project open: it is not a remix.
+  // Merge leaves the same project open: it is not a remix.
   if (opened === before) return 'done.opened';
   const remixOf = { project: opened, sharedId: project.id, title: project.title };
   parts.remember((memory) => ({ ...memory, remixOf }));

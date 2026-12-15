@@ -32,7 +32,7 @@ test('a plugin hands save file bytes and a title to the base to open', async () 
   const opened: string[] = [];
   const openProject = (file: { bytes: Uint8Array; title: string }) => {
     opened.push(`${file.title}: ${String(file.bytes.length)} bytes`);
-    return Promise.resolve();
+    return Promise.resolve(true);
   };
   const kernel = await startWithBase([makePlugin('sea')], ['sea'], {
     ...makeBaseStandIns(),

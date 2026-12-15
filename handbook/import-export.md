@@ -77,7 +77,7 @@ A plugin can reach the project's own save file (`.rbs`) through `api.files`:
 |---|---|
 | `api.files.saveFile()` | the open project's save file as bytes: the same bytes **Save** writes, with its sounds and pictures, and with every plugin it uses listed |
 | `api.files.readFile(bytes)` | `{ project }`: the project in those bytes, read, upgraded and repaired the way opening does, but **not** opened. Or `{ problem }`: why it can't be read, like `'damaged'` or `'newerFormat'` |
-| `api.files.openProject({ bytes, title })` | nothing back. It opens the bytes the way **Open a file…** does: it asks "Replace or merge?" (naming `title`) and shows what the open check found. A file that can't be opened shows the usual error notification |
+| `api.files.openProject({ bytes, title })` | `true` once the project was replaced or merged; `false` after Cancel, or when the file can't be opened. It opens the bytes the way **Open a file…** does: it asks "Replace or merge?" (naming `title`) and shows what the open check found. A file that can't be opened shows the usual error notification |
 
 `readFile` keeps the file's sounds and pictures in this browser, so the project's `assets` can go straight into an edit step with `addAsset` changes. To put the read project in place of the open one, build one edit step that removes what is there now and adds what the read project holds. Then a single Undo brings the old project back.
 
