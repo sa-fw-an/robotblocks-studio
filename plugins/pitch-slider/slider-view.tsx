@@ -20,7 +20,7 @@ export function SliderView({ api, toolWindow }: ToolProps): ReactNode {
         <button
           type="button"
           onClick={() => {
-            saveFrequencies(api, frequencies);
+            saveFrequencies(api, frequencies, toolWindow.openedFrom);
             toolWindow.setUnsavedWork(false);
           }}
         >

@@ -59,6 +59,8 @@ export {
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';
+export { cellAfterKey, placeInside } from './grid-keys';
+export type { CellPlace, GridSize } from './grid-keys';
 export type { FileOpener, FilesApi, OpenedFile, OpenerResult, ReadFileResult } from './files';
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
@@ -67,6 +69,8 @@ export { nameKey } from './name-key';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
+export { makeIdMaker, newStacksStep } from './new-blocks';
+export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';
 export type { NotificationKind, NotifyOptions } from './notifications';
 export type { PaletteDefinition } from './palettes';

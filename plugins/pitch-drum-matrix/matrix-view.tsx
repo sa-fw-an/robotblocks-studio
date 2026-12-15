@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import type { PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { MatrixGrid } from './matrix-grid';
@@ -18,20 +18,16 @@ function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
     const setup = readMatrix(tools.listSetup(api.program.read(), toolWindow.openedFrom));
     return restoreMarks(toolWindow.savedWork, setup);
   });
-  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
-  const isOpening = useRef(true);
-  useEffect(() => {
-    if (isOpening.current) {
-      isOpening.current = false;
-      return;
-    }
-    toolWindow.saveWork(marksToSave(matrix));
-  }, [matrix]);
-  return { matrix, setMatrix };
+  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  const keepMatrix = (next: Matrix) => {
+    setMatrix(next);
+    toolWindow.saveWork(marksToSave(next));
+  };
+  return { matrix, keepMatrix };
 }
 
 // One edit step for every row's blocks, so one undo takes them all back.
-function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
+function makeMatrixBlocks(api: PluginApi, matrix: Matrix, toolBlock: BlockId | undefined): void {
   const blocks = matrixBlocks(matrix, {
     pitches: api.services.get<MusicPitchesService>('music.pitches'),
     key: api.services.get<MusicKeyService>('music.key'),
@@ -39,7 +35,7 @@ function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
   if (blocks.length === 0) return;
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(
-    tools.addStackStep(api.program.read(), blocks, 'pitch-drum-matrix.steps.makeDrums'),
+    tools.addStackStep(api.program.read(), blocks, 'pitch-drum-matrix.steps.makeDrums', toolBlock),
   );
 }
 
@@ -71,12 +67,12 @@ function MatrixButtons(props: ButtonsProps): ReactNode {
 
 /** The Pitch-Drum Matrix tool: pick the drum each pitch plays, hear it, and write blocks that play each pitch as its drum. */
 export function MatrixView({ api, toolWindow }: ToolProps): ReactNode {
-  const { matrix, setMatrix } = useKeptMatrix(api, toolWindow);
+  const { matrix, keepMatrix } = useKeptMatrix(api, toolWindow);
   const player = useMatrixPlayer(api, matrix);
   const hasMarks = matrix.drumOfRow.some((drum) => drum !== undefined);
   const mark = (row: number, drum: string) => {
     const marked = markCell(matrix, row, drum);
-    setMatrix(marked);
+    keepMatrix(marked);
     playRow(api, marked, row);
     toolWindow.setUnsavedWork(marked.drumOfRow.some((rowDrum) => rowDrum !== undefined));
   };
@@ -88,11 +84,11 @@ export function MatrixView({ api, toolWindow }: ToolProps): ReactNode {
         hasMarks={hasMarks}
         togglePlay={player.togglePlay}
         make={() => {
-          makeMatrixBlocks(api, matrix);
+          makeMatrixBlocks(api, matrix, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
         clear={() => {
-          setMatrix(clearMarks(matrix));
+          keepMatrix(clearMarks(matrix));
           toolWindow.setUnsavedWork(false);
         }}
       />

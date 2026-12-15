@@ -128,7 +128,7 @@ The parts, each in its own file:
   `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
   `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`,
   `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
-  `block-links.ts` (a holder put round notes or taken away), `new-block-id.ts`, `played-note.ts`;
+  `block-links.ts` (a holder put round notes or taken away), `played-note.ts`;
 - `tools/`: the view; `note-edits.ts` turns a drag or key into an edit, `note-actions.tsx`
   gives the picked note's buttons.
 

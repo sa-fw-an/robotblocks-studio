@@ -2,11 +2,18 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { CameraPhotoService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -135,7 +142,7 @@ function fakeTools(record: ToolRecord, setup: FoundBlock[]): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, word, blocks, label) => {
+    addActionStep: (_project, { word, blocks }, label) => {
       record.written.push({ word, blocks: [...blocks] });
       return { label, source: 'tool', changes: [], focus: [] };
     },
