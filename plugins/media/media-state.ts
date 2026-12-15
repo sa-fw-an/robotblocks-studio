@@ -27,8 +27,10 @@ export function readPicture(value: Value): MediaPicture | undefined {
   return { picture: value.picture };
 }
 
+// An empty file slot holds `{ asset: '' }`: no file is chosen.
 function assetIdOf(file: PlainValue): string | undefined {
-  return isPlainObject(file) && typeof file.asset === 'string' ? file.asset : undefined;
+  if (!isPlainObject(file) || typeof file.asset !== 'string' || file.asset === '') return undefined;
+  return file.asset;
 }
 
 /** The sound plugin's instrument name for a sound file, which media registers and owns. */
