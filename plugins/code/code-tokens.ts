@@ -7,7 +7,7 @@ export type Token = { kind: TokenKind; text: string; line: number };
 // Tried in this order at each place. Sticky (`y`) patterns match only right where reading is.
 const TOKEN_PATTERNS: readonly (readonly [TokenKind, RegExp])[] = [
   ['space', /\s+/y],
-  ['comment', /\/\/[^\n]*/y],
+  ['comment', /\/\/[^\r\n]*/y],
   ['string', /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/y],
   // A minus is a sign of its own, so `a-1` is `a - 1`. The reader puts it back on `-1`.
   ['number', /\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y],
