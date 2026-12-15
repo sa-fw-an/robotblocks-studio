@@ -57,14 +57,7 @@ function setValueChanges(
   const id = findSampleBlock(project, top);
   const block = id === undefined ? undefined : project.blocks[id];
   if (id !== undefined && block !== undefined) {
-    const before = block.slots?.[slot];
-    if (before !== undefined) return [{ kind: 'setSlot', id, slot, before, after: value }];
-    // A slot with no saved value can't be set, so the block is swapped for one with every slot saved.
-    const slots = { ...newSampleBlock().slots, ...block.slots, [slot]: value };
-    return [
-      { kind: 'removeBlock', id, block },
-      { kind: 'addBlock', id, block: { ...block, slots } },
-    ];
+    return [{ kind: 'setSlot', id, slot, before: block.slots?.[slot], after: value }];
   }
   const newId = makeIdMaker(project, ID_START)();
   const last = listInside(project, top).at(-1);

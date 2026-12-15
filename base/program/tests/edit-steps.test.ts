@@ -237,3 +237,42 @@ test('collapsing a block that is already collapsed is refused, so undo stays rig
     program.apply(setCollapsed('b2', false, true));
   }).toThrow("Block b2's folding doesn't match the project");
 });
+
+test('a slot with no saved value can be set, and undo leaves it with no saved value again', () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Add',
+    source: 'user',
+    changes: [
+      { kind: 'addBlock', id: 'b9', block: { name: 'logic.print' } },
+      { kind: 'addStack', index: 1, stack: { top: 'b9', x: 200, y: 50 } },
+    ],
+    focus: [],
+  });
+
+  program.apply({
+    label: 'Set',
+    source: 'tool',
+    changes: [{ kind: 'setSlot', id: 'b9', slot: 'words', after: 'new' }],
+    focus: [],
+  });
+  expect(program.read().blocks.b9).toEqual({ name: 'logic.print', slots: { words: 'new' } });
+  program.undo();
+  expect(program.read().blocks.b9).toEqual({ name: 'logic.print' });
+  program.redo();
+  expect(program.read().blocks.b9).toEqual({ name: 'logic.print', slots: { words: 'new' } });
+});
+
+test('taking away the last saved value takes away the slots, so undo of the add still matches', () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Set',
+    source: 'tool',
+    changes: [{ kind: 'setSlot', id: 'b3', slot: 'words', before: 'hi' }],
+    focus: [],
+  });
+
+  expect(program.read().blocks.b3).toEqual({ name: 'logic.print' });
+  program.undo();
+  expect(program.read().blocks.b3).toEqual({ name: 'logic.print', slots: { words: 'hi' } });
+});
