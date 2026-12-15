@@ -46,12 +46,14 @@ function rgbAt(pointer: StagePointer, at: StagePoint, background: () => StageCol
   };
 }
 
-// A clear pixel shows just the background, so that is its colour, exactly.
+// Where the screen shows the background, give the background itself: turning its red, green
+// and blue back into hue, shade and grey would come out a little different.
 function colorAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
-  const pixel = pointer.readPixel?.(at);
-  if (pixel === undefined || pixel.alpha === 0) return background();
-  const { red, green, blue } = rgbAt(pointer, at, background);
-  return colorFromRgb(red, green, blue);
+  const color = background();
+  const behind = colorToRgb(color);
+  const { red, green, blue } = rgbAt(pointer, at, () => color);
+  const isBackground = red === behind.red && green === behind.green && blue === behind.blue;
+  return isBackground ? color : colorFromRgb(red, green, blue);
 }
 
 /** Gives the `stage.pointer` service. Call it in `start`, after `startStage`. */

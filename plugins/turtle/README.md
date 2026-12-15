@@ -50,10 +50,11 @@ from the other side, where the turtle's picture jumps (`travel.ts`).
 
 A `fill` inside a note fills its shape, and `write` writes its words, when the last move kept before
 it ends, so the outline is whole and the turtle is where the words go; with no move kept before it,
-it draws as the note starts. `clear` inside a note still happens as the note starts, and drops the
-moves kept earlier in that note. Blocks that ask where the turtle is, like `pixel-color` and media's
-`show`, ask the `turtle` service, so they see where the kept moves end. Inside a `tie`, `tuplet` or
-`define-mode`, moves happen at once, as music plans no note for them while their blocks run.
+it draws as the note starts. `clear` inside a note still happens as the note starts, and drops its
+turtle's moves kept earlier in that note; moves of another turtle it drives stay. Blocks that ask where the turtle is, like `pixel-color` and media's
+`show`, ask the `turtle` service, so they see where the kept moves end. Inside a `tie`, `tuplet`,
+`define-mode` or `map-pitch-to-drum`, moves happen at once, as music plans no note for them while
+their blocks run.
 
 ## Playing turtles
 

@@ -54,8 +54,8 @@ export function readStagePixel(
 /** The holder of the stage canvases, the drawing and backdrop canvases, the picture and its pointer. */
 export type PointerParts = {
   holder: HTMLElement;
-  drawing: HTMLCanvasElement;
-  backdrop: HTMLCanvasElement;
+  drawing: PixelCanvas;
+  backdrop: PixelCanvas;
   picture: StagePicture;
   pointer: StagePointer;
 };

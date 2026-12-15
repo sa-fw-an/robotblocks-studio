@@ -74,6 +74,28 @@ test('Enter that ends a typing composition, like for Japanese, adds nothing', as
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
 });
 
+test('Enter that Safari sends just after a composition ends adds nothing', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('word');
+
+  fireEvent.compositionEnd(searchBox());
+  fireEvent.keyDown(searchBox(), { key: 'Enter', isComposing: false });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('after a composition ends and its key comes up, Enter adds the top result again', async () => {
+  const mounted = await mountEditor(emptyProject);
+  search('word');
+
+  fireEvent.keyDown(searchBox(), { key: 'Enter', isComposing: true });
+  fireEvent.compositionEnd(searchBox());
+  fireEvent.keyUp(searchBox(), { key: 'Enter' });
+  fireEvent.keyDown(searchBox(), { key: 'Enter' });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(1);
+});
+
 test('search finds My Blocks by their names', async () => {
   const mounted = await mountEditor(oneStep);
   const step = mounted.editor.fragments.copy(oneStep, ['a']);
