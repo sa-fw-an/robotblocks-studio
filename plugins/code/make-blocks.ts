@@ -1,4 +1,4 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { CodeProblem } from './code-reader';
 import { replaceStacksStep } from './code-step';
 import { readCode } from './read-code';
@@ -13,10 +13,15 @@ function problemWords(api: PluginApi, problem: CodeProblem): string {
 }
 
 /** Reads the code and swaps the project's stacks for its blocks in one undoable step. A problem changes nothing and gives its words. */
-export function makeBlocksFromCode(api: PluginApi, text: string): string | undefined {
+export function makeBlocksFromCode(
+  api: PluginApi,
+  text: string,
+  writtenTops: readonly BlockId[],
+): string | undefined {
   const read = readCode(text);
   if ('problem' in read) return problemWords(api, read.problem);
-  api.program.apply(replaceStacksStep(api.program.read(), read.stacks, 'code.steps.makeBlocks'));
+  const project = api.program.read();
+  api.program.apply(replaceStacksStep(project, read.stacks, writtenTops, 'code.steps.makeBlocks'));
   api.announce('madeBlocks');
   return undefined;
 }

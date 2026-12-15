@@ -29,12 +29,13 @@ async function toBytes(made: Blob | Uint8Array | string): Promise<Uint8Array> {
   return new Uint8Array(await made.arrayBuffer());
 }
 
-/** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file. */
+/** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file,
+ * or `undefined` when the exporter found nothing to save and has said so. */
 export async function exportProject(
   parts: ExportParts,
   exporter: string,
   untitled: string,
-): Promise<ExportedFile> {
+): Promise<ExportedFile | undefined> {
   const definition = parts.kernel.registry.exporters.get(exporter);
   if (definition === undefined) throw new Error(`There is no exporter called ${exporter}`);
   const api = parts.kernel.apiFor(pluginOfName(exporter));
@@ -49,7 +50,9 @@ export async function exportProject(
     blocksPicture: parts.blocksPicture,
     playerPage: () => parts.playerPage(project),
   };
-  const bytes = await parts.whileExporting(async () => toBytes(await definition.run(project, ctx)));
+  const made = await parts.whileExporting(() => definition.run(project, ctx));
+  if (made === undefined) return undefined;
+  const bytes = await toBytes(made);
   const fileName = fileNameFor(project.title, untitled, definition.extension);
   return { fileName, bytes, type: definition.mimeType };
 }

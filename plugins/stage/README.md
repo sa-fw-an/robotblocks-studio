@@ -23,7 +23,9 @@ project that changes its background often never paints its drawing again. A `cle
 resize and Play paint every drawing again, since each moves or removes drawings: the drawing
 canvas holds only what is in view, so a scroll back must paint what had slid out. `pixel-color`
 reads the drawing canvas, and where nothing is drawn the backdrop canvas, so it sees the
-background and grid lines too (`pointer-watch.ts`).
+background and grid lines too (`pointer-watch.ts`). Where the screen shows the background,
+`pixel-color` gives the background itself, since turning red, green and blue back into hue, shade
+and grey comes out a little different (`stage-pointer.ts`).
 The SVG export does not paint: it writes every drawing since the last clear as vector shapes.
 
 ## Colours

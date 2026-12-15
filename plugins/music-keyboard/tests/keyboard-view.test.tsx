@@ -329,3 +329,15 @@ test('a held key is let go when the window loses focus', async () => {
   expect(record.released).toEqual(['music-keyboard/pitch 48']);
   expect(recordedNotes()).toHaveLength(1);
 });
+
+test('a computer key held when focus leaves the keyboard is let go, and plays again on its next press', async () => {
+  const record = await showKeyboard();
+  const keys = screen.getByRole('group', { name: 'Piano keys' });
+  fireEvent.keyDown(keys, { code: 'KeyA' });
+
+  fireEvent.focusOut(keys, { relatedTarget: null });
+  fireEvent.keyDown(keys, { code: 'KeyA' });
+
+  expect(record.released).toEqual(['music-keyboard/pitch 48']);
+  expect(record.held).toHaveLength(2);
+});

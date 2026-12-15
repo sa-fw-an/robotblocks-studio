@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { exportWith, startExportBase } from './export-base';
+import { exportOrNothing, startExportBase } from './export-base';
 
 beforeEach(() => {
   // A computer's mouse, as the WAV exporter asks how long it may be.
@@ -11,19 +11,19 @@ afterEach(() => {
 });
 
 // silent.json has one empty Start block, so it plays no sound at all.
-test('a project that plays no sound makes no WAV file and says why', async () => {
+test('a project that plays no sound makes no WAV file and says why, once', async () => {
   const { base, offlineRenders } = await startExportBase('silent.json');
 
-  await expect(exportWith(base, 'export-wav.wav')).rejects.toThrow();
+  expect(await exportOrNothing(base, 'export-wav.wav')).toBeUndefined();
 
   expect(offlineRenders).toEqual([]);
   expect(base.notified).toEqual(['export-wav.nothingToSave']);
 });
 
-test('a project that plays no sound makes no MIDI file and says why', async () => {
+test('a project that plays no sound makes no MIDI file and says why, once', async () => {
   const { base } = await startExportBase('silent.json');
 
-  await expect(exportWith(base, 'export-midi.midi')).rejects.toThrow();
+  expect(await exportOrNothing(base, 'export-midi.midi')).toBeUndefined();
 
   expect(base.notified).toEqual(['export-midi.nothingToSave']);
 });

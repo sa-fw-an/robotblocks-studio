@@ -125,3 +125,15 @@ test('a slot that grows needs a list, and its items must fit', () => {
 test('a fraction slot takes a fraction written as text, but not other text', () => {
   expect(problemOf(inStack("  await mouse.changeBy('box', 'half');")).key).toBe('problems.notFit');
 });
+
+test('a plain value block can not hold a plugged block, which the editor could never show', () => {
+  expect(
+    problemOf(inStack('  await mouse.print(mouse.number(mouse.random(1, 10)));')),
+  ).toMatchObject({ key: 'problems.notFit', marks: { text: 'value' } });
+});
+
+test('a comment of my own that starts with ! is only a comment', () => {
+  expect(readCode(inStack('  // ! check this later', '  await mouse.clear();'))).not.toHaveProperty(
+    'problem',
+  );
+});

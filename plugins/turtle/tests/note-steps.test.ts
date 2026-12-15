@@ -8,6 +8,7 @@ import right from '../blocks/right';
 import wrap from '../blocks/wrap';
 import xValue from '../blocks/x';
 import { drawNoteSteps } from '../note-steps';
+import { turtleService } from '../turtle-service';
 import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
 import { drawingsOn, linesOn } from './fake-stage';
 
@@ -127,6 +128,17 @@ test('clear inside a note takes away the moves kept before it in that note', () 
   drawNoteSteps(thread.ctx, 0, 1);
 
   expect(linesOn(run.stage)).toEqual([]);
+});
+
+test('clear of a driven turtle inside a note keeps the moves of the thread’s own turtle', () => {
+  const { run, thread } = startInNote();
+  runBlock(forward, thread, { steps: 100 });
+  turtleService.drive(thread.ctx, 's2');
+  runBlock(clear, thread);
+
+  drawNoteSteps(thread.ctx, 0, 1);
+
+  expect(linesOn(run.stage).at(-1)?.at(-1)?.y).toBeCloseTo(100);
 });
 
 test('a fill inside a note fills its shape once the outline has grown whole, not as the note starts', () => {

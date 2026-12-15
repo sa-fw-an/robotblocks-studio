@@ -99,3 +99,22 @@ test('a new volume under a held note waits for the held note to end', () => {
     '  music.note 1/4',
   ]);
 });
+
+test('an accent inside a crescendo stays inside the one crescendo, so the volume keeps growing', () => {
+  const keys = [C4, E4, G4, C4 + 12];
+  const growing: ImportedNote[] = keys.map((key, index) => ({
+    ...note(key, `${String(index)}/4`, '1/4'),
+    hairpin: 'crescendo',
+    isAccented: index === 2,
+  }));
+  const song = { changes: [], parts: [part(growing)] };
+
+  expect(playedBlocks(song).filter((line) => !line.includes('music.pitch'))).toEqual([
+    'music.crescendo 5',
+    '  music.note 1/4',
+    '  music.note 1/4',
+    '  music.accent',
+    '    music.note 1/4',
+    '  music.note 1/4',
+  ]);
+});

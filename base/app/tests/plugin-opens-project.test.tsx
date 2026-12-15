@@ -21,9 +21,10 @@ async function showOpenWindow() {
 test("a plugin's openProject opens save file bytes in place of a project with no blocks", async () => {
   const { program, files } = await showOpenWindow();
 
-  await files.openProject({ bytes: makeSaveFile('Rain'), title: 'Rain' });
+  const isOpened = await files.openProject({ bytes: makeSaveFile('Rain'), title: 'Rain' });
 
   expect(program.read().title).toBe('Rain');
+  expect(isOpened).toBe(true);
 });
 
 test('a plugin\'s openProject over a project with blocks asks "Replace or merge?" first', async () => {
@@ -33,20 +34,34 @@ test('a plugin\'s openProject over a project with blocks asks "Replace or merge?
   const opened = files.openProject({ bytes: makeSaveFile('Rain'), title: 'Rain' });
   const question = await screen.findByRole('alertdialog', { name: 'Replace or merge?' });
   fireEvent.click(within(question).getByRole('button', { name: 'Replace' }));
-  await opened;
 
+  expect(await opened).toBe(true);
   expect(program.read().title).toBe('Rain');
+});
+
+test('a plugin\'s openProject gives back false after Cancel at "Replace or merge?"', async () => {
+  const { program, files } = await showOpenWindow();
+  program.apply(addSwim('b1'));
+  const titleBefore = program.read().title;
+
+  const opened = files.openProject({ bytes: makeSaveFile('Rain'), title: 'Rain' });
+  const question = await screen.findByRole('alertdialog', { name: 'Replace or merge?' });
+  fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
+
+  expect(await opened).toBe(false);
+  expect(program.read().title).toBe(titleBefore);
 });
 
 test("a plugin's openProject with bytes that are not a project says why, and keeps the project open", async () => {
   const { program, files } = await showOpenWindow();
   const titleBefore = program.read().title;
 
-  await files.openProject({ bytes: new Uint8Array([0xff, 0xfe]), title: 'photo' });
+  const isOpened = await files.openProject({ bytes: new Uint8Array([0xff, 0xfe]), title: 'photo' });
 
   const words = "Couldn't open the file. This isn't a RobotBlocks project.";
   await waitFor(() => {
     expect(screen.getByText(words).closest('.rbs-notification')).not.toBeNull();
   });
   expect(program.read().title).toBe(titleBefore);
+  expect(isOpened).toBe(false);
 });

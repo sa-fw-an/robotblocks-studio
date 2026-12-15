@@ -94,7 +94,7 @@ test('picking a chord plays all its notes together', async () => {
   expect(record.played[0]?.hz).toBeCloseTo(392);
 });
 
-test('pressing a beat places the picked chord, plays it and keeps it in this browser', async () => {
+test('pressing a beat places the picked chord, plays it and keeps it for its tool block', async () => {
   const record = await showChordBuilder({ bars: 1 });
   pickChord('IV');
 
@@ -103,7 +103,7 @@ test('pressing a beat places the picked chord, plays it and keeps it in this bro
   expect(beat(1, 2, 'IV').textContent).toBe('IV');
   expect(record.played).toHaveLength(6);
   expect(record.unsavedWork).toEqual([true]);
-  expect(record.saved.at(-1)).toEqual({
+  expect(record.keptWork.at(-1)).toEqual({
     tonic: 'C',
     mode: 'major',
     beatsPerBar: 4,
@@ -120,12 +120,20 @@ test('pressing a beat that holds the picked chord empties it again', async () =>
   expect(beat(1, 1, 'empty').textContent).toBe('');
 });
 
-test('the chords this browser kept come back when the tool opens', async () => {
-  await showChordBuilder({ saved: { tonic: 'D', mode: 'major', beats: ['vi', '', '', 'V'] } });
+test('the chords kept for its tool block come back when the tool opens', async () => {
+  await showChordBuilder({ savedWork: { tonic: 'D', mode: 'major', beats: ['vi', '', '', 'V'] } });
 
   expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major D');
   expect(beat(1, 1, 'vi')).toBeDefined();
   expect(beat(1, 4, 'V')).toBeDefined();
+});
+
+test('chords kept for the whole tool, not for its tool block, do not come back', async () => {
+  const record = await showChordBuilder({ saved: { tonic: 'D', mode: 'major', beats: ['vi'] } });
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major C');
+  expect(record.keptForTool).toEqual([]);
 });
 
 test('"Every tool that writes blocks undoes in one step": Make blocks writes the progression in one edit step', async () => {
@@ -194,7 +202,7 @@ test('with no set-key inside the tool block, picking a key changes only the tool
   });
 
   expect(record.applied).toEqual([]);
-  expect(record.saved.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
+  expect(record.keptWork.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
 });
 
 test('the key list offers C flat major', async () => {
@@ -235,5 +243,5 @@ test('picking a famous progression fills the beats with its chords and keeps it'
 
   expect(beat(1, 2, 'V')).toBeDefined();
   expect(beat(1, 4, 'IV')).toBeDefined();
-  expect(record.saved.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
+  expect(record.keptWork.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
 });

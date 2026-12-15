@@ -22,7 +22,9 @@ function codeOf(project: Project): string {
 function makeBlocksFromCode(base: TestBase): void {
   const read = readCode(codeOf(base.program.read()));
   if ('problem' in read) throw read.problem;
-  base.program.apply(replaceStacksStep(base.program.read(), read.stacks, 'code.steps.makeBlocks'));
+  const project = base.program.read();
+  const tops = project.stacks.map((stack) => stack.top);
+  base.program.apply(replaceStacksStep(project, read.stacks, tops, 'code.steps.makeBlocks'));
 }
 
 function openProjectData(base: TestBase, project: Project): void {

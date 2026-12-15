@@ -37,3 +37,8 @@ test('an empty wish is refused', () => {
     { role: 'user', text: 'a happy tune' },
   ]);
 });
+
+test("a wish as long as the app's question box allows, 500 characters, is taken", () => {
+  expect(tuneTool.toRequest({ wish: 'a'.repeat(500) })).toBeDefined();
+  expect(tuneTool.toRequest({ wish: 'a'.repeat(501) })).toBeUndefined();
+});
