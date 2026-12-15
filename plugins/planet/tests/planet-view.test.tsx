@@ -72,8 +72,7 @@ async function showPlanet(saved?: PlainValue) {
   const kernel = await startPlanet(
     { isOn: true, address: ADDRESS },
     {
-      saveFile: () => Promise.resolve(SAVE_BYTES),
-      openProject,
+      files: { saveFile: () => Promise.resolve(SAVE_BYTES), readFile: vi.fn(), openProject },
       program: { read: () => projectWithId(openId), apply: vi.fn(), findSlotValues: () => [] },
     },
   );

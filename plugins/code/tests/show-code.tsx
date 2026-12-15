@@ -47,10 +47,10 @@ function fakeWindow(record: CodeRecord): ToolWindow {
 function recordingBase(record: CodeRecord, readProject: () => Project) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.showBlock = (id) => record.shown.push(id);
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.announce = (words) => record.said.push(words);
   base.notify = (notification) => record.said.push(notification.words);
-  base.play = () => {
+  base.tools.play = () => {
     record.plays += 1;
     return Promise.resolve(record.playStarts);
   };

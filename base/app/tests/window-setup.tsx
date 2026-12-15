@@ -151,16 +151,19 @@ function makeWindowBase(
   toolStore: ToolStore,
   notifications: NotificationStore,
 ): BaseParts {
+  const standIns = makeBaseStandIns();
   return {
-    ...makeBaseStandIns(),
+    ...standIns,
     findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
-    openTool: toolStore.open,
-    showBlock: toolStore.showBlock,
+    tools: { ...standIns.tools, open: toolStore.open, showBlock: toolStore.showBlock },
     notify: notifications.notify,
-    openProject: (file) => {
-      if (late.openProject === undefined) throw new Error('The window is not drawn yet');
-      return late.openProject(file);
+    files: {
+      ...standIns.files,
+      openProject: (file) => {
+        if (late.openProject === undefined) throw new Error('The window is not drawn yet');
+        return late.openProject(file);
+      },
     },
   };
 }
