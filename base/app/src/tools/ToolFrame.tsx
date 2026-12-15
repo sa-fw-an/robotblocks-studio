@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi, ToolDefinition, ToolWindow, ToolWindowMode } from '@rbs/plugin-api';
@@ -9,10 +9,11 @@ import { ToolBoundary } from './ToolBoundary';
 import { ToolHeader } from './ToolHeader';
 import { toolSavedSetting } from './tool-place';
 import type { ToolMemory, ToolPlace } from './tool-place';
-import { readWork, toolWorkSetting, withWork } from './tool-work';
 import type { OpenTool, ToolStore } from './tool-store';
 import { useToolFrame } from './use-tool-frame';
 import { moveWindow, resizeWindow } from './use-tool-moves';
+import { makeWorkKeeper } from './work-keeper';
+import type { WorkKeeper } from './work-keeper';
 
 /** What every tool window needs from the App. */
 export type ToolFrameParts = { store: ToolStore; findText: FindText; userSettings: UserSettings };
@@ -35,20 +36,18 @@ type ToolFrameProps = ToolFrameParts & {
 type Frame = ReturnType<typeof useToolFrame>;
 
 // What the tool's view may do with its own window.
-function makeToolWindow(props: ToolFrameProps): ToolWindow {
+function makeToolWindow(props: ToolFrameProps, keeper: WorkKeeper): ToolWindow {
   const { store, userSettings, shown, mode } = props;
   const { tool, openedFrom } = shown.open;
   const place = { project: shown.api.program.read().id, from: openedFrom ?? '' };
-  const workSetting = toolWorkSetting(tool);
   return {
     openedFrom,
     mode,
     saved: userSettings.read()[toolSavedSetting(tool)],
     save: (value) => void userSettings.change(toolSavedSetting(tool), value),
-    savedWork: readWork(userSettings.read()[workSetting], place),
+    savedWork: keeper.read(place),
     saveWork: (value) => {
-      const stored = userSettings.read()[workSetting];
-      void userSettings.change(workSetting, withWork(stored, place, value));
+      keeper.save(place, value);
     },
     setUnsavedWork: (hasUnsavedWork) => {
       store.setUnsavedWork(tool, hasUnsavedWork);
@@ -91,9 +90,23 @@ function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
   );
 }
 
+// Work waiting to be written is written when the window closes or the page hides, so none is lost.
+function useWorkKeeper(props: ToolFrameProps): WorkKeeper {
+  const [keeper] = useState(() => makeWorkKeeper(props.userSettings, props.shown.open.tool));
+  useEffect(() => {
+    window.addEventListener('pagehide', keeper.write);
+    return () => {
+      window.removeEventListener('pagehide', keeper.write);
+      keeper.write();
+    };
+  }, [keeper]);
+  return keeper;
+}
+
 function ToolBody(props: ToolFrameProps): ReactNode {
   const { findText, shown } = props;
   const View = shown.definition.view;
+  const keeper = useWorkKeeper(props);
   return (
     <div className="rbs-tool-body">
       {/* A new key each time a tool block opens it, so the tool is drawn fresh and reads its block again. */}
@@ -106,7 +119,7 @@ function ToolBody(props: ToolFrameProps): ReactNode {
           props.store.askToClose(shown.open.tool);
         }}
       >
-        <View api={shown.api} toolWindow={makeToolWindow(props)} />
+        <View api={shown.api} toolWindow={makeToolWindow(props, keeper)} />
       </ToolBoundary>
     </div>
   );
