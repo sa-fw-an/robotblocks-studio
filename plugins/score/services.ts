@@ -154,4 +154,12 @@ export type ScoreService = {
   keySignature(tonic: string, mode: string): ScoreKey;
   /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
   meterNumbers: MeterNumbers;
+  /** The General MIDI program (0 to 127) an instrument plays as, like 40 for `sound.violin`, for the MIDI exporter. */
+  programOf(instrument: string): number;
+  /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40, for the importers. Every program `programOf` writes reads back as its instrument. */
+  instrumentOf(program: number): string;
+  /** Our nearest drum for a General MIDI drum key, like `drums.snare` for 38, for the importers. */
+  drumOf(key: number): string;
+  /** Our drum for a General MIDI drum key in a notation file: the drum placed at the note's line when the key is one of its keys, else `drumOf`. So the tom, written with key 41, isn't read as the floor tom. */
+  drumOfKeyAt(key: number, placed: string): string;
 };

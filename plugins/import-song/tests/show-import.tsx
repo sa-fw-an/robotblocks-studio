@@ -130,6 +130,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
       }),
       standIn('drums'),
       standIn('logic'),
+      standIn('score'),
       standIn('fake-reader', fakeReader(songs), [info.name]),
     ],
     chosen: [info.name, 'fake-reader'],

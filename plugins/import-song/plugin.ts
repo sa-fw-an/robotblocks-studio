@@ -7,5 +7,5 @@ export default {
   title: 'import-song.title',
   description: 'import-song.description',
   icon: 'upload',
-  needs: ['tools', 'music', 'drums', 'sound', 'logic'],
+  needs: ['tools', 'music', 'drums', 'sound', 'logic', 'score'],
 } satisfies PluginInfo;

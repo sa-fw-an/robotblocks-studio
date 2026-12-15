@@ -22,8 +22,8 @@ music programs. It is written by our own small code, with no library.
   named after its thread's Start block (a meta track name event, in UTF-8). Tuned
   tracks get MIDI channels 1 to 9 and 11 to 16 in turn, sharing them after 15 tracks. Hits play
   on the drum channel, 10.
-- Each instrument plays as a General MIDI program, from the table in `general-midi.ts`. Each drum
-  plays as the General MIDI drum key the score service gives.
+- Each instrument plays as the General MIDI program, and each drum as the General MIDI drum key,
+  the score service gives from its one table, so a file this writes reads back as the same sounds.
 - A pitch between two MIDI keys plays the nearest key with a pitch bend. Bends assume
   General MIDI's range of 2 semitones each way, and a bend belongs to the whole channel. So
   notes of one track that sound at the same time but need different bends share the newest
@@ -35,8 +35,8 @@ music programs. It is written by our own small code, with no library.
 
 - `music`: its messages give the tempo, meter and key. Notes come from the `sound` bookings it
   makes.
-- `score`: `keySignature(tonic, mode)` gives a key's sharps or flats, and `placeDrum(instrument)`
-  a drum's General MIDI key.
+- `score`: `keySignature(tonic, mode)` gives a key's sharps or flats, `placeDrum(instrument)`
+  a drum's General MIDI key, and `programOf(instrument)` an instrument's General MIDI program.
 
 ## Services it gives
 

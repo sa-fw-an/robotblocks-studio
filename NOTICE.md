@@ -41,7 +41,6 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/ensemble/` | `js/blocks/EnsembleBlocks.js` |
 | `plugins/export-abc/` | `js/abc.js` |
 | `plugins/export-lilypond/` | `js/lilypond.js` |
-| `plugins/export-midi/general-midi.ts` | `MIDI_INSTRUMENTS` and `DRUM_MIDI_MAP` in `js/utils/musicutils-constants.js` |
 | `plugins/import-old-project/` | the save file format of `js/SaveInterface.js` (`prepareHTML`) and `extractProjectDataFromHTML` in `js/utils/utils.js`; the block names and docks of `js/blocks/*.js` |
 | `plugins/lego-scanner/brick-colors.ts`, `scan-picture.ts` | `_getColorFamily` and `_rgbToHsl` in `js/widgets/legobricks.js` (the colour families by hue, saturation and lightness, and a cell that is not the background colour plays) |
 | `plugins/logic/blocks/number.ts`, `text.ts` | `js/blocks/NumberBlocks.js`, `js/blocks/MediaBlocks.js` |
@@ -66,6 +65,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/sampler/` | `js/widgets/sampler.js` |
 | `plugins/save-points/` | the idea of marking a moment, and asking what changed, in `js/gitDropdown.js` (kept in the browser, with no server) |
 | `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
+| `plugins/score/general-midi.ts` | `MIDI_INSTRUMENTS` and `DRUM_MIDI_MAP` in `js/utils/musicutils-constants.js` |
 | `plugins/sensors/` | `js/blocks/SensorsBlocks.js` |
 | `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |
 | `plugins/statistics/` | `js/widgets/statistics.js`, `js/rubrics.js` |

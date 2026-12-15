@@ -19,12 +19,7 @@ export function writeMidi(
   const tempoMap = makeTempoMap(start.quartersPerMinute, tempoChangesIn(render.messages));
   const conductor = conductorTrack(render.messages, tempoMap, start.meter, fromScore);
   const tickOf = (seconds: number) => tickAt(tempoMap, seconds);
-  const tracks = soundTracks(
-    render.bookings,
-    tickOf,
-    fromScore.drumKeyOf,
-    threadNamesIn(render.messages),
-  );
+  const tracks = soundTracks(render.bookings, tickOf, fromScore, threadNamesIn(render.messages));
   // A track starts only with a note it can write.
   if (tracks.length === 0) return undefined;
   return writeMidiFile([conductor, ...tracks], TICKS_PER_QUARTER);
