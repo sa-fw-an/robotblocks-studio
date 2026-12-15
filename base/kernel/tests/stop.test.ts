@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { PluginApi } from '@rbs/plugin-api';
 import { makePlugin, startTestPlugins } from './test-plugins';
 
 test('plugins stop in reverse load order', async () => {
@@ -60,4 +61,26 @@ test('a stopped plugin has no api any more', async () => {
   kernel.stopPlugins();
 
   expect(() => kernel.apiFor('sea')).toThrow('sea is not on');
+});
+
+test('stop is handed the same api as start', async () => {
+  const handed: PluginApi[] = [];
+  const catalog = [
+    makePlugin('sea', {
+      contents: {
+        start(api) {
+          handed.push(api);
+        },
+        stop(api) {
+          handed.push(api);
+        },
+      },
+    }),
+  ];
+  const kernel = await startTestPlugins(catalog, ['sea']);
+
+  kernel.stopPlugins();
+
+  expect(handed).toHaveLength(2);
+  expect(handed[1]).toBe(handed[0]);
 });

@@ -164,8 +164,8 @@ test('"Loading sounds…" shows only when loading takes longer than about 0.3 s'
 });
 
 test('switching the plugin off stops listening for clicks and lets go of the audio output', () => {
-  startedApi();
-  plugin.stop?.();
+  const { api } = startedApi();
+  plugin.stop?.(api);
   window.dispatchEvent(new Event('click'));
   expect(fake.events).toEqual([{ kind: 'dispose' }]);
 });
@@ -194,7 +194,7 @@ test('"stop() lets go": turning the sound plugin off lets go of the microphone',
   const { api } = startedApi();
   expect(await api.services.get<SoundMicService>('sound.mic').open()).toBe(true);
 
-  plugin.stop?.();
+  plugin.stop?.(api);
 
   expect(events).toEqual(['context closed', 'track stopped']);
 });

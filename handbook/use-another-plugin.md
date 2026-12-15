@@ -137,7 +137,7 @@ only: never change it, and never call its `run`.
 
 ## Clean up in `stop`
 
-If `start` opened a device, a timer or a listener from a service, let it go in `stop`:
+If `start` opened a device, a timer or a listener from a service, let it go in `stop`. `stop` gets the same `api` as `start`, so it can reach your services again:
 
 ```ts
 let stopHearing: (() => void) | undefined;
