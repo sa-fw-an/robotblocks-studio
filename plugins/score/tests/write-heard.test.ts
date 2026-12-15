@@ -1,22 +1,15 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { StartingMusic } from '../../music/services';
 import type { HeardNote } from '../services';
 import { writeHeard } from '../write-heard';
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p_test',
-  title: 'Song',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
+// The music settings a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
+const MUSIC: StartingMusic = {
+  tempo: 90,
+  meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
+  key: { tonic: 'C', mode: 'major' },
+  a4: 440,
 };
 
 const nameOf = (instrument: string) => instrument.replace('drums.', '');
@@ -38,7 +31,7 @@ function heard(start: [number, number], value: [number, number], extra: Partial<
 }
 
 test('a heard note that crosses a bar line is two tied heads, each with its share of the time and its blocks', () => {
-  const written = writeHeard(PROJECT, [heard([3, 4], [1, 2])], undefined, nameOf);
+  const written = writeHeard(MUSIC, [heard([3, 4], [1, 2])], undefined, nameOf);
   const heads = written.pitch?.measures.flatMap((measure) => measure.notes) ?? [];
   const tied = heads.filter((head) => head.pitches.length > 0);
 
@@ -52,7 +45,7 @@ test('a heard note that crosses a bar line is two tied heads, each with its shar
 test('a silence before a heard note is a rest timed from the end of the note before', () => {
   const notes = [heard([0, 1], [1, 4]), heard([1, 2], [1, 4])];
 
-  const heads = writeHeard(PROJECT, notes, undefined, nameOf).pitch?.measures[0]?.notes ?? [];
+  const heads = writeHeard(MUSIC, notes, undefined, nameOf).pitch?.measures[0]?.notes ?? [];
 
   expect(heads[1]?.pitches).toEqual([]);
   expect([heads[1]?.source?.at, heads[1]?.source?.seconds]).toEqual([1, 1]);
@@ -65,7 +58,7 @@ test('heard drums split into the kit and the percussion line, each keeping its o
   ];
 
   const written = writeHeard(
-    PROJECT,
+    MUSIC,
     [heard([0, 1], [1, 4], { pitches: [], drums })],
     undefined,
     nameOf,
@@ -83,7 +76,7 @@ test('the key, meter and tempo set before the first heard note are where the par
     tempo: 120,
   };
 
-  const written = writeHeard(PROJECT, [heard([0, 1], [1, 4], { change })], undefined, nameOf);
+  const written = writeHeard(MUSIC, [heard([0, 1], [1, 4], { change })], undefined, nameOf);
 
   expect(written.pitch?.key.fifths).toBe(2);
   expect(written.pitch?.meter.beatsPerBar).toBe(3);
@@ -97,7 +90,7 @@ test('a heard pitch held on from the note before is tied from that note, not wri
     heard([1, 4], [1, 4], { pitches: [{ ...sol, isHeld: true }] }),
   ];
 
-  const written = writeHeard(PROJECT, notes, undefined, nameOf).pitch?.measures[0]?.notes;
+  const written = writeHeard(MUSIC, notes, undefined, nameOf).pitch?.measures[0]?.notes;
 
   expect(written?.[0]?.tiedPitches).toEqual([0]);
 });
@@ -105,7 +98,7 @@ test('a heard pitch held on from the note before is tied from that note, not wri
 test('a pickup makes the heard part start with a short bar, and bar 1 after it', () => {
   const notes = [heard([0, 1], [1, 4]), heard([1, 4], [1, 1])];
 
-  const written = writeHeard(PROJECT, notes, makeFraction(1, 4), nameOf).pitch;
+  const written = writeHeard(MUSIC, notes, makeFraction(1, 4), nameOf).pitch;
 
   expect(written?.pickup).toEqual(makeFraction(1, 4));
   expect(written?.measures.map((measure) => measure.notes.length)).toEqual([1, 1]);
