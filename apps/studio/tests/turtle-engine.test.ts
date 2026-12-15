@@ -12,7 +12,7 @@ import {
 } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
 type TestBlock = { name: string; slots: Record<string, PlainValue> };
@@ -91,6 +91,7 @@ async function startTurtles(
     timer: clock,
     presetSettings: {},
     ...NO_USER_SETTINGS,
+    ...NO_TOOL_WINDOWS,
     announce: () => undefined,
     notify: () => undefined,
     assets: NO_ASSETS,
