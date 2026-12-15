@@ -1,9 +1,13 @@
 import { readTokens } from './code-tokens';
 import type { Token } from './code-tokens';
-import { CANT_SHOW_MARK, FOLDED_MARK } from './write-code';
+import { FOLDED_MARK } from './write-code';
 
 // Deeper than any program a person writes, and shallow enough that reading never runs out of stack.
 const MOST_DEPTH = 200;
+
+// The line the code view writes for a block it can't show, like `// ! turtle.bezier: words`.
+// Any other comment that starts with `// !` is the person's own.
+const CANT_SHOW_LINE = /^\/\/ ! \S+: /;
 
 /** Why the code can't be made into blocks: a text key, its line, and the words for each `{mark}` in it. */
 export class CodeProblem extends Error {
@@ -29,7 +33,7 @@ export type Reader = {
 export function startReading(text: string): Reader {
   const all = readTokens(text);
   for (const token of all) {
-    if (token.kind === 'comment' && token.text.startsWith(CANT_SHOW_MARK)) {
+    if (token.kind === 'comment' && CANT_SHOW_LINE.test(token.text)) {
       throw new CodeProblem('problems.cantShow', token.line);
     }
     if (token.kind === 'unknown') {
