@@ -33,6 +33,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
   /** Scrolls the editor to a block and flashes it, for `api.tools.showBlock`. */
   showBlock(id: BlockId): void;
+  /** Starts a run as the Play button does, for `api.tools.play`. */
+  play(): Promise<boolean>;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default. */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it. */
@@ -226,6 +228,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
       showBlock: (id) => {
         parts.base.showBlock(id);
       },
+      play: () => parts.base.play(),
     },
     announce: (key, loudness) => {
       parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);

@@ -13,6 +13,12 @@ function problemWords(api: PluginApi, problem: CodeProblem): string {
   return words;
 }
 
+/** The words for the code's first problem, as Make blocks would show them, or undefined when it reads cleanly. */
+export function findCodeProblem(api: PluginApi, text: string): string | undefined {
+  const read = readCode(text, makeCodeShapes(api.blocks));
+  return 'problem' in read ? problemWords(api, read.problem) : undefined;
+}
+
 /** Reads the code and swaps the project's stacks for its blocks in one undoable step. A problem changes nothing and gives its words. */
 export function makeBlocksFromCode(
   api: PluginApi,

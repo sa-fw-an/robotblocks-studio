@@ -28,6 +28,18 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Lines are coloured by a small reader that splits the code into words and signs
   (`code-tokens.ts`).
 
+## How to write it
+
+**How to write it**, under the code, lists one example for every block the code knows, grouped
+by the plugin that owns the block, like `await mouse.forward(100);` (`list-examples.ts`). It is
+built from the code shapes with their defaults (`write-example.ts`), so a new shape shows up by
+itself. The search box keeps only the examples that hold the typed words.
+
+## Save as a file
+
+**Settings › Export… › JavaScript code** saves the code the tool shows as `<project title>.js`.
+A project with no blocks saves nothing and says so.
+
 ## Edit code
 
 - **Edit code** shows the code as text to change. **Make blocks** reads it and swaps every stack
@@ -38,6 +50,11 @@ shows its block in the editor. The code can be edited and made back into blocks.
   never pass to a different block; any other stack goes to the right.
   A block with `// folded` at the end of its first line stays folded. Code that is the same as
   the blocks write changes nothing. **Cancel** leaves the blocks as they were.
+- **Make blocks and play** does Make blocks and, only if that worked, starts a run exactly as the
+  Play button does (`api.tools.play`). When nothing starts on Play, the tool says so.
+- While the code is typed, the tool reads it again each time typing pauses and shows its first
+  problem with its line, in the same words Make blocks uses. Screen readers hear each new problem
+  once, politely (`tools/use-live-problem.ts`). Make blocks still reads the code again.
 - If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
   (`tools/code-editor.tsx`). `stack2` still means the second stack when the code was written,
@@ -80,7 +97,8 @@ block (`code-shape.ts`). Everything but the method comes from the block's defini
 ## Needs
 
 Nothing. It reads the project with `api.program.read()`, the blocks of every plugin that
-is on with `api.blocks`, and shows blocks with `api.tools.showBlock`.
+is on with `api.blocks`, shows blocks with `api.tools.showBlock` and presses Play with
+`api.tools.play`.
 
 ## Services it gives
 

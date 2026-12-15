@@ -75,6 +75,7 @@ const TURTLE: BlockDefinition[] = [
   command('clear'),
   command('pen-up'),
   command('pen-down'),
+  value('x', {}),
 ];
 
 const MUSIC: BlockDefinition[] = [

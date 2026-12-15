@@ -29,6 +29,16 @@ const STILL_TIME: PluginApi['time'] = {
   bookVisual: () => undefined,
 };
 
+// No tool windows, editor or Play here.
+const NO_TOOLS: PluginApi['tools'] = {
+  open: () => undefined,
+  showBlock: () => undefined,
+  play: () => Promise.resolve(false),
+};
+
+// No plugin's blocks here.
+const NO_BLOCKS: PluginApi['blocks'] = { find: () => undefined, list: () => [] };
+
 // No project files here: an opener is never asked, and no save file is made, read or opened.
 const NO_FILES: PluginApi['files'] = {
   addOpener: () => () => undefined,
@@ -56,7 +66,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
     announce: () => undefined,
     notify: () => undefined,
     program: { read: project, apply: () => undefined, findSlotValues: () => [] },
-    blocks: { find: () => undefined, list: () => [] },
+    blocks: NO_BLOCKS,
     engine: {
       trigger: () => undefined,
       holdRunUntil: (ready) => ready.then(() => undefined),
@@ -67,7 +77,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       record: () => undefined,
     },
     time: STILL_TIME,
-    tools: { open: () => undefined, showBlock: () => undefined },
+    tools: NO_TOOLS,
     assets: {
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),

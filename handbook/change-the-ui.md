@@ -49,6 +49,14 @@ To keep work in this browser after the window closes, use `toolWindow`:
 
 Neither is ever kept in the project.
 
+A tool reaches the rest of the window through `api.tools`:
+
+| Use | Does |
+|---|---|
+| `api.tools.open(name)` | opens another of your plugin's tools, or brings it to the front |
+| `api.tools.showBlock(id)` | scrolls the editor to a block and makes it glow |
+| `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
+
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
 
 ## Add an item to a block's menu
