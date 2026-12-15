@@ -7,9 +7,9 @@ import { DebuggerView } from './tools/debugger-view';
 import { ReflectionView } from './tools/reflection-view';
 import { TuneView } from './tools/tune-view';
 
-// A window opens at its smallest size, so this fits a question box, a button and a short answer.
-const MIN_WIDTH = 360;
-const MIN_HEIGHT = 360;
+// A window opens at its smallest size, so this fits the toolbar, a few messages and the box to write in.
+const MIN_WIDTH = 400;
+const MIN_HEIGHT = 520;
 
 // Each tool asks the server's ai feature; the key stays on the server.
 export default definePlugin({

@@ -8,48 +8,53 @@
   },
   "debugger": {
     "label": "depurador IA",
-    "help": "Haz clic para abrir el Depurador IA: pregunta por qué falla tu programa y recibe una pista que lo explica."
+    "help": "Haz clic para abrir el Depurador IA: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero."
   },
   "tune-maker": {
     "label": "creador de melodías IA",
-    "help": "Haz clic para abrir el Creador de melodías IA: describe una melodía con pocas palabras y añade como bloques la melodía que crea."
+    "help": "Haz clic para abrir el Creador de melodías IA: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques."
   },
   "reflection": {
     "label": "reflexión IA",
-    "help": "Haz clic para abrir Reflexión IA: después de crear un proyecto, un mentor te hace unas preguntas y luego resume lo que aprendiste."
+    "help": "Haz clic para abrir Reflexión IA: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste."
   },
   "debug": {
-    "noError": "Ningún bloque ha fallado desde que pulsaste Reproducir. Aun así puedes preguntar por tu programa.",
-    "hasError": "Un bloque falló la última vez que pulsaste Reproducir. La IA ve cuál.",
-    "question": "¿Qué quieres saber?",
+    "question": "Haz una pregunta, o di qué crear o cambiar",
     "example": "¿Por qué no suena mi melodía?",
-    "ask": "Pedir una pista",
-    "answered": "Aquí tienes una pista. Pruébala y pulsa Reproducir otra vez."
+    "log": "Tu chat con el Depurador IA",
+    "intro": "Pregunta por qué falla tu programa, o dime qué crear o cambiar, como «un ritmo de tambor con una estrella que gira» o «hazlo más rápido». Veo tus bloques y el último error.",
+    "made": "Aquí tienes un programa.",
+    "codeLabel": "El programa como código",
+    "showCode": "Mostrar el código",
+    "cantRead": "La aplicación aún no puede leer este programa: {problem} Pídeme que lo arregle.",
+    "playing": "El programa está en tu proyecto y suena. Un deshacer lo quita.",
+    "notPlaying": "El programa está en tu proyecto, pero nada empieza con Reproducir. Un deshacer lo quita."
   },
   "tune": {
     "wish": "¿Qué melodía hago?",
     "example": "una melodía alegre en Do",
-    "make": "Crear una melodía",
-    "made": "Aquí está tu melodía, en notación ABC. Añádela para verla como bloques.",
+    "made": "Aquí está tu melodía.",
     "abc": "La melodía en notación ABC",
-    "add": "Añadir al proyecto",
     "added": "La melodía se ha añadido como pilas de Inicio. Un deshacer la quita.",
     "noReader": "No se puede leer la melodía: el plugin Archivos ABC está desactivado.",
-    "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra."
+    "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra.",
+    "log": "Tu chat con el Creador de melodías IA",
+    "intro": "Háblame de una melodía, como «una melodía alegre en Do». Luego pide cambios, como «más lenta» o «añade una segunda voz».",
+    "showAbc": "Mostrar el ABC"
   },
   "reflect": {
-    "intro": "¿Has creado algo? Habla de ello con un mentor IA: unas preguntas y luego un resumen de lo que aprendiste. No se guarda nada al cerrar esta ventana.",
+    "intro": "¿Has creado algo? Habla de ello con un mentor IA y luego resume lo que aprendiste. No se guarda nada al cerrar esta ventana.",
     "start": "Empezar a hablar",
     "talk": "Tu charla con el mentor",
     "mentor": "Mentor",
-    "learner": "Tú",
     "answer": "Tu respuesta",
-    "send": "Enviar",
     "sumUp": "Resumir ahora",
-    "answered": "El mentor ha respondido.",
     "summary": "Resumen",
-    "summed": "Esto es lo que creaste y aprendiste.",
-    "again": "Hablar otra vez"
+    "mentors": {
+      "guide": "Guía",
+      "music": "Música",
+      "code": "Código"
+    }
   },
   "status": {
     "checking": "Comprobando el servidor…",
@@ -67,5 +72,20 @@
     "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez.",
     "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT.",
     "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA."
+  },
+  "chat": {
+    "toolbar": "Chat",
+    "newChat": "Nuevo chat",
+    "send": "Enviar",
+    "you": "Tú",
+    "ai": "IA",
+    "put": "Ponerlo en mi proyecto"
+  },
+  "put": {
+    "title": "¿Poner el programa en tu proyecto?",
+    "words": "Tu proyecto ya tiene bloques. ¿Los reemplazas por el nuevo programa o lo añades al lado? Un deshacer lo quita.",
+    "replace": "Reemplazar mis bloques",
+    "add": "Añadir al lado",
+    "cancel": "Cancelar"
   }
 }
