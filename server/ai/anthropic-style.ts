@@ -1,5 +1,5 @@
+import { fieldOf } from '../json.ts';
 import type { AiConfig } from './ai-config.ts';
-import { fieldOf } from './json-fields.ts';
 import type { ModelRequest, ProviderCall } from './model-types.ts';
 
 // The Messages API version this call is written for. Anthropic needs it in every call.
