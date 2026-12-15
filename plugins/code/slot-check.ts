@@ -24,20 +24,21 @@ function hasSlotType(type: string, value: PlainValue): boolean {
   }
 }
 
-// A plugged block always fits; it gives its value when the program runs.
-function fitsItem(slot: SlotShape, item: ReadItem, canBeEmpty: boolean): boolean {
-  if ('block' in item) return true;
-  if (item.plain === null && canBeEmpty) return true;
+// A plugged block fits when it gives its value as the program runs. A plain value block's slot
+// holds only a value: it can't be empty, and the editor never shows a block plugged into it.
+function fitsItem(slot: SlotShape, item: ReadItem, isPlainBlock: boolean): boolean {
+  if ('block' in item) return !isPlainBlock;
+  if (item.plain === null && !isPlainBlock) return true;
   return hasSlotType(slot.type, item.plain);
 }
 
-/** Whether a value read from code fits the slot. An empty slot, `null`, fits unless the block is a plain value block. */
-export function fitsSlot(slot: SlotShape, value: ReadSlot, canBeEmpty: boolean): boolean {
+/** Whether a value read from code fits the slot. An empty slot, `null`, or a plugged block fits unless the block is a plain value block. */
+export function fitsSlot(slot: SlotShape, value: ReadSlot, isPlainBlock: boolean): boolean {
   if (slot.many === true) {
-    return 'list' in value && value.list.every((item) => fitsItem(slot, item, canBeEmpty));
+    return 'list' in value && value.list.every((item) => fitsItem(slot, item, isPlainBlock));
   }
-  if (!('list' in value)) return fitsItem(slot, value, canBeEmpty);
+  if (!('list' in value)) return fitsItem(slot, value, isPlainBlock);
   // A list in a slot that doesn't grow is one plain value, so it may not hold a block.
   const plains = value.list.flatMap((item) => ('plain' in item ? [item.plain] : []));
-  return plains.length === value.list.length && fitsItem(slot, { plain: plains }, canBeEmpty);
+  return plains.length === value.list.length && fitsItem(slot, { plain: plains }, isPlainBlock);
 }
