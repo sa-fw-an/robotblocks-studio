@@ -1,6 +1,6 @@
-import { defineBlock } from '@rbs/plugin-api';
+import { defineBlock, greatestCommonDivisor } from '@rbs/plugin-api';
 import { TWO_WHOLE_NUMBERS } from '../slot-pairs';
-import { areWhole, greatestCommonDivisor } from '../whole-numbers';
+import { areWhole } from '../whole-numbers';
 
 export default defineBlock({
   name: 'lcm',

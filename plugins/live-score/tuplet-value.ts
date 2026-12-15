@@ -1,9 +1,10 @@
-import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  greatestCommonDivisor,
+  makeFraction,
+  multiplyFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-
-function greatestCommonDivisor(first: number, second: number): number {
-  return second === 0 ? first : greatestCommonDivisor(second, first % second);
-}
 
 function isPowerOfTwo(count: number): boolean {
   return Number.isInteger(Math.log2(count));
