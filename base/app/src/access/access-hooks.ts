@@ -4,6 +4,7 @@ import { useStore } from 'zustand';
 import type { BlockId } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 import { useAccess } from './access-provider';
+import type { AccessContextValue } from './access-provider';
 import { listMouths } from './block-places';
 import type { Focus } from './block-tree';
 import { describeBlock, describeSlot } from './block-words';
@@ -21,26 +22,37 @@ type FocusProps = {
   onFocus: (event: FocusEvent) => void;
 };
 
+function isSameFocus(first: Focus | undefined, second: Focus): boolean {
+  return first?.block === second.block && first.slot === second.slot;
+}
+
+// The one block or slot with tabIndex 0: the focus, or the first block when focus is gone.
+function isTabStop(access: AccessContextValue, focus: Focus | undefined, target: Focus): boolean {
+  // The project is read fresh: the focus may name a new block before the message about it arrives.
+  const project = access.state.source.read();
+  const isFocusValid = focus !== undefined && project.blocks[focus.block] !== undefined;
+  return isSameFocus(isFocusValid ? focus : access.firstFocus, target);
+}
+
 // Moves page focus to the part when the editor view focuses it, and the other way round.
 function useRovingFocus(target: Focus): FocusProps {
-  const { state, tabStop, hasFocusInside } = useAccess();
+  const access = useAccess();
+  const { state, hasFocusInside } = access;
   const element = useRef<FocusableElement | null>(null);
-  const isTabStop = tabStop?.block === target.block && tabStop.slot === target.slot;
+  // A yes/no from the view store, so a focus move redraws only the two parts it changes.
+  const isStop = useStore(state.view, (view) => isTabStop(access, view.focus, target));
   useEffect(() => {
-    if (isTabStop && hasFocusInside.current) element.current?.focus();
-  }, [isTabStop, hasFocusInside]);
+    if (isStop && hasFocusInside.current) element.current?.focus();
+  }, [isStop, hasFocusInside]);
   const ref = useCallback((found: FocusableElement | null) => {
     element.current = found;
   }, []);
   function onFocus(event: FocusEvent): void {
     // Nested parts hear their children's focus too; only the part itself counts.
     if (event.target !== event.currentTarget) return;
-    const focus = state.view.getState().focus;
-    if (focus?.block !== target.block || focus.slot !== target.slot) {
-      state.view.setState({ focus: target });
-    }
+    if (!isSameFocus(state.view.getState().focus, target)) state.view.setState({ focus: target });
   }
-  return { ref, tabIndex: isTabStop ? 0 : -1, onFocus };
+  return { ref, tabIndex: isStop ? 0 : -1, onFocus };
 }
 
 /** Props for the workspace element that holds every stack: the tree, its name, and the key handler. */

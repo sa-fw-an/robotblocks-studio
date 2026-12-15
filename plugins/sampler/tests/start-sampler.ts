@@ -66,6 +66,7 @@ function makeFakeSound(calls: Calls): SoundService {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
 }
 

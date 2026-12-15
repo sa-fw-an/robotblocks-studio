@@ -1,10 +1,9 @@
+import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
 import { replyWithAnswer } from './ai-route.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
-import { fieldOf } from './json-fields.ts';
 import type { ModelRequest } from './model-types.ts';
-import { readText } from './read-input.ts';
 
 const MOST_OUTLINE_CHARACTERS = 20_000;
 // Four questions and four answers: a talk of a few turns, then the summary.
@@ -68,7 +67,7 @@ function talkRequest(outline: string, talk: TalkMessage[], isEnding: boolean): M
  * `isEnding` a summary of the talk, as `{ answer }`. The server keeps nothing: the app sends the whole talk. */
 export const reflectTool: AiTool = {
   toRequest(body) {
-    const outline = readText(body, 'outline', MOST_OUTLINE_CHARACTERS);
+    const outline = readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
     const talk = readTalk(body);
     const isEnding = fieldOf(body, 'isEnding');
     if (outline === undefined || talk === undefined || typeof isEnding !== 'boolean')

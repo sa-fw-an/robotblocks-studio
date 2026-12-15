@@ -11,7 +11,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../../music/services';
-import type { NoteBooking } from '../../sound/services';
+import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import { ChordBuilderView } from '../chord-builder-view';
 import contents from '../main';
@@ -110,6 +110,41 @@ function fakeWindow(opening: Opening, record: ToolRecord): ToolWindow {
   };
 }
 
+// Like the real preview, each step sounds at its own time, on page timers here; the first sounds at once.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  let milliseconds = 0;
+  steps.forEach((step, place) => {
+    const sound = () => {
+      record.played.push(...step.notes);
+      showStep(place);
+    };
+    if (place === 0) sound();
+    else timers.push(setTimeout(sound, milliseconds));
+    milliseconds += step.seconds * 1000;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
+function fakeSound(record: ToolRecord): Pick<SoundService, 'playNow' | 'playPreview'> {
+  return {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+  };
+}
+
 function startTool(opening: Opening, record: ToolRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -118,7 +153,7 @@ function startTool(opening: Opening, record: ToolRecord) {
     read: () => projectWithToolBlock(opening.bars ?? 4),
     apply: (step) => record.applied.push(step),
   };
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = fakeSound(record);
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },

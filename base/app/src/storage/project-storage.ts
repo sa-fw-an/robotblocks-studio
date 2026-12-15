@@ -115,6 +115,19 @@ function askToKeepStorageSafe(): void {
   if ('storage' in navigator) void navigator.storage.persist();
 }
 
+// Stores a project's files, then opens it and stores it as its own entry in My Projects.
+// The files go first, so the editor's thumbnails find them as soon as the project shows.
+async function openAsNewEntry(
+  running: Running,
+  projectText: string,
+  assetFiles: AssetFiles,
+): Promise<OpenProblem[]> {
+  await running.database.write(await blobWrites(store.assetsOf(projectText), assetFiles));
+  const problems = await openText(running, projectText);
+  await running.database.write(store.projectWrites(saveProjectText(running)));
+  return problems;
+}
+
 async function newProject(running: Running): Promise<void> {
   if ((await store.listProjects(running.database)).length === 0) askToKeepStorageSafe();
   const project = makeEmptyProject({
@@ -123,8 +136,7 @@ async function newProject(running: Running): Promise<void> {
     now: new Date().toISOString(),
     appVersion: running.appVersion,
   });
-  await openText(running, JSON.stringify(project));
-  await running.database.write(store.projectWrites(saveProjectText(running)));
+  await openAsNewEntry(running, JSON.stringify(project), new Map());
 }
 
 // The last opened project if it is still stored, else the last changed one, else a new one.
@@ -179,7 +191,6 @@ async function saveToFile(running: Running, untitled: string) {
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files.
-// The files are stored first, so the editor's thumbnails find them as soon as the project shows.
 async function openFromFile(
   running: Running,
   bytes: Uint8Array,
@@ -187,10 +198,7 @@ async function openFromFile(
 ): Promise<OpenProblem[]> {
   const contents = readSaveFile(bytes);
   const projectText = await settleSameProject(running.database, contents.projectText, choose);
-  await running.database.write(await blobWrites(store.assetsOf(projectText), contents.assetFiles));
-  const problems = await openText(running, projectText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
+  return openAsNewEntry(running, projectText, contents.assetFiles);
 }
 
 // An example's asset files, by their path in the project, read the way a save file holds them.
@@ -206,7 +214,7 @@ async function readExampleAssets(
   return files;
 }
 
-// The copy gets a new id and today's date, so it is a project of its own. Its files are stored first, as for a file.
+// The copy gets a new id and today's date, so it is a project of its own.
 async function openExample(
   running: Running,
   projectText: string,
@@ -215,13 +223,8 @@ async function openExample(
   const now = new Date().toISOString();
   const withId = store.withField(projectText, 'id', newProjectId());
   const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
-  const assets = store.assetsOf(copyText);
-  await running.database.write(
-    await blobWrites(assets, await readExampleAssets(assets, readAssetFile)),
-  );
-  const problems = await openText(running, copyText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
+  const files = await readExampleAssets(store.assetsOf(copyText), readAssetFile);
+  return openAsNewEntry(running, copyText, files);
 }
 
 async function mergeExample(

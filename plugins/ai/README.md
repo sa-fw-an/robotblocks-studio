@@ -18,8 +18,8 @@ Settings › Tools… opens each tool too.
 - **Switching off:** when a tool opens, it asks the `server-check` service whether the server has
   the `ai` feature (`tools/use-ai-check.ts`). While it is off, the tool shows `whyOff`'s words and
   its button is off. Nothing else in the app changes.
-- **Asking** (`ask-ai.ts`): `askAi` posts JSON to one route of the server, like `/ai/debug`, and
-  waits up to 130 seconds: the server may ask the model twice, 60 seconds each. The server's safe
+- **Asking** (`ask-ai.ts`): `askAi` posts JSON to one route of the server, like `/ai/debug`, with
+  the `server-check` service's `call`, and waits up to 130 seconds: the server may ask the model twice, 60 seconds each. The server's safe
   word for a problem, like `bad-key` or `too-many`, becomes words of this plugin's own, under `problems` in `text/`. An answer cut short by the model's token
   limit (`too-long`) is never shown; the words say to pick a model that doesn't think first.
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's answer is shown as text,
@@ -74,7 +74,7 @@ Settings › Tools… opens each tool too.
 ## Needs
 
 - `tools`: the Tools palette.
-- `server-check`: to find the server and know whether it has the `ai` feature.
+- `server-check`: to know whether the server has the `ai` feature, and to call it.
 - `import-song`: its `listReaders` and `addSong`, to turn a tune into blocks.
 - `import-abc`: so Import Music has its ABC reader.
 
