@@ -1,5 +1,5 @@
+import { fieldOf } from '../json.ts';
 import type { AiConfig } from './ai-config.ts';
-import { fieldOf } from './json-fields.ts';
 import type { ModelRequest, ProviderCall } from './model-types.ts';
 
 /** A Chat Completions call, as OpenAI, Groq, OpenRouter, Ollama, LM Studio and vLLM all take it. */

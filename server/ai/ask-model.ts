@@ -1,5 +1,5 @@
+import { fieldOf } from '../json.ts';
 import type { AiConfig } from './ai-config.ts';
-import { fieldOf } from './json-fields.ts';
 import { anthropicCall, isAnthropicCutShort, readAnthropicText } from './anthropic-style.ts';
 import type { ModelAnswer, ModelProblem, ModelRequest, ProviderCall } from './model-types.ts';
 import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts';
