@@ -5,13 +5,14 @@ import type { Reply } from '../json.ts';
 import type { IsAllowed } from '../rate-limit.ts';
 import type { RouteRequest } from '../routes.ts';
 
-/** What every Planet route shares: the database, the rate limits, the most bytes it keeps, and the admin key (empty when none is set). */
+/** What every Planet route shares: the database, the rate limits, the most bytes it keeps, the admin key (empty when none is set), and the secret that hashes who reported. */
 export type PlanetParts = {
   database: DatabaseSync;
   mayPublish: IsAllowed;
   mayReport: IsAllowed;
   maxBytes: number;
   adminKey: string;
+  reportSecret: string;
 };
 
 /** The answer when there is no such project, or others can't see it. */
