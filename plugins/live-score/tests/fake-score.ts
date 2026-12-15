@@ -112,11 +112,7 @@ export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number }
 }
 
 /** The stand-in's `writeHeard`. */
-export function writeHeard(
-  _project: unknown,
-  notes: readonly HeardNote[],
-  pickup: Fraction | undefined,
-): HeardScore {
+export function writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore {
   const pitch = partOf(notes, 'pitch', pickup);
   const kit = partOf(notes, 'kit', pickup);
   const line = partOf(notes, 'line', pickup);
