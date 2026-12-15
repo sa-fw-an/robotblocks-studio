@@ -1,14 +1,18 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { ScoreService } from '../score/services';
-import { drumStep } from './drum-staff-plan';
-import type { PlaceDrum } from './drum-staff-plan';
+import type { ScoreDrum, ScoreService } from '../score/services';
 import { drumName } from './note-labels';
 import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
+import { letterStep } from './written-notes';
 
 // A drum slot saves the kit sound's short name: `snare` plays `drums.snare`.
 const DRUM_PREFIX = 'drums.';
+
+// The step a drum sits on, counted in letters from C0, as a pitch staff counts them.
+function drumStep(place: ScoreDrum): number {
+  return letterStep(place.step, place.octave);
+}
 
 function drumsOf(keeper: ScoreKeeper) {
   return keeper.score.threads.flatMap((thread) => thread.notes.flatMap((note) => note.drums));
@@ -17,7 +21,7 @@ function drumsOf(keeper: ScoreKeeper) {
 /** The drum a drag or key lands on: the score's drums are the only lines with a drum, so it takes the one on that side of `fromStep` nearest to `fromStep + steps`. */
 export function chooseDrum(
   instruments: readonly string[],
-  placeDrum: PlaceDrum,
+  placeDrum: ScoreService['placeDrum'],
   fromStep: number,
   steps: number,
 ): string | undefined {
