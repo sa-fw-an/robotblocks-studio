@@ -21,6 +21,7 @@ It imports nothing from the other layers.
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
+| `name-key.ts` | `nameKey`, the rule for when two names in name slots match |
 
 ## Rules
 
