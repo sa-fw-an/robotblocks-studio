@@ -121,7 +121,7 @@ import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
 import { makeWordsService } from './words-service';
 import { noteValueSlotType } from './slots/note-value';
-import { pitchSlotType, pitchValueType } from './slots/pitch';
+import { pitchSlotType } from './slots/pitch';
 
 export default definePlugin({
   blocks: [
@@ -243,7 +243,6 @@ export default definePlugin({
   templates: MUSIC_TEMPLATES,
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],
-  valueTypes: [pitchValueType],
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
