@@ -111,7 +111,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
   `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
   the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
-  MIDI names for a drum key, like `hard-snare` for 40; a key with no kit sound plays the kick).
+  MIDI names for a drum key, like `splash` for 55, which the clang also writes; else the kick).
   `drumOfKeyAt(key, placed)` keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, for a plugin that makes a song itself, like the AI Tune Maker.
