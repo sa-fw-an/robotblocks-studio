@@ -25,14 +25,14 @@ const DRUM_KEYS: Record<string, number> = {
   'drums.finger-cymbals': 69,
   'drums.chime': 82,
   'drums.gong': 52,
-  'drums.clang': 55,
   'drums.crash': 49,
   'drums.clap': 39,
   'drums.slap': 40,
   'drums.raindrop': 88,
+  'drums.splash': 55,
   // No exact match, so each takes the nearest General MIDI drum.
   'drums.bass-drum': 35,
-  'drums.splash': 55,
+  'drums.clang': 55,
 };
 
 // A drum with no key plays as the bass drum.
