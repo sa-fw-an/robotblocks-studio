@@ -108,8 +108,7 @@ plugins are switched on or off, so writing and reading the code never makes them
 - Values are checked with `fitsSlotValue`, the check opening a project file makes, so a value
   that can't be saved can't be typed either (`slot-check.ts`).
 - A block whose own default doesn't fit its slot has no code shape, since its code couldn't be
-  read back. Today that is `media.image` and `media.play-sound-file`, whose file slot starts as
-  `''`.
+  read back. Today every block has one.
 - With the logic plugin off, `for`, `if` and `while` are words the code can't read.
 
 ## Needs

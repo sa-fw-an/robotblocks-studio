@@ -77,11 +77,11 @@ test('the methods released before keep their names, so saved code still reads ba
   expect(Object.fromEntries(written)).toEqual(RELEASED_METHODS);
 });
 
-test('every block has a code shape but these, whose own default does not fit their slot', () => {
+test('every block has a code shape, since every default fits its slot', () => {
   const unwritten = blocks
     .list()
     .map((block) => block.name)
     .filter((fullName) => !shapes.byName.has(fullName));
 
-  expect(unwritten).toEqual(['media.image', 'media.play-sound-file']);
+  expect(unwritten).toEqual([]);
 });
