@@ -3,13 +3,14 @@ import type { Reply } from '../json.ts';
 import type { RouteRequest, Routes } from '../routes.ts';
 import { readEntry, readKey } from './planet-input.ts';
 import { hashText, isSameSecret } from './planet-keys.ts';
-import { NOT_FOUND, TOO_MANY, idOf } from './planet-parts.ts';
+import { FULL, NOT_FOUND, TOO_MANY, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 import {
   addReport,
   deleteProject,
   findOwnerKeyHash,
   isVisibleProject,
+  projectBytes,
   setHidden,
   updateProject,
 } from './planet-store.ts';
@@ -34,6 +35,7 @@ function update(parts: PlanetParts, request: RouteRequest): Reply {
   if (refused !== undefined) return refused;
   const entry = readEntry(request.body);
   if (!entry.isOk) return { status: 400, body: { error: entry.error } };
+  if (isFull(parts, entry.value, projectBytes(parts.database, idOf(request)))) return FULL;
   updateProject(parts.database, idOf(request), entry.value, new Date().toISOString());
   return DONE;
 }

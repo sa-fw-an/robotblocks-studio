@@ -104,6 +104,16 @@ export function storedBytes(database: DatabaseSync): number {
   return Number(row?.bytes);
 }
 
+/** How many bytes one project's save file and picture take, or 0 when there is no such project. */
+export function projectBytes(database: DatabaseSync, id: string): number {
+  const row = database
+    .prepare(
+      'SELECT LENGTH(file) + COALESCE(LENGTH(thumbnail), 0) AS bytes FROM projects WHERE id = ?',
+    )
+    .get(id);
+  return row === undefined ? 0 : Number(row.bytes);
+}
+
 /** Adds a newly published project. */
 export function addProject(
   database: DatabaseSync,
