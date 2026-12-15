@@ -17,7 +17,7 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
-  `// ! turtle.bezier: …`. Its mouths are left out.
+  `// ! media.image: …`. Its mouths are left out.
 - A block folded in the editor has `// folded` at the end of its first line.
 - The code follows every change to the project, undo and redo included.
 - The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
@@ -59,21 +59,28 @@ shows its block in the editor. The code can be edited and made back into blocks.
 
 A **code shape** says how one block is written: its method name, its form, its slots in order
 with their slot types and defaults, its mouths, and whether it is a Start, End or plain value
-block (`code-shape.ts`).
-No two blocks share a method, so each call reads back as one block. The shapes are kept here,
-one file for each plugin that owns the blocks, in `shapes/`. `apps/studio/tests/code-shapes.test.ts` checks
-every shape against the real block.
+block (`code-shape.ts`). Everything but the method comes from the block's definition, read with
+`api.blocks`, so a new block in any plugin is written and read back with no work here
+(`code-shapes.ts`).
 
-| File | Blocks |
-|---|---|
-| `logic-shapes.ts` | `start`, `action`, `do`, `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `stop`, `wait`, `print`, `set`, `change-by`, `get`, `number`, `text`, `plus`, `minus`, `times`, `divide`, `less`, `more`, `equal`, `and`, `or`, `not`, `random` |
-| `turtle-shapes.ts` | `forward`, `back`, `left`, `right`, `set-heading`, `set-xy`, `arc`, `pen-up`, `pen-down`, `clear`, `set-color`, `set-pen-size`, `write`, `x`, `y`, `heading` |
-| `music-shapes.ts` | `music.note`, `music.pitch`, `music.rest`, `music.set-instrument`, `music.set-tempo`, `drums.play-drum` |
+- A block's method is its short name in camelCase: `turtle.pen-up` is `penUp`. The table in
+  `method-names.ts` names the few that differ: four older names, like `music.note` as `playNote`,
+  and blocks whose short name another block has too, like `stage.left` as `stageLeft`.
+- **Method names are released names: they never change**, or saved code stops reading back.
+- No two blocks share a method, so each call reads back as one block.
+  `apps/studio/tests/code-shapes.test.ts` checks this over every block, and that the released
+  names stay the same.
+- Values are checked with `fitsSlotValue`, the check opening a project file makes, so a value
+  that can't be saved can't be typed either (`slot-check.ts`).
+- A block whose own default doesn't fit its slot has no code shape, since its code couldn't be
+  read back. Today that is `media.image` and `media.play-sound-file`, whose file slot starts as
+  `''`.
+- With the logic plugin off, `for`, `if` and `while` are words the code can't read.
 
 ## Needs
 
-Nothing. It reads the project with `api.program.read()` and shows blocks with
-`api.tools.showBlock`.
+Nothing. It reads the project with `api.program.read()`, the blocks of every plugin that
+is on with `api.blocks`, and shows blocks with `api.tools.showBlock`.
 
 ## Services it gives
 
