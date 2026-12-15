@@ -21,7 +21,14 @@ export function clearVisualQueue(queue: VisualQueue): void {
   queue.drawings = [];
 }
 
+// A tight loop books a highlight per block at one time; only the newest per thread is ever shown,
+// so it replaces the last one instead of growing the queue.
 export function bookHighlight(queue: VisualQueue, runTime: number, highlight: Highlight): void {
+  const last = queue.highlights.at(-1);
+  if (last?.runTime === runTime && last.highlight.thread === highlight.thread) {
+    last.highlight = highlight;
+    return;
+  }
   queue.highlights.push({ runTime, highlight });
 }
 
