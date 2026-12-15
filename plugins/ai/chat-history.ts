@@ -1,0 +1,28 @@
+/** One message of a chat as the server reads it: who said it, and the words. */
+export type SentMessage = { role: string; text: string };
+
+/** What asking the AI gives: its message, or words that say why there is none, ready to show. */
+export type ChatReply<Message> = { message: Message } | { words: string };
+
+/** How much of a chat goes to the server: the newest messages, at most this many, with at most this many characters in all. */
+export type ChatCap = { mostMessages: number; mostCharacters: number };
+
+/** The newest messages of a chat that fit the cap, starting with one by `firstRole`, so older turns
+ * drop off a long chat and the server gets a short one. The newest message is always kept. */
+export function newestMessages<Message extends SentMessage>(
+  messages: readonly Message[],
+  firstRole: string,
+  cap: ChatCap,
+): Message[] {
+  let start = messages.length - 1;
+  let characters = messages.at(-1)?.text.length ?? 0;
+  while (start > 0 && messages.length - start < cap.mostMessages) {
+    const older = messages[start - 1];
+    if (older === undefined || characters + older.text.length > cap.mostCharacters) break;
+    characters += older.text.length;
+    start -= 1;
+  }
+  const kept = messages.slice(Math.max(start, 0));
+  const firstKept = kept.findIndex((message) => message.role === firstRole);
+  return firstKept === -1 ? [] : kept.slice(firstKept);
+}

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { ReflectionView } from '../tools/reflection-view';
 import { sentBody, serverAnswers } from './fake-server';
@@ -25,9 +25,8 @@ async function sendAnswer(text: string) {
 
 function talkLines(): string[] {
   const log = screen.getByRole('log', { name: 'Your talk with the mentor' });
-  return within(log)
-    .queryAllByRole('listitem')
-    .map((line) => line.textContent);
+  // Only the messages themselves, not the items of a list inside one.
+  return Array.from(log.children, (line) => line.textContent);
 }
 
 test('the mentor asks first, and each answer goes back with the whole talk', async () => {
@@ -39,7 +38,7 @@ test('the mentor asks first, and each answer goes back with the whole talk', asy
   await sendAnswer('A tune');
   await screen.findByText('A tune');
 
-  expect(sentBody(fetchFake, 0)).toMatchObject({ messages: [], isEnding: false });
+  expect(sentBody(fetchFake, 0)).toMatchObject({ mentor: 'guide', messages: [], isEnding: false });
   expect(sentBody(fetchFake, 1)).toMatchObject({
     messages: [
       { role: 'mentor', text: 'What did you make?' },
@@ -54,7 +53,7 @@ test('the mentor asks first, and each answer goes back with the whole talk', asy
   ]);
 });
 
-test('Sum up asks for the summary and shows it, with nothing more to answer', async () => {
+test('Sum up asks for the summary and shows it under its title, with nothing more to answer', async () => {
   const fetchFake = serverAnswers({ answer: 'What did you make?' });
   await showTool(ReflectionView, MELODY);
   await press('Start talking');
@@ -70,6 +69,7 @@ test('Sum up asks for the summary and shows it, with nothing more to answer', as
   // The mentor's second question is not answered, so it is left out: the talk ends with an answer.
   expect(sentBody(summing)).toEqual({
     outline: expect.any(String) as unknown,
+    mentor: 'guide',
     messages: [
       { role: 'mentor', text: 'What did you make?' },
       { role: 'learner', text: 'A tune' },
@@ -80,22 +80,11 @@ test('Sum up asks for the summary and shows it, with nothing more to answer', as
     'MentorWhat did you make?',
     'YouA tune',
     'MentorWhat did you make?',
+    'MentorSummaryYou made a tune.',
   ]);
-  expect(screen.getByRole('status').textContent).toBe('Here is what you made and learned.');
-  expect(screen.queryByLabelText('Your answer')).toBeNull();
-});
-
-test('after the third answer the mentor sums up by itself', async () => {
-  const fetchFake = serverAnswers({ answer: 'Tell me more.' });
-  await showTool(ReflectionView, MELODY);
-  await press('Start talking');
-  for (const answer of ['One', 'Two', 'Three']) {
-    await screen.findAllByText('Tell me more.');
-    await sendAnswer(answer);
-  }
-
-  await screen.findByRole('heading', { name: 'Summary' });
-  expect(sentBody(fetchFake, 3)).toMatchObject({ isEnding: true });
+  // The talk is over: New chat starts another.
+  fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'More' } });
+  expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
 });
 
 test('a failed ask keeps the talk as it was, and says why', async () => {
@@ -124,4 +113,15 @@ test('Send is off while the answer box is empty or only spaces', async () => {
   expect(send).toHaveProperty('disabled', true);
   fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'A tune' } });
   expect(send).toHaveProperty('disabled', false);
+});
+
+test('the chosen mentor goes with each message', async () => {
+  const fetchFake = serverAnswers({ answer: 'What did you make?' });
+  await showTool(ReflectionView, MELODY);
+
+  fireEvent.change(screen.getByLabelText('Mentor'), { target: { value: 'music' } });
+  await press('Start talking');
+  await screen.findByText('What did you make?');
+
+  expect(sentBody(fetchFake)).toMatchObject({ mentor: 'music' });
 });

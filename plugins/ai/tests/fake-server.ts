@@ -14,3 +14,15 @@ export function sentBody(fetchFake: ReturnType<typeof serverAnswers>, index = 0)
   const body = fetchFake.mock.calls[index]?.[1].body;
   return JSON.parse(typeof body === 'string' ? body : 'null');
 }
+
+/** Stands in for the server: answers each call with the next of these JSON answers, and keeps the calls. */
+export function serverAnswersInTurn(answers: unknown[]) {
+  let next = 0;
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() => {
+    const answer = answers[Math.min(next, answers.length - 1)];
+    next += 1;
+    return Promise.resolve(Response.json(answer));
+  });
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
