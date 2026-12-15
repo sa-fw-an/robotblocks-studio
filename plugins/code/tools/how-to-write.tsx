@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { CODE_SHAPES } from '../code-shapes';
+import { makeCodeShapes } from '../code-shapes';
 import { listExamples } from '../list-examples';
 import type { ExampleGroup } from '../list-examples';
 
@@ -25,7 +25,7 @@ function ExampleList({ api, group }: { api: PluginApi; group: ExampleGroup }): R
 export function HowToWrite({ api }: { api: PluginApi }): ReactNode {
   const [search, setSearch] = useState('');
   const searchId = useId();
-  const groups = listExamples(CODE_SHAPES, search);
+  const groups = listExamples(makeCodeShapes(api.blocks), search);
   return (
     <details className="code-help">
       <summary>{api.text.find('howToWrite')}</summary>
