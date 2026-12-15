@@ -34,24 +34,30 @@ export function styleOf(segment: Segment, before: NoteStyle | undefined): NoteSt
   };
 }
 
-export function isSameStyle(first: NoteStyle, second: NoteStyle): boolean {
-  return (
-    first.volume === second.volume &&
-    first.hairpin === second.hairpin &&
-    first.isAccented === second.isAccented &&
-    first.isStaccato === second.isStaccato
-  );
+/** Whether two styles play at one volume under one hairpin, so they can share its holders. */
+export function isSameLoudness(first: NoteStyle, second: NoteStyle): boolean {
+  return first.volume === second.volume && first.hairpin === second.hairpin;
+}
+
+/** Whether two styles are both accented or not, and both staccato or not. */
+export function isSameMarks(first: NoteStyle, second: NoteStyle): boolean {
+  return first.isAccented === second.isAccented && first.isStaccato === second.isStaccato;
 }
 
 function holder(name: string, blocks: NewBlock[]): NewBlock[] {
   return [{ name, inside: { do: blocks } }];
 }
 
-/** Blocks played in a style, inside each holder it needs, outermost first: `set-volume`, then
- * `crescendo` or `decrescendo`, `accent` and `staccato`. */
-export function styledBlocks(style: NoteStyle, blocks: NewBlock[]): NewBlock[] {
-  let played = style.isStaccato ? holder('music.staccato', blocks) : blocks;
-  if (style.isAccented) played = holder('music.accent', played);
+/** Blocks played with a style's marks: inside `accent`, then `staccato`, when it has them. */
+export function markedBlocks(style: NoteStyle, blocks: NewBlock[]): NewBlock[] {
+  const played = style.isStaccato ? holder('music.staccato', blocks) : blocks;
+  return style.isAccented ? holder('music.accent', played) : played;
+}
+
+/** Blocks played at a style's loudness: inside `set-volume`, then `crescendo` or `decrescendo`,
+ * when it has them. */
+export function loudnessBlocks(style: NoteStyle, blocks: NewBlock[]): NewBlock[] {
+  let played = blocks;
   if (style.hairpin !== undefined) {
     const slots = { change: HAIRPIN_STEP };
     played = [{ name: `music.${style.hairpin}`, slots, inside: { do: played } }];
