@@ -8,7 +8,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 |---|---|
 | Media | value `image`; commands `show`, `costume`, `clear-media`, `speak`, `play-sound-file` |
 
-- `image` has a file slot that chooses a picture added to the project. No file chosen gives no picture; bytes this browser lacks stop the block with "missing file".
+- `image` has a file slot that chooses a picture added to the project. An empty file slot, in `image` and `play-sound-file`, holds `{ asset: '' }`. No file chosen gives no picture; bytes this browser lacks stop the block with "missing file".
 - `show` puts a picture at this thread's turtle, `size` steps wide, facing its way, as its own sprite; text or a number is drawn into the picture at the turtle, `size` steps tall, in the turtle's pen colour and font, like `write` (black sans-serif with the turtle plugin off). Each line of the text (split at a new line) sits one `size` below the one before. Another plugin's value, like a pitch, is written as `print` shows it. A turtle that hasn't moved is at home.
 - `costume` dresses this thread's turtle in a picture, `size` steps wide (`stage.sprites`); no picture keeps its own look. Play takes it off.
 - `clear-media` takes off the pictures this turtle showed. Shown text is part of the drawing, owned by the stack of the turtle the thread drives, so that turtle's `clear` takes it away.
@@ -39,6 +39,10 @@ A toolbar button, "Add a picture, sound or data file…", picks a file, keeps it
 
 - `prepare`: on every run, live or headless, turns each added file the project uses into a URL and registers each sound as an instrument (`media.file-<asset id>`), so an export plays the sound files without an earlier Play. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) it speaks nothing, but `show` and `costume` still give their pictures: the stage records them, so the PNG and video exports show them, animated GIFs included.
 - `stopped`: stops speaking. Turning the plugin off also lets go of the file URLs.
+
+## Upgrades
+
+- Version 2: an `image` or `play-sound-file` saved by version 1 with an empty text in its file slot gets `{ asset: '' }`, the empty file slot it holds now, so it opens with no problem (`upgrades.ts`).
 
 ## Converted examples
 

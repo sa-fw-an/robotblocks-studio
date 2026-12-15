@@ -42,7 +42,7 @@ test('image gives the picture of a file added to the project', async () => {
 test('image with no file chosen gives no picture', async () => {
   const world = await preparedMedia();
 
-  expect(runBlock(imageBlock, world.ctx, { file: '' })).toEqual({ picture: '' });
+  expect(runBlock(imageBlock, world.ctx, { file: { asset: '' } })).toEqual({ picture: '' });
 });
 
 test('image whose bytes this browser lacks stops with "missing file"', async () => {
@@ -357,7 +357,7 @@ test('an export straight after opening loads the sound file, so play sound file 
 
 test('play sound file with no file plays nothing; with missing bytes it stops', async () => {
   const world = await preparedMedia();
-  runBlock(playSoundFileBlock, world.ctx, { file: '' });
+  runBlock(playSoundFileBlock, world.ctx, { file: { asset: '' } });
   expect(world.happened.hits).toEqual([]);
 
   const lacking = await preparedMedia({ hasBytes: false });
