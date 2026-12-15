@@ -7,6 +7,10 @@ export type PieceSpace = 'toolbar.end' | 'stage' | 'status.bar';
 /** What the base hands a piece's view: the plugin's own `api`, nothing else. */
 export type PieceProps = { api: PluginApi };
 
+/** How a toolbar piece's button shows now: ready to press, greyed with words that say why, or hidden. */
+export type PieceButtonState =
+  { kind: 'ready' } | { kind: 'greyed'; why: string } | { kind: 'hidden' };
+
 /** A button, panel or status item a plugin puts in a window space. Lower `order` comes first. */
 export type PieceDefinition = {
   name: string;
@@ -21,6 +25,9 @@ export type PieceDefinition = {
   // What pressing a toolbar piece does. With it, the base draws the piece's button from `label` and `icon`, and
   // moves it into More when the toolbar is too narrow. A piece without `act` draws itself and always stays.
   act?: (api: PluginApi) => void;
+  // Only for a toolbar piece with `act`: the base calls it once and draws the button as each `show` says, ready
+  // until the first. It gives back a function that stops watching. Only a ready button can move into More.
+  watchButton?: (api: PluginApi, show: (state: PieceButtonState) => void) => () => void;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view.
   aspectRatio?: number;
 };

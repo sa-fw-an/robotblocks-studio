@@ -2,6 +2,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
 import info from '../plugin';
@@ -40,23 +41,39 @@ function serverCheckStandIn(check: FeatureCheck) {
       }
     },
   };
-  const label = { name: 'server-check', version: 1, api: PLUGIN_API_VERSION, title: '' };
+  return standIn('server-check', 'server-check', service);
+}
+
+// A stand-in plugin that gives one service, so a test can start Planet beside it.
+function standIn(plugin: string, serviceName: string, service: object) {
+  const label = { name: plugin, version: 1, api: PLUGIN_API_VERSION, title: '' };
   return {
     info: { ...label, description: '', needs: [] },
     load: () =>
       Promise.resolve({
         start: (api: PluginApi) => {
-          api.services.provide('server-check', service);
+          api.services.provide(serviceName, service);
         },
       }),
   };
 }
 
-/** Starts Planet with only its needs: server-check giving `check`, and base parts the test changes. */
-export function startPlanet(check: FeatureCheck, base: Partial<BaseParts> = {}) {
+/** Starts Planet with only its needs: server-check giving `check`, and base parts the test changes.
+ * With `restore`, a stand-in save-points plugin gives it, for going back to a version. */
+export function startPlanet(
+  check: FeatureCheck,
+  base: Partial<BaseParts> = {},
+  restore?: SavePointsRestoreService,
+) {
+  const savePoints =
+    restore === undefined ? [] : [standIn('save-points', 'save-points.restore', restore)];
   return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheckStandIn(check)],
-    chosen: [info.name],
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      serverCheckStandIn(check),
+      ...savePoints,
+    ],
+    chosen: restore === undefined ? [info.name] : [info.name, 'save-points'],
     base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
     reportError: (error) => {
       throw error;

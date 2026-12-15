@@ -1,34 +1,36 @@
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { DialogButton, PluginApi } from '@rbs/plugin-api';
 
 type AskDialogProps = {
   api: PluginApi;
   // A text key under which `title`, `body`, `confirm` and `cancel` are found, like `reportDialog`.
   words: string;
-  projectTitle: string;
+  // Each `{name}` in the body is filled in, like `{title}`.
+  fill: Readonly<Record<string, string>>;
   confirm: () => void;
   cancel: () => void;
+  // A second answer, under `other` in the words, like "Save a moment first".
+  other?: () => void;
 };
 
 /** Asks before something that can't be undone, like Report or Delete, naming the project. Cancel takes the focus. */
-export function AskDialog({
-  api,
-  words,
-  projectTitle,
-  confirm,
-  cancel,
-}: AskDialogProps): ReactNode {
+export function AskDialog({ api, words, fill, confirm, cancel, other }: AskDialogProps): ReactNode {
   const find = (key: string) => api.text.find(`${words}.${key}`);
+  let body = find('body');
+  for (const [name, value] of Object.entries(fill)) body = body.replace(`{${name}}`, value);
+  const otherButton: DialogButton | undefined =
+    other === undefined ? undefined : { words: find('other'), press: other };
   return (
     <DialogBox
       role="alertdialog"
       title={find('title')}
       confirm={{ words: find('confirm'), press: confirm }}
       cancel={{ words: find('cancel'), press: cancel }}
+      other={otherButton}
       isDestructive
     >
-      <p>{find('body').replace('{title}', projectTitle)}</p>
+      <p>{body}</p>
     </DialogBox>
   );
 }
