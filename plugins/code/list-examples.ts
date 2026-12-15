@@ -1,4 +1,5 @@
-import type { CodeShape, CodeShapes } from './code-shape';
+import type { CodeShape } from './code-shape';
+import type { CodeShapes } from './code-shapes';
 import { writeExample } from './write-example';
 
 /** One plugin's blocks written as code, for the How to write it list. */
@@ -14,7 +15,7 @@ function writeLine(shape: CodeShape): string {
 export function listExamples(shapes: CodeShapes, search: string): ExampleGroup[] {
   const wanted = search.trim().toLowerCase();
   const groups: ExampleGroup[] = [];
-  for (const [fullName, shape] of Object.entries(shapes)) {
+  for (const [fullName, shape] of shapes.byName) {
     const line = writeLine(shape);
     if (!line.toLowerCase().includes(wanted)) continue;
     const plugin = fullName.split('.')[0] ?? fullName;

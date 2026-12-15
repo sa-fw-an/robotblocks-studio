@@ -169,6 +169,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     announce: (key) => announced.push(key),
     notify: notInTheseTests,
     program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
+    blocks: { list: notInTheseTests },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
     tools: { open: notInTheseTests, showBlock: notInTheseTests, play: notInTheseTests },

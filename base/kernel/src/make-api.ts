@@ -211,6 +211,9 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
       pluginTitle: (name) => findPluginTitle(parts.base, name),
     },
     program: parts.base.program,
+    blocks: {
+      list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
+    },
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     assets: parts.base.assets,

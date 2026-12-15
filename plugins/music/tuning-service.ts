@@ -6,7 +6,7 @@ import {
   CUSTOM_TEMPERAMENT_SETTING,
   readCustomTemperament,
 } from './settings';
-import { ratiosOf, readCustomRatios } from './temperaments';
+import { ratiosOf, readCustomRatios, TEMPERAMENT_NAMES, writtenRatiosOf } from './temperaments';
 import { defaultTuning, temperamentOf } from './thread-state';
 import { tunedHertz } from './tuned-hertz';
 
@@ -22,6 +22,8 @@ function setSetting(api: PluginApi, setting: SettingDefinition, after: string): 
 /** Makes the `music.tuning` service, which reads and changes the project's custom temperament. */
 export function makeTuningService(api: PluginApi): MusicTuningService {
   return {
+    temperamentNames: () => TEMPERAMENT_NAMES,
+    writtenRatiosOf,
     ratiosOf: (name) => ratiosOf(name, readCustomTemperament(api.settings)),
     // A saved temperament that can't be read plays as equal temperament, so the tool starts again from the default.
     customTemperament: () => {
