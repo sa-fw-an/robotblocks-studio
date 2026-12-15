@@ -50,6 +50,8 @@ export const SEA_WORDS: PlainObject = {
   adder: 'Adder',
   count: 'Count',
   rendered: 'Rendered',
+  nothing: 'Nothing',
+  nothingToSave: 'There is nothing to save.',
 };
 
 function Words({ text }: { text: string }) {

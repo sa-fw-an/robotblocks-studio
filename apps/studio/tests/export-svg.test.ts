@@ -29,6 +29,7 @@ async function exportSvg(projectName: string): Promise<{ fileName: string; text:
   const base = await startTestBase(['logic', 'stage', 'turtle', 'export-svg']);
   openProject(base, readTestFile(`projects/${projectName}.json`));
   const file = await exportProject(exportParts(base), 'export-svg.svg', 'Untitled');
+  if (file === undefined) throw new Error('The SVG exporter saved nothing');
   return { fileName: file.fileName, text: new TextDecoder().decode(file.bytes) };
 }
 

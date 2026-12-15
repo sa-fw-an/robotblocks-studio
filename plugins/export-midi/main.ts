@@ -39,10 +39,7 @@ export default definePlugin({
         const fromScore = { keys, drumKeyOf, meterNumbers: score.meterNumbers };
         const file = writeMidi(render, startTimingOf(project), fromScore);
         // A file with no notes would only puzzle the user, so the export stops and says why.
-        if (file === undefined) {
-          ctx.api.notify('nothingToSave', { kind: 'warning' });
-          throw new Error('The project plays no note MIDI can write');
-        }
+        if (file === undefined) ctx.api.notify('nothingToSave', { kind: 'warning' });
         return file;
       },
     },

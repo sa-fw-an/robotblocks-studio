@@ -32,9 +32,20 @@ const RENDERED: ExporterDefinition = {
   run: async (_project, ctx) => JSON.stringify(await ctx.render()),
 };
 
+// Finds nothing to save, says so in a notification, and gives back no file.
+const NOTHING: ExporterDefinition = {
+  ...COUNT,
+  name: 'nothing',
+  label: 'sea.nothing',
+  run: (_project, ctx) => {
+    ctx.api.notify('nothingToSave', { kind: 'warning' });
+    return Promise.resolve(undefined);
+  },
+};
+
 const SEA_WITH_EXTRAS: PluginContents = {
   ...SEA_WITH_PIECES,
-  exporters: [COUNT, RENDERED],
+  exporters: [COUNT, RENDERED, NOTHING],
   tools: [
     { name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 },
     { name: 'crab', title: 'sea.crab', view: () => null, minWidth: 200, minHeight: 100 },
@@ -169,5 +180,19 @@ test('an exporter that fails says so, and nothing downloads', async () => {
   await waitFor(() => {
     expect(screen.getByText("Rendered couldn't be made.")).toBeTruthy();
   });
+  expect(downloads.names).toEqual([]);
+});
+
+test('an exporter with nothing to save shows only its own message, and nothing downloads', async () => {
+  const shown = await showWindow({ contents: SEA_WITH_EXTRAS });
+  const downloads = catchDownloads();
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Export…' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Nothing .txt' }));
+
+  await waitFor(() => {
+    expect(shown.notifications.read()).toHaveLength(1);
+  });
+  expect(screen.queryByText("Nothing couldn't be made.")).toBeNull();
   expect(downloads.names).toEqual([]);
 });
