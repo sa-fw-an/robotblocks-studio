@@ -1,5 +1,6 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { CodeProblem } from './code-reader';
+import { codeShapesOf } from './code-shapes';
 import { replaceStacksStep } from './code-step';
 import { readCode } from './read-code';
 
@@ -14,7 +15,7 @@ function problemWords(api: PluginApi, problem: CodeProblem): string {
 
 /** The words for the code's first problem, as Make blocks would show them, or undefined when it reads cleanly. */
 export function findCodeProblem(api: PluginApi, text: string): string | undefined {
-  const read = readCode(text);
+  const read = readCode(text, codeShapesOf(api.blocks));
   return 'problem' in read ? problemWords(api, read.problem) : undefined;
 }
 
@@ -24,7 +25,7 @@ export function makeBlocksFromCode(
   text: string,
   writtenTops: readonly BlockId[],
 ): string | undefined {
-  const read = readCode(text);
+  const read = readCode(text, codeShapesOf(api.blocks));
   if ('problem' in read) return problemWords(api, read.problem);
   const project = api.program.read();
   api.program.apply(replaceStacksStep(project, read.stacks, writtenTops, 'code.steps.makeBlocks'));

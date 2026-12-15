@@ -1,6 +1,7 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { CodeShape } from './code-shape';
-import { findCodeShape } from './code-shapes';
+import type { CodeShapes } from './code-shapes';
+import { COMMENT_BLOCK, writeCommentLine } from './comment-block';
 import { canWriteStatement, writeArguments } from './write-expression';
 
 /** One line of the code, and the block it was written from, if any. */
@@ -15,7 +16,7 @@ export const FOLDED_MARK = '// folded';
 const INDENT = '  ';
 const LOOP_NAMES = ['i', 'j', 'k'];
 
-type Writer = { project: Project; lines: CodeLine[]; cantShowWords: string };
+type Writer = { project: Project; shapes: CodeShapes; lines: CodeLine[]; cantShowWords: string };
 
 // Where a line sits: how far it is indented, and how many repeat loops are around it.
 type Place = { depth: number; loops: number };
@@ -45,7 +46,7 @@ type Spot = { id: BlockId; block: ProjectBlock; shape: CodeShape; place: Place }
 function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
   if (shape.form !== 'call' && shape.form !== 'value') return;
   const call = `await mouse.${shape.method}(`;
-  const args = writeArguments(writer.project, block, shape);
+  const args = writeArguments(writer, block, shape);
   if (shape.mouths.length === 0) {
     addLine(writer, place, `${call}${args.join(', ')});`, id);
     return;
@@ -59,20 +60,55 @@ function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
   addLine(writer, place, '});', id);
 }
 
-// A block written as plain JavaScript: `opening {`, its mouths split by `} else {`, then `}`.
+// A loop written as plain JavaScript: `opening {`, its mouth, then `}`.
 function writeBraces(writer: Writer, spot: Spot, opening: string, inner: Place): void {
   const { id, block, shape, place } = spot;
+  const [mouth = ''] = shape.mouths;
   addLine(writer, place, openingLine(block, `${opening} {`), id);
-  shape.mouths.forEach((mouth, index) => {
-    if (index > 0) addLine(writer, place, '} else {', id);
-    writeChain(writer, block.inside?.[mouth], inner);
-  });
+  writeChain(writer, block.inside?.[mouth], inner);
+  addLine(writer, place, '}', id);
+}
+
+// The one block a mouth holds, or undefined when it holds none or more than one.
+function onlyBlockIn(writer: Writer, id: BlockId | undefined): ProjectBlock | undefined {
+  const block = id === undefined ? undefined : writer.project.blocks[id];
+  return block?.next === undefined ? block : undefined;
+}
+
+// The block alone in an if-else's else mouth, when it is an if or if-else written as code.
+function findElseIf(writer: Writer, spot: Spot, elseMouth: string): Spot | undefined {
+  const id = spot.block.inside?.[elseMouth];
+  const block = onlyBlockIn(writer, id);
+  if (id === undefined || block === undefined) return undefined;
+  const shape = writer.shapes.byName.get(block.name);
+  const isIf = shape?.form === 'if' || shape?.form === 'if-else';
+  if (shape === undefined || !isIf || !canWriteStatement(writer, block)) return undefined;
+  return { id, block, shape, place: spot.place };
+}
+
+// `if (…) { … }`, with `} else { … }` for if-else. An else mouth that holds only an if or
+// if-else is written `} else if (…) {`, and the last `}` closes them all.
+function writeIf(writer: Writer, spot: Spot, firstWords: string): void {
+  const { id, block, shape, place } = spot;
+  const [test = ''] = writeArguments(writer, block, shape);
+  const [thenMouth = '', elseMouth] = shape.mouths;
+  addLine(writer, place, openingLine(block, `${firstWords}if (${test}) {`), id);
+  writeChain(writer, block.inside?.[thenMouth], inside(place));
+  const elseIf = elseMouth === undefined ? undefined : findElseIf(writer, spot, elseMouth);
+  if (elseIf !== undefined) {
+    writeIf(writer, elseIf, '} else ');
+    return;
+  }
+  if (elseMouth !== undefined) {
+    addLine(writer, place, '} else {', id);
+    writeChain(writer, block.inside?.[elseMouth], inside(place));
+  }
   addLine(writer, place, '}', id);
 }
 
 function writeKnown(writer: Writer, spot: Spot): void {
   const { block, shape, place } = spot;
-  const [firstSlot = ''] = writeArguments(writer.project, block, shape);
+  const [firstSlot = ''] = writeArguments(writer, block, shape);
   switch (shape.form) {
     case 'call':
     case 'value':
@@ -86,7 +122,7 @@ function writeKnown(writer: Writer, spot: Spot): void {
     }
     case 'if':
     case 'if-else':
-      writeBraces(writer, spot, `if (${firstSlot})`, inside(place));
+      writeIf(writer, spot, '');
       return;
     case 'while':
       writeBraces(writer, spot, `while (${firstSlot})`, inside(place));
@@ -96,9 +132,15 @@ function writeKnown(writer: Writer, spot: Spot): void {
 function writeStatement(writer: Writer, id: BlockId, place: Place): void {
   const block = writer.project.blocks[id];
   if (block === undefined) return;
-  const shape = findCodeShape(block.name);
-  if (shape === undefined || !canWriteStatement(writer.project, block)) {
+  const shape = writer.shapes.byName.get(block.name);
+  if (shape === undefined || !canWriteStatement(writer, block)) {
     addLine(writer, place, `${CANT_SHOW_MARK} ${block.name}: ${writer.cantShowWords}`, id);
+    return;
+  }
+  const commentLine =
+    block.name === COMMENT_BLOCK ? writeCommentLine(block.slots?.text ?? '') : undefined;
+  if (commentLine !== undefined) {
+    addLine(writer, place, commentLine, id);
     return;
   }
   writeKnown(writer, { id, block, shape, place });
@@ -110,9 +152,9 @@ function writeChain(writer: Writer, first: BlockId | undefined, place: Place): v
   }
 }
 
-/** The project's stacks as JavaScript, one `async function` per stack, in stack order. */
-export function writeCode(project: Project, cantShowWords: string): CodeLine[] {
-  const writer: Writer = { project, lines: [], cantShowWords };
+/** The project's stacks as JavaScript, one `async function` per stack, in stack order. A block with no code shape is a `// !` line. */
+export function writeCode(project: Project, shapes: CodeShapes, cantShowWords: string): CodeLine[] {
+  const writer: Writer = { project, shapes, lines: [], cantShowWords };
   project.stacks.forEach((stack, index) => {
     if (index > 0) writer.lines.push({ text: '' });
     writer.lines.push({ text: `async function stack${String(index + 1)}(mouse) {` });
