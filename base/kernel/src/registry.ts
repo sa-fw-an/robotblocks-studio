@@ -7,17 +7,12 @@ import type {
   PieceDefinition,
   PluginContents,
   PluginInfo,
-  PluginMemory,
-  RunHooks,
   SettingDefinition,
   SettingsActionDefinition,
   SlotTypeDefinition,
   TemplateBlock,
   TemplateDefinition,
   ToolDefinition,
-  TriggerDefinition,
-  UpgradeStep,
-  ValueTypeDefinition,
 } from '@rbs/plugin-api';
 
 /** Everything the plugins that are on have added. Names are full names, like `logic.repeat`. */
@@ -30,9 +25,6 @@ export type Registry = {
   // Each colour name's default colour, from the plugin's colors.ts.
   colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
-  valueTypes: Map<string, ValueTypeDefinition>;
-  messages: Set<string>;
-  triggers: Map<string, TriggerDefinition>;
   services: Map<string, object>;
   pieces: Map<string, PieceDefinition>;
   tools: Map<string, ToolDefinition>;
@@ -40,11 +32,7 @@ export type Registry = {
   settings: Map<string, SettingDefinition>;
   settingsActions: Map<string, SettingsActionDefinition>;
   blockMenuItems: Map<string, BlockMenuItemDefinition>;
-  // These four are kept by plugin name, in load order.
-  memory: Map<string, PluginMemory>;
-  upgrades: Map<string, UpgradeStep[]>;
-  runHooks: Map<string, RunHooks>;
-  // Added with `api.files.addOpener`, while the plugin is on.
+  // Kept by plugin name, in load order. Added with `api.files.addOpener`, while the plugin is on.
   fileOpeners: Map<string, FileOpener[]>;
 };
 
@@ -55,9 +43,6 @@ export function makeEmptyRegistry(): Registry {
     templates: new Map(),
     colors: new Map(),
     slotTypes: new Map(),
-    valueTypes: new Map(),
-    messages: new Set(),
-    triggers: new Map(),
     services: new Map(),
     pieces: new Map(),
     tools: new Map(),
@@ -65,9 +50,6 @@ export function makeEmptyRegistry(): Registry {
     settings: new Map(),
     settingsActions: new Map(),
     blockMenuItems: new Map(),
-    memory: new Map(),
-    upgrades: new Map(),
-    runHooks: new Map(),
     fileOpeners: new Map(),
   };
 }
@@ -129,18 +111,12 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.templates, plugin, contents.templates);
   addColors(registry, plugin, contents);
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
-  addByFullName(registry.valueTypes, plugin, contents.valueTypes);
-  addByFullName(registry.triggers, plugin, contents.triggers);
   addByFullName(registry.pieces, plugin, contents.pieces);
   addByFullName(registry.tools, plugin, contents.tools);
   addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
   addByFullName(registry.settingsActions, plugin, contents.settingsActions);
   addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
-  for (const message of contents.messages ?? []) registry.messages.add(`${plugin}.${message}`);
-  if (contents.memory) registry.memory.set(plugin, contents.memory);
-  if (contents.upgrades) registry.upgrades.set(plugin, contents.upgrades);
-  if (contents.run) registry.runHooks.set(plugin, contents.run);
   // Made empty now, so the plugins' openers stay in load order whenever they are added.
   registry.fileOpeners.set(plugin, []);
 }
@@ -150,7 +126,7 @@ export function isOwnedBy(name: string, plugin: string): boolean {
   return name === plugin || name.startsWith(`${plugin}.`);
 }
 
-function removeOwned(added: Map<string, unknown> | Set<string>, plugin: string): void {
+function removeOwned(added: Map<string, unknown>, plugin: string): void {
   for (const name of added.keys()) if (isOwnedBy(name, plugin)) added.delete(name);
 }
 
@@ -160,9 +136,6 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.templates, plugin);
   removeOwned(registry.colors, plugin);
   removeOwned(registry.slotTypes, plugin);
-  removeOwned(registry.valueTypes, plugin);
-  removeOwned(registry.messages, plugin);
-  removeOwned(registry.triggers, plugin);
   removeOwned(registry.services, plugin);
   removeOwned(registry.pieces, plugin);
   removeOwned(registry.tools, plugin);
@@ -170,9 +143,6 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.settings, plugin);
   removeOwned(registry.settingsActions, plugin);
   removeOwned(registry.blockMenuItems, plugin);
-  registry.memory.delete(plugin);
-  registry.upgrades.delete(plugin);
-  registry.runHooks.delete(plugin);
   registry.fileOpeners.delete(plugin);
 }
 
