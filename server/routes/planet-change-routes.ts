@@ -2,14 +2,15 @@ import { callerGroup } from '../caller-group.ts';
 import type { Reply } from '../json.ts';
 import type { RouteRequest, Routes } from '../routes.ts';
 import { readEntry, readKey } from './planet-input.ts';
-import { hashText, isSameSecret } from './planet-keys.ts';
-import { NOT_FOUND, TOO_MANY, idOf } from './planet-parts.ts';
+import { hashReporter, hashText, isSameSecret } from './planet-keys.ts';
+import { FULL, NOT_FOUND, TOO_MANY, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 import {
   addReport,
   deleteProject,
   findOwnerKeyHash,
   isVisibleProject,
+  projectBytes,
   setHidden,
   updateProject,
 } from './planet-store.ts';
@@ -34,6 +35,7 @@ function update(parts: PlanetParts, request: RouteRequest): Reply {
   if (refused !== undefined) return refused;
   const entry = readEntry(request.body);
   if (!entry.isOk) return { status: 400, body: { error: entry.error } };
+  if (isFull(parts, entry.value, projectBytes(parts.database, idOf(request)))) return FULL;
   updateProject(parts.database, idOf(request), entry.value, new Date().toISOString());
   return DONE;
 }
@@ -50,7 +52,8 @@ function report(parts: PlanetParts, request: RouteRequest): Reply {
   if (!parts.mayReport(request.callerAddress)) return TOO_MANY;
   const id = idOf(request);
   if (!isVisibleProject(parts.database, id)) return NOT_FOUND;
-  const reports = addReport(parts.database, id, hashText(callerGroup(request.callerAddress)));
+  const reporterHash = hashReporter(callerGroup(request.callerAddress), parts.reportSecret);
+  const reports = addReport(parts.database, id, reporterHash);
   if (reports >= HIDE_AFTER_REPORTS) setHidden(parts.database, id, true);
   return DONE;
 }

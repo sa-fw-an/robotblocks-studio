@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { ENTRY, call, publish, startPlanet } from './planet-setup.ts';
+import { ENTRY, SAVE_FILE, call, publish, startPlanet } from './planet-setup.ts';
 
 const ADMIN = { ADMIN_KEY: 'admin-secret' };
 
@@ -44,6 +44,33 @@ test('an update is checked like a publish', async () => {
   });
 
   expect(reply).toEqual({ status: 400, body: { error: 'bad-title' } });
+});
+
+test('an update that would make Planet too big answers planet-full and changes nothing', async () => {
+  // Room for one test entry, about 40 bytes, but not for a save file 30 bytes bigger.
+  const routes = startPlanet({ PLANET_MAX_BYTES: '60' });
+  const { id, ownerKey } = await publish(routes);
+  const biggerFile = Buffer.concat([Buffer.from(SAVE_FILE, 'base64'), Buffer.alloc(30)]);
+
+  const reply = await call(routes, `POST /planet/update?id=${id}`, {
+    ...ENTRY,
+    title: 'New',
+    file: biggerFile.toString('base64'),
+    ownerKey,
+  });
+  const project = await call(routes, `GET /planet/project?id=${id}`);
+
+  expect(reply).toEqual({ status: 507, body: { error: 'planet-full' } });
+  expect(project.body).toMatchObject({ title: 'My song' });
+});
+
+test('an update counts the room its old version frees', async () => {
+  const routes = startPlanet({ PLANET_MAX_BYTES: '60' });
+  const { id, ownerKey } = await publish(routes);
+
+  const reply = await call(routes, `POST /planet/update?id=${id}`, { ...ENTRY, ownerKey });
+
+  expect(reply.status).toBe(200);
 });
 
 test('the owner key deletes the project', async () => {

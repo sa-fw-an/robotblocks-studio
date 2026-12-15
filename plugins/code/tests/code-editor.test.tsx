@@ -108,3 +108,17 @@ test('Make blocks with the code unchanged changes nothing and adds no undo step'
   expect(record.applied).toEqual([]);
   expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
 });
+
+test('Replace the blocks anyway matches stack2 to the second stack the code was written from', async () => {
+  const twoClears = makeProject({ b1: { name: 'turtle.clear' }, b2: { name: 'turtle.clear' } }, [
+    'b1',
+    'b2',
+  ]);
+  const { record, changeProject } = await showCode(twoClears);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+  await changeProject(makeProject({ b2: { name: 'turtle.clear' } }, ['b2']));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Replace the blocks anyway' }));
+
+  expect(record.applied[0]?.focus).toEqual(['code1', 'b2']);
+});

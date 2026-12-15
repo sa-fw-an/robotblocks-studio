@@ -6,6 +6,7 @@ import { SERVER, startAi } from './stand-ins';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 async function aiApi(check?: Parameters<typeof startAi>[0]) {
@@ -74,4 +75,15 @@ test('an AI account with no credit left gets its own words, not busy', async () 
     isAnswered: false,
     words: 'words for ai.problems.noCredit',
   });
+});
+
+test('askAi waits longer than the server can take: two model asks of 60 seconds each', async () => {
+  const SERVER_WORST_CASE_MS = 2 * 60_000;
+  const timeout = vi.spyOn(AbortSignal, 'timeout');
+  serverAnswers({ answer: 'Hi' });
+  const api = await aiApi();
+
+  await askAi(api, '/ai/debug', {});
+
+  expect(timeout.mock.calls[0]?.[0]).toBeGreaterThan(SERVER_WORST_CASE_MS);
 });

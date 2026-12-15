@@ -216,8 +216,8 @@ test('a JSON POST from an allowed page runs', async () => {
   expect(response.status).toBe(200);
 });
 
-test("X-Forwarded-For is the caller's address only when the server trusts a proxy", async () => {
-  const forwarded = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' };
+test("the last X-Forwarded-For address is the caller's only when the server trusts a proxy", async () => {
+  const forwarded = { 'x-forwarded-for': '203.0.113.7' };
   const { address: trusting } = await startOnFreePort({ TRUST_PROXY: 'yes' }, [WHO]);
   const { address: plain } = await startOnFreePort({}, [WHO]);
 
@@ -226,4 +226,14 @@ test("X-Forwarded-For is the caller's address only when the server trusts a prox
 
   expect(await viaProxy.json()).toBe('203.0.113.7');
   expect(await direct.json()).not.toBe('203.0.113.7');
+});
+
+test('a caller cannot fake its address by writing its own X-Forwarded-For before the proxy', async () => {
+  const { address } = await startOnFreePort({ TRUST_PROXY: 'yes' }, [WHO]);
+
+  const response = await fetch(`${address}/who`, {
+    headers: { 'x-forwarded-for': '198.51.100.1, 203.0.113.7' },
+  });
+
+  expect(await response.json()).toBe('203.0.113.7');
 });

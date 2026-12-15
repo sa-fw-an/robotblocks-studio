@@ -37,13 +37,13 @@ async function runHandler(handler: Handler, request: RouteRequest): Promise<Repl
   }
 }
 
-// The caller's network address. A proxy puts the caller's own first in X-Forwarded-For; that header is
-// trusted only when TRUST_PROXY says a proxy is there, since any caller can write it.
+// The caller's network address. A proxy adds the address it saw to the end of X-Forwarded-For, and a
+// caller can write anything before it, so only the last one is trusted, and only when TRUST_PROXY says so.
 function callerAddressOf(request: IncomingMessage, trustsProxy: boolean): string {
   const forwarded = request.headers['x-forwarded-for'];
-  const firstForwarded =
-    typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined;
-  if (trustsProxy && firstForwarded !== undefined && firstForwarded !== '') return firstForwarded;
+  const lastForwarded =
+    typeof forwarded === 'string' ? forwarded.split(',').at(-1)?.trim() : undefined;
+  if (trustsProxy && lastForwarded !== undefined && lastForwarded !== '') return lastForwarded;
   // A closed connection has no address; it gets no answer anyway.
   return request.socket.remoteAddress ?? '';
 }
