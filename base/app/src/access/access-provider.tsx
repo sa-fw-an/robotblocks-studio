@@ -1,13 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
-import { useState, useSyncExternalStore } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import type { Project } from '@rbs/plugin-api';
-import type { ProjectSource } from '../project-source';
 import { makeAccessState, makeMoveStore } from './access-state';
 import type { AccessParts, AccessState, MoveStore } from './access-state';
 import { findFirstBlock } from './block-tree';
 import type { Focus } from './block-tree';
 import { fillWords } from '../window/language-files';
+import { useProject } from '../window/use-project';
 import { cancelMove } from './move-mode';
 
 /** What the keyboard hooks read from the `AccessProvider`. */
@@ -35,12 +33,6 @@ function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
     // Step labels are text keys, like `editor.steps.move`.
     parts.announcer.announce(fillWords(words, { label: parts.findText(label) }));
   });
-}
-
-function useProject(source: ProjectSource): Project {
-  const subscribe = useCallback((listener: () => void) => source.subscribe(listener), [source]);
-  const read = useCallback(() => source.read(), [source]);
-  return useSyncExternalStore(subscribe, read);
 }
 
 /** Gives the workspace its keyboard and screen-reader layer. Wrap the drawn workspace in it once. */
