@@ -1,4 +1,4 @@
-import type { Fraction, HeadlessRender, Project } from '@rbs/plugin-api';
+import type { ExportCtx, Fraction, Project } from '@rbs/plugin-api';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
@@ -138,8 +138,8 @@ export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart;
 
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
-  /** Turns the `music.notePlayed` messages of a render of this project into a score, for an exporter. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. */
-  read(project: Project, render: HeadlessRender): Score;
+  /** Renders the project for an exporter, cutting a `forever` at 10 minutes, and turns its `music.notePlayed` messages into a score. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. Undefined, after a warning that there is nothing to save, when no note played. */
+  read(project: Project, ctx: Pick<ExportCtx, 'render'>): Promise<Score | undefined>;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
