@@ -6,7 +6,7 @@ import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
 import type { SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
 const TICK_SECONDS = 0.025;
@@ -63,11 +63,12 @@ function withoutReplaced(entries: CatalogEntry[], extraPlugins: CatalogEntry[]):
 }
 
 // Settings from outside the project: the preset's, grouped by owner, and the user's, by full name.
-// `assets` stands in for the files this browser keeps; by default it keeps none.
+// `assets` and `toolWindows` stand in for this browser's files and the App's tool windows; by default there are none.
 type TestSettings = {
   presetSettings?: Record<string, PlainObject>;
   userValues?: Record<string, PlainValue>;
   assets?: Base['assets'];
+  toolWindows?: typeof NO_TOOL_WINDOWS;
 };
 
 // The real Kernel, Program and Engine, with the real plugins but a quiet sound, on the test clock.
@@ -79,6 +80,7 @@ export async function startTestBase(
   const clock = createTestClock();
   const errors: Error[] = [];
   const notified: string[] = [];
+  const toolWindows = settings.toolWindows ?? NO_TOOL_WINDOWS;
   const base = await startBase({
     catalog: [...withoutReplaced(testCatalog, extraPlugins), ...extraPlugins],
     chosen,
@@ -90,6 +92,8 @@ export async function startTestBase(
     announce: () => undefined,
     notify: (notification) => notified.push(notification.words),
     assets: settings.assets ?? NO_ASSETS,
+    openTool: toolWindows.openTool,
+    showBlock: toolWindows.showBlock,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors, notified };

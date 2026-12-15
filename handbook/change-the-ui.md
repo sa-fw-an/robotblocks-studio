@@ -45,6 +45,8 @@ To keep work in this browser after the window closes, use `toolWindow`:
   `plugins/arpeggio/saved-marks.ts`.
   Call `saveWork` only after the user changes something, never when the window opens, so
   opening many tool blocks can't push out real work. See `plugins/arpeggio/use-arpeggio.ts`.
+  You may call it on every click: the window writes the newest work at most once a second, and
+  at once when it closes or the page hides.
 - `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
 
 Neither is ever kept in the project.
