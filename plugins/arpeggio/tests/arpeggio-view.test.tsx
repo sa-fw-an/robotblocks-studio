@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { ProjectSlotValue } from '@rbs/plugin-api';
-import type { FoundBlock, NewBlock } from '../../tools/services';
+import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock } from '../../tools/services';
 import { movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showArpeggio, TEMPO } from './show-arpeggio';
 

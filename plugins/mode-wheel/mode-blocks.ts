@@ -1,4 +1,4 @@
-import type { NewBlock } from '../tools/services';
+import type { NewBlock } from '@rbs/plugin-api';
 import type { ModeSteps } from './mode-pattern';
 
 // The wheel's words for the 12 steps from the tonic, in solfège like the app's default pitch names.

@@ -1,7 +1,7 @@
 import { fractionToText, makeFraction } from '@rbs/plugin-api';
-import type { PluginApi, ProjectSlotValue } from '@rbs/plugin-api';
+import type { BlockId, NewBlock, PluginApi, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { ToolsService } from '../tools/services';
 import type { GridNote } from './grid-notes';
 
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }`. */
@@ -71,9 +71,9 @@ export function spellPitches(
 /** Writes a "bricks" action holding the grid's note blocks, in one edit step, so one undo takes it back. */
 export function saveNotes(
   api: PluginApi,
-  notes: readonly GridNote[],
+  { notes, columnCount }: { notes: readonly GridNote[]; columnCount: number },
   pitches: readonly Pitch[],
-  columnCount: number,
+  toolBlock: BlockId | undefined,
 ): void {
   const tools = api.services.get<ToolsService>('tools');
   const reader = api.services.get<MusicPitchesService>('music.pitches');
@@ -81,6 +81,6 @@ export function saveNotes(
   const blocks = [tiedNoteBlocks(notes, spelled, columnCount)];
   const word = api.text.find('actionName');
   api.program.apply(
-    tools.addActionStep(api.program.read(), word, blocks, 'lego-scanner.steps.save'),
+    tools.addActionStep(api.program.read(), { word, blocks }, 'lego-scanner.steps.save', toolBlock),
   );
 }

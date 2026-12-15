@@ -12,15 +12,18 @@ Nothing.
 - `tools` (`ToolsService` in `services.ts`), for tool plugins that want it:
   - `listSetup(project, toolBlock)`: the blocks in a tool block's mouth, top to bottom, with the
     blocks inside them, so a tool can read its setup.
-  - `addStackStep(project, blocks, label)`: one edit step that adds the blocks as one new stack,
-    right of the other stacks, with fresh ids like `tool1`. One tool action is one undo. A
-    `NewBlock` may hold blocks in its mouths (`inside`) and Value blocks plugged into its slots
-    (`plugged`), like a `logic.times` in a `music.hertz` block's `hz`.
-  - `addStacksStep(project, stacks, label)`: the same for several stacks at once, side by side,
-    left to right in the order given, so one undo takes them all back, like a MIDI file's parts.
-  - `addActionStep(project, word, blocks, label)`: one edit step that adds a `logic.action`
-    holding the blocks, as a new stack: a tool's "save as action". It is named the word, or the
-    word with the first free number, like `stair1`, so no two actions share a name.
+  - `addStackStep(project, blocks, label, toolBlock)`: one edit step that adds the blocks as one
+    new stack, with fresh ids like `tool1`. One tool action is one undo. With the tool block the
+    tool was opened from, the stack goes beside it; without one, right of the other stacks. The
+    blocks are `NewBlock`s from `@rbs/plugin-api`, written by its `newStacksStep`: a `NewBlock`
+    may hold blocks in its mouths (`inside`) and Value blocks plugged into its slots (`plugged`),
+    like a `logic.times` in a `music.hertz` block's `hz`.
+  - `addStacksStep(project, stacks, label, toolBlock)`: the same for several stacks at once, side
+    by side, left to right in the order given, so one undo takes them all back, like a MIDI
+    file's parts.
+  - `addActionStep(project, { word, blocks }, label, toolBlock)`: one edit step that adds a
+    `logic.action` holding the blocks, as a new stack: a tool's "save as action". It is named the
+    word, or the word with the first free number, like `stair1`, so no two actions share a name.
 
 ## Messages it sends
 

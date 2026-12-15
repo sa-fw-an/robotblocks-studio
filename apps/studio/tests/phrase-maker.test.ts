@@ -4,7 +4,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { splitColumn } from '../../../plugins/phrase-maker/grid';
 import type { Grid } from '../../../plugins/phrase-maker/grid';
-import { makeSaveStep, placeBeside } from '../../../plugins/phrase-maker/write-blocks';
+import { makeSaveStep } from '../../../plugins/phrase-maker/write-blocks';
 import { openProject, printedLines, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
@@ -66,7 +66,7 @@ async function startWithPhraseMaker(): Promise<TestBase> {
 
 function savePhrase(base: TestBase, grid: Grid = MELODY): void {
   const project = base.program.read();
-  base.program.apply(makeSaveStep(project, grid, 'action', placeBeside(project, 't1')));
+  base.program.apply(makeSaveStep(project, grid, 'action', 't1'));
 }
 
 // Each note as [pitches, drums, note value].

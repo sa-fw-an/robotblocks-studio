@@ -1,7 +1,6 @@
 import type { EditStep, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { addActionStep } from '../action-step';
-import { addStacksStep, addStackStep } from '../new-stack';
+import { addActionStep, addStacksStep, addStackStep } from '../new-stack';
 import { listSetup } from '../setup-blocks';
 
 function makeProject(): Project {
@@ -94,7 +93,11 @@ function actionName(step: EditStep): unknown {
 }
 
 test('a saved action is one step: an action holding the blocks, as a new stack', () => {
-  const step = addActionStep(makeProject(), 'stair', [{ name: 'music.rest' }], 'tool.save');
+  const step = addActionStep(
+    makeProject(),
+    { word: 'stair', blocks: [{ name: 'music.rest' }] },
+    'tool.save',
+  );
 
   expect(step.changes).toEqual([
     { kind: 'addBlock', id: 'tool3', block: { name: 'music.rest' } },
@@ -112,8 +115,12 @@ test('a saved action takes the word, or the word with the first free number', ()
   project.blocks.a1 = { name: 'logic.action', slots: { name: 'Stair' } };
   project.blocks.a2 = { name: 'logic.action', slots: { name: 'stair1' } };
 
-  expect(actionName(addActionStep(project, 'stair', [], 'tool.save'))).toBe('stair2');
-  expect(actionName(addActionStep(project, 'arpeggio', [], 'tool.save'))).toBe('arpeggio');
+  expect(actionName(addActionStep(project, { word: 'stair', blocks: [] }, 'tool.save'))).toBe(
+    'stair2',
+  );
+  expect(actionName(addActionStep(project, { word: 'arpeggio', blocks: [] }, 'tool.save'))).toBe(
+    'arpeggio',
+  );
 });
 
 test('several written stacks are one edit step, side by side from left to right', () => {
