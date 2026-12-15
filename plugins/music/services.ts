@@ -48,6 +48,20 @@ export type MusicTempoService = {
   projectTempo(): number;
 };
 
+/** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key and the hertz of A4. */
+export type StartingMusic = {
+  tempo: number;
+  meter: { beatsPerBar: number; beatValue: Fraction };
+  key: { tonic: string; mode: string };
+  a4: number;
+};
+
+/** The `music.settings` service: the project's starting music settings, so sheet music and exports start where Play starts. */
+export type MusicSettingsService = {
+  /** The project's settings, else the preset's, else music's defaults, each checked as music checks it. */
+  startingMusic(): StartingMusic;
+};
+
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
@@ -92,6 +106,10 @@ export type MusicModesService = {
 
 /** The `music.tuning` service: what a tool reads and changes of the project's temperaments. */
 export type MusicTuningService = {
+  /** Music's temperament names, in the order `set-temperament` lists them, the custom one last. */
+  temperamentNames(): readonly string[];
+  /** A built-in temperament's step ratios as fractions, like `3/2`, when every step is one: just and Pythagorean. Undefined for the others. */
+  writtenRatiosOf(name: string): readonly string[] | undefined;
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;
   /** The custom temperament as people write it. */

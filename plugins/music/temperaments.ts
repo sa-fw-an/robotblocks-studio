@@ -1,4 +1,4 @@
-import { fractionToNumber, readFraction } from '@rbs/plugin-api';
+import { exactFraction, fractionToNumber, readFraction } from '@rbs/plugin-api';
 import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { Temperament } from './pitch-hertz';
 import { FIFTH_SEMITONES, OCTAVE_RATIO, SEMITONES_PER_OCTAVE, withinOctave } from './scales';
@@ -70,8 +70,22 @@ function readCustomOctave(text: string): number | undefined {
   return ratio !== undefined && ratio > 1 ? ratio : undefined;
 }
 
+// Every pitch reads the custom temperament, so the last list read is kept until its text changes.
+let lastRead: { custom: CustomTemperamentText; ratios: readonly number[] | undefined } | undefined;
+
 /** Reads a custom list of ratios. People type it, so it is checked here: 1/1 first, each ratio bigger than the last, all below the custom octave. */
-export function readCustomRatios(custom: CustomTemperamentText): number[] | undefined {
+export function readCustomRatios(custom: CustomTemperamentText): readonly number[] | undefined {
+  if (lastRead !== undefined && isSameText(lastRead.custom, custom)) return lastRead.ratios;
+  const ratios = checkCustomRatios(custom);
+  lastRead = { custom, ratios };
+  return ratios;
+}
+
+function isSameText(first: CustomTemperamentText, second: CustomTemperamentText): boolean {
+  return first.ratios === second.ratios && first.octave === second.octave;
+}
+
+function checkCustomRatios(custom: CustomTemperamentText): number[] | undefined {
   const octave = readCustomOctave(custom.octave);
   if (octave === undefined) return undefined;
   const words = custom.ratios.trim().split(/[\s,]+/);
@@ -87,6 +101,17 @@ export function ratiosOf(
 ): readonly number[] | undefined {
   if (name === CUSTOM_TEMPERAMENT) return readCustomRatios(custom);
   return BUILT_IN_RATIOS[name];
+}
+
+/** A built-in temperament's step ratios as fractions, like `3/2`, when every step is one. Undefined when any step isn't. */
+export function writtenRatiosOf(name: string): string[] | undefined {
+  const written: string[] = [];
+  for (const ratio of BUILT_IN_RATIOS[name] ?? []) {
+    const fraction = exactFraction(ratio);
+    if (fraction === undefined) return undefined;
+    written.push(`${fraction.top}/${fraction.bottom}`);
+  }
+  return written.length === 0 ? undefined : written;
 }
 
 /** The ratio a temperament repeats at: the custom octave for the custom one, else 2/1. */

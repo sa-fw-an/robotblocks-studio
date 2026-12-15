@@ -147,7 +147,7 @@ test('an example that fails to open says so through the announcer, and its dialo
   const failing = {
     title: 'Swim',
     hasMissingBlocks: false,
-    read: () => Promise.reject(new Error('offline')),
+    read: () => Promise.reject(new TypeError('Failed to fetch')),
     readAssetFile: () => Promise.resolve(undefined),
   };
   const { announcer } = await showWindow({ examples: [failing] });
@@ -160,6 +160,28 @@ test('an example that fails to open says so through the announcer, and its dialo
   expect(await within(dialog).findByText(problem)).toBeTruthy();
   expect(announcer.read().assertive).toBe(problem);
   expect(within(dialog).getByRole('button', { name: 'Swim' }).hasAttribute('disabled')).toBe(false);
+});
+
+test('an example that fails with a bug reports the error instead of blaming the connection', async () => {
+  const broken = {
+    title: 'Swim',
+    hasMissingBlocks: false,
+    read: () => Promise.reject(new Error('a bug')),
+    readAssetFile: () => Promise.resolve(undefined),
+  };
+  const reported: unknown[] = [];
+  window.reportError = (error) => reported.push(error);
+  const { announcer } = await showWindow({ examples: [broken] });
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+  fireEvent.click(
+    within(screen.getByRole('dialog', { name: 'Examples' })).getByRole('button', { name: 'Swim' }),
+  );
+
+  await waitFor(() => {
+    expect(reported).toHaveLength(1);
+  });
+  expect(announcer.read().assertive).toBe('');
 });
 
 test('clicking an example twice opens only one copy', async () => {

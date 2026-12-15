@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { act, cleanup, fireEvent } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import { autoScrollStep, scrollWhileDragging } from '../src/editor/auto-scroll';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
@@ -70,4 +70,25 @@ test('a drag that comes in across an edge, as from the palette, does not pan unt
   scrollWhileDragging(mounted.editor, state);
 
   expect(camera().x).toBe(before);
+});
+
+// Waits for the browser to draw a few screen frames.
+async function waitFrames(count: number): Promise<void> {
+  for (let drawn = 0; drawn < count; drawn += 1) {
+    await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+  }
+}
+
+test('with no drag on, the auto-scroll does no work on each screen frame', async () => {
+  const mounted = await mountEditor(
+    makeToyProject({ b1: { name: 'toy.repeat', slots: { times: 4 } } }, [
+      { top: 'b1', x: 100, y: 100 },
+    ]),
+  );
+  // Each frame of the auto-scroll starts by reading the drag.
+  const readsDrag = vi.spyOn(mounted.editor.workspace, 'getState');
+
+  await waitFrames(3);
+
+  expect(readsDrag).not.toHaveBeenCalled();
 });

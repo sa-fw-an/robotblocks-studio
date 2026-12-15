@@ -66,6 +66,8 @@ The project is plain data. Nothing writes to it directly. Every change is an **e
 api.program.apply({ kind: 'setSlot', id, slot: 'steps', before: 100, after: 50 });
 ```
 
+A step is all or nothing. It is refused if it breaks a rule, for example a slot value of the wrong kind (words in a number slot), so the next open never has to reset it.
+
 ## Time
 
 A program runs on **run time**: seconds counted by the engine, not by the page. Blocks wait with `ctx.wait(seconds)`. They never use `setTimeout`, `setInterval` or `Date.now()`. That way Pause, Step and export all stay in step with the sound.

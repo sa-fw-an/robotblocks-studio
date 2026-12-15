@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import type { Registry } from '@rbs/kernel';
@@ -16,6 +16,7 @@ import { PickerPanel } from './picker-panel';
 import type { ScreenBox } from './picker-place';
 import { PickerWordsContext } from './picker-words';
 import { Wheel } from './wheel';
+import { useProject } from '../window/use-project';
 
 type PickerHostProps = {
   view: EditorViewStore;
@@ -105,8 +106,7 @@ function OpenPicker(props: OpenPickerProps) {
 /** Shows the picker for the slot in the editor view's `openPicker`, next to that slot. One at a time. */
 export function PickerHost({ view, source, registry, ...host }: PickerHostProps) {
   const place = useStore(view, (state) => state.openPicker);
-  const subscribe = useCallback((listener: () => void) => source.subscribe(listener), [source]);
-  const project = useSyncExternalStore(subscribe, () => source.read());
+  const project = useProject(source);
   const openSlot = place === undefined ? undefined : findOpenSlot(project, registry, place);
   const slotType = openSlot?.definition.type;
   const Picker = useMemo(

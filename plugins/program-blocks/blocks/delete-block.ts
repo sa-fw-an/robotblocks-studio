@@ -1,12 +1,6 @@
-import { defineBlock } from '@rbs/plugin-api';
+import { defineBlock, findParentLink } from '@rbs/plugin-api';
 import type { BlockCtx, Change, Project } from '@rbs/plugin-api';
-import {
-  BLOCK_SLOTS,
-  findParentLink,
-  listBlocksFrom,
-  readBlock,
-  stackIndexOf,
-} from '../project-blocks';
+import { BLOCK_SLOTS, listBlocksFrom, readBlock, stackIndexOf } from '../project-blocks';
 
 // First the block lets go of where it hangs, then it and everything below it go.
 function unhookChange(ctx: BlockCtx, project: Project, block: string): Change {

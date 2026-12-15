@@ -1,7 +1,7 @@
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { BlockDefinition, SlotDefinitions } from '@rbs/plugin-api';
-import { makeCodeShapes } from '../code-shapes';
+import { codeShapesOf } from '../code-shapes';
 import type { CodeShapes } from '../code-shapes';
 
 // The code plugin may not import other plugins' blocks, so these stand in for the ones the tests
@@ -56,11 +56,17 @@ const LOGIC: BlockDefinition[] = [
   holder('while', TEST, ['do']),
   command('wait', { seconds: { type: 'number', default: 1 } }),
   command('print', { value: { type: 'anything', default: 'hello' } }),
+  command('comment', { text: { type: 'text', default: '' } }),
   command('change-by', { ...BOX, by: { type: 'fraction', default: 1 } }),
   value('get', BOX),
   value('number', { value: { type: 'number', default: 100 } }, true),
   value('plus', twoSlots('anything', 1)),
+  value('minus', twoSlots('number', 0)),
+  value('times', twoSlots('number', 0)),
   value('less', twoSlots('number', 0)),
+  value('equal', twoSlots('anything', 0)),
+  value('and', twoSlots('yes-no', false)),
+  value('or', twoSlots('yes-no', false)),
   value('not', { value: { type: 'yes-no', default: false } }),
   value('random', { from: { type: 'number', default: 1 }, to: { type: 'number', default: 10 } }),
 ];
@@ -91,15 +97,19 @@ export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, b
   load: () => Promise.resolve({ blocks }),
 }));
 
-/** The code shapes of the test blocks, as the Code tool makes them from `api.blocks`. */
+/** The code shapes of these blocks, by full name, as the Code tool makes them from `api.blocks`. */
+export function shapesOf(definitions: ReadonlyMap<string, BlockDefinition>): CodeShapes {
+  const list = [...definitions].map(([name, definition]) => ({ name, definition }));
+  return codeShapesOf({ list: () => list });
+}
+
+/** The code shapes of the test blocks. */
 export function testShapes(): CodeShapes {
-  const definitions = new Map<string, BlockDefinition>(
-    Object.entries(OWNERS).flatMap(([owner, blocks]) =>
-      blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
+  return shapesOf(
+    new Map(
+      Object.entries(OWNERS).flatMap(([owner, blocks]) =>
+        blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
+      ),
     ),
   );
-  return makeCodeShapes({
-    find: (fullName) => definitions.get(fullName),
-    list: () => [...definitions.keys()],
-  });
 }

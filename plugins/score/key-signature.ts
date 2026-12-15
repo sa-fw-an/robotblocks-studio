@@ -1,4 +1,3 @@
-import type { Project } from '@rbs/plugin-api';
 import type { ScoreKey } from './services';
 import { readPitchName } from './spell-pitch';
 
@@ -55,12 +54,4 @@ export function keySignature(tonicName: string, modeName: string): ScoreKey {
   // Past seven signs, write the key that sounds the same: A flat major for G sharp major.
   const turn = FIFTHS_IN_CIRCLE * Math.sign(fifths);
   return { tonic: tonicAtFifths(tonicFifths - turn), mode, fifths: fifths - turn };
-}
-
-/** The project's key settings, which a thread uses until a `set-key` block runs. */
-export function keyOfSettings(project: Pick<Project, 'settings'>): ScoreKey {
-  const settings = project.settings.music ?? {};
-  const key = typeof settings.key === 'string' ? settings.key : 'C';
-  const mode = typeof settings.mode === 'string' ? settings.mode : 'major';
-  return keySignature(key, mode);
 }

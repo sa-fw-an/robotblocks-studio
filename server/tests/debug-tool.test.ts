@@ -30,3 +30,10 @@ test('the hint is replied as it is', () => {
     body: { answer: 'Look at repeat.' },
   });
 });
+
+test('spaces around a question do not count toward its length', () => {
+  const question = `  ${'x'.repeat(500)}  `;
+  const request = debugTool.toRequest({ outline: '', error: '', question });
+
+  expect(request?.messages[0]?.text.endsWith(`My question: ${'x'.repeat(500)}`)).toBe(true);
+});

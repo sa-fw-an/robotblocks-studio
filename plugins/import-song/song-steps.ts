@@ -1,10 +1,6 @@
-import { fractionToText, makeFraction } from '@rbs/plugin-api';
+import { fractionToText, greatestCommonDivisor, makeFraction } from '@rbs/plugin-api';
 import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
 import type { ImportedSong } from './services';
-
-function greatestCommonDivisor(first: number, second: number): number {
-  return second === 0 ? first : greatestCommonDivisor(second, first % second);
-}
 
 function leastCommonMultiple(first: number, second: number): number {
   return (first / greatestCommonDivisor(first, second)) * second;

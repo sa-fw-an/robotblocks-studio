@@ -1,18 +1,18 @@
 import { expect, test } from 'vitest';
-import { loadUserSettings } from '../src/window/user-settings';
+import { keepUserSettings } from '../src/window/user-settings';
 import { makeFakeStorage } from './window-fakes';
 
-test('the stored user settings are read once at the start', async () => {
+test('the settings read at the start are kept', async () => {
   const { storage } = makeFakeStorage({ 'app.theme': 'dark' });
 
-  const settings = await loadUserSettings(storage);
+  const settings = keepUserSettings(storage, await storage.readUserSettings());
 
   expect(settings.read()).toEqual({ 'app.theme': 'dark' });
 });
 
 test('a change shows at once, tells listeners and is written to storage', async () => {
   const { storage, written } = makeFakeStorage();
-  const settings = await loadUserSettings(storage);
+  const settings = keepUserSettings(storage, {});
   let heard = 0;
   settings.subscribe(() => heard++);
 
@@ -25,7 +25,7 @@ test('a change shows at once, tells listeners and is written to storage', async 
 
 test('a listener that stopped listening hears nothing', async () => {
   const { storage } = makeFakeStorage();
-  const settings = await loadUserSettings(storage);
+  const settings = keepUserSettings(storage, {});
   let heard = 0;
   const stopListening = settings.subscribe(() => heard++);
 
