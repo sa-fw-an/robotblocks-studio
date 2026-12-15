@@ -11,7 +11,7 @@ function blockWithDefaults(
   id: BlockId,
   blocks: Record<BlockId, ProjectBlock>,
 ) {
-  const shape = shapes.get(name);
+  const shape = shapes.byName.get(name);
   const block: ProjectBlock = { name };
   if (shape === undefined) return block;
   if (shape.slots.length > 0) {
@@ -28,10 +28,10 @@ function blockWithDefaults(
 /** A project with one stack for each block in `shapes`, its slots saved with their defaults; a value block sits in a print. */
 export function everyShapeProject(shapes: CodeShapes): Project {
   const blocks: Record<BlockId, ProjectBlock> = {};
-  const tops = [...shapes.keys()].map((name, index) => {
+  const tops = [...shapes.byName.keys()].map((name, index) => {
     const id = `b${String(index)}`;
     blocks[id] = blockWithDefaults(shapes, name, id, blocks);
-    if (shapes.get(name)?.form !== 'value') return id;
+    if (shapes.byName.get(name)?.form !== 'value') return id;
     blocks[`${id}-print`] = { name: 'logic.print', slots: { value: { block: id } } };
     return `${id}-print`;
   });
