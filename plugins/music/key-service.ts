@@ -1,4 +1,4 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
 import { modeOffsets } from './modes';
 import { C4_SEMITONE, pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -25,12 +25,25 @@ function letterInProjectKey(api: PluginApi, semitones: number): PitchValue {
 }
 
 // The twelve names of octave 4 as a tool shows them: they change only when the spelling does.
-function spellingNow(api: PluginApi): string {
+function twelveNames(api: PluginApi): string {
   const octave = Array.from(
     { length: SEMITONES_PER_OCTAVE },
     (_unused, step) => C4_SEMITONE + step,
   );
   return octave.map((semitones) => pitchWords(api, semitones)).join(' ');
+}
+
+// Each tool row asks on every draw, so the names are worked out again only when the project or the pitch-names setting changes.
+function makeSpellingNow(api: PluginApi): () => string {
+  let last: { project: Project; style: string; names: string } | undefined;
+  return () => {
+    const project = api.program.read();
+    const style = api.settings.read(PITCH_NAMES_SETTING);
+    if (last?.project !== project || last.style !== style) {
+      last = { project, style, names: twelveNames(api) };
+    }
+    return last.names;
+  };
 }
 
 function pitchWords(api: PluginApi, semitones: number): string {
@@ -73,6 +86,6 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
       return pitchWords(api, semitones);
     },
     listenToKeyChanges: listenToProjectChanges(api),
-    spellingNow: () => spellingNow(api),
+    spellingNow: makeSpellingNow(api),
   };
 }

@@ -7,6 +7,7 @@ import {
   fractionFromNumber,
   fractionToNumber,
   fractionToText,
+  greatestCommonDivisor,
   isFraction,
   makeFraction,
   multiplyFractions,
@@ -132,4 +133,10 @@ test('compareFractions sorts fractions from smallest to largest', () => {
   const sorted = fractions.toSorted(compareFractions);
 
   expect(sorted.map(fractionToText)).toEqual(['-1/2', '1/8', '3/4']);
+});
+
+test('the greatest common divisor of 8 and 12 is 4, and of a number and 0 is the number', () => {
+  expect(greatestCommonDivisor(8, 12)).toBe(4);
+  expect(greatestCommonDivisor(-8, 12)).toBe(4);
+  expect(greatestCommonDivisor(7, 0)).toBe(7);
 });

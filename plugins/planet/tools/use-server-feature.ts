@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
 
-/** Whether Planet can be used: still asking, off with words that say why, or on at a server address. */
-export type Connection =
-  { kind: 'checking' } | { kind: 'off'; words: string } | { kind: 'on'; address: string };
+/** Whether Planet can be used: still asking, off with words that say why, or on. */
+export type Connection = { kind: 'checking' } | { kind: 'off'; words: string } | { kind: 'on' };
 
 /** Asks the server once whether Planet is on, and again each time `checkAgain` is called. */
 export function useServerFeature(api: PluginApi): {
@@ -18,7 +17,7 @@ export function useServerFeature(api: PluginApi): {
     const serverCheck = api.services.get<ServerCheckService>('server-check');
     void serverCheck.checkFeature('planet').then((check) => {
       if (!isShown) return;
-      if (check.isOn) setConnection({ kind: 'on', address: check.address });
+      if (check.isOn) setConnection({ kind: 'on' });
       else setConnection({ kind: 'off', words: serverCheck.whyOff(check.reason) });
     });
     return () => {

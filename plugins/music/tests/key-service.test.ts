@@ -179,3 +179,18 @@ test('an open tool hears each project change, and the spelling text follows the 
   expect(heard).toHaveLength(1);
   expect(heard[0]).toContain('B♭ 4');
 });
+
+test('the spelling text is worked out again only when the project changes', () => {
+  const settings = { key: 'C', mode: 'major', 'pitch-names': 'letters' };
+  const { api } = makeFakeApi({ settings });
+  const service = makeKeyService(api);
+  const inC = service.spellingNow();
+
+  settings.key = 'F';
+  const sameProject = service.spellingNow();
+  const project = { ...api.program.read() };
+  api.program.read = () => project;
+
+  expect(sameProject).toBe(inC);
+  expect(service.spellingNow()).toContain('B♭ 4');
+});

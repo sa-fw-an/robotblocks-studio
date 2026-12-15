@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
+import type { ServerCheckService } from '../../server-check/services';
 import type { PublishForm } from '../planet-actions';
 import { readMemory } from '../planet-memory';
 import type { MyProject, PlanetMemory } from '../planet-memory';
@@ -15,7 +16,7 @@ import type { NamedProject, TaskParts } from './planet-tasks';
 
 /** Planet's window state and what its buttons do. Each action says how it went in `message`. */
 export type Planet = {
-  address: string;
+  server: ServerCheckService;
   memory: PlanetMemory;
   message: string;
   isBusy: boolean;
@@ -62,12 +63,13 @@ function useTaskRunner({ api }: ToolProps) {
 }
 
 /** Planet's state for one window, with what this browser keeps: its own projects' owner keys and the last remix. */
-export function usePlanet(props: ToolProps, address: string): Planet {
+export function usePlanet(props: ToolProps): Planet {
   const { memory, latest, remember } = useMemory(props);
   const { message, isBusy, say, run } = useTaskRunner(props);
-  const parts: TaskParts = { api: props.api, address, memory: latest, remember };
+  const server = props.api.services.get<ServerCheckService>('server-check');
+  const parts: TaskParts = { api: props.api, server, memory: latest, remember };
   return {
-    address,
+    server,
     memory,
     message,
     isBusy,
