@@ -32,7 +32,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `PORT` | The port. Default 8787. |
 | `HOST` | Who can reach the server. Default `127.0.0.1`: this computer only. `0.0.0.0` lets other computers on the network in. |
 | `ALLOWED_ORIGINS` | The app pages allowed to call the server, split by commas. Default: the dev app and the preview. |
-| `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the first one in the proxy's `X-Forwarded-For` header. Default: off. |
+| `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the last one in the `X-Forwarded-For` header, the one the proxy adds. A caller can write the ones before it, so they are never used. Default: off. |
 | others | Each feature reads its own, like `AI_MODEL`. |
 
 ## Files
