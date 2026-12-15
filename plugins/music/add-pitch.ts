@@ -5,7 +5,7 @@ import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz'
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { pitchNumberOf } from './pitch-numbers';
+import { customStepsPerOctave, pitchNumberOf, semitoneOfNumber } from './pitch-numbers';
 import { pitchShiftOf } from './pitch-shift';
 import {
   alterPitch,
@@ -182,6 +182,17 @@ function addChangedPitch(target: PitchTarget, pitch: PitchValue) {
   addIntervals(target, pitch);
 }
 
+// Inside define-mode a custom temperament counts semitones, as pitch-number does there, not its own steps.
+function modeNumberOf(
+  pitch: PitchValue,
+  semitone: number,
+  thread: MusicThreadMemory,
+  tuning: Tuning,
+): number {
+  if (customStepsPerOctave(tuning) === undefined) return pitchNumberOf(pitch, thread, tuning);
+  return semitone - semitoneOfNumber(0, thread, tuning);
+}
+
 // A block adds through its own player, so each sound knows the block that gave it.
 function targetOf(player: Player, note: NoteBeingBuilt): PitchTarget {
   const thread = player.ctx.memory(musicMemory);
@@ -198,7 +209,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
   const target = { ...plainTarget, ratio: plainTarget.ratio * ratioOfPart(moved.partSemitones) };
   const semitone = semitoneOf(changed, tuning);
   if (thread.definingMode !== null && semitone !== undefined) {
-    thread.definingMode.push(pitchNumberOf(changed, thread, tuning));
+    thread.definingMode.push(modeNumberOf(changed, semitone, thread, tuning));
     return;
   }
   if (mapToDrum(thread, semitone)) return;
