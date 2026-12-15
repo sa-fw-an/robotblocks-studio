@@ -1,11 +1,6 @@
-import { mouthsOf } from '@rbs/plugin-api';
+import { mouthsOf, pluginOfName } from '@rbs/plugin-api';
 import type { BlockDefinition, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { ProgramSetup } from './program-setup';
-
-export function pluginNameOf(fullName: string): string {
-  const dot = fullName.indexOf('.');
-  return dot === -1 ? fullName : fullName.slice(0, dot);
-}
 
 // A plugin whose upgrade failed keeps its old saved version, so its blocks stay placeholders.
 function isPluginUpToDate(project: Project, pluginName: string, setup: ProgramSetup): boolean {
@@ -23,7 +18,7 @@ export function findDefinition(
 ): BlockDefinition | undefined {
   const definition = setup.findBlock(block.name);
   if (definition === undefined) return undefined;
-  if (!isPluginUpToDate(project, pluginNameOf(block.name), setup)) return undefined;
+  if (!isPluginUpToDate(project, pluginOfName(block.name), setup)) return undefined;
 
   const mouths = mouthsOf(definition);
   const hasUnknownMouth = Object.keys(block.inside ?? {}).some((mouth) => !mouths.includes(mouth));

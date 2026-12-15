@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import type { Registry } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { PickerParts, PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { EditorViewStore, SlotPlace } from '../editor-view';
@@ -40,14 +41,10 @@ type OpenPickerProps = Omit<PickerHostProps, 'view' | 'source' | 'registry'> & {
 
 const PICKER_PARTS: PickerParts = { Wheel };
 
-function pluginOf(fullName: string): string {
-  return fullName.split('.')[0] ?? fullName;
-}
-
 // A plugin's slot type, like `stage.color`, has a dot; a base slot type has none.
 function pickerPluginOf(openSlot: OpenSlot): string {
   const slotType = openSlot.definition.type;
-  return slotType.includes('.') ? pluginOf(slotType) : pluginOf(openSlot.blockName);
+  return slotType.includes('.') ? pluginOfName(slotType) : pluginOfName(openSlot.blockName);
 }
 
 // Plain data from the project, so comparing the JSON text is enough.
