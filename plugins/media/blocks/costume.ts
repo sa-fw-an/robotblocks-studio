@@ -17,7 +17,10 @@ export default defineBlock({
     const read = readPicture(picture);
     if (read === undefined) return ctx.fail('notAPicture');
     if (read.picture === '') return;
+    // With the turtle plugin off there is no turtle to dress.
+    const id = turtleSpriteId(ctx);
+    if (id === undefined) return;
     const sprites = ctx.service<StageSpritesService>('stage.sprites');
-    sprites.setCostume(ctx.now(), turtleSpriteId(ctx), { image: read.picture, size });
+    sprites.setCostume(ctx.now(), id, { image: read.picture, size });
   },
 });
