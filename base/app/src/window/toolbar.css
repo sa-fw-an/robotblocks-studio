@@ -176,13 +176,13 @@
   cursor: pointer;
 }
 
-.rbs-icon-button:disabled {
+.rbs-icon-button:is(:disabled, [aria-disabled='true']) {
   opacity: 0.4;
   cursor: default;
 }
 
 @media (hover: hover) {
-  .rbs-icon-button:not(:disabled):hover {
+  .rbs-icon-button:not(:disabled, [aria-disabled='true']):hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }

@@ -146,6 +146,7 @@
     },
     "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
+    "pieceOff": "{label}: {why}",
     "openSettings": "Settings",
     "more": "More",
     "notifications": {

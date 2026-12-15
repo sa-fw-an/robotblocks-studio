@@ -144,6 +144,7 @@
     },
     "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
+    "pieceOff": "{label}: {why}",
     "openSettings": "Ajustes",
     "more": "Más",
     "notifications": {
