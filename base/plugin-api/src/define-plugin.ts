@@ -53,8 +53,8 @@ export type PluginContents = {
   adjustIncoming?: (incoming: Incoming) => IncomingChanges;
   /** Runs once when the plugin is switched on: provide services, listen to messages. */
   start?(api: PluginApi): void | Promise<void>;
-  /** Runs once when the plugin is switched off: let go of devices. The Kernel removes the rest. */
-  stop?(): void;
+  /** Runs once when the plugin is switched off, with the same `api` as `start`: let go of devices. The Kernel removes the rest. */
+  stop?(api: PluginApi): void;
 };
 
 /** Gives back the plugin's contents as they are. It is only there so TypeScript checks main.ts. */

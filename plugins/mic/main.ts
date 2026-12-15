@@ -7,7 +7,7 @@ import colors from './colors';
 
 const MIC_BLOCKS = new Set(['mic.loudness', 'mic.pitch-heard']);
 
-// `stop` is handed no api, so this is its only way to let go of the microphone.
+// The microphone a run opened, so the plugin closes only one it opened itself.
 let openMic: SoundMicService | undefined;
 
 function usesMic(api: PluginApi): boolean {

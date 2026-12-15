@@ -15,12 +15,8 @@ import {
   startMedia,
   stopSpeaking,
 } from './media-state';
-import type { MediaState } from './media-state';
 import { adjustIncoming } from './incoming';
 import memory from './memory';
-
-// `stop` is handed no api, so this is its only way to reach what `start` made.
-let startedState: MediaState | undefined;
 
 export default definePlugin({
   blocks: [
@@ -49,13 +45,12 @@ export default definePlugin({
     },
   ],
   start(api) {
-    startedState = startMedia(api);
+    startMedia(api);
   },
-  stop() {
-    if (startedState === undefined) return;
-    stopSpeaking(startedState);
-    forgetFiles(startedState);
-    startedState = undefined;
+  stop(api) {
+    const state = findMediaState(api);
+    stopSpeaking(state);
+    forgetFiles(state);
   },
   run: {
     // A headless run loads the files too, so an export plays the sound files.

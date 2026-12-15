@@ -10,9 +10,6 @@ import type { CameraPhotoService } from './services';
 
 const CAMERA_BLOCKS = new Set(['camera.camera', 'camera.video']);
 
-// `stop` is handed no api, so this is its only way to let go of the camera.
-let startedCamera: Camera | undefined;
-
 function usesCamera(api: PluginApi): boolean {
   return Object.values(api.program.read().blocks).some((block) => CAMERA_BLOCKS.has(block.name));
 }
@@ -25,7 +22,6 @@ export function makeCameraPlugin(devices: CameraDevices) {
     colors,
     start(api) {
       const camera = makeCamera(devices, api.engine);
-      startedCamera = camera;
       api.services.provide('camera', camera);
       // A tool's photo is its own short stream, so it never opens or closes the one Play uses.
       const photo: CameraPhotoService = { takePhoto: () => takePhoto(devices) };
@@ -35,9 +31,8 @@ export function makeCameraPlugin(devices: CameraDevices) {
         camera.close();
       });
     },
-    stop() {
-      startedCamera?.close();
-      startedCamera = undefined;
+    stop(api) {
+      api.services.get<Camera>('camera').close();
     },
     run: {
       // Play is the click that may ask for the camera; a headless run never asks.
