@@ -211,6 +211,14 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
   );
 }
 
+/** Every picture a sprite has now: its own, and the costume it wears. */
+export function spriteImages(picture: StagePicture): Set<string> {
+  const images = new Set<string>();
+  for (const sprite of picture.sprites.values()) images.add(sprite.image);
+  for (const costume of picture.costumes.values()) images.add(costume.image);
+  return images;
+}
+
 /** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing. */
 export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): void {
   picture.sprites.clear();

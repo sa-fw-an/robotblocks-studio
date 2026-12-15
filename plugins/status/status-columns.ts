@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, nameKey } from '@rbs/plugin-api';
 import type { BlockId, Project } from '@rbs/plugin-api';
 import type { FoundBlock } from '../tools/services';
 
@@ -14,14 +14,13 @@ const FIELD_OF_BLOCK: Record<string, string> = {
   'music.bar-count': 'music.bar',
 };
 
-// Logic keeps each variable by its name key: trimmed, each run of spaces as one, then lowercase.
+// Logic keeps each variable by its name key.
 function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefined {
   const block = project.blocks[valueBlock];
   if (block === undefined) return undefined;
   const name = block.slots?.name;
   if (block.name === 'logic.get' && typeof name === 'string') {
-    const nameKey = name.trim().replace(/\s+/g, ' ').toLowerCase();
-    return { field: `logic.${nameKey}`, variableName: name };
+    return { field: `logic.${nameKey(name)}`, variableName: name };
   }
   return { field: FIELD_OF_BLOCK[block.name] ?? block.name };
 }

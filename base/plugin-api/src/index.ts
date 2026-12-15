@@ -62,6 +62,7 @@ export type { FileOpener, FilesApi, OpenedFile, OpenerResult, ReadFileResult } f
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
+export { nameKey } from './name-key';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';

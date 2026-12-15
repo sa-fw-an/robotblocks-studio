@@ -23,9 +23,10 @@ export const browserCameraDevices: CameraDevices = {
     video.playsInline = true;
     video.srcObject = stream;
     await video.play();
+    // One canvas for every snapshot, as a `show` loop takes one each pass.
+    const canvas = document.createElement('canvas');
     return {
       snapshot: () => {
-        const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         canvas.getContext('2d')?.drawImage(video, 0, 0);
