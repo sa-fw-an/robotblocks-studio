@@ -60,7 +60,9 @@ again. The frame painted is the one due that long after (`sprite-frames.ts`):
   its frames.
 
 The stage piece decodes each GIF once and keeps the frames until another project opens. A still
-GIF, any other picture, or a GIF the stage can't read is loaded by the browser as before.
+GIF, any other picture, or a GIF the stage can't read is loaded by the browser as before. A `data:`
+picture, like a camera snapshot, is let go as soon as no sprite has it, as after Play, so a camera
+shown again and again doesn't fill memory.
 
 ## Sprite effects
 

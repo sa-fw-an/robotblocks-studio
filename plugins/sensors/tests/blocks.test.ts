@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import type { StageSpritesService } from '../../stage/services';
 import type { TurtleService } from '../../turtle/services';
 import answerBlock from '../blocks/answer';
 import askBlock from '../blocks/ask';
@@ -22,10 +21,8 @@ const HOME = { x: 0, y: 0 };
 async function startBlocks(threadMemory = {}, turtle?: TurtleFacts) {
   const world = await startSensors();
   await world.prepare(false);
-  const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
   const services = {
     sensors: world.sensors,
-    'stage.sprites': sprites,
     ...(turtle === undefined ? {} : { turtle }),
   };
   return { ...world, ctx: makeFakeCtx(services, threadMemory) };
@@ -84,14 +81,17 @@ test('pixel colour gives the hue under the thread’s turtle', async () => {
 });
 
 test('pixel colour in an action run for a stack reads under that stack’s turtle', async () => {
-  const world = await startBlocks();
-  world.stage.sprites.set('turtle.s1', {
-    image: 'turtle.svg',
-    at: { x: 100, y: 50 },
-    heading: 0,
-    size: 40,
-    layer: 'actor',
-  });
+  const world = await startBlocks(
+    {},
+    {
+      drivenStack: (ctx) => ctx.thread.home,
+      read: (_ctx, stack) => ({
+        ...(stack === 's1' ? { x: 100, y: 50 } : HOME),
+        heading: 0,
+        hue: 0,
+      }),
+    },
+  );
   const actionCtx = { ...world.ctx, thread: { ...world.ctx.thread, stack: 'e1', home: 's1' } };
 
   runBlock(pixelColorBlock, actionCtx);
@@ -101,17 +101,8 @@ test('pixel colour in an action run for a stack reads under that stack’s turtl
 
 test('pixel colour inside as-thread reads under the turtle this thread drives', async () => {
   const world = await startBlocks();
-  world.stage.sprites.set('turtle.s2', {
-    image: 'turtle.svg',
-    at: { x: -30, y: 20 },
-    heading: 0,
-    size: 40,
-    layer: 'actor',
-  });
-  const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
   const services = {
     sensors: world.sensors,
-    'stage.sprites': sprites,
     turtle: { drivenStack: () => 's2', read: () => ({ x: -30, y: 20, heading: 0, hue: 0 }) },
   };
 

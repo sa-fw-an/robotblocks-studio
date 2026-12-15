@@ -10,6 +10,7 @@ import type {
 } from './services';
 import {
   addDrawing,
+  listenToPicture,
   makePicture,
   placeSprite,
   removeSprite,
@@ -17,9 +18,10 @@ import {
   setBackground,
   setGrid,
   setMiddle,
+  spriteImages,
 } from './stage-picture';
 import type { GridKind, StagePicture } from './stage-picture';
-import { forgetPictures } from './sprite-images';
+import { forgetPictures, forgetUnusedDataPictures } from './sprite-images';
 import type { PictureCache } from './sprite-images';
 import { edgesAround } from './stage-size';
 
@@ -39,7 +41,8 @@ export type Stage = {
   sprites: Map<string, StageSprite>;
   // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen.
   rendered: RunningPart;
-  // The sprite pictures the stage piece has loaded, kept until another project opens.
+  // The sprite pictures the stage piece has loaded, kept until another project opens. A `data:`
+  // picture goes as soon as no sprite has it.
   pictures: PictureCache;
 };
 
@@ -142,6 +145,10 @@ export function startStage(api: PluginApi): void {
   api.services.provide('stage', makeService(api, stage));
   api.messages.on('program.opened', () => {
     clearStage(stage);
+  });
+  // Play and hiding a sprite both change the picture, so this lets go of what they took off.
+  listenToPicture(stage.picture, () => {
+    forgetUnusedDataPictures(stage.pictures, spriteImages(stage.picture));
   });
 }
 
