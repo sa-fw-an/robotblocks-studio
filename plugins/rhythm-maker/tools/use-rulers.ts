@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { BlockId, EditStep, PluginApi, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler } from '../rulers';
@@ -51,23 +51,19 @@ function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
     const kept = toolWindow.savedWork ?? upgradeOldRulers(toolWindow.saved, toolWindow.openedFrom);
     return { rulers: restoreRulers(kept, setup), history: [] };
   });
-  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
-  const isOpening = useRef(true);
-  useEffect(() => {
-    if (isOpening.current) {
-      isOpening.current = false;
-      return;
-    }
-    toolWindow.saveWork(rulersToSave(state.rulers));
-  }, [state.rulers]);
-  return { state, setState };
+  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  const keepState = (next: RulerState) => {
+    setState(next);
+    if (next.rulers !== state.rulers) toolWindow.saveWork(rulersToSave(next.rulers));
+  };
+  return { state, keepState };
 }
 
 /** The Rhythm Maker's rulers: changing one piece, undoing that, clearing, and saving as blocks. */
 export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   const { openedFrom } = toolWindow;
   const [setup] = useState(() => readRulers(api.program.read(), openedFrom));
-  const { state, setState } = useKeptRulers(toolWindow, setup);
+  const { state, keepState } = useKeptRulers(toolWindow, setup);
 
   // Unsaved work is told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const save = (makeStep: MakeStep) => {
@@ -78,14 +74,14 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
     rulers: state.rulers,
     canUndo: state.history.length > 0,
     editRuler: (index: number, change: (ruler: Ruler) => Ruler) => {
-      setState((old) => changeRuler(old, index, change));
+      keepState(changeRuler(state, index, change));
       toolWindow.setUnsavedWork(true);
     },
     undo: () => {
-      setState(undoChange);
+      keepState(undoChange(state));
     },
     clear: () => {
-      setState((old) => ({ rulers: setup, history: [...old.history, old.rulers] }));
+      keepState({ rulers: setup, history: [...state.history, state.rulers] });
       toolWindow.setUnsavedWork(true);
     },
     saveRhythms: () => {
