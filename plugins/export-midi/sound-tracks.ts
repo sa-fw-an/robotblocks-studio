@@ -1,6 +1,5 @@
 import type { Booking } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
-import { programOf } from './general-midi';
 import type { MidiEvent } from './midi-file';
 import { trackNameEvents } from './track-names';
 
@@ -40,6 +39,12 @@ function keyAndBend(hz: number): { key: number; bend: number } {
 
 /** The General MIDI drum key a drum sound plays as, like 38 for `drums.snare`. */
 export type DrumKeyOf = (instrument: string) => number;
+
+/** The General MIDI program an instrument plays as, like 40 for `sound.violin`. */
+export type ProgramOf = (instrument: string) => number;
+
+/** How each drum and instrument is written in General MIDI, from the score service. */
+type GeneralMidi = { drumKeyOf: DrumKeyOf; programOf: ProgramOf };
 
 function hitSound(hit: HitBooking, drumKeyOf: DrumKeyOf): MidiSound {
   const key = drumKeyOf(hit.instrument);
@@ -105,14 +110,11 @@ function inPlayOrder(first: MidiEvent, second: MidiEvent): number {
 
 function trackEvents(
   track: SoundTrack,
-  name: string,
+  opening: MidiEvent[],
   channel: number,
   tickAt: (seconds: number) => number,
 ): MidiEvent[] {
-  const events: MidiEvent[] = [...trackNameEvents(name)];
-  if (!track.isDrum) {
-    events.push({ tick: 0, bytes: [PROGRAM_CHANGE | channel, programOf(track.instrument)] });
-  }
+  const events: MidiEvent[] = [...opening];
   let bend = NO_BEND;
   for (const sound of track.sounds) {
     const start = tickAt(sound.at);
@@ -135,15 +137,18 @@ function tunedChannel(tunedIndex: number): number {
 export function soundTracks(
   bookings: readonly Booking[],
   tickAt: (seconds: number) => number,
-  drumKeyOf: DrumKeyOf,
+  generalMidi: GeneralMidi,
   threadNames: ReadonlyMap<string, string>,
 ): MidiEvent[][] {
   let tunedCount = 0;
-  return groupByChannel(bookings, drumKeyOf).map((track) => {
+  return groupByChannel(bookings, generalMidi.drumKeyOf).map((track) => {
     // A channel starts with its thread's id and a slash, like `3/sound.piano`.
-    const name = threadNames.get(track.channel.split('/')[0] ?? '') ?? '';
-    if (track.isDrum) return trackEvents(track, name, DRUM_CHANNEL, tickAt);
+    const nameEvents = trackNameEvents(threadNames.get(track.channel.split('/')[0] ?? '') ?? '');
+    if (track.isDrum) return trackEvents(track, nameEvents, DRUM_CHANNEL, tickAt);
+    const channel = tunedChannel(tunedCount);
     tunedCount += 1;
-    return trackEvents(track, name, tunedChannel(tunedCount - 1), tickAt);
+    const program = generalMidi.programOf(track.instrument);
+    const programChange = { tick: 0, bytes: [PROGRAM_CHANGE | channel, program] };
+    return trackEvents(track, [...nameEvents, programChange], channel, tickAt);
   });
 }

@@ -6,7 +6,7 @@ import type { EnsembleService } from './services';
 
 // The new names `set-name` gave in the live run, by stack. Only a live run's messages reach
 // the plugins, so a headless render never changes them.
-const liveNewNames = new WeakMap<PluginApi, Map<string, string>>();
+const newNames = new Map<string, string>();
 
 function startStacks(project: Project): Member[] {
   return project.stacks.flatMap((stack) => {
@@ -17,7 +17,7 @@ function startStacks(project: Project): Member[] {
   });
 }
 
-function hearNewName(newNames: Map<string, string>, message: SentMessage): void {
+function hearNewName(message: SentMessage): void {
   const data = message.data;
   if (!isPlainObject(data) || typeof data.stack !== 'string' || typeof data.name !== 'string') {
     return;
@@ -27,11 +27,8 @@ function hearNewName(newNames: Map<string, string>, message: SentMessage): void 
 
 /** Gives the `ensemble` service, and follows `set-name` in the live run. Call it once, in `start`. */
 export function startLiveNames(api: PluginApi): void {
-  const newNames = new Map<string, string>();
-  liveNewNames.set(api, newNames);
-  api.messages.on('ensemble.renamed', (message) => {
-    hearNewName(newNames, message);
-  });
+  newNames.clear();
+  api.messages.on('ensemble.renamed', hearNewName);
   const service: EnsembleService = {
     memberName(stack) {
       const starts = startStacks(api.program.read());
@@ -43,6 +40,6 @@ export function startLiveNames(api: PluginApi): void {
 }
 
 /** Play: every turtle goes back to its start block's name, as the shared memory does. */
-export function forgetLiveNames(api: PluginApi): void {
-  liveNewNames.get(api)?.clear();
+export function forgetLiveNames(): void {
+  newNames.clear();
 }

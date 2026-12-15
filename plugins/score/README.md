@@ -68,7 +68,13 @@ the same score. It adds no blocks and nothing on screen.
   drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
   staff, the percussion line, named in words where the sound changes. Each drum carries its name
   in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
-  MIDI drum key, from `midi-drum-keys.ts` (a sound without one plays as the bass drum, 36).
+  MIDI drum key, from `general-midi.ts` (a sound without one plays as the bass drum, 36).
+- **General MIDI** has one table each way, in `general-midi.ts`: each instrument with its
+  programs (counted from 0, as a file writes them) and each drum with its drum keys. A file gets
+  the first one listed; a program or key reads back as the first sound that lists it. So every
+  instrument and drum with a General MIDI sound of its own comes back as itself (but the sawtooth,
+  which shares 81 with the default electronic synth, reads back as that), and one
+  without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
 
 ## Not yet
 
@@ -93,7 +99,9 @@ the same score. It adds no blocks and nothing on screen.
 stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
   signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
   `keySignature(tonic, mode)` gives
-  a key's sharps or flats, for the MIDI exporter. Types in `services.ts`.
+  a key's sharps or flats, for the MIDI exporter. `programOf(instrument)` gives the General MIDI
+  program the MIDI exporter writes; `instrumentOf(program)`, `drumOf(key)` and
+  `drumOfKeyAt(key, placed)` read one back, for Import Music. Types in `services.ts`.
 
 ## Messages it sends
 

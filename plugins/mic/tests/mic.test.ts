@@ -4,7 +4,7 @@ import loudnessBlock from '../blocks/loudness';
 import pitchHeardBlock from '../blocks/pitch-heard';
 import { makeFakeMic, startMic } from './start-mic';
 
-const HEARD = { loudness: 42, hz: 440.4, sureness: 0.9 };
+const HEARD = { loudness: 42, hz: 440.4 };
 const USES_MIC = { b1: { name: 'mic.loudness' } };
 
 // The mic blocks use only `ctx.service`, so the rest of the ctx is left out.

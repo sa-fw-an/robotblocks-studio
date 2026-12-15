@@ -26,7 +26,12 @@ export default definePlugin({
         const music = ctx.api.services.get<MusicSettingsService>('music.settings').startingMusic();
         const keys = keyChangesIn(music, render.messages, score);
         const drumKeyOf = (instrument: string) => score.placeDrum(instrument).midiKey;
-        const fromScore = { keys, drumKeyOf, meterNumbers: score.meterNumbers };
+        const fromScore = {
+          keys,
+          drumKeyOf,
+          programOf: (instrument: string) => score.programOf(instrument),
+          meterNumbers: score.meterNumbers,
+        };
         const file = writeMidi(render, startTimingOf(music, score.meterNumbers), fromScore);
         // A file with no notes would only puzzle the user, so the export stops and says why.
         if (file === undefined) ctx.api.notify('nothingToSave', { kind: 'warning' });

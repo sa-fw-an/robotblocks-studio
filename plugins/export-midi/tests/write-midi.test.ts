@@ -10,8 +10,10 @@ import { readMidi } from './read-midi';
 const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
 const MIDDLE_C_HZ = 261.6256;
 const A4_HZ = 440;
-// The score service gives each drum's key and the meter rule; a plugin's tests may not use another plugin, so these stand in.
+// The score service gives each drum's key, each instrument's program and the meter rule; a plugin's tests may not use another plugin, so these stand in.
 const drumKeyOf = (instrument: string) => (instrument === 'drums.snare' ? 38 : 36);
+const PROGRAMS: Record<string, number> = { 'sound.violin': 40, 'sound.flute': 73 };
+const programOf = (instrument: string) => PROGRAMS[instrument] ?? 0;
 const meterNumbers = (meter: ScoreMeter) => ({
   top: meter.beatsPerBar * meter.beatValue.top,
   bottom: meter.beatValue.bottom,
@@ -61,7 +63,7 @@ function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRend
 
 // The written file, which every test here expects, since each plays a note MIDI can write.
 function fileOf(made: HeadlessRender, keys: readonly KeyChange[] = []): Uint8Array {
-  const file = writeMidi(made, START, { keys, drumKeyOf, meterNumbers });
+  const file = writeMidi(made, START, { keys, drumKeyOf, programOf, meterNumbers });
   if (file === undefined) throw new Error('No note was written');
   return file;
 }
@@ -168,9 +170,9 @@ test('a run whose notes are all silent or out of range writes no file', () => {
   const silent = note({ volume: 0 });
   const tooHigh = note({ hz: 20_000, at: 1 });
 
-  expect(writeMidi(render([silent, tooHigh]), START, { keys: [], drumKeyOf, meterNumbers })).toBe(
-    undefined,
-  );
+  expect(
+    writeMidi(render([silent, tooHigh]), START, { keys: [], drumKeyOf, programOf, meterNumbers }),
+  ).toBe(undefined);
 });
 
 test('each key goes on its tick in the first track, flats as a negative byte and minor marked', () => {
