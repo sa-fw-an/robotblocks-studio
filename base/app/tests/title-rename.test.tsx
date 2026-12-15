@@ -88,3 +88,13 @@ test('an untitled project is named "Untitled project" on its rename button, and 
 
   expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveProperty('value', '');
 });
+
+test('the Enter that finishes a Japanese word keeps the name box open', async () => {
+  const shown = await startRenaming();
+
+  fireEvent.change(shown.field, { target: { value: 'あめ' } });
+  fireEvent.keyDown(shown.field, { key: 'Enter', isComposing: true });
+
+  expect(screen.getByRole('textbox', { name: 'Project name' })).toBe(shown.field);
+  expect(shown.program.read().title).toBe('Song');
+});

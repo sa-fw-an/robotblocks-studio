@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useReducer, useSyncExternalStore } from 'react';
+import { useEffect, useReducer } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { Icon } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
@@ -12,6 +12,7 @@ import { boxWords } from './palette-blocks';
 import { showBlock } from './show-block';
 import type { Size } from './stack-view';
 import type { Camera } from './workspace-view';
+import { useProject } from '../window/use-project';
 
 // A mark is a 44 px square button, the smallest touch target, kept this far from the corners.
 const MARK_SIZE = 44;
@@ -90,10 +91,7 @@ function useRedrawOnResize(): void {
 /** Small arrows at the edges of the workspace, one for each stack outside the view. Pressing one brings that stack into view.
  * Measured each time it draws: a pan, a zoom or an edit draws it again. */
 export function OffScreenMarks({ editor }: { editor: BlockEditor }) {
-  const project = useSyncExternalStore(
-    (listener) => editor.source.subscribe(listener),
-    () => editor.source.read(),
-  );
+  const project = useProject(editor.source);
   const camera = useStore(editor.workspace, (state) => state.camera);
   useRedrawOnResize();
   const isDragging = useStore(editor.workspace, (state) => state.drag !== undefined);

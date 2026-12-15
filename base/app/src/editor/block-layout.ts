@@ -253,6 +253,21 @@ function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): 
   return size;
 }
 
+type PlacedPiece = { piece: Piece; place: Place };
+
+// The stack's own chain of pieces and where each sits. Its boxes are made only if the stack changed.
+function placeChain(layout: Layout, top: BlockId): { size: Size; placed: PlacedPiece[] } {
+  const size: Size = { width: 0, height: 0 };
+  const placed: PlacedPiece[] = [];
+  for (const id of listChain(layout.project.blocks, top)) {
+    const piece = findPiece(layout, id, false);
+    placed.push({ piece, place: { x: 0, y: size.height, depth: 1, isInSlot: false } });
+    size.height += piece.height;
+    size.width = Math.max(size.width, piece.width);
+  }
+  return { size, placed };
+}
+
 /** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale. Gives back `last` if nothing in the stack changed. */
 export function layoutStack(
   parts: LayoutParts,
@@ -260,11 +275,12 @@ export function layoutStack(
   last: StackLayout | undefined,
 ): StackLayout {
   const layout: Layout = { ...parts, boxes: [], held: [] };
-  const size = layoutChain(layout, stack.top, { x: 0, y: 0, depth: 1, isInSlot: false });
-  const pieces = layout.held.map((held) => held.piece);
+  const { size, placed } = placeChain(layout, stack.top);
+  const pieces = placed.map((each) => each.piece);
   const isSamePlace = last?.x === stack.x && last.y === stack.y;
   if (last !== undefined && isSamePlace && isSamePieces(last.pieces, pieces)) return last;
+  const boxes = placed.flatMap(({ piece, place }) => piece.boxes.map((box) => moveBox(box, place)));
   // Outer blocks first, so the blocks inside them are drawn on top.
-  const boxes = layout.boxes.toSorted((first, second) => first.depth - second.depth);
+  boxes.sort((first, second) => first.depth - second.depth);
   return { top: stack.top, x: stack.x, y: stack.y, ...size, boxes, pieces };
 }
