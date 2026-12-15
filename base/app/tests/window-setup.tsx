@@ -199,7 +199,7 @@ async function startWindowParts(options: WindowOptions) {
     fakeStorage.storage,
     await fakeStorage.storage.readUserSettings(),
   );
-  const projectStorage = startProjectStorage({
+  const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
     source: project,
@@ -208,6 +208,8 @@ async function startWindowParts(options: WindowOptions) {
     onOpenElsewhere: () => undefined,
     messages: kernel.messages,
   });
+  // The fake keeps the settings and the save state, so tests can read and send them.
+  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
   return {
     kernel,
     program,
@@ -261,7 +263,7 @@ function windowProps(
   options: WindowOptions,
   noted: { openedPlugins: string[]; switchedPresets: string[]; shownBlocks: string[] },
 ) {
-  const { kernel, fakeEngine, fakeStorage } = parts;
+  const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
     kernel,
@@ -269,7 +271,6 @@ function windowProps(
     engine: fakeEngine.engine,
     run: parts.run,
     project: parts.project,
-    storage: fakeStorage.storage,
     userSettings: parts.userSettings,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',
