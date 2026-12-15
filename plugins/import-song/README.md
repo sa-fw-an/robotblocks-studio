@@ -105,14 +105,14 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `music`: `music.key`'s `spellPitch`, to name pitches the file doesn't spell; and its blocks.
 - `drums`, `logic`: the blocks the stacks are made of.
 - `sound`: the instrument names shown in the table (`sound.names`).
+- `score`: the General MIDI table the MIDI exporter writes by (`general-midi.ts` reads it back).
 
 ## Services it gives
 
 - `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
-  `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
-  the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
-  MIDI names for a drum key, like `splash` for 55, which the clang also writes; else the kick).
-  `drumOfKeyAt(key, placed)` keeps a notation file's placed drum if the key is one of its keys.
+  `instrumentOf(program)` and `drumOf(key)` (the score's table read back, a drum by its short
+  name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
+  keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by

@@ -194,8 +194,6 @@ export type MicReading = {
   // 0 to 100.
   loudness: number;
   hz: number;
-  // How sure the pitch is, 0 to 1.
-  sureness: number;
 };
 
 /** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
