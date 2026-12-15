@@ -5,16 +5,18 @@ import type { Feature, RouteRequest } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
 import { readEntry, readTag } from './planet-input.ts';
 import { hashText, makeOwnerKey, makeProjectId, makeReportSecret } from './planet-keys.ts';
+import { keepReportSecret } from './planet-reports.ts';
 import {
   PAGE_SIZE,
   addProject,
   findVisibleProject,
-  isVisibleProject,
-  keepReportSecret,
+  findVisibleSummary,
   listProjects,
   openPlanetStore,
 } from './planet-store.ts';
-import type { ListQuery } from './planet-store.ts';
+import type { ListQuery, RemixSource } from './planet-store.ts';
+import { hasVersion } from './planet-versions.ts';
+import { makeVersionRoutes, versionOf } from './planet-version-routes.ts';
 import { FULL, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 
@@ -22,6 +24,8 @@ const HOUR_MS = 60 * 60 * 1000;
 // Enough for a class sharing their work in one lesson, too few to fill the list with junk.
 const PUBLISHES_PER_HOUR = { most: 20, windowMs: HOUR_MS };
 const REPORTS_PER_HOUR = { most: 20, windowMs: HOUR_MS };
+// Saving a moment is smaller and more often than publishing: a few times in every lesson.
+const SAVES_PER_HOUR = { most: 60, windowMs: HOUR_MS };
 const MOST_SEARCH_CHARS = 100;
 const MOST_PAGES = 1000;
 const DEFAULT_DATA_DIR = 'data';
@@ -39,12 +43,28 @@ function readMaxBytes(text: string | undefined): number {
   return bytes;
 }
 
-// A remix records the project it came from, which must be one others can see.
-function publish(parts: PlanetParts, request: RouteRequest, remixedFrom: string | null): Reply {
+// A remix comes from a project others can see: from the version in the address, or its newest.
+function remixSource(parts: PlanetParts, request: RouteRequest): RemixSource | undefined {
+  const source = findVisibleSummary(parts.database, idOf(request));
+  if (source === undefined) return undefined;
+  if (!request.url.searchParams.has('version')) return { id: source.id, version: source.versions };
+  const version = versionOf(request);
+  if (version === undefined || !hasVersion(parts.database, source.id, version)) return undefined;
+  return { id: source.id, version };
+}
+
+function remix(parts: PlanetParts, request: RouteRequest): Reply {
+  const source = remixSource(parts, request);
+  return source === undefined ? NOT_FOUND : publish(parts, request, source);
+}
+
+// A remix records the project and version it came from.
+function publish(
+  parts: PlanetParts,
+  request: RouteRequest,
+  remixedFrom: RemixSource | null,
+): Reply {
   if (!parts.mayPublish(request.callerAddress)) return TOO_MANY;
-  if (remixedFrom !== null && !isVisibleProject(parts.database, remixedFrom)) {
-    return NOT_FOUND;
-  }
   const entry = readEntry(request.body);
   if (!entry.isOk) return { status: 400, body: { error: entry.error } };
   if (isFull(parts, entry.value, 0)) return FULL;
@@ -95,7 +115,7 @@ function getOne(parts: PlanetParts, request: RouteRequest): Reply {
   return { status: 200, body: { ...found.summary, file } };
 }
 
-/** Sharing projects: publish, list and search, open one, remix, and the owner's and admin's changes. On when `PLANET=on`. */
+/** Sharing projects: publish, list and search, open one, remix, saved versions, and the owner's and admin's changes. On when `PLANET=on`. */
 export const planet: Feature = {
   name: 'planet',
   makeRoutes(environment) {
@@ -105,6 +125,7 @@ export const planet: Feature = {
     const parts: PlanetParts = {
       database,
       mayPublish: makeRateLimit(PUBLISHES_PER_HOUR, Date.now),
+      maySave: makeRateLimit(SAVES_PER_HOUR, Date.now),
       mayReport: makeRateLimit(REPORTS_PER_HOUR, Date.now),
       maxBytes: readMaxBytes(environment.PLANET_MAX_BYTES),
       adminKey: environment.ADMIN_KEY ?? '',
@@ -112,10 +133,11 @@ export const planet: Feature = {
     };
     return {
       'POST /planet/publish': (request) => Promise.resolve(publish(parts, request, null)),
-      'POST /planet/remix': (request) => Promise.resolve(publish(parts, request, idOf(request))),
+      'POST /planet/remix': (request) => Promise.resolve(remix(parts, request)),
       'GET /planet/projects': (request) => Promise.resolve(list(parts, request)),
       'GET /planet/project': (request) => Promise.resolve(getOne(parts, request)),
       ...makeChangeRoutes(parts),
+      ...makeVersionRoutes(parts),
     };
   },
 };

@@ -1,8 +1,11 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
+import type { Moment } from './planet-versions.ts';
 
 const MOST_TITLE_CHARS = 80;
 const MOST_DESCRIPTION_CHARS = 1000;
+// A short line, like "Added a second voice", the way a version is named in Time travel.
+const MOST_MESSAGE_CHARS = 100;
 const MOST_TAGS = 5;
 // A tag is one short word of letters, numbers and dashes, in any language, like `drums` or `ritmo`.
 const TAG = /^[\p{L}\p{N}-]{1,24}$/u;
@@ -96,6 +99,18 @@ export function readEntry(body: JsonValue | undefined): Checked<Entry> {
   const thumbnail = readThumbnail(body.thumbnail);
   if (thumbnail === undefined) return fail('bad-thumbnail');
   return { isOk: true, value: { title, description, tags, file, thumbnail } };
+}
+
+/** Checks a body that saves a new version: a short message, the save file and its picture. */
+export function readMoment(body: JsonValue | undefined): Checked<Moment> {
+  if (!isObject(body)) return fail('bad-body');
+  const message = readTrimmedText(body.message, MOST_MESSAGE_CHARS);
+  if (message === undefined || message === '') return fail('bad-message');
+  const file = readFile(body.file);
+  if (file === undefined) return fail('bad-file');
+  const thumbnail = readThumbnail(body.thumbnail);
+  if (thumbnail === undefined) return fail('bad-thumbnail');
+  return { isOk: true, value: { message, file, thumbnail } };
 }
 
 /** A string field of the body, like the owner key, or undefined when it is missing or too long. */
