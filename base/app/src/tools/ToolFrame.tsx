@@ -37,12 +37,11 @@ type Frame = ReturnType<typeof useToolFrame>;
 
 // What the tool's view may do with its own window.
 function makeToolWindow(props: ToolFrameProps, keeper: WorkKeeper): ToolWindow {
-  const { store, userSettings, shown, mode } = props;
+  const { store, userSettings, shown } = props;
   const { tool, openedFrom } = shown.open;
   const place = { project: shown.api.program.read().id, from: openedFrom ?? '' };
   return {
     openedFrom,
-    mode,
     saved: userSettings.read()[toolSavedSetting(tool)],
     save: (value) => void userSettings.change(toolSavedSetting(tool), value),
     savedWork: keeper.read(place),

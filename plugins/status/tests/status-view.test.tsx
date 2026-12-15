@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
   PlainValue,
@@ -32,14 +32,8 @@ function findEnglish(fullKey: string): string {
 }
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 'tool1',
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
 import { SamplerTool } from '../tools/sampler-tool';
 import { RECORDED_CLIP, samplerProject, startSampler, VOICE_FILE } from './start-sampler';
@@ -8,14 +9,8 @@ import { RECORDED_CLIP, samplerProject, startSampler, VOICE_FILE } from './start
 afterEach(cleanup);
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 'top',
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 const VOICE = {

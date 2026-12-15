@@ -318,7 +318,7 @@ test('scrolling away stops following the playhead, and Follow brings it back', a
 test('clicking a note, or Enter on it, shows the block that played it', async () => {
   const shown: string[] = [];
   const liveScore = await showLiveScore((base) => {
-    base.showBlock = (id) => shown.push(id);
+    base.tools.showBlock = (id) => shown.push(id);
   });
   await liveScore.send(notePlayed({ drums: ['drums.snare'], drumBlocks: ['d1'] }));
 

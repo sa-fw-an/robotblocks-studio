@@ -1,4 +1,4 @@
-import { findParentLink } from '@rbs/plugin-api';
+import { findParentLink, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue, Stack, UpgradeStep } from '@rbs/plugin-api';
 
 // The old tuplet's defaults: 3 notes in the time of 2.
@@ -26,11 +26,6 @@ function findStackOf(project: Project, id: BlockId): Stack | undefined {
   return project.stacks.find((stack) => stack.top === top);
 }
 
-function pluggedId(value: ProjectSlotValue | undefined): BlockId | undefined {
-  if (typeof value !== 'object' || value === null || !('block' in value)) return undefined;
-  return typeof value.block === 'string' ? value.block : undefined;
-}
-
 // Multiply note value has no slot for these blocks, so each becomes its own stack beside the old one.
 // Without a stack to stand beside, the block is left loose and repair-on-open moves it.
 function moveOutPluggedBlocks(
@@ -41,7 +36,7 @@ function moveOutPluggedBlocks(
   const stack = findStackOf(project, tupletId);
   let movedCount = 0;
   for (const slotName of OLD_SLOTS) {
-    const plugged = pluggedId(slots[slotName]);
+    const plugged = pluggedBlockId(slots[slotName]);
     if (plugged === undefined || stack === undefined) continue;
     const y = stack.y + movedCount * MOVED_BLOCK_GAP;
     project.stacks.push({ top: plugged, x: stack.x + MOVED_BLOCK_GAP, y });

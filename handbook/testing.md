@@ -105,7 +105,7 @@ expect(result.errors).toMatchObject([{ data: { code: 'tooLong' } }]);
 
 ## Test a block with a fake `ctx`
 
-Sometimes you need to test a block alone. Copy `tests/fake-ctx.ts` from the closest plugin (`plugins/stage/` or `plugins/sensors/` are small). Fill in only the parts of `ctx` your blocks use. Leave the rest throwing, so a test fails loudly if a block uses something new.
+Sometimes you need to test a block alone. Spread `makeCtxStandIns()` from `@rbs/kernel` and fill in only the parts of `ctx` your blocks use, as `plugins/stage/tests/fake-ctx.ts` does. The rest throw, so a test fails loudly if a block uses something new. `makeApiStandIns()` and `makeToolWindowStandIn()` do the same for an `api` and a tool window.
 
 ## Golden traces
 

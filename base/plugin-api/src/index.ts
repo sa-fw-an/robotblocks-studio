@@ -76,6 +76,7 @@ export type { NotificationKind, NotifyOptions } from './notifications';
 export type { PaletteDefinition } from './palettes';
 export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from './pickers';
 export type { PieceDefinition, PieceProps, PieceSpace } from './pieces';
+export { useRedrawOnProjectChange } from './redraw-on-change';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
 export { findParentLink, listChain } from './project-links';
@@ -101,6 +102,7 @@ export type { ServerApi } from './server';
 export type { ServiceName, ServicesApi } from './services';
 export type { SettingDefinition, SettingsApi } from './settings';
 export type { SettingsActionDefinition } from './settings-actions';
+export { assetIdOf, pluggedBlockId } from './slot-ids';
 export type {
   AnySlotValues,
   BaseSlotValues,

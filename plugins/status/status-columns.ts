@@ -1,4 +1,4 @@
-import { isPlainObject, nameKey } from '@rbs/plugin-api';
+import { nameKey, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project } from '@rbs/plugin-api';
 import type { FoundBlock } from '../tools/services';
 
@@ -29,11 +29,9 @@ function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefin
 export function pickColumns(project: Project, setup: readonly FoundBlock[]): StatusColumn[] {
   const columns: StatusColumn[] = [];
   for (const { block } of setup) {
-    // A plugged block is saved as `{ block: id }` in the slot.
-    const plugged = block.slots?.value;
-    if (block.name !== 'logic.print' || !isPlainObject(plugged) || !('block' in plugged)) continue;
-    if (typeof plugged.block !== 'string') continue;
-    const column = columnOf(project, plugged.block);
+    const plugged = pluggedBlockId(block.slots?.value);
+    if (block.name !== 'logic.print' || plugged === undefined) continue;
+    const column = columnOf(project, plugged);
     if (column !== undefined) columns.push(column);
   }
   return columns;

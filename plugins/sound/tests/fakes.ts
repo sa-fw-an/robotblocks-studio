@@ -1,3 +1,4 @@
+import { makeApiStandIns } from '@rbs/kernel';
 import type {
   Booking,
   Clock,
@@ -161,26 +162,17 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
   const clocks: Clock[] = [];
   const announced: string[] = [];
   const { engine, holds } = makeFakeEngine();
+  const standIns = makeApiStandIns();
   const api: PluginApi = {
+    ...standIns,
     services: makeFakeServices(),
-    messages: { send: () => undefined, on: () => undefined },
+    messages: { send: () => undefined, on: () => () => undefined },
     settings: { read: (setting) => setting.default, change: notInTheseTests },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: (key) => announced.push(key),
-    notify: notInTheseTests,
-    program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
-    blocks: { list: notInTheseTests },
+    program: { ...standIns.program, findSlotValues: () => slotValues },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
-    tools: { open: notInTheseTests, showBlock: notInTheseTests, play: notInTheseTests },
-    assets: { store: notInTheseTests, read: notInTheseTests },
-    files: {
-      addOpener: notInTheseTests,
-      saveFile: notInTheseTests,
-      readFile: notInTheseTests,
-      openProject: notInTheseTests,
-    },
-    server: { address: () => null },
   };
   return {
     api,

@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject, makeFraction } from '@rbs/plugin-api';
 import type {
@@ -44,16 +44,7 @@ const musicStandIn = standIn('music', (api) => {
   api.services.provide('music.settings', { startingMusic: () => STARTING_MUSIC });
 });
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 /** What the sound stand-in was asked to play, by its function's name. */
 type PlayedSound = { called: string; booking: PlainObject };

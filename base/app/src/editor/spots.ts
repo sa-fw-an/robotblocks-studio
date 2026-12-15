@@ -1,6 +1,5 @@
-import { START_MOUTH, isList, listChain } from '@rbs/plugin-api';
+import { START_MOUTH, isList, listChain, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Position, Project, Shape, SlotDefinition } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockForm } from './block-form';
 import { isSlotHidden, readBlockForm } from './block-form';

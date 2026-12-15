@@ -8,7 +8,7 @@ import type {
   Trigger,
 } from '@rbs/plugin-api';
 import type { EngineState } from './engine-state';
-import { pluggedBlockId } from '@rbs/program';
+import { pluggedBlockId } from '@rbs/plugin-api';
 import { readSavedValue } from './slot-value';
 
 type StartStack = { top: BlockId; block: ProjectBlock; definition: StartBlock };

@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { assetIdOf, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi, ProjectAsset, Value } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import type { MediaPicture } from './services';
@@ -28,9 +28,9 @@ export function readPicture(value: Value): MediaPicture | undefined {
 }
 
 // An empty file slot holds `{ asset: '' }`: no file is chosen.
-function assetIdOf(file: PlainValue): string | undefined {
-  if (!isPlainObject(file) || typeof file.asset !== 'string' || file.asset === '') return undefined;
-  return file.asset;
+function chosenAssetId(file: PlainValue): string | undefined {
+  const assetId = assetIdOf(file);
+  return assetId === '' ? undefined : assetId;
 }
 
 /** The sound plugin's instrument name for a sound file, which media registers and owns. */
@@ -53,7 +53,9 @@ async function loadAsset(api: PluginApi, state: MediaState, asset: ProjectAsset)
 
 /** Loads every added file the project's file slots point to, before Play. */
 export async function loadProjectFiles(api: PluginApi, state: MediaState): Promise<void> {
-  const used = new Set(api.program.findSlotValues('file').flatMap((file) => assetIdOf(file) ?? []));
+  const used = new Set(
+    api.program.findSlotValues('file').flatMap((file) => chosenAssetId(file) ?? []),
+  );
   const assets = api.program.read().assets.filter((asset) => used.has(asset.id));
   await Promise.all(assets.map((asset) => loadAsset(api, state, asset)));
   const sounds = assets.filter((asset) => asset.type.startsWith('audio/'));
@@ -73,13 +75,13 @@ export function forgetFiles(state: MediaState): void {
 function makeService(api: PluginApi, state: MediaState): MediaService {
   return {
     pictureOf: (file) => {
-      const assetId = assetIdOf(file);
+      const assetId = chosenAssetId(file);
       if (assetId === undefined) return { picture: '' };
       const url = state.urls.get(assetId);
       return url === undefined ? undefined : { picture: url };
     },
     soundOf: (file) => {
-      const assetId = assetIdOf(file);
+      const assetId = chosenAssetId(file);
       if (assetId === undefined) return '';
       return state.urls.has(assetId) ? soundInstrumentOf(assetId) : undefined;
     },

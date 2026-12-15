@@ -38,7 +38,7 @@ async function tapFirstNote(secondPitch = 'C 4') {
   const { program, applied } = fakeProgram(THREE_QUARTERS);
   const liveScore = await showLiveScore((base) => {
     base.program = program;
-    base.showBlock = () => undefined;
+    base.tools.showBlock = () => undefined;
   });
   chooseEditMode();
   await liveScore.send(notePlayed(0), notePlayed(1, secondPitch), notePlayed(2));

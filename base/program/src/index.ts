@@ -6,7 +6,7 @@ export { applyStep } from './apply-step';
 export { createProgram } from './program';
 export type { Program } from './program';
 export type { InstalledPlugin, ProgramSetup } from './program-setup';
-export { markStack, pluggedBlockId } from './links';
+export { markStack } from './links';
 export { isFields } from './project-shape';
 export type { Fields } from './project-shape';
 export { ProjectFileError } from './read-project-file';

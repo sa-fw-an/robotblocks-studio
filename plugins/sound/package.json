@@ -12,6 +12,7 @@
     "tone": "^15.1.22"
   },
   "devDependencies": {
+    "@rbs/kernel": "workspace:*",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",

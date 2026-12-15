@@ -16,7 +16,7 @@ import { makeToneOutput } from './tone-output';
 import { makeSoundScope } from './tone-scope';
 import { unlockOnTouch } from './unlock';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made.
+// No service gives back the sound output and its listeners, so they are kept here for `stop`.
 let letGoOfSound: (() => void) | undefined;
 
 function addBuiltInInstruments(sound: SoundService): void {

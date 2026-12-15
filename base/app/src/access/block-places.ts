@@ -5,8 +5,7 @@ import type {
   ProjectBlock,
   ProjectSlotValue,
 } from '@rbs/plugin-api';
-import { isList, listChain, mouthsOf } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
+import { isList, listChain, mouthsOf, pluggedBlockId } from '@rbs/plugin-api';
 import { isSlotHidden } from '../editor/block-form';
 import type { FindBlock } from '../editor/block-form';
 

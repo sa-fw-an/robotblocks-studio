@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -59,6 +60,7 @@ function sharedMemoryIn(run: FakeRun, definition: PluginMemory): PlainObject {
 export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
   const services = makeServices(run);
   return {
+    ...makeCtxStandIns(),
     sharedMemory: (definition) => sharedMemoryIn(run, definition) as never,
     service: (name) => serviceIn(services, name) as never,
     fail: (code: string) => {
@@ -66,33 +68,7 @@ export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
     },
     thread: { id: 1, name: '', stack, home: stack },
     block: 'block1',
-    memory: () => notInThisFake('thread memory'),
-    memoryOf: () => notInThisFake('memoryOf'),
-    listThreads: () => notInThisFake('listThreads'),
     now: () => 0,
-    value: () => notInThisFake('lazy slots'),
-    runMouth: () => notInThisFake('mouths'),
-    wait: () => notInThisFake('wait'),
-    waitUntil: () => notInThisFake('waitUntil'),
-    waitUntilTrue: () => notInThisFake('waitUntilTrue'),
-    waitForThreads: () => notInThisFake('waitForThreads'),
-    random: () => notInThisFake('random'),
-    setting: () => notInThisFake('settings'),
-    send: () => notInThisFake('messages'),
-    sendFrom: () => notInThisFake('messages'),
-    trigger: () => notInThisFake('triggers'),
-    findStacks: () => notInThisFake('findStacks'),
-    runStack: () => notInThisFake('runStack'),
-    isLastBlockOf: () => notInThisFake('isLastBlockOf'),
-    stackDepth: 0,
-    startThread: () => notInThisFake('startThread'),
-    stopThread: () => notInThisFake('stopThread'),
-    program: {
-      read: () => notInThisFake('project'),
-      apply: () => notInThisFake('edit steps'),
-      findSlotValues: () => notInThisFake('slot values'),
-    },
-    pause: () => notInThisFake('pause'),
   };
 }
 

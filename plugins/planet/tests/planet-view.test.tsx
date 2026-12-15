@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PlanetView } from '../tools/planet-view';
@@ -50,14 +51,9 @@ function projectWithId(id: string): Project {
 function makeToolWindow(saved?: PlainValue) {
   const save = vi.fn();
   const toolWindow: ToolWindow = {
-    openedFrom: undefined,
-    mode: 'floating',
+    ...makeToolWindowStandIn(),
     saved,
-    savedWork: undefined,
-    saveWork: () => undefined,
     save,
-    setUnsavedWork: () => undefined,
-    close: () => undefined,
   };
   return { toolWindow, save };
 }
@@ -72,8 +68,7 @@ async function showPlanet(saved?: PlainValue) {
   const kernel = await startPlanet(
     { isOn: true, address: ADDRESS },
     {
-      saveFile: () => Promise.resolve(SAVE_BYTES),
-      openProject,
+      files: { saveFile: () => Promise.resolve(SAVE_BYTES), readFile: vi.fn(), openProject },
       program: { read: () => projectWithId(openId), apply: vi.fn(), findSlotValues: () => [] },
     },
   );

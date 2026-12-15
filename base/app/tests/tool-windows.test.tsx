@@ -18,7 +18,7 @@ const NET_WORDS = { start: 'Start a grid', done: 'Done', keep: 'Keep a knot' };
 function NetView({ api, toolWindow }: ToolProps) {
   return (
     <div>
-      <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}, ${toolWindow.mode}`}</p>
+      <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}`}</p>
       <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
       <p>{`kept ${toolWindow.savedWork === undefined ? 'nothing' : JSON.stringify(toolWindow.savedWork)}`}</p>
       <button
@@ -106,7 +106,7 @@ test('"Tool windows: open": a tool opens as a dialog that takes focus, with its 
 
   const dialog = screen.getByRole('dialog', { name: 'Net' });
   expect(document.activeElement).toBe(dialog);
-  expect(within(dialog).getByText('net from b7, floating')).toBeTruthy();
+  expect(within(dialog).getByText('net from b7')).toBeTruthy();
   expect(within(dialog).getByText('has api')).toBeTruthy();
 });
 
@@ -191,7 +191,7 @@ test('"dock": docking moves the window beside the side panels, and the choice is
   fireEvent.click(screen.getByRole('button', { name: 'Dock beside the side panels' }));
 
   const docked = screen.getByRole('complementary', { name: 'Docked tools' });
-  expect(within(docked).getByText('net from nowhere, docked')).toBeTruthy();
+  expect(within(docked).getByText('net from nowhere')).toBeTruthy();
   expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
     'sea.net': { isDocked: true },
   });

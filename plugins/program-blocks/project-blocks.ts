@@ -1,12 +1,5 @@
-import { isList } from '@rbs/plugin-api';
-import type {
-  BlockCtx,
-  BlockId,
-  Project,
-  ProjectBlock,
-  ProjectSlotValue,
-  SlotDefinitions,
-} from '@rbs/plugin-api';
+import { isList, pluggedBlockId } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId, Project, ProjectBlock, SlotDefinitions } from '@rbs/plugin-api';
 
 // Blocks are found by id, never by place in the workspace.
 /** The slot every program block uses for a block's id, as `make-block` gives it. */
@@ -22,15 +15,10 @@ export function stackIndexOf(project: Project, id: BlockId): number {
   return project.stacks.findIndex((stack) => stack.top === id);
 }
 
-function idsPluggedIn(saved: ProjectSlotValue): BlockId[] {
-  if (typeof saved !== 'object' || saved === null || !('block' in saved)) return [];
-  return typeof saved.block === 'string' ? [saved.block] : [];
-}
-
 function pluggedIds(block: ProjectBlock): BlockId[] {
   return Object.values(block.slots ?? {}).flatMap((saved) => {
     const items = isList(saved) ? saved : [saved];
-    return items.flatMap(idsPluggedIn);
+    return items.flatMap((item) => pluggedBlockId(item) ?? []);
   });
 }
 

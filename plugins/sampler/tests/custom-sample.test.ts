@@ -1,4 +1,5 @@
-import type { AnySlotValues, BlockCtx, BlockDefinition } from '@rbs/plugin-api';
+import { makeCtxStandIns } from '@rbs/kernel';
+import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import customSampleBlock from '../blocks/custom-sample';
 import { samplerProject, startSampler } from './start-sampler';
@@ -12,7 +13,7 @@ const CLICK = {
 function runCustomSample(slots: AnySlotValues): unknown {
   const block: BlockDefinition = customSampleBlock;
   if (block.shape === 'start' || block.run === undefined) throw new Error('it has no run');
-  return block.run({} as BlockCtx, slots);
+  return block.run(makeCtxStandIns(), slots);
 }
 
 test('custom sample gives the instrument of its sound file at its pitch, for set instrument', () => {
