@@ -33,7 +33,7 @@ export default definePlugin({
         // A silent file would only puzzle the user, so the export stops and says why.
         if (!bookings.some((booking) => SOUNDS.includes(booking.name))) {
           ctx.api.notify('nothingToSave', { kind: 'warning' });
-          throw new Error('The project plays no sound');
+          return undefined;
         }
         const seconds = Math.min(render.endTime + TAIL_SECONDS, longest);
         const renderer = ctx.api.services.get<SoundRenderService>('sound.render');

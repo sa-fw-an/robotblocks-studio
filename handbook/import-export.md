@@ -34,6 +34,8 @@ export default definePlugin({
 
 Return a `Blob`, bytes or text. The app names the file after the project.
 
+When there is nothing to save, like a project that plays no sound, say why with `ctx.api.notify` and return `undefined`. The app then downloads nothing and adds no message of its own.
+
 Read from the **render**, not from the blocks. The render is what the program really did, so the file matches what the user heard and saw.
 
 ## Open a new music file type (song reader)
