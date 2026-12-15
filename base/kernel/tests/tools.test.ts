@@ -27,3 +27,17 @@ test('a plugin shows a block through the base, by its id', async () => {
 
   expect(shown).toEqual(['b1']);
 });
+
+test('a plugin presses Play through the base, and hears whether a run started', async () => {
+  let presses = 0;
+  const play = () => {
+    presses += 1;
+    return Promise.resolve(true);
+  };
+  const kernel = await startWithBase([makePlugin('sea')], ['sea'], { ...makeBaseStandIns(), play });
+
+  const hasStarted = await kernel.apiFor('sea').tools.play();
+
+  expect(hasStarted).toBe(true);
+  expect(presses).toBe(1);
+});

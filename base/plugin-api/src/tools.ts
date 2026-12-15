@@ -41,10 +41,12 @@ export type ToolDefinition = {
   minHeight: number;
 };
 
-/** Opening tool windows, and showing a block in the editor. */
+/** Opening tool windows, showing a block in the editor, and pressing Play. */
 export type ToolsApi = {
   /** Opens one of this plugin's tools by short name, or brings its window to the front if it is open. */
   open(name: string, options?: { openedFrom?: BlockId }): void;
   /** Scrolls the editor to a block and flashes it, without selecting or changing anything. */
   showBlock(id: BlockId): void;
+  /** Starts a run exactly as the Play button does. Gives false, and plays nothing, when no stack starts on Play. */
+  play(): Promise<boolean>;
 };

@@ -47,13 +47,16 @@ import { withPresetUnderneath } from './settings-with-preset';
 type Opened = { database: Database; channelName: string };
 
 function connectRunSource(base: Base, pluginSet: PluginSet) {
-  return connectRun({
+  const run = connectRun({
     engine: followCurrentEngine(pluginSet),
     // The base's listeners stay across rebuilds, so the first Kernel's messages always work.
     messages: base.kernel.messages,
     readProject: () => base.program.read(),
     findBlock: (fullName) => pluginSet.read().base.kernel.registry.blocks.get(fullName),
   });
+  // A tool's api.tools.play presses this same Play, so it prepares and starts the run the same way.
+  base.setPlayer(run.play);
+  return run;
 }
 
 // Storage opens the last project once, before the window draws, so it never flashes an empty one.

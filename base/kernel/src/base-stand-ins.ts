@@ -14,6 +14,7 @@ export function makeBaseStandIns(): BaseParts {
     notify: notJoinedYet,
     openTool: notJoinedYet,
     showBlock: notJoinedYet,
+    play: notJoinedYet,
     // With no upper layers there is no Settings to set a server in, so a plugin sees none and switches off.
     serverAddress: () => null,
     saveFile: notJoinedYet,

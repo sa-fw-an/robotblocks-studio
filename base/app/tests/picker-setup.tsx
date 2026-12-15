@@ -41,7 +41,7 @@ const NO_API: PluginApi = {
     provideClock: notInThisTest,
     bookVisual: notInThisTest,
   },
-  tools: { open: notInThisTest, showBlock: notInThisTest },
+  tools: { open: notInThisTest, showBlock: notInThisTest, play: notInThisTest },
   assets: { store: notInThisTest, read: notInThisTest },
   files: {
     addOpener: notInThisTest,

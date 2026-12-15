@@ -74,7 +74,11 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       record: () => undefined,
     },
     time: FAKE_TIME,
-    tools: { open: () => undefined, showBlock: () => undefined },
+    tools: {
+      open: () => undefined,
+      showBlock: () => undefined,
+      play: () => Promise.resolve(false),
+    },
     assets: {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),
