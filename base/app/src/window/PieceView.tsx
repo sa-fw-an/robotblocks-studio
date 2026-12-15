@@ -1,29 +1,71 @@
 import type { Kernel } from '@rbs/kernel';
 import type { ReactNode } from 'react';
-import { IconButton, pluginIcon } from '@rbs/plugin-api';
+import { Icon, IconButton, pluginIcon } from '@rbs/plugin-api';
+import type { IconName, PieceButtonState, PluginApi } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { fillWords } from './language-files';
 import { PieceBoundary } from './PieceBoundary';
 import type { PlacedPiece } from './piece-order';
+import { buttonStateOf } from './use-piece-buttons';
+import type { PieceButtons } from './use-piece-buttons';
 
 /** What every window part that shows plugin pieces needs. */
 export type PieceParts = { kernel: Pick<Kernel, 'apiFor'>; findText: FindText };
 
-type PieceViewProps = { placed: PlacedPiece; parts: PieceParts; isMoved?: boolean };
+type PieceViewProps = {
+  placed: PlacedPiece;
+  parts: PieceParts;
+  isMoved?: boolean;
+  buttonState?: PieceButtonState;
+};
+
+type PieceButtonProps = {
+  icon: IconName;
+  label: string;
+  state: PieceButtonState;
+  press: () => void;
+  findText: FindText;
+};
+
+// A greyed button stays in the tab order, so a keyboard or screen reader can still hear why it is off.
+function PieceButton({ icon, label, state, press, findText }: PieceButtonProps): ReactNode {
+  if (state.kind === 'hidden') return null;
+  if (state.kind === 'ready') return <IconButton icon={icon} label={label} onClick={press} />;
+  return (
+    <button
+      type="button"
+      className="rbs-icon-button"
+      aria-label={label}
+      aria-description={state.why}
+      aria-disabled="true"
+      data-tip={fillWords(findText('window.pieceOff'), { label, why: state.why })}
+    >
+      <Icon name={icon} />
+    </button>
+  );
+}
+
+function pressOf(act: (api: PluginApi) => void, api: PluginApi): () => void {
+  return () => {
+    act(api);
+  };
+}
 
 /** One plugin piece. Its view gets its own plugin's `api` and nothing else. A piece with `act` gets
     its toolbar button from the base, unless the button moved into More; its view stays either way. */
-export function PieceView({ placed, parts, isMoved = false }: PieceViewProps): ReactNode {
+export function PieceView(props: PieceViewProps): ReactNode {
+  const { placed, parts, isMoved = false, buttonState = { kind: 'ready' } } = props;
   const { act, icon, label, view: View } = placed.piece;
   const api = parts.kernel.apiFor(placed.plugin);
   return (
     <PieceBoundary failedLabel={parts.findText('window.pieceFailed')}>
       {act !== undefined && !isMoved && (
-        <IconButton
+        <PieceButton
           icon={pluginIcon(icon)}
           label={parts.findText(label)}
-          onClick={() => {
-            act(api);
-          }}
+          state={buttonState}
+          press={pressOf(act, api)}
+          findText={parts.findText}
         />
       )}
       {View !== undefined && <View api={api} />}
@@ -40,6 +82,8 @@ type SharedSpaceProps = {
   parts: PieceParts;
   // The toolbar's pieces that moved into More, by full name.
   moved?: readonly string[];
+  // The toolbar's button states, by full name.
+  buttons?: PieceButtons;
 };
 
 /** The base's items and the plugins' pieces in one space, by order number. The base goes first on a tie. */
@@ -48,13 +92,21 @@ export function SharedSpaceItems({
   pieces,
   parts,
   moved = [],
+  buttons = new Map(),
 }: SharedSpaceProps): ReactNode {
   const items = [
     ...builtIns.map((item) => ({ order: item.order, key: `base.${item.name}`, view: item.view })),
     ...pieces.map((placed) => ({
       order: placed.piece.order,
       key: placed.fullName,
-      view: <PieceView placed={placed} parts={parts} isMoved={moved.includes(placed.fullName)} />,
+      view: (
+        <PieceView
+          placed={placed}
+          parts={parts}
+          isMoved={moved.includes(placed.fullName)}
+          buttonState={buttonStateOf(buttons, placed.fullName)}
+        />
+      ),
     })),
   ];
   // Sorting keeps the order of equal items, so the base's items stay ahead of a piece with their number.

@@ -144,6 +144,7 @@
     },
     "seed": "البذرة {seed}",
     "pieceFailed": "توقف هذا الجزء عن العمل",
+    "pieceOff": "{label}: {why}",
     "openSettings": "الإعدادات",
     "more": "المزيد",
     "notifications": {
