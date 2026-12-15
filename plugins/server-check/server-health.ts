@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { callServer } from './server-call';
 import type { ServerCheckService } from './services';
 
 // Long enough for a slow computer, short enough that a missing server doesn't hold a plugin up.
@@ -17,16 +18,8 @@ function readFeatures(answer: unknown): string[] | null {
 
 // The features the server at this address offers, or null when it gives no good answer.
 async function askHealth(address: string): Promise<string[] | null> {
-  try {
-    const response = await fetch(`${address}/health`, {
-      signal: AbortSignal.timeout(ANSWER_WAIT_MS),
-    });
-    if (!response.ok) return null;
-    return readFeatures(await response.json());
-  } catch {
-    // No server, a timeout and broken JSON all mean the same to a plugin: the server does not answer.
-    return null;
-  }
+  const answer = await callServer(address, '/health', { waitMs: ANSWER_WAIT_MS });
+  return answer.isOk ? readFeatures(answer.value) : null;
 }
 
 /** Makes the `server-check` service for the server address the person has set now. */
@@ -52,5 +45,10 @@ export function makeServerCheck(api: PluginApi): ServerCheckService {
       return { isOn: true, address };
     },
     whyOff: (reason) => api.text.find(`whyOff.${reason}`),
+    async call(path, request) {
+      const address = api.server.address();
+      if (address === null) return { isOk: false, error: 'no-answer' };
+      return callServer(address, path, request);
+    },
   };
 }

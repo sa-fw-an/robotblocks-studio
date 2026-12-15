@@ -11,7 +11,7 @@ import type { TemperamentChoice } from './temperament-blocks';
 import { useProjectChanges } from './project-changes';
 import { ScalaButtons } from './scala-buttons';
 import { TemperamentCircle } from './temperament-circle';
-import { CUSTOM_TEMPERAMENT, TEMPERAMENT_NAMES, octaveOf, stepsOf } from './temperament-steps';
+import { CUSTOM_TEMPERAMENT, octaveOf, stepsOf } from './temperament-steps';
 import type { ShownTemperament } from './temperament-steps';
 import { TemperamentTable } from './temperament-table';
 import { useCustomEdits } from './use-custom-edits';
@@ -26,6 +26,7 @@ type ChoiceProps = {
 
 function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
   const key = api.services.get<MusicKeyService>('music.key');
+  const tuning = api.services.get<MusicTuningService>('music.tuning');
   return (
     <div className="rbs-tool-row">
       <label className="rbs-tool-row">
@@ -36,7 +37,7 @@ function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
             change({ ...choice, name: event.target.value });
           }}
         >
-          {TEMPERAMENT_NAMES.map((name) => (
+          {tuning.temperamentNames().map((name) => (
             <option key={name} value={name}>
               {api.text.find(`temperaments.${name}`)}
             </option>

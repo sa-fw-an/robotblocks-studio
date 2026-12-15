@@ -10,7 +10,8 @@ const LARGEST_BOTTOM_FROM_NUMBER = 10_000;
 const WHOLE_OR_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
 const PLAIN_OR_MIXED = /^(-?)(?:(\d+)\s+)?(\d+)\/(\d+)$/;
 
-function greatestCommonDivisor(first: number, second: number): number {
+/** The biggest whole number that divides both numbers with nothing left over, like 4 for 8 and 12. */
+export function greatestCommonDivisor(first: number, second: number): number {
   let larger = Math.abs(first);
   let smaller = Math.abs(second);
   while (smaller !== 0) {

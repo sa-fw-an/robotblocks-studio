@@ -31,7 +31,7 @@ function chainOf(source: CodeSource, first: BlockId | undefined): BlockTree[] {
 function treeOf(source: CodeSource, id: BlockId): BlockTree {
   const block = source.project.blocks[id];
   if (block === undefined) throw new Error(`No block ${id}`);
-  const shape = source.shapes.get(block.name);
+  const shape = source.shapes.byName.get(block.name);
   if (shape === undefined) throw new Error(`No code shape for ${block.name}`);
   const slots: Record<string, TreeValue> = {};
   for (const slot of shape.slots) {

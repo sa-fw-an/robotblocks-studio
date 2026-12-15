@@ -18,6 +18,7 @@ import {
 import type { MediaState } from './media-state';
 import { adjustIncoming } from './incoming';
 import memory from './memory';
+import { upgrades } from './upgrades';
 
 // `stop` is handed no api, so this is its only way to reach what `start` made.
 let startedState: MediaState | undefined;
@@ -36,6 +37,7 @@ export default definePlugin({
   adjustIncoming,
   colors,
   memory,
+  upgrades,
   valueTypes: [{ name: 'picture', toText: () => '' }],
   pieces: [
     {

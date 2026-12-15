@@ -1,7 +1,7 @@
-import { useId, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { makeCodeShapes } from '../code-shapes';
+import { codeShapesOf } from '../code-shapes';
 import { listExamples } from '../list-examples';
 import type { ExampleGroup } from '../list-examples';
 
@@ -24,26 +24,38 @@ function ExampleList({ api, group }: { api: PluginApi; group: ExampleGroup }): R
 /** How to write each block the code knows, built from the code shapes, with a box to search them. */
 export function HowToWrite({ api }: { api: PluginApi }): ReactNode {
   const [search, setSearch] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
   const searchId = useId();
-  const groups = listExamples(makeCodeShapes(api.blocks), search);
+  // Writing every example takes a while, so it is done only while the list shows, and only when the search changes.
+  const groups = useMemo(
+    () => (isOpen ? listExamples(codeShapesOf(api.blocks), search) : []),
+    [api, isOpen, search],
+  );
   return (
-    <details className="code-help">
+    <details
+      className="code-help"
+      onToggle={(event) => {
+        setIsOpen(event.currentTarget.open);
+      }}
+    >
       <summary>{api.text.find('howToWrite')}</summary>
-      <div className="rbs-tool-stack code-help-body">
-        <label htmlFor={searchId}>{api.text.find('findExample')}</label>
-        <input
-          id={searchId}
-          type="search"
-          value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-          }}
-        />
-        {groups.length === 0 && <p>{api.text.find('noExamples')}</p>}
-        {groups.map((group) => (
-          <ExampleList key={group.plugin} api={api} group={group} />
-        ))}
-      </div>
+      {isOpen && (
+        <div className="rbs-tool-stack code-help-body">
+          <label htmlFor={searchId}>{api.text.find('findExample')}</label>
+          <input
+            id={searchId}
+            type="search"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+            }}
+          />
+          {groups.length === 0 && <p>{api.text.find('noExamples')}</p>}
+          {groups.map((group) => (
+            <ExampleList key={group.plugin} api={api} group={group} />
+          ))}
+        </div>
+      )}
     </details>
   );
 }
