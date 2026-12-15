@@ -17,6 +17,12 @@ export type RequestBody =
   | { kind: 'bad-json' }
   | { kind: 'too-big' };
 
+/** The answer when there is no such route or thing, or others can't see it. */
+export const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
+
+/** The answer when one caller calls a limited route too often. */
+export const TOO_MANY: Reply = { status: 429, body: { error: 'too-many' } };
+
 /** One field of a value read from JSON, or undefined when the value is not an object or lacks it. */
 export function fieldOf(value: unknown, name: string): unknown {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;

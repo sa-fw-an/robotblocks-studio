@@ -1,9 +1,10 @@
 import { callerGroup } from '../caller-group.ts';
+import { NOT_FOUND, TOO_MANY } from '../json.ts';
 import type { Reply } from '../json.ts';
 import type { RouteRequest, Routes } from '../routes.ts';
 import { readEntry, readKey } from './planet-input.ts';
 import { hashReporter, hashText, isSameSecret } from './planet-keys.ts';
-import { FULL, NOT_FOUND, TOO_MANY, idOf, isFull } from './planet-parts.ts';
+import { FULL, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 import {
   addReport,
