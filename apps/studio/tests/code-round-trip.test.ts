@@ -15,6 +15,8 @@ import type { TestBase } from './test-base';
 
 const OWNERS = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums', 'code'];
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
+// Opening and remaking every example takes a while, like the other tests that run every example.
+const EVERY_EXAMPLE_TIMEOUT = 120_000;
 
 function shapesOf(base: TestBase) {
   return codeShapesOf(base.kernel.apiFor('code').blocks);
@@ -62,22 +64,26 @@ test('code made into blocks in the real program writes the same code again, and 
   expect(base.program.read()).toEqual(before);
 });
 
-test('every example the code view can show fully goes from blocks to code to blocks and back to the same code', async () => {
-  const base = await startTestBase(EVERY_PLUGIN);
-  const shown = readExampleList().filter((example) => {
-    base.program.open(readExampleFile(example.file));
-    const code = codeOf(base, base.program.read());
-    if (code.includes(CANT_SHOW_MARK)) return false;
-    makeBlocksFromCode(base);
-    expect({ example: example.file, code: codeOf(base, base.program.read()) }).toEqual({
-      example: example.file,
-      code,
+test(
+  'every example the code view can show fully goes from blocks to code to blocks and back to the same code',
+  async () => {
+    const base = await startTestBase(EVERY_PLUGIN);
+    const shown = readExampleList().filter((example) => {
+      base.program.open(readExampleFile(example.file));
+      const code = codeOf(base, base.program.read());
+      if (code.includes(CANT_SHOW_MARK)) return false;
+      makeBlocksFromCode(base);
+      expect({ example: example.file, code: codeOf(base, base.program.read()) }).toEqual({
+        example: example.file,
+        code,
+      });
+      return true;
     });
-    return true;
-  });
 
-  expect(shown.length).toBeGreaterThanOrEqual(150);
-});
+    expect(shown.length).toBeGreaterThanOrEqual(150);
+  },
+  EVERY_EXAMPLE_TIMEOUT,
+);
 
 test('a muted Start stays muted after Make blocks, and the other Start is not', async () => {
   const base = await startTestBase(OWNERS);
