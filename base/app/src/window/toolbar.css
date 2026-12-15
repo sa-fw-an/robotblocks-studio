@@ -176,9 +176,18 @@
   cursor: pointer;
 }
 
-.rbs-icon-button:is(:disabled, [aria-disabled='true']) {
+.rbs-icon-button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* A greyed button greys only its icon, so its tip, which says why, stays easy to read. */
+.rbs-icon-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.rbs-icon-button[aria-disabled='true'] .rbs-icon {
+  opacity: 0.4;
 }
 
 @media (hover: hover) {
@@ -221,6 +230,16 @@
     opacity: 1;
     visibility: visible;
   }
+}
+
+/* A greyed button's tip also says why it is off, so it may wrap; it hangs toward the inside of the toolbar's
+   end, where the window's edge would cut it off. */
+.rbs-toolbar-end .rbs-icon-button[aria-disabled='true'][data-tip]::after {
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: 16rem;
+  white-space: normal;
+  transform-origin: var(--rbs-tip-end-origin);
 }
 
 /* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge
