@@ -40,7 +40,7 @@ None.
 
 ## Services it gives
 
-None.
+- `save-points.restore` (`services.ts`): puts a save file in place of the open project in one edit step, the same way **Restore** does. Planet uses it to go back to a saved version.
 
 ## Messages it sends
 
