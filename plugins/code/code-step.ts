@@ -8,6 +8,7 @@ import type {
   Stack,
 } from '@rbs/plugin-api';
 import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
+import type { PutWay } from './services';
 
 const ID_START = 'code';
 // Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
@@ -116,6 +117,16 @@ function keptTopId(
   return project.blocks[old.top]?.name === stack.blocks[0]?.name ? old.top : undefined;
 }
 
+// Takes away every stack and block, last stack first, so each index is still right when it is used.
+function removeEverything(project: Project, changes: Change[]): void {
+  project.stacks.toReversed().forEach((stack, reversedIndex) => {
+    changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
+  });
+  for (const [id, block] of Object.entries(project.blocks)) {
+    changes.push({ kind: 'removeBlock', id, block });
+  }
+}
+
 /** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. `writtenTops` are the stack tops the code was written from. */
 export function replaceStacksStep(
   project: Project,
@@ -124,12 +135,7 @@ export function replaceStacksStep(
   label: string,
 ): EditStep {
   const changes: Change[] = [];
-  project.stacks.toReversed().forEach((stack, reversedIndex) => {
-    changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
-  });
-  for (const [id, block] of Object.entries(project.blocks)) {
-    changes.push({ kind: 'removeBlock', id, block });
-  }
+  removeEverything(project, changes);
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
   const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
@@ -141,5 +147,29 @@ export function replaceStacksStep(
     changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
     tops.push(top);
   });
+  return { label, source: 'tool', changes, focus: tops };
+}
+
+/** One edit step that puts the stacks read from the code in the project: in place of every stack
+ * (`replace`), from the top left, or to the right of them (`add`). One undo takes it back. */
+export function putStacksStep(
+  project: Project,
+  stacks: readonly ReadStack[],
+  way: PutWay,
+  label: string,
+): EditStep {
+  const changes: Change[] = [];
+  if (way === 'replace') removeEverything(project, changes);
+  // Replaced stacks are gone, so the new ones start where the first stack of an empty project goes.
+  const placedBeside = way === 'replace' ? { ...project, stacks: [] } : project;
+  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const tops: BlockId[] = [];
+  for (const stack of stacks) {
+    const top = addChain(adder, stack.blocks);
+    if (top === undefined) continue;
+    const place = placeBeside(placedBeside, tops.length + 1);
+    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    tops.push(top);
+  }
   return { label, source: 'tool', changes, focus: tops };
 }

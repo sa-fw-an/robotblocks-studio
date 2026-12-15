@@ -119,7 +119,21 @@ is on with `api.blocks`, shows blocks with `api.tools.showBlock` and presses Pla
 
 ## Services it gives
 
-None.
+- `code` (`code-service.ts`, types in `services.ts`), for a plugin that writes programs, like the
+  AI tools:
+  - `guide()`: every block the code knows, for an AI model, grouped by plugin into calls and
+    values, each as its method with its slots and mouths, like `playNote(value='1/4', {do})`
+    (`write-guide.ts`). A slot that is not a number shows its default as an example; a dropdown
+    lists its first 12 choices. It is made from the same code shapes as How to write it, so a new
+    block shows up by itself. Plain JavaScript forms and signs, like `for` and `+`, and blocks that
+    only open a tool are left out.
+  - `write()`: the open project as code, as the tool shows it.
+  - `findProblem(code)`: the words for the code's first problem, as Make blocks says them, or
+    nothing when it reads.
+  - `put(code, way)`: reads the code and puts its stacks in the project in one edit step, so one
+    undo takes it back: `replace` takes every stack away first and starts the new ones at the top
+    left; `add` puts them to the right of the old ones (`code-step.ts`). A problem changes nothing
+    and gives its words.
 
 ## Messages it sends
 

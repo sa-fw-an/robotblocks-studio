@@ -12,7 +12,8 @@
   "cancel": "Cancelar",
   "madeBlocks": "Los bloques ahora coinciden con el código.",
   "steps": {
-    "makeBlocks": "Crear bloques desde el código"
+    "makeBlocks": "Crear bloques desde el código",
+    "put": "Poner código en el proyecto"
   },
   "problems": {
     "cantShow": "La línea {line} representa un bloque que la vista de código no puede mostrar. Borra esa línea o sigue trabajando con los bloques.",
