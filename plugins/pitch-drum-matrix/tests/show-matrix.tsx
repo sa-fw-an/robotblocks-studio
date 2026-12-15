@@ -11,7 +11,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
-import type { HitBooking, NoteBooking } from '../../sound/services';
+import type { HitBooking, NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -94,6 +94,33 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
   };
 }
 
+// Like the real preview, each step sounds at its own time, on page timers here.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  let milliseconds = 0;
+  const timers = steps.map((step, place) => {
+    const timer = setTimeout(() => {
+      record.played.push(...step.notes);
+      record.hits.push(...step.hits);
+      showStep(place);
+    }, milliseconds);
+    milliseconds += step.seconds * 1000;
+    return timer;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
 function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -102,9 +129,8 @@ function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
-  const sound = {
-    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
-    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+  const sound: Pick<SoundService, 'playPreview'> = {
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
   };
   return startPlugins({
     catalog: [

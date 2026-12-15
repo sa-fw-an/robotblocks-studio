@@ -15,12 +15,6 @@ export type PlanetParts = {
   reportSecret: string;
 };
 
-/** The answer when there is no such project, or others can't see it. */
-export const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
-
-/** The answer when one IP address calls a limited route too often. */
-export const TOO_MANY: Reply = { status: 429, body: { error: 'too-many' } };
-
 /** The answer when keeping a project would pass PLANET_MAX_BYTES. */
 export const FULL: Reply = { status: 507, body: { error: 'planet-full' } };
 

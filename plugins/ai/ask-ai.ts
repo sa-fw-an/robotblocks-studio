@@ -24,26 +24,10 @@ const PROBLEM_KEYS: Readonly<Record<string, string>> = {
 export type AiAnswer =
   { isAnswered: true; answer: PlainObject } | { isAnswered: false; words: string };
 
-function problemWords(api: PluginApi, answer: PlainValue | undefined): string {
-  const error = isPlainObject(answer) ? answer.error : undefined;
-  const isKnown = typeof error === 'string' && Object.hasOwn(PROBLEM_KEYS, error);
-  return api.text.find(`problems.${isKnown ? (PROBLEM_KEYS[error] ?? '') : 'noAnswer'}`);
-}
-
-async function post(url: string, body: PlainObject) {
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(ANSWER_WAIT_MS),
-    });
-    // The server's answer comes from outside the app: it is only shown as text, never run.
-    return { isOk: response.ok, json: (await response.json()) as PlainValue };
-  } catch {
-    // No server, a timeout and broken JSON all mean the same here: no answer.
-    return { isOk: false, json: undefined };
-  }
+// Any code this plugin has no words for, like `no-answer`, gives the no-answer words.
+function problemWords(api: PluginApi, error: string): string {
+  const key = Object.hasOwn(PROBLEM_KEYS, error) ? PROBLEM_KEYS[error] : undefined;
+  return api.text.find(`problems.${key ?? 'noAnswer'}`);
 }
 
 /** Asks one AI route of the server, like `/ai/debug`, once the server says it has the ai feature. Never throws. */
@@ -51,7 +35,10 @@ export async function askAi(api: PluginApi, route: string, body: PlainObject): P
   const serverCheck = api.services.get<ServerCheckService>('server-check');
   const check = await serverCheck.checkFeature('ai');
   if (!check.isOn) return { isAnswered: false, words: serverCheck.whyOff(check.reason) };
-  const { isOk, json } = await post(`${check.address}${route}`, body);
-  if (!isOk || !isPlainObject(json)) return { isAnswered: false, words: problemWords(api, json) };
-  return { isAnswered: true, answer: json };
+  const answer = await serverCheck.call(route, { body, waitMs: ANSWER_WAIT_MS });
+  if (!answer.isOk) return { isAnswered: false, words: problemWords(api, answer.error) };
+  // The server's answer comes from outside the app: it is only shown as text, never run.
+  const value = answer.value as PlainValue;
+  if (!isPlainObject(value)) return { isAnswered: false, words: problemWords(api, 'no-answer') };
+  return { isAnswered: true, answer: value };
 }

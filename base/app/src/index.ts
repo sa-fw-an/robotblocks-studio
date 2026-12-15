@@ -69,7 +69,7 @@ export { BASE_ENGLISH, fillWords, makeLanguageFiles } from './window/language-fi
 export { chooseLanguageFiles, listLanguageNames, loadBaseWords } from './window/languages';
 export { connectRun } from './window/run-source';
 export type { RunEngine, RunParts, RunSource } from './window/run-source';
-export { loadUserSettings } from './window/user-settings';
+export { keepUserSettings } from './window/user-settings';
 export { makeOpenReport } from './window/open-report';
 export type { OpenReport } from './window/open-report';
 export { OpenReportDialog } from './window/OpenReportDialog';

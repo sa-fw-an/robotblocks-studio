@@ -1,6 +1,5 @@
-import { useCallback, useRef } from 'react';
+import { useEffect } from 'react';
 import type { Position } from '@rbs/plugin-api';
-import { useScreenFrames } from '../screen-frames';
 import type { BlockEditor } from './block-editor';
 import { moveDrag } from './drag-control';
 import { panView } from './pan-zoom';
@@ -60,11 +59,27 @@ export function scrollWhileDragging(editor: BlockEditor, state: AutoScroll): voi
   moveDrag(editor, drag.pointer);
 }
 
-/** Pans the view a little each screen frame while blocks are dragged near a workspace edge. */
+/** Pans the view a little each screen frame while blocks are dragged near a workspace edge.
+ * The frames run only while a drag is on. */
 export function useAutoScroll(editor: BlockEditor): void {
-  const state = useRef<AutoScroll>({ moving: undefined, isArmed: false });
-  const scroll = useCallback(() => {
-    scrollWhileDragging(editor, state.current);
+  useEffect(() => {
+    const state: AutoScroll = { moving: undefined, isArmed: false };
+    let frame: number | undefined;
+    function onFrame(): void {
+      scrollWhileDragging(editor, state);
+      frame = requestAnimationFrame(onFrame);
+    }
+    function stopFrames(): void {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
+    }
+    const stopListening = editor.workspace.subscribe((workspace) => {
+      if (workspace.drag === undefined) stopFrames();
+      else if (frame === undefined) frame = requestAnimationFrame(onFrame);
+    });
+    return () => {
+      stopListening();
+      stopFrames();
+    };
   }, [editor]);
-  useScreenFrames(scroll);
 }

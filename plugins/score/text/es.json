@@ -2,5 +2,6 @@
   "title": "Lector de partituras",
   "description": "Lee las notas que toca un proyecto como una partitura, para exportar a LilyPond, ABC y MusicXML.",
   "roundedPitch": "{hz} Hz se escribe como {pitch}, a {cents} cents.",
-  "roundedPitches": "Algunas alturas caen entre dos teclas, así que se escriben en la tecla más cercana. El principio del archivo las enumera, con cuántos cents se aleja cada una."
+  "roundedPitches": "Algunas alturas caen entre dos teclas, así que se escriben en la tecla más cercana. El principio del archivo las enumera, con cuántos cents se aleja cada una.",
+  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar."
 }

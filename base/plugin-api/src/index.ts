@@ -36,6 +36,7 @@ export { definePlugin } from './define-plugin';
 export { DialogBox } from './dialog-box';
 export type { DialogBoxProps, DialogButton } from './dialog-box';
 export { downloadFile } from './download-file';
+export { useEnterKeys } from './enter-keys';
 export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
@@ -75,6 +76,8 @@ export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from
 export type { PieceDefinition, PieceProps, PieceSpace } from './pieces';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
+export { findParentLink, listChain } from './project-links';
+export type { ParentLink } from './project-links';
 export type { PlainObject, PlainValue } from './plain-value';
 export { PLUGIN_API_VERSION } from './plugin-info';
 export type { PluginInfo } from './plugin-info';

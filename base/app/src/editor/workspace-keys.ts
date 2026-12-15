@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { isTyping } from '../access/workspace-keys';
+import { isTyping } from '../window/window-keys';
 import { copyToClipboard, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { cancelDrag } from './drag-control';

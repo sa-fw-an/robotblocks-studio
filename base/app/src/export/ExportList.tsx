@@ -39,8 +39,10 @@ function useExport({ parts, findText, announcer }: ExportListProps) {
         downloadFile(file.fileName, file.bytes, file.type);
         tell('window.export.done', name, 'polite');
       }
-    } catch {
+    } catch (error) {
       tell('window.export.failed', name, 'assertive');
+      // A failed exporter is a bug, so after the user is told it still reaches the failure notice and the log.
+      window.reportError(error);
     }
     setIsWorking(false);
   }
