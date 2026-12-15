@@ -8,48 +8,53 @@
   },
   "debugger": {
     "label": "AI debugger",
-    "help": "Click to open the AI Debugger: ask why your program goes wrong, and get a hint that explains."
+    "help": "Click to open the AI Debugger: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
   },
   "tune-maker": {
     "label": "AI tune maker",
-    "help": "Click to open the AI Tune Maker: describe a tune in a few words, and add the tune it makes as blocks."
+    "help": "Click to open the AI Tune Maker: chat about the tune you want, change it with a few words, and add it as blocks."
   },
   "reflection": {
     "label": "AI reflection",
-    "help": "Click to open AI Reflection: after you make a project, a mentor asks you a few questions about it, then sums up what you learned."
+    "help": "Click to open AI Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
   },
   "debug": {
-    "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
-    "hasError": "A block failed when you last pressed Play. The AI sees which one.",
-    "question": "What do you want to know?",
+    "question": "Ask a question, or say what to make or change",
     "example": "Why doesn't my tune play?",
-    "ask": "Ask for a hint",
-    "answered": "Here is a hint. Try it, then press Play again."
+    "log": "Your chat with the AI Debugger",
+    "intro": "Ask why your program goes wrong, or tell me what to make or change, like “a drum beat with a spinning star” or “make it faster”. I see your blocks and the last error.",
+    "made": "Here is a program.",
+    "codeLabel": "The program as code",
+    "showCode": "Show the code",
+    "cantRead": "The app can't read this program yet: {problem} Ask me to fix it.",
+    "playing": "The program is in your project and playing. One undo takes it back.",
+    "notPlaying": "The program is in your project, but nothing starts on Play. One undo takes it back."
   },
   "tune": {
     "wish": "What tune shall I make?",
     "example": "a happy tune in C",
-    "make": "Make a tune",
-    "made": "Here is your tune, in ABC notation. Add it to see it as blocks.",
+    "made": "Here is your tune.",
     "abc": "The tune in ABC notation",
-    "add": "Add to project",
     "added": "The tune is added as Start stacks. One undo takes it back.",
     "noReader": "The tune can't be read: the ABC Files plugin is off.",
-    "noNotes": "The tune has no notes to add. Try making another one."
+    "noNotes": "The tune has no notes to add. Try making another one.",
+    "log": "Your chat with the AI Tune Maker",
+    "intro": "Tell me about a tune, like “a happy tune in C”. Then ask for changes, like “slower” or “add a second part”.",
+    "showAbc": "Show the ABC"
   },
   "reflect": {
-    "intro": "Made something? Talk about it with an AI mentor: a few questions, then a summary of what you learned. Nothing is kept once you close this window.",
+    "intro": "Made something? Talk about it with an AI mentor, then sum up what you learned. Nothing is kept once you close this window.",
     "start": "Start talking",
     "talk": "Your talk with the mentor",
     "mentor": "Mentor",
-    "learner": "You",
     "answer": "Your answer",
-    "send": "Send",
     "sumUp": "Sum up now",
-    "answered": "The mentor answered.",
     "summary": "Summary",
-    "summed": "Here is what you made and learned.",
-    "again": "Talk again"
+    "mentors": {
+      "guide": "Guide",
+      "music": "Music",
+      "code": "Code"
+    }
   },
   "status": {
     "checking": "Checking the server…",
@@ -67,5 +72,20 @@
     "badAnswer": "The AI's answer could not be read. Try again.",
     "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT.",
     "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account."
+  },
+  "chat": {
+    "toolbar": "Chat",
+    "newChat": "New chat",
+    "send": "Send",
+    "you": "You",
+    "ai": "AI",
+    "put": "Put it in my project"
+  },
+  "put": {
+    "title": "Put the program in your project?",
+    "words": "Your project already has blocks. Replace them with the new program, or add it beside them? One undo takes it back.",
+    "replace": "Replace my blocks",
+    "add": "Add beside them",
+    "cancel": "Cancel"
   }
 }

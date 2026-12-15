@@ -2,6 +2,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PluginContents } from '@rbs/plugin-api';
+import type { CodeService, PutWay } from '../../code/services';
 import type { ImportedSong, ImportSongService, SongReader } from '../../import-song/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
@@ -79,12 +80,41 @@ function importSongKeeping(addedSongs: ImportedSong[]): PluginContents {
   };
 }
 
-/** Starts the ai plugin with stand-ins for its needs; the server check gives `check`, and each
- * song Import Music is asked to add goes in `addedSongs`. */
+/** What the code stand-in did: each program put in the project, and how. A program with `fly` in
+ * it can't be read. */
+export type CodeRecord = { puts: { code: string; way: PutWay }[] };
+
+/** A fresh record for the code stand-in. */
+export function newCodeRecord(): CodeRecord {
+  return { puts: [] };
+}
+
+function codeKeeping(record: CodeRecord): PluginContents {
+  const findProblem = (code: string) => (code.includes('fly') ? 'Line 2: no fly.' : undefined);
+  const service: CodeService = {
+    guide: () => 'THE GUIDE',
+    write: () => 'THE PROJECT AS CODE',
+    findProblem,
+    put: (code, way) => {
+      const problem = findProblem(code);
+      if (problem === undefined) record.puts.push({ code, way });
+      return problem;
+    },
+  };
+  return {
+    start: (api) => {
+      api.services.provide('code', service);
+    },
+  };
+}
+
+/** Starts the ai plugin with stand-ins for its needs; the server check gives `check`, each song
+ * Import Music is asked to add goes in `addedSongs`, and each program put goes in `codeRecord`. */
 export function startAi(
   check: FeatureCheck = { isOn: true, address: SERVER },
   base: BaseParts = makeBaseStandIns(),
   addedSongs: ImportedSong[] = [],
+  codeRecord: CodeRecord = newCodeRecord(),
 ) {
   return startPlugins({
     catalog: [
@@ -93,6 +123,7 @@ export function startAi(
       standIn('server-check', serverCheckSaying(check)),
       standIn('import-song', importSongKeeping(addedSongs)),
       standIn('import-abc', {}),
+      standIn('code', codeKeeping(codeRecord)),
     ],
     chosen: [info.name],
     base,

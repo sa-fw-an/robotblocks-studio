@@ -5,7 +5,8 @@ import { replaceStacksStep } from './code-step';
 import { readCode } from './read-code';
 
 // A replacer function puts the text in as it is: a `$&` typed in the code stays `$&`.
-function problemWords(api: PluginApi, problem: CodeProblem): string {
+/** The words for a problem the reader found, with its line and the marks it names. */
+export function problemWords(api: PluginApi, problem: CodeProblem): string {
   let words = api.text.find(problem.key).replace('{line}', () => String(problem.line));
   for (const [mark, text] of Object.entries(problem.marks)) {
     words = words.replace(`{${mark}}`, () => text);

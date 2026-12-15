@@ -83,3 +83,5 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **Time travel** | Planet's list of a project's versions, newest first, to open one or go back to it. | history panel |
 | **remix** | A changed copy of someone's shared project, published as a new project that records where it came from. | fork |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
+| **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
+| **mentor** | The AI that talks with the learner in AI Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |

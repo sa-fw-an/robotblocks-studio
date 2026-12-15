@@ -1,74 +1,115 @@
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './ai.css';
-import { AnswerText } from './answer-text';
-import { QuestionForm } from './question-form';
-import { statusWords } from './status-words';
-import { TalkLog } from './talk-log';
+import { askMentor, MENTORS } from '../ask-mentor';
+import type { Mentor, ReflectMessage } from '../ask-mentor';
+import { ChatWindow } from './chat-window';
+import type { ChatWords } from './chat-window';
 import { useAiCheck } from './use-ai-check';
-import { useReflection } from './use-reflection';
+import { useChat } from './use-chat';
 
-type Talk = ReturnType<typeof useReflection>;
+type MentorPickerProps = { api: PluginApi; mentor: Mentor; onPick: (mentor: Mentor) => void };
 
-function Summary(props: { api: PluginApi; summary: string; onRestart: () => void }) {
+function MentorPicker({ api, mentor, onPick }: MentorPickerProps): ReactNode {
+  const pickerId = useId();
   return (
-    <section className="rbs-tool-stack ai-form" aria-labelledby="ai-summary">
-      <h3 id="ai-summary">{props.api.text.find('reflect.summary')}</h3>
-      <AnswerText text={props.summary} />
-      <div className="rbs-tool-row">
-        <button type="button" onClick={props.onRestart}>
-          {props.api.text.find('reflect.again')}
-        </button>
-      </div>
-    </section>
+    <span className="ai-mentor">
+      <label htmlFor={pickerId}>{api.text.find('reflect.mentor')}</label>
+      <select
+        id={pickerId}
+        value={mentor}
+        onChange={(event) => {
+          const picked = MENTORS.find((name) => name === event.target.value);
+          if (picked !== undefined) onPick(picked);
+        }}
+      >
+        {MENTORS.map((name) => (
+          <option key={name} value={name}>
+            {api.text.find(`reflect.mentors.${name}`)}
+          </option>
+        ))}
+      </select>
+    </span>
   );
 }
 
-// Before the talk: a button to start it. During it: the answer box and Sum up. After it: the summary.
-function TalkControls({ api, talk, isOff }: { api: PluginApi; talk: Talk; isOff: boolean }) {
-  const find = (key: string) => api.text.find(key);
-  if (talk.summary !== undefined) {
-    return <Summary api={api} summary={talk.summary} onRestart={talk.restart} />;
-  }
-  if (talk.messages.length === 0) {
-    return (
-      <div className="rbs-tool-row">
-        <button type="button" className="rbs-tool-main" disabled={isOff} onClick={talk.start}>
-          {find('reflect.start')}
-        </button>
-      </div>
-    );
-  }
+type ReflectionToolsProps = MentorPickerProps & { canSumUp: boolean; onSumUp: () => void };
+
+// The toolbar's own part: the mentor to talk with, and Sum up now.
+function ReflectionTools(props: ReflectionToolsProps): ReactNode {
   return (
     <>
-      <QuestionForm
-        key={talk.messages.length}
-        words={{ label: find('reflect.answer'), example: '', button: find('reflect.send') }}
-        canAskEmpty={false}
-        isOff={isOff}
-        onAsk={talk.answer}
-      />
-      <div className="rbs-tool-row">
-        <button type="button" disabled={isOff || !talk.canSumUp} onClick={talk.sumUp}>
-          {find('reflect.sumUp')}
-        </button>
-      </div>
+      <MentorPicker api={props.api} mentor={props.mentor} onPick={props.onPick} />
+      <button type="button" className="ai-quiet" disabled={!props.canSumUp} onClick={props.onSumUp}>
+        {props.api.text.find('reflect.sumUp')}
+      </button>
     </>
   );
 }
 
-/** AI Reflection: after making a project, a short talk with a mentor about it, then a summary. */
+// The words AI Reflection's chat shows.
+function reflectWords(api: PluginApi): ChatWords {
+  return {
+    log: api.text.find('reflect.talk'),
+    intro: api.text.find('reflect.intro'),
+    input: api.text.find('reflect.answer'),
+    example: '',
+  };
+}
+
+// The talk and how to ask the chosen mentor: with the learner's words, or with none to start or to sum up.
+function useReflectionChat(api: PluginApi) {
+  const chat = useChat<ReflectMessage>();
+  const [mentor, setMentor] = useState<Mentor>('guide');
+  const ask = (isEnding: boolean) => (sent: ReflectMessage[]) =>
+    askMentor(api, sent, mentor, isEnding);
+  const askMentorNow = (isEnding: boolean) => () => {
+    chat.send(undefined, ask(isEnding));
+  };
+  const answer = (text: string) => {
+    chat.send({ role: 'learner', text }, ask(false));
+  };
+  return { chat, mentor, setMentor, askMentorNow, answer };
+}
+
+/** AI Reflection: a talk with a mentor about the project, then a summary of what was made and learned. */
 export function ReflectionView({ api }: ToolProps): ReactNode {
   const check = useAiCheck(api);
-  const talk = useReflection(api);
-  const isOff = check.kind !== 'on' || talk.asking.kind === 'asking';
-  const answered = talk.summary === undefined ? 'reflect.answered' : 'reflect.summed';
+  const { chat, mentor, setMentor, askMentorNow, answer } = useReflectionChat(api);
+  const isOff = check.kind !== 'on' || chat.state.isThinking;
+  const hasAnswer = chat.messages.some((message) => message.role === 'learner');
+  const isSummed = chat.messages.at(-1)?.title !== undefined;
   return (
-    <div className="rbs-tool-stack ai">
-      <p>{api.text.find('reflect.intro')}</p>
-      <TalkLog api={api} messages={talk.messages} />
-      <TalkControls api={api} talk={talk} isOff={isOff} />
-      <p role="status">{statusWords(api, check, talk.asking, answered)}</p>
-    </div>
+    <ChatWindow
+      api={api}
+      check={check}
+      chat={chat}
+      words={reflectWords(api)}
+      speakers={{ mentor: api.text.find('reflect.mentor'), learner: api.text.find('chat.you') }}
+      tools={
+        <ReflectionTools
+          api={api}
+          mentor={mentor}
+          onPick={setMentor}
+          canSumUp={!isOff && hasAnswer && !isSummed}
+          onSumUp={askMentorNow(true)}
+        />
+      }
+      emptyAction={
+        <button
+          type="button"
+          className="rbs-tool-main"
+          disabled={isOff}
+          onClick={askMentorNow(false)}
+        >
+          {api.text.find('reflect.start')}
+        </button>
+      }
+      // After the summary the talk is over: New chat starts another.
+      isInputOff={chat.messages.length === 0 || isSummed}
+      renderMade={() => null}
+      onSend={answer}
+    />
   );
 }
