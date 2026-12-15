@@ -1,0 +1,105 @@
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { BlockDefinition, SlotDefinitions } from '@rbs/plugin-api';
+import { makeCodeShapes } from '../code-shapes';
+import type { CodeShapes } from '../code-shapes';
+
+// The code plugin may not import other plugins' blocks, so these stand in for the ones the tests
+// use, with the real names, slots, defaults and mouths. Their runs do nothing.
+const PALETTE = 'test';
+const TEST: SlotDefinitions = { test: { type: 'yes-no', default: false } };
+const BOX: SlotDefinitions = { name: { type: 'name', default: 'box' } };
+
+function command(name: string, slots: SlotDefinitions = {}): BlockDefinition {
+  return { name, palette: PALETTE, shape: 'command', slots };
+}
+
+function holder(
+  name: string,
+  slots: SlotDefinitions,
+  mouths: [string, ...string[]],
+): BlockDefinition {
+  return { name, palette: PALETTE, shape: 'holder', slots, mouths, run: () => undefined };
+}
+
+function value(name: string, slots: SlotDefinitions, plain?: true): BlockDefinition {
+  return { name, palette: PALETTE, shape: 'value', gives: 'number', slots, plain, run: () => 0 };
+}
+
+function twoSlots(type: 'number' | 'anything' | 'yes-no', start: number | boolean) {
+  return { left: { type, default: start }, right: { type, default: start } };
+}
+
+const LOGIC: BlockDefinition[] = [
+  {
+    name: 'start',
+    palette: PALETTE,
+    shape: 'start',
+    trigger: 'play',
+    slots: { name: { type: 'text', default: '' } },
+  },
+  {
+    name: 'action',
+    palette: PALETTE,
+    shape: 'start',
+    trigger: 'call',
+    slots: { name: { type: 'name', default: 'action' } },
+  },
+  command('do', {
+    name: { type: 'name', default: 'action' },
+    inputs: { type: 'anything', default: 0, many: { min: 0, max: 10, count: 0 } },
+  }),
+  holder('repeat', { times: { type: 'number', default: 4 } }, ['do']),
+  { name: 'forever', palette: PALETTE, shape: 'end', mouths: ['do'], run: () => undefined },
+  holder('if', TEST, ['do']),
+  holder('if-else', TEST, ['then', 'else']),
+  holder('while', TEST, ['do']),
+  command('wait', { seconds: { type: 'number', default: 1 } }),
+  command('print', { value: { type: 'anything', default: 'hello' } }),
+  command('change-by', { ...BOX, by: { type: 'fraction', default: 1 } }),
+  value('get', BOX),
+  value('number', { value: { type: 'number', default: 100 } }, true),
+  value('plus', twoSlots('anything', 1)),
+  value('less', twoSlots('number', 0)),
+  value('not', { value: { type: 'yes-no', default: false } }),
+  value('random', { from: { type: 'number', default: 1 }, to: { type: 'number', default: 10 } }),
+];
+
+const TURTLE: BlockDefinition[] = [
+  command('forward', { steps: { type: 'number', default: 100 } }),
+  command('right', { degrees: { type: 'number', default: 90 } }),
+  command('arc', {
+    angle: { type: 'number', default: 90 },
+    radius: { type: 'number', default: 100 },
+  }),
+  command('clear'),
+  command('pen-up'),
+  command('pen-down'),
+  value('x', {}),
+];
+
+const MUSIC: BlockDefinition[] = [
+  holder('note', { value: { type: 'music.note-value', default: '1/4' } }, ['do']),
+  command('pitch', { pitch: { type: 'music.pitch', default: { name: 'sol', octave: 4 } } }),
+];
+
+const OWNERS: Record<string, BlockDefinition[]> = { logic: LOGIC, turtle: TURTLE, music: MUSIC };
+
+/** Stand-in plugins that add the test blocks, to start the Code tool beside. */
+export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, blocks]) => ({
+  info: { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '', needs: [] },
+  load: () => Promise.resolve({ blocks }),
+}));
+
+/** The code shapes of the test blocks, as the Code tool makes them from `api.blocks`. */
+export function testShapes(): CodeShapes {
+  const definitions = new Map<string, BlockDefinition>(
+    Object.entries(OWNERS).flatMap(([owner, blocks]) =>
+      blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
+    ),
+  );
+  return makeCodeShapes({
+    find: (fullName) => definitions.get(fullName),
+    list: () => [...definitions.keys()],
+  });
+}

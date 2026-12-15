@@ -83,7 +83,7 @@ export function nameSlots(
   shape.slots.forEach((slot, index) => {
     const value = values[index];
     if (value === undefined) return;
-    if (!fitsSlot(slot, value, shape.isPlain === true)) {
+    if (!fitsSlot(slot, value, shape.isPlain)) {
       throw new CodeProblem('problems.notFit', line, { text: slot.name });
     }
     slots[slot.name] = value;
@@ -96,7 +96,7 @@ function readValueCall(reader: Reader): ReadBlock {
   takeText(reader, 'mouse');
   takeText(reader, '.');
   const method = takeName(reader);
-  const found = findMethod(method.text);
+  const found = findMethod(reader.shapes, method.text);
   if (found === undefined)
     throw new CodeProblem('problems.unknownMethod', method.line, { text: method.text });
   if (found.shape.form !== 'value') {

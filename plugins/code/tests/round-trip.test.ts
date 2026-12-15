@@ -4,23 +4,26 @@ import { writeCode } from '../write-code';
 import { readTree, stacksOf } from './block-tree';
 import { everyShapeProject } from './every-shape';
 import { makeProject } from './make-project';
+import { testShapes } from './test-blocks';
+
+const SHAPES = testShapes();
 
 function textOf(project: ReturnType<typeof makeProject>): string {
-  return writeCode(project, "can't show")
+  return writeCode(project, SHAPES, "can't show")
     .map((line) => line.text)
     .join('\n');
 }
 
 function readTrees(text: string) {
-  const read = readCode(text);
+  const read = readCode(text, SHAPES);
   if ('problem' in read) throw read.problem;
   return read.stacks.map((stack) => stack.blocks.map(readTree));
 }
 
 test('blocks to code to blocks gives the same blocks, for every block the code view can write', () => {
-  const project = everyShapeProject();
+  const project = everyShapeProject(SHAPES);
 
-  expect(readTrees(textOf(project))).toEqual(stacksOf(project));
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
 
 test('a slot that is not saved comes back holding its default', () => {
@@ -42,7 +45,7 @@ test('plugged blocks, lists, objects and quoted text come back as they were', ()
     ['b1', 'b4'],
   );
 
-  expect(readTrees(textOf(project))).toEqual(stacksOf(project));
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
 
 test('nested repeats, if-else and while come back as the same blocks', () => {
@@ -59,7 +62,7 @@ test('nested repeats, if-else and while come back as the same blocks', () => {
     ['b1'],
   );
 
-  expect(readTrees(textOf(project))).toEqual(stacksOf(project));
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
 
 test('code a person typed, with comments, other spacing and no semicolons, still reads', () => {
@@ -98,11 +101,11 @@ test('a folded block comes back folded, marked at the end of its first line', ()
   const text = textOf(project);
 
   expect(text).toContain('for (let i = 0; i < 4; i++) { // folded');
-  expect(readTrees(text)).toEqual(stacksOf(project));
+  expect(readTrees(text)).toEqual(stacksOf(project, SHAPES));
 });
 
 test('an empty slot left by unplugging a block reads back empty', () => {
   const project = makeProject({ b1: { name: 'turtle.forward', slots: { steps: null } } }, ['b1']);
 
-  expect(readTrees(textOf(project))).toEqual(stacksOf(project));
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
