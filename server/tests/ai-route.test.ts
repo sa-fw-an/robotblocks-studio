@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../ai/ai-config.ts';
 import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
 import type { AiTool } from '../ai/ai-route.ts';
-import { readText } from '../ai/read-input.ts';
+import { fieldOf, readTrimmedText } from '../json.ts';
 
 const CONFIG: AiConfig = {
   baseUrl: 'https://provider.test/v1',
@@ -16,7 +16,7 @@ const CONFIG: AiConfig = {
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
 const REPEAT: AiTool = {
   toRequest(body) {
-    const say = readText(body, 'say', 20);
+    const say = readTrimmedText(fieldOf(body, 'say'), 20);
     if (say === undefined) return undefined;
     return { system: 'Repeat.', messages: [{ role: 'user', text: say }], maxTokens: 10 };
   },

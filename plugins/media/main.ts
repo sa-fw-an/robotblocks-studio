@@ -17,6 +17,7 @@ import {
 } from './media-state';
 import { adjustIncoming } from './incoming';
 import memory from './memory';
+import { upgrades } from './upgrades';
 
 export default definePlugin({
   blocks: [
@@ -32,6 +33,7 @@ export default definePlugin({
   adjustIncoming,
   colors,
   memory,
+  upgrades,
   valueTypes: [{ name: 'picture', toText: () => '' }],
   pieces: [
     {

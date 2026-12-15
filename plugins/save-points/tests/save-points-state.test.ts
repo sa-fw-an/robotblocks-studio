@@ -99,3 +99,19 @@ test("deleting a project deletes its save points, and no other project's", async
   });
   expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
 });
+
+test('storage that failed to open is tried again on the next load', async () => {
+  const { state } = await startSavePoints();
+  state.storage = undefined;
+  vi.stubGlobal('indexedDB', {
+    open: () => {
+      throw new Error('No storage here');
+    },
+  });
+  await loadSavePoints(state);
+  vi.stubGlobal('indexedDB', makeFakeIndexedDb().indexedDB);
+
+  await loadSavePoints(state);
+
+  expect(state.shown.status).toBe('ready');
+});

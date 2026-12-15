@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -222,4 +222,38 @@ test('Show more leaves out a project the first page already showed', async () =>
 
   expect(await screen.findByRole('heading', { name: 'Square spiral' })).toBeTruthy();
   expect(screen.getAllByRole('heading', { name: 'Rain song' })).toHaveLength(1);
+});
+
+test("an older search that answers late does not replace a newer search's projects", async () => {
+  let answerSlowSearch: () => void = () => undefined;
+  vi.stubGlobal('fetch', (url: string) => {
+    const old = { ...SHARED, id: 'a3', title: 'Old tune' };
+    const projects = url.includes('text=fast')
+      ? [{ ...SHARED, id: 'a2', title: 'Square spiral' }]
+      : [SHARED];
+    if (!url.includes('text=slow'))
+      return Promise.resolve(Response.json({ projects, hasMore: false }));
+    return new Promise((resolve) => {
+      answerSlowSearch = () => {
+        resolve(Response.json({ projects: [old], hasMore: false }));
+      };
+    });
+  });
+  await showPlanet();
+  await screen.findByRole('heading', { name: 'Rain song' });
+  const search = (words: string) => {
+    fireEvent.change(screen.getByLabelText('Words'), { target: { value: words } });
+    fireEvent.click(screen.getByRole('button', { name: 'Find' }));
+  };
+
+  search('slow');
+  search('fast');
+  await screen.findByRole('heading', { name: 'Square spiral' });
+  await act(async () => {
+    answerSlowSearch();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
+  expect(screen.queryByRole('heading', { name: 'Old tune' })).toBeNull();
+  expect(screen.getByRole('heading', { name: 'Square spiral' })).toBeTruthy();
 });

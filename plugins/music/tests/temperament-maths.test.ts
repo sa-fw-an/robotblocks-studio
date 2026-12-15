@@ -4,7 +4,13 @@ import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import type { PitchValue } from '../pitch-names';
 import { scaleStepsBetween, semitoneOfDegree } from '../scales';
-import { EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf, TEMPERAMENT_NAMES } from '../temperaments';
+import {
+  EQUAL_TEMPERAMENT,
+  octaveRatioOf,
+  ratiosOf,
+  TEMPERAMENT_NAMES,
+  writtenRatiosOf,
+} from '../temperaments';
 import { tunedHertz } from '../tuned-hertz';
 
 const C4: PitchValue = { name: 'C', octave: 4 };
@@ -207,4 +213,15 @@ test('intervals are named in music notation from their scale steps and semitones
   expect(intervalName(-4, -7)).toBe('P5');
   expect(intervalName(7, 12)).toBe('P8');
   expect(intervalName(9, 16)).toBe('M10');
+});
+
+test('just and Pythagorean are written as fractions; equal and meantone have none', () => {
+  expect(writtenRatiosOf('just')?.[7]).toBe('3/2');
+  expect(writtenRatiosOf('pythagorean')).toEqual([
+    ...['1/1', '256/243', '9/8', '32/27', '81/64', '4/3'],
+    ...['729/512', '3/2', '128/81', '27/16', '16/9', '243/128'],
+  ]);
+  expect(writtenRatiosOf('equal')).toBeUndefined();
+  expect(writtenRatiosOf('meantone-third')).toBeUndefined();
+  expect(writtenRatiosOf('no-such-temperament')).toBeUndefined();
 });

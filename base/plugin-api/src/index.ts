@@ -48,6 +48,7 @@ export {
   fractionFromNumber,
   fractionToNumber,
   fractionToText,
+  greatestCommonDivisor,
   isFraction,
   makeFraction,
   multiplyFractions,

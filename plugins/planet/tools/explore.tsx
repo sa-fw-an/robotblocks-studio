@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SharedProject } from '../planet-answers';
@@ -28,8 +28,13 @@ function addNew(earlier: SharedProject[], page: SharedProject[]): SharedProject[
 // A later page adds to the list; a new search starts it again.
 function useFound(planet: Planet) {
   const [found, setFound] = useState<Found>({ query: FIRST_QUERY, projects: [], hasMore: false });
+  const latestAsk = useRef(0);
   async function find(query: ListQuery): Promise<void> {
-    const answer = await listShared(planet.address, query);
+    latestAsk.current += 1;
+    const ask = latestAsk.current;
+    const answer = await listShared(planet.server, query);
+    // A newer search or page was asked for while this one loaded: only its answer is shown.
+    if (ask !== latestAsk.current) return;
     if (!answer.isOk) {
       planet.say(answer.problem);
       return;
