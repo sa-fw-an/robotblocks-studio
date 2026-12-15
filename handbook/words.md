@@ -24,7 +24,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **picker** | The small window that opens to choose a slot's value. | widget |
 | **quick picks** | The ready-made choices a picker offers. | presets |
 | **trigger** | What starts a Start block: Play, a call, a tool click, or a named trigger. | event |
-| **code shape** | How the Code tool writes one block as JavaScript: its method name, slot order and mouths. | |
+| **code shape** | How the Code tool writes one block as JavaScript: its method name, slot order and mouths, made from the block's definition. | |
 | **placeholder** | A grey block that keeps a block whose plugin is off or unknown. | ghost |
 
 ## Plugins
