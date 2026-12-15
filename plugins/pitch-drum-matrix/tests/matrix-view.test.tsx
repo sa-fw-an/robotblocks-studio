@@ -108,3 +108,17 @@ test('kept marks are not used once the block has other drums', async () => {
     .filter((button) => button.getAttribute('aria-pressed') === 'true');
   expect(pressed).toEqual([]);
 });
+
+test('the grid is one Tab stop and the arrow keys move between its cells', async () => {
+  await showMatrix();
+  const start = screen.getByRole('button', { name: 'sol 4, kick drum' });
+  start.focus();
+
+  fireEvent.keyDown(start, { key: 'ArrowDown' });
+  fireEvent.keyDown(screen.getByRole('button', { name: 'mi 4, kick drum' }), { key: 'End' });
+
+  const last = screen.getByRole('button', { name: 'mi 4, ride bell' });
+  expect(document.activeElement).toBe(last);
+  expect(last.tabIndex).toBe(0);
+  expect(start.tabIndex).toBe(-1);
+});
