@@ -242,13 +242,14 @@ function isSamePitch(first: PitchValue, second: PitchValue): boolean {
 // Hertz turns into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
 /** Adds a pitch given in hertz, as the `hertz` block does. Unchanged, it plays at exactly these hertz. */
 export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void {
-  const target = targetOf(player, note);
-  const { thread, tuning } = target;
+  const plainTarget = targetOf(player, note);
+  const { thread, tuning } = plainTarget;
   const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
   // Hertz keep their own octave, so a pitch people can't hear stays unheard.
   const moved = movedPitch(thread, nearest, tuning);
   const changed = moved.pitch;
+  const target = { ...plainTarget, ratio: plainTarget.ratio * ratioOfPart(moved.partSemitones) };
   // Hertz map to a drum, and play one, by their nearest pitch.
   const semitone = semitoneOf(changed, tuning);
   if (mapToDrum(thread, semitone)) return;
@@ -262,7 +263,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   const shift = isSamePitch(changed, nearest)
     ? 1
     : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);
-  const changedHz = hz * shift * ratioOfPart(moved.partSemitones) * thread.ratio;
+  const changedHz = hz * shift * target.ratio;
   addSound(target, changedHz, hertzText(changedHz));
   addIntervals(target, changed);
 }
