@@ -187,11 +187,10 @@ test('picking a key writes it into the tool block’s set-key in one edit step, 
 
   expect(record.applied).toHaveLength(1);
   expect(record.applied[0]?.label).toBe('chord-builder.steps.changeKey');
-  expect(record.applied[0]?.changes.at(-1)).toEqual({
-    kind: 'addBlock',
-    id: 'k1',
-    block: { name: 'music.set-key', slots: { key: 'D', mode: 'minor' } },
-  });
+  expect(record.applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'k1', slot: 'key', before: 'G', after: 'D' },
+    { kind: 'setSlot', id: 'k1', slot: 'mode', before: 'major', after: 'minor' },
+  ]);
 });
 
 test('with no set-key inside the tool block, picking a key changes only the tool', async () => {

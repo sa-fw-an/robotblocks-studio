@@ -25,6 +25,11 @@ function isInside(target: EventTarget | null, selector: string): boolean {
   return target instanceof Element && target.closest(selector) !== null;
 }
 
+/** True while a text box, picker or search box has focus, or holds the key press: keys are left to it then. */
+export function isTyping(target: EventTarget | null): boolean {
+  return isInside(target, TYPING_FIELDS);
+}
+
 function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
   const key = press.key.toLowerCase();
   if (key === 'enter') return 'play';
@@ -41,7 +46,7 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
 export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefined {
   if (press.defaultPrevented) return undefined;
   if (press.key === 'F6') return press.shiftKey ? 'previousSpace' : 'nextSpace';
-  if (isInside(press.target, TYPING_FIELDS)) return undefined;
+  if (isTyping(press.target)) return undefined;
   if (press.ctrlKey || press.metaKey) return findCommandAction(press);
   if (press.key === 'Escape') return 'stop';
   if (press.key === ' ' && !isInside(press.target, CONTROLS)) return 'playOrStop';

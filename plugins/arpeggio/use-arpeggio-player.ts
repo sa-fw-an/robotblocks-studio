@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
-import type { SoundService } from '../sound/services';
+import type { PreviewStep, SoundService } from '../sound/services';
 import type { Sound } from './marks';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'arpeggio';
 const PREVIEW_VOLUME = 50;
-const MILLISECONDS_PER_SECOND = 1000;
 const SECONDS_PER_MINUTE = 60;
 // The tempo counts quarter notes a minute.
 const BEATS_PER_WHOLE_NOTE = 4;
@@ -18,43 +17,44 @@ function secondsOf(api: PluginApi, wholeNotes: number): number {
   return (wholeNotes * BEATS_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / tempo;
 }
 
-/** Plays a sound now, unless it is a rest. */
-export function playSound(api: PluginApi, sound: Sound): void {
-  if (sound.hz === undefined) return;
-  api.services.get<SoundService>('sound').playNow({
+// A rest plays nothing, but still takes its time.
+function previewStep(api: PluginApi, sound: Sound): PreviewStep {
+  const seconds = secondsOf(api, sound.wholeNotes);
+  if (sound.hz === undefined) return { seconds, notes: [], hits: [] };
+  const note = {
     channel: PREVIEW_CHANNEL,
     instrument: PREVIEW_INSTRUMENT,
     hz: sound.hz,
-    length: secondsOf(api, sound.wholeNotes),
+    length: seconds,
     volume: PREVIEW_VOLUME,
-  });
+  };
+  return { seconds, notes: [note], hits: [] };
 }
 
-/** Plays the sounds one after another with page timers (a preview, not program time) and says which is sounding. */
+/** Plays a sound now, unless it is a rest. */
+export function playSound(api: PluginApi, sound: Sound): void {
+  for (const note of previewStep(api, sound).notes) {
+    api.services.get<SoundService>('sound').playNow(note);
+  }
+}
+
+/** Plays the sounds one after another as a preview on the sound clock and says which is sounding. */
 export function useArpeggioPlayer(api: PluginApi) {
   const [soundingIndex, setSoundingIndex] = useState<number | undefined>(undefined);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // The stop of the preview playing now. Stopping one that ended does nothing.
+  const stopPreview = useRef<() => void>(() => undefined);
 
   const stop = () => {
-    for (const timer of timers.current) clearTimeout(timer);
-    timers.current = [];
-    setSoundingIndex(undefined);
+    stopPreview.current();
   };
   useEffect(() => stop, []);
 
   const play = (sounds: readonly Sound[]) => {
     stop();
-    let startSeconds = 0;
-    sounds.forEach((sound, index) => {
-      const begin = () => {
-        playSound(api, sound);
-        setSoundingIndex(index);
-      };
-      if (index === 0) begin();
-      else timers.current.push(setTimeout(begin, startSeconds * MILLISECONDS_PER_SECOND));
-      startSeconds += secondsOf(api, sound.wholeNotes);
-    });
-    timers.current.push(setTimeout(stop, startSeconds * MILLISECONDS_PER_SECOND));
+    const steps = sounds.map((sound) => previewStep(api, sound));
+    stopPreview.current = api.services
+      .get<SoundService>('sound')
+      .playPreview(steps, setSoundingIndex);
   };
 
   return { isPlaying: soundingIndex !== undefined, soundingIndex, play, stop };

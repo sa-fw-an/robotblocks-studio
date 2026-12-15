@@ -78,14 +78,13 @@ test('`forever` with nothing inside does not freeze the page.', async () => {
   expect(saidWords(messages)).toEqual(['still here', 'still here', 'still here']);
 });
 
-test('Stop ends all threads at once, runs the end hooks and the stopped hooks', async () => {
+test('Stop ends all threads at once and runs the stopped hooks', async () => {
   const hooks: string[] = [];
   const parts = makeRunParts(twoStacks, [
     {
       name: 'watcher',
       contents: {
         run: {
-          threadEnded: (_api, thread) => hooks.push(`ended ${thread.id}`),
           stopped: () => hooks.push('stopped'),
         },
       },
@@ -97,7 +96,9 @@ test('Stop ends all threads at once, runs the end hooks and the stopped hooks', 
   engine.stop();
   clock.advance(1);
 
-  expect(hooks).toEqual(['ended 1', 'ended 2', 'stopped']);
+  const ended = messages.filter((message) => message.name === 'run.threadEnded');
+  expect(ended.map((message) => message.thread)).toEqual([1, 2]);
+  expect(hooks).toEqual(['stopped']);
   expect(engine.status()).toBe('stopped');
   expect(messages.at(-1)?.name).toBe('run.stopped');
   expect(saidWords(messages)).toEqual(['a1', 'a2', 'b1']);

@@ -1,5 +1,5 @@
+import type { NewBlock } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
-import type { NewBlock } from '../tools/services';
 import type { Key, TimedChange } from './change-blocks';
 import { isSameLoudness, isSameMarks, loudnessBlocks, markedBlocks, styleOf } from './note-styles';
 import type { NoteStyle } from './note-styles';

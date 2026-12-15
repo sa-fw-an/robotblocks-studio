@@ -6,7 +6,7 @@ import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { BlockExample } from './block-example';
 import { useCloseOnPressOutside } from '../press-outside';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
@@ -158,7 +158,7 @@ function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
 function helpWords(editor: BlockEditor, blockName: string): string {
   const help = editor.findLook(blockName)?.text.help;
   if (help !== undefined) return help;
-  const plugin = blockName.slice(0, blockName.indexOf('.'));
+  const plugin = pluginOfName(blockName);
   return fillWords(editor.findText('editor.needsPlugin'), { plugin });
 }
 

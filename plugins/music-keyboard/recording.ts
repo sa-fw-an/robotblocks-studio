@@ -1,4 +1,4 @@
-import type { NewBlock } from '../tools/services';
+import type { NewBlock } from '@rbs/plugin-api';
 import type { ToolKey } from './tool-keys';
 
 /** One key press as played: its key, and when it started and ended, in page milliseconds. */

@@ -3,6 +3,7 @@ import {
   divideFractions,
   makeFraction,
   multiplyFractions,
+  nameKey,
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Fraction, MayPause } from '@rbs/plugin-api';
@@ -13,11 +14,6 @@ import type { BeatHook, HelperStart, Meter, MusicThreadMemory, TempoStretch } fr
 
 // Actions belong to logic, so music finds them by the Start block's full name.
 const ACTION_BLOCK = 'logic.action';
-
-// Names match as logic's do: ends trimmed, each run of spaces (non-breaking too) as one, any case.
-function nameKey(name: string): string {
-  return name.trim().replace(/\s+/g, ' ').toLowerCase();
-}
 
 function isSameName(first: string, second: string): boolean {
   return nameKey(first) === nameKey(second);

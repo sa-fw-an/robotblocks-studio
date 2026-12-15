@@ -46,7 +46,8 @@ export function useScanner(props: ToolProps) {
       player.play(findNotes(grid.cells), pitches, grid.columnCount);
     },
     save: () => {
-      saveNotes(api, findNotes(grid.cells), pitches, grid.columnCount);
+      const notes = findNotes(grid.cells);
+      saveNotes(api, { notes, columnCount: grid.columnCount }, pitches, toolWindow.openedFrom);
       toolWindow.setUnsavedWork(false);
       say('saved');
     },

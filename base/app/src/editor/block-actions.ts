@@ -3,6 +3,7 @@ import { markStack } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { makeDeleteStep } from './block-steps';
+import { findBox } from './find-box';
 import { makeMoveStep } from './move-step';
 import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
@@ -15,11 +16,9 @@ const TAKE_OUT_GAP = 40;
 
 /** Where a block sits in the world now, from the stack layouts. */
 export function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
-  for (const stack of editor.layoutsFor(editor.source.read())) {
-    const box = stack.boxes.find((candidate) => candidate.id === block);
-    if (box !== undefined) return { x: stack.x + box.x, y: stack.y + box.y };
-  }
-  throw new Error(`Block ${block} is not drawn in any stack`);
+  const found = findBox(editor.layoutsFor(editor.source.read()), block);
+  if (found === undefined) throw new Error(`Block ${block} is not drawn in any stack`);
+  return { x: found.stack.x + found.box.x, y: found.stack.y + found.box.y };
 }
 
 /** Where a duplicate of blocks that sit at `from` goes. */
@@ -104,9 +103,7 @@ export async function pasteClipboard(editor: BlockEditor, at: Position): Promise
  * The menu's way to move one block, since only Alt-drag does it with a mouse. */
 export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
   const project = editor.source.read();
-  const stack = editor
-    .layoutsFor(project)
-    .find((layout) => layout.boxes.some((box) => box.id === block));
+  const stack = findBox(editor.layoutsFor(project), block)?.stack;
   if (stack === undefined) return;
   const x = stack.x + stack.width + TAKE_OUT_GAP;
   const spot: Spot = { kind: 'newStack', x, y: findBlockPosition(editor, block).y };

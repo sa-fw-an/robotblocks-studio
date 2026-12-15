@@ -1,3 +1,4 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type {
   EngineApi,
   FilesApi,
@@ -50,17 +51,13 @@ export type LoadedPlugin = { info: PluginInfo; contents: PluginContents; isStart
 
 type KernelParts = { registry: Registry; bus: MessageBus; base: BaseParts };
 
-function ownerOf(name: string): string {
-  return name.split('.')[0] ?? name;
-}
-
 function isBaseTopic(topic: string): boolean {
   return BASE_TOPICS.includes(topic);
 }
 
 /** Throws unless the message is `<plugin>.<a short name in the plugin's messages>`. */
 export function checkCanSend(plugin: string, name: string, messages: readonly string[] = []): void {
-  const isMine = ownerOf(name) === plugin && messages.includes(name.slice(plugin.length + 1));
+  const isMine = pluginOfName(name) === plugin && messages.includes(name.slice(plugin.length + 1));
   if (!isMine) throw new Error(`${plugin} can't send "${name}": it isn't in its messages`);
 }
 
@@ -80,8 +77,8 @@ function checkCanProvide(plugin: LoadedPlugin, name: string, registry: Registry)
 function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
   const me = plugin.info.name;
   function checkCanUse(name: string): void {
-    if (canUse(plugin.info, ownerOf(name))) return;
-    throw new Error(`${me} asked for "${name}", but ${ownerOf(name)} is not in its needs`);
+    if (canUse(plugin.info, pluginOfName(name))) return;
+    throw new Error(`${me} asked for "${name}", but ${pluginOfName(name)} is not in its needs`);
   }
 
   return {
@@ -126,7 +123,7 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
       bus.send({ name, data });
     },
     on(name, hear) {
-      const topic = ownerOf(name);
+      const topic = pluginOfName(name);
       if (!isBaseTopic(topic) && !canUse(info, topic)) {
         throw new Error(`${info.name} can't listen to "${name}": ${topic} is not in its needs`);
       }

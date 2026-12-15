@@ -1,27 +1,16 @@
 import { definePlugin } from '@rbs/plugin-api';
-import type { Project } from '@rbs/plugin-api';
-import type { ScoreService } from '../score/services';
-import { readMeter } from './conductor';
-import type { Meter } from './conductor';
+import type { MusicSettingsService, StartingMusic } from '../music/services';
+import type { MeterNumbers, ScoreService } from '../score/services';
 import { keyChangesIn } from './key-changes';
 import { writeMidi } from './write-midi';
 import type { StartTiming } from './write-midi';
 
-// The music plugin's tempo and meter settings start at these.
-const MUSIC_START_TEMPO = 90;
-const MUSIC_START_METER: Meter = { numerator: 4, denominator: 4 };
 // A program with `forever` is cut here. A MIDI file stays small, so it may be as long as a WAV may.
 const LONGEST_SECONDS = 600;
 
-// The project keeps the music plugin's settings by owner; they are another plugin's data, so they are checked.
-function startTimingOf(project: Project): StartTiming {
-  const music = project.settings['music'] ?? {};
-  const tempo = music['tempo'];
-  const meter = music['meter'];
-  return {
-    quartersPerMinute: typeof tempo === 'number' ? tempo : MUSIC_START_TEMPO,
-    meter: (typeof meter === 'string' ? readMeter(meter) : undefined) ?? MUSIC_START_METER,
-  };
+function startTimingOf(music: StartingMusic, meterNumbers: MeterNumbers): StartTiming {
+  const { top, bottom } = meterNumbers(music.meter);
+  return { quartersPerMinute: music.tempo, meter: { numerator: top, denominator: bottom } };
 }
 
 export default definePlugin({
@@ -31,13 +20,14 @@ export default definePlugin({
       label: 'export-midi.label',
       extension: 'mid',
       mimeType: 'audio/midi',
-      async run(project, ctx) {
+      async run(_project, ctx) {
         const render = await ctx.render({ maxTime: LONGEST_SECONDS });
         const score = ctx.api.services.get<ScoreService>('score');
-        const keys = keyChangesIn(project, render.messages, score);
+        const music = ctx.api.services.get<MusicSettingsService>('music.settings').startingMusic();
+        const keys = keyChangesIn(music, render.messages, score);
         const drumKeyOf = (instrument: string) => score.placeDrum(instrument).midiKey;
         const fromScore = { keys, drumKeyOf, meterNumbers: score.meterNumbers };
-        const file = writeMidi(render, startTimingOf(project), fromScore);
+        const file = writeMidi(render, startTimingOf(music, score.meterNumbers), fromScore);
         // A file with no notes would only puzzle the user, so the export stops and says why.
         if (file === undefined) ctx.api.notify('nothingToSave', { kind: 'warning' });
         return file;

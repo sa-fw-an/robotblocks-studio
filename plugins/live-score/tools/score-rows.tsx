@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicSettingsService } from '../../music/services';
 import type { HeardScore, ScoreService } from '../../score/services';
 import { barStarts } from '../bars';
 import { changeRoom } from '../change-room';
@@ -94,7 +95,8 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
       drawing: writtenDrawing(parts, plan, true, marks),
     };
   }
-  const roll = planPianoRoll(thread.notes);
+  const { a4 } = api.services.get<MusicSettingsService>('music.settings').startingMusic();
+  const roll = planPianoRoll(thread.notes, a4);
   if (roll === undefined) return undefined;
   return {
     kind: 'roll',
@@ -169,7 +171,7 @@ export function writeThread(
 ): { written: HeardScore; bars: BarLine[] } {
   if (thread.notes.length === 0) return { written: NOTHING_WRITTEN, bars: [] };
   const score = api.services.get<ScoreService>('score');
-  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes), thread.pickup);
+  const written = score.writeHeard(heardNotes(thread.notes), thread.pickup);
   const part = written.pitch ?? written.kit ?? written.line;
   const notes = part === undefined ? [] : planWrittenNotes(part);
   // Every staff of a thread shares its bar lines, so each leaves the room the pitch staff's key needs.

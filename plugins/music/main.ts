@@ -109,6 +109,7 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { printedPitchText } from './printed-pitch';
+import { makeSettingsService } from './settings-service';
 import { makeTempoService } from './tempo-service';
 import { listModes } from './modes';
 import { makePitchesService } from './pitches-service';
@@ -121,7 +122,7 @@ import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
 import { makeWordsService } from './words-service';
 import { noteValueSlotType } from './slots/note-value';
-import { pitchSlotType, pitchValueType } from './slots/pitch';
+import { pitchSlotType } from './slots/pitch';
 
 export default definePlugin({
   blocks: [
@@ -243,7 +244,6 @@ export default definePlugin({
   templates: MUSIC_TEMPLATES,
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],
-  valueTypes: [pitchValueType],
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
@@ -253,6 +253,7 @@ export default definePlugin({
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));
     api.services.provide('music.tempo', makeTempoService(api));
+    api.services.provide('music.settings', makeSettingsService(api));
     api.services.provide('music.pitches', makePitchesService());
     api.services.provide('music.modes', { listModes });
     api.services.provide('music.key', makeKeyService(api));

@@ -1,13 +1,13 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type { Project, ProjectPlugin } from '@rbs/plugin-api';
 import { compareText } from './block-order';
-import { pluginNameOf } from './placeholders';
 import type { InstalledPlugin } from './program-setup';
 
 const BASE_SETTINGS_OWNER = 'app'; // the base's own settings are under `app`
 
 function usedPluginNames(project: Project): string[] {
   const names = new Set([
-    ...Object.values(project.blocks).map((block) => pluginNameOf(block.name)),
+    ...Object.values(project.blocks).map((block) => pluginOfName(block.name)),
     ...Object.keys(project.settings).filter((owner) => owner !== BASE_SETTINGS_OWNER),
     ...Object.keys(project.pluginData),
   ]);

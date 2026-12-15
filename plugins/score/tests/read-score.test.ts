@@ -1,5 +1,7 @@
 import type { Booking, HeadlessRender, Project, SentMessage } from '@rbs/plugin-api';
+import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { StartingMusic } from '../../music/services';
 import { readScore } from '../read-score';
 
 const PROJECT: Project = {
@@ -15,6 +17,14 @@ const PROJECT: Project = {
   assets: [],
   stacks: [],
   blocks: {},
+};
+
+// The music settings a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
+const MUSIC: StartingMusic = {
+  tempo: 90,
+  meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
+  key: { tonic: 'C', mode: 'major' },
+  a4: 440,
 };
 
 const GOOD_NOTE = {
@@ -34,6 +44,8 @@ function nameOf(instrument: string): string {
   return instrument.replace('drums.', '');
 }
 
+const WORDS = { nameOf, roundedLine: ROUNDED_LINE };
+
 function renderOf(messages: SentMessage[]): HeadlessRender {
   return { bookings: [], messages, endReason: 'finished', endTime: 1 };
 }
@@ -49,7 +61,7 @@ test('music messages with missing or wrong fields are skipped, and the good ones
     { name: 'music.notePlayed', data: { ...GOOD_NOTE, thread: 2 } },
   ]);
 
-  const score = readScore(PROJECT, render, nameOf, ROUNDED_LINE);
+  const score = readScore(PROJECT, render, MUSIC, WORDS);
 
   expect(score.tempo).toBe(90);
   expect(score.parts).toHaveLength(1);
@@ -76,8 +88,8 @@ test("the key, meter and tempo set before the first note are the part's start, n
       { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
       noteAt('0'),
     ]),
-    nameOf,
-    ROUNDED_LINE,
+    MUSIC,
+    WORDS,
   );
   const part = score.parts[0];
 
@@ -96,8 +108,8 @@ test('a key, meter or tempo change between notes goes on the next note', () => {
       { name: 'music.tempoChanged', data: { thread: 1, bpm: 120, isMaster: false } },
       noteAt('1/4'),
     ]),
-    nameOf,
-    ROUNDED_LINE,
+    MUSIC,
+    WORDS,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toMatchObject({
@@ -116,8 +128,8 @@ test('a change to what the part already has is not written', () => {
       { name: 'music.tempoChanged', data: { thread: 1, bpm: 90, isMaster: false } },
       noteAt('1/4'),
     ]),
-    nameOf,
-    ROUNDED_LINE,
+    MUSIC,
+    WORDS,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toBeUndefined();
@@ -132,8 +144,8 @@ test('a meter change starts a new bar, even after a bar that is not full', () =>
       { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
       noteAt('1/4', '3/4'),
     ]),
-    nameOf,
-    ROUNDED_LINE,
+    MUSIC,
+    WORDS,
   );
   const measures = score.parts[0]?.measures ?? [];
 
@@ -153,8 +165,8 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
       drumsAt('0', ['drums.snare', 'drums.triangle-bell']),
       drumsAt('1/4', ['drums.dog']),
     ]),
-    nameOf,
-    ROUNDED_LINE,
+    MUSIC,
+    WORDS,
   );
   const instruments = (index: number) =>
     score.parts[index]?.measures[0]?.notes.map((note) => note.drums.map((drum) => drum.instrument));
@@ -165,12 +177,7 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
 });
 
 test('a drum carries its name from the drums plugin, for the exporters and the Live score', () => {
-  const score = readScore(
-    PROJECT,
-    renderOf([STARTED, drumsAt('0', ['drums.gong'])]),
-    nameOf,
-    ROUNDED_LINE,
-  );
+  const score = readScore(PROJECT, renderOf([STARTED, drumsAt('0', ['drums.gong'])]), MUSIC, WORDS);
 
   expect(score.parts[0]?.measures[0]?.notes[0]?.drums[0]?.name).toBe('gong');
 });
@@ -187,7 +194,7 @@ test("each pitch is spelled from the message's hertz, even when a tie held it an
   };
   const render = { ...renderOf([STARTED, chord]), bookings: [doOnly] };
 
-  const score = readScore(PROJECT, render, nameOf, ROUNDED_LINE);
+  const score = readScore(PROJECT, render, MUSIC, WORDS);
 
   expect(score.parts[0]?.measures[0]?.notes[0]?.pitches).toEqual([
     { step: 'G', alter: 0, octave: 4 },
@@ -210,7 +217,7 @@ test('a pitch two chords share is tied on its own, and the other pitches are not
     chordAt('1/4', ['sol 4', 'do 4'], [392, 261.63], [392]),
   ]);
 
-  const notes = readScore(PROJECT, render, nameOf, ROUNDED_LINE).parts[0]?.measures[0]?.notes;
+  const notes = readScore(PROJECT, render, MUSIC, WORDS).parts[0]?.measures[0]?.notes;
 
   expect(notes?.[0]).toMatchObject({ isTiedToNext: false, tiedPitches: [0] });
   expect(notes?.[1]?.tiedPitches).toBeUndefined();

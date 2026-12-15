@@ -104,8 +104,7 @@ test('"Stage has no idea turtles exist": no stage code names turtles', () => {
   expect(findCodeLinesNaming(/turtle/i)).toEqual([]);
 });
 
-test('stage gives the color value type and slot type', () => {
-  expect(main.valueTypes?.map((type) => type.name)).toEqual(['color']);
+test('stage gives the color slot type', () => {
   expect(main.slotTypes?.map((type) => [type.name, type.holds])).toEqual([
     ['color', 'stage.color'],
   ]);

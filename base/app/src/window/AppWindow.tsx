@@ -7,7 +7,6 @@ import type { FindText } from '../find-text';
 import { Notifications } from '../notifications/Notifications';
 import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
-import type { AppStorage } from '../storage';
 import { useFileActions } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { readBaseSettings } from './base-settings';
@@ -58,7 +57,6 @@ export type AppWindowProps = {
   engine: RunEngine & DrawingEngine;
   run: RunSource;
   project: ProjectSource;
-  storage: AppStorage;
   userSettings: UserSettings;
   findText: FindText;
   // The app's release version, which Help ▸ About shows; the join knows it from its build.
@@ -180,6 +178,7 @@ function drawStatusBar(
   return (
     <StatusBar
       {...props}
+      storage={props.projectStorage.appStorage}
       pieces={listPieces(props.kernel.registry, 'status.bar')}
       parts={parts}
       hiddenProblem={props.hiddenProblem(() => {

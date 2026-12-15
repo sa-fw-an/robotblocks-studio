@@ -5,8 +5,8 @@ and keep it as blocks.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                                |
+| --------------------- | --------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `pitch-drum-matrix` (Start, trigger `tool`): a click opens the matrix |
 
 The `music.pitch` blocks inside `pitch-drum-matrix` are the rows, and its `drums.play-drum`
@@ -18,6 +18,8 @@ re 4, and the kick drum, snare drum and ride bell.
 - Each cell is a button: pressed means that row's pitch plays that drum. A pitch plays one drum,
   so pressing another cell in the row moves the mark; pressing a marked cell clears it. Pressing
   plays the pitch, then the drum a quarter of a second later.
+- The grid is one Tab stop; the **arrow keys** move between cells (mirrored in right to left),
+  **Home** and **End** go to the first and last drum of the row, and Enter or Space presses.
 - **Play** goes down the rows, a second each, playing each marked row; the row playing is tinted.
 - **Clear** clears every mark.
 - The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one
@@ -43,7 +45,7 @@ re 4, and the kick drum, snare drum and ride bell.
 - `music`: the pitch and note blocks, `music.pitches` to read pitch names, and `music.key` to
   spell and name the pitches it writes.
 - `drums`: the drum blocks, and the kit sounds as `drums.<id>` instruments.
-- `sound`: plays the previews.
+- `sound`: plays the previews, booked in time with `playPreview`.
 
 ## Services it gives
 

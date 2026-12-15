@@ -140,7 +140,7 @@ export function ModeWheelView({ api, toolWindow }: ToolProps): ReactNode {
       <MakeModeForm
         api={api}
         make={(name) => {
-          makeModeBlocks(api, mode.steps, name);
+          makeModeBlocks(api, mode.steps, name, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
       />

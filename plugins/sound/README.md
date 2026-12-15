@@ -19,6 +19,10 @@ Nothing.
   note that sounds until `releaseNow(channel)` lets go of its channel, like a key held down (at
   most 30 s). Before its instrument has loaded, a held note plays a short 0.5 s preview instead,
   so a release can never come before the sound.
+  A tool's Play uses `playPreview(steps, showStep)`: once the steps' instruments are ready, it
+  books every step on the sound clock (`preview.ts`), so the preview keeps time however busy the
+  page is, and a page timer only tells `showStep` which step sounds. Its stop cancels the steps
+  still to come; a sound already started rings out.
 - `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export. In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
 - `sound.mic`: the one microphone, shared by the mic blocks and the tuner. `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.

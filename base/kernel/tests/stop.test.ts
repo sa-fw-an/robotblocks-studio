@@ -23,7 +23,7 @@ test('plugins stop in reverse load order', async () => {
 test('a stop that throws is reported, and what the plugin added is removed anyway', async () => {
   const errors: Error[] = [];
   const contents = {
-    messages: ['splashed'],
+    blocks: [{ name: 'wave', palette: 'waves', shape: 'command' as const }],
     stop() {
       throw new Error('broken on purpose');
     },
@@ -35,7 +35,7 @@ test('a stop that throws is reported, and what the plugin added is removed anywa
   kernel.stopPlugins();
 
   expect(errors.map((error) => error.message)).toEqual(['sea failed to stop']);
-  expect(kernel.registry.messages.size).toBe(0);
+  expect(kernel.registry.blocks.size).toBe(0);
 });
 
 test('stopping a plugin keeps what another plugin with a longer name added', async () => {
@@ -47,12 +47,12 @@ test('stopping a plugin keeps what another plugin with a longer name added', asy
   };
   const catalog = [
     makePlugin('sea', { contents: crashing }),
-    makePlugin('seaside', { contents: { messages: ['splashed'] } }),
+    makePlugin('seaside', { contents: { blocks: crashing.blocks } }),
   ];
 
   const kernel = await startTestPlugins(catalog, ['sea', 'seaside']);
 
-  expect([...kernel.registry.messages]).toEqual(['seaside.splashed']);
+  expect([...kernel.registry.blocks.keys()]).toEqual(['seaside.wave']);
 });
 
 test('a stopped plugin has no api any more', async () => {

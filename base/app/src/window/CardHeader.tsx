@@ -17,8 +17,6 @@ type CardHeaderProps = {
   // Undefined when the card can't move: docked, full screen, folded, or on a phone.
   handle: CardHandle | undefined;
   buttons: CardButton[];
-  // Shown between the title and the buttons, like the stage's tabs.
-  children?: ReactNode;
 };
 
 type CardTitleProps = Pick<CardHeaderProps, 'title' | 'handle'>;
@@ -78,7 +76,7 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
 export function CardHeader(props: CardHeaderProps): ReactNode {
   const { handle } = props;
 
-  // A drag that starts on a button or tab is a press, not a move.
+  // A drag that starts on a button is a press, not a move.
   function dragHeader(event: PointerEvent<HTMLElement>): void {
     if (handle === undefined || !(event.target instanceof Element)) return;
     if (event.target.closest('button') !== null) return;
@@ -89,7 +87,6 @@ export function CardHeader(props: CardHeaderProps): ReactNode {
     <div className="rbs-card-header" onPointerDown={dragHeader}>
       <Icon name={props.icon} />
       <CardTitle {...props} />
-      {props.children}
       <CardButtons buttons={props.buttons} />
     </div>
   );

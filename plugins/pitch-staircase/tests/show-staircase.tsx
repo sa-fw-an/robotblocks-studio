@@ -2,10 +2,17 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
-import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { NoteBooking, SoundService } from '../../sound/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { StaircaseView } from '../staircase-view';
@@ -67,7 +74,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, word, blocks, label) => {
+    addActionStep: (_project, { word, blocks }, label) => {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);
@@ -86,6 +93,20 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
   };
 }
 
+// The preview plays every step at once, so a test sees what a whole play sounds.
+function fakeSound(record: ToolRecord): Pick<SoundService, 'playPreview'> {
+  return {
+    playPreview(steps, showStep) {
+      steps.forEach((step, place) => {
+        record.played.push(...step.notes);
+        showStep(place);
+      });
+      showStep(undefined);
+      return () => undefined;
+    },
+  };
+}
+
 function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -94,7 +115,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = fakeSound(record);
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },

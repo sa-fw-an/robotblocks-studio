@@ -1,3 +1,4 @@
+import { makeIdMaker } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -13,13 +14,7 @@ import { listInside } from './read-samples';
 const NEW_STACK_PLACE = { x: 40, y: 40 };
 
 // Ids only need to be unique inside the project.
-function freeIds(project: Project, count: number): BlockId[] {
-  const ids: BlockId[] = [];
-  for (let number = 1; ids.length < count; number += 1) {
-    if (project.blocks[`sampler${number}`] === undefined) ids.push(`sampler${number}`);
-  }
-  return ids;
-}
+const ID_START = 'sampler';
 
 function newSampleBlock(): ProjectBlock {
   const slots = Object.entries(sampleInstrumentBlock.slots ?? {}).map(
@@ -41,7 +36,9 @@ export function findSampleBlock(project: Project, top: BlockId): BlockId | undef
 
 /** Adds a sampler block holding a sample-instrument block, as a new stack. */
 export function addSamplerStep(project: Project): EditStep {
-  const [top = '', sample = ''] = freeIds(project, 2);
+  const makeId = makeIdMaker(project, ID_START);
+  const top = makeId();
+  const sample = makeId();
   const changes: Change[] = [
     { kind: 'addBlock', id: top, block: { name: 'sampler.sampler', inside: { do: sample } } },
     { kind: 'addBlock', id: sample, block: newSampleBlock() },
@@ -60,16 +57,9 @@ function setValueChanges(
   const id = findSampleBlock(project, top);
   const block = id === undefined ? undefined : project.blocks[id];
   if (id !== undefined && block !== undefined) {
-    const before = block.slots?.[slot];
-    if (before !== undefined) return [{ kind: 'setSlot', id, slot, before, after: value }];
-    // A slot with no saved value can't be set, so the block is swapped for one with every slot saved.
-    const slots = { ...newSampleBlock().slots, ...block.slots, [slot]: value };
-    return [
-      { kind: 'removeBlock', id, block },
-      { kind: 'addBlock', id, block: { ...block, slots } },
-    ];
+    return [{ kind: 'setSlot', id, slot, before: block.slots?.[slot], after: value }];
   }
-  const [newId = ''] = freeIds(project, 1);
+  const newId = makeIdMaker(project, ID_START)();
   const last = listInside(project, top).at(-1);
   const sample = newSampleBlock();
   return [

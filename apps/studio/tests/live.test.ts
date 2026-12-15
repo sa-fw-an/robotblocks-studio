@@ -46,6 +46,18 @@ test("a block's message reaches listeners with its run time", async () => {
   expect(heard.map((message) => message.runTime)).toEqual([0, 0, 0, 0, 0.5, 1]);
 });
 
+test('a live run still sends each loop pass to a listener, as a headless run records them', async () => {
+  const base = await startWithProject('logic-tour.json');
+  const heard = hearMessages(base, 'logic.passStarted');
+  const headless = await runHeadless(base.runParts, { seed: 1 });
+
+  await runLive(base);
+
+  const recorded = headless.messages.filter((message) => message.name === 'logic.passStarted');
+  expect(recorded.length).toBeGreaterThan(0);
+  expect(heard.map((message) => message.data)).toEqual(recorded.map((message) => message.data));
+});
+
 test('logic: every variable goes back to its starting value on Play', async () => {
   const base = await startWithProject('score.json');
   const heard = hearMessages(base, 'logic.printed');

@@ -88,6 +88,8 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
 
   return {
     send(message) {
+      // A loop sends a message each pass, so one nobody hears is not copied or queued at all.
+      if (!listeners.some((listener) => listener.name === message.name)) return;
       waiting.push({ message: frozenCopy(message), isEcho: isDelivering });
       if (isDeliveryBooked || isDelivering) return;
       isDeliveryBooked = true;

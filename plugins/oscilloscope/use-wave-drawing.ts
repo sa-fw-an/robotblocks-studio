@@ -6,21 +6,42 @@ import { wavePoints } from './wave-points';
 
 const LINE_WIDTH = 2;
 
-// A canvas needs real colours, so it reads the theme's CSS variables at draw time.
-function themeColor(canvas: HTMLCanvasElement, variable: string): string {
-  return getComputedStyle(canvas).getPropertyValue(variable);
+/** The theme's colours a wave is drawn in. */
+type WaveColors = { background: string; line: string };
+
+// A canvas needs real colours, so it reads the theme's CSS variables at draw time, once for all waves.
+function readColors(element: Element): WaveColors {
+  const style = getComputedStyle(element);
+  return {
+    background: style.getPropertyValue('--ui-bg'),
+    line: style.getPropertyValue('--ui-accent'),
+  };
 }
 
-function drawWave(canvas: HTMLCanvasElement, wave: Float32Array, zoom: number): void {
+function drawWave(
+  canvas: HTMLCanvasElement,
+  wave: Float32Array,
+  zoom: number,
+  colors: WaveColors,
+): void {
   const context = canvas.getContext('2d');
   if (context === null) return;
-  context.fillStyle = themeColor(canvas, '--ui-bg');
+  context.fillStyle = colors.background;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = themeColor(canvas, '--ui-accent');
+  context.strokeStyle = colors.line;
   context.lineWidth = LINE_WIDTH;
   context.beginPath();
   for (const { x, y } of wavePoints(wave, canvas, zoom)) context.lineTo(x, y);
   context.stroke();
+}
+
+function drawWaves(box: HTMLDivElement, waves: readonly ThreadWave[], zoom: number): void {
+  const colors = readColors(box);
+  const canvases = box.querySelectorAll('canvas');
+  waves.forEach(({ wave }, index) => {
+    const canvas = canvases[index];
+    if (canvas !== undefined) drawWave(canvas, wave, zoom, colors);
+  });
 }
 
 function isSameThreads(first: readonly ThreadId[], second: readonly ThreadWave[]): boolean {
@@ -32,7 +53,7 @@ function isSameThreads(first: readonly ThreadId[], second: readonly ThreadWave[]
 /** What the view draws: the threads that have sounded, and the box holding one canvas for each, in that order. */
 export type WaveDrawing = { threads: ThreadId[]; boxRef: RefObject<HTMLDivElement | null> };
 
-/** Draws each thread's sound on every screen frame, one wave per turtle. Paused, it keeps drawing the last waves, so zoom still works. */
+/** Draws each thread's sound on every screen frame, one wave per turtle. Paused, it draws the last waves once, and again on each zoom. */
 export function useWaveDrawing(api: PluginApi, zoom: number, isPaused: boolean): WaveDrawing {
   const boxRef = useRef<HTMLDivElement>(null);
   const lastWaves = useRef<ThreadWave[]>([]);
@@ -46,12 +67,9 @@ export function useWaveDrawing(api: PluginApi, zoom: number, isPaused: boolean):
       if (!isSameThreads(threads, lastWaves.current)) {
         setThreads(lastWaves.current.map(({ thread }) => thread));
       }
-      const canvases = boxRef.current?.querySelectorAll('canvas') ?? [];
-      lastWaves.current.forEach(({ wave }, index) => {
-        const canvas = canvases[index];
-        if (canvas !== undefined) drawWave(canvas, wave, zoom);
-      });
-      frame = requestAnimationFrame(showFrame);
+      if (boxRef.current !== null) drawWaves(boxRef.current, lastWaves.current, zoom);
+      // Paused waves don't change, so only a new zoom draws them again.
+      if (!isPaused) frame = requestAnimationFrame(showFrame);
     };
     frame = requestAnimationFrame(showFrame);
     return () => {

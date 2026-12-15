@@ -7,7 +7,7 @@ import {
   setSettingStep,
 } from '../../../plugins/timbre/timbre-edits';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
 const PLUGINS = ['logic', 'music', 'tools', 'timbre'];
@@ -31,6 +31,7 @@ function makeRecordingSound() {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
   const plugin = makeTestPlugin('sound', [], {
     start(api) {
@@ -50,6 +51,7 @@ async function startWithBell() {
     timer: clock,
     presetSettings: {},
     ...NO_USER_SETTINGS,
+    ...NO_TOOL_WINDOWS,
     announce: () => undefined,
     notify: () => undefined,
     assets: NO_ASSETS,

@@ -1,8 +1,7 @@
-/** One plugin piece in the toolbar: its full name, order, side and the width it takes when shown. */
+/** One plugin piece in the toolbar: its full name, order and the width it takes when shown. */
 export type ToolbarPieceRoom = {
   fullName: string;
   order: number;
-  side: 'start' | 'end';
   width: number;
 };
 
@@ -29,11 +28,10 @@ function sideWidth(widths: number[], itemGap: number): number {
 }
 
 function fits(toolbar: ToolbarRoom, shown: ToolbarPieceRoom[], hasMore: boolean): boolean {
-  const piecesOn = (side: 'start' | 'end') =>
-    shown.filter((piece) => piece.side === side).map((piece) => piece.width);
+  const pieces = shown.map((piece) => piece.width);
   const more = hasMore ? [toolbar.moreWidth] : [];
-  const start = sideWidth([...toolbar.baseStart, ...piecesOn('start')], toolbar.itemGap);
-  const end = sideWidth([...toolbar.baseEnd, ...piecesOn('end'), ...more], toolbar.itemGap);
+  const start = sideWidth(toolbar.baseStart, toolbar.itemGap);
+  const end = sideWidth([...toolbar.baseEnd, ...pieces, ...more], toolbar.itemGap);
   const sides = toolbar.isRunCentered ? 2 * Math.max(start, end) : start + end;
   const run = toolbar.run === 0 ? toolbar.sideGap : toolbar.run + 2 * toolbar.sideGap;
   return sides + run <= toolbar.room;

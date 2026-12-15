@@ -1,7 +1,6 @@
-import { assetIdOf, isList } from '@rbs/plugin-api';
+import { assetIdOf, isList, pluginOfName } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, Stack } from '@rbs/plugin-api';
 import { markStack } from './links';
-import { pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { writeProjectFile } from './write-project-file';
 
@@ -39,7 +38,7 @@ export function copyBlocks(
 ): string {
   const blocks = copiedBlocks(project, topIds);
   const assetIds = usedAssetIds(Object.values(blocks));
-  const pluginNames = new Set(Object.values(blocks).map((block) => pluginNameOf(block.name)));
+  const pluginNames = new Set(Object.values(blocks).map((block) => pluginOfName(block.name)));
   // Saved versions travel with the blocks, so a missing or newer plugin's blocks paste as placeholders.
   const fragment = {
     ...project,

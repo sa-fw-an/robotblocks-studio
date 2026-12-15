@@ -119,10 +119,8 @@ test('the vibrato rate is a note value, saved as text like the vibrato block kee
   const rate = screen.getByRole('combobox', { name: 'timbre.tool.effectSettings.rate' });
   fireEvent.change(rate, { target: { value: '1/8' } });
 
-  expect(steps[0]?.changes.at(-1)).toMatchObject({
-    kind: 'addBlock',
-    block: { name: 'music.vibrato', slots: { intensity: 5, rate: '1/8' } },
-  });
+  expect(steps[0]?.changes).toHaveLength(1);
+  expect(steps[0]?.changes[0]).toMatchObject({ kind: 'setSlot', slot: 'rate', after: '1/8' });
 });
 
 test('in a project with no timbre block, the tool offers to add one', async () => {

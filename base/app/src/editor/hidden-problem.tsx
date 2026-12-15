@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { BlockId, Project } from '@rbs/plugin-api';
@@ -13,6 +13,7 @@ import { listHiddenProblems } from './hidden-blocks';
 import type { HiddenProblem } from './hidden-blocks';
 import { failureSentence } from './run-feedback';
 import type { Failure } from './run-feedback';
+import { useProject } from '../window/use-project';
 
 /** Each collapsed block that hides a failed block, with that failure's words, for its red badge. */
 export function useHiddenFailures(
@@ -22,6 +23,7 @@ export function useHiddenFailures(
 ): Record<BlockId, string> {
   return useMemo(() => {
     const badges: Record<BlockId, string> = {};
+    if (Object.keys(failed).length === 0) return badges;
     for (const problem of listHiddenProblems(project, Object.keys(failed))) {
       const failure = failed[problem.block];
       const outermost = problem.hiding[0];
@@ -38,6 +40,8 @@ function findUnseenProblem(
   project: Project,
   failed: readonly BlockId[],
 ): HiddenProblem | undefined {
+  // This runs after every pan and zoom, so with nothing failed it skips the walk and the layout.
+  if (failed.length === 0) return undefined;
   const hidden = listHiddenProblems(project, failed);
   const layouts = editor.layoutsFor(project);
   for (const block of failed) {
@@ -74,10 +78,7 @@ type NoticeProps = {
 /** "Problem in play — Show me" in the status bar while a failed block can't be seen: a collapsed block hides it,
  * or it is outside the view. Show me expands it and brings it into view, and puts focus on it. */
 export function HiddenProblemNotice({ editor, showBlocks }: NoticeProps): ReactNode {
-  const project = useSyncExternalStore(
-    (listener) => editor.source.subscribe(listener),
-    () => editor.source.read(),
-  );
+  const project = useProject(editor.source);
   const failed = useStore(editor.feedback.store, (state) => state.failures);
   // Read so the notice is worked out again after every pan and zoom.
   useStore(editor.workspace, (state) => state.camera);

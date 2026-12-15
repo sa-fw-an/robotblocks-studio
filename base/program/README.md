@@ -25,3 +25,4 @@ It may import only the layers below it: the Plugin API and the Kernel.
 | `repair-*.ts` | fixes broken links, slots and loose blocks in a file |
 | `placeholders.ts` | blocks whose plugin is off or unknown |
 | `paste-fragment.ts`, `merge-project.ts` | adding blocks from somewhere else |
+| `block-limit.ts` | the most blocks a project may hold, checked on open, paste and each edit step |

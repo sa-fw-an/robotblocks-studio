@@ -26,7 +26,7 @@ function noteOf(pitches: string[]): LiveNote {
 }
 
 function rollOf(notes: LiveNote[]) {
-  const roll = planPianoRoll(notes);
+  const roll = planPianoRoll(notes, 440);
   if (roll === undefined) throw new Error('no roll');
   return roll;
 }
@@ -54,6 +54,16 @@ test('a pitch that says its hertz sits at the height it really sounds, not at it
   const hz = 261.6255653 * 2 ** (6 / 19);
   note.pitches = [{ text: 'E♯ 4', block: 'p1', hz, isHeld: false, shift: 0, tiedBlocks: [] }];
   expect(rollOf([note]).bars[0]?.semitones).toBeCloseTo(C4 + (6 * 12) / 19);
+});
+
+test('with A4 at 432 Hz, a pitch played at 432 Hz sits right on the A4 row, as the staff spells it', () => {
+  const note = noteOf(['la 4']);
+  note.pitches = [{ text: 'la 4', block: 'p1', hz: 432, isHeld: false, shift: 0, tiedBlocks: [] }];
+
+  const bar = planPianoRoll([note], 432)?.bars[0];
+
+  expect(bar?.nearestKey).toBe(C4 + 9);
+  expect(bar?.centsFromKey).toBe(0);
 });
 
 test('rows are named by key, with sharps for the black keys', () => {

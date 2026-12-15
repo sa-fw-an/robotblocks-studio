@@ -110,6 +110,9 @@ A tool that only needs to draw again after each project change, undo included, c
 
 Messages arrive just after the step that sent them, not at once.
 
+A message nobody listens to when it is sent is dropped at once, so start listening in `start`, before
+the messages you want are sent.
+
 The app sends a few messages of its own under `app`. One is `app.projectDeleted`, with `{ id }`, when a stored project is deleted from My Projects. A plugin that keeps its own data for each project can let that project's data go.
 
 ## Message or service?

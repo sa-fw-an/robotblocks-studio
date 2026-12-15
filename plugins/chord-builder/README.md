@@ -5,8 +5,8 @@ bars, hear the progression, and keep it as blocks. Its block is `chord-builder`.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `chord-builder` (Start, trigger `tool`, slot `bars`): a click opens the Chord builder |
 
 `bars` is how many bars the tool shows: a whole number from 1 to 16, else 4. The
@@ -64,7 +64,7 @@ it starts in the key kept for that tool block, else C major.
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the tempo, and `music.pitches` for hertz.
-- `sound`: plays the previews.
+- `sound`: plays the previews; Play books the beats in time with `playPreview`.
 
 ## Services it gives
 

@@ -3,7 +3,7 @@ import { isPlainObject, makeFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Ruler } from '../../../plugins/rhythm-maker/rulers';
-import { makeDrumMachineStep, placeFor } from '../../../plugins/rhythm-maker/write-blocks';
+import { makeDrumMachineStep } from '../../../plugins/rhythm-maker/write-blocks';
 import { openProject, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
@@ -52,7 +52,7 @@ async function startWithRhythmMaker(): Promise<TestBase> {
 
 function saveDrumMachine(base: TestBase): void {
   const project = base.program.read();
-  base.program.apply(makeDrumMachineStep(project, RULERS, WORDS, placeFor(project, 't1')));
+  base.program.apply(makeDrumMachineStep(project, RULERS, WORDS, 't1'));
 }
 
 // Each note as [drums, note value].

@@ -26,11 +26,17 @@ export function readSetupMetronomes(api: PluginApi, toolBlock: BlockId | undefin
 }
 
 /** Writes a `set-tempo` block for each metronome, in one edit step, so one undo takes it back. */
-export function makeTempoBlocks(api: PluginApi, metronomes: readonly Metronome[]): void {
+export function makeTempoBlocks(
+  api: PluginApi,
+  metronomes: readonly Metronome[],
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   const blocks = metronomes.map(({ bpm, beatValue }) => ({
     name: 'music.set-tempo',
     slots: { bpm, 'beat-value': beatValue },
   }));
-  api.program.apply(tools.addStackStep(api.program.read(), blocks, 'tempo-tool.steps.makeTempo'));
+  api.program.apply(
+    tools.addStackStep(api.program.read(), blocks, 'tempo-tool.steps.makeTempo', toolBlock),
+  );
 }

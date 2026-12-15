@@ -4,7 +4,7 @@ import type { StageContext, StageFrame } from './paint-drawing';
 import { paintSpritesOnTop } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
 import type { StageColor } from './services';
-import { dressedSprites } from './stage-picture';
+import { dressedSprites, spriteImages } from './stage-picture';
 import type { StagePicture } from './stage-picture';
 
 /** What the painter paints from, and the three canvases it paints on: the backdrop, the drawing over it, and sprites on top. */
@@ -101,8 +101,6 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
     paint,
     isAnimated: () =>
       picture.effects.size > 0 ||
-      dressedSprites(picture).some(
-        ({ sprite }) => parts.findImage(sprite.image)?.animation !== undefined,
-      ),
+      [...spriteImages(picture)].some((image) => parts.findImage(image)?.animation !== undefined),
   };
 }

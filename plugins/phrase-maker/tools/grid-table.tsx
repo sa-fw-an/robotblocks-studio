@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import { cellAfterKey, placeInside } from '@rbs/plugin-api';
+import type { CellPlace } from '@rbs/plugin-api';
 import type { GridColumn, GridRow } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
 import type { GridTableProps } from './grid-columns';
 import { GridFooter } from './grid-footer';
-import { cellAfterKey, placeInside } from './grid-keys';
-import type { CellPlace } from './grid-keys';
 import { useWholeRows } from './use-whole-rows';
 
 type CellProps = GridTableProps & {
