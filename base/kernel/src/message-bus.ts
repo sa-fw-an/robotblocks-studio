@@ -13,7 +13,8 @@ type Listener = {
 /** Carries messages from senders to listeners. It does not check who may send or listen. */
 export type MessageBus = {
   send(message: SentMessage): void;
-  on(name: string, hear: (message: SentMessage) => void, plugin?: string): void;
+  /** Adds a listener and gives back a function that removes it again. */
+  on(name: string, hear: (message: SentMessage) => void, plugin?: string): () => void;
   removeListeners(plugin: string): void;
 };
 
@@ -94,7 +95,11 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
       queueMicrotask(deliverWaiting);
     },
     on(name, hear, plugin) {
-      listeners.push({ name, hear, plugin });
+      const listener = { name, hear, plugin };
+      listeners.push(listener);
+      return () => {
+        listeners = listeners.filter((other) => other !== listener);
+      };
     },
     removeListeners(plugin) {
       listeners = listeners.filter((listener) => listener.plugin !== plugin);

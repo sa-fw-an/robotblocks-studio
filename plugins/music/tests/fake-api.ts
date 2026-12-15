@@ -64,7 +64,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
   const findService = (name: string) => (name === 'music.notes' ? hearers : sound) as never;
   const api: PluginApi = {
     services: { provide: () => undefined, get: findService, find: findService },
-    messages: { send: (name) => sent.push(name), on: () => undefined },
+    messages: { send: (name) => sent.push(name), on: () => () => undefined },
     settings: {
       // Cast: a test sets each setting to a value of the type that setting holds.
       read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never,

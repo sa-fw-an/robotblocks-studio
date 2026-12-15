@@ -140,7 +140,7 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
       if (!isBaseTopic(topic) && !canUse(info, topic)) {
         throw new Error(`${info.name} can't listen to "${name}": ${topic} is not in its needs`);
       }
-      bus.on(name, hear, info.name);
+      return bus.on(name, hear, info.name);
     },
   };
 }

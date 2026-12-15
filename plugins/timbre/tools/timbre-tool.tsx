@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
+import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import { findStackTops, listMouth } from '../mouth-chain';
-import { useProjectRevision } from '../project-revision';
 import { instrumentOf, readDesign } from '../read-designs';
 import { addTimbreStep } from '../timbre-edits';
 import { EffectsSection } from './effects-section';
@@ -60,7 +60,7 @@ function InstrumentLine({ api, instrument }: { api: PluginApi; instrument: strin
 
 /** The Timbre tool: design an instrument by changing the blocks inside a timbre block. */
 export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
-  useProjectRevision();
+  useRedrawOnProjectChange(api);
   const project = api.program.read();
   const top = pickTimbre(project, toolWindow.openedFrom);
   if (top === undefined) return <NoTimbre api={api} />;

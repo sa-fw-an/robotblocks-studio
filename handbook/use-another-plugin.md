@@ -94,6 +94,20 @@ start(api) {
 
 You don't need to stop listening. The app does it when your plugin is switched off.
 
+A tool window listens only while it is open. `on` gives back a function that stops listening, so hand it to React's `useEffect` as the clean-up:
+
+```ts
+useEffect(
+  () =>
+    api.messages.on('program.changed', () => {
+      setChangeCount((count) => count + 1);
+    }),
+  [api],
+);
+```
+
+A tool that only needs to draw again after each project change, undo included, calls `useRedrawOnProjectChange(api)` from `@rbs/plugin-api`, which does just that.
+
 Messages arrive just after the step that sent them, not at once.
 
 The app sends a few messages of its own under `app`. One is `app.projectDeleted`, with `{ id }`, when a stored project is deleted from My Projects. A plugin that keeps its own data for each project can let that project's data go.
