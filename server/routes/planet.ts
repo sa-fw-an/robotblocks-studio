@@ -3,12 +3,13 @@ import { makeRateLimit } from '../rate-limit.ts';
 import type { Feature, RouteRequest } from '../routes.ts';
 import { makeChangeRoutes } from './planet-change-routes.ts';
 import { readEntry, readTag } from './planet-input.ts';
-import { hashText, makeOwnerKey, makeProjectId } from './planet-keys.ts';
+import { hashText, makeOwnerKey, makeProjectId, makeReportSecret } from './planet-keys.ts';
 import {
   PAGE_SIZE,
   addProject,
   findVisibleProject,
   isVisibleProject,
+  keepReportSecret,
   listProjects,
   openPlanetStore,
 } from './planet-store.ts';
@@ -99,12 +100,14 @@ export const planet: Feature = {
   makeRoutes(environment) {
     if (environment.PLANET !== 'on') return null;
     const dataDir = environment.DATA_DIR ?? '';
+    const database = openPlanetStore(dataDir === '' ? DEFAULT_DATA_DIR : dataDir);
     const parts: PlanetParts = {
-      database: openPlanetStore(dataDir === '' ? DEFAULT_DATA_DIR : dataDir),
+      database,
       mayPublish: makeRateLimit(PUBLISHES_PER_HOUR, Date.now),
       mayReport: makeRateLimit(REPORTS_PER_HOUR, Date.now),
       maxBytes: readMaxBytes(environment.PLANET_MAX_BYTES),
       adminKey: environment.ADMIN_KEY ?? '',
+      reportSecret: keepReportSecret(database, makeReportSecret()),
     };
     return {
       'POST /planet/publish': (request) => Promise.resolve(publish(parts, request, null)),

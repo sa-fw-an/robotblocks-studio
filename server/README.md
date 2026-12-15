@@ -65,7 +65,7 @@ It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DAT
 | `GET /planet/project?id=` | One project, with its save `file` as base64. |
 | `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
 | `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
-| `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. |
+| `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. The server keeps who reported only as an HMAC (a hash with a secret) of the address, with a random secret it makes once and keeps in the database. |
 | `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
 
 Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429. When the save files and pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish, remix and an update that makes a project bigger answer 507 `{ "error": "planet-full" }`.

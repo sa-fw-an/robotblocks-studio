@@ -28,6 +28,10 @@ const TABLES = `
     reporter_hash TEXT NOT NULL,
     PRIMARY KEY (project_id, reporter_hash)
   );
+  CREATE TABLE IF NOT EXISTS secrets (
+    name TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
 `;
 
 // What the list and one project share. `remixes` counts the remixes others can see.
@@ -112,6 +116,16 @@ export function projectBytes(database: DatabaseSync, id: string): number {
     )
     .get(id);
   return row === undefined ? 0 : Number(row.bytes);
+}
+
+/** The secret that hashes who reported. The first time, `newSecret` is kept; after that, the kept one is given back. */
+export function keepReportSecret(database: DatabaseSync, newSecret: string): string {
+  database
+    .prepare("INSERT OR IGNORE INTO secrets (name, value) VALUES ('report', ?)")
+    .run(newSecret);
+  const row = database.prepare("SELECT value FROM secrets WHERE name = 'report'").get();
+  if (row === undefined) throw new Error('Planet has no report secret');
+  return textOf(row, 'value');
 }
 
 /** Adds a newly published project. */
