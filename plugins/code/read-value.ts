@@ -1,6 +1,5 @@
 import type { PlainValue } from '@rbs/plugin-api';
 import type { CodeShape } from './code-shape';
-import { findMethod } from './code-shapes';
 import {
   CodeProblem,
   deeper,
@@ -96,7 +95,7 @@ function readValueCall(reader: Reader): ReadBlock {
   takeText(reader, 'mouse');
   takeText(reader, '.');
   const method = takeName(reader);
-  const found = findMethod(reader.shapes, method.text);
+  const found = reader.shapes.byMethod.get(method.text);
   if (found === undefined)
     throw new CodeProblem('problems.unknownMethod', method.line, { text: method.text });
   if (found.shape.form !== 'value') {

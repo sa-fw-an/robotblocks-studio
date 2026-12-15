@@ -1,6 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { makeCodeShapes } from '../../../plugins/code/code-shapes';
+import { codeShapesOf } from '../../../plugins/code/code-shapes';
 import { replaceStacksStep } from '../../../plugins/code/code-step';
 import { isStackSilent } from '../../../plugins/music/stack-sound';
 import { makeProject } from '../../../plugins/code/tests/make-project';
@@ -17,7 +17,7 @@ const OWNERS = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums', 'code'];
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
 function shapesOf(base: TestBase) {
-  return makeCodeShapes(base.kernel.apiFor('code').blocks);
+  return codeShapesOf(base.kernel.apiFor('code').blocks);
 }
 
 function codeOf(base: TestBase, project: Project): string {

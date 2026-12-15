@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
-import { makeCodeShapes } from '../../../plugins/code/code-shapes';
+import { codeShapesOf } from '../../../plugins/code/code-shapes';
 import { JAVASCRIPT_FORMS, methodName } from '../../../plugins/code/method-names';
 import { catalog } from '../src/catalog';
 import { startTestBase } from './test-base';
 
 const base = await startTestBase(catalog.map((entry) => entry.info.name));
 const blocks = base.kernel.apiFor('code').blocks;
-const shapes = makeCodeShapes(blocks);
+const shapes = codeShapesOf(blocks);
 
 // The methods the Code tool wrote before its shapes came from the blocks. Saved code still uses them.
 const RELEASED_METHODS: Record<string, string> = {
@@ -69,7 +69,7 @@ test('no two blocks are written with the same method, so code reads back as one 
 
 test('the methods released before keep their names, so saved code still reads back', () => {
   const written = Object.keys(RELEASED_METHODS).map((fullName) => {
-    const shape = shapes.get(fullName);
+    const shape = shapes.byName.get(fullName);
     return [fullName, shape?.form === 'call' || shape?.form === 'value' ? shape.method : ''];
   });
 
@@ -77,7 +77,7 @@ test('the methods released before keep their names, so saved code still reads ba
 });
 
 test('every block has a code shape but these, whose own default does not fit their slot', () => {
-  const unwritten = blocks.list().filter((fullName) => !shapes.has(fullName));
+  const unwritten = blocks.list().filter((fullName) => !shapes.byName.has(fullName));
 
   expect(unwritten).toEqual(['media.image', 'media.play-sound-file']);
 });

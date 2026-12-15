@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import type { BlockDefinition } from '@rbs/plugin-api';
-import { makeCodeShape } from '../code-shape';
 import { listExamples } from '../list-examples';
-import { testShapes } from './test-blocks';
+import { shapesOf, testShapes } from './test-blocks';
 
 const SHAPES = testShapes();
 
@@ -13,8 +12,7 @@ test('a new code shape shows in the list under the plugin that owns its block', 
     shape: 'command',
     slots: { meters: { type: 'number', default: 5 } },
   };
-  const shape = makeCodeShape('sea.swim', swim);
-  const shapes = new Map(shape === undefined ? [] : [['sea.swim', shape]]);
+  const shapes = shapesOf(new Map([['sea.swim', swim]]));
 
   expect(listExamples(shapes, '')).toEqual([{ plugin: 'sea', examples: ['await mouse.swim(5);'] }]);
 });
@@ -23,7 +21,7 @@ test('every code shape gives one example', () => {
   const groups = listExamples(SHAPES, '');
 
   const count = groups.reduce((total, group) => total + group.examples.length, 0);
-  expect(count).toBe(SHAPES.size);
+  expect(count).toBe(SHAPES.byName.size);
 });
 
 test('blocks written as plain JavaScript show their JavaScript', () => {

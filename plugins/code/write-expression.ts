@@ -24,13 +24,13 @@ function hasOnlySlots(block: ProjectBlock): boolean {
 function canWriteValue(source: CodeSource, id: BlockId): boolean {
   const block = source.project.blocks[id];
   if (block === undefined || !hasOnlySlots(block)) return false;
-  if (source.shapes.get(block.name)?.form !== 'value') return false;
+  if (source.shapes.byName.get(block.name)?.form !== 'value') return false;
   return listPlugged(block).every((plugged) => canWriteValue(source, plugged));
 }
 
 /** Whether a block that isn't a value can be written as code, with every block plugged into it. */
 export function canWriteStatement(source: CodeSource, block: ProjectBlock): boolean {
-  const shape = source.shapes.get(block.name);
+  const shape = source.shapes.byName.get(block.name);
   if (shape === undefined || shape.form === 'value' || !hasOnlySlots(block)) return false;
   return listPlugged(block).every((plugged) => canWriteValue(source, plugged));
 }
@@ -49,7 +49,7 @@ export function writeArguments(
 // Only called after canWriteValue said yes, so the block and its shape are there.
 function writeValueBlock(source: CodeSource, id: BlockId): string {
   const block = source.project.blocks[id];
-  const shape = block === undefined ? undefined : source.shapes.get(block.name);
+  const shape = block === undefined ? undefined : source.shapes.byName.get(block.name);
   if (block === undefined || shape?.form !== 'value') throw new Error(`Block ${id} isn't a value`);
   return `mouse.${shape.method}(${writeArguments(source, block, shape).join(', ')})`;
 }

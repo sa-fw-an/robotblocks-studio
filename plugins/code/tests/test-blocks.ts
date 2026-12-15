@@ -1,7 +1,7 @@
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { BlockDefinition, SlotDefinitions } from '@rbs/plugin-api';
-import { makeCodeShapes } from '../code-shapes';
+import { codeShapesOf } from '../code-shapes';
 import type { CodeShapes } from '../code-shapes';
 
 // The code plugin may not import other plugins' blocks, so these stand in for the ones the tests
@@ -91,15 +91,21 @@ export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, b
   load: () => Promise.resolve({ blocks }),
 }));
 
-/** The code shapes of the test blocks, as the Code tool makes them from `api.blocks`. */
-export function testShapes(): CodeShapes {
-  const definitions = new Map<string, BlockDefinition>(
-    Object.entries(OWNERS).flatMap(([owner, blocks]) =>
-      blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
-    ),
-  );
-  return makeCodeShapes({
+/** The code shapes of these blocks, by full name, as the Code tool makes them from `api.blocks`. */
+export function shapesOf(definitions: ReadonlyMap<string, BlockDefinition>): CodeShapes {
+  return codeShapesOf({
     find: (fullName) => definitions.get(fullName),
     list: () => [...definitions.keys()],
   });
+}
+
+/** The code shapes of the test blocks. */
+export function testShapes(): CodeShapes {
+  return shapesOf(
+    new Map(
+      Object.entries(OWNERS).flatMap(([owner, blocks]) =>
+        blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
+      ),
+    ),
+  );
 }

@@ -96,7 +96,7 @@ function writeKnown(writer: Writer, spot: Spot): void {
 function writeStatement(writer: Writer, id: BlockId, place: Place): void {
   const block = writer.project.blocks[id];
   if (block === undefined) return;
-  const shape = writer.shapes.get(block.name);
+  const shape = writer.shapes.byName.get(block.name);
   if (shape === undefined || !canWriteStatement(writer, block)) {
     addLine(writer, place, `${CANT_SHOW_MARK} ${block.name}: ${writer.cantShowWords}`, id);
     return;
