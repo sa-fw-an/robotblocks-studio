@@ -24,11 +24,12 @@ const INSTRUMENT_PROGRAMS: [string, number[]][] = [
   ['sound.bassoon', [70]],
   ['sound.clarinet', [71]],
   ['sound.flute', [73, 72, 74, 75, 76, 77, 78, 79]],
+  // The default sound, so it is first for 81, the sawtooth lead, which the sawtooth writes too.
+  ['sound.electronic-synth', [81, 50, 51, 55, 88, 89, 90, 91, 92, 93, 94, 95]],
   ['sound.square', [80]],
   ['sound.sawtooth', [81, 62, 63, 84, 86, 87]],
   ['sound.triangle', [82, 83]],
   ['sound.sine', [85, 52, 53, 54]],
-  ['sound.electronic-synth', [90, 50, 51, 55, 88, 89, 91, 92, 93, 94, 95]],
   ['sound.fm', [98, 96, 97, 99, 100, 101, 102, 103, 120, 121, 122, 123, 124, 125, 126, 127]],
   ['sound.sitar', [104]],
   ['sound.banjo', [105, 106]],
