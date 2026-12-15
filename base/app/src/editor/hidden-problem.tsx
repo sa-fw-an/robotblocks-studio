@@ -22,6 +22,7 @@ export function useHiddenFailures(
 ): Record<BlockId, string> {
   return useMemo(() => {
     const badges: Record<BlockId, string> = {};
+    if (Object.keys(failed).length === 0) return badges;
     for (const problem of listHiddenProblems(project, Object.keys(failed))) {
       const failure = failed[problem.block];
       const outermost = problem.hiding[0];
@@ -38,6 +39,8 @@ function findUnseenProblem(
   project: Project,
   failed: readonly BlockId[],
 ): HiddenProblem | undefined {
+  // This runs after every pan and zoom, so with nothing failed it skips the walk and the layout.
+  if (failed.length === 0) return undefined;
   const hidden = listHiddenProblems(project, failed);
   const layouts = editor.layoutsFor(project);
   for (const block of failed) {
