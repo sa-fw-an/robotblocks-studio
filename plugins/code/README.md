@@ -47,8 +47,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
 - Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
-  slot, by the same checks opening a project file makes (`slot-check.ts`), a `// !` line, a
-  call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
+  slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
+  like `mouse.number(…)`, a `// !` line, a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
   its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
   plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
