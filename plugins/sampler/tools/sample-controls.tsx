@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { useEnterKeys } from '@rbs/plugin-api';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import { NOTE_NAMES, OCTAVES } from '../center-pitch';
 import type { Sample } from '../read-samples';
@@ -22,6 +23,7 @@ export function NameField(props: ControlProps): ReactNode {
     }
     setDraft(undefined);
   };
+  const enterKeys = useEnterKeys(commit);
   return (
     <label className="sampler-field">
       <span>{props.api.text.find('sample-instrument.slots.name')}</span>
@@ -32,9 +34,7 @@ export function NameField(props: ControlProps): ReactNode {
           setDraft(event.target.value);
         }}
         onBlur={commit}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') commit();
-        }}
+        {...enterKeys}
       />
     </label>
   );

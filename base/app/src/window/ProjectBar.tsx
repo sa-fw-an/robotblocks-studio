@@ -3,7 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
-import { IconButton } from '@rbs/plugin-api';
+import { IconButton, useEnterKeys } from '@rbs/plugin-api';
 import { fillWords } from './language-files';
 import { useProject } from './use-project';
 
@@ -35,12 +35,12 @@ function TitleField({ title, label, onDone }: TitleFieldProps): ReactNode {
     hasFinished.current = true;
     onDone(typed, isByKey);
   }
+  // Enter is used up: focus goes back to the title button, which this same Enter would press again.
+  const enterKeys = useEnterKeys((event) => {
+    finish(event.currentTarget.value, true);
+  });
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
-    if (event.key === 'Enter') {
-      // Focus goes back to the title button, which this same Enter would press again, reopening the box.
-      event.preventDefault();
-      finish(event.currentTarget.value, true);
-    }
+    enterKeys.onKeyDown(event);
     if (event.key !== 'Escape') return;
     // Escape only cancels the rename; it must not also stop the program.
     event.preventDefault();
@@ -60,6 +60,7 @@ function TitleField({ title, label, onDone }: TitleFieldProps): ReactNode {
       onBlur={(event) => {
         finish(event.target.value, false);
       }}
+      {...enterKeys}
       onKeyDown={onKeyDown}
     />
   );
