@@ -127,9 +127,9 @@ function ScreenBody({ api, planet, screen, ask }: ScreenBodyProps): ReactNode {
   );
 }
 
-function PlanetScreens(props: ToolProps & { address: string }): ReactNode {
+function PlanetScreens(props: ToolProps): ReactNode {
   const { api } = props;
-  const planet = usePlanet(props, props.address);
+  const planet = usePlanet(props);
   const [screen, setScreen] = useState<Screen>('explore');
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const ask = (asked: Dialog | null) => () => {
@@ -159,7 +159,7 @@ function PlanetScreens(props: ToolProps & { address: string }): ReactNode {
 export function PlanetView(props: ToolProps): ReactNode {
   const { api } = props;
   const { connection, checkAgain } = useServerFeature(api);
-  if (connection.kind === 'on') return <PlanetScreens {...props} address={connection.address} />;
+  if (connection.kind === 'on') return <PlanetScreens {...props} />;
   return (
     <div className="rbs-tool-stack">
       <p role="status">
