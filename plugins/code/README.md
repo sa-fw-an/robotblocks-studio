@@ -16,8 +16,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`.
 - Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
-- A block with no code shape, or with one plugged into it, is a `// !` line that names it. Its
-  mouths are left out.
+- A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
+  `// ! turtle.bezier: …`. Its mouths are left out.
 - A block folded in the editor has `// folded` at the end of its first line.
 - The code follows every change to the project, undo and redo included.
 - The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
@@ -48,7 +48,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
-  like `mouse.number(…)`, a `// !` line, a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
+  like `mouse.number(…)`, a `// !` line as the tool writes it (a
+  comment of your own that starts with `// !` is only a comment), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
   its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
   plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before

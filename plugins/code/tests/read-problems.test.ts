@@ -131,3 +131,9 @@ test('a plain value block can not hold a plugged block, which the editor could n
     problemOf(inStack('  await mouse.print(mouse.number(mouse.random(1, 10)));')),
   ).toMatchObject({ key: 'problems.notFit', marks: { text: 'value' } });
 });
+
+test('a comment of my own that starts with ! is only a comment', () => {
+  expect(readCode(inStack('  // ! check this later', '  await mouse.clear();'))).not.toHaveProperty(
+    'problem',
+  );
+});
