@@ -1,5 +1,5 @@
 import type { CodeShape } from './code-shape';
-import { findForm, findMethod } from './code-shapes';
+import { findForm } from './code-shapes';
 import type { CodeShapes } from './code-shapes';
 import {
   CodeProblem,
@@ -39,7 +39,7 @@ function makeBlock(reader: Reader, name: string, shape: CodeShape, parts: BlockP
 function checkStarts(reader: Reader, chain: readonly ReadBlock[], isStackTop: boolean): void {
   const isAloneAtTop = isStackTop && chain.length === 1;
   for (const block of chain) {
-    const shape = reader.shapes.get(block.name);
+    const shape = reader.shapes.byName.get(block.name);
     if (shape?.isStart === true && !isAloneAtTop) {
       throw new CodeProblem('problems.startAlone', block.line, { text: writeExample(shape) });
     }
@@ -49,7 +49,7 @@ function checkStarts(reader: Reader, chain: readonly ReadBlock[], isStackTop: bo
 // Nothing goes below an End block, like forever.
 function checkEnds(reader: Reader, chain: readonly ReadBlock[]): void {
   chain.slice(0, -1).forEach((block, index) => {
-    const shape = reader.shapes.get(block.name);
+    const shape = reader.shapes.byName.get(block.name);
     const below = chain[index + 1];
     if (shape?.isEnd !== true || below === undefined) return;
     throw new CodeProblem('problems.nothingAfter', below.line, { text: writeExample(shape) });
@@ -104,7 +104,7 @@ function readCall(reader: Reader): ReadBlock {
   takeText(reader, 'mouse');
   takeText(reader, '.');
   const method = takeName(reader);
-  const found = findMethod(reader.shapes, method.text);
+  const found = reader.shapes.byMethod.get(method.text);
   if (found === undefined) {
     throw new CodeProblem('problems.unknownMethod', method.line, { text: method.text });
   }

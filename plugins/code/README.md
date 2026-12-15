@@ -33,7 +33,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
 **How to write it**, under the code, lists one example for every block the code knows, grouped
 by the plugin that owns the block, like `await mouse.forward(100);` (`list-examples.ts`). It is
 built from the code shapes with their defaults (`write-example.ts`), so a new shape shows up by
-itself. The search box keeps only the examples that hold the typed words.
+itself. The search box keeps only the examples that hold the typed words. The examples are
+written only while the list is open, and again only when the search changes.
 
 ## Save as a file
 
@@ -78,13 +79,15 @@ A **code shape** says how one block is written: its method name, its form, its s
 with their slot types and defaults, its mouths, and whether it is a Start, End or plain value
 block (`code-shape.ts`). Everything but the method comes from the block's definition, read with
 `api.blocks`, so a new block in any plugin is written and read back with no work here
-(`code-shapes.ts`).
+(`code-shapes.ts`). The shapes are made once for each `api.blocks`, which is new each time
+plugins are switched on or off, so writing and reading the code never makes them again.
 
 - A block's method is its short name in camelCase: `turtle.pen-up` is `penUp`. The table in
   `method-names.ts` names the few that differ: four older names, like `music.note` as `playNote`,
   and blocks whose short name another block has too, like `stage.left` as `stageLeft`.
 - **Method names are released names: they never change**, or saved code stops reading back.
-- No two blocks share a method, so each call reads back as one block.
+- No two blocks share a method, so each call reads back as one block. Two that do stop the
+  Code tool with an error that names both.
   `apps/studio/tests/code-shapes.test.ts` checks this over every block, and that the released
   names stay the same.
 - Values are checked with `fitsSlotValue`, the check opening a project file makes, so a value
