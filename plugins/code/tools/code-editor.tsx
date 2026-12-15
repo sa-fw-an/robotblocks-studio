@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { makeBlocksFromCode } from '../make-blocks';
+import { useLiveProblem } from './use-live-problem';
 
 type CodeEditorProps = {
   api: PluginApi;
@@ -16,15 +17,28 @@ type CodeEditorProps = {
 type ButtonsProps = {
   api: PluginApi;
   isStale: boolean;
-  makeBlocks: () => void;
+  // Gives true once the blocks match the code.
+  makeBlocks: () => boolean;
   cancel: () => void;
 };
 
+// Plays as the Play button does, and says why when no stack starts on Play.
+async function playMadeBlocks(api: PluginApi): Promise<void> {
+  const hasStarted = await api.tools.play();
+  if (!hasStarted) api.notify('nothingPlays', { kind: 'warning' });
+}
+
 function EditorButtons({ api, isStale, makeBlocks, cancel }: ButtonsProps): ReactNode {
+  const makeBlocksAndPlay = () => {
+    if (makeBlocks()) void playMadeBlocks(api);
+  };
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button type="button" className="rbs-tool-main" disabled={isStale} onClick={makeBlocks}>
         {api.text.find('makeBlocks')}
+      </button>
+      <button type="button" disabled={isStale} onClick={makeBlocksAndPlay}>
+        {api.text.find('makeBlocksAndPlay')}
       </button>
       <button type="button" onClick={cancel}>
         {api.text.find('cancel')}
@@ -52,12 +66,23 @@ function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode
   );
 }
 
-function ProblemLine({ problem }: { problem: string | undefined }): ReactNode {
-  if (problem === undefined) return null;
+type ProblemsProps = { api: PluginApi; text: string; problem: string | undefined };
+
+// The live line stays on the page, so a screen reader hears each new problem once, politely.
+// Make blocks' own problem says the same words, so the live one waits until that is gone.
+function ProblemLines({ api, text, problem }: ProblemsProps): ReactNode {
+  const liveProblem = useLiveProblem(api, text);
   return (
-    <p role="alert" className="code-problem">
-      {problem}
-    </p>
+    <>
+      {problem !== undefined && (
+        <p role="alert" className="code-problem">
+          {problem}
+        </p>
+      )}
+      <p role="status" className="code-problem">
+        {problem === undefined ? liveProblem : undefined}
+      </p>
+    </>
   );
 }
 
@@ -77,15 +102,15 @@ export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorPro
     toolWindow.setUnsavedWork(false);
     close();
   };
-  const makeBlocks = () => {
+  const makeBlocks = (): boolean => {
     // The same code as the blocks write gives the same blocks, so new ids would only add an undo step.
-    if (text === code) {
-      stopEditing();
-      return;
+    const found = text === code ? undefined : makeBlocksFromCode(api, text, startTops);
+    if (found !== undefined) {
+      setProblem(found);
+      return false;
     }
-    const found = makeBlocksFromCode(api, text, startTops);
-    if (found === undefined) stopEditing();
-    else setProblem(found);
+    stopEditing();
+    return true;
   };
   const loadNewCode = () => {
     setStartCode(code);
@@ -99,7 +124,7 @@ export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorPro
     <>
       <EditorButtons api={api} isStale={isStale} makeBlocks={makeBlocks} cancel={stopEditing} />
       {isStale && <StaleNotice api={api} loadNewCode={loadNewCode} replaceAnyway={makeBlocks} />}
-      <ProblemLine problem={problem} />
+      <ProblemLines api={api} text={text} problem={problem} />
       <EditorText api={api} text={text} changeText={changeText} />
     </>
   );

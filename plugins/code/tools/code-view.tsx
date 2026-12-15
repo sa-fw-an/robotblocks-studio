@@ -2,8 +2,10 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './code.css';
+import { joinCode } from '../write-code';
 import { CodeEditor } from './code-editor';
 import { CodeLines } from './code-lines';
+import { HowToWrite } from './how-to-write';
 import { useCodeLines } from './use-code-lines';
 
 function copyCode(api: PluginApi, code: string): void {
@@ -42,7 +44,7 @@ function ViewButtons({ api, code, hasLines, edit }: ViewButtonsProps): ReactNode
 export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
   const { lines, tops } = useCodeLines(api);
   const [isEditing, setIsEditing] = useState(false);
-  const code = `${lines.map((line) => line.text).join('\n')}\n`;
+  const code = joinCode(lines);
   const edit = () => {
     setIsEditing(true);
   };
@@ -53,6 +55,7 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
     return (
       <div className="rbs-tool-stack code-tool">
         <CodeEditor api={api} toolWindow={toolWindow} code={code} tops={tops} close={close} />
+        <HowToWrite api={api} />
       </div>
     );
   }
@@ -64,6 +67,7 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
       ) : (
         <CodeLines api={api} lines={lines} />
       )}
+      <HowToWrite api={api} />
     </div>
   );
 }
