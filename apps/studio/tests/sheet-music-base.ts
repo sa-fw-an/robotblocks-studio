@@ -61,6 +61,7 @@ export async function exportSheetMusicNoticed(
     exporter,
     'Untitled',
   );
+  if (file === undefined) throw new Error(`${exporter} saved nothing`);
   return { text: new TextDecoder().decode(file.bytes), notified: base.notified };
 }
 

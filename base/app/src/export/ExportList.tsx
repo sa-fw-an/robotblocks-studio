@@ -32,8 +32,13 @@ function useExport({ parts, findText, announcer }: ExportListProps) {
     setStatus(fillWords(findText('window.export.working'), { name }));
     try {
       const file = await exportProject(parts, exporter, findText('storage.untitled'));
-      downloadFile(file.fileName, file.bytes, file.type);
-      tell('window.export.done', name, 'polite');
+      // An exporter with nothing to save has said why, so the list adds no second message.
+      if (file === undefined) {
+        setStatus('');
+      } else {
+        downloadFile(file.fileName, file.bytes, file.type);
+        tell('window.export.done', name, 'polite');
+      }
     } catch {
       tell('window.export.failed', name, 'assertive');
     }
