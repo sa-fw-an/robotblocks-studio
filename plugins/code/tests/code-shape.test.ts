@@ -54,7 +54,7 @@ test("with the plugin of repeat off, a for loop is a word the code can't read", 
 });
 
 test('the shapes are made once for each api.blocks, not again on each use', () => {
-  const blocks = { find: () => PICK, list: () => ['test.pick'] };
+  const blocks = { list: () => [{ name: 'test.pick', definition: PICK }] };
 
   expect(codeShapesOf(blocks)).toBe(codeShapesOf(blocks));
 });

@@ -61,6 +61,7 @@ const RELEASED_METHODS: Record<string, string> = {
 test('no two blocks are written with the same method, so code reads back as one block', () => {
   const methods = blocks
     .list()
+    .map((block) => block.name)
     .filter((fullName) => !Object.hasOwn(JAVASCRIPT_FORMS, fullName))
     .map(methodName);
 
@@ -77,7 +78,10 @@ test('the methods released before keep their names, so saved code still reads ba
 });
 
 test('every block has a code shape but these, whose own default does not fit their slot', () => {
-  const unwritten = blocks.list().filter((fullName) => !shapes.byName.has(fullName));
+  const unwritten = blocks
+    .list()
+    .map((block) => block.name)
+    .filter((fullName) => !shapes.byName.has(fullName));
 
   expect(unwritten).toEqual(['media.image', 'media.play-sound-file']);
 });
