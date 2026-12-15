@@ -27,9 +27,8 @@ function addMethod(byMethod: Map<string, FoundShape>, found: FoundShape): void {
 function makeCodeShapes(blocks: BlocksApi): CodeShapes {
   const byName = new Map<string, CodeShape>();
   const byMethod = new Map<string, FoundShape>();
-  for (const fullName of blocks.list()) {
-    const definition = blocks.find(fullName);
-    const shape = definition === undefined ? undefined : makeCodeShape(fullName, definition);
+  for (const { name: fullName, definition } of blocks.list()) {
+    const shape = makeCodeShape(fullName, definition);
     if (shape === undefined) continue;
     byName.set(fullName, shape);
     addMethod(byMethod, { fullName, shape });

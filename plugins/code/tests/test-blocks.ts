@@ -93,10 +93,8 @@ export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, b
 
 /** The code shapes of these blocks, by full name, as the Code tool makes them from `api.blocks`. */
 export function shapesOf(definitions: ReadonlyMap<string, BlockDefinition>): CodeShapes {
-  return codeShapesOf({
-    find: (fullName) => definitions.get(fullName),
-    list: () => [...definitions.keys()],
-  });
+  const list = [...definitions].map(([name, definition]) => ({ name, definition }));
+  return codeShapesOf({ list: () => list });
 }
 
 /** The code shapes of the test blocks. */

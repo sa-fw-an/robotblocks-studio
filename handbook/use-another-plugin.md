@@ -113,13 +113,13 @@ A tool that works on every block, like the Code tool, can read the blocks of eve
 on. It needs no `needs` entry for that:
 
 ```ts
-for (const fullName of api.blocks.list()) {
-  const block = api.blocks.find(fullName);
+for (const { name, definition } of api.blocks.list()) {
+  // name is the full name, like `logic.repeat`
 }
 ```
 
-`api.blocks.find` gives `undefined` for a block whose plugin is off. Read a block's definition
-only: never change it, and never call its `run`.
+The list holds only the blocks of plugins that are on. Read a block's definition only: never
+change it, and never call its `run`.
 
 ## Clean up in `stop`
 
