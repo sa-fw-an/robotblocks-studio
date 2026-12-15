@@ -5,7 +5,7 @@ export { createEngine } from './engine';
 export type { Engine } from './engine';
 export type { EnginePlugin, RunMessage, RunParts } from './engine-state';
 export { runHeadless } from './headless';
-export type { HeadlessInput, HeadlessOptions, HeadlessResult } from './headless';
+export type { HeadlessOptions, HeadlessResult } from './headless';
 export { LOOK_AHEAD_SECONDS } from './live-run';
 export type { EngineParts } from './live-run';
 export { formatTrace } from './trace';
