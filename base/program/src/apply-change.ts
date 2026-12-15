@@ -1,8 +1,17 @@
 import { mouthsOf } from '@rbs/plugin-api';
-import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
+import type {
+  BlockDefinition,
+  BlockId,
+  Change,
+  LinkPlace,
+  Project,
+  ProjectBlock,
+  ProjectSlotValue,
+} from '@rbs/plugin-api';
 import { writeMouth } from './links';
 import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
+import { fitsBlockSlot } from './repair-slots';
 import { isSameValue } from './same-value';
 import { withoutField } from './without-field';
 
@@ -26,8 +35,31 @@ function checkBefore(isSame: boolean, what: string): void {
   if (!isSame) throw new Error(`${what} doesn't match the project`);
 }
 
-function addBlock(project: Project, change: ChangeOf<'addBlock'>): void {
+// Uses the check opening a project makes, so a saved value is never reset on the next open.
+function checkSlotValue(
+  id: BlockId,
+  definition: BlockDefinition,
+  slotName: string,
+  value: ProjectSlotValue,
+): void {
+  const slot = definition.slots?.[slotName];
+  if (slot === undefined) throw new Error(`Block ${id} has no slot called ${slotName}`);
+  if (!fitsBlockSlot(definition, slot, value)) {
+    throw new Error(`Slot ${slotName} of block ${id} can't hold ${JSON.stringify(value)}`);
+  }
+}
+
+// Only the slots the block knows: one it doesn't know is kept, as opening a project keeps it.
+function checkNewBlockSlots(id: BlockId, block: ProjectBlock, definition: BlockDefinition): void {
+  for (const [slotName, value] of Object.entries(block.slots ?? {})) {
+    if (definition.slots?.[slotName] !== undefined) checkSlotValue(id, definition, slotName, value);
+  }
+}
+
+function addBlock(project: Project, change: ChangeOf<'addBlock'>, setup: ProgramSetup): void {
   if (project.blocks[change.id] !== undefined) throw new Error(`Block ${change.id} already exists`);
+  const definition = findDefinition(project, change.block, setup);
+  if (definition !== undefined) checkNewBlockSlots(change.id, change.block, definition);
   project.blocks[change.id] = structuredClone(change.block);
 }
 
@@ -58,9 +90,7 @@ function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSe
 function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSetup): void {
   const block = getBlockToChange(project, change.id);
   const definition = findDefinition(project, block, setup);
-  if (definition !== undefined && definition.slots?.[change.slot] === undefined) {
-    throw new Error(`Block ${change.id} has no slot called ${change.slot}`);
-  }
+  if (definition !== undefined) checkSlotValue(change.id, definition, change.slot, change.after);
   const slots = block.slots;
   if (slots?.[change.slot] === undefined) {
     throw new Error(`Block ${change.id} has no saved value for slot ${change.slot}`);
@@ -165,7 +195,7 @@ function applyStackChange(project: Project, change: Change): void {
 export function applyChange(project: Project, change: Change, setup: ProgramSetup): void {
   switch (change.kind) {
     case 'addBlock':
-      addBlock(project, change);
+      addBlock(project, change, setup);
       break;
     case 'removeBlock':
       removeBlock(project, change);
