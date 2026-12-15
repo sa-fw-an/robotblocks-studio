@@ -168,3 +168,14 @@ test('kept marks are not used once the tool block has another number of steps', 
 
   expect(isMarked(2, 7)).toBe(false);
 });
+
+test('Home and End move to the first and last step of the row', async () => {
+  await showArpeggio([], 4);
+  const start = cell(1, 0);
+  start.focus();
+
+  fireEvent.keyDown(start, { key: 'End' });
+  expect(document.activeElement).toBe(cell(4, 0));
+  fireEvent.keyDown(cell(4, 0), { key: 'Home' });
+  expect(document.activeElement).toBe(cell(1, 0));
+});
