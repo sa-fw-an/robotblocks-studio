@@ -7,6 +7,7 @@ import type { Spot } from '../spots';
 import { copyToClipboard, deleteBlocks, duplicateBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { makeNewBlock } from './block-steps';
+import { findBox } from './find-box';
 import { makeMoveStep } from './move-step';
 import { pullOutBeside } from './pull-out';
 import type { MovingBlocks } from './moving-blocks';
@@ -39,9 +40,8 @@ function toMovingBlocks(
 // Beside the stack the moving blocks come from, or the stack with focus when adding a new block.
 function findNewStackPlace(editor: BlockEditor, project: Project, moving: Moving): Position {
   const besideBlock = moving.kind === 'blocks' ? moving.top : editor.view.getState().focus?.block;
-  const beside = editor
-    .layoutsFor(project)
-    .find((stack) => stack.boxes.some((box) => box.id === besideBlock));
+  const beside =
+    besideBlock === undefined ? undefined : findBox(editor.layoutsFor(project), besideBlock)?.stack;
   if (beside !== undefined) return { x: beside.x + beside.width + NEW_STACK_GAP, y: beside.y };
   const corner = toWorld(editor.workspace.getState().camera, { x: VIEW_MARGIN, y: VIEW_MARGIN });
   return { x: Math.round(corner.x), y: Math.round(corner.y) };
