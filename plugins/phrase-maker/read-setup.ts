@@ -3,6 +3,7 @@ import {
   divideFractions,
   fractionFromNumber,
   isPlainObject,
+  listChain,
   makeFraction,
   multiplyFractions,
   readFraction,
@@ -149,7 +150,7 @@ export function readInstrument(
   toolBlock: BlockId | undefined,
 ): string | undefined {
   const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
-  for (let id = top?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
+  for (const id of listChain(project, top?.inside?.do)) {
     const instrument = instrumentOf(project.blocks[id]);
     if (instrument !== undefined) return instrument;
   }

@@ -1,5 +1,6 @@
+import { listChain } from '@rbs/plugin-api';
 import type { BlockId, Fraction, PluginApi, Project } from '@rbs/plugin-api';
-import { holderOf, rowOf } from './block-links';
+import { holderOf } from './block-links';
 import { readSavedValue, savedValue } from './edit-length';
 import { addHolder, takeHolderAway } from './holder-edits';
 import type { LiveNote } from './live-score';
@@ -27,7 +28,7 @@ function readValues(api: PluginApi, project: Project, notes: readonly LiveNote[]
 // The notes must be note blocks one right after another, so one tuplet block can hold them.
 function isOneRow(project: Project, notes: readonly LiveNote[]): boolean {
   const blocks = notes.map((note) => note.block);
-  return rowOf(project, blocks[0]).slice(0, blocks.length).join() === blocks.join();
+  return listChain(project, blocks[0]).slice(0, blocks.length).join() === blocks.join();
 }
 
 // The tuplet block's value, or the words that say why these notes make none.

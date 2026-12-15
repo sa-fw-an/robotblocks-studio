@@ -4,6 +4,7 @@ import {
   drawOutline,
   END_POINT_DEPTH,
   FOOT_HEIGHT,
+  listChain,
   MIN_BODY_WIDTH,
   PLUG_WIDTH,
   ROW_HEIGHT,
@@ -21,7 +22,6 @@ import { fillWords } from '../window/language-files';
 import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from './geometry';
 import { countHiddenBlocks } from './hidden-blocks';
 import type { BlockBox, HiddenBadge, LayoutParts, Piece, StackLayout } from './layout-types';
-import { listChain } from './project-places';
 import { layoutPlainSlot, layoutSlots } from './slot-layout';
 import type { SlotColumn } from './slot-layout';
 
@@ -245,7 +245,7 @@ function layoutBlock(layout: Layout, id: BlockId, place: Place): Size {
 
 function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): Size {
   const size: Size = { width: 0, height: 0 };
-  for (const id of listChain(layout.project.blocks, first)) {
+  for (const id of listChain(layout.project, first)) {
     const block = layoutBlock(layout, id, { ...place, y: place.y + size.height });
     size.height += block.height;
     size.width = Math.max(size.width, block.width);
