@@ -24,6 +24,16 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
+// No tool windows, editor or Play here.
+const NO_TOOLS: PluginApi['tools'] = {
+  open: () => undefined,
+  showBlock: () => undefined,
+  play: () => Promise.resolve(false),
+};
+
+// No plugin's blocks here.
+const NO_BLOCKS: PluginApi['blocks'] = { list: () => [] };
+
 // No project files here: an opener is never asked, and no save file is made, read or opened.
 const NO_FILES: PluginApi['files'] = {
   addOpener: () => () => undefined,
@@ -64,6 +74,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
     announce: () => undefined,
     notify: () => undefined,
     program: { read: () => EMPTY_PROJECT, apply: () => undefined, findSlotValues: () => [] },
+    blocks: NO_BLOCKS,
     engine: {
       trigger: () => undefined,
       holdRunUntil: () => Promise.resolve(),
@@ -74,11 +85,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       record: () => undefined,
     },
     time: FAKE_TIME,
-    tools: {
-      open: () => undefined,
-      showBlock: () => undefined,
-      play: () => Promise.resolve(false),
-    },
+    tools: NO_TOOLS,
     assets: {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),

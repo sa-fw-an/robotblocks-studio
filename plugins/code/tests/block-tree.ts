@@ -1,7 +1,8 @@
 import { isList } from '@rbs/plugin-api';
 import type { BlockId, PlainValue, Project, ProjectSlotValue } from '@rbs/plugin-api';
-import { findCodeShape } from '../code-shapes';
+import type { CodeShapes } from '../code-shapes';
 import type { ReadBlock, ReadItem, ReadSlot } from '../read-block';
+import type { CodeSource } from '../write-expression';
 import { pluggedId } from '../write-value';
 
 /** A block as a plain tree, with its plugged blocks and mouths inside, and no ids, to compare blocks. */
@@ -13,39 +14,39 @@ export type BlockTree = {
 };
 type TreeValue = PlainValue | BlockTree | TreeValue[];
 
-function treeValue(project: Project, value: ProjectSlotValue): TreeValue {
+function treeValue(source: CodeSource, value: ProjectSlotValue): TreeValue {
   const plugged = pluggedId(value);
-  if (plugged !== undefined) return treeOf(project, plugged);
-  return isList(value) ? value.map((item) => treeValue(project, item)) : value;
+  if (plugged !== undefined) return treeOf(source, plugged);
+  return isList(value) ? value.map((item) => treeValue(source, item)) : value;
 }
 
-function chainOf(project: Project, first: BlockId | undefined): BlockTree[] {
+function chainOf(source: CodeSource, first: BlockId | undefined): BlockTree[] {
   const chain: BlockTree[] = [];
-  for (let id = first; id !== undefined; id = project.blocks[id]?.next)
-    chain.push(treeOf(project, id));
+  for (let id = first; id !== undefined; id = source.project.blocks[id]?.next)
+    chain.push(treeOf(source, id));
   return chain;
 }
 
 // A project block as a tree. A slot that isn't saved holds its default, as the block gets it.
-function treeOf(project: Project, id: BlockId): BlockTree {
-  const block = project.blocks[id];
+function treeOf(source: CodeSource, id: BlockId): BlockTree {
+  const block = source.project.blocks[id];
   if (block === undefined) throw new Error(`No block ${id}`);
-  const shape = findCodeShape(block.name);
+  const shape = source.shapes.byName.get(block.name);
   if (shape === undefined) throw new Error(`No code shape for ${block.name}`);
   const slots: Record<string, TreeValue> = {};
   for (const slot of shape.slots) {
-    slots[slot.name] = treeValue(project, block.slots?.[slot.name] ?? slot.default);
+    slots[slot.name] = treeValue(source, block.slots?.[slot.name] ?? slot.default);
   }
   const inside: Record<string, BlockTree[]> = {};
-  for (const mouth of shape.mouths) inside[mouth] = chainOf(project, block.inside?.[mouth]);
+  for (const mouth of shape.mouths) inside[mouth] = chainOf(source, block.inside?.[mouth]);
   const tree: BlockTree = { name: block.name, slots, inside };
   if (block.collapsed === true) tree.collapsed = true;
   return tree;
 }
 
 /** Every stack of a project as a list of trees, top to bottom. */
-export function stacksOf(project: Project): BlockTree[][] {
-  return project.stacks.map((stack) => chainOf(project, stack.top));
+export function stacksOf(project: Project, shapes: CodeShapes): BlockTree[][] {
+  return project.stacks.map((stack) => chainOf({ project, shapes }, stack.top));
 }
 
 function readItemTree(item: ReadItem): TreeValue {

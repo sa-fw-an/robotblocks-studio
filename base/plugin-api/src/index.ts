@@ -1,4 +1,4 @@
-export type { EngineApi, PluginApi, ProgramApi } from './api';
+export type { BlocksApi, EngineApi, PluginApi, ProgramApi } from './api';
 export type { AddedFile, AssetsApi } from './assets';
 export type { BlockMenuItemDefinition } from './block-menu-items';
 export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
@@ -69,6 +69,7 @@ export type { PaletteDefinition } from './palettes';
 export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from './pickers';
 export type { PieceDefinition, PieceProps, PieceSpace } from './pieces';
 export { isList, isPlainObject } from './plain-value';
+export { fitsSlotValue } from './slot-check';
 export type { PlainObject, PlainValue } from './plain-value';
 export { PLUGIN_API_VERSION } from './plugin-info';
 export type { PluginInfo } from './plugin-info';

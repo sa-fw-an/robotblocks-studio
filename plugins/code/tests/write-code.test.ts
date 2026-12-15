@@ -1,11 +1,13 @@
 import { expect, test } from 'vitest';
 import { writeCode } from '../write-code';
 import { makeProject } from './make-project';
+import { testShapes } from './test-blocks';
 
 const CANT_SHOW = "can't show";
+const SHAPES = testShapes();
 
 function codeOf(...args: Parameters<typeof makeProject>): string[] {
-  return writeCode(makeProject(...args), CANT_SHOW).map((line) => line.text);
+  return writeCode(makeProject(...args), SHAPES, CANT_SHOW).map((line) => line.text);
 }
 
 test('a start stack is one async function with a call per block', () => {
@@ -70,7 +72,7 @@ test('if-else writes both mouths, split by else', () => {
   );
 
   expect(code.slice(1, 6)).toEqual([
-    '  if (mouse.less(mouse.random(1, 10), 5)) {',
+    '  if (mouse.random(1, 10) < 5) {',
     "    await mouse.print('small');",
     '  } else {',
     "    await mouse.print('big');",
@@ -104,6 +106,7 @@ test('a block the code view does not know becomes a marked comment line, not a l
       },
       ['b1'],
     ),
+    SHAPES,
     CANT_SHOW,
   );
 
@@ -120,7 +123,7 @@ test('text is quoted so the code reads it back the same', () => {
 });
 
 test('each line written from a block names that block, so a click can show it', () => {
-  const lines = writeCode(makeProject({ b7: { name: 'turtle.clear' } }, ['b7']), CANT_SHOW);
+  const lines = writeCode(makeProject({ b7: { name: 'turtle.clear' } }, ['b7']), SHAPES, CANT_SHOW);
 
   expect(lines.map((line) => line.block)).toEqual([undefined, 'b7', undefined]);
 });

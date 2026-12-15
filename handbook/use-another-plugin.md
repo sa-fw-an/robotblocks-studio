@@ -107,6 +107,20 @@ The app sends a few messages of its own under `app`. One is `app.projectDeleted`
 
 An export runs the program with no screen, and it calls no message listeners. If another plugin must react during an export (like the turtle pulsing on each note in a video), offer a service that it calls.
 
+## Read another plugin's blocks
+
+A tool that works on every block, like the Code tool, can read the blocks of every plugin that is
+on. It needs no `needs` entry for that:
+
+```ts
+for (const { name, definition } of api.blocks.list()) {
+  // name is the full name, like `logic.repeat`
+}
+```
+
+The list holds only the blocks of plugins that are on. Read a block's definition only: never
+change it, and never call its `run`.
+
 ## Clean up in `stop`
 
 If `start` opened a device, a timer or a listener from a service, let it go in `stop`:

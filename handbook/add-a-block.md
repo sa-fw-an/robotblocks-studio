@@ -144,20 +144,16 @@ example: {
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
 
-## Optional: show it in the Code tool
+## Show it in the Code tool
 
-The Code tool (`plugins/code/`) shows blocks as JavaScript, and makes edited code back into blocks. It writes only the blocks it has a **code shape** for; any other block shows as a `// !` line, which can't be made back into blocks. To add yours, add an entry to the file for your plugin in `plugins/code/shapes/`, like `turtle-shapes.ts`:
+The Code tool (`plugins/code/`) shows blocks as JavaScript, and makes edited code back into
+blocks. It reads your block's slots, defaults and mouths from its definition, so there is nothing
+to add. Your block is written as a call named after its short name in camelCase: `wiggle.pause-all`
+is `await mouse.pauseAll(…)`.
 
-```ts
-'wiggle.pause': {
-  method: 'pause',
-  form: 'call',
-  slots: [{ name: 'seconds', type: 'number', default: 1 }],
-  mouths: [],
-},
-```
-
-List the slots and mouths in the same order, and with the same slot types and defaults, as the block. Pick a `method` no other block uses. Add `isStart: true` for a Start block, `isEnd: true` for an End block, `isPlain: true` for a plain value block, and `many: true` for a slot that grows. The test `apps/studio/tests/code-shapes.test.ts` checks this against the real block.
+If another block already has that method, `apps/studio/tests/code-shapes.test.ts` fails. Then give
+yours a method of its own in the table in `plugins/code/method-names.ts`. Once released, a method
+name never changes.
 
 ## Released names
 
