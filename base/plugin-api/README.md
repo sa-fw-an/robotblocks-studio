@@ -21,6 +21,7 @@ It imports nothing from the other layers.
 | `project-links.ts` | `listChain` and `findParentLink`: read how a project's blocks hang together |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app |
+| `pieces.ts` | buttons, panels and status items a plugin puts in the window; a toolbar button can be ready, greyed with a reason, or hidden (`watchButton`) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
 | `name-key.ts` | `nameKey`, the rule for when two names in name slots match |
 

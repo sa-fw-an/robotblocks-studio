@@ -12,6 +12,7 @@ import type { BuiltInItem, PieceParts } from './PieceView';
 import { ProjectTitle, UndoRedo } from './ProjectBar';
 import { RunControls } from './RunControls';
 import type { RunEngine, RunSource } from './run-source';
+import { buttonStateOf, usePieceButtons } from './use-piece-buttons';
 import { usePiecesToMove } from './use-toolbar-fit';
 
 // The base's round order numbers, so plugins can fit pieces between them.
@@ -75,19 +76,22 @@ function endItems(props: ToolbarProps, moved: PlacedPiece[]) {
   return [...items, { order: MORE_ORDER, name: 'more', view: more }];
 }
 
-// The plugin pieces, and the ones that moved into More, by name and in toolbar order.
-function useToolbarPieces(registry: ToolbarProps['registry'], header: HTMLElement | null) {
-  const pieces = listPieces(registry, 'toolbar.end');
-  const movedNames = usePiecesToMove(header, pieces);
-  const moved = pieces.filter((placed) => movedNames.includes(placed.fullName));
-  return { pieces, movedNames, moved };
+// The plugin pieces, their button states, and the ones that moved into More, by name and in toolbar order.
+// A greyed or hidden button never moves: More would have nothing to press.
+function useToolbarPieces(props: ToolbarProps, header: HTMLElement | null) {
+  const pieces = listPieces(props.registry, 'toolbar.end');
+  const buttons = usePieceButtons(pieces, props.parts.kernel);
+  const ready = pieces.filter((placed) => buttonStateOf(buttons, placed.fullName).kind === 'ready');
+  const movedNames = usePiecesToMove(header, ready);
+  const moved = ready.filter((placed) => movedNames.includes(placed.fullName));
+  return { pieces, buttons, movedNames, moved };
 }
 
 /** The toolbar: the base's title and undo, the base's `toolbar.run`, then `toolbar.end`. */
 export function Toolbar(props: ToolbarProps): ReactNode {
   const { parts } = props;
   const [header, setHeader] = useState<HTMLElement | null>(null);
-  const { pieces, movedNames, moved } = useToolbarPieces(props.registry, header);
+  const { pieces, buttons, movedNames, moved } = useToolbarPieces(props, header);
   return (
     <header
       ref={setHeader}
@@ -113,6 +117,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
           pieces={pieces}
           parts={parts}
           moved={movedNames}
+          buttons={buttons}
         />
       </div>
     </header>

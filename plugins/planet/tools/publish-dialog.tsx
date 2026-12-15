@@ -1,9 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { PublishForm } from '../planet-actions';
-import { makeThumbnail } from '../thumbnail';
+import { PicturePreview, usePicture } from './stage-picture';
 import { TextBox } from './text-box';
 
 // Matches what the server takes, so the box stops the person before the server would.
@@ -23,43 +23,12 @@ type PublishDialogProps = {
   cancel: () => void;
 };
 
-type Picture = { kind: 'making' } | { kind: 'made'; thumbnail: string | null };
-
-// The picture is made once as the dialog opens. A project that fails to run still publishes, with no picture.
-function usePicture(api: PluginApi): Picture {
-  const [picture, setPicture] = useState<Picture>({ kind: 'making' });
-  useEffect(() => {
-    let isShown = true;
-    const show = (thumbnail: string | null) => {
-      if (isShown) setPicture({ kind: 'made', thumbnail });
-    };
-    makeThumbnail(api).then(show, () => {
-      show(null);
-    });
-    return () => {
-      isShown = false;
-    };
-  }, [api]);
-  return picture;
-}
-
-function PicturePreview({ api, picture }: { api: PluginApi; picture: Picture }): ReactNode {
-  if (picture.kind === 'making') return <p>{api.text.find('publishDialog.makingPicture')}</p>;
-  if (picture.thumbnail === null) return <p>{api.text.find('publishDialog.noPicture')}</p>;
-  return (
-    <figure className="planet-preview">
-      <img src={picture.thumbnail} alt={api.text.find('publishDialog.pictureAlt')} />
-      <figcaption>{api.text.find('publishDialog.picture')}</figcaption>
-    </figure>
-  );
-}
-
 type FieldProps = { label: string; value: string; change: (value: string) => void };
 
 function TextArea({ label, value, change }: FieldProps) {
   const id = useId();
   return (
-    <>
+    <div className="planet-field">
       <label htmlFor={id}>{label}</label>
       <textarea
         id={id}
@@ -70,7 +39,7 @@ function TextArea({ label, value, change }: FieldProps) {
           change(event.target.value);
         }}
       />
-    </>
+    </div>
   );
 }
 
@@ -97,6 +66,7 @@ export function PublishDialog(props: PublishDialogProps): ReactNode {
       cancel={{ words: find('cancel'), press: props.cancel }}
     >
       <div className="planet-form">
+        {!props.isUpdate && <p className="planet-quiet">{find('intro')}</p>}
         <TextBox
           label={find('name')}
           value={title}
@@ -105,9 +75,11 @@ export function PublishDialog(props: PublishDialogProps): ReactNode {
         />
         <TextArea label={find('description')} value={description} change={setDescription} />
         <TextBox label={find('tags')} value={tags} change={setTags} mostChars={MOST_TAGS_CHARS} />
-        {props.remixTitle !== null && <p>{find('remixOf').replace('{title}', props.remixTitle)}</p>}
+        {props.remixTitle !== null && (
+          <p className="planet-remixed">{find('remixOf').replace('{title}', props.remixTitle)}</p>
+        )}
         <PicturePreview api={api} picture={picture} />
-        <p>{find('keyNote')}</p>
+        <p className="planet-note">{find('keyNote')}</p>
       </div>
     </DialogBox>
   );

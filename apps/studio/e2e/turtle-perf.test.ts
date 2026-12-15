@@ -3,7 +3,8 @@ import type { Page } from '@playwright/test';
 import { openApp, openFile } from './app-page';
 
 const TURTLES = 50;
-const MOVES = 600;
+// 50 turtles of 300 moves is 45,050 blocks, under the 50,000 a project may hold, and runs 5 seconds.
+const MOVES = 300;
 const STACK_GAP = 260;
 const WATCH_MS = 3000;
 // The goal is about 16 ms a screen frame. Only a clear slowdown fails the test.
