@@ -1,5 +1,5 @@
 import './editor.css';
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
@@ -38,6 +38,7 @@ import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
 import type { GroupDrag } from './workspace-view';
 import { WorkspaceGrid } from './workspace-grid';
+import { useProject } from '../window/use-project';
 
 // Where keyboard move mode would drop the blocks now.
 type DropPreview = { spot: Spot; point: Position; width: number };
@@ -266,10 +267,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
 }
 
 function WorkspaceArea({ editor }: { editor: BlockEditor }) {
-  const project = useSyncExternalStore(
-    (listener) => editor.source.subscribe(listener),
-    () => editor.source.read(),
-  );
+  const project = useProject(editor.source);
   const pressEmptySpace = useWorkspaceGestures(editor);
   const tree = useWorkspaceTree();
   const access = useAccess().state;
