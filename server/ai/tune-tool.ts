@@ -1,7 +1,7 @@
+import { fieldOf, readTrimmedText } from '../json.ts';
 import { tuneProblem } from './abc-check.ts';
 import type { AiTool } from './ai-route.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
-import { readText } from './read-input.ts';
 
 // The same as the app's question box, which every AI tool shares.
 const MOST_WISH_CHARACTERS = 500;
@@ -35,7 +35,7 @@ export function findTune(text: string): { abc: string } | { problem: string } {
 /** `POST /ai/tune` with `{ wish }`, like "a happy tune in C": a tune in ABC notation, as `{ abc }`. */
 export const tuneTool: AiTool = {
   toRequest(body) {
-    const wish = readText(body, 'wish', MOST_WISH_CHARACTERS);
+    const wish = readTrimmedText(fieldOf(body, 'wish'), MOST_WISH_CHARACTERS);
     if (wish === undefined || wish === '') return undefined;
     return { system: TUNE_RULES, messages: [{ role: 'user', text: wish }], maxTokens: TUNE_TOKENS };
   },

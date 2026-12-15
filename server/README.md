@@ -43,7 +43,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `config.ts` | Reads `PORT`, `HOST`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. |
 | `start-server.ts` | Makes the HTTP server: CORS, finding the route, reading the body, answering. |
 | `routes.ts` | The types of a route and a feature, and `findHandler`. |
-| `json.ts` | Reading a JSON body and sending a JSON answer. |
+| `json.ts` | Reading a JSON body and sending a JSON answer. Reading one field of it (`fieldOf`), and a text field, trimmed before its length is checked (`readTrimmedText`). |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /64, any other as itself. |

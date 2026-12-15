@@ -1,7 +1,7 @@
+import { fieldOf, readTrimmedText } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
 import { replyWithAnswer } from './ai-route.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
-import { readText } from './read-input.ts';
 
 const MOST_OUTLINE_CHARACTERS = 20_000;
 const MOST_ERROR_CHARACTERS = 1_000;
@@ -20,9 +20,9 @@ In the outline each line is one block, by its full name like music.note, then it
 /** `POST /ai/debug` with `{ outline, error, question }`: a hint that explains, as `{ answer }`. */
 export const debugTool: AiTool = {
   toRequest(body) {
-    const outline = readText(body, 'outline', MOST_OUTLINE_CHARACTERS);
-    const error = readText(body, 'error', MOST_ERROR_CHARACTERS);
-    const question = readText(body, 'question', MOST_QUESTION_CHARACTERS);
+    const outline = readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
+    const error = readTrimmedText(fieldOf(body, 'error'), MOST_ERROR_CHARACTERS);
+    const question = readTrimmedText(fieldOf(body, 'question'), MOST_QUESTION_CHARACTERS);
     if (outline === undefined || error === undefined || question === undefined) return undefined;
     const text = [
       `My program:\n${outline === '' ? '(no blocks yet)' : outline}`,
