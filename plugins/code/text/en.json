@@ -34,5 +34,8 @@
   "replaceAnyway": "Replace the blocks anyway",
   "codeLabel": "Code, one line per block",
   "exportLabel": "JavaScript code",
-  "nothingToSave": "No blocks yet, so there is no code to save."
+  "nothingToSave": "No blocks yet, so there is no code to save.",
+  "howToWrite": "How to write it",
+  "findExample": "Find a block by its code",
+  "noExamples": "No block is written that way."
 }

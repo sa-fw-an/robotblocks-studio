@@ -91,3 +91,26 @@ textarea.code-lines {
   margin: 0;
   color: var(--ui-error);
 }
+
+.code-help {
+  flex: none;
+}
+
+.code-help-body {
+  max-height: 14rem;
+  overflow: auto;
+  padding-block: var(--rbs-gap);
+}
+
+.code-help-title {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.code-help-list {
+  margin: 0;
+  padding-inline-start: 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  text-align: start;
+}
