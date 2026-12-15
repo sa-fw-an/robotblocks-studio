@@ -32,6 +32,11 @@ export function makeImageFinder(cache: PictureCache, loaded: () => void): FindIm
     cache.set(url, 'loading');
     void loadSpriteImage(url).then((image) => {
       if (image === undefined) return;
+      // The picture was forgotten while it loaded, so it is let go rather than kept.
+      if (cache.get(url) !== 'loading') {
+        closeFrames(image);
+        return;
+      }
       cache.set(url, image);
       loaded();
     });
@@ -45,6 +50,16 @@ export function forgetPictures(cache: PictureCache): void {
     if (picture !== 'loading') closeFrames(picture);
   }
   cache.clear();
+}
+
+// A `data:` picture, like a camera snapshot, is usually shown once, so keeping it would grow without end.
+/** Lets go of each loaded `data:` picture that no sprite has now. */
+export function forgetUnusedDataPictures(cache: PictureCache, inUse: Set<string>): void {
+  for (const [url, picture] of cache) {
+    if (!url.startsWith('data:') || inUse.has(url)) continue;
+    if (picture !== 'loading') closeFrames(picture);
+    cache.delete(url);
+  }
 }
 
 /** Loads every sprite picture first, for a one-off paint like an export. */
