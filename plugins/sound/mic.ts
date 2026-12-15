@@ -6,8 +6,7 @@ import type { MicReading, SoundMicService } from './services';
 // 2048 samples is about 46 ms at 44.1 kHz: long enough for a low voice, short enough to follow it.
 const SAMPLE_COUNT = 2048;
 const LOUDEST = 100;
-const DECIBELS_PER_TENFOLD_POWER = 10;
-const SILENT: MicReading = { loudness: 0, hz: 0, sureness: 0 };
+const SILENT: MicReading = { loudness: 0, hz: 0 };
 
 /** The open microphone as the service reads it: the sound wave now, and how loud each frequency is in decibels. */
 type MicInput = {
@@ -59,18 +58,15 @@ function readLoudness(input: MicInput): number {
   return Math.min(LOUDEST, Math.round(Math.sqrt(sum / SAMPLE_COUNT) * LOUDEST));
 }
 
-// The pitch is the loudest frequency; sureness is its share of all the sound.
-function readPitch(input: MicInput): { hz: number; sureness: number } {
+// The pitch is the loudest frequency. Bin 0 is the steady offset, not a pitch, so it is skipped.
+function readHz(input: MicInput): number {
   const spectrum = new Float32Array(SAMPLE_COUNT / 2);
   input.readSpectrum(spectrum);
-  const powers = [...spectrum].map((decibels) => 10 ** (decibels / DECIBELS_PER_TENFOLD_POWER));
   let loudest = 1;
-  for (let bin = 2; bin < powers.length; bin++) {
-    if ((powers[bin] ?? 0) > (powers[loudest] ?? 0)) loudest = bin;
+  for (let bin = 2; bin < spectrum.length; bin++) {
+    if ((spectrum[bin] ?? 0) > (spectrum[loudest] ?? 0)) loudest = bin;
   }
-  const total = powers.slice(1).reduce((sum, power) => sum + power, 0);
-  const sureness = total > 0 ? (powers[loudest] ?? 0) / total : 0;
-  return { hz: (loudest * input.sampleRate) / SAMPLE_COUNT, sureness };
+  return (loudest * input.sampleRate) / SAMPLE_COUNT;
 }
 
 // What the service holds between calls. `isWanted` is false once `close` is called, so a stream
@@ -123,7 +119,7 @@ export function makeMicService(
     read() {
       // An export must not depend on what the room sounds like now.
       if (state.input === undefined || engine.isRendering()) return SILENT;
-      return { loudness: readLoudness(state.input), ...readPitch(state.input) };
+      return { loudness: readLoudness(state.input), hz: readHz(state.input) };
     },
     close() {
       state.isWanted = false;
