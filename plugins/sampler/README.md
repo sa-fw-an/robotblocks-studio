@@ -25,6 +25,8 @@ plays it at any pitch.
   its pitch, as the sound service plays every recording.
 - It does this on `program.opened`, on every `program.changed` (only when a sample really changed)
   and in `prepare`, which also loads the files before run time 0.
+- Each file keeps its `blob:` address until another project opens or the plugin stops; then every
+  address is let go, so the page doesn't keep old sound files.
 - A sample with no file, or whose bytes this browser doesn't have, adds no instrument, so it plays
   the sound service's simple synth.
 

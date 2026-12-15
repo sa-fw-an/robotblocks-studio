@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { centerHz } from '../center-pitch';
 import { readSamples } from '../read-samples';
 import { samplerProject, startSampler, VOICE_FILE } from './start-sampler';
@@ -7,6 +7,10 @@ const VOICE = {
   name: 'sampler.sample-instrument',
   slots: { name: 'My Voice', file: { asset: 'a1' }, pitch: 'A', octave: 3 },
 };
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 // Messages arrive after the current step, and reading a file's bytes takes one more.
 async function settle(): Promise<void> {
@@ -88,4 +92,30 @@ test('before a run, every sample is added and loaded', async () => {
 
   expect(calls.registered.map(([name]) => name)).toEqual(['sampler.my-voice']);
   expect(calls.loaded).toEqual([['sampler.my-voice']]);
+});
+
+test("opening another project lets go of the last project's file addresses", async () => {
+  const revoke = vi.spyOn(URL, 'revokeObjectURL');
+  const { kernel, calls } = await startSampler(samplerProject([VOICE]));
+  kernel.messages.send('program.opened', {});
+  await settle();
+  const [, source] = calls.registered[0] ?? [];
+  const firstUrl = source?.kind === 'sample' ? source.recordings[0]?.url : undefined;
+
+  kernel.messages.send('program.opened', {});
+  await settle();
+
+  expect(revoke).toHaveBeenCalledWith(firstUrl);
+});
+
+test('stopping the plugin lets go of its file addresses', async () => {
+  const revoke = vi.spyOn(URL, 'revokeObjectURL');
+  const { kernel, calls } = await startSampler(samplerProject([VOICE]));
+  kernel.messages.send('program.opened', {});
+  await settle();
+  const [, source] = calls.registered[0] ?? [];
+
+  kernel.stopPlugins();
+
+  expect(revoke).toHaveBeenCalledWith(source?.kind === 'sample' ? source.recordings[0]?.url : '');
 });

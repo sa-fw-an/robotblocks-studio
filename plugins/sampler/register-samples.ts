@@ -13,6 +13,12 @@ export function forgetAddedSamples(): void {
   added = new Map();
 }
 
+/** Lets go of every sound file's address, as when another project opens or the plugin stops. */
+export function forgetFileAddresses(): void {
+  for (const address of fileAddresses.values()) URL.revokeObjectURL(address);
+  fileAddresses.clear();
+}
+
 // The sound service loads recordings by address, so the file's bytes get a `blob:` address in this page.
 async function addressOf(api: PluginApi, asset: ProjectAsset): Promise<string | undefined> {
   const known = fileAddresses.get(asset.hash);
