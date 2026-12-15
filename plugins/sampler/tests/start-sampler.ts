@@ -73,7 +73,7 @@ function makeFakeSound(calls: Calls): SoundService {
 function makeFakeMic(calls: Calls, isMicRefused: boolean): SoundMicService {
   return {
     open: () => Promise.resolve(false),
-    read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
+    read: () => ({ loudness: 0, hz: 0 }),
     close: () => undefined,
     startRecording: () => {
       calls.mic.push('start');
