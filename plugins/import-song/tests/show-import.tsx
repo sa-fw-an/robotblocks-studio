@@ -109,7 +109,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
-  base.openTool = (name) => record.openedTools.push(name);
+  base.tools.open = (name) => record.openedTools.push(name);
   base.program = {
     ...base.program,
     read: () => PROJECT,

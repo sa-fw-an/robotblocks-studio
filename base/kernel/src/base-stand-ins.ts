@@ -12,14 +12,10 @@ export function makeBaseStandIns(): BaseParts {
     findText: notJoinedYet,
     announce: notJoinedYet,
     notify: notJoinedYet,
-    openTool: notJoinedYet,
-    showBlock: notJoinedYet,
-    play: notJoinedYet,
+    tools: { open: notJoinedYet, showBlock: notJoinedYet, play: notJoinedYet },
     // With no upper layers there is no Settings to set a server in, so a plugin sees none and switches off.
-    serverAddress: () => null,
-    saveFile: notJoinedYet,
-    readFile: notJoinedYet,
-    openProject: notJoinedYet,
+    server: { address: () => null },
+    files: { saveFile: notJoinedYet, readFile: notJoinedYet, openProject: notJoinedYet },
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: {

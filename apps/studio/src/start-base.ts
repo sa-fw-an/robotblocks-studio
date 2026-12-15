@@ -47,7 +47,7 @@ type BaseSetup = PluginChoice & {
 };
 
 /** The parts of browser storage that plugins reach through `api.files`. */
-type StorageParts = Pick<BaseParts, 'saveFile' | 'readFile'>;
+type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile'>;
 
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
@@ -61,15 +61,15 @@ export type Base = {
   /** The App hands over its words for the chosen language, and again whenever the language changes. */
   setWords(findText: (fullKey: string) => string): void;
   /** The App hands over how it opens tool windows, once its window exists. */
-  setToolOpener(openTool: BaseParts['openTool']): void;
+  setToolOpener(openTool: BaseParts['tools']['open']): void;
   /** The App hands over how it shows a block in the editor, once its window exists. */
-  setBlockShower(showBlock: BaseParts['showBlock']): void;
+  setBlockShower(showBlock: BaseParts['tools']['showBlock']): void;
   /** The App hands over how its Play button starts a run, once its run controls exist. */
-  setPlayer(play: BaseParts['play']): void;
+  setPlayer(play: BaseParts['tools']['play']): void;
   /** The App hands over its storage, once it has started. */
   setStorage(storage: StorageParts): void;
   /** The App hands over how its window opens save files, once the window exists. */
-  setProjectOpener(openProject: BaseParts['openProject']): void;
+  setProjectOpener(openProject: BaseParts['files']['openProject']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -82,11 +82,11 @@ type LateParts = {
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
-  openTool?: BaseParts['openTool'];
-  showBlock?: BaseParts['showBlock'];
-  play?: BaseParts['play'];
+  openTool?: BaseParts['tools']['open'];
+  showBlock?: BaseParts['tools']['showBlock'];
+  play?: BaseParts['tools']['play'];
   storage?: StorageParts;
-  openProject?: BaseParts['openProject'];
+  openProject?: BaseParts['files']['openProject'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -135,16 +135,20 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     announce: setup.announce,
     notify: setup.notify,
     assets: setup.assets,
-    openTool: (fullName, options) => {
-      joined(late.openTool)(fullName, options);
+    tools: {
+      open: (fullName, options) => {
+        joined(late.openTool)(fullName, options);
+      },
+      showBlock: (id) => {
+        joined(late.showBlock)(id);
+      },
+      play: () => joined(late.play)(),
     },
-    showBlock: (id) => {
-      joined(late.showBlock)(id);
+    files: {
+      saveFile: () => joined(late.storage).saveFile(),
+      readFile: (bytes) => joined(late.storage).readFile(bytes),
+      openProject: (file) => joined(late.openProject)(file),
     },
-    play: () => joined(late.play)(),
-    saveFile: () => joined(late.storage).saveFile(),
-    readFile: (bytes) => joined(late.storage).readFile(bytes),
-    openProject: (file) => joined(late.openProject)(file),
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -152,11 +156,13 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
         project: joined(late.program).read(),
       }),
     changeUserSetting: setup.changeUserSetting,
-    serverAddress: () =>
-      chooseServerAddress(
-        setup.readUserValues()['app.serverAddress'],
-        import.meta.env.VITE_RBS_SERVER,
-      ),
+    server: {
+      address: () =>
+        chooseServerAddress(
+          setup.readUserValues()['app.serverAddress'],
+          import.meta.env.VITE_RBS_SERVER,
+        ),
+    },
     program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
     time: makeForwardingTime(late),

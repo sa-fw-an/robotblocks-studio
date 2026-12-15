@@ -90,8 +90,8 @@ async function showSavePoints() {
   base.announce = () => undefined;
   base.notify = () => undefined;
   base.program = { ...base.program, read: () => PROJECT, apply: (step) => applied.push(step) };
-  base.saveFile = () => Promise.resolve(SAVE_FILE);
-  base.readFile = () => Promise.resolve({ project: PROJECT });
+  base.files.saveFile = () => Promise.resolve(SAVE_FILE);
+  base.files.readFile = () => Promise.resolve({ project: PROJECT });
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],

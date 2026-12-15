@@ -4,11 +4,9 @@ import { makePlugin, startWithBase } from './test-plugins';
 
 test('a plugin opens its own tool by short name, and the base gets the full name', async () => {
   const opened: string[] = [];
-  const base = {
-    ...makeBaseStandIns(),
-    openTool: (fullName: string, options?: { openedFrom?: string }) => {
-      opened.push(`${fullName} from ${options?.openedFrom ?? 'nowhere'}`);
-    },
+  const base = makeBaseStandIns();
+  base.tools.open = (fullName, options) => {
+    opened.push(`${fullName} from ${options?.openedFrom ?? 'nowhere'}`);
   };
   const kernel = await startWithBase([makePlugin('sea')], ['sea'], base);
 
@@ -20,7 +18,8 @@ test('a plugin opens its own tool by short name, and the base gets the full name
 
 test('a plugin shows a block through the base, by its id', async () => {
   const shown: string[] = [];
-  const base = { ...makeBaseStandIns(), showBlock: (id: string) => shown.push(id) };
+  const base = makeBaseStandIns();
+  base.tools.showBlock = (id) => shown.push(id);
   const kernel = await startWithBase([makePlugin('sea')], ['sea'], base);
 
   kernel.apiFor('sea').tools.showBlock('b1');
@@ -30,11 +29,12 @@ test('a plugin shows a block through the base, by its id', async () => {
 
 test('a plugin presses Play through the base, and hears whether a run started', async () => {
   let presses = 0;
-  const play = () => {
+  const base = makeBaseStandIns();
+  base.tools.play = () => {
     presses += 1;
     return Promise.resolve(true);
   };
-  const kernel = await startWithBase([makePlugin('sea')], ['sea'], { ...makeBaseStandIns(), play });
+  const kernel = await startWithBase([makePlugin('sea')], ['sea'], base);
 
   const hasStarted = await kernel.apiFor('sea').tools.play();
 

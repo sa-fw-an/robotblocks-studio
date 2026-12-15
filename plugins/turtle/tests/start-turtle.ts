@@ -91,7 +91,7 @@ export async function startTurtle({ isMusicOn = true } = {}): Promise<TurtleWorl
     chosen: isMusicOn ? [info.name, 'music'] : [info.name],
     base: {
       ...standInBase,
-      showBlock: (id) => shownBlocks.push(id),
+      tools: { ...standInBase.tools, showBlock: (id) => shownBlocks.push(id) },
       engine: { ...standInBase.engine, status: () => run.status },
     },
     reportError: (error) => {
