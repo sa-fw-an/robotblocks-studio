@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { CodeView } from './tools/code-view';
 import { countProjectChange } from './tools/use-code-lines';
+import { codeShapesOf } from './code-shapes';
 import { joinCode, writeCode } from './write-code';
 
 // Wide enough for a few levels of indented code; long lines scroll inside the window.
@@ -30,7 +31,8 @@ export default definePlugin({
           ctx.api.notify('nothingToSave', { kind: 'warning' });
           return Promise.resolve(undefined);
         }
-        return Promise.resolve(joinCode(writeCode(project, ctx.api.text.find('cantShow'))));
+        const shapes = codeShapesOf(ctx.api.blocks);
+        return Promise.resolve(joinCode(writeCode(project, shapes, ctx.api.text.find('cantShow'))));
       },
     },
   ],

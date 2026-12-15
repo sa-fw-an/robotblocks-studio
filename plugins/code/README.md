@@ -13,11 +13,20 @@ shows its block in the editor. The code can be edited and made back into blocks.
   without `await`, like `mouse.random(1, 10)` (`write-expression.ts`).
 - Four blocks are plain JavaScript: `logic.repeat` is `for (let i = 0; i < 4; i++) { … }` (then
   `j`, `k` for loops inside it), `logic.if` is `if (…) { … }`, `logic.if-else` is
-  `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`.
+  `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`. An if-else whose else
+  holds only an if or if-else is written `} else if (…) {`.
+- A `logic.comment` block is a `//` line of its own, like `// draw the roof`
+  (`comment-block.ts`). Its text can't hold a line break or start with `!` there, so such a
+  comment is written as its call, like `await mouse.comment('! first');`.
+- The logic blocks for sums, comparisons and yes-no are JavaScript signs between their two
+  slots, like `a + b`, `a <= b` or `a && b`, and not is `!a` (`operators.ts`). The signs are
+  `||`, `&&`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/` and `%`, in JavaScript's
+  order: `a + b * c` is `a + (b * c)`. Brackets are written only where the blocks need them,
+  like `(a + b) * c` or `a - (b - c)`, and a list beside a sign is always in brackets.
 - Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
-  `// ! turtle.bezier: …`. Its mouths are left out.
+  `// ! media.image: …`. Its mouths are left out.
 - A block folded in the editor has `// folded` at the end of its first line.
 - The code follows every change to the project, undo and redo included.
 - The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
@@ -33,7 +42,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
 **How to write it**, under the code, lists one example for every block the code knows, grouped
 by the plugin that owns the block, like `await mouse.forward(100);` (`list-examples.ts`). It is
 built from the code shapes with their defaults (`write-example.ts`), so a new shape shows up by
-itself. The search box keeps only the examples that hold the typed words.
+itself. The search box keeps only the examples that hold the typed words. The examples are
+written only while the list is open, and again only when the search changes.
 
 ## Save as a file
 
@@ -61,12 +71,18 @@ A project with no blocks saves nothing and says so.
   so a stack deleted meanwhile passes nothing to another.
 - The code is only read, never run. The reader knows only what the tool writes
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
-  and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
-- Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
+  and plain JavaScript forms above, `else if`, values, the signs above with brackets, `//` comments, and
+  `await` and `;` left out or not. Signs are read in JavaScript's order, by the tool's own small
+  reader. A sign's block still reads back from its call, like `mouse.plus(1, 2)`.
+- Comments: a `//` comment on a line of its own inside a function is a comment block. The only
+  other comment line the tool writes there is a `// !` line, which is a problem (below). A comment after code on its line, like
+  `// folded`, or one outside every function, is only a comment. With the logic plugin off, every
+  comment is only a comment.
+- Anything else, like `**`, `==`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
   like `mouse.number(…)`, a `// !` line as the tool writes it (a
-  comment of your own that starts with `// !` is only a comment), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
+  comment of your own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
   its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
   plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
@@ -76,21 +92,30 @@ A project with no blocks saves nothing and says so.
 
 A **code shape** says how one block is written: its method name, its form, its slots in order
 with their slot types and defaults, its mouths, and whether it is a Start, End or plain value
-block (`code-shape.ts`).
-No two blocks share a method, so each call reads back as one block. The shapes are kept here,
-one file for each plugin that owns the blocks, in `shapes/`. `apps/studio/tests/code-shapes.test.ts` checks
-every shape against the real block.
+block (`code-shape.ts`). Everything but the method comes from the block's definition, read with
+`api.blocks`, so a new block in any plugin is written and read back with no work here
+(`code-shapes.ts`). The shapes are made once for each `api.blocks`, which is new each time
+plugins are switched on or off, so writing and reading the code never makes them again.
 
-| File | Blocks |
-|---|---|
-| `logic-shapes.ts` | `start`, `action`, `do`, `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `stop`, `wait`, `print`, `set`, `change-by`, `get`, `number`, `text`, `plus`, `minus`, `times`, `divide`, `less`, `more`, `equal`, `and`, `or`, `not`, `random` |
-| `turtle-shapes.ts` | `forward`, `back`, `left`, `right`, `set-heading`, `set-xy`, `arc`, `pen-up`, `pen-down`, `clear`, `set-color`, `set-pen-size`, `write`, `x`, `y`, `heading` |
-| `music-shapes.ts` | `music.note`, `music.pitch`, `music.rest`, `music.set-instrument`, `music.set-tempo`, `drums.play-drum` |
+- A block's method is its short name in camelCase: `turtle.pen-up` is `penUp`. The table in
+  `method-names.ts` names the few that differ: four older names, like `music.note` as `playNote`,
+  and blocks whose short name another block has too, like `stage.left` as `stageLeft`.
+- **Method names are released names: they never change**, or saved code stops reading back.
+- No two blocks share a method, so each call reads back as one block. Two that do stop the
+  Code tool with an error that names both.
+  `apps/studio/tests/code-shapes.test.ts` checks this over every block, and that the released
+  names stay the same.
+- Values are checked with `fitsSlotValue`, the check opening a project file makes, so a value
+  that can't be saved can't be typed either (`slot-check.ts`).
+- A block whose own default doesn't fit its slot has no code shape, since its code couldn't be
+  read back. Today every block has one.
+- With the logic plugin off, `for`, `if` and `while` are words the code can't read.
 
 ## Needs
 
-Nothing. It reads the project with `api.program.read()`, shows blocks with
-`api.tools.showBlock` and presses Play with `api.tools.play`.
+Nothing. It reads the project with `api.program.read()`, the blocks of every plugin that
+is on with `api.blocks`, shows blocks with `api.tools.showBlock` and presses Play with
+`api.tools.play`.
 
 ## Services it gives
 

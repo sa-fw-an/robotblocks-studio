@@ -1,4 +1,4 @@
-import { isList, readFraction } from '@rbs/plugin-api';
+import { fitsSlotValue, isList } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -8,41 +8,13 @@ import type {
   SlotDefinition,
 } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { assetIdOf } from './copy-blocks';
-import { pluggedBlockId } from './links';
 import type { OpenProblem } from './open-report';
 import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
-function isAllowedOption(slot: SlotDefinition, value: ProjectSlotValue): boolean {
-  if (typeof value !== 'string') return false;
-  if (slot.options === undefined || 'kind' in slot.options) return true;
-  return slot.options.includes(value);
-}
-
-const VALUE_CHECKS: Record<string, (value: ProjectSlotValue) => boolean> = {
-  number: (value) => typeof value === 'number',
-  fraction: (value) =>
-    typeof value === 'number' || (typeof value === 'string' && readFraction(value) !== undefined),
-  text: (value) => typeof value === 'string',
-  name: (value) => typeof value === 'string',
-  'yes-no': (value) => typeof value === 'boolean',
-  file: (value) => assetIdOf(value) !== undefined,
-};
-
-// Checks only the value's type, as the open check asks; rules like `min` are checked by the editor.
-function fitsOneValue(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
-  if (pluggedBlockId(value) !== undefined) return true;
-  if (value === null && canBeEmpty) return true;
-  if (slot.type === 'dropdown') return isAllowedOption(slot, value);
-  const check = VALUE_CHECKS[slot.type];
-  // `anything` takes any value, and a plugin's slot type has no value check in Plugin API v0.
-  return check === undefined || check(value);
-}
-
 function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
-  if (slot.many === undefined) return fitsOneValue(slot, value, canBeEmpty);
-  return isList(value) && value.every((item) => fitsOneValue(slot, item, canBeEmpty));
+  if (slot.many === undefined) return fitsSlotValue(slot, value, canBeEmpty);
+  return isList(value) && value.every((item) => fitsSlotValue(slot, item, canBeEmpty));
 }
 
 // An empty slot, saved as null, is one a plugged block left. A plain value block's slot never takes one.

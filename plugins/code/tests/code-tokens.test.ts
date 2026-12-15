@@ -17,7 +17,8 @@ test('each token knows its line and kind', () => {
   expect(tokens.map((token) => [token.kind, token.text, token.line])).toEqual([
     ['name', 'x', 1],
     ['sign', '(', 1],
-    ['number', '-4.5', 1],
+    ['sign', '-', 1],
+    ['number', '4.5', 1],
     ['sign', ',', 1],
     ['string', "'a\\'b'", 2],
     ['sign', ')', 2],
