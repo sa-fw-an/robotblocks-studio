@@ -54,15 +54,9 @@ function replaceChanges(old: ChainLink, block: ProjectBlock): Change[] {
   ];
 }
 
-// A slot with no saved value can't be set, so the block is swapped for one with every slot saved.
 function setSlotChanges(link: ChainLink, slot: string, value: PlainValue): Change[] {
   const before = link.block.slots?.[slot];
-  if (before !== undefined) return [{ kind: 'setSlot', id: link.id, slot, before, after: value }];
-  const filled = makeDesignBlock(link.block.name);
-  return replaceChanges(link, {
-    ...filled,
-    slots: { ...filled.slots, ...link.block.slots, [slot]: value },
-  });
+  return [{ kind: 'setSlot', id: link.id, slot, before, after: value }];
 }
 
 /** Adds a timbre block as a new stack, for a tool opened from the Tools list in a project with none. */

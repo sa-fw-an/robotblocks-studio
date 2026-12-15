@@ -54,12 +54,15 @@ function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSe
   if (definition !== undefined && definition.slots?.[change.slot] === undefined) {
     throw new Error(`Block ${change.id} has no slot called ${change.slot}`);
   }
-  const slots = block.slots;
-  if (slots?.[change.slot] === undefined) {
-    throw new Error(`Block ${change.id} has no saved value for slot ${change.slot}`);
+  checkBefore(isSameValue(block.slots?.[change.slot], change.before), `Slot ${change.slot}`);
+  if (change.after !== undefined) {
+    block.slots = { ...block.slots, [change.slot]: structuredClone(change.after) };
+    return;
   }
-  checkBefore(isSameValue(slots[change.slot], change.before), `Slot ${change.slot}`);
-  slots[change.slot] = structuredClone(change.after);
+  // No value left: the slot goes, and so do the block's slots when none are left, as a saved block has.
+  const slots = withoutField(block.slots ?? {}, change.slot);
+  if (Object.keys(slots).length > 0) block.slots = slots;
+  else delete block.slots;
 }
 
 // Only a block with a mouth folds: there is nothing to hide on any other.
