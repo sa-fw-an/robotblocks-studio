@@ -170,9 +170,11 @@ test("each export shows its plugin's icon before its name", async () => {
   expect(button.querySelector('svg.rbs-icon-wave')?.getAttribute('aria-hidden')).toBe('true');
 });
 
-test('an exporter that fails says so, and nothing downloads', async () => {
+test('an exporter that fails says so, reports the error, and nothing downloads', async () => {
   await showWindow({ contents: SEA_WITH_EXTRAS });
   const downloads = catchDownloads();
+  const reported: unknown[] = [];
+  window.reportError = (error) => reported.push(error);
   fireEvent.click(within(openSettings()).getByRole('button', { name: 'Export…' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Rendered .mid' }));
@@ -180,6 +182,7 @@ test('an exporter that fails says so, and nothing downloads', async () => {
   await waitFor(() => {
     expect(screen.getByText("Rendered couldn't be made.")).toBeTruthy();
   });
+  expect(reported).toHaveLength(1);
   expect(downloads.names).toEqual([]);
 });
 
