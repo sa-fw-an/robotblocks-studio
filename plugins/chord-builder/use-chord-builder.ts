@@ -23,13 +23,13 @@ import { readBarCount, readSetupKey } from './read-setup';
 
 const FIRST_KEY: Key = { tonic: 'C', mode: 'major' };
 
-// The bars come from the tool block; the beats in a bar from what this browser kept, else 4. The key comes from a `set-key` inside it (picking a key
-// writes it there), else from what this browser kept, else C major. The chords come from what this browser kept.
+// The bars come from the tool block; the beats in a bar from what was kept for this tool block, else 4. The key comes from a
+// `set-key` inside it (picking a key writes it there), else from what was kept, else C major. The chords come from what was kept.
 function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
   const project = api.program.read();
   const barCount = readBarCount(project, toolWindow.openedFrom);
   const setup = api.services.get<ToolsService>('tools').listSetup(project, toolWindow.openedFrom);
-  const saved = readSavedProgression(toolWindow.saved);
+  const saved = readSavedProgression(toolWindow.savedWork);
   const kept = saved ?? {
     key: FIRST_KEY,
     beatsPerBar: FIRST_BEATS_PER_BAR,
@@ -43,10 +43,10 @@ function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
 export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
   const [progression, setProgression] = useState(() => startProgression(api, toolWindow));
   const [picked, setPicked] = useState<ChordName>(() => chordNames(progression.key.mode)[0] ?? '');
-  // Each change is kept in this browser, so closing and opening the tool brings it back.
+  // Each change is kept for this tool block, so closing and opening the tool from it brings it back.
   const change = (next: Progression) => {
     setProgression(next);
-    toolWindow.save(progressionToSave(next));
+    toolWindow.saveWork(progressionToSave(next));
     toolWindow.setUnsavedWork(next.beats.some((chord) => chord !== undefined));
   };
   return {

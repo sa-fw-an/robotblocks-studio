@@ -46,7 +46,7 @@ export function changeKey(progression: Progression, key: Key): Progression {
   return { ...progression, key, beats };
 }
 
-/** The progression as plain data this browser keeps, an empty beat as ''. */
+/** The progression as plain data kept for its tool block, an empty beat as ''. */
 export function progressionToSave({ key, beatsPerBar, beats }: Progression): PlainValue {
   const kept = beats.map((chord) => chord ?? '');
   return { tonic: key.tonic, mode: key.mode, beatsPerBar, beats: kept };
@@ -58,7 +58,7 @@ function readBeatsPerBar(saved: PlainValue | undefined): number {
 }
 
 // Kept data comes from an older visit and may be anything, so each part is checked.
-/** The progression this browser kept, or undefined when there is none or it isn't one. */
+/** The progression kept for its tool block, or undefined when there is none or it isn't one. */
 export function readSavedProgression(saved: PlainValue | undefined): Progression | undefined {
   if (!isPlainObject(saved)) return undefined;
   const { tonic, mode, beats } = saved;
