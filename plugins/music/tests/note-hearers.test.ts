@@ -112,6 +112,22 @@ test('a thread inside define-mode is not building a note, since define-mode play
   expect(building).toEqual([false]);
 });
 
+test('a thread inside map-pitch-to-drum is not building a note, since the mapping plays none', () => {
+  const hearers = makeNoteHearers();
+  const building: boolean[] = [];
+  function* noticeBuilding(ctx: BlockCtx) {
+    building.push(hearers.isBuilding(ctx));
+    return yield* mouthOf()(ctx);
+  }
+  const world = makeFakeWorld({ mouths: [noticeBuilding] });
+  const music = makeMusicService(makeFakeApi({ sound: world.sound, hearers }).api);
+
+  const run = music.mapPitchesToDrum(world.ctx, 'drums.kick');
+  while (run.next().done !== true);
+
+  expect(building).toEqual([false]);
+});
+
 test('a note tells its note hearers before its times hearers, so a turtle shows it plays where the note starts', () => {
   const hearers = makeNoteHearers();
   const told: string[] = [];
