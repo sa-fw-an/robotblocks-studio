@@ -1,7 +1,7 @@
 import type { MusicKeyService } from '../music/services';
 import type { NewBlock } from '../tools/services';
 import type { Key, TimedChange } from './change-blocks';
-import { isSameStyle, styledBlocks, styleOf } from './note-styles';
+import { isSameLoudness, isSameMarks, loudnessBlocks, markedBlocks, styleOf } from './note-styles';
 import type { NoteStyle } from './note-styles';
 import { findSegments, isHeldAcross, stepNotes } from './part-segments';
 import type { Segment, StepNote } from './part-segments';
@@ -92,29 +92,48 @@ function nextStyle(last: StyledSegment | undefined, segment: Segment): NoteStyle
   return styleOf(segment, last?.style);
 }
 
-// Notes are gathered into runs that a held note joins, and runs into holders of one style; a new
-// style ends the run. The changes at step 0 are not here: they go first in the stack.
+// The blocks of a part so far: done, inside holders; and still open, waiting for their holders.
+type Body = { done: NewBlock[]; marked: NewBlock[]; styled: NewBlock[]; run: NewBlock[] };
+
+// Ends the open accent and staccato holders, and the run inside them.
+function closeMarks(body: Body, style: NoteStyle): void {
+  body.marked.push(...markedBlocks(style, [...body.styled, ...runBlocks(body.run)]));
+  body.styled = [];
+  body.run = [];
+}
+
+// Ends the open volume and hairpin holders, and everything inside them.
+function closeLoudness(body: Body, style: NoteStyle): void {
+  closeMarks(body, style);
+  body.done.push(...loudnessBlocks(style, body.marked));
+  body.marked = [];
+}
+
+// Before a segment, ends the holders its new style needs, else the run a held note no longer joins.
+function closeBefore(body: Body, last: StyledSegment, next: StyledSegment): void {
+  if (!isSameLoudness(last.style, next.style)) closeLoudness(body, last.style);
+  else if (!isSameMarks(last.style, next.style)) closeMarks(body, last.style);
+  else if (!isHeldAcross(last.segment, next.segment)) {
+    body.styled.push(...runBlocks(body.run));
+    body.run = [];
+  }
+}
+
+// Runs that a held note joins go in accent and staccato holders, inside volume and hairpin holders,
+// so a crescendo keeps growing across an accent. The changes at step 0 go first in the stack.
 function bodyBlocks(grid: SongGrid, segments: readonly Segment[], isDrums: boolean): NewBlock[] {
-  const blocks: NewBlock[] = [];
-  let styled: NewBlock[] = [];
-  let run: NewBlock[] = [];
+  const body: Body = { done: [], marked: [], styled: [], run: [] };
   let last: StyledSegment | undefined;
   for (const segment of segments) {
-    const style = nextStyle(last, segment);
-    if (last !== undefined && !isSameStyle(last.style, style)) {
-      blocks.push(...styledBlocks(last.style, [...styled, ...runBlocks(run)]));
-      styled = [];
-      run = [];
-    } else if (last !== undefined && !isHeldAcross(last.segment, segment)) {
-      styled.push(...runBlocks(run));
-      run = [];
-    }
+    const next = { segment, style: nextStyle(last, segment) };
+    if (last !== undefined) closeBefore(body, last, next);
     const changes = segment.from === 0 ? [] : changesAt(grid, segment.from, isDrums);
-    run.push(...changes, noteBlock(grid, segment, isDrums));
-    last = { segment, style };
+    body.run.push(...changes, noteBlock(grid, segment, isDrums));
+    last = next;
   }
   if (last === undefined) return [];
-  return [...blocks, ...styledBlocks(last.style, [...styled, ...runBlocks(run)])];
+  closeLoudness(body, last.style);
+  return body.done;
 }
 
 // One voice's Start stack: the song's starting tempo, meter and key, then the part's instrument

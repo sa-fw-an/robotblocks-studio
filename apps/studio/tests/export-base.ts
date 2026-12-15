@@ -86,8 +86,9 @@ export async function startExportBase(
   return { base, liveBookings, offlineRenders };
 }
 
-/** Runs one exporter through the App's real Export… path, with the seed of a last run of 1. */
-export function exportWith(base: TestBase, exporter: string) {
+/** Runs one exporter through the App's real Export… path, with the seed of a last run of 1. Gives back
+ * `undefined` when the exporter finds nothing to save. */
+export function exportOrNothing(base: TestBase, exporter: string) {
   const parts: ExportParts = {
     kernel: base.kernel,
     readProject: () => base.program.read(),
@@ -100,4 +101,11 @@ export function exportWith(base: TestBase, exporter: string) {
     playerPage: () => Promise.resolve(''),
   };
   return exportProject(parts, exporter, 'Untitled');
+}
+
+/** Like `exportOrNothing`, for a project that has something to save. */
+export async function exportWith(base: TestBase, exporter: string) {
+  const file = await exportOrNothing(base, exporter);
+  if (file === undefined) throw new Error(`${exporter} found nothing to save`);
+  return file;
 }

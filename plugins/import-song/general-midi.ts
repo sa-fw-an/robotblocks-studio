@@ -34,8 +34,8 @@ const INSTRUMENT_PROGRAMS: [string, number[]][] = [
   ['sound.banjo', [105, 106]],
 ];
 
-// Each kit sound and its General MIDI drum keys. A key reads as the first drum listed for it, so the
-// darbuka (exported as 50) is the high tom; a later one only where a notation file places that drum.
+// Each kit sound and its General MIDI drum keys. A key reads as the first drum listed for it, like 55
+// as the splash, not the clang; a later one only where a notation file places that drum.
 const DRUM_KEYS: [string, number[]][] = [
   ['bass-drum', [35, 86, 87]],
   ['kick', [36]],
@@ -53,8 +53,8 @@ const DRUM_KEYS: [string, number[]][] = [
   ['crash', [49, 52, 57]],
   ['ride-bell', [34, 51, 53, 59]],
   ['finger-cymbals', [54, 69, 83]],
-  ['clang', [55]],
   ['splash', [55]],
+  ['clang', [55]],
   ['cow-bell', [56, 67, 68]],
   ['slap', [28, 29, 30, 58, 73, 74, 75, 76, 77]],
   ['cup-drum', [60, 61]],

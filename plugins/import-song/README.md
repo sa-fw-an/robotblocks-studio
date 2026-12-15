@@ -92,7 +92,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   change of each kind wins, and a change to what already holds is left out.
 - **Staccato, accents, hairpins and volume:** pieces next to each other that play alike share one
   holder for each: `music.set-volume`, then `music.crescendo` or `music.decrescendo` (5 a note, as
-  music's own), `music.accent`, then `music.staccato`. A piece plays as the notes that start in it:
+  music's own), `music.accent`, then `music.staccato`. An accent or staccato goes inside the volume
+  and hairpin holders, so a crescendo keeps growing across an accented note. A piece plays as the notes that start in it:
   staccato or accented when one is (a chord marks it on one note), with the newest one's volume and
   hairpin. A piece with a note held into it or on out of it is never staccato. A rest, and a piece
   a tie holds a note into, play like the piece before, so a held note is never struck again.
@@ -110,7 +111,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
   `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
   the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
-  MIDI names for a drum key, like `hard-snare` for 40; a key with no kit sound plays the kick).
+  MIDI names for a drum key, like `splash` for 55, which the clang also writes; else the kick).
   `drumOfKeyAt(key, placed)` keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, for a plugin that makes a song itself, like the AI Tune Maker.
