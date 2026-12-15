@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginContents, ToolWindow } from '@rbs/plugin-api';
@@ -29,15 +29,7 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 // Shows the tool with a stand-in scope that counts how often the waves are read. These threads have sounded.
 async function showOscilloscope(threads: number[] = [1]) {

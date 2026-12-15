@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -47,10 +48,6 @@ function fakeService(run: FakeRun, name: string): object {
   return run.stage;
 }
 
-function notInThisFake(what: string): never {
-  throw new Error(`The fake ctx has no ${what}`);
-}
-
 function firstMemory(definition: PluginMemory, part: 'thread' | 'shared', stack: string) {
   const first = part === 'thread' ? definition.thread : definition.shared;
   if (typeof first === 'function') return first({ id: 1, name: '', stack, home: stack });
@@ -88,14 +85,6 @@ function memoryParts(
   };
 }
 
-function makeNoProgram(): BlockCtx['program'] {
-  return {
-    read: () => notInThisFake('project'),
-    apply: () => notInThisFake('edit steps'),
-    findSlotValues: () => notInThisFake('slot values'),
-  };
-}
-
 /** A thread that runs the stack `stack`, at run time 0, in this fake run. */
 export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
   const thread: ThreadTiming = {
@@ -105,6 +94,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     sent: [],
   };
   const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     ...memoryParts(run, stack),
     now: () => thread.now,
     service: (name) => fakeService(run, name) as never,
@@ -114,24 +104,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     },
     thread: { id: 1, name: '', stack, home: stack },
     block: 'block1',
-    value: () => notInThisFake('lazy slots'),
-    wait: () => notInThisFake('wait'),
-    waitUntil: () => notInThisFake('waitUntil'),
-    waitUntilTrue: () => notInThisFake('waitUntilTrue'),
-    waitForThreads: () => notInThisFake('waitForThreads'),
-    random: () => notInThisFake('random'),
-    setting: () => notInThisFake('settings'),
     send: (name, data) => thread.sent.push({ name, data }),
-    sendFrom: () => notInThisFake('messages'),
-    trigger: () => notInThisFake('triggers'),
-    findStacks: () => notInThisFake('findStacks'),
-    runStack: () => notInThisFake('runStack'),
-    isLastBlockOf: () => notInThisFake('isLastBlockOf'),
-    stackDepth: 0,
-    startThread: () => notInThisFake('startThread'),
-    stopThread: () => notInThisFake('stopThread'),
-    program: makeNoProgram(),
-    pause: () => notInThisFake('pause'),
   };
   return Object.assign(thread, { ctx });
 }

@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
@@ -75,13 +75,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
 
 function fakeWindow(record: ToolRecord): ToolWindow {
   return {
+    ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
 }
 

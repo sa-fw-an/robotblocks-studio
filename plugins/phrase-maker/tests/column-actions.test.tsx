@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
@@ -13,13 +14,8 @@ async function showPhraseMaker(openedFrom?: string) {
   const project = openedFrom === undefined ? undefined : makeToolProject([]);
   const started = await startPhraseMaker(project);
   const toolWindow: ToolWindow = {
+    ...makeToolWindowStandIn(),
     openedFrom,
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
-    setUnsavedWork: () => undefined,
-    close: () => undefined,
   };
   render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
   return started;

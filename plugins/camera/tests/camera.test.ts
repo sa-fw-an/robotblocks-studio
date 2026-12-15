@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type { BlockCtx, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import cameraBlock from '../blocks/camera';
@@ -8,9 +9,9 @@ import { makeFakeDevices, startCamera } from './start-camera';
 
 const USES_CAMERA = { b1: { name: 'camera.camera' } };
 
-// The camera blocks use only `ctx.service`, so the rest of the ctx is left out.
+// The camera blocks use only `ctx.service`, so the rest of the ctx is stand-ins.
 function runWithCamera(block: BlockDefinition, camera: Camera): unknown {
-  const ctx = { service: () => camera } as unknown as BlockCtx;
+  const ctx: BlockCtx = { ...makeCtxStandIns(), service: () => camera as never };
   if (block.shape === 'start' || block.run === undefined)
     throw new Error(`${block.name} has no run`);
   return block.run(ctx, {});

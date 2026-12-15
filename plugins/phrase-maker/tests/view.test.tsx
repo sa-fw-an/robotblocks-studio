@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
@@ -15,13 +16,9 @@ afterEach(() => {
 function makeToolWindow(openedFrom?: string) {
   const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
+    ...makeToolWindowStandIn(),
     openedFrom,
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
   return { toolWindow, unsavedWork };
 }

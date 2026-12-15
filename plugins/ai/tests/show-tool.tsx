@@ -1,5 +1,5 @@
 import { act, render } from '@testing-library/react';
-import { makeBaseStandIns } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, Project, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { ComponentType } from 'react';
@@ -8,15 +8,7 @@ import type { FeatureCheck } from '../../server-check/services';
 import english from '../text/en.json' with { type: 'json' };
 import { startAi } from './stand-ins';
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { ai: english };
