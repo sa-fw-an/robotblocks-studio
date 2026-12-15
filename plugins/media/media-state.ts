@@ -1,5 +1,5 @@
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginApi, ProjectAsset, Value } from '@rbs/plugin-api';
+import { assetIdOf, isPlainObject } from '@rbs/plugin-api';
+import type { PluginApi, ProjectAsset, Value } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import type { MediaPicture } from './services';
 
@@ -25,10 +25,6 @@ export type MediaService = {
 export function readPicture(value: Value): MediaPicture | undefined {
   if (!isPlainObject(value) || typeof value.picture !== 'string') return undefined;
   return { picture: value.picture };
-}
-
-function assetIdOf(file: PlainValue): string | undefined {
-  return isPlainObject(file) && typeof file.asset === 'string' ? file.asset : undefined;
 }
 
 /** The sound plugin's instrument name for a sound file, which media registers and owns. */

@@ -1,5 +1,5 @@
-import { isList } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectBlock, ProjectSlotValue, Stack } from '@rbs/plugin-api';
+import { assetIdOf, isList } from '@rbs/plugin-api';
+import type { BlockId, Project, ProjectBlock, Stack } from '@rbs/plugin-api';
 import { markStack } from './links';
 import { pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
@@ -7,13 +7,6 @@ import { writeProjectFile } from './write-project-file';
 
 /** The field that tells fragment text from any other text on the clipboard. */
 export const FRAGMENT_MARKER = 'robotblocksFragment';
-
-/** The id of the asset a file slot value points to, if it is one. */
-export function assetIdOf(value: ProjectSlotValue): string | undefined {
-  if (typeof value !== 'object' || value === null || isList(value)) return undefined;
-  if (!('asset' in value)) return undefined;
-  return typeof value.asset === 'string' ? value.asset : undefined;
-}
 
 function usedAssetIds(blocks: readonly ProjectBlock[]): Set<string> {
   const values = blocks.flatMap((block) => Object.values(block.slots ?? {}));

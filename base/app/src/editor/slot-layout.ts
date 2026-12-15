@@ -14,7 +14,7 @@ import type {
   SlotDefinition,
   SocketKind,
 } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
+import { pluggedBlockId } from '@rbs/plugin-api';
 import { isSlotHidden } from './block-form';
 import type { BlockForm } from './block-form';
 import { chosenAsset, fileFaceWidth, findFileFace, wantedFileWords } from './file-face';
