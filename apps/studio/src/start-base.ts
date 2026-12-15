@@ -64,6 +64,8 @@ export type Base = {
   setToolOpener(openTool: BaseParts['openTool']): void;
   /** The App hands over how it shows a block in the editor, once its window exists. */
   setBlockShower(showBlock: BaseParts['showBlock']): void;
+  /** The App hands over how its Play button starts a run, once its run controls exist. */
+  setPlayer(play: BaseParts['play']): void;
   /** The App hands over its storage, once it has started. */
   setStorage(storage: StorageParts): void;
   /** The App hands over how its window opens save files, once the window exists. */
@@ -82,6 +84,7 @@ type LateParts = {
   findText?: (fullKey: string) => string;
   openTool?: BaseParts['openTool'];
   showBlock?: BaseParts['showBlock'];
+  play?: BaseParts['play'];
   storage?: StorageParts;
   openProject?: BaseParts['openProject'];
 };
@@ -138,6 +141,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     showBlock: (id) => {
       joined(late.showBlock)(id);
     },
+    play: () => joined(late.play)(),
     saveFile: () => joined(late.storage).saveFile(),
     readFile: (bytes) => joined(late.storage).readFile(bytes),
     openProject: (file) => joined(late.openProject)(file),
@@ -216,6 +220,35 @@ type Layers = {
   setup: BaseSetup;
 };
 
+type HandOvers = Pick<
+  Base,
+  'setWords' | 'setToolOpener' | 'setBlockShower' | 'setPlayer' | 'setStorage' | 'setProjectOpener'
+>;
+
+// What the App hands over once it exists. It is kept in `late`, so it stays across rebuilds.
+function makeHandOvers(late: LateParts): HandOvers {
+  return {
+    setWords: (findText) => {
+      late.findText = findText;
+    },
+    setToolOpener: (openTool) => {
+      late.openTool = openTool;
+    },
+    setBlockShower: (showBlock) => {
+      late.showBlock = showBlock;
+    },
+    setPlayer: (play) => {
+      late.play = play;
+    },
+    setStorage: (storage) => {
+      late.storage = storage;
+    },
+    setProjectOpener: (openProject) => {
+      late.openProject = openProject;
+    },
+  };
+}
+
 // The Engine is made for one plugin set, so a rebuild makes a new one.
 function joinEngine(layers: Layers): Base {
   const { kernel, program, late, setup } = layers;
@@ -237,21 +270,7 @@ function joinEngine(layers: Layers): Base {
     engine,
     runParts,
     assets: setup.assets,
-    setWords: (findText) => {
-      late.findText = findText;
-    },
-    setToolOpener: (openTool) => {
-      late.openTool = openTool;
-    },
-    setBlockShower: (showBlock) => {
-      late.showBlock = showBlock;
-    },
-    setStorage: (storage) => {
-      late.storage = storage;
-    },
-    setProjectOpener: (openProject) => {
-      late.openProject = openProject;
-    },
+    ...makeHandOvers(late),
     rebuild: (choice) => rebuildLayers(layers, choice),
   };
 }

@@ -32,5 +32,12 @@
   "blocksChanged": "Los bloques cambiaron mientras editabas el código. Crear bloques ahora desharía ese cambio.",
   "loadNewCode": "Cargar el código nuevo",
   "replaceAnyway": "Reemplazar los bloques de todos modos",
-  "codeLabel": "Código, una línea por bloque"
+  "codeLabel": "Código, una línea por bloque",
+  "exportLabel": "Código JavaScript",
+  "nothingToSave": "Todavía no hay bloques, así que no hay código que guardar.",
+  "howToWrite": "Cómo escribirlo",
+  "findExample": "Busca un bloque por su código",
+  "noExamples": "Ningún bloque se escribe así.",
+  "makeBlocksAndPlay": "Crear bloques y reproducir",
+  "nothingPlays": "Los bloques coinciden con el código, pero nada empieza al pulsar Reproducir. Agrega un bloque de inicio."
 }

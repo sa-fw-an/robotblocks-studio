@@ -121,3 +121,8 @@ export function writeCode(project: Project, cantShowWords: string): CodeLine[] {
   });
   return writer.lines;
 }
+
+/** The code as one text, a line each, ending with a new line, as Copy code and the .js file give it. */
+export function joinCode(lines: readonly CodeLine[]): string {
+  return `${lines.map((line) => line.text).join('\n')}\n`;
+}
