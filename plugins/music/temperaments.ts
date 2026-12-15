@@ -70,8 +70,22 @@ function readCustomOctave(text: string): number | undefined {
   return ratio !== undefined && ratio > 1 ? ratio : undefined;
 }
 
+// Every pitch reads the custom temperament, so the last list read is kept until its text changes.
+let lastRead: { custom: CustomTemperamentText; ratios: readonly number[] | undefined } | undefined;
+
 /** Reads a custom list of ratios. People type it, so it is checked here: 1/1 first, each ratio bigger than the last, all below the custom octave. */
-export function readCustomRatios(custom: CustomTemperamentText): number[] | undefined {
+export function readCustomRatios(custom: CustomTemperamentText): readonly number[] | undefined {
+  if (lastRead !== undefined && isSameText(lastRead.custom, custom)) return lastRead.ratios;
+  const ratios = checkCustomRatios(custom);
+  lastRead = { custom, ratios };
+  return ratios;
+}
+
+function isSameText(first: CustomTemperamentText, second: CustomTemperamentText): boolean {
+  return first.ratios === second.ratios && first.octave === second.octave;
+}
+
+function checkCustomRatios(custom: CustomTemperamentText): number[] | undefined {
   const octave = readCustomOctave(custom.octave);
   if (octave === undefined) return undefined;
   const words = custom.ratios.trim().split(/[\s,]+/);
