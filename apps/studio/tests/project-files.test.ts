@@ -40,7 +40,7 @@ test("a plugin's api.files.openProject reaches the window's way of opening files
   const opened: string[] = [];
   base.setProjectOpener((file) => {
     opened.push(file.title);
-    return Promise.resolve();
+    return Promise.resolve(true);
   });
 
   await base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
