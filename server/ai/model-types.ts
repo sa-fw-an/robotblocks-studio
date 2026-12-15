@@ -1,5 +1,5 @@
 /** One message of a talk with the model: the learner's side (`user`) or the model's own (`assistant`). */
-type ModelMessage = { role: 'user' | 'assistant'; text: string };
+export type ModelMessage = { role: 'user' | 'assistant'; text: string };
 
 /** What a tool asks the model: its rules, the talk so far, and the longest answer it wants, in tokens. */
 export type ModelRequest = { system: string; messages: ModelMessage[]; maxTokens: number };
