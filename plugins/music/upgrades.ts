@@ -1,3 +1,4 @@
+import { findParentLink } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue, Stack, UpgradeStep } from '@rbs/plugin-api';
 
 // The old tuplet's defaults: 3 notes in the time of 2.
@@ -12,22 +13,15 @@ function numberOr(value: ProjectSlotValue | undefined, fallback: number): number
   return typeof value === 'number' ? value : fallback;
 }
 
-function findParentOf(project: Project, id: BlockId): BlockId | undefined {
-  for (const [parentId, parent] of Object.entries(project.blocks)) {
-    if (parent.next === id || Object.values(parent.inside ?? {}).includes(id)) return parentId;
-  }
-  return undefined;
-}
-
 // The project isn't repaired yet when upgrades run, so a loop of links is possible.
 function findStackOf(project: Project, id: BlockId): Stack | undefined {
   const seen = new Set<BlockId>([id]);
   let top = id;
-  let parent = findParentOf(project, top);
+  let parent = findParentLink(project, top)?.parent;
   while (parent !== undefined && !seen.has(parent)) {
     seen.add(parent);
     top = parent;
-    parent = findParentOf(project, top);
+    parent = findParentLink(project, top)?.parent;
   }
   return project.stacks.find((stack) => stack.top === top);
 }

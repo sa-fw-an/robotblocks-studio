@@ -62,3 +62,32 @@ test('a merge over the block limit is refused and changes nothing', () => {
   expect(program.read()).toBe(before);
   expect(program.canUndo()).toBe(false);
 });
+
+test('opening a project of more than 50,000 blocks is refused', () => {
+  const { setup } = makeSetup();
+  const program = createProgram(setup, projectWithBlocks(1));
+  const tooBig = JSON.stringify(projectWithBlocks(50_001));
+
+  expect(problemOf(() => program.open(tooBig))).toBe('tooManyBlocks');
+});
+
+test('an edit step that adds a block past 50,000 is refused and changes nothing', () => {
+  const { setup } = makeSetup();
+  const program = createProgram(setup, projectWithBlocks(50_000));
+  const before = program.read();
+
+  const problem = problemOf(() => {
+    program.apply({
+      label: 'Add',
+      source: 'tool',
+      changes: [
+        { kind: 'addBlock', id: 'extra', block: { name: 'logic.print', slots: { words: 'hi' } } },
+        { kind: 'addStack', index: 0, stack: { top: 'extra', x: 0, y: 0 } },
+      ],
+      focus: [],
+    });
+  });
+
+  expect(problem).toBe('tooManyBlocks');
+  expect(program.read()).toBe(before);
+});
