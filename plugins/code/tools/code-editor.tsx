@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { makeBlocksFromCode } from '../make-blocks';
 
 type CodeEditorProps = {
@@ -8,6 +8,8 @@ type CodeEditorProps = {
   toolWindow: ToolWindow;
   // The code as the blocks write it now. It moves on when the project changes during editing.
   code: string;
+  // The top of each stack the code is written from, which moves on with the code.
+  tops: BlockId[];
   close: () => void;
 };
 
@@ -60,8 +62,10 @@ function ProblemLine({ problem }: { problem: string | undefined }): ReactNode {
 }
 
 /** Edits the code as plain text. Make blocks turns it back into the project's stacks. */
-export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): ReactNode {
+export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorProps): ReactNode {
   const [startCode, setStartCode] = useState(code);
+  // The stacks the code was written from, so `stack2` still means that stack after the blocks change.
+  const [startTops, setStartTops] = useState(tops);
   const [text, setText] = useState(code);
   const [problem, setProblem] = useState<string | undefined>();
   const changeText = (newText: string) => {
@@ -79,12 +83,13 @@ export function CodeEditor({ api, toolWindow, code, close }: CodeEditorProps): R
       stopEditing();
       return;
     }
-    const found = makeBlocksFromCode(api, text);
+    const found = makeBlocksFromCode(api, text, startTops);
     if (found === undefined) stopEditing();
     else setProblem(found);
   };
   const loadNewCode = () => {
     setStartCode(code);
+    setStartTops(tops);
     setText(code);
     setProblem(undefined);
     toolWindow.setUnsavedWork(false);

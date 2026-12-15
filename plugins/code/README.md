@@ -40,7 +40,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   the blocks write changes nothing. **Cancel** leaves the blocks as they were.
 - If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
-  (`tools/code-editor.tsx`).
+  (`tools/code-editor.tsx`). `stack2` still means the second stack when the code was written,
+  so a stack deleted meanwhile passes nothing to another.
 - The code is only read, never run. The reader knows only what the tool writes
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
   and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
