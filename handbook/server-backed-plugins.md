@@ -69,14 +69,11 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
      showMessage(serverCheck.whyOff(check.reason));
      return;
    }
-   await fetch(`${check.address}/projects`, {
-     method: 'POST',
-     headers: { 'content-type': 'application/json' },
-     body: JSON.stringify(project),
-   });
+   const answer = await serverCheck.call('/projects', { body: project, waitMs: 30_000 });
+   if (!answer.isOk) showMessage(wordsForError(answer.error));
    ```
 
-   Every call but a `GET` must send JSON, like this, or the server refuses it (403). The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
+   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEMS` in `plugins/planet/planet-calls.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
    A real one: the `planet` plugin checks `planet` as its window opens, and says why when it is off (`plugins/planet/tools/use-server-feature.ts`).
 
