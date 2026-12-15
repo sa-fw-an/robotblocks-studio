@@ -22,6 +22,8 @@ the same score. It adds no blocks and nothing on screen.
   list has one line for each such pitch, by its hertz, with how many cents it is off, in the
   language shown (`rounded-pitches.ts`). When there are any, `read` shows one warning that the
   exported file lists them.
+- A render with no notes is nothing to save: `read` warns so and gives undefined, and the sheet
+  music exporters save no file.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
   group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
@@ -81,7 +83,8 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum
+- `score`: `read(project, ctx)` renders the project for an exporter (a `forever` program is cut
+  at 10 minutes) and gives the score, and `placeDrum(instrument)` gives how a drum
   is written (its name, place, head, staff and General MIDI key), for the Live score.
   `writeHeard(notes, pickup)` writes the notes one thread played so far, as the Live
   score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as

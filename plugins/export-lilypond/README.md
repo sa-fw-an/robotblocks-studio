@@ -6,6 +6,7 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
 ## What the file holds
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
+- A project that plays no notes makes no file: the score service warns there is nothing to save.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
 - Pitches between two keys are written at the nearest key. They are listed in a comment at the
