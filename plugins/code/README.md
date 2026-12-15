@@ -28,6 +28,11 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Lines are coloured by a small reader that splits the code into words and signs
   (`code-tokens.ts`).
 
+## Save as a file
+
+**Settings › Export… › JavaScript code** saves the code the tool shows as `<project title>.js`.
+A project with no blocks saves nothing and says so.
+
 ## Edit code
 
 - **Edit code** shows the code as text to change. **Make blocks** reads it and swaps every stack

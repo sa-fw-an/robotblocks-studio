@@ -32,5 +32,7 @@
   "blocksChanged": "Los bloques cambiaron mientras editabas el código. Crear bloques ahora desharía ese cambio.",
   "loadNewCode": "Cargar el código nuevo",
   "replaceAnyway": "Reemplazar los bloques de todos modos",
-  "codeLabel": "Código, una línea por bloque"
+  "codeLabel": "Código, una línea por bloque",
+  "exportLabel": "Código JavaScript",
+  "nothingToSave": "Todavía no hay bloques, así que no hay código que guardar."
 }

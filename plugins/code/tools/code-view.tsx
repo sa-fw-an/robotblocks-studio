@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './code.css';
+import { joinCode } from '../write-code';
 import { CodeEditor } from './code-editor';
 import { CodeLines } from './code-lines';
 import { useCodeLines } from './use-code-lines';
@@ -42,7 +43,7 @@ function ViewButtons({ api, code, hasLines, edit }: ViewButtonsProps): ReactNode
 export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
   const { lines, tops } = useCodeLines(api);
   const [isEditing, setIsEditing] = useState(false);
-  const code = `${lines.map((line) => line.text).join('\n')}\n`;
+  const code = joinCode(lines);
   const edit = () => {
     setIsEditing(true);
   };
