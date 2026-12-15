@@ -12,8 +12,6 @@ const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
 const BASE64_BLOCK = 4;
 // A save file is a zip of the project.json text and each added file at its path, like `assets/a1.png`.
 const PROJECT_ENTRY = 'project.json';
-// The same fixed time Save writes in every zip entry.
-const ZIP_ENTRY_TIME = new Date(1980, 0, 1);
 const NOT_OUR_PAGE = { problem: 'notOurPage' } as const;
 
 // Only JSON.parse reads the text: nothing in it is ever run. A checked boundary.
@@ -58,5 +56,5 @@ export function readPlayerPage(page: Uint8Array): PageRead {
     ...Object.fromEntries(files),
   };
   const title = typeof data.project.title === 'string' ? data.project.title : '';
-  return { bytes: zipSync(entries, { mtime: ZIP_ENTRY_TIME }), title };
+  return { bytes: zipSync(entries), title };
 }
