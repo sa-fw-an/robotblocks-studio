@@ -7,7 +7,7 @@ export default defineBlock({
   shape: 'value',
   gives: 'media.picture',
   // No file chosen gives no picture, so a converted example still runs.
-  slots: { file: { type: 'file', default: '', options: { kind: 'image' } } },
+  slots: { file: { type: 'file', default: { asset: '' }, options: { kind: 'image' } } },
   run(ctx, { file }) {
     const picture = ctx.service<MediaService>('media').pictureOf(file);
     if (picture === undefined) return ctx.fail('missingFile');

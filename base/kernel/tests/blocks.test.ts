@@ -4,16 +4,14 @@ import { makePlugin, startTestPlugins } from './test-plugins';
 
 const wave = defineBlock({ name: 'wave', palette: 'hands', shape: 'command' });
 
-test("api.blocks finds another plugin's block by full name, and lists every block", async () => {
+test('api.blocks lists every block of the plugins that are on, by full name, with its definition', async () => {
   const kernel = await startTestPlugins(
     [makePlugin('hands', { contents: { blocks: [wave] } }), makePlugin('reader')],
     ['hands', 'reader'],
   );
   const blocks = kernel.apiFor('reader').blocks;
 
-  expect(blocks.find('hands.wave')).toBe(wave);
-  expect(blocks.find('hands.clap')).toBeUndefined();
-  expect(blocks.list()).toEqual(['hands.wave']);
+  expect(blocks.list()).toEqual([{ name: 'hands.wave', definition: wave }]);
 });
 
 test('a block of a plugin that is off is not listed', async () => {

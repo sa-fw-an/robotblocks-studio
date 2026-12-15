@@ -72,7 +72,7 @@ test('if-else writes both mouths, split by else', () => {
   );
 
   expect(code.slice(1, 6)).toEqual([
-    '  if (mouse.less(mouse.random(1, 10), 5)) {',
+    '  if (mouse.random(1, 10) < 5) {',
     "    await mouse.print('small');",
     '  } else {',
     "    await mouse.print('big');",

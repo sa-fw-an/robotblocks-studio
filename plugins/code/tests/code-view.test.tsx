@@ -101,6 +101,12 @@ test('the code is written again only when the project changes, not each time the
   expect(record.reads).toBe(readsBefore);
 });
 
+test('How to write it writes no examples while it is closed', async () => {
+  await showCode(SQUARE);
+
+  expect(screen.queryByRole('searchbox', { name: 'Find a block by its code' })).toBeNull();
+});
+
 test('How to write it finds a block by its code', async () => {
   await showCode(SQUARE);
   fireEvent.click(screen.getByText('How to write it'));
