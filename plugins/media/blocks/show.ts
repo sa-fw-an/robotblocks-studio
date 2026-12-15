@@ -16,7 +16,7 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
   const shared = ctx.sharedMemory(memory);
   shared.shownCount += 1;
   const id = `media.${ctx.thread.home}.${String(shared.shownCount)}`;
-  shared.shown[ctx.thread.home] = [...(shared.shown[ctx.thread.home] ?? []), id];
+  (shared.shown[ctx.thread.home] ??= []).push(id);
   const turtle = findTurtle(ctx);
   ctx.service<StageService>('stage').showSprite(ctx.now(), id, {
     image: picture,

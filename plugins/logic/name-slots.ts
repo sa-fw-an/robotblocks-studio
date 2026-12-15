@@ -1,6 +1,5 @@
-import { firstFreeName } from '@rbs/plugin-api';
+import { firstFreeName, nameKey } from '@rbs/plugin-api';
 import type { BlockId, Incoming, IncomingSlot, Project, SlotDefinition } from '@rbs/plugin-api';
-import { nameKey } from './names';
 
 /** One slot holding a name of some kind, like a variable name, in any plugin's block. */
 export type NameSlot = { block: BlockId; blockName: string; slot: string; name: string };
