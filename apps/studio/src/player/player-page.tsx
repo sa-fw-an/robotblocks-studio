@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { connectRun } from '@rbs/app';
 import { baseClock } from '@rbs/engine';
 import { ProjectFileError } from '@rbs/program';
-import { NO_USER_SETTINGS, startBase } from '../start-base';
+import { NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeEmbeddedAssets } from './embedded-assets';
 import { playerCatalog } from './player-catalog';
@@ -32,6 +32,7 @@ function startPlayerBase({ projectText, assetFiles }: PlayerData): Promise<Base>
     chosen: readPluginNames(projectText),
     presetSettings: {},
     ...NO_USER_SETTINGS,
+    ...NO_TOOL_WINDOWS,
     clock: baseClock,
     timer: makePageTimer(),
     // The page has no announcer and no notifications, so what plugins say goes nowhere.

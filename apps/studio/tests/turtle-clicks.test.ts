@@ -9,6 +9,7 @@ import {
   printedLines,
   startTestBase,
 } from './test-base';
+import { NO_TOOL_WINDOWS } from '../src/start-base';
 import type { TestBase } from './test-base';
 
 const TICK_SECONDS = 0.025;
@@ -38,9 +39,10 @@ const PROJECT = {
 };
 
 async function startWithTurtle(): Promise<{ base: TestBase; shownBlocks: BlockId[] }> {
-  const base = await startTestBase(['logic', 'stage', 'turtle', 'sensors']);
   const shownBlocks: BlockId[] = [];
-  base.setBlockShower((id) => shownBlocks.push(id));
+  const base = await startTestBase(['logic', 'stage', 'turtle', 'sensors'], [], {
+    toolWindows: { ...NO_TOOL_WINDOWS, showBlock: (id) => shownBlocks.push(id) },
+  });
   openProject(base, JSON.stringify(PROJECT));
   await base.engine.play(1);
   for (let tick = 0; tick < TICKS_TO_SHOW_TURTLE; tick++) base.clock.advance(TICK_SECONDS);

@@ -30,6 +30,16 @@ export const NO_USER_SETTINGS: Pick<BaseSetup, 'readUserValues' | 'changeUserSet
   changeUserSetting: () => undefined,
 };
 
+/** For pages and tests with no tool windows: opening a tool or showing a block says this page has none. */
+export const NO_TOOL_WINDOWS: Pick<BaseSetup, 'openTool' | 'showBlock'> = {
+  openTool: () => {
+    throw new Error('This page has no tool windows');
+  },
+  showBlock: () => {
+    throw new Error('This page has no block editor to show a block in');
+  },
+};
+
 /** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
 type BaseSetup = PluginChoice & {
   catalog: readonly CatalogEntry[];
@@ -41,6 +51,9 @@ type BaseSetup = PluginChoice & {
   announce: BaseParts['announce'];
   // The window's notifications, which plugins send with `api.notify`.
   notify: BaseParts['notify'];
+  // How the App's window opens tool windows and shows a block, which plugins reach with `api.tools`.
+  openTool: BaseParts['openTool'];
+  showBlock: BaseParts['showBlock'];
   // Where the pictures and sounds users add are kept.
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
@@ -60,10 +73,6 @@ export type Base = {
   assets: BaseParts['assets'];
   /** The App hands over its words for the chosen language, and again whenever the language changes. */
   setWords(findText: (fullKey: string) => string): void;
-  /** The App hands over how it opens tool windows, once its window exists. */
-  setToolOpener(openTool: BaseParts['openTool']): void;
-  /** The App hands over how it shows a block in the editor, once its window exists. */
-  setBlockShower(showBlock: BaseParts['showBlock']): void;
   /** The App hands over how its Play button starts a run, once its run controls exist. */
   setPlayer(play: BaseParts['play']): void;
   /** The App hands over its storage, once it has started. */
@@ -82,8 +91,6 @@ type LateParts = {
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
-  openTool?: BaseParts['openTool'];
-  showBlock?: BaseParts['showBlock'];
   play?: BaseParts['play'];
   storage?: StorageParts;
   openProject?: BaseParts['openProject'];
@@ -135,12 +142,8 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     announce: setup.announce,
     notify: setup.notify,
     assets: setup.assets,
-    openTool: (fullName, options) => {
-      joined(late.openTool)(fullName, options);
-    },
-    showBlock: (id) => {
-      joined(late.showBlock)(id);
-    },
+    openTool: setup.openTool,
+    showBlock: setup.showBlock,
     play: () => joined(late.play)(),
     saveFile: () => joined(late.storage).saveFile(),
     readFile: (bytes) => joined(late.storage).readFile(bytes),
@@ -220,22 +223,13 @@ type Layers = {
   setup: BaseSetup;
 };
 
-type HandOvers = Pick<
-  Base,
-  'setWords' | 'setToolOpener' | 'setBlockShower' | 'setPlayer' | 'setStorage' | 'setProjectOpener'
->;
+type HandOvers = Pick<Base, 'setWords' | 'setPlayer' | 'setStorage' | 'setProjectOpener'>;
 
 // What the App hands over once it exists. It is kept in `late`, so it stays across rebuilds.
 function makeHandOvers(late: LateParts): HandOvers {
   return {
     setWords: (findText) => {
       late.findText = findText;
-    },
-    setToolOpener: (openTool) => {
-      late.openTool = openTool;
-    },
-    setBlockShower: (showBlock) => {
-      late.showBlock = showBlock;
     },
     setPlayer: (play) => {
       late.play = play;
