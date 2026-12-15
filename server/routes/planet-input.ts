@@ -1,3 +1,4 @@
+import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 
 const MOST_TITLE_CHARS = 80;
@@ -81,18 +82,12 @@ function readThumbnail(value: JsonValue | undefined): string | null | undefined 
   return typeof value === 'string' && isPngThumbnail(value) ? value : undefined;
 }
 
-function readText(value: JsonValue | undefined, mostChars: number): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  const text = value.trim();
-  return text.length <= mostChars ? text : undefined;
-}
-
 /** Checks a body that publishes or updates a project. Each part has its own error code, so the app can say which is wrong. */
 export function readEntry(body: JsonValue | undefined): Checked<Entry> {
   if (!isObject(body)) return fail('bad-body');
-  const title = readText(body.title, MOST_TITLE_CHARS);
+  const title = readTrimmedText(body.title, MOST_TITLE_CHARS);
   if (title === undefined || title === '') return fail('bad-title');
-  const description = readText(body.description ?? '', MOST_DESCRIPTION_CHARS);
+  const description = readTrimmedText(body.description ?? '', MOST_DESCRIPTION_CHARS);
   if (description === undefined) return fail('bad-description');
   const tags = readTags(body.tags ?? []);
   if (tags === undefined) return fail('bad-tags');
@@ -105,8 +100,7 @@ export function readEntry(body: JsonValue | undefined): Checked<Entry> {
 
 /** A string field of the body, like the owner key, or undefined when it is missing or too long. */
 export function readKey(body: JsonValue | undefined, field: string): string | undefined {
-  if (!isObject(body)) return undefined;
-  const key = body[field];
+  const key = fieldOf(body, field);
   return typeof key === 'string' && key.length > 0 && key.length <= MOST_KEY_CHARS
     ? key
     : undefined;

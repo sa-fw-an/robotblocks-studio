@@ -1,3 +1,4 @@
+import type { ServerCheckService } from '../server-check/services';
 import { readSaveFile, readPublished, readSharedPage } from './planet-answers';
 import type { Published, SharedPage } from './planet-answers';
 
@@ -16,6 +17,7 @@ const PROBLEMS: Readonly<Record<string, string>> = {
   'bad-thumbnail': 'badThumbnail',
   'too-big': 'badFile',
   'planet-full': 'planetFull',
+  'no-answer': 'noAnswer',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */
@@ -33,34 +35,19 @@ export type Entry = {
 /** What a list page asks for: words, a tag, the order, and the page from 1. */
 export type ListQuery = { text: string; tag: string; order: 'newest' | 'remixed'; page: number };
 
-function problemOf(answer: unknown): string {
-  const code =
-    typeof answer === 'object' && answer !== null && 'error' in answer ? answer.error : '';
-  const key = typeof code === 'string' && Object.hasOwn(PROBLEMS, code) ? PROBLEMS[code] : 'other';
+function problemOf(error: string): string {
+  const key = Object.hasOwn(PROBLEMS, error) ? PROBLEMS[error] : undefined;
   return `problems.${key ?? 'other'}`;
 }
 
-// Calls with a body send JSON, as the server asks of every call that changes something.
-async function ask(address: string, path: string, body?: object): Promise<Answer<unknown>> {
-  const signal = AbortSignal.timeout(ANSWER_WAIT_MS);
-  const options =
-    body === undefined
-      ? { signal }
-      : {
-          signal,
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(body),
-        };
-  try {
-    const response = await fetch(`${address}${path}`, options);
-    const answer: unknown = await response.json();
-    if (response.ok) return { isOk: true, value: answer };
-    return { isOk: false, problem: problemOf(answer) };
-  } catch {
-    // No server, a timeout and a broken answer all mean the same to the person: the server does not answer.
-    return { isOk: false, problem: 'problems.noAnswer' };
-  }
+async function ask(
+  server: ServerCheckService,
+  path: string,
+  body?: object,
+): Promise<Answer<unknown>> {
+  const answer = await server.call(path, { body, waitMs: ANSWER_WAIT_MS });
+  if (answer.isOk) return answer;
+  return { isOk: false, problem: problemOf(answer.error) };
 }
 
 // An answer that comes back but isn't what the route gives is a server problem too.
@@ -77,47 +64,53 @@ function checked<Value>(
 const nothing = (): true => true;
 
 /** One page of the projects others share. */
-export async function listShared(address: string, query: ListQuery): Promise<Answer<SharedPage>> {
+export async function listShared(
+  server: ServerCheckService,
+  query: ListQuery,
+): Promise<Answer<SharedPage>> {
   const search = new URLSearchParams({ ...query, page: String(query.page) });
-  return checked(await ask(address, `/planet/projects?${search.toString()}`), readSharedPage);
+  return checked(await ask(server, `/planet/projects?${search.toString()}`), readSharedPage);
 }
 
 /** A shared project's save file, as base64. */
-export async function fetchSaveFile(address: string, id: string): Promise<Answer<string>> {
-  return checked(await ask(address, `/planet/project?id=${encodeURIComponent(id)}`), readSaveFile);
+export async function fetchSaveFile(
+  server: ServerCheckService,
+  id: string,
+): Promise<Answer<string>> {
+  return checked(await ask(server, `/planet/project?id=${encodeURIComponent(id)}`), readSaveFile);
 }
 
 /** Publishes a project, as a remix of `remixOf` when given. Gives back its id and owner key. */
 export async function publishShared(
-  address: string,
+  server: ServerCheckService,
   entry: Entry,
   remixOf: string | null,
 ): Promise<Answer<Published>> {
   const path =
     remixOf === null ? '/planet/publish' : `/planet/remix?id=${encodeURIComponent(remixOf)}`;
-  return checked(await ask(address, path, entry), readPublished);
+  return checked(await ask(server, path, entry), readPublished);
 }
 
 /** Puts a new entry in place of a project this browser published. */
 export async function updateShared(
-  address: string,
+  server: ServerCheckService,
   mine: { id: string; ownerKey: string },
   entry: Entry,
 ): Promise<Answer<true>> {
   const path = `/planet/update?id=${encodeURIComponent(mine.id)}`;
-  return checked(await ask(address, path, { ...entry, ownerKey: mine.ownerKey }), nothing);
+  return checked(await ask(server, path, { ...entry, ownerKey: mine.ownerKey }), nothing);
 }
 
 /** Deletes a project this browser published. */
 export async function deleteShared(
-  address: string,
+  server: ServerCheckService,
   mine: { id: string; ownerKey: string },
 ): Promise<Answer<true>> {
   const path = `/planet/delete?id=${encodeURIComponent(mine.id)}`;
-  return checked(await ask(address, path, { ownerKey: mine.ownerKey }), nothing);
+  return checked(await ask(server, path, { ownerKey: mine.ownerKey }), nothing);
 }
 
 /** Reports a project as unkind or unsafe. */
-export async function reportShared(address: string, id: string): Promise<Answer<true>> {
-  return checked(await ask(address, `/planet/report?id=${encodeURIComponent(id)}`, {}), nothing);
+export async function reportShared(server: ServerCheckService, id: string): Promise<Answer<true>> {
+  return checked(await ask(server, `/planet/report?id=${encodeURIComponent(id)}`, {}), nothing);
 }

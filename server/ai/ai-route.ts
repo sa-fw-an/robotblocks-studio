@@ -1,10 +1,10 @@
+import { TOO_MANY } from '../json.ts';
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
 import { askModel } from './ask-model.ts';
 import type { ModelRequest } from './model-types.ts';
 
-const TOO_MANY: Reply = { status: 429, body: { error: 'too-many' } };
 const BAD_REQUEST: Reply = { status: 400, body: { error: 'bad-request' } };
 
 /** What a tool makes of the model's words: the reply, or what is wrong with them, to ask the model once more. */

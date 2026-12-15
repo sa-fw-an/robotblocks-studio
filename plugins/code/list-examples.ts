@@ -15,7 +15,7 @@ function writeLine(shape: CodeShape): string {
 export function listExamples(shapes: CodeShapes, search: string): ExampleGroup[] {
   const wanted = search.trim().toLowerCase();
   const groups: ExampleGroup[] = [];
-  for (const [fullName, shape] of shapes) {
+  for (const [fullName, shape] of shapes.byName) {
     const line = writeLine(shape);
     if (!line.toLowerCase().includes(wanted)) continue;
     const plugin = fullName.split('.')[0] ?? fullName;

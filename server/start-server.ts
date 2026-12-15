@@ -2,13 +2,12 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
-import { readJsonBody, writeJson } from './json.ts';
+import { NOT_FOUND, readJsonBody, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
 import { findHandler } from './routes.ts';
 import type { Feature, Handler, RouteRequest, Routes } from './routes.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
-const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
 const BAD_JSON: Reply = { status: 400, body: { error: 'bad-json' } };
 const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };

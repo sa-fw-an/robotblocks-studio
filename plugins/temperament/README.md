@@ -16,9 +16,9 @@ tool starts with. Without one it shows equal temperament from C4.
 
 - Temperaments, by music's names: `equal`, `just`, `pythagorean`, `meantone` (quarter-comma),
   `equal-5`, `equal-7`, `equal-17`, `equal-19`, `equal-31`, `meantone-third`, `meantone-quarter`
-  and `custom`. Just and Pythagorean are written as ratios; the tool works out equal and meantone
-  (2 to the power step over steps, or a chain of meantone fifths). The 1/3 and 1/4 comma meantones
-  (19 and 21 steps) and the custom ratios come from music's `music.tuning` service.
+  and `custom`. The list, every temperament's ratios and the custom ratios come from music's
+  `music.tuning` service, so the tool shows what the blocks play. Just and Pythagorean are written
+  as fractions, as music gives them; the others as decimals.
 - The circle: the octave once round, 0 at the top. A tick for each semitone of equal
   temperament below the octave, and a dot for each step at its cents. With a custom octave of 3/1
   (1902 cents) there are 20 ticks. The table gives each step's ratio, cents, hertz from the base pitch,

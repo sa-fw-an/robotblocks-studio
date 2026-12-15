@@ -200,8 +200,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     },
     program: parts.base.program,
     blocks: {
-      find: (fullName) => parts.registry.blocks.get(fullName),
-      list: () => [...parts.registry.blocks.keys()],
+      list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
     },
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
