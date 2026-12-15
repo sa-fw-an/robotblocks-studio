@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import defineMode from '../blocks/define-mode';
 import note from '../blocks/note';
 import numberToOctave from '../blocks/number-to-octave';
 import numberToPitch from '../blocks/number-to-pitch';
@@ -7,6 +8,7 @@ import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
 import setTemperament from '../blocks/set-temperament';
+import musicMemory from '../memory';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
@@ -159,4 +161,28 @@ test('in a custom temperament of 24 steps another thread reads the last pitch as
   const music = makeMusicService(makeFakeApi({ sound: reader.sound, settings }).api);
 
   expect(music.readPlayed(reader.ctx, 2)?.pitchNumber).toBe(13);
+});
+
+test('in a custom temperament of 7 steps define-mode counts pitch numbers 0 to 6 as semitones', () => {
+  const sevenSteps = Array.from({ length: 7 }, (_step, step) => String(2 ** (step / 7)));
+  const numbers = Array.from({ length: 7 }, (_step, step) => step);
+  const world = makeFakeWorld({
+    settings: { 'custom-temperament': sevenSteps.join(' ') },
+    mouths: [
+      mouthOf(
+        ...numbers.map((number): [typeof pitchNumber, { number: number }] => [
+          pitchNumber,
+          { number },
+        ]),
+      ),
+    ],
+  });
+  runBlock(setTemperament, world, { temperament: 'custom', base: C4 });
+
+  runBlock(defineMode, world, { name: 'mine' });
+
+  expect(world.ctx.memory(musicMemory).modes['mine']).toEqual({
+    offsets: numbers,
+    stepsPerOctave: 12,
+  });
 });
