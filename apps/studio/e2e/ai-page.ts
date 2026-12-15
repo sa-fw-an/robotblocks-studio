@@ -14,11 +14,20 @@ const AI_SERVER_PORT = 8797;
 const AI_SERVER = `http://127.0.0.1:${String(AI_SERVER_PORT)}`;
 const PREVIEW_PAGE = 'http://localhost:4173';
 
-/** What the fake AI provider says, chosen by words in the tool's rules. */
-export type FakeAnswers = { hint: string; tune: string; question: string; summary: string };
+/** What the fake AI provider says, chosen by words in the tool's rules, or a program when the
+ * learner asks to make a square. */
+export type FakeAnswers = {
+  hint: string;
+  program: string;
+  tune: string;
+  question: string;
+  summary: string;
+};
 
 function answerFor(rules: string, answers: FakeAnswers): string {
-  if (rules.includes('coding coach')) return answers.hint;
+  if (rules.includes('coding coach')) {
+    return rules.includes('Make a square') ? answers.program : answers.hint;
+  }
   if (rules.includes('ABC notation')) return answers.tune;
   if (rules.includes('sum up')) return answers.summary;
   return answers.question;

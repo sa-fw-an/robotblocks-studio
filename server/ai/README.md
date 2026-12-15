@@ -14,8 +14,8 @@ provider on your own computer. `.env.example` has the lines for each provider, l
 before you choose one; a name it no longer has gives `model-not-found`.
 
 Choose a plain chat model. A reasoning model (OpenAI's o-series and GPT-5, or a Claude model with
-thinking on) thinks before it answers, and its thinking counts towards each tool's small answer
-limit (300 to 800 tokens), so it may run out and give no answer (`too-long`). The openai style
+thinking on) thinks before it answers, and its thinking counts towards each tool's answer
+limit (300 to 8000 tokens), so it may run out and give no answer (`too-long`). The openai style
 names that limit `max_tokens`, which most providers know; newer OpenAI models want
 `max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
 
@@ -57,20 +57,40 @@ says the AI is busy and to try again in a minute.
   gets 429 `too-many`; a caller quiet for a minute is forgotten. Behind a proxy, set `TRUST_PROXY`,
   or everyone shares one limit; a body with a field missing or too long gets 400 `bad-request`; a provider's
   problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
-  can't read, the model is asked once more, told what was wrong; still wrong is 502 `bad-answer`.
+  can't read, the model is asked once more, told what was wrong; still wrong is 502 `bad-answer`,
+  unless the tool can show the words anyway (`toReplyAnyway`), as the AI Debugger can: then the app
+  reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
+  the first words.
+- `ask-model.ts` also waits when a busy provider (429) says to come back within 40 seconds
+  (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+  needs this.
+- `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
+  model's messages. It must end with the learner's message; too many or too long messages, or a
+  blank one, get 400.
 - `abc-check.ts`: what the app's ABC reader can read: a meter like `M:4/4` or `M:C`, a `K:` key
   line, notes after it, and only the marks ABC uses. A sharp written `#` or a flat written as a
   letter `b`, like `Bb`, is a problem to send back.
+- `code-rules.ts`: how the app's code language is written (the language of the Code tool), with
+  recipes for notes, drums, shapes and a whole program. The app sends the list of every block (the
+  `code` plugin's guide) with each ask, since blocks change with the plugins that are on.
+- `code-check.ts`: the mistakes models make most in the code language (variables, functions of
+  their own, the loop counter in a value), to send back once. The app reads the program again with
+  its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):
 
 | Route | Body | Answer |
 | --- | --- | --- |
-| `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
-| `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`; else 502 `bad-answer` |
-| `POST /ai/reflect` | `{ outline, messages, isEnding }`: the project, the talk so far (up to 8 messages, mentor and learner by turns, mentor first, none blank) and whether to sum up | `{ answer }`: the mentor's next question, or the summary |
+| `POST /ai/debug` | `{ guide, code, error, messages }`: the code language's list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000) | `{ answer }`: words, like a hint that leads to a fix; or `{ answer, code }` when the model wrote a whole program in a fenced code block |
+| `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
+| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project, the mentor (`guide`, `music` or `code`), the talk so far (up to 20 messages, mentor and learner by turns, mentor first, none blank) and whether to sum up | `{ answer }`: the mentor's next question, or the summary |
 
-The server keeps nothing of a talk: the app sends the whole talk each time.
+The server keeps nothing of a chat: the app sends its newest turns each time.
+
+A program ask is big: the rules and the list of blocks are about 5000 tokens, and a program about
+1500 more. Groq's free tier allows 8000 tokens a minute, so a second ask in the same minute waits,
+and a long chat about a big project may be refused (`refused`). A paid tier, or another provider,
+has room to spare.
 
 Try it with Ollama, on your own computer, with no key:
 

@@ -175,3 +175,30 @@ test('a plain 429 rate limit is still busy', async () => {
 
   expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'provider-busy' });
 });
+
+test('a busy provider that says to wait a short while is asked once more after the wait', async () => {
+  vi.useFakeTimers();
+  const busy = Response.json({}, { status: 429, headers: { 'retry-after': '2' } });
+  const fetchFake = vi
+    .fn<(url: string, init: RequestInit) => Promise<Response>>()
+    .mockResolvedValueOnce(busy)
+    .mockResolvedValue(Response.json({ choices: [{ message: { content: 'Hi' } }] }));
+  vi.stubGlobal('fetch', fetchFake);
+
+  const answer = askModel(OPENAI, REQUEST);
+  await vi.advanceTimersByTimeAsync(2_000);
+
+  expect(await answer).toEqual({ text: 'Hi' });
+  expect(fetchFake).toHaveBeenCalledTimes(2);
+  vi.useRealTimers();
+});
+
+test('a busy provider that says to wait long is not asked again', async () => {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
+    Promise.resolve(Response.json({}, { status: 429, headers: { 'retry-after': '600' } })),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+
+  expect(await askModel(OPENAI, REQUEST)).toEqual({ problem: 'provider-busy', detail: 'HTTP 429' });
+  expect(fetchFake).toHaveBeenCalledTimes(1);
+});

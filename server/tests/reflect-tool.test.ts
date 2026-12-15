@@ -8,6 +8,7 @@ const TALK = [QUESTION, ANSWER];
 test('the talk goes to the model after the project, the mentor as the model', () => {
   const request = reflectTool.toRequest({
     outline: 'logic.start',
+    mentor: 'guide',
     messages: TALK,
     isEnding: false,
   });
@@ -21,29 +22,67 @@ test('the talk goes to the model after the project, the mentor as the model', ()
 });
 
 test('at the end the model is asked to sum up', () => {
-  const request = reflectTool.toRequest({ outline: '', messages: TALK, isEnding: true });
+  const request = reflectTool.toRequest({
+    outline: '',
+    mentor: 'guide',
+    messages: TALK,
+    isEnding: true,
+  });
 
   expect(request?.system).toContain('sum up');
 });
 
 test('a talk out of turn, too long, or summed up with no answer is refused', () => {
   const learnerFirst = [ANSWER, QUESTION];
-  const tooLong = Array.from({ length: 5 }, () => TALK).flat();
+  const tooLong = Array.from({ length: 11 }, () => TALK).flat();
 
   expect(
-    reflectTool.toRequest({ outline: '', messages: learnerFirst, isEnding: false }),
+    reflectTool.toRequest({
+      outline: '',
+      mentor: 'guide',
+      messages: learnerFirst,
+      isEnding: false,
+    }),
   ).toBeUndefined();
   expect(
-    reflectTool.toRequest({ outline: '', messages: tooLong, isEnding: false }),
+    reflectTool.toRequest({ outline: '', mentor: 'guide', messages: tooLong, isEnding: false }),
   ).toBeUndefined();
-  expect(reflectTool.toRequest({ outline: '', messages: [], isEnding: true })).toBeUndefined();
   expect(
-    reflectTool.toRequest({ outline: '', messages: [QUESTION], isEnding: false }),
+    reflectTool.toRequest({ outline: '', mentor: 'guide', messages: [], isEnding: true }),
+  ).toBeUndefined();
+  expect(
+    reflectTool.toRequest({ outline: '', mentor: 'guide', messages: [QUESTION], isEnding: false }),
   ).toBeUndefined();
 });
 
 test('a blank answer is refused', () => {
   const blank = [QUESTION, { role: 'learner', text: '  ' }];
 
-  expect(reflectTool.toRequest({ outline: '', messages: blank, isEnding: false })).toBeUndefined();
+  expect(
+    reflectTool.toRequest({ outline: '', mentor: 'guide', messages: blank, isEnding: false }),
+  ).toBeUndefined();
+});
+
+test('the chosen mentor talks about its own part, and a mentor the server does not know is refused', () => {
+  const music = reflectTool.toRequest({
+    outline: '',
+    mentor: 'music',
+    messages: TALK,
+    isEnding: false,
+  });
+  const unknown = { outline: '', mentor: 'pirate', messages: TALK, isEnding: false };
+
+  expect(music?.system).toContain('music mentor');
+  expect(reflectTool.toRequest(unknown)).toBeUndefined();
+});
+
+test('at the end the last answer asks for the summary too', () => {
+  const request = reflectTool.toRequest({
+    outline: '',
+    mentor: 'guide',
+    messages: TALK,
+    isEnding: true,
+  });
+
+  expect(request?.messages.at(-1)?.text).toContain('sum up our talk');
 });

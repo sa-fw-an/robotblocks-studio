@@ -122,3 +122,35 @@ test('an answer still broken after the second ask is a bad answer', async () => 
   expect(reply).toEqual({ status: 502, body: { error: 'bad-answer' } });
   expect(fetchFake).toHaveBeenCalledTimes(2);
 });
+
+test('words still wrong after the second ask go to the app when the tool can show them anyway', async () => {
+  providerSays('wrong');
+  const tool: AiTool = {
+    ...REPEAT,
+    toReply: () => ({ problem: 'always wrong' }),
+    toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
+  };
+  const route = makeAiRoute(CONFIG, () => true, tool);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hi' }, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 200, body: { anyway: 'wrong' } });
+});
+
+test('when asking again fails, a tool that can show words anyway gets the first ones', async () => {
+  const fetchFake = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: 'first' } }] }))
+    .mockResolvedValue(Response.json({}, { status: 413 }));
+  vi.stubGlobal('fetch', fetchFake);
+  const tool: AiTool = {
+    ...REPEAT,
+    toReply: () => ({ problem: 'always wrong' }),
+    toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
+  };
+  const route = makeAiRoute(CONFIG, () => true, tool);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hi' }, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 200, body: { anyway: 'first' } });
+});

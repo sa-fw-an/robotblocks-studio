@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { CodeView } from './tools/code-view';
 import { countProjectChange } from './tools/use-code-lines';
+import { makeCodeService } from './code-service';
 import { codeShapesOf } from './code-shapes';
 import { joinCode, writeCode } from './write-code';
 
@@ -37,6 +38,7 @@ export default definePlugin({
     },
   ],
   start(api) {
+    api.services.provide('code', makeCodeService(api));
     api.messages.on('program.changed', countProjectChange);
     api.messages.on('program.opened', countProjectChange);
   },

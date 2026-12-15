@@ -6,7 +6,8 @@ import type { ComponentType } from 'react';
 import type { ImportedSong } from '../../import-song/services';
 import type { FeatureCheck } from '../../server-check/services';
 import english from '../text/en.json' with { type: 'json' };
-import { startAi } from './stand-ins';
+import { newCodeRecord, startAi } from './stand-ins';
+import type { CodeRecord } from './stand-ins';
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
@@ -19,20 +20,27 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-/** Shows one of the plugin's tool views over this project, with the server check giving `check`.
- * Each song the tool adds goes in `addedSongs`. */
+/** What a shown tool did: the songs it added, the programs it put, and its Play presses. */
+export type ToolRecord = { addedSongs: ImportedSong[]; code: CodeRecord; plays: number };
+
+/** Shows one of the plugin's tool views over this project, with the server check giving `check`. */
 export async function showTool(
   View: ComponentType<ToolProps>,
   project: Project,
   check?: FeatureCheck,
-  addedSongs: ImportedSong[] = [],
-): Promise<void> {
+): Promise<ToolRecord> {
+  const record: ToolRecord = { addedSongs: [], code: newCodeRecord(), plays: 0 };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = { ...base.program, read: () => project };
-  const kernel = await startAi(check, base, addedSongs);
+  base.tools.play = () => {
+    record.plays += 1;
+    return Promise.resolve(true);
+  };
+  const kernel = await startAi(check, base, record.addedSongs, record.code);
   await act(async () => {
     render(<View api={kernel.apiFor('ai')} toolWindow={TOOL_WINDOW} />);
     await Promise.resolve();
   });
+  return record;
 }

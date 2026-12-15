@@ -1,38 +1,80 @@
 import type { ReactNode } from 'react';
-import type { ToolProps } from '@rbs/plugin-api';
+import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './ai.css';
-import { debugBody } from '../debug-question';
-import { findLastFailure } from '../run-failures';
-import { AnswerText } from './answer-text';
-import { QuestionForm } from './question-form';
-import { statusWords } from './status-words';
+import { askAssistant } from '../ask-assistant';
+import type { AssistantMessage } from '../ask-assistant';
+import { ChatWindow } from './chat-window';
+import { MadeCard } from './made-card';
+import { PutQuestion } from './put-question';
+import { usePutProgram } from './use-put-program';
 import { useAiCheck } from './use-ai-check';
-import { useAsk } from './use-ask';
+import { useChat } from './use-chat';
 
-/** The AI Debugger: sends the program, its last error and a question, and shows a hint that explains. */
+function ProgramCard(props: {
+  api: PluginApi;
+  message: AssistantMessage;
+  onPut: (code: string) => void;
+}) {
+  const { api, message } = props;
+  const code = message.code;
+  if (code === undefined) return null;
+  const problem = message.problem;
+  return (
+    <MadeCard
+      text={code}
+      textLabel={api.text.find('debug.codeLabel')}
+      putWords={api.text.find('chat.put')}
+      showWords={api.text.find('debug.showCode')}
+      problem={
+        problem === undefined
+          ? undefined
+          : api.text.find('debug.cantRead').replace('{problem}', () => problem)
+      }
+      onPut={() => {
+        props.onPut(code);
+      }}
+    />
+  );
+}
+
+/** The AI Debugger: a chat that answers questions about the program, gives hints for its bugs, and
+ * makes or changes a whole program from a wish, to put in the project. */
 export function DebuggerView({ api }: ToolProps): ReactNode {
   const check = useAiCheck(api);
-  const { asking, ask } = useAsk(api, '/ai/debug');
-  const failure = findLastFailure();
+  const chat = useChat<AssistantMessage>();
+  const put = usePutProgram(api);
   const find = (key: string) => api.text.find(key);
-  const hint = asking.kind === 'answered' ? asking.answer.answer : undefined;
   return (
-    <div className="rbs-tool-stack ai">
-      <p>{find(failure === undefined ? 'debug.noError' : 'debug.hasError')}</p>
-      <QuestionForm
+    <>
+      <ChatWindow
+        api={api}
+        check={check}
+        chat={chat}
         words={{
-          label: find('debug.question'),
+          log: find('debug.log'),
+          intro: find('debug.intro'),
+          input: find('debug.question'),
           example: find('debug.example'),
-          button: find('debug.ask'),
         }}
-        canAskEmpty={true}
-        isOff={check.kind !== 'on' || asking.kind === 'asking'}
-        onAsk={(question) => {
-          ask(debugBody(api.program.read(), failure, question));
+        speakers={{ learner: find('chat.you'), ai: find('chat.ai') }}
+        said={put.said}
+        renderMade={(message) => (
+          <ProgramCard
+            api={api}
+            message={message}
+            onPut={(code) => {
+              put.start(code, () => {
+                chat.changeMessage(message, { ...message, isPut: true });
+              });
+            }}
+          />
+        )}
+        onSend={(text) => {
+          put.forget();
+          chat.send({ role: 'learner', text }, (sent) => askAssistant(api, sent));
         }}
       />
-      <p role="status">{statusWords(api, check, asking, 'debug.answered')}</p>
-      {typeof hint === 'string' && <AnswerText text={hint} />}
-    </div>
+      {put.question !== undefined && <PutQuestion api={api} question={put.question} />}
+    </>
   );
 }
