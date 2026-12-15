@@ -106,6 +106,10 @@ export type MusicModesService = {
 
 /** The `music.tuning` service: what a tool reads and changes of the project's temperaments. */
 export type MusicTuningService = {
+  /** Music's temperament names, in the order `set-temperament` lists them, the custom one last. */
+  temperamentNames(): readonly string[];
+  /** A built-in temperament's step ratios as fractions, like `3/2`, when every step is one: just and Pythagorean. Undefined for the others. */
+  writtenRatiosOf(name: string): readonly string[] | undefined;
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;
   /** The custom temperament as people write it. */
