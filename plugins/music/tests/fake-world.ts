@@ -69,6 +69,7 @@ export function makeFakeSound(): FakeSound {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
 }
 

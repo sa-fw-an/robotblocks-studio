@@ -68,6 +68,7 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
   // A headless run never opens the microphone, so it always hears silence.
   const mic: SoundMicService = {

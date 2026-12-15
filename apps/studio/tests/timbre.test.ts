@@ -31,6 +31,7 @@ function makeRecordingSound() {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
   const plugin = makeTestPlugin('sound', [], {
     start(api) {

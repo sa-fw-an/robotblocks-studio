@@ -32,7 +32,6 @@ const SHARP_SPELLING = [
 const LETTER_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 const SEMITONES_PER_OCTAVE = 12;
 const CENTS_PER_SEMITONE = 100;
-const A4_HERTZ = 440;
 const A4_SEMITONES_ABOVE_C0 = 57;
 
 // Music writes a pitch as its name, octave and maybe cents, like `fa♯ 4` or `E 5 +2¢`, or as hertz, like `440 Hz`.
@@ -81,14 +80,17 @@ export function trueSemitones(pitch: StaffPitch): number {
   return keySemitones + pitch.cents / CENTS_PER_SEMITONE;
 }
 
-/** How high a pitch of this many hertz sounds, in semitones above C0, against A4 at 440 Hz. */
-export function hertzToSemitones(hertz: number): number {
-  return A4_SEMITONES_ABOVE_C0 + SEMITONES_PER_OCTAVE * Math.log2(hertz / A4_HERTZ);
+/** How high a pitch of this many hertz sounds, in semitones above C0, against the project's A4. */
+export function hertzToSemitones(hertz: number, a4: number): number {
+  return A4_SEMITONES_ABOVE_C0 + SEMITONES_PER_OCTAVE * Math.log2(hertz / a4);
 }
+
+// Text like `440 Hz` only names a nearest key; the roll places it by the hertz music sends with it.
+const A4_OF_HERTZ_TEXT = 440;
 
 // A pitch in hertz is written as the nearest equal-tempered key, spelled with sharps.
 function readHertz(hertz: number): StaffPitch {
-  const semitones = hertzToSemitones(hertz);
+  const semitones = hertzToSemitones(hertz, A4_OF_HERTZ_TEXT);
   const nearest = Math.round(semitones);
   const cents = Math.round((semitones - nearest) * CENTS_PER_SEMITONE);
   return { ...spellKey(nearest), cents };
