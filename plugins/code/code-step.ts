@@ -100,6 +100,17 @@ function placeStacks(project: Project, olds: readonly (Stack | undefined)[]): Pl
   });
 }
 
+// The top keeps the old top's id only when it is the same kind of block, so a Start's Mute, Solo
+// and kept tool work stay with it, and never pass to a different block.
+function keptTopId(
+  project: Project,
+  old: Stack | undefined,
+  stack: ReadStack,
+): BlockId | undefined {
+  if (old === undefined) return undefined;
+  return project.blocks[old.top]?.name === stack.blocks[0]?.name ? old.top : undefined;
+}
+
 /** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. */
 export function replaceStacksStep(
   project: Project,
@@ -118,8 +129,7 @@ export function replaceStacksStep(
   const places = placeStacks(project, olds);
   const tops: BlockId[] = [];
   stacks.forEach((stack, index) => {
-    // The top keeps the old top's id, so a Start's Mute, Solo and kept tool work stay with it.
-    const top = addChain(adder, stack.blocks, olds[index]?.top);
+    const top = addChain(adder, stack.blocks, keptTopId(project, olds[index], stack));
     const place = places[index];
     if (top === undefined || place === undefined) return;
     changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
