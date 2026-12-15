@@ -51,7 +51,6 @@ function makeToolWindow(saved?: PlainValue) {
   const save = vi.fn();
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
-    mode: 'floating',
     saved,
     savedWork: undefined,
     saveWork: () => undefined,

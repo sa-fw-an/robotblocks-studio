@@ -73,7 +73,6 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
 function fakeWindow(record: ToolRecord): ToolWindow {
   return {
     openedFrom: 'tool1',
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

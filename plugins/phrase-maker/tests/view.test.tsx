@@ -16,7 +16,6 @@ function makeToolWindow(openedFrom?: string) {
   const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
     openedFrom,
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

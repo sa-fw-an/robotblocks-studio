@@ -14,7 +14,6 @@ async function showPhraseMaker(openedFrom?: string) {
   const started = await startPhraseMaker(project);
   const toolWindow: ToolWindow = {
     openedFrom,
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

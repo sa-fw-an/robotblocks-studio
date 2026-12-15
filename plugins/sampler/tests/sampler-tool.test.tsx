@@ -9,7 +9,6 @@ afterEach(cleanup);
 
 const TOOL_WINDOW: ToolWindow = {
   openedFrom: 'top',
-  mode: 'floating',
   saved: undefined,
   savedWork: undefined,
   saveWork: () => undefined,

@@ -49,6 +49,8 @@ To keep work in this browser after the window closes, use `toolWindow`:
 
 Neither is ever kept in the project.
 
+`toolWindow.setUnsavedWork(true)` marks work not yet written as blocks, so closing the window asks first. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
+
 A tool reaches the rest of the window through `api.tools`:
 
 | Use | Does |

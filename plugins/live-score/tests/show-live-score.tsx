@@ -33,7 +33,6 @@ function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
 
 const TOOL_WINDOW: ToolWindow = {
   openedFrom: undefined,
-  mode: 'floating',
   saved: undefined,
   savedWork: undefined,
   saveWork: () => undefined,
