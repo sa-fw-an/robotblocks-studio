@@ -32,6 +32,7 @@ they work offline.
 - On `app.projectDeleted`, the deleted project's save points and their save files go too.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
+  When the storage fails to open, the next action tries to open it again.
 
 ## Needs
 
