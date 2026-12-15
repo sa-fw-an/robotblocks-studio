@@ -1,4 +1,5 @@
-import type { ListedOpener } from '@rbs/kernel';
+import { listFileOpeners } from '@rbs/kernel';
+import type { ListedOpener, Registry } from '@rbs/kernel';
 import type { OpenedFile, OpenerResult } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import type { OpenProblem } from '@rbs/program';
@@ -27,6 +28,20 @@ export type AnyFileOpening = FileOpening & {
   findText: FindText;
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };
+
+type OpeningParts = Pick<AnyFileOpening, 'storage' | 'findText' | 'mergeSpot' | 'openReport'> & {
+  registry: Pick<Registry, 'fileOpeners'>;
+};
+
+/** What opening any file needs, from the screen's parts and its "Replace or merge?" question. */
+export function makeAnyFileOpening(
+  parts: OpeningParts,
+  askHowToOpen: AnyFileOpening['askHowToOpen'],
+): AnyFileOpening {
+  const { storage, findText, mergeSpot, openReport } = parts;
+  const openers = listFileOpeners(parts.registry);
+  return { storage, askHowToOpen, mergeSpot, findText, openReport, openers };
+}
 
 /** An opener's answer, with the plugin that gave it, so a problem key finds that plugin's words. */
 type OpenerAnswer = { plugin: string; result: OpenerResult };

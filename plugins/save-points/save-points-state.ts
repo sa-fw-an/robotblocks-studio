@@ -37,8 +37,14 @@ function show(state: SavePointsState, shown: ShownSavePoints): void {
 }
 
 function openStorage(state: SavePointsState): Promise<SavePointStorage> {
-  state.storage ??= openSavePointStorage();
-  return state.storage;
+  if (state.storage !== undefined) return state.storage;
+  const opening = openSavePointStorage();
+  state.storage = opening;
+  // Storage that failed to open is opened again next time, so a passing problem doesn't stay forever.
+  opening.catch(() => {
+    if (state.storage === opening) state.storage = undefined;
+  });
+  return opening;
 }
 
 /** Reads the open project's save points from this browser. A private window may have no storage: the tool says so. */

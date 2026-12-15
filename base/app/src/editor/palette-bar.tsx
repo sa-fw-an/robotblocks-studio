@@ -1,8 +1,7 @@
 import './editor.css';
 import './palette-tree.css';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { KeyboardEvent } from 'react';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import { Icon, IconButton, useEnterKeys } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
@@ -22,26 +21,6 @@ type SearchBoxProps = {
   setQuery: (query: string) => void;
   onEnter: () => void;
 };
-
-// An Enter that ends a composition, as when typing Japanese, only finishes the word. Safari ends
-// the composition before that Enter arrives, so its end is remembered until the key comes up.
-function useEnterKeys(onEnter: () => void) {
-  const hasJustComposed = useRef(false);
-  return {
-    onCompositionEnd: () => {
-      hasJustComposed.current = true;
-    },
-    onKeyUp: () => {
-      hasJustComposed.current = false;
-    },
-    onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key !== 'Enter') return;
-      if (event.nativeEvent.isComposing || hasJustComposed.current) return;
-      event.preventDefault();
-      onEnter();
-    },
-  };
-}
 
 // A real text box, so screen readers and the keyboard reach it; Enter adds the top result.
 // The clear button empties it and puts focus back in it, ready for new words.

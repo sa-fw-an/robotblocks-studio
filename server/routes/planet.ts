@@ -1,3 +1,4 @@
+import { NOT_FOUND, TOO_MANY } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 import type { Feature, RouteRequest } from '../routes.ts';
@@ -14,7 +15,7 @@ import {
   openPlanetStore,
 } from './planet-store.ts';
 import type { ListQuery } from './planet-store.ts';
-import { FULL, NOT_FOUND, TOO_MANY, idOf, isFull } from './planet-parts.ts';
+import { FULL, idOf, isFull } from './planet-parts.ts';
 import type { PlanetParts } from './planet-parts.ts';
 
 const HOUR_MS = 60 * 60 * 1000;

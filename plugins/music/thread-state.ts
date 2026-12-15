@@ -43,10 +43,14 @@ export function tempoAt(
   return changes.at(-1)?.bpm ?? settings.read(TEMPO_SETTING);
 }
 
-export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Meter {
-  if (thread.meter !== null) return thread.meter;
+/** The meter setting: its choices are all written `beats/value`, like `6/8`. */
+export function meterOfSetting(settings: SettingsReader): Meter {
   const [beats = '4', value = '4'] = settings.read(METER_SETTING).split('/');
   return { beatsPerBar: Number(beats), beatValue: makeFraction(1, Number(value)) };
+}
+
+export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Meter {
+  return thread.meter ?? meterOfSetting(settings);
 }
 
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.

@@ -5,8 +5,8 @@ keep as an action. Its block is `pitchstaircase`.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                                       |
+| --------------------- | ---------------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `pitch-staircase` (Start, trigger `tool`): a click opens the Pitch Staircase |
 
 The palette shows it holding sol 3. Each `music.pitch` or `music.hertz` block inside
@@ -24,7 +24,7 @@ gives one stair. Without one there is a single stair at sol 3.
   message; a stair already there is not added twice.
 - **Play** beside a stair plays it. **Play chord** plays every stair together; **Play up and
   down** plays from the lowest stair to the highest and back. Each sound lasts one beat at the
-  project's tempo (`music.tempo`), through the `sound` service.
+  project's tempo (`music.tempo`), as a `sound` preview booked on the sound clock.
 - **Undo** takes back the last stair added; **Clear** takes back every stair added. The stairs
   from blocks stay.
 - The tool window keeps the stairs added in this browser for its tool block
@@ -46,7 +46,7 @@ gives one stair. Without one there is a single stair at sol 3.
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell and name pitches.
-- `sound`: plays the stairs.
+- `sound`: plays the stairs, with `playPreview`.
 - `logic`: the action it writes.
 
 ## Services it gives

@@ -26,12 +26,10 @@ export type ProgramApi = {
   findSlotValues(slotType: SlotTypeName): PlainValue[];
 };
 
-/** Reading the blocks of every plugin that is on. Read them only: never change a definition. */
+/** Reading the blocks of every plugin that is on, for a tool that works on every block. It skips `needs` on purpose: it only reads. */
 export type BlocksApi = {
-  /** A block's definition by full name, like `logic.repeat`, or undefined when no plugin that is on has it. */
-  find(fullName: string): BlockDefinition | undefined;
-  /** The full name of every block of every plugin that is on, in load order. */
-  list(): string[];
+  /** Every block of every plugin that is on, in load order: its full name, like `logic.repeat`, and its definition. Read them only. */
+  list(): readonly { name: string; definition: Readonly<BlockDefinition> }[];
 };
 
 /** Reaching the engine from outside a block. */

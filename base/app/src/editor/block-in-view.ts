@@ -3,6 +3,7 @@ import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
 import { overlaps, worldArea } from './area';
 import type { Area } from './area';
+import { findBox } from './find-box';
 import type { StackLayout } from './layout-types';
 import { limitZoom } from './workspace-view';
 import type { Camera } from './workspace-view';
@@ -70,11 +71,8 @@ function findClearArea(whole: Area, covers: readonly Area[]): Area {
 
 // The block's box in the world, or undefined when it is not laid out (it was deleted, or a collapsed block hides it).
 function findWorldBox(layouts: readonly StackLayout[], block: BlockId): Area | undefined {
-  for (const stack of layouts) {
-    const box = stack.boxes.find((candidate) => candidate.id === block);
-    if (box !== undefined) return worldArea(stack, box);
-  }
-  return undefined;
+  const found = findBox(layouts, block);
+  return found === undefined ? undefined : worldArea(found.stack, found.box);
 }
 
 function onScreen(world: Area, camera: Camera): Area {

@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import type { RefObject } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
+import { findBox } from './find-box';
 import type { StackLayout } from './layout-types';
 
 // Where each block was last drawn in the world. A block drawn somewhere new glides from here.
@@ -56,12 +57,10 @@ export function useGlide(element: RefObject<HTMLElement | null>, id: BlockId, pl
   );
 }
 
-function findPlaces(layouts: readonly StackLayout[]): Map<BlockId, Position> {
-  const places = new Map<BlockId, Position>();
-  for (const stack of layouts) {
-    for (const box of stack.boxes) places.set(box.id, { x: stack.x + box.x, y: stack.y + box.y });
-  }
-  return places;
+function findPlace(layouts: readonly StackLayout[], block: BlockId): Position | undefined {
+  const found = findBox(layouts, block);
+  if (found === undefined) return undefined;
+  return { x: found.stack.x + found.box.x, y: found.stack.y + found.box.y };
 }
 
 /** Makes dropped blocks glide in from the drag ghost, whose top-left corner was at `ghost` in the world. */
@@ -70,11 +69,10 @@ export function glideFromGhost(
   dropped: { top: BlockId; ids: ReadonlySet<BlockId> },
   ghost: Position,
 ): void {
-  const places = findPlaces(layouts);
-  const landed = places.get(dropped.top);
+  const landed = findPlace(layouts, dropped.top);
   if (landed === undefined) return;
   for (const id of dropped.ids) {
-    const place = places.get(id);
+    const place = findPlace(layouts, id);
     if (place === undefined) continue;
     lastPlaces.set(id, { x: place.x + ghost.x - landed.x, y: place.y + ghost.y - landed.y });
   }

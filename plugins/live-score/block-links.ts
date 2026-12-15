@@ -1,10 +1,8 @@
+import { findParentLink, listChain } from '@rbs/plugin-api';
 import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 
 /** An edit step being built. Each change is also made on a copy of the project, so the next change knows its `before`. */
 export type LinkStep = { project: Project; changes: Change[] };
-
-/** Where a block hangs: the block above it, and whether it is that block's `next` or the first in one of its mouths. */
-type ParentLink = { parent: BlockId; place: LinkPlace };
 
 // The mouth that holds a block's notes, as `tie` and `tuplet` name it.
 const DO_MOUTH = 'do';
@@ -43,35 +41,12 @@ function setLink(step: LinkStep, parent: BlockId, place: LinkPlace, child: Block
   writeLink(block, place, child);
 }
 
-// Where a child hangs on this block, if it does.
-function placeOn(block: ProjectBlock, child: BlockId): LinkPlace | undefined {
-  if (block.next === child) return { kind: 'next' };
-  const found = Object.entries(block.inside ?? {}).find(([, id]) => id === child);
-  return found === undefined ? undefined : { kind: 'mouth', mouth: found[0] };
-}
-
-// The project keeps only downward links, so a block's parent is found from them.
-function parentLinkOf(project: Project, id: BlockId): ParentLink | undefined {
-  for (const [parent, block] of Object.entries(project.blocks)) {
-    const place = placeOn(block, id);
-    if (place !== undefined) return { parent, place };
-  }
-  return undefined;
-}
-
 /** The block whose mouth holds this block, walking up the blocks above it in its row; undefined at a stack's top. */
 export function holderOf(project: Project, id: BlockId): BlockId | undefined {
-  let link = parentLinkOf(project, id);
+  let link = findParentLink(project, id);
   while (link !== undefined && link.place.kind === 'next')
-    link = parentLinkOf(project, link.parent);
+    link = findParentLink(project, link.parent);
   return link?.parent;
-}
-
-/** The blocks of one row, from `first` down through each `next`; empty without a first block. */
-export function rowOf(project: Project, first: BlockId | undefined): BlockId[] {
-  const row: BlockId[] = [];
-  for (let id = first; id !== undefined; id = project.blocks[id]?.next) row.push(id);
-  return row;
 }
 
 /** Puts the blocks from `first` to `last`, one row, into the `do` mouth of a new block, which takes their place. */
@@ -80,7 +55,7 @@ export function wrapRow(
   row: { first: BlockId; last: BlockId },
   holder: { id: BlockId; block: ProjectBlock },
 ): void {
-  const link = parentLinkOf(step.project, row.first);
+  const link = findParentLink(step.project, row.first);
   if (link === undefined) throw new Error(`Block ${row.first} is at the top of a stack`);
   const after = blockIn(step, row.last).next;
   setLink(step, row.last, { kind: 'next' }, undefined);
@@ -94,7 +69,7 @@ export function wrapRow(
 
 /** Takes a block with a `do` mouth away, leaving the blocks in its mouth where it was. */
 export function unwrapHolder(step: LinkStep, holder: BlockId): void {
-  const link = parentLinkOf(step.project, holder);
+  const link = findParentLink(step.project, holder);
   if (link === undefined) throw new Error(`Block ${holder} is at the top of a stack`);
   const { next: after, inside } = blockIn(step, holder);
   const first = inside?.[DO_MOUTH];
@@ -102,7 +77,7 @@ export function unwrapHolder(step: LinkStep, holder: BlockId): void {
   setLink(step, holder, { kind: 'mouth', mouth: DO_MOUTH }, undefined);
   setLink(step, link.parent, link.place, first ?? after);
   if (first !== undefined && after !== undefined) {
-    setLink(step, rowOf(step.project, first).at(-1) ?? first, { kind: 'next' }, after);
+    setLink(step, listChain(step.project, first).at(-1) ?? first, { kind: 'next' }, after);
   }
   step.changes.push({
     kind: 'removeBlock',

@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import type { ServerCheckService } from '../server-check/services';
 import { base64ToBytes, bytesToBase64 } from './base64';
 import { fetchSaveFile } from './planet-calls';
 import type { Entry } from './planet-calls';
@@ -33,10 +34,10 @@ export async function makeEntry(api: PluginApi, form: PublishForm): Promise<Entr
 /** Opens a shared project the way Open a file… does, so it is checked and upgraded. Gives back undefined once it opened, or the text key that says why not. */
 export async function openShared(
   api: PluginApi,
-  address: string,
+  server: ServerCheckService,
   project: { id: string; title: string },
 ): Promise<string | undefined> {
-  const file = await fetchSaveFile(address, project.id);
+  const file = await fetchSaveFile(server, project.id);
   if (!file.isOk) return file.problem;
   const isOpened = await api.files.openProject({
     bytes: base64ToBytes(file.value),

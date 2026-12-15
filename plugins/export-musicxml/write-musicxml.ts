@@ -1,3 +1,4 @@
+import { greatestCommonDivisor } from '@rbs/plugin-api';
 import type {
   MeterNumbers,
   Score,
@@ -47,10 +48,6 @@ const QUARTERS_PER_WHOLE = 4;
 
 function partId(index: number): string {
   return `P${String(index + 1)}`;
-}
-
-function greatestCommonDivisor(first: number, second: number): number {
-  return second === 0 ? first : greatestCommonDivisor(second, first % second);
 }
 
 // The fewest divisions of a quarter note that give every note in the part a whole number of them.

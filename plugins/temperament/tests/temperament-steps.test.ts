@@ -5,36 +5,28 @@ import type { MusicTuningService } from '../../music/services';
 import { centsFromEqual, octaveOf, stepsOf } from '../temperament-steps';
 import { PITCHES } from './pitches-stand-in';
 
-// These temperaments are worked out by the tool itself, so music's service is never asked.
 const NO_TUNING: MusicTuningService = {
+  temperamentNames: () => [],
+  writtenRatiosOf: () => undefined,
   ratiosOf: () => undefined,
   customTemperament: () => ({ ratios: [], octave: '2/1' }),
   customTemperamentChanges: () => undefined,
   baseHertz: () => 0,
 };
 
-test('equal temperament has 12 steps of exactly 100 cents', () => {
-  const steps = stepsOf('equal', NO_TUNING);
-
-  expect(steps).toHaveLength(12);
-  expect(steps[7]?.cents).toBeCloseTo(700);
-});
-
-test('just intonation’s fifth is 3/2, about 2 cents above the equal fifth', () => {
-  const fifth = stepsOf('just', NO_TUNING)[7];
+test("a temperament music writes as fractions keeps music's words, like 3/2", () => {
+  const tuning = { ...NO_TUNING, writtenRatiosOf: () => ['1/1', '3/2'] };
+  const fifth = stepsOf('just', tuning)[1];
 
   expect(fifth?.ratioText).toBe('3/2');
   expect(centsFromEqual(fifth?.cents ?? 0)).toBeCloseTo(1.955, 3);
 });
 
-test('quarter-comma meantone’s major third is a pure 5/4', () => {
-  expect(stepsOf('meantone', NO_TUNING)[4]?.ratio).toBeCloseTo(5 / 4, 10);
-});
+test("any other temperament shows music's ratios as decimals with their cents", () => {
+  const tuning = { ...NO_TUNING, ratiosOf: () => [1, 2 ** (1 / 19)] };
+  const steps = stepsOf('equal-19', tuning);
 
-test('equal-19 has 19 steps, the first one 1200/19 cents', () => {
-  const steps = stepsOf('equal-19', NO_TUNING);
-
-  expect(steps).toHaveLength(19);
+  expect(steps[1]?.ratioText).toBe('1.0372');
   expect(steps[1]?.cents).toBeCloseTo(1200 / 19);
 });
 
