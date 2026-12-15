@@ -5,6 +5,7 @@ import { afterEach, expect, test } from 'vitest';
 import {
   addProject,
   isVisibleProject,
+  keepReportSecret,
   openPlanetStore,
   setHidden,
 } from '../routes/planet-store.ts';
@@ -42,4 +43,11 @@ test('a hidden project is not visible', () => {
   setHidden(database, 'a1', true);
 
   expect(isVisibleProject(database, 'a1')).toBe(false);
+});
+
+test('the report secret is kept the first time, and the same one comes back after', () => {
+  const database = storeWithOneProject();
+
+  expect(keepReportSecret(database, 'first')).toBe('first');
+  expect(keepReportSecret(database, 'second')).toBe('first');
 });

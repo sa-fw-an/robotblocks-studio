@@ -80,13 +80,18 @@ function placeBeside(project: Project, count: number): Place {
 }
 
 // The old stack each new stack replaces: the one its function is named after, used once at most.
-function findOldStacks(project: Project, stacks: readonly ReadStack[]): (Stack | undefined)[] {
+// `stack2` means the second stack when the code was written, which may have moved or gone since.
+function findOldStacks(
+  project: Project,
+  stacks: readonly ReadStack[],
+  writtenTops: readonly BlockId[],
+): (Stack | undefined)[] {
   const taken = new Set<number>();
   return stacks.map((stack) => {
     const index = oldStackIndex(stack.name);
     if (index === undefined || taken.has(index)) return undefined;
     taken.add(index);
-    return project.stacks[index];
+    return project.stacks.find((old) => old.top === writtenTops[index]);
   });
 }
 
@@ -100,10 +105,22 @@ function placeStacks(project: Project, olds: readonly (Stack | undefined)[]): Pl
   });
 }
 
-/** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. */
+// The top keeps the old top's id only when it is the same kind of block, so a Start's Mute, Solo
+// and kept tool work stay with it, and never pass to a different block.
+function keptTopId(
+  project: Project,
+  old: Stack | undefined,
+  stack: ReadStack,
+): BlockId | undefined {
+  if (old === undefined) return undefined;
+  return project.blocks[old.top]?.name === stack.blocks[0]?.name ? old.top : undefined;
+}
+
+/** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. `writtenTops` are the stack tops the code was written from. */
 export function replaceStacksStep(
   project: Project,
   stacks: readonly ReadStack[],
+  writtenTops: readonly BlockId[],
   label: string,
 ): EditStep {
   const changes: Change[] = [];
@@ -114,12 +131,11 @@ export function replaceStacksStep(
     changes.push({ kind: 'removeBlock', id, block });
   }
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
-  const olds = findOldStacks(project, stacks);
+  const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
   const tops: BlockId[] = [];
   stacks.forEach((stack, index) => {
-    // The top keeps the old top's id, so a Start's Mute, Solo and kept tool work stay with it.
-    const top = addChain(adder, stack.blocks, olds[index]?.top);
+    const top = addChain(adder, stack.blocks, keptTopId(project, olds[index], stack));
     const place = places[index];
     if (top === undefined || place === undefined) return;
     changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
