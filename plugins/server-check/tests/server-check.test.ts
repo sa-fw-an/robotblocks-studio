@@ -15,7 +15,7 @@ async function startServerCheck(address: string | null): Promise<ServerCheckServ
     chosen: [info.name],
     base: {
       ...makeBaseStandIns(),
-      serverAddress: () => address,
+      server: { address: () => address },
       findText: (key) => `words for ${key}`,
     },
     reportError: (error) => {

@@ -1,6 +1,5 @@
-import { isList } from '@rbs/plugin-api';
+import { isList, pluggedBlockId } from '@rbs/plugin-api';
 import type { PlainValue, Project, ProjectSlotValue, SlotTypeName } from '@rbs/plugin-api';
-import { pluggedBlockId } from './links';
 import type { ProgramSetup } from './program-setup';
 
 // A plugged block's value is only known when it runs, and an empty slot holds none, so both are left out.

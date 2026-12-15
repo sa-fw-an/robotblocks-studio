@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -89,10 +90,6 @@ export type FakeWorld = FakeRecord & { ctx: BlockCtx };
 
 const THREAD = { id: 1, name: 'Stack 1', stack: 's1', home: 's1' };
 
-function notInThisFake(what: string): never {
-  throw new Error(`The fake ctx has no ${what}`);
-}
-
 function freshMemory(definition: PluginMemory, part: 'thread' | 'shared'): PlainObject {
   const first = part === 'thread' ? definition.thread : definition.shared;
   if (typeof first === 'function') return first(THREAD);
@@ -136,7 +133,6 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
       return undefined;
     },
     isLastBlockOf: () => false,
-    stackDepth: 0,
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data, runTime: record.now });
     },
@@ -151,15 +147,9 @@ function partsMusicNeverUses() {
     fail: (code: string) => {
       throw new FakeFailure(code);
     },
-    value: () => notInThisFake('lazy slots'),
-    waitUntilTrue: () => notInThisFake('waitUntilTrue'),
-    waitForThreads: () => notInThisFake('waitForThreads'),
     random: () => 0,
     thread: THREAD,
     block: 'block1',
-    trigger: () => notInThisFake('triggers'),
-    stopThread: () => notInThisFake('stopThread'),
-    pause: () => notInThisFake('pause'),
   } satisfies Partial<BlockCtx>;
 }
 
@@ -197,6 +187,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     'music.notes': makeNoteHearers(),
   };
   const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     ...timeParts(record),
     ...threadParts(record, setup),
     *runMouth() {
@@ -215,11 +206,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
     // Cast: music asks for the sound service and its own note hearers by their types; a test hands in any other it needs, else it is off.
     service: (name) => (setup.services?.[name] ?? ownServices[name]) as never,
-    program: {
-      read: () => fakeProject(setup),
-      apply: () => notInThisFake('edit steps'),
-      findSlotValues: () => notInThisFake('slot values'),
-    },
+    program: { ...makeCtxStandIns().program, read: () => fakeProject(setup) },
     ...partsMusicNeverUses(),
   };
   return Object.assign(record, { ctx });

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { MusicKeyService } from '../../music/services';
@@ -17,14 +18,8 @@ import { startPhraseMaker } from './start-phrase-maker';
 afterEach(cleanup);
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 't1',
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 // Opens the tool on one pitch row, in the project's key, and picks that row by its grid name.

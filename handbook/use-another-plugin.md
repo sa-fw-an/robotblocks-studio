@@ -94,6 +94,20 @@ start(api) {
 
 You don't need to stop listening. The app does it when your plugin is switched off.
 
+A tool window listens only while it is open. `on` gives back a function that stops listening, so hand it to React's `useEffect` as the clean-up:
+
+```ts
+useEffect(
+  () =>
+    api.messages.on('program.changed', () => {
+      setChangeCount((count) => count + 1);
+    }),
+  [api],
+);
+```
+
+A tool that only needs to draw again after each project change, undo included, calls `useRedrawOnProjectChange(api)` from `@rbs/plugin-api`, which does just that.
+
 Messages arrive just after the step that sent them, not at once.
 
 A message nobody listens to when it is sent is dropped at once, so start listening in `start`, before
@@ -126,7 +140,7 @@ change it, and never call its `run`.
 
 ## Clean up in `stop`
 
-If `start` opened a device, a timer or a listener from a service, let it go in `stop`:
+If `start` opened a device, a timer or a listener from a service, let it go in `stop`. `stop` gets the same `api` as `start`, so it can reach your services again:
 
 ```ts
 let stopHearing: (() => void) | undefined;

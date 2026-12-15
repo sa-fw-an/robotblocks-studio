@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { assetIdOf } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 
 // The kinds of added file the load blocks read: JSON, or plain text holding JSON.
@@ -6,10 +6,6 @@ const DATA_FILE_TYPES = ['application/json', 'text/plain'];
 
 /** The text of each data file the project's file slots point to, by asset id. */
 export type DataFiles = Map<string, string>;
-
-function assetIdOf(file: PlainValue): string | undefined {
-  return isPlainObject(file) && typeof file.asset === 'string' ? file.asset : undefined;
-}
 
 /** Reads every data file the project's file slots point to, before Play. A file this browser lacks is left out. */
 export async function loadDataFiles(api: PluginApi, files: DataFiles): Promise<void> {

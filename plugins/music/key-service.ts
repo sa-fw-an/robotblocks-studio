@@ -52,20 +52,6 @@ function pitchWords(api: PluginApi, semitones: number): string {
   return pitchToTextInStyle(pitch, api.settings.read(PITCH_NAMES_SETTING));
 }
 
-// A tool view can't hear messages itself, so music hears each project change and tells the open tools.
-function listenToProjectChanges(api: PluginApi): MusicKeyService['listenToKeyChanges'] {
-  const redraws = new Set<() => void>();
-  api.messages.on('program.changed', () => {
-    redraws.forEach((redraw) => {
-      redraw();
-    });
-  });
-  return (redraw) => {
-    redraws.add(redraw);
-    return () => redraws.delete(redraw);
-  };
-}
-
 /** Makes the `music.key` service, which names the notes of the project's key for a tool's rows. */
 export function makeKeyService(api: PluginApi): MusicKeyService {
   return {
@@ -85,7 +71,8 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
     pitchWordsInProjectKey(semitones) {
       return pitchWords(api, semitones);
     },
-    listenToKeyChanges: listenToProjectChanges(api),
+    // The key and mode are project settings, so any project change can change them.
+    listenToKeyChanges: (redraw) => api.messages.on('program.changed', redraw),
     spellingNow: makeSpellingNow(api),
   };
 }

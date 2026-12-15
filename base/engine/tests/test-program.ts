@@ -1,4 +1,5 @@
 import type { BlockId, PluginApi, Project, ProjectBlock, ServiceName } from '@rbs/plugin-api';
+import { makeApiStandIns } from '@rbs/kernel';
 import { createEngine, createTestClock } from '../src/index';
 import type { Engine, EnginePlugin, RunMessage, RunParts, TestClock } from '../src/index';
 import { testPlugin } from './test-plugin';
@@ -29,27 +30,10 @@ const STILL_TIME: PluginApi['time'] = {
   bookVisual: () => undefined,
 };
 
-// No tool windows, editor or Play here.
-const NO_TOOLS: PluginApi['tools'] = {
-  open: () => undefined,
-  showBlock: () => undefined,
-  play: () => Promise.resolve(false),
-};
-
-// No plugin's blocks here.
-const NO_BLOCKS: PluginApi['blocks'] = { list: () => [] };
-
-// No project files here: an opener is never asked, and no save file is made, read or opened.
-const NO_FILES: PluginApi['files'] = {
-  addOpener: () => () => undefined,
-  saveFile: () => Promise.reject(new Error('No save file here')),
-  readFile: () => Promise.reject(new Error('No save file here')),
-  openProject: () => Promise.reject(new Error('No save file here')),
-};
-
 // A plugin api for tests: it reads the project and gives the services handed in by name.
 export function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
   return {
+    ...makeApiStandIns(),
     services: {
       provide: () => undefined,
       get: <Service>(name: ServiceName<Service>): Service => {
@@ -60,13 +44,12 @@ export function makeApi(project: () => Project, services: Record<string, object>
       },
       find: () => undefined,
     },
-    messages: { send: () => undefined, on: () => undefined },
+    messages: { send: () => undefined, on: () => () => undefined },
     settings: { read: (setting) => setting.default, change: () => undefined },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,
     notify: () => undefined,
     program: { read: project, apply: () => undefined, findSlotValues: () => [] },
-    blocks: NO_BLOCKS,
     engine: {
       trigger: () => undefined,
       holdRunUntil: (ready) => ready.then(() => undefined),
@@ -77,13 +60,10 @@ export function makeApi(project: () => Project, services: Record<string, object>
       record: () => undefined,
     },
     time: STILL_TIME,
-    tools: NO_TOOLS,
     assets: {
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),
     },
-    files: NO_FILES,
-    server: { address: () => null },
   };
 }
 

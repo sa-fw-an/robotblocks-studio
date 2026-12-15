@@ -36,7 +36,6 @@ The parts, each in its own file:
 - `saved-grid.ts`: the grid the tool window keeps, and reading it back;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
-- `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service). Pitch rows play on the instrument of the first `music.set-instrument` in the tool block's mouth, or the electronic synth without one;
 - `export-grid.ts`: the grid as a small web page;
 - `tools/`: the window's view; the arrow keys move the focus with `cellAfterKey` from `@rbs/plugin-api`.

@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -64,37 +65,15 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
   const happened: string[] = [];
   const music = makeFakeMusic(happened);
   const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     // The fake hands out its one service whatever type the block asks for.
     service: () => music as never,
     runMouth: makeFakeRunMouth(happened, mouthSignal),
     fail(code, params) {
       throw new FakeFailure(code, params);
     },
-    value: notInThisFake,
-    wait: notInThisFake,
-    waitUntil: notInThisFake,
-    waitUntilTrue: notInThisFake,
-    waitForThreads: notInThisFake,
-    now: notInThisFake,
-    random: notInThisFake,
     thread: { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' },
     block: 'block1',
-    memory: notInThisFake,
-    sharedMemory: notInThisFake,
-    memoryOf: notInThisFake,
-    listThreads: notInThisFake,
-    setting: notInThisFake,
-    send: notInThisFake,
-    sendFrom: notInThisFake,
-    trigger: notInThisFake,
-    findStacks: notInThisFake,
-    runStack: notInThisFake,
-    isLastBlockOf: notInThisFake,
-    stackDepth: 0,
-    startThread: notInThisFake,
-    stopThread: notInThisFake,
-    program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },
-    pause: notInThisFake,
   };
   return { ctx, happened };
 }

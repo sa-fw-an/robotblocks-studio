@@ -53,7 +53,7 @@ test('Condensed puts every pitched part on one grand staff', async () => {
 test('clicking a head in Condensed shows its block', async () => {
   const shown: string[] = [];
   const liveScore = await showLiveScore((base) => {
-    base.showBlock = (id) => shown.push(id);
+    base.tools.showBlock = (id) => shown.push(id);
   });
   await liveScore.send(...TWO_PARTS);
   showCondensed();

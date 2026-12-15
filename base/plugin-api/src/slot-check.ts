@@ -1,15 +1,7 @@
 import { readFraction } from './fraction';
-import { isPlainObject } from './plain-value';
 import type { ProjectSlotValue } from './project';
+import { assetIdOf, pluggedBlockId } from './slot-ids';
 import type { SlotDefinition } from './slots';
-
-function isPluggedBlock(value: ProjectSlotValue): boolean {
-  return isPlainObject(value) && 'block' in value && typeof value.block === 'string';
-}
-
-function isSavedFile(value: ProjectSlotValue): boolean {
-  return isPlainObject(value) && 'asset' in value && typeof value.asset === 'string';
-}
 
 function isAllowedOption(slot: SlotDefinition, value: ProjectSlotValue): boolean {
   if (typeof value !== 'string') return false;
@@ -24,7 +16,7 @@ const VALUE_CHECKS: Record<string, (value: ProjectSlotValue) => boolean> = {
   text: (value) => typeof value === 'string',
   name: (value) => typeof value === 'string',
   'yes-no': (value) => typeof value === 'boolean',
-  file: isSavedFile,
+  file: (value) => assetIdOf(value) !== undefined,
 };
 
 /** Whether one value has the kind its slot type holds, as opening a project file checks. A plugged block always fits; an empty slot, `null`, fits when `canBeEmpty`. Rules like `min` are not checked. */
@@ -33,7 +25,7 @@ export function fitsSlotValue(
   value: ProjectSlotValue,
   canBeEmpty: boolean,
 ): boolean {
-  if (isPluggedBlock(value)) return true;
+  if (pluggedBlockId(value) !== undefined) return true;
   if (value === null && canBeEmpty) return true;
   if (slot.type === 'dropdown') return isAllowedOption(slot, value);
   const check = VALUE_CHECKS[slot.type];

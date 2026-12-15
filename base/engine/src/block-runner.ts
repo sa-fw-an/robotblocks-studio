@@ -1,4 +1,4 @@
-import { isList, listChain, START_MOUTH } from '@rbs/plugin-api';
+import { isList, listChain, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -13,7 +13,6 @@ import type {
   SlotDefinition,
   Value,
 } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';

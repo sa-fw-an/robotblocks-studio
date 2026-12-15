@@ -43,7 +43,7 @@ import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
 import { turtleService } from './turtle-service';
 
-// `stop` is handed no api, so this is its only way to reach what `start` began.
+// Only `start` gets these back from the services, so they are kept here for `stop`.
 let stopHearingNotes: (() => void) | undefined;
 let stopHearingNoteTimes: (() => void) | undefined;
 let stopHearingClicks: (() => void) | undefined;

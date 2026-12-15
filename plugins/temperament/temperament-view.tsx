@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, semitonesOfBase } from './base-pitch';
@@ -8,7 +9,6 @@ import { OctaveForm } from './octave-form';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
-import { useProjectChanges } from './project-changes';
 import { ScalaButtons } from './scala-buttons';
 import { TemperamentCircle } from './temperament-circle';
 import { CUSTOM_TEMPERAMENT, octaveOf, stepsOf } from './temperament-steps';
@@ -159,7 +159,7 @@ function CustomButtons(props: CustomButtonsProps & { shown: ShownTemperament }):
 
 /** The Temperament tool: see, hear and change each step of a tuning, then write it as a `set-temperament` block. */
 export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
-  useProjectChanges();
+  useRedrawOnProjectChange(api);
   const [choice, setChoice] = useState(() => readSetupTemperament(api, toolWindow.openedFrom));
   const [pickedStep, setPickedStep] = useState<number | undefined>(undefined);
   const tuning = api.services.get<MusicTuningService>('music.tuning');

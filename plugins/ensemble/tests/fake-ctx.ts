@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -150,8 +151,8 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
     shared.set(definition, made);
     return made;
   };
-  // The fake fills only the parts ensemble's blocks use, so it is cast to a whole BlockCtx.
   return {
+    ...makeCtxStandIns(),
     ...threadParts(world),
     // Each block names the memory and service types it wants; the fake hands out plain objects.
     sharedMemory: (definition) => sharedMemoryIn(definition) as never,
@@ -162,13 +163,13 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
     thread: { id: 1, name: 'me', stack: 's1', home: 's1' },
     block: 'block1',
     program: {
+      ...makeCtxStandIns().program,
       read: () => world.project,
       apply: (step) => {
         world.applied.push(step);
       },
-      findSlotValues: () => notInThisFake('slot values'),
     },
-  } as BlockCtx;
+  };
 }
 
 /** A fake world for the thread of stack `s1`, with these start stacks by name. */

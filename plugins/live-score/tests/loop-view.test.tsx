@@ -40,7 +40,7 @@ async function showRepeat() {
   });
   const liveScore = await showLiveScore((base) => {
     base.program = program;
-    base.showBlock = (id) => shown.push(id);
+    base.tools.showBlock = (id) => shown.push(id);
   });
   await liveScore.send(
     ...[0, 0.5, 1].flatMap((start, index) => [passStarted(index + 1, start), notePlayed(start)]),

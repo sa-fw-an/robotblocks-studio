@@ -168,8 +168,9 @@ function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
   const stopped = started.splice(0).reverse();
   for (const plugin of stopped) {
     const name = plugin.info.name;
+    const api = state.apis.get(name);
     try {
-      plugin.contents.stop?.();
+      if (api !== undefined) plugin.contents.stop?.(api);
     } catch (error) {
       // It counts as stopped anyway, so the error is only reported.
       state.reportError(new Error(`${name} failed to stop`, { cause: error }));

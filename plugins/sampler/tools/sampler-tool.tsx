@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import type { SoundService } from '../../sound/services';
 import { centerHz } from '../center-pitch';
@@ -6,7 +7,6 @@ import { readSample } from '../read-samples';
 import type { Sample } from '../read-samples';
 import { registerSamples } from '../register-samples';
 import { addSamplerStep, findSampleBlock } from '../sampler-edits';
-import { useRedrawOnChange } from '../view-redraw';
 import { RecordButtons } from './record-buttons';
 import { FileField, NameField, PitchFields } from './sample-controls';
 import type { ControlProps } from './sample-controls';
@@ -76,7 +76,7 @@ function PreviewButtons({ api, sample }: ControlProps): ReactNode {
 
 /** The Sampler tool: upload or record a sound, set the pitch it was recorded at, and play it as an instrument. */
 export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
-  useRedrawOnChange();
+  useRedrawOnProjectChange(api);
   const project = api.program.read();
   const top = pickSampler(project, toolWindow.openedFrom);
   if (top === undefined) return <NoSampler api={api} />;

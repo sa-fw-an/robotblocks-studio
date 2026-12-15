@@ -24,7 +24,7 @@ import memory from './memory';
 import { listenOutside } from './outside-events';
 import { dropQuestions, findSensorState, startSensorState } from './sensor-state';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made.
+// Only `start` gets this back from `listenOutside`, so it is kept here for `stop`.
 let stopListening: (() => void) | undefined;
 
 export default definePlugin({

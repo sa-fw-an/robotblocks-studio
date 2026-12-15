@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -57,16 +57,7 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
-};
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 const PROJECT: Project = {
   format: 1,
@@ -90,8 +81,8 @@ async function showSavePoints() {
   base.announce = () => undefined;
   base.notify = () => undefined;
   base.program = { ...base.program, read: () => PROJECT, apply: (step) => applied.push(step) };
-  base.saveFile = () => Promise.resolve(SAVE_FILE);
-  base.readFile = () => Promise.resolve({ project: PROJECT });
+  base.files.saveFile = () => Promise.resolve(SAVE_FILE);
+  base.files.readFile = () => Promise.resolve({ project: PROJECT });
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],

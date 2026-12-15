@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -43,12 +44,9 @@ function makeProject(blocks: Record<string, ProjectBlock>, tops: string[]): Proj
   };
 }
 
-function notInThisFake(what: string): never {
-  throw new Error(`The fake ctx has no ${what}`);
-}
-
 function makeCtx(world: FakeWorld): BlockCtx {
-  const parts: Partial<BlockCtx> = {
+  return {
+    ...makeCtxStandIns(),
     thread: { id: 1, name: '', stack: 's1', home: 's1' },
     block: 'block1',
     now: () => world.now,
@@ -65,21 +63,18 @@ function makeCtx(world: FakeWorld): BlockCtx {
       return undefined;
     },
     isLastBlockOf: () => false,
-    stackDepth: 0,
     startThread: (top) => {
       world.started.push(top);
       return 2;
     },
     program: {
+      ...makeCtxStandIns().program,
       read: () => world.project,
       apply: (step) => {
         world.applied.push(step);
       },
-      findSlotValues: () => notInThisFake('slot values'),
     },
   };
-  // The blocks under test use only these parts; any other part would be a missing fake.
-  return parts as BlockCtx;
 }
 
 /** A fake world whose project holds these blocks, with these stack tops in this order. */

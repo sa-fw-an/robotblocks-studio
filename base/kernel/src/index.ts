@@ -1,4 +1,9 @@
-export { makeBaseStandIns } from './base-stand-ins';
+export {
+  makeApiStandIns,
+  makeBaseStandIns,
+  makeCtxStandIns,
+  makeToolWindowStandIn,
+} from './base-stand-ins';
 export type { TurnedOff } from './load-order';
 export { checkCanSend } from './make-api';
 export type { BaseParts, WindowNotification } from './make-api';

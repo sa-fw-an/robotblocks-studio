@@ -2,7 +2,6 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
-import { countProjectChange } from '../project-changes';
 import { G_MAJOR_KEY } from './pitches-stand-in';
 import { JUST_C4_HZ, showTemperament } from './show-temperament';
 
@@ -232,13 +231,20 @@ test('Remove step takes the picked step out, in one edit step', async () => {
   expect(record.custom).toEqual(['1/1', '5/4']);
 });
 
+// Messages arrive just after the step that sent them, so the tool draws again a moment later.
+async function hearProjectChange(): Promise<void> {
+  await act(() => Promise.resolve());
+}
+
 test('an undo in the App shows the custom temperament as it was', async () => {
   const record = await showTemperament();
   choose('custom');
   type('Ratio of step 2', '6/5');
+  await hearProjectChange();
 
   record.custom = ['1/1', '9/8', '5/4'];
-  act(countProjectChange);
+  record.tellProjectChanged();
+  await hearProjectChange();
 
   expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
 });
