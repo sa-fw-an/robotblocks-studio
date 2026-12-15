@@ -78,3 +78,10 @@ test('setting the shell hue shows the picture with the nearest shell colour', ()
 
   expect(lastSpriteOn(run.stage)?.image).toBe(turtlePicture(7));
 });
+
+test("the turtle service names a stack's turtle sprite, and finds the stack again from it", () => {
+  const id = turtleService.spriteId('s1');
+
+  expect(turtleService.stackOfSprite(id)).toBe('s1');
+  expect(turtleService.stackOfSprite('media.s1.1')).toBeUndefined();
+});
