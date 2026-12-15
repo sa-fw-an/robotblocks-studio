@@ -60,7 +60,12 @@ const LOGIC: BlockDefinition[] = [
   value('get', BOX),
   value('number', { value: { type: 'number', default: 100 } }, true),
   value('plus', twoSlots('anything', 1)),
+  value('minus', twoSlots('number', 0)),
+  value('times', twoSlots('number', 0)),
   value('less', twoSlots('number', 0)),
+  value('equal', twoSlots('anything', 0)),
+  value('and', twoSlots('yes-no', false)),
+  value('or', twoSlots('yes-no', false)),
   value('not', { value: { type: 'yes-no', default: false } }),
   value('random', { from: { type: 'number', default: 1 }, to: { type: 'number', default: 10 } }),
 ];

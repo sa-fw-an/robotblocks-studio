@@ -42,3 +42,9 @@ test('a search keeps only the examples that hold it, in any case', () => {
     { plugin: 'turtle', examples: ['await mouse.penUp();'] },
   ]);
 });
+
+test('a block written as a sign shows its sign', () => {
+  const logic = listExamples(SHAPES, '').find((group) => group.plugin === 'logic');
+
+  expect(logic?.examples).toEqual(expect.arrayContaining(['1 + 1', '0 < 0', '!false']));
+});
