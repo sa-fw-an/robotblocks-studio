@@ -12,7 +12,8 @@
   "cancel": "Cancel",
   "madeBlocks": "The blocks now match the code.",
   "steps": {
-    "makeBlocks": "Make blocks from code"
+    "makeBlocks": "Make blocks from code",
+    "put": "Put code in the project"
   },
   "problems": {
     "cantShow": "Line {line} stands for a block the code view can't show. Delete that line, or keep working with the blocks.",

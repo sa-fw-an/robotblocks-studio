@@ -80,3 +80,4 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **owner key** | The secret Planet gives back when you publish. Only it can update or delete that project. | password, token |
 | **remix** | A changed copy of someone's shared project, published as a new project that records where it came from. | fork |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
+| **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
