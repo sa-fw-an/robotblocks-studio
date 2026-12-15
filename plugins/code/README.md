@@ -28,6 +28,13 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Lines are coloured by a small reader that splits the code into words and signs
   (`code-tokens.ts`).
 
+## How to write it
+
+**How to write it**, under the code, lists one example for every block the code knows, grouped
+by the plugin that owns the block, like `await mouse.forward(100);` (`list-examples.ts`). It is
+built from the code shapes with their defaults (`write-example.ts`), so a new shape shows up by
+itself. The search box keeps only the examples that hold the typed words.
+
 ## Save as a file
 
 **Settings › Export… › JavaScript code** saves the code the tool shows as `<project title>.js`.

@@ -5,6 +5,7 @@ import './code.css';
 import { joinCode } from '../write-code';
 import { CodeEditor } from './code-editor';
 import { CodeLines } from './code-lines';
+import { HowToWrite } from './how-to-write';
 import { useCodeLines } from './use-code-lines';
 
 function copyCode(api: PluginApi, code: string): void {
@@ -54,6 +55,7 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
     return (
       <div className="rbs-tool-stack code-tool">
         <CodeEditor api={api} toolWindow={toolWindow} code={code} tops={tops} close={close} />
+        <HowToWrite api={api} />
       </div>
     );
   }
@@ -65,6 +67,7 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
       ) : (
         <CodeLines api={api} lines={lines} />
       )}
+      <HowToWrite api={api} />
     </div>
   );
 }
