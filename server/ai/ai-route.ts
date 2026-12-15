@@ -15,13 +15,15 @@ type ToolReply = Reply | { problem: string };
 export type AiTool = {
   toRequest(body: JsonValue | undefined): ModelRequest | undefined;
   toReply(text: string): ToolReply;
+  // The reply for words still wrong after asking again, when the app can show them anyway; without it, the problem.
+  toReplyAnyway?(text: string): Reply;
 };
 
 const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
 
 // The model's first answer, then what is wrong with it, so the next answer can fix it.
 function askAgain(request: ModelRequest, text: string, problem: string): ModelRequest {
-  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed.`;
+  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed. Answer as if for the first time: the learner sees only this answer.`;
   return {
     ...request,
     messages: [...request.messages, { role: 'assistant', text }, { role: 'user', text: fixIt }],
@@ -48,11 +50,12 @@ async function askForReply(config: AiConfig, request: ModelRequest, tool: AiTool
   const reply = tool.toReply(first);
   if (!('problem' in reply)) return reply;
   const second = await askForText(config, askAgain(request, first, reply.problem));
-  if (typeof second !== 'string') return second;
+  // When asking again fails, like a busy provider, the first words are still better than none.
+  if (typeof second !== 'string') return tool.toReplyAnyway?.(first) ?? second;
   const secondReply = tool.toReply(second);
   if (!('problem' in secondReply)) return secondReply;
   writeProblem('bad-answer', secondReply.problem);
-  return BAD_ANSWER;
+  return tool.toReplyAnyway?.(second) ?? BAD_ANSWER;
 }
 
 /** The route of one AI tool: it checks the caller's limit and the body, asks the model, and replies.

@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import { fieldOf } from '../json.ts';
 import type { AiConfig } from './ai-config.ts';
 import { anthropicCall, isAnthropicCutShort, readAnthropicText } from './anthropic-style.ts';
@@ -6,6 +7,11 @@ import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts'
 
 // A model on a laptop, like one in Ollama, can take this long for a short answer.
 const MODEL_WAIT_MS = 60_000;
+
+// A free tier that is busy for this minute often says when to come back. A short wait is asked once
+// more, so the app's second ask, like a fix for a program it can't read, still gets an answer.
+const MOST_BUSY_WAIT_SECONDS = 40;
+const TOO_MANY_REQUESTS = 429;
 
 // The error codes and types that mean the account has no credit or quota left: OpenAI's codes,
 // and Anthropic's type. Asking again never helps with these.
@@ -50,6 +56,25 @@ async function send(call: ProviderCall): Promise<Response | undefined> {
   }
 }
 
+// The seconds a busy provider asks to wait (the Retry-After header), or undefined when it says none,
+// or a wait too long to keep the app waiting.
+function busyWaitSeconds(response: Response): number | undefined {
+  if (response.status !== TOO_MANY_REQUESTS) return undefined;
+  const seconds = Number(response.headers.get('retry-after') ?? '');
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > MOST_BUSY_WAIT_SECONDS)
+    return undefined;
+  return seconds;
+}
+
+// Sends the call, and once more after the wait a busy provider asks for, if it is short.
+async function sendWaitingIfBusy(call: ProviderCall): Promise<Response | undefined> {
+  const response = await send(call);
+  const seconds = response === undefined ? undefined : busyWaitSeconds(response);
+  if (seconds === undefined) return response;
+  await wait(seconds * 1_000);
+  return send(call);
+}
+
 async function readAnswer(response: Response): Promise<unknown> {
   try {
     return await response.json();
@@ -62,7 +87,7 @@ async function readAnswer(response: Response): Promise<unknown> {
 /** Asks the configured model, in its provider's style, and gives its answer as text, or why there is none. */
 export async function askModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
   const isAnthropic = config.style === 'anthropic';
-  const response = await send(
+  const response = await sendWaitingIfBusy(
     isAnthropic ? anthropicCall(config, request) : openAiCall(config, request),
   );
   if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
