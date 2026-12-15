@@ -23,7 +23,7 @@ test('the Code tool shows the blocks as code, makes edited code into blocks, and
 
   await tool.getByRole('button', { name: 'Edit code' }).click();
   await tool.getByRole('textbox', { name: 'Code to make into blocks' }).fill(SQUARE);
-  await tool.getByRole('button', { name: 'Make blocks' }).click();
+  await tool.getByRole('button', { name: 'Make blocks', exact: true }).click();
   await expect(workspaceBlocks(page)).toHaveCount(4);
   await expect(tool.getByRole('listbox', { name: 'Code, one line per block' })).toContainText(
     'for (let i = 0; i < 4; i++) {',
@@ -43,7 +43,7 @@ test('code outside what the Code tool reads shows the line of the problem and ch
   await tool
     .getByRole('textbox', { name: 'Code to make into blocks' })
     .fill('async function stack1(mouse) {\n  alert(1);\n}');
-  await tool.getByRole('button', { name: 'Make blocks' }).click();
+  await tool.getByRole('button', { name: 'Make blocks', exact: true }).click();
 
   await expect(tool.getByRole('alert')).toHaveText('Line 2: the code view expected “mouse” here.');
   await expect(workspaceBlocks(page)).toHaveCount(2);
