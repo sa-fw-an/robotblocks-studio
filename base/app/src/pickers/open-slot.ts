@@ -1,4 +1,5 @@
 import type { Registry } from '@rbs/kernel';
+import { isList, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   PlainValue,
   Project,
@@ -60,8 +61,7 @@ function quickPicksFor(project: Project, registry: Registry, slot: SlotDefinitio
 
 // A slot holding a Value block has no picker, and a slot that grows holds a list.
 function isPickable(value: ProjectSlotValue): boolean {
-  if (Array.isArray(value)) return false;
-  return typeof value !== 'object' || value === null || !('block' in value);
+  return !isList(value) && pluggedBlockId(value) === undefined;
 }
 
 /** Finds what a picker needs for one slot, or undefined when the block, its kind or the slot is gone. */

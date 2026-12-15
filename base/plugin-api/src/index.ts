@@ -92,6 +92,7 @@ export type { ServerApi } from './server';
 export type { ServiceName, ServicesApi } from './services';
 export type { SettingDefinition, SettingsApi } from './settings';
 export type { SettingsActionDefinition } from './settings-actions';
+export { assetIdOf, pluggedBlockId } from './slot-ids';
 export type {
   AnySlotValues,
   BaseSlotValues,

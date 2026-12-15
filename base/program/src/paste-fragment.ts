@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { assetIdOf, isList, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   Change,
   EditStep,
@@ -11,8 +11,7 @@ import type {
 } from '@rbs/plugin-api';
 import { adjustIncoming } from './adjust-incoming';
 import { sortedBlocks } from './block-order';
-import { assetIdOf, FRAGMENT_MARKER } from './copy-blocks';
-import { pluggedBlockId } from './links';
+import { FRAGMENT_MARKER } from './copy-blocks';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
