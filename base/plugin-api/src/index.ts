@@ -36,6 +36,7 @@ export { definePlugin } from './define-plugin';
 export { DialogBox } from './dialog-box';
 export type { DialogBoxProps, DialogButton } from './dialog-box';
 export { downloadFile } from './download-file';
+export { pluginOfName } from './full-name';
 export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';

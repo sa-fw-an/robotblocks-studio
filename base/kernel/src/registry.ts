@@ -1,3 +1,4 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockMenuItemDefinition,
@@ -75,7 +76,7 @@ function addColors(registry: Registry, plugin: string, contents: PluginContents)
 /** Throws if a block sits in another plugin's palette, like `tools.tools`, without that plugin in its needs. */
 export function checkBlockPalettes(info: PluginInfo, contents: PluginContents): void {
   for (const block of contents.blocks ?? []) {
-    const owner = block.palette.includes('.') ? (block.palette.split('.')[0] ?? '') : info.name;
+    const owner = block.palette.includes('.') ? pluginOfName(block.palette) : info.name;
     if (owner === info.name || info.needs.includes(owner)) continue;
     throw new Error(
       `${info.name}.${block.name} sits in ${block.palette}, but ${owner} is not in its needs`,
@@ -96,7 +97,7 @@ export function checkTemplates(info: PluginInfo, contents: PluginContents): void
     const palette = template.palette.includes('.') ? template.palette : info.name;
     const blockNames = listTemplateBlocks(template.block).map((block) => block.name);
     for (const name of [palette, ...blockNames]) {
-      const owner = name.split('.')[0] ?? '';
+      const owner = pluginOfName(name);
       if (owner === info.name || info.needs.includes(owner)) continue;
       throw new Error(
         `${info.name}.${template.name} uses ${name}, but ${owner} is not in its needs`,
