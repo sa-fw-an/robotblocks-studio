@@ -46,7 +46,7 @@ says the AI is busy and to try again in a minute.
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 60
-  seconds, and gives the model's words, or a safe word for the problem: `bad-key`,
+  seconds (the app waits 130, enough for two asks: change both together), and gives the model's words, or a safe word for the problem: `bad-key`,
   `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long` or
   `no-credit`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
