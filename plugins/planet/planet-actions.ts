@@ -30,7 +30,7 @@ export async function makeEntry(api: PluginApi, form: PublishForm): Promise<Entr
   };
 }
 
-/** Opens a shared project the way Open a file… does, so it is checked and upgraded. Gives back a problem key, or undefined. */
+/** Opens a shared project the way Open a file… does, so it is checked and upgraded. Gives back undefined once it opened, or the text key that says why not. */
 export async function openShared(
   api: PluginApi,
   address: string,
@@ -38,6 +38,9 @@ export async function openShared(
 ): Promise<string | undefined> {
   const file = await fetchSaveFile(address, project.id);
   if (!file.isOk) return file.problem;
-  await api.files.openProject({ bytes: base64ToBytes(file.value), title: project.title });
-  return undefined;
+  const isOpened = await api.files.openProject({
+    bytes: base64ToBytes(file.value),
+    title: project.title,
+  });
+  return isOpened ? undefined : 'done.notOpened';
 }
