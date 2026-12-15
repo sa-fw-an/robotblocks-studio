@@ -1,4 +1,4 @@
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { CardCorner } from './CardCorner';
 import type { CardPlace } from './card-place';
@@ -35,21 +35,15 @@ function cardStyle(ratio: number, place: CardPlace | undefined): CardStyle {
 
 type StageBodyProps = {
   chosen: PlacedPiece;
-  tabId: string | undefined;
   isHidden: boolean;
   parts: PieceParts;
 };
 
 // The piece stays on the page while the card is hidden, so its drawing is kept.
-function StageBody({ chosen, tabId, isHidden, parts }: StageBodyProps): ReactNode {
+function StageBody({ chosen, isHidden, parts }: StageBodyProps): ReactNode {
   return (
     <div className="rbs-stage-body" hidden={isHidden}>
-      <div
-        className="rbs-stage-frame"
-        data-rbs-target={chosen.fullName}
-        role={tabId === undefined ? undefined : 'tabpanel'}
-        aria-labelledby={tabId}
-      >
+      <div className="rbs-stage-frame" data-rbs-target={chosen.fullName}>
         <PieceView placed={chosen} parts={parts} />
       </div>
     </div>
@@ -69,7 +63,6 @@ function useStageFit(ratio: number) {
 
 type ShownCardProps = StageCardProps & {
   chosen: PlacedPiece;
-  choose: (placed: PlacedPiece) => void;
   memory: StageCardMemory;
   remember: (next: StageCardMemory) => void;
   // Docked on a portrait tablet, or filling the Stage tab on a phone: it can't move.
@@ -79,8 +72,7 @@ type ShownCardProps = StageCardProps & {
 };
 
 function ShownCard(props: ShownCardProps): ReactNode {
-  const { pieces, chosen, parts, memory, remember } = props;
-  const idStart = useId();
+  const { chosen, parts, memory, remember } = props;
   const [card, setCard] = useState<HTMLElement | null>(null);
   const ratio = chosen.piece.aspectRatio ?? DEFAULT_STAGE_RATIO;
   const moves = useCardMoves({
@@ -108,35 +100,25 @@ function ShownCard(props: ShownCardProps): ReactNode {
       style={cardStyle(ratio, isMovable ? moves.shownPlace : undefined)}
       onKeyDown={modes.leaveOnEscape}
     >
-      <StageHeader {...props} idStart={idStart} isMovable={isMovable} moves={moves} modes={modes} />
-      <StageBody
-        chosen={chosen}
-        tabId={pieces.length > 1 ? `${idStart}-${chosen.fullName}` : undefined}
-        isHidden={memory.mode === 'hidden'}
-        parts={parts}
-      />
+      <StageHeader {...props} isMovable={isMovable} moves={moves} modes={modes} />
+      <StageBody chosen={chosen} isHidden={memory.mode === 'hidden'} parts={parts} />
       {isMovable && <CardCorner moves={moves} />}
     </section>
   );
 }
 
-/** The stage card: the stage pieces in a card over the workspace that moves, resizes, goes full screen or hides. */
+/** The stage card: the stage piece in a card over the workspace that moves, resizes, goes full screen or hides. */
 export function StageCard(props: StageCardProps): ReactNode {
   const size = useLayoutSize();
   const isDocked = useMediaQuery(DOCKED_QUERY);
   const [memory, remember] = useStageMemory(props.userSettings, size);
-  // The lowest order is the first tab and the default one.
-  const [chosenName, setChosenName] = useState(props.pieces[0]?.fullName);
-  const chosen = props.pieces.find((placed) => placed.fullName === chosenName) ?? props.pieces[0];
-  // With no stage piece the card is not shown.
+  // The stage piece with the lowest order shows. With no stage piece the card is not shown.
+  const chosen = props.pieces[0];
   if (chosen === undefined) return null;
   return (
     <ShownCard
       {...props}
       chosen={chosen}
-      choose={(placed) => {
-        setChosenName(placed.fullName);
-      }}
       memory={memory}
       remember={remember}
       isFixed={isDocked || size === 'phone'}

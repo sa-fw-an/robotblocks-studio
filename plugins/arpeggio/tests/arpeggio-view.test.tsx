@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { ProjectSlotValue } from '@rbs/plugin-api';
-import type { FoundBlock, NewBlock } from '../../tools/services';
+import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock } from '../../tools/services';
 import { movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showArpeggio, TEMPO } from './show-arpeggio';
 
@@ -167,4 +167,15 @@ test('kept marks are not used once the tool block has another number of steps', 
   await showArpeggio([], 6, record.kept.at(-1));
 
   expect(isMarked(2, 7)).toBe(false);
+});
+
+test('Home and End move to the first and last step of the row', async () => {
+  await showArpeggio([], 4);
+  const start = cell(1, 0);
+  start.focus();
+
+  fireEvent.keyDown(start, { key: 'End' });
+  expect(document.activeElement).toBe(cell(4, 0));
+  fireEvent.keyDown(cell(4, 0), { key: 'Home' });
+  expect(document.activeElement).toBe(cell(1, 0));
 });

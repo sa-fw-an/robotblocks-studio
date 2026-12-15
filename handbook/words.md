@@ -39,7 +39,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **message** | A note that something happened, like `logic.printed`. | event, signal |
 | **`api`** | The object a plugin gets in `start`. Its only way to reach the base. | context |
 | **`ctx`** | The object a block's `run` gets. | context |
-| **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `threadEnded`, `stopped`. | callbacks |
+| **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
 | **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |

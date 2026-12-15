@@ -16,8 +16,9 @@ export type Change =
       kind: 'setSlot';
       id: BlockId;
       slot: string;
-      before: ProjectSlotValue;
-      after: ProjectSlotValue;
+      // Undefined means the slot has no saved value, so the block shows its default.
+      before?: ProjectSlotValue;
+      after?: ProjectSlotValue;
     }
   // Folds a block with a mouth to its top row, or unfolds it. A saved block leaves `collapsed` out when false.
   | { kind: 'setCollapsed'; id: BlockId; before: boolean; after: boolean }

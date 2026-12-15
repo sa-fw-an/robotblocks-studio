@@ -3,9 +3,6 @@ import type { PlacedPiece } from './piece-order';
 import { choosePiecesToMove } from './toolbar-fit';
 import type { ToolbarPieceRoom, ToolbarRoom } from './toolbar-fit';
 
-/** The plugin pieces on each side of the toolbar, in order. */
-type ToolbarPieces = { start: PlacedPiece[]; end: PlacedPiece[] };
-
 /** The `data-rbs-target` of the More button, which the measuring leaves out: the fitting adds it. */
 const MORE_TARGET = 'base.more';
 
@@ -55,23 +52,17 @@ function movableOf(pieces: PlacedPiece[]): PlacedPiece[] {
   return pieces.filter((placed) => placed.piece.act !== undefined);
 }
 
-type SidePiece = { placed: PlacedPiece; side: ToolbarPieceRoom['side'] };
-
 // A moved piece's button is hidden, so it keeps the width it had when it was last shown.
 function measurePieces(
   header: HTMLElement,
-  pieces: ToolbarPieces,
+  pieces: PlacedPiece[],
   widths: Map<string, number>,
 ): ToolbarPieceRoom[] {
-  const sides = [
-    ...movableOf(pieces.start).map((placed): SidePiece => ({ placed, side: 'start' })),
-    ...movableOf(pieces.end).map((placed): SidePiece => ({ placed, side: 'end' })),
-  ];
-  return sides.map(({ placed, side }) => {
+  return movableOf(pieces).map((placed) => {
     const { fullName } = placed;
     const item = header.querySelector<HTMLElement>(`[data-rbs-target="${fullName}"]`);
     if (item !== null && !item.hasAttribute('data-moved')) widths.set(fullName, item.offsetWidth);
-    return { fullName, order: placed.piece.order, side, width: widths.get(fullName) ?? 0 };
+    return { fullName, order: placed.piece.order, width: widths.get(fullName) ?? 0 };
   });
 }
 
@@ -80,7 +71,7 @@ function isSameList(first: string[], second: string[]): boolean {
 }
 
 /** Which plugin pieces don't fit in the toolbar and move into More. It decides again when the toolbar changes size. */
-export function usePiecesToMove(header: HTMLElement | null, pieces: ToolbarPieces): string[] {
+export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[]): string[] {
   const [moved, setMoved] = useState<string[]>([]);
   const [, setToolbarWidth] = useState(0);
   const widths = useRef(new Map<string, number>());

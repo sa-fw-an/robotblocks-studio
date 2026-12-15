@@ -1,7 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
-import { addActionStep } from './action-step';
 import colors from './colors';
-import { addStacksStep, addStackStep } from './new-stack';
+import { addActionStep, addStacksStep, addStackStep } from './new-stack';
 import type { ToolsService } from './services';
 import { listSetup } from './setup-blocks';
 

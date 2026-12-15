@@ -2,8 +2,8 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { isPlainObject } from '@rbs/plugin-api';
-import type { ProjectSlotValue } from '@rbs/plugin-api';
-import type { FoundBlock, NewBlock } from '../../tools/services';
+import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock } from '../../tools/services';
 import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showKeyboard } from './show-keyboard';
 

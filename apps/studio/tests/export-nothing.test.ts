@@ -27,3 +27,15 @@ test('a project that plays no sound makes no MIDI file and says why, once', asyn
 
   expect(base.notified).toEqual(['export-midi.nothingToSave']);
 });
+
+test.each(['export-musicxml.musicxml', 'export-abc.abc', 'export-lilypond.lilypond'])(
+  'a project that plays no sound makes no %s file and says why, once',
+  async (exporter) => {
+    const plugin = exporter.split('.')[0] ?? '';
+    const { base } = await startExportBase('silent.json', [plugin]);
+
+    expect(await exportOrNothing(base, exporter)).toBeUndefined();
+
+    expect(base.notified).toEqual(['score.nothingToSave']);
+  },
+);

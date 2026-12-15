@@ -101,7 +101,8 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
   turtle a thread drives, for `as-thread`), `writing` (the pen and font `write` uses, for media's
   `show`), `drawAfterMoves` (inside a note, keeps a drawing like `show`'s words to draw with the
   moves before it, as `write` does), `moveTo` another stack's turtle, and `setShellHue`
-  (the shell colour of the turtle's picture), and `picture` (the image the stage shows for a
+  (the shell colour of the turtle's picture), `spriteId` and `stackOfSprite` (a turtle's stage
+  sprite id, and back, for media's `costume` and the sensors' pointer Starts), and `picture` (the image the stage shows for a
   turtle number, so the welcome tour's turtle slide is the real turtle).
 
 ## Messages it sends

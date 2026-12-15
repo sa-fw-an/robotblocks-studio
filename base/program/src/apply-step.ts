@@ -1,13 +1,27 @@
 import type { Change, EditStep, Project } from '@rbs/plugin-api';
 import { applyChange } from './apply-change';
+import { checkBlockCount, countBlocks } from './block-limit';
 import { checkProjectRules } from './project-rules';
 import type { ProgramSetup } from './program-setup';
 import { isSameValue } from './same-value';
 
+// Copies only the outer lists. Each change swaps in its own copy of a block or stack it changes,
+// so the project before the step stays as it was and untouched blocks are shared, not copied.
+function copyOuterLists(project: Project): Project {
+  return {
+    ...project,
+    blocks: { ...project.blocks },
+    stacks: [...project.stacks],
+    pluginData: { ...project.pluginData },
+    assets: [...project.assets],
+  };
+}
+
 /** The project after one edit step. All or nothing: the changes go on a copy, used only if every rule still holds. */
 export function applyStep(project: Project, step: EditStep, setup: ProgramSetup): Project {
-  const copy = structuredClone(project);
+  const copy = copyOuterLists(project);
   for (const change of step.changes) applyChange(copy, change, setup);
+  if (step.changes.some((change) => change.kind === 'addBlock')) checkBlockCount(countBlocks(copy));
   checkProjectRules(copy, setup);
   return copy;
 }

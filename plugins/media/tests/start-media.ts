@@ -59,9 +59,20 @@ export type Happened = {
 /** The turtle plugin as media asks it: the stack a thread drives, where that turtle is, and how it writes. */
 type TurtleFacts = Pick<TurtleService, 'drivenStack' | 'read' | 'writing' | 'drawAfterMoves'>;
 
+/** A turtle plugin whose every turtle stands where `turtle` says, writing in black. */
+function turtleStandingAt(turtle: StageSprite): TurtleFacts & Pick<TurtleService, 'spriteId'> {
+  const pen = { color: { hue: 0, shade: 0, grey: 0 }, translucency: 0, size: 1 };
+  return {
+    drivenStack: (ctx) => ctx.thread.home,
+    read: () => ({ ...turtle.at, heading: turtle.heading, hue: 0 }),
+    writing: () => ({ pen, font: 'sans-serif' }),
+    drawAfterMoves: () => false,
+    spriteId: (stack) => `turtle.${stack}`,
+  };
+}
+
 function makeStandIns(
   happened: Happened,
-  turtle: StageSprite | undefined,
   isMusicSilent: boolean,
   turtleFacts: TurtleFacts | undefined,
 ): CatalogEntry[] {
@@ -83,7 +94,6 @@ function makeStandIns(
         api.services.provide('stage.sprites', {
           setCostume: (at: number, id: string, costume: unknown) =>
             happened.costumes.push({ at, id, costume }),
-          findSprite: (id: string) => (id === 'turtle.s1' ? turtle : undefined),
         });
       },
     }),
@@ -162,24 +172,30 @@ function makeHappened(): Happened {
 type MediaOptions = {
   assets?: ProjectAsset[];
   hasBytes?: boolean;
+  // The turtle plugin is on, with every turtle standing at this sprite, when this is given.
   turtle?: StageSprite;
   isSoundOn?: boolean;
   // Music is on only when this is given: whether music's Mute or Solo silences the thread.
   isMusicSilent?: boolean;
-  // The turtle plugin is on only when this is given.
+  // The turtle plugin is on, as these facts say, when this is given.
   turtleFacts?: TurtleFacts;
 };
+
+function turtleFactsOf(options: MediaOptions): TurtleFacts | undefined {
+  if (options.turtle === undefined) return options.turtleFacts;
+  return turtleStandingAt(options.turtle);
+}
 
 function chosenPlugins(options: MediaOptions): string[] {
   return [
     info.name,
     ...(options.isSoundOn === false ? [] : ['sound']),
     ...(options.isMusicSilent === undefined ? [] : ['music']),
-    ...(options.turtleFacts === undefined ? [] : ['turtle']),
+    ...(turtleFactsOf(options) === undefined ? [] : ['turtle']),
   ];
 }
 
-/** Starts media with stand-in stage and sound; the turtle `s1` stands where `turtle` says, if anywhere. */
+/** Starts media with stand-in stage and sound; each turtle stands where `turtle` says, if anywhere. */
 export async function startMedia(options: MediaOptions = {}) {
   const happened = makeHappened();
   const project = projectWith(options.assets ?? []);
@@ -188,12 +204,7 @@ export async function startMedia(options: MediaOptions = {}) {
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      ...makeStandIns(
-        happened,
-        options.turtle,
-        options.isMusicSilent === true,
-        options.turtleFacts,
-      ),
+      ...makeStandIns(happened, options.isMusicSilent === true, turtleFactsOf(options)),
     ],
     chosen: chosenPlugins(options),
     base: makeBase(happened, project, options.hasBytes ?? true, render),

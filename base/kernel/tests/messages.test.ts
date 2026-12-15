@@ -3,7 +3,7 @@ import type { PlainValue, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makePlugin, messagesDelivered, startTestPlugins } from './test-plugins';
 
-const bellPlugin = makePlugin('bell', { contents: { messages: ['rang'] } });
+const bellPlugin = makePlugin('bell', { contents: { messages: ['rang', 'chimed'] } });
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -183,4 +183,13 @@ test('a plugin stops hearing a message after it calls the function on gave back'
   await messagesDelivered();
 
   expect(heard).toEqual([1]);
+});
+
+test('a message nobody listens to is not copied or queued', async () => {
+  const { kernel } = await startBellAndListener();
+  const copy = vi.spyOn(globalThis, 'structuredClone');
+
+  kernel.apiFor('bell').messages.send('bell.chimed', 1);
+
+  expect(copy).not.toHaveBeenCalled();
 });

@@ -1,45 +1,41 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { SoundService } from '../sound/services';
 import type { Matrix } from './matrix-model';
-import { playDrum, playPitch } from './matrix-sounds';
+import { rowSteps } from './matrix-sounds';
 
-// Each row gets a second, and the drum plays a quarter of a second after the pitch.
-const ROW_MILLISECONDS = 1000;
-const DRUM_AFTER_MILLISECONDS = 250;
-
-/** Plays a row's pitch, then its drum a moment later, as clicking a cell does. A row with no drum stays quiet. */
-export function playRow(api: PluginApi, matrix: Matrix, row: number): () => void {
-  const pitch = matrix.pitches[row];
-  const drum = matrix.drumOfRow[row];
-  if (pitch === undefined || drum === undefined) return () => undefined;
-  playPitch(api, pitch);
-  const timer = setTimeout(() => {
-    playDrum(api, drum);
-  }, DRUM_AFTER_MILLISECONDS);
-  return () => {
-    clearTimeout(timer);
-  };
+function soundOf(api: PluginApi): SoundService {
+  return api.services.get<SoundService>('sound');
 }
 
-/** Play goes down the rows, a second each, on page timers (a preview, not program time). Gives the row playing now. */
+/** Plays a row's pitch, then its drum a moment later, as clicking a cell does. A row with no drum stays quiet. */
+export function playRow(api: PluginApi, matrix: Matrix, row: number): void {
+  soundOf(api).playPreview(rowSteps(api, matrix, row), () => undefined);
+}
+
+/** Play goes down the rows, a second each, as a preview on the sound clock. Gives the row playing now. */
 export function useMatrixPlayer(api: PluginApi, matrix: Matrix) {
   const [playingRow, setPlayingRow] = useState<number | undefined>(undefined);
-  useEffect(() => {
-    if (playingRow === undefined) return;
-    const stopRow = playRow(api, matrix, playingRow);
-    const isLastRow = playingRow + 1 >= matrix.pitches.length;
-    const timer = setTimeout(() => {
-      setPlayingRow(isLastRow ? undefined : playingRow + 1);
-    }, ROW_MILLISECONDS);
-    return () => {
-      stopRow();
-      clearTimeout(timer);
-    };
-  }, [api, matrix, playingRow]);
+  // The stop of the preview playing now. Stopping one that ended does nothing.
+  const stopPreview = useRef<() => void>(() => undefined);
+  const play = () => {
+    const stepsByRow = matrix.pitches.map((_pitch, row) => rowSteps(api, matrix, row));
+    const steps = stepsByRow.flat();
+    // A row with both a pitch and a drum is two steps; a quiet row is one.
+    const rowOfStep = stepsByRow.flatMap((stepsOfRow, row) => stepsOfRow.map(() => row));
+    stopPreview.current = soundOf(api).playPreview(steps, (step) => {
+      setPlayingRow(step === undefined ? undefined : rowOfStep[step]);
+    });
+  };
+  const stop = () => {
+    stopPreview.current();
+  };
+  useEffect(() => stop, []);
   return {
     playingRow,
     togglePlay: () => {
-      setPlayingRow(playingRow === undefined ? 0 : undefined);
+      if (playingRow === undefined) play();
+      else stop();
     },
   };
 }

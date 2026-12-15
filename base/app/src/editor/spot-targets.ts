@@ -1,23 +1,14 @@
-import type { BlockId, Position } from '@rbs/plugin-api';
+import type { Position } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
-import type { BlockBox, StackLayout } from './layout-types';
+import { findBox } from './find-box';
+import type { StackLayout } from './layout-types';
 
 /** A spot with where it is in the world, and which point of the moving blocks must come near it. */
 export type SpotTarget = { spot: Spot; point: Position; offset: Position };
 
-type FoundBox = { box: BlockBox; stack: StackLayout };
-
-function indexBoxes(layouts: readonly StackLayout[]): Map<BlockId, FoundBox> {
-  const found = new Map<BlockId, FoundBox>();
-  for (const stack of layouts) {
-    for (const box of stack.boxes) found.set(box.id, { box, stack });
-  }
-  return found;
-}
-
-function spotPoint(spot: Spot, boxes: Map<BlockId, FoundBox>): Position | undefined {
+function spotPoint(spot: Spot, layouts: readonly StackLayout[]): Position | undefined {
   if (spot.kind === 'newStack') return undefined;
-  const found = boxes.get(spot.kind === 'aboveStack' ? spot.top : spot.block);
+  const found = findBox(layouts, spot.kind === 'aboveStack' ? spot.top : spot.block);
   if (found === undefined) return undefined;
   const { box, stack } = found;
   if (spot.kind === 'aboveStack') return { x: stack.x, y: stack.y };
@@ -32,7 +23,7 @@ function spotPoint(spot: Spot, boxes: Map<BlockId, FoundBox>): Position | undefi
 /** Where one spot is in the world, for the keyboard's drop preview. A new stack is at its own place. */
 export function findSpotPoint(spot: Spot, layouts: readonly StackLayout[]): Position | undefined {
   if (spot.kind === 'newStack') return { x: spot.x, y: spot.y };
-  return spotPoint(spot, indexBoxes(layouts));
+  return spotPoint(spot, layouts);
 }
 
 // Above a stack, the bottom of the moving blocks meets it; a moving Start meets it with its mouth.
@@ -49,9 +40,8 @@ export function placeSpots(
   layouts: readonly StackLayout[],
   chunk: StackLayout,
 ): SpotTarget[] {
-  const boxes = indexBoxes(layouts);
   return spots.flatMap((spot) => {
-    const point = spotPoint(spot, boxes);
+    const point = spotPoint(spot, layouts);
     return point === undefined ? [] : [{ spot, point, offset: movingOffset(spot, chunk) }];
   });
 }

@@ -13,7 +13,7 @@ import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
 import { gridToSave, restoreGrid } from '../saved-grid';
-import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
+import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
@@ -63,7 +63,7 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
-  api.program.apply(makeSaveStep(project, spelled, actionWord, placeBeside(project, openedFrom)));
+  api.program.apply(makeSaveStep(project, spelled, actionWord, openedFrom));
   api.announce('tool.saved');
 }
 

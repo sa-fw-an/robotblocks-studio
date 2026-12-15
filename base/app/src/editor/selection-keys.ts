@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
-import { isTyping } from '../access/workspace-keys';
+import { isTyping } from '../window/window-keys';
 import type { BlockEditor } from './block-editor';
 import { listSelectedTops, selectAll } from './selection';
 import {

@@ -122,10 +122,9 @@ test('every error code the blocks use has English words, and no words are left u
   expect(findErrorCodes()).toEqual(Object.keys(english.errors).sort());
 });
 
-test('music sends notePlayed, tempoChanged, meterChanged and keyChanged, and adds the pitch and note-value types', () => {
+test('music sends notePlayed, tempoChanged, meterChanged and keyChanged, and adds the pitch and note-value slot types', () => {
   expect(main.messages).toEqual(['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged']);
   expect(main.slotTypes?.map((slotType) => slotType.name)).toEqual(['pitch', 'note-value']);
-  expect(main.valueTypes?.map((valueType) => valueType.name)).toEqual(['pitch']);
 });
 
 test('a new thread starts at the very start of the music, with no note being built', () => {

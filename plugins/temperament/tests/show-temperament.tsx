@@ -5,6 +5,7 @@ import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
   Change,
   EditStep,
+  NewBlock,
   PlainValue,
   PluginContents,
   Project,
@@ -12,7 +13,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { CustomTemperament, MusicKeyService, MusicTuningService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { TemperamentView } from '../temperament-view';
@@ -74,7 +75,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, _word, _blocks, label) => ({
+    addActionStep: (_project, _action, label) => ({
       label,
       source: 'tool',
       changes: [],

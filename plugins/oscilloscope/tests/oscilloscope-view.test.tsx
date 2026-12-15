@@ -13,6 +13,7 @@ import english from '../text/en.json' with { type: 'json' };
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
@@ -112,4 +113,31 @@ test('before any turtle sounds, the tool says how to see a wave', async () => {
 
   expect(screen.queryAllByRole('img')).toEqual([]);
   expect(screen.getByText(/Play the project to see a wave/)).toBeTruthy();
+});
+
+// A canvas that takes every drawing and shows nothing, as this page has no real canvas.
+const BLANK_CONTEXT = {
+  fillRect: () => undefined,
+  beginPath: () => undefined,
+  lineTo: () => undefined,
+  stroke: () => undefined,
+};
+
+test('paused, the tool draws the waves once on each zoom, reading the theme colours once for all', async () => {
+  vi.useFakeTimers();
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    BLANK_CONTEXT as unknown as CanvasRenderingContext2D,
+  );
+  await showOscilloscope([1, 3]);
+  waitFrames();
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  waitFrames();
+  // Finding a button reads styles too, so it is found before counting.
+  const zoomInButton = screen.getByRole('button', { name: 'Zoom in' });
+  const readStyle = vi.spyOn(window, 'getComputedStyle');
+
+  fireEvent.click(zoomInButton);
+  waitFrames();
+
+  expect(readStyle).toHaveBeenCalledTimes(1);
 });

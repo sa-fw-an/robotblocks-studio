@@ -2,9 +2,16 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
-import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
+import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { ArpeggioView } from '../arpeggio-view';
@@ -66,7 +73,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, word, blocks, label) => {
+    addActionStep: (_project, { word, blocks }, label) => {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);
@@ -85,6 +92,39 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
   };
 }
 
+// Like the real preview, each step sounds at its own time and plays its notes now (`playNow`), on page timers here.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  let milliseconds = 0;
+  const timers = steps.map((step, place) => {
+    const timer = setTimeout(() => {
+      record.played.push(...step.notes);
+      showStep(place);
+    }, milliseconds);
+    milliseconds += step.seconds * 1000;
+    return timer;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
+function fakeSound(record: ToolRecord): Pick<SoundService, 'playNow' | 'playPreview'> {
+  return {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+  };
+}
+
 function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -96,7 +136,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
     }),
     apply: (step) => record.applied.push(step),
   };
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = fakeSound(record);
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },

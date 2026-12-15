@@ -5,10 +5,9 @@ import type {
   ProjectBlock,
   ProjectSlotValue,
 } from '@rbs/plugin-api';
-import { isList, mouthsOf, pluggedBlockId } from '@rbs/plugin-api';
+import { isList, listChain, mouthsOf, pluggedBlockId } from '@rbs/plugin-api';
 import { isSlotHidden } from '../editor/block-form';
 import type { FindBlock } from '../editor/block-form';
-import { listChain } from '../editor/project-places';
 
 /** The block a block sits in: in one of its mouths, or plugged into one of its slots. */
 export type Holder = { block: BlockId; mouth: string } | { block: BlockId; slot: string };
@@ -56,7 +55,7 @@ function addInside(walk: Walk, id: BlockId, place: BlockPlace): void {
   for (const mouth of mouths) {
     const first = block.inside?.[mouth];
     if (first === undefined) continue;
-    const row = listChain(walk.project.blocks, first);
+    const row = listChain(walk.project, first);
     addRow(walk, row, { ...place, holder: { block: id, mouth }, row, level: place.level + 1 });
   }
   const slots = listSlots(block, definition);
@@ -81,7 +80,7 @@ function addRow(walk: Walk, ids: BlockId[], place: BlockPlace): void {
 export function mapPlaces(project: Project, findBlock: FindBlock): Map<BlockId, BlockPlace> {
   const walk: Walk = { project, findBlock, places: new Map() };
   for (const stack of project.stacks) {
-    const row = listChain(project.blocks, stack.top);
+    const row = listChain(project, stack.top);
     addRow(walk, row, { stackTop: stack.top, holder: undefined, row, level: 1 });
   }
   return walk.places;

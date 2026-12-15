@@ -1,7 +1,9 @@
 import { listTemplateBlocks } from '@rbs/kernel';
 import type { Kernel, Registry } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { PaletteDefinition, TemplateDefinition } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
+import { shortNameOf } from './full-name';
 
 /** One row of a palette: a block, or a template that drops in a small ready-made stack, by full name. */
 export type PaletteEntry = { kind: 'block' | 'template'; fullName: string };
@@ -28,13 +30,12 @@ type NamedTemplate = [fullName: string, template: TemplateDefinition];
 /** The full name of the palette a block sits in: its own plugin's, by short name, or one of its needs', by full name, like `tools.tools`. */
 export function paletteOfBlock(blockFullName: string, palette: string): string {
   if (palette.includes('.')) return palette;
-  return `${blockFullName.slice(0, blockFullName.indexOf('.'))}.${palette}`;
+  return `${pluginOfName(blockFullName)}.${palette}`;
 }
 
 /** The text key of a template's words, like `logic.templates.switch` for `logic.switch`. */
 export function templateTextKey(templateFullName: string): string {
-  const dot = templateFullName.indexOf('.');
-  return `${templateFullName.slice(0, dot)}.templates.${templateFullName.slice(dot + 1)}`;
+  return `${pluginOfName(templateFullName)}.templates.${shortNameOf(templateFullName)}`;
 }
 
 // In load order, so the palette's own blocks come first, then those other plugins add to it.

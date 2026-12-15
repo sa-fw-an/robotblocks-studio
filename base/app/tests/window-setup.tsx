@@ -23,7 +23,7 @@ import type { NotificationStore } from '../src/notifications/notification-store'
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
-import { loadUserSettings } from '../src/window/user-settings';
+import { keepUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, Kernel } from '@rbs/kernel';
@@ -40,7 +40,6 @@ export const SEA_WORDS: PlainObject = {
   calm: { label: 'Calm' },
   boat: 'Boat',
   harbour: 'Harbour',
-  log: 'Log',
   waves: 'Waves',
   tide: 'Tide',
   broken: 'Broken',
@@ -90,11 +89,9 @@ export const SEA_WITH_PIECES: PluginContents = {
   // The test colours are names, not #RRGGBB, so the window gets none; the theme tests cover colours.
   colors: {},
   pieces: [
-    piece('boat', 'toolbar.start', 400),
+    piece('boat', 'toolbar.end', 400),
     piece('harbour', 'toolbar.end', 850),
-    piece('map', 'stage', 20),
     piece('waves', 'stage', 10),
-    piece('log', 'side.panels', 10),
     piece('tide', 'status.bar', 400),
   ],
   settings: [
@@ -198,8 +195,11 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = await loadUserSettings(fakeStorage.storage);
-  const projectStorage = startProjectStorage({
+  const userSettings = keepUserSettings(
+    fakeStorage.storage,
+    await fakeStorage.storage.readUserSettings(),
+  );
+  const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
     source: project,
@@ -208,6 +208,8 @@ async function startWindowParts(options: WindowOptions) {
     onOpenElsewhere: () => undefined,
     messages: kernel.messages,
   });
+  // The fake keeps the settings and the save state, so tests can read and send them.
+  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
   return {
     kernel,
     program,
@@ -261,7 +263,7 @@ function windowProps(
   options: WindowOptions,
   noted: { openedPlugins: string[]; switchedPresets: string[]; shownBlocks: string[] },
 ) {
-  const { kernel, fakeEngine, fakeStorage } = parts;
+  const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
     kernel,
@@ -269,7 +271,6 @@ function windowProps(
     engine: fakeEngine.engine,
     run: parts.run,
     project: parts.project,
-    storage: fakeStorage.storage,
     userSettings: parts.userSettings,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',

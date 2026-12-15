@@ -1,7 +1,7 @@
-import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { ToolsService } from '../tools/services';
 import { readSetupFrequencies } from './frequencies';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
@@ -40,11 +40,15 @@ function noteBlock(hz: number): NewBlock {
 }
 
 /** Writes an action holding a 1/8 note of each slider's frequency, in order, in one edit step. */
-export function saveFrequencies(api: PluginApi, frequencies: readonly number[]): void {
+export function saveFrequencies(
+  api: PluginApi,
+  frequencies: readonly number[],
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');
   const blocks = frequencies.map(noteBlock);
   api.program.apply(
-    tools.addActionStep(api.program.read(), word, blocks, 'pitch-slider.steps.save'),
+    tools.addActionStep(api.program.read(), { word, blocks }, 'pitch-slider.steps.save', toolBlock),
   );
 }

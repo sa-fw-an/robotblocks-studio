@@ -8,15 +8,8 @@ import { describeSlot, nameBlock } from './block-words';
 import { canCollapse, makeFoldStep } from '../editor/collapse-steps';
 import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
+import { isTyping } from '../window/window-keys';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
-
-const TYPING_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];
-
-/** Keys are ignored while a text box, picker or search box has focus. */
-export function isTyping(target: EventTarget): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return TYPING_TAGS.includes(target.tagName) || target.isContentEditable;
-}
 
 function readFocusStep(event: KeyboardEvent): FocusStep | undefined {
   const isStackKey = event.ctrlKey || event.metaKey;

@@ -1,6 +1,7 @@
 import type { Position } from '@rbs/plugin-api';
 
-const NEW_STACK_GAP = 100; // not final: room between a repaired stack and the one above it
+// Room between a repaired stack and the one above it.
+const NEW_STACK_GAP = 100;
 
 // Without block sizes, "free space" is simply below the lowest stack.
 export function findFreeSpace(stackYs: readonly number[]): Position {

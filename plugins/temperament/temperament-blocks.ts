@@ -23,7 +23,11 @@ export function readSetupTemperament(
 }
 
 /** Writes a `set-temperament` block for the choice, in one edit step, so one undo takes it back. */
-export function makeTemperamentBlock(api: PluginApi, choice: TemperamentChoice): void {
+export function makeTemperamentBlock(
+  api: PluginApi,
+  choice: TemperamentChoice,
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   // Spelled for the project's key, as the base pitch list names it: B♭ in F major, not A♯.
   const key = api.services.get<MusicKeyService>('music.key');
@@ -32,6 +36,6 @@ export function makeTemperamentBlock(api: PluginApi, choice: TemperamentChoice):
     slots: { temperament: choice.name, base: key.spellInProjectKey(semitonesOfBase(choice.base)) },
   };
   api.program.apply(
-    tools.addStackStep(api.program.read(), [block], 'temperament.steps.makeTemperament'),
+    tools.addStackStep(api.program.read(), [block], 'temperament.steps.makeTemperament', toolBlock),
   );
 }

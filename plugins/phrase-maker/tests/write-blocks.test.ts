@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../grid';
-import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
+import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { F_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { makeProject, makeToolProject } from './projects';
 
@@ -28,12 +28,12 @@ function readGolden(name: string): unknown {
 
 test('"save as action" writes these blocks: an action of notes holding pitches, drums or a rest (golden)', () => {
   const project = makeToolProject([]);
-  const step = makeSaveStep(project, GRID, 'action', placeBeside(project, 't1'));
+  const step = makeSaveStep(project, GRID, 'action', 't1');
   expect(step).toEqual(readGolden('save-as-action.json'));
 });
 
 test('saving is one edit step from the tool, so one undo takes it all back', () => {
-  const step = makeSaveStep(makeProject(), GRID, 'action', { x: 0, y: 0 });
+  const step = makeSaveStep(makeProject(), GRID, 'action', undefined);
   expect(step.source).toBe('tool');
   expect(step.changes.filter((change) => change.kind === 'addStack')).toHaveLength(1);
 });
@@ -43,17 +43,17 @@ test('a taken action name gets a number, and taken ids are skipped', () => {
     pm1: { name: 'logic.action', slots: { name: 'Action' } },
     pm2: { name: 'logic.action', slots: { name: 'action1' } },
   });
-  const step = makeSaveStep(project, GRID, 'action', { x: 0, y: 0 });
-  expect(step.changes[0]).toMatchObject({
+  const step = makeSaveStep(project, GRID, 'action', undefined);
+  expect(step.changes).toContainEqual({
     kind: 'addBlock',
     id: 'pm3',
-    block: { name: 'logic.action', slots: { name: 'action2' } },
+    block: { name: 'logic.action', slots: { name: 'action2' }, inside: { do: 'pm4' } },
   });
 });
 
-test('the action goes beside the tool block, or near the corner when no block opened the tool', () => {
-  expect(placeBeside(makeToolProject([]), 't1')).toEqual({ x: 460, y: 60 });
-  expect(placeBeside(makeProject(), undefined)).toEqual({ x: 40, y: 40 });
+test('the action goes beside the tool block', () => {
+  const step = makeSaveStep(makeToolProject([]), GRID, 'action', 't1');
+  expect(step.changes.at(-1)).toMatchObject({ kind: 'addStack', stack: { x: 420, y: 60 } });
 });
 
 test('with lyrics on, each note ends with a print block of its words, or "..." without any', () => {
@@ -65,14 +65,15 @@ test('with lyrics on, each note ends with a print block of its words, or "..." w
     ],
     hasLyrics: true,
   };
-  const step = makeSaveStep(makeProject(), grid, 'action', { x: 0, y: 0 });
+  const step = makeSaveStep(makeProject(), grid, 'action', undefined);
   const added = step.changes.flatMap((change) => (change.kind === 'addBlock' ? [change] : []));
   const printed = added.filter((change) => change.block.name === 'logic.print');
   expect(printed.map((change) => change.block.slots)).toEqual([
     { value: 'twin' },
     { value: '...' },
   ]);
-  expect(added.find((change) => change.id === 'pm3')?.block.next).toBe(printed[0]?.id);
+  const sung = added.find((change) => change.block.name === 'music.pitch');
+  expect(sung?.block.next).toBe(printed[0]?.id);
 });
 
 test('a drawing row saves as its turtle block, with its numbers in the slots', () => {
@@ -81,7 +82,7 @@ test('a drawing row saves as its turtle block, with its numbers in the slots', (
     columns: [{ value: makeFraction(1, 4), marked: [0] }],
     hasLyrics: false,
   };
-  const step = makeSaveStep(makeProject(), grid, 'action', { x: 0, y: 0 });
+  const step = makeSaveStep(makeProject(), grid, 'action', undefined);
   expect(step.changes).toContainEqual({
     kind: 'addBlock',
     id: 'pm3',

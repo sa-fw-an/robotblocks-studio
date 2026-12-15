@@ -1,4 +1,4 @@
-import { assetIdOf, pluggedBlockId } from '@rbs/plugin-api';
+import { assetIdOf, listChain, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   BlockId,
   PlainValue,
@@ -97,9 +97,5 @@ export function readSamples(project: Project): Sample[] {
 
 /** The blocks straight inside a sampler block, top to bottom. */
 export function listInside(project: Project, top: BlockId): BlockId[] {
-  const ids: BlockId[] = [];
-  for (let id = project.blocks[top]?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
-    ids.push(id);
-  }
-  return ids;
+  return listChain(project, project.blocks[top]?.inside?.do);
 }

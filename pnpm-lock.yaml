@@ -281,6 +281,9 @@ importers:
       '@rbs/kernel':
         specifier: workspace:*
         version: link:../../base/kernel
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
 
   plugins/chord-builder:
     dependencies:

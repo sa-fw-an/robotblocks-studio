@@ -1,6 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
-import type { SoundService } from '../sound/services';
+import type { PreviewStep, SoundService } from '../sound/services';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
@@ -41,22 +41,19 @@ function channelOf(key: ToolKey): string {
   return `${PREVIEW_CHANNEL}/${keyId(key)}`;
 }
 
-/** Plays a key at once for this many seconds on the instrument, or the default one, as a preview outside any run: a drum key hits its drum. */
-export function playKey(
+/** A key's sound for this many seconds on the instrument, or the default one: a drum key hits its drum. */
+export function keySound(
   api: PluginApi,
   key: ToolKey,
   seconds: number,
   instrument: string | undefined,
-): void {
+): Omit<PreviewStep, 'seconds'> {
+  const played = { channel: PREVIEW_CHANNEL, length: seconds };
   if (key.kind === 'drum') {
-    hitDrum(api, key.drum, seconds);
-    return;
+    const hit = { ...played, instrument: `drums.${key.drum}`, volume: PREVIEW_VOLUME };
+    return { notes: [], hits: [hit] };
   }
-  findSound(api).playNow({
-    ...noteOf(api, key, instrument),
-    channel: PREVIEW_CHANNEL,
-    length: seconds,
-  });
+  return { notes: [{ ...noteOf(api, key, instrument), ...played }], hits: [] };
 }
 
 /** Starts a key that sounds until `letGoOfKey`, as a piano key does while held. A drum key hits its drum. */

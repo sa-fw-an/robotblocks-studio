@@ -1,6 +1,5 @@
 import type { PluginApi } from './api';
 import type { BlockCtx } from './ctx';
-import type { ThreadInfo } from './thread';
 
 /** What the `prepare` and `reset` hooks are told about the run that is starting. */
 export type RunInfo = {
@@ -22,8 +21,6 @@ export type RunHooks = {
   reset?(api: PluginApi, run: RunInfo): void;
   /** A thread started, for any reason, before its first block runs. */
   threadStarted?(api: PluginApi, ctx: ThreadStartCtx): void;
-  /** A thread ended, for any reason. */
-  threadEnded?(api: PluginApi, thread: ThreadInfo): void;
   /** Stop was pressed, even while `prepare` still waits: go quiet, cancel what is booked, let go of devices. */
   stopped?(api: PluginApi): void;
 };

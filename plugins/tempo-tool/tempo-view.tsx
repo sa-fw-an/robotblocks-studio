@@ -46,7 +46,7 @@ export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
           setIsPlaying(!isPlaying);
         }}
         make={() => {
-          makeTempoBlocks(api, metronomes);
+          makeTempoBlocks(api, metronomes, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
       />

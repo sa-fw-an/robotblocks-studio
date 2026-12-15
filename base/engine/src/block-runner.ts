@@ -1,4 +1,4 @@
-import { isList, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
+import { isList, listChain, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -127,7 +127,7 @@ function workOutLazySlot(
 function isLastBlockOf(run: StackRun, id: BlockId, top: BlockId): boolean {
   const { thread, state } = run;
   if (run.top !== top || thread.calledFrom.length === 0 || thread.backwardDepth > 0) return false;
-  return listChain(run, firstBlockOfStack(state, top)).at(-1) === id;
+  return listChain(state.readProject(), firstBlockOfStack(state, top)).at(-1) === id;
 }
 
 function* runStackInThread(
@@ -221,14 +221,6 @@ function* runBlocks(
   return undefined;
 }
 
-function listChain(run: StackRun, first: BlockId | undefined): BlockId[] {
-  const ids: BlockId[] = [];
-  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next) {
-    ids.push(id);
-  }
-  return ids;
-}
-
 function* runMouth(
   run: StackRun,
   holder: BlockId,
@@ -251,7 +243,7 @@ function* runBlocksBackward(
   first: BlockId | undefined,
   eachTimes: number,
 ): MayPause<Signal | undefined> {
-  for (const id of listChain(run, first).reverse()) {
+  for (const id of listChain(run.state.readProject(), first).reverse()) {
     const signal = yield* runOneBlockTimes(run, id, eachTimes);
     if (signal !== undefined) return signal;
   }

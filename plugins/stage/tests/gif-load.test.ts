@@ -78,3 +78,41 @@ test('opening another project lets go of the loaded pictures', async () => {
 
   expect(world.stage.pictures.size).toBe(0);
 });
+
+const SNAPSHOT_URL = 'data:image/gif;base64,R0lG';
+const SPRITE = { at: { x: 0, y: 0 }, heading: 0, size: 10, layer: 'scene' } as const;
+
+async function loadInto(cache: PictureCache, url: string): Promise<void> {
+  await new Promise<void>((resolve) => {
+    makeImageFinder(cache, resolve)(url);
+  });
+}
+
+test('a data: picture is let go once no sprite shows it', async () => {
+  stubBrowserGif(RED_THEN_BLUE);
+  const world = await startStageWorld();
+  world.service.showSprite(0, 'media.s1', { ...SPRITE, image: SNAPSHOT_URL });
+  world.showBooked();
+  await loadInto(world.stage.pictures, SNAPSHOT_URL);
+
+  world.service.hideSprite(1, 'media.s1');
+  world.showBooked();
+  await Promise.resolve();
+
+  expect(world.stage.pictures.has(SNAPSHOT_URL)).toBe(false);
+});
+
+test('Play lets go of data: pictures but keeps other loaded pictures', async () => {
+  stubBrowserGif(RED_THEN_BLUE);
+  const world = await startStageWorld();
+  world.service.showSprite(0, 'media.s1', { ...SPRITE, image: SNAPSHOT_URL });
+  world.service.showSprite(0, 'media.s2', { ...SPRITE, image: GIF_URL });
+  world.showBooked();
+  await loadInto(world.stage.pictures, SNAPSHOT_URL);
+  await loadInto(world.stage.pictures, GIF_URL);
+
+  await world.playAgain();
+  await Promise.resolve();
+
+  expect([...world.stage.pictures.keys()]).toEqual([GIF_URL]);
+});

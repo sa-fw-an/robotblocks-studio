@@ -2,13 +2,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainValue, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
-import type {
-  StageColor,
-  StagePointerEvent,
-  StagePointerService,
-  StageSprite,
-  StageSpritesService,
-} from '../../stage/services';
+import type { StageColor, StagePointerEvent, StagePointerService } from '../../stage/services';
 import contents from '../main';
 import info from '../plugin';
 import type { SensorsService } from '../sensor-state';
@@ -19,14 +13,13 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
 }
 
-/** A fake stage: a pointer the test moves, a colour under every point, and sprites the test places. */
+/** A fake stage: a pointer the test moves, and a colour under every point. */
 export type FakeStage = {
   pointer: { at: { x: number; y: number }; isDown: boolean } | undefined;
   color: StageColor;
   rgb: { red: number; green: number; blue: number };
   // Each place a colour was read at, oldest first.
   readAt: { x: number; y: number }[];
-  sprites: Map<string, StageSprite>;
   fire(event: StagePointerEvent): void;
   listenerCount(): number;
 };
@@ -41,7 +34,6 @@ function listenWith<Hear>(listeners: Set<Hear>, hear: Hear): () => void {
 function makeFakeStage(): {
   stage: FakeStage;
   pointer: StagePointerService;
-  sprites: StageSpritesService;
 } {
   const listeners = new Set<(event: StagePointerEvent) => void>();
   const stage: FakeStage = {
@@ -49,7 +41,6 @@ function makeFakeStage(): {
     color: { hue: 40, shade: 50, grey: 100 },
     rgb: { red: 255, green: 128, blue: 0 },
     readAt: [],
-    sprites: new Map(),
     fire: (event) => {
       for (const hear of listeners) hear(event);
     },
@@ -67,12 +58,7 @@ function makeFakeStage(): {
       return stage.rgb;
     },
   };
-  const sprites: StageSpritesService = {
-    setCostume: () => undefined,
-    playEffect: () => undefined,
-    findSprite: (id) => stage.sprites.get(id),
-  };
-  return { stage, pointer, sprites };
+  return { stage, pointer };
 }
 
 function projectWith(blocks: Record<string, ProjectBlock>): Project {
@@ -85,7 +71,6 @@ function stageStandIn(fake: ReturnType<typeof makeFakeStage>): CatalogEntry {
   return standIn('stage', {
     start(api) {
       api.services.provide('stage.pointer', fake.pointer);
-      api.services.provide('stage.sprites', fake.sprites);
     },
   });
 }
@@ -109,6 +94,17 @@ function makeBase(
   return base;
 }
 
+// A stand-in turtle plugin, whose sprites are named `turtle.` and their stack.
+function turtleStandIn(): CatalogEntry {
+  const stackOfSprite = (sprite: string | undefined) =>
+    sprite?.startsWith('turtle.') === true ? sprite.slice('turtle.'.length) : undefined;
+  return standIn('turtle', {
+    start(api) {
+      api.services.provide('turtle', { stackOfSprite });
+    },
+  });
+}
+
 // A stand-in ensemble that names each turtle's stack as the test says.
 function ensembleStandIn(memberNames: Record<string, string>): CatalogEntry {
   return standIn('ensemble', {
@@ -118,7 +114,7 @@ function ensembleStandIn(memberNames: Record<string, string>): CatalogEntry {
   });
 }
 
-/** Starts sensors with a stand-in stage, and a stand-in ensemble if `memberNames` is given.
+/** Starts sensors with a stand-in stage and turtle, and a stand-in ensemble if `memberNames` is given.
  * `blocks` is the open project's blocks, and every trigger is recorded. */
 export async function startSensors(
   blocks: Record<string, ProjectBlock> = {},
@@ -133,9 +129,10 @@ export async function startSensors(
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       stageStandIn(fake),
+      turtleStandIn(),
       ...(memberNames === undefined ? [] : [ensembleStandIn(memberNames)]),
     ],
-    chosen: memberNames === undefined ? [info.name] : [info.name, 'ensemble'],
+    chosen: [info.name, 'turtle', ...(memberNames === undefined ? [] : ['ensemble'])],
     base,
     reportError: (error) => {
       throw error;
