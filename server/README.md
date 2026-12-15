@@ -57,18 +57,23 @@ Planet shares projects: anyone can publish one, find it, open it and remix it. T
 
 It is on when `PLANET=on`. Its projects, with their thumbnails, are rows in `DATA_DIR/planet.sqlite`, through Node's built-in `node:sqlite`.
 
+Each project has a history of **versions**, like a small git: publishing makes version 1, and each **Save this moment** adds the next one with a short message. Every version keeps its own save file, in the `versions` table. A database made by an older server is upgraded as it opens: each project's one save file becomes its version 1 (`planet-upgrade.ts`).
+
 | Route | What |
 |---|---|
 | `POST /planet/publish` | Body: `title`, `description`, `tags` (up to 5 short words), `file` (the project's save file, as base64, up to 3 MB) and `thumbnail` (a small PNG as a data URL, or `null`). Answers 201 `{ id, ownerKey }`. |
-| `POST /planet/remix?id=` | Like publish, for a changed copy of project `id`. The new project records `remixedFrom`. |
+| `POST /planet/remix?id=&version=` | Like publish, for a changed copy of project `id`. The new project records `remixedFrom` and `remixedFromVersion`; with no `version`, the newest. |
 | `GET /planet/projects` | One page of 12, as `{ projects, hasMore }`, without the save files. Query: `text` (words in the title or description), `tag`, `order` (`newest` or `remixed`) and `page`. |
-| `GET /planet/project?id=` | One project, with its save `file` as base64. |
-| `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. |
+| `GET /planet/project?id=` | One project, with its newest save `file` as base64. A project also gives `created`, `updated`, `versions` (how many), and `remixedFromTitle` while its source can be seen. |
+| `POST /planet/update?id=` | Body: what publish takes, plus `ownerKey`. Changes the words and picture, and puts the save file in place of the newest version's. |
+| `POST /planet/save?id=` | Save this moment. Body: `ownerKey`, `message` (1 to 100 letters), `file` and `thumbnail`. Adds the next version and answers 201 `{ number }`. |
+| `GET /planet/versions?id=` | `{ project, versions }`: the project as the list shows it, and its versions newest first as `{ number, message, created }`. |
+| `GET /planet/version?id=&version=` | One version, with its save `file` as base64. |
 | `POST /planet/delete?id=` | Body: `{ ownerKey }`. |
 | `POST /planet/report?id=` | Counts a report, once per caller (an IPv6 /64 is one caller). After 3 reports the project is hidden. The server keeps who reported only as an HMAC (a hash with a secret) of the address, with a random secret it makes once and keeps in the database. |
 | `POST /planet/hide?id=`, `/planet/unhide?id=` | Body: `{ adminKey }`, the `ADMIN_KEY` from `server/.env`. With none set, nobody can. Unhiding clears the reports. |
 
-Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times and report 20 times an hour; more answers 429. When the save files and pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish, remix and an update that makes a project bigger answer 507 `{ "error": "planet-full" }`.
+Every input is checked: a wrong one answers 400 with an error code like `bad-title`, a wrong key 403, a missing or hidden project 404. One caller may publish 20 times, save 60 moments and report 20 times an hour; more answers 429. When the save files of every version and the pictures together reach `PLANET_MAX_BYTES` (default 500 MB), publish, remix, save and an update that makes a project bigger answer 507 `{ "error": "planet-full" }`.
 
 ## Add a server feature
 

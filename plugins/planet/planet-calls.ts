@@ -1,6 +1,12 @@
 import type { ServerCheckService } from '../server-check/services';
-import { readSaveFile, readPublished, readSharedPage } from './planet-answers';
-import type { Published, SharedPage } from './planet-answers';
+import {
+  readHistory,
+  readPublished,
+  readSavedNumber,
+  readSaveFile,
+  readSharedPage,
+} from './planet-answers';
+import type { History, Published, SharedPage } from './planet-answers';
 
 // Long enough to send a big save file on a slow line, short enough that a lost server doesn't hang the window.
 const ANSWER_WAIT_MS = 30_000;
@@ -15,6 +21,7 @@ const PROBLEMS: Readonly<Record<string, string>> = {
   'bad-tags': 'badTags',
   'bad-file': 'badFile',
   'bad-thumbnail': 'badThumbnail',
+  'bad-message': 'badMessage',
   'too-big': 'badFile',
   'planet-full': 'planetFull',
   'no-answer': 'noAnswer',
@@ -31,6 +38,12 @@ export type Entry = {
   file: string;
   thumbnail: string | null;
 };
+
+/** A new version for Save this moment: its message, and the save file as base64 with its picture. */
+export type Moment = { message: string; file: string; thumbnail: string | null };
+
+/** Where a remix comes from: a shared project, and the number of its version (null: its newest). */
+export type RemixSource = { sharedId: string; version: number | null };
 
 /** What a list page asks for: words, a tag, the order, and the page from 1. */
 export type ListQuery = { text: string; tag: string; order: 'newest' | 'remixed'; page: number };
@@ -80,15 +93,48 @@ export async function fetchSaveFile(
   return checked(await ask(server, `/planet/project?id=${encodeURIComponent(id)}`), readSaveFile);
 }
 
+function remixPath({ sharedId, version }: RemixSource): string {
+  const search = new URLSearchParams({ id: sharedId });
+  if (version !== null) search.set('version', String(version));
+  return `/planet/remix?${search.toString()}`;
+}
+
 /** Publishes a project, as a remix of `remixOf` when given. Gives back its id and owner key. */
 export async function publishShared(
   server: ServerCheckService,
   entry: Entry,
-  remixOf: string | null,
+  remixOf: RemixSource | null,
 ): Promise<Answer<Published>> {
-  const path =
-    remixOf === null ? '/planet/publish' : `/planet/remix?id=${encodeURIComponent(remixOf)}`;
+  const path = remixOf === null ? '/planet/publish' : remixPath(remixOf);
   return checked(await ask(server, path, entry), readPublished);
+}
+
+/** A shared project and its saved versions, newest first. */
+export async function fetchHistory(
+  server: ServerCheckService,
+  id: string,
+): Promise<Answer<History>> {
+  return checked(await ask(server, `/planet/versions?id=${encodeURIComponent(id)}`), readHistory);
+}
+
+/** One saved version's save file, as base64. */
+export async function fetchVersionFile(
+  server: ServerCheckService,
+  id: string,
+  version: number,
+): Promise<Answer<string>> {
+  const search = new URLSearchParams({ id, version: String(version) });
+  return checked(await ask(server, `/planet/version?${search.toString()}`), readSaveFile);
+}
+
+/** Saves a new version of a project this browser published. Gives back its number. */
+export async function saveMoment(
+  server: ServerCheckService,
+  mine: { id: string; ownerKey: string },
+  moment: Moment,
+): Promise<Answer<number>> {
+  const path = `/planet/save?id=${encodeURIComponent(mine.id)}`;
+  return checked(await ask(server, path, { ...moment, ownerKey: mine.ownerKey }), readSavedNumber);
 }
 
 /** Puts a new entry in place of a project this browser published. */

@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
-import type { ToolProps } from '@rbs/plugin-api';
+import { useState, useSyncExternalStore } from 'react';
+import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
 import type { PublishForm } from '../planet-actions';
-import { readMemory } from '../planet-memory';
 import type { MyProject, PlanetMemory } from '../planet-memory';
+import { findPlanet } from '../planet-state';
+import type { PlanetState, Shown } from '../planet-state';
 import {
   deleteTask,
   openTask,
@@ -13,37 +14,35 @@ import {
   updateTask,
 } from './planet-tasks';
 import type { NamedProject, TaskParts } from './planet-tasks';
+import { goBackTask, openVersionTask, saveMomentTask } from './version-tasks';
+import type { MomentForm } from './version-tasks';
 
-/** Planet's window state and what its buttons do. Each action says how it went in `message`. */
+/** Planet's state for its views, and what their buttons do. Each action says how it went in `message`. */
 export type Planet = {
+  api: PluginApi;
   server: ServerCheckService;
+  state: PlanetState;
+  shown: Shown;
   memory: PlanetMemory;
   message: string;
   isBusy: boolean;
-  say(key: string): void;
-  open(project: NamedProject): void;
-  remix(project: NamedProject): void;
-  report(project: NamedProject): void;
-  // With a target, the open project replaces that one of mine.
-  publish(form: PublishForm, target: MyProject | null): void;
-  remove(mine: MyProject): void;
+  say: (key: string) => void;
+  // Clears what the status line says, like when another screen shows.
+  hush: () => void;
+  open: (project: NamedProject) => void;
+  remix: (project: NamedProject & { versions: number }) => void;
+  report: (project: NamedProject) => void;
+  // With a target, the open project replaces that one's newest version.
+  publish: (form: PublishForm, target: MyProject | null) => void;
+  remove: (mine: MyProject) => void;
+  saveMoment: (form: MomentForm, target: MyProject) => void;
+  openVersion: (target: MyProject, version: number) => void;
+  goBack: (target: MyProject, version: number) => void;
 };
 
-// What this browser keeps lives in a ref too, so a task that ends later changes the newest copy.
-function useMemory({ toolWindow }: ToolProps) {
-  const [memory, setMemory] = useState(() => readMemory(toolWindow.saved));
-  const latest = useRef(memory);
-  const remember: TaskParts['remember'] = (change) => {
-    latest.current = change(latest.current);
-    setMemory(latest.current);
-    toolWindow.save(latest.current);
-  };
-  return { memory, latest: () => latest.current, remember };
-}
-
-// One task at a time: the buttons wait while one runs, and how it went is said when it ends.
-// A task that fails on the way, like a save file that can't be made, says so, and the person can try again.
-function useTaskRunner({ api }: ToolProps) {
+// One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the
+// Planet page closed, it is said as a notification. A task that fails on the way says so, to try again.
+function useTaskRunner(api: PluginApi, state: PlanetState) {
   const [message, setMessage] = useState('');
   const [isBusy, setBusy] = useState(false);
   const say = (key: string) => {
@@ -57,23 +56,24 @@ function useTaskRunner({ api }: ToolProps) {
       .then((key) => {
         say(key);
         setBusy(false);
+        const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
+        if (!isPageOpen) api.notify(key);
       });
   }
-  return { message, isBusy, say, run };
+  const hush = () => {
+    setMessage('');
+  };
+  return { message, isBusy, say, hush, run };
 }
 
-/** Planet's state for one window, with what this browser keeps: its own projects' owner keys and the last remix. */
-export function usePlanet(props: ToolProps): Planet {
-  const { memory, latest, remember } = useMemory(props);
-  const { message, isBusy, say, run } = useTaskRunner(props);
-  const server = props.api.services.get<ServerCheckService>('server-check');
-  const parts: TaskParts = { api: props.api, server, memory: latest, remember };
+type Actions = Omit<
+  Planet,
+  'api' | 'server' | 'state' | 'shown' | 'memory' | 'message' | 'isBusy' | 'say' | 'hush'
+>;
+
+// What Planet's buttons do: each runs one task.
+function makeActions(parts: TaskParts, run: (task: () => Promise<string>) => void): Actions {
   return {
-    server,
-    memory,
-    message,
-    isBusy,
-    say,
     open: (project) => {
       run(() => openTask(parts, project));
     },
@@ -89,5 +89,26 @@ export function usePlanet(props: ToolProps): Planet {
     remove: (mine) => {
       run(() => deleteTask(parts, mine));
     },
+    saveMoment: (form, target) => {
+      run(() => saveMomentTask(parts, form, target));
+    },
+    openVersion: (target, version) => {
+      run(() => openVersionTask(parts, target, version));
+    },
+    goBack: (target, version) => {
+      run(() => goBackTask(parts, target, version));
+    },
   };
+}
+
+/** Planet's state, with what this browser keeps: its own projects' owner keys and the last remix. */
+export function usePlanet(api: PluginApi): Planet {
+  const state = findPlanet(api);
+  const shown = useSyncExternalStore(state.subscribe, state.readShown);
+  const memory = useSyncExternalStore(state.subscribe, state.readMemory);
+  const { message, isBusy, say, hush, run } = useTaskRunner(api, state);
+  const server = api.services.get<ServerCheckService>('server-check');
+  const parts: TaskParts = { api, server, planet: state };
+  const status = { message, isBusy, say, hush };
+  return { api, server, state, shown, memory, ...status, ...makeActions(parts, run) };
 }

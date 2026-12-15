@@ -8,5 +8,5 @@ export default {
   description: 'planet.description',
   icon: 'globe',
   needs: ['server-check'],
-  optionalNeeds: ['stage'],
+  optionalNeeds: ['stage', 'save-points'],
 } satisfies PluginInfo;

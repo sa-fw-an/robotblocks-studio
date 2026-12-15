@@ -52,7 +52,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **project** | One piece of work: blocks, stacks, settings, files. | document, sketch |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
-| **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, version, commit |
+| **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, commit (a **version** is Planet's) |
 | **asset** | A sound or picture file in a project. | attachment |
 | **upgrade step** | Code that turns a plugin's old saved data into today's form. | migration |
 
@@ -78,6 +78,9 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
 | **Planet** | The server feature for sharing projects: publish, find, open and remix them. | gallery, community |
 | **owner key** | The secret Planet gives back when you publish. Only it can update or delete that project. | password, token |
+| **version** | One saved state of a project on Planet, numbered from 1, with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | commit, revision |
+| **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Start tracking** publishes it. | synced |
+| **Time travel** | Planet's list of a project's versions, newest first, to open one or go back to it. | history panel |
 | **remix** | A changed copy of someone's shared project, published as a new project that records where it came from. | fork |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
