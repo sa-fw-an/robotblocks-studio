@@ -10,6 +10,7 @@ import { planNote, planSecondsNote } from './note-plan';
 import { semitoneFromHertz } from './pitch-hertz';
 import type { Player } from './player';
 import { A4_SETTING } from './settings';
+import { isThreadSilent } from './stack-sound';
 
 // A pitch or drum outside a note plays as a 1/4 note.
 const LONE_NOTE_VALUE = makeFraction(1, 4);
@@ -71,8 +72,10 @@ function* playPlanned(player: Player, note: PlannedNote, movesEnd: number | null
     thread.tied.push(note);
     return;
   }
-  bookSounds(player, note, []);
-  sendNotePlayed(player, note);
+  // Read at each note, so a stack muted or soloed while it plays changes at once.
+  const isSilent = isThreadSilent(player.ctx);
+  bookSounds(player, note, [], isSilent);
+  sendNotePlayed(player, note, isSilent);
   // After the note hearers, so a turtle shows it plays where the note starts, before it books the note's moves.
   if (movesEnd !== null) player.hearers.tellTimes(player.ctx, note.start, movesEnd);
   thread.lastNoteValue = note.noteValue;
@@ -139,10 +142,13 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
 
 /** Plays the notes a `tie` or `tuplet` collected: books them all, then says each played at its time. */
 export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[]): MayPause<void> {
-  for (const [index, note] of notes.entries()) bookSounds(player, note, notes.slice(index + 1));
+  const isSilent = isThreadSilent(player.ctx);
+  for (const [index, note] of notes.entries()) {
+    bookSounds(player, note, notes.slice(index + 1), isSilent);
+  }
   for (const note of notes) {
     yield* player.ctx.waitUntil(note.start);
-    sendNotePlayed(player, note);
+    sendNotePlayed(player, note, isThreadSilent(player.ctx));
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
     yield* soundThroughNote(player, note);
   }

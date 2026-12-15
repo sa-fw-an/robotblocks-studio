@@ -1,9 +1,8 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicKeyService, MusicPitchesService } from '../music/services';
+import type { MusicKeyService, MusicPitchesService, MusicTuningService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { readBasePitch, semitonesOfBase } from './base-pitch';
 import type { BasePitch } from './base-pitch';
-import { TEMPERAMENT_NAMES } from './temperament-steps';
 
 /** What the tool shows: a temperament by music's name, from a base pitch. */
 export type TemperamentChoice = { name: string; base: BasePitch };
@@ -17,7 +16,8 @@ export function readSetupTemperament(
   const setup = tools.listSetup(api.program.read(), toolBlock);
   const slots = setup.find((found) => found.block.name === 'music.set-temperament')?.block.slots;
   const name = slots?.temperament;
-  const isKnown = typeof name === 'string' && TEMPERAMENT_NAMES.includes(name);
+  const tuning = api.services.get<MusicTuningService>('music.tuning');
+  const isKnown = typeof name === 'string' && tuning.temperamentNames().includes(name);
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   return { name: isKnown ? name : 'equal', base: readBasePitch(slots?.base, pitches) };
 }

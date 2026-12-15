@@ -30,11 +30,11 @@ test('code that is not a mouse call is refused, so nothing in it can run', () =>
   });
 });
 
-test('a sign outside the subset, like +, names its line and only that sign', () => {
-  expect(problemOf(inStack('  await mouse.forward(1 + 2);'))).toEqual({
+test('a sign outside the subset, like ^, names its line and only that sign', () => {
+  expect(problemOf(inStack('  await mouse.forward(1 ^ 2);'))).toEqual({
     key: 'problems.unexpected',
     line: 2,
-    marks: { text: '+' },
+    marks: { text: '^' },
   });
 });
 
@@ -135,8 +135,12 @@ test('a plain value block can not hold a plugged block, which the editor could n
   ).toMatchObject({ key: 'problems.notFit', marks: { text: 'value' } });
 });
 
-test('a comment of my own that starts with ! is only a comment', () => {
+test('a comment of my own that starts with ! is a comment block, not a problem', () => {
   expect(
     readCode(inStack('  // ! check this later', '  await mouse.clear();'), SHAPES),
-  ).not.toHaveProperty('problem');
+  ).toMatchObject({
+    stacks: [
+      { blocks: [{ name: 'logic.comment', slots: { text: { plain: '! check this later' } } }, {}] },
+    ],
+  });
 });
