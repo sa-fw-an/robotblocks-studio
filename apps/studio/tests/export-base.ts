@@ -50,6 +50,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         stopInstrument: () => undefined,
         holdNow: () => undefined,
         releaseNow: () => undefined,
+        playPreview: () => () => undefined,
       };
       api.services.provide('sound', sound);
       api.services.provide('sound.render', {

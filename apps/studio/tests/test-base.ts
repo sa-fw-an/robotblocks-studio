@@ -43,6 +43,7 @@ const quietSoundService: SoundService = {
   stopInstrument: () => undefined,
   holdNow: () => undefined,
   releaseNow: () => undefined,
+  playPreview: () => () => undefined,
 };
 
 const quietSound = definePlugin({

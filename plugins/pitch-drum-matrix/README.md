@@ -5,8 +5,8 @@ and keep it as blocks.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                                |
+| --------------------- | --------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `pitch-drum-matrix` (Start, trigger `tool`): a click opens the matrix |
 
 The `music.pitch` blocks inside `pitch-drum-matrix` are the rows, and its `drums.play-drum`
@@ -43,7 +43,7 @@ re 4, and the kick drum, snare drum and ride bell.
 - `music`: the pitch and note blocks, `music.pitches` to read pitch names, and `music.key` to
   spell and name the pitches it writes.
 - `drums`: the drum blocks, and the kit sounds as `drums.<id>` instruments.
-- `sound`: plays the previews.
+- `sound`: plays the previews, booked in time with `playPreview`.
 
 ## Services it gives
 
