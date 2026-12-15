@@ -27,7 +27,6 @@ const INSTRUMENTS_WITH_A_PROGRAM = [
   'clarinet',
   'flute',
   'square',
-  'sawtooth',
   'triangle',
   'sine',
   'electronic-synth',
@@ -84,6 +83,11 @@ test('drums write the General MIDI drum key of the same name, like the slap as S
   const drums = ['drums.snare', 'drums.hard-snare', 'drums.slap', 'drums.cup-drum', 'drums.taiko'];
 
   expect(drums.map(midiDrumKey)).toEqual([38, 40, 28, 60, 41]);
+});
+
+test('the sawtooth writes 81, the sawtooth lead, and reads back as the default electronic synth', () => {
+  expect(programOf('sound.sawtooth')).toBe(81);
+  expect(instrumentOf(81)).toBe('sound.electronic-synth');
 });
 
 test('an instrument with no program of its own writes its nearest and reads back as that one', () => {

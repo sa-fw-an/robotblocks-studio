@@ -68,7 +68,8 @@ the same score. It adds no blocks and nothing on screen.
 - **General MIDI** has one table each way, in `general-midi.ts`: each instrument with its
   programs (counted from 0, as a file writes them) and each drum with its drum keys. A file gets
   the first one listed; a program or key reads back as the first sound that lists it. So every
-  instrument and drum with a General MIDI sound of its own comes back as itself, and one
+  instrument and drum with a General MIDI sound of its own comes back as itself (but the sawtooth,
+  which shares 81 with the default electronic synth, reads back as that), and one
   without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
 
 ## Not yet
