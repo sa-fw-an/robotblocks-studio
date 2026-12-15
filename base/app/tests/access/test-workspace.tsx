@@ -17,42 +17,43 @@ import { makeFakeDeleteStep, makeFakeRules } from './fake-rules';
 import { startSeaProject } from './sea-project';
 
 // A plain stand-in for the editor's drawing: each part spreads the keyboard props on itself.
-function Slot({ block, slot, source }: { block: BlockId; slot: string; source: ProjectSource }) {
-  const value = source.read().blocks[block]?.slots?.[slot];
+// The project comes down as a prop, as the editor's layouts do, so a part redrawn alone shows the project it was drawn with.
+function Slot({ block, slot, project }: { block: BlockId; slot: string; project: Project }) {
+  const value = project.blocks[block]?.slots?.[slot];
   const plugged =
     typeof value === 'object' && value !== null && 'block' in value ? value : undefined;
   return (
     <span {...useSlotKeyboard(block, slot)}>
       {plugged !== undefined && typeof plugged.block === 'string' && (
-        <Block id={plugged.block} source={source} />
+        <Block id={plugged.block} project={project} />
       )}
     </span>
   );
 }
 
-function Block({ id, source }: { id: BlockId; source: ProjectSource }) {
-  const block = source.read().blocks[id];
+function Block({ id, project }: { id: BlockId; project: Project }) {
+  const block = project.blocks[id];
   const keyboard = useBlockKeyboard(id);
   if (block === undefined) return null;
   return (
     <>
       <div {...keyboard}>
         {Object.keys(block.slots ?? {}).map((slot) => (
-          <Slot key={slot} block={id} slot={slot} source={source} />
+          <Slot key={slot} block={id} slot={slot} project={project} />
         ))}
         {Object.values(block.inside ?? {}).map((first) => (
-          <Block key={first} id={first} source={source} />
+          <Block key={first} id={first} project={project} />
         ))}
       </div>
-      {block.next !== undefined && <Block id={block.next} source={source} />}
+      {block.next !== undefined && <Block id={block.next} project={project} />}
     </>
   );
 }
 
-function Stack({ top, source }: { top: BlockId; source: ProjectSource }) {
+function Stack({ top, project }: { top: BlockId; project: Project }) {
   return (
     <div {...useStackGroup(top)}>
-      <Block id={top} source={source} />
+      <Block id={top} project={project} />
     </div>
   );
 }
@@ -74,7 +75,7 @@ function Workspace({ source, paletteLabel }: { source: ProjectSource; paletteLab
     <>
       <div {...useWorkspaceTree()}>
         {project.stacks.map((stack) => (
-          <Stack key={stack.top} top={stack.top} source={source} />
+          <Stack key={stack.top} top={stack.top} project={project} />
         ))}
       </div>
       <Palette label={paletteLabel} />
