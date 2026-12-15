@@ -16,7 +16,6 @@ async function showPhraseMaker(saved?: PlainValue) {
   const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
-    mode: 'floating',
     saved: undefined,
     save: () => undefined,
     savedWork: saved,

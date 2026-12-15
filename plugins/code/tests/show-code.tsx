@@ -33,7 +33,6 @@ function findEnglish(fullKey: string): string {
 function fakeWindow(record: CodeRecord): ToolWindow {
   return {
     openedFrom: undefined,
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

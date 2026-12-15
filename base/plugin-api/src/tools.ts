@@ -10,7 +10,6 @@ export type ToolWindowMode = 'floating' | 'docked' | 'sheet';
 export type ToolWindow = {
   // The tool block whose click opened this window, when a block opened it.
   openedFrom: BlockId | undefined;
-  mode: ToolWindowMode;
   // What this tool kept in this browser last time, like a grid size. Never kept in the project.
   saved: PlainValue | undefined;
   /** Keeps a plain value for this tool in this browser. */

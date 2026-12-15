@@ -146,7 +146,6 @@ function applyStep(step: EditStep, record: ToolRecord): void {
 function fakeWindow(record: ToolRecord): ToolWindow {
   return {
     openedFrom: 'tool1',
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

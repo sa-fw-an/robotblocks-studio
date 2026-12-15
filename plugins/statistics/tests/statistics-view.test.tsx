@@ -36,7 +36,6 @@ function findEnglish(fullKey: string): string {
 
 const TOOL_WINDOW: ToolWindow = {
   openedFrom: undefined,
-  mode: 'floating',
   saved: undefined,
   savedWork: undefined,
   saveWork: () => undefined,

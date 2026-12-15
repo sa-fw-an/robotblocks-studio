@@ -21,7 +21,6 @@ async function openFromBlock(project: Project) {
   const started = await startPhraseMaker(project);
   const toolWindow: ToolWindow = {
     openedFrom: 't1',
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,

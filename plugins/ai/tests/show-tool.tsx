@@ -10,7 +10,6 @@ import { startAi } from './stand-ins';
 
 const TOOL_WINDOW: ToolWindow = {
   openedFrom: undefined,
-  mode: 'floating',
   saved: undefined,
   savedWork: undefined,
   saveWork: () => undefined,
