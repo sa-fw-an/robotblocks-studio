@@ -10,6 +10,8 @@ const OLD = makeProject({ code1: { name: 'turtle.clear' }, b2: { name: 'turtle.p
 ]);
 
 const PEN_DOWN = { name: 'turtle.pen-down', line: 2, slots: {}, inside: {} };
+const CLEAR = { ...PEN_DOWN, name: 'turtle.clear' };
+const PEN_UP = { ...PEN_DOWN, name: 'turtle.pen-up' };
 
 function stack(name: string, blocks: ReadBlock[] = [PEN_DOWN]): ReadStack {
   return { name, blocks };
@@ -33,16 +35,22 @@ test('the step removes every old stack and block, last stack first', () => {
 });
 
 test('a new stack takes the place and the top id of the old stack it is named after', () => {
-  const step = replaceStacksStep(OLD, [stack('stack1')], 'label');
+  const step = replaceStacksStep(OLD, [stack('stack1', [CLEAR])], 'label');
 
   expect(step.changes.slice(4)).toEqual([
-    { kind: 'addBlock', id: 'code1', block: { name: 'turtle.pen-down' } },
+    { kind: 'addBlock', id: 'code1', block: { name: 'turtle.clear' } },
     { kind: 'addStack', index: 0, stack: { top: 'code1', x: 40, y: 40 } },
   ]);
 });
 
+test('a top of a different kind than the old top gets a new id, so the old top data stays behind', () => {
+  const step = replaceStacksStep(OLD, [stack('stack1')], 'label');
+
+  expect(step.focus).toEqual(['code2']);
+});
+
 test('only a stack named after an old one keeps its id; any other gets an id not used before', () => {
-  const step = replaceStacksStep(OLD, [stack('stack2'), stack('square')], 'label');
+  const step = replaceStacksStep(OLD, [stack('stack2', [PEN_UP]), stack('square')], 'label');
 
   expect(step.focus).toEqual(['b2', 'code2']);
 });
