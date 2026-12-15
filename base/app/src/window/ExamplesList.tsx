@@ -5,7 +5,8 @@ import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ReadAssetFile } from '../storage/index';
-import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from '../storage/open-choice';
+import { openAsChosen } from '../storage/open-choice';
+import { useOpening } from '../storage/use-opening';
 import { EmptyState } from './EmptyState';
 import { ListSearch } from './ListSearch';
 import { hasSearch, inWordOrder } from './word-order';
@@ -40,7 +41,7 @@ function useExampleOpen(props: ExamplesListProps) {
   const { storage, findText, announcer, onOpened } = props;
   const [isOpening, setIsOpening] = useState(false);
   const [problem, setProblem] = useState('');
-  const { question, askHowToOpen } = useOpenChoice(storage);
+  const { askHowToOpen, dialogs } = useOpening(storage, findText);
 
   async function open(example: ExampleProject): Promise<void> {
     setIsOpening(true);
@@ -68,13 +69,13 @@ function useExampleOpen(props: ExamplesListProps) {
       announcer.announce(words, 'assertive');
     }
   }
-  return { isOpening, problem, open, question };
+  return { isOpening, problem, open, dialogs };
 }
 
 /** The examples, as buttons, A to Z, under a search box. Picking one opens a copy of it as a new project, or merges it in. */
 export function ExamplesList(props: ExamplesListProps): ReactNode {
   const { examples, findText } = props;
-  const { isOpening, problem, open, question } = useExampleOpen(props);
+  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
   const [search, setSearch] = useState('');
   const shown = inWordOrder(examples, (example) => example.title).filter((example) =>
     hasSearch(example.title, search),
@@ -105,7 +106,7 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
           </li>
         ))}
       </ul>
-      {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
+      {dialogs}
     </>
   );
 }

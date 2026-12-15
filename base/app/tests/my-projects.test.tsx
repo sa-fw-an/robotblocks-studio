@@ -199,3 +199,18 @@ test('a file a plugin shows itself counts as opened, so whoever showed My Projec
     expect(reports).toEqual([[]]);
   });
 });
+
+test('a file already in My Projects asks in a dialog, and Escape keeps both', async () => {
+  const { storage } = await showMyProjects();
+  const sameProject = new File([new Uint8Array(await storage.saveFile())], 'again.rbs');
+
+  fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [sameProject] } });
+  const question = await screen.findByRole('alertdialog', {
+    name: 'This project is already in My Projects:',
+  });
+  fireEvent.keyDown(question, { key: 'Escape' });
+
+  await waitFor(() => {
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  });
+});
