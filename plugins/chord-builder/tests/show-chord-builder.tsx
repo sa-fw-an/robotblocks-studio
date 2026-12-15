@@ -11,20 +11,28 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 
-/** What the tool did: the steps it applied, the blocks it wrote, what it played and kept, and its unsaved work. */
+/** What the tool did: the steps it applied, the blocks it wrote, what it played, what it kept for its tool block
+ * and for the whole tool, and its unsaved work. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  saved: PlainValue[];
+  keptWork: PlainValue[];
+  keptForTool: PlainValue[];
   unsavedWork: boolean[];
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
 export const TEMPO = 120;
 
-/** What the tool is opened with: the blocks inside its tool block, its bars, and what this browser kept. */
-export type Opening = { setup?: FoundBlock[]; bars?: number; saved?: PlainValue };
+/** What the tool is opened with: the blocks inside its tool block, its bars, and what this browser kept for its
+ * tool block (`savedWork`) and for the whole tool (`saved`). */
+export type Opening = {
+  setup?: FoundBlock[];
+  bars?: number;
+  savedWork?: PlainValue;
+  saved?: PlainValue;
+};
 
 // Music's pitch reader stand-in: equal temperament with A4 (57 semitones above C0) at 440 Hz.
 const PITCHES: MusicPitchesService = {
@@ -82,14 +90,14 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(saved: PlainValue | undefined, record: ToolRecord): ToolWindow {
+function fakeWindow(opening: Opening, record: ToolRecord): ToolWindow {
   return {
     openedFrom: 'tool1',
     mode: 'floating',
-    saved,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: (value) => record.saved.push(value),
+    saved: opening.saved,
+    savedWork: opening.savedWork,
+    saveWork: (value) => record.keptWork.push(value),
+    save: (value) => record.keptForTool.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
@@ -128,13 +136,17 @@ function startTool(opening: Opening, record: ToolRecord) {
 
 /** Shows the Chord builder with only its needs as stand-ins, opened from a tool block. */
 export async function showChordBuilder(opening: Opening = {}) {
-  const record: ToolRecord = { applied: [], written: [], played: [], saved: [], unsavedWork: [] };
+  const record: ToolRecord = {
+    applied: [],
+    written: [],
+    played: [],
+    keptWork: [],
+    keptForTool: [],
+    unsavedWork: [],
+  };
   const kernel = await startTool(opening, record);
   render(
-    <ChordBuilderView
-      api={kernel.apiFor(info.name)}
-      toolWindow={fakeWindow(opening.saved, record)}
-    />,
+    <ChordBuilderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(opening, record)} />,
   );
   return record;
 }
