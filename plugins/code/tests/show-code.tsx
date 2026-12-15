@@ -6,6 +6,7 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { CodeView } from '../tools/code-view';
+import { TEST_PLUGINS } from './test-blocks';
 
 /** What the tool did: the blocks it showed, the words it said, and the steps it applied. */
 type CodeRecord = {
@@ -57,8 +58,8 @@ export async function showCode(project: Project) {
     apply: (step) => record.applied.push(step),
   };
   const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
+    chosen: [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
     base,
     reportError: (error) => {
       throw error;

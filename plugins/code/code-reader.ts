@@ -1,3 +1,4 @@
+import type { CodeShapes } from './code-shapes';
 import { readTokens } from './code-tokens';
 import type { Token } from './code-tokens';
 import { FOLDED_MARK } from './write-code';
@@ -5,7 +6,7 @@ import { FOLDED_MARK } from './write-code';
 // Deeper than any program a person writes, and shallow enough that reading never runs out of stack.
 const MOST_DEPTH = 200;
 
-// The line the code view writes for a block it can't show, like `// ! turtle.bezier: words`.
+// The line the code view writes for a block it can't show, like `// ! media.image: words`.
 // Any other comment that starts with `// !` is the person's own.
 const CANT_SHOW_LINE = /^\/\/ ! \S+: /;
 
@@ -20,17 +21,18 @@ export class CodeProblem extends Error {
   }
 }
 
-/** The tokens still to read, without spaces and comments, how deeply nested the reading is now, and the lines marked folded. */
+/** The tokens still to read, without spaces and comments, how deeply nested the reading is now, the lines marked folded, and the blocks the code may name. */
 export type Reader = {
   tokens: Token[];
   next: number;
   depth: number;
   lastLine: number;
   foldedLines: Set<number>;
+  shapes: CodeShapes;
 };
 
 /** A reader for code text. A `// !` line, or a character the code view doesn't read, is a problem. */
-export function startReading(text: string): Reader {
+export function startReading(text: string, shapes: CodeShapes): Reader {
   const all = readTokens(text);
   for (const token of all) {
     if (token.kind === 'comment' && CANT_SHOW_LINE.test(token.text)) {
@@ -45,7 +47,7 @@ export function startReading(text: string): Reader {
     (token) => token.kind === 'comment' && token.text.trim() === FOLDED_MARK,
   );
   const foldedLines = new Set(folded.map((token) => token.line));
-  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines };
+  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines, shapes };
 }
 
 /** The next token, without taking it, or undefined at the end. */

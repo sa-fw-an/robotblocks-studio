@@ -1,6 +1,6 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { CodeShape } from './code-shape';
-import { findCodeShape } from './code-shapes';
+import type { CodeShapes } from './code-shapes';
 import { canWriteStatement, writeArguments } from './write-expression';
 
 /** One line of the code, and the block it was written from, if any. */
@@ -15,7 +15,7 @@ export const FOLDED_MARK = '// folded';
 const INDENT = '  ';
 const LOOP_NAMES = ['i', 'j', 'k'];
 
-type Writer = { project: Project; lines: CodeLine[]; cantShowWords: string };
+type Writer = { project: Project; shapes: CodeShapes; lines: CodeLine[]; cantShowWords: string };
 
 // Where a line sits: how far it is indented, and how many repeat loops are around it.
 type Place = { depth: number; loops: number };
@@ -45,7 +45,7 @@ type Spot = { id: BlockId; block: ProjectBlock; shape: CodeShape; place: Place }
 function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
   if (shape.form !== 'call' && shape.form !== 'value') return;
   const call = `await mouse.${shape.method}(`;
-  const args = writeArguments(writer.project, block, shape);
+  const args = writeArguments(writer, block, shape);
   if (shape.mouths.length === 0) {
     addLine(writer, place, `${call}${args.join(', ')});`, id);
     return;
@@ -72,7 +72,7 @@ function writeBraces(writer: Writer, spot: Spot, opening: string, inner: Place):
 
 function writeKnown(writer: Writer, spot: Spot): void {
   const { block, shape, place } = spot;
-  const [firstSlot = ''] = writeArguments(writer.project, block, shape);
+  const [firstSlot = ''] = writeArguments(writer, block, shape);
   switch (shape.form) {
     case 'call':
     case 'value':
@@ -96,8 +96,8 @@ function writeKnown(writer: Writer, spot: Spot): void {
 function writeStatement(writer: Writer, id: BlockId, place: Place): void {
   const block = writer.project.blocks[id];
   if (block === undefined) return;
-  const shape = findCodeShape(block.name);
-  if (shape === undefined || !canWriteStatement(writer.project, block)) {
+  const shape = writer.shapes.get(block.name);
+  if (shape === undefined || !canWriteStatement(writer, block)) {
     addLine(writer, place, `${CANT_SHOW_MARK} ${block.name}: ${writer.cantShowWords}`, id);
     return;
   }
@@ -110,9 +110,9 @@ function writeChain(writer: Writer, first: BlockId | undefined, place: Place): v
   }
 }
 
-/** The project's stacks as JavaScript, one `async function` per stack, in stack order. */
-export function writeCode(project: Project, cantShowWords: string): CodeLine[] {
-  const writer: Writer = { project, lines: [], cantShowWords };
+/** The project's stacks as JavaScript, one `async function` per stack, in stack order. A block with no code shape is a `// !` line. */
+export function writeCode(project: Project, shapes: CodeShapes, cantShowWords: string): CodeLine[] {
+  const writer: Writer = { project, shapes, lines: [], cantShowWords };
   project.stacks.forEach((stack, index) => {
     if (index > 0) writer.lines.push({ text: '' });
     writer.lines.push({ text: `async function stack${String(index + 1)}(mouse) {` });
