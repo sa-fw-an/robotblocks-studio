@@ -14,6 +14,11 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - Four blocks are plain JavaScript: `logic.repeat` is `for (let i = 0; i < 4; i++) { … }` (then
   `j`, `k` for loops inside it), `logic.if` is `if (…) { … }`, `logic.if-else` is
   `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`.
+- The logic blocks for sums, comparisons and yes-no are JavaScript signs between their two
+  slots, like `a + b`, `a <= b` or `a && b`, and not is `!a` (`operators.ts`). The signs are
+  `||`, `&&`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/` and `%`, in JavaScript's
+  order: `a + b * c` is `a + (b * c)`. Brackets are written only where the blocks need them,
+  like `(a + b) * c` or `a - (b - c)`, and a list beside a sign is always in brackets.
 - Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
@@ -62,8 +67,10 @@ A project with no blocks saves nothing and says so.
   so a stack deleted meanwhile passes nothing to another.
 - The code is only read, never run. The reader knows only what the tool writes
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
-  and plain JavaScript forms above, values, `//` comments, and `await` and `;` left out or not.
-- Anything else, like `+`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
+  and plain JavaScript forms above, values, the signs above with brackets, `//` comments, and
+  `await` and `;` left out or not. Signs are read in JavaScript's order, by the tool's own small
+  reader. A sign's block still reads back from its call, like `mouse.plus(1, 2)`.
+- Anything else, like `**`, `==`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
   like `mouse.number(…)`, a `// !` line as the tool writes it (a

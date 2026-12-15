@@ -2,6 +2,8 @@ import { fitsSlotValue, mouthsOf } from '@rbs/plugin-api';
 import type { BlockDefinition, PlainValue, SlotDefinition } from '@rbs/plugin-api';
 import { JAVASCRIPT_FORMS, methodName } from './method-names';
 import type { JavaScriptForm } from './method-names';
+import { operatorOf } from './operators';
+import type { Operator } from './operators';
 
 /** One slot of a block, in code order: its definition, and its default as a new block holds it. */
 export type SlotShape = { name: string; definition: SlotDefinition; default: PlainValue };
@@ -20,6 +22,8 @@ export type CodeShape = (MethodForm | { form: JavaScriptForm }) & {
   isEnd: boolean;
   // A plain value block, like a number, whose slot is never empty.
   isPlain: boolean;
+  // The sign of a value block written like `a + b` or `!a`, which still reads back from its call.
+  operator: Operator | undefined;
 };
 
 // A slot that grows starts with `count` defaults, as a block from the palette holds it.
@@ -54,5 +58,6 @@ export function makeCodeShape(
     isStart: definition.shape === 'start',
     isEnd: definition.shape === 'end',
     isPlain,
+    operator: operatorOf(fullName),
   };
 }

@@ -9,9 +9,10 @@ const TOKEN_PATTERNS: readonly (readonly [TokenKind, RegExp])[] = [
   ['space', /\s+/y],
   ['comment', /\/\/[^\n]*/y],
   ['string', /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/y],
-  ['number', /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y],
+  // A minus is a sign of its own, so `a-1` is `a - 1`. The reader puts it back on `-1`.
+  ['number', /\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y],
   ['name', /[A-Za-z_$][\w$]*/y],
-  ['sign', /=>|\+\+|[(){}[\],;:.<=]/y],
+  ['sign', /===|!==|=>|\+\+|<=|>=|&&|\|\||[(){}[\],;:.<>=!+\-*/%]/y],
 ];
 
 function matchAt(text: string, start: number): { kind: TokenKind; text: string } {
