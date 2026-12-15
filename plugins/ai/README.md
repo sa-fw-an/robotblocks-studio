@@ -43,7 +43,7 @@ Settings › Tools… opens each tool too.
 
 ## The AI Tune Maker
 
-- **The wish:** what tune to make, like "a happy tune in C", up to 300 characters, sent to
+- **The wish:** what tune to make, like "a happy tune in C", up to 500 characters, sent to
   `/ai/tune`. The server asks the model for a tune in ABC notation (plain text sheet music) of one
   voice and single notes, and checks the app's ABC reader can read it; if not, it asks the model once
   more with what was wrong.

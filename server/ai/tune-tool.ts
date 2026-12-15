@@ -3,7 +3,8 @@ import type { AiTool } from './ai-route.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
 import { readText } from './read-input.ts';
 
-const MOST_WISH_CHARACTERS = 300;
+// The same as the app's question box, which every AI tool shares.
+const MOST_WISH_CHARACTERS = 500;
 // A tune of up to 16 bars, with its header, fits well within this.
 const MOST_TUNE_CHARACTERS = 3_000;
 const TUNE_TOKENS = 800;
