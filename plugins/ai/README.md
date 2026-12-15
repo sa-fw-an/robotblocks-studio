@@ -19,8 +19,8 @@ Settings › Tools… opens each tool too.
   the `ai` feature (`tools/use-ai-check.ts`). While it is off, the tool shows `whyOff`'s words and
   its button is off. Nothing else in the app changes.
 - **Asking** (`ask-ai.ts`): `askAi` posts JSON to one route of the server, like `/ai/debug`, and
-  waits up to 70 seconds. The server's safe word for a problem, like `bad-key` or `too-many`, becomes
-  words of this plugin's own, under `problems` in `text/`. An answer cut short by the model's token
+  waits up to 130 seconds: the server may ask the model twice, 60 seconds each. The server's safe
+  word for a problem, like `bad-key` or `too-many`, becomes words of this plugin's own, under `problems` in `text/`. An answer cut short by the model's token
   limit (`too-long`) is never shown; the words say to pick a model that doesn't think first.
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's answer is shown as text,
   never as HTML. Only two marks are read: lines that start with `- ` make a list, and `**words**`
@@ -43,7 +43,7 @@ Settings › Tools… opens each tool too.
 
 ## The AI Tune Maker
 
-- **The wish:** what tune to make, like "a happy tune in C", up to 300 characters, sent to
+- **The wish:** what tune to make, like "a happy tune in C", up to 500 characters, sent to
   `/ai/tune`. The server asks the model for a tune in ABC notation (plain text sheet music) of one
   voice and single notes, and checks the app's ABC reader can read it; if not, it asks the model once
   more with what was wrong.

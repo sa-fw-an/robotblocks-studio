@@ -21,6 +21,6 @@ export type ExporterDefinition = {
   // Without the dot, like `mid`. The file is named after the project title.
   extension: string;
   mimeType: string;
-  /** Makes the file. Text is saved as UTF-8. */
-  run(project: Project, ctx: ExportCtx): Promise<Blob | Uint8Array | string>;
+  /** Makes the file. Text is saved as UTF-8. Gives back `undefined` when there is nothing to save, after a notification says why. */
+  run(project: Project, ctx: ExportCtx): Promise<Blob | Uint8Array | string | undefined>;
 };

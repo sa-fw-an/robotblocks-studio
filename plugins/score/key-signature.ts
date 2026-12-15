@@ -4,6 +4,7 @@ import { readPitchName } from './spell-pitch';
 
 // How many fifths above C each letter is, and how far each mode's signature sits from its major.
 const LETTER_FIFTHS: Record<string, number> = { F: -1, C: 0, G: 1, D: 2, A: 3, E: 4, B: 5 };
+const LETTERS_BY_FIFTHS = 'FCGDAEB';
 const MODE_FIFTHS: Record<string, number> = {
   major: 0,
   ionian: 0,
@@ -31,17 +32,29 @@ const MINOR_MODES_NAMED_OTHERWISE = [
   'diminished',
 ];
 
+// The tonic that sits this many fifths above C: 8 is G sharp, -4 is A flat.
+function tonicAtFifths(tonicFifths: number): ScoreKey['tonic'] {
+  const fromF = tonicFifths + 1;
+  const letterIndex = ((fromF % FIFTHS_PER_SHARP) + FIFTHS_PER_SHARP) % FIFTHS_PER_SHARP;
+  return {
+    step: LETTERS_BY_FIFTHS[letterIndex] ?? 'C',
+    alter: Math.floor(fromF / FIFTHS_PER_SHARP),
+  };
+}
+
 /** The key signature of a key, like `Bb` and `major`. A mode sheet music has no name for takes the signature of its major or minor key. */
 export function keySignature(tonicName: string, modeName: string): ScoreKey {
   const tonic = readPitchName(`${tonicName} 4`) ?? { step: 'C', alter: 0, octave: 4 };
   const mode = MINOR_MODES_NAMED_OTHERWISE.includes(modeName) ? 'minor' : modeName;
   const modeFifths = MODE_FIFTHS[mode] ?? (mode.includes('minor') ? MINOR_FIFTHS : 0);
-  const fifths = (LETTER_FIFTHS[tonic.step] ?? 0) + FIFTHS_PER_SHARP * tonic.alter + modeFifths;
-  return {
-    tonic: { step: tonic.step, alter: tonic.alter },
-    mode,
-    fifths: Math.abs(fifths) > MOST_SIGNS ? fifths - FIFTHS_IN_CIRCLE * Math.sign(fifths) : fifths,
-  };
+  const tonicFifths = (LETTER_FIFTHS[tonic.step] ?? 0) + FIFTHS_PER_SHARP * tonic.alter;
+  const fifths = tonicFifths + modeFifths;
+  if (Math.abs(fifths) <= MOST_SIGNS) {
+    return { tonic: { step: tonic.step, alter: tonic.alter }, mode, fifths };
+  }
+  // Past seven signs, write the key that sounds the same: A flat major for G sharp major.
+  const turn = FIFTHS_IN_CIRCLE * Math.sign(fifths);
+  return { tonic: tonicAtFifths(tonicFifths - turn), mode, fifths: fifths - turn };
 }
 
 /** The project's key settings, which a thread uses until a `set-key` block runs. */

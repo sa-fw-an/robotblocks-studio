@@ -34,6 +34,6 @@ export type FilesApi = {
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes through the same upgrades and repairs as opening, without opening them. Their added files are kept in this browser, so the project's `assets` can go in with `addAsset` changes. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
-  /** Opens save file bytes the way Open a file… does: it asks "Replace or merge?" and shows what the open check found. `title` names the file in that question. */
-  openProject(file: { bytes: Uint8Array; title: string }): Promise<void>;
+  /** Opens save file bytes the way Open a file… does: it asks "Replace or merge?" and shows what the open check found. `title` names the file in that question. Gives back true once it replaced or merged; false after Cancel, or when the file couldn't open (the app says why). */
+  openProject(file: { bytes: Uint8Array; title: string }): Promise<boolean>;
 };

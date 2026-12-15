@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "p_wrappedkeys",
+  "title": "Wrapped keys",
+  "created": "2026-12-15T00:00:00Z",
+  "modified": "2026-12-15T00:00:00Z",
+  "app": "0.9.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": { "music": { "key": "G#", "mode": "major" } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b1", "x": 20, "y": 20 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "Keys" }, "inside": { "do": "b2" } },
+    "b2": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b3" },
+      "next": "b4"
+    },
+    "b3": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b5" },
+      "next": "b6"
+    },
+    "b5": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
+    "b6": { "name": "music.set-key", "slots": { "key": "Db", "mode": "minor" }, "next": "b7" },
+    "b7": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b8" },
+      "next": "b9"
+    },
+    "b8": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b9": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b10" } },
+    "b10": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } }
+  }
+}

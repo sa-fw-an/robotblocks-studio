@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { CSSProperties, FocusEvent, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -70,6 +70,12 @@ function useComputerKeys(hands: KeyHands, keys: readonly PianoKey[]) {
       if (played === undefined) return;
       playedByCode.current.delete(event.code);
       hands.releaseKey(played);
+    },
+    // A key let go after focus leaves the tool sends it no key up, so its keys are let go now.
+    onBlur: (event: FocusEvent) => {
+      if (event.currentTarget.contains(event.relatedTarget)) return;
+      for (const played of playedByCode.current.values()) hands.releaseKey(played);
+      playedByCode.current.clear();
     },
   };
 }

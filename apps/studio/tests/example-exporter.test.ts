@@ -27,6 +27,13 @@ function exportParts(base: TestBase): ExportParts {
   };
 }
 
+// The example exporter always has bookings to save.
+async function exportBookings(base: TestBase) {
+  const file = await exportProject(exportParts(base), 'sample.bookings', 'Untitled');
+  if (file === undefined) throw new Error('The example exporter saved nothing');
+  return file;
+}
+
 function decode(bytes: Uint8Array): string[] {
   return new TextDecoder().decode(bytes).trimEnd().split('\n');
 }
@@ -34,7 +41,7 @@ function decode(bytes: Uint8Array): string[] {
 test('the example exporter writes the bookings of a headless render as text, named after the project', async () => {
   const base = await startWithSquares();
 
-  const file = await exportProject(exportParts(base), 'sample.bookings', 'Untitled');
+  const file = await exportBookings(base);
 
   const lines = decode(file.bytes);
   expect(file.fileName).toBe('Two squares.txt');
@@ -48,8 +55,8 @@ test('the same project exports the same bookings every time, and its run stays a
   const base = await startWithSquares();
   const projectBefore = base.program.read();
 
-  const first = await exportProject(exportParts(base), 'sample.bookings', 'Untitled');
-  const again = await exportProject(exportParts(base), 'sample.bookings', 'Untitled');
+  const first = await exportBookings(base);
+  const again = await exportBookings(base);
 
   expect(decode(again.bytes)).toEqual(decode(first.bytes));
   expect(base.program.read()).toBe(projectBefore);

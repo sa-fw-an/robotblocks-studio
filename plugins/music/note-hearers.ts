@@ -9,10 +9,11 @@ export type NoteHearers = MusicNotesService & {
 };
 
 // Inside a tie or tuplet the notes are only collected and wait for their mouth to end, so they don't count.
-// `define-mode` builds a note it never plays, so neither does it.
+// `define-mode` and `map-pitch-to-drum` build a note they never play, so neither do they.
 function isBuilding(ctx: BlockCtx): boolean {
   const thread = ctx.memory(musicMemory);
-  return thread.building !== null && thread.tied === null && thread.definingMode === null;
+  const isNeverPlayed = thread.definingMode !== null || thread.mappingDrum !== null;
+  return thread.building !== null && thread.tied === null && !isNeverPlayed;
 }
 
 /** Makes the `music.notes` service. Call it once, in `start`. */

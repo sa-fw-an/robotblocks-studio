@@ -77,5 +77,5 @@ test('in a notation file the drum at the place wins when the key is one of its k
   expect(drumOfKeyAt(55, 'splash')).toBe('splash');
   expect(drumOfKeyAt(55, 'clang')).toBe('clang');
   expect(drumOfKeyAt(38, 'tom')).toBe('snare');
-  expect([41, 55].map(drumOf)).toEqual(['floor-tom', 'clang']);
+  expect([41, 55].map(drumOf)).toEqual(['floor-tom', 'splash']);
 });

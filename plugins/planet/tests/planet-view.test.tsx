@@ -67,7 +67,7 @@ async function showPlanet(saved?: PlainValue) {
   let openId = 'p1';
   const openProject = vi.fn(() => {
     openId = 'p2';
-    return Promise.resolve();
+    return Promise.resolve(true);
   });
   const kernel = await startPlanet(
     { isOn: true, address: ADDRESS },
@@ -110,6 +110,16 @@ test("Open hands the shared save file to the app's own open path", async () => {
 
   expect(await screen.findByText('Opened.')).toBeTruthy();
   expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Rain song' });
+});
+
+test('Cancel at "Replace or merge?" says nothing was opened', async () => {
+  fakeServer({ ...LIST, '/planet/project': { ...SHARED, file: SAVE_BASE64 } });
+  const { openProject } = await showPlanet();
+  openProject.mockResolvedValueOnce(false);
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Open' }));
+
+  expect(await screen.findByText('Nothing was opened.')).toBeTruthy();
 });
 
 test('Publish sends the save file and keeps the owner key in this browser', async () => {

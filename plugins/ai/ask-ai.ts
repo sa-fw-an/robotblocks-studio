@@ -2,8 +2,9 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
 
-// The server waits up to 60 seconds for the model, so this leaves it time to answer.
-const ANSWER_WAIT_MS = 70_000;
+// The server waits up to 60 seconds for the model, and may ask it twice when the first answer is
+// unusable, so this leaves it time for both.
+const ANSWER_WAIT_MS = 130_000;
 
 // The server's safe word for each problem, and this plugin's text key that explains it.
 const PROBLEM_KEYS: Readonly<Record<string, string>> = {

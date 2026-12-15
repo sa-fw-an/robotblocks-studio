@@ -51,5 +51,5 @@ test('an exporter gets the blocks picture and the play-only page of the project 
 
   const file = await exportProject(makeParts(kernel, project), 'paper.both', 'Untitled');
 
-  expect(new TextDecoder().decode(file.bytes)).toBe('<svg>blocks</svg>\n<html>Song</html>');
+  expect(new TextDecoder().decode(file?.bytes)).toBe('<svg>blocks</svg>\n<html>Song</html>');
 });

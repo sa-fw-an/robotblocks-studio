@@ -138,10 +138,17 @@ async function restoreItems(
   trash.setState((state) => ({ items: state.items.filter((other) => !items.includes(other)) }));
   const places = pickPlaces(parts.source.read(), items);
   const pieces = items.map((item, index) => ({ text: item.text, at: places[index] ?? item.at }));
-  const step = await parts.fragments.pasteMany(pieces, label);
+  const putBack = () => {
+    trash.setState((state) => ({ items: newestFirst([...state.items, ...items]) }));
+  };
+  // A failed restore, like an item a newer version wrote, puts the items back, then the error goes on.
+  const step = await parts.fragments.pasteMany(pieces, label).catch((error: unknown) => {
+    putBack();
+    throw error;
+  });
   // A refused restore, like one over the block limit, puts the items back in the trash.
   if (step === undefined) {
-    trash.setState((state) => ({ items: newestFirst([...state.items, ...items]) }));
+    putBack();
     return;
   }
   parts.source.apply(step);
