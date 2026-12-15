@@ -1,45 +1,31 @@
-import { useId } from 'react';
+import { useState } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import type { SameProjectChoice } from './project-files';
+import type { ChooseForSameProject, SameProjectChoice } from './project-files';
 
-export type SameProjectQuestionProps = {
-  title: string;
-  findText: FindText;
-  onAnswer: (choice: SameProjectChoice) => void;
-};
+/** A "Replace it or keep both?" question waiting for the user. */
+export type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
 
-/** Asks "Replace it" or "Keep both" when a project with the same id is already stored. */
-export function SameProjectQuestion({ title, findText, onAnswer }: SameProjectQuestionProps) {
-  const textId = useId();
-  return (
-    <div role="alertdialog" aria-labelledby={textId}>
-      <p id={textId}>
-        {findText('storage.sameProject')} {title === '' ? findText('storage.untitled') : title}
-      </p>
-      <button
-        type="button"
-        autoFocus
-        onClick={() => {
-          onAnswer('keepBoth');
-        }}
-      >
-        {findText('storage.keepBoth')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          onAnswer('replace');
-        }}
-      >
-        {findText('storage.replace')}
-      </button>
-    </div>
-  );
+/** Opening a file that is already stored asks "Replace it or keep both?" and waits for the answer. */
+export function useSameProjectChoice() {
+  const [pendingChoice, setPendingChoice] = useState<PendingChoice>();
+  const choose: ChooseForSameProject = (title) =>
+    new Promise((resolve) => {
+      setPendingChoice({
+        title,
+        answer: (choice) => {
+          setPendingChoice(undefined);
+          resolve(choice);
+        },
+      });
+    });
+  return { pendingChoice, choose };
 }
 
-/** The same question as a dialog box over the window, for a file opened with Ctrl/Cmd+O. Escape keeps both, the safe answer. */
-export function SameProjectDialog({ title, findText, onAnswer }: SameProjectQuestionProps) {
+type SameProjectDialogProps = { choice: PendingChoice; findText: FindText };
+
+/** Asks "Replace it" or "Keep both" when a project with the same id is already stored. Escape keeps both, the safe answer. */
+export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) {
   return (
     <DialogBox
       role="alertdialog"
@@ -47,17 +33,17 @@ export function SameProjectDialog({ title, findText, onAnswer }: SameProjectQues
       confirm={{
         words: findText('storage.keepBoth'),
         press: () => {
-          onAnswer('keepBoth');
+          choice.answer('keepBoth');
         },
       }}
       other={{
         words: findText('storage.replace'),
         press: () => {
-          onAnswer('replace');
+          choice.answer('replace');
         },
       }}
     >
-      <p>{title === '' ? findText('storage.untitled') : title}</p>
+      <p>{choice.title === '' ? findText('storage.untitled') : choice.title}</p>
     </DialogBox>
   );
 }

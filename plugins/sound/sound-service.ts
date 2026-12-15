@@ -1,5 +1,7 @@
-import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
+import { toLoudness } from './loudness';
+import { playPreview } from './preview';
+import type { PreviewParts } from './preview';
 import { asHit, asNote, filesOf, isTuned } from './source-sounds';
 import type {
   HitBooking,
@@ -9,6 +11,9 @@ import type {
   SoundService,
 } from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
+import { makeState } from './sound-state';
+import type { Voice } from './voices';
+import type { SoundEngine, SoundState, SoundTime } from './sound-state';
 import {
   fadingOnChannel,
   forgetFinished,
@@ -18,13 +23,10 @@ import {
   voicesOfAt,
   VOICE_LIMIT,
 } from './voices';
-import type { Voice } from './voices';
 
 // The fade is short enough to be silent within about 50 ms of pressing Stop.
 const STOP_FADE_SECONDS = 0.03;
 const SHORTEST_SECONDS = 0.01;
-export const LOUDEST_VOLUME = 100;
-const MIDDLE_VOLUME = 50;
 
 /** The `sound` service, plus what the plugin's own run hooks need. */
 export type FullSoundService = SoundService & {
@@ -33,10 +35,6 @@ export type FullSoundService = SoundService & {
   // Every instrument added so far and where its sound comes from, so an offline render plays the same.
   instrumentSources(): Map<string, InstrumentSource>;
 };
-
-// Only these parts of the clock and the engine are used, so an offline render can hand in its own.
-type SoundTime = Pick<TimeApi, 'now' | 'toClockTime'>;
-type SoundEngine = Pick<EngineApi, 'isRendering' | 'record' | 'holdRunUntil'>;
 
 const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
 
@@ -48,36 +46,6 @@ type Sound = Omit<VoiceRequest, 'loudness' | 'endLoudness'> & {
   defaultVolume?: number;
 };
 type Untimed<Booking> = Omit<Booking, 'at'>;
-
-type SoundState = {
-  time: SoundTime;
-  engine: SoundEngine;
-  output: SoundOutput;
-  registered: Map<string, InstrumentSource>;
-  // What each loaded instrument plays: its own source, or the fallback when its files failed.
-  loaded: Map<string, InstrumentSource>;
-  // Each instrument's load, so two asks for one instrument fetch its files once.
-  loading: Map<string, Promise<boolean>>;
-  // How long each loaded recording lasts, in seconds.
-  recordingSeconds: Map<string, number>;
-  voices: Voice[];
-  // How many instruments are loading mid-run. Until none are, bookings wait in `waiting`.
-  // Stop starts a fresh count, so a load from a stopped run never holds up the next run.
-  midRun: { loads: number; waiting: (() => void)[] };
-  quiet: Promise<void>;
-};
-
-// The volume curve: volume 50 plays at the instrument's default volume.
-// Volumes come from other plugins' blocks, so they are kept inside 0 to 100 here.
-function toLoudness(volume: number, defaultVolume = MIDDLE_VOLUME): number {
-  const kept = Math.min(Math.max(volume, 0), LOUDEST_VOLUME);
-  const aboveMiddle = (kept - MIDDLE_VOLUME) / MIDDLE_VOLUME;
-  const level =
-    kept > MIDDLE_VOLUME
-      ? defaultVolume + aboveMiddle * (LOUDEST_VOLUME - defaultVolume)
-      : (kept / MIDDLE_VOLUME) * defaultVolume;
-  return level / LOUDEST_VOLUME;
-}
 
 // Resolves to whether the instrument loaded. A synth is ready at once; a failed file falls back.
 function loadOne(state: SoundState, instrument: string): Promise<boolean> {
@@ -278,26 +246,35 @@ function silence(state: SoundState): void {
   state.quiet = state.output.silence(STOP_FADE_SECONDS);
 }
 
-function makeState(time: SoundTime, engine: SoundEngine, output: SoundOutput): SoundState {
+// A tool's preview books its steps ahead on the clock, so a stop cancels those not yet started.
+function previewParts(state: SoundState): PreviewParts {
   return {
-    time,
-    engine,
-    output,
-    registered: new Map(),
-    loaded: new Map(),
-    loading: new Map(),
-    recordingSeconds: new Map(),
-    voices: [],
-    midRun: { loads: 0, waiting: [] },
-    quiet: Promise.resolve(),
+    now: () => state.time.now(),
+    load: (instruments) => load(state, instruments),
+    bookNote: (note, at) => {
+      const source = loadedSource(state, note.instrument);
+      bookAt(state, { ...note, ...asNote(source, note.hz) }, at);
+    },
+    bookHit: (hit, at) => {
+      bookAt(state, { ...hit, ...asHit(loadedSource(state, hit.instrument)) }, at);
+    },
+    cancelAfter: (channels, at) => {
+      const later = state.voices.filter((voice) => voice.start > at);
+      stopVoices(
+        state,
+        later.filter((voice) => channels.includes(voice.channel)),
+        at,
+      );
+    },
   };
 }
 
 // The previews a picker or a tool plays at once, outside any run.
 function makePreviews(
   state: SoundState,
-): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'releaseNow'> {
+): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'releaseNow' | 'playPreview'> {
   return {
+    playPreview: (steps, showStep) => playPreview(previewParts(state), steps, showStep),
     playNow: (note) => {
       preview(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
     },

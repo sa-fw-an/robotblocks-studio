@@ -1,20 +1,18 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
-import { useState, useSyncExternalStore } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import { useStore } from 'zustand';
-import type { Project } from '@rbs/plugin-api';
-import type { ProjectSource } from '../project-source';
 import { makeAccessState, makeMoveStore } from './access-state';
 import type { AccessParts, AccessState, MoveStore } from './access-state';
 import { findFirstBlock } from './block-tree';
 import type { Focus } from './block-tree';
 import { fillWords } from '../window/language-files';
+import { useProject } from '../window/use-project';
 import { cancelMove } from './move-mode';
 
-type AccessContextValue = {
+/** What the keyboard hooks read from the `AccessProvider`. */
+export type AccessContextValue = {
   state: AccessState;
-  // The one block or slot with tabIndex 0: the focus, or the first block when focus is gone.
-  tabStop: Focus | undefined;
+  // Where Tab lands when the focus is gone: the first block, if there is one.
+  firstFocus: Focus | undefined;
   treeElement: RefObject<HTMLElement | null>;
   // Keyboard focus only follows the editor view while the user is in the workspace, so it is never stolen.
   hasFocusInside: RefObject<boolean>;
@@ -37,17 +35,10 @@ function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
   });
 }
 
-function useProject(source: ProjectSource): Project {
-  const subscribe = useCallback((listener: () => void) => source.subscribe(listener), [source]);
-  const read = useCallback(() => source.read(), [source]);
-  return useSyncExternalStore(subscribe, read);
-}
-
 /** Gives the workspace its keyboard and screen-reader layer. Wrap the drawn workspace in it once. */
 export function AccessProvider({ parts, children }: { parts: AccessParts; children: ReactNode }) {
   const project = useProject(parts.source);
   const [moveStore] = useState(makeMoveStore);
-  const focus = useStore(parts.view, (view) => view.focus);
   const treeElement = useRef<HTMLElement>(null);
   const hasFocusInside = useRef(false);
   const state = useMemo(
@@ -55,12 +46,12 @@ export function AccessProvider({ parts, children }: { parts: AccessParts; childr
     [parts, project, moveStore],
   );
   useEffect(() => listenToProject(parts, moveStore), [parts, moveStore]);
-
-  const firstBlock = findFirstBlock(project);
-  const isFocusValid = focus !== undefined && state.places.has(focus.block);
-  const firstFocus = firstBlock === undefined ? undefined : { block: firstBlock };
-  const tabStop = isFocusValid ? focus : firstFocus;
-  const value = { state, tabStop, treeElement, hasFocusInside };
+  // Made again only for a new project, so a focus move redraws only the parts it leaves and enters.
+  const value = useMemo(() => {
+    const firstBlock = findFirstBlock(state.project);
+    const firstFocus = firstBlock === undefined ? undefined : { block: firstBlock };
+    return { state, firstFocus, treeElement, hasFocusInside };
+  }, [state]);
   return <AccessContext value={value}>{children}</AccessContext>;
 }
 

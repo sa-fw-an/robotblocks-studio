@@ -33,6 +33,7 @@ function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
   return { sound, calls };
 }

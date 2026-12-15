@@ -1,4 +1,4 @@
-import { fractionFromNumber, makeFraction, readFraction } from '@rbs/plugin-api';
+import { fractionFromNumber, listChain, makeFraction, readFraction } from '@rbs/plugin-api';
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
@@ -32,7 +32,7 @@ function rhythmCells(block: ProjectBlock): RulerCell[] {
 // Each rhythm block in a set-drum's mouth adds its count of pieces. A repeat adds its mouth's pieces `times` times.
 function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
   const cells: RulerCell[] = [];
-  for (let id = first; id !== undefined; id = project.blocks[id]?.next) {
+  for (const id of listChain(project, first)) {
     const block = project.blocks[id];
     if (block?.name === 'music.rhythm') cells.push(...rhythmCells(block));
     if (block?.name !== 'logic.repeat') continue;
@@ -68,7 +68,7 @@ function readRuler(project: Project, block: ProjectBlock | undefined): Ruler | u
 export function readRulers(project: Project, toolBlock: BlockId | undefined): Ruler[] {
   const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
   const rulers: Ruler[] = [];
-  for (let id = top?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
+  for (const id of listChain(project, top?.inside?.do)) {
     const ruler = readRuler(project, project.blocks[id]);
     if (ruler !== undefined) rulers.push(ruler);
   }

@@ -1,5 +1,5 @@
 import './editor.css';
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
@@ -18,6 +18,7 @@ import { projectAfterMove } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
 import { failureWords } from './run-feedback';
+import { findBox } from './find-box';
 import { useHiddenFailures } from './hidden-problem';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
@@ -37,6 +38,7 @@ import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
 import type { GroupDrag } from './workspace-view';
 import { WorkspaceGrid } from './workspace-grid';
+import { useProject } from '../window/use-project';
 
 // Where keyboard move mode would drop the blocks now.
 type DropPreview = { spot: Spot; point: Position; width: number };
@@ -181,22 +183,10 @@ function listDraggedIds(
   return listMovingIds(project, moving);
 }
 
-// Which stack each block is in, so a glow or a target slot redraws only its own stack.
-function useStackOfBlock(layouts: readonly StackLayout[]): ReadonlyMap<BlockId, BlockId> {
-  return useMemo(
-    () =>
-      new Map(
-        layouts.flatMap((layout) =>
-          layout.boxes.map((box): [BlockId, BlockId] => [box.id, layout.top]),
-        ),
-      ),
-    [layouts],
-  );
-}
-
+// Which stack each glowing block is in, so a glow redraws only its own stack.
 function useRunningByStack(
   editor: BlockEditor,
-  stackOf: ReadonlyMap<BlockId, BlockId>,
+  layouts: readonly StackLayout[],
 ): ReadonlyMap<BlockId, ReadonlySet<BlockId>> {
   const running = useStore(editor.feedback.store, (state) => state.running);
   // A block a tool asked to show glows the same way.
@@ -206,12 +196,12 @@ function useRunningByStack(
     const glowing =
       flashing === undefined ? [...running.values()] : [...running.values(), flashing];
     for (const block of glowing) {
-      const top = stackOf.get(block);
+      const top = findBox(layouts, block)?.stack.top;
       if (top === undefined) continue;
       byStack.set(top, (byStack.get(top) ?? new Set()).add(block));
     }
     return byStack;
-  }, [running, flashing, stackOf]);
+  }, [running, flashing, layouts]);
 }
 
 // Stack spots show a bar where the blocks will go; slot spots get a thick outline instead.
@@ -230,8 +220,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const size = useWorkspaceSize(editor);
   const preview = useKeyboardPreview(editor, project);
   const layouts = editor.layoutsFor(useShownProject(editor, project, drag));
-  const stackOf = useStackOfBlock(layouts);
-  const running = useRunningByStack(editor, stackOf);
+  const running = useRunningByStack(editor, layouts);
   const status = useWorkspaceStatus(editor, project, drag);
   const actions = useMemo(() => makeBlockActions(editor, project), [editor, project]);
   useAnnounceFailures(editor);
@@ -249,7 +238,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
           actions={actions}
           running={running.get(layout.top) ?? NOTHING_RUNNING}
           slotTarget={
-            slotTarget !== undefined && stackOf.get(slotTarget.block) === layout.top
+            slotTarget !== undefined && findBox(layouts, slotTarget.block)?.stack.top === layout.top
               ? slotTarget
               : undefined
           }
@@ -278,10 +267,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
 }
 
 function WorkspaceArea({ editor }: { editor: BlockEditor }) {
-  const project = useSyncExternalStore(
-    (listener) => editor.source.subscribe(listener),
-    () => editor.source.read(),
-  );
+  const project = useProject(editor.source);
   const pressEmptySpace = useWorkspaceGestures(editor);
   const tree = useWorkspaceTree();
   const access = useAccess().state;

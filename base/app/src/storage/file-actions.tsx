@@ -6,18 +6,17 @@ import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
 import { fillWords } from '../window/language-files';
 import type { OpenReport } from '../window/open-report';
-import { openAnyFile } from './open-any-file';
-import { OpenChoiceQuestion, openProjectBytes, useOpenChoice } from './open-choice';
-import type { FileOpening, OpenQuestion } from './open-choice';
+import { makeAnyFileOpening, openAnyFile } from './open-any-file';
+import { openProjectBytes } from './open-choice';
+import type { FileOpening } from './open-choice';
 import { listOpenEndings, pickFileToOpen } from './pick-file';
 import type { PickedFile } from './pick-file';
 import type { ChooseForSameProject } from './project-files';
 import { saveProjectFile } from './save-file';
 import type { SaveWay } from './save-file';
 import type { ProjectStorage } from './project-storage';
-import { SameProjectDialog } from './same-project-question';
-import { fileProblemText, useSameProjectChoice } from './use-my-projects';
-import type { PendingChoice } from './use-my-projects';
+import { fileProblemText } from './use-my-projects';
+import { useOpening } from './use-opening';
 
 /** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S, Ctrl/Cmd+O and a dropped file. */
 export type FileActions = {
@@ -58,28 +57,6 @@ function makeFileProblems({ findText, notifications }: FileActionsParts) {
   };
 }
 
-type OpeningQuestionsProps = {
-  question: OpenQuestion | undefined;
-  pendingChoice: PendingChoice | undefined;
-  findText: FindText;
-};
-
-// "Replace or merge?" and "Replace it or keep both?", while one waits for an answer.
-function OpeningQuestions({ question, pendingChoice, findText }: OpeningQuestionsProps) {
-  return (
-    <>
-      {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
-      {pendingChoice !== undefined && (
-        <SameProjectDialog
-          title={pendingChoice.title}
-          findText={findText}
-          onAnswer={pendingChoice.answer}
-        />
-      )}
-    </>
-  );
-}
-
 // True once replaced or merged. Cancel gives false, and an open that fails says why and gives false.
 async function openPluginBytes(
   opening: FileOpening,
@@ -98,23 +75,18 @@ async function openPluginBytes(
 
 /** Saves the open project to a file, and opens any file through the same questions as My Projects. */
 export function useFileActions(parts: FileActionsParts): FileActions {
-  const { storage, findText, mergeSpot, openReport } = parts;
-  const { question, askHowToOpen } = useOpenChoice(storage);
-  const { pendingChoice, choose } = useSameProjectChoice();
+  const { storage, findText, mergeSpot } = parts;
+  const { askHowToOpen, choose, dialogs } = useOpening(storage, findText);
   const fileProblems = makeFileProblems(parts);
-  const openers = () => listFileOpeners(parts.registry);
   function openPicked(picked: PickedFile): void {
-    const opening = { storage, askHowToOpen, mergeSpot, findText, openReport, openers: openers() };
+    const opening = makeAnyFileOpening(parts, askHowToOpen);
     openAnyFile(opening, picked, choose).catch(fileProblems.showOpenProblem);
   }
   async function open(): Promise<void> {
-    const endings = listOpenEndings(openers());
+    const endings = listOpenEndings(listFileOpeners(parts.registry));
     const picked = await pickFileToOpen(findText('storage.openableFiles'), endings);
     if (picked !== undefined) openPicked(picked);
   }
-  const dialogs = (
-    <OpeningQuestions question={question} pendingChoice={pendingChoice} findText={findText} />
-  );
   return {
     save: (way) => {
       const words = {

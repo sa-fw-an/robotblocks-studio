@@ -109,6 +109,7 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { printedPitchText } from './printed-pitch';
+import { makeSettingsService } from './settings-service';
 import { makeTempoService } from './tempo-service';
 import { listModes } from './modes';
 import { makePitchesService } from './pitches-service';
@@ -253,6 +254,7 @@ export default definePlugin({
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));
     api.services.provide('music.tempo', makeTempoService(api));
+    api.services.provide('music.settings', makeSettingsService(api));
     api.services.provide('music.pitches', makePitchesService());
     api.services.provide('music.modes', { listModes });
     api.services.provide('music.key', makeKeyService(api));

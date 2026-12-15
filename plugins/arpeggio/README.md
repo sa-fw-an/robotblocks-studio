@@ -5,8 +5,8 @@ per step, moved up by the semitones marked in that step. Its block is `arpeggio`
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
+| Palette               | Blocks                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `arpeggio` (Start, trigger `tool`, slot `columns`): a click opens the Arpeggio tool |
 
 `columns` is how many steps the grid has: a whole number from 2 to 20, else 4. The
@@ -43,7 +43,7 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell pitches.
-- `sound`: plays the notes.
+- `sound`: plays the notes; Play books them in time with `playPreview`.
 - `logic`: the action it writes.
 
 ## Services it gives

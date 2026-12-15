@@ -1,10 +1,11 @@
 import type { Registry } from '@rbs/kernel';
+import { listChain } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 import { markStack } from '@rbs/program';
 import { readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
-import { findPlaces, listChain } from './project-places';
+import { findPlaces } from './project-places';
 import type { Places } from './project-places';
 import {
   addBlock,
@@ -66,7 +67,7 @@ export function movingTop(moving: MovingBlocks): BlockId {
 export function movingLast(blocks: Record<BlockId, ProjectBlock>, moving: MovingBlocks): BlockId {
   const top = movingTop(moving);
   if (moving.kind === 'existing' && moving.justThis) return top;
-  return listChain(blocks, top).at(-1) ?? top;
+  return listChain({ blocks }, top).at(-1) ?? top;
 }
 
 /** Leaves a slot empty, saved as null, as a change in the step. Undo puts its value back. */

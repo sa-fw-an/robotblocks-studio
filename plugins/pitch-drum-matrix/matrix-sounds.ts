@@ -1,8 +1,11 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { SoundService } from '../sound/services';
-import type { MatrixPitch } from './matrix-model';
+import type { PreviewStep } from '../sound/services';
+import type { Matrix, MatrixPitch } from './matrix-model';
 
+// Each row gets a second, and the drum plays a quarter of a second after the pitch.
+const ROW_SECONDS = 1;
+const DRUM_AFTER_SECONDS = 0.25;
 const PREVIEW_SECONDS = 0.25;
 const PREVIEW_VOLUME = 50;
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
@@ -15,28 +18,29 @@ export function pitchWords(api: PluginApi, pitch: MatrixPitch): string {
   return api.services.get<MusicKeyService>('music.key').pitchWordsInProjectKey(semitones);
 }
 
-/** Plays a pitch now, as music's tools preview it; a name music can't read stays quiet. */
-export function playPitch(api: PluginApi, pitch: MatrixPitch): void {
+// A row sounds its pitch, then its drum a moment later; a name music can't read stays quiet.
+function pitchThenDrum(api: PluginApi, pitch: MatrixPitch, drum: string): PreviewStep[] {
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const semitones = pitches.semitonesOf(pitch);
-  if (semitones === undefined) return;
-  const sound = api.services.get<SoundService>('sound');
-  sound.playNow({
-    channel: PREVIEW_CHANNEL,
-    instrument: PREVIEW_INSTRUMENT,
-    hz: pitches.hertzOfSemitones(semitones),
-    length: PREVIEW_SECONDS,
-    volume: PREVIEW_VOLUME,
-  });
+  const played = { channel: PREVIEW_CHANNEL, length: PREVIEW_SECONDS, volume: PREVIEW_VOLUME };
+  const notes =
+    semitones === undefined
+      ? []
+      : [{ ...played, instrument: PREVIEW_INSTRUMENT, hz: pitches.hertzOfSemitones(semitones) }];
+  // The drums plugin adds each kit sound to the sound service as `drums.<id>`.
+  const hits = [{ ...played, instrument: `drums.${drum}` }];
+  return [
+    { seconds: DRUM_AFTER_SECONDS, notes, hits: [] },
+    { seconds: ROW_SECONDS - DRUM_AFTER_SECONDS, notes: [], hits },
+  ];
 }
 
-// The drums plugin adds each kit sound to the sound service as `drums.<id>`.
-export function playDrum(api: PluginApi, drum: string): void {
-  const sound = api.services.get<SoundService>('sound');
-  sound.hitNow({
-    channel: PREVIEW_CHANNEL,
-    instrument: `drums.${drum}`,
-    length: PREVIEW_SECONDS,
-    volume: PREVIEW_VOLUME,
-  });
+/** A row as preview steps, a second in all: its pitch, then its drum. A row with no drum is one quiet step. */
+export function rowSteps(api: PluginApi, matrix: Matrix, row: number): PreviewStep[] {
+  const pitch = matrix.pitches[row];
+  const drum = matrix.drumOfRow[row];
+  if (pitch === undefined || drum === undefined) {
+    return [{ seconds: ROW_SECONDS, notes: [], hits: [] }];
+  }
+  return pitchThenDrum(api, pitch, drum);
 }
