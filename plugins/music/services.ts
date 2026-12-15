@@ -48,6 +48,20 @@ export type MusicTempoService = {
   projectTempo(): number;
 };
 
+/** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key and the hertz of A4. */
+export type StartingMusic = {
+  tempo: number;
+  meter: { beatsPerBar: number; beatValue: Fraction };
+  key: { tonic: string; mode: string };
+  a4: number;
+};
+
+/** The `music.settings` service: the project's starting music settings, so sheet music and exports start where Play starts. */
+export type MusicSettingsService = {
+  /** The project's settings, else the preset's, else music's defaults, each checked as music checks it. */
+  startingMusic(): StartingMusic;
+};
+
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */

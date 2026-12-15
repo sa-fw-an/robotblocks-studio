@@ -30,7 +30,9 @@ the same score. It adds no blocks and nothing on screen.
   before ties only that pitch (`tiedPitches`, its places in `pitches`), and the other pitches
   are struck fresh.
 - A part starts with the key, meter and tempo its thread set before its first note
-  (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
+  (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's starting
+  music from `music.settings` (the project's settings, else the preset's, else music's
+  defaults), as Play starts.
   The score's tempo is the first part's.
 - A key past seven sharps or flats is written as the key that sounds the same, tonic and
   signature both: G♯ major is A♭ major with four flats, D♭ minor is C♯ minor (`key-signature.ts`).
@@ -74,14 +76,14 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Needs
 
-- `music`: the score is made from music's messages.
+- `music`: the score is made from music's messages, and starts at `music.settings`.
 - `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
 
 ## Services it gives
 
 - `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum
   is written (its name, place, head, staff and General MIDI key), for the Live score.
-  `writeHeard(project, notes, pickup)` writes the notes one thread played so far, as the Live
+  `writeHeard(notes, pickup)` writes the notes one thread played so far, as the Live
   score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
   parts, each written note keeping its run time in seconds and the blocks that played it
   (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,

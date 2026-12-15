@@ -1,7 +1,8 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { HeadlessRender, Project } from '@rbs/plugin-api';
+import { makeFraction, PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { HeadlessRender, PluginApi, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { MusicSettingsService } from '../../music/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ScoreService } from '../services';
@@ -21,7 +22,16 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-// A plugin's tests may not import another plugin, so `music` is an empty stand-in.
+// A plugin's tests may not import another plugin, so `music` is a stand-in giving only the starting music.
+const MUSIC_SETTINGS: MusicSettingsService = {
+  startingMusic: () => ({
+    tempo: 90,
+    meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
+    key: { tonic: 'C', mode: 'major' },
+    a4: 440,
+  }),
+};
+
 const musicStandIn = {
   info: {
     name: 'music',
@@ -31,7 +41,12 @@ const musicStandIn = {
     description: '',
     needs: [],
   },
-  load: () => Promise.resolve({}),
+  load: () =>
+    Promise.resolve({
+      start(api: PluginApi) {
+        api.services.provide('music.settings', MUSIC_SETTINGS);
+      },
+    }),
 };
 
 function startWithOnlyItsNeeds() {
