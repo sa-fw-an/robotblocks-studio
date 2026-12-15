@@ -56,6 +56,7 @@ const LOGIC: BlockDefinition[] = [
   holder('while', TEST, ['do']),
   command('wait', { seconds: { type: 'number', default: 1 } }),
   command('print', { value: { type: 'anything', default: 'hello' } }),
+  command('comment', { text: { type: 'text', default: '' } }),
   command('change-by', { ...BOX, by: { type: 'fraction', default: 1 } }),
   value('get', BOX),
   value('number', { value: { type: 'number', default: 100 } }, true),

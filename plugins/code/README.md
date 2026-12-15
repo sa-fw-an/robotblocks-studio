@@ -13,7 +13,11 @@ shows its block in the editor. The code can be edited and made back into blocks.
   without `await`, like `mouse.random(1, 10)` (`write-expression.ts`).
 - Four blocks are plain JavaScript: `logic.repeat` is `for (let i = 0; i < 4; i++) { … }` (then
   `j`, `k` for loops inside it), `logic.if` is `if (…) { … }`, `logic.if-else` is
-  `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`.
+  `if (…) { … } else { … }`, and `logic.while` is `while (…) { … }`. An if-else whose else
+  holds only an if or if-else is written `} else if (…) {`.
+- A `logic.comment` block is a `//` line of its own, like `// draw the roof`
+  (`comment-block.ts`). Its text can't hold a line break or start with `!` there, so such a
+  comment is written as its call, like `await mouse.comment('! first');`.
 - The logic blocks for sums, comparisons and yes-no are JavaScript signs between their two
   slots, like `a + b`, `a <= b` or `a && b`, and not is `!a` (`operators.ts`). The signs are
   `||`, `&&`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/` and `%`, in JavaScript's
@@ -67,14 +71,18 @@ A project with no blocks saves nothing and says so.
   so a stack deleted meanwhile passes nothing to another.
 - The code is only read, never run. The reader knows only what the tool writes
   (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
-  and plain JavaScript forms above, values, the signs above with brackets, `//` comments, and
+  and plain JavaScript forms above, `else if`, values, the signs above with brackets, `//` comments, and
   `await` and `;` left out or not. Signs are read in JavaScript's order, by the tool's own small
   reader. A sign's block still reads back from its call, like `mouse.plus(1, 2)`.
-- Anything else, like `**`, `==`, `else if`, or a call that isn't on `mouse`, is a problem: the tool
+- Comments: a `//` comment on a line of its own inside a function is a comment block. The only
+  other comment line the tool writes there is a `// !` line, which is a problem (below). A comment after code on its line, like
+  `// folded`, or one outside every function, is only a comment. With the logic plugin off, every
+  comment is only a comment.
+- Anything else, like `**`, `==`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
   like `mouse.number(…)`, a `// !` line as the tool writes it (a
-  comment of your own that starts with `// !` is only a comment), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
+  comment of your own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
   its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
   plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before

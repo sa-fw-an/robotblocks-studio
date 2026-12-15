@@ -135,8 +135,12 @@ test('a plain value block can not hold a plugged block, which the editor could n
   ).toMatchObject({ key: 'problems.notFit', marks: { text: 'value' } });
 });
 
-test('a comment of my own that starts with ! is only a comment', () => {
+test('a comment of my own that starts with ! is a comment block, not a problem', () => {
   expect(
     readCode(inStack('  // ! check this later', '  await mouse.clear();'), SHAPES),
-  ).not.toHaveProperty('problem');
+  ).toMatchObject({
+    stacks: [
+      { blocks: [{ name: 'logic.comment', slots: { text: { plain: '! check this later' } } }, {}] },
+    ],
+  });
 });
