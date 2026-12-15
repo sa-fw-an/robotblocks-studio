@@ -14,7 +14,6 @@ import {
   showDueVisuals,
   watchInstallOffer,
 } from '@rbs/app';
-import type { ToolStore } from '@rbs/app';
 import {
   makeAssetStore,
   openBrowserDatabase,
@@ -101,19 +100,11 @@ function startPluginSet(
   });
 }
 
-// The opener and the shower stay with the base across rebuilds, so plugins' api.tools always reaches them.
-function startToolStore(base: Base): ToolStore {
-  const toolStore = makeToolStore();
-  base.setToolOpener(toolStore.open);
-  base.setBlockShower(toolStore.showBlock);
-  return toolStore;
-}
-
 // Everything the app root needs once the base has started. Storage opens the last project here.
 async function startParts(
   first: PluginSetView,
   opened: Opened,
-  early: Pick<AppParts, 'announcer' | 'notifications' | 'installOffer'>,
+  early: Pick<AppParts, 'announcer' | 'notifications' | 'installOffer' | 'toolStore'>,
 ): Promise<AppParts> {
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
@@ -127,7 +118,6 @@ async function startParts(
   const userSettings = withPresetUnderneath(storedSettings, pluginSet);
   const { language } = readBaseSettings(userSettings.read(), Object.keys(OFFERED_LANGUAGES));
   return {
-    toolStore: startToolStore(base),
     pluginSet,
     source,
     storage,
@@ -178,9 +168,10 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
-  // Made before the base, so plugins can speak and notify from their start.
+  // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);
+  const toolStore = makeToolStore();
   const base = await startBase({
     catalog,
     chosen: choosePlugins(preset, choice.changes),
@@ -193,6 +184,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     }),
     announce: announcer.announce,
     notify: notifications.notify,
+    openTool: toolStore.open,
+    showBlock: toolStore.showBlock,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
@@ -201,7 +194,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const parts = await startParts(
     { base, preset, changes: choice.changes },
     { database, channelName },
-    { announcer, notifications, installOffer },
+    { announcer, notifications, installOffer, toolStore },
   );
   started.parts = parts;
   createRoot(rootElement).render(
