@@ -163,7 +163,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
   const { engine, holds } = makeFakeEngine();
   const api: PluginApi = {
     services: makeFakeServices(),
-    messages: { send: () => undefined, on: () => undefined },
+    messages: { send: () => undefined, on: () => () => undefined },
     settings: { read: (setting) => setting.default, change: notInTheseTests },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: (key) => announced.push(key),

@@ -166,6 +166,7 @@ test('an open tool hears each project change, and the spelling text follows the 
     programChanged.push(() => {
       listener({ name: 'program.changed', data: {} });
     });
+    return () => undefined;
   };
   const service = makeKeyService(api);
   const heard: string[] = [];

@@ -1,6 +1,5 @@
 import { definePlugin } from '@rbs/plugin-api';
 import phraseMakerBlock from './blocks/phrase-maker';
-import { tellProjectChanged } from './project-changes';
 import { PhraseMakerView } from './tools/phrase-maker-view';
 
 // The window is wide enough for the toolbar and a few columns; the grid scrolls inside it.
@@ -19,7 +18,4 @@ export default definePlugin({
       minHeight: MIN_HEIGHT,
     },
   ],
-  start(api) {
-    api.messages.on('program.changed', tellProjectChanged);
-  },
 });

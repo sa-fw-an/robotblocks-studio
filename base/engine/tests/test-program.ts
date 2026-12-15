@@ -60,7 +60,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       },
       find: () => undefined,
     },
-    messages: { send: () => undefined, on: () => undefined },
+    messages: { send: () => undefined, on: () => () => undefined },
     settings: { read: (setting) => setting.default, change: () => undefined },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,

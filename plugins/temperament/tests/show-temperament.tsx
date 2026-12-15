@@ -15,7 +15,6 @@ import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
-import { countProjectChange } from '../project-changes';
 import { TemperamentView } from '../temperament-view';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
@@ -28,6 +27,8 @@ export type ToolRecord = {
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   unsavedWork: boolean[];
+  /** Sends `program.changed`, as the Program does after each edit step. */
+  tellProjectChanged: () => void;
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -139,7 +140,7 @@ function applyStep(step: EditStep, record: ToolRecord): void {
     if (change.setting === 'custom-temperament') record.custom = change.after.split(' ');
     if (change.setting === 'custom-octave') record.octave = change.after;
   }
-  countProjectChange();
+  record.tellProjectChanged();
 }
 
 function fakeWindow(record: ToolRecord): ToolWindow {
@@ -203,8 +204,12 @@ export async function showTemperament(
     written: [],
     played: [],
     unsavedWork: [],
+    tellProjectChanged: () => undefined,
   };
   const kernel = await startTool(setup, record, key);
+  record.tellProjectChanged = () => {
+    kernel.messages.send('program.changed', null);
+  };
   render(<TemperamentView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }
