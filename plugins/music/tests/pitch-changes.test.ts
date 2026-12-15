@@ -1,6 +1,7 @@
 import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import accidental from '../blocks/accidental';
+import hertz from '../blocks/hertz';
 import invert from '../blocks/invert';
 import nthModalPitch from '../blocks/nth-modal-pitch';
 import pitch from '../blocks/pitch';
@@ -8,6 +9,7 @@ import pitchNumber from '../blocks/pitch-number';
 import ratioTranspose from '../blocks/ratio-transpose';
 import scalarTranspose from '../blocks/scalar-transpose';
 import scaleDegree from '../blocks/scale-degree';
+import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import setOctave from '../blocks/set-octave';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
@@ -185,4 +187,16 @@ test('set-pitch-number-offset makes pitch number 0 its pitch instead of C4', () 
   runBlock(pitchNumber, world, { number: 5 });
 
   expect(playedPitches(world)).toEqual([['sol 4'], ['do 5']]);
+});
+
+test('hertz inside transpose 0.5 moves its intervals by the half semitone too', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([semitoneInterval, { semitones: 7 }]), mouthOf([hertz, { hz: 440 }])],
+  });
+
+  runBlock(transpose, world, { semitones: 0.5 });
+
+  const hertzPlayed = world.sound.notes.map((booking) => booking.hz);
+  expect(hertzPlayed[0]).toBeCloseTo(440 * 2 ** (0.5 / 12), 8);
+  expect(hertzPlayed[1]).toBeCloseTo(440 * 2 ** (7.5 / 12), 8);
 });
