@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import { makeCodeShapes } from '../code-shapes';
 import { writeCode } from '../write-code';
 import type { CodeLine } from '../write-code';
 
@@ -27,7 +28,7 @@ export function useCodeLines(api: PluginApi): WrittenCode {
   // Writing the code walks every block, so it is done again only when the count of changes moves.
   return useMemo(() => {
     const project = api.program.read();
-    const lines = writeCode(project, api.text.find('cantShow'));
+    const lines = writeCode(project, makeCodeShapes(api.blocks), api.text.find('cantShow'));
     return { lines, tops: project.stacks.map((stack) => stack.top) };
   }, [api, count]);
 }

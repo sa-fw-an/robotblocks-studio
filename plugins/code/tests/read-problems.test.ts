@@ -1,8 +1,11 @@
 import { expect, test } from 'vitest';
 import { readCode } from '../read-code';
+import { testShapes } from './test-blocks';
+
+const SHAPES = testShapes();
 
 function problemOf(text: string) {
-  const read = readCode(text);
+  const read = readCode(text, SHAPES);
   if (!('problem' in read)) throw new Error('The code read with no problem');
   return { key: read.problem.key, line: read.problem.line, marks: read.problem.marks };
 }
@@ -133,7 +136,7 @@ test('a plain value block can not hold a plugged block, which the editor could n
 });
 
 test('a comment of my own that starts with ! is only a comment', () => {
-  expect(readCode(inStack('  // ! check this later', '  await mouse.clear();'))).not.toHaveProperty(
-    'problem',
-  );
+  expect(
+    readCode(inStack('  // ! check this later', '  await mouse.clear();'), SHAPES),
+  ).not.toHaveProperty('problem');
 });
