@@ -1,5 +1,6 @@
 import type { Change, EditStep, Project } from '@rbs/plugin-api';
 import { applyChange } from './apply-change';
+import { checkBlockCount, countBlocks } from './block-limit';
 import { checkProjectRules } from './project-rules';
 import type { ProgramSetup } from './program-setup';
 import { isSameValue } from './same-value';
@@ -20,6 +21,7 @@ function copyOuterLists(project: Project): Project {
 export function applyStep(project: Project, step: EditStep, setup: ProgramSetup): Project {
   const copy = copyOuterLists(project);
   for (const change of step.changes) applyChange(copy, change, setup);
+  if (step.changes.some((change) => change.kind === 'addBlock')) checkBlockCount(countBlocks(copy));
   checkProjectRules(copy, setup);
   return copy;
 }
