@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicSettingsService } from '../../music/services';
 import type { HeardScore, ScoreService } from '../../score/services';
 import { barStarts } from '../bars';
 import { changeRoom } from '../change-room';
@@ -94,7 +95,8 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
       drawing: writtenDrawing(parts, plan, true, marks),
     };
   }
-  const roll = planPianoRoll(thread.notes);
+  const { a4 } = api.services.get<MusicSettingsService>('music.settings').startingMusic();
+  const roll = planPianoRoll(thread.notes, a4);
   if (roll === undefined) return undefined;
   return {
     kind: 'roll',
