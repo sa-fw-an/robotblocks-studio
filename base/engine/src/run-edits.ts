@@ -2,7 +2,8 @@ import type { BlockId, Change, ProgramApi } from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
 
-const RUN_EDIT_LIMIT = 5000; // not final
+// The most edit steps one run may make, so a runaway program can't flood the project.
+const RUN_EDIT_LIMIT = 5000;
 
 function listRunningBlocks(state: EngineState): Set<BlockId> {
   const running = new Set<BlockId>();

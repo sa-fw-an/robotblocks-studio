@@ -3,8 +3,12 @@ import type { PluginApi, SentMessage } from '@rbs/plugin-api';
 import { makePlugin, messagesDelivered, startTestPlugins } from './test-plugins';
 
 const catalog = [
-  makePlugin('sea', { contents: { messages: ['splashed'] } }),
-  makePlugin('shore', { contents: { messages: ['washed'] } }),
+  makePlugin('sea', {
+    contents: { blocks: [{ name: 'splash', palette: 'waves', shape: 'command' }] },
+  }),
+  makePlugin('shore', {
+    contents: { blocks: [{ name: 'wash', palette: 'waves', shape: 'command' }] },
+  }),
 ];
 
 test('a rebuild stops the old plugins and starts the new set', async () => {
@@ -13,7 +17,7 @@ test('a rebuild stops the old plugins and starts the new set', async () => {
   const rebuilt = await kernel.rebuild(['shore']);
 
   expect(rebuilt.plugins.map(({ info }) => info.name)).toEqual(['shore']);
-  expect([...rebuilt.registry.messages]).toEqual(['shore.washed']);
+  expect([...rebuilt.registry.blocks.keys()]).toEqual(['shore.wash']);
   expect(() => kernel.apiFor('sea')).toThrow('sea is not on');
 });
 
@@ -22,7 +26,7 @@ test('a rebuild leaves the old registry whole, so the window can draw from it un
 
   await kernel.rebuild(['shore']);
 
-  expect([...kernel.registry.messages]).toEqual(['sea.splashed']);
+  expect([...kernel.registry.blocks.keys()]).toEqual(['sea.splash']);
 });
 
 test('stopping the plugins removes everything they added', async () => {
@@ -30,7 +34,7 @@ test('stopping the plugins removes everything they added', async () => {
 
   kernel.stopPlugins();
 
-  expect([...kernel.registry.messages]).toEqual([]);
+  expect([...kernel.registry.blocks.keys()]).toEqual([]);
 });
 
 test("the base's listeners still hear messages after a rebuild", async () => {

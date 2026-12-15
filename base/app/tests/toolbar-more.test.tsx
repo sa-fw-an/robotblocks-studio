@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useFocusReturn } from '@rbs/plugin-api';
-import type { PieceDefinition, PieceSpace, PluginApi } from '@rbs/plugin-api';
+import type { PieceDefinition, PluginApi } from '@rbs/plugin-api';
 import { SEA_WITH_PIECES, showWindow } from './window-setup';
 
 // happy-dom lays nothing out, so every toolbar item is 50 px wide, the run tray 100 px, and the toolbar `room` px.
@@ -51,10 +51,10 @@ afterEach(() => {
 });
 
 // A piece with `act`: the base draws its button; its view draws only a mark, to show the view stays on the page.
-function actPiece(name: string, space: PieceSpace, order: number, icon?: string): PieceDefinition {
+function actPiece(name: string, order: number, icon?: string): PieceDefinition {
   return {
     name,
-    space,
+    space: 'toolbar.end',
     order,
     label: `sea.${name}`,
     icon,
@@ -79,10 +79,10 @@ function pieceWithoutAct(name: string, order: number): PieceDefinition {
 const contents = {
   ...SEA_WITH_PIECES,
   pieces: [
-    actPiece('boat', 'toolbar.start', 400, 'compass'),
-    actPiece('net', 'toolbar.end', 500),
+    actPiece('boat', 400, 'compass'),
+    actPiece('net', 500),
     pieceWithoutAct('crab', 600),
-    actPiece('harbour', 'toolbar.end', 700, 'book'),
+    actPiece('harbour', 700, 'book'),
   ],
 };
 

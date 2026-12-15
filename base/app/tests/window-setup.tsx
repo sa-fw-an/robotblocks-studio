@@ -40,7 +40,6 @@ export const SEA_WORDS: PlainObject = {
   calm: { label: 'Calm' },
   boat: 'Boat',
   harbour: 'Harbour',
-  log: 'Log',
   waves: 'Waves',
   tide: 'Tide',
   broken: 'Broken',
@@ -90,11 +89,9 @@ export const SEA_WITH_PIECES: PluginContents = {
   // The test colours are names, not #RRGGBB, so the window gets none; the theme tests cover colours.
   colors: {},
   pieces: [
-    piece('boat', 'toolbar.start', 400),
+    piece('boat', 'toolbar.end', 400),
     piece('harbour', 'toolbar.end', 850),
-    piece('map', 'stage', 20),
     piece('waves', 'stage', 10),
-    piece('log', 'side.panels', 10),
     piece('tide', 'status.bar', 400),
   ],
   settings: [

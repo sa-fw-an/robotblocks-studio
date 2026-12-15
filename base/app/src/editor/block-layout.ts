@@ -259,7 +259,7 @@ type PlacedPiece = { piece: Piece; place: Place };
 function placeChain(layout: Layout, top: BlockId): { size: Size; placed: PlacedPiece[] } {
   const size: Size = { width: 0, height: 0 };
   const placed: PlacedPiece[] = [];
-  for (const id of listChain(layout.project.blocks, top)) {
+  for (const id of listChain(layout.project, top)) {
     const piece = findPiece(layout, id, false);
     placed.push({ piece, place: { x: 0, y: size.height, depth: 1, isInSlot: false } });
     size.height += piece.height;

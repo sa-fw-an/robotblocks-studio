@@ -1,6 +1,6 @@
 import type { Registry } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { PieceDefinition, PieceSpace } from '@rbs/plugin-api';
-import { pluginOfName } from '../full-name';
 
 /** A plugin's piece with its full name, like `sea.depth`, and the plugin that added it. */
 export type PlacedPiece = { fullName: string; plugin: string; piece: PieceDefinition };

@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { Kernel } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { ToolWindowMode } from '@rbs/plugin-api';
-import { pluginOfName } from '../full-name';
 import { useLayoutSize } from '../window/layout-size';
 import { ToolFrame } from './ToolFrame';
 import type { ShownTool, ToolFrameParts } from './ToolFrame';

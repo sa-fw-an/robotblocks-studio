@@ -3,36 +3,32 @@ import type { ReactNode } from 'react';
 import { DockedTools, FloatingTools } from '../tools/ToolWindows';
 import type { ToolParts } from '../tools/ToolWindows';
 import { listPieces } from './piece-order';
-import type { PlacedPiece } from './piece-order';
 import { paletteButtons } from './palette-buttons';
 import { PaletteCard } from './PaletteCard';
 import { PaletteFold } from './PaletteFold';
 import { PaletteSpace } from './PaletteSpace';
-import { PieceTabs } from './PieceTabs';
 import type { PieceParts } from './PieceView';
 import { StageCard } from './StageCard';
 import { usePaletteModes } from './use-palette-modes';
 import type { UserSettings } from './user-settings';
 
 type SidePanelsProps = {
-  pieces: PlacedPiece[];
   parts: PieceParts;
   phoneStatusBar: ReactNode;
 };
 
-function SidePanels({ pieces, parts, phoneStatusBar }: SidePanelsProps): ReactNode {
-  if (pieces.length === 0 && phoneStatusBar === undefined) return null;
-  const label = parts.findText('window.spaces.panels');
+// Only a phone fills the side panels, with its status items.
+function SidePanels({ parts, phoneStatusBar }: SidePanelsProps): ReactNode {
+  if (phoneStatusBar === undefined) return null;
   return (
     <aside
       id="rbs-side-panels"
       className="rbs-side-panels"
       data-rbs-target="side.panels"
-      aria-label={label}
+      aria-label={parts.findText('window.spaces.panels')}
       data-space
       tabIndex={-1}
     >
-      {pieces.length > 0 && <PieceTabs pieces={pieces} parts={parts} label={label} />}
       {phoneStatusBar}
     </aside>
   );
@@ -141,11 +137,7 @@ export function WindowMiddle(props: WindowMiddleProps): ReactNode {
           />
         }
       />
-      <SidePanels
-        pieces={listPieces(props.registry, 'side.panels')}
-        parts={parts}
-        phoneStatusBar={props.phoneStatusBar}
-      />
+      <SidePanels parts={parts} phoneStatusBar={props.phoneStatusBar} />
       <DockedTools parts={props.toolParts} />
     </div>
   );

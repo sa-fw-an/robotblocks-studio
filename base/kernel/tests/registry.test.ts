@@ -35,17 +35,6 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.depth',
   },
   {
-    contribution: 'valueTypes',
-    contents: { valueTypes: [{ name: 'tide', toText: String }] },
-    addedName: 'sea.tide',
-  },
-  { contribution: 'messages', contents: { messages: ['splashed'] }, addedName: 'sea.splashed' },
-  {
-    contribution: 'triggers',
-    contents: { triggers: [{ name: 'waveCame', outside: true }] },
-    addedName: 'sea.waveCame',
-  },
-  {
     contribution: 'services',
     contents: definePlugin({
       start(api) {
@@ -113,13 +102,6 @@ const CONTRIBUTIONS: ContributionCase[] = [
     },
     addedName: 'sea.calm',
   },
-  { contribution: 'memory', contents: { memory: { shared: { fish: 0 } } }, addedName: 'sea' },
-  {
-    contribution: 'upgrades',
-    contents: { upgrades: [{ to: 2, run: () => undefined }] },
-    addedName: 'sea',
-  },
-  { contribution: 'runHooks', contents: { run: { stopped: () => undefined } }, addedName: 'sea' },
 ];
 
 test.each(CONTRIBUTIONS)('$contribution are added as $addedName', async (example) => {

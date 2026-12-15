@@ -44,12 +44,6 @@
   white-space: nowrap;
 }
 
-.rbs-card-header .rbs-tabs {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-}
-
 .rbs-card-buttons {
   display: flex;
   margin-inline-start: auto;
