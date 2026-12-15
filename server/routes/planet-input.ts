@@ -85,6 +85,15 @@ function readThumbnail(value: JsonValue | undefined): string | null | undefined 
   return typeof value === 'string' && isPngThumbnail(value) ? value : undefined;
 }
 
+// The save file and its picture, which both a new project and a new version send.
+function readFileAndPicture(body: JsonObject): Checked<Pick<Entry, 'file' | 'thumbnail'>> {
+  const file = readFile(body.file);
+  if (file === undefined) return fail('bad-file');
+  const thumbnail = readThumbnail(body.thumbnail);
+  if (thumbnail === undefined) return fail('bad-thumbnail');
+  return { isOk: true, value: { file, thumbnail } };
+}
+
 /** Checks a body that publishes or updates a project. Each part has its own error code, so the app can say which is wrong. */
 export function readEntry(body: JsonValue | undefined): Checked<Entry> {
   if (!isObject(body)) return fail('bad-body');
@@ -94,11 +103,9 @@ export function readEntry(body: JsonValue | undefined): Checked<Entry> {
   if (description === undefined) return fail('bad-description');
   const tags = readTags(body.tags ?? []);
   if (tags === undefined) return fail('bad-tags');
-  const file = readFile(body.file);
-  if (file === undefined) return fail('bad-file');
-  const thumbnail = readThumbnail(body.thumbnail);
-  if (thumbnail === undefined) return fail('bad-thumbnail');
-  return { isOk: true, value: { title, description, tags, file, thumbnail } };
+  const saved = readFileAndPicture(body);
+  if (!saved.isOk) return saved;
+  return { isOk: true, value: { title, description, tags, ...saved.value } };
 }
 
 /** Checks a body that saves a new version: a short message, the save file and its picture. */
@@ -106,11 +113,9 @@ export function readMoment(body: JsonValue | undefined): Checked<Moment> {
   if (!isObject(body)) return fail('bad-body');
   const message = readTrimmedText(body.message, MOST_MESSAGE_CHARS);
   if (message === undefined || message === '') return fail('bad-message');
-  const file = readFile(body.file);
-  if (file === undefined) return fail('bad-file');
-  const thumbnail = readThumbnail(body.thumbnail);
-  if (thumbnail === undefined) return fail('bad-thumbnail');
-  return { isOk: true, value: { message, file, thumbnail } };
+  const saved = readFileAndPicture(body);
+  if (!saved.isOk) return saved;
+  return { isOk: true, value: { message, ...saved.value } };
 }
 
 /** A string field of the body, like the owner key, or undefined when it is missing or too long. */
