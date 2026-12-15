@@ -18,16 +18,16 @@ function toolbar(room: number, changes: Partial<ToolbarRoom> = {}): ToolbarRoom 
 }
 
 const PIECES: ToolbarPieceRoom[] = [
-  { fullName: 'sea.boat', order: 400, side: 'start', width: 50 },
-  { fullName: 'sea.harbour', order: 700, side: 'end', width: 50 },
-  { fullName: 'sea.net', order: 500, side: 'end', width: 50 },
+  { fullName: 'sea.boat', order: 400, width: 50 },
+  { fullName: 'sea.harbour', order: 700, width: 50 },
+  { fullName: 'sea.net', order: 500, width: 50 },
 ];
 
 test('nothing moves when every piece fits', () => {
   expect(choosePiecesToMove(toolbar(400), PIECES)).toEqual([]);
 });
 
-test('the piece with the highest order moves first, whichever side it is on', () => {
+test('the piece with the highest order moves first', () => {
   expect(choosePiecesToMove(toolbar(390), PIECES)).toEqual(['sea.harbour']);
 });
 
@@ -41,17 +41,17 @@ test('every plugin piece moves when even one does not fit, and the base items st
 });
 
 test('gaps between items and around the run tray count', () => {
-  // All shown: 155 px start, 160 px end and the tray with two 10 px gaps make 435 px.
+  // All shown: 100 px start, 215 px end and the tray with two 10 px gaps make 435 px.
   const withGaps = toolbar(430, { sideGap: 10, itemGap: 5 });
 
   expect(choosePiecesToMove(withGaps, PIECES)).toEqual(['sea.harbour']);
 });
 
 test('with the run tray in the middle, both sides get the room of the fuller one', () => {
-  // The start side is 150 px, so the end side gets 150 px too: 400 px in all with the tray.
+  // The end side is 200 px, so the start side gets 200 px too: 500 px in all with the tray.
   const centered = toolbar(390, { isRunCentered: true });
 
-  expect(choosePiecesToMove(centered, PIECES.slice(0, 1))).toEqual(['sea.boat']);
+  expect(choosePiecesToMove(centered, PIECES)).toEqual(['sea.harbour', 'sea.net']);
 });
 
 test('on an upright phone the run tray has its own row, so its width is left out', () => {
