@@ -75,7 +75,7 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
 
    `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEMS` in `plugins/planet/planet-calls.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
-   A real one: the `planet` plugin checks `planet` as its window opens, and says why when it is off (`plugins/planet/tools/use-server-feature.ts`).
+   A real one: the `planet` plugin checks `planet` for its toolbar button (`plugins/planet/watch-planet.ts`).
 
 `whyOff` gives words in the app's language for each reason:
 
@@ -86,6 +86,34 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
 | `featureOff` | The server answers, but this server feature is not set up. |
 
 A failed check is not kept, so once the person starts the server or fixes the address, the next check finds it.
+
+## Show a toolbar button only when the server has your feature
+
+A toolbar piece with `act` may give `watchButton`. The base calls it once, with your plugin's `api` and a `show` function, and draws the button the way each `show` says:
+
+| State | The button |
+|---|---|
+| `{ kind: 'ready' }` | Drawn as usual. It can move into More when the toolbar is narrow. |
+| `{ kind: 'greyed', why }` | Greyed. It stays in the tab order, and its tip and screen reader description say `why`. Pressing it does nothing. |
+| `{ kind: 'hidden' }` | Not drawn. |
+
+`watchButton` gives back a function that stops watching; the base calls it when the toolbar goes. Check every few seconds with a page timer, since the address can change in Settings and a server can start later. `server-check` keeps a good answer for a minute, so most checks ask nothing of the server:
+
+```ts
+watchButton(api, show) {
+  const serverCheck = api.services.get<ServerCheckService>('server-check');
+  const check = () => {
+    void serverCheck.checkFeature('share').then((found) => {
+      show(found.isOn ? { kind: 'ready' } : { kind: 'greyed', why: serverCheck.whyOff(found.reason) });
+    });
+  };
+  check();
+  const timer = setInterval(check, 10_000);
+  return () => {
+    clearInterval(timer);
+  };
+},
+```
 
 ## Don't
 
