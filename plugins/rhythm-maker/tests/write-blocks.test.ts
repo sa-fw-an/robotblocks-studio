@@ -2,13 +2,7 @@ import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Ruler } from '../rulers';
-import {
-  makeDrumMachineStep,
-  makeRhythmsStep,
-  mergedValues,
-  placeFor,
-  runsOf,
-} from '../write-blocks';
+import { makeDrumMachineStep, makeRhythmsStep, mergedValues, runsOf } from '../write-blocks';
 import { makeProject } from './projects';
 
 const QUARTER = makeFraction(1, 4);
@@ -44,20 +38,20 @@ function toolProject() {
 
 test('"Save rhythms" writes these blocks: one action of rhythm blocks merged from every ruler (golden)', () => {
   const project = toolProject();
-  const step = makeRhythmsStep(project, RULERS, WORDS, placeFor(project, 't1'));
+  const step = makeRhythmsStep(project, RULERS, WORDS, 't1');
   expect(step).toEqual(readGolden('save-rhythms.json'));
 });
 
 test('"Save drum machine" writes these blocks: an action for each drum, with repeats and rests (golden)', () => {
   const project = toolProject();
-  const step = makeDrumMachineStep(project, RULERS, WORDS, placeFor(project, 't1'));
+  const step = makeDrumMachineStep(project, RULERS, WORDS, 't1');
   expect(step).toEqual(readGolden('save-drum-machine.json'));
 });
 
 test('two rulers of the same drum get two action names, so each call finds one action', () => {
   const twoKicks = [RULERS[1], RULERS[1]].flatMap((ruler) => ruler ?? []);
   const project = makeProject({ a1: { name: 'logic.action', slots: { name: 'kick action' } } });
-  const step = makeDrumMachineStep(project, twoKicks, WORDS, { x: 0, y: 0 });
+  const step = makeDrumMachineStep(project, twoKicks, WORDS, undefined);
   const names = step.changes.flatMap((change) =>
     change.kind === 'addBlock' && change.block.name === 'logic.action'
       ? [change.block.slots?.name]
@@ -86,37 +80,33 @@ test('merging rulers keeps every place any ruler splits', () => {
   ]);
 });
 
-test('the actions go beside the tool block, or near the corner when no block opened the tool', () => {
-  expect(placeFor(makeProject(), undefined)).toEqual({ x: 40, y: 40 });
-});
-
 test('an instrument ruler saves an action holding set-instrument, with middle C notes in its rhythm', () => {
   const violin: Ruler = { sound: 'sound.violin', cells: [{ value: HALF, isRest: false }] };
-  const step = makeDrumMachineStep(makeProject(), [violin], WORDS, { x: 0, y: 0 });
+  const step = makeDrumMachineStep(makeProject(), [violin], WORDS, undefined);
   expect(step.changes.slice(0, 4)).toEqual([
     {
       kind: 'addBlock',
-      id: 'rm1',
+      id: 'rm4',
       block: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
     },
     {
       kind: 'addBlock',
-      id: 'rm2',
-      block: { name: 'music.note', slots: { value: '1/2' }, inside: { do: 'rm1' } },
+      id: 'rm3',
+      block: { name: 'music.note', slots: { value: '1/2' }, inside: { do: 'rm4' } },
     },
     {
       kind: 'addBlock',
-      id: 'rm3',
+      id: 'rm2',
       block: {
         name: 'music.set-instrument',
         slots: { instrument: 'sound.violin' },
-        inside: { do: 'rm2' },
+        inside: { do: 'rm3' },
       },
     },
     {
       kind: 'addBlock',
-      id: 'rm4',
-      block: { name: 'logic.action', slots: { name: 'violin action' }, inside: { do: 'rm3' } },
+      id: 'rm1',
+      block: { name: 'logic.action', slots: { name: 'violin action' }, inside: { do: 'rm2' } },
     },
   ]);
 });

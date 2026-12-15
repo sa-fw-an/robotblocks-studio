@@ -1,9 +1,9 @@
-import { START_MOUTH } from '@rbs/plugin-api';
+import { makeIdMaker, START_MOUTH } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { GridRow } from './grid';
 import { readRow } from './read-setup';
 import type { OptionalPlugins } from './read-setup';
-import { makeIdMaker, rowBlock } from './write-blocks';
+import { ID_START, rowBlock } from './write-blocks';
 
 const MOUTH: LinkPlace = { kind: 'mouth', mouth: START_MOUTH };
 const NEXT: LinkPlace = { kind: 'next' };
@@ -38,7 +38,7 @@ function planMouth(
   });
   const kept = rowIds.slice(0, rows.length);
   const dropped = rowIds.slice(rows.length);
-  const nextId = makeIdMaker(project);
+  const nextId = makeIdMaker(project, ID_START);
   const added = rows.slice(rowIds.length).map((row) => ({ id: nextId(), block: rowBlock(row) }));
   const chain = mouth.filter((id) => !dropped.includes(id));
   const lastKept = kept.at(-1);

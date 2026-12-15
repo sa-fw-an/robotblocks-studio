@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import type { BlockId, EditStep, PluginApi, Position, Project, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, EditStep, PluginApi, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler } from '../rulers';
 import { restoreRulers, rulersToSave, upgradeOldRulers } from '../saved-rulers';
-import { makeDrumMachineStep, makeRhythmsStep, placeFor } from '../write-blocks';
+import { makeDrumMachineStep, makeRhythmsStep } from '../write-blocks';
 import type { SaveWords } from '../write-blocks';
 
 /** The rulers now, and the rulers before each change, for the tool's own Undo. */
 type RulerState = { rulers: Ruler[]; history: Ruler[][] };
 
-type MakeStep = (project: Project, rulers: Ruler[], words: SaveWords, at: Position) => EditStep;
+type MakeStep = (
+  project: Project,
+  rulers: Ruler[],
+  words: SaveWords,
+  toolBlock: BlockId | undefined,
+) => EditStep;
 
 function changeRuler(old: RulerState, index: number, change: (ruler: Ruler) => Ruler): RulerState {
   const ruler = old.rulers[index];
@@ -35,7 +40,7 @@ function saveRulers(
     rhythm: api.text.find('tool.rhythmName'),
     drumAction: api.text.find('tool.drumAction'),
   };
-  api.program.apply(makeStep(project, rulers, words, placeFor(project, openedFrom)));
+  api.program.apply(makeStep(project, rulers, words, openedFrom));
   api.announce('tool.saved');
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import type { PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { MatrixGrid } from './matrix-grid';
@@ -31,7 +31,7 @@ function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
 }
 
 // One edit step for every row's blocks, so one undo takes them all back.
-function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
+function makeMatrixBlocks(api: PluginApi, matrix: Matrix, toolBlock: BlockId | undefined): void {
   const blocks = matrixBlocks(matrix, {
     pitches: api.services.get<MusicPitchesService>('music.pitches'),
     key: api.services.get<MusicKeyService>('music.key'),
@@ -39,7 +39,7 @@ function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
   if (blocks.length === 0) return;
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(
-    tools.addStackStep(api.program.read(), blocks, 'pitch-drum-matrix.steps.makeDrums'),
+    tools.addStackStep(api.program.read(), blocks, 'pitch-drum-matrix.steps.makeDrums', toolBlock),
   );
 }
 
@@ -88,7 +88,7 @@ export function MatrixView({ api, toolWindow }: ToolProps): ReactNode {
         hasMarks={hasMarks}
         togglePlay={player.togglePlay}
         make={() => {
-          makeMatrixBlocks(api, matrix);
+          makeMatrixBlocks(api, matrix, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
         clear={() => {

@@ -63,6 +63,8 @@ export { firstFreeName, followRenames } from './incoming';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
+export { makeIdMaker, newStacksStep } from './new-blocks';
+export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';
 export type { NotificationKind, NotifyOptions } from './notifications';
 export type { PaletteDefinition } from './palettes';

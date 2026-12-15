@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, semitonesOfBase } from './base-pitch';
 import { EqualDivisionForm } from './equal-division-form';
@@ -66,9 +66,10 @@ type ButtonsProps = {
   api: PluginApi;
   choice: TemperamentChoice;
   player: ReturnType<typeof usePlayAll>;
+  toolBlock: BlockId | undefined;
 };
 
-function TemperamentButtons({ api, choice, player }: ButtonsProps): ReactNode {
+function TemperamentButtons({ api, choice, player, toolBlock }: ButtonsProps): ReactNode {
   return (
     <div className="rbs-tool-row">
       <button type="button" aria-pressed={player.isPlaying} onClick={player.togglePlay}>
@@ -77,7 +78,7 @@ function TemperamentButtons({ api, choice, player }: ButtonsProps): ReactNode {
       <button
         type="button"
         onClick={() => {
-          makeTemperamentBlock(api, choice);
+          makeTemperamentBlock(api, choice, toolBlock);
         }}
       >
         {api.text.find('makeBlocks')}
@@ -177,12 +178,13 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
   };
   const shownStep = player.isPlaying ? player.soundingStep : pickedStep;
   const choiceProps = { api, choice, change };
+  const buttonsProps = { api, choice, player, toolBlock: toolWindow.openedFrom };
   const tableEdit = choice.name === CUSTOM_TEMPERAMENT ? edit : undefined;
   const tableProps = { api, steps, base: choice.base, baseHz, pickedStep: shownStep, pick };
   return (
     <div className="rbs-tool-stack">
       <ChoiceBoxes {...choiceProps} />
-      <TemperamentButtons api={api} choice={choice} player={player} />
+      <TemperamentButtons {...buttonsProps} />
       <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} shown={shown} />
       <TemperamentCircle
         shown={shown}

@@ -1,21 +1,16 @@
-import type { BlockCtx, BlockId, Project } from '@rbs/plugin-api';
+import { makeIdMaker } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 
 // A new start stack sits to the right of every other stack, so it never covers one.
 const NEW_STACK_GAP = 300;
 const NEW_STACK_Y = 20;
-const ID_PREFIX = 'thread';
-
 // Counting, not random, so the same program makes the same ids every run.
-function freshBlockId(project: Project): BlockId {
-  let count = 1;
-  while (Object.hasOwn(project.blocks, `${ID_PREFIX}${String(count)}`)) count++;
-  return `${ID_PREFIX}${String(count)}`;
-}
+const ID_START = 'thread';
 
 /** Adds an empty start stack with this name, with one edit step, and gives back its top block id. */
 export function addStartStack(ctx: BlockCtx, name: string): BlockId {
   const project = ctx.program.read();
-  const id = freshBlockId(project);
+  const id = makeIdMaker(project, ID_START)();
   const rightmost = Math.max(0, ...project.stacks.map((stack) => stack.x));
   ctx.program.apply({
     label: 'ensemble.new-thread.label',

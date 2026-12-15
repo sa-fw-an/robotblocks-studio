@@ -1,3 +1,4 @@
+import { makeIdMaker } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, PlainValue, Project, ProjectBlock } from '@rbs/plugin-api';
 import { SYNTH_BLOCKS } from './design-parts';
 import { effectStarts } from './effect-parts';
@@ -9,12 +10,8 @@ import { TIMBRE_BLOCKS } from './timbre-blocks';
 const NEW_STACK_PLACE = { x: 40, y: 40 };
 const MOUTH = { kind: 'mouth', mouth: 'do' } as const;
 
-// Ids only need to be unique inside the project, so counting up from the block count is enough.
-function freeId(project: Project): BlockId {
-  let number = Object.keys(project.blocks).length + 1;
-  while (project.blocks[`timbre${number}`] !== undefined) number += 1;
-  return `timbre${number}`;
-}
+// Ids only need to be unique inside the project.
+const ID_START = 'timbre';
 
 /** A block of this full name with every slot at its default, so the tool can change any slot later. */
 function makeDesignBlock(name: string): ProjectBlock {
@@ -70,7 +67,7 @@ function setSlotChanges(link: ChainLink, slot: string, value: PlainValue): Chang
 
 /** Adds a timbre block as a new stack, for a tool opened from the Tools list in a project with none. */
 export function addTimbreStep(project: Project): EditStep {
-  const id = freeId(project);
+  const id = makeIdMaker(project, ID_START)();
   const stack = { top: id, ...NEW_STACK_PLACE };
   return makeStep(
     'addTimbre',
@@ -92,7 +89,7 @@ export function setSettingStep(
   if (link !== undefined) {
     return makeStep('change', setSlotChanges(link, setting.slot, setting.value), [link.id]);
   }
-  const id = freeId(project);
+  const id = makeIdMaker(project, ID_START)();
   const block = makeDesignBlock(setting.block);
   const added = { ...block, slots: { ...block.slots, [setting.slot]: setting.value } };
   return makeStep('change', appendChanges(project, top, id, added), [id]);
@@ -114,7 +111,7 @@ export function chooseSynthStep(project: Project, top: BlockId, blockName: strin
   const block = makeDesignBlock(blockName);
   const old = findLast(project, top, SYNTH_BLOCKS);
   if (old !== undefined) return makeStep('chooseSynth', replaceChanges(old, block), [old.id]);
-  const id = freeId(project);
+  const id = makeIdMaker(project, ID_START)();
   const first = listMouth(project, top)[0];
   const changes: Change[] = [
     { kind: 'addBlock', id, block: first === undefined ? block : { ...block, next: first.id } },
@@ -125,7 +122,7 @@ export function chooseSynthStep(project: Project, top: BlockId, blockName: strin
 
 /** Adds a block of this name at the end of the timbre, like another filter or partial. */
 export function addBlockStep(project: Project, top: BlockId, blockName: string): EditStep {
-  const id = freeId(project);
+  const id = makeIdMaker(project, ID_START)();
   return makeStep('add', appendChanges(project, top, id, makeDesignBlock(blockName)), [id]);
 }
 

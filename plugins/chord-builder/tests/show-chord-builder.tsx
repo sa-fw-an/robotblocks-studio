@@ -2,10 +2,17 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import { ChordBuilderView } from '../chord-builder-view';
 import contents from '../main';
 import info from '../plugin';
@@ -86,7 +93,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       return emptyStep(label);
     },
     addStacksStep: (_project, _stacks, label) => emptyStep(label),
-    addActionStep: (_project, _word, _blocks, label) => emptyStep(label),
+    addActionStep: (_project, _action, label) => emptyStep(label),
   };
 }
 

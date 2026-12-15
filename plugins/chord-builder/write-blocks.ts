@@ -1,5 +1,5 @@
-import type { PluginApi } from '@rbs/plugin-api';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
+import type { ToolsService } from '../tools/services';
 import { chordNotes } from './chords';
 import type { ChordName } from './chords';
 import { spellNote } from './keys';
@@ -31,13 +31,18 @@ export function progressionBlocks({ key, beatsPerBar, beats }: Progression): New
 }
 
 /** Writes the progression as a new stack in one edit step, so one undo takes it back. */
-export function makeChordBlocks(api: PluginApi, progression: Progression): void {
+export function makeChordBlocks(
+  api: PluginApi,
+  progression: Progression,
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(
     tools.addStackStep(
       api.program.read(),
       progressionBlocks(progression),
       'chord-builder.steps.makeChords',
+      toolBlock,
     ),
   );
 }
