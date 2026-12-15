@@ -1,7 +1,6 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, nameKey } from '@rbs/plugin-api';
 import type { Incoming, IncomingSlot, PlainObject, PlainValue } from '@rbs/plugin-api';
 import { findNameSlots, namesOf, renamedSlots, renameKeys } from './name-slots';
-import { nameKey } from './names';
 import { readVariableInfo, savedVariableList, VARIABLE_NAME_SLOT } from './variables';
 import type { VariableInfo } from './variables';
 
