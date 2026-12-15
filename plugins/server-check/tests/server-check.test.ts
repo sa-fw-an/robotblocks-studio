@@ -94,3 +94,49 @@ test('a kept answer goes stale after a minute, so the server is asked again', as
 
   expect(fetchFake).toHaveBeenCalledTimes(2);
 });
+
+test('call posts a JSON body to the route and gives back the answer', async () => {
+  const fetchFake = serverAnswers({ projects: [] });
+  const check = await startServerCheck('http://localhost:8787');
+
+  const answer = await check.call('/planet/publish', { body: { title: 'Hi' }, waitMs: 1000 });
+
+  expect(answer).toEqual({ isOk: true, value: { projects: [] } });
+  expect(fetchFake).toHaveBeenCalledWith(
+    'http://localhost:8787/planet/publish',
+    expect.objectContaining({ method: 'POST', body: '{"title":"Hi"}' }),
+  );
+});
+
+test("call gives the server's error code when the server says no", async () => {
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(Response.json({ error: 'too-many' }, { status: 429 })),
+  );
+  const check = await startServerCheck('http://localhost:8787');
+
+  expect(await check.call('/ai/debug', { waitMs: 1000 })).toEqual({
+    isOk: false,
+    error: 'too-many',
+  });
+});
+
+test('call gives no-answer when the server does not answer', async () => {
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+  const check = await startServerCheck('http://localhost:8787');
+
+  expect(await check.call('/ai/debug', { waitMs: 1000 })).toEqual({
+    isOk: false,
+    error: 'no-answer',
+  });
+});
+
+test('call gives no-answer when no server address is set', async () => {
+  const fetchFake = serverAnswers({});
+  const check = await startServerCheck(null);
+
+  expect(await check.call('/ai/debug', { waitMs: 1000 })).toEqual({
+    isOk: false,
+    error: 'no-answer',
+  });
+  expect(fetchFake).not.toHaveBeenCalled();
+});

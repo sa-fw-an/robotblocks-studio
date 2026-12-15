@@ -22,6 +22,23 @@ function serverCheckStandIn(check: FeatureCheck) {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve(check),
     whyOff: (reason) => `off because ${reason}`,
+    // Like the real one, at the checked address: the test's stand-in fetch gives the answer.
+    call: async (path, { body, waitMs }) => {
+      const address = check.isOn ? check.address : '';
+      const sent = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
+      try {
+        const response = await fetch(`${address}${path}`, {
+          ...sent,
+          signal: AbortSignal.timeout(waitMs),
+        });
+        const value: unknown = await response.json();
+        if (response.ok) return { isOk: true, value };
+        const hasError = typeof value === 'object' && value !== null && 'error' in value;
+        return { isOk: false, error: hasError ? String(value.error) : 'no-answer' };
+      } catch {
+        return { isOk: false, error: 'no-answer' };
+      }
+    },
   };
   const label = { name: 'server-check', version: 1, api: PLUGIN_API_VERSION, title: '' };
   return {

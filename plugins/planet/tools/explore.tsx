@@ -29,7 +29,7 @@ function addNew(earlier: SharedProject[], page: SharedProject[]): SharedProject[
 function useFound(planet: Planet) {
   const [found, setFound] = useState<Found>({ query: FIRST_QUERY, projects: [], hasMore: false });
   async function find(query: ListQuery): Promise<void> {
-    const answer = await listShared(planet.address, query);
+    const answer = await listShared(planet.server, query);
     if (!answer.isOk) {
       planet.say(answer.problem);
       return;

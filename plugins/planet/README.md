@@ -11,12 +11,12 @@ The Planet tool: share projects online, and find, open and remix what others sha
 - **Publish this project…** sends the open project's save file from `api.files.saveFile()`, with its sounds and pictures, as base64. The dialog shows a small picture of what the stage holds at the end of the project, drawn with the stage's own painter (`thumbnail.ts`). With the `stage` plugin off, the project is shared with no picture.
 - Publishing gives back a secret **owner key**. It is kept in this browser with the tool's saved data, never in the project (`planet-memory.ts`). Clearing the site's data, or using another browser, loses it for good: then nobody can update or delete that project, and the dialog says so before publishing. **My projects** lists those projects, to open, update with the open project, or delete.
 - **Report…** asks first, then tells the server. After a few reports from different people, the server hides the project.
-- Every answer from the server is checked before it is used (`planet-answers.ts`). A picture is shown only when it is a PNG data URL. Server errors become plain words under `problems` (`planet-calls.ts`).
+- Every answer from the server is checked before it is used (`planet-answers.ts`). A picture is shown only when it is a PNG data URL. Each call goes through the `server-check` service's `call` and waits up to 30 seconds. Server errors become plain words under `problems` (`planet-calls.ts`).
 - One task runs at a time. Its result is said in the window's status line, which screen readers read out.
 
 ## Needs
 
-- `server-check`: to know whether the server has Planet on, and why not.
+- `server-check`: to know whether the server has Planet on, and why not, and to call it.
 - `stage` (optional): to draw the picture of the project.
 
 ## Services it gives
