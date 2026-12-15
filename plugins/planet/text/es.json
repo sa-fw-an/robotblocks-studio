@@ -1,21 +1,40 @@
 {
   "title": "Planeta",
-  "description": "Comparte proyectos en línea, y busca, abre y remezcla lo que comparten otros.",
-  "checking": "Preguntando al servidor…",
-  "tryAgain": "Probar de nuevo",
-  "publish": "Publicar este proyecto…",
+  "description": "Comparte proyectos en línea, guarda momentos a los que volver, y busca, abre y remezcla lo que comparten otros.",
+  "page": {
+    "subtitle": "Proyectos que comparten todos, y la historia de los tuyos",
+    "screens": "Mostrar",
+    "close": "Cerrar Planeta"
+  },
   "screens": {
     "explore": "Explorar",
     "mine": "Mis proyectos"
   },
+  "menu": {
+    "explore": "Explorar Planeta",
+    "mine": "Mis proyectos",
+    "startTracking": "Empezar a seguir…",
+    "saveMoment": "Guardar este momento…",
+    "timeTravel": "Viaje en el tiempo…",
+    "notTracked": "Aún sin seguir",
+    "notTrackedHint": "Empieza a seguirlo para guardar cada momento.",
+    "tracked": "Seguido en Planeta",
+    "trackedAs": "Los momentos van a «{title}»."
+  },
   "find": {
     "words": "Palabras",
+    "wordsHint": "Título o descripción",
     "tag": "Etiqueta",
+    "tagHint": "Cualquier etiqueta",
     "order": "Orden",
     "newest": "Más nuevos",
     "remixed": "Más remezclados",
     "go": "Buscar",
-    "more": "Mostrar más"
+    "more": "Mostrar más",
+    "tagsLabel": "Etiquetas",
+    "loading": "Buscando proyectos…",
+    "emptyTitle": "No se encontraron proyectos",
+    "emptyText": "Prueba otras palabras u otra etiqueta."
   },
   "card": {
     "open": "Abrir",
@@ -24,17 +43,29 @@
     "tags": "Etiquetas",
     "remixes": "Remezclas: {count}",
     "noPicture": "Sin imagen",
-    "pictureAlt": "El escenario de «{title}»"
+    "pictureAlt": "El escenario de «{title}»",
+    "remixedFrom": "Remezcla de «{title}»"
+  },
+  "viewer": {
+    "close": "Cerrar",
+    "noDescription": "Sin descripción.",
+    "versions": "Momentos guardados: {count}",
+    "changed": "Cambiado {when}"
   },
   "mineList": {
-    "empty": "Aquí aparecen los proyectos que publicas desde este navegador.",
+    "emptyTitle": "Aún no has compartido nada",
+    "empty": "Aquí aparecen los proyectos que publicas desde este navegador, con cada momento que guardas.",
+    "startTracking": "Empezar a seguir este proyecto…",
+    "openHere": "Abierto ahora",
     "open": "Abrir",
-    "update": "Actualizar con este proyecto…",
-    "delete": "Borrar…"
+    "timeTravel": "Viaje en el tiempo…",
+    "update": "Actualizar…",
+    "delete": "Eliminar…"
   },
   "publishDialog": {
     "title": "Publicar en Planeta",
     "updateTitle": "Actualizar en Planeta",
+    "intro": "Planeta lo guarda como el primer momento. Guarda más momentos después y vuelve a cualquiera.",
     "name": "Título",
     "description": "Descripción",
     "tags": "Etiquetas, separadas por espacios",
@@ -43,45 +74,81 @@
     "picture": "Lo que muestra el escenario al final del proyecto.",
     "pictureAlt": "El escenario al final del proyecto",
     "noPicture": "Se comparte sin imagen.",
-    "keyNote": "Solo este navegador podrá actualizarlo o borrarlo después. Si se borran los datos de este sitio, o usas otro navegador, nadie podrá.",
+    "keyNote": "Solo este navegador podrá actualizarlo o eliminarlo. Si se borran los datos de este sitio, o usas otro navegador, nadie podrá.",
     "publish": "Publicar",
     "update": "Actualizar",
     "cancel": "Cancelar"
   },
+  "momentDialog": {
+    "title": "Guardar este momento",
+    "intro": "Una versión nueva de «{title}», para volver a ella más tarde.",
+    "message": "¿Qué cambiaste?",
+    "hint": "Añadí un segundo bucle",
+    "save": "Guardar momento",
+    "cancel": "Cancelar"
+  },
+  "history": {
+    "title": "Viaje en el tiempo",
+    "close": "Cerrar el viaje en el tiempo",
+    "loading": "Cargando los momentos guardados…",
+    "failed": "No se pueden mostrar los momentos",
+    "newest": "El más nuevo",
+    "start": "Donde empezó",
+    "version": "Versión {number}",
+    "open": "Abrir",
+    "openLabel": "Abrir la versión {number}",
+    "goBack": "Volver",
+    "goBackLabel": "Volver a la versión {number}"
+  },
+  "goBackDialog": {
+    "title": "¿Volver a esta versión?",
+    "body": "Tu proyecto tiene cambios sin guardar como momento. Volver pone «{message}» en su lugar. Deshacer los recupera.",
+    "confirm": "Volver igualmente",
+    "other": "Guardar un momento antes",
+    "cancel": "Seguir editando"
+  },
   "reportDialog": {
     "title": "¿Denunciar este proyecto?",
-    "body": "Denuncia «{title}» si es desagradable o peligroso. Tras algunas denuncias se oculta hasta que alguien lo revise.",
+    "body": "Denuncia «{title}» si es ofensivo o peligroso. Tras varias denuncias se oculta hasta que alguien lo revise.",
     "confirm": "Denunciar",
     "cancel": "Cancelar"
   },
   "deleteDialog": {
-    "title": "¿Borrar de Planeta?",
-    "body": "«{title}» se quita de Planeta para todos. Tu copia sigue en Mis proyectos, en Ajustes.",
-    "confirm": "Borrar",
+    "title": "¿Eliminar de Planeta?",
+    "body": "«{title}» y todos sus momentos se quitan de Planeta para todos. Tu copia sigue en Mis proyectos, en Ajustes.",
+    "confirm": "Eliminar",
     "cancel": "Cancelar"
+  },
+  "time": {
+    "justNow": "ahora mismo"
   },
   "done": {
     "working": "Trabajando…",
     "found": "Estos son los proyectos encontrados.",
-    "foundNone": "No se encontró ningún proyecto.",
+    "foundNone": "No se encontraron proyectos.",
     "opened": "Abierto.",
     "notOpened": "No se abrió nada.",
     "remixOpened": "Abierto como tu remezcla. Cámbialo y luego publícalo.",
     "published": "Publicado. Está en Mis proyectos.",
     "updated": "Actualizado en Planeta.",
-    "deleted": "Borrado de Planeta.",
-    "reported": "Denunciado. Gracias."
+    "deleted": "Eliminado de Planeta.",
+    "reported": "Denunciado. Gracias.",
+    "momentSaved": "Momento guardado. Está en el viaje en el tiempo.",
+    "wentBack": "Volviste a esa versión. Deshacer recupera tus cambios."
   },
   "problems": {
     "noAnswer": "El servidor no responde. Prueba de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y prueba de nuevo.",
     "wrongKey": "Este navegador no puede cambiar ese proyecto.",
     "notFound": "Ese proyecto ya no está en Planeta.",
-    "badTitle": "Dale un título de hasta 80 letras.",
+    "badTitle": "Ponle un título de hasta 80 letras.",
     "badDescription": "La descripción puede tener hasta 1000 letras.",
     "badTags": "Usa hasta 5 etiquetas. Cada una es una palabra de letras, números o guiones.",
     "badFile": "El proyecto es demasiado grande para compartir. Prueba con menos sonidos o imágenes.",
     "badThumbnail": "La imagen del escenario es demasiado grande.",
+    "badMessage": "Di qué cambió en hasta 100 letras.",
+    "badVersion": "Esa versión no se puede leer.",
+    "noGoingBack": "Volver necesita el plugin Puntos de guardado. Abre la versión en su lugar.",
     "other": "Algo salió mal en el servidor. Prueba de nuevo.",
     "planetFull": "Planeta está lleno por ahora. Pide a quien lleva el servidor que haga sitio."
   }

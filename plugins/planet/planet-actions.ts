@@ -2,7 +2,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
 import { base64ToBytes, bytesToBase64 } from './base64';
 import { fetchSaveFile } from './planet-calls';
-import type { Entry } from './planet-calls';
+import type { Answer, Entry } from './planet-calls';
 
 /** What the person typed in the Publish dialog, and the picture it made. */
 export type PublishForm = {
@@ -31,17 +31,22 @@ export async function makeEntry(api: PluginApi, form: PublishForm): Promise<Entr
   };
 }
 
-/** Opens a shared project the way Open a file… does, so it is checked and upgraded. Gives back undefined once it opened, or the text key that says why not. */
+/** Opens a save file, as fetched, the way Open a file… does, so it is checked and upgraded. Gives back undefined once it opened, or the text key that says why not. */
+export async function openFetched(
+  api: PluginApi,
+  file: Answer<string>,
+  title: string,
+): Promise<string | undefined> {
+  if (!file.isOk) return file.problem;
+  const isOpened = await api.files.openProject({ bytes: base64ToBytes(file.value), title });
+  return isOpened ? undefined : 'done.notOpened';
+}
+
+/** Opens a shared project's newest version. Gives back undefined once it opened, or the text key that says why not. */
 export async function openShared(
   api: PluginApi,
   server: ServerCheckService,
   project: { id: string; title: string },
 ): Promise<string | undefined> {
-  const file = await fetchSaveFile(server, project.id);
-  if (!file.isOk) return file.problem;
-  const isOpened = await api.files.openProject({
-    bytes: base64ToBytes(file.value),
-    title: project.title,
-  });
-  return isOpened ? undefined : 'done.notOpened';
+  return openFetched(api, await fetchSaveFile(server, project.id), project.title);
 }
