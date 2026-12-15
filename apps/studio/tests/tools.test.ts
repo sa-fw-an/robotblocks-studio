@@ -32,3 +32,19 @@ test("a plugin's api.tools.showBlock reaches the App, and keeps reaching it afte
 
   expect(shown).toEqual(['b1', 'b2']);
 });
+
+test("a plugin's api.tools.play reaches the App's Play, and keeps reaching it after a rebuild", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const base = await startTestBase(['logic', 'sea'], [sea]);
+  let presses = 0;
+  base.setPlayer(() => {
+    presses += 1;
+    return Promise.resolve(true);
+  });
+
+  await base.kernel.apiFor('sea').tools.play();
+  const rebuilt = await base.rebuild({ chosen: ['logic', 'sea'], presetSettings: {} });
+  await rebuilt.kernel.apiFor('sea').tools.play();
+
+  expect(presses).toBe(2);
+});

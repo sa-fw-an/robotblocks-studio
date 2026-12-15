@@ -32,5 +32,12 @@
   "blocksChanged": "The blocks changed while you edited the code. Making blocks now would undo that change.",
   "loadNewCode": "Load the new code",
   "replaceAnyway": "Replace the blocks anyway",
-  "codeLabel": "Code, one line per block"
+  "codeLabel": "Code, one line per block",
+  "exportLabel": "JavaScript code",
+  "nothingToSave": "No blocks yet, so there is no code to save.",
+  "howToWrite": "How to write it",
+  "findExample": "Find a block by its code",
+  "noExamples": "No block is written that way.",
+  "makeBlocksAndPlay": "Make blocks and play",
+  "nothingPlays": "The blocks match the code, but nothing starts on Play. Add a Start block."
 }

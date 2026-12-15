@@ -8,7 +8,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { CodeView } from '../tools/code-view';
 import { TEST_PLUGINS } from './test-blocks';
 
-/** What the tool did: the blocks it showed, the words it said, and the steps it applied. */
+/** What the tool did: the blocks it showed, the words it said, the steps it applied, and its Play presses. */
 type CodeRecord = {
   shown: BlockId[];
   said: string[];
@@ -16,6 +16,9 @@ type CodeRecord = {
   unsavedWork: boolean[];
   // How many times the tool read the project.
   reads: number;
+  plays: number;
+  // What the stand-in Play gives back: whether a stack started.
+  playStarts: boolean;
 };
 
 function findEnglish(fullKey: string): string {
@@ -40,23 +43,41 @@ function fakeWindow(record: CodeRecord): ToolWindow {
   };
 }
 
-/** Shows the Code tool on a project, and gives a way to change the project as the Program would. */
-export async function showCode(project: Project) {
-  const record: CodeRecord = { shown: [], said: [], applied: [], unsavedWork: [], reads: 0 };
-  const shown = { project };
+// Base parts that keep what the tool did in `record`, and read the project from `readProject`.
+function recordingBase(record: CodeRecord, readProject: () => Project) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.showBlock = (id) => record.shown.push(id);
   base.announce = (words) => record.said.push(words);
   base.notify = (notification) => record.said.push(notification.words);
+  base.play = () => {
+    record.plays += 1;
+    return Promise.resolve(record.playStarts);
+  };
   base.program = {
     ...base.program,
     read: () => {
       record.reads += 1;
-      return shown.project;
+      return readProject();
     },
     apply: (step) => record.applied.push(step),
   };
+  return base;
+}
+
+/** Shows the Code tool on a project, and gives a way to change the project as the Program would. */
+export async function showCode(project: Project) {
+  const record: CodeRecord = {
+    shown: [],
+    said: [],
+    applied: [],
+    unsavedWork: [],
+    reads: 0,
+    plays: 0,
+    playStarts: true,
+  };
+  const shown = { project };
+  const base = recordingBase(record, () => shown.project);
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
     chosen: [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
