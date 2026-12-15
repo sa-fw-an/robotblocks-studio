@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import { cellAfterKey } from '@rbs/plugin-api';
+import type { CellPlace, PluginApi } from '@rbs/plugin-api';
 import type { Marks } from './marks';
 import { HIGHEST_SEMITONE, isInScale } from './marks';
 
@@ -21,12 +22,6 @@ const ROWS = Array.from(
   { length: HIGHEST_SEMITONE + 1 },
   (_unused, place) => HIGHEST_SEMITONE - place,
 );
-const MOVES: Record<string, { rows: number; steps: number }> = {
-  ArrowUp: { rows: -1, steps: 0 },
-  ArrowDown: { rows: 1, steps: 0 },
-  ArrowLeft: { rows: 0, steps: -1 },
-  ArrowRight: { rows: 0, steps: 1 },
-};
 
 type GridProps = {
   api: PluginApi;
@@ -34,12 +29,6 @@ type GridProps = {
   soundingStep: number | undefined;
   toggle: (step: number, semitones: number) => void;
 };
-
-type Place = { row: number; step: number };
-
-function keep(value: number, count: number): number {
-  return Math.min(count - 1, Math.max(0, value));
-}
 
 type HeaderProps = { api: PluginApi; stepCount: number; soundingStep: number | undefined };
 
@@ -67,7 +56,7 @@ function GridHeader({ api, stepCount, soundingStep }: HeaderProps): ReactNode {
 
 type CellProps = {
   api: PluginApi;
-  place: Place;
+  place: CellPlace;
   semitones: number;
   isMarked: boolean;
   isFocused: boolean;
@@ -86,12 +75,12 @@ function GridCell({
 }: CellProps): ReactNode {
   const label = api.text
     .find('cell')
-    .replace('{step}', String(place.step + 1))
+    .replace('{step}', String(place.column + 1))
     .replace('{semitones}', String(semitones));
   return (
     <button
       type="button"
-      data-cell={`${String(place.row)}-${String(place.step)}`}
+      data-cell={`${String(place.row)}-${String(place.column)}`}
       tabIndex={isFocused ? 0 : -1}
       aria-pressed={isMarked}
       aria-label={label}
@@ -103,23 +92,20 @@ function GridCell({
 }
 
 // One cell takes Tab at a time; the arrow keys move it, and the browser's focus with it.
+// Shift with an arrow moves the marks instead, so it is left alone here.
 function useRovingFocus(stepCount: number) {
-  const [focused, setFocused] = useState<Place>({ row: ROWS.length - 1, step: 0 });
+  const [focused, setFocused] = useState<CellPlace>({ row: ROWS.length - 1, column: 0 });
   const table = useRef<HTMLTableElement>(null);
   const onKeyDown = (event: KeyboardEvent<HTMLTableElement>) => {
-    const move = MOVES[event.key];
-    if (move === undefined || event.shiftKey) return;
-    event.preventDefault();
-    // In right to left, the first step is on the right, so the arrows follow the screen.
+    if (event.shiftKey) return;
     const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
-    const steps = isRightToLeft ? -move.steps : move.steps;
-    const next = {
-      row: keep(focused.row + move.rows, ROWS.length),
-      step: keep(focused.step + steps, stepCount),
-    };
+    const size = { rows: ROWS.length, columns: stepCount };
+    const next = cellAfterKey(event.key, focused, size, isRightToLeft);
+    if (next === undefined) return;
+    event.preventDefault();
     setFocused(next);
     table.current
-      ?.querySelector<HTMLButtonElement>(`[data-cell="${String(next.row)}-${String(next.step)}"]`)
+      ?.querySelector<HTMLButtonElement>(`[data-cell="${String(next.row)}-${String(next.column)}"]`)
       ?.focus();
   };
   return { focused, setFocused, table, onKeyDown };
@@ -142,12 +128,12 @@ export function ArpeggioGrid({ api, marks, soundingStep, toggle }: GridProps): R
                 <td key={step} style={{ padding: 1 }}>
                   <GridCell
                     api={api}
-                    place={{ row, step }}
+                    place={{ row, column: step }}
                     semitones={semitones}
                     isMarked={mark === semitones}
-                    isFocused={focused.row === row && focused.step === step}
+                    isFocused={focused.row === row && focused.column === step}
                     focus={() => {
-                      setFocused({ row, step });
+                      setFocused({ row, column: step });
                     }}
                     toggle={() => {
                       toggle(step, semitones);

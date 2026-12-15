@@ -69,7 +69,7 @@ export function ChordBuilderView({ api, toolWindow }: ToolProps): ReactNode {
         }}
         clear={builder.clear}
         makeBlocks={() => {
-          makeChordBlocks(api, progression);
+          makeChordBlocks(api, progression, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
       />

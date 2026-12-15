@@ -2,9 +2,16 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { ArpeggioView } from '../arpeggio-view';
@@ -66,7 +73,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, word, blocks, label) => {
+    addActionStep: (_project, { word, blocks }, label) => {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);

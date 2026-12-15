@@ -1,4 +1,4 @@
-import { defineBlock } from '@rbs/plugin-api';
+import { defineBlock, makeIdMaker } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, EditStep, Project } from '@rbs/plugin-api';
 import { blocksFor } from '../templates';
 import type { MadeBlocks } from '../templates';
@@ -8,15 +8,9 @@ const NEW_STACK_GAP = 400;
 const STACK_ROW = 60;
 // The thread waits a moment after making a block, so you see it appear.
 const WAIT_AFTER_MAKING = 1;
-const TOP_PREFIX = 'made';
-const INSIDE_PREFIX = 'madeinside';
-
 // Counting, not random, so the same program makes the same ids every run.
-function freshBlockId(project: Project, prefix: string): BlockId {
-  let count = 1;
-  while (Object.hasOwn(project.blocks, `${prefix}${String(count)}`)) count++;
-  return `${prefix}${String(count)}`;
-}
+const TOP_ID_START = 'made';
+const INSIDE_ID_START = 'madeinside';
 
 // One edit step adds the blocks and their new stack, so one undo takes them all away.
 function stepFor(ctx: BlockCtx, project: Project, made: MadeBlocks, top: BlockId): EditStep {
@@ -31,7 +25,7 @@ function stepFor(ctx: BlockCtx, project: Project, made: MadeBlocks, top: BlockId
   if (made.inside === undefined) {
     step.changes.push({ kind: 'addBlock', id: top, block: made.top });
   } else {
-    const inside = freshBlockId(project, INSIDE_PREFIX);
+    const inside = makeIdMaker(project, INSIDE_ID_START)();
     step.changes.push({ kind: 'addBlock', id: inside, block: made.inside });
     step.changes.push({
       kind: 'addBlock',
@@ -56,7 +50,7 @@ export default defineBlock({
   *run(ctx, { name, inputs }) {
     const made = blocksFor(name, inputs) ?? ctx.fail('unknownBlock', { name });
     const project = ctx.program.read();
-    const top = freshBlockId(project, TOP_PREFIX);
+    const top = makeIdMaker(project, TOP_ID_START)();
     ctx.program.apply(stepFor(ctx, project, made, top));
     yield* ctx.wait(WAIT_AFTER_MAKING);
     return top;

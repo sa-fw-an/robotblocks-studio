@@ -1,7 +1,8 @@
 /** A cell of the grid, by its row number and its column number. */
 export type CellPlace = { row: number; column: number };
 
-type GridSize = { rows: number; columns: number };
+/** How many rows and columns a grid of cells has. */
+export type GridSize = { rows: number; columns: number };
 
 const STEPS: Record<string, CellPlace> = {
   ArrowUp: { row: -1, column: 0 },
@@ -22,7 +23,7 @@ export function placeInside(place: CellPlace, size: GridSize): CellPlace {
   return { row: keepInside(place.row, size.rows), column: keepInside(place.column, size.columns) };
 }
 
-/** Where the focus goes from a cell for this key, as in a grid of cells: arrows move one cell, Home and End go to the ends of the row. Undefined for any other key. */
+/** Where the focus goes from a cell for this key, in a grid where only one cell is a Tab stop: arrows move one cell, Home and End go to the ends of the row. Undefined for any other key. */
 export function cellAfterKey(
   key: string,
   from: CellPlace,

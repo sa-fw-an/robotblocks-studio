@@ -90,13 +90,19 @@ function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSe
 function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSetup): void {
   const block = getBlockToChange(project, change.id);
   const definition = findDefinition(project, block, setup);
-  if (definition !== undefined) checkSlotValue(change.id, definition, change.slot, change.after);
-  const slots = block.slots;
-  if (slots?.[change.slot] === undefined) {
-    throw new Error(`Block ${change.id} has no saved value for slot ${change.slot}`);
+  // Taking a value away needs no check: the slot then shows its default.
+  if (definition !== undefined && change.after !== undefined) {
+    checkSlotValue(change.id, definition, change.slot, change.after);
   }
-  checkBefore(isSameValue(slots[change.slot], change.before), `Slot ${change.slot}`);
-  slots[change.slot] = structuredClone(change.after);
+  checkBefore(isSameValue(block.slots?.[change.slot], change.before), `Slot ${change.slot}`);
+  if (change.after !== undefined) {
+    block.slots = { ...block.slots, [change.slot]: structuredClone(change.after) };
+    return;
+  }
+  // No value left: the slot goes, and so do the block's slots when none are left, as a saved block has.
+  const slots = withoutField(block.slots ?? {}, change.slot);
+  if (Object.keys(slots).length > 0) block.slots = slots;
+  else delete block.slots;
 }
 
 // Only a block with a mouth folds: there is nothing to hide on any other.

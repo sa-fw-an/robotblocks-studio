@@ -25,7 +25,7 @@ export function StaircaseView(props: ToolProps): ReactNode {
         api={api}
         staircase={staircase}
         save={() => {
-          saveStairs(api, stairs);
+          saveStairs(api, stairs, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
       />

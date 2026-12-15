@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PlainValue, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, PlainValue, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicModesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { defineModeBlock } from './mode-blocks';
@@ -29,12 +29,18 @@ function startSteps(api: PluginApi, toolWindow: ToolWindow): ModeSteps {
 }
 
 /** Writes the mode as a `define-mode` block, in one edit step, so one undo takes it back. */
-export function makeModeBlocks(api: PluginApi, steps: ModeSteps, name: string): void {
+export function makeModeBlocks(
+  api: PluginApi,
+  steps: ModeSteps,
+  name: string,
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   const step = tools.addStackStep(
     api.program.read(),
     [defineModeBlock(steps, name)],
     'mode-wheel.steps.makeMode',
+    toolBlock,
   );
   api.program.apply(step);
 }

@@ -131,7 +131,7 @@ export function MeterView({ api, toolWindow }: ToolProps): ReactNode {
     toolWindow.setUnsavedWork(true);
   };
   const makeBlocks = () => {
-    makeMeterBlocks(api, meter);
+    makeMeterBlocks(api, meter, toolWindow.openedFrom);
     toolWindow.setUnsavedWork(false);
   };
   return (

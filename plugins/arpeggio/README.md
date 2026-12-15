@@ -20,8 +20,8 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
   know the key without a run, so it uses major, the default key).
 - **Clicking a cell** marks it and plays the first note moved up that far; each step holds one
   mark, so marking a cell clears the rest of its step. Clicking a marked cell clears it.
-- The grid is one Tab stop; the **arrow keys** move between cells (mirrored in right to left)
-  and Enter or Space marks. **Shift with the up or down arrow**, or **Move up** and **Move
+- The grid is one Tab stop; the **arrow keys** move between cells (mirrored in right to left),
+  **Home** and **End** go to the first and last step of the row, and Enter or Space marks. **Shift with the up or down arrow**, or **Move up** and **Move
   down**, move every mark a row, the top and bottom wrapping round. **Clear** clears
   every mark.
 - The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one

@@ -1,5 +1,5 @@
+import type { NewBlock } from '@rbs/plugin-api';
 import { fractionToText } from '@rbs/plugin-api';
-import type { NewBlock } from '../tools/services';
 import type { SongChange } from './services';
 import { toSteps } from './song-steps';
 

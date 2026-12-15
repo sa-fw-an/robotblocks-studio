@@ -1,6 +1,6 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { ToolsService } from '../tools/services';
 import type { ImportedPart, ImportedSong } from './services';
 import { songStacks } from './song-stacks';
 import { joinTies } from './tied-notes';

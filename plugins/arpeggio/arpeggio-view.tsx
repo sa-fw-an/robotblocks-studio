@@ -31,7 +31,7 @@ export function ArpeggioView(props: ToolProps): ReactNode {
           else player.play(listSounds(notes, marks));
         }}
         save={() => {
-          saveArpeggio(api, notes, marks);
+          saveArpeggio(api, notes, marks, toolWindow.openedFrom);
           toolWindow.setUnsavedWork(false);
         }}
         clear={() => {
