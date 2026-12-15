@@ -37,7 +37,7 @@ const NO_TOOLS: PluginApi['tools'] = {
 };
 
 // No plugin's blocks here.
-const NO_BLOCKS: PluginApi['blocks'] = { find: () => undefined, list: () => [] };
+const NO_BLOCKS: PluginApi['blocks'] = { list: () => [] };
 
 // No project files here: an opener is never asked, and no save file is made, read or opened.
 const NO_FILES: PluginApi['files'] = {

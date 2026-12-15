@@ -2,7 +2,7 @@ import type { PluginInfo } from '@rbs/plugin-api';
 
 export default {
   name: 'media',
-  version: 1,
+  version: 2,
   api: 1,
   title: 'media.title',
   description: 'media.description',
