@@ -64,6 +64,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
     announce: () => undefined,
     notify: () => undefined,
     program: { read: () => EMPTY_PROJECT, apply: () => undefined, findSlotValues: () => [] },
+    blocks: { find: () => undefined, list: () => [] },
     engine: {
       trigger: () => undefined,
       holdRunUntil: () => Promise.resolve(),

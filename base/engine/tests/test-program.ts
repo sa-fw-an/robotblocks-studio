@@ -56,6 +56,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
     announce: () => undefined,
     notify: () => undefined,
     program: { read: project, apply: () => undefined, findSlotValues: () => [] },
+    blocks: { find: () => undefined, list: () => [] },
     engine: {
       trigger: () => undefined,
       holdRunUntil: (ready) => ready.then(() => undefined),
