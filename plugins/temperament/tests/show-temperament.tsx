@@ -105,13 +105,40 @@ function setSetting(setting: string, before: string, after: string): Change {
 /** The hertz music plays C4 at in just intonation. */
 export const JUST_C4_HZ = 264;
 
+const TEMPERAMENT_NAMES = [
+  'equal',
+  'just',
+  'equal-5',
+  'meantone-third',
+  'meantone-quarter',
+  'custom',
+];
+const JUST_RATIOS = [
+  '1/1',
+  '16/15',
+  '9/8',
+  '6/5',
+  '5/4',
+  '4/3',
+  '45/32',
+  '3/2',
+  '8/5',
+  '5/3',
+  '9/5',
+  '15/8',
+];
+const EQUAL_STEP_COUNTS: Record<string, number> = { equal: 12, 'equal-5': 5, 'meantone-third': 19 };
+
 // Music's meantone with 19 steps stands in as equal steps: the tool only shows what music gives.
 function fakeTuning(record: ToolRecord): MusicTuningService {
   return {
-    ratiosOf: (name) =>
-      name === 'meantone-third'
-        ? Array.from({ length: 19 }, (_unused, step) => 2 ** (step / 19))
-        : undefined,
+    temperamentNames: () => TEMPERAMENT_NAMES,
+    writtenRatiosOf: (name) => (name === 'just' ? JUST_RATIOS : undefined),
+    ratiosOf: (name) => {
+      const count = EQUAL_STEP_COUNTS[name];
+      if (count === undefined) return undefined;
+      return Array.from({ length: count }, (_unused, step) => 2 ** (step / count));
+    },
     customTemperament: () => ({ ratios: record.custom, octave: record.octave }),
     // Music's own hertz for C4 in just intonation, else equal temperament from A4 at 440 Hz.
     baseHertz: (name, base) =>
