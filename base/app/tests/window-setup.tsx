@@ -23,7 +23,7 @@ import type { NotificationStore } from '../src/notifications/notification-store'
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
-import { loadUserSettings } from '../src/window/user-settings';
+import { keepUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, Kernel } from '@rbs/kernel';
@@ -195,7 +195,10 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = await loadUserSettings(fakeStorage.storage);
+  const userSettings = keepUserSettings(
+    fakeStorage.storage,
+    await fakeStorage.storage.readUserSettings(),
+  );
   const projectStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,

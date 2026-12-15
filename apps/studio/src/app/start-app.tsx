@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   connectProgram,
   connectRun,
-  loadUserSettings,
+  keepUserSettings,
   makeAnnouncer,
   makeEditorState,
   makeNotificationStore,
@@ -24,8 +24,10 @@ import {
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
 import { choosePlugins } from '@rbs/kernel';
+import type { Preset } from '@rbs/kernel';
 import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
+import { presetValuesByFullName } from '../joined-settings';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
 import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
@@ -36,6 +38,7 @@ import { AppRoot } from './AppRoot';
 import type { AppParts } from './AppRoot';
 import { followCurrentEngine } from './current-engine';
 import { startLanguageWords } from './language-words';
+import type { LanguageWords } from './language-words';
 import { OFFERED_LANGUAGES } from './offered-languages';
 import { makeOtherTabWarning } from './other-tab-warning';
 import { makePluginOffer } from './plugin-offer';
@@ -100,12 +103,21 @@ function startPluginSet(
   });
 }
 
+type StoredValues = Readonly<Record<string, PlainValue>>;
+
+// Made before the base and kept in the app root's parts. The words started loading at the same time.
+type EarlyParts = Pick<AppParts, 'announcer' | 'notifications' | 'installOffer' | 'toolStore'> & {
+  storedValues: StoredValues;
+  languageWords: Promise<LanguageWords>;
+};
+
 // Everything the app root needs once the base has started. Storage opens the last project here.
 async function startParts(
   first: PluginSetView,
   opened: Opened,
-  early: Pick<AppParts, 'announcer' | 'notifications' | 'installOffer' | 'toolStore'>,
+  early: EarlyParts,
 ): Promise<AppParts> {
+  const { storedValues, languageWords, ...shared } = early;
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
@@ -113,26 +125,20 @@ async function startParts(
   const openReport = makeOpenReport(base.kernel.messages);
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
   const storage = await startStorage(base, opened, { source, otherTab });
-  const storedSettings = await loadUserSettings(storage.appStorage);
+  const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
-  const userSettings = withPresetUnderneath(storedSettings, pluginSet);
-  const { language } = readBaseSettings(userSettings.read(), Object.keys(OFFERED_LANGUAGES));
   return {
     pluginSet,
     source,
     storage,
-    userSettings,
+    userSettings: withPresetUnderneath(storedSettings, pluginSet),
     run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
-    ...early,
+    ...shared,
     otherTab,
     openReport,
     offer,
-    // Every plugin's words, so the Plugins screen can name plugins that are off.
-    languageWords: await startLanguageWords(
-      catalog.map((entry) => entry.info.name),
-      language,
-    ),
+    languageWords: await languageWords,
     editorState: makeEditorState({
       source,
       messages: base.kernel.messages,
@@ -156,6 +162,44 @@ function showHiddenTabVisuals(parts: AppParts | undefined): void {
   showDueVisuals(parts.pluginSet.read().base.engine, parts.editorState.feedback);
 }
 
+// Every plugin's words, so the Plugins screen can name plugins that are off. The preset's language sits under the user's.
+function startWords(storedValues: StoredValues, preset: Preset): Promise<LanguageWords> {
+  const values = { ...presetValuesByFullName(preset.settings), ...storedValues };
+  const { language } = readBaseSettings(values, Object.keys(OFFERED_LANGUAGES));
+  return startLanguageWords(
+    catalog.map((entry) => entry.info.name),
+    language,
+  );
+}
+
+// The timer is made before the base and the editor state after it, so a tick finds the state in `started`.
+function startFirstBase(
+  first: Omit<PluginSetView, 'base'>,
+  database: Database,
+  early: EarlyParts,
+  started: { parts?: AppParts },
+): Promise<Base> {
+  return startBase({
+    catalog,
+    chosen: choosePlugins(first.preset, first.changes),
+    presetSettings: first.preset.settings,
+    readUserValues: () => started.parts?.userSettings.read() ?? early.storedValues,
+    changeUserSetting: changesUserSettings(started),
+    clock: baseClock,
+    timer: makeAppTimer(() => {
+      showHiddenTabVisuals(started.parts);
+    }),
+    announce: early.announcer.announce,
+    notify: early.notifications.notify,
+    openTool: early.toolStore.open,
+    showBlock: early.toolStore.showBlock,
+    assets: makeAssetStore(database),
+    reportError: (error) => {
+      window.reportError(error);
+    },
+  });
+}
+
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
   // The browser may offer to install before anything else is ready, so the app listens first.
@@ -163,39 +207,24 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const channelName = storageName(location.href);
   const database = await openBrowserDatabase(channelName);
   // The preset choice is stored with the user's settings, and picks the plugins to start.
-  const firstValues = await readUserSettings(database);
-  const choice = readPresetChoice(firstValues);
-  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
-  // The timer is made before the base and the editor state after it, so a tick finds the state here.
-  const started: { parts?: AppParts } = {};
+  const storedValues = await readUserSettings(database);
+  const choice = readPresetChoice(storedValues);
+  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
+  const first = { preset, changes: choice.changes };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
-  const notifications = makeNotificationStore(announcer);
-  const toolStore = makeToolStore();
-  const base = await startBase({
-    catalog,
-    chosen: choosePlugins(preset, choice.changes),
-    presetSettings: preset.settings,
-    readUserValues: () => started.parts?.userSettings.read() ?? firstValues,
-    changeUserSetting: changesUserSettings(started),
-    clock: baseClock,
-    timer: makeAppTimer(() => {
-      showHiddenTabVisuals(started.parts);
-    }),
-    announce: announcer.announce,
-    notify: notifications.notify,
-    openTool: toolStore.open,
-    showBlock: toolStore.showBlock,
-    assets: makeAssetStore(database),
-    reportError: (error) => {
-      window.reportError(error);
-    },
-  });
-  const parts = await startParts(
-    { base, preset, changes: choice.changes },
-    { database, channelName },
-    { announcer, notifications, installOffer, toolStore },
-  );
+  const early: EarlyParts = {
+    announcer,
+    notifications: makeNotificationStore(announcer),
+    installOffer,
+    toolStore: makeToolStore(),
+    storedValues,
+    // The words load while the base starts, since they need only the stored settings.
+    languageWords: startWords(storedValues, preset),
+  };
+  const started: { parts?: AppParts } = {};
+  const base = await startFirstBase(first, database, early, started);
+  const parts = await startParts({ base, ...first }, { database, channelName }, early);
   started.parts = parts;
   createRoot(rootElement).render(
     <StrictMode>
