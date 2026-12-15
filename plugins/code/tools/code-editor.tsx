@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { makeBlocksFromCode } from '../make-blocks';
+import { useLiveProblem } from './use-live-problem';
 
 type CodeEditorProps = {
   api: PluginApi;
@@ -52,12 +53,23 @@ function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode
   );
 }
 
-function ProblemLine({ problem }: { problem: string | undefined }): ReactNode {
-  if (problem === undefined) return null;
+type ProblemsProps = { api: PluginApi; text: string; problem: string | undefined };
+
+// The live line stays on the page, so a screen reader hears each new problem once, politely.
+// Make blocks' own problem says the same words, so the live one waits until that is gone.
+function ProblemLines({ api, text, problem }: ProblemsProps): ReactNode {
+  const liveProblem = useLiveProblem(api, text);
   return (
-    <p role="alert" className="code-problem">
-      {problem}
-    </p>
+    <>
+      {problem !== undefined && (
+        <p role="alert" className="code-problem">
+          {problem}
+        </p>
+      )}
+      <p role="status" className="code-problem">
+        {problem === undefined ? liveProblem : undefined}
+      </p>
+    </>
   );
 }
 
@@ -99,7 +111,7 @@ export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorPro
     <>
       <EditorButtons api={api} isStale={isStale} makeBlocks={makeBlocks} cancel={stopEditing} />
       {isStale && <StaleNotice api={api} loadNewCode={loadNewCode} replaceAnyway={makeBlocks} />}
-      <ProblemLine problem={problem} />
+      <ProblemLines api={api} text={text} problem={problem} />
       <EditorText api={api} text={text} changeText={changeText} />
     </>
   );

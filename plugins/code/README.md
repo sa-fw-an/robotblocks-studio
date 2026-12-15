@@ -43,6 +43,9 @@ A project with no blocks saves nothing and says so.
   never pass to a different block; any other stack goes to the right.
   A block with `// folded` at the end of its first line stays folded. Code that is the same as
   the blocks write changes nothing. **Cancel** leaves the blocks as they were.
+- While the code is typed, the tool reads it again each time typing pauses and shows its first
+  problem with its line, in the same words Make blocks uses. Screen readers hear each new problem
+  once, politely (`tools/use-live-problem.ts`). Make blocks still reads the code again.
 - If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
   (`tools/code-editor.tsx`). `stack2` still means the second stack when the code was written,
