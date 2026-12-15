@@ -1,6 +1,7 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { CodeShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
+import { COMMENT_BLOCK, writeCommentLine } from './comment-block';
 import { canWriteStatement, writeArguments } from './write-expression';
 
 /** One line of the code, and the block it was written from, if any. */
@@ -59,14 +60,49 @@ function writeCall(writer: Writer, { id, block, shape, place }: Spot): void {
   addLine(writer, place, '});', id);
 }
 
-// A block written as plain JavaScript: `opening {`, its mouths split by `} else {`, then `}`.
+// A loop written as plain JavaScript: `opening {`, its mouth, then `}`.
 function writeBraces(writer: Writer, spot: Spot, opening: string, inner: Place): void {
   const { id, block, shape, place } = spot;
+  const [mouth = ''] = shape.mouths;
   addLine(writer, place, openingLine(block, `${opening} {`), id);
-  shape.mouths.forEach((mouth, index) => {
-    if (index > 0) addLine(writer, place, '} else {', id);
-    writeChain(writer, block.inside?.[mouth], inner);
-  });
+  writeChain(writer, block.inside?.[mouth], inner);
+  addLine(writer, place, '}', id);
+}
+
+// The one block a mouth holds, or undefined when it holds none or more than one.
+function onlyBlockIn(writer: Writer, id: BlockId | undefined): ProjectBlock | undefined {
+  const block = id === undefined ? undefined : writer.project.blocks[id];
+  return block?.next === undefined ? block : undefined;
+}
+
+// The block alone in an if-else's else mouth, when it is an if or if-else written as code.
+function findElseIf(writer: Writer, spot: Spot, elseMouth: string): Spot | undefined {
+  const id = spot.block.inside?.[elseMouth];
+  const block = onlyBlockIn(writer, id);
+  if (id === undefined || block === undefined) return undefined;
+  const shape = writer.shapes.byName.get(block.name);
+  const isIf = shape?.form === 'if' || shape?.form === 'if-else';
+  if (shape === undefined || !isIf || !canWriteStatement(writer, block)) return undefined;
+  return { id, block, shape, place: spot.place };
+}
+
+// `if (…) { … }`, with `} else { … }` for if-else. An else mouth that holds only an if or
+// if-else is written `} else if (…) {`, and the last `}` closes them all.
+function writeIf(writer: Writer, spot: Spot, firstWords: string): void {
+  const { id, block, shape, place } = spot;
+  const [test = ''] = writeArguments(writer, block, shape);
+  const [thenMouth = '', elseMouth] = shape.mouths;
+  addLine(writer, place, openingLine(block, `${firstWords}if (${test}) {`), id);
+  writeChain(writer, block.inside?.[thenMouth], inside(place));
+  const elseIf = elseMouth === undefined ? undefined : findElseIf(writer, spot, elseMouth);
+  if (elseIf !== undefined) {
+    writeIf(writer, elseIf, '} else ');
+    return;
+  }
+  if (elseMouth !== undefined) {
+    addLine(writer, place, '} else {', id);
+    writeChain(writer, block.inside?.[elseMouth], inside(place));
+  }
   addLine(writer, place, '}', id);
 }
 
@@ -86,7 +122,7 @@ function writeKnown(writer: Writer, spot: Spot): void {
     }
     case 'if':
     case 'if-else':
-      writeBraces(writer, spot, `if (${firstSlot})`, inside(place));
+      writeIf(writer, spot, '');
       return;
     case 'while':
       writeBraces(writer, spot, `while (${firstSlot})`, inside(place));
@@ -96,9 +132,15 @@ function writeKnown(writer: Writer, spot: Spot): void {
 function writeStatement(writer: Writer, id: BlockId, place: Place): void {
   const block = writer.project.blocks[id];
   if (block === undefined) return;
-  const shape = writer.shapes.get(block.name);
+  const shape = writer.shapes.byName.get(block.name);
   if (shape === undefined || !canWriteStatement(writer, block)) {
     addLine(writer, place, `${CANT_SHOW_MARK} ${block.name}: ${writer.cantShowWords}`, id);
+    return;
+  }
+  const commentLine =
+    block.name === COMMENT_BLOCK ? writeCommentLine(block.slots?.text ?? '') : undefined;
+  if (commentLine !== undefined) {
+    addLine(writer, place, commentLine, id);
     return;
   }
   writeKnown(writer, { id, block, shape, place });

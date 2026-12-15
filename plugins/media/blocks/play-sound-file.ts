@@ -11,7 +11,7 @@ export default defineBlock({
   name: 'play-sound-file',
   palette: 'media',
   shape: 'command',
-  slots: { file: { type: 'file', default: '', options: { kind: 'audio' } } },
+  slots: { file: { type: 'file', default: { asset: '' }, options: { kind: 'audio' } } },
   // Booked on the sound clock like a drum, so it plays in time with the notes.
   run(ctx, { file }) {
     const instrument = ctx.service<MediaService>('media').soundOf(file);
