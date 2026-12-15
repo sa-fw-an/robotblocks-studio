@@ -37,5 +37,7 @@
   "nothingToSave": "Todavía no hay bloques, así que no hay código que guardar.",
   "howToWrite": "Cómo escribirlo",
   "findExample": "Busca un bloque por su código",
-  "noExamples": "Ningún bloque se escribe así."
+  "noExamples": "Ningún bloque se escribe así.",
+  "makeBlocksAndPlay": "Crear bloques y reproducir",
+  "nothingPlays": "Los bloques coinciden con el código, pero nada empieza al pulsar Reproducir. Agrega un bloque de inicio."
 }

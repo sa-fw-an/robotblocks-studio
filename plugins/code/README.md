@@ -50,6 +50,8 @@ A project with no blocks saves nothing and says so.
   never pass to a different block; any other stack goes to the right.
   A block with `// folded` at the end of its first line stays folded. Code that is the same as
   the blocks write changes nothing. **Cancel** leaves the blocks as they were.
+- **Make blocks and play** does Make blocks and, only if that worked, starts a run exactly as the
+  Play button does (`api.tools.play`). When nothing starts on Play, the tool says so.
 - While the code is typed, the tool reads it again each time typing pauses and shows its first
   problem with its line, in the same words Make blocks uses. Screen readers hear each new problem
   once, politely (`tools/use-live-problem.ts`). Make blocks still reads the code again.
@@ -87,8 +89,8 @@ every shape against the real block.
 
 ## Needs
 
-Nothing. It reads the project with `api.program.read()` and shows blocks with
-`api.tools.showBlock`.
+Nothing. It reads the project with `api.program.read()`, shows blocks with
+`api.tools.showBlock` and presses Play with `api.tools.play`.
 
 ## Services it gives
 

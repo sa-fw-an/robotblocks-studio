@@ -17,15 +17,28 @@ type CodeEditorProps = {
 type ButtonsProps = {
   api: PluginApi;
   isStale: boolean;
-  makeBlocks: () => void;
+  // Gives true once the blocks match the code.
+  makeBlocks: () => boolean;
   cancel: () => void;
 };
 
+// Plays as the Play button does, and says why when no stack starts on Play.
+async function playMadeBlocks(api: PluginApi): Promise<void> {
+  const hasStarted = await api.tools.play();
+  if (!hasStarted) api.notify('nothingPlays', { kind: 'warning' });
+}
+
 function EditorButtons({ api, isStale, makeBlocks, cancel }: ButtonsProps): ReactNode {
+  const makeBlocksAndPlay = () => {
+    if (makeBlocks()) void playMadeBlocks(api);
+  };
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button type="button" className="rbs-tool-main" disabled={isStale} onClick={makeBlocks}>
         {api.text.find('makeBlocks')}
+      </button>
+      <button type="button" disabled={isStale} onClick={makeBlocksAndPlay}>
+        {api.text.find('makeBlocksAndPlay')}
       </button>
       <button type="button" onClick={cancel}>
         {api.text.find('cancel')}
@@ -89,15 +102,15 @@ export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorPro
     toolWindow.setUnsavedWork(false);
     close();
   };
-  const makeBlocks = () => {
+  const makeBlocks = (): boolean => {
     // The same code as the blocks write gives the same blocks, so new ids would only add an undo step.
-    if (text === code) {
-      stopEditing();
-      return;
+    const found = text === code ? undefined : makeBlocksFromCode(api, text, startTops);
+    if (found !== undefined) {
+      setProblem(found);
+      return false;
     }
-    const found = makeBlocksFromCode(api, text, startTops);
-    if (found === undefined) stopEditing();
-    else setProblem(found);
+    stopEditing();
+    return true;
   };
   const loadNewCode = () => {
     setStartCode(code);
