@@ -39,3 +39,14 @@ test('a key past seven sharps or flats takes the signature of the key that sound
   expect(keySignature('Fb', 'major').fifths).toBe(4);
   expect(keySignature('D#', 'major').fifths).toBe(-3);
 });
+
+test('a key past seven sharps or flats is written as the key that sounds the same', () => {
+  expect(keySignature('G#', 'major').tonic).toEqual({ step: 'A', alter: -1 });
+  expect(keySignature('A#', 'major').tonic).toEqual({ step: 'B', alter: -1 });
+  expect(keySignature('Db', 'minor')).toEqual({
+    tonic: { step: 'C', alter: 1 },
+    mode: 'minor',
+    fifths: 4,
+  });
+  expect(keySignature('Fb', 'major').tonic).toEqual({ step: 'E', alter: 0 });
+});

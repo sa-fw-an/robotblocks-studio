@@ -32,8 +32,8 @@ the same score. It adds no blocks and nothing on screen.
 - A part starts with the key, meter and tempo its thread set before its first note
   (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
   The score's tempo is the first part's.
-- A key signature past seven sharps or flats takes the signature of the key that sounds the same:
-  G♯ major has the four flats of A♭ major (`key-signature.ts`).
+- A key past seven sharps or flats is written as the key that sounds the same, tonic and
+  signature both: G♯ major is A♭ major with four flats, D♭ minor is C♯ minor (`key-signature.ts`).
 - A key, meter or tempo change later on is written just before the next note, and only when it
   changes something. A meter change starts a new bar, even when the bar before it is not full.
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
