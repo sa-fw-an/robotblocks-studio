@@ -99,13 +99,6 @@ test('a forever program stops at the time limit', async () => {
   expect(saidWords(result.messages)).toHaveLength(6);
 });
 
-test('a forever program stops at the block limit', async () => {
-  const result = await runHeadless(makeRunParts(foreverProject), { seed: 1, maxBlocks: 10 });
-
-  expect(result.endReason).toBe('blockLimit');
-  expect(saidWords(result.messages)).toHaveLength(5);
-});
-
 test('a run with errors ends with the reason error and lists them', async () => {
   const project = makeProject(
     { s1: { name: 'test.start', inside: { do: 'x1' } }, x1: { name: 'test.fail' } },
@@ -118,7 +111,7 @@ test('a run with errors ends with the reason error and lists them', async () => 
   expect(result.errors[0]?.data).toMatchObject({ block: 'x1', code: 'testFailed' });
 });
 
-test('outside triggers happen only when listed in inputs, at their time', async () => {
+test('a headless run has no outside triggers', async () => {
   const project = makeProject(
     {
       k1: { name: 'test.key', inside: { do: 'k2' } },
@@ -126,14 +119,9 @@ test('outside triggers happen only when listed in inputs, at their time', async 
     },
     ['k1'],
   );
-  const quiet = await runHeadless(makeRunParts(project), { seed: 1 });
-  const pressed = await runHeadless(makeRunParts(project), {
-    seed: 1,
-    inputs: [{ at: 2, trigger: 'test.keyPressed', data: null }],
-  });
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
 
-  expect(saidWords(quiet.messages)).toEqual([]);
-  expect(pressed.messages.find((message) => message.name === 'test.said')?.runTime).toBe(2);
+  expect(saidWords(result.messages)).toEqual([]);
 });
 
 test('plugins are told the run is headless in reset', async () => {

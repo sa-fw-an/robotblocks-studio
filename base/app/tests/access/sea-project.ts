@@ -69,7 +69,6 @@ const SEA_BLOCKS: PluginContents = {
   slotTypes: [
     { name: 'shell', holds: 'sea.shell', toText: shellToText, fromText: () => undefined },
   ],
-  valueTypes: [{ name: 'shell', toText: shellToText }],
   palettes: [{ name: 'waves', color: 'waves' }],
   colors: { waves: 'blue' },
 };

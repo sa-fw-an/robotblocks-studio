@@ -1,6 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { ExportCtx, Project } from '@rbs/plugin-api';
-import { pluginOfName } from '../full-name';
 import { fileNameFor } from '../storage/project-files';
 
 // A program with `forever` is cut here unless the exporter asks for another length.

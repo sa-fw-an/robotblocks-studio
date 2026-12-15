@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, pluginOfName } from '@rbs/plugin-api';
 import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
@@ -56,5 +56,5 @@ export function findPluginsOff(editor: BlockEditor, moving: MovingBlocks): strin
   if (moving.kind !== 'new') return [];
   const names = Object.values(moving.blocks).map((block) => block.name);
   const off = names.filter((name) => !editor.registry.blocks.has(name));
-  return [...new Set(off.map((name) => name.slice(0, name.indexOf('.'))))];
+  return [...new Set(off.map(pluginOfName))];
 }

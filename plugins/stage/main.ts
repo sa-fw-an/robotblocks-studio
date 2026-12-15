@@ -37,7 +37,6 @@ export default definePlugin({
   ],
   palettes: [{ name: 'stage', color: 'stage', icon: 'stage' }],
   colors,
-  valueTypes: [{ name: 'color', toText: colorToText }],
   slotTypes: [
     {
       name: 'color',

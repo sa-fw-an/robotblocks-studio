@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, pluginOfName } from '@rbs/plugin-api';
 import type { Highlight } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
 import type { BlockId, PlainObject, SentMessage, ThreadId } from '@rbs/plugin-api';
@@ -34,7 +34,7 @@ export type RunFeedbackParts = {
 
 /** The kid-friendly words for a failure: from the failing block's plugin, or from the base for the engine's own errors. */
 export function failureWords(findText: FindText, failure: Failure): string {
-  const plugin = failure.blockName.slice(0, failure.blockName.indexOf('.'));
+  const plugin = pluginOfName(failure.blockName);
   const pluginKey = `${plugin}.errors.${failure.code}`;
   const pluginWords = findText(pluginKey);
   const words = pluginWords === pluginKey ? findText(`editor.errors.${failure.code}`) : pluginWords;

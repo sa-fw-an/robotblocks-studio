@@ -5,7 +5,6 @@ import type { PluginInfo } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
-import { pluginOfName } from '../full-name';
 import type { NotificationStore } from '../notifications/notification-store';
 import type { OpenReport } from './open-report';
 import { findFilePickers, useFileActions } from '../storage/index';
@@ -15,7 +14,7 @@ import type { ExampleProject } from './ExamplesList';
 import type { InstallOffer } from './install-offer';
 import { ProjectDialog } from './ProjectDialogs';
 import type { OpenDialog } from './ProjectDialogs';
-import { Icon, pluginIcon } from '@rbs/plugin-api';
+import { Icon, pluginIcon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName, Position } from '@rbs/plugin-api';
 
 /** What the project actions need: storage, the words, the announcer, the examples, and ways to open the Plugins screen and close Settings. */

@@ -104,31 +104,6 @@
   border-inline-start: 1px solid var(--ui-border);
 }
 
-.rbs-tabs {
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-}
-
-.rbs-tabs button {
-  min-height: var(--rbs-touch);
-  border: none;
-  border-radius: var(--rbs-radius-control);
-  background: transparent;
-  cursor: pointer;
-}
-
-.rbs-tabs button {
-  padding: 0 0.75rem;
-  color: var(--ui-muted);
-}
-
-.rbs-tabs button[aria-selected='true'] {
-  background: var(--rbs-surface-selected);
-  color: var(--ui-text);
-  font-weight: var(--rbs-weight-strong);
-}
-
 .rbs-status-bar {
   display: flex;
   align-items: center;

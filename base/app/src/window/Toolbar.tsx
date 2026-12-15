@@ -75,20 +75,15 @@ function endItems(props: ToolbarProps, moved: PlacedPiece[]) {
   return [...items, { order: MORE_ORDER, name: 'more', view: more }];
 }
 
-// The plugin pieces on each side, and the ones that moved into More, by name and in toolbar order.
+// The plugin pieces, and the ones that moved into More, by name and in toolbar order.
 function useToolbarPieces(registry: ToolbarProps['registry'], header: HTMLElement | null) {
-  const pieces = {
-    start: listPieces(registry, 'toolbar.start'),
-    end: listPieces(registry, 'toolbar.end'),
-  };
+  const pieces = listPieces(registry, 'toolbar.end');
   const movedNames = usePiecesToMove(header, pieces);
-  const moved = [...pieces.start, ...pieces.end].filter((placed) =>
-    movedNames.includes(placed.fullName),
-  );
+  const moved = pieces.filter((placed) => movedNames.includes(placed.fullName));
   return { pieces, movedNames, moved };
 }
 
-/** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end`. */
+/** The toolbar: the base's title and undo, the base's `toolbar.run`, then `toolbar.end`. */
 export function Toolbar(props: ToolbarProps): ReactNode {
   const { parts } = props;
   const [header, setHeader] = useState<HTMLElement | null>(null);
@@ -103,12 +98,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
       tabIndex={-1}
     >
       <div className="rbs-toolbar-start">
-        <SharedSpaceItems
-          builtIns={startItems(props)}
-          pieces={pieces.start}
-          parts={parts}
-          moved={movedNames}
-        />
+        <SharedSpaceItems builtIns={startItems(props)} pieces={[]} parts={parts} />
       </div>
       <RunControls
         run={props.run}
@@ -120,7 +110,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
       <div className="rbs-toolbar-end">
         <SharedSpaceItems
           builtIns={endItems(props, moved)}
-          pieces={pieces.end}
+          pieces={pieces}
           parts={parts}
           moved={movedNames}
         />

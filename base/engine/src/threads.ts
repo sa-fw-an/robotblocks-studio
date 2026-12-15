@@ -106,9 +106,6 @@ export function endThread(state: EngineState, thread: Thread): void {
   for (const helper of [...state.threads.values()]) {
     if (helper.helperOwner === thread.info.id) endThread(state, helper);
   }
-  for (const plugin of state.plugins) {
-    plugin.contents.run?.threadEnded?.(state.apiFor(plugin.name), thread.info);
-  }
   sendRunMessage(state, 'run.threadEnded', { stack: thread.info.stack }, { thread });
   state.bookHighlight(thread.time, { thread: thread.info.id, block: undefined });
   wakeWaiters(state, thread);
