@@ -1,48 +1,130 @@
 {
+  "title": "Timbre",
+  "description": "Crie o seu próprio instrumento a partir de um sintetizador, um envelope e filtros, e depois toque com definir instrumento.",
   "timbre": {
     "label": "timbre",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Clique para abrir a ferramenta Timbre. Os blocos de dentro criam um instrumento com este nome, para usar em definir instrumento."
   },
   "oscillator": {
+    "label": "oscilador",
     "slots": {
       "type": "tipo",
       "partials": "parciais"
+    },
+    "help": "Dentro de um bloco timbre: o instrumento é um sintetizador simples desta onda e dos seus primeiros parciais.",
+    "options": {
+      "sine": "senoidal",
+      "square": "quadrada",
+      "triangle": "triangular",
+      "sawtooth": "dente de serra"
     }
   },
   "am-synth": {
     "label": "sintetizador AM",
     "slots": {
       "harmonicity": "harmonicidade"
-    }
+    },
+    "help": "Dentro de um bloco timbre: o instrumento é um modulador de amplitude, uma onda mudando o volume de outra."
   },
   "fm-synth": {
     "label": "sintetizador FM",
     "slots": {
       "modulation": "índice de modulação"
-    }
+    },
+    "help": "Dentro de um bloco timbre: o instrumento é um modulador de frequência, uma onda mudando a altura de outra."
   },
   "duo-synth": {
-    "label": "duo sintetizador",
+    "label": "sintetizador duo",
     "slots": {
       "rate": "taxa de vibrato",
       "intensity": "intensidade de vibrato"
-    }
+    },
+    "help": "Dentro de um bloco timbre: o instrumento são duas vozes juntas, com este vibrato."
   },
   "envelope": {
+    "label": "envelope",
     "slots": {
-      "attack": "iniciar",
-      "decay": "decair",
-      "sustain": "sustentar",
-      "release": "lançar"
-    }
+      "attack": "ataque",
+      "decay": "decaimento",
+      "sustain": "sustentação",
+      "release": "relaxamento"
+    },
+    "help": "Dentro de um bloco timbre: como cada nota sobe, desce até o nível de sustentação e some, de 0 a 100."
   },
   "filter": {
+    "label": "filtro",
     "slots": {
       "type": "tipo",
-      "rolloff": "para fora",
+      "rolloff": "atenuação",
       "frequency": "frequência"
+    },
+    "help": "Dentro de um bloco timbre: cada nota toca através deste filtro, que tira uma parte do som.",
+    "options": {
+      "highpass": "passa-altas",
+      "lowpass": "passa-baixas",
+      "bandpass": "passa-banda",
+      "highshelf": "prateleira de agudos",
+      "lowshelf": "prateleira de graves",
+      "notch": "rejeita-banda",
+      "allpass": "passa-tudo",
+      "peaking": "pico"
     }
+  },
+  "partial": {
+    "label": "parcial",
+    "slots": {
+      "weight": "peso"
+    },
+    "help": "Dentro de um bloco timbre: o volume do próximo harmônico, de 0 a 1. O primeiro parcial é a própria nota."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Dê forma ao som do seu próprio instrumento",
+    "useIt": "Toque com definir instrumento {name}.",
+    "play": "Executar",
+    "synth": "Sintetizador",
+    "kinds": {
+      "oscillator": "Oscilador",
+      "am": "Sintetizador AM",
+      "fm": "Sintetizador FM",
+      "duo": "Duo sintetizador"
+    },
+    "envelope": "Envelope",
+    "effects": "Efeitos",
+    "pickEffect": "Escolha um efeito para colocar no timbre.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Coro",
+      "phaser": "Phaser",
+      "distortion": "Distorção"
+    },
+    "effectSettings": {
+      "rate": "taxa",
+      "depth": "profundidade",
+      "intensity": "intensidade",
+      "delay": "atraso (ms)",
+      "octaves": "oitavas",
+      "base": "frequência base",
+      "amount": "quantidade de distorção"
+    },
+    "filters": "Filtros",
+    "addFilter": "Adicionar um filtro",
+    "partials": "Parciais",
+    "addPartial": "Adicionar um parcial",
+    "remove": "Tirar",
+    "noTimbre": "Este projeto ainda não tem um bloco timbre.",
+    "addTimbre": "Adicionar um bloco timbre",
+    "made": "Bloco timbre criado. Desfazer tira de volta."
+  },
+  "edits": {
+    "addTimbre": "Adicionar um bloco timbre",
+    "change": "Mudar o timbre",
+    "chooseSynth": "Escolher o sintetizador do timbre",
+    "add": "Adicionar ao timbre",
+    "remove": "Tirar do timbre"
   }
 }

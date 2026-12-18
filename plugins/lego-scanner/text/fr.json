@@ -1,1 +1,46 @@
-{}
+{
+  "title": "Scanner LEGO",
+  "description": "Transforme une photo de briques colorées en notes, écoute-les, et garde-les comme action.",
+  "lego-scanner": {
+    "label": "scanner lego",
+    "help": "Clique pour ouvrir le Scanner LEGO. Prends ou choisis une photo de briques colorées sur un fond uni : chaque brique devient une note."
+  },
+  "choosePicture": "Choisir une image",
+  "columns": "Colonnes",
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "save": "Enregistrer comme action",
+  "picture": "L'image scannée",
+  "grid": "Notes",
+  "cell": "{pitch}, colonne {column}, {state}",
+  "on": "allumée",
+  "off": "éteinte",
+  "noteOn": "Note allumée",
+  "noteOff": "Note éteinte",
+  "noPicture": "Choisis une image ou prends une photo de briques sur un fond uni. Tu peux aussi cliquer sur la grille pour ajouter des notes à la main.",
+  "scanned": "L'image est scannée : chaque brique est une note. Clique sur une case pour la corriger.",
+  "notAPicture": "Ce fichier n'est pas une image que ce navigateur peut lire.",
+  "cameraRefused": "Pas de photo : la caméra n'a pas été autorisée, ou il n'y a pas de caméra.",
+  "saved": "Action du scanner LEGO créée. Annuler la retire.",
+  "actionName": "briques",
+  "steps": {
+    "save": "Enregistrer les notes scannées comme action"
+  },
+  "toolLine": "Lire une photo de briques comme des notes",
+  "more": "Plus d'actions",
+  "clear": "Effacer",
+  "pickBackground": "Choisir le fond",
+  "backgroundPicked": "Fond choisi. L'image est scannée à nouveau avec cette couleur comme fond.",
+  "liveCamera": "Caméra en direct",
+  "capture": "Capturer",
+  "livePicture": "L'image en direct de la caméra",
+  "asking": "Demande d'accès à la caméra…",
+  "live": "La caméra est en direct : la grille la lit deux fois par seconde. Appuie sur Capturer pour garder cette image.",
+  "captured": "Image capturée. Clique sur une case pour la corriger.",
+  "zoom": "Zoom",
+  "zoomIn": "Zoomer",
+  "zoomOut": "Dézoomer",
+  "zoomShown": "{zoom} %",
+  "downloadPng": "Enregistrer en fichier .png",
+  "downloaded": "La grille est enregistrée en image PNG."
+}

@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { ADDER_TOOL } from './example-tool';
-import { showWindow, SEA_WITH_PIECES } from './window-setup';
+import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 

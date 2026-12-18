@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { ToolChoices } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { EFFECTS, VIBRATO_RATES } from '../effect-parts';
 import type { TimbreEffect } from '../effect-parts';
@@ -57,31 +58,31 @@ export function EffectsSection(props: SectionProps): ReactNode {
   const hasEffect = (effect: TimbreEffect) =>
     links.some((link) => link.block.name === effect.block);
   const shown = EFFECTS.find((effect) => effect.kind === picked) ?? EFFECTS.find(hasEffect);
+  const title = api.text.find('tool.effects');
+  const pick = (kind: string) => {
+    const effect = EFFECTS.find((each) => each.kind === kind);
+    if (effect === undefined) return;
+    setPicked(kind);
+    if (hasEffect(effect)) return;
+    props.apply((project) => addBlockStep(project, top, effect.block));
+  };
   return (
-    <fieldset className="timbre-section rbs-tool-box">
-      <legend>{api.text.find('tool.effects')}</legend>
-      <div className="timbre-kinds">
-        {EFFECTS.map((effect) => (
-          <label key={effect.kind} className="timbre-kind">
-            <input
-              type="radio"
-              name={`timbre-effect-${top}`}
-              checked={shown === effect}
-              onChange={() => {
-                setPicked(effect.kind);
-                if (hasEffect(effect)) return;
-                props.apply((project) => addBlockStep(project, top, effect.block));
-              }}
-            />
-            {api.text.find(`tool.effectKinds.${effect.kind}`)}
-          </label>
-        ))}
-      </div>
+    <section role="group" aria-label={title} className="rbs-tool-card">
+      <h3 className="rbs-tool-heading">{title}</h3>
+      <ToolChoices
+        label={title}
+        choices={EFFECTS.map(({ kind }) => ({
+          value: kind,
+          label: api.text.find(`tool.effectKinds.${kind}`),
+        }))}
+        chosen={shown?.kind ?? ''}
+        onChoose={pick}
+      />
       {shown === undefined ? (
         <p className="timbre-hint">{api.text.find('tool.pickEffect')}</p>
       ) : (
         <EffectSettings props={props} effect={shown} />
       )}
-    </fieldset>
+    </section>
   );
 }

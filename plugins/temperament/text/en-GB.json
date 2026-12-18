@@ -1,0 +1,108 @@
+{
+  "title": "Temperament",
+  "description": "See and hear each step of a tuning system, with its ratio and cents, and keep it as a set temperament block.",
+  "templates": {
+    "temperament": "temperament"
+  },
+  "temperament": {
+    "label": "temperament",
+    "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning."
+  },
+  "tuning": "Temperament",
+  "base": "Base pitch",
+  "playAll": "Play all",
+  "stop": "Stop",
+  "makeBlocks": "Make blocks",
+  "editAsCustom": "Edit as custom",
+  "addStep": "Add step",
+  "removeStep": "Remove step",
+  "ratioOf": "Ratio of step {number}",
+  "centsOf": "Cents of step {number}",
+  "refused": "That doesn’t fit: each step must be higher than the one before it and lower than the octave, where the temperament repeats.",
+  "circle": "Each step of the temperament on a circle of equal semitones",
+  "playStep": "Play step {number}",
+  "table": {
+    "step": "Step",
+    "ratio": "Ratio",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Nearest equal semitone, cents off"
+  },
+  "temperaments": {
+    "equal": "equal (12 steps)",
+    "just": "just intonation",
+    "pythagorean": "Pythagorean",
+    "meantone": "meantone (quarter-comma, 12 steps)",
+    "equal-5": "equal (5 steps)",
+    "equal-7": "equal (7 steps)",
+    "equal-17": "equal (17 steps)",
+    "equal-19": "equal (19 steps)",
+    "equal-31": "equal (31 steps)",
+    "meantone-third": "meantone (1/3 comma, 19 steps)",
+    "meantone-quarter": "meantone (1/4 comma, 21 steps)",
+    "custom": "custom"
+  },
+  "steps": {
+    "makeTemperament": "Make a temperament block",
+    "copyToCustom": "Copy to the custom temperament",
+    "changeStep": "Change a step of the custom temperament",
+    "addStep": "Add a step to the custom temperament",
+    "removeStep": "Remove a step from the custom temperament",
+    "divideEqually": "Divide the custom temperament into equal steps",
+    "changeOctave": "Change the octave of the custom temperament",
+    "loadScala": "Load a .scl file into the custom temperament",
+    "stackRatio": "Stack a ratio in the custom temperament",
+    "newTemperament": "Make a new temperament",
+    "renameTemperament": "Rename a temperament",
+    "applyPreview": "Apply the changes heard first"
+  },
+  "saveScala": "Save as .scl file",
+  "equalDivision": "Equal divisions",
+  "fromStep": "From step",
+  "toStep": "to step",
+  "divisions": "Divisions",
+  "divide": "Divide",
+  "octaveSpace": "Octave space",
+  "changeOctave": "Change octave",
+  "scalaProblems": {
+    "empty": "That .scl file is empty: it has no description or count of pitches.",
+    "badCount": "That .scl file has no count of pitches, from 1 to 500, after its description.",
+    "wrongCount": "That .scl file says it has {expected} pitches, but it has {found}.",
+    "badPitch": "That .scl file has a line that is not a pitch: “{line}”. A pitch is cents like 701.955, or a ratio like 3/2.",
+    "notRising": "The pitches in that .scl file must each be higher than the one before.",
+    "unreadable": "That file could not be read.",
+    "badJson": "That .json file can’t be read: it needs a count of pitches and their ratios, from 1 up to the octave.",
+    "wrongType": "Pick a .scl or .json file."
+  },
+  "toolDescription": "Change how notes are tuned",
+  "more": "More actions",
+  "customHeading": "Change the custom temperament",
+  "status": "{temperament}: {count} steps from {base}, {hertz} Hz",
+  "made": "Made the set temperament block. Undo takes it back.",
+  "importFile": "Import a .scl or .json file",
+  "saveJson": "Save as .json file",
+  "moveStep": "Cents of step {number} on the circle",
+  "stackRatio": "Ratio repeated",
+  "ratio": "Ratio",
+  "times": "Times",
+  "stack": "Repeat",
+  "cancel": "Cancel",
+  "temperamentName": "Name",
+  "nameRefused": "That name can’t be used: pick one that isn’t empty, isn’t taken, and isn’t one of the built-in temperaments.",
+  "namedHeading": "Change {name}",
+  "newTemperament": {
+    "action": "New temperament…",
+    "title": "New temperament",
+    "confirm": "Make"
+  },
+  "renameTemperament": {
+    "action": "Rename…",
+    "title": "Rename temperament",
+    "confirm": "Rename"
+  },
+  "preview": {
+    "switch": "Hear changes before applying",
+    "notApplied": "Not applied yet",
+    "apply": "Apply"
+  }
+}

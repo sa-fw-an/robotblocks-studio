@@ -1,6 +1,7 @@
 {
   "title": "Music",
   "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume.",
+  "staffs": "Staffs",
   "palettes": {
     "rhythm": "Rhythm",
     "meter": "Meter",
@@ -11,6 +12,14 @@
     "volume": "Volume"
   },
   "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
     "note": "note",
     "rest": "rest",
     "note-g4": "note with G4",
@@ -62,7 +71,7 @@
   "settings": {
     "tempo": {
       "label": "Tempo",
-      "help": "Beats per minute for every turtle that doesn't set its own tempo."
+      "help": "Quarter notes per minute that the music plays at, until a block sets another tempo."
     },
     "meter": {
       "label": "Meter",
@@ -97,51 +106,51 @@
     "mode": {
       "label": "Mode",
       "help": "The scale songs start in.",
-      "major": "major",
-      "minor": "minor",
-      "dorian": "dorian",
-      "phrygian": "phrygian",
-      "lydian": "lydian",
-      "mixolydian": "mixolydian",
-      "locrian": "locrian",
-      "ionian": "ionian",
-      "aeolian": "aeolian",
-      "harmonic-major": "harmonic major",
-      "natural-minor": "natural minor",
-      "harmonic-minor": "harmonic minor",
-      "melodic-minor": "melodic minor",
-      "jazz-minor": "jazz minor",
-      "arabic": "arabic",
-      "byzantine": "byzantine",
-      "enigmatic": "enigmatic",
-      "ethiopian": "ethiopian",
-      "geez": "geez",
-      "hindu": "hindu",
-      "hungarian": "hungarian",
-      "maqam": "maqam",
-      "romanian-minor": "romanian minor",
-      "spanish-gypsy": "spanish gypsy",
-      "octatonic": "octatonic",
-      "spanish": "spanish",
-      "bebop": "bebop",
-      "diminished": "diminished",
-      "algerian": "algerian",
-      "chromatic": "chromatic",
-      "minor-blues": "minor blues",
-      "major-blues": "major blues",
-      "whole-tone": "whole tone",
-      "augmented": "augmented",
-      "prometheus": "prometheus",
-      "minor-pentatonic": "minor pentatonic",
-      "major-pentatonic": "major pentatonic",
-      "alt-pentatonic": "alt pentatonic",
-      "chinese": "chinese",
-      "egyptian": "egyptian",
-      "hirajoshi": "hirajoshi",
-      "in": "in",
-      "minyo": "minyo",
-      "fibonacci": "fibonacci",
-      "custom": "custom"
+      "major": "Major",
+      "minor": "Minor",
+      "dorian": "Dorian",
+      "phrygian": "Phrygian",
+      "lydian": "Lydian",
+      "mixolydian": "Mixolydian",
+      "locrian": "Locrian",
+      "ionian": "Ionian",
+      "aeolian": "Aeolian",
+      "harmonic-major": "Harmonic major",
+      "natural-minor": "Natural minor",
+      "harmonic-minor": "Harmonic minor",
+      "melodic-minor": "Melodic minor",
+      "jazz-minor": "Jazz minor",
+      "arabic": "Arabic",
+      "byzantine": "Byzantine",
+      "enigmatic": "Enigmatic",
+      "ethiopian": "Ethiopian",
+      "geez": "Geez",
+      "hindu": "Hindu",
+      "hungarian": "Hungarian",
+      "maqam": "Maqam",
+      "romanian-minor": "Romanian minor",
+      "spanish-gypsy": "Spanish gypsy",
+      "octatonic": "Octatonic",
+      "spanish": "Spanish",
+      "bebop": "Bebop",
+      "diminished": "Diminished",
+      "algerian": "Algerian",
+      "chromatic": "Chromatic",
+      "minor-blues": "Minor blues",
+      "major-blues": "Major blues",
+      "whole-tone": "Whole tone",
+      "augmented": "Augmented",
+      "prometheus": "Prometheus",
+      "minor-pentatonic": "Minor pentatonic",
+      "major-pentatonic": "Major pentatonic",
+      "alt-pentatonic": "Alt pentatonic",
+      "chinese": "Chinese",
+      "egyptian": "Egyptian",
+      "hirajoshi": "Hirajoshi",
+      "in": "In",
+      "minyo": "Minyo",
+      "fibonacci": "Fibonacci",
+      "custom": "Custom"
     },
     "instrument": {
       "label": "Instrument",
@@ -165,18 +174,18 @@
     "temperament": {
       "label": "Temperament",
       "help": "How pitches are tuned: equal temperament, or another tuning system.",
-      "equal": "equal (12 steps)",
-      "just": "just intonation",
+      "equal": "Equal (12 steps)",
+      "just": "Just intonation",
       "pythagorean": "Pythagorean",
-      "meantone": "meantone (quarter-comma, 12 steps)",
-      "equal-5": "equal (5 steps)",
-      "equal-7": "equal (7 steps)",
-      "equal-17": "equal (17 steps)",
-      "equal-19": "equal (19 steps)",
-      "equal-31": "equal (31 steps)",
-      "custom": "custom",
-      "meantone-third": "meantone (1/3 comma, 19 steps)",
-      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
+      "meantone": "Meantone (quarter-comma, 12 steps)",
+      "equal-5": "Equal (5 steps)",
+      "equal-7": "Equal (7 steps)",
+      "equal-17": "Equal (17 steps)",
+      "equal-19": "Equal (19 steps)",
+      "equal-31": "Equal (31 steps)",
+      "custom": "Custom",
+      "meantone-third": "Meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "Meantone (1/4 comma, 21 steps)"
     },
     "custom-temperament": {
       "label": "Custom temperament",
@@ -280,6 +289,20 @@
     "label": "whole notes played",
     "help": "How many whole notes this turtle has played so far."
   },
+  "note-count": {
+    "label": "note count",
+    "slots": {
+      "action": "action"
+    },
+    "help": "How many notes the action plays, counted without playing them. Rests count too."
+  },
+  "note-values-sum": {
+    "label": "sum note values",
+    "slots": {
+      "action": "action"
+    },
+    "help": "How long the notes of the action last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
+  },
   "pitch": {
     "label": "pitch",
     "slots": {
@@ -347,7 +370,10 @@
   },
   "random-solfege": {
     "label": "random solfège",
-    "slots": { "from": "from", "to": "to" },
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
     "help": "Gives a solfège name picked by chance, from the first name up to the second. Sol to re goes on into the next octave: sol, la, ti, do or re.",
     "options": {
       "do": "do",
@@ -976,6 +1002,14 @@
     },
     "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
   },
+  "instrument-volume-for": {
+    "label": "instrument volume for",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    },
+    "help": "The notes inside on this instrument play at this volume, from 0 (silent) to 100 (loudest). Afterwards every volume goes back."
+  },
   "set-pan": {
     "label": "set pan",
     "slots": {
@@ -1063,17 +1097,23 @@
   },
   "fixed-pitch": {
     "label": "pitch",
-    "slots": { "value": "pitch" },
+    "slots": {
+      "value": "pitch"
+    },
     "help": "A pitch, like sol 4. Put it in a slot that takes a pitch."
   },
   "fixed-note-value": {
     "label": "note value",
-    "slots": { "value": "note value" },
+    "slots": {
+      "value": "note value"
+    },
     "help": "A note value, like 1/4 for a quarter note."
   },
   "fixed-instrument": {
     "label": "instrument",
-    "slots": { "value": "instrument" },
+    "slots": {
+      "value": "instrument"
+    },
     "help": "An instrument, like piano."
   },
   "menu": {

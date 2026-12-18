@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
     { "name": "drums", "version": 1 },
@@ -36,14 +36,14 @@
     }
   ],
   "stacks": [
-    { "top": "b18w", "x": 40, "y": 1828 },
-    { "top": "b0", "x": 310, "y": 40 },
-    { "top": "b13", "x": 350, "y": 640 },
+    { "top": "b18w", "x": 40, "y": 2251 },
+    { "top": "b0", "x": 310, "y": 463 },
+    { "top": "b13", "x": 350, "y": 1063 },
     { "top": "b27", "x": 40, "y": 40 },
-    { "top": "b30", "x": 40, "y": 1388 },
-    { "top": "b43", "x": 40, "y": 640 },
-    { "top": "b68", "x": 350, "y": 1248 },
-    { "top": "b74w", "x": 40, "y": 1688 },
+    { "top": "b30", "x": 40, "y": 1811 },
+    { "top": "b43", "x": 40, "y": 1063 },
+    { "top": "b68", "x": 350, "y": 1671 },
+    { "top": "b74w", "x": 40, "y": 2111 },
     { "top": "b73", "x": 40, "y": 372 }
   ],
   "blocks": {

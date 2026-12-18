@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Taki apamuy",
+  "description": "Huk taki archivota, MIDI, ABC utaq MusicXML archivo hina, kikin takita waqachiq bloquekunaman t’ikray.",
+  "import-music": {
+    "label": "taki apamuy",
+    "help": "Ñit’iy Taki apamuyta kichanapaq. Huk taki archivota akllay: sapa rakinmi Qallariy tawqa kanqa, llapankutaq kuska waqanqaku."
+  },
+  "chooseFile": "Huk taki archivota akllay",
+  "addParts": "Proyectoman yapay",
+  "noFile": "Huk taki archivota akllay ({types}). Takipa sapa rakinmi kikinpa Qallariy tawqan kanqa, llapankutaq kuska waqanqaku.",
+  "fileRead": "Archivoqa ñawinchasqañam. Yapanapaq rakikunata akllay.",
+  "added": "Rakikunaqa Qallariy tawqakuna hina yapasqañam. Huk paskaylla llapankuta kutichin.",
+  "unknownType": "Taki apamuyqa mana chay rikch’aq archivota ñawinchayta atinchu.",
+  "notReadable": "Chay archivoqa mana ñawinchakuyta atirqanchu.",
+  "noNotes": "Chay takipiqa mana notakuna kanchu.",
+  "manyBlocks": "Akllasqa rakikunaqa {count} bloquekunata ruwanku, {limit} nisqamanta aswan. Kay hina hatun proyectoqa pisi pisi kanman, chaymi aswan pisi rakikunata yapayta munawaq.",
+  "howItReads": "MIDI notakunaqa aswan qayllapi 1/16 notaman, utaq kimsayuqman kuyunku. Sapa nota hayk’a sinchi kasqan, grace notakuna, huk adornokunapas saqisqa kanku.",
+  "tune": "Taki",
+  "tuneNumber": "Taki {number}",
+  "parts": "T’aqakuna",
+  "add": "Yapay",
+  "part": "T’aqa",
+  "instrument": "Rawkana",
+  "notes": "Notakuna",
+  "blocks": "Bloquekuna",
+  "drums": "Tankarkuna",
+  "partNumber": "T’aqa {number}",
+  "steps": {
+    "import": "Huk taki archivota apamuy"
+  },
+  "toolLine": "MIDI, ABC utaq MusicXML archivota bloquekunaman t’ikray",
+  "dropHere": "Kaypi huk taki archivota wikch’uy",
+  "dropTypes": "{types}, utaq ñit’iy hukta akllanaykipaq"
+}

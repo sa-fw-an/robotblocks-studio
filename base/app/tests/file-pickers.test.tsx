@@ -84,9 +84,13 @@ async function openWithPicker(file: FakeFileHandle, saved: FakeFileHandle | 'clo
   return { ...shown, pickers };
 }
 
-function chooseInSettings(action: string): void {
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  fireEvent.click(screen.getByRole('button', { name: action }));
+function openProjectMenu(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: /, project menu$/ }));
+  return screen.getByRole('dialog', { name: 'Project' });
+}
+
+function chooseInProjectMenu(item: string): void {
+  fireEvent.click(within(openProjectMenu()).getByText(item));
 }
 
 test('Ctrl+O opens with the picker, then Ctrl+S writes back to that same file without asking', async () => {
@@ -116,16 +120,16 @@ test('the first save of a project with no file asks where to save it, named afte
   );
 });
 
-test('Save as… in Settings asks for a new file even when the project has one, and Save then uses the new one', async () => {
+test('Save a copy in the project menu asks for a new file even when the project has one, and Save then uses the new one', async () => {
   const old = makeProjectFile('Rain');
   const chosen = new FakeFileHandle('New.rbs');
   await openWithPicker(old, chosen);
 
-  chooseInSettings('Save as…');
+  chooseInProjectMenu('Save a copy');
   await waitFor(() => {
     expect(chosen.written).toHaveLength(1);
   });
-  chooseInSettings('Save to a file');
+  chooseInProjectMenu('Save');
 
   await waitFor(() => {
     expect(chosen.written).toHaveLength(2);
@@ -192,7 +196,7 @@ test('My Projects opens a file with the picker and keeps it for Save', async () 
   const rain = makeProjectFile('Rain');
   stubPickers(rain, 'closed');
 
-  chooseInSettings('My projects…');
+  chooseInProjectMenu('Open…');
   const dialog = screen.getByRole('dialog', { name: 'My Projects' });
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open a file…' }));
 
@@ -202,16 +206,14 @@ test('My Projects opens a file with the picker and keeps it for Save', async () 
   expect(await projectStorage.fileHandleOf(program.read().id)).toBe(rain);
 });
 
-test('Save as… shows in Settings only where the browser has file pickers', async () => {
+test('Save a copy shows in the project menu only where the browser has file pickers', async () => {
   await showStoredProject('Song');
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  expect(screen.queryByRole('button', { name: 'Save as…' })).toBeNull();
+  expect(within(openProjectMenu()).queryByText('Save a copy')).toBeNull();
   cleanup();
 
   stubPickers(makeProjectFile('Rain'), 'closed');
   await showStoredProject('Song');
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  expect(screen.getByRole('button', { name: 'Save as…' })).toBeTruthy();
+  expect(within(openProjectMenu()).getByText('Save a copy')).toBeTruthy();
 });
 
 test('deleting a project forgets its file', async () => {

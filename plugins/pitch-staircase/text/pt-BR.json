@@ -1,15 +1,35 @@
 {
-  "title": "Medir tom da escala",
+  "title": "Escada de alturas",
+  "description": "Monte uma escada de alturas a partir de proporções de frequência, ouça como escala ou acorde e guarde como uma ação.",
   "templates": {
-    "pitch-staircase": "medir tom da escala"
+    "pitch-staircase": "escada de alturas"
   },
   "pitch-staircase": {
-    "label": "medir tom da escala"
+    "label": "escada de alturas",
+    "help": "Clique para abrir a Escada de alturas. Cada bloco de altura ou hertz de dentro é um degrau; clique em um degrau para adicionar outro a uma proporção de distância."
   },
   "playChord": "Tocar acorde",
+  "playScale": "Tocar subindo e descendo",
   "ratio": "Proporção",
+  "ratioTop": "Proporção, número de cima",
+  "ratioBottom": "Proporção, número de baixo",
+  "over": "/",
   "undo": "Desfazer",
   "clear": "Limpar",
+  "save": "Salvar como ação",
+  "stairs": "Degraus",
+  "stair": "{hertz} Hz, {pitch}, proporção {ratio}",
+  "addStair": "Adicionar um degrau {ratio} vezes este",
   "play": "Executar",
-  "actionName": "escada"
+  "playStair": "Tocar {pitch}",
+  "outOfRange": "Esse degrau está fora das frequências que um degrau pode ter, de 27.5 Hz a 16744.04 Hz.",
+  "actionName": "degrau",
+  "steps": {
+    "save": "Salvar a escada como uma ação"
+  },
+  "toolDescription": "Monte uma escala degrau por degrau",
+  "more": "Mais ações",
+  "stop": "Parar",
+  "status": "Degraus: {count}. Clique em um degrau para adicionar outro {ratio} mais alto.",
+  "made": "A ação da escada de alturas foi feita. Desfazer tira de volta."
 }

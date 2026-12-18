@@ -1,5 +1,36 @@
 {
+  "title": "Ta’ãha",
+  "description": "Eiporavo tytýi peteĩ compás-pe ha mávapa imbarete, ehendu, ha ejoko bloque ramo.",
+  "templates": {
+    "meter": "ta’ãha"
+  },
   "meter": {
-    "label": "ta’ãha"
+    "label": "ta’ãha",
+    "help": "Epoko embojuruja hag̃ua tembipuru’i Ta’ãha. Emoĩ peteĩ bloque emoĩ ta’ãha ryepýpe eñepyrũ hag̃ua ita’ãhágui."
+  },
+  "play": "Embopu",
+  "stop": "Joko",
+  "makeBlocks": "Ejapo bloque",
+  "beats": "Tytýi peteĩ compás-pe",
+  "beatValue": "Tytýi repy",
+  "beatValueTop": "Tytýi repy, papaha yvategua",
+  "beatValueBottom": "Tytýi repy, papaha yvygua",
+  "over": "/",
+  "hint": "Emboguejy peteĩ tytýi ejapo hag̃ua imbarete térã ikangy. Tytýi mbarete opu yvateve.",
+  "strongBeats": "Tytýi mbarete",
+  "beat": "Tytýi {number}",
+  "toolLine": "Eiporavo tytýi peteĩteĩ compás-pe",
+  "commonBeatValues": "Tytýi repy jepiguáva",
+  "strong": "mbarete",
+  "weak": "kangy",
+  "status": {
+    "strong": "{sign}: tytýi mbarete {beats}",
+    "noStrong": "{sign}: ndaipóri tytýi mbarete",
+    "made": "Ojejapo bloque ta’ãha. Ñembojevy oipe’a jey."
+  },
+  "more": "Ambue tembiapo",
+  "reset": "Ejevy tembipuru bloque ta’ãha-pe",
+  "steps": {
+    "makeMeter": "Ejapo bloque ta’ãha"
   }
 }

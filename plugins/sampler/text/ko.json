@@ -1,15 +1,68 @@
 {
+  "title": "샘플러",
+  "description": "소리를 올리거나 녹음하고, 녹음한 음높이를 정한 다음, 악기 정하기로 악기처럼 연주해요.",
+  "templates": {
+    "sampler": "샘플러"
+  },
   "sampler": {
-    "label": "샘플러"
+    "label": "샘플러",
+    "help": "누르면 샘플러 도구가 열려서 안에 있는 샘플 악기를 설정할 수 있어요."
   },
   "sample-instrument": {
-    "label": "견본",
+    "label": "샘플",
     "slots": {
       "name": "이름",
       "file": "파일",
-      "pitch": "정점",
+      "pitch": "음높이",
       "octave": "옥타브",
       "cents": "센트"
-    }
+    },
+    "help": "이 음높이로 녹음한 소리 파일로 이 이름의 악기를 만들어서 악기 정하기에 쓸 수 있게 해요."
+  },
+  "tool": {
+    "title": "샘플러",
+    "line": "소리를 녹음해서 음표로 연주해요",
+    "sound": "소리",
+    "pitch": "녹음한 음높이",
+    "useIt": "악기 정하기 {name}(으)로 연주해 보세요.",
+    "noFile": "아직 소리가 없어요.",
+    "upload": "소리 올리기",
+    "refused": "그 파일은 쓸 수 없어요. 20MB 이하의 소리 파일을 골라 주세요.",
+    "playSample": "소리 재생",
+    "playPitch": "음높이 재생",
+    "noSampler": "이 프로젝트에는 아직 샘플러 블록이 없어요.",
+    "addSampler": "샘플러 블록 추가",
+    "record": "녹음",
+    "stopRecording": "정지",
+    "recording": "녹음 중… 정지를 누르면 샘플로 쓸 수 있어요.",
+    "micRefused": "마이크를 쓸 수 없어요. 브라우저에서 허용하거나, 대신 소리 파일을 올려 주세요.",
+    "tuner": "튜너",
+    "tuneWhat": "소리를 올리거나 녹음하면 조율할 수 있어요.",
+    "finding": "음높이를 찾는 중…",
+    "noPitch": "이 소리에는 뚜렷한 음높이가 없어요.",
+    "heard": "{note}({hz} Hz)처럼 들려요. {target}에서 {cents}센트 떨어져 있어요.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "초기화",
+    "listen": "마이크로 조율하기",
+    "listening": "듣는 중… 노래하거나 음을 연주해 보세요.",
+    "liveHeard": "{note}처럼 들려요. {target}에서 {cents}센트 떨어져 있어요.",
+    "wave": "소리의 파형",
+    "made": "샘플러 블록을 만들었어요. 실행 취소로 되돌릴 수 있어요."
+  },
+  "edits": {
+    "addSampler": "샘플러 블록 추가",
+    "change": "샘플 바꾸기",
+    "chooseFile": "샘플 소리 고르기"
+  },
+  "custom-sample": {
+    "label": "소리 파일 샘플",
+    "slots": {
+      "file": "파일",
+      "pitch": "음높이",
+      "octave": "옥타브"
+    },
+    "help": "이 음높이로 녹음한 소리 파일을 악기처럼 연주해요. 악기 정하기 블록에 끼워 쓰세요."
   }
 }

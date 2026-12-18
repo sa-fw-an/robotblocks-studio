@@ -59,8 +59,9 @@ test('Copy code puts the whole code on the clipboard and says so', async () => {
   vi.stubGlobal('navigator', { clipboard: { writeText } });
   const { record } = await showCode(makeProject({ b1: { name: 'turtle.clear' } }, ['b1']));
 
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy code' }));
     await Promise.resolve();
   });
 

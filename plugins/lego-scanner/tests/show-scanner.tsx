@@ -10,7 +10,7 @@ import type {
   Project,
   ToolWindow,
 } from '@rbs/plugin-api';
-import type { CameraPhotoService } from '../../camera/services';
+import type { CameraStreamService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
@@ -180,7 +180,7 @@ function musicStandIns(
 
 function startTool(
   record: ToolRecord,
-  camera: CameraPhotoService | undefined,
+  camera: CameraStreamService | undefined,
   key: MusicKeyService,
   setup: FoundBlock[],
 ) {
@@ -193,7 +193,7 @@ function startTool(
     apply: (step) => record.applied.push(step),
   };
   const cameraStandIn = standIn('camera', (api) => {
-    if (camera !== undefined) api.services.provide('camera.photo', camera);
+    if (camera !== undefined) api.services.provide('camera.stream', camera);
   });
   return startPlugins({
     catalog: [
@@ -211,7 +211,7 @@ function startTool(
 
 /** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. `setup` is the blocks in its tool block's mouth. */
 export async function showScanner(
-  camera?: CameraPhotoService,
+  camera?: CameraStreamService,
   key = KEY,
   setup: FoundBlock[] = [],
 ) {
@@ -223,6 +223,8 @@ export async function showScanner(
     unsavedWork: [],
   };
   const kernel = await startTool(record, camera, key, setup);
-  render(<ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
-  return record;
+  const shown = render(
+    <ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />,
+  );
+  return { ...record, close: shown.unmount };
 }

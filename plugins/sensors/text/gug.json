@@ -1,6 +1,110 @@
 {
-  "title": "Umi sensor rehegua",
+  "title": "Sensor",
+  "description": "Bloque ombohováiva teclado, mouse ha karumbe ñeikutu, ha oporandúva mbohovái ojehaíva.",
   "palettes": {
-    "sensors": "Umi sensor rehegua"
+    "sensors": "Sensor"
+  },
+  "ask-box": {
+    "label": "Porandu",
+    "question": "Ehai peteĩ mbohovái",
+    "ok": "OK",
+    "cancel": "Heja"
+  },
+  "when-key-pressed": {
+    "label": "tecla ojejopývo",
+    "slots": {
+      "key": "tecla"
+    },
+    "help": "Omboguata hysýi peteĩteĩ jey ojejopývo peteĩ tecla programa oguata aja. Ehai peteĩ tecla, ha’eháicha a térã ArrowUp, térã eheja nandi oimeraẽ tecla-pe g̃uarã."
+  },
+  "when-clicked": {
+    "label": "ñehechaukaha ojeikutúvo",
+    "help": "Omboguata hysýi peteĩteĩ jey ojeikutúvo ñehechaukaha programa oguata aja."
+  },
+  "when-turtle-clicked": {
+    "label": "karumbe ojeikutúvo",
+    "slots": {
+      "turtle": "karumbe"
+    },
+    "help": "Omboguata hysýi ojeikutúvo peteĩ karumbe. Ehai karumbe bloque ñepyrũ réra, térã eheja nandi oimeraẽ karumbe-pe g̃uarã."
+  },
+  "when-cursor-over": {
+    "label": "cursor oĩvo karumbe ári",
+    "slots": {
+      "turtle": "karumbe"
+    },
+    "help": "Omboguata hysýi mouse oike jave peteĩ karumbe ári. Ehai karumbe bloque ñepyrũ réra, térã eheja nandi oimeraẽ karumbe-pe g̃uarã."
+  },
+  "when-cursor-out": {
+    "label": "cursor osẽvo karumbe ári guive",
+    "slots": {
+      "turtle": "karumbe"
+    },
+    "help": "Omboguata hysýi mouse osẽ jave peteĩ karumbe ári guive. Ehai karumbe bloque ñepyrũ réra, térã eheja nandi oimeraẽ karumbe-pe g̃uarã."
+  },
+  "when-cursor-down": {
+    "label": "votõ ojejopývo karumbe ári",
+    "slots": {
+      "turtle": "karumbe"
+    },
+    "help": "Omboguata hysýi mouse votõ ojejopy jave peteĩ karumbe ári. Ehai karumbe bloque ñepyrũ réra, térã eheja nandi oimeraẽ karumbe-pe g̃uarã."
+  },
+  "when-cursor-up": {
+    "label": "votõ ojepoípyvo karumbe ári",
+    "slots": {
+      "turtle": "karumbe"
+    },
+    "help": "Omboguata hysýi mouse votõ ojepoi jave peteĩ karumbe ári. Ehai karumbe bloque ñepyrũ réra, térã eheja nandi oimeraẽ karumbe-pe g̃uarã."
+  },
+  "key": {
+    "label": "tecla",
+    "help": "Tecla ipahaitéva ojejopy va’ekue, ha’eháicha a térã ArrowLeft. Nandi peteĩ tecla ojejopy peve."
+  },
+  "key-code": {
+    "label": "tecla papapy",
+    "help": "Tecla ipahaitéva ojejopy va’ekue papapy, ha’eháicha 65 A-pe g̃uarã térã 37 flecha asu gotyo g̃uarã. Ojelee jave opa, upévare ha’e 0 tecla oúva peve."
+  },
+  "mouse-x": {
+    "label": "cursor x",
+    "help": "Moõpa oĩ mouse ñehechaukaha ipekuépe. 0 oĩ jave ñehechaukaha okápe."
+  },
+  "mouse-y": {
+    "label": "cursor y",
+    "help": "Moõpa oĩ mouse ñehechaukaha yvate ha yvy gotyo. 0 oĩ jave ñehechaukaha okápe."
+  },
+  "mouse-down": {
+    "label": "mouse votõ",
+    "help": "Heẽ mouse votõ ojejopy aja ñehechaukaha ári."
+  },
+  "time": {
+    "label": "tiempo",
+    "help": "Mbovy aravo’ivoi ko hilo oguata hína."
+  },
+  "pixel-color": {
+    "label": "píxel sa’y",
+    "help": "Ñehechaukaha sa’y karumbe guýpe, sa’y ypy-icha 0 guive 100 peve."
+  },
+  "pixel-red": {
+    "label": "píxel pytã",
+    "help": "Ñehechaukaha sa’y pehẽ pytã karumbe guýpe, 0 guive 100 peve."
+  },
+  "pixel-green": {
+    "label": "píxel hovy hũ",
+    "help": "Ñehechaukaha sa’y pehẽ hovy hũ karumbe guýpe, 0 guive 100 peve."
+  },
+  "pixel-blue": {
+    "label": "píxel hovy",
+    "help": "Ñehechaukaha sa’y pehẽ hovy karumbe guýpe, 0 guive 100 peve."
+  },
+  "ask": {
+    "label": "eporandu",
+    "slots": {
+      "question": "porandu"
+    },
+    "help": "Ohechauka peteĩ porandu peteĩ ovetãme ha oha’arõ ojembohovái peve. Mbohovái bloque ome’ẽ upéi ojehaíva."
+  },
+  "answer": {
+    "label": "mbohovái",
+    "help": "Mbohovái ipahaitéva ojehaíva peteĩ bloque eporandu-pe g̃uarã ko hilo-pe: peteĩ papapy ojeleéramo upéicha, ndaupeichairõ haipyre. 0 oĩ mboyve mba’eve."
   }
 }

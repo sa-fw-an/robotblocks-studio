@@ -1,0 +1,118 @@
+{
+  "title": "ドラム",
+  "description": "おんぷに あわせて なる ドラムと こうかおん。",
+  "palettes": {
+    "drum": "ドラム"
+  },
+  "templates": {
+    "set-drum": "ドラムを せってい",
+    "note-drum": "ドラムつきの おんぷ",
+    "map-pitch-to-drum": "おとの たかさを ドラムに"
+  },
+  "errors": {
+    "unknownDrum": "'{name}' と いう ドラム、こうかおん、ノイズは ありません。"
+  },
+  "picker": {
+    "drums": "ドラム",
+    "bells": "ベル",
+    "effects": "こうかおん",
+    "animals": "どうぶつ",
+    "families": "おとの しゅるい",
+    "sounds": "おと"
+  },
+  "sounds": {
+    "kick": "キックドラム",
+    "heavy-kick": "おもい キックドラム",
+    "snare": "スネアドラム",
+    "hard-snare": "かたい スネアドラム",
+    "soft-snare": "やわらかい スネアドラム",
+    "snare-roll": "スネア ロール",
+    "tom": "タムタム",
+    "high-tom": "ハイ タム",
+    "mid-tom": "ミッド タム",
+    "low-tom": "ロー タム",
+    "floor-tom": "フロアタム",
+    "bass-drum": "バスドラム",
+    "cup-drum": "カップドラム",
+    "darbuka-drum": "ダラブッカ",
+    "taiko": "たいこ",
+    "hi-hat": "ハイハット",
+    "closed-hi-hat": "クローズ ハイハット",
+    "open-hi-hat": "オープン ハイハット",
+    "pedal-hi-hat": "ペダル ハイハット",
+    "ride-bell": "ライドベル",
+    "cow-bell": "カウベル",
+    "high-cow-bell": "たかい カウベル",
+    "triangle-bell": "トライアングル",
+    "finger-cymbals": "フィンガー シンバル",
+    "chime": "チャイム",
+    "gong": "ドラ",
+    "clang": "カチャカチャ",
+    "crash": "クラッシュ",
+    "bottle": "あきびん",
+    "clap": "てびょうし",
+    "slap": "ピシャリ",
+    "splash": "しぶき",
+    "bubbles": "あわ",
+    "raindrop": "あめのしずく",
+    "cat": "ねこ",
+    "cricket": "こおろぎ",
+    "dog": "いぬ",
+    "duck": "あひる"
+  },
+  "play-drum": {
+    "label": "ドラム",
+    "slots": {
+      "drum": "ドラム"
+    },
+    "help": "ドラムを ならします。おんぷの なかでは おんぷと おなじ ながさ、それだけの ときは 1/4 おんぷの ながさで なります。"
+  },
+  "set-drum": {
+    "label": "ドラムを せってい",
+    "slots": {
+      "drum": "ドラム"
+    },
+    "help": "なかの おとは ぜんぶ、おなじ リズムで かわりに この ドラムを ならします。"
+  },
+  "play-effect": {
+    "label": "こうかおん",
+    "slots": {
+      "effect": "こうかおん"
+    },
+    "help": "こうかおんを ならします。おんぷの なかでは おんぷと おなじ ながさ、それだけの ときは 1/4 おんぷの ながさで なります。"
+  },
+  "play-noise": {
+    "label": "ノイズ",
+    "slots": {
+      "noise": "ノイズ"
+    },
+    "help": "ホワイト、ピンク、ブラウンの ノイズを ならします。おんぷの なかでは おんぷと おなじ ながさ、それだけの ときは 1/4 おんぷの ながさで なります。",
+    "options": {
+      "white-noise": "ホワイト ノイズ",
+      "pink-noise": "ピンクノイズ",
+      "brown-noise": "ブラウンノイズ"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ドラムの おんりょうを せってい",
+    "slots": {
+      "drum": "ドラム",
+      "volume": "おんりょう"
+    },
+    "help": "ここから さき、この ドラムは この おんりょうで なります： 0 は おと なし、100 は いちばん おおきい おと。ほかの ドラムは おんぷの おんりょうの ままです。"
+  },
+  "fixed-drum": {
+    "label": "ドラム",
+    "slots": {
+      "value": "ドラム"
+    },
+    "help": "キックドラムの ような、ドラムか おと。"
+  },
+  "map-pitch-to-drum": {
+    "label": "おとの たかさを ドラムに",
+    "slots": {
+      "drum": "ドラム"
+    },
+    "help": "ここから かたまりが おわるまで、なかの おとは どこに あっても ぜんぶ かわりに この ドラムを ならします。"
+  }
+}

@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planet",
+  "description": "Kesaa ọrụ n'ịntanetị, chekwaa oge ị ga-alaghachi na ya, ma chọta, mepee ma megharịa ihe ndị ọzọ kesara.",
+  "toolLine": "Kesaa ọrụ ma chọta ihe ndị ọzọ kesara",
+  "home": {
+    "title": "Planet"
+  },
+  "page": {
+    "screens": "Gosi",
+    "back": "Laghachi n'ọrụ m",
+    "tutorial": "Otu o si arụ ọrụ",
+    "search": "Chọọ ọrụ na mmadụ"
+  },
+  "screens": {
+    "explore": "Nyochaa",
+    "mine": "Ọrụ m"
+  },
+  "menu": {
+    "explore": "Nyochaa Planet",
+    "mine": "Ọrụ m",
+    "track": "Soro ọrụ m…",
+    "saveMoment": "Chekwaa oge a…",
+    "timeTravel": "Njem n'oge",
+    "tutorial": "Otu o si arụ ọrụ",
+    "notTracked": "A ka esoghị ya",
+    "notTrackedHint": "Soro ya ka idebe oge ọ bụla ị chekwara.",
+    "tracked": "Ọrụ m: {title}",
+    "trackedHint": "A na-edebe oge ọ bụla ị chekwara.",
+    "waiting": "Na-eche ịbanye n'ịntanetị"
+  },
+  "find": {
+    "allTags": "Niile",
+    "tagsLabel": "Mkpado",
+    "sort": "Hazie",
+    "createdAt": "Nke kachasị ọhụrụ",
+    "likes": "Ndị kachasị nwee mmasị",
+    "downloads": "Ndị kachasị budata",
+    "projectName": "A ruo Z",
+    "searching": "Ọrụ dabara na “{words}”",
+    "clearSearch": "Kpochapụ ọchụchọ",
+    "more": "Gosi ndị ọzọ",
+    "loading": "Na-achọta ọrụ…",
+    "emptyTitle": "Ahụghị ọrụ ọ bụla",
+    "emptyText": "Nwaa okwu ndị ọzọ, ma ọ bụ mkpado ọzọ.",
+    "keptHere": "Enweghị ike iru Planet. Ndị a bụ ọrụ ihe nchọgharị a hụrụ na mbụ."
+  },
+  "card": {
+    "by": "site n'aka {maker}",
+    "noMaker": "site n'aka mmadụ",
+    "likes": "Mmasị: {count}",
+    "noPicture": "Enweghị foto",
+    "pictureAlt": "Ogbo nke “{title}”",
+    "remixedFrom": "E mere ya site na “{title}”"
+  },
+  "viewer": {
+    "back": "Ọrụ niile",
+    "noDescription": "Enweghị nkọwa.",
+    "tags": "Mkpado",
+    "downloads": "Nbudata: {count}",
+    "changed": "Agbanwere ya {when}",
+    "remix": "Mee nke gị",
+    "remixHistory": "Mee nke gị ya na akụkọ ya",
+    "open": "Mepee",
+    "like": "Nwee mmasị",
+    "liked": "Ị nwere mmasị",
+    "download": "Budata",
+    "report": "Kọọ…",
+    "reported": "Akọọla ya",
+    "remixNote": "Mee nke gị na-eme mbipụta nke bụ nke gị. Ọ na-ekwu onye mere nke mbụ."
+  },
+  "mineList": {
+    "label": "A na-eso ya site na ihe nchọgharị a",
+    "emptyTitle": "Ọ dịbeghị ihe a na-eso",
+    "empty": "Soro ọrụ ka idebe oge ọ bụla ị chekwara, ma kesaa ya na Planet mgbe ị dị njikere.",
+    "track": "Soro ọrụ m…",
+    "openHere": "Mepee ugbu a",
+    "shown": "Na Planet",
+    "hidden": "Naanị gị",
+    "waiting": "Na-eche ịbanye n'ịntanetị",
+    "open": "Mepee",
+    "search": "Chọọ n'ọrụ m",
+    "noneFound": "Ọ dịghị otu n'ime ọrụ gị dabara."
+  },
+  "travel": {
+    "title": "Njem n'oge",
+    "intro": "Oge ọ bụla ị chekwara nke “{title}”. Ịlaghachi azụ anaghị ehichapụ ndị ọhụrụ.",
+    "loading": "Na-ebubata oge echekwara…",
+    "failed": "Enweghị ike iru Planet. Na-egosi ihe ihe nchọgharị a debere.",
+    "empty": "Ọ dịbeghị oge echekwara.",
+    "here": "Ị nọ ebe a",
+    "newest": "Nke kachasị ọhụrụ",
+    "waiting": "Na-eche ijikọ",
+    "start": "Ebe o si malite",
+    "goBack": "Laghachi azụ",
+    "goBackLabel": "Laghachi na “{message}”",
+    "open": "Mepee",
+    "openLabel": "Mepee “{message}”",
+    "clear": "Wepu mgbanwe m",
+    "saveMoment": "Chekwaa oge a…",
+    "notOpen": "Mepee ọrụ a ka ichekwa oge ya.",
+    "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
+    "share": "Kesaa na Planet…",
+    "hide": "Zoo ya na Planet",
+    "branch": "Mee alaka…",
+    "duplicate": "Megharịa",
+    "offer": "Nye mgbanwe m…",
+    "download": "Budata",
+    "pictureAlt": "Ogbo na “{message}”"
+  },
+  "offers": {
+    "title": "Mgbanwe e nyere gị",
+    "none": "Ọ dịbeghị onye nyere mgbanwe.",
+    "by": "Site n'aka {maker}, {when}",
+    "open": "Mepee"
+  },
+  "trackDialog": {
+    "title": "Soro ọrụ m",
+    "intro": "Planet na-edebe nke a dị ka oge mbụ, naanị maka gị. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
+    "name": "Aha",
+    "description": "Gịnị ka ọ bụ?",
+    "keyNote": "Naanị ihe nchọgharị a nwere ike ịgbanwe ya emesịa. Ọ bụrụ na e hichapụ data saịtị a, ma ọ bụ ị jiri ihe nchọgharị ọzọ, ọ dịghị onye nwere ike.",
+    "confirm": "Bido iso ya",
+    "cancel": "Kagbuo"
+  },
+  "shareDialog": {
+    "title": "Kesaa na Planet",
+    "intro": "Onye ọ bụla nọ na Planet nwere ike ịchọta ya, imepe ya ma mee nke ha site na ya.",
+    "name": "Isiokwu",
+    "description": "Nkọwa",
+    "tags": "Mkpado",
+    "newTag": "Mkpado ọzọ",
+    "addTag": "Tinye",
+    "tagsNote": "Mkpado ruo {count}.",
+    "confirm": "Kesaa",
+    "cancel": "Kagbuo"
+  },
+  "picture": {
+    "making": "Na-ese foto ogbo…",
+    "made": "Ihe ogbo na-egosi na njedebe ọrụ ahụ.",
+    "alt": "Ogbo na njedebe ọrụ ahụ",
+    "none": "Ọ na-aga na-enweghị foto."
+  },
+  "momentDialog": {
+    "title": "Chekwaa oge a",
+    "intro": "Oge ọhụrụ nke “{title}”, ka ị laghachi na ya emesịa.",
+    "message": "Gịnị ka ị gbanwere?",
+    "hint": "Agbakwunyere drum",
+    "save": "Chekwaa oge",
+    "saveAndGo": "Chekwaa ma laghachi azụ",
+    "cancel": "Kagbuo"
+  },
+  "goBackDialog": {
+    "title": "Ị nwere mgbanwe ịchekwabeghị",
+    "body": "Ọrụ gị nwere mgbanwe a na-echekwabeghị dị ka oge. Ịlaghachi azụ na-etinye “{message}” n'ọnọdụ ha. Wepu na-eweghachi ha.",
+    "confirm": "Laghachi azụ n'echekwaghị",
+    "other": "Chekwaa oge mbụ",
+    "cancel": "Gaa n'ihu na-edezi"
+  },
+  "clearDialog": {
+    "title": "Wepu mgbanwe gị?",
+    "body": "Ọrụ gị na-alaghachi na “{message}”, dị ka i chekwara ya na mbụ. Wepu na-eweghachi mgbanwe ndị ahụ.",
+    "confirm": "Wepu mgbanwe m",
+    "cancel": "Gaa n'ihu na-edezi"
+  },
+  "reportDialog": {
+    "title": "Kọọ ọrụ a?",
+    "body": "Kọọ “{title}” ma ọ bụrụ na ọ dị njọ ma ọ bụ ọ dịghị mma. Onye na-elekọta Planet ga-enyocha ya.",
+    "reason": "Gịnị mere? (ị nwere ike ịhapụ nke a ka ọ tọgbọ chakoo)",
+    "confirm": "Kọọ",
+    "cancel": "Kagbuo"
+  },
+  "branchDialog": {
+    "title": "Mee otu alaka",
+    "body": "Alaka bụ ahịrị oge nke abụọ maka “{title}”, na-amalite n'oge ya kachasị ọhụrụ, iji nwalee echiche.",
+    "name": "Aha alaka",
+    "hint": "drum-ọsọ-ọsọ",
+    "confirm": "Mee alaka",
+    "cancel": "Kagbuo"
+  },
+  "offerDialog": {
+    "title": "Nye mgbanwe gị?",
+    "body": "Ọrụ mepere emepe na-aga na “{title}”, ọrụ e si na ya mee nke gị, dị ka mgbanwe onye mere ya nwere ike ịnara.",
+    "confirm": "Nye mgbanwe",
+    "cancel": "Kagbuo"
+  },
+  "tutorial": {
+    "title": "Otu Planet si arụ ọrụ",
+    "step": "Nzọụkwụ {number} n'ime {count}",
+    "previous": "Azụ",
+    "next": "Osote",
+    "done": "Emechaala",
+    "close": "Mechie",
+    "trackTitle": "Soro ọrụ m",
+    "trackText": "Pịa Soro ọrụ m na menu Planet. Planet na-edebe ọrụ gị dị ka akwụkwọ ncheta nke na-echeta oge ọ bụla ị chekwara. Ị na-eme nke a naanị otu ugboro maka ọrụ ọ bụla.",
+    "momentTitle": "Chekwaa oge a",
+    "momentText": "Ị mere ihe masịrị gị? Pịa Chekwaa oge a ma dee obere ozi, dị ka “agbakwunyere drum”. Ozi ahụ na-enyere gị aka ịchọta ihe gbanwere ma ọ bụrụ na ihe emebie emesịa.",
+    "travelTitle": "Njem n'oge",
+    "travelText": "Njem n'oge na-egosi oge ọ bụla ị chekwara, nke kachasị ọhụrụ na mbụ. Pịa Laghachi azụ n'otu, ọrụ gị ga-awụlaghachi na ya. Oge ndị ọhụrụ na-anọ na ndepụta ahụ.",
+    "remixTitle": "Mee nke gị site na Planet",
+    "remixText": "Ị hụrụ ọrụ masịrị gị na Planet? Pịa Mee nke gị ka ị nweta mbipụta nke gị, na-ekele onye mere ya. Gbanwee ya, wee nyeghachi ha mgbanwe gị."
+  },
+  "time": {
+    "justNow": "ugbu a"
+  },
+  "done": {
+    "working": "Na-arụ ọrụ…",
+    "opened": "Emepere ya.",
+    "notOpened": "Ọ dịghị ihe e mepere.",
+    "remixOpened": "Nke gị emepere ma a na-eso ya. Ọ na-ekwu onye mere nke mbụ.",
+    "remixKept": "Nke gị dị n'Ọrụ m.",
+    "tracked": "Iso ya amalitela. A na-edebe oge ọ bụla ị chekwara.",
+    "trackWaiting": "Ị nọghị n'ịntanetị. Iso ya ga-amalite mgbe ị laghachiri n'ịntanetị.",
+    "shared": "Ekesara ya na Planet.",
+    "hidden": "Ezoro ya. Naanị gị nwere ike ịchọta ya.",
+    "reported": "Akọọla ya. Daalụ.",
+    "downloaded": "Ebudatala ya.",
+    "momentSaved": "Echekwala oge ahụ. Ọ dị na Njem n'oge.",
+    "momentWaiting": "Echekwara ya ebe a. Ọ ga-aga na Planet mgbe ị laghachiri n'ịntanetị.",
+    "synced": "Ihe ị chekwara mgbe ị nọghị n'ịntanetị dị na Planet ugbu a.",
+    "wentBack": "Alaghachila n'oge ahụ. Wepu na-eweghachi mgbanwe gị.",
+    "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
+    "branched": "Emeela alaka.",
+    "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha."
+  },
+  "problems": {
+    "off": "Planet agbanyụọla. Gbanye ya na Ntọala.",
+    "noAnswer": "Planet anaghị aza. Nwaa ọzọ n'oge na-adịghị anya.",
+    "tooMany": "Ọ dị ọtụtụ n'otu oge. Chere obere oge, wee nwaa ọzọ.",
+    "wrongKey": "Ihe nchọgharị a enweghị ike ịgbanwe ọrụ ahụ.",
+    "notFound": "Ọrụ ahụ adịkwaghị na Planet.",
+    "badInput": "Planet enweghị ike iji nke ahụ. Lelee okwu ndị ahụ wee nwaa ọzọ.",
+    "tooBig": "Ọrụ ahụ buru ibu nke ukwuu ịkesa. Nwaa ya na ụda ma ọ bụ foto ole na ole.",
+    "notOurs": "Ejighị ngwa a mee ọrụ ahụ, ya mere ọ pụghị imepe ebe a.",
+    "badVersion": "Enweghị ike ịgụ oge ahụ.",
+    "noGoingBack": "Ịlaghachi azụ chọrọ ngwa mgbakwunye Ebe nchekwa. Mepee oge ahụ kama.",
+    "tooManyWaiting": "Nchekwa 5 na-eche ijikọ. Banye n'ịntanetị ka izipụ ha mbụ.",
+    "stillWaiting": "Ọrụ a na-eche ịbanye n'ịntanetị mbụ.",
+    "other": "Ihe mebiri na sava. Nwaa ọzọ."
+  },
+  "link": {
+    "pressPlay": "Pịa Gwuo egwu ka ị nụ ọrụ a.",
+    "play": "Gwuo egwu"
+  }
+}

@@ -27,8 +27,10 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 - **A plain rule** (`logic-rules.ts`, `art-rules.ts`, `music-rules.ts`, `sound-rules.ts`,
   `more-rules.ts`): our block's name, a slot for each argument and a mouth for each clamp. Literal
-  blocks (numbers, words, solfège, drum, noise and instrument names, colours) become slot values
-  (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`, `noise2` is `brown-noise`. A divide of
+  blocks (numbers, words, solfège, drum, noise, instrument, chord, temperament, filter and wave
+  names, colours) become slot values (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`,
+  `noise2` is `brown-noise`, `dominant 7th` is `dominant-seventh`, `just intonation` is `just`. A
+  chord name the old app didn't know played its default chord, so it becomes `major`. A divide of
   two whole numbers in a note value stays an exact fraction, `1/4`. Music Blocks played its kick drum for a drum name it didn't
   know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
   (`unknown-drums.ts`). A drum name worked out while running stays as it is.
@@ -40,10 +42,26 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   random between two solfège names, note to frequency (our pitch to hertz, from the same name and
   octave), note in milliseconds, a transpose by part of a semitone (our
   transpose by ratio, as for the old 50 cents block), make block and connect blocks, the heap and
-  dictionary loaders, and media.
-- **Left out:** the layout blocks (`vspace`, `hidden` …) and the blocks that save a drawing or a score
-  while running (`savesvg`, `savelilypond`, `saveabc`): saving is in the Export menu here. The blocks
-  below move up.
+  dictionary loaders, media, and the "sum note values" and "note counter" blocks around a lone "do
+  action" (our `note-values-sum` and `note-count` of that action; anything else inside stays a
+  placeholder). Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
+  diminished interval name adds or takes away a semitone, as the old block did, and doubles
+  anything else; an interval name in ratio interval plays its pure ratio, like 3/2 for a perfect 5;
+  invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
+  typed pitch inside to the last (anything else inside stays a placeholder). And the tool blocks
+  (`tool-blocks.ts`, `media-blocks.ts`): temperament becomes our Temperament tool holding a set
+  temperament of its name and its first pitch, and the sampler's custom sample becomes the sample
+  instrument our Sampler tool edits.
+- **Tool blocks** become our tool blocks, which are Start blocks that a click opens. The old app
+  also ran a tool block inside a stack; here it is taken out to start its own stack where it was
+  (`tool-blocks.ts`).
+- **The save blocks:** `savesvg`, `nobackground`, `saveabc`, `savelilypond` and `savemxml` become the
+  exporters' save blocks, like `export-svg.save-svg`, keeping the file name.
+- **The web blocks:** `returnToUrl`, `openProject` and `openpalette` become
+  `web-links.return-to-url`, `web-links.open-project` and `web-links.open-palette`.
+- **The app heap blocks:** `loadHeapFromApp` and `saveHeapToApp` become `data.load-heap-from-web`
+  and `data.save-heap-to-web`, keeping the web address. Their heap name is left out (see below).
+- **Left out:** the layout blocks (`vspace`, `hidden` …). The blocks below move up.
 - **A placeholder** for anything else: a block named `old-app.<old name>`, keeping its value as `value`,
   its arguments as `arg1`, `arg2` … and its clamps as `mouth1`, `mouth2` …. No plugin is called
   `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs
@@ -51,6 +69,9 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 A start block the old app saved as muted (`"muted": true`) opens with music's **Mute** on, kept as
 music's plugin data. The old app saved no solo, so none comes over.
+
+A name the old start block kept (`"name": "conductor"`) becomes our start block's name, which names
+its turtle. The old app's default name, `start`, is no name, so it is left off.
 
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
@@ -66,9 +87,15 @@ blocks work this way on purpose:
   notes of its own stack, not every sound.
 - **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
 - **An arc with a negative radius** turns the block red here.
-- **Random between fractions** turns the block red here: its slots take whole numbers.
+- **The old hidden "set synth volume" holder** has no holder here, so it stays a placeholder.
+- **The old debugger block** paused only in slow or step mode; our breakpoint pauses on any run.
+- **The old note value blocks of a turtle** gave 4 for a quarter note in some cases and 1/4 in
+  others; ours always gives the note value, 1/4.
 - **Note to frequency** gives the exact hertz in the thread's temperament here; the old block
   rounded it to a whole number.
+- **The app heap blocks** kept their heap under the name in their first slot, apart from the
+  turtles' heaps. Ours read into and send the heap of their own stack, the one the other heap
+  blocks use, so the name is left out. An address on another site turns the block red here.
 
 ## Pictures and sounds
 
@@ -82,7 +109,7 @@ file. A file over 20 MB, a web address or any other type is left out.
 
 With the project, the opener gives `reportLines`: lines for the open report, in this plugin's words
 (`report-words.ts`). One line counts the placeholders and names each old block once, like
-"This Music Blocks project uses 3 blocks this app doesn't have … : notecounter, openpalette."
+"This Music Blocks project uses 3 blocks this app doesn't have … : displaygrid, midi."
 Another names the save blocks that were left out, and says saving is in Export here. Another names
 the drum names that became the kick drum. Each
 placeholder on the workspace shows its name, `old-app.<old name>`, so it is easy to find.

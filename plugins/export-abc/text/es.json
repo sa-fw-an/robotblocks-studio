@@ -1,5 +1,12 @@
 {
   "title": "Exportar a ABC",
   "description": "Guarda la música que toca un proyecto como ABC, una forma corta de escribir partituras en texto que muchas páginas web pueden mostrar y tocar.",
-  "label": "Partitura en ABC"
+  "label": "Partitura en ABC",
+  "save-abc": {
+    "label": "guardar como ABC",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Guarda como archivo ABC la música que esta ejecución ha tocado hasta ahora."
+  }
 }

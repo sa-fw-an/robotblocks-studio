@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planet",
+  "description": "Teile Projekte online, speichere Momente, zu denen du zurückreisen kannst, und finde, öffne und remixe, was andere teilen.",
+  "toolLine": "Teile Projekte und finde, was andere teilen",
+  "home": {
+    "title": "Planet"
+  },
+  "page": {
+    "screens": "Zeigen",
+    "back": "Zurück zu meinem Projekt",
+    "tutorial": "So funktioniert es",
+    "search": "Projekte und Leute suchen"
+  },
+  "screens": {
+    "explore": "Entdecken",
+    "mine": "Meine Projekte"
+  },
+  "menu": {
+    "explore": "Planet entdecken",
+    "mine": "Meine Projekte",
+    "track": "Mein Projekt verfolgen…",
+    "saveMoment": "Diesen Moment speichern…",
+    "timeTravel": "Zeitreise",
+    "tutorial": "So funktioniert es",
+    "notTracked": "Noch nicht verfolgt",
+    "notTrackedHint": "Verfolge es, um jeden Moment zu behalten, den du speicherst.",
+    "tracked": "Mein Projekt: {title}",
+    "trackedHint": "Jeder Moment, den du speicherst, wird behalten.",
+    "waiting": "Wartet darauf, online zu gehen"
+  },
+  "find": {
+    "allTags": "Alle",
+    "tagsLabel": "Schlagwörter",
+    "sort": "Sortieren",
+    "createdAt": "Neueste",
+    "likes": "Am meisten gemocht",
+    "downloads": "Am meisten heruntergeladen",
+    "projectName": "A bis Z",
+    "searching": "Projekte, die zu „{words}“ passen",
+    "clearSearch": "Suche leeren",
+    "more": "Mehr zeigen",
+    "loading": "Projekte werden gesucht…",
+    "emptyTitle": "Keine Projekte gefunden",
+    "emptyText": "Versuch andere Wörter oder ein anderes Schlagwort.",
+    "keptHere": "Planet ist nicht erreichbar. Das sind die Projekte, die dieser Browser zuletzt gesehen hat."
+  },
+  "card": {
+    "by": "von {maker}",
+    "noMaker": "von jemandem",
+    "likes": "Gefällt: {count}",
+    "noPicture": "Kein Bild",
+    "pictureAlt": "Die Bühne von „{title}“",
+    "remixedFrom": "Remix von „{title}“"
+  },
+  "viewer": {
+    "back": "Alle Projekte",
+    "noDescription": "Keine Beschreibung.",
+    "tags": "Schlagwörter",
+    "downloads": "Downloads: {count}",
+    "changed": "Geändert {when}",
+    "remix": "Remixen",
+    "remixHistory": "Mit Verlauf remixen",
+    "open": "Öffnen",
+    "like": "Gefällt mir",
+    "liked": "Gefällt dir",
+    "download": "Herunterladen",
+    "report": "Melden…",
+    "reported": "Gemeldet",
+    "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat."
+  },
+  "mineList": {
+    "label": "Von diesem Browser verfolgt",
+    "emptyTitle": "Noch nichts verfolgt",
+    "empty": "Verfolge ein Projekt, um jeden Moment zu behalten, den du speicherst, und teile es auf Planet, wenn du so weit bist.",
+    "track": "Mein Projekt verfolgen…",
+    "openHere": "Jetzt öffnen",
+    "shown": "Auf Planet",
+    "hidden": "Nur du",
+    "waiting": "Wartet darauf, online zu gehen",
+    "open": "Öffnen",
+    "search": "In meinen Projekten suchen",
+    "noneFound": "Keins deiner Projekte passt."
+  },
+  "travel": {
+    "title": "Zeitreise",
+    "intro": "Jeder Moment, den du von „{title}“ gespeichert hast. Zurückgehen löscht nie die neueren.",
+    "loading": "Gespeicherte Momente werden geladen…",
+    "failed": "Planet ist nicht erreichbar. Hier siehst du, was dieser Browser behalten hat.",
+    "empty": "Noch keine gespeicherten Momente.",
+    "here": "Du bist hier",
+    "newest": "Neueste",
+    "waiting": "Wartet aufs Abgleichen",
+    "start": "Wo es angefangen hat",
+    "goBack": "Zurückgehen",
+    "goBackLabel": "Zurückgehen zu „{message}“",
+    "open": "Öffnen",
+    "openLabel": "„{message}“ öffnen",
+    "clear": "Meine Änderungen rückgängig machen",
+    "saveMoment": "Diesen Moment speichern…",
+    "notOpen": "Öffne dieses Projekt, um seine Momente zu speichern.",
+    "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
+    "share": "Auf Planet teilen…",
+    "hide": "Vor Planet verstecken",
+    "branch": "Einen Zweig machen…",
+    "duplicate": "Verdoppeln",
+    "offer": "Meine Änderungen anbieten…",
+    "download": "Herunterladen",
+    "pictureAlt": "Die Bühne bei „{message}“"
+  },
+  "offers": {
+    "title": "Änderungen, die dir angeboten wurden",
+    "none": "Noch hat dir niemand Änderungen angeboten.",
+    "by": "Von {maker}, {when}",
+    "open": "Öffnen"
+  },
+  "trackDialog": {
+    "title": "Mein Projekt verfolgen",
+    "intro": "Planet behält das als ersten Moment, nur für dich. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
+    "name": "Name",
+    "description": "Was ist es?",
+    "keyNote": "Nur dieser Browser kann es später ändern. Wenn die Daten dieser Seite gelöscht werden oder du einen anderen Browser benutzt, kann es niemand mehr.",
+    "confirm": "Verfolgen starten",
+    "cancel": "Abbrechen"
+  },
+  "shareDialog": {
+    "title": "Auf Planet teilen",
+    "intro": "Alle auf Planet können es finden, öffnen und remixen.",
+    "name": "Titel",
+    "description": "Beschreibung",
+    "tags": "Schlagwörter",
+    "newTag": "Noch ein Schlagwort",
+    "addTag": "Hinzufügen",
+    "tagsNote": "Bis zu {count} Schlagwörter.",
+    "confirm": "Teilen",
+    "cancel": "Abbrechen"
+  },
+  "picture": {
+    "making": "Ein Bild der Bühne wird gemacht…",
+    "made": "Was die Bühne am Ende des Projekts zeigt.",
+    "alt": "Die Bühne am Ende des Projekts",
+    "none": "Es geht ohne Bild."
+  },
+  "momentDialog": {
+    "title": "Diesen Moment speichern",
+    "intro": "Ein neuer Moment von „{title}“, zu dem du später zurückreisen kannst.",
+    "message": "Was hast du geändert?",
+    "hint": "Trommeln hinzugefügt",
+    "save": "Moment speichern",
+    "saveAndGo": "Speichern und zurückgehen",
+    "cancel": "Abbrechen"
+  },
+  "goBackDialog": {
+    "title": "Du hast ungespeicherte Änderungen",
+    "body": "Dein Projekt hat Änderungen, die nicht als Moment gespeichert sind. Beim Zurückgehen kommt „{message}“ an ihre Stelle. Rückgängig holt sie zurück.",
+    "confirm": "Ohne Speichern zurückgehen",
+    "other": "Erst einen Moment speichern",
+    "cancel": "Weiter bearbeiten"
+  },
+  "clearDialog": {
+    "title": "Deine Änderungen rückgängig machen?",
+    "body": "Dein Projekt geht zurück zu „{message}“, so wie du es zuletzt gespeichert hast. Rückgängig holt die Änderungen zurück.",
+    "confirm": "Meine Änderungen rückgängig machen",
+    "cancel": "Weiter bearbeiten"
+  },
+  "reportDialog": {
+    "title": "Dieses Projekt melden?",
+    "body": "Melde „{title}“, wenn es gemein oder nicht sicher ist. Jemand, der sich um Planet kümmert, schaut es sich an.",
+    "reason": "Warum? (du kannst das leer lassen)",
+    "confirm": "Melden",
+    "cancel": "Abbrechen"
+  },
+  "branchDialog": {
+    "title": "Einen Zweig machen",
+    "body": "Ein Zweig ist eine zweite Reihe von Momenten für „{title}“, die bei seinem neuesten beginnt, um eine Idee auszuprobieren.",
+    "name": "Name des Zweigs",
+    "hint": "schnellere-trommeln",
+    "confirm": "Zweig machen",
+    "cancel": "Abbrechen"
+  },
+  "offerDialog": {
+    "title": "Deine Änderungen anbieten?",
+    "body": "Das offene Projekt geht an „{title}“, das Projekt, von dem deins ein Remix ist, als Änderungen, die sein Macher übernehmen kann.",
+    "confirm": "Änderungen anbieten",
+    "cancel": "Abbrechen"
+  },
+  "tutorial": {
+    "title": "So funktioniert Planet",
+    "step": "Schritt {number} von {count}",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "done": "Fertig",
+    "close": "Schließen",
+    "trackTitle": "Mein Projekt verfolgen",
+    "trackText": "Drück im Planet-Menü auf Mein Projekt verfolgen. Planet hebt dein Projekt auf wie ein Sammelalbum, das sich jeden Moment merkt, den du speicherst. Das machst du für jedes Projekt nur einmal.",
+    "momentTitle": "Diesen Moment speichern",
+    "momentText": "Hast du etwas gemacht, das dir gefällt? Drück auf Diesen Moment speichern und schreib eine kurze Notiz, wie „Trommeln hinzugefügt“. Die Notiz hilft dir später zu finden, was sich geändert hat, wenn etwas kaputtgeht.",
+    "travelTitle": "Zeitreise",
+    "travelText": "Die Zeitreise zeigt jeden Moment, den du gespeichert hast, den neuesten zuerst. Drück bei einem auf Zurückgehen, und dein Projekt springt dorthin zurück. Neuere Momente bleiben in der Liste.",
+    "remixTitle": "Von Planet remixen",
+    "remixText": "Hast du auf Planet ein Projekt gesehen, das dir gefällt? Drück auf Remixen, um deine eigene Kopie zu bekommen, mit Dank an die Person, die es gemacht hat. Ändere es und biete ihr dann deine Änderungen an."
+  },
+  "time": {
+    "justNow": "gerade eben"
+  },
+  "done": {
+    "working": "Wird gemacht…",
+    "opened": "Geöffnet.",
+    "notOpened": "Es wurde nichts geöffnet.",
+    "remixOpened": "Dein Remix ist offen und wird verfolgt. Darin steht, wer das Original gemacht hat.",
+    "remixKept": "Dein Remix ist in Meine Projekte.",
+    "tracked": "Verfolgen gestartet. Jeder Moment, den du speicherst, wird behalten.",
+    "trackWaiting": "Du bist offline. Das Verfolgen startet, wenn du wieder online bist.",
+    "shared": "Auf Planet geteilt.",
+    "hidden": "Versteckt. Nur du kannst es finden.",
+    "reported": "Gemeldet. Danke!",
+    "downloaded": "Heruntergeladen.",
+    "momentSaved": "Moment gespeichert. Er ist in der Zeitreise.",
+    "momentWaiting": "Hier gespeichert. Er geht zu Planet, wenn du wieder online bist.",
+    "synced": "Was du offline gespeichert hast, ist jetzt auf Planet.",
+    "wentBack": "Zu diesem Moment zurückgegangen. Rückgängig holt deine Änderungen zurück.",
+    "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
+    "branched": "Zweig gemacht.",
+    "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen."
+  },
+  "problems": {
+    "off": "Planet ist aus. Schalte es in den Einstellungen ein.",
+    "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
+    "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
+    "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
+    "notFound": "Dieses Projekt ist nicht mehr auf Planet.",
+    "badInput": "Planet konnte das nicht benutzen. Prüf die Wörter und versuch es noch einmal.",
+    "tooBig": "Das Projekt ist zu groß zum Teilen. Versuch es mit weniger Klängen oder Bildern.",
+    "notOurs": "Dieses Projekt wurde nicht mit dieser App gemacht, darum kann es hier nicht geöffnet werden.",
+    "badVersion": "Dieser Moment kann nicht gelesen werden.",
+    "noGoingBack": "Zurückgehen braucht das Plugin Speicherpunkte. Öffne stattdessen den Moment.",
+    "tooManyWaiting": "5 Speicherungen warten schon aufs Abgleichen. Geh online, um sie zuerst zu senden.",
+    "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
+    "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal."
+  },
+  "link": {
+    "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",
+    "play": "Spielen"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Enlaces web",
+  "description": "Abre otros proyectos con un enlace, toma un número de la página que abrió la app y le devuelve un resultado.",
+  "palettes": {
+    "links": "Enlaces"
+  },
+  "return-to-url": {
+    "label": "volver a URL",
+    "slots": {
+      "value": "valor"
+    },
+    "help": "Envía un valor a la página que abrió esta app, a la dirección que su enlace dio como outurl."
+  },
+  "link-input": {
+    "label": "entrada del enlace",
+    "help": "Da el número de la página que abrió esta app, en la dirección que su enlace dio como inurl."
+  },
+  "open-project": {
+    "label": "abrir proyecto",
+    "slots": {
+      "address": "dirección"
+    },
+    "help": "Abre un proyecto de esta app en una pestaña nueva, como /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "abrir paleta",
+    "slots": {
+      "palette": "paleta"
+    },
+    "help": "Abre una paleta de bloques en el panel lateral por su nombre, como rhythm o flow."
+  },
+  "errors": {
+    "noReturnAddress": "Esta app no se abrió con un enlace que reciba un resultado (outurl) en este sitio.",
+    "noLinkInput": "Esta app no se abrió con un enlace que dé un número (inurl).",
+    "otherSite": "Solo se pueden abrir páginas de esta app. Prueba una dirección como /?id=rain-song.",
+    "unknownPalette": "Aquí no hay ninguna paleta llamada {name}. Prueba un nombre como rhythm o flow."
+  },
+  "problems": {
+    "inputUnread": "No se pudo leer el número del enlace. El proyecto se abre sin él.",
+    "returnFailed": "No se pudo devolver el resultado. La página que abrió esta app no respondió.",
+    "tabBlocked": "El navegador bloqueó una pestaña nueva. Pulsa Abrir para abrir el proyecto."
+  },
+  "done": {
+    "returned": "Resultado enviado."
+  },
+  "open": "Abrir"
+}

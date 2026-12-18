@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { PluginApi } from './api';
 import type { PlainValue } from './plain-value';
-import type { BlockId } from './project';
+import type { BlockId, Project } from './project';
 
 /** How a tool window shows: floating over the window, docked in the side panels, or a full-screen sheet on a phone. */
 export type ToolWindowMode = 'floating' | 'docked' | 'sheet';
@@ -27,7 +27,7 @@ export type ToolWindow = {
 /** What the App hands a tool's view: its plugin's own `api`, and its window. */
 export type ToolProps = { api: PluginApi; toolWindow: ToolWindow };
 
-/** A tool a plugin adds, shown in a tool window, like Phrase Maker. */
+/** A tool a plugin adds, shown in a tool window, like Phrase maker. */
 export type ToolDefinition = {
   name: string;
   // A full text key, like `phrase-maker.title`.
@@ -38,6 +38,21 @@ export type ToolDefinition = {
   // In CSS pixels. The window can't be made smaller than this.
   minWidth: number;
   minHeight: number;
+  // A full text key: the one line shown under the title and in the tools list.
+  description?: string;
+  // The full name of a tool group, like `tools.make`. A tool with none shows after every group.
+  group?: string;
+  // A colour name for the tool's tile, like `tools.make`.
+  color?: string;
+  // True when the tool first opens docked in the side panel instead of floating.
+  opensDocked?: boolean;
+};
+
+/** A heading the tools list sorts tools under, like Make or Listen. Lists show groups in the order they are added. */
+export type ToolGroupDefinition = {
+  name: string;
+  // A full text key, like `tools.groups.make`.
+  title: string;
 };
 
 /** Opening tool windows, showing a block in the editor, and pressing Play. */
@@ -46,6 +61,19 @@ export type ToolsApi = {
   open(name: string, options?: { openedFrom?: BlockId }): void;
   /** Scrolls the editor to a block and flashes it, without selecting or changing anything. */
   showBlock(id: BlockId): void;
+  /** Opens the side panel at a palette by its full name, like `logic.flow`, as choosing it in the rail does. */
+  showPalette(fullName: string): void;
   /** Starts a run exactly as the Play button does. Gives false, and plays nothing, when no stack starts on Play. */
   play(): Promise<boolean>;
+  /** Plays a project the plugin made, like blocks read from code, without saving it: its edit steps go to a throwaway copy. Gives false, and plays nothing, when no stack starts on Play. */
+  playProject(project: Project, options?: PlayProjectOptions): Promise<boolean>;
+  /** Stops the run, as the Stop button does. */
+  stop(): void;
+  /** Runs one block and pauses, as the Step button does. */
+  step(): Promise<void>;
+  /** Carries on a paused run. */
+  resume(): void;
 };
+
+/** How `playProject` plays: the run pauses each time it reaches one of the `pauseAt` blocks, and `run.paused` names that block. */
+export type PlayProjectOptions = { pauseAt?: readonly BlockId[] };

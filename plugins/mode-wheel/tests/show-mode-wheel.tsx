@@ -13,7 +13,7 @@ import type {
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
-import { MODES_STAND_IN } from './modes-stand-in';
+import { MODES_SERVICE_STAND_IN, TUNING_SERVICE_STAND_IN } from './modes-stand-in';
 import { ModeWheelView } from '../mode-wheel-view';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -105,7 +105,8 @@ function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
         api.services.provide('tools', fakeTools(setup, record));
       }),
       standIn('music', (api) => {
-        api.services.provide('music.modes', { listModes: () => MODES_STAND_IN });
+        api.services.provide('music.modes', MODES_SERVICE_STAND_IN);
+        api.services.provide('music.tuning', TUNING_SERVICE_STAND_IN);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);

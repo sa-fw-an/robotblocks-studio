@@ -49,6 +49,25 @@ test('Duplicate copies the block and the blocks below it as one new stack', asyn
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(6);
 });
 
+test('Duplicate puts the copy beside its stack, level with the block, so it covers nothing', async () => {
+  const mounted = await mountEditor(project);
+  const before = mounted.editor.layoutsFor(mounted.source.read());
+  const startStack = before.find((stack) => stack.top === 'go');
+  const stepBox = startStack?.boxes.find((box) => box.id === 'a1');
+  if (startStack === undefined || stepBox === undefined)
+    throw new Error('The start stack is not drawn');
+
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(3);
+  });
+  const copy = mounted.source.read().stacks.at(-1);
+  expect(copy?.x).toBeGreaterThan(startStack.x + startStack.width);
+  expect(copy?.y).toBe(startStack.y + stepBox.y);
+});
+
 test('Take out just this block moves only it to a new stack beside, as one edit step', async () => {
   const mounted = await mountEditor(project);
 
@@ -243,8 +262,39 @@ test('the workspace menu shows Tidy up with its icon', async () => {
 test('the workspace corner buttons draw the window icons, hidden from screen readers', async () => {
   await mountEditor(project);
 
-  for (const name of ['Select blocks', 'Trash', 'Home (fit all)', 'Zoom out', 'Zoom in']) {
+  for (const name of ['Select blocks', 'Trash', 'Show all blocks', 'Zoom out', 'Zoom in']) {
     const icon = screen.getByRole('button', { name }).querySelector('svg.rbs-icon');
     expect(icon?.getAttribute('aria-hidden')).toBe('true');
   }
+});
+
+test('the workspace menu leaves out Show all blocks, Undo and Redo, whose buttons always show', async () => {
+  const mounted = await mountEditor(project);
+  mounted.source.apply({
+    label: 'editor.steps.move',
+    source: 'user',
+    changes: [{ kind: 'moveStack', top: 't1', before: { x: 400, y: 0 }, after: { x: 420, y: 0 } }],
+    focus: [],
+  });
+
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
+    clientX: 300,
+    clientY: 300,
+  });
+
+  const words = screen.getAllByRole('menuitem').map((item) => item.textContent);
+  expect(words).not.toContain('Show all blocks');
+  expect(words).not.toContain('Undo');
+  expect(words).not.toContain('Redo');
+});
+
+test('an empty workspace offers no Tidy up, as there is nothing to tidy', async () => {
+  await mountEditor(makeToyProject({}, []));
+
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
+    clientX: 300,
+    clientY: 300,
+  });
+
+  expect(screen.queryByRole('menuitem', { name: 'Tidy up' })).toBeNull();
 });

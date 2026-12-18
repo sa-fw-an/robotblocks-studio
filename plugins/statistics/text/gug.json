@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Papapykuaa",
+  "description": "Peteĩ ta’ãngarysýi mba’e bloque-pa oipuru ne proyecto, ha papapy mba’épa ombopu ha ohai rehegua.",
+  "statistics": {
+    "label": "papapykuaa",
+    "help": "Eikutu embojuruja hag̃ua Papapykuaa tembipuru’i: peteĩ ta’ãngarysýi bloque ne proyecto oipurúva rehegua, ha papapy nota, angu’atarara ha karumbe ñemongu’e ombopúva rehegua."
+  },
+  "refresh": "Mbopyahu",
+  "counted": "Papapykuaa oñembopyahúma.",
+  "uses": "Mba’épa oipuru ne proyecto",
+  "usesCaption": "Bloque peteĩteĩ plugin rehegua",
+  "plugin": "Plugin",
+  "blocks": "Bloque-kuéra",
+  "noBlocks": "Ndaipóri gueteri bloque. Embojoapy bloque rehecha hag̃ua ojepapa ko’ápe.",
+  "played": "Mba’épa ombopu",
+  "counting": "Oñembopu proyecto kirirĩháme ojepapa hag̃ua…",
+  "notes": "Nota oñembopúva:",
+  "noNotes": "Ndojembopúi nota",
+  "lowest": "Nota iguyvéva:",
+  "highest": "Nota ijyvatevéva:",
+  "noteNames": "Nota réra ojeporúva:",
+  "listSeparator": ", ",
+  "triplets": "Nota tresillo-pe:",
+  "quintuplets": "Nota quintillo-pe:",
+  "drumHits": "Angu’atarara ñembota:",
+  "noDrums": "Ndaipóri angu’atarara ñembota",
+  "moved": "Karumbe omongu’e:",
+  "drew": "Karumbe ohai:",
+  "steps": "{steps} pykue",
+  "noMoves": "Ndaipóri karumbe ñemongu’e",
+  "runLength": "Ñemboguata pukukue:",
+  "seconds": "{seconds} aravo’ivoi",
+  "endedWithError": "Peteĩ bloque oguereko jejavy, upévare ikatu ofalta ko’ápe proyecto ombopúvagui.",
+  "endedAtTimeLimit": "Proyecto ombopu {seconds} aravo’ivoi-gui hetave, upévare ñepyrũ añoite ojepapa.",
+  "endedAtBlockLimit": "Proyecto omboguata hetaiterei bloque opa hag̃ua, upévare ñepyrũ añoite ojepapa.",
+  "toolLine": "Mba’épa oipuru ha ombopu ne proyecto",
+  "total": "Bloque proyecto-pe: {count}",
+  "rubric": {
+    "title": "Katupyry ojepuruva’ekue",
+    "caption": "Mboy bloque reko peteĩteĩ hendágui",
+    "areas": {
+      "rhythm": "Ritmo",
+      "pitch": "Pu",
+      "tone": "Pu reko",
+      "mouse": "Karumbe",
+      "pen": "Haiha",
+      "number": "Papaha",
+      "flow": "Syry",
+      "action": "Apopy",
+      "sensors": "Sensor",
+      "media": "Medio",
+      "mice": "Karumbe-kuéra"
+    }
+  }
+}

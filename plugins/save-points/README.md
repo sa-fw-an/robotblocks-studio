@@ -5,12 +5,13 @@ they work offline.
 
 ## The tool
 
-- **Save points** (`save-points.list`) opens from Settings › Project › **Save points…**, and
-  from Settings › **Tools…**.
-- **Make a save point** asks what changed; the name starts as the date and time. The list shows
+- **Save points** (`save-points.list`) opens from the project menu's **Save points…**, and
+  from the tools list.
+- **Make a save point**, the main action, asks what changed; the name starts as the date and time. The list shows
   each save point's name, when it was made and how many blocks it holds, newest first.
-- **Restore**, **Rename** and **Delete** are on each row. Delete asks first, since it can't be
-  undone.
+- The list is a timeline: a dot for each save point on one line, the newest filled.
+- **Restore** is on each row, with **Rename** and **Delete** as small icons beside it. Delete asks
+  first, since it can't be undone. The status line says how many save points a project keeps.
 
 ## How it works
 

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC hawaman hurquy",
+  "description": "Proyectopa waqachisqan takita ABC hina waqaychan, partiturapa pisi qillqa rikch’aynin, achka web p’anqakuna rikuchiyta waqachiytapas atinku.",
+  "label": "ABC partitura",
+  "save-abc": {
+    "label": "ABC hina waqaychay",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Kay purichiypa kunankama waqachisqan takita ABC archivoman waqaychan."
+  }
+}

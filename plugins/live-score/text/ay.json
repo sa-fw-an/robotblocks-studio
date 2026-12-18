@@ -1,0 +1,125 @@
+{
+  "title": "Jichha partitura",
+  "description": "Waqkasax programa partiturjam uñjaña: kunkanakapa, tarulanakapa, tortuga kuyuñanakapa mä pacha siq'ina.",
+  "live-score": {
+    "label": "jichha partitura",
+    "help": "Jichha partitura jist'arañatak ch'iqt'am: programan kunkanakapa, tarulanakapa, tortuga kuyuñanakapa waqkasax partiturjam dibujata."
+  },
+  "empty": "Akan partitura uñjañatakix Waqachiy ch'iqt'am.",
+  "turtleNumber": "tortuga {number}",
+  "follow": "Arkaña",
+  "zoom": {
+    "label": "Jach'a jisk'a",
+    "out": "Jayachaña",
+    "in": "Jak'achaña",
+    "reset": "{percent}, sapakut jach'a jisk'apar kutt'aña"
+  },
+  "playBar": "Compás {bar} waqachaña",
+  "view": "Uñjaña",
+  "staff": "Pentagrama",
+  "pianoRoll": "Piano siq'i",
+  "mode": {
+    "label": "Uñjañ kasta",
+    "view": "Uñjaña",
+    "edit": "Mayjt'ayaña"
+  },
+  "condensed": {
+    "parts": "Chiqanaka",
+    "separate": "Sapa chiqanaka",
+    "condensed": "Ch'ukuntata",
+    "name": "Taqi chiqanaka",
+    "unavailable": "Ch'ukuntataxa taqi chiqanakax pachpa compás kastanïñap muni, ukhamat compás siq'inakapax kikpañapataki. Aka chiqanakax yaqha compás kastanakaniwa: uñjañatakix Sapa chiqanakar mayjt'ayam."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} ukaru",
+  "centsFromKey": "{key} ukat {cents} cents",
+  "clefLines": {
+    "forward": "nayraqata",
+    "back": "qhipäxa",
+    "left": "ch'iqa",
+    "right": "kupi",
+    "set": "uchaña"
+  },
+  "moves": {
+    "forward": "nayraqata {amount}",
+    "back": "qhipäxa {amount}",
+    "left": "ch'iqa {amount}",
+    "right": "kupi {amount}",
+    "arc": "k'umu {angle}, illwa {radius}",
+    "setHeading": "uñtawi uchaña {heading}",
+    "setXY": "x {x}, y {y} uchaña",
+    "bezier": "bezier x {x}, y {y} ukaru"
+  },
+  "labels": {
+    "note": "{sound}, {value}, compás {bar}, {thread}",
+    "move": "{move}, {seconds} segundos, {thread}",
+    "pickupNote": "{sound}, {value}, pallay, {thread}"
+  },
+  "values": {
+    "whole": "phuqhat kunka",
+    "half": "1/2 kunka",
+    "quarter": "1/4 kunka",
+    "eighth": "1/8 kunka",
+    "sixteenth": "1/16 kunka",
+    "thirtySecond": "1/32 kunka",
+    "sixtyFourth": "1/64 kunka",
+    "dotted": "ch'ikumpi {value}",
+    "doubleDotted": "pä ch'ikumpi {value}",
+    "other": "{value} kunka"
+  },
+  "edit": {
+    "changed": "{value} ukar mayjt'ayatawa.",
+    "fromBlocks": "Akax yaqha bloquenakat juti. Bloquenakan mayjt'ayam.",
+    "onlyInBlocks": "Akax bloquenakankiw mayjt'ayasispa.",
+    "setDrum": "Aka tarulax mä tarula uchaña bloquet juti. Bloquenakan mayjt'ayam.",
+    "changesAll": "Aka bloquex waqki uka taqi {count} chiqanak mayjt'ayi.",
+    "added": "{value} yapxatatawa. Ist'añatakix Waqachiy ch'iqt'am.",
+    "notOnce": "Aka chiqa nayrankir kunkax mä kuti sipan juk'ampiw waqi. Kunka bloquenakan yapxatam.",
+    "tied": "Jutir kunkampi watatawa. Ist'añatakix Waqachiy ch'iqt'am.",
+    "untied": "Wataña apsutawa. Ist'añatakix Waqachiy ch'iqt'am.",
+    "noNextNote": "Aka qhipatxa janiw watañatak kunkax utjkiti.",
+    "tieNotNext": "Jutir kunkax janiw aka qhipankir bloquekiti. Bloquenakan watam.",
+    "tieSamePitch": "Mä watañax pachpa tono mayachi, aka kunkanakax janiw maynis pachpakiti.",
+    "tupletMade": "{count} kunkan mä tupla luratawa. Ist'añatakix Waqachiy ch'iqt'am.",
+    "tupletRemoved": "Tupla apsutawa. Ist'añatakix Waqachiy ch'iqt'am.",
+    "tupletTooFew": "Akat aksarux janiw {count} kunkax utjkiti.",
+    "tupletNotInRow": "Aka {count} kunkanakax janiw mä siqin kunka bloquenakäkiti. Bloquenakan tupla luram.",
+    "notTuplet": "Aka {count} kunkanakax mä sapakut kunka chanir tukuyi, ukatwa janiw tupla lurapkiti.",
+    "inTuplet": "Aka kunkax mä tuplankxiwa. Bloquenakan mayjt'ayam.",
+    "unevenShift": "Aka kunka muyuntki uka tikray bloquenakax sapa tono mayj mayjaw apanaqi. Bloquenakan mayjt'ayam.",
+    "tiedWrittenDifferently": "Aka watat kunkanakax mayj mayjaw qillqata, ukatwa chik janiw mayjt'apkaspati. Bloquenakan mayjt'ayam.",
+    "condensed": "Mayjt'ayañatakix Sapa chiqanakar mayjt'ayam."
+  },
+  "steps": {
+    "pitch": "Jichha partituran mä tono mayjt'ayaña",
+    "length": "Jichha partituran mä kunkan jaya pachap mayjt'ayaña",
+    "drum": "Jichha partituran mä tarula mayjt'ayaña",
+    "move": "Jichha partituran mä tortuga kuyuña mayjt'ayaña",
+    "add": "Jichha partiturat mä kunka yapxataña",
+    "tie": "Jichha partituran kunkanak wataña",
+    "untie": "Jichha partituran kunkanak jaraqaña",
+    "tuplet": "Jichha partituran mä tupla luraña",
+    "untuplet": "Jichha partituran mä tupla apsuña"
+  },
+  "slots": {
+    "steps": "sartanaka",
+    "degrees": "gradonaka",
+    "angle": "k'uchu",
+    "radius": "illwa",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Muyu, {passes} kuti, {thread}"
+  },
+  "actions": {
+    "label": "Ajllit kunka",
+    "tie": "Wataña",
+    "tuplet": "Tupla…",
+    "tupletCounts": "Qawqha kunkan tuplapa",
+    "tupletOf": "{count} kunkan tuplapa"
+  },
+  "toolLine": "Waqkasax kunkanak partiturjam uñjaña",
+  "play": "waqachiy"
+}

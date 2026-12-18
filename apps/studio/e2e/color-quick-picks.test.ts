@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { workspace } from './app-page';
+import { workspace } from './workspace-page';
 import { openPicker } from './stage-page';
 
 const PHONE = { width: 390, height: 844 };

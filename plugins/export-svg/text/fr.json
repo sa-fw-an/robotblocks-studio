@@ -1,1 +1,17 @@
-{}
+{
+  "title": "Export SVG",
+  "description": "Enregistre le dessin de la scène en fichier SVG : les lignes, les remplissages et les mots deviennent des formes qui restent nettes à toutes les tailles.",
+  "label": "Dessin de la scène (SVG)",
+  "labelNow": "Dessin de la scène tel qu'il est maintenant (SVG)",
+  "save-svg": {
+    "label": "enregistrer en SVG",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Enregistre le dessin de la scène tel qu'il est maintenant en fichier SVG."
+  },
+  "no-background": {
+    "label": "sans fond",
+    "help": "Retire le fond des fichiers SVG que cette exécution enregistre, pour que le dessin soit sur un fond transparent."
+  }
+}

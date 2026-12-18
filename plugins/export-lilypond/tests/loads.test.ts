@@ -1,31 +1,26 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import contents from '../main';
-import info from '../plugin';
-
-// A plugin's tests may not import another plugin, so each need is an empty stand-in.
-function standIn(name: string) {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({}) };
-}
-
-function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [standIn('music'), standIn('score'), { info, load: () => Promise.resolve(contents) }],
-    chosen: ['music', 'score', info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
-}
+import { startWithOnlyItsNeeds } from './start-lilypond';
 
 test('the plugin loads with only its needs and adds its exporter to the Export list', async () => {
   const kernel = await startWithOnlyItsNeeds();
 
   expect(kernel.turnedOff).toEqual([]);
   expect(kernel.registry.exporters.get('export-lilypond.lilypond')?.extension).toBe('ly');
+});
+
+test('the plugin adds its title, file name, header, MIDI and tablature settings', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+
+  expect([...kernel.registry.settings.keys()]).toEqual([
+    'export-lilypond.title',
+    'export-lilypond.fileName',
+    'export-lilypond.author',
+    'export-lilypond.dedication',
+    'export-lilypond.copyright',
+    'export-lilypond.tagline',
+    'export-lilypond.includesMidi',
+    'export-lilypond.includesTablature',
+  ]);
 });
 
 test('stopping the plugin leaves nothing behind', async () => {

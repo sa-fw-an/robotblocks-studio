@@ -1,0 +1,47 @@
+{
+  "title": "網頁連結",
+  "description": "透過連結開啟其他專案，從開啟本應用程式的頁面取得一個數，並把結果傳回給它。",
+  "palettes": {
+    "links": "連結"
+  },
+  "return-to-url": {
+    "label": "傳回到網址",
+    "slots": {
+      "value": "值"
+    },
+    "help": "把一個值傳送給開啟本應用程式的頁面，傳到其連結以 outurl 給出的位址。"
+  },
+  "link-input": {
+    "label": "連結輸入",
+    "help": "給出開啟本應用程式的頁面提供的數，來自其連結以 inurl 給出的位址。"
+  },
+  "open-project": {
+    "label": "開啟專案",
+    "slots": {
+      "address": "位址"
+    },
+    "help": "在新分頁中開啟本應用程式的專案，例如 /?id=rain-song&run=true。"
+  },
+  "open-palette": {
+    "label": "開啟積木區",
+    "slots": {
+      "palette": "積木區"
+    },
+    "help": "依名稱在側邊欄開啟一個積木區，例如 rhythm 或 flow。"
+  },
+  "errors": {
+    "noReturnAddress": "本應用程式不是由本網站上接收結果的連結（outurl）開啟的。",
+    "noLinkInput": "本應用程式不是由提供數的連結（inurl）開啟的。",
+    "otherSite": "只能開啟本應用程式的頁面。試試 /?id=rain-song 這樣的位址。",
+    "unknownPalette": "這裡沒有叫 {name} 的積木區。試試 rhythm 或 flow 這樣的名稱。"
+  },
+  "problems": {
+    "inputUnread": "無法讀取連結給出的數。專案將在沒有它的情況下開啟。",
+    "returnFailed": "無法傳回結果。開啟本應用程式的頁面沒有回應。",
+    "tabBlocked": "瀏覽器擋下了新分頁。按「開啟」來開啟專案。"
+  },
+  "done": {
+    "returned": "結果已傳回。"
+  },
+  "open": "開啟"
+}

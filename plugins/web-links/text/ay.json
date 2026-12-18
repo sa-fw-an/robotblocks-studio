@@ -1,0 +1,47 @@
+{
+  "title": "Web chinuñanaka",
+  "description": "Yaqha lurawinak mä chinuñamp jist'ari, app jist'arir laphit mä jakhu katuqi, ukatsti mä tukuyaw kutt'ayi.",
+  "palettes": {
+    "links": "Chinuñanaka"
+  },
+  "return-to-url": {
+    "label": "URL ukar kutt'ayaña",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Aka app jist'arir laphiruw mä chani apayi, chinuñapan outurl satäki uka chiqaru."
+  },
+  "link-input": {
+    "label": "chinuñ mantawi",
+    "help": "Aka app jist'arir laphit jakhu churi, chinuñapan inurl satäki uka chiqata."
+  },
+  "open-project": {
+    "label": "lurawi jist'araña",
+    "slots": {
+      "address": "chiqa"
+    },
+    "help": "Aka app lurawip machaq pestañan jist'ari, /?id=rain-song&run=true ukhama."
+  },
+  "open-palette": {
+    "label": "paleta jist'araña",
+    "slots": {
+      "palette": "paleta"
+    },
+    "help": "Mä bloque paletap sutipampi panel jak'an jist'ari, rhythm jan ukax flow ukhama."
+  },
+  "errors": {
+    "noReturnAddress": "Aka appax janiw aka sition tukuyaw katuqir chinuñampi (outurl) jist'aratäkiti.",
+    "noLinkInput": "Aka appax janiw jakhu churir chinuñampi (inurl) jist'aratäkiti.",
+    "otherSite": "Aka app laphinakaki jist'araspa. /?id=rain-song ukham chiq yant'am.",
+    "unknownPalette": "Akanx janiw {name} sutini paletax utjkiti. rhythm jan ukax flow ukham sut yant'am."
+  },
+  "problems": {
+    "inputUnread": "Chinuñan jakhupax janiw liyiskaspati. Lurawix jan ukamp jist'arasi.",
+    "returnFailed": "Tukuyawix janiw kutt'ayaskaspati. App jist'arir laphix janiw jaysiti.",
+    "tabBlocked": "Navegadorax machaq pestaña sayt'ayi. Lurawi jist'arañatakix Jist'araña limt'am."
+  },
+  "done": {
+    "returned": "Tukuyawix kutt'ayatawa."
+  },
+  "open": "Jist'araña"
+}

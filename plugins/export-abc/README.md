@@ -1,6 +1,6 @@
 # export-abc plugin
 
-Adds "ABC sheet music" to Settings › Project › Export…. It saves `<title>.abc`, a short text form
+Adds "ABC sheet music" to the project menu's Export…. It saves `<title>.abc`, a short text form
 of sheet music that many websites and programs show and play.
 
 ## What the file holds
@@ -24,9 +24,21 @@ of sheet music that many websites and programs show and play.
   with one staff line (`clef=perc stafflines=1`), its sound named above the note (`"^gong"`)
   where the sound changes.
 
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Extras (`logic.extras`) | `save-abc` (Command): saves the music this run played so far as an ABC file named in its `file` slot. |
+
+The save block waits until the run is heard at its place, then saves the notes every thread
+played before it, through the score service's `readWhenHeard`, as the Export menu would write
+them. Once a stack runs the score's `record-notation` block, it saves only the recorded notes. It saves no volume marks, since a live run keeps no sound bookings, and it saves nothing in
+a headless run, like an export of a project that holds it.
+
 ## Needs
 
-- `music` and `score`: the score service reads one headless render.
+- `music` and `score`: the score service reads one headless render, or what the live run played.
+- `logic`: the save block sits in its Extras palette.
 
 ## Services it gives
 

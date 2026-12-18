@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Export ABC",
+  "description": "Enregistre la musique que joue un projet en ABC, une forme texte courte de partition que beaucoup de sites web peuvent afficher et jouer.",
+  "label": "Partition ABC",
+  "save-abc": {
+    "label": "enregistrer en ABC",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Enregistre en fichier ABC la musique que cette exécution a jouée jusqu'ici."
+  }
+}

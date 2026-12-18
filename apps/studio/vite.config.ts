@@ -10,23 +10,34 @@ import { shipPlayerPage } from './checks/one-file-page.ts';
 import { appPagePolicy } from './checks/page-security.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
+// A part of a plugin that the plugin itself loads later, like the intro's 3D film.
+const PLUGIN_PART = /\/plugins\/([^/]+)\/[^?]+$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
 const WORDS_FILE = /\/text\/[^/]+\.json$/;
-// A library only one plugin loads, when it is used: the video exporter's MP4 writer.
-const PLUGIN_LIBRARY = /\/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(mediabunny)\//;
+// A library only one plugin loads, when it is used: the video exporter's MP4 writer, the intro's 3D library.
+const PLUGIN_LIBRARY = /\/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(mediabunny|three)\//;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
 
 // Plugin code, examples and words files get their own folders, so the service worker can tell them from the shell.
-function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
-  const moduleId = chunk.facadeModuleId ?? '';
+// A plugin's main file, a library only one plugin loads, or undefined for other code.
+function pluginChunkName(moduleId: string): string | undefined {
   const plugin = PLUGIN_MAIN.exec(moduleId)?.[1];
   if (plugin !== undefined) return `assets/plugins/${plugin}-[hash].js`;
   const library = PLUGIN_LIBRARY.exec(moduleId)?.[1];
   if (library !== undefined) return `assets/plugins/${library}-[hash].js`;
+  return undefined;
+}
+
+function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
+  const moduleId = chunk.facadeModuleId ?? '';
+  const pluginName = pluginChunkName(moduleId);
+  if (pluginName !== undefined) return pluginName;
   const example = EXAMPLE_FILE.exec(moduleId)?.[1];
   if (example !== undefined) return `assets/examples/${example}-[hash].js`;
   if (WORDS_FILE.test(moduleId)) return 'assets/text/[name]-[hash].js';
+  const pluginPart = PLUGIN_PART.exec(moduleId)?.[1];
+  if (pluginPart !== undefined) return `assets/plugins/${pluginPart}-[name]-[hash].js`;
   return 'assets/[name]-[hash].js';
 }
 

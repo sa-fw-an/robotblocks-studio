@@ -150,6 +150,14 @@ export function placeSprite(
   changed(picture);
 }
 
+/** Moves a shown sprite to a stage point at once, not booked, as when the user drags it. */
+export function moveSprite(picture: StagePicture, id: string, at: StagePoint): void {
+  const sprite = picture.sprites.get(id);
+  if (sprite === undefined) return;
+  picture.sprites.set(id, { ...sprite, at });
+  changed(picture);
+}
+
 export function removeSprite(picture: StagePicture, id: string): void {
   picture.sprites.delete(id);
   picture.pictureStarts.delete(id);

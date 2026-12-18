@@ -62,8 +62,9 @@ async function startWithStage(): Promise<ExportCtx> {
         },
       }),
   };
+  const logic = { info: { ...label, name: 'logic', needs: [] }, load: () => Promise.resolve({}) };
   const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, stage],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, stage, logic],
     chosen: [info.name],
     base: makeBaseStandIns(),
     reportError: (error) => {

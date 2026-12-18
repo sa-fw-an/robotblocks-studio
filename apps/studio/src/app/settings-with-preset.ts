@@ -6,8 +6,13 @@ import type { PluginSet } from './plugin-set';
 
 type Values = Readonly<Record<string, PlainValue>>;
 
+// A user value of null was reset in Settings, so the preset's value shows through it again.
 function joinValues(userValues: Values, preset: Preset): Values {
-  return { ...presetValuesByFullName(preset.settings), ...userValues };
+  const joined = { ...presetValuesByFullName(preset.settings) };
+  for (const [name, value] of Object.entries(userValues)) {
+    if (value !== null || joined[name] === undefined) joined[name] = value;
+  }
+  return joined;
 }
 
 /** The user's settings with the preset's values underneath, so the window shows the preset's look until the user changes it. */

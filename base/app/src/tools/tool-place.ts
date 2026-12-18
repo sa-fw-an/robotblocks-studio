@@ -6,8 +6,9 @@ import { clamp } from '../window/card-place';
 /** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size. */
 export type ToolPlace = { x: number; y: number; width: number; height: number };
 
-/** What the window remembers about one tool for one layout size: docked or floating, and where. */
-export type ToolMemory = { isDocked: boolean; place?: ToolPlace };
+/** What the window remembers about one tool for one layout size: docked or floating, and where. With no
+    choice stored the tool opens as its definition says. */
+export type ToolMemory = { isDocked?: boolean; place?: ToolPlace };
 
 /** The smallest size a tool allows, and the size of the area it must stay inside. */
 export type Size = { width: number; height: number };
@@ -28,8 +29,8 @@ export function toolSavedSetting(tool: string): string {
   return `app.toolSaved.${tool}`;
 }
 
-/** Reads a stored place with a width and a height; anything else gives undefined. */
-export function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
+// Reads a stored place with a width and a height; anything else gives undefined.
+function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
   if (!isPlainObject(value)) return undefined;
   const { x, y, width, height } = value;
   if (typeof x !== 'number' || typeof y !== 'number') return undefined;
@@ -37,13 +38,15 @@ export function readPlace(value: PlainValue | undefined): ToolPlace | undefined 
   return { x, y, width, height };
 }
 
-/** Reads one tool's stored memory. Stored data may be old or broken, so anything odd falls back to floating in its first place. */
+/** Reads one tool's stored memory. Stored data may be old or broken, so anything odd is left out. */
 export function readToolMemory(stored: PlainValue | undefined, tool: string): ToolMemory {
   const value = isPlainObject(stored) ? stored[tool] : undefined;
-  if (!isPlainObject(value)) return { isDocked: false };
+  if (!isPlainObject(value)) return {};
+  const memory: ToolMemory = {};
+  if (typeof value.isDocked === 'boolean') memory.isDocked = value.isDocked;
   const place = readPlace(value.place);
-  const isDocked = value.isDocked === true;
-  return place === undefined ? { isDocked } : { isDocked, place };
+  if (place !== undefined) memory.place = place;
+  return memory;
 }
 
 /** Every tool's memory for one layout size, with one tool's changed, ready to store. */
@@ -53,7 +56,8 @@ export function withToolMemory(
   memory: ToolMemory,
 ): PlainObject {
   const all = isPlainObject(stored) ? stored : {};
-  const value: PlainObject = { isDocked: memory.isDocked };
+  const value: PlainObject = {};
+  if (memory.isDocked !== undefined) value.isDocked = memory.isDocked;
   if (memory.place !== undefined) value.place = { ...memory.place };
   return { ...all, [tool]: value };
 }

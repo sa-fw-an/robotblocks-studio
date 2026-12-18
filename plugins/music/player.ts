@@ -1,22 +1,30 @@
-import type { BlockCtx, PlainValue, PluginApi, SettingsApi } from '@rbs/plugin-api';
+import type { BlockCtx, PlainValue, PluginApi, Project, SettingsApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import type { NoteHearers } from './note-hearers';
 
 /** Reading music's settings. A block only reads them, so changing is left out. */
 export type SettingsReader = Pick<SettingsApi, 'read'>;
 
+/** Music's settings and the project, whose named temperaments the temperament setting can name. */
+export type TuningSettings = SettingsReader & { readProject(): Project };
+
 /** What playing music needs: the block's ctx for its thread, and music's own settings, sound, messages and note hearers. */
 export type Player = {
   ctx: BlockCtx;
-  settings: SettingsReader;
+  settings: TuningSettings;
   sound: SoundService;
   send(name: string, data: PlainValue): void;
   hearers: NoteHearers;
 };
 
 /** Music's settings, read through one of music's own blocks. */
-export function settingsOf(ctx: BlockCtx): SettingsReader {
-  return { read: (setting) => ctx.setting(setting) };
+export function settingsOf(ctx: BlockCtx): TuningSettings {
+  return { read: (setting) => ctx.setting(setting), readProject: () => ctx.program.read() };
+}
+
+/** Music's settings and the project, read through music's own api. */
+export function settingsOfApi(api: PluginApi): TuningSettings {
+  return { read: (setting) => api.settings.read(setting), readProject: () => api.program.read() };
 }
 
 /** A player for one of music's own blocks. */
@@ -37,7 +45,7 @@ export function playerForBlock(ctx: BlockCtx): Player {
 export function playerForService(api: PluginApi, ctx: BlockCtx): Player {
   return {
     ctx,
-    settings: api.settings,
+    settings: settingsOfApi(api),
     sound: api.services.get<SoundService>('sound'),
     send: (name, data) => {
       ctx.sendFrom(api, name, data);

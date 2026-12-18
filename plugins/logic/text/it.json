@@ -1,165 +1,552 @@
 {
   "title": "Logica",
+  "description": "Cicli, scelte, azioni, variabili, trasmissioni, numeri, sì/no e stampa.",
+  "printed": "Testo stampato",
   "palettes": {
     "flow": "Flusso",
     "action": "Azione",
     "boxes": "Scatole",
     "number": "Numero",
     "boolean": "Booleano",
-    "extras": "Extras"
+    "extras": "Extra"
+  },
+  "templates": {
+    "switch": "interruttore"
+  },
+  "errors": {
+    "reservedName": "'{name}' non si può usare come nome di variabile. Scegline un altro.",
+    "noVariable": "Non c'è nessuna variabile chiamata '{name}'.",
+    "variableNotNumber": "La variabile '{name}' deve contenere un numero per poterla cambiare.",
+    "noAction": "Non c'è nessuna azione chiamata '{name}'.",
+    "twoActions": "Ci sono due azioni chiamate '{name}'.",
+    "noReturnValue": "L'azione '{name}' non ha restituito un valore.",
+    "notInAction": "Questo funziona solo dentro un'azione.",
+    "notInSwitch": "Questo funziona solo dentro un interruttore.",
+    "noInput": "A questa azione non è stato dato un ingresso numero {number}.",
+    "divideByZero": "Non puoi dividere per zero.",
+    "noAnswer": "Non c'è una risposta per questo.",
+    "negativeSquareRoot": "Non puoi fare la radice quadrata di {value}, perché è minore di zero.",
+    "notFromMinusOneToOne": "Serve un numero da −1 a 1, ma è {value}.",
+    "emptyRange": "Da minimo e da massimo devono essere numeri diversi.",
+    "notWhole": "Tutti e due i numeri devono essere interi, ma sono {left} e {right}."
+  },
+  "repeat": {
+    "label": "ripeti",
+    "slots": {
+      "times": "volte"
+    },
+    "help": "Esegue i blocchi dentro ancora e ancora, tante volte quante dici tu."
   },
   "forever": {
-    "label": "per sempre"
+    "label": "per sempre",
+    "help": "Esegue i blocchi dentro ancora e ancora, finché il programma non si ferma."
+  },
+  "if": {
+    "label": "se",
+    "slots": {
+      "test": "condizione"
+    },
+    "help": "Esegue i blocchi dentro solo se la condizione è sì."
   },
   "if-else": {
+    "label": "se",
+    "slots": {
+      "test": "condizione"
+    },
     "mouths": {
       "then": "allora",
       "else": "oppure"
-    }
+    },
+    "help": "Se la condizione è sì, esegue i blocchi in 'allora'. Se no, esegue i blocchi in 'oppure'."
+  },
+  "while": {
+    "label": "mentre",
+    "slots": {
+      "test": "condizione"
+    },
+    "help": "Esegue i blocchi dentro ancora e ancora, finché la condizione è sì."
+  },
+  "until": {
+    "label": "fino a",
+    "slots": {
+      "test": "condizione"
+    },
+    "help": "Esegue i blocchi dentro ancora e ancora, finché la condizione non diventa sì."
+  },
+  "wait-until": {
+    "label": "aspetta fino a",
+    "slots": {
+      "test": "condizione"
+    },
+    "help": "Aspetta finché la condizione è sì, poi continua."
   },
   "switch": {
     "label": "interruttore",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Metti dentro dei blocchi 'caso'. Esegue il primo caso il cui valore è uguale a questo valore."
   },
   "case": {
     "label": "caso",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Va dentro 'interruttore'. Esegue i blocchi dentro se questo valore è uguale al valore dell'interruttore."
   },
   "default": {
-    "label": "predefinito"
+    "label": "predefinito",
+    "help": "Deve essere l'ultimo blocco dentro 'interruttore'. Esegue i blocchi dentro se nessun caso sopra corrisponde."
   },
   "stop": {
-    "label": "Interrompere"
+    "label": "ferma",
+    "help": "Esce dal ciclo o dall'azione in cui si trova. Fuori da tutti e due, ferma questa pila."
   },
   "start": {
     "label": "inizio",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "I blocchi dentro vengono eseguiti quando premi Suona."
   },
   "action": {
     "label": "azione",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Un gruppo di blocchi con un nome. Eseguilo con 'fai' o 'calcola'."
   },
   "do": {
-    "label": "fare",
+    "label": "fai",
     "slots": {
       "name": "nome",
       "inputs": "ingresso"
-    }
+    },
+    "help": "Esegue l'azione con questo nome e le dà questi ingressi. Senza ingressi, dentro un'azione, passa avanti gli ingressi di quell'azione."
   },
   "calc": {
-    "label": "calcolare",
+    "label": "calcola",
     "slots": {
       "name": "nome",
       "inputs": "ingresso"
-    }
+    },
+    "help": "Esegue l'azione con questo nome e restituisce il valore che dà indietro."
   },
   "input": {
     "label": "ingresso",
     "slots": {
       "number": "numero"
-    }
+    },
+    "help": "Uno degli ingressi dati a questa azione: l'ingresso 1 è il primo."
   },
   "return": {
-    "label": "ritorno",
+    "label": "restituisci",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Termina l'azione e restituisce questo valore a 'calcola'."
   },
   "when-i-receive": {
+    "label": "quando ricevo",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "I blocchi dentro vengono eseguiti ogni volta che questo nome viene trasmesso."
   },
   "broadcast": {
-    "label": "trasmissione",
+    "label": "trasmetti",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Fa partire ogni pila 'quando ricevo' con questo nome, poi continua subito."
   },
   "broadcast-and-wait": {
+    "label": "trasmetti e aspetta",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Fa partire ogni pila 'quando ricevo' con questo nome e aspetta finché non hanno finito tutte."
+  },
+  "listen": {
+    "label": "quando",
+    "slots": {
+      "event": "evento",
+      "action": "fai"
+    },
+    "help": "Da adesso in poi, ogni volta che questo nome viene trasmesso, esegue l'azione come tartaruga di questa pila."
   },
   "set": {
+    "label": "imposta",
     "slots": {
-      "name": "nome"
-    }
+      "name": "nome",
+      "value": "a"
+    },
+    "help": "Mette un valore in una variabile."
   },
   "get": {
     "label": "scatola",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Restituisce il valore che c'è in una variabile."
   },
   "change-by": {
+    "label": "cambia",
     "slots": {
-      "name": "nome"
-    }
+      "name": "nome",
+      "by": "di"
+    },
+    "help": "Aggiunge questo numero al numero in una variabile. Usa un numero col meno per togliere."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Somma due numeri. Le frazioni restano esatte. Se uno dei due lati è una parola, li unisce: 'altezza ' + 4 fa 'altezza 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Toglie il numero di destra da quello di sinistra. Le frazioni restano esatte."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Moltiplica due numeri. Le frazioni restano esatte."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Divide il numero di sinistra per quello di destra. Le frazioni restano esatte."
+  },
+  "mod": {
+    "label": "resto",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Restituisce quello che avanza dopo aver diviso il numero di sinistra per quello di destra."
+  },
+  "power": {
+    "label": "potenza",
+    "slots": {
+      "left": "numero",
+      "right": "esponente"
+    },
+    "help": "Moltiplica un numero per sé stesso tante volte: 2 alla potenza 3 fa 8."
   },
   "sqrt": {
-    "label": "sqrt",
+    "label": "radice quadrata",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce il numero che, moltiplicato per sé stesso, fa questo numero."
   },
   "abs": {
-    "label": "addominali",
+    "label": "valore assoluto",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce il numero senza il segno meno."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce il numero con il segno cambiato: 5 diventa −5."
   },
   "round-down": {
-    "label": "int",
+    "label": "arrotonda per difetto",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce il numero intero uguale o sotto questo numero: 2.5 diventa 2."
+  },
+  "round": {
+    "label": "arrotonda",
+    "slots": { "value": "numero" },
+    "help": "Restituisce il numero intero più vicino: 2.5 diventa 3 e 2.4 diventa 2."
+  },
+  "round-up": {
+    "label": "arrotonda per eccesso",
+    "slots": { "value": "numero" },
+    "help": "Restituisce il numero intero uguale o sopra questo numero: 2.5 diventa 3."
+  },
+  "random": {
+    "label": "casuale",
+    "slots": {
+      "from": "da",
+      "to": "a"
+    },
+    "help": "Restituisce un numero intero scelto a caso, dal primo numero al secondo."
+  },
+  "one-of": {
+    "label": "uno tra",
+    "slots": {
+      "left": "questo",
+      "right": "quello"
+    },
+    "help": "Restituisce uno dei due valori, scelto a caso."
+  },
+  "distance": {
+    "label": "distanza",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Restituisce quanto sono lontani due punti."
+  },
+  "keep-between": {
+    "label": "tieni tra",
+    "slots": {
+      "value": "numero",
+      "low": "minimo",
+      "high": "massimo"
+    },
+    "help": "Restituisce il numero, ma mai sotto il minimo o sopra il massimo: 15 tenuto tra 0 e 10 fa 10. Minimo e massimo possono essere in qualsiasi ordine."
+  },
+  "blend": {
+    "label": "mescola",
+    "slots": {
+      "from": "da",
+      "to": "a",
+      "amount": "quantità"
+    },
+    "help": "Restituisce un numero a un certo punto della strada dal primo numero al secondo: quantità 0 è il primo, 1 è il secondo, 0.5 è a metà."
+  },
+  "rescale": {
+    "label": "riscala",
+    "slots": {
+      "value": "numero",
+      "from-low": "da minimo",
+      "from-high": "da massimo",
+      "to-low": "a minimo",
+      "to-high": "a massimo"
+    },
+    "help": "Sposta un numero da un intervallo a un altro: 5 è a metà tra 0 e 10, quindi diventa 50, a metà tra 0 e 100."
+  },
+  "gcd": {
+    "label": "MCD",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Restituisce il numero intero più grande che divide tutti e due i numeri: il MCD di 12 e 18 è 6."
+  },
+  "lcm": {
+    "label": "mcm",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Restituisce il numero intero più piccolo che tutti e due i numeri dividono: il mcm di 4 e 6 è 12."
+  },
+  "sin": {
+    "label": "sen",
+    "slots": { "value": "angolo" },
+    "help": "Restituisce il seno di un angolo in radianti. π radianti sono mezzo giro."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "angolo" },
+    "help": "Restituisce il coseno di un angolo in radianti. π radianti sono mezzo giro."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "angolo" },
+    "help": "Restituisce la tangente di un angolo in radianti. π radianti sono mezzo giro."
+  },
+  "asin": {
+    "label": "arcsen",
+    "slots": { "value": "numero" },
+    "help": "Restituisce l'angolo, in radianti, il cui seno è questo numero. Il numero deve andare da −1 a 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "numero" },
+    "help": "Restituisce l'angolo, in radianti, il cui coseno è questo numero. Il numero deve andare da −1 a 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "numero" },
+    "help": "Restituisce l'angolo, in radianti, la cui tangente è questo numero."
+  },
+  "to-degrees": {
+    "label": "in gradi",
+    "slots": { "value": "angolo" },
+    "help": "Trasforma un angolo in radianti in gradi: π diventa 180."
+  },
+  "to-radians": {
+    "label": "in radianti",
+    "slots": { "value": "angolo" },
+    "help": "Trasforma un angolo in gradi in radianti: 180 diventa π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Restituisce π, circa 3.14159: quante volte la larghezza di un cerchio sta lungo il suo bordo."
+  },
+  "e": {
+    "label": "e",
+    "help": "Restituisce il numero e, circa 2.71828."
+  },
+  "and": {
+    "label": "e",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se tutti e due sono sì."
+  },
+  "or": {
+    "label": "o",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se uno o tutti e due sono sì."
   },
   "not": {
     "label": "non",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Trasforma sì in no, e no in sì."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se esattamente uno dei due è sì."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se i due valori sono uguali."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se i due valori sono diversi."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se il numero di sinistra è minore di quello di destra."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se il numero di sinistra è maggiore di quello di destra."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se il numero di sinistra è minore o uguale a quello di destra."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "sinistra",
+      "right": "destra"
+    },
+    "help": "Sì se il numero di sinistra è maggiore o uguale a quello di destra."
   },
   "yes-no": {
+    "label": "sì/no",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Un sì o un no fisso."
+  },
+  "number": {
+    "label": "numero",
+    "slots": {
+      "value": "numero"
+    },
+    "help": "Il numero stesso. Trascina fuori un numero da una casella per averne uno."
+  },
+  "fraction": {
+    "label": "frazione",
+    "slots": {
+      "value": "frazione"
+    },
+    "help": "Una frazione esatta, come 1/4."
+  },
+  "text": {
+    "label": "testo",
+    "slots": {
+      "value": "testo"
+    },
+    "help": "Le parole stesse."
+  },
+  "wait": {
+    "label": "aspetta",
+    "slots": {
+      "seconds": "secondi"
+    },
+    "help": "Aspetta questi secondi, poi continua."
   },
   "print": {
-    "label": "stampare",
+    "label": "stampa",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Mostra un valore nella barra di stato."
   },
   "comment": {
-    "label": "comentare",
+    "label": "commento",
     "slots": {
       "text": "testo"
-    }
+    },
+    "help": "Una nota per chi legge il tuo programma. Quando viene eseguito non fa niente."
+  },
+  "breakpoint": {
+    "label": "punto di pausa",
+    "help": "Mette in pausa tutto il programma qui, così puoi guardarti intorno. Premi Riprendi o Passo per continuare."
   },
   "as-fraction": {
+    "label": "come frazione",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce il numero come frazione: 0.5 diventa 1/2."
   },
   "to-letter": {
-    "label": "in ASCII",
+    "label": "in lettera",
     "slots": {
       "value": "numero"
-    }
+    },
+    "help": "Restituisce la lettera con questo numero: 65 è A, 97 è a."
   }
 }

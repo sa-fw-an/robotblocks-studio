@@ -1,25 +1,41 @@
 # lego-scanner plugin
 
-The Lego Scanner: a photo of coloured bricks (or any coloured things on a plain background) read as
+The LEGO scanner: a photo of coloured bricks (or any coloured things on a plain background) read as
 notes on a grid, to fix by hand, hear and keep as an action.
 
 ## Blocks
 
 | Palette | Blocks |
 |---|---|
-| Tools (`tools.tools`) | `lego-scanner` (Start, trigger `tool`): a click opens the Lego Scanner |
+| Tools (`tools.tools`) | `lego-scanner` (Start, trigger `tool`): a click opens the LEGO scanner |
 
-The `music.pitch` blocks in the block's mouth are the grid's rows (see below). Settings › Tools… opens it too.
+The `music.pitch` blocks in the block's mouth are the grid's rows (see below). The tools list opens it too.
 
 ## The tool
 
-- **Choose a picture** opens the browser's file picker for an image file. **Take a photo** takes
-  one still photo from the camera; it shows only while the `camera` plugin is on.
+- **Play** (or Stop) comes first in the bar, then **Save as action**, **Choose a picture** and
+  **Live camera** (or **Capture** while it is live). **Clear** and **Save as .png file** are in
+  the ⋯ menu. The status line says how the last picture, camera or save went. After a save it says
+  the action is made and that Undo takes it back.
+- **Pick the background** is an eye dropper: press it, then a cell of the picture's background,
+  and the picture is scanned again with that cell's colour family as the background.
+- **Choose a picture** opens the browser's file picker for an image file.
+- **Live camera** shows only while the `camera` plugin is on. It asks for the camera on the
+  click (`camera.stream`) and shows the live video under the grid. While it is live, the grid
+  reads the frame on screen twice a second, so moving a brick moves its note; Play goes on while
+  it reads. **Capture** keeps the frame on screen as the picture and lets go of the camera.
+  Choosing a file, closing the tool and turning the camera plugin off let go of it too.
+- **Zoom** (−, a slider and +, from 10% to 300%) makes the picture bigger or smaller around its
+  middle, under a grid that stays put. The scan reads the picture as the board shows it, so the
+  cells always match what you see; zoomed out, a cell with no picture in it is never a brick. A
+  new picture from a file starts at 100%.
+- **Save as .png file** saves a picture of the grid: the row names, the picture as zoomed, and the
+  on cells in the accent colour, drawn in the theme's colours, as `bricks.png`.
 - **The grid** lies over the picture. With `music.pitch` blocks in the tool block's mouth, it has
   one row for each pitch there, each pitch once, the highest at the top; a pitch slot with a block
-  plugged in gives no row. Without them, or opened from Settings › Tools…, its 8 rows are the notes
+  plugged in gives no row. Without them, or opened from the tools list, its 8 rows are the notes
   of the project's key and mode, from the tonic in octave 4 up to the tonic an octave higher. Each column is
-  one 1/8 note. **Columns** sets 8, 16 (to start) or 32. With a picture the grid is scanned
+  one 1/8 note. **Columns** chips set 8, 16 (to start) or 32. With a picture the grid is scanned
   again; without one, the cells that still fit are kept. A picture reads left to right in every
   language, so the grid is never mirrored.
 - **How a cell is read:** the picture is made small (320 pixels on its longest side), and each
@@ -52,12 +68,12 @@ The `music.pitch` blocks in the block's mouth are the grid's rows (see below). S
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the tool block's mouth and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the tool block's mouth and write blocks.
 - `music`: the key's notes and their spelling (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
   (`music.pitches`), and the blocks it writes.
 - `sound`: plays the notes.
 - `logic`: the action it writes.
-- `camera` (optional): `camera.photo` for **Take a photo**.
+- `camera` (optional): `camera.stream` for **Live camera** and **Capture**.
 
 ## Services it gives
 

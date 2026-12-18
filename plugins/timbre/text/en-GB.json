@@ -1,0 +1,130 @@
+{
+  "title": "Timbre",
+  "description": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument.",
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  "oscillator": {
+    "label": "oscillator",
+    "slots": {
+      "type": "type",
+      "partials": "partials"
+    },
+    "help": "Inside a timbre block: the instrument is a simple synth of this wave and its first partials.",
+    "options": {
+      "sine": "sine",
+      "square": "square",
+      "triangle": "triangle",
+      "sawtooth": "sawtooth"
+    }
+  },
+  "am-synth": {
+    "label": "AM synth",
+    "slots": {
+      "harmonicity": "harmonicity"
+    },
+    "help": "Inside a timbre block: the instrument is an amplitude modulator, one wave changing the loudness of another."
+  },
+  "fm-synth": {
+    "label": "FM synth",
+    "slots": {
+      "modulation": "modulation index"
+    },
+    "help": "Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
+  },
+  "duo-synth": {
+    "label": "duo synth",
+    "slots": {
+      "rate": "vibrato rate",
+      "intensity": "vibrato intensity"
+    },
+    "help": "Inside a timbre block: the instrument is two voices together, with this vibrato."
+  },
+  "envelope": {
+    "label": "envelope",
+    "slots": {
+      "attack": "attack",
+      "decay": "decay",
+      "sustain": "sustain",
+      "release": "release"
+    },
+    "help": "Inside a timbre block: how each note rises, falls to its sustain level, and fades out, from 0 to 100."
+  },
+  "filter": {
+    "label": "filter",
+    "slots": {
+      "type": "type",
+      "rolloff": "rolloff",
+      "frequency": "frequency"
+    },
+    "help": "Inside a timbre block: each note plays through this filter, which takes away some of its sound.",
+    "options": {
+      "highpass": "highpass",
+      "lowpass": "lowpass",
+      "bandpass": "bandpass",
+      "highshelf": "highshelf",
+      "lowshelf": "lowshelf",
+      "notch": "notch",
+      "allpass": "allpass",
+      "peaking": "peaking"
+    }
+  },
+  "partial": {
+    "label": "partial",
+    "slots": {
+      "weight": "weight"
+    },
+    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Shape your own instrument sound",
+    "useIt": "Play it with set instrument {name}.",
+    "play": "Play",
+    "synth": "Synth",
+    "kinds": {
+      "oscillator": "Oscillator",
+      "am": "AM synth",
+      "fm": "FM synth",
+      "duo": "Duo synth"
+    },
+    "envelope": "Envelope",
+    "effects": "Effects",
+    "pickEffect": "Pick an effect to add it to the timbre.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Distortion"
+    },
+    "effectSettings": {
+      "rate": "rate",
+      "depth": "depth",
+      "intensity": "intensity",
+      "delay": "delay (ms)",
+      "octaves": "octaves",
+      "base": "base frequency",
+      "amount": "distortion amount"
+    },
+    "filters": "Filters",
+    "addFilter": "Add a filter",
+    "partials": "Partials",
+    "addPartial": "Add a partial",
+    "remove": "Remove",
+    "noTimbre": "This project has no timbre block yet.",
+    "addTimbre": "Add a timbre block",
+    "made": "Made a timbre block. Undo takes it back."
+  },
+  "edits": {
+    "addTimbre": "Add a timbre block",
+    "change": "Change the timbre",
+    "chooseSynth": "Choose the timbre's synth",
+    "add": "Add to the timbre",
+    "remove": "Remove from the timbre"
+  }
+}

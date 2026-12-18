@@ -1,0 +1,154 @@
+/* The plugin API's Dropdown: a button showing the current choice, and the list it opens.
+   Colours come only from the theme's CSS variables. */
+
+.rbs-dropdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 8rem;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding-block: 0;
+  padding-inline: 0.75rem 0.5rem;
+  font-size: var(--rbs-text-md);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-dropdown .rbs-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ui-muted);
+}
+
+.rbs-dropdown[aria-expanded='true'] {
+  border-color: var(--ui-accent);
+}
+
+.rbs-dropdown[aria-expanded='true'] .rbs-icon {
+  rotate: 180deg;
+}
+
+.rbs-dropdown:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rbs-dropdown:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-dropdown:not(:disabled):hover {
+    background: var(--rbs-surface-hover);
+  }
+}
+
+/* The open list is drawn on the page, so it sits above tool windows, dialogs and pickers. */
+.rbs-dropdown-list {
+  position: fixed;
+  z-index: 1010;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 10rem;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--rbs-radius-control);
+  font-family: var(--rbs-font);
+  font-size: var(--rbs-text-md);
+  box-shadow: var(--rbs-shadow);
+}
+
+/* The list has the focus while open; the highlighted row shows where the keys are, so the list needs no ring. */
+.rbs-dropdown-list:focus {
+  outline: none;
+}
+
+/* On a phone the list runs along the bottom of the screen, where a thumb reaches it. */
+.rbs-dropdown-list.is-sheet {
+  max-height: 60dvh;
+  padding-block-end: max(8px, env(safe-area-inset-bottom));
+}
+
+.rbs-dropdown-heading {
+  padding: 8px 12px 4px;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-dropdown-option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--rbs-touch);
+  padding: 4px 12px;
+  box-sizing: border-box;
+  border-radius: var(--rbs-radius-badge);
+  cursor: pointer;
+}
+
+.rbs-dropdown-option.is-active {
+  background: var(--rbs-surface-hover);
+}
+
+/* The chosen row has a soft accent fill and a tick, never a stripe at its side. */
+.rbs-dropdown-option[aria-selected='true'] {
+  background: var(--rbs-surface-selected);
+}
+
+/* The highlight of the keys still shows on the chosen row: a ring drawn inside it. */
+.rbs-dropdown-option[aria-selected='true'].is-active {
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
+}
+
+.rbs-dropdown-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rbs-dropdown-description {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+}
+
+.rbs-dropdown-option .rbs-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: auto;
+  color: var(--ui-accent);
+}
+
+/* For people who have not asked for less motion: the list grows in from its button, and the chevron turns. */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-dropdown-list {
+    animation: rbs-appear var(--rbs-motion-fast) var(--rbs-ease-out) both;
+  }
+
+  .rbs-dropdown-list.is-sheet {
+    animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-dropdown .rbs-icon {
+    transition: rotate var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+
+  .rbs-dropdown-option {
+    transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

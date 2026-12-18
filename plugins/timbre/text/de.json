@@ -1,48 +1,130 @@
 {
+  "title": "Klangfarbe",
+  "description": "Gestalte dein eigenes Instrument aus einem Synthesizer, einer Hüllkurve und Filtern und spiel es dann mit Setze Instrument.",
   "timbre": {
     "label": "Timbre",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Klicke, um das Werkzeug Klangfarbe zu öffnen. Die Blöcke darin machen ein Instrument mit diesem Namen, für Setze Instrument."
   },
   "oscillator": {
+    "label": "Oszillator",
     "slots": {
       "type": "Typ",
       "partials": "Teiltöne"
+    },
+    "help": "In einem Timbre-Block: Das Instrument ist ein einfacher Synthesizer aus dieser Welle und ihren ersten Teiltönen.",
+    "options": {
+      "sine": "Sinus",
+      "square": "Rechteck",
+      "triangle": "Dreieck",
+      "sawtooth": "Sägezahn"
     }
   },
   "am-synth": {
-    "label": "AM-Synth",
+    "label": "AM-Synthesizer",
     "slots": {
-      "harmonicity": "Harmonie"
-    }
+      "harmonicity": "Obertonverhältnis"
+    },
+    "help": "In einem Timbre-Block: Das Instrument ist ein Amplitudenmodulator, bei dem eine Welle die Lautstärke einer anderen ändert."
   },
   "fm-synth": {
     "label": "FM-Synthesizer",
     "slots": {
       "modulation": "Modulationsindex"
-    }
+    },
+    "help": "In einem Timbre-Block: Das Instrument ist ein Frequenzmodulator, bei dem eine Welle die Tonhöhe einer anderen ändert."
   },
   "duo-synth": {
-    "label": "Duo-Synth",
+    "label": "Duo-Synthesizer",
     "slots": {
       "rate": "Vibrato-Rate",
       "intensity": "Vibrato-Intensität"
-    }
+    },
+    "help": "In einem Timbre-Block: Das Instrument sind zwei Stimmen zusammen, mit diesem Vibrato."
   },
   "envelope": {
+    "label": "Hüllkurve",
     "slots": {
-      "attack": "Angriff",
-      "decay": "Verfall",
-      "sustain": "aufrechterhalten",
-      "release": "freigeben"
-    }
+      "attack": "Anstieg",
+      "decay": "Abfall",
+      "sustain": "Haltepegel",
+      "release": "Ausklang"
+    },
+    "help": "In einem Timbre-Block: wie jede Note ansteigt, auf ihre Haltestärke fällt und ausklingt, von 0 bis 100."
   },
   "filter": {
+    "label": "Filter",
     "slots": {
       "type": "Typ",
-      "rolloff": "Abrollen",
+      "rolloff": "Steilheit",
       "frequency": "Frequenz"
+    },
+    "help": "In einem Timbre-Block: Jede Note spielt durch diesen Filter, der einen Teil ihres Klangs wegnimmt.",
+    "options": {
+      "highpass": "Hochpass",
+      "lowpass": "Tiefpass",
+      "bandpass": "Bandpass",
+      "highshelf": "Höhen-Kuhschwanz",
+      "lowshelf": "Tiefen-Kuhschwanz",
+      "notch": "Kerbfilter",
+      "allpass": "Allpass",
+      "peaking": "Glockenfilter"
     }
+  },
+  "partial": {
+    "label": "Teilton",
+    "slots": {
+      "weight": "Stärke"
+    },
+    "help": "In einem Timbre-Block: wie laut der nächste Oberton ist, von 0 bis 1. Der erste Teilton ist die Note selbst."
+  },
+  "tool": {
+    "title": "Klangfarbe",
+    "line": "Forme den Klang deines eigenen Instruments",
+    "useIt": "Spiel es mit Setze Instrument {name}.",
+    "play": "Spielen",
+    "synth": "Synthesizer",
+    "kinds": {
+      "oscillator": "Oszillator",
+      "am": "AM-Synthesizer",
+      "fm": "FM-Synthesizer",
+      "duo": "Duo-Synthesizer"
+    },
+    "envelope": "Hüllkurve",
+    "effects": "Effekte",
+    "pickEffect": "Wähle einen Effekt, um ihn der Klangfarbe hinzuzufügen.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Verzerrung"
+    },
+    "effectSettings": {
+      "rate": "Rate",
+      "depth": "Tiefe",
+      "intensity": "Intensität",
+      "delay": "Verzögerung (ms)",
+      "octaves": "Oktaven",
+      "base": "Grundfrequenz",
+      "amount": "Stärke der Verzerrung"
+    },
+    "filters": "Filter",
+    "addFilter": "Einen Filter hinzufügen",
+    "partials": "Teiltöne",
+    "addPartial": "Einen Teilton hinzufügen",
+    "remove": "Entfernen",
+    "noTimbre": "Dieses Projekt hat noch keinen Timbre-Block.",
+    "addTimbre": "Einen Timbre-Block hinzufügen",
+    "made": "Ein Timbre-Block ist gemacht. Rückgängig nimmt ihn zurück."
+  },
+  "edits": {
+    "addTimbre": "Einen Timbre-Block hinzufügen",
+    "change": "Die Klangfarbe ändern",
+    "chooseSynth": "Den Synthesizer der Klangfarbe wählen",
+    "add": "Zur Klangfarbe hinzufügen",
+    "remove": "Aus der Klangfarbe entfernen"
   }
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName, PluginApi } from '@rbs/plugin-api';
 import type { SavePoint } from '../save-point';
 
 /** A date and time in the page's language, like the My projects list shows. */
@@ -24,6 +25,23 @@ function RowButton(props: { label: string; words: string; press: () => void }): 
   );
 }
 
+// Rename and Delete are used less, so they are quiet icons; the tip says the words.
+type IconButtonProps = {
+  label: string;
+  tip: string;
+  icon: IconName;
+  className: string;
+  press: () => void;
+};
+
+function RowIconButton({ label, tip, icon, className, press }: IconButtonProps): ReactNode {
+  return (
+    <button type="button" className={className} aria-label={label} data-tip={tip} onClick={press}>
+      <Icon name={icon} />
+    </button>
+  );
+}
+
 /** One save point in the list: its name, when it was made, how many blocks it holds, and its buttons. */
 export function SavePointRow({
   api,
@@ -36,15 +54,30 @@ export function SavePointRow({
   const find = (key: string) => api.text.find(key).replace('{name}', name);
   return (
     <li className="save-points-row">
+      <span className="save-points-dot" aria-hidden="true" />
       <div className="save-points-about">
         <strong>{name}</strong>
-        <time dateTime={made}>{timeWords(new Date(made))}</time>
-        <span>{api.text.find('blockCount').replace('{count}', String(blockCount))}</span>
+        <p className="save-points-when">
+          <time dateTime={made}>{timeWords(new Date(made))}</time>
+          <span>{api.text.find('blockCount').replace('{count}', String(blockCount))}</span>
+        </p>
       </div>
-      <div className="rbs-tool-row">
+      <div className="save-points-buttons">
         <RowButton label={find('restoreNamed')} words={find('restore')} press={restore} />
-        <RowButton label={find('renameNamed')} words={find('rename')} press={rename} />
-        <RowButton label={find('deleteNamed')} words={find('delete')} press={remove} />
+        <RowIconButton
+          label={find('renameNamed')}
+          tip={find('rename')}
+          icon="pen"
+          className="rbs-tool-quiet"
+          press={rename}
+        />
+        <RowIconButton
+          label={find('deleteNamed')}
+          tip={find('delete')}
+          icon="trash"
+          className="rbs-tool-danger"
+          press={remove}
+        />
       </div>
     </li>
   );

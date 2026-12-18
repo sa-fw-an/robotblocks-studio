@@ -1,1 +1,46 @@
-{}
+{
+  "title": "LEGO ñemoñe’ẽha",
+  "description": "Ombojere peteĩ ta’ãnga ladrillo sa’ykuéra rehegua nota ramo, ehendu, ha ejoko apopy ramo.",
+  "lego-scanner": {
+    "label": "lego ñemoñe’ẽha",
+    "help": "Epoko embojuruja hag̃ua LEGO ñemoñe’ẽha. Eguenohẽ térã eiporavo peteĩ ta’ãnga ladrillo sa’ykuéra rehegua peteĩ hapykue sa’y peteĩchaguáre: peteĩteĩ ladrillo oiko nota ramo."
+  },
+  "choosePicture": "Eiporavo peteĩ ta’ãnga",
+  "columns": "Columna-kuéra",
+  "play": "Embopu",
+  "stop": "Joko",
+  "save": "Eñongatu apopy ramo",
+  "picture": "Ta’ãnga oñemoñe’ẽva",
+  "grid": "Nota-kuéra",
+  "cell": "{pitch}, columna {column}, {state}",
+  "on": "hendy",
+  "off": "ogue",
+  "noteOn": "Nota hendy",
+  "noteOff": "Nota ogue",
+  "noPicture": "Eiporavo peteĩ ta’ãnga térã eguenohẽ peteĩ ta’ãnga ladrillo rehegua peteĩ hapykue sa’y peteĩchaguáre. Ikatu avei epoko kora’aty embojoapy hag̃ua nota nde pópe.",
+  "scanned": "Ta’ãnga oñemoñe’ẽma: peteĩteĩ ladrillo ha’e peteĩ nota. Epoko peteĩ koty embopo’i hag̃ua.",
+  "notAPicture": "Upe archivo ndaha’éi ta’ãnga ko navegador ikatúva omoñe’ẽ.",
+  "cameraRefused": "Ndaipóri ta’ãnga: cámara noñemoneĩri, térã ndaipóri cámara.",
+  "saved": "Ojejapo LEGO ñemoñe’ẽha apopy. Ñembojevy oipe’a jey.",
+  "actionName": "ladrillo-kuéra",
+  "steps": {
+    "save": "Eñongatu nota oñemoñe’ẽva apopy ramo"
+  },
+  "toolLine": "Emoñe’ẽ peteĩ ta’ãnga ladrillo rehegua nota ramo",
+  "more": "Ambue tembiapo",
+  "clear": "Emopotĩ",
+  "pickBackground": "Eiporavo hapykue",
+  "backgroundPicked": "Hapykue oñeiporavóma. Ta’ãnga oñemoñe’ẽ jey upe sa’y hapykue ramo.",
+  "liveCamera": "Cámara ko’ãgaitéva",
+  "capture": "Ejagarra",
+  "livePicture": "Cámara ta’ãnga ko’ãgaitéva",
+  "asking": "Ojejerure cámara…",
+  "live": "Cámara oñemboguata ko’ãgaite: kora’aty omoñe’ẽ mokõi jey peteĩ segundo-pe. Ejopy Ejagarra eñongatu hag̃ua ko ta’ãnga.",
+  "captured": "Ta’ãnga ojejagarra. Ejopy peteĩ koty emyatyrõ hag̃ua.",
+  "zoom": "Zoom",
+  "zoomIn": "Emotuichave",
+  "zoomOut": "Emomichĩve",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "Eñongatu archivo .png-icha",
+  "downloaded": "Kora’aty oñeñongatu ta’ãnga PNG ramo."
+}

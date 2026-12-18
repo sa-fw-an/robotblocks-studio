@@ -1,1 +1,6 @@
-{}
+{
+  "title": "PNG 导出",
+  "description": "把舞台的画面保存为 PNG 文件，就是运行结束时舞台显示的样子。",
+  "label": "舞台图片（PNG）",
+  "labelNow": "舞台现在的图片（PNG）"
+}

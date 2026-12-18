@@ -47,3 +47,17 @@ export function ballPlace(beats: number): number {
   const part = beats - Math.floor(beats);
   return Math.floor(beats) % 2 === 0 ? part : 1 - part;
 }
+
+// The usual Italian tempo names, each up to (not including) the tempo after it.
+const TEMPO_NAMES = [
+  { below: 60, name: 'largo' },
+  { below: 76, name: 'adagio' },
+  { below: 108, name: 'andante' },
+  { below: 120, name: 'moderato' },
+  { below: 168, name: 'allegro' },
+];
+
+/** The name of a tempo, like `andante` for a walking pace. Anything from 168 up is `presto`. */
+export function tempoName(bpm: number): string {
+  return TEMPO_NAMES.find(({ below }) => bpm < below)?.name ?? 'presto';
+}

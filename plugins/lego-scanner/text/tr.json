@@ -1,1 +1,46 @@
-{}
+{
+  "title": "LEGO tarayıcı",
+  "description": "Renkli tuğlaların fotoğrafını notalara dönüştür, onları dinle ve bir eylem olarak sakla.",
+  "lego-scanner": {
+    "label": "lego tarayıcı",
+    "help": "LEGO tarayıcı'yı açmak için tıkla. Düz bir zemin üzerindeki renkli tuğlaların fotoğrafını çek ya da seç: her tuğla bir nota olur."
+  },
+  "choosePicture": "Bir resim seç",
+  "columns": "Sütunlar",
+  "play": "Çal",
+  "stop": "Durdur",
+  "save": "Eylem olarak kaydet",
+  "picture": "Taranan resim",
+  "grid": "Notalar",
+  "cell": "{pitch}, sütun {column}, {state}",
+  "on": "açık",
+  "off": "kapalı",
+  "noteOn": "Nota açık",
+  "noteOff": "Nota kapalı",
+  "noPicture": "Düz bir zemin üzerindeki tuğlaların resmini seç ya da fotoğrafını çek. Elle nota eklemek için ızgaraya da tıklayabilirsin.",
+  "scanned": "Resim tarandı: her tuğla bir nota. Düzeltmek için bir hücreye tıkla.",
+  "notAPicture": "Bu dosya, bu tarayıcının okuyabildiği bir resim değil.",
+  "cameraRefused": "Fotoğraf yok: kameraya izin verilmedi ya da kamera yok.",
+  "saved": "LEGO tarayıcı eylemi yapıldı. Geri Al onu kaldırır.",
+  "actionName": "tuğlalar",
+  "steps": {
+    "save": "Taranan notaları eylem olarak kaydet"
+  },
+  "toolLine": "Tuğla fotoğrafını nota olarak oku",
+  "more": "Diğer işlemler",
+  "clear": "Temizle",
+  "pickBackground": "Arka planı seç",
+  "backgroundPicked": "Arka plan seçildi. Resim, o renk arka plan sayılarak yeniden taranıyor.",
+  "liveCamera": "Canlı kamera",
+  "capture": "Yakala",
+  "livePicture": "Kameranın canlı görüntüsü",
+  "asking": "Kamera isteniyor…",
+  "live": "Kamera canlı: ızgara onu saniyede iki kez okur. Bu resmi tutmak için Yakala'ya bas.",
+  "captured": "Resim yakalandı. Düzeltmek için bir hücreye tıkla.",
+  "zoom": "Yakınlaştırma",
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır",
+  "zoomShown": "%{zoom}",
+  "downloadPng": ".png dosyası olarak kaydet",
+  "downloaded": "Izgara PNG resmi olarak kaydedildi."
+}

@@ -5,14 +5,15 @@ import { showWindow } from './window-setup';
 
 afterEach(cleanup);
 
-// Opens a stored project called "Song" and presses its title.
+// Opens a stored project called "Song", presses its title and finds the name box in the project menu.
 async function startRenaming() {
   const shown = await showWindow();
   await shown.projectStorage.openLastProject();
   await shown.projectStorage.renameProject(shown.program.read().id, 'Song');
-  fireEvent.click(await screen.findByRole('button', { name: 'Rename Song' }));
+  const title = await screen.findByRole('button', { name: 'Song, project menu' });
+  fireEvent.click(title);
   const field = screen.getByRole('textbox', { name: 'Project name' });
-  return { ...shown, field };
+  return { ...shown, title, field };
 }
 
 async function storedTitle(shown: Awaited<ReturnType<typeof startRenaming>>): Promise<string> {
@@ -20,27 +21,31 @@ async function storedTitle(shown: Awaited<ReturnType<typeof startRenaming>>): Pr
   return stored?.title ?? '';
 }
 
-test('pressing the title turns it into a name box with the title in it, focused', async () => {
+test('pressing the title opens the project menu with the name in its box, focused', async () => {
   const { field } = await startRenaming();
 
+  expect(screen.getByRole('dialog', { name: 'Project' })).toBeTruthy();
   expect(field).toHaveProperty('value', 'Song');
   expect(document.activeElement).toBe(field);
 });
 
-test('Enter saves the new name, trimmed, in the project and in My Projects', async () => {
+test('Enter saves the new name, trimmed, closes the menu and gives the focus back to the title', async () => {
   const shown = await startRenaming();
 
   fireEvent.change(shown.field, { target: { value: '  Rain song  ' } });
   fireEvent.keyDown(shown.field, { key: 'Enter' });
 
-  expect(await screen.findByRole('button', { name: 'Rename Rain song' })).toBe(
+  expect(screen.queryByRole('dialog', { name: 'Project' })).toBeNull();
+  expect(await screen.findByRole('button', { name: 'Rain song, project menu' })).toBe(
     document.activeElement,
   );
-  expect(shown.program.read().title).toBe('Rain song');
+  await waitFor(() => {
+    expect(shown.program.read().title).toBe('Rain song');
+  });
   expect(await storedTitle(shown)).toBe('Rain song');
 });
 
-test('Enter is used up by the name box, so it does not press the title again and reopen the box', async () => {
+test('Enter is used up by the name box, so it does not press the title again', async () => {
   const shown = await startRenaming();
 
   fireEvent.change(shown.field, { target: { value: 'Rain song' } });
@@ -49,24 +54,14 @@ test('Enter is used up by the name box, so it does not press the title again and
   expect(isNotUsedUp).toBe(false);
 });
 
-test('leaving the name box saves the name too', async () => {
-  const shown = await startRenaming();
-
-  fireEvent.change(shown.field, { target: { value: 'Rain song' } });
-  fireEvent.blur(shown.field);
-
-  await waitFor(() => {
-    expect(shown.program.read().title).toBe('Rain song');
-  });
-});
-
-test('Escape keeps the old name and gives the focus back to the title', async () => {
+test('Escape keeps the old name, closes the menu and gives the focus back to the title', async () => {
   const shown = await startRenaming();
 
   fireEvent.change(shown.field, { target: { value: 'Rain song' } });
   fireEvent.keyDown(shown.field, { key: 'Escape' });
 
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Song' }));
+  expect(screen.queryByRole('dialog', { name: 'Project' })).toBeNull();
+  expect(document.activeElement).toBe(shown.title);
   expect(shown.program.read().title).toBe('Song');
 });
 
@@ -76,20 +71,20 @@ test('a name of only spaces keeps the old name', async () => {
   fireEvent.change(shown.field, { target: { value: '   ' } });
   fireEvent.keyDown(shown.field, { key: 'Enter' });
 
-  expect(screen.getByRole('button', { name: 'Rename Song' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Song, project menu' })).toBeTruthy();
   expect(shown.program.read().title).toBe('Song');
 });
 
-test('an untitled project is named "Untitled project" on its rename button, and its box starts empty', async () => {
+test('an untitled project is named "Untitled project" on its title, and its name box starts empty', async () => {
   const shown = await showWindow();
   await shown.projectStorage.openLastProject();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Untitled project, project menu' }));
 
   expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveProperty('value', '');
 });
 
-test('the Enter that finishes a Japanese word keeps the name box open', async () => {
+test('the Enter that finishes a Japanese word keeps the menu open', async () => {
   const shown = await startRenaming();
 
   fireEvent.change(shown.field, { target: { value: 'あめ' } });

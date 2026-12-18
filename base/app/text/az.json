@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "başla"
-    },
-    "types": {
-      "number": "ədəd",
-      "text": "mətn"
+  "pickers": {
+    "ok": "OK",
+    "close": "Bağla",
+    "typeValue": "Dəyər yaz",
+    "quickPicks": "Tez seçimlər",
+    "choices": "Seçimlər",
+    "keys": "Rəqəm düymələri",
+    "deleteLast": "Son rəqəmi sil",
+    "changeSign": "Artı və ya mənfini dəyiş",
+    "point": "Nöqtə",
+    "yes": "bəli",
+    "no": "xeyr",
+    "names": "Adlar",
+    "newName": "Yeni ad",
+    "files": "Fayllar",
+    "noFiles": "Bu layihədə hələ fayl yoxdur.",
+    "problems": {
+      "unreadable": "Bunu oxumaq olmur, ona görə son düzgün dəyər qalır.",
+      "tooSmall": "{min} və ya daha çox seç.",
+      "notMoreThan": "{more} ədədindən böyük ədəd seç.",
+      "tooBig": "{max} və ya daha az seç.",
+      "notWhole": "Tam ədəd seç.",
+      "notAllowed": "Bunlardan birini seç: {allowed}.",
+      "empty": "Bu boş ola bilməz."
     }
   },
+  "access": {
+    "workspace": "Bloklar",
+    "emptyWorkspace": "Bloklar, boş",
+    "stack": "Dəstə {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "boş",
+    "yes": "bəli",
+    "no": "xeyr",
+    "placeholder": "{name}, mövcud deyil",
+    "hiddenBlocks": "{count} blok gizlədilib",
+    "insideBlock": "{block} içində",
+    "insideMouth": "{block} içində, {mouth}",
+    "inSlot": "{block} blokunun {slot} yuvasında",
+    "position": "blok {position}, cəmi {count}",
+    "shapes": {
+      "command": "əmr",
+      "holder": "tutucu",
+      "start": "başla",
+      "end": "son",
+      "value": "dəyər, {type}",
+      "yes-no": "bəli və ya xeyr"
+    },
+    "mouthsOne": "1 ağız",
+    "mouthsMany": "{count} ağız",
+    "types": {
+      "number": "ədəd",
+      "text": "mətn",
+      "yes-no": "bəli və ya xeyr",
+      "anything": "istənilən şey"
+    },
+    "spots": {
+      "next": "{block} blokundan sonra",
+      "aboveStack": "{block} blokunun üstündə",
+      "newStack": "burada yeni dəstə"
+    },
+    "onlyChoice": "{spot}, yeganə seçim",
+    "pickedUp": "{block} köçürülür. Ox düymələri ilə yer seç, Enter ilə burax, Escape ilə ləğv et.",
+    "nowhereToMove": "{block} heç yerə köçə bilmir",
+    "moved": "{block} köçürüldü",
+    "notMoved": "{block} yerində qaldı",
+    "moveCancelled": "Köçürmə ləğv edildi",
+    "pulledOut": "{slot} çıxarıldı",
+    "cantPullOut": "{slot} çıxarıla bilməz",
+    "deleted": "{block} silindi",
+    "cut": "{block} kəsildi",
+    "selectedOne": "1 blok seçildi",
+    "selectedMany": "{count} blok seçildi",
+    "selectionCleared": "Seçim təmizləndi",
+    "selectionDeleted": "Seçilmiş bloklar silindi",
+    "selectionCut": "Seçilmiş bloklar kəsildi",
+    "selectionCopied": "Seçilmiş bloklar kopyalandı",
+    "selectionDuplicated": "Seçilmiş blokların nüsxəsi yaradıldı",
+    "failed": "{block} blokunda problem: {problem}",
+    "undid": "Geri alındı: {label}",
+    "collapsed": "yığılıb",
+    "collapsedNow": "{block} yığıldı",
+    "expandedNow": "{block} açıldı",
+    "cantCollapse": "{block} yığıla bilməz",
+    "redid": "Təkrar edildi: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "Birləşdir. Səsləndir. Yarat.",
+      "skipIntro": "Keç",
+      "anyKey": "Başlamaq üçün istənilən düyməni bas",
+      "pickerTitle": "Bu gün kim yaradır?",
+      "pickerAbout": "Əvvəlcə nə yaratmaq istədiyini seç. Onun blokları və alətləri birinci görünür.",
+      "pickerHelp": "Bunu istənilən vaxt Ayarlarda dəyişə bilərsən. Seçmək üçün ox düymələrini, başlamaq üçün Enter düyməsini istifadə et.",
+      "begin": "Başla",
+      "skipPicker": "Keç",
+      "home": "Əsas səhifə",
+      "homeTitle": "Yenidən xoş gəldin",
+      "closeHome": "Əsas səhifəni bağla",
+      "lastProject": "Son layihə",
+      "continue": "Davam et",
+      "savedWhen": "Yadda saxlanıb: {when}",
+      "savedJustNow": "İndicə yadda saxlanıb",
+      "newProject": "Yeni layihə",
+      "newProjectAbout": "Boş iş sahəsi ilə başla",
+      "examples": "Nümunələr",
+      "examplesAbout": "Səsləndirməyə hazır layihəni aç",
+      "myProjects": "Layihələrim",
+      "noProjects": "Yaratdığın layihələr burada, bu brauzerdə saxlanılır."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Nəsə səhv getdi. Bu təkrarlanarsa, səhifəni yenidən yüklə.",
     "spaces": {
       "toolbar": "Alətlər paneli",
+      "palettes": "Palitralar",
       "workspace": "İş sahəsi",
+      "stage": "Səhnə",
+      "tools": "Alətlər",
       "status": "Vəziyyət"
     },
+    "untitled": "Adsız layihə",
     "undo": "Geri al",
+    "redo": "Təkrar et",
+    "runControls": "İcra idarəsi",
     "play": "Səsləndir",
     "stop": "Dayandır",
     "pause": "Fasilə ver",
+    "resume": "Davam et",
+    "step": "Addım",
+    "normal": "Normal",
+    "slow": "Yavaş",
+    "speedNow": "{slow} (indi {speed})",
+    "noStartHint": "Başla bloku əlavə et, sonra Səsləndir düyməsini bas.",
+    "runStatus": {
+      "running": "İşləyir",
+      "paused": "Fasilədə",
+      "stopped": "Dayandı"
+    },
+    "saveState": {
+      "saved": "Yadda saxlanıb",
+      "saving": "Yadda saxlanılır…",
+      "failed": "Yadda saxlanmayıb"
+    },
+    "seed": "Toxum {seed}",
+    "pieceFailed": "Bu hissə işləmir",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "Ayarlar",
+    "more": "Daha çox",
+    "notifications": {
+      "close": "Bağla",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "Kömək",
+      "blockHelp": "Blok haqqında kömək",
+      "shortcuts": "Klaviatura qısayolları",
+      "about": "Haqqında"
+    },
+    "blockHelp": {
+      "title": "Blok haqqında kömək",
+      "close": "Blok haqqında köməyi bağla",
+      "search": "Blok tap",
+      "noMatches": "Axtarışına uyğun blok yoxdur."
+    },
+    "about": {
+      "title": "RobotBlocks Studio haqqında",
+      "close": "Haqqında pəncərəsini bağla",
+      "name": "RobotBlocks Studio",
+      "version": "Versiya {version}",
+      "licenceTitle": "Lisenziya",
+      "licence": "RobotBlocks Studio GNU Affero General Public License, versiya 3 və ya daha yenisi (AGPL-3.0-or-later) əsasında pulsuz və azad proqramdır.",
+      "licenceMeaning": "Sadə sözlə: hər kəs onu istifadə edə, öyrənə, paylaşa və dəyişə bilər. Dəyişdirilmiş nüsxəni paylaşan və ya onu başqaları üçün internetdə işlədən hər kəs onun kodunu eyni lisenziya ilə paylaşmalıdır.",
+      "thanksTitle": "Təşəkkürlər",
+      "builtOn": "Əvvəlki açıq mənbəli işlər əsasında qurulub: bəzi nümunə layihələr, səslər, cədvəllər və kod başqa azad layihələrdən gəlir. Kodla birlikdə gələn NOTICE.md faylı onları kimin yaratdığını deyir.",
+      "translators": "Sözləri başqa dillərə tərcümə edən hər kəsə təşəkkür edirik."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "close": "Ayarları bağla",
+      "search": "Ayarlarda axtar",
+      "noMatches": "Axtarışına uyğun ayar yoxdur.",
+      "sections": {
+        "general": "Ümumi",
+        "look": "Görünüş və ölçü",
+        "plugins": "Plaginlər"
+      },
+      "reset": "Standart ayarlara qaytar",
+      "scope": {
+        "user": "Bütün layihələr",
+        "project": "Bu layihə"
+      },
+      "range": "{min} ilə {max} arasında.",
+      "steps": {
+        "change": "Ayarı dəyiş",
+        "reset": "Ayarları sıfırla"
+      },
+      "theme": {
+        "label": "Tema",
+        "help": "Açıq, Tünd, Yüksək kontrast və ya bu cihaz kimi. Dərhal dəyişir.",
+        "light": "Açıq",
+        "dark": "Tünd",
+        "high-contrast": "Yüksək kontrast",
+        "system": "Sistemə uyğun"
+      },
+      "language": {
+        "label": "Dil",
+        "help": "Bloklardakı və pəncərədəki sözlər."
+      },
+      "textSize": {
+        "label": "Mətnin ölçüsü",
+        "help": "Pəncərədəki sözlərin ölçüsü.",
+        "small": "Kiçik",
+        "normal": "Normal",
+        "large": "Böyük",
+        "extra-large": "Çox böyük"
+      },
+      "blockStyle": {
+        "label": "Blok üslubu",
+        "help": "Yumşaq rənglər sakitdir; Klassik rənglər parlaqdır.",
+        "soft": "Yumşaq",
+        "classic": "Klassik"
+      },
+      "blockSize": {
+        "label": "Blokun ölçüsü",
+        "help": "Böyük bloklara toxunmaq daha asandır.",
+        "normal": "Normal",
+        "large": "Böyük",
+        "extra-large": "Çox böyük"
+      },
+      "slowSpeed": {
+        "label": "Yavaş sürət",
+        "help": "Yavaş rejim açıq olanda bloklar arasında neçə saniyə gözləmək."
+      },
+      "pluginsIntro": "Plaginlər blok və alət əlavə edir. Hazır dəstinə daxil olmayanları aç.",
+      "whatYouMake": {
+        "label": "Nə yaradırsan",
+        "help": "Hansı blok və alətlər birinci görünür. Onu dəyişmək aşağıdakı plaginləri dəyişir."
+      },
+      "server": {
+        "label": "Serverin ünvanı",
+        "help": "Kompüterindəki server Soruş və Planet əlavə edə bilər. Təkbaşına işləmək üçün boş burax.",
+        "example": "http://localhost:8787",
+        "off": "Təkbaşına işləyirsən.",
+        "connecting": "Qoşulur…",
+        "lost": "Bağlantı kəsildi, yenidən cəhd edilir. Serverin işlədiyini yoxla.",
+        "connected": "Qoşuldu: bu server bunları təklif edir: {features}.",
+        "offersNothing": "Qoşuldu, amma bu server hələ heç nə təklif etmir.",
+        "badAddress": "Bu veb ünvanı deyil. Veb ünvanı http:// və ya https:// ilə başlayır.",
+        "turnOn": "Bunları aç: {plugins}",
+        "allOn": "Təklif etdiyi hər şey açıqdır"
+      },
+      "install": "Tətbiqi quraşdır",
+      "installHelp": "RobotBlocks Studio-nu bu cihaza qoy, o tətbiq kimi açılsın, hətta internetsiz də."
+    },
     "project": {
-      "newProject": "Yeni layihə",
-      "myProjects": "Layihələrim…",
-      "shortcuts": "Klaviatura qısayolları"
+      "close": "Layihələrimi bağla"
+    },
+    "projectMenu": {
+      "label": "Layihə",
+      "button": "{title}, layihə menyusu",
+      "close": "Layihə menyusunu bağla",
+      "save": "Yadda saxla",
+      "saveHelp": "Bu cihazda fayl kimi saxla.",
+      "saveCopy": "Nüsxəsini yadda saxla",
+      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "open": "Aç…",
+      "openHelp": "Layihələrimdən və ya fayldan layihə.",
+      "newProject": "Yeni",
+      "newProjectHelp": "Boş iş sahəsi ilə başla.",
+      "examples": "Nümunələr…",
+      "examplesHelp": "Səsləndirib dəyişmək üçün hazır layihələr.",
+      "export": "İxrac et…",
+      "exportHelp": "Paylaşmaq üçün şəkil, səs və ya fayl yarat.",
+      "fileOf": ".{extension} faylı"
+    },
+    "examples": {
+      "title": "Nümunələr",
+      "close": "Nümunələri bağla",
+      "intro": "Nümunəni seç, onun nüsxəsi yeni layihə kimi açılacaq.",
+      "missingBlocks": "Onun bəzi blokları hələ tətbiqdə yoxdur",
+      "openFailed": "Bu nümunəni açmaq olmadı. İnternetə qoşulu olduğunu yoxla və yenidən cəhd et.",
+      "search": "Nümunə tap",
+      "noMatches": "Axtarışına uyğun nümunə yoxdur."
     },
     "shortcuts": {
       "title": "Klaviatura qısayolları",
+      "close": "Klaviatura qısayollarını bağla",
+      "keys": "Düymələr",
+      "action": "Nə edir",
+      "groups": {
+        "app": "Hər yerdə",
+        "editor": "Bloklar",
+        "moving": "Bloku köçürmək",
+        "plugins": "Plaginlərdən"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Boşluq",
+          "action": "Səsləndir və ya dayandır. Düymələri oxuyan proqram işləyəndə Boşluq proqrama gedir: Escape ilə dayandır"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "Səsləndir"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "Açıq olanı bağla və ya dayandır"
+        },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "Geri al"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "Təkrar et"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "Fayla yadda saxla"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Fayl aç"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "Pəncərənin növbəti və ya əvvəlki hissəsinə keç"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Yan paneli gizlət və ya göstər"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Seçilmiş blok haqqında kömək"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Növbəti və ya əvvəlki blok"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "Blokun içinə gir"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Bunu saxlayan bloka çıx"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "Dəstənin ilk və ya son bloku"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "Növbəti və ya əvvəlki dəstə"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "Yuvanın seçicisini aç və ya bloku götür"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "Altındakı blokları yox, yalnız bu bloku götür"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Bu dəstəni işə sal"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "Bloku sil"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "Bloku yığ və ya aç"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "Yuvanın dəyərini blok kimi çıxar"
+        },
+        "menu": {
+          "keys": "Shift+F10, Menyu düyməsi",
+          "action": "Blok menyusu"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Palitralara keç"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Palitralarda axtar"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "Axtarış qutusunda: ilk nəticəni əlavə et"
+        },
+        "pan": {
+          "keys": "Alt+Ox düymələri",
+          "action": "Görünüşü sürüşdür"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "Kopyala, kəs, yapışdır, nüsxəsini yarat"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "Yaxınlaşdır, uzaqlaşdır, 100%-ə qaytar"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "Bütün blokları göstər"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "Səsləndir"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Dayandır"
+        },
+        "stageSize": {
+          "keys": "Shift+Boşluq",
+          "action": "Səhnəni bütün ekrana genişləndir və ya pəncərəsinə qaytar"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "Görünüşü yuxarı və ya aşağı sürüşdür"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "Seçilmiş blok yoxdursa: iş sahəsinin aşağısına get"
+        },
+        "moveStack": {
+          "keys": "Shift+Ox düymələri",
+          "action": "Seçilmiş dəstələri və ya seçilmiş blokun dəstəsini sürüşdür"
+        },
         "chooseSpot": {
-          "keys": "Ox düymələri"
+          "keys": "Ox düymələri",
+          "action": "Blokun hara gedəcəyini seç"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "Ora burax"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Geri qoy"
         }
       }
     },
+    "openReport": {
+      "label": "Açarkən nəyi dəyişdik",
+      "close": "Oldu, bağla",
+      "fixedOne": "Bu layihədə 1 problemi düzəltdik.",
+      "fixedMany": "Bu layihədə {count} problemi düzəltdik.",
+      "needsPluginOne": "1 blok üçün {plugin} plagini lazımdır.",
+      "needsPluginMany": "{count} blok üçün {plugin} plagini lazımdır.",
+      "notInAppOne": "1 blok bu tətbiqdə yoxdur, ona görə boz blok kimi görünür və dəstə ona çatanda dayanır.",
+      "notInAppMany": "{count} blok bu tətbiqdə yoxdur, ona görə boz blok kimi görünür və dəstə onlardan birinə çatanda dayanır.",
+      "unknownOne": "1 blok RobotBlocks Studio-nun bu versiyası üçün yenidir, ona görə istifadə edilə bilməz.",
+      "unknownMany": "{count} blok RobotBlocks Studio-nun bu versiyası üçün yenidir, ona görə istifadə edilə bilməz.",
+      "newerPlugin": "Bu layihə daha yeni {plugin} plaginindən istifadə edir, ona görə bəzi bloklar hələ istifadə edilə bilməz.",
+      "upgradeFailed": "{plugin} bloklarını yeniləyə bilmədik, ona görə onlar hələlik istifadə edilə bilməz.",
+      "missingAsset": "{name} faylı yoxdur.",
+      "tooManyBlocks": "Heç nə əlavə edilmədi: layihədə ən çoxu 50 000 blok ola bilər."
+    },
+    "stageMoveHelp": "Ox düymələri səhnəni hərəkət etdirir. Shift və ox düymələri onun ölçüsünü dəyişir.",
+    "tools": {
+      "maximize": "Böyüt",
+      "restore": "Ölçünü bərpa et",
+      "dock": "Yan panellərin yanına bərkit",
+      "undock": "Pəncərənin üstündə sərbəst burax",
+      "close": "Bağla",
+      "docked": "Bərkidilmiş alətlər",
+      "moveHelp": "Alt və ox düymələri bu pəncərəni hərəkət etdirir. Alt, Shift və ox düymələri onun ölçüsünü dəyişir.",
+      "stopped": "Bu alət işləməyi dayandırdı.",
+      "reopen": "Yenidən aç",
+      "closeQuestion": "{tool} blok yaratmadan bağlansın?",
+      "closeYes": "Bağla",
+      "closeNo": "Açıq saxla",
+      "minimize": "Kiçilt",
+      "backToWindow": "Pəncərəyə qayıt",
+      "minimizeStage": "Səhnəni kiçilt",
+      "maximizeStage": "Səhnəni böyüt"
+    },
+    "export": {
+      "working": "{name} hazırlanır…",
+      "done": "{name} hazırdır.",
+      "failed": "{name} hazırlana bilmədi."
+    },
+    "toolsList": {
+      "search": "Alət tap",
+      "noMatches": "Axtarışına uyğun alət yoxdur.",
+      "moreTools": "Daha çox alət",
+      "noTools": "Hələ heç bir alət yanılı deyil.",
+      "turnOn": "Alətləri yandır"
+    },
+    "presets": {
+      "saveTitle": "Hazır dəst kimi yadda saxla",
+      "openTitle": "Hazır dəsti aç",
+      "close": "Bağla",
+      "saveIntro": "İndi açıq olan plaginləri və ayarlarını sinfinlə paylaşa biləcəyin hazır dəst faylı kimi saxlayır. Tema və dil hər kəsin özündə qalır.",
+      "nameLabel": "Hazır dəstin adı",
+      "save": "Hazır dəsti yadda saxla",
+      "untitled": "Mənim hazır dəstim",
+      "saved": "{name} yadda saxlandı. Faylı sinfinlə paylaş.",
+      "fileLabel": "Hazır dəst faylı seç…",
+      "notPreset": "Bu hazır dəst faylı deyil.",
+      "switchTitle": "Hazır dəst dəyişdirilsin?",
+      "switchQuestion": "{name} dəstinə keçilsin? Layihən açıq qalır.",
+      "switchYes": "Keç",
+      "switchNo": "Ləğv et",
+      "saveButton": "Hazır dəst kimi yadda saxla…",
+      "openButton": "Hazır dəsti aç…"
+    },
+    "tray": {
+      "label": "Kiçildilmiş pəncərələr",
+      "bringBack": "{name} geri qaytar"
+    },
     "languageName": "Azərbaycanca",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "Palitra zolağının eni",
+    "rail": {
+      "label": "Palitralar və alətlər",
+      "panel": "Yan panel",
+      "blocks": "Bloklar",
+      "tools": "Alətlər",
+      "add": "Əlavə et",
+      "addTitle": "Plagin əlavə et",
+      "showPanel": "Yan paneli göstər",
+      "hidePanel": "Yan paneli gizlət",
+      "nothingToAdd": "Bütün plaginlər artıq dəstindədir"
+    },
+    "phone": {
+      "bar": "Görünüşlər",
+      "views": "Əsas sahə",
+      "palettes": "Palitralar",
+      "blocks": "Bloklar",
+      "stage": "Səhnə",
+      "tools": "Alətlər"
+    },
+    "pseudoReversedName": "İngiliscə, sözlər tərsinə (sınaq)",
+    "pseudoRightToLeftName": "İngiliscə, sağdan sola (sınaq)",
+    "skipToBlocks": "Bloklara keç",
+    "skipToStage": "Səhnəyə keç",
+    "skipToRunControls": "İcra idarəsinə keç",
+    "spaceWithOneBlock": "{space}, 1 blok",
+    "spaceWithBlocks": "{space}, {count} blok"
   },
   "storage": {
     "myProjects": "Layihələrim",
     "newProject": "Yeni layihə",
+    "openFile": "Fayl aç…",
+    "open": "Aç",
+    "rename": "Adını dəyiş",
     "delete": "Sil",
     "save": "Yadda saxla",
-    "cancel": "Ləğv et"
+    "cancel": "Ləğv et",
+    "untitled": "Adsız",
+    "projectName": "Layihənin adı",
+    "noProjects": "Hələ layihə yoxdur. Başlamaq üçün yenisini yarat.",
+    "deleteQuestion": "Bu layihə silinsin? Bunu geri qaytarmaq olmaz.",
+    "exportAll": "Hamısını ixrac et",
+    "importBackup": "Ehtiyat nüsxəni idxal et…",
+    "backupFileName": "robotblocks-ehtiyat.zip",
+    "downloadOldVersion": "Köhnə versiyanı endir",
+    "sameProject": "Bu layihə artıq Layihələrimdə var:",
+    "replace": "Onu əvəz et",
+    "keepBoth": "Hər ikisini saxla",
+    "fileType": "RobotBlocks layihəsi",
+    "openableFiles": "RobotBlocks-un aça bildiyi fayllar",
+    "openFailed": "Faylı açmaq olmadı",
+    "saveFailed": "Faylı yadda saxlamaq olmadı",
+    "saveFailedWords": "Layihən hələ buradadır. Yenidən cəhd et və ya başqa yerdə saxla.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "Əvəz edilsin, yoxsa birləşdirilsin?",
+      "words": "Əvəz et bu layihənin yerinə {title} layihəsini açır. Birləşdir onun bloklarını bu layihəyə əlavə edir; bu layihənin ayarları qalır.",
+      "replace": "Əvəz et",
+      "merge": "Birləşdir",
+      "mergeStep": "Layihəni birləşdir"
+    },
+    "saved": "Yadda saxlanıb",
+    "saving": "Yadda saxlanılır…",
+    "full": "Yadda saxlaya bilmədik. Brauzerində yer qalmayıb. Layihəni indi endir.",
+    "download": "Endir",
+    "openInAnotherTab": "Bu layihə başqa vərəqdə açıqdır.",
+    "updateTitle": "Yeniləmə hazırdır",
+    "updateReady": "Yeni versiya hazırdır. İşini bitirəndə səhifə yenidən yüklənsin?",
+    "updateNeeded": "Bu versiyaya lazım olan fayl yoxa çıxıb. Yeni versiyanı almaq üçün səhifəni yenidən yüklə.",
+    "reload": "Yenidən yüklə",
+    "later": "Sonra",
+    "fileProblems": {
+      "notAProject": "Bu RobotBlocks layihəsi deyil.",
+      "damaged": "Bu layihə faylı zədələnib.",
+      "newerFormat": "Bu layihə RobotBlocks Studio-nun daha yeni versiyası ilə yaradılıb. Yeniləmək üçün səhifəni yenidən yüklə.",
+      "badPath": "Bu faylın hissələri qəribə yerlərdədir, ona görə onu açmadıq.",
+      "tooManyFiles": "Bu faylda həddən çox hissə var (1 000-dən çox).",
+      "projectTooBig": "Bu layihə açmaq üçün çox böyükdür (20 MB-dan çox).",
+      "assetTooBig": "Bu fayldakı səs və ya şəkil çox böyükdür (20 MB-dan çox).",
+      "assetsTooBig": "Bu fayldakı səslər və şəkillər birlikdə çox böyükdür (100 MB-dan çox).",
+      "backupTooBig": "Bu ehtiyat nüsxə açmaq üçün çox böyükdür (500 MB-dan çox və ya bir layihə 120 MB-dan çox).",
+      "tooManyBlocks": "Heç nə əlavə edilmədi: layihədə ən çoxu 50 000 blok ola bilər."
+    }
   },
   "editor": {
+    "palettes": "Palitralar",
+    "search": "Blok axtar",
+    "clearSearch": "Axtarışı təmizlə",
+    "searchResults": "Axtarış nəticələri",
+    "expandAll": "Hamısını aç",
+    "collapseAll": "Hamısını yığ",
+    "openAllPalettes": "Bütün palitraları aç",
+    "closeAllPalettes": "Bütün palitraları bağla",
+    "noResults": "Uyğun blok yoxdur",
+    "yes": "bəli",
+    "no": "xeyr",
+    "choosePicture": "Şəkil seç",
+    "chooseSound": "Səs seç",
+    "chooseFile": "Fayl seç",
     "close": "Bağla",
+    "trash": "Zibil qutusu",
+    "trashEmpty": "Zibil qutusu boşdur.",
     "restore": "Bərpa et",
+    "restoreAll": "Hamısını bərpa et",
+    "showStack": "{stack} dəstəsini göstər",
+    "emptyTrash": "Zibil qutusunu boşalt",
+    "emptyTrashAsk": "Bu bloklar həmişəlik silinsin?",
+    "emptyTrashYes": "Bəli, boşalt",
+    "emptyTrashNo": "Xeyr, saxla",
+    "deletedJustNow": "indicə silinib",
+    "deletedWhen": "silinib: {when}",
+    "moreBlocks": "+{count} daha",
+    "deleteForever": "Həmişəlik sil",
+    "deleteForeverAsk": "Bu həmişəlik silinsin?",
+    "deleteForeverNo": "Saxla",
+    "showAll": "Bütün blokları göstər",
     "zoomIn": "Yaxınlaşdır",
     "zoomOut": "Uzaqlaşdır",
+    "select": "Blokları seç",
+    "blockMenu": "Blok menyusu",
+    "workspaceMenu": "İş sahəsi menyusu",
     "help": "Kömək",
+    "example": {
+      "title": "Nümunə: onu dartıb çıxar və ya əlavə etmək üçün toxun",
+      "add": "{block} üçün nümunəni əlavə et: {words}"
+    },
     "duplicate": "Nüsxəsini yarat",
+    "duplicateJustThis": "Yalnız bu blokun nüsxəsini yarat",
+    "takeOutJustThis": "Yalnız bu bloku çıxar",
     "copy": "Kopyala",
     "delete": "Sil",
+    "addSlot": "{slot} əlavə et",
+    "removeSlot": "{slot} sil",
     "paste": "Yapışdır",
-    "undo": "Geri al"
+    "tidyUp": "Səliqəyə sal",
+    "needsPlugin": "Bu blok üçün {plugin} plagini lazımdır.",
+    "belongsInside": "Bu, {block} blokunun içində daha yaxşı işləyir.",
+    "warning": "Xəbərdarlıq",
+    "blocksInTrashOne": "1 blok",
+    "collapse": "Yığ",
+    "expand": "Aç",
+    "expandBadge": "Aç: {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} blokunda problem",
+    "showMe": "Mənə göstər",
+    "blocksInTrash": "{count} blok",
+    "steps": {
+      "add": "Blok əlavə et",
+      "move": "Blokları köçür",
+      "delete": "Blokları sil",
+      "restore": "Blokları bərpa et",
+      "restoreAll": "Bütün blokları bərpa et",
+      "duplicate": "Blokların nüsxəsini yarat",
+      "paste": "Blokları yapışdır",
+      "tidy": "Səliqəyə sal",
+      "collapse": "Blokları yığ",
+      "expand": "Blokları aç",
+      "setSlot": "Dəyəri dəyiş"
+    },
+    "errors": {
+      "pluginBug": "Bu blokun içində nəsə səhv getdi.",
+      "tooDeep": "Bir-birinin içində həddən çox əməliyyat var.",
+      "tooManyThreads": "Eyni anda həddən çox dəstə işləyir.",
+      "missingPlugin": "Bu blok üçün söndürülmüş plagin lazımdır.",
+      "needsNumber": "Burada ədəd lazımdır, amma {value} gəldi.",
+      "needsText": "Burada mətn lazımdır, amma {value} gəldi.",
+      "needsYesNo": "Burada bəli və ya xeyr lazımdır, amma {value} gəldi.",
+      "runningBlock": "İşləyən bloku silmək olmaz.",
+      "tooManyEdits": "Bu proqram özündə həddən çox dəyişiklik etdi.",
+      "tooSmall": "{value} burada çox kiçikdir.",
+      "tooBig": "{value} burada çox böyükdür.",
+      "needsWhole": "Burada tam ədəd lazımdır, amma {value} gəldi.",
+      "notAllowed": "{value} buradakı seçimlərdən biri deyil.",
+      "empty": "Bu boş ola bilməz."
+    },
+    "myBlocks": {
+      "title": "Mənim bloklarım",
+      "saveTitle": "Mənim bloklarıma saxla",
+      "nameLabel": "Ad",
+      "save": "Yadda saxla",
+      "cancel": "Ləğv et",
+      "needs": "{plugin} plagini lazımdır"
+    }
+  },
+  "plugins": {
+    "search": "Plagin tap",
+    "noMatches": "Axtarışına uyğun plagin yoxdur.",
+    "reset": "Hazır dəstə qaytar",
+    "turnAllOn": "Hamısını aç",
+    "turnAllOff": "Hamısını söndür",
+    "tagNeeds": "lazımdır: {names}",
+    "tagNeededBy": "bunlara lazımdır: {names}",
+    "askTurnOn": "{plugin} üçün {names} də lazımdır. Onlar da açılsın?",
+    "askTurnOff": "{names} üçün {plugin} lazımdır. Hamısı söndürülsün?",
+    "placeholders": "Bu plaginlərin blokları sən onları yenidən açana qədər boz yer tutucular kimi görünəcək.",
+    "turnOnTitle": "Plaginlər açılsın?",
+    "turnOffTitle": "Plaginlər söndürülsün?",
+    "turnOff": "Söndür",
+    "cancel": "Ləğv et",
+    "offer": "Bu layihə {names} istifadə edir. İndi açılsın?",
+    "turnOn": "Aç",
+    "notNow": "İndi yox",
+    "openSettings": "{name} ayarları",
+    "groups": {
+      "blocks": "Bloklar",
+      "tools": "Alətlər",
+      "files": "Fayllar",
+      "app": "Tətbiq",
+      "other": "Digər"
+    }
   }
 }

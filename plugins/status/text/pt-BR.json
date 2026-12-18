@@ -1,5 +1,48 @@
 {
+  "title": "Status",
+  "description": "Uma tabela ao vivo com os valores de cada tartaruga, como o tempo e a última altura, enquanto o programa roda.",
   "status": {
-    "label": "condição"
+    "label": "status",
+    "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas."
+  },
+  "nothingRunning": "Nada está rodando. Aperte Executar para ver aqui os valores de cada tartaruga.",
+  "caption": "Os valores de cada tartaruga enquanto o programa roda",
+  "thread": "Tartaruga",
+  "time": "Tempo (s)",
+  "yes": "sim",
+  "no": "não",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Metro",
+      "key": "Tonalidade",
+      "instrument": "Instrumento",
+      "volume": "Volume",
+      "wholeNotesPlayed": "Semibreves tocadas",
+      "beat": "Batida",
+      "bar": "Compasso",
+      "lastPitch": "Última altura"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Direção"
+    }
+  },
+  "harmony": {
+    "label": "Harmonia",
+    "consonant": "consonante",
+    "dissonant": "dissonante",
+    "parallelFifths": "quintas paralelas",
+    "parallelOctaves": "oitavas paralelas",
+    "hiddenFifths": "quintas ocultas",
+    "hiddenOctaves": "oitavas ocultas"
+  },
+  "toolLine": "Veja os valores mudarem enquanto roda",
+  "play": "Executar",
+  "statusLine": {
+    "ready": "Aperte Executar para ver os valores mudarem.",
+    "running": "Rodando. Os valores se atualizam enquanto os blocos rodam.",
+    "noStart": "Nada começa ao Executar ainda. Coloque um bloco iniciar e depois aperte Executar."
   }
 }

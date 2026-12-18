@@ -8,14 +8,14 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 }
   ],
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 463 }],
   "blocks": {
     "b44": { "name": "turtle.pen-up", "next": "b41" },
     "b41": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b45" },

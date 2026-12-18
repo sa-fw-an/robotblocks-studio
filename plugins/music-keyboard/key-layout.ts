@@ -58,3 +58,17 @@ export function semitoneOfComputerKey(code: string, keys: readonly PianoKey[]): 
   }
   return undefined;
 }
+
+/** The piano keys shown with the piano keys added in the tool, low to high, each key once. */
+export function withAddedPianoKeys(
+  shown: readonly PianoKey[],
+  added: readonly ToolKey[],
+): PianoKey[] {
+  const addedKeys = added.flatMap((key) =>
+    key.kind === 'pitch' ? [pianoKeyOf(key.semitone)] : [],
+  );
+  const isShown = (key: PianoKey) => shown.some((other) => other.semitone === key.semitone);
+  return [...shown, ...addedKeys.filter((key) => !isShown(key))].toSorted(
+    (left, right) => left.semitone - right.semitone,
+  );
+}

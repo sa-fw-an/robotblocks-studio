@@ -1,0 +1,12 @@
+{
+  "title": "MusicXML hurquña",
+  "description": "Mä proyecto waqayki uka música MusicXML ukham waqaychi, MuseScore ukham notación programanakax partiturjam jist'ari.",
+  "label": "MusicXML partitura",
+  "save-musicxml": {
+    "label": "MusicXML ukham waqaychaña",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Aka sarantax jichhakam waqayki uka música MusicXML archiwur waqaychi."
+  }
+}

@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Matrice altezza-batteria",
+  "description": "Scegli il tamburo che suona ogni altezza, ascoltalo e tienilo come blocchi.",
+  "templates": {
+    "pitch-drum-matrix": "matrice altezza-batteria"
+  },
+  "pitch-drum-matrix": {
+    "label": "matrice altezza-batteria",
+    "help": "Clicca per aprire la Matrice altezza-batteria. I blocchi altezza che ha dentro sono le sue righe e i blocchi tamburo le sue colonne."
+  },
+  "play": "Suona",
+  "stop": "Ferma",
+  "makeBlocks": "Crea blocchi",
+  "clear": "Cancella",
+  "pitch": "Altezza",
+  "steps": {
+    "makeDrums": "Crea blocchi altezza-batteria"
+  },
+  "drums": {
+    "kick": "cassa",
+    "snare": "rullante",
+    "tom": "tom tom",
+    "floor-tom": "tom da terra",
+    "bass-drum": "grancassa",
+    "cup-drum": "tamburo a tazza",
+    "darbuka-drum": "tamburo darbuka",
+    "taiko": "taiko",
+    "hi-hat": "charleston",
+    "ride-bell": "campana del ride",
+    "cow-bell": "campanaccio",
+    "triangle-bell": "triangolo",
+    "finger-cymbals": "piatti da dito",
+    "chime": "carillon",
+    "gong": "gong",
+    "clang": "clangore",
+    "crash": "piatto crash",
+    "bottle": "bottiglia",
+    "clap": "battito di mani",
+    "slap": "schiaffo",
+    "splash": "spruzzo",
+    "bubbles": "bolle",
+    "raindrop": "goccia di pioggia",
+    "cat": "gatto",
+    "cricket": "grillo",
+    "dog": "cane",
+    "duck": "anatra"
+  },
+  "toolDescription": "Mescola note e tamburi su una griglia",
+  "more": "Altre azioni",
+  "emptyStatus": "Premi un quadrato per dare un tamburo a un'altezza",
+  "pairStatus": "{pitch} suona {drum}",
+  "playingStatus": "Sto suonando {pitch}",
+  "made": "Blocchi altezza-batteria creati. Annulla li toglie."
+}

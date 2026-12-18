@@ -1,1 +1,6 @@
-{}
+{
+  "title": "WAV-Export",
+  "description": "Speichert den Klang deines Programms als WAV-Datei, schneller gemacht, als es spielt.",
+  "label": "WAV-Tondatei",
+  "nothingToSave": "Dieses Projekt spielt noch keinen Ton, deshalb gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere noch einmal."
+}

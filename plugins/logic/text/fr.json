@@ -1,5 +1,7 @@
 {
   "title": "Logique",
+  "description": "Boucles, choix, actions, variables, diffusions, nombres, oui/non et affichage.",
+  "printed": "Texte affiché",
   "palettes": {
     "flow": "Flux",
     "action": "Action",
@@ -8,158 +10,543 @@
     "boolean": "Booléen",
     "extras": "Extras"
   },
+  "templates": {
+    "switch": "selon"
+  },
+  "errors": {
+    "reservedName": "'{name}' ne peut pas être utilisé comme nom de variable. Choisis-en un autre, s'il te plaît.",
+    "noVariable": "Il n'y a pas de variable appelée '{name}'.",
+    "variableNotNumber": "La variable '{name}' doit contenir un nombre pour qu'on puisse la changer.",
+    "noAction": "Il n'y a pas d'action appelée '{name}'.",
+    "twoActions": "Il y a deux actions appelées '{name}'.",
+    "noReturnValue": "L'action '{name}' n'a pas rendu de valeur.",
+    "notInAction": "Ceci ne marche que dans une action.",
+    "notInSwitch": "Ceci ne marche que dans un bloc « selon ».",
+    "noInput": "Cette action n'a pas reçu d'entrée numéro {number}.",
+    "divideByZero": "On ne peut pas diviser par zéro.",
+    "noAnswer": "Il n'y a pas de réponse pour ça.",
+    "negativeSquareRoot": "On ne peut pas prendre la racine carrée de {value}, parce que c'est moins que zéro.",
+    "notFromMinusOneToOne": "Il faut un nombre de −1 à 1, mais c'est {value}.",
+    "emptyRange": "Depuis bas et depuis haut doivent être des nombres différents.",
+    "notWhole": "Les deux nombres doivent être des nombres entiers, mais ce sont {left} et {right}."
+  },
+  "repeat": {
+    "label": "répéter",
+    "slots": {
+      "times": "fois"
+    },
+    "help": "Lance les blocs à l'intérieur encore et encore, autant de fois que tu le dis."
+  },
   "forever": {
-    "label": "toujours"
+    "label": "toujours",
+    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à l'arrêt du programme."
+  },
+  "if": {
+    "label": "si",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Lance les blocs à l'intérieur seulement si le test est oui."
   },
   "if-else": {
+    "label": "si",
+    "slots": {
+      "test": "test"
+    },
     "mouths": {
       "then": "alors",
       "else": "sinon"
-    }
+    },
+    "help": "Si le test est oui, lance les blocs dans « alors ». Sinon, lance les blocs dans « sinon »."
+  },
+  "while": {
+    "label": "tant que",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Lance les blocs à l'intérieur encore et encore, tant que le test est oui."
+  },
+  "until": {
+    "label": "jusqu'à",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à ce que le test soit oui."
+  },
+  "wait-until": {
+    "label": "attendre jusqu'à",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Attend que le test soit oui, puis continue."
   },
   "switch": {
-    "label": "switch",
+    "label": "selon",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Mets des blocs « cas » à l'intérieur. Lance le premier cas dont la valeur est la même que cette valeur."
   },
   "case": {
     "label": "cas",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Va dans « selon ». Lance les blocs à l'intérieur si cette valeur est la même que la valeur de « selon »."
   },
   "default": {
-    "label": "par défaut"
+    "label": "par défaut",
+    "help": "Doit être le dernier bloc dans « selon ». Lance les blocs à l'intérieur si aucun cas au-dessus ne correspond."
   },
   "stop": {
-    "label": "Arrêter"
+    "label": "arrêter",
+    "help": "Sort de la boucle ou de l'action où il se trouve. En dehors des deux, il arrête cette pile."
   },
   "start": {
-    "label": "commence",
+    "label": "commencer",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Les blocs à l'intérieur se lancent quand tu appuies sur Jouer."
   },
   "action": {
     "label": "action",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Un groupe de blocs avec un nom. Lance-le avec « faire » ou « calculer »."
   },
   "do": {
     "label": "faire",
     "slots": {
       "name": "nom",
       "inputs": "entrée"
-    }
+    },
+    "help": "Lance l'action qui a ce nom, et lui donne ces entrées. Sans entrées, dans une action, il transmet les entrées de cette action."
   },
   "calc": {
     "label": "calculer",
     "slots": {
       "name": "nom",
       "inputs": "entrée"
-    }
+    },
+    "help": "Lance l'action qui a ce nom, et rend la valeur qu'elle renvoie."
   },
   "input": {
     "label": "entrée",
     "slots": {
       "number": "nombre"
-    }
+    },
+    "help": "Une des entrées données à cette action : l'entrée 1 est la première."
   },
   "return": {
-    "label": "retour",
+    "label": "renvoyer",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Termine l'action et rend cette valeur à « calculer »."
   },
   "when-i-receive": {
+    "label": "quand je reçois",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Les blocs à l'intérieur se lancent chaque fois que ce nom est diffusé."
   },
   "broadcast": {
     "label": "diffuser",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Lance chaque pile « quand je reçois » qui a ce nom, puis continue tout de suite."
   },
   "broadcast-and-wait": {
+    "label": "diffuser et attendre",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Lance chaque pile « quand je reçois » qui a ce nom, et attend qu'elles aient toutes fini."
+  },
+  "listen": {
+    "label": "sur",
+    "slots": {
+      "event": "événement",
+      "action": "faire"
+    },
+    "help": "À partir de maintenant, chaque fois que ce nom est diffusé, lance l'action comme la tortue de cette pile."
   },
   "set": {
+    "label": "définir",
     "slots": {
-      "name": "nom"
-    }
+      "name": "nom",
+      "value": "à"
+    },
+    "help": "Met une valeur dans une variable."
   },
   "get": {
     "label": "boîte",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Rend la valeur d'une variable."
   },
   "change-by": {
+    "label": "changer",
     "slots": {
-      "name": "nom"
-    }
+      "name": "nom",
+      "by": "de"
+    },
+    "help": "Ajoute ce nombre au nombre d'une variable. Utilise un nombre négatif pour enlever."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Additionne deux nombres. Les fractions restent exactes. Si un des côtés est un mot, il les colle : 'pitch ' + 4 donne 'pitch 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Enlève le nombre de droite à celui de gauche. Les fractions restent exactes."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Multiplie deux nombres. Les fractions restent exactes."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Divise le nombre de gauche par celui de droite. Les fractions restent exactes."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Rend ce qui reste après avoir divisé le nombre de gauche par celui de droite."
+  },
+  "power": {
+    "label": "puissance",
+    "slots": {
+      "left": "nombre",
+      "right": "puissance"
+    },
+    "help": "Multiplie un nombre par lui-même autant de fois : 2 puissance 3 donne 8."
   },
   "sqrt": {
     "label": "racine carrée",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend le nombre qui, multiplié par lui-même, donne ce nombre."
   },
   "abs": {
     "label": "abs",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend le nombre sans son signe moins."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend le nombre avec son signe inversé : 5 devient −5."
   },
   "round-down": {
-    "label": "int",
+    "label": "arrondir vers le bas",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend le nombre entier égal ou juste en dessous de ce nombre : 2.5 devient 2."
+  },
+  "round": {
+    "label": "arrondir",
+    "slots": { "value": "nombre" },
+    "help": "Rend le nombre entier le plus proche : 2.5 devient 3 et 2.4 devient 2."
+  },
+  "round-up": {
+    "label": "arrondir vers le haut",
+    "slots": { "value": "nombre" },
+    "help": "Rend le nombre entier égal ou juste au-dessus de ce nombre : 2.5 devient 3."
+  },
+  "random": {
+    "label": "au hasard",
+    "slots": {
+      "from": "de",
+      "to": "à"
+    },
+    "help": "Rend un nombre entier choisi au hasard, du premier nombre au second."
+  },
+  "one-of": {
+    "label": "l'un de",
+    "slots": {
+      "left": "ceci",
+      "right": "cela"
+    },
+    "help": "Rend une des deux valeurs, choisie au hasard."
+  },
+  "distance": {
+    "label": "distance",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Rend la distance entre deux points."
+  },
+  "keep-between": {
+    "label": "garder entre",
+    "slots": {
+      "value": "nombre",
+      "low": "bas",
+      "high": "haut"
+    },
+    "help": "Rend le nombre, mais jamais sous bas ni au-dessus de haut : 15 gardé entre 0 et 10 donne 10. Bas et haut peuvent être dans n'importe quel ordre."
+  },
+  "blend": {
+    "label": "mélanger",
+    "slots": {
+      "from": "de",
+      "to": "à",
+      "amount": "quantité"
+    },
+    "help": "Rend un nombre situé entre le premier et le second nombre : quantité 0 donne le premier, 1 le second, 0.5 le milieu."
+  },
+  "rescale": {
+    "label": "changer d'échelle",
+    "slots": {
+      "value": "nombre",
+      "from-low": "depuis bas",
+      "from-high": "depuis haut",
+      "to-low": "vers bas",
+      "to-high": "vers haut"
+    },
+    "help": "Fait passer un nombre d'une plage à une autre : 5 est à mi-chemin de 0 à 10, donc il devient 50, à mi-chemin de 0 à 100."
+  },
+  "gcd": {
+    "label": "pgcd",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Rend le plus grand nombre entier qui divise les deux nombres : le pgcd de 12 et 18 est 6."
+  },
+  "lcm": {
+    "label": "ppcm",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Rend le plus petit nombre entier que les deux nombres divisent : le ppcm de 4 et 6 est 12."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "angle" },
+    "help": "Rend le sinus d'un angle en radians. π radians fait un demi-tour."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "angle" },
+    "help": "Rend le cosinus d'un angle en radians. π radians fait un demi-tour."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "angle" },
+    "help": "Rend la tangente d'un angle en radians. π radians fait un demi-tour."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "nombre" },
+    "help": "Rend l'angle, en radians, dont le sinus est ce nombre. Le nombre doit aller de −1 à 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "nombre" },
+    "help": "Rend l'angle, en radians, dont le cosinus est ce nombre. Le nombre doit aller de −1 à 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "nombre" },
+    "help": "Rend l'angle, en radians, dont la tangente est ce nombre."
+  },
+  "to-degrees": {
+    "label": "en degrés",
+    "slots": { "value": "angle" },
+    "help": "Change un angle en radians en degrés : π devient 180."
+  },
+  "to-radians": {
+    "label": "en radians",
+    "slots": { "value": "angle" },
+    "help": "Change un angle en degrés en radians : 180 devient π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Rend π, environ 3.14159 : le nombre de fois que la largeur d'un cercle tient sur son bord."
+  },
+  "e": {
+    "label": "e",
+    "help": "Rend le nombre e, environ 2.71828."
+  },
+  "and": {
+    "label": "et",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si les deux sont oui."
+  },
+  "or": {
+    "label": "ou",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si l'un ou les deux sont oui."
   },
   "not": {
     "label": "non",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Change oui en non, et non en oui."
+  },
+  "xor": {
+    "label": "ou exclusif",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si un seul des deux exactement est oui."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si les deux valeurs sont les mêmes."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si les deux valeurs sont différentes."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si le nombre de gauche est plus petit que celui de droite."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si le nombre de gauche est plus grand que celui de droite."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si le nombre de gauche est plus petit que celui de droite ou égal."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "gauche",
+      "right": "droite"
+    },
+    "help": "Oui si le nombre de gauche est plus grand que celui de droite ou égal."
   },
   "yes-no": {
+    "label": "oui/non",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Un oui ou un non fixe."
+  },
+  "number": {
+    "label": "nombre",
+    "slots": {
+      "value": "nombre"
+    },
+    "help": "Le nombre lui-même. Fais glisser un nombre hors d'une case pour en avoir un."
+  },
+  "fraction": {
+    "label": "fraction",
+    "slots": {
+      "value": "fraction"
+    },
+    "help": "Une fraction exacte, comme 1/4."
+  },
+  "text": {
+    "label": "texte",
+    "slots": {
+      "value": "texte"
+    },
+    "help": "Les mots eux-mêmes."
+  },
+  "wait": {
+    "label": "attendre",
+    "slots": {
+      "seconds": "secondes"
+    },
+    "help": "Attend ce nombre de secondes, puis continue."
   },
   "print": {
-    "label": "imprimer",
+    "label": "afficher",
     "slots": {
-      "value": "valor"
-    }
+      "value": "valeur"
+    },
+    "help": "Affiche une valeur dans la barre d'état."
   },
   "comment": {
     "label": "commentaire",
     "slots": {
       "text": "texte"
-    }
+    },
+    "help": "Une note pour les personnes qui lisent ton programme. Elle ne fait rien quand il tourne."
+  },
+  "breakpoint": {
+    "label": "point d'arrêt",
+    "help": "Met tout le programme en pause ici, pour que tu puisses regarder autour. Appuie sur Reprendre ou Pas à pas pour continuer."
   },
   "as-fraction": {
+    "label": "en fraction",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend le nombre sous forme de fraction : 0.5 devient 1/2."
   },
   "to-letter": {
-    "label": "en ASCII",
+    "label": "en lettre",
     "slots": {
       "value": "nombre"
-    }
+    },
+    "help": "Rend la lettre qui a ce numéro : 65 donne A, 97 donne a."
   }
 }

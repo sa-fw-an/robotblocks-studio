@@ -27,6 +27,17 @@ export async function makeSaveFile(
   return writeSaveFile({ projectText, assetFiles: await readAssetFiles(database, assets) });
 }
 
+/** The device file a project was opened from or saved to. Read back from browser storage, so it is checked. */
+export async function fileHandleOf(database: Database, id: string) {
+  const handle = await database.read('fileHandles', id);
+  return handle instanceof FileSystemFileHandle ? handle : undefined;
+}
+
+/** Keeps the device file a project was opened from or saved to, so Save can write back to it. */
+export function keepFileHandle(database: Database, id: string, handle: FileSystemFileHandle) {
+  return database.write([{ store: 'fileHandles', key: id, value: handle }]);
+}
+
 // Keep both gives the new copy a new id, so opening a friend's copy never overwrites your own.
 export async function settleSameProject(
   database: Database,

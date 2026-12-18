@@ -1,5 +1,36 @@
 {
+  "title": "Metro",
+  "description": "Scegli i battiti in una battuta e quali sono forti, ascoltali e tienili come blocchi.",
+  "templates": {
+    "meter": "metro"
+  },
   "meter": {
-    "label": "metro"
+    "label": "metro",
+    "help": "Clicca per aprire lo strumento Metro. Metti dentro un blocco imposta metro per partire dal suo metro."
+  },
+  "play": "Suona",
+  "stop": "Ferma",
+  "makeBlocks": "Crea blocchi",
+  "beats": "Battiti in una battuta",
+  "beatValue": "Valore del battito",
+  "beatValueTop": "Valore del battito, numero sopra",
+  "beatValueBottom": "Valore del battito, numero sotto",
+  "over": "/",
+  "hint": "Premi un battito per renderlo forte o debole. I battiti forti suonano più acuti.",
+  "strongBeats": "Battiti forti",
+  "beat": "Battito {number}",
+  "toolLine": "Scegli i battiti in ogni battuta",
+  "commonBeatValues": "Valori del battito comuni",
+  "strong": "forte",
+  "weak": "debole",
+  "status": {
+    "strong": "{sign}: battiti forti {beats}",
+    "noStrong": "{sign}: nessun battito forte",
+    "made": "Blocchi del metro creati. Annulla li toglie."
+  },
+  "more": "Altre azioni",
+  "reset": "Torna al metro del blocco dello strumento",
+  "steps": {
+    "makeMeter": "Crea blocchi del metro"
   }
 }

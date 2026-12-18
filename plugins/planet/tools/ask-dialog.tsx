@@ -4,7 +4,7 @@ import type { DialogButton, PluginApi } from '@rbs/plugin-api';
 
 type AskDialogProps = {
   api: PluginApi;
-  // A text key under which `title`, `body`, `confirm` and `cancel` are found, like `reportDialog`.
+  // A text key under which `title`, `body`, `confirm` and `cancel` are found, like `clearDialog`.
   words: string;
   // Each `{name}` in the body is filled in, like `{title}`.
   fill: Readonly<Record<string, string>>;
@@ -14,7 +14,7 @@ type AskDialogProps = {
   other?: () => void;
 };
 
-/** Asks before something that can't be undone, like Report or Delete, naming the project. Cancel takes the focus. */
+/** Asks before something that changes the open project or goes to others, like going back or offering changes. Cancel takes the focus. */
 export function AskDialog({ api, words, fill, confirm, cancel, other }: AskDialogProps): ReactNode {
   const find = (key: string) => api.text.find(`${words}.${key}`);
   let body = find('body');

@@ -11,7 +11,7 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Flow | `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `wait-until`, `switch`, `case`, `default`, `stop` |
 | Action | `start`, `action`, `do`, `calc`, `input`, `return`, `when-i-receive`, `broadcast`, `broadcast-and-wait` |
 | Boxes | `set`, `get`, `change-by` |
-| Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `random`, `one-of`, `distance`, `keep-between`, `blend`, `rescale`, `gcd`, `lcm` |
+| Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `round`, `round-up`, `random`, `one-of`, `distance`, `keep-between`, `blend`, `rescale`, `gcd`, `lcm`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `to-degrees`, `to-radians`, `pi`, `e` |
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
@@ -38,6 +38,11 @@ deep stops that thread with an error.
 `forever`, `while` and `until` are paced: a pass of the mouth that took no run time waits one
 frame (1/60 s) before the next, so a game or animation without a `wait` shows each move. `repeat`
 is not paced, so a drawing made in a `repeat` still appears at once.
+
+`round` takes a half away from zero, so 2.5 becomes 3 and -2.5 becomes -3. `sin`, `cos` and `tan`
+take their angle in radians, and `asin`, `acos` and `atan` give one back in radians: π radians is
+half a turn. `to-degrees` and `to-radians` turn one into the other. `asin` and `acos` turn the
+block red for a number outside −1 to 1.
 
 `random` and `keep-between` work with their two numbers either way round, so `keep-between 15`
 with low 10 and high 0 still gives 10.
@@ -66,7 +71,7 @@ Nothing.
 
 ## Messages it sends
 
-- `logic.printed` (`{ text, thread }`): the `print` block ran. `thread` is the thread's id.
+- `logic.printed` (`{ text, thread, block }`): the `print` block ran. `thread` is the thread's id, `block` the print block's, so the Code tool can show its line.
 - `logic.passStarted` (`{ thread, block, pass }`): a pass of a `repeat`, `forever`, `while` or
   `until` block begins. `block` is the loop block, `pass` counts from 1.
 - `logic.loopEnded` (`{ thread, block }`): that loop block finished, after its last pass, a

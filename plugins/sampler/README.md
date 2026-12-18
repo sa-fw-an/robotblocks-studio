@@ -32,10 +32,13 @@ plays it at any pitch.
 
 ## The Sampler tool
 
-Opened by clicking a `sampler` block, or from Settings › Project › Tools… (then it edits the first
-`sampler` block, or offers to add one). It shows the name, the sound file with an Upload button,
-the pitch and octave, and two buttons: Play the sound (the sample at its own pitch, so as
-recorded) and Play the pitch (a plain sine tone at that pitch, to tune the sample by ear).
+Opened by clicking a `sampler` block, or from the tools list (then it edits the first
+`sampler` block, or offers to add one). It follows the tool recipe: **Play the sound** (the sample at
+its own pitch, so as recorded) first, then **Record** and **Stop**. Below are three cards: the
+sound (its name, its file with an Upload button, and its waveform), the pitch it was recorded at
+with **Play the pitch** (a plain sine tone at that pitch, to tune the sample by ear), and the
+tuner. The status line names the instrument, or says what recording is doing. Right after
+**Add a sampler block** it says the block is made and that Undo takes it back, until you record.
 
 - Uploading keeps the file with `api.assets.store`, then one edit step adds it to the project's
   assets (if it isn't there yet) and points the `file` slot at it. A file the store refuses
@@ -43,16 +46,21 @@ recorded) and Play the pitch (a plain sine tone at that pitch, to tune the sampl
 - Every change is one edit step with `source: 'tool'`. The name is written when typing is done.
 - Record and Stop record from the microphone with `sound.mic`. Stop keeps the clip
   in the asset store and makes it the sample's sound in one edit step.
+- The waveform is drawn from the sound file: the browser decodes it, and each of 120 bars is as
+  tall as the loudest moment in its part (`sample-peaks.ts`).
 - The Tuner part has a tuner and a cents slider. It finds the pitch of the sample's sound with the `sound.pitch` service
   and shows it, after the cents, against the sample's note: a needle from 50 cents flat to 50
   cents sharp, and words like "It sounds like A4 (440.0 Hz), +900 cents from C4". The tuner
   reads the sound file itself, so it needs no microphone.
+- **Tune with the microphone** listens with `sound.mic` and shows a second needle for what it
+  hears now, against the sample's note, like "You sound like A4, +8 cents from A4". Quiet sounds
+  are left out. Pressing it again, or closing the tool, lets go of the microphone.
 - The cents slider moves the needle while it drags and saves into the `cents` slot once, when it
   stops. Reset puts it back to 0.
 
 ## Needs
 
-- `tools`: the Tools palette for the `sampler` block.
+- `tools`: the Tool blocks palette for the `sampler` block.
 - `music`: the Tone palette for `sample-instrument`, and `set instrument`.
 - `sound`: plays the samples, records from the microphone (`sound.mic`) and finds a sound's pitch
   (`sound.pitch`).

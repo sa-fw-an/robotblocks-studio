@@ -1,5 +1,48 @@
 {
+  "title": "État",
+  "description": "Un tableau en direct des valeurs de chaque tortue, comme son tempo et sa dernière hauteur, pendant que le programme tourne.",
   "status": {
-    "label": "statut"
+    "label": "état",
+    "help": "Clique pour ouvrir l'outil État : un tableau en direct des valeurs de chaque tortue pendant que le programme tourne. Mets des blocs afficher à l'intérieur, chacun avec une valeur comme x ou une variable, pour choisir les colonnes."
+  },
+  "nothingRunning": "Rien ne tourne. Appuie sur Jouer pour voir ici les valeurs de chaque tortue.",
+  "caption": "Les valeurs de chaque tortue pendant que le programme tourne",
+  "thread": "Tortue",
+  "time": "Temps (s)",
+  "yes": "oui",
+  "no": "non",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Métrique",
+      "key": "Tonalité",
+      "instrument": "Instrument",
+      "volume": "Volume",
+      "wholeNotesPlayed": "Rondes jouées",
+      "beat": "Battement",
+      "bar": "Mesure",
+      "lastPitch": "Dernière hauteur"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Cap"
+    }
+  },
+  "harmony": {
+    "label": "Harmonie",
+    "consonant": "consonant",
+    "dissonant": "dissonant",
+    "parallelFifths": "quintes parallèles",
+    "parallelOctaves": "octaves parallèles",
+    "hiddenFifths": "quintes cachées",
+    "hiddenOctaves": "octaves cachées"
+  },
+  "toolLine": "Regarde les valeurs changer pendant que ça tourne",
+  "play": "Jouer",
+  "statusLine": {
+    "ready": "Appuie sur Jouer pour voir les valeurs changer.",
+    "running": "En cours. Les valeurs changent pendant que les blocs tournent.",
+    "noStart": "Rien ne commence encore avec Jouer. Ajoute un bloc commencer, puis appuie sur Jouer."
   }
 }

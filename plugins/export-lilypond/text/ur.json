@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond برآمد",
+  "description": "پروجیکٹ جو موسیقی بجاتا ہے اسے LilyPond فائل کے طور پر محفوظ کرتا ہے، جسے LilyPond چھپی ہوئی شیٹ میوزک میں بدلتا ہے۔",
+  "label": "LilyPond شیٹ میوزک",
+  "settings": {
+    "title": {
+      "label": "سرگم کا عنوان (خالی: پروجیکٹ کا عنوان)"
+    },
+    "fileName": {
+      "label": "فائل کا نام (خالی: پروجیکٹ کا عنوان)"
+    },
+    "author": {
+      "label": "مصنف، موسیقار کے طور پر لکھا جاتا ہے"
+    },
+    "includesMidi": {
+      "label": "ایک MIDI فائل بھی بناؤ"
+    },
+    "includesTablature": {
+      "label": "گٹار ٹیبلیچر شامل کرو"
+    },
+    "dedication": {
+      "label": "انتساب"
+    },
+    "copyright": {
+      "label": "کاپی رائٹ"
+    },
+    "tagline": {
+      "label": "نیچے کی سطر (خالی: معمول والی)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond کے طور پر محفوظ کریں",
+    "slots": {
+      "file": "فائل"
+    },
+    "help": "اس چلانے میں اب تک بجنے والی موسیقی کو LilyPond فائل کے طور پر محفوظ کرتا ہے۔"
+  }
+}

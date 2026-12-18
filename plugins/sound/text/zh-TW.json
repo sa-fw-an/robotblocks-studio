@@ -1,13 +1,31 @@
 {
+  "title": "聲音",
+  "description": "樂器和合成器，在精準的時間演奏，和程式保持同步。",
+  "hint": "聲音",
+  "hints": {
+    "loading": "正在載入聲音…",
+    "tapToTurnOn": "點一下打開聲音",
+    "pausedByDevice": "聲音被暫停了。點一下重新打開。"
+  },
   "picker": {
     "label": "樂器",
+    "families": "樂器種類",
     "instruments": "樂器"
+  },
+  "families": {
+    "keys": "鍵盤樂器",
+    "bowed": "弓弦樂器",
+    "plucked": "撥弦樂器",
+    "wind": "管樂器",
+    "percussion": "打擊樂器",
+    "electronic": "電子樂器",
+    "more": "更多"
   },
   "instruments": {
     "electronic-synth": "電子合成器",
     "piano": "鋼琴",
-    "harmonium": "風琴",
-    "celeste": "賽萊斯特",
+    "harmonium": "簧風琴",
+    "celeste": "鋼片琴",
     "violin": "小提琴",
     "viola": "中提琴",
     "cello": "大提琴",
@@ -15,28 +33,28 @@
     "guitar": "吉他",
     "acoustic-guitar": "原聲吉他",
     "electric-guitar": "電吉他",
-    "bass": "低音",
+    "bass": "貝斯",
     "banjo": "班卓琴",
     "mandolin": "曼陀林",
     "sitar": "西塔琴",
-    "koto": "琴",
+    "koto": "日本箏",
     "dulcimer": "洋琴",
     "flute": "長笛",
     "clarinet": "單簧管",
     "saxophone": "薩克斯風",
     "oboe": "雙簧管",
-    "bassoon": "到低音",
-    "trumpet": "喇叭",
+    "bassoon": "低音管",
+    "trumpet": "小號",
     "trombone": "長號",
     "tuba": "大號",
     "xylophone": "木琴",
     "vibraphone": "電顫琴",
-    "sine": "正弦",
-    "square": "方塊",
-    "triangle": "三角形",
-    "sawtooth": "鋸齒狀",
-    "am": "AM合成器",
-    "fm": "調頻合成器",
-    "duo": "二重奏合成器"
+    "sine": "正弦波",
+    "square": "方波",
+    "triangle": "三角波",
+    "sawtooth": "鋸齒波",
+    "am": "AM 合成器",
+    "fm": "FM 合成器",
+    "duo": "雙音合成器"
   }
 }

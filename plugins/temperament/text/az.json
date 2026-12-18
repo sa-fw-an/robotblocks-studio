@@ -1,5 +1,108 @@
 {
+  "title": "Temperasiya",
+  "description": "Kökləmə sisteminin hər pilləsini nisbəti və sentləri ilə gör və dinlə, onu temperasiyanı təyin et bloku kimi saxla.",
+  "templates": {
+    "temperament": "temperasiya"
+  },
   "temperament": {
-    "label": "temperasiya"
+    "label": "temperasiya",
+    "help": "Temperasiya alətini açmaq üçün kliklə. Onun kökləməsindən başlamaq üçün içinə temperasiyanı təyin et bloku qoy."
+  },
+  "tuning": "Temperasiya",
+  "base": "Əsas səs",
+  "playAll": "Hamısını səsləndir",
+  "stop": "Dayandır",
+  "makeBlocks": "Blok yarat",
+  "editAsCustom": "Fərdi kimi redaktə et",
+  "addStep": "Pillə əlavə et",
+  "removeStep": "Pilləni çıxar",
+  "ratioOf": "{number}-ci pillənin nisbəti",
+  "centsOf": "{number}-ci pillənin sentləri",
+  "refused": "Bu uyğun gəlmir: hər pillə əvvəlkindən yüksək və temperasiyanın təkrarlandığı oktavadan aşağı olmalıdır.",
+  "circle": "Temperasiyanın hər pilləsi bərabər yarımtonlar dairəsində",
+  "playStep": "{number}-ci pilləni səsləndir",
+  "table": {
+    "step": "Pillə",
+    "ratio": "Nisbət",
+    "cents": "Sent",
+    "hertz": "Hers",
+    "nearest": "Ən yaxın bərabər yarımton, sent fərqi"
+  },
+  "temperaments": {
+    "equal": "bərabər (12 pillə)",
+    "just": "xalis kökləmə",
+    "pythagorean": "Pifaqor",
+    "meantone": "orta ton (dörddəbir komma, 12 pillə)",
+    "equal-5": "bərabər (5 pillə)",
+    "equal-7": "bərabər (7 pillə)",
+    "equal-17": "bərabər (17 pillə)",
+    "equal-19": "bərabər (19 pillə)",
+    "equal-31": "bərabər (31 pillə)",
+    "meantone-third": "orta ton (1/3 komma, 19 pillə)",
+    "meantone-quarter": "orta ton (1/4 komma, 21 pillə)",
+    "custom": "fərdi"
+  },
+  "steps": {
+    "makeTemperament": "Temperasiya bloku yarat",
+    "copyToCustom": "Fərdi temperasiyaya köçür",
+    "changeStep": "Fərdi temperasiyanın pilləsini dəyiş",
+    "addStep": "Fərdi temperasiyaya pillə əlavə et",
+    "removeStep": "Fərdi temperasiyadan pilləni çıxar",
+    "divideEqually": "Fərdi temperasiyanı bərabər pillələrə böl",
+    "changeOctave": "Fərdi temperasiyanın oktavasını dəyiş",
+    "loadScala": "Fərdi temperasiyaya .scl faylı yüklə",
+    "stackRatio": "Fərdi temperasiyada nisbəti üst-üstə qoy",
+    "newTemperament": "Yeni temperasiya yarat",
+    "renameTemperament": "Temperasiyanın adını dəyiş",
+    "applyPreview": "Əvvəlcə dinlənilən dəyişiklikləri tətbiq et"
+  },
+  "saveScala": ".scl faylı kimi yadda saxla",
+  "equalDivision": "Bərabər bölgülər",
+  "fromStep": "Bu pillədən",
+  "toStep": "bu pilləyədək",
+  "divisions": "Bölgülər",
+  "divide": "Böl",
+  "octaveSpace": "Oktava aralığı",
+  "changeOctave": "Oktavanı dəyiş",
+  "scalaProblems": {
+    "empty": "Bu .scl faylı boşdur: onda nə təsvir, nə də səslərin sayı var.",
+    "badCount": "Bu .scl faylında təsvirdən sonra 1-dən 500-ə qədər səslərin sayı yoxdur.",
+    "wrongCount": "Bu .scl faylında {expected} səs olduğu yazılıb, amma onda {found} səs var.",
+    "badPitch": "Bu .scl faylında səs olmayan sətir var: “{line}”. Səs 701.955 kimi sent və ya 3/2 kimi nisbətdir.",
+    "notRising": "Bu .scl faylındakı hər səs əvvəlkindən yüksək olmalıdır.",
+    "unreadable": "Bu faylı oxumaq olmadı.",
+    "badJson": "Bu .json faylını oxumaq olmur: ona səslərin sayı və 1-dən oktavaya qədər nisbətləri lazımdır.",
+    "wrongType": ".scl və ya .json faylı seç."
+  },
+  "toolDescription": "Notaların necə köklənməsini dəyiş",
+  "more": "Başqa əməliyyatlar",
+  "customHeading": "Fərdi temperasiyanı dəyiş",
+  "status": "{temperament}: {base} səsindən {count} pillə, {hertz} Hs",
+  "made": "Temperasiya bloku yaradıldı. Geri al onu geri qaytarır.",
+  "importFile": ".scl və ya .json faylı idxal et",
+  "saveJson": ".json faylı kimi yadda saxla",
+  "moveStep": "Dairədə {number}-ci pillənin sentləri",
+  "stackRatio": "Təkrarlanan nisbət",
+  "ratio": "Nisbət",
+  "times": "Dəfə",
+  "stack": "Təkrarla",
+  "cancel": "Ləğv et",
+  "temperamentName": "Ad",
+  "nameRefused": "Bu adı istifadə etmək olmaz: boş olmayan, artıq götürülməmiş və hazır temperasiyalardan biri olmayan ad seç.",
+  "namedHeading": "{name} dəyiş",
+  "newTemperament": {
+    "action": "Yeni temperasiya…",
+    "title": "Yeni temperasiya",
+    "confirm": "Yarat"
+  },
+  "renameTemperament": {
+    "action": "Adını dəyiş…",
+    "title": "Temperasiyanın adını dəyiş",
+    "confirm": "Adını dəyiş"
+  },
+  "preview": {
+    "switch": "Dəyişiklikləri tətbiq etməzdən əvvəl dinlə",
+    "notApplied": "Hələ tətbiq edilməyib",
+    "apply": "Tətbiq et"
   }
 }

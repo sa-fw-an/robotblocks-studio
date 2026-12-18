@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp } from './app-page';
+import { openFile } from './open-project-page';
 
 const TURTLES = 50;
 // 50 turtles of 300 moves is 45,050 blocks, under the 50,000 a project may hold, and runs 5 seconds.

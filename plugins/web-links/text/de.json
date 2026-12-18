@@ -1,0 +1,47 @@
+{
+  "title": "Weblinks",
+  "description": "Öffnet andere Projekte per Link, nimmt eine Zahl von der Seite, die die App geöffnet hat, und schickt ihr ein Ergebnis zurück.",
+  "palettes": {
+    "links": "Links"
+  },
+  "return-to-url": {
+    "label": "zurück an URL",
+    "slots": {
+      "value": "Wert"
+    },
+    "help": "Schickt einen Wert an die Seite, die diese App geöffnet hat, an die Adresse, die ihr Link als outurl angab."
+  },
+  "link-input": {
+    "label": "Link-Eingabe",
+    "help": "Gibt die Zahl von der Seite, die diese App geöffnet hat, von der Adresse, die ihr Link als inurl angab."
+  },
+  "open-project": {
+    "label": "Projekt öffnen",
+    "slots": {
+      "address": "Adresse"
+    },
+    "help": "Öffnet ein Projekt dieser App in einem neuen Tab, wie /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "Palette öffnen",
+    "slots": {
+      "palette": "Palette"
+    },
+    "help": "Öffnet eine Blockpalette in der Seitenleiste über ihren Namen, wie rhythm oder flow."
+  },
+  "errors": {
+    "noReturnAddress": "Diese App wurde nicht mit einem Link geöffnet, der ein Ergebnis zurücknimmt (outurl), auf dieser Seite.",
+    "noLinkInput": "Diese App wurde nicht mit einem Link geöffnet, der eine Zahl gibt (inurl).",
+    "otherSite": "Nur Seiten dieser App können sich öffnen. Versuch eine Adresse wie /?id=rain-song.",
+    "unknownPalette": "Hier gibt es keine Palette namens {name}. Versuch einen Namen wie rhythm oder flow."
+  },
+  "problems": {
+    "inputUnread": "Die Zahl aus dem Link ließ sich nicht lesen. Das Projekt öffnet sich ohne sie.",
+    "returnFailed": "Das Ergebnis ließ sich nicht zurückschicken. Die Seite, die diese App geöffnet hat, antwortet nicht.",
+    "tabBlocked": "Der Browser hat einen neuen Tab gestoppt. Drück Öffnen, um das Projekt zu öffnen."
+  },
+  "done": {
+    "returned": "Ergebnis zurückgeschickt."
+  },
+  "open": "Öffnen"
+}

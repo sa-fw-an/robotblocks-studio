@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC-Export",
+  "description": "Speichert die Musik, die ein Projekt spielt, als ABC, eine kurze Textform von Noten, die viele Webseiten zeigen und spielen können.",
+  "label": "ABC-Noten",
+  "save-abc": {
+    "label": "als ABC speichern",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als ABC-Datei."
+  }
+}

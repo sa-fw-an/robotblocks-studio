@@ -1,24 +1,59 @@
 {
   "title": "Programma",
+  "description": "Blocchi che creano, collegano, eseguono, spostano ed eliminano altri blocchi mentre il programma è in esecuzione.",
   "palettes": {
     "program": "Programma"
   },
+  "errors": {
+    "noBlock": "Non c'è nessun blocco con l'id '{block}'.",
+    "unknownBlock": "Crea blocco non conosce '{name}'. Usa note, tempo, silence, start, o il nome completo di un blocco come turtle.forward.",
+    "notLoose": "Il blocco '{block}' deve stare in cima alla sua pila.",
+    "insideItself": "Una pila non può essere collegata dentro se stessa.",
+    "placeTaken": "Il blocco '{block}' ha già un blocco lì.",
+    "pluggedBlock": "Il blocco '{block}' è inserito in uno spazio, quindi non si può eliminare da solo."
+  },
   "make-block": {
-    "label": "fare blocco",
+    "label": "crea blocco",
     "slots": {
       "name": "nome",
       "inputs": "ingresso"
-    }
+    },
+    "help": "Crea un nuovo blocco e ti restituisce il suo id. Prova note con un'altezza, un'ottava e un valore di nota, come sol, 4, 4."
   },
   "connect-block": {
+    "label": "collega blocchi",
+    "slots": {
+      "parent": "genitore",
+      "place": "posto",
+      "child": "figlio"
+    },
     "options": {
-      "next": "sotto"
-    }
+      "next": "sotto",
+      "do": "dentro"
+    },
+    "help": "Attacca la pila con l'id del figlio sotto il blocco genitore, o dentro di esso."
+  },
+  "run-block": {
+    "label": "esegui blocco",
+    "slots": {
+      "block": "blocco"
+    },
+    "help": "Esegue il blocco con questo id e i blocchi sotto di lui. Un blocco inizio avvia la sua pila."
   },
   "move-block": {
+    "label": "sposta blocco",
     "slots": {
+      "block": "blocco",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Sposta la pila con questo id a x e y nello spazio di lavoro."
+  },
+  "delete-block": {
+    "label": "elimina blocco",
+    "slots": {
+      "block": "blocco"
+    },
+    "help": "Elimina il blocco con questo id, e ogni blocco sotto e dentro di lui."
   }
 }

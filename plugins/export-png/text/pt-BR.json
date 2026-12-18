@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Exportar PNG",
+  "description": "Salva uma imagem do palco como arquivo PNG, do jeito que o palco mostra no fim da execução.",
+  "label": "Imagem do palco (PNG)",
+  "labelNow": "Imagem do palco como está agora (PNG)"
+}

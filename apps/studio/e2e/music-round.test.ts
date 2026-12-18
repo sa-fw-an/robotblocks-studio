@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { isEveryLoadedFileKept, openApp } from './app-page';
+import { closeHome, openApp } from './app-page';
+import { isEveryLoadedFileKept } from './offline-page';
 import {
   countDrawnPixels,
   openTestProject,
@@ -129,6 +130,7 @@ test('offline after the first visit: reload and play the round again', async ({
 
   await context.setOffline(true);
   await page.reload();
+  await closeHome(page);
   const recording = await playRound(page);
 
   expect(recording.noteStarts).toHaveLength(NOTES_IN_ROUND);

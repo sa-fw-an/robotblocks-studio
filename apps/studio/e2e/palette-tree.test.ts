@@ -1,14 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import {
-  chooseLanguage,
-  middleOf,
-  mouseDrag,
-  openApp,
-  paletteTree,
-  touchDrag,
-  touchSwipe,
-} from './app-page';
+import { closeHome, openApp } from './app-page';
+import { chooseLanguage } from './settings-page';
+import { paletteRows, paletteTree } from './palette-page';
+import { middleOf, mouseDrag, touchDrag, touchSwipe } from './pointer-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -115,12 +110,12 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
   });
 });
 
-test.describe('laptop, 1280 × 800, the palette bar’s top', () => {
+test.describe('laptop, 1280 × 800, the side panel’s top', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test('the header’s palette icon lines up with the search box under it', async ({ page }) => {
     await openApp(page);
-    const bar = page.getByRole('region', { name: 'Palettes' });
+    const bar = page.getByRole('region', { name: 'Side panel' });
 
     const icon = await bar.locator('.rbs-card-header > .rbs-icon-palettes').boundingBox();
     const searchBox = await bar.getByRole('searchbox').boundingBox();
@@ -131,29 +126,25 @@ test.describe('laptop, 1280 × 800, the palette bar’s top', () => {
 test.describe('laptop, 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('the hide button folds the palette bar into a header bar in the workspace corner and back', async ({
+  test('the hide button slides the side panel away, and the rail’s button brings it back', async ({
     page,
   }) => {
     await openApp(page);
-    const bar = page.getByRole('region', { name: 'Palettes' });
-    const workspaceSpace = page.locator('#rbs-workspace');
+    const bar = page.getByRole('region', { name: 'Side panel' });
+    const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
 
-    await bar.getByRole('button', { name: 'Hide the palettes' }).click();
+    await bar.getByRole('button', { name: 'Hide the side panel' }).click();
     await expect(paletteTree(page)).toBeHidden();
-    const folded = await workspaceSpace.locator('.rbs-palette-card').boundingBox();
-    const workspaceBox = await workspaceSpace.boundingBox();
-    expect((folded?.x ?? 0) - (workspaceBox?.x ?? 0)).toBeLessThan(24);
-    expect(folded?.height ?? 0).toBeLessThan(60);
 
-    await workspaceSpace.getByRole('button', { name: 'Show the palettes' }).click();
+    await rail.getByRole('button', { name: 'Show the side panel' }).click();
     await expect(paletteTree(page)).toBeVisible();
   });
 
-  test('dragging the palette bar’s edge widens it, and the width is kept after a reload', async ({
+  test('dragging the side panel’s edge widens it, and the width is kept after a reload', async ({
     page,
   }) => {
     await openApp(page);
-    const bar = page.getByRole('region', { name: 'Palettes' });
+    const bar = page.getByRole('region', { name: 'Side panel' });
     const edge = page.getByRole('separator', { name: 'Palette bar width' });
     const wider = String(Number(await edge.getAttribute('aria-valuenow')) + 80);
     const from = await middleOf(edge);
@@ -164,22 +155,29 @@ test.describe('laptop, 1280 × 800', () => {
     await expect.poll(() => storedSetting(page, 'app.paletteBarWidth')).toBe(Number(wider));
 
     await page.reload();
+    await closeHome(page);
     await expect(bar).toHaveCSS('width', `${wider}px`);
   });
 });
 
-test.describe('laptop, 1280 × 800, hiding the palette bar', () => {
+test.describe('laptop, 1280 × 800, hiding the side panel', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('hidden, the palette bar gives all its room to the workspace', async ({ page }) => {
+  test('hidden, the side panel gives all its room to the workspace, beside the rail', async ({
+    page,
+  }) => {
     await openApp(page);
     const workspaceSpace = page.locator('#rbs-workspace');
+    const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
     const openWidth = (await workspaceSpace.boundingBox())?.width ?? 0;
 
     await page.keyboard.press('ControlOrMeta+b');
     await expect(paletteTree(page)).toBeHidden();
 
-    await expect.poll(async () => (await workspaceSpace.boundingBox())?.x).toBe(0);
+    const railBox = await rail.boundingBox();
+    await expect
+      .poll(async () => (await workspaceSpace.boundingBox())?.x)
+      .toBe((railBox?.x ?? 0) + (railBox?.width ?? 0));
     expect((await workspaceSpace.boundingBox())?.width ?? 0).toBeGreaterThan(openWidth + 200);
   });
 });
@@ -193,7 +191,7 @@ test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', (
     await openApp(page);
     await page.getByRole('separator', { name: 'Palette bar width' }).focus();
     for (let press = 0; press < 6; press += 1) await page.keyboard.press('ArrowLeft');
-    const rows = paletteTree(page).getByRole('treeitem', { level: 2 });
+    const rows = paletteRows(page);
 
     const heights = await rows.evaluateAll((elements) => elements.map((row) => row.clientHeight));
     expect(new Set(heights).size).toBe(1);
@@ -257,13 +255,11 @@ test.describe('laptop, 1280 × 800, right to left and the tree button', () => {
   }) => {
     await openApp(page);
 
-    await page.getByRole('button', { name: 'Expand all' }).click();
-    await expect(
-      paletteTree(page).getByRole('treeitem', { level: 2, expanded: false }),
-    ).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Expand all' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Open every palette' }).click();
+    await expect(paletteRows(page).and(page.locator('[aria-expanded="false"]'))).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Open every palette' })).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Collapse all' }).click();
+    await page.getByRole('button', { name: 'Close every palette' }).click();
     await expect(paletteTree(page).getByRole('treeitem', { level: 2 })).toHaveCount(0);
   });
 });
@@ -271,7 +267,7 @@ test.describe('laptop, 1280 × 800, right to left and the tree button', () => {
 test.describe('tablet with touch, 1024 × 768', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
-  test('a finger drags the palette bar’s edge too', async ({ page }) => {
+  test('a finger drags the side panel’s edge too', async ({ page }) => {
     await openApp(page);
     const edge = page.getByRole('separator', { name: 'Palette bar width' });
     const from = await middleOf(edge);
@@ -318,8 +314,8 @@ test.describe('phone, 390 × 844, scrolling the palette drawer', () => {
   }) => {
     await openApp(page);
     await showPalettes(page, true);
-    await page.getByRole('button', { name: 'Expand all' }).tap();
-    const heading = paletteTree(page).getByRole('treeitem', { level: 1 }).nth(1);
+    await page.getByRole('button', { name: 'Open every palette' }).tap();
+    const heading = paletteTree(page).getByRole('treeitem', { name: 'Turtle', exact: true });
     await heading.scrollIntoViewIfNeeded();
     const scrolledBefore = await drawerScroll(page);
 

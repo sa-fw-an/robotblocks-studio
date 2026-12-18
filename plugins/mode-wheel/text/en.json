@@ -1,6 +1,6 @@
 {
   "title": "Mode wheel",
-  "description": "A wheel of the 12 steps of the octave: make your own mode, hear it, and keep it as a define mode block.",
+  "description": "A wheel of the steps of the octave, 12 or any number from 5 to 55: make your own mode, hear it, and keep it as a define mode block.",
   "templates": {
     "mode-wheel": "mode wheel"
   },
@@ -69,5 +69,35 @@
     "fibonacci": "fibonacci",
     "custom": "custom"
   },
-  "loadMode": "Load a mode"
+  "loadMode": "Load a mode",
+  "toolDescription": "Pick a scale and hear it",
+  "more": "More actions",
+  "mode": "Mode",
+  "changeIt": "Change it",
+  "hint": "Click a step on the wheel to add it or take it away. Do always stays.",
+  "status": "{mode}: {count} notes, steps {gaps}",
+  "made": "Made the mode blocks. Undo takes them back.",
+  "exportScala": "Save as .scl file",
+  "exportJson": "Save as .json file",
+  "importMode": "Import a .scl or .json file",
+  "fileProblems": {
+    "badScala": "That .scl file can’t be read: it needs a name, a count, then one pitch a line.",
+    "badJson": "That .json file can’t be read: it needs a pattern of steps, like [2, 2, 1, 2, 2, 2, 1].",
+    "notEqual": "That mode doesn’t fit an octave of 5 to 55 equal steps, so the wheel can’t show it. For a tuning made of ratios, use the Temperament tool.",
+    "wrongType": "Pick a .scl or .json file.",
+    "unreadable": "That file could not be read."
+  },
+  "stepsPerOctave": "Steps to the octave",
+  "stepCount": "{count} equal steps",
+  "blocksToo": "Hear, share and make blocks",
+  "hearOnly": "Hear and share",
+  "noTemperament": "Make blocks works with {counts} equal steps, the equal temperaments music plays in. You can still hear, export and import this mode.",
+  "ratioTunings": "Tunings made of ratios",
+  "tunings": {
+    "just": "Just intonation",
+    "pythagorean": "Pythagorean",
+    "meantone": "Meantone (12 notes)",
+    "meantone-third": "1/3-comma meantone (19 notes)",
+    "meantone-quarter": "1/4-comma meantone (21 notes)"
+  }
 }

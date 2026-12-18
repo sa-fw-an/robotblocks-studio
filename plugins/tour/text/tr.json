@@ -1,78 +1,220 @@
 {
-  "start": "bir tur atın",
+  "title": "Rehberli tur",
+  "description": "İlk ziyaretin için slaytlardan oluşan bir hoş geldin turu ve pencerede kısa bir gösterme turu; istediğin zaman yeniden.",
+  "start": "Tura başla",
+  "stepCount": "Adım {number} / {count}",
+  "back": "Geri",
+  "skip": "Turu atla",
   "next": "Sonraki",
+  "done": "Bitti",
+  "steps": {
+    "palettes": "Bunlar paletler. Her biri blokları tutar: bir bloğu dışarı sürükle ya da üstündeyken Enter'a bas.",
+    "workspace": "Burası çalışma alanı. Programını yapmak için blokları burada birbirine tak.",
+    "play": "Programını çalıştırmak için Çal'a, bitirmek için Durdur'a bas.",
+    "stage": "Sahne, programının çizdiklerini ve hareket ettirdiklerini gösterir.",
+    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, yanındaki düğmeden yeniden yapabilirsin."
+  },
+  "slidesTitle": "Hoş geldin turu",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Slayt {number} / {count}",
+  "previousSlide": "Önceki slayt",
+  "nextSlide": "Sonraki slayt",
+  "finish": "Bitir",
+  "close": "Turu kapat",
+  "showMe": "Bana göster",
+  "showAround": "Bana etrafı göster",
+  "pictureWords": {
+    "run": {
+      "play": "Çal",
+      "stop": "Durdur",
+      "step": "Adım",
+      "slow": "Yavaş"
+    },
+    "home": "Ana Sayfa",
+    "untitled": "Adsız proje",
+    "saved": "Kaydedildi",
+    "undo": "Geri Al",
+    "redo": "Yinele",
+    "help": "Yardım",
+    "more": "Daha fazla",
+    "settings": "Ayarlar",
+    "projectMenu": {
+      "save": "Kaydet",
+      "saveHelp": "Bu cihazda dosya olarak sakla.",
+      "saveCopy": "Kopyasını kaydet",
+      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "open": "Aç…",
+      "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
+      "newProject": "Yeni",
+      "newProjectHelp": "Boş bir çalışma alanıyla başla.",
+      "examples": "Örnekler…",
+      "examplesHelp": "Çalıp değiştirebileceğin hazır projeler.",
+      "savePoints": "Kayıt noktaları…",
+      "savePointsHelp": "Projenin sürümlerini sakla ve geri getir.",
+      "export": "Dışa aktar…",
+      "exportHelp": "Paylaşmak için bir resim, ses ya da dosya yap."
+    },
+    "pickerTitle": "Bugün ne yapıyorsun?",
+    "starter": "Başlangıç",
+    "music": "Müzik",
+    "art": "Sanat",
+    "studio": "Stüdyo",
+    "welcomeBack": "Tekrar hoş geldin",
+    "lastProject": "Son proje",
+    "savedJustNow": "Az önce kaydedildi",
+    "continue": "Devam et",
+    "newProject": "Yeni proje",
+    "newProjectAbout": "Boş bir çalışma alanıyla başla",
+    "examples": "Örnekler",
+    "examplesAbout": "Çalmaya hazır bir proje aç",
+    "planet": "Gezegen",
+    "lessons": "Dersler",
+    "blocks": "Bloklar",
+    "hidePanel": "Yan paneli gizle",
+    "tools": "Araçlar",
+    "add": "Ekle",
+    "flow": "Akış",
+    "action": "Eylem",
+    "graphics": "Grafik",
+    "blockHelp": "Blok yardımı",
+    "shortcuts": "Klavye kısayolları",
+    "about": "Hakkında",
+    "duplicate": "Çoğalt",
+    "copy": "Kopyala",
+    "delete": "Sil",
+    "saveToMyBlocks": "Bloklarım'a kaydet",
+    "paste": "Yapıştır",
+    "tidyUp": "Toparla",
+    "collapseAll": "Hepsini daralt",
+    "showAll": "Bütün blokları göster",
+    "select": "Blokları seç",
+    "trash": "Çöp kutusu",
+    "zoomOut": "Uzaklaştır",
+    "zoomIn": "Yakınlaştır",
+    "stage": "Sahne",
+    "grid": "Izgara",
+    "wrap": "Kaplumbağalar sahne kenarlarında öbür taraftan çıkar",
+    "clear": "Sahneyi temizle",
+    "minimizeStage": "Sahneyi küçült",
+    "maximizeStage": "Sahneyi büyüt",
+    "makeMusic": "Müzik yap",
+    "phraseMaker": "Cümle yapıcı",
+    "phraseMakerAbout": "Bir ezgi yazmak için ızgaraya tıkla",
+    "rhythmMaker": "Ritim yapıcı",
+    "rhythmMakerAbout": "Davul desenleri vur",
+    "toolWindow": {
+      "minimize": "Simge durumuna küçült",
+      "maximize": "Büyüt",
+      "dock": "Yan panellerin yanına yerleştir",
+      "undock": "Pencerenin üstünde yüzdür",
+      "close": "Kapat"
+    },
+    "saveAsAction": "Eylem olarak kaydet",
+    "toolStatus": "6 satır · 7 nota",
+    "ask": "Sor",
+    "askAbout": "Bu proje hakkında cevaplar",
+    "helper": "Yardımcı",
+    "tuneMaker": "Melodi yapıcı",
+    "reflection": "Düşünme",
+    "askModes": "Modlar",
+    "askStatus": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
+    "general": "Genel",
+    "look": "Görünüm ve boyut",
+    "plugins": "Eklentiler",
+    "theme": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "highContrast": "Yüksek karşıtlık",
+    "start": "başlangıç",
+    "forward": "ileri",
+    "right": "sağ",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Play"
+    "welcome": {
+      "title": "RobotBlocks Studio'ya hoş geldin",
+      "text": "RobotBlocks Studio, müziği ve çizimi eğlenceli bir şekilde keşfetmek için bir araçlar topluluğudur. Blokları birbirine tak, sonra Çal'a bas."
     },
-    "stop": {
-      "title": "Durdur"
+    "turtle": {
+      "title": "Kaplumbağayla tanış!",
+      "text": "Her Başlangıç kümesinin bir kaplumbağası vardır. Kaplumbağa, kümesi çalıştıkça çalar ve çizer. Haydi turumuza başlayalım!"
     },
-    "newProject": {
-      "title": "yeni proje"
-    },
-    "openFile": {
-      "title": "projeyi dosyadan yükle"
-    },
-    "save": {
-      "title": "projeyi kaydet"
-    },
-    "examples": {
-      "title": "Örnekler"
-    },
-    "help": {
-      "title": "Yardım"
-    },
-    "slow": {
-      "title": "yavaş koş"
-    },
-    "step": {
-      "title": "adım adım koşmak"
-    },
-    "theme": {
-      "title": "temayı değiştir"
-    },
-    "trash": {
-      "title": "Geri Yükleme"
-    },
-    "language": {
-      "title": "dil seç",
-      "text": "dil tercihinizi seçin"
-    },
-    "blockMenu": {
-      "title": "bloklar için bağlamsal menü",
-      "text": "Ortak eylemlere erişmek için bir bloğa sağ tıklayın."
-    },
-    "delete": {
-      "title": "Sil",
-      "text": "Bir bloğu silmek için üzerine sağ tıklayın. Daha sonra silme seçeneğini göreceksiniz."
-    },
-    "copy": {
-      "title": "Kopya",
-      "text": "Bir bloğu kopyalamak için üzerine sağ tıklayın. Daha sonra kopyalama seçeneğini göreceksiniz."
-    },
-    "grid": {
-      "title": "Grid"
-    },
-    "clear": {
-      "title": "Temizle"
+    "picker": {
+      "title": "Bugün ne yapıyorsun?",
+      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Eklentiler › Ne yapıyorsun bölümünden değiştirebilirsin."
     },
     "home": {
-      "title": "Ana Sayfa"
+      "title": "Ana Sayfa",
+      "text": "Her geri geldiğinde Ana Sayfa açılır. Son projene devam et, Yeni proje başlat ya da Örnekler, Gezegen, Dersler veya Projelerim'den birini aç. Araç çubuğundaki uygulama simgesi Ana Sayfa'yı yeniden açar."
     },
-    "select": {
-      "title": "Seç"
+    "toolbar": {
+      "title": "Araç çubuğu",
+      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım, tur ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
+    },
+    "projectMenu": {
+      "title": "Proje menüsü",
+      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan projeyi Kaydet ile dosya olarak saklayabilir, Kopyasını kaydet, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden de kaydedilir."
     },
     "palettes": {
-      "title": "palet düğmeleri"
+      "title": "Paletler",
+      "text": "Pencerenin kenarındaki çubukta her palet için bir düğme vardır. Bloklarını yan panelde görmek için birine bas, sonra bir bloğu çalışma alanına sürükle. Bloklarına daha çok yer açmak için yan paneli gizle."
+    },
+    "blockMenu": {
+      "title": "Blok menüsü",
+      "text": "Menüsünü açmak için bir bloğa sağ tıkla ya da basılı tut: Yardım, Çoğalt, Kopyala, Sil ve Bloklarım'a kaydet."
+    },
+    "delete": {
+      "title": "Sil, çöp kutusu ve geri al",
+      "text": "Bir bloğun menüsünden Sil'i seç ya da Delete tuşuna bas. Silinen bloklar çöp kutusunda bekler, böylece onları geri getirebilirsin. Geri Al her değişikliği geri alır."
+    },
+    "workspace": {
+      "title": "Çalışma alanı",
+      "text": "Çalışma alanının köşesindeki düğmeler birçok bloğu aynı anda seçer, çöp kutusunu açar, Bütün blokları göster ile tüm bloklarını gösterir, uzaklaştırır ve yakınlaştırır. Yapıştırmak, bloklarını toparlamak ya da hepsini daraltıp genişletmek için çalışma alanına sağ tıkla."
+    },
+    "play": {
+      "title": "Çal ve Durdur",
+      "text": "Projeni çalıştırmak için Çal'a, bitirmek için Durdur'a bas. Boşluk tuşu da çalar ve durdurur, Escape ise durdurur."
+    },
+    "step": {
+      "title": "Adım ve Yavaş",
+      "text": "Projeyi her seferinde bir blok çalıştırmak için Adım'a bas. Yavaş çalıştırmak için Yavaş'a bas; ne kadar yavaş olacağını Ayarlar › Genel'den seçersin."
+    },
+    "stage": {
+      "title": "Sahne penceresi",
+      "text": "Sahne, programının çizdiklerini gösterir. Taşımak için başlığını, boyutunu değiştirmek için köşesini sürükle. Simge durumuna küçült onu tepsiye koyar, Büyüt ise pencereyi doldurmasını sağlar."
+    },
+    "stageButtons": {
+      "title": "Izgara, Sarma ve Temizle",
+      "text": "Sahnenin kendi düğmeleri: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
+    },
+    "tools": {
+      "title": "Araçlar",
+      "text": "Çubuğun altındaki Araçlar, tüm araçları Müzik yap gibi gruplar hâlinde listeler. Telefonda bu, alttaki Araçlar sekmesidir. Her araç kendi penceresinde açılır: önce ana eylemi, sonra çalışması, en altta da bir durum satırı gelir."
+    },
+    "ask": {
+      "title": "Sor",
+      "text": "Sor, bloklarının yanında açılır. Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir, Melodi yapıcı melodiler yapar, Düşünme ise yaptıkların hakkında konuşur. Sor bir sunucuya ihtiyaç duyar: adresini Ayarlar › Genel'e ekle."
+    },
+    "planetLessons": {
+      "title": "Gezegen ve Dersler",
+      "text": "Gezegen projelerini paylaşır ve başkalarının paylaştıklarını bulur. Dersler, rozetleri ve bir Kâşif Günlüğü olan rehberli adımlardır. Onları Ana Sayfa'dan ya da araç listesinden aç."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Eklentiler'de bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
+    },
+    "help": {
+      "title": "Yardım",
+      "text": "Yardım düğmesi; her bloğun ne yaptığını anlatan Blok yardımı'nı, tüm tuşlarıyla Klavye kısayolları'nı ve Hakkında'yı açar. Bir bloğun yardımını okumak için onun üstünde ? tuşuna bas."
+    },
+    "keys": {
+      "title": "Klavye",
+      "text": "Araç çubuğu, paletler, çalışma alanı ve sahne arasında atlamak için F6'ya bas. Tab her birinin içinde gezinir."
     },
     "done": {
-      "title": "Tebrikler!"
+      "title": "Tebrikler!",
+      "text": "Turu bitirdin. RobotBlocks Studio'nun tadını çıkar!"
     }
-  },
-  "pictureWords": {
-    "start": "başlangıç",
-    "wrap": "sarma",
-    "clear": "Temizle"
   }
 }

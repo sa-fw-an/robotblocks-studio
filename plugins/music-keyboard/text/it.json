@@ -1,5 +1,59 @@
 {
+  "title": "Tastiera musicale",
+  "description": "Suona note sui tasti del pianoforte, sui tasti del computer o su una tastiera MIDI, e registrale in blocchi nota.",
   "music-keyboard": {
-    "label": "tastiera musicale"
+    "label": "tastiera musicale",
+    "help": "Clicca per aprire la Tastiera musicale: suona note e registrale in blocchi nota."
+  },
+  "play": "Suona",
+  "stop": "Ferma",
+  "clear": "Cancella",
+  "makeBlocks": "Crea blocchi",
+  "octaveDown": "Ottava giù",
+  "octaveUp": "Ottava su",
+  "tempo": "Tempo (battiti al minuto)",
+  "keys": "Tasti del pianoforte",
+  "otherKeys": "Tasti di hertz e batteria",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Note registrate",
+  "rest": "pausa",
+  "noteLength": "Durata della nota {number}",
+  "split": "Dividi",
+  "splitNote": "Dividi in due la nota {number}",
+  "delete": "Elimina",
+  "deleteNote": "Elimina la nota {number}",
+  "hint": "Suona i tasti per registrare le note. Anche i tasti del computer da A a ; e da W a P le suonano.",
+  "midi": {
+    "ready": "Collega MIDI",
+    "connected": "MIDI collegato",
+    "unavailable": "Nessuna tastiera MIDI trovata"
+  },
+  "steps": {
+    "makeNotes": "Crea blocchi nota"
+  },
+  "toolDescription": "Suona note e tienile come blocchi",
+  "more": "Altre azioni",
+  "octave": "Ottava {octave}",
+  "playing": "Sto suonando le note registrate",
+  "oneNote": "1 nota registrata",
+  "notes": "Note registrate: {count}",
+  "made": "Blocchi nota creati. Annulla li toglie.",
+  "metronome": "Metronomo",
+  "countIn": "La registrazione inizia tra {count}",
+  "add": "Aggiungi",
+  "addNoteAfter": "Aggiungi una copia della nota {number} dopo di essa",
+  "addKey": {
+    "title": "Aggiungi un tasto",
+    "kind": "Tipo di tasto",
+    "kinds": {
+      "pitch": "Altezza",
+      "hertz": "Hertz",
+      "drum": "Batteria"
+    },
+    "pitch": "Altezza",
+    "octave": "Ottava",
+    "hertz": "Hertz",
+    "drum": "Batteria",
+    "add": "Aggiungi il tasto"
   }
 }

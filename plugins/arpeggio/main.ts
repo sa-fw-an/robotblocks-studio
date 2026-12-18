@@ -30,6 +30,9 @@ export default definePlugin({
     {
       name: 'arpeggio',
       title: 'arpeggio.title',
+      description: 'arpeggio.toolDescription',
+      group: 'tools.make',
+      color: 'music.pitch',
       icon: 'grid',
       view: ArpeggioView,
       minWidth: 400,

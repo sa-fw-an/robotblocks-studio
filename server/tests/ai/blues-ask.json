@@ -1,0 +1,352 @@
+{
+  "guide": "## logic\ncalls: forever({do}) until(test=false, {do}) waitUntil(test=false) switch(value, {do}) case(value, {do}) default({do}) stop() start(name='', {do}) action(name='action', {do}) doAction(name='action', inputs=[]) return(value) whenIReceive(name='go', {do}) broadcast(name='go') broadcastAndWait(name='go') listen(event='go', action='action') set(name='box', value) changeBy(name='box', by) wait(seconds) print(value='hello') comment(text='') breakpoint()\nvalues: calc(name='action', inputs=[]) input(number) get(name='box') power(left, right) sqrt(value) abs(value) negative(value) roundDown(value) round(value) roundUp(value) random(from, to) oneOf(left, right) distance(x1, y1, x2, y2) keepBetween(value, low, high) blend(from, to, amount) rescale(value, from-low, from-high, to-low, to-high) gcd(left, right) lcm(left, right) sin(value) cos(value) tan(value) asin(value) acos(value) atan(value) toDegrees(value) toRadians(value) pi() e() xor(left=false, right=false) yesNo(value=true) number(value) fraction(value='1/4') text(value='text') asFraction(value) toLetter(value)\n## program-blocks\ncalls: connectBlock(parent='', place='next'|'do', child='') runBlock(block='') moveBlock(block='', x, y) deleteBlock(block='')\nvalues: makeBlock(name='note', inputs=[])\n## mic\nvalues: loudness() pitchHeard()\n## stage\ncalls: setBackground(color) showGrid(grid='none'|'cartesian'|'polar'|'cartesian-polar') scroll(x, y)\nvalues: fixedColor(value) stageLeft() stageRight() top() bottom() width() height()\n## music\ncalls: playNote(value='1/4', {do}) rest() dot(dots, {do}) tie({do}) setTempo(bpm, beat-value='1/4') masterTempo(bpm, beat-value='1/4') setMeter(beats, value='1/4') onEveryBeat(action='action') onEveryNote(action='action') playPitch(pitch={ name: 'sol', octave: 4 }) pitchNumber(number) hertz(hz) stepPitch(steps) sharp({do}) flat({do}) scaleDegree(degree, octave) nthModalPitch(number, octave) accidental(accidental='natural'|'sharp'|'flat'|'double-sharp'|'double-flat', {do}) transpose(semitones, {do}) scalarTranspose(steps, {do}) ratioTranspose(ratio, {do}) setOctave(octaves) invert(pitch={ name: 'sol', octave: 4 }, style='even'|'odd'|'scalar', {do}) setPitchNumberOffset(pitch={ name: 'C', octave: 4 }) showStaff(staff='treble'|'grand'|'mezzo-soprano'|'alto'|'tenor'|'bass') setKey(key='C'|'C#'|'Db'|'D'|'D#'|'Eb'|'E'|'F'|'F#'|'Gb'|'G'|'G#'|…, mode='major'|'minor'|'ionian'|'dorian'|'phrygian'|'lydian'|'mixolydian'|'aeolian'|'locrian'|'harmonic-major'|'natural-minor'|'harmonic-minor'|…) movableDo(on=true) scalarInterval(steps, {do}) defineMode(name='custom', {do}) semitoneInterval(semitones, {do}) ratioInterval(ratio, {do}) chord(chord='triad-root'|'triad-first-inversion'|'triad-second-inversion'|'seventh-root'|'seventh-first-inversion'|'seventh-second-inversion'|'seventh-third-inversion'|'ninth-root'|'thirteenth-root'|'major'|'minor'|'augmented'|…, {do}) arpeggio(chord='triad-root'|'triad-first-inversion'|'triad-second-inversion'|'seventh-root'|'seventh-first-inversion'|'seventh-second-inversion'|'seventh-third-inversion'|'ninth-root'|'thirteenth-root'|'major'|'minor'|'augmented'|…, {do}) setTemperament(temperament='equal'|'just'|'pythagorean'|'meantone'|'equal-5'|'equal-7'|'equal-17'|'equal-19'|'equal-31'|'meantone-third'|'meantone-quarter'|'custom', base={ name: 'C', octave: 4 }) setInstrument(instrument='sound.electronic-synth', {do}) vibrato(intensity, rate='1/16', {do}) staccato(length='1/32', {do}) slur(length='1/16', {do}) setVolume(volume, {do}) crescendo(change, {do}) decrescendo(change, {do}) setMasterVolume(volume) multiplyNoteValue(factor='1/2', {do}) swing(amount='1/24', value='1/8', {do}) tuplet(value='1/2', {do}) simpleTuplet(count, value='1/2') rhythm(count, value='1/4') skipNotes(every, {do}) backward({do}) duplicate(times, {do}) noteSeconds(seconds, {do}) waitBeats(beats) neighbour(steps, value='1/16', {do}) semitoneNeighbour(steps, value='1/16', {do}) glide(length='1/16', {do}) setDefaultInstrument(instrument='sound.electronic-synth') harmonic(harmonic, {do}) tremolo(rate, depth, {do}) chorus(rate, delay, depth, {do}) phaser(rate, octaves, base, {do}) distortion(amount, {do}) pickup(length) onStrongBeat(beat, action='action') onWeakBeat(action='action') tempoFor(bpm, beat-value='1/4', {do}) freeTime({do}) accent(change, {do}) setInstrumentVolume(instrument='sound.electronic-synth', volume) instrumentVolumeFor(instrument='sound.electronic-synth', volume, {do}) setPan(pan)\nvalues: fixedNoteValue(value='1/4') noteValue() beatCount() notesPlayed(value='1/4') wholeNotesPlayed() noteCount(action='action') noteValuesSum(action='action') fixedPitch(value={ name: 'sol', octave: 4 }) currentPitch() pitchAs(pitch={ name: 'sol', octave: 4 }, as='letter'|'solfege'|'hertz'|'pitch-number'|'alphabet'|'letter-class'|'solfege-syllable'|'solfege-class'|'pitch-class'|'scalar-class'|'scale-degree'|'nth-degree'|…) randomSolfege(from='do'|'re'|'mi'|'fa'|'sol'|'la'|'ti', to='do'|'re'|'mi'|'fa'|'sol'|'la'|'ti') numberToPitch(number) numberToOctave(number) yToPitch(y) pitchToHertz(pitch={ name: 'sol', octave: 4 }) deltaPitch() scalarDeltaPitch() consonantStepUp() consonantStepDown() doubly(interval) key() currentMode() modeLength() intervalNumber() intervalName(interval='perfect-1'|'diminished-2'|'augmented-1'|'chromatic-semitone'|'minor-2'|'major-2'|'whole-tone'|'diminished-3'|'augmented-2'|'minor-3'|'major-3'|'diminished-4'|…) currentInterval() measureSemitones(from={ name: 'sol', octave: 4 }, to={ name: 'do', octave: 5 }) measureScalar(from={ name: 'sol', octave: 4 }, to={ name: 'do', octave: 5 }) temperamentLength() fixedInstrument(value='sound.electronic-synth') staccatoFactor() slurFactor() barCount() tempo() beatFactor() currentMeter() volume() instrumentVolume(instrument='sound.electronic-synth')\n## drums\ncalls: playDrum(drum='kick') setDrum(drum='kick', {do}) playEffect(effect='clang') playNoise(noise='white-noise'|'pink-noise'|'brown-noise') setDrumVolume(drum='kick', volume) mapPitchToDrum(drum='kick', {do})\nvalues: fixedDrum(value='kick')\n## sampler\ncalls: sampleInstrument(name='sample', file={ asset: '' }, pitch='C'|'C#'|'D'|'D#'|'E'|'F'|'F#'|'G'|'G#'|'A'|'A#'|'B', octave, cents)\nvalues: customSample(file={ asset: '' }, pitch='C'|'C#'|'D'|'D#'|'E'|'F'|'F#'|'G'|'G#'|'A'|'A#'|'B', octave)\n## timbre\ncalls: oscillator(type='sine'|'square'|'triangle'|'sawtooth', partials) amSynth(harmonicity) fmSynth(modulation) duoSynth(rate, intensity) envelope(attack, decay, sustain, release) filter(type='highpass'|'lowpass'|'bandpass'|'highshelf'|'lowshelf'|'notch'|'allpass'|'peaking', rolloff, frequency) partial(weight)\n## turtle\ncalls: forward(steps) back(steps) left(degrees) right(degrees) setHeading(degrees) setXY(x, y) arc(angle, radius) bezier(x, y) controlPoint1(x, y) controlPoint2(x, y) clear() wrap(mode='on'|'off', {do}) penUp() penDown() setPenSize(size) setColor(color) setHue(hue) setShade(shade) setGrey(grey) setTranslucency(translucency) fill({do}) hollowLine({do}) setFont(font='sans-serif') write(text='hello', size)\nvalues: x() y() heading() color() shade() grey() penColor() penSize() penRed() penGreen() penBlue()\n## data\ncalls: push(value) setEntry(index, value) empty() reverse() showHeap() saveHeap(file='heap.json') setHeap(heap='[1, 2, 3]') loadHeap(file={ asset: '' }) setDictionaryKey(name='My Dictionary', key='key', value) showDictionary(name='My Dictionary') saveDictionary(name='My Dictionary', file='dictionary.json') setDictionary(name='My Dictionary', dictionary='{\"key\": 0}') loadDictionary(name='My Dictionary', file={ asset: '' })\nvalues: pop() index(index) length() isEmpty() heap() getDictionaryKey(name='My Dictionary', key='key') dictionary(name='My Dictionary')\n## ensemble\ncalls: setName(name='Yertle') asThread(name='Yertle', {do}) newThread(name='Yertle') startThread(name='Yertle') stopThread(name='Yertle') sync(name='Yertle') setThreadXy(name='Yertle', x, y) setThreadColor(color)\nvalues: name() threadCount() nthThread(number) threadExists(name='Yertle') threadX(name='Yertle') threadY(name='Yertle') threadHeading(name='Yertle') threadColor(name='Yertle') threadHeap(name='Yertle', index) threadPitch(name='Yertle') threadNotesPlayed(name='Yertle') threadNoteValue(name='Yertle')\n## media\ncalls: show(size, what='') costume(size, picture='') clearMedia() speak(text='hello') playSoundFile(file={ asset: '' }) stopSoundFile()\nvalues: image(file={ asset: '' })\n## camera\ncalls: stopCamera()\nvalues: camera() video()\n## sensors\ncalls: whenKeyPressed(key='', {do}) whenClicked({do}) whenTurtleClicked(turtle='', {do}) whenCursorOver(turtle='', {do}) whenCursorOut(turtle='', {do}) whenCursorDown(turtle='', {do}) whenCursorUp(turtle='', {do}) ask(question='')\nvalues: keyPressed() keyCode() mouseX() mouseY() mouseDown() time() pixelColor() pixelRed() pixelGreen() pixelBlue() answer()",
+  "code": "async function stack1(mouse) {\n  await mouse.start('', async () => {\n    await mouse.penUp();\n    await mouse.setXY(-100, 0);\n    await mouse.penDown();\n    await mouse.setInstrument('sound.tuba', async () => {\n      await mouse.doAction('Bass Line', []);\n    });\n  });\n}\n\nasync function stack2(mouse) {\n  await mouse.action('Bass Line', async () => {\n    await mouse.onStrongBeat(1, 'action');\n    await mouse.onWeakBeat('action1');\n    await mouse.duplicate(4, async () => {\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'sol', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'sol', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'la', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'sol', octave: 3 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n        await mouse.arc(90, 100);\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 're', octave: 3 });\n        await mouse.arc(90, 100);\n      });\n    });\n  });\n}\n\nasync function stack3(mouse) {\n  await mouse.action('GTL-3rd', async () => {\n    await mouse.duplicate(4, async () => {\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'sol', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'fa#', octave: 4 });\n      });\n    });\n  });\n}\n\nasync function stack4(mouse) {\n  await mouse.action('GTL-7th', async () => {\n    await mouse.duplicate(4, async () => {\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'ti', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'ti', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do#', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'ti', octave: 4 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n      await mouse.playNote('1/4', async () => {\n        await mouse.playPitch({ name: 'do', octave: 5 });\n      });\n    });\n  });\n}\n\nasync function stack5(mouse) {\n  await mouse.start('', async () => {\n    await mouse.penUp();\n    await mouse.setXY(100, 0);\n    await mouse.penDown();\n    await mouse.setInstrument('sound.saxophone', async () => {\n      await mouse.setInstrumentVolume('sound.trumpet', 50);\n      await mouse.doAction('GTL-7th', []);\n    });\n  });\n}\n\nasync function stack6(mouse) {\n  await mouse.start('', async () => {\n    await mouse.penUp();\n    await mouse.setXY(0, 0);\n    await mouse.penDown();\n    await mouse.setInstrument('sound.trumpet', async () => {\n      await mouse.setInstrumentVolume('sound.trumpet', 50);\n      await mouse.doAction('GTL-3rd', []);\n    });\n  });\n}\n\nasync function stack7(mouse) {\n  await mouse.action('action', async () => {\n    await mouse.setInstrumentVolume('sound.tuba', 100);\n  });\n}\n\nasync function stack8(mouse) {\n  await mouse.action('action1', async () => {\n    await mouse.setInstrumentVolume('sound.tuba', 50);\n  });\n}\n",
+  "error": "",
+  "project": {
+    "format": 1,
+    "id": "p_example_12-bar-blues",
+    "title": "12 bar blues",
+    "created": "2026-10-22T00:00:00Z",
+    "modified": "2026-10-22T00:00:00Z",
+    "app": "0.1.0",
+    "plugins": [
+      { "name": "logic", "version": 1 },
+      { "name": "stage", "version": 1 },
+      { "name": "turtle", "version": 2 },
+      { "name": "sound", "version": 1 },
+      { "name": "music", "version": 2 }
+    ],
+    "settings": { "turtle": { "wrapAtEdges": false } },
+    "pluginData": {},
+    "assets": [],
+    "stacks": [
+      { "top": "b0", "x": 40, "y": 40 },
+      { "top": "b1", "x": 401, "y": 746 },
+      { "top": "b66", "x": 40, "y": 2151 },
+      { "top": "b130", "x": 243, "y": 2151 },
+      { "top": "b196", "x": 40, "y": 361 },
+      { "top": "b197", "x": 40, "y": 746 },
+      { "top": "b360", "x": 40, "y": 3332 },
+      { "top": "b368", "x": 40, "y": 3504 }
+    ],
+    "blocks": {
+      "b391": { "name": "turtle.pen-up", "next": "b392" },
+      "b392": { "name": "turtle.set-xy", "slots": { "x": -100, "y": 0 }, "next": "b395" },
+      "b395": { "name": "turtle.pen-down", "next": "b354" },
+      "b65": { "name": "logic.do", "slots": { "name": "Bass Line", "inputs": [] } },
+      "b354": {
+        "name": "music.set-instrument",
+        "slots": { "instrument": "sound.tuba" },
+        "inside": { "do": "b65" }
+      },
+      "b0": { "name": "logic.start", "inside": { "do": "b391" }, "slots": { "name": "" } },
+      "b357": {
+        "name": "music.on-strong-beat",
+        "slots": { "beat": 1, "action": "action" },
+        "next": "b366"
+      },
+      "b366": { "name": "music.on-weak-beat", "slots": { "action": "action1" }, "next": "b63" },
+      "b5": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b3": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b5" },
+        "next": "b8"
+      },
+      "b10": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b8": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b10" },
+        "next": "b13"
+      },
+      "b15": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b13": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b15" },
+        "next": "b18"
+      },
+      "b20": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b18": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b20" },
+        "next": "b23"
+      },
+      "b25": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 3 } } },
+      "b23": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b25" },
+        "next": "b28"
+      },
+      "b30": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 3 } } },
+      "b28": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b30" },
+        "next": "b33"
+      },
+      "b35": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b33": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b35" },
+        "next": "b38"
+      },
+      "b40": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 3 } } },
+      "b38": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b40" },
+        "next": "b43"
+      },
+      "b45": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 3 } } },
+      "b43": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b45" },
+        "next": "b48"
+      },
+      "b50": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 3 } } },
+      "b48": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b50" },
+        "next": "b53"
+      },
+      "b55": {
+        "name": "music.pitch",
+        "slots": { "pitch": { "name": "re", "octave": 3 } },
+        "next": "b345"
+      },
+      "b345": { "name": "turtle.arc", "slots": { "angle": 90, "radius": 100 } },
+      "b53": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b55" },
+        "next": "b58"
+      },
+      "b60": {
+        "name": "music.pitch",
+        "slots": { "pitch": { "name": "re", "octave": 3 } },
+        "next": "b348"
+      },
+      "b348": { "name": "turtle.arc", "slots": { "angle": 90, "radius": 100 } },
+      "b58": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b60" } },
+      "b63": { "name": "music.duplicate", "slots": { "times": 4 }, "inside": { "do": "b3" } },
+      "b1": {
+        "name": "logic.action",
+        "slots": { "name": "Bass Line" },
+        "inside": { "do": "b357" }
+      },
+      "b70": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b68": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b70" },
+        "next": "b73"
+      },
+      "b75": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b73": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b75" },
+        "next": "b78"
+      },
+      "b80": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b78": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b80" },
+        "next": "b83"
+      },
+      "b85": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b83": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b85" },
+        "next": "b88"
+      },
+      "b90": { "name": "music.pitch", "slots": { "pitch": { "name": "fa", "octave": 4 } } },
+      "b88": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b90" },
+        "next": "b93"
+      },
+      "b95": { "name": "music.pitch", "slots": { "pitch": { "name": "fa", "octave": 4 } } },
+      "b93": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b95" },
+        "next": "b98"
+      },
+      "b100": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b98": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b100" },
+        "next": "b103"
+      },
+      "b105": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b103": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b105" },
+        "next": "b108"
+      },
+      "b110": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+      "b108": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b110" },
+        "next": "b113"
+      },
+      "b115": { "name": "music.pitch", "slots": { "pitch": { "name": "fa", "octave": 4 } } },
+      "b113": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b115" },
+        "next": "b118"
+      },
+      "b120": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b118": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b120" },
+        "next": "b123"
+      },
+      "b125": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 4 } } },
+      "b123": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b125" } },
+      "b128": { "name": "music.duplicate", "slots": { "times": 4 }, "inside": { "do": "b68" } },
+      "b66": { "name": "logic.action", "slots": { "name": "GTL-3rd" }, "inside": { "do": "b128" } },
+      "b134": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b132": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b134" },
+        "next": "b137"
+      },
+      "b139": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b137": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b139" },
+        "next": "b142"
+      },
+      "b144": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b142": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b144" },
+        "next": "b147"
+      },
+      "b149": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b147": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b149" },
+        "next": "b152"
+      },
+      "b154": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
+      "b152": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b154" },
+        "next": "b157"
+      },
+      "b159": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
+      "b157": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b159" },
+        "next": "b162"
+      },
+      "b164": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b162": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b164" },
+        "next": "b167"
+      },
+      "b169": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b167": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b169" },
+        "next": "b172"
+      },
+      "b174": { "name": "music.pitch", "slots": { "pitch": { "name": "do#", "octave": 5 } } },
+      "b172": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b174" },
+        "next": "b177"
+      },
+      "b179": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
+      "b177": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b179" },
+        "next": "b182"
+      },
+      "b184": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b182": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "b184" },
+        "next": "b187"
+      },
+      "b189": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } },
+      "b187": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b189" } },
+      "b192": { "name": "music.duplicate", "slots": { "times": 4 }, "inside": { "do": "b132" } },
+      "b130": {
+        "name": "logic.action",
+        "slots": { "name": "GTL-7th" },
+        "inside": { "do": "b192" }
+      },
+      "b389": { "name": "turtle.pen-up", "next": "b386" },
+      "b386": { "name": "turtle.set-xy", "slots": { "x": 100, "y": 0 }, "next": "b390" },
+      "b390": { "name": "turtle.pen-down", "next": "b374" },
+      "b383": {
+        "name": "music.set-instrument-volume",
+        "slots": { "instrument": "sound.trumpet", "volume": 50 },
+        "next": "b195"
+      },
+      "b195": { "name": "logic.do", "slots": { "name": "GTL-7th", "inputs": [] } },
+      "b374": {
+        "name": "music.set-instrument",
+        "slots": { "instrument": "sound.saxophone" },
+        "inside": { "do": "b383" }
+      },
+      "b196": { "name": "logic.start", "inside": { "do": "b389" }, "slots": { "name": "" } },
+      "b396": { "name": "turtle.pen-up", "next": "b397" },
+      "b397": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b400" },
+      "b400": { "name": "turtle.pen-down", "next": "b377" },
+      "b380": {
+        "name": "music.set-instrument-volume",
+        "slots": { "instrument": "sound.trumpet", "volume": 50 },
+        "next": "b194"
+      },
+      "b194": { "name": "logic.do", "slots": { "name": "GTL-3rd", "inputs": [] } },
+      "b377": {
+        "name": "music.set-instrument",
+        "slots": { "instrument": "sound.trumpet" },
+        "inside": { "do": "b380" }
+      },
+      "b197": { "name": "logic.start", "inside": { "do": "b396" }, "slots": { "name": "" } },
+      "b363": {
+        "name": "music.set-instrument-volume",
+        "slots": { "instrument": "sound.tuba", "volume": 100 }
+      },
+      "b360": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b363" } },
+      "b371": {
+        "name": "music.set-instrument-volume",
+        "slots": { "instrument": "sound.tuba", "volume": 50 }
+      },
+      "b368": { "name": "logic.action", "slots": { "name": "action1" }, "inside": { "do": "b371" } }
+    }
+  }
+}

@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond hawaman hurquy",
+  "description": "Proyectopa waqachisqan takita LilyPond archivo hina waqaychan, LilyPondtaq ñit’isqa partituraman t’ikran.",
+  "label": "LilyPond partitura",
+  "settings": {
+    "title": {
+      "label": "Partiturapa sutin (ch'usaq: proyectopa sutin)"
+    },
+    "fileName": {
+      "label": "Archivopa sutin (ch'usaq: proyectopa sutin)"
+    },
+    "author": {
+      "label": "Qillqaq, compositor hina qillqasqa"
+    },
+    "includesMidi": {
+      "label": "Huk MIDI archivotapas ruway"
+    },
+    "includesTablature": {
+      "label": "Guitarra tablaturata yapay"
+    },
+    "dedication": {
+      "label": "Haywariy"
+    },
+    "copyright": {
+      "label": "Qillqaqpa derechon"
+    },
+    "tagline": {
+      "label": "Uray siq'i (ch'usaq: sapa kutin hina)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond hina waqaychay",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Kay purichiypa kunankama waqachisqan takita LilyPond archivoman waqaychan."
+  }
+}

@@ -1,165 +1,552 @@
 {
   "title": "逻辑",
+  "description": "循环、选择、动作、变量、广播、数字、是/否和打印。",
+  "printed": "打印的文本",
   "palettes": {
-    "flow": "流动",
-    "action": "動作",
-    "boxes": "框框",
-    "number": "數字",
+    "flow": "流程",
+    "action": "动作",
+    "boxes": "变量",
+    "number": "数字",
     "boolean": "布尔值",
-    "extras": "额外内容"
+    "extras": "其他"
+  },
+  "templates": {
+    "switch": "切换"
+  },
+  "errors": {
+    "reservedName": "“{name}”不能用作变量名。请换一个。",
+    "noVariable": "没有叫“{name}”的变量。",
+    "variableNotNumber": "变量“{name}”里要放数字才能改变它。",
+    "noAction": "没有叫“{name}”的动作。",
+    "twoActions": "有两个都叫“{name}”的动作。",
+    "noReturnValue": "动作“{name}”没有给出值。",
+    "notInAction": "这只能在动作里面用。",
+    "notInSwitch": "这只能在“切换”里面用。",
+    "noInput": "这个动作没有收到第 {number} 个输入。",
+    "divideByZero": "不能除以零。",
+    "noAnswer": "这个没有答案。",
+    "negativeSquareRoot": "不能求 {value} 的平方根，因为它小于零。",
+    "notFromMinusOneToOne": "这里需要 −1 到 1 之间的数，但它是 {value}。",
+    "emptyRange": "“从低”和“从高”需要是不同的数字。",
+    "notWhole": "两个数都需要是整数，但它们是 {left} 和 {right}。"
+  },
+  "repeat": {
+    "label": "重复",
+    "slots": {
+      "times": "次数"
+    },
+    "help": "一遍又一遍地运行里面的积木，次数由你决定。"
   },
   "forever": {
-    "label": "持續執行"
+    "label": "永远重复",
+    "help": "一遍又一遍地运行里面的积木，直到程序停止。"
+  },
+  "if": {
+    "label": "如果",
+    "slots": {
+      "test": "条件"
+    },
+    "help": "只有条件为“是”时，才运行里面的积木。"
   },
   "if-else": {
+    "label": "如果",
+    "slots": {
+      "test": "条件"
+    },
     "mouths": {
-      "then": "則",
-      "else": "否則"
-    }
+      "then": "则",
+      "else": "否则"
+    },
+    "help": "如果条件为“是”，运行“则”里的积木。否则，运行“否则”里的积木。"
+  },
+  "while": {
+    "label": "当",
+    "slots": {
+      "test": "条件"
+    },
+    "help": "只要条件为“是”，就一遍又一遍地运行里面的积木。"
+  },
+  "until": {
+    "label": "直到",
+    "slots": {
+      "test": "条件"
+    },
+    "help": "一遍又一遍地运行里面的积木，直到条件为“是”。"
+  },
+  "wait-until": {
+    "label": "等待直到",
+    "slots": {
+      "test": "条件"
+    },
+    "help": "等到条件为“是”，然后继续。"
   },
   "switch": {
     "label": "切换",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "在里面放“情况”积木。运行第一个值和这个值相同的情况。"
   },
   "case": {
     "label": "情况",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "放在“切换”里面。如果这个值和“切换”的值相同，就运行里面的积木。"
   },
   "default": {
-    "label": "默认"
+    "label": "默认",
+    "help": "必须是“切换”里的最后一个积木。如果上面没有任何情况符合，就运行里面的积木。"
   },
   "stop": {
-    "label": "停止"
+    "label": "停止",
+    "help": "离开它所在的循环或动作。如果两者都不在，就停止这组积木。"
   },
   "start": {
     "label": "开始",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "按播放时，里面的积木会运行。"
   },
   "action": {
-    "label": "動作",
+    "label": "动作",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "一组有名字的积木。用“执行”或“计算”来运行它。"
   },
   "do": {
     "label": "执行",
     "slots": {
       "name": "名称",
       "inputs": "输入"
-    }
+    },
+    "help": "运行这个名字的动作，并把这些输入交给它。没有输入时，如果在一个动作里面，就把那个动作的输入传下去。"
   },
   "calc": {
     "label": "计算",
     "slots": {
       "name": "名称",
       "inputs": "输入"
-    }
+    },
+    "help": "运行这个名字的动作，并给出它返回的值。"
   },
   "input": {
     "label": "输入",
     "slots": {
-      "number": "數字"
-    }
+      "number": "数字"
+    },
+    "help": "交给这个动作的其中一个输入：输入 1 是第一个。"
   },
   "return": {
     "label": "返回",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "结束动作，并把这个值交给“计算”。"
   },
   "when-i-receive": {
+    "label": "当我收到",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "每次广播这个名字时，里面的积木就会运行。"
   },
   "broadcast": {
     "label": "广播",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "启动所有这个名字的“当我收到”积木组，然后马上继续。"
   },
   "broadcast-and-wait": {
+    "label": "广播并等待",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "启动所有这个名字的“当我收到”积木组，并等到它们全部结束。"
+  },
+  "listen": {
+    "label": "当",
+    "slots": {
+      "event": "事件",
+      "action": "执行"
+    },
+    "help": "从现在开始，每次广播这个名字时，就以这组积木的乌龟身份运行这个动作。"
   },
   "set": {
+    "label": "设置",
     "slots": {
-      "name": "名称"
-    }
+      "name": "名称",
+      "value": "为"
+    },
+    "help": "把一个值放进变量。"
   },
   "get": {
-    "label": "盒子",
+    "label": "变量",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "给出变量里的值。"
   },
   "change-by": {
+    "label": "改变",
     "slots": {
-      "name": "名称"
-    }
+      "name": "名称",
+      "by": "增加"
+    },
+    "help": "把这个数加到变量里的数上。用负数就是减去。"
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "把两个数相加。分数保持精确。如果有一边是文字，就把它们连起来：'pitch ' + 4 得到 'pitch 4'。"
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "用左边的数减去右边的数。分数保持精确。"
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "把两个数相乘。分数保持精确。"
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "用左边的数除以右边的数。分数保持精确。"
+  },
+  "mod": {
+    "label": "取余",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "给出左边的数除以右边的数之后剩下的余数。"
+  },
+  "power": {
+    "label": "乘方",
+    "slots": {
+      "left": "数字",
+      "right": "次方"
+    },
+    "help": "把一个数自己乘自己这么多次：2 的 3 次方是 8。"
   },
   "sqrt": {
     "label": "平方根",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "给出一个数，它自己乘自己等于这个数。"
   },
   "abs": {
     "label": "绝对值",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "给出去掉负号的数。"
   },
   "negative": {
+    "label": "−",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "给出正负号反过来的数：5 变成 −5。"
   },
   "round-down": {
-    "label": "整数",
+    "label": "向下取整",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "给出等于或小于这个数的整数：2.5 变成 2。"
+  },
+  "round": {
+    "label": "四舍五入",
+    "slots": { "value": "数字" },
+    "help": "给出最接近的整数：2.5 变成 3，2.4 变成 2。"
+  },
+  "round-up": {
+    "label": "向上取整",
+    "slots": { "value": "数字" },
+    "help": "给出等于或大于这个数的整数：2.5 变成 3。"
+  },
+  "random": {
+    "label": "随机数",
+    "slots": {
+      "from": "从",
+      "to": "到"
+    },
+    "help": "随机选一个整数，范围从第一个数到第二个数。"
+  },
+  "one-of": {
+    "label": "二选一",
+    "slots": {
+      "left": "这个",
+      "right": "那个"
+    },
+    "help": "随机给出两个值中的一个。"
+  },
+  "distance": {
+    "label": "距离",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "给出两个点之间相距多远。"
+  },
+  "keep-between": {
+    "label": "保持在范围内",
+    "slots": {
+      "value": "数字",
+      "low": "最低",
+      "high": "最高"
+    },
+    "help": "给出这个数，但不会低于最低、也不会高于最高：15 保持在 0 和 10 之间是 10。最低和最高的顺序可以反过来。"
+  },
+  "blend": {
+    "label": "混合",
+    "slots": {
+      "from": "从",
+      "to": "到",
+      "amount": "程度"
+    },
+    "help": "给出从第一个数到第二个数之间的某个数：程度 0 是第一个数，1 是第二个数，0.5 是正中间。"
+  },
+  "rescale": {
+    "label": "重新缩放",
+    "slots": {
+      "value": "数字",
+      "from-low": "原最低",
+      "from-high": "原最高",
+      "to-low": "新最低",
+      "to-high": "新最高"
+    },
+    "help": "把一个数从一个范围移到另一个范围：5 在 0 到 10 的正中间，所以它变成 50，也就是 0 到 100 的正中间。"
+  },
+  "gcd": {
+    "label": "最大公约数",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "给出能同时整除这两个数的最大整数：12 和 18 的最大公约数是 6。"
+  },
+  "lcm": {
+    "label": "最小公倍数",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "给出能被这两个数同时整除的最小整数：4 和 6 的最小公倍数是 12。"
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "角" },
+    "help": "给出一个弧度角的正弦。π 弧度是半圈。"
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "角" },
+    "help": "给出一个弧度角的余弦。π 弧度是半圈。"
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "角" },
+    "help": "给出一个弧度角的正切。π 弧度是半圈。"
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "数字" },
+    "help": "给出正弦等于这个数的角，单位是弧度。这个数必须在 −1 到 1 之间。"
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "数字" },
+    "help": "给出余弦等于这个数的角，单位是弧度。这个数必须在 −1 到 1 之间。"
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "数字" },
+    "help": "给出正切等于这个数的角，单位是弧度。"
+  },
+  "to-degrees": {
+    "label": "转为角度",
+    "slots": { "value": "角" },
+    "help": "把弧度角变成角度：π 变成 180。"
+  },
+  "to-radians": {
+    "label": "转为弧度",
+    "slots": { "value": "角" },
+    "help": "把角度变成弧度：180 变成 π。"
+  },
+  "pi": {
+    "label": "π",
+    "help": "给出 π，约等于 3.14159：圆的宽度能绕它的边多少次。"
+  },
+  "e": {
+    "label": "e",
+    "help": "给出数 e，约等于 2.71828。"
+  },
+  "and": {
+    "label": "并且",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果两个都为“是”，就是“是”。"
+  },
+  "or": {
+    "label": "或者",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果有一个或两个都为“是”，就是“是”。"
   },
   "not": {
-    "label": "否",
+    "label": "不是",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "把“是”变成“否”，把“否”变成“是”。"
+  },
+  "xor": {
+    "label": "异或",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果两个中正好有一个为“是”，就是“是”。"
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果两个值相同，就是“是”。"
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果两个值不同，就是“是”。"
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果左边的数小于右边的数，就是“是”。"
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果左边的数大于右边的数，就是“是”。"
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果左边的数小于或等于右边的数，就是“是”。"
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "左边",
+      "right": "右边"
+    },
+    "help": "如果左边的数大于或等于右边的数，就是“是”。"
   },
   "yes-no": {
+    "label": "是/否",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "固定的“是”或“否”。"
+  },
+  "number": {
+    "label": "数字",
+    "slots": {
+      "value": "数字"
+    },
+    "help": "数字本身。把数字从插槽里拖出来就能得到一个。"
+  },
+  "fraction": {
+    "label": "分数",
+    "slots": {
+      "value": "分数"
+    },
+    "help": "一个精确的分数，比如 1/4。"
+  },
+  "text": {
+    "label": "文本",
+    "slots": {
+      "value": "文本"
+    },
+    "help": "文字本身。"
+  },
+  "wait": {
+    "label": "等待",
+    "slots": {
+      "seconds": "秒"
+    },
+    "help": "等待这么多秒，然后继续。"
   },
   "print": {
-    "label": "顯示",
+    "label": "打印",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "在状态栏里显示一个值。"
   },
   "comment": {
-    "label": "註記",
+    "label": "注释",
     "slots": {
-      "text": "文本."
-    }
+      "text": "文本"
+    },
+    "help": "写给读你程序的人看的注释。运行时它什么也不做。"
+  },
+  "breakpoint": {
+    "label": "断点",
+    "help": "让整个程序在这里暂停，这样你可以四处看看。按“继续”或“单步”来接着运行。"
   },
   "as-fraction": {
+    "label": "转为分数",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "把这个数作为分数给出：0.5 变成 1/2。"
   },
   "to-letter": {
-    "label": "转换为 ASCII",
+    "label": "转为字母",
     "slots": {
-      "value": "數字"
-    }
+      "value": "数字"
+    },
+    "help": "给出这个编号对应的字母：65 是 A，97 是 a。"
   }
 }

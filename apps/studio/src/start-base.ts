@@ -1,13 +1,22 @@
+import { makeServerConnector } from '@rbs/app';
 import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry, Kernel } from '@rbs/kernel';
-import type { Clock, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
+import type {
+  Clock,
+  PlainObject,
+  PlainValue,
+  PlayProjectOptions,
+  ProgramApi,
+  Project,
+  ServerApi,
+} from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
-import { chooseServerAddress } from './server-address';
+import { chosenServerAddress } from './server-address';
 
 /** The app's own version, written into every project it saves and shown in Help ▸ About. */
 export const APP_VERSION = studioPackage.version;
@@ -30,13 +39,16 @@ export const NO_USER_SETTINGS: Pick<BaseSetup, 'readUserValues' | 'changeUserSet
   changeUserSetting: () => undefined,
 };
 
-/** For pages and tests with no tool windows: opening a tool or showing a block says this page has none. */
-export const NO_TOOL_WINDOWS: Pick<BaseSetup, 'openTool' | 'showBlock'> = {
+/** For pages and tests with no tool windows: opening a tool, or showing a block or palette, says this page has none. */
+export const NO_TOOL_WINDOWS: Pick<BaseSetup, 'openTool' | 'showBlock' | 'showPalette'> = {
   openTool: () => {
     throw new Error('This page has no tool windows');
   },
   showBlock: () => {
     throw new Error('This page has no block editor to show a block in');
+  },
+  showPalette: () => {
+    throw new Error('This page has no palettes to show');
   },
 };
 
@@ -51,12 +63,20 @@ type BaseSetup = PluginChoice & {
   announce: BaseParts['announce'];
   // The window's notifications, which plugins send with `api.notify`.
   notify: BaseParts['notify'];
-  // How the App's window opens tool windows and shows a block, which plugins reach with `api.tools`.
+  // How the App's window opens tool windows and shows a block or palette, which plugins reach with `api.tools`.
   openTool: BaseParts['tools']['open'];
   showBlock: BaseParts['tools']['showBlock'];
+  showPalette: BaseParts['tools']['showPalette'];
   // Where the pictures and sounds users add are kept.
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
+  // The connection to the server. Only the studio page keeps one; on other pages, like the player, it is off.
+  serverConnection?: Pick<ServerApi, 'connection' | 'watchConnection'>;
+};
+
+/** The App's run controls a plugin reaches through `api.tools`. A tool's own project comes as a throwaway program. */
+type Runner = Pick<BaseParts['tools'], 'play' | 'stop' | 'step' | 'resume'> & {
+  playProgram(program: ProgramApi, options?: PlayProjectOptions): Promise<boolean>;
 };
 
 /** The parts of browser storage that plugins reach through `api.files`. */
@@ -73,8 +93,8 @@ export type Base = {
   assets: BaseParts['assets'];
   /** The App hands over its words for the chosen language, and again whenever the language changes. */
   setWords(findText: (fullKey: string) => string): void;
-  /** The App hands over how its Play button starts a run, once its run controls exist. */
-  setPlayer(play: BaseParts['tools']['play']): void;
+  /** The App hands over its run controls, once they exist, so a tool's Play, Stop and Step work as its own buttons do. */
+  setRunner(runner: Runner): void;
   /** The App hands over its storage, once it has started. */
   setStorage(storage: StorageParts): void;
   /** The App hands over how its window opens save files, once the window exists. */
@@ -91,9 +111,11 @@ type LateParts = {
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
-  play?: BaseParts['tools']['play'];
+  runner?: Runner;
   storage?: StorageParts;
   openProject?: BaseParts['files']['openProject'];
+  // Plugins that asked to open a project before the window first drew, waiting for its opener.
+  openerWaits: (() => void)[];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -134,6 +156,38 @@ function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
   };
 }
 
+// A tool's Play, Stop and Step go to the App's run controls; its own project goes in as a throwaway copy.
+function makeForwardingTools(late: LateParts, setup: BaseSetup): BaseParts['tools'] {
+  return {
+    open: setup.openTool,
+    showBlock: setup.showBlock,
+    showPalette: setup.showPalette,
+    play: () => joined(late.runner).play(),
+    playProject: (project, options) =>
+      joined(late.runner).playProgram(makeThrowawayProgram(late, project), options),
+    stop: () => {
+      joined(late.runner).stop();
+    },
+    step: () => joined(late.runner).step(),
+    resume: () => {
+      joined(late.runner).resume();
+    },
+  };
+}
+
+type ProjectToOpen = Parameters<BaseParts['files']['openProject']>[0];
+
+// A plugin may open a project from its start, as a link to a project does, before the window first
+// draws: the call waits for the window's opener.
+async function openOnceDrawn(late: LateParts, file: ProjectToOpen): Promise<boolean> {
+  if (late.openProject === undefined) {
+    await new Promise<void>((resolve) => {
+      late.openerWaits.push(resolve);
+    });
+  }
+  return joined(late.openProject)(file);
+}
+
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
@@ -142,15 +196,11 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     announce: setup.announce,
     notify: setup.notify,
     assets: setup.assets,
-    tools: {
-      open: setup.openTool,
-      showBlock: setup.showBlock,
-      play: () => joined(late.play)(),
-    },
+    tools: makeForwardingTools(late, setup),
     files: {
       saveFile: () => joined(late.storage).saveFile(),
       readFile: (bytes) => joined(late.storage).readFile(bytes),
-      openProject: (file) => joined(late.openProject)(file),
+      openProject: (file) => openOnceDrawn(late, file),
     },
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
@@ -160,11 +210,9 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       }),
     changeUserSetting: setup.changeUserSetting,
     server: {
-      address: () =>
-        chooseServerAddress(
-          setup.readUserValues()['app.serverAddress'],
-          import.meta.env.VITE_RBS_SERVER,
-        ),
+      address: () => chosenServerAddress(setup.readUserValues()),
+      // A connector never given an address stays off.
+      ...(setup.serverConnection ?? makeServerConnector()),
     },
     program: makeForwardingProgram(late),
     engine: makeForwardingEngine(late),
@@ -229,7 +277,7 @@ type Layers = {
   setup: BaseSetup;
 };
 
-type HandOvers = Pick<Base, 'setWords' | 'setPlayer' | 'setStorage' | 'setProjectOpener'>;
+type HandOvers = Pick<Base, 'setWords' | 'setRunner' | 'setStorage' | 'setProjectOpener'>;
 
 // What the App hands over once it exists. It is kept in `late`, so it stays across rebuilds.
 function makeHandOvers(late: LateParts): HandOvers {
@@ -237,14 +285,15 @@ function makeHandOvers(late: LateParts): HandOvers {
     setWords: (findText) => {
       late.findText = findText;
     },
-    setPlayer: (play) => {
-      late.play = play;
+    setRunner: (runner) => {
+      late.runner = runner;
     },
     setStorage: (storage) => {
       late.storage = storage;
     },
     setProjectOpener: (openProject) => {
       late.openProject = openProject;
+      for (const resume of late.openerWaits.splice(0)) resume();
     },
   };
 }
@@ -292,7 +341,7 @@ async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base
 
 /** Starts the Kernel with the chosen plugins, then makes the Program and the Engine. */
 export async function startBase(setup: BaseSetup): Promise<Base> {
-  const late: LateParts = { presetSettings: setup.presetSettings };
+  const late: LateParts = { presetSettings: setup.presetSettings, openerWaits: [] };
   const kernel = await startPlugins({
     catalog: setup.catalog,
     chosen: setup.chosen,

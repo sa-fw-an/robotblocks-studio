@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Nota okuyucu",
+  "description": "LilyPond, ABC ve MusicXML dışa aktarımları için bir projenin çaldığı notaları nota yazısı olarak okur.",
+  "roundedPitch": "{hz} Hz, {cents} sent uzaklıkla {pitch} olarak yazılır.",
+  "roundedPitches": "Bazı perdeler iki tuşun arasına düşer, bu yüzden en yakın tuşta yazılırlar. Dosyanın başı onları, her birinin kaç sent saptığıyla birlikte listeler.",
+  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra yeniden dışa aktar.",
+  "nothingPlayedYet": "Bu çalışmada henüz hiç nota çalmadı, bu yüzden kaydedilecek bir şey yok.",
+  "record-notation": {
+    "label": "notayı kaydet",
+    "help": "Bu kümenin buradan sonra çaldığı notaları kaydetme blokları için kaydetmeye başlar. Bir küme kaydedince, kaydetme blokları yalnızca kaydedilen notaları yazar."
+  }
+}

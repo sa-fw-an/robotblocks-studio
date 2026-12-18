@@ -37,5 +37,12 @@
     "parallelOctaves": "octavas paralelas",
     "hiddenFifths": "quintas ocultas",
     "hiddenOctaves": "octavas ocultas"
+  },
+  "toolLine": "Mira cómo cambian los valores mientras corre",
+  "play": "Tocar",
+  "statusLine": {
+    "ready": "Pulsa Tocar para ver cómo cambian los valores.",
+    "running": "En marcha. Los valores cambian mientras corren los bloques.",
+    "noStart": "Nada empieza con Tocar todavía. Añade un bloque empezar y pulsa Tocar."
   }
 }

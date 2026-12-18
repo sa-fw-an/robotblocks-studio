@@ -1,5 +1,18 @@
 {
+  "title": "Oscilloscopio",
+  "description": "Guarda la forma del suono di ogni tartaruga in questo momento, come onde in movimento.",
   "oscilloscope": {
-    "label": "oscilloscopio"
-  }
+    "label": "oscilloscopio",
+    "help": "Clicca per aprire l'Oscilloscopio: la forma del suono di ogni tartaruga in questo momento."
+  },
+  "zoomIn": "Ingrandisci",
+  "zoomOut": "Rimpicciolisci",
+  "pause": "Pausa",
+  "wave": "L'onda del suono della tartaruga {thread} in questo momento",
+  "noSound": "Suona il progetto per vedere un'onda per ogni tartaruga che fa un suono.",
+  "toolLine": "Guarda l'onda sonora mentre suona",
+  "play": "Suona",
+  "zoomShown": "{zoom}×",
+  "turtles": "Tartarughe che suonano: {count}",
+  "noStart": "Ancora niente parte con Suona. Aggiungi un blocco inizio, poi premi Suona."
 }

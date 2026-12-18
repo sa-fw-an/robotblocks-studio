@@ -11,7 +11,8 @@ the project plays and draws.
 
 ## The tool
 
-It counts when it opens, and again on **Refresh**. When a count is done, screen readers hear
+It counts when it opens, and again on **Refresh**, its main action. The status line says how many
+blocks it counted. When a count is done, screen readers hear
 "Statistics updated."
 
 **What your project uses.** It reads the project with `api.program.read()` and counts every
@@ -22,6 +23,11 @@ same numbers from a table that is not shown. Right to left, the bars grow from t
 
 The titles come from the plugins themselves, through `api.text.pluginTitle`. A plugin with no
 title, like one that isn't installed, shows its own name.
+
+**Skills used.** A radar chart scores the project on eleven areas: rhythm, pitch, tone, mouse,
+pen, number, flow, action, sensors, media and mice. Each block counts for its palette's area
+(`rubric-scores.ts`), and an area's score is how many different kinds of block from it the project
+uses. The edge stands for at least 4 kinds. Screen readers read the scores from a table.
 
 **What it played.** It runs a headless render of the project (`api.engine.renderHeadless`), cut at
 600 seconds as the exporters are, and adds up its messages:
@@ -43,7 +49,7 @@ Rests are not counted: a rest sends no message, so the numbers can't know about 
 
 ## Needs
 
-- `tools`: the Tools palette.
+- `tools`: the Tool blocks palette.
 
 ## Services it gives
 

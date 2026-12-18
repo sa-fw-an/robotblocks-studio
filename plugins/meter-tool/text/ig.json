@@ -1,5 +1,36 @@
 {
+  "title": "Mita",
+  "description": "Họrọ iti n'otu ogwe na ndị siri ike n'ime ha, nụ ha, wee debe ha dị ka ngọngọ.",
+  "templates": {
+    "meter": "mita"
+  },
   "meter": {
-    "label": "mita"
+    "label": "mita",
+    "help": "Pịa ka imepe ngwaọrụ Mita. Tinye ngọngọ tọọ mita n'ime ka ịmalite site na mita ya."
+  },
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "makeBlocks": "Mee ngọngọ",
+  "beats": "Iti n'otu ogwe",
+  "beatValue": "Uru iti",
+  "beatValueTop": "Uru iti, nọmba elu",
+  "beatValueBottom": "Uru iti, nọmba ala",
+  "over": "/",
+  "hint": "Pịa iti ka ime ya ka ọ sie ike ma ọ bụ dị nro. Iti siri ike na-egwu elu karịa.",
+  "strongBeats": "Iti siri ike",
+  "beat": "Iti {number}",
+  "toolLine": "Họrọ iti n'ogwe ọ bụla",
+  "commonBeatValues": "Uru iti a na-ahụkarị",
+  "strong": "siri ike",
+  "weak": "dị nro",
+  "status": {
+    "strong": "{sign}: iti siri ike {beats}",
+    "noStrong": "{sign}: enweghị iti siri ike",
+    "made": "Emeela ngọngọ mita. Wepu na-eweghachi ha."
+  },
+  "more": "Edinam ndị ọzọ",
+  "reset": "Laghachi na mita nke ngọngọ ngwaọrụ ahụ",
+  "steps": {
+    "makeMeter": "Mee ngọngọ mita"
   }
 }

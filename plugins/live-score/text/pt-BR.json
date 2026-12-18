@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Partitura ao vivo",
+  "description": "Veja o programa como partitura enquanto ele toca: as notas, a bateria e os movimentos da tartaruga numa só linha do tempo.",
+  "live-score": {
+    "label": "partitura ao vivo",
+    "help": "Clique para abrir a Partitura ao vivo: as notas, a bateria e os movimentos da tartaruga do programa desenhados como partitura enquanto ele toca."
+  },
+  "empty": "Aperte Executar para ver a partitura aqui.",
+  "turtleNumber": "tartaruga {number}",
+  "follow": "Acompanhar",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Reduzir",
+    "in": "Ampliar",
+    "reset": "{percent}, voltar ao tamanho normal"
+  },
+  "playBar": "Tocar o compasso {bar}",
+  "view": "Visão",
+  "staff": "Pauta",
+  "pianoRoll": "Rolo de piano",
+  "mode": {
+    "label": "Modo",
+    "view": "Ver",
+    "edit": "Editar"
+  },
+  "condensed": {
+    "parts": "Partes",
+    "separate": "Partes separadas",
+    "condensed": "Condensada",
+    "name": "Todas as partes",
+    "unavailable": "Condensada precisa que todas as partes estejam no mesmo metro, para as barras de compasso combinarem. Estas partes estão em metros diferentes: troque para Partes separadas para ver."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "para {instrument}",
+  "centsFromKey": "{cents} cents de {key}",
+  "clefLines": {
+    "forward": "para frente",
+    "back": "para trás",
+    "left": "esquerda",
+    "right": "direita",
+    "set": "definir"
+  },
+  "moves": {
+    "forward": "para frente {amount}",
+    "back": "para trás {amount}",
+    "left": "esquerda {amount}",
+    "right": "direita {amount}",
+    "arc": "arco {angle}, raio {radius}",
+    "setHeading": "definir direção {heading}",
+    "setXY": "definir x {x}, y {y}",
+    "bezier": "bezier até x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, compasso {bar}, {thread}",
+    "move": "{move}, {seconds} segundos, {thread}",
+    "pickupNote": "{sound}, {value}, anacruse, {thread}"
+  },
+  "values": {
+    "whole": "semibreve",
+    "half": "mínima",
+    "quarter": "semínima",
+    "eighth": "colcheia",
+    "sixteenth": "semicolcheia",
+    "thirtySecond": "fusa",
+    "sixtyFourth": "semifusa",
+    "dotted": "{value} pontuada",
+    "doubleDotted": "{value} com dois pontos",
+    "other": "nota de {value}"
+  },
+  "edit": {
+    "changed": "Mudou para {value}.",
+    "fromBlocks": "Isto vem de outros blocos. Mude nos blocos.",
+    "onlyInBlocks": "Isto só pode ser mudado nos blocos.",
+    "setDrum": "Este tambor vem de um bloco definir bateria. Mude nos blocos.",
+    "changesAll": "Muda todos os lugares onde este bloco toca ({count}).",
+    "added": "{value} foi adicionado. Aperte Executar para ouvir.",
+    "notOnce": "A nota antes deste lugar toca mais de uma vez. Coloque a nota nos blocos.",
+    "tied": "Juntada com a próxima nota. Aperte Executar para ouvir.",
+    "untied": "A ligadura foi tirada. Aperte Executar para ouvir.",
+    "noNextNote": "Não há nenhuma nota depois desta para juntar.",
+    "tieNotNext": "A próxima nota não é o bloco logo depois deste. Junte as notas nos blocos.",
+    "tieSamePitch": "Uma ligadura junta a mesma altura, e estas notas não têm nenhuma altura em comum.",
+    "tupletMade": "Foi feita uma quiáltera de {count} notas. Aperte Executar para ouvir.",
+    "tupletRemoved": "A quiáltera foi tirada. Aperte Executar para ouvir.",
+    "tupletTooFew": "Não há {count} notas a partir desta.",
+    "tupletNotInRow": "Estas {count} notas não são blocos de nota em sequência. Faça a quiáltera nos blocos.",
+    "notTuplet": "Estas {count} notas somam um valor de nota comum, então não formam uma quiáltera.",
+    "inTuplet": "Esta nota já está em uma quiáltera. Mude nos blocos.",
+    "unevenShift": "Blocos como inverter, em volta desta nota, mudam cada altura de um jeito diferente. Mude nos blocos.",
+    "tiedWrittenDifferently": "Estas notas juntadas estão escritas de jeitos diferentes, então não podem mudar juntas. Mude nos blocos.",
+    "condensed": "Troque para Partes separadas para editar."
+  },
+  "steps": {
+    "pitch": "Mudar uma altura na Partitura ao vivo",
+    "length": "Mudar a duração de uma nota na Partitura ao vivo",
+    "drum": "Mudar um tambor na Partitura ao vivo",
+    "move": "Mudar um movimento da tartaruga na Partitura ao vivo",
+    "add": "Adicionar uma nota pela Partitura ao vivo",
+    "tie": "Juntar notas na Partitura ao vivo",
+    "untie": "Separar notas na Partitura ao vivo",
+    "tuplet": "Fazer uma quiáltera na Partitura ao vivo",
+    "untuplet": "Tirar uma quiáltera na Partitura ao vivo"
+  },
+  "slots": {
+    "steps": "passos",
+    "degrees": "graus",
+    "angle": "ângulo",
+    "radius": "raio",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Laço, voltas: {passes}, {thread}"
+  },
+  "actions": {
+    "label": "Nota escolhida",
+    "tie": "Juntar",
+    "tuplet": "Quiáltera…",
+    "tupletCounts": "Quiáltera de quantas notas",
+    "tupletOf": "Quiáltera de {count} notas"
+  },
+  "toolLine": "Veja as notas como partitura enquanto elas tocam",
+  "play": "Executar"
+}

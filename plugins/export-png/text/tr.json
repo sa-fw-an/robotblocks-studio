@@ -1,1 +1,6 @@
-{}
+{
+  "title": "PNG dışa aktarma",
+  "description": "Sahnenin resmini, bir çalıştırmanın sonunda sahnenin gösterdiği gibi, PNG dosyası olarak kaydeder.",
+  "label": "Sahne resmi (PNG)",
+  "labelNow": "Sahnenin şu anki resmi (PNG)"
+}

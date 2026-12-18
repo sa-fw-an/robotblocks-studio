@@ -1,6 +1,7 @@
-import type { PlainValue } from '@rbs/plugin-api';
+import type { DropdownOption, PlainValue, SettingDefinition } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
+import { fillWords } from './language-files';
 import { SettingControl } from './SettingControl';
 import { nearbyTextKey } from './setting-sections';
 import type { SettingEntry } from './setting-sections';
@@ -10,8 +11,36 @@ type SettingRowProps = {
   value: PlainValue;
   findText: FindText;
   choiceWords: (choice: string) => string;
+  valueOptions: readonly DropdownOption[] | undefined;
   change: (value: PlainValue) => void;
 };
+
+// A number with both limits says them, so a value outside them isn't a surprise.
+function rangeWords(definition: SettingDefinition, findText: FindText): string | undefined {
+  if (definition.type !== 'number') return undefined;
+  const { min, max } = definition.rules ?? {};
+  if (min === undefined || max === undefined) return undefined;
+  return fillWords(findText('window.settings.range'), { min, max });
+}
+
+type SettingWordsProps = { definition: SettingDefinition; label: string; findText: FindText };
+
+// The setting's name, where it is kept, its help line and its limits.
+function SettingWords({ definition, label, findText }: SettingWordsProps): ReactNode {
+  const helpKey = nearbyTextKey(definition, 'help');
+  const help = findText(helpKey);
+  const range = rangeWords(definition, findText);
+  return (
+    <div className="rbs-setting-words">
+      <span className="rbs-setting-name">{label}</span>
+      <span className="rbs-setting-scope">
+        {findText(`window.settings.scope.${definition.scope}`)}
+      </span>
+      {help !== helpKey && <span className="rbs-setting-help">{help}</span>}
+      {range !== undefined && <span className="rbs-setting-help">{range}</span>}
+    </div>
+  );
+}
 
 /** One row: the setting's name, a short line about it, where it is kept, and its control. */
 export function SettingRow({
@@ -19,33 +48,22 @@ export function SettingRow({
   value,
   findText,
   choiceWords,
+  valueOptions,
   change,
 }: SettingRowProps): ReactNode {
   const { definition } = entry;
   const label = findText(definition.label);
-  const helpKey = nearbyTextKey(definition, 'help');
-  const help = findText(helpKey);
-  // Edit steps can't change project settings yet, so those are only shown.
-  const isProject = definition.scope === 'project';
   return (
     <div className="rbs-setting-row">
-      <div className="rbs-setting-words">
-        <span className="rbs-setting-name">{label}</span>
-        <span className="rbs-setting-scope">
-          {findText(`window.settings.scope.${definition.scope}`)}
-        </span>
-        {help !== helpKey && <span className="rbs-setting-help">{help}</span>}
-        {isProject && (
-          <span className="rbs-setting-help">{findText('window.settings.projectLater')}</span>
-        )}
-      </div>
+      <SettingWords definition={definition} label={label} findText={findText} />
       <SettingControl
         fullName={entry.fullName}
         definition={definition}
         value={value}
         label={label}
         choiceWords={choiceWords}
-        isDisabled={isProject}
+        valueOptions={valueOptions}
+        isProject={definition.scope === 'project'}
         change={change}
       />
     </div>

@@ -4,16 +4,11 @@ import type { PluginApi, ProjectAsset } from '@rbs/plugin-api';
 import type { SoundPitchService } from '../../sound/services';
 import { centerHz, centsAbove, HIGHEST_CENTS, LOWEST_CENTS, nearestNote } from '../center-pitch';
 import { setSampleStep } from '../sampler-edits';
+import { LiveTuner } from './live-tuner';
+import { Needle, withSign } from './needle';
 import type { ControlProps } from './sample-controls';
 
-// The needle counts as in tune within this many cents either way.
-const IN_TUNE_CENTS = 10;
 const CENTS_PER_OCTAVE = 1200;
-
-// A number of cents shown with its sign: +12, 0 or -12.
-function withSign(cents: number): string {
-  return `${cents > 0 ? '+' : ''}${String(cents)}`;
-}
 
 // What the tuner knows about the sample's sound: nothing yet, its pitch, or that it has none.
 type Reading = { kind: 'finding' } | { kind: 'found'; hz: number } | { kind: 'no-pitch' };
@@ -70,44 +65,6 @@ function Tuner({ props, asset, cents }: TunerProps): ReactNode {
   );
 }
 
-// A needle on a scale from 50 cents flat to 50 cents sharp. The scale's
-// drawing units are cents, so the needle sits at its own number.
-function Needle({ api, off }: { api: PluginApi; off: number }): ReactNode {
-  const shown = Math.min(Math.max(off, LOWEST_CENTS), HIGHEST_CENTS);
-  return (
-    <div className="sampler-needle">
-      <span aria-hidden="true">{api.text.find('tool.flat')}</span>
-      <svg
-        role="meter"
-        aria-label={api.text.find('tool.tuner')}
-        aria-valuemin={LOWEST_CENTS}
-        aria-valuemax={HIGHEST_CENTS}
-        aria-valuenow={shown}
-        viewBox={`${String(LOWEST_CENTS)} 0 ${String(HIGHEST_CENTS - LOWEST_CENTS)} 20`}
-        preserveAspectRatio="none"
-      >
-        <rect
-          className="sampler-in-tune"
-          x={-IN_TUNE_CENTS}
-          y={4}
-          width={2 * IN_TUNE_CENTS}
-          height={12}
-        />
-        <line className="sampler-scale" x1={LOWEST_CENTS} x2={HIGHEST_CENTS} y1={10} y2={10} />
-        <line
-          className="sampler-pointer"
-          data-in-tune={Math.abs(off) <= IN_TUNE_CENTS}
-          x1={shown}
-          x2={shown}
-          y1={0}
-          y2={20}
-        />
-      </svg>
-      <span aria-hidden="true">{api.text.find('tool.sharp')}</span>
-    </div>
-  );
-}
-
 function saveCents(props: ControlProps, cents: number): void {
   const { api, top } = props;
   api.program.apply(setSampleStep(api.program.read(), top, { slot: 'cents', value: cents }));
@@ -144,10 +101,11 @@ function CentsSlider({ props, cents, onDrag }: CentsProps): ReactNode {
           onBlur={finish}
         />
       </label>
-      <div className="rbs-tool-row">
+      <div className="sampler-cents">
         <output>{api.text.find('tool.centsShown').replace('{cents}', withSign(cents))}</output>
         <button
           type="button"
+          className="rbs-tool-quiet"
           disabled={sample.cents === 0}
           onClick={() => {
             saveCents(props, 0);
@@ -166,14 +124,19 @@ export function TuningSection(props: ControlProps): ReactNode {
   const [draft, setDraft] = useState<number | undefined>(undefined);
   const cents = draft ?? sample.cents;
   return (
-    <fieldset className="sampler-tuning rbs-tool-box">
-      <legend>{api.text.find('tool.tuner')}</legend>
+    <section
+      role="group"
+      aria-label={api.text.find('tool.tuner')}
+      className="rbs-tool-card sampler-tuning"
+    >
+      <h3 className="rbs-tool-heading">{api.text.find('tool.tuner')}</h3>
       {sample.asset === undefined ? (
         <p>{api.text.find('tool.tuneWhat')}</p>
       ) : (
         <Tuner props={props} asset={sample.asset} cents={cents} />
       )}
+      <LiveTuner {...props} />
       <CentsSlider props={props} cents={cents} onDrag={setDraft} />
-    </fieldset>
+    </section>
   );
 }

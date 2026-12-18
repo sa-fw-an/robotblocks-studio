@@ -1,48 +1,130 @@
 {
+  "title": "Timbre",
+  "description": "Ejapo nde tembiporu peteĩ sintetizador, peteĩ envolvente ha filtro-gui, upéi embopu emoĩ tembiporu ndive.",
   "timbre": {
     "label": "timbre",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Eikutu embojuruja hag̃ua Timbre tembipuru’i. Bloque oĩva ipype ojapo peteĩ tembiporu ko téra reheve, emoĩ tembiporu-pe g̃uarã."
   },
   "oscillator": {
+    "label": "oscilador",
     "slots": {
-      "type": "hesegua",
-      "partials": "parcial rehegua"
+      "type": "mba’éichagua",
+      "partials": "parcial-kuéra"
+    },
+    "help": "Timbre bloque ryepýpe: tembiporu ha’e peteĩ sintetizador soro ko ondulación ha iparcial peteĩha reheve.",
+    "options": {
+      "sine": "pyti’a",
+      "square": "irundy yke",
+      "triangle": "mbohapy takamby",
+      "sawtooth": "tãi akua"
     }
   },
   "am-synth": {
-    "label": "AM sintetizador rehegua",
+    "label": "sintetizador AM",
     "slots": {
-      "harmonicity": "armonidad rehegua"
-    }
+      "harmonicity": "armonicidad"
+    },
+    "help": "Timbre bloque ryepýpe: tembiporu ha’e peteĩ modulador de amplitud, peteĩ ondulación omoambuéva ambue pu hatãngue."
   },
   "fm-synth": {
-    "label": "FM sintetizador rehegua",
+    "label": "sintetizador FM",
     "slots": {
-      "modulation": "índice de modulación rehegua"
-    }
+      "modulation": "índice de modulación"
+    },
+    "help": "Timbre bloque ryepýpe: tembiporu ha’e peteĩ modulador de frecuencia, peteĩ ondulación omoambuéva ambue pu."
   },
   "duo-synth": {
-    "label": "dúo sintetizador rehegua",
+    "label": "sintetizador dúo",
     "slots": {
-      "rate": "vibrato tasa rehegua",
-      "intensity": "vibrato mbarete rehegua"
-    }
+      "rate": "vibrato pya’ekue",
+      "intensity": "vibrato mbaretekue"
+    },
+    "help": "Timbre bloque ryepýpe: tembiporu ha’e mokõi ñe’ẽ oñondive, ko vibrato reheve."
   },
   "envelope": {
+    "label": "envolvente",
     "slots": {
-      "attack": "g̃uahẽmbaite",
-      "decay": "kaigue",
-      "sustain": "mbojoko",
-      "release": "mosãso"
-    }
+      "attack": "ataque",
+      "decay": "caída",
+      "sustain": "sostén",
+      "release": "liberación"
+    },
+    "help": "Timbre bloque ryepýpe: mba’éichapa peteĩteĩ nota ojupi, oguejy ipu opytávape, ha okañy mbeguemi, 0 guive 100 peve."
   },
   "filter": {
+    "label": "filtro",
     "slots": {
-      "type": "hesegua",
-      "rolloff": "rolloff rehegua",
-      "frequency": "osyryha"
+      "type": "mba’éichagua",
+      "rolloff": "atenuación",
+      "frequency": "frecuencia"
+    },
+    "help": "Timbre bloque ryepýpe: peteĩteĩ nota opu ko filtro rupive, oipe’áva ipu pehẽ.",
+    "options": {
+      "highpass": "pasa altos",
+      "lowpass": "pasa bajos",
+      "bandpass": "pasa banda",
+      "highshelf": "estante alto",
+      "lowshelf": "estante bajo",
+      "notch": "muesca",
+      "allpass": "pasa todo",
+      "peaking": "pico"
     }
+  },
+  "partial": {
+    "label": "parcial",
+    "slots": {
+      "weight": "pohyikue"
+    },
+    "help": "Timbre bloque ryepýpe: mba’éichapa hatã armónico oúva, 0 guive 1 peve. Parcial peteĩha ha’e nota voi."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Ejapo nde tembiporu pu",
+    "useIt": "Embopu emoĩ tembiporu {name} reheve.",
+    "play": "Embopu",
+    "synth": "Sintetizador",
+    "kinds": {
+      "oscillator": "Oscilador",
+      "am": "AM sintetizador",
+      "fm": "FM sintetizador",
+      "duo": "Dúo sintetizador"
+    },
+    "envelope": "Envolvente",
+    "effects": "Efecto",
+    "pickEffect": "Eiporavo peteĩ efecto embojoapy hag̃ua timbre-pe.",
+    "effectKinds": {
+      "tremolo": "Trémolo",
+      "vibrato": "Vibrato",
+      "chorus": "Coro",
+      "phaser": "Phaser",
+      "distortion": "Distorsión"
+    },
+    "effectSettings": {
+      "rate": "pya’ekue",
+      "depth": "hypy’ũ",
+      "intensity": "mbarete",
+      "delay": "ñeha’arõ (ms)",
+      "octaves": "octava",
+      "base": "frecuencia ypy",
+      "amount": "distorsión mbovy"
+    },
+    "filters": "Filtro",
+    "addFilter": "Embojoapy peteĩ filtro",
+    "partials": "Parcial",
+    "addPartial": "Embojoapy peteĩ parcial",
+    "remove": "Enohẽ",
+    "noTimbre": "Ko proyecto ndoguerekói gueteri timbre bloque.",
+    "addTimbre": "Embojoapy peteĩ timbre bloque",
+    "made": "Ojejapo peteĩ timbre bloque. Ñembojevy oipe’a jey."
+  },
+  "edits": {
+    "addTimbre": "Embojoapy peteĩ timbre bloque",
+    "change": "Emoambue timbre",
+    "chooseSynth": "Eiporavo timbre sintetizador",
+    "add": "Embojoapy timbre-pe",
+    "remove": "Enohẽ timbre-gui"
   }
 }

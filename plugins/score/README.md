@@ -82,9 +82,20 @@ the same score. It adds no blocks and nothing on screen.
 - Notes inside notes as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Extras (`logic.extras`) | `record-notation` (Command): from here on, the notes its stack plays are recorded for the save blocks. |
+
+Without a `record-notation` block, the save blocks of the exporters write every note the run
+played before them. Once any stack runs one, they write only recorded notes: those its stack
+played at or after it (`heard-run.ts`). An unrecorded note before a recorded one leaves a rest.
+
 ## Needs
 
 - `music`: the score is made from music's messages, and starts at `music.settings`.
+- `logic`: the record notation block sits in its Extras palette.
 - `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
 
 ## Services it gives
@@ -101,8 +112,11 @@ stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter
   `keySignature(tonic, mode)` gives
   a key's sharps or flats, for the MIDI exporter. `programOf(instrument)` gives the General MIDI
   program the MIDI exporter writes; `instrumentOf(program)`, `drumOf(key)` and
-  `drumOfKeyAt(key, placed)` read one back, for Import Music. Types in `services.ts`.
+  `drumOfKeyAt(key, placed)` read one back, for Import music.
+  `readWhenHeard(runTime, use)` waits until the live run is heard at that run time, then reads the
+  notes played before it as a score and hands it to `use`, for the save blocks of the exporters;
+  it keeps the live run's messages for this (`heard-run.ts`). Types in `services.ts`.
 
 ## Messages it sends
 
-None.
+- `score.recordingStarted` `{ thread }`: a record notation block ran in this thread.

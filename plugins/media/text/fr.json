@@ -1,6 +1,63 @@
 {
   "title": "Médias",
+  "description": "Images, texte et sons : montre-les sur la scène, habille une tortue avec une image, et fais lire des mots à voix haute.",
   "palettes": {
     "media": "Médias"
+  },
+  "add-file": {
+    "label": "Ajouter une image, un son ou un fichier de données…",
+    "step": "Ajouter un fichier",
+    "added": "Ajouté. Choisis-le dans un bloc qui a une case fichier.",
+    "refused": "Ce fichier ne peut pas être ajouté. Utilise une image, un son, ou un fichier JSON ou texte de 20 Mo ou moins."
+  },
+  "errors": {
+    "missingFile": "Ce navigateur n'a pas ce fichier. Ajoute-le à nouveau avec Ajouter une image, un son ou un fichier de données.",
+    "notAPicture": "Ce n'est pas une image. Branche un bloc image.",
+    "noSound": "Active l'extension Son pour jouer des fichiers son."
+  },
+  "image": {
+    "label": "image",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Une image ajoutée au projet, pour les blocs montrer et avatar. Sans fichier choisi, il n'y a pas d'image."
+  },
+  "show": {
+    "label": "montrer",
+    "slots": {
+      "size": "taille",
+      "what": "quoi"
+    },
+    "help": "Montre une image ou du texte à l'endroit de la tortue. Une image fait taille pas de large ; le texte fait taille pas de haut."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "taille",
+      "picture": "image"
+    },
+    "help": "Habille la tortue avec une image, de taille pas de large. Sans image, la tortue garde son propre look."
+  },
+  "clear-media": {
+    "label": "effacer les médias",
+    "help": "Enlève les images que cette tortue a montrées. Le texte montré reste jusqu'à Effacer."
+  },
+  "speak": {
+    "label": "dire",
+    "slots": {
+      "text": "texte"
+    },
+    "help": "Lit le texte à voix haute avec la voix du navigateur."
+  },
+  "play-sound-file": {
+    "label": "jouer un fichier son",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Joue un son ajouté au projet, en rythme avec la musique."
+  },
+  "stop-sound-file": {
+    "label": "arrêter les fichiers son",
+    "help": "Arrête tous les fichiers son qui jouent maintenant, quelle que soit la tortue qui les a lancés."
   }
 }

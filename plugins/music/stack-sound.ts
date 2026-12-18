@@ -58,6 +58,9 @@ function makeToggleStep(project: Project, block: BlockId, choice: keyof StackSou
   const others = sound[choice].filter((id) => id !== block);
   const after: StackSound = { ...sound, [choice]: isOn ? others : [...others, block] };
   const isKept = (id: BlockId) => project.blocks[id] !== undefined;
+  // Music's plugin data holds more than these two lists, like named temperaments, so the rest is kept.
+  const before = project.pluginData.music;
+  const otherData = isPlainObject(before) ? before : {};
   return {
     label: `music.menu.${choice}`,
     source: 'user',
@@ -65,8 +68,12 @@ function makeToggleStep(project: Project, block: BlockId, choice: keyof StackSou
       {
         kind: 'setPluginData',
         plugin: 'music',
-        before: project.pluginData.music,
-        after: { muted: after.muted.filter(isKept), soloed: after.soloed.filter(isKept) },
+        before,
+        after: {
+          ...otherData,
+          muted: after.muted.filter(isKept),
+          soloed: after.soloed.filter(isKept),
+        },
       },
     ],
     focus: [block],

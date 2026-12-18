@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Canlı partitura",
+  "description": "Proqram səslənərkən onu nota yazısı kimi gör: onun notaları, təbilləri və tısbağa hərəkətləri bir zaman xəttində.",
+  "live-score": {
+    "label": "canlı partitura",
+    "help": "Canlı partituranı açmaq üçün kliklə: proqramın notaları, təbilləri və tısbağa hərəkətləri səslənərkən nota yazısı kimi çəkilir."
+  },
+  "empty": "Partituranı burada görmək üçün Səsləndir düyməsini bas.",
+  "turtleNumber": "tısbağa {number}",
+  "follow": "İzlə",
+  "zoom": {
+    "label": "Miqyas",
+    "out": "Uzaqlaşdır",
+    "in": "Yaxınlaşdır",
+    "reset": "{percent}, normal ölçüyə qaytar"
+  },
+  "playBar": "{bar} xanəsini səsləndir",
+  "view": "Görünüş",
+  "staff": "Nota sətri",
+  "pianoRoll": "Piano lenti",
+  "mode": {
+    "label": "Rejim",
+    "view": "Baxış",
+    "edit": "Dəyişmə"
+  },
+  "condensed": {
+    "parts": "Hissələr",
+    "separate": "Ayrı hissələr",
+    "condensed": "Sıxılmış",
+    "name": "Bütün hissələr",
+    "unavailable": "Sıxılmış görünüş üçün bütün hissələr eyni metrdə olmalıdır ki, xanə xətləri üst-üstə düşsün. Bu hissələr fərqli metrlərdədir: onları görmək üçün Ayrı hissələrə keç."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} alətinə",
+  "centsFromKey": "{key} tonallığından {cents} sent",
+  "clefLines": {
+    "forward": "irəli get",
+    "back": "geri get",
+    "left": "sola dön",
+    "right": "sağa dön",
+    "set": "təyin et"
+  },
+  "moves": {
+    "forward": "irəli {amount}",
+    "back": "geri {amount}",
+    "left": "sola {amount}",
+    "right": "sağa {amount}",
+    "arc": "qövs {angle}, radius {radius}",
+    "setHeading": "istiqaməti təyin et {heading}",
+    "setXY": "x {x}, y {y} təyin et",
+    "bezier": "bezier: x {x}, y {y} nöqtəsinə"
+  },
+  "labels": {
+    "note": "{sound}, {value}, xanə {bar}, {thread}",
+    "move": "{move}, {seconds} saniyə, {thread}",
+    "pickupNote": "{sound}, {value}, natamam xanə, {thread}"
+  },
+  "values": {
+    "whole": "bütöv nota",
+    "half": "yarım nota",
+    "quarter": "dörddəbir nota",
+    "eighth": "səkkizdəbir nota",
+    "sixteenth": "on altıdabir nota",
+    "thirtySecond": "otuz ikidəbir nota",
+    "sixtyFourth": "altmış dörddəbir nota",
+    "dotted": "nöqtəli {value}",
+    "doubleDotted": "iki nöqtəli {value}",
+    "other": "{value} nota"
+  },
+  "edit": {
+    "changed": "{value} olaraq dəyişdi.",
+    "fromBlocks": "Bu başqa bloklardan gəlir. Onu bloklarda dəyiş.",
+    "onlyInBlocks": "Bunu yalnız bloklarda dəyişmək olar.",
+    "setDrum": "Bu təbil Təbili təyin et blokundan gəlir. Onu bloklarda dəyiş.",
+    "changesAll": "Bu blokun səsləndiyi bütün yerləri dəyişir ({count}).",
+    "added": "{value} əlavə olundu. Eşitmək üçün Səsləndir düyməsini bas.",
+    "notOnce": "Bu yerdən əvvəlki nota bir dəfədən çox səslənir. Notanı bloklarda əlavə et.",
+    "tied": "Növbəti nota ilə birləşdirildi. Eşitmək üçün Səsləndir düyməsini bas.",
+    "untied": "Birləşmə götürüldü. Eşitmək üçün Səsləndir düyməsini bas.",
+    "noNextNote": "Bundan sonra birləşdiriləcək nota yoxdur.",
+    "tieNotNext": "Növbəti nota bundan dərhal sonrakı blok deyil. Onları bloklarda birləşdir.",
+    "tieSamePitch": "Birləşmə eyni səs yüksəkliyini birləşdirir, bu notaların isə ortaq səs yüksəkliyi yoxdur.",
+    "tupletMade": "{count} notadan xüsusi ritmik bölgü yaradıldı. Eşitmək üçün Səsləndir düyməsini bas.",
+    "tupletRemoved": "Xüsusi ritmik bölgü götürüldü. Eşitmək üçün Səsləndir düyməsini bas.",
+    "tupletTooFew": "Bundan başlayaraq {count} nota yoxdur.",
+    "tupletNotInRow": "Bu {count} nota ardıcıl nota blokları deyil. Xüsusi ritmik bölgünü bloklarda yarat.",
+    "notTuplet": "Bu {count} nota cəmdə adi nota dəyəri edir, ona görə xüsusi ritmik bölgü yaratmır.",
+    "inTuplet": "Bu nota artıq xüsusi ritmik bölgüdədir. Onu bloklarda dəyiş.",
+    "unevenShift": "Bu notanın ətrafındakı əks etdir kimi bloklar hər səs yüksəkliyini fərqli dəyişir. Onu bloklarda dəyiş.",
+    "tiedWrittenDifferently": "Bu birləşdirilmiş notalar fərqli yazılıb, ona görə birlikdə dəyişə bilməz. Onları bloklarda dəyiş.",
+    "condensed": "Dəyişmək üçün Ayrı hissələrə keç."
+  },
+  "steps": {
+    "pitch": "Canlı partiturada səs yüksəkliyini dəyiş",
+    "length": "Canlı partiturada notanın uzunluğunu dəyiş",
+    "drum": "Canlı partiturada təbili dəyiş",
+    "move": "Canlı partiturada tısbağa hərəkətini dəyiş",
+    "add": "Canlı partituradan nota əlavə et",
+    "tie": "Canlı partiturada notaları birləşdir",
+    "untie": "Canlı partiturada notaları ayır",
+    "tuplet": "Canlı partiturada xüsusi ritmik bölgü yarat",
+    "untuplet": "Canlı partiturada xüsusi ritmik bölgünü götür"
+  },
+  "slots": {
+    "steps": "addımlar",
+    "degrees": "dərəcə",
+    "angle": "bucaq",
+    "radius": "radius",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Dövr, {passes} dəfə, {thread}"
+  },
+  "actions": {
+    "label": "Seçilmiş nota",
+    "tie": "Birləşdir",
+    "tuplet": "Xüsusi ritmik bölgü…",
+    "tupletCounts": "Neçə notalıq xüsusi ritmik bölgü",
+    "tupletOf": "{count} notalıq xüsusi ritmik bölgü"
+  },
+  "toolLine": "Notaları səslənərkən nota yazısı kimi gör",
+  "play": "Səsləndir"
+}

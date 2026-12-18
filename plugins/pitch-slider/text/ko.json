@@ -1,13 +1,27 @@
 {
-  "title": "피치 슬라이더",
+  "title": "음높이 슬라이더",
+  "description": "원하는 주파수로 밀어서 바로 들어 보고, 그 주파수를 음표로 남겨요.",
   "templates": {
-    "pitch-slider": "피치 슬라이더"
+    "pitch-slider": "음높이 슬라이더"
   },
   "pitch-slider": {
-    "label": "피치 슬라이더"
+    "label": "음높이 슬라이더",
+    "help": "누르면 음높이 슬라이더가 열려요. 안에 있는 헤르츠 블록마다 그 주파수의 한 옥타브 아래부터 한 옥타브 위까지 움직이는 슬라이더가 생겨요."
   },
+  "save": "행동으로 저장",
+  "hint": "슬라이더를 끌거나 화살표 키로 반음씩 움직여요(Shift를 누르면 옥타브씩).",
+  "slider": "슬라이더 {number}",
+  "hertz": "{hertz} Hz",
   "moveUp": "위로 이동",
   "moveDown": "아래로 이동",
-  "reset": "다시 놓기",
-  "actionName": "슬라이더"
+  "reset": "초기화",
+  "actionName": "슬라이더",
+  "steps": {
+    "save": "슬라이더를 행동으로 저장"
+  },
+  "toolDescription": "밀어서 어떤 음높이든 찾아요",
+  "play": "재생",
+  "stop": "정지",
+  "playingStatus": "슬라이더 {number} 재생 중",
+  "made": "음높이 슬라이더 행동을 만들었어요. 실행 취소로 되돌릴 수 있어요."
 }

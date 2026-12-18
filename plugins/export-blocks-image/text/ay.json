@@ -1,0 +1,12 @@
+{
+  "title": "Bloquenak jamuqa",
+  "description": "Bloquenakaman mä jamuqap waqaychi, SVG jan ukax PNG archiwjama.",
+  "svgLabel": "Bloquenakan jamuqapa (SVG)",
+  "pngLabel": "Bloquenakan jamuqapa (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Bloquenakan uñacht'äwip imaña (SVG)"
+    }
+  }
+}

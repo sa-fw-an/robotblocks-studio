@@ -26,14 +26,14 @@ function isMaximizeKey(event: KeyboardEvent): boolean {
 function makeActions(setup: FrameSetup, look: FrameLook): HeaderActions {
   const { store, tool, memory, remember } = setup;
   return {
-    toggleRolledUp: () => {
-      look.setIsRolledUp(!look.isRolledUp);
+    minimize: () => {
+      store.minimize(tool);
     },
     toggleMaximized: () => {
       look.setIsMaximized(!look.isMaximized);
     },
     toggleDocked: () => {
-      remember({ ...memory, isDocked: !memory.isDocked });
+      remember({ ...memory, isDocked: setup.mode !== 'docked' });
     },
     close: () => {
       store.askToClose(tool);
@@ -42,8 +42,6 @@ function makeActions(setup: FrameSetup, look: FrameLook): HeaderActions {
 }
 
 type FrameLook = {
-  isRolledUp: boolean;
-  setIsRolledUp: (isRolledUp: boolean) => void;
   isMaximized: boolean;
   setIsMaximized: (isMaximized: boolean) => void;
 };
@@ -51,7 +49,6 @@ type FrameLook = {
 /** The state and handlers of one tool window: it takes focus, gives it back, moves, and answers its keys. */
 export function useToolFrame(setup: FrameSetup) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
-  const [isRolledUp, setIsRolledUp] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
   const moves = useToolMoves({
     frame,
@@ -65,7 +62,7 @@ export function useToolFrame(setup: FrameSetup) {
   useEffect(() => {
     frame?.focus();
   }, [frame]);
-  const look = { isRolledUp, setIsRolledUp, isMaximized, setIsMaximized };
+  const look = { isMaximized, setIsMaximized };
   const actions = makeActions(setup, look);
   const isMovable = setup.mode === 'floating' && !isMaximized;
 
@@ -85,5 +82,5 @@ export function useToolFrame(setup: FrameSetup) {
     }
   }
 
-  return { setFrame, isRolledUp, isMaximized, isMovable, moves, actions, hearKey };
+  return { setFrame, isMaximized, isMovable, moves, actions, hearKey };
 }

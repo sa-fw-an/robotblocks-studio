@@ -71,7 +71,7 @@ function showProblem(editor: BlockEditor, problem: HiddenProblem): void {
 
 type NoticeProps = {
   editor: BlockEditor;
-  // On a phone the notice sits in the Panels tab, so Show me first switches to the Blocks tab.
+  // On a phone the notice sits in the Tools tab, so Show me first switches to the Blocks tab.
   showBlocks: () => void;
 };
 

@@ -1,0 +1,72 @@
+/* A tool window's title bar. Colours come only from the theme's CSS variables. */
+
+/* Dragging the title bar moves the window, so the browser must not scroll the page. */
+.rbs-tool-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding-inline: 0.75rem 0.1875rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--rbs-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+/* A tool's tile: its icon on its colour, or in the accent on a quiet square when it has no colour. */
+.rbs-tool-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-panel);
+  color: var(--ui-accent);
+}
+
+.rbs-tool-tile[data-colored] {
+  color: var(--block-text);
+}
+
+.rbs-tool-tile .rbs-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.rbs-tool-names {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.375rem;
+}
+
+.rbs-tool-window[data-mode='floating']:not([data-maximized]) .rbs-tool-header {
+  cursor: grab;
+}
+
+.rbs-tool-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The tool's one line under its title, quieter, cut short when the window is narrow. */
+.rbs-tool-line {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rbs-tool-buttons {
+  display: flex;
+  flex: none;
+}

@@ -2,26 +2,36 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox, Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
-import { WindowDialog } from '../window/WindowDialog';
 import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
+import { PresetFiles } from './PresetFiles';
+import type { PresetActions } from '../window/PresetForms';
 import { askBeforeTurningAllOff, askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
 import type { PluginState, ToggleQuestion } from './toggle-question';
 import './plugins-screen.css';
 
-/** What the Plugins screen shows, and what it calls when the user changes the preset or a plugin. */
-export type PluginsScreenProps = PluginState & {
-  presets: readonly PresetCard[];
-  chosenPreset: string;
-  // The plugins the preset and the user chose; the Kernel adds their needs.
-  chosen: readonly string[];
-  choosePreset: (id: string) => void;
-  turnOn: (plugins: readonly string[]) => void;
-  turnOff: (plugins: readonly string[]) => void;
-  resetToPreset: () => void;
-  close: () => void;
+/** What Settings hands its Plugins page: the plugins with a settings section, a way to open one, and a way to close Settings. */
+export type SettingsLinks = {
+  sectionNames: readonly string[];
+  openSection: (name: string) => void;
+  closeSettings: () => void;
 };
+
+/** What the Plugins page in Settings shows, and what it calls when the user changes the preset or a plugin. */
+export type PluginsScreenProps = PluginState &
+  SettingsLinks & {
+    presets: readonly PresetCard[];
+    // Save as preset and Open preset write and read preset files; the join builds them, since a preset rebuilds the app.
+    presetFiles: PresetActions;
+    chosenPreset: string;
+    // The plugins the preset and the user chose; the Kernel adds their needs.
+    chosen: readonly string[];
+    choosePreset: (id: string) => void;
+    turnOn: (plugins: readonly string[]) => void;
+    turnOff: (plugins: readonly string[]) => void;
+    resetToPreset: () => void;
+  };
 
 // A toggle with nothing to warn about happens at once; any other asks first.
 function useToggles(props: PluginsScreenProps) {
@@ -139,32 +149,39 @@ function ToggleDialog({ question, findText, answer }: ToggleDialogProps): ReactN
   );
 }
 
-/** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch. */
+/** The Plugins page in Settings: What you make as preset cards and preset files, then every plugin by group with an on/off switch. */
 export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
   const [search, setSearch] = useState('');
   const toggles = useToggles(props);
   const { question } = toggles;
-  // Not modal, so the toolbar's Stop still works while it is open.
   return (
-    <WindowDialog
-      title={findText('plugins.title')}
-      closeLabel={findText('plugins.close')}
-      close={props.close}
-      className="rbs-plugins-screen"
-    >
+    <div className="rbs-plugins-screen">
       <PresetCards
-        legend={findText('plugins.presets')}
+        legend={findText('window.settings.whatYouMake.label')}
+        help={findText('window.settings.whatYouMake.help')}
         presets={props.presets}
         chosen={props.chosenPreset}
         choose={props.choosePreset}
       />
-      <h3>{findText('plugins.pluginList')}</h3>
+      <PresetFiles
+        presetFiles={props.presetFiles}
+        findText={findText}
+        closeSettings={props.closeSettings}
+      />
+      <p className="rbs-settings-intro">{findText('window.settings.pluginsIntro')}</p>
       <PluginTools props={props} search={search} setSearch={setSearch} toggles={toggles} />
       {question !== undefined && (
         <ToggleDialog question={question} findText={findText} answer={toggles.answer} />
       )}
-      <PluginList state={props} chosen={props.chosen} search={search} toggle={toggles.toggle} />
-    </WindowDialog>
+      <PluginList
+        state={props}
+        chosen={props.chosen}
+        search={search}
+        toggle={toggles.toggle}
+        sectionNames={props.sectionNames}
+        openSection={props.openSection}
+      />
+    </div>
   );
 }

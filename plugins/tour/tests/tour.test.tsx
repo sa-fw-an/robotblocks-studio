@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { SLIDES } from '../slides';
 import english from '../text/en.json' with { type: 'json' };
 import {
   addTarget,
@@ -122,8 +123,10 @@ test('a slide\'s "Show me" points at its one part, with no step count', async ()
   addTarget('run.controls', SHOWN_BOX);
   await showTourButton();
   fireEvent.click(startButton());
-  fireEvent.click(screen.getByRole('button', { name: english.nextSlide }));
-  fireEvent.click(screen.getByRole('button', { name: english.nextSlide }));
+  const playSlide = SLIDES.findIndex((slide) => slide.name === 'play');
+  for (let slide = 0; slide < playSlide; slide++) {
+    fireEvent.click(screen.getByRole('button', { name: english.nextSlide }));
+  }
 
   fireEvent.click(screen.getByRole('button', { name: english.showMe }));
 

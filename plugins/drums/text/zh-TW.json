@@ -1,30 +1,59 @@
 {
+  "title": "鼓",
+  "description": "跟著音符的節奏一起播放的鼓和音效。",
   "palettes": {
     "drum": "鼓"
   },
+  "templates": {
+    "set-drum": "設定鼓",
+    "note-drum": "有鼓的音符",
+    "map-pitch-to-drum": "把音高對應到鼓"
+  },
+  "errors": {
+    "unknownDrum": "沒有叫做「{name}」的鼓、音效或噪音。"
+  },
+  "picker": {
+    "drums": "鼓",
+    "bells": "鈴",
+    "effects": "音效",
+    "animals": "動物",
+    "families": "聲音種類",
+    "sounds": "聲音"
+  },
   "sounds": {
-    "kick": "底鼓",
+    "kick": "大鼓",
+    "heavy-kick": "重低音大鼓",
     "snare": "小鼓",
-    "tom": "空 空",
-    "floor-tom": "地板湯姆",
+    "hard-snare": "重響小鼓",
+    "soft-snare": "輕柔小鼓",
+    "snare-roll": "小鼓滾奏",
+    "tom": "通通鼓",
+    "high-tom": "高音中鼓",
+    "mid-tom": "中音中鼓",
+    "low-tom": "低音中鼓",
+    "floor-tom": "落地鼓",
     "bass-drum": "低音鼓",
     "cup-drum": "杯鼓",
-    "darbuka-drum": "達爾布卡鼓",
+    "darbuka-drum": "達布卡鼓",
     "taiko": "太鼓",
-    "hi-hat": "嗨帽",
-    "ride-bell": "騎鈴",
+    "hi-hat": "腳踏鈸",
+    "closed-hi-hat": "閉合腳踏鈸",
+    "open-hi-hat": "開放腳踏鈸",
+    "pedal-hi-hat": "踩踏腳踏鈸",
+    "ride-bell": "疊音鈸鈴",
     "cow-bell": "牛鈴",
+    "high-cow-bell": "高音牛鈴",
     "triangle-bell": "三角鈴",
     "finger-cymbals": "指鈸",
     "chime": "鐘聲",
     "gong": "鑼",
-    "clang": "鐺",
-    "crash": "碰撞",
+    "clang": "噹",
+    "crash": "碎音鈸",
     "bottle": "瓶子",
-    "clap": "拍",
+    "clap": "拍手",
     "slap": "拍擊",
-    "splash": "濺",
-    "bubbles": "氣泡",
+    "splash": "水花聲",
+    "bubbles": "泡泡",
     "raindrop": "雨滴",
     "cat": "貓",
     "cricket": "蟋蟀",
@@ -35,25 +64,29 @@
     "label": "鼓",
     "slots": {
       "drum": "鼓"
-    }
+    },
+    "help": "演奏一個鼓聲。放在音符裡面時，會和音符一樣長；單獨使用時，會用 1/4 音符的長度演奏。"
   },
   "set-drum": {
     "label": "設定鼓",
     "slots": {
       "drum": "鼓"
-    }
+    },
+    "help": "裡面的每個音高都改成演奏這個鼓，節奏不變。"
   },
   "play-effect": {
     "label": "音效",
     "slots": {
-      "effect": "影響"
-    }
+      "effect": "音效"
+    },
+    "help": "播放一個音效。放在音符裡面時，會和音符一樣長；單獨使用時，會用 1/4 音符的長度播放。"
   },
   "play-noise": {
     "label": "噪音",
     "slots": {
       "noise": "噪音"
     },
+    "help": "播放白噪音、粉紅噪音或棕色噪音。放在音符裡面時，會和音符一樣長；單獨使用時，會用 1/4 音符的長度播放。",
     "options": {
       "white-noise": "白噪音",
       "pink-noise": "粉紅噪音",
@@ -64,7 +97,22 @@
     "label": "設定鼓音量",
     "slots": {
       "drum": "鼓",
-      "volume": "體積"
-    }
+      "volume": "音量"
+    },
+    "help": "從這裡開始，這個鼓會用這個音量演奏：0 是無聲，100 是最大聲。其他的鼓維持音符的音量。"
+  },
+  "fixed-drum": {
+    "label": "鼓",
+    "slots": {
+      "value": "鼓"
+    },
+    "help": "一個鼓或一個聲音，例如大鼓。"
+  },
+  "map-pitch-to-drum": {
+    "label": "把音高對應到鼓",
+    "slots": {
+      "drum": "鼓"
+    },
+    "help": "從這裡開始，裡面的每個音高不管出現在哪裡，都改成演奏這個鼓，直到積木串結束。"
   }
 }

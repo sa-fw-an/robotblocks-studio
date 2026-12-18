@@ -1,1 +1,6 @@
-{}
+{
+  "title": "PNG ixracı",
+  "description": "Səhnənin şəklini, icra bitəndə səhnədə göründüyü kimi, PNG faylı kimi saxlayır.",
+  "label": "Səhnənin şəkli (PNG)",
+  "labelNow": "Səhnənin indiki şəkli (PNG)"
+}

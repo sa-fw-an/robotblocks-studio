@@ -1,5 +1,36 @@
 {
+  "title": "Taktart",
+  "description": "Wähle die Schläge in einem Takt und welche davon betont sind, hör sie dir an und behalte sie als Blöcke.",
+  "templates": {
+    "meter": "Taktart"
+  },
   "meter": {
-    "label": "Meter"
+    "label": "Taktart",
+    "help": "Klick, um das Werkzeug Taktart zu öffnen. Leg einen Block Setze Taktart hinein, um mit seiner Taktart anzufangen."
+  },
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "makeBlocks": "Blöcke machen",
+  "beats": "Schläge pro Takt",
+  "beatValue": "Schlagwert",
+  "beatValueTop": "Schlagwert, obere Zahl",
+  "beatValueBottom": "Schlagwert, untere Zahl",
+  "over": "/",
+  "hint": "Drück auf einen Schlag, um ihn betont oder unbetont zu machen. Betonte Schläge spielen höher.",
+  "strongBeats": "Betonte Schläge",
+  "beat": "Schlag {number}",
+  "toolLine": "Die Schläge in jedem Takt wählen",
+  "commonBeatValues": "Übliche Schlagwerte",
+  "strong": "betont",
+  "weak": "unbetont",
+  "status": {
+    "strong": "{sign}: betonte Schläge {beats}",
+    "noStrong": "{sign}: keine betonten Schläge",
+    "made": "Die Taktart-Blöcke sind gemacht. Rückgängig nimmt sie zurück."
+  },
+  "more": "Mehr Aktionen",
+  "reset": "Auf die Taktart des Werkzeugblocks zurücksetzen",
+  "steps": {
+    "makeMeter": "Taktart-Blöcke machen"
   }
 }

@@ -1,0 +1,52 @@
+/* The Oscilloscope tool. Colours come only from the theme's CSS variables. */
+
+/* The waves fill the space under the zoom controls, however big the window is. */
+.oscilloscope-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 12rem;
+}
+
+.oscilloscope-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.oscilloscope-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.oscilloscope-controls button[aria-pressed] {
+  margin-inline-start: auto;
+}
+
+.oscilloscope-zoom {
+  min-width: 3.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.oscilloscope-waves {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+/* Each canvas stretches to the box; its own pixels are set to the box's size, so it is not blurred. */
+.oscilloscope-waves canvas {
+  flex: 1 1 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+}

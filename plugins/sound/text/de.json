@@ -1,7 +1,25 @@
 {
+  "title": "Klang",
+  "description": "Instrumente und Synthesizer, genau zur richtigen Zeit gespielt, im Takt mit dem Programm.",
+  "hint": "Klang",
+  "hints": {
+    "loading": "Klänge werden geladen…",
+    "tapToTurnOn": "Tippe, um den Ton einzuschalten",
+    "pausedByDevice": "Der Ton wurde angehalten. Tippe, um ihn wieder einzuschalten."
+  },
   "picker": {
     "label": "Instrument",
+    "families": "Art des Instruments",
     "instruments": "Instrument"
+  },
+  "families": {
+    "keys": "Tasten",
+    "bowed": "Streichinstrumente",
+    "plucked": "Zupfinstrumente",
+    "wind": "Blasinstrumente",
+    "percussion": "Schlagwerk",
+    "electronic": "elektronisch",
+    "more": "mehr"
   },
   "instruments": {
     "electronic-synth": "elektronischer Synthesizer",
@@ -14,29 +32,29 @@
     "double-bass": "Kontrabass",
     "guitar": "Gitarre",
     "acoustic-guitar": "Akustikgitarre",
-    "electric-guitar": "elektrische Gitarre",
+    "electric-guitar": "E-Gitarre",
     "bass": "Bass",
     "banjo": "Banjo",
     "mandolin": "Mandoline",
     "sitar": "Sitar",
-    "koto": "koto",
+    "koto": "Koto",
     "dulcimer": "Hackbrett",
     "flute": "Flöte",
     "clarinet": "Klarinette",
     "saxophone": "Saxophon",
     "oboe": "Oboe",
-    "bassoon": "zum Bass",
+    "bassoon": "Fagott",
     "trumpet": "Trompete",
     "trombone": "Posaune",
     "tuba": "Tuba",
     "xylophone": "Xylophon",
     "vibraphone": "Vibraphon",
     "sine": "Sinus",
-    "square": "Quadrat",
+    "square": "Rechteck",
     "triangle": "Dreieck",
     "sawtooth": "Sägezahn",
-    "am": "AM-Synth",
+    "am": "AM-Synthesizer",
     "fm": "FM-Synthesizer",
-    "duo": "Duo-Synth"
+    "duo": "Duo-Synthesizer"
   }
 }

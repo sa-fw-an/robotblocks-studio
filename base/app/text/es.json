@@ -87,23 +87,53 @@
     "selectionDuplicated": "Se duplicaron los bloques seleccionados"
   },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "Encaja. Toca. Crea.",
+      "skipIntro": "Saltar",
+      "anyKey": "Pulsa cualquier tecla para empezar",
+      "pickerTitle": "¿Quién crea hoy?",
+      "pickerAbout": "Elige qué quieres crear primero. Sus bloques y herramientas se muestran primero.",
+      "pickerHelp": "Puedes cambiarlo cuando quieras en Ajustes. Usa las flechas para elegir y Intro para empezar.",
+      "begin": "Empezar",
+      "skipPicker": "Saltar",
+      "home": "Inicio",
+      "homeTitle": "Hola de nuevo",
+      "closeHome": "Cerrar Inicio",
+      "lastProject": "Último proyecto",
+      "continue": "Continuar",
+      "savedWhen": "Guardado {when}",
+      "savedJustNow": "Guardado hace un momento",
+      "newProject": "Proyecto nuevo",
+      "newProjectAbout": "Empieza con un área de trabajo vacía",
+      "examples": "Ejemplos",
+      "examplesAbout": "Abre un proyecto listo para tocar",
+      "myProjects": "Mis proyectos",
+      "noProjects": "Los proyectos que hagas se guardan aquí, en este navegador."
+    },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",
-    "hidePalettes": "Ocultar las paletas",
-    "showPalettes": "Mostrar las paletas",
-    "popOutPalettes": "Sacar las paletas",
-    "dockPalettes": "Acoplar las paletas en la barra lateral",
-    "paletteMoveHelp": "Las flechas mueven las paletas. Mayús y las flechas cambian su tamaño.",
+    "rail": {
+      "label": "Paletas y herramientas",
+      "panel": "Panel lateral",
+      "blocks": "Bloques",
+      "tools": "Herramientas",
+      "add": "Añadir",
+      "addTitle": "Añadir plugins",
+      "showPanel": "Mostrar el panel lateral",
+      "hidePanel": "Ocultar el panel lateral",
+      "nothingToAdd": "Todos los plugins ya están en tu conjunto"
+    },
     "phone": {
       "bar": "Vistas",
       "views": "Zona principal",
       "palettes": "Paletas",
       "blocks": "Bloques",
       "stage": "Escenario",
-      "panels": "Paneles"
+      "tools": "Herramientas"
     },
     "pseudoReversedName": "Inglés, palabras al revés (prueba)",
     "pseudoRightToLeftName": "Inglés, de derecha a izquierda (prueba)",
@@ -115,11 +145,10 @@
       "palettes": "Paletas",
       "workspace": "Área de trabajo",
       "stage": "Escenario",
-      "panels": "Paneles",
+      "tools": "Herramientas",
       "status": "Estado"
     },
     "untitled": "Proyecto sin nombre",
-    "renameProject": "Cambiar el nombre de {title}",
     "undo": "Deshacer",
     "redo": "Rehacer",
     "runControls": "Controles",
@@ -180,24 +209,24 @@
       "close": "Cerrar ajustes",
       "search": "Buscar ajustes",
       "noMatches": "Ningún ajuste coincide con tu búsqueda.",
-      "sectionGroups": {
-        "app": "Aplicación",
-        "plugins": "Complementos"
-      },
       "sections": {
-        "project": "Proyecto",
         "general": "General",
-        "look": "Aspecto y tamaño"
+        "look": "Aspecto y tamaño",
+        "plugins": "Complementos"
       },
       "reset": "Volver a lo original",
       "scope": {
-        "user": "Tú",
+        "user": "Todos los proyectos",
         "project": "Este proyecto"
       },
-      "projectLater": "Por ahora solo se muestran. Más adelante podrás cambiar los ajustes del proyecto.",
+      "range": "De {min} a {max}.",
+      "steps": {
+        "change": "Cambiar un ajuste",
+        "reset": "Volver a lo original"
+      },
       "theme": {
         "label": "Tema",
-        "help": "Claro, Oscuro o Alto contraste. Cambia al instante.",
+        "help": "Claro, Oscuro, Alto contraste o igual que este dispositivo. Cambia al instante.",
         "light": "Claro",
         "dark": "Oscuro",
         "high-contrast": "Alto contraste",
@@ -232,25 +261,47 @@
         "label": "Velocidad lenta",
         "help": "Segundos de espera entre bloques cuando Lento está activado."
       },
-      "serverAddress": {
+      "pluginsIntro": "Los complementos añaden bloques y herramientas. Activa los que tu preajuste deja fuera.",
+      "whatYouMake": {
+        "label": "Qué creas",
+        "help": "Qué bloques y herramientas se muestran primero. Si lo cambias, cambian los complementos de abajo."
+      },
+      "server": {
         "label": "Dirección del servidor",
-        "help": "La dirección web del servidor que usan algunos complementos. Déjala vacía para usar la dirección que trae la app, si tiene una."
-      }
+        "help": "Un servidor en tu computadora puede añadir Preguntar y Planet. Déjalo vacío para trabajar por tu cuenta.",
+        "example": "http://localhost:8787",
+        "off": "Trabajas por tu cuenta.",
+        "connecting": "Conectando…",
+        "lost": "Se perdió la conexión, intentándolo de nuevo. Comprueba que el servidor esté en marcha.",
+        "connected": "Conectado: este servidor ofrece {features}.",
+        "offersNothing": "Conectado, pero este servidor aún no ofrece nada.",
+        "badAddress": "Eso no es una dirección web. Empieza con http:// o https://.",
+        "turnOn": "Activar {plugins}",
+        "allOn": "Todo lo que ofrece está activado"
+      },
+      "install": "Instalar la app",
+      "installHelp": "Pon RobotBlocks Studio en este dispositivo, para que se abra como una app, incluso sin internet."
     },
     "project": {
-      "newProject": "Proyecto nuevo",
-      "myProjects": "Mis proyectos…",
+      "close": "Cerrar Mis proyectos"
+    },
+    "projectMenu": {
+      "label": "Proyecto",
+      "button": "{title}, menú del proyecto",
+      "close": "Cerrar el menú del proyecto",
+      "save": "Guardar",
+      "saveHelp": "Guárdalo como archivo en este dispositivo.",
+      "saveCopy": "Guardar una copia",
+      "saveCopyHelp": "Un archivo nuevo con los mismos bloques.",
+      "open": "Abrir…",
+      "openHelp": "Un proyecto de Mis proyectos o un archivo.",
+      "newProject": "Nuevo",
+      "newProjectHelp": "Empieza con un espacio de trabajo vacío.",
       "examples": "Ejemplos…",
-      "saveToFile": "Guardar en un archivo",
-      "saveAs": "Guardar como…",
-      "install": "Instalar la app",
-      "close": "Cerrar Mis proyectos",
-      "plugins": "Complementos y perfiles…",
-      "shortcuts": "Atajos de teclado",
+      "examplesHelp": "Proyectos listos para tocar y cambiar.",
       "export": "Exportar…",
-      "tools": "Herramientas…",
-      "savePreset": "Guardar como perfil…",
-      "openPreset": "Abrir perfil…"
+      "exportHelp": "Una imagen, un sonido o un archivo.",
+      "fileOf": "Un archivo .{extension}"
     },
     "examples": {
       "title": "Ejemplos",
@@ -277,14 +328,8 @@
       "missingAsset": "Falta el archivo {name}.",
       "tooManyBlocks": "No se añadió nada: un proyecto puede tener como máximo 50.000 bloques."
     },
-    "stageFullScreen": "Pantalla completa",
-    "stageLeaveFullScreen": "Salir de pantalla completa",
-    "stageHide": "Ocultar el escenario",
-    "stageShow": "Mostrar el escenario",
     "stageMoveHelp": "Las flechas mueven el escenario. Mayúsculas y las flechas cambian su tamaño.",
     "tools": {
-      "rollUp": "Enrollar",
-      "rollDown": "Desenrollar",
       "maximize": "Maximizar",
       "restore": "Restaurar tamaño",
       "dock": "Acoplar junto a los paneles laterales",
@@ -296,22 +341,23 @@
       "reopen": "Volver a abrir",
       "closeQuestion": "¿Cerrar {tool} sin crear bloques?",
       "closeYes": "Cerrar",
-      "closeNo": "Dejar abierta"
+      "closeNo": "Dejar abierta",
+      "minimize": "Minimizar",
+      "backToWindow": "Volver a la ventana",
+      "minimizeStage": "Minimizar el escenario",
+      "maximizeStage": "Maximizar el escenario"
     },
     "export": {
-      "title": "Exportar",
-      "close": "Cerrar Exportar",
       "working": "Creando {name}…",
       "done": "{name} está listo.",
-      "failed": "No se pudo crear {name}.",
-      "search": "Buscar un tipo de archivo",
-      "noMatches": "Ningún tipo de archivo coincide con tu búsqueda."
+      "failed": "No se pudo crear {name}."
     },
     "toolsList": {
-      "title": "Herramientas",
-      "close": "Cerrar Herramientas",
       "search": "Buscar una herramienta",
-      "noMatches": "Ninguna herramienta coincide con tu búsqueda."
+      "noMatches": "Ninguna herramienta coincide con tu búsqueda.",
+      "moreTools": "Más herramientas",
+      "noTools": "Todavía no hay herramientas activadas.",
+      "turnOn": "Activar herramientas"
     },
     "presets": {
       "saveTitle": "Guardar como perfil",
@@ -327,7 +373,9 @@
       "switchTitle": "¿Cambiar de perfil?",
       "switchQuestion": "¿Cambiar a {name}? Tu proyecto sigue abierto.",
       "switchYes": "Cambiar",
-      "switchNo": "Cancelar"
+      "switchNo": "Cancelar",
+      "saveButton": "Guardar como perfil…",
+      "openButton": "Abrir perfil…"
     },
     "spaceWithOneBlock": "{space}, 1 bloque",
     "spaceWithBlocks": "{space}, {count} bloques",
@@ -339,7 +387,8 @@
       "groups": {
         "app": "En todas partes",
         "editor": "Bloques",
-        "moving": "Mover un bloque"
+        "moving": "Mover un bloque",
+        "plugins": "De los plugins"
       },
       "rows": {
         "playOrStop": {
@@ -374,7 +423,10 @@
           "keys": "F6, Mayús+F6",
           "action": "Ir a la parte siguiente o anterior de la ventana"
         },
-        "paletteBar": { "keys": "Ctrl/Cmd+B", "action": "Ocultar o mostrar las paletas" },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Ocultar o mostrar el panel lateral"
+        },
         "help": {
           "keys": "?",
           "action": "Ayuda del bloque con el foco"
@@ -415,8 +467,14 @@
           "keys": "Supr, Retroceso",
           "action": "Borrar el bloque"
         },
-        "collapse": { "keys": "C", "action": "Contraer o expandir el bloque" },
-        "pullOut": { "keys": "U", "action": "Sacar el valor de una ranura como un bloque" },
+        "collapse": {
+          "keys": "C",
+          "action": "Contraer o expandir el bloque"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "Sacar el valor de una ranura como un bloque"
+        },
         "menu": {
           "keys": "Mayús+F10, tecla Menú",
           "action": "Menú del bloque"
@@ -429,7 +487,10 @@
           "keys": "/",
           "action": "Buscar en las paletas"
         },
-        "searchAdd": { "keys": "Enter", "action": "En la búsqueda: añadir el primer resultado" },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "En la búsqueda: añadir el primer resultado"
+        },
         "pan": {
           "keys": "Alt+flechas",
           "action": "Mover la vista"
@@ -444,7 +505,31 @@
         },
         "fitAll": {
           "keys": "Mayús+1",
-          "action": "Mostrar todos los bloques (Inicio)"
+          "action": "Mostrar todos los bloques"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "Reproducir"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Detener"
+        },
+        "stageSize": {
+          "keys": "Mayús+Espacio",
+          "action": "El escenario llena la pantalla, o vuelve a su ventana"
+        },
+        "pageUpDown": {
+          "keys": "RePág, AvPág",
+          "action": "Mover la vista arriba o abajo"
+        },
+        "bottom": {
+          "keys": "Fin",
+          "action": "Sin bloque con el foco: ir al final del área de trabajo"
+        },
+        "moveStack": {
+          "keys": "Mayús+flechas",
+          "action": "Mover las pilas elegidas, o la pila del bloque con el foco"
         },
         "chooseSpot": {
           "keys": "Flechas",
@@ -459,6 +544,10 @@
           "action": "Devolverlo a su sitio"
         }
       }
+    },
+    "tray": {
+      "label": "Ventanas minimizadas",
+      "bringBack": "Traer de vuelta {name}"
     }
   },
   "storage": {
@@ -524,6 +613,8 @@
     "searchResults": "Resultados de la búsqueda",
     "expandAll": "Expandir todo",
     "collapseAll": "Contraer todo",
+    "openAllPalettes": "Abrir todas las paletas",
+    "closeAllPalettes": "Cerrar todas las paletas",
     "noResults": "Ningún bloque coincide",
     "yes": "sí",
     "no": "no",
@@ -546,7 +637,7 @@
     "deleteForever": "Borrar para siempre",
     "deleteForeverAsk": "¿Borrar esto para siempre?",
     "deleteForeverNo": "Conservarlo",
-    "home": "Inicio (ver todo)",
+    "showAll": "Mostrar todos los bloques",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "select": "Seleccionar bloques",
@@ -566,8 +657,6 @@
     "removeSlot": "Quitar {slot}",
     "paste": "Pegar",
     "tidyUp": "Ordenar",
-    "undo": "Deshacer",
-    "redo": "Rehacer",
     "needsPlugin": "Este bloque necesita el complemento {plugin}.",
     "belongsInside": "Esto funciona mejor dentro de un bloque {block}.",
     "warning": "Aviso",
@@ -575,8 +664,6 @@
     "collapse": "Contraer",
     "expand": "Expandir",
     "expandBadge": "Expandir {hidden}",
-    "collapseAll": "Contraer todo",
-    "expandAll": "Expandir todo",
     "hiddenCount": "…{count}",
     "hiddenProblem": "Problema en {block}",
     "showMe": "Muéstramelo",
@@ -620,10 +707,6 @@
     }
   },
   "plugins": {
-    "title": "Complementos y perfiles",
-    "close": "Cerrar complementos y perfiles",
-    "presets": "Perfil",
-    "pluginList": "Complementos",
     "search": "Buscar un complemento",
     "noMatches": "Ningún complemento coincide con tu búsqueda.",
     "reset": "Volver al perfil",
@@ -641,7 +724,13 @@
     "offer": "Este proyecto usa {names}. ¿Encender ahora?",
     "turnOn": "Encender",
     "notNow": "Ahora no",
-    "welcome": "¿Quién usa RobotBlocks Studio hoy?",
-    "skip": "Saltar"
+    "openSettings": "Ajustes de {name}",
+    "groups": {
+      "blocks": "Bloques",
+      "tools": "Herramientas",
+      "files": "Archivos",
+      "app": "La aplicación",
+      "other": "Otros"
+    }
   }
 }

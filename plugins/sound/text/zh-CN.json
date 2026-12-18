@@ -1,12 +1,31 @@
 {
+  "title": "声音",
+  "description": "乐器和合成器，在准确的时间演奏，和程序保持同步。",
+  "hint": "声音",
+  "hints": {
+    "loading": "正在载入声音…",
+    "tapToTurnOn": "点一下打开声音",
+    "pausedByDevice": "声音被暂停了。点一下重新打开。"
+  },
   "picker": {
     "label": "乐器",
+    "families": "乐器种类",
     "instruments": "乐器"
+  },
+  "families": {
+    "keys": "键盘乐器",
+    "bowed": "弓弦乐器",
+    "plucked": "弹拨乐器",
+    "wind": "管乐器",
+    "percussion": "打击乐器",
+    "electronic": "电子乐器",
+    "more": "更多"
   },
   "instruments": {
     "electronic-synth": "电子合成器",
     "piano": "钢琴",
-    "harmonium": "风琴",
+    "harmonium": "簧风琴",
+    "celeste": "钢片琴",
     "violin": "小提琴",
     "viola": "中提琴",
     "cello": "大提琴",
@@ -14,11 +33,11 @@
     "guitar": "吉他",
     "acoustic-guitar": "原声吉他",
     "electric-guitar": "电吉他",
-    "bass": "低音",
+    "bass": "贝斯",
     "banjo": "班卓琴",
     "mandolin": "曼陀林",
     "sitar": "锡塔尔琴",
-    "koto": "琴",
+    "koto": "日本筝",
     "dulcimer": "扬琴",
     "flute": "长笛",
     "clarinet": "单簧管",
@@ -29,12 +48,13 @@
     "trombone": "长号",
     "tuba": "大号",
     "xylophone": "木琴",
+    "vibraphone": "颤音琴",
     "sine": "正弦波",
     "square": "方波",
     "triangle": "三角波",
     "sawtooth": "锯齿波",
     "am": "AM 合成器",
     "fm": "FM 合成器",
-    "duo": "duo synth"
+    "duo": "双音合成器"
   }
 }

@@ -65,7 +65,7 @@ test('leaving the stage keeps the last point but lets go of the button', async (
   const world = await startWithPointer();
   pressPointer(world.pointer, world.stage.picture, { x: 5, y: 6 }, true);
 
-  leavePointer(world.pointer);
+  leavePointer(world.pointer, world.stage.picture);
 
   expect(world.pointerService.read()).toEqual({ at: { x: 5, y: 6 }, isDown: false });
 });
@@ -74,7 +74,7 @@ test('leaving the stage from over a sprite tells listeners it left the sprite', 
   const world = await startWithPointer();
   movePointer(world.pointer, world.stage.picture, { x: 100, y: 0 });
 
-  leavePointer(world.pointer);
+  leavePointer(world.pointer, world.stage.picture);
 
   expect(world.heard.map((event) => [event.kind, event.sprite])).toEqual([
     ['enterSprite', 'turtle.s1'],

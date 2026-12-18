@@ -1,98 +1,120 @@
 {
+  "title": "Daten",
+  "description": "Ein Stapel mit Werten für jeden Blockstapel und Wörterbücher mit benannten Werten.",
   "palettes": {
     "heap": "Stapel",
     "dictionary": "Wörterbuch"
   },
+  "errors": {
+    "notAHeap": "Das ist kein Stapel. Ein Stapel ist eine Liste in eckigen Klammern, wie [1, 2, 3].",
+    "notADictionary": "Das ist kein Wörterbuch. Ein Wörterbuch steht in geschweiften Klammern, wie {\"key\": 0}.",
+    "reservedName": "'{key}' kann hier nicht als Name benutzt werden. Bitte wähle einen anderen.",
+    "missingFile": "Wähle eine Datendatei, die zum Projekt hinzugefügt wurde. Wenn sie schon gewählt ist, hat dieser Browser sie nicht: Füge sie noch einmal hinzu.",
+    "otherSite": "Nur Adressen auf der Seite dieser App oder ihrem Server gehen. Probiere eine Adresse wie /heap.json.",
+    "pageUnread": "Der Stapel konnte nicht von dieser Adresse geladen werden. Prüfe, ob es die Seite gibt und ob sie antwortet.",
+    "pageUnsent": "Der Stapel konnte nicht an diese Adresse geschickt werden. Prüfe, ob es die Seite gibt und ob sie antwortet."
+  },
   "push": {
-    "label": "Lege ab",
-    "slots": {
-      "value": "Wert"
-    }
+    "label": "auf Stapel legen",
+    "slots": { "value": "Wert" },
+    "help": "Legt einen Wert oben auf den Stapel."
   },
   "pop": {
-    "label": "Nimm auf"
+    "label": "vom Stapel nehmen",
+    "help": "Nimmt den obersten Wert vom Stapel und gibt ihn zurück. Ein leerer Stapel gibt 0."
   },
   "index": {
-    "label": "Stapel abrufen",
-    "slots": {
-      "index": "Index"
-    }
+    "label": "Stapeleintrag",
+    "slots": { "index": "Stelle" },
+    "help": "Gibt den Wert an dieser Stelle im Stapel zurück, von 1 an gezählt. -1 ist der letzte Wert."
   },
   "set-entry": {
-    "slots": {
-      "index": "Index",
-      "value": "Wert"
-    }
+    "label": "Stapeleintrag setzen",
+    "slots": { "index": "Stelle", "value": "Wert" },
+    "help": "Legt einen Wert an diese Stelle im Stapel, von 1 an gezählt."
   },
   "length": {
-    "label": "Stapellänge"
+    "label": "Stapellänge",
+    "help": "Gibt zurück, wie viele Werte im Stapel sind."
   },
   "is-empty": {
-    "label": "Leerer Stapel?"
+    "label": "Stapel leer?",
+    "help": "Ja, wenn im Stapel keine Werte sind."
   },
   "empty": {
-    "label": "leere Stapel"
+    "label": "Stapel leeren",
+    "help": "Nimmt jeden Wert aus dem Stapel."
   },
   "reverse": {
-    "label": "Reverse-Heap"
+    "label": "Stapel umdrehen",
+    "help": "Dreht den Stapel um: Der oberste Wert kommt nach unten."
   },
   "heap": {
-    "label": "Stapel"
+    "label": "Stapel",
+    "help": "Gibt den ganzen Stapel als Text zurück, wie [1, 2, 3]."
   },
   "show-heap": {
-    "label": "Zeige Stapel"
+    "label": "Stapel zeigen",
+    "help": "Gibt den ganzen Stapel aus, wie [1, 2, 3]."
   },
   "save-heap": {
-    "label": "Speichere Stapel",
-    "slots": {
-      "file": "Datei"
-    }
+    "label": "Stapel speichern",
+    "slots": { "file": "Datei" },
+    "help": "Speichert den Stapel in einer Datei auf deinem Computer."
   },
   "set-heap": {
-    "label": "Stapel bestimmen",
-    "slots": {
-      "heap": "Stapel"
-    }
+    "label": "Stapel setzen",
+    "slots": { "heap": "Stapel" },
+    "help": "Füllt den Stapel aus einer Liste in eckigen Klammern, wie [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "Stapel laden",
+    "slots": { "file": "Datei" },
+    "help": "Füllt den Stapel aus einer Datendatei im Projekt, die eine Liste wie [1, 2, 3] enthält."
+  },
+  "load-heap-from-web": {
+    "label": "Stapel aus dem Web laden",
+    "slots": { "address": "Adresse" },
+    "help": "Füllt den Stapel von einer Webadresse auf der Seite dieser App oder ihrem Server, die mit einer Liste wie [1, 2, 3] antwortet."
+  },
+  "save-heap-to-web": {
+    "label": "Stapel ins Web speichern",
+    "slots": { "address": "Adresse" },
+    "help": "Schickt den Stapel als Liste wie [1, 2, 3] an eine Webadresse auf der Seite dieser App oder ihrem Server."
   },
   "set": {
-    "label": "Wert einstellen",
-    "slots": {
-      "name": "Name",
-      "key": "Schlüssel",
-      "value": "Wert"
-    }
+    "label": "Wert setzen",
+    "slots": { "name": "Name", "key": "Schlüssel", "value": "Wert" },
+    "help": "Bewahrt einen Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen auf."
   },
   "get": {
-    "label": "Wert bekommen",
-    "slots": {
-      "name": "Name",
-      "key": "Schlüssel"
-    }
+    "label": "Wert holen",
+    "slots": { "name": "Name", "key": "Schlüssel" },
+    "help": "Gibt den Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen zurück, oder 0, wenn es keinen gibt."
   },
   "dictionary": {
     "label": "Wörterbuch",
-    "slots": {
-      "name": "Name"
-    }
+    "slots": { "name": "Name" },
+    "help": "Gibt das ganze Wörterbuch als Text zurück, wie {\"key\": 0}."
   },
   "show-dictionary": {
-    "label": "Wörterbuch anzeigen",
-    "slots": {
-      "name": "Name"
-    }
+    "label": "Wörterbuch zeigen",
+    "slots": { "name": "Name" },
+    "help": "Gibt das ganze Wörterbuch aus, wie {\"key\": 0}."
   },
   "save-dictionary": {
     "label": "Wörterbuch speichern",
-    "slots": {
-      "name": "Name",
-      "file": "Datei"
-    }
+    "slots": { "name": "Name", "file": "Datei" },
+    "help": "Speichert das Wörterbuch in einer Datei auf deinem Computer."
   },
   "set-dictionary": {
-    "label": "Wörterbuch festlegen",
-    "slots": {
-      "name": "Name",
-      "dictionary": "Wörterbuch"
-    }
+    "label": "Wörterbuch setzen",
+    "slots": { "name": "Name", "dictionary": "Wörterbuch" },
+    "help": "Füllt das Wörterbuch aus Text in geschweiften Klammern, wie {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "Wörterbuch laden",
+    "slots": { "name": "Name", "file": "Datei" },
+    "help": "Füllt das Wörterbuch aus einer Datendatei im Projekt, die Text wie {\"key\": 0} enthält."
   }
 }

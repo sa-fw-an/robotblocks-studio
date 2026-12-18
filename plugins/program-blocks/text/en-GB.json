@@ -1,0 +1,59 @@
+{
+  "title": "Program",
+  "description": "Blocks that make, connect, run, move and delete other blocks while the program runs.",
+  "palettes": {
+    "program": "Program"
+  },
+  "errors": {
+    "noBlock": "There's no block with the id '{block}'.",
+    "unknownBlock": "Make block doesn't know '{name}'. Use note, tempo, silence, start, or a block's full name like turtle.forward.",
+    "notLoose": "The block '{block}' needs to be at the top of its own stack.",
+    "insideItself": "A stack can't be connected inside itself.",
+    "placeTaken": "The block '{block}' already has a block there.",
+    "pluggedBlock": "The block '{block}' is plugged into a slot, so it can't be deleted on its own."
+  },
+  "make-block": {
+    "label": "make block",
+    "slots": {
+      "name": "name",
+      "inputs": "input"
+    },
+    "help": "Makes a new block and gives back its id. Try note with a pitch, an octave and a note value, like sol, 4, 4."
+  },
+  "connect-block": {
+    "label": "connect blocks",
+    "slots": {
+      "parent": "parent",
+      "place": "place",
+      "child": "child"
+    },
+    "options": {
+      "next": "below",
+      "do": "inside"
+    },
+    "help": "Hangs the stack with the child's id below the parent block, or inside it."
+  },
+  "run-block": {
+    "label": "run block",
+    "slots": {
+      "block": "block"
+    },
+    "help": "Runs the block with this id, and the blocks below it. A start block starts its own stack."
+  },
+  "move-block": {
+    "label": "move block",
+    "slots": {
+      "block": "block",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Moves the stack with this id to x and y in the workspace."
+  },
+  "delete-block": {
+    "label": "delete block",
+    "slots": {
+      "block": "block"
+    },
+    "help": "Deletes the block with this id, and every block below it and inside it."
+  }
+}

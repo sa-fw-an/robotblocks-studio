@@ -1,12 +1,11 @@
 {
-  "title": "Escáner de Lego",
+  "title": "Escáner de LEGO",
   "description": "Convierte una foto de piezas de colores en notas, escúchalas y guárdalas como acción.",
   "lego-scanner": {
     "label": "escáner de lego",
-    "help": "Haz clic para abrir el Escáner de Lego. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota."
+    "help": "Haz clic para abrir el Escáner de LEGO. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota."
   },
   "choosePicture": "Elegir una imagen",
-  "takePhoto": "Hacer una foto",
   "columns": "Columnas",
   "play": "Tocar",
   "stop": "Parar",
@@ -22,9 +21,26 @@
   "scanned": "La imagen está escaneada: cada pieza es una nota. Haz clic en una casilla para corregirla.",
   "notAPicture": "Ese archivo no es una imagen que este navegador pueda leer.",
   "cameraRefused": "No hay foto: no se permitió la cámara, o no hay cámara.",
-  "saved": "Las notas están guardadas como acción.",
+  "saved": "Acción del escáner de LEGO creada. Deshacer la quita.",
   "actionName": "piezas",
   "steps": {
     "save": "Guardar las notas escaneadas como acción"
-  }
+  },
+  "toolLine": "Lee una foto de piezas como notas",
+  "more": "Más acciones",
+  "clear": "Borrar",
+  "pickBackground": "Elegir el fondo",
+  "backgroundPicked": "Fondo elegido. La imagen se lee otra vez con ese color como fondo.",
+  "liveCamera": "Cámara en vivo",
+  "capture": "Capturar",
+  "livePicture": "La imagen en vivo de la cámara",
+  "asking": "Pidiendo la cámara…",
+  "live": "La cámara está en vivo: la cuadrícula la lee dos veces por segundo. Pulsa Capturar para quedarte con esta imagen.",
+  "captured": "Imagen capturada. Haz clic en una celda para corregirla.",
+  "zoom": "Zoom",
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar",
+  "zoomShown": "{zoom} %",
+  "downloadPng": "Guardar como archivo .png",
+  "downloaded": "La cuadrícula se guardó como imagen PNG."
 }

@@ -13,6 +13,7 @@ import { makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
 import { makeToneOutput } from './tone-output';
+import { soundOutputService } from './tone-capture';
 import { makeSoundScope } from './tone-scope';
 import { unlockOnTouch } from './unlock';
 
@@ -57,6 +58,7 @@ export default definePlugin({
     api.services.provide('sound.mic', mic);
     api.services.provide('sound.pitch', soundPitchService);
     api.services.provide('sound.names', makeNamesService(api));
+    api.services.provide('sound.output', soundOutputService);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {

@@ -1,0 +1,161 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import type { AiConfig } from '../../ai/ai-config.ts';
+import { makeReflectRoute } from '../../ai/reflect-tool.ts';
+import type { JsonValue } from '../../json.ts';
+import { TEST_SPECS } from './test-blocks.ts';
+
+const CONFIG: AiConfig = {
+  baseUrl: 'https://provider.test/v1',
+  apiKey: 'k',
+  model: 'm',
+  style: 'openai',
+  tokensField: 'max_tokens',
+  reasoningEffort: undefined,
+  backupModel: undefined,
+};
+const URL_OF_ROUTE = new URL('http://localhost/ai/reflect');
+const QUESTION = {
+  text: 'What took longest?',
+  isOpen: true,
+  asksAboutPeople: false,
+  engagement: 'engaged',
+  childWantsStop: false,
+  childWantsMore: false,
+  flagOwnTurn: false,
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+// The provider answers with these words every time; the fake counts the calls.
+function providerSays(text: string) {
+  const fetchFake = vi.fn(() =>
+    Promise.resolve(Response.json({ choices: [{ message: { content: text } }] })),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
+
+function ask(body: JsonValue, isAllowed = true) {
+  const route = makeReflectRoute(CONFIG, () => (isAllowed ? undefined : 'too-many'), TEST_SPECS);
+  return route({ url: URL_OF_ROUTE, body, callerAddress: '::1' });
+}
+
+const START = { outline: 'start', mentor: 'music', messages: [], isEnding: false };
+
+test('the first turn is one model call, replied with its stamps', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+
+  const reply = await ask(START);
+
+  expect(fetchFake).toHaveBeenCalledTimes(1);
+  expect(reply).toEqual({
+    status: 200,
+    body: {
+      answer: 'What took longest?',
+      kind: 'question',
+      engagement: 'engaged',
+      simplified: false,
+      isOpen: true,
+      peopleAdjacent: false,
+    },
+  });
+});
+
+test('mentor turns sent without stamps, as older apps send them, are plain questions', async () => {
+  providerSays(JSON.stringify(QUESTION));
+  const messages: JsonValue[] = [
+    { role: 'mentor', text: 'What did you make?' },
+    { role: 'learner', text: 'A song' },
+  ];
+
+  const reply = await ask({ ...START, messages });
+
+  expect(reply.body).toMatchObject({ kind: 'question', answer: 'What took longest?' });
+});
+
+test('words that are not the agreed object become a floor request, with no answer', async () => {
+  providerSays('What took longest?');
+
+  const reply = await ask(START);
+
+  expect(reply).toEqual({
+    status: 200,
+    body: {
+      kind: 'floor-request',
+      engagement: 'engaged',
+      isOpen: false,
+      simplified: false,
+      peopleAdjacent: false,
+    },
+  });
+});
+
+test('the answer about next time ends the talk without asking the model', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+  const messages: JsonValue[] = [
+    { role: 'mentor', text: 'Anything to try next time?', kind: 'next-step-ask' },
+    { role: 'learner', text: 'louder drums' },
+  ];
+
+  const reply = await ask({ ...START, messages });
+
+  expect(fetchFake).not.toHaveBeenCalled();
+  expect(reply.body).toEqual({
+    end: { reason: 'child-done', nextStep: 'louder drums', asked: true },
+  });
+});
+
+test('a summary is a short note in plain words', async () => {
+  providerSays('- You made a song.');
+  const messages: JsonValue[] = [
+    { role: 'mentor', text: 'What did you make?' },
+    { role: 'learner', text: 'A song' },
+  ];
+
+  const reply = await ask({ ...START, messages, isEnding: true });
+
+  expect(reply).toEqual({ status: 200, body: { answer: '- You made a song.' } });
+});
+
+test("a busy provider is the app's to say, and a caller over the limit is not asked", async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(new Response('busy', { status: 503 }))),
+  );
+  expect(await ask(START)).toEqual({ status: 502, body: { error: 'provider-busy' } });
+  expect(await ask(START, false)).toEqual({ status: 429, body: { error: 'too-many' } });
+});
+
+test('a wrong body is refused: an unknown mentor, an unknown kind, or a talk out of turn', async () => {
+  const learnerFirst = [
+    { role: 'learner', text: 'hi' },
+    { role: 'mentor', text: 'q' },
+  ];
+
+  expect((await ask({ ...START, mentor: 'teacher' })).status).toBe(400);
+  expect(
+    (
+      await ask({
+        ...START,
+        messages: [
+          { role: 'mentor', text: 'q', kind: 'quiz' },
+          { role: 'learner', text: 'a' },
+        ],
+      })
+    ).status,
+  ).toBe(400);
+  expect((await ask({ ...START, messages: learnerFirst })).status).toBe(400);
+  expect((await ask({ ...START, isEnding: true })).status).toBe(400);
+});
+
+test('a project file sent instead of an outline is read for the model', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+  const project = { stacks: [{ top: 's' }], blocks: { s: { name: 'logic.start' } } };
+
+  await ask({ ...START, outline: '', project });
+
+  const sent = JSON.stringify(fetchFake.mock.calls[0]);
+  expect(sent).toContain('Stack 1 (runs when Play is pressed):');
+});

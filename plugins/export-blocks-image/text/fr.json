@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Image des blocs",
+  "description": "Enregistre une image de tes blocs, en fichier SVG ou PNG.",
+  "svgLabel": "Image des blocs (SVG)",
+  "pngLabel": "Image des blocs (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Enregistrer une image des blocs (SVG)"
+    }
+  }
+}

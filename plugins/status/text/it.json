@@ -1,5 +1,48 @@
 {
+  "title": "Stato",
+  "description": "Una tabella dal vivo dei valori di ogni tartaruga, come il suo tempo e l'ultima altezza, mentre il programma è in esecuzione.",
   "status": {
-    "label": "stato"
+    "label": "stato",
+    "help": "Clicca per aprire lo strumento Stato: una tabella dal vivo dei valori di ogni tartaruga mentre il programma è in esecuzione. Metti dentro dei blocchi stampa, ognuno con un valore come x o una variabile, per scegliere le colonne."
+  },
+  "nothingRunning": "Niente è in esecuzione. Premi Suona per vedere qui i valori di ogni tartaruga.",
+  "caption": "I valori di ogni tartaruga mentre il programma è in esecuzione",
+  "thread": "Tartaruga",
+  "time": "Tempo (s)",
+  "yes": "sì",
+  "no": "no",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Metro",
+      "key": "Tonalità",
+      "instrument": "Strumento",
+      "volume": "Volume",
+      "wholeNotesPlayed": "Semibrevi suonate",
+      "beat": "Battito",
+      "bar": "Battuta",
+      "lastPitch": "Ultima altezza"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Direzione"
+    }
+  },
+  "harmony": {
+    "label": "Armonia",
+    "consonant": "consonante",
+    "dissonant": "dissonante",
+    "parallelFifths": "quinte parallele",
+    "parallelOctaves": "ottave parallele",
+    "hiddenFifths": "quinte nascoste",
+    "hiddenOctaves": "ottave nascoste"
+  },
+  "toolLine": "Guarda i valori cambiare mentre è in esecuzione",
+  "play": "Suona",
+  "statusLine": {
+    "ready": "Premi Suona per guardare i valori che cambiano.",
+    "running": "In esecuzione. I valori si aggiornano mentre i blocchi vengono eseguiti.",
+    "noStart": "Ancora niente parte con Suona. Aggiungi un blocco inizio, poi premi Suona."
   }
 }

@@ -1,15 +1,35 @@
 {
   "title": "音高阶梯",
+  "description": "用频率比率搭一个音高阶梯，听它作为音阶或和弦的声音，再把它存成动作。",
   "templates": {
     "pitch-staircase": "音高阶梯"
   },
   "pitch-staircase": {
-    "label": "音高阶梯"
+    "label": "音高阶梯",
+    "help": "点击打开音高阶梯。里面的每个音高积木或赫兹积木都是一级台阶；点击一级台阶，就能在相隔一个比率的地方再加一级。"
   },
   "playChord": "播放和弦",
+  "playScale": "上下演奏",
   "ratio": "比率",
+  "ratioTop": "比率，上面的数",
+  "ratioBottom": "比率，下面的数",
+  "over": "/",
   "undo": "撤销",
   "clear": "清除",
+  "save": "保存为动作",
+  "stairs": "台阶",
+  "stair": "{hertz} Hz，{pitch}，比率 {ratio}",
+  "addStair": "加一级台阶，是这一级的 {ratio} 倍",
   "play": "播放",
-  "actionName": "楼梯"
+  "playStair": "播放 {pitch}",
+  "outOfRange": "这级台阶超出了台阶能有的频率范围：27.5 Hz 到 16744.04 Hz。",
+  "actionName": "阶梯",
+  "steps": {
+    "save": "把阶梯存为动作"
+  },
+  "toolDescription": "一级一级搭出音阶",
+  "more": "更多操作",
+  "stop": "停止",
+  "status": "台阶数：{count}。点击一级台阶，在高 {ratio} 的地方再加一级。",
+  "made": "已创建音高阶梯动作。撤销就能还原。"
 }

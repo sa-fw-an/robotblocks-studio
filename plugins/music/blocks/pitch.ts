@@ -48,7 +48,7 @@ export default defineBlock({
   },
   slots: { pitch: PITCH_SLOT },
   // Inside the drums plugin's `map-pitch-to-drum`, a pitch names what the drum plays for.
-  belongsInside: ['music.note', 'drums.map-pitch-to-drum'],
+  belongsInside: ['music.note', 'music.define-mode', 'drums.map-pitch-to-drum'],
   *run(ctx, { pitch }) {
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });

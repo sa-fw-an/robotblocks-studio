@@ -1,1 +1,38 @@
-{}
+{
+  "title": "ייצוא LilyPond",
+  "description": "שומר את המוזיקה שהפרויקט מנגן כקובץ LilyPond, ש-LilyPond הופכת לתווים מודפסים.",
+  "label": "תווים ב-LilyPond",
+  "settings": {
+    "title": {
+      "label": "כותרת התווים (ריק: שם הפרויקט)"
+    },
+    "fileName": {
+      "label": "שם הקובץ (ריק: שם הפרויקט)"
+    },
+    "author": {
+      "label": "יוצר, נכתב כמלחין"
+    },
+    "includesMidi": {
+      "label": "ליצור גם קובץ MIDI"
+    },
+    "includesTablature": {
+      "label": "להוסיף טבלטורה לגיטרה"
+    },
+    "dedication": {
+      "label": "הקדשה"
+    },
+    "copyright": {
+      "label": "זכויות יוצרים"
+    },
+    "tagline": {
+      "label": "שורת תחתית (ריק: השורה הרגילה)"
+    }
+  },
+  "save-lilypond": {
+    "label": "שמור כ־LilyPond",
+    "slots": {
+      "file": "קובץ"
+    },
+    "help": "שומר כקובץ LilyPond את המוזיקה שההרצה הזו ניגנה עד עכשיו."
+  }
+}

@@ -12,6 +12,7 @@ import {
   smallControls,
   smallTextBoxes,
 } from './phone-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
 // A picked Settings page's heading sits just under the Settings header, not below the section list.
@@ -99,21 +100,25 @@ for (const phone of [...PHONES, SIDEWAYS]) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: dialogs`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
-    test('The Plugins and presets screen fills the screen and fits', async ({ page }) => {
+    test('Settings › Plugins fills the screen, fits, and scrolls to its last switch', async ({
+      page,
+    }) => {
       await openStudio(page);
       await openSettings(page);
-      await page.getByRole('button', { name: 'Plugins and presets…' }).click();
+      await page.getByRole('button', { name: 'Plugins', exact: true }).click();
 
-      await expectFillsScreen(page, 'Plugins and presets');
+      await expectFillsScreen(page, 'Settings');
       await expectFits(page);
+      const lastSwitch = page.getByRole('switch').last();
+      await lastSwitch.scrollIntoViewIfNeeded();
+      await expect(lastSwitch).toBeInViewport();
     });
 
-    test('Every dialog Settings › Project opens fills the screen', async ({ page }) => {
+    test('Every dialog the project menu opens fills the screen', async ({ page }) => {
       await openStudio(page);
-      await openSettings(page);
 
       for (const { action, title } of PROJECT_DIALOGS) {
-        await page.getByRole('button', { name: action }).click();
+        await chooseFromProjectMenu(page, action);
         await expectFillsScreen(page, title);
         expect(await sidewaysOverflow(page)).toBe(0);
         expect(await controlsOffScreen(page)).toEqual([]);

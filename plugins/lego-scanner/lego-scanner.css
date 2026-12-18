@@ -1,8 +1,36 @@
 /* The Lego Scanner. Colours come only from the theme's CSS variables. */
 
+/* The column chips, then the grid filling the rest of the window. */
+.lego-scanner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lego-scanner-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The eye dropper sits at the end of the row; while it is on, the grid shows a crosshair. */
+.rbs-tool-body .lego-scanner-dropper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  order: 1;
+  margin-inline-start: auto;
+}
+
+.lego-scanner-body:has(.lego-scanner-dropper[aria-pressed='true']) .lego-scanner-cell {
+  cursor: crosshair;
+}
+
 /* The pitch names on the starting side, the picture with its grid beside them. */
 .lego-scanner-frame {
   display: grid;
+  flex: 1;
   grid-template-columns: auto 1fr;
   gap: 0.375rem;
 }
@@ -14,7 +42,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .lego-scanner-names li {
@@ -32,14 +62,36 @@
   background: var(--ui-panel);
 }
 
+/* With no picture the grid fills the window's height, so the cells are easy to press. */
 .lego-scanner-board.is-empty {
   min-height: 12rem;
+  background: var(--rbs-surface-sunken);
 }
 
 .lego-scanner-picture {
   display: block;
   width: 100%;
   height: auto;
+  transition: transform var(--rbs-motion-fast) var(--rbs-ease-out);
+}
+
+/* The zoom: −, the slider, + and the percent, kept together when the row wraps. */
+.lego-scanner-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lego-scanner-zoom input {
+  width: 7rem;
+  accent-color: var(--ui-accent);
+}
+
+.lego-scanner-zoom-shown {
+  min-width: 3rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 /* The grid lies over the picture, cutting it into the same cells the scan read. */
@@ -57,7 +109,7 @@
 }
 
 .lego-scanner-cell[aria-pressed='true'] {
-  border-color: var(--ui-text);
+  border-color: color-mix(in srgb, var(--ui-accent) 70%, var(--ui-text));
   background: color-mix(in srgb, var(--ui-accent) 55%, transparent);
 }
 
@@ -78,7 +130,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lego-scanner-sweep {
+  .lego-scanner-sweep,
+  .lego-scanner-picture {
     transition: none;
   }
 }

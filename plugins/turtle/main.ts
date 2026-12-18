@@ -14,6 +14,8 @@ import wrapBlock from './blocks/wrap';
 import xBlock from './blocks/x';
 import yBlock from './blocks/y';
 import headingBlock from './blocks/heading';
+import getValueBlock from './blocks/get-value';
+import setValueBlock from './blocks/set-value';
 import penUpBlock from './blocks/pen-up';
 import penDownBlock from './blocks/pen-down';
 import setPenSizeBlock from './blocks/set-pen-size';
@@ -39,14 +41,19 @@ import colors from './colors';
 import memory from './memory';
 import { drawNoteSteps } from './note-steps';
 import { showPlaying } from './playing-turtle';
+import { wrapAtEdgesSetting } from './settings';
 import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
+import { followStartPlaces, forgetPlacesOnClear, letTurtlesBeDragged } from './turtle-dragging';
 import { turtleService } from './turtle-service';
+import { upgrades } from './upgrades';
+import { WrapButton } from './wrap-button';
 
 // Only `start` gets these back from the services, so they are kept here for `stop`.
 let stopHearingNotes: (() => void) | undefined;
 let stopHearingNoteTimes: (() => void) | undefined;
 let stopHearingClicks: (() => void) | undefined;
+let stopDragging: (() => void) | undefined;
 
 export default definePlugin({
   blocks: [
@@ -65,6 +72,8 @@ export default definePlugin({
     xBlock,
     yBlock,
     headingBlock,
+    getValueBlock,
+    setValueBlock,
     penUpBlock,
     penDownBlock,
     setPenSizeBlock,
@@ -93,6 +102,18 @@ export default definePlugin({
   ],
   colors,
   memory,
+  settings: [wrapAtEdgesSetting],
+  // Between the stage's Grid (100) and Clear (200).
+  pieces: [
+    {
+      name: 'wrap',
+      space: 'stage.buttons',
+      order: 150,
+      label: 'turtle.settings.wrapAtEdges.label',
+      view: WrapButton,
+    },
+  ],
+  upgrades,
   start(api) {
     api.services.provide('turtle', turtleService);
     const notes = api.services.find<MusicNotesService>('music.notes');
@@ -101,6 +122,9 @@ export default definePlugin({
     });
     stopHearingNoteTimes = notes?.listenToTimes(drawNoteSteps);
     stopHearingClicks = showStackOnClick(api);
+    stopDragging = letTurtlesBeDragged(api);
+    followStartPlaces(api);
+    forgetPlacesOnClear(api);
   },
   stop() {
     stopHearingNotes?.();
@@ -109,9 +133,11 @@ export default definePlugin({
     stopHearingNoteTimes = undefined;
     stopHearingClicks?.();
     stopHearingClicks = undefined;
+    stopDragging?.();
+    stopDragging = undefined;
   },
   run: {
-    // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage.
+    // Play makes fresh shared memory, so every turtle starts again at its start place; the old ones leave the stage.
     // A headless run has no screen, so it leaves the screen's turtles alone, and an export never depends on the run before.
     reset(api, run) {
       if (!run.isHeadless) hideTurtles(api);

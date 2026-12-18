@@ -1,5 +1,108 @@
 {
+  "title": "음률",
+  "description": "조율 방식의 각 칸을 비율, 센트와 함께 보고 들어 보고, 음률 정하기 블록으로 남겨요.",
+  "templates": {
+    "temperament": "음률"
+  },
   "temperament": {
-    "label": "기질"
+    "label": "음률",
+    "help": "누르면 음률 도구가 열려요. 안에 음률 정하기 블록을 넣으면 그 조율에서 시작해요."
+  },
+  "tuning": "음률",
+  "base": "기준 음높이",
+  "playAll": "모두 재생",
+  "stop": "정지",
+  "makeBlocks": "블록 만들기",
+  "editAsCustom": "내 음률로 고치기",
+  "addStep": "칸 추가",
+  "removeStep": "칸 빼기",
+  "ratioOf": "{number}번 칸의 비율",
+  "centsOf": "{number}번 칸의 센트",
+  "refused": "맞지 않아요. 각 칸은 앞 칸보다 높아야 하고, 음률이 반복되는 옥타브보다는 낮아야 해요.",
+  "circle": "같은 반음 간격으로 나눈 원 위의 음률 칸",
+  "playStep": "{number}번 칸 재생",
+  "table": {
+    "step": "칸",
+    "ratio": "비율",
+    "cents": "센트",
+    "hertz": "헤르츠",
+    "nearest": "가장 가까운 평균율 반음, 센트 차이"
+  },
+  "temperaments": {
+    "equal": "평균율 (12칸)",
+    "just": "순정률",
+    "pythagorean": "피타고라스 음률",
+    "meantone": "가온음률 (1/4 콤마, 12칸)",
+    "equal-5": "평균율 (5칸)",
+    "equal-7": "평균율 (7칸)",
+    "equal-17": "평균율 (17칸)",
+    "equal-19": "평균율 (19칸)",
+    "equal-31": "평균율 (31칸)",
+    "meantone-third": "가온음률 (1/3 콤마, 19칸)",
+    "meantone-quarter": "가온음률 (1/4 콤마, 21칸)",
+    "custom": "내 음률"
+  },
+  "steps": {
+    "makeTemperament": "음률 블록 만들기",
+    "copyToCustom": "내 음률로 복사",
+    "changeStep": "내 음률의 칸 바꾸기",
+    "addStep": "내 음률에 칸 추가",
+    "removeStep": "내 음률에서 칸 빼기",
+    "divideEqually": "내 음률을 같은 칸으로 나누기",
+    "changeOctave": "내 음률의 옥타브 바꾸기",
+    "loadScala": ".scl 파일을 내 음률로 불러오기",
+    "stackRatio": "내 음률에 비율 쌓기",
+    "newTemperament": "새 음률 만들기",
+    "renameTemperament": "음률 이름 바꾸기",
+    "applyPreview": "먼저 들어 본 변경 적용하기"
+  },
+  "saveScala": ".scl 파일로 저장",
+  "equalDivision": "똑같이 나누기",
+  "fromStep": "시작 칸",
+  "toStep": "끝 칸",
+  "divisions": "나눌 수",
+  "divide": "나누기",
+  "octaveSpace": "옥타브 간격",
+  "changeOctave": "옥타브 바꾸기",
+  "scalaProblems": {
+    "empty": "이 .scl 파일은 비어 있어요. 설명도, 음높이 개수도 없어요.",
+    "badCount": "이 .scl 파일에는 설명 다음에 1부터 500까지의 음높이 개수가 없어요.",
+    "wrongCount": "이 .scl 파일은 음높이가 {expected}개라고 하지만 실제로는 {found}개예요.",
+    "badPitch": "이 .scl 파일에 음높이가 아닌 줄이 있어요: “{line}”. 음높이는 701.955 같은 센트나 3/2 같은 비율이에요.",
+    "notRising": "이 .scl 파일의 음높이는 각각 앞의 음높이보다 높아야 해요.",
+    "unreadable": "이 파일을 읽을 수 없었어요.",
+    "badJson": "이 .json 파일을 읽을 수 없어요. 음높이 개수와 1부터 옥타브까지의 비율이 있어야 해요.",
+    "wrongType": ".scl이나 .json 파일을 고르세요."
+  },
+  "toolDescription": "음을 조율하는 방법을 바꿔요",
+  "more": "동작 더 보기",
+  "customHeading": "내 음률 바꾸기",
+  "status": "{temperament}: {base}부터 {count}칸, {hertz} Hz",
+  "made": "음률 블록을 만들었어요. 실행 취소로 되돌릴 수 있어요.",
+  "importFile": ".scl이나 .json 파일 가져오기",
+  "saveJson": ".json 파일로 저장",
+  "moveStep": "원 위의 {number}번 칸 센트",
+  "stackRatio": "반복한 비율",
+  "ratio": "비율",
+  "times": "횟수",
+  "stack": "반복",
+  "cancel": "취소",
+  "temperamentName": "이름",
+  "nameRefused": "그 이름은 쓸 수 없어요: 비어 있지 않고, 이미 쓰이지 않았고, 기본 음률이 아닌 이름을 고르세요.",
+  "namedHeading": "{name} 바꾸기",
+  "newTemperament": {
+    "action": "새 음률…",
+    "title": "새 음률",
+    "confirm": "만들기"
+  },
+  "renameTemperament": {
+    "action": "이름 바꾸기…",
+    "title": "음률 이름 바꾸기",
+    "confirm": "이름 바꾸기"
+  },
+  "preview": {
+    "switch": "적용하기 전에 바뀐 것 들어 보기",
+    "notApplied": "아직 적용되지 않음",
+    "apply": "적용"
   }
 }

@@ -1,3 +1,4 @@
+import { clearProjectChanges } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -15,7 +16,8 @@ const ID_START = 'code';
 const STACK_GAP_X = 320;
 const FIRST_STACK = { x: 40, y: 40 };
 
-type Adder = { changes: Change[]; makeId: () => BlockId };
+// `lines` keeps each new block's code line, for a run of the code that pauses and points at lines.
+type Adder = { changes: Change[]; makeId: () => BlockId; lines?: Map<BlockId, number> };
 
 // Ids only need to be unique in this project, so a counter that skips taken ids is enough.
 function makeIdMaker(project: Project): () => BlockId {
@@ -49,6 +51,7 @@ function addBlock(adder: Adder, read: ReadBlock, next?: BlockId, keptId?: BlockI
   if (next !== undefined) block.next = next;
   if (read.collapsed === true) block.collapsed = true;
   adder.changes.push({ kind: 'addBlock', id, block });
+  adder.lines?.set(id, read.line);
   return id;
 }
 
@@ -117,16 +120,6 @@ function keptTopId(
   return project.blocks[old.top]?.name === stack.blocks[0]?.name ? old.top : undefined;
 }
 
-// Takes away every stack and block, last stack first, so each index is still right when it is used.
-function removeEverything(project: Project, changes: Change[]): void {
-  project.stacks.toReversed().forEach((stack, reversedIndex) => {
-    changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
-  });
-  for (const [id, block] of Object.entries(project.blocks)) {
-    changes.push({ kind: 'removeBlock', id, block });
-  }
-}
-
 /** One edit step that swaps every stack of the project for the stacks read from the code, so one undo brings the old ones back. `writtenTops` are the stack tops the code was written from. */
 export function replaceStacksStep(
   project: Project,
@@ -134,8 +127,7 @@ export function replaceStacksStep(
   writtenTops: readonly BlockId[],
   label: string,
 ): EditStep {
-  const changes: Change[] = [];
-  removeEverything(project, changes);
+  const changes = clearProjectChanges(project);
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
   const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
@@ -158,8 +150,7 @@ export function putStacksStep(
   way: PutWay,
   label: string,
 ): EditStep {
-  const changes: Change[] = [];
-  if (way === 'replace') removeEverything(project, changes);
+  const changes: Change[] = way === 'replace' ? clearProjectChanges(project) : [];
   // Replaced stacks are gone, so the new ones start where the first stack of an empty project goes.
   const placedBeside = way === 'replace' ? { ...project, stacks: [] } : project;
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
@@ -172,4 +163,25 @@ export function putStacksStep(
     tops.push(top);
   }
   return { label, source: 'tool', changes, focus: tops };
+}
+
+/** The read stacks as a project of their own, made from `project`'s settings, plugins and files: for a run that never touches the project. Gives each block's code line too. */
+export function makeCodeProject(
+  project: Project,
+  stacks: readonly ReadStack[],
+): { project: Project; lines: Map<BlockId, number> } {
+  const empty: Project = { ...project, stacks: [], blocks: {} };
+  const lines = new Map<BlockId, number>();
+  // New ids skip the real project's, so the editor's highlights never land on a real block.
+  const adder: Adder = { changes: [], makeId: makeIdMaker(project), lines };
+  const made: Project = structuredClone(empty);
+  for (const stack of stacks) {
+    const top = addChain(adder, stack.blocks);
+    // Nobody sees this project, so every stack can sit in one place.
+    if (top !== undefined) made.stacks.push({ top, ...FIRST_STACK });
+  }
+  for (const change of adder.changes) {
+    if (change.kind === 'addBlock') made.blocks[change.id] = change.block;
+  }
+  return { project: made, lines };
 }

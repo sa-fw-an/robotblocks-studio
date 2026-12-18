@@ -1,6 +1,28 @@
 {
+  "title": "Səhnə",
+  "description": "Rəsm sahəsi, onun fonu, torları və rəngləri.",
+  "picture": "Səhnənin şəkli",
+  "buttons": {
+    "grid": "Tor",
+    "clear": "Səhnəni təmizlə",
+    "clearTitle": "Səhnə təmizlənsin?",
+    "clearWords": "Bu, rəsmi silir, səhnədən hər şeyi götürür və toru gizlədir. Bloklarınız olduğu kimi qalır.",
+    "clearStops": "Əvvəlcə proqram dayanır.",
+    "clearConfirm": "Təmizlə",
+    "cancel": "Ləğv et"
+  },
+  "palettes": {
+    "stage": "Səhnə"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Səsləndir yenidən başlayanda rəsmi saxla",
+      "help": "Açıq olanda Oynat səhnədə olanın üstündən çəkir, təmizdən başlamır."
+    },
     "background": {
+      "label": "Standart fon",
+      "help": "Blok başqa rəng verənə qədər səhnənin rəngi.",
+      "look": "Tətbiqin görünüşünə uy",
       "white": "Ağ",
       "grey": "Boz",
       "black": "Qara",
@@ -14,8 +36,11 @@
   },
   "picker": {
     "label": "Rəng",
+    "hue": "rəng tonu",
     "shade": "çalar",
     "grey": "boz",
+    "swatch": "Seçdiyin rəng",
+    "namedColors": "Adlı rənglər",
     "colors": {
       "red": "qırmızı",
       "orange": "narıncı",
@@ -25,39 +50,73 @@
       "purple": "bənövşəyi"
     }
   },
+  "errors": {
+    "notAColor": "Bu rəng deyil. Rəng tonu üçün ədəd və ya #ff0000 kimi mətn istifadə et.",
+    "noSuchGrid": "'{grid}' adlı tor yoxdur."
+  },
   "set-background": {
     "label": "fon",
     "slots": {
       "color": "rəng"
-    }
+    },
+    "help": "Səhnəni rəsmin arxasında rənglə doldurur."
   },
   "show-grid": {
+    "label": "toru göstər",
     "slots": {
-      "grid": "Tor"
+      "grid": "tor"
     },
+    "help": "Şeyləri yerləşdirməyə kömək etmək üçün rəsmin arxasında tor göstərir. Gizlətmək üçün Yoxdur seç.",
     "options": {
-      "none": "Yoxdur",
+      "none": "heç biri",
       "cartesian": "Dekart",
-      "polar": "qütb"
+      "polar": "qütb",
+      "cartesian-polar": "Dekart və qütb"
     }
   },
   "scroll": {
-    "label": "xy üzrə sürüşdür",
+    "label": "sürüşdür",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Görünüşü səhnədə x və y qədər sürüşdürür ki, rəsmin başqa hissəsini görəsən."
   },
   "left": {
-    "label": "sola dön"
+    "label": "sol",
+    "help": "Səhnənin sol kənarının x koordinatı."
   },
   "right": {
-    "label": "sağa dön"
+    "label": "sağ",
+    "help": "Səhnənin sağ kənarının x koordinatı."
+  },
+  "top": {
+    "label": "yuxarı",
+    "help": "Səhnənin yuxarı kənarının y koordinatı."
+  },
+  "bottom": {
+    "label": "aşağı",
+    "help": "Səhnənin aşağı kənarının y koordinatı."
   },
   "width": {
-    "label": "en"
+    "label": "en",
+    "help": "Səhnənin sol kənardan sağ kənara qədər eni."
   },
   "height": {
-    "label": "hündürlük"
+    "label": "hündürlük",
+    "help": "Səhnənin aşağı kənardan yuxarı kənara qədər hündürlüyü."
+  },
+  "fixed-color": {
+    "label": "rəng",
+    "slots": {
+      "value": "rəng"
+    },
+    "help": "Rəng. Onu rəng qəbul edən yuvaya qoy."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Soruşduqdan sonra səhnəni təmizlə"
+    }
   }
 }

@@ -49,10 +49,15 @@ const musicStandIn = {
     }),
 };
 
+const logicStandIn = {
+  info: { ...musicStandIn.info, name: 'logic' },
+  load: () => Promise.resolve({}),
+};
+
 function startWithOnlyItsNeeds() {
   return startPlugins({
-    catalog: [musicStandIn, { info, load: () => Promise.resolve(contents) }],
-    chosen: ['music', info.name],
+    catalog: [musicStandIn, logicStandIn, { info, load: () => Promise.resolve(contents) }],
+    chosen: ['music', 'logic', info.name],
     // The score words the pitches it rounds; here a text key stands for its words.
     base: { ...makeBaseStandIns(), findText: (key: string) => key, notify: () => undefined },
     reportError: (error) => {

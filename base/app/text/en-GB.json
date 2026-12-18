@@ -1,0 +1,736 @@
+{
+  "pickers": {
+    "ok": "OK",
+    "close": "Close",
+    "typeValue": "Type a value",
+    "quickPicks": "Quick picks",
+    "choices": "Choices",
+    "keys": "Number keys",
+    "deleteLast": "Delete the last digit",
+    "changeSign": "Change plus or minus",
+    "point": "Point",
+    "yes": "yes",
+    "no": "no",
+    "names": "Names",
+    "newName": "New name",
+    "files": "Files",
+    "noFiles": "This project has no files yet.",
+    "problems": {
+      "unreadable": "That can't be read, so the last good value stays.",
+      "tooSmall": "Pick {min} or more.",
+      "notMoreThan": "Pick a number more than {more}.",
+      "tooBig": "Pick {max} or less.",
+      "notWhole": "Pick a whole number.",
+      "notAllowed": "Pick one of these: {allowed}.",
+      "empty": "This can't be empty."
+    }
+  },
+  "access": {
+    "workspace": "Blocks",
+    "emptyWorkspace": "Blocks, empty",
+    "stack": "Stack {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "empty",
+    "yes": "yes",
+    "no": "no",
+    "placeholder": "{name}, not available",
+    "hiddenBlocks": "{count} blocks hidden",
+    "insideBlock": "inside {block}",
+    "insideMouth": "inside {block}, {mouth}",
+    "inSlot": "in {slot} of {block}",
+    "position": "block {position} of {count}",
+    "shapes": {
+      "command": "command",
+      "holder": "holder",
+      "start": "start",
+      "end": "end",
+      "value": "value, {type}",
+      "yes-no": "yes or no"
+    },
+    "mouthsOne": "1 mouth",
+    "mouthsMany": "{count} mouths",
+    "types": {
+      "number": "number",
+      "text": "text",
+      "yes-no": "yes or no",
+      "anything": "anything"
+    },
+    "spots": {
+      "next": "after {block}",
+      "aboveStack": "above {block}",
+      "newStack": "new stack here"
+    },
+    "onlyChoice": "{spot}, the only choice",
+    "pickedUp": "Moving {block}. Arrow keys choose a spot, Enter drops, Escape cancels.",
+    "nowhereToMove": "{block} can't move anywhere",
+    "moved": "Moved {block}",
+    "notMoved": "{block} stayed where it was",
+    "moveCancelled": "Move cancelled",
+    "pulledOut": "Pulled out {slot}",
+    "cantPullOut": "{slot} can't be pulled out",
+    "deleted": "Deleted {block}",
+    "cut": "Cut {block}",
+    "selectedOne": "1 block selected",
+    "selectedMany": "{count} blocks selected",
+    "selectionCleared": "Selection cleared",
+    "selectionDeleted": "Deleted the selected blocks",
+    "selectionCut": "Cut the selected blocks",
+    "selectionCopied": "Copied the selected blocks",
+    "selectionDuplicated": "Duplicated the selected blocks",
+    "failed": "Problem in {block}: {problem}",
+    "undid": "Undid: {label}",
+    "collapsed": "collapsed",
+    "collapsedNow": "Collapsed {block}",
+    "expandedNow": "Expanded {block}",
+    "cantCollapse": "{block} can't be collapsed",
+    "redid": "Redid: {label}"
+  },
+  "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "Snap. Play. Make.",
+      "skipIntro": "Skip",
+      "anyKey": "Press any key to begin",
+      "pickerTitle": "Who's making today?",
+      "pickerAbout": "Pick what you want to make first. Its blocks and tools show first.",
+      "pickerHelp": "You can change this any time in Settings. Use the arrow keys to choose and Enter to start.",
+      "begin": "Start",
+      "skipPicker": "Skip",
+      "home": "Home",
+      "homeTitle": "Welcome back",
+      "closeHome": "Close Home",
+      "lastProject": "Last project",
+      "continue": "Continue",
+      "savedWhen": "Saved {when}",
+      "savedJustNow": "Saved just now",
+      "newProject": "New project",
+      "newProjectAbout": "Start with an empty workspace",
+      "examples": "Examples",
+      "examplesAbout": "Open a project that is ready to play",
+      "myProjects": "My projects",
+      "noProjects": "Projects you make are kept here, in this browser."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
+    "languageName": "English (UK)",
+    "direction": "ltr",
+    "paletteWidth": "Palette bar width",
+    "rail": {
+      "label": "Palettes and tools",
+      "panel": "Side panel",
+      "blocks": "Blocks",
+      "tools": "Tools",
+      "add": "Add",
+      "addTitle": "Add plugins",
+      "showPanel": "Show the side panel",
+      "hidePanel": "Hide the side panel",
+      "nothingToAdd": "Every plugin is already in your set"
+    },
+    "phone": {
+      "bar": "Views",
+      "views": "Main area",
+      "palettes": "Palettes",
+      "blocks": "Blocks",
+      "stage": "Stage",
+      "tools": "Tools"
+    },
+    "pseudoReversedName": "English, words reversed (test)",
+    "pseudoRightToLeftName": "English, right to left (test)",
+    "skipToBlocks": "Skip to blocks",
+    "skipToStage": "Skip to stage",
+    "skipToRunControls": "Skip to run controls",
+    "spaceWithOneBlock": "{space}, 1 block",
+    "spaceWithBlocks": "{space}, {count} blocks",
+    "spaces": {
+      "toolbar": "Toolbar",
+      "palettes": "Palettes",
+      "workspace": "Workspace",
+      "stage": "Stage",
+      "tools": "Tools",
+      "status": "Status"
+    },
+    "untitled": "Untitled project",
+    "undo": "Undo",
+    "redo": "Redo",
+    "runControls": "Run controls",
+    "play": "Play",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Resume",
+    "step": "Step",
+    "normal": "Normal",
+    "slow": "Slow",
+    "speedNow": "{slow} (now {speed})",
+    "noStartHint": "Add a Start block, then press Play.",
+    "runStatus": {
+      "running": "Running",
+      "paused": "Paused",
+      "stopped": "Stopped"
+    },
+    "saveState": {
+      "saved": "Saved",
+      "saving": "Saving…",
+      "failed": "Not saved"
+    },
+    "seed": "Seed {seed}",
+    "pieceFailed": "This part stopped working",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "Settings",
+    "more": "More",
+    "notifications": {
+      "close": "Close",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "Help",
+      "blockHelp": "Block help",
+      "shortcuts": "Keyboard shortcuts",
+      "about": "About"
+    },
+    "blockHelp": {
+      "title": "Block help",
+      "close": "Close Block help",
+      "search": "Find a block",
+      "noMatches": "No blocks match your search."
+    },
+    "about": {
+      "title": "About RobotBlocks Studio",
+      "close": "Close About",
+      "name": "RobotBlocks Studio",
+      "version": "Version {version}",
+      "licenceTitle": "Licence",
+      "licence": "RobotBlocks Studio is free software under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later).",
+      "licenceMeaning": "In plain words: anyone may use it, study it, share it and change it. Whoever shares a changed copy, or runs one online for others to use, must share its code under the same licence.",
+      "thanksTitle": "Thanks",
+      "builtOn": "Built on earlier open-source work: some example projects, sounds, tables and code come from other free projects. The NOTICE.md file that comes with the code says who made them.",
+      "translators": "Thank you to everyone who translated the words into other languages."
+    },
+    "settings": {
+      "title": "Settings",
+      "close": "Close settings",
+      "search": "Search settings",
+      "noMatches": "No settings match your search.",
+      "sections": {
+        "general": "General",
+        "look": "Look and size",
+        "plugins": "Plugins"
+      },
+      "reset": "Reset to defaults",
+      "scope": {
+        "user": "All projects",
+        "project": "This project"
+      },
+      "range": "From {min} to {max}.",
+      "steps": {
+        "change": "Change a setting",
+        "reset": "Reset settings"
+      },
+      "theme": {
+        "label": "Theme",
+        "help": "Light, Dark, High contrast, or the same as this device. Changes right away.",
+        "light": "Light",
+        "dark": "Dark",
+        "high-contrast": "High contrast",
+        "system": "Follow system"
+      },
+      "language": {
+        "label": "Language",
+        "help": "Words on blocks and in the window."
+      },
+      "textSize": {
+        "label": "Text size",
+        "help": "Size of the words in the window.",
+        "small": "Small",
+        "normal": "Normal",
+        "large": "Large",
+        "extra-large": "Extra large"
+      },
+      "blockStyle": {
+        "label": "Block style",
+        "help": "Soft colours are calm; Classic colours are bright.",
+        "soft": "Soft",
+        "classic": "Classic"
+      },
+      "blockSize": {
+        "label": "Block size",
+        "help": "Bigger blocks are easier to tap.",
+        "normal": "Normal",
+        "large": "Large",
+        "extra-large": "Extra large"
+      },
+      "slowSpeed": {
+        "label": "Slow speed",
+        "help": "Seconds to wait between blocks when Slow is on."
+      },
+      "pluginsIntro": "Plugins add blocks and tools. Turn on the ones your preset leaves out.",
+      "whatYouMake": {
+        "label": "What you make",
+        "help": "Which blocks and tools show first. Changing it changes the plugins below."
+      },
+      "server": {
+        "label": "Server address",
+        "help": "A server on your computer can add Ask and Planet. Leave it empty to work on your own.",
+        "example": "http://localhost:8787",
+        "off": "Working on your own.",
+        "connecting": "Connecting…",
+        "lost": "Lost connection, trying again. Check that the server is running.",
+        "connected": "Connected: this server offers {features}.",
+        "offersNothing": "Connected, but this server offers nothing yet.",
+        "badAddress": "That isn't a web address. It starts with http:// or https://.",
+        "turnOn": "Turn on {plugins}",
+        "allOn": "Everything it offers is on"
+      },
+      "install": "Install app",
+      "installHelp": "Put RobotBlocks Studio on this device, so it opens like an app, even offline."
+    },
+    "project": {
+      "close": "Close My Projects"
+    },
+    "projectMenu": {
+      "label": "Project",
+      "button": "{title}, project menu",
+      "close": "Close the project menu",
+      "save": "Save",
+      "saveHelp": "Keep it as a file on this device.",
+      "saveCopy": "Save a copy",
+      "saveCopyHelp": "A new file with the same blocks.",
+      "open": "Open…",
+      "openHelp": "A project from My projects or a file.",
+      "newProject": "New",
+      "newProjectHelp": "Start with an empty workspace.",
+      "examples": "Examples…",
+      "examplesHelp": "Ready-made projects to play and change.",
+      "export": "Export…",
+      "exportHelp": "A picture, a sound or a file.",
+      "fileOf": "A .{extension} file"
+    },
+    "examples": {
+      "title": "Examples",
+      "close": "Close Examples",
+      "intro": "Pick an example to open a copy of it as a new project.",
+      "missingBlocks": "Some of its blocks aren't in the app yet",
+      "openFailed": "This example couldn't be opened. Check you're online, then try again.",
+      "search": "Find an example",
+      "noMatches": "No examples match your search."
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "close": "Close keyboard shortcuts",
+      "keys": "Keys",
+      "action": "Does",
+      "groups": {
+        "app": "Everywhere",
+        "editor": "Blocks",
+        "moving": "Moving a block",
+        "plugins": "From plugins"
+      },
+      "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "Play or stop. While a program that reads keys runs, Space goes to the program: stop with Escape"
+        },
+        "play": {
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "Play"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "Close what is open, or stop"
+        },
+        "undo": {
+          "keys": "Ctrl/Cmd+Z",
+          "action": "Undo"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "Redo"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "Save to a file"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Open a file"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "Go to the next or previous part of the window"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Hide or show the side panel"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Help for the focused block"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Next or previous block"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "Go inside a block"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Go out to the block that holds this one"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "First or last block of the stack"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "Next or previous stack"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "Open a slot's picker, or pick up a block"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "Pick up just this block, not the blocks below"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Run this stack"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "Delete the block"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "Collapse or expand the block"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "Pull a slot's value out as a block"
+        },
+        "menu": {
+          "keys": "Shift+F10, Menu key",
+          "action": "Block menu"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Go to the palettes"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Search the palettes"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "In the search box: add the top result"
+        },
+        "pan": {
+          "keys": "Alt+Arrow keys",
+          "action": "Move the view"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "Copy, cut, paste, duplicate"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "Zoom in, zoom out, back to 100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "Show all blocks"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "Play"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Stop"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "Make the stage fill the screen, or put it back in its window"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "Move the view up or down"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "With no block focused: go to the bottom of the workspace"
+        },
+        "moveStack": {
+          "keys": "Shift+Arrow keys",
+          "action": "Move the selected stacks, or the focused block's stack"
+        },
+        "chooseSpot": {
+          "keys": "Arrow keys",
+          "action": "Choose where the block goes"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "Drop it there"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Put it back"
+        }
+      }
+    },
+    "openReport": {
+      "label": "What we changed when opening",
+      "close": "OK, close",
+      "fixedOne": "We fixed 1 problem in this project.",
+      "fixedMany": "We fixed {count} problems in this project.",
+      "needsPluginOne": "1 block needs the {plugin} plugin.",
+      "needsPluginMany": "{count} blocks need the {plugin} plugin.",
+      "notInAppOne": "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.",
+      "notInAppMany": "{count} blocks aren't available in this app, so they show as grey blocks and a stack stops when it gets to one.",
+      "unknownOne": "1 block is new to this version of RobotBlocks Studio, so it can't be used.",
+      "unknownMany": "{count} blocks are new to this version of RobotBlocks Studio, so they can't be used.",
+      "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
+      "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
+      "missingAsset": "The file {name} is missing.",
+      "tooManyBlocks": "Nothing was added: a project can hold at most 50,000 blocks."
+    },
+    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size.",
+    "tools": {
+      "maximize": "Maximise",
+      "restore": "Restore size",
+      "dock": "Dock beside the side panels",
+      "undock": "Float over the window",
+      "close": "Close",
+      "docked": "Docked tools",
+      "moveHelp": "Alt and arrow keys move this window. Alt, Shift and arrow keys change its size.",
+      "stopped": "This tool stopped working.",
+      "reopen": "Reopen",
+      "closeQuestion": "Close {tool} without making blocks?",
+      "closeYes": "Close",
+      "closeNo": "Keep open",
+      "minimize": "Minimise",
+      "backToWindow": "Back to window",
+      "minimizeStage": "Minimise the stage",
+      "maximizeStage": "Maximise the stage"
+    },
+    "export": {
+      "working": "Making {name}…",
+      "done": "{name} is ready.",
+      "failed": "{name} couldn't be made."
+    },
+    "toolsList": {
+      "search": "Find a tool",
+      "noMatches": "No tools match your search.",
+      "moreTools": "More tools",
+      "noTools": "No tools are turned on yet.",
+      "turnOn": "Turn on tools"
+    },
+    "presets": {
+      "saveTitle": "Save as preset",
+      "openTitle": "Open preset",
+      "close": "Close",
+      "saveIntro": "Saves the plugins that are on now, and your settings, as a preset file you can share with your class. Theme and language stay each person's own.",
+      "nameLabel": "Preset name",
+      "save": "Save preset",
+      "untitled": "My preset",
+      "saved": "{name} is saved. Share the file with your class.",
+      "fileLabel": "Choose a preset file…",
+      "notPreset": "This isn't a preset file.",
+      "switchTitle": "Switch preset?",
+      "switchQuestion": "Switch to {name}? Your project stays open.",
+      "switchYes": "Switch",
+      "switchNo": "Cancel",
+      "saveButton": "Save as preset…",
+      "openButton": "Open preset…"
+    },
+    "tray": {
+      "label": "Minimised windows",
+      "bringBack": "Bring back {name}"
+    }
+  },
+  "storage": {
+    "myProjects": "My Projects",
+    "newProject": "New project",
+    "openFile": "Open a file…",
+    "open": "Open",
+    "rename": "Rename",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "untitled": "Untitled",
+    "projectName": "Project name",
+    "noProjects": "No projects yet. Make a new one to start.",
+    "deleteQuestion": "Delete this project? This can't be undone.",
+    "exportAll": "Export all",
+    "importBackup": "Import backup…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "Download old version",
+    "sameProject": "This project is already in My Projects:",
+    "replace": "Replace it",
+    "keepBoth": "Keep both",
+    "fileType": "RobotBlocks project",
+    "openableFiles": "Files RobotBlocks can open",
+    "openFailed": "Couldn't open the file",
+    "saveFailed": "Couldn't save the file",
+    "saveFailedWords": "Your project is still here. Try again, or save it somewhere else.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "Replace or merge?",
+      "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
+      "replace": "Replace",
+      "merge": "Merge",
+      "mergeStep": "Merge a project"
+    },
+    "saved": "Saved",
+    "saving": "Saving…",
+    "full": "We couldn't save. Your browser is out of space. Download your project now.",
+    "download": "Download",
+    "openInAnotherTab": "This project is open in another tab.",
+    "updateTitle": "Update ready",
+    "updateReady": "A new version is ready. Reload when you're done?",
+    "updateNeeded": "A file this version needs is gone. Reload to get the new version.",
+    "reload": "Reload",
+    "later": "Later",
+    "fileProblems": {
+      "notAProject": "This isn't a RobotBlocks project.",
+      "damaged": "This project file is damaged.",
+      "newerFormat": "This project was made with a newer RobotBlocks Studio. Reload to update.",
+      "badPath": "This file has parts in odd places, so we didn't open it.",
+      "tooManyFiles": "This file has too many parts (more than 1,000).",
+      "projectTooBig": "This project is too big to open (over 20 MB).",
+      "assetTooBig": "A sound or picture in this file is too big (over 20 MB).",
+      "assetsTooBig": "The sounds and pictures in this file are too big together (over 100 MB).",
+      "backupTooBig": "This backup is too big to open (over 500 MB, or one project over 120 MB).",
+      "tooManyBlocks": "Nothing was added: a project can hold at most 50,000 blocks."
+    }
+  },
+  "editor": {
+    "palettes": "Palettes",
+    "search": "Search blocks",
+    "clearSearch": "Clear the search",
+    "searchResults": "Search results",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "openAllPalettes": "Open every palette",
+    "closeAllPalettes": "Close every palette",
+    "noResults": "No blocks match",
+    "yes": "yes",
+    "no": "no",
+    "choosePicture": "Choose a picture",
+    "chooseSound": "Choose a sound",
+    "chooseFile": "Choose a file",
+    "close": "Close",
+    "trash": "Bin",
+    "trashEmpty": "The bin is empty.",
+    "restore": "Restore",
+    "restoreAll": "Restore all",
+    "showStack": "Show the stack {stack}",
+    "emptyTrash": "Empty bin",
+    "emptyTrashAsk": "Delete these blocks for good?",
+    "emptyTrashYes": "Yes, empty it",
+    "emptyTrashNo": "No, keep them",
+    "deletedJustNow": "deleted just now",
+    "deletedWhen": "deleted {when}",
+    "moreBlocks": "+{count} more",
+    "deleteForever": "Delete forever",
+    "deleteForeverAsk": "Delete this for good?",
+    "deleteForeverNo": "Keep it",
+    "showAll": "Show all blocks",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "select": "Select blocks",
+    "blockMenu": "Block menu",
+    "workspaceMenu": "Workspace menu",
+    "help": "Help",
+    "example": {
+      "title": "Example: drag it out, or tap to add it",
+      "add": "Add the example for {block}: {words}"
+    },
+    "duplicate": "Duplicate",
+    "duplicateJustThis": "Duplicate just this block",
+    "takeOutJustThis": "Take out just this block",
+    "copy": "Copy",
+    "delete": "Delete",
+    "addSlot": "Add {slot}",
+    "removeSlot": "Remove {slot}",
+    "paste": "Paste",
+    "tidyUp": "Tidy up",
+    "needsPlugin": "This block needs the {plugin} plugin.",
+    "belongsInside": "This works best inside a {block} block.",
+    "warning": "Warning",
+    "blocksInTrashOne": "1 block",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "expandBadge": "Expand {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "Problem in {block}",
+    "showMe": "Show me",
+    "blocksInTrash": "{count} blocks",
+    "steps": {
+      "add": "Add block",
+      "move": "Move blocks",
+      "delete": "Delete blocks",
+      "restore": "Restore blocks",
+      "restoreAll": "Restore all blocks",
+      "duplicate": "Duplicate blocks",
+      "paste": "Paste blocks",
+      "tidy": "Tidy up",
+      "collapse": "Collapse blocks",
+      "expand": "Expand blocks",
+      "setSlot": "Change value"
+    },
+    "errors": {
+      "pluginBug": "Something went wrong inside this block.",
+      "tooDeep": "Too many actions inside each other.",
+      "tooManyThreads": "Too many stacks are running at once.",
+      "missingPlugin": "This block needs a plugin that is off.",
+      "needsNumber": "This needs a number, but got {value}.",
+      "needsText": "This needs text, but got {value}.",
+      "needsYesNo": "This needs yes or no, but got {value}.",
+      "runningBlock": "Can't remove a block that is running.",
+      "tooManyEdits": "This program made too many changes to itself.",
+      "tooSmall": "{value} is too small here.",
+      "tooBig": "{value} is too big here.",
+      "needsWhole": "This needs a whole number, but got {value}.",
+      "notAllowed": "{value} is not one of the choices here.",
+      "empty": "This can't be empty."
+    },
+    "myBlocks": {
+      "title": "My Blocks",
+      "saveTitle": "Save to My Blocks",
+      "nameLabel": "Name",
+      "save": "Save",
+      "cancel": "Cancel",
+      "needs": "needs the {plugin} plugin"
+    }
+  },
+  "plugins": {
+    "search": "Find a plugin",
+    "noMatches": "No plugins match your search.",
+    "reset": "Reset to preset",
+    "turnAllOn": "Turn all on",
+    "turnAllOff": "Turn all off",
+    "tagNeeds": "needs {names}",
+    "tagNeededBy": "needed by {names}",
+    "askTurnOn": "{plugin} also needs {names}. Turn them on too?",
+    "askTurnOff": "{names} need {plugin}. Turn them all off?",
+    "placeholders": "Blocks from these plugins will show as grey placeholders until you turn them back on.",
+    "turnOnTitle": "Turn on plugins?",
+    "turnOffTitle": "Turn off plugins?",
+    "turnOff": "Turn off",
+    "cancel": "Cancel",
+    "offer": "This project uses {names}. Turn on now?",
+    "turnOn": "Turn on",
+    "notNow": "Not now",
+    "openSettings": "{name} settings",
+    "groups": {
+      "blocks": "Blocks",
+      "tools": "Tools",
+      "files": "Files",
+      "app": "The app",
+      "other": "Other"
+    }
+  }
+}

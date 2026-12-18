@@ -1,104 +1,153 @@
 {
   "title": "Conjunto",
+  "description": "Karumbe oikuaáva ojupe: téra, moõpa oĩ peteĩteĩ, ha bloque ñemboguata ambue karumbe ramo.",
   "palettes": {
     "ensemble": "Conjunto"
   },
+  "errors": {
+    "noThread": "Ndaipóri karumbe hérava '{name}'.",
+    "noThreadNumber": "Ndaipóri karumbe papaha {number}.",
+    "threadRunning": "Karumbe '{name}' omba’apóma hína.",
+    "needsTurtle": "Ko bloque oikotevẽ plugin Karumbe. Emyendy Ñemboheko-pe.",
+    "needsData": "Ko bloque oikotevẽ plugin Mba’ekuaarã. Emyendy Ñemboheko-pe.",
+    "needsMusic": "Ko bloque oikotevẽ plugin Mba’epu. Emyendy Ñemboheko-pe.",
+    "notRunning": "Karumbe '{name}' nomba’apói hína ko’ág̃a."
+  },
   "name": {
-    "label": "karumbe mbohéra"
+    "label": "karumbe réra",
+    "help": "Ome’ẽ jey ko karumbe réra: téra oĩva ibloque ñepyrũme."
   },
   "set-name": {
-    "label": "omoĩ réra",
+    "label": "emoĩ téra",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ ko karumbépe téra pyahu programa opyta peve."
   },
   "thread-count": {
-    "label": "tortuga jepapa"
+    "label": "karumbe papapy",
+    "help": "Ome’ẽ jey mboýpa karumbe oĩ: peteĩ peteĩteĩ bloque ñepyrũme g̃uarã."
   },
   "nth-thread": {
-    "label": "nha tortuga réra",
+    "label": "karumbe réra papapy rupi",
     "slots": {
       "number": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey karumbe réra ko papaha reheve, oipapávo bloque ñepyrũ 1-gui."
   },
   "thread-exists": {
-    "label": "ojuhu tortuga",
+    "label": "oĩpa karumbe",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Heẽ oĩramo karumbe ko téra reheve."
   },
   "as-thread": {
-    "label": "omoĩ tortuga",
+    "label": "emoĩ karumbe",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Karumbe ko téra reheve omboguata umi bloque ryepýpe. Upéi ko karumbe ohóvo."
   },
   "new-thread": {
-    "label": "tortuga pyahu",
+    "label": "karumbe pyahu",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ojapo peteĩ bloque ñepyrũ pyahu ko téra reheve, ha omoñepyrũ. Ojeipurúmaramo téra, omomarandu téra hendaguépe."
   },
   "start-thread": {
-    "label": "ñepỹru karumbe",
+    "label": "emoñepyrũ karumbe",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Omoñepyrũ karumbe bloque ñepyrũ ko téra reheve."
   },
   "stop-thread": {
     "label": "ejoko karumbe",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ojoko karumbe ko téra reheve."
   },
   "sync": {
-    "label": "tortuga sincronización rehegua",
+    "label": "eha’arõ karumbe",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Oha’arõ ko karumbe og̃uahẽ peve karumbe ko téra reheve, oñongatu hag̃ua ára oñondive."
   },
   "thread-x": {
     "label": "karumbe x",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey karumbe x ko téra reheve."
   },
   "thread-y": {
     "label": "karumbe y",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey karumbe y ko téra reheve."
   },
   "thread-heading": {
-    "label": "tortuga iñakãrapu’ãva",
+    "label": "karumbe rumbo",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey moõ gotyopa oma’ẽ karumbe ko téra reheve."
   },
   "thread-color": {
-    "label": "tortuga color rehegua",
+    "label": "karumbe sa’y",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey haiha sa’y karumbe ko téra reheve."
   },
   "set-thread-xy": {
+    "label": "emoĩ karumbe xy",
     "slots": {
-      "name": "Téra",
+      "name": "téra",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omongu’e karumbe ko téra reheve x ha y-pe. Ohai peteĩ línea ihaiha oĩramo yvy gotyo."
   },
   "set-thread-color": {
-    "label": "omoĩ tortuga color",
+    "label": "emoĩ karumbe sa’y",
     "slots": {
       "color": "sa’y"
-    }
+    },
+    "help": "Omoambue ko karumbe kapara sa’y."
   },
   "thread-heap": {
-    "label": "tortuga índice montón rehegua",
+    "label": "karumbe aty tenda",
     "slots": {
-      "name": "Téra",
-      "index": "henda aty pe"
-    }
+      "name": "téra",
+      "index": "tenda"
+    },
+    "help": "Ome’ẽ jey tepy oĩva ko tenda karumbe ko téra reheve aty-pe, oipapávo 1-gui."
+  },
+  "thread-pitch": {
+    "label": "karumbe pu papaha",
+    "slots": {
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey pu paha karumbe ko téra reheve ombopu va’ekue, pu papaha ramo."
+  },
+  "thread-notes-played": {
+    "label": "karumbe nota opúva",
+    "slots": {
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey mboy nota entero karumbe ko téra reheve ombopúma ko’ág̃a peve."
+  },
+  "thread-note-value": {
+    "label": "karumbe nota repy",
+    "slots": {
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey nota repy karumbe ko téra reheve ombopúva ko’ág̃a, térã inota paha repy."
   }
 }

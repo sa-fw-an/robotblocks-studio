@@ -58,3 +58,6 @@ export const BLOCK_TEXT_VARIABLE = '--block-text';
 
 /** The CSS variable a theme sets for how bright the stage shows. */
 export const STAGE_BRIGHTNESS_VARIABLE = '--stage-brightness';
+
+/** The intro's curtain and the words on it: black and white in every theme, like the gap between two film scenes. */
+export const CURTAIN_COLORS = { background: '#000000', words: '#FFFFFF' };

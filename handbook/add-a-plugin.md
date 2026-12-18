@@ -36,16 +36,18 @@ import type { PluginInfo } from '@rbs/plugin-api';
 export default {
   name: 'wiggle',
   version: 1,
-  api: 1,
+  api: 2,
   title: 'wiggle.title',
   description: 'wiggle.description',
   icon: 'puzzle',
   needs: [],
+  group: 'blocks',
 } satisfies PluginInfo;
 ```
 
 - `needs`: plugins that must be on first, like `['stage']` if you draw.
 - `optionalNeeds`: plugins you use only if they are on.
+- `group`: the heading Settings › Plugins lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. With none it goes under Other.
 - `version`: starts at 1. It goes up only when your saved data changes shape (see [add-a-block.md](add-a-block.md#released-names)).
 
 ## 3. Add a palette colour
@@ -148,7 +150,7 @@ pnpm build
 pnpm --filter @rbs/studio preview
 ```
 
-Open the app, open **Settings**, choose **Plugins and presets…**, and switch on your plugin. Your palette shows in the palette bar.
+Open the app, open **Settings**, choose **Plugins**, and switch on your plugin. Your palette shows in the palette bar.
 
 ## Optional: put it in a preset
 

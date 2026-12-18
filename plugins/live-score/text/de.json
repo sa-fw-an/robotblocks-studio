@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Live-Partitur",
+  "description": "Sieh das Programm als Noten, während es spielt: seine Noten, Trommeln und Schildkrötenbewegungen auf einer Zeitleiste.",
+  "live-score": {
+    "label": "Live-Partitur",
+    "help": "Klick, um die Live-Partitur zu öffnen: Die Noten, Trommeln und Schildkrötenbewegungen des Programms werden als Noten gezeichnet, während es spielt."
+  },
+  "empty": "Drück Spielen, um die Partitur hier zu sehen.",
+  "turtleNumber": "Schildkröte {number}",
+  "follow": "Folgen",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Verkleinern",
+    "in": "Vergrößern",
+    "reset": "{percent}, zurück zur normalen Größe"
+  },
+  "playBar": "Takt {bar} spielen",
+  "view": "Ansicht",
+  "staff": "Notensystem",
+  "pianoRoll": "Pianorolle",
+  "mode": {
+    "label": "Modus",
+    "view": "Ansehen",
+    "edit": "Bearbeiten"
+  },
+  "condensed": {
+    "parts": "Stimmen",
+    "separate": "Getrennte Stimmen",
+    "condensed": "Zusammengefasst",
+    "name": "Alle Stimmen",
+    "unavailable": "Zusammengefasst braucht für jede Stimme dieselbe Taktart, damit ihre Taktstriche zusammenpassen. Diese Stimmen haben verschiedene Taktarten: Wechsle zu Getrennte Stimmen, um sie zu sehen."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "zu {instrument}",
+  "centsFromKey": "{cents} Cent von {key}",
+  "clefLines": {
+    "forward": "vorwärts",
+    "back": "rückwärts",
+    "left": "linksherum",
+    "right": "rechtsherum",
+    "set": "setzen"
+  },
+  "moves": {
+    "forward": "vorwärts {amount}",
+    "back": "rückwärts {amount}",
+    "left": "linksherum {amount}",
+    "right": "rechtsherum {amount}",
+    "arc": "Kreisbogen {angle}, Radius {radius}",
+    "setHeading": "Richtung setzen {heading}",
+    "setXY": "setze x {x}, y {y}",
+    "bezier": "Bezier zu x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, Takt {bar}, {thread}",
+    "move": "{move}, {seconds} Sekunden, {thread}",
+    "pickupNote": "{sound}, {value}, Auftakt, {thread}"
+  },
+  "values": {
+    "whole": "ganze Note",
+    "half": "halbe Note",
+    "quarter": "Viertelnote",
+    "eighth": "Achtelnote",
+    "sixteenth": "Sechzehntelnote",
+    "thirtySecond": "Zweiunddreißigstelnote",
+    "sixtyFourth": "Vierundsechzigstelnote",
+    "dotted": "punktierte {value}",
+    "doubleDotted": "doppelt punktierte {value}",
+    "other": "{value}-Note"
+  },
+  "edit": {
+    "changed": "Zu {value} geändert.",
+    "fromBlocks": "Das kommt von anderen Blöcken. Ändere es in den Blöcken.",
+    "onlyInBlocks": "Das kann nur in den Blöcken geändert werden.",
+    "setDrum": "Diese Trommel kommt von einem Block Trommel Auswahlen. Ändere sie in den Blöcken.",
+    "changesAll": "Ändert alle Stellen, an denen dieser Block spielt ({count}).",
+    "added": "{value} hinzugefügt. Drück Spielen, um es zu hören.",
+    "notOnce": "Die Note vor dieser Stelle spielt mehr als einmal. Füge die Note in den Blöcken hinzu.",
+    "tied": "Mit der nächsten Note verbunden. Drück Spielen, um es zu hören.",
+    "untied": "Bindebogen entfernt. Drück Spielen, um es zu hören.",
+    "noNextNote": "Nach dieser Note gibt es keine Note, mit der sie verbunden werden kann.",
+    "tieNotNext": "Die nächste Note ist nicht der Block direkt nach diesem. Verbinde sie in den Blöcken.",
+    "tieSamePitch": "Ein Bindebogen verbindet dieselbe Tonhöhe, und diese Noten haben keine gemeinsame.",
+    "tupletMade": "Eine Tole aus {count} Noten gemacht. Drück Spielen, um sie zu hören.",
+    "tupletRemoved": "Tole entfernt. Drück Spielen, um es zu hören.",
+    "tupletTooFew": "Ab dieser Note gibt es keine {count} Noten.",
+    "tupletNotInRow": "Diese {count} Noten sind keine Notenblöcke direkt hintereinander. Mach die Tole in den Blöcken.",
+    "notTuplet": "Diese {count} Noten ergeben zusammen einen normalen Notenwert, deshalb bilden sie keine Tole.",
+    "inTuplet": "Diese Note ist schon in einer Tole. Ändere sie in den Blöcken.",
+    "unevenShift": "Blöcke wie spiegeln um diese Note verschieben jede Tonhöhe anders. Ändere es in den Blöcken.",
+    "tiedWrittenDifferently": "Diese verbundenen Noten sind unterschiedlich geschrieben, deshalb können sie nicht zusammen geändert werden. Ändere sie in den Blöcken.",
+    "condensed": "Wechsle zu Getrennte Stimmen, um zu bearbeiten."
+  },
+  "steps": {
+    "pitch": "Eine Tonhöhe in der Live-Partitur ändern",
+    "length": "Die Länge einer Note in der Live-Partitur ändern",
+    "drum": "Eine Trommel in der Live-Partitur ändern",
+    "move": "Eine Schildkrötenbewegung in der Live-Partitur ändern",
+    "add": "Eine Note aus der Live-Partitur hinzufügen",
+    "tie": "Noten in der Live-Partitur verbinden",
+    "untie": "Noten in der Live-Partitur trennen",
+    "tuplet": "Eine Tole in der Live-Partitur machen",
+    "untuplet": "Eine Tole in der Live-Partitur entfernen"
+  },
+  "slots": {
+    "steps": "Schritte",
+    "degrees": "Grad",
+    "angle": "Winkel",
+    "radius": "Radius",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Schleife, {passes} Durchgänge, {thread}"
+  },
+  "actions": {
+    "label": "Gewählte Note",
+    "tie": "Verbinden",
+    "tuplet": "Tole…",
+    "tupletCounts": "Tole aus wie vielen Noten",
+    "tupletOf": "Tole aus {count} Noten"
+  },
+  "toolLine": "Sieh die Noten als Notenblatt, während sie spielen",
+  "play": "Spielen"
+}

@@ -40,5 +40,44 @@
   "findExample": "Find a block by its code",
   "noExamples": "No block is written that way.",
   "makeBlocksAndPlay": "Make blocks and play",
-  "nothingPlays": "The blocks match the code, but nothing starts on Play. Add a Start block."
+  "toolLine": "See and write your blocks as JavaScript",
+  "play": "Play",
+  "more": "More actions",
+  "loadExample": "Load an example",
+  "viewHint": "Click a line to find its block. Edit code to change the blocks.",
+  "editHint": "Edit the code, then press Make blocks.",
+  "console": {
+    "title": "Console",
+    "clear": "Clear",
+    "hide": "Hide the console",
+    "show": "Show the console",
+    "resize": "Console height",
+    "empty": "Nothing yet. Press Play to see what the program prints.",
+    "running": "Playing…",
+    "failed": "Line {line}: this block stopped with a problem. It is outlined in red.",
+    "failedNoLine": "A block stopped with a problem. It is outlined in red.",
+    "nothingPlays": "Nothing starts on Play. Add a Start block.",
+    "makeFirst": "The code reads cleanly. Press Make blocks to turn it into blocks, then Play runs them.",
+    "printed": "Line {line}: {text}",
+    "noBlock": "Line {line} has no block yet, so it can't pause there."
+  },
+  "map": {
+    "code": "Code",
+    "title": "Code map",
+    "show": "Show",
+    "start": "Start",
+    "action": "action {name}",
+    "missing": "No action named {name}",
+    "dynamic": "It also calls an action whose name is worked out while it runs."
+  },
+  "stop": "Stop",
+  "step": "Step",
+  "continue": "Continue",
+  "pausedAt": "Paused at line {line}. Press Continue, or Step to run one block.",
+  "breakpoints": {
+    "label": "Breakpoint on line {line}",
+    "atCursor": "Breakpoint on the cursor's line",
+    "notStatement": "Line {line} can't take a breakpoint: only a line that ends with ; or { can.",
+    "nextToAnother": "Line {line} is right next to another breakpoint."
+  }
 }

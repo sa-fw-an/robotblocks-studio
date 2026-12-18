@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Principiante",
+    "about": "Per i più piccoli e per cominciare: meno blocchi, pulsanti più grandi."
+  },
   "music": {
-    "name": "Musica"
+    "name": "Musica",
+    "about": "Per quasi tutti e per le classi: musica, batteria e disegno."
   },
   "art": {
-    "name": "Arte"
+    "name": "Arte",
+    "about": "Per disegnare e fare matematica, senza suono."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "Per chi ha esperienza: tutti i plugin, gli strumenti e le esportazioni."
+  },
+  "custom": {
+    "about": "Aperto da un file preset."
   }
 }

@@ -1,0 +1,12 @@
+{
+  "title": "ブロックの え",
+  "description": "ブロックの えを SVG か PNG ファイルで ほぞん します。",
+  "svgLabel": "ブロックの え（SVG）",
+  "pngLabel": "ブロックの え（PNG）",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "ブロックの え を ほぞんする (SVG)"
+    }
+  }
+}

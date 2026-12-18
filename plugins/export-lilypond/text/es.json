@@ -1,5 +1,38 @@
 {
   "title": "Exportar a LilyPond",
   "description": "Guarda la música que toca un proyecto como un archivo de LilyPond, que LilyPond convierte en una partitura impresa.",
-  "label": "Partitura de LilyPond"
+  "label": "Partitura de LilyPond",
+  "settings": {
+    "title": {
+      "label": "Título de la partitura (vacío: el título del proyecto)"
+    },
+    "fileName": {
+      "label": "Nombre del archivo (vacío: el título del proyecto)"
+    },
+    "author": {
+      "label": "Autor, escrito como compositor"
+    },
+    "includesMidi": {
+      "label": "Hacer también un archivo MIDI"
+    },
+    "includesTablature": {
+      "label": "Añadir tablatura de guitarra"
+    },
+    "dedication": {
+      "label": "Dedicatoria"
+    },
+    "copyright": {
+      "label": "Derechos de autor"
+    },
+    "tagline": {
+      "label": "Línea al pie (vacía: la de siempre)"
+    }
+  },
+  "save-lilypond": {
+    "label": "guardar como LilyPond",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Guarda como archivo LilyPond la música que esta ejecución ha tocado hasta ahora."
+  }
 }

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseProjectAction, openApp } from './app-page';
+import { openApp } from './app-page';
+import { chooseFromDropdown, languageName } from './dropdown-page';
 
 // The words a page shows in English and in Spanish, so one helper serves the teacher and the student.
 const ENGLISH = {
   settings: 'Settings',
   look: 'Look and size',
   general: 'General',
-  plugins: 'Plugins and presets…',
-  pluginsDialog: 'Plugins and presets',
+  plugins: 'Plugins',
   blockSize: 'Block size',
   large: 'Large',
   drums: 'Drums',
@@ -17,8 +17,7 @@ const SPANISH = {
   settings: 'Ajustes',
   look: 'Aspecto y tamaño',
   general: 'General',
-  plugins: 'Complementos y perfiles…',
-  pluginsDialog: 'Complementos y perfiles',
+  plugins: 'Complementos',
   blockSize: 'Tamaño de los bloques',
   large: 'Grande',
   drums: 'Tambores',
@@ -41,25 +40,16 @@ async function openSettingsSection(page: Page, words: Words, section: string): P
   return settings;
 }
 
-async function openPluginsScreen(page: Page, words: Words): Promise<Locator> {
-  await page.getByRole('button', { name: words.settings, exact: true }).click();
-  await page
-    .getByRole('dialog', { name: words.settings })
-    .getByRole('button', { name: words.plugins })
-    .click();
-  return page.getByRole('dialog', { name: words.pluginsDialog });
-}
-
 function blockSizeChoice(settings: Locator, words: Words): Locator {
   return settings
     .getByRole('group', { name: words.blockSize })
     .getByRole('radio', { name: words.large, exact: true });
 }
 
-// The teacher on Music: Drums off, bigger blocks, then Settings › Save as preset….
+// The teacher on Music: Drums off, bigger blocks, then Settings › Plugins › Save as preset….
 async function saveMyClass(page: Page): Promise<string> {
   await openApp(page);
-  const screen = await openPluginsScreen(page, ENGLISH);
+  const screen = await openSettingsSection(page, ENGLISH, ENGLISH.plugins);
   await screen.getByRole('switch', { name: ENGLISH.drums }).click();
   await expect(screen.getByRole('switch', { name: ENGLISH.drums })).not.toBeChecked();
   await closeDialogs(page);
@@ -67,7 +57,8 @@ async function saveMyClass(page: Page): Promise<string> {
   await blockSizeChoice(look, ENGLISH).check();
   await closeDialogs(page);
 
-  await chooseProjectAction(page, 'Save as preset…');
+  const plugins = await openSettingsSection(page, ENGLISH, ENGLISH.plugins);
+  await plugins.getByRole('button', { name: 'Save as preset…' }).click();
   const form = page.getByRole('dialog', { name: 'Save as preset' });
   await form.getByLabel('Preset name').fill('My Class');
   const downloading = page.waitForEvent('download');
@@ -86,17 +77,14 @@ async function startStudent(page: Page): Promise<void> {
   await dark.click();
   await expect(dark).toBeChecked();
   await look.getByRole('button', { name: ENGLISH.general, exact: true }).click();
-  await look.getByRole('combobox', { name: 'Language' }).selectOption('es');
+  await chooseFromDropdown(look, 'Language', languageName('es'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await closeDialogs(page);
 }
 
 async function openPresetFile(page: Page, filePath: string): Promise<void> {
-  await page.getByRole('button', { name: SPANISH.settings, exact: true }).click();
-  await page
-    .getByRole('dialog', { name: SPANISH.settings })
-    .getByRole('button', { name: 'Abrir perfil…' })
-    .click();
+  const plugins = await openSettingsSection(page, SPANISH, SPANISH.plugins);
+  await plugins.getByRole('button', { name: 'Abrir perfil…' }).click();
   await page.getByLabel('Archivo de perfil').setInputFiles(filePath);
   await page.getByRole('button', { name: 'Cambiar', exact: true }).click();
   await closeDialogs(page);
@@ -112,7 +100,7 @@ test('"a custom preset round-trips through a file": a teacher saves My Class, a 
 
   await openPresetFile(student, filePath);
 
-  const screen = await openPluginsScreen(student, SPANISH);
+  const screen = await openSettingsSection(student, SPANISH, SPANISH.plugins);
   await expect(screen.getByRole('radio', { name: /My Class/ })).toBeChecked();
   await expect(screen.getByRole('switch', { name: SPANISH.drums })).not.toBeChecked();
   await closeDialogs(student);

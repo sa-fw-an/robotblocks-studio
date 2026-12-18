@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Progetti Music Blocks",
+  "description": "Apre qui come progetti i progetti salvati da Music Blocks (file .tb e pagine salvate come HTML). I blocchi che qui non hanno un corrispondente restano come blocchi grigi, così il resto funziona lo stesso.",
+  "notOldProject": "Quel file non è un progetto Music Blocks. Apri un file .tb, o una pagina che Music Blocks ha salvato come HTML.",
+  "damaged": "Quel progetto Music Blocks è danneggiato: i suoi blocchi non si possono leggere.",
+  "skippedOne": "Questo progetto Music Blocks usa 1 blocco che questa app non ha. Appare come blocco grigio, e la sua pila si ferma quando ci arriva: {names}.",
+  "skippedMany": "Questo progetto Music Blocks usa blocchi che questa app non ha ({count}). Appaiono come blocchi grigi, e una pila si ferma quando arriva a uno di loro: {names}.",
+  "unknownDrums": "Music Blocks suonava la cassa per i nomi di tamburi che non conosceva, quindi anche qui questi suonano la cassa: {names}."
+}

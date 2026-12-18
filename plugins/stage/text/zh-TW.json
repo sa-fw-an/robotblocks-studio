@@ -1,63 +1,122 @@
 {
+  "title": "舞台",
+  "description": "繪圖區域、它的背景和格線，以及顏色。",
+  "picture": "舞台的畫面",
+  "buttons": {
+    "grid": "格線",
+    "clear": "清空舞台",
+    "clearTitle": "要清空舞台嗎？",
+    "clearWords": "這會擦掉圖畫，拿走舞台上的一切，並隱藏格線。你的積木保持不變。",
+    "clearStops": "程式會先停下來。",
+    "clearConfirm": "清空",
+    "cancel": "取消"
+  },
+  "palettes": {
+    "stage": "舞台"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "再次按下播放時保留圖畫",
+      "help": "打開後，執行會在舞台上已有的畫上繼續畫，不會先清空。"
+    },
     "background": {
-      "white": "白色的",
-      "grey": "灰色的",
-      "black": "黑色的",
-      "red": "紅色的",
+      "label": "預設背景",
+      "help": "在積木設定別的顏色之前，舞台的顏色。",
+      "look": "跟隨應用程式的外觀",
+      "white": "白色",
+      "grey": "灰色",
+      "black": "黑色",
+      "red": "紅色",
       "orange": "橘色",
-      "yellow": "黃色的",
-      "green": "綠色的",
-      "blue": "藍色的",
-      "purple": "紫色的"
+      "yellow": "黃色",
+      "green": "綠色",
+      "blue": "藍色",
+      "purple": "紫色"
     }
   },
   "picker": {
     "label": "顏色",
-    "shade": "形狀",
-    "grey": "灰色的",
+    "hue": "色相",
+    "shade": "明暗",
+    "grey": "灰度",
+    "swatch": "你選的顏色",
+    "namedColors": "有名字的顏色",
     "colors": {
-      "red": "紅色的",
+      "red": "紅色",
       "orange": "橘色",
-      "yellow": "黃色的",
-      "green": "綠色的",
-      "blue": "藍色的",
-      "purple": "紫色的"
+      "yellow": "黃色",
+      "green": "綠色",
+      "blue": "藍色",
+      "purple": "紫色"
     }
+  },
+  "errors": {
+    "notAColor": "那不是顏色。請用數字表示色相，或用像 #ff0000 這樣的文字。",
+    "noSuchGrid": "沒有叫做「{grid}」的格線。"
   },
   "set-background": {
     "label": "背景",
     "slots": {
       "color": "顏色"
-    }
+    },
+    "help": "用一個顏色填滿圖畫後面的舞台。"
   },
   "show-grid": {
+    "label": "顯示格線",
     "slots": {
-      "grid": "網格"
+      "grid": "格線"
     },
+    "help": "在圖畫後面顯示格線，幫助你擺放東西。選「沒有」就會隱藏它。",
     "options": {
-      "none": "沒有任何",
-      "cartesian": "笛卡爾",
-      "polar": "極性"
+      "none": "沒有",
+      "cartesian": "直角座標",
+      "polar": "極座標",
+      "cartesian-polar": "直角座標和極座標"
     }
   },
   "scroll": {
-    "label": "滾動xy",
+    "label": "捲動",
     "slots": {
-      "x": "X座標",
-      "y": "Y座標"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "用 x 和 y 在舞台上移動畫面，讓你看到圖畫的另一部分。"
   },
   "left": {
-    "label": "左轉"
+    "label": "左邊",
+    "help": "舞台左邊邊緣的 x。"
   },
   "right": {
-    "label": "右轉"
+    "label": "右邊",
+    "help": "舞台右邊邊緣的 x。"
+  },
+  "top": {
+    "label": "上邊",
+    "help": "舞台上面邊緣的 y。"
+  },
+  "bottom": {
+    "label": "下邊",
+    "help": "舞台下面邊緣的 y。"
   },
   "width": {
-    "label": "寬度"
+    "label": "寬度",
+    "help": "舞台有多寬，從左邊邊緣到右邊邊緣。"
   },
   "height": {
-    "label": "高度"
+    "label": "高度",
+    "help": "舞台有多高，從下面邊緣到上面邊緣。"
+  },
+  "fixed-color": {
+    "label": "顏色",
+    "slots": {
+      "value": "顏色"
+    },
+    "help": "一個顏色。把它放進需要顏色的插槽。"
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "詢問後清空舞台"
+    }
   }
 }

@@ -1,17 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import {
-  bodyOf,
-  chooseProjectAction,
-  choosePalette,
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
-  paletteBlock,
-  paletteTree,
-  workspaceBlocks,
-} from './app-page';
+import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { inWorkspace, workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlock, paletteTree } from './palette-page';
+import { bodyOf, middleOf, mouseDrag } from './pointer-page';
+import { chooseFromDropdown, languageName } from './dropdown-page';
 import { readsLeftToRight } from './letter-order';
 
 // Drags "repeat 4" from the Flow palette into the workspace, so there is a stack to save.
@@ -43,7 +37,7 @@ test('a stack saved to My Blocks shows in the palette of a new project and drags
   await addRepeat(page);
   await saveAsMyBlock(page, 'Four times');
 
-  await chooseProjectAction(page, 'New project');
+  await chooseFromProjectMenu(page, 'New');
   await expect(workspaceBlocks(page)).toHaveCount(0);
   await paletteTree(page).getByRole('treeitem', { name: 'My Blocks' }).click();
   const myBlock = paletteTree(page).getByRole('treeitem', { name: 'Four times' });
@@ -61,7 +55,7 @@ test('right to left, a My Block shows its name readable above its blocks', async
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await settings.getByRole('button', { name: 'General' }).click();
-  await settings.getByRole('combobox', { name: 'Language' }).selectOption('ar');
+  await chooseFromDropdown(settings, 'Language', languageName('ar'));
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.keyboard.press('Escape');
   await paletteTree(page).getByRole('treeitem', { name: 'كتلي' }).click();

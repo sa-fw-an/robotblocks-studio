@@ -1,0 +1,29 @@
+{
+  "title": "Riqsichiy",
+  "description": "Huch’uy pelicula, app ñawpaq kutita kichakuptin rikhurin: ch’in pacha rikch’arin bloquekuna tupaptinku.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Tupachiy. Waqachiy. Ruray.",
+  "chapterLine": "1 Raki · Imatapas ruray",
+  "captions": {
+    "quiet": "Huk kutipi, pachaqa ch’inlla karqan.",
+    "firstBlock": "Chaymanta pipas ñawpaq bloqueta tupachirqan.",
+    "townWakes": "Sapa bloque huk t’uqyayta ruwarqan, llaqtataq rikch’arirqan.",
+    "turtleDraws": "Tortuga rikch’arispa siq’iyta qallarirqan.",
+    "yourTurn": "Kunanqa qampa kutiykin."
+  },
+  "blocks": {
+    "start": "qallari",
+    "noteC": "kunka C waqachiy",
+    "noteE": "kunka E waqachiy",
+    "drum": "tankar waqachiy",
+    "noteG": "kunka G waqachiy",
+    "penDown": "qillqanata urayachiy"
+  },
+  "soundOff": "T’uqyay wañuchisqa",
+  "soundOn": "T’uqyay kawsachisqa",
+  "continue": "Qatipay"
+}

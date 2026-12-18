@@ -1,6 +1,6 @@
 import { isList } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
-import { isFileText, placeholder, slotValue } from './convert-blocks';
+import { convertChain, isFileText, placeholder, slotValue } from './convert-blocks';
 import { addBlock, docksOf, findBlock, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
 import { literalAt } from './fixed-text';
@@ -68,16 +68,61 @@ function soundIn(audioFile: OldBlock | undefined): PlainValue | undefined {
 }
 
 // The old custom sample holds an audio file block, whose value is the file's [name, `data:` text].
-function customSample(conversion: Conversion, block: OldBlock): Made {
+function sampleSlots(
+  conversion: Conversion,
+  block: OldBlock,
+): Record<string, PlainValue> | undefined {
   const [fileDock = null, pitchDock = null, octaveDock = null] = docksOf(block);
   const pitch = toNoteName(literalAt(conversion, pitchDock) ?? '');
   const octave = readOctave(conversion, octaveDock);
-  if (pitch === undefined || octave === undefined) return placeholder(conversion, block, false);
+  if (pitch === undefined || octave === undefined) return undefined;
   const slots: Record<string, PlainValue> = { pitch, octave };
   const file = keptFile(conversion, soundIn(findBlock(conversion, fileDock)));
   if (file !== undefined) slots.file = file;
+  return slots;
+}
+
+function customSample(conversion: Conversion, block: OldBlock): Made {
+  const slots = sampleSlots(conversion, block);
+  if (slots === undefined) return placeholder(conversion, block, false);
   addBlock(conversion, ourId(block), { name: 'sampler.custom-sample', slots });
   return { id: ourId(block), nextDock: null };
+}
+
+// The custom sample of the set instrument first inside the old sampler, if it has one.
+function sampleInSampler(
+  conversion: Conversion,
+  first: OldBlock | undefined,
+): OldBlock | undefined {
+  if (first?.name !== 'settimbre') return undefined;
+  const sample = findBlock(conversion, docksOf(first)[0] ?? null);
+  return sample?.name === 'customsample' ? sample : undefined;
+}
+
+// The old sampler holds a set instrument of a custom sample; our Sampler tool edits the sample
+// instrument block inside it, so the sample becomes one, and the blocks after it stay.
+function samplerInside(conversion: Conversion, insideDock: number | null): string | undefined {
+  const first = findBlock(conversion, insideDock);
+  const sample = sampleInSampler(conversion, first);
+  const slots = sample === undefined ? undefined : sampleSlots(conversion, sample);
+  if (first === undefined || slots === undefined) return convertChain(conversion, insideDock);
+  const below = convertChain(conversion, docksOf(first)[2] ?? null);
+  addBlock(conversion, ourId(first), {
+    name: 'sampler.sample-instrument',
+    slots,
+    ...(below !== undefined && { next: below }),
+  });
+  return ourId(first);
+}
+
+function sampler(conversion: Conversion, block: OldBlock): Made {
+  const [insideDock = null, nextDock = null] = docksOf(block);
+  const inside = samplerInside(conversion, insideDock);
+  addBlock(conversion, ourId(block), {
+    name: 'sampler.sampler',
+    inside: inside === undefined ? {} : { do: inside },
+  });
+  return { id: ourId(block), nextDock };
 }
 
 /** The picture and sound file blocks that need more than a plain rule, by old block name. */
@@ -86,4 +131,5 @@ export const MEDIA_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   turtleshell: withPicture('media.costume', 'size', 'picture'),
   show: withPicture('media.show', 'size', 'what'),
   customsample: customSample,
+  sampler,
 };

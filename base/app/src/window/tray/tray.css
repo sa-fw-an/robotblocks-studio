@@ -1,0 +1,110 @@
+/* The tray of minimized windows. Colours come only from the theme's CSS variables. */
+
+/* It sits in the bottom end corner, just above the workspace buttons (64 px, WORKSPACE_BUTTONS_ROOM). */
+.rbs-tray {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 64px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: calc(100% - 20px);
+  box-shadow: var(--rbs-shadow);
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  padding: 4px;
+  pointer-events: auto;
+}
+
+/* Minimized, a tool window or the stage shrinks toward its chip. It stays on the page, so its work and its
+   drawing are kept. */
+:is(.rbs-tool-window, .rbs-stage-card)[data-minimized] {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.6;
+  translate: 0 3rem;
+  transform-origin: right bottom;
+  pointer-events: none;
+  /* Coming back from the tray, it grows in again (motion.css). */
+  animation: none;
+}
+
+[dir='rtl'] :is(.rbs-tool-window, .rbs-stage-card)[data-minimized] {
+  transform-origin: left bottom;
+}
+
+/* Only going away waits for the shrink before hiding; coming back shows at once, so focus can land on it. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.rbs-tool-window[data-mode='floating'], .rbs-stage-card) {
+    transition:
+      opacity var(--rbs-motion-normal) var(--rbs-ease-out),
+      scale var(--rbs-motion-normal) var(--rbs-ease-out),
+      translate var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+
+  :is(.rbs-tool-window, .rbs-stage-card)[data-minimized] {
+    transition:
+      opacity var(--rbs-motion-normal) var(--rbs-ease-in),
+      scale var(--rbs-motion-normal) var(--rbs-ease-in),
+      translate var(--rbs-motion-normal) var(--rbs-ease-in),
+      visibility var(--rbs-motion-normal);
+  }
+}
+
+/* While the tray shows, a stage window in a bottom corner moves up above it (stage-card.css). */
+.rbs-workspace:has(.rbs-tray) {
+  --rbs-tray-room: 64px;
+}
+
+.rbs-tray-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--rbs-touch);
+  padding-inline: 0.375rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rbs-tray-chip:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-tray-chip:hover {
+    border-color: var(--ui-border);
+    background: var(--rbs-surface-sunken);
+  }
+}
+
+.rbs-tray-name {
+  max-width: 10rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The stage's small picture keeps the stage's own shape and is dimmed in Dark, like the stage. */
+.rbs-tray-thumbnail {
+  width: 44px;
+  height: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-bg);
+  filter: brightness(var(--stage-brightness));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tray-chip {
+    animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+}

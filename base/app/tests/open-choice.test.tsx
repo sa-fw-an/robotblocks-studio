@@ -26,14 +26,20 @@ function makeSwimExample(): ExampleProject {
   };
 }
 
-// Opens a project with one block, then picks the Swim example from Settings.
+// The project menu drops from the project title.
+function chooseInProjectMenu(item: string): void {
+  fireEvent.click(screen.getByRole('button', { name: /, project menu$/ }));
+  const menu = screen.getByRole('dialog', { name: 'Project' });
+  fireEvent.click(within(menu).getByText(item));
+}
+
+// Opens a project with one block, then picks the Swim example from the project menu.
 async function pickExampleOverBlocks() {
   const shown = await showWindow({ examples: [makeSwimExample()] });
   await shown.projectStorage.openLastProject();
   shown.program.apply(addSwim('b1'));
   const before = shown.program.read();
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Examples…' }));
+  chooseInProjectMenu('Examples…');
   const examples = screen.getByRole('dialog', { name: 'Examples' });
   fireEvent.click(within(examples).getByRole('button', { name: 'Swim' }));
   return { ...shown, before };
@@ -59,8 +65,7 @@ test('opening an example over an empty project opens it at once, without asking'
   const { projectStorage, program } = await showWindow({ examples: [makeSwimExample()] });
   await projectStorage.openLastProject();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Examples…' }));
+  chooseInProjectMenu('Examples…');
   fireEvent.click(screen.getByRole('button', { name: 'Swim' }));
 
   await waitFor(() => {
@@ -81,7 +86,7 @@ test('Replace opens the example as its own project, as before', async () => {
   expect(await projectStorage.listProjects()).toHaveLength(2);
 });
 
-test("Merge adds the example's blocks beside this project's, and closes Examples and Settings", async () => {
+test("Merge adds the example's blocks beside this project's, and closes Examples", async () => {
   const { program, before, projectStorage } = await pickExampleOverBlocks();
 
   await answer('Merge');
@@ -93,7 +98,6 @@ test("Merge adds the example's blocks beside this project's, and closes Examples
   expect(program.read().stacks.at(-1)).toMatchObject({ x: 900, y: 40 });
   expect(await projectStorage.listProjects()).toHaveLength(1);
   expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
-  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
 });
 
 test('Cancel opens nothing, and Examples stays open to pick again', async () => {
@@ -121,8 +125,7 @@ async function showMyProjectsWithTwo() {
   program.apply(addSwim('o1'));
   const otherId = program.read().id;
   await projectStorage.openProject(firstId);
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-  fireEvent.click(screen.getByRole('button', { name: 'My projects…' }));
+  chooseInProjectMenu('Open…');
   return { ...shown, firstId, otherId };
 }
 
@@ -143,7 +146,7 @@ test('Merge from My Projects adds its blocks, and the stored project stays as it
 test('opening the project that is already open does not ask', async () => {
   await showMyProjectsWithTwo();
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Open Untitled' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Open Untitled project' }));
 
   await waitFor(() => {
     expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();

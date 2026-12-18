@@ -1,45 +1,130 @@
 {
   "title": "Musica",
+  "description": "Note, pause, altezza, tempo, metro, tonalità, strumento e volume.",
+  "staffs": "Pentagrammi",
   "palettes": {
     "rhythm": "Ritmo",
     "meter": "Metro",
-    "pitch": "Pece",
+    "pitch": "Altezza",
     "intervals": "Intervalli",
     "tone": "Tono",
     "ornament": "Ornamento",
     "volume": "Volume"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "nota",
+    "rest": "pausa",
+    "note-g4": "nota con Sol4",
+    "note-hertz": "nota con 392 hertz",
+    "note-pitch-number": "nota con numero di altezza 7",
+    "note-step": "nota un passo più su",
+    "note-nth-modal-pitch": "nota con ennesima altezza del modo",
+    "note-scale-degree": "nota con grado della scala 5",
+    "note-seconds": "nota in secondi",
+    "whole-note": "semibreve",
+    "half-note": "minima",
+    "quarter-note": "semiminima",
+    "eighth-note": "croma",
+    "sixteenth-note": "nota da 1/16",
+    "thirty-second-note": "nota da 1/32",
+    "sixty-fourth-note": "nota da 1/64",
+    "tuplet": "gruppo irregolare",
+    "quintuplet": "quintina",
+    "septuplet": "settimina",
+    "pitch-g4": "altezza Sol4",
+    "accidental": "alterazione",
+    "flat": "bemolle",
+    "sharp": "diesis",
+    "pitch-as": "convertitore di altezza",
+    "midi": "MIDI",
+    "octave": "ottava",
+    "unison": "unisono",
+    "second": "seconda",
+    "third": "terza",
+    "fourth": "quarta",
+    "fifth": "quinta",
+    "sixth": "sesta",
+    "seventh": "settima",
+    "down-third": "terza sotto",
+    "down-sixth": "sesta sotto",
+    "define-mode": "definisci modo"
+  },
+  "errors": {
+    "notNoteValue": "Il valore di una nota deve essere un numero, come 1/4, ma è arrivato '{value}'.",
+    "noteValueNotPositive": "La durata di una nota deve essere più di 0.",
+    "swingTooLong": "La quantità di swing deve essere minore del valore di nota a cui si applica, altrimenti la seconda nota di ogni coppia non ha più durata.",
+    "notPitch": "'{value}' non è un'altezza. Prova un nome e un'ottava, come sol 4 o G4.",
+    "notInstrument": "'{value}' non è uno strumento.",
+    "noAction": "Non c'è nessuna azione chiamata '{name}'.",
+    "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
+    "notChoice": "'{value}' non è una delle scelte di questo blocco.",
+    "needsStage": "Questo blocco ha bisogno del plugin Palco. Attivalo nelle Impostazioni."
+  },
   "settings": {
     "tempo": {
-      "label": "Tempo"
+      "label": "Tempo",
+      "help": "Semiminime al minuto a cui suona la musica, finché un blocco non imposta un altro tempo."
     },
     "meter": {
-      "label": "Metro"
+      "label": "Metro",
+      "help": "Quanti battiti fanno una battuta, e quale nota vale un battito.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Chiave"
+      "label": "Tonalità",
+      "help": "La tonalità in cui iniziano le canzoni.",
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "D#": "Re♯",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "G#": "Sol♯",
+      "Ab": "La♭",
+      "A": "La",
+      "A#": "La♯",
+      "Bb": "Si♭",
+      "B": "Si",
+      "Cb": "Do♭"
     },
     "mode": {
       "label": "Modo",
+      "help": "La scala in cui iniziano le canzoni.",
       "major": "maggiore",
       "minor": "minore",
-      "dorian": "dorian",
+      "dorian": "dorico",
       "phrygian": "frigio",
-      "lydian": "lidia",
+      "lydian": "lidio",
       "mixolydian": "misolidio",
-      "locrian": "locrese",
-      "ionian": "ionica",
-      "aeolian": "eolica",
+      "locrian": "locrio",
+      "ionian": "ionico",
+      "aeolian": "eolio",
       "harmonic-major": "maggiore armonico",
       "natural-minor": "minore naturale",
       "harmonic-minor": "minore armonico",
       "melodic-minor": "minore melodico",
-      "jazz-minor": "jazz minore",
+      "jazz-minor": "minore jazz",
       "arabic": "arabo",
       "byzantine": "bizantino",
       "enigmatic": "enigmatico",
       "ethiopian": "etiope",
-      "geez": "cavolo",
+      "geez": "ge'ez",
       "hindu": "indù",
       "hungarian": "ungherese",
       "maqam": "maqam",
@@ -51,171 +136,300 @@
       "diminished": "diminuito",
       "algerian": "algerino",
       "chromatic": "cromatico",
-      "minor-blues": "blues minori",
-      "major-blues": "blues maggiori",
-      "whole-tone": "tono intero",
+      "minor-blues": "blues minore",
+      "major-blues": "blues maggiore",
+      "whole-tone": "esatonale",
       "augmented": "aumentato",
       "prometheus": "Prometeo",
       "minor-pentatonic": "pentatonica minore",
       "major-pentatonic": "pentatonica maggiore",
+      "alt-pentatonic": "pentatonica alternativa",
       "chinese": "cinese",
       "egyptian": "egiziano",
       "hirajoshi": "hirajoshi",
-      "in": "In",
-      "minyo": "sposato",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "costume"
+      "custom": "personalizzato"
     },
     "instrument": {
-      "label": "Strumento"
+      "label": "Strumento",
+      "help": "Lo strumento con cui suonano le note, finché un blocco non ne sceglie un altro."
+    },
+    "pitch-names": {
+      "label": "Nomi delle note",
+      "help": "Mostra le altezze come solfeggio (do, re, mi), lettere (C, D, E) o nomi indiani (sa, re, ga).",
+      "solfege": "Solfeggio",
+      "letters": "Lettere",
+      "east-indian": "Indiani (sa, re, ga)"
+    },
+    "a4": {
+      "label": "Accordatura del La4",
+      "help": "Quanti hertz ha il La sopra il Do centrale."
     },
     "movable-do": {
-      "label": "Mobile fare"
+      "label": "Do mobile",
+      "help": "Se è attivo, il do è la prima nota della tonalità. Se è spento, il do è sempre Do."
     },
     "temperament": {
       "label": "Temperamento",
-      "just": "solo intonazione",
+      "help": "Come sono accordate le altezze: temperamento equabile o un altro sistema di accordatura.",
+      "equal": "equabile (12 passi)",
+      "just": "intonazione naturale",
       "pythagorean": "Pitagorico",
-      "custom": "costume"
+      "meantone": "mesotonico (1/4 di comma, 12 passi)",
+      "equal-5": "equabile (5 passi)",
+      "equal-7": "equabile (7 passi)",
+      "equal-17": "equabile (17 passi)",
+      "equal-19": "equabile (19 passi)",
+      "equal-31": "equabile (31 passi)",
+      "custom": "personalizzato",
+      "meantone-third": "mesotonico (1/3 di comma, 19 passi)",
+      "meantone-quarter": "mesotonico (1/4 di comma, 21 passi)"
+    },
+    "custom-temperament": {
+      "label": "Temperamento personalizzato",
+      "help": "Il rapporto sopra l'altezza di base per ogni passo di un'ottava, a partire da 1/1, come 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Ottava personalizzata",
+      "help": "Il rapporto a cui si ripete il temperamento personalizzato, come 2/1 per l'ottava o 3/1. Gli altri temperamenti si ripetono a 2/1."
     }
   },
   "pitch-wheel": {
-    "label": "Pece",
+    "label": "Altezza",
     "name": "Nome",
+    "accidental": "Diesis o bemolle",
     "octave": "Ottava"
   },
   "note-value-wheel": {
     "label": "Valore della nota",
     "note": "Nota",
-    "triplet": "tripletta"
+    "kind": "Puntata o terzina",
+    "plain": "semplice",
+    "dotted": "puntata",
+    "triplet": "terzina"
   },
   "note": {
     "label": "nota",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Suona insieme le altezze che ha dentro, per questo valore di nota: 1/4 è una semiminima."
   },
   "rest": {
-    "label": "riposo"
+    "label": "pausa",
+    "help": "Mettila dentro una nota per stare in silenzio per la durata di quella nota."
+  },
+  "dot": {
+    "label": "punto",
+    "slots": {
+      "dots": "punti"
+    },
+    "help": "Allunga della metà le note che ha dentro: un 1/4 puntato dura 3/8."
   },
   "tie": {
-    "label": "cravatta"
+    "label": "legatura",
+    "help": "Unisce le note della stessa altezza che ha dentro in una nota lunga."
   },
   "note-value": {
-    "label": "valore della nota"
+    "label": "valore della nota",
+    "help": "Il valore della nota in cui si trova questo blocco, come 1/4. Fuori da una nota, il valore dell'ultima nota suonata."
   },
   "set-tempo": {
+    "label": "imposta tempo",
     "slots": {
       "bpm": "battiti al minuto",
-      "beat-value": "battere il valore"
-    }
+      "beat-value": "valore del battito"
+    },
+    "help": "Imposta quanto veloce suona questa tartaruga, dalla sua prossima nota in poi."
   },
   "master-tempo": {
+    "label": "tempo generale",
     "slots": {
       "bpm": "battiti al minuto",
-      "beat-value": "battere il valore"
-    }
+      "beat-value": "valore del battito"
+    },
+    "help": "Imposta quanto veloce suona ogni tartaruga, a meno che non abbia impostato un tempo suo."
   },
   "set-meter": {
+    "label": "imposta metro",
     "slots": {
-      "value": "battere il valore"
-    }
+      "beats": "battiti",
+      "value": "valore del battito"
+    },
+    "help": "Imposta quanti battiti fanno una battuta e quale nota vale un battito, come 3 battiti da 1/4."
   },
   "on-every-beat": {
-    "label": "ad ogni battito fai",
+    "label": "a ogni battito fai",
     "slots": {
       "action": "azione"
-    }
+    },
+    "help": "Esegue l'azione all'inizio di ogni battito mentre questa tartaruga suona."
   },
   "on-every-note": {
-    "label": "su ogni nota fai",
+    "label": "a ogni nota fai",
     "slots": {
       "action": "azione"
-    }
+    },
+    "help": "Esegue l'azione all'inizio di ogni nota che questa tartaruga suona."
   },
   "beat-count": {
-    "label": "conteggio dei battiti"
+    "label": "conteggio dei battiti",
+    "help": "Il battito della battuta in cui si trova questa tartaruga, come 1, 2, 3 o 4. A metà del battito 2 vale 5/2."
   },
   "notes-played": {
     "label": "note suonate",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Quante note di questo valore ha suonato finora questa tartaruga."
   },
   "whole-notes-played": {
-    "label": "intere note suonate"
+    "label": "note intere suonate",
+    "help": "Quante semibrevi ha suonato finora questa tartaruga."
+  },
+  "note-count": {
+    "label": "contatore di note",
+    "slots": {
+      "action": "azione"
+    },
+    "help": "Quante note suona l'azione, contate senza suonarle. Contano anche le pause."
+  },
+  "note-values-sum": {
+    "label": "somma dei valori delle note",
+    "slots": {
+      "action": "azione"
+    },
+    "help": "Quanto durano le note dell'azione, in semibrevi, contate senza suonarle: una nota da 1/4 e una da 1/8 danno 3/8."
   },
   "pitch": {
-    "label": "pece",
+    "label": "altezza",
     "slots": {
-      "pitch": "pece"
-    }
+      "pitch": "altezza"
+    },
+    "help": "Aggiunge un'altezza, come sol 4, alla nota in cui si trova."
   },
   "pitch-number": {
-    "label": "numero di piazzola",
+    "label": "numero di altezza",
     "slots": {
       "number": "numero"
-    }
+    },
+    "help": "Aggiunge un'altezza dal suo numero: 0 è Do4, 7 è Sol4, e ogni passo è un semitono."
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
-    }
+    },
+    "help": "Aggiunge un'altezza data in hertz, come 440, alla nota in cui si trova."
+  },
+  "step-pitch": {
+    "label": "passo della scala",
+    "slots": {
+      "steps": "passi"
+    },
+    "help": "Aggiunge l'altezza che sta questo numero di passi della scala dopo l'ultima altezza: 1 dopo sol è la."
   },
   "sharp": {
-    "label": "diesis ♯"
+    "label": "diesis ♯",
+    "help": "Alza di un semitono le altezze che ha dentro."
   },
   "flat": {
-    "label": "bemolle ♭"
+    "label": "bemolle ♭",
+    "help": "Abbassa di un semitono le altezze che ha dentro."
   },
   "current-pitch": {
-    "label": "passo attuale"
+    "label": "altezza attuale",
+    "help": "L'ultima altezza suonata da questa tartaruga."
   },
   "pitch-as": {
+    "label": "altezza come",
     "slots": {
-      "pitch": "pece"
+      "pitch": "altezza",
+      "as": "come"
     },
+    "help": "Dà un'altezza come lettera, nome del solfeggio, hertz, numero di altezza o un'altra informazione, come il suo grado nella scala o la sua posizione sul pentagramma.",
     "options": {
+      "letter": "lettera",
+      "solfege": "solfeggio",
       "hertz": "hertz",
-      "pitch-number": "numero di piazzola",
+      "pitch-number": "numero di altezza",
       "alphabet": "alfabeto",
-      "letter-class": "classe di lettere",
-      "pitch-class": "classe di campo",
-      "scalar-class": "classe scalare",
-      "scale-degree": "grado di scala",
+      "letter-class": "classe della lettera",
+      "solfege-syllable": "sillaba del solfeggio",
+      "solfege-class": "classe del solfeggio",
+      "pitch-class": "classe di altezza",
+      "scalar-class": "classe nella scala",
+      "scale-degree": "grado della scala",
       "nth-degree": "ennesimo grado",
-      "staff-y": "personale lì",
-      "pitch-to-color": "passo al colore",
-      "pitch-to-shade": "passo all'ombra"
+      "staff-y": "y sul pentagramma",
+      "pitch-to-color": "altezza in colore",
+      "pitch-to-shade": "altezza in sfumatura"
+    }
+  },
+  "random-solfege": {
+    "label": "solfeggio a caso",
+    "slots": {
+      "from": "da",
+      "to": "a"
+    },
+    "help": "Dà un nome del solfeggio scelto a caso, dal primo nome fino al secondo. Da sol a re continua nell'ottava dopo: sol, la, si, do o re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si"
     }
   },
   "set-key": {
-    "label": "impostare la chiave",
+    "label": "imposta tonalità",
     "slots": {
-      "key": "chiave",
+      "key": "tonalità",
       "mode": "modo"
     },
+    "help": "Imposta la tonalità e il modo, come Do maggiore. I passi della scala e gli intervalli la usano.",
     "options": {
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "D#": "Re♯",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "G#": "Sol♯",
+      "Ab": "La♭",
+      "A": "La",
+      "A#": "La♯",
+      "Bb": "Si♭",
+      "B": "Si",
+      "Cb": "Do♭",
       "major": "maggiore",
       "minor": "minore",
-      "dorian": "dorian",
+      "dorian": "dorico",
       "phrygian": "frigio",
-      "lydian": "lidia",
+      "lydian": "lidio",
       "mixolydian": "misolidio",
-      "locrian": "locrese",
-      "ionian": "ionica",
-      "aeolian": "eolica",
+      "locrian": "locrio",
+      "ionian": "ionico",
+      "aeolian": "eolio",
       "harmonic-major": "maggiore armonico",
       "natural-minor": "minore naturale",
       "harmonic-minor": "minore armonico",
       "melodic-minor": "minore melodico",
-      "jazz-minor": "jazz minore",
+      "jazz-minor": "minore jazz",
       "arabic": "arabo",
       "byzantine": "bizantino",
       "enigmatic": "enigmatico",
       "ethiopian": "etiope",
-      "geez": "cavolo",
+      "geez": "ge'ez",
       "hindu": "indù",
       "hungarian": "ungherese",
       "maqam": "maqam",
@@ -227,124 +441,241 @@
       "diminished": "diminuito",
       "algerian": "algerino",
       "chromatic": "cromatico",
-      "minor-blues": "blues minori",
-      "major-blues": "blues maggiori",
-      "whole-tone": "tono intero",
+      "minor-blues": "blues minore",
+      "major-blues": "blues maggiore",
+      "whole-tone": "esatonale",
       "augmented": "aumentato",
       "prometheus": "Prometeo",
       "minor-pentatonic": "pentatonica minore",
       "major-pentatonic": "pentatonica maggiore",
+      "alt-pentatonic": "pentatonica alternativa",
       "chinese": "cinese",
       "egyptian": "egiziano",
       "hirajoshi": "hirajoshi",
-      "in": "In",
-      "minyo": "sposato",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "costume"
+      "custom": "personalizzato"
     }
   },
+  "movable-do": {
+    "label": "do mobile",
+    "slots": {
+      "on": "attivo"
+    },
+    "help": "Se è attivo, il do è la prima nota della tonalità. Se è spento, il do è sempre Do."
+  },
+  "scalar-interval": {
+    "label": "intervallo nella scala",
+    "slots": {
+      "steps": "passi"
+    },
+    "help": "Ogni altezza che ha dentro suona anche a questo numero di passi della scala: 4 passi in su è una quinta."
+  },
   "set-instrument": {
-    "label": "impostare lo strumento",
+    "label": "imposta strumento",
     "slots": {
       "instrument": "strumento"
-    }
+    },
+    "help": "Le note che ha dentro suonano con questo strumento."
   },
   "vibrato": {
     "label": "vibrato",
     "slots": {
       "intensity": "intensità",
-      "rate": "valutare"
-    }
+      "rate": "velocità"
+    },
+    "help": "Fa oscillare su e giù l'altezza delle note che ha dentro."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "durata"
+    },
+    "help": "Rende brevi e separate le note che ha dentro."
+  },
+  "slur": {
+    "label": "legato",
+    "slots": {
+      "length": "durata"
+    },
+    "help": "Fa scorrere dolcemente l'una nell'altra le note che ha dentro."
   },
   "set-volume": {
+    "label": "imposta volume",
     "slots": {
       "volume": "volume"
-    }
+    },
+    "help": "Le note che ha dentro suonano a questo volume, da 0 (silenzio) a 100 (il più forte)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "variazione"
+    },
+    "help": "Ogni nota che ha dentro è più forte di questo tanto rispetto a quella prima. Dopo, il volume torna com'era."
   },
   "set-master-volume": {
-    "label": "impostare il volume principale",
+    "label": "imposta volume generale",
     "slots": {
       "volume": "volume"
-    }
+    },
+    "help": "Imposta il volume di ogni suono, da 0 (silenzio) a 100 (il più forte)."
+  },
+  "multiply-note-value": {
+    "label": "moltiplica valore della nota",
+    "slots": {
+      "factor": "fattore"
+    },
+    "help": "Moltiplica per questo numero ogni valore di nota che ha dentro: 1/2 trasforma le note da 1/4 in note da 1/8."
   },
   "swing": {
+    "label": "swing",
     "slots": {
+      "amount": "quantità di swing",
       "value": "valore della nota"
-    }
+    },
+    "help": "In ogni coppia di note di questo valore, la prima diventa più lunga e la seconda più corta, per un ritmo saltellante."
   },
   "tuplet": {
     "label": "gruppo irregolare",
     "slots": {
       "value": "valore"
-    }
+    },
+    "help": "Raccoglie le note che ha dentro e le fa stare tutte in questo valore, ognuna con la sua parte: tre note da 1/8 in un 1/4 fanno una terzina."
   },
   "rhythm": {
     "label": "ritmo",
     "slots": {
       "count": "numero di note",
       "value": "valore della nota"
-    }
+    },
+    "help": "Suona questo numero di note di un valore, come 3 note da 1/4."
+  },
+  "skip-notes": {
+    "label": "salta note",
+    "slots": {
+      "every": "quante"
+    },
+    "help": "Dopo ogni nota che suona, questo numero di note resta in silenzio ma mantiene il suo tempo: 2 suona una nota, poi ne salta due."
   },
   "backward": {
-    "label": "all'indietro"
+    "label": "all'indietro",
+    "help": "Esegue i blocchi che ha dentro dal basso verso l'alto, così una melodia suona al contrario."
+  },
+  "duplicate": {
+    "label": "duplica",
+    "slots": {
+      "times": "volte"
+    },
+    "help": "Suona ogni nota che ha dentro questo numero di volte di fila."
+  },
+  "note-seconds": {
+    "label": "nota in secondi",
+    "slots": {
+      "seconds": "secondi"
+    },
+    "help": "Come una nota, ma dura questo numero di secondi, qualunque sia il tempo."
+  },
+  "wait-beats": {
+    "label": "aspetta battiti",
+    "slots": {
+      "beats": "battiti"
+    },
+    "help": "Aspetta questo numero di battiti prima di andare avanti, restando a tempo con la musica."
   },
   "neighbour": {
+    "label": "nota vicina",
     "slots": {
+      "steps": "passi",
       "value": "valore della nota"
-    }
+    },
+    "help": "Ogni nota che ha dentro visita in fretta un'altezza vicina e torna indietro, come sol la sol."
+  },
+  "glide": {
+    "label": "glissando",
+    "slots": {
+      "length": "durata"
+    },
+    "help": "Ogni nota che ha dentro scivola dolcemente nella sua altezza partendo dalla nota prima."
   },
   "staccato-factor": {
-    "label": "fattore staccato"
+    "label": "fattore di staccato",
+    "help": "1 diviso la durata dello staccato intorno a questo blocco: 32 per 1/32. Dentro un legato è minore di 0."
   },
   "slur-factor": {
-    "label": "fattore insulto"
+    "label": "fattore di legato",
+    "help": "1 diviso la durata del legato intorno a questo blocco: 16 per 1/16. Dentro uno staccato è minore di 0."
   },
   "set-default-instrument": {
-    "label": "impostare lo strumento predefinito",
+    "label": "imposta strumento predefinito",
     "slots": {
       "instrument": "strumento"
-    }
+    },
+    "help": "Da qui in poi, le note suonano con questo strumento."
   },
   "harmonic": {
     "label": "armonico",
     "slots": {
       "harmonic": "armonico"
-    }
+    },
+    "help": "Ogni altezza che ha dentro suona invece come suo armonico: 1 è un'ottava sopra, 2 un'ottava e una quinta."
   },
   "tremolo": {
+    "label": "tremolo",
     "slots": {
+      "rate": "velocità (hertz)",
       "depth": "profondità"
-    }
+    },
+    "help": "Fa pulsare le note che ha dentro, più forte e più piano."
   },
   "chorus": {
+    "label": "chorus",
     "slots": {
-      "delay": "ritardo (MS)",
+      "rate": "velocità (hertz)",
+      "delay": "ritardo (ms)",
       "depth": "profondità"
-    }
+    },
+    "help": "Fa suonare le note che ha dentro come tanti strumenti che suonano insieme."
   },
   "phaser": {
+    "label": "phaser",
     "slots": {
+      "rate": "velocità (hertz)",
       "octaves": "ottave",
       "base": "frequenza di base"
-    }
+    },
+    "help": "Aggiunge un suono che va e viene alle note che ha dentro."
+  },
+  "distortion": {
+    "label": "distorsione",
+    "slots": {
+      "amount": "quantità"
+    },
+    "help": "Fa suonare ruvide e sporche le note che ha dentro."
   },
   "scale-degree": {
+    "label": "grado della scala",
     "slots": {
+      "degree": "grado",
       "octave": "ottava"
-    }
+    },
+    "help": "Aggiunge l'altezza che sta a questo grado della scala della tonalità: il grado 1 è la tonica, quindi 5 in Do maggiore è sol."
   },
   "nth-modal-pitch": {
-    "label": "ennesimo passo modale",
+    "label": "ennesima altezza del modo",
     "slots": {
       "number": "numero",
       "octave": "ottava"
-    }
+    },
+    "help": "Aggiunge l'altezza che sta questo numero di note più su nel modo della tonalità, contando la tonica come 0."
   },
   "accidental": {
     "label": "accidentale",
     "slots": {
       "accidental": "accidentale"
     },
+    "help": "Sposta su o giù ogni altezza che ha dentro con questo diesis o bemolle, come i blocchi diesis e bemolle. Bequadro lascia le altezze come sono.",
     "options": {
       "natural": "naturale ♮",
       "sharp": "diesis ♯",
@@ -353,92 +684,158 @@
       "double-flat": "doppio bemolle 𝄫"
     }
   },
+  "transpose": {
+    "label": "trasponi di semitoni",
+    "slots": {
+      "semitones": "semitoni"
+    },
+    "help": "Alza di questo numero di semitoni ogni altezza che ha dentro, o la abbassa se il numero è minore di 0. 0.5 è un quarto di tono."
+  },
+  "scalar-transpose": {
+    "label": "trasponi nella scala",
+    "slots": {
+      "steps": "passi"
+    },
+    "help": "Sposta ogni altezza che ha dentro di questo numero di passi lungo la scala della tonalità: 1 trasforma sol in la."
+  },
   "ratio-transpose": {
-    "label": "trasporre per rapporto",
+    "label": "trasponi per rapporto",
     "slots": {
       "ratio": "rapporto"
-    }
+    },
+    "help": "Moltiplica gli hertz di ogni altezza che ha dentro per questo rapporto: 2 è un'ottava sopra, 1.5 una quinta giusta pura."
   },
   "set-octave": {
+    "label": "imposta ottava",
     "slots": {
       "octaves": "ottave"
-    }
+    },
+    "help": "Ogni altezza dopo questo blocco suona questo numero di ottave più in alto, o più in basso se è minore di 0. 0 la rimette com'era."
   },
   "invert": {
+    "label": "inverti",
     "slots": {
-      "pitch": "pece"
+      "pitch": "altezza",
+      "style": "stile"
     },
+    "help": "Rispecchia ogni altezza che ha dentro intorno a questa altezza. Pari la rispecchia intorno a essa, dispari intorno al semitono sopra, scalare per passi della scala.",
     "options": {
-      "even": "Anche",
-      "odd": "strano",
-      "scalar": "scalare"
+      "even": "pari",
+      "odd": "dispari",
+      "scalar": "nella scala"
     }
   },
   "set-pitch-number-offset": {
-    "label": "impostare l'offset del numero di passo",
+    "label": "imposta spostamento del numero di altezza",
     "slots": {
-      "pitch": "pece"
-    }
+      "pitch": "altezza"
+    },
+    "help": "Da qui in poi, il numero di altezza 0 è questa altezza invece di Do4."
   },
   "number-to-pitch": {
-    "label": "numero da lanciare",
+    "label": "numero in altezza",
     "slots": {
       "number": "numero"
-    }
+    },
+    "help": "L'altezza per un numero di altezza: 0 è Do4, 7 è Sol4."
   },
   "number-to-octave": {
     "label": "numero in ottava",
     "slots": {
       "number": "numero"
-    }
+    },
+    "help": "L'ottava dell'altezza per un numero di altezza: 7 è Sol4, quindi 4."
   },
   "y-to-pitch": {
-    "label": "y per lanciare",
+    "label": "y in altezza",
     "slots": {
       "y": "y"
+    },
+    "help": "L'altezza sul pentagramma a questa altezza del palco: Do4 a 0, una nota più su ogni 12.5."
+  },
+  "show-staff": {
+    "label": "mostra pentagramma",
+    "slots": {
+      "staff": "pentagramma"
+    },
+    "help": "Mostra un pentagramma dietro il disegno, con la sua chiave, l'armatura della tonalità attuale e il nome e l'altezza di ogni riga e spazio. Do4 è a y 0, e ogni passo in su vale 12.5.",
+    "options": {
+      "treble": "violino",
+      "grand": "doppio pentagramma",
+      "mezzo-soprano": "mezzosoprano",
+      "alto": "contralto",
+      "tenor": "tenore",
+      "bass": "basso"
     }
   },
   "pitch-to-hertz": {
+    "label": "altezza in hertz",
     "slots": {
-      "pitch": "pece"
-    }
+      "pitch": "altezza"
+    },
+    "help": "A quanti hertz suona questa altezza, nel temperamento attuale."
   },
   "delta-pitch": {
-    "label": "cambio di tono"
+    "label": "variazione di altezza",
+    "help": "Di quanti semitoni si è spostata l'ultima altezza rispetto a quella prima."
   },
   "consonant-step-up": {
-    "label": "incremento scalare"
+    "label": "passo della scala in su",
+    "help": "Quanti semitoni ci sono salendo dall'ultima altezza alla nota successiva della scala."
   },
   "consonant-step-down": {
-    "label": "passo scalare verso il basso"
+    "label": "passo della scala in giù",
+    "help": "Quanti semitoni ci sono scendendo dall'ultima altezza alla nota della scala sotto, come numero minore di 0."
   },
   "define-mode": {
-    "label": "definire la modalità",
+    "label": "definisci modo",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Crea un modo con le altezze che ha dentro, con un nome. Usa il nome in imposta tonalità."
+  },
+  "semitone-interval": {
+    "label": "intervallo in semitoni",
+    "slots": {
+      "semitones": "semitoni"
+    },
+    "help": "Ogni altezza che ha dentro suona anche a questo numero di semitoni di distanza: 7 è una quinta."
   },
   "ratio-interval": {
-    "label": "intervallo di rapporto",
+    "label": "intervallo per rapporto",
     "slots": {
       "ratio": "rapporto"
-    }
+    },
+    "help": "Ogni altezza che ha dentro suona anche ai suoi hertz moltiplicati per questo rapporto: 1.5 è una quinta giusta pura."
   },
   "chord": {
     "label": "accordo",
     "slots": {
       "chord": "accordo"
     },
+    "help": "Ogni altezza che ha dentro suona come nota più bassa di questo accordo.",
     "options": {
+      "triad-root": "triade (stato fondamentale)",
+      "triad-first-inversion": "triade (1º rivolto)",
+      "triad-second-inversion": "triade (2º rivolto)",
+      "seventh-root": "settima (stato fondamentale)",
+      "seventh-first-inversion": "settima (1º rivolto)",
+      "seventh-second-inversion": "settima (2º rivolto)",
+      "seventh-third-inversion": "settima (3º rivolto)",
+      "ninth-root": "nona (stato fondamentale)",
+      "thirteenth-root": "tredicesima (stato fondamentale)",
       "major": "maggiore",
       "minor": "minore",
       "augmented": "aumentato",
       "diminished": "diminuito",
-      "major-seventh": "7a maggiore",
+      "suspended-second": "seconda sospesa",
+      "suspended-fourth": "quarta sospesa",
+      "major-seventh": "settima maggiore",
       "minor-seventh": "settima minore",
-      "dominant-seventh": "dominante 7",
+      "dominant-seventh": "settima di dominante",
       "minor-major-seventh": "settima minore-maggiore",
-      "half-diminished-seventh": "7° semidiminuito"
+      "diminished-seventh": "settima diminuita",
+      "half-diminished-seventh": "settima semidiminuita"
     }
   },
   "arpeggio": {
@@ -446,121 +843,281 @@
     "slots": {
       "chord": "accordo"
     },
+    "help": "Suona ogni nota che ha dentro una volta per ogni nota di questo accordo, una dopo l'altra: do in maggiore suona do, mi, sol.",
     "options": {
+      "triad-root": "triade (stato fondamentale)",
+      "triad-first-inversion": "triade (1º rivolto)",
+      "triad-second-inversion": "triade (2º rivolto)",
+      "seventh-root": "settima (stato fondamentale)",
+      "seventh-first-inversion": "settima (1º rivolto)",
+      "seventh-second-inversion": "settima (2º rivolto)",
+      "seventh-third-inversion": "settima (3º rivolto)",
+      "ninth-root": "nona (stato fondamentale)",
+      "thirteenth-root": "tredicesima (stato fondamentale)",
       "major": "maggiore",
       "minor": "minore",
       "augmented": "aumentato",
       "diminished": "diminuito",
-      "major-seventh": "7a maggiore",
+      "suspended-second": "seconda sospesa",
+      "suspended-fourth": "quarta sospesa",
+      "major-seventh": "settima maggiore",
       "minor-seventh": "settima minore",
-      "dominant-seventh": "dominante 7",
+      "dominant-seventh": "settima di dominante",
       "minor-major-seventh": "settima minore-maggiore",
-      "half-diminished-seventh": "7° semidiminuito"
+      "diminished-seventh": "settima diminuita",
+      "half-diminished-seventh": "settima semidiminuita"
     }
   },
   "doubly": {
     "label": "doppiamente",
     "slots": {
       "interval": "intervallo"
-    }
+    },
+    "help": "Raddoppia la grandezza di un intervallo."
   },
   "set-temperament": {
+    "label": "imposta temperamento",
     "slots": {
-      "temperament": "temperamento"
+      "temperament": "temperamento",
+      "base": "altezza di base"
     },
+    "help": "Da qui in poi, le altezze sono accordate in questo temperamento, partendo dall'altezza di base.",
     "options": {
-      "just": "solo intonazione",
+      "equal": "equabile (12 passi)",
+      "just": "intonazione naturale",
       "pythagorean": "Pitagorico",
-      "custom": "costume"
+      "meantone": "mesotonico (1/4 di comma, 12 passi)",
+      "equal-5": "equabile (5 passi)",
+      "equal-7": "equabile (7 passi)",
+      "equal-17": "equabile (17 passi)",
+      "equal-19": "equabile (19 passi)",
+      "equal-31": "equabile (31 passi)",
+      "custom": "personalizzato",
+      "meantone-third": "mesotonico (1/3 di comma, 19 passi)",
+      "meantone-quarter": "mesotonico (1/4 di comma, 21 passi)"
     }
   },
   "key": {
-    "label": "chiave corrente"
+    "label": "tonalità attuale",
+    "help": "La prima nota della tonalità attuale, come Do."
   },
   "current-mode": {
-    "label": "modalità corrente"
+    "label": "modo attuale",
+    "help": "Il modo della tonalità attuale, come maggiore."
   },
   "mode-length": {
-    "label": "durata della modalità"
+    "label": "lunghezza del modo",
+    "help": "Quante note ha la scala attuale: 7 per la maggiore."
   },
   "interval-number": {
-    "label": "numero dell'intervallo"
+    "label": "numero dell'intervallo",
+    "help": "Di quanti semitoni sono distanti le prime due altezze dell'ultima nota, come 7 per do e sol."
   },
   "current-interval": {
-    "label": "intervallo corrente"
+    "label": "intervallo attuale",
+    "help": "L'intervallo tra le prime due altezze dell'ultima nota, come P5 (quinta giusta) o m3 (terza minore). ↓ vuol dire che la seconda è più bassa."
+  },
+  "measure-semitones": {
+    "label": "semitoni tra",
+    "slots": {
+      "from": "da",
+      "to": "a"
+    },
+    "help": "Quanti semitoni ci sono dalla prima altezza alla seconda."
+  },
+  "measure-scalar": {
+    "label": "passi della scala tra",
+    "slots": {
+      "from": "da",
+      "to": "a"
+    },
+    "help": "Quanti passi della scala ci sono dalla prima altezza alla seconda."
   },
   "temperament-length": {
-    "label": "lunghezza del temperamento"
+    "label": "lunghezza del temperamento",
+    "help": "Quanti passi ha in un'ottava il temperamento attuale: 12 per il temperamento equabile."
+  },
+  "pickup": {
+    "label": "anacrusi",
+    "slots": {
+      "length": "durata"
+    },
+    "help": "Note che vengono prima della prima battuta, come una nota da 1/4 prima che una canzone inizi sul battito 1. Battiti e battute si contano dalla sua fine."
   },
   "bar-count": {
-    "label": "conteggio delle misure"
+    "label": "numero di battute",
+    "help": "Il numero della battuta in cui si trova questa tartaruga, da 1. Durante un'anacrusi vale 0."
   },
   "on-strong-beat": {
-    "label": "a ritmo forte",
+    "label": "sul battito forte",
     "slots": {
-      "beat": "colpo",
-      "action": "fare"
-    }
+      "beat": "battito",
+      "action": "fai"
+    },
+    "help": "Esegue l'azione quando una nota di questa tartaruga inizia su questo battito della battuta, come il battito 1. Un battito oltre la fine della battuta, come 8 in 4/4, vuol dire ogni 8 battiti."
   },
   "on-weak-beat": {
-    "label": "sul ritmo debole, fai",
+    "label": "sul battito debole fai",
     "slots": {
       "action": "azione"
-    }
+    },
+    "help": "Esegue l'azione quando una nota di questa tartaruga inizia dopo il battito 1 della battuta, ma non su un battito forte. In 4/4, i battiti 1 e 3 sono forti finché un blocco sul battito forte non ne sceglie altri."
   },
   "tempo-for": {
+    "label": "tempo per",
     "slots": {
       "bpm": "battiti al minuto",
-      "beat-value": "battere il valore"
-    }
+      "beat-value": "valore del battito"
+    },
+    "help": "Le note che ha dentro suonano a questo tempo. Dopo, questa tartaruga torna al tempo che aveva prima."
+  },
+  "free-time": {
+    "label": "tempo libero",
+    "help": "Qui le note tengono sempre il tempo esatto, quindi i blocchi che ha dentro suonano come al solito."
   },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Quanto veloce suona ora questa tartaruga, in semiminime al minuto."
   },
   "beat-factor": {
-    "label": "fattore di battuta"
+    "label": "fattore del battito",
+    "help": "Quanti battiti dura la nota in cui si trova questo blocco: una nota da 1/8 in 4/4 dura 1/2 battito. Fuori da una nota, l'ultima nota suonata."
   },
   "current-meter": {
-    "label": "misuratore di corrente"
+    "label": "metro attuale",
+    "help": "Il metro di questa tartaruga, scritto come battiti e valore del battito: 4:4 sono 4 battiti da 1/4."
+  },
+  "accent": {
+    "label": "accento",
+    "slots": {
+      "change": "variazione (%)"
+    },
+    "help": "Rende più forti le note che ha dentro di questa percentuale, o più piano se il numero è minore di 0."
   },
   "set-instrument-volume": {
-    "label": "impostare il volume del sintetizzatore",
+    "label": "imposta volume dello strumento",
     "slots": {
       "instrument": "strumento",
       "volume": "volume"
-    }
+    },
+    "help": "Da qui in poi, le note di questa tartaruga con questo strumento suonano a questo volume, da 0 (silenzio) a 100 (il più forte)."
+  },
+  "instrument-volume-for": {
+    "label": "volume dello strumento per",
+    "slots": {
+      "instrument": "strumento",
+      "volume": "volume"
+    },
+    "help": "Le note che ha dentro con questo strumento suonano a questo volume, da 0 (silenzio) a 100 (il più forte). Dopo, ogni volume torna com'era."
+  },
+  "set-pan": {
+    "label": "imposta panoramica",
+    "slots": {
+      "pan": "panoramica"
+    },
+    "help": "Da qui in poi, le note di questa tartaruga suonano da sinistra (-100), dal centro (0) o da destra (100)."
   },
   "volume": {
-    "label": "volume principale"
+    "label": "volume generale",
+    "help": "Il volume generale di ogni suono, da 0 a 100, come l'ha lasciato l'ultimo imposta volume generale."
   },
   "instrument-volume": {
-    "label": "volume del sintetizzatore",
+    "label": "volume dello strumento",
     "slots": {
       "instrument": "strumento"
-    }
+    },
+    "help": "Il volume a cui suonano le note di questa tartaruga con questo strumento, da 0 a 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "variazione"
+    },
+    "help": "Ogni nota che ha dentro è più piano di questo tanto rispetto a quella prima. Dopo, il volume torna com'era."
   },
   "semitone-neighbour": {
+    "label": "nota vicina di semitoni",
     "slots": {
+      "steps": "semitoni",
       "value": "valore"
-    }
+    },
+    "help": "Ogni nota che ha dentro visita l'altezza a questo numero di semitoni e torna indietro: nota, vicina, nota."
   },
   "simple-tuplet": {
+    "label": "gruppo irregolare semplice",
     "slots": {
+      "count": "note",
       "value": "valore"
-    }
+    },
+    "help": "Suona questo numero di note su sol 4 nel tempo di un valore: 3 in un 1/2 fanno una terzina."
   },
   "scalar-delta-pitch": {
-    "label": "variazione scalare dell'altezza"
+    "label": "variazione di altezza nella scala",
+    "help": "Di quanti passi della scala si è spostata l'ultima nota rispetto a quella prima, minore di 0 se scende."
   },
   "interval-name": {
     "label": "intervallo",
     "slots": {
       "interval": "intervallo"
     },
+    "help": "I semitoni di un intervallo con nome, come 7 per una quinta giusta. Collegalo a intervallo in semitoni o a trasponi.",
     "options": {
+      "perfect-1": "1 giusta",
+      "diminished-2": "2 diminuita",
+      "augmented-1": "1 aumentata",
+      "chromatic-semitone": "semitono cromatico",
+      "minor-2": "2 minore",
+      "major-2": "2 maggiore",
       "whole-tone": "tono intero",
-      "diminished-octave": "Ottava diminuita",
-      "octave": "ottava"
+      "diminished-3": "3 diminuita",
+      "augmented-2": "2 aumentata",
+      "minor-3": "3 minore",
+      "major-3": "3 maggiore",
+      "diminished-4": "4 diminuita",
+      "augmented-3": "3 aumentata",
+      "perfect-4": "4 giusta",
+      "augmented-4": "4 aumentata",
+      "diminished-5": "5 diminuita",
+      "perfect-5": "5 giusta",
+      "diminished-6": "6 diminuita",
+      "augmented-5": "5 aumentata",
+      "minor-6": "6 minore",
+      "major-6": "6 maggiore",
+      "diminished-7": "7 diminuita",
+      "augmented-6": "6 aumentata",
+      "minor-7": "7 minore",
+      "major-7": "7 maggiore",
+      "diminished-8": "8 diminuita",
+      "diminished-octave": "ottava diminuita",
+      "augmented-7": "7 aumentata",
+      "perfect-8": "8 giusta",
+      "octave": "ottava",
+      "augmented-8": "8 aumentata"
     }
+  },
+  "fixed-pitch": {
+    "label": "altezza",
+    "slots": {
+      "value": "altezza"
+    },
+    "help": "Un'altezza, come sol 4. Mettila in uno spazio che accetta un'altezza."
+  },
+  "fixed-note-value": {
+    "label": "valore della nota",
+    "slots": {
+      "value": "valore della nota"
+    },
+    "help": "Un valore di nota, come 1/4 per una semiminima."
+  },
+  "fixed-instrument": {
+    "label": "strumento",
+    "slots": {
+      "value": "strumento"
+    },
+    "help": "Uno strumento, come il pianoforte."
+  },
+  "menu": {
+    "muted": "Muto",
+    "soloed": "Solo"
   }
 }

@@ -1,0 +1,29 @@
+{
+  "title": "イントロ",
+  "description": "アプリを はじめて ひらいた ときに ながれる みじかい えいぞう です。ブロックが つながると、しずかな せかいが めを さまします。",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "つなげて、ならして、つくろう。",
+  "chapterLine": "だい 1 しょう · なにかを つくろう",
+  "captions": {
+    "quiet": "むかし、せかいは しずか でした。",
+    "firstBlock": "ある ひ、だれかが さいしょの ブロックを つなげました。",
+    "townWakes": "ブロックが ひとつずつ おとを ならし、まちが めを さましました。",
+    "turtleDraws": "タートルも めを さまして、えを かきはじめました。",
+    "yourTurn": "さあ、きみの ばん です。"
+  },
+  "blocks": {
+    "start": "スタート",
+    "noteC": "おんぷ C",
+    "noteE": "おんぷ E",
+    "drum": "ドラム",
+    "noteG": "おんぷ G",
+    "penDown": "ペンを おろす"
+  },
+  "soundOff": "おとを けす",
+  "soundOn": "おとを だす",
+  "continue": "つづける"
+}

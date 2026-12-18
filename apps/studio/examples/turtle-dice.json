@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "media", "version": 1 }
   ],
   "settings": {},
@@ -16,12 +16,12 @@
   "assets": [],
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b11", "x": 40, "y": 308 },
-    { "top": "b18", "x": 40, "y": 1034 },
-    { "top": "b28", "x": 40, "y": 1121 },
-    { "top": "b74", "x": 40, "y": 1208 },
-    { "top": "b78", "x": 40, "y": 1295 },
-    { "top": "b84", "x": 40, "y": 1382 }
+    { "top": "b11", "x": 40, "y": 463 },
+    { "top": "b18", "x": 40, "y": 1189 },
+    { "top": "b28", "x": 40, "y": 1276 },
+    { "top": "b74", "x": 40, "y": 1363 },
+    { "top": "b78", "x": 40, "y": 1450 },
+    { "top": "b84", "x": 40, "y": 1537 }
   ],
   "blocks": {
     "b15": { "name": "logic.set", "slots": { "name": "trials", "value": 1600 }, "next": "b20" },

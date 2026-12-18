@@ -1,45 +1,104 @@
 {
+  "title": "Karumbe",
+  "description": "Peteĩ karumbe peteĩteĩ rysýipe g̃uarã oguatáva ha ohaíva ihaiha reheve.",
   "palettes": {
-    "graphics": "Gráfico rehegua",
-    "pen": "Guyra rague"
+    "graphics": "Ta’ãnga",
+    "pen": "Haiha"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Karumbe ohasa escenario rembe'ýre ha osẽ ambue gotyo",
+      "help": "Oñemyendýramo, karumbe osẽva peteĩ rembe’ýre ou jey ambue gotyo. Peteĩ bloque ojere’ỹva omoambue kóva umi bloque oĩva ipype guarã."
+    }
+  },
+  "edits": {
+    "moveStart": "Mongu'e karumbe oñepyrũhápe",
+    "forgetStarts": "Emondo jey karumbekuérape mbytépe",
+    "switchWrap": "Emoambue karumbe ohasa escenario rembe'ýre"
+  },
+  "errors": {
+    "notColor": "Upéva ndaha’éi peteĩ sa’y haiha ikatúva oipuru.",
+    "notTurtleKey": "Ndaipóri karumbe clave hérava {key}.",
+    "needsMusic": "Ko bloque oikotevẽ plugin Mba’epu. Emyendy Ñemboheko-pe."
+  },
+  "forward": {
+    "label": "tenonde gotyo",
+    "slots": {
+      "steps": "pykue"
+    },
+    "help": "Omongu’e karumbe tenonde gotyo. Ihaiha yvy gotyo jave, ohai peteĩ línea."
+  },
+  "back": {
+    "label": "tapykue gotyo",
+    "slots": {
+      "steps": "pykue"
+    },
+    "help": "Omongu’e karumbe tapykue gotyo, ojere’ỹre. Ihaiha yvy gotyo jave, ohai peteĩ línea."
+  },
+  "left": {
+    "label": "asúpe",
+    "slots": {
+      "degrees": "grado"
+    },
+    "help": "Ombojere karumbe asu gotyo ko’ãichagua grado."
+  },
+  "right": {
+    "label": "akatúa",
+    "slots": {
+      "degrees": "grado"
+    },
+    "help": "Ombojere karumbe akatúa gotyo ko’ãichagua grado."
+  },
+  "set-heading": {
+    "label": "emoĩ rumbo",
+    "slots": {
+      "degrees": "grado"
+    },
+    "help": "Ombojere karumbe omaña hag̃ua ko gotyo: 0 ha’e yvate, 90 akatúa, 180 yvy ha 270 asu."
   },
   "set-xy": {
     "label": "emoĩ xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omongu’e karumbe ko hendápe ñehechaukaha ári. Mbyte ha’e x 0, y 0."
   },
   "arc": {
-    "label": "yvyrapã",
+    "label": "arco",
     "slots": {
       "angle": "takamby",
-      "radius": "radio (geometría)"
-    }
+      "radius": "radio"
+    },
+    "help": "Omongu’e karumbe peteĩ jere pehẽ rupi. Peteĩ takamby positivo ojere akatúa gotyo, peteĩ negativo asu gotyo."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Ohai peteĩ karẽ porã ko tenda peve, oñembotyryrýva kyta control 1 ha 2 gotyo."
   },
   "control-point-1": {
-    "label": "kyta ñemañaha 1",
+    "label": "kyta control 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omohenda kyta ñemañaha peteĩha karẽ bezier oúva rehegua."
   },
   "control-point-2": {
-    "label": "kyta ñemañaha 2",
+    "label": "kyta control 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omohenda kyta ñemañaha mokõiha karẽ bezier oúva rehegua."
   },
   "clear": {
-    "label": "Hesakã"
+    "label": "emopotĩ",
+    "help": "Omopotĩ ko karumbe ra’ãnga ha omondo hógape peteĩ haiha pyahu reheve. Ambue karumbe ra’ãnga opyta."
   },
   "wrap": {
     "label": "ape",
@@ -47,76 +106,159 @@
       "mode": "ape"
     },
     "options": {
-      "off": "oguehápe"
-    }
+      "on": "hendy",
+      "off": "ogue"
+    },
+    "help": "Ape hendy jave, peteĩ karumbe osẽva ñehechaukaha rembe’y peteĩgui ou jey ambue rembe’ýgui, bloque oĩva ipype g̃uarã."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Ome’ẽ karumbe renda ñehechaukaha ipekuépe. Mbyte ha’e 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Ome’ẽ karumbe renda ñehechaukaha yvate ha yvy gotyo. Mbyte ha’e 0."
   },
   "heading": {
-    "label": "rumbo"
+    "label": "rumbo",
+    "help": "Ome’ẽ karumbe omaña gotyo, grado-pe: 0 ha’e yvate ha 90 akatúa."
   },
   "pen-up": {
-    "label": "ehupi haiha"
+    "label": "ehupi haiha",
+    "help": "Ohupi haiha, upéicha karumbe oguata ohai’ỹre."
   },
   "pen-down": {
-    "label": "emboguejy haiha"
+    "label": "emboguejy haiha",
+    "help": "Omboguejy haiha, upéicha karumbe ohai oguata aja."
   },
   "set-pen-size": {
-    "label": "emoĩ haiha",
+    "label": "emoĩ haiha tuichakue",
     "slots": {
-      "size": "jakatuha"
-    }
+      "size": "tuichakue"
+    },
+    "help": "Omoambue mba’éichapa haiha ipoguasu ohaívo."
   },
   "set-color": {
-    "label": "embo sa’y",
+    "label": "emoĩ sa’y",
     "slots": {
       "color": "sa’y"
-    }
+    },
+    "help": "Omoambue haiha sa’y."
+  },
+  "set-hue": {
+    "label": "emoĩ sa’y ypy",
+    "slots": {
+      "hue": "sa’y ypy"
+    },
+    "help": "Omoambue haiha sa’y sa’y jere rupi, 0 guive 100 peve: 0 ha’e pytã, 20 sa’yju, 40 hovy hũ, 70 hovy ha 90 pytãũ."
   },
   "set-shade": {
-    "label": "emo ã",
+    "label": "emoĩ ã",
     "slots": {
       "shade": "ã"
-    }
+    },
+    "help": "Omoambue haiha sa’y pytũgui hesakã peve: 0 ha’e hũ, 50 sa’y voi, 100 morotĩ."
   },
   "set-grey": {
-    "label": "embo hungy",
+    "label": "emoĩ hungy",
     "slots": {
       "grey": "hungy"
-    }
+    },
+    "help": "Omoambue mba’éichapa ojajaipa haiha sa’y: 0 ha’e hungy, 100 sa’y henyhẽva."
+  },
+  "set-translucency": {
+    "label": "emoĩ hesakãngue",
+    "slots": {
+      "translucency": "hesakãngue"
+    },
+    "help": "Omoambue mba’éichapa ojehecha haiha rupi: 0 ha’e hatã, 100 ndaikatúi ojehecha."
   },
   "fill": {
-    "label": "myenyhe"
+    "label": "emyenyhẽ",
+    "help": "Omyenyhẽ ra’ãnga karumbe ohaíva bloque oĩva ipype ndive, haiha sa’y reheve."
   },
   "hollow-line": {
-    "label": "rysýi emyenyhe ýre"
+    "label": "línea nandi",
+    "help": "Ohai línea mbyte nandi reheve, bloque oĩva ipype g̃uarã."
   },
   "set-font": {
     "label": "emoĩ fuente",
     "slots": {
       "font": "fuente"
-    }
+    },
+    "help": "Omoambue fuente 'ehai' oipurúva."
   },
   "write": {
+    "label": "ehai",
     "slots": {
       "text": "haipyre",
-      "size": "jakatuha"
-    }
+      "size": "tuichakue"
+    },
+    "help": "Ohai haipyre ñehechaukaha ári karumbe oĩhápe, omañávo karumbe omañaháicha."
   },
   "color": {
-    "label": "sa’y"
+    "label": "sa’y",
+    "help": "Ome’ẽ haiha sa’y ypy, 0 guive 100 peve."
   },
   "shade": {
-    "label": "ã"
+    "label": "ã",
+    "help": "Ome’ẽ haiha ã, 0 (hũ) guive 100 (morotĩ) peve."
   },
   "grey": {
-    "label": "hungy"
+    "label": "hungy",
+    "help": "Ome’ẽ haiha hungy, 0 (hungy) guive 100 (sa’y henyhẽva) peve."
+  },
+  "pen-color": {
+    "label": "haiha sa’y",
+    "help": "Ome’ẽ haiha sa’y entero: sa’y ypy, ã ha hungy oñondive. Emoinge emoĩ sa’y térã hapykuegua-pe."
   },
   "pen-size": {
-    "label": "jakatuha haiha"
+    "label": "haiha tuichakue",
+    "help": "Ome’ẽ mba’éichapa haiha ipoguasu ohaívo."
+  },
+  "pen-red": {
+    "label": "pytã",
+    "help": "Ome’ẽ mboy pytã oĩ haiha sa’ýpe, 0 guive 100 peve."
+  },
+  "pen-green": {
+    "label": "hovy hũ",
+    "help": "Ome’ẽ mboy hovy hũ oĩ haiha sa’ýpe, 0 guive 100 peve."
+  },
+  "pen-blue": {
+    "label": "hovy",
+    "help": "Ome’ẽ mboy hovy oĩ haiha sa’ýpe, 0 guive 100 peve."
+  },
+  "get-value": {
+    "label": "karumbe repy",
+    "slots": { "key": "clave" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "rumbo",
+      "color": "sa’y",
+      "shade": "ã",
+      "grey": "hungy",
+      "pen-size": "haiha tuichakue",
+      "font": "fuente",
+      "notes-played": "karumbe nota opúva",
+      "note-value": "nota repy",
+      "pitch-number": "pu papaha"
+    },
+    "help": "Ome’ẽ karumbe repy peteĩ iclave rupive: moõpa oĩ, mba’e gotyo oma’ẽ, ihaiha, térã mba’épa ombopu."
+  },
+  "set-value": {
+    "label": "emoĩ karumbe repy",
+    "slots": { "key": "clave", "value": "tepy" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "rumbo",
+      "color": "sa’y",
+      "shade": "ã",
+      "grey": "hungy",
+      "pen-size": "haiha tuichakue",
+      "font": "fuente"
+    },
+    "help": "Omoambue karumbe repy peteĩ iclave rupive, upe clave emoĩ bloque-icha."
   }
 }

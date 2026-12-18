@@ -8,6 +8,12 @@ const NON_TEXT_CONTRAST = 3;
 const WORD_COLORS: UiColorName[] = ['text', 'muted', 'accent', 'warning'];
 const NON_TEXT_COLORS: UiColorName[] = ['focus', 'error', 'success'];
 const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
+// The stage's backdrop is a colour name the stage paints behind its drawing, never a block, so no words sit on it.
+const NOT_BLOCKS = ['stage.backdrop'];
+
+function blockColors(table: Record<string, { fill: string }> | undefined) {
+  return Object.entries(table ?? {}).filter(([colorName]) => !NOT_BLOCKS.includes(colorName));
+}
 
 test('black on white has the largest contrast, 21:1', () => {
   expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21);
@@ -37,7 +43,7 @@ describe.each(Object.entries(THEMES))(
       expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
     });
 
-    test.each(Object.entries(theme.blocks))('block words read well on %s', (_colorName, colors) => {
+    test.each(blockColors(theme.blocks))('block words read well on %s', (_colorName, colors) => {
       expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
         theme.minimumContrast,
       );
@@ -48,7 +54,7 @@ describe.each(Object.entries(THEMES))(
 describe.each(Object.entries(THEMES))(
   'the Soft block style passes contrast tests: %s',
   (_name, theme) => {
-    test.each(Object.entries(theme.softBlocks ?? {}))(
+    test.each(blockColors(theme.softBlocks))(
       'block words read well on %s',
       (_colorName, colors) => {
         expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(

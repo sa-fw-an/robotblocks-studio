@@ -1,0 +1,23 @@
+{
+  "title": "Video hurquña",
+  "description": "Escenarion mä videop MP4 archiwjam waqaychi, sonidompi, Waqachiy kunjams uñacht'ayi ukhama, waqkipan sipan juk'amp jank'a luratawa.",
+  "label": "Escenario video, bloquenakat lurata (MP4)",
+  "cannotEncode": "Aka navegadorax janiw videonak lurkaspati.",
+  "record": {
+    "label": "Jichha pachan video grabaña",
+    "stop": "Grabaña sayachiy",
+    "recording": "Grabaskiwa",
+    "started": "Grabañax qalltawa. Tukuyañatakix Sayachiy ch'iqt'am.",
+    "saved": "Grabañax sayatawa. Archiwux waqaychatawa.",
+    "empty": "Grabañax ch'usawa, ukatwa janiw kuna archiwus waqaychaskiti.",
+    "failed": "Grabañax janiw qalltkiti.",
+    "fileName": "Grabaña"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Mä video grabaña",
+      "window": "Taqpach ventana, sonidompi",
+      "stage": "Escenario sapaki, sonidompi"
+    }
+  }
+}

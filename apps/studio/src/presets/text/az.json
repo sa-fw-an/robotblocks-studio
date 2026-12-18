@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Başlanğıc",
+    "about": "Kiçik uşaqlar və ilk addımlar üçün: daha az blok, daha böyük düymələr."
+  },
   "music": {
-    "name": "Musiqi"
+    "name": "Musiqi",
+    "about": "Əksər insanlar və siniflər üçün: musiqi, təbillər və rəsm."
   },
   "art": {
-    "name": "İncəsənət"
+    "name": "İncəsənət",
+    "about": "Rəsm və riyaziyyat üçün, səssiz."
+  },
+  "studio": {
+    "name": "Studiya",
+    "about": "Təcrübəli yaradıcılar üçün: bütün plaginlər, alətlər və ixraclar."
+  },
+  "custom": {
+    "about": "Hazır dəst faylından açılıb."
   }
 }

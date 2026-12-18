@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Tembipuru’i",
+  "description": "Tembipuru’i bloque paleta, peteĩteĩ tembipuru’i plugin omoĩhápe bloque oipe’áva itembipuru’i, ha tembipuru’i lista aty.",
+  "palettes": {
+    "tools": "Tembipuru’i bloque"
+  },
+  "groups": {
+    "make": "Ejapo mba’epu",
+    "pitch": "Pu ha escala",
+    "time": "Tiempo",
+    "sound": "Pu",
+    "check": "Ehecha ha ehesa’ỹijo",
+    "bring": "Egueru mba’ekuéra",
+    "project": "Proyecto"
+  }
+}

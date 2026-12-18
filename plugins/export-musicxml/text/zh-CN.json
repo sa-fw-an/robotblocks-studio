@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML 导出",
+  "description": "把项目演奏的音乐保存为 MusicXML，像 MuseScore 这样的记谱软件能把它作为乐谱打开。",
+  "label": "MusicXML 乐谱",
+  "save-musicxml": {
+    "label": "保存为 MusicXML",
+    "slots": {
+      "file": "文件"
+    },
+    "help": "把这次运行到目前为止演奏的音乐保存为 MusicXML 文件。"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Medios",
+  "description": "Jamuqanaka, qillqanaka, sonidonaka: escenarion uñacht'ayaña, mä tortugar jamuqamp isintayaña, arunak jach'at arsuña.",
+  "palettes": {
+    "media": "Medios"
+  },
+  "add-file": {
+    "label": "Mä jamuqa, sonido jan ukax datos archiwu yapxataña…",
+    "step": "Mä archiwu yapxataña",
+    "added": "Yapxatatawa. Mä archiwu uchañani bloquen ajllim.",
+    "refused": "Uka archiwux janiw yapxatasiñjamäkiti. Mä jamuqa, mä sonido jan ukax 20 MB jan ukax juk'amp pisi JSON jan ukax qillqa archiwu apnaqam."
+  },
+  "errors": {
+    "missingFile": "Aka navegadorax uka archiwu janiw utjkiti. Mä jamuqa, sonido jan ukax datos archiwu yapxataña ukampi wasitat yapxatam.",
+    "notAPicture": "Ukax janiw jamuqakiti. Mä jamuqa bloque uchantam.",
+    "noSound": "Sonido archiwunak waqayañatakix Sonido plugin qhantayam."
+  },
+  "image": {
+    "label": "jamuqa",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Proyector yapxatat mä jamuqa, uñacht'ayaña, uñnaqa bloquenakataki. Jan archiwu ajllitampixa, janiw jamuqakiti."
+  },
+  "show": {
+    "label": "uñacht'ayaña",
+    "slots": {
+      "size": "jach'a jisk'a",
+      "what": "kuna"
+    },
+    "help": "Tortugan mä jamuqa jan ukax qillqa uñacht'ayi. Jamuqax jach'a jisk'a sartanakaw lankhuni; qillqax jach'a jisk'a sartanakaw jach'a."
+  },
+  "costume": {
+    "label": "uñnaqa",
+    "slots": {
+      "size": "jach'a jisk'a",
+      "picture": "jamuqa"
+    },
+    "help": "Tortugar mä jamuqamp isintayi, jach'a jisk'a sartanakaw lankhuni. Jan jamuqampixa, tortugax pachpa uñnaqap imi."
+  },
+  "clear-media": {
+    "label": "medios pichaña",
+    "help": "Aka tortugax uñacht'ayki uka jamuqanak apsu. Uñacht'ayat qillqax pichañkamaw qhipari."
+  },
+  "speak": {
+    "label": "arsuña",
+    "slots": {
+      "text": "qillqa"
+    },
+    "help": "Qillqa navegadoran pachpa kunkapampiw jach'at liyi."
+  },
+  "play-sound-file": {
+    "label": "sonido archiwu waqachaña",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Proyector yapxatat mä sonido waqachi, músicamp chik pachana."
+  },
+  "stop-sound-file": {
+    "label": "sonido archiwunak sayachaña",
+    "help": "Jichha waqki uka taqi sonido archiwunak sayachi, kawkïr tortugas qalltayki ukasa."
+  }
+}

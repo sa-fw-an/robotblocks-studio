@@ -1,5 +1,5 @@
-/* The Planet page over the whole window, its header, buttons, fields and search. Colours come only from
-   the theme's CSS variables. */
+/* The Planet page over the whole window: its header, tabs, search, buttons, fields and chips.
+   Colours come only from the theme's CSS variables. */
 
 .planet-page {
   position: fixed;
@@ -19,12 +19,32 @@
   outline: none;
 }
 
+/* Planet's buttons, cards, menu and boxes share one look: the panel colour and the words around them. */
+.planet-button,
+.planet-card,
+.planet-menu,
+.planet-search input,
+.planet-field :is(input, textarea) {
+  box-sizing: border-box;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+/* The search box and the form's boxes: one height, a firm edge, the width of their column. */
+.planet-search input,
+.planet-field :is(input, textarea) {
+  width: 100%;
+  min-height: 2.375rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+}
+
 .planet-page-header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.625rem 1rem 0.625rem 1.5rem;
   border-block-end: 1px solid var(--ui-border);
   background: var(--ui-panel);
 }
@@ -32,44 +52,71 @@
 .planet-brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
+  gap: 0.5rem;
 }
 
-.planet-brand-mark {
-  display: grid;
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  border-radius: var(--rbs-radius-control);
-  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+.planet-brand .rbs-icon {
   color: var(--ui-accent);
 }
 
 .planet-brand h2 {
   margin: 0;
-  font-size: var(--rbs-text-lg);
+  font-size: 1rem;
   font-weight: var(--rbs-weight-strong);
-  line-height: 1.2;
 }
 
-.planet-page-end {
+.planet-grow {
+  flex: 1;
+}
+
+/* Explore and My projects: plain words; the one showing has a soft accent fill. */
+.planet-tabs {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  gap: 2px;
+}
+
+.planet-tabs button {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.planet-tabs button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-search {
+  position: relative;
+  width: min(21rem, 100%);
+}
+
+.planet-search .rbs-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.6875rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ui-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.planet-search input {
+  padding-inline: 2.125rem 0.75rem;
 }
 
 .planet-page-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-}
-
-.planet-page-inner {
-  box-sizing: border-box;
-  width: min(80rem, 100%);
-  margin-inline: auto;
   padding: 0 1.5rem 2rem;
 }
 
@@ -77,67 +124,9 @@
 .planet-status {
   min-height: 1.25rem;
   margin: 0;
-  padding-block: 0.75rem;
+  padding-block: 0.625rem;
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
-}
-
-/* A switch between two or three choices: one sunken box; the chosen one is raised, not filled with colour. */
-.planet-segmented {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--rbs-surface-sunken);
-}
-
-.planet-segmented button {
-  min-height: 2rem;
-  padding: 0 0.875rem;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ui-muted);
-  font: inherit;
-  font-size: var(--rbs-text-md);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.planet-segmented button[aria-pressed='true'] {
-  border-color: var(--ui-border);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font-weight: var(--rbs-weight-strong);
-  box-shadow: 0 1px 2px var(--ui-shadow);
-}
-
-@media (hover: hover) {
-  .planet-segmented button[aria-pressed='false']:hover {
-    color: var(--ui-text);
-  }
-}
-
-/* Planet's buttons, chips and boxes share one quiet look: the panel colour, and the words around them. */
-.planet-button,
-.planet-chips button,
-.planet-field :is(input, textarea) {
-  box-sizing: border-box;
-  background: var(--ui-panel);
-  font: inherit;
-}
-
-/* One line of muted words that ends in … when it is too long, like a card's description. */
-.planet-brand p,
-.planet-card-text {
-  margin: 0;
-  overflow: hidden;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Planet's buttons: a compact panel button; the main one in the accent colour; a quiet one with no edge. */
@@ -150,7 +139,6 @@
   padding: 0 0.875rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
-  color: var(--ui-text);
   font-size: var(--rbs-text-md);
   font-weight: 500;
   white-space: nowrap;
@@ -168,7 +156,8 @@
   color: var(--ui-textOnColor);
 }
 
-.planet-button.is-soft {
+.planet-button.is-soft,
+.planet-button[aria-pressed='true'] {
   border-color: transparent;
   background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
   color: var(--ui-accent);
@@ -178,10 +167,6 @@
   border-color: transparent;
   background: transparent;
   color: var(--ui-muted);
-}
-
-.planet-button.is-danger {
-  color: var(--ui-error);
 }
 
 .planet-button.is-small {
@@ -196,6 +181,11 @@
 }
 
 @media (hover: hover) {
+  .planet-tabs button[aria-pressed='false']:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+
   .planet-button:not(:disabled):hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-sunken);
@@ -206,7 +196,7 @@
     background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
   }
 
-  .planet-button.is-soft:not(:disabled):hover {
+  .planet-button:is(.is-soft, [aria-pressed='true']):not(:disabled):hover {
     border-color: transparent;
     background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
   }
@@ -215,10 +205,6 @@
     border-color: transparent;
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
-  }
-
-  .planet-button.is-quiet.is-danger:not(:disabled):hover {
-    color: var(--ui-error);
   }
 }
 
@@ -234,17 +220,11 @@
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 
 .planet-field :is(input, textarea) {
-  width: 100%;
-  min-height: 2.375rem;
   margin: 0;
   padding: 0 0.75rem;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  color: var(--ui-text);
   font-size: var(--rbs-text-md);
 }
 
@@ -253,64 +233,50 @@
   resize: vertical;
 }
 
-.planet-field :is(input, textarea)::placeholder {
-  color: color-mix(in srgb, var(--ui-muted) 75%, transparent);
-}
-
-.planet-field :is(input, textarea):focus-visible {
+.planet-field :is(input, textarea):focus-visible,
+.planet-search input:focus-visible {
   border-color: var(--ui-accent);
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 22%, transparent);
 }
 
-.planet-search-area {
-  padding: 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
+/* Explore's filters: tags at the start, the order at the end, on one row while they fit. */
+.planet-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 1.125rem;
 }
 
-.planet-search {
-  display: grid;
-  grid-template-columns: minmax(12rem, 2fr) minmax(8rem, 1fr) auto auto;
-  align-items: end;
-  gap: 0.75rem;
-}
-
-.planet-search .planet-segmented button {
-  min-height: 1.875rem;
+.planet-search-note {
+  margin: 0;
+  font-weight: 500;
 }
 
 .planet-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-  margin-block-start: 0.875rem;
-  padding-block-start: 0.875rem;
-  border-block-start: 1px solid var(--ui-border);
 }
 
 .planet-chips button {
-  min-height: 1.75rem;
-  padding: 0 0.625rem;
+  min-height: 2.125rem;
+  padding: 0 0.75rem;
   border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-badge);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
   color: var(--ui-muted);
+  font: inherit;
   font-size: var(--rbs-text-sm);
   cursor: pointer;
 }
 
-.planet-chips button::before {
-  content: '#';
-  margin-inline-end: 1px;
-  opacity: 0.6;
-}
-
 .planet-chips button[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, transparent);
+  border-color: transparent;
   background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
   color: var(--ui-accent);
-  font-weight: 500;
+  font-weight: var(--rbs-weight-strong);
 }
 
 @media (hover: hover) {
@@ -322,48 +288,29 @@
 
 .planet-more {
   display: flex;
-  margin: 1.5rem auto 2rem;
+  margin: 1.5rem auto 0;
 }
 
-/* On a phone the header gets two rows, the switch across the bottom, and the search one field a row. */
+/* On a phone the header wraps: the search takes its own row under the tabs. */
 @media (max-width: 720px) {
   .planet-page-header {
-    grid-template-columns: 1fr auto;
-    padding: 0.625rem 0.875rem;
-  }
-
-  .planet-page-header .planet-segmented {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .planet-page-header .planet-segmented button {
-    flex: 1;
-  }
-
-  .planet-brand p {
-    display: none;
-  }
-
-  .planet-page-inner {
-    padding-inline: 0.875rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.75rem;
   }
 
   .planet-search {
-    grid-template-columns: 1fr;
+    order: 1;
+    width: 100%;
   }
 
-  .planet-search .planet-segmented {
-    display: flex;
-  }
-
-  .planet-search .planet-segmented button {
-    flex: 1;
+  .planet-page-body {
+    padding-inline: 0.875rem;
   }
 }
 
 @media (pointer: coarse) {
   .planet-button,
+  .planet-chips button,
   .planet-field :is(input, textarea) {
     min-height: var(--rbs-touch);
   }
@@ -371,27 +318,22 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .planet-page {
-    animation: planet-fade-in var(--rbs-motion-normal) var(--rbs-ease-out);
+    animation: planet-rise-in var(--rbs-motion-normal) var(--rbs-ease-out);
   }
 
   .planet-button,
-  .planet-segmented button,
+  .planet-tabs button,
   .planet-chips button {
     transition:
       background-color 120ms ease,
       border-color 120ms ease,
       color 120ms ease;
   }
-
-  .planet-field :is(input, textarea) {
-    transition:
-      border-color 140ms ease,
-      box-shadow 140ms ease;
-  }
 }
 
-@keyframes planet-fade-in {
+@keyframes planet-rise-in {
   from {
     opacity: 0;
+    transform: translateY(8px);
   }
 }

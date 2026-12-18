@@ -176,5 +176,10 @@
   "steps": {
     "makeChords": "Make chord blocks",
     "changeKey": "Change the key"
-  }
+  },
+  "toolDescription": "Stack notes into chords",
+  "more": "More actions",
+  "status": "{key}: {placed} of {beats} beats hold a chord",
+  "playingStatus": "Playing bar {bar}, beat {beat}",
+  "made": "Made the chord blocks. Undo takes them back."
 }

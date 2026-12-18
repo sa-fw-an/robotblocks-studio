@@ -1,4 +1,6 @@
-import type { SettingDefinition } from '@rbs/plugin-api';
+import type { Project, SettingDefinition } from '@rbs/plugin-api';
+import { readNamedTemperaments } from './named-temperaments';
+import type { SoundNamesService, SoundService } from '../sound/services';
 import { MODE_NAMES } from './modes';
 import type { SettingsReader } from './player';
 import { KEY_NAMES } from './scales';
@@ -55,6 +57,15 @@ export const INSTRUMENT_SETTING = {
   scope: 'project',
   type: 'text',
   default: 'sound.electronic-synth',
+  pickFrom: (api) => {
+    const names = api.services.get<SoundNamesService>('sound.names');
+    const instruments = api.services.get<SoundService>('sound').listTunedInstruments();
+    const options = instruments.map((instrument) => ({
+      value: instrument,
+      label: names.nameOf(instrument),
+    }));
+    return options.sort((first, second) => first.label.localeCompare(second.label));
+  },
 } satisfies SettingDefinition;
 
 export const PITCH_NAMES_SETTING = {
@@ -90,6 +101,8 @@ export const TEMPERAMENT_SETTING = {
   type: 'choice',
   default: 'equal',
   choices: TEMPERAMENT_NAMES,
+  // The project's named temperaments can be chosen too.
+  moreChoices: (project: Project) => readNamedTemperaments(project).map(({ name }) => name),
 } satisfies SettingDefinition;
 
 // The ratios of each step above the base pitch; it starts as just intonation for people to change.

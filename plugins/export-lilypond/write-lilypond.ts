@@ -11,22 +11,15 @@ import type {
   ScorePitch,
   WrittenNote,
 } from '../score/services';
-import { drumStaffSettings, isDrumPart, lineNames } from './lilypond-drums';
+import { isDrumPart, lineNames } from './lilypond-drums';
+import type { LilypondOptions } from './lilypond-score';
+import { DEFAULT_OPTIONS, lilypondString, partIdentifier, scoreBlock } from './lilypond-score';
 
 const LILYPOND_VERSION = '2.24.0';
 // LilyPond's plain `c` is C3; each ' goes an octave up and each , an octave down.
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
-// LilyPond's clef names; an octave clef keeps the notes at their sounding pitch. Drum staffs write no clef.
-const CLEF_NAMES: Record<ScorePart['clef'], string> = {
-  treble: 'treble',
-  bass: 'bass',
-  'bass-8vb': 'bass_8',
-  'treble-8va': 'treble^8',
-  percussion: 'percussion',
-  'percussion-line': 'percussion',
-};
 // The modes LilyPond knows by name. Others are written as major or minor.
 const LILYPOND_MODES = [
   'major',
@@ -39,24 +32,6 @@ const LILYPOND_MODES = [
   'aeolian',
   'locrian',
 ];
-const DIGIT_WORDS = [
-  'Zero',
-  'One',
-  'Two',
-  'Three',
-  'Four',
-  'Five',
-  'Six',
-  'Seven',
-  'Eight',
-  'Nine',
-];
-
-// Inside a LilyPond string only \ and " are special.
-function lilypondString(text: string): string {
-  return `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
 function alterName(step: string, alter: number): string {
   const name = alter < 0 ? (FLATS[-alter] ?? '') : (SHARPS[alter] ?? '');
   return step.toLowerCase() + name;
@@ -182,17 +157,12 @@ function partHead(
   tempo: number | undefined,
   meterNumbers: MeterNumbers,
 ): string[] {
-  const head = isDrumPart(part) ? [] : [`\\clef "${CLEF_NAMES[part.clef]}"`, keyText(part.key)];
+  const head = isDrumPart(part) ? [] : [keyText(part.key)];
   head.push(meterText(part.meter, meterNumbers));
   // After the meter, since LilyPond prefers the meter before a partial.
   if (part.pickup !== undefined) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
   return head;
-}
-
-/** A name LilyPond accepts for a part: letters only, so `part12` is `partOneTwo`. */
-function partIdentifier(index: number): string {
-  return `part${String(index + 1).replace(/\d/g, (digit) => DIGIT_WORDS[Number(digit)] ?? '')}`;
 }
 
 // Only on a percussion line, and only where the sound changes: the first sound, then each new one.
@@ -228,37 +198,42 @@ function partMusic(
   return lines.join('\n');
 }
 
-function staffLine(part: ScorePart, index: number): string {
-  const staff = isDrumPart(part) ? 'DrumStaff' : 'Staff';
-  const name = part.name === '' ? [] : [`instrumentName = ${lilypondString(part.name)}`];
-  const settings = [...name, ...(isDrumPart(part) ? drumStaffSettings(part) : [])];
-  const withBlock = settings.length === 0 ? '' : `\\with { ${settings.join(' ')} } `;
-  return `    \\new ${staff} ${withBlock}\\${partIdentifier(index)}`;
+const USUAL_TAGLINE = 'Made with RobotBlocks Studio';
+
+// One header line, or none when the user left it empty.
+function headerLine(field: string, text: string): string[] {
+  const trimmed = text.trim();
+  return trimmed === '' ? [] : [`  ${field} = ${lilypondString(trimmed)}`];
 }
 
-/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. `meterNumbers` is the score service's. */
-export function writeLilypond(score: Score, meterNumbers: MeterNumbers): string {
+function headerBlock(score: Score, options: LilypondOptions): string[] {
+  const title = options.title.trim() === '' ? score.title : options.title;
+  const tagline = options.tagline.trim() === '' ? USUAL_TAGLINE : options.tagline;
+  return [
+    '\\header {',
+    ...headerLine('dedication', options.dedication),
+    ...headerLine('title', title),
+    ...headerLine('composer', options.author),
+    ...headerLine('copyright', options.copyright),
+    ...headerLine('tagline', tagline),
+    '}',
+  ];
+}
+
+/** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave. `meterNumbers` is the score service's; `options` set the header words, leave out MIDI or add guitar tablature. */
+export function writeLilypond(
+  score: Score,
+  meterNumbers: MeterNumbers,
+  options: LilypondOptions = DEFAULT_OPTIONS,
+): string {
   const header = [
     `\\version "${LILYPOND_VERSION}"`,
     ...score.rounded.map((line) => `% ${line}`),
     '',
-    '\\header {',
-    `  title = ${lilypondString(score.title)}`,
-    '  tagline = "Made with RobotBlocks Studio"',
-    '}',
+    ...headerBlock(score, options),
   ];
   const parts = score.parts.map((part, index) =>
     partMusic(part, index, index === 0 ? score.tempo : undefined, meterNumbers),
   );
-  const staves = score.parts.map(staffLine);
-  const scoreBlock = [
-    '\\score {',
-    '  <<',
-    ...staves,
-    '  >>',
-    '  \\layout { }',
-    '  \\midi { }',
-    '}',
-  ];
-  return `${[header.join('\n'), ...parts, scoreBlock.join('\n')].join('\n\n')}\n`;
+  return `${[header.join('\n'), ...parts, scoreBlock(score.parts, options)].join('\n\n')}\n`;
 }

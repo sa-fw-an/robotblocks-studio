@@ -21,7 +21,7 @@ export function makeCodeService(api: PluginApi): CodeService {
     guide: () => writeGuide(codeShapesOf(api.blocks), toolBlocks(api)),
     write: () =>
       joinCode(writeCode(api.program.read(), codeShapesOf(api.blocks), api.text.find('cantShow'))),
-    findProblem: (code) => findCodeProblem(api, code),
+    findProblem: (code) => findCodeProblem(api, code)?.words,
     put(code, way) {
       const read = readCode(code, codeShapesOf(api.blocks));
       if ('problem' in read) return problemWords(api, read.problem);

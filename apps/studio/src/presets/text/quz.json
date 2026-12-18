@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Qallariq",
+    "about": "Wawakunapaq, ñawpaq puriykunapaq: pisi bloquekuna, hatun botonkuna."
+  },
   "music": {
-    "name": "taki"
+    "name": "Taki",
+    "about": "Aswan achka runakunapaq, yachaywasikunapaq: taki, tankarkuna, siq’iy ima."
   },
   "art": {
-    "name": "imapas t’ikray"
+    "name": "Siq’iy",
+    "about": "Siq’inapaq, yupaypaq, mana t’uqyaywan."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "Yachaqkuna ruwaqkunapaq: llapan yapanakuna, llamk’anakuna, hawaman hurquykuna."
+  },
+  "custom": {
+    "about": "Huk preset archivomanta kichasqa."
   }
 }

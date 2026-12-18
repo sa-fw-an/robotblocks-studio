@@ -30,3 +30,9 @@ export function splitNote(notes: readonly RecordedNote[], index: number): Record
 export function deleteNote(notes: readonly RecordedNote[], index: number): RecordedNote[] {
   return notes.toSpliced(index, 1);
 }
+
+/** The notes with a copy of one note added just after it, to change from there. */
+export function addCopyAfter(notes: readonly RecordedNote[], index: number): RecordedNote[] {
+  const note = notes[index];
+  return note === undefined ? [...notes] : notes.toSpliced(index + 1, 0, { ...note });
+}

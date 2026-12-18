@@ -3,13 +3,13 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
-import type { ProjectStorage } from '../storage/index';
+import { HomeButton } from '../start/HomeButton';
 import { MoreButton } from './MoreButton';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
 import { SharedSpaceItems } from './PieceView';
 import type { BuiltInItem, PieceParts } from './PieceView';
-import { ProjectTitle, UndoRedo } from './ProjectBar';
+import { UndoRedo } from './ProjectBar';
 import { RunControls } from './RunControls';
 import type { RunEngine, RunSource } from './run-source';
 import { buttonStateOf, usePieceButtons } from './use-piece-buttons';
@@ -23,33 +23,34 @@ const HELP_ORDER = 850;
 const MORE_ORDER = 895;
 const SETTINGS_ORDER = 900;
 
-/** What the toolbar needs: the run, the project, plugin pieces, the save state, and the help and settings buttons. */
+/** What the toolbar needs: the run, the project, plugin pieces, the project's title, and the help and settings buttons. */
 export type ToolbarProps = {
   run: RunSource;
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
-  // The title renames the project through storage, like My Projects.
-  projectStorage: Pick<ProjectStorage, 'renameProject'>;
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
-  saveStatus: ReactNode;
+  // The project's title with its menu and save state, which the window draws.
+  projectTitle: ReactNode;
   // The Help button, with the Help menu it opens.
   helpButton: ReactNode;
   // The gear button, which opens the settings screen.
   settingsButton: ReactNode;
+  // The app's icon before the title opens Home.
+  openHome: () => void;
 };
 
-function startItems({ project, projectStorage, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
+// The Home button shares the title's item, so the toolbar's fitting measures them as one.
+function startItems(props: ToolbarProps): BuiltInItem[] {
+  const { project, parts } = props;
   const { findText } = parts;
   const title = (
-    <ProjectTitle
-      project={project}
-      storage={projectStorage}
-      saveStatus={saveStatus}
-      findText={findText}
-    />
+    <span className="rbs-toolbar-brand">
+      <HomeButton findText={findText} openHome={props.openHome} />
+      {props.projectTitle}
+    </span>
   );
   return [
     {

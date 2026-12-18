@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML 檔案",
+  "description": "讓「匯入音樂」讀取 MusicXML 樂譜檔案（.musicxml、.xml 和壓縮的 .mxl）。",
+  "notXml": "那個檔案不是 MusicXML 檔案：它不是 XML，或是壞掉了。",
+  "notMusicXml": "那個 XML 檔案不是 MusicXML 樂譜。",
+  "brokenMxl": "那個壓縮的 MusicXML 檔案（.mxl）壞了，或裡面沒有樂譜。",
+  "tooLong": "那段音樂會播放太久：它的反覆或 D.C. 和 D.S. 跳躍繞了太多圈。檔案可能壞了。"
+}

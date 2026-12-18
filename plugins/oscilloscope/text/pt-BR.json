@@ -1,5 +1,18 @@
 {
+  "title": "Osciloscópio",
+  "description": "Veja agora a forma do som de cada tartaruga, como ondas em movimento.",
   "oscilloscope": {
-    "label": "osciloscópio"
-  }
+    "label": "osciloscópio",
+    "help": "Clique para abrir o Osciloscópio: a forma do som de cada tartaruga agora."
+  },
+  "zoomIn": "Ampliar",
+  "zoomOut": "Reduzir",
+  "pause": "Pausar",
+  "wave": "A onda do som da tartaruga {thread} agora",
+  "noSound": "Execute o projeto para ver uma onda para cada tartaruga que faz som.",
+  "toolLine": "Veja a onda do som enquanto ele toca",
+  "play": "Executar",
+  "zoomShown": "{zoom}×",
+  "turtles": "Tartarugas com som: {count}",
+  "noStart": "Nada começa ao Executar ainda. Coloque um bloco iniciar e depois aperte Executar."
 }

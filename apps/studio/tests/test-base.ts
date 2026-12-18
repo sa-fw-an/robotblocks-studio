@@ -95,6 +95,7 @@ export async function startTestBase(
     assets: settings.assets ?? NO_ASSETS,
     openTool: toolWindows.openTool,
     showBlock: toolWindows.showBlock,
+    showPalette: toolWindows.showPalette,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors, notified };

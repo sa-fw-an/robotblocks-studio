@@ -1,0 +1,62 @@
+import { expect, test } from 'vitest';
+import { loadBlockSpecs } from '../../ai/block-specs.ts';
+import { checkProject, SOUND_BLOCKS } from '../../ai/project-check.ts';
+import { readProject } from '../../ai/project-reader.ts';
+import { projectWith, startWithNote, TEST_SPECS } from './test-blocks.ts';
+
+function check(project: unknown): string[] {
+  return checkProject(TEST_SPECS, readProject(project) ?? []);
+}
+
+test('a start stack with a sounding note has no problems', () => {
+  expect(check(startWithNote('sol', 4))).toEqual([]);
+});
+
+test('no start block, and loose blocks under none, are problems', () => {
+  const problems = check(
+    projectWith(['f'], { f: { name: 'turtle.forward', slots: { steps: 100 } } }),
+  );
+
+  expect(problems).toEqual([
+    'There is no start block, so nothing plays when you press Play.',
+    'A stack starting with "forward" is not inside a start or action block, so it never runs.',
+  ]);
+});
+
+test('a note with nothing to sound, an empty slot and an unknown block are each found', () => {
+  const problems = check(
+    projectWith(['s'], {
+      s: { name: 'logic.start', inside: { do: 'n' } },
+      n: { name: 'music.note', slots: { value: '1/4' }, next: 'f' },
+      f: { name: 'turtle.forward', slots: { steps: null }, next: 'x' },
+      x: { name: 'robot.dance' },
+    }),
+  );
+
+  expect(problems).toEqual([
+    'A note block has no pitch or drum inside it, so it is silent.',
+    'The "forward" block has an empty slot.',
+    '"robot.dance" is not a block in this app.',
+  ]);
+});
+
+test('an action used but never made, and one made but never used, are found by name', () => {
+  const problems = check(
+    projectWith(['s', 'a'], {
+      s: { name: 'logic.start', inside: { do: 'd' } },
+      d: { name: 'logic.do', slots: { name: 'Chorus' } },
+      a: { name: 'logic.action', slots: { name: 'verse' } },
+    }),
+  );
+
+  expect(problems).toEqual([
+    'An action named "chorus" is used but never defined.',
+    'The action "verse" is defined but never used.',
+  ]);
+});
+
+test("every block the check counts as sounding is one of the app's blocks", () => {
+  const specs = loadBlockSpecs();
+
+  expect([...SOUND_BLOCKS].filter((name) => !specs.has(name))).toEqual([]);
+});

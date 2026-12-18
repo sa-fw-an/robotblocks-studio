@@ -18,9 +18,11 @@ export type ExporterDefinition = {
   name: string;
   // A full text key, like `export-midi.label`.
   label: string;
-  // Without the dot, like `mid`. The file is named after the project title.
+  // Without the dot, like `mid`.
   extension: string;
   mimeType: string;
+  /** The file's name without its extension. Without it the file is named after the project title. */
+  fileName?(project: Project, ctx: ExportCtx): string;
   /** Makes the file. Text is saved as UTF-8. Gives back `undefined` when there is nothing to save, after a notification says why. */
   run(project: Project, ctx: ExportCtx): Promise<Blob | Uint8Array | string | undefined>;
 };

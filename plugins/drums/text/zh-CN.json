@@ -1,25 +1,54 @@
 {
+  "title": "鼓",
+  "description": "和音符一起合拍演奏的鼓和音效。",
   "palettes": {
     "drum": "鼓"
   },
+  "templates": {
+    "set-drum": "设置鼓声",
+    "note-drum": "带鼓声的音符",
+    "map-pitch-to-drum": "把音高对应到鼓"
+  },
+  "errors": {
+    "unknownDrum": "没有叫“{name}”的鼓、音效或噪音。"
+  },
+  "picker": {
+    "drums": "鼓",
+    "bells": "铃",
+    "effects": "音效",
+    "animals": "动物",
+    "families": "声音种类",
+    "sounds": "声音"
+  },
   "sounds": {
     "kick": "大鼓",
+    "heavy-kick": "重低音大鼓",
     "snare": "军鼓",
+    "hard-snare": "硬军鼓",
+    "soft-snare": "轻军鼓",
+    "snare-roll": "军鼓滚奏",
     "tom": "通通鼓",
+    "high-tom": "高音通通鼓",
+    "mid-tom": "中音通通鼓",
+    "low-tom": "低音通通鼓",
     "floor-tom": "落地鼓",
     "bass-drum": "低音鼓",
     "cup-drum": "杯鼓",
     "darbuka-drum": "达布卡鼓",
     "taiko": "太鼓",
     "hi-hat": "踩镲",
-    "ride-bell": "骑铃",
+    "closed-hi-hat": "闭合踩镲",
+    "open-hi-hat": "开放踩镲",
+    "pedal-hi-hat": "踏板踩镲",
+    "ride-bell": "镲铃",
     "cow-bell": "牛铃",
+    "high-cow-bell": "高音牛铃",
     "triangle-bell": "三角铃",
     "finger-cymbals": "指钹",
     "chime": "风铃",
     "gong": "锣",
     "clang": "叮当声",
-    "crash": "撞击声",
+    "crash": "碎音镲",
     "bottle": "瓶子声",
     "clap": "拍手声",
     "slap": "拍打声",
@@ -35,25 +64,29 @@
     "label": "鼓",
     "slots": {
       "drum": "鼓"
-    }
+    },
+    "help": "演奏一个鼓声。放在音符里面时，它和音符一样长；单独放时，它按 1/4 音符演奏。"
   },
   "set-drum": {
     "label": "设置鼓声",
     "slots": {
       "drum": "鼓"
-    }
+    },
+    "help": "里面的每个音高都改为演奏这个鼓，节奏不变。"
   },
   "play-effect": {
     "label": "音效",
     "slots": {
       "effect": "效果"
-    }
+    },
+    "help": "演奏一个音效。放在音符里面时，它和音符一样长；单独放时，它按 1/4 音符演奏。"
   },
   "play-noise": {
     "label": "噪音",
     "slots": {
       "noise": "噪音"
     },
+    "help": "演奏白噪音、粉红噪音或棕色噪音。放在音符里面时，它和音符一样长；单独放时，它按 1/4 音符演奏。",
     "options": {
       "white-noise": "白噪音",
       "pink-noise": "粉红噪音",
@@ -65,6 +98,21 @@
     "slots": {
       "drum": "鼓",
       "volume": "音量"
-    }
+    },
+    "help": "从这里开始，这个鼓用这个音量演奏：0 是没有声音，100 是最响。其他鼓保持音符的音量。"
+  },
+  "fixed-drum": {
+    "label": "鼓",
+    "slots": {
+      "value": "鼓"
+    },
+    "help": "一个鼓或一个声音，比如大鼓。"
+  },
+  "map-pitch-to-drum": {
+    "label": "把音高对应到鼓",
+    "slots": {
+      "drum": "鼓"
+    },
+    "help": "从这里开始，里面的每个音高都改为演奏这个鼓，不管它出现在哪里，直到这组积木结束。"
   }
 }

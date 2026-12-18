@@ -2,11 +2,10 @@ import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import type { MusicKeyService } from '../music/services';
 import type { PianoKey } from './key-layout';
 
-// Even black keys are full touch targets; the keys scroll sideways on a narrow screen.
-const WHITE_WIDTH = 64;
-const WHITE_HEIGHT = 160;
-const BLACK_WIDTH = 44;
-const BLACK_HEIGHT = 100;
+// Widths in white keys: a black key is a little over two thirds of one, like on a piano. music-keyboard.css uses
+// the same share to keep a black key a full touch target on a phone.
+const BLACK_WIDTH = 0.66;
+const PERCENT = 100;
 
 type KeysProps = {
   keys: readonly PianoKey[];
@@ -17,71 +16,68 @@ type KeysProps = {
   releaseKey: (semitone: number) => void;
 };
 
-function widthOf(key: PianoKey): number {
-  return key.isBlack ? BLACK_WIDTH : WHITE_WIDTH;
-}
-
-// A held key takes the accent colour; white keys are the panel and black keys the text colour, so both themes work.
-function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
-  const color = key.isBlack ? 'var(--ui-text)' : 'var(--ui-panel)';
-  return {
-    position: 'absolute',
-    insetInlineStart: left,
-    top: 0,
-    width: widthOf(key),
-    height: key.isBlack ? BLACK_HEIGHT : WHITE_HEIGHT,
-    zIndex: key.isBlack ? 1 : 0,
-    padding: 0,
-    display: 'flex',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-    background: isHeld ? 'var(--ui-accent)' : color,
-    borderRadius: '0 0 var(--rbs-radius-control) var(--rbs-radius-control)',
-    fontSize: 12,
-    touchAction: 'none',
-  };
-}
+type PlacedKey = { key: PianoKey; left: number; width: number };
 
 // Each black key sits over the line after the white key before it. A black key with no white key just before it,
 // which only a tool block's own keys make, takes a place of its own.
-function placeKeys(keys: readonly PianoKey[]): { key: PianoKey; left: number }[] {
+function placeKeys(keys: readonly PianoKey[]): { placed: PlacedKey[]; total: number } {
   let nextLeft = 0;
-  return keys.map((key, index) => {
+  const placed = keys.map((key, index) => {
+    const width = key.isBlack ? BLACK_WIDTH : 1;
     const isAfterWhite = keys[index - 1]?.isBlack === false;
-    if (key.isBlack && isAfterWhite) return { key, left: nextLeft - BLACK_WIDTH / 2 };
+    if (key.isBlack && isAfterWhite) return { key, left: nextLeft - width / 2, width };
     const left = nextLeft;
-    nextLeft += widthOf(key);
-    return { key, left };
+    nextLeft += width;
+    return { key, left, width };
   });
+  return { placed, total: nextLeft };
+}
+
+// Places are shares of the whole row, so the keys stretch with the window.
+function keyPlace({ left, width }: PlacedKey, total: number): CSSProperties {
+  return {
+    insetInlineStart: `${String((left / total) * PERCENT)}%`,
+    width: `${String((width / total) * PERCENT)}%`,
+  };
+}
+
+// The CSS sets how narrow the row may get from the number of white keys in it.
+function rowStyle(
+  widthInWhiteKeys: number,
+): CSSProperties & Record<'--music-keyboard-white-keys', string> {
+  return { '--music-keyboard-white-keys': String(widthInWhiteKeys) };
 }
 
 /** The piano keys shown. Pressing plays a key and holds it until it is let go, for recording. */
 export function PianoKeys(props: KeysProps): ReactNode {
   const { keys, heldKeys, musicKey, pressKey, releaseKey } = props;
   if (keys.length === 0) return null;
-  const placed = placeKeys(keys);
-  const width = Math.max(...placed.map(({ key, left }) => left + widthOf(key)));
+  const { placed, total } = placeKeys(keys);
   const letGo = (semitone: number) => () => {
     releaseKey(semitone);
   };
   return (
-    <div role="group" aria-label={props.label} style={{ overflowX: 'auto', paddingBlockEnd: 4 }}>
-      <div style={{ position: 'relative', width, height: WHITE_HEIGHT }}>
-        {placed.map(({ key, left }) => (
+    <div role="group" aria-label={props.label} className="music-keyboard-piano">
+      <div className="music-keyboard-row" style={rowStyle(total)}>
+        {placed.map((place) => (
           <button
-            key={key.semitone}
+            key={place.key.semitone}
             type="button"
-            aria-label={musicKey.pitchWordsInProjectKey(key.semitone)}
-            aria-pressed={heldKeys.includes(key.semitone)}
-            style={keyStyle(key, heldKeys.includes(key.semitone), left)}
+            className="music-keyboard-key"
+            data-black={place.key.isBlack || undefined}
+            aria-label={musicKey.pitchWordsInProjectKey(place.key.semitone)}
+            aria-pressed={heldKeys.includes(place.key.semitone)}
+            style={keyPlace(place, total)}
             onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
               event.currentTarget.setPointerCapture(event.pointerId);
-              pressKey(key.semitone);
+              pressKey(place.key.semitone);
             }}
-            onPointerUp={letGo(key.semitone)}
-            onPointerCancel={letGo(key.semitone)}
+            onPointerUp={letGo(place.key.semitone)}
+            onPointerCancel={letGo(place.key.semitone)}
           >
-            {key.isBlack ? '' : musicKey.pitchWordsInProjectKey(key.semitone).split(' ')[0]}
+            {place.key.isBlack
+              ? ''
+              : musicKey.pitchWordsInProjectKey(place.key.semitone).split(' ')[0]}
           </button>
         ))}
       </div>

@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { chooseProjectAction, inWorkspace, openApp } from './app-page';
+import { openApp } from './app-page';
+import { chooseFromProjectMenu, projectMenu, projectMenuButton } from './project-menu-page';
+import { openSettings, openSettingsSection } from './settings-page';
+import { inWorkspace } from './workspace-page';
 
 // Each button in My Projects that opens a project, and what it does.
 const OPENING_BUTTONS = [
-  { name: 'Open Untitled', does: 'opening a project' },
+  { name: 'Open Untitled project', does: 'opening a project' },
   { name: 'New project', does: 'starting a new project' },
 ];
 
@@ -16,21 +19,33 @@ for (const size of SIZES) {
   test.describe(`${size.name}, ${size.width} × ${size.height}`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
 
-    test('there is no separate app menu: Settings holds New project, My projects, Save to a file and Plugins', async ({
+    test('there is no separate app menu: the project menu holds New, Open… and Save, and Settings holds Plugins', async ({
       page,
     }) => {
       await openApp(page);
 
-      await expect(page.getByRole('button', { name: 'Menu' })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveCount(0);
+      await projectMenuButton(page).click();
+      for (const action of ['New', 'Open…', 'Save']) {
+        await expect(
+          projectMenu(page)
+            .getByRole('button', { name: new RegExp(`^${action}`) })
+            .first(),
+        ).toBeVisible();
+      }
+      await page.keyboard.press('Escape');
       await page.getByRole('button', { name: 'Settings', exact: true }).click();
       const settings = page.getByRole('dialog', { name: 'Settings' });
-      for (const action of [
-        'New project',
-        'My projects…',
-        'Save to a file',
-        'Plugins and presets…',
-      ]) {
-        await expect(settings.getByRole('button', { name: action })).toBeVisible();
+      await expect(settings.getByRole('button', { name: 'Plugins', exact: true })).toBeVisible();
+    });
+
+    test('Settings no longer repeats the project menu', async ({ page }) => {
+      await openApp(page);
+
+      const settings = await openSettings(page);
+
+      for (const action of ['New project', 'My projects…', 'Save to a file', 'Export…']) {
+        await expect(settings.getByRole('button', { name: action, exact: true })).toHaveCount(0);
       }
     });
 
@@ -47,23 +62,57 @@ for (const size of SIZES) {
   });
 }
 
+test('Settings lists General, Look and size and Plugins, with no Project, and the open one is current', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const sections = page.getByRole('dialog', { name: 'Settings' }).getByRole('navigation');
+
+  await sections.getByRole('button', { name: 'Plugins', exact: true }).click();
+
+  for (const name of ['General', 'Look and size']) {
+    await expect(sections.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await expect(sections.getByRole('button', { name: 'Project', exact: true })).toHaveCount(0);
+  await expect(sections.getByRole('button', { name: 'Plugins', exact: true })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+});
+
+test('the server address shows its connection live, in a polite line', async ({ page }) => {
+  await openApp(page);
+  const settings = await openSettingsSection(page, 'General');
+  const address = settings.getByRole('textbox', { name: 'Server address' });
+  const status = settings.getByRole('status');
+
+  await expect(status).toHaveText('Working on your own.');
+  await expect(settings.getByRole('button', { name: 'Check' })).toHaveCount(0);
+  await address.fill('localhost');
+  await expect(status).toHaveText("That isn't a web address. It starts with http:// or https://.");
+  await address.fill('http://127.0.0.1:9');
+  await expect(status).toHaveText(/Lost connection, trying again/);
+  await expect(settings.getByRole('button', { name: /^Turn on/ })).toHaveCount(0);
+});
+
 for (const size of SIZES) {
-  test.describe(`${size.name}, My Projects inside Settings`, () => {
+  test.describe(`${size.name}, My Projects from the project menu`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
 
     for (const button of OPENING_BUTTONS) {
-      test(`${button.does} closes My Projects and Settings, and focus goes back to the Settings button`, async ({
+      test(`${button.does} closes My Projects, and focus goes back to the project title`, async ({
         page,
       }) => {
         await openApp(page);
-        await chooseProjectAction(page, 'My projects…');
+        await chooseFromProjectMenu(page, 'Open…');
         const myProjects = page.getByRole('dialog', { name: 'My projects' });
 
         await myProjects.getByRole('button', { name: button.name }).click();
 
         await expect(myProjects).toHaveCount(0);
-        await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
-        await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
+        await expect(projectMenu(page)).toHaveCount(0);
+        await expect(projectMenuButton(page)).toBeFocused();
       });
     }
   });

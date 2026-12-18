@@ -1,5 +1,48 @@
 {
+  "title": "Kakusqan",
+  "description": "Sapa tortugapa valorninkunapa kawsaq tablan, tempon qhipa kunkanpas hina, programa purishaqtin.",
   "status": {
-    "label": "kakusqan"
+    "label": "kakusqan",
+    "help": "Ñit’iy Kakusqan llamk’anata kicharinaykipaq: sapa tortugapa valorninkunapa kawsaq tablan programa purishaqtin. Ukhunpi ñit’iy bloquekunata churay, sapakama huk valorta hap’ispa, x utaq huk variable hina, columnakunata akllanaykipaq."
+  },
+  "nothingRunning": "Manam imapas purishanchu. Waqachiyta ñit’iy sapa tortugapa valorninkunata kaypi rikunaykipaq.",
+  "caption": "Programa purishaqtin sapa tortugapa valorninkuna",
+  "thread": "Tortuga",
+  "time": "Pacha (s)",
+  "yes": "arí",
+  "no": "manan",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Tupuna",
+      "key": "Kichanapaq",
+      "instrument": "Rawkana",
+      "volume": "Volumen",
+      "wholeNotesPlayed": "Waqachisqa hunt’asqa notakuna",
+      "beat": "P’ullpuqiy",
+      "bar": "Tupusqa",
+      "lastPitch": "Qhipa kunka"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Mayman"
+    }
+  },
+  "harmony": {
+    "label": "Armonía",
+    "consonant": "tupaq",
+    "dissonant": "mana tupaq",
+    "parallelFifths": "kuskan purispa pichqa kaqkuna",
+    "parallelOctaves": "kuskan purispa pusaq patakuna",
+    "hiddenFifths": "pakasqa pichqa kaqkuna",
+    "hiddenOctaves": "pakasqa pusaq patakuna"
+  },
+  "toolLine": "Purishaqtin valorkuna t’ikrakusqanta qhaway",
+  "play": "waqachiy",
+  "statusLine": {
+    "ready": "Waqachiyta ñit’iy valorkuna t’ikrakusqanta qhawanaykipaq.",
+    "running": "Purishan. Bloquekuna purishaqtin valorkunaqa musuqyanku.",
+    "noStart": "Manaraqmi imapas waqachiypi qallarinchu. Huk qallari bloqueta yapay, chaymanta waqachiyta ñit’iy."
   }
 }

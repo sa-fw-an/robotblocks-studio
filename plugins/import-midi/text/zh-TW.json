@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI 檔案",
+  "description": "讓「匯入音樂」讀取 MIDI 檔案（.mid 和 .midi）。",
+  "notMidi": "那個檔案不是 MIDI 檔案。",
+  "broken": "那個 MIDI 檔案壞了或被截斷了，所以讀不出來。",
+  "smpteTime": "那個 MIDI 檔案用影片的畫格來計算時間，而不是用拍子，所以不能當作音樂讀取。",
+  "severalSongs": "那個 MIDI 檔案裡有好幾首一首接一首的歌，沒辦法匯入。"
+}

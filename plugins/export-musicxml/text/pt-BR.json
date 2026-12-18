@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Exportar MusicXML",
+  "description": "Salva a música que um projeto toca como MusicXML, que programas de partitura como o MuseScore abrem como partitura.",
+  "label": "Partitura MusicXML",
+  "save-musicxml": {
+    "label": "salvar como MusicXML",
+    "slots": {
+      "file": "arquivo"
+    },
+    "help": "Salva como arquivo MusicXML a música que esta execução tocou até agora."
+  }
+}

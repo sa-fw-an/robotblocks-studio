@@ -1,13 +1,13 @@
 # pitch-staircase plugin
 
-The Pitch Staircase: a staircase of frequencies made by ratios, to hear as a scale or a chord and
+The Pitch staircase: a staircase of frequencies made by ratios, to hear as a scale or a chord and
 keep as an action. Its block is `pitchstaircase`.
 
 ## Blocks
 
 | Palette               | Blocks                                                                       |
 | --------------------- | ---------------------------------------------------------------------------- |
-| Tools (`tools.tools`) | `pitch-staircase` (Start, trigger `tool`): a click opens the Pitch Staircase |
+| Tools (`tools.tools`) | `pitch-staircase` (Start, trigger `tool`): a click opens the Pitch staircase |
 
 The palette shows it holding sol 3. Each `music.pitch` or `music.hertz` block inside
 gives one stair. Without one there is a single stair at sol 3.
@@ -25,8 +25,14 @@ gives one stair. Without one there is a single stair at sol 3.
 - **Play** beside a stair plays it. **Play chord** plays every stair together; **Play up and
   down** plays from the lowest stair to the highest and back. Each sound lasts one beat at the
   project's tempo (`music.tempo`), as a `sound` preview booked on the sound clock.
-- **Undo** takes back the last stair added; **Clear** takes back every stair added. The stairs
-  from blocks stay.
+- **Undo** takes back the last stair added; it sits after Save as action, as in other tools with
+  their own Undo. **Clear**, in the ⋯ menu, takes back every stair added. The stairs from blocks
+  stay.
+- The window follows the tool recipe: **Play up and down** is the main action, first, then
+  **Play chord**, **Save as action** and **Undo**; a play action turns into Stop while it plays. The ratio
+  boxes sit above the stairs, and the stairs share all the height the window has, in the pitch
+  blocks' colour. The status line says how many stairs there are and what a click adds, that
+  a stair was refused, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales.
 - The tool window keeps the stairs added in this browser for its tool block
   (`toolWindow.saveWork`, one staircase for each tool block in each project, the newest 20;
   `saved-stairs.ts`).
@@ -44,7 +50,7 @@ gives one stair. Without one there is a single stair at sol 3.
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell and name pitches.
 - `sound`: plays the stairs, with `playPreview`.
 - `logic`: the action it writes.

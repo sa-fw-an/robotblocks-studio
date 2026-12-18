@@ -1,0 +1,8 @@
+{
+  "title": "MusicXML archiwunaka",
+  "description": "Música apkatañax MusicXML partitura archiwunak (.musicxml, .xml, ukat ch'ukuntat .mxl) liyiñap jayti.",
+  "notXml": "Uka archiwux janiw MusicXML archiwükiti: janiw XML ukäkiti, jan ukax q'añuchatawa.",
+  "notMusicXml": "Uka XML archiwux janiw MusicXML partitürakiti.",
+  "brokenMxl": "Uka ch'ukuntat MusicXML archiwux (.mxl) q'añuchatawa, jan ukax janiw kuna partituras katkiti.",
+  "tooLong": "Uka músicax sinti jaya pachaw waqaspa: kutt'ayañanakapa jan ukax D.C., D.S. jaltawinakapax sinti walja kutiw muyu. Archiwux q'añuchatäspawa."
+}

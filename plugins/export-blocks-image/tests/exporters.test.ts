@@ -86,3 +86,10 @@ test('the PNG exporter draws that picture on a canvas twice its size and saves i
   expect(drawn).toEqual([[0, 0, 80, 60]]);
   expect(file instanceof Blob && file.type).toBe('image/png');
 });
+
+test('Alt+B saves the picture of the blocks with the SVG exporter', () => {
+  const shortcut = contents.shortcuts?.find((each) => each.keys === 'Alt+B');
+  const exporter = shortcut !== undefined && 'exporter' in shortcut ? shortcut.exporter : undefined;
+
+  expect(contents.exporters?.find((each) => each.name === exporter)?.extension).toBe('svg');
+});

@@ -1,0 +1,47 @@
+{
+  "title": "Joajuha web",
+  "description": "Oipe’a ambue tembiapo joajuha rupive, ohupyty peteĩ papapy pe kuatiarogue oipe’akuégui ko app, ha ombou jey chupe tembiapo rembiapokue.",
+  "palettes": {
+    "links": "Joajuha"
+  },
+  "return-to-url": {
+    "label": "ejevy URL-pe",
+    "slots": {
+      "value": "mba’ekuaa"
+    },
+    "help": "Ombou peteĩ mba’ekuaa kuatiarogue oipe’akuépe ko app, pe kundaharape ijoajuha ome’ẽva outurl ramo."
+  },
+  "link-input": {
+    "label": "joajuha moinge",
+    "help": "Ome’ẽ papapy kuatiarogue oipe’akuégui ko app, pe kundaharape ijoajuha ome’ẽvagui inurl ramo."
+  },
+  "open-project": {
+    "label": "embojuruja tembiapo",
+    "slots": {
+      "address": "kundaharape"
+    },
+    "help": "Oipe’a ko app tembiapo peteĩ tendayke pyahúpe, /?id=rain-song&run=true ramo."
+  },
+  "open-palette": {
+    "label": "embojuruja paleta",
+    "slots": {
+      "palette": "paleta"
+    },
+    "help": "Oipe’a peteĩ bloque paleta panel ykére héra rupive, rhythm térã flow ramo."
+  },
+  "errors": {
+    "noReturnAddress": "Ko app ndojeipe’áiri joajuha ohupytýva tembiapokue (outurl) ko tendápe.",
+    "noLinkInput": "Ko app ndojeipe’áiri joajuha ome’ẽva papapy (inurl).",
+    "otherSite": "Ko app kuatiarogue añoite ikatu ojeipe’a. Eñeha’ã peteĩ kundaharape /?id=rain-song ramo.",
+    "unknownPalette": "Ndaipóri ápe paleta hérava {name}. Eñeha’ã peteĩ téra rhythm térã flow ramo."
+  },
+  "problems": {
+    "inputUnread": "Ndaikatúi ojelee joajuha papapy. Tembiapo ojeipe’a hese’ỹre.",
+    "returnFailed": "Ndaikatúi ojeguerojey tembiapokue. Kuatiarogue oipe’akuéva ko app ndombohováiri.",
+    "tabBlocked": "Kundahára ojoko peteĩ tendayke pyahu. Ejopy Embojuruja eipe’a hag̃ua tembiapo."
+  },
+  "done": {
+    "returned": "Tembiapokue oñembou jey."
+  },
+  "open": "Embojuruja"
+}

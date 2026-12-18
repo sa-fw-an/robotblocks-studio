@@ -121,7 +121,7 @@ pnpm test:e2e                                       # all of them
 pnpm exec playwright test apps/studio/e2e/my.test.ts  # one file
 ```
 
-Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `openExample`, `pickPreset`). Find things by role and name, the way a screen reader does:
+Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `pickPreset`) and `apps/studio/e2e/open-project-page.ts` (`openExample`). Each `*-page.ts` file there holds the helpers for one part of the app. Find things by role and name, the way a screen reader does:
 
 ```ts
 await page.getByRole('button', { name: 'Play' }).click();

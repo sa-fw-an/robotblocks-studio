@@ -1,6 +1,20 @@
 {
   "title": "Câmera",
+  "description": "Blocos que tiram fotos com a câmera para mostrar no palco. O vídeo fica neste aparelho.",
+  "refused": "A câmera está desligada, então as fotos da câmera ficam vazias. Permita a câmera no navegador para usá-las.",
   "palettes": {
     "camera": "Câmera"
+  },
+  "camera": {
+    "label": "câmera",
+    "help": "Uma foto do que a câmera vê agora, para os blocos mostrar e avatar. O navegador pede a câmera uma vez quando você aperta Executar."
+  },
+  "video": {
+    "label": "vídeo",
+    "help": "Uma foto nova da câmera cada vez que roda. Mostre dentro de um laço para sempre para ver vídeo em movimento."
+  },
+  "stop-camera": {
+    "label": "parar câmera",
+    "help": "Solta a câmera, e a luz dela apaga. Parar também faz isso."
   }
 }

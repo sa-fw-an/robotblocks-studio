@@ -1,12 +1,11 @@
 {
-  "title": "Lego Scanner",
+  "title": "LEGO scanner",
   "description": "Turn a photo of coloured bricks into notes, hear them, and keep them as an action.",
   "lego-scanner": {
     "label": "lego scanner",
-    "help": "Click to open the Lego Scanner. Take or choose a photo of coloured bricks on a plain background: each brick becomes a note."
+    "help": "Click to open the LEGO scanner. Take or choose a photo of coloured bricks on a plain background: each brick becomes a note."
   },
   "choosePicture": "Choose a picture",
-  "takePhoto": "Take a photo",
   "columns": "Columns",
   "play": "Play",
   "stop": "Stop",
@@ -22,9 +21,26 @@
   "scanned": "The picture is scanned: each brick is a note. Click a cell to fix it.",
   "notAPicture": "That file is not a picture this browser can read.",
   "cameraRefused": "No photo: the camera was not allowed, or there is no camera.",
-  "saved": "The notes are saved as an action.",
+  "saved": "Made the LEGO scanner action. Undo takes it back.",
   "actionName": "bricks",
   "steps": {
     "save": "Save the scanned notes as an action"
-  }
+  },
+  "toolLine": "Read a photo of bricks as notes",
+  "more": "More actions",
+  "clear": "Clear",
+  "pickBackground": "Pick the background",
+  "backgroundPicked": "Background picked. The picture is scanned again with that colour as the background.",
+  "liveCamera": "Live camera",
+  "capture": "Capture",
+  "livePicture": "The camera's live picture",
+  "asking": "Asking for the camera…",
+  "live": "The camera is live: the grid reads it twice a second. Press Capture to keep this picture.",
+  "captured": "Picture captured. Click a cell to fix it.",
+  "zoom": "Zoom",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "Save as .png file",
+  "downloaded": "The grid is saved as a PNG picture."
 }

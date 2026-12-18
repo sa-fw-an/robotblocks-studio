@@ -39,7 +39,7 @@ test('the typed code is not read while typing goes on', async () => {
     vi.advanceTimersByTime(300);
   });
 
-  expect(screen.getByRole('status').textContent).toBe('');
+  expect(screen.getByRole('status').textContent).toBe('Edit the code, then press Make blocks.');
 });
 
 test('code that reads cleanly shows no problem', async () => {
@@ -49,5 +49,5 @@ test('code that reads cleanly shows no problem', async () => {
     vi.advanceTimersByTime(600);
   });
 
-  expect(screen.getByRole('status').textContent).toBe('');
+  expect(screen.getByRole('status').textContent).toBe('Edit the code, then press Make blocks.');
 });

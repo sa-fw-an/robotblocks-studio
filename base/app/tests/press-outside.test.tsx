@@ -39,3 +39,19 @@ test('a press outside calls the newest close', () => {
 
   expect(newestClose).toHaveBeenCalledOnce();
 });
+
+test('a press on an open dropdown list does not close the panel that holds the dropdown', () => {
+  const inside = { current: null };
+  const close = vi.fn();
+  renderHook(() => {
+    useCloseOnPressOutside(inside, close);
+  });
+  const list = document.createElement('div');
+  list.className = 'rbs-dropdown-list';
+  document.body.append(list);
+
+  fireEvent.pointerDown(list);
+
+  expect(close).not.toHaveBeenCalled();
+  list.remove();
+});

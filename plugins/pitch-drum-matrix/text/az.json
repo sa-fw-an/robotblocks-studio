@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Səs-təbil matrisi",
+  "description": "Hər səsin hansı təbili çaldığını seç, dinlə və blok kimi saxla.",
+  "templates": {
+    "pitch-drum-matrix": "səs-təbil matrisi"
+  },
+  "pitch-drum-matrix": {
+    "label": "səs-təbil matrisi",
+    "help": "Səs-təbil matrisini açmaq üçün kliklə. İçindəki səs blokları onun sətirləri, təbil blokları isə sütunlarıdır."
+  },
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "makeBlocks": "Blok yarat",
+  "clear": "Təmizlə",
+  "pitch": "Səsin yüksəkliyi",
+  "steps": {
+    "makeDrums": "Səs-təbil blokları yarat"
+  },
+  "drums": {
+    "kick": "pedallı təbil",
+    "snare": "kiçik təbil",
+    "tom": "tom təbili",
+    "floor-tom": "yerüstü tom təbili",
+    "bass-drum": "bas təbili",
+    "cup-drum": "qədəhşəkilli təbil",
+    "darbuka-drum": "darbuka təbili",
+    "taiko": "tayko",
+    "hi-hat": "pedallı qoşa zil",
+    "ride-bell": "zil göbəyinin səsi",
+    "cow-bell": "inək zınqırovu",
+    "triangle-bell": "üçbucaq zəng",
+    "finger-cymbals": "barmaq zilləri",
+    "chime": "zəng səsi",
+    "gong": "qonq",
+    "clang": "cingilti",
+    "crash": "gurultu",
+    "bottle": "şüşə butulka",
+    "clap": "əl çalma",
+    "slap": "şillə",
+    "splash": "su şappıltısı",
+    "bubbles": "qabarcıqlar",
+    "raindrop": "yağış damcısı",
+    "cat": "pişik",
+    "cricket": "cırcırama",
+    "dog": "it",
+    "duck": "ördək"
+  },
+  "toolDescription": "Notaları və təbilləri bir torda qarışdır",
+  "more": "Başqa əməliyyatlar",
+  "emptyStatus": "Səsə təbil vermək üçün xanaya bas",
+  "pairStatus": "{pitch} {drum} çalır",
+  "playingStatus": "{pitch} çalınır",
+  "made": "Səs-təbil blokları yaradıldı. Geri al onları geri qaytarır."
+}

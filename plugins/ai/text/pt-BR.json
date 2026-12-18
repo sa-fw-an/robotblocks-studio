@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Perguntar",
+  "description": "Pergunte a uma IA sobre o seu projeto: uma dica quando o programa dá errado, uma melodia feita a partir de algumas palavras, ou uma conversa sobre o que você fez. Precisa do servidor compartilhado com a parte de IA configurada.",
+  "tools": {
+    "ask": "Perguntar",
+    "askLine": "Respostas sobre este projeto"
+  },
+  "modes": {
+    "label": "O que Perguntar faz",
+    "helper": "Ajudante",
+    "tune": "Criador de melodias",
+    "reflection": "Reflexão"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Me dê uma dica",
+      "explain": "Explique meu projeto",
+      "fix": "Conserte"
+    },
+    "tune": {
+      "happy": "Faça uma melodia alegre"
+    }
+  },
+  "debugger": {
+    "label": "depurador de IA",
+    "help": "Clique para abrir Perguntar como Ajudante: converse sobre o seu programa, receba uma dica quando der errado, ou peça para ele fazer ou mudar um projeto inteiro."
+  },
+  "tune-maker": {
+    "label": "criador de melodias com IA",
+    "help": "Clique para abrir Perguntar como Criador de melodias: converse sobre a melodia que você quer, mude com poucas palavras e adicione como blocos."
+  },
+  "reflection": {
+    "label": "reflexão com IA",
+    "help": "Clique para abrir Perguntar para uma Reflexão: depois de fazer um projeto, converse com um mentor sobre ele e receba um resumo do que você aprendeu."
+  },
+  "debug": {
+    "question": "Faça uma pergunta, ou diga o que fazer ou mudar",
+    "example": "Por que a minha melodia não toca?",
+    "log": "A sua conversa com o Ajudante",
+    "intro": "Pergunte sobre seu projeto ou diga o que fazer ou mudar.",
+    "made": "Aqui está um programa.",
+    "codeLabel": "O programa como código",
+    "showCode": "Mostrar o código",
+    "cantRead": "O app ainda não consegue ler este programa: {problem} Peça para eu consertar.",
+    "playing": "O programa está no seu projeto e tocando. Um Desfazer tira ele de volta.",
+    "notPlaying": "O programa está no seu projeto, mas nada começa ao Executar. Um Desfazer tira ele de volta.",
+    "makeChange": "Fazer esta mudança",
+    "makeChangeWords": "Sim, por favor, faça essa mudança no meu projeto."
+  },
+  "tune": {
+    "wish": "Que melodia eu devo fazer?",
+    "example": "uma melodia alegre em C",
+    "made": "Aqui está a sua melodia.",
+    "abc": "A melodia em notação ABC",
+    "added": "A melodia foi adicionada como sequências iniciar. Um Desfazer tira ela de volta.",
+    "noReader": "Não dá para ler a melodia: o plugin Arquivos ABC está desligado.",
+    "noNotes": "A melodia não tem notas para adicionar. Tente fazer outra.",
+    "log": "A sua conversa com o Criador de melodias",
+    "intro": "Diga que melodia você quer, e eu faço com blocos.",
+    "showAbc": "Mostrar o ABC",
+    "play": "Tocar a melodia",
+    "stop": "Parar"
+  },
+  "reflect": {
+    "intro": "Fale sobre o que você fez e depois resuma o que aprendeu.",
+    "start": "Começar a conversa",
+    "talk": "A sua conversa com o mentor",
+    "mentor": "Mentor",
+    "answer": "A sua resposta",
+    "sumUp": "Resumir agora",
+    "summary": "Resumo",
+    "mentors": {
+      "guide": "Guia",
+      "music": "Música",
+      "code": "Código"
+    },
+    "floor": {
+      "0": "De que parte do seu projeto você mais gosta?",
+      "1": "O que você mudaria se tivesse mais tempo?",
+      "2": "O que você tentou primeiro?"
+    },
+    "closing": "Obrigado por falar sobre o seu trabalho.",
+    "closingNext": "Obrigado por falar sobre o seu trabalho. Da próxima vez, você quer: {nextStep}"
+  },
+  "status": {
+    "checking": "Verificando o servidor…",
+    "asking": "Pensando…",
+    "stillWorking": "Ainda estou trabalhando nisso. Uma resposta longa pode levar alguns minutos."
+  },
+  "problems": {
+    "noAnswer": "O servidor não respondeu. Veja se ele está ligado e tente de novo.",
+    "tooMany": "Foram muitas perguntas. Espere um minuto e pergunte de novo.",
+    "badRequest": "A pergunta estava longa demais ou vazia. Deixe mais curta e tente de novo.",
+    "badKey": "A IA não está configurada direito: a chave do servidor está errada. Pergunte para a pessoa que cuida do servidor.",
+    "modelNotFound": "A IA não está configurada direito: o servidor indica um modelo que não existe. Pergunte para a pessoa que cuida do servidor.",
+    "providerBusy": "A IA está ocupada agora. Espere um minuto e pergunte de novo.",
+    "refused": "A IA não aceitou a pergunta. Tente perguntar com outras palavras.",
+    "providerDown": "A IA não está respondendo agora. Tente de novo mais tarde.",
+    "badAnswer": "Não foi possível ler a resposta da IA. Tente de novo.",
+    "tooLong": "A IA ficou sem espaço antes de terminar a resposta. Peça para a pessoa que cuida do servidor escolher um modelo que não pensa antes, ou configurar AI_REASONING_EFFORT.",
+    "noCredit": "A conta da IA ficou sem crédito, então tentar de novo não vai adiantar. Peça para a pessoa que cuida do servidor verificar a conta da IA.",
+    "tooManyToday": "Você perguntou bastante hoje. Volte amanhã para perguntar mais.",
+    "allUsedToday": "Perguntar já respondeu tudo o que pode para todo mundo hoje. Tente de novo amanhã."
+  },
+  "chat": {
+    "newChat": "Nova conversa",
+    "send": "Enviar",
+    "you": "Você",
+    "ai": "IA",
+    "put": "Colocar no meu projeto",
+    "starters": "Começos rápidos",
+    "note": "Tudo o que Perguntar coloca é um passo só. Desfazer tira de volta.",
+    "save": "Salvar a conversa",
+    "showBlocks": "Mostrar estes blocos no espaço de trabalho",
+    "learnMore": "Saiba mais"
+  },
+  "put": {
+    "where": "Onde isso deve ficar?",
+    "replace": "Substituir a minha sequência",
+    "add": "Adicionar como nova sequência",
+    "cancel": "Cancelar",
+    "done": "Está no seu projeto. Desfazer tira de volta."
+  }
+}

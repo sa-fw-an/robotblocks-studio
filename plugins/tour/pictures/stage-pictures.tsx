@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { HolderStack, OneBlock, StartStack } from './block-pictures';
-import { StageCard } from './window-parts';
+import { StartStack } from './block-pictures';
+import { CardHeaderPicture, PictureButton, word } from './window-parts';
 import type { Find } from './window-parts';
 
 // Pictures of the stage. They show the middle of the stage, in stage units, with y going up.
@@ -16,7 +16,7 @@ const TURTLE_WIDTH = 40;
 const TURTLE_HEIGHT = 50;
 const GRID_STEP = 50;
 
-type Mark = 'none' | 'line' | 'wrap' | 'grid';
+type Mark = 'none' | 'line' | 'wrap';
 
 function Turtle(props: { picture: string | undefined; x: number; y: number; heading: number }) {
   if (props.picture === undefined) return null;
@@ -41,7 +41,7 @@ function gridLines(): string {
   return lines.join(' ');
 }
 
-// What the program drew: a line forward, a line that goes off one edge and comes back on the other, or a grid.
+// What the program drew: a line forward, or a line that goes off one edge and comes back on the other.
 function Drawing({ mark }: { mark: Mark }): ReactNode {
   if (mark === 'line')
     return <path d="M 0 0 V -100" className="tour-ink tour-draw" pathLength={1} />;
@@ -54,7 +54,6 @@ function Drawing({ mark }: { mark: Mark }): ReactNode {
       />
     );
   }
-  if (mark === 'grid') return <path d={gridLines()} className="tour-grid" />;
   return null;
 }
 
@@ -63,20 +62,58 @@ const TURTLE_PLACES: Record<Mark, { x: number; y: number; heading: number }> = {
   none: { x: 0, y: 0, heading: 0 },
   line: { x: 0, y: 100, heading: 90 },
   wrap: { x: -91, y: 68, heading: 72 },
-  grid: { x: 0, y: 0, heading: 0 },
 };
 
-/** The stage card with the middle of the stage in it: what the program drew and the turtle. */
+type StageButton = 'grid' | 'wrap' | 'clear' | 'minimize' | 'maximize';
+
+/** The stage window: its header with the stage's Grid, Wrap and Clear, then minimize and maximize, and what the
+    stage shows below. The buttons a slide is about are lit. */
+function StageCard(props: {
+  find: Find;
+  lit: StageButton[];
+  background: string | undefined;
+  children: ReactNode;
+}): ReactNode {
+  const { find, lit } = props;
+  return (
+    <div className="tour-stage">
+      <CardHeaderPicture icon="stage" title={word(find, 'stage')}>
+        <PictureButton find={find} icon="grid" words="grid" isLit={lit.includes('grid')} />
+        <PictureButton find={find} icon="wrapEdges" words="wrap" isLit={lit.includes('wrap')} />
+        <PictureButton find={find} icon="eraser" words="clear" isLit={lit.includes('clear')} />
+        <PictureButton
+          find={find}
+          icon="minimize"
+          words="minimizeStage"
+          isLit={lit.includes('minimize')}
+        />
+        <PictureButton
+          find={find}
+          icon="maximize"
+          words="maximizeStage"
+          isLit={lit.includes('maximize')}
+        />
+      </CardHeaderPicture>
+      <div className="tour-stage-view" style={{ background: props.background }}>
+        {props.children}
+      </div>
+    </div>
+  );
+}
+
+/** The stage card with the middle of the stage in it: the grid if shown, what the program drew, and the turtle. */
 export function StageWithTurtle(props: {
   find: Find;
   look: StageLook;
   mark: Mark;
-  lit?: 'fullScreen' | 'hideStage';
+  hasGrid?: boolean;
+  lit?: StageButton[];
 }): ReactNode {
   const viewBox = `${-SHOWN_WIDTH / 2} ${-SHOWN_HEIGHT / 2} ${SHOWN_WIDTH} ${SHOWN_HEIGHT}`;
   return (
-    <StageCard find={props.find} lit={props.lit} background={props.look.background}>
+    <StageCard find={props.find} lit={props.lit ?? []} background={props.look.background}>
       <svg viewBox={viewBox} aria-hidden="true" focusable="false">
+        {props.hasGrid === true && <path d={gridLines()} className="tour-grid" />}
         <Drawing mark={props.mark} />
         <Turtle picture={props.look.turtlePicture} {...TURTLE_PLACES[props.mark]} />
       </svg>
@@ -86,34 +123,28 @@ export function StageWithTurtle(props: {
 
 type BlockStageProps = { find: Find; look: StageLook };
 
-/** The wrap block, and a line that goes off one edge of the stage and comes back on the other. */
-export function WrapAndStage({ find, look }: BlockStageProps): ReactNode {
+/** The stage with minimize and maximize lit, and its chip in the tray, where minimize puts it. */
+export function StageAndTray({ find, look }: BlockStageProps): ReactNode {
   return (
     <div className="tour-row">
-      <HolderStack find={find} words={find('pictureWords.wrap')} value={find('pictureWords.on')} />
-      <StageWithTurtle find={find} look={look} mark="wrap" />
+      <StageWithTurtle find={find} look={look} mark="none" lit={['minimize', 'maximize']} />
+      <div className="rbs-tray tour-tray">
+        <button type="button" className="rbs-tray-chip">
+          <span
+            className="rbs-tray-thumbnail tour-tray-thumbnail"
+            style={{ background: look.background }}
+          />
+          <span className="rbs-tray-name">{word(find, 'stage')}</span>
+        </button>
+      </div>
     </div>
   );
 }
 
-/** The show grid block, and the grid it draws behind the drawing. */
-export function GridAndStage({ find, look }: BlockStageProps): ReactNode {
-  const words = find('pictureWords.showGrid');
+/** The stage with Grid, Wrap and Clear lit, a grid behind the drawing and a line that wrapped round its edges. */
+export function StageButtons({ find, look }: BlockStageProps): ReactNode {
   return (
-    <div className="tour-row">
-      <OneBlock words={words} colorName="stage.stage" value={find('pictureWords.cartesian')} />
-      <StageWithTurtle find={find} look={look} mark="grid" />
-    </div>
-  );
-}
-
-/** The clear block, and the stage with nothing drawn and the turtle back home. */
-export function ClearAndStage({ find, look }: BlockStageProps): ReactNode {
-  return (
-    <div className="tour-row">
-      <OneBlock words={find('pictureWords.clear')} colorName="turtle.graphics" />
-      <StageWithTurtle find={find} look={look} mark="none" />
-    </div>
+    <StageWithTurtle find={find} look={look} mark="wrap" hasGrid lit={['grid', 'wrap', 'clear']} />
   );
 }
 

@@ -1,104 +1,153 @@
 {
   "title": "Ensemble",
+  "description": "Schildkröten, die voneinander wissen: Namen, wo jede ist und Blöcke als eine andere Schildkröte ausführen.",
   "palettes": {
     "ensemble": "Ensemble"
   },
+  "errors": {
+    "noThread": "Es gibt keine Schildkröte namens '{name}'.",
+    "noThreadNumber": "Es gibt keine Schildkröte mit der Nummer {number}.",
+    "threadRunning": "Die Schildkröte '{name}' läuft schon.",
+    "needsTurtle": "Dieser Block braucht das Plugin Schildkröte. Schalte es in den Einstellungen ein.",
+    "needsData": "Dieser Block braucht das Plugin Daten. Schalte es in den Einstellungen ein.",
+    "needsMusic": "Dieser Block braucht das Plugin Musik. Schalte es in den Einstellungen ein.",
+    "notRunning": "Die Schildkröte '{name}' läuft gerade nicht."
+  },
   "name": {
-    "label": "Name der Schildkröte"
+    "label": "Name der Schildkröte",
+    "help": "Gibt den Namen dieser Schildkröte zurück: den Namen auf ihrem Starten-Block."
   },
   "set-name": {
-    "label": "Namen festlegen",
+    "label": "Namen setzen",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt dieser Schildkröte einen neuen Namen, bis das Programm anhält."
   },
   "thread-count": {
-    "label": "Anzahl der Schildkröten"
+    "label": "Anzahl der Schildkröten",
+    "help": "Gibt zurück, wie viele Schildkröten es gibt: eine für jeden Starten-Block."
   },
   "nth-thread": {
-    "label": "n-ter Schildkrötenname",
+    "label": "Name der n-ten Schildkröte",
     "slots": {
       "number": "Zahl"
-    }
+    },
+    "help": "Gibt den Namen der Schildkröte mit dieser Nummer zurück. Die Starten-Blöcke werden von 1 an gezählt."
   },
   "thread-exists": {
     "label": "Schildkröte gefunden",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Ja, wenn es eine Schildkröte mit diesem Namen gibt."
   },
   "as-thread": {
-    "label": "Schildkröte setzen",
+    "label": "als Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Die Schildkröte mit diesem Namen führt die Blöcke darin aus. Danach macht diese Schildkröte weiter."
   },
   "new-thread": {
     "label": "neue Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Macht einen neuen Starten-Block mit diesem Namen und startet ihn. Wenn der Name schon vergeben ist, überträgt er stattdessen den Namen."
   },
   "start-thread": {
-    "label": "Starte die Schildkröte",
+    "label": "Schildkröte starten",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Startet den Starten-Block der Schildkröte mit diesem Namen."
   },
   "stop-thread": {
-    "label": "Hakte die Schildkröte an",
+    "label": "Schildkröte anhalten",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Hält die Schildkröte mit diesem Namen an."
   },
   "sync": {
-    "label": "Schildkrötensynchronisation",
+    "label": "Schildkröte abgleichen",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Wartet, bis diese Schildkröte die Schildkröte mit diesem Namen eingeholt hat, damit sie im gleichen Takt bleiben."
   },
   "thread-x": {
-    "label": "Schildkröten-x",
+    "label": "x der Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt das x der Schildkröte mit diesem Namen zurück."
   },
   "thread-y": {
-    "label": "Schildkröten-y",
+    "label": "y der Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt das y der Schildkröte mit diesem Namen zurück."
   },
   "thread-heading": {
-    "label": "Schildkrötenüberschrift",
+    "label": "Richtung der Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt zurück, in welche Richtung die Schildkröte mit diesem Namen schaut."
   },
   "thread-color": {
-    "label": "Schildkrötenfarbe",
+    "label": "Farbe der Schildkröte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt die Stiftfarbe der Schildkröte mit diesem Namen zurück."
   },
   "set-thread-xy": {
+    "label": "Schildkröte xy setzen",
     "slots": {
       "name": "Name",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bewegt die Schildkröte mit diesem Namen zu x und y. Sie zeichnet eine Linie, wenn ihr Stift unten ist."
   },
   "set-thread-color": {
-    "label": "Stellen Sie die Schildkrötenfarbe ein",
+    "label": "Farbe der Schildkröte setzen",
     "slots": {
       "color": "Farbe"
-    }
+    },
+    "help": "Ändert die Farbe vom Panzer dieser Schildkröte."
   },
   "thread-heap": {
-    "label": "Schildkröten-Index-Haufen",
+    "label": "Stapeleintrag der Schildkröte",
     "slots": {
       "name": "Name",
-      "index": "Index"
-    }
+      "index": "Stelle"
+    },
+    "help": "Gibt den Wert an dieser Stelle im Stapel der Schildkröte mit diesem Namen zurück, von 1 an gezählt."
+  },
+  "thread-pitch": {
+    "label": "Tonhöhennummer der Schildkröte",
+    "slots": {
+      "name": "Name"
+    },
+    "help": "Gibt die letzte Tonhöhe, die die Schildkröte mit diesem Namen gespielt hat, als Tonhöhennummer zurück."
+  },
+  "thread-notes-played": {
+    "label": "gespielte Noten der Schildkröte",
+    "slots": {
+      "name": "Name"
+    },
+    "help": "Gibt zurück, wie viele ganze Noten die Schildkröte mit diesem Namen bis jetzt gespielt hat."
+  },
+  "thread-note-value": {
+    "label": "Notenwert der Schildkröte",
+    "slots": {
+      "name": "Name"
+    },
+    "help": "Gibt den Wert der Note zurück, die die Schildkröte mit diesem Namen gerade spielt, oder ihrer letzten Note."
   }
 }

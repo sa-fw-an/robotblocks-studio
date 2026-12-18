@@ -57,6 +57,16 @@ test('a failed block shows a red outline and its plugin message, read as its des
   expect(descriptionOf(step())).toBe('That is too far.');
 });
 
+test("a failed block's outline takes the theme's error colour", async () => {
+  const mounted = await mountEditor(project);
+
+  act(() => {
+    mounted.run.send('run.blockFailed', { block: 'a1', code: 'tooFar', params: {} });
+  });
+
+  expect(step().querySelector('path')?.style.stroke).toBe('var(--ui-error)');
+});
+
 test('a new error is said out loud through the one announcer, as assertive', async () => {
   const mounted = await mountEditor(project);
 

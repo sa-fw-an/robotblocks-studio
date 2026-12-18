@@ -1,0 +1,47 @@
+{
+  "title": "웹 링크",
+  "description": "링크로 다른 프로젝트를 열고, 앱을 연 페이지에서 수를 받아 결과를 돌려보냅니다.",
+  "palettes": {
+    "links": "링크"
+  },
+  "return-to-url": {
+    "label": "URL로 돌려주기",
+    "slots": {
+      "value": "값"
+    },
+    "help": "이 앱을 연 페이지에, 그 링크가 outurl로 준 주소로 값을 보냅니다."
+  },
+  "link-input": {
+    "label": "링크 입력",
+    "help": "이 앱을 연 페이지에서, 그 링크가 inurl로 준 주소의 수를 줍니다."
+  },
+  "open-project": {
+    "label": "프로젝트 열기",
+    "slots": {
+      "address": "주소"
+    },
+    "help": "이 앱의 프로젝트를 새 탭에서 엽니다. 예: /?id=rain-song&run=true"
+  },
+  "open-palette": {
+    "label": "팔레트 열기",
+    "slots": {
+      "palette": "팔레트"
+    },
+    "help": "옆 패널에서 블록 팔레트를 이름으로 엽니다. 예: rhythm, flow"
+  },
+  "errors": {
+    "noReturnAddress": "이 앱은 이 사이트에서 결과를 돌려받는 링크(outurl)로 열리지 않았어요.",
+    "noLinkInput": "이 앱은 수를 주는 링크(inurl)로 열리지 않았어요.",
+    "otherSite": "이 앱의 페이지만 열 수 있어요. /?id=rain-song 같은 주소를 써 보세요.",
+    "unknownPalette": "{name}(이)라는 팔레트가 없어요. rhythm이나 flow 같은 이름을 써 보세요."
+  },
+  "problems": {
+    "inputUnread": "링크의 수를 읽지 못했어요. 프로젝트는 수 없이 열려요.",
+    "returnFailed": "결과를 돌려보내지 못했어요. 앱을 연 페이지가 답하지 않았어요.",
+    "tabBlocked": "브라우저가 새 탭을 막았어요. 열기를 눌러 프로젝트를 여세요."
+  },
+  "done": {
+    "returned": "결과를 돌려보냈어요."
+  },
+  "open": "열기"
+}

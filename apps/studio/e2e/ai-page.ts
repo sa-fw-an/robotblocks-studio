@@ -5,8 +5,8 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset, setServerAddress, turnOnPlugins } from './app-page';
-import { showTool } from './tool-page';
+import { openApp, pickPreset, waitForStillPage } from './app-page';
+import { setServerAddress, turnOnPlugins } from './settings-page';
 
 /** The port our server listens on in these tests, apart from a server you may run yourself. */
 const AI_SERVER_PORT = 8797;
@@ -14,7 +14,7 @@ const AI_SERVER_PORT = 8797;
 const AI_SERVER = `http://127.0.0.1:${String(AI_SERVER_PORT)}`;
 const PREVIEW_PAGE = 'http://localhost:4173';
 
-/** What the fake AI provider says, chosen by words in the tool's rules, or a program when the
+/** What the fake AI provider says, chosen by words in the mode's rules, or a program when the
  * learner asks to make a square. */
 export type FakeAnswers = {
   hint: string;
@@ -29,7 +29,7 @@ function answerFor(rules: string, answers: FakeAnswers): string {
     return rules.includes('Make a square') ? answers.program : answers.hint;
   }
   if (rules.includes('ABC notation')) return answers.tune;
-  if (rules.includes('sum up')) return answers.summary;
+  if (rules.includes('short note for a child')) return answers.summary;
   return answers.question;
 }
 
@@ -60,6 +60,10 @@ export async function startAiServer(provider: Server): Promise<ChildProcess> {
       ALLOWED_ORIGINS: PREVIEW_PAGE,
       AI_BASE_URL: `http://localhost:${String(port)}/v1`,
       AI_MODEL: 'fake-model',
+      // Every Ask test calls from this computer, so the one-learner limits would stop the later tests.
+      AI_PER_MINUTE: '1000',
+      AI_PER_CALLER_DAILY: '1000',
+      AI_DAILY_TOTAL: '1000',
     },
     stdio: 'ignore',
   });
@@ -74,11 +78,19 @@ export async function startAiServer(provider: Server): Promise<ChildProcess> {
   return server;
 }
 
-/** Opens the app with the Studio preset, turns the AI tools on, sets the server address, and opens a tool. */
-export async function openAiTool(page: Page, title: string, address = AI_SERVER): Promise<Locator> {
+/** Opens the app with the Studio preset, turns Ask on, sets the server address, and opens Ask from
+ * its toolbar button, then picks a mode if one is given. */
+export async function openAsk(page: Page, mode = 'Helper', address = AI_SERVER): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await turnOnPlugins(page, ['AI tools']);
+  await turnOnPlugins(page, ['Ask']);
   await setServerAddress(page, address);
-  return showTool(page, title);
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  const ask = page.getByRole('dialog', { name: 'Ask' });
+  await expect(ask).toBeVisible();
+  // The mode list closes when its button moves, so it opens once Ask has slid into place.
+  await waitForStillPage(page);
+  await ask.getByRole('button', { name: /^What Ask does/ }).click();
+  await page.getByRole('option', { name: new RegExp(`^${mode}`) }).click();
+  return ask;
 }

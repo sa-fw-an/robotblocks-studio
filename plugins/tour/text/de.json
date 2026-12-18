@@ -1,78 +1,220 @@
 {
-  "start": "Machen Sie eine Tour",
-  "next": "Nächste",
+  "title": "Geführte Tour",
+  "description": "Eine Willkommens-Tour mit Folien für deinen ersten Besuch, und eine kurze Tour mit Zeiger durchs Fenster, so oft du willst.",
+  "start": "Mach eine Tour",
+  "stepCount": "Schritt {number} von {count}",
+  "back": "Zurück",
+  "skip": "Tour überspringen",
+  "next": "Weiter",
+  "done": "Fertig",
+  "steps": {
+    "palettes": "Das sind die Paletten. Jede enthält Blöcke: Zieh einen Block heraus oder drück Enter darauf.",
+    "workspace": "Das ist der Arbeitsplatz. Steck hier Blöcke zusammen, um dein Programm zu machen.",
+    "play": "Drück Spielen, um dein Programm laufen zu lassen, und Anhalten, um es zu beenden.",
+    "stage": "Die Bühne zeigt, was dein Programm zeichnet und bewegt.",
+    "settings": "In den Einstellungen findest du deine Sprache, das Aussehen und die Größe des Fensters und die Plugins. Mit dem Knopf daneben kannst du diese Tour noch einmal machen."
+  },
+  "slidesTitle": "Willkommens-Tour",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Folie {number} von {count}",
+  "previousSlide": "Vorherige Folie",
+  "nextSlide": "Nächste Folie",
+  "finish": "Beenden",
+  "close": "Tour schließen",
+  "showMe": "Zeig es mir",
+  "showAround": "Zeig mir alles",
+  "pictureWords": {
+    "run": {
+      "play": "Spielen",
+      "stop": "Anhalten",
+      "step": "Schritt",
+      "slow": "Langsam"
+    },
+    "home": "Startseite",
+    "untitled": "Projekt ohne Namen",
+    "saved": "Gespeichert",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "help": "Hilfe",
+    "more": "Mehr",
+    "settings": "Einstellungen",
+    "projectMenu": {
+      "save": "Speichern",
+      "saveHelp": "Als Datei auf diesem Gerät behalten.",
+      "saveCopy": "Kopie speichern",
+      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "open": "Öffnen…",
+      "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
+      "newProject": "Neu",
+      "newProjectHelp": "Mit einem leeren Arbeitsplatz anfangen.",
+      "examples": "Beispiele…",
+      "examplesHelp": "Fertige Projekte zum Spielen und Verändern.",
+      "savePoints": "Speicherpunkte…",
+      "savePointsHelp": "Behalte Versionen deines Projekts und hol sie zurück.",
+      "export": "Exportieren…",
+      "exportHelp": "Mach ein Bild, einen Klang oder eine Datei zum Teilen."
+    },
+    "pickerTitle": "Wer macht heute etwas?",
+    "starter": "Einsteiger",
+    "music": "Musik",
+    "art": "Kunst",
+    "studio": "Studio",
+    "welcomeBack": "Willkommen zurück",
+    "lastProject": "Letztes Projekt",
+    "savedJustNow": "Gerade gespeichert",
+    "continue": "Weitermachen",
+    "newProject": "Neues Projekt",
+    "newProjectAbout": "Mit einem leeren Arbeitsplatz anfangen",
+    "examples": "Beispiele",
+    "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
+    "planet": "Planet",
+    "lessons": "Lektionen",
+    "blocks": "Blöcke",
+    "hidePanel": "Seitenleiste verstecken",
+    "tools": "Werkzeuge",
+    "add": "Hinzufügen",
+    "flow": "Ablauf",
+    "action": "Aktion",
+    "graphics": "Grafik",
+    "blockHelp": "Blockhilfe",
+    "shortcuts": "Tastaturkürzel",
+    "about": "Über",
+    "duplicate": "Duplizieren",
+    "copy": "Kopieren",
+    "delete": "Löschen",
+    "saveToMyBlocks": "In Meine Blöcke speichern",
+    "paste": "Einfügen",
+    "tidyUp": "Aufräumen",
+    "collapseAll": "Alle einklappen",
+    "showAll": "Alle Blöcke zeigen",
+    "select": "Blöcke auswählen",
+    "trash": "Papierkorb",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "stage": "Bühne",
+    "grid": "Raster",
+    "wrap": "Schildkröten kommen am gegenüberliegenden Bühnenrand wieder herein",
+    "clear": "Bühne leeren",
+    "minimizeStage": "Die Bühne minimieren",
+    "maximizeStage": "Die Bühne maximieren",
+    "makeMusic": "Musik machen",
+    "phraseMaker": "Phrasenmacher",
+    "phraseMakerAbout": "Klicke ins Raster, um eine Melodie zu schreiben",
+    "rhythmMaker": "Rhythmusmacher",
+    "rhythmMakerAbout": "Tippe Trommelmuster",
+    "toolWindow": {
+      "minimize": "Minimieren",
+      "maximize": "Maximieren",
+      "dock": "Neben den Seitenleisten andocken",
+      "undock": "Über dem Fenster schweben lassen",
+      "close": "Schließen"
+    },
+    "saveAsAction": "Als Aktion speichern",
+    "toolStatus": "6 Zeilen · 7 Noten",
+    "ask": "Fragen",
+    "askAbout": "Antworten zu diesem Projekt",
+    "helper": "Helfer",
+    "tuneMaker": "Melodiemacher",
+    "reflection": "Rückblick",
+    "askModes": "Modi",
+    "askStatus": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
+    "general": "Allgemein",
+    "look": "Aussehen und Größe",
+    "plugins": "Plugins",
+    "theme": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "highContrast": "Hoher Kontrast",
+    "start": "Starten",
+    "forward": "vorwärts",
+    "right": "rechts",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Spielen"
+    "welcome": {
+      "title": "Willkommen bei RobotBlocks Studio",
+      "text": "RobotBlocks Studio ist eine Sammlung von Werkzeugen, mit denen du Musik und Zeichnen spielerisch entdecken kannst. Steck Blöcke zusammen und drück dann Spielen."
     },
-    "stop": {
-      "title": "Anhalten"
+    "turtle": {
+      "title": "Lerne die Schildkröte kennen!",
+      "text": "Jeder Starten-Blockstapel hat eine Schildkröte. Sie spielt und zeichnet, während ihr Blockstapel läuft. Lass uns mit der Tour anfangen!"
     },
-    "newProject": {
-      "title": "Neues Projekt"
-    },
-    "openFile": {
-      "title": "Lade ein Projekt aus Dateien"
-    },
-    "save": {
-      "title": "Projekt speichern"
-    },
-    "examples": {
-      "title": "Beispiele"
-    },
-    "help": {
-      "title": "Hilfe"
-    },
-    "slow": {
-      "title": "Laufen Sie langsam"
-    },
-    "step": {
-      "title": "Schritt für Schritt abspielen"
-    },
-    "theme": {
-      "title": "Thema ändern"
-    },
-    "trash": {
-      "title": "Wiederherstellen"
-    },
-    "language": {
-      "title": "Sprache auswählen",
-      "text": "Wählen Sie Ihre bevorzugte Sprache aus."
-    },
-    "blockMenu": {
-      "title": "Kontextmenü für Blöcke",
-      "text": "Klicken Sie mit der rechten Maustaste auf einen Block, um auf allgemeine Aktionen zuzugreifen."
-    },
-    "delete": {
-      "title": "Löschen",
-      "text": "Um einen Block zu löschen, klicken Sie mit der rechten Maustaste darauf. Dann sehen Sie die Löschoption."
-    },
-    "copy": {
-      "title": "Kopieren",
-      "text": "Um einen Block zu kopieren, klicken Sie mit der rechten Maustaste darauf. Dann sehen Sie die Kopieroption."
-    },
-    "grid": {
-      "title": "Netz"
-    },
-    "clear": {
-      "title": "Klar"
+    "picker": {
+      "title": "Wer macht heute etwas?",
+      "text": "Beim ersten Besuch wählst du, wer heute etwas macht: Einsteiger, Musik, Kunst oder Studio. Die passenden Blöcke und Werkzeuge kommen zuerst. Du kannst das jederzeit ändern unter Einstellungen › Plugins › Was du machst."
     },
     "home": {
-      "title": "Home"
+      "title": "Startseite",
+      "text": "Die Startseite öffnet sich jedes Mal, wenn du wiederkommst. Mach mit deinem letzten Projekt weiter, beginne ein Neues Projekt oder öffne Beispiele, Planet, Lektionen oder eins aus Meine Projekte. Das Symbol der App in der Symbolleiste öffnet die Startseite wieder."
     },
-    "select": {
-      "title": "Wählen"
+    "toolbar": {
+      "title": "Die Symbolleiste",
+      "text": "Der Name des Projekts, Rückgängig und Wiederholen sind am Anfang der Symbolleiste. Die Knöpfe zum Ausführen sind in der Mitte. Am Ende sind Knöpfe wie Hilfe, die Tour und Einstellungen. Wenn das Fenster schmal ist, wandern die Knöpfe, die nicht passen, in Mehr."
+    },
+    "projectMenu": {
+      "title": "Das Projektmenü",
+      "text": "Drück auf den Namen des Projekts, um es umzubenennen. Dort kannst du es auch mit Speichern als Datei sichern, Kopie speichern, mit Öffnen… ein anderes holen, ein Neu anfangen, aus Beispiele… wählen, mit Speicherpunkte… zu einem früheren Stand zurückgehen oder es mit Exportieren… ausgeben. Deine Projekte speichern sich auch von selbst in diesem Browser."
     },
     "palettes": {
-      "title": "Mehrere Blöcke öffnen"
+      "title": "Paletten",
+      "text": "Die Leiste am Rand des Fensters hat einen Knopf für jede Palette. Drück einen, um seine Blöcke in der Seitenleiste zu sehen, und zieh dann einen Block auf den Arbeitsplatz. Versteck die Seitenleiste, damit deine Blöcke mehr Platz haben."
+    },
+    "blockMenu": {
+      "title": "Das Blockmenü",
+      "text": "Klick mit der rechten Maustaste auf einen Block, oder halte ihn gedrückt, um sein Menü zu öffnen: Hilfe, Duplizieren, Kopieren, Löschen und In Meine Blöcke speichern."
+    },
+    "delete": {
+      "title": "Löschen, Papierkorb und Rückgängig",
+      "text": "Wähl Löschen im Menü eines Blocks, oder drück die Taste Entf. Gelöschte Blöcke warten im Papierkorb, also kannst du sie zurückholen. Rückgängig nimmt jede Änderung zurück."
+    },
+    "workspace": {
+      "title": "Der Arbeitsplatz",
+      "text": "Mit den Knöpfen in der Ecke des Arbeitsplatzes wählst du viele Blöcke auf einmal aus, öffnest den Papierkorb, zeigst mit Alle Blöcke zeigen alle deine Blöcke und zoomst heraus und hinein. Klick mit der rechten Maustaste auf den Arbeitsplatz, um etwas einzufügen, deine Blöcke aufzuräumen oder alle ein- und auszuklappen."
+    },
+    "play": {
+      "title": "Spielen und Anhalten",
+      "text": "Drück Spielen, um dein Projekt laufen zu lassen, und Anhalten, um es zu beenden. Die Leertaste startet und hält auch an, und Escape hält an."
+    },
+    "step": {
+      "title": "Schritt und Langsam",
+      "text": "Drück Schritt, um das Projekt Block für Block laufen zu lassen. Drück Langsam, damit es langsam läuft; unter Einstellungen › Allgemein stellst du ein, wie langsam."
+    },
+    "stage": {
+      "title": "Das Bühnenfenster",
+      "text": "Die Bühne zeigt, was dein Programm zeichnet. Zieh an ihrem Titel, um sie zu verschieben, und an ihrer Ecke, um ihre Größe zu ändern. Minimieren legt sie in die Ablage, und Maximieren lässt sie das ganze Fenster füllen."
+    },
+    "stageButtons": {
+      "title": "Raster, Ränder verbinden und Leeren",
+      "text": "Die eigenen Knöpfe der Bühne: Raster zeichnet Linien hinter die Zeichnung, Ränder verbinden holt eine Schildkröte, die an einem Rand hinausläuft, auf der anderen Seite wieder herein, und Leeren löscht die Zeichnung."
+    },
+    "tools": {
+      "title": "Werkzeuge",
+      "text": "Werkzeuge, unten in der Leiste, zeigt alle Werkzeuge in Gruppen, zum Beispiel Musik machen. Auf dem Handy ist es der Tab Werkzeuge unten. Jedes Werkzeug öffnet sich in seinem eigenen Fenster: zuerst seine Hauptaktion, dann seine Arbeit und unten eine Statuszeile."
+    },
+    "ask": {
+      "title": "Fragen",
+      "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server: Trag seine Adresse unter Einstellungen › Allgemein ein."
+    },
+    "planetLessons": {
+      "title": "Planet und Lektionen",
+      "text": "Planet teilt deine Projekte und findet, was andere teilen. Lektionen sind geführte Schritte mit Abzeichen und einem Entdeckertagebuch. Öffne sie von der Startseite oder aus der Liste der Werkzeuge."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Plugins. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
+    },
+    "help": {
+      "title": "Hilfe",
+      "text": "Der Knopf Hilfe öffnet Blockhilfe, die sagt, was jeder Block macht, Tastaturkürzel, mit jeder Taste, und Über. Drück ? auf einem Block, um seine Hilfe zu lesen."
+    },
+    "keys": {
+      "title": "Tastatur",
+      "text": "Drück F6, um zwischen der Symbolleiste, den Paletten, dem Arbeitsplatz und der Bühne zu springen. Tab bewegt dich innerhalb von jedem Teil."
     },
     "done": {
-      "title": "Glückwunsch!"
+      "title": "Glückwunsch!",
+      "text": "Du hast die Tour geschafft. Viel Spaß mit RobotBlocks Studio!"
     }
-  },
-  "pictureWords": {
-    "start": "Starten",
-    "wrap": "wickeln",
-    "clear": "Klar"
   }
 }

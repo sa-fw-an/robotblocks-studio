@@ -1,13 +1,13 @@
 # music-keyboard plugin
 
-The Music Keyboard tool: play notes on piano keys, on the computer keys or on a MIDI keyboard,
+The Music keyboard tool: play notes on piano keys, on the computer keys or on a MIDI keyboard,
 and record them into note blocks.
 
 ## Blocks
 
 | Palette               | Blocks                                                                     |
 | --------------------- | -------------------------------------------------------------------------- |
-| Tools (`tools.tools`) | `music-keyboard` (Start, trigger `tool`): a click opens the Music Keyboard |
+| Tools (`tools.tools`) | `music-keyboard` (Start, trigger `tool`): a click opens the Music keyboard |
 
 ## The tool
 
@@ -17,9 +17,11 @@ and record them into note blocks.
   holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
   gives no key. The first `music.set-instrument` in the mouth picks the instrument the keys play;
   without one they play the electronic synth.
-- With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
-  C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
-  The keys scroll sideways on a narrow screen. Keys and recorded notes are named as they are
+- With an empty mouth (or opened from the tools list) it shows two octaves of piano keys from
+  C4. **Octave down** and **Octave up**, the − and + beside the octave number, move the piano
+  keys (octaves 1 to 7), the mouth's keys too. The keys stretch to fill the window's width and
+  grow taller with it; when a white key would be narrower than 1.625rem, only the keys scroll
+  sideways. On a phone's sheet even a black key stays 44 px wide, so the keys scroll sooner. Keys and recorded notes are named as they are
   written, spelled for the project's key, in the person's pitch names (music's `music.key`):
   ti♭ 4 in F major, never la♯ 4. A changed key shows straight away (`listenToKeyChanges`).
 - With the tool focused, the computer keys play too: A S D F G H J K L ; play the white keys
@@ -43,8 +45,12 @@ and record them into note blocks.
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
   are added at the end.
 - **Play** plays the notes shown back at the tempo, booked in time with the `sound` service's
-  `playPreview`. **Clear** starts again.
-- The tool window keeps the notes shown in this browser for its tool block (`toolWindow.saveWork`,
+  `playPreview`. **Clear**, in the ⋯ menu, starts again.
+- The window follows the tool recipe: **Play** is the main action, first, then **Make blocks**;
+  the tempo, metronome, octave, Add a key and MIDI sit above the keys, and the recorded notes below them. The status
+  line says how to start, the count-in, how many notes are recorded, or that they are playing. A held key and
+  the recorded notes take the pitch blocks' colour. In the tools list it is under Make music.
+- The tool window keeps the notes shown, and the keys added, in this browser for its tool block (`toolWindow.saveWork`,
   one recording for each tool block in each project, the newest 20; `saved-notes.ts`). Closing
   the tool and opening it again from the same block brings them back. They are never kept in the
   project.
@@ -55,11 +61,22 @@ and record them into note blocks.
   spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not A♯. A letter sounds the
   same with movable do on or off, so the blocks play the keys as pressed. The new stack can go
   anywhere, so the key setting is the only key the tool can know.
-- Not built: adding notes from the table, and the metronome.
+- **Add a key** opens a small form to add a key the mouth doesn't hold: a piano key (a pitch name
+  and an octave), a key at a frequency in hertz, or a drum (only when the `sound` service lists
+  `drums.*` instruments). An added piano key takes its place low to high among the piano keys
+  shown; an added hertz or drum key goes after the mouth's own. The added keys are kept with the
+  notes for the tool block (below), so they come back when it opens again; they are not written
+  into the mouth.
+- **Metronome** is a toggle. Turning it on counts in 3, 2, 1 (lower clicks, and "Recording starts
+  in 3" in the status line, which screen readers say), then clicks on each beat at the tempo in
+  the box until it is turned off or the tool closes. The clicks are booked on the sound clock with
+  `playPreview`, 16 beats at a time, each lot booked as the last one ends. Keys are recorded all
+  the time, with or without it.
+- Each recorded note's **Add** puts a copy of the note just after it, to change from there.
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell and name pitches.
 - `sound`: plays the keys. Drum keys appear only when the mouth holds `drums.play-drum`, so
   drums stay an optional need.

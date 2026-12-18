@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Porandu",
+  "description": "Eporandu peteĩ IA-pe ne proyecto rehe: peteĩ pista ne programa ndoikói jave, peteĩ purahéi ojejapóva ñe’ẽ mbovymígui, térã ñemongeta umi rejapova’ekuére. Oikotevẽ servidor ñemoherakuãva iIA pehẽ oñembosako’ivaéra.",
+  "tools": {
+    "ask": "Porandu",
+    "askLine": "Ñembohovái ko proyecto rehegua"
+  },
+  "modes": {
+    "label": "Mba’épa ojapo Porandu",
+    "helper": "Pytyvõhára",
+    "tune": "Purahéi apoha",
+    "reflection": "Ñepy’amongeta"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Eme’ẽ chéve peteĩ pista",
+      "explain": "Emyesakã che proyecto",
+      "fix": "Embopo’i"
+    },
+    "tune": {
+      "happy": "Ejapo peteĩ purahéi vy’apáva"
+    }
+  },
+  "debugger": {
+    "label": "IA ñemopotĩha",
+    "help": "Epoko embojuruja hag̃ua Porandu Pytyvõhára ramo: eñemongeta ne programa rehe, ehupyty pista ndoikói jave, térã ejerure tojapo térã tomoambue peteĩ proyecto entero."
+  },
+  "tune-maker": {
+    "label": "IA purahéi apoha",
+    "help": "Epoko embojuruja hag̃ua Porandu Purahéi apoha ramo: eñemongeta pe purahéi reipotáva rehe, emoambue ñe’ẽ mbovymíme, ha embojoapy bloque ramo."
+  },
+  "reflection": {
+    "label": "IA ñepy’amongeta",
+    "help": "Epoko embojuruja hag̃ua Porandu Ñepy’amongeta g̃uarã: rejapo rire peteĩ proyecto, eñemongeta peteĩ mbo’ehára ndive hese, upéi ehupyty mba’épa reikuaa pyahu."
+  },
+  "debug": {
+    "question": "Ejapo peteĩ porandu, térã ere mba’épa ojejapo térã oñemoambue",
+    "example": "Mba’ére ndopúi che purahéi?",
+    "log": "Ne ñemongeta Pytyvõhára ndive",
+    "intro": "Eporandu ne proyecto rehe, térã ere mba'épa ajapo térã amoambuéta.",
+    "made": "Ko’ápe oĩ peteĩ programa.",
+    "codeLabel": "Pe programa kódigo ramo",
+    "showCode": "Ehechauka kódigo",
+    "cantRead": "Aplicación ndaikatúi omoñe’ẽ gueteri ko programa: {problem} Ejerure chéve ambopo’i hag̃ua.",
+    "playing": "Pe programa oĩ ne proyecto-pe ha opu hína. Peteĩ ñembojevy oipe’a jey.",
+    "notPlaying": "Pe programa oĩ ne proyecto-pe, ha katu mba’eve noñepyrũi Embopu-pe. Peteĩ ñembojevy oipe’a jey.",
+    "makeChange": "Ejapo ko ñemoambue",
+    "makeChangeWords": "Héẽ, ejapo katu upe ñemoambue che proyecto-pe."
+  },
+  "tune": {
+    "wish": "Mba’e purahéipa ajapóta?",
+    "example": "peteĩ purahéi vy’apáva C-pe",
+    "made": "Ko’ápe oĩ ne purahéi.",
+    "abc": "Pe purahéi ABC ñehaipyrépe",
+    "added": "Pe purahéi oñembojoapy rysýi Ñepyrũ ramo. Peteĩ ñembojevy oipe’a jey.",
+    "noReader": "Pe purahéi ndaikatúi oñemoñe’ẽ: plugin ABC Files ogue hína.",
+    "noNotes": "Pe purahéi ndorekói nota ojembojoapy hag̃ua. Eha’ã ejapo ambue.",
+    "log": "Ne ñemongeta Purahéi apoha ndive",
+    "intro": "Ere mba'e purahéipa reipota, ha ajapóta bloque reheve.",
+    "showAbc": "Ehechauka ABC",
+    "play": "Embopu purahéi",
+    "stop": "Joko"
+  },
+  "reflect": {
+    "intro": "Eñe'ẽ rejapova'ekue rehe, upéi emombyky mba'épa reikuaa pyahu.",
+    "start": "Eñepyrũ eñemongeta",
+    "talk": "Ne ñemongeta mbo’ehára ndive",
+    "mentor": "Mbo’ehára",
+    "answer": "Ne mbohovái",
+    "sumUp": "Embyaty ko’ág̃a",
+    "summary": "Mbyatypyre",
+    "mentors": {
+      "guide": "Sãmbyhyhára",
+      "music": "Mba’epu",
+      "code": "Kódigo"
+    },
+    "floor": {
+      "0": "Mba’e pehẽpa ne proyecto-pegua ndegustave?",
+      "1": "Mba’épa remoambuéta reguerekóramo aravo hetave?",
+      "2": "Mba’épa reñeha’ã raẽ?"
+    },
+    "closing": "Aguyje reñe’ẽre ne rembiapo rehe.",
+    "closingNext": "Aguyje reñe’ẽre ne rembiapo rehe. Ambue jey rejaposéva: {nextStep}"
+  },
+  "status": {
+    "checking": "Ojehecha hína servidor…",
+    "asking": "Oñepy’amongeta hína…",
+    "stillWorking": "Ajapo gueteri. Mbohovái ipukúva ikatu ohasa mbovymi aravo'i."
+  },
+  "problems": {
+    "noAnswer": "Servidor nombohováii. Ehecha omba’apópa hína, ha eha’ã jey.",
+    "tooMany": "Upéva ha’e hetaiterei porandu. Eha’arõ peteĩ aravo’i, ha eporandu jey.",
+    "badRequest": "Pe porandu ipukuiterei térã nandi. Embombyky ha eha’ã jey.",
+    "badKey": "IA noñembosako’íri porã: servidor clave ndoikói. Eporandu pe tapicha omboguatávape servidor.",
+    "modelNotFound": "IA noñembosako’íri porã: servidor ohenói peteĩ modelo ndaipóriva. Eporandu pe tapicha omboguatávape servidor.",
+    "providerBusy": "IA ndaipóri hína ko’ág̃a. Eha’arõ peteĩ aravo’i, ha eporandu jey.",
+    "refused": "IA nomoneĩri pe porandu. Eha’ã eporandu ambue ñe’ẽme.",
+    "providerDown": "IA nombohováii ko’ág̃a. Eha’ã jey upe rire.",
+    "badAnswer": "IA mbohovái ndaikatúi oñemoñe’ẽ. Eha’ã jey.",
+    "tooLong": "IA ndorekovéi tenda omohu’ã mboyve imbohovái. Eporandu pe tapicha omboguatávape servidor toiporavo peteĩ modelo noñepy’amongetáiva raẽ, térã tomoĩ AI_REASONING_EFFORT.",
+    "noCredit": "IA cuenta opa crédito, upévare eha’ã jeývo nopytyvõmo’ãi. Eporandu pe tapicha omboguatávape servidor tohecha IA cuenta.",
+    "tooManyToday": "Reporandu heta ko árape. Eju jey ko’ẽrõ reporandu hag̃ua hetave.",
+    "allUsedToday": "Porandu ombohovái opa ikatúva opavavépe g̃uarã ko árape. Eñeha’ã jey ko’ẽrõ."
+  },
+  "chat": {
+    "newChat": "Ñemongeta pyahu",
+    "send": "Emondo",
+    "you": "Nde",
+    "ai": "IA",
+    "put": "Emoĩ che proyecto-pe",
+    "starters": "Ñepyrũ pya’e",
+    "note": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
+    "save": "Eñongatu ñemongeta",
+    "showBlocks": "Ehechauka ko’ã bloque mba’apoha rendápe",
+    "learnMore": "Eikuaave"
+  },
+  "put": {
+    "where": "Moõpa oho va’erã?",
+    "replace": "Emyengovia che rysýi",
+    "add": "Embojoapy rysýi pyahúramo",
+    "cancel": "Heja",
+    "done": "Oĩma ne proyecto-pe. Ñembojevy oipe’a jey."
+  }
+}

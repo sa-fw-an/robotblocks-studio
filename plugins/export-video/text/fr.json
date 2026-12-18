@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Export vidéo",
+  "description": "Enregistre une vidéo de la scène en fichier MP4, avec le son, telle que Jouer l'affiche, créée plus vite qu'elle ne joue.",
+  "label": "Vidéo de la scène, faite à partir des blocs (MP4)",
+  "cannotEncode": "Ce navigateur ne peut pas créer de vidéos.",
+  "record": {
+    "label": "Enregistrer une vidéo en direct",
+    "stop": "Arrêter l'enregistrement",
+    "recording": "Enregistrement",
+    "started": "Enregistrement lancé. Appuie sur Arrêter pour finir.",
+    "saved": "Enregistrement arrêté. Fichier sauvegardé.",
+    "empty": "L'enregistrement est vide, donc aucun fichier n'a été sauvegardé.",
+    "failed": "L'enregistrement n'a pas commencé.",
+    "fileName": "Enregistrement"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Enregistrer une vidéo de",
+      "window": "Toute la fenêtre, avec le son",
+      "stage": "Seulement la scène, avec le son"
+    }
+  }
+}

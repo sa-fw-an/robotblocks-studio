@@ -1,0 +1,878 @@
+{
+  "title": "Dersler",
+  "description": "Bir ada yolculuğunda rehberli dersler. Her dersin istediğini yap, çalışmanı kontrol et, gizli rozetleri bul ve öğrendiklerini Kâşif Günlüğünde sakla.",
+  "toolLine": "Rozetli on rehberli ders ve senin Kâşif Günlüğün",
+  "groups": {
+    "learn": "Öğren"
+  },
+  "home": {
+    "title": "Dersler"
+  },
+  "views": {
+    "lessons": "Dersler",
+    "journal": "Kâşif Günlüğü"
+  },
+  "list": {
+    "lesson": "Ders {number}",
+    "done": "Bitti",
+    "islandBadges": "Ada rozetleri",
+    "badgeCount": "{total} rozetten {count} tanesi",
+    "continue": "Maceraya devam et"
+  },
+  "lesson": {
+    "check": "Çalışmamı kontrol et",
+    "back": "Tüm dersler",
+    "next": "Sonraki ders",
+    "nextName": "Ders {number}: {title}",
+    "startOver": "Bu derse yeniden başla",
+    "rewards": "Görev ödülleri",
+    "discoveries": "Keşifler",
+    "found": "Bulundu",
+    "notFound": "Henüz bulunmadı",
+    "why": "Neden önemli",
+    "closeCard": "Kapat",
+    "loaded": "Dersin blokları çalışma alanında.",
+    "needsPlugins": "Bu ders için şu eklentilerin açık olması gerekiyor: {plugins}.",
+    "askReplace": "Bu dersi açınca, dersin blokları çalışma alanındaki blokların yerine geçer. Bunu geri alabilirsin. Devam edilsin mi?",
+    "replace": "Dersi aç",
+    "cancel": "Vazgeç",
+    "stepLabel": "Bir ders aç",
+    "more": "Diğer işlemler"
+  },
+  "result": {
+    "doneTitle": "Ders tamamlandı",
+    "doneLine": "Melodinin bir parçası geri geldi. Kaptan Cadence'in günlüğünden bir sayfa bulundu.",
+    "stillShining": "Dersin şarkısı hâlâ parlıyor.",
+    "discovery": "Gizli keşif",
+    "alreadyTitle": "Bu keşif zaten kaydedildi",
+    "alreadyText": "Lyra'nın haritasında bu işaret zaten var. Başka bir sır bulmak için adayı keşfetmeye devam et.",
+    "islandBadge": "Ada rozeti"
+  },
+  "prompt": {
+    "kicker": "Kaptanın günlüğü",
+    "text": "Her kâşif farklı bir şey fark eder. Yola devam etmeden önce bugünden küçük bir anı kaydet.",
+    "question": "Bugün seni ne şaşırttı?",
+    "placeholder": "Keşfettim ki…",
+    "save": "Kaydet",
+    "skip": "Atla",
+    "saved": "Kâşif Kitabında yeni bir anı var.",
+    "skipped": "Kâşif Kitabı, yazmak istediğin her an için boş bir sayfa hazır tutuyor."
+  },
+  "journal": {
+    "title": "Kâşif Kitabım",
+    "intro": "Uyandırmaya yardım ettiğin her adadan anılar.",
+    "islandPages": "Ada sayfaları",
+    "myNotes": "Notlarım",
+    "noNotes": "Kendi fikirlerini, kelime resimlerini ya da müzik düşüncelerini buraya kaydet.",
+    "empty": "Kitabın seni bekliyor",
+    "emptyText": "Bir dersi bitir, Kaptan Cadence de ilk sayfayı seninle paylaşsın.",
+    "newNote": "Yeni not",
+    "page": "Sayfa {number}",
+    "noteCount": "Notlar: {count}",
+    "entryCount": "Kayıtlar: {count}",
+    "myNote": "Notum",
+    "back": "Kâşif Kitabım",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "Notuna bir ad ver…",
+    "firstThought": "İlk düşünce",
+    "thoughtPlaceholder": "Hatırlamak istediğin her şeyi yaz…",
+    "saveNote": "Notu kaydet",
+    "untitled": "Başlıksız not",
+    "blank": "Önce bir başlık ya da bir düşünce yaz.",
+    "noteSaved": "Notun Notlarım içinde güvenle saklanıyor.",
+    "addThought": "Bir düşünce daha ekle",
+    "morePlaceholder": "Buraya devam et…",
+    "addEntry": "Kayıt ekle",
+    "deleteNote": "Notu sil",
+    "noteDeleted": "O not kitabından silindi.",
+    "learned": "Öğrendiklerim",
+    "addMemory": "Yeni bir anı ekle",
+    "memoryPlaceholder": "Bugün keşfettim ki…",
+    "addMemoryButton": "Anı ekle",
+    "noMemories": "Henüz anı yok. Bu sayfa, yazmak istediğin her an hazır.",
+    "saveEdit": "Değişikliği kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "added": "Kitabına eklendi.",
+    "updated": "Kâşif Kitabın yeni hâlini hatırlıyor.",
+    "removed": "Kitabından çıkarıldı."
+  },
+  "story": {
+    "1": "Her macera bir takım ister! Lyra korkusuz bir kâşif. Choon da onun her yerde gizli melodileri duyabilen neşeli müzik robotu.",
+    "2": "Bir zamanlar bütün adaları birleştiren sihirli Büyük Melodi kayboldu. Parçaları denizin dört bir yanına dağıldı. Müzik bulmacalarını çöz, gizli melodileri bul ve adalar sonsuza kadar susmadan önce yeni arkadaşlarının şarkıyı geri getirmesine yardım et.",
+    "title": "Kayıp Melodi Adaları",
+    "subtitle": "Gizli hazinenin peşinde",
+    "heading": "Hikâye başlıyor",
+    "lyra": "Kâşif Lyra",
+    "choon": "Müzik robotu Choon"
+  },
+  "islands": {
+    "echo": {
+      "name": "Yankı Adası",
+      "badge": "Yankı Adası Koruyucusu",
+      "message": "Ada rozeti: Yankı Adası Koruyucusu. Ada yeniden müzik duyabiliyor!"
+    },
+    "reef": {
+      "name": "Uyum Geometri Resifi",
+      "badge": "Geometri Resifi Rotacısı",
+      "message": "Ada rozeti: Geometri Resifi Rotacısı. Lyra artık resifin şekil-ritim haritasını okuyabiliyor!"
+    },
+    "bay": {
+      "name": "Sinyal Koyu",
+      "badge": "Sinyal Koyu Bekçisi",
+      "message": "Ada rozeti: Sinyal Koyu Bekçisi. Koydaki her kaplumbağa artık kendi çağrısına cevap veriyor!"
+    },
+    "summit": {
+      "name": "Yıldız Işığı Zirvesi",
+      "badge": "Büyük Melodinin Koruyucusu",
+      "message": "Ada rozeti: Büyük Melodinin Koruyucusu. Bir zamanlar bütün adaları birleştiren şarkı yeniden bütün."
+    },
+    "lighthouse": {
+      "name": "Nabız Deniz Feneri",
+      "badge": "Nabız Deniz Feneri Bekçisi",
+      "message": "Ada rozeti: Nabız Deniz Feneri Bekçisi. Lamba tam zamanında dönüyor ve her ada yeniden evinin yolunu bulabiliyor."
+    },
+    "stones": {
+      "name": "Şarkı Söyleyen Taşlar",
+      "badge": "Şarkı Söyleyen Taşların Bekçisi",
+      "message": "Ada rozeti: Şarkı Söyleyen Taşların Bekçisi. Bütün kıyı dokunuşuna cevap veriyor ve Büyük Melodinin son parçası da evine dönüyor."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Yankı Adası'nın Köprüsü",
+      "journalTitle": "Yankı Adası",
+      "learned": {
+        "1": "Örüntüler",
+        "2": "Tekrarla blokları"
+      },
+      "story1": "Lyra ve Choon Yankı Adası'na ayak basar. Köprü yok olmuş ama deniz hâlâ mırıldanıyor. Choon taşa oyulmuş eski bir şarkı haritasını gösterir.",
+      "story2": "“Bu işaretler birer ses,” diye fısıldar Choon. “Önce onları duyarsak köprüyü uyandırabiliriz.”",
+      "mission": "Köprü şarkısı",
+      "mission1": "Ortadaki A ve B eylemlerini çalmayı dene. Sesleri tanıdık gelmeye başlayınca, yukarıdaki şarkı haritasına uyacak şekilde onlar için yap bloklarını başlangıç bloğunun altına koy.",
+      "mission2": "Çal'a bas. Köprü parlamaya başlarsa Çalışmamı kontrol et'e bas.",
+      "secrets": "Gizli yollar",
+      "secrets1": "Köprü yükseldikten sonra küçük bir değişiklik dene. Ada sana cevap verebilir.",
+      "help": {
+        "changeOctave": {
+          "title": "Oktavı değiştir",
+          "text": "Her perde bloğunun bir adı ve bir oktavı vardır, örneğin sol 4. Birkaç notanın oktavını değiştir: 5 onları yukarı, 3 aşağı gönderir."
+        },
+        "useTranspose": {
+          "title": "Transpoze kullan",
+          "text": "Bazı blokları bir yarım ton transpoze bloğunun içine koy. İçerideki her perde o kadar yarım ton yukarı çıkar, sayı 0'dan küçükse aşağı iner."
+        },
+        "makeLonger": {
+          "title": "Uzat",
+          "text": "Şarkıyı uzatmak için arkasına bir yap bloğu daha ekleyebilir, sevdiğin bir eylemi tekrarlayabilir ya da tekrar çalmadan önce bir eylemin içine daha çok nota koyabilirsin.",
+          "why": "Böylece melodi, ana fikir değişmeden daha uzun yol alır."
+        },
+        "renameChunks": {
+          "title": "Eylemlerin adını değiştir",
+          "text": "Bir eylem bloğunun adına tıkla ve yeni bir ad yaz. Onu çağıran yap bloklarının adını da aynı yap."
+        }
+      },
+      "notYet": {
+        "title": "Köprü hâlâ uyuyor",
+        "text": "Choon birkaç yankı duyuyor ama taş tablet A A B A bekliyor. Köprü şarkısını yeniden dene, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #1",
+        "2": "Kaptanın günlük sayfası #1",
+        "3": "Hazine ipucu: İlk yol, yankıların iki kez cevap verdiği yerde başlar."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Köprü Ustası",
+          "message": "Taş tablet parlamaya başlıyor. Müzik adanın her yanında yankılanıyor ve okyanustan parlak bir köprü yavaşça yükseliyor."
+        },
+        "nameKeeper": {
+          "label": "Ad Koruyucusu",
+          "message": "Gizli keşif: Ad Koruyucusu. Lyra müzik haritasını kendi kâşif tarzıyla adlandırıyor."
+        },
+        "skyBuilder": {
+          "label": "Gökyüzü Ustası",
+          "message": "Gizli keşif: Gökyüzü Ustası. Köprü bulutlara doğru daha da yükseliyor."
+        },
+        "melodyShifter": {
+          "label": "Melodi Kaydırıcı",
+          "message": "Gizli keşif: Melodi Kaydırıcı. Köprü yeni bir renkle parlıyor."
+        },
+        "treasureCoin": {
+          "label": "Gizli Hazine Parası",
+          "message": "Gizli Hazine Parası bulundu. Kaptan Cadence'in hiç yazmadığı bir yol buldun."
+        }
+      }
+    },
+    "2": {
+      "title": "Sakura Korusunun Yankısı",
+      "journalTitle": "Sakura Korusu",
+      "learned": {
+        "1": "Daha uzun melodiler",
+        "2": "Melodi eylemleri"
+      },
+      "story1": "Yeni köprüyü geçen Lyra ve Choon sessiz bir Sakura korusu bulur. Bir daldan bir günlük sayfası uçuşur: “Eski çiçek melodisini söyle, taç yapraklar sana sonraki ipucunu gösterecek.”",
+      "story2": "Choon, Sakura Sakura şarkısından dört uykulu eylem duyuyor. Onları bir kez çal, sonra taç yaprak yolu boyunca yönlendir.",
+      "mission": "Taç yaprak şarkısı",
+      "mission1": "Eylemler için yap bloklarını, yukarıdaki yolun sırasıyla başlangıç bloğunun altına koy. Yolu 4 kez çiçeklendir, Çal'a bas, sonra koruyu kontrol et.",
+      "secrets": "Gizli taç yapraklar",
+      "secrets1": "Ağaçlar cevap verince yeni bir şey dene. Bazı taç yapraklar gizli rozetler saklıyor.",
+      "help": {
+        "renameChunks": {
+          "title": "Eylemlerin adını değiştir",
+          "text": "Bir eylem bloğunun adına tıkla ve yeni bir ad yaz. Onu çağıran yap bloklarının adını da aynı yap."
+        },
+        "changeOctave": {
+          "title": "Taç yaprakları yükselt",
+          "text": "Her perde bloğunun bir adı ve bir oktavı vardır, örneğin mi 4. Birkaç notayı başka bir oktava taşı ve çiçeklerin nasıl daha yükseğe süzüldüğünü dinle."
+        },
+        "useTranspose": {
+          "title": "Transpoze kullan",
+          "text": "Bazı blokları bir yarım ton transpoze bloğunun içine koy. İçerideki her perde o kadar yarım ton yukarı çıkar, sayı 0'dan küçükse aşağı iner."
+        },
+        "makeLonger": {
+          "title": "Daha uzun bir yol yap",
+          "text": "Yolu uzatmak için bir yap bloğu daha ekleyebilir, sevdiğin bir Sakura eylemini tekrarlayabilir ya da tekrar kullanmadan önce bir eylemin içine daha çok nota koyabilirsin.",
+          "why": "Daha uzun bir yol, örüntü bağlı kalırken melodiye çiçeklenmek için daha çok zaman verir."
+        }
+      },
+      "notYet": {
+        "title": "Koru hâlâ uyuyor",
+        "text": "Choon birkaç taç yaprak duyuyor ama yol henüz bitmedi. Başlangıç bloğunun altındaki yap bloklarıyla taç yaprak yolunu izle, 4 kez çiçeklendir, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #2",
+        "2": "Kaptanın günlük sayfası #2",
+        "3": "Hazine ipucu: Eski koru dört kez şarkı söylediğinde taç yaprakları izle."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura Yankısı",
+          "message": "Sakura ağaçları şarkı söylemeye başlıyor. Taç yapraklar havada dönüyor ve Kaptan Cadence'in sonraki günlük sayfasını gösteriyor."
+        },
+        "groveNameKeeper": {
+          "label": "Koru Adı Koruyucusu",
+          "message": "Gizli keşif: Koru Adı Koruyucusu. Lyra, Sakura haritasına kendi adlarını ekliyor."
+        },
+        "petalLifter": {
+          "label": "Taç Yaprak Yükseltici",
+          "message": "Gizli keşif: Taç Yaprak Yükseltici. Melodi tırmandıkça çiçekler daha yükseğe süzülüyor."
+        },
+        "groveShifter": {
+          "label": "Koru Kaydırıcı",
+          "message": "Gizli keşif: Koru Kaydırıcı. Sakura korusu yeni bir renkle parlıyor."
+        },
+        "petalTrailCoin": {
+          "label": "Taç Yaprak Yolu Parası",
+          "message": "Gizli Hazine Parası bulundu. Daha uzun Sakura yolun, Kaptan Cadence'in hiç izlemediği taç yaprakları gösteriyor."
+        }
+      }
+    },
+    "3": {
+      "title": "Nabız Mağarasının Ritmi",
+      "journalTitle": "Nabız Mağarası",
+      "doneTitle": "Nabız Mağarası tamamlandı",
+      "learned": {
+        "1": "Vuruş",
+        "2": "Ritim yapıcı",
+        "3": "Kaydedilmiş ritim eylemleri"
+      },
+      "story1": "Sakura korusunu geçen Lyra ve Choon, mavi bir mağaranın içinden gelen hafif bir tıkırtı duyar. Hazine haritası sessiz ama mağaranın duvarları bir kalp atışı gibi yanıp sönüyor.",
+      "story2": "“Bu ipucu önce bir melodi değil,” der Choon. “Bu bir nabız. Sonraki şarkı uyanmadan önce vuruşu kurmamız gerek.”",
+      "mission": "Nabız Mağarası vuruşu",
+      "mission1": "Ritim yapıcı'yı açmak için ritim yapıcı bloğuna tıkla. Düzenli bir vuruş yap, birkaç uzun ve kısa ritim değişikliği dene, sonra Ritimleri kaydet'e bas.",
+      "mission2": "Kaydedilen ritim eylemini Eylem paletinde bul, onun için bir yap bloğunu başlangıç bloğunun altına koy, Çal'a bas ve mağaranın kalp atışını dinle.",
+      "secrets": "Gizli vuruşlar",
+      "secrets1": "Mağara yanıp sönmeye başlayınca bir ritim deneyi yap. Bu keşifler vuruş, uzunluk ve davul sesi hakkında.",
+      "help": {
+        "openMaker": {
+          "title": "Ritim yapıcı'yı aç",
+          "text": "Çalışma alanındaki ritim yapıcı bloğuna tıkla. İçindeki her davulu ayarla bloğu, vurabileceğin ve bölebileceğin bir cetvel olur."
+        },
+        "saveRhythm": {
+          "title": "Ritimleri kaydet",
+          "text": "Nabzı Ritim yapıcı'da biçimlendir, sonra Ritimleri kaydet'e bas. Çalışma alanında ritmini taşıyan yeni bir eylem belirir. Programın onu çalsın diye onu başlangıç bloğunun altından çağır.",
+          "why": "Kaydetmek, ritim fikrini yeniden kullanabileceğin bir örüntüye çevirir."
+        },
+        "changeLength": {
+          "title": "Nota uzunluklarını değiştir",
+          "text": "Bir ritmi, nabız artık hep aynı uzunlukta olmayacak şekilde değiştir. 1/1 yerine 1/2, 1/4 ya da başka bir değer dene, sonra yeniden dinle.",
+          "why": "Vuruş akmaya devam ederken, uzun ve kısa notalar ritim örüntüsünü değiştirir."
+        },
+        "swapDrum": {
+          "title": "Başka bir davul dene",
+          "text": "Bir davulu ayarla bloğundaki davul menüsünü aç ve başka bir davul seç. İçerideki her nota artık o davulu çalar."
+        },
+        "drumMachine": {
+          "title": "Davul makinesini kaydet",
+          "text": "Bir ritim denedikten sonra Ritim yapıcı'da Davul makinesini kaydet'e bas. Bu, davulları hemen çalan bir eylem yapar. Vuruşun bir perküsyon örüntüsü gibi duyulmasını istediğinde onu kullan."
+        }
+      },
+      "notYet": {
+        "title": "Nabız Mağarası hâlâ sessiz",
+        "text": "Choon vuruşu Ritim yapıcı'da duyuyor ama başlangıç bloğu kaydedilen ritmi henüz çalmıyor. Ritimleri kaydet'e bas, ritim eylemini bul, onu başlangıç bloğunun altından çağır, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #3",
+        "2": "Kaptanın günlük sayfası #3",
+        "3": "Hazine ipucu: Sonraki yol, düzenli bir nabız değişen bir ritmi taşıdığında açılır."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Nabız Mağarası Bekçisi",
+          "message": "Mağaranın ışıkları tempoyla yanıp sönüyor. Lyra ve Choon ritim yolunu Kaptan Cadence'in günlüğüne kaydediyor."
+        },
+        "beatShaper": {
+          "label": "Vuruş Biçimlendirici",
+          "message": "Gizli keşif: Vuruş Biçimlendirici. Notaların uzayıp kısaldıkça mağaranın nabzı esneyip toparlanıyor."
+        },
+        "drumTaster": {
+          "label": "Davul Tadıcı",
+          "message": "Gizli keşif: Davul Tadıcı. Mağara duvarından yeni bir davul sesi yankılanıyor."
+        },
+        "drumMachineBuilder": {
+          "label": "Davul Makinesi Ustası",
+          "message": "Gizli keşif: Davul Makinesi Ustası. Mağara koca bir perküsyon örüntüsüyle cevap veriyor."
+        }
+      }
+    },
+    "4": {
+      "title": "Göğüs, Şıklat, Alkış: Ritmi Kur",
+      "journalTitle": "Beden Ritmi Koyu",
+      "doneTitle": "Beden Ritmi Koyu tamamlandı",
+      "learned": {
+        "1": "Cümle yapıcı",
+        "2": "İki bölümlü yapı",
+        "3": "Beden perküsyonu"
+      },
+      "story1": "Nabız Mağarası parlak bir taş koya açılıyor. Kumda üç oyma parlıyor: göğüs, şıklat ve alkış. Choon örüntüyü metal kabuğuna vuruyor ve kayalar cevap veriyor.",
+      "story2": "“Bu ritmin iki yarısı var,” diyor Lyra. “Beden seslerini zaman içinde haritaya dökersek, koy bize sonraki hazine işaretini gösterebilir.”",
+      "mission": "Beden ritmi haritası",
+      "mission1": "Koyun vurduğu ritim bu. Önce Choon ile birlikte yüksek sesle söyle, her kutu için bir beden sesi.",
+      "half1": "1. yarı: Göğüs, Alkış, Şıklat, Alkış, Göğüs, Alkış, Şıklat, Alkış",
+      "half2": "2. yarı: Göğüs, Alkış, Şıklat, Alkış, Göğüs, Alkış, Şıklat, Alkış-alkış",
+      "mission2": "İki yarı en son kutuya kadar aynı. Orada tek alkış, aynı süre içinde iki hızlı alkışa dönüşür, böylece ritim doğrudan bir sonraki tura akar. Müzisyenler bu hızlı ikiliye iki onaltılık nota der.",
+      "mission3": "Cümle yapıcı'yı aç ve her beden sesine kendi davul satırını ver. Davullar bu sırayla çalsın diye kutulara dokun, sonra 1. yarıyı eylem olarak kaydet. 2. yarıyı da aynı şekilde kur.",
+      "mission4": "İki eylemi de başlangıç bloğunun altından çağır, onları bir tekrarla bloğunun içine al ve Çal'a bas. Koy alkışla cevap vermeli.",
+      "secrets": "Gizli beden ritimleri",
+      "secrets1": "Koy alkışla cevap vermeye başlayınca beden ritmiyle bir oyun dene. Bu keşifler yapı, döngüler, ses seçimleri ve remiks hakkında.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Cümle yapıcı'yı aç",
+          "text": "Çalışma alanındaki cümle yapıcı bloğuna tıkla. İçindeki her davul bloğu bir satır olur, her ritim bloğu da yan yana kutuları verir."
+        },
+        "exportHalves": {
+          "title": "İki yarıyı kaydet",
+          "text": "İlk yarıyı Cümle yapıcı'da kur, sonra Eylem olarak kaydet'e bas. İkinci yarıyı hızlı onaltılık nota bitişiyle kur ve onu da kaydet. İki eylemi de başlangıç bloğunun altından çağır.",
+          "why": "İki yarı bir soru-cevap biçimi oluşturur: ilk yarı örüntüyü kurar, ikinci yarı sonu değiştirir."
+        },
+        "loopGroove": {
+          "title": "Ritmi döngüye al",
+          "text": "Başlangıç bloğunun altına bir tekrarla bloğu koy ve iki yap bloğunu da içine yerleştir. Bütün ritmi 2 ya da 4 kez tekrarlamayı dene.",
+          "why": "Bir ritim tekrar tekrar geldiğinde onu hissetmek daha kolay olur."
+        },
+        "swapBodySounds": {
+          "title": "Beden seslerini değiştir",
+          "text": "Kaydettiğin eylemin içindeki bir davul bloğunun davul menüsünü aç ve zil ya da alkış gibi farklı bir ses seç.",
+          "why": "Zamanlama aynı kalır ama ritmin rengi değişir."
+        },
+        "remixGroove": {
+          "title": "Kendi ritmini yap",
+          "text": "İki bölümlü ritmin çalışınca bir Cümle yapıcı eylemi daha kaydet ya da eylemlerinden birini başlangıç bloğunun altından bir kez daha çağır.",
+          "why": "Yapıyı, koyun istediği ritmin ötesine taşıyorsun."
+        }
+      },
+      "notYet": {
+        "title": "Beden Ritmi Koyu bekliyor",
+        "text": "Choon birkaç vuruş duyuyor ama koyun, başlangıç bloğunun altından çağrılan ve bir tekrarla bloğuyla döngüye alınan iki Cümle yapıcı eylemine ihtiyacı var. İki yarıyı da kaydet, iki eylemi de döngünün içinde çağır, sonra yeniden kontrol et."
+      },
+      "rewards": {
+        "1": "Melodi parçası #4",
+        "2": "Kaptanın günlük sayfası #4",
+        "3": "Hazine ipucu: Hazine kapısı, tek bir döngünün içindeki iki beden ritmi cevabını dinler."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Beden Ritmi Ustası",
+          "message": "Koy iki bölüm hâlinde alkışla cevap veriyor. Lyra beden ritmini Kaptan Cadence'in günlüğüne kaydediyor."
+        },
+        "twoPartMapper": {
+          "label": "İki Bölüm Haritacısı",
+          "message": "Gizli keşif: İki Bölüm Haritacısı. İlk yarın ve ikinci yarın birbirine açıkça cevap veriyor."
+        },
+        "loopLeader": {
+          "label": "Döngü Önderi",
+          "message": "Gizli keşif: Döngü Önderi. Beden ritmi herkes ritmi hissedene kadar dönüp duruyor."
+        },
+        "bodySoundDesigner": {
+          "label": "Beden Sesi Tasarımcısı",
+          "message": "Gizli keşif: Beden Sesi Tasarımcısı. Aynı ritim yeni bir ses rengiyle konuşuyor."
+        },
+        "coveRemixer": {
+          "label": "Koy Remiksçisi",
+          "message": "Gizli Hazine Parası bulundu. Fazladan beden ritmi fikrin koyu yeni bir şekilde dans ettiriyor."
+        }
+      }
+    },
+    "5": {
+      "title": "Şekil Davullarının Resifi",
+      "journalTitle": "Şekil Davulu Resifi",
+      "doneTitle": "Şekil Davulu Resifi tamamlandı",
+      "learned": {
+        "1": "360 derecelik dönüşler",
+        "2": "Çokgenler",
+        "3": "Geometri ve ritim"
+      },
+      "story1": "Beden Ritmi Koyu alkışla cevap verince Kaptan Cadence'in haritası katlanıp üç parlayan çizgiye dönüşür. Choon her şekli bir ritim gibi duyar: eşit vuruşlara bölünmüş koca bir daire.",
+      "story2": "“Tam bir dönüş 360 derecedir,” der Choon. “Dönüşü kenarlara böl, kaplumbağa da bir şeklin ritmini çizsin.”",
+      "mission": "Şekil ritmi",
+      "mission1": "Ortadaki tekrarla, ileri ve sağ blokları, çalışma alanında zaten duran başlangıç bloğunun altına gelecek. Önce kareyi kur, sonra paletten iki başlangıç bloğu daha sürükle ve diğer iki şekli yanına kur.",
+      "mission2": "Her dönüş, kenarlara paylaştırılmış koca bir dairedir: 360'ın 3'e bölümü 120, 4'e bölümü 90, 5'e bölümü 72 eder. Sola dönersen aynı şekli ters yönde çizersin, o da sayılır.",
+      "secrets": "Gizli şekil vuruşları",
+      "secrets1": "Üç şekil belirince daha derin bir geometri numarası dene. Her biri bir rozet saklıyor.",
+      "help": {
+        "divideCircle": {
+          "title": "Daireyi paylaştır",
+          "text": "Açıyı sağ bloğuna yazmak yerine içine bir ÷ bloğu koy: soluna 360, sağına kenar sayısını yaz. Bloklar açıyı senin için hesaplar. Bu her şekil için çalışır, yani değiştirdiğin tek sayı kenar sayısı olur.",
+          "why": "Koca bir daireyi eşit kenarlara paylaştırmak, koca bir vuruşu eşit notalara paylaştırmakla aynı harekettir."
+        },
+        "useBox": {
+          "title": "Kenarları bir kutuda tut",
+          "text": "Tekrarla bloğunun üstüne bir ayarla bloğu koy, kutuya istediğin adı ver ve içine kenar sayısını yaz. Sonra tekrar sayısına bir kutu bloğu, 360'ın altındaki ÷ bloğunun sağına da bir tane daha koy. Artık tek bir sayı bütün şekli belirliyor.",
+          "why": "Bir müzisyen de bir bölümü bir kez yazıp birçok yerde kullanır. Kutu da öyle: tek bir değişiklik her kopyayı değiştirir."
+        },
+        "colorShape": {
+          "title": "Her şekli renklendir",
+          "text": "Bir şeklin yığınının en üstüne, çizmeye başlamadan önce bir renk ayarla ya da renk tonu ayarla bloğu koy ve her şekle kendi rengini ver."
+        },
+        "extraPolygon": {
+          "title": "Altıncı bir şekil çiz",
+          "text": "Bir başlangıç yığınını kopyala, tekrar sayısını ve dönüşü birlikte değiştir. Altı kenar 60, sekiz kenar 45 döner. Yedi için 360 ÷ 7'yi 51'e yuvarlayabilirsin: yaklaşık olması yeter. Ne kadar çok kenar eklersen şekil o kadar daireye benzer.",
+          "why": "Bir bütünü giderek daha çok eşit parçaya bölmek, nota değerlerinin de işleyişidir, tam notadan aşağıya kadar."
+        }
+      },
+      "notYet": {
+        "title": "Şekil Resifi hâlâ soluk",
+        "text": "Choon resifin bir kısmını görüyor ama üç şeklin de olması gerek: sağ 120 ile tekrarla 3, sağ 90 ile tekrarla 4 ve sağ 72 ile tekrarla 5; her birinde tekrarla bloğunun içinde bir ileri olsun. Onları başlangıç bloklarının altına kur, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #5",
+        "2": "Kaptanın günlük sayfası #5",
+        "3": "Hazine ipucu: Uyumun Kalbi, eşit şekil vuruşlarına bölünmüş daireleri dinler."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Şekil Resifi Ustası",
+          "message": "Resif üçgen, kare ve beşgen ritimleriyle parlıyor. Lyra şekil ipucunu Kaptan Cadence'in günlüğüne kaydediyor."
+        },
+        "circleDivider": {
+          "label": "Daire Bölücü",
+          "message": "Gizli keşif: Daire Bölücü. 360 dereceyi, vuruşlara bölünmüş bir tam nota gibi böldün."
+        },
+        "boxGeometer": {
+          "label": "Kutu Geometricisi",
+          "message": "Gizli keşif: Kutu Geometricisi. Saklanan tek bir sayı artık şeklin tekrarını ve dönüşünü yönetiyor."
+        },
+        "reefColorist": {
+          "label": "Resif Boyacısı",
+          "message": "Gizli keşif: Resif Boyacısı. Geometri resifi yeni bir renkle parlıyor."
+        },
+        "polygonExplorer": {
+          "label": "Çokgen Kâşifi",
+          "message": "Gizli Hazine Parası bulundu. Kaptan Cadence'in resifte işaretlemediği yeni bir şekil çizdin."
+        }
+      }
+    },
+    "6": {
+      "title": "Dönen Çoklu Ritimlerin Lagünü",
+      "journalTitle": "Dönen Çoklu Ritim Lagünü",
+      "doneTitle": "Çoklu Ritim Lagünü tamamlandı",
+      "learned": {
+        "1": "Çoklu ritimler",
+        "2": "İkilemeler ve üçlemeler",
+        "3": "Sesle uyumlu animasyon"
+      },
+      "story1": "Şekil Davulu Resifi'nin ötesinde Lyra, iki dalgacığın aynı anda dans ettiği bir lagün bulur. Bir dalgacık 2'li vuruyor. Öteki 3'lü vuruyor. Choon fısıldar: “Bu bir çoklu ritim: birlikte hareket eden, buluşup ayrılan iki ritim.”",
+      "story2": "Kaptan Cadence'in sayfasında şöyle yazıyor: “Vuruşlar farklı hareket ettiğinde, bir avatar hareketi göstersin ki gözlerin de ritmi duyabilsin.”",
+      "mission": "Lagün görevi",
+      "mission1": "Çalışma alanındaki iki ritim yapıcı bloğu zaten 2'li ve 3'lü vuruyor, onları olduğu gibi bırak. Geri kalan her şey ortada duruyor ve birbirine takılması gerek.",
+      "item1": "Avatar bloğunu başlangıç bloğunun altına tak, böylece sahnede izleyeceğin bir kaplumbağa olsun.",
+      "item2": "Her notada yap bloğunu onun altına, aynı başlangıç yığınına tak. İki blok da o yığında olmalı, yoksa hiçbir şey çalışmaz.",
+      "item3": "Eylem paletinden bir eylem bloğu sürükle, adını action olarak bırak ve içine kaplumbağayı hareket ettiren bir şey koy. Ortadaki sağ ve ÷ blokları tam bunun için orada.",
+      "mission2": "Çal'a bas ve 2 vuruşluk dalgacıkla 3 vuruşluk dalgacığın yeniden buluştuğu anı dinle.",
+      "secrets": "Gizli dalgacık numaraları",
+      "secrets1": "Lagünde, ritmi yeni yollarla görünür kılan kâşifler için fazladan işaretler var.",
+      "help": {
+        "turnMotion": {
+          "title": "Her notada dön",
+          "text": "Eyleminin içine bir dönme bloğu koy ve ona istediğin bir açı ver. 360 ÷ 4, kaplumbağayı dört notada tam bir tur döndürür; daha küçük bir açı ise yavaş bir sarmal çizer.",
+          "why": "Dönüş, ritmin tekrarlandığı anda tamamlanınca örüntünün uzunluğunu saymak yerine görebilirsin."
+        },
+        "noteMotion": {
+          "title": "Nota uzunluğu yön versin",
+          "text": "Dönme bloğunun sayısına bir nota değeri bloğu koy; böylece kısa bir nota küçük, uzun bir nota büyük bir dönüş yapar. Nota değeri de çalınan notalar da işe yarar.",
+          "why": "Nota uzunluğu, ritmin duyması en kolay ama görmesi en zor kısmıdır. Bu yüzden onu bir kez çizmeye değer."
+        },
+        "pitchVoice": {
+          "title": "Bir dalgacığa ses ver",
+          "text": "Ritim yapıcılardan birinin içinde, davulu ayarla bloğunun yerine bir perde bloğu koy ya da bir enstrümanı ayarla bloğu kullan. Öbür dalgacığı davulda bırak ki iki ritmin birbirinden ayrıldığını hâlâ duyabilesin.",
+          "why": "İki bölümün sesleri farklı olunca çoklu ritmi izlemek çok daha kolaydır. Davul çemberlerinin ince ve kalın davulları karıştırmasının nedeni de budur."
+        },
+        "extraRipple": {
+          "title": "Üçüncü bir dalgacık ekle",
+          "text": "Bir ritim yapıcı bloğunu kopyala ve ritmini 2 ya da 3 olmayan herhangi bir şeye değiştir. Dört, beş, yedi: her biri diğer ikisiyle farklı bir anda buluşur.",
+          "why": "Ritimlerin uzun bir aradan sonra yeniden buluşması, bir ritmin hem düzenli hem de şaşırtıcı hissettirmesini sağlar."
+        }
+      },
+      "notYet": {
+        "title": "Lagün hâlâ sessiz",
+        "text": "Choon 2 vuruşluk ve 3 vuruşluk dalgacıkları duyuyor ama henüz hiçbir şey kıpırdamıyor. Avatar bloğu ve her notada yap bloğu, ortada bırakılmadan başlangıç bloğunun altına takılmalı. Onları bağla, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #6",
+        "2": "Kaptanın günlük sayfası #6",
+        "3": "Hazine ipucu: Uyumun Kalbi, farklı vuruşlar kendi yollarını kaybetmeden birlikte hareket ettiğinde ortaya çıkar."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Lagün Şefi",
+          "message": "İkileme ve üçleme dalgacıkları birlikte dönmeye başlıyor. Lyra lagünün hareketli ritmini Kaptan Cadence'in günlüğüne ekliyor."
+        },
+        "extraRippleMaker": {
+          "label": "Fazladan Dalgacık Ustası",
+          "message": "Gizli keşif: Fazladan Dalgacık Ustası. Lagünün 2 ve 3 örüntüsünün ötesine bir ritim dalgacığı ekledin."
+        },
+        "avatarSpark": {
+          "label": "Avatar Kıvılcımı",
+          "message": "Gizli keşif: Avatar Kıvılcımı. Lagünün artık bir sanatçısı var."
+        },
+        "noteMotionMapper": {
+          "label": "Nota Hareketi Haritacısı",
+          "message": "Gizli keşif: Nota Hareketi Haritacısı. Animasyonun, tıpkı Kaptan Cadence'in ima ettiği gibi nota değerlerini dinliyor."
+        },
+        "singingRipple": {
+          "label": "Şarkı Söyleyen Dalgacık",
+          "message": "Gizli keşif: Şarkı Söyleyen Dalgacık. Hareketli ritme perdeli bir ses ekledin."
+        },
+        "spinChoreographer": {
+          "label": "Dönüş Koreografı",
+          "message": "Gizli Hazine Parası bulundu. Avatarın ritimle dönüyor ve lagünün dalgacıklarının ayrılıp yeniden yaklaştığını gösteriyor."
+        }
+      }
+    },
+    "7": {
+      "title": "Orkestra Şefinin Sinyal Çemberi",
+      "journalTitle": "Şefin Sinyal Çemberi",
+      "doneTitle": "Sinyal Çemberi tamamlandı",
+      "learned": {
+        "1": "Yayınla ve dinle",
+        "2": "+ ile kurulan olay adları",
+        "3": "mod ile saymak"
+      },
+      "story1": "Dönen lagün, Lyra ile Choon'u Sinyal Koyu'na taşır. On iki küçük davulcu kaplumbağa, davullarını tutarak geniş bir çember hâlinde oturuyor ve hiçbiri ses çıkarmıyor. “Vuruşu hissedemiyorlar,” der Choon. “Her kaplumbağa kendi adını duymayı bekliyor.”",
+      "story2": "Ortada şef Mr. Turtle duruyor. Kaptan Cadence'in sayfasında şöyle yazıyor: “Bir çağıran, birçok dinleyen. Havaya bir ad gönder; yalnızca o adın sahibi olan kaplumbağa cevap verir.”",
+      "tricks": "Çember için iki numara",
+      "tricks1": "Kelimeleri toplamak. + bloğu sayıları toplar ama kelimeleri de birleştirebilir: “event” + 5, event5 olur.",
+      "tricks2": "Çember hâlinde saymak. mod bloğu sayar, sonra baştan başlar. Mod 12 yalnızca 0, 1, 2 … 11 verir, sonra 0'a geri döner. Bir ölçüdeki vuruşları saymaya benzer, yalnız çember 1'den değil 0'dan başlar.",
+      "mission": "Çember görevi",
+      "mission1": "Çalışma alanındaki iki eylem zaten davulcu kaplumbağalara ait. Yanlarında duran bloklar da senin malzemelerin. Senin işin şefi uyandırmak.",
+      "item1": "Sonsuza kadar bloğunu Mr. Turtle'ın başlangıç bloğunun altına tak, sonra yay bloğunu içine koy ki şef çemberin etrafında yürümeye devam etsin.",
+      "item2": "Adı + bloğuyla kurulan bir yayınla bloğu ekle; böylece event0, event1, event2 diye çağırmaya devam etsin.",
+      "item3": "mod bloğunu kullan ki sayı 11'den sonra 0'a dönsün ve şefin çağıracak kaplumbağası hiç bitmesin.",
+      "item4": "Kaplumbağaları yerleştiren eylemi koru. Bu eylem olunca ve xy'yi ayarla bloklarını kullanır, böylece her davulcu kaplumbağa adını duyunca çembere atlar.",
+      "mission2": "Çal'a bas, sonra cevap verdiği sesi değiştirmek için bir davulcu kaplumbağaya tıkla.",
+      "think": "Düşün",
+      "think1": "Bilgisayarların dışında yayınlamak ne demek? Kim dinler?",
+      "think2": "Mr. Turtle, davulculardan oluşan bir çemberin etrafında 1, 2, 3 diye sayan bir şefe nasıl benziyor?",
+      "think3": "Mod 12 neden hiçbir zaman 12'ye ulaşamaz?",
+      "think4": "İki kaplumbağa aynı adı dinleseydi ne olurdu?",
+      "secrets": "Gizli sinyaller",
+      "secrets1": "Çember dönmeye başlayınca yeni bir numara dene. Her biri bir rozet saklıyor.",
+      "help": {
+        "addTurtles": {
+          "title": "Daha çok kaplumbağa ekle",
+          "text": "Bir başlangıç bloğu ekle ve adına bir sayı ver, sonra o adı dinlemesi için kaplumbağaları yerleştiren eylemi çağır. İstediğin kadar kaplumbağa için tekrarla. Vuruşun dolaştığını duymak için iki ya da üç tane yeter; on iki tane de tam çemberi yapar.",
+          "why": "Bir davul çemberi, her biri tek bir bölümü tutan birçok çalgıcıdan oluşur; hepsini birden idare eden tek bir çalgıcıdan değil."
+        },
+        "ringDrum": {
+          "title": "Bir kaplumbağaya davulunu ver",
+          "text": "Kaplumbağaları yerleştiren eylemi aç ve olunca bloğunun yanına bir davul bloğu koy; böylece kaplumbağa adı çağrılınca ses çıkarır. Her kaplumbağaya farklı bir davul ver, çember koca bir davul setine dönüşsün.",
+          "why": "Çemberdeki farklı davullar, bir sıra vuruşu gerçekten takip edebileceğin bir ritme çevirir."
+        },
+        "toggleTrick": {
+          "title": "İki davul arasında geçiş yap",
+          "text": "Değiştirme eyleminin içinde bir kutuyu yalnızca 0 ya da 1 çıkabilecek bir işleme ayarla: 1 − kutu ya da kutu + 1 mod 2. Hangisini seçersen seç, kaplumbağaya her tıklandığında sayı değişir ve kaplumbağanın iki davuldan hangisiyle cevap vereceğini seçer.",
+          "why": "Tek bir çalgıcının iki ses arasında sırayla geçmesi, bir davulcunun ikinci bir çift ele gerek kalmadan arka vuruşu sürdürmesinin yoludur."
+        },
+        "readBox": {
+          "title": "Kutuda ne olduğunu oku",
+          "text": "Sayı gelen herhangi bir yere bir kutu bloğu koy; program sabit bir değer yerine orada saklananı okur. Davul, dönüş, çağrılacak sonraki kaplumbağa: hepsi bir kutudan gelebilir.",
+          "why": "Bir şef sayıyı aklında tutar, bütün grup da onu okur. Kutu, bu ortak sayının yazılmış hâlidir."
+        },
+        "turtleDance": {
+          "title": "Kaplumbağaları dans ettir",
+          "text": "Kaplumbağaları yerleştiren eylemin içine bir dönme bloğu ekle; böylece her kaplumbağa adı çağrılınca biraz hareket eder. Her açı olur, 30 derece ilk deneme için kolay bir seçim.",
+          "why": "Çalgıcılar vuruşu çalmadan önce onunla hareket eder. Bir grup yüksek sesle saymadan böyle birlikte kalır."
+        }
+      },
+      "notYet": {
+        "title": "Çember hâlâ sessiz",
+        "text": "Choon kaplumbağaları görüyor ama onları kimse çağırmıyor. Şefin bir döngünün içinde bir yaya, adı + bloğuyla kurulan bir yayınla bloğuna ve sayı 0'a dönsün diye bir mod bloğuna ihtiyacı var. Kaplumbağaları yerleştiren eylemi, olunca ve xy'yi ayarla bloklarıyla birlikte koru."
+      },
+      "rewards": {
+        "1": "Melodi parçası #7",
+        "2": "Kaptanın günlük sayfası #7",
+        "3": "Hazine ipucu: Son kapı, bir sesin çağırdığı ve birçoğunun sırayla cevap verdiği yerde açılır."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Çember Şefi",
+          "message": "Mr. Turtle bir ad çağırıyor, bir davulcu kaplumbağa cevap veriyor ve çember dönmeye başlıyor. Lyra sinyal çemberini Kaptan Cadence'in günlüğüne çiziyor."
+        },
+        "toggleTrickster": {
+          "label": "Geçiş Hilecisi",
+          "message": "Gizli keşif: Geçiş Hilecisi. Küçük bir işlem artık bir davulu iki ses arasında değiştiriyor."
+        },
+        "ringDrummer": {
+          "label": "Çember Davulcusu",
+          "message": "Gizli keşif: Çember Davulcusu. Sinyal Koyu sonunda beklediği vuruşu duyuyor."
+        },
+        "turtleRingmaker": {
+          "label": "Kaplumbağa Çemberi Kurucusu",
+          "message": "Gizli keşif: Kaplumbağa Çemberi Kurucusu. Çemberinde vuruşu baştan sona dolaştıracak kadar kaplumbağa var."
+        },
+        "boxReader": {
+          "label": "Kutu Okuyucu",
+          "message": "Gizli keşif: Kutu Okuyucu. Şef bir kutunun içine bakıp hangi davulu çağıracağını öğrenebiliyor."
+        },
+        "ringDancer": {
+          "label": "Çember Dansçısı",
+          "message": "Gizli Hazine Parası bulundu. Davulcu kaplumbağalar artık yalnızca çalmıyor, adları çağrılınca dans da ediyor."
+        }
+      }
+    },
+    "8": {
+      "title": "Yıldız Işığının Gökyüzü Şarkısı",
+      "journalTitle": "Yıldız Işığı Gökyüzü Şarkısı",
+      "doneTitle": "Yıldızlı gökyüzü tamamlandı",
+      "learned": {
+        "1": "Zaman içinde perde",
+        "2": "Cümle yapıcı melodileri",
+        "3": "Şarkı yapısı A1 A2 B B A1 A2"
+      },
+      "story1": "Sinyal çemberinin son çağrısı dünyanın tepesindeki kapıyı ardına kadar açar. Lyra ve Choon kapının ötesinde, Büyük Melodinin ilk kez söylendiği Yıldız Işığı Zirvesi'ne tırmanır. Gökyüzü karanlık. “Şarkı kaybolunca yıldızlar sustu,” der Choon. “Onları şarkıyla geri getir, yeniden parlasınlar.”",
+      "story2": "Her yıldız kendi yüksekliğinde durur. Gökyüzünde alçaktaki bir yıldız pes bir notadır, yüksekteki bir yıldız ise tiz bir notadır. Soldan sağa okumak, zamanda ileriye doğru okumaktır. Buna zaman içinde perde denir ve yıldızlar yıldız şarkısının ilk cümlesini yazar.",
+      "song": "Yıldız şarkısı",
+      "song1": "Kurmadan önce bir kez söyle ki kulakların nereye gittiğini bilsin. Twinkle Twinkle'ın üç cümlesi var:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Her perde 4. oktavı kullanır ve Cümle yapıcı'nın ritmi zaten uyuyor: altı kısa nota ve bir uzun nota, yani her cümlede tam yedi yıldız.",
+      "mission": "Zirve görevi",
+      "mission1": "Cümle yapıcı do, re, mi, fa, sol ve la ile zaten hazır. Sadece yıldızları yerleştirmen gerekiyor.",
+      "item1": "Izgarayı açmak için cümle yapıcı bloğuna tıkla, sonra A1 cümlesini kurmak için kutulara tıkla.",
+      "item2": "O cümleyi bir eyleme çevirmek için Eylem olarak kaydet'e bas, sonra A2 ve B'yi de aynı şekilde kur ve kaydet.",
+      "item3": "Kaydettiğin üç eylemi başlangıç bloğunun altında yap bloklarıyla şarkı sırasına göre çağır: A1 A2 B B A1 A2.",
+      "item4": "Çal'a bas. Yıldız şarkısı gibi duyulursa gökyüzü aydınlanır.",
+      "mission2": "Choon'un sırayı hatırlama numarası: bu bir sandviç. İki A cümlesi dışarıdaki ekmek, B ise ortadaki iç.",
+      "think": "Düşün",
+      "think1": "Şarkının hangi kısmı yükseliyor, hangi kısmı geri iniyor?",
+      "think2": "B cümlesi neden ortada iki kez çalınıyor?",
+      "think3": "Bir yıldız bir satır yukarı çıksaydı şarkı orada daha tiz mi, daha pes mi duyulurdu?",
+      "secrets": "Gizli yıldız ışığı",
+      "secrets1": "Gökyüzü aydınlanınca yeni bir fikir dene. Her biri bir rozet saklıyor.",
+      "help": {
+        "renameChunks": {
+          "title": "Üç cümlene ad ver",
+          "text": "Cümle yapıcı kaydettiğin cümlelere eylem, eylem1 ve eylem2 adlarını verir. Bir ada tıkla, üstüne istediğin her şeyi yaz ve yap bloklarını da aynı ada çevir. A1, A2 ve B şarkının yapısını okunur tutar ama Twinkle ve Sparkle da aynı derecede iş görür.",
+          "why": "Müzisyenler bölümleri tam da bu yüzden harflerle adlandırır: harfler yapıyı bir bakışta gösterir."
+        },
+        "changeOctave": {
+          "title": "Bir yıldızı yukarı gönder",
+          "text": "Her perde bloğunun bir adı ve bir oktavı vardır ve bu şarkı baştan sona 4'ü kullanır. Birini başka bir sayıya değiştir: 5 o notayı yukarı, 3 aşağı gönderir. Bunu bir cümlenin son notasında dene ve cümlenin nereye vardığını dinle.",
+          "why": "Farklı bir oktavdaki aynı nota adı, daha uzaktan görülen aynı yıldızdır: daha yüksekte ama hâlâ o nota."
+        },
+        "useTranspose": {
+          "title": "Bütün şarkıyı taşı",
+          "text": "Başlangıç bloğunun altındaki yap bloklarını bir yarım ton transpoze bloğunun içine koy. Her nota o kadar yarım ton kayar ve şarkı biçimini korur."
+        },
+        "starDance": {
+          "title": "Şarkı söylerken çiz",
+          "text": "Cümle eylemlerinden birinin içine bir dönme bloğu koy ki kaplumbağa her cümlede hareket etsin, sonra altına bir ileri bloğu ekle. Her açı bir şey çizer ve her cümle sahnede kendi şeklini bırakır.",
+          "why": "Cümlelerin yan yana çizildiğini görmek, A1 ile A2'nin farklı notalardan başlayan aynı şekil olduğunu gösterir."
+        },
+        "harmonize": {
+          "title": "İkinci bir ses ekle",
+          "text": "İkinci bir başlangıç bloğu ekle ve aynı cümle eylemlerini onun altında çağır; böylece Çal'a basınca iki kaplumbağa birlikte şarkı söyler. İkinci yığının etrafına bir transpoze bloğu koy, sesler birbirinden ayrılıp armoni oluştursun.",
+          "why": "Aynı ezgiyi aralarında sabit bir mesafeyle söyleyen iki ses, var olan en eski armoni türüdür."
+        }
+      },
+      "notYet": {
+        "title": "Yıldızlar hâlâ sönük",
+        "text": "Choon yıldız şarkısının bir kısmını duyuyor. Üç cümlenin hepsini Cümle yapıcı'dan eylem olarak kaydet: do do sol sol la la sol, sonra fa fa mi mi re re do, sonra sol sol fa fa mi mi re. Onları başlangıç bloğunun altında A1 A2 B B A1 A2 sırasıyla çağır."
+      },
+      "rewards": {
+        "1": "Melodi parçası #8",
+        "2": "Kaptanın günlük sayfası #8",
+        "3": "Hazine bulundu: Büyük Melodi yeniden bütün ve uyandırdığın her ada onu sana geri söylüyor."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Yıldız Şarkısı Koruyucusu",
+          "message": "Yıldız yıldız zirve aydınlanıyor ve Büyük Melodi geri dönüyor. Lyra, Kaptan Cadence'in günlüğünün son sayfasını yazıyor."
+        },
+        "sandwichNamer": {
+          "label": "Sandviç Adlandırıcı",
+          "message": "Gizli keşif: Sandviç Adlandırıcı. Cümlelerinin adlarını sen seçtin, böylece yapı bir tarif gibi okunuyor."
+        },
+        "highStar": {
+          "label": "Yüksek Yıldız",
+          "message": "Gizli keşif: Yüksek Yıldız. Bir nota artık farklı bir oktavdan parlıyor."
+        },
+        "starVariation": {
+          "label": "Yıldız Çeşitlemesi",
+          "message": "Gizli keşif: Yıldız Çeşitlemesi. Bütün şarkıyı yeni bir yere taşıdın, tıpkı Mozart'ın bu ezgiyle yaptığı gibi."
+        },
+        "starDancer": {
+          "label": "Yıldız Dansçısı",
+          "message": "Gizli keşif: Yıldız Dansçısı. Kaplumbağa melodiyle birlikte dönüyor ve şarkı söylerken gökyüzünü çiziyor."
+        },
+        "secondVoice": {
+          "label": "İkinci Ses",
+          "message": "Gizli Hazine Parası bulundu. İkinci bir başlangıç bloğu katılıyor ve yıldız şarkısında armoni var."
+        }
+      }
+    },
+    "9": {
+      "title": "Nabzın Deniz Feneri",
+      "journalTitle": "Nabız Deniz Feneri",
+      "doneTitle": "Lamba yeniden atıyor",
+      "learned": {
+        "1": "Nabız",
+        "2": "Vuruş",
+        "3": "Ölçü"
+      },
+      "story1": "Zirveyi geçince deniz kararır. Orada bir deniz feneri duruyor ve büyük lambası hareketsiz, çünkü dönüşlerini sayan bekçi çoktan gitmiş. “Her ada saatini bu ışığa göre ayarlardı,” der Choon. “Ona bir kalp atışı ver, uyansın.”",
+      "story2": "Lyra elini göğsüne koyar ve kendi nabzını hisseder: bir, iki, bir, iki. “Lambanın ihtiyacı olan bu,” der. “Hiç şaşmayan bir vuruş.”",
+      "mission": "Tik ve tak",
+      "mission1": "Çalışma alanında bir sonsuza kadar bloğu zaten dönüyor ve içinde bir davul notası var. İçinde davul olan ikinci bir nota ekle ve ona farklı bir davul ver; böylece lamba kendini tekrarlamak yerine tik tak etsin. Çal'a bas, sonra deniz fenerini kontrol et.",
+      "secrets": "Gizli çarklar",
+      "secrets1": "Lamba dönmeye başlayınca yeni bir çark dene. Her biri bir rozet saklıyor.",
+      "help": {
+        "swingPendulum": {
+          "title": "Sarkacı salla",
+          "text": "Döngüdeki her notanın içine bir yönü ayarla bloğu koy: biri biraz sola, biri biraz sağa baksın. Kaplumbağa bir metronomun kolu gibi sallanır."
+        },
+        "changeTempo": {
+          "title": "Tempoyu değiştir",
+          "text": "Sonsuza kadar bloğunun üstüne bir ana tempo bloğu koy ve dakikadaki vuruş sayısını değiştir. Büyük bir sayı lambayı koşturur, küçük bir sayı dinlendirir."
+        },
+        "setMeter": {
+          "title": "Ölçüyü ayarla",
+          "text": "Sonsuza kadar bloğunun üstüne bir ölçü ayarla bloğu koy, örneğin 1/4'lük 4 vuruş. Artık program vuruşları ölçüler hâlinde sayar."
+        },
+        "colorBeat": {
+          "title": "Her vuruşu renklendir",
+          "text": "Bir ölçü ayarla bloğu saymaya başlayınca vuruş sayısı bloğu hangi vuruşta olduğunu verir. Vuruş sayısını renk tonu ayarla bloğuna koy, lamba her vuruşta renk değiştirsin. Renkler birbirine çok benziyorsa önce onu bir sayıyla çarp, çünkü renk tonu 0'dan 100'e kadar gider.",
+          "why": "Vuruşu aynı anda hem duyup hem görmek, vuruşla ritim arasındaki farkı hissetmeyi çok kolaylaştırır."
+        }
+      },
+      "notYet": {
+        "title": "Lamba hâlâ uyuyor",
+        "text": "Choon tek bir davulun dönüp durduğunu duyuyor ama bir metronomun tik tak etmesi için iki farklı sese ihtiyacı var. Sonsuza kadar bloğunun içine içinde davul olan bir nota daha ekle ve ona farklı bir davul ver, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #9",
+        "2": "Kaptanın günlük sayfası #9",
+        "3": "Hazine ipucu: Işık, bütün adaların zamanını aynı anda tutar."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Fener Bekçisi",
+          "message": "Tik, tak. Büyük lamba senin vuruşunla dönüyor ve bir ışık huzmesi suyun üstünü tarıyor."
+        },
+        "pendulumSwinger": {
+          "label": "Sarkaç Sallayıcı",
+          "message": "Gizli keşif: Sarkaç Sallayıcı. Kaplumbağa, tıpkı gerçek bir metronom gibi vuruşla sağa sola eğiliyor."
+        },
+        "tempoMaster": {
+          "label": "Tempo Ustası",
+          "message": "Gizli keşif: Tempo Ustası. Lamba koşan bir kalp gibi hızlanabiliyor ya da uyuyan bir kalp gibi dinlenebiliyor."
+        },
+        "meterMarker": {
+          "label": "Ölçü Yazıcı",
+          "message": "Gizli keşif: Ölçü Yazıcı. Lyra kaç vuruş olduğunu ve ne tür olduğunu yazıyor, lamba da ölçüler hâlinde saymaya başlıyor."
+        },
+        "beatPainter": {
+          "label": "Vuruş Ressamı",
+          "message": "Gizli keşif: Vuruş Ressamı. Işık huzmesi her vuruşta renk değiştiriyor, böylece nabzı hem duyabiliyor hem görebiliyorsun."
+        }
+      }
+    },
+    "10": {
+      "title": "Şarkı Söyleyen Taşlar",
+      "journalTitle": "Şarkıcı Taşlar",
+      "doneTitle": "Taşlar eline cevap veriyor",
+      "learned": {
+        "1": "Tıklama olayları",
+        "2": "Eylemler",
+        "3": "Etkileşimli programlar"
+      },
+      "story1": "Son kıyıda kumun içinde bir sıra uzun taş duruyor. Lyra birine vuruyor ama hiçbir şey olmuyor. “Bozuk değiller,” der Choon. “Bekliyorlar. Böyle bir taş ancak biri ona dokununca şarkı söyler, birinin de ona ne söyleyeceğini anlatması gerekir.”",
+      "story2": "Gerçek bir piyanoda tuş bir çekici iter, çekiç bir tele vurur ve tel şarkı söyler. Burada tıklama çekiçtir, seçtiğin nota da teldir.",
+      "mission": "İki taş, iki ses",
+      "mission1": "Bir taş zaten çalışıyor. Onun sol adlı kaplumbağası kaplumbağaya tıklanınca bloğuyla dinliyor ve eşleşen eylem sol çalıyor. Kendi adı ve kendi notası olan ikinci bir tuş kurmak için başlangıç, kaplumbağaya tıklanınca ve eylem bloklarını kopyala, Çal'a bas, sonra taşlarına tıkla.",
+      "secrets": "Gizli sesler",
+      "secrets1": "İki taş sana cevap verince yeni bir fikir dene. Her biri bir rozet saklıyor.",
+      "help": {
+        "nameKeys": {
+          "title": "Tuşlarına ad ver",
+          "text": "Her tuşun başlangıç yığınının en üstüne bir adı ayarla bloğu koy ve her tuşa do ve re gibi kendi adını ver."
+        },
+        "spreadKeys": {
+          "title": "Tuşları ayır",
+          "text": "Her tuşun başlangıç yığınının en üstüne, her tuş için farklı bir x ile bir xy'yi ayarla bloğu koy; böylece taşlar kumda birbirinden ayrı dursun."
+        },
+        "addDrum": {
+          "title": "Bir davul ekle",
+          "text": "Tuş eylemlerinden birindeki bir notanın içine bir davul bloğu koy; böylece o taş notasının altında bir davulla cevap versin."
+        },
+        "addAvatar": {
+          "title": "Bir avatar ekle",
+          "text": "Bir tuşun başlangıç yığınının en üstüne bir avatar bloğu koy ve bir resim seç; böylece her tuşun kendine ait bir yüzü olsun."
+        }
+      },
+      "notYet": {
+        "title": "Taşlar sessiz kalıyor",
+        "text": "Choon bir taşın eline cevap verdiğini duyuyor ama bir piyanonun birden fazla tuşa ihtiyacı var. Kendi notası olan ikinci bir tuş kurmak için blokları kopyala, sonra Çalışmamı kontrol et'e bas."
+      },
+      "rewards": {
+        "1": "Melodi parçası #10",
+        "2": "Kaptanın günlük sayfası #10",
+        "3": "Hazine ipucu: Bir taş yalnızca ona dokunan ele cevap verir."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Taş Şarkıcısı",
+          "message": "İlk taşa dokunuyorsun ve şarkı söylüyor, sonra ikincisi farklı bir sesle cevap veriyor. Kıyının yeniden bir piyanosu var."
+        },
+        "keyNamer": {
+          "label": "Tuş Adlandırıcı",
+          "message": "Gizli keşif: Tuş Adlandırıcı. Her taş artık kendi adını biliyor, böylece Lyra hangisini isterse çağırabiliyor."
+        },
+        "keySpacer": {
+          "label": "Tuş Aralayıcı",
+          "message": "Gizli keşif: Tuş Aralayıcı. Taşlar kumda birbirinden ayrı duruyor, böylece elin hiçbir zaman ikisine birden çarpmıyor."
+        },
+        "drumKey": {
+          "label": "Davul Tuşu",
+          "message": "Gizli keşif: Davul Tuşu. Bir taş notasının altında bir davulla cevap veriyor ve kum biraz titriyor."
+        },
+        "avatarKey": {
+          "label": "Taşın Yüzü",
+          "message": "Gizli keşif: Taşın Yüzü. Her tuşun kendine ait bir yüzü var ve kıyı sana geri bakıyor."
+        }
+      }
+    }
+  }
+}

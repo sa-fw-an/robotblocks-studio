@@ -148,6 +148,8 @@ function* runStackInThread(
 function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   run.thread.activeBlocks.push({ block: id, top: run.top });
   yield* passLoopGuard(run);
+  // Pausing first makes this block wait, so Step or Continue runs it.
+  if (run.state.pauseAt.has(id)) run.state.pauseRun(id);
   yield* waitUntilAllowed(run);
   const block = readBlock(run.state, id);
   const found = run.state.blocks.get(block.name);

@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Pagina web",
+  "description": "Salva il tuo progetto come una pagina web che lo suona, senza editor e senza installare niente, e riapre una pagina così come suo progetto.",
+  "label": "Pagina web che lo suona (HTML)",
+  "notOurPage": "Quella pagina web non contiene nessun progetto. Apri una pagina salvata da questa app con Esporta."
+}

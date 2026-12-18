@@ -22,6 +22,7 @@ export const ART_RULES: Readonly<Record<string, BlockRule>> = {
   setshade: { name: 'turtle.set-shade', slots: ['shade'] },
   setgrey: { name: 'turtle.set-grey', slots: ['grey'] },
   settranslucency: { name: 'turtle.set-translucency', slots: ['translucency'] },
+  setfont: { name: 'turtle.set-font', slots: ['font'] },
   fill: { name: 'turtle.fill', mouths: ['do'] },
   hollowline: { name: 'turtle.hollow-line', mouths: ['do'] },
   wrap: { name: 'turtle.wrap', slots: ['mode'], mouths: ['do'] },

@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Partition en direct",
+  "description": "Vois le programme comme une partition pendant qu'il joue : ses notes, ses tambours et les mouvements de la tortue sur une seule ligne de temps.",
+  "live-score": {
+    "label": "partition en direct",
+    "help": "Clique pour ouvrir la Partition en direct : les notes, les tambours et les mouvements de la tortue du programme dessinés comme une partition pendant qu'il joue."
+  },
+  "empty": "Appuie sur Jouer pour voir la partition ici.",
+  "turtleNumber": "tortue {number}",
+  "follow": "Suivre",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Dézoomer",
+    "in": "Agrandir",
+    "reset": "{percent}, revenir à la taille normale"
+  },
+  "playBar": "Jouer la mesure {bar}",
+  "view": "Vue",
+  "staff": "Portée",
+  "pianoRoll": "Rouleau de piano",
+  "mode": {
+    "label": "Mode",
+    "view": "Voir",
+    "edit": "Modifier"
+  },
+  "condensed": {
+    "parts": "Parties",
+    "separate": "Parties séparées",
+    "condensed": "Regroupées",
+    "name": "Toutes les parties",
+    "unavailable": "Regroupées a besoin que toutes les parties aient la même métrique, pour que leurs barres de mesure tombent ensemble. Ces parties ont des métriques différentes : passe à Parties séparées pour les voir."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "vers {instrument}",
+  "centsFromKey": "{cents} cents par rapport à {key}",
+  "clefLines": {
+    "forward": "avancer",
+    "back": "reculer",
+    "left": "gauche",
+    "right": "droite",
+    "set": "définir"
+  },
+  "moves": {
+    "forward": "avancer de {amount}",
+    "back": "reculer de {amount}",
+    "left": "gauche de {amount}",
+    "right": "droite de {amount}",
+    "arc": "arc {angle}, rayon {radius}",
+    "setHeading": "définir le cap {heading}",
+    "setXY": "définir x {x}, y {y}",
+    "bezier": "bezier vers x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, mesure {bar}, {thread}",
+    "move": "{move}, {seconds} secondes, {thread}",
+    "pickupNote": "{sound}, {value}, anacrouse, {thread}"
+  },
+  "values": {
+    "whole": "ronde",
+    "half": "blanche",
+    "quarter": "noire",
+    "eighth": "croche",
+    "sixteenth": "double croche",
+    "thirtySecond": "triple croche",
+    "sixtyFourth": "quadruple croche",
+    "dotted": "{value} pointée",
+    "doubleDotted": "{value} doublement pointée",
+    "other": "note de {value}"
+  },
+  "edit": {
+    "changed": "Changé en {value}.",
+    "fromBlocks": "Ceci vient d'autres blocs. Change-le dans les blocs.",
+    "onlyInBlocks": "Ceci ne peut être changé que dans les blocs.",
+    "setDrum": "Ce tambour vient d'un bloc définir le tambour. Change-le dans les blocs.",
+    "changesAll": "Change les {count} endroits où ce bloc joue.",
+    "added": "Ajouté : {value}. Appuie sur Jouer pour l'écouter.",
+    "notOnce": "La note avant cet endroit joue plus d'une fois. Ajoute la note dans les blocs.",
+    "tied": "Liée à la note suivante. Appuie sur Jouer pour l'écouter.",
+    "untied": "Liaison retirée. Appuie sur Jouer pour l'écouter.",
+    "noNextNote": "Il n'y a pas de note après celle-ci à laquelle la lier.",
+    "tieNotNext": "La note suivante n'est pas le bloc juste après celui-ci. Lie-les dans les blocs.",
+    "tieSamePitch": "Une liaison relie la même hauteur, et ces notes n'en ont aucune en commun.",
+    "tupletMade": "Nolet de {count} notes créé. Appuie sur Jouer pour l'écouter.",
+    "tupletRemoved": "Nolet retiré. Appuie sur Jouer pour l'écouter.",
+    "tupletTooFew": "Il n'y a pas {count} notes à partir de celle-ci.",
+    "tupletNotInRow": "Ces {count} notes ne sont pas des blocs note à la suite. Crée le nolet dans les blocs.",
+    "notTuplet": "Ces {count} notes font une valeur de note simple, donc elles ne forment pas de nolet.",
+    "inTuplet": "Cette note est déjà dans un nolet. Change-la dans les blocs.",
+    "unevenShift": "Des blocs comme inverser autour de cette note déplacent chaque hauteur différemment. Change-la dans les blocs.",
+    "tiedWrittenDifferently": "Ces notes liées sont écrites différemment, donc elles ne peuvent pas changer ensemble. Change-les dans les blocs.",
+    "condensed": "Passe à Parties séparées pour modifier."
+  },
+  "steps": {
+    "pitch": "Changer une hauteur sur la Partition en direct",
+    "length": "Changer la durée d'une note sur la Partition en direct",
+    "drum": "Changer un tambour sur la Partition en direct",
+    "move": "Changer un mouvement de tortue sur la Partition en direct",
+    "add": "Ajouter une note depuis la Partition en direct",
+    "tie": "Lier des notes sur la Partition en direct",
+    "untie": "Délier des notes sur la Partition en direct",
+    "tuplet": "Créer un nolet sur la Partition en direct",
+    "untuplet": "Retirer un nolet sur la Partition en direct"
+  },
+  "slots": {
+    "steps": "pas",
+    "degrees": "degrés",
+    "angle": "angle",
+    "radius": "rayon",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Boucle, {passes} passages, {thread}"
+  },
+  "actions": {
+    "label": "Note choisie",
+    "tie": "Lier",
+    "tuplet": "Nolet…",
+    "tupletCounts": "Nolet de combien de notes",
+    "tupletOf": "Nolet de {count} notes"
+  },
+  "toolLine": "Voir les notes comme une partition pendant qu'elles jouent",
+  "play": "Jouer"
+}

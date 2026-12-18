@@ -1,12 +1,21 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginInfo } from '@rbs/plugin-api';
+import type { PluginGroup, PluginInfo } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
-import { Icon, pluginIcon } from '@rbs/plugin-api';
+import { Icon, IconButton, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { hasSearch, inWordOrder } from '../window/word-order';
 import { listTitles } from './toggle-question';
 import type { PluginState } from './toggle-question';
+
+// The headings in the order the page shows them. A plugin with no group goes under Other.
+const GROUP_ORDER: readonly (PluginGroup | 'other')[] = [
+  'blocks',
+  'tools',
+  'files',
+  'app',
+  'other',
+];
 
 type PluginListProps = {
   state: PluginState;
@@ -14,6 +23,9 @@ type PluginListProps = {
   chosen: readonly string[];
   search: string;
   toggle: (plugin: string) => void;
+  // The plugins that have their own settings section, and a way to open one.
+  sectionNames: readonly string[];
+  openSection: (name: string) => void;
 };
 
 // A need that was added by itself says who needs it; any other plugin says what it needs.
@@ -30,9 +42,16 @@ function tagFor(state: PluginState, chosen: readonly string[], info: PluginInfo)
   return fillWords(state.findText('plugins.tagNeeds'), { names: listTitles(state, info.needs) });
 }
 
-type PluginRowProps = { state: PluginState; info: PluginInfo; tag: string; toggle: () => void };
+type PluginRowProps = {
+  state: PluginState;
+  info: PluginInfo;
+  tag: string;
+  toggle: () => void;
+  // Opens the plugin's settings section; missing when it has none.
+  openSettings: (() => void) | undefined;
+};
 
-function PluginRow({ state, info, tag, toggle }: PluginRowProps): ReactNode {
+function PluginRow({ state, info, tag, toggle, openSettings }: PluginRowProps): ReactNode {
   const aboutId = useId();
   const title = state.findText(info.title);
   return (
@@ -45,6 +64,13 @@ function PluginRow({ state, info, tag, toggle }: PluginRowProps): ReactNode {
           {state.findText(info.description)}
         </span>
       </span>
+      {openSettings !== undefined && (
+        <IconButton
+          icon="settings"
+          label={fillWords(state.findText('plugins.openSettings'), { name: title })}
+          onClick={openSettings}
+        />
+      )}
       <input
         type="checkbox"
         role="switch"
@@ -61,27 +87,50 @@ function matchesSearch(state: PluginState, info: PluginInfo, search: string): bo
   return hasSearch(`${state.findText(info.title)} ${state.findText(info.description)}`, search);
 }
 
-/** One row per plugin, A to Z, with its name, what it adds, a tag about its needs, and an on/off switch. */
-export function PluginList({ state, chosen, search, toggle }: PluginListProps): ReactNode {
+type GroupProps = PluginListProps & { group: PluginGroup | 'other'; plugins: PluginInfo[] };
+
+function PluginGroupList(props: GroupProps): ReactNode {
+  const { state, group } = props;
+  const headingId = useId();
+  return (
+    <section className="rbs-plugin-group" aria-labelledby={headingId} data-plugin-group={group}>
+      <h4 id={headingId}>{state.findText(`plugins.groups.${group}`)}</h4>
+      <ul className="rbs-plugin-list">
+        {props.plugins.map((info) => (
+          <PluginRow
+            key={info.name}
+            state={state}
+            info={info}
+            tag={tagFor(state, props.chosen, info)}
+            toggle={() => {
+              props.toggle(info.name);
+            }}
+            openSettings={
+              props.sectionNames.includes(info.name)
+                ? () => {
+                    props.openSection(info.name);
+                  }
+                : undefined
+            }
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** One row per plugin under its group's heading, A to Z, with what it adds, a tag about its needs, and an on/off switch. */
+export function PluginList(props: PluginListProps): ReactNode {
+  const { state, search } = props;
   const shown = inWordOrder(state.catalog, (info) => state.findText(info.title)).filter((info) =>
     matchesSearch(state, info, search),
   );
   if (shown.length === 0) {
     return <EmptyState icon="puzzle" words={state.findText('plugins.noMatches')} />;
   }
-  return (
-    <ul className="rbs-plugin-list">
-      {shown.map((info) => (
-        <PluginRow
-          key={info.name}
-          state={state}
-          info={info}
-          tag={tagFor(state, chosen, info)}
-          toggle={() => {
-            toggle(info.name);
-          }}
-        />
-      ))}
-    </ul>
-  );
+  return GROUP_ORDER.map((group) => {
+    const plugins = shown.filter((info) => (info.group ?? 'other') === group);
+    if (plugins.length === 0) return null;
+    return <PluginGroupList key={group} {...props} group={group} plugins={plugins} />;
+  });
 }

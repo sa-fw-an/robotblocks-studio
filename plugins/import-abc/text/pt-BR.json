@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Arquivos ABC",
+  "description": "Deixa Importar música ler arquivos de partitura ABC (.abc), cada melodia de um livro de melodias separada.",
+  "noTune": "Esse arquivo não tem nenhuma melodia ABC. Cada melodia começa com uma linha como X:1.",
+  "tooLong": "Essa música tocaria por tempo demais: as repetições ou os saltos D.C. e D.S. dão voltas demais. O arquivo pode estar com defeito."
+}

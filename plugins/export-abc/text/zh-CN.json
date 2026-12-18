@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC 导出",
+  "description": "把项目演奏的音乐保存为 ABC。ABC 是一种简短的文字乐谱，很多网站都能显示和播放它。",
+  "label": "ABC 乐谱",
+  "save-abc": {
+    "label": "保存为 ABC",
+    "slots": {
+      "file": "文件"
+    },
+    "help": "把这次运行到目前为止演奏的音乐保存为 ABC 文件。"
+  }
+}

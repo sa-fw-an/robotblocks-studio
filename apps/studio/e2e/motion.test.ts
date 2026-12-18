@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { choosePalette, openApp, paletteBlocks, pickPreset, workspaceBlocks } from './app-page';
-import type { Point } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { turnOnPlugins } from './settings-page';
+import { workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlocks } from './palette-page';
+import { showTool } from './tool-page';
+import type { Point } from './pointer-page';
 
 const CALM_KEYFRAMES = /bounce|pop|jump|wiggle|pulse|shake|spring/i;
 
@@ -203,4 +207,24 @@ test('with reduced motion nothing in the window moves', async ({ page }) => {
   );
 
   expect(moving).toEqual([]);
+});
+
+test('a minimized window shrinks calmly toward the tray, and comes back at once', async ({
+  page,
+}) => {
+  await openApp(page);
+  await pickPreset(page, 'Music');
+  await turnOnPlugins(page, ['Tempo']);
+  const tempo = await showTool(page, 'Tempo');
+
+  await tempo.getByRole('button', { name: 'Minimize' }).click();
+
+  // A minimized window is inert and hidden from screen readers, so it is found by its mark, not its role.
+  const minimized = page.locator('.rbs-tool-window[data-minimized]');
+  await expect(minimized).toHaveCSS('scale', '0.6');
+  expect(await minimized.evaluate((frame) => getComputedStyle(frame).transitionProperty)).toBe(
+    'opacity, scale, translate, visibility',
+  );
+  await page.getByRole('button', { name: 'Bring back Tempo' }).click();
+  await expect(tempo).toBeFocused();
 });

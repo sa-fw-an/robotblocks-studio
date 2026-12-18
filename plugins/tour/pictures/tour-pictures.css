@@ -11,7 +11,9 @@
 
 .tour-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 1.5rem;
 }
 
@@ -29,17 +31,15 @@
 
 /* The part a slide is about has the accent ring round it. */
 .tour-lit > button,
-.tour-lit-square,
-.tour-run[data-lit='play'] .rbs-play,
-.tour-run[data-lit='stop'] button:has(> .rbs-icon-stop),
-.tour-run[data-lit='step'] button:has(> .rbs-icon-step),
-.tour-run[data-lit='slow'] .rbs-speed {
+.tour-run[data-lit~='play'] .rbs-play,
+.tour-run[data-lit~='stop'] button:has(> .rbs-icon-stop),
+.tour-run[data-lit~='step'] button:has(> .rbs-icon-step),
+.tour-run[data-lit~='slow'] .rbs-speed {
   outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
-.tour-lit-row,
-.rbs-project-actions .tour-lit-row {
+.tour-lit-row {
   background: var(--rbs-surface-selected);
 }
 
@@ -47,24 +47,21 @@
   color: var(--ui-accent);
 }
 
-/* A menu, the workspace's buttons and the list sit in the picture, not floating over the window. */
-.tour-menu,
-.tour-workspace-buttons {
+/* A menu sits in the picture, not floating over the window. */
+.tour-menu {
   position: static;
-}
-
-.tour-toolbar-end {
-  display: flex;
-  gap: 0.25rem;
 }
 
 /* The workspace, with its own faint dot grid. */
 .tour-workspace {
   position: relative;
   display: grid;
-  place-items: center;
-  width: 20rem;
-  height: 11rem;
+  place-items: start;
+  box-sizing: border-box;
+  width: 30rem;
+  height: 12rem;
+  padding: 0.75rem;
+  zoom: 0.8;
   overflow: hidden;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -74,9 +71,15 @@
   background-size: 20px 20px;
 }
 
-/* The stage card, the size of a small one, in the stage's own shape. */
+.tour-workspace .tour-menu {
+  z-index: 1;
+}
+
+/* The stage card, the size of a small one, in the stage's own shape. Its header has room for all its buttons. */
 .tour-stage {
-  width: 14rem;
+  flex: none;
+  width: 20rem;
+  zoom: 0.72;
   overflow: hidden;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -118,7 +121,7 @@
 .tour-block {
   stroke-width: 2px;
   stroke-linejoin: round;
-  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ui-text) 22%, transparent));
+  filter: drop-shadow(0 1px 1.5px var(--rbs-block-shadow));
 }
 
 .tour-block-words,
@@ -153,65 +156,7 @@
   scale: -1 1;
 }
 
-.tour-bigger {
-  zoom: 1.5;
-}
-
-.tour-selection {
-  position: relative;
-  padding: 0.75rem;
-}
-
-.tour-selection .rbs-selection-box {
-  inset: 0;
-}
-
-/* The palette bar, with each palette's tile and name. */
-.tour-palette-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  width: 10rem;
-  padding: 0.5rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
-}
-
-.tour-palette-bar > :first-child {
-  align-self: flex-start;
-}
-
-.tour-palette-row {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.5rem;
-  padding-inline: 0.5rem;
-  font-weight: var(--rbs-weight-strong);
-}
-
-.tour-presets {
-  flex-wrap: nowrap;
-  margin: 0;
-}
-
-.tour-presets button {
-  flex-direction: column;
-  align-items: center;
-}
-
-.tour-key {
-  display: grid;
-  place-items: center;
-  min-width: 4rem;
-  height: 3.25rem;
-  padding-inline: 1rem;
-  border: 1px solid var(--ui-border);
-  border-block-end-width: 3px;
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  font-family: var(--rbs-font);
-  font-size: 1.125rem;
-  font-weight: var(--rbs-weight-strong);
+/* A picture of a big part of the window is drawn smaller, so it fits the slide. */
+.tour-small {
+  zoom: 0.75;
 }

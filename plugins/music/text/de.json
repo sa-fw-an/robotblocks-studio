@@ -1,33 +1,118 @@
 {
   "title": "Musik",
+  "description": "Noten, Pausen, Tonhöhe, Tempo, Taktart, Tonart, Instrument und Lautstärke.",
+  "staffs": "Notensysteme",
   "palettes": {
     "rhythm": "Rhythmus",
-    "meter": "Meter",
-    "pitch": "Tonlage",
+    "meter": "Taktart",
+    "pitch": "Tonhöhe",
     "intervals": "Intervalle",
     "tone": "Ton",
     "ornament": "Ornament",
-    "volume": "Volumen"
+    "volume": "Lautstärke"
+  },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "Note",
+    "rest": "Pause",
+    "note-g4": "Note mit G4",
+    "note-hertz": "Note mit 392 Hertz",
+    "note-pitch-number": "Note mit Tonnummer 7",
+    "note-step": "Note eine Stufe höher",
+    "note-nth-modal-pitch": "Note mit n-ter Tonhöhe im Modus",
+    "note-scale-degree": "Note mit Tonleiterstufe 5",
+    "note-seconds": "Note in Sekunden",
+    "whole-note": "ganze Note",
+    "half-note": "halbe Note",
+    "quarter-note": "Viertelnote",
+    "eighth-note": "Achtelnote",
+    "sixteenth-note": "1/16-Note",
+    "thirty-second-note": "1/32-Note",
+    "sixty-fourth-note": "1/64-Note",
+    "tuplet": "Tuole",
+    "quintuplet": "Quintole",
+    "septuplet": "Septole",
+    "pitch-g4": "Tonhöhe G4",
+    "accidental": "Vorzeichen",
+    "flat": "erniedrigt",
+    "sharp": "erhöht",
+    "pitch-as": "Tonhöhen-Umwandler",
+    "midi": "MIDI",
+    "octave": "Oktave",
+    "unison": "Prime",
+    "second": "Sekunde",
+    "third": "Terz",
+    "fourth": "Quarte",
+    "fifth": "Quinte",
+    "sixth": "Sexte",
+    "seventh": "Septime",
+    "down-third": "Terz abwärts",
+    "down-sixth": "Sexte abwärts",
+    "define-mode": "Modus festlegen"
+  },
+  "errors": {
+    "notNoteValue": "Ein Notenwert muss eine Zahl sein, wie 1/4, aber hier steht '{value}'.",
+    "noteValueNotPositive": "Eine Notenlänge muss größer als 0 sein.",
+    "swingTooLong": "Der Swing muss kleiner sein als der Notenwert, den er schwingt, sonst bleibt für die zweite Note jedes Paars keine Länge übrig.",
+    "notPitch": "'{value}' ist keine Tonhöhe. Versuch einen Namen und eine Oktave, wie sol 4 oder G4.",
+    "notInstrument": "'{value}' ist kein Instrument.",
+    "noAction": "Es gibt keine Aktion mit dem Namen '{name}'.",
+    "notTemperament": "'{value}' ist kein Temperament, das dieser Block benutzen kann. Ein eigenes braucht Verhältnisse wie 1/1 9/8 5/4 in der Einstellung für das eigene Temperament.",
+    "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks.",
+    "needsStage": "Dieser Block braucht das Plugin Bühne. Schalte es in den Einstellungen ein."
   },
   "settings": {
     "tempo": {
-      "label": "Geschwindigkeit"
+      "label": "Tempo",
+      "help": "Viertelnoten pro Minute, in denen die Musik spielt, bis ein Block ein anderes Tempo festlegt."
     },
     "meter": {
-      "label": "Meter"
+      "label": "Taktart",
+      "help": "Wie viele Schläge einen Takt ergeben und welche Note einen Schlag bekommt.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Schlüssel"
+      "label": "Tonart",
+      "help": "Die Tonart, in der Lieder beginnen.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "Modus",
+      "help": "Die Tonleiter, in der Lieder beginnen.",
       "major": "Dur",
       "minor": "Moll",
-      "dorian": "dorian",
+      "dorian": "dorisch",
       "phrygian": "phrygisch",
-      "lydian": "Lydisch",
+      "lydian": "lydisch",
       "mixolydian": "mixolydisch",
-      "locrian": "Lokrisch",
+      "locrian": "lokrisch",
       "ionian": "ionisch",
       "aeolian": "äolisch",
       "harmonic-major": "harmonisches Dur",
@@ -35,16 +120,16 @@
       "harmonic-minor": "harmonisches Moll",
       "melodic-minor": "melodisches Moll",
       "jazz-minor": "Jazz-Moll",
-      "arabic": "Arabisch",
+      "arabic": "arabisch",
       "byzantine": "byzantinisch",
-      "enigmatic": "rätselhaft",
+      "enigmatic": "enigmatisch",
       "ethiopian": "äthiopisch",
-      "geez": "Meine Güte",
-      "hindu": "Hindu",
+      "geez": "Ge’ez",
+      "hindu": "hinduistisch",
       "hungarian": "ungarisch",
-      "maqam": "maqam",
-      "romanian-minor": "rumänischer Minderjähriger",
-      "spanish-gypsy": "spanischer Zigeuner",
+      "maqam": "Maqam",
+      "romanian-minor": "rumänisches Moll",
+      "spanish-gypsy": "phrygisch-dominant",
       "octatonic": "oktatonisch",
       "spanish": "Spanisch",
       "bebop": "Bebop",
@@ -52,158 +137,287 @@
       "algerian": "algerisch",
       "chromatic": "chromatisch",
       "minor-blues": "Moll-Blues",
-      "major-blues": "großer Blues",
-      "whole-tone": "ganzen Ton",
+      "major-blues": "Dur-Blues",
+      "whole-tone": "Ganzton",
       "augmented": "übermäßig",
       "prometheus": "Prometheus",
       "minor-pentatonic": "Moll-Pentatonik",
       "major-pentatonic": "Dur-Pentatonik",
+      "alt-pentatonic": "andere Pentatonik",
       "chinese": "chinesisch",
       "egyptian": "ägyptisch",
       "hirajoshi": "Hirajoshi",
       "in": "In",
-      "minyo": "verheiratet",
+      "minyo": "Min’yō",
       "fibonacci": "Fibonacci",
-      "custom": "Benutzerdefiniert"
+      "custom": "eigener"
     },
     "instrument": {
-      "label": "Instrument"
+      "label": "Instrument",
+      "help": "Das Instrument, mit dem Noten spielen, bis ein Block ein anderes wählt."
+    },
+    "pitch-names": {
+      "label": "Tonnamen",
+      "help": "Zeige Tonhöhen als Solmisation (do, re, mi), Buchstaben (C, D, E) oder ostindische Namen (sa, re, ga).",
+      "solfege": "Solmisation",
+      "letters": "Buchstaben",
+      "east-indian": "Ostindisch (sa, re, ga)"
+    },
+    "a4": {
+      "label": "Stimmton A4",
+      "help": "Wie viele Hertz das A über dem mittleren C hat."
     },
     "movable-do": {
-      "label": "Bewegliche Do"
+      "label": "Bewegliches Do",
+      "help": "Wenn an, ist do die erste Note der Tonart. Wenn aus, ist do immer C."
     },
     "temperament": {
       "label": "Temperament",
-      "just": "nur Intonation",
-      "pythagorean": "Pythagoräer",
-      "custom": "Benutzerdefiniert"
+      "help": "Wie Tonhöhen gestimmt sind: gleichstufig oder mit einem anderen Stimmungssystem.",
+      "equal": "gleichstufig (12 Stufen)",
+      "just": "reine Stimmung",
+      "pythagorean": "pythagoreisch",
+      "meantone": "mitteltönig (Viertelkomma, 12 Stufen)",
+      "equal-5": "gleichstufig (5 Stufen)",
+      "equal-7": "gleichstufig (7 Stufen)",
+      "equal-17": "gleichstufig (17 Stufen)",
+      "equal-19": "gleichstufig (19 Stufen)",
+      "equal-31": "gleichstufig (31 Stufen)",
+      "custom": "eigenes",
+      "meantone-third": "mitteltönig (1/3 Komma, 19 Stufen)",
+      "meantone-quarter": "mitteltönig (1/4 Komma, 21 Stufen)"
+    },
+    "custom-temperament": {
+      "label": "Eigenes Temperament",
+      "help": "Das Verhältnis jeder Stufe einer Oktave über dem Grundton, beginnend mit 1/1, wie 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Eigene Oktave",
+      "help": "Das Verhältnis, bei dem sich das eigene Temperament wiederholt, wie 2/1 für die Oktave oder 3/1. Andere Temperamente wiederholen sich bei 2/1."
     }
   },
   "pitch-wheel": {
-    "label": "Tonlage",
+    "label": "Tonhöhe",
     "name": "Name",
+    "accidental": "Erhöht oder erniedrigt",
     "octave": "Oktave"
   },
   "note-value-wheel": {
-    "label": "Wert beachten",
+    "label": "Notenwert",
     "note": "Note",
-    "triplet": "Triplett"
+    "kind": "Punktiert oder Triole",
+    "plain": "einfach",
+    "dotted": "punktiert",
+    "triplet": "Triole"
   },
   "note": {
     "label": "Note",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Spielt die Tonhöhen darin zusammen, für diesen Notenwert: 1/4 ist eine Viertelnote."
   },
   "rest": {
-    "label": "Zurücksetzen"
+    "label": "Pause",
+    "help": "Leg sie in eine Note, um für die Länge dieser Note still zu sein."
+  },
+  "dot": {
+    "label": "Punkt",
+    "slots": {
+      "dots": "Punkte"
+    },
+    "help": "Macht die Noten darin um die Hälfte länger: Eine punktierte 1/4 dauert 3/8."
   },
   "tie": {
-    "label": "Zusammenführen"
+    "label": "Haltebogen",
+    "help": "Verbindet Noten mit derselben Tonhöhe darin zu einer langen Note."
   },
   "note-value": {
-    "label": "Notenwert"
+    "label": "Notenwert",
+    "help": "Der Wert der Note, in der dieser Block steckt, wie 1/4. Außerhalb einer Note der Wert der zuletzt gespielten Note."
   },
   "set-tempo": {
+    "label": "Setze Tempo",
     "slots": {
       "bpm": "Schläge pro Minute (BPM)",
       "beat-value": "Schlagwert"
-    }
+    },
+    "help": "Legt fest, wie schnell diese Schildkröte spielt, ab ihrer nächsten Note."
   },
   "master-tempo": {
+    "label": "Haupttempo",
     "slots": {
       "bpm": "Schläge pro Minute (BPM)",
       "beat-value": "Schlagwert"
-    }
+    },
+    "help": "Legt fest, wie schnell jede Schildkröte spielt, außer sie hat ihr eigenes Tempo festgelegt."
   },
   "set-meter": {
+    "label": "Setze Taktart",
     "slots": {
+      "beats": "Schläge",
       "value": "Schlagwert"
-    }
+    },
+    "help": "Legt fest, wie viele Schläge einen Takt ergeben und welche Note einen Schlag bekommt, wie 3 Schläge zu je 1/4."
   },
   "on-every-beat": {
-    "label": "bei jedem Schlag tun",
+    "label": "bei jedem Schlag mache",
     "slots": {
       "action": "Aktion"
-    }
+    },
+    "help": "Führt die Aktion zu Beginn jedes Schlags aus, solange diese Schildkröte spielt."
   },
   "on-every-note": {
-    "label": "auf jede Note tun",
+    "label": "bei jeder Note mache",
     "slots": {
       "action": "Aktion"
-    }
+    },
+    "help": "Führt die Aktion zu Beginn jeder Note aus, die diese Schildkröte spielt."
   },
   "beat-count": {
-    "label": "Schlaganzahl"
+    "label": "Schlag im Takt",
+    "help": "Der Schlag im Takt, auf dem diese Schildkröte gerade ist, wie 1, 2, 3 oder 4. In der Mitte von Schlag 2 ist es 5/2."
   },
   "notes-played": {
-    "label": "Noten gespielt",
+    "label": "gespielte Noten",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Wie viele Noten mit diesem Wert diese Schildkröte bisher gespielt hat."
   },
   "whole-notes-played": {
-    "label": "ganze Noten gespielt"
+    "label": "gespielte ganze Noten",
+    "help": "Wie viele ganze Noten diese Schildkröte bisher gespielt hat."
+  },
+  "note-count": {
+    "label": "Notenzähler",
+    "slots": {
+      "action": "Aktion"
+    },
+    "help": "Wie viele Noten die Aktion spielt, gezählt, ohne sie zu spielen. Pausen zählen mit."
+  },
+  "note-values-sum": {
+    "label": "Summe der Notenwerte",
+    "slots": {
+      "action": "Aktion"
+    },
+    "help": "Wie lange die Noten der Aktion dauern, in ganzen Noten, gezählt, ohne sie zu spielen: eine 1/4- und eine 1/8-Note ergeben 3/8."
   },
   "pitch": {
-    "label": "Tonlage",
+    "label": "Tonhöhe",
     "slots": {
-      "pitch": "Tonlage"
-    }
+      "pitch": "Tonhöhe"
+    },
+    "help": "Fügt der Note, in der er steckt, eine Tonhöhe hinzu, wie sol 4."
   },
   "pitch-number": {
-    "label": "Stellplatznummer",
+    "label": "Tonhöhennummer",
     "slots": {
       "number": "Zahl"
-    }
+    },
+    "help": "Fügt eine Tonhöhe über ihre Nummer hinzu: 0 ist C4, 7 ist G4, und jeder Schritt ist ein Halbton."
   },
   "hertz": {
     "label": "Hertz",
     "slots": {
       "hz": "Hertz"
-    }
+    },
+    "help": "Fügt der Note, in der er steckt, eine Tonhöhe in Hertz hinzu, wie 440."
+  },
+  "step-pitch": {
+    "label": "Tonleiterschritt",
+    "slots": {
+      "steps": "Schritte"
+    },
+    "help": "Fügt die Tonhöhe so viele Tonleiterschritte von der letzten Tonhöhe entfernt hinzu: 1 nach sol ist la."
   },
   "sharp": {
-    "label": "Um einen Halbton erhöht ♯"
+    "label": "erhöht ♯",
+    "help": "Macht die Tonhöhen darin einen Halbton höher."
   },
   "flat": {
-    "label": "Um einen Halbton erniedrigt ♭"
+    "label": "erniedrigt ♭",
+    "help": "Macht die Tonhöhen darin einen Halbton tiefer."
   },
   "current-pitch": {
-    "label": "aktuelle Tonhöhe"
+    "label": "aktuelle Tonhöhe",
+    "help": "Die letzte Tonhöhe, die diese Schildkröte gespielt hat."
   },
   "pitch-as": {
+    "label": "Tonhöhe als",
     "slots": {
-      "pitch": "Tonlage"
+      "pitch": "Tonhöhe",
+      "as": "als"
     },
+    "help": "Gibt eine Tonhöhe als Buchstaben, als Solmisationsnamen, in Hertz, als Tonnummer oder als eine andere Angabe zur Tonhöhe, wie ihre Tonleiterstufe oder ihre Höhe im Notensystem.",
     "options": {
+      "letter": "Buchstabe",
+      "solfege": "Solmisation",
       "hertz": "Hertz",
-      "pitch-number": "Stellplatznummer",
+      "pitch-number": "Tonhöhennummer",
       "alphabet": "Alphabet",
-      "letter-class": "Briefklasse",
-      "pitch-class": "Pitch-Klasse",
-      "scalar-class": "Skalarklasse",
-      "scale-degree": "Skalengrad",
-      "nth-degree": "n. Grad",
-      "staff-y": "Personal dort",
-      "pitch-to-color": "Tonhöhe zu Farbe",
-      "pitch-to-shade": "Pech bis Schatten"
+      "letter-class": "Buchstabenklasse",
+      "solfege-syllable": "Solmisationssilbe",
+      "solfege-class": "Solmisationsklasse",
+      "pitch-class": "Tonklasse",
+      "scalar-class": "Tonleiterklasse",
+      "scale-degree": "Tonleiterstufe",
+      "nth-degree": "n-te Stufe",
+      "staff-y": "Notensystem y",
+      "pitch-to-color": "Tonhöhe als Farbe",
+      "pitch-to-shade": "Tonhöhe als Schattierung"
+    }
+  },
+  "random-solfege": {
+    "label": "zufällige Solmisation",
+    "slots": {
+      "from": "von",
+      "to": "bis"
+    },
+    "help": "Gibt einen zufällig gewählten Solmisationsnamen, vom ersten Namen bis zum zweiten. Von sol bis re geht es weiter in die nächste Oktave: sol, la, ti, do oder re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
-    "label": "Notenschlüssel auswählen",
+    "label": "Setze Tonart",
     "slots": {
-      "key": "Schlüssel",
+      "key": "Tonart",
       "mode": "Modus"
     },
+    "help": "Legt Tonart und Modus fest, wie C-Dur. Tonleiterschritte und Intervalle benutzen sie.",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "Dur",
       "minor": "Moll",
-      "dorian": "dorian",
+      "dorian": "dorisch",
       "phrygian": "phrygisch",
-      "lydian": "Lydisch",
+      "lydian": "lydisch",
       "mixolydian": "mixolydisch",
-      "locrian": "Lokrisch",
+      "locrian": "lokrisch",
       "ionian": "ionisch",
       "aeolian": "äolisch",
       "harmonic-major": "harmonisches Dur",
@@ -211,16 +425,16 @@
       "harmonic-minor": "harmonisches Moll",
       "melodic-minor": "melodisches Moll",
       "jazz-minor": "Jazz-Moll",
-      "arabic": "Arabisch",
+      "arabic": "arabisch",
       "byzantine": "byzantinisch",
-      "enigmatic": "rätselhaft",
+      "enigmatic": "enigmatisch",
       "ethiopian": "äthiopisch",
-      "geez": "Meine Güte",
-      "hindu": "Hindu",
+      "geez": "Ge’ez",
+      "hindu": "hinduistisch",
       "hungarian": "ungarisch",
-      "maqam": "maqam",
-      "romanian-minor": "rumänischer Minderjähriger",
-      "spanish-gypsy": "spanischer Zigeuner",
+      "maqam": "Maqam",
+      "romanian-minor": "rumänisches Moll",
+      "spanish-gypsy": "phrygisch-dominant",
       "octatonic": "oktatonisch",
       "spanish": "Spanisch",
       "bebop": "Bebop",
@@ -228,217 +442,400 @@
       "algerian": "algerisch",
       "chromatic": "chromatisch",
       "minor-blues": "Moll-Blues",
-      "major-blues": "großer Blues",
-      "whole-tone": "ganzen Ton",
+      "major-blues": "Dur-Blues",
+      "whole-tone": "Ganzton",
       "augmented": "übermäßig",
       "prometheus": "Prometheus",
       "minor-pentatonic": "Moll-Pentatonik",
       "major-pentatonic": "Dur-Pentatonik",
+      "alt-pentatonic": "andere Pentatonik",
       "chinese": "chinesisch",
       "egyptian": "ägyptisch",
       "hirajoshi": "Hirajoshi",
       "in": "In",
-      "minyo": "verheiratet",
+      "minyo": "Min’yō",
       "fibonacci": "Fibonacci",
-      "custom": "Benutzerdefiniert"
+      "custom": "eigener"
     }
   },
+  "movable-do": {
+    "label": "bewegliches Do",
+    "slots": {
+      "on": "an"
+    },
+    "help": "Wenn an, ist do die erste Note der Tonart. Wenn aus, ist do immer C."
+  },
+  "scalar-interval": {
+    "label": "Tonleiter-Intervall",
+    "slots": {
+      "steps": "Schritte"
+    },
+    "help": "Jede Tonhöhe darin spielt auch so viele Tonleiterschritte entfernt: 4 Schritte höher ist eine Quinte."
+  },
   "set-instrument": {
-    "label": "Instrument einstellen",
+    "label": "Setze Instrument",
     "slots": {
       "instrument": "Instrument"
-    }
+    },
+    "help": "Die Noten darin spielen mit diesem Instrument."
   },
   "vibrato": {
     "label": "Vibrato",
     "slots": {
       "intensity": "Intensität",
       "rate": "Rate"
-    }
+    },
+    "help": "Lässt die Noten darin in der Tonhöhe auf und ab wackeln."
+  },
+  "staccato": {
+    "label": "Staccato",
+    "slots": {
+      "length": "Länge"
+    },
+    "help": "Macht die Noten darin kurz und abgesetzt."
+  },
+  "slur": {
+    "label": "Legato",
+    "slots": {
+      "length": "Länge"
+    },
+    "help": "Lässt die Noten darin weich ineinander übergehen."
   },
   "set-volume": {
+    "label": "Setze Lautstärke",
     "slots": {
-      "volume": "Volumen"
-    }
+      "volume": "Lautstärke"
+    },
+    "help": "Die Noten darin spielen mit dieser Lautstärke, von 0 (still) bis 100 (am lautesten)."
+  },
+  "crescendo": {
+    "label": "Crescendo",
+    "slots": {
+      "change": "Änderung"
+    },
+    "help": "Jede Note darin ist um so viel lauter als die davor. Danach geht die Lautstärke zurück."
   },
   "set-master-volume": {
-    "label": "Master-Lautstärke einstellen",
+    "label": "Setze Hauptlautstärke",
     "slots": {
-      "volume": "Volumen"
-    }
+      "volume": "Lautstärke"
+    },
+    "help": "Legt die Lautstärke aller Klänge fest, von 0 (still) bis 100 (am lautesten)."
+  },
+  "multiply-note-value": {
+    "label": "Notenwert multiplizieren",
+    "slots": {
+      "factor": "Faktor"
+    },
+    "help": "Multipliziert jeden Notenwert darin mit dieser Zahl: 1/2 macht aus 1/4-Noten 1/8-Noten."
   },
   "swing": {
+    "label": "Swing",
     "slots": {
+      "amount": "Swing-Stärke",
       "value": "Notenwert"
-    }
+    },
+    "help": "In jedem Notenpaar mit diesem Wert wird die erste länger und die zweite kürzer, für einen hüpfenden Rhythmus."
   },
   "tuplet": {
-    "label": "Triplet",
+    "label": "Tuole",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Sammelt die Noten darin und passt sie alle in diesen einen Wert, jede mit ihrem Anteil: drei 1/8-Noten in einer 1/4 ergeben Triolen."
   },
   "rhythm": {
     "label": "Rhythmus",
     "slots": {
       "count": "Anzahl der Noten",
       "value": "Notenwert"
-    }
+    },
+    "help": "Spielt so viele Noten mit einem Wert, wie 3 Noten zu je 1/4."
+  },
+  "skip-notes": {
+    "label": "Noten überspringen",
+    "slots": {
+      "every": "wie viele"
+    },
+    "help": "Nach jeder Note darin, die spielt, sind so viele Noten still, behalten aber ihre Zeit: 2 spielt eine Note und überspringt dann zwei."
   },
   "backward": {
-    "label": "Rückwerts"
+    "label": "rückwärts",
+    "help": "Führt die Blöcke darin von unten nach oben aus, sodass eine Melodie rückwärts spielt."
+  },
+  "duplicate": {
+    "label": "wiederholen",
+    "slots": {
+      "times": "mal"
+    },
+    "help": "Spielt jede Note darin so oft hintereinander."
+  },
+  "note-seconds": {
+    "label": "Note in Sekunden",
+    "slots": {
+      "seconds": "Sekunden"
+    },
+    "help": "Wie eine Note, aber sie dauert so viele Sekunden, egal wie das Tempo ist."
+  },
+  "wait-beats": {
+    "label": "Schläge warten",
+    "slots": {
+      "beats": "Schläge"
+    },
+    "help": "Wartet so viele Schläge, bevor es weitergeht, und bleibt dabei im Takt der Musik."
   },
   "neighbour": {
+    "label": "Nachbarton",
     "slots": {
+      "steps": "Schritte",
       "value": "Notenwert"
-    }
+    },
+    "help": "Jede Note darin besucht schnell eine nahe Tonhöhe und kommt zurück, wie sol la sol."
+  },
+  "glide": {
+    "label": "Gleiten",
+    "slots": {
+      "length": "Länge"
+    },
+    "help": "Jede Note darin gleitet weich von der Note davor in ihre Tonhöhe."
   },
   "staccato-factor": {
-    "label": "Staccato-Faktor"
+    "label": "Staccato-Faktor",
+    "help": "1 geteilt durch die Länge des Staccatos um diesen Block: 32 für 1/32. In einem Legato ist es kleiner als 0."
   },
   "slur-factor": {
-    "label": "Legato-Faktor"
+    "label": "Legato-Faktor",
+    "help": "1 geteilt durch die Länge des Legatos um diesen Block: 16 für 1/16. In einem Staccato ist es kleiner als 0."
   },
   "set-default-instrument": {
-    "label": "Standardinstrument festlegen",
+    "label": "Setze Standardinstrument",
     "slots": {
       "instrument": "Instrument"
-    }
+    },
+    "help": "Ab hier spielen Noten mit diesem Instrument."
   },
   "harmonic": {
-    "label": "harmonisch",
+    "label": "Oberton",
     "slots": {
-      "harmonic": "harmonisch"
-    }
+      "harmonic": "Oberton"
+    },
+    "help": "Jede Tonhöhe darin spielt stattdessen als ihr Oberton: 1 ist eine Oktave höher, 2 eine Oktave und eine Quinte."
   },
   "tremolo": {
+    "label": "Tremolo",
     "slots": {
+      "rate": "Rate (Hertz)",
       "depth": "Tiefe"
-    }
+    },
+    "help": "Lässt die Noten darin lauter und leiser pulsieren."
   },
   "chorus": {
+    "label": "Chorus",
     "slots": {
-      "delay": "Verzögerung (MS)",
+      "rate": "Rate (Hertz)",
+      "delay": "Verzögerung (ms)",
       "depth": "Tiefe"
-    }
+    },
+    "help": "Lässt die Noten darin klingen, als würden mehrere Instrumente zusammen spielen."
   },
   "phaser": {
+    "label": "Phaser",
     "slots": {
+      "rate": "Rate (Hertz)",
       "octaves": "Oktaven",
       "base": "Grundfrequenz"
-    }
+    },
+    "help": "Fügt den Noten darin einen schwebenden, wandernden Klang hinzu."
+  },
+  "distortion": {
+    "label": "Verzerrung",
+    "slots": {
+      "amount": "Stärke"
+    },
+    "help": "Lässt die Noten darin rau und kratzig klingen."
   },
   "scale-degree": {
+    "label": "Tonleiterstufe",
     "slots": {
+      "degree": "Stufe",
       "octave": "Oktave"
-    }
+    },
+    "help": "Fügt die Tonhöhe auf dieser Stufe der Tonleiter der Tonart hinzu: Stufe 1 ist der Grundton, also ist 5 in C-Dur sol."
   },
   "nth-modal-pitch": {
     "label": "n-te modale Tonhöhe",
     "slots": {
       "number": "Zahl",
       "octave": "Oktave"
-    }
+    },
+    "help": "Fügt die Tonhöhe so viele Noten aufwärts im Modus der Tonart hinzu. Der Grundton zählt als 0."
   },
   "accidental": {
-    "label": "zufällig",
+    "label": "Vorzeichen",
     "slots": {
-      "accidental": "zufällig"
+      "accidental": "Vorzeichen"
     },
+    "help": "Verschiebt jede Tonhöhe darin um dieses Vorzeichen nach oben oder unten, wie die Blöcke für erhöht und erniedrigt. Auflösungszeichen lässt die Tonhöhen, wie sie sind.",
     "options": {
-      "natural": "natürlich ♮",
-      "sharp": "Um einen Halbton erhöht ♯",
-      "flat": "Um einen Halbton erniedrigt ♭",
-      "double-sharp": "doppelt scharf 𝄪",
-      "double-flat": "Doppelwohnung 𝄫"
+      "natural": "Auflösungszeichen ♮",
+      "sharp": "erhöht ♯",
+      "flat": "erniedrigt ♭",
+      "double-sharp": "doppelt erhöht 𝄪",
+      "double-flat": "doppelt erniedrigt 𝄫"
     }
+  },
+  "transpose": {
+    "label": "Halbton-Transponieren",
+    "slots": {
+      "semitones": "Halbtöne"
+    },
+    "help": "Verschiebt jede Tonhöhe darin um so viele Halbtöne nach oben, oder nach unten, wenn die Zahl kleiner als 0 ist. 0.5 ist ein Viertelton."
+  },
+  "scalar-transpose": {
+    "label": "Tonleiter-Transponieren",
+    "slots": {
+      "steps": "Schritte"
+    },
+    "help": "Verschiebt jede Tonhöhe darin um so viele Schritte entlang der Tonleiter der Tonart: 1 macht aus sol ein la."
   },
   "ratio-transpose": {
     "label": "nach Verhältnis transponieren",
     "slots": {
       "ratio": "Verhältnis"
-    }
+    },
+    "help": "Multipliziert die Hertz jeder Tonhöhe darin mit diesem Verhältnis: 2 ist eine Oktave höher, 1.5 eine reine Quinte."
   },
   "set-octave": {
+    "label": "Setze Oktave",
     "slots": {
       "octaves": "Oktaven"
-    }
+    },
+    "help": "Jede Tonhöhe nach diesem Block spielt so viele Oktaven höher, oder tiefer, wenn kleiner als 0. 0 setzt sie zurück."
   },
   "invert": {
+    "label": "spiegeln",
     "slots": {
-      "pitch": "Tonlage"
+      "pitch": "Tonhöhe",
+      "style": "Art"
     },
+    "help": "Spiegelt jede Tonhöhe darin an dieser Tonhöhe. Gerade spiegelt genau an ihr, ungerade am Halbton darüber, Tonleiter in Tonleiterschritten.",
     "options": {
-      "even": "sogar",
-      "odd": "seltsam",
-      "scalar": "Skalar"
+      "even": "gerade",
+      "odd": "ungerade",
+      "scalar": "Tonleiter"
     }
   },
   "set-pitch-number-offset": {
-    "label": "Stellen Sie den Pitch-Nummer-Offset ein",
+    "label": "Setze Versatz der Tonhöhennummer",
     "slots": {
-      "pitch": "Tonlage"
-    }
+      "pitch": "Tonhöhe"
+    },
+    "help": "Ab hier ist Tonnummer 0 diese Tonhöhe statt C4."
   },
   "number-to-pitch": {
-    "label": "Taste für Tonlage festlegen",
+    "label": "Zahl zu Tonhöhe",
     "slots": {
       "number": "Zahl"
-    }
+    },
+    "help": "Die Tonhöhe zu einer Tonnummer: 0 ist C4, 7 ist G4."
   },
   "number-to-octave": {
-    "label": "Taste für oktave festlegen",
+    "label": "Zahl zu Oktave",
     "slots": {
       "number": "Zahl"
-    }
+    },
+    "help": "Die Oktave der Tonhöhe zu einer Tonnummer: 7 ist G4, also 4."
   },
   "y-to-pitch": {
-    "label": "y zu pitchen",
+    "label": "y zu Tonhöhe",
     "slots": {
       "y": "y"
+    },
+    "help": "Die Tonhöhe im Notensystem auf dieser Höhe der Bühne: C4 bei 0, eine Note höher alle 12.5."
+  },
+  "show-staff": {
+    "label": "Notensystem zeigen",
+    "slots": {
+      "staff": "Notensystem"
+    },
+    "help": "Zeigt ein Notensystem hinter der Zeichnung, mit Schlüssel, den Vorzeichen der aktuellen Tonart und dem Notennamen und der Höhe jeder Linie und jedes Zwischenraums. C4 ist bei y 0, und jede Stufe höher ist 12.5.",
+    "options": {
+      "treble": "Violinschlüssel",
+      "grand": "Klaviersystem",
+      "mezzo-soprano": "Mezzosopranschlüssel",
+      "alto": "Altschlüssel",
+      "tenor": "Tenorschlüssel",
+      "bass": "Bassschlüssel"
     }
   },
   "pitch-to-hertz": {
+    "label": "Tonhöhe in Hertz",
     "slots": {
-      "pitch": "Tonlage"
-    }
+      "pitch": "Tonhöhe"
+    },
+    "help": "Mit wie vielen Hertz diese Tonhöhe im aktuellen Temperament spielt."
   },
   "delta-pitch": {
-    "label": "Änderung der Tonhöhe"
+    "label": "Änderung der Tonhöhe",
+    "help": "Um wie viele Halbtöne sich die letzte Tonhöhe von der davor bewegt hat."
   },
   "consonant-step-up": {
-    "label": "Skalarschritt nach oben"
+    "label": "Tonleiterschritt aufwärts",
+    "help": "Wie viele Halbtöne es von der letzten Tonhöhe hinauf zur nächsten Note der Tonleiter sind."
   },
   "consonant-step-down": {
-    "label": "Skalarschritt nach unten"
+    "label": "Tonleiterschritt abwärts",
+    "help": "Wie viele Halbtöne es von der letzten Tonhöhe hinunter zur Note der Tonleiter darunter sind, als Zahl kleiner als 0."
   },
   "define-mode": {
     "label": "Modus definieren",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Macht aus den Tonhöhen darin einen Modus mit einem Namen. Benutze den Namen im Block, der die Tonart festlegt."
+  },
+  "semitone-interval": {
+    "label": "Halbton-Intervall",
+    "slots": {
+      "semitones": "Halbtöne"
+    },
+    "help": "Jede Tonhöhe darin spielt auch so viele Halbtöne entfernt: 7 ist eine Quinte."
   },
   "ratio-interval": {
     "label": "Verhältnisintervall",
     "slots": {
       "ratio": "Verhältnis"
-    }
+    },
+    "help": "Jede Tonhöhe darin spielt auch mit ihren Hertz mal diesem Verhältnis: 1.5 ist eine reine Quinte."
   },
   "chord": {
     "label": "Akkord",
     "slots": {
       "chord": "Akkord"
     },
+    "help": "Jede Tonhöhe darin spielt als unterster Ton dieses Akkords.",
     "options": {
+      "triad-root": "Dreiklang (Grundstellung)",
+      "triad-first-inversion": "Dreiklang (1. Umkehrung)",
+      "triad-second-inversion": "Dreiklang (2. Umkehrung)",
+      "seventh-root": "Septakkord (Grundstellung)",
+      "seventh-first-inversion": "Septakkord (1. Umkehrung)",
+      "seventh-second-inversion": "Septakkord (2. Umkehrung)",
+      "seventh-third-inversion": "Septakkord (3. Umkehrung)",
+      "ninth-root": "Nonakkord (Grundstellung)",
+      "thirteenth-root": "Tredezimakkord (Grundstellung)",
       "major": "Dur",
       "minor": "Moll",
       "augmented": "übermäßig",
       "diminished": "vermindert",
-      "major-seventh": "Dur 7",
-      "minor-seventh": "Moll 7",
-      "dominant-seventh": "dominante 7",
-      "minor-major-seventh": "Moll-Dur-7",
-      "half-diminished-seventh": "halbverminderte Septime"
+      "suspended-second": "Vorhalt mit Sekunde (sus2)",
+      "suspended-fourth": "Vorhalt mit Quarte (sus4)",
+      "major-seventh": "großer Dur-Septakkord",
+      "minor-seventh": "Moll-Septakkord",
+      "dominant-seventh": "Dominantseptakkord",
+      "minor-major-seventh": "Moll-Dur-Septakkord",
+      "diminished-seventh": "verminderter Septakkord",
+      "half-diminished-seventh": "halbverminderter Septakkord"
     }
   },
   "arpeggio": {
@@ -446,121 +843,281 @@
     "slots": {
       "chord": "Akkord"
     },
+    "help": "Spielt jede Note darin einmal für jeden Ton dieses Akkords, einen nach dem anderen: do in Dur spielt do, mi, sol.",
     "options": {
+      "triad-root": "Dreiklang (Grundstellung)",
+      "triad-first-inversion": "Dreiklang (1. Umkehrung)",
+      "triad-second-inversion": "Dreiklang (2. Umkehrung)",
+      "seventh-root": "Septakkord (Grundstellung)",
+      "seventh-first-inversion": "Septakkord (1. Umkehrung)",
+      "seventh-second-inversion": "Septakkord (2. Umkehrung)",
+      "seventh-third-inversion": "Septakkord (3. Umkehrung)",
+      "ninth-root": "Nonakkord (Grundstellung)",
+      "thirteenth-root": "Tredezimakkord (Grundstellung)",
       "major": "Dur",
       "minor": "Moll",
       "augmented": "übermäßig",
       "diminished": "vermindert",
-      "major-seventh": "Dur 7",
-      "minor-seventh": "Moll 7",
-      "dominant-seventh": "dominante 7",
-      "minor-major-seventh": "Moll-Dur-7",
-      "half-diminished-seventh": "halbverminderte Septime"
+      "suspended-second": "Vorhalt mit Sekunde (sus2)",
+      "suspended-fourth": "Vorhalt mit Quarte (sus4)",
+      "major-seventh": "großer Dur-Septakkord",
+      "minor-seventh": "Moll-Septakkord",
+      "dominant-seventh": "Dominantseptakkord",
+      "minor-major-seventh": "Moll-Dur-Septakkord",
+      "diminished-seventh": "verminderter Septakkord",
+      "half-diminished-seventh": "halbverminderter Septakkord"
     }
   },
   "doubly": {
     "label": "doppelt",
     "slots": {
-      "interval": "Interval"
-    }
+      "interval": "Intervall"
+    },
+    "help": "Verdoppelt die Größe eines Intervalls."
   },
   "set-temperament": {
+    "label": "Setze Temperament",
     "slots": {
-      "temperament": "Temperament"
+      "temperament": "Temperament",
+      "base": "Grundton"
     },
+    "help": "Ab hier werden Tonhöhen in diesem Temperament gestimmt, ausgehend vom Grundton.",
     "options": {
-      "just": "nur Intonation",
-      "pythagorean": "Pythagoräer",
-      "custom": "Benutzerdefiniert"
+      "equal": "gleichstufig (12 Stufen)",
+      "just": "reine Stimmung",
+      "pythagorean": "pythagoreisch",
+      "meantone": "mitteltönig (Viertelkomma, 12 Stufen)",
+      "equal-5": "gleichstufig (5 Stufen)",
+      "equal-7": "gleichstufig (7 Stufen)",
+      "equal-17": "gleichstufig (17 Stufen)",
+      "equal-19": "gleichstufig (19 Stufen)",
+      "equal-31": "gleichstufig (31 Stufen)",
+      "custom": "eigenes",
+      "meantone-third": "mitteltönig (1/3 Komma, 19 Stufen)",
+      "meantone-quarter": "mitteltönig (1/4 Komma, 21 Stufen)"
     }
   },
   "key": {
-    "label": "aktueller Schlüssel"
+    "label": "aktuelle Tonart",
+    "help": "Der erste Ton der aktuellen Tonart, wie C."
   },
   "current-mode": {
-    "label": "aktuellen Modus"
+    "label": "aktueller Modus",
+    "help": "Der Modus der aktuellen Tonart, wie Dur."
   },
   "mode-length": {
-    "label": "Moduslänge"
+    "label": "Moduslänge",
+    "help": "Wie viele Töne die aktuelle Tonleiter hat: 7 für Dur."
   },
   "interval-number": {
-    "label": "Intervallnummer"
+    "label": "Intervallnummer",
+    "help": "Wie viele Halbtöne die ersten beiden Tonhöhen der letzten Note auseinander sind, wie 7 für do und sol."
   },
   "current-interval": {
-    "label": "aktuelles Intervall"
+    "label": "aktuelles Intervall",
+    "help": "Das Intervall zwischen den ersten beiden Tonhöhen der letzten Note, wie P5 (reine Quinte) oder m3 (kleine Terz). ↓ heißt, dass die zweite tiefer ist."
+  },
+  "measure-semitones": {
+    "label": "Halbtöne zwischen",
+    "slots": {
+      "from": "von",
+      "to": "bis"
+    },
+    "help": "Wie viele Halbtöne es von der ersten Tonhöhe bis zur zweiten sind."
+  },
+  "measure-scalar": {
+    "label": "Tonleiterschritte zwischen",
+    "slots": {
+      "from": "von",
+      "to": "bis"
+    },
+    "help": "Wie viele Tonleiterschritte es von der ersten Tonhöhe bis zur zweiten sind."
   },
   "temperament-length": {
-    "label": "Temperamentlänge"
+    "label": "Temperamentlänge",
+    "help": "Wie viele Stufen das aktuelle Temperament in einer Oktave hat: 12 für gleichstufige Stimmung."
+  },
+  "pickup": {
+    "label": "Auftakt",
+    "slots": {
+      "length": "Länge"
+    },
+    "help": "Noten, die vor dem ersten Takt kommen, wie eine 1/4-Note, bevor ein Lied auf Schlag 1 beginnt. Schläge und Takte zählen ab seinem Ende."
   },
   "bar-count": {
-    "label": "Anzahl messen"
+    "label": "Taktzahl",
+    "help": "Die Nummer des Takts, in dem diese Schildkröte ist, ab 1. Während eines Auftakts ist sie 0."
   },
   "on-strong-beat": {
-    "label": "auf starkem Beat",
+    "label": "auf starkem Schlag",
     "slots": {
-      "beat": "schlagen",
-      "action": "Mache"
-    }
+      "beat": "Schlag",
+      "action": "mache"
+    },
+    "help": "Führt die Aktion aus, wenn eine Note dieser Schildkröte auf diesem Schlag des Takts beginnt, wie Schlag 1. Ein Schlag nach dem Ende des Takts, wie 8 im 4/4, heißt: alle 8 Schläge."
   },
   "on-weak-beat": {
-    "label": "bei schwachem Beat tun",
+    "label": "auf schwachem Schlag mache",
     "slots": {
       "action": "Aktion"
-    }
+    },
+    "help": "Führt die Aktion aus, wenn eine Note dieser Schildkröte nach Schlag 1 des Takts beginnt, aber nicht auf einem starken Schlag. Im 4/4 sind die Schläge 1 und 3 stark, bis ein Block für starke Schläge andere wählt."
   },
   "tempo-for": {
+    "label": "Tempo für",
     "slots": {
       "bpm": "Schläge pro Minute (BPM)",
       "beat-value": "Schlagwert"
-    }
+    },
+    "help": "Die Noten darin spielen in diesem Tempo. Danach geht diese Schildkröte zurück zu ihrem Tempo von vorher."
+  },
+  "free-time": {
+    "label": "freie Zeit",
+    "help": "Noten halten hier immer genau die Zeit, darum spielen die Blöcke darin wie gewohnt."
   },
   "tempo": {
-    "label": "Geschwindigkeit"
+    "label": "Tempo",
+    "help": "Wie schnell diese Schildkröte gerade spielt, in Viertelnoten pro Minute."
   },
   "beat-factor": {
-    "label": "Anzahl der Schläge pro Minute"
+    "label": "Schlaganteil",
+    "help": "Wie viele Schläge die Note dauert, in der dieser Block steckt: Eine 1/8-Note im 4/4 ist 1/2 Schlag. Außerhalb einer Note die zuletzt gespielte Note."
   },
   "current-meter": {
-    "label": "Stromzähler"
+    "label": "aktuelle Taktart",
+    "help": "Die Taktart dieser Schildkröte, geschrieben als Schläge und Schlagwert: 4:4 sind 4 Schläge zu je einer 1/4-Note."
+  },
+  "accent": {
+    "label": "Akzent",
+    "slots": {
+      "change": "Änderung (%)"
+    },
+    "help": "Macht die Noten darin um so viel Prozent lauter, oder leiser, wenn die Zahl kleiner als 0 ist."
   },
   "set-instrument-volume": {
-    "label": "Synth-Lautstärke einstellen",
+    "label": "Setze Instrumentlautstärke",
     "slots": {
       "instrument": "Instrument",
-      "volume": "Volumen"
-    }
+      "volume": "Lautstärke"
+    },
+    "help": "Ab hier spielen die Noten dieser Schildkröte auf diesem Instrument mit dieser Lautstärke, von 0 (still) bis 100 (am lautesten)."
+  },
+  "instrument-volume-for": {
+    "label": "Instrumentlautstärke für",
+    "slots": {
+      "instrument": "Instrument",
+      "volume": "Lautstärke"
+    },
+    "help": "Die Noten darin spielen auf diesem Instrument mit dieser Lautstärke, von 0 (still) bis 100 (am lautesten). Danach ist jede Lautstärke wieder wie vorher."
+  },
+  "set-pan": {
+    "label": "Setze Panorama",
+    "slots": {
+      "pan": "Panorama"
+    },
+    "help": "Ab hier klingen die Noten dieser Schildkröte von links (-100), aus der Mitte (0) oder von rechts (100)."
   },
   "volume": {
-    "label": "Master-Lautstärke"
+    "label": "Hauptlautstärke",
+    "help": "Die Hauptlautstärke aller Klänge, von 0 bis 100, so wie der letzte Block für die Hauptlautstärke sie eingestellt hat."
   },
   "instrument-volume": {
-    "label": "Synth-Lautstärke",
+    "label": "Instrumentlautstärke",
     "slots": {
       "instrument": "Instrument"
-    }
+    },
+    "help": "Die Lautstärke, mit der die Noten dieser Schildkröte auf diesem Instrument spielen, von 0 bis 100."
+  },
+  "decrescendo": {
+    "label": "Decrescendo",
+    "slots": {
+      "change": "Änderung"
+    },
+    "help": "Jede Note darin ist um so viel leiser als die davor. Danach geht die Lautstärke zurück."
   },
   "semitone-neighbour": {
+    "label": "Halbton-Nachbarton",
     "slots": {
+      "steps": "Halbtöne",
       "value": "Wert"
-    }
+    },
+    "help": "Jede Note darin besucht die Tonhöhe so viele Halbtöne entfernt und kommt zurück: Note, Nachbarton, Note."
   },
   "simple-tuplet": {
+    "label": "einfache Tuole",
     "slots": {
+      "count": "Noten",
       "value": "Wert"
-    }
+    },
+    "help": "Spielt so viele Noten auf sol 4 in der Zeit eines Werts: 3 in einer 1/2 ergeben Triolen."
   },
   "scalar-delta-pitch": {
-    "label": "Skalare Änderung der Tonhöhe"
+    "label": "Tonleiter-Änderung der Tonhöhe",
+    "help": "Um wie viele Tonleiterschritte sich die letzte Note von der davor bewegt hat, kleiner als 0 nach unten."
   },
   "interval-name": {
-    "label": "Interval",
+    "label": "Intervall",
     "slots": {
-      "interval": "Interval"
+      "interval": "Intervall"
     },
+    "help": "Die Halbtöne in einem benannten Intervall, wie 7 für eine reine Quinte. Steck es in Halbton-Intervall oder Transponieren.",
     "options": {
-      "whole-tone": "ganzen Ton",
-      "diminished-octave": "Verminderte Oktave",
-      "octave": "Oktave"
+      "perfect-1": "reine Prime",
+      "diminished-2": "verminderte Sekunde",
+      "augmented-1": "übermäßige Prime",
+      "chromatic-semitone": "chromatischer Halbton",
+      "minor-2": "kleine Sekunde",
+      "major-2": "große Sekunde",
+      "whole-tone": "Ganzton",
+      "diminished-3": "verminderte Terz",
+      "augmented-2": "übermäßige Sekunde",
+      "minor-3": "kleine Terz",
+      "major-3": "große Terz",
+      "diminished-4": "verminderte Quarte",
+      "augmented-3": "übermäßige Terz",
+      "perfect-4": "reine Quarte",
+      "augmented-4": "übermäßige Quarte",
+      "diminished-5": "verminderte Quinte",
+      "perfect-5": "reine Quinte",
+      "diminished-6": "verminderte Sexte",
+      "augmented-5": "übermäßige Quinte",
+      "minor-6": "kleine Sexte",
+      "major-6": "große Sexte",
+      "diminished-7": "verminderte Septime",
+      "augmented-6": "übermäßige Sexte",
+      "minor-7": "kleine Septime",
+      "major-7": "große Septime",
+      "diminished-8": "verminderte Oktave",
+      "diminished-octave": "verminderte Oktave (8)",
+      "augmented-7": "übermäßige Septime",
+      "perfect-8": "reine Oktave",
+      "octave": "Oktave",
+      "augmented-8": "übermäßige Oktave"
     }
+  },
+  "fixed-pitch": {
+    "label": "Tonhöhe",
+    "slots": {
+      "value": "Tonhöhe"
+    },
+    "help": "Eine Tonhöhe, wie sol 4. Steck sie in einen Steckplatz, der eine Tonhöhe nimmt."
+  },
+  "fixed-note-value": {
+    "label": "Notenwert",
+    "slots": {
+      "value": "Notenwert"
+    },
+    "help": "Ein Notenwert, wie 1/4 für eine Viertelnote."
+  },
+  "fixed-instrument": {
+    "label": "Instrument",
+    "slots": {
+      "value": "Instrument"
+    },
+    "help": "Ein Instrument, wie Klavier."
+  },
+  "menu": {
+    "muted": "Stumm",
+    "soloed": "Solo"
   }
 }

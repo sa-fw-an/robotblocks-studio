@@ -1,78 +1,220 @@
 {
+  "title": "导览",
+  "description": "第一次来时的欢迎幻灯片导览，还有一个简短的窗口指引导览，随时都能再看。",
   "start": "开始导览",
-  "next": "下一个",
+  "stepCount": "第 {number} 步，共 {count} 步",
+  "back": "上一步",
+  "skip": "跳过导览",
+  "next": "下一步",
+  "done": "完成",
+  "steps": {
+    "palettes": "这些是积木面板。每个积木面板里都有积木：把积木拖出来，或者在积木上按 Enter。",
+    "workspace": "这是工作空间。在这里把积木拼在一起，做出你的程序。",
+    "play": "按播放运行你的程序，按停止结束它。",
+    "stage": "舞台会显示你的程序画的和移动的东西。",
+    "settings": "设置里有你的语言、窗口的外观和大小，还有插件。你可以用它旁边的按钮再看一次这个导览。"
+  },
+  "slidesTitle": "欢迎导览",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "第 {number} 张幻灯片，共 {count} 张",
+  "previousSlide": "上一张幻灯片",
+  "nextSlide": "下一张幻灯片",
+  "finish": "完成导览",
+  "close": "关闭导览",
+  "showMe": "带我去看",
+  "showAround": "带我到处看看",
+  "pictureWords": {
+    "run": {
+      "play": "播放",
+      "stop": "停止",
+      "step": "单步",
+      "slow": "慢速"
+    },
+    "home": "主页",
+    "untitled": "未命名项目",
+    "saved": "已保存",
+    "undo": "撤销",
+    "redo": "重做",
+    "help": "帮助",
+    "more": "更多",
+    "settings": "设置",
+    "projectMenu": {
+      "save": "保存",
+      "saveHelp": "在这台设备上保存为文件。",
+      "saveCopy": "保存副本",
+      "saveCopyHelp": "一个有相同积木的新文件。",
+      "open": "打开…",
+      "openHelp": "从“我的项目”或文件打开项目。",
+      "newProject": "新建",
+      "newProjectHelp": "从一个空白工作空间开始。",
+      "examples": "示例…",
+      "examplesHelp": "现成的项目，可以播放和修改。",
+      "savePoints": "存档点…",
+      "savePointsHelp": "保存并找回项目的不同版本。",
+      "export": "导出…",
+      "exportHelp": "做成图片、声音或文件来分享。"
+    },
+    "pickerTitle": "今天你想做什么？",
+    "starter": "入门",
+    "music": "音乐",
+    "art": "艺术",
+    "studio": "工作室",
+    "welcomeBack": "欢迎回来",
+    "lastProject": "上一个项目",
+    "savedJustNow": "刚刚保存",
+    "continue": "继续",
+    "newProject": "新项目",
+    "newProjectAbout": "从一个空白工作空间开始",
+    "examples": "示例",
+    "examplesAbout": "打开一个可以直接播放的项目",
+    "planet": "星球",
+    "lessons": "课程",
+    "blocks": "积木",
+    "hidePanel": "隐藏侧边面板",
+    "tools": "工具",
+    "add": "添加",
+    "flow": "流程",
+    "action": "动作",
+    "graphics": "图形",
+    "blockHelp": "积木帮助",
+    "shortcuts": "键盘快捷键",
+    "about": "关于",
+    "duplicate": "创建副本",
+    "copy": "复制",
+    "delete": "删除",
+    "saveToMyBlocks": "保存到“我的积木”",
+    "paste": "粘贴",
+    "tidyUp": "整理",
+    "collapseAll": "全部折叠",
+    "showAll": "显示所有积木",
+    "select": "选择积木",
+    "trash": "回收站",
+    "zoomOut": "缩小",
+    "zoomIn": "放大",
+    "stage": "舞台",
+    "grid": "网格",
+    "wrap": "海龟在舞台边缘环绕到另一侧",
+    "clear": "清空舞台",
+    "minimizeStage": "最小化舞台",
+    "maximizeStage": "最大化舞台",
+    "makeMusic": "做音乐",
+    "phraseMaker": "短语生成器",
+    "phraseMakerAbout": "点击网格来写曲子",
+    "rhythmMaker": "节奏制作器",
+    "rhythmMakerAbout": "敲出鼓点",
+    "toolWindow": {
+      "minimize": "最小化",
+      "maximize": "最大化",
+      "dock": "停靠在侧边面板旁边",
+      "undock": "浮在窗口上面",
+      "close": "关闭"
+    },
+    "saveAsAction": "保存为动作",
+    "toolStatus": "6 行 · 7 个音符",
+    "ask": "提问",
+    "askAbout": "关于这个项目的回答",
+    "helper": "助手",
+    "tuneMaker": "曲子制作器",
+    "reflection": "回顾",
+    "askModes": "模式",
+    "askStatus": "“提问”放进来的任何东西都算一步。撤销就能还原。",
+    "general": "常规",
+    "look": "外观和大小",
+    "plugins": "插件",
+    "theme": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "highContrast": "高对比度",
+    "start": "开始",
+    "forward": "前进",
+    "right": "右转",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "播放"
+    "welcome": {
+      "title": "欢迎来到 RobotBlocks Studio",
+      "text": "RobotBlocks Studio 是一套工具，让你用有趣的方式探索音乐和画画。把积木拼在一起，然后按播放。"
     },
-    "stop": {
-      "title": "停止"
+    "turtle": {
+      "title": "认识一下乌龟！",
+      "text": "每个开始积木的那一叠都有一只乌龟。那一叠运行时，它会演奏和画画。我们开始导览吧！"
     },
-    "newProject": {
-      "title": "新项目"
-    },
-    "openFile": {
-      "title": "从文件加载项目"
-    },
-    "save": {
-      "title": "保存项目"
-    },
-    "examples": {
-      "title": "示例"
-    },
-    "help": {
-      "title": "幫助"
-    },
-    "slow": {
-      "title": "慢速运行"
-    },
-    "step": {
-      "title": "逐步运行"
-    },
-    "theme": {
-      "title": "更改主题"
-    },
-    "trash": {
-      "title": "恢复"
-    },
-    "language": {
-      "title": "选择语言",
-      "text": "选择您的语言偏好"
-    },
-    "blockMenu": {
-      "title": "块的上下文菜单",
-      "text": "右键点击一个块以访问常见操作"
-    },
-    "delete": {
-      "title": "删除",
-      "text": "要删除块，请右键单击它。然后你会看到删除选项。"
-    },
-    "copy": {
-      "title": "复制",
-      "text": "要复制块，请右键单击它。然后你会看到复制选项。"
-    },
-    "grid": {
-      "title": "网格"
-    },
-    "clear": {
-      "title": "清除"
+    "picker": {
+      "title": "今天你想做什么？",
+      "text": "第一次来的时候，你要选今天做什么：入门、音乐、艺术或工作室。选好的那一类积木和工具会排在前面。随时可以在 设置 › 插件 › 你想做什么 里更改。"
     },
     "home": {
-      "title": "主页"
+      "title": "主页",
+      "text": "每次回来都会打开主页。你可以继续上一个项目，开始一个新项目，或者打开示例、星球、课程或我的项目里的一个。点工具栏上的应用图标，可以再次打开主页。"
     },
-    "select": {
-      "title": "选择"
+    "toolbar": {
+      "title": "工具栏",
+      "text": "工具栏开头是项目名称、撤销和重做，中间是运行按钮，最后是帮助、导览和设置等按钮。窗口太窄时，放不下的按钮会移到“更多”里。"
+    },
+    "projectMenu": {
+      "title": "项目菜单",
+      "text": "点项目名称可以给它改名，也可以“保存”成文件、“保存副本”、“打开…”别的项目、“新建”一个、从“示例…”里挑一个、回到某个“存档点…”，或者“导出…”。你的项目还会自动保存在这个浏览器里。"
     },
     "palettes": {
-      "title": "调色板按钮"
+      "title": "积木面板",
+      "text": "窗口边上的竖栏里，每个积木面板都有一个按钮。点一个按钮，侧边面板里就会显示它的积木，然后把积木拖到工作空间上。隐藏侧边面板，可以给积木留出更多地方。"
+    },
+    "blockMenu": {
+      "title": "积木菜单",
+      "text": "右键点积木，或者按住它不放，就能打开它的菜单：帮助、创建副本、复制、删除和保存到“我的积木”。"
+    },
+    "delete": {
+      "title": "删除、回收站和撤销",
+      "text": "在积木菜单里选“删除”，或者按 Delete 键。删掉的积木会在回收站里等着，所以还能找回来。撤销可以取消任何更改。"
+    },
+    "workspace": {
+      "title": "工作空间",
+      "text": "工作空间角落的按钮可以一次选中很多积木、打开回收站、“显示所有积木”，还能缩小和放大。右键点工作空间，可以粘贴、整理你的积木，或者全部折叠和展开。"
+    },
+    "play": {
+      "title": "播放和停止",
+      "text": "点“播放”运行你的项目，点“停止”结束它。空格键也能播放和停止，按 Escape 会停止。"
+    },
+    "step": {
+      "title": "单步和慢速",
+      "text": "点“单步”让项目一次运行一个积木。点“慢速”让它慢慢运行；在 设置 › 常规 里可以设置有多慢。"
+    },
+    "stage": {
+      "title": "舞台窗口",
+      "text": "舞台显示你的程序画出的东西。拖动它的标题可以移动它，拖动它的角可以改变大小。“最小化”把它收进托盘，“最大化”让它占满整个窗口。"
+    },
+    "stageButtons": {
+      "title": "网格、环绕和清空",
+      "text": "舞台自己的按钮：“网格”在画的后面画出网格线，“环绕”让从一边出去的乌龟从另一边回来，“清空”擦掉画。"
+    },
+    "tools": {
+      "title": "工具",
+      "text": "竖栏底部的“工具”按组列出所有工具，比如“做音乐”。在手机上，它是底部的“工具”标签。每个工具在自己的窗口里打开：最上面是主要操作，接着是要做的内容，最下面是一行状态。"
+    },
+    "ask": {
+      "title": "提问",
+      "text": "“提问”会在积木旁边打开。“助手”回答问题，还能做出或修好一个项目；“曲子制作器”会写曲子；“回顾”会和你聊聊你做的东西。“提问”需要一个服务器：在 设置 › 常规 里填上它的地址。"
+    },
+    "planetLessons": {
+      "title": "星球和课程",
+      "text": "在“星球”上可以分享你的项目，也能找到别人分享的项目。“课程”是一步步的引导，有徽章和探险家日记。可以从主页或者工具列表里打开它们。"
+    },
+    "settings": {
+      "title": "设置",
+      "text": "在设置里，“外观和大小”有主题和积木大小，“常规”有语言，“插件”有“你想做什么”和每一个插件。竖栏底部的“添加”可以给你再添一些插件。"
+    },
+    "help": {
+      "title": "帮助",
+      "text": "“帮助”按钮会打开“积木帮助”（说明每个积木做什么）、“键盘快捷键”（列出每个按键）和“关于”。在积木上按 ? 就能读它的帮助。"
+    },
+    "keys": {
+      "title": "键盘",
+      "text": "按 F6 在工具栏、积木面板、工作空间和舞台之间跳转。按 Tab 在每个区域里面移动。"
     },
     "done": {
-      "title": "恭喜"
+      "title": "恭喜！",
+      "text": "你已经完成导览了。祝你玩得开心！"
     }
-  },
-  "pictureWords": {
-    "start": "开始",
-    "wrap": "环绕",
-    "clear": "清除"
   }
 }

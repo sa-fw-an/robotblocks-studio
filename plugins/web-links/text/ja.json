@@ -1,0 +1,47 @@
+{
+  "title": "ウェブリンク",
+  "description": "リンクで他のプロジェクトを開き、アプリを開いたページから数を受け取り、結果を送り返します。",
+  "palettes": {
+    "links": "リンク"
+  },
+  "return-to-url": {
+    "label": "URLに返す",
+    "slots": {
+      "value": "値"
+    },
+    "help": "このアプリを開いたページへ、リンクが outurl として示したアドレスに値を送ります。"
+  },
+  "link-input": {
+    "label": "リンクの入力",
+    "help": "このアプリを開いたページから、リンクが inurl として示したアドレスの数を返します。"
+  },
+  "open-project": {
+    "label": "プロジェクトを開く",
+    "slots": {
+      "address": "アドレス"
+    },
+    "help": "このアプリのプロジェクトを新しいタブで開きます。例: /?id=rain-song&run=true"
+  },
+  "open-palette": {
+    "label": "パレットを開く",
+    "slots": {
+      "palette": "パレット"
+    },
+    "help": "サイドパネルでブロックのパレットを名前で開きます。例: rhythm、flow"
+  },
+  "errors": {
+    "noReturnAddress": "このアプリは、このサイトで結果を受け取るリンク (outurl) で開かれていません。",
+    "noLinkInput": "このアプリは、数を渡すリンク (inurl) で開かれていません。",
+    "otherSite": "開けるのはこのアプリのページだけです。/?id=rain-song のようなアドレスを試してください。",
+    "unknownPalette": "{name} という名前のパレットはありません。rhythm や flow のような名前を試してください。"
+  },
+  "problems": {
+    "inputUnread": "リンクの数を読めませんでした。プロジェクトは数なしで開きます。",
+    "returnFailed": "結果を送り返せませんでした。このアプリを開いたページが応答しません。",
+    "tabBlocked": "ブラウザが新しいタブを止めました。「開く」を押してプロジェクトを開いてください。"
+  },
+  "done": {
+    "returned": "結果を送り返しました。"
+  },
+  "open": "開く"
+}

@@ -3,8 +3,9 @@ import { askAi } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 
-/** One message of the AI Tune Maker's chat. The AI's holds the tune it made, in ABC notation. */
-export type TuneMessage = { role: 'learner' | 'ai'; text: string; abc?: string };
+/** One message of Ask's Tune maker chat. The AI's holds the tune it made, in ABC notation, and
+ * whether it is in the project now. */
+export type TuneMessage = { role: 'learner' | 'ai'; text: string; abc?: string; isPut?: boolean };
 
 // The server takes 12 messages; a tune is a few thousand characters at most.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 16_000 };
@@ -14,7 +15,7 @@ function sentText(message: TuneMessage): string {
   return message.abc === undefined ? message.text : `${message.text}\n\n${message.abc}`;
 }
 
-/** Sends the chat to the AI Tune Maker's route and gives the AI's tune with its words. */
+/** Sends the chat to the Tune maker's route and gives the AI's tune with its words. */
 export async function askTune(
   api: PluginApi,
   messages: readonly TuneMessage[],

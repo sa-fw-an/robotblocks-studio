@@ -1,11 +1,33 @@
 {
+  "title": "Qhawana pampa",
+  "description": "Siq’ina pampa, qhipa pampan, tawa kuchusqankuna, llimp’ikunapas.",
+  "picture": "Qhawana pampapa siq’in",
+  "buttons": {
+    "grid": "Rejilla",
+    "clear": "Escenariota pichay",
+    "clearTitle": "¿Escenariota pichasqachu?",
+    "clearWords": "Kayqa dibujota pichan, escenariomanta llapanta horqon, rejillatataq pakan. Bloqueykikunaqa kasqanpi qhepanqa.",
+    "clearStops": "Ñawpaqta programaqa sayanqa.",
+    "clearConfirm": "Pichay",
+    "cancel": "Ama"
+  },
+  "palettes": {
+    "stage": "Qhawana pampa"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Waqachiy wakmanta qallariptin siq’ita waqaychay",
+      "help": "Hap’isqa kaptinqa, Pukllay escenariopi kaqpa hawanpi dibujan, mana musuqmanta qallarinchu."
+    },
     "background": {
+      "label": "Qhipa pampa ñawpaqmanta churasqa",
+      "help": "Escenariopa llimp’in, huk bloque huk llimp’ita churanankama.",
+      "look": "Aplicacionpa rikch’ayninta qatiy",
       "white": "Yuraq",
       "grey": "Uqi",
       "black": "Yana",
       "red": "Puka",
-      "orange": "Q'illmu",
+      "orange": "Q’illmu",
       "yellow": "Q’illu",
       "green": "Qunir",
       "blue": "Anqas",
@@ -13,51 +35,88 @@
     }
   },
   "picker": {
-    "label": "Llimp'i",
+    "label": "Llimp’i",
+    "hue": "llimp’i rikchay",
     "shade": "llanthu",
     "grey": "uqi",
+    "swatch": "Akllasqayki llimp’i",
+    "namedColors": "Sutiyuq llimp’ikuna",
     "colors": {
-      "red": "Puka",
-      "orange": "q'illmu",
-      "yellow": "Q’illu",
-      "green": "Qunir",
-      "blue": "Anqas",
-      "purple": "Kulli"
+      "red": "puka",
+      "orange": "q’illmu",
+      "yellow": "q’illu",
+      "green": "qunir",
+      "blue": "anqas",
+      "purple": "kulli"
     }
+  },
+  "errors": {
+    "notAColor": "Chayqa manam llimp’ichu. Llimp’i rikchaypaq yupayta llamk’achiy, utaq #ff0000 hina qillqata.",
+    "noSuchGrid": "Manam kanchu '{grid}' sutiyuq tawa kuchusqaqa."
   },
   "set-background": {
-    "label": "qhawanata hunt’achiy",
+    "label": "qhipa pampa",
     "slots": {
-      "color": "llimp'i"
-    }
+      "color": "llimp’i"
+    },
+    "help": "Siq’ipa qhipanpi qhawana pampata huk llimp’iwan hunt’achin."
   },
   "show-grid": {
+    "label": "tawa kuchusqata rikuchiy",
     "slots": {
-      "grid": "Tawa kuchusqa"
+      "grid": "tawa kuchusqa"
     },
+    "help": "Siq’ipa qhipanpi tawa kuchusqata rikuchin, imakunata churanaykipaq yanapasunki. Mana mayqinpas nisqata akllay pakanaykipaq.",
     "options": {
       "none": "mana mayqinpas",
-      "cartesian": "Cartesiano nisqa",
-      "polar": "polar nisqa"
+      "cartesian": "Cartesiano",
+      "polar": "polar",
+      "cartesian-polar": "Cartesiano polartawan"
     }
   },
   "scroll": {
-    "label": "xy purichiy",
+    "label": "kuyuchiy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Qhawana pampapi qhawayta x y nisqawan kuyuchin, chhaynapi siq’ipa huk t’aqanta rikunki."
   },
   "left": {
-    "label": "lluq’i"
+    "label": "lluq’i",
+    "help": "Qhawana pampapa lluq’i patanpa x nisqan."
   },
   "right": {
-    "label": "paña"
+    "label": "paña",
+    "help": "Qhawana pampapa paña patanpa x nisqan."
+  },
+  "top": {
+    "label": "hanaq",
+    "help": "Qhawana pampapa hanaq patanpa y nisqan."
+  },
+  "bottom": {
+    "label": "uray",
+    "help": "Qhawana pampapa uray patanpa y nisqan."
   },
   "width": {
-    "label": "chutariynin"
+    "label": "chutariynin",
+    "help": "Qhawana pampa hayk’a kinrayniyuq kasqan, lluq’i patamanta paña patakama."
   },
   "height": {
-    "label": "sayaynin"
+    "label": "sayaynin",
+    "help": "Qhawana pampa hayk’a sayayniyuq kasqan, uray patamanta hanaq patakama."
+  },
+  "fixed-color": {
+    "label": "llimp’i",
+    "slots": {
+      "value": "llimp’i"
+    },
+    "help": "Huk llimp’i. Llimp’ita hap’iq huk t’uquman churay."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Escenariota pichay, tapuspa"
+    }
   }
 }

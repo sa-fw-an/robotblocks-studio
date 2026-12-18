@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Fichiers MIDI",
+  "description": "Permet à Importer de la musique de lire les fichiers MIDI (.mid et .midi).",
+  "notMidi": "Ce fichier n'est pas un fichier MIDI.",
+  "broken": "Ce fichier MIDI est cassé ou coupé, donc on ne peut pas le lire.",
+  "smpteTime": "Ce fichier MIDI compte le temps en images de film, pas en temps musicaux, donc on ne peut pas le lire comme de la musique.",
+  "severalSongs": "Ce fichier MIDI contient plusieurs morceaux, l'un après l'autre, qu'on ne peut pas importer."
+}

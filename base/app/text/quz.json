@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "qallari"
-    },
-    "types": {
-      "number": "yupana",
-      "text": "qillqa"
+  "pickers": {
+    "ok": "Allinmi",
+    "close": "wisq’ay",
+    "typeValue": "Huk chanita qillqay",
+    "quickPicks": "Utqaylla akllanakuna",
+    "choices": "Akllanakuna",
+    "keys": "Yupay kichanakuna",
+    "deleteLast": "Qhipa yupayta borrar",
+    "changeSign": "Aswan utaq pisi t’ikray",
+    "point": "Chiqan",
+    "yes": "arí",
+    "no": "manan",
+    "names": "Sutikuna",
+    "newName": "Musuq suti",
+    "files": "Archivokuna",
+    "noFiles": "Kay proyectopiqa manaraq archivo kanchu.",
+    "problems": {
+      "unreadable": "Chayqa mana ñawinchakuyta atikunchu, chaymi qhipa allin chani qhipakun.",
+      "tooSmall": "{min} utaq aswan hatunta akllay.",
+      "notMoreThan": "{more} nisqamanta aswan hatun yupayta akllay.",
+      "tooBig": "{max} utaq aswan huch’uyta akllay.",
+      "notWhole": "Hunt’a yupayta akllay.",
+      "notAllowed": "Kaykunamanta hukta akllay: {allowed}.",
+      "empty": "Kayqa mana ch’usaq kanmanchu."
     }
   },
+  "access": {
+    "workspace": "Bloquekuna",
+    "emptyWorkspace": "Bloquekuna, ch’usaq",
+    "stack": "Tawqa {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "ch’usaq",
+    "yes": "arí",
+    "no": "manan",
+    "placeholder": "{name}, mana kanchu",
+    "hiddenBlocks": "Pakasqa bloquekuna: {count}",
+    "insideBlock": "{block} ukhupi",
+    "insideMouth": "{block} ukhupi, {mouth}",
+    "inSlot": "{block} bloquepa {slot} t’uqunpi",
+    "position": "bloque {position}, llapanpas {count}",
+    "shapes": {
+      "command": "kamachiy",
+      "holder": "hap’iq",
+      "start": "qallari",
+      "end": "tukukuy",
+      "value": "chani, {type}",
+      "yes-no": "arí utaq manan"
+    },
+    "mouthsOne": "1 simi",
+    "mouthsMany": "Simikuna: {count}",
+    "types": {
+      "number": "yupay",
+      "text": "qillqa",
+      "yes-no": "arí utaq manan",
+      "anything": "ima kaqpas"
+    },
+    "spots": {
+      "next": "{block} qhipanpi",
+      "aboveStack": "{block} hawanpi",
+      "newStack": "kaypi musuq tawqa"
+    },
+    "onlyChoice": "{spot}, sapan akllana",
+    "pickedUp": "{block} kuyuchkan. Flechakunawan maypi kananta akllay, Enterwan churay, Escapewan saqiy.",
+    "nowhereToMove": "{block} mana maymanpas kuyuyta atinchu",
+    "moved": "{block} kuyurqan",
+    "notMoved": "{block} kikin kasqanpi qhiparqan",
+    "moveCancelled": "Kuyuchiy saqisqa",
+    "pulledOut": "{slot} hurqusqa",
+    "cantPullOut": "{slot} mana hurquyta atikunchu",
+    "deleted": "{block} chinkachisqa",
+    "cut": "{block} kuchusqa",
+    "selectedOne": "1 bloque akllasqa",
+    "selectedMany": "Akllasqa bloquekuna: {count}",
+    "selectionCleared": "Akllasqa pichasqa",
+    "selectionDeleted": "Akllasqa bloquekuna chinkachisqa",
+    "selectionCut": "Akllasqa bloquekuna kuchusqa",
+    "selectionCopied": "Akllasqa bloquekuna kikinchasqa",
+    "selectionDuplicated": "Akllasqa bloquekuna iskaychasqa",
+    "failed": "{block} bloquepi sasachakuy: {problem}",
+    "undid": "Paskasqa: {label}",
+    "collapsed": "huñusqa",
+    "collapsedNow": "{block} huñusqa",
+    "expandedNow": "{block} mast’arisqa",
+    "cantCollapse": "{block} mana huñukuyta atinchu",
+    "redid": "Kaqmanta ruwasqa: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "K’askachiy. Waqachiy. Ruway.",
+      "skipIntro": "Pawaykuy",
+      "anyKey": "Ima kichanatapas ñit’iy qallarinaykipaq",
+      "pickerTitle": "Pitaq kunan ruwanqa?",
+      "pickerAbout": "Ñawpaqta ima ruwayta munasqaykita akllay. Bloquenkuna, llamk’anankunapas ñawpaqta rikhurinqa.",
+      "pickerHelp": "Allichanakunapi mayk’aqpas kayta t’ikrayta atinki. Flechakunawan akllay, Enterwantaq qallariy.",
+      "begin": "Qallariy",
+      "skipPicker": "Pawaykuy",
+      "home": "Wasi",
+      "homeTitle": "Kaqmanta allinlla chayamuy",
+      "closeHome": "Wasita wisq’ay",
+      "lastProject": "Qhipa proyecto",
+      "continue": "Qatipay",
+      "savedWhen": "Waqaychasqa {when}",
+      "savedJustNow": "Kunallan waqaychasqa",
+      "newProject": "Nuevo proyecto",
+      "newProjectAbout": "Ch’usaq llamkana pampawan qallariy",
+      "examples": "Qhawarinakuna",
+      "examplesAbout": "Waqachinapaq listo proyectota kichay",
+      "myProjects": "Mis proyectos",
+      "noProjects": "Ruwasqayki proyectokunaqa kaypi waqaychakun, kay navegadorpi."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Imapas mana allinchu karqan. Kaqmanta kaqmanta kaptinqa, p’anqata kaqmanta cargay.",
     "spaces": {
-      "toolbar": "Llamkanakuna",
+      "toolbar": "Llamk’anakunapa siq’in",
+      "palettes": "Paletakuna",
       "workspace": "Llamkana pampa",
+      "stage": "Qhawana pampa",
+      "tools": "Llamk’anakuna",
       "status": "Kakusqan"
     },
-    "undo": "paskay",
-    "play": "waqachiy",
+    "untitled": "Mana sutiyuq proyecto",
+    "undo": "Paskay",
+    "redo": "Kaqmanta ruway",
+    "runControls": "Puriy kamachiqkuna",
+    "play": "Waqachiy",
     "stop": "Sayachiy",
-    "pause": "sayay",
+    "pause": "Samachiy",
+    "resume": "Qatipay",
+    "step": "Huk puriy",
+    "normal": "Sapa kuti hina",
+    "slow": "Pisi pisi",
+    "speedNow": "{slow} (kunan {speed})",
+    "noStartHint": "Huk Qallariy bloqueta yapay, chaymantataq Waqachiyta ñit’iy.",
+    "runStatus": {
+      "running": "Purichkan",
+      "paused": "Sayaykachisqa",
+      "stopped": "Sayachisqa"
+    },
+    "saveState": {
+      "saved": "Waqaychasqa",
+      "saving": "Waqaychachkan…",
+      "failed": "Mana waqaychasqachu"
+    },
+    "seed": "Muhu {seed}",
+    "pieceFailed": "Kay rakiqa manaña llamk’anchu",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "Allichanakuna",
+    "more": "Aswan",
+    "notifications": {
+      "close": "wisq’ay",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "Yanapay",
+      "blockHelp": "Bloquepaq yanapay",
+      "shortcuts": "Teclado usqhay ñankuna",
+      "about": "Imamanta"
+    },
+    "blockHelp": {
+      "title": "Bloquepaq yanapay",
+      "close": "Bloquepaq yanapayta wisq’ay",
+      "search": "Huk bloqueta maskay",
+      "noMatches": "Maskasqaykiman mana ima bloquepas tupanchu."
+    },
+    "about": {
+      "title": "RobotBlocks Studiomanta",
+      "close": "Imamantata wisq’ay",
+      "name": "RobotBlocks Studio",
+      "version": "Versión {version}",
+      "licenceTitle": "Licencia",
+      "licence": "RobotBlocks Studioqa qispi software kan, GNU Affero General Public License nisqa licenciawan, 3 kaq versión utaq aswan musuq (AGPL-3.0-or-later).",
+      "licenceMeaning": "Pisi simipi: pipas llamk’achiyta, yachaqayta, rakinakuyta, t’ikrayta ima atin. Pipas t’ikrasqa copiata rakinakuqqa, utaq internetpi hukkunapaq purichiqqa, chay kikin licenciawanmi codigonta rakinakunan.",
+      "thanksTitle": "Añaychay",
+      "builtOn": "Ñawpa kichasqa llamk’aykunapi sayachisqa: wakin qhawarina proyectokuna, t’uqyaykuna, tablakuna, codigopas huk qispi proyectokunamanta hamun. Codigowan kuska hamuq NOTICE.md archivom pikunachus ruwarqanku chayta willan.",
+      "translators": "Añaychayki simikunata huk simikunaman t’ikraqkunaman."
+    },
+    "settings": {
+      "title": "Allichanakuna",
+      "close": "Allichanakunata wisq’ay",
+      "search": "Allichanakunata maskay",
+      "noMatches": "Maskasqaykiman mana ima allichanapas tupanchu.",
+      "sections": {
+        "general": "Llapanpaq",
+        "look": "Rikchaynin, sayaynin ima",
+        "plugins": "Yapanakuna"
+      },
+      "reset": "Ñawpaq kasqanman kutichiy",
+      "scope": {
+        "user": "Llapan proyectokuna",
+        "project": "Kay proyecto"
+      },
+      "range": "{min} manta {max} kama.",
+      "steps": {
+        "change": "Huk churanata t’ikray",
+        "reset": "Churanakunata kutichiy"
+      },
+      "theme": {
+        "label": "Rikchay",
+        "help": "K’anchay, Tutayaq, Hatun contraste, utaq kay aparato hina. Chaylla t’ikrakun.",
+        "light": "K’anchay",
+        "dark": "Tutayaq",
+        "high-contrast": "Hatun contraste",
+        "system": "Sistemata qatiy"
+      },
+      "language": {
+        "label": "Simi",
+        "help": "Bloquekunapi, ventanapi ima simikuna."
+      },
+      "textSize": {
+        "label": "Qillqapa sayaynin",
+        "help": "Ventanapi simikunapa sayaynin.",
+        "small": "Huch’uy",
+        "normal": "Sapa kuti hina",
+        "large": "Hatun",
+        "extra-large": "Ancha hatun"
+      },
+      "blockStyle": {
+        "label": "Bloquepa rikchaynin",
+        "help": "Llamp’u llimp’ikunaqa thak kanku; Ñawpa llimp’ikunaqa k’anchaq kanku.",
+        "soft": "Llamp’u",
+        "classic": "Ñawpa"
+      },
+      "blockSize": {
+        "label": "Bloquepa sayaynin",
+        "help": "Hatun bloquekunataqa aswan facilta ñit’iyta atikun.",
+        "normal": "Sapa kuti hina",
+        "large": "Hatun",
+        "extra-large": "Ancha hatun"
+      },
+      "slowSpeed": {
+        "label": "Pisi pisi utqaynin",
+        "help": "Pisi pisi kachkaptin, bloquekuna chawpipi hayk’a segundo suyanapaq."
+      },
+      "pluginsIntro": "Yapanakunaqa bloquekunata, llamk’anakunatapas yapanku. Presetniyki saqisqan yapanakunata hap’ichiy.",
+      "whatYouMake": {
+        "label": "Ima ruwasqayki",
+        "help": "Mayqin bloquekuna, llamk’anakunapas ñawpaqta rikhurinku. Tikrachispaqa uraypi yapanakunatapas tikrachinki."
+      },
+      "server": {
+        "label": "Servidorpa tiyanan",
+        "help": "Computadoraykipi huk servidor Tapuy, Planeta ima yapayta atin. Ch’usaqta saqiy sapallayki llamk’anaykipaq.",
+        "example": "http://localhost:8787",
+        "off": "Sapallayki llamk'achkanki.",
+        "connecting": "Tinkichkan…",
+        "lost": "Tinkiy chinkarqun, huktawan kallpachakuchkan. Servidor purichkanchus chayta qhaway.",
+        "connected": "Tinkisqa: kay servidorqa {features} quykun.",
+        "offersNothing": "Tinkisqa, ichaqa kay servidorqa manaraq imatapas quykunchu.",
+        "badAddress": "Chayqa mana web tiyanachu. http:// utaq https:// nisqawan qallarin.",
+        "turnOn": "{plugins} hap’ichiy",
+        "allOn": "Llapan quykusqanqa hap’ichisqañam"
+      },
+      "install": "Appta churay",
+      "installHelp": "RobotBlocks Studio kay aparatupi churay, app hina kicharikunanpaq, internet mana kaqtinpas."
+    },
     "project": {
-      "newProject": "Nuevo proyecto",
-      "myProjects": "Mis proyectos…",
-      "shortcuts": "Teclado nisqapi llallinakuykuna"
+      "close": "Mis proyectos wisq’ay"
+    },
+    "projectMenu": {
+      "label": "Proyecto",
+      "button": "{title}, proyectopa menún",
+      "close": "Proyectopa menúnta wisq’ay",
+      "save": "waqaychay",
+      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
+      "saveCopy": "Huk copiata waqaychay",
+      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "open": "Kichay…",
+      "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
+      "newProject": "Musuq",
+      "newProjectHelp": "Ch’usaq llamkana pampawan qallariy.",
+      "examples": "Qhawarinakuna…",
+      "examplesHelp": "Waqachinapaq, t’ikranapaq ima listo proyectokuna.",
+      "export": "Hawaman hurquy…",
+      "exportHelp": "Rakinakunapaq huk siq’ita, t’uqyayta utaq archivota ruway.",
+      "fileOf": "Huk .{extension} archivo"
+    },
+    "examples": {
+      "title": "Qhawarinakuna",
+      "close": "Qhawarinakunata wisq’ay",
+      "intro": "Huk qhawarinata akllay, musuq proyecto hina copianta kichanapaq.",
+      "missingBlocks": "Wakin bloquenkunaqa manaraq apppi kanchu",
+      "openFailed": "Kay qhawarinaqa mana kichakuyta atirqanchu. Internetpi kasqaykita qhaway, chaymanta kaqmanta ruwariy.",
+      "search": "Huk qhawarinata maskay",
+      "noMatches": "Maskasqaykiman mana ima qhawarinapas tupanchu."
     },
     "shortcuts": {
-      "title": "Teclado nisqapi llallinakuykuna",
+      "title": "Teclado usqhay ñankuna",
+      "close": "Teclado usqhay ñankunata wisq’ay",
+      "keys": "Kichanakuna",
+      "action": "Ruwan",
+      "groups": {
+        "app": "Maypipas",
+        "editor": "Bloquekuna",
+        "moving": "Bloqueta kuyuchispa",
+        "plugins": "Pluginkunamanta"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Espacio",
+          "action": "Waqachiy utaq sayachiy. Kichanakunata ñawinchaq programa purichkaptinqa, Espacio programamanmi rin: Escapewan sayachiy"
+        },
         "play": {
-          "action": "waqachiy"
+          "keys": "Ctrl/Cmd+Intro",
+          "action": "Waqachiy"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "Kichasqata wisq’ay, utaq sayachiy"
         },
         "undo": {
-          "action": "paskay"
+          "keys": "Ctrl/Cmd+Z",
+          "action": "Paskay"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Mayús+Z, Ctrl+Y",
+          "action": "Kaqmanta ruway"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "Archivopi waqaychay"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Huk archivota kichay"
+        },
+        "spaces": {
+          "keys": "F6, Mayús+F6",
+          "action": "Ventanapa qatiq utaq ñawpaq rakinman riy"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Waqta panelta pakay utaq rikuchiy"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Akllasqa bloquepaq yanapay"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Qatiq utaq ñawpaq bloque"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "Bloquepa ukhunman yaykuy"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Kayta hap’iq bloqueman lluqsiy"
+        },
+        "homeEnd": {
+          "keys": "Inicio, Fin",
+          "action": "Tawqapa ñawpaq utaq qhipa bloquen"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "Qatiq utaq ñawpaq tawqa"
+        },
+        "enter": {
+          "keys": "Intro",
+          "action": "T’uqupa akllananta kichay, utaq bloqueta hap’iy"
+        },
+        "moveJustThis": {
+          "keys": "Mayús+Intro",
+          "action": "Kay bloquellata hap’iy, mana uranpi bloquekunatachu"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Kay tawqata purichiy"
+        },
+        "delete": {
+          "keys": "Supr, Retroceso",
+          "action": "Bloqueta borrar"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "Bloqueta huñuy utaq mast’ariy"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "T’uqupa chaninta bloque hina hurquy"
+        },
+        "menu": {
+          "keys": "Mayús+F10, Menú kichana",
+          "action": "Bloquepa menún"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Paletakunaman riy"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Paletakunapi maskay"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "Maskana cajapi: ñawpaq kaq tarisqata yapay"
+        },
+        "pan": {
+          "keys": "Alt+Flechakuna",
+          "action": "Qhawayta kuyuchiy"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "Kikinchay, kuchuy, k’askachiy, iskaychay"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "Hatunyachiy, huch’uyyachiy, 100% nisqaman kutiy"
+        },
+        "fitAll": {
+          "keys": "Mayús+1",
+          "action": "Llapan bloquekunata rikuchiy"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "Waqachiy"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Sayachiy"
+        },
+        "stageSize": {
+          "keys": "Mayús+Espacio",
+          "action": "Qhawana pampa llapan pantallata hunt’an, utaq ventananman kutin"
+        },
+        "pageUpDown": {
+          "keys": "RePág, AvPág",
+          "action": "Qhawayta hanaqman utaq uraman kuyuchiy"
+        },
+        "bottom": {
+          "keys": "Fin",
+          "action": "Mana akllasqa bloque kaqtinqa: llamkana pampaq uranman riy"
+        },
+        "moveStack": {
+          "keys": "Mayús+Flechakuna",
+          "action": "Akllasqa tawqakunata kuyuchiy, utaq akllasqa bloquepa tawqanta"
         },
         "chooseSpot": {
-          "keys": "Flechakuna"
+          "keys": "Flecha kichanakuna",
+          "action": "Bloque maymanchus rinqa chayta akllay"
+        },
+        "drop": {
+          "keys": "Intro",
+          "action": "Chaypi churay"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Kasqanman kutichiy"
         }
       }
     },
+    "openReport": {
+      "label": "Kichaspa ima t’ikrasqaykuta",
+      "close": "Allinmi, wisq’ay",
+      "fixedOne": "Kay proyectopi 1 sasachakuyta allicharqayku.",
+      "fixedMany": "Kay proyectopi sasachakuykunata allicharqayku: {count}.",
+      "needsPluginOne": "1 bloquem {plugin} yapanata munan.",
+      "needsPluginMany": "{plugin} yapanata munaq bloquekuna: {count}.",
+      "notInAppOne": "1 bloque kay apppi mana kanchu, chaymi uqi bloque hina rikhurin, tawqataq chayman chayaspa sayan.",
+      "notInAppMany": "Kay apppi mana kaq bloquekuna: {count}. Chaymi uqi bloquekuna hina rikhurinku, tawqataq hukninman chayaspa sayan.",
+      "unknownOne": "1 bloquem RobotBlocks Studiopa kay versiónninpaq musuq, chaymi mana llamk’achiyta atikunchu.",
+      "unknownMany": "RobotBlocks Studiopa kay versiónninpaq musuq bloquekuna: {count}. Chaymi mana llamk’achiyta atikunchu.",
+      "newerPlugin": "Kay proyectoqa aswan musuq {plugin} yapanata llamk’achin, chaymi wakin bloquekunata manaraq llamk’achiyta atikunchu.",
+      "upgradeFailed": "{plugin} bloquekunata mana musuqyachiyta atirqaykuchu, chaymi kunanqa mana llamk’achiyta atikunchu.",
+      "missingAsset": "{name} archivoqa mana kanchu.",
+      "tooManyBlocks": "Mana imapas yapakurqanchu: huk proyectoqa 50.000 bloquekunallata hap’iyta atin."
+    },
+    "stageMoveHelp": "Flechakunaqa qhawana pampata kuyuchinku. Mayús, flechakunapas sayayninta t’ikranku.",
+    "tools": {
+      "maximize": "Aswan hatunyachiy",
+      "restore": "Sayayninta kutichiy",
+      "dock": "Waqta panelkunapa ladonpi churay",
+      "undock": "Ventanapa hawanpi tuytuchiy",
+      "close": "wisq’ay",
+      "docked": "Churasqa llamk’anakuna",
+      "moveHelp": "Alt, flechakunapas kay ventanata kuyuchinku. Alt, Mayús, flechakunapas sayayninta t’ikranku.",
+      "stopped": "Kay llamk’anaqa manaña llamk’anchu.",
+      "reopen": "Kaqmanta kichay",
+      "closeQuestion": "{tool}ta wisq’anki bloquekunata mana ruwaspachu?",
+      "closeYes": "wisq’ay",
+      "closeNo": "Kichasqata saqiy",
+      "minimize": "Huch’uyyachiy",
+      "backToWindow": "Ventanaman kutiy",
+      "minimizeStage": "Qhawana pampata huch’uyyachiy",
+      "maximizeStage": "Qhawana pampata aswan hatunyachiy"
+    },
+    "export": {
+      "working": "{name} ruwachkan…",
+      "done": "{name} listoñam.",
+      "failed": "{name} mana ruwakuyta atirqanchu."
+    },
+    "toolsList": {
+      "search": "Huk llamk’anata maskay",
+      "noMatches": "Maskasqaykiman mana ima llamk’anapas tupanchu.",
+      "moreTools": "Aswan llamk’anakuna",
+      "noTools": "Manaraq ima llamk’anapas hap’ichisqachu.",
+      "turnOn": "Llamk’anakunata hap’ichiy"
+    },
+    "presets": {
+      "saveTitle": "Preset hina waqaychay",
+      "openTitle": "Presetta kichay",
+      "close": "wisq’ay",
+      "saveIntro": "Kunan hap’ichisqa yapanakunata, allichanaykikunatapas preset archivo hina waqaychan, chaytataq yachaywasi masiykikunawan rakinakuyta atinki. Rikchaypas simipas sapa runapa kikinpam qhipakun.",
+      "nameLabel": "Presetpa sutin",
+      "save": "Presetta waqaychay",
+      "untitled": "Presetniy",
+      "saved": "{name} waqaychasqañam. Archivota yachaywasi masiykikunawan rakinakuy.",
+      "fileLabel": "Huk preset archivota akllay…",
+      "notPreset": "Kayqa mana preset archivochu.",
+      "switchTitle": "Presetta t’ikranki?",
+      "switchQuestion": "{name} nisqaman t’ikranki? Proyectoykiqa kichasqalla qhipakun.",
+      "switchYes": "T’ikray",
+      "switchNo": "Cancelar",
+      "saveButton": "Preset hina waqaychay…",
+      "openButton": "Presetta kichay…"
+    },
+    "tray": {
+      "label": "Huch’uyyachisqa ventanakuna",
+      "bringBack": "{name} kutichimuy"
+    },
     "languageName": "Runasimi",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "Paleta barrapa sunin",
+    "rail": {
+      "label": "Paletakuna, llamk’anakunapas",
+      "panel": "Waqta panel",
+      "blocks": "Bloquekuna",
+      "tools": "Llamk’anakuna",
+      "add": "Yapay",
+      "addTitle": "Yapanakunata yapay",
+      "showPanel": "Waqta panelta rikuchiy",
+      "hidePanel": "Waqta panelta pakay",
+      "nothingToAdd": "Llapan yapanakunaqa ñam huñuykipi kachkan"
+    },
+    "phone": {
+      "bar": "Qhawanakuna",
+      "views": "Hatun pampa",
+      "palettes": "Paletakuna",
+      "blocks": "Bloquekuna",
+      "stage": "Qhawana pampa",
+      "tools": "Llamk’anakuna"
+    },
+    "pseudoReversedName": "Inglés, simikuna tikrasqa (pruebapaq)",
+    "pseudoRightToLeftName": "Inglés, paña ladomanta lluq’iman (pruebapaq)",
+    "skipToBlocks": "Bloquekunaman pawaykuy",
+    "skipToStage": "Qhawana pampaman pawaykuy",
+    "skipToRunControls": "Puriy kamachiqkunaman pawaykuy",
+    "spaceWithOneBlock": "{space}, 1 bloque",
+    "spaceWithBlocks": "{space}, bloquekuna: {count}"
   },
   "storage": {
     "myProjects": "Mis proyectos",
     "newProject": "Nuevo proyecto",
+    "openFile": "Huk archivota kichay…",
+    "open": "Kichay",
+    "rename": "Sutinta t’ikray",
     "delete": "Borrar",
-    "save": "waqaychay",
-    "cancel": "Cancelar"
+    "save": "Waqaychay",
+    "cancel": "Cancelar",
+    "untitled": "Mana sutiyuq",
+    "projectName": "Proyectopa sutin",
+    "noProjects": "Manaraq proyectokuna kanchu. Qallarinaykipaq musuqta ruway.",
+    "deleteQuestion": "Kay proyectota chinkachinki? Kayqa mana paskakuyta atinchu.",
+    "exportAll": "Llapanta hawaman hurquy",
+    "importBackup": "Waqaychasqa copiata apamuy…",
+    "backupFileName": "robotblocks-copia.zip",
+    "downloadOldVersion": "Ñawpa versiónta urayachiy",
+    "sameProject": "Kay proyectoqa ñam Mis proyectos nisqapi kachkan:",
+    "replace": "Chayta rantinchay",
+    "keepBoth": "Iskayninta waqaychay",
+    "fileType": "RobotBlocks proyecto",
+    "openableFiles": "RobotBlocks kichayta atisqan archivokuna",
+    "openFailed": "Archivota mana kichayta atirqanchu",
+    "saveFailed": "Archivota mana waqaychayta atirqanchu",
+    "saveFailedWords": "Proyectoykiqa kaypiraqmi kachkan. Kaqmanta ruwariy, utaq huk k’itipi waqaychay.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "Rantinchanki utaq hukllachanki?",
+      "words": "Rantinchayqa {title} nisqata kay proyectopa rantinpi kichan. Hukllachayqa bloquenkunata kay proyectoman yapan; kay proyectopa allichanankunaqa qhipakun.",
+      "replace": "Rantinchay",
+      "merge": "Hukllachay",
+      "mergeStep": "Huk proyectota hukllachay"
+    },
+    "saved": "Waqaychasqa",
+    "saving": "Waqaychachkan…",
+    "full": "Mana waqaychayta atirqaykuchu. Navegadorniykipiqa manaña k’iti kanchu. Kunanpacha proyectoykita urayachiy.",
+    "download": "Uraykachiy",
+    "openInAnotherTab": "Kay proyectoqa huk pestañapi kichasqa kachkan.",
+    "updateTitle": "Musuqyachiy listo",
+    "updateReady": "Musuq versiónmi listo kachkan. Tukuspaqa kaqmanta cargankichu?",
+    "updateNeeded": "Kay versiónpa munasqan huk archivoqa chinkarqanmi. Musuq versiónta hap’inaykipaq kaqmanta cargay.",
+    "reload": "Kaqmanta cargay",
+    "later": "Qhipaman",
+    "fileProblems": {
+      "notAProject": "Kayqa mana RobotBlocks proyectochu.",
+      "damaged": "Kay proyecto archivoqa p’akisqa kachkan.",
+      "newerFormat": "Kay proyectoqa aswan musuq RobotBlocks Studiowan ruwasqa. Musuqyachinaykipaq kaqmanta cargay.",
+      "badPath": "Kay archivopa rakinkunaqa mana kananpi kachkanchu, chaymi mana kicharqaykuchu.",
+      "tooManyFiles": "Kay archivoqa ancha achka rakiyuq (1.000 nisqamanta aswan).",
+      "projectTooBig": "Kay proyectoqa kichanapaq ancha hatun (20 MB nisqamanta aswan).",
+      "assetTooBig": "Kay archivopi huk t’uqyay utaq siq’iqa ancha hatun (20 MB nisqamanta aswan).",
+      "assetsTooBig": "Kay archivopi t’uqyaykuna siq’ikunapas kuska ancha hatun (100 MB nisqamanta aswan).",
+      "backupTooBig": "Kay waqaychasqa copiaqa kichanapaq ancha hatun (500 MB nisqamanta aswan, utaq huk proyecto 120 MB nisqamanta aswan).",
+      "tooManyBlocks": "Mana imapas yapakurqanchu: huk proyectoqa 50.000 bloquekunallata hap’iyta atin."
+    }
   },
   "editor": {
-    "close": "wisq’ay",
+    "palettes": "Paletakuna",
+    "search": "Bloquekunata maskay",
+    "clearSearch": "Maskayta pichay",
+    "searchResults": "Maskasqapa tarisqankuna",
+    "expandAll": "Llapanta mast’ariy",
+    "collapseAll": "Llapanta huñuy",
+    "openAllPalettes": "Llapan paletakunata kichay",
+    "closeAllPalettes": "Llapan paletakunata wisq'ay",
+    "noResults": "Mana ima bloquepas tupanchu",
+    "yes": "arí",
+    "no": "manan",
+    "choosePicture": "Huk siq’ita akllay",
+    "chooseSound": "Huk t’uqyayta akllay",
+    "chooseFile": "Huk archivota akllay",
+    "close": "Wisq’ay",
+    "trash": "Q’upa",
+    "trashEmpty": "Q’upaqa ch’usaqmi.",
     "restore": "Kawsarichiy",
-    "zoomIn": "Zoom In nisqa",
-    "zoomOut": "Zoom Out nisqa",
+    "restoreAll": "Llapanta kutichiy",
+    "showStack": "{stack} tawqata rikuchiy",
+    "emptyTrash": "Q’upata ch’usaqyachiy",
+    "emptyTrashAsk": "Kay bloquekunata wiñaypaq chinkachinki?",
+    "emptyTrashYes": "Arí, ch’usaqyachiy",
+    "emptyTrashNo": "Manan, waqaychay",
+    "deletedJustNow": "kunallan chinkachisqa",
+    "deletedWhen": "chinkachisqa {when}",
+    "moreBlocks": "+{count} aswan",
+    "deleteForever": "Wiñaypaq borrar",
+    "deleteForeverAsk": "Kayta wiñaypaq chinkachinki?",
+    "deleteForeverNo": "waqaychay",
+    "showAll": "Llapan bloquekunata rikuchiy",
+    "zoomIn": "Hatunyachiy",
+    "zoomOut": "Huch’uyyachiy",
+    "select": "Bloquekunata akllay",
+    "blockMenu": "Bloquepa menún",
+    "workspaceMenu": "Llamkana pampapa menun",
     "help": "Yanapay",
+    "example": {
+      "title": "Qhawarina: hawaman aysay, utaq ñit’iy yapanaykipaq",
+      "add": "{block} bloquepaq qhawarinata yapay: {words}"
+    },
     "duplicate": "Iskay kuti ruway",
+    "duplicateJustThis": "Kay bloquellata iskaychay",
+    "takeOutJustThis": "Kay bloquellata hurquy",
     "copy": "Kikinchay",
     "delete": "Borrar",
+    "addSlot": "{slot} yapay",
+    "removeSlot": "{slot} qichuy",
     "paste": "K’askachiy",
-    "undo": "paskay"
+    "tidyUp": "Allichay",
+    "needsPlugin": "Kay bloqueqa {plugin} yapanata munan.",
+    "belongsInside": "Kayqa aswan allinta llamk’an huk {block} bloquepa ukhunpi.",
+    "warning": "Willakuy",
+    "blocksInTrashOne": "1 bloque",
+    "collapse": "Huñuy",
+    "expand": "Mast’ariy",
+    "expandBadge": "{hidden} mast’ariy",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} bloquepi sasachakuy",
+    "showMe": "Rikuchiway",
+    "blocksInTrash": "Bloquekuna: {count}",
+    "steps": {
+      "add": "Bloqueta yapay",
+      "move": "Bloquekunata kuyuchiy",
+      "delete": "Bloquekunata borrar",
+      "restore": "Bloquekunata kutichiy",
+      "restoreAll": "Llapan bloquekunata kutichiy",
+      "duplicate": "Bloquekunata iskaychay",
+      "paste": "Bloquekunata k’askachiy",
+      "tidy": "Allichay",
+      "collapse": "Bloquekunata huñuy",
+      "expand": "Bloquekunata mast’ariy",
+      "setSlot": "Chanita t’ikray"
+    },
+    "errors": {
+      "pluginBug": "Kay bloquepa ukhunpi imapas mana allinchu karqan.",
+      "tooDeep": "Ancha achka ruwaykuna hukninpa ukhunpi hukninpa ukhunpi.",
+      "tooManyThreads": "Ancha achka tawqakuna kuskallam purichkanku.",
+      "missingPlugin": "Kay bloqueqa wañuchisqa yapanata munan.",
+      "needsNumber": "Kayqa yupayta munan, ichaqa {value} chayamurqan.",
+      "needsText": "Kayqa qillqata munan, ichaqa {value} chayamurqan.",
+      "needsYesNo": "Kayqa arí utaq mananta munan, ichaqa {value} chayamurqan.",
+      "runningBlock": "Purichkaq bloqueta mana qichuyta atikunchu.",
+      "tooManyEdits": "Kay programaqa kikinpi ancha achka t’ikraykunata ruwarqan.",
+      "tooSmall": "Kaypiqa {value} ancha huch’uy.",
+      "tooBig": "Kaypiqa {value} ancha hatun.",
+      "needsWhole": "Kayqa hunt’a yupayta munan, ichaqa {value} chayamurqan.",
+      "notAllowed": "Kaypiqa {value} mana akllanakunamanta hukchu.",
+      "empty": "Kayqa mana ch’usaq kanmanchu."
+    },
+    "myBlocks": {
+      "title": "Bloqueykuna",
+      "saveTitle": "Bloqueykunapi waqaychay",
+      "nameLabel": "Suti",
+      "save": "waqaychay",
+      "cancel": "Cancelar",
+      "needs": "{plugin} yapanata munan"
+    }
+  },
+  "plugins": {
+    "search": "Huk yapanata maskay",
+    "noMatches": "Maskasqaykiman mana ima yapanapas tupanchu.",
+    "reset": "Presetman kutichiy",
+    "turnAllOn": "Llapanta hap’ichiy",
+    "turnAllOff": "Llapanta wañuchiy",
+    "tagNeeds": "{names} nisqata munan",
+    "tagNeededBy": "{names} nisqakunapa munasqan",
+    "askTurnOn": "{plugin} yapanaqa {names} nisqatapas munan. Paykunatapas hap’ichinkichu?",
+    "askTurnOff": "{names} nisqakunaqa {plugin} munanku. Llapankuta wañuchinkichu?",
+    "placeholders": "Kay yapanakunapa bloquenkunaqa uqi rantikuq hina rikhurinqa, kaqmanta hap’ichinaykikama.",
+    "turnOnTitle": "Yapanakunata hap’ichinkichu?",
+    "turnOffTitle": "Yapanakunata wañuchinkichu?",
+    "turnOff": "Wañuchiy",
+    "cancel": "Cancelar",
+    "offer": "Kay proyectoqa {names} llamk’achin. Kunan hap’ichinkichu?",
+    "turnOn": "Hap’ichiy",
+    "notNow": "Mana kunanchu",
+    "openSettings": "{name} allichanakuna",
+    "groups": {
+      "blocks": "Bloquekuna",
+      "tools": "Llamk’anakuna",
+      "files": "Archivokuna",
+      "app": "Aplicación",
+      "other": "Hukkuna"
+    }
   }
 }

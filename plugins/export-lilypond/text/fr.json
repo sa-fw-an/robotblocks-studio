@@ -1,1 +1,38 @@
-{}
+{
+  "title": "Export LilyPond",
+  "description": "Enregistre la musique que joue un projet en fichier LilyPond, que LilyPond transforme en partition imprimée.",
+  "label": "Partition LilyPond",
+  "settings": {
+    "title": {
+      "label": "Titre de la partition (vide : le titre du projet)"
+    },
+    "fileName": {
+      "label": "Nom du fichier (vide : le titre du projet)"
+    },
+    "author": {
+      "label": "Auteur, écrit comme compositeur"
+    },
+    "includesMidi": {
+      "label": "Faire aussi un fichier MIDI"
+    },
+    "includesTablature": {
+      "label": "Ajouter une tablature de guitare"
+    },
+    "dedication": {
+      "label": "Dédicace"
+    },
+    "copyright": {
+      "label": "Droits d'auteur"
+    },
+    "tagline": {
+      "label": "Ligne de pied de page (vide : l'habituelle)"
+    }
+  },
+  "save-lilypond": {
+    "label": "enregistrer en LilyPond",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Enregistre en fichier LilyPond la musique que cette exécution a jouée jusqu'ici."
+  }
+}

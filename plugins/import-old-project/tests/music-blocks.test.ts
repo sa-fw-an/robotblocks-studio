@@ -94,3 +94,19 @@ test('the older rhythm block still reads its second value as the bottom of a fra
 
   expect(project.blocks.b0).toEqual({ name: 'music.rhythm', slots: { count: 3, value: '1/8' } });
 });
+
+test('an old ppp, saved as a set synth volume holder of 10, becomes our instrument volume for', async () => {
+  const blocks = [
+    [0, 'setsynthvolume2', 0, 0, [null, 1, 2, null, 3]],
+    [1, ['voicename', { value: 'electronic synth' }], 0, 0, [0]],
+    [2, ['number', { value: 10 }], 0, 0, [0]],
+    [3, 'hidden', 0, 0, [0, null]],
+  ];
+
+  const { project } = await openAsProject('ppp.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toMatchObject({
+    name: 'music.instrument-volume-for',
+    slots: { instrument: 'sound.electronic-synth', volume: 10 },
+  });
+});

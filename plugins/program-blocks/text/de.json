@@ -1,24 +1,59 @@
 {
   "title": "Programm",
+  "description": "Blöcke, die andere Blöcke machen, verbinden, ausführen, verschieben und löschen, während das Programm läuft.",
   "palettes": {
     "program": "Programm"
+  },
+  "errors": {
+    "noBlock": "Es gibt keinen Block mit der ID '{block}'.",
+    "unknownBlock": "Block machen kennt '{name}' nicht. Benutze note, tempo, silence, start oder den vollen Namen eines Blocks wie turtle.forward.",
+    "notLoose": "Der Block '{block}' muss oben in seinem eigenen Blockstapel sein.",
+    "insideItself": "Ein Blockstapel kann nicht in sich selbst gesteckt werden.",
+    "placeTaken": "Beim Block '{block}' ist dort schon ein Block.",
+    "pluggedBlock": "Der Block '{block}' steckt in einem Steckplatz, darum kann er nicht allein gelöscht werden."
   },
   "make-block": {
     "label": "Block machen",
     "slots": {
       "name": "Name",
-      "inputs": "Eingang"
-    }
+      "inputs": "Eingabe"
+    },
+    "help": "Macht einen neuen Block und gibt seine ID zurück. Versuch note mit einer Tonhöhe, einer Oktave und einem Notenwert, wie sol, 4, 4."
   },
   "connect-block": {
+    "label": "Blöcke verbinden",
+    "slots": {
+      "parent": "Eltern",
+      "place": "Stelle",
+      "child": "Kind"
+    },
     "options": {
-      "next": "unten"
-    }
+      "next": "darunter",
+      "do": "darin"
+    },
+    "help": "Hängt den Blockstapel mit der ID des Kinds unter den Eltern-Block oder in ihn hinein."
+  },
+  "run-block": {
+    "label": "Block ausführen",
+    "slots": {
+      "block": "Block"
+    },
+    "help": "Führt den Block mit dieser ID aus und die Blöcke darunter. Ein Starten-Block startet seinen eigenen Blockstapel."
   },
   "move-block": {
+    "label": "Block verschieben",
     "slots": {
+      "block": "Block",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Verschiebt den Blockstapel mit dieser ID auf x und y im Arbeitsplatz."
+  },
+  "delete-block": {
+    "label": "Block löschen",
+    "slots": {
+      "block": "Block"
+    },
+    "help": "Löscht den Block mit dieser ID und jeden Block darunter und darin."
   }
 }

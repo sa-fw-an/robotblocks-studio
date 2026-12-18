@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "شروع کریں"
-    },
-    "types": {
-      "number": "نمبر",
-      "text": "متن"
+  "pickers": {
+    "ok": "ٹھیک ہے",
+    "close": "بند کریں",
+    "typeValue": "کوئی قدر لکھیں",
+    "quickPicks": "فوری انتخاب",
+    "choices": "انتخاب",
+    "keys": "نمبر کی چابیاں",
+    "deleteLast": "آخری ہندسہ مٹائیں",
+    "changeSign": "جمع یا منفی بدلیں",
+    "point": "اعشاریہ",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "names": "نام",
+    "newName": "نیا نام",
+    "files": "فائلیں",
+    "noFiles": "اس پروجیکٹ میں ابھی کوئی فائل نہیں ہے۔",
+    "problems": {
+      "unreadable": "یہ پڑھا نہیں جا سکتا، اس لیے پچھلی درست قدر رہے گی۔",
+      "tooSmall": "{min} یا اس سے زیادہ چنیں۔",
+      "notMoreThan": "{more} سے بڑا کوئی نمبر چنیں۔",
+      "tooBig": "{max} یا اس سے کم چنیں۔",
+      "notWhole": "کوئی پورا نمبر چنیں۔",
+      "notAllowed": "ان میں سے ایک چنیں: {allowed}۔",
+      "empty": "یہ خالی نہیں ہو سکتا۔"
     }
   },
+  "access": {
+    "workspace": "بلاکس",
+    "emptyWorkspace": "بلاکس، خالی",
+    "stack": "اسٹیک {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "خالی",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "placeholder": "{name}، دستیاب نہیں",
+    "hiddenBlocks": "چھپے ہوئے بلاکس: {count}",
+    "insideBlock": "{block} کے اندر",
+    "insideMouth": "{block} کے اندر، {mouth}",
+    "inSlot": "{block} کے {slot} میں",
+    "position": "{count} میں سے بلاک {position}",
+    "shapes": {
+      "command": "حکم",
+      "holder": "ہولڈر",
+      "start": "شروع کریں",
+      "end": "آخر",
+      "value": "قدر، {type}",
+      "yes-no": "ہاں یا نہیں"
+    },
+    "mouthsOne": "1 منہ",
+    "mouthsMany": "منہ: {count}",
+    "types": {
+      "number": "نمبر",
+      "text": "متن",
+      "yes-no": "ہاں یا نہیں",
+      "anything": "کچھ بھی"
+    },
+    "spots": {
+      "next": "{block} کے بعد",
+      "aboveStack": "{block} کے اوپر",
+      "newStack": "یہاں نیا اسٹیک"
+    },
+    "onlyChoice": "{spot}، واحد انتخاب",
+    "pickedUp": "{block} کو ہلا رہے ہیں۔ تیر والی چابیوں سے جگہ چنیں، Enter سے رکھیں، Escape سے منسوخ کریں۔",
+    "nowhereToMove": "{block} کہیں نہیں ہل سکتا",
+    "moved": "{block} ہلا دیا",
+    "notMoved": "{block} اپنی جگہ پر رہا",
+    "moveCancelled": "ہلانا منسوخ ہو گیا",
+    "pulledOut": "{slot} باہر نکالا",
+    "cantPullOut": "{slot} باہر نہیں نکالا جا سکتا",
+    "deleted": "{block} حذف کر دیا",
+    "cut": "{block} کاٹ دیا",
+    "selectedOne": "1 بلاک چنا گیا",
+    "selectedMany": "چنے گئے بلاکس: {count}",
+    "selectionCleared": "انتخاب ختم کر دیا",
+    "selectionDeleted": "چنے ہوئے بلاکس حذف کر دیے",
+    "selectionCut": "چنے ہوئے بلاکس کاٹ دیے",
+    "selectionCopied": "چنے ہوئے بلاکس کاپی کر دیے",
+    "selectionDuplicated": "چنے ہوئے بلاکس کی نقل بنا دی",
+    "failed": "{block} میں مسئلہ: {problem}",
+    "undid": "واپس لیا: {label}",
+    "collapsed": "سمٹا ہوا",
+    "collapsedNow": "{block} سمیٹ دیا",
+    "expandedNow": "{block} پھیلا دیا",
+    "cantCollapse": "{block} سمیٹا نہیں جا سکتا",
+    "redid": "دوبارہ کیا: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "جوڑیں۔ چلائیں۔ بنائیں۔",
+      "skipIntro": "چھوڑیں",
+      "anyKey": "شروع کرنے کے لیے کوئی بھی چابی دبائیں",
+      "pickerTitle": "آج کون بنا رہا ہے؟",
+      "pickerAbout": "چنیں کہ آپ پہلے کیا بنانا چاہتے ہیں۔ اس کے بلاکس اور ٹولز پہلے دکھیں گے۔",
+      "pickerHelp": "آپ اسے کسی بھی وقت ترتیبات میں بدل سکتے ہیں۔ چننے کے لیے تیر والی چابیاں اور شروع کرنے کے لیے Enter استعمال کریں۔",
+      "begin": "شروع کریں",
+      "skipPicker": "چھوڑیں",
+      "home": "ہوم",
+      "homeTitle": "خوش آمدید، پھر سے",
+      "closeHome": "ہوم بند کریں",
+      "lastProject": "پچھلا پروجیکٹ",
+      "continue": "جاری رکھیں",
+      "savedWhen": "محفوظ کیا: {when}",
+      "savedJustNow": "ابھی محفوظ کیا",
+      "newProject": "نیا پروجیکٹ",
+      "newProjectAbout": "خالی کام کی جگہ سے شروع کریں",
+      "examples": "مثالیں",
+      "examplesAbout": "ایسا پروجیکٹ کھولیں جو چلنے کے لیے تیار ہے",
+      "myProjects": "میرے پروجیکٹس",
+      "noProjects": "آپ کے بنائے ہوئے پروجیکٹس یہاں، اسی براؤزر میں رکھے جاتے ہیں۔"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "کچھ گڑبڑ ہو گئی۔ اگر بار بار ہو تو صفحہ دوبارہ لوڈ کریں۔",
     "spaces": {
       "toolbar": "ٹول بار",
+      "palettes": "پیلیٹ",
       "workspace": "کام کی جگہ",
-      "status": "حیثیت"
+      "stage": "اسٹیج",
+      "tools": "ٹولز",
+      "status": "اسٹیٹس"
     },
+    "untitled": "بے نام پروجیکٹ",
     "undo": "کالعدم",
-    "play": "کھیلیں",
-    "stop": "رکو",
+    "redo": "دوبارہ کریں",
+    "runControls": "چلانے کے بٹن",
+    "play": "چلائیں",
+    "stop": "روکیں",
     "pause": "توقف",
+    "resume": "جاری رکھیں",
+    "step": "ایک قدم",
+    "normal": "عام",
+    "slow": "آہستہ",
+    "speedNow": "{slow} (ابھی {speed})",
+    "noStartHint": "ایک شروع کریں بلاک لگائیں، پھر چلائیں دبائیں۔",
+    "runStatus": {
+      "running": "چل رہا ہے",
+      "paused": "رکا ہوا",
+      "stopped": "بند ہے"
+    },
+    "saveState": {
+      "saved": "محفوظ ہے",
+      "saving": "محفوظ ہو رہا ہے…",
+      "failed": "محفوظ نہیں ہوا"
+    },
+    "seed": "بیج {seed}",
+    "pieceFailed": "یہ حصہ کام کرنا بند کر گیا",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "ترتیبات",
+    "more": "مزید",
+    "notifications": {
+      "close": "بند کریں",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "مدد",
+      "blockHelp": "بلاک کی مدد",
+      "shortcuts": "کی بورڈ شارٹ کٹ",
+      "about": "تعارف"
+    },
+    "blockHelp": {
+      "title": "بلاک کی مدد",
+      "close": "بلاک کی مدد بند کریں",
+      "search": "بلاک تلاش کریں",
+      "noMatches": "کوئی بلاک آپ کی تلاش سے میل نہیں کھاتا۔"
+    },
+    "about": {
+      "title": "RobotBlocks Studio کا تعارف",
+      "close": "تعارف بند کریں",
+      "name": "RobotBlocks Studio",
+      "version": "ورژن {version}",
+      "licenceTitle": "لائسنس",
+      "licence": "RobotBlocks Studio مفت سافٹ ویئر ہے جو GNU Affero General Public License، ورژن 3 یا اس کے بعد والے (AGPL-3.0-or-later) کے تحت ہے۔",
+      "licenceMeaning": "آسان الفاظ میں: کوئی بھی اسے استعمال کر سکتا ہے، سیکھ سکتا ہے، دوسروں کو دے سکتا ہے اور بدل سکتا ہے۔ جو کوئی بدلی ہوئی نقل دوسروں کو دے، یا اسے آن لائن دوسروں کے استعمال کے لیے چلائے، اسے اس کا کوڈ بھی اسی لائسنس کے تحت دینا ہو گا۔",
+      "thanksTitle": "شکریہ",
+      "builtOn": "یہ پہلے کے اوپن سورس کام پر بنا ہے: کچھ مثالی پروجیکٹس، آوازیں، جدولیں اور کوڈ دوسرے مفت پروجیکٹس سے آئے ہیں۔ کوڈ کے ساتھ آنے والی NOTICE.md فائل بتاتی ہے کہ انہیں کس نے بنایا۔",
+      "translators": "ان سب کا شکریہ جنہوں نے الفاظ کو دوسری زبانوں میں ترجمہ کیا۔"
+    },
+    "settings": {
+      "title": "ترتیبات",
+      "close": "ترتیبات بند کریں",
+      "search": "ترتیبات تلاش کریں",
+      "noMatches": "کوئی ترتیب آپ کی تلاش سے میل نہیں کھاتی۔",
+      "sections": {
+        "general": "عام",
+        "look": "شکل اور سائز",
+        "plugins": "پلگ ان"
+      },
+      "reset": "پہلے جیسی ترتیبات پر واپس جائیں",
+      "scope": {
+        "user": "سب پروجیکٹ",
+        "project": "یہ پروجیکٹ"
+      },
+      "range": "{min} سے {max} تک۔",
+      "steps": {
+        "change": "ایک ترتیب بدلیں",
+        "reset": "ترتیبات واپس لائیں"
+      },
+      "theme": {
+        "label": "تھیم",
+        "help": "ہلکا، گہرا، زیادہ کنٹراسٹ، یا اس آلے کے مطابق۔ فوراً بدل جاتا ہے۔",
+        "light": "ہلکا",
+        "dark": "گہرا",
+        "high-contrast": "زیادہ کنٹراسٹ",
+        "system": "سسٹم کے مطابق"
+      },
+      "language": {
+        "label": "زبان",
+        "help": "بلاکس پر اور ونڈو میں الفاظ۔"
+      },
+      "textSize": {
+        "label": "متن کا سائز",
+        "help": "ونڈو میں الفاظ کا سائز۔",
+        "small": "چھوٹا",
+        "normal": "عام",
+        "large": "بڑا",
+        "extra-large": "بہت بڑا"
+      },
+      "blockStyle": {
+        "label": "بلاک کا انداز",
+        "help": "نرم رنگ پرسکون ہیں؛ کلاسک رنگ چمکدار ہیں۔",
+        "soft": "نرم",
+        "classic": "کلاسک"
+      },
+      "blockSize": {
+        "label": "بلاک کا سائز",
+        "help": "بڑے بلاکس کو چھونا آسان ہے۔",
+        "normal": "عام",
+        "large": "بڑا",
+        "extra-large": "بہت بڑا"
+      },
+      "slowSpeed": {
+        "label": "آہستہ رفتار",
+        "help": "آہستہ چالو ہونے پر بلاکس کے درمیان کتنے سیکنڈ رکنا ہے۔"
+      },
+      "pluginsIntro": "پلگ ان بلاکس اور ٹولز شامل کرتے ہیں۔ جو آپ کے پری سیٹ میں نہیں ہیں انہیں چالو کریں۔",
+      "whatYouMake": {
+        "label": "آپ کیا بناتے ہیں",
+        "help": "کون سے بلاکس اور ٹولز پہلے دکھیں۔ اسے بدلنے سے نیچے کے پلگ ان بھی بدل جاتے ہیں۔"
+      },
+      "server": {
+        "label": "سرور کا پتا",
+        "help": "آپ کے کمپیوٹر پر چلنے والا سرور پوچھیں اور سیارہ شامل کر سکتا ہے۔ اکیلے کام کرنے کے لیے اسے خالی چھوڑ دیں۔",
+        "example": "http://localhost:8787",
+        "off": "آپ اپنے طور پر کام کر رہے ہیں۔",
+        "connecting": "جڑ رہا ہے…",
+        "lost": "رابطہ ٹوٹ گیا، دوبارہ کوشش ہو رہی ہے۔ دیکھیں کہ سرور چل رہا ہے۔",
+        "connected": "جڑ گیا: یہ سرور {features} دیتا ہے۔",
+        "offersNothing": "جڑ گیا، لیکن یہ سرور ابھی کچھ نہیں دیتا۔",
+        "badAddress": "یہ ویب پتا نہیں ہے۔ یہ http:// یا https:// سے شروع ہوتا ہے۔",
+        "turnOn": "{plugins} چالو کریں",
+        "allOn": "جو کچھ یہ دیتا ہے سب چالو ہے"
+      },
+      "install": "ایپ انسٹال کریں",
+      "installHelp": "RobotBlocks Studio کو اس ڈیوائس پر رکھیں، تاکہ یہ ایپ کی طرح کھلے، انٹرنیٹ کے بغیر بھی۔"
+    },
     "project": {
-      "newProject": "نیا پروجیکٹ",
-      "myProjects": "میرے پروجیکٹس…",
-      "shortcuts": "کی بورڈ شارٹ کٹ"
+      "close": "میرے پروجیکٹس بند کریں"
+    },
+    "projectMenu": {
+      "label": "پروجیکٹ",
+      "button": "{title}، پروجیکٹ مینو",
+      "close": "پروجیکٹ مینو بند کریں",
+      "save": "محفوظ کریں",
+      "saveHelp": "اسے اس آلے پر فائل کے طور پر رکھیں۔",
+      "saveCopy": "ایک نقل محفوظ کریں",
+      "saveCopyHelp": "انہی بلاکس کے ساتھ ایک نئی فائل۔",
+      "open": "کھولیں…",
+      "openHelp": "میرے پروجیکٹس سے یا کسی فائل سے پروجیکٹ۔",
+      "newProject": "نیا",
+      "newProjectHelp": "خالی کام کی جگہ سے شروع کریں۔",
+      "examples": "مثالیں…",
+      "examplesHelp": "تیار پروجیکٹس جنہیں چلائیں اور بدلیں۔",
+      "export": "برآمد کریں…",
+      "exportHelp": "دوسروں کو دینے کے لیے تصویر، آواز یا فائل بنائیں۔",
+      "fileOf": "ایک ‎.{extension} فائل"
+    },
+    "examples": {
+      "title": "مثالیں",
+      "close": "مثالیں بند کریں",
+      "intro": "کوئی مثال چنیں تاکہ اس کی نقل نئے پروجیکٹ کے طور پر کھلے۔",
+      "missingBlocks": "اس کے کچھ بلاکس ابھی ایپ میں نہیں ہیں",
+      "openFailed": "یہ مثال کھل نہیں سکی۔ دیکھیں کہ آپ آن لائن ہیں، پھر دوبارہ کوشش کریں۔",
+      "search": "مثال تلاش کریں",
+      "noMatches": "کوئی مثال آپ کی تلاش سے میل نہیں کھاتی۔"
     },
     "shortcuts": {
       "title": "کی بورڈ شارٹ کٹ",
+      "close": "کی بورڈ شارٹ کٹ بند کریں",
+      "keys": "چابیاں",
+      "action": "کام",
+      "groups": {
+        "app": "ہر جگہ",
+        "editor": "بلاکس",
+        "moving": "بلاک ہلانا",
+        "plugins": "پلگ انز سے"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "چلائیں یا روکیں۔ جب کوئی پروگرام چل رہا ہو جو چابیاں پڑھتا ہے، تو Space پروگرام کو جاتی ہے: Escape سے روکیں"
+        },
         "play": {
-          "action": "کھیلیں"
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "چلائیں"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "جو کھلا ہے اسے بند کریں، یا روکیں"
         },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "کالعدم"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z، Ctrl+Y",
+          "action": "دوبارہ کریں"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "فائل میں محفوظ کریں"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "فائل کھولیں"
+        },
+        "spaces": {
+          "keys": "F6، Shift+F6",
+          "action": "ونڈو کے اگلے یا پچھلے حصے پر جائیں"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "سائیڈ پینل چھپائیں یا دکھائیں"
+        },
+        "help": {
+          "keys": "?",
+          "action": "چنے ہوئے بلاک کی مدد"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "اگلا یا پچھلا بلاک"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "بلاک کے اندر جائیں"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "باہر اس بلاک پر جائیں جس میں یہ ہے"
+        },
+        "homeEnd": {
+          "keys": "Home، End",
+          "action": "اسٹیک کا پہلا یا آخری بلاک"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "اگلا یا پچھلا اسٹیک"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "خانے کا چناؤ کھولیں، یا بلاک اٹھائیں"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "صرف یہی بلاک اٹھائیں، نیچے والے بلاکس نہیں"
+        },
+        "run": {
+          "keys": "R",
+          "action": "یہ اسٹیک چلائیں"
+        },
+        "delete": {
+          "keys": "Delete، Backspace",
+          "action": "بلاک حذف کریں"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "بلاک سمیٹیں یا پھیلائیں"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "خانے کی قدر کو بلاک بنا کر باہر نکالیں"
+        },
+        "menu": {
+          "keys": "Shift+F10، مینو کی چابی",
+          "action": "بلاک مینو"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "پیلیٹ پر جائیں"
+        },
+        "search": {
+          "keys": "/",
+          "action": "پیلیٹ میں تلاش کریں"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "تلاش کے خانے میں: سب سے اوپر والا نتیجہ شامل کریں"
+        },
+        "pan": {
+          "keys": "Alt+تیر والی چابیاں",
+          "action": "منظر ہلائیں"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "کاپی، کاٹیں، پیسٹ، نقل بنائیں"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "زوم ان، زوم آؤٹ، واپس 100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "سب بلاکس دکھائیں"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "چلائیں"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "روکیں"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "اسٹیج کو پوری اسکرین پر دکھائیں، یا اسے اس کی کھڑکی میں واپس لائیں"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "منظر اوپر یا نیچے ہلائیں"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "کوئی بلاک چنا نہ ہو تو: کام کی جگہ کے سب سے نیچے جائیں"
+        },
+        "moveStack": {
+          "keys": "Shift+تیر والی چابیاں",
+          "action": "چنے ہوئے اسٹیک، یا چنے ہوئے بلاک کا اسٹیک ہلائیں"
+        },
         "chooseSpot": {
-          "keys": "تیر والی چابیاں"
+          "keys": "تیر والی چابیاں",
+          "action": "چنیں کہ بلاک کہاں جائے"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "اسے وہاں رکھ دیں"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "اسے واپس رکھیں"
         }
       }
     },
+    "openReport": {
+      "label": "کھولتے وقت ہم نے کیا بدلا",
+      "close": "ٹھیک ہے، بند کریں",
+      "fixedOne": "ہم نے اس پروجیکٹ میں 1 مسئلہ ٹھیک کیا۔",
+      "fixedMany": "ہم نے اس پروجیکٹ میں مسئلے ٹھیک کیے: {count}۔",
+      "needsPluginOne": "1 بلاک کو {plugin} پلگ ان چاہیے۔",
+      "needsPluginMany": "{count} بلاکس کو {plugin} پلگ ان چاہیے۔",
+      "notInAppOne": "1 بلاک اس ایپ میں دستیاب نہیں ہے، اس لیے وہ سرمئی بلاک کی طرح دکھتا ہے اور اسٹیک اس تک پہنچ کر رک جاتا ہے۔",
+      "notInAppMany": "{count} بلاکس اس ایپ میں دستیاب نہیں ہیں، اس لیے وہ سرمئی بلاکس کی طرح دکھتے ہیں اور اسٹیک ان میں سے کسی تک پہنچ کر رک جاتا ہے۔",
+      "unknownOne": "1 بلاک RobotBlocks Studio کے اس ورژن کے لیے نیا ہے، اس لیے اسے استعمال نہیں کیا جا سکتا۔",
+      "unknownMany": "{count} بلاکس RobotBlocks Studio کے اس ورژن کے لیے نئے ہیں، اس لیے انہیں استعمال نہیں کیا جا سکتا۔",
+      "newerPlugin": "یہ پروجیکٹ {plugin} پلگ ان کا نیا ورژن استعمال کرتا ہے، اس لیے کچھ بلاکس ابھی استعمال نہیں ہو سکتے۔",
+      "upgradeFailed": "ہم {plugin} بلاکس کو اپ ڈیٹ نہیں کر سکے، اس لیے فی الحال وہ استعمال نہیں ہو سکتے۔",
+      "missingAsset": "فائل {name} موجود نہیں ہے۔",
+      "tooManyBlocks": "کچھ شامل نہیں ہوا: ایک پروجیکٹ میں زیادہ سے زیادہ 50,000 بلاکس ہو سکتے ہیں۔"
+    },
+    "stageMoveHelp": "تیر والی چابیاں اسٹیج کو ہلاتی ہیں۔ Shift اور تیر والی چابیاں اس کا سائز بدلتی ہیں۔",
+    "tools": {
+      "maximize": "بڑا کریں",
+      "restore": "سائز بحال کریں",
+      "dock": "سائیڈ پینلز کے ساتھ جوڑیں",
+      "undock": "ونڈو کے اوپر تیرائیں",
+      "close": "بند کریں",
+      "docked": "جڑے ہوئے ٹولز",
+      "moveHelp": "Alt اور تیر والی چابیاں اس ونڈو کو ہلاتی ہیں۔ Alt، Shift اور تیر والی چابیاں اس کا سائز بدلتی ہیں۔",
+      "stopped": "اس ٹول نے کام کرنا بند کر دیا۔",
+      "reopen": "دوبارہ کھولیں",
+      "closeQuestion": "بلاکس بنائے بغیر {tool} بند کریں؟",
+      "closeYes": "بند کریں",
+      "closeNo": "کھلا رہنے دیں",
+      "minimize": "چھوٹا کریں",
+      "backToWindow": "ونڈو پر واپس",
+      "minimizeStage": "اسٹیج چھوٹا کریں",
+      "maximizeStage": "اسٹیج بڑا کریں"
+    },
+    "export": {
+      "working": "{name} بن رہا ہے…",
+      "done": "{name} تیار ہے۔",
+      "failed": "{name} بن نہیں سکا۔"
+    },
+    "toolsList": {
+      "search": "ٹول تلاش کریں",
+      "noMatches": "کوئی ٹول آپ کی تلاش سے میل نہیں کھاتا۔",
+      "moreTools": "مزید ٹولز",
+      "noTools": "ابھی کوئی ٹول آن نہیں ہے۔",
+      "turnOn": "ٹولز آن کریں"
+    },
+    "presets": {
+      "saveTitle": "پری سیٹ کے طور پر محفوظ کریں",
+      "openTitle": "پری سیٹ کھولیں",
+      "close": "بند کریں",
+      "saveIntro": "ابھی چالو پلگ ان اور آپ کی ترتیبات کو ایک پری سیٹ فائل کے طور پر محفوظ کرتا ہے جو آپ اپنی کلاس کو دے سکتے ہیں۔ تھیم اور زبان ہر ایک کی اپنی رہتی ہے۔",
+      "nameLabel": "پری سیٹ کا نام",
+      "save": "پری سیٹ محفوظ کریں",
+      "untitled": "میرا پری سیٹ",
+      "saved": "{name} محفوظ ہو گیا۔ فائل اپنی کلاس کو دیں۔",
+      "fileLabel": "پری سیٹ فائل چنیں…",
+      "notPreset": "یہ پری سیٹ فائل نہیں ہے۔",
+      "switchTitle": "پری سیٹ بدلیں؟",
+      "switchQuestion": "{name} پر جائیں؟ آپ کا پروجیکٹ کھلا رہے گا۔",
+      "switchYes": "بدلیں",
+      "switchNo": "منسوخ کریں",
+      "saveButton": "پری سیٹ کے طور پر محفوظ کریں…",
+      "openButton": "پری سیٹ کھولیں…"
+    },
+    "tray": {
+      "label": "چھوٹی کی ہوئی ونڈوز",
+      "bringBack": "{name} واپس لائیں"
+    },
     "languageName": "اردو",
-    "direction": "rtl"
+    "direction": "rtl",
+    "paletteWidth": "پیلیٹ بار کی چوڑائی",
+    "rail": {
+      "label": "پیلیٹ اور ٹولز",
+      "panel": "سائیڈ پینل",
+      "blocks": "بلاکس",
+      "tools": "ٹولز",
+      "add": "شامل کریں",
+      "addTitle": "پلگ ان شامل کریں",
+      "showPanel": "سائیڈ پینل دکھائیں",
+      "hidePanel": "سائیڈ پینل چھپائیں",
+      "nothingToAdd": "ہر پلگ ان پہلے سے آپ کے سیٹ میں ہے"
+    },
+    "phone": {
+      "bar": "منظر",
+      "views": "مرکزی حصہ",
+      "palettes": "پیلیٹ",
+      "blocks": "بلاکس",
+      "stage": "اسٹیج",
+      "tools": "ٹولز"
+    },
+    "pseudoReversedName": "انگریزی، الٹے الفاظ (جانچ)",
+    "pseudoRightToLeftName": "انگریزی، دائیں سے بائیں (جانچ)",
+    "skipToBlocks": "بلاکس پر جائیں",
+    "skipToStage": "اسٹیج پر جائیں",
+    "skipToRunControls": "چلانے کے بٹنوں پر جائیں",
+    "spaceWithOneBlock": "{space}، 1 بلاک",
+    "spaceWithBlocks": "{space}، بلاکس: {count}"
   },
   "storage": {
     "myProjects": "میرے پروجیکٹس",
     "newProject": "نیا پروجیکٹ",
+    "openFile": "فائل کھولیں…",
+    "open": "کھولیں",
+    "rename": "نام بدلیں",
     "delete": "حذف کریں",
-    "save": "محفوظ کریں۔",
-    "cancel": "منسوخ کریں۔"
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "untitled": "بے نام",
+    "projectName": "پروجیکٹ کا نام",
+    "noProjects": "ابھی کوئی پروجیکٹ نہیں۔ شروع کرنے کے لیے نیا بنائیں۔",
+    "deleteQuestion": "یہ پروجیکٹ حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+    "exportAll": "سب برآمد کریں",
+    "importBackup": "بیک اپ درآمد کریں…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "پرانا ورژن ڈاؤن لوڈ کریں",
+    "sameProject": "یہ پروجیکٹ پہلے سے میرے پروجیکٹس میں ہے:",
+    "replace": "اسے بدل دیں",
+    "keepBoth": "دونوں رکھیں",
+    "fileType": "RobotBlocks پروجیکٹ",
+    "openableFiles": "فائلیں جو RobotBlocks کھول سکتا ہے",
+    "openFailed": "فائل نہیں کھل سکی",
+    "saveFailed": "فائل محفوظ نہیں ہو سکی",
+    "saveFailedWords": "آپ کا پروجیکٹ ابھی یہیں ہے۔ دوبارہ کوشش کریں، یا اسے کہیں اور محفوظ کریں۔",
+    "fileProblem": "{title}۔ {problem}",
+    "openChoice": {
+      "title": "بدلیں یا ملائیں؟",
+      "words": "بدلیں سے اس پروجیکٹ کی جگہ {title} کھلتا ہے۔ ملائیں سے اس کے بلاکس اس پروجیکٹ میں شامل ہوتے ہیں؛ اس پروجیکٹ کی ترتیبات وہی رہتی ہیں۔",
+      "replace": "بدلیں",
+      "merge": "ملائیں",
+      "mergeStep": "ایک پروجیکٹ ملائیں"
+    },
+    "saved": "محفوظ ہے",
+    "saving": "محفوظ ہو رہا ہے…",
+    "full": "ہم محفوظ نہیں کر سکے۔ آپ کے براؤزر میں جگہ ختم ہو گئی ہے۔ ابھی اپنا پروجیکٹ ڈاؤن لوڈ کریں۔",
+    "download": "ڈاؤن لوڈ کریں",
+    "openInAnotherTab": "یہ پروجیکٹ کسی اور ٹیب میں کھلا ہے۔",
+    "updateTitle": "اپ ڈیٹ تیار ہے",
+    "updateReady": "ایک نیا ورژن تیار ہے۔ کام ختم ہونے پر دوبارہ لوڈ کریں؟",
+    "updateNeeded": "اس ورژن کو جس فائل کی ضرورت ہے وہ موجود نہیں رہی۔ نیا ورژن لینے کے لیے دوبارہ لوڈ کریں۔",
+    "reload": "دوبارہ لوڈ کریں",
+    "later": "بعد میں",
+    "fileProblems": {
+      "notAProject": "یہ RobotBlocks پروجیکٹ نہیں ہے۔",
+      "damaged": "یہ پروجیکٹ فائل خراب ہے۔",
+      "newerFormat": "یہ پروجیکٹ RobotBlocks Studio کے نئے ورژن سے بنا تھا۔ اپ ڈیٹ کرنے کے لیے دوبارہ لوڈ کریں۔",
+      "badPath": "اس فائل کے کچھ حصے عجیب جگہوں پر ہیں، اس لیے ہم نے اسے نہیں کھولا۔",
+      "tooManyFiles": "اس فائل میں بہت زیادہ حصے ہیں (1,000 سے زیادہ)۔",
+      "projectTooBig": "یہ پروجیکٹ کھولنے کے لیے بہت بڑا ہے (20 MB سے زیادہ)۔",
+      "assetTooBig": "اس فائل میں کوئی آواز یا تصویر بہت بڑی ہے (20 MB سے زیادہ)۔",
+      "assetsTooBig": "اس فائل کی آوازیں اور تصویریں مل کر بہت بڑی ہیں (100 MB سے زیادہ)۔",
+      "backupTooBig": "یہ بیک اپ کھولنے کے لیے بہت بڑا ہے (500 MB سے زیادہ، یا کوئی ایک پروجیکٹ 120 MB سے زیادہ)۔",
+      "tooManyBlocks": "کچھ شامل نہیں ہوا: ایک پروجیکٹ میں زیادہ سے زیادہ 50,000 بلاکس ہو سکتے ہیں۔"
+    }
   },
   "editor": {
+    "palettes": "پیلیٹ",
+    "search": "بلاکس تلاش کریں",
+    "clearSearch": "تلاش صاف کریں",
+    "searchResults": "تلاش کے نتائج",
+    "expandAll": "سب پھیلائیں",
+    "collapseAll": "سب سمیٹیں",
+    "openAllPalettes": "سب پیلیٹ کھولیں",
+    "closeAllPalettes": "سب پیلیٹ بند کریں",
+    "noResults": "کوئی بلاک میل نہیں کھاتا",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "choosePicture": "تصویر چنیں",
+    "chooseSound": "آواز چنیں",
+    "chooseFile": "فائل چنیں",
     "close": "بند کریں",
-    "restore": "بحال",
+    "trash": "کوڑے دان",
+    "trashEmpty": "کوڑے دان خالی ہے۔",
+    "restore": "بحال کریں",
+    "restoreAll": "سب بحال کریں",
+    "showStack": "اسٹیک {stack} دکھائیں",
+    "emptyTrash": "کوڑے دان خالی کریں",
+    "emptyTrashAsk": "ان بلاکس کو ہمیشہ کے لیے حذف کریں؟",
+    "emptyTrashYes": "ہاں، خالی کریں",
+    "emptyTrashNo": "نہیں، رہنے دیں",
+    "deletedJustNow": "ابھی حذف کیا",
+    "deletedWhen": "حذف کیا: {when}",
+    "moreBlocks": "+{count} مزید",
+    "deleteForever": "ہمیشہ کے لیے حذف کریں",
+    "deleteForeverAsk": "اسے ہمیشہ کے لیے حذف کریں؟",
+    "deleteForeverNo": "رہنے دیں",
+    "showAll": "سب بلاکس دکھائیں",
     "zoomIn": "زوم ان",
     "zoomOut": "زوم آؤٹ",
-    "help": "مدد کریں",
+    "select": "بلاکس چنیں",
+    "blockMenu": "بلاک مینو",
+    "workspaceMenu": "کام کی جگہ کا مینو",
+    "help": "مدد",
+    "example": {
+      "title": "مثال: اسے گھسیٹ کر باہر لائیں، یا شامل کرنے کے لیے چھوئیں",
+      "add": "{block} کی مثال شامل کریں: {words}"
+    },
     "duplicate": "ڈپلیکیٹ",
+    "duplicateJustThis": "صرف اس بلاک کی نقل بنائیں",
+    "takeOutJustThis": "صرف یہ بلاک باہر نکالیں",
     "copy": "کاپی",
     "delete": "حذف کریں",
+    "addSlot": "{slot} شامل کریں",
+    "removeSlot": "{slot} ہٹائیں",
     "paste": "پیسٹ",
-    "undo": "کالعدم"
+    "tidyUp": "ترتیب سے رکھیں",
+    "needsPlugin": "اس بلاک کو {plugin} پلگ ان چاہیے۔",
+    "belongsInside": "یہ {block} بلاک کے اندر سب سے اچھا کام کرتا ہے۔",
+    "warning": "تنبیہ",
+    "blocksInTrashOne": "1 بلاک",
+    "collapse": "سمیٹیں",
+    "expand": "پھیلائیں",
+    "expandBadge": "{hidden} پھیلائیں",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} میں مسئلہ",
+    "showMe": "مجھے دکھائیں",
+    "blocksInTrash": "بلاکس: {count}",
+    "steps": {
+      "add": "بلاک شامل کریں",
+      "move": "بلاکس ہلائیں",
+      "delete": "بلاکس حذف کریں",
+      "restore": "بلاکس بحال کریں",
+      "restoreAll": "سب بلاکس بحال کریں",
+      "duplicate": "بلاکس کی نقل بنائیں",
+      "paste": "بلاکس پیسٹ کریں",
+      "tidy": "ترتیب سے رکھیں",
+      "collapse": "بلاکس سمیٹیں",
+      "expand": "بلاکس پھیلائیں",
+      "setSlot": "قدر بدلیں"
+    },
+    "errors": {
+      "pluginBug": "اس بلاک کے اندر کچھ گڑبڑ ہو گئی۔",
+      "tooDeep": "ایک دوسرے کے اندر بہت زیادہ کارروائیاں ہیں۔",
+      "tooManyThreads": "ایک ساتھ بہت زیادہ اسٹیک چل رہے ہیں۔",
+      "missingPlugin": "اس بلاک کو ایک ایسا پلگ ان چاہیے جو بند ہے۔",
+      "needsNumber": "اسے نمبر چاہیے، لیکن {value} ملا۔",
+      "needsText": "اسے متن چاہیے، لیکن {value} ملا۔",
+      "needsYesNo": "اسے ہاں یا نہیں چاہیے، لیکن {value} ملا۔",
+      "runningBlock": "چلتا ہوا بلاک ہٹایا نہیں جا سکتا۔",
+      "tooManyEdits": "اس پروگرام نے خود میں بہت زیادہ تبدیلیاں کیں۔",
+      "tooSmall": "{value} یہاں بہت چھوٹا ہے۔",
+      "tooBig": "{value} یہاں بہت بڑا ہے۔",
+      "needsWhole": "اسے پورا نمبر چاہیے، لیکن {value} ملا۔",
+      "notAllowed": "{value} یہاں کے انتخاب میں سے نہیں ہے۔",
+      "empty": "یہ خالی نہیں ہو سکتا۔"
+    },
+    "myBlocks": {
+      "title": "میرے بلاکس",
+      "saveTitle": "میرے بلاکس میں محفوظ کریں",
+      "nameLabel": "نام",
+      "save": "محفوظ کریں",
+      "cancel": "منسوخ کریں",
+      "needs": "{plugin} پلگ ان چاہیے"
+    }
+  },
+  "plugins": {
+    "search": "پلگ ان تلاش کریں",
+    "noMatches": "کوئی پلگ ان آپ کی تلاش سے میل نہیں کھاتا۔",
+    "reset": "پری سیٹ پر واپس جائیں",
+    "turnAllOn": "سب چالو کریں",
+    "turnAllOff": "سب بند کریں",
+    "tagNeeds": "{names} چاہیے",
+    "tagNeededBy": "{names} کو اس کی ضرورت ہے",
+    "askTurnOn": "{plugin} کو {names} بھی چاہیے۔ انہیں بھی چالو کریں؟",
+    "askTurnOff": "{names} کو {plugin} چاہیے۔ ان سب کو بند کریں؟",
+    "placeholders": "ان پلگ ان کے بلاکس سرمئی جگہ گھیرنے والے بلاکس کی طرح دکھیں گے جب تک آپ انہیں دوبارہ چالو نہ کریں۔",
+    "turnOnTitle": "پلگ ان چالو کریں؟",
+    "turnOffTitle": "پلگ ان بند کریں؟",
+    "turnOff": "بند کریں",
+    "cancel": "منسوخ کریں",
+    "offer": "یہ پروجیکٹ {names} استعمال کرتا ہے۔ ابھی چالو کریں؟",
+    "turnOn": "چالو کریں",
+    "notNow": "ابھی نہیں",
+    "openSettings": "{name} کی ترتیبات",
+    "groups": {
+      "blocks": "بلاکس",
+      "tools": "ٹولز",
+      "files": "فائلیں",
+      "app": "ایپ",
+      "other": "دیگر"
+    }
   }
 }

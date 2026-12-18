@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openFile, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { openFile } from './open-project-page';
 import {
   countDrawnPixels,
   openTestProject,

@@ -53,39 +53,3 @@ export function StartStack({ find }: { find: Find }): ReactNode {
     </BlockArt>
   );
 }
-
-/** A holder block, like wrap, with forward inside its mouth. */
-export function HolderStack(props: { find: Find; words: string; value: string }): ReactNode {
-  const holder = { words: props.words, colorName: 'turtle.graphics', value: props.value };
-  return (
-    <BlockArt
-      width={Math.max(blockWidth(holder), ARM_WIDTH + blockWidth(forwardBlock(props.find)))}
-      height={blockHeight({ shape: 'holder' })}
-    >
-      <BlockShape x={0} y={0} {...holder} shape="holder" />
-      <BlockShape x={ARM_WIDTH} y={ROW_HEIGHT} {...forwardBlock(props.find)} />
-    </BlockArt>
-  );
-}
-
-/** The same block at its normal size and half as big again, as the block size setting makes it. */
-export function BlockSizes({ find }: { find: Find }): ReactNode {
-  return (
-    <div className="tour-row">
-      <OneBlock {...forwardBlock(find)} />
-      <div className="tour-bigger">
-        <OneBlock {...forwardBlock(find)} />
-      </div>
-    </div>
-  );
-}
-
-/** Two blocks with the workspace's own dashed selection box drawn round them. */
-export function SelectionBox({ find }: { find: Find }): ReactNode {
-  return (
-    <div className="tour-selection">
-      <StartStack find={find} />
-      <span className="rbs-selection-box" />
-    </div>
-  );
-}

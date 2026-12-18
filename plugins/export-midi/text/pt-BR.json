@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Exportar MIDI",
+  "description": "Salva as notas que o seu programa toca como arquivo MIDI, para outros programas de música.",
+  "label": "Arquivo MIDI",
+  "nothingToSave": "Este projeto ainda não toca nenhum som, então não há nada para salvar. Coloque uma nota ou um tambor e exporte de novo."
+}

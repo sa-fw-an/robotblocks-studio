@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="picture" viewBox="0 0 200 120">
+<g transform="translate(46.42 8) scale(0.78788)">
+<path d="M 0 15 A 6 6 0 0 1 6 9 H 13 L 20.5 0 L 28 9 H 64 A 6 6 0 0 1 70 15 V 35 A 6 6 0 0 1 64 41 H 40 v 3 h -15 v -3 H 20 A 8 8 0 0 0 12 49 V 97 A 8 8 0 0 0 20 105 H 25 v 3 h 15 v -3 H 46 A 6 6 0 0 1 52 111 V 120 A 6 6 0 0 1 46 126 H 28 L 20.5 132 L 13 126 H 6 A 6 6 0 0 1 0 120 Z" style="fill: var(--block-logic-action-fill, #F3C800); stroke: var(--block-logic-action-stroke, #DAAF30); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="25" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">start</text>
+<g transform="translate(12 41)">
+<path d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 78 A 6 6 0 0 1 84 6 V 13 H 78 V 8 H 72 V 24 H 78 V 19 H 84 V 26 A 6 6 0 0 1 78 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" style="fill: var(--block-turtle-graphics-fill, #92A9FF); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">forward</text>
+<g transform="translate(72 0)">
+<path d="M 16 0 H 48 A 4 4 0 0 1 52 4 V 28 A 4 4 0 0 1 48 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" style="fill: var(--ui-panel, #FCFCF9); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="32" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--ui-text, #13201A); text-anchor: middle">100</text>
+</g>
+</g>
+<g transform="translate(12 73)">
+<path d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6 V 13 H 64 V 8 H 58 V 24 H 64 V 19 H 70 V 26 A 6 6 0 0 1 64 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" style="fill: var(--block-turtle-graphics-fill, #92A9FF); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">right</text>
+<g transform="translate(58 0)">
+<path d="M 16 0 H 40 A 4 4 0 0 1 44 4 V 28 A 4 4 0 0 1 40 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" style="fill: var(--ui-panel, #FCFCF9); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="28" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--ui-text, #13201A); text-anchor: middle">90</text>
+</g>
+</g>
+</g>
+</svg>

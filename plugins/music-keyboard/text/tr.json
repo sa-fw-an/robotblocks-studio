@@ -1,5 +1,59 @@
 {
+  "title": "Müzik klavyesi",
+  "description": "Piyano tuşlarında, bilgisayar tuşlarında ya da bir MIDI klavyede nota çal ve onları nota bloklarına kaydet.",
   "music-keyboard": {
-    "label": "müzik klavyesi"
+    "label": "müzik klavyesi",
+    "help": "Müzik klavyesi'ni açmak için tıkla: nota çal ve onları nota bloklarına kaydet."
+  },
+  "play": "Çal",
+  "stop": "Durdur",
+  "clear": "Temizle",
+  "makeBlocks": "Blok yap",
+  "octaveDown": "Oktav aşağı",
+  "octaveUp": "Oktav yukarı",
+  "tempo": "Tempo (dakikadaki vuruş)",
+  "keys": "Piyano tuşları",
+  "otherKeys": "Hertz ve davul tuşları",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Kaydedilen notalar",
+  "rest": "sus",
+  "noteLength": "{number}. notanın uzunluğu",
+  "split": "Böl",
+  "splitNote": "{number}. notayı ikiye böl",
+  "delete": "Sil",
+  "deleteNote": "{number}. notayı sil",
+  "hint": "Nota kaydetmek için tuşlara bas. Bilgisayarın A'dan ;'ye ve W'den P'ye kadar olan tuşları da onları çalar.",
+  "midi": {
+    "ready": "MIDI bağla",
+    "connected": "MIDI bağlandı",
+    "unavailable": "MIDI klavye bulunamadı"
+  },
+  "steps": {
+    "makeNotes": "Nota blokları yap"
+  },
+  "toolDescription": "Nota çal ve onları blok olarak sakla",
+  "more": "Diğer işlemler",
+  "octave": "Oktav {octave}",
+  "playing": "Kaydedilen notalar çalıyor",
+  "oneNote": "1 nota kaydedildi",
+  "notes": "Kaydedilen nota sayısı: {count}",
+  "made": "Nota blokları yapıldı. Geri Al onları kaldırır.",
+  "metronome": "Metronom",
+  "countIn": "Kayıt başlıyor: {count}",
+  "add": "Ekle",
+  "addNoteAfter": "{number}. notanın bir kopyasını arkasına ekle",
+  "addKey": {
+    "title": "Bir tuş ekle",
+    "kind": "Tuş türü",
+    "kinds": {
+      "pitch": "Perde",
+      "hertz": "Hertz",
+      "drum": "Davul"
+    },
+    "pitch": "Perde",
+    "octave": "Oktav",
+    "hertz": "Hertz",
+    "drum": "Davul",
+    "add": "Tuşu ekle"
   }
 }

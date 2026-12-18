@@ -3,16 +3,17 @@ import { serverAnswers, sentBody } from './fake-server';
 import { makeBaseStandIns } from '@rbs/kernel';
 import { askAi } from '../ask-ai';
 import { SERVER, startAi } from './stand-ins';
+import type { FeatureCheck } from '../../server-check/services';
 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-async function aiApi(check?: Parameters<typeof startAi>[0]) {
+async function aiApi(check?: FeatureCheck) {
   const base = makeBaseStandIns();
   base.findText = (key) => `words for ${key}`;
-  const kernel = await startAi(check, base);
+  const kernel = await startAi({ check, base });
   return kernel.apiFor('ai');
 }
 
@@ -77,8 +78,8 @@ test('an AI account with no credit left gets its own words, not busy', async () 
   });
 });
 
-test('askAi waits longer than the server can take: two model asks of 60 seconds each', async () => {
-  const SERVER_WORST_CASE_MS = 2 * 60_000;
+test('askAi waits longer than the server can take: two model asks of 180 seconds each', async () => {
+  const SERVER_WORST_CASE_MS = 2 * 180_000;
   const timeout = vi.spyOn(AbortSignal, 'timeout');
   serverAnswers({ answer: 'Hi' });
   const api = await aiApi();

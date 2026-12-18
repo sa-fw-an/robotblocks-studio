@@ -112,7 +112,7 @@ test('a save that fails says so in an error notification, and the project stays'
 
 test('Ctrl+S while typing in a text field is left to the text field', async () => {
   await showStoredProject('Song');
-  fireEvent.click(await screen.findByRole('button', { name: 'Rename Song' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Song, project menu' }));
 
   const field = screen.getByRole('textbox', { name: 'Project name' });
   const isNotPrevented = fireEvent.keyDown(field, { key: 's', ctrlKey: true });

@@ -59,7 +59,7 @@ export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtl
   showTurtleAt(ctx, turtle, ctx.now(), turtle);
 }
 
-/** Puts a start stack's turtle at home on the stage when its thread starts, unless it is already made. */
+/** Puts a start stack's turtle at its start place on the stage when its thread starts, unless it is already made. */
 export function showStartingTurtle(ctx: ThreadStartCtx): void {
   const top = ctx.program.read().blocks[ctx.thread.stack];
   if (top?.name !== TURTLE_START_BLOCK) return;

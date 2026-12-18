@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks 프로젝트",
+  "description": "Music Blocks로 저장한 프로젝트(.tb 파일과 HTML로 저장한 페이지)를 여기에서 프로젝트로 열어요. 여기에 맞는 블록이 없으면 회색 블록으로 남아서 나머지는 그대로 실행돼요.",
+  "notOldProject": "그 파일은 Music Blocks 프로젝트가 아니에요. .tb 파일이나 Music Blocks가 HTML로 저장한 페이지를 여세요.",
+  "damaged": "그 Music Blocks 프로젝트는 망가졌어요. 블록을 읽을 수 없어요.",
+  "skippedOne": "이 Music Blocks 프로젝트는 이 앱에 없는 블록 1개를 써요. 그 블록은 회색으로 보이고, 묶음이 거기에 오면 멈춰요: {names}.",
+  "skippedMany": "이 Music Blocks 프로젝트는 이 앱에 없는 블록 {count}개를 써요. 그 블록들은 회색으로 보이고, 묶음이 그런 블록에 오면 멈춰요: {names}.",
+  "unknownDrums": "Music Blocks는 모르는 드럼 이름에 킥 드럼을 연주했어요. 그래서 여기에서도 이것들은 킥 드럼을 연주해요: {names}."
+}

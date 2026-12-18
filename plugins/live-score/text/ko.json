@@ -1,1 +1,125 @@
-{}
+{
+  "title": "실시간 악보",
+  "description": "프로그램이 재생되는 동안 악보로 봐요. 음표, 드럼, 거북이 움직임이 하나의 시간 줄 위에 나와요.",
+  "live-score": {
+    "label": "실시간 악보",
+    "help": "누르면 실시간 악보가 열려요. 프로그램이 재생되는 동안 음표, 드럼, 거북이 움직임을 악보로 그려요."
+  },
+  "empty": "재생을 누르면 여기에 악보가 나와요.",
+  "turtleNumber": "거북이 {number}",
+  "follow": "따라가기",
+  "zoom": {
+    "label": "확대/축소",
+    "out": "축소",
+    "in": "확대",
+    "reset": "{percent}, 원래 크기로"
+  },
+  "playBar": "{bar}마디 재생",
+  "view": "보기",
+  "staff": "오선",
+  "pianoRoll": "피아노 롤",
+  "mode": {
+    "label": "모드",
+    "view": "보기",
+    "edit": "고치기"
+  },
+  "condensed": {
+    "parts": "성부",
+    "separate": "성부 따로 보기",
+    "condensed": "합쳐 보기",
+    "name": "모든 성부",
+    "unavailable": "합쳐 보기를 하려면 모든 성부가 같은 박자표여서 마디선이 맞아야 해요. 이 성부들은 박자표가 달라요. 보려면 성부 따로 보기로 바꾸세요."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument}(으)로",
+  "centsFromKey": "{key}에서 {cents}센트",
+  "clefLines": {
+    "forward": "앞으로",
+    "back": "뒤로",
+    "left": "왼쪽",
+    "right": "오른쪽",
+    "set": "설정"
+  },
+  "moves": {
+    "forward": "앞으로 {amount}",
+    "back": "뒤로 {amount}",
+    "left": "왼쪽 {amount}",
+    "right": "오른쪽 {amount}",
+    "arc": "호 {angle}, 반지름 {radius}",
+    "setHeading": "방향 설정 {heading}",
+    "setXY": "x {x}, y {y}로 설정",
+    "bezier": "x {x}, y {y}까지 베지어"
+  },
+  "labels": {
+    "note": "{sound}, {value}, {bar}마디, {thread}",
+    "move": "{move}, {seconds}초, {thread}",
+    "pickupNote": "{sound}, {value}, 못갖춘마디, {thread}"
+  },
+  "values": {
+    "whole": "온음표",
+    "half": "2분음표",
+    "quarter": "4분음표",
+    "eighth": "8분음표",
+    "sixteenth": "16분음표",
+    "thirtySecond": "32분음표",
+    "sixtyFourth": "64분음표",
+    "dotted": "점{value}",
+    "doubleDotted": "겹점{value}",
+    "other": "{value} 음표"
+  },
+  "edit": {
+    "changed": "{value}(으)로 바꿨어요.",
+    "fromBlocks": "이건 다른 블록에서 와요. 블록에서 바꾸세요.",
+    "onlyInBlocks": "이건 블록에서만 바꿀 수 있어요.",
+    "setDrum": "이 드럼은 드럼 정하기 블록에서 와요. 블록에서 바꾸세요.",
+    "changesAll": "이 블록이 연주되는 {count}곳이 모두 바뀌어요.",
+    "added": "{value}을(를) 넣었어요. 재생을 눌러 들어 보세요.",
+    "notOnce": "이 자리 앞의 음표가 여러 번 연주돼요. 블록에서 음표를 넣으세요.",
+    "tied": "다음 음표와 붙였어요. 재생을 눌러 들어 보세요.",
+    "untied": "붙임줄을 뺐어요. 재생을 눌러 들어 보세요.",
+    "noNextNote": "이 음표 다음에 붙일 음표가 없어요.",
+    "tieNotNext": "다음 음표가 바로 다음 블록이 아니에요. 블록에서 붙이세요.",
+    "tieSamePitch": "붙임줄은 같은 음높이끼리 잇는데, 이 음표들에는 같은 음높이가 없어요.",
+    "tupletMade": "음표 {count}개로 잇단음표를 만들었어요. 재생을 눌러 들어 보세요.",
+    "tupletRemoved": "잇단음표를 뺐어요. 재생을 눌러 들어 보세요.",
+    "tupletTooFew": "이 음표부터 음표가 {count}개 있지 않아요.",
+    "tupletNotInRow": "이 음표 {count}개는 줄지어 있는 음표 블록이 아니에요. 블록에서 잇단음표를 만드세요.",
+    "notTuplet": "이 음표 {count}개를 더하면 보통 음표 값이 돼서 잇단음표가 되지 않아요.",
+    "inTuplet": "이 음표는 이미 잇단음표 안에 있어요. 블록에서 바꾸세요.",
+    "unevenShift": "뒤집기 같은 블록이 이 음표 둘레에서 음높이마다 다르게 옮겨요. 블록에서 바꾸세요.",
+    "tiedWrittenDifferently": "이 붙임줄 음표들은 다르게 쓰여 있어서 함께 바꿀 수 없어요. 블록에서 바꾸세요.",
+    "condensed": "고치려면 성부 따로 보기로 바꾸세요."
+  },
+  "steps": {
+    "pitch": "실시간 악보에서 음높이 바꾸기",
+    "length": "실시간 악보에서 음표 길이 바꾸기",
+    "drum": "실시간 악보에서 드럼 바꾸기",
+    "move": "실시간 악보에서 거북이 움직임 바꾸기",
+    "add": "실시간 악보에서 음표 넣기",
+    "tie": "실시간 악보에서 음표 붙이기",
+    "untie": "실시간 악보에서 음표 떼기",
+    "tuplet": "실시간 악보에서 잇단음표 만들기",
+    "untuplet": "실시간 악보에서 잇단음표 빼기"
+  },
+  "slots": {
+    "steps": "걸음",
+    "degrees": "도",
+    "angle": "각도",
+    "radius": "반지름",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "반복, {passes}번, {thread}"
+  },
+  "actions": {
+    "label": "고른 음표",
+    "tie": "붙임줄",
+    "tuplet": "잇단음표…",
+    "tupletCounts": "몇 음표의 잇단음표",
+    "tupletOf": "음표 {count}개의 잇단음표"
+  },
+  "toolLine": "음표가 재생되는 동안 악보로 봐요",
+  "play": "재생"
+}

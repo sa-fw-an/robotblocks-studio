@@ -1,0 +1,120 @@
+{
+  "title": "Datos",
+  "description": "Sapa tamatak chaninakan pilapa, sutini chaninakan aru pirwanakapa.",
+  "palettes": {
+    "heap": "Pila",
+    "dictionary": "Aru pirwa"
+  },
+  "errors": {
+    "notAHeap": "Akax janiw pilakiti. Mä pilax corchetenak manqhan mä lista, [1, 2, 3] ukhama.",
+    "notADictionary": "Akax janiw aru pirwakiti. Mä aru pirwax llaves manqhankiwa, {\"key\": 0} ukhama.",
+    "reservedName": "'{key}' akax janiw sutjam apnaqaskaspati. Yaqha ajllim.",
+    "missingFile": "Proyector yapxatat mä datos archiwu ajllim. Ajllitäxi ukhaxa, aka navegadorax janiw utjkiti: wasitat yapxatam.",
+    "otherSite": "Aka app sitiopan jan ukax servidorapan direccionanakakiw apnaqasispa. /heap.json ukham mä direccion yant'am.",
+    "pageUnread": "Janiw aka direccionat pila apkatañjamäkiti. Uñakipam página utjiti ukat kutt'ayiti.",
+    "pageUnsent": "Janiw aka direccionar pila apayañjamäkiti. Uñakipam página utjiti ukat kutt'ayiti."
+  },
+  "push": {
+    "label": "uchantaña",
+    "slots": { "value": "chani" },
+    "help": "Pilan patxaparu mä chani uchi."
+  },
+  "pop": {
+    "label": "apsuña",
+    "help": "Pilan patxapankir chani apsu, ukat kutt'ayi. Ch'usa pilax 0 churi."
+  },
+  "index": {
+    "label": "pila chiqa",
+    "slots": { "index": "chiqa" },
+    "help": "Pilan aka chiqapankir chani kutt'ayi, 1 ukat jakhuta. -1 ukax qhipa chaniwa."
+  },
+  "set-entry": {
+    "label": "pila chiqa uchaña",
+    "slots": { "index": "chiqa", "value": "chani" },
+    "help": "Pilan aka chiqaparu mä chani uchi, 1 ukat jakhuta."
+  },
+  "length": {
+    "label": "pila qawqha",
+    "help": "Pilan qawqha chaninakas utji uk kutt'ayi."
+  },
+  "is-empty": {
+    "label": "pila ch'usati?",
+    "help": "Jisa, pilax jan kuna chaninïki ukhaxa."
+  },
+  "empty": {
+    "label": "pila ch'usachaña",
+    "help": "Pilat taqi chaninak apsu."
+  },
+  "reverse": {
+    "label": "pila kutt'ayaña",
+    "help": "Pila kutt'ayi: patxankir chanix aynachar sari."
+  },
+  "heap": {
+    "label": "pila",
+    "help": "Taqpach pila qillqjam kutt'ayi, [1, 2, 3] ukhama."
+  },
+  "show-heap": {
+    "label": "pila uñacht'ayaña",
+    "help": "Taqpach pila ñit'i, [1, 2, 3] ukhama."
+  },
+  "save-heap": {
+    "label": "pila waqaychaña",
+    "slots": { "file": "archiwu" },
+    "help": "Pila computadoraman mä archiwur waqaychi."
+  },
+  "set-heap": {
+    "label": "pila uchaña",
+    "slots": { "heap": "pila" },
+    "help": "Corchetenak manqhankir mä listat pila phuqhachi, [1, 2, 3] ukhama."
+  },
+  "load-heap": {
+    "label": "pila apkataña",
+    "slots": { "file": "archiwu" },
+    "help": "Proyector yapxatat mä datos archiwut pila phuqhachi, [1, 2, 3] ukham mä lista katuki."
+  },
+  "load-heap-from-web": {
+    "label": "pila webat apkataña",
+    "slots": { "address": "direcciona" },
+    "help": "Aka app sitiot jan ukax servidorapat mä web direccionat pila phuqhachi, [1, 2, 3] ukham mä listamp kutt'ayi."
+  },
+  "save-heap-to-web": {
+    "label": "pila webar waqaychaña",
+    "slots": { "address": "direcciona" },
+    "help": "Pila, [1, 2, 3] ukham mä lista, aka app sitiopan jan ukax servidorapan mä web direccionar apayi."
+  },
+  "set": {
+    "label": "chani uchaña",
+    "slots": { "name": "suti", "key": "llave", "value": "chani" },
+    "help": "Aka sutini aru pirwan aka llave manqhan mä chani imi."
+  },
+  "get": {
+    "label": "chani katuqaña",
+    "slots": { "name": "suti", "key": "llave" },
+    "help": "Aka sutini aru pirwan aka llave manqhankir chani kutt'ayi, jan utjkchixa 0."
+  },
+  "dictionary": {
+    "label": "aru pirwa",
+    "slots": { "name": "suti" },
+    "help": "Taqpach aru pirwa qillqjam kutt'ayi, {\"key\": 0} ukhama."
+  },
+  "show-dictionary": {
+    "label": "aru pirwa uñacht'ayaña",
+    "slots": { "name": "suti" },
+    "help": "Taqpach aru pirwa ñit'i, {\"key\": 0} ukhama."
+  },
+  "save-dictionary": {
+    "label": "aru pirwa waqaychaña",
+    "slots": { "name": "suti", "file": "archiwu" },
+    "help": "Aru pirwa computadoraman mä archiwur waqaychi."
+  },
+  "set-dictionary": {
+    "label": "aru pirwa uchaña",
+    "slots": { "name": "suti", "dictionary": "aru pirwa" },
+    "help": "Llaves manqhankir qillqat aru pirwa phuqhachi, {\"key\": 0} ukhama."
+  },
+  "load-dictionary": {
+    "label": "aru pirwa apkataña",
+    "slots": { "name": "suti", "file": "archiwu" },
+    "help": "Proyector yapxatat mä datos archiwut aru pirwa phuqhachi, {\"key\": 0} ukham qillqa katuki."
+  }
+}

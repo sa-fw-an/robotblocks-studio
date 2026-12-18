@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Mbupụ MusicXML",
+  "description": "Ọ na-echekwa egwu ọrụ na-egwu dị ka MusicXML, nke mmemme ide egwu dị ka MuseScore na-emepe dị ka akwụkwọ egwu.",
+  "label": "Akwụkwọ egwu MusicXML",
+  "save-musicxml": {
+    "label": "chekwaa dị ka MusicXML",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Na-echekwa egwu nke ọgbụgba a gwuru ruo ugbu a dị ka faịlụ MusicXML."
+  }
+}

@@ -1,8 +1,10 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { ScoreService } from '../score/services';
+import saveAbcBlock from './blocks/save-abc';
 import { writeAbc } from './write-abc';
 
 export default definePlugin({
+  blocks: [saveAbcBlock],
   exporters: [
     {
       name: 'abc',

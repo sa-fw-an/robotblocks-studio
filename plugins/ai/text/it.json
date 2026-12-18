@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Chiedi",
+  "description": "Chiedi a un'IA del tuo progetto: un suggerimento quando il programma non va, una melodia creata da poche parole, o una chiacchierata su quello che hai fatto. Serve il server condiviso con la sua parte IA configurata.",
+  "tools": {
+    "ask": "Chiedi",
+    "askLine": "Risposte su questo progetto"
+  },
+  "modes": {
+    "label": "Cosa fa Chiedi",
+    "helper": "Aiutante",
+    "tune": "Crea melodie",
+    "reflection": "Riflessione"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Dammi un suggerimento",
+      "explain": "Spiegami il mio progetto",
+      "fix": "Sistemalo"
+    },
+    "tune": {
+      "happy": "Crea una melodia allegra"
+    }
+  },
+  "debugger": {
+    "label": "debugger IA",
+    "help": "Clicca per aprire Chiedi come Aiutante: parla del tuo programma, ricevi un suggerimento quando non va, o chiedigli di creare o cambiare un progetto intero."
+  },
+  "tune-maker": {
+    "label": "crea melodie IA",
+    "help": "Clicca per aprire Chiedi come Crea melodie: parla della melodia che vuoi, cambiala con poche parole e aggiungila come blocchi."
+  },
+  "reflection": {
+    "label": "riflessione IA",
+    "help": "Clicca per aprire Chiedi per una Riflessione: dopo aver creato un progetto, parlane con un mentore, poi ricevi un riassunto di quello che hai imparato."
+  },
+  "debug": {
+    "question": "Fai una domanda, oppure di' cosa creare o cambiare",
+    "example": "Perché la mia melodia non suona?",
+    "log": "La tua chat con l'Aiutante",
+    "intro": "Chiedi qualcosa sul tuo progetto, o di' cosa creare o cambiare.",
+    "made": "Ecco un programma.",
+    "codeLabel": "Il programma come codice",
+    "showCode": "Mostra il codice",
+    "cantRead": "L'app non riesce ancora a leggere questo programma: {problem} Chiedimi di sistemarlo.",
+    "playing": "Il programma è nel tuo progetto e sta suonando. Un Annulla lo toglie.",
+    "notPlaying": "Il programma è nel tuo progetto, ma niente parte con Suona. Un Annulla lo toglie.",
+    "makeChange": "Fai questa modifica",
+    "makeChangeWords": "Sì, per favore fai quella modifica nel mio progetto."
+  },
+  "tune": {
+    "wish": "Che melodia devo creare?",
+    "example": "una melodia allegra in Do",
+    "made": "Ecco la tua melodia.",
+    "abc": "La melodia in notazione ABC",
+    "added": "La melodia è aggiunta come pile Inizio. Un Annulla la toglie.",
+    "noReader": "Non si riesce a leggere la melodia: il plugin File ABC è spento.",
+    "noNotes": "La melodia non ha note da aggiungere. Prova a crearne un'altra.",
+    "log": "La tua chat con Crea melodie",
+    "intro": "Di' che melodia vuoi e la creo con i blocchi.",
+    "showAbc": "Mostra l'ABC",
+    "play": "Suona la melodia",
+    "stop": "Ferma"
+  },
+  "reflect": {
+    "intro": "Parla di ciò che hai fatto, poi riassumi cosa hai imparato.",
+    "start": "Inizia a parlare",
+    "talk": "La tua chiacchierata con il mentore",
+    "mentor": "Mentore",
+    "answer": "La tua risposta",
+    "sumUp": "Riassumi adesso",
+    "summary": "Riassunto",
+    "mentors": {
+      "guide": "Guida",
+      "music": "Musica",
+      "code": "Codice"
+    },
+    "floor": {
+      "0": "Quale parte del tuo progetto ti piace di più?",
+      "1": "Cosa cambieresti se avessi più tempo?",
+      "2": "Cosa hai provato per primo?"
+    },
+    "closing": "Grazie per aver parlato del tuo lavoro.",
+    "closingNext": "Grazie per aver parlato del tuo lavoro. La prossima volta vuoi: {nextStep}"
+  },
+  "status": {
+    "checking": "Controllo il server…",
+    "asking": "Sto pensando…",
+    "stillWorking": "Ci sto ancora lavorando. Una risposta lunga può richiedere qualche minuto."
+  },
+  "problems": {
+    "noAnswer": "Il server non ha risposto. Controlla che sia acceso, poi riprova.",
+    "tooMany": "Sono tante domande. Aspetta un minuto, poi chiedi di nuovo.",
+    "badRequest": "La domanda era troppo lunga o vuota. Accorciala e riprova.",
+    "badKey": "L'IA non è configurata bene: la chiave del server è sbagliata. Chiedi a chi gestisce il server.",
+    "modelNotFound": "L'IA non è configurata bene: il server indica un modello che non c'è. Chiedi a chi gestisce il server.",
+    "providerBusy": "L'IA è occupata in questo momento. Aspetta un minuto, poi chiedi di nuovo.",
+    "refused": "L'IA non ha accettato la domanda. Prova a chiederlo con altre parole.",
+    "providerDown": "L'IA non risponde in questo momento. Riprova più tardi.",
+    "badAnswer": "Non si riesce a leggere la risposta dell'IA. Riprova.",
+    "tooLong": "L'IA ha finito lo spazio prima di completare la risposta. Chiedi a chi gestisce il server di scegliere un modello che non pensa prima, oppure di impostare AI_REASONING_EFFORT.",
+    "noCredit": "L'account dell'IA ha finito il credito, quindi riprovare non serve. Chiedi a chi gestisce il server di controllare l'account dell'IA.",
+    "tooManyToday": "Oggi hai chiesto molto. Torna domani per chiedere ancora.",
+    "allUsedToday": "Chiedi ha già risposto a tutto quello che può per tutti oggi. Riprova domani."
+  },
+  "chat": {
+    "newChat": "Nuova chat",
+    "send": "Invia",
+    "you": "Tu",
+    "ai": "IA",
+    "put": "Mettilo nel mio progetto",
+    "starters": "Per iniziare",
+    "note": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
+    "save": "Salva la chat",
+    "showBlocks": "Mostra questi blocchi nello spazio di lavoro",
+    "learnMore": "Scopri di più"
+  },
+  "put": {
+    "where": "Dove lo metto?",
+    "replace": "Sostituisci la mia pila",
+    "add": "Aggiungi come nuova pila",
+    "cancel": "Annulla",
+    "done": "È nel tuo progetto. Annulla lo toglie."
+  }
+}
