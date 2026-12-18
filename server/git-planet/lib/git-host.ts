@@ -1,0 +1,46 @@
+/** One file of a project repo: its content as base64, the same as text, and its sha. */
+export type RepoFile = { base64: string; text: string; sha: string };
+
+/** A file to commit to a repo. `sha` is the sha of the file it replaces; `branch` is `main` when left out. */
+export type FileToPut = {
+  path: string;
+  base64: string;
+  message: string;
+  sha?: string;
+  branch?: string;
+};
+
+/** A new branch, as GitHub answers it. */
+type NewBranch = { ref: string; object: { sha: string }; url: string };
+
+/** An open pull request, as GitHub lists it. Planet reads only its branch; the rest goes to the app as it is. */
+export type PullRequest = { head: { ref: string } };
+
+/** Where `git push` sends a fork with history, and the environment that lets it in. */
+type PushAccess = { url: string; env: NodeJS.ProcessEnv };
+
+/** Every GitHub call Planet makes. `github-real.ts` calls GitHub; `github-local.ts` keeps repos on this computer.
+ * A missing repo or file throws an error with `status` 404, like GitHub's client does. */
+export type GitHost = {
+  createRepo(name: string, description: string): Promise<{ name: string; htmlUrl: string }>;
+  getDescription(repo: string): Promise<string>;
+  setTopics(repo: string, names: string[]): Promise<void>;
+  getFile(repo: string, path: string, ref?: string): Promise<RepoFile>;
+  putFile(repo: string, file: FileToPut): Promise<void>;
+  listCommits(repo: string): Promise<unknown[]>;
+  getBranchSha(repo: string, branch: string): Promise<string>;
+  createBranch(repo: string, branch: string, sha: string): Promise<NewBranch>;
+  listOpenPulls(repo: string): Promise<PullRequest[]>;
+  createPull(
+    repo: string,
+    pull: { title: string; head: string; base: string; body: string },
+  ): Promise<{ html_url: string }>;
+  downloadZip(repo: string): Promise<Buffer>;
+  createIssue(
+    repo: string,
+    issue: { title: string; body: string; labels: string[] },
+  ): Promise<void>;
+  repoUrl(repo: string): string;
+  cloneUrl(repo: string): string;
+  pushAccess(repo: string): Promise<PushAccess>;
+};

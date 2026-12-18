@@ -5,8 +5,8 @@ import { anthropicCall, isAnthropicCutShort, readAnthropicText } from './anthrop
 import type { ModelAnswer, ModelProblem, ModelRequest, ProviderCall } from './model-types.ts';
 import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts';
 
-// A model on a laptop, like one in Ollama, can take this long for a short answer.
-const MODEL_WAIT_MS = 60_000;
+// A model that thinks first, or one on a laptop like in Ollama, can take this long for one answer.
+const MODEL_WAIT_MS = 180_000;
 
 // A free tier that is busy for this minute often says when to come back. A short wait is asked once
 // more, so the app's second ask, like a fix for a program it can't read, still gets an answer.
@@ -84,8 +84,8 @@ async function readAnswer(response: Response): Promise<unknown> {
   }
 }
 
-/** Asks the configured model, in its provider's style, and gives its answer as text, or why there is none. */
-export async function askModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
+// Asks one model, in its provider's style, and gives its answer as text, or why there is none.
+async function askOneModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
   const isAnthropic = config.style === 'anthropic';
   const response = await sendWaitingIfBusy(
     isAnthropic ? anthropicCall(config, request) : openAiCall(config, request),
@@ -108,4 +108,13 @@ export async function askModel(config: AiConfig, request: ModelRequest): Promise
     return { problem: 'bad-answer', detail: 'no words in the answer' };
   }
   return { text: text.trim() };
+}
+
+/** Asks the configured model, and the backup model when the first is busy, and gives the answer as
+ * text, or why there is none. */
+export async function askModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
+  const answer = await askOneModel(config, request);
+  const isBusy = 'problem' in answer && answer.problem === 'provider-busy';
+  if (!isBusy || config.backupModel === undefined) return answer;
+  return askOneModel({ ...config, model: config.backupModel }, request);
 }

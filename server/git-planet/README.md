@@ -1,0 +1,76 @@
+# The planet feature
+
+Planet shares projects as repos in one GitHub organisation. Each project is a public repo that holds:
+
+| File               | What                                                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `projectData.json` | The project's save. Each change is a commit, so the repo is its history.                                                                               |
+| `metaData.json`    | Its name, tags (`theme`), maker, dates, and the SHA-256 hash of its **owner key**. A fork also has `forkedFrom`, the address of the repo it came from. |
+| `thumbnail.png`    | Its picture, when it has one.                                                                                                                          |
+
+There are no accounts. Making a project gives back a secret owner key; the app keeps it, and only the key's owner can change, publish or hide the project. The server keeps only its hash, in `metaData.json` and in SQLite.
+
+Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), and calls GitHub with octokit. A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
+
+## Local or real GitHub
+
+Every GitHub call goes through one small interface, `GitHost` (`lib/git-host.ts`), with two kinds:
+
+| Kind | File | What |
+|---|---|---|
+| local (the default) | `lib/github-local.ts` | Keeps each repo as a bare git repository in `LOCAL_GITHUB_DIR/repos/<org>/<repo>` (default `data/git-planet/`, organisation `local` when `ORG_NAME` is empty), made with the `git` program. Pull requests and reports are JSON lists beside them. It answers in the same shapes as GitHub, with page addresses like `http://localhost:8787/local-github/local/my-song` (only names: the server has no page there). |
+| real | `lib/github-real.ts` | Calls GitHub with octokit, as the GitHub App. |
+
+`lib/choose-git-host.ts` picks one on each call: **real only when `GITHUB_MODE=real` and every App setting is filled in and the key file is there**; anything else is local. The server writes which one is on to its log when it starts. The local repos stay where they are when you switch; they are never copied to GitHub.
+
+To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real` in `server/.env`. To go back, set `GITHUB_MODE=local` or remove the line.
+
+## Set up the real GitHub
+
+1. Make a GitHub organisation for the project repos, and a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
+2. Install the App on the organisation, and download its private key (`.pem`) into `server/`. Git never keeps a `.pem` file there.
+3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo in the organisation where each report becomes an issue. Every variable is in [.env.example](../.env.example).
+
+`SQLITE_PATH` says where the database goes; empty, it is `data/projects.sqlite`. It is made the first time Planet is used. In local mode only `GIT_PLANET=on` is needed.
+
+## Routes
+
+Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON. An owner-only route checks `key` against the hash in the repo's `metaData.json` first (`middleware/verify-owner.ts`): a wrong key answers 403, a repo it can't read 404.
+
+| Route                                        | What                                                                                                                                                                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /create`                               | Body: `projectData` (needed), `repoName`, `projectName`, `description`, `theme` (tags, split by commas), `creatorName`, `thumbnail` (a PNG data URL). Makes the repo and answers `{ success, key, repository }`. A taken name gets a random ending. |
+| `POST /fork`                                 | Body: `repositoryName`, `creatorName`. Copies the newest save into a new repo with a new key: `{ repoName, key, projectData, description }`.                                                                                                        |
+| `POST /forkHistory`                          | Body: `sourceRepo`, `creatorName`. Like `/fork`, but the new repo keeps every commit.                                                                                                                         |
+| `PUT /edit`                                  | Owner only. Body: `repoName`, `key`, `projectData`, `commitMessage`. Commits the new save.                                                                                                                                                          |
+| `POST /publish`                              | Owner only. Body: `repoName`, `key`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (an image data URL). Shows the project on Planet.                                                                                        |
+| `PUT /toggleVisibility`                      | Body: `repoName`, `key`, `visible` (true or false). The owner shows or hides the project.                                                                                                                                                           |
+| `POST /create-pr`                            | Body: `forkRepo`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                                               |
+| `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
+| `POST /createBranch`                         | Body: `repoName`, `branchName`, `branchedFrom` (default `main`).                                                                                                                                                                                    |
+| `GET /commitHistory?repoName=`               | The repo's commits, as GitHub lists them.                                                                                                                                                                                                           |
+| `GET /getProjectData?repoName=`              | The newest save, as `{ content }`.                                                                                                                                                                                                                  |
+| `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
+| `GET /allRepos?page=&limit=&sort=&topic=`    | One page of the published projects: `{ data, meta: { page, limit, total, totalPages } }`. `sort` is `createdAt` (default), `likes`, `downloads` or `projectName`; `topic` keeps only those with that tag. 24 a page, at most 50.                    |
+| `GET /search?q=&page=&limit=`                | Like `allRepos`, for the projects whose name, description or maker has every word of `q` (up to 100 letters), best match first.                                                                                                                     |
+| `GET /tagManifest`                           | Every tag of the published projects, with how often each is used; the 8 most used are shown as buttons.                                                                                                                                             |
+| `GET /project/:repoName`                     | One published project's public columns.                                                                                                                                                                                                             |
+| `POST /like`                                 | Body: `repoName`, `userId`, `like` (true or false). Each `userId` counts once: `{ repoName, liked, likes }`, where `liked` says whether anything changed.                                                                                           |
+| `GET /likes/:repoName`                       | `{ repoName, likes }`.                                                                                                                                                                                                                              |
+| `GET /thumbnail/:repoName`                   | The picture, with an `ETag` so a browser that has it gets a short 304.                                                                                                                                                                              |
+| `GET /download/:repoName`                    | The repo as a zip file. Counts one more download.                                                                                                                                                                                                   |
+| `POST /report`                               | Body: `repoName`, `description` (why). Opens an issue in `MODERATION_REPO`; locally, adds it to `issues/<org>/<repo>.json`.                                                                                                                                                                         |
+
+One caller may publish 10 times, report 5 times and toggle visibility 20 times an hour; more answers 429. A caller is counted by address, an IPv6 address by its /64.
+
+## Files
+
+Each folder holds one kind of part: `routes/` lists the routes, `middleware/` has the owner check, `controllers/` read each request and answer it, `services/` do the work through the `GitHost` and SQLite, `lib/` has the small parts they share, and `config/` reads the settings.
+
+## Test
+
+```sh
+pnpm vitest run server/tests/git-planet
+```
+
+The tests never call GitHub. They run the routes against the local stand-in in a temporary folder, and again with a mocked octokit (`tests/git-planet/fake-github.ts`) as the real GitHub, with an in-memory database. Planet needs the `git` program on the server's computer in local mode, and for `/forkHistory` in both.

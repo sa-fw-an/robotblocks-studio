@@ -20,7 +20,8 @@ Then write 4 to 32 bars of music, with | between bars.
 Use single notes only: no chords, no lyrics, and no chord names in quotes. One voice, unless the learner asks for a second part: then write two voices, each starting with a V:1 or V:2 line.
 Write a sharp as ^ before the note (^F) and a flat as _ before it (_B), never # or b.
 When the learner asks for a change, like "slower" or "add a second part", change your last tune and write all of it again.
-If the wish is not about a tune, write a short happy tune in C instead.`;
+When the learner names a song, like a nursery rhyme, a folk song or a national anthem, write that song's real melody as well as you remember it, with its real title. Never swap a named song for a different tune.
+Only if the wish is not about music at all, write a short happy tune in C instead.`;
 
 /** The ABC tune in a model's words, from its first `X:` line, with code fences left out, and the
  * words before it; or what is wrong with it, in words for the model. The app reads it again with its own reader. */

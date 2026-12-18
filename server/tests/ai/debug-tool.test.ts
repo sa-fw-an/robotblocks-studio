@@ -1,0 +1,135 @@
+import { expect, test } from 'vitest';
+import { CHILD_SAFE_RULES } from '../../ai/child-safe.ts';
+import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
+import { CHANGE_MARK } from '../../ai/debug-rules.ts';
+import { learnLinksFor } from '../../ai/learn-links.ts';
+import { makeKnowledge } from '../../ai/knowledge.ts';
+import { projectWith, TEST_SPECS } from './test-blocks.ts';
+
+const GUIDE = '## turtle\nawait mouse.forward(100); // steps';
+const CHAT = [{ role: 'learner', text: 'Make a square' }];
+const PROGRAM = 'async function stack1(mouse) {\n  await mouse.forward(100);\n}';
+const BODY = { guide: GUIDE, code: '', error: '', messages: CHAT };
+const KNOWLEDGE = makeKnowledge([
+  {
+    id: 'block:turtle.forward',
+    kind: 'block',
+    title: 'forward',
+    text: 'Moves the turtle forward.',
+  },
+  {
+    id: 'example:square.json',
+    kind: 'example',
+    title: 'Square',
+    text: 'Example project: a square.',
+  },
+]);
+const debugTool = makeDebugTool(TEST_SPECS, KNOWLEDGE);
+
+test('the system prompt holds the child-safe rules, the code language and the guide the app sent', () => {
+  const request = debugTool.toRequest(BODY);
+
+  expect(request?.system.startsWith(CHILD_SAFE_RULES)).toBe(true);
+  expect(request?.system).toContain('async function stack1(mouse)');
+  expect(request?.system).toContain(GUIDE);
+});
+
+test('the open project and its error come first, then the chat, with the AI as the model', () => {
+  const request = debugTool.toRequest({
+    ...BODY,
+    code: PROGRAM,
+    error: 'music.note failed with emptySlot',
+    messages: [...CHAT, { role: 'ai', text: 'Done.' }, { role: 'learner', text: 'Faster' }],
+  });
+
+  const [project, , ...chat] = request?.messages ?? [];
+  expect(project?.text).toContain(PROGRAM);
+  expect(project?.text).toContain('music.note failed with emptySlot');
+  expect(chat).toEqual([
+    { role: 'user', text: 'Make a square' },
+    { role: 'assistant', text: 'Done.' },
+    { role: 'user', text: 'Faster' },
+  ]);
+});
+
+test('an empty chat is refused: the Helper only answers the learner', () => {
+  expect(debugTool.toRequest({ ...BODY, messages: [] })).toBeUndefined();
+});
+
+test('a chat that ends with the AI, has a message too long, or misses a field is refused', () => {
+  const tooLong = [{ role: 'learner', text: 'x'.repeat(2_001) }];
+
+  expect(debugTool.toRequest({ ...BODY, messages: [{ role: 'ai', text: 'Hi' }] })).toBeUndefined();
+  expect(debugTool.toRequest({ ...BODY, messages: tooLong })).toBeUndefined();
+  expect(debugTool.toRequest({ code: '', error: '', messages: CHAT })).toBeUndefined();
+  expect(debugTool.toRequest({ ...BODY, project: 'not a project' })).toBeUndefined();
+});
+
+test("the project file's problems and the cards of its blocks go in the system prompt", () => {
+  const project = projectWith(['f'], { f: { name: 'turtle.forward', slots: { steps: 100 } } });
+
+  const system = debugTool.toRequest({ ...BODY, project })?.system ?? '';
+
+  expect(system).toContain('- There is no start block, so nothing plays when you press Play.');
+  expect(system).toContain('[1] forward (block)\nMoves the turtle forward.');
+});
+
+test("the learner's question finds documents, and offers checked places to learn more", () => {
+  const system =
+    debugTool.toRequest({
+      ...BODY,
+      messages: [{ role: 'learner', text: 'make a drum rhythm square' }],
+    })?.system ?? '';
+
+  expect(system).toContain('Square (example)');
+  expect(system).toContain('PLACES TO LEARN MORE');
+});
+
+test('another project to borrow from goes with the open one', () => {
+  const request = debugTool.toRequest({ ...BODY, borrowCode: PROGRAM });
+
+  expect(request?.messages[0]?.text).toContain(
+    `Another project of mine to borrow from:\n\`\`\`js\n${PROGRAM}`,
+  );
+  expect(request?.system).toContain('borrow from');
+});
+
+test('a program in a fenced block is split from the words, and words alone stay words', () => {
+  const text = `Here is a square.\n\n\`\`\`js\n${PROGRAM}\n\`\`\``;
+
+  expect(splitProgram(text)).toEqual({ answer: 'Here is a square.', code: PROGRAM });
+  expect(splitProgram('Look at the repeat block.')).toEqual({
+    answer: 'Look at the repeat block.',
+  });
+  expect(splitProgram('Try `forward`:\n```js\nmouse.forward(1)\n```')).not.toHaveProperty('code');
+});
+
+test('the reply holds the program only when there is one', () => {
+  expect(debugTool.toReply('Look at repeat.', BODY)).toEqual({
+    status: 200,
+    body: { answer: 'Look at repeat.' },
+  });
+  expect(debugTool.toReply(`A square.\n\`\`\`js\n${PROGRAM}\n\`\`\``, BODY)).toEqual({
+    status: 200,
+    body: { answer: 'A square.', code: PROGRAM },
+  });
+});
+
+test('words that offer a change say so without the mark, and checked links come apart', () => {
+  const body = { ...BODY, messages: [{ role: 'learner', text: 'how do I make a rhythm?' }] };
+  const url = learnLinksFor('rhythm')[0]?.url ?? '';
+
+  const reply = debugTool.toReply(`Add a drum. Try [this](${url}).\n${CHANGE_MARK}`, body);
+
+  expect(reply).toEqual({
+    status: 200,
+    body: { answer: 'Add a drum. Try this.', canChange: true, links: [{ title: 'this', url }] },
+  });
+});
+
+test('a program with a common mistake is a problem to ask about once more, and still goes to the app after', () => {
+  const text = 'A square.\n```js\nasync function stack1(mouse) {\n  const size = 100;\n}\n```';
+
+  expect(debugTool.toReply(text, BODY)).toHaveProperty('problem');
+  expect(debugTool.toReplyAnyway?.(text, BODY).body).toHaveProperty('code');
+});
