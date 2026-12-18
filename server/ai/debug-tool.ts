@@ -1,32 +1,21 @@
-import { fieldOf, readTrimmedText } from '../json.ts';
-import type { Reply } from '../json.ts';
+import type { JsonValue, Reply } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
-import { readChat } from './chat-messages.ts';
-import type { ChatLimits } from './chat-messages.ts';
+import type { BlockSpecs } from './block-specs.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
 import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
+import type { DebugContext } from './debug-context.ts';
+import { debugReference, latestAsk, readDebugContext } from './debug-context.ts';
+import type { HelperParts } from './debug-fit.ts';
+import { fitRequest, smallerParts } from './debug-fit.ts';
+import { BORROW_RULES, CAN_DO, CHANGE_MARK, DEBUG_RULES, STYLE } from './debug-rules.ts';
+import type { Knowledge } from './knowledge.ts';
+import { learnLinksFor, learnLinksRule } from './learn-links.ts';
+import type { ModelMessage, ModelRequest } from './model-types.ts';
+import { takeLinks } from './take-links.ts';
 
-// The guide lists every block of the app, about 15000 characters today, so it has room to grow.
-const MOST_GUIDE_CHARACTERS = 40_000;
-const MOST_CODE_CHARACTERS = 20_000;
-const MOST_ERROR_CHARACTERS = 1_000;
-// The app sends the newest turns only; an AI turn may hold a whole program.
-const CHAT_LIMITS: ChatLimits = { mostMessages: 12, mostLearnerChars: 2_000, mostAiChars: 12_000 };
-// A whole program, like a song of 60 notes and a drawing, with room for a model that thinks first.
-const ANSWER_TOKENS = 8_000;
 // The first fenced code block in the answer, like ```js … ```.
 const CODE_BLOCK = /```[a-z]*\n([\s\S]*?)```/i;
-
-const ASSISTANT_RULES = `${CHILD_SAFE_RULES}
-
-You are a patient coding coach inside the app. You chat with the learner.
-Each time, you get the learner's open project written in the app's code language, the error it showed when they last pressed Play (if any), and the chat so far.
-
-Decide what the learner wants:
-- A question, like "why doesn't it play?" or "what does repeat do?": answer in words, in 2 to 5 short sentences. For a real bug, explain what goes wrong and why, naming the block, then give one hint or ask one question that leads to the fix. Do not give the whole fix: let them find it. Write no program then.
-- A wish to make something new, like "make a song with a drawing", or to change or fix their project, like "make it faster" or "fix my project": write the WHOLE program in the code language, in one fenced code block that starts with \`\`\`js. Before it, write 1 to 3 short sentences that say what the program does. Write nothing after the code block.
-When you change or fix the open project, start from its code and keep everything the learner did not ask to change. When you change a program you wrote earlier in this chat, start from that one.`;
 
 /** The model's words split into the words to show and the program, when it wrote one. */
 export function splitProgram(text: string): { answer: string; code?: string } {
@@ -39,53 +28,107 @@ export function splitProgram(text: string): { answer: string; code?: string } {
   return { answer, code };
 }
 
-function readContext(body: unknown) {
-  const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
-  const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
-  const error = readTrimmedText(fieldOf(body, 'error'), MOST_ERROR_CHARACTERS);
-  if (guide === undefined || code === undefined || error === undefined) return undefined;
-  return { guide, code, error };
+function systemPrompt(context: DebugContext, sent: HelperParts): string {
+  const problems = context.problems.map((problem) => `- ${problem}`).join('\n') || '- none found';
+  const parts = [
+    CHILD_SAFE_RULES,
+    DEBUG_RULES,
+    CAN_DO,
+    STYLE,
+    CODE_RULES,
+    sent.guide === '' ? '' : `${GUIDE_INTRO}\n${sent.guide}`,
+    sent.reference === ''
+      ? ''
+      : `REFERENCE about the app's blocks and example projects:\n${sent.reference}`,
+    `PROBLEMS an automatic check found in the project:\n${problems}`,
+    learnLinksRule(learnLinksFor(latestAsk(context))),
+    sent.borrowCode === '' ? '' : BORROW_RULES,
+    CODE_CHECK,
+  ];
+  return parts.filter((part) => part !== '').join('\n\n');
+}
+
+function openProject(sent: HelperParts): string {
+  if (sent.isOutline) {
+    return `My open project, as an outline of its blocks:\n\`\`\`\n${sent.project}\n\`\`\``;
+  }
+  return `My open project:\n\`\`\`js\n${sent.project === '' ? '// no blocks yet' : sent.project}\n\`\`\``;
 }
 
 // The open project goes before the chat, so the newest message is still the learner's.
-function projectMessage(code: string, error: string): string {
+function projectMessage(context: DebugContext, sent: HelperParts): string {
+  const parts = [
+    openProject(sent),
+    `The error when I last pressed Play: ${context.error === '' ? 'none' : context.error}`,
+  ];
+  if (sent.borrowCode !== '') {
+    parts.push(`Another project of mine to borrow from:\n\`\`\`js\n${sent.borrowCode}\n\`\`\``);
+  }
+  return parts.join('\n\n');
+}
+
+function debugMessages(context: DebugContext, sent: HelperParts): ModelMessage[] {
+  const understood = 'I have your project. What shall we do?';
   return [
-    `My open project:\n\`\`\`js\n${code === '' ? '// no blocks yet' : code}\n\`\`\``,
-    `The error when I last pressed Play: ${error === '' ? 'none' : error}`,
-  ].join('\n\n');
+    { role: 'user', text: projectMessage(context, sent) },
+    { role: 'assistant', text: understood },
+    ...sent.chat,
+  ];
 }
 
-function replyWithProgram(text: string): Reply {
+// The whole request, or, when that is too big for the provider, a smaller one rather than none.
+function helperRequest(knowledge: Knowledge, context: DebugContext): ModelRequest {
+  const whole: HelperParts = {
+    project: context.code,
+    isOutline: false,
+    reference: debugReference(knowledge, context),
+    guide: context.guide,
+    borrowCode: context.borrowCode,
+    chat: context.chat,
+  };
+  const promptOf = (sent: HelperParts) => ({
+    system: systemPrompt(context, sent),
+    messages: debugMessages(context, sent),
+  });
+  const [first, ...smaller] = smallerParts(whole, context);
+  return fitRequest([promptOf(first), ...smaller.map(promptOf)]);
+}
+
+// The words to show, without the change mark and with the links taken out; then the program, whether
+// the words offer a change, and the checked links, each only when there is one.
+function debugReply(text: string, ask: string): Reply {
   const { answer, code } = splitProgram(text);
-  return { status: 200, body: code === undefined ? { answer } : { answer, code } };
+  const canChange = code === undefined && answer.includes(CHANGE_MARK);
+  const taken = takeLinks(answer.replace(CHANGE_MARK, ''), learnLinksFor(ask));
+  const reply: Record<string, JsonValue> = { answer: taken.text };
+  if (code !== undefined) reply.code = code;
+  if (canChange) reply.canChange = true;
+  if (taken.links.length > 0) reply.links = taken.links;
+  return { status: 200, body: reply };
 }
 
-/** `POST /ai/debug` with `{ guide, code, error, messages }`: the AI Debugger's chat. The reply is
- * `{ answer }`, or `{ answer, code }` when the model wrote a program for the app to read. */
-export const debugTool: AiTool = {
-  toRequest(body) {
-    const context = readContext(body);
-    const chat = readChat(body, CHAT_LIMITS);
-    if (context === undefined || chat === undefined) return undefined;
-    const system = [
-      ASSISTANT_RULES,
-      CODE_RULES,
-      `${GUIDE_INTRO}\n${context.guide}`,
-      CODE_CHECK,
-    ].join('\n\n');
-    const project = { role: 'user' as const, text: projectMessage(context.code, context.error) };
-    const understood = {
-      role: 'assistant' as const,
-      text: 'I have your project. What shall we do?',
-    };
-    return { system, messages: [project, understood, ...chat], maxTokens: ANSWER_TOKENS };
-  },
-  // A program with a common mistake goes back to the model once; still wrong, it goes to the app,
-  // which reads it with its own reader and asks again itself.
-  toReply(text) {
-    const { code } = splitProgram(text);
-    const problem = code === undefined ? undefined : codeProblem(code);
-    return problem === undefined ? replyWithProgram(text) : { problem };
-  },
-  toReplyAnyway: replyWithProgram,
-};
+/** `POST /ai/debug`: the Helper's chat. The body and reply fields are
+ * listed in server/ai/README.md. */
+export function makeDebugTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
+  // The body was read once to make the request, so it reads again for the reply.
+  const askOf = (body: JsonValue | undefined) => {
+    const context = readDebugContext(specs, body);
+    return context === undefined ? '' : latestAsk(context);
+  };
+  const replyAnyway = (text: string, body: JsonValue | undefined) => debugReply(text, askOf(body));
+  return {
+    toRequest(body) {
+      const context = readDebugContext(specs, body);
+      if (context === undefined) return undefined;
+      return helperRequest(knowledge, context);
+    },
+    // A program with a common mistake goes back to the model once; still wrong, it goes to the app,
+    // which reads it with its own reader and asks again itself.
+    toReply(text, body) {
+      const { code } = splitProgram(text);
+      const problem = code === undefined ? undefined : codeProblem(code);
+      return problem === undefined ? replyAnyway(text, body) : { problem };
+    },
+    toReplyAnyway: replyAnyway,
+  };
+}

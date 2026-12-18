@@ -15,6 +15,8 @@ export type AiConfig = {
   tokensField: TokensField;
   // How much a thinking model thinks first, sent as `reasoning_effort` in the openai style; undefined sends none.
   reasoningEffort: string | undefined;
+  // The model asked instead, on the same provider, when the first one is busy; undefined asks none.
+  backupModel: string | undefined;
 };
 
 // The values providers take for `reasoning_effort`; each provider takes some of them.
@@ -56,5 +58,6 @@ export function readAiConfig(environment: Environment): AiConfig | null {
     style: readStyle(environment.AI_STYLE),
     tokensField: readTokensField(environment.AI_TOKENS_FIELD),
     reasoningEffort: readReasoningEffort(environment.AI_REASONING_EFFORT),
+    backupModel: (environment.AI_BACKUP_MODEL ?? '').trim() || undefined,
   };
 }

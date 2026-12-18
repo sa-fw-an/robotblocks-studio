@@ -17,7 +17,18 @@ test('a local provider needs no key, and the style is openai unless set', () => 
     style: 'openai',
     tokensField: 'max_tokens',
     reasoningEffort: undefined,
+    backupModel: undefined,
   });
+});
+
+test('AI_BACKUP_MODEL names the model to ask when the first is busy', () => {
+  const config = readAiConfig({
+    AI_BASE_URL: 'http://x.test',
+    AI_MODEL: 'm',
+    AI_BACKUP_MODEL: ' spare ',
+  });
+
+  expect(config?.backupModel).toBe('spare');
 });
 
 test('an AI_STYLE that is not openai or anthropic stops the server from starting', () => {
