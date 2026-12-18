@@ -1,0 +1,12 @@
+{
+  "title": "ABC hurquña",
+  "description": "Mä proyecto waqayki uka música ABC ukham waqaychi, ukax partituran mä jisk'a qillqa uñnaqapawa, walja web chiqanakax uñacht'ayi, waqayi.",
+  "label": "ABC partitura",
+  "save-abc": {
+    "label": "ABC ukham waqaychaña",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Aka sarantax jichhakam waqayki uka música ABC archiwur waqaychi."
+  }
+}

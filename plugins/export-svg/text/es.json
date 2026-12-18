@@ -2,5 +2,16 @@
   "title": "Exportar SVG",
   "description": "Guarda el dibujo del escenario como un archivo SVG: líneas, rellenos y palabras como formas que se ven nítidas a cualquier tamaño.",
   "label": "Dibujo del escenario (SVG)",
-  "labelNow": "Dibujo del escenario tal como está ahora (SVG)"
+  "labelNow": "Dibujo del escenario tal como está ahora (SVG)",
+  "save-svg": {
+    "label": "guardar como SVG",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Guarda el dibujo del escenario tal como está ahora como archivo SVG."
+  },
+  "no-background": {
+    "label": "sin fondo",
+    "help": "Deja el fondo fuera de los archivos SVG que guarda esta ejecución, para que el dibujo quede sobre un fondo transparente."
+  }
 }

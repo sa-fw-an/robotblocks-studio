@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML dışa aktarma",
+  "description": "Bir projenin çaldığı müziği, MuseScore gibi nota programlarının nota olarak açtığı MusicXML biçiminde kaydeder.",
+  "label": "MusicXML notası",
+  "save-musicxml": {
+    "label": "MusicXML olarak kaydet",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği MusicXML dosyası olarak kaydeder."
+  }
+}

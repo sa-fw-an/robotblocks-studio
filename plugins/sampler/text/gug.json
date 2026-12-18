@@ -1,15 +1,68 @@
 {
+  "title": "Muestreador",
+  "description": "Ehupi térã eñongatu peteĩ pu, emoĩ pu ojegrabahague, ha embopu tembiporu-icha emoĩ tembiporu ndive.",
+  "templates": {
+    "sampler": "muestreador"
+  },
   "sampler": {
-    "label": "muestreador"
+    "label": "muestreador",
+    "help": "Eikutu embojuruja hag̃ua Muestreador tembipuru’i, omohendáva muestra tembiporu oĩva ipype."
   },
   "sample-instrument": {
-    "label": "hechauka",
+    "label": "muestra",
     "slots": {
-      "name": "Téra",
-      "file": "tapykuererekahai",
+      "name": "téra",
+      "file": "archivo",
       "pitch": "pu",
-      "octave": "Octava",
+      "octave": "octava",
       "cents": "cents"
-    }
+    },
+    "help": "Ojapo peteĩ tembiporu ko téra reheve peteĩ pu archivo ojegrabáva ko pu-pe, emoĩ tembiporu-pe g̃uarã."
+  },
+  "tool": {
+    "title": "Muestreador",
+    "line": "Egraba peteĩ pu ha embopu nota-icha",
+    "sound": "Pu",
+    "pitch": "Ojegrabahague",
+    "useIt": "Embopu emoĩ tembiporu {name} reheve.",
+    "noFile": "Ndaipóri gueteri pu.",
+    "upload": "Ehupi peteĩ pu",
+    "refused": "Ndaikatúi ojeporu upe archivo. Eiporavo peteĩ pu archivo 20 MB térã sa’ive.",
+    "playSample": "Embopu pu",
+    "playPitch": "Embopu pu oñemohendáva",
+    "noSampler": "Ko proyecto ndoguerekói gueteri muestreador bloque.",
+    "addSampler": "Embojoapy peteĩ muestreador bloque",
+    "record": "Egraba",
+    "stopRecording": "Joko",
+    "recording": "Ojegraba… Eikutu Joko reipuru hag̃ua muestra-icha.",
+    "micRefused": "Ndaikatúi ojeporu micrófono. Emoneĩ navegador-pe, térã ehupi peteĩ pu upéva rangue.",
+    "tuner": "Afinador",
+    "tuneWhat": "Ehupi térã egraba peteĩ pu emohenda hag̃ua.",
+    "finding": "Ojeheka pu…",
+    "noPitch": "Ko pu ndoguerekói pu hesakãva.",
+    "heard": "Ipu {note} ({hz} Hz)-icha, {cents} cents {target}-gui.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Emoñepyrũ jey",
+    "listen": "Embopu porã micrófono reheve",
+    "listening": "Ahendu hína… Epurahéi térã embopu peteĩ nota.",
+    "liveHeard": "Nde pu ojogua {note}-pe, {cents} cents {target} guive.",
+    "wave": "Pu ondarekokue",
+    "made": "Ojejapo peteĩ muestreador bloque. Ñembojevy oipe’a jey."
+  },
+  "edits": {
+    "addSampler": "Embojoapy peteĩ muestreador bloque",
+    "change": "Emoambue muestra",
+    "chooseFile": "Eiporavo muestra pu"
+  },
+  "custom-sample": {
+    "label": "muestra pu archivo",
+    "slots": {
+      "file": "archivo",
+      "pitch": "pu",
+      "octave": "octava"
+    },
+    "help": "Ombopu peteĩ pu archivo tembiporu-icha, ojegrabáva ko pu-pe. Emoinge emoĩ tembiporu-pe."
   }
 }

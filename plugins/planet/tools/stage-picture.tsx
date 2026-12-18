@@ -14,7 +14,7 @@ export function usePicture(api: PluginApi): Picture {
     const show = (thumbnail: string | null) => {
       if (isShown) setPicture({ kind: 'made', thumbnail });
     };
-    makeThumbnail(api).then(show, () => {
+    makeThumbnail(api, api.program.read()).then(show, () => {
       show(null);
     });
     return () => {
@@ -26,13 +26,13 @@ export function usePicture(api: PluginApi): Picture {
 
 /** The picture a dialog sends, with a line that says what it shows, or why there is none yet. */
 export function PicturePreview({ api, picture }: { api: PluginApi; picture: Picture }): ReactNode {
-  const find = (key: string) => api.text.find(`publishDialog.${key}`);
-  if (picture.kind === 'making') return <p className="planet-quiet">{find('makingPicture')}</p>;
-  if (picture.thumbnail === null) return <p className="planet-quiet">{find('noPicture')}</p>;
+  const find = (key: string) => api.text.find(`picture.${key}`);
+  if (picture.kind === 'making') return <p className="planet-quiet">{find('making')}</p>;
+  if (picture.thumbnail === null) return <p className="planet-quiet">{find('none')}</p>;
   return (
     <figure className="planet-preview">
-      <img src={picture.thumbnail} alt={find('pictureAlt')} />
-      <figcaption>{find('picture')}</figcaption>
+      <img src={picture.thumbnail} alt={find('alt')} />
+      <figcaption>{find('made')}</figcaption>
     </figure>
   );
 }

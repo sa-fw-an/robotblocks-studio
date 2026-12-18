@@ -1,0 +1,34 @@
+{
+  "title": "Música apkataña",
+  "description": "Mä música archiwu, MIDI, ABC jan ukax MusicXML archiwu ukhama, pachpa música waqayki uka bloquenakar tukuyaña.",
+  "import-music": {
+    "label": "música apkataña",
+    "help": "Música apkataña jist'arañatak ch'iqt'am. Mä música archiwu ajllim: sapa chiqapax mä Qalltaña tamar tukuyi, taqiniw chik waqapxi."
+  },
+  "chooseFile": "Mä música archiwu ajlliña",
+  "addParts": "Proyector yapxataña",
+  "noFile": "Mä música archiwu ajllim ({types}). Q'uchun sapa chiqapax pachpa Qalltaña tamapar tukuyi, taqiniw chik waqapxi.",
+  "fileRead": "Archiwux liyitawa. Yapxatañatak chiqanak ajllim.",
+  "added": "Chiqanakax Qalltaña tamanakjam yapxatatawa. Mä paskañax taqi kutt'ayi.",
+  "unknownType": "Música apkatañax uka kasta archiwu janiw liyiskaspati.",
+  "notReadable": "Uka archiwux janiw liyiñjamäkänti.",
+  "noNotes": "Uka q'uchux janiw kunkanakanikiti.",
+  "manyBlocks": "Ajllit chiqanakax {count} bloque luri, {limit} sipan juk'ampi. Ukch'a jach'a proyectox k'achatäspawa, ukatwa juk'a chiqanak yapxatañ munasma.",
+  "howItReads": "MIDI kunkanakax jak'a 1/16 kunkar, jan ukax kimsa wawar sari. Sapa kunkax qawqha ch'amas, gracia kunkanaka, yaqha k'achachawinakas jaytatawa.",
+  "tune": "Q'uchu",
+  "tuneNumber": "Q'uchu {number}",
+  "parts": "Chiqanaka",
+  "add": "Yapxataña",
+  "part": "Chiqa",
+  "instrument": "Instrumento",
+  "notes": "Kunkanaka",
+  "blocks": "Bloquenaka",
+  "drums": "Tarulanaka",
+  "partNumber": "Chiqa {number}",
+  "steps": {
+    "import": "Mä música archiwu apkataña"
+  },
+  "toolLine": "Mä MIDI, ABC jan ukax MusicXML archiwu bloquenakar tukuyaña",
+  "dropHere": "Mä música archiwu akar jaquntam",
+  "dropTypes": "{types}, jan ukax mä ajlliñatak ch'iqt'am"
+}

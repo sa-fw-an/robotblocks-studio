@@ -1,0 +1,17 @@
+{
+  "title": "SVG export",
+  "description": "Saves the stage's drawing as an SVG file: lines, fills and words as shapes that stay sharp at any size.",
+  "label": "Stage drawing (SVG)",
+  "labelNow": "Stage drawing as it is now (SVG)",
+  "save-svg": {
+    "label": "save as SVG",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Saves the stage's drawing as it is now as an SVG file."
+  },
+  "no-background": {
+    "label": "no background",
+    "help": "Leaves the background out of the SVG files this run saves, so the drawing sits on a clear background."
+  }
+}

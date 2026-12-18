@@ -1,8 +1,7 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
-import { openAtStartOnce } from './open-at-start';
 import { TourCard } from './tour-card';
 import { TourSlides } from './tour-slides';
 import { findTour } from './tour-state';
@@ -23,9 +22,6 @@ function OpenTour({ api, tour, view }: { api: PluginApi; tour: TourState; view: 
 export function TourView({ api }: PieceProps): ReactNode {
   const tour = findTour(api);
   const view = useSyncExternalStore(tour.subscribe, tour.read);
-  useEffect(() => {
-    openAtStartOnce(api, tour);
-  }, [api, tour]);
   if (view.kind === 'closed') return null;
   return <OpenTour api={api} tour={tour} view={view} />;
 }

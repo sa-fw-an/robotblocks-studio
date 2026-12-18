@@ -39,6 +39,11 @@ const ENSEMBLE_RULES: Record<string, BlockRule> = {
   turtlecolor: { name: 'ensemble.thread-color', slots: ['name'], isValue: true },
   setxyturtle: { name: 'ensemble.set-thread-xy', slots: ['name', 'x', 'y'] },
   setturtlecolor: { name: 'ensemble.set-thread-color', slots: ['color'] },
+  turtlepitch: { name: 'ensemble.thread-pitch', slots: ['name'], isValue: true },
+  turtleelapsednotes: { name: 'ensemble.thread-notes-played', slots: ['name'], isValue: true },
+  // Both old note value blocks read the named turtle's note value, written as 1/4 for a quarter note.
+  turtlenote: { name: 'ensemble.thread-note-value', slots: ['name'], isValue: true },
+  turtlenote2: { name: 'ensemble.thread-note-value', slots: ['name'], isValue: true },
   turtleheap: { name: 'ensemble.thread-heap', slots: ['name', 'index'], isValue: true },
 };
 
@@ -59,6 +64,20 @@ const TOOL_RULES: Record<string, BlockRule> = {
   // The old block has no bars; its tool, like ours, opens with 4 bars of 4 beats.
   chordbuilder: { name: 'chord-builder.chord-builder', mouths: ['do'] },
   legobricks: { name: 'lego-scanner.lego-scanner', mouths: ['do'] },
+  timbre: { name: 'timbre.timbre', slots: ['name'], mouths: ['do'] },
+  meterwidget: { name: 'meter-tool.meter', mouths: ['do'] },
+  modewidget: { name: 'mode-wheel.mode-wheel', mouths: ['do'] },
+  tempo: { name: 'tempo-tool.tempo', mouths: ['do'] },
+  oscilloscope: { name: 'oscilloscope.oscilloscope', mouths: ['do'] },
+  pitchdrummatrix: { name: 'pitch-drum-matrix.pitch-drum-matrix', mouths: ['do'] },
+  // The two old rhythm makers differ only in the rulers a new one starts with.
+  rhythmruler2: { name: 'rhythm-maker.rhythm-maker', mouths: ['do'] },
+  rhythmruler3: { name: 'rhythm-maker.rhythm-maker', mouths: ['do'] },
+  musickeyboard: { name: 'music-keyboard.music-keyboard', mouths: ['do'] },
+  musickeyboard2: { name: 'music-keyboard.music-keyboard', mouths: ['do'] },
+  aimusic: { name: 'ai.tune-maker', mouths: ['do'] },
+  reflection: { name: 'ai.reflection', mouths: ['do'] },
+  aidebugger: { name: 'ai.debugger', mouths: ['do'] },
 };
 
 // Sensors, microphone, media and camera. The old keyboard gives a key code, like our key-code.
@@ -85,10 +104,29 @@ const SENSORS_MEDIA_RULES: Record<string, BlockRule> = {
 };
 
 /** The data, ensemble, program, tool, sensor and media blocks that become ours by a plain rule, by old block name. */
+// The blocks that save the drawing or the music to a file while running. Each takes its file name.
+const SAVE_RULES: Record<string, BlockRule> = {
+  savesvg: { name: 'export-svg.save-svg', slots: ['file'] },
+  nobackground: { name: 'export-svg.no-background' },
+  saveabc: { name: 'export-abc.save-abc', slots: ['file'] },
+  savelilypond: { name: 'export-lilypond.save-lilypond', slots: ['file'] },
+  savemxml: { name: 'export-musicxml.save-musicxml', slots: ['file'] },
+  recordnotation: { name: 'score.record-notation' },
+};
+
+// The blocks that hand a value back to the page that opened the app, or open another project.
+const WEB_RULES: Record<string, BlockRule> = {
+  returnToUrl: { name: 'web-links.return-to-url', slots: ['value'] },
+  openProject: { name: 'web-links.open-project', slots: ['address'] },
+  openpalette: { name: 'web-links.open-palette', slots: ['palette'] },
+};
+
 export const MORE_RULES: Readonly<Record<string, BlockRule>> = {
   ...DATA_RULES,
   ...ENSEMBLE_RULES,
   ...PROGRAM_RULES,
   ...TOOL_RULES,
   ...SENSORS_MEDIA_RULES,
+  ...SAVE_RULES,
+  ...WEB_RULES,
 };

@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "Starten"
-    },
-    "types": {
-      "number": "Zahl",
-      "text": "Text"
+  "pickers": {
+    "ok": "OK",
+    "close": "Schließen",
+    "typeValue": "Gib einen Wert ein",
+    "quickPicks": "Schnellauswahl",
+    "choices": "Auswahl",
+    "keys": "Zifferntasten",
+    "deleteLast": "Letzte Ziffer löschen",
+    "changeSign": "Plus oder Minus wechseln",
+    "point": "Punkt",
+    "yes": "ja",
+    "no": "nein",
+    "names": "Namen",
+    "newName": "Neuer Name",
+    "files": "Dateien",
+    "noFiles": "Dieses Projekt hat noch keine Dateien.",
+    "problems": {
+      "unreadable": "Das kann nicht gelesen werden, deshalb bleibt der letzte gute Wert.",
+      "tooSmall": "Wähle {min} oder mehr.",
+      "notMoreThan": "Wähle eine Zahl größer als {more}.",
+      "tooBig": "Wähle {max} oder weniger.",
+      "notWhole": "Wähle eine ganze Zahl.",
+      "notAllowed": "Wähle eins davon: {allowed}.",
+      "empty": "Das darf nicht leer sein."
     }
   },
+  "access": {
+    "workspace": "Blöcke",
+    "emptyWorkspace": "Blöcke, leer",
+    "stack": "Blockstapel {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "leer",
+    "yes": "ja",
+    "no": "nein",
+    "placeholder": "{name}, nicht verfügbar",
+    "hiddenBlocks": "Blöcke versteckt: {count}",
+    "insideBlock": "in {block}",
+    "insideMouth": "in {block}, {mouth}",
+    "inSlot": "in {slot} von {block}",
+    "position": "Block {position} von {count}",
+    "shapes": {
+      "command": "Befehl",
+      "holder": "Halter",
+      "start": "Starten",
+      "end": "Ende",
+      "value": "Wert, {type}",
+      "yes-no": "ja oder nein"
+    },
+    "mouthsOne": "1 Maul",
+    "mouthsMany": "Mäuler: {count}",
+    "types": {
+      "number": "Zahl",
+      "text": "Text",
+      "yes-no": "ja oder nein",
+      "anything": "alles"
+    },
+    "spots": {
+      "next": "nach {block}",
+      "aboveStack": "über {block}",
+      "newStack": "neuer Blockstapel hier"
+    },
+    "onlyChoice": "{spot}, die einzige Wahl",
+    "pickedUp": "{block} wird bewegt. Mit den Pfeiltasten wählst du einen Platz, Enter legt ab, Escape bricht ab.",
+    "nowhereToMove": "{block} kann nirgendwohin bewegt werden",
+    "moved": "{block} bewegt",
+    "notMoved": "{block} ist geblieben, wo er war",
+    "moveCancelled": "Bewegen abgebrochen",
+    "pulledOut": "{slot} herausgezogen",
+    "cantPullOut": "{slot} kann nicht herausgezogen werden",
+    "deleted": "{block} gelöscht",
+    "cut": "{block} ausgeschnitten",
+    "selectedOne": "1 Block ausgewählt",
+    "selectedMany": "Blöcke ausgewählt: {count}",
+    "selectionCleared": "Auswahl aufgehoben",
+    "selectionDeleted": "Die ausgewählten Blöcke wurden gelöscht",
+    "selectionCut": "Die ausgewählten Blöcke wurden ausgeschnitten",
+    "selectionCopied": "Die ausgewählten Blöcke wurden kopiert",
+    "selectionDuplicated": "Die ausgewählten Blöcke wurden verdoppelt",
+    "failed": "Problem in {block}: {problem}",
+    "undid": "Rückgängig gemacht: {label}",
+    "collapsed": "eingeklappt",
+    "collapsedNow": "{block} eingeklappt",
+    "expandedNow": "{block} ausgeklappt",
+    "cantCollapse": "{block} kann nicht eingeklappt werden",
+    "redid": "Wiederholt: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "Stecken. Spielen. Machen.",
+      "skipIntro": "Überspringen",
+      "anyKey": "Drück eine beliebige Taste, um loszulegen",
+      "pickerTitle": "Wer macht heute etwas?",
+      "pickerAbout": "Wähle, was du zuerst machen willst. Seine Blöcke und Werkzeuge kommen zuerst.",
+      "pickerHelp": "Du kannst das jederzeit in den Einstellungen ändern. Wähle mit den Pfeiltasten und starte mit Enter.",
+      "begin": "Starten",
+      "skipPicker": "Überspringen",
+      "home": "Startseite",
+      "homeTitle": "Willkommen zurück",
+      "closeHome": "Startseite schließen",
+      "lastProject": "Letztes Projekt",
+      "continue": "Weitermachen",
+      "savedWhen": "Gespeichert {when}",
+      "savedJustNow": "Gerade gespeichert",
+      "newProject": "Neues Projekt",
+      "newProjectAbout": "Mit einem leeren Arbeitsplatz anfangen",
+      "examples": "Beispiele",
+      "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
+      "myProjects": "Meine Projekte",
+      "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Etwas ist schiefgelaufen. Wenn das öfter passiert, lade die Seite neu.",
     "spaces": {
       "toolbar": "Symbolleiste",
+      "palettes": "Paletten",
       "workspace": "Arbeitsplatz",
+      "stage": "Bühne",
+      "tools": "Werkzeuge",
       "status": "Status"
     },
-    "undo": "Rückgängig machen",
+    "untitled": "Projekt ohne Namen",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "runControls": "Abspieltasten",
     "play": "Spielen",
     "stop": "Anhalten",
     "pause": "Pause",
+    "resume": "Weiter",
+    "step": "Schritt",
+    "normal": "Normal",
+    "slow": "Langsam",
+    "speedNow": "{slow} (gerade {speed})",
+    "noStartHint": "Füge einen Starten-Block hinzu und drück dann Spielen.",
+    "runStatus": {
+      "running": "Läuft",
+      "paused": "Pausiert",
+      "stopped": "Angehalten"
+    },
+    "saveState": {
+      "saved": "Gespeichert",
+      "saving": "Wird gespeichert…",
+      "failed": "Nicht gespeichert"
+    },
+    "seed": "Startwert {seed}",
+    "pieceFailed": "Dieser Teil funktioniert nicht mehr",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "Einstellungen",
+    "more": "Mehr",
+    "notifications": {
+      "close": "Schließen",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "Hilfe",
+      "blockHelp": "Blockhilfe",
+      "shortcuts": "Tastaturkürzel",
+      "about": "Über"
+    },
+    "blockHelp": {
+      "title": "Blockhilfe",
+      "close": "Blockhilfe schließen",
+      "search": "Einen Block finden",
+      "noMatches": "Kein Block passt zu deiner Suche."
+    },
+    "about": {
+      "title": "Über RobotBlocks Studio",
+      "close": "„Über“ schließen",
+      "name": "RobotBlocks Studio",
+      "version": "Version {version}",
+      "licenceTitle": "Lizenz",
+      "licence": "RobotBlocks Studio ist freie Software unter der GNU Affero General Public License, Version 3 oder neuer (AGPL-3.0-or-later).",
+      "licenceMeaning": "Einfach gesagt: Jeder darf es benutzen, untersuchen, weitergeben und verändern. Wer eine veränderte Kopie weitergibt oder sie online für andere laufen lässt, muss ihren Code unter derselben Lizenz teilen.",
+      "thanksTitle": "Danke",
+      "builtOn": "Gebaut auf früherer Open-Source-Arbeit: Einige Beispielprojekte, Klänge, Tabellen und Code kommen aus anderen freien Projekten. Die Datei NOTICE.md, die mit dem Code kommt, sagt, wer sie gemacht hat.",
+      "translators": "Danke an alle, die die Wörter in andere Sprachen übersetzt haben."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "close": "Einstellungen schließen",
+      "search": "Einstellungen durchsuchen",
+      "noMatches": "Keine Einstellung passt zu deiner Suche.",
+      "sections": {
+        "general": "Allgemein",
+        "look": "Aussehen und Größe",
+        "plugins": "Plugins"
+      },
+      "reset": "Auf Standard zurücksetzen",
+      "scope": {
+        "user": "Alle Projekte",
+        "project": "Dieses Projekt"
+      },
+      "range": "Von {min} bis {max}.",
+      "steps": {
+        "change": "Einstellung ändern",
+        "reset": "Einstellungen zurücksetzen"
+      },
+      "theme": {
+        "label": "Design",
+        "help": "Hell, Dunkel, Hoher Kontrast oder wie dieses Gerät. Ändert sich sofort.",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "high-contrast": "Hoher Kontrast",
+        "system": "Wie das System"
+      },
+      "language": {
+        "label": "Sprache",
+        "help": "Wörter auf den Blöcken und im Fenster."
+      },
+      "textSize": {
+        "label": "Textgröße",
+        "help": "Größe der Wörter im Fenster.",
+        "small": "Klein",
+        "normal": "Normal",
+        "large": "Groß",
+        "extra-large": "Extra groß"
+      },
+      "blockStyle": {
+        "label": "Blockstil",
+        "help": "Sanfte Farben sind ruhig, klassische Farben sind kräftig.",
+        "soft": "Sanft",
+        "classic": "Klassisch"
+      },
+      "blockSize": {
+        "label": "Blockgröße",
+        "help": "Größere Blöcke kann man leichter antippen.",
+        "normal": "Normal",
+        "large": "Groß",
+        "extra-large": "Extra groß"
+      },
+      "slowSpeed": {
+        "label": "Langsames Tempo",
+        "help": "Sekunden Wartezeit zwischen den Blöcken, wenn Langsam an ist."
+      },
+      "pluginsIntro": "Plugins fügen Blöcke und Werkzeuge hinzu. Schalte die ein, die deine Vorlage weglässt.",
+      "whatYouMake": {
+        "label": "Was du machst",
+        "help": "Welche Blöcke und Werkzeuge zuerst kommen. Wenn du es änderst, ändern sich die Plugins darunter."
+      },
+      "server": {
+        "label": "Serveradresse",
+        "help": "Ein Server auf deinem Computer kann Fragen und Planet hinzufügen. Lass das Feld leer, um allein zu arbeiten.",
+        "example": "http://localhost:8787",
+        "off": "Du arbeitest für dich allein.",
+        "connecting": "Wird verbunden…",
+        "lost": "Verbindung verloren, neuer Versuch läuft. Prüfe, ob der Server läuft.",
+        "connected": "Verbunden: Dieser Server bietet {features}.",
+        "offersNothing": "Verbunden, aber dieser Server bietet noch nichts an.",
+        "badAddress": "Das ist keine Webadresse. Sie beginnt mit http:// oder https://.",
+        "turnOn": "{plugins} einschalten",
+        "allOn": "Alles, was er anbietet, ist an"
+      },
+      "install": "App installieren",
+      "installHelp": "Leg RobotBlocks Studio auf dieses Gerät, damit es sich wie eine App öffnet, auch ohne Internet."
+    },
     "project": {
-      "newProject": "Neues Projekt",
-      "myProjects": "Meine Projekte…",
-      "shortcuts": "Tastaturkürzel"
+      "close": "Meine Projekte schließen"
+    },
+    "projectMenu": {
+      "label": "Projekt",
+      "button": "{title}, Projektmenü",
+      "close": "Projektmenü schließen",
+      "save": "Speichern",
+      "saveHelp": "Als Datei auf diesem Gerät behalten.",
+      "saveCopy": "Kopie speichern",
+      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "open": "Öffnen…",
+      "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
+      "newProject": "Neu",
+      "newProjectHelp": "Mit einem leeren Arbeitsplatz anfangen.",
+      "examples": "Beispiele…",
+      "examplesHelp": "Fertige Projekte zum Spielen und Verändern.",
+      "export": "Exportieren…",
+      "exportHelp": "Mach ein Bild, einen Klang oder eine Datei zum Teilen.",
+      "fileOf": "Eine .{extension}-Datei"
+    },
+    "examples": {
+      "title": "Beispiele",
+      "close": "Beispiele schließen",
+      "intro": "Wähle ein Beispiel, um eine Kopie davon als neues Projekt zu öffnen.",
+      "missingBlocks": "Einige seiner Blöcke gibt es in der App noch nicht",
+      "openFailed": "Dieses Beispiel konnte nicht geöffnet werden. Prüfe, ob du online bist, und versuch es noch einmal.",
+      "search": "Ein Beispiel finden",
+      "noMatches": "Kein Beispiel passt zu deiner Suche."
     },
     "shortcuts": {
       "title": "Tastaturkürzel",
+      "close": "Tastaturkürzel schließen",
+      "keys": "Tasten",
+      "action": "Macht",
+      "groups": {
+        "app": "Überall",
+        "editor": "Blöcke",
+        "moving": "Einen Block bewegen",
+        "plugins": "Aus Plugins"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Leertaste",
+          "action": "Spielen oder anhalten. Während ein Programm läuft, das Tasten liest, geht die Leertaste an das Programm: Halte es mit Escape an"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "Spielen"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "Schließen, was offen ist, oder anhalten"
+        },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "Rückgängig machen"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Umschalt+Z, Ctrl+Y",
+          "action": "Wiederholen"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "In eine Datei speichern"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Eine Datei öffnen"
+        },
+        "spaces": {
+          "keys": "F6, Umschalt+F6",
+          "action": "Zum nächsten oder vorigen Teil des Fensters gehen"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Seitenleiste verstecken oder zeigen"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Hilfe zum gewählten Block"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Nächster oder voriger Block"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "In einen Block hineingehen"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Hinaus zu dem Block gehen, der diesen hält"
+        },
+        "homeEnd": {
+          "keys": "Pos1, Ende",
+          "action": "Erster oder letzter Block des Blockstapels"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "Nächster oder voriger Blockstapel"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "Die Auswahl eines Felds öffnen oder einen Block aufnehmen"
+        },
+        "moveJustThis": {
+          "keys": "Umschalt+Enter",
+          "action": "Nur diesen Block aufnehmen, nicht die Blöcke darunter"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Diesen Blockstapel ausführen"
+        },
+        "delete": {
+          "keys": "Entf, Rücktaste",
+          "action": "Den Block löschen"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "Den Block ein- oder ausklappen"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "Den Wert eines Felds als Block herausziehen"
+        },
+        "menu": {
+          "keys": "Umschalt+F10, Menütaste",
+          "action": "Blockmenü"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Zu den Paletten gehen"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Die Paletten durchsuchen"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "Im Suchfeld: das oberste Ergebnis hinzufügen"
+        },
+        "pan": {
+          "keys": "Alt+Pfeiltasten",
+          "action": "Die Ansicht verschieben"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "Kopieren, ausschneiden, einfügen, verdoppeln"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "Vergrößern, verkleinern, zurück auf 100 %"
+        },
+        "fitAll": {
+          "keys": "Umschalt+1",
+          "action": "Alle Blöcke zeigen"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "Spielen"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Anhalten"
+        },
+        "stageSize": {
+          "keys": "Umschalt+Leertaste",
+          "action": "Die Bühne füllt den Bildschirm, oder sie geht zurück in ihr Fenster"
+        },
+        "pageUpDown": {
+          "keys": "Bild↑, Bild↓",
+          "action": "Die Ansicht nach oben oder unten verschieben"
+        },
+        "bottom": {
+          "keys": "Ende",
+          "action": "Ohne gewählten Block: ganz nach unten im Arbeitsplatz"
+        },
+        "moveStack": {
+          "keys": "Umschalt+Pfeiltasten",
+          "action": "Die gewählten Blockstapel verschieben, oder den Blockstapel des gewählten Blocks"
+        },
         "chooseSpot": {
-          "keys": "Pfeiltasten"
+          "keys": "Pfeiltasten",
+          "action": "Wählen, wohin der Block kommt"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "Dort ablegen"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Zurücklegen"
         }
       }
     },
+    "openReport": {
+      "label": "Was wir beim Öffnen geändert haben",
+      "close": "OK, schließen",
+      "fixedOne": "Wir haben 1 Problem in diesem Projekt behoben.",
+      "fixedMany": "Wir haben Probleme in diesem Projekt behoben: {count}.",
+      "needsPluginOne": "1 Block braucht das Plugin {plugin}.",
+      "needsPluginMany": "Blöcke, die das Plugin {plugin} brauchen: {count}.",
+      "notInAppOne": "1 Block ist in dieser App nicht verfügbar. Er wird als grauer Block gezeigt, und ein Blockstapel hält an, wenn er zu ihm kommt.",
+      "notInAppMany": "Blöcke, die in dieser App nicht verfügbar sind: {count}. Sie werden als graue Blöcke gezeigt, und ein Blockstapel hält an, wenn er zu einem davon kommt.",
+      "unknownOne": "1 Block ist neu für diese Version von RobotBlocks Studio und kann deshalb nicht benutzt werden.",
+      "unknownMany": "Blöcke, die neu für diese Version von RobotBlocks Studio sind und deshalb nicht benutzt werden können: {count}.",
+      "newerPlugin": "Dieses Projekt benutzt ein neueres Plugin {plugin}, deshalb können manche Blöcke noch nicht benutzt werden.",
+      "upgradeFailed": "Wir konnten die Blöcke von {plugin} nicht aktualisieren, deshalb können sie vorerst nicht benutzt werden.",
+      "missingAsset": "Die Datei {name} fehlt.",
+      "tooManyBlocks": "Nichts wurde hinzugefügt: Ein Projekt kann höchstens 50.000 Blöcke haben."
+    },
+    "stageMoveHelp": "Die Pfeiltasten verschieben die Bühne. Umschalt und Pfeiltasten ändern ihre Größe.",
+    "tools": {
+      "maximize": "Maximieren",
+      "restore": "Größe wiederherstellen",
+      "dock": "Neben den Seitenleisten andocken",
+      "undock": "Über dem Fenster schweben lassen",
+      "close": "Schließen",
+      "docked": "Angedockte Werkzeuge",
+      "moveHelp": "Alt und Pfeiltasten verschieben dieses Fenster. Alt, Umschalt und Pfeiltasten ändern seine Größe.",
+      "stopped": "Dieses Werkzeug funktioniert nicht mehr.",
+      "reopen": "Wieder öffnen",
+      "closeQuestion": "{tool} schließen, ohne Blöcke zu machen?",
+      "closeYes": "Schließen",
+      "closeNo": "Offen lassen",
+      "minimize": "Minimieren",
+      "backToWindow": "Zurück ins Fenster",
+      "minimizeStage": "Die Bühne minimieren",
+      "maximizeStage": "Die Bühne maximieren"
+    },
+    "export": {
+      "working": "{name} wird gemacht…",
+      "done": "{name} ist fertig.",
+      "failed": "{name} konnte nicht gemacht werden."
+    },
+    "toolsList": {
+      "search": "Ein Werkzeug finden",
+      "noMatches": "Kein Werkzeug passt zu deiner Suche.",
+      "moreTools": "Mehr Werkzeuge",
+      "noTools": "Es sind noch keine Werkzeuge eingeschaltet.",
+      "turnOn": "Werkzeuge einschalten"
+    },
+    "presets": {
+      "saveTitle": "Als Vorlage speichern",
+      "openTitle": "Vorlage öffnen",
+      "close": "Schließen",
+      "saveIntro": "Speichert die Plugins, die gerade an sind, und deine Einstellungen als Vorlagendatei, die du mit deiner Klasse teilen kannst. Design und Sprache wählt jeder selbst.",
+      "nameLabel": "Name der Vorlage",
+      "save": "Vorlage speichern",
+      "untitled": "Meine Vorlage",
+      "saved": "{name} ist gespeichert. Teile die Datei mit deiner Klasse.",
+      "fileLabel": "Eine Vorlagendatei wählen…",
+      "notPreset": "Das ist keine Vorlagendatei.",
+      "switchTitle": "Vorlage wechseln?",
+      "switchQuestion": "Zu {name} wechseln? Dein Projekt bleibt offen.",
+      "switchYes": "Wechseln",
+      "switchNo": "Abbrechen",
+      "saveButton": "Als Vorlage speichern…",
+      "openButton": "Vorlage öffnen…"
+    },
+    "tray": {
+      "label": "Minimierte Fenster",
+      "bringBack": "{name} zurückholen"
+    },
     "languageName": "Deutsch",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "Breite der Palettenleiste",
+    "rail": {
+      "label": "Paletten und Werkzeuge",
+      "panel": "Seitenleiste",
+      "blocks": "Blöcke",
+      "tools": "Werkzeuge",
+      "add": "Hinzufügen",
+      "addTitle": "Plugins hinzufügen",
+      "showPanel": "Seitenleiste zeigen",
+      "hidePanel": "Seitenleiste verstecken",
+      "nothingToAdd": "Jedes Plugin ist schon in deiner Auswahl"
+    },
+    "phone": {
+      "bar": "Ansichten",
+      "views": "Hauptbereich",
+      "palettes": "Paletten",
+      "blocks": "Blöcke",
+      "stage": "Bühne",
+      "tools": "Werkzeuge"
+    },
+    "pseudoReversedName": "Englisch, Wörter umgedreht (Test)",
+    "pseudoRightToLeftName": "Englisch, von rechts nach links (Test)",
+    "skipToBlocks": "Zu den Blöcken springen",
+    "skipToStage": "Zur Bühne springen",
+    "skipToRunControls": "Zu den Abspieltasten springen",
+    "spaceWithOneBlock": "{space}, 1 Block",
+    "spaceWithBlocks": "{space}, Blöcke: {count}"
   },
   "storage": {
     "myProjects": "Meine Projekte",
     "newProject": "Neues Projekt",
+    "openFile": "Eine Datei öffnen…",
+    "open": "Öffnen",
+    "rename": "Umbenennen",
     "delete": "Löschen",
     "save": "Speichern",
-    "cancel": "Stornieren"
+    "cancel": "Abbrechen",
+    "untitled": "Ohne Namen",
+    "projectName": "Projektname",
+    "noProjects": "Noch keine Projekte. Mach ein neues, um anzufangen.",
+    "deleteQuestion": "Dieses Projekt löschen? Das kann nicht rückgängig gemacht werden.",
+    "exportAll": "Alle exportieren",
+    "importBackup": "Sicherung importieren…",
+    "backupFileName": "robotblocks-sicherung.zip",
+    "downloadOldVersion": "Alte Version herunterladen",
+    "sameProject": "Dieses Projekt ist schon in Meine Projekte:",
+    "replace": "Ersetzen",
+    "keepBoth": "Beide behalten",
+    "fileType": "RobotBlocks-Projekt",
+    "openableFiles": "Dateien, die RobotBlocks öffnen kann",
+    "openFailed": "Die Datei konnte nicht geöffnet werden",
+    "saveFailed": "Die Datei konnte nicht gespeichert werden",
+    "saveFailedWords": "Dein Projekt ist noch da. Versuch es noch einmal oder speichere es woanders.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "Ersetzen oder zusammenführen?",
+      "words": "Ersetzen öffnet {title} anstelle dieses Projekts. Zusammenführen fügt seine Blöcke zu diesem Projekt hinzu; die Einstellungen dieses Projekts bleiben.",
+      "replace": "Ersetzen",
+      "merge": "Zusammenführen",
+      "mergeStep": "Ein Projekt zusammenführen"
+    },
+    "saved": "Gespeichert",
+    "saving": "Wird gespeichert…",
+    "full": "Wir konnten nicht speichern. Dein Browser hat keinen Platz mehr. Lade dein Projekt jetzt herunter.",
+    "download": "Herunterladen",
+    "openInAnotherTab": "Dieses Projekt ist in einem anderen Tab offen.",
+    "updateTitle": "Update bereit",
+    "updateReady": "Eine neue Version ist bereit. Neu laden, wenn du fertig bist?",
+    "updateNeeded": "Eine Datei, die diese Version braucht, ist weg. Lade neu, um die neue Version zu bekommen.",
+    "reload": "Neu laden",
+    "later": "Später",
+    "fileProblems": {
+      "notAProject": "Das ist kein RobotBlocks-Projekt.",
+      "damaged": "Diese Projektdatei ist beschädigt.",
+      "newerFormat": "Dieses Projekt wurde mit einem neueren RobotBlocks Studio gemacht. Lade neu, um zu aktualisieren.",
+      "badPath": "Diese Datei hat Teile an seltsamen Stellen, deshalb haben wir sie nicht geöffnet.",
+      "tooManyFiles": "Diese Datei hat zu viele Teile (mehr als 1.000).",
+      "projectTooBig": "Dieses Projekt ist zu groß zum Öffnen (über 20 MB).",
+      "assetTooBig": "Ein Klang oder Bild in dieser Datei ist zu groß (über 20 MB).",
+      "assetsTooBig": "Die Klänge und Bilder in dieser Datei sind zusammen zu groß (über 100 MB).",
+      "backupTooBig": "Diese Sicherung ist zu groß zum Öffnen (über 500 MB, oder ein Projekt über 120 MB).",
+      "tooManyBlocks": "Nichts wurde hinzugefügt: Ein Projekt kann höchstens 50.000 Blöcke haben."
+    }
   },
   "editor": {
+    "palettes": "Paletten",
+    "search": "Blöcke suchen",
+    "clearSearch": "Suche leeren",
+    "searchResults": "Suchergebnisse",
+    "expandAll": "Alle ausklappen",
+    "collapseAll": "Alle einklappen",
+    "openAllPalettes": "Alle Paletten aufklappen",
+    "closeAllPalettes": "Alle Paletten zuklappen",
+    "noResults": "Kein Block passt",
+    "yes": "ja",
+    "no": "nein",
+    "choosePicture": "Ein Bild wählen",
+    "chooseSound": "Einen Klang wählen",
+    "chooseFile": "Eine Datei wählen",
     "close": "Schließen",
+    "trash": "Papierkorb",
+    "trashEmpty": "Der Papierkorb ist leer.",
     "restore": "Wiederherstellen",
+    "restoreAll": "Alle wiederherstellen",
+    "showStack": "Den Blockstapel {stack} zeigen",
+    "emptyTrash": "Papierkorb leeren",
+    "emptyTrashAsk": "Diese Blöcke für immer löschen?",
+    "emptyTrashYes": "Ja, leeren",
+    "emptyTrashNo": "Nein, behalten",
+    "deletedJustNow": "gerade gelöscht",
+    "deletedWhen": "gelöscht {when}",
+    "moreBlocks": "+{count} mehr",
+    "deleteForever": "Für immer löschen",
+    "deleteForeverAsk": "Das für immer löschen?",
+    "deleteForeverNo": "Behalten",
+    "showAll": "Alle Blöcke zeigen",
     "zoomIn": "Vergrößern",
-    "zoomOut": "Herauszoomen",
+    "zoomOut": "Verkleinern",
+    "select": "Blöcke auswählen",
+    "blockMenu": "Blockmenü",
+    "workspaceMenu": "Menü des Arbeitsplatzes",
     "help": "Hilfe",
-    "duplicate": "Duplikat",
+    "example": {
+      "title": "Beispiel: Zieh es heraus oder tipp es an, um es hinzuzufügen",
+      "add": "Das Beispiel für {block} hinzufügen: {words}"
+    },
+    "duplicate": "Duplizieren",
+    "duplicateJustThis": "Nur diesen Block verdoppeln",
+    "takeOutJustThis": "Nur diesen Block herausnehmen",
     "copy": "Kopieren",
     "delete": "Löschen",
+    "addSlot": "{slot} hinzufügen",
+    "removeSlot": "{slot} entfernen",
     "paste": "Einfügen",
-    "undo": "Rückgängig machen"
+    "tidyUp": "Aufräumen",
+    "needsPlugin": "Dieser Block braucht das Plugin {plugin}.",
+    "belongsInside": "Das klappt am besten in einem Block {block}.",
+    "warning": "Warnung",
+    "blocksInTrashOne": "1 Block",
+    "collapse": "Einklappen",
+    "expand": "Ausklappen",
+    "expandBadge": "{hidden} ausklappen",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "Problem in {block}",
+    "showMe": "Zeig es mir",
+    "blocksInTrash": "Blöcke: {count}",
+    "steps": {
+      "add": "Block hinzufügen",
+      "move": "Blöcke bewegen",
+      "delete": "Blöcke löschen",
+      "restore": "Blöcke wiederherstellen",
+      "restoreAll": "Alle Blöcke wiederherstellen",
+      "duplicate": "Blöcke verdoppeln",
+      "paste": "Blöcke einfügen",
+      "tidy": "Aufräumen",
+      "collapse": "Blöcke einklappen",
+      "expand": "Blöcke ausklappen",
+      "setSlot": "Wert ändern"
+    },
+    "errors": {
+      "pluginBug": "In diesem Block ist etwas schiefgelaufen.",
+      "tooDeep": "Zu viele Aktionen ineinander.",
+      "tooManyThreads": "Zu viele Blockstapel laufen gleichzeitig.",
+      "missingPlugin": "Dieser Block braucht ein Plugin, das aus ist.",
+      "needsNumber": "Hier muss eine Zahl hin, aber es kam {value}.",
+      "needsText": "Hier muss Text hin, aber es kam {value}.",
+      "needsYesNo": "Hier muss ja oder nein hin, aber es kam {value}.",
+      "runningBlock": "Ein Block, der gerade läuft, kann nicht entfernt werden.",
+      "tooManyEdits": "Dieses Programm hat sich selbst zu oft verändert.",
+      "tooSmall": "{value} ist hier zu klein.",
+      "tooBig": "{value} ist hier zu groß.",
+      "needsWhole": "Hier muss eine ganze Zahl hin, aber es kam {value}.",
+      "notAllowed": "{value} gehört hier nicht zur Auswahl.",
+      "empty": "Das darf nicht leer sein."
+    },
+    "myBlocks": {
+      "title": "Meine Blöcke",
+      "saveTitle": "In Meine Blöcke speichern",
+      "nameLabel": "Name",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "needs": "braucht das Plugin {plugin}"
+    }
+  },
+  "plugins": {
+    "search": "Ein Plugin finden",
+    "noMatches": "Kein Plugin passt zu deiner Suche.",
+    "reset": "Auf die Vorlage zurücksetzen",
+    "turnAllOn": "Alle einschalten",
+    "turnAllOff": "Alle ausschalten",
+    "tagNeeds": "braucht {names}",
+    "tagNeededBy": "gebraucht von {names}",
+    "askTurnOn": "{plugin} braucht auch {names}. Die auch einschalten?",
+    "askTurnOff": "{names} brauchen {plugin}. Alle ausschalten?",
+    "placeholders": "Blöcke aus diesen Plugins werden als graue Platzhalter gezeigt, bis du sie wieder einschaltest.",
+    "turnOnTitle": "Plugins einschalten?",
+    "turnOffTitle": "Plugins ausschalten?",
+    "turnOff": "Ausschalten",
+    "cancel": "Abbrechen",
+    "offer": "Dieses Projekt benutzt {names}. Jetzt einschalten?",
+    "turnOn": "Einschalten",
+    "notNow": "Nicht jetzt",
+    "openSettings": "Einstellungen für {name}",
+    "groups": {
+      "blocks": "Blöcke",
+      "tools": "Werkzeuge",
+      "files": "Dateien",
+      "app": "Die App",
+      "other": "Sonstiges"
+    }
   }
 }

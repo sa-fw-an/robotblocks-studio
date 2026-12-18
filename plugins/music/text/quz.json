@@ -1,443 +1,840 @@
 {
-  "title": "taki",
+  "title": "Taki",
+  "description": "Notakuna, samaykuna, kunka, tempo, tupuna, kichanapaq, rawkana, volumenpas.",
+  "staffs": "Pentagramakuna",
   "palettes": {
     "rhythm": "Taki muyuchik",
     "meter": "Tupuna",
     "pitch": "Kunka",
-    "intervals": "Intervalos nisqakuna",
+    "intervals": "Intervalokuna",
     "tone": "Tono",
     "ornament": "Adorno",
     "volume": "Volumen"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "kunka",
+    "rest": "samay",
+    "note-g4": "G4 kunkayuq nota",
+    "note-hertz": "392 hertzyuq nota",
+    "note-pitch-number": "7 kunkapa yupayninwan nota",
+    "note-step": "huk pata wichaq nota",
+    "note-nth-modal-pitch": "n kaq modal kunkawan nota",
+    "note-scale-degree": "5 escala gradowan nota",
+    "note-seconds": "segundokunapi nota",
+    "whole-note": "hunt’asqa nota",
+    "half-note": "kuskan nota",
+    "quarter-note": "tawa t’aqa nota",
+    "eighth-note": "pusaq t’aqa nota",
+    "sixteenth-note": "1/16 nota",
+    "thirty-second-note": "1/32 nota",
+    "sixty-fourth-note": "1/64 nota",
+    "tuplet": "tuplet nisqa",
+    "quintuplet": "pichqayuq",
+    "septuplet": "qanchisniyuq",
+    "pitch-g4": "kunka G4",
+    "accidental": "alteración",
+    "flat": "bemol ♭",
+    "sharp": "sostenido ♯",
+    "pitch-as": "kunka t’ikraq",
+    "midi": "MIDI",
+    "octave": "pusaq pata",
+    "unison": "kikin kunka",
+    "second": "iskay kaq",
+    "third": "kimsa kaq",
+    "fourth": "tawa kaq",
+    "fifth": "pichqa kaq",
+    "sixth": "suqta kaq",
+    "seventh": "qanchis kaq",
+    "down-third": "kimsa kaq uraman",
+    "down-sixth": "suqta kaq uraman",
+    "define-mode": "modota riqsichiy"
+  },
+  "errors": {
+    "notNoteValue": "Nota valorqa huk yupay kanan, 1/4 hina, ichaqa '{value}' chayamurqan.",
+    "noteValueNotPositive": "Notapa unaynin 0 nisqamanta aswan kanan.",
+    "swingTooLong": "Swingpa sayayninqa swingasqan nota valormanta aswan pisi kanan; mana chayqa sapa iskaypa iskay kaq notanqa mana unayniyuqchu qhipan.",
+    "notPitch": "'{value}' nisqaqa manam kunkachu. Huk suti, huk pusaq patatawan churay, sol 4 utaq G4 hina.",
+    "notInstrument": "'{value}' nisqaqa manam rawkanachu.",
+    "noAction": "Manam kanchu '{name}' sutiyuq ruwayqa.",
+    "notTemperament": "'{value}' nisqaqa manam kay bloque llamk’achiyta atisqan temperamentochu. Runachasqa temperamentoqa ratiokunata necesitan, 1/1 9/8 5/4 hina, runachasqa temperamento churanapi.",
+    "notChoice": "'{value}' nisqaqa manam kay bloquepa akllanankunamantachu.",
+    "needsStage": "Kay bloqueqa Qhawana pampa yapanata munan. Allichanakunapi hap’ichiy."
+  },
   "settings": {
     "tempo": {
-      "label": "Tempo"
+      "label": "Tempo",
+      "help": "Minutupi tawa t'aqa notakuna, takiy chay tempopi tocakun, huk bloque huk tempota churanankama."
     },
     "meter": {
-      "label": "Tupuna"
+      "label": "Tupuna",
+      "help": "Hayk’a p’ullpuqiy huk tupusqata ruranku, mayqin notataq huk p’ullpuqiyta hap’in.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Kichanapaq"
+      "label": "Kichanapaq",
+      "help": "Takikuna qallarinanku kichanapaq.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
-      "label": "Tupasqa kunkakuna",
+      "label": "Modo",
+      "help": "Takikuna qallarinanku escala.",
       "major": "kuraq",
       "minor": "sullk’a",
-      "dorian": "dorian",
-      "phrygian": "frigiano nisqa",
-      "lydian": "lydian sutiyuq runa",
-      "mixolydian": "mixolidian nisqa",
-      "locrian": "locrian nisqa",
-      "ionian": "ionian nisqa",
-      "aeolian": "aeoliano nisqa",
-      "harmonic-major": "kuraq muyurichiq",
-      "natural-minor": "sullk’a kikin",
-      "harmonic-minor": "Sullk’a muyurichiq",
-      "melodic-minor": "sullk’a sumaq kunka",
-      "jazz-minor": "jazz menor",
-      "arabic": "arábica",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "kuraq armónico",
+      "natural-minor": "sullk’a natural",
+      "harmonic-minor": "sullk’a armónico",
+      "melodic-minor": "sullk’a melódico",
+      "jazz-minor": "sullk’a jazz",
+      "arabic": "árabe",
       "byzantine": "bizantino",
-      "enigmatic": "mana riqsichikuq",
+      "enigmatic": "enigmático",
       "ethiopian": "etíope",
       "geez": "geez",
       "hindu": "hindú",
       "hungarian": "húngaro",
       "maqam": "maqam",
-      "romanian-minor": "sullqa romanian",
-      "spanish-gypsy": "ispaña guitarra",
-      "octatonic": "octatónico nisqa",
-      "spanish": "ispañul",
-      "bebop": "bebop nisqa",
-      "diminished": "pisiyachiy",
-      "algerian": "alhiriyan",
-      "chromatic": "llimp’I sapa",
-      "minor-blues": "Sullqa anqaskuna",
-      "major-blues": "kuraq anqas",
-      "whole-tone": "tono completo",
-      "augmented": "yapaspa",
-      "prometheus": "prometeo nisqa",
-      "minor-pentatonic": "pentatonic minor",
-      "major-pentatonic": "pentatonic mayor",
+      "romanian-minor": "sullk’a rumano",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "pisiyachisqa",
+      "algerian": "argelino",
+      "chromatic": "llimp’i sapa",
+      "minor-blues": "sullk’a blues",
+      "major-blues": "kuraq blues",
+      "whole-tone": "hunt’a tono",
+      "augmented": "yapasqa",
+      "prometheus": "prometeo",
+      "minor-pentatonic": "sullk’a pentatonic",
+      "major-pentatonic": "kuraq pentatonic",
+      "alt-pentatonic": "huk pentatonic",
       "chinese": "chino",
       "egyptian": "egipcio",
       "hirajoshi": "hirajoshi",
       "in": "in",
-      "minyo": "casarasqa",
-      "fibonacci": "fibonacci nisqa",
-      "custom": "Runachasqa"
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "runachasqa"
     },
     "instrument": {
-      "label": "Rawkana"
+      "label": "Rawkana",
+      "help": "Notakuna waqanan rawkana, huk bloque hukta akllanankama."
+    },
+    "pitch-names": {
+      "label": "Kunkapa sutinkuna",
+      "help": "Kunkakunata rikuchiy solfègewan (do, re, mi), letrakunawan (C, D, E) utaq Inti Indiapa sutinkunawan (sa, re, ga).",
+      "solfege": "Solfège",
+      "letters": "Letrakuna",
+      "east-indian": "Inti India (sa, re, ga)"
+    },
+    "a4": {
+      "label": "A4 afinacion",
+      "help": "Chawpi C hawanpi A hayk’a hertz kasqan."
     },
     "movable-do": {
-      "label": "Movible Do"
+      "label": "Kuyuq do",
+      "help": "Hap’ichisqa kaptinqa, do kichanapaqpa ñawpaq notanmi. Wañuchisqa kaptinqa, do sapa kutim C."
     },
     "temperament": {
-      "label": "Munasqanman tikrakuq",
-      "just": "solo entonación",
-      "pythagorean": "Pitagórico nisqa",
-      "custom": "Runachasqa"
+      "label": "Temperamento",
+      "help": "Imaynatam kunkakuna afinakunku: kaqlla temperamento, utaq huk afinacion sistema.",
+      "equal": "kaqlla (12 patakuna)",
+      "just": "chiqan afinacion",
+      "pythagorean": "pitagórico",
+      "meantone": "meantone (tawa t’aqa comma, 12 patakuna)",
+      "equal-5": "kaqlla (5 patakuna)",
+      "equal-7": "kaqlla (7 patakuna)",
+      "equal-17": "kaqlla (17 patakuna)",
+      "equal-19": "kaqlla (19 patakuna)",
+      "equal-31": "kaqlla (31 patakuna)",
+      "custom": "runachasqa",
+      "meantone-third": "meantone (1/3 comma, 19 patakuna)",
+      "meantone-quarter": "meantone (1/4 comma, 21 patakuna)"
+    },
+    "custom-temperament": {
+      "label": "Runachasqa temperamento",
+      "help": "Sapa patapa ratio nisqan tiyana kunkapa hawanpi huk pusaq patapi, 1/1 nisqawan qallarispa, 1/1 9/8 5/4 4/3 3/2 5/3 15/8 hina."
+    },
+    "custom-octave": {
+      "label": "Runachasqa pusaq pata",
+      "help": "Runachasqa temperamento kutipakunan ratio, 2/1 pusaq patapaq utaq 3/1 hina. Huk temperamentokunaqa 2/1 nisqapi kutipakunku."
     }
   },
   "pitch-wheel": {
     "label": "Kunka",
-    "name": "Nombre",
+    "name": "Suti",
+    "accidental": "Sostenido utaq bemol",
     "octave": "Pusaq pata"
   },
   "note-value-wheel": {
-    "label": "Nota valorta",
-    "note": "Kunka",
+    "label": "Nota valor",
+    "note": "Nota",
+    "kind": "Puntoyuq utaq kimsayuq",
+    "plain": "ch’uya",
+    "dotted": "puntoyuq",
     "triplet": "kimsayuq"
   },
   "note": {
-    "label": "kunka",
+    "label": "nota",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "valor"
+    },
+    "help": "Ukhunpi kunkakunata kuska waqachin, kay nota valorpaq: 1/4 tawa t’aqa notam."
   },
   "rest": {
-    "label": "samay"
+    "label": "samay",
+    "help": "Huk nota ukhuman churay, chay notapa unayninpi ch’in kanaykipaq."
+  },
+  "dot": {
+    "label": "punto",
+    "slots": {
+      "dots": "puntokuna"
+    },
+    "help": "Ukhunpi notakunata kuskan unayninta aswan unayta ruran: puntoyuq 1/4 nisqa 3/8 unayta."
   },
   "tie": {
-    "label": "Watay"
+    "label": "watay",
+    "help": "Ukhunpi kaqlla kunkayuq notakunata huk unay notaman huñun."
   },
   "note-value": {
-    "label": "T’uyaq yupaynin"
+    "label": "nota valor",
+    "help": "Kay bloque ukhunpi kaq notapa valornin, 1/4 hina. Nota hawapiqa, qhipa waqasqa notapa valornin."
   },
   "set-tempo": {
+    "label": "tempo churay",
     "slots": {
-      "bpm": "minutupi p’ullpuqiy",
-      "beat-value": "p’ullpuqiypa kaqnin"
-    }
+      "bpm": "minutupi p’ullpuqiykuna",
+      "beat-value": "p’ullpuqiypa valornin"
+    },
+    "help": "Kay tortuga hayk’a utqaylla waqachisqanta churan, qatiq notanmanta."
   },
   "master-tempo": {
+    "label": "llapanpa tempon",
     "slots": {
-      "bpm": "minutupi p’ullpuqiy",
-      "beat-value": "p’ullpuqiypa kaqnin"
-    }
+      "bpm": "minutupi p’ullpuqiykuna",
+      "beat-value": "p’ullpuqiypa valornin"
+    },
+    "help": "Sapa tortuga hayk’a utqaylla waqachisqanta churan, mana kikin tempoyta churarqan chayqa."
   },
   "set-meter": {
+    "label": "tupuna churay",
     "slots": {
-      "value": "p’ullpuqiypa kaqnin"
-    }
+      "beats": "p’ullpuqiykuna",
+      "value": "p’ullpuqiypa valornin"
+    },
+    "help": "Hayk’a p’ullpuqiy huk tupusqata ruranku, mayqin notataq huk p’ullpuqiyta hap’in churan, 1/4 nisqapa 3 p’ullpuqiyninkuna hina."
   },
   "on-every-beat": {
-    "label": "en cada latodo hacer",
+    "label": "sapa p’ullpuqiypi ruway",
     "slots": {
       "action": "ruway"
-    }
+    },
+    "help": "Sapa p’ullpuqiypa qallariyninpi ruwayta purichin, kay tortuga waqachishaqtin."
   },
   "on-every-note": {
-    "label": "en cada nota hacer",
+    "label": "sapa notapi ruway",
     "slots": {
       "action": "ruway"
-    }
+    },
+    "help": "Kay tortuga waqachisqan sapa notapa qallariyninpi ruwayta purichin."
   },
   "beat-count": {
-    "label": "p’ullpuqiyta yupay"
+    "label": "p’ullpuqiyta yupay",
+    "help": "Kay tortuga kashan tupusqapa p’ullpuqiynin, 1, 2, 3 utaq 4 hina. 2 kaq p’ullpuqiypa chawpinpiqa 5/2."
   },
   "notes-played": {
-    "label": "notakuna pukllasqakuna",
+    "label": "waqachisqa notakuna",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "valor"
+    },
+    "help": "Kay valoryuq hayk’a notakunata kay tortuga kunankama waqachirqan."
   },
   "whole-notes-played": {
-    "label": "hunt’asqa nota pukllasqakuna"
+    "label": "waqachisqa hunt’a notakuna",
+    "help": "Hayk’a hunt’asqa notakunata kay tortuga kunankama waqachirqan."
+  },
+  "note-count": {
+    "label": "nota yupana",
+    "slots": {
+      "action": "ruway"
+    },
+    "help": "Hayk’a notakunata ruway waqachin, mana waqachispa yupasqa. Samarikunapas yupakunmi."
+  },
+  "note-values-sum": {
+    "label": "nota chaninkuna huñusqa",
+    "slots": {
+      "action": "ruway"
+    },
+    "help": "Hayk’a unaytaq ruwaypa notankuna hunt’a notakunapi, mana waqachispa yupasqa: 1/4 notawan 1/8 notawan 3/8 kan."
   },
   "pitch": {
     "label": "kunka",
     "slots": {
       "pitch": "kunka"
-    }
+    },
+    "help": "Huk kunkata, sol 4 hina, ukhunpi kashan notaman yapan."
   },
   "pitch-number": {
     "label": "kunkapa yupaynin",
     "slots": {
-      "number": "yupana"
-    }
+      "number": "yupay"
+    },
+    "help": "Huk kunkata yupayninwan yapan: 0 C4, 7 G4, sapa patataq huk kuskan tono."
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
-    }
+    },
+    "help": "Hertzpi qusqa kunkata, 440 hina, ukhunpi kashan notaman yapan."
+  },
+  "step-pitch": {
+    "label": "escala pata",
+    "slots": {
+      "steps": "patakuna"
+    },
+    "help": "Qhipa kunkamanta escalapa chhayna patakunapi kaq kunkata yapan: sol qhipanpi 1 la."
   },
   "sharp": {
-    "label": "allin uyarikuy ♯"
+    "label": "sostenido ♯",
+    "help": "Ukhunpi kunkakunata huk kuskan tono aswan hanaq ruran."
   },
   "flat": {
-    "label": "pampa ♭"
+    "label": "bemol ♭",
+    "help": "Ukhunpi kunkakunata huk kuskan tono aswan uraq ruran."
   },
   "current-pitch": {
-    "label": "kunan pacha tono"
+    "label": "kunan kunka",
+    "help": "Kay tortuga qhipa waqachisqan kunka."
   },
   "pitch-as": {
+    "label": "kunka hina",
     "slots": {
-      "pitch": "kunka"
+      "pitch": "kunka",
+      "as": "hina"
     },
+    "help": "Huk kunkata qun letra hina, solfège suti hina, hertz, kunkapa yupaynin, utaq huk kunkamanta willakuy hina, escala gradon utaq pentagramapi sayaynin hina.",
     "options": {
+      "letter": "letra",
+      "solfege": "solfège",
       "hertz": "hertz",
       "pitch-number": "kunkapa yupaynin",
-      "alphabet": "alfabeto nisqa",
-      "letter-class": "carta clase",
-      "pitch-class": "pitch clase",
-      "scalar-class": "clase escalar nisqa",
-      "scale-degree": "escala grado nisqa",
+      "alphabet": "alfabeto",
+      "letter-class": "letra clase",
+      "solfege-syllable": "solfège silaba",
+      "solfege-class": "solfège clase",
+      "pitch-class": "kunka clase",
+      "scalar-class": "escala clase",
+      "scale-degree": "escala grado",
       "nth-degree": "n kaq grado",
-      "staff-y": "chaypi llamkaqkuna",
-      "pitch-to-color": "pitch a color",
-      "pitch-to-shade": "pitch to shade"
+      "staff-y": "pentagrama y",
+      "pitch-to-color": "kunka llimp’iman",
+      "pitch-to-shade": "kunka llanthuman"
+    }
+  },
+  "random-solfege": {
+    "label": "solfège qunqaylla",
+    "slots": {
+      "from": "kaymanta",
+      "to": "kaykama"
+    },
+    "help": "Qunqaylla akllasqa solfège sutita qun, ñawpaq sutimanta iskay kaq sutikama. Sol manta re kamaqa qatiq pusaq pataman rin: sol, la, ti, do utaq re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
     "label": "kichananta takyachiy",
     "slots": {
       "key": "kichanapaq",
-      "mode": "Tupasqa kunkakuna"
+      "mode": "modo"
     },
+    "help": "Kichanapaqta modotawan churan, C kuraq hina. Escala patakuna intervalokunapas chayta llamk’achinku.",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "kuraq",
       "minor": "sullk’a",
-      "dorian": "dorian",
-      "phrygian": "frigiano nisqa",
-      "lydian": "lydian sutiyuq runa",
-      "mixolydian": "mixolidian nisqa",
-      "locrian": "locrian nisqa",
-      "ionian": "ionian nisqa",
-      "aeolian": "aeoliano nisqa",
-      "harmonic-major": "kuraq muyurichiq",
-      "natural-minor": "sullk’a kikin",
-      "harmonic-minor": "Sullk’a muyurichiq",
-      "melodic-minor": "sullk’a sumaq kunka",
-      "jazz-minor": "jazz menor",
-      "arabic": "arábica",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "kuraq armónico",
+      "natural-minor": "sullk’a natural",
+      "harmonic-minor": "sullk’a armónico",
+      "melodic-minor": "sullk’a melódico",
+      "jazz-minor": "sullk’a jazz",
+      "arabic": "árabe",
       "byzantine": "bizantino",
-      "enigmatic": "mana riqsichikuq",
+      "enigmatic": "enigmático",
       "ethiopian": "etíope",
       "geez": "geez",
       "hindu": "hindú",
       "hungarian": "húngaro",
       "maqam": "maqam",
-      "romanian-minor": "sullqa romanian",
-      "spanish-gypsy": "ispaña guitarra",
-      "octatonic": "octatónico nisqa",
-      "spanish": "ispañul",
-      "bebop": "bebop nisqa",
-      "diminished": "pisiyachiy",
-      "algerian": "alhiriyan",
-      "chromatic": "llimp’I sapa",
-      "minor-blues": "Sullqa anqaskuna",
-      "major-blues": "kuraq anqas",
-      "whole-tone": "tono completo",
-      "augmented": "yapaspa",
-      "prometheus": "prometeo nisqa",
-      "minor-pentatonic": "pentatonic minor",
-      "major-pentatonic": "pentatonic mayor",
+      "romanian-minor": "sullk’a rumano",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "pisiyachisqa",
+      "algerian": "argelino",
+      "chromatic": "llimp’i sapa",
+      "minor-blues": "sullk’a blues",
+      "major-blues": "kuraq blues",
+      "whole-tone": "hunt’a tono",
+      "augmented": "yapasqa",
+      "prometheus": "prometeo",
+      "minor-pentatonic": "sullk’a pentatonic",
+      "major-pentatonic": "kuraq pentatonic",
+      "alt-pentatonic": "huk pentatonic",
       "chinese": "chino",
       "egyptian": "egipcio",
       "hirajoshi": "hirajoshi",
       "in": "in",
-      "minyo": "casarasqa",
-      "fibonacci": "fibonacci nisqa",
-      "custom": "Runachasqa"
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "runachasqa"
     }
+  },
+  "movable-do": {
+    "label": "kuyuq do",
+    "slots": {
+      "on": "hap’ichisqa"
+    },
+    "help": "Hap’ichisqa kaptinqa, do kichanapaqpa ñawpaq notanmi. Wañuchisqa kaptinqa, do sapa kutim C."
+  },
+  "scalar-interval": {
+    "label": "escala intervalo",
+    "slots": {
+      "steps": "patakuna"
+    },
+    "help": "Ukhunpi sapa kunkaqa chhayna escala patakuna karupipas waqan: 4 patakuna wichayqa pichqa kaqmi."
   },
   "set-instrument": {
-    "label": "ruk’awita churana",
+    "label": "rawkana churay",
     "slots": {
       "instrument": "rawkana"
-    }
+    },
+    "help": "Ukhunpi notakunaqa kay rawkanawan waqanku."
   },
   "vibrato": {
-    "label": "khatatay",
+    "label": "vibrato",
     "slots": {
       "intensity": "kallpa",
       "rate": "utqay"
-    }
+    },
+    "help": "Ukhunpi notakunata kunkanpi hanaqman uraqman khatatachin."
+  },
+  "staccato": {
+    "label": "staccato nisqa",
+    "slots": {
+      "length": "unaynin"
+    },
+    "help": "Ukhunpi notakunata pisi unayta t’aqasqatataq ruran."
+  },
+  "slur": {
+    "label": "legato",
+    "slots": {
+      "length": "unaynin"
+    },
+    "help": "Ukhunpi notakunata llamp’ullata hukninman hukninman puririchin."
   },
   "set-volume": {
+    "label": "volumen churay",
     "slots": {
       "volume": "volumen"
-    }
+    },
+    "help": "Ukhunpi notakunaqa kay volumenpi waqanku, 0 (ch’in) manta 100 (aswan qapariq) kama."
+  },
+  "crescendo": {
+    "label": "crescendo nisqa",
+    "slots": {
+      "change": "t’ikray"
+    },
+    "help": "Ukhunpi sapa notaqa ñawpaqninmanta chhayna aswan qapariqmi. Chaymantaqa volumenqa kutinmi."
   },
   "set-master-volume": {
-    "label": "qispichiq p’ulinta takyachiy",
+    "label": "llapanpa volumenninta churay",
     "slots": {
       "volume": "volumen"
-    }
+    },
+    "help": "Sapa t’uqyaypa volumenninta churan, 0 (ch’in) manta 100 (aswan qapariq) kama."
+  },
+  "multiply-note-value": {
+    "label": "nota valorta mirachiy",
+    "slots": {
+      "factor": "mirachiq"
+    },
+    "help": "Ukhunpi sapa nota valorta kaywan mirachin: 1/2 nisqaqa 1/4 notakunata 1/8 notakunaman t’ikran."
   },
   "swing": {
+    "label": "swing nisqa",
     "slots": {
-      "value": "T’uyaq yupaynin"
-    }
+      "amount": "swingpa sayaynin",
+      "value": "nota valor"
+    },
+    "help": "Kay valoryuq sapa iskay notakunapi, ñawpaqninqa aswan unaymi, iskay kaqtaq aswan pisi, phinkiq p’ullpuqiypaq."
   },
   "tuplet": {
-    "label": "tuplet nisqa",
+    "label": "tuplet",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "valor"
+    },
+    "help": "Ukhunpi notakunata huñun, chaymanta llapanta kay huk valorman haykuchin, sapakama t’aqanta hap’ispa: kimsa 1/8 notakuna huk 1/4 nisqapi kimsayuqkunata ruranku."
   },
   "rhythm": {
     "label": "taki muyuchik",
     "slots": {
-      "count": "Yupay waqaykuna",
-      "value": "T’uyaq yupaynin"
-    }
+      "count": "notakunapa yupaynin",
+      "value": "nota valor"
+    },
+    "help": "Huk valoryuq chhayna notakunata waqachin, 1/4 nisqapa 3 notakuna hina."
+  },
+  "skip-notes": {
+    "label": "notakunata saltay",
+    "slots": {
+      "every": "hayk’a"
+    },
+    "help": "Ukhunpi sapa waqaq nota qhipanpi, chhayna notakuna ch’in kanku ichaqa pachankuta waqaychanku: 2 nisqaqa huk notata waqachin, chaymanta iskayta saltan."
   },
   "backward": {
-    "label": "Qhipaman"
+    "label": "qhipaman",
+    "help": "Ukhunpi bloquekunata uraymanta hanaqkama purichin, chhaynapi takiqa qhipaman waqan."
+  },
+  "duplicate": {
+    "label": "iskay kuti ruway",
+    "slots": {
+      "times": "kutikuna"
+    },
+    "help": "Ukhunpi sapa notata chhayna kutikunata qatinpa waqachin."
+  },
+  "note-seconds": {
+    "label": "segundokunapi nota",
+    "slots": {
+      "seconds": "segundokuna"
+    },
+    "help": "Huk nota hina, ichaqa chhayna segundokunata unan, ima tempopas kachun."
+  },
+  "wait-beats": {
+    "label": "p’ullpuqiykunata suyay",
+    "slots": {
+      "beats": "p’ullpuqiykuna"
+    },
+    "help": "Chhayna p’ullpuqiykunata suyan manaraq puririspa, takiwan kuska pachapi."
   },
   "neighbour": {
+    "label": "wasinmasi",
     "slots": {
-      "value": "T’uyaq yupaynin"
-    }
+      "steps": "patakuna",
+      "value": "nota valor"
+    },
+    "help": "Ukhunpi sapa notaqa utqaylla qayllapi kaq kunkata watukun kutimuntaq, sol la sol hina."
+  },
+  "glide": {
+    "label": "lluskhay",
+    "slots": {
+      "length": "unaynin"
+    },
+    "help": "Ukhunpi sapa notaqa ñawpaq notamanta kunkanman llamp’ullata lluskhan."
   },
   "staccato-factor": {
-    "label": "factor de staccato"
+    "label": "staccato mirachiq",
+    "help": "Kay bloque muyuriq staccatopa unayninpa 1 rakisqan: 1/32 paq 32. Legato ukhupiqa 0 manta pisim."
   },
   "slur-factor": {
-    "label": "factor de legato"
+    "label": "legato mirachiq",
+    "help": "Kay bloque muyuriq legatopa unayninpa 1 rakisqan: 1/16 paq 16. Staccato ukhupiqa 0 manta pisim."
   },
   "set-default-instrument": {
-    "label": "instrumentu ñawpaqmanta churasqa churay",
+    "label": "ñawpaqmanta rawkanata churay",
     "slots": {
       "instrument": "rawkana"
-    }
+    },
+    "help": "Kaymanta qhipaman, notakuna kay rawkanawan waqanku."
   },
   "harmonic": {
     "label": "armónico",
     "slots": {
       "harmonic": "armónico"
-    }
+    },
+    "help": "Ukhunpi sapa kunkaqa armónico nisqan hina waqan: 1 huk pusaq pata aswan hanaq, 2 huk pusaq pata huk pichqa kaqpas."
   },
   "tremolo": {
+    "label": "tremolo nisqa",
     "slots": {
+      "rate": "utqay (hertz)",
       "depth": "kallpa"
-    }
+    },
+    "help": "Ukhunpi notakunata aswan qapariq aswan ch’inpas p’ullpuqiyta ruran."
   },
   "chorus": {
+    "label": "coro",
     "slots": {
-      "delay": "qhipariy",
+      "rate": "utqay (hertz)",
+      "delay": "qhipariy (ms)",
       "depth": "kallpa"
-    }
+    },
+    "help": "Ukhunpi notakunata achka rawkanakuna kuska waqashanku hina uyarichin."
   },
   "phaser": {
+    "label": "phaser nisqa",
     "slots": {
+      "rate": "utqay (hertz)",
       "octaves": "pusaq patakuna",
-      "base": "tiyananpi sapakuti ruranan"
-    }
+      "base": "tiyana frecuencia"
+    },
+    "help": "Ukhunpi notakunaman pichaq t’uqyayta yapan."
+  },
+  "distortion": {
+    "label": "q’apchiy",
+    "slots": {
+      "amount": "hayk’a"
+    },
+    "help": "Ukhunpi notakunata qhaqha phuspu hina uyarichin."
   },
   "scale-degree": {
+    "label": "escala grado",
     "slots": {
+      "degree": "grado",
       "octave": "pusaq pata"
-    }
+    },
+    "help": "Kichanapaqpa escalanpa kay gradonpi kaq kunkata yapan: 1 grado tónica, chayrayku C kuraqpi 5 solmi."
   },
   "nth-modal-pitch": {
-    "label": "nth tono modal",
+    "label": "n kaq modo kunka",
     "slots": {
-      "number": "yupana",
+      "number": "yupay",
       "octave": "pusaq pata"
-    }
+    },
+    "help": "Kichanapaqpa modonpi chhayna notakuna wichaypi kaq kunkata yapan, tónicata 0 hina yupaspa."
   },
   "accidental": {
-    "label": "yanapaqnin",
+    "label": "alteración",
     "slots": {
-      "accidental": "yanapaqnin"
+      "accidental": "alteración"
     },
+    "help": "Ukhunpi sapa kunkata kay alteracionwan hanaqman utaq uraqman kuyuchin, sostenido bemol bloquekuna hina. Becuadroqa kunkakunata kasqanpi saqin.",
     "options": {
-      "natural": "purum ♮",
-      "sharp": "allin uyarikuy ♯",
-      "flat": "pampa ♭",
-      "double-sharp": "iskay ñañu kunka 𝄪",
-      "double-flat": "iskay t’aqlla 𝄫"
+      "natural": "becuadro ♮",
+      "sharp": "sostenido ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "iskay sostenido 𝄪",
+      "double-flat": "iskay bemol 𝄫"
     }
+  },
+  "transpose": {
+    "label": "kuskan tono t’ikray",
+    "slots": {
+      "semitones": "kuskan tonokuna"
+    },
+    "help": "Ukhunpi sapa kunkata chhayna kuskan tonokuna hanaqman kuyuchin, utaq uraqman yupay 0 manta pisi kaptin. 0.5 tawa t’aqa tonom."
+  },
+  "scalar-transpose": {
+    "label": "escala t’ikray",
+    "slots": {
+      "steps": "patakuna"
+    },
+    "help": "Ukhunpi sapa kunkata kichanapaqpa escalanpi chhayna patakuna kuyuchin: 1 nisqaqa solta laman t’ikran."
   },
   "ratio-transpose": {
-    "label": "transponer por ratio nisqa",
+    "label": "ratiowan t’ikray",
     "slots": {
-      "ratio": "rikuchiq"
-    }
+      "ratio": "ratio"
+    },
+    "help": "Ukhunpi sapa kunkapa hertznin kay ratiowan mirachin: 2 huk pusaq pata wichay, 1.5 ch’uya pichqa kaq."
   },
   "set-octave": {
+    "label": "pusaq pata churay",
     "slots": {
       "octaves": "pusaq patakuna"
-    }
+    },
+    "help": "Kay bloque qhipanpi sapa kunkaqa chhayna pusaq patakuna aswan hanaq waqan, utaq aswan uraq 0 manta pisi kaptin. 0 nisqaqa kutichin."
   },
   "invert": {
+    "label": "tikray",
     "slots": {
-      "pitch": "kunka"
+      "pitch": "kunka",
+      "style": "imayna"
     },
+    "help": "Ukhunpi sapa kunkata kay kunka muyuriqpi espejo hina tikran. Masa chaypi tikran, ch’ulla hanaqnin kuskan patapi, escalaqa escala patakunawan.",
     "options": {
       "even": "masa",
-      "odd": "sapallan",
-      "scalar": "siqay"
+      "odd": "ch’ulla",
+      "scalar": "escala"
     }
   },
   "set-pitch-number-offset": {
-    "label": "kunkapa yupayninta watapuna",
+    "label": "kunka yupaypa qallariyninta churay",
     "slots": {
       "pitch": "kunka"
-    }
+    },
+    "help": "Kaymanta qhipaman, 0 kunkapa yupaynin kay kunkam, mana C4chu."
   },
   "number-to-pitch": {
-    "label": "yupay kunkaman",
+    "label": "yupaymanta kunkaman",
     "slots": {
-      "number": "yupana"
-    }
+      "number": "yupay"
+    },
+    "help": "Huk kunkapa yupayninpaq kunka: 0 C4, 7 G4."
   },
   "number-to-octave": {
-    "label": "yupay pusaq pataman",
+    "label": "yupaymanta pusaq pataman",
     "slots": {
-      "number": "yupana"
-    }
+      "number": "yupay"
+    },
+    "help": "Huk kunkapa yupayninpaq kunkapa pusaq patan: 7 G4, chayrayku 4."
   },
   "y-to-pitch": {
-    "label": "y pitchanapaq",
+    "label": "y kunkaman",
     "slots": {
       "y": "y"
+    },
+    "help": "Pentagramapi kunka qhawana pampapi kay sayaypi: C4 0 pi, 12.5 sapanpi huk nota wichay."
+  },
+  "show-staff": {
+    "label": "pentagrama rikuchiy",
+    "slots": {
+      "staff": "pentagrama"
+    },
+    "help": "Siq’ipa qhipanpi taki pentagramata rikuchin, clavenwan, kunan kichanapaqpa armaduranwan, sapa siq’ipa ch’usaqpa nota sutinwan sayayninwanpas. C4 y 0 pi kashan, sapa pata wichaytaq 12.5.",
+    "options": {
+      "treble": "sol clave",
+      "grand": "hatun pentagrama",
+      "mezzo-soprano": "mezzosoprano",
+      "alto": "alto kunka",
+      "tenor": "tenor kunka",
+      "bass": "bajo"
     }
   },
   "pitch-to-hertz": {
+    "label": "kunka hertzman",
     "slots": {
       "pitch": "kunka"
-    }
+    },
+    "help": "Hayk’a hertzpi kay kunka waqan, kunan temperamentopi."
   },
   "delta-pitch": {
-    "label": "kunkan t’ikrasqa"
+    "label": "kunkapa t’ikrakuynin",
+    "help": "Hayk’a kuskan tonokunata qhipa kunka ñawpaqninmanta kuyurqan."
   },
   "consonant-step-up": {
-    "label": "wichay yapaykuy"
+    "label": "escala pata wichay",
+    "help": "Hayk’a kuskan tonokuna wichaypi kashan qhipa kunkamanta escalapa qatiq notankama."
   },
   "consonant-step-down": {
-    "label": "wichay uraqay"
+    "label": "escala pata uray",
+    "help": "Hayk’a kuskan tonokuna uraypi kashan qhipa kunkamanta escalapa uraynin notankama, 0 manta pisi yupay hina."
   },
   "define-mode": {
-    "label": "definir el modo",
+    "label": "modo ruway",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Ukhunpi kunkakunamanta huk modota ruran, sutinwan. Chay sutita kichananta takyachiypi llamk’achiy."
+  },
+  "semitone-interval": {
+    "label": "kuskan tono intervalo",
+    "slots": {
+      "semitones": "kuskan tonokuna"
+    },
+    "help": "Ukhunpi sapa kunkaqa chhayna kuskan tonokuna karupipas waqan: 7 pichqa kaqmi."
   },
   "ratio-interval": {
-    "label": "ratio intervalo nisqa",
+    "label": "ratio intervalo",
     "slots": {
-      "ratio": "rikuchiq"
-    }
+      "ratio": "ratio"
+    },
+    "help": "Ukhunpi sapa kunkaqa hertznin kay ratiowan mirachisqapipas waqan: 1.5 ch’uya pichqa kaqmi."
   },
   "chord": {
     "label": "tinkuq kunka",
     "slots": {
       "chord": "tinkuq kunka"
     },
+    "help": "Ukhunpi sapa kunkaqa kay tinkuq kunkapa uray notan hina waqan.",
     "options": {
+      "triad-root": "kimsa kunka (saphi churasqa)",
+      "triad-first-inversion": "kimsa kunka (1 kaq tikrasqa)",
+      "triad-second-inversion": "kimsa kunka (2 kaq tikrasqa)",
+      "seventh-root": "qanchis kaq (saphi churasqa)",
+      "seventh-first-inversion": "qanchis kaq (1 kaq tikrasqa)",
+      "seventh-second-inversion": "qanchis kaq (2 kaq tikrasqa)",
+      "seventh-third-inversion": "qanchis kaq (3 kaq tikrasqa)",
+      "ninth-root": "isqun kaq (saphi churasqa)",
+      "thirteenth-root": "chunka kimsayuq kaq (saphi churasqa)",
       "major": "kuraq",
       "minor": "sullk’a",
-      "augmented": "yapaspa",
-      "diminished": "pisiyachiy",
-      "major-seventh": "mayor 7 kaq",
-      "minor-seventh": "menor 7 kaq",
+      "augmented": "yapasqa",
+      "diminished": "pisiyachisqa",
+      "suspended-second": "warkusqa 2 kaq",
+      "suspended-fourth": "warkusqa 4 kaq",
+      "major-seventh": "kuraq 7 kaq",
+      "minor-seventh": "sullk’a 7 kaq",
       "dominant-seventh": "dominante 7 kaq",
-      "minor-major-seventh": "menor-mayor 7 kaq",
+      "minor-major-seventh": "sullk’a-kuraq 7 kaq",
+      "diminished-seventh": "pisiyachisqa 7 kaq",
       "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
     }
   },
@@ -446,121 +843,281 @@
     "slots": {
       "chord": "tinkuq kunka"
     },
+    "help": "Ukhunpi sapa notata huk kutita waqachin kay tinkuq kunkapa sapa notanpaq, hukninmanta hukninman: kuraqpi do nisqaqa do, mi, sol waqachin.",
     "options": {
+      "triad-root": "kimsa kunka (saphi churasqa)",
+      "triad-first-inversion": "kimsa kunka (1 kaq tikrasqa)",
+      "triad-second-inversion": "kimsa kunka (2 kaq tikrasqa)",
+      "seventh-root": "qanchis kaq (saphi churasqa)",
+      "seventh-first-inversion": "qanchis kaq (1 kaq tikrasqa)",
+      "seventh-second-inversion": "qanchis kaq (2 kaq tikrasqa)",
+      "seventh-third-inversion": "qanchis kaq (3 kaq tikrasqa)",
+      "ninth-root": "isqun kaq (saphi churasqa)",
+      "thirteenth-root": "chunka kimsayuq kaq (saphi churasqa)",
       "major": "kuraq",
       "minor": "sullk’a",
-      "augmented": "yapaspa",
-      "diminished": "pisiyachiy",
-      "major-seventh": "mayor 7 kaq",
-      "minor-seventh": "menor 7 kaq",
+      "augmented": "yapasqa",
+      "diminished": "pisiyachisqa",
+      "suspended-second": "warkusqa 2 kaq",
+      "suspended-fourth": "warkusqa 4 kaq",
+      "major-seventh": "kuraq 7 kaq",
+      "minor-seventh": "sullk’a 7 kaq",
       "dominant-seventh": "dominante 7 kaq",
-      "minor-major-seventh": "menor-mayor 7 kaq",
+      "minor-major-seventh": "sullk’a-kuraq 7 kaq",
+      "diminished-seventh": "pisiyachisqa 7 kaq",
       "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
     }
   },
   "doubly": {
-    "label": "iskaycha",
+    "label": "iskay kuti",
     "slots": {
-      "interval": "intervalo nisqa"
-    }
+      "interval": "intervalo"
+    },
+    "help": "Huk intervalopa sayayninta iskaychan."
   },
   "set-temperament": {
+    "label": "temperamento churay",
     "slots": {
-      "temperament": "munasqanman tikrakuq"
+      "temperament": "temperamento",
+      "base": "tiyana kunka"
     },
+    "help": "Kaymanta qhipaman, kunkakunaqa kay temperamentopi afinakunku, tiyana kunkamanta qallarispa.",
     "options": {
-      "just": "solo entonación",
-      "pythagorean": "Pitagórico nisqa",
-      "custom": "Runachasqa"
+      "equal": "kaqlla (12 patakuna)",
+      "just": "chiqan afinacion",
+      "pythagorean": "pitagórico",
+      "meantone": "meantone (tawa t’aqa comma, 12 patakuna)",
+      "equal-5": "kaqlla (5 patakuna)",
+      "equal-7": "kaqlla (7 patakuna)",
+      "equal-17": "kaqlla (17 patakuna)",
+      "equal-19": "kaqlla (19 patakuna)",
+      "equal-31": "kaqlla (31 patakuna)",
+      "custom": "runachasqa",
+      "meantone-third": "meantone (1/3 comma, 19 patakuna)",
+      "meantone-quarter": "meantone (1/4 comma, 21 patakuna)"
     }
   },
   "key": {
-    "label": "kunan kichaq"
+    "label": "kunan kichanapaq",
+    "help": "Kunan kichanapaqpa ñawpaq notan, C hina."
   },
   "current-mode": {
-    "label": "Chaynalla kunka"
+    "label": "kunan modo",
+    "help": "Kunan kichanapaqpa modon, kuraq hina."
   },
   "mode-length": {
-    "label": "Hina kay sunin"
+    "label": "modopa sunin",
+    "help": "Hayk’a notakunata kunan escala hap’in: kuraqpaq 7."
   },
   "interval-number": {
-    "label": "chawpi yupay"
+    "label": "intervalo yupay",
+    "help": "Qhipa notapa ñawpaq iskay kunkankuna hayk’a kuskan tonokuna karupi kasqanku, do sol paq 7 hina."
   },
   "current-interval": {
-    "label": "kunan pacha chawpi kaq"
+    "label": "kunan intervalo",
+    "help": "Qhipa notapa ñawpaq iskay kunkankunapa chawpinpi intervalo, P5 (hunt’asqa pichqa kaq) utaq m3 (sullk’a kimsa kaq) hina. ↓ nisqaqa iskay kaq aswan uray kasqanta niyta munan."
+  },
+  "measure-semitones": {
+    "label": "kuskan tonokuna chawpinpi",
+    "slots": {
+      "from": "kaymanta",
+      "to": "kaykama"
+    },
+    "help": "Ñawpaq kunkamanta iskay kaqkama hayk’a kuskan tonokuna kasqan."
+  },
+  "measure-scalar": {
+    "label": "escala patakuna chawpinpi",
+    "slots": {
+      "from": "kaymanta",
+      "to": "kaykama"
+    },
+    "help": "Ñawpaq kunkamanta iskay kaqkama escalapa hayk’a patankuna kasqan."
   },
   "temperament-length": {
-    "label": "temperamento nisqapa largon"
+    "label": "temperamentopa sunin",
+    "help": "Kunan temperamento huk pusaq patapi hayk’a patakunata hap’in: kaqlla temperamentopaq 12."
+  },
+  "pickup": {
+    "label": "ñawpaq notakuna",
+    "slots": {
+      "length": "unaynin"
+    },
+    "help": "Ñawpaq tupusqamanta ñawpaqta hamuq notakuna, huk 1/4 nota hina, manaraq taki 1 p’ullpuqiypi qallarishaqtin. P’ullpuqiykuna tupusqakunapas tukukusqanmanta yupakunku."
   },
   "bar-count": {
-    "label": "tupusqakunapa yupaynin"
+    "label": "tupusqakunapa yupaynin",
+    "help": "Kay tortuga kashan tupusqapa yupaynin, 1 manta. Ñawpaq notakuna kashaqtinqa 0 mi."
   },
   "on-strong-beat": {
     "label": "kallpayuq p’ullpuqiypi rurana",
     "slots": {
       "beat": "p’ullpuqiy",
-      "action": "Ruray"
-    }
+      "action": "ruway"
+    },
+    "help": "Kay tortugapa huk notan tupusqapa kay p’ullpuqiyninpi qallarishaqtin ruwayta purichin, 1 p’ullpuqiy hina. Tupusqapa tukukuyninmanta karupi p’ullpuqiy, 4/4 pi 8 hina, sapa 8 p’ullpuqiykunata niyta munan."
   },
   "on-weak-beat": {
     "label": "mana kallpayuq p’ullpuqiypi rurana",
     "slots": {
       "action": "ruway"
-    }
+    },
+    "help": "Kay tortugapa huk notan tupusqapa 1 p’ullpuqiyninmanta qhipata qallarishaqtin ruwayta purichin, ichaqa mana kallpayuq p’ullpuqiypichu. 4/4 pi, 1 3 p’ullpuqiykuna kallpayuqmi, kallpayuq p’ullpuqiypi rurana hukkunata akllanankama."
   },
   "tempo-for": {
+    "label": "tempo kaypaq",
     "slots": {
-      "bpm": "minutupi p’ullpuqiy",
-      "beat-value": "p’ullpuqiypa kaqnin"
-    }
+      "bpm": "minutupi p’ullpuqiykuna",
+      "beat-value": "p’ullpuqiypa valornin"
+    },
+    "help": "Ukhunpi notakunaqa kay tempopi waqanku. Chaymanta, kay tortugaqa ñawpaq temponman kutin."
+  },
+  "free-time": {
+    "label": "kacharisqa pacha",
+    "help": "Kaypiqa notakuna sapa kutim chiqan pachata waqaychanku, chayrayku ukhunpi bloquekunaqa imaynan kaqllata waqanku."
   },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Kunan kay tortuga hayk’a utqaylla waqachisqan, tawa t’aqa notakunapi sapa minutupi."
   },
   "beat-factor": {
-    "label": "p’ullpuqiy"
+    "label": "p’ullpuqiy mirachiq",
+    "help": "Kay bloque ukhunpi kaq nota hayk’a p’ullpuqiykunata unan: 4/4 pi 1/8 notaqa 1/2 p’ullpuqiymi. Nota hawapiqa, qhipa waqasqa nota."
   },
   "current-meter": {
-    "label": "actualita haykuchiy"
+    "label": "kunan tupuna",
+    "help": "Kay tortugapa tupunan, p’ullpuqiykuna p’ullpuqiypa kaqninwan qillqasqa: 4:4 nisqaqa 1/4 notapa 4 p’ullpuqiyninkunam."
+  },
+  "accent": {
+    "label": "kallpachay",
+    "slots": {
+      "change": "t’ikray (%)"
+    },
+    "help": "Ukhunpi notakunata kay porcientowan aswan qapariqta ruran, utaq aswan ch’inta yupay 0 manta pisi kaptin."
   },
   "set-instrument-volume": {
-    "label": "fijar volumen del sintetizador",
+    "label": "rawkanapa volumenninta churay",
     "slots": {
       "instrument": "rawkana",
       "volume": "volumen"
-    }
+    },
+    "help": "Kaymanta qhipaman, kay tortugapa notankuna kay rawkanapi kay volumenpi waqanku, 0 (ch’in) manta 100 (aswan qapariq) kama."
+  },
+  "instrument-volume-for": {
+    "label": "rawkanapa volumennin kaypaq",
+    "slots": {
+      "instrument": "rawkana",
+      "volume": "volumen"
+    },
+    "help": "Ukhunpi kay rawkanapi notakunaqa kay volumenpi waqanku, 0 (ch’in) manta 100 (aswan qapariq) kama. Chaymanta sapa volumenqa ñawpaq hinaman kutin."
+  },
+  "set-pan": {
+    "label": "paneo churay",
+    "slots": {
+      "pan": "paneo"
+    },
+    "help": "Kaymanta qhipaman, kay tortugapa notankuna lluq’imanta (-100), chawpimanta (0) utaq pañamanta (100) uyarikunku."
   },
   "volume": {
-    "label": "t’uqya kamay"
+    "label": "llapanpa volumennin",
+    "help": "Sapa t’uqyaypa volumennin, 0 manta 100 kama, qhipa llapanpa volumenninta churay saqisqan hina."
   },
   "instrument-volume": {
-    "label": "volumen del sintetizador",
+    "label": "rawkanapa volumennin",
     "slots": {
       "instrument": "rawkana"
-    }
+    },
+    "help": "Kay tortugapa notankuna kay rawkanapi waqasqanku volumen, 0 manta 100 kama."
+  },
+  "decrescendo": {
+    "label": "decrescendo nisqa",
+    "slots": {
+      "change": "t’ikray"
+    },
+    "help": "Ukhunpi sapa notaqa ñawpaqninmanta chhayna aswan ch’inmi. Chaymantaqa volumenqa kutinmi."
   },
   "semitone-neighbour": {
+    "label": "kuskan tono wasinmasi",
     "slots": {
-      "value": "tupu"
-    }
+      "steps": "kuskan tonokuna",
+      "value": "valor"
+    },
+    "help": "Ukhunpi sapa notaqa chhayna kuskan tonokuna karupi kaq kunkata watukun kutimuntaq: nota, wasinmasi, nota."
   },
   "simple-tuplet": {
+    "label": "ch’uya tuplet",
     "slots": {
-      "value": "tupu"
-    }
+      "count": "notakuna",
+      "value": "valor"
+    },
+    "help": "Sol 4 pi chhayna notakunata huk valorpa pachanpi waqachin: 1/2 nisqapi 3 kimsayuqkunata ruranku."
   },
   "scalar-delta-pitch": {
-    "label": "cambio en tono escalar"
+    "label": "kunkapa escala t’ikrakuynin",
+    "help": "Qhipa nota ñawpaqninmanta hayk’a escala patakunata kuyurqan, urayman rispaqa 0 manta pisi."
   },
   "interval-name": {
-    "label": "intervalo nisqa",
+    "label": "intervalo",
     "slots": {
-      "interval": "intervalo nisqa"
+      "interval": "intervalo"
     },
+    "help": "Sutiyuq intervalopi kuskan tonokuna, hunt’asqa pichqa kaqpaq 7 hina. Kuskan tono intervaloman utaq kuskan tono t’ikrayman k’askachiy.",
     "options": {
-      "whole-tone": "tono completo",
-      "diminished-octave": "Pisiyasqa octava",
-      "octave": "pusaq pata"
+      "perfect-1": "hunt’asqa 1",
+      "diminished-2": "pisiyachisqa 2",
+      "augmented-1": "yapasqa 1",
+      "chromatic-semitone": "llimp’i sapa kuskan tono",
+      "minor-2": "sullk’a 2",
+      "major-2": "kuraq 2",
+      "whole-tone": "hunt’a tono",
+      "diminished-3": "pisiyachisqa 3",
+      "augmented-2": "yapasqa 2",
+      "minor-3": "sullk’a 3",
+      "major-3": "kuraq 3",
+      "diminished-4": "pisiyachisqa 4",
+      "augmented-3": "yapasqa 3",
+      "perfect-4": "hunt’asqa 4",
+      "augmented-4": "yapasqa 4",
+      "diminished-5": "pisiyachisqa 5",
+      "perfect-5": "hunt’asqa 5",
+      "diminished-6": "pisiyachisqa 6",
+      "augmented-5": "yapasqa 5",
+      "minor-6": "sullk’a 6",
+      "major-6": "kuraq 6",
+      "diminished-7": "pisiyachisqa 7",
+      "augmented-6": "yapasqa 6",
+      "minor-7": "sullk’a 7",
+      "major-7": "kuraq 7",
+      "diminished-8": "pisiyachisqa 8",
+      "diminished-octave": "pisiyachisqa pusaq pata",
+      "augmented-7": "yapasqa 7",
+      "perfect-8": "hunt’asqa 8",
+      "octave": "pusaq pata",
+      "augmented-8": "yapasqa 8"
     }
+  },
+  "fixed-pitch": {
+    "label": "kunka",
+    "slots": {
+      "value": "kunka"
+    },
+    "help": "Huk kunka, sol 4 hina. Kunkata hap’iq huk t’uquman churay."
+  },
+  "fixed-note-value": {
+    "label": "nota valor",
+    "slots": {
+      "value": "nota valor"
+    },
+    "help": "Huk nota valor, tawa t’aqa notapaq 1/4 hina."
+  },
+  "fixed-instrument": {
+    "label": "rawkana",
+    "slots": {
+      "value": "rawkana"
+    },
+    "help": "Huk rawkana, piano hina."
+  },
+  "menu": {
+    "muted": "Ch’inyachiy",
+    "soloed": "Sapallan"
   }
 }

@@ -22,6 +22,7 @@ import {
   stop,
   triggerFromOutside,
 } from './live-controls';
+import type { PlayOptions } from './live-controls';
 import type { EngineParts, LiveRun } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
@@ -38,7 +39,8 @@ import type { Highlight } from './visual-queue';
 
 export type Engine = {
   status(): RunState;
-  play(seed: number): Promise<void>;
+  // Options play a throwaway project instead of the live one, and pause at blocks.
+  play(seed: number, options?: PlayOptions): Promise<void>;
   // The seed is used only when the click starts a new run.
   clickStack(top: BlockId, seed: number): Promise<void>;
   stop(): void;
@@ -74,8 +76,8 @@ function createLiveRun(parts: EngineParts): LiveRun {
   const live: LiveRun = {
     state: createEngineState({
       ...parts,
-      pauseRun: () => {
-        pause(live);
+      pauseRun: (block) => {
+        pause(live, block);
       },
       bookHighlight: (runTime, highlight) => {
         bookHighlight(live.visuals, runTime, highlight);
@@ -147,7 +149,7 @@ export function createEngine(parts: EngineParts): Engine {
   const renders: Renders = { running: undefined };
   return {
     status: () => live.status,
-    play: (seed) => play(live, seed),
+    play: (seed, options) => play(live, seed, options),
     clickStack: (top, seed) => clickStack(live, top, seed),
     stop: () => {
       stop(live);

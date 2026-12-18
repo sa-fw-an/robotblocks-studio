@@ -17,6 +17,9 @@ export default definePlugin({
     {
       name: 'wheel',
       title: 'mode-wheel.title',
+      description: 'mode-wheel.toolDescription',
+      group: 'tools.pitch',
+      color: 'music.tone',
       icon: 'wheel',
       view: ModeWheelView,
       minWidth: 320,

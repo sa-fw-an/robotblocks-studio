@@ -2,5 +2,11 @@
   "title": "صورة الكتل",
   "description": "تحفظ صورة لكتلك كملف SVG أو PNG.",
   "svgLabel": "صورة الكتل (SVG)",
-  "pngLabel": "صورة الكتل (PNG)"
+  "pngLabel": "صورة الكتل (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "حفظ صورة للكتل (SVG)"
+    }
+  }
 }

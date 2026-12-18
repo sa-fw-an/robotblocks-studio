@@ -1,5 +1,16 @@
 {
+  "title": "Mikrofon",
+  "description": "Mikrofon vasitəsilə otağın nə qədər səs-küylü olduğunu və səsin yüksəkliyini eşidən bloklar.",
+  "refused": "Mikrofon söndürülüb, ona görə səs ucalığı və səsin yüksəkliyi 0 göstərir. Onları istifadə etmək üçün brauzerdə mikrofona icazə ver.",
+  "palettes": {
+    "mic": "Mikrofon"
+  },
   "loudness": {
-    "label": "səs ucalığı"
+    "label": "guruluq",
+    "help": "Mikrofonun otağı indi nə qədər gur eşitdiyi, 0-dan 100-ə qədər. Səsləndir basılanda brauzer mikrofon üçün bir dəfə icazə istəyir."
+  },
+  "pitch-heard": {
+    "label": "eşidilən səs yüksəkliyi",
+    "help": "Mikrofonun indi eşitdiyi səs yüksəkliyi, hers (Hz) ilə. Heç nə eşitmirsə, 0."
   }
 }

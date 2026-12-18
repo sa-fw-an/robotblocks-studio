@@ -1,15 +1,35 @@
 {
-  "title": "Zift merdiveni",
+  "title": "Perde merdiveni",
+  "description": "Frekans oranlarından bir perde merdiveni kur, onu bir dizi ya da akor olarak dinle ve eylem olarak sakla.",
   "templates": {
-    "pitch-staircase": "zift merdiveni"
+    "pitch-staircase": "perde merdiveni"
   },
   "pitch-staircase": {
-    "label": "zift merdiveni"
+    "label": "perde merdiveni",
+    "help": "Perde merdiveni'ni açmak için tıkla. İçindeki her perde ya da hertz bloğu bir basamaktır; bir oran ötesine yenisini eklemek için bir basamağa tıkla."
   },
-  "playChord": "akor çal",
+  "playChord": "Akoru çal",
+  "playScale": "Yukarı ve aşağı çal",
   "ratio": "Oran",
+  "ratioTop": "Oran, üstteki sayı",
+  "ratioBottom": "Oran, alttaki sayı",
+  "over": "/",
   "undo": "Geri Al",
   "clear": "Temizle",
-  "play": "Play",
-  "actionName": "merdiven"
+  "save": "Eylem olarak kaydet",
+  "stairs": "Basamaklar",
+  "stair": "{hertz} Hz, {pitch}, oran {ratio}",
+  "addStair": "Bunun {ratio} katı olan bir basamak ekle",
+  "play": "Çal",
+  "playStair": "{pitch} çal",
+  "outOfRange": "Bu basamak, bir basamağın olabileceği 27.5 Hz ile 16744.04 Hz arasındaki frekansların dışında.",
+  "actionName": "merdiven",
+  "steps": {
+    "save": "Merdiveni eylem olarak kaydet"
+  },
+  "toolDescription": "Adım adım bir dizi kur",
+  "more": "Diğer işlemler",
+  "stop": "Durdur",
+  "status": "Basamaklar: {count}. {ratio} kat daha tiz bir basamak eklemek için bir basamağa tıkla.",
+  "made": "Perde merdiveni eylemi yapıldı. Geri Al onu kaldırır."
 }

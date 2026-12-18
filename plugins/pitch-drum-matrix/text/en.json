@@ -1,12 +1,12 @@
 {
-  "title": "Pitch-Drum Matrix",
+  "title": "Pitch-drum matrix",
   "description": "Choose the drum each pitch plays, hear it, and keep it as blocks.",
   "templates": {
     "pitch-drum-matrix": "pitch-drum matrix"
   },
   "pitch-drum-matrix": {
     "label": "pitch-drum matrix",
-    "help": "Click to open the Pitch-Drum Matrix. The pitch blocks inside are its rows and the drum blocks its columns."
+    "help": "Click to open the Pitch-drum matrix. The pitch blocks inside are its rows and the drum blocks its columns."
   },
   "play": "Play",
   "stop": "Stop",
@@ -44,5 +44,11 @@
     "cricket": "cricket",
     "dog": "dog",
     "duck": "duck"
-  }
+  },
+  "toolDescription": "Mix notes and drums on one grid",
+  "more": "More actions",
+  "emptyStatus": "Press a square to give a pitch a drum",
+  "pairStatus": "{pitch} plays {drum}",
+  "playingStatus": "Playing {pitch}",
+  "made": "Made the pitch-drum blocks. Undo takes them back."
 }

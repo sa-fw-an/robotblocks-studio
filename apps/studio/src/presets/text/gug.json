@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Ñepyrũrã",
+    "about": "Mitã michĩ ha pykue peteĩhápe g̃uarã: bloque sa’ive, votõ tuichave."
+  },
   "music": {
-    "name": "Mba'epu"
+    "name": "Mba’epu",
+    "about": "Hetave tapicha ha mbo’ehaópe g̃uarã: mba’epu, angu’atarara ha ta’ãngambyry."
   },
   "art": {
-    "name": "Temiporã"
+    "name": "Temiporã",
+    "about": "Ta’ãngambyry ha matemática g̃uarã, pu’ỹre."
+  },
+  "studio": {
+    "name": "Estudio",
+    "about": "Ojapo katupyrýpe g̃uarã: opaite plugin, tembipuru’i ha ñeguenohẽ."
+  },
+  "custom": {
+    "about": "Ojembojuruja peteĩ archivo ñembosako’igui."
   }
 }

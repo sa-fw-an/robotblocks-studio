@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Blockbild",
+  "description": "Speichert ein Bild deiner Blöcke als SVG- oder PNG-Datei.",
+  "svgLabel": "Bild der Blöcke (SVG)",
+  "pngLabel": "Bild der Blöcke (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Ein Bild der Blöcke speichern (SVG)"
+    }
+  }
+}

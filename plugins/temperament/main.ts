@@ -20,6 +20,9 @@ export default definePlugin({
     {
       name: 'tuning',
       title: 'temperament.title',
+      description: 'temperament.toolDescription',
+      group: 'tools.pitch',
+      color: 'music.tone',
       icon: 'dial',
       view: TemperamentView,
       minWidth: 320,

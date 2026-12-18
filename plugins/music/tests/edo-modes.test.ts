@@ -174,3 +174,15 @@ test('in a 7-note mode of equal-19 y-to-pitch spells the staff letter as the mod
 
   expect(runBlock(yToPitch, world, { y: 25 })).toEqual({ name: 'E', octave: 4 });
 });
+
+test('in equal-31 a mode of pitch numbers counts its own steps: scale-degree 4, step 13, is fa 4', () => {
+  const world = makeFakeWorld({ mouths: [pitchNumbers([0, 5, 10, 13, 18, 23, 28])] });
+  runBlock(setTemperament, world, { temperament: 'equal-31', base: C4 });
+  runBlock(defineMode, world, { name: 'thirty-one' });
+  runBlock(setKey, world, { key: 'C', mode: 'thirty-one' });
+
+  runBlock(scaleDegree, world, { degree: 4, octave: 4 });
+
+  expect(runBlock(modeLength, world)).toBe(7);
+  expect(playedNames(world)).toEqual(['fa 4']);
+});

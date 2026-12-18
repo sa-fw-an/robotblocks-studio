@@ -1,9 +1,9 @@
 {
-  "title": "Music Keyboard",
+  "title": "Music keyboard",
   "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
   "music-keyboard": {
     "label": "music keyboard",
-    "help": "Click to open the Music Keyboard: play notes and record them into note blocks."
+    "help": "Click to open the Music keyboard: play notes and record them into note blocks."
   },
   "play": "Play",
   "stop": "Stop",
@@ -30,5 +30,30 @@
   },
   "steps": {
     "makeNotes": "Make note blocks"
+  },
+  "toolDescription": "Play notes and keep them as blocks",
+  "more": "More actions",
+  "octave": "Octave {octave}",
+  "playing": "Playing the recorded notes",
+  "oneNote": "1 note recorded",
+  "notes": "{count} notes recorded",
+  "made": "Made the note blocks. Undo takes them back.",
+  "metronome": "Metronome",
+  "countIn": "Recording starts in {count}",
+  "add": "Add",
+  "addNoteAfter": "Add a copy of note {number} after it",
+  "addKey": {
+    "title": "Add a key",
+    "kind": "Kind of key",
+    "kinds": {
+      "pitch": "Pitch",
+      "hertz": "Hertz",
+      "drum": "Drum"
+    },
+    "pitch": "Pitch",
+    "octave": "Octave",
+    "hertz": "Hertz",
+    "drum": "Drum",
+    "add": "Add the key"
   }
 }

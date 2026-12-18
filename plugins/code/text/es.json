@@ -40,5 +40,44 @@
   "findExample": "Busca un bloque por su código",
   "noExamples": "Ningún bloque se escribe así.",
   "makeBlocksAndPlay": "Crear bloques y reproducir",
-  "nothingPlays": "Los bloques coinciden con el código, pero nada empieza al pulsar Reproducir. Agrega un bloque de inicio."
+  "toolLine": "Mira y escribe tus bloques como JavaScript",
+  "play": "Tocar",
+  "more": "Más acciones",
+  "loadExample": "Cargar un ejemplo",
+  "viewHint": "Haz clic en una línea para encontrar su bloque. Editar código cambia los bloques.",
+  "editHint": "Edita el código y pulsa Crear bloques.",
+  "console": {
+    "title": "Consola",
+    "clear": "Borrar",
+    "hide": "Ocultar la consola",
+    "show": "Mostrar la consola",
+    "resize": "Altura de la consola",
+    "empty": "Nada todavía. Pulsa Tocar para ver lo que escribe el programa.",
+    "running": "Sonando…",
+    "failed": "Línea {line}: este bloque se paró con un problema. Está marcado en rojo.",
+    "failedNoLine": "Un bloque se paró con un problema. Está marcado en rojo.",
+    "nothingPlays": "Nada empieza con Tocar. Añade un bloque Empezar.",
+    "makeFirst": "El código se lee bien. Pulsa Crear bloques para convertirlo en bloques y luego Tocar los ejecuta.",
+    "printed": "Línea {line}: {text}",
+    "noBlock": "La línea {line} todavía no tiene bloque, así que no puede pararse ahí."
+  },
+  "map": {
+    "code": "Código",
+    "title": "Mapa del código",
+    "show": "Mostrar",
+    "start": "Empezar",
+    "action": "acción {name}",
+    "missing": "No hay ninguna acción llamada {name}",
+    "dynamic": "También llama a una acción cuyo nombre se calcula mientras corre."
+  },
+  "stop": "Parar",
+  "step": "Paso",
+  "continue": "Continuar",
+  "pausedAt": "En pausa en la línea {line}. Pulsa Continuar, o Paso para ejecutar un bloque.",
+  "breakpoints": {
+    "label": "Punto de pausa en la línea {line}",
+    "atCursor": "Punto de pausa en la línea del cursor",
+    "notStatement": "La línea {line} no admite un punto de pausa: solo una línea que termina en ; o { lo admite.",
+    "nextToAnother": "La línea {line} está justo al lado de otro punto de pausa."
+  }
 }

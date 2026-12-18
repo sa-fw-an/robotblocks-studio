@@ -1,0 +1,6 @@
+{
+  "title": "WAV export",
+  "description": "Saves the sound of your program as a WAV file, made faster than it plays.",
+  "label": "WAV sound file",
+  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again."
+}

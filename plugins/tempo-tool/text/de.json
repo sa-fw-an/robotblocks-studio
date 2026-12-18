@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Metronome, mit denen du ein Tempo hörst, änderst und eintippst, und es dann als Tempo-Blöcke behältst.",
+  "templates": {
+    "tempo": "Tempo"
+  },
   "tempo": {
-    "label": "Geschwindigkeit"
+    "label": "Tempo",
+    "help": "Klicke, um das Werkzeug Tempo zu öffnen. Es zeigt ein Metronom für jeden Tempo-Block oder Haupttempo-Block darin."
+  },
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "makeBlocks": "Blöcke machen",
+  "metronome": "Metronom {number}",
+  "bpm": "Schläge pro Minute",
+  "slower": "Langsamer",
+  "faster": "Schneller",
+  "tap": "Tippen",
+  "tapAgain": "Nochmal tippen",
+  "toolLine": "Stell den Takt ein und fühl ihn",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Drück Spielen, um den Takt zu hören, oder tippe ihn ein.",
+    "playing": "Spielt. Ändere ein Tempo und hör es sofort.",
+    "made": "Die Tempo-Blöcke sind gemacht. Rückgängig nimmt sie wieder weg."
+  },
+  "names": {
+    "largo": "Largo: sehr langsam",
+    "adagio": "Adagio: langsam",
+    "andante": "Andante: gehend",
+    "moderato": "Moderato: mittel",
+    "allegro": "Allegro: schnell",
+    "presto": "Presto: sehr schnell"
+  },
+  "steps": {
+    "makeTempo": "Tempo-Blöcke machen"
   }
 }

@@ -93,3 +93,44 @@ test('/ goes to the palette search box', async () => {
 
   expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'Search blocks' }));
 });
+
+async function mountWithWorkspaceFocused(): Promise<MountedEditor> {
+  const mounted = await mountEditor(project);
+  act(() => {
+    mounted.editor.elements.workspace?.focus();
+  });
+  return mounted;
+}
+
+test('Page Down and Page Up move the view by half the workspace height', async () => {
+  const mounted = await mountWithWorkspaceFocused();
+  const before = cameraOf(mounted);
+  const user = userEvent.setup();
+
+  await user.keyboard('{PageDown}');
+  expect(cameraOf(mounted).y).toBe(before.y - 300);
+  await user.keyboard('{PageUp}');
+
+  expect(cameraOf(mounted).y).toBe(before.y);
+});
+
+test('End with no block focused puts the bottom of the lowest stack in the middle of the view', async () => {
+  const mounted = await mountWithWorkspaceFocused();
+  const stack = mounted.editor.layoutsFor(mounted.source.read())[0];
+
+  await userEvent.setup().keyboard('{End}');
+
+  const camera = cameraOf(mounted);
+  const bottom = ((stack?.y ?? 0) + (stack?.height ?? 0)) * camera.zoom + camera.y;
+  expect(bottom).toBe(300);
+});
+
+test('End on a focused block stays the block tree key, so the view does not go to the bottom', async () => {
+  const mounted = await mountWithFocus();
+  const before = cameraOf(mounted);
+
+  await userEvent.setup().keyboard('{End}');
+
+  expect(document.activeElement).toBe(findBlock('step 1'));
+  expect(cameraOf(mounted)).toEqual(before);
+});

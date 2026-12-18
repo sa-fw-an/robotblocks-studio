@@ -1,13 +1,20 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, withoutFilePickers } from './app-page';
+import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { openSettingsSection } from './settings-page';
+import { withoutFilePickers } from './open-project-page';
 import { PHONES, roundedBox, smallControls, smallTextBoxes } from './phone-page';
 
 async function renameByTitle(page: Page, from: string, to: string): Promise<void> {
-  await page.getByRole('button', { name: `Rename ${from}` }).click();
-  await page.getByRole('textbox', { name: 'Project name' }).fill(to);
+  await page.getByRole('button', { name: `${from}, project menu` }).click();
+  await page
+    .getByRole('dialog', { name: 'Project' })
+    .getByRole('textbox', { name: 'Project name' })
+    .fill(to);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.rbs-title-name')).toHaveText(to);
+  await expect(page.locator('.rbs-title-words')).toHaveText(to);
+  await expect(page.getByRole('button', { name: `${to}, project menu` })).toBeFocused();
 }
 
 async function downloadWithKeys(page: Page): Promise<{ name: string; bytes: number[] }> {
@@ -21,19 +28,19 @@ async function downloadWithKeys(page: Page): Promise<{ name: string; bytes: numb
   };
 }
 
-test('pressing the project title renames it, and My Projects shows the new name', async ({
+test('the project menu renames the project, and My Projects shows the new name', async ({
   page,
 }) => {
   await openApp(page);
 
   await renameByTitle(page, 'Untitled project', 'Rain song');
 
-  await chooseProjectAction(page, 'My projects…');
+  await chooseFromProjectMenu(page, 'Open…');
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toContainText('Rain song');
 });
 
 for (const phone of PHONES) {
-  test(`${phone.name}: renaming by the title keeps the toolbar's size and big enough controls`, async ({
+  test(`${phone.name}: the project menu keeps the toolbar's size and has big enough controls`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: phone.width, height: phone.height });
@@ -41,7 +48,7 @@ for (const phone of PHONES) {
     const toolbar = page.getByRole('banner', { name: 'Toolbar' });
     const before = await roundedBox(toolbar);
 
-    await page.getByRole('button', { name: 'Rename Untitled project' }).click();
+    await page.getByRole('button', { name: 'Untitled project, project menu' }).click();
 
     await expect(page.getByRole('textbox', { name: 'Project name' })).toBeFocused();
     expect((await roundedBox(toolbar)).height).toBe(before.height);
@@ -104,9 +111,7 @@ test('Install app shows in Settings only once the browser offers to install, and
   page,
 }) => {
   await openApp(page);
-  await chooseProjectAction(page, 'Keyboard shortcuts');
-  await page.keyboard.press('Escape');
-  const settings = page.getByRole('dialog', { name: 'Settings' });
+  const settings = await openSettingsSection(page, 'General');
   await expect(settings.getByRole('button', { name: 'Install app' })).toHaveCount(0);
 
   await page.evaluate(() => {

@@ -15,7 +15,6 @@ type Asked = {
   applied: EditStep[];
   notes: Omit<NoteBooking, 'at'>[];
   hits: Omit<HitBooking, 'at'>[];
-  announced: string[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -124,10 +123,9 @@ export async function startPhraseMaker(
     musicKey = F_MAJOR_KEY,
   }: { hasTurtle?: boolean; musicKey?: MusicKeyService } = {},
 ) {
-  const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
+  const record: Asked = { applied: [], notes: [], hits: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.announce = (words) => record.announced.push(words);
   const shown = { project };
   base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);

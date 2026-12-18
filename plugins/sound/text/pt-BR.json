@@ -1,7 +1,25 @@
 {
+  "title": "Som",
+  "description": "Instrumentos e sintetizadores, tocados na hora exata, no ritmo do programa.",
+  "hint": "Som",
+  "hints": {
+    "loading": "Carregando sons…",
+    "tapToTurnOn": "Toque para ligar o som",
+    "pausedByDevice": "O som foi pausado. Toque para ligar de novo."
+  },
   "picker": {
     "label": "Instrumento",
+    "families": "Tipo de instrumento",
     "instruments": "Instrumento"
+  },
+  "families": {
+    "keys": "teclados",
+    "bowed": "cordas friccionadas",
+    "plucked": "cordas dedilhadas",
+    "wind": "sopro",
+    "percussion": "percussão",
+    "electronic": "eletrônicos",
+    "more": "mais"
   },
   "instruments": {
     "electronic-synth": "sintetizador eletrônico",
@@ -12,31 +30,31 @@
     "viola": "viola",
     "cello": "violoncelo",
     "double-bass": "contrabaixo",
-    "guitar": "guitarra",
+    "guitar": "violão",
     "acoustic-guitar": "violão acústico",
-    "electric-guitar": "Guitarra elétrica",
+    "electric-guitar": "guitarra elétrica",
     "bass": "baixo",
     "banjo": "banjo",
     "mandolin": "bandolim",
     "sitar": "sitar",
     "koto": "koto",
-    "dulcimer": "dulcimer",
+    "dulcimer": "saltério",
     "flute": "flauta",
-    "clarinet": "Clarineta",
+    "clarinet": "clarinete",
     "saxophone": "saxofone",
     "oboe": "oboé",
     "bassoon": "fagote",
-    "trumpet": "trumpete",
+    "trumpet": "trompete",
     "trombone": "trombone",
     "tuba": "tuba",
     "xylophone": "xilofone",
     "vibraphone": "vibrafone",
-    "sine": "sino",
-    "square": "quadrado",
-    "triangle": "triângulo",
-    "sawtooth": "dente de serra",
+    "sine": "onda senoidal",
+    "square": "onda quadrada",
+    "triangle": "onda triangular",
+    "sawtooth": "onda dente de serra",
     "am": "sintetizador AM",
     "fm": "sintetizador FM",
-    "duo": "duo sintetizador"
+    "duo": "sintetizador duo"
   }
 }

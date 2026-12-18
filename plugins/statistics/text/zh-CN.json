@@ -1,1 +1,55 @@
-{}
+{
+  "title": "统计",
+  "description": "一张图表显示你的项目用了哪些积木，还有它演奏和画画的一些数字。",
+  "statistics": {
+    "label": "统计",
+    "help": "点击打开统计工具：一张显示项目所用积木的图表，还有它演奏的音符、鼓和乌龟移动的数字。"
+  },
+  "refresh": "刷新",
+  "counted": "统计已更新。",
+  "uses": "你的项目用了什么",
+  "usesCaption": "每个插件的积木",
+  "plugin": "插件",
+  "blocks": "积木数",
+  "noBlocks": "还没有积木。加一些积木，就能在这里看到它们的数量。",
+  "played": "它演奏了什么",
+  "counting": "正在静音播放项目来统计…",
+  "notes": "演奏的音符：",
+  "noNotes": "没有演奏音符",
+  "lowest": "最低的音符：",
+  "highest": "最高的音符：",
+  "noteNames": "用到的音名：",
+  "listSeparator": "、",
+  "triplets": "三连音里的音符：",
+  "quintuplets": "五连音里的音符：",
+  "drumHits": "敲鼓次数：",
+  "noDrums": "没有敲鼓",
+  "moved": "移动过的乌龟：",
+  "drew": "画过画的乌龟：",
+  "steps": "{steps} 步",
+  "noMoves": "没有乌龟移动",
+  "runLength": "运行时长：",
+  "seconds": "{seconds} 秒",
+  "endedWithError": "有一块积木出错了，所以这里可能少了项目演奏的一部分内容。",
+  "endedAtTimeLimit": "项目演奏超过 {seconds} 秒，所以只统计了开头。",
+  "endedAtBlockLimit": "项目运行的积木太多，没法跑完，所以只统计了开头。",
+  "toolLine": "你的项目用了什么、演奏了什么",
+  "total": "项目里的积木：{count}",
+  "rubric": {
+    "title": "用到的技能",
+    "caption": "每个方面用了几种积木",
+    "areas": {
+      "rhythm": "节奏",
+      "pitch": "音高",
+      "tone": "音色",
+      "mouse": "老鼠",
+      "pen": "画笔",
+      "number": "数字",
+      "flow": "流程",
+      "action": "动作",
+      "sensors": "传感器",
+      "media": "媒体",
+      "mice": "多只老鼠"
+    }
+  }
+}

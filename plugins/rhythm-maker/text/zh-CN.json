@@ -1,5 +1,53 @@
 {
+  "title": "节奏制作器",
+  "description": "可以切分成节奏的鼓尺，切好后存成鼓积木和节奏积木。",
+  "templates": {
+    "rhythm-maker": "节奏制作器"
+  },
   "rhythm-maker": {
-    "label": "节奏制作器"
-  }
+    "label": "节奏制作器",
+    "help": "点击它打开节奏制作器。里面的每个设置鼓声或设置乐器积木都会生成一把尺子，长度和它里面的节奏积木一样。"
+  },
+  "tool": {
+    "rulers": "尺子",
+    "playAll": "全部播放",
+    "stop": "停止",
+    "playRuler": "播放 {drum}",
+    "stopRuler": "停止 {drum}",
+    "saveRhythms": "保存节奏",
+    "saveDrumMachine": "保存鼓机",
+    "undo": "撤销",
+    "clear": "清除",
+    "mode": "点击一段时会",
+    "split": "拆分",
+    "join": "合并",
+    "rest": "休止",
+    "tap": "敲击",
+    "parts": "份数",
+    "cell": "{drum}，第 {number} 段，{value}",
+    "restCell": "{drum}，第 {number} 段，{value}，休止",
+    "tapNow": "现在敲这一段。",
+    "rhythmName": "节奏",
+    "drumAction": "{drum} 动作",
+    "madeRhythms": "已创建节奏动作。撤销就能还原。",
+    "madeDrumMachine": "已创建鼓机动作。撤销就能还原。",
+    "circleView": "圆圈视图",
+    "circle": "把尺子显示成圆环，从顶部开始顺时针演奏",
+    "ringOrder": "圆环从中间往外依次是：",
+    "more": "更多操作",
+    "view": "把尺子显示为",
+    "rowsView": "行",
+    "splitHint": "点击一段，把它切成 {parts} 份。",
+    "joinHint": "点击一段，把它和下一段合并。",
+    "restHint": "点击一段，把它变成休止，或者再让它发声。",
+    "tapHint": "点击一段，等数完四拍，然后在里面敲出节奏。",
+    "countIn": "正在预备数拍…",
+    "playing": "正在播放。按停止结束。",
+    "status": "段数：{pieces}，休止：{rests}。{hint}"
+  },
+  "steps": {
+    "saveRhythms": "保存节奏",
+    "saveDrumMachine": "保存鼓机"
+  },
+  "toolDescription": "敲出鼓点"
 }

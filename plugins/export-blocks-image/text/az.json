@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Blokların şəkli",
+  "description": "Bloklarının şəklini SVG və ya PNG faylı kimi saxlayır.",
+  "svgLabel": "Blokların şəkli (SVG)",
+  "pngLabel": "Blokların şəkli (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Blokların şəklini saxla (SVG)"
+    }
+  }
+}

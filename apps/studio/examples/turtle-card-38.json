@@ -8,15 +8,15 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 2 }
   ],
   "settings": {},
   "pluginData": {},
   "assets": [],
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b39", "x": 359, "y": 40 },
-    { "top": "b43", "x": 40, "y": 489 }
+    { "top": "b39", "x": 359, "y": 463 },
+    { "top": "b43", "x": 40, "y": 912 }
   ],
   "blocks": {
     "b37": { "name": "turtle.pen-up", "next": "b3" },

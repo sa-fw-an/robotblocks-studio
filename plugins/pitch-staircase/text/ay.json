@@ -1,0 +1,35 @@
+{
+  "title": "Tono escalera",
+  "description": "Frecuencia rationakat tononakan mä escalera luram, escalajam jan ukax tinkuq kunkjam ist'am, ukat mä lurawijam waqaycham.",
+  "templates": {
+    "pitch-staircase": "tono escalera"
+  },
+  "pitch-staircase": {
+    "label": "tono escalera",
+    "help": "Ch'iqt'am Tono escalera jist'arañataki. Manqhapankir sapa tono jan ukax hertz bloquex mä sartawa; mä sarta ch'iqt'am mä ratio jayan yaqha yapxatañataki."
+  },
+  "playChord": "Tinkuq kunka waqachaña",
+  "playScale": "Alaxar manqhar waqachaña",
+  "ratio": "Ratio",
+  "ratioTop": "Ratio, alaxa jakhu",
+  "ratioBottom": "Ratio, manqha jakhu",
+  "over": "/",
+  "undo": "paskay",
+  "clear": "Pichaña",
+  "save": "Lurawijam waqaychaña",
+  "stairs": "Sartanaka",
+  "stair": "{hertz} Hz, {pitch}, ratio {ratio}",
+  "addStair": "Akat {ratio} kuti mä sarta yapxataña",
+  "play": "waqachiy",
+  "playStair": "{pitch} waqachaña",
+  "outOfRange": "Uka sartax mä sartax utjkaspa uka frecuencianakat anqäxankiwa, 27.5 Hz ukat 16744.04 Hz ukakama.",
+  "actionName": "escalón",
+  "steps": {
+    "save": "Escalera lurawijam waqaychaña"
+  },
+  "toolDescription": "Mä escala sartat sartat luram",
+  "more": "Juk'amp lurawinaka",
+  "stop": "Sayachiy",
+  "status": "Sartanaka: {count}. Mä sarta ch'iqt'am {ratio} juk'amp alaxa mayamp yapxatañataki.",
+  "made": "Tono escalera lurawiw luratawa. Paskañax kutt'ayi."
+}

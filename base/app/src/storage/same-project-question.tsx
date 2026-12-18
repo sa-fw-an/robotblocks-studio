@@ -43,7 +43,7 @@ export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) 
         },
       }}
     >
-      <p>{choice.title === '' ? findText('storage.untitled') : choice.title}</p>
+      <p>{choice.title === '' ? findText('window.untitled') : choice.title}</p>
     </DialogBox>
   );
 }

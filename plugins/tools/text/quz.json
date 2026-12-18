@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Llamk’anakuna",
+  "description": "Llamk’ana bloquekuna paleta, maypichus sapa llamk’ana yapanaqa llamk’ananta kichaq bloqueta churan, llamk’anakuna listapa huñunkunapas.",
+  "palettes": {
+    "tools": "Llamk’ana bloquekuna"
+  },
+  "groups": {
+    "make": "Takita ruway",
+    "pitch": "Kunka escalakunapas",
+    "time": "Pacha",
+    "sound": "T’uqyay",
+    "check": "Rikuy qhawaypas",
+    "bring": "Imakunatapas apamuy",
+    "project": "Proyecto"
+  }
+}

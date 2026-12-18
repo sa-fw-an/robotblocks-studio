@@ -1,15 +1,68 @@
 {
+  "title": "Campionatore",
+  "description": "Carica o registra un suono, imposta l'altezza a cui è stato registrato e suonalo come uno strumento con imposta strumento.",
+  "templates": {
+    "sampler": "campionatore"
+  },
   "sampler": {
-    "label": "campionatore"
+    "label": "campionatore",
+    "help": "Clicca per aprire lo strumento Campionatore, che prepara lo strumento campione che ha dentro."
   },
   "sample-instrument": {
-    "label": "Campione",
+    "label": "campione",
     "slots": {
       "name": "nome",
       "file": "file",
-      "pitch": "pece",
+      "pitch": "altezza",
       "octave": "ottava",
       "cents": "cent"
-    }
+    },
+    "help": "Crea uno strumento con questo nome da un file audio registrato a questa altezza, per imposta strumento."
+  },
+  "tool": {
+    "title": "Campionatore",
+    "line": "Registra un suono e suonalo come note",
+    "sound": "Suono",
+    "pitch": "Registrato a",
+    "useIt": "Suonalo con imposta strumento {name}.",
+    "noFile": "Ancora nessun suono.",
+    "upload": "Carica un suono",
+    "refused": "Quel file non si può usare. Scegli un file audio di 20 MB o meno.",
+    "playSample": "Suona il suono",
+    "playPitch": "Suona l'altezza",
+    "noSampler": "Questo progetto non ha ancora un blocco campionatore.",
+    "addSampler": "Aggiungi un blocco campionatore",
+    "record": "Registra",
+    "stopRecording": "Ferma",
+    "recording": "Sto registrando… Premi Ferma per usarlo come campione.",
+    "micRefused": "Non si può usare il microfono. Permettilo nel browser, oppure carica un suono.",
+    "tuner": "Accordatore",
+    "tuneWhat": "Carica o registra un suono per accordarlo.",
+    "finding": "Sto cercando l'altezza…",
+    "noPitch": "Questo suono non ha un'altezza chiara.",
+    "heard": "Sembra {note} ({hz} Hz), a {cents} cent da {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Azzera",
+    "listen": "Accorda con il microfono",
+    "listening": "Sto ascoltando… Canta o suona una nota.",
+    "liveHeard": "Sembri {note}, a {cents} cent da {target}.",
+    "wave": "La forma d'onda del suono",
+    "made": "Blocco campionatore creato. Annulla lo toglie."
+  },
+  "edits": {
+    "addSampler": "Aggiungi un blocco campionatore",
+    "change": "Cambia il campione",
+    "chooseFile": "Scegli il suono del campione"
+  },
+  "custom-sample": {
+    "label": "campione da file audio",
+    "slots": {
+      "file": "file",
+      "pitch": "altezza",
+      "octave": "ottava"
+    },
+    "help": "Suona un file audio come uno strumento, registrato a questa altezza. Collegalo a imposta strumento."
   }
 }

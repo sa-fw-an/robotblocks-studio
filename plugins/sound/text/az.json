@@ -1,7 +1,25 @@
 {
+  "title": "Səs",
+  "description": "Proqramla ayaqlaşaraq dəqiq vaxtda çalınan musiqi alətləri və sintezatorlar.",
+  "hint": "Səs",
+  "hints": {
+    "loading": "Səslər yüklənir…",
+    "tapToTurnOn": "Səsi yandırmaq üçün toxun",
+    "pausedByDevice": "Səs dayandırıldı. Yenidən yandırmaq üçün toxun."
+  },
   "picker": {
     "label": "Musiqi aləti",
+    "families": "Musiqi alətinin növü",
     "instruments": "Musiqi aləti"
+  },
+  "families": {
+    "keys": "klavişli",
+    "bowed": "kamanlı simli",
+    "plucked": "dartımlı simli",
+    "wind": "nəfəs",
+    "percussion": "zərb",
+    "electronic": "elektron",
+    "more": "daha çox"
   },
   "instruments": {
     "electronic-synth": "elektron sintezator",
@@ -24,7 +42,7 @@
     "flute": "fleyta",
     "clarinet": "klarnet",
     "saxophone": "saksofon",
-    "oboe": "qaboy",
+    "oboe": "qoboy",
     "bassoon": "faqot",
     "trumpet": "truba",
     "trombone": "trombon",

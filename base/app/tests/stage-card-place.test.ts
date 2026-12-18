@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest';
 import {
+  cornerAfterArrow,
+  cornerPlace,
   keepInside,
+  nearestCorner,
   readStageCardMemory,
   stageCardSetting,
   storedStageCard,
@@ -53,12 +56,43 @@ test('the card is remembered per layout size, as a user setting', () => {
 });
 
 test('stored memory reads back the same', () => {
-  const memory = { mode: 'hidden' as const, place: { x: 10, y: 20, width: 300 } };
+  const memory = { mode: 'minimized' as const, corner: 'bottom-left' as const, width: 300 };
 
   expect(readStageCardMemory(storedStageCard(memory))).toEqual(memory);
 });
 
-test('broken stored memory falls back to a card in its starting place', () => {
+test('a stage hidden by an older version comes back minimized, keeping its width', () => {
+  const old = { mode: 'hidden', place: { x: 10, y: 20, width: 300 } };
+
+  expect(readStageCardMemory(old)).toEqual({ mode: 'minimized', width: 300 });
+});
+
+test('broken stored memory falls back to a window in its first corner', () => {
   expect(readStageCardMemory('nonsense')).toEqual({ mode: 'card' });
-  expect(readStageCardMemory({ mode: 'giant', place: { x: 'left' } })).toEqual({ mode: 'card' });
+  expect(readStageCardMemory({ mode: 'giant', corner: 'middle' })).toEqual({ mode: 'card' });
+});
+
+test('a window let go snaps to the corner whose quarter holds its middle', () => {
+  const size = { width: 300, height: 200 };
+
+  expect(nearestCorner({ x: 0, y: 0, ...size }, AREA)).toBe('top-left');
+  expect(nearestCorner({ x: 600, y: 10, ...size }, AREA)).toBe('top-right');
+  expect(nearestCorner({ x: 100, y: 250, ...size }, AREA)).toBe('bottom-left');
+  expect(nearestCorner({ x: 650, y: 380, ...size }, AREA)).toBe('bottom-right');
+});
+
+test('arrow keys move the window to the next corner, keeping the other half', () => {
+  expect(cornerAfterArrow('top-right', { x: -1, y: 0 })).toBe('top-left');
+  expect(cornerAfterArrow('top-right', { x: 0, y: 1 })).toBe('bottom-right');
+  expect(cornerAfterArrow('bottom-left', { x: 0, y: 1 })).toBe('bottom-left');
+});
+
+test('in a bottom corner the window keeps clear of the workspace buttons', () => {
+  expect(cornerPlace('bottom-left')).toEqual({
+    top: 'auto',
+    bottom: WORKSPACE_BUTTONS_ROOM,
+    left: 16,
+    right: 'auto',
+  });
+  expect(cornerPlace('top-right')).toEqual({ top: 16, bottom: 'auto', left: 'auto', right: 16 });
 });

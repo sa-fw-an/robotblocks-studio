@@ -176,5 +176,10 @@
   "steps": {
     "makeChords": "Crear bloques de acordes",
     "changeKey": "Cambiar la tonalidad"
-  }
+  },
+  "toolDescription": "Apila notas en acordes",
+  "more": "Más acciones",
+  "status": "{key}: {placed} de {beats} tiempos tienen un acorde",
+  "playingStatus": "Tocando el compás {bar}, tiempo {beat}",
+  "made": "Bloques de acordes creados. Deshacer los quita."
 }

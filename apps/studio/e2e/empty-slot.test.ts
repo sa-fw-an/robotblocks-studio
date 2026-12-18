@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { inWorkspace, middleOf, mouseDrag, openApp, workspace } from './app-page';
+import { openApp } from './app-page';
+import { inWorkspace, workspace } from './workspace-page';
+import { middleOf, mouseDrag } from './pointer-page';
 import { openTestProject } from './stage-page';
 
 test('a value pulled out of a slot leaves a hole, and Play turns its block red', async ({

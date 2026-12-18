@@ -8,7 +8,7 @@ type TourView =
   | { kind: 'slides'; slide: number }
   | { kind: 'pointer'; steps: readonly TourStep[]; backToSlide: number };
 
-/** The tour now. The toolbar button, Settings and the welcome open its slides; a slide's "Show me" starts pointer steps. */
+/** The tour now. The toolbar button and the welcome open its slides; a slide's "Show me" starts pointer steps. */
 export type TourState = {
   read: () => TourView;
   /** Calls `listener` after every change. Gives back a function that stops listening. */
@@ -71,7 +71,7 @@ export function startTourState(api: PluginApi): TourState {
   return tour;
 }
 
-/** Opens the tour's slides: the toolbar button, its More item and Settings › Project all do this. */
+/** Opens the tour's slides: the toolbar button and its More item both do this. */
 export function openTour(api: PluginApi): void {
   findTour(api).openSlides();
 }

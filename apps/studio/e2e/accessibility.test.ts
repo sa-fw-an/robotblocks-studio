@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, chooseTheme, openApp, paletteBlock, workspace } from './app-page';
+import { home, intro, openApp, openAppAtPicker } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { chooseTheme, openPluginsPage } from './settings-page';
+import { workspace } from './workspace-page';
+import { paletteBlock } from './palette-page';
 import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
 
@@ -19,6 +23,13 @@ type Screen = { name: string; open: (page: Page) => Promise<void> };
 const SCREENS: Screen[] = [
   { name: 'main screen with blocks', open: addRepeat },
   {
+    name: 'Home',
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Home', exact: true }).click();
+      await expect(home(page)).toBeVisible();
+    },
+  },
+  {
     name: 'settings',
     open: async (page) => {
       await page.getByRole('button', { name: 'Settings' }).click();
@@ -28,21 +39,22 @@ const SCREENS: Screen[] = [
   {
     name: 'My Projects',
     open: async (page) => {
-      await chooseProjectAction(page, 'My projects…');
+      await chooseFromProjectMenu(page, 'Open…');
       await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
     },
   },
   {
     name: 'keyboard shortcuts',
     open: async (page) => {
-      await chooseProjectAction(page, 'Keyboard shortcuts');
+      await page.getByRole('button', { name: 'Help' }).click();
+      await page.getByRole('menuitem', { name: 'Keyboard shortcuts' }).click();
       await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
     },
   },
   {
-    name: 'plugins screen with a question',
+    name: 'Settings › Plugins with a question',
     open: async (page) => {
-      await chooseProjectAction(page, 'Plugins and presets…');
+      await openPluginsPage(page);
       await page.getByRole('switch', { name: 'Sound' }).click();
       await expect(page.getByRole('alertdialog')).toBeVisible();
     },
@@ -128,3 +140,13 @@ for (const theme of THEMES) {
     });
   }
 }
+
+test(`${DONE_WHEN} (the intro and the preset picker of a first visit)`, async ({ page }) => {
+  await page.goto('/');
+  await expect(intro(page)).toBeVisible();
+  expect(await seriousFailures(page)).toEqual([]);
+
+  await openAppAtPicker(page);
+
+  expect(await seriousFailures(page)).toEqual([]);
+});

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { choosePiecesToMove } from '../src/window/toolbar-fit';
 import type { ToolbarPieceRoom, ToolbarRoom } from '../src/window/toolbar-fit';
 
-// A toolbar with no gaps, a 100 px title, a 100 px run tray and a 50 px settings button: 250 px that never move.
+// A toolbar with no gaps, a 100 px title, 100 px of run buttons and a 50 px settings button: 250 px that never move.
 function toolbar(room: number, changes: Partial<ToolbarRoom> = {}): ToolbarRoom {
   return {
     room,
@@ -40,20 +40,20 @@ test('every plugin piece moves when even one does not fit, and the base items st
   expect(choosePiecesToMove(toolbar(100), PIECES)).toEqual(['sea.harbour', 'sea.net', 'sea.boat']);
 });
 
-test('gaps between items and around the run tray count', () => {
+test('gaps between items and around the run buttons count', () => {
   // All shown: 100 px start, 215 px end and the tray with two 10 px gaps make 435 px.
   const withGaps = toolbar(430, { sideGap: 10, itemGap: 5 });
 
   expect(choosePiecesToMove(withGaps, PIECES)).toEqual(['sea.harbour']);
 });
 
-test('with the run tray in the middle, both sides get the room of the fuller one', () => {
+test('with the run buttons in the middle, both sides get the room of the fuller one', () => {
   // The end side is 200 px, so the start side gets 200 px too: 500 px in all with the tray.
   const centered = toolbar(390, { isRunCentered: true });
 
   expect(choosePiecesToMove(centered, PIECES)).toEqual(['sea.harbour', 'sea.net']);
 });
 
-test('on an upright phone the run tray has its own row, so its width is left out', () => {
+test('on an upright phone the run buttons have their own row, so their width is left out', () => {
   expect(choosePiecesToMove(toolbar(300, { run: 0 }), PIECES)).toEqual([]);
 });

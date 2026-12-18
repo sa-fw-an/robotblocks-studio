@@ -1,6 +1,20 @@
 {
-  "title": "Cámara rehegua",
+  "title": "Cámara",
+  "description": "Bloque ojagarráva ta’ãnga cámara-gui ohechauka hag̃ua ñehechaukahápe. Video opyta ko mba’e’okápe.",
+  "refused": "Cámara ogue hína, upévare cámara ta’ãnga nandi. Emoneĩ cámara navegador-pe reipuru hag̃ua.",
   "palettes": {
-    "camera": "Cámara rehegua"
+    "camera": "Cámara"
+  },
+  "camera": {
+    "label": "cámara",
+    "help": "Peteĩ ta’ãnga cámara ohecháva ko’ág̃a, bloque ehechauka ha avatar g̃uarã. Navegador ojerure peteĩ jey cámara remboguejy jave Embopu."
+  },
+  "video": {
+    "label": "video",
+    "help": "Peteĩ ta’ãnga pyahu cámara-gui omba’apo jave. Ehechauka tapiã guarã ryepýpe rehecha hag̃ua video omýiva."
+  },
+  "stop-camera": {
+    "label": "ejoko cámara",
+    "help": "Oheja cámara, upévare hesape ogue. Joko ojapo avei kóva."
   }
 }

@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Esportazione MIDI",
+  "description": "Salva le note che il tuo programma suona come file MIDI, per altri programmi musicali.",
+  "label": "File MIDI",
+  "nothingToSave": "Questo progetto non suona ancora niente, quindi non c'è niente da salvare. Aggiungi una nota o un tamburo, poi esporta di nuovo."
+}

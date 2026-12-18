@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { LiveScore } from '../live-score';
 import { musicEndX } from '../timeline';
@@ -81,6 +81,14 @@ function isEmptyScore(score: LiveScore): boolean {
   return score.threads.every((thread) => thread.notes.length + thread.moves.length === 0);
 }
 
+// Play comes first, as in every tool that plays: the score fills in as the program runs.
+function PlayAction({ api }: { api: PluginApi }): ReactNode {
+  const play = () => void api.tools.play();
+  return (
+    <ToolActions main={{ name: 'play', label: api.text.find('play'), icon: 'play', act: play }} />
+  );
+}
+
 /** The Live score: what the program plays and draws, as sheet music, while it runs. */
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
@@ -92,31 +100,34 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
   // Condensed is a view only, so its notes have no buttons.
   const canAct = view.isEditing && !view.isCondensed && picked !== null;
   return (
-    <div className="live-score rbs-tool-stack">
-      <Toolbar
-        api={api}
-        playhead={playhead}
-        zoom={zoom}
-        view={view}
-        noteActions={canAct && <NoteActions api={api} picked={picked} say={setStatus} />}
-      />
-      {isEmptyScore(liveScore.score) && (
-        <p className="live-score-empty">{api.text.find('empty')}</p>
-      )}
-      <ScoreArea
-        api={api}
-        playhead={playhead}
-        zoom={drawnScale(zoom.level)}
-        isPianoRoll={view.isPianoRoll}
-        isEditing={view.isEditing}
-        isCondensed={view.isCondensed}
-        liveScore={liveScore}
-        say={setStatus}
-        onPick={setPicked}
-      />
-      <p role="status" className="live-score-status">
-        {status}
-      </p>
+    <div className="live-score rbs-tool-recipe">
+      <div className="live-score-bar">
+        <PlayAction api={api} />
+        <Toolbar
+          api={api}
+          playhead={playhead}
+          zoom={zoom}
+          view={view}
+          noteActions={canAct && <NoteActions api={api} picked={picked} say={setStatus} />}
+        />
+      </div>
+      <div className="rbs-tool-recipe-body live-score-body">
+        {isEmptyScore(liveScore.score) && (
+          <p className="live-score-empty">{api.text.find('empty')}</p>
+        )}
+        <ScoreArea
+          api={api}
+          playhead={playhead}
+          zoom={drawnScale(zoom.level)}
+          isPianoRoll={view.isPianoRoll}
+          isEditing={view.isEditing}
+          isCondensed={view.isCondensed}
+          liveScore={liveScore}
+          say={setStatus}
+          onPick={setPicked}
+        />
+      </div>
+      <ToolStatusLine words={status} />
     </div>
   );
 }

@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { SHIPPED_PRESETS, choosePalette, openApp, paletteBlocks, pickPreset } from './app-page';
+import { SHIPPED_PRESETS, answerPicker, home, openAppAtPicker, presetPicker } from './app-page';
+import { choosePalette, paletteBlocks } from './palette-page';
+import { openPluginsPage } from './settings-page';
 import { listPaletteOverflows } from './label-fit';
 
 type PresetLook = { flowBlocks: number; textPixels: number };
 
-// Opens the app fresh, picks a preset in the welcome, and reads what the palette and the page show.
+// Opens the app fresh, picks a preset in the picker, and reads what the palette and the page show.
 async function lookWithPreset(page: Page, preset: string): Promise<PresetLook> {
-  await openApp(page);
-  await pickPreset(page, preset);
+  await openAppAtPicker(page);
+  await answerPicker(page, preset);
   await choosePalette(page, 'Flow');
   const textPixels = await page.evaluate(() =>
     Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -60,4 +62,41 @@ test('no palette block label runs past its block or under its slot, in any prese
     await lookWithPreset(page, preset);
     expect(await listPaletteOverflows(page), preset).toEqual([]);
   }
+});
+
+test('the picker shows once: a later visit opens at Home, with the chosen preset', async ({
+  page,
+}) => {
+  await openAppAtPicker(page);
+  await answerPicker(page, 'Art');
+
+  await page.reload();
+
+  await expect(home(page)).toBeVisible();
+  await expect(presetPicker(page)).toHaveCount(0);
+});
+
+test('the picker moves with the arrow keys and starts with Enter', async ({ page }) => {
+  await openAppAtPicker(page);
+  const picker = presetPicker(page);
+  await expect(picker.getByRole('radio', { name: 'Studio', exact: true })).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  await expect(picker.getByRole('radio', { name: 'Starter', exact: true })).toBeChecked();
+  await page.keyboard.press('Enter');
+
+  await expect(picker).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toBeVisible();
+});
+
+test('the picker shows Studio picked, and Skip gives Studio', async ({ page }) => {
+  await openAppAtPicker(page);
+  await expect(
+    presetPicker(page).getByRole('radio', { name: 'Studio', exact: true }),
+  ).toBeChecked();
+
+  await answerPicker(page, 'Skip');
+
+  const screen = await openPluginsPage(page);
+  await expect(screen.getByRole('radio', { name: /^Studio/ })).toBeChecked();
 });

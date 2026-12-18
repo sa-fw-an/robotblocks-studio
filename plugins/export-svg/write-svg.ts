@@ -71,13 +71,17 @@ function writeDrawing(drawing: StageDrawing, middle: StagePoint, toCss: ColorToC
   }
 }
 
-/** Writes the stage's picture as an SVG file: the background, then every line, fill and text, as vectors. */
-export function writeSvg(picture: StageEndPicture, toCss: ColorToCss): string {
+/** Writes the stage's picture as an SVG file: the background, unless left out for a clear one, then every line, fill and text, as vectors. */
+export function writeSvg(
+  picture: StageEndPicture,
+  toCss: ColorToCss,
+  hasBackground = true,
+): string {
   const size = `width="${STAGE_WIDTH}" height="${STAGE_HEIGHT}"`;
   const viewBox = `viewBox="0 0 ${STAGE_WIDTH} ${STAGE_HEIGHT}"`;
   const lines = [
     `<svg xmlns="http://www.w3.org/2000/svg" ${size} ${viewBox}>`,
-    `<rect ${size} fill="${toCss(picture.background)}"/>`,
+    hasBackground ? `<rect ${size} fill="${toCss(picture.background)}"/>` : '',
     ...picture.drawings.map((drawing) => writeDrawing(drawing, picture.middle, toCss)),
     '</svg>',
   ];

@@ -1,5 +1,12 @@
 {
   "title": "MusicXML export",
   "description": "Saves the music a project plays as MusicXML, which notation programs like MuseScore open as sheet music.",
-  "label": "MusicXML sheet music"
+  "label": "MusicXML sheet music",
+  "save-musicxml": {
+    "label": "save as MusicXML",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Saves the music this run has played so far as a MusicXML file."
+  }
 }

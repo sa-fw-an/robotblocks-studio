@@ -4,6 +4,7 @@ import { emptyTrash, makeTrash, putInTrash, takeOutOfTrash } from '../src/editor
 import type { Trash, TrashItem } from '../src/editor/trash';
 import { readKeptTrash } from '../src/editor/trash-keeping';
 import { startStorage } from './storage-base';
+import { addSwim } from './test-base';
 
 function trashItem(top: string): TrashItem {
   return { text: '{}', top, blockName: 'sea.swim', count: 1, at: { x: 10, y: 20 }, deletedAt: 5 };
@@ -60,6 +61,7 @@ test('each project keeps its own trash', async () => {
   const started = await startWithTrash();
   const firstId = started.program.read().id;
   putInTrash(started.trash, trashItem('b1'));
+  started.program.apply(addSwim('b2'));
 
   await started.storage.newProject();
   await loaded(started.trash);

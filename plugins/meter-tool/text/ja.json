@@ -1,5 +1,36 @@
 {
+  "title": "拍子",
+  "description": "1 小節の拍の数と、どの拍を強くするかをえらんで、聞いて、ブロックとして取っておけます。",
+  "templates": {
+    "meter": "拍子"
+  },
   "meter": {
-    "label": "拍子"
+    "label": "拍子",
+    "help": "クリックすると拍子のツールが開きます。中に「拍子をせってい」ブロックを入れると、その拍子から始まります。"
+  },
+  "play": "実行",
+  "stop": "停止",
+  "makeBlocks": "ブロックを作る",
+  "beats": "1 小節の拍の数",
+  "beatValue": "１拍の長さ",
+  "beatValueTop": "１拍の長さ、上の数",
+  "beatValueBottom": "１拍の長さ、下の数",
+  "over": "/",
+  "hint": "拍をおすと、強い拍か弱い拍に変わります。強い拍は高い音で鳴ります。",
+  "strongBeats": "強い拍",
+  "beat": "{number} 拍目",
+  "toolLine": "1 小節の拍をえらぶ",
+  "commonBeatValues": "よく使う１拍の長さ",
+  "strong": "強",
+  "weak": "弱",
+  "status": {
+    "strong": "{sign}：強い拍 {beats}",
+    "noStrong": "{sign}：強い拍なし",
+    "made": "拍子のブロックを作りました。「１つもどす」で取り消せます。"
+  },
+  "more": "ほかの操作",
+  "reset": "ツールブロックの拍子にもどす",
+  "steps": {
+    "makeMeter": "拍子のブロックを作る"
   }
 }

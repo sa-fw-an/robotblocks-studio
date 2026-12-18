@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Estatísticas",
+  "description": "Um gráfico de quais blocos o seu projeto usa e números sobre o que ele toca e desenha.",
+  "statistics": {
+    "label": "estatísticas",
+    "help": "Clique para abrir a ferramenta Estatísticas: um gráfico dos blocos que o seu projeto usa e números sobre as notas, as baterias e os movimentos de tartaruga que ele toca."
+  },
+  "refresh": "Atualizar",
+  "counted": "Estatísticas atualizadas.",
+  "uses": "O que o seu projeto usa",
+  "usesCaption": "Blocos de cada plugin",
+  "plugin": "Plugin",
+  "blocks": "Blocos",
+  "noBlocks": "Nenhum bloco ainda. Coloque alguns blocos para ver a contagem aqui.",
+  "played": "O que ele tocou",
+  "counting": "Tocando o projeto em silêncio para contar…",
+  "notes": "Notas tocadas:",
+  "noNotes": "Nenhuma nota tocada",
+  "lowest": "Nota mais grave:",
+  "highest": "Nota mais aguda:",
+  "noteNames": "Nomes de notas usados:",
+  "listSeparator": ", ",
+  "triplets": "Notas em tercinas:",
+  "quintuplets": "Notas em quintinas:",
+  "drumHits": "Batidas de bateria:",
+  "noDrums": "Nenhuma batida de bateria",
+  "moved": "As tartarugas andaram:",
+  "drew": "As tartarugas desenharam:",
+  "steps": "Passos: {steps}",
+  "noMoves": "Nenhum movimento de tartaruga",
+  "runLength": "Duração da execução:",
+  "seconds": "Segundos: {seconds}",
+  "endedWithError": "Um bloco deu erro, então pode faltar aqui uma parte do que o projeto toca.",
+  "endedAtTimeLimit": "O projeto toca por mais de {seconds} segundos, então só o começo foi contado.",
+  "endedAtBlockLimit": "O projeto executa blocos demais para terminar, então só o começo foi contado.",
+  "toolLine": "O que o seu projeto usa e toca",
+  "total": "Blocos no projeto: {count}",
+  "rubric": {
+    "title": "Habilidades usadas",
+    "caption": "Quantos tipos de bloco de cada área",
+    "areas": {
+      "rhythm": "Ritmo",
+      "pitch": "Altura",
+      "tone": "Tom",
+      "mouse": "Rato",
+      "pen": "Caneta",
+      "number": "Número",
+      "flow": "Fluxo",
+      "action": "Ação",
+      "sensors": "Sensores",
+      "media": "Mídia",
+      "mice": "Ratos"
+    }
+  }
+}

@@ -1,70 +1,118 @@
 {
+  "title": "드럼",
+  "description": "음표와 박자를 맞춰 연주하는 드럼과 효과음이에요.",
   "palettes": {
-    "drum": "북"
+    "drum": "드럼"
+  },
+  "templates": {
+    "set-drum": "드럼 정하기",
+    "note-drum": "드럼 음표",
+    "map-pitch-to-drum": "음높이를 드럼으로 바꾸기"
+  },
+  "errors": {
+    "unknownDrum": "'{name}'(이)라는 드럼, 효과음, 소음은 없어요."
+  },
+  "picker": {
+    "drums": "드럼",
+    "bells": "종",
+    "effects": "효과음",
+    "animals": "동물",
+    "families": "소리 종류",
+    "sounds": "소리"
   },
   "sounds": {
     "kick": "킥 드럼",
+    "heavy-kick": "묵직한 킥 드럼",
     "snare": "스네어 드럼",
-    "tom": "비어 있음 비어 있음",
+    "hard-snare": "강한 스네어 드럼",
+    "soft-snare": "부드러운 스네어 드럼",
+    "snare-roll": "스네어 롤",
+    "tom": "탐탐",
+    "high-tom": "하이 톰",
+    "mid-tom": "미드 톰",
+    "low-tom": "로우 톰",
     "floor-tom": "플로어 톰",
     "bass-drum": "베이스 드럼",
     "cup-drum": "컵 드럼",
     "darbuka-drum": "다르부카 드럼",
     "taiko": "타이코",
-    "hi-hat": "안녕 모자",
-    "ride-bell": "벨을 타다",
-    "cow-bell": "소 종",
-    "triangle-bell": "삼각형 벨",
-    "finger-cymbals": "손가락 심벌즈",
+    "hi-hat": "하이햇",
+    "closed-hi-hat": "닫힌 하이햇",
+    "open-hi-hat": "열린 하이햇",
+    "pedal-hi-hat": "페달 하이햇",
+    "ride-bell": "라이드 벨",
+    "cow-bell": "카우벨",
+    "high-cow-bell": "높은 카우벨",
+    "triangle-bell": "트라이앵글",
+    "finger-cymbals": "핑거 심벌즈",
     "chime": "차임",
     "gong": "징",
-    "clang": "그 소리",
-    "crash": "충돌",
+    "clang": "쨍그랑",
+    "crash": "크래시 심벌즈",
     "bottle": "병",
     "clap": "박수",
     "slap": "찰싹",
-    "splash": "튀김",
+    "splash": "첨벙",
     "bubbles": "거품",
     "raindrop": "빗방울",
     "cat": "고양이",
-    "cricket": "크리켓",
+    "cricket": "귀뚜라미",
     "dog": "개",
     "duck": "오리"
   },
   "play-drum": {
-    "label": "북",
+    "label": "드럼",
     "slots": {
-      "drum": "북"
-    }
+      "drum": "드럼"
+    },
+    "help": "드럼을 연주해요. 음표 안에서는 그 음표만큼 길게, 혼자 있으면 4분음표로 연주돼요."
   },
   "set-drum": {
-    "label": "드럼 설정.",
+    "label": "드럼 정하기",
     "slots": {
-      "drum": "북"
-    }
+      "drum": "드럼"
+    },
+    "help": "안에 있는 모든 음높이가 같은 리듬으로 대신 이 드럼을 연주해요."
   },
   "play-effect": {
-    "label": "음향 효과.",
+    "label": "효과음",
     "slots": {
       "effect": "효과"
-    }
+    },
+    "help": "효과음을 연주해요. 음표 안에서는 그 음표만큼 길게, 혼자 있으면 4분음표로 연주돼요."
   },
   "play-noise": {
-    "label": "소음.",
+    "label": "소음",
     "slots": {
-      "noise": "소음."
+      "noise": "소음"
     },
+    "help": "백색, 핑크, 갈색 소음을 연주해요. 음표 안에서는 그 음표만큼 길게, 혼자 있으면 4분음표로 연주돼요.",
     "options": {
-      "white-noise": "백색 소음.",
-      "pink-noise": "핑크 노이즈",
+      "white-noise": "백색 소음",
+      "pink-noise": "핑크 소음",
       "brown-noise": "갈색 소음"
     }
   },
   "set-drum-volume": {
-    "label": "드럼 볼륨 설정",
+    "label": "드럼 음량 정하기",
     "slots": {
-      "drum": "북",
-      "volume": "용량"
-    }
+      "drum": "드럼",
+      "volume": "음량"
+    },
+    "help": "여기부터 이 드럼은 이 음량으로 연주해요. 0은 소리 없음, 100은 가장 큰 소리예요. 다른 드럼은 음표의 음량을 그대로 써요."
+  },
+  "fixed-drum": {
+    "label": "드럼",
+    "slots": {
+      "value": "드럼"
+    },
+    "help": "킥 드럼 같은 드럼이나 소리예요."
+  },
+  "map-pitch-to-drum": {
+    "label": "음높이를 드럼으로 바꾸기",
+    "slots": {
+      "drum": "드럼"
+    },
+    "help": "여기부터 묶음이 끝날 때까지, 안에 있는 모든 음높이는 어디에 있든 대신 이 드럼을 연주해요."
   }
 }

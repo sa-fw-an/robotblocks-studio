@@ -1,5 +1,38 @@
 {
+  "title": "速度",
+  "description": "用節拍器聽、修改和敲出速度，再把它存成設定速度積木。",
+  "templates": {
+    "tempo": "速度"
+  },
   "tempo": {
-    "label": "速度"
+    "label": "速度",
+    "help": "點一下打開速度工具。裡面的每個設定速度或總速度積木都會顯示一個節拍器。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "makeBlocks": "做成積木",
+  "metronome": "節拍器 {number}",
+  "bpm": "每分鐘拍數",
+  "slower": "慢一點",
+  "faster": "快一點",
+  "tap": "敲打",
+  "tapAgain": "再敲一次",
+  "toolLine": "設定並感受拍子",
+  "slider": "速度",
+  "status": {
+    "ready": "按播放聽聽拍子，或是自己敲出來。",
+    "playing": "播放中。修改速度就能馬上聽到。",
+    "made": "做好設定速度積木了。復原可以把它們收回。"
+  },
+  "names": {
+    "largo": "Largo（廣板）：非常慢",
+    "adagio": "Adagio（慢板）：慢",
+    "andante": "Andante（行板）：走路的速度",
+    "moderato": "Moderato（中板）：中等",
+    "allegro": "Allegro（快板）：快",
+    "presto": "Presto（急板）：非常快"
+  },
+  "steps": {
+    "makeTempo": "做出速度積木"
   }
 }

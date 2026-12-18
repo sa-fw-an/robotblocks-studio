@@ -1,1 +1,46 @@
-{}
+{
+  "title": "LEGO qhawaq",
+  "description": "Llimp’isqa ladrillokunapa fotonta notakunaman t’ikray, uyariy, ruway hinataq waqaychay.",
+  "lego-scanner": {
+    "label": "lego qhawaq",
+    "help": "Ñit’iy LEGO qhawaqta kichanapaq. Ch’uya pampapi llimp’isqa ladrillokunapa fotonta hurquy utaq akllay: sapa ladrillom huk nota kanqa."
+  },
+  "choosePicture": "Huk siq’ita akllay",
+  "columns": "Columnakuna",
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "save": "Ruway hina waqaychay",
+  "picture": "Qhawasqa siq’i",
+  "grid": "Notakuna",
+  "cell": "{pitch}, {column} columna, {state}",
+  "on": "hap’ichisqa",
+  "off": "wañuchisqa",
+  "noteOn": "Nota hap’ichisqa",
+  "noteOff": "Nota wañuchisqa",
+  "noPicture": "Ch’uya pampapi ladrillokunapa siq’inta akllay utaq fotonta hurquy. Grillatapas ñit’iyta atinki makiwan notakunata yapanaykipaq.",
+  "scanned": "Siq’iqa qhawasqañam: sapa ladrillom huk nota. Huk k’itita ñit’iy allichanaykipaq.",
+  "notAPicture": "Chay archivoqa mana kay navegador ñawinchayta atisqan siq’ichu.",
+  "cameraRefused": "Mana foto kanchu: cámaraqa mana saqisqachu karqan, utaq mana cámara kanchu.",
+  "saved": "LEGO qhawaq ruwayta ruwarqan. Paskayqa kutichinmi.",
+  "actionName": "ladrillokuna",
+  "steps": {
+    "save": "Qhawasqa notakunata ruway hina waqaychay"
+  },
+  "toolLine": "Ladrillokunapa fotonta notakuna hina ñawinchay",
+  "more": "Aswan ruwaykuna",
+  "clear": "Pichay",
+  "pickBackground": "Pampata akllay",
+  "backgroundPicked": "Pampa akllasqañam. Siq’iqa wakmanta qhawasqa chay llimp’iwan pampa hina.",
+  "liveCamera": "Kawsaq cámara",
+  "capture": "Hap'iy",
+  "livePicture": "Cámarap kawsaq rikchaynin",
+  "asking": "Cámarata mañakuchkan…",
+  "live": "Cámaraqa kawsachkanmi: grillaqa huk segundopi iskay kutita ñawinchan. Kay rikchayta waqaychanaykipaq Hap'iy nisqata ñit'iy.",
+  "captured": "Rikchayqa hap'isqañam. Huk k'utuman ñit'iy allichanaykipaq.",
+  "zoom": "Zoom",
+  "zoomIn": "Hatunyachiy",
+  "zoomOut": "Huch'uyyachiy",
+  "zoomShown": "{zoom}%",
+  "downloadPng": ".png archivo hina waqaychay",
+  "downloaded": "Grillaqa PNG rikchay hina waqaychasqañam."
+}

@@ -22,8 +22,11 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
   mark, so marking a cell clears the rest of its step. Clicking a marked cell clears it.
 - The grid is one Tab stop; the **arrow keys** move between cells (mirrored in right to left),
   **Home** and **End** go to the first and last step of the row, and Enter or Space marks. **Shift with the up or down arrow**, or **Move up** and **Move
-  down**, move every mark a row, the top and bottom wrapping round. **Clear** clears
-  every mark.
+  down**, move every mark a row, the top and bottom wrapping round. **Clear**, in the ⋯ menu,
+  clears every mark.
+- The window follows the tool recipe: **Play** is the main action, first; the grid fills the
+  window, its cells growing with it; the status line says how many steps are marked, which
+  step is playing, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Make music, in the pitch blocks' colour.
 - The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one
   grid for each tool block in each project, the newest 20; `saved-marks.ts`). Closing the tool and opening
   it again from the same block brings them back, as long as the block has as many steps. They are
@@ -41,7 +44,7 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell pitches.
 - `sound`: plays the notes; Play books them in time with `playPreview`.
 - `logic`: the action it writes.

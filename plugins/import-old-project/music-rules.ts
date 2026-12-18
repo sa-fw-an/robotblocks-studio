@@ -63,6 +63,22 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   deltapitch2: { name: 'music.scalar-delta-pitch', isValue: true },
   number2pitch: { name: 'music.number-to-pitch', slots: ['number'], isValue: true },
   ytopitch: { name: 'music.y-to-pitch', slots: ['y'], isValue: true },
+  currentmeter: { name: 'music.current-meter', isValue: true },
+  number2octave: { name: 'music.number-to-octave', slots: ['number'], isValue: true },
+  consonantstepsizeup: { name: 'music.consonant-step-up', isValue: true },
+  consonantstepsizedown: { name: 'music.consonant-step-down', isValue: true },
+  setratio: { name: 'music.ratio-transpose', slots: ['ratio'], mouths: ['do'] },
+  chordinterval: { name: 'music.chord', slots: ['chord'], mouths: ['do'] },
+  arpeggio: { name: 'music.arpeggio', slots: ['chord'], mouths: ['do'] },
+  // Doubly and ratio interval with an interval name plugged in are special rules (interval-blocks.ts).
+  doubly: { name: 'music.doubly', slots: ['interval'], isValue: true },
+  ratiointerval: { name: 'music.ratio-interval', slots: ['ratio'], mouths: ['do'] },
+  intervalnumber: { name: 'music.interval-number', isValue: true },
+  temperamentlength: { name: 'music.temperament-length', isValue: true },
+  glide: { name: 'music.glide', slots: ['length'], mouths: ['do'] },
+  // Inside a 1/16 slur or a 1/32 staccato, the old factors give 16 and 32, as ours do.
+  slurfactor: { name: 'music.slur-factor', isValue: true },
+  staccatofactor: { name: 'music.staccato-factor', isValue: true },
   outputtools: {
     name: 'music.pitch-as',
     slots: ['pitch'],

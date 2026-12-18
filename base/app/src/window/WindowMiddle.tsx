@@ -1,35 +1,52 @@
 import type { Registry } from '@rbs/kernel';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { PaletteGroup } from '../palette-list';
+import { ToolsList } from '../tools/ToolsList';
 import { DockedTools, FloatingTools } from '../tools/ToolWindows';
+import type { ToolStore } from '../tools/tool-store';
 import type { ToolParts } from '../tools/ToolWindows';
+import type { AppWindowProps } from './app-window-props';
 import { listPieces } from './piece-order';
-import { paletteButtons } from './palette-buttons';
-import { PaletteCard } from './PaletteCard';
-import { PaletteFold } from './PaletteFold';
-import { PaletteSpace } from './PaletteSpace';
 import type { PieceParts } from './PieceView';
+import { BlocksLinkContext } from './rail/blocks-link';
+import type { PaletteJump } from './rail/blocks-link';
+import { FamilyRail } from './rail/FamilyRail';
+import { SidePanel } from './rail/SidePanel';
+import { useSidePanel } from './rail/use-side-panel';
 import { StageCard } from './StageCard';
-import { usePaletteModes } from './use-palette-modes';
 import type { UserSettings } from './user-settings';
 
 type SidePanelsProps = {
+  registry: Pick<Registry, 'tools' | 'toolGroups'>;
   parts: PieceParts;
   phoneStatusBar: ReactNode;
+  openTool: (tool: string) => void;
+  turnOnTools: () => void;
 };
 
-// Only a phone fills the side panels, with its status items.
-function SidePanels({ parts, phoneStatusBar }: SidePanelsProps): ReactNode {
-  if (phoneStatusBar === undefined) return null;
+// Only a phone fills the side panels: its Tools tab, with the status items and then the tools list.
+function SidePanels(props: SidePanelsProps): ReactNode {
+  const { parts } = props;
+  if (props.phoneStatusBar === undefined) return null;
   return (
     <aside
       id="rbs-side-panels"
       className="rbs-side-panels"
       data-rbs-target="side.panels"
-      aria-label={parts.findText('window.spaces.panels')}
+      aria-label={parts.findText('window.spaces.tools')}
       data-space
       tabIndex={-1}
     >
-      {phoneStatusBar}
+      {props.phoneStatusBar}
+      <div className="rbs-side-panel-list">
+        <ToolsList
+          registry={props.registry}
+          findText={parts.findText}
+          open={props.openTool}
+          turnOnTools={props.turnOnTools}
+        />
+      </div>
     </aside>
   );
 }
@@ -40,11 +57,9 @@ type WorkspaceSpaceProps = {
   workspace: ReactNode;
   userSettings: UserSettings;
   toolParts: ToolParts;
-  // The palette bar when it floats over the blocks, or its folded header bar.
-  palettes: ReactNode;
 };
 
-// The palettes come before the stage card, so F6 goes workspace, palettes, stage.
+// The stage card comes after the blocks, so F6 goes rail, side panel, workspace, stage.
 function WorkspaceSpace(props: WorkspaceSpaceProps): ReactNode {
   const { parts } = props;
   return (
@@ -57,9 +72,9 @@ function WorkspaceSpace(props: WorkspaceSpaceProps): ReactNode {
       tabIndex={-1}
     >
       {props.workspace}
-      {props.palettes}
       <StageCard
         pieces={listPieces(props.registry, 'stage')}
+        buttonPieces={listPieces(props.registry, 'stage.buttons')}
         parts={parts}
         userSettings={props.userSettings}
       />
@@ -69,75 +84,88 @@ function WorkspaceSpace(props: WorkspaceSpaceProps): ReactNode {
 }
 
 type WindowMiddleProps = {
-  registry: Pick<Registry, 'pieces'>;
+  registry: Pick<Registry, 'pieces' | 'tools' | 'toolGroups' | 'palettes'>;
   parts: PieceParts;
   palettes: ReactNode;
   workspace: ReactNode;
   userSettings: UserSettings;
-  // On a phone the status items show in the Panels tab; elsewhere this is undefined.
+  pluginSwitches: AppWindowProps['pluginSwitches'];
+  // On a phone the status items show in the Tools tab; elsewhere this is undefined.
   phoneStatusBar: ReactNode;
   toolParts: ToolParts;
+  // A tap in the palettes added blocks: a phone closes its drawer, so they show.
+  tellBlocksAdded: () => void;
+  // Opens Settings › Plugins at its Tools group, from a tools list with no tool on.
+  turnOnTools: () => void;
 };
 
-type PaletteModes = ReturnType<typeof usePaletteModes>;
+type SidePanelState = ReturnType<typeof useSidePanel>;
 
-type OverWorkspaceProps = {
-  modes: PaletteModes;
-  buttons: ReturnType<typeof paletteButtons>;
-  palettes: ReactNode;
-  findText: PieceParts['findText'];
-};
-
-// Floating, the palette bar is a card over the blocks; hidden, its header bar waits in the corner.
-function PalettesOverWorkspace({ modes, buttons, palettes, findText }: OverWorkspaceProps) {
-  const title = findText('window.spaces.palettes');
-  if (modes.look === 'hidden') return <PaletteFold title={title} showButton={buttons.show} />;
-  if (modes.look !== 'floating') return null;
-  return (
-    <PaletteCard
-      palettes={palettes}
-      title={title}
-      moveHelp={findText('window.paletteMoveHelp')}
-      place={modes.memory.place}
-      remember={(place) => {
-        modes.remember({ isFloating: true, place });
-      }}
-      buttons={[buttons.dock, buttons.hide]}
-    />
-  );
+// The palettes the palette bar shows, the one at its top, the rail's request to show one, and the link that
+// carries them to the palette bar.
+function useRailPalettes(panel: SidePanelState, tellBlocksAdded: () => void) {
+  const [groups, setGroups] = useState<PaletteGroup[]>([]);
+  const [currentPalette, setCurrentPalette] = useState<string | undefined>(undefined);
+  const [jump, setJump] = useState<PaletteJump | undefined>(undefined);
+  const isShowingBlocks = panel.isOpen && panel.view === 'blocks';
+  // Before the blocks first scroll, the first palette is the one at the top.
+  const firstPalette = groups[0]?.palettes[0]?.fullName;
+  function choosePalette(palette: string): void {
+    panel.show('blocks');
+    setCurrentPalette(palette);
+    setJump({ palette });
+  }
+  return {
+    groups,
+    topPalette: isShowingBlocks ? (currentPalette ?? firstPalette) : undefined,
+    setCurrentPalette,
+    choosePalette,
+    link: { jump, showPalettes: setGroups, tellBlocksAdded },
+  };
 }
 
-/** The palette bar, the workspace with the stage card over it, and the side panels. */
+// A plugin's `api.tools.showPalette` opens the side panel at that palette, as choosing it in the rail does.
+function useShownPalettes(store: ToolStore, choosePalette: (palette: string) => void): void {
+  useEffect(() => store.listenForShownPalettes(choosePalette), [store, choosePalette]);
+}
+
+/** The rail, the side panel, the workspace with the stage card over it, and the phone's panels. */
 export function WindowMiddle(props: WindowMiddleProps): ReactNode {
-  const { parts, palettes, userSettings } = props;
+  const { parts, userSettings } = props;
   const { findText } = parts;
-  const modes = usePaletteModes(userSettings);
-  const buttons = paletteButtons({ userSettings, findText, setFloating: modes.setFloating });
+  const panel = useSidePanel(userSettings);
+  const rail = useRailPalettes(panel, props.tellBlocksAdded);
+  useShownPalettes(props.toolParts.store, rail.choosePalette);
+  const openTool = (tool: string) => {
+    props.toolParts.store.open(tool);
+  };
   return (
     <div className="rbs-middle">
-      {modes.look !== 'floating' && (
-        <PaletteSpace
-          palettes={palettes}
-          userSettings={userSettings}
-          findText={findText}
-          isPhone={modes.isPhone}
-          isClosed={modes.look === 'hidden'}
-          barLayout={modes.barLayout}
-          buttons={[buttons.popOut, buttons.hide]}
-        />
-      )}
-      <WorkspaceSpace
-        {...props}
-        palettes={
-          <PalettesOverWorkspace
-            modes={modes}
-            buttons={buttons}
-            palettes={palettes}
+      <BlocksLinkContext value={rail.link}>
+        {!panel.isPhone && (
+          <FamilyRail
+            groups={rail.groups}
+            currentPalette={rail.topPalette}
+            view={panel.view}
+            isOpen={panel.isOpen}
             findText={findText}
+            choosePalette={rail.choosePalette}
+            toggleView={panel.toggle}
+            showPanel={() => {
+              panel.show(panel.view);
+            }}
           />
-        }
-      />
-      <SidePanels parts={parts} phoneStatusBar={props.phoneStatusBar} />
+        )}
+        <SidePanel
+          {...props}
+          panel={panel}
+          findText={findText}
+          openTool={openTool}
+          tellTopPalette={rail.setCurrentPalette}
+        />
+      </BlocksLinkContext>
+      <WorkspaceSpace {...props} />
+      <SidePanels {...props} openTool={openTool} />
       <DockedTools parts={props.toolParts} />
     </div>
   );

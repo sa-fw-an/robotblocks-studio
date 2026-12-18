@@ -1,23 +1,54 @@
 {
+  "title": "Bateria",
+  "description": "Bateria e efeitos de som que tocam no ritmo das notas.",
   "palettes": {
     "drum": "Bateria"
   },
+  "templates": {
+    "set-drum": "definir bateria",
+    "note-drum": "nota com bateria",
+    "map-pitch-to-drum": "mapear altura para bateria"
+  },
+  "errors": {
+    "unknownDrum": "Não existe bateria, efeito de som ou ruído chamado '{name}'."
+  },
+  "picker": {
+    "drums": "Tambores",
+    "bells": "Sinos",
+    "effects": "Efeitos de som",
+    "animals": "Animais",
+    "families": "Tipo de som",
+    "sounds": "Som"
+  },
   "sounds": {
-    "snare": "tarola",
+    "kick": "bumbo",
+    "heavy-kick": "bumbo pesado",
+    "snare": "caixa",
+    "hard-snare": "caixa forte",
+    "soft-snare": "caixa suave",
+    "snare-roll": "rufar de caixa",
     "tom": "tom tom",
-    "floor-tom": "tom baixo",
+    "high-tom": "tom agudo",
+    "mid-tom": "tom médio",
+    "low-tom": "tom grave",
+    "floor-tom": "surdo",
+    "bass-drum": "bumbo grave",
     "cup-drum": "tambor de taça",
-    "darbuka-drum": "tambor de darbuka",
+    "darbuka-drum": "darbuka",
     "taiko": "taiko",
-    "hi-hat": "hi hat",
-    "ride-bell": "pequeno sino",
+    "hi-hat": "chimbal",
+    "closed-hi-hat": "chimbal fechado",
+    "open-hi-hat": "chimbal aberto",
+    "pedal-hi-hat": "chimbal de pedal",
+    "ride-bell": "cúpula do prato",
     "cow-bell": "sino de vaca",
-    "triangle-bell": "sino triângular",
-    "finger-cymbals": "estalar de dedos",
+    "high-cow-bell": "sino de vaca agudo",
+    "triangle-bell": "triângulo",
+    "finger-cymbals": "pratinhos de dedo",
     "chime": "carrilhão",
-    "gong": "gong",
+    "gong": "gongo",
     "clang": "clang",
-    "crash": "bater",
+    "crash": "prato crash",
     "bottle": "garrafa",
     "clap": "palmas",
     "slap": "tapa",
@@ -33,25 +64,29 @@
     "label": "bateria",
     "slots": {
       "drum": "bateria"
-    }
+    },
+    "help": "Toca um tambor. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4."
   },
   "set-drum": {
     "label": "definir bateria",
     "slots": {
       "drum": "bateria"
-    }
+    },
+    "help": "Toda altura dentro dele toca este tambor no lugar, com o mesmo ritmo."
   },
   "play-effect": {
     "label": "efeito de som",
     "slots": {
       "effect": "efeito"
-    }
+    },
+    "help": "Toca um efeito de som. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4."
   },
   "play-noise": {
     "label": "ruído",
     "slots": {
       "noise": "ruído"
     },
+    "help": "Toca ruído branco, rosa ou marrom. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4.",
     "options": {
       "white-noise": "ruído branco",
       "pink-noise": "ruído rosa",
@@ -63,6 +98,21 @@
     "slots": {
       "drum": "bateria",
       "volume": "volume"
-    }
+    },
+    "help": "Daqui em diante, este tambor toca neste volume: 0 é sem som, 100 é o mais alto. Os outros tambores ficam com o volume da nota."
+  },
+  "fixed-drum": {
+    "label": "bateria",
+    "slots": {
+      "value": "bateria"
+    },
+    "help": "Um tambor ou um som, como o bumbo."
+  },
+  "map-pitch-to-drum": {
+    "label": "mapear altura para bateria",
+    "slots": {
+      "drum": "bateria"
+    },
+    "help": "Daqui em diante, toda altura dentro dele toca este tambor no lugar, onde quer que apareça, até a sequência acabar."
   }
 }

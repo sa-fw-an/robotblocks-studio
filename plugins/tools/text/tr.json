@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Araçlar",
+  "description": "Araç blokları paleti: her araç eklentisi kendi aracını açan bloğu buraya koyar. Araç listesinin grupları da buradadır.",
+  "palettes": {
+    "tools": "Araç blokları"
+  },
+  "groups": {
+    "make": "Müzik yap",
+    "pitch": "Perde ve diziler",
+    "time": "Zaman",
+    "sound": "Ses",
+    "check": "Gör ve kontrol et",
+    "bring": "Dışarıdan getir",
+    "project": "Proje"
+  }
+}

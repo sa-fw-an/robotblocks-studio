@@ -1,45 +1,104 @@
 {
+  "title": "Tortuga",
+  "description": "Sapa pilapaq huk tortuga, qillqananwan kuyun siq’intaq.",
   "palettes": {
     "graphics": "Siq’ikuna",
     "pen": "Qillqana"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Charapakuna escenario patakunapi muyunku",
+      "help": "Hap’isqa kaptinqa, huk patanta lluqsiq tortugaqa huk ladonta kutimun. Muyuchiq bloqueqa ukhupi kaq bloquekunapaq kayta t’ikran."
+    }
+  },
+  "edits": {
+    "moveStart": "Huk charapaq qallariynin kaqta kuyuchiy",
+    "forgetStarts": "Charapakunata chawpiman kutichiy",
+    "switchWrap": "Escenario patakunapi muyuyta tikray"
+  },
+  "errors": {
+    "notColor": "Chayqa manam qillqana llamk’achiyta atisqan llimp’ichu.",
+    "notTurtleKey": "Manam kanchu {key} sutiyuq tortuga kichanaqa.",
+    "needsMusic": "Kay bloqueqa Taki yapanata munan. Allichanakunapi hap’ichiy."
+  },
+  "forward": {
+    "label": "ñawpaqman",
+    "slots": {
+      "steps": "puriykuna"
+    },
+    "help": "Tortugata ñawpaqman kuyuchin. Qillqana urayachisqa kaptinqa, huk siq’ita siq’in."
+  },
+  "back": {
+    "label": "qhipaman",
+    "slots": {
+      "steps": "puriykuna"
+    },
+    "help": "Tortugata qhipaman kuyuchin, mana muyurispa. Qillqana urayachisqa kaptinqa, huk siq’ita siq’in."
+  },
+  "left": {
+    "label": "lluq’i",
+    "slots": {
+      "degrees": "gradokuna"
+    },
+    "help": "Tortugata lluq’iman chhayna gradokunata muyuchin."
+  },
+  "right": {
+    "label": "paña",
+    "slots": {
+      "degrees": "gradokuna"
+    },
+    "help": "Tortugata pañaman chhayna gradokunata muyuchin."
+  },
+  "set-heading": {
+    "label": "mayman churay",
+    "slots": {
+      "degrees": "gradokuna"
+    },
+    "help": "Tortugata kay ladoman qhawachin: 0 hanaqman, 90 pañaman, 180 urayman, 270 lluq’iman."
+  },
   "set-xy": {
-    "label": "xy nisqata churay xy k’askachiy",
+    "label": "xy churay",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Tortugata qhawana pampapi kay cheqasman kuyuchin. Chawpinqa x 0, y 0."
   },
   "arc": {
     "label": "k’umu",
     "slots": {
       "angle": "k'uchu",
       "radius": "illwa"
-    }
+    },
+    "help": "Tortugata huk muyupa t’aqanpi kuyuchin. Más k’uchuqa pañaman k’umuykun, menos k’uchutaq lluq’iman."
   },
   "bezier": {
-    "label": "bezier sutiyuq runa",
+    "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Kay cheqasman llamp’u k’umu siq’ita siq’in, arariwaq 1 2 nisqakunaman aysasqa."
   },
   "control-point-1": {
-    "label": "arariwaq 1",
+    "label": "kamachina pata 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Qatiq bezier k’umupa ñawpaq arariwaqninta churan."
   },
   "control-point-2": {
-    "label": "arariwaq 2",
+    "label": "kamachina pata 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Qatiq bezier k’umupa iskay kaq arariwaqninta churan."
   },
   "clear": {
-    "label": "pichay"
+    "label": "pichay",
+    "help": "Kay tortugapa siq’inta pichan, musuq qillqanawan wasinman kachantaq. Huk tortugakunapa siq’inkunaqa qhipanku."
   },
   "wrap": {
     "label": "matiy",
@@ -47,76 +106,159 @@
       "mode": "matiy"
     },
     "options": {
+      "on": "hap’ichisqa",
       "off": "wañuchisqa"
-    }
+    },
+    "help": "Matiy hap’ichisqa kaptin, qhawana pampapa huk patanmanta lluqsiq tortugaqa huk ladonmanta kutimun, ukhunpi bloquekunapaq."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Tortuga qhawana pampapi lluq’imanta pañaman maypi kasqanta qun. Chawpinqa 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Tortuga qhawana pampapi hanaqmanta urayman maypi kasqanta qun. Chawpinqa 0."
   },
   "heading": {
-    "label": "mayman"
+    "label": "mayman",
+    "help": "Tortuga mayman qhawasqanta qun, gradokunapi: 0 hanaqman, 90 pañaman."
   },
   "pen-up": {
-    "label": "qillqanata uqariy"
+    "label": "qillqanata uqariy",
+    "help": "Qillqanata uqarin, chhaynapi tortugaqa mana siq’ispa kuyun."
   },
   "pen-down": {
-    "label": "qillqanata urayachiy"
+    "label": "qillqanata urayachiy",
+    "help": "Qillqanata urayachin, chhaynapi tortugaqa kuyuspa siq’in."
   },
   "set-pen-size": {
-    "label": "Qillqanata tahachiy",
+    "label": "qillqanapa sayayninta churay",
     "slots": {
       "size": "sayay"
-    }
+    },
+    "help": "Qillqana hayk’a rakhuta siq’isqanta t’ikran."
   },
   "set-color": {
-    "label": "Llinpinta tahachiy",
+    "label": "llimp’ita churay",
     "slots": {
-      "color": "llimp'i"
-    }
+      "color": "llimp’i"
+    },
+    "help": "Qillqanapa llimp’inta t’ikran."
+  },
+  "set-hue": {
+    "label": "llimp’i rikchayta churay",
+    "slots": {
+      "hue": "llimp’i rikchay"
+    },
+    "help": "Qillqanapa llimp’inta llimp’i muyupi t’ikran, 0 manta 100 kama: 0 puka, 20 q’illu, 40 qunir, 70 anqas, 90 kulli."
   },
   "set-shade": {
-    "label": "Llanthunta tahachiy",
+    "label": "llanthuta churay",
     "slots": {
       "shade": "llanthu"
-    }
+    },
+    "help": "Qillqanapa llimp’inta tutayaqmanta k’anchaqman t’ikran: 0 yana, 50 kikin llimp’i, 100 yuraq."
   },
   "set-grey": {
-    "label": "Uqinta tahachiy",
+    "label": "uqita churay",
     "slots": {
       "grey": "uqi"
-    }
+    },
+    "help": "Qillqanapa llimp’in hayk’a k’anchaq kasqanta t’ikran: 0 uqi, 100 hunt’asqa llimp’i."
+  },
+  "set-translucency": {
+    "label": "qhawarisqa kayta churay",
+    "slots": {
+      "translucency": "qhawarisqa kay"
+    },
+    "help": "Qillqana hayk’a qhawarisqa kasqanta t’ikran: 0 sinchi, 100 mana rikukuqchu."
   },
   "fill": {
-    "label": "Hunt’achina"
+    "label": "hunt’achiy",
+    "help": "Ukhunpi bloquekunawan tortuga siq’isqan rikchayta qillqanapa llimp’inwan hunt’achin."
   },
   "hollow-line": {
-    "label": "Hunt’achina siq’i"
+    "label": "ch’usaq siq’i",
+    "help": "Ukhunpi bloquekunapaq, chawpin ch’usaq siq’ikunata siq’in."
   },
   "set-font": {
-    "label": "tahachiy font",
+    "label": "letra laya churay",
     "slots": {
-      "font": "font"
-    }
+      "font": "letra laya"
+    },
+    "help": "'qillqay' llamk’achisqan fontta t’ikran."
   },
   "write": {
+    "label": "qillqay",
     "slots": {
       "text": "qillqa",
       "size": "sayay"
-    }
+    },
+    "help": "Tortuga kasqanpi qhawana pampapi qillqata qillqan, tortuga qhawasqan ladoman qhawaspa."
   },
   "color": {
-    "label": "llimp'i"
+    "label": "llimp’i",
+    "help": "Qillqanapa llimp’i rikchayninta qun, 0 manta 100 kama."
   },
   "shade": {
-    "label": "llanthu"
+    "label": "llanthu",
+    "help": "Qillqanapa llanthunta qun, 0 (yana) manta 100 (yuraq) kama."
   },
   "grey": {
-    "label": "uqi"
+    "label": "uqi",
+    "help": "Qillqanapa uqinta qun, 0 (uqi) manta 100 (hunt’asqa llimp’i) kama."
+  },
+  "pen-color": {
+    "label": "qillqanapa llimp’in",
+    "help": "Qillqanapa hunt’asqa llimp’inta qun: llimp’i rikchay, llanthu, uqi kuska. llimp’ita churayman utaq qhipa pampaman k’askachiy."
   },
   "pen-size": {
-    "label": "Qillqanq sayayanin"
+    "label": "qillqanapa sayaynin",
+    "help": "Qillqana hayk’a rakhuta siq’isqanta qun."
+  },
+  "pen-red": {
+    "label": "Puka",
+    "help": "Qillqanapa llimp’inpi hayk’a puka kasqanta qun, 0 manta 100 kama."
+  },
+  "pen-green": {
+    "label": "Qunir",
+    "help": "Qillqanapa llimp’inpi hayk’a qunir kasqanta qun, 0 manta 100 kama."
+  },
+  "pen-blue": {
+    "label": "Anqas",
+    "help": "Qillqanapa llimp’inpi hayk’a anqas kasqanta qun, 0 manta 100 kama."
+  },
+  "get-value": {
+    "label": "tortugapa chanin",
+    "slots": { "key": "kichana" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "mayman",
+      "color": "llimp’i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqanapa sayaynin",
+      "font": "letra laya",
+      "notes-played": "tortugapa waqachisqan notakuna",
+      "note-value": "nota valor",
+      "pitch-number": "kunkapa yupaynin"
+    },
+    "help": "Tortugapa huk chaninta kichananwan qun: maypichus, mayman qhawachkan, qillqananta, utaq imatachus waqachirqan."
+  },
+  "set-value": {
+    "label": "tortugapa chaninta churay",
+    "slots": { "key": "kichana", "value": "chani" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "mayman",
+      "color": "llimp’i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqanapa sayaynin",
+      "font": "letra laya"
+    },
+    "help": "Tortugapa huk chaninta kichananwan tikran, chay kichanapaq churay bloque hina."
   }
 }

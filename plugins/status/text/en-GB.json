@@ -1,0 +1,48 @@
+{
+  "title": "Status",
+  "description": "A live table of each turtle's values, like its tempo and last pitch, while the program runs.",
+  "status": {
+    "label": "status",
+    "help": "Click to open the Status tool: a live table of each turtle's values while the program runs. Put print blocks inside, each holding a value like x or a variable, to pick the columns."
+  },
+  "nothingRunning": "Nothing is running. Press Play to see each turtle's values here.",
+  "caption": "Each turtle's values while the program runs",
+  "thread": "Turtle",
+  "time": "Time (s)",
+  "yes": "yes",
+  "no": "no",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Metre",
+      "key": "Key",
+      "instrument": "Instrument",
+      "volume": "Volume",
+      "wholeNotesPlayed": "Semibreves played",
+      "beat": "Beat",
+      "bar": "Bar",
+      "lastPitch": "Last pitch"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Heading"
+    }
+  },
+  "harmony": {
+    "label": "Harmony",
+    "consonant": "consonant",
+    "dissonant": "dissonant",
+    "parallelFifths": "parallel fifths",
+    "parallelOctaves": "parallel octaves",
+    "hiddenFifths": "hidden fifths",
+    "hiddenOctaves": "hidden octaves"
+  },
+  "toolLine": "Watch values change while it runs",
+  "play": "Play",
+  "statusLine": {
+    "ready": "Press Play to watch the values change.",
+    "running": "Running. Values update as the blocks run.",
+    "noStart": "Nothing starts on Play yet. Add a start block, then press Play."
+  }
+}

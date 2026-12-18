@@ -1,5 +1,53 @@
 {
+  "title": "リズムメーカー",
+  "description": "ドラムのものさしを分けてリズムを作り、ドラムとリズムのブロックとして保存します。",
+  "templates": {
+    "rhythm-maker": "リズムメーカー"
+  },
   "rhythm-maker": {
-    "label": "リズムメーカー"
-  }
+    "label": "リズムメーカー",
+    "help": "クリックするとリズムメーカーを開きます。中の「ドラムをせってい」や「音色をせってい」のブロックごとに、中のリズムのブロックと同じ長さのものさしができます。"
+  },
+  "tool": {
+    "rulers": "ものさし",
+    "playAll": "全部鳴らす",
+    "stop": "停止",
+    "playRuler": "{drum} を鳴らす",
+    "stopRuler": "{drum} を止める",
+    "saveRhythms": "リズムを保存",
+    "saveDrumMachine": "ドラムマシンを保存",
+    "undo": "１つもどす",
+    "clear": "クリア",
+    "mode": "部分をクリックすると",
+    "split": "分ける",
+    "join": "つなぐ",
+    "rest": "休む",
+    "tap": "タップ",
+    "parts": "分ける数",
+    "cell": "{drum}、部分 {number}、{value}",
+    "restCell": "{drum}、部分 {number}、{value}、休符",
+    "tapNow": "今、部分をタップしてください。",
+    "rhythmName": "リズム",
+    "drumAction": "{drum} のアクション",
+    "madeRhythms": "リズムのアクションを作りました。「１つもどす」で取り消せます。",
+    "madeDrumMachine": "ドラムマシンのアクションを作りました。「１つもどす」で取り消せます。",
+    "circleView": "円で表示",
+    "circle": "ものさしを輪にして、上から時計回りに鳴らします",
+    "ringOrder": "まん中から外への輪の順番：",
+    "more": "ほかの操作",
+    "view": "ものさしの表示",
+    "rowsView": "行",
+    "splitHint": "部分をクリックすると {parts} つに切ります。",
+    "joinHint": "部分をクリックすると次の部分とつなぎます。",
+    "restHint": "部分をクリックすると休符にします。もう一度で音がもどります。",
+    "tapHint": "部分をクリックして 4 つ数えるのを待ち、リズムをタップして入れます。",
+    "countIn": "カウント中…",
+    "playing": "鳴らしています。停止をおすと終わります。",
+    "status": "部分：{pieces}、休符：{rests}。{hint}"
+  },
+  "steps": {
+    "saveRhythms": "リズムを保存する",
+    "saveDrumMachine": "ドラムマシンを保存する"
+  },
+  "toolDescription": "ドラムのパターンをタップしよう"
 }

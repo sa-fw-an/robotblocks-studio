@@ -40,7 +40,7 @@ function SpeedButton({ words, isSlow, onSlowChange }: RunButtonsProps): ReactNod
   );
 }
 
-/** Play, Stop, Step and the Slow switch, as the toolbar's run tray and the welcome tour both show them. */
+/** Play, Stop, Step and the Slow switch, as the toolbar's run buttons and the welcome tour both show them. */
 export function RunButtons(props: RunButtonsProps): ReactNode {
   const { words } = props;
   return (

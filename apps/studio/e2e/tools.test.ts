@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset, turnOnPlugins, workspaceBlocks } from './app-page';
-import { PHONES, sidewaysOverflow, smallControls } from './phone-page';
+import { openApp, pickPreset } from './app-page';
+import { turnOnPlugins } from './settings-page';
+import { workspaceBlocks } from './workspace-page';
+import { PHONES, bottomBar, sidewaysOverflow, smallControls } from './phone-page';
 import { showTool } from './tool-page';
 
-const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music Keyboard', 'Status'];
+const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music keyboard', 'Status'];
 
 async function closeTool(tool: Locator): Promise<void> {
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
@@ -28,7 +30,7 @@ test.beforeEach(async ({ page }) => {
   await turnOnPlugins(page, TOOL_PLUGINS);
 });
 
-test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo and Music Keyboard each write blocks, undo them and close', async ({
+test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo and Music keyboard each write blocks, undo them and close', async ({
   page,
 }) => {
   const wheel = await showTool(page, 'Mode wheel');
@@ -42,11 +44,44 @@ test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo 
   await makeBlocksThenUndo(page, tempo, 1);
   await closeTool(tempo);
 
-  const keyboard = await showTool(page, 'Music Keyboard');
+  const keyboard = await showTool(page, 'Music keyboard');
   await keyboard.getByRole('button', { name: 'mi 4' }).click();
   await expect(keyboard.getByRole('list', { name: 'Recorded notes' })).toContainText('mi 4');
   await makeBlocksThenUndo(page, keyboard, 3);
   await closeTool(keyboard);
+});
+
+test('the Mode wheel in 19 steps shows 19 wedges and writes set temperament and define mode, undone in one step', async ({
+  page,
+}) => {
+  const wheel = await showTool(page, 'Mode wheel');
+  await wheel.getByRole('button', { name: /^Steps to the octave/ }).click();
+  await page.getByRole('option', { name: '19 equal steps' }).click();
+
+  await expect(wheel.getByRole('checkbox')).toHaveCount(19);
+  await expect(wheel.getByRole('status')).toHaveText('major: 7 notes, steps 3 3 2 3 3 3 2');
+  await makeBlocksThenUndo(page, wheel, 9);
+  await closeTool(wheel);
+});
+
+test('the Mode wheel in just intonation names its notes and writes set temperament just, and 12 steps come back as they were', async ({
+  page,
+}) => {
+  const wheel = await showTool(page, 'Mode wheel');
+  await wheel.getByRole('checkbox', { name: 'do♯' }).click();
+  const tuning = wheel.getByRole('button', { name: /^Steps to the octave/ });
+  await tuning.click();
+  await page.getByRole('option', { name: 'Just intonation' }).click();
+
+  await expect(wheel.getByRole('checkbox', { name: 'D♭' })).toHaveAttribute('aria-checked', 'true');
+  await makeBlocksThenUndo(page, wheel, 10);
+  await tuning.click();
+  await page.getByRole('option', { name: '12 equal steps' }).click();
+  await expect(wheel.getByRole('checkbox', { name: 'do♯' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await closeTool(wheel);
 });
 
 test('the Status tool says nothing is running until Play, and the Meter tool plays its beats', async ({
@@ -73,7 +108,8 @@ for (const phone of PHONES) {
     page,
   }) => {
     await page.setViewportSize({ width: phone.width, height: phone.height });
-    const keyboard = await showTool(page, 'Music Keyboard');
+    await expect(bottomBar(page)).toBeVisible();
+    const keyboard = await showTool(page, 'Music keyboard');
 
     await expect(keyboard).toHaveAttribute('data-mode', 'sheet');
     expect(await sidewaysOverflow(page)).toBe(0);

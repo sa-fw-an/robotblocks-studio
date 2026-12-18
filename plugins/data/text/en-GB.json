@@ -1,0 +1,120 @@
+{
+  "title": "Data",
+  "description": "A heap of values for each stack, and dictionaries of named values.",
+  "palettes": {
+    "heap": "Heap",
+    "dictionary": "Dictionary"
+  },
+  "errors": {
+    "notAHeap": "This isn't a heap. A heap is a list in brackets, like [1, 2, 3].",
+    "notADictionary": "This isn't a dictionary. A dictionary is in curly brackets, like {\"key\": 0}.",
+    "reservedName": "'{key}' can't be used as a name here. Please choose another.",
+    "missingFile": "Choose a data file added to the project. If it is chosen, this browser doesn't have it: add it again.",
+    "otherSite": "Only addresses on this app's site or its server can be used. Try an address like /heap.json.",
+    "pageUnread": "Couldn't load the heap from this address. Check that the page is there and answers.",
+    "pageUnsent": "Couldn't send the heap to this address. Check that the page is there and answers."
+  },
+  "push": {
+    "label": "push",
+    "slots": { "value": "value" },
+    "help": "Puts a value on top of the heap."
+  },
+  "pop": {
+    "label": "pop",
+    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0."
+  },
+  "index": {
+    "label": "index heap",
+    "slots": { "index": "index" },
+    "help": "Gives back the value at this place in the heap, counting from 1. -1 is the last value."
+  },
+  "set-entry": {
+    "label": "set heap entry",
+    "slots": { "index": "index", "value": "value" },
+    "help": "Puts a value at this place in the heap, counting from 1."
+  },
+  "length": {
+    "label": "heap length",
+    "help": "Gives back how many values are in the heap."
+  },
+  "is-empty": {
+    "label": "heap empty?",
+    "help": "Yes if the heap has no values in it."
+  },
+  "empty": {
+    "label": "empty heap",
+    "help": "Takes every value out of the heap."
+  },
+  "reverse": {
+    "label": "reverse heap",
+    "help": "Turns the heap upside down: the top value goes to the bottom."
+  },
+  "heap": {
+    "label": "heap",
+    "help": "Gives back the whole heap as text, like [1, 2, 3]."
+  },
+  "show-heap": {
+    "label": "show heap",
+    "help": "Prints the whole heap, like [1, 2, 3]."
+  },
+  "save-heap": {
+    "label": "save heap",
+    "slots": { "file": "file" },
+    "help": "Saves the heap to a file on your computer."
+  },
+  "set-heap": {
+    "label": "set heap",
+    "slots": { "heap": "heap" },
+    "help": "Fills the heap from a list in brackets, like [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "load heap",
+    "slots": { "file": "file" },
+    "help": "Fills the heap from a data file added to the project, holding a list like [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "load heap from web",
+    "slots": { "address": "address" },
+    "help": "Fills the heap from a web address on this app's site or its server, which answers with a list like [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "save heap to web",
+    "slots": { "address": "address" },
+    "help": "Sends the heap, as a list like [1, 2, 3], to a web address on this app's site or its server."
+  },
+  "set": {
+    "label": "set value",
+    "slots": { "name": "name", "key": "key", "value": "value" },
+    "help": "Keeps a value under this key in the dictionary with this name."
+  },
+  "get": {
+    "label": "get value",
+    "slots": { "name": "name", "key": "key" },
+    "help": "Gives back the value under this key in the dictionary with this name, or 0 if there is none."
+  },
+  "dictionary": {
+    "label": "dictionary",
+    "slots": { "name": "name" },
+    "help": "Gives back the whole dictionary as text, like {\"key\": 0}."
+  },
+  "show-dictionary": {
+    "label": "show dictionary",
+    "slots": { "name": "name" },
+    "help": "Prints the whole dictionary, like {\"key\": 0}."
+  },
+  "save-dictionary": {
+    "label": "save dictionary",
+    "slots": { "name": "name", "file": "file" },
+    "help": "Saves the dictionary to a file on your computer."
+  },
+  "set-dictionary": {
+    "label": "set dictionary",
+    "slots": { "name": "name", "dictionary": "dictionary" },
+    "help": "Fills the dictionary from text in curly brackets, like {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "load dictionary",
+    "slots": { "name": "name", "file": "file" },
+    "help": "Fills the dictionary from a data file added to the project, holding text like {\"key\": 0}."
+  }
+}

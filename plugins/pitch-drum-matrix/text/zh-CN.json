@@ -1,1 +1,54 @@
-{}
+{
+  "title": "音高-鼓矩阵",
+  "description": "为每个音高选择要演奏的鼓，听一听，再把它存成积木。",
+  "templates": {
+    "pitch-drum-matrix": "音高-鼓矩阵"
+  },
+  "pitch-drum-matrix": {
+    "label": "音高-鼓矩阵",
+    "help": "点击打开音高-鼓矩阵。里面的音高积木是它的行，鼓积木是它的列。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "makeBlocks": "创建积木",
+  "clear": "清除",
+  "pitch": "音高",
+  "steps": {
+    "makeDrums": "生成音高-鼓积木"
+  },
+  "drums": {
+    "kick": "大鼓",
+    "snare": "军鼓",
+    "tom": "通通鼓",
+    "floor-tom": "落地鼓",
+    "bass-drum": "低音鼓",
+    "cup-drum": "杯鼓",
+    "darbuka-drum": "达布卡鼓",
+    "taiko": "太鼓",
+    "hi-hat": "踩镲",
+    "ride-bell": "镲铃",
+    "cow-bell": "牛铃",
+    "triangle-bell": "三角铃",
+    "finger-cymbals": "指钹",
+    "chime": "风铃",
+    "gong": "锣",
+    "clang": "叮当声",
+    "crash": "碎音镲",
+    "bottle": "瓶子声",
+    "clap": "拍手声",
+    "slap": "拍打声",
+    "splash": "水花声",
+    "bubbles": "气泡声",
+    "raindrop": "雨滴声",
+    "cat": "猫",
+    "cricket": "蟋蟀声",
+    "dog": "狗",
+    "duck": "鸭子"
+  },
+  "toolDescription": "在一个网格里混合音符和鼓",
+  "more": "更多操作",
+  "emptyStatus": "按一个方格，给音高配一个鼓",
+  "pairStatus": "{pitch} 演奏 {drum}",
+  "playingStatus": "正在播放 {pitch}",
+  "made": "已创建音高-鼓积木。撤销就能还原。"
+}

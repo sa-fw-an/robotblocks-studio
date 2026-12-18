@@ -331,3 +331,15 @@ test('a variable column finds the variable whatever spaces sit between its words
 
   expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['2.3', '7', '', '']);
 });
+
+test('with nothing running, the status line says to press Play', async () => {
+  await showStatus({ now: [] });
+
+  expect(screen.getByRole('status').textContent).toBe('Press Play to watch the values change.');
+});
+
+test('while threads run, the status line says the values follow the run', async () => {
+  await showStatus({ now: [DRUMMER] });
+
+  expect(screen.getByRole('status').textContent).toContain('Running');
+});

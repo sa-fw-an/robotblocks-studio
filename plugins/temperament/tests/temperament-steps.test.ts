@@ -7,10 +7,13 @@ import { PITCHES } from './pitches-stand-in';
 
 const NO_TUNING: MusicTuningService = {
   temperamentNames: () => [],
+  namedTemperaments: () => [],
   writtenRatiosOf: () => undefined,
   ratiosOf: () => undefined,
   customTemperament: () => ({ ratios: [], octave: '2/1' }),
   customTemperamentChanges: () => undefined,
+  newTemperamentChanges: () => undefined,
+  renameTemperamentChanges: () => undefined,
   baseHertz: () => 0,
 };
 

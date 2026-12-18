@@ -1,15 +1,68 @@
 {
+  "title": "采样器",
+  "description": "上传或录一段声音，设定它录制时的音高，再用设置乐器把它当乐器演奏。",
+  "templates": {
+    "sampler": "采样器"
+  },
   "sampler": {
-    "label": "采样器"
+    "label": "采样器",
+    "help": "点击打开采样器工具，它会设置里面的采样乐器。"
   },
   "sample-instrument": {
-    "label": "样本",
+    "label": "采样",
     "slots": {
       "name": "名称",
       "file": "文件",
       "pitch": "音高",
       "octave": "八度",
       "cents": "音分"
-    }
+    },
+    "help": "用一个在这个音高录制的声音文件，做出一个叫这个名称的乐器，给设置乐器用。"
+  },
+  "tool": {
+    "title": "采样器",
+    "line": "录一段声音，把它当音符演奏",
+    "sound": "声音",
+    "pitch": "录制音高",
+    "useIt": "用设置乐器 {name} 来演奏它。",
+    "noFile": "还没有声音。",
+    "upload": "上传声音",
+    "refused": "这个文件不能用。请选一个 20 MB 以内的声音文件。",
+    "playSample": "播放声音",
+    "playPitch": "播放音高",
+    "noSampler": "这个项目还没有采样器积木。",
+    "addSampler": "添加采样器积木",
+    "record": "录音",
+    "stopRecording": "停止",
+    "recording": "正在录音… 按停止把它当作样本。",
+    "micRefused": "麦克风用不了。请在浏览器里允许使用，或者改为上传声音。",
+    "tuner": "调音器",
+    "tuneWhat": "上传或录一段声音来给它调音。",
+    "finding": "正在找音高…",
+    "noPitch": "这个声音没有清楚的音高。",
+    "heard": "听起来像 {note}（{hz} Hz），离 {target} 差 {cents} 音分。",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "重置",
+    "listen": "用麦克风调音",
+    "listening": "正在听… 唱一个音，或者弹一个音。",
+    "liveHeard": "你听起来像 {note}，离 {target} 差 {cents} 音分。",
+    "wave": "声音的波形",
+    "made": "已做好采样器积木。撤销就能还原。"
+  },
+  "edits": {
+    "addSampler": "添加采样器积木",
+    "change": "更换样本",
+    "chooseFile": "选择样本的声音"
+  },
+  "custom-sample": {
+    "label": "声音文件样本",
+    "slots": {
+      "file": "文件",
+      "pitch": "音高",
+      "octave": "八度"
+    },
+    "help": "把声音文件当作乐器演奏，它是在这个音高录制的。把它接到设置乐器里。"
   }
 }

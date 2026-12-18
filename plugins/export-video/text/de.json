@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Video-Export",
+  "description": "Speichert ein Video der Bühne als MP4-Datei, mit Ton, genau so, wie Spielen es zeigt, schneller gemacht, als es spielt.",
+  "label": "Bühnenvideo, aus den Blöcken gemacht (MP4)",
+  "cannotEncode": "Dieser Browser kann keine Videos machen.",
+  "record": {
+    "label": "Live-Video aufnehmen",
+    "stop": "Aufnahme beenden",
+    "recording": "Aufnahme läuft",
+    "started": "Aufnahme gestartet. Drücke Stopp, um sie zu beenden.",
+    "saved": "Aufnahme beendet. Datei gespeichert.",
+    "empty": "Die Aufnahme ist leer, deshalb wurde keine Datei gespeichert.",
+    "failed": "Die Aufnahme hat nicht begonnen.",
+    "fileName": "Aufnahme"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Ein Video aufnehmen von",
+      "window": "Dem ganzen Fenster, mit Ton",
+      "stage": "Nur die Bühne, mit Ton"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Camera",
+  "description": "Blocks that take pictures from the camera to show on the stage. Video stays on this device.",
+  "refused": "The camera is off, so camera pictures are empty. Allow the camera in the browser to use them.",
+  "palettes": {
+    "camera": "Camera"
+  },
+  "camera": {
+    "label": "camera",
+    "help": "A picture of what the camera sees now, for the show and avatar blocks. The browser asks once for the camera when you press Play."
+  },
+  "video": {
+    "label": "video",
+    "help": "A new picture from the camera each time it runs. Show it in a forever loop to see moving video."
+  },
+  "stop-camera": {
+    "label": "stop camera",
+    "help": "Lets go of the camera, so its light goes off. Stop does this too."
+  }
+}

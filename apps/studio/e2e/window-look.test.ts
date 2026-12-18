@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { chooseProjectAction, openApp, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -37,11 +38,31 @@ test('a toolbar button with words is as quiet as the icon buttons, not the brows
   expect(await look(addFile)).toEqual(await look(settings));
 });
 
+test('full screen’s Back to window is as quiet as the stage’s icon buttons, on the same line', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Maximize the stage' }).click();
+  const clear = page.getByRole('button', { name: 'Clear the stage' });
+  const back = page.getByRole('button', { name: 'Back to window' });
+
+  const look = (button: typeof clear) =>
+    button.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      // Rounded, since the header may sit a fraction of a pixel off the grid.
+      const middle = Math.round(box.top + box.height / 2);
+      return [style.borderStyle, style.backgroundColor, style.height, style.borderRadius, middle];
+    });
+
+  expect(await look(back)).toEqual(await look(clear));
+});
+
 test('a file box in a dialog has a button like the dialog’s other buttons', async ({ page }) => {
   // Colours fade as the dialog opens; without motion both are read at their resting colour.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
-  await chooseProjectAction(page, 'My projects…');
+  await chooseFromProjectMenu(page, 'Open…');
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   const newProject = myProjects.getByRole('button', { name: 'New project' });
   // Chrome opens project files with its own picker and a plain button, so the backup's file box is read.
@@ -59,7 +80,7 @@ test('a file box in a dialog has a button like the dialog’s other buttons', as
   expect(fileLook).toEqual(buttonLook);
 });
 
-test('on a wide window the run tray sits in the middle of the toolbar', async ({ page }) => {
+test('on a wide window the run buttons sit in the middle of the toolbar', async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Studio');
 
@@ -76,9 +97,9 @@ test("a dialog's close button shows its whole tip inside the dialog, not cut off
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await chooseProjectAction(page, 'Tools…');
-  const tools = page.getByRole('dialog', { name: 'Tools' });
-  const close = tools.getByRole('button', { name: 'Close Tools' });
+  await chooseFromProjectMenu(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  const close = examples.getByRole('button', { name: 'Close Examples' });
   await close.hover();
 
   const isInside = await close.evaluate((button) => {
@@ -110,4 +131,20 @@ test('hovering a workspace corner button shows its words above it, inside the wi
   });
   expect(tip).toMatchObject({ words: '"Zoom in"', shown: 'visible', isAbove: true });
   expect(tip.right).toBeLessThanOrEqual(1280);
+});
+
+// The open trash panel sits just above its button, so a tip shown there would be half hidden under it.
+test('once the trash is open, its button hides its tip, which the panel would cover', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  const trash = page.getByRole('button', { name: 'Trash', exact: true });
+
+  await trash.click();
+
+  await expect(page.locator('.rbs-trash-panel')).toBeVisible();
+  await trash.hover();
+  const tipShown = await trash.evaluate((button) => getComputedStyle(button, '::after').visibility);
+  expect(tipShown).toBe('hidden');
 });

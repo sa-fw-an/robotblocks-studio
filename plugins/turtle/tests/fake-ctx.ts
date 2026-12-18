@@ -7,6 +7,7 @@ import type {
   PlainObject,
   PlainValue,
   PluginMemory,
+  Project,
   RunResult,
   Signal,
 } from '@rbs/plugin-api';
@@ -20,11 +21,30 @@ export class FakeFailure extends Error {
   }
 }
 
-/** The run, as all threads see it: one stage, one shared memory per plugin, and whether music is building a note. */
+/** The run, as all threads see it: one stage, one shared memory per plugin, whether music is building a note,
+ * the project's turtle settings by name (a setting not there reads as its default), and the project. */
 export type FakeRun = {
   stage: FakeStage;
   shared: Map<PluginMemory, PlainObject>;
   isInNote: boolean;
+  settings: Record<string, PlainValue>;
+  project: Project;
+};
+
+/** A project with no blocks, for a test to spread and fill. */
+export const EMPTY_PROJECT: Project = {
+  format: 1,
+  id: 'test',
+  title: 'Test',
+  created: '2026-10-01T10:00:00Z',
+  modified: '2026-10-01T10:00:00Z',
+  app: 'test',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
 };
 
 /** One thread in the fake run. A test sets `now` and what its mouths run. */
@@ -39,7 +59,7 @@ export type FakeThread = {
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
-  return { stage, shared: new Map(), isInNote: false };
+  return { stage, shared: new Map(), isInNote: false, settings: {}, project: EMPTY_PROJECT };
 }
 
 // Music's `music.notes` as a turtle block asks it: only whether a note is being built.
@@ -98,6 +118,8 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     ...memoryParts(run, stack),
     now: () => thread.now,
     service: (name) => fakeService(run, name) as never,
+    setting: (setting) => (run.settings[setting.name] ?? setting.default) as never,
+    program: { ...makeCtxStandIns().program, read: () => run.project },
     runMouth: () => runFakeMouth(thread),
     fail: (code: string) => {
       throw new FakeFailure(code);

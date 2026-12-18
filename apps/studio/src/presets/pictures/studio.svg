@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="picture" viewBox="0 0 200 120">
+<g transform="translate(6.48 10) scale(0.75758)">
+<path d="M 0 15 A 6 6 0 0 1 6 9 H 13 L 20.5 0 L 28 9 H 64 A 6 6 0 0 1 70 15 V 35 A 6 6 0 0 1 64 41 H 40 v 3 h -15 v -3 H 20 A 8 8 0 0 0 12 49 V 97 A 8 8 0 0 0 20 105 H 25 v 3 h 15 v -3 H 46 A 6 6 0 0 1 52 111 V 120 A 6 6 0 0 1 46 126 H 28 L 20.5 132 L 13 126 H 6 A 6 6 0 0 1 0 120 Z" style="fill: var(--block-logic-action-fill, #F3C800); stroke: var(--block-logic-action-stroke, #DAAF30); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="25" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">start</text>
+<g transform="translate(12 41)">
+<path d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6 V 13 H 64 V 8 H 58 V 24 H 64 V 19 H 70 V 26 A 6 6 0 0 1 64 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" style="fill: var(--block-music-rhythm-fill, #FF8700); stroke: var(--block-music-rhythm-stroke, #E86B0E); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">note</text>
+<g transform="translate(58 0)">
+<path d="M 16 0 H 48 A 4 4 0 0 1 52 4 V 28 A 4 4 0 0 1 48 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" style="fill: var(--ui-panel, #FCFCF9); stroke: var(--block-music-rhythm-stroke, #E86B0E); stroke-width: 2; stroke-linejoin: round"/>
+<text x="32" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--ui-text, #13201A); text-anchor: middle">1/4</text>
+</g>
+</g>
+<g transform="translate(12 73)">
+<path d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 78 A 6 6 0 0 1 84 6 V 13 H 78 V 8 H 72 V 24 H 78 V 19 H 84 V 26 A 6 6 0 0 1 78 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" style="fill: var(--block-turtle-graphics-fill, #92A9FF); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="8" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--block-text, #282828); text-anchor: start">forward</text>
+<g transform="translate(72 0)">
+<path d="M 16 0 H 48 A 4 4 0 0 1 52 4 V 28 A 4 4 0 0 1 48 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" style="fill: var(--ui-panel, #FCFCF9); stroke: var(--block-turtle-graphics-stroke, #5370DC); stroke-width: 2; stroke-linejoin: round"/>
+<text x="32" y="16" style="font: 15px sans-serif; dominant-baseline: central; fill: var(--ui-text, #13201A); text-anchor: middle">100</text>
+</g>
+</g>
+</g>
+<path d="M118 20h74" style="stroke: var(--ui-text, #13201A); stroke-opacity: 0.5; stroke-width: 1"/>
+<path d="M118 26h74" style="stroke: var(--ui-text, #13201A); stroke-opacity: 0.5; stroke-width: 1"/>
+<path d="M118 32h74" style="stroke: var(--ui-text, #13201A); stroke-opacity: 0.5; stroke-width: 1"/>
+<path d="M118 38h74" style="stroke: var(--ui-text, #13201A); stroke-opacity: 0.5; stroke-width: 1"/>
+<path d="M118 44h74" style="stroke: var(--ui-text, #13201A); stroke-opacity: 0.5; stroke-width: 1"/>
+<text x="119" y="40.1" style="font: 32.4px 'Noto Music', 'Apple Symbols', 'Segoe UI Symbol', serif; fill: var(--ui-text, #13201A)">𝄞</text>
+<ellipse cx="155" cy="35" rx="3.96" ry="2.76" transform="rotate(-20 155 35)" style="fill: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A))"/>
+<path d="M158.6 34.1v-19.8" style="stroke: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A)); stroke-width: 1.4"/>
+<ellipse cx="169.8" cy="29" rx="3.96" ry="2.76" transform="rotate(-20 169.8 29)" style="fill: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A))"/>
+<path d="M173.4 28.1v-19.8" style="stroke: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A)); stroke-width: 1.4"/>
+<ellipse cx="184.6" cy="32" rx="3.96" ry="2.76" transform="rotate(-20 184.6 32)" style="fill: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A))"/>
+<path d="M188.2 31.1v-19.8" style="stroke: color-mix(in srgb, var(--block-music-pitch-stroke, #57AD02) 60%, var(--ui-text, #13201A)); stroke-width: 1.4"/>
+<path d="M118 96l12-14 12 14 12-14 12 14 12-14 12 14" style="fill: none; stroke: color-mix(in srgb, var(--block-turtle-pen-stroke, #5370DC) 60%, var(--ui-text, #13201A)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"/>
+</svg>

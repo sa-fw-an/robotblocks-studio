@@ -17,7 +17,7 @@ function strongBeats(): string[] {
   const beats = screen.getAllByRole('button', { name: /^Beat / });
   return beats
     .filter((beat) => beat.getAttribute('aria-pressed') === 'true')
-    .map((beat) => beat.textContent);
+    .map((beat) => beat.querySelector('b')?.textContent ?? '');
 }
 
 test('a set-meter block inside the tool block gives the meter the tool starts with', async () => {
@@ -153,4 +153,37 @@ test('an on-strong-beat block for a beat past the end of the bar is left out', a
   await showMeter([...setMeter(3, '1/4'), onStrongBeat('b7', 2), onStrongBeat('b8', 9)]);
 
   expect(strongBeats()).toEqual(['2']);
+});
+
+test('each beat tile says whether it is strong or weak', async () => {
+  await showMeter(THREE_FOUR);
+
+  expect(screen.getByRole('button', { name: 'Beat 1' }).textContent).toBe('1strong');
+  expect(screen.getByRole('button', { name: 'Beat 2' }).textContent).toBe('2weak');
+});
+
+test('picking the 3/8 chip makes the beat a dotted quarter and the sign 12 over 8', async () => {
+  const record = await showMeter();
+
+  fireEvent.click(screen.getByRole('button', { name: '3/8' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('button', { name: '3/8' }).getAttribute('aria-pressed')).toBe('true');
+  expect(record.written[0]?.[0]).toMatchObject({ slots: { beats: 4, value: '3/8' } });
+});
+
+test('the status line names the time signature and its strong beats', async () => {
+  await showMeter(THREE_FOUR);
+
+  expect(screen.getByRole('status').textContent).toBe('3/4: strong beats 1');
+});
+
+test("Reset in the ⋯ menu puts back the tool block's meter", async () => {
+  await showMeter(THREE_FOUR);
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: "Reset to the tool block's meter" }));
+
+  expect(strongBeats()).toEqual(['1']);
 });

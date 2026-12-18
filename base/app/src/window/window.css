@@ -14,7 +14,7 @@ body {
 
 /* A quick second tap on a control is a second press, not a zoom, which iPhone Safari would otherwise do.
    No weight, so a part that turns touch scrolling off, like a value box, keeps its own rule. */
-:where(button, a, input, select, label, summary, [role='button'], [role='tab']) {
+:where(button, a, input, label, summary, [role='button'], [role='tab']) {
   touch-action: manipulation;
 }
 
@@ -39,7 +39,6 @@ body {
 }
 
 .rbs-window button,
-.rbs-window select,
 .rbs-window input {
   font: inherit;
   color: inherit;

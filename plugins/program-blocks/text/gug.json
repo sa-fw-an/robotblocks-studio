@@ -1,24 +1,59 @@
 {
-  "title": "Programa rehegua",
+  "title": "Programa",
+  "description": "Bloque ojapóva, ombojoajúva, omboguatáva, omongu’éva ha ombogue ambue bloque programa oguata aja.",
   "palettes": {
-    "program": "Programa rehegua"
+    "program": "Programa"
+  },
+  "errors": {
+    "noBlock": "Ndaipóri bloque id '{block}' reheve.",
+    "unknownBlock": "Ejapo bloque ndoikuaái '{name}'. Eipuru nota, tempo, kirirĩ, ñepyrũ, térã peteĩ bloque réra henyhẽva ha’eháicha turtle.forward.",
+    "notLoose": "Bloque '{block}' oĩva’erã hysýi ru’ãme.",
+    "insideItself": "Peteĩ rysýi ndaikatúi ojoaju ijupe ipype.",
+    "placeTaken": "Bloque '{block}' oguerekóma peteĩ bloque upépe.",
+    "pluggedBlock": "Bloque '{block}' oñemoinge peteĩ tendápe, upévare ndaikatúi oñembogue ijeheguínte."
   },
   "make-block": {
-    "label": "ojapo bloque",
+    "label": "ejapo bloque",
     "slots": {
-      "name": "Téra",
+      "name": "téra",
       "inputs": "entrada"
-    }
+    },
+    "help": "Ojapo peteĩ bloque pyahu ha ome’ẽ jey iid. Eñeha’ã nota peteĩ pu, peteĩ octava ha peteĩ nota repy ndive, ha’eháicha sol, 4, 4."
   },
   "connect-block": {
+    "label": "ejoaju bloque",
+    "slots": {
+      "parent": "túva",
+      "place": "tenda",
+      "child": "ta’ýra"
+    },
     "options": {
-      "next": "guýpe"
-    }
+      "next": "guýpe",
+      "do": "ipype"
+    },
+    "help": "Ohupi rysýi ta’ýra id reheve túva bloque guýpe, térã ipype."
+  },
+  "run-block": {
+    "label": "emboguata bloque",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Omboguata bloque ko id reheve, ha umi bloque oĩva iguýpe. Peteĩ bloque ñepyrũ omoñepyrũ hysýi."
   },
   "move-block": {
+    "label": "emongu’e bloque",
     "slots": {
+      "block": "bloque",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omongu’e rysýi ko id reheve x ha y-pe mba’apoha rendápe."
+  },
+  "delete-block": {
+    "label": "embogue bloque",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Ombogue bloque ko id reheve, ha opa bloque oĩva iguýpe ha ipype."
   }
 }

@@ -1,122 +1,264 @@
 {
+  "title": "Tartaruga",
+  "description": "Una tartaruga per ogni pila, che si muove e disegna con la sua penna.",
   "palettes": {
     "graphics": "Grafica",
     "pen": "Penna"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Le tartarughe riappaiono dal lato opposto ai bordi della scena",
+      "help": "Se è attivo, una tartaruga che esce da un bordo rientra dal lato opposto. Un blocco di avvolgimento lo cambia per i blocchi al suo interno."
+    }
+  },
+  "edits": {
+    "moveStart": "Sposta il punto di partenza di una tartaruga",
+    "forgetStarts": "Riporta le tartarughe al centro",
+    "switchWrap": "Cambia il passaggio ai bordi della scena"
+  },
+  "errors": {
+    "notColor": "Quello non è un colore che la penna può usare.",
+    "notTurtleKey": "Non c'è nessuna chiave della tartaruga chiamata {key}.",
+    "needsMusic": "Questo blocco ha bisogno del plugin Musica. Accendilo nelle Impostazioni."
+  },
+  "forward": {
+    "label": "avanti",
+    "slots": {
+      "steps": "passi"
+    },
+    "help": "Muove la tartaruga in avanti. Con la penna giù, disegna una linea."
+  },
+  "back": {
+    "label": "indietro",
+    "slots": {
+      "steps": "passi"
+    },
+    "help": "Muove la tartaruga all'indietro, senza girarsi. Con la penna giù, disegna una linea."
+  },
+  "left": {
+    "label": "sinistra",
+    "slots": {
+      "degrees": "gradi"
+    },
+    "help": "Gira la tartaruga a sinistra di questo numero di gradi."
+  },
+  "right": {
+    "label": "destra",
+    "slots": {
+      "degrees": "gradi"
+    },
+    "help": "Gira la tartaruga a destra di questo numero di gradi."
+  },
+  "set-heading": {
+    "label": "imposta direzione",
+    "slots": {
+      "degrees": "gradi"
+    },
+    "help": "Gira la tartaruga verso questa direzione: 0 è su, 90 è destra, 180 è giù e 270 è sinistra."
+  },
   "set-xy": {
-    "label": "selezionare xy",
+    "label": "imposta xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Sposta la tartaruga in questo punto del palco. Il centro è x 0, y 0."
   },
   "arc": {
     "label": "arco",
     "slots": {
       "angle": "angolo",
       "radius": "raggio"
-    }
+    },
+    "help": "Muove la tartaruga lungo un pezzo di cerchio. Un angolo positivo curva a destra, uno negativo curva a sinistra."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Disegna una curva morbida fino a questo punto, tirata verso i punti di controllo 1 e 2."
   },
   "control-point-1": {
     "label": "punto di controllo 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Imposta il primo punto di controllo della prossima curva di bezier."
   },
   "control-point-2": {
     "label": "punto di controllo 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Imposta il secondo punto di controllo della prossima curva di bezier."
   },
   "clear": {
-    "label": "Chiaro"
+    "label": "cancella",
+    "help": "Cancella il disegno di questa tartaruga e la riporta a casa con una penna nuova. I disegni delle altre tartarughe restano."
   },
   "wrap": {
-    "label": "avvolgere",
+    "label": "avvolgi",
     "slots": {
-      "mode": "avvolgere"
+      "mode": "avvolgi"
     },
     "options": {
-      "off": "spento"
-    }
+      "on": "attivo",
+      "off": "disattivo"
+    },
+    "help": "Con avvolgi attivo, una tartaruga che esce da un bordo del palco rientra dall'altro lato, per i blocchi che ha dentro."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Dà la posizione della tartaruga da sinistra a destra sul palco. Il centro è 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Dà la posizione della tartaruga dall'alto in basso sul palco. Il centro è 0."
   },
   "heading": {
-    "label": "direzione"
+    "label": "direzione",
+    "help": "Dà la direzione verso cui guarda la tartaruga, in gradi: 0 è su e 90 è destra."
   },
   "pen-up": {
-    "label": "caricare penna"
+    "label": "penna su",
+    "help": "Alza la penna, così la tartaruga si muove senza disegnare."
   },
   "pen-down": {
-    "label": "scendere penna"
+    "label": "penna giù",
+    "help": "Abbassa la penna, così la tartaruga disegna mentre si muove."
   },
   "set-pen-size": {
-    "label": "selezionare dimensione della penna",
+    "label": "imposta dimensione della penna",
     "slots": {
       "size": "dimensione"
-    }
+    },
+    "help": "Cambia quanto è spessa la linea della penna."
   },
   "set-color": {
-    "label": "selezionare colore",
+    "label": "imposta colore",
     "slots": {
       "color": "colore"
-    }
+    },
+    "help": "Cambia il colore della penna."
+  },
+  "set-hue": {
+    "label": "imposta tinta",
+    "slots": {
+      "hue": "tinta"
+    },
+    "help": "Cambia il colore della penna girando sulla ruota dei colori, da 0 a 100: 0 è rosso, 20 è giallo, 40 è verde, 70 è blu e 90 è viola."
   },
   "set-shade": {
-    "label": "selezionare ombreggiatura",
+    "label": "imposta sfumatura",
     "slots": {
-      "shade": "ombreggiatura"
-    }
+      "shade": "sfumatura"
+    },
+    "help": "Cambia il colore della penna da scuro a chiaro: 0 è nero, 50 è il colore stesso, 100 è bianco."
   },
   "set-grey": {
-    "label": "selezionare grigio",
+    "label": "imposta grigio",
     "slots": {
       "grey": "grigio"
-    }
+    },
+    "help": "Cambia quanto è vivace il colore della penna: 0 è grigio, 100 è colore pieno."
+  },
+  "set-translucency": {
+    "label": "imposta trasparenza",
+    "slots": {
+      "translucency": "trasparenza"
+    },
+    "help": "Cambia quanto si vede attraverso la penna: 0 è pieno, 100 non si vede."
   },
   "fill": {
-    "label": "riempire"
+    "label": "riempi",
+    "help": "Riempie con il colore della penna la forma che la tartaruga disegna con i blocchi che ha dentro."
   },
   "hollow-line": {
-    "label": "linea cava"
+    "label": "linea cava",
+    "help": "Disegna linee vuote al centro, per i blocchi che ha dentro."
   },
   "set-font": {
-    "label": "impostare il carattere",
+    "label": "imposta carattere",
     "slots": {
-      "font": "font"
-    }
+      "font": "carattere"
+    },
+    "help": "Cambia il carattere che usa 'scrivi'."
   },
   "write": {
+    "label": "scrivi",
     "slots": {
       "text": "testo",
       "size": "dimensione"
-    }
+    },
+    "help": "Scrive un testo sul palco dove si trova la tartaruga, rivolto nella direzione in cui guarda la tartaruga."
   },
   "color": {
-    "label": "colore"
+    "label": "colore",
+    "help": "Dà la tinta della penna, da 0 a 100."
   },
   "shade": {
-    "label": "ombreggiatura"
+    "label": "sfumatura",
+    "help": "Dà la sfumatura della penna, da 0 (nero) a 100 (bianco)."
   },
   "grey": {
-    "label": "grigio"
+    "label": "grigio",
+    "help": "Dà il grigio della penna, da 0 (grigio) a 100 (colore pieno)."
+  },
+  "pen-color": {
+    "label": "colore della penna",
+    "help": "Dà il colore completo della penna: tinta, sfumatura e grigio insieme. Collegalo a imposta colore o a sfondo."
   },
   "pen-size": {
-    "label": "dimensione della penna"
+    "label": "dimensione della penna",
+    "help": "Dà quanto è spessa la linea della penna."
+  },
+  "pen-red": {
+    "label": "rosso",
+    "help": "Dà quanto rosso c'è nel colore della penna, da 0 a 100."
+  },
+  "pen-green": {
+    "label": "verde",
+    "help": "Dà quanto verde c'è nel colore della penna, da 0 a 100."
+  },
+  "pen-blue": {
+    "label": "blu",
+    "help": "Dà quanto blu c'è nel colore della penna, da 0 a 100."
+  },
+  "get-value": {
+    "label": "valore della tartaruga",
+    "slots": { "key": "chiave" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direzione",
+      "color": "colore",
+      "shade": "sfumatura",
+      "grey": "grigio",
+      "pen-size": "dimensione della penna",
+      "font": "carattere",
+      "notes-played": "note suonate dalla tartaruga",
+      "note-value": "valore della nota",
+      "pitch-number": "numero di altezza"
+    },
+    "help": "Dà uno dei valori della tartaruga tramite la sua chiave: dove si trova, dove guarda, la sua penna o cosa ha suonato."
+  },
+  "set-value": {
+    "label": "imposta valore della tartaruga",
+    "slots": { "key": "chiave", "value": "valore" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direzione",
+      "color": "colore",
+      "shade": "sfumatura",
+      "grey": "grigio",
+      "pen-size": "dimensione della penna",
+      "font": "carattere"
+    },
+    "help": "Cambia uno dei valori della tartaruga tramite la sua chiave, proprio come il blocco imposta di quella chiave."
   }
 }

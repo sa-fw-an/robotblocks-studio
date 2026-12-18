@@ -1,0 +1,736 @@
+{
+  "pickers": {
+    "ok": "OK",
+    "close": "とじる",
+    "typeValue": "あたいを にゅうりょく",
+    "quickPicks": "すぐ えらべる もの",
+    "choices": "せんたくし",
+    "keys": "すうじ キー",
+    "deleteLast": "さいごの すうじを けす",
+    "changeSign": "プラスと マイナスを かえる",
+    "point": "しょうすうてん",
+    "yes": "はい",
+    "no": "いいえ",
+    "names": "なまえ いちらん",
+    "newName": "あたらしい なまえ",
+    "files": "ファイル",
+    "noFiles": "この プロジェクトには まだ ファイルが ありません。",
+    "problems": {
+      "unreadable": "よみとれないので、まえの ただしい あたいの ままです。",
+      "tooSmall": "{min} いじょうを えらんでね。",
+      "notMoreThan": "{more} より おおきい かずを えらんでね。",
+      "tooBig": "{max} いかを えらんでね。",
+      "notWhole": "せいすうを えらんでね。",
+      "notAllowed": "この なかから えらんでね： {allowed}",
+      "empty": "からっぽには できません。"
+    }
+  },
+  "access": {
+    "workspace": "ブロック",
+    "emptyWorkspace": "ブロック、から",
+    "stack": "かたまり {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "から",
+    "yes": "はい",
+    "no": "いいえ",
+    "placeholder": "{name}、つかえません",
+    "hiddenBlocks": "かくれた ブロック： {count}こ",
+    "insideBlock": "{block} の なか",
+    "insideMouth": "{block} の なか、{mouth}",
+    "inSlot": "{block} の {slot} の なか",
+    "position": "{count}この うち {position}ばんめの ブロック",
+    "shapes": {
+      "command": "めいれい",
+      "holder": "いれもの",
+      "start": "スタート",
+      "end": "おわり",
+      "value": "あたい、{type}",
+      "yes-no": "はい か いいえ"
+    },
+    "mouthsOne": "くち 1つ",
+    "mouthsMany": "くち {count}つ",
+    "types": {
+      "number": "すうち",
+      "text": "もじ そざい",
+      "yes-no": "はい か いいえ",
+      "anything": "なんでも"
+    },
+    "spots": {
+      "next": "{block} の あと",
+      "aboveStack": "{block} の うえ",
+      "newStack": "ここに あたらしい かたまり"
+    },
+    "onlyChoice": "{spot}、これしか えらべません",
+    "pickedUp": "{block} を うごかして います。やじるしキーで ばしょを えらび、Enter で おき、Escape で やめます。",
+    "nowhereToMove": "{block} は どこにも うごかせません",
+    "moved": "{block} を うごかしました",
+    "notMoved": "{block} は もとの ばしょの ままです",
+    "moveCancelled": "うごかすのを やめました",
+    "pulledOut": "{slot} を ひきだしました",
+    "cantPullOut": "{slot} は ひきだせません",
+    "deleted": "{block} を けしました",
+    "cut": "{block} を きりとりました",
+    "selectedOne": "1この ブロックを えらんでいます",
+    "selectedMany": "{count}この ブロックを えらんでいます",
+    "selectionCleared": "えらぶのを やめました",
+    "selectionDeleted": "えらんだ ブロックを けしました",
+    "selectionCut": "えらんだ ブロックを きりとりました",
+    "selectionCopied": "えらんだ ブロックを コピーしました",
+    "selectionDuplicated": "えらんだ ブロックを ふくせいしました",
+    "failed": "{block} で もんだい： {problem}",
+    "undid": "もとに もどしました： {label}",
+    "collapsed": "たたんだ",
+    "collapsedNow": "{block} を たたみました",
+    "expandedNow": "{block} を ひろげました",
+    "cantCollapse": "{block} は たためません",
+    "redid": "やりなおしました： {label}"
+  },
+  "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "つなげて。じっこう。つくろう。",
+      "skipIntro": "スキップ",
+      "anyKey": "どれかの キーを おして はじめよう",
+      "pickerTitle": "きょうは なにを つくる？",
+      "pickerAbout": "さいしょに つくりたい ものを えらんでね。その ブロックと ツールが さきに でてきます。",
+      "pickerHelp": "あとで せっていで いつでも かえられます。やじるしキーで えらんで、Enter で はじめよう。",
+      "begin": "スタート",
+      "skipPicker": "スキップ",
+      "home": "ホーム",
+      "homeTitle": "おかえりなさい",
+      "closeHome": "ホームを とじる",
+      "lastProject": "さいごの プロジェクト",
+      "continue": "つづける",
+      "savedWhen": "{when} に ほぞん",
+      "savedJustNow": "いま ほぞん しました",
+      "newProject": "あたらしい プロジェクト",
+      "newProjectAbout": "からっぽの ワークスペースで はじめる",
+      "examples": "プロジェクトの みほん",
+      "examplesAbout": "すぐに じっこう できる プロジェクトを ひらく",
+      "myProjects": "じぶんの プロジェクト",
+      "noProjects": "つくった プロジェクトは この ブラウザの ここに しまわれます。"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "なにか うまく いきませんでした。なんども おきる ときは ページを よみこみなおしてね。",
+    "languageName": "にほんご",
+    "direction": "ltr",
+    "paletteWidth": "パレット バーの はば",
+    "rail": {
+      "label": "パレットと ツール",
+      "panel": "サイド パネル",
+      "blocks": "ブロック",
+      "tools": "ツール",
+      "add": "ついか",
+      "addTitle": "プラグインを ついか",
+      "showPanel": "サイド パネルを だす",
+      "hidePanel": "サイド パネルを かくす",
+      "nothingToAdd": "プラグインは ぜんぶ もう はいって います"
+    },
+    "phone": {
+      "bar": "ひょうじ",
+      "views": "メイン エリア",
+      "palettes": "パレット",
+      "blocks": "ブロック",
+      "stage": "ステージ",
+      "tools": "ツール"
+    },
+    "pseudoReversedName": "えいご、たんごが ぎゃく（テスト）",
+    "pseudoRightToLeftName": "えいご、みぎから ひだり（テスト）",
+    "skipToBlocks": "ブロックへ とぶ",
+    "skipToStage": "ステージへ とぶ",
+    "skipToRunControls": "じっこう ボタンへ とぶ",
+    "spaceWithOneBlock": "{space}、ブロック 1こ",
+    "spaceWithBlocks": "{space}、ブロック {count}こ",
+    "spaces": {
+      "toolbar": "ツールバー",
+      "palettes": "パレット",
+      "workspace": "ワークスペース",
+      "stage": "ステージ",
+      "tools": "ツール",
+      "status": "じょうたい"
+    },
+    "untitled": "なまえの ない プロジェクト",
+    "undo": "１つもどす",
+    "redo": "やりなおす",
+    "runControls": "じっこう ボタン",
+    "play": "じっこう",
+    "stop": "ていし",
+    "pause": "いちじ ていし",
+    "resume": "つづける",
+    "step": "１つ すすむ",
+    "normal": "ふつう",
+    "slow": "ゆっくり",
+    "speedNow": "{slow}（いまは {speed}）",
+    "noStartHint": "スタート ブロックを ついかして、じっこうを おしてね。",
+    "runStatus": {
+      "running": "じっこうちゅう",
+      "paused": "いちじ ていしちゅう",
+      "stopped": "ていし しました"
+    },
+    "saveState": {
+      "saved": "ほぞん しました",
+      "saving": "ほぞんちゅう…",
+      "failed": "ほぞん できていません"
+    },
+    "seed": "シード {seed}",
+    "pieceFailed": "この ぶぶんが うごかなく なりました",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "せってい",
+    "more": "もっと",
+    "notifications": {
+      "close": "とじる",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "せつめい",
+      "blockHelp": "ブロックの せつめい",
+      "shortcuts": "キーボードのショートカット",
+      "about": "RobotBlocks Studio に ついて"
+    },
+    "blockHelp": {
+      "title": "ブロックの せつめい",
+      "close": "ブロックの せつめいを とじる",
+      "search": "ブロックを さがす",
+      "noMatches": "さがした ブロックは みつかりません。"
+    },
+    "about": {
+      "title": "RobotBlocks Studio に ついて",
+      "close": "「について」を とじる",
+      "name": "RobotBlocks Studio",
+      "version": "バージョン {version}",
+      "licenceTitle": "ライセンス",
+      "licence": "RobotBlocks Studio は GNU Affero General Public License バージョン 3 いこう（AGPL-3.0-or-later）の フリー ソフトウェアです。",
+      "licenceMeaning": "かんたんに いうと： だれでも つかって、しらべて、わけて、かえて いいです。かえた ものを ひとに わたす ひとや、オンラインで ひとに つかわせる ひとは、その コードを おなじ ライセンスで わけなければ いけません。",
+      "thanksTitle": "ありがとう",
+      "builtOn": "まえからの オープンソースの しごとの うえに つくられて います。いくつかの みほんの プロジェクト、おと、ひょう、コードは ほかの フリーな プロジェクトから きて います。だれが つくったかは コードに ついて いる NOTICE.md ファイルに かいて あります。",
+      "translators": "ことばを ほかの げんごに ほんやく して くれた みなさん、ありがとう。"
+    },
+    "settings": {
+      "title": "せってい",
+      "close": "せっていを とじる",
+      "search": "せっていを さがす",
+      "noMatches": "さがした せっていは みつかりません。",
+      "sections": {
+        "general": "ぜんぱん",
+        "look": "みためと おおきさ",
+        "plugins": "プラグイン"
+      },
+      "reset": "さいしょの せっていに もどす",
+      "scope": {
+        "user": "すべての プロジェクト",
+        "project": "この プロジェクト"
+      },
+      "range": "{min} から {max} まで。",
+      "steps": {
+        "change": "せっていを かえる",
+        "reset": "せっていを もどす"
+      },
+      "theme": {
+        "label": "テーマ",
+        "help": "ライト、ダーク、ハイコントラスト、または この きかいに あわせる。すぐに かわります。",
+        "light": "ライト",
+        "dark": "ダーク",
+        "high-contrast": "ハイコントラスト",
+        "system": "システムに あわせる"
+      },
+      "language": {
+        "label": "げんご",
+        "help": "ブロックと ウィンドウの ことば。"
+      },
+      "textSize": {
+        "label": "もじの おおきさ",
+        "help": "ウィンドウの もじの おおきさ。",
+        "small": "ちいさい",
+        "normal": "ふつう",
+        "large": "おおきい",
+        "extra-large": "とても おおきい"
+      },
+      "blockStyle": {
+        "label": "ブロックの スタイル",
+        "help": "ソフトは おちついた いろ、クラシックは あざやかな いろです。",
+        "soft": "ソフト",
+        "classic": "クラシック"
+      },
+      "blockSize": {
+        "label": "ブロックの おおきさ",
+        "help": "おおきい ブロックは タップ しやすいです。",
+        "normal": "ふつう",
+        "large": "おおきい",
+        "extra-large": "とても おおきい"
+      },
+      "slowSpeed": {
+        "label": "ゆっくりの はやさ",
+        "help": "ゆっくりが オンの とき、ブロックと ブロックの あいだに まつ びょうすう。"
+      },
+      "pluginsIntro": "プラグインは ブロックと ツールを ふやします。プリセットに はいって いない ものを オンに しよう。",
+      "whatYouMake": {
+        "label": "つくる もの",
+        "help": "さきに でてくる ブロックと ツール。かえると したの プラグインも かわります。"
+      },
+      "server": {
+        "label": "サーバーの アドレス",
+        "help": "あなたの コンピューターの サーバーで 「しつもん」と 「プラネット」を ふやせます。じぶん だけで つかう ときは からに してね。",
+        "example": "http://localhost:8787",
+        "off": "ひとりで つかって います。",
+        "connecting": "つないで います…",
+        "lost": "つながりが きれました。もう いちど ためして います。サーバーが うごいて いるか たしかめてね。",
+        "connected": "つながりました： この サーバーには {features} が あります。",
+        "offersNothing": "つながりましたが、この サーバーには まだ なにも ありません。",
+        "badAddress": "それは ウェブ アドレスでは ありません。http:// か https:// で はじまります。",
+        "turnOn": "{plugins} を オンに する",
+        "allOn": "ある ものは ぜんぶ オンです"
+      },
+      "install": "アプリを インストール",
+      "installHelp": "この きかいに RobotBlocks Studio を いれると、アプリの ように ひらけます。インターネットが なくても つかえます。"
+    },
+    "project": {
+      "close": "じぶんの プロジェクトを とじる"
+    },
+    "projectMenu": {
+      "label": "プロジェクト",
+      "button": "{title}、プロジェクト メニュー",
+      "close": "プロジェクト メニューを とじる",
+      "save": "ほぞん する",
+      "saveHelp": "この きかいに ファイルとして のこします。",
+      "saveCopy": "コピーを ほぞん",
+      "saveCopyHelp": "おなじ ブロックの あたらしい ファイル。",
+      "open": "ひらく…",
+      "openHelp": "じぶんの プロジェクトか ファイルから プロジェクトを ひらく。",
+      "newProject": "あたらしく",
+      "newProjectHelp": "からっぽの ワークスペースで はじめる。",
+      "examples": "みほん…",
+      "examplesHelp": "じっこう したり かえたり できる できあがった プロジェクト。",
+      "export": "エクスポート…",
+      "exportHelp": "え、おと、または わける ための ファイルを つくる。",
+      "fileOf": ".{extension} ファイル"
+    },
+    "examples": {
+      "title": "プロジェクトの みほん",
+      "close": "みほんを とじる",
+      "intro": "みほんを えらぶと、その コピーが あたらしい プロジェクトとして ひらきます。",
+      "missingBlocks": "まだ アプリに ない ブロックが あります",
+      "openFailed": "この みほんは ひらけませんでした。インターネットに つながって いるか たしかめて、もう いちど やってみてね。",
+      "search": "みほんを さがす",
+      "noMatches": "さがした みほんは みつかりません。"
+    },
+    "shortcuts": {
+      "title": "キーボードのショートカット",
+      "close": "キーボードの ショートカットを とじる",
+      "keys": "キー",
+      "action": "すること",
+      "groups": {
+        "app": "どこでも",
+        "editor": "ブロック",
+        "moving": "ブロックを うごかす とき",
+        "plugins": "プラグインから"
+      },
+      "rows": {
+        "playOrStop": {
+          "keys": "スペース",
+          "action": "じっこう か ていし。キーを よむ プログラムが うごいて いる あいだは、スペースは プログラムに いきます： Escape で ていし"
+        },
+        "play": {
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "じっこう"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "ひらいて いる ものを とじる、または ていし"
+        },
+        "undo": {
+          "keys": "Ctrl/Cmd+Z",
+          "action": "１つもどす"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "やりなおす"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "ファイルに ほぞん"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "ファイルを ひらく"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "ウィンドウの つぎ か まえの ぶぶんへ いく"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "サイド パネルを かくす か だす"
+        },
+        "help": {
+          "keys": "?",
+          "action": "えらんで いる ブロックの せつめい"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "つぎ か まえの ブロック"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "ブロックの なかに はいる"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "この ブロックを もって いる ブロックへ でる"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "かたまりの さいしょ か さいごの ブロック"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "つぎ か まえの かたまり"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "スロットの えらぶ がめんを ひらく、または ブロックを もちあげる"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "した の ブロックは のこして、この ブロック だけ もちあげる"
+        },
+        "run": {
+          "keys": "R",
+          "action": "この かたまりを じっこう"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "ブロックを けす"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "ブロックを たたむ か ひろげる"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "スロットの あたいを ブロックとして ひきだす"
+        },
+        "menu": {
+          "keys": "Shift+F10, メニュー キー",
+          "action": "ブロックの メニュー"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "パレットへ いく"
+        },
+        "search": {
+          "keys": "/",
+          "action": "パレットを さがす"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "けんさく ボックスで： いちばん うえの けっかを ついか"
+        },
+        "pan": {
+          "keys": "Alt+やじるしキー",
+          "action": "みる ばしょを うごかす"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "コピー、きりとり、はりつけ、ふくせい"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "ズームイン、ズームアウト、100% に もどす"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "ぜんぶの ブロックを みせる"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "じっこう"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "ていし"
+        },
+        "stageSize": {
+          "keys": "Shift+スペース",
+          "action": "ステージを がめん いっぱいに する、または まどに もどす"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "みる ばしょを うえ か したに うごかす"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "ブロックを えらんで いない とき：ワークスペースの いちばん したへ"
+        },
+        "moveStack": {
+          "keys": "Shift+やじるしキー",
+          "action": "えらんだ かたまり、または えらんで いる ブロックの かたまりを うごかす"
+        },
+        "chooseSpot": {
+          "keys": "やじるしキー",
+          "action": "ブロックを おく ばしょを えらぶ"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "そこに おく"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "もとに もどす"
+        }
+      }
+    },
+    "openReport": {
+      "label": "ひらく ときに かえた こと",
+      "close": "OK、とじる",
+      "fixedOne": "この プロジェクトの もんだいを 1つ なおしました。",
+      "fixedMany": "この プロジェクトの もんだいを {count}つ なおしました。",
+      "needsPluginOne": "1この ブロックに {plugin} プラグインが ひつようです。",
+      "needsPluginMany": "{count}この ブロックに {plugin} プラグインが ひつようです。",
+      "notInAppOne": "1この ブロックが この アプリに ないので、はいいろの ブロックに なり、かたまりは そこで とまります。",
+      "notInAppMany": "{count}この ブロックが この アプリに ないので、はいいろの ブロックに なり、かたまりは そこで とまります。",
+      "unknownOne": "1この ブロックは この バージョンの RobotBlocks Studio より あたらしいので、つかえません。",
+      "unknownMany": "{count}この ブロックは この バージョンの RobotBlocks Studio より あたらしいので、つかえません。",
+      "newerPlugin": "この プロジェクトは あたらしい {plugin} プラグインを つかって いるので、まだ つかえない ブロックが あります。",
+      "upgradeFailed": "{plugin} の ブロックを こうしん できなかったので、いまは つかえません。",
+      "missingAsset": "ファイル {name} が ありません。",
+      "tooManyBlocks": "なにも ついか しませんでした： プロジェクトに いれられる ブロックは 50,000こ までです。"
+    },
+    "stageMoveHelp": "やじるしキーで ステージを うごかします。Shift と やじるしキーで おおきさを かえます。",
+    "tools": {
+      "maximize": "さいだいか",
+      "restore": "もとの おおきさ",
+      "dock": "サイド パネルの よこに くっつける",
+      "undock": "ウィンドウの うえに うかべる",
+      "close": "とじる",
+      "docked": "くっつけた ツール",
+      "moveHelp": "Alt と やじるしキーで この ウィンドウを うごかします。Alt と Shift と やじるしキーで おおきさを かえます。",
+      "stopped": "この ツールは うごかなく なりました。",
+      "reopen": "もう いちど ひらく",
+      "closeQuestion": "ブロックを つくらずに {tool} を とじますか？",
+      "closeYes": "とじる",
+      "closeNo": "ひらいた まま",
+      "minimize": "さいしょうか",
+      "backToWindow": "ウィンドウに もどす",
+      "minimizeStage": "ステージを さいしょうか",
+      "maximizeStage": "ステージを さいだいか"
+    },
+    "export": {
+      "working": "{name} を つくって います…",
+      "done": "{name} が できました。",
+      "failed": "{name} を つくれませんでした。"
+    },
+    "toolsList": {
+      "search": "ツールを さがす",
+      "noMatches": "さがした ツールは みつかりません。",
+      "moreTools": "ほかの ツール",
+      "noTools": "まだ オンに なって いる ツールは ありません。",
+      "turnOn": "ツールを オンに する"
+    },
+    "presets": {
+      "saveTitle": "プリセットとして ほぞん",
+      "openTitle": "プリセットを ひらく",
+      "close": "とじる",
+      "saveIntro": "いま オンの プラグインと せっていを、クラスで わけられる プリセット ファイルとして ほぞん します。テーマと げんごは ひとり ひとりの ものの ままです。",
+      "nameLabel": "プリセットの なまえ",
+      "save": "プリセットを ほぞん",
+      "untitled": "じぶんの プリセット",
+      "saved": "{name} を ほぞん しました。ファイルを クラスで わけてね。",
+      "fileLabel": "プリセット ファイルを えらぶ…",
+      "notPreset": "これは プリセット ファイルでは ありません。",
+      "switchTitle": "プリセットを かえますか？",
+      "switchQuestion": "{name} に かえますか？ プロジェクトは ひらいた ままです。",
+      "switchYes": "かえる",
+      "switchNo": "キャンセル",
+      "saveButton": "プリセットとして ほぞん…",
+      "openButton": "プリセットを ひらく…"
+    },
+    "tray": {
+      "label": "さいしょうか した ウィンドウ",
+      "bringBack": "{name} を もどす"
+    }
+  },
+  "storage": {
+    "myProjects": "じぶんの プロジェクト",
+    "newProject": "あたらしい プロジェクト",
+    "openFile": "ファイルを ひらく…",
+    "open": "ひらく",
+    "rename": "なまえを かえる",
+    "delete": "けす",
+    "save": "ほぞん する",
+    "cancel": "キャンセル",
+    "untitled": "なまえ なし",
+    "projectName": "プロジェクトの なまえ",
+    "noProjects": "まだ プロジェクトが ありません。あたらしく つくって はじめよう。",
+    "deleteQuestion": "この プロジェクトを けしますか？ もとに もどせません。",
+    "exportAll": "ぜんぶ エクスポート",
+    "importBackup": "バックアップを よみこむ…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "まえの バージョンを ダウンロード",
+    "sameProject": "この プロジェクトは もう じぶんの プロジェクトに あります：",
+    "replace": "おきかえる",
+    "keepBoth": "りょうほう のこす",
+    "fileType": "RobotBlocks の プロジェクト",
+    "openableFiles": "RobotBlocks で ひらける ファイル",
+    "openFailed": "ファイルを ひらけませんでした",
+    "saveFailed": "ファイルを ほぞん できませんでした",
+    "saveFailedWords": "プロジェクトは まだ ここに あります。もう いちど やるか、べつの ばしょに ほぞん してね。",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "おきかえる？ あわせる？",
+      "words": "「おきかえる」は この プロジェクトの かわりに {title} を ひらきます。「あわせる」は その ブロックを この プロジェクトに ついか します。この プロジェクトの せっていは そのままです。",
+      "replace": "おきかえる",
+      "merge": "あわせる",
+      "mergeStep": "プロジェクトを あわせる"
+    },
+    "saved": "ほぞん しました",
+    "saving": "ほぞんちゅう…",
+    "full": "ほぞん できませんでした。ブラウザの ようりょうが いっぱいです。いますぐ プロジェクトを ダウンロード してね。",
+    "download": "ダウンロード",
+    "openInAnotherTab": "この プロジェクトは べつの タブで ひらいて います。",
+    "updateTitle": "アップデートの じゅんび かんりょう",
+    "updateReady": "あたらしい バージョンが あります。おわったら よみこみなおしますか？",
+    "updateNeeded": "この バージョンに ひつような ファイルが なくなりました。よみこみなおして あたらしい バージョンに してね。",
+    "reload": "よみこみなおす",
+    "later": "あとで",
+    "fileProblems": {
+      "notAProject": "これは RobotBlocks の プロジェクトでは ありません。",
+      "damaged": "この プロジェクト ファイルは こわれて います。",
+      "newerFormat": "この プロジェクトは あたらしい RobotBlocks Studio で つくられました。よみこみなおして アップデート してね。",
+      "badPath": "この ファイルは へんな ばしょに ぶぶんが あるので、ひらきませんでした。",
+      "tooManyFiles": "この ファイルは ぶぶんが おおすぎます（1,000 より おおい）。",
+      "projectTooBig": "この プロジェクトは おおきすぎて ひらけません（20 MB より おおい）。",
+      "assetTooBig": "この ファイルの なかの おとか えが おおきすぎます（20 MB より おおい）。",
+      "assetsTooBig": "この ファイルの おとと えが ぜんぶで おおきすぎます（100 MB より おおい）。",
+      "backupTooBig": "この バックアップは おおきすぎて ひらけません（500 MB より おおいか、120 MB より おおきい プロジェクトが あります）。",
+      "tooManyBlocks": "なにも ついか しませんでした： プロジェクトに いれられる ブロックは 50,000こ までです。"
+    }
+  },
+  "editor": {
+    "palettes": "パレット",
+    "search": "ブロックを さがす",
+    "clearSearch": "けんさくを けす",
+    "searchResults": "けんさく けっか",
+    "expandAll": "ぜんぶ ひろげる",
+    "collapseAll": "ぜんぶ たたむ",
+    "openAllPalettes": "パレットを ぜんぶ ひらく",
+    "closeAllPalettes": "パレットを ぜんぶ とじる",
+    "noResults": "あう ブロックは ありません",
+    "yes": "はい",
+    "no": "いいえ",
+    "choosePicture": "えを えらぶ",
+    "chooseSound": "おとを えらぶ",
+    "chooseFile": "ファイルを えらぶ",
+    "close": "とじる",
+    "trash": "ゴミばこ",
+    "trashEmpty": "ゴミばこは からです。",
+    "restore": "すてた ブロックを もどす",
+    "restoreAll": "ぜんぶ もどす",
+    "showStack": "かたまり {stack} を みせる",
+    "emptyTrash": "ゴミばこを からに する",
+    "emptyTrashAsk": "これらの ブロックを ずっと けしますか？",
+    "emptyTrashYes": "はい、からに する",
+    "emptyTrashNo": "いいえ、のこす",
+    "deletedJustNow": "いま けした",
+    "deletedWhen": "{when} に けした",
+    "moreBlocks": "+ほかに {count}こ",
+    "deleteForever": "ずっと けす",
+    "deleteForeverAsk": "これを ずっと けしますか？",
+    "deleteForeverNo": "のこす",
+    "showAll": "ぜんぶの ブロックを みせる",
+    "zoomIn": "ズームイン",
+    "zoomOut": "ズームアウト",
+    "select": "ブロックを えらぶ",
+    "blockMenu": "ブロックの メニュー",
+    "workspaceMenu": "ワークスペースの メニュー",
+    "help": "せつめい",
+    "example": {
+      "title": "みほん： ドラッグして だすか、タップして ついか",
+      "add": "{block} の みほんを ついか： {words}"
+    },
+    "duplicate": "ふくせい",
+    "duplicateJustThis": "この ブロック だけ ふくせい",
+    "takeOutJustThis": "この ブロック だけ とりだす",
+    "copy": "コピー",
+    "delete": "けす",
+    "addSlot": "{slot} を ついか",
+    "removeSlot": "{slot} を とる",
+    "paste": "はりつけ",
+    "tidyUp": "せいとん",
+    "needsPlugin": "この ブロックには {plugin} プラグインが ひつようです。",
+    "belongsInside": "これは {block} ブロックの なかで いちばん よく うごきます。",
+    "warning": "ちゅうい",
+    "blocksInTrashOne": "ブロック 1こ",
+    "collapse": "たたむ",
+    "expand": "ひろげる",
+    "expandBadge": "{hidden} を ひろげる",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} で もんだい",
+    "showMe": "みせて",
+    "blocksInTrash": "ブロック {count}こ",
+    "steps": {
+      "add": "ブロックを ついか",
+      "move": "ブロックを うごかす",
+      "delete": "ブロックを けす",
+      "restore": "ブロックを もどす",
+      "restoreAll": "ブロックを ぜんぶ もどす",
+      "duplicate": "ブロックを ふくせい",
+      "paste": "ブロックを はりつけ",
+      "tidy": "せいとん",
+      "collapse": "ブロックを たたむ",
+      "expand": "ブロックを ひろげる",
+      "setSlot": "あたいを かえる"
+    },
+    "errors": {
+      "pluginBug": "この ブロックの なかで なにか うまく いきませんでした。",
+      "tooDeep": "アクションの なかに アクションが おおすぎます。",
+      "tooManyThreads": "いちどに うごいて いる かたまりが おおすぎます。",
+      "missingPlugin": "この ブロックには オフに なって いる プラグインが ひつようです。",
+      "needsNumber": "ここには かずが ひつようですが、{value} が きました。",
+      "needsText": "ここには もじが ひつようですが、{value} が きました。",
+      "needsYesNo": "ここには はい か いいえが ひつようですが、{value} が きました。",
+      "runningBlock": "うごいて いる ブロックは とれません。",
+      "tooManyEdits": "この プログラムは じぶんを かえすぎました。",
+      "tooSmall": "{value} は ここでは ちいさすぎます。",
+      "tooBig": "{value} は ここでは おおきすぎます。",
+      "needsWhole": "ここには せいすうが ひつようですが、{value} が きました。",
+      "notAllowed": "{value} は ここで えらべる ものでは ありません。",
+      "empty": "からっぽには できません。"
+    },
+    "myBlocks": {
+      "title": "じぶんの ブロック",
+      "saveTitle": "じぶんの ブロックに ほぞん",
+      "nameLabel": "なまえ",
+      "save": "ほぞん する",
+      "cancel": "キャンセル",
+      "needs": "{plugin} プラグインが ひつよう"
+    }
+  },
+  "plugins": {
+    "search": "プラグインを さがす",
+    "noMatches": "さがした プラグインは みつかりません。",
+    "reset": "プリセットに もどす",
+    "turnAllOn": "ぜんぶ オン",
+    "turnAllOff": "ぜんぶ オフ",
+    "tagNeeds": "{names} が ひつよう",
+    "tagNeededBy": "{names} が つかう",
+    "askTurnOn": "{plugin} には {names} も ひつようです。それも オンに しますか？",
+    "askTurnOff": "{names} には {plugin} が ひつようです。ぜんぶ オフに しますか？",
+    "placeholders": "これらの プラグインの ブロックは、また オンに するまで はいいろの かわりの ブロックに なります。",
+    "turnOnTitle": "プラグインを オンに しますか？",
+    "turnOffTitle": "プラグインを オフに しますか？",
+    "turnOff": "オフに する",
+    "cancel": "キャンセル",
+    "offer": "この プロジェクトは {names} を つかって います。いま オンに しますか？",
+    "turnOn": "オンに する",
+    "notNow": "いまは しない",
+    "openSettings": "{name}の せってい",
+    "groups": {
+      "blocks": "ブロック",
+      "tools": "ツール",
+      "files": "ファイル",
+      "app": "アプリ",
+      "other": "そのほか"
+    }
+  }
+}

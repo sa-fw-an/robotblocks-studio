@@ -1,0 +1,32 @@
+{
+  "title": "Arpegio",
+  "description": "Mä llikan sapa sartapatak mä semitono chimpum, manqhan kunkanakax ukarjam waqat ist'am, ukat mä lurawijam imam.",
+  "templates": {
+    "arpeggio": "arpegio"
+  },
+  "arpeggio": {
+    "label": "arpegio",
+    "slots": {
+      "columns": "sartanaka"
+    },
+    "help": "Arpegio herramienta jist'arañatak ch'iqt'am, aka qawqha sartani mä llika. Manqhan sapa kunkax sapa sartan mä kut waqi, sartan semitononakapampi wichayaru."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "save": "Lurawijam waqaychaña",
+  "clear": "Pichaña",
+  "moveUp": "Patxar apanaqaña",
+  "moveDown": "Aynachar apanaqaña",
+  "grid": "Arpegio sartanaka",
+  "semitones": "Semitononaka",
+  "cell": "Sarta {step}, {semitones} semitono wichayaru",
+  "actionName": "arpegio",
+  "steps": {
+    "save": "Arpegio lurawijam waqaychaña"
+  },
+  "toolDescription": "Mä tinkuq kunka mä uñnaqar tukuyaña",
+  "more": "Juk'amp lurawinaka",
+  "status": "{steps} sartat {marked} chimpuntata",
+  "playingStatus": "{steps} sartat {step} waqaski",
+  "made": "Arpegio lurawiw luratawa. Paskañax kutt'ayi."
+}

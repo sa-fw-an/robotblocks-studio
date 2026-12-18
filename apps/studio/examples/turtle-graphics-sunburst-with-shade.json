@@ -8,14 +8,14 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 2 }
   ],
   "settings": {},
   "pluginData": {},
   "assets": [],
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b25", "x": 286, "y": 40 },
+    { "top": "b25", "x": 286, "y": 463 },
     { "top": "b33", "x": 40, "y": 467 }
   ],
   "blocks": {

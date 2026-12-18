@@ -1,5 +1,53 @@
 {
+  "title": "Criador de ritmo",
+  "description": "Réguas de bateria que você divide em ritmos e depois salva como blocos de bateria e ritmo.",
+  "templates": {
+    "rhythm-maker": "criador de ritmo"
+  },
   "rhythm-maker": {
-    "label": "criador de ritmo"
-  }
+    "label": "criador de ritmo",
+    "help": "Clique para abrir o Criador de ritmo. Cada bloco definir bateria ou definir instrumento de dentro cria uma régua, do tamanho dos blocos de ritmo dentro dele."
+  },
+  "tool": {
+    "rulers": "Réguas",
+    "playAll": "Tocar tudo",
+    "stop": "Parar",
+    "playRuler": "Tocar {drum}",
+    "stopRuler": "Parar {drum}",
+    "saveRhythms": "Salvar ritmos",
+    "saveDrumMachine": "Salvar bateria eletrônica",
+    "undo": "Desfazer",
+    "clear": "Limpar",
+    "mode": "Clicar em um pedaço vai",
+    "split": "Dividir",
+    "join": "Juntar",
+    "rest": "Pausa",
+    "tap": "Bater",
+    "parts": "Partes",
+    "cell": "{drum}, pedaço {number}, {value}",
+    "restCell": "{drum}, pedaço {number}, {value}, pausa",
+    "tapNow": "Bata o pedaço agora.",
+    "rhythmName": "ritmo",
+    "drumAction": "ação {drum}",
+    "madeRhythms": "A ação do ritmo foi feita. Desfazer tira ela de volta.",
+    "madeDrumMachine": "As ações da bateria eletrônica foram feitas. Desfazer tira elas de volta.",
+    "circleView": "Visão em círculo",
+    "circle": "Réguas como anéis, tocadas no sentido horário a partir do topo",
+    "ringOrder": "Anéis do meio para fora:",
+    "more": "Mais ações",
+    "view": "Mostrar as réguas como",
+    "rowsView": "Linhas",
+    "splitHint": "Clique em um pedaço para cortá-lo em {parts}.",
+    "joinHint": "Clique em um pedaço para juntá-lo ao próximo.",
+    "restHint": "Clique em um pedaço para virar pausa, ou para voltar a soar.",
+    "tapHint": "Clique em um pedaço, espere quatro contagens e depois bata um ritmo nele.",
+    "countIn": "Contando…",
+    "playing": "Tocando. Aperte Parar para terminar.",
+    "status": "Pedaços: {pieces}, pausas: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Salvar os ritmos",
+    "saveDrumMachine": "Salvar a bateria eletrônica"
+  },
+  "toolDescription": "Bata padrões de bateria"
 }

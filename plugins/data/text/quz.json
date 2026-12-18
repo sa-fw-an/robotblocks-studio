@@ -1,98 +1,120 @@
 {
+  "title": "Datokuna",
+  "description": "Sapa tawqapaq chanikunapa qutun, sutiyuq chanikunapa simi taqinkunapas.",
   "palettes": {
-    "heap": "Montón",
+    "heap": "Qutu",
     "dictionary": "Simi taqi"
+  },
+  "errors": {
+    "notAHeap": "Kayqa mana qutuchu. Qutuqa corchetekunapi lista, [1, 2, 3] hina.",
+    "notADictionary": "Kayqa mana simi taqichu. Simi taqiqa kichanapaqkunapi kachkan, {\"key\": 0} hina.",
+    "reservedName": "'{key}' nisqaqa kaypi mana suti hina llamk’achikuyta atinchu. Hukta akllay.",
+    "missingFile": "Proyectoman yapasqa datos archivota akllay. Akllasqaña kaptinqa, kay navegadorpi mana kanchu: kaqmanta yapay.",
+    "otherSite": "Kay app sitionpi utaq servidorninpi direccionkunallam llamk'achikunman. /heap.json hina direccionta pruebay.",
+    "pageUnread": "Mana atikurqanchu kay direccionmanta qututa cargayta. Qhawariy paginaqa kanchu, kutichinchu.",
+    "pageUnsent": "Mana atikurqanchu kay direccionman qututa apachiyta. Qhawariy paginaqa kanchu, kutichinchu."
   },
   "push": {
     "label": "tawqay",
-    "slots": {
-      "value": "tupu"
-    }
+    "slots": { "value": "chani" },
+    "help": "Qutupa hawanman huk chanita churan."
   },
   "pop": {
-    "label": "hurquy"
+    "label": "hurquy",
+    "help": "Qutupa hawanpi chanita hurqun, kutichimuntaq. Ch’usaq qutuqa 0 nisqata qun."
   },
   "index": {
-    "label": "valor en la pila",
-    "slots": {
-      "index": "posición"
-    }
+    "label": "qutupi kaq",
+    "slots": { "index": "ñiqi" },
+    "help": "Qutupi kay k’itipi chanita kutichimun, 1 nisqamanta yupaspa. -1 qhipa chanim."
   },
   "set-entry": {
-    "slots": {
-      "index": "posición",
-      "value": "tupu"
-    }
+    "label": "qutupi huk kaqta churay",
+    "slots": { "index": "ñiqi", "value": "chani" },
+    "help": "Qutupi kay k’itiman huk chanita churan, 1 nisqamanta yupaspa."
   },
   "length": {
-    "label": "qutuq sunin"
+    "label": "qutupa sunin",
+    "help": "Qutupi hayk’a chanikuna kasqanta kutichimun."
   },
   "is-empty": {
-    "label": "Llapan qutupi mana kanchu?"
+    "label": "qutu ch’usaqchu?",
+    "help": "Arí, qutupi mana chanikuna kaptin."
   },
   "empty": {
-    "label": "ch’usaq qutu"
+    "label": "qututa ch’usaqyachiy",
+    "help": "Qutumanta llapan chanikunata hurqun."
   },
   "reverse": {
-    "label": "Qutu tikray"
+    "label": "qututa tikray",
+    "help": "Qututa tikran: hawa chaniqa urayman rin."
   },
   "heap": {
-    "label": "montón"
+    "label": "qutu",
+    "help": "Llapan qututa qillqa hina kutichimun, [1, 2, 3] hina."
   },
   "show-heap": {
-    "label": "qutu rikuchiy"
+    "label": "qutu rikuchiy",
+    "help": "Llapan qututa ñit’in, [1, 2, 3] hina."
   },
   "save-heap": {
-    "label": "Qutupi waqaychay",
-    "slots": {
-      "file": "kipu"
-    }
+    "label": "qututa waqaychay",
+    "slots": { "file": "kipu" },
+    "help": "Qututa computadoraykipi huk archivoman waqaychan."
   },
   "set-heap": {
-    "label": "Qutu kutichiy",
-    "slots": {
-      "heap": "montón"
-    }
+    "label": "qututa churay",
+    "slots": { "heap": "qutu" },
+    "help": "Qututa corchetekunapi listamanta hunt’achin, [1, 2, 3] hina."
+  },
+  "load-heap": {
+    "label": "qututa cargay",
+    "slots": { "file": "kipu" },
+    "help": "Qututa proyectoman yapasqa datos archivomanta hunt’achin, [1, 2, 3] hina listayuq."
+  },
+  "load-heap-from-web": {
+    "label": "qututa webmanta cargay",
+    "slots": { "address": "direccion" },
+    "help": "Qututa kay app sitionpi utaq servidorninpi huk web direccionmanta hunt'achin, [1, 2, 3] hina listawan kutichin."
+  },
+  "save-heap-to-web": {
+    "label": "qututa webman waqaychay",
+    "slots": { "address": "direccion" },
+    "help": "Qututa, [1, 2, 3] hina lista, kay app sitionpi utaq servidorninpi huk web direccionman apachin."
   },
   "set": {
     "label": "chani churay",
-    "slots": {
-      "name": "nombre",
-      "key": "kichanapaq",
-      "value": "tupu"
-    }
+    "slots": { "name": "suti", "key": "kichana", "value": "chani" },
+    "help": "Kay sutiyuq simi taqipi kay kichanapaq uranpi huk chanita waqaychan."
   },
   "get": {
-    "label": "valorta tariy",
-    "slots": {
-      "name": "nombre",
-      "key": "kichanapaq"
-    }
+    "label": "chanita hurquy",
+    "slots": { "name": "suti", "key": "kichana" },
+    "help": "Kay sutiyuq simi taqipi kay kichanapaq uranpi chanita kutichimun, utaq 0 mana kaptin."
   },
   "dictionary": {
     "label": "simi taqi",
-    "slots": {
-      "name": "nombre"
-    }
+    "slots": { "name": "suti" },
+    "help": "Llapan simi taqita qillqa hina kutichimun, {\"key\": 0} hina."
   },
   "show-dictionary": {
-    "label": "diccionariota rikuchiy",
-    "slots": {
-      "name": "nombre"
-    }
+    "label": "simi taqita rikuchiy",
+    "slots": { "name": "suti" },
+    "help": "Llapan simi taqita ñit’in, {\"key\": 0} hina."
   },
   "save-dictionary": {
-    "label": "diccionariota waqaychay",
-    "slots": {
-      "name": "nombre",
-      "file": "kipu"
-    }
+    "label": "simi taqita waqaychay",
+    "slots": { "name": "suti", "file": "kipu" },
+    "help": "Simi taqita computadoraykipi huk archivoman waqaychan."
   },
   "set-dictionary": {
-    "label": "diccionario churay",
-    "slots": {
-      "name": "nombre",
-      "dictionary": "simi taqi"
-    }
+    "label": "simi taqita churay",
+    "slots": { "name": "suti", "dictionary": "simi taqi" },
+    "help": "Simi taqita kichanapaqkunapi qillqamanta hunt’achin, {\"key\": 0} hina."
+  },
+  "load-dictionary": {
+    "label": "simi taqita cargay",
+    "slots": { "name": "suti", "file": "kipu" },
+    "help": "Simi taqita proyectoman yapasqa datos archivomanta hunt’achin, {\"key\": 0} hina qillqayuq."
   }
 }

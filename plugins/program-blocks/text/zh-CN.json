@@ -1,24 +1,59 @@
 {
   "title": "程序",
+  "description": "在程序运行时创建、连接、运行、移动和删除其他积木的积木。",
   "palettes": {
     "program": "程序"
   },
+  "errors": {
+    "noBlock": "没有 id 为“{block}”的积木。",
+    "unknownBlock": "创建积木不认识“{name}”。请用 note、tempo、silence、start，或者积木的完整名称，比如 turtle.forward。",
+    "notLoose": "积木“{block}”必须在它自己那一叠的最上面。",
+    "insideItself": "一叠积木不能连接到它自己里面。",
+    "placeTaken": "积木“{block}”那个位置已经有积木了。",
+    "pluggedBlock": "积木“{block}”插在一个插槽里，所以不能单独删除。"
+  },
   "make-block": {
-    "label": "创建块",
+    "label": "创建积木",
     "slots": {
       "name": "名称",
       "inputs": "输入"
-    }
+    },
+    "help": "创建一个新积木，并给出它的 id。试试 note 加上音高、八度和音符时值，比如 sol、4、4。"
   },
   "connect-block": {
+    "label": "连接积木",
+    "slots": {
+      "parent": "父积木",
+      "place": "位置",
+      "child": "子积木"
+    },
     "options": {
-      "next": "下方"
-    }
+      "next": "下方",
+      "do": "里面"
+    },
+    "help": "把 id 为子积木的那一叠挂到父积木下面，或者放进它里面。"
+  },
+  "run-block": {
+    "label": "运行积木",
+    "slots": {
+      "block": "积木"
+    },
+    "help": "运行这个 id 的积木，以及它下面的积木。开始积木会启动它自己的那一叠。"
   },
   "move-block": {
+    "label": "移动积木",
     "slots": {
-      "x": "X座標",
-      "y": "Y座標"
-    }
+      "block": "积木",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "把这个 id 的那一叠移到工作空间里的 x 和 y 位置。"
+  },
+  "delete-block": {
+    "label": "删除积木",
+    "slots": {
+      "block": "积木"
+    },
+    "help": "删除这个 id 的积木，以及它下面和里面的所有积木。"
   }
 }

@@ -13,6 +13,8 @@ export type OpenTool = {
   waitingBlock: BlockId | undefined;
   // How many times a tool block opened it: the tool's view is drawn fresh each time, so it reads its block again.
   openCount: number;
+  // Put away in the tray: the window stays open, with its work, but doesn't show.
+  isMinimized: boolean;
 };
 
 /** The open tool windows, the last one on top, and the ways to change them. Tools also ask it to show a block. */
@@ -20,10 +22,14 @@ export type ToolStore = {
   read: () => readonly OpenTool[];
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Opens a tool, or brings its open window to the front. From a tool block it draws the tool fresh for
-   * that block, asking first while the tool has unsaved work. */
+  /** Opens a tool, or brings its open window to the front, back from the tray if it was minimized. From a
+   * tool block it draws the tool fresh for that block, asking first while the tool has unsaved work. */
   open: (tool: string, options?: { openedFrom?: BlockId }) => void;
   bringToFront: (tool: string) => void;
+  /** Puts the window away in the tray, keeping its work. */
+  minimize: (tool: string) => void;
+  /** Brings a minimized window back from the tray, on top of the others. */
+  restore: (tool: string) => void;
   setUnsavedWork: (tool: string, hasUnsavedWork: boolean) => void;
   /** Closes the window, or asks first while the tool has unsaved work. */
   askToClose: (tool: string) => void;
@@ -35,6 +41,10 @@ export type ToolStore = {
   showBlock: (block: BlockId) => void;
   /** Calls `listener` with each block a tool asks to show. Gives back a function that stops listening. */
   listenForShownBlocks: (listener: (block: BlockId) => void) => () => void;
+  /** Asks the window to show a palette by its full name, for a plugin's `api.tools.showPalette`. */
+  showPalette: (palette: string) => void;
+  /** Calls `listener` with each palette a plugin asks to show. Gives back a function that stops listening. */
+  listenForShownPalettes: (listener: (palette: string) => void) => () => void;
 };
 
 type Change = (open: readonly OpenTool[]) => readonly OpenTool[];
@@ -65,13 +75,14 @@ function reopen(shown: OpenTool, openedFrom: BlockId): OpenTool {
 // A window opened again from the Tools list just comes to the front, keeping its work.
 // So does one already asking its close question: that question is answered first.
 function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId): OpenTool[] {
-  const shown = open.find((candidate) => candidate.tool === tool);
+  const found = open.find((candidate) => candidate.tool === tool);
   const others = without(open, tool);
-  if (shown === undefined) {
+  if (found === undefined) {
     const openBefore = open.length;
     const fresh = { tool, openedFrom, hasUnsavedWork: false, openBefore, openCount: 0 };
-    return [...others, { ...fresh, ...NOT_ASKING }];
+    return [...others, { ...fresh, ...NOT_ASKING, isMinimized: false }];
   }
+  const shown = { ...found, isMinimized: false };
   if (openedFrom === undefined || shown.isAskingToClose) return [...others, shown];
   if (!shown.hasUnsavedWork) return [...others, reopen(shown, openedFrom)];
   return [...others, { ...shown, isAskingToClose: true, waitingBlock: openedFrom }];
@@ -109,27 +120,60 @@ function makeBlockShowing(): Pick<ToolStore, 'showBlock' | 'listenForShownBlocks
   };
 }
 
-/** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
-export function makeToolStore(): ToolStore {
-  let open: readonly OpenTool[] = [];
-  const listeners = new Set<() => void>();
-  function change(next: Change): void {
-    open = next(open);
-    for (const listener of listeners) listener();
-  }
+// Plugins ask to show a palette; the window listens and opens it.
+function makePaletteShowing(): Pick<ToolStore, 'showPalette' | 'listenForShownPalettes'> {
+  const listeners = new Set<(palette: string) => void>();
   return {
-    read: () => open,
+    showPalette: (palette) => {
+      for (const listener of [...listeners]) listener(palette);
+    },
+    listenForShownPalettes(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}
+
+// The views that redraw after each change to the store.
+function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void } {
+  const listeners = new Set<() => void>();
+  return {
+    tellAll: () => {
+      for (const listener of listeners) listener();
+    },
     subscribe(listener) {
       listeners.add(listener);
       return () => {
         listeners.delete(listener);
       };
     },
+  };
+}
+
+/** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
+export function makeToolStore(): ToolStore {
+  let open: readonly OpenTool[] = [];
+  const listeners = makeListeners();
+  function change(next: Change): void {
+    open = next(open);
+    listeners.tellAll();
+  }
+  return {
+    read: () => open,
+    subscribe: listeners.subscribe,
     open: (tool, options) => {
       change((now) => openTool(now, tool, options?.openedFrom));
     },
     bringToFront: (tool) => {
       change((now) => toFront(now, tool));
+    },
+    minimize: (tool) => {
+      change((now) => update(now, tool, { isMinimized: true }));
+    },
+    restore: (tool) => {
+      change((now) => toFront(update(now, tool, { isMinimized: false }), tool));
     },
     setUnsavedWork: (tool, hasUnsavedWork) => {
       change((now) => update(now, tool, { hasUnsavedWork }));
@@ -144,5 +188,6 @@ export function makeToolStore(): ToolStore {
       change((now) => now.filter((shown) => tools.has(shown.tool)));
     },
     ...makeBlockShowing(),
+    ...makePaletteShowing(),
   };
 }

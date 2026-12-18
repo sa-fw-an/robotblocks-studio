@@ -1,13 +1,27 @@
 {
   "title": "Kunka lluskhachik",
+  "description": "Ima frecuenciamanpas lluskhay, rispa uyariy, frecuenciakunatataq notakuna hina waqaychay.",
   "templates": {
     "pitch-slider": "Kunka lluskhachik"
   },
   "pitch-slider": {
-    "label": "Kunka lluskhachik"
+    "label": "Kunka lluskhachik",
+    "help": "Ñit’iy Kunka lluskhachikta kicharinaykipaq. Ukhunpi sapa hertz bloqueqa huk lluskhachikta qun, frecuencianmanta huk pusaq pata uraymanta huk pusaq pata hanaqkama."
   },
-  "moveUp": "wichay",
-  "moveDown": "uraqay",
-  "reset": "Reset nisqa",
-  "actionName": "deslizador"
+  "save": "Ruway hina waqaychay",
+  "hint": "Huk lluskhachikta aysay, utaq flechakunawan huk kuskan tonota kuyuchiy (Shift huk pusaq patapaq).",
+  "slider": "Lluskhachik {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Wichayman kuyuchiy",
+  "moveDown": "Urayman kuyuchiy",
+  "reset": "Qallariyman kutichiy",
+  "actionName": "lluskhachik",
+  "steps": {
+    "save": "Lluskhachikkunata ruway hina waqaychay"
+  },
+  "toolDescription": "Lluskhay ima kunkatapas tarinaykipaq",
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "playingStatus": "{number} lluskhachikta waqachishan",
+  "made": "Kunka lluskhachik ruwayta ruwarqan. Paskayqa kutichinmi."
 }

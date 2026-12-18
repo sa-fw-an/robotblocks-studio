@@ -1,0 +1,63 @@
+/* The Pitch Slider. Colours come only from the theme's CSS variables. */
+
+/* The sliders share the width, side by side in the middle; each one's track fills the height the window has. */
+.pitch-slider-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.pitch-slider-column {
+  display: flex;
+  flex: 1 1 8rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 8rem;
+  max-width: 16rem;
+  min-height: 18rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: color-mix(
+    in srgb,
+    var(--block-music-pitch-fill, var(--ui-accent)) 12%,
+    var(--ui-panel)
+  );
+}
+
+.pitch-slider-column[data-sounding] {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+}
+
+.pitch-slider-hertz {
+  color: var(--ui-text);
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Upright, with the low end at the bottom; the tool window's own input look doesn't suit a slider. */
+.rbs-tool-body .pitch-slider-track {
+  flex: 1;
+  align-self: center;
+  width: 2.75rem;
+  min-height: 8rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--ui-accent);
+  direction: rtl;
+  writing-mode: vertical-lr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pitch-slider-column {
+    transition:
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

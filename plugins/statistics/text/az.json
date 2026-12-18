@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Statistika",
+  "description": "Layihənin hansı bloklardan istifadə etdiyini göstərən diaqram və onun çaldıqları və çəkdikləri haqqında rəqəmlər.",
+  "statistics": {
+    "label": "statistika",
+    "help": "Statistika alətini açmaq üçün kliklə: layihənin istifadə etdiyi blokların diaqramı və onun çaldığı notalar, təbillər və tısbağa hərəkətləri haqqında rəqəmlər."
+  },
+  "refresh": "Yenilə",
+  "counted": "Statistika yeniləndi.",
+  "uses": "Layihən nədən istifadə edir",
+  "usesCaption": "Hər plagindən bloklar",
+  "plugin": "Plagin",
+  "blocks": "Bloklar",
+  "noBlocks": "Hələ blok yoxdur. Burada sayıldığını görmək üçün bir neçə blok əlavə et.",
+  "played": "Nə çaldı",
+  "counting": "Saymaq üçün layihə səssiz çalınır…",
+  "notes": "Çalınan notalar:",
+  "noNotes": "Heç bir nota çalınmadı",
+  "lowest": "Ən aşağı nota:",
+  "highest": "Ən yüksək nota:",
+  "noteNames": "İstifadə olunan nota adları:",
+  "listSeparator": ",",
+  "triplets": "Triollardakı notalar:",
+  "quintuplets": "Kvintollardakı notalar:",
+  "drumHits": "Təbil zərbələri:",
+  "noDrums": "Təbil zərbəsi yoxdur",
+  "moved": "Tısbağaların getdiyi yol:",
+  "drew": "Tısbağaların çəkdiyi yol:",
+  "steps": "{steps} addım",
+  "noMoves": "Tısbağa hərəkəti yoxdur",
+  "runLength": "İcra müddəti:",
+  "seconds": "{seconds} saniyə",
+  "endedWithError": "Bir blokda xəta oldu, ona görə layihənin çaldıqlarının bir hissəsi burada olmaya bilər.",
+  "endedAtTimeLimit": "Layihə {seconds} saniyədən çox çalır, ona görə yalnız başlanğıcı sayılır.",
+  "endedAtBlockLimit": "Layihə bitirmək üçün çox blok icra edir, ona görə yalnız başlanğıcı sayılır.",
+  "toolLine": "Layihənin nədən istifadə etdiyi və nə çaldığı",
+  "total": "Layihədə {count} blok var",
+  "rubric": {
+    "title": "İstifadə olunan bacarıqlar",
+    "caption": "Hər sahədən neçə növ blok var",
+    "areas": {
+      "rhythm": "Ritm",
+      "pitch": "Səsin yüksəkliyi",
+      "tone": "Ton",
+      "mouse": "Tısbağa",
+      "pen": "Qələm",
+      "number": "Ədəd",
+      "flow": "Axın",
+      "action": "Əməliyyat",
+      "sensors": "Sensorlar",
+      "media": "Media",
+      "mice": "Tısbağalar"
+    }
+  }
+}

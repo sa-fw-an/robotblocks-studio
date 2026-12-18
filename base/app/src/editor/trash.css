@@ -138,11 +138,7 @@
 
 /* On a phone the trash is a sheet across the bottom of the workspace. */
 .rbs-window[data-phone-view] .rbs-trash-panel {
-  inset-inline: 0;
-  bottom: 0;
   width: auto;
   max-height: 80%;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
-  border-width: 1px 0 0;
-  border-radius: var(--rbs-radius-panel) var(--rbs-radius-panel) 0 0;
 }

@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Esportazione video",
+  "description": "Salva un video del palco come file MP4, con il suono, proprio come lo mostra Suona, creato più in fretta di quanto suona.",
+  "label": "Video del palco, creato dai blocchi (MP4)",
+  "cannotEncode": "Questo browser non sa creare video.",
+  "record": {
+    "label": "Registra un video dal vivo",
+    "stop": "Ferma la registrazione",
+    "recording": "Registrazione in corso",
+    "started": "Registrazione avviata. Premi Ferma per finire.",
+    "saved": "Registrazione fermata. File salvato.",
+    "empty": "La registrazione è vuota, quindi nessun file è stato salvato.",
+    "failed": "La registrazione non è partita.",
+    "fileName": "Registrazione"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Registra un video di",
+      "window": "Tutta la finestra, con il suono",
+      "stage": "Solo il palco, con il suono"
+    }
+  }
+}

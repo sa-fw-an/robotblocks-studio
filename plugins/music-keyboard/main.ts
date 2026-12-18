@@ -8,10 +8,13 @@ export default definePlugin({
     {
       name: 'keys',
       title: 'music-keyboard.title',
+      description: 'music-keyboard.toolDescription',
+      group: 'tools.make',
+      color: 'music.pitch',
       icon: 'keys',
       view: KeyboardView,
-      minWidth: 320,
-      minHeight: 360,
+      minWidth: 400,
+      minHeight: 460,
     },
   ],
 });

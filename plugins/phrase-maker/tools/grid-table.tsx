@@ -6,11 +6,12 @@ import type { GridColumn, GridRow } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
-import type { GridTableProps } from './grid-columns';
+import type { DrawnGridProps, GridTableProps } from './grid-columns';
 import { GridFooter } from './grid-footer';
+import { useStretch } from './use-stretch';
 import { useWholeRows } from './use-whole-rows';
 
-type CellProps = GridTableProps & {
+type CellProps = DrawnGridProps & {
   row: GridRow;
   column: GridColumn;
   label: string;
@@ -37,7 +38,7 @@ function GridCell(props: CellProps & { onFocusCell: (place: CellPlace) => void }
       <button
         type="button"
         className={`phrase-maker-cell is-${props.row.kind}`}
-        style={{ width: columnWidth(column) }}
+        style={{ width: columnWidth(column, props.stretch) }}
         tabIndex={isFocused ? 0 : -1}
         data-cell={`${place.row}:${place.column}`}
         aria-pressed={column.marked.includes(place.row)}
@@ -56,7 +57,7 @@ function GridCell(props: CellProps & { onFocusCell: (place: CellPlace) => void }
   );
 }
 
-function GridRows(props: GridTableProps): ReactNode {
+function GridRows(props: DrawnGridProps): ReactNode {
   const { grid, words } = props;
   const [lastFocused, setLastFocused] = useState<CellPlace>({ row: 0, column: 0 });
   const focused = placeInside(lastFocused, {
@@ -110,6 +111,7 @@ export function GridTable(props: GridTableProps): ReactNode {
   const gridRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   useWholeRows(gridRef);
+  const drawn = { ...props, stretch: useStretch(gridRef, props.grid) };
   return (
     <div className="phrase-maker-frame rbs-tool-box">
       <div
@@ -120,9 +122,9 @@ export function GridTable(props: GridTableProps): ReactNode {
         }}
       >
         <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
-          <ColumnWidths grid={props.grid} />
+          <ColumnWidths grid={props.grid} stretch={drawn.stretch} />
           <tbody>
-            <GridRows {...props} />
+            <GridRows {...drawn} />
           </tbody>
         </table>
       </div>
@@ -133,7 +135,7 @@ export function GridTable(props: GridTableProps): ReactNode {
           followSideways(footerRef, gridRef);
         }}
       >
-        <GridFooter {...props} />
+        <GridFooter {...drawn} />
       </div>
     </div>
   );

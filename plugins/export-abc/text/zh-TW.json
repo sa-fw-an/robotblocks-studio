@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC 匯出",
+  "description": "把專案演奏的音樂存成 ABC，一種簡短的文字樂譜，很多網站都能顯示和播放。",
+  "label": "ABC 樂譜",
+  "save-abc": {
+    "label": "儲存為 ABC",
+    "slots": {
+      "file": "檔案"
+    },
+    "help": "把這次執行到目前為止演奏的音樂儲存為 ABC 檔案。"
+  }
+}

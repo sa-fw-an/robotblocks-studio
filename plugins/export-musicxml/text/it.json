@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Esportazione MusicXML",
+  "description": "Salva la musica che un progetto suona come MusicXML, che i programmi di notazione come MuseScore aprono come spartito.",
+  "label": "Spartito MusicXML",
+  "save-musicxml": {
+    "label": "salva come MusicXML",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Salva come file MusicXML la musica che questa esecuzione ha suonato finora."
+  }
+}

@@ -1,15 +1,35 @@
 {
-  "title": "피치 계단",
+  "title": "음높이 계단",
+  "description": "주파수 비율로 음높이 계단을 쌓고, 음계나 화음으로 들어 보고, 행동으로 남겨요.",
   "templates": {
-    "pitch-staircase": "피치 계단"
+    "pitch-staircase": "음높이 계단"
   },
   "pitch-staircase": {
-    "label": "피치 계단"
+    "label": "음높이 계단",
+    "help": "누르면 음높이 계단이 열려요. 안에 있는 음높이나 헤르츠 블록이 계단 한 칸이에요. 계단을 누르면 비율만큼 떨어진 계단이 하나 더 생겨요."
   },
-  "playChord": "코드 연주",
+  "playChord": "화음 연주",
+  "playScale": "올라갔다 내려오며 재생",
   "ratio": "비율",
-  "undo": "끄르다",
-  "clear": "분명한",
-  "play": "놀다",
-  "actionName": "계단"
+  "ratioTop": "비율의 위 숫자",
+  "ratioBottom": "비율의 아래 숫자",
+  "over": "/",
+  "undo": "실행 취소",
+  "clear": "지우기",
+  "save": "행동으로 저장",
+  "stairs": "계단 목록",
+  "stair": "{hertz} Hz, {pitch}, 비율 {ratio}",
+  "addStair": "이 계단의 {ratio}배인 계단 추가",
+  "play": "재생",
+  "playStair": "{pitch} 재생",
+  "outOfRange": "계단이 가질 수 있는 주파수(27.5 Hz부터 16744.04 Hz까지)를 벗어났어요.",
+  "actionName": "계단",
+  "steps": {
+    "save": "계단을 행동으로 저장"
+  },
+  "toolDescription": "한 칸씩 음계를 쌓아요",
+  "more": "동작 더 보기",
+  "stop": "정지",
+  "status": "계단: {count}개. 계단을 누르면 {ratio}배 높은 계단이 생겨요.",
+  "made": "음높이 계단 행동을 만들었어요. 실행 취소로 되돌릴 수 있어요."
 }

@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Ngwaọrụ",
+  "description": "Palette Ngọngọ ngwaọrụ, ebe ngwa mgbakwunye ngwaọrụ ọ bụla na-etinye ngọngọ na-emepe ngwaọrụ ya, na otu ndị dị na ndepụta ngwaọrụ.",
+  "palettes": {
+    "tools": "Ngọngọ ngwaọrụ"
+  },
+  "groups": {
+    "make": "Mee egwu",
+    "pitch": "Pitch na usoro ụda",
+    "time": "Oge",
+    "sound": "Ụda",
+    "check": "Hụ ma lelee",
+    "bring": "Bubata ihe",
+    "project": "Ọrụ"
+  }
+}

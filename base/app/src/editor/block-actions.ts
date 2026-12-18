@@ -9,10 +9,10 @@ import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
 import type { TrashItem } from './trash';
 
-// A duplicate appears a little to the right and below the block it copies.
+// Copies of a selection appear a little to the right and below the blocks they copy, and stay selected.
 const DUPLICATE_OFFSET = 20;
-// A block taken out of its stack sits this far to the right of that stack.
-const TAKE_OUT_GAP = 40;
+// A block duplicated or taken out of its stack sits this far to the right of that stack.
+const BESIDE_STACK_GAP = 40;
 
 /** Where a block sits in the world now, from the stack layouts. */
 export function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
@@ -21,9 +21,17 @@ export function findBlockPosition(editor: BlockEditor, block: BlockId): Position
   return { x: found.stack.x + found.box.x, y: found.stack.y + found.box.y };
 }
 
-/** Where a duplicate of blocks that sit at `from` goes. */
+/** Where the copies of selected blocks that sit at `from` go. */
 export function duplicatePlace(from: Position): Position {
   return { x: from.x + DUPLICATE_OFFSET, y: from.y + DUPLICATE_OFFSET };
+}
+
+// Beside the block's stack, level with the block, so nothing new covers the stack.
+function placeBesideStack(editor: BlockEditor, project: Project, block: BlockId): Position {
+  const found = findBox(editor.layoutsFor(project), block);
+  if (found === undefined) throw new Error(`Block ${block} is not drawn in any stack`);
+  const { stack, box } = found;
+  return { x: stack.x + stack.width + BESIDE_STACK_GAP, y: stack.y + box.y };
 }
 
 /** What the trash keeps of a block about to be deleted: it with everything below and inside it in `deleted`. */
@@ -52,7 +60,7 @@ export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: bool
   putInTrash(editor.trash, item);
 }
 
-/** Copies a block and the blocks below it, or just the block, as a new stack beside it. Gives back the copy's top block. */
+/** Copies a block and the blocks below it, or just the block, as a new stack beside its stack. Gives back the copy's top block. */
 export async function duplicateBlocks(
   editor: BlockEditor,
   block: BlockId,
@@ -62,7 +70,7 @@ export async function duplicateBlocks(
   const copied = justThis ? withoutBlocksBelow(project, block) : project;
   const step = await editor.fragments.paste(
     editor.fragments.copy(copied, [block]),
-    duplicatePlace(findBlockPosition(editor, block)),
+    placeBesideStack(editor, project, block),
     'editor.steps.duplicate',
   );
   if (step === undefined) return undefined;
@@ -103,10 +111,8 @@ export async function pasteClipboard(editor: BlockEditor, at: Position): Promise
  * The menu's way to move one block, since only Alt-drag does it with a mouse. */
 export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
   const project = editor.source.read();
-  const stack = findBox(editor.layoutsFor(project), block)?.stack;
-  if (stack === undefined) return;
-  const x = stack.x + stack.width + TAKE_OUT_GAP;
-  const spot: Spot = { kind: 'newStack', x, y: findBlockPosition(editor, block).y };
+  const place = placeBesideStack(editor, project, block);
+  const spot: Spot = { kind: 'newStack', x: place.x, y: place.y };
   const moving = { kind: 'existing', block, justThis: true } as const;
   const step = makeMoveStep(project, editor.registry, moving, spot);
   if (step !== undefined) editor.source.apply(step);

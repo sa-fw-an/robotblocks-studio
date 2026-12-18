@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks layihələri",
+  "description": "Music Blocks ilə saxlanmış layihələri (.tb faylları və HTML kimi saxlanmış səhifələr) burada layihə kimi açır. Burada uyğunu olmayan bloklar boz blok kimi qalır, qalanı yenə işləyir.",
+  "notOldProject": "Bu fayl Music Blocks layihəsi deyil. .tb faylı və ya Music Blocks-un HTML kimi saxladığı səhifəni aç.",
+  "damaged": "Bu Music Blocks layihəsi zədələnib: onun bloklarını oxumaq olmur.",
+  "skippedOne": "Bu Music Blocks layihəsi bu tətbiqdə olmayan 1 blokdan istifadə edir. O, boz blok kimi görünür və dəstəsi ora çatanda dayanır: {names}.",
+  "skippedMany": "Bu Music Blocks layihəsi bu tətbiqdə olmayan {count} blokdan istifadə edir. Onlar boz blok kimi görünür və dəstə onlardan birinə çatanda dayanır: {names}.",
+  "unknownDrums": "Music Blocks tanımadığı təbil adları üçün pedallı təbili çalırdı, ona görə bunlar burada da pedallı təbili çalır: {names}."
+}

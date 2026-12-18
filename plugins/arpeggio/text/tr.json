@@ -1,12 +1,32 @@
 {
   "title": "Arpej",
+  "description": "Bir ızgaranın her adımı için bir yarım ton işaretle, içindeki notaların bunun üzerinden çalındığını duy, sonra onu bir eylem olarak sakla.",
   "templates": {
     "arpeggio": "arpej"
   },
-  "play": "Play",
+  "arpeggio": {
+    "label": "arpej",
+    "slots": {
+      "columns": "adımlar"
+    },
+    "help": "Arpej aracını açmak için tıkla: bu kadar adımlı bir ızgara. İçindeki her nota, her adımda bir kez, o adımın yarım tonları kadar yukarı kaydırılarak çalınır."
+  },
+  "play": "Çal",
   "stop": "Durdur",
+  "save": "Eylem olarak kaydet",
   "clear": "Temizle",
-  "moveUp": "yukarı hareket et",
-  "moveDown": "aşağı hareket et",
-  "actionName": "arpej"
+  "moveUp": "Yukarı taşı",
+  "moveDown": "Aşağı taşı",
+  "grid": "Arpej adımları",
+  "semitones": "Yarım tonlar",
+  "cell": "Adım {step}, {semitones} yarım ton yukarı",
+  "actionName": "arpej",
+  "steps": {
+    "save": "Arpeji eylem olarak kaydet"
+  },
+  "toolDescription": "Bir akoru bir desene dönüştür",
+  "more": "Diğer işlemler",
+  "status": "{steps} adımdan {marked} tanesi işaretli",
+  "playingStatus": "{steps} adımdan {step}. adım çalıyor",
+  "made": "Arpej eylemi yapıldı. Geri Al onu kaldırır."
 }

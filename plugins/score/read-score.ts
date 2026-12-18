@@ -11,10 +11,10 @@ import type { Score } from './services';
 /** The words a score needs: `nameOf` names the drums; `roundedLine` words each pitch between two keys. */
 export type ScoreWords = { nameOf: NameOf; roundedLine: string };
 
-/** Reads a render as a score: a part for each thread's pitches, its drum kit and its percussion line, in the order threads started. `music` is where each part starts. */
+/** Reads a render, or what a live run sent, as a score: a part for each thread's pitches, its drum kit and its percussion line, in the order threads started. `music` is where each part starts. */
 export function readScore(
   project: Project,
-  render: HeadlessRender,
+  render: Pick<HeadlessRender, 'bookings' | 'messages'>,
   music: StartingMusic,
   { nameOf, roundedLine }: ScoreWords,
 ): Score {

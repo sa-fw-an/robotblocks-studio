@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML 파일",
+  "description": "음악 가져오기가 MusicXML 악보 파일(.musicxml, .xml, 압축된 .mxl)을 읽게 해 줘요.",
+  "notXml": "그 파일은 MusicXML 파일이 아니에요. XML이 아니거나 망가졌어요.",
+  "notMusicXml": "그 XML 파일은 MusicXML 악보가 아니에요.",
+  "brokenMxl": "그 압축된 MusicXML 파일(.mxl)은 망가졌거나 악보가 들어 있지 않아요.",
+  "tooLong": "그 음악은 너무 오래 연주돼요. 반복이나 D.C., D.S. 점프가 너무 여러 번 돌아요. 파일이 망가졌을 수도 있어요."
+}

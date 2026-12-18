@@ -1,0 +1,47 @@
+{
+  "title": "Web t'inkinakuna",
+  "description": "T'inkiwan huk llamk'aykunata kichan, app kichaq p'anqamanta huk yupayta hap'in, chaymantataq huk lluqsiyta kutichin.",
+  "palettes": {
+    "links": "T'inkikuna"
+  },
+  "return-to-url": {
+    "label": "URL-man kutichiy",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Kay app kichaq p'anqaman huk chanita apachin, t'inkin outurl nisqa hina qusqan tiyanaman."
+  },
+  "link-input": {
+    "label": "t'inki yaykuchiy",
+    "help": "Kay app kichaq p'anqamanta yupayta qun, t'inkin inurl nisqa hina qusqan tiyanamanta."
+  },
+  "open-project": {
+    "label": "llamk'ayta kichay",
+    "slots": {
+      "address": "tiyana"
+    },
+    "help": "Kay app llamk'ayninta musuq pestañapi kichan, /?id=rain-song&run=true hina."
+  },
+  "open-palette": {
+    "label": "paletata kichay",
+    "slots": {
+      "palette": "paleta"
+    },
+    "help": "Huk bloque paletata sutinwan panel ladopi kichan, rhythm utaq flow hina."
+  },
+  "errors": {
+    "noReturnAddress": "Kay appqa mana kichasqachu kay sitiopi lluqsiyta chaskiq t'inkiwan (outurl).",
+    "noLinkInput": "Kay appqa mana kichasqachu yupayta quq t'inkiwan (inurl).",
+    "otherSite": "Kay app p'anqankunallam kichakunman. /?id=rain-song hina tiyanata ruway.",
+    "unknownPalette": "Kaypiqa manam {name} sutiyuq paletaqa kanchu. rhythm utaq flow hina sutita ruway."
+  },
+  "problems": {
+    "inputUnread": "T'inkip yupayninta mana ñawinchayta atikurqanchu. Llamk'ayqa mana chaywan kichakun.",
+    "returnFailed": "Lluqsiyta mana kutichiyta atikurqanchu. App kichaq p'anqaqa mana kutichinchu.",
+    "tabBlocked": "Navegadorqa musuq pestañata sayachirqan. Llamk'ay kichanaykipaq Kichay ñit'iy."
+  },
+  "done": {
+    "returned": "Lluqsiyqa kutichisqañam."
+  },
+  "open": "Kichay"
+}

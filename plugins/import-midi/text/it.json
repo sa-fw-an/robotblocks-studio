@@ -1,1 +1,8 @@
-{}
+{
+  "title": "File MIDI",
+  "description": "Permette a Importa musica di leggere i file MIDI (.mid e .midi).",
+  "notMidi": "Quel file non è un file MIDI.",
+  "broken": "Quel file MIDI è rovinato o tagliato, quindi non si può leggere.",
+  "smpteTime": "Quel file MIDI conta il tempo in fotogrammi di film, non in battiti, quindi non si può leggere come musica.",
+  "severalSongs": "Quel file MIDI contiene diverse canzoni, una dopo l'altra, che non si possono importare."
+}

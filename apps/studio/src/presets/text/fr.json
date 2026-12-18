@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Débutant",
+    "about": "Pour les jeunes enfants et les premiers pas : moins de blocs, de plus gros boutons."
+  },
   "music": {
-    "name": "Musique"
+    "name": "Musique",
+    "about": "Pour la plupart des gens et des classes : musique, tambours et dessin."
   },
   "art": {
-    "name": "Art"
+    "name": "Art",
+    "about": "Pour le dessin et les maths, sans son."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "Pour les créateurs expérimentés : toutes les extensions, tous les outils et tous les exports."
+  },
+  "custom": {
+    "about": "Ouvert depuis un fichier de préréglage."
   }
 }

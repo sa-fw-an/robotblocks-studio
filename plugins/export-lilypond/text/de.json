@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond-Export",
+  "description": "Speichert die Musik, die ein Projekt spielt, als LilyPond-Datei, aus der LilyPond gedruckte Noten macht.",
+  "label": "LilyPond-Noten",
+  "settings": {
+    "title": {
+      "label": "Titel der Noten (leer: der Projekttitel)"
+    },
+    "fileName": {
+      "label": "Dateiname (leer: der Projekttitel)"
+    },
+    "author": {
+      "label": "Autor, als Komponist geschrieben"
+    },
+    "includesMidi": {
+      "label": "Auch eine MIDI-Datei machen"
+    },
+    "includesTablature": {
+      "label": "Gitarrentabulatur hinzufügen"
+    },
+    "dedication": {
+      "label": "Widmung"
+    },
+    "copyright": {
+      "label": "Urheberrecht"
+    },
+    "tagline": {
+      "label": "Fußzeile (leer: die übliche)"
+    }
+  },
+  "save-lilypond": {
+    "label": "als LilyPond speichern",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als LilyPond-Datei."
+  }
+}

@@ -75,14 +75,14 @@ test("each turtle's sprite has its own id and the picture of its turtle number",
   expect(lastSpriteOn(run.stage)?.image).not.toBe(firstPicture);
 });
 
-test('a thread drives the turtle of its own stack, and starts with no fill, hollow line or wrap', () => {
+test('a thread drives the turtle of its own stack, and starts with no fill, hollow line or wrap block', () => {
   const firstMemory = typeof memory.thread === 'function' ? memory.thread : undefined;
 
   expect(firstMemory?.({ id: 3, name: '', stack: 's9', home: 's9' })).toEqual({
     turtle: 's9',
     fillParts: null,
     isHollow: false,
-    isWrapping: false,
+    isWrapping: null,
     noteSteps: [],
   });
 });

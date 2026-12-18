@@ -1,22 +1,10 @@
 import { useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { cellAfterKey } from '@rbs/plugin-api';
 import type { CellPlace, PluginApi } from '@rbs/plugin-api';
 import type { Marks } from './marks';
 import { HIGHEST_SEMITONE, isInScale } from './marks';
 
-const SCROLL_STYLE: CSSProperties = { overflowX: 'auto', maxWidth: '100%' };
-const CELL_STYLE: CSSProperties = { width: 44, padding: 0 };
-const HEADER_STYLE: CSSProperties = {
-  padding: '0 4px',
-  textAlign: 'center',
-  color: 'var(--ui-muted)',
-};
-// The rows of the scale are tinted, so a chord's notes are easy to find.
-const SCALE_CELL_STYLE: CSSProperties = {
-  ...CELL_STYLE,
-  background: 'var(--rbs-surface-selected)',
-};
 // Top row first: the octave (12 semitones up) down to the note itself (0).
 const ROWS = Array.from(
   { length: HIGHEST_SEMITONE + 1 },
@@ -37,15 +25,9 @@ function GridHeader({ api, stepCount, soundingStep }: HeaderProps): ReactNode {
   return (
     <thead>
       <tr>
-        <th scope="col" style={HEADER_STYLE}>
-          {api.text.find('semitones')}
-        </th>
+        <th scope="col">{api.text.find('semitones')}</th>
         {Array.from({ length: stepCount }, (_unused, step) => (
-          <th
-            key={step}
-            scope="col"
-            style={{ ...HEADER_STYLE, fontWeight: soundingStep === step ? 'bold' : undefined }}
-          >
+          <th key={step} scope="col" data-sounding={soundingStep === step || undefined}>
             {step + 1}
           </th>
         ))}
@@ -84,7 +66,7 @@ function GridCell({
       tabIndex={isFocused ? 0 : -1}
       aria-pressed={isMarked}
       aria-label={label}
-      style={isInScale(semitones) && !isMarked ? SCALE_CELL_STYLE : CELL_STYLE}
+      data-in-scale={isInScale(semitones) || undefined}
       onFocus={focus}
       onClick={toggle}
     />
@@ -115,17 +97,20 @@ function useRovingFocus(stepCount: number) {
 export function ArpeggioGrid({ api, marks, soundingStep, toggle }: GridProps): ReactNode {
   const { focused, setFocused, table, onKeyDown } = useRovingFocus(marks.length);
   return (
-    <div style={SCROLL_STYLE}>
-      <table ref={table} aria-label={api.text.find('grid')} onKeyDown={onKeyDown}>
+    <div className="arpeggio-scroll">
+      <table
+        ref={table}
+        className="arpeggio-grid"
+        aria-label={api.text.find('grid')}
+        onKeyDown={onKeyDown}
+      >
         <GridHeader api={api} stepCount={marks.length} soundingStep={soundingStep} />
         <tbody>
           {ROWS.map((semitones, row) => (
             <tr key={semitones}>
-              <th scope="row" style={HEADER_STYLE}>
-                {semitones}
-              </th>
+              <th scope="row">{semitones}</th>
               {marks.map((mark, step) => (
-                <td key={step} style={{ padding: 1 }}>
+                <td key={step} data-sounding={soundingStep === step || undefined}>
                   <GridCell
                     api={api}
                     place={{ row, column: step }}

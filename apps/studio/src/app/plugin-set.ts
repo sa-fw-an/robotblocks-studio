@@ -20,6 +20,8 @@ export type PluginSet = {
   subscribe: (listener: () => void) => () => void;
   /** Switches preset. The user's changes stay on top of the new one. Settles once the app is built for it. */
   choosePreset: (id: string) => Promise<void>;
+  /** Settles once the app is built for the last change wanted; at once when no rebuild is going. */
+  whenBuilt: () => Promise<void>;
   /** Turns these plugins on, as the user's own change; their needs come with them. */
   turnOn: (plugins: readonly string[]) => void;
   /** Turns these plugins off, as the user's own change. */
@@ -119,6 +121,7 @@ export function makePluginSet(parts: PluginSetParts): PluginSet {
       const preset = findPreset(id, readCustomPresets(parts.userSettings.read()));
       return want(state, parts, { preset, changes: state.wanted.changes });
     },
+    whenBuilt: () => state.building,
     turnOn: (plugins) => {
       const wanted = state.wanted;
       void want(state, parts, {

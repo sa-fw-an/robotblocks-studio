@@ -1,15 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import {
-  bodyOf,
-  choosePalette,
-  inWorkspace,
-  middleOf,
-  paletteBlock,
-  paletteTree,
-  workspace,
-  workspaceBlocks,
-} from './app-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlock, paletteTree } from './palette-page';
+import { bodyOf, middleOf } from './pointer-page';
 import { openPalettes } from './phone-page';
 import { TABLET, fingerDrag, fingerTap, openAppByTouch } from './touch-page';
 

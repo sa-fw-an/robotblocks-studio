@@ -1,57 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "सुरूवात"
-    },
-    "types": {
-      "number": "संख्या",
-      "text": "मजकूर"
+  "pickers": {
+    "ok": "ठीक आहे",
+    "close": "बंद करा",
+    "typeValue": "एखादे मूल्य टाइप करा",
+    "quickPicks": "झटपट निवड",
+    "choices": "पर्याय",
+    "keys": "अंकांच्या कळा",
+    "deleteLast": "शेवटचा अंक काढून टाका",
+    "changeSign": "अधिक किंवा उणे बदला",
+    "point": "दशांश बिंदू",
+    "yes": "हो",
+    "no": "नाही",
+    "names": "नावे",
+    "newName": "नवीन नाव",
+    "files": "फाईल्स",
+    "noFiles": "या प्रकल्पात अजून एकही फाईल नाही.",
+    "problems": {
+      "unreadable": "हे वाचता येत नाही, म्हणून आधीचे योग्य मूल्य तसेच राहते.",
+      "tooSmall": "{min} किंवा त्याहून जास्त निवडा.",
+      "notMoreThan": "{more} पेक्षा मोठी संख्या निवडा.",
+      "tooBig": "{max} किंवा त्याहून कमी निवडा.",
+      "notWhole": "पूर्ण संख्या निवडा.",
+      "notAllowed": "यांपैकी एक निवडा: {allowed}.",
+      "empty": "हे रिकामे असू शकत नाही."
     }
   },
-  "window": {
-    "spaces": {
-      "status": "स्थिति"
+  "access": {
+    "workspace": "ब्लॉक्स",
+    "emptyWorkspace": "ब्लॉक्स, रिकामे",
+    "stack": "स्टॅक {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "रिकामे",
+    "yes": "हो",
+    "no": "नाही",
+    "placeholder": "{name}, उपलब्ध नाही",
+    "hiddenBlocks": "लपवलेले ब्लॉक्स: {count}",
+    "insideBlock": "{block} च्या आत",
+    "insideMouth": "{block} च्या आत, {mouth}",
+    "inSlot": "{block} च्या {slot} मध्ये",
+    "position": "{count} पैकी ब्लॉक {position}",
+    "shapes": {
+      "command": "आज्ञा",
+      "holder": "धारक",
+      "start": "सुरूवात",
+      "end": "शेवट",
+      "value": "मूल्य, {type}",
+      "yes-no": "हो किंवा नाही"
     },
+    "mouthsOne": "1 तोंड",
+    "mouthsMany": "तोंडे: {count}",
+    "types": {
+      "number": "संख्या",
+      "text": "मजकूर",
+      "yes-no": "हो किंवा नाही",
+      "anything": "काहीही"
+    },
+    "spots": {
+      "next": "{block} नंतर",
+      "aboveStack": "{block} च्या वर",
+      "newStack": "इथे नवीन स्टॅक"
+    },
+    "onlyChoice": "{spot}, एकमेव पर्याय",
+    "pickedUp": "{block} हलवत आहे. बाण कळांनी जागा निवडा, Enter ने ठेवा, Escape ने रद्द करा.",
+    "nowhereToMove": "{block} कुठेही हलू शकत नाही",
+    "moved": "{block} हलवला",
+    "notMoved": "{block} आहे तिथेच राहिला",
+    "moveCancelled": "हलवणे रद्द केले",
+    "pulledOut": "{slot} बाहेर काढले",
+    "cantPullOut": "{slot} बाहेर काढता येत नाही",
+    "deleted": "{block} हटवला",
+    "cut": "{block} कापला",
+    "selectedOne": "1 ब्लॉक निवडला",
+    "selectedMany": "निवडलेले ब्लॉक्स: {count}",
+    "selectionCleared": "निवड काढली",
+    "selectionDeleted": "निवडलेले ब्लॉक्स हटवले",
+    "selectionCut": "निवडलेले ब्लॉक्स कापले",
+    "selectionCopied": "निवडलेले ब्लॉक्स कॉपी केले",
+    "selectionDuplicated": "निवडलेले ब्लॉक्स डुप्लिकेट केले",
+    "failed": "{block} मध्ये अडचण: {problem}",
+    "undid": "पूर्ववत केले: {label}",
+    "collapsed": "घडी केलेला",
+    "collapsedNow": "{block} ची घडी केली",
+    "expandedNow": "{block} उलगडला",
+    "cantCollapse": "{block} ची घडी करता येत नाही",
+    "redid": "पुन्हा केले: {label}"
+  },
+  "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "जोडा. वाजवा. बनवा.",
+      "skipIntro": "वगळा",
+      "anyKey": "सुरू करण्यासाठी कोणतीही कळ दाबा",
+      "pickerTitle": "आज कोण बनवत आहे?",
+      "pickerAbout": "आधी काय बनवायचे ते निवडा. त्याचे ब्लॉक्स आणि साधने आधी दिसतील.",
+      "pickerHelp": "हे तुम्ही सेटिंग्जमध्ये कधीही बदलू शकता. निवडण्यासाठी बाण कळा आणि सुरू करण्यासाठी Enter वापरा.",
+      "begin": "सुरू करा",
+      "skipPicker": "वगळा",
+      "home": "मुख्य पान",
+      "homeTitle": "पुन्हा स्वागत आहे",
+      "closeHome": "मुख्य पान बंद करा",
+      "lastProject": "शेवटचा प्रकल्प",
+      "continue": "पुढे चालू ठेवा",
+      "savedWhen": "{when} जतन केले",
+      "savedJustNow": "आत्ताच जतन केले",
+      "newProject": "नवीन प्रकल्प",
+      "newProjectAbout": "रिकाम्या कार्यक्षेत्राने सुरुवात करा",
+      "examples": "उदाहरणे",
+      "examplesAbout": "वाजवायला तयार असलेला प्रकल्प उघडा",
+      "myProjects": "माझे प्रकल्प",
+      "noProjects": "तुम्ही बनवलेले प्रकल्प इथे, या ब्राउझरमध्ये ठेवले जातात."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "काहीतरी चुकले. असे पुन्हा पुन्हा होत असेल तर पान रीलोड करा.",
+    "spaces": {
+      "toolbar": "साधनपट्टी",
+      "palettes": "पॅलेट",
+      "workspace": "कार्यक्षेत्र",
+      "stage": "स्टेज",
+      "tools": "साधने",
+      "status": "स्थिती"
+    },
+    "untitled": "नाव नसलेला प्रकल्प",
     "undo": "पूर्ववत",
+    "redo": "पुन्हा करा",
+    "runControls": "चालवण्याची बटणे",
     "play": "वाजवा",
     "stop": "थांबवा",
     "pause": "थांबा",
+    "resume": "पुन्हा सुरू करा",
+    "step": "एक पायरी",
+    "normal": "सामान्य",
+    "slow": "हळू",
+    "speedNow": "{slow} (आता {speed})",
+    "noStartHint": "सुरूवात ब्लॉक जोडा, मग वाजवा दाबा.",
+    "runStatus": {
+      "running": "चालू आहे",
+      "paused": "थांबले आहे",
+      "stopped": "बंद झाले"
+    },
+    "saveState": {
+      "saved": "जतन झाले",
+      "saving": "जतन करत आहे…",
+      "failed": "जतन झाले नाही"
+    },
+    "seed": "बीज {seed}",
+    "pieceFailed": "हा भाग काम करणे थांबले",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "सेटिंग्ज",
+    "more": "अजून",
+    "notifications": {
+      "close": "बंद करा",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "मदत",
+      "blockHelp": "ब्लॉक मदत",
+      "shortcuts": "कीबोर्ड शॉर्टकट",
+      "about": "माहिती"
+    },
+    "blockHelp": {
+      "title": "ब्लॉक मदत",
+      "close": "ब्लॉक मदत बंद करा",
+      "search": "ब्लॉक शोधा",
+      "noMatches": "तुमच्या शोधाशी जुळणारा एकही ब्लॉक नाही."
+    },
+    "about": {
+      "title": "RobotBlocks Studio बद्दल",
+      "close": "माहिती बंद करा",
+      "name": "RobotBlocks Studio",
+      "version": "आवृत्ती {version}",
+      "licenceTitle": "परवाना",
+      "licence": "RobotBlocks Studio हे GNU Affero General Public License, आवृत्ती 3 किंवा नंतरची (AGPL-3.0-or-later) अंतर्गत मुक्त सॉफ्टवेअर आहे.",
+      "licenceMeaning": "सोप्या शब्दांत: कोणीही ते वापरू शकतो, शिकू शकतो, इतरांना देऊ शकतो आणि बदलू शकतो. जो कोणी बदललेली प्रत इतरांना देतो, किंवा इतरांनी वापरावी म्हणून ऑनलाइन चालवतो, त्याने त्याचा कोड याच परवान्याखाली द्यायलाच हवा.",
+      "thanksTitle": "आभार",
+      "builtOn": "आधीच्या मुक्त स्रोत कामावर बनवलेले: काही उदाहरण प्रकल्प, आवाज, तक्ते आणि कोड इतर मुक्त प्रकल्पांमधून आले आहेत. कोडसोबत येणारी NOTICE.md फाईल ते कोणी बनवले ते सांगते.",
+      "translators": "शब्दांचे इतर भाषांमध्ये भाषांतर करणाऱ्या सर्वांचे आभार."
+    },
+    "settings": {
+      "title": "सेटिंग्ज",
+      "close": "सेटिंग्ज बंद करा",
+      "search": "सेटिंग्ज शोधा",
+      "noMatches": "तुमच्या शोधाशी जुळणारी एकही सेटिंग नाही.",
+      "sections": {
+        "general": "सामान्य",
+        "look": "रूप आणि आकार",
+        "plugins": "प्लगइन"
+      },
+      "reset": "मूळ सेटिंग्ज परत आणा",
+      "scope": {
+        "user": "सर्व प्रकल्प",
+        "project": "हा प्रकल्प"
+      },
+      "range": "{min} पासून {max} पर्यंत.",
+      "steps": {
+        "change": "एक सेटिंग बदला",
+        "reset": "सेटिंग्ज परत आणा"
+      },
+      "theme": {
+        "label": "थीम",
+        "help": "उजळ, गडद, जास्त कॉन्ट्रास्ट किंवा या उपकरणाप्रमाणे. लगेच बदलते.",
+        "light": "उजळ",
+        "dark": "गडद",
+        "high-contrast": "जास्त कॉन्ट्रास्ट",
+        "system": "सिस्टमप्रमाणे"
+      },
+      "language": {
+        "label": "भाषा",
+        "help": "ब्लॉक्सवरचे आणि खिडकीतले शब्द."
+      },
+      "textSize": {
+        "label": "अक्षरांचा आकार",
+        "help": "खिडकीतल्या शब्दांचा आकार.",
+        "small": "लहान",
+        "normal": "सामान्य",
+        "large": "मोठा",
+        "extra-large": "खूप मोठा"
+      },
+      "blockStyle": {
+        "label": "ब्लॉकची शैली",
+        "help": "सौम्य रंग शांत असतात; क्लासिक रंग चमकदार असतात.",
+        "soft": "सौम्य",
+        "classic": "क्लासिक"
+      },
+      "blockSize": {
+        "label": "ब्लॉकचा आकार",
+        "help": "मोठे ब्लॉक्स टॅप करायला सोपे असतात.",
+        "normal": "सामान्य",
+        "large": "मोठा",
+        "extra-large": "खूप मोठा"
+      },
+      "slowSpeed": {
+        "label": "हळू वेग",
+        "help": "हळू चालू असताना दोन ब्लॉक्सच्या मध्ये थांबायचे सेकंद."
+      },
+      "pluginsIntro": "प्लगइन ब्लॉक्स आणि साधने जोडतात. तुमच्या प्रीसेटमध्ये नसलेले प्लगइन चालू करा.",
+      "whatYouMake": {
+        "label": "तुम्ही काय बनवता",
+        "help": "कोणते ब्लॉक्स आणि साधने आधी दिसतात. हे बदलल्यावर खालचे प्लगइनही बदलतात."
+      },
+      "server": {
+        "label": "सर्व्हरचा पत्ता",
+        "help": "तुमच्या संगणकावरचा सर्व्हर विचारा आणि प्लॅनेट जोडू शकतो. स्वतःच काम करण्यासाठी हे रिकामे ठेवा.",
+        "example": "http://localhost:8787",
+        "off": "तुम्ही स्वतः काम करत आहात.",
+        "connecting": "जोडत आहे…",
+        "lost": "जोडणी तुटली, पुन्हा प्रयत्न करत आहे. सर्व्हर चालू आहे का ते तपासा.",
+        "connected": "जोडले गेले: हा सर्व्हर {features} देतो.",
+        "offersNothing": "जोडले गेले, पण हा सर्व्हर अजून काहीच देत नाही.",
+        "badAddress": "हा वेब पत्ता नाही. तो http:// किंवा https:// ने सुरू होतो.",
+        "turnOn": "{plugins} चालू करा",
+        "allOn": "तो जे देतो ते सगळे चालू आहे"
+      },
+      "install": "ॲप इन्स्टॉल करा",
+      "installHelp": "RobotBlocks Studio या उपकरणावर ठेवा, म्हणजे ते ॲपसारखे उघडेल, इंटरनेट नसतानाही."
+    },
     "project": {
-      "newProject": "नवीन प्रकल्प",
-      "myProjects": "माझे प्रकल्प…",
-      "shortcuts": "कीबोर्ड शॉर्टकट."
+      "close": "माझे प्रकल्प बंद करा"
+    },
+    "projectMenu": {
+      "label": "प्रकल्प",
+      "button": "{title}, प्रकल्प मेनू",
+      "close": "प्रकल्प मेनू बंद करा",
+      "save": "जतन करा",
+      "saveHelp": "या उपकरणावर फाईल म्हणून ठेवा.",
+      "saveCopy": "प्रत जतन करा",
+      "saveCopyHelp": "तेच ब्लॉक्स असलेली नवीन फाईल.",
+      "open": "उघडा…",
+      "openHelp": "माझे प्रकल्प मधून किंवा फाईलमधून प्रकल्प.",
+      "newProject": "नवीन",
+      "newProjectHelp": "रिकाम्या कार्यक्षेत्राने सुरुवात करा.",
+      "examples": "उदाहरणे…",
+      "examplesHelp": "वाजवायला आणि बदलायला तयार प्रकल्प.",
+      "export": "निर्यात करा…",
+      "exportHelp": "इतरांना देण्यासाठी चित्र, आवाज किंवा फाईल बनवा.",
+      "fileOf": ".{extension} फाईल"
+    },
+    "examples": {
+      "title": "उदाहरणे",
+      "close": "उदाहरणे बंद करा",
+      "intro": "नवीन प्रकल्प म्हणून त्याची प्रत उघडण्यासाठी उदाहरण निवडा.",
+      "missingBlocks": "त्याचे काही ब्लॉक्स अजून ॲपमध्ये नाहीत",
+      "openFailed": "हे उदाहरण उघडता आले नाही. तुम्ही ऑनलाइन आहात का ते तपासा, मग पुन्हा प्रयत्न करा.",
+      "search": "उदाहरण शोधा",
+      "noMatches": "तुमच्या शोधाशी जुळणारे एकही उदाहरण नाही."
     },
     "shortcuts": {
-      "title": "कीबोर्ड शॉर्टकट.",
+      "title": "कीबोर्ड शॉर्टकट",
+      "close": "कीबोर्ड शॉर्टकट बंद करा",
+      "keys": "कळा",
+      "action": "काय करते",
+      "groups": {
+        "app": "सगळीकडे",
+        "editor": "ब्लॉक्स",
+        "moving": "ब्लॉक हलवताना",
+        "plugins": "प्लगइनमधून"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "वाजवा किंवा थांबवा. कळा वाचणारा प्रोग्राम चालू असताना Space प्रोग्रामकडे जाते: Escape ने थांबवा"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "वाजवा"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "उघडलेले बंद करा, किंवा थांबवा"
+        },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "पूर्ववत"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "पुन्हा करा"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "फाईलमध्ये जतन करा"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "फाईल उघडा"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "खिडकीच्या पुढच्या किंवा मागच्या भागात जा"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "बाजूचे पॅनेल लपवा किंवा दाखवा"
+        },
+        "help": {
+          "keys": "?",
+          "action": "निवडलेल्या ब्लॉकसाठी मदत"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "पुढचा किंवा मागचा ब्लॉक"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "ब्लॉकच्या आत जा"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "हा ब्लॉक धरणाऱ्या ब्लॉककडे बाहेर जा"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "स्टॅकचा पहिला किंवा शेवटचा ब्लॉक"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "पुढचा किंवा मागचा स्टॅक"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "स्लॉटचा निवडक उघडा, किंवा ब्लॉक उचला"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "फक्त हाच ब्लॉक उचला, खालचे ब्लॉक्स नाही"
+        },
+        "run": {
+          "keys": "R",
+          "action": "हा स्टॅक चालवा"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "ब्लॉक हटवा"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "ब्लॉकची घडी करा किंवा उलगडा"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "स्लॉटचे मूल्य ब्लॉक म्हणून बाहेर काढा"
+        },
+        "menu": {
+          "keys": "Shift+F10, Menu कळ",
+          "action": "ब्लॉक मेनू"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "पॅलेटकडे जा"
+        },
+        "search": {
+          "keys": "/",
+          "action": "पॅलेटमध्ये शोधा"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "शोध पेटीत: सर्वात वरचा निकाल जोडा"
+        },
+        "pan": {
+          "keys": "Alt+बाण कळा",
+          "action": "दृश्य हलवा"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "कॉपी, कापा, पेस्ट, डुप्लिकेट"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "झूम इन, झूम आउट, परत 100% वर"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "सगळे ब्लॉक्स दाखवा"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "वाजवा"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "थांबवा"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "स्टेज पूर्ण स्क्रीनवर दाखवा, किंवा त्याच्या खिडकीत परत आणा"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "दृश्य वर किंवा खाली हलवा"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "कोणताही ब्लॉक निवडलेला नसेल तर: कार्यक्षेत्राच्या सगळ्यात खाली जा"
+        },
+        "moveStack": {
+          "keys": "Shift+बाण कळा",
+          "action": "निवडलेले स्टॅक, किंवा निवडलेल्या ब्लॉकचा स्टॅक हलवा"
+        },
+        "chooseSpot": {
+          "keys": "बाण कळा",
+          "action": "ब्लॉक कुठे जाईल ते निवडा"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "तिथे ठेवा"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "परत जागेवर ठेवा"
         }
       }
     },
+    "openReport": {
+      "label": "उघडताना आम्ही काय बदलले",
+      "close": "ठीक आहे, बंद करा",
+      "fixedOne": "आम्ही या प्रकल्पातली 1 अडचण दुरुस्त केली.",
+      "fixedMany": "आम्ही या प्रकल्पातल्या अडचणी दुरुस्त केल्या: {count}.",
+      "needsPluginOne": "1 ब्लॉकला {plugin} प्लगइन लागते.",
+      "needsPluginMany": "{plugin} प्लगइन लागणारे ब्लॉक्स: {count}.",
+      "notInAppOne": "1 ब्लॉक या ॲपमध्ये उपलब्ध नाही, म्हणून तो राखाडी ब्लॉक म्हणून दिसतो आणि स्टॅक त्याच्यापर्यंत आला की थांबतो.",
+      "notInAppMany": "या ॲपमध्ये उपलब्ध नसलेले ब्लॉक्स: {count}. ते राखाडी ब्लॉक्स म्हणून दिसतात आणि स्टॅक त्यांच्यापैकी एकापर्यंत आला की थांबतो.",
+      "unknownOne": "1 ब्लॉक RobotBlocks Studio च्या या आवृत्तीसाठी नवीन आहे, म्हणून तो वापरता येत नाही.",
+      "unknownMany": "RobotBlocks Studio च्या या आवृत्तीसाठी नवीन असलेले ब्लॉक्स: {count}. ते वापरता येत नाहीत.",
+      "newerPlugin": "हा प्रकल्प नवीन {plugin} प्लगइन वापरतो, म्हणून काही ब्लॉक्स अजून वापरता येत नाहीत.",
+      "upgradeFailed": "आम्हाला {plugin} ब्लॉक्स अद्ययावत करता आले नाहीत, म्हणून ते सध्या वापरता येत नाहीत.",
+      "missingAsset": "{name} फाईल सापडत नाही.",
+      "tooManyBlocks": "काहीही जोडले नाही: एका प्रकल्पात जास्तीत जास्त 50,000 ब्लॉक्स मावतात."
+    },
+    "stageMoveHelp": "बाण कळा स्टेज हलवतात. Shift आणि बाण कळा त्याचा आकार बदलतात.",
+    "tools": {
+      "maximize": "मोठे करा",
+      "restore": "मूळ आकार",
+      "dock": "बाजूच्या पॅनेलशेजारी जोडा",
+      "undock": "खिडकीवर तरंगू द्या",
+      "close": "बंद करा",
+      "docked": "जोडलेली साधने",
+      "moveHelp": "Alt आणि बाण कळा ही खिडकी हलवतात. Alt, Shift आणि बाण कळा तिचा आकार बदलतात.",
+      "stopped": "हे साधन काम करणे थांबले.",
+      "reopen": "पुन्हा उघडा",
+      "closeQuestion": "ब्लॉक्स न बनवता {tool} बंद करायचे?",
+      "closeYes": "बंद करा",
+      "closeNo": "उघडे ठेवा",
+      "minimize": "लहान करा",
+      "backToWindow": "खिडकीकडे परत",
+      "minimizeStage": "स्टेज लहान करा",
+      "maximizeStage": "स्टेज मोठा करा"
+    },
+    "export": {
+      "working": "{name} बनवत आहे…",
+      "done": "{name} तयार आहे.",
+      "failed": "{name} बनवता आले नाही."
+    },
+    "toolsList": {
+      "search": "साधन शोधा",
+      "noMatches": "तुमच्या शोधाशी जुळणारे एकही साधन नाही.",
+      "moreTools": "अजून साधने",
+      "noTools": "अजून एकही साधन चालू नाही.",
+      "turnOn": "साधने चालू करा"
+    },
+    "presets": {
+      "saveTitle": "प्रीसेट म्हणून जतन करा",
+      "openTitle": "प्रीसेट उघडा",
+      "close": "बंद करा",
+      "saveIntro": "आत्ता चालू असलेले प्लगइन आणि तुमच्या सेटिंग्ज एका प्रीसेट फाईलमध्ये जतन करते, जी तुम्ही तुमच्या वर्गाला देऊ शकता. थीम आणि भाषा प्रत्येकाची स्वतःची राहते.",
+      "nameLabel": "प्रीसेटचे नाव",
+      "save": "प्रीसेट जतन करा",
+      "untitled": "माझा प्रीसेट",
+      "saved": "{name} जतन झाला. ही फाईल तुमच्या वर्गाला द्या.",
+      "fileLabel": "प्रीसेट फाईल निवडा…",
+      "notPreset": "ही प्रीसेट फाईल नाही.",
+      "switchTitle": "प्रीसेट बदलायचा?",
+      "switchQuestion": "{name} वर जायचे? तुमचा प्रकल्प उघडाच राहील.",
+      "switchYes": "बदला",
+      "switchNo": "रद्द करा",
+      "saveButton": "प्रीसेट म्हणून जतन करा…",
+      "openButton": "प्रीसेट उघडा…"
+    },
+    "tray": {
+      "label": "लहान केलेल्या खिडक्या",
+      "bringBack": "{name} परत आणा"
+    },
     "languageName": "मराठी",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "पॅलेट पट्टीची रुंदी",
+    "rail": {
+      "label": "पॅलेट आणि साधने",
+      "panel": "बाजूचे पॅनेल",
+      "blocks": "ब्लॉक्स",
+      "tools": "साधने",
+      "add": "जोडा",
+      "addTitle": "प्लगइन जोडा",
+      "showPanel": "बाजूचे पॅनेल दाखवा",
+      "hidePanel": "बाजूचे पॅनेल लपवा",
+      "nothingToAdd": "प्रत्येक प्लगइन आधीच तुमच्या संचात आहे"
+    },
+    "phone": {
+      "bar": "दृश्ये",
+      "views": "मुख्य भाग",
+      "palettes": "पॅलेट",
+      "blocks": "ब्लॉक्स",
+      "stage": "स्टेज",
+      "tools": "साधने"
+    },
+    "pseudoReversedName": "English, शब्द उलटे (चाचणी)",
+    "pseudoRightToLeftName": "English, उजवीकडून डावीकडे (चाचणी)",
+    "skipToBlocks": "ब्लॉक्सकडे जा",
+    "skipToStage": "स्टेजकडे जा",
+    "skipToRunControls": "चालवण्याच्या बटणांकडे जा",
+    "spaceWithOneBlock": "{space}, 1 ब्लॉक",
+    "spaceWithBlocks": "{space}, ब्लॉक्स: {count}"
   },
   "storage": {
     "myProjects": "माझे प्रकल्प",
     "newProject": "नवीन प्रकल्प",
+    "openFile": "फाईल उघडा…",
+    "open": "उघडा",
+    "rename": "नाव बदला",
     "delete": "हटवा",
     "save": "जतन करा",
-    "cancel": "रद्द करा"
+    "cancel": "रद्द करा",
+    "untitled": "नाव नाही",
+    "projectName": "प्रकल्पाचे नाव",
+    "noProjects": "अजून एकही प्रकल्प नाही. सुरू करण्यासाठी नवीन बनवा.",
+    "deleteQuestion": "हा प्रकल्प हटवायचा? हे परत आणता येणार नाही.",
+    "exportAll": "सगळे निर्यात करा",
+    "importBackup": "बॅकअप आयात करा…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "जुनी आवृत्ती डाउनलोड करा",
+    "sameProject": "हा प्रकल्प आधीच माझे प्रकल्प मध्ये आहे:",
+    "replace": "त्याच्या जागी ठेवा",
+    "keepBoth": "दोन्ही ठेवा",
+    "fileType": "RobotBlocks प्रकल्प",
+    "openableFiles": "RobotBlocks उघडू शकतो त्या फाईल्स",
+    "openFailed": "फाईल उघडता आली नाही",
+    "saveFailed": "फाईल जतन करता आली नाही",
+    "saveFailedWords": "तुमचा प्रकल्प अजूनही इथे आहे. पुन्हा प्रयत्न करा, किंवा दुसरीकडे जतन करा.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "जागी ठेवायचे की मिसळायचे?",
+      "words": "जागी ठेवा म्हणजे या प्रकल्पाऐवजी {title} उघडेल. मिसळा म्हणजे त्याचे ब्लॉक्स या प्रकल्पात जोडले जातील; या प्रकल्पाच्या सेटिंग्ज तशाच राहतील.",
+      "replace": "जागी ठेवा",
+      "merge": "मिसळा",
+      "mergeStep": "प्रकल्प मिसळा"
+    },
+    "saved": "जतन झाले",
+    "saving": "जतन करत आहे…",
+    "full": "जतन करता आले नाही. तुमच्या ब्राउझरमध्ये जागा संपली आहे. आत्ताच तुमचा प्रकल्प डाउनलोड करा.",
+    "download": "डाउनलोड करा",
+    "openInAnotherTab": "हा प्रकल्प दुसऱ्या टॅबमध्ये उघडा आहे.",
+    "updateTitle": "अपडेट तयार आहे",
+    "updateReady": "नवीन आवृत्ती तयार आहे. तुमचे काम झाल्यावर रीलोड करायचे?",
+    "updateNeeded": "या आवृत्तीला लागणारी एक फाईल नाहीशी झाली आहे. नवीन आवृत्ती मिळवण्यासाठी रीलोड करा.",
+    "reload": "रीलोड करा",
+    "later": "नंतर",
+    "fileProblems": {
+      "notAProject": "हा RobotBlocks प्रकल्प नाही.",
+      "damaged": "ही प्रकल्प फाईल खराब झाली आहे.",
+      "newerFormat": "हा प्रकल्प RobotBlocks Studio च्या नवीन आवृत्तीत बनवला होता. अपडेट करण्यासाठी रीलोड करा.",
+      "badPath": "या फाईलचे काही भाग विचित्र ठिकाणी आहेत, म्हणून आम्ही ती उघडली नाही.",
+      "tooManyFiles": "या फाईलमध्ये खूप जास्त भाग आहेत (1,000 पेक्षा जास्त).",
+      "projectTooBig": "हा प्रकल्प उघडायला खूप मोठा आहे (20 MB पेक्षा जास्त).",
+      "assetTooBig": "या फाईलमधला एक आवाज किंवा चित्र खूप मोठे आहे (20 MB पेक्षा जास्त).",
+      "assetsTooBig": "या फाईलमधले आवाज आणि चित्रे मिळून खूप मोठी आहेत (100 MB पेक्षा जास्त).",
+      "backupTooBig": "हा बॅकअप उघडायला खूप मोठा आहे (500 MB पेक्षा जास्त, किंवा एक प्रकल्प 120 MB पेक्षा जास्त).",
+      "tooManyBlocks": "काहीही जोडले नाही: एका प्रकल्पात जास्तीत जास्त 50,000 ब्लॉक्स मावतात."
+    }
   },
   "editor": {
+    "palettes": "पॅलेट",
+    "search": "ब्लॉक्स शोधा",
+    "clearSearch": "शोध पुसा",
+    "searchResults": "शोधाचे निकाल",
+    "expandAll": "सगळे उलगडा",
+    "collapseAll": "सगळ्यांची घडी करा",
+    "openAllPalettes": "सगळे पॅलेट उघडा",
+    "closeAllPalettes": "सगळे पॅलेट बंद करा",
+    "noResults": "एकही ब्लॉक जुळत नाही",
+    "yes": "हो",
+    "no": "नाही",
+    "choosePicture": "चित्र निवडा",
+    "chooseSound": "आवाज निवडा",
+    "chooseFile": "फाईल निवडा",
     "close": "बंद करा",
+    "trash": "कचरापेटी",
+    "trashEmpty": "कचरापेटी रिकामी आहे.",
     "restore": "पुनर्संचयित करा",
+    "restoreAll": "सगळे परत आणा",
+    "showStack": "स्टॅक {stack} दाखवा",
+    "emptyTrash": "कचरापेटी रिकामी करा",
+    "emptyTrashAsk": "हे ब्लॉक्स कायमचे हटवायचे?",
+    "emptyTrashYes": "हो, रिकामी करा",
+    "emptyTrashNo": "नाही, ठेवा",
+    "deletedJustNow": "आत्ताच हटवले",
+    "deletedWhen": "{when} हटवले",
+    "moreBlocks": "+{count} आणखी",
+    "deleteForever": "कायमचे हटवा",
+    "deleteForeverAsk": "हे कायमचे हटवायचे?",
+    "deleteForeverNo": "ठेवा",
+    "showAll": "सगळे ब्लॉक्स दाखवा",
     "zoomIn": "झूम इन",
     "zoomOut": "झूम आउट",
+    "select": "ब्लॉक्स निवडा",
+    "blockMenu": "ब्लॉक मेनू",
+    "workspaceMenu": "कार्यक्षेत्र मेनू",
     "help": "मदत",
+    "example": {
+      "title": "उदाहरण: ओढून बाहेर काढा, किंवा जोडण्यासाठी टॅप करा",
+      "add": "{block} चे उदाहरण जोडा: {words}"
+    },
     "duplicate": "डुप्लिकेट",
+    "duplicateJustThis": "फक्त हा ब्लॉक डुप्लिकेट करा",
+    "takeOutJustThis": "फक्त हा ब्लॉक बाहेर काढा",
     "copy": "कॉपी",
     "delete": "हटवा",
+    "addSlot": "{slot} जोडा",
+    "removeSlot": "{slot} काढा",
     "paste": "पेस्ट",
-    "undo": "पूर्ववत"
+    "tidyUp": "नीटनेटके करा",
+    "needsPlugin": "या ब्लॉकला {plugin} प्लगइन लागते.",
+    "belongsInside": "हा {block} ब्लॉकच्या आत सर्वात चांगला चालतो.",
+    "warning": "सूचना",
+    "blocksInTrashOne": "1 ब्लॉक",
+    "collapse": "घडी करा",
+    "expand": "उलगडा",
+    "expandBadge": "{hidden} उलगडा",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} मध्ये अडचण",
+    "showMe": "मला दाखवा",
+    "blocksInTrash": "ब्लॉक्स: {count}",
+    "steps": {
+      "add": "ब्लॉक जोडा",
+      "move": "ब्लॉक्स हलवा",
+      "delete": "ब्लॉक्स हटवा",
+      "restore": "ब्लॉक्स परत आणा",
+      "restoreAll": "सगळे ब्लॉक्स परत आणा",
+      "duplicate": "ब्लॉक्स डुप्लिकेट करा",
+      "paste": "ब्लॉक्स पेस्ट करा",
+      "tidy": "नीटनेटके करा",
+      "collapse": "ब्लॉक्सची घडी करा",
+      "expand": "ब्लॉक्स उलगडा",
+      "setSlot": "मूल्य बदला"
+    },
+    "errors": {
+      "pluginBug": "या ब्लॉकच्या आत काहीतरी चुकले.",
+      "tooDeep": "एकमेकांच्या आत खूप जास्त क्रिया.",
+      "tooManyThreads": "एकाच वेळी खूप जास्त स्टॅक चालू आहेत.",
+      "missingPlugin": "या ब्लॉकला बंद असलेले प्लगइन लागते.",
+      "needsNumber": "इथे संख्या हवी, पण {value} मिळाले.",
+      "needsText": "इथे मजकूर हवा, पण {value} मिळाले.",
+      "needsYesNo": "इथे हो किंवा नाही हवे, पण {value} मिळाले.",
+      "runningBlock": "चालू असलेला ब्लॉक काढता येत नाही.",
+      "tooManyEdits": "या प्रोग्रामने स्वतःमध्ये खूप जास्त बदल केले.",
+      "tooSmall": "{value} इथे खूप लहान आहे.",
+      "tooBig": "{value} इथे खूप मोठे आहे.",
+      "needsWhole": "इथे पूर्ण संख्या हवी, पण {value} मिळाले.",
+      "notAllowed": "{value} हा इथल्या पर्यायांपैकी नाही.",
+      "empty": "हे रिकामे असू शकत नाही."
+    },
+    "myBlocks": {
+      "title": "माझे ब्लॉक्स",
+      "saveTitle": "माझे ब्लॉक्स मध्ये जतन करा",
+      "nameLabel": "नाव",
+      "save": "जतन करा",
+      "cancel": "रद्द करा",
+      "needs": "{plugin} प्लगइन लागते"
+    }
+  },
+  "plugins": {
+    "search": "प्लगइन शोधा",
+    "noMatches": "तुमच्या शोधाशी जुळणारे एकही प्लगइन नाही.",
+    "reset": "प्रीसेटप्रमाणे परत करा",
+    "turnAllOn": "सगळे चालू करा",
+    "turnAllOff": "सगळे बंद करा",
+    "tagNeeds": "{names} लागते",
+    "tagNeededBy": "{names} ला हे लागते",
+    "askTurnOn": "{plugin} ला {names} सुद्धा लागते. तेही चालू करायचे?",
+    "askTurnOff": "{names} ला {plugin} लागते. ते सगळे बंद करायचे?",
+    "placeholders": "या प्लगइनचे ब्लॉक्स तुम्ही ते पुन्हा चालू करेपर्यंत राखाडी जागाधारक म्हणून दिसतील.",
+    "turnOnTitle": "प्लगइन चालू करायचे?",
+    "turnOffTitle": "प्लगइन बंद करायचे?",
+    "turnOff": "बंद करा",
+    "cancel": "रद्द करा",
+    "offer": "हा प्रकल्प {names} वापरतो. आत्ता चालू करायचे?",
+    "turnOn": "चालू करा",
+    "notNow": "आत्ता नको",
+    "openSettings": "{name} सेटिंग्ज",
+    "groups": {
+      "blocks": "ब्लॉक्स",
+      "tools": "साधने",
+      "files": "फाईल्स",
+      "app": "ॲप",
+      "other": "इतर"
+    }
   }
 }

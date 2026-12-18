@@ -1,0 +1,111 @@
+/* The Mode wheel. Colours come only from the theme's CSS variables. */
+
+/* The wheel sits beside its controls when there is room, and above them when the window is narrow. */
+.mode-wheel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Narrow, the wheel stays small enough that the controls under it are in view too. */
+@container (max-width: 34rem) {
+  .mode-wheel-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mode-wheel-body .mode-wheel-picture {
+    max-width: 16rem;
+  }
+}
+
+/* The wheel grows with the window, but stays a circle and leaves room for the controls. */
+.mode-wheel-picture {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 70vh;
+  margin-inline: auto;
+}
+
+.mode-wheel-step {
+  cursor: pointer;
+}
+
+.mode-wheel-step path {
+  fill: color-mix(in srgb, var(--ui-text) 6%, var(--ui-panel));
+  stroke: var(--ui-panel);
+  stroke-width: 2;
+}
+
+.mode-wheel-step text {
+  fill: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
+  pointer-events: none;
+}
+
+/* A step in the mode takes the tone blocks' colour, so the wheel reads like the blocks it makes. */
+.mode-wheel-step[aria-checked='true'] path {
+  fill: var(--block-music-tone-fill, var(--ui-accent));
+}
+
+.mode-wheel-step[aria-checked='true'] text {
+  fill: var(--block-text, var(--ui-textOnColor));
+}
+
+.mode-wheel-step:focus-visible {
+  outline: none;
+}
+
+.mode-wheel-step:focus-visible path {
+  stroke: var(--ui-accent);
+  stroke-width: 3;
+}
+
+@media (hover: hover) {
+  .mode-wheel-step[aria-checked='false']:hover path {
+    fill: color-mix(in srgb, var(--ui-text) 12%, var(--ui-panel));
+  }
+}
+
+.mode-wheel-playing {
+  fill: var(--ui-accent);
+}
+
+.mode-wheel-name {
+  fill: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.mode-wheel-side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.mode-wheel-problem {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ui-error);
+}
+
+.mode-wheel-problem:empty {
+  display: none;
+}
+
+.mode-wheel-hint {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* The note on why Make blocks is off spans the window, like a problem. */
+.mode-wheel-note {
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mode-wheel-step path {
+    transition: fill var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

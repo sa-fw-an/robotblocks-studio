@@ -1,5 +1,36 @@
 {
+  "title": "拍号",
+  "description": "选择每小节有几拍，哪几拍是强拍，听一听，再把它们保存为积木。",
+  "templates": {
+    "meter": "拍号"
+  },
   "meter": {
-    "label": "节拍"
+    "label": "拍号",
+    "help": "点击打开“拍号”工具。在里面放一个设置拍号的积木，就从它的拍号开始。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "makeBlocks": "创建积木",
+  "beats": "每小节拍数",
+  "beatValue": "节拍值",
+  "beatValueTop": "节拍值，上面的数",
+  "beatValueBottom": "节拍值，下面的数",
+  "over": "/",
+  "hint": "点一下拍子，让它变成强拍或弱拍。强拍演奏得更高。",
+  "strongBeats": "强拍",
+  "beat": "第 {number} 拍",
+  "toolLine": "选择每小节的拍子",
+  "commonBeatValues": "常用节拍值",
+  "strong": "强",
+  "weak": "弱",
+  "status": {
+    "strong": "{sign}：强拍是 {beats}",
+    "noStrong": "{sign}：没有强拍",
+    "made": "已创建拍号积木。撤销就能还原。"
+  },
+  "more": "更多操作",
+  "reset": "恢复成工具积木的拍号",
+  "steps": {
+    "makeMeter": "创建拍号积木"
   }
 }

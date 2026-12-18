@@ -7,7 +7,7 @@ import type { PitchWords } from '../pitches';
 const WHOLE_NOTE_WIDTH_PX = 192;
 const NARROWEST_COLUMN_PX = 44;
 // Each cell keeps 1 px of space on both sides (phrase-maker.css).
-const CELL_SPACE_PX = 2;
+export const CELL_SPACE_PX = 2;
 
 /** The row or column picked for the edit bar, if any. */
 export type Selection = { kind: 'row' | 'column'; index: number } | undefined;
@@ -24,9 +24,14 @@ export type GridTableProps = {
   onLyric: (column: number, lyric: string) => void;
 };
 
-/** How wide a note's cell is, in CSS pixels. */
-export function columnWidth(column: GridColumn): number {
-  return Math.max(NARROWEST_COLUMN_PX, fractionToNumber(column.value) * WHOLE_NOTE_WIDTH_PX);
+/** What the grid and its footer are drawn with: the table's props and how much the note columns are widened to fill the area. */
+export type DrawnGridProps = GridTableProps & { stretch: number };
+
+/** How wide a note's cell is, in CSS pixels, widened by `stretch` so the grid fills its area. */
+export function columnWidth(column: GridColumn, stretch = 1): number {
+  return (
+    Math.max(NARROWEST_COLUMN_PX, fractionToNumber(column.value) * WHOLE_NOTE_WIDTH_PX) * stretch
+  );
 }
 
 /** Whether this row or column is the one picked for the edit bar. */
@@ -35,12 +40,12 @@ export function isPicked(selection: Selection, kind: 'row' | 'column', index: nu
 }
 
 /** The same column widths for the grid and its footer, so their columns line up. */
-export function ColumnWidths({ grid }: { grid: Grid }): ReactNode {
+export function ColumnWidths({ grid, stretch }: { grid: Grid; stretch: number }): ReactNode {
   return (
     <colgroup>
       <col />
       {grid.columns.map((column, columnIndex) => (
-        <col key={columnIndex} style={{ width: columnWidth(column) + CELL_SPACE_PX }} />
+        <col key={columnIndex} style={{ width: columnWidth(column, stretch) + CELL_SPACE_PX }} />
       ))}
     </colgroup>
   );

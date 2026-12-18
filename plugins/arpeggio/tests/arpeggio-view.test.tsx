@@ -84,7 +84,52 @@ test('Play plays the note once per step at its mark, resting on unmarked steps',
   });
 
   expect(record.played.map((note) => note.hz)).toEqual([440, 880]);
-  expect(screen.getByRole('button', { name: 'Play' }).getAttribute('aria-pressed')).toBe('false');
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+});
+
+test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+  vi.useFakeTimers();
+  await showArpeggio(QUARTER_OF_LA, 2);
+  fireEvent.click(cell(1, 0));
+
+  const main = screen.getByRole('button', { name: 'Play' });
+  fireEvent.click(main);
+  act(() => {
+    vi.advanceTimersByTime(1);
+  });
+
+  expect(document.querySelectorAll('.rbs-tool-main')).toHaveLength(1);
+  expect(main.textContent).toBe('Stop');
+  expect(screen.getByRole('status').textContent).toBe('Playing step 1 of 2');
+});
+
+test('the status line says how many steps are marked', async () => {
+  await showArpeggio([], 4);
+
+  fireEvent.click(cell(2, 7));
+
+  expect(screen.getByRole('status').textContent).toBe('1 of 4 steps marked');
+});
+
+test('after Save as action the status line says what it made and that undo takes it back', async () => {
+  await showArpeggio(QUARTER_OF_LA, 4);
+  fireEvent.click(cell(2, 7));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the arpeggio action. Undo takes it back.',
+  );
+});
+
+test('Clear is in the more menu and clears every mark', async () => {
+  await showArpeggio([], 4);
+  fireEvent.click(cell(2, 7));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+
+  expect(isMarked(2, 7)).toBe(false);
 });
 
 test('"Every tool that writes blocks undoes in one step": Save as action writes each step as a note, a rest or a transposed note', async () => {

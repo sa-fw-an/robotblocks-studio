@@ -16,12 +16,14 @@ test('wait moves this thread forward by its seconds', () => {
   expect(world.waits).toEqual([{ kind: 'until', time: 2 }]);
 });
 
-test('print sends logic.printed with the text and the thread', () => {
+test('print sends logic.printed with the text, the thread and its own block', () => {
   const world = makeFakeWorld();
 
   runBlock(print, world, { value: 'hello' });
 
-  expect(world.sent).toEqual([{ name: 'logic.printed', data: { text: 'hello', thread: 1 } }]);
+  expect(world.sent).toEqual([
+    { name: 'logic.printed', data: { text: 'hello', thread: 1, block: 'block1' } },
+  ]);
 });
 
 test('print writes numbers and yes/no as text', () => {
@@ -31,8 +33,8 @@ test('print writes numbers and yes/no as text', () => {
   runBlock(print, world, { value: true });
 
   expect(world.sent.map((message) => message.data)).toEqual([
-    { text: '2.5', thread: 1 },
-    { text: 'yes', thread: 1 },
+    { text: '2.5', thread: 1, block: 'block1' },
+    { text: 'yes', thread: 1, block: 'block1' },
   ]);
 });
 
@@ -43,8 +45,8 @@ test('print writes a fraction as a decimal: 39243/200 is 196.215', () => {
   runBlock(print, world, { value: makeFraction(13081, 75) });
 
   expect(world.sent.map((message) => message.data)).toEqual([
-    { text: '196.215', thread: 1 },
-    { text: '174.41333333333333', thread: 1 },
+    { text: '196.215', thread: 1, block: 'block1' },
+    { text: '174.41333333333333', thread: 1, block: 'block1' },
   ]);
 });
 

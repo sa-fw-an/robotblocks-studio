@@ -54,11 +54,14 @@
     "mic",
     "camera",
     "program-blocks",
+    "web-links",
     "save-points",
     "tour",
+    "intro",
     "server-check",
     "ai",
-    "planet"
+    "planet",
+    "lessons"
   ],
   "blocks": {},
   "settings": {}

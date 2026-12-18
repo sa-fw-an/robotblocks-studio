@@ -3,6 +3,7 @@
 /* The run controls get their own row, so they stay visible on every tab. */
 .rbs-window[data-phone-view] .rbs-toolbar {
   flex-wrap: wrap;
+  column-gap: 0.25rem;
   padding-inline: 0.5rem;
 }
 
@@ -10,9 +11,16 @@
   flex: 1;
 }
 
-/* The title's box may shrink, so a long title is cut with "…" instead of pushing undo and redo over the buttons. */
+/* The title's box may shrink, so a long title is cut with "…" instead of pushing undo and redo over the buttons.
+   It keeps room for the app icon and the title's own touch target: past that, the toolbar moves buttons into
+   More. Any more and the base's own buttons would lie over each other on a 360 px phone. */
 .rbs-window[data-phone-view] .rbs-toolbar-start > .rbs-space-item:has(.rbs-title) {
-  min-width: 0;
+  min-width: calc(2 * var(--rbs-touch) + 0.375rem);
+}
+
+/* Undo's hairline already sets the title apart, so the title gives its end padding back to the row. */
+.rbs-window[data-phone-view] .rbs-title {
+  padding-inline-end: 0;
 }
 
 .rbs-window[data-phone-view] .rbs-run {
@@ -95,9 +103,13 @@
   visibility: visible;
 }
 
-/* Letterboxed in the tab, as in full screen. */
+/* Letterboxed in the tab: round the stage, which keeps its shape, the space shows the stage plugin's backdrop
+   colour, so there are no bands; with no such colour it shows the card's. */
 .rbs-window[data-phone-view] .rbs-stage-card .rbs-stage-body:not([hidden]) {
   display: flex;
+  background: var(--block-stage-backdrop-fill, var(--ui-panel));
+  /* A dark theme dims the whole space, not only the stage, so the two stay one colour. */
+  filter: brightness(var(--stage-brightness));
   flex: 1;
   align-items: center;
   justify-content: center;
@@ -107,11 +119,12 @@
 
 .rbs-window[data-phone-view] .rbs-stage-card .rbs-stage-frame {
   width: min(100cqw, 100cqh * var(--rbs-stage-ratio));
+  filter: none;
   height: auto;
   aspect-ratio: var(--rbs-stage-ratio);
 }
 
-/* The Panels tab: the side panels, then the status items as a list. */
+/* The Tools tab: the status items as a list, then the tools list. */
 .rbs-window[data-phone-view] .rbs-side-panels {
   position: absolute;
   inset: 0;
@@ -121,7 +134,7 @@
   border: none;
 }
 
-.rbs-window[data-phone-view='panels'] .rbs-side-panels {
+.rbs-window[data-phone-view='tools'] .rbs-side-panels {
   display: block;
 }
 
@@ -208,6 +221,13 @@
   .rbs-window[data-phone-view] .rbs-settings-page {
     overflow: visible;
   }
+
+  /* While searching, the results sit right under the search box, not below every section's name. */
+  .rbs-window[data-phone-view]
+    .rbs-settings-sections:has(input:not(:placeholder-shown))
+    .rbs-settings-group {
+    display: none;
+  }
 }
 
 .rbs-window[data-phone-view] .rbs-setting-row,
@@ -244,7 +264,7 @@
    screen and pickers open outside the window, so the phone sizes choose this, not the window's phone view. */
 @media (max-width: 599px), (max-height: 499px) {
   :is(.rbs-window, .rbs-dialog, .rbs-picker-panel)
-    :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+    :is(input, textarea):not([type='checkbox'], [type='radio']) {
     font-size: 16px;
   }
 }

@@ -20,12 +20,12 @@ function makeInfo(name: string, needs: string[] = []): PluginInfo {
   };
 }
 
-// Not in A to Z order, so the list's own order shows.
-const CATALOG = [
+// Not in A to Z order, so the list's own order shows. Speaker has no group, so it goes under Other.
+const CATALOG: PluginInfo[] = [
   makeInfo('speaker'),
-  makeInfo('rhymes', ['poems']),
-  { ...makeInfo('paint'), icon: 'pen' },
-  makeInfo('poems', ['speaker']),
+  { ...makeInfo('rhymes', ['poems']), group: 'tools' },
+  { ...makeInfo('paint'), icon: 'pen', group: 'blocks' },
+  { ...makeInfo('poems', ['speaker']), group: 'tools' },
 ];
 
 const pluginWords = {
@@ -42,7 +42,19 @@ const PRESETS = [
   { id: 'big', title: 'Big', about: 'For everything' },
 ];
 
-type Calls = { turnedOn: string[][]; turnedOff: string[][]; presets: string[]; resets: number };
+type Calls = {
+  turnedOn: string[][];
+  turnedOff: string[][];
+  presets: string[];
+  resets: number;
+  openedSections: string[];
+};
+
+// Preset files are never read in these tests; preset-forms.test.tsx covers them.
+const NO_PRESET_FILES = {
+  save: () => '',
+  open: () => ({ name: '', switchTo: () => undefined }),
+};
 
 function withNeeds(chosen: readonly string[]): string[] {
   const on = new Set(chosen);
@@ -54,10 +66,15 @@ function withNeeds(chosen: readonly string[]): string[] {
 }
 
 // Keeps the chosen plugins like the App does, and adds their needs like the Kernel does.
-function Harness(props: { chosen: string[]; usedByProject?: string[]; calls: Calls }): ReactNode {
+type HarnessProps = {
+  chosen: string[];
+  usedByProject?: string[];
+  sectionNames?: string[];
+  calls: Calls;
+};
+
+function Harness(props: HarnessProps): ReactNode {
   const [chosen, setChosen] = useState(props.chosen);
-  const [isOpen, setIsOpen] = useState(true);
-  if (!isOpen) return null;
   return (
     <PluginsScreen
       catalog={CATALOG}
@@ -77,16 +94,24 @@ function Harness(props: { chosen: string[]; usedByProject?: string[]; calls: Cal
         setChosen(chosen.filter((name) => !plugins.includes(name)));
       }}
       resetToPreset={() => (props.calls.resets += 1)}
-      close={() => {
-        setIsOpen(false);
-      }}
+      presetFiles={NO_PRESET_FILES}
+      sectionNames={props.sectionNames ?? []}
+      openSection={(name) => props.calls.openedSections.push(name)}
+      closeSettings={() => undefined}
     />
   );
 }
 
-function showScreen(chosen: string[], usedByProject: string[] = []): Calls {
-  const calls: Calls = { turnedOn: [], turnedOff: [], presets: [], resets: 0 };
-  render(<Harness chosen={chosen} usedByProject={usedByProject} calls={calls} />);
+function showScreen(chosen: string[], usedByProject: string[] = [], sectionNames: string[] = []) {
+  const calls: Calls = { turnedOn: [], turnedOff: [], presets: [], resets: 0, openedSections: [] };
+  render(
+    <Harness
+      chosen={chosen}
+      usedByProject={usedByProject}
+      sectionNames={sectionNames}
+      calls={calls}
+    />,
+  );
   return calls;
 }
 
@@ -276,26 +301,65 @@ test('Turn all on is off when every plugin is on, and Turn all off when none is'
   expect(screen.getByRole('button', { name: 'Turn all off' })).toHaveProperty('disabled', true);
 });
 
-test('Escape in a prompt answers No and keeps the screen open', () => {
+test('Escape in a prompt answers No and keeps the plugin list', () => {
   const calls = showScreen([]);
   fireEvent.click(pluginSwitch('Rhymes'));
 
   fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
 
   expect(calls.turnedOn).toEqual([]);
-  expect(screen.getByRole('dialog', { name: 'Plugins and presets' })).toBeTruthy();
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+  expect(pluginSwitch('Rhymes')).toHaveProperty('checked', false);
 });
 
-test('Escape closes the screen', () => {
+test('the preset cards sit under What you make, with its help line', () => {
   showScreen([]);
 
-  fireEvent.keyDown(screen.getByRole('dialog', { name: 'Plugins and presets' }), { key: 'Escape' });
+  const group = screen.getByRole('group', { name: 'What you make' });
+  expect(group.getAttribute('aria-describedby')).toBeTruthy();
+  expect(within(group).getByText(/Which blocks and tools show first/)).toBeTruthy();
+});
+
+test('the page is not a dialog of its own, so it sits inside Settings', () => {
+  showScreen([]);
 
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
-test('the screen takes focus when it opens, so Escape reaches it', () => {
+test('plugins sit under a heading for their group, in a fixed order, with Other last', () => {
   showScreen([]);
 
-  expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Plugins and presets' }));
+  const headings = screen.getAllByRole('heading').map((heading) => heading.textContent);
+  expect(headings).toEqual(['Blocks', 'Tools', 'Other']);
+  const tools = screen.getByRole('region', { name: 'Tools' });
+  const names = within(tools)
+    .getAllByRole('switch')
+    .map((toggle) => toggle.getAttribute('aria-label'));
+  expect(names).toEqual(['Poems', 'Rhymes']);
+});
+
+test('a group with no plugin matching the search hides its heading', () => {
+  showScreen([]);
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a plugin' }), {
+    target: { value: 'rhyme' },
+  });
+
+  expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Tools']);
+});
+
+test('a plugin with its own settings section has a button that opens it', () => {
+  const calls = showScreen(['paint'], [], ['paint']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Paint settings' }));
+
+  expect(calls.openedSections).toEqual(['paint']);
+  expect(screen.queryByRole('button', { name: 'Poems settings' })).toBeNull();
+});
+
+test('the What you make help says what the cards do, not when they were picked', () => {
+  showScreen([]);
+
+  const group = screen.getByRole('group', { name: 'What you make' });
+  expect(within(group).queryByText(/when you started/)).toBeNull();
 });

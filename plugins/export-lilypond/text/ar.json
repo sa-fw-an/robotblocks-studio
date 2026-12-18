@@ -1,5 +1,38 @@
 {
   "title": "التصدير إلى LilyPond",
   "description": "يحفظ الموسيقى التي يعزفها المشروع كملف LilyPond، يحوّله LilyPond إلى نوتة موسيقية مطبوعة.",
-  "label": "نوتة LilyPond الموسيقية"
+  "label": "نوتة LilyPond الموسيقية",
+  "settings": {
+    "title": {
+      "label": "عنوان المدوّنة الموسيقية (فارغ: عنوان المشروع)"
+    },
+    "fileName": {
+      "label": "اسم الملف (فارغ: عنوان المشروع)"
+    },
+    "author": {
+      "label": "المؤلف، يُكتب كمؤلف الموسيقى"
+    },
+    "includesMidi": {
+      "label": "اصنع ملف MIDI أيضًا"
+    },
+    "includesTablature": {
+      "label": "أضف تدوين الغيتار (تابلاتشر)"
+    },
+    "dedication": {
+      "label": "الإهداء"
+    },
+    "copyright": {
+      "label": "حقوق النشر"
+    },
+    "tagline": {
+      "label": "سطر التذييل (فارغ: السطر المعتاد)"
+    }
+  },
+  "save-lilypond": {
+    "label": "احفظ بصيغة LilyPond",
+    "slots": {
+      "file": "ملف"
+    },
+    "help": "يحفظ الموسيقى التي عزفها هذا التشغيل حتى الآن في ملف LilyPond."
+  }
 }

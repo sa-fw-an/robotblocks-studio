@@ -1,0 +1,18 @@
+{
+  "title": "Osciloscopio",
+  "description": "Sapa tortugan sonidopan jichha uñnaqap uñjam, kuyuri uma thuqtanakjama.",
+  "oscilloscope": {
+    "label": "osciloscopio",
+    "help": "Ch'iqt'am Osciloscopio jist'arañataki: sapa tortugan sonidopan jichha uñnaqapa."
+  },
+  "zoomIn": "Jak'achaña",
+  "zoomOut": "Jayachaña",
+  "pause": "sayay",
+  "wave": "{thread} tortugan sonidopan jichha thuqtapa",
+  "noSound": "Proyecto waqayam, sonido luriri sapa tortugatak mä thuqta uñjañataki.",
+  "toolLine": "Waqkasin sonido thuqta uñjam",
+  "play": "waqachiy",
+  "zoomShown": "{zoom}×",
+  "turtles": "Waqir tortuganaka: {count}",
+  "noStart": "Waqachiy ukampix janiw kunas qalltkiti. Mä qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am."
+}

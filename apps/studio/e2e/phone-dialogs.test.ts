@@ -1,9 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseProjectAction, openApp, pickPreset, touchSwipe } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { openPluginsPage } from './settings-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { openToolsList } from './tool-page';
+import { touchSwipe } from './pointer-page';
 import {
   PHONES,
   PROJECT_DIALOGS,
+  openTour,
   dialogsThatDontFit,
   roundedBox,
   sidewaysOverflow,
@@ -16,12 +21,8 @@ const SIZES = [
   { name: 'small iPhone-size', width: 375, height: 667 },
   { name: 'sideways', width: 844, height: 390 },
 ];
-// Every dialog Settings › Project opens, the two drawn outside the window too.
-const EVERY_PROJECT_DIALOG = [
-  ...PROJECT_DIALOGS,
-  { action: 'Plugins and presets…', title: 'Plugins and presets' },
-  { action: 'My projects…', title: 'My Projects' },
-];
+// Every dialog the project menu opens, My Projects too.
+const EVERY_PROJECT_DIALOG = [...PROJECT_DIALOGS, { action: 'Open…', title: 'My Projects' }];
 // A full-screen dialog's side gutter, at the least.
 const DIALOG_GUTTER_PX = 16;
 
@@ -30,15 +31,8 @@ async function expectEveryDialogFits(page: Page): Promise<void> {
   expect(await dialogsThatDontFit(page)).toEqual([]);
 }
 
-// Some dialogs close Settings as they open, and some leave it open behind them.
-async function closeSettingsIfOpen(page: Page): Promise<void> {
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  if (await settings.isVisible()) await page.getByRole('button', { name: 'Close settings' }).tap();
-  await expect(settings).toHaveCount(0);
-}
-
 async function openDialog(page: Page, action: string, title: string): Promise<Locator> {
-  await chooseProjectAction(page, action);
+  await chooseFromProjectMenu(page, action);
   const dialog = page.getByRole('dialog', { name: title, exact: true });
   // It rises into place first, so the checks wait for it to settle.
   await expect(dialog).toHaveCSS('opacity', '1');
@@ -65,7 +59,7 @@ for (const size of SIZES) {
   test.describe(`${size.name} phone, ${size.width} × ${size.height}, touched: fitting`, () => {
     useTouchedPhone(size);
 
-    test('Every dialog Settings › Project opens fits the screen and never scrolls sideways', async ({
+    test('Every dialog the project menu opens fits the screen and never scrolls sideways', async ({
       page,
     }) => {
       for (const { action, title } of EVERY_PROJECT_DIALOG) {
@@ -73,7 +67,6 @@ for (const size of SIZES) {
         await expectEveryDialogFits(page);
         await dialog.press('Escape');
         await expect(dialog).toHaveCount(0);
-        await closeSettingsIfOpen(page);
       }
     });
 
@@ -82,12 +75,13 @@ for (const size of SIZES) {
       await expectEveryDialogFits(page);
       await page.keyboard.press('Escape');
 
-      await page.getByRole('button', { name: 'Take a tour' }).click();
+      await openTour(page);
       await expectEveryDialogFits(page);
       await page.getByRole('button', { name: 'Close the tour' }).click();
 
-      const tools = await openDialog(page, 'Tools…', 'Tools');
-      await tools.getByRole('listitem').first().getByRole('button').click();
+      // On a phone the tools list sits in the Tools tab, under the status items.
+      const tools = await openToolsList(page);
+      await tools.locator('.rbs-tools-group-list').getByRole('button').first().click();
       await expectEveryDialogFits(page);
     });
   });
@@ -104,11 +98,12 @@ for (const size of SIZES) {
       expect(gaps.end).toBe(gaps.start);
     });
 
-    test('Swiping sideways on Plugins and presets keeps its title and search box inside the gutter', async ({
+    test('Swiping sideways on Settings › Plugins keeps its title and search box inside the gutter', async ({
       page,
     }) => {
-      const dialog = await openDialog(page, 'Plugins and presets…', 'Plugins and presets');
-      const title = dialog.getByRole('heading', { name: 'Plugins and presets' });
+      const dialog = await openPluginsPage(page);
+      await expect(dialog).toHaveCSS('opacity', '1');
+      const title = dialog.getByRole('heading', { name: 'Plugins', exact: true });
       const search = dialog.getByRole('searchbox', { name: 'Find a plugin' });
       const middle = await roundedBox(search);
 

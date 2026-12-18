@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openExample } from './app-page';
+import { openApp } from './app-page';
+import { openExample } from './open-project-page';
 
 // Long enough for the first sounds to load and play.
 const PLAY_MS = 2000;

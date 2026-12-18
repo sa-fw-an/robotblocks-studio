@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import type { ShortcutDefinition } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { MenuItem } from '../menu';
 import { AboutDialog } from './AboutDialog';
@@ -44,6 +45,8 @@ type HelpButtonProps = {
   showBlocks: () => void;
   // Shown in About.
   appVersion: string;
+  // The plugins' shortcuts, for Keyboard shortcuts.
+  shortcuts: ReadonlyMap<string, ShortcutDefinition>;
 };
 
 function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
@@ -62,7 +65,9 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
       </WindowDialog>
     );
   }
-  if (props.dialog === 'shortcuts') return <ShortcutsDialog findText={findText} close={close} />;
+  if (props.dialog === 'shortcuts') {
+    return <ShortcutsDialog findText={findText} shortcuts={props.shortcuts} close={close} />;
+  }
   if (props.dialog === 'about') {
     return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
   }

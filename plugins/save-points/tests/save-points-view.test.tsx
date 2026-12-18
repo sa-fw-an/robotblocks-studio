@@ -149,3 +149,10 @@ test('rename gives the save point a new name', async () => {
 
   expect(await screen.findByText('verse and chorus')).not.toBeNull();
 });
+
+test('Make a save point is the main action, and the status line says how many are kept', async () => {
+  await showSavePoints();
+
+  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Make a save point');
+  expect(screen.getByRole('status').textContent).toMatch(/\d+/);
+});

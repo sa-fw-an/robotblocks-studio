@@ -20,7 +20,7 @@ const TURTLE_PICTURE = 'data:image/svg+xml,the-real-turtle';
 const turtleInfo: PluginInfo = {
   name: 'turtle',
   version: 1,
-  api: 1,
+  api: 2,
   title: '',
   description: '',
   needs: [],

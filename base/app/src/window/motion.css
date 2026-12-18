@@ -7,7 +7,6 @@
   .rbs-window button,
   .rbs-window label,
   .rbs-window input,
-  .rbs-window select,
   .rbs-menu button,
   .rbs-picker-button,
   .rbs-title-words,
@@ -37,14 +36,13 @@
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
-  /* The stage grows in slightly as it goes full screen, comes back or folds. It grows inside its own box and
+  /* The stage grows in slightly as it goes full screen or comes back. It grows inside its own box and
      never rises, so even mid-way it never reaches the workspace buttons below it. */
   .rbs-stage-card[data-mode='full'] {
     animation: rbs-appear var(--rbs-motion-calm) var(--rbs-ease-out) both;
   }
 
-  .rbs-card[data-mode='card'],
-  .rbs-card[data-mode='hidden'] {
+  .rbs-card[data-mode='card'] {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 

@@ -1,15 +1,68 @@
 {
+  "title": "muestreador",
+  "description": "Huk t’uqyayta churamuy utaq grabay, grabasqa kunkanta churay, rawkana hina waqachiytaq rawkana churaywan.",
+  "templates": {
+    "sampler": "muestreador"
+  },
   "sampler": {
-    "label": "muestreador"
+    "label": "muestreador",
+    "help": "Ñit’iy muestreador llamk’anata kicharinaykipaq, ukhunpi qatina rawkanata allichan."
   },
   "sample-instrument": {
-    "label": "qatina",
+    "label": "muestra",
     "slots": {
-      "name": "nombre",
+      "name": "suti",
       "file": "kipu",
       "pitch": "kunka",
       "octave": "pusaq pata",
       "cents": "cents"
-    }
+    },
+    "help": "Kay sutiyuq rawkanata ruran kay kunkapi grabasqa t’uqyay archivomanta, rawkana churaypaq."
+  },
+  "tool": {
+    "title": "muestreador",
+    "line": "Huk t’uqyayta grabay, notakuna hina waqachiytaq",
+    "sound": "T’uqyay",
+    "pitch": "Grabasqa kaypi",
+    "useIt": "Rawkana churay {name} nisqawan waqachiy.",
+    "noFile": "Manaraq t’uqyay kanchu.",
+    "upload": "Huk t’uqyayta churamuy",
+    "refused": "Chay archivoqa mana llamk’achiyta atikunchu. 20 MB utaq aswan pisi t’uqyay archivota akllay.",
+    "playSample": "T’uqyayta waqachiy",
+    "playPitch": "Kunkata waqachiy",
+    "noSampler": "Kay proyectoqa manaraq muestreador bloqueyuqchu.",
+    "addSampler": "Huk muestreador bloqueta yapay",
+    "record": "Grabay",
+    "stopRecording": "Sayachiy",
+    "recording": "Grabashan… Sayachiyta ñit’iy qatina hina llamk’achinaykipaq.",
+    "micRefused": "Micrófonoqa mana llamk’achiyta atikunchu. Navegadorpi saqiy, utaq aswanpas huk t’uqyayta churamuy.",
+    "tuner": "Afinador",
+    "tuneWhat": "Huk t’uqyayta churamuy utaq grabay afinanaykipaq.",
+    "finding": "Kunkata tarishan…",
+    "noPitch": "Kay t’uqyayqa mana sut’i kunkayuqchu.",
+    "heard": "{note} ({hz} Hz) hina uyarikun, {target} nisqamanta {cents} cents.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Reset nisqa",
+    "listen": "Micrófonowan allichay",
+    "listening": "Uyarichkani… Takiy utaq huk notata waqachiy.",
+    "liveHeard": "{note} hina uyarikunki, {target} nisqamanta {cents} cents.",
+    "wave": "T’uqyaypa ondan",
+    "made": "Huk muestreador bloqueta ruwarqan. Paskayqa kutichinmi."
+  },
+  "edits": {
+    "addSampler": "Huk muestreador bloqueta yapay",
+    "change": "Qatinata t’ikray",
+    "chooseFile": "Qatinapa t’uqyayninta akllay"
+  },
+  "custom-sample": {
+    "label": "t’uqyay archivo qatina",
+    "slots": {
+      "file": "kipu",
+      "pitch": "kunka",
+      "octave": "pusaq pata"
+    },
+    "help": "T’uqyay archivota rawkana hina waqachin, kay kunkapi grabasqa. Rawkana churayman k’askachiy."
   }
 }

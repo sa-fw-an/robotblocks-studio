@@ -5,14 +5,16 @@ import type { FeatureCheck } from '../../server-check/services';
 import type { PieceButtonState } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { findPlanet } from '../planet-state';
+import contents from '../main';
 import { PlanetTool } from '../tools/planet-tool';
 import { watchPlanet } from '../watch-planet';
-import { ADDRESS, storedMemory, storeMemory } from './show-planet';
+import { ADDRESS } from './show-planet';
 import { startPlanet } from './start-planet';
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.unstubAllGlobals();
 });
 
 async function watchWith(check: FeatureCheck): Promise<PieceButtonState[]> {
@@ -43,25 +45,25 @@ test('the globe is ready when the server has Planet', async () => {
   expect((await watchWith({ isOn: true, address: ADDRESS })).at(-1)).toEqual({ kind: 'ready' });
 });
 
-test('the tool opens the Planet page, closes its window, and moves owner keys it kept before', async () => {
-  storeMemory({ mine: [{ id: 'n2', title: 'Kept here', ownerKey: 'k2' }], remixOf: null });
+test('the tool opens the Planet page and closes its own window', async () => {
   const kernel = await startPlanet({ isOn: true, address: ADDRESS });
   const api = kernel.apiFor('planet');
   const close = vi.fn();
-  const save = vi.fn();
-  const older = { mine: [{ id: 'n1', title: 'Kept in the tool', ownerKey: 'k1' }], remixOf: null };
-  const toolWindow = { ...makeToolWindowStandIn(), saved: older, save, close };
+  const toolWindow = { ...makeToolWindowStandIn(), close };
 
   render(<PlanetTool api={api} toolWindow={toolWindow} />);
 
   expect(findPlanet(api).readShown()).toBe('explore');
   expect(close).toHaveBeenCalled();
-  expect(save).toHaveBeenCalledWith(null);
-  expect(storedMemory()).toEqual({
-    mine: [
-      { id: 'n2', title: 'Kept here', ownerKey: 'k2', project: null },
-      { id: 'n1', title: 'Kept in the tool', ownerKey: 'k1', project: null },
-    ],
-    remixOf: null,
-  });
+});
+
+test('a Home tile opens Planet at Explore', async () => {
+  const kernel = await startPlanet({ isOn: true, address: ADDRESS });
+  const api = kernel.apiFor('planet');
+  const tile = contents.pieces?.find((piece) => piece.space === 'home');
+
+  tile?.act?.(api);
+
+  expect(tile?.label).toBe('planet.home.title');
+  expect(findPlanet(api).readShown()).toBe('explore');
 });

@@ -10,6 +10,8 @@ export type Action = {
   icon?: IconName;
   // A fuller name for a screen reader, like "Go back to version 3", when the words alone are short.
   label?: string;
+  // Done already, like a project reported from this browser.
+  isDisabled?: boolean;
 };
 
 type ActionButtonsProps = {
@@ -36,7 +38,7 @@ export function ActionButtons({
           type="button"
           className={`planet-button ${action.look ?? ''}`.trim()}
           aria-label={action.label}
-          disabled={isBusy}
+          disabled={isBusy || action.isDisabled === true}
           onClick={action.act}
         >
           {action.icon !== undefined && <Icon name={action.icon} />}

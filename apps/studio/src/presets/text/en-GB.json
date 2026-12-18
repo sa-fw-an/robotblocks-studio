@@ -1,0 +1,21 @@
+{
+  "starter": {
+    "name": "Starter",
+    "about": "For young children and first steps: fewer blocks, bigger buttons."
+  },
+  "music": {
+    "name": "Music",
+    "about": "For most people and classrooms: music, drums and drawing."
+  },
+  "art": {
+    "name": "Art",
+    "about": "For drawing and maths, with no sound."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "For experienced makers: every plugin, tool and export."
+  },
+  "custom": {
+    "about": "Opened from a preset file."
+  }
+}

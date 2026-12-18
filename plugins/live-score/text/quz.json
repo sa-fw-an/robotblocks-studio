@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Kawsaq partitura",
+  "description": "Programata partitura hina rikuy waqachkaptin: notankuna, tankarninkuna, tortugapa kuyuyninkunapas huk pacha siq’illapi.",
+  "live-score": {
+    "label": "kawsaq partitura",
+    "help": "Ñit’iy Kawsaq partiturata kichanapaq: programapa notankuna, tankarninkuna, tortugapa kuyuyninkunapas partitura hina siq’isqa waqachkaptin."
+  },
+  "empty": "Waqachiyta ñit’iy kaypi partiturata rikunaykipaq.",
+  "turtleNumber": "tortuga {number}",
+  "follow": "Qatiy",
+  "zoom": {
+    "label": "Qhawaypa sayaynin",
+    "out": "Zoom Out nisqa",
+    "in": "Zoom In nisqa",
+    "reset": "{percent}, sapa kuti sayayninman kutiy"
+  },
+  "playBar": "{bar} tupusqata waqachiy",
+  "view": "Qhaway",
+  "staff": "Pentagrama",
+  "pianoRoll": "Piano rollo",
+  "mode": {
+    "label": "Imayna",
+    "view": "Qhaway",
+    "edit": "T’ikray"
+  },
+  "condensed": {
+    "parts": "T’aqakuna",
+    "separate": "T’aqasqa rakikuna",
+    "condensed": "Huñusqa",
+    "name": "Llapan rakikuna",
+    "unavailable": "Huñusqaqa llapan rakikunata kikin tupunapi munan, tupusqa siq’inkuna tupanankupaq. Kay rakikunaqa hukniray tupunakunapim kachkanku: T’aqasqa rakikunaman t’ikray paykunata rikunaykipaq."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} nisqaman",
+  "centsFromKey": "{key} nisqamanta {cents} cents",
+  "clefLines": {
+    "forward": "ñawpaqman",
+    "back": "qhipaman",
+    "left": "lluq’i",
+    "right": "paña",
+    "set": "takyachiy"
+  },
+  "moves": {
+    "forward": "ñawpaqman {amount}",
+    "back": "qhipaman {amount}",
+    "left": "lluq’iman {amount}",
+    "right": "pañaman {amount}",
+    "arc": "k’umu {angle}, illwa {radius}",
+    "setHeading": "mayman takyachiy {heading}",
+    "setXY": "x {x}, y {y} takyachiy",
+    "bezier": "bezier x {x}, y {y} nisqaman"
+  },
+  "labels": {
+    "note": "{sound}, {value}, {bar} tupusqa, {thread}",
+    "move": "{move}, {seconds} segundokuna, {thread}",
+    "pickupNote": "{sound}, {value}, ñawpaq nota, {thread}"
+  },
+  "values": {
+    "whole": "hunt’asqa nota",
+    "half": "kuskan nota",
+    "quarter": "tawa t’aqa nota",
+    "eighth": "pusaq t’aqa nota",
+    "sixteenth": "chunka suqtayuq t’aqa nota",
+    "thirtySecond": "kimsa chunka iskayniyuq t’aqa nota",
+    "sixtyFourth": "suqta chunka tawayuq t’aqa nota",
+    "dotted": "puntoyuq {value}",
+    "doubleDotted": "iskay puntoyuq {value}",
+    "other": "{value} nota"
+  },
+  "edit": {
+    "changed": "{value} nisqaman t’ikrasqa.",
+    "fromBlocks": "Kayqa huk bloquekunamanta hamun. Bloquekunapi t’ikray.",
+    "onlyInBlocks": "Kayqa bloquekunallapim t’ikrakuyta atin.",
+    "setDrum": "Kay tankarqa huk tankarta takyachiy bloquemanta hamun. Bloquekunapi t’ikray.",
+    "changesAll": "Kay bloque waqasqan llapan {count} k’itikunata t’ikran.",
+    "added": "{value} yapasqa. Waqachiyta ñit’iy uyarinaykipaq.",
+    "notOnce": "Kay k’iti ñawpaqninpi notaqa huk kutimanta aswanta waqan. Bloquekunapi notata yapay.",
+    "tied": "Qatiq notawan watasqa. Waqachiyta ñit’iy uyarinaykipaq.",
+    "untied": "Watay hurqusqa. Waqachiyta ñit’iy uyarinaykipaq.",
+    "noNextNote": "Kay notapa qhipanpiqa mana watanapaq nota kanchu.",
+    "tieNotNext": "Qatiq notaqa mana kaypa qhipallanpi bloquechu. Bloquekunapi wataykuy.",
+    "tieSamePitch": "Watayqa kikin kunkata hukllachan, kay notakunataq mana kikin kunkayuqchu.",
+    "tupletMade": "{count} notakunamanta huk tuplet ruwasqa. Waqachiyta ñit’iy uyarinaykipaq.",
+    "tupletRemoved": "Tuplet hurqusqa. Waqachiyta ñit’iy uyarinaykipaq.",
+    "tupletTooFew": "Kaymanta mana {count} notakuna kanchu.",
+    "tupletNotInRow": "Kay {count} notakunaqa mana qatinakuq nota bloquekunachu. Bloquekunapi tupletta ruway.",
+    "notTuplet": "Kay {count} notakunaqa huk sapa kuti nota chaniman yapakunku, chaymi mana tupletta ruwankuchu.",
+    "inTuplet": "Kay notaqa ñam huk tupletpi kachkan. Bloquekunapi t’ikray.",
+    "unevenShift": "Kay nota muyuriqpi tikray hina bloquekunaqa sapa kunkata hukniraytam kuyuchinku. Bloquekunapi t’ikray.",
+    "tiedWrittenDifferently": "Kay watasqa notakunaqa hukniraytam qillqasqa, chaymi mana kuska t’ikrakuyta atinkuchu. Bloquekunapi t’ikray.",
+    "condensed": "T’aqasqa rakikunaman t’ikray t’ikranaykipaq."
+  },
+  "steps": {
+    "pitch": "Kawsaq partiturapi huk kunkata t’ikray",
+    "length": "Kawsaq partiturapi notapa sunin t’ikray",
+    "drum": "Kawsaq partiturapi huk tankarta t’ikray",
+    "move": "Kawsaq partiturapi tortugapa kuyuyninta t’ikray",
+    "add": "Kawsaq partituramanta huk notata yapay",
+    "tie": "Kawsaq partiturapi notakunata watay",
+    "untie": "Kawsaq partiturapi notakunata paskay",
+    "tuplet": "Kawsaq partiturapi huk tupletta ruway",
+    "untuplet": "Kawsaq partiturapi huk tupletta hurquy"
+  },
+  "slots": {
+    "steps": "puriykuna",
+    "degrees": "gradokuna",
+    "angle": "k’uchu",
+    "radius": "illwa",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Muyuy, {passes} kutikuna, {thread}"
+  },
+  "actions": {
+    "label": "Akllasqa nota",
+    "tie": "Watay",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Hayk’a notakunapa tupletnin",
+    "tupletOf": "{count} notakunapa tupletnin"
+  },
+  "toolLine": "Notakunata partitura hina rikuy waqachkaptinku",
+  "play": "waqachiy"
+}

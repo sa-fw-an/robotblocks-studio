@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Exportar ABC",
+  "description": "Salva a música que um projeto toca como ABC, um jeito curto de escrever partitura em texto que muitos sites conseguem mostrar e tocar.",
+  "label": "Partitura ABC",
+  "save-abc": {
+    "label": "salvar como ABC",
+    "slots": {
+      "file": "arquivo"
+    },
+    "help": "Salva como arquivo ABC a música que esta execução tocou até agora."
+  }
+}

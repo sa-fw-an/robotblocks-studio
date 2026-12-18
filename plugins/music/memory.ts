@@ -4,6 +4,7 @@ import type { ChordNote } from './chords';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
+import type { CustomTemperamentText } from './temperaments';
 
 /** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift. */
 export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number };
@@ -100,8 +101,8 @@ export type Articulation = { kind: 'staccato' | 'slur'; length: Fraction };
 
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
-/** The temperament a thread chose with `set-temperament`, and its base pitch. */
-export type TemperamentChoice = { name: string; base: PitchValue };
+/** The temperament a thread chose with `set-temperament`, and its base pitch. A named custom temperament brings its ratios and octave. */
+export type TemperamentChoice = { name: string; base: PitchValue; custom?: CustomTemperamentText };
 
 /** A mode made by `define-mode`: the steps above the tonic of each note, and how many steps make the octave it was made in. */
 export type DefinedMode = { offsets: number[]; stepsPerOctave: number };

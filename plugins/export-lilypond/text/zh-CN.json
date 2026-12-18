@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond 导出",
+  "description": "把项目演奏的音乐保存为 LilyPond 文件，LilyPond 能把它变成可以打印的乐谱。",
+  "label": "LilyPond 乐谱",
+  "settings": {
+    "title": {
+      "label": "乐谱标题（留空：用项目标题）"
+    },
+    "fileName": {
+      "label": "文件名（留空：用项目标题）"
+    },
+    "author": {
+      "label": "作者，写作作曲者"
+    },
+    "includesMidi": {
+      "label": "同时生成 MIDI 文件"
+    },
+    "includesTablature": {
+      "label": "加上吉他六线谱"
+    },
+    "dedication": {
+      "label": "献词"
+    },
+    "copyright": {
+      "label": "版权"
+    },
+    "tagline": {
+      "label": "页脚文字（留空：用平常的那句）"
+    }
+  },
+  "save-lilypond": {
+    "label": "保存为 LilyPond",
+    "slots": {
+      "file": "文件"
+    },
+    "help": "把这次运行到目前为止演奏的音乐保存为 LilyPond 文件。"
+  }
+}

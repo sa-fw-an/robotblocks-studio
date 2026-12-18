@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { expect, test } from 'vitest';
 import type { FeatureCheck } from '../../server-check/services';
 import { startPlanet } from './start-planet';

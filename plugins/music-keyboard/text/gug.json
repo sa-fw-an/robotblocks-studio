@@ -1,5 +1,59 @@
 {
+  "title": "Teclado mba’epu",
+  "description": "Ombopu nota piano tecla-pe, computadora tecla-pe térã teclado MIDI-pe, ha eñongatu nota bloque-pe.",
   "music-keyboard": {
-    "label": "teclado música rehegua"
+    "label": "teclado mba’epu",
+    "help": "Eikutu embojuruja hag̃ua Teclado mba’epu: ombopu nota ha eñongatu nota bloque-pe."
+  },
+  "play": "Embopu",
+  "stop": "Joko",
+  "clear": "Emopotĩ",
+  "makeBlocks": "Ejapo bloque",
+  "octaveDown": "Octava yvy gotyo",
+  "octaveUp": "Octava yvate gotyo",
+  "tempo": "Tempo (tytýi aravo’ípe)",
+  "keys": "Piano tecla",
+  "otherKeys": "Hertz ha angu’atarara tecla",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Nota ñongatupyre",
+  "rest": "pytu’u",
+  "noteLength": "Nota {number} pukukue",
+  "split": "Mboja’o",
+  "splitNote": "Emboja’o nota {number} mokõime",
+  "delete": "Mbogue",
+  "deleteNote": "Embogue nota {number}",
+  "hint": "Ombopu tecla eñongatu hag̃ua nota. Computadora tecla A guive ; peve ha W guive P peve ombopu avei.",
+  "midi": {
+    "ready": "Ejoaju MIDI",
+    "connected": "MIDI ojoajúma",
+    "unavailable": "Ndojejuhúi teclado MIDI"
+  },
+  "steps": {
+    "makeNotes": "Ejapo nota bloque"
+  },
+  "toolDescription": "Ombopu nota ha eñongatu bloque-icha",
+  "more": "Ambue tembiapo",
+  "octave": "Octava {octave}",
+  "playing": "Oñembopu nota ñongatupyre",
+  "oneNote": "1 nota ñongatupyre",
+  "notes": "Nota ñongatupyre: {count}",
+  "made": "Ojejapo nota bloque. Ñembojevy oipe’a jey.",
+  "metronome": "Metrónomo",
+  "countIn": "Ñegraba oñepyrũta {count}-pe",
+  "add": "Mbojoapy",
+  "addNoteAfter": "Embojoapy nota {number} kópia ijapykuépe",
+  "addKey": {
+    "title": "Embojoapy peteĩ tecla",
+    "kind": "Tecla reko",
+    "kinds": {
+      "pitch": "Pu",
+      "hertz": "Hertz",
+      "drum": "Angu’atarara"
+    },
+    "pitch": "Pu",
+    "octave": "Octava",
+    "hertz": "Hertz",
+    "drum": "Angu’atarara",
+    "add": "Embojoapy tecla"
   }
 }

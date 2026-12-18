@@ -87,23 +87,53 @@
     "selectionDuplicated": "تم تكرار الكتل المحددة"
   },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "ركّب. شغّل. اصنع.",
+      "skipIntro": "تخطَّ",
+      "anyKey": "اضغط أي مفتاح للبدء",
+      "pickerTitle": "من يصنع اليوم؟",
+      "pickerAbout": "اختر ما تريد صنعه أولًا. تظهر لبناته وأدواته أولًا.",
+      "pickerHelp": "يمكنك تغيير هذا في أي وقت من الإعدادات. استخدم مفاتيح الأسهم للاختيار و Enter للبدء.",
+      "begin": "ابدأ",
+      "skipPicker": "تخطَّ",
+      "home": "الرئيسية",
+      "homeTitle": "مرحبًا بعودتك",
+      "closeHome": "أغلق الرئيسية",
+      "lastProject": "آخر مشروع",
+      "continue": "تابع",
+      "savedWhen": "حُفظ {when}",
+      "savedJustNow": "حُفظ الآن",
+      "newProject": "مشروع جديد",
+      "newProjectAbout": "ابدأ بمساحة عمل فارغة",
+      "examples": "أمثلة",
+      "examplesAbout": "افتح مشروعًا جاهزًا للتشغيل",
+      "myProjects": "مشاريعي",
+      "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح."
+    },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
     "languageName": "العربية",
     "direction": "rtl",
     "paletteWidth": "عرض شريط اللوحات",
-    "hidePalettes": "إخفاء اللوحات",
-    "showPalettes": "إظهار اللوحات",
-    "popOutPalettes": "إخراج اللوحات",
-    "dockPalettes": "إرجاع اللوحات إلى الشريط الجانبي",
-    "paletteMoveHelp": "تحرّك مفاتيح الأسهم اللوحات. يغيّر Shift مع الأسهم حجمها.",
+    "rail": {
+      "label": "اللوحات والأدوات",
+      "panel": "اللوحة الجانبية",
+      "blocks": "الكتل",
+      "tools": "الأدوات",
+      "add": "إضافة",
+      "addTitle": "إضافة إضافات",
+      "showPanel": "إظهار اللوحة الجانبية",
+      "hidePanel": "إخفاء اللوحة الجانبية",
+      "nothingToAdd": "كل الإضافات موجودة في مجموعتك"
+    },
     "phone": {
       "bar": "طرق العرض",
       "views": "المنطقة الرئيسية",
       "palettes": "اللوحات",
       "blocks": "الكتل",
       "stage": "المسرح",
-      "panels": "الألواح"
+      "tools": "الأدوات"
     },
     "pseudoReversedName": "الإنجليزية، كلمات معكوسة (اختبار)",
     "pseudoRightToLeftName": "الإنجليزية، من اليمين إلى اليسار (اختبار)",
@@ -115,11 +145,10 @@
       "palettes": "اللوحات",
       "workspace": "مساحة العمل",
       "stage": "المسرح",
-      "panels": "الألواح",
+      "tools": "الأدوات",
       "status": "الحالة"
     },
     "untitled": "مشروع بلا اسم",
-    "renameProject": "إعادة تسمية {title}",
     "undo": "تراجع",
     "redo": "إعادة",
     "runControls": "أزرار التشغيل",
@@ -180,24 +209,24 @@
       "close": "أغلق الإعدادات",
       "search": "ابحث في الإعدادات",
       "noMatches": "لا توجد إعدادات تطابق بحثك.",
-      "sectionGroups": {
-        "app": "التطبيق",
-        "plugins": "الإضافات"
-      },
       "sections": {
-        "project": "المشروع",
         "general": "عام",
-        "look": "الشكل والحجم"
+        "look": "الشكل والحجم",
+        "plugins": "الإضافات"
       },
       "reset": "أعد إلى الإعدادات الأصلية",
       "scope": {
-        "user": "أنت",
+        "user": "كل المشاريع",
         "project": "هذا المشروع"
       },
-      "projectLater": "تظهر الآن للعرض فقط. تغيير إعدادات المشروع سيأتي لاحقًا.",
+      "range": "من {min} إلى {max}.",
+      "steps": {
+        "change": "تغيير إعداد",
+        "reset": "إعادة الإعدادات"
+      },
       "theme": {
         "label": "المظهر",
-        "help": "فاتح أو داكن أو تباين عالٍ. يتغير فورًا.",
+        "help": "فاتح أو داكن أو تباين عالٍ أو مثل هذا الجهاز. يتغير فورًا.",
         "light": "فاتح",
         "dark": "داكن",
         "high-contrast": "تباين عالٍ",
@@ -232,25 +261,47 @@
         "label": "السرعة البطيئة",
         "help": "عدد الثواني بين كل كتلة والتي تليها عندما تكون السرعة بطيئة."
       },
-      "serverAddress": {
+      "pluginsIntro": "تضيف الإضافات كتلًا وأدوات. شغّل ما يتركه إعدادك المسبق.",
+      "whatYouMake": {
+        "label": "ما تصنعه",
+        "help": "أي الكتل والأدوات تظهر أولًا. تغييره يغيّر الإضافات أدناه."
+      },
+      "server": {
         "label": "عنوان الخادم",
-        "help": "عنوان الويب للخادم الذي تستخدمه بعض الإضافات. اتركه فارغًا لاستخدام العنوان الذي يأتي مع التطبيق، إن وُجد."
-      }
+        "help": "يمكن لخادم على حاسوبك أن يضيف «اسأل» وPlanet. اتركه فارغًا لتعمل وحدك.",
+        "example": "http://localhost:8787",
+        "off": "تعمل بمفردك.",
+        "connecting": "جارٍ الاتصال…",
+        "lost": "انقطع الاتصال، تجري المحاولة من جديد. تأكّد أن الخادم يعمل.",
+        "connected": "متّصل: يقدّم هذا الخادم {features}.",
+        "offersNothing": "متّصل، لكن هذا الخادم لا يقدّم شيئًا بعد.",
+        "badAddress": "هذا ليس عنوان ويب. يبدأ بـ http://‎ أو https://‎.",
+        "turnOn": "شغّل {plugins}",
+        "allOn": "كل ما يقدّمه يعمل"
+      },
+      "install": "ثبّت التطبيق",
+      "installHelp": "ضع RobotBlocks Studio على هذا الجهاز، فيفتح مثل تطبيق، حتى دون إنترنت."
     },
     "project": {
-      "newProject": "مشروع جديد",
-      "myProjects": "مشاريعي…",
+      "close": "أغلق «مشاريعي»"
+    },
+    "projectMenu": {
+      "label": "المشروع",
+      "button": "{title}، قائمة المشروع",
+      "close": "أغلق قائمة المشروع",
+      "save": "احفظ",
+      "saveHelp": "احتفظ به ملفًا على هذا الجهاز.",
+      "saveCopy": "احفظ نسخة",
+      "saveCopyHelp": "ملف جديد بالكتل نفسها.",
+      "open": "افتح…",
+      "openHelp": "مشروع من «مشاريعي» أو من ملف.",
+      "newProject": "جديد",
+      "newProjectHelp": "ابدأ بمساحة عمل فارغة.",
       "examples": "أمثلة…",
-      "saveToFile": "احفظ في ملف",
-      "saveAs": "احفظ باسم…",
-      "install": "ثبّت التطبيق",
-      "close": "أغلق «مشاريعي»",
-      "plugins": "الإضافات والإعدادات الجاهزة…",
-      "shortcuts": "اختصارات لوحة المفاتيح",
-      "export": "تصدير…",
-      "tools": "الأدوات…",
-      "savePreset": "حفظ كإعداد جاهز…",
-      "openPreset": "فتح إعداد جاهز…"
+      "examplesHelp": "مشاريع جاهزة لتشغيلها وتغييرها.",
+      "export": "صدّر…",
+      "exportHelp": "صورة أو صوت أو ملف.",
+      "fileOf": "ملف ‎.{extension}"
     },
     "examples": {
       "title": "أمثلة",
@@ -277,14 +328,8 @@
       "missingAsset": "الملف {name} مفقود.",
       "tooManyBlocks": "لم يُضَف شيء: يتّسع المشروع لـ 50,000 كتلة على الأكثر."
     },
-    "stageFullScreen": "ملء الشاشة",
-    "stageLeaveFullScreen": "الخروج من ملء الشاشة",
-    "stageHide": "أخفِ المسرح",
-    "stageShow": "أظهِر المسرح",
     "stageMoveHelp": "أزرار الأسهم تحرك المسرح. Shift مع أزرار الأسهم يغير حجمه.",
     "tools": {
-      "rollUp": "طي",
-      "rollDown": "فرد",
       "maximize": "تكبير",
       "restore": "استعادة الحجم",
       "dock": "تثبيت بجانب اللوحات الجانبية",
@@ -296,22 +341,23 @@
       "reopen": "إعادة الفتح",
       "closeQuestion": "إغلاق {tool} بدون إنشاء كتل؟",
       "closeYes": "إغلاق",
-      "closeNo": "إبقاؤها مفتوحة"
+      "closeNo": "إبقاؤها مفتوحة",
+      "minimize": "تصغير",
+      "backToWindow": "العودة إلى النافذة",
+      "minimizeStage": "صغّر المسرح",
+      "maximizeStage": "كبّر المسرح"
     },
     "export": {
-      "title": "تصدير",
-      "close": "إغلاق التصدير",
       "working": "جارٍ إنشاء {name}…",
       "done": "{name} جاهز.",
-      "failed": "تعذّر إنشاء {name}.",
-      "search": "ابحث عن نوع ملف",
-      "noMatches": "لا توجد أنواع ملفات تطابق بحثك."
+      "failed": "تعذّر إنشاء {name}."
     },
     "toolsList": {
-      "title": "الأدوات",
-      "close": "إغلاق الأدوات",
       "search": "ابحث عن أداة",
-      "noMatches": "لا توجد أدوات تطابق بحثك."
+      "noMatches": "لا توجد أدوات تطابق بحثك.",
+      "moreTools": "أدوات أخرى",
+      "noTools": "لم تُفعَّل أي أداة بعد.",
+      "turnOn": "شغّل أدوات"
     },
     "presets": {
       "saveTitle": "حفظ كإعداد جاهز",
@@ -327,7 +373,9 @@
       "switchTitle": "هل تبدّل الإعداد الجاهز؟",
       "switchQuestion": "التبديل إلى {name}؟ يبقى مشروعك مفتوحًا.",
       "switchYes": "تبديل",
-      "switchNo": "إلغاء"
+      "switchNo": "إلغاء",
+      "saveButton": "حفظ كإعداد جاهز…",
+      "openButton": "فتح إعداد جاهز…"
     },
     "spaceWithOneBlock": "{space}، كتلة واحدة",
     "spaceWithBlocks": "{space}، {count} كتل",
@@ -339,7 +387,8 @@
       "groups": {
         "app": "في كل مكان",
         "editor": "الكتل",
-        "moving": "نقل كتلة"
+        "moving": "نقل كتلة",
+        "plugins": "من الإضافات"
       },
       "rows": {
         "playOrStop": {
@@ -374,7 +423,10 @@
           "keys": "F6, Shift+F6",
           "action": "الانتقال إلى الجزء التالي أو السابق من النافذة"
         },
-        "paletteBar": { "keys": "Ctrl/Cmd+B", "action": "إخفاء اللوحات أو إظهارها" },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "إخفاء اللوحة الجانبية أو إظهارها"
+        },
         "help": {
           "keys": "?",
           "action": "مساعدة الكتلة المحددة"
@@ -415,8 +467,14 @@
           "keys": "Delete, Backspace",
           "action": "حذف الكتلة"
         },
-        "collapse": { "keys": "C", "action": "اطوِ الكتلة أو وسّعها" },
-        "pullOut": { "keys": "U", "action": "أخرج قيمة الخانة ككتلة" },
+        "collapse": {
+          "keys": "C",
+          "action": "اطوِ الكتلة أو وسّعها"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "أخرج قيمة الخانة ككتلة"
+        },
         "menu": {
           "keys": "Shift+F10, مفتاح القائمة",
           "action": "قائمة الكتلة"
@@ -429,7 +487,10 @@
           "keys": "/",
           "action": "البحث في اللوحات"
         },
-        "searchAdd": { "keys": "Enter", "action": "في مربع البحث: أضف أول نتيجة" },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "في مربع البحث: أضف أول نتيجة"
+        },
         "pan": {
           "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
@@ -444,7 +505,31 @@
         },
         "fitAll": {
           "keys": "Shift+1",
-          "action": "إظهار كل الكتل (الرئيسية)"
+          "action": "إظهار كل الكتل"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "تشغيل"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "إيقاف"
+        },
+        "stageSize": {
+          "keys": "Shift+مسافة",
+          "action": "ملء الشاشة بالمسرح، أو إعادته إلى نافذته"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "تحريك العرض لأعلى أو لأسفل"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "بلا كتلة محددة: الذهاب إلى أسفل مساحة العمل"
+        },
+        "moveStack": {
+          "keys": "Shift+الأسهم",
+          "action": "تحريك الكومات المحددة، أو كومة الكتلة المحددة"
         },
         "chooseSpot": {
           "keys": "الأسهم",
@@ -459,6 +544,10 @@
           "action": "إعادتها كما كانت"
         }
       }
+    },
+    "tray": {
+      "label": "النوافذ المصغّرة",
+      "bringBack": "أعِد {name}"
     }
   },
   "storage": {
@@ -523,7 +612,9 @@
     "clearSearch": "مسح البحث",
     "searchResults": "نتائج البحث",
     "expandAll": "توسيع الكل",
-    "collapseAll": "طي الكل",
+    "collapseAll": "طيّ الكل",
+    "openAllPalettes": "فتح كل اللوحات",
+    "closeAllPalettes": "إغلاق كل اللوحات",
     "noResults": "لا توجد كتل مطابقة",
     "yes": "نعم",
     "no": "لا",
@@ -546,7 +637,7 @@
     "deleteForever": "احذف نهائيًا",
     "deleteForeverAsk": "هل تحذف هذا نهائيًا؟",
     "deleteForeverNo": "احتفظ به",
-    "home": "البداية (أظهر الكل)",
+    "showAll": "إظهار كل الكتل",
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
     "select": "تحديد الكتل",
@@ -566,8 +657,6 @@
     "removeSlot": "أزل {slot}",
     "paste": "لصق",
     "tidyUp": "رتّب",
-    "undo": "تراجع",
-    "redo": "إعادة",
     "needsPlugin": "تحتاج هذه الكتلة إلى إضافة {plugin}.",
     "belongsInside": "تعمل هذه الكتلة أفضل داخل كتلة {block}.",
     "warning": "تنبيه",
@@ -575,8 +664,6 @@
     "collapse": "طيّ",
     "expand": "توسيع",
     "expandBadge": "توسيع {hidden}",
-    "collapseAll": "طيّ الكل",
-    "expandAll": "توسيع الكل",
     "hiddenCount": "…{count}",
     "hiddenProblem": "مشكلة في {block}",
     "showMe": "أرني",
@@ -620,10 +707,6 @@
     }
   },
   "plugins": {
-    "title": "الإضافات والإعدادات الجاهزة",
-    "close": "أغلق الإضافات والإعدادات الجاهزة",
-    "presets": "إعداد جاهز",
-    "pluginList": "الإضافات",
     "search": "ابحث عن إضافة",
     "noMatches": "لا توجد إضافات تطابق بحثك.",
     "reset": "أعد إلى الإعداد الجاهز",
@@ -641,7 +724,13 @@
     "offer": "يستخدم هذا المشروع {names}. هل تشغّلها الآن؟",
     "turnOn": "شغّل",
     "notNow": "ليس الآن",
-    "welcome": "من يستخدم RobotBlocks Studio اليوم؟",
-    "skip": "تخطَّ"
+    "openSettings": "إعدادات {name}",
+    "groups": {
+      "blocks": "الكتل",
+      "tools": "الأدوات",
+      "files": "الملفات",
+      "app": "التطبيق",
+      "other": "أخرى"
+    }
   }
 }

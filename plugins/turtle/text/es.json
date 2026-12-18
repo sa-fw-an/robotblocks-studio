@@ -5,8 +5,21 @@
     "graphics": "Gráficos",
     "pen": "Lápiz"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Las tortugas dan la vuelta en los bordes del escenario",
+      "help": "Si está activado, una tortuga que sale por un borde vuelve por el lado opuesto. Un bloque de envolver lo cambia para los bloques que tiene dentro."
+    }
+  },
+  "edits": {
+    "moveStart": "Mover el lugar de inicio de una tortuga",
+    "forgetStarts": "Devolver las tortugas al centro",
+    "switchWrap": "Cambiar la vuelta en los bordes del escenario"
+  },
   "errors": {
-    "notColor": "Ese no es un color que el lápiz pueda usar."
+    "notColor": "Ese no es un color que el lápiz pueda usar.",
+    "notTurtleKey": "No hay ninguna clave de tortuga llamada {key}.",
+    "needsMusic": "Este bloque necesita el complemento Música. Actívalo en Ajustes."
   },
   "forward": {
     "label": "adelante",
@@ -167,5 +180,38 @@
   "pen-blue": {
     "label": "azul",
     "help": "Da cuánto azul tiene el color del lápiz, de 0 a 100."
+  },
+  "get-value": {
+    "label": "valor de la tortuga",
+    "slots": { "key": "clave" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "dirección",
+      "color": "color",
+      "shade": "claridad",
+      "grey": "gris",
+      "pen-size": "grosor del lápiz",
+      "font": "letra",
+      "notes-played": "notas tocadas por la tortuga",
+      "note-value": "figura",
+      "pitch-number": "número de altura"
+    },
+    "help": "Da uno de los valores de la tortuga por su clave: dónde está, hacia dónde mira, su lápiz o lo que ha tocado."
+  },
+  "set-value": {
+    "label": "poner valor de la tortuga",
+    "slots": { "key": "clave", "value": "valor" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "dirección",
+      "color": "color",
+      "shade": "claridad",
+      "grey": "gris",
+      "pen-size": "grosor del lápiz",
+      "font": "letra"
+    },
+    "help": "Cambia uno de los valores de la tortuga por su clave, igual que el bloque poner de esa clave."
   }
 }

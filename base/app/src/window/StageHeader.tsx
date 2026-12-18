@@ -1,63 +1,65 @@
 import type { ReactNode } from 'react';
-import type { IconName } from '@rbs/plugin-api';
 import { CardHeader } from './CardHeader';
 import type { CardButton } from './CardHeader';
+import type { PlacedPiece } from './piece-order';
+import { SharedSpaceItems } from './PieceView';
 import type { PieceParts } from './PieceView';
 import type { StageCardMemory, StageMode } from './stage-card-place';
-import type { CardMoves } from './use-card-moves';
-import type { StageButton } from './use-stage-modes';
-
-// One mode button: its name, icon, words, and the mode it changes to.
-type ModeButtonInfo = { name: StageButton; icon: IconName; label: string; next: StageMode };
-
-// The buttons each mode shows. The App owns these; a stage piece draws its own, like grid and clear.
-const MODE_BUTTONS: Record<StageMode, ModeButtonInfo[]> = {
-  card: [
-    { name: 'full', icon: 'fullScreen', label: 'window.stageFullScreen', next: 'full' },
-    { name: 'hide', icon: 'hide', label: 'window.stageHide', next: 'hidden' },
-  ],
-  full: [
-    { name: 'leave', icon: 'leaveFullScreen', label: 'window.stageLeaveFullScreen', next: 'card' },
-  ],
-  hidden: [{ name: 'show', icon: 'rollDown', label: 'window.stageShow', next: 'card' }],
-};
+import type { StageMoves } from './use-stage-moves';
 
 type StageHeaderProps = {
   parts: PieceParts;
+  // The plugins' buttons in the `stage.buttons` space, like Clear and Grid.
+  buttonPieces: PlacedPiece[];
   memory: StageCardMemory;
   isMovable: boolean;
-  canHide: boolean;
-  moves: CardMoves;
+  // On a phone the stage has its own tab, so there is no tray to minimize it to.
+  canMinimize: boolean;
+  moves: StageMoves;
   modes: { changeMode: (mode: StageMode) => void };
 };
 
-function modeButtons({ memory, modes, canHide, parts }: StageHeaderProps): CardButton[] {
-  const buttons = MODE_BUTTONS[memory.mode].filter((button) => canHide || button.name !== 'hide');
-  return buttons.map((button) => ({
-    name: button.name,
-    icon: button.icon,
-    label: parts.findText(button.label),
-    press: () => {
-      modes.changeMode(button.next);
-    },
-  }));
+// The App owns these buttons; plugins add theirs before them in the `stage.buttons` space. Full screen shows one labelled
+// button back, and the run buttons float over it, so Play shows only once.
+function modeButtons({ memory, modes, canMinimize, parts }: StageHeaderProps): CardButton[] {
+  const press = (mode: StageMode) => () => {
+    modes.changeMode(mode);
+  };
+  const { findText } = parts;
+  if (memory.mode === 'full') {
+    const words = findText('window.tools.backToWindow');
+    return [{ name: 'back', icon: 'restore', label: words, press: press('card'), hasWords: true }];
+  }
+  const maximize: CardButton = {
+    name: 'maximize',
+    icon: 'maximize',
+    label: findText('window.tools.maximizeStage'),
+    press: press('full'),
+  };
+  if (!canMinimize) return [maximize];
+  const minimize: CardButton = {
+    name: 'minimize',
+    icon: 'minimize',
+    label: findText('window.tools.minimizeStage'),
+    press: press('minimized'),
+  };
+  return [minimize, maximize];
 }
 
-/** The stage card's header: its name, which moves the card, and the mode buttons. A hidden card folds into just
-    this bar. */
+/** The stage window's header: its name, which moves the window, the plugins' buttons, and minimize and maximize. */
 export function StageHeader(props: StageHeaderProps): ReactNode {
   const { parts } = props;
-  const label = parts.findText('window.spaces.stage');
   return (
     <CardHeader
       icon="stage"
-      title={label}
+      title={parts.findText('window.spaces.stage')}
       handle={
         props.isMovable
           ? { moves: props.moves, help: parts.findText('window.stageMoveHelp') }
           : undefined
       }
       buttons={modeButtons(props)}
+      pieces={<SharedSpaceItems builtIns={[]} pieces={props.buttonPieces} parts={parts} />}
     />
   );
 }

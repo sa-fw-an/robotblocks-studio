@@ -8,14 +8,17 @@
   width: 5.5rem;
 }
 
-.phrase-maker-unlinked {
-  margin: 0;
+/* The add bar, the grid and the edit bar in a column; the grid takes the room that is left. */
+.phrase-maker-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 /* The grid and its footer share one frame; only the grid scrolls up and down. */
 .phrase-maker-frame {
   display: flex;
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
@@ -23,17 +26,26 @@
 }
 
 .phrase-maker-scroll {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
 }
 
-/* The footer is a band of its own below the grid; it scrolls sideways with the grid (grid-table.tsx). */
+/* The footer is a band of its own at the foot of the frame; it scrolls sideways with the grid (grid-table.tsx).
+   When the grid is trimmed to whole rows, the room left stays in the grid's colour above the footer. */
 .phrase-maker-footer {
   flex: none;
+  margin-block-start: auto;
   overflow: hidden;
   border-block-start: 1px solid var(--ui-border);
   background: var(--ui-panel);
+}
+
+/* The rows share the grid's height, so a taller window gives taller cells; the scroll area still trims to whole rows.
+   The table's padding is counted in its height, so a full-height table never scrolls by its own padding. */
+.phrase-maker-scroll > .phrase-maker-grid {
+  box-sizing: border-box;
+  height: 100%;
 }
 
 .phrase-maker-grid {
@@ -78,6 +90,7 @@
 }
 
 .phrase-maker .phrase-maker-row {
+  height: 100%;
   border-color: transparent;
   background: var(--block-music-pitch-fill, var(--ui-panel));
   color: var(--block-text, var(--ui-text));
@@ -99,13 +112,25 @@
 
 .phrase-maker .phrase-maker-cell {
   display: block;
+  height: 100%;
   padding: 0;
   border-radius: var(--rbs-radius-badge);
 }
 
+/* A marked cell takes its row's block colour, so a tune reads like the blocks it saves as. */
 .phrase-maker .phrase-maker-cell[aria-pressed='true'] {
-  border-color: var(--ui-text);
-  background: var(--ui-text);
+  border-color: var(--block-music-pitch-stroke, var(--ui-text));
+  background: var(--block-music-pitch-fill, var(--ui-text));
+}
+
+.phrase-maker .phrase-maker-cell.is-drum[aria-pressed='true'] {
+  border-color: var(--block-drums-drum-stroke, var(--ui-text));
+  background: var(--block-drums-drum-fill, var(--ui-text));
+}
+
+.phrase-maker .phrase-maker-cell.is-drawing[aria-pressed='true'] {
+  border-color: var(--block-turtle-graphics-stroke, var(--ui-text));
+  background: var(--block-turtle-graphics-fill, var(--ui-text));
 }
 
 /* A word box keeps the tool's text box look and stays in its note's column; a long word ends in an ellipsis. */
@@ -123,8 +148,9 @@
   background: var(--rbs-surface-selected);
 }
 
-.phrase-maker-grid td[data-playing] .phrase-maker-cell[aria-pressed='true'] {
-  background: var(--ui-accent);
+.phrase-maker .phrase-maker-grid td[data-playing] .phrase-maker-cell[aria-pressed='true'] {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
 }
 
 .phrase-maker .phrase-maker-value {
@@ -162,4 +188,11 @@
 
 .phrase-maker-reason {
   color: var(--ui-muted);
+}
+
+/* With a mouse, a row can be a little shorter than other tool buttons, so a small window shows the whole default grid. */
+@media (pointer: fine) {
+  .phrase-maker .phrase-maker-grid :is(.phrase-maker-cell, .phrase-maker-row) {
+    min-height: 2rem;
+  }
 }

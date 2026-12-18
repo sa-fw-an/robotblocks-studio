@@ -1,0 +1,149 @@
+/* A setting's row: its words, then its control: a switch, choice buttons, a dropdown or a box. */
+
+.rbs-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-setting-row:last-child {
+  border-block-end: none;
+}
+
+.rbs-setting-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.rbs-setting-name {
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-setting-scope {
+  padding: 0 0.375rem;
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-bg);
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.rbs-setting-help {
+  flex-basis: 100%;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  line-height: 1.45;
+}
+
+/* A choice is a small switch of buttons on a sunken tray; the chosen one is raised in the panel colour. */
+.rbs-choice-buttons {
+  display: flex;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0.1875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--rbs-radius-control) + 3px);
+  background: var(--rbs-surface-sunken);
+}
+
+.rbs-choice-buttons label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--rbs-touch) - 0.5rem);
+  padding: 0 0.75rem;
+  border-radius: var(--rbs-radius-control);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-md);
+  /* One weight, chosen or not: a bolder chosen word would widen and push its neighbours along. */
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rbs-choice-buttons label:hover {
+    color: var(--ui-text);
+  }
+}
+
+/* The radio is a small hidden square in its label's empty side padding, clear of the words and of the rounded corner,
+   so a press on either lands where it aims in every browser. */
+.rbs-choice-buttons input {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0;
+  opacity: 0;
+}
+
+.rbs-choice-buttons label:has(input:checked) {
+  background: var(--ui-panel);
+  box-shadow: inset 0 0 0 1px var(--ui-border);
+  color: var(--ui-text);
+}
+
+.rbs-choice-buttons label:has(input:focus-visible) {
+  outline: var(--rbs-focus-outline);
+}
+
+.rbs-setting-row input[type='number'],
+.rbs-setting-row input[type='text'],
+.rbs-setting-row input[type='url'] {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background-color: var(--ui-panel);
+  color: var(--ui-text);
+  line-height: 1.25;
+}
+
+/* A dropdown in a setting row is a touch target, like the row's text boxes. It keeps the width of its choice and the
+   words beside it wrap instead, so a long choice is cut with "…" only when the row has no room left. */
+.rbs-setting-row .rbs-dropdown {
+  flex: none;
+  max-width: 60%;
+  min-height: var(--rbs-touch);
+}
+
+.rbs-setting-row input[aria-invalid='true'] {
+  border-color: var(--ui-error);
+}
+
+/* Quiet buttons with a thin edge, like Reset to defaults, Install app and the empty tools list's Turn on tools. */
+.rbs-server-turn-on,
+.rbs-install-app,
+.rbs-tools-none button,
+.rbs-plugin-tool-buttons button {
+  font: inherit;
+  color: var(--ui-text);
+  cursor: pointer;
+  background: var(--ui-panel);
+  border-radius: var(--rbs-radius-control);
+  border: 1px solid var(--ui-border);
+  padding: 0 1rem;
+  min-height: var(--rbs-touch);
+}
+
+:is(.rbs-server-turn-on, .rbs-install-app, .rbs-plugin-tool-buttons button):disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  :is(
+      .rbs-server-turn-on,
+      .rbs-install-app,
+      .rbs-tools-none button,
+      .rbs-plugin-tool-buttons button
+    ):not(:disabled):hover {
+    background: var(--rbs-surface-hover);
+  }
+}

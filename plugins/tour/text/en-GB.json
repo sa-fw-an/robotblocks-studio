@@ -1,0 +1,220 @@
+{
+  "title": "Guided tour",
+  "description": "A welcome tour of slides for your first visit, with a short pointer tour of the window, again whenever you like.",
+  "start": "Take a tour",
+  "stepCount": "Step {number} of {count}",
+  "back": "Back",
+  "skip": "Skip tour",
+  "next": "Next",
+  "done": "Done",
+  "steps": {
+    "palettes": "These are the palettes. Each one holds blocks: drag a block out, or press Enter on it.",
+    "workspace": "This is the workspace. Snap blocks together here to make your program.",
+    "play": "Press Play to run your program, and Stop to end it.",
+    "stage": "The stage shows what your program draws and moves.",
+    "settings": "Settings holds your language, the look and size of the window, and the plugins. You can take this tour again from the button beside it."
+  },
+  "slidesTitle": "Welcome tour",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Slide {number} of {count}",
+  "previousSlide": "Previous slide",
+  "nextSlide": "Next slide",
+  "finish": "Finish",
+  "close": "Close the tour",
+  "showMe": "Show me",
+  "showAround": "Show me around",
+  "pictureWords": {
+    "run": {
+      "play": "Play",
+      "stop": "Stop",
+      "step": "Step",
+      "slow": "Slow"
+    },
+    "home": "Home",
+    "untitled": "Untitled project",
+    "saved": "Saved",
+    "undo": "Undo",
+    "redo": "Redo",
+    "help": "Help",
+    "more": "More",
+    "settings": "Settings",
+    "projectMenu": {
+      "save": "Save",
+      "saveHelp": "Keep it as a file on this device.",
+      "saveCopy": "Save a copy",
+      "saveCopyHelp": "A new file with the same blocks.",
+      "open": "Open…",
+      "openHelp": "A project from My projects or a file.",
+      "newProject": "New",
+      "newProjectHelp": "Start with an empty workspace.",
+      "examples": "Examples…",
+      "examplesHelp": "Ready-made projects to play and change.",
+      "savePoints": "Save points…",
+      "savePointsHelp": "Keep and bring back versions of your project.",
+      "export": "Export…",
+      "exportHelp": "A picture, a sound or a file."
+    },
+    "pickerTitle": "Who's making today?",
+    "starter": "Starter",
+    "music": "Music",
+    "art": "Art",
+    "studio": "Studio",
+    "welcomeBack": "Welcome back",
+    "lastProject": "Last project",
+    "savedJustNow": "Saved just now",
+    "continue": "Continue",
+    "newProject": "New project",
+    "newProjectAbout": "Start with an empty workspace",
+    "examples": "Examples",
+    "examplesAbout": "Open a project that is ready to play",
+    "planet": "Planet",
+    "lessons": "Lessons",
+    "blocks": "Blocks",
+    "hidePanel": "Hide the side panel",
+    "tools": "Tools",
+    "add": "Add",
+    "flow": "Flow",
+    "action": "Action",
+    "graphics": "Graphics",
+    "blockHelp": "Block help",
+    "shortcuts": "Keyboard shortcuts",
+    "about": "About",
+    "duplicate": "Duplicate",
+    "copy": "Copy",
+    "delete": "Delete",
+    "saveToMyBlocks": "Save to My Blocks",
+    "paste": "Paste",
+    "tidyUp": "Tidy up",
+    "collapseAll": "Collapse all",
+    "showAll": "Show all blocks",
+    "select": "Select blocks",
+    "trash": "Bin",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "stage": "Stage",
+    "grid": "Grid",
+    "wrap": "Turtles wrap at the stage edges",
+    "clear": "Clear the stage",
+    "minimizeStage": "Minimise the stage",
+    "maximizeStage": "Maximise the stage",
+    "makeMusic": "Make music",
+    "phraseMaker": "Phrase maker",
+    "phraseMakerAbout": "Click the grid to write a tune",
+    "rhythmMaker": "Rhythm maker",
+    "rhythmMakerAbout": "Tap out drum patterns",
+    "toolWindow": {
+      "minimize": "Minimise",
+      "maximize": "Maximise",
+      "dock": "Dock beside the side panels",
+      "undock": "Float over the window",
+      "close": "Close"
+    },
+    "saveAsAction": "Save as action",
+    "toolStatus": "6 rows · 7 notes",
+    "ask": "Ask",
+    "askAbout": "Answers about this project",
+    "helper": "Helper",
+    "tuneMaker": "Tune maker",
+    "reflection": "Reflection",
+    "askModes": "Modes",
+    "askStatus": "Anything Ask puts in is one step. Undo takes it back.",
+    "general": "General",
+    "look": "Look and size",
+    "plugins": "Plugins",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "highContrast": "High contrast",
+    "start": "start",
+    "forward": "forward",
+    "right": "right",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
+  "slides": {
+    "welcome": {
+      "title": "Welcome to RobotBlocks Studio",
+      "text": "RobotBlocks Studio is a collection of tools for exploring music and drawing in a fun way. Snap blocks together, then press Play."
+    },
+    "turtle": {
+      "title": "Meet the turtle!",
+      "text": "Each Start stack has a turtle. It plays and draws as its stack runs. Let us start our tour!"
+    },
+    "picker": {
+      "title": "Who's making today?",
+      "text": "The first time you come, you pick who's making today: Starter, Music, Art or Studio. Its blocks and tools show first. Change it any time in Settings › Plugins › What you make."
+    },
+    "home": {
+      "title": "Home",
+      "text": "Home opens each time you come back. Continue your last project, start a New project, or open Examples, Planet, Lessons or one of My projects. The app's icon in the toolbar opens Home again."
+    },
+    "toolbar": {
+      "title": "The toolbar",
+      "text": "The project's name, Undo and Redo are at the start of the toolbar, the run buttons in the middle, and buttons like Help, the tour and Settings at the end. When the window is narrow, the buttons that don't fit move into More."
+    },
+    "projectMenu": {
+      "title": "The project menu",
+      "text": "Press the project's name to rename it, or to Save it as a file, Save a copy, Open… another, start a New one, pick from Examples…, go back to one of its Save points… or Export… it. Your projects also save by themselves in this browser."
+    },
+    "palettes": {
+      "title": "Palettes",
+      "text": "The rail at the window's edge has a button for each palette. Press one to see its blocks in the side panel, then drag a block onto the workspace. Hide the side panel to give your blocks more room."
+    },
+    "blockMenu": {
+      "title": "The block menu",
+      "text": "Right-click a block, or press and hold it, to open its menu: Help, Duplicate, Copy, Delete and Save to My Blocks."
+    },
+    "delete": {
+      "title": "Delete, bin and undo",
+      "text": "Pick Delete in a block's menu, or press the Delete key. Deleted blocks wait in the bin, so you can bring them back. Undo takes back any change."
+    },
+    "workspace": {
+      "title": "The workspace",
+      "text": "The buttons in the workspace's corner select many blocks at once, open the bin, Show all blocks, and zoom out and in. Right-click the workspace to paste, tidy up your blocks, or collapse and expand them all."
+    },
+    "play": {
+      "title": "Play and Stop",
+      "text": "Press Play to run your project, and Stop to end it. The Space key plays and stops too, and Escape stops."
+    },
+    "step": {
+      "title": "Step and Slow",
+      "text": "Press Step to run the project one block at a time. Press Slow to run it slowly; Settings › General sets how slow."
+    },
+    "stage": {
+      "title": "The stage window",
+      "text": "The stage shows what your program draws. Drag its title to move it, and its corner to change its size. Minimise puts it in the tray, and Maximise lets it fill the window."
+    },
+    "stageButtons": {
+      "title": "Grid, Wrap and Clear",
+      "text": "The stage's own buttons: Grid draws grid lines behind the drawing, Wrap brings a turtle that goes off one edge back on the other side, and Clear erases the drawing."
+    },
+    "tools": {
+      "title": "Tools",
+      "text": "Tools, at the foot of the rail, lists every tool in groups, like Make music. On a phone, it is the Tools tab at the bottom. A tool opens in its own window: its main action comes first, then its work, and a status line at the bottom."
+    },
+    "ask": {
+      "title": "Ask",
+      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › General."
+    },
+    "planetLessons": {
+      "title": "Planet and Lessons",
+      "text": "Planet shares your projects and finds what others share. Lessons are guided steps with badges and an Explorer Journal. Open them from Home, or from the tools list."
+    },
+    "settings": {
+      "title": "Settings",
+      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Plugins. Add, at the foot of the rail, adds more plugins to your set."
+    },
+    "help": {
+      "title": "Help",
+      "text": "The Help button opens Block help, which says what each block does, Keyboard shortcuts, with every key, and About. Press ? on a block to read its help."
+    },
+    "keys": {
+      "title": "Keyboard",
+      "text": "Press F6 to jump between the toolbar, the palettes, the workspace and the stage. Tab moves inside each one."
+    },
+    "done": {
+      "title": "Congratulations!",
+      "text": "You have finished the tour. Please enjoy RobotBlocks Studio!"
+    }
+  }
+}

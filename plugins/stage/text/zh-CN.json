@@ -1,11 +1,33 @@
 {
+  "title": "舞台",
+  "description": "画图的区域、它的背景和网格，以及颜色。",
+  "picture": "舞台画面",
+  "buttons": {
+    "grid": "网格",
+    "clear": "清空舞台",
+    "clearTitle": "要清空舞台吗？",
+    "clearWords": "这会擦掉图画，拿走舞台上的一切，并隐藏网格。你的积木保持不变。",
+    "clearStops": "程序会先停下来。",
+    "clearConfirm": "清空",
+    "cancel": "取消"
+  },
+  "palettes": {
+    "stage": "舞台"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "再次开始播放时保留画好的图",
+      "help": "打开后，运行会在舞台上已有的画上继续画，不会先清空。"
+    },
     "background": {
+      "label": "默认背景",
+      "help": "在积木设定别的颜色之前，舞台的颜色。",
+      "look": "跟随应用的外观",
       "white": "白色",
       "grey": "灰色",
       "black": "黑色",
       "red": "红色",
-      "orange": "橘色",
+      "orange": "橙色",
       "yellow": "黄色",
       "green": "绿色",
       "blue": "蓝色",
@@ -13,51 +35,88 @@
     }
   },
   "picker": {
-    "label": "顏色",
-    "shade": "形狀",
-    "grey": "灰色",
+    "label": "颜色",
+    "hue": "色相",
+    "shade": "色调",
+    "grey": "灰度",
+    "swatch": "你选的颜色",
+    "namedColors": "有名字的颜色",
     "colors": {
       "red": "红色",
-      "orange": "橘色",
+      "orange": "橙色",
       "yellow": "黄色",
       "green": "绿色",
       "blue": "蓝色",
       "purple": "紫色"
     }
   },
+  "errors": {
+    "notAColor": "这不是颜色。色相请用数字，或者用像 #ff0000 这样的文本。",
+    "noSuchGrid": "没有叫“{grid}”的网格。"
+  },
   "set-background": {
     "label": "背景",
     "slots": {
-      "color": "顏色"
-    }
+      "color": "颜色"
+    },
+    "help": "用一种颜色填满画面后面的舞台。"
   },
   "show-grid": {
+    "label": "显示网格",
     "slots": {
       "grid": "网格"
     },
+    "help": "在画面后面显示网格，帮你摆放东西。选“无”就隐藏它。",
     "options": {
       "none": "无",
-      "cartesian": "笛卡爾",
-      "polar": "极坐标"
+      "cartesian": "笛卡尔",
+      "polar": "极坐标",
+      "cartesian-polar": "笛卡尔和极坐标"
     }
   },
   "scroll": {
-    "label": "滚动 xy 块标签",
+    "label": "滚动",
     "slots": {
-      "x": "X座標",
-      "y": "Y座標"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "把视图在舞台上按 x 和 y 移动，让你看到画面的另一部分。"
   },
   "left": {
-    "label": "左轉"
+    "label": "左边",
+    "help": "舞台左边缘的 x。"
   },
   "right": {
-    "label": "右轉"
+    "label": "右边",
+    "help": "舞台右边缘的 x。"
+  },
+  "top": {
+    "label": "顶部",
+    "help": "舞台上边缘的 y。"
+  },
+  "bottom": {
+    "label": "底部",
+    "help": "舞台下边缘的 y。"
   },
   "width": {
-    "label": "宽度"
+    "label": "宽度",
+    "help": "舞台有多宽，从左边缘到右边缘。"
   },
   "height": {
-    "label": "高度"
+    "label": "高度",
+    "help": "舞台有多高，从下边缘到上边缘。"
+  },
+  "fixed-color": {
+    "label": "颜色",
+    "slots": {
+      "value": "颜色"
+    },
+    "help": "一种颜色。把它放进需要颜色的插槽里。"
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "询问后清空舞台"
+    }
   }
 }

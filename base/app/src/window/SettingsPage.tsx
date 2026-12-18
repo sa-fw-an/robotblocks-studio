@@ -1,13 +1,16 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
+import type { DropdownOption } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
-import { EmptyState } from './EmptyState';
-import { SettingRow } from './SettingRow';
-import { nearbyTextKey, PROJECT_SECTION } from './setting-sections';
-import type { SettingEntry, SettingSection } from './setting-sections';
-import { settingValue, storedValue } from './setting-value';
-import { useProject } from './use-project';
+import type { AppWindowProps } from './app-window-props';
+import { InstallRow } from './InstallRow';
+import { ServerRow } from './ServerRow';
+import { GENERAL_SECTION, PLUGINS_SECTION } from './setting-sections';
+import type { SettingSection } from './setting-sections';
+import { resetSettingsStep } from './setting-steps';
+import { SettingRows } from './SettingRows';
+import { SearchPage } from './SettingsSearch';
 import type { UserSettings } from './user-settings';
 
 /** What the settings screen needs: its sections, where values are kept, and the language names. */
@@ -19,89 +22,83 @@ export type SettingsScreenProps = {
   languages: Readonly<Record<string, string>>;
   findText: FindText;
   close: () => void;
-  // New project, My projects and the rest: the Project section's page.
-  projectActions: ReactNode;
+  // General offers Install app while the browser offers to install.
+  installOffer: AppWindowProps['installOffer'];
+  // The Plugins section's page: What you make and every plugin's switch, with links to the plugins' sections.
+  pluginsPage: AppWindowProps['pluginsPage'];
+  // The server row's way to turn on what a server offers.
+  pluginSwitches: AppWindowProps['pluginSwitches'];
+  // The server row shows the connection to the server live.
+  serverConnection: AppWindowProps['serverConnection'];
+  // The values a text setting offers in a dropdown, by the setting's full name, when its plugin gives them.
+  valueOptions: (fullName: string) => readonly DropdownOption[] | undefined;
 };
 
-function matchesSearch(entry: SettingEntry, search: string, findText: FindText): boolean {
-  const label = findText(entry.definition.label);
-  const help = findText(nearbyTextKey(entry.definition, 'help'));
-  return `${label} ${help}`.toLowerCase().includes(search.toLowerCase());
-}
-
-type SettingRowsProps = SettingsScreenProps & { entries: SettingEntry[]; resetCount: number };
-
-function SettingRows(props: SettingRowsProps): ReactNode {
-  const { entries, resetCount, userSettings, languages, findText } = props;
-  const userValues = useSyncExternalStore(userSettings.subscribe, userSettings.read);
-  const project = useProject(props.project);
-  return entries.map(({ fullName, definition }) => (
-    <SettingRow
-      key={`${fullName}-${resetCount}`}
-      entry={{ fullName, definition }}
-      value={settingValue(definition, storedValue(fullName, definition, userValues, project))}
-      findText={findText}
-      choiceWords={(choice) =>
-        fullName === 'app.language'
-          ? (languages[choice] ?? choice)
-          : findText(nearbyTextKey(definition, choice))
-      }
-      change={(value) => void userSettings.change(fullName, value)}
-    />
-  ));
-}
-
-// The Project section has actions instead of settings, so it has no Reset button.
-function ProjectPage({ title, actions }: { title: string; actions: ReactNode }): ReactNode {
+// The Plugins section has switches instead of settings, so it has no Reset button.
+function ActionsPage({ title, children }: { title: string; children: ReactNode }): ReactNode {
   return (
     <section className="rbs-settings-page">
       <div className="rbs-settings-page-header">
         <h3>{title}</h3>
       </div>
-      {actions}
+      {children}
     </section>
   );
 }
 
-type SettingsPageProps = SettingsScreenProps & { chosen: string; search: string };
+type SettingsPageProps = SettingsScreenProps & {
+  chosen: string;
+  search: string;
+  openSection: (name: string) => void;
+};
 
-/** The right side of the settings screen: the chosen section's rows, or while searching, matching rows from every section. */
-export function SettingsPage(props: SettingsPageProps): ReactNode {
-  const { sections, userSettings, findText, chosen, search } = props;
+// The chosen section's rows; General adds the server and Install app. Reset forgets the user's own values, so the preset's or the
+// default show again, and clears the project's in one edit step, so undo brings them back.
+function RowsPage(props: SettingsPageProps & { section: SettingSection | undefined }): ReactNode {
+  const { section, userSettings, findText } = props;
   const [resetCount, setResetCount] = useState(0);
-  const section = sections.find((candidate) => candidate.name === chosen);
-  const isSearching = search.trim() !== '';
-  const allEntries = sections.flatMap((candidate) => candidate.entries);
-  const entries = isSearching
-    ? allEntries.filter((entry) => matchesSearch(entry, search, findText))
-    : (section?.entries ?? []);
-
+  const entries = section?.entries ?? [];
   function resetSection(): void {
-    for (const { fullName, definition } of section?.entries ?? []) {
-      if (definition.scope === 'user') void userSettings.change(fullName, definition.default);
+    for (const { fullName, definition } of entries) {
+      if (definition.scope === 'user') void userSettings.change(fullName, null);
     }
+    const step = resetSettingsStep(entries, props.project.read());
+    if (step !== undefined) props.project.apply(step);
     // The rows start again, so boxes being typed in show the defaults too.
     setResetCount(resetCount + 1);
-  }
-
-  const title = isSearching || section === undefined ? 'window.settings.search' : section.title;
-  if (!isSearching && chosen === PROJECT_SECTION) {
-    return <ProjectPage title={findText(title)} actions={props.projectActions} />;
   }
   return (
     <section className="rbs-settings-page">
       <div className="rbs-settings-page-header">
-        <h3>{findText(title)}</h3>
-        {!isSearching && (
-          <button type="button" onClick={resetSection}>
-            {findText('window.settings.reset')}
-          </button>
-        )}
+        <h3>{findText(section?.title ?? '')}</h3>
+        <button type="button" onClick={resetSection}>
+          {findText('window.settings.reset')}
+        </button>
       </div>
-      {entries.length === 0 && (
-        <EmptyState icon="settings" words={findText('window.settings.noMatches')} />
-      )}
       <SettingRows {...props} entries={entries} resetCount={resetCount} />
+      {section?.name === GENERAL_SECTION && <ServerRow {...props} />}
+      {section?.name === GENERAL_SECTION && <InstallRow {...props} />}
     </section>
   );
+}
+
+/** The right side of the settings screen: the chosen section's page, or while searching, matching rows from every section. */
+export function SettingsPage(props: SettingsPageProps): ReactNode {
+  const { findText, chosen } = props;
+  const section = props.sections.find((candidate) => candidate.name === chosen);
+  if (props.search.trim() !== '') return <SearchPage {...props} />;
+  if (chosen === PLUGINS_SECTION) {
+    const pluginSections = props.sections.filter((candidate) => candidate.group === 'plugins');
+    const links = {
+      sectionNames: pluginSections.map((candidate) => candidate.name),
+      openSection: props.openSection,
+      closeSettings: props.close,
+    };
+    return (
+      <ActionsPage title={findText('window.settings.sections.plugins')}>
+        {props.pluginsPage(links)}
+      </ActionsPage>
+    );
+  }
+  return <RowsPage {...props} section={section} />;
 }

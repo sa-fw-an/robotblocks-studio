@@ -1,5 +1,16 @@
 {
+  "title": "Mikrofon",
+  "description": "Blöcke, die über das Mikrofon hören, wie laut es im Raum ist und wie hoch ein Ton ist.",
+  "refused": "Das Mikrofon ist aus, deshalb zeigen Lautstärke und Tonhöhe 0. Erlaube das Mikrofon im Browser, um sie zu benutzen.",
+  "palettes": {
+    "mic": "Mikrofon"
+  },
   "loudness": {
-    "label": "Lautstärke"
+    "label": "Lautstärke",
+    "help": "Wie laut das Mikrofon den Raum gerade hört, von 0 bis 100. Der Browser fragt einmal nach dem Mikrofon, wenn du Spielen drückst."
+  },
+  "pitch-heard": {
+    "label": "gehörte Tonhöhe",
+    "help": "Die Tonhöhe, die das Mikrofon gerade hört, in Hertz (Hz). 0, wenn es nichts hört."
   }
 }

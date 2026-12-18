@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML-Export",
+  "description": "Speichert die Musik, die ein Projekt spielt, als MusicXML, das Notenprogramme wie MuseScore als Noten öffnen.",
+  "label": "MusicXML-Noten",
+  "save-musicxml": {
+    "label": "als MusicXML speichern",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als MusicXML-Datei."
+  }
+}

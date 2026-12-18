@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
@@ -7,6 +7,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
+import { addSwim } from './test-base';
 import { makeHugeLookingBackup } from './zip-sizes';
 
 const findText = makeFindText({}, english);
@@ -32,11 +33,11 @@ async function showMyProjects(openers: FileOpener[] = []) {
       openReport={{ showPluginLines: () => undefined }}
     />,
   );
-  await screen.findByText('Untitled');
+  await screen.findByText('Untitled project');
   return { ...started, reports, announcer };
 }
 
-test('My Projects lists the stored projects, with Untitled for an empty title', async () => {
+test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
   await showMyProjects();
 
   expect(screen.getByRole('region', { name: 'My Projects' })).toBeDefined();
@@ -47,9 +48,9 @@ test('My Projects lists the stored projects, with Untitled for an empty title', 
 test('each action button is named with the project it acts on', async () => {
   await showMyProjects();
 
-  expect(screen.getByRole('button', { name: 'Open Untitled' })).toBeDefined();
-  expect(screen.getByRole('button', { name: 'Rename Untitled' })).toBeDefined();
-  expect(screen.getByRole('button', { name: 'Delete Untitled' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Open Untitled project' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Delete Untitled project' })).toBeDefined();
 });
 
 test('New project and Export all show their icons beside their words', async () => {
@@ -63,7 +64,8 @@ test('New project and Export all show their icons beside their words', async () 
 });
 
 test('New project adds a project to the list', async () => {
-  await showMyProjects();
+  const { program } = await showMyProjects();
+  program.apply(addSwim('b1'));
 
   fireEvent.click(screen.getByRole('button', { name: 'New project' }));
 
@@ -75,7 +77,7 @@ test('New project adds a project to the list', async () => {
 test('a project is renamed by typing a name and pressing Enter', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
   const nameBox = screen.getByLabelText('Project name');
   fireEvent.change(nameBox, { target: { value: 'Counting' } });
   fireEvent.submit(nameBox);
@@ -86,19 +88,19 @@ test('a project is renamed by typing a name and pressing Enter', async () => {
 test('Escape stops renaming without changing the name', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
   fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
 
   expect(screen.queryByLabelText('Project name')).toBeNull();
-  expect(screen.getByText('Untitled')).toBeDefined();
+  expect(screen.getByText('Untitled project')).toBeDefined();
 });
 
 test('delete asks first, and Cancel keeps the project', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
   const question = screen.getByRole('alertdialog', {
-    name: 'Untitled',
+    name: 'Untitled project',
     description: "Delete this project? This can't be undone.",
   });
   fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
@@ -109,7 +111,7 @@ test('delete asks first, and Cancel keeps the project', async () => {
 test('Escape in the delete dialog keeps the project and My Projects open', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
   fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
 
   expect(screen.queryByRole('alertdialog')).toBeNull();
@@ -119,7 +121,7 @@ test('Escape in the delete dialog keeps the project and My Projects open', async
 test('the delete dialog draws Delete as the destructive answer', async () => {
   await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
 
   const question = screen.getByRole('alertdialog');
   expect(within(question).getByRole('button', { name: 'Delete' }).className).toBe('is-destructive');
@@ -138,7 +140,7 @@ test('New project counts as opening a project, so whoever showed My Projects can
 test('opening a project passes on what the open check found', async () => {
   const { reports } = await showMyProjects();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Open Untitled' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Open Untitled project' }));
 
   await waitFor(() => {
     expect(reports).toEqual([[]]);
@@ -202,6 +204,8 @@ test('a file a plugin shows itself counts as opened, so whoever showed My Projec
 
 test('a file already in My Projects asks in a dialog, and Escape keeps both', async () => {
   const { storage } = await showMyProjects();
+  // A named project: a blank one would go from My Projects once another opens.
+  await act(() => storage.renameProject(storage.currentProject().id, 'Waves'));
   const sameProject = new File([new Uint8Array(await storage.saveFile())], 'again.rbs');
 
   fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [sameProject] } });

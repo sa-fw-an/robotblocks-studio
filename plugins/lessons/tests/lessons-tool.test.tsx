@@ -1,0 +1,99 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import type { Project } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import { readKept } from '../read-kept';
+import { LEVEL_9 } from '../starters/level-9';
+import { fromStarter, makeProject } from './checks-projects';
+import { findEnglish, showLessons } from './show-lessons';
+
+afterEach(() => {
+  cleanup();
+});
+
+function press(name: string | RegExp): void {
+  fireEvent.click(screen.getByRole('button', { name }));
+}
+
+// Lesson 9's starter with a second drum in the loop, so the lamp ticks and tocks.
+function solvedLighthouse(): Project {
+  const project = fromStarter(LEVEL_9);
+  project.blocks.b2 = { ...project.blocks.b2, name: 'music.note', next: 'n2' };
+  project.blocks.n2 = { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'd2' } };
+  project.blocks.d2 = { name: 'drums.play-drum', slots: { drum: 'kick' } };
+  return project;
+}
+
+test('opening a lesson into an empty workspace puts its blocks there in one edit step', () => {
+  const shown = showLessons();
+
+  press(/The Bridge of Echo Island/);
+
+  expect(shown.applied).toHaveLength(1);
+  expect(shown.applied[0]?.label).toBe('lessons.lesson.stepLabel');
+  expect(screen.getByRole('heading', { name: 'The Bridge of Echo Island' })).toBeTruthy();
+});
+
+test('with blocks in the workspace, opening a lesson asks first, and Cancel changes nothing', () => {
+  const shown = showLessons({ project: fromStarter(LEVEL_9) });
+
+  press(/The Bridge of Echo Island/);
+  press('Cancel');
+
+  expect(shown.applied).toHaveLength(0);
+});
+
+test('a lesson whose plugins are off says which ones, and changes nothing', () => {
+  const shown = showLessons({ isEveryPluginOn: false });
+
+  press(/The Pulse Lighthouse/);
+
+  expect(shown.applied).toHaveLength(0);
+  expect(screen.getByRole('status').textContent).toContain('logic');
+});
+
+test('Check my work on the starter alone says the lesson is not done yet', () => {
+  showLessons();
+  press(/The Pulse Lighthouse/);
+
+  press('Check my work');
+
+  expect(screen.getByRole('heading', { name: findEnglish('levels.9.notYet.title') })).toBeTruthy();
+});
+
+test('a finished lesson is kept as done, with its badge and a journal page', () => {
+  const shown = showLessons({ project: makeProject({}, []) });
+  press(/The Pulse Lighthouse/);
+  shown.changeProject(solvedLighthouse());
+
+  press('Check my work');
+
+  const kept = readKept(shown.kept.at(-1));
+  expect(kept.progress.lessons['9']).toEqual({ isDone: true, badges: ['beaconKeeper'] });
+  expect(Object.keys(kept.journal.lessonPages)).toEqual(['9']);
+});
+
+test('a hidden badge is found while building, without pressing Check my work', () => {
+  const shown = showLessons();
+  press(/The Pulse Lighthouse/);
+  const project = solvedLighthouse();
+  project.blocks.b0 = { name: 'logic.start', inside: { do: 'tempo' } };
+  project.blocks.tempo = { name: 'music.master-tempo', slots: { bpm: 120 }, next: 'b1' };
+
+  shown.changeProject(project);
+
+  expect(readKept(shown.kept.at(-1)).progress.lessons['9']?.badges).toEqual(['tempoMaster']);
+});
+
+test('a new note in the journal is kept in this browser', () => {
+  const shown = showLessons();
+  press('Explorer Journal');
+  press('New note');
+  fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Drums' } });
+
+  press('Save note');
+
+  expect(readKept(shown.kept.at(-1)).journal.notePages.map((page) => page.title)).toEqual([
+    'Drums',
+  ]);
+});

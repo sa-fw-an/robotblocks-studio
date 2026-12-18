@@ -1,7 +1,16 @@
 {
   "title": "Herramientas",
-  "description": "La paleta Herramientas, donde cada complemento de herramienta pone su bloque.",
+  "description": "La paleta Bloques de herramientas, donde cada complemento de herramienta pone el bloque que abre su herramienta, y los grupos de la lista de herramientas.",
   "palettes": {
-    "tools": "Herramientas"
+    "tools": "Bloques de herramientas"
+  },
+  "groups": {
+    "make": "Hacer música",
+    "pitch": "Tono y escalas",
+    "time": "Tiempo",
+    "sound": "Sonido",
+    "check": "Ver y revisar",
+    "bring": "Traer cosas",
+    "project": "Proyecto"
   }
 }

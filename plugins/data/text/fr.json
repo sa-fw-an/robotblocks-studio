@@ -1,98 +1,120 @@
 {
+  "title": "Données",
+  "description": "Un tas de valeurs pour chaque pile, et des dictionnaires de valeurs nommées.",
   "palettes": {
     "heap": "Tas",
     "dictionary": "Dictionnaire"
   },
+  "errors": {
+    "notAHeap": "Ce n'est pas un tas. Un tas est une liste entre crochets, comme [1, 2, 3].",
+    "notADictionary": "Ce n'est pas un dictionnaire. Un dictionnaire est entre accolades, comme {\"key\": 0}.",
+    "reservedName": "'{key}' ne peut pas être utilisé comme nom ici. Choisis-en un autre, s'il te plaît.",
+    "missingFile": "Choisis un fichier de données ajouté au projet. S'il est déjà choisi, ce navigateur ne l'a pas : ajoute-le à nouveau.",
+    "otherSite": "Seules les adresses du site de cette app ou de son serveur peuvent servir. Essaie une adresse comme /heap.json.",
+    "pageUnread": "Impossible de charger le tas depuis cette adresse. Vérifie que la page existe et qu'elle répond.",
+    "pageUnsent": "Impossible d'envoyer le tas à cette adresse. Vérifie que la page existe et qu'elle répond."
+  },
   "push": {
     "label": "empiler",
-    "slots": {
-      "value": "valor"
-    }
+    "slots": { "value": "valeur" },
+    "help": "Met une valeur en haut du tas."
   },
   "pop": {
-    "label": "dépiler"
+    "label": "dépiler",
+    "help": "Enlève la valeur du haut du tas, et la rend. Un tas vide donne 0."
   },
   "index": {
-    "label": "indexer le tas",
-    "slots": {
-      "index": "index"
-    }
+    "label": "entrée du tas",
+    "slots": { "index": "index" },
+    "help": "Rend la valeur à cette place dans le tas, en comptant à partir de 1. -1 est la dernière valeur."
   },
   "set-entry": {
-    "slots": {
-      "index": "index",
-      "value": "valor"
-    }
+    "label": "définir une entrée du tas",
+    "slots": { "index": "index", "value": "valeur" },
+    "help": "Met une valeur à cette place dans le tas, en comptant à partir de 1."
   },
   "length": {
-    "label": "longueur du tas"
+    "label": "longueur du tas",
+    "help": "Rend le nombre de valeurs dans le tas."
   },
   "is-empty": {
-    "label": "tas vide?"
+    "label": "tas vide ?",
+    "help": "Oui si le tas n'a aucune valeur."
   },
   "empty": {
-    "label": "vider le tas"
+    "label": "vider le tas",
+    "help": "Enlève toutes les valeurs du tas."
   },
   "reverse": {
-    "label": "inverser le tas"
+    "label": "inverser le tas",
+    "help": "Retourne le tas : la valeur du haut va en bas."
   },
   "heap": {
-    "label": "tas"
+    "label": "tas",
+    "help": "Rend tout le tas sous forme de texte, comme [1, 2, 3]."
   },
   "show-heap": {
-    "label": "montrer le tas"
+    "label": "afficher le tas",
+    "help": "Affiche tout le tas, comme [1, 2, 3]."
   },
   "save-heap": {
-    "label": "sauvegarder le tas",
-    "slots": {
-      "file": "fichier"
-    }
+    "label": "enregistrer le tas",
+    "slots": { "file": "fichier" },
+    "help": "Enregistre le tas dans un fichier sur ton ordinateur."
   },
   "set-heap": {
     "label": "définir le tas",
-    "slots": {
-      "heap": "tas"
-    }
+    "slots": { "heap": "tas" },
+    "help": "Remplit le tas à partir d'une liste entre crochets, comme [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "charger le tas",
+    "slots": { "file": "fichier" },
+    "help": "Remplit le tas à partir d'un fichier de données ajouté au projet, qui contient une liste comme [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "charger le tas depuis le web",
+    "slots": { "address": "adresse" },
+    "help": "Remplit le tas à partir d'une adresse web du site de cette app ou de son serveur, qui répond avec une liste comme [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "enregistrer le tas sur le web",
+    "slots": { "address": "adresse" },
+    "help": "Envoie le tas, sous forme de liste comme [1, 2, 3], à une adresse web du site de cette app ou de son serveur."
   },
   "set": {
     "label": "définir la valeur",
-    "slots": {
-      "name": "nom",
-      "key": "clé",
-      "value": "valor"
-    }
+    "slots": { "name": "nom", "key": "clé", "value": "valeur" },
+    "help": "Garde une valeur sous cette clé dans le dictionnaire qui a ce nom."
   },
   "get": {
     "label": "obtenir la valeur",
-    "slots": {
-      "name": "nom",
-      "key": "clé"
-    }
+    "slots": { "name": "nom", "key": "clé" },
+    "help": "Rend la valeur sous cette clé dans le dictionnaire qui a ce nom, ou 0 s'il n'y en a pas."
   },
   "dictionary": {
     "label": "dictionnaire",
-    "slots": {
-      "name": "nom"
-    }
+    "slots": { "name": "nom" },
+    "help": "Rend tout le dictionnaire sous forme de texte, comme {\"key\": 0}."
   },
   "show-dictionary": {
-    "label": "montrer le dictionnaire",
-    "slots": {
-      "name": "nom"
-    }
+    "label": "afficher le dictionnaire",
+    "slots": { "name": "nom" },
+    "help": "Affiche tout le dictionnaire, comme {\"key\": 0}."
   },
   "save-dictionary": {
-    "label": "sauvegarder le dictionnaire",
-    "slots": {
-      "name": "nom",
-      "file": "fichier"
-    }
+    "label": "enregistrer le dictionnaire",
+    "slots": { "name": "nom", "file": "fichier" },
+    "help": "Enregistre le dictionnaire dans un fichier sur ton ordinateur."
   },
   "set-dictionary": {
     "label": "définir le dictionnaire",
-    "slots": {
-      "name": "nom",
-      "dictionary": "dictionnaire"
-    }
+    "slots": { "name": "nom", "dictionary": "dictionnaire" },
+    "help": "Remplit le dictionnaire à partir d'un texte entre accolades, comme {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "charger le dictionnaire",
+    "slots": { "name": "nom", "file": "fichier" },
+    "help": "Remplit le dictionnaire à partir d'un fichier de données ajouté au projet, qui contient un texte comme {\"key\": 0}."
   }
 }

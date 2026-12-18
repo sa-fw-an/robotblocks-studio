@@ -1,5 +1,16 @@
 {
+  "title": "Microfono",
+  "description": "Blocchi che sentono quanto è rumorosa la stanza e l'altezza di un suono, attraverso il microfono.",
+  "refused": "Il microfono è spento, quindi volume e altezza valgono 0. Permetti il microfono nel browser per usarli.",
+  "palettes": {
+    "mic": "Microfono"
+  },
   "loudness": {
-    "label": "rumorosità"
+    "label": "volume del microfono",
+    "help": "Quanto forte il microfono sente la stanza adesso, da 0 a 100. Il browser chiede una volta il microfono quando premi Suona."
+  },
+  "pitch-heard": {
+    "label": "altezza sentita",
+    "help": "L'altezza che il microfono sente adesso, in hertz (Hz). 0 quando non sente niente."
   }
 }

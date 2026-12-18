@@ -1,12 +1,34 @@
 {
+  "title": "Ñehechaukaha",
+  "description": "Ta’ãngaha, hapykuegua ha kora’aty, ha sa’y.",
+  "picture": "Ñehechaukaha ra’ãnga",
+  "buttons": {
+    "grid": "Kuadrikula",
+    "clear": "Emopotĩ escenario",
+    "clearTitle": "¿Emopotĩpa escenario?",
+    "clearWords": "Kóva ombogue ta'ãnga, oipe'a opa mba'e escenario-gui ha okañy kuadrikula. Ne bloque-kuéra opyta ojeguerekoháicha.",
+    "clearStops": "Programa opyta raẽ.",
+    "clearConfirm": "Mopotĩ",
+    "cancel": "Heja"
+  },
+  "palettes": {
+    "stage": "Ñehechaukaha"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Eñongatu ta’ãnga Embopu oñepyrũ jeývo",
+      "help": "Oñemyendýramo, Ñembosarái ohai oĩmavaʼekue ári escenario-pe, ndoñepyrũi jey potĩme."
+    },
     "background": {
+      "label": "Hapykuegua ypykuéra",
+      "help": "Escenario sa’y peteĩ bloque omoĩ mboyve ambue.",
+      "look": "Ehapykueho aplicación ojehechaháicha",
       "white": "Morotĩ",
       "grey": "Hungy",
       "black": "Hũ",
       "red": "Pytã",
       "orange": "Narãha",
-      "yellow": "Sa'yju",
+      "yellow": "Sa’yju",
       "green": "Hovy hũ",
       "blue": "Hovy",
       "purple": "Pytãũ"
@@ -14,50 +36,87 @@
   },
   "picker": {
     "label": "Sa’y",
+    "hue": "sa’y ypy",
     "shade": "ã",
     "grey": "hungy",
+    "swatch": "Sa’y reiporavova’ekue",
+    "namedColors": "Sa’y héravape",
     "colors": {
       "red": "pytã",
       "orange": "narãha",
-      "yellow": "sa'yju",
+      "yellow": "sa’yju",
       "green": "hovy hũ",
       "blue": "hovy",
       "purple": "pytãũ"
     }
   },
+  "errors": {
+    "notAColor": "Upéva ndaha’éi peteĩ sa’y. Eipuru peteĩ papapy sa’y ypy-pe g̃uarã, térã haipyre ha’eháicha #ff0000.",
+    "noSuchGrid": "Ndaipóri kora’aty hérava '{grid}'."
+  },
   "set-background": {
-    "label": "emyenyhe tendahesaperã",
+    "label": "hapykuegua",
     "slots": {
       "color": "sa’y"
-    }
+    },
+    "help": "Omyenyhẽ ñehechaukaha ta’ãnga rapykuépe peteĩ sa’y reheve."
   },
   "show-grid": {
+    "label": "ehechauka kora’aty",
     "slots": {
-      "grid": "Kora'aty"
+      "grid": "kora’aty"
     },
+    "help": "Ohechauka peteĩ kora’aty ta’ãnga rapykuépe, nepytyvõ hag̃ua remoĩ mba’ekuéra. Eiporavo avave emokañy hag̃ua.",
     "options": {
-      "none": "avave",
+      "none": "mba’eve",
       "cartesian": "Cartesiano",
-      "polar": "polar rehegua"
+      "polar": "polar",
+      "cartesian-polar": "Cartesiano ha polar"
     }
   },
   "scroll": {
-    "label": "desplazamiento xy rehegua",
+    "label": "embosyry",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Omongu’e jehecha ñehechaukaha rupi x ha y rupive, upéicha rehecha ta’ãnga ambue pehẽ."
   },
   "left": {
-    "label": "asúpe"
+    "label": "asúpe",
+    "help": "Ñehechaukaha asu gotyo rembe’y x."
   },
   "right": {
-    "label": "akatúa"
+    "label": "akatúa",
+    "help": "Ñehechaukaha akatúa gotyo rembe’y x."
+  },
+  "top": {
+    "label": "yvate",
+    "help": "Ñehechaukaha yvate gotyo rembe’y y."
+  },
+  "bottom": {
+    "label": "yvy",
+    "help": "Ñehechaukaha yvy gotyo rembe’y y."
   },
   "width": {
-    "label": "ipekue"
+    "label": "ipekue",
+    "help": "Mba’éichapa ipe ñehechaukaha, asu rembe’ýgui akatúa rembe’y peve."
   },
   "height": {
-    "label": "yvatekue"
+    "label": "yvatekue",
+    "help": "Mba’éichapa ijyvate ñehechaukaha, yvy rembe’ýgui yvate rembe’y peve."
+  },
+  "fixed-color": {
+    "label": "sa’y",
+    "slots": {
+      "value": "sa’y"
+    },
+    "help": "Peteĩ sa’y. Emoĩ peteĩ tendápe oipysyhóva sa’y."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Emopotĩ escenario, eporandu rire"
+    }
   }
 }

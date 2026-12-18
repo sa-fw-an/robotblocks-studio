@@ -17,10 +17,13 @@ export default definePlugin({
     {
       name: 'builder',
       title: 'chord-builder.title',
+      description: 'chord-builder.toolDescription',
+      group: 'tools.make',
+      color: 'music.pitch',
       icon: 'layers',
       view: ChordBuilderView,
       minWidth: 400,
-      minHeight: 420,
+      minHeight: 540,
     },
   ],
 });

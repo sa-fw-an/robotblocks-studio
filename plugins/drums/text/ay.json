@@ -1,0 +1,118 @@
+{
+  "title": "Tarulanaka",
+  "description": "Kunkanakamp chik pachan waqki uka tarulanaka, t'uqyaq pantachiqanaka.",
+  "palettes": {
+    "drum": "Tarula"
+  },
+  "templates": {
+    "set-drum": "tarula uchaña",
+    "note-drum": "tarulamp kunka",
+    "map-pitch-to-drum": "tono tarular tukuyaña"
+  },
+  "errors": {
+    "unknownDrum": "'{name}' sat tarulax, t'uqyaq pantachiqax jan ukax rakhaqaqaqax janiw utjkiti."
+  },
+  "picker": {
+    "drums": "Tarulanaka",
+    "bells": "Kampananaka",
+    "effects": "T'uqyaq pantachiqanaka",
+    "animals": "Uywanaka",
+    "families": "Sonido kasta",
+    "sounds": "Sonido"
+  },
+  "sounds": {
+    "kick": "Hayt'ana wankar",
+    "heavy-kick": "jathi hayt'ana wankar",
+    "snare": "wankar",
+    "hard-snare": "ch'ama wankar",
+    "soft-snare": "llamp'u wankar",
+    "snare-roll": "wankar muyuyaña",
+    "tom": "tom tom",
+    "high-tom": "jach'a tom",
+    "mid-tom": "taypi tom",
+    "low-tom": "jisk'a tom",
+    "floor-tom": "pampa tom",
+    "bass-drum": "jach'a wankar",
+    "cup-drum": "qiru wankar",
+    "darbuka-drum": "wankar darbuka",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "closed-hi-hat": "jist'antat hi hat",
+    "open-hi-hat": "jist'arat hi hat",
+    "pedal-hi-hat": "kayu hi hat",
+    "ride-bell": "ride kampana",
+    "cow-bell": "waka kampana",
+    "high-cow-bell": "jach'a waka kampana",
+    "triangle-bell": "kimsa k'uchu kampana",
+    "finger-cymbals": "luk'ana platillonaka",
+    "chime": "jisk'a kampananaka",
+    "gong": "gong",
+    "clang": "q'iju",
+    "crash": "q'axta",
+    "bottle": "qhispillu wutilla",
+    "clap": "t'axllirt'äwi",
+    "slap": "t'axlli",
+    "splash": "ch'itiqiri",
+    "bubbles": "jupuqunaka",
+    "raindrop": "jallu ch'aqa",
+    "cat": "phisi",
+    "cricket": "jirillu",
+    "dog": "anuqara",
+    "duck": "patu"
+  },
+  "play-drum": {
+    "label": "tarula",
+    "slots": {
+      "drum": "tarula"
+    },
+    "help": "Mä tarula waqachi. Mä kunka manqhanxa kunkax qawqha pachas ukch'akiw waqi; sapakixa 1/4 kunkjam waqi."
+  },
+  "set-drum": {
+    "label": "tarula uchaña",
+    "slots": {
+      "drum": "tarula"
+    },
+    "help": "Manqhan sapa tonox aka tarula waqachi, pachpa ritmoampi."
+  },
+  "play-effect": {
+    "label": "t'uqyaq pantachiq",
+    "slots": {
+      "effect": "iphiktu"
+    },
+    "help": "Mä t'uqyaq pantachiq waqachi. Mä kunka manqhanxa kunkax qawqha pachas ukch'akiw waqi; sapakixa 1/4 kunkjam waqi."
+  },
+  "play-noise": {
+    "label": "rakhaqaqaq",
+    "slots": {
+      "noise": "rakhaqaqaq"
+    },
+    "help": "Yuraq, rosa jan ukax ch'umpi rakhaqaqaq waqachi. Mä kunka manqhanxa kunkax qawqha pachas ukch'akiw waqi; sapakixa 1/4 kunkjam waqi.",
+    "options": {
+      "white-noise": "yuraq rakhaqaqaq",
+      "pink-noise": "rosa rakhaqaqaq",
+      "brown-noise": "ch'umpi rakhaqaqaq"
+    }
+  },
+  "set-drum-volume": {
+    "label": "tarula volumen uchaña",
+    "slots": {
+      "drum": "tarula",
+      "volume": "volumen"
+    },
+    "help": "Akat aksaruxa, aka tarulax aka volumenampiw waqi: 0 ukax amukiwa, 100 ukax juk'amp ch'amawa. Yaqha tarulanakax kunkan volumenap imapxi."
+  },
+  "fixed-drum": {
+    "label": "tarula",
+    "slots": {
+      "value": "tarula"
+    },
+    "help": "Mä tarula jan ukax mä sonido, hayt'ana wankar ukhama."
+  },
+  "map-pitch-to-drum": {
+    "label": "tono tarular tukuyaña",
+    "slots": {
+      "drum": "tarula"
+    },
+    "help": "Akat aksaruxa, manqhan sapa tonox aka tarula waqachi, kawkinsa jutpan, tamax tukuykama."
+  }
+}

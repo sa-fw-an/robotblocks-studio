@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Başlangıç",
+    "about": "Küçük çocuklar ve ilk adımlar için: daha az blok, daha büyük düğmeler."
+  },
   "music": {
-    "name": "Müzik"
+    "name": "Müzik",
+    "about": "Çoğu kişi ve sınıflar için: müzik, davul ve çizim."
   },
   "art": {
-    "name": "Sanat"
+    "name": "Sanat",
+    "about": "Çizim ve matematik için, ses yok."
+  },
+  "studio": {
+    "name": "Stüdyo",
+    "about": "Deneyimli yapıcılar için: bütün eklentiler, araçlar ve dışa aktarmalar."
+  },
+  "custom": {
+    "about": "Bir hazır ayar dosyasından açıldı."
   }
 }

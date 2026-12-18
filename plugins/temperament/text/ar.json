@@ -50,9 +50,12 @@
     "removeStep": "إزالة خطوة من نظام الضبط المخصص",
     "divideEqually": "قسّم نظام الضبط المخصص إلى خطوات متساوية",
     "changeOctave": "تغيير أوكتاف نظام الضبط المخصص",
-    "loadScala": "حمّل ملف ‎.scl في نظام الضبط المخصص"
+    "loadScala": "حمّل ملف ‎.scl في نظام الضبط المخصص",
+    "stackRatio": "كدّس نسبة في نظام الضبط المخصص",
+    "newTemperament": "إنشاء نظام ضبط جديد",
+    "renameTemperament": "إعادة تسمية نظام ضبط",
+    "applyPreview": "تطبيق التغييرات التي سُمعت أولًا"
   },
-  "loadScala": "حمّل ملف ‎.scl",
   "saveScala": "احفظ كملف ‎.scl",
   "equalDivision": "أقسام متساوية",
   "fromStep": "من الخطوة",
@@ -67,6 +70,39 @@
     "wrongCount": "يقول ملف ‎.scl هذا إن فيه {expected} طبقة، لكن فيه {found}.",
     "badPitch": "في ملف ‎.scl هذا سطر ليس طبقة: «{line}». الطبقة سنتات مثل 701.955، أو نسبة مثل 3/2.",
     "notRising": "يجب أن تكون كل طبقة في ملف ‎.scl هذا أعلى من التي قبلها.",
-    "unreadable": "تعذّرت قراءة ذلك الملف."
+    "unreadable": "تعذّرت قراءة ذلك الملف.",
+    "badJson": "لا يمكن قراءة ملف ‎.json هذا: يحتاج إلى عدد طبقات الصوت ونسبها من 1 حتى الأوكتاف.",
+    "wrongType": "اختر ملف ‎.scl أو ‎.json."
+  },
+  "toolDescription": "غيّر طريقة ضبط النوتات",
+  "more": "إجراءات أخرى",
+  "customHeading": "غيّر نظام الضبط المخصص",
+  "status": "{temperament}: {count} خطوات من {base}، {hertz} هرتز",
+  "made": "أُنشئت كتلة نظام الضبط. التراجع يزيلها.",
+  "importFile": "استورد ملف ‎.scl أو ‎.json",
+  "saveJson": "احفظ كملف ‎.json",
+  "moveStep": "سنتات الخطوة {number} على الدائرة",
+  "stackRatio": "نسبة مكررة",
+  "ratio": "النسبة",
+  "times": "المرات",
+  "stack": "كرّر",
+  "cancel": "إلغاء",
+  "temperamentName": "الاسم",
+  "nameRefused": "لا يمكن استخدام هذا الاسم: اختر اسمًا غير فارغ وغير مستخدم وليس أحد أنظمة الضبط الجاهزة.",
+  "namedHeading": "غيّر {name}",
+  "newTemperament": {
+    "action": "نظام ضبط جديد…",
+    "title": "نظام ضبط جديد",
+    "confirm": "أنشئ"
+  },
+  "renameTemperament": {
+    "action": "إعادة تسمية…",
+    "title": "إعادة تسمية نظام الضبط",
+    "confirm": "أعد التسمية"
+  },
+  "preview": {
+    "switch": "استمع إلى التغييرات قبل تطبيقها",
+    "notApplied": "لم يُطبَّق بعد",
+    "apply": "طبّق"
   }
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { useEnterKeys } from '@rbs/plugin-api';
+import { Dropdown, useEnterKeys } from '@rbs/plugin-api';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import { NOTE_NAMES, OCTAVES } from '../center-pitch';
 import type { Sample } from '../read-samples';
@@ -79,37 +79,31 @@ export function FileField(props: ControlProps): ReactNode {
 /** The pitch the sound was recorded at: a note name and an octave. */
 export function PitchFields(props: ControlProps): ReactNode {
   const { api, sample } = props;
+  const pitchLabel = api.text.find('sample-instrument.slots.pitch');
+  const octaveLabel = api.text.find('sample-instrument.slots.octave');
   return (
     <div className="sampler-pitch">
       <label className="sampler-field">
-        <span>{api.text.find('sample-instrument.slots.pitch')}</span>
-        <select
+        <span>{pitchLabel}</span>
+        <Dropdown
+          label={pitchLabel}
+          options={NOTE_NAMES.map((name) => ({ value: name, label: name }))}
           value={sample.pitch}
-          onChange={(event) => {
-            setSlot(props, 'pitch', event.target.value);
+          onChange={(value) => {
+            setSlot(props, 'pitch', value);
           }}
-        >
-          {NOTE_NAMES.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
+        />
       </label>
       <label className="sampler-field">
-        <span>{api.text.find('sample-instrument.slots.octave')}</span>
-        <select
-          value={sample.octave}
-          onChange={(event) => {
-            setSlot(props, 'octave', Number(event.target.value));
+        <span>{octaveLabel}</span>
+        <Dropdown
+          label={octaveLabel}
+          options={OCTAVES.map((octave) => ({ value: String(octave), label: String(octave) }))}
+          value={String(sample.octave)}
+          onChange={(value) => {
+            setSlot(props, 'octave', Number(value));
           }}
-        >
-          {OCTAVES.map((octave) => (
-            <option key={octave} value={octave}>
-              {octave}
-            </option>
-          ))}
-        </select>
+        />
       </label>
     </div>
   );

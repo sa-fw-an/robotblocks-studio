@@ -1,0 +1,220 @@
+{
+  "title": "Pusawi",
+  "description": "Nayrïr visitamatakix diapositivanakamp mä katuqañ pusawi, ventana tuqit mä jisk'a pusawimpi, kunapachatix munkta ukhax wasitata.",
+  "start": "Uñakipaña qalltaña",
+  "stepCount": "{count} sartat {number} sarta",
+  "back": "Qhiparu",
+  "skip": "Pusawi p'itaña",
+  "next": "Jutiri",
+  "done": "Tukuta",
+  "steps": {
+    "palettes": "Akax paletanakawa. Sapa mayax bloquenakaniwa: mä bloque anqar qatatim, jan ukax Enter ch'iqt'am.",
+    "workspace": "Akax irnaqañ chiqawa. Akan bloquenak mayachtam programam lurañataki.",
+    "play": "Waqachiy ch'iqt'am programam lurayañataki, ukat Sayachiy tukuyañataki.",
+    "stage": "Escenariox programamax kuns dibuji ukat kuns kuyuchi uk uñacht'ayi.",
+    "settings": "Wakicht'awinakax arumampi, ventanan uñnaqap jach'apampi, ukat pluginanak imi. Aka pusawix wasitat jak'apankir botón tuqiw lurasma."
+  },
+  "slidesTitle": "Katuqañ pusawi",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "{count} diapositivat {number} diapositiva",
+  "previousSlide": "Nayrïri diapositiva",
+  "nextSlide": "Jutïri diapositiva",
+  "finish": "Tukuyaña",
+  "close": "Pusawi wisq'aña",
+  "showMe": "Uñacht'ayita",
+  "showAround": "Ventana uñacht'ayita",
+  "pictureWords": {
+    "run": {
+      "play": "waqachiy",
+      "stop": "Sayachiy",
+      "step": "Mä sarta",
+      "slow": "K'achata"
+    },
+    "home": "Uta",
+    "untitled": "Jan sutini proyecto",
+    "saved": "Waqaychatawa",
+    "undo": "paskay",
+    "redo": "Wasitat luraña",
+    "help": "Yanapa",
+    "more": "Juk'ampi",
+    "settings": "Wakicht'awinaka",
+    "projectMenu": {
+      "save": "waqaychay",
+      "saveHelp": "Aka aparaton mä archiwjam imaña.",
+      "saveCopy": "Mä copia waqaychaña",
+      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "open": "Jist'araña…",
+      "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
+      "newProject": "Machaqa",
+      "newProjectHelp": "Ch'usa irnaqañ chiqampi qalltaña.",
+      "examples": "Ejemplonaka…",
+      "examplesHelp": "Waqachañataki, mayjt'ayañatak wakicht'at proyectonaka.",
+      "savePoints": "Waqaychañ chiqanaka…",
+      "savePointsHelp": "Proyectoman versionanakap waqaycham ukat kutt'ayam.",
+      "export": "Hurquña…",
+      "exportHelp": "Chikt'añatakix mä jamuqa, mä sonido jan ukax mä archiwu luraña."
+    },
+    "pickerTitle": "Khitis jichhürux luraski?",
+    "starter": "Qalltiri",
+    "music": "Música",
+    "art": "Arte",
+    "studio": "Estudio",
+    "welcomeBack": "Wasitat aski jutawi",
+    "lastProject": "Qhipa proyecto",
+    "savedJustNow": "Jichhak waqaychatawa",
+    "continue": "Nayrar sartaña",
+    "newProject": "Machaq proyecto",
+    "newProjectAbout": "Ch'usa irnaqañ chiqampi qalltaña",
+    "examples": "Ejemplonaka",
+    "examplesAbout": "Waqachañatak wakicht'at mä proyecto jist'araña",
+    "planet": "Planeta",
+    "lessons": "Yatichäwinaka",
+    "blocks": "Bloquenaka",
+    "hidePanel": "Thiyan panel imantaña",
+    "tools": "Herramientanaka",
+    "add": "Yapxataña",
+    "flow": "Sarawi",
+    "action": "Lurawi",
+    "graphics": "Dibujonaka",
+    "blockHelp": "Bloque yanapa",
+    "shortcuts": "Teclado jank'ak lurañanaka",
+    "about": "Tuqita",
+    "duplicate": "Pä kutiyaña",
+    "copy": "Apaqaña",
+    "delete": "Apsuña",
+    "saveToMyBlocks": "Bloquenakajar waqaychaña",
+    "paste": "Pegaña",
+    "tidyUp": "Suma wakichaña",
+    "collapseAll": "Taqi phuqharaña",
+    "showAll": "Taqi bloquenak uñacht'ayaña",
+    "select": "Bloquenak ajlliña",
+    "trash": "Q'añu wayaqa",
+    "zoomOut": "Jayachaña",
+    "zoomIn": "Jak'achaña",
+    "stage": "Escenario",
+    "grid": "Rejilla",
+    "wrap": "Turtunakax escenario thiyanakan muyuntapxi",
+    "clear": "Escenario q'umachaña",
+    "minimizeStage": "Escenario jisk'aptayaña",
+    "maximizeStage": "Escenario jach'aptayaña",
+    "makeMusic": "Música luraña",
+    "phraseMaker": "Frase luriri",
+    "phraseMakerAbout": "Llika ch'iqt'am mä q'uchu qillqañataki",
+    "rhythmMaker": "Ritmo luriri",
+    "rhythmMakerAbout": "Tarula uñacht'äwinak t'ast'am",
+    "toolWindow": {
+      "minimize": "Jisk'achaña",
+      "maximize": "Jach'aptayaña",
+      "dock": "Thiyan panelanak jak'an uchaña",
+      "undock": "Ventana patxan tuyuña",
+      "close": "wisq'ay"
+    },
+    "saveAsAction": "Lurawijam waqaychaña",
+    "toolStatus": "6 filanaka · 7 kunkanaka",
+    "ask": "Jiskt'aña",
+    "askAbout": "Aka proyectot jaysawinaka",
+    "helper": "Yanapiri",
+    "tuneMaker": "Q'uchu luriri",
+    "reflection": "Amuyt'awi",
+    "askModes": "Kunjamanaka",
+    "askStatus": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
+    "general": "Taqinitaki",
+    "look": "Uñnaqa, jach'a jisk'a",
+    "plugins": "Pluginanaka",
+    "theme": "Tema",
+    "light": "Qhana",
+    "dark": "Ch'amaka",
+    "highContrast": "Jach'a contraste",
+    "start": "qalltaña",
+    "forward": "nayraqata",
+    "right": "kupi",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
+  "slides": {
+    "welcome": {
+      "title": "RobotBlocks Studio ukar suma katuqt'ata",
+      "text": "RobotBlocks Studio ukax música ukat dibujo kusisiñamp yatxatañatak herramientanakan mä tantachäwipawa. Bloquenak mayachtam, ukat Waqachiy ch'iqt'am."
+    },
+    "turtle": {
+      "title": "Tortuga uñt'am!",
+      "text": "Sapa Qalltaña tamax mä tortuganiwa. Tamapax sarnaqkasin waqayi ukat dibuji. Pusawir qalltañäni!"
+    },
+    "picker": {
+      "title": "Khitis jichhürux luraski?",
+      "text": "Nayrïr kuti jutasax, khitis jichhürux luraski uk ajllïta: Qalltiri, Música, Arte jan ukax Estudio. Ukan bloquenakapa, herramientanakapa nayraqat uñstapxi. Kuna pachas mayjt'ayasma Wakicht'awinaka › Pluginanaka › Kuns luraskta ukan."
+    },
+    "home": {
+      "title": "Uta",
+      "text": "Uta sapa kuti kutt'anktax ukhax jist'arasi. Qhipa proyectomamp Nayrar sartaña, mä Machaq proyecto qallta, jan ukax Ejemplonaka, Planeta, Yatichäwinaka jan ukax Proyectonakaja ukat maya jist'ara. Herramienta barran app ukan iconopax wasitat Uta jist'ari."
+    },
+    "toolbar": {
+      "title": "Herramienta barra",
+      "text": "Proyecton sutipa, Paskay, Wasitat luraña ukanakax Herramienta barran qalltapankiwa, lurayañ botonanakax taypinkiwa, ukat Yanapa, pusawi, Wakicht'awinaka botonanakax tukuyapankiwa. Ventanax jisk'a ukhax, jan mantki uka botonanakax Juk'ampi ukar sarapxi."
+    },
+    "projectMenu": {
+      "title": "Proyecto menú",
+      "text": "Proyecton sutip ch'iqt'am mayj sutimp sutichañataki, jan ukax mä archiwjam waqaychañataki, Mä copia waqaychaña, yaqha Jist'araña…, mä Machaqa qallta, Ejemplonaka… ukat ajllim, Waqaychañ chiqanaka… ukar kutt'am jan ukax Hurquña… ajllim. Proyectonakamax aka navegadoran pachpakiw waqaychasipxi."
+    },
+    "palettes": {
+      "title": "Paletanaka",
+      "text": "Ventana thiyan barrapanx sapa paletatakix mä botón utji. Maya ch'iqt'am bloquenakap Thiyan panelan uñjañataki, ukat mä bloque Irnaqañ chiqar qatatim. Thiyan panel imantam bloquenakamax juk'amp chiqanïpxañapataki."
+    },
+    "blockMenu": {
+      "title": "Bloque menú",
+      "text": "Mä bloque derecha ch'iqt'am, jan ukax ch'iqt'asin katxaruma, menúp jist'arañataki: Yanapa, Pä kutiyaña, Apaqaña, Apsuña ukat Bloquenakajar waqaychaña."
+    },
+    "delete": {
+      "title": "Apsuña, q'añu wayaqa, paskay",
+      "text": "Bloquen menúpan Apsuña ajllim, jan ukax Delete tecla ch'iqt'am. Apsut bloquenakax Q'añu wayaqan suyapxi, ukhamat kutt'ayasma. Paskay ukax kuna mayjt'awis kutt'ayi."
+    },
+    "workspace": {
+      "title": "Irnaqañ chiqa",
+      "text": "Irnaqañ chiqan k'umupankir botonanakax walja bloquenak mä kutik ajllipxi, Q'añu wayaq jist'arapxi, Taqi bloquenak uñacht'ayaña ukamp taqi bloquenakam uñacht'ayapxi, ukat jayachapxi, jak'achapxi. Irnaqañ chiqa derecha ch'iqt'am pegañataki, bloquenakam suma wakichañataki, jan ukax taqi phuqharañataki, jist'arañataki."
+    },
+    "play": {
+      "title": "Waqachiy, Sayachiy",
+      "text": "Waqachiy ch'iqt'am proyectom lurayañataki, ukat Sayachiy tukuyañataki. Space teclas waqachi, sayachi, ukat Escape teclax sayachi."
+    },
+    "step": {
+      "title": "Mä sarta, K'achata",
+      "text": "Mä sarta ch'iqt'am proyecto mä bloquet mä bloquet lurayañataki. K'achata ch'iqt'am k'achat lurayañataki; Wakicht'awinaka › Taqinitaki ukan kunja k'achatas uk uchasma."
+    },
+    "stage": {
+      "title": "Escenario ventana",
+      "text": "Escenariox programamax kuns dibuji uk uñacht'ayi. Sutip qatatim apnaqañataki, k'umup qatatim jach'a jisk'ap mayjt'ayañataki. Jisk'achaña ukax Jisk'aptayat ventananak taypir uchi, Jach'aptayaña ukax taqi ventana phuqhantayi."
+    },
+    "stageButtons": {
+      "title": "Rejilla, Muyuntaña, Q'umachaña",
+      "text": "Escenarion pachpa botonanakapa: Rejilla ukax dibujo qhipan rejilla siqinak dibuji, Muyuntaña ukax mä thiyat mistki uka tortugar maysa thiyat kutt'ayi, ukat Q'umachaña ukax dibujo pichi."
+    },
+    "tools": {
+      "title": "Herramientanaka",
+      "text": "Herramientanaka, barran kayupankiwa, taqi herramientanak tamanakan uñacht'ayi, Música luraña ukham. Celularanx, manqhan Herramientanaka pestañawa. Sapa herramientax pachpa ventanapan jist'arasi: nayraqatax jach'a luräwipa, ukat irnaqäwipa, ukat manqhanx mä kunjamasa siqi."
+    },
+    "ask": {
+      "title": "Jiskt'aña",
+      "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki: direccionap Wakicht'awinaka › Taqinitaki ukan yapxatam."
+    },
+    "planetLessons": {
+      "title": "Planeta, Yatichäwinaka",
+      "text": "Planeta ukax proyectonakam yaqhanakamp chikt'i, yaqhanakan chikt'atanakap thaqhi. Yatichäwinakax chimpunakampi, Thaqirin Qillqapampi irpat sartanakawa. Uta ukat jist'aram, jan ukax herramientanakan listapat."
+    },
+    "settings": {
+      "title": "Wakicht'awinaka",
+      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Pluginanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
+    },
+    "help": {
+      "title": "Yanapa",
+      "text": "Yanapa botonax Bloque yanapa jist'ari, ukax sapa bloquex kuns luri uk arsu, Teclado jank'ak lurañanaka, taqi teclanakampi, ukat Tuqita. Mä bloquen ? ch'iqt'am yanapap liyiñataki."
+    },
+    "keys": {
+      "title": "Teclado",
+      "text": "F6 ch'iqt'am herramienta barra, paletanaka, irnaqañ chiqa ukat escenario taypin thuqtañataki. Tab ukax sapa maya manqhan kuyu."
+    },
+    "done": {
+      "title": "¡Jallalla!",
+      "text": "Pusawi tukuytaxa. RobotBlocks Studio ukamp kusisim!"
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "title": "Lógica",
+  "description": "Muyunaka, ajlliñanaka, lurawinaka, variablenaka, yatiyawinaka, jakhunaka, jisa/janiwa, ñit'iña.",
+  "printed": "Ñit'it qillqa",
+  "palettes": {
+    "flow": "Sarawi",
+    "action": "Lurawi",
+    "boxes": "Cajanaka",
+    "number": "Jakhu",
+    "boolean": "Jisa/janiwa",
+    "extras": "Yaqhanaka"
+  },
+  "templates": {
+    "switch": "tinkuchiy"
+  },
+  "errors": {
+    "reservedName": "'{name}' ukax janiw variable sutjam apnaqaskaspati. Yaqha ajllim.",
+    "noVariable": "'{name}' sat variablex janiw utjkiti.",
+    "variableNotNumber": "'{name}' variablex mayjt'ayañatakix mä jakhu katuñapawa.",
+    "noAction": "'{name}' sat lurawix janiw utjkiti.",
+    "twoActions": "'{name}' sat pä lurawiw utji.",
+    "noReturnValue": "'{name}' lurawix janiw mä chani kutt'aykänti.",
+    "notInAction": "Akax mä lurawi manqhankiw irnaqi.",
+    "notInSwitch": "Akax mä tinkuchiy manqhankiw irnaqi.",
+    "noInput": "Aka lurawirux janiw {number} jakhuni mantawi churatäkänti.",
+    "divideByZero": "Janiw ch'usamp jaljaskaspati.",
+    "noAnswer": "Ukatakix janiw jaysawix utjkiti.",
+    "negativeSquareRoot": "{value} ukan saphi cuadradop janiw apsuskaspati, ch'usa sipan juk'a pisiwa.",
+    "notFromMinusOneToOne": "Akax −1 ukat 1 kama jakhu munaraki, ukampis {value} ukawa.",
+    "emptyRange": "Jisk'a qalltawimpi jach'a qalltawimpix mayj mayj jakhunakäñapawa.",
+    "notWhole": "Paypach jakhunakax phuqhat jakhunakäñapawa, ukampis {left}, {right} ukanakawa."
+  },
+  "repeat": {
+    "label": "mayampi",
+    "slots": {
+      "times": "kuti"
+    },
+    "help": "Manqhan bloquenak wasitat wasitat sarantayi, qawqha kutis siskta ukch'a."
+  },
+  "forever": {
+    "label": "wiñayataki",
+    "help": "Manqhan bloquenak wasitat wasitat sarantayi, programax sayt'kama."
+  },
+  "if": {
+    "label": "ukhamächixa",
+    "slots": {
+      "test": "yant'a"
+    },
+    "help": "Manqhan bloquenak sarantayi, yant'ax jisäki ukhakiw."
+  },
+  "if-else": {
+    "label": "ukhamächixa",
+    "slots": {
+      "test": "yant'a"
+    },
+    "mouths": {
+      "then": "ukhamaxa",
+      "else": "janiw ukhamächixa"
+    },
+    "help": "Yant'ax jisächi ukhax 'ukhamaxa' manqhan bloquenak sarantayi. Janïchi ukhax 'janiw ukhamächixa' manqhan bloquenak sarantayi."
+  },
+  "while": {
+    "label": "ukhamäkipana",
+    "slots": {
+      "test": "yant'a"
+    },
+    "help": "Manqhan bloquenak wasitat wasitat sarantayi, yant'ax jisäkipan ukch'a."
+  },
+  "until": {
+    "label": "ukakama",
+    "slots": {
+      "test": "yant'a"
+    },
+    "help": "Manqhan bloquenak wasitat wasitat sarantayi, yant'ax jisäñkama."
+  },
+  "wait-until": {
+    "label": "suyaña ukakama",
+    "slots": {
+      "test": "yant'a"
+    },
+    "help": "Yant'ax jisäñkamaw suyi, ukat sarantaskakiwa."
+  },
+  "switch": {
+    "label": "tinkuchiy",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Manqhapar 'uka chimpu' bloquenak uchaña. Chanipax aka chanimp kikpäki uka nayrïr chimpu sarantayi."
+  },
+  "case": {
+    "label": "uka chimpu",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "'tinkuchiy' manqhar sari. Aka chanix tinkuchiyan chanipamp kikpächi ukhax manqhan bloquenak sarantayi."
+  },
+  "default": {
+    "label": "yaqhanakataki",
+    "help": "'tinkuchiy' manqhan qhipa bloquepäñapawa. Patxapan jan kuna chimpus kikpkchi ukhax manqhan bloquenak sarantayi."
+  },
+  "stop": {
+    "label": "sayachiy",
+    "help": "Kawkir muyunkis jan ukax lurawinkis ukat mistu. Paypat anqanxa aka tama sayachi."
+  },
+  "start": {
+    "label": "qalltaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Waqachiy ch'iqt'asax manqhan bloquenakax sarantapxi."
+  },
+  "action": {
+    "label": "lurawi",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Mä sutini bloque tama. 'luraña' jan ukax 'jakhuña' ukampi sarantayam."
+  },
+  "do": {
+    "label": "luraña",
+    "slots": {
+      "name": "suti",
+      "inputs": "mantawi"
+    },
+    "help": "Aka sutini lurawi sarantayi, ukat aka mantawinak churi. Jan mantawinakampixa, mä lurawi manqhanxa, uka lurawin mantawinakap churaraki."
+  },
+  "calc": {
+    "label": "jakhuña",
+    "slots": {
+      "name": "suti",
+      "inputs": "mantawi"
+    },
+    "help": "Aka sutini lurawi sarantayi, ukat kutt'aykis uka chani kutt'ayi."
+  },
+  "input": {
+    "label": "mantawi",
+    "slots": {
+      "number": "jakhu"
+    },
+    "help": "Aka lurawir churat mantawinakat maya: mantawi 1 ukax nayrïriwa."
+  },
+  "return": {
+    "label": "kutt'ayaña",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Lurawi tukuyi, ukat aka chani 'jakhuña' ukar kutt'ayi."
+  },
+  "when-i-receive": {
+    "label": "katuqkasaxa",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka suti yatiyatäki sapa kutiw manqhan bloquenakax sarantapxi."
+  },
+  "broadcast": {
+    "label": "yatiyaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutimpi sapa 'katuqkasaxa' tama qalltayi, ukat jank'akiw sarantaskakiwa."
+  },
+  "broadcast-and-wait": {
+    "label": "yatiyaña, suyaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutimpi sapa 'katuqkasaxa' tama qalltayi, ukat taqiniw tukuyapxañkamaw suyi."
+  },
+  "listen": {
+    "label": "kunapachatixa",
+    "slots": {
+      "event": "yatiyawi",
+      "action": "luraña"
+    },
+    "help": "Jichhat aksaruxa, aka suti yatiyatäki sapa kutiw lurawi aka taman tortugapjam sarantayi."
+  },
+  "set": {
+    "label": "uchaña",
+    "slots": {
+      "name": "suti",
+      "value": "ukakama"
+    },
+    "help": "Mä variable manqhar mä chani uchi."
+  },
+  "get": {
+    "label": "caja",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Mä variablen chanip kutt'ayi."
+  },
+  "change-by": {
+    "label": "mayjt'ayaña",
+    "slots": {
+      "name": "suti",
+      "by": "ukampi"
+    },
+    "help": "Mä variablen jakhupar aka jakhu yapxati. Apsuñatakix mä jakhuqat jakhu apnaqam."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Pä jakhu yapxati. Phatminakax chiqapakiw qhipari. Maynis mä aruchixa, mayachi: 'tono ' + 4 ukax 'tono 4' ukawa."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Kupi jakhu ch'iqa jakhut apsu. Phatminakax chiqapakiw qhipari."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Pä jakhu miraychi. Phatminakax chiqapakiw qhipari."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Ch'iqa jakhu kupi jakhumpi jaljañi. Phatminakax chiqapakiw qhipari."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Ch'iqa jakhu kupi jakhumpi jaljañasax kuns qhiparki uk kutt'ayi."
+  },
+  "power": {
+    "label": "potencia",
+    "slots": {
+      "left": "jakhu",
+      "right": "potencia"
+    },
+    "help": "Mä jakhu pachpampi aka qawqha kuti miraychi: 2 ukax 3 potencian 8 ukawa."
+  },
+  "sqrt": {
+    "label": "saphi cuadrado",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Pachpampi miraychatax aka jakhu luraki uka jakhu kutt'ayi."
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Jakhu jakhuqat chimpup jan kutt'ayi."
+  },
+  "negative": {
+    "label": "−",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Jakhu chimpup kutt'ayat kutt'ayi: 5 ukax −5 ukar tukuyi."
+  },
+  "round-down": {
+    "label": "aynachar muyuyaña",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Aka jakhumpi kikpa jan ukax aynachankir phuqhat jakhu kutt'ayi: 2.5 ukax 2 ukar tukuyi."
+  },
+  "round": {
+    "label": "muyuyaña",
+    "slots": { "value": "jakhu" },
+    "help": "Jak'ankir phuqhat jakhu kutt'ayi: 2.5 ukax 3 ukar tuku, 2.4 ukax 2 ukar tuku."
+  },
+  "round-up": {
+    "label": "alayar muyuyaña",
+    "slots": { "value": "jakhu" },
+    "help": "Aka jakhumpi kikpa jan ukax alayankir phuqhat jakhu kutt'ayi: 2.5 ukax 3 ukar tuku."
+  },
+  "random": {
+    "label": "azar",
+    "slots": {
+      "from": "aksata",
+      "to": "ukakama"
+    },
+    "help": "Chiqat ajllit mä phuqhat jakhu kutt'ayi, nayrïr jakhut payïr jakhukama."
+  },
+  "one-of": {
+    "label": "maynit maya",
+    "slots": {
+      "left": "aka",
+      "right": "uka"
+    },
+    "help": "Pä chaninakat maya kutt'ayi, chiqat ajllita."
+  },
+  "distance": {
+    "label": "jayankawi",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Pä chiqanakax qawqha jayankis uk kutt'ayi."
+  },
+  "keep-between": {
+    "label": "taypin imaña",
+    "slots": {
+      "value": "jakhu",
+      "low": "jisk'a",
+      "high": "jach'a"
+    },
+    "help": "Jakhu kutt'ayi, ukampis jisk'a sipan janiw aynachankiti, jach'a sipan janiw patxankiti: 0, 10 taypin imat 15 ukax 10 ukawa. Jisk'asa jach'asa kunjams utjaspawa."
+  },
+  "blend": {
+    "label": "chakuña",
+    "slots": {
+      "from": "aksata",
+      "to": "ukakama",
+      "amount": "qawqha"
+    },
+    "help": "Nayrïr jakhut payïr jakhukam thakin mä jakhu kutt'ayi: qawqha 0 ukax nayrïriwa, 1 ukax payïriwa, 0.5 ukax chikawa."
+  },
+  "rescale": {
+    "label": "mayamp tupuña",
+    "slots": {
+      "value": "jakhu",
+      "from-low": "jisk'a qalltawi",
+      "from-high": "jach'a qalltawi",
+      "to-low": "jisk'a tukuyawi",
+      "to-high": "jach'a tukuyawi"
+    },
+    "help": "Mä jakhu mä tuput yaqha tupur apanaqi: 5 ukax 0 ukat 10 ukkam chikankiwa, ukatwa 50 ukar tukuyi, 0 ukat 100 ukkam chika."
+  },
+  "gcd": {
+    "label": "mcd",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Paypach jakhunak jaljki uka juk'amp jach'a phuqhat jakhu kutt'ayi: 12, 18 ukanakan mcd ukax 6 ukawa."
+  },
+  "lcm": {
+    "label": "mcm",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Paypach jakhunakax jaljki uka juk'amp jisk'a phuqhat jakhu kutt'ayi: 4, 6 ukanakan mcm ukax 12 ukawa."
+  },
+  "sin": {
+    "label": "sen",
+    "slots": { "value": "ángulo" },
+    "help": "Mä ángulo radianan senop kutt'ayi. π radianax chika muyuwa."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "ángulo" },
+    "help": "Mä ángulo radianan cosenop kutt'ayi. π radianax chika muyuwa."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "ángulo" },
+    "help": "Mä ángulo radianan tangentep kutt'ayi. π radianax chika muyuwa."
+  },
+  "asin": {
+    "label": "asen",
+    "slots": { "value": "jakhu" },
+    "help": "Senopax aka jakhu ukham ángulo radianan kutt'ayi. Jakhux −1 ukat 1 kama utjañapawa."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "jakhu" },
+    "help": "Cosenopax aka jakhu ukham ángulo radianan kutt'ayi. Jakhux −1 ukat 1 kama utjañapawa."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "jakhu" },
+    "help": "Tangentepax aka jakhu ukham ángulo radianan kutt'ayi."
+  },
+  "to-degrees": {
+    "label": "gradoru",
+    "slots": { "value": "ángulo" },
+    "help": "Mä ángulo radianat grador mayjt'ayi: π ukax 180 ukar tuku."
+  },
+  "to-radians": {
+    "label": "radianaru",
+    "slots": { "value": "ángulo" },
+    "help": "Mä ángulo gradot radianar mayjt'ayi: 180 ukax π ukar tuku."
+  },
+  "pi": {
+    "label": "π",
+    "help": "π kutt'ayi, 3.14159 ukjama: mä muyu anchopax qawqha kuti thiyaparu mantaski."
+  },
+  "e": {
+    "label": "e",
+    "help": "e jakhu kutt'ayi, 2.71828 ukjama."
+  },
+  "and": {
+    "label": "ukat",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, paypachax jisächi ukhaxa."
+  },
+  "or": {
+    "label": "jan ukax",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, mayax jan ukax paypachax jisächi ukhaxa."
+  },
+  "not": {
+    "label": "jan",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Jisa janiwar tukuyi, janiwa jisar tukuyi."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, pä ukanakat mayakix jisächi ukhaxa."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, pä chaninakax pachpächi ukhaxa."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, pä chaninakax mayj mayjächi ukhaxa."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, ch'iqa jakhux kupi jakhut juk'amp pisïchi ukhaxa."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, ch'iqa jakhux kupi jakhut juk'ampïchi ukhaxa."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, ch'iqa jakhux kupi jakhut juk'amp pisïchi jan ukax pachpächi ukhaxa."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "ch'iqa",
+      "right": "kupi"
+    },
+    "help": "Jisa, ch'iqa jakhux kupi jakhut juk'ampïchi jan ukax pachpächi ukhaxa."
+  },
+  "yes-no": {
+    "label": "jisa/janiwa",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Mä sapa jisa jan ukax janiwa."
+  },
+  "number": {
+    "label": "jakhu",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Jakhu pachpa. Mä jakhu katuqañatakix mä uchañat anqar arrastram."
+  },
+  "fraction": {
+    "label": "phatmi",
+    "slots": {
+      "value": "phatmi"
+    },
+    "help": "Mä chiqap phatmi, 1/4 ukhama."
+  },
+  "text": {
+    "label": "qillqa",
+    "slots": {
+      "value": "qillqa"
+    },
+    "help": "Arunaka pachpa."
+  },
+  "wait": {
+    "label": "suyaña",
+    "slots": {
+      "seconds": "segundos"
+    },
+    "help": "Aka qawqha segundos suyi, ukat sarantaskakiwa."
+  },
+  "print": {
+    "label": "ñit'iña",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Estado barran mä chani uñacht'ayi."
+  },
+  "comment": {
+    "label": "amuyt'a",
+    "slots": {
+      "text": "qillqa"
+    },
+    "help": "Programam liyki uka jaqinakatak mä qillqa. Sarantkasax janiw kuns lurkiti."
+  },
+  "breakpoint": {
+    "label": "sayt'añ chiqa",
+    "help": "Taqpach programa akan sayt'ayi, ukhamat uñakipañamataki. Sarantañatakix Wasitat sarantaña jan ukax Mä sarta ch'iqt'am."
+  },
+  "as-fraction": {
+    "label": "phatmjama",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Jakhu phatmjam kutt'ayi: 0.5 ukax 1/2 ukar tukuyi."
+  },
+  "to-letter": {
+    "label": "letraru",
+    "slots": {
+      "value": "jakhu"
+    },
+    "help": "Aka jakhuni letra kutt'ayi: 65 ukax A, 97 ukax a."
+  }
+}

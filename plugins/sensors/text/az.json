@@ -1,6 +1,110 @@
 {
   "title": "Sensorlar",
+  "description": "Klaviaturaya, siçana və tısbağalara kliklərə reaksiya verən və yazılı cavab istəyən bloklar.",
   "palettes": {
     "sensors": "Sensorlar"
+  },
+  "ask-box": {
+    "label": "Sual",
+    "question": "Cavab yaz",
+    "ok": "OK",
+    "cancel": "Ləğv et"
+  },
+  "when-key-pressed": {
+    "label": "düymə basılanda",
+    "slots": {
+      "key": "düymə"
+    },
+    "help": "Proqram işləyərkən hər dəfə düymə basılanda öz dəstini icra edir. a və ya ArrowUp kimi düymə yaz, ya da istənilən düymə üçün boş saxla."
+  },
+  "when-clicked": {
+    "label": "səhnəyə klikləndikdə",
+    "help": "Proqram işləyərkən hər dəfə səhnəyə klikləndikdə öz dəstini icra edir."
+  },
+  "when-turtle-clicked": {
+    "label": "tısbağaya klikləndikdə",
+    "slots": {
+      "turtle": "tısbağa"
+    },
+    "help": "Tısbağaya klikləndikdə öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+  },
+  "when-cursor-over": {
+    "label": "kursor tısbağanın üstündə olanda",
+    "slots": {
+      "turtle": "tısbağa"
+    },
+    "help": "Siçan tısbağanın üstünə gələndə öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+  },
+  "when-cursor-out": {
+    "label": "kursor tısbağadan çıxanda",
+    "slots": {
+      "turtle": "tısbağa"
+    },
+    "help": "Siçan tısbağanın üstündən çıxanda öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+  },
+  "when-cursor-down": {
+    "label": "düymə tısbağanın üstündə basılanda",
+    "slots": {
+      "turtle": "tısbağa"
+    },
+    "help": "Siçanın düyməsi tısbağanın üstündə basılanda öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+  },
+  "when-cursor-up": {
+    "label": "düymə tısbağanın üstündə buraxılanda",
+    "slots": {
+      "turtle": "tısbağa"
+    },
+    "help": "Siçanın düyməsi tısbağanın üstündə buraxılanda öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+  },
+  "key": {
+    "label": "düymə",
+    "help": "Son basılan düymə, məsələn a və ya ArrowLeft. Düymə basılana qədər boşdur."
+  },
+  "key-code": {
+    "label": "düymə kodu",
+    "help": "Son basılan düymənin nömrəsi, məsələn A üçün 65 və ya sol ox üçün 37. Onu oxumaq onu sərf edir, ona görə növbəti düyməyə qədər 0 olur."
+  },
+  "mouse-x": {
+    "label": "kursorun x koordinatı",
+    "help": "Siçanın səhnədə soldan sağa harada olduğu. Səhnədən kənarda olanda 0."
+  },
+  "mouse-y": {
+    "label": "kursorun y koordinatı",
+    "help": "Siçanın səhnədə yuxarıdan aşağıya harada olduğu. Səhnədən kənarda olanda 0."
+  },
+  "mouse-down": {
+    "label": "siçan düyməsi",
+    "help": "Siçan düyməsi səhnədə basılı olduqca bəli."
+  },
+  "time": {
+    "label": "vaxt",
+    "help": "Bu axının neçə saniyədir işlədiyi."
+  },
+  "pixel-color": {
+    "label": "piksel rəngi",
+    "help": "Tısbağanın altındakı səhnə rəngi, 0-dan 100-ə qədər rəng tonu kimi."
+  },
+  "pixel-red": {
+    "label": "piksel qırmızısı",
+    "help": "Tısbağanın altındakı səhnə rənginin qırmızı hissəsi, 0-dan 100-ə qədər."
+  },
+  "pixel-green": {
+    "label": "piksel yaşılı",
+    "help": "Tısbağanın altındakı səhnə rənginin yaşıl hissəsi, 0-dan 100-ə qədər."
+  },
+  "pixel-blue": {
+    "label": "piksel göyü",
+    "help": "Tısbağanın altındakı səhnə rənginin göy hissəsi, 0-dan 100-ə qədər."
+  },
+  "ask": {
+    "label": "soruş",
+    "slots": {
+      "question": "sual"
+    },
+    "help": "Pəncərədə sual göstərir və cavab verilənə qədər gözləyir. Sonra cavab bloku yazılanı verir."
+  },
+  "answer": {
+    "label": "cavab",
+    "help": "Bu axında soruş blokuna yazılan son cavab: ədəd kimi oxunursa ədəd, yoxsa mətn. Heç bir cavabdan əvvəl 0."
   }
 }

@@ -1,15 +1,35 @@
 {
   "title": "Jupiguejyha pu",
+  "description": "Ejapo peteĩ jupiguejyha pu rehegua frecuencia ratio-gui, ehendu escala térã acorde-icha, ha eñongatu apopy-icha.",
   "templates": {
     "pitch-staircase": "jupiguejyha pu"
   },
   "pitch-staircase": {
-    "label": "jupiguejyha pu"
+    "label": "jupiguejyha pu",
+    "help": "Eikutu embojuruja hag̃ua Jupiguejyha Pu. Peteĩteĩ pu térã hertz bloque oĩva ipype ha’e peteĩ jupiha; eikutu peteĩ jupiha embojoapy hag̃ua ambue peteĩ ratio mombyrýpe."
   },
-  "playChord": "Ombopu acorde",
+  "playChord": "Embopu acorde",
+  "playScale": "Ombopu yvate ha yvy gotyo",
   "ratio": "Tuichakue",
-  "undo": "Mosarambi",
-  "clear": "Hesakã",
-  "play": "Ñembosarái",
-  "actionName": "jupiha"
+  "ratioTop": "Ratio, papapy yvategua",
+  "ratioBottom": "Ratio, papapy yvygua",
+  "over": "/",
+  "undo": "Embojevy",
+  "clear": "Emopotĩ",
+  "save": "Eñongatu apopy ramo",
+  "stairs": "Jupiha",
+  "stair": "{hertz} Hz, {pitch}, ratio {ratio}",
+  "addStair": "Embojoapy peteĩ jupiha {ratio} jey ko’ãva",
+  "play": "Embopu",
+  "playStair": "Ombopu {pitch}",
+  "outOfRange": "Ko jupiha oĩ frecuencia peteĩ jupiha ikatúva oguereko okápe, 27.5 Hz guive 16744.04 Hz peve.",
+  "actionName": "jupiha",
+  "steps": {
+    "save": "Eñongatu jupiguejyha apopy-icha"
+  },
+  "toolDescription": "Ejapo peteĩ escala grado ha grado",
+  "more": "Ambue tembiapo",
+  "stop": "Joko",
+  "status": "Jupiha: {count}. Eikutu peteĩ jupiha embojoapy hag̃ua ambue {ratio} yvateve.",
+  "made": "Ojejapo jupiguejyha pu apopy. Ñembojevy oipe’a jey."
 }

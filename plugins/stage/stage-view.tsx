@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
-import { readDefaultBackground } from './settings';
+import { readScreenBackground } from './settings';
 import { watchPointer } from './pointer-watch';
 import { makeImageFinder } from './sprite-images';
 import { findStage } from './stage-booking';
@@ -56,7 +56,8 @@ function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: C
     backdropContext: findContext(backdrop),
     drawingContext: findContext(drawing),
     spriteContext: findContext(sprites),
-    findDefaultBackground: () => readDefaultBackground(api),
+    // On screen a stage that follows the app's look shows the theme's backdrop.
+    findDefaultBackground: () => readScreenBackground(api, holder),
     findImage: makeImageFinder(stage.pictures, () => {
       painting.paintNow();
     }),
@@ -69,6 +70,11 @@ function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: C
     painting.paintNow();
   });
   resizeWatch.observe(holder);
+  // The app sets the theme's colours on the page's style, so a new theme can bring a new default background.
+  const themeWatch = new MutationObserver(() => {
+    painter.repaintBackdrop();
+  });
+  themeWatch.observe(document.documentElement, { attributeFilter: ['style'] });
   const stopListening = listenToPicture(stage.picture, painting.paintNow);
   const stopWatching = watchPointer({
     holder,
@@ -76,9 +82,11 @@ function startPainting(api: PluginApi, { holder, backdrop, drawing, sprites }: C
     backdrop,
     picture: stage.picture,
     pointer: findPointer(api),
+    screenBackground: () => stage.picture.background ?? readScreenBackground(api, holder),
   });
   return () => {
     resizeWatch.disconnect();
+    themeWatch.disconnect();
     stopListening();
     stopWatching();
     painting.stop();
@@ -110,6 +118,8 @@ export function StageView({ api }: PieceProps): ReactNode {
         position: 'relative',
         width: '100%',
         aspectRatio: `${STAGE_WIDTH} / ${STAGE_HEIGHT}`,
+        // A finger on the stage drags a sprite or reaches the program; it never scrolls or zooms the page.
+        touchAction: 'none',
       }}
     >
       <canvas ref={backdropRef} style={LAYER_STYLE} />

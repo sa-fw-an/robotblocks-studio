@@ -1,6 +1,110 @@
 {
   "title": "Sensoren",
+  "description": "Blöcke, die auf die Tastatur, die Maus und Klicks auf Schildkröten reagieren und nach getippten Antworten fragen.",
   "palettes": {
     "sensors": "Sensoren"
+  },
+  "ask-box": {
+    "label": "Frage",
+    "question": "Tippe eine Antwort",
+    "ok": "OK",
+    "cancel": "Abbrechen"
+  },
+  "when-key-pressed": {
+    "label": "wenn Taste gedrückt",
+    "slots": {
+      "key": "Taste"
+    },
+    "help": "Führt seinen Blockstapel jedes Mal aus, wenn eine Taste gedrückt wird, während das Programm läuft. Tippe eine Taste, wie a oder ArrowUp, oder lass es leer für jede Taste."
+  },
+  "when-clicked": {
+    "label": "wenn Bühne angeklickt",
+    "help": "Führt seinen Blockstapel jedes Mal aus, wenn die Bühne angeklickt wird, während das Programm läuft."
+  },
+  "when-turtle-clicked": {
+    "label": "wenn Schildkröte angeklickt",
+    "slots": {
+      "turtle": "Schildkröte"
+    },
+    "help": "Führt seinen Blockstapel aus, wenn eine Schildkröte angeklickt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+  },
+  "when-cursor-over": {
+    "label": "wenn Mauszeiger über Schildkröte",
+    "slots": {
+      "turtle": "Schildkröte"
+    },
+    "help": "Führt seinen Blockstapel aus, wenn die Maus auf eine Schildkröte fährt. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+  },
+  "when-cursor-out": {
+    "label": "wenn Mauszeiger Schildkröte verlässt",
+    "slots": {
+      "turtle": "Schildkröte"
+    },
+    "help": "Führt seinen Blockstapel aus, wenn die Maus von einer Schildkröte wegfährt. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+  },
+  "when-cursor-down": {
+    "label": "wenn Maustaste auf Schildkröte gedrückt",
+    "slots": {
+      "turtle": "Schildkröte"
+    },
+    "help": "Führt seinen Blockstapel aus, wenn die Maustaste auf einer Schildkröte gedrückt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+  },
+  "when-cursor-up": {
+    "label": "wenn Maustaste auf Schildkröte losgelassen",
+    "slots": {
+      "turtle": "Schildkröte"
+    },
+    "help": "Führt seinen Blockstapel aus, wenn die Maustaste auf einer Schildkröte losgelassen wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+  },
+  "key": {
+    "label": "Taste",
+    "help": "Die zuletzt gedrückte Taste, wie a oder ArrowLeft. Leer, bis eine Taste gedrückt wird."
+  },
+  "key-code": {
+    "label": "Tastencode",
+    "help": "Die Nummer der zuletzt gedrückten Taste, wie 65 für A oder 37 für den Pfeil nach links. Beim Lesen wird sie verbraucht, also ist sie bis zur nächsten Taste 0."
+  },
+  "mouse-x": {
+    "label": "Mauszeiger x",
+    "help": "Wo die Maus quer auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist."
+  },
+  "mouse-y": {
+    "label": "Mauszeiger y",
+    "help": "Wo die Maus oben und unten auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist."
+  },
+  "mouse-down": {
+    "label": "Maustaste",
+    "help": "Ja, solange die Maustaste auf der Bühne gedrückt ist."
+  },
+  "time": {
+    "label": "Zeit",
+    "help": "Wie viele Sekunden dieser Ablauf schon läuft."
+  },
+  "pixel-color": {
+    "label": "Pixelfarbe",
+    "help": "Die Farbe der Bühne unter der Schildkröte, als Farbton von 0 bis 100."
+  },
+  "pixel-red": {
+    "label": "Pixel rot",
+    "help": "Der Rotanteil der Bühnenfarbe unter der Schildkröte, von 0 bis 100."
+  },
+  "pixel-green": {
+    "label": "Pixel grün",
+    "help": "Der Grünanteil der Bühnenfarbe unter der Schildkröte, von 0 bis 100."
+  },
+  "pixel-blue": {
+    "label": "Pixel blau",
+    "help": "Der Blauanteil der Bühnenfarbe unter der Schildkröte, von 0 bis 100."
+  },
+  "ask": {
+    "label": "fragen",
+    "slots": {
+      "question": "Frage"
+    },
+    "help": "Zeigt eine Frage in einem Fenster und wartet, bis sie beantwortet ist. Der Antwort-Block gibt dann, was getippt wurde."
+  },
+  "answer": {
+    "label": "Antwort",
+    "help": "Die letzte Antwort, die für einen Frage-Block in diesem Ablauf getippt wurde: eine Zahl, wenn sie sich wie eine liest, sonst Text. 0 vor der ersten."
   }
 }

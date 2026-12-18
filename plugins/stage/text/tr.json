@@ -1,6 +1,28 @@
 {
+  "title": "Sahne",
+  "description": "Çizim alanı, arka planı, ızgaraları ve renkler.",
+  "picture": "Sahne resmi",
+  "buttons": {
+    "grid": "Izgara",
+    "clear": "Sahneyi temizle",
+    "clearTitle": "Sahne temizlensin mi?",
+    "clearWords": "Bu, çizimi siler, sahnedeki her şeyi kaldırır ve ızgarayı gizler. Blokların olduğu gibi kalır.",
+    "clearStops": "Önce program durur.",
+    "clearConfirm": "Temizle",
+    "cancel": "Vazgeç"
+  },
+  "palettes": {
+    "stage": "Sahne"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Çal'a yeniden basınca çizimi koru",
+      "help": "Açıkken Oynat, sahnede zaten olanın üstüne çizer, temiz başlamaz."
+    },
     "background": {
+      "label": "Varsayılan arka plan",
+      "help": "Bir blok başka bir renk verene kadar sahnenin rengi.",
+      "look": "Uygulamanın görünümüne uy",
       "white": "Beyaz",
       "grey": "Gri",
       "black": "Siyah",
@@ -14,8 +36,11 @@
   },
   "picker": {
     "label": "Renk",
+    "hue": "renk tonu",
     "shade": "gölge",
     "grey": "gri",
+    "swatch": "Seçtiğin renk",
+    "namedColors": "Adı olan renkler",
     "colors": {
       "red": "kırmızı",
       "orange": "turuncu",
@@ -25,39 +50,73 @@
       "purple": "mor"
     }
   },
+  "errors": {
+    "notAColor": "Bu bir renk değil. Renk tonu için bir sayı ya da #ff0000 gibi bir metin kullan.",
+    "noSuchGrid": "'{grid}' adında bir ızgara yok."
+  },
   "set-background": {
     "label": "arka plan",
     "slots": {
       "color": "renk"
-    }
+    },
+    "help": "Sahnede çizimin arkasını bir renkle doldurur."
   },
   "show-grid": {
+    "label": "ızgarayı göster",
     "slots": {
-      "grid": "Grid"
+      "grid": "ızgara"
     },
+    "help": "Bir şeyleri yerleştirmene yardım etmek için çizimin arkasında bir ızgara gösterir. Gizlemek için none seç.",
     "options": {
-      "none": "none",
+      "none": "yok",
       "cartesian": "Kartezyen",
-      "polar": "kutup"
+      "polar": "kutupsal",
+      "cartesian-polar": "Kartezyen ve kutup"
     }
   },
   "scroll": {
-    "label": "kaydırma xy",
+    "label": "kaydır",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Görünümü sahne üzerinde x ve y kadar kaydırır, böylece çizimin başka bir kısmını görürsün."
   },
   "left": {
-    "label": "sol"
+    "label": "sol",
+    "help": "Sahnenin sol kenarının x değeri."
   },
   "right": {
-    "label": "sağ"
+    "label": "sağ",
+    "help": "Sahnenin sağ kenarının x değeri."
+  },
+  "top": {
+    "label": "üst",
+    "help": "Sahnenin üst kenarının y değeri."
+  },
+  "bottom": {
+    "label": "alt",
+    "help": "Sahnenin alt kenarının y değeri."
   },
   "width": {
-    "label": "genişlik"
+    "label": "genişlik",
+    "help": "Sahnenin sol kenardan sağ kenara ne kadar geniş olduğu."
   },
   "height": {
-    "label": "yükseklik"
+    "label": "yükseklik",
+    "help": "Sahnenin alt kenardan üst kenara ne kadar yüksek olduğu."
+  },
+  "fixed-color": {
+    "label": "renk",
+    "slots": {
+      "value": "renk"
+    },
+    "help": "Bir renk. Onu renk alan bir yuvaya koy."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Sorduktan sonra sahneyi temizle"
+    }
   }
 }

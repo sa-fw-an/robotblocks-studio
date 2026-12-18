@@ -1,5 +1,16 @@
 {
+  "title": "Micrófono",
+  "description": "Bloque ohendúva mba’éichapa hatã koty ha peteĩ pu ijyvatekue, micrófono rupive.",
+  "refused": "Micrófono ogue hína, upévare pu hatãngue ha pu omoñe’ẽ 0. Emoneĩ micrófono navegador-pe reipuru hag̃ua.",
+  "palettes": {
+    "mic": "Micrófono"
+  },
   "loudness": {
-    "label": "pu hatãngue"
+    "label": "pu hatãngue",
+    "help": "Mba’éichapa hatã micrófono ohendu koty ko’ág̃a, 0-gui 100 peve. Navegador ojerure peteĩ jey micrófono remboguejy jave Embopu."
+  },
+  "pitch-heard": {
+    "label": "pu ojehendúva",
+    "help": "Pu micrófono ohendúva ko’ág̃a, hertz-pe (Hz). 0 mba’eve ndohendúiramo."
   }
 }

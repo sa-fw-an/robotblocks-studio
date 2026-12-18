@@ -1,1 +1,38 @@
-{}
+{
+  "title": "ส่งออก LilyPond",
+  "description": "บันทึกเพลงที่โครงการเล่นเป็นไฟล์ LilyPond ซึ่ง LilyPond จะเปลี่ยนเป็นโน้ตเพลงสำหรับพิมพ์",
+  "label": "โน้ตเพลง LilyPond",
+  "settings": {
+    "title": {
+      "label": "ชื่อโน้ตเพลง (ว่าง: ชื่อโปรเจกต์)"
+    },
+    "fileName": {
+      "label": "ชื่อไฟล์ (ว่าง: ชื่อโปรเจกต์)"
+    },
+    "author": {
+      "label": "ผู้แต่ง เขียนเป็นผู้ประพันธ์เพลง"
+    },
+    "includesMidi": {
+      "label": "ทำไฟล์ MIDI ด้วย"
+    },
+    "includesTablature": {
+      "label": "เพิ่มแท็บกีตาร์"
+    },
+    "dedication": {
+      "label": "คำอุทิศ"
+    },
+    "copyright": {
+      "label": "ลิขสิทธิ์"
+    },
+    "tagline": {
+      "label": "บรรทัดท้าย (ว่าง: แบบปกติ)"
+    }
+  },
+  "save-lilypond": {
+    "label": "บันทึกเป็น LilyPond",
+    "slots": {
+      "file": "ไฟล์"
+    },
+    "help": "บันทึกดนตรีที่การเล่นรอบนี้เล่นมาจนถึงตอนนี้เป็นไฟล์ LilyPond"
+  }
+}

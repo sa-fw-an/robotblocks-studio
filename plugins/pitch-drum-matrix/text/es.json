@@ -44,5 +44,11 @@
     "cricket": "grillo",
     "dog": "perro",
     "duck": "pato"
-  }
+  },
+  "toolDescription": "Mezcla notas y tambores en una cuadrícula",
+  "more": "Más acciones",
+  "emptyStatus": "Pulsa un cuadro para dar un tambor a un tono",
+  "pairStatus": "{pitch} toca {drum}",
+  "playingStatus": "Tocando {pitch}",
+  "made": "Bloques de altura y tambor creados. Deshacer los quita."
 }

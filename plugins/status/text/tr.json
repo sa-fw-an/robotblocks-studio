@@ -1,5 +1,48 @@
 {
+  "title": "Durum",
+  "description": "Program çalışırken her kaplumbağanın değerlerini, örneğin temposunu ve son perdesini gösteren canlı bir tablo.",
   "status": {
-    "label": "durum"
+    "label": "durum",
+    "help": "Durum aracını açmak için tıkla: program çalışırken her kaplumbağanın değerlerinin canlı tablosu. Sütunları seçmek için içine, her biri x ya da bir değişken gibi bir değer tutan print blokları koy."
+  },
+  "nothingRunning": "Hiçbir şey çalışmıyor. Her kaplumbağanın değerlerini burada görmek için Çal'a bas.",
+  "caption": "Program çalışırken her kaplumbağanın değerleri",
+  "thread": "Kaplumbağa",
+  "time": "Zaman (sn)",
+  "yes": "evet",
+  "no": "hayır",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Ölçü",
+      "key": "Ton",
+      "instrument": "Enstrüman",
+      "volume": "Ses seviyesi",
+      "wholeNotesPlayed": "Çalınan birlik notalar",
+      "beat": "Vuruş",
+      "bar": "Ölçü no",
+      "lastPitch": "Son perde"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Yön"
+    }
+  },
+  "harmony": {
+    "label": "Armoni",
+    "consonant": "uyumlu",
+    "dissonant": "uyumsuz",
+    "parallelFifths": "paralel beşliler",
+    "parallelOctaves": "paralel oktavlar",
+    "hiddenFifths": "gizli beşliler",
+    "hiddenOctaves": "gizli oktavlar"
+  },
+  "toolLine": "Çalışırken değerlerin değişmesini izle",
+  "play": "Çal",
+  "statusLine": {
+    "ready": "Değerlerin değişmesini izlemek için Çal'a bas.",
+    "running": "Çalışıyor. Bloklar çalıştıkça değerler güncellenir.",
+    "noStart": "Çal'a basınca henüz hiçbir şey başlamıyor. Bir başlangıç bloğu ekle, sonra Çal'a bas."
   }
 }

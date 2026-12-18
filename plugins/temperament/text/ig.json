@@ -1,5 +1,108 @@
 {
+  "title": "Agwa",
+  "description": "Hụ ma nụ nzọụkwụ ọ bụla nke usoro ndozi ụda, ya na oke ya na cents ya, ma debe ya dị ka ngọngọ tọọ agwa.",
+  "templates": {
+    "temperament": "agwa"
+  },
   "temperament": {
-    "label": "agwa"
+    "label": "agwa",
+    "help": "Pịa ka imepe ngwaọrụ Agwa. Tinye ngọngọ tọọ agwa n'ime ya ka ịmalite site na ndozi ụda ya."
+  },
+  "tuning": "Agwa",
+  "base": "Pitch ntọala",
+  "playAll": "Kpọọ ha niile",
+  "stop": "Kwụsị",
+  "makeBlocks": "Mee ngọngọ",
+  "editAsCustom": "Dezie dị ka nke gị",
+  "addStep": "Tinye nzọụkwụ",
+  "removeStep": "Wepụ nzọụkwụ",
+  "ratioOf": "Oke nzọụkwụ {number}",
+  "centsOf": "Cents nzọụkwụ {number}",
+  "refused": "Nke ahụ adabaghị: nzọụkwụ ọ bụla ga-adị elu karịa nke bu ya ụzọ ma dị ala karịa octave, ebe agwa na-emegharị.",
+  "circle": "Nzọụkwụ ọ bụla nke agwa ahụ n'okirikiri nke ọkara ụda nhata",
+  "playStep": "Kpọọ nzọụkwụ {number}",
+  "table": {
+    "step": "Nzọụkwụ",
+    "ratio": "Oke",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Ọkara ụda nhata kacha nso, cents dịpụrụ"
+  },
+  "temperaments": {
+    "equal": "nhata (nzọụkwụ 12)",
+    "just": "just intonation",
+    "pythagorean": "Pythagorean",
+    "meantone": "meantone (otu ụzọ n'ụzọ anọ comma, nzọụkwụ 12)",
+    "equal-5": "nhata (nzọụkwụ 5)",
+    "equal-7": "nhata (nzọụkwụ 7)",
+    "equal-17": "nhata (nzọụkwụ 17)",
+    "equal-19": "nhata (nzọụkwụ 19)",
+    "equal-31": "nhata (nzọụkwụ 31)",
+    "meantone-third": "meantone (comma 1/3, nzọụkwụ 19)",
+    "meantone-quarter": "meantone (comma 1/4, nzọụkwụ 21)",
+    "custom": "nke gị"
+  },
+  "steps": {
+    "makeTemperament": "Mee ngọngọ agwa",
+    "copyToCustom": "Detuo gaa n'agwa nke gị",
+    "changeStep": "Gbanwee nzọụkwụ nke agwa nke gị",
+    "addStep": "Tinye nzọụkwụ n'agwa nke gị",
+    "removeStep": "Wepụ nzọụkwụ n'agwa nke gị",
+    "divideEqually": "Kewaa agwa nke gị ka ọ bụrụ nzọụkwụ nhata",
+    "changeOctave": "Gbanwee octave nke agwa nke gị",
+    "loadScala": "Bubata faịlụ .scl n'ime agwa nke gị",
+    "stackRatio": "Kwakọba oke n'agwa nke gị",
+    "newTemperament": "Mee agwa ọhụrụ",
+    "renameTemperament": "Gbanwee aha agwa",
+    "applyPreview": "Tinye mgbanwe ndị a nụrụ na mbụ"
+  },
+  "saveScala": "Chekwaa dị ka faịlụ .scl",
+  "equalDivision": "Nkewa nhata",
+  "fromStep": "Site na nzọụkwụ",
+  "toStep": "ruo nzọụkwụ",
+  "divisions": "Nkewa",
+  "divide": "Kewaa",
+  "octaveSpace": "Oghere octave",
+  "changeOctave": "Gbanwee octave",
+  "scalaProblems": {
+    "empty": "Faịlụ .scl ahụ tọgbọ chakoo: o nweghị nkọwa ma ọ bụ ọnụ ọgụgụ pitch.",
+    "badCount": "Faịlụ .scl ahụ enweghị ọnụ ọgụgụ pitch, site na 1 ruo 500, mgbe nkọwa ya gasịrị.",
+    "wrongCount": "Faịlụ .scl ahụ kwuru na o nwere pitch {expected}, mana o nwere {found}.",
+    "badPitch": "Faịlụ .scl ahụ nwere ahịrị na-abụghị pitch: “{line}”. Pitch bụ cents dị ka 701.955, ma ọ bụ oke dị ka 3/2.",
+    "notRising": "Pitch ọ bụla dị na faịlụ .scl ahụ ga-adị elu karịa nke bu ya ụzọ.",
+    "unreadable": "A pụghị ịgụ faịlụ ahụ.",
+    "badJson": "Enweghị ike ịgụ faịlụ .json ahụ: ọ chọrọ ọnụ ọgụgụ pitch na oke ha, site na 1 ruo octave.",
+    "wrongType": "Họrọ faịlụ .scl ma ọ bụ .json."
+  },
+  "toolDescription": "Gbanwee otu e si edozi ndetu",
+  "more": "Edinam ndị ọzọ",
+  "customHeading": "Gbanwee agwa nke gị",
+  "status": "{temperament}: nzọụkwụ {count} site na {base}, {hertz} Hz",
+  "made": "Emeela ngọngọ agwa. Wepu na-eweghachi ya.",
+  "importFile": "Bubata faịlụ .scl ma ọ bụ .json",
+  "saveJson": "Chekwaa dị ka faịlụ .json",
+  "moveStep": "Cents nzọụkwụ {number} na gburugburu",
+  "stackRatio": "Oke a na-emegharị",
+  "ratio": "Oke",
+  "times": "Ugboro",
+  "stack": "Megharịa",
+  "cancel": "Kagbuo",
+  "temperamentName": "Aha",
+  "nameRefused": "Enweghị ike iji aha ahụ: họrọ nke na-abụghị efu, nke a na-ejibeghị, na nke na-abụghị otu n'ime agwa ndị dị adị.",
+  "namedHeading": "Gbanwee {name}",
+  "newTemperament": {
+    "action": "Agwa ọhụrụ…",
+    "title": "Agwa ọhụrụ",
+    "confirm": "Mee"
+  },
+  "renameTemperament": {
+    "action": "Gbanwee aha…",
+    "title": "Gbanwee aha agwa",
+    "confirm": "Gbanwee aha"
+  },
+  "preview": {
+    "switch": "Nụrụ mgbanwe tupu itinye ha",
+    "notApplied": "Etinyebeghị ya",
+    "apply": "Tinye"
   }
 }

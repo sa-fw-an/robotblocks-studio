@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Egueru mba’epu",
+  "description": "Ombojere peteĩ archivo mba’epu, ko’ãicha archivo MIDI, ABC térã MusicXML, bloque ramo ombopúva peteĩchagua mba’epu.",
+  "import-music": {
+    "label": "egueru mba’epu",
+    "help": "Epoko embojuruja hag̃ua Egueru mba’epu. Eiporavo peteĩ archivo mba’epu: peteĩteĩ ipehẽ oiko rysýi Ñepyrũ ramo, ha opavave opu oñondive."
+  },
+  "chooseFile": "Eiporavo peteĩ archivo mba’epu",
+  "addParts": "Embojoapy proyecto-pe",
+  "noFile": "Eiporavo peteĩ archivo mba’epu ({types}). Peteĩteĩ purahéi pehẽ oiko ijehegua rysýi Ñepyrũ ramo, ha opavave opu oñondive.",
+  "fileRead": "Pe archivo oñemoñe’ẽma. Eiporavo umi pehẽ embojoapy hag̃ua.",
+  "added": "Umi pehẽ oñembojoapy rysýi Ñepyrũ ramo. Peteĩ ñembojevy oipe’a jeymba.",
+  "unknownType": "Egueru mba’epu ndaikatúi omoñe’ẽ upéichagua archivo.",
+  "notReadable": "Upe archivo ndaikatúi oñemoñe’ẽ.",
+  "noNotes": "Upe purahéi ndorekói nota.",
+  "manyBlocks": "Umi pehẽ poravopyre ojapo {count} bloque, {limit}-gui hetave. Peteĩ proyecto tuichaitéva ikatu imbegue, upévare ikatu embojoapy sa’ive pehẽ.",
+  "howItReads": "Nota MIDI oñemongu’e nota 1/16 hi’aguĩvévape, térã tresillo-pe. Mba’éichapa hatã peteĩteĩ nota, nota de adorno ha ambue adorno ojeheja okápe.",
+  "tune": "Purahéi",
+  "tuneNumber": "Purahéi {number}",
+  "parts": "Pehẽ-kuéra",
+  "add": "Embojoapy",
+  "part": "Pehẽ",
+  "instrument": "Tembiporu",
+  "notes": "Nota-kuéra",
+  "blocks": "Bloque-kuéra",
+  "drums": "Angu’atarara-kuéra",
+  "partNumber": "Pehẽ {number}",
+  "steps": {
+    "import": "Egueru peteĩ archivo mba’epu"
+  },
+  "toolLine": "Ombojere peteĩ archivo MIDI, ABC térã MusicXML bloque ramo",
+  "dropHere": "Emoĩ peteĩ archivo mba’epu ko’ápe",
+  "dropTypes": "{types}, térã emboguejy eiporavo hag̃ua peteĩ"
+}

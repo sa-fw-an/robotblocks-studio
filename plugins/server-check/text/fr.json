@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Vérification du serveur",
+  "description": "Demande au serveur partagé ce qu'il propose, pour que les extensions qui en ont besoin se désactivent et disent pourquoi.",
+  "whyOff": {
+    "noAddress": "Aucun serveur n'est choisi. Écris son adresse dans les Paramètres, sous Général.",
+    "noAnswer": "Le serveur ne répond pas. Vérifie qu'il est lancé et que son adresse dans les Paramètres est juste.",
+    "featureOff": "Le serveur répond, mais cette partie n'est pas configurée."
+  }
+}

@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Web sayfası",
+  "description": "Projeni, onu çalan tek bir web sayfası olarak kaydeder; düzenleyici ya da kurulum gerekmez. Böyle bir sayfayı tekrar proje olarak da açar.",
+  "label": "Onu çalan web sayfası (HTML)",
+  "notOurPage": "Bu web sayfasında proje yok. Bu uygulamanın Dışa aktar ile kaydettiği bir sayfayı aç."
+}

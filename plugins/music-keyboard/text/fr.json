@@ -1,5 +1,59 @@
 {
+  "title": "Clavier de musique",
+  "description": "Joue des notes sur les touches du piano, sur les touches de l'ordinateur ou sur un clavier MIDI, et enregistre-les dans des blocs note.",
   "music-keyboard": {
-    "label": "clavier de musique"
+    "label": "clavier de musique",
+    "help": "Clique pour ouvrir le Clavier de musique : joue des notes et enregistre-les dans des blocs note."
+  },
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "clear": "Effacer",
+  "makeBlocks": "Créer les blocs",
+  "octaveDown": "Octave plus bas",
+  "octaveUp": "Octave plus haut",
+  "tempo": "Tempo (battements par minute)",
+  "keys": "Touches du piano",
+  "otherKeys": "Touches de hertz et de tambour",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Notes enregistrées",
+  "rest": "silence",
+  "noteLength": "Durée de la note {number}",
+  "split": "Couper",
+  "splitNote": "Couper la note {number} en deux",
+  "delete": "Supprimer",
+  "deleteNote": "Supprimer la note {number}",
+  "hint": "Joue sur les touches pour enregistrer des notes. Les touches de l'ordinateur A à ; et W à P les jouent aussi.",
+  "midi": {
+    "ready": "Connecter le MIDI",
+    "connected": "MIDI connecté",
+    "unavailable": "Aucun clavier MIDI trouvé"
+  },
+  "steps": {
+    "makeNotes": "Créer des blocs note"
+  },
+  "toolDescription": "Joue des notes et garde-les en blocs",
+  "more": "Plus d'actions",
+  "octave": "Octave {octave}",
+  "playing": "Lecture des notes enregistrées",
+  "oneNote": "1 note enregistrée",
+  "notes": "Notes enregistrées : {count}",
+  "made": "Blocs note créés. Annuler les retire.",
+  "metronome": "Métronome",
+  "countIn": "L'enregistrement commence dans {count}",
+  "add": "Ajouter",
+  "addNoteAfter": "Ajouter une copie de la note {number} après elle",
+  "addKey": {
+    "title": "Ajouter une touche",
+    "kind": "Type de touche",
+    "kinds": {
+      "pitch": "Hauteur",
+      "hertz": "Hertz",
+      "drum": "Tambour"
+    },
+    "pitch": "Hauteur",
+    "octave": "Octave",
+    "hertz": "Hertz",
+    "drum": "Tambour",
+    "add": "Ajouter la touche"
   }
 }

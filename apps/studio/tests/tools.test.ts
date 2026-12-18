@@ -1,4 +1,5 @@
 import { makeToolStore } from '@rbs/app';
+import type { Change } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { makeTestPlugin, startTestBase } from './test-base';
 
@@ -6,7 +7,11 @@ test("a plugin's api.tools.open reaches the App's tool windows, and keeps reachi
   const sea = makeTestPlugin('sea', [], {});
   const store = makeToolStore();
   const base = await startTestBase(['logic', 'sea'], [sea], {
-    toolWindows: { openTool: store.open, showBlock: store.showBlock },
+    toolWindows: {
+      openTool: store.open,
+      showBlock: store.showBlock,
+      showPalette: store.showPalette,
+    },
   });
 
   base.kernel.apiFor('sea').tools.open('net', { openedFrom: 'b1' });
@@ -25,7 +30,11 @@ test("a plugin's api.tools.showBlock reaches the App, and keeps reaching it afte
   const shown: string[] = [];
   store.listenForShownBlocks((block) => shown.push(block));
   const base = await startTestBase(['logic', 'sea'], [sea], {
-    toolWindows: { openTool: store.open, showBlock: store.showBlock },
+    toolWindows: {
+      openTool: store.open,
+      showBlock: store.showBlock,
+      showPalette: store.showPalette,
+    },
   });
 
   base.kernel.apiFor('sea').tools.showBlock('b1');
@@ -35,13 +44,39 @@ test("a plugin's api.tools.showBlock reaches the App, and keeps reaching it afte
   expect(shown).toEqual(['b1', 'b2']);
 });
 
+test("a plugin's api.tools.showPalette reaches the App, and keeps reaching it after a rebuild", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const store = makeToolStore();
+  const shown: string[] = [];
+  store.listenForShownPalettes((palette) => shown.push(palette));
+  const base = await startTestBase(['logic', 'sea'], [sea], {
+    toolWindows: {
+      openTool: store.open,
+      showBlock: store.showBlock,
+      showPalette: store.showPalette,
+    },
+  });
+
+  base.kernel.apiFor('sea').tools.showPalette('logic.flow');
+  const rebuilt = await base.rebuild({ chosen: ['logic', 'sea'], presetSettings: {} });
+  rebuilt.kernel.apiFor('sea').tools.showPalette('logic.boxes');
+
+  expect(shown).toEqual(['logic.flow', 'logic.boxes']);
+});
+
 test("a plugin's api.tools.play reaches the App's Play, and keeps reaching it after a rebuild", async () => {
   const sea = makeTestPlugin('sea', [], {});
   const base = await startTestBase(['logic', 'sea'], [sea]);
   let presses = 0;
-  base.setPlayer(() => {
-    presses += 1;
-    return Promise.resolve(true);
+  base.setRunner({
+    play: () => {
+      presses += 1;
+      return Promise.resolve(true);
+    },
+    playProgram: () => Promise.resolve(true),
+    stop: () => undefined,
+    step: () => Promise.resolve(),
+    resume: () => undefined,
   });
 
   await base.kernel.apiFor('sea').tools.play();
@@ -49,6 +84,39 @@ test("a plugin's api.tools.play reaches the App's Play, and keeps reaching it af
   await rebuilt.kernel.apiFor('sea').tools.play();
 
   expect(presses).toBe(2);
+});
+
+test("a plugin's api.tools.playProject plays a throwaway copy, so the real project never changes", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const base = await startTestBase(['logic', 'sea'], [sea]);
+  const played: string[] = [];
+  base.setRunner({
+    play: () => Promise.resolve(true),
+    playProgram: (program, options) => {
+      const block = { name: 'logic.print' };
+      const stack = { top: 'x1', x: 0, y: 0 };
+      const changes: Change[] = [
+        { kind: 'addBlock', id: 'x1', block },
+        { kind: 'addStack', index: 0, stack },
+      ];
+      program.apply({ label: 'Add', source: 'run', changes, focus: [] });
+      played.push(
+        program.read().title,
+        ...Object.keys(program.read().blocks),
+        ...(options?.pauseAt ?? []),
+      );
+      return Promise.resolve(true);
+    },
+    stop: () => undefined,
+    step: () => Promise.resolve(),
+    resume: () => undefined,
+  });
+  const own = { ...base.program.read(), title: 'Own' };
+
+  await base.kernel.apiFor('sea').tools.playProject(own, { pauseAt: ['b1'] });
+
+  expect(played).toEqual(['Own', 'x1', 'b1']);
+  expect(base.program.read().blocks.x1).toBeUndefined();
 });
 
 test('on a page with no tool windows, api.tools.open says so instead of waiting for the base', async () => {

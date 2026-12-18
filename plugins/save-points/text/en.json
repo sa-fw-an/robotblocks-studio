@@ -27,5 +27,6 @@
   "restored": "Save point restored. Undo brings back what you had before.",
   "restoreStep": "Restore save point",
   "restoreFailed": "This save point can't be restored. Your project is as it was.",
-  "storageFailed": "The save points couldn't be written in this browser. Its storage may be full."
+  "storageFailed": "The save points couldn't be written in this browser. Its storage may be full.",
+  "toolLine": "Keep and bring back versions of your project"
 }

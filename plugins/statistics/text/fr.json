@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Statistiques",
+  "description": "Un graphique des blocs que ton projet utilise, et des nombres sur ce qu'il joue et dessine.",
+  "statistics": {
+    "label": "statistiques",
+    "help": "Clique pour ouvrir l'outil Statistiques : un graphique des blocs que ton projet utilise, et des nombres sur les notes, les tambours et les mouvements de tortue qu'il joue."
+  },
+  "refresh": "Actualiser",
+  "counted": "Statistiques mises à jour.",
+  "uses": "Ce que ton projet utilise",
+  "usesCaption": "Blocs de chaque extension",
+  "plugin": "Extension",
+  "blocks": "Blocs",
+  "noBlocks": "Pas encore de blocs. Ajoute des blocs pour les voir comptés ici.",
+  "played": "Ce qu'il a joué",
+  "counting": "Lecture du projet sans le son pour compter…",
+  "notes": "Notes jouées :",
+  "noNotes": "Aucune note jouée",
+  "lowest": "Note la plus grave :",
+  "highest": "Note la plus aiguë :",
+  "noteNames": "Noms de notes utilisés :",
+  "listSeparator": ",",
+  "triplets": "Notes en triolets :",
+  "quintuplets": "Notes en quintolets :",
+  "drumHits": "Coups de tambour :",
+  "noDrums": "Aucun coup de tambour",
+  "moved": "Déplacement des tortues :",
+  "drew": "Dessin des tortues :",
+  "steps": "Pas : {steps}",
+  "noMoves": "Aucun mouvement de tortue",
+  "runLength": "Durée :",
+  "seconds": "Secondes : {seconds}",
+  "endedWithError": "Un bloc a eu une erreur, alors une partie de ce que joue le projet manque peut-être ici.",
+  "endedAtTimeLimit": "Le projet joue pendant plus de {seconds} secondes, alors seul le début est compté.",
+  "endedAtBlockLimit": "Le projet lance trop de blocs pour finir, alors seul le début est compté.",
+  "toolLine": "Ce que ton projet utilise et joue",
+  "total": "Blocs dans le projet : {count}",
+  "rubric": {
+    "title": "Compétences utilisées",
+    "caption": "Combien de sortes de blocs de chaque domaine",
+    "areas": {
+      "rhythm": "Rythme",
+      "pitch": "Hauteur",
+      "tone": "Ton",
+      "mouse": "Souris",
+      "pen": "Crayon",
+      "number": "Nombre",
+      "flow": "Flux",
+      "action": "Action",
+      "sensors": "Capteurs",
+      "media": "Médias",
+      "mice": "Plusieurs souris"
+    }
+  }
+}

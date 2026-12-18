@@ -1,9 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { bodyOf, openApp, openFile, turnOnPlugins, workspace } from './app-page';
+import { openApp } from './app-page';
+import { turnOnPlugins } from './settings-page';
+import { openFile } from './open-project-page';
+import { workspace } from './workspace-page';
+import { bodyOf } from './pointer-page';
 import { listen, tapSoundOutput } from './sound-tap';
-import { showsDropdownArrow } from './tool-page';
+import { dropdownArrow } from './tool-page';
 
 const TIMBRE_BELL = readFileSync(new URL('../tests/projects/timbre-bell.json', import.meta.url));
 // The least the preview must reach at its loudest, so it is clearly playing.
@@ -42,7 +46,7 @@ test('the Timbre tool builds a timbre, one undo takes a change back, and Play pl
   await tapSoundOutput(page);
   const tool = await openBellTimbre(page);
 
-  await tool.getByRole('radio', { name: 'AM synth' }).check();
+  await tool.getByRole('button', { name: 'AM synth' }).click();
   await expect(block(page, /^AM synth/)).toBeVisible();
   await expect(block(page, /^FM synth/)).toHaveCount(0);
 
@@ -61,7 +65,7 @@ test('the Effects part adds an effect block inside the timbre, and Play plays th
   await tapSoundOutput(page);
   const tool = await openBellTimbre(page);
 
-  await tool.getByRole('radio', { name: 'Tremolo' }).check();
+  await tool.getByRole('button', { name: 'Tremolo' }).click();
   await expect(block(page, /^tremolo/)).toBeVisible();
   await expect(tool.getByRole('slider', { name: 'depth' })).toHaveValue('50');
 
@@ -72,5 +76,5 @@ test("the Timbre tool's dropdowns show the arrow every tool window shares", asyn
   const tool = await openBellTimbre(page);
   await tool.getByRole('button', { name: 'Add a filter' }).click();
 
-  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
+  await expect(dropdownArrow(tool)).toBeVisible();
 });

@@ -16,10 +16,11 @@ export function readJoinedSetting(
   sources: SettingSources,
 ): PlainValue {
   const [owner = ''] = fullName.split('.');
-  const fromPreset = settingValue(setting, sources.presetSettings[owner]?.[setting.name]);
-  const stored = storedValue(fullName, setting, sources.userValues, sources.project);
-  // settingValue gives the stored value back only when it fits the setting.
-  const isStoredFine = stored !== undefined && settingValue(setting, stored) === stored;
+  const { project } = sources;
+  const fromPreset = settingValue(setting, sources.presetSettings[owner]?.[setting.name], project);
+  const stored = storedValue(fullName, setting, sources.userValues, project);
+  // settingValue gives the stored value back only when it fits the setting, with the choices the project adds.
+  const isStoredFine = stored !== undefined && settingValue(setting, stored, project) === stored;
   return isStoredFine ? stored : fromPreset;
 }
 

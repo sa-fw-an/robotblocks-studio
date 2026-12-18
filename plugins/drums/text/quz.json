@@ -1,70 +1,118 @@
 {
+  "title": "Tankarkuna",
+  "description": "Notakunawan kuska waqaq tankarkuna, t’uqyay efectokunapas.",
   "palettes": {
     "drum": "Tankar"
   },
+  "templates": {
+    "set-drum": "tankarta takyachiy",
+    "note-drum": "tankaryuq nota",
+    "map-pitch-to-drum": "kunkata tankarman tupachiy"
+  },
+  "errors": {
+    "unknownDrum": "Mana kanchu '{name}' sutiyuq tankar, t’uqyay efecto utaq rakhaqaqaq."
+  },
+  "picker": {
+    "drums": "Tankarkuna",
+    "bells": "Kampanakuna",
+    "effects": "T’uqyay efectokuna",
+    "animals": "Uywakuna",
+    "families": "T’uqyaypa rikch’aynin",
+    "sounds": "T’uqyay"
+  },
   "sounds": {
-    "kick": "Hayt’ana wankar",
-    "snare": "wankar",
-    "tom": "tum tum",
+    "kick": "hayt’ana tankar",
+    "heavy-kick": "llasa hayt’ana tankar",
+    "snare": "redoblante",
+    "hard-snare": "sinchi redoblante",
+    "soft-snare": "llamp’u redoblante",
+    "snare-roll": "redoblante muyuy",
+    "tom": "tom tom",
+    "high-tom": "hanaq tom",
+    "mid-tom": "chawpi tom",
+    "low-tom": "uray tom",
     "floor-tom": "pampa tom",
-    "bass-drum": "tambor bajo",
-    "cup-drum": "qiru wankar",
-    "darbuka-drum": "wankar darbuka",
-    "taiko": "chakiyuq wankar",
-    "hi-hat": "hi sombrero",
-    "ride-bell": "puriq kampana/kalanka",
-    "cow-bell": "waka kampana/kalanka",
-    "triangle-bell": "kimsa k’uchu kampana/kalanka",
-    "finger-cymbals": "kastañuylas",
-    "chime": "campaneo",
+    "bass-drum": "hatun tankar",
+    "cup-drum": "qiru tankar",
+    "darbuka-drum": "darbuka tankar",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "closed-hi-hat": "wisq’asqa hi hat",
+    "open-hi-hat": "kichasqa hi hat",
+    "pedal-hi-hat": "chakiwan hi hat",
+    "ride-bell": "ride kampana",
+    "cow-bell": "waka kampana",
+    "high-cow-bell": "hanaq waka kampana",
+    "triangle-bell": "kimsa k’uchu kampana",
+    "finger-cymbals": "ruk’ana platillokuna",
+    "chime": "kampanilla",
     "gong": "gong",
     "clang": "raqhaqaqay",
-    "crash": "Takanakuy",
+    "crash": "platillo",
     "bottle": "wutilla",
-    "clap": "T’aklla",
+    "clap": "t’aqllay",
     "slap": "ch’aqllay",
     "splash": "ch’iqiy",
     "bubbles": "phullpu",
-    "raindrop": "unu sut’u",
-    "cat": "Misi",
+    "raindrop": "para sut’u",
+    "cat": "misi",
     "cricket": "ch’illiku",
-    "dog": "Allqu",
-    "duck": "Waswa"
+    "dog": "allqu",
+    "duck": "patu"
   },
   "play-drum": {
     "label": "tankar",
     "slots": {
       "drum": "tankar"
-    }
+    },
+    "help": "Huk tankarta waqachin. Huk nota ukhupiqa notapa unayninkama waqan; sapallanqa 1/4 nota hina waqan."
   },
   "set-drum": {
-    "label": "tankar takyachiy",
+    "label": "tankar churay",
     "slots": {
       "drum": "tankar"
-    }
+    },
+    "help": "Ukhupi sapa kunkam kay tankarta waqachin, kikin taki muyuchikwan."
   },
   "play-effect": {
-    "label": "t’uqyaq pantachiq",
+    "label": "t’uqyay efecto",
     "slots": {
-      "effect": "qatiynin"
-    }
+      "effect": "efecto"
+    },
+    "help": "Huk t’uqyay efectota waqachin. Huk nota ukhupiqa notapa unayninkama waqan; sapallanqa 1/4 nota hina waqan."
   },
   "play-noise": {
     "label": "rakhaqaqaq",
     "slots": {
       "noise": "rakhaqaqaq"
     },
+    "help": "Yuraq, rosa utaq ch’umpi rakhaqaqaqta waqachin. Huk nota ukhupiqa notapa unayninkama waqan; sapallanqa 1/4 nota hina waqan.",
     "options": {
-      "white-noise": "Yuraq rakhaqaqaq",
-      "pink-noise": "rosa chanraray",
-      "brown-noise": "ch’umpi chanraray"
+      "white-noise": "yuraq rakhaqaqaq",
+      "pink-noise": "rosa rakhaqaqaq",
+      "brown-noise": "ch’umpi rakhaqaqaq"
     }
   },
   "set-drum-volume": {
-    "label": "filar volumen del tambor",
+    "label": "tankarpa volumenninta churay",
     "slots": {
       "drum": "tankar",
       "volume": "volumen"
-    }
+    },
+    "help": "Kaymanta, kay tankarqa kay volumenwan waqan: 0 ch’in, 100 aswan sinchi. Huk tankarkunaqa notapa volumenninta waqaychanku."
+  },
+  "fixed-drum": {
+    "label": "tankar",
+    "slots": {
+      "value": "tankar"
+    },
+    "help": "Huk tankar utaq huk t’uqyay, hayt’ana tankar hina."
+  },
+  "map-pitch-to-drum": {
+    "label": "kunkata tankarman tupachiy",
+    "slots": {
+      "drum": "tankar"
+    },
+    "help": "Kaymanta, ukhupi sapa kunkam kay tankarta waqachin, maypipas, tawqa tukukunankama."
   }
 }

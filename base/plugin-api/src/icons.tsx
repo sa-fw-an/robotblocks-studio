@@ -35,6 +35,13 @@ const ICON_PATHS = {
   rollDown: 'M6 9l6 6 6-6',
   maximize: 'M5 5h14v14H5z',
   restore: 'M8 8h11v11H8zM5 16V5h11',
+  minimize: 'M6 12h12',
+  // The rail and side panel: open the side panel, and show every tool as a grid of tiles.
+  panelOpen: 'M3 4h18v16H3zM15 4v16M8 9l3 3-3 3',
+  toolGrid:
+    'M5 5h3v3H5zM10.5 5h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zM10.5 10.5h3v3h-3zM16 10.5h3v3h-3zM5 16h3v3H5zM10.5 16h3v3h-3zM16 16h3v3h-3z',
+  send: 'M21 3 10 14M21 3l-7 18-4-7-7-4z',
+  chat: 'M4 5h16v11H10l-5 4v-4H4z',
   // A tool names one of these as its icon; a name not here shows the plain tool icon.
   tool: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',
   grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
@@ -95,14 +102,28 @@ const ICON_PATHS = {
   help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
   copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
   duplicate: 'M9 9h11v11H9zM15 9V4H4v11h5M14.5 12v5M12 14.5h5',
+  branch:
+    'M6 8v8M18 8c0 5-12 3-12 8M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   paste: 'M9 3h6v3H9zM9 4.5H6V21h12V4.5h-3',
   trash: 'M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+  eraser: 'M11 20h9M4 15l9-9a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3l-8 8H8zM9 10l6 6',
+  wrapEdges: 'M3 4v16M21 4v16M13 12h5M15 9l3 3-3 3M6 12h3',
   plus: 'M12 5v14M5 12h14',
   minus: 'M5 12h14',
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  chevron: 'M7 10l5 5 5-5',
   tidy: 'M4 6h10M4 12h16M4 18h12',
   home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5',
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
+  // The project menu; New uses newFile.
+  save: 'M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7',
+  saveCopy: 'M4 3h10l3 3v6M4 3v18h8M7 3v5h6V3M18 15v6M15 18h6',
+  open: 'M3 6h6l2 2h8v3M3 6v13h15l3-8H6l-3 8',
+  examples:
+    'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+  export: 'M12 3v12M8 7l4-4 4 4M4 13v7h16v-7',
+  // The toolbar's Record a live video: a ring round a smaller ring, like a camera's record button.
+  record: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
 };
 
 /** Whether a name is one of the window's icons, like the icon a tool names. */

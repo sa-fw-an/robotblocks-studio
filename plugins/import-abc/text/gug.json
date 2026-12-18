@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Archivo ABC",
+  "description": "Omoneĩ Egueru mba’epu omoñe’ẽ hag̃ua archivo kuatia mba’epu ABC (.abc), peteĩteĩ purahéi aranduka purahéi reheguágui ijehegui.",
+  "noTune": "Upe archivo ndorekói purahéi ABC. Peteĩteĩ purahéi oñepyrũ peteĩ línea ko’ãicha X:1 reheve.",
+  "tooLong": "Upe mba’epu opúta ipukuiterei: iñembohasa jey térã ijupi D.C. ha D.S. ojere hetaiterei jey. Ikatu pe archivo oñembyai."
+}

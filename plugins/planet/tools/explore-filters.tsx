@@ -1,0 +1,106 @@
+import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import { Icon } from '@rbs/plugin-api';
+import { listTags, ORDERS } from '../explore-calls';
+import type { ListQuery } from '../explore-calls';
+import type { TagChoice } from '../read-projects';
+import type { Planet } from './use-planet';
+
+type FiltersProps = { planet: Planet; query: ListQuery; search: (query: ListQuery) => void };
+
+type Chip = { value: string; words: string };
+
+// The tags Planet shows first, as the server picks them. Explore works with none, so a failure shows none.
+function useShownTags(planet: Planet): TagChoice[] {
+  const [tags, setTags] = useState<TagChoice[]>([]);
+  useEffect(() => {
+    let isShown = true;
+    void listTags(planet.server).then((answer) => {
+      if (isShown && answer.isOk) setTags(answer.value.filter((tag) => tag.isShownFirst));
+    });
+    return () => {
+      isShown = false;
+    };
+  }, [planet.server]);
+  return tags;
+}
+
+type ChipsProps = { label: string; chips: Chip[]; chosen: string; choose: (value: string) => void };
+
+/** A row of chips to pick one of; the chosen one is pressed, with a soft accent fill. */
+function Chips({ label, chips, chosen, choose }: ChipsProps): ReactNode {
+  return (
+    <div className="planet-chips" role="group" aria-label={label}>
+      {chips.map((chip) => (
+        <button
+          key={chip.value}
+          type="button"
+          aria-pressed={chip.value === chosen}
+          onClick={() => {
+            choose(chip.value);
+          }}
+        >
+          {chip.words}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// A search finds the best matches first, so while one shows, it says so instead of the tags and order.
+function SearchNote({ planet, query, search }: FiltersProps): ReactNode {
+  const find = (key: string) => planet.api.text.find(`find.${key}`);
+  return (
+    <div className="planet-filters">
+      <p className="planet-search-note">{find('searching').replace('{words}', query.text)}</p>
+      <button
+        type="button"
+        className="planet-button is-quiet"
+        onClick={() => {
+          search({ ...query, text: '', page: 1 });
+        }}
+      >
+        <Icon name="close" />
+        {find('clearSearch')}
+      </button>
+    </div>
+  );
+}
+
+/** Explore's filters: the tags Planet shows first, and the order. Each chip searches at once. */
+export function ExploreFilters(props: FiltersProps): ReactNode {
+  const { planet, query, search } = props;
+  const find = (key: string) => planet.api.text.find(`find.${key}`);
+  const tags = useShownTags(planet);
+  if (query.text.trim() !== '') return <SearchNote {...props} />;
+  const tagChips = [
+    { value: '', words: find('allTags') },
+    ...tags.map((tag) => ({ value: tag.name, words: tag.words })),
+  ];
+  const orderChips = ORDERS.map((order) => ({ value: order, words: find(order) }));
+  return (
+    <div className="planet-filters">
+      <Chips
+        label={find('tagsLabel')}
+        chips={tagChips}
+        chosen={query.tag}
+        choose={(tag) => {
+          search({ ...query, tag, page: 1 });
+        }}
+      />
+      <span className="planet-grow" />
+      <span className="planet-label" aria-hidden="true">
+        {find('sort')}
+      </span>
+      <Chips
+        label={find('sort')}
+        chips={orderChips}
+        chosen={query.order}
+        choose={(order) => {
+          const found = ORDERS.find((each) => each === order);
+          if (found !== undefined) search({ ...query, order: found, page: 1 });
+        }}
+      />
+    </div>
+  );
+}

@@ -1,12 +1,30 @@
 {
+  "title": "Ses",
+  "description": "Programla aynı zamanda, tam zamanında çalınan enstrümanlar ve synth'ler.",
+  "hint": "Ses",
+  "hints": {
+    "loading": "Sesler yükleniyor…",
+    "tapToTurnOn": "Sesi açmak için dokun",
+    "pausedByDevice": "Ses duraklatıldı. Yeniden açmak için dokun."
+  },
   "picker": {
     "label": "Enstrüman",
+    "families": "Enstrüman türü",
     "instruments": "Enstrüman"
+  },
+  "families": {
+    "keys": "tuşlular",
+    "bowed": "yaylı çalgılar",
+    "plucked": "telli çalgılar",
+    "wind": "üflemeliler",
+    "percussion": "vurmalılar",
+    "electronic": "elektronik",
+    "more": "diğer"
   },
   "instruments": {
     "electronic-synth": "elektronik synth",
     "piano": "piyano",
-    "harmonium": "uyum",
+    "harmonium": "armonyum",
     "celeste": "celeste",
     "violin": "keman",
     "viola": "viyola",
@@ -23,7 +41,7 @@
     "dulcimer": "santur",
     "flute": "flüt",
     "clarinet": "klarnet",
-    "saxophone": "saksafon",
+    "saxophone": "saksofon",
     "oboe": "obua",
     "bassoon": "fagot",
     "trumpet": "trompet",
@@ -35,8 +53,8 @@
     "square": "kare",
     "triangle": "üçgen",
     "sawtooth": "testere dişi",
-    "am": "am synth",
-    "fm": "fm synth",
+    "am": "AM synth",
+    "fm": "FM synth",
     "duo": "duo synth"
   }
 }

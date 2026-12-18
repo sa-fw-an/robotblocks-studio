@@ -1,149 +1,112 @@
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
-import type { History, Version } from '../planet-answers';
-import { fetchHistory } from '../planet-calls';
 import type { MyProject } from '../planet-memory';
-import { ActionButtons } from './action-buttons';
-import type { Action } from './action-buttons';
-import { EmptyState } from './empty-state';
-import { sayWhen } from './relative-time';
-import { Sheet } from './sheet';
+import { idOf } from './moments';
+import type { Moment } from './moments';
+import { MomentRow } from './moment-row';
+import { Offers } from './offers';
+import type { Dialog } from './planet-dialogs';
+import { TravelActions } from './travel-actions';
+import { useMoments } from './use-moments';
+import type { LoadedMoments } from './use-moments';
 import type { Planet } from './use-planet';
+import { roomLeft } from './version-tasks';
 
-type TimeTravelProps = {
+// Drawing a picture runs the project, so only the newest few moments get one.
+const MOST_PICTURES = 6;
+
+type TravelProps = { planet: Planet; target: MyProject; ask: (dialog: Dialog) => void };
+
+/** The moment the open project is at: the one gone back to, or else the newest on Planet. */
+function findHere(target: MyProject, moments: readonly Moment[]): Moment | null {
+  if (target.here !== null) return moments.find((moment) => idOf(moment) === target.here) ?? null;
+  return moments.find((moment) => moment.kind === 'version') ?? null;
+}
+
+function WaitingNote({ planet, moments }: { planet: Planet; moments: readonly Moment[] }) {
+  const waiting = moments.filter((moment) => moment.kind === 'draft').length;
+  if (waiting === 0) return null;
+  const words = planet.api.text
+    .find('travel.waitingNote')
+    .replace('{count}', String(waiting))
+    .replace('{room}', String(roomLeft(waiting)));
+  return <p className="planet-note">{words}</p>;
+}
+
+// What Time travel says above the path: when it shows only what was kept here, what waits, or that there is none.
+function MomentNotes(props: {
   planet: Planet;
   target: MyProject;
-  close: () => void;
-  // Go back asks first when the project has changes not saved as a moment.
-  askToGoBack: (version: Version) => void;
-};
-
-type Loaded =
-  { kind: 'loading' } | { kind: 'failed'; problem: string } | { kind: 'loaded'; history: History };
-
-function useHistory(planet: Planet, id: string): Loaded {
-  const [loaded, setLoaded] = useState<Loaded>({ kind: 'loading' });
-  useEffect(() => {
-    let isShown = true;
-    void fetchHistory(planet.server, id).then((answer) => {
-      if (!isShown) return;
-      setLoaded(
-        answer.isOk
-          ? { kind: 'loaded', history: answer.value }
-          : { kind: 'failed', problem: answer.problem },
-      );
-    });
-    return () => {
-      isShown = false;
-    };
-  }, [planet.server, id]);
-  return loaded;
-}
-
-type MomentProps = TimeTravelProps & { version: Version; isNewest: boolean };
-
-// Open opens the version as a file; Go back asks first when the project has changes.
-function momentActions({ planet, target, version, askToGoBack }: MomentProps): Action[] {
-  const find = (key: string) => planet.api.text.find(`history.${key}`);
-  const number = String(version.number);
-  const open = () => {
-    planet.openVersion(target, version.number);
-  };
-  const goBack = () => {
-    askToGoBack(version);
-  };
-  return [
-    {
-      words: find('open'),
-      look: 'is-small',
-      label: find('openLabel').replace('{number}', number),
-      act: open,
-    },
-    {
-      words: find('goBack'),
-      look: 'is-small is-soft',
-      icon: 'undo',
-      label: find('goBackLabel').replace('{number}', number),
-      act: goBack,
-    },
-  ];
-}
-
-// The first version has no message: it is where the project started.
-function Moment(props: MomentProps): ReactNode {
-  const { planet, version, isNewest } = props;
-  const find = (key: string) => planet.api.text.find(`history.${key}`);
-  const number = String(version.number);
-  const message = version.message === '' ? find('start') : version.message;
-  const actions = momentActions(props);
+  loaded: Extract<LoadedMoments, { kind: 'loaded' }>;
+}): ReactNode {
+  const { planet, target, loaded } = props;
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
   return (
-    <li className={isNewest ? 'planet-moment is-newest' : 'planet-moment'}>
-      <span className="planet-moment-dot" aria-hidden="true" />
-      <div className="planet-moment-card">
-        <div className="planet-moment-head">
-          <h3>{message}</h3>
-          {isNewest && <span className="planet-badge">{find('newest')}</span>}
-        </div>
-        <p className="planet-moment-meta">
-          <span>{find('version').replace('{number}', number)}</span>
-          <span>{sayWhen(planet.api, version.created)}</span>
-        </p>
-        <ActionButtons
-          className="planet-moment-actions"
-          label={message}
-          actions={actions}
-          isBusy={planet.isBusy}
-        />
-      </div>
-    </li>
+    <>
+      {loaded.isKeptHere && target.ownerKey !== null && (
+        <p className="planet-note">{find('failed')}</p>
+      )}
+      <WaitingNote planet={planet} moments={loaded.moments} />
+      {loaded.moments.length === 0 && <p className="planet-quiet">{find('empty')}</p>}
+    </>
   );
 }
 
-function Moments(props: TimeTravelProps & { loaded: Loaded }): ReactNode {
-  const { planet, loaded } = props;
-  const find = (key: string) => planet.api.text.find(key);
+function MomentList({ planet, target, ask }: TravelProps): ReactNode {
+  const loaded = useMoments(planet, target);
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
   if (loaded.kind === 'loading')
     return (
       <p className="planet-quiet" role="status">
-        {find('history.loading')}
+        {find('loading')}
       </p>
     );
-  if (loaded.kind === 'failed')
-    return <EmptyState icon="alert" title={find('history.failed')} text={find(loaded.problem)} />;
-  const { project, versions } = loaded.history;
+  const { moments } = loaded;
+  const isOpenHere = target.project === planet.api.program.read().id;
+  const here = isOpenHere ? findHere(target, moments) : null;
   return (
     <>
-      {project.remixedFromTitle !== null && (
-        <p className="planet-remixed">
-          <Icon name="loop" />
-          {find('card.remixedFrom').replace('{title}', project.remixedFromTitle)}
-        </p>
-      )}
+      <MomentNotes planet={planet} target={target} loaded={loaded} />
       <ol className="planet-path">
-        {versions.map((version, index) => (
-          <Moment key={version.number} {...props} version={version} isNewest={index === 0} />
+        {moments.map((moment, index) => (
+          <MomentRow
+            key={idOf(moment)}
+            planet={planet}
+            target={target}
+            moment={moment}
+            place={{
+              isHere: moment === here,
+              isNewest: index === 0,
+              isOpenHere,
+              hasPicture: index < MOST_PICTURES,
+            }}
+            ask={ask}
+          />
         ))}
       </ol>
     </>
   );
 }
 
-/** Time travel: every saved version of a project of mine, newest first, drawn as a path, to open or go back to. */
-export function TimeTravel(props: TimeTravelProps): ReactNode {
-  const { planet, target } = props;
-  const loaded = useHistory(planet, target.id);
+/** Time travel for one project of mine: every saved moment, newest first, drawn as a path, with what it can do. */
+export function TimeTravel({ planet, target, ask }: TravelProps): ReactNode {
+  const find = (key: string) => planet.api.text.find(key);
   return (
-    <Sheet
-      title={planet.api.text.find('history.title')}
-      subtitle={target.title}
-      closeLabel={planet.api.text.find('history.close')}
-      close={props.close}
-      place="end"
-    >
-      <div className="planet-sheet-body">
-        <Moments {...props} loaded={loaded} />
+    <aside className="planet-travel" aria-label={find('travel.title')}>
+      <div className="planet-travel-head">
+        <Icon name="layers" />
+        <h3>{find('travel.title')}</h3>
       </div>
-    </Sheet>
+      <p className="planet-quiet">{find('travel.intro').replace('{title}', target.title)}</p>
+      {target.remixedFrom !== null && (
+        <p className="planet-remixed">
+          <Icon name="loop" />
+          {find('card.remixedFrom').replace('{title}', target.remixedFrom.title)}
+        </p>
+      )}
+      <TravelActions planet={planet} target={target} ask={ask} />
+      <MomentList planet={planet} target={target} ask={ask} />
+      {target.ownerKey !== null && <Offers planet={planet} target={target} />}
+    </aside>
   );
 }

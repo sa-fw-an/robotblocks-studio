@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Export MusicXML",
+  "description": "Enregistre la musique que joue un projet en MusicXML, que les logiciels de notation comme MuseScore ouvrent comme partition.",
+  "label": "Partition MusicXML",
+  "save-musicxml": {
+    "label": "enregistrer en MusicXML",
+    "slots": {
+      "file": "fichier"
+    },
+    "help": "Enregistre en fichier MusicXML la musique que cette exécution a jouée jusqu'ici."
+  }
+}

@@ -119,5 +119,7 @@
     "tuplet": "Tuplet…",
     "tupletCounts": "Tuplet of how many notes",
     "tupletOf": "Tuplet of {count} notes"
-  }
+  },
+  "toolLine": "See the notes as sheet music while they play",
+  "play": "Play"
 }

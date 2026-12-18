@@ -33,8 +33,8 @@ function findEnglish(fullKey: string): string {
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 // Shows the tool with a stand-in scope that counts how often the waves are read. These threads have sounded.
-async function showOscilloscope(threads: number[] = [1]) {
-  const reads = { count: 0 };
+async function showOscilloscope(threads: number[] = [1], hasStart = true) {
+  const reads = { count: 0, plays: 0 };
   const scope = {
     readWaves: () => {
       reads.count += 1;
@@ -43,6 +43,13 @@ async function showOscilloscope(threads: number[] = [1]) {
   };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools = {
+    ...base.tools,
+    play: () => {
+      reads.plays += 1;
+      return Promise.resolve(hasStart);
+    },
+  };
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
@@ -140,4 +147,22 @@ test('paused, the tool draws the waves once on each zoom, reading the theme colo
   waitFrames();
 
   expect(readStyle).toHaveBeenCalledTimes(1);
+});
+
+test('Play comes first and plays the project, as the main Play button does', async () => {
+  const reads = await showOscilloscope();
+
+  const play = screen.getByRole('button', { name: 'Play' });
+  fireEvent.click(play);
+
+  expect(screen.getAllByRole('button')[0]).toBe(play);
+  expect(reads.plays).toBe(1);
+});
+
+test('when nothing starts on Play, the status line says what to add', async () => {
+  await showOscilloscope([], false);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  expect(await screen.findByText(/Nothing starts on Play yet/)).toBeTruthy();
 });

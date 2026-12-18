@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML ファイル",
+  "description": "「音楽を読みこむ」で MusicXML の楽ふファイル（.musicxml、.xml、圧縮した .mxl）を読めるようにします。",
+  "notXml": "そのファイルは MusicXML ファイルではありません：XML ではないか、こわれています。",
+  "notMusicXml": "その XML ファイルは MusicXML の楽ふではありません。",
+  "brokenMxl": "その圧縮した MusicXML ファイル（.mxl）はこわれているか、楽ふが入っていません。",
+  "tooLong": "その音楽は長すぎます：くり返しや D.C.、D.S. のジャンプが何度も回りすぎます。ファイルがこわれているかもしれません。"
+}

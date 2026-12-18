@@ -1,6 +1,63 @@
 {
-  "title": "Medios de comunicación rehegua",
+  "title": "Medio",
+  "description": "Ta’ãnga, haipyre ha pu: ehechauka ñehechaukahápe, emonde karumbépe peteĩ ta’ãnga, ha emoñe’ẽ ñe’ẽ hatãme.",
   "palettes": {
-    "media": "Medios de comunicación rehegua"
+    "media": "Medio"
+  },
+  "add-file": {
+    "label": "Embojoapy peteĩ ta’ãnga, pu térã archivo mba’ekuaarã…",
+    "step": "Embojoapy peteĩ archivo",
+    "added": "Oñembojoapy. Eiporavo peteĩ bloque oguerekóva tenda archivo-pe g̃uarã.",
+    "refused": "Upe archivo ndaikatúi oñembojoapy. Eipuru peteĩ ta’ãnga, pu térã archivo JSON térã haipyre 20 MB térã sa’ive."
+  },
+  "errors": {
+    "missingFile": "Ko navegador ndorekói upe archivo. Embojoapy jey Embojoapy peteĩ ta’ãnga, pu térã archivo mba’ekuaarã reheve.",
+    "notAPicture": "Upéva ndaha’éi ta’ãnga. Emoinge peteĩ bloque ta’ãnga.",
+    "noSound": "Emyendy plugin Pu embopu hag̃ua archivo pu."
+  },
+  "image": {
+    "label": "ta’ãnga",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Peteĩ ta’ãnga oñembojoapýva proyecto-pe, bloque ehechauka ha avatar g̃uarã. Archivo poravopyre’ỹre, ndaha’éi ta’ãnga."
+  },
+  "show": {
+    "label": "ehechauka",
+    "slots": {
+      "size": "tuichakue",
+      "what": "mba’e"
+    },
+    "help": "Ohechauka peteĩ ta’ãnga térã haipyre karumbe rendápe. Ta’ãnga ipe tuichakue pykue; haipyre ijyvate tuichakue pykue."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "tuichakue",
+      "picture": "ta’ãnga"
+    },
+    "help": "Omonde karumbépe peteĩ ta’ãnga, ipe tuichakue pykue. Ta’ãnga’ỹre, karumbe oñongatu ijehegua ta’ãngarupi."
+  },
+  "clear-media": {
+    "label": "embogue medio",
+    "help": "Oipe’a umi ta’ãnga ko karumbe ohechauka va’ekue. Haipyre ojehechaukáva opyta bloque emopotĩ peve."
+  },
+  "speak": {
+    "label": "ñe’ẽ",
+    "slots": {
+      "text": "haipyre"
+    },
+    "help": "Omoñe’ẽ haipyre hatãme navegador ñe’ẽ ijeheguáva reheve."
+  },
+  "play-sound-file": {
+    "label": "embopu archivo pu",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Ombopu peteĩ pu oñembojoapýva proyecto-pe, mba’epu ndive peteĩ jave."
+  },
+  "stop-sound-file": {
+    "label": "ejoko archivo pu",
+    "help": "Ojoko opaite archivo pu opúva ko’ág̃a, oimeraẽ karumbe omoñepyrũ ramo jepe."
   }
 }

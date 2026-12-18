@@ -42,22 +42,25 @@ A slot holding a plugged block reads as its default: designs are read from the p
 
 ## The Timbre tool
 
-Opened by clicking a `timbre` block, or from Settings › Project › Tools… (then it edits the first
-`timbre` block, or offers to add one). It shows the synth (a choice of four, plus that synth's own
-settings), the envelope, the effects, the filters and the partials, and a Play button that plays
-sol on the instrument. Every change is one edit step with `source: 'tool'`, so one undo takes it back.
+Opened by clicking a `timbre` block, or from the tools list (then it edits the first
+`timbre` block, or offers to add one). It follows the tool recipe: **Play** (sol on the instrument) on
+top, the parts in two columns that become one in a narrow window, and a status line that names
+the instrument to use with `set instrument`. Right after **Add a timbre block** it says the block
+is made and that Undo takes it back, until the next change. The parts are the synth (four chips, plus that
+synth's own settings), the envelope (with a small drawing of its shape), the effects, the
+filters and the partials. Every change is one edit step with `source: 'tool'`, so one undo takes it back.
 Sliders change the project once, when the drag or key press ends. A setting whose block is
 missing adds the block at the end of the timbre; choosing another synth swaps the synth block
 that counts.
 
-The Effects part offers tremolo, vibrato, chorus, phaser and distortion. Picking one the timbre
+The Effects part offers tremolo, vibrato, chorus, phaser and distortion as chips. Picking one the timbre
 doesn't have adds its block, with these starting numbers (tremolo 10 and 50, vibrato 5 and 1/16, chorus 2, 4 and 70, phaser 5, 3 and 100,
 distortion 40). Its sliders then change that block, and each change plays the preview, G4.
 Remove takes the block out.
 
 ## Needs
 
-- `tools`: the Tools palette for the `timbre` block.
+- `tools`: the Tool blocks palette for the `timbre` block.
 - `music`: the Tone palette for the synth-design blocks, and `set instrument`.
 - `sound`: plays the designed instruments.
 

@@ -1,6 +1,28 @@
 {
+  "title": "Palco",
+  "description": "L'area di disegno, il suo sfondo, le griglie e i colori.",
+  "picture": "L'immagine del palco",
+  "buttons": {
+    "grid": "Griglia",
+    "clear": "Pulisci il palco",
+    "clearTitle": "Pulire il palco?",
+    "clearWords": "Cancella il disegno, toglie tutto dal palco e nasconde la griglia. I tuoi blocchi restano come sono.",
+    "clearStops": "Prima il programma si ferma.",
+    "clearConfirm": "Pulisci",
+    "cancel": "Annulla"
+  },
+  "palettes": {
+    "stage": "Palco"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Tieni il disegno quando Suona riparte",
+      "help": "Se è attivo, Avvia disegna sopra quello che c’è già sul palco invece di ripartire da zero."
+    },
     "background": {
+      "label": "Sfondo predefinito",
+      "help": "Il colore del palco prima che un blocco ne scelga un altro.",
+      "look": "Segui l'aspetto dell'app",
       "white": "Bianco",
       "grey": "Grigio",
       "black": "Nero",
@@ -14,8 +36,11 @@
   },
   "picker": {
     "label": "Colore",
-    "shade": "ombreggiatura",
+    "hue": "tinta",
+    "shade": "sfumatura",
     "grey": "grigio",
+    "swatch": "Il colore che hai scelto",
+    "namedColors": "Colori con nome",
     "colors": {
       "red": "rosso",
       "orange": "arancio",
@@ -25,39 +50,73 @@
       "purple": "viola"
     }
   },
+  "errors": {
+    "notAColor": "Quello non è un colore. Usa un numero per una tinta, o un testo come #ff0000.",
+    "noSuchGrid": "Non c'è nessuna griglia chiamata '{grid}'."
+  },
   "set-background": {
     "label": "sfondo",
     "slots": {
       "color": "colore"
-    }
+    },
+    "help": "Riempie di un colore il palco dietro il disegno."
   },
   "show-grid": {
+    "label": "mostra griglia",
     "slots": {
-      "grid": "Griglia"
+      "grid": "griglia"
     },
+    "help": "Mostra una griglia dietro il disegno, per aiutarti a posizionare le cose. Scegli nessuno per nasconderla.",
     "options": {
       "none": "nessuno",
       "cartesian": "Cartesiano",
-      "polar": "polare"
+      "polar": "polare",
+      "cartesian-polar": "Cartesiano e polare"
     }
   },
   "scroll": {
-    "label": "scorrere xy",
+    "label": "scorri xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Sposta la vista sul palco di x e y, così vedi un'altra parte del disegno."
   },
   "left": {
-    "label": "sinistra"
+    "label": "sinistra",
+    "help": "La x del bordo sinistro del palco."
   },
   "right": {
-    "label": "destra"
+    "label": "destra",
+    "help": "La x del bordo destro del palco."
+  },
+  "top": {
+    "label": "alto",
+    "help": "La y del bordo in alto del palco."
+  },
+  "bottom": {
+    "label": "basso",
+    "help": "La y del bordo in basso del palco."
   },
   "width": {
-    "label": "larghezza"
+    "label": "larghezza",
+    "help": "Quanto è largo il palco, dal bordo sinistro al bordo destro."
   },
   "height": {
-    "label": "altezza"
+    "label": "altezza",
+    "help": "Quanto è alto il palco, dal bordo in basso al bordo in alto."
+  },
+  "fixed-color": {
+    "label": "colore",
+    "slots": {
+      "value": "colore"
+    },
+    "help": "Un colore. Mettilo in uno spazio che accetta un colore."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Pulisci il palco, dopo aver chiesto"
+    }
   }
 }

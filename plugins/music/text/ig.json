@@ -1,5 +1,7 @@
 {
   "title": "Egwu",
+  "description": "Ndetu, izu ike, pitch, nwa oge, mita, ntughe, ngwa egwu na olu.",
+  "staffs": "Staff",
   "palettes": {
     "rhythm": "Rhythm",
     "meter": "Mita",
@@ -9,18 +11,101 @@
     "ornament": "Ihe ịchọ mma",
     "volume": "Olu"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "ndetu",
+    "rest": "zuru ike",
+    "note-g4": "ndetu nwere G4",
+    "note-hertz": "ndetu nwere hertz 392",
+    "note-pitch-number": "ndetu nwere nọmba pitch 7",
+    "note-step": "ndetu otu nzọụkwụ elu",
+    "note-nth-modal-pitch": "ndetu nwere nth modal pitch",
+    "note-scale-degree": "ndetu nwere ogo usoro ụda 5",
+    "note-seconds": "ndetu na sekọnd",
+    "whole-note": "ndetu zuru oke",
+    "half-note": "ọkara ndetu",
+    "quarter-note": "otu ụzọ n'ụzọ anọ ndetu",
+    "eighth-note": "otu ụzọ n'ụzọ asatọ ndetu",
+    "sixteenth-note": "ndetu 1/16",
+    "thirty-second-note": "ndetu 1/32",
+    "sixty-fourth-note": "ndetu 1/64",
+    "tuplet": "tuplet",
+    "quintuplet": "ise n'otu",
+    "septuplet": "asaa n'otu",
+    "pitch-g4": "pitch G4",
+    "accidental": "akara mgbanwe",
+    "flat": "flaati",
+    "sharp": "nkọ",
+    "pitch-as": "ngbanwe pitch",
+    "midi": "MIDI",
+    "octave": "octave",
+    "unison": "otu ụda",
+    "second": "nke abụọ",
+    "third": "nke atọ",
+    "fourth": "nke anọ",
+    "fifth": "nke ise",
+    "sixth": "nke isii",
+    "seventh": "nke asaa",
+    "down-third": "nke atọ ala",
+    "down-sixth": "nke isii ala",
+    "define-mode": "kọwaa ọnọdụ"
+  },
+  "errors": {
+    "notNoteValue": "Uru ndetu kwesịrị ịbụ nọmba, dị ka 1/4, mana ọ nwetara '{value}'.",
+    "noteValueNotPositive": "Ogologo ndetu ga-akarịrị 0.",
+    "swingTooLong": "Ọnụ swing ga-adị obere karịa uru ndetu ọ na-efegharị, ma ọ bụghị ya ndetu nke abụọ n'ụzọ abụọ ọ bụla agaghị enwe ogologo fọdụrụ.",
+    "notPitch": "'{value}' abụghị pitch. Nwaa aha na octave, dị ka sol 4 ma ọ bụ G4.",
+    "notInstrument": "'{value}' abụghị ngwa egwu.",
+    "noAction": "Enweghị edinam a na-akpọ '{name}'.",
+    "notTemperament": "'{value}' abụghị agwa ngọngọ a nwere ike iji. Nke gị chọrọ oke dị ka 1/1 9/8 5/4 n'ntọala agwa nke gị.",
+    "notChoice": "'{value}' abụghị otu n'ime nhọrọ ngọngọ a.",
+    "needsStage": "Ngọngọ a chọrọ ngwa mgbakwunye Ogbo. Gbanye ya na Ntọala."
+  },
   "settings": {
     "tempo": {
-      "label": "Nwa oge"
+      "label": "Nwa oge",
+      "help": "Ọkara ọkara ụda kwa nkeji nke egwu na-akpọ, ruo mgbe ngọngọ setịpụrụ nwa oge ọzọ."
     },
     "meter": {
-      "label": "Mita"
+      "label": "Mita",
+      "help": "Iti ole na-eme otu ogwe, na ndetu nke na-enweta otu iti.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Ntughe"
+      "label": "Ntughe",
+      "help": "Ntughe egwu na-amalite na ya.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "Ọnọdụ",
+      "help": "Usoro ụda egwu na-amalite na ya.",
       "major": "isi",
       "minor": "obere",
       "dorian": "dorian",
@@ -33,17 +118,17 @@
       "harmonic-major": "harmonic isi",
       "natural-minor": "eke obere",
       "harmonic-minor": "harmonic obere",
-      "melodic-minor": "obere egwu egwu",
+      "melodic-minor": "melodic obere",
       "jazz-minor": "obere jazz",
       "arabic": "arabic",
       "byzantine": "byzantine",
       "enigmatic": "enigmatic",
-      "ethiopian": "onye ethiopia",
+      "ethiopian": "Etiopia",
       "geez": "geez",
       "hindu": "Hindu",
-      "hungarian": "onye Hungary",
-      "maqam": "mara",
-      "romanian-minor": "nwa obere Romania",
+      "hungarian": "Hungary",
+      "maqam": "maqam",
+      "romanian-minor": "obere Romania",
       "spanish-gypsy": "Spanish gypsy",
       "octatonic": "octatonic",
       "spanish": "Spanish",
@@ -53,150 +138,279 @@
       "chromatic": "chromatic",
       "minor-blues": "obere blues",
       "major-blues": "isi blues",
-      "whole-tone": "dum ụda",
+      "whole-tone": "ụda zuru oke",
       "augmented": "agbakwunyere",
       "prometheus": "prometheus",
       "minor-pentatonic": "obere pentatonic",
       "major-pentatonic": "isi pentatonic",
+      "alt-pentatonic": "pentatonic ọzọ",
       "chinese": "Chinese",
-      "egyptian": "onye Ijipt",
+      "egyptian": "Ijipt",
       "hirajoshi": "hirajoshi",
-      "in": "n'ime",
-      "minyo": "lụrụ di na nwunye",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "omenala"
+      "custom": "nke gị"
     },
     "instrument": {
-      "label": "Ngwa"
+      "label": "Ngwa egwu",
+      "help": "Ngwa egwu ndetu na-eji akpọ, ruo mgbe ngọngọ ga-ahọrọ nke ọzọ."
+    },
+    "pitch-names": {
+      "label": "Aha pitch",
+      "help": "Gosi pitch dị ka solfège (do, re, mi), mkpụrụedemede (C, D, E) ma ọ bụ aha East Indian (sa, re, ga).",
+      "solfege": "Solfège",
+      "letters": "Mkpụrụedemede",
+      "east-indian": "East Indian (sa, re, ga)"
+    },
+    "a4": {
+      "label": "Ndozi ụda A4",
+      "help": "Hertz ole ka A dị n'elu C etiti bụ."
     },
     "movable-do": {
-      "label": "Mbughari Do"
+      "label": "Do na-agagharị",
+      "help": "Mgbe ọ gbanyere, do bụ ndetu mbụ nke ntughe. Mgbe ọ gbanyụrụ, do bụ C mgbe niile."
     },
     "temperament": {
       "label": "Agwa",
-      "just": "naanị innation",
+      "help": "Otu e si edozi pitch: agwa nhata, ma ọ bụ usoro ndozi ụda ọzọ.",
+      "equal": "nhata (nzọụkwụ 12)",
+      "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "custom": "omenala"
+      "meantone": "meantone (otu ụzọ n'ụzọ anọ comma, nzọụkwụ 12)",
+      "equal-5": "nhata (nzọụkwụ 5)",
+      "equal-7": "nhata (nzọụkwụ 7)",
+      "equal-17": "nhata (nzọụkwụ 17)",
+      "equal-19": "nhata (nzọụkwụ 19)",
+      "equal-31": "nhata (nzọụkwụ 31)",
+      "custom": "nke gị",
+      "meantone-third": "meantone (comma 1/3, nzọụkwụ 19)",
+      "meantone-quarter": "meantone (comma 1/4, nzọụkwụ 21)"
+    },
+    "custom-temperament": {
+      "label": "Agwa nke gị",
+      "help": "Oke dị n'elu pitch ntọala nke nzọụkwụ ọ bụla n'otu octave, malite na 1/1, dị ka 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Octave nke gị",
+      "help": "Oke agwa nke gị na-emegharị na ya, dị ka 2/1 maka octave ma ọ bụ 3/1. Agwa ndị ọzọ na-emegharị na 2/1."
     }
   },
   "pitch-wheel": {
     "label": "Pitch",
     "name": "Aha",
+    "accidental": "Nkọ ma ọ bụ flaati",
     "octave": "Octave"
   },
   "note-value-wheel": {
     "label": "Uru ndetu",
-    "note": "Dee",
+    "note": "Ndetu",
+    "kind": "Nwere ntụpọ ma ọ bụ atọ",
+    "plain": "nkịtị",
+    "dotted": "nwere ntụpọ",
     "triplet": "atọ"
   },
   "note": {
-    "label": "dee",
+    "label": "ndetu",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Na-akpọ pitch ndị dị n'ime ya ọnụ, maka uru ndetu a: 1/4 bụ otu ụzọ n'ụzọ anọ ndetu."
   },
   "rest": {
-    "label": "zuru ike"
+    "label": "zuru ike",
+    "help": "Tinye ya n'ime ndetu ka ị gbachi nkịtị maka ogologo ndetu ahụ."
+  },
+  "dot": {
+    "label": "ntụpọ",
+    "slots": {
+      "dots": "ntụpọ ole"
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya ka ogologo ọkara ọzọ: 1/4 nwere ntụpọ na-adị 3/8."
   },
   "tie": {
-    "label": "tie"
+    "label": "jikọọ",
+    "help": "Na-ejikọ ndetu nwere otu pitch n'ime ya ka ha bụrụ otu ndetu ogologo."
   },
   "note-value": {
-    "label": "dee uru"
+    "label": "uru ndetu",
+    "help": "Uru ndetu ngọngọ a dị n'ime ya, dị ka 1/4. N'èzí ndetu, uru ndetu ikpeazụ a kpọrọ."
   },
   "set-tempo": {
+    "label": "tọọ nwa oge",
     "slots": {
-      "bpm": "gbagwojuru kwa nkeji",
-      "beat-value": "merie uru"
-    }
+      "bpm": "iti kwa nkeji",
+      "beat-value": "uru iti"
+    },
+    "help": "Na-atọ otu mbe a si akpọ ọsọ, site na ndetu ya na-esote."
   },
   "master-tempo": {
+    "label": "nwa oge isi",
     "slots": {
-      "bpm": "gbagwojuru kwa nkeji",
-      "beat-value": "merie uru"
-    }
+      "bpm": "iti kwa nkeji",
+      "beat-value": "uru iti"
+    },
+    "help": "Na-atọ otu mbe ọ bụla si akpọ ọsọ, ọ gwụla ma o tọọrọ nwa oge nke ya."
   },
   "set-meter": {
+    "label": "tọọ mita",
     "slots": {
-      "value": "merie uru"
-    }
+      "beats": "iti ole",
+      "value": "uru iti"
+    },
+    "help": "Na-atọ iti ole na-eme otu ogwe, na ndetu nke na-enweta otu iti, dị ka iti 3 nke 1/4."
   },
   "on-every-beat": {
-    "label": "na ihe ọ bụla kụrụ eme",
+    "label": "n'iti ọ bụla mee",
     "slots": {
       "action": "edinam"
-    }
+    },
+    "help": "Na-eme edinam ahụ na mmalite iti ọ bụla mgbe mbe a na-akpọ egwu."
   },
   "on-every-note": {
     "label": "na ndetu ọ bụla mee",
     "slots": {
       "action": "edinam"
-    }
+    },
+    "help": "Na-eme edinam ahụ na mmalite ndetu ọ bụla mbe a na-akpọ."
   },
   "beat-count": {
-    "label": "tie ọnụ"
+    "label": "ọnụ ọgụgụ iti",
+    "help": "Iti nke ogwe mbe a nọ na ya, dị ka 1, 2, 3 ma ọ bụ 4. N'etiti iti 2 ọ bụ 5/2."
   },
   "notes-played": {
     "label": "ndetu egwuru",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ndetu ole nke uru a ka mbe a akpọọla ruo ugbu a."
   },
   "whole-notes-played": {
-    "label": "Egwuru ndetu niile"
+    "label": "ndetu zuru oke egwuru",
+    "help": "Ndetu zuru oke ole ka mbe a akpọọla ruo ugbu a."
+  },
+  "note-count": {
+    "label": "ọnụ ọgụgụ ndetu",
+    "slots": {
+      "action": "edinam"
+    },
+    "help": "Ndetu ole edinam ahụ na-akpọ, a gụrụ ha n’akpọghị ha. A na-agụkwa nkwụsị."
+  },
+  "note-values-sum": {
+    "label": "nchikota uru ndetu",
+    "slots": {
+      "action": "edinam"
+    },
+    "help": "Ogologo oge ndetu nke edinam ahụ na-ewe, na ndetu zuru oke, a gụrụ n’akpọghị ha: ndetu 1/4 na ndetu 1/8 na-enye 3/8."
   },
   "pitch": {
     "label": "pitch",
     "slots": {
       "pitch": "pitch"
-    }
+    },
+    "help": "Na-agbakwunye pitch, dị ka sol 4, na ndetu ọ dị n'ime ya."
   },
   "pitch-number": {
-    "label": "nọmba pipụ",
+    "label": "nọmba pitch",
     "slots": {
       "number": "nọmba"
-    }
+    },
+    "help": "Na-agbakwunye pitch site na nọmba ya: 0 bụ C4, 7 bụ G4, nzọụkwụ ọ bụla bụkwa ọkara ụda."
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
-    }
+    },
+    "help": "Na-agbakwunye pitch e nyere na hertz, dị ka 440, na ndetu ọ dị n'ime ya."
+  },
+  "step-pitch": {
+    "label": "nzọụkwụ scalar",
+    "slots": {
+      "steps": "nzọụkwụ"
+    },
+    "help": "Na-agbakwunye pitch dị nzọụkwụ ndị a n'usoro ụda site na pitch ikpeazụ: 1 mgbe sol gasịrị bụ la."
   },
   "sharp": {
-    "label": "nkọ ♯"
+    "label": "nkọ ♯",
+    "help": "Na-eme ka pitch ndị dị n'ime ya dị elu otu ọkara ụda."
   },
   "flat": {
-    "label": "flaati ♭"
+    "label": "flaati ♭",
+    "help": "Na-eme ka pitch ndị dị n'ime ya dị ala otu ọkara ụda."
   },
   "current-pitch": {
-    "label": "ọkwa dị ugbu a"
+    "label": "pitch dị ugbu a",
+    "help": "Pitch ikpeazụ mbe a kpọrọ."
   },
   "pitch-as": {
+    "label": "pitch dị ka",
     "slots": {
-      "pitch": "pitch"
+      "pitch": "pitch",
+      "as": "dị ka"
     },
+    "help": "Na-enye pitch dị ka mkpụrụedemede, aha solfège, hertz, nọmba pitch, ma ọ bụ eziokwu pitch ọzọ, dị ka ogo ya n'usoro ụda ma ọ bụ ịdị elu ya na ahịrị egwu.",
     "options": {
+      "letter": "mkpụrụ okwu",
+      "solfege": "solfège",
       "hertz": "hertz",
-      "pitch-number": "nọmba pipụ",
+      "pitch-number": "nọmba pitch",
       "alphabet": "mkpụrụedemede",
-      "letter-class": "klas akwụkwọ ozi",
-      "pitch-class": "klas nke egwuregwu",
+      "letter-class": "klas mkpụrụedemede",
+      "solfege-syllable": "nkeji solfège",
+      "solfege-class": "klas solfège",
+      "pitch-class": "klas pitch",
       "scalar-class": "klas scalar",
-      "scale-degree": "ogo ogo",
+      "scale-degree": "ogo usoro ụda",
       "nth-degree": "ogo nth",
-      "staff-y": "ndị ọrụ ebe ahụ",
-      "pitch-to-color": "pitch ka agba",
-      "pitch-to-shade": "pitch ka ndo"
+      "staff-y": "y ahịrị egwu",
+      "pitch-to-color": "pitch gaa na agba",
+      "pitch-to-shade": "pitch gaa na ndo"
+    }
+  },
+  "random-solfege": {
+    "label": "solfège na mberede",
+    "slots": {
+      "from": "site na",
+      "to": "ruo"
+    },
+    "help": "Na-enye aha solfège a họrọ na mberede, site n'aha mbụ ruo n'aha nke abụọ. Sol ruo re na-aga n'ihu n'octave na-esote: sol, la, ti, do ma ọ bụ re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
-    "label": "setịpụụrụ ntughe",
+    "label": "tọọ ntughe",
     "slots": {
       "key": "ntughe",
       "mode": "ọnọdụ"
     },
+    "help": "Na-atọ ntughe na ọnọdụ, dị ka C isi. Nzọụkwụ scalar na etiti oge na-eji ya.",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "isi",
       "minor": "obere",
       "dorian": "dorian",
@@ -209,17 +423,17 @@
       "harmonic-major": "harmonic isi",
       "natural-minor": "eke obere",
       "harmonic-minor": "harmonic obere",
-      "melodic-minor": "obere egwu egwu",
+      "melodic-minor": "melodic obere",
       "jazz-minor": "obere jazz",
       "arabic": "arabic",
       "byzantine": "byzantine",
       "enigmatic": "enigmatic",
-      "ethiopian": "onye ethiopia",
+      "ethiopian": "Etiopia",
       "geez": "geez",
       "hindu": "Hindu",
-      "hungarian": "onye Hungary",
-      "maqam": "mara",
-      "romanian-minor": "nwa obere Romania",
+      "hungarian": "Hungary",
+      "maqam": "maqam",
+      "romanian-minor": "obere Romania",
       "spanish-gypsy": "Spanish gypsy",
       "octatonic": "octatonic",
       "spanish": "Spanish",
@@ -229,338 +443,681 @@
       "chromatic": "chromatic",
       "minor-blues": "obere blues",
       "major-blues": "isi blues",
-      "whole-tone": "dum ụda",
+      "whole-tone": "ụda zuru oke",
       "augmented": "agbakwunyere",
       "prometheus": "prometheus",
       "minor-pentatonic": "obere pentatonic",
       "major-pentatonic": "isi pentatonic",
+      "alt-pentatonic": "pentatonic ọzọ",
       "chinese": "Chinese",
-      "egyptian": "onye Ijipt",
+      "egyptian": "Ijipt",
       "hirajoshi": "hirajoshi",
-      "in": "n'ime",
-      "minyo": "lụrụ di na nwunye",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "omenala"
+      "custom": "nke gị"
     }
   },
-  "set-instrument": {
-    "label": "setịpụrụ ngwá ọrụ",
+  "movable-do": {
+    "label": "mbughari do",
     "slots": {
-      "instrument": "ngwa"
-    }
+      "on": "gbanyere"
+    },
+    "help": "Mgbe ọ gbanyere, do bụ ndetu mbụ nke ntughe. Mgbe ọ gbanyụrụ, do bụ C mgbe niile."
+  },
+  "scalar-interval": {
+    "label": "etiti oge scalar",
+    "slots": {
+      "steps": "nzọụkwụ"
+    },
+    "help": "Pitch ọ bụla dị n'ime ya na-akpọkwa nzọụkwụ usoro ụda ndị a dị anya: nzọụkwụ 4 elu bụ nke ise."
+  },
+  "set-instrument": {
+    "label": "tọọ ngwa egwu",
+    "slots": {
+      "instrument": "ngwa egwu"
+    },
+    "help": "Ndetu ndị dị n'ime ya na-eji ngwa egwu a akpọ."
   },
   "vibrato": {
     "label": "vibrato",
     "slots": {
       "intensity": "ike",
       "rate": "ọnụego"
-    }
+    },
+    "help": "Na-eme ka pitch ndetu ndị dị n'ime ya maa jijiji elu na ala."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "ogologo"
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya dị mkpụmkpụ ma kewaa."
+  },
+  "slur": {
+    "label": "slur",
+    "slots": {
+      "length": "ogologo"
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya na-asọba n'ime ibe ha nwayọọ."
   },
   "set-volume": {
+    "label": "tọọ olu",
     "slots": {
       "volume": "olu"
-    }
+    },
+    "help": "Ndetu ndị dị n'ime ya na-akpọ n'olu a, site na 0 (nkịtị) ruo 100 (kachasị ụda)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "mgbanwe"
+    },
+    "help": "Ndetu ọ bụla dị n'ime ya na-ada ụda karịa nke bu ya ụzọ site n'ọnụ a. Mgbe nke ahụ gasịrị, olu na-alaghachi."
   },
   "set-master-volume": {
     "label": "tọọ olu ukwu",
     "slots": {
       "volume": "olu"
-    }
+    },
+    "help": "Na-atọ olu ụda ọ bụla, site na 0 (nkịtị) ruo 100 (kachasị ụda)."
+  },
+  "multiply-note-value": {
+    "label": "mụbaa uru ndetu",
+    "slots": {
+      "factor": "ihe ịmụba"
+    },
+    "help": "Na-eji nke a amụba uru ndetu ọ bụla dị n'ime ya: 1/2 na-eme ndetu 1/4 ka ha bụrụ ndetu 1/8."
   },
   "swing": {
+    "label": "swing",
     "slots": {
-      "value": "dee uru"
-    }
+      "amount": "ọnụ swing",
+      "value": "uru ndetu"
+    },
+    "help": "N'ụzọ abụọ ndetu ọ bụla nke uru a, nke mbụ na-ebuwanye ogologo, nke abụọ na-adị mkpụmkpụ, maka iti na-awụli elu."
   },
   "tuplet": {
     "label": "tuplet",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Na-anakọta ndetu ndị dị n'ime ya, wee tinye ha niile n'otu uru a, nke ọ bụla na-edebe òkè ya: ndetu 1/8 atọ n'ime 1/4 na-eme atọ n'otu."
   },
   "rhythm": {
     "label": "rhythm",
     "slots": {
-      "count": "ọnụ ọgụgụ nke ndetu",
-      "value": "dee uru"
-    }
+      "count": "ọnụ ọgụgụ ndetu",
+      "value": "uru ndetu"
+    },
+    "help": "Na-akpọ ndetu ole a nke otu uru, dị ka ndetu 3 nke 1/4."
+  },
+  "skip-notes": {
+    "label": "wụfee ndetu",
+    "slots": {
+      "every": "ole"
+    },
+    "help": "Mgbe ndetu ọ bụla dị n'ime ya kpọsịrị, ndetu ole a na-agbachi nkịtị mana ha na-edebe oge ha: 2 na-akpọ otu ndetu, wee wụfee abụọ."
   },
   "backward": {
-    "label": "azu azu"
+    "label": "n'azụ",
+    "help": "Na-eme ngọngọ ndị dị n'ime ya site na ala ruo elu, ya mere egwu na-akpọ azụ azụ."
+  },
+  "duplicate": {
+    "label": "megharịa",
+    "slots": {
+      "times": "ugboro"
+    },
+    "help": "Na-akpọ ndetu ọ bụla dị n'ime ya ugboro ole a n'usoro."
+  },
+  "note-seconds": {
+    "label": "ndetu na sekọnd",
+    "slots": {
+      "seconds": "sekọnd"
+    },
+    "help": "Dị ka ndetu, mana ọ na-adị sekọnd ole a, n'agbanyeghị nwa oge."
+  },
+  "wait-beats": {
+    "label": "chere iti",
+    "slots": {
+      "beats": "iti ole"
+    },
+    "help": "Na-eche iti ole a tupu ọ gaa n'ihu, na-edebe oge ya na egwu."
   },
   "neighbour": {
+    "label": "onye agbata obi",
     "slots": {
-      "value": "dee uru"
-    }
+      "steps": "nzọụkwụ",
+      "value": "uru ndetu"
+    },
+    "help": "Ndetu ọ bụla dị n'ime ya na-eleta pitch dị nso ngwa ngwa wee laghachi, dị ka sol la sol."
+  },
+  "glide": {
+    "label": "mịfee",
+    "slots": {
+      "length": "ogologo"
+    },
+    "help": "Ndetu ọ bụla dị n'ime ya na-amịfe nwayọọ banye na pitch ya site na ndetu bu ya ụzọ."
   },
   "staccato-factor": {
-    "label": "ihe kpatara staccato"
+    "label": "ọnụọgụ staccato",
+    "help": "1 kewara site n'ogologo staccato gbara ngọngọ a gburugburu: 32 maka 1/32. N'ime slur ọ dị obere karịa 0."
   },
   "slur-factor": {
-    "label": "slur ihe"
+    "label": "ọnụọgụ slur",
+    "help": "1 kewara site n'ogologo slur gbara ngọngọ a gburugburu: 16 maka 1/16. N'ime staccato ọ dị obere karịa 0."
   },
   "set-default-instrument": {
-    "label": "tọọ ngwa ndabara",
+    "label": "tọọ ngwa egwu ndabara",
     "slots": {
-      "instrument": "ngwa"
-    }
+      "instrument": "ngwa egwu"
+    },
+    "help": "Site ugbu a gaa n'ihu, ndetu na-eji ngwa egwu a akpọ."
   },
   "harmonic": {
     "label": "harmonic",
     "slots": {
       "harmonic": "harmonic"
-    }
+    },
+    "help": "Pitch ọ bụla dị n'ime ya na-akpọ dị ka harmonic ya: 1 bụ otu octave elu, 2 bụ otu octave na nke ise."
   },
   "tremolo": {
+    "label": "tremolo",
     "slots": {
+      "rate": "ọnụego (hertz)",
       "depth": "omimi"
-    }
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya na-ada ụda ike na nwayọọ n'usoro."
   },
   "chorus": {
+    "label": "chorus",
     "slots": {
-      "delay": "igbu oge (MS)",
+      "rate": "ọnụego (hertz)",
+      "delay": "igbu oge (ms)",
       "depth": "omimi"
-    }
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya dị ka ọtụtụ ngwa egwu na-akpọ ọnụ."
   },
   "phaser": {
+    "label": "phaser",
     "slots": {
+      "rate": "ọnụego (hertz)",
       "octaves": "octaves",
-      "base": "ugboro ugboro"
-    }
+      "base": "ugboro mmalite"
+    },
+    "help": "Na-agbakwunye ụda na-efegharị na ndetu ndị dị n'ime ya."
+  },
+  "distortion": {
+    "label": "mmebi ụda",
+    "slots": {
+      "amount": "ọnụ ọgụgụ"
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya na-ada ụda siri ike ma na-agbaghara."
   },
   "scale-degree": {
+    "label": "ogo usoro ụda",
     "slots": {
+      "degree": "ogo",
       "octave": "octave"
-    }
+    },
+    "help": "Na-agbakwunye pitch dị n'ogo a nke usoro ụda ntughe: ogo 1 bụ tonic, ya mere 5 na C isi bụ sol."
   },
   "nth-modal-pitch": {
-    "label": "nth modal pitch",
+    "label": "pitch modal nke n",
     "slots": {
       "number": "nọmba",
       "octave": "octave"
-    }
+    },
+    "help": "Na-agbakwunye pitch dị ndetu ole a elu n'ọnọdụ ntughe, na-agụ tonic dị ka 0."
   },
   "accidental": {
-    "label": "mberede",
+    "label": "akara mgbanwe",
     "slots": {
-      "accidental": "mberede"
+      "accidental": "akara mgbanwe"
     },
+    "help": "Na-ebugharị pitch ọ bụla dị n'ime ya elu ma ọ bụ ala site na nkọ ma ọ bụ flaati a, dị ka ngọngọ nkọ na flaati. Eke na-ahapụ pitch otu ha dị.",
     "options": {
       "natural": "eke ♮",
       "sharp": "nkọ ♯",
       "flat": "flaati ♭",
-      "double-sharp": "okpukpu abụọ nkọ 𝄪",
-      "double-flat": "okpukpu abụọ 𝄫"
+      "double-sharp": "nkọ okpukpu abụọ 𝄪",
+      "double-flat": "flaati okpukpu abụọ 𝄫"
     }
+  },
+  "transpose": {
+    "label": "bugharịa ọkara ụda",
+    "slots": {
+      "semitones": "ọkara ụda"
+    },
+    "help": "Na-ebuli pitch ọ bụla dị n'ime ya ọkara ụda ole a, ma ọ bụ ala ma ọ bụrụ na nọmba ahụ dị obere karịa 0. 0.5 bụ otu ụzọ n'ụzọ anọ ụda."
+  },
+  "scalar-transpose": {
+    "label": "bugharịa scalar",
+    "slots": {
+      "steps": "nzọụkwụ"
+    },
+    "help": "Na-ebugharị pitch ọ bụla dị n'ime ya nzọụkwụ ole a n'usoro ụda ntughe: 1 na-eme sol ka ọ bụrụ la."
   },
   "ratio-transpose": {
-    "label": "transpose site ruru",
+    "label": "bugharịa site n'oke",
     "slots": {
       "ratio": "oke"
-    }
+    },
+    "help": "Na-eji oke a amụba hertz nke pitch ọ bụla dị n'ime ya: 2 bụ otu octave elu, 1.5 bụ nke ise dị ọcha."
   },
   "set-octave": {
+    "label": "tọọ octave",
     "slots": {
       "octaves": "octaves"
-    }
+    },
+    "help": "Pitch ọ bụla mgbe ngọngọ a gasịrị na-akpọ octave ole a elu, ma ọ bụ ala ma ọ bụrụ na ọ dị obere karịa 0. 0 na-eweghachi ha."
   },
   "invert": {
+    "label": "tụgharịa",
     "slots": {
-      "pitch": "pitch"
+      "pitch": "pitch",
+      "style": "ụdị"
     },
+    "help": "Na-eme ka pitch ọ bụla dị n'ime ya gbanwee dị ka enyo gburugburu pitch a. Nhata na-agbanwe gburugburu ya, enweghị nhata gburugburu ọkara nzọụkwụ dị n'elu ya, scalar site na nzọụkwụ usoro ụda.",
     "options": {
-      "even": "ọbụna",
-      "odd": "dị iche",
+      "even": "nhata",
+      "odd": "enweghị nhata",
       "scalar": "scalar"
     }
   },
   "set-pitch-number-offset": {
-    "label": "setịpụ nọmba nbipute",
+    "label": "tọọ mmalite nọmba pitch",
     "slots": {
       "pitch": "pitch"
-    }
+    },
+    "help": "Site ugbu a gaa n'ihu, nọmba pitch 0 bụ pitch a kama C4."
   },
   "number-to-pitch": {
-    "label": "nọmba iji tinye",
+    "label": "nọmba gaa na pitch",
     "slots": {
       "number": "nọmba"
-    }
+    },
+    "help": "Pitch maka nọmba pitch: 0 bụ C4, 7 bụ G4."
   },
   "number-to-octave": {
-    "label": "nọmba ka octave",
+    "label": "nọmba gaa na octave",
     "slots": {
       "number": "nọmba"
-    }
+    },
+    "help": "Octave nke pitch maka nọmba pitch: 7 bụ G4, ya mere 4."
   },
   "y-to-pitch": {
-    "label": "y ịgba",
+    "label": "y gaa na pitch",
     "slots": {
       "y": "y"
+    },
+    "help": "Pitch ahịrị egwu dị n'ịdị elu a na ogbo: C4 na 0, otu ndetu elu maka 12.5 ọ bụla."
+  },
+  "show-staff": {
+    "label": "gosi ahịrị egwu",
+    "slots": {
+      "staff": "ahịrị egwu"
+    },
+    "help": "Na-egosi ahịrị egwu n'azụ eserese ahụ, ya na clef ya, akara ntughe nke ntughe dị ugbu a, na aha ndetu na ịdị elu nke ahịrị na oghere ọ bụla. C4 dị na y 0, nzọụkwụ ọ bụla elu bụkwa 12.5.",
+    "options": {
+      "treble": "treble",
+      "grand": "ahịrị egwu ukwu",
+      "mezzo-soprano": "mezzo-soprano",
+      "alto": "alto",
+      "tenor": "tenor",
+      "bass": "bass"
     }
   },
   "pitch-to-hertz": {
+    "label": "pitch gaa hertz",
     "slots": {
       "pitch": "pitch"
-    }
+    },
+    "help": "Hertz ole pitch a na-akpọ, n'agwa dị ugbu a."
   },
   "delta-pitch": {
-    "label": "mgbanwe na pitch"
+    "label": "mgbanwe pitch",
+    "help": "Ọkara ụda ole pitch ikpeazụ si na nke bu ya ụzọ bugharịa."
   },
   "consonant-step-up": {
-    "label": "scalar nzọụkwụ elu"
+    "label": "scalar nzọụkwụ elu",
+    "help": "Ọkara ụda ole elu ka ọ dị site na pitch ikpeazụ ruo ndetu na-esote n'usoro ụda."
   },
   "consonant-step-down": {
-    "label": "scalar gbadaa"
+    "label": "scalar nzọụkwụ ala",
+    "help": "Ọkara ụda ole ala ka ọ dị site na pitch ikpeazụ ruo ndetu usoro ụda dị n'okpuru ya, dị ka nọmba dị obere karịa 0."
   },
   "define-mode": {
     "label": "kọwaa ọnọdụ",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Na-eme ọnọdụ site na pitch ndị dị n'ime ya, site n'aha. Jiri aha ahụ na tọọ ntughe."
+  },
+  "semitone-interval": {
+    "label": "etiti ọkara ụda",
+    "slots": {
+      "semitones": "ọkara ụda"
+    },
+    "help": "Pitch ọ bụla dị n'ime ya na-akpọkwa ọkara ụda ole a dị anya: 7 bụ nke ise."
   },
   "ratio-interval": {
-    "label": "etiti oge ruru",
+    "label": "etiti oge site n'oke",
     "slots": {
       "ratio": "oke"
-    }
+    },
+    "help": "Pitch ọ bụla dị n'ime ya na-akpọkwa na hertz ya mụbara site n'oke a: 1.5 bụ nke ise dị ọcha."
   },
   "chord": {
-    "label": "eriri",
+    "label": "ụdọ",
     "slots": {
-      "chord": "eriri"
+      "chord": "ụdọ"
     },
+    "help": "Pitch ọ bụla dị n'ime ya na-akpọ dị ka ndetu ala nke ụdọ a.",
     "options": {
+      "triad-root": "atọ (ọnọdụ mgbọrọgwụ)",
+      "triad-first-inversion": "atọ (ntụgharị nke mbụ)",
+      "triad-second-inversion": "atọ (ntụgharị nke abụọ)",
+      "seventh-root": "nke asaa (ọnọdụ mgbọrọgwụ)",
+      "seventh-first-inversion": "nke asaa (ntụgharị nke mbụ)",
+      "seventh-second-inversion": "nke asaa (ntụgharị nke abụọ)",
+      "seventh-third-inversion": "nke asaa (ntụgharị nke atọ)",
+      "ninth-root": "nke itoolu (ọnọdụ mgbọrọgwụ)",
+      "thirteenth-root": "nke iri na atọ (ọnọdụ mgbọrọgwụ)",
       "major": "isi",
       "minor": "obere",
       "augmented": "agbakwunyere",
       "diminished": "belatara",
-      "major-seventh": "isi nke 7",
-      "minor-seventh": "obere 7th",
-      "dominant-seventh": "nke kachasi 7",
-      "minor-major-seventh": "obere-isi 7th",
-      "half-diminished-seventh": "nke ọkara belatara nke asaa"
+      "suspended-second": "kwụgidere nke abụọ",
+      "suspended-fourth": "kwụgidere nke anọ",
+      "major-seventh": "isi nke asaa",
+      "minor-seventh": "obere nke asaa",
+      "dominant-seventh": "dominant nke asaa",
+      "minor-major-seventh": "obere-isi nke asaa",
+      "diminished-seventh": "belatara nke asaa",
+      "half-diminished-seventh": "ọkara belatara nke asaa"
     }
   },
   "arpeggio": {
     "label": "apeggio",
     "slots": {
-      "chord": "eriri"
+      "chord": "ụdọ"
     },
+    "help": "Na-akpọ ndetu ọ bụla dị n'ime ya otu ugboro maka ndetu ọ bụla nke ụdọ a, otu n'otu: do n'isi na-akpọ do, mi, sol.",
     "options": {
+      "triad-root": "atọ (ọnọdụ mgbọrọgwụ)",
+      "triad-first-inversion": "atọ (ntụgharị nke mbụ)",
+      "triad-second-inversion": "atọ (ntụgharị nke abụọ)",
+      "seventh-root": "nke asaa (ọnọdụ mgbọrọgwụ)",
+      "seventh-first-inversion": "nke asaa (ntụgharị nke mbụ)",
+      "seventh-second-inversion": "nke asaa (ntụgharị nke abụọ)",
+      "seventh-third-inversion": "nke asaa (ntụgharị nke atọ)",
+      "ninth-root": "nke itoolu (ọnọdụ mgbọrọgwụ)",
+      "thirteenth-root": "nke iri na atọ (ọnọdụ mgbọrọgwụ)",
       "major": "isi",
       "minor": "obere",
       "augmented": "agbakwunyere",
       "diminished": "belatara",
-      "major-seventh": "isi nke 7",
-      "minor-seventh": "obere 7th",
-      "dominant-seventh": "nke kachasi 7",
-      "minor-major-seventh": "obere-isi 7th",
-      "half-diminished-seventh": "nke ọkara belatara nke asaa"
+      "suspended-second": "kwụgidere nke abụọ",
+      "suspended-fourth": "kwụgidere nke anọ",
+      "major-seventh": "isi nke asaa",
+      "minor-seventh": "obere nke asaa",
+      "dominant-seventh": "dominant nke asaa",
+      "minor-major-seventh": "obere-isi nke asaa",
+      "diminished-seventh": "belatara nke asaa",
+      "half-diminished-seventh": "ọkara belatara nke asaa"
     }
   },
   "doubly": {
     "label": "okpukpu abụọ",
     "slots": {
       "interval": "etiti oge"
-    }
+    },
+    "help": "Na-eme ka etiti oge buo ibu okpukpu abụọ."
   },
   "set-temperament": {
+    "label": "tọọ agwa",
     "slots": {
-      "temperament": "agwa"
+      "temperament": "agwa",
+      "base": "pitch ntọala"
     },
+    "help": "Site ugbu a gaa n'ihu, a na-edozi pitch n'agwa a, malite na pitch ntọala.",
     "options": {
-      "just": "naanị innation",
+      "equal": "nhata (nzọụkwụ 12)",
+      "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "custom": "omenala"
+      "meantone": "meantone (otu ụzọ n'ụzọ anọ comma, nzọụkwụ 12)",
+      "equal-5": "nhata (nzọụkwụ 5)",
+      "equal-7": "nhata (nzọụkwụ 7)",
+      "equal-17": "nhata (nzọụkwụ 17)",
+      "equal-19": "nhata (nzọụkwụ 19)",
+      "equal-31": "nhata (nzọụkwụ 31)",
+      "custom": "nke gị",
+      "meantone-third": "meantone (comma 1/3, nzọụkwụ 19)",
+      "meantone-quarter": "meantone (comma 1/4, nzọụkwụ 21)"
     }
   },
   "key": {
-    "label": "igodo ugbua"
+    "label": "ntughe dị ugbu a",
+    "help": "Ndetu mbụ nke ntughe dị ugbu a, dị ka C."
   },
   "current-mode": {
-    "label": "ọnọdụ dị ugbu a"
+    "label": "ọnọdụ dị ugbu a",
+    "help": "Ọnọdụ nke ntughe dị ugbu a, dị ka isi."
   },
   "mode-length": {
-    "label": "ogologo mode"
+    "label": "ogologo ọnọdụ",
+    "help": "Ndetu ole usoro ụda dị ugbu a nwere: 7 maka isi."
   },
   "interval-number": {
-    "label": "nọmba etiti oge"
+    "label": "nọmba etiti oge",
+    "help": "Ọkara ụda ole dị n'etiti pitch abụọ mbụ nke ndetu ikpeazụ, dị ka 7 maka do na sol."
   },
   "current-interval": {
-    "label": "nkeji oge ugbu a"
+    "label": "etiti oge dị ugbu a",
+    "help": "Etiti oge dị n'etiti pitch abụọ mbụ nke ndetu ikpeazụ, dị ka P5 (nke ise zuru oke) ma ọ bụ m3 (obere nke atọ). ↓ pụtara na nke abụọ dị ala."
+  },
+  "measure-semitones": {
+    "label": "ọkara ụda dị n'etiti",
+    "slots": {
+      "from": "site na",
+      "to": "ruo"
+    },
+    "help": "Ọkara ụda ole ka ọ dị site na pitch mbụ ruo nke abụọ."
+  },
+  "measure-scalar": {
+    "label": "nzọụkwụ usoro ụda dị n'etiti",
+    "slots": {
+      "from": "site na",
+      "to": "ruo"
+    },
+    "help": "Nzọụkwụ usoro ụda ole ka ọ dị site na pitch mbụ ruo nke abụọ."
   },
   "temperament-length": {
-    "label": "ogologo iwe"
+    "label": "ogologo agwa",
+    "help": "Nzọụkwụ ole agwa dị ugbu a nwere n'otu octave: 12 maka agwa nhata."
+  },
+  "pickup": {
+    "label": "mmalite",
+    "slots": {
+      "length": "ogologo"
+    },
+    "help": "Ndetu ndị na-abịa tupu ogwe mbụ, dị ka ndetu 1/4 tupu egwu amalite n'iti 1. Iti na ogwe na-agụ site na njedebe ya."
   },
   "bar-count": {
-    "label": "tụọ ọnụ"
+    "label": "ọnụ ọgụgụ ogwe",
+    "help": "Nọmba ogwe mbe a nọ na ya, site na 1. Ọ bụ 0 n'oge mmalite."
   },
   "on-strong-beat": {
-    "label": "na ike iti",
+    "label": "n'iti siri ike",
     "slots": {
       "beat": "iti",
       "action": "eme"
-    }
+    },
+    "help": "Na-eme edinam ahụ mgbe otu n'ime ndetu mbe a malitere n'iti a nke ogwe, dị ka iti 1. Iti gafere njedebe ogwe, dị ka 8 na 4/4, pụtara iti 8 ọ bụla."
   },
   "on-weak-beat": {
-    "label": "na adịghị ike iti eme",
+    "label": "n'iti adịghị ike mee",
     "slots": {
       "action": "edinam"
-    }
+    },
+    "help": "Na-eme edinam ahụ mgbe otu n'ime ndetu mbe a malitere mgbe iti 1 nke ogwe gasịrị, mana ọ bụghị n'iti siri ike. Na 4/4, iti 1 na 3 siri ike ruo mgbe ngọngọ na ike iti ga-ahọrọ ndị ọzọ."
   },
   "tempo-for": {
+    "label": "nwa oge maka",
     "slots": {
-      "bpm": "gbagwojuru kwa nkeji",
-      "beat-value": "merie uru"
-    }
+      "bpm": "iti kwa nkeji",
+      "beat-value": "uru iti"
+    },
+    "help": "Ndetu ndị dị n'ime ya na-akpọ na nwa oge a. Mgbe ha gasịrị, mbe a na-alaghachi na nwa oge ya mbụ."
+  },
+  "free-time": {
+    "label": "oge efu",
+    "help": "Ndetu na-edebe oge ziri ezi mgbe niile ebe a, ya mere ngọngọ ndị dị n'ime ya na-akpọ otu ha na-akpọ."
   },
   "tempo": {
-    "label": "nwa oge"
+    "label": "nwa oge",
+    "help": "Otu mbe a si akpọ ọsọ ugbu a, na otu ụzọ n'ụzọ anọ ndetu kwa nkeji."
   },
   "beat-factor": {
-    "label": "ụda ihe na-akpata"
+    "label": "ọnụọgụ iti",
+    "help": "Iti ole ndetu ngọngọ a dị n'ime ya na-adị: ndetu 1/8 na 4/4 bụ ọkara iti. N'èzí ndetu, ndetu ikpeazụ a kpọrọ."
   },
   "current-meter": {
-    "label": "mita dị ugbu a"
+    "label": "mita dị ugbu a",
+    "help": "Mita mbe a, e dere dị ka iti na uru iti: 4:4 bụ iti 4 nke ndetu 1/4."
+  },
+  "accent": {
+    "label": "ike ụda",
+    "slots": {
+      "change": "mgbanwe (%)"
+    },
+    "help": "Na-eme ka ndetu ndị dị n'ime ya na-ada ụda karịa site na pasentị a, ma ọ bụ nwayọọ ma ọ bụrụ na nọmba ahụ dị obere karịa 0."
   },
   "set-instrument-volume": {
-    "label": "tọọ ụda synth",
+    "label": "tọọ olu ngwa egwu",
     "slots": {
-      "instrument": "ngwa",
+      "instrument": "ngwa egwu",
       "volume": "olu"
-    }
+    },
+    "help": "Site ugbu a gaa n'ihu, ndetu mbe a na ngwa egwu a na-akpọ n'olu a, site na 0 (nkịtị) ruo 100 (kachasị ụda)."
+  },
+  "instrument-volume-for": {
+    "label": "olu ngwa egwu maka",
+    "slots": {
+      "instrument": "ngwa egwu",
+      "volume": "olu"
+    },
+    "help": "Ndetu ndị dị n'ime ya na ngwa egwu a na-akpọ n'olu a, site na 0 (nkịtị) ruo 100 (kachasị ụda). Mgbe nke ahụ gasịrị, olu ọ bụla na-alaghachi ka ọ dị na mbụ."
+  },
+  "set-pan": {
+    "label": "tọọ akụkụ ụda",
+    "slots": {
+      "pan": "akụkụ ụda"
+    },
+    "help": "Site ugbu a gaa n'ihu, ndetu mbe a na-ada site n'aka ekpe (-100), n'etiti (0) ma ọ bụ n'aka nri (100)."
   },
   "volume": {
-    "label": "olu ukwu"
+    "label": "olu ukwu",
+    "help": "Olu ukwu nke ụda ọ bụla, site na 0 ruo 100, dị ka tọọ olu ukwu ikpeazụ hapụrụ ya."
   },
   "instrument-volume": {
-    "label": "synth olu",
+    "label": "olu ngwa egwu",
     "slots": {
-      "instrument": "ngwa"
-    }
+      "instrument": "ngwa egwu"
+    },
+    "help": "Olu ndetu mbe a na ngwa egwu a na-akpọ na ya, site na 0 ruo 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "mgbanwe"
+    },
+    "help": "Ndetu ọ bụla dị n'ime ya na-ada nwayọọ karịa nke bu ya ụzọ site n'ọnụ a. Mgbe nke ahụ gasịrị, olu na-alaghachi."
   },
   "semitone-neighbour": {
+    "label": "agbata obi ọkara ụda",
     "slots": {
+      "steps": "ọkara ụda",
       "value": "uru"
-    }
+    },
+    "help": "Ndetu ọ bụla dị n'ime ya na-eleta pitch dị ọkara ụda ole a anya wee laghachi: ndetu, agbata obi, ndetu."
   },
   "simple-tuplet": {
+    "label": "tuplet dị mfe",
     "slots": {
+      "count": "ndetu",
       "value": "uru"
-    }
+    },
+    "help": "Na-akpọ ndetu ole a na sol 4 n'oge otu uru: 3 n'ime 1/2 na-eme atọ n'otu."
   },
   "scalar-delta-pitch": {
-    "label": "mgbanwe scalar na pitch"
+    "label": "mgbanwe scalar pitch",
+    "help": "Nzọụkwụ usoro ụda ole ndetu ikpeazụ si na ndetu bu ya ụzọ bugharịa, dị obere karịa 0 mgbe ọ na-agbada."
   },
   "interval-name": {
     "label": "etiti oge",
     "slots": {
       "interval": "etiti oge"
     },
+    "help": "Ọkara ụda dị n'etiti oge nwere aha, dị ka 7 maka nke ise zuru oke. Tinye ya n'etiti ọkara ụda ma ọ bụ bugharịa ọkara ụda.",
     "options": {
-      "whole-tone": "dum ụda",
-      "diminished-octave": "Octave belatara",
-      "octave": "octave"
+      "perfect-1": "zuru oke 1",
+      "diminished-2": "belatara 2",
+      "augmented-1": "agbakwunyere 1",
+      "chromatic-semitone": "ọkara ụda chromatic",
+      "minor-2": "obere 2",
+      "major-2": "isi 2",
+      "whole-tone": "ụda zuru oke",
+      "diminished-3": "belatara 3",
+      "augmented-2": "agbakwunyere 2",
+      "minor-3": "obere 3",
+      "major-3": "isi 3",
+      "diminished-4": "belatara 4",
+      "augmented-3": "agbakwunyere 3",
+      "perfect-4": "zuru oke 4",
+      "augmented-4": "agbakwunyere 4",
+      "diminished-5": "belatara 5",
+      "perfect-5": "zuru oke 5",
+      "diminished-6": "belatara 6",
+      "augmented-5": "agbakwunyere 5",
+      "minor-6": "obere 6",
+      "major-6": "isi 6",
+      "diminished-7": "belatara 7",
+      "augmented-6": "agbakwunyere 6",
+      "minor-7": "obere 7",
+      "major-7": "isi 7",
+      "diminished-8": "belatara 8",
+      "diminished-octave": "octave belatara",
+      "augmented-7": "agbakwunyere 7",
+      "perfect-8": "zuru oke 8",
+      "octave": "octave",
+      "augmented-8": "agbakwunyere 8"
     }
+  },
+  "fixed-pitch": {
+    "label": "pitch",
+    "slots": {
+      "value": "pitch"
+    },
+    "help": "Pitch, dị ka sol 4. Tinye ya n'oghere na-anabata pitch."
+  },
+  "fixed-note-value": {
+    "label": "uru ndetu",
+    "slots": {
+      "value": "uru ndetu"
+    },
+    "help": "Uru ndetu, dị ka 1/4 maka otu ụzọ n'ụzọ anọ ndetu."
+  },
+  "fixed-instrument": {
+    "label": "ngwa",
+    "slots": {
+      "value": "ngwa"
+    },
+    "help": "Ngwa egwu, dị ka piano."
+  },
+  "menu": {
+    "muted": "Mechie ụda",
+    "soloed": "Naanị ya"
   }
 }

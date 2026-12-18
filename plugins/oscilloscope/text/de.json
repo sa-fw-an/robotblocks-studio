@@ -1,5 +1,18 @@
 {
+  "title": "Oszilloskop",
+  "description": "Sieh dir die Form des Klangs jeder Schildkröte gerade jetzt an, als bewegte Wellen.",
   "oscilloscope": {
-    "label": "Oszilloskop"
-  }
+    "label": "Oszilloskop",
+    "help": "Klicke, um das Oszilloskop zu öffnen: die Form des Klangs jeder Schildkröte gerade jetzt."
+  },
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "pause": "Pause",
+  "wave": "Die Welle des Klangs von Schildkröte {thread} gerade jetzt",
+  "noSound": "Spiel das Projekt ab, um für jede Schildkröte, die einen Klang macht, eine Welle zu sehen.",
+  "toolLine": "Sieh die Klangwelle, während sie spielt",
+  "play": "Spielen",
+  "zoomShown": "{zoom}×",
+  "turtles": "Klingende Schildkröten: {count}",
+  "noStart": "Beim Spielen startet noch nichts. Füge einen Starten-Block hinzu und drück dann Spielen."
 }

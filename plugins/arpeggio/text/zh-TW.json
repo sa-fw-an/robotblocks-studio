@@ -1,10 +1,32 @@
 {
+  "title": "琶音工具",
+  "description": "在格子的每一步標出一個半音，聽聽裡面的音符照著它彈出來，然後把它存成動作。",
   "templates": {
     "arpeggio": "琶音"
   },
-  "play": "玩",
+  "arpeggio": {
+    "label": "琶音",
+    "slots": {
+      "columns": "步數"
+    },
+    "help": "點一下，打開琶音工具，一個有這麼多步的格子。裡面的每個音符每一步彈一次，並升高那一步的半音數。"
+  },
+  "play": "播放",
   "stop": "停止",
+  "save": "儲存成動作",
   "clear": "清除",
-  "moveUp": "向上移動",
-  "moveDown": "下移"
+  "moveUp": "上移",
+  "moveDown": "下移",
+  "grid": "琶音步驟",
+  "semitones": "半音",
+  "cell": "第 {step} 步，升高 {semitones} 個半音",
+  "actionName": "琶音",
+  "steps": {
+    "save": "把琶音存成動作"
+  },
+  "toolDescription": "把和弦變成一種模式",
+  "more": "更多動作",
+  "status": "{steps} 步中標了 {marked} 步",
+  "playingStatus": "正在播放第 {step} 步，共 {steps} 步",
+  "made": "已做成琶音動作。按復原就能拿回來。"
 }

@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
     { "name": "data", "version": 1 },
@@ -18,17 +18,17 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 330, "y": 40 },
-    { "top": "b22", "x": 40, "y": 1412 },
-    { "top": "b34", "x": 40, "y": 940 },
-    { "top": "b66", "x": 40, "y": 2633 },
-    { "top": "b89", "x": 40, "y": 2161 },
+    { "top": "b0", "x": 330, "y": 463 },
+    { "top": "b22", "x": 40, "y": 1835 },
+    { "top": "b34", "x": 40, "y": 1363 },
+    { "top": "b66", "x": 40, "y": 3056 },
+    { "top": "b89", "x": 40, "y": 2584 },
     { "top": "b115", "x": 40, "y": 40 },
-    { "top": "b142", "x": 40, "y": 1797 },
-    { "top": "b161", "x": 40, "y": 1325 },
-    { "top": "b164", "x": 40, "y": 2546 },
-    { "top": "b247", "x": 40, "y": 3158 },
-    { "top": "b250", "x": 40, "y": 3018 }
+    { "top": "b142", "x": 40, "y": 2220 },
+    { "top": "b161", "x": 40, "y": 1748 },
+    { "top": "b164", "x": 40, "y": 2969 },
+    { "top": "b247", "x": 40, "y": 3581 },
+    { "top": "b250", "x": 40, "y": 3441 }
   ],
   "blocks": {
     "b140": { "name": "music.on-every-note", "slots": { "action": "action" }, "next": "b170" },

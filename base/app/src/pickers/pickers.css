@@ -15,16 +15,12 @@
 
 /* On a phone the picker is a bottom sheet across the whole width. It scrolls if it is taller or wider than the screen. */
 .rbs-picker-panel.is-sheet {
-  inset-inline: 0;
-  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: safe center;
   max-height: 75dvh;
   overflow: auto;
   padding-block-end: max(12px, env(safe-area-inset-bottom));
-  border-width: 1px 0 0;
-  border-radius: var(--rbs-radius-panel) var(--rbs-radius-panel) 0 0;
 }
 
 /* The sheet's top row: the handle in the middle, the close button at the end. */

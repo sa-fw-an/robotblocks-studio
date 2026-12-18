@@ -1,6 +1,20 @@
 {
   "title": "Igwefoto",
+  "description": "Ngọngọ na-ese foto site na igwefoto ka egosi ha n'ogbo. Vidiyo na-anọ na ngwaọrụ a.",
+  "refused": "Igwefoto gbanyụrụ, ya mere foto igwefoto tọgbọrọ chakoo. Kwe ka igwefoto rụọ ọrụ n'ihe nchọgharị ka i jiri ha.",
   "palettes": {
     "camera": "Igwefoto"
+  },
+  "camera": {
+    "label": "igwefoto",
+    "help": "Foto nke ihe igwefoto na-ahụ ugbu a, maka ngọngọ gosi na ọdịdị. Ihe nchọgharị na-ajụ otu ugboro maka igwefoto mgbe ị pịa Gwuo egwu."
+  },
+  "video": {
+    "label": "vidiyo",
+    "help": "Foto ọhụrụ site na igwefoto oge ọ bụla ọ na-agba. Gosi ya n'ime ngọngọ ruo mgbe ebighị ebi ka ị hụ vidiyo na-akpụ akpụ."
+  },
+  "stop-camera": {
+    "label": "kwụsị igwefoto",
+    "help": "Ọ na-ahapụ igwefoto, ka ọkụ ya nyụọ. Kwụsị na-emekwa nke a."
   }
 }

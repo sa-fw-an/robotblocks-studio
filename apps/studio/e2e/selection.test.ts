@@ -1,16 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import {
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
-  paletteBlock,
-  pickPreset,
-  workspace,
-  workspaceBlocks,
-} from './app-page';
-import type { Point } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { paletteBlock } from './palette-page';
+import { middleOf, mouseDrag } from './pointer-page';
+import type { Point } from './pointer-page';
 
 // A point on a block's own top bar, clear of its slots, where a press reaches the block.
 async function onTopBar(block: Locator): Promise<Point> {

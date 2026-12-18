@@ -57,65 +57,70 @@ function useCloseOnPressOutside(menu: RefObject<HTMLDivElement | null>, close: (
   }, [menu, close]);
 }
 
-// The page's two items, then the open project's.
-function listItems(
-  planet: Planet,
-  ask: (dialog: Dialog) => void,
-): { page: Item[]; project: Item[] } {
+type Ask = (dialog: Dialog) => void;
+
+// The page's items, then How it works.
+function pageItems(planet: Planet, ask: Ask): Item[] {
   const find = (key: string) => planet.api.text.find(`menu.${key}`);
-  const tracked = findTracked(planet.memory, planet.api.program.read().id);
   const show = (shown: Shown) => () => {
     planet.state.show(shown);
   };
-  const open = (dialog: Dialog) => () => {
-    ask(dialog);
+  const tutorial = () => {
+    ask({ kind: 'tutorial' });
   };
-  const page: Item[] = [
+  return [
     { words: find('explore'), icon: 'globe', act: show('explore') },
     { words: find('mine'), icon: 'folder', act: show('mine') },
+    { words: find('tutorial'), icon: 'help', act: tutorial },
   ];
-  if (tracked === undefined) {
-    const start = open({ kind: 'publish', target: null });
-    return { page, project: [{ words: find('startTracking'), icon: 'share', act: start }] };
-  }
-  return {
-    page,
-    project: [
-      {
-        words: find('saveMoment'),
-        icon: 'bookmark',
-        act: open({ kind: 'moment', target: tracked }),
-      },
-      {
-        words: find('timeTravel'),
-        icon: 'layers',
-        act: open({ kind: 'history', target: tracked }),
-      },
-    ],
-  };
 }
 
-// What the menu says about the open project: tracked or not, and what it was remixed from.
+// The open project's items: Track my project, or Save this moment and Time travel once it is tracked.
+function projectItems(planet: Planet, ask: Ask): Item[] {
+  const find = (key: string) => planet.api.text.find(`menu.${key}`);
+  const tracked = findTracked(planet.memory, planet.api.program.read().id);
+  if (tracked === undefined) {
+    const track = () => {
+      ask({ kind: 'track' });
+    };
+    return [{ words: find('track'), icon: 'bookmark', act: track }];
+  }
+  const saveMoment = () => {
+    ask({ kind: 'moment', target: tracked, then: null });
+  };
+  const travel = () => {
+    planet.state.showTimeTravel(tracked.repoName);
+  };
+  return [
+    { words: find('saveMoment'), icon: 'save', act: saveMoment },
+    { words: find('timeTravel'), icon: 'undo', act: travel },
+  ];
+}
+
+// What the menu says about the open project: tracked or not, waiting to go online, and what it was remixed from.
 function ProjectLine({ planet, id }: { planet: Planet; id: string }): ReactNode {
   const find = (key: string) => planet.api.text.find(`menu.${key}`);
-  const openId = planet.api.program.read().id;
-  const tracked = findTracked(planet.memory, openId);
-  const remixOf = planet.memory.remixOf?.project === openId ? planet.memory.remixOf : null;
+  const tracked = findTracked(planet.memory, planet.api.program.read().id);
+  if (tracked === undefined) {
+    return (
+      <div className="planet-menu-head" id={id}>
+        <span className="planet-dot" aria-hidden="true" />
+        <div>
+          <strong>{find('notTracked')}</strong>
+          <span>{find('notTrackedHint')}</span>
+        </div>
+      </div>
+    );
+  }
+  const credit = tracked.remixedFrom;
   return (
     <div className="planet-menu-head" id={id}>
-      <span
-        className={tracked === undefined ? 'planet-dot' : 'planet-dot is-on'}
-        aria-hidden="true"
-      />
+      <span className="planet-dot is-on" aria-hidden="true" />
       <div>
-        <strong>{tracked === undefined ? find('notTracked') : find('tracked')}</strong>
-        <span>
-          {tracked === undefined
-            ? find('notTrackedHint')
-            : find('trackedAs').replace('{title}', tracked.title)}
-        </span>
-        {remixOf !== null && (
-          <span>{planet.api.text.find('card.remixedFrom').replace('{title}', remixOf.title)}</span>
+        <strong>{find('tracked').replace('{title}', tracked.title)}</strong>
+        <span>{find(tracked.ownerKey === null ? 'waiting' : 'trackedHint')}</span>
+        {credit !== null && (
+          <span>{planet.api.text.find('card.remixedFrom').replace('{title}', credit.title)}</span>
         )}
       </div>
     </div>
@@ -139,7 +144,7 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
   ));
 }
 
-/** The globe's menu: Explore and My projects, then Start tracking, or Save this moment and Time travel for a tracked project. */
+/** The globe's menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects and How it works. */
 export function GlobeMenu({
   planet,
   ask,
@@ -158,7 +163,8 @@ export function GlobeMenu({
   useEffect(() => {
     menu.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
   }, []);
-  const { page, project } = listItems(planet, ask);
+  const project = projectItems(planet, ask);
+  const page = pageItems(planet, ask);
   return (
     <div
       ref={menu}
@@ -172,9 +178,9 @@ export function GlobeMenu({
       }}
     >
       <ProjectLine planet={planet} id={headId} />
-      <MenuItems items={page} close={close} />
-      <div className="planet-menu-line" role="separator" />
       <MenuItems items={project} close={close} />
+      <div className="planet-menu-line" role="separator" />
+      <MenuItems items={page} close={close} />
     </div>
   );
 }
