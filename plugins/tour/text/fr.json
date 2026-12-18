@@ -1,78 +1,220 @@
 {
+  "title": "Visite guidée",
+  "description": "Une visite de bienvenue en diapositives pour ta première venue, avec une courte visite de la fenêtre, à refaire quand tu veux.",
   "start": "Faire une visite",
+  "stepCount": "Étape {number} sur {count}",
+  "back": "Retour",
+  "skip": "Passer la visite",
   "next": "Suivant",
+  "done": "Terminé",
+  "steps": {
+    "palettes": "Voici les palettes. Chacune contient des blocs : fais glisser un bloc dehors, ou appuie sur Entrée dessus.",
+    "workspace": "Voici l'espace de travail. Emboîte des blocs ici pour faire ton programme.",
+    "play": "Appuie sur Jouer pour lancer ton programme, et sur Arrêter pour le finir.",
+    "stage": "La scène montre ce que ton programme dessine et fait bouger.",
+    "settings": "Paramètres contient ta langue, l'apparence et la taille de la fenêtre, et les extensions. Tu peux refaire cette visite avec le bouton juste à côté."
+  },
+  "slidesTitle": "Visite de bienvenue",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Diapositive {number} sur {count}",
+  "previousSlide": "Diapositive précédente",
+  "nextSlide": "Diapositive suivante",
+  "finish": "Terminer",
+  "close": "Fermer la visite",
+  "showMe": "Montre-moi",
+  "showAround": "Fais-moi visiter",
+  "pictureWords": {
+    "run": {
+      "play": "Jouer",
+      "stop": "Arrêter",
+      "step": "Pas à pas",
+      "slow": "Lent"
+    },
+    "home": "Accueil",
+    "untitled": "Projet sans titre",
+    "saved": "Enregistré",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "help": "Aide",
+    "more": "Plus",
+    "settings": "Paramètres",
+    "projectMenu": {
+      "save": "Enregistrer",
+      "saveHelp": "Le garder comme fichier sur cet appareil.",
+      "saveCopy": "Enregistrer une copie",
+      "saveCopyHelp": "Un nouveau fichier avec les mêmes blocs.",
+      "open": "Ouvrir…",
+      "openHelp": "Un projet de Mes projets ou un fichier.",
+      "newProject": "Nouveau",
+      "newProjectHelp": "Commencer avec un espace de travail vide.",
+      "examples": "Exemples…",
+      "examplesHelp": "Des projets tout prêts à jouer et à changer.",
+      "savePoints": "Points de sauvegarde…",
+      "savePointsHelp": "Garde des versions de ton projet et retrouve-les.",
+      "export": "Exporter…",
+      "exportHelp": "Faire une image, un son ou un fichier à partager."
+    },
+    "pickerTitle": "Qui crée aujourd'hui ?",
+    "starter": "Débutant",
+    "music": "Musique",
+    "art": "Art",
+    "studio": "Studio",
+    "welcomeBack": "Bon retour",
+    "lastProject": "Dernier projet",
+    "savedJustNow": "Enregistré à l'instant",
+    "continue": "Continuer",
+    "newProject": "Nouveau projet",
+    "newProjectAbout": "Commencer avec un espace de travail vide",
+    "examples": "Exemples",
+    "examplesAbout": "Ouvrir un projet prêt à jouer",
+    "planet": "Planète",
+    "lessons": "Leçons",
+    "blocks": "Blocs",
+    "hidePanel": "Masquer le panneau latéral",
+    "tools": "Outils",
+    "add": "Ajouter",
+    "flow": "Flux",
+    "action": "Action",
+    "graphics": "Graphismes",
+    "blockHelp": "Aide des blocs",
+    "shortcuts": "Raccourcis clavier",
+    "about": "À propos",
+    "duplicate": "Dupliquer",
+    "copy": "Copier",
+    "delete": "Supprimer",
+    "saveToMyBlocks": "Enregistrer dans Mes blocs",
+    "paste": "Coller",
+    "tidyUp": "Ranger",
+    "collapseAll": "Tout replier",
+    "showAll": "Afficher tous les blocs",
+    "select": "Sélectionner des blocs",
+    "trash": "Corbeille",
+    "zoomOut": "Dézoomer",
+    "zoomIn": "Agrandir",
+    "stage": "Scène",
+    "grid": "Grille",
+    "wrap": "Les tortues traversent les bords de la scène",
+    "clear": "Effacer la scène",
+    "minimizeStage": "Réduire la scène",
+    "maximizeStage": "Agrandir la scène au maximum",
+    "makeMusic": "Faire de la musique",
+    "phraseMaker": "Créateur de phrases",
+    "phraseMakerAbout": "Clique sur la grille pour écrire un air",
+    "rhythmMaker": "Créateur de rythme",
+    "rhythmMakerAbout": "Tape des motifs de batterie",
+    "toolWindow": {
+      "minimize": "Réduire",
+      "maximize": "Agrandir au maximum",
+      "dock": "Ancrer à côté des panneaux latéraux",
+      "undock": "Flotter au-dessus de la fenêtre",
+      "close": "Fermer"
+    },
+    "saveAsAction": "Enregistrer comme action",
+    "toolStatus": "Lignes : 6 · notes : 7",
+    "ask": "Demander",
+    "askAbout": "Des réponses sur ce projet",
+    "helper": "Assistant",
+    "tuneMaker": "Créateur d'airs",
+    "reflection": "Réflexion",
+    "askModes": "Modes",
+    "askStatus": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
+    "general": "Général",
+    "look": "Apparence et taille",
+    "plugins": "Extensions",
+    "theme": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "highContrast": "Contraste élevé",
+    "start": "commencer",
+    "forward": "avancer",
+    "right": "droite",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Jouer"
+    "welcome": {
+      "title": "Bienvenue dans RobotBlocks Studio",
+      "text": "RobotBlocks Studio est un ensemble d'outils pour explorer la musique et le dessin en s'amusant. Emboîte des blocs, puis appuie sur Jouer."
     },
-    "stop": {
-      "title": "Arrêter"
+    "turtle": {
+      "title": "Voici la tortue !",
+      "text": "Chaque pile qui commence par un bloc commencer a une tortue. Elle joue et dessine pendant que sa pile tourne. Commençons la visite !"
     },
-    "newProject": {
-      "title": "Nouveau projet"
-    },
-    "openFile": {
-      "title": "Charger le projet à partir du fichier"
-    },
-    "save": {
-      "title": "Enregistrer le projet"
-    },
-    "examples": {
-      "title": "Exemples"
-    },
-    "help": {
-      "title": "Aide"
-    },
-    "slow": {
-      "title": "Exécuter lentement"
-    },
-    "step": {
-      "title": "Exécuter pas à pas"
-    },
-    "theme": {
-      "title": "Changer le theme"
-    },
-    "trash": {
-      "title": "Restaurer"
-    },
-    "language": {
-      "title": "Sélectionner la langue",
-      "text": "Sélectionnez votre préférence linguistique."
-    },
-    "blockMenu": {
-      "title": "Menu contextuel pour les blocs",
-      "text": "Faites un clic droit sur un bloc pour accéder aux actions courantes."
-    },
-    "delete": {
-      "title": "Supprimer",
-      "text": "Pour supprimer un bloc, faites un clic droit dessus. Ensuite, vous verrez l'option de suppression."
-    },
-    "copy": {
-      "title": "Copie",
-      "text": "Pour copier un bloc, faites un clic droit dessus. Ensuite, vous verrez l'option de copie."
-    },
-    "grid": {
-      "title": "Grille"
-    },
-    "clear": {
-      "title": "Effacer"
+    "picker": {
+      "title": "Qui crée aujourd'hui ?",
+      "text": "La première fois que tu viens, tu choisis qui crée aujourd'hui : Débutant, Musique, Art ou Studio. Ses blocs et ses outils s'affichent en premier. Tu peux le changer quand tu veux dans Paramètres › Extensions › Ce que tu crées."
     },
     "home": {
-      "title": "Accueil"
+      "title": "Accueil",
+      "text": "L'Accueil s'ouvre chaque fois que tu reviens. Continue ton dernier projet, commence un Nouveau projet, ou ouvre Exemples, Planète, Leçons ou l'un de Mes projets. L'icône de l'appli dans la barre d'outils rouvre l'Accueil."
     },
-    "select": {
-      "title": "Sélectionner"
+    "toolbar": {
+      "title": "La barre d'outils",
+      "text": "Le nom du projet, Annuler et Rétablir sont au début de la barre d'outils. Les boutons pour lancer sont au milieu. À la fin, il y a des boutons comme Aide, la visite et Paramètres. Quand la fenêtre est étroite, les boutons qui ne tiennent pas passent dans Plus."
+    },
+    "projectMenu": {
+      "title": "Le menu du projet",
+      "text": "Appuie sur le nom du projet pour le renommer. Tu peux aussi Enregistrer le projet comme fichier, Enregistrer une copie, Ouvrir… un autre projet, en commencer un Nouveau, choisir dans Exemples…, revenir à un de ses Points de sauvegarde… ou Exporter… le projet. Tes projets s'enregistrent aussi tout seuls dans ce navigateur."
     },
     "palettes": {
-      "title": "Les boutons de la palette"
+      "title": "Palettes",
+      "text": "La barre au bord de la fenêtre a un bouton pour chaque palette. Appuie sur l'un d'eux pour voir ses blocs dans le panneau latéral, puis fais glisser un bloc sur l'espace de travail. Masque le panneau latéral pour donner plus de place à tes blocs."
+    },
+    "blockMenu": {
+      "title": "Le menu du bloc",
+      "text": "Fais un clic droit sur un bloc, ou appuie longtemps dessus, pour ouvrir son menu : Aide, Dupliquer, Copier, Supprimer et Enregistrer dans Mes blocs."
+    },
+    "delete": {
+      "title": "Supprimer, corbeille et annuler",
+      "text": "Choisis Supprimer dans le menu d'un bloc, ou appuie sur la touche Suppr. Les blocs supprimés attendent dans la corbeille, alors tu peux les récupérer. Annuler défait n'importe quel changement."
+    },
+    "workspace": {
+      "title": "L'espace de travail",
+      "text": "Les boutons dans le coin de l'espace de travail servent à sélectionner plusieurs blocs d'un coup, ouvrir la corbeille, Afficher tous les blocs, et dézoomer ou zoomer. Fais un clic droit sur l'espace de travail pour coller, ranger tes blocs, ou tous les replier et les déplier."
+    },
+    "play": {
+      "title": "Jouer et Arrêter",
+      "text": "Appuie sur Jouer pour lancer ton projet, et sur Arrêter pour le finir. La touche Espace lance et arrête aussi, et Escape arrête."
+    },
+    "step": {
+      "title": "Pas à pas et Lent",
+      "text": "Appuie sur Pas à pas pour lancer le projet un bloc à la fois. Appuie sur Lent pour le lancer lentement ; Paramètres › Général règle la lenteur."
+    },
+    "stage": {
+      "title": "La fenêtre de la scène",
+      "text": "La scène montre ce que ton programme dessine. Fais glisser son titre pour la déplacer, et son coin pour changer sa taille. Réduire la range dans la barre du bas, et Agrandir au maximum lui fait remplir la fenêtre."
+    },
+    "stageButtons": {
+      "title": "Grille, Traverser les bords et Effacer",
+      "text": "Les boutons de la scène : Grille dessine des lignes derrière le dessin, Traverser les bords fait revenir de l'autre côté une tortue qui sort par un bord, et Effacer efface le dessin."
+    },
+    "tools": {
+      "title": "Outils",
+      "text": "Outils, en bas de la barre latérale, montre tous les outils par groupes, comme Faire de la musique. Sur un téléphone, c'est l'onglet Outils en bas. Chaque outil s'ouvre dans sa propre fenêtre : d'abord son action principale, puis son travail, et une ligne d'état en bas."
+    },
+    "ask": {
+      "title": "Demander",
+      "text": "Demander s'ouvre à côté de tes blocs. L'Assistant répond aux questions et peut créer ou réparer un projet, le Créateur d'airs crée des airs, et Réflexion parle de ce que tu as créé. Demander a besoin d'un serveur : ajoute son adresse dans Paramètres › Général."
+    },
+    "planetLessons": {
+      "title": "Planète et Leçons",
+      "text": "Planète partage tes projets et trouve ce que les autres partagent. Les Leçons sont des étapes guidées avec des badges et un Journal d'explorateur. Ouvre-les depuis l'Accueil ou depuis la liste des outils."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Extensions. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
+    },
+    "help": {
+      "title": "Aide",
+      "text": "Le bouton Aide ouvre Aide des blocs, qui dit ce que fait chaque bloc, Raccourcis clavier, avec toutes les touches, et À propos. Appuie sur ? sur un bloc pour lire son aide."
+    },
+    "keys": {
+      "title": "Clavier",
+      "text": "Appuie sur F6 pour sauter entre la barre d'outils, les palettes, l'espace de travail et la scène. Tab se déplace à l'intérieur de chacun."
     },
     "done": {
-      "title": "Félicitations !"
+      "title": "Félicitations !",
+      "text": "Tu as fini la visite. Amuse-toi bien avec RobotBlocks Studio !"
     }
-  },
-  "pictureWords": {
-    "start": "commence",
-    "wrap": "envelopper",
-    "clear": "Effacer"
   }
 }

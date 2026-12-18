@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG ñeguenohẽ",
+  "description": "Oñongatu ñehechaukaha ta’ãngambyry archivo SVG ramo: línea, myenyhẽ ha ñe’ẽ ta’ãnga ramo opytáva hesakã oimeraẽ tuichakuépe.",
+  "label": "Ñehechaukaha ta’ãngambyry (SVG)",
+  "labelNow": "Ñehechaukaha ta’ãngambyry ko’ág̃aguaicha (SVG)",
+  "save-svg": {
+    "label": "ñongatu SVG ramo",
+    "slots": {
+      "file": "marandurenda"
+    },
+    "help": "Oñongatu escenario ra’anga ojeguerekoháicha ko’ãgaite SVG marandurenda ramo."
+  },
+  "no-background": {
+    "label": "ijapyre’ỹ",
+    "help": "Ndoikéi ijapyre SVG marandurenda ko ñemboguata oñongatúvape, upéicha ra’anga opyta peteĩ apyre hesakãvape."
+  }
+}

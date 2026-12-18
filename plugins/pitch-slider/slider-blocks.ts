@@ -1,6 +1,6 @@
 import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../music/services';
-import type { SoundService } from '../sound/services';
+import type { NoteBooking, PreviewStep, SoundService } from '../sound/services';
 import type { ToolsService } from '../tools/services';
 import { readSetupFrequencies } from './frequencies';
 
@@ -11,6 +11,8 @@ const SECONDS_PER_MINUTE = 60;
 // Each slider is saved as a 1/8 note; the hertz keep two decimals, as the label shows.
 const SAVED_NOTE_VALUE = '1/8';
 const HUNDREDTHS = 100;
+// A beat is a quarter note, so a 1/8 note is half a beat.
+const SAVED_NOTE_BEATS = 0.5;
 
 /** The sliders' starting frequencies, from the tool block that opened the tool; none opened it from Settings › Tools…. */
 export function readStartingFrequencies(api: PluginApi, toolBlock: BlockId | undefined): number[] {
@@ -18,15 +20,29 @@ export function readStartingFrequencies(api: PluginApi, toolBlock: BlockId | und
   return readSetupFrequencies(tools.listSetup(api.program.read(), toolBlock));
 }
 
-/** Plays a frequency now for `beats` beats at the project's tempo, as a preview. */
-export function playTone(api: PluginApi, hz: number, beats: number): void {
+// A tone of `beats` beats at the project's tempo.
+function toneOf(api: PluginApi, hz: number, beats: number): Omit<NoteBooking, 'at'> {
   const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
-  api.services.get<SoundService>('sound').playNow({
+  const length = (beats * SECONDS_PER_MINUTE) / tempo;
+  return {
     channel: PREVIEW_CHANNEL,
     instrument: PREVIEW_INSTRUMENT,
     hz,
-    length: (beats * SECONDS_PER_MINUTE) / tempo,
+    length,
     volume: PREVIEW_VOLUME,
+  };
+}
+
+/** Plays a frequency now for `beats` beats at the project's tempo, as a preview. */
+export function playTone(api: PluginApi, hz: number, beats: number): void {
+  api.services.get<SoundService>('sound').playNow(toneOf(api, hz, beats));
+}
+
+/** What Play sounds: each slider's frequency in turn, as long as the 1/8 note Save as action writes. */
+export function playSteps(api: PluginApi, frequencies: readonly number[]): PreviewStep[] {
+  return frequencies.map((hz) => {
+    const tone = toneOf(api, hz, SAVED_NOTE_BEATS);
+    return { seconds: tone.length, notes: [tone], hits: [] };
   });
 }
 

@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Spartito dal vivo",
+  "description": "Guarda il programma come spartito mentre suona: le sue note, i tamburi e le mosse della tartaruga su un'unica linea del tempo.",
+  "live-score": {
+    "label": "spartito dal vivo",
+    "help": "Clicca per aprire lo Spartito dal vivo: le note, i tamburi e le mosse della tartaruga del programma disegnati come spartito mentre suona."
+  },
+  "empty": "Premi Suona per vedere qui lo spartito.",
+  "turtleNumber": "tartaruga {number}",
+  "follow": "Segui",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Rimpicciolisci",
+    "in": "Ingrandisci",
+    "reset": "{percent}, torna alla dimensione normale"
+  },
+  "playBar": "Suona la battuta {bar}",
+  "view": "Vista",
+  "staff": "Pentagramma",
+  "pianoRoll": "Rullo di pianoforte",
+  "mode": {
+    "label": "Modalità",
+    "view": "Guarda",
+    "edit": "Modifica"
+  },
+  "condensed": {
+    "parts": "Parti",
+    "separate": "Parti separate",
+    "condensed": "Unite",
+    "name": "Tutte le parti",
+    "unavailable": "Unite ha bisogno che tutte le parti abbiano lo stesso tempo musicale, così le stanghette coincidono. Queste parti hanno tempi diversi: passa a Parti separate per vederle."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "a {instrument}",
+  "centsFromKey": "{cents} cent da {key}",
+  "clefLines": {
+    "forward": "avanti",
+    "back": "indietro",
+    "left": "sinistra",
+    "right": "destra",
+    "set": "imposta"
+  },
+  "moves": {
+    "forward": "avanti {amount}",
+    "back": "indietro {amount}",
+    "left": "sinistra {amount}",
+    "right": "destra {amount}",
+    "arc": "arco {angle}, raggio {radius}",
+    "setHeading": "imposta direzione {heading}",
+    "setXY": "imposta x {x}, y {y}",
+    "bezier": "bezier fino a x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, battuta {bar}, {thread}",
+    "move": "{move}, {seconds} secondi, {thread}",
+    "pickupNote": "{sound}, {value}, anacrusi, {thread}"
+  },
+  "values": {
+    "whole": "semibreve",
+    "half": "minima",
+    "quarter": "semiminima",
+    "eighth": "croma",
+    "sixteenth": "semicroma",
+    "thirtySecond": "biscroma",
+    "sixtyFourth": "semibiscroma",
+    "dotted": "{value} puntata",
+    "doubleDotted": "{value} doppiamente puntata",
+    "other": "nota da {value}"
+  },
+  "edit": {
+    "changed": "Cambiato in {value}.",
+    "fromBlocks": "Questo viene da altri blocchi. Cambialo nei blocchi.",
+    "onlyInBlocks": "Questo si può cambiare solo nei blocchi.",
+    "setDrum": "Questo tamburo viene da un blocco imposta tamburo. Cambialo nei blocchi.",
+    "changesAll": "Cambia tutti i posti dove suona questo blocco: {count}.",
+    "added": "Aggiunto {value}. Premi Suona per sentirlo.",
+    "notOnce": "La nota prima di questo punto suona più di una volta. Aggiungi la nota nei blocchi.",
+    "tied": "Legata alla nota successiva. Premi Suona per sentirla.",
+    "untied": "Legatura tolta. Premi Suona per sentirla.",
+    "noNextNote": "Non c'è nessuna nota dopo questa a cui legarla.",
+    "tieNotNext": "La nota successiva non è il blocco subito dopo questo. Legale nei blocchi.",
+    "tieSamePitch": "Una legatura unisce la stessa altezza, e queste note non ne hanno nessuna in comune.",
+    "tupletMade": "Creato un gruppo irregolare di {count} note. Premi Suona per sentirlo.",
+    "tupletRemoved": "Gruppo irregolare tolto. Premi Suona per sentirlo.",
+    "tupletTooFew": "Non ci sono {count} note a partire da questa.",
+    "tupletNotInRow": "Queste {count} note non sono blocchi nota in fila. Crea il gruppo irregolare nei blocchi.",
+    "notTuplet": "Queste {count} note sommate fanno un valore di nota normale, quindi non formano un gruppo irregolare.",
+    "inTuplet": "Questa nota è già in un gruppo irregolare. Cambiala nei blocchi.",
+    "unevenShift": "Blocchi come inverti intorno a questa nota spostano ogni altezza in modo diverso. Cambiala nei blocchi.",
+    "tiedWrittenDifferently": "Queste note legate sono scritte in modo diverso, quindi non possono cambiare insieme. Cambiale nei blocchi.",
+    "condensed": "Passa a Parti separate per modificare."
+  },
+  "steps": {
+    "pitch": "Cambia un'altezza sullo Spartito dal vivo",
+    "length": "Cambia la durata di una nota sullo Spartito dal vivo",
+    "drum": "Cambia un tamburo sullo Spartito dal vivo",
+    "move": "Cambia una mossa della tartaruga sullo Spartito dal vivo",
+    "add": "Aggiungi una nota dallo Spartito dal vivo",
+    "tie": "Lega le note sullo Spartito dal vivo",
+    "untie": "Slega le note sullo Spartito dal vivo",
+    "tuplet": "Crea un gruppo irregolare sullo Spartito dal vivo",
+    "untuplet": "Togli un gruppo irregolare sullo Spartito dal vivo"
+  },
+  "slots": {
+    "steps": "passi",
+    "degrees": "gradi",
+    "angle": "angolo",
+    "radius": "raggio",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Ciclo, {passes} giri, {thread}"
+  },
+  "actions": {
+    "label": "Nota scelta",
+    "tie": "Lega",
+    "tuplet": "Gruppo irregolare…",
+    "tupletCounts": "Gruppo irregolare di quante note",
+    "tupletOf": "Gruppo irregolare di {count} note"
+  },
+  "toolLine": "Guarda le note come spartito mentre suonano",
+  "play": "Suona"
+}

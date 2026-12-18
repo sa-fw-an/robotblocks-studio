@@ -1,5 +1,48 @@
 {
+  "title": "Henda",
+  "description": "Peteĩ tabla ko’ag̃agua peteĩteĩ karumbe repy rehegua, ha’eháicha hempo ha ipu ipahaitéva, programa oguata aja.",
   "status": {
-    "label": "henda"
+    "label": "henda",
+    "help": "Eikutu embojuruja hag̃ua Henda tembipuru’i: peteĩ tabla ko’ag̃agua peteĩteĩ karumbe repy rehegua programa oguata aja. Emoĩ ehai bloque ipype, peteĩteĩ oguerekóva peteĩ tepy ha’eháicha x térã peteĩ variable, eiporavo hag̃ua columna."
+  },
+  "nothingRunning": "Mba’eve ndoguatái. Eikutu Embopu rehecha hag̃ua peteĩteĩ karumbe repy ko’ápe.",
+  "caption": "Peteĩteĩ karumbe repy programa oguata aja",
+  "thread": "Karumbe",
+  "time": "Tiempo (s)",
+  "yes": "heẽ",
+  "no": "nahániri",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Ta’ãha",
+      "key": "Clave",
+      "instrument": "Tembiporu",
+      "volume": "Tuichakue",
+      "wholeNotesPlayed": "Nota entera oñembopúva",
+      "beat": "Tytýi",
+      "bar": "Compás",
+      "lastPitch": "Pu ipahaitéva"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Rumbo"
+    }
+  },
+  "harmony": {
+    "label": "Armonía",
+    "consonant": "ojoguerahapóva",
+    "dissonant": "ndojoguerahapóiva",
+    "parallelFifths": "poha paralela",
+    "parallelOctaves": "octava paralela",
+    "hiddenFifths": "poha kañymbyre",
+    "hiddenOctaves": "octava kañymbyre"
+  },
+  "toolLine": "Ehecha tepy oñemoambue oguata aja",
+  "play": "Embopu",
+  "statusLine": {
+    "ready": "Eikutu Embopu rehecha hag̃ua tepy oñemoambue.",
+    "running": "Oguata hína. Tepy oñembopyahu bloque oguata aja.",
+    "noStart": "Mba’eve ndoñepyrũi gueteri Embopu-pe. Embojoapy peteĩ bloque ñepyrũ, upéi eikutu Embopu."
   }
 }

@@ -12,6 +12,10 @@ export default defineBlock({
   },
   slots: { value: { type: 'anything', default: 'hello' } },
   run(ctx, { value }) {
-    ctx.send('logic.printed', { text: valueToPrintedText(ctx, value), thread: ctx.thread.id });
+    ctx.send('logic.printed', {
+      text: valueToPrintedText(ctx, value),
+      thread: ctx.thread.id,
+      block: ctx.block,
+    });
   },
 });

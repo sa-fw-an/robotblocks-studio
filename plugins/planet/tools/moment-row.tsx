@@ -1,0 +1,121 @@
+import type { ReactNode } from 'react';
+import type { MyProject } from '../planet-memory';
+import { isStart } from '../read-versions';
+import { ActionButtons } from './action-buttons';
+import type { Action } from './action-buttons';
+import { createdOf, messageOf } from './moments';
+import type { Moment } from './moments';
+import type { Dialog } from './planet-dialogs';
+import { ProjectPicture } from './project-picture';
+import { sayWhen } from './relative-time';
+import { useMomentPicture } from './use-picture';
+import type { Planet } from './use-planet';
+
+/** Where one row sits on the path, and what it may do. */
+type RowPlace = {
+  isHere: boolean;
+  isNewest: boolean;
+  // Only the project open now can go back to one of its moments.
+  isOpenHere: boolean;
+  hasPicture: boolean;
+};
+
+type RowProps = {
+  planet: Planet;
+  target: MyProject;
+  moment: Moment;
+  place: RowPlace;
+  // Go back and Undo my changes ask first, in a dialog.
+  ask: (dialog: Dialog) => void;
+};
+
+/** The words for a moment: its message, or "Where it started" for the first files. */
+export function wordsOf(planet: Planet, moment: Moment): string {
+  const isFirst = moment.kind === 'version' && isStart(moment.version);
+  if (isFirst || messageOf(moment).trim() === '') return planet.api.text.find('travel.start');
+  return messageOf(moment);
+}
+
+function rowActions(props: RowProps): Action[] {
+  const { planet, target, moment, place } = props;
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const words = wordsOf(planet, moment);
+  const open: Action = {
+    words: find('open'),
+    look: 'is-small is-quiet',
+    label: find('openLabel').replace('{message}', words),
+    act: () => {
+      planet.openMoment(target, moment);
+    },
+  };
+  if (!place.isOpenHere) return [open];
+  if (place.isHere) {
+    const clear = {
+      words: find('clear'),
+      look: 'is-small',
+      act: () => {
+        props.ask({ kind: 'clear', target, here: moment });
+      },
+    };
+    return [clear, open];
+  }
+  const goBack: Action = {
+    words: find('goBack'),
+    look: 'is-small is-soft',
+    icon: 'undo',
+    label: find('goBackLabel').replace('{message}', words),
+    act: () => {
+      props.ask({ kind: 'goBack', target, moment });
+    },
+  };
+  return [goBack, open];
+}
+
+// A draft always says it waits; the moment the project is at says so, else the newest says it is.
+function Badges({ planet, moment, place }: Pick<RowProps, 'planet' | 'moment' | 'place'>) {
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const isDraft = moment.kind === 'draft';
+  return (
+    <>
+      {isDraft && <span className="planet-badge is-waiting">{find('waiting')}</span>}
+      {place.isHere && <span className="planet-badge is-here">{find('here')}</span>}
+      {!place.isHere && !isDraft && place.isNewest && (
+        <span className="planet-badge">{find('newest')}</span>
+      )}
+    </>
+  );
+}
+
+function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'target' | 'moment'>) {
+  const picture = useMomentPicture(planet.parts, target, moment);
+  const alt = planet.api.text
+    .find('travel.pictureAlt')
+    .replace('{message}', wordsOf(planet, moment));
+  return <ProjectPicture src={picture} alt={alt} noPicture="" />;
+}
+
+/** One moment on Time travel's path: a small picture, what changed and when, and Go back or Open. */
+export function MomentRow(props: RowProps): ReactNode {
+  const { planet, moment, place } = props;
+  const words = wordsOf(planet, moment);
+  return (
+    <li className={place.isHere ? 'planet-moment is-here' : 'planet-moment'}>
+      <span className="planet-moment-picture">
+        {place.hasPicture && <MomentPicture {...props} />}
+      </span>
+      <div className="planet-moment-words">
+        <div className="planet-moment-head">
+          <strong>{words}</strong>
+          <Badges planet={planet} moment={moment} place={place} />
+        </div>
+        <span className="planet-quiet">{sayWhen(planet.api, createdOf(moment))}</span>
+        <ActionButtons
+          className="planet-moment-actions"
+          label={words}
+          actions={rowActions(props)}
+          isBusy={planet.isBusy}
+        />
+      </div>
+    </li>
+  );
+}

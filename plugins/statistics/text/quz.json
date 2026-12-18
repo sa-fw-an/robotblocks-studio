@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Yupaykuna",
+  "description": "Proyectoyki mayqin bloquekunata llamk’achisqanpa siq’in, waqachisqanmanta siq’isqanmantawan yupaykuna.",
+  "statistics": {
+    "label": "yupaykuna",
+    "help": "Ñit’iy Yupaykuna llamk’anata kicharinaykipaq: proyectoyki llamk’achisqan bloquekunapa siq’in, waqachisqan notakunamanta, tankarkunamanta, tortuga kuyuykunamantawan yupaykuna."
+  },
+  "refresh": "Musuqchay",
+  "counted": "Yupaykuna musuqchasqa.",
+  "uses": "Proyectoyki llamk’achisqan",
+  "usesCaption": "Sapa yapanamanta bloquekuna",
+  "plugin": "Yapana nisqa",
+  "blocks": "Bloquekuna",
+  "noBlocks": "Manaraq bloquekuna kanchu. Wakin bloquekunata yapay kaypi yupasqata rikunaykipaq.",
+  "played": "Waqachisqan",
+  "counting": "Proyectota ch’inllapi waqachishan yupanapaq…",
+  "notes": "Waqachisqa notakuna:",
+  "noNotes": "Mana notakuna waqachisqachu",
+  "lowest": "Aswan uray nota:",
+  "highest": "Aswan hanaq nota:",
+  "noteNames": "Llamk’achisqa nota sutikuna:",
+  "listSeparator": ", ",
+  "triplets": "Kimsayuqkunapi notakuna:",
+  "quintuplets": "Pichqayuqkunapi notakuna:",
+  "drumHits": "Tankar takaykuna:",
+  "noDrums": "Mana tankar takaykuna",
+  "moved": "Kuyuq tortugakuna:",
+  "drew": "Siq’iq tortugakuna:",
+  "steps": "{steps} puriykuna",
+  "noMoves": "Mana tortuga kuyuykuna",
+  "runLength": "Purisqanpa unaynin:",
+  "seconds": "{seconds} segundokuna",
+  "endedWithError": "Huk bloqueqa pantayniyuqmi karqan, chayrayku proyecto waqachisqanmanta wakinqa kaypi pisinmancha.",
+  "endedAtTimeLimit": "Proyectoqa {seconds} segundokunamanta aswan unayta waqan, chayrayku qallariyllanmi yupasqa.",
+  "endedAtBlockLimit": "Proyectoqa ancha achka bloquekunata purichin tukunanpaq, chayrayku qallariyllanmi yupasqa.",
+  "toolLine": "Proyectoyki llamk’achisqan waqachisqanpas",
+  "total": "Proyectopi bloquekuna: {count}",
+  "rubric": {
+    "title": "Llamk’achisqa yachaykuna",
+    "caption": "Sapa pachamanta hayk’a rikch’aq bloquekuna",
+    "areas": {
+      "rhythm": "Taki muyuchik",
+      "pitch": "Kunka",
+      "tone": "Tono",
+      "mouse": "Tortuga",
+      "pen": "Qillqana",
+      "number": "Yupay",
+      "flow": "Purisqan",
+      "action": "Ruway",
+      "sensors": "Musyapakuq",
+      "media": "Imayna llamk’anapaq",
+      "mice": "Tortugakuna"
+    }
+  }
+}

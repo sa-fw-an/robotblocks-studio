@@ -35,9 +35,18 @@ async function editRow(
   return started.record;
 }
 
+// The add-row bar has a plain Pitch button too; the pitch list's name goes on with the picked pitch.
+function pitchButton(): HTMLElement {
+  return screen.getByRole('button', { name: /^Pitch ./ });
+}
+
+function chosenPitch(): string | null | undefined {
+  return pitchButton().querySelector('.rbs-dropdown-value')?.textContent;
+}
+
 function pickPitch(label: string): void {
-  const value = screen.getByRole('option', { name: label }).getAttribute('value') ?? '';
-  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch' }), { target: { value } });
+  fireEvent.click(pitchButton());
+  fireEvent.click(screen.getByRole('option', { name: label }));
 }
 
 function typeOctave(value: string): void {
@@ -56,13 +65,16 @@ function writtenPitches(applied: EditStep[]): unknown[] {
 }
 
 function shownPitches(): (string | null)[] {
-  return screen.getAllByRole('option').map((option) => option.textContent);
+  fireEvent.click(pitchButton());
+  const pitches = screen.getAllByRole('option').map((option) => option.textContent);
+  fireEvent.click(pitchButton());
+  return pitches;
 }
 
 test('in F major a row typed la sharp 4 shows ti flat 4 picked in the row editor', async () => {
   await editRow({ name: 'la#', octave: 4 }, F_MAJOR_KEY, 'ti♭ 4');
 
-  expect(screen.getByRole('option', { name: 'ti♭ 4', selected: true })).toBeTruthy();
+  expect(chosenPitch()).toBe('ti♭ 4');
 });
 
 test('picking a pitch writes the row in letters spelled for the key', async () => {
@@ -108,7 +120,7 @@ test('in C sharp major changing the octave of B sharp 4 to 3 gives B sharp 3', a
 
 test('in C major a natural row shows as it is, and picking mi writes E', async () => {
   const record = await editRow({ name: 're', octave: 4 }, C_MAJOR_KEY, 're 4');
-  expect(screen.getByRole('option', { name: 're 4', selected: true })).toBeTruthy();
+  expect(chosenPitch()).toBe('re 4');
 
   pickPitch('mi 4');
 
@@ -117,7 +129,7 @@ test('in C major a natural row shows as it is, and picking mi writes E', async (
 
 test('a row name music cannot read is listed as typed, and picking a pitch fixes it', async () => {
   const record = await editRow({ name: 'hello', octave: 4 }, F_MAJOR_KEY, 'hello 4');
-  expect(screen.getByRole('option', { name: 'hello 4', selected: true })).toBeTruthy();
+  expect(chosenPitch()).toBe('hello 4');
 
   pickPitch('sol 4');
 

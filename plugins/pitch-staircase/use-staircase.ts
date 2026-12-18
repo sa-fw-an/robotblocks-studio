@@ -31,6 +31,7 @@ export function useStaircase({ api, toolWindow }: ToolProps) {
   const { stairs, setStairs, added, keepAdded } = useKeptStairs({ api, toolWindow });
   const [ratio, setRatio] = useState(STARTING_RATIO);
   const [isOutOfRange, setIsOutOfRange] = useState(false);
+  const [isMade, setIsMade] = useState(false);
   const player = useStairPlayer(api);
 
   // The new stair is the clicked one times the ratio, and it plays.
@@ -40,6 +41,7 @@ export function useStaircase({ api, toolWindow }: ToolProps) {
     if (!isInRange(stair) || hasStairAt(stairs, stair.hz)) return;
     const changed = addStair(stairs, stair);
     setStairs(changed);
+    setIsMade(false);
     keepAdded([...added, stair]);
     toolWindow.setUnsavedWork(true);
     const hertz = changed.map((each) => each.hz);
@@ -49,6 +51,7 @@ export function useStaircase({ api, toolWindow }: ToolProps) {
   const takeBack = (count: number) => {
     const kept = added.slice(0, added.length - count);
     setStairs(stairs.filter((stair) => !added.includes(stair) || kept.includes(stair)));
+    setIsMade(false);
     keepAdded(kept);
   };
 
@@ -61,6 +64,8 @@ export function useStaircase({ api, toolWindow }: ToolProps) {
     addFrom,
     addedCount: added.length,
     takeBack,
+    isMade,
+    setIsMade,
   };
 }
 

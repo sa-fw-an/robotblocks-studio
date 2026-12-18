@@ -1,15 +1,35 @@
 {
-  "title": "傾斜樓梯",
+  "title": "音高樓梯",
+  "description": "用頻率比率蓋出一座音高樓梯，聽它變成音階或和弦，再把它存成動作。",
   "templates": {
-    "pitch-staircase": "傾斜樓梯"
+    "pitch-staircase": "音高樓梯"
   },
   "pitch-staircase": {
-    "label": "傾斜樓梯"
+    "label": "音高樓梯",
+    "help": "點一下打開音高樓梯。裡面的每個音高或赫茲積木都是一階；點一階就能在相隔一個比率的地方再加一階。"
   },
-  "playChord": "彈奏和弦",
+  "playChord": "演奏和弦",
+  "playScale": "往上再往下演奏",
   "ratio": "比率",
-  "undo": "撤銷",
+  "ratioTop": "比率的上面數字",
+  "ratioBottom": "比率的下面數字",
+  "over": "/",
+  "undo": "復原",
   "clear": "清除",
-  "play": "玩",
-  "actionName": "樓梯"
+  "save": "儲存成動作",
+  "stairs": "所有階梯",
+  "stair": "{hertz} Hz，{pitch}，比率 {ratio}",
+  "addStair": "加一階，是這一階的 {ratio} 倍",
+  "play": "播放",
+  "playStair": "演奏 {pitch}",
+  "outOfRange": "這一階超出了樓梯能有的頻率範圍：27.5 Hz 到 16744.04 Hz。",
+  "actionName": "樓梯",
+  "steps": {
+    "save": "把樓梯存成動作"
+  },
+  "toolDescription": "一步一步蓋出音階",
+  "more": "更多動作",
+  "stop": "停止",
+  "status": "階數：{count}。點一階就能加上高 {ratio} 倍的一階。",
+  "made": "已做成音高樓梯動作。按復原就能拿回來。"
 }

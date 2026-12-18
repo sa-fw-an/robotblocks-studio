@@ -1,1 +1,125 @@
-{}
+{
+  "title": "ライブスコア",
+  "description": "プログラムが鳴っている間、それを楽ふで見られます：音符、ドラム、カメの動きが 1 本のタイムラインにならびます。",
+  "live-score": {
+    "label": "ライブスコア",
+    "help": "クリックするとライブスコアが開きます：プログラムが鳴っている間、音符、ドラム、カメの動きが楽ふでかかれます。"
+  },
+  "empty": "実行をおすと、ここに楽ふが出ます。",
+  "turtleNumber": "カメ {number}",
+  "follow": "ついていく",
+  "zoom": {
+    "label": "ズーム",
+    "out": "ズームアウト",
+    "in": "ズームイン",
+    "reset": "{percent}、ふつうの大きさにもどす"
+  },
+  "playBar": "{bar} 小節目を鳴らす",
+  "view": "表示",
+  "staff": "五線",
+  "pianoRoll": "ピアノロール",
+  "mode": {
+    "label": "モード",
+    "view": "見る",
+    "edit": "直す"
+  },
+  "condensed": {
+    "parts": "パート",
+    "separate": "パートごと",
+    "condensed": "まとめて表示",
+    "name": "全部のパート",
+    "unavailable": "「まとめて表示」は、小節線がそろうように、全部のパートが同じ拍子でなければなりません。このパートは拍子がちがいます：「パートごと」に切りかえると見られます。"
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} へ",
+  "centsFromKey": "{key} から {cents} セント",
+  "clefLines": {
+    "forward": "前へ進む",
+    "back": "後ろへ進む",
+    "left": "左へ回る",
+    "right": "右へ回る",
+    "set": "設定"
+  },
+  "moves": {
+    "forward": "前へ {amount}",
+    "back": "後ろへ {amount}",
+    "left": "左へ {amount}",
+    "right": "右へ {amount}",
+    "arc": "円をえがく {angle}、半径 {radius}",
+    "setHeading": "向きを {heading} に",
+    "setXY": "x {x}、y {y} に",
+    "bezier": "ベジェ曲線で x {x}、y {y} へ"
+  },
+  "labels": {
+    "note": "{sound}、{value}、{bar} 小節目、{thread}",
+    "move": "{move}、{seconds} 秒、{thread}",
+    "pickupNote": "{sound}、{value}、弱起、{thread}"
+  },
+  "values": {
+    "whole": "全音符",
+    "half": "2分音符",
+    "quarter": "4分音符",
+    "eighth": "8分音符",
+    "sixteenth": "16 分音符",
+    "thirtySecond": "32 分音符",
+    "sixtyFourth": "64 分音符",
+    "dotted": "付点{value}",
+    "doubleDotted": "複付点{value}",
+    "other": "{value} 音符"
+  },
+  "edit": {
+    "changed": "{value} に変えました。",
+    "fromBlocks": "これはほかのブロックから来ています。ブロックで変えてください。",
+    "onlyInBlocks": "これはブロックでしか変えられません。",
+    "setDrum": "このドラムは「ドラムをせってい」ブロックから来ています。ブロックで変えてください。",
+    "changesAll": "このブロックが鳴る {count} か所を全部変えます。",
+    "added": "{value} を追加しました。実行をおすと聞けます。",
+    "notOnce": "この場所の前の音符は 2 回以上鳴ります。ブロックで音符を追加してください。",
+    "tied": "次の音符とタイでつなぎました。実行をおすと聞けます。",
+    "untied": "タイを取りました。実行をおすと聞けます。",
+    "noNextNote": "この音符の後に、タイでつなぐ音符がありません。",
+    "tieNotNext": "次の音符は、このすぐ後のブロックではありません。ブロックでタイをつないでください。",
+    "tieSamePitch": "タイは同じ高さの音をつなぎますが、この音符には同じ高さの音がありません。",
+    "tupletMade": "{count} 音の連符を作りました。実行をおすと聞けます。",
+    "tupletRemoved": "連符を取りました。実行をおすと聞けます。",
+    "tupletTooFew": "ここから {count} この音符がありません。",
+    "tupletNotInRow": "この {count} この音符は、ならんだ音符ブロックではありません。ブロックで連符を作ってください。",
+    "notTuplet": "この {count} この音符を合わせるとふつうの音の長さになるので、連符になりません。",
+    "inTuplet": "この音符はもう連符に入っています。ブロックで変えてください。",
+    "unevenShift": "「反転」のようなブロックが、この音符のまわりで音の高さをそれぞれちがうように動かします。ブロックで変えてください。",
+    "tiedWrittenDifferently": "このタイでつないだ音符は書き方がちがうので、いっしょには変えられません。ブロックで変えてください。",
+    "condensed": "直すには「パートごと」に切りかえてください。"
+  },
+  "steps": {
+    "pitch": "ライブスコアで音の高さを変える",
+    "length": "ライブスコアで音符の長さを変える",
+    "drum": "ライブスコアでドラムを変える",
+    "move": "ライブスコアでカメの動きを変える",
+    "add": "ライブスコアから音符を追加",
+    "tie": "ライブスコアで音符をタイでつなぐ",
+    "untie": "ライブスコアで音符のタイを取る",
+    "tuplet": "ライブスコアで連符を作る",
+    "untuplet": "ライブスコアで連符を取る"
+  },
+  "slots": {
+    "steps": "歩数",
+    "degrees": "度",
+    "angle": "角度",
+    "radius": "半径",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "ループ、{passes} 回、{thread}"
+  },
+  "actions": {
+    "label": "えらんだ音符",
+    "tie": "タイ",
+    "tuplet": "連符…",
+    "tupletCounts": "何音の連符",
+    "tupletOf": "{count} 音の連符"
+  },
+  "toolLine": "鳴っている音符を楽ふで見る",
+  "play": "実行"
+}

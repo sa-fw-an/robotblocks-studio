@@ -1,6 +1,6 @@
 {
   "title": "MusicXML Files",
-  "description": "Lets Import Music read MusicXML sheet music files (.musicxml, .xml, and compressed .mxl).",
+  "description": "Lets Import music read MusicXML sheet music files (.musicxml, .xml, and compressed .mxl).",
   "notXml": "That file is not a MusicXML file: it is not XML, or it is broken.",
   "notMusicXml": "That XML file is not MusicXML sheet music.",
   "brokenMxl": "That compressed MusicXML file (.mxl) is broken, or holds no score.",

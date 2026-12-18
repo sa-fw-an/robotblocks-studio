@@ -49,9 +49,10 @@ test('uploading a sound keeps it, then puts it in the project with one edit step
 test('choosing the pitch it was recorded at is one edit step', async () => {
   const { calls } = await showTool(samplerProject([VOICE]));
 
-  fireEvent.change(screen.getByLabelText('sampler.sample-instrument.slots.pitch'), {
-    target: { value: 'G' },
-  });
+  fireEvent.click(
+    screen.getByRole('button', { name: /^sampler\.sample-instrument\.slots\.pitch\b/ }),
+  );
+  fireEvent.click(screen.getByRole('option', { name: 'G' }));
 
   expect(calls.steps).toHaveLength(1);
   expect(calls.steps[0]?.changes).toEqual([
@@ -112,11 +113,27 @@ test('in a project with no sampler block, the tool offers to add one', async () 
   ]);
 });
 
+test('after Add a sampler block the status line says it is made and undo takes it back', async () => {
+  const { shown } = await showTool({ ...samplerProject(), stacks: [], blocks: {} });
+  // The real program changes the project on apply; this stand-in shows the new block by hand.
+  shown.project = samplerProject();
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.addSampler' }));
+
+  expect(screen.getByText('sampler.tool.made').getAttribute('role')).toBe('status');
+});
+
+test('in a project with no sampler block, the status line says there is no sound yet', async () => {
+  await showTool({ ...samplerProject(), stacks: [], blocks: {} });
+
+  expect(screen.getByRole('status').textContent).toBe('sampler.tool.noFile');
+});
+
 test("Record then Stop keeps the recording and makes it the sample's sound with one edit step", async () => {
   const { calls } = await showTool(samplerProject([VOICE]));
 
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.record' }));
-  await screen.findByRole('status');
+  await screen.findByText('sampler.tool.recording');
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.stopRecording' }));
 
   await waitFor(() => {
@@ -136,7 +153,7 @@ test('Stop is off until recording starts, and Record is off while recording', as
   expect(stop).toHaveProperty('disabled', true);
 
   fireEvent.click(record);
-  await screen.findByRole('status');
+  await screen.findByText('sampler.tool.recording');
 
   expect(record).toHaveProperty('disabled', true);
   expect(stop).toHaveProperty('disabled', false);
@@ -147,14 +164,16 @@ test('a refused microphone says so and records nothing', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.record' }));
 
-  expect((await screen.findByRole('alert')).textContent).toBe('sampler.tool.micRefused');
+  const said = await screen.findByText('sampler.tool.micRefused');
+  expect(said.getAttribute('role')).toBe('status');
+  expect(said.hasAttribute('data-problem')).toBe(true);
   expect(calls.steps).toEqual([]);
 });
 
 test('closing the tool while recording lets go of the microphone', async () => {
   const { calls } = await showTool(samplerProject([VOICE]));
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.record' }));
-  await screen.findByRole('status');
+  await screen.findByText('sampler.tool.recording');
 
   cleanup();
 
@@ -203,4 +222,27 @@ test('Reset puts the cents back to 0 in one edit step', async () => {
   expect(calls.steps[0]?.changes).toEqual([
     { kind: 'setSlot', id: 'in1', slot: 'cents', before: 15, after: 0 },
   ]);
+});
+
+test('Play the sound comes first and waits until the sample has a sound', async () => {
+  await showTool(samplerProject());
+  const play = screen.getByRole('button', { name: 'sampler.tool.playSample' });
+
+  expect(screen.getAllByRole('button')[0]).toBe(play);
+  expect(play).toHaveProperty('disabled', true);
+});
+
+test('the live tuner hears the microphone and says how far it is from the sample’s note', async () => {
+  const { calls } = await showTool(samplerProject([A4_VOICE]));
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.listen' }));
+
+  expect(await screen.findByText('sampler.tool.liveHeard')).toBeTruthy();
+  expect(calls.mic).toContain('open');
+});
+
+test('a sample with a sound shows its waveform', async () => {
+  await showTool(samplerProject([A4_VOICE]));
+
+  expect(await screen.findByRole('img', { name: 'sampler.tool.wave' })).toBeTruthy();
 });

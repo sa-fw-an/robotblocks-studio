@@ -121,8 +121,8 @@ export function panView(editor: BlockEditor, moved: Position): void {
   });
 }
 
-/** Home fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100%. */
-export function goHome(editor: BlockEditor): void {
+/** Fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100%. */
+export function showAllBlocks(editor: BlockEditor): void {
   const layouts = editor.layoutsFor(editor.source.read());
   const rect = editor.elements.workspace?.getBoundingClientRect();
   const fullSize = editor.workspace.getState().blockScale;
@@ -140,6 +140,16 @@ export function goHome(editor: BlockEditor): void {
   );
   const zoom = limitZoom(Math.min(fullSize, fit));
   setCamera(editor, { x: HOME_MARGIN - left * zoom, y: HOME_MARGIN - top * zoom, zoom });
+}
+
+/** End: moves the view up or down so the bottom of the lowest stack sits in the middle of the workspace. */
+export function goToBottom(editor: BlockEditor): void {
+  const layouts = editor.layoutsFor(editor.source.read());
+  if (layouts.length === 0) return;
+  const bottom = Math.max(...layouts.map((stack) => stack.y + stack.height));
+  const height = editor.elements.workspace?.getBoundingClientRect().height ?? 0;
+  const camera = editor.workspace.getState().camera;
+  setCamera(editor, { ...camera, y: height / 2 - bottom * camera.zoom });
 }
 
 /** Pans so a block is on screen and clear of the panels over the workspace, when it is not. Off-screen blocks are not drawn. */

@@ -1,1 +1,54 @@
-{}
+{
+  "title": "音の高さとドラムのマトリックス",
+  "description": "それぞれの音の高さで鳴らすドラムをえらんで聞いて、ブロックとして残します。",
+  "templates": {
+    "pitch-drum-matrix": "音の高さとドラムのマトリックス"
+  },
+  "pitch-drum-matrix": {
+    "label": "音の高さとドラムのマトリックス",
+    "help": "クリックすると音の高さとドラムのマトリックスを開きます。中の音の高さのブロックが行、ドラムのブロックが列になります。"
+  },
+  "play": "実行",
+  "stop": "停止",
+  "makeBlocks": "ブロックを作る",
+  "clear": "クリア",
+  "pitch": "音の高さ",
+  "steps": {
+    "makeDrums": "音の高さとドラムのブロックを作る"
+  },
+  "drums": {
+    "kick": "キックドラム",
+    "snare": "スネアドラム",
+    "tom": "タムタム",
+    "floor-tom": "フロアタム",
+    "bass-drum": "バスドラム",
+    "cup-drum": "カップドラム",
+    "darbuka-drum": "ダブカドラム",
+    "taiko": "太鼓",
+    "hi-hat": "ハイハット",
+    "ride-bell": "ライドベル",
+    "cow-bell": "カウベル",
+    "triangle-bell": "トライアングル",
+    "finger-cymbals": "フィンガーシンバル",
+    "chime": "チャイム",
+    "gong": "ドラ",
+    "clang": "カチャカチャ",
+    "crash": "クラッシュ",
+    "bottle": "空きびん",
+    "clap": "てびょうし",
+    "slap": "ピシャリ",
+    "splash": "しぶき",
+    "bubbles": "あわ",
+    "raindrop": "雨のしずく",
+    "cat": "ねこ",
+    "cricket": "こおろぎ",
+    "dog": "いぬ",
+    "duck": "あひる"
+  },
+  "toolDescription": "音符とドラムを 1 つのマス目でまぜよう",
+  "more": "ほかの操作",
+  "emptyStatus": "マスをおして、音の高さにドラムをつけよう",
+  "pairStatus": "{pitch} で {drum} が鳴ります",
+  "playingStatus": "{pitch} を鳴らしています",
+  "made": "音の高さとドラムのブロックを作りました。「１つもどす」で取り消せます。"
+}

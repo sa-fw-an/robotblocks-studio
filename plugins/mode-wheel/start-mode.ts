@@ -1,0 +1,72 @@
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { MusicModesService } from '../music/services';
+import type { FoundBlock, ToolsService } from '../tools/services';
+import {
+  FEWEST_STEPS,
+  MOST_STEPS,
+  STEPS_PER_OCTAVE,
+  clearSteps,
+  stepsOfMode,
+} from './mode-pattern';
+import { EQUAL_STEPS, listRatioTunings, modesOf } from './wheel-tunings';
+import type { WheelMode } from './wheel-tunings';
+
+function isStepList(saved: PlainValue | undefined): saved is boolean[] {
+  return (
+    Array.isArray(saved) &&
+    saved.length >= FEWEST_STEPS &&
+    saved.length <= MOST_STEPS &&
+    saved.every((isIn) => typeof isIn === 'boolean') &&
+    saved[0] === true
+  );
+}
+
+/** A wheel in this tuning with only the tonic in: equal steps by count, or a tuning of music's by name. */
+export function blankMode(api: PluginApi, tuning: string, stepsPerOctave: number): WheelMode {
+  if (tuning === EQUAL_STEPS) return { steps: clearSteps(stepsPerOctave), tuning };
+  const modes = api.services.get<MusicModesService>('music.modes');
+  const count = modes.listModesInTemperament(tuning)[0]?.stepsPerOctave ?? STEPS_PER_OCTAVE;
+  return { steps: clearSteps(count), tuning };
+}
+
+// The browser keeps the last mode as its steps and tuning; an older wheel kept only the steps.
+function readSaved(api: PluginApi, saved: PlainValue | undefined): WheelMode | undefined {
+  if (isStepList(saved)) return { steps: saved, tuning: EQUAL_STEPS };
+  if (!isPlainObject(saved) || !isStepList(saved.steps)) return undefined;
+  const { steps, tuning } = saved;
+  if (tuning === EQUAL_STEPS) return { steps, tuning };
+  if (typeof tuning !== 'string' || !listRatioTunings(api).includes(tuning)) return undefined;
+  return blankMode(api, tuning, steps.length).steps.length === steps.length
+    ? { steps, tuning }
+    : undefined;
+}
+
+// A `set-temperament` inside the tool block picks the tuning: equal steps, or one made of ratios.
+function setupTuning(api: PluginApi, temperament: unknown): WheelMode | undefined {
+  if (typeof temperament !== 'string') return undefined;
+  const modes = api.services.get<MusicModesService>('music.modes');
+  const equal = modes.listEqualTemperaments().find((found) => found.temperament === temperament);
+  if (equal !== undefined) return blankMode(api, EQUAL_STEPS, equal.stepsPerOctave);
+  if (!listRatioTunings(api).includes(temperament)) return undefined;
+  return blankMode(api, temperament, STEPS_PER_OCTAVE);
+}
+
+function slotOf(setup: readonly FoundBlock[], block: string, slot: string): unknown {
+  return setup.find((found) => found.block.name === block)?.block.slots?.[slot];
+}
+
+// A `set-key` picks the mode in that tuning. Without either, the wheel starts from the last mode, else from major in 12 steps.
+/** The mode the wheel opens with. */
+export function startMode(api: PluginApi, toolWindow: ToolWindow): WheelMode {
+  const tools = api.services.get<ToolsService>('tools');
+  const setup = tools.listSetup(api.program.read(), toolWindow.openedFrom);
+  const tuned = setupTuning(api, slotOf(setup, 'music.set-temperament', 'temperament'));
+  const start = tuned ?? blankMode(api, EQUAL_STEPS, STEPS_PER_OCTAVE);
+  const modes = modesOf(api, start);
+  const key = slotOf(setup, 'music.set-key', 'mode');
+  const fromSetup = typeof key === 'string' ? stepsOfMode(key, modes) : undefined;
+  if (fromSetup !== undefined) return { ...start, steps: fromSetup };
+  const saved = tuned === undefined ? readSaved(api, toolWindow.saved) : undefined;
+  return saved ?? { ...start, steps: stepsOfMode('major', modes) ?? start.steps };
+}

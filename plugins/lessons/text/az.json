@@ -1,0 +1,878 @@
+{
+  "title": "Dərslər",
+  "description": "Ada səyahətində bələdçili dərslər. Hər dərsin istədiyini qur, işini yoxla, gizli nişanlar tap və öyrəndiklərini Kəşfiyyatçı Gündəliyində saxla.",
+  "toolLine": "Nişanlı on bələdçili dərs və sənin Kəşfiyyatçı Gündəliyin",
+  "groups": {
+    "learn": "Öyrən"
+  },
+  "home": {
+    "title": "Dərslər"
+  },
+  "views": {
+    "lessons": "Dərslər",
+    "journal": "Kəşfiyyatçı Gündəliyi"
+  },
+  "list": {
+    "lesson": "Dərs {number}",
+    "done": "Bitdi",
+    "islandBadges": "Ada nişanları",
+    "badgeCount": "{total} nişandan {count}",
+    "continue": "Səyahətə davam et"
+  },
+  "lesson": {
+    "check": "İşimi yoxla",
+    "back": "Bütün dərslər",
+    "next": "Növbəti dərs",
+    "nextName": "Dərs {number}: {title}",
+    "startOver": "Bu dərsə yenidən başla",
+    "rewards": "Səyahət mükafatları",
+    "discoveries": "Kəşflər",
+    "found": "Tapıldı",
+    "notFound": "Hələ tapılmayıb",
+    "why": "Bu niyə vacibdir",
+    "closeCard": "Bağla",
+    "loaded": "Dərsin blokları iş sahəndədir.",
+    "needsPlugins": "Bu dərs üçün bu plaginlər açıq olmalıdır: {plugins}.",
+    "askReplace": "Bu dərsi açanda onun blokları iş sahəndəki blokların yerinə keçir. Bunu geri ala bilərsən. Davam edək?",
+    "replace": "Dərsi aç",
+    "cancel": "Ləğv et",
+    "stepLabel": "Dərs aç",
+    "more": "Başqa əməliyyatlar"
+  },
+  "result": {
+    "doneTitle": "Dərs tamamlandı",
+    "doneLine": "Melodiyanın bir parçası geri qayıtdı. Kapitan Cadence-in gündəliyindən bir səhifə tapıldı.",
+    "stillShining": "Dərsin mahnısı hələ də parlayır.",
+    "discovery": "Gizli kəşf",
+    "alreadyTitle": "Bu kəşf artıq yadda saxlanılıb",
+    "alreadyText": "Lyra-nın xəritəsində bu işarə artıq var. Başqa bir sirr tapmaq üçün adanı kəşf etməyə davam et.",
+    "islandBadge": "Ada nişanı"
+  },
+  "prompt": {
+    "kicker": "Kapitanın gündəliyi",
+    "text": "Hər kəşfiyyatçı fərqli bir şey görür. Yola davam etməzdən əvvəl bu gündən kiçik bir xatirə saxla.",
+    "question": "Bu gün səni nə təəccübləndirdi?",
+    "placeholder": "Mən kəşf etdim ki…",
+    "save": "Yadda saxla",
+    "skip": "Keç",
+    "saved": "Kəşfiyyatçı Kitabında yeni bir xatirə var.",
+    "skipped": "Kəşfiyyatçı Kitabı yazmaq istədiyin hər an üçün boş bir səhifə hazır saxlayır."
+  },
+  "journal": {
+    "title": "Mənim Kəşfiyyatçı Kitabım",
+    "intro": "Oyanmasına kömək etdiyin hər adadan xatirələr.",
+    "islandPages": "Ada səhifələri",
+    "myNotes": "Qeydlərim",
+    "noNotes": "Öz fikirlərini, söz şəkillərini və ya musiqi düşüncələrini burada saxla.",
+    "empty": "Kitabın səni gözləyir",
+    "emptyText": "Bir dərsi bitir, Kapitan Cadence ilk səhifəni səninlə bölüşəcək.",
+    "newNote": "Yeni qeyd",
+    "page": "Səhifə {number}",
+    "noteCount": "Qeydlər: {count}",
+    "entryCount": "Yazılar: {count}",
+    "myNote": "Qeydim",
+    "back": "Mənim Kəşfiyyatçı Kitabım",
+    "titleLabel": "Başlıq",
+    "titlePlaceholder": "Qeydinə ad ver…",
+    "firstThought": "İlk fikir",
+    "thoughtPlaceholder": "Yadda saxlamaq istədiyin hər şeyi yaz…",
+    "saveNote": "Qeydi yadda saxla",
+    "untitled": "Adsız qeyd",
+    "blank": "Əvvəlcə başlıq və ya bir fikir yaz.",
+    "noteSaved": "Qeydin Qeydlərim bölməsində təhlükəsiz saxlanılır.",
+    "addThought": "Daha bir fikir əlavə et",
+    "morePlaceholder": "Burada davam et…",
+    "addEntry": "Yazı əlavə et",
+    "deleteNote": "Qeydi sil",
+    "noteDeleted": "Həmin qeyd kitabından silindi.",
+    "learned": "Öyrəndiklərim",
+    "addMemory": "Yeni xatirə əlavə et",
+    "memoryPlaceholder": "Bu gün kəşf etdim ki…",
+    "addMemoryButton": "Xatirə əlavə et",
+    "noMemories": "Hələ xatirə yoxdur. Bu səhifə yazmaq istədiyin hər an hazırdır.",
+    "saveEdit": "Dəyişikliyi yadda saxla",
+    "delete": "Sil",
+    "edit": "Redaktə et",
+    "added": "Kitabına əlavə edildi.",
+    "updated": "Kəşfiyyatçı Kitabın yeni variantı yadda saxlayır.",
+    "removed": "Kitabından çıxarıldı."
+  },
+  "story": {
+    "1": "Hər macəraya bir komanda lazımdır! Lyra qorxmaz bir kəşfiyyatçıdır, Choon isə onun hər yerdə gizlənmiş melodiyaları eşidə bilən şən musiqi robotudur.",
+    "2": "Bir vaxtlar bütün adaları birləşdirən sehrli Böyük Melodiya yoxa çıxıb. Onun parçaları dənizin hər yerinə səpələnib. Musiqi tapmacalarını həll et, gizli melodiyaları tap və adalar əbədi susmazdan əvvəl yeni dostlarına mahnını geri qaytarmağa kömək et.",
+    "title": "İtmiş Melodiya Adaları",
+    "subtitle": "Gizli xəzinənin axtarışında",
+    "heading": "Hekayə başlayır",
+    "lyra": "Kəşfiyyatçı Lyra",
+    "choon": "Musiqi robotu Choon"
+  },
+  "islands": {
+    "echo": {
+      "name": "Əks-səda Adası",
+      "badge": "Əks-səda Adasının Keşikçisi",
+      "message": "Ada nişanı: Əks-səda Adasının Keşikçisi. Ada yenidən musiqi eşidə bilir!"
+    },
+    "reef": {
+      "name": "Harmoniya Həndəsə Rifi",
+      "badge": "Həndəsə Rifinin Sükançısı",
+      "message": "Ada nişanı: Həndəsə Rifinin Sükançısı. Lyra indi rifin fiqur-ritm xəritəsini oxuya bilir!"
+    },
+    "bay": {
+      "name": "Siqnal Körfəzi",
+      "badge": "Siqnal Körfəzinin Gözətçisi",
+      "message": "Ada nişanı: Siqnal Körfəzinin Gözətçisi. Körfəzdəki hər tısbağa indi öz çağırışına cavab verir!"
+    },
+    "summit": {
+      "name": "Ulduz İşığı Zirvəsi",
+      "badge": "Böyük Melodiyanın Keşikçisi",
+      "message": "Ada nişanı: Böyük Melodiyanın Keşikçisi. Bir vaxtlar bütün adaları birləşdirən mahnı yenidən bütövdür."
+    },
+    "lighthouse": {
+      "name": "Nəbz Mayakı",
+      "badge": "Nəbz Mayakının Gözətçisi",
+      "message": "Ada nişanı: Nəbz Mayakının Gözətçisi. Lampa tam vaxtında fırlanır və hər ada yenidən evə yolunu tapa bilir."
+    },
+    "stones": {
+      "name": "Oxuyan Daşlar",
+      "badge": "Oxuyan Daşların Keşikçisi",
+      "message": "Ada nişanı: Oxuyan Daşların Keşikçisi. Bütün sahil sənin toxunuşuna cavab verir və Böyük Melodiyanın son parçası evə qayıdır."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Əks-səda Adasının Körpüsü",
+      "journalTitle": "Əks-səda Adası",
+      "learned": {
+        "1": "Naxışlar",
+        "2": "Təkrarla blokları"
+      },
+      "story1": "Lyra və Choon Əks-səda Adasına ayaq basırlar. Körpü yoxa çıxıb, amma dəniz hələ də zümzümə edir. Choon daşa həkk olunmuş köhnə mahnı xəritəsini göstərir.",
+      "story2": "“Bu işarələr səslərdir,” deyə Choon pıçıldayır. “Əvvəlcə onları eşitsək, körpünü oyada bilərik.”",
+      "mission": "Körpü mahnısı",
+      "mission1": "Ayrı duran A və B əməliyyatlarını çalmağı sına. Səsləri tanış gəlməyə başlayanda, yuxarıdakı mahnı xəritəsinə uyğun olaraq onlar üçün icra et bloklarını başla blokunun altına qoy.",
+      "mission2": "Səsləndir düyməsini bas. Körpü parlamağa başlasa, İşimi yoxla düyməsini bas.",
+      "secrets": "Gizli yollar",
+      "secrets1": "Körpü qalxandan sonra kiçik bir dəyişiklik sına. Ada sənə cavab verə bilər.",
+      "help": {
+        "changeOctave": {
+          "title": "Oktavanı dəyiş",
+          "text": "Hər səsin yüksəkliyi blokunun adı və oktavası var, məsələn sol 4. Bir neçə notanın oktavasını dəyiş: 5 onları yuxarı, 3 aşağı göndərir."
+        },
+        "useTranspose": {
+          "title": "Transpozisiyadan istifadə et",
+          "text": "Bəzi blokları yarımtonla transpozisiya blokunun içinə qoy. İçindəki hər səs o qədər yarımton yuxarı qalxır, rəqəm 0-dan kiçikdirsə, aşağı enir."
+        },
+        "makeLonger": {
+          "title": "Uzat",
+          "text": "Mahnını uzatmaq üçün onun ardınca daha bir icra et bloku əlavə edə, sevdiyin əməliyyatı təkrarlaya və ya yenidən çalmazdan əvvəl əməliyyatın içinə daha çox nota qoya bilərsən.",
+          "why": "Belə olanda melodiya əsas fikri dəyişmədən daha uzun yol gedir."
+        },
+        "renameChunks": {
+          "title": "Əməliyyatların adını dəyiş",
+          "text": "Əməliyyat blokunun adına klikləyib yeni ad yaz. Onu çağıran icra et bloklarına da eyni adı ver."
+        }
+      },
+      "notYet": {
+        "title": "Körpü hələ yatır",
+        "text": "Choon bir neçə əks-səda eşidir, amma daş lövhə A A B A gözləyir. Körpü mahnısını yenidən sına, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №1",
+        "2": "Kapitanın gündəlik səhifəsi №1",
+        "3": "Xəzinə ipucu: İlk yol əks-sədaların iki dəfə cavab verdiyi yerdən başlayır."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Körpü Ustası",
+          "message": "Daş lövhə parlamağa başlayır. Musiqi bütün adada əks-səda verir və okeandan parlaq bir körpü yavaş-yavaş qalxır."
+        },
+        "nameKeeper": {
+          "label": "Ad Keşikçisi",
+          "message": "Gizli kəşf: Ad Keşikçisi. Lyra musiqi xəritəsini öz kəşfiyyatçı üslubunda adlandırır."
+        },
+        "skyBuilder": {
+          "label": "Səma Ustası",
+          "message": "Gizli kəşf: Səma Ustası. Körpü buludlara doğru daha da yuxarı uzanır."
+        },
+        "melodyShifter": {
+          "label": "Melodiya Sürüşdürən",
+          "message": "Gizli kəşf: Melodiya Sürüşdürən. Körpü yeni bir rənglə parlayır."
+        },
+        "treasureCoin": {
+          "label": "Gizli Xəzinə Sikkəsi",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Kapitan Cadence-in heç vaxt yazmadığı bir yol tapdın."
+        }
+      }
+    },
+    "2": {
+      "title": "Sakura Bağının Əks-sədası",
+      "journalTitle": "Sakura Bağı",
+      "learned": {
+        "1": "Daha uzun melodiyalar",
+        "2": "Melodiya əməliyyatları"
+      },
+      "story1": "Yeni körpünü keçən Lyra və Choon səssiz bir Sakura bağı tapırlar. Budaqlardan birindən gündəlik səhifəsi çırpınır: “Köhnə çiçək melodiyasını oxu, ləçəklər sənə növbəti ipucunu göstərəcək.”",
+      "story2": "Choon Sakura Sakura mahnısından dörd yuxulu əməliyyat eşidir. Onları bir dəfə çal, sonra ləçək cığırı boyunca apar.",
+      "mission": "Ləçək mahnısı",
+      "mission1": "Əməliyyatlar üçün icra et bloklarını yuxarıdakı cığırın sırası ilə başla blokunun altına qoy. Cığırı 4 dəfə çiçəklət, Səsləndir düyməsini bas, sonra bağı yoxla.",
+      "secrets": "Gizli ləçəklər",
+      "secrets1": "Ağaclar cavab verəndə yeni bir şey sına. Bəzi ləçəklər gizli nişanlar saxlayır.",
+      "help": {
+        "renameChunks": {
+          "title": "Əməliyyatların adını dəyiş",
+          "text": "Əməliyyat blokunun adına klikləyib yeni ad yaz. Onu çağıran icra et bloklarına da eyni adı ver."
+        },
+        "changeOctave": {
+          "title": "Ləçəkləri qaldır",
+          "text": "Hər səsin yüksəkliyi blokunun adı və oktavası var, məsələn mi 4. Bir neçə notanı başqa oktavaya köçür və çiçəklərin necə daha yuxarı süzdüyünə qulaq as."
+        },
+        "useTranspose": {
+          "title": "Transpozisiyadan istifadə et",
+          "text": "Bəzi blokları yarımtonla transpozisiya blokunun içinə qoy. İçindəki hər səs o qədər yarımton yuxarı qalxır, rəqəm 0-dan kiçikdirsə, aşağı enir."
+        },
+        "makeLonger": {
+          "title": "Daha uzun cığır sal",
+          "text": "Cığırı uzatmaq üçün daha bir icra et bloku əlavə edə, sevdiyin Sakura əməliyyatını təkrarlaya və ya yenidən istifadə etməzdən əvvəl əməliyyatın içinə daha çox nota qoya bilərsən.",
+          "why": "Daha uzun cığır melodiyaya çiçəkləmək üçün daha çox vaxt verir, naxış isə yenə bağlı qalır."
+        }
+      },
+      "notYet": {
+        "title": "Bağ hələ yatır",
+        "text": "Choon bir neçə ləçək eşidir, amma cığır hələ bitməyib. Başla blokunun altındakı icra et blokları ilə ləçək cığırını izlə, onu 4 dəfə çiçəklət, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №2",
+        "2": "Kapitanın gündəlik səhifəsi №2",
+        "3": "Xəzinə ipucu: Köhnə bağ dörd dəfə oxuyanda ləçəkləri izlə."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura Əks-sədası",
+          "message": "Sakura ağacları oxumağa başlayır. Ləçəklər havada fırlanır və Kapitan Cadence-in növbəti gündəlik səhifəsini göstərir."
+        },
+        "groveNameKeeper": {
+          "label": "Bağın Ad Keşikçisi",
+          "message": "Gizli kəşf: Bağın Ad Keşikçisi. Lyra Sakura xəritəsinə öz adlarını əlavə edir."
+        },
+        "petalLifter": {
+          "label": "Ləçək Qaldıran",
+          "message": "Gizli kəşf: Ləçək Qaldıran. Melodiya yüksəldikcə çiçəklər daha yuxarı süzür."
+        },
+        "groveShifter": {
+          "label": "Bağ Sürüşdürən",
+          "message": "Gizli kəşf: Bağ Sürüşdürən. Sakura bağı yeni bir rənglə parlayır."
+        },
+        "petalTrailCoin": {
+          "label": "Ləçək Cığırı Sikkəsi",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Daha uzun Sakura cığırın Kapitan Cadence-in heç vaxt izləmədiyi ləçəkləri göstərir."
+        }
+      }
+    },
+    "3": {
+      "title": "Nəbz Mağarasının Ritmi",
+      "journalTitle": "Nəbz Mağarası",
+      "doneTitle": "Nəbz Mağarası tamamlandı",
+      "learned": {
+        "1": "Zərb",
+        "2": "Ritm yaradıcısı",
+        "3": "Yadda saxlanılmış ritm əməliyyatları"
+      },
+      "story1": "Sakura bağını keçən Lyra və Choon mavi bir mağaranın içindən yüngül bir tıqqıltı eşidirlər. Xəzinə xəritəsi susur, amma mağaranın divarları ürək döyüntüsü kimi yanıb-sönür.",
+      "story2": "“Bu ipucu əvvəlcə melodiya deyil,” deyir Choon. “Bu, nəbzdir. Növbəti mahnı oyanmazdan əvvəl zərbi qurmalıyıq.”",
+      "mission": "Nəbz Mağarasının zərbi",
+      "mission1": "Ritm yaradıcısını açmaq üçün ritm yaradıcısı blokuna kliklə. Bərabər bir zərb qur, bir neçə uzun və qısa ritm dəyişikliyi sına, sonra Ritmləri yadda saxla düyməsini bas.",
+      "mission2": "Yadda saxlanılmış ritm əməliyyatını Əməliyyat palitrasında tap, onun üçün icra et blokunu başla blokunun altına qoy, Səsləndir düyməsini bas və mağaranın ürək döyüntüsünə qulaq as.",
+      "secrets": "Gizli zərblər",
+      "secrets1": "Mağara yanıb-sönməyə başlayanda bir ritm təcrübəsi et. Bu kəşflər zərb, uzunluq və təbil səsi haqqındadır.",
+      "help": {
+        "openMaker": {
+          "title": "Ritm yaradıcısını aç",
+          "text": "İş sahəndəki ritm yaradıcısı blokuna kliklə. İçindəki hər təbili təyin et bloku toxuna və bölə biləcəyin bir xətkeşə çevrilir."
+        },
+        "saveRhythm": {
+          "title": "Ritmləri yadda saxla",
+          "text": "Nəbzi Ritm yaradıcısında qur, sonra Ritmləri yadda saxla düyməsini bas. İş sahəsində sənin ritmini saxlayan yeni bir əməliyyat görünür. Proqramın onu çalsın deyə onu başla blokunun altından çağır.",
+          "why": "Yadda saxlamaq ritm fikrini yenidən istifadə edə biləcəyin bir naxışa çevirir."
+        },
+        "changeLength": {
+          "title": "Nota uzunluqlarını dəyiş",
+          "text": "Bir ritmi elə dəyiş ki, nəbz artıq hər yerdə eyni uzunluqda olmasın. 1/1 əvəzinə 1/2, 1/4 və ya başqa bir dəyər sına, sonra yenidən qulaq as.",
+          "why": "Zərb davam etdikcə uzun və qısa notalar ritm naxışını dəyişir."
+        },
+        "swapDrum": {
+          "title": "Başqa təbil sına",
+          "text": "Təbili təyin et blokundakı təbil menyusunu aç və başqa bir təbil seç. İçindəki hər nota indi o təbili çalır."
+        },
+        "drumMachine": {
+          "title": "Təbil maşınını yadda saxla",
+          "text": "Bir ritmi sınadıqdan sonra Ritm yaradıcısında Təbil maşınını yadda saxla düyməsini bas. Bu, təbilləri dərhal çalan bir əməliyyat yaradır. Zərbin zərb alətləri naxışı kimi səslənməsini istəyəndə ondan istifadə et."
+        }
+      },
+      "notYet": {
+        "title": "Nəbz Mağarası hələ səssizdir",
+        "text": "Choon zərbi Ritm yaradıcısında eşidir, amma başla bloku yadda saxlanılmış ritmi hələ çalmır. Ritmləri yadda saxla düyməsini bas, ritm əməliyyatını tap, onu başla blokunun altından çağır, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №3",
+        "2": "Kapitanın gündəlik səhifəsi №3",
+        "3": "Xəzinə ipucu: Növbəti yol bərabər nəbz dəyişən bir ritmi daşıyanda açılır."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Nəbz Mağarasının Keşikçisi",
+          "message": "Mağaranın işıqları zərblə birgə yanıb-sönür. Lyra və Choon ritm yolunu Kapitan Cadence-in gündəliyinə yazırlar."
+        },
+        "beatShaper": {
+          "label": "Zərb Ustası",
+          "message": "Gizli kəşf: Zərb Ustası. Notaların uzanıb qısaldıqca mağaranın nəbzi dartılıb yığılır."
+        },
+        "drumTaster": {
+          "label": "Təbil Dadan",
+          "message": "Gizli kəşf: Təbil Dadan. Mağaranın divarından yeni bir təbil səsi əks-səda verir."
+        },
+        "drumMachineBuilder": {
+          "label": "Təbil Maşını Ustası",
+          "message": "Gizli kəşf: Təbil Maşını Ustası. Mağara tam bir zərb alətləri naxışı ilə cavab verir."
+        }
+      }
+    },
+    "4": {
+      "title": "Sinə, Şıqqıltı, Əl Çalma: Ritmi Qur",
+      "journalTitle": "Bədən Ritmi Körfəzi",
+      "doneTitle": "Bədən Ritmi Körfəzi tamamlandı",
+      "learned": {
+        "1": "Fraza yaradıcısı",
+        "2": "İki hissəli forma",
+        "3": "Bədən zərbləri"
+      },
+      "story1": "Nəbz Mağarası parlaq daşlı bir körfəzə açılır. Qumda üç oyma parlayır: sinə, şıqqıltı və əl çalma. Choon naxışı metal qabığına vurur və qayalar cavab verir.",
+      "story2": "“Bu ritmin iki yarısı var,” deyir Lyra. “Bədən səslərini zaman üzrə xəritəyə salsaq, körfəz bizə növbəti xəzinə işarəsini göstərə bilər.”",
+      "mission": "Bədən ritmi xəritəsi",
+      "mission1": "Körfəzin vurduğu ritm budur. Əvvəlcə Choon ilə birlikdə ucadan de, hər xana üçün bir bədən səsi.",
+      "half1": "1-ci yarı: Sinə, Əl, Şıqq, Əl, Sinə, Əl, Şıqq, Əl",
+      "half2": "2-ci yarı: Sinə, Əl, Şıqq, Əl, Sinə, Əl, Şıqq, Əl-əl",
+      "mission2": "Hər iki yarı ən son xanaya qədər eynidir. Orada tək əl çalma eyni müddətdə iki sürətli əl çalmaya çevrilir və ritm düz növbəti dövrəyə keçir. Musiqiçilər bu sürətli cütə iki on altılıq nota deyirlər.",
+      "mission3": "Fraza yaradıcısını aç və hər bədən səsinə öz təbil sətrini ver. Təbillər bu sıra ilə çalsın deyə xanalara toxun, sonra 1-ci yarını əməliyyat kimi yadda saxla. 2-ci yarını da eyni cür qur.",
+      "mission4": "Hər iki əməliyyatı başla blokunun altından çağır, onları təkrarla blokunun içinə al və Səsləndir düyməsini bas. Körfəz əl çalaraq cavab verməlidir.",
+      "secrets": "Gizli bədən ritmləri",
+      "secrets1": "Körfəz əl çalaraq cavab verməyə başlayanda bədən ritmi ilə bir oyun sına. Bu kəşflər forma, dövrələr, səs seçimi və remiks haqqındadır.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Fraza yaradıcısını aç",
+          "text": "İş sahəndəki fraza yaradıcısı blokuna kliklə. İçindəki hər təbil bloku bir sətrə çevrilir, hər ritm bloku isə eninə xanaları verir."
+        },
+        "exportHalves": {
+          "title": "İki yarını yadda saxla",
+          "text": "Birinci yarını Fraza yaradıcısında qur, sonra Əməliyyat kimi yadda saxla düyməsini bas. İkinci yarını sürətli on altılıq sonluğu ilə qur və onu da yadda saxla. Hər iki əməliyyatı başla blokunun altından çağır.",
+          "why": "İki yarı sual-cavab forması yaradır: birinci yarı naxışı qurur, ikinci yarı isə sonu dəyişir."
+        },
+        "loopGroove": {
+          "title": "Ritmi dövrəyə sal",
+          "text": "Başla blokunun altına təkrarla bloku qoy və hər iki icra et blokunu onun içinə yerləşdir. Bütün ritmi 2 və ya 4 dəfə təkrarlamağı sına.",
+          "why": "Ritm təkrar-təkrar gələndə onu hiss etmək daha asan olur."
+        },
+        "swapBodySounds": {
+          "title": "Bədən səslərini dəyiş",
+          "text": "Yadda saxladığın əməliyyatın içindəki təbil blokunun təbil menyusunu aç və zəng və ya əl çalma kimi başqa səs seç.",
+          "why": "Vaxt eyni qalır, amma ritmin rəngi dəyişir."
+        },
+        "remixGroove": {
+          "title": "Öz ritmini yarat",
+          "text": "İki hissəli ritmin işləyəndə daha bir Fraza yaradıcısı əməliyyatı yadda saxla və ya əməliyyatlarından birini başla blokunun altından bir dəfə də çağır.",
+          "why": "Sən formanı körfəzin istədiyi ritmdən daha da genişləndirirsən."
+        }
+      },
+      "notYet": {
+        "title": "Bədən Ritmi Körfəzi gözləyir",
+        "text": "Choon bir neçə zərb eşidir, amma körfəzə başla blokunun altından çağırılan və təkrarla bloku ilə dövrəyə salınan iki Fraza yaradıcısı əməliyyatı lazımdır. Hər iki yarını yadda saxla, hər iki əməliyyatı dövrənin içində çağır, sonra yenidən yoxla."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №4",
+        "2": "Kapitanın gündəlik səhifəsi №4",
+        "3": "Xəzinə ipucu: Xəzinə qapısı bir dövrənin içindəki iki bədən ritmi cavabını dinləyir."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Bədən Ritmi Ustası",
+          "message": "Körfəz iki hissədə əl çalaraq cavab verir. Lyra bədən ritmini Kapitan Cadence-in gündəliyinə yazır."
+        },
+        "twoPartMapper": {
+          "label": "İki Hissə Xəritəçisi",
+          "message": "Gizli kəşf: İki Hissə Xəritəçisi. Birinci və ikinci yarın bir-birinə aydın cavab verir."
+        },
+        "loopLeader": {
+          "label": "Dövrə Lideri",
+          "message": "Gizli kəşf: Dövrə Lideri. Bədən ritmi hamı onu hiss edənə qədər dövrə vurur."
+        },
+        "bodySoundDesigner": {
+          "label": "Bədən Səsi Dizayneri",
+          "message": "Gizli kəşf: Bədən Səsi Dizayneri. Eyni ritm yeni bir səs rəngi ilə danışır."
+        },
+        "coveRemixer": {
+          "label": "Körfəz Remiksçisi",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Əlavə bədən ritmi fikrin körfəzi yeni bir tərzdə rəqs etdirir."
+        }
+      }
+    },
+    "5": {
+      "title": "Fiqurlu Təbillərin Rifi",
+      "journalTitle": "Fiqur Təbili Rifi",
+      "doneTitle": "Fiqur Təbili Rifi tamamlandı",
+      "learned": {
+        "1": "360 dərəcəlik dönmələr",
+        "2": "Çoxbucaqlılar",
+        "3": "Həndəsə və ritm"
+      },
+      "story1": "Bədən Ritmi Körfəzi əl çalaraq cavab verəndən sonra Kapitan Cadence-in xəritəsi qatlanıb üç parlayan konturə çevrilir. Choon hər fiquru ritm kimi eşidir: bərabər zərblərə bölünmüş bütöv bir dairə.",
+      "story2": "“Tam dönmə 360 dərəcədir,” deyir Choon. “Dönməni tərəflərə böl, tısbağa da fiqurun ritmini çəksin.”",
+      "mission": "Fiqur ritmi",
+      "mission1": "Ayrı duran təkrarla, irəli get və sağa dön blokları iş sahəsində artıq olan başla blokunun altına aiddir. Əvvəlcə kvadratı qur, sonra palitradan daha iki başla bloku çək və digər iki fiquru onun yanında qur.",
+      "mission2": "Hər dönmə tərəflər arasında bölünmüş bütöv bir dairədir: 360-ın 3-ə bölünməsi 120, 4-ə bölünməsi 90, 5-ə bölünməsi 72 edir. Sola dönəndə eyni fiquru əks tərəfə çəkirsən, bu da sayılır.",
+      "secrets": "Gizli fiqur zərbləri",
+      "secrets1": "Üç fiqur görünəndə daha dərin bir həndəsə hiyləsi sına. Hər birində bir nişan gizlənib.",
+      "help": {
+        "divideCircle": {
+          "title": "Dairəni böl",
+          "text": "Bucağı sağa dön blokuna yazmaq əvəzinə onun içinə ÷ bloku qoy: solda 360, sağda isə tərəflərin sayı olsun. Bloklar bucağı sənin üçün hesablayır. Bu, istənilən fiqur üçün işləyir, yəni dəyişdirdiyin yeganə rəqəm tərəflərin sayıdır.",
+          "why": "Bütöv bir dairəni bərabər tərəflərə bölmək bütöv bir zərbi bərabər notalara bölməklə eyni hərəkətdir."
+        },
+        "useBox": {
+          "title": "Tərəfləri qutuda saxla",
+          "text": "Təkrarla blokunun üstünə təyin et bloku qoy, qutuya istədiyin adı ver və içinə tərəflərin sayını yaz. Sonra təkrar sayına bir qutu bloku, 360-ın altındakı ÷ blokunun sağına da daha birini qoy. İndi bir rəqəm bütün fiquru müəyyən edir.",
+          "why": "Musiqiçi bir partiyanı bir dəfə yazıb bir neçə yerdə istifadə edir. Qutu da belədir: bir dəyişiklik hər nüsxəni dəyişir."
+        },
+        "colorShape": {
+          "title": "Hər fiquru rənglə",
+          "text": "Fiqurun yığınının ən üstünə, çəkməyə başlamazdan əvvəl rəngi təyin et və ya rəng tonunu təyin et bloku qoy və hər fiqura öz rəngini ver."
+        },
+        "extraPolygon": {
+          "title": "Altıncı fiqur çək",
+          "text": "Bir başla yığınının nüsxəsini çıxar və təkrar sayını və dönməni birlikdə dəyiş. Altı tərəf 60, səkkiz tərəf 45 dərəcə dönür, yeddi üçün isə 360 ÷ 7-ni 51-ə qədər yuvarlaqlaşdıra bilərsən: təxminən olması kifayətdir. Nə qədər çox tərəf əlavə etsən, fiqur dairəyə o qədər yaxınlaşır.",
+          "why": "Bütövü getdikcə daha çox bərabər hissəyə bölmək nota dəyərlərinin də işləmə qaydasıdır, tam notadan başlayaraq aşağıya qədər."
+        }
+      },
+      "notYet": {
+        "title": "Fiqur Rifi hələ solğundur",
+        "text": "Choon rifin bir hissəsini görür, amma ona hər üç fiqur lazımdır: sağa dön 120 ilə təkrarla 3, sağa dön 90 ilə təkrarla 4 və sağa dön 72 ilə təkrarla 5, hər birində təkrarla blokunun içində irəli get olsun. Onları başla bloklarının altında qur, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №5",
+        "2": "Kapitanın gündəlik səhifəsi №5",
+        "3": "Xəzinə ipucu: Harmoniyanın Ürəyi bərabər fiqur zərblərinə bölünmüş dairələri dinləyir."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Fiqur Rifi Ustası",
+          "message": "Rif üçbucaq, kvadrat və beşbucaq ritmləri ilə işıqlanır. Lyra fiqur ipucunu Kapitan Cadence-in gündəliyinə yazır."
+        },
+        "circleDivider": {
+          "label": "Dairə Bölən",
+          "message": "Gizli kəşf: Dairə Bölən. Sən 360 dərəcəni zərblərə bölünmüş tam nota kimi böldün."
+        },
+        "boxGeometer": {
+          "label": "Qutu Həndəsəçisi",
+          "message": "Gizli kəşf: Qutu Həndəsəçisi. Yadda saxlanılmış bir rəqəm indi fiqurun təkrarını və dönməsini idarə edir."
+        },
+        "reefColorist": {
+          "label": "Rif Rəngkarı",
+          "message": "Gizli kəşf: Rif Rəngkarı. Həndəsə rifi yeni bir rənglə parlayır."
+        },
+        "polygonExplorer": {
+          "label": "Çoxbucaqlı Kəşfiyyatçısı",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Kapitan Cadence-in rifdə qeyd etmədiyi yeni bir fiqur çəkdin."
+        }
+      }
+    },
+    "6": {
+      "title": "Fırlanan Poliritmlərin Laquni",
+      "journalTitle": "Fırlanan Poliritm Laquni",
+      "doneTitle": "Poliritm Laquni tamamlandı",
+      "learned": {
+        "1": "Poliritmlər",
+        "2": "Duollar və triollar",
+        "3": "Səslə həmahəng animasiya"
+      },
+      "story1": "Fiqur Təbili Rifinin o tayında Lyra iki ləpənin eyni anda rəqs etdiyi bir laqun tapır. Bir ləpə 2-li vurur. O biri 3-lü vurur. Choon pıçıldayır: “Bu, poliritmdir: birlikdə hərəkət edən, görüşüb ayrılan iki ritm.”",
+      "story2": "Kapitan Cadence-in səhifəsində yazılıb: “Zərblər fərqli hərəkət edəndə qoy avatar hərəkəti göstərsin ki, gözlərin də ritmi eşidə bilsin.”",
+      "mission": "Laqun tapşırığı",
+      "mission1": "İş sahəsindəki iki ritm yaradıcısı bloku artıq 2-li və 3-lü vurur, onları olduğu kimi saxla. Qalan hər şey ayrı-ayrı durur və bir-birinə bərkidilməlidir.",
+      "item1": "Avatar blokunu başla blokunun altına bərkit ki, səhnədə izləyəcəyin bir tısbağa olsun.",
+      "item2": "Hər notada icra et blokunu onun altına, eyni başla yığınına bərkit. Hər iki blok həmin yığında olmalıdır, yoxsa heç nə işləməz.",
+      "item3": "Əməliyyat palitrasından bir əməliyyat bloku çək, adını action olaraq saxla və içinə tısbağanı hərəkət etdirən bir şey qoy. Ayrı duran sağa dön və ÷ blokları məhz bunun üçündür.",
+      "mission2": "Səsləndir düyməsini bas və 2 zərbli ləpə ilə 3 zərbli ləpənin yenidən görüşdüyü ana qulaq as.",
+      "secrets": "Gizli ləpə hiylələri",
+      "secrets1": "Laqunda ritmi yeni yollarla görünən edən kəşfiyyatçılar üçün əlavə işarələr var.",
+      "help": {
+        "turnMotion": {
+          "title": "Hər notada dön",
+          "text": "Əməliyyatının içinə dönmə bloku qoy və ona istədiyin bucağı ver. 360 ÷ 4 tısbağanı dörd notada tam bir dövrə fırladır, daha kiçik bucaq isə yavaş bir spiral çəkir.",
+          "why": "Dönmə ritmin təkrarlandığı anda tamamlananda naxışın uzunluğunu saymaq əvəzinə görə bilirsən."
+        },
+        "noteMotion": {
+          "title": "Nota uzunluğu yön versin",
+          "text": "Dönmə blokunun rəqəminə nota dəyəri bloku qoy ki, qısa nota kiçik, uzun nota isə böyük dönmə etsin. Nota dəyəri də, çalınmış notalar da işləyir.",
+          "why": "Nota uzunluğu ritmin eşitməsi ən asan, görməsi isə ən çətin hissəsidir, ona görə onu bir dəfə çəkməyə dəyər."
+        },
+        "pitchVoice": {
+          "title": "Ləpəyə səs ver",
+          "text": "Ritm yaradıcılarından birinin içində təbili təyin et blokunun yerinə səsin yüksəkliyi bloku qoy və ya musiqi alətini təyin et blokundan istifadə et. O biri ləpəni təbildə saxla ki, iki ritmin bir-birindən aralandığını hələ də eşidəsən.",
+          "why": "İki hissənin səsləri fərqli olanda poliritmi izləmək xeyli asan olur. Təbil dairələrinin zil və bəm təbilləri qarışdırmasının səbəbi budur."
+        },
+        "extraRipple": {
+          "title": "Üçüncü ləpə əlavə et",
+          "text": "Bir ritm yaradıcısı blokunun nüsxəsini çıxar və ritmini 2 və ya 3 olmayan istənilən şeyə dəyiş. Dörd, beş, yeddi: hər biri o biri ikisi ilə fərqli anda görüşür.",
+          "why": "Ritmlərin uzun fasilədən sonra yenidən görüşməsi ritmi eyni zamanda həm sabit, həm də gözlənilməz hiss etdirir."
+        }
+      },
+      "notYet": {
+        "title": "Laqun hələ səssizdir",
+        "text": "Choon 2 zərbli və 3 zərbli ləpələri eşidir, amma hələ heç nə tərpənmir. Avatar bloku və hər notada icra et bloku ayrı qalmamalı, hər ikisi başla blokunun altına bərkidilməlidir. Onları birləşdir, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №6",
+        "2": "Kapitanın gündəlik səhifəsi №6",
+        "3": "Xəzinə ipucu: Harmoniyanın Ürəyi fərqli zərblər öz yolunu itirmədən birlikdə hərəkət edəndə görünür."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Laqun Dirijoru",
+          "message": "Duol və triol ləpələri birlikdə fırlanmağa başlayır. Lyra laqunun hərəkətli ritmini Kapitan Cadence-in gündəliyinə əlavə edir."
+        },
+        "extraRippleMaker": {
+          "label": "Əlavə Ləpə Ustası",
+          "message": "Gizli kəşf: Əlavə Ləpə Ustası. Laqunun 2 və 3 naxışından kənara bir ritm ləpəsi əlavə etdin."
+        },
+        "avatarSpark": {
+          "label": "Avatar Qığılcımı",
+          "message": "Gizli kəşf: Avatar Qığılcımı. Laqunun indi bir ifaçısı var."
+        },
+        "noteMotionMapper": {
+          "label": "Nota Hərəkəti Xəritəçisi",
+          "message": "Gizli kəşf: Nota Hərəkəti Xəritəçisi. Animasiyan, Kapitan Cadence-in eyham etdiyi kimi, nota dəyərlərinə qulaq asır."
+        },
+        "singingRipple": {
+          "label": "Oxuyan Ləpə",
+          "message": "Gizli kəşf: Oxuyan Ləpə. Hərəkətli ritmə yüksəkliyi olan bir səs əlavə etdin."
+        },
+        "spinChoreographer": {
+          "label": "Fırlanma Xoreoqrafı",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Avatarın ritmlə birlikdə dönür və laqunun ləpələrinin aralanıb yenidən yaxınlaşdığını göstərir."
+        }
+      }
+    },
+    "7": {
+      "title": "Dirijorun Siqnal Halqası",
+      "journalTitle": "Dirijor Siqnal Halqası",
+      "doneTitle": "Siqnal Halqası tamamlandı",
+      "learned": {
+        "1": "Yayımla və dinlə",
+        "2": "+ ilə qurulan hadisə adları",
+        "3": "qalıq ilə saymaq"
+      },
+      "story1": "Fırlanan laqun Lyra və Choon-u Siqnal Körfəzinə aparır. On iki kiçik təbilçi tısbağa təbillərini tutaraq geniş bir dairədə oturub və heç biri səs çıxarmır. “Onlar zərbi hiss edə bilmirlər,” deyir Choon. “Hər tısbağa öz adını eşitməyi gözləyir.”",
+      "story2": "Ortada dirijor Mr. Turtle dayanıb. Kapitan Cadence-in səhifəsində yazılıb: “Bir çağıran, çoxlu dinləyən. Havaya bir ad göndər, yalnız o adın sahibi olan tısbağa cavab verəcək.”",
+      "tricks": "Halqa üçün iki hiylə",
+      "tricks1": "Sözləri toplamaq. + bloku rəqəmləri toplayır, amma sözləri də birləşdirə bilir: “event” + 5 event5 olur.",
+      "tricks2": "Dairə üzrə saymaq. qalıq bloku sayır, sonra yenidən başlayır. qalıq 12 həmişə yalnız 0, 1, 2 … 11 verir, sonra 0-a qayıdır. Bu, xanədəki zərbləri saymağa bənzəyir, sadəcə halqa 1-dən yox, 0-dan başlayır.",
+      "mission": "Halqa tapşırığı",
+      "mission1": "İş sahəsindəki iki əməliyyat artıq təbilçi tısbağalara aiddir, yanlarında ayrı duran bloklar isə sənin inqrediyentlərindir. Sənin işin dirijoru oyatmaqdır.",
+      "item1": "Həmişəlik blokunu Mr. Turtle-ın başla blokunun altına bərkit, sonra qövs blokunu onun içinə qoy ki, dirijor halqanın ətrafında gəzməyə davam etsin.",
+      "item2": "Adı + bloku ilə qurulan bir yayımla bloku əlavə et ki, event0, event1, event2 və sairə çağırsın.",
+      "item3": "qalıq blokundan istifadə et ki, say 11-dən sonra 0-a qayıtsın və dirijorun çağıracaq tısbağası heç vaxt qurtarmasın.",
+      "item4": "Tısbağaları yerləşdirən əməliyyatı saxla. O, hadisədə … icra et və xy koordinatını təyin et bloklarından istifadə edir ki, hər təbilçi tısbağa adını eşidəndə halqaya tullansın.",
+      "mission2": "Səsləndir düyməsini bas, sonra cavab verdiyi səsi dəyişmək üçün bir təbilçi tısbağaya kliklə.",
+      "think": "Fikirləş",
+      "think1": "Kompüterlərdən kənarda yayımlamaq nə deməkdir? Kim dinləyir?",
+      "think2": "Mr. Turtle təbilçilərdən ibarət dairənin ətrafında 1, 2, 3 sayan dirijora necə bənzəyir?",
+      "think3": "qalıq 12 niyə heç vaxt 12-yə çata bilmir?",
+      "think4": "İki tısbağa eyni adı dinləsəydi, nə olardı?",
+      "secrets": "Gizli siqnallar",
+      "secrets1": "Halqa fırlanmağa başlayanda yeni bir hiylə sına. Hər birində bir nişan gizlənib.",
+      "help": {
+        "addTurtles": {
+          "title": "Daha çox tısbağa əlavə et",
+          "text": "Bir başla bloku əlavə et və ona ad olaraq bir rəqəm ver, sonra həmin adı dinləməsi üçün tısbağaları yerləşdirən əməliyyatı çağır. İstədiyin qədər tısbağa üçün bunu təkrarla. Zərbin dolaşdığını eşitmək üçün iki və ya üç tısbağa kifayətdir, on iki tısbağa isə tam dairəni yaradır.",
+          "why": "Təbil dairəsi hərəsi bir partiya saxlayan çoxlu ifaçıdan ibarətdir, hamısını bir yerdə idarə edən tək ifaçıdan yox."
+        },
+        "ringDrum": {
+          "title": "Tısbağaya öz təbilini ver",
+          "text": "Tısbağaları yerləşdirən əməliyyatı aç və hadisədə … icra et blokunun yanına təbil bloku qoy ki, tısbağa adı çağırılanda səs çıxarsın. Hər tısbağaya fərqli təbil ver, halqa bütöv bir təbil dəstinə çevrilsin.",
+          "why": "Dairə boyunca fərqli təbillər bir sıra zərbəni həqiqətən izləyə biləcəyin bir ritmə çevirir."
+        },
+        "toggleTrick": {
+          "title": "İki təbil arasında keçid et",
+          "text": "Dəyişmə əməliyyatının içində qutunu yalnız 0 və ya 1 alına bilən bir hesablamaya təyin et: 1 − qutu, və ya qutu + 1 qalıq 2. Hər iki halda tısbağaya hər klikləyəndə rəqəm dəyişir və tısbağanın iki təbildən hansı ilə cavab verəcəyini seçir.",
+          "why": "Bir ifaçının iki səs arasında növbə ilə keçməsi təbilçinin ikinci cüt əl olmadan arxa zərbi davam etdirmə üsuludur."
+        },
+        "readBox": {
+          "title": "Qutuda nə olduğunu oxu",
+          "text": "Rəqəm gələn istənilən yerə qutu bloku qoy, proqram sabit dəyər əvəzinə orada saxlananı oxuyacaq. Təbil, dönmə, çağırılacaq növbəti tısbağa: hər biri qutudan gələ bilər.",
+          "why": "Dirijor sayı yadında saxlayır, bütün qrup da onu oxuyur. Qutu bu ortaq sayın yazılmış halıdır."
+        },
+        "turtleDance": {
+          "title": "Tısbağaları rəqs etdir",
+          "text": "Tısbağaları yerləşdirən əməliyyatın içinə dönmə bloku əlavə et ki, hər tısbağa adı çağırılanda bir az hərəkət etsin. İstənilən bucaq olar, 30 dərəcə ilk sınaq üçün asandır.",
+          "why": "İfaçılar zərbi çalmazdan əvvəl onunla hərəkət edirlər. Qrup ucadan saymadan belə birlikdə qalır."
+        }
+      },
+      "notYet": {
+        "title": "Halqa hələ səssizdir",
+        "text": "Choon tısbağaları görür, amma onları heç kim çağırmır. Dirijora dövrənin içində qövs, adı + bloku ilə qurulan yayımla bloku və say 0-a qayıtsın deyə qalıq bloku lazımdır. Tısbağaları yerləşdirən əməliyyatı hadisədə … icra et və xy koordinatını təyin et blokları ilə birlikdə saxla."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №7",
+        "2": "Kapitanın gündəlik səhifəsi №7",
+        "3": "Xəzinə ipucu: Son qapı bir səsin çağırdığı və çoxlarının növbə ilə cavab verdiyi yerdə açılır."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Halqa Dirijoru",
+          "message": "Mr. Turtle bir ad çağırır, bir təbilçi tısbağa cavab verir və halqa fırlanmağa başlayır. Lyra siqnal dairəsini Kapitan Cadence-in gündəliyinə köçürür."
+        },
+        "toggleTrickster": {
+          "label": "Keçid Hiyləgəri",
+          "message": "Gizli kəşf: Keçid Hiyləgəri. Kiçik bir hesablama indi təbili iki səs arasında dəyişir."
+        },
+        "ringDrummer": {
+          "label": "Halqa Təbilçisi",
+          "message": "Gizli kəşf: Halqa Təbilçisi. Siqnal Körfəzi nəhayət gözlədiyi zərbi eşidir."
+        },
+        "turtleRingmaker": {
+          "label": "Tısbağa Halqası Qurucusu",
+          "message": "Gizli kəşf: Tısbağa Halqası Qurucusu. Halqanda zərbi bütün dairə boyunca ötürmək üçün kifayət qədər tısbağa var."
+        },
+        "boxReader": {
+          "label": "Qutu Oxuyan",
+          "message": "Gizli kəşf: Qutu Oxuyan. Dirijor qutunun içinə baxıb hansı təbili çağıracağını öyrənə bilir."
+        },
+        "ringDancer": {
+          "label": "Halqa Rəqqası",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Təbilçi tısbağalar indi təkcə çalmır, adları çağırılanda rəqs də edirlər."
+        }
+      }
+    },
+    "8": {
+      "title": "Ulduz İşığının Səma Mahnısı",
+      "journalTitle": "Ulduz İşığı Səma Mahnısı",
+      "doneTitle": "Ulduzlu səma tamamlandı",
+      "learned": {
+        "1": "Zaman boyu səsin yüksəkliyi",
+        "2": "Fraza yaradıcısı melodiyaları",
+        "3": "Mahnı forması A1 A2 B B A1 A2"
+      },
+      "story1": "Siqnal halqasının son çağırışı dünyanın zirvəsindəki qapını taybatay açır. Onun o tayında Lyra və Choon Böyük Melodiyanın ilk dəfə oxunduğu Ulduz İşığı Zirvəsinə qalxırlar. Yuxarıda səma qaranlıqdır. “Mahnı itəndə ulduzlar susdu,” deyir Choon. “Onları mahnı ilə geri qaytar, yenidən parlayacaqlar.”",
+      "story2": "Hər ulduz öz hündürlüyündə durur. Səmada aşağıda olan ulduz bəm nota, yuxarıda olan ulduz isə zil notadır. Soldan sağa oxumaq zamanda irəli oxumaq deməkdir. Buna zaman boyu səsin yüksəkliyi deyilir və ulduzlar ulduz mahnısının ilk frazasını yazır.",
+      "song": "Ulduz mahnısı",
+      "song1": "Qurmazdan əvvəl onu bir dəfə oxu ki, qulaqların hara getdiyini bilsin. Twinkle Twinkle-ın üç frazası var:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Hər səs 4-cü oktavadadır və Fraza yaradıcısının ritmi artıq uyğundur: altı qısa nota və bir uzun nota, yəni hər frazada düz yeddi ulduz.",
+      "mission": "Zirvə tapşırığı",
+      "mission1": "Fraza yaradıcısı artıq do, re, mi, fa, sol və la ilə hazırdır. Sənə yalnız ulduzları yerləşdirmək qalır.",
+      "item1": "Toru açmaq üçün fraza yaradıcısı blokuna kliklə, sonra A1 frazasını qurmaq üçün xanalara kliklə.",
+      "item2": "Həmin frazanı əməliyyata çevirmək üçün Əməliyyat kimi yadda saxla düyməsini bas, sonra A2 və B-ni də eyni cür qur və yadda saxla.",
+      "item3": "Yadda saxladığın üç əməliyyatı başla blokunun altında icra et blokları ilə mahnı sırası ilə çağır: A1 A2 B B A1 A2.",
+      "item4": "Səsləndir düyməsini bas. Ulduz mahnısı kimi səslənsə, səma işıqlanacaq.",
+      "mission2": "Choon-un sıranı yadda saxlamaq hiyləsi: bu, sendviçdir. İki A frazası kənardakı çörəkdir, B isə ortadakı içlikdir.",
+      "think": "Fikirləş",
+      "think1": "Mahnının hansı hissəsi yuxarı qalxır, hansı hissəsi geri enir?",
+      "think2": "B frazası niyə ortada iki dəfə çalınır?",
+      "think3": "Bir ulduz bir sətir yuxarı qalxsaydı, mahnı orada daha zil, yoxsa daha bəm səslənərdi?",
+      "secrets": "Gizli ulduz işığı",
+      "secrets1": "Səma işıqlananda yeni bir fikir sına. Hər birində bir nişan gizlənib.",
+      "help": {
+        "renameChunks": {
+          "title": "Üç frazana ad ver",
+          "text": "Fraza yaradıcısı yadda saxladığın frazaları əməliyyat, əməliyyat1 və əməliyyat2 adlandırır. Bir ada klikləyib onun üstünə istədiyin şeyi yaz və icra et bloklarını da uyğun dəyiş. A1, A2 və B mahnının formasını oxunaqlı saxlayır, amma Twinkle və Sparkle da eyni dərəcədə yaxşı işləyir.",
+          "why": "Musiqiçilər hissələri məhz bu səbəbdən hərflərlə adlandırırlar: hərflər formanı bir baxışda göstərir."
+        },
+        "changeOctave": {
+          "title": "Bir ulduzu yuxarı göndər",
+          "text": "Hər səsin yüksəkliyi blokunun adı və oktavası var və bu mahnı başdan sona 4-dən istifadə edir. Birini başqa rəqəmə dəyiş: 5 o notanı yuxarı, 3 aşağı göndərir. Bunu frazanın son notasında sına və frazanın harada bitdiyinə qulaq as.",
+          "why": "Başqa oktavadakı eyni nota adı daha uzaqdan görünən eyni ulduzdur: daha yuxarıda, amma yenə həmin nota."
+        },
+        "useTranspose": {
+          "title": "Bütün mahnını köçür",
+          "text": "Başla blokunun altındakı icra et bloklarını yarımtonla transpozisiya blokunun içinə qoy. Hər nota o qədər yarımton sürüşür və mahnı öz formasını saxlayır."
+        },
+        "starDance": {
+          "title": "Oxuduqca çək",
+          "text": "Fraza əməliyyatlarından birinin içinə dönmə bloku qoy ki, tısbağa hər frazada hərəkət etsin, sonra onun altına irəli get bloku əlavə et. İstənilən bucaq nəsə çəkir və hər fraza səhnədə öz fiqurunu qoyur.",
+          "why": "Frazaların yan-yana çəkildiyini görmək A1 və A2-nin fərqli notalardan başlayan eyni fiqur olduğunu göstərir."
+        },
+        "harmonize": {
+          "title": "İkinci səs əlavə et",
+          "text": "İkinci başla bloku əlavə et və onun altında eyni fraza əməliyyatlarını çağır ki, Səsləndir düyməsini basanda iki tısbağa birlikdə oxusun. İkinci yığının ətrafına transpozisiya bloku qoy, səslər bir-birindən aralanıb harmoniya yaratsın.",
+          "why": "Bir melodiyanı aralarında sabit məsafə ilə oxuyan iki səs mövcud olan ən qədim harmoniya növüdür."
+        }
+      },
+      "notYet": {
+        "title": "Ulduzlar hələ zəifdir",
+        "text": "Choon ulduz mahnısının bir hissəsini eşidir. Hər üç frazanı Fraza yaradıcısından əməliyyat kimi yadda saxla: do do sol sol la la sol, sonra fa fa mi mi re re do, sonra sol sol fa fa mi mi re. Onları başla blokunun altında A1 A2 B B A1 A2 kimi çağır."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №8",
+        "2": "Kapitanın gündəlik səhifəsi №8",
+        "3": "Xəzinə tapıldı: Böyük Melodiya yenidən bütövdür və oyatdığın hər ada onu sənə geri oxuyur."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Ulduz Mahnısının Keşikçisi",
+          "message": "Ulduz-ulduz zirvə işıqlanır və Böyük Melodiya geri qayıdır. Lyra Kapitan Cadence-in gündəliyinin son səhifəsini yazır."
+        },
+        "sandwichNamer": {
+          "label": "Sendviç Adlandıran",
+          "message": "Gizli kəşf: Sendviç Adlandıran. Frazalarının adlarını sən seçdin, ona görə forma resept kimi oxunur."
+        },
+        "highStar": {
+          "label": "Yüksək Ulduz",
+          "message": "Gizli kəşf: Yüksək Ulduz. Bir nota indi başqa oktavadan parlayır."
+        },
+        "starVariation": {
+          "label": "Ulduz Variasiyası",
+          "message": "Gizli kəşf: Ulduz Variasiyası. Bütün mahnını yeni yerə köçürdün, eynilə Mozart-ın məhz bu melodiya ilə etdiyi kimi."
+        },
+        "starDancer": {
+          "label": "Ulduz Rəqqası",
+          "message": "Gizli kəşf: Ulduz Rəqqası. Tısbağa melodiya ilə birlikdə dönür və oxuduqca səmanı çəkir."
+        },
+        "secondVoice": {
+          "label": "İkinci Səs",
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. İkinci başla bloku qoşulur və ulduz mahnısında harmoniya yaranır."
+        }
+      }
+    },
+    "9": {
+      "title": "Nəbzin Mayakı",
+      "journalTitle": "Nəbz Mayakı",
+      "doneTitle": "Lampa yenidən döyünür",
+      "learned": {
+        "1": "Nəbz",
+        "2": "Zərb",
+        "3": "Metr"
+      },
+      "story1": "Zirvəni keçəndən sonra dəniz qaralır. Orada bir mayak dayanıb və onun böyük lampası hərəkətsizdir, çünki dönmələrini sayan gözətçi çoxdan gedib. “Hər ada saatını bu işığa görə qururdu,” deyir Choon. “Ona ürək döyüntüsü ver, oyanacaq.”",
+      "story2": "Lyra əlini sinəsinə qoyur və öz nəbzini hiss edir: bir, iki, bir, iki. “Lampaya lazım olan budur,” deyir. “Heç vaxt azmayan bir zərb.”",
+      "mission": "Tik və tak",
+      "mission1": "İş sahəndə həmişəlik bloku artıq fırlanır və içində bir təbil notası var. İçində təbil olan ikinci notanı əlavə et və ona fərqli təbil ver ki, lampa özünü təkrarlamaq əvəzinə tik-tak etsin. Səsləndir düyməsini bas, sonra mayakı yoxla.",
+      "secrets": "Gizli çarxlar",
+      "secrets1": "Lampa fırlanmağa başlayanda yeni bir çarx sına. Hər birində bir nişan gizlənib.",
+      "help": {
+        "swingPendulum": {
+          "title": "Rəqqasəni yellə",
+          "text": "Dövrədəki hər notanın içinə istiqaməti təyin et bloku qoy: biri bir az sola, biri bir az sağa baxsın. Tısbağa metronomun qolu kimi yellənir."
+        },
+        "changeTempo": {
+          "title": "Tempi dəyiş",
+          "text": "Həmişəlik blokunun üstünə ümumi temp bloku qoy və dəqiqədəki zərb sayını dəyiş. Böyük rəqəm lampanı qaçırır, kiçik rəqəm isə dincəldir."
+        },
+        "setMeter": {
+          "title": "Metri təyin et",
+          "text": "Həmişəlik blokunun üstünə metri təyin et bloku qoy, məsələn 1/4-lük 4 zərb. İndi proqram zərbləri xanələr üzrə sayır."
+        },
+        "colorBeat": {
+          "title": "Hər zərbi rənglə",
+          "text": "Metri təyin et bloku saymağa başlayanda zərb sayı bloku hansı zərbdə olduğunu verir. Zərb sayını rəng tonunu təyin et blokuna qoy, lampa hər zərbdə rəngini dəyişsin. Rənglər bir-birinə çox oxşayırsa, əvvəlcə onu bir rəqəmə vur, çünki rəng tonu 0-dan 100-ə qədərdir.",
+          "why": "Zərbi eyni anda həm eşitmək, həm də görmək zərblə ritm arasındakı fərqi hiss etməyi xeyli asanlaşdırır."
+        }
+      },
+      "notYet": {
+        "title": "Lampa hələ yatır",
+        "text": "Choon bir təbilin dönüb-dolaşdığını eşidir, amma metronoma tik-tak etmək üçün iki fərqli səs lazımdır. Həmişəlik blokunun içinə təbili olan daha bir nota əlavə et və ona fərqli təbil ver, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №9",
+        "2": "Kapitanın gündəlik səhifəsi №9",
+        "3": "Xəzinə ipucu: İşıq bütün adalar üçün vaxtı eyni anda saxlayır."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Mayak Gözətçisi",
+          "message": "Tik, tak. Böyük lampa sənin zərbinlə fırlanır və işıq şüası suyun üstündən keçir."
+        },
+        "pendulumSwinger": {
+          "label": "Rəqqasə Yelləyən",
+          "message": "Gizli kəşf: Rəqqasə Yelləyən. Tısbağa əsl metronom kimi zərblə sola və sağa əyilir."
+        },
+        "tempoMaster": {
+          "label": "Temp Ustası",
+          "message": "Gizli kəşf: Temp Ustası. Lampa qaçan ürək kimi sürətlənə və ya yatan ürək kimi dincələ bilir."
+        },
+        "meterMarker": {
+          "label": "Metr Yazan",
+          "message": "Gizli kəşf: Metr Yazan. Lyra neçə zərb və hansı növ olduğunu yazır, lampa da xanələr üzrə saymağa başlayır."
+        },
+        "beatPainter": {
+          "label": "Zərb Rəssamı",
+          "message": "Gizli kəşf: Zərb Rəssamı. Şüa hər zərbdə rəngini dəyişir, ona görə nəbzi həm eşidə, həm də görə bilirsən."
+        }
+      }
+    },
+    "10": {
+      "title": "Nəğmə Oxuyan Daşlar",
+      "journalTitle": "Oxuyan Daşlar",
+      "doneTitle": "Daşlar sənin əlinə cavab verir",
+      "learned": {
+        "1": "Klik hadisələri",
+        "2": "Əməliyyatlar",
+        "3": "İnteraktiv proqramlar"
+      },
+      "story1": "Son sahildə qumda bir sıra hündür daş dayanır. Lyra birinə toxunur, amma heç nə olmur. “Onlar xarab deyil,” deyir Choon. “Onlar gözləyirlər. Belə daş yalnız kimsə ona toxunanda oxuyur, kimsə də ona nə oxuyacağını deməlidir.”",
+      "story2": "Əsl pianoda klaviş çəkici itələyir, çəkic simə vurur və sim oxuyur. Burada klik çəkicdir, seçdiyin nota isə simdir.",
+      "mission": "İki daş, iki səs",
+      "mission1": "Bir daş artıq işləyir. Onun sol adlı tısbağası tısbağaya klikləndikdə bloku ilə dinləyir, uyğun əməliyyat isə sol çalır. Öz adı və öz notası olan ikinci klaviş qurmaq üçün başla, tısbağaya klikləndikdə və əməliyyat bloklarının nüsxəsini çıxar, Səsləndir düyməsini bas, sonra daşlarına kliklə.",
+      "secrets": "Gizli səslər",
+      "secrets1": "İki daş sənə cavab verəndə yeni bir fikir sına. Hər birində bir nişan gizlənib.",
+      "help": {
+        "nameKeys": {
+          "title": "Klavişlərinə ad ver",
+          "text": "Hər klavişin başla yığınının ən üstünə adı təyin et bloku qoy və hər klavişə öz adını ver, məsələn do və re."
+        },
+        "spreadKeys": {
+          "title": "Klavişləri arala",
+          "text": "Hər klavişin başla yığınının ən üstünə, hər klaviş üçün fərqli x ilə xy koordinatını təyin et bloku qoy ki, daşlar qumda bir-birindən aralı dursun."
+        },
+        "addDrum": {
+          "title": "Təbil əlavə et",
+          "text": "Klaviş əməliyyatlarından birindəki notanın içinə təbil bloku qoy ki, həmin daş notasının altında təbillə cavab versin."
+        },
+        "addAvatar": {
+          "title": "Avatar əlavə et",
+          "text": "Klavişin başla yığınının ən üstünə avatar bloku qoy və bir şəkil seç ki, hər klavişin öz üzü olsun."
+        }
+      },
+      "notYet": {
+        "title": "Daşlar səssiz qalır",
+        "text": "Choon bir daşın sənin əlinə cavab verdiyini eşidir, amma pianoya birdən çox klaviş lazımdır. Öz notası olan ikinci klaviş qurmaq üçün blokların nüsxəsini çıxar, sonra İşimi yoxla düyməsini bas."
+      },
+      "rewards": {
+        "1": "Melodiya parçası №10",
+        "2": "Kapitanın gündəlik səhifəsi №10",
+        "3": "Xəzinə ipucu: Daş yalnız ona toxunan ələ cavab verir."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Daş Müğənnisi",
+          "message": "Birinci daşa toxunursan və o oxuyur, sonra ikincisi fərqli səslə cavab verir. Sahilin yenidən pianosu var."
+        },
+        "keyNamer": {
+          "label": "Klaviş Adlandıran",
+          "message": "Gizli kəşf: Klaviş Adlandıran. Hər daş indi öz adını bilir, ona görə Lyra istənilən birini çağıra bilər."
+        },
+        "keySpacer": {
+          "label": "Klaviş Aralayan",
+          "message": "Gizli kəşf: Klaviş Aralayan. Daşlar qumda bir-birindən aralı durur, ona görə əlin heç vaxt ikisinə birdən dəymir."
+        },
+        "drumKey": {
+          "label": "Təbil Klavişi",
+          "message": "Gizli kəşf: Təbil Klavişi. Daş notasının altında təbillə cavab verir və qum bir az titrəyir."
+        },
+        "avatarKey": {
+          "label": "Daşın Üzü",
+          "message": "Gizli kəşf: Daşın Üzü. Hər klavişin öz üzü var və sahil sənə geri baxır."
+        }
+      }
+    }
+  }
+}

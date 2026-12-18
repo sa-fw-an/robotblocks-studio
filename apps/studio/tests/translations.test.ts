@@ -15,7 +15,7 @@ const WORDS_FILES = import.meta.glob<PlainObject>(
 );
 
 const MARK = /\{\w+\}/g;
-// Spanish and Arabic were written for this app, so they have every key. The others were imported and fall back to English.
+// Spanish and Arabic must have every key. Another language may lack a new key for a while: it falls back to English.
 const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 type Translation = { path: string; words: PlainObject; english: PlainObject };
@@ -112,6 +112,18 @@ test.each(translations)(
       .map(([key]) => key);
 
     expect(shared).toEqual([]);
+  },
+);
+
+// Japanese in kana is for children who can't read kanji yet.
+test.each(translations.filter((translation) => translation.path.endsWith('/ja-kana.json')))(
+  '$path uses no kanji',
+  (translation) => {
+    const withKanji = listEntries(translation.words)
+      .filter(([, words]) => /\p{Script=Han}/u.test(words))
+      .map(([key]) => key);
+
+    expect(withKanji).toEqual([]);
   },
 );
 

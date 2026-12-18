@@ -1,0 +1,18 @@
+{
+  "title": "Oscilloscope",
+  "description": "See the shape of each turtle's sound now, as moving waves.",
+  "oscilloscope": {
+    "label": "oscilloscope",
+    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now."
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "pause": "Pause",
+  "wave": "The wave of turtle {thread}'s sound now",
+  "noSound": "Play the project to see a wave for each turtle that makes a sound.",
+  "toolLine": "See the sound wave while it plays",
+  "play": "Play",
+  "zoomShown": "{zoom}×",
+  "turtles": "Turtles sounding: {count}",
+  "noStart": "Nothing starts on Play yet. Add a start block, then press Play."
+}

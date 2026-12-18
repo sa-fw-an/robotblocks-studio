@@ -1,24 +1,59 @@
 {
   "title": "Programme",
+  "description": "Des blocs qui créent, relient, lancent, déplacent et suppriment d'autres blocs pendant que le programme tourne.",
   "palettes": {
     "program": "Programme"
+  },
+  "errors": {
+    "noBlock": "Il n'y a pas de bloc avec l'identifiant '{block}'.",
+    "unknownBlock": "Créer un bloc ne connaît pas '{name}'. Utilise note, tempo, silence, start, ou le nom complet d'un bloc comme turtle.forward.",
+    "notLoose": "Le bloc '{block}' doit être en haut de sa propre pile.",
+    "insideItself": "Une pile ne peut pas être reliée à l'intérieur d'elle-même.",
+    "placeTaken": "Le bloc '{block}' a déjà un bloc à cet endroit.",
+    "pluggedBlock": "Le bloc '{block}' est branché dans un emplacement, alors on ne peut pas le supprimer tout seul."
   },
   "make-block": {
     "label": "créer un bloc",
     "slots": {
       "name": "nom",
       "inputs": "entrée"
-    }
+    },
+    "help": "Crée un nouveau bloc et renvoie son identifiant. Essaie note avec une hauteur, une octave et une valeur de note, comme sol, 4, 4."
   },
   "connect-block": {
+    "label": "relier des blocs",
+    "slots": {
+      "parent": "parent",
+      "place": "endroit",
+      "child": "enfant"
+    },
     "options": {
-      "next": "en dessous"
-    }
+      "next": "en dessous",
+      "do": "dedans"
+    },
+    "help": "Accroche la pile qui a l'identifiant de l'enfant sous le bloc parent, ou à l'intérieur."
+  },
+  "run-block": {
+    "label": "lancer le bloc",
+    "slots": {
+      "block": "bloc"
+    },
+    "help": "Lance le bloc qui a cet identifiant, et les blocs en dessous. Un bloc commencer lance sa propre pile."
   },
   "move-block": {
+    "label": "déplacer le bloc",
     "slots": {
+      "block": "bloc",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Déplace la pile qui a cet identifiant jusqu'à x et y dans l'espace de travail."
+  },
+  "delete-block": {
+    "label": "supprimer le bloc",
+    "slots": {
+      "block": "bloc"
+    },
+    "help": "Supprime le bloc qui a cet identifiant, et tous les blocs en dessous et à l'intérieur."
   }
 }

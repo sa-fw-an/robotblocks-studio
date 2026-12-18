@@ -1,6 +1,13 @@
 import type { Engine } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
-import type { BlockDefinition, BlockId, Project, RunState } from '@rbs/plugin-api';
+import type {
+  BlockDefinition,
+  BlockId,
+  PlayProjectOptions,
+  ProgramApi,
+  Project,
+  RunState,
+} from '@rbs/plugin-api';
 
 /** The parts of the Engine the run controls use. */
 export type RunEngine = Pick<
@@ -17,6 +24,8 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
+  /** Plays a throwaway program, as a tool's own Play does, pausing at the `pauseAt` blocks. Gives false, and plays nothing, if no stack in it starts on Play. */
+  playProgram: (program: ProgramApi, options?: PlayProjectOptions) => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does. */
   step: () => Promise<void>;
   /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does. */
@@ -47,8 +56,7 @@ function chooseSeed(project: Project): number {
   return typeof fixedSeed === 'number' ? fixedSeed : newSeed();
 }
 
-function hasPlayStack(parts: RunParts): boolean {
-  const project = parts.readProject();
+function hasPlayStack(parts: RunParts, project: Project): boolean {
   return project.stacks.some((stack) => {
     const top = project.blocks[stack.top];
     const definition = top === undefined ? undefined : parts.findBlock(top.name);
@@ -105,6 +113,22 @@ function makeListeners() {
   };
 }
 
+// While an export runs, Play does nothing but says it played, so a tool shows no "nothing plays" words.
+// A tool's own project comes as a throwaway program, so its stacks are the ones checked.
+type PlayOptions = PlayProjectOptions & { program?: ProgramApi };
+
+async function playIfAnyStarts(
+  parts: RunParts,
+  exports: Pick<ReturnType<typeof guardDuringExports>, 'isFree'>,
+  startWithSeed: () => number,
+  options: PlayOptions = {},
+): Promise<boolean> {
+  if (!exports.isFree()) return true;
+  if (!hasPlayStack(parts, options.program?.read() ?? parts.readProject())) return false;
+  await parts.engine.play(startWithSeed(), options);
+  return true;
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
@@ -130,12 +154,9 @@ export function connectRun(parts: RunParts): RunSource {
   return {
     read: () => view,
     subscribe: listeners.subscribe,
-    async play() {
-      if (!exports.isFree()) return true;
-      if (!hasPlayStack(parts)) return false;
-      await parts.engine.play(startWithSeed());
-      return true;
-    },
+    play: () => playIfAnyStarts(parts, exports, startWithSeed),
+    playProgram: (program, options = {}) =>
+      playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),
     async step() {
       if (exports.isFree()) await parts.engine.step(seedForJoining());
     },

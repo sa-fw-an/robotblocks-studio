@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Soruş",
+  "description": "Layihən haqqında süni intellektdən soruş: proqramın səhv işləyəndə ipucu, bir neçə sözdən yaradılmış melodiya və ya yaratdığın şey haqqında söhbət. Süni intellekt hissəsi qurulmuş ortaq server lazımdır.",
+  "tools": {
+    "ask": "Soruş",
+    "askLine": "Bu layihə haqqında cavablar"
+  },
+  "modes": {
+    "label": "Soruş nə edir",
+    "helper": "Köməkçi",
+    "tune": "Melodiya yaradıcısı",
+    "reflection": "Düşüncə"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Mənə ipucu ver",
+      "explain": "Layihəmi izah et",
+      "fix": "Düzəlt"
+    },
+    "tune": {
+      "happy": "Şən melodiya yarat"
+    }
+  },
+  "debugger": {
+    "label": "Süni intellekt köməkçisi",
+    "help": "Soruş alətini Köməkçi kimi açmaq üçün kliklə: proqramın haqqında söhbət et, səhv olanda ipucu al və ya ondan bütöv layihə yaratmağı ya dəyişməyi xahiş et."
+  },
+  "tune-maker": {
+    "label": "Süni intellekt melodiya yaradıcısı",
+    "help": "Soruş alətini Melodiya yaradıcısı kimi açmaq üçün kliklə: istədiyin melodiya haqqında söhbət et, onu bir neçə sözlə dəyiş və blok kimi əlavə et."
+  },
+  "reflection": {
+    "label": "Süni intellektlə düşüncə",
+    "help": "Düşüncə üçün Soruş alətini açmaq üçün kliklə: layihə yaratdıqdan sonra onun haqqında mentorla söhbət et, sonra nə öyrəndiyinin xülasəsini al."
+  },
+  "debug": {
+    "question": "Sual ver və ya nəyi yaratmaq, ya dəyişmək lazım olduğunu de",
+    "example": "Melodiyam niyə səslənmir?",
+    "log": "Köməkçi ilə söhbətin",
+    "intro": "Layihən haqqında soruş və ya nəyi düzəltmək, dəyişmək istədiyini de.",
+    "made": "Budur, proqram.",
+    "codeLabel": "Proqram kod kimi",
+    "showCode": "Kodu göstər",
+    "cantRead": "Tətbiq bu proqramı hələ oxuya bilmir: {problem} Məndən onu düzəltməyi xahiş et.",
+    "playing": "Proqram layihəndədir və səslənir. Bir dəfə geri almaq onu geri qaytarır.",
+    "notPlaying": "Proqram layihəndədir, amma Səsləndir basılanda heç nə başlamır. Bir dəfə geri almaq onu geri qaytarır.",
+    "makeChange": "Bu dəyişikliyi et",
+    "makeChangeWords": "Bəli, lütfən, bu dəyişikliyi layihəmdə et."
+  },
+  "tune": {
+    "wish": "Hansı melodiyanı yaradım?",
+    "example": "Do majorda şən melodiya",
+    "made": "Budur, melodiyan.",
+    "abc": "ABC notasiyasında melodiya",
+    "added": "Melodiya Başla dəstələri kimi əlavə olundu. Bir dəfə geri almaq onu geri qaytarır.",
+    "noReader": "Melodiyanı oxumaq olmur: ABC faylları plagini söndürülüb.",
+    "noNotes": "Melodiyada əlavə ediləcək nota yoxdur. Başqasını yaratmağa çalış.",
+    "log": "Melodiya yaradıcısı ilə söhbətin",
+    "intro": "Necə melodiya istədiyini de, mən onu bloklarla düzəldim.",
+    "showAbc": "ABC-ni göstər",
+    "play": "Melodiyanı səsləndir",
+    "stop": "Dayandır"
+  },
+  "reflect": {
+    "intro": "Düzəltdiyin şey haqqında danış, sonra öyrəndiklərini yekunlaşdır.",
+    "start": "Danışmağa başla",
+    "talk": "Mentorla söhbətin",
+    "mentor": "Mentor",
+    "answer": "Sənin cavabın",
+    "sumUp": "İndi yekunlaşdır",
+    "summary": "Xülasə",
+    "mentors": {
+      "guide": "Bələdçi",
+      "music": "Musiqi",
+      "code": "Kod"
+    },
+    "floor": {
+      "0": "Layihəndə ən çox hansı hissəni bəyənirsən?",
+      "1": "Daha çox vaxtın olsaydı, nəyi dəyişərdin?",
+      "2": "Əvvəlcə nəyi sınadın?"
+    },
+    "closing": "İşin haqqında danışdığın üçün sağ ol.",
+    "closingNext": "İşin haqqında danışdığın üçün sağ ol. Növbəti dəfə etmək istədiyin: {nextStep}"
+  },
+  "status": {
+    "checking": "Server yoxlanılır…",
+    "asking": "Düşünürəm…",
+    "stillWorking": "Hələ üzərində işləyirəm. Uzun cavab bir neçə dəqiqə çəkə bilər."
+  },
+  "problems": {
+    "noAnswer": "Server cavab vermədi. Onun işlədiyini yoxla, sonra yenidən cəhd et.",
+    "tooMany": "Çox sual verdin. Bir dəqiqə gözlə, sonra yenidən soruş.",
+    "badRequest": "Sual çox uzun və ya boş idi. Onu qısalt və yenidən cəhd et.",
+    "badKey": "Süni intellekt düzgün qurulmayıb: serverin açarı səhvdir. Serveri idarə edən adamdan soruş.",
+    "modelNotFound": "Süni intellekt düzgün qurulmayıb: server mövcud olmayan modelin adını çəkir. Serveri idarə edən adamdan soruş.",
+    "providerBusy": "Süni intellekt indi məşğuldur. Bir dəqiqə gözlə, sonra yenidən soruş.",
+    "refused": "Süni intellekt sualı qəbul etmədi. Başqa sözlərlə soruşmağa çalış.",
+    "providerDown": "Süni intellekt indi cavab vermir. Sonra yenidən cəhd et.",
+    "badAnswer": "Süni intellektin cavabını oxumaq olmadı. Yenidən cəhd et.",
+    "tooLong": "Süni intellektin cavabı bitməmiş yeri qurtardı. Serveri idarə edən adamdan əvvəlcə düşünməyən model seçməsini və ya AI_REASONING_EFFORT təyin etməsini xahiş et.",
+    "noCredit": "Süni intellekt hesabında kredit qurtarıb, ona görə yenidən cəhd etmək kömək etməyəcək. Serveri idarə edən adamdan süni intellekt hesabını yoxlamasını xahiş et.",
+    "tooManyToday": "Bu gün çox sual verdin. Daha çox soruşmaq üçün sabah yenə gəl.",
+    "allUsedToday": "Soruş bu gün hamı üçün verə biləcəyi bütün cavabları verdi. Sabah yenidən cəhd et."
+  },
+  "chat": {
+    "newChat": "Yeni söhbət",
+    "send": "Göndər",
+    "you": "Sən",
+    "ai": "Süni intellekt",
+    "put": "Layihəmə qoy",
+    "starters": "Tez başlanğıclar",
+    "note": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
+    "save": "Söhbəti yadda saxla",
+    "showBlocks": "Bu blokları iş sahəsində göstər",
+    "learnMore": "Ətraflı"
+  },
+  "put": {
+    "where": "Hara qoyulsun?",
+    "replace": "Dəstəmi əvəz et",
+    "add": "Yeni dəstə kimi əlavə et",
+    "cancel": "Ləğv et",
+    "done": "Layihəndədir. Geri al onu geri qaytarır."
+  }
+}

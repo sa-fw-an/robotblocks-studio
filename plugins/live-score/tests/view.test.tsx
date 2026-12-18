@@ -327,3 +327,9 @@ test('clicking a note, or Enter on it, shows the block that played it', async ()
 
   expect(shown).toEqual(['p1', 'd1']);
 });
+
+test('Play comes first in the bar and presses the app’s Play', async () => {
+  await showLiveScore();
+
+  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Play');
+});

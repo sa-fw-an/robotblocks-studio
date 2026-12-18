@@ -1,104 +1,153 @@
 {
   "title": "Conjunto",
+  "description": "Tartarugas que sabem umas das outras: os nomes, onde cada uma está, e rodar blocos como outra tartaruga.",
   "palettes": {
     "ensemble": "Conjunto"
   },
+  "errors": {
+    "noThread": "Não existe tartaruga chamada '{name}'.",
+    "noThreadNumber": "Não existe a tartaruga número {number}.",
+    "threadRunning": "A tartaruga '{name}' já está rodando.",
+    "needsTurtle": "Este bloco precisa do plugin Tartaruga. Ligue ele nas Configurações.",
+    "needsData": "Este bloco precisa do plugin Dados. Ligue ele nas Configurações.",
+    "needsMusic": "Este bloco precisa do plugin Música. Ligue ele nas Configurações.",
+    "notRunning": "A tartaruga '{name}' não está rodando agora."
+  },
   "name": {
-    "label": "nome da tartaruga"
+    "label": "nome da tartaruga",
+    "help": "Devolve o nome desta tartaruga: o nome no bloco iniciar dela."
   },
   "set-name": {
-    "label": "Definir nome",
+    "label": "definir nome",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Dá um novo nome para esta tartaruga até o programa parar."
   },
   "thread-count": {
-    "label": "contagem de tartarugas"
+    "label": "número de tartarugas",
+    "help": "Devolve quantas tartarugas existem: uma para cada bloco iniciar."
   },
   "nth-thread": {
     "label": "nome da enésima tartaruga",
     "slots": {
       "number": "número"
-    }
+    },
+    "help": "Devolve o nome da tartaruga com este número, contando os blocos iniciar a partir de 1."
   },
   "thread-exists": {
     "label": "tartaruga encontrada",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Sim se existe uma tartaruga com este nome."
   },
   "as-thread": {
     "label": "definir tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "A tartaruga com este nome roda os blocos de dentro. Depois esta tartaruga continua."
   },
   "new-thread": {
     "label": "nova tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Faz um novo bloco iniciar com este nome e começa ele. Se o nome já existe, transmite o nome no lugar."
   },
   "start-thread": {
     "label": "iniciar tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Começa o bloco iniciar da tartaruga com este nome."
   },
   "stop-thread": {
     "label": "parar tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Para a tartaruga com este nome."
   },
   "sync": {
-    "label": "sincronização da tartaruga",
+    "label": "sincronizar tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Espera até esta tartaruga alcançar a tartaruga com este nome, para elas ficarem no mesmo tempo."
   },
   "thread-x": {
     "label": "tartaruga x",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Devolve o x da tartaruga com este nome."
   },
   "thread-y": {
     "label": "tartaruga y",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Devolve o y da tartaruga com este nome."
   },
   "thread-heading": {
     "label": "direção da tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Devolve para que lado a tartaruga com este nome está virada."
   },
   "thread-color": {
     "label": "cor da tartaruga",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Devolve a cor da caneta da tartaruga com este nome."
   },
   "set-thread-xy": {
+    "label": "definir xy da tartaruga",
     "slots": {
       "name": "nome",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Move a tartaruga com este nome para x e y. Ela desenha uma linha se a caneta estiver baixada."
   },
   "set-thread-color": {
     "label": "definir cor da tartaruga",
     "slots": {
       "color": "cor"
-    }
+    },
+    "help": "Muda a cor do casco desta tartaruga."
   },
   "thread-heap": {
-    "label": "pilha de índice da tartaruga",
+    "label": "índice da pilha da tartaruga",
     "slots": {
       "name": "nome",
       "index": "índice"
-    }
+    },
+    "help": "Devolve o valor neste lugar da pilha da tartaruga com este nome, contando a partir de 1."
+  },
+  "thread-pitch": {
+    "label": "número da altura da tartaruga",
+    "slots": {
+      "name": "nome"
+    },
+    "help": "Devolve a última altura que a tartaruga com este nome tocou, como número da altura."
+  },
+  "thread-notes-played": {
+    "label": "notas tocadas da tartaruga",
+    "slots": {
+      "name": "nome"
+    },
+    "help": "Devolve quantas notas inteiras a tartaruga com este nome já tocou."
+  },
+  "thread-note-value": {
+    "label": "valor de nota da tartaruga",
+    "slots": {
+      "name": "nome"
+    },
+    "help": "Devolve o valor da nota que a tartaruga com este nome toca agora, ou da última nota dela."
   }
 }

@@ -1,6 +1,63 @@
 {
   "title": "Medien",
+  "description": "Bilder, Text und Klänge: Zeig sie auf der Bühne, zieh einer Schildkröte ein Bild an und lass Wörter vorlesen.",
   "palettes": {
     "media": "Medien"
+  },
+  "add-file": {
+    "label": "Ein Bild, einen Klang oder eine Datendatei hinzufügen…",
+    "step": "Eine Datei hinzufügen",
+    "added": "Hinzugefügt. Wähle sie in einem Block mit einem Dateifeld.",
+    "refused": "Diese Datei kann nicht hinzugefügt werden. Nimm ein Bild, einen Klang oder eine JSON- oder Textdatei mit höchstens 20 MB."
+  },
+  "errors": {
+    "missingFile": "Dieser Browser hat diese Datei nicht. Füge sie mit „Ein Bild, einen Klang oder eine Datendatei hinzufügen“ noch einmal hinzu.",
+    "notAPicture": "Das ist kein Bild. Steck einen Block Bild hinein.",
+    "noSound": "Schalte das Plugin Klang ein, um Tondateien zu spielen."
+  },
+  "image": {
+    "label": "Bild",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Ein Bild, das zum Projekt hinzugefügt wurde, für die Blöcke zeigen und Avatar. Ohne gewählte Datei ist es kein Bild."
+  },
+  "show": {
+    "label": "zeigen",
+    "slots": {
+      "size": "Größe",
+      "what": "was"
+    },
+    "help": "Zeigt ein Bild oder Text bei der Schildkröte. Ein Bild ist Größe Schritte breit, Text ist Größe Schritte hoch."
+  },
+  "costume": {
+    "label": "Avatar",
+    "slots": {
+      "size": "Größe",
+      "picture": "Bild"
+    },
+    "help": "Zieht der Schildkröte ein Bild an, Größe Schritte breit. Ohne Bild behält die Schildkröte ihr eigenes Aussehen."
+  },
+  "clear-media": {
+    "label": "Medien löschen",
+    "help": "Nimmt die Bilder weg, die diese Schildkröte gezeigt hat. Gezeigter Text bleibt bis Leeren."
+  },
+  "speak": {
+    "label": "sprich",
+    "slots": {
+      "text": "Text"
+    },
+    "help": "Liest den Text mit der eigenen Stimme des Browsers vor."
+  },
+  "play-sound-file": {
+    "label": "Tondatei spielen",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Spielt einen Klang aus dem Projekt, im Takt mit der Musik."
+  },
+  "stop-sound-file": {
+    "label": "Tondateien anhalten",
+    "help": "Hält jede Tondatei an, die gerade spielt, egal welche Schildkröte sie gestartet hat."
   }
 }

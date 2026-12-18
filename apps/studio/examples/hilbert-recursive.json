@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 }
   ],
@@ -16,15 +16,15 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b3", "x": 40, "y": 1193 },
-    { "top": "b47", "x": 40, "y": 1280 },
-    { "top": "b74", "x": 40, "y": 1367 },
-    { "top": "b101", "x": 40, "y": 1454 },
-    { "top": "b128", "x": 40, "y": 1541 },
-    { "top": "b131", "x": 40, "y": 1628 },
-    { "top": "b134", "x": 40, "y": 1715 },
-    { "top": "b137", "x": 40, "y": 1802 }
+    { "top": "b0", "x": 40, "y": 463 },
+    { "top": "b3", "x": 40, "y": 1616 },
+    { "top": "b47", "x": 40, "y": 1703 },
+    { "top": "b74", "x": 40, "y": 1790 },
+    { "top": "b101", "x": 40, "y": 1877 },
+    { "top": "b128", "x": 40, "y": 1964 },
+    { "top": "b131", "x": 40, "y": 2051 },
+    { "top": "b134", "x": 40, "y": 2138 },
+    { "top": "b137", "x": 40, "y": 2225 }
   ],
   "blocks": {
     "b1": { "name": "logic.set", "slots": { "value": 3, "name": "box" }, "next": "b225" },

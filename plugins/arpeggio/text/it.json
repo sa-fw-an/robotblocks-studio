@@ -1,12 +1,32 @@
 {
   "title": "Arpeggio",
+  "description": "Segna un semitono per ogni passo di una griglia e senti le note che ci sono dentro suonate attraverso di essa, poi tienilo come azione.",
   "templates": {
     "arpeggio": "arpeggio"
   },
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "columns": "passi"
+    },
+    "help": "Clicca per aprire lo strumento Arpeggio, una griglia con questo numero di passi. Ogni nota dentro suona una volta per passo, alzata dei semitoni di quel passo."
+  },
   "play": "Suona",
-  "stop": "Interrompere",
-  "clear": "Chiaro",
-  "moveUp": "Vai su",
-  "moveDown": "Spostati giù",
-  "actionName": "arpeggio"
+  "stop": "Ferma",
+  "save": "Salva come azione",
+  "clear": "Cancella",
+  "moveUp": "Sposta su",
+  "moveDown": "Sposta giù",
+  "grid": "Passi dell'arpeggio",
+  "semitones": "Semitoni",
+  "cell": "Passo {step}, {semitones} semitoni sopra",
+  "actionName": "arpeggio",
+  "steps": {
+    "save": "Salva l'arpeggio come azione"
+  },
+  "toolDescription": "Trasforma un accordo in uno schema",
+  "more": "Altre azioni",
+  "status": "{marked} passi segnati su {steps}",
+  "playingStatus": "Suono il passo {step} di {steps}",
+  "made": "Azione dell’arpeggio creata. Annulla la toglie."
 }

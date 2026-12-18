@@ -1,6 +1,110 @@
 {
   "title": "Sensori",
+  "description": "Blocchi che reagiscono alla tastiera, al mouse e ai clic sulle tartarughe, e che chiedono risposte scritte.",
   "palettes": {
     "sensors": "Sensori"
+  },
+  "ask-box": {
+    "label": "Domanda",
+    "question": "Scrivi una risposta",
+    "ok": "OK",
+    "cancel": "Annulla"
+  },
+  "when-key-pressed": {
+    "label": "quando premi il tasto",
+    "slots": {
+      "key": "tasto"
+    },
+    "help": "Esegue la sua pila ogni volta che premi un tasto mentre il programma è in esecuzione. Scrivi un tasto, come a o ArrowUp, o lascialo vuoto per qualsiasi tasto."
+  },
+  "when-clicked": {
+    "label": "quando clicchi il palco",
+    "help": "Esegue la sua pila ogni volta che clicchi il palco mentre il programma è in esecuzione."
+  },
+  "when-turtle-clicked": {
+    "label": "quando clicchi la tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Esegue la sua pila quando clicchi una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+  },
+  "when-cursor-over": {
+    "label": "quando il cursore è sulla tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Esegue la sua pila quando il mouse va sopra una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+  },
+  "when-cursor-out": {
+    "label": "quando il cursore lascia la tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Esegue la sua pila quando il mouse esce da una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+  },
+  "when-cursor-down": {
+    "label": "quando premi il pulsante sulla tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Esegue la sua pila quando premi il pulsante del mouse su una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+  },
+  "when-cursor-up": {
+    "label": "quando lasci il pulsante sulla tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Esegue la sua pila quando lasci il pulsante del mouse su una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+  },
+  "key": {
+    "label": "tasto",
+    "help": "L'ultimo tasto premuto, come a o ArrowLeft. È vuoto finché non premi un tasto."
+  },
+  "key-code": {
+    "label": "codice del tasto",
+    "help": "Il numero dell'ultimo tasto premuto, come 65 per A o 37 per la freccia a sinistra. Leggerlo lo consuma, quindi vale 0 fino al tasto successivo."
+  },
+  "mouse-x": {
+    "label": "cursore x",
+    "help": "Dove si trova il mouse da sinistra a destra sul palco. 0 quando è fuori dal palco."
+  },
+  "mouse-y": {
+    "label": "cursore y",
+    "help": "Dove si trova il mouse dall'alto in basso sul palco. 0 quando è fuori dal palco."
+  },
+  "mouse-down": {
+    "label": "pulsante del mouse",
+    "help": "Sì mentre il pulsante del mouse è premuto sul palco."
+  },
+  "time": {
+    "label": "tempo trascorso",
+    "help": "Da quanti secondi sta andando questa tartaruga."
+  },
+  "pixel-color": {
+    "label": "colore del pixel",
+    "help": "Il colore del palco sotto la tartaruga, come tinta da 0 a 100."
+  },
+  "pixel-red": {
+    "label": "rosso del pixel",
+    "help": "La parte rossa del colore del palco sotto la tartaruga, da 0 a 100."
+  },
+  "pixel-green": {
+    "label": "verde del pixel",
+    "help": "La parte verde del colore del palco sotto la tartaruga, da 0 a 100."
+  },
+  "pixel-blue": {
+    "label": "blu del pixel",
+    "help": "La parte blu del colore del palco sotto la tartaruga, da 0 a 100."
+  },
+  "ask": {
+    "label": "chiedi",
+    "slots": {
+      "question": "domanda"
+    },
+    "help": "Mostra una domanda in una finestra e aspetta finché non ricevi una risposta. Poi il blocco risposta dà quello che è stato scritto."
+  },
+  "answer": {
+    "label": "risposta",
+    "help": "L'ultima risposta scritta per un blocco chiedi in questa tartaruga: un numero se si può leggere come numero, altrimenti testo. 0 prima di qualsiasi risposta."
   }
 }

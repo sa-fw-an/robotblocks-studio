@@ -1,0 +1,29 @@
+{
+  "title": "Intro",
+  "description": "A short film that plays the first time the app opens: a quiet world wakes up as blocks snap together.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Snap. Play. Make.",
+  "chapterLine": "Chapter 1 · Make something",
+  "captions": {
+    "quiet": "Once, the world was quiet.",
+    "firstBlock": "Then someone snapped the first block.",
+    "townWakes": "Each block made a sound, and the town woke up.",
+    "turtleDraws": "The turtle woke up and began to draw.",
+    "yourTurn": "Now it is your turn."
+  },
+  "blocks": {
+    "start": "start",
+    "noteC": "play note C",
+    "noteE": "play note E",
+    "drum": "play drum",
+    "noteG": "play note G",
+    "penDown": "pen down"
+  },
+  "soundOff": "Sound off",
+  "soundOn": "Sound on",
+  "continue": "Continue"
+}

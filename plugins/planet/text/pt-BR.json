@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planeta",
+  "description": "Compartilhe projetos na internet, salve momentos para voltar a eles e encontre, abra e remixe o que os outros compartilham.",
+  "toolLine": "Compartilhe projetos e encontre o que os outros compartilham",
+  "home": {
+    "title": "Planeta"
+  },
+  "page": {
+    "screens": "Mostrar",
+    "back": "Voltar para o meu projeto",
+    "tutorial": "Como funciona",
+    "search": "Buscar projetos e pessoas"
+  },
+  "screens": {
+    "explore": "Explorar",
+    "mine": "Meus projetos"
+  },
+  "menu": {
+    "explore": "Explorar o Planeta",
+    "mine": "Meus projetos",
+    "track": "Acompanhar meu projeto…",
+    "saveMoment": "Salvar este momento…",
+    "timeTravel": "Viagem no tempo",
+    "tutorial": "Como funciona",
+    "notTracked": "Ainda não acompanhado",
+    "notTrackedHint": "Acompanhe para guardar cada momento que você salvar.",
+    "tracked": "Meu projeto: {title}",
+    "trackedHint": "Cada momento que você salva fica guardado.",
+    "waiting": "Esperando para ir para a internet"
+  },
+  "find": {
+    "allTags": "Todas",
+    "tagsLabel": "Etiquetas",
+    "sort": "Ordenar",
+    "createdAt": "Mais novos",
+    "likes": "Mais curtidos",
+    "downloads": "Mais baixados",
+    "projectName": "De A a Z",
+    "searching": "Projetos que combinam com “{words}”",
+    "clearSearch": "Limpar a busca",
+    "more": "Mostrar mais",
+    "loading": "Procurando projetos…",
+    "emptyTitle": "Nenhum projeto encontrado",
+    "emptyText": "Tente outras palavras ou outra etiqueta.",
+    "keptHere": "Não dá para acessar o Planeta. Estes são os projetos que este navegador viu da última vez."
+  },
+  "card": {
+    "by": "por {maker}",
+    "noMaker": "por alguém",
+    "likes": "Curtidas: {count}",
+    "noPicture": "Sem imagem",
+    "pictureAlt": "O palco de “{title}”",
+    "remixedFrom": "Remixado de “{title}”"
+  },
+  "viewer": {
+    "back": "Todos os projetos",
+    "noDescription": "Sem descrição.",
+    "tags": "Etiquetas",
+    "downloads": "Downloads: {count}",
+    "changed": "Mudado {when}",
+    "remix": "Remixar",
+    "remixHistory": "Remixar com o histórico",
+    "open": "Abrir",
+    "like": "Curtir",
+    "liked": "Curtido",
+    "download": "Baixar",
+    "report": "Denunciar…",
+    "reported": "Denunciado",
+    "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira."
+  },
+  "mineList": {
+    "label": "Acompanhados neste navegador",
+    "emptyTitle": "Nada acompanhado ainda",
+    "empty": "Acompanhe um projeto para guardar cada momento que você salvar e compartilhe no Planeta quando estiver pronto.",
+    "track": "Acompanhar meu projeto…",
+    "openHere": "Aberto agora",
+    "shown": "No Planeta",
+    "hidden": "Só você",
+    "waiting": "Esperando para ir para a internet",
+    "open": "Abrir",
+    "search": "Procurar nos meus projetos",
+    "noneFound": "Nenhum dos seus projetos combina."
+  },
+  "travel": {
+    "title": "Viagem no tempo",
+    "intro": "Cada momento que você salvou de “{title}”. Voltar nunca apaga os mais novos.",
+    "loading": "Carregando os momentos salvos…",
+    "failed": "Não dá para acessar o Planeta. Mostrando o que este navegador guardou.",
+    "empty": "Nenhum momento salvo ainda.",
+    "here": "Você está aqui",
+    "newest": "Mais novo",
+    "waiting": "Esperando para sincronizar",
+    "start": "Onde começou",
+    "goBack": "Voltar",
+    "goBackLabel": "Voltar para “{message}”",
+    "open": "Abrir",
+    "openLabel": "Abrir “{message}”",
+    "clear": "Desfazer minhas mudanças",
+    "saveMoment": "Salvar este momento…",
+    "notOpen": "Abra este projeto para salvar os momentos dele.",
+    "waitingNote": "Salvos aqui esperando para sincronizar: {count}. Cabem mais {room}.",
+    "share": "Compartilhar no Planeta…",
+    "hide": "Esconder do Planeta",
+    "branch": "Criar um ramo…",
+    "duplicate": "Duplicar",
+    "offer": "Oferecer minhas mudanças…",
+    "download": "Baixar",
+    "pictureAlt": "O palco em “{message}”"
+  },
+  "offers": {
+    "title": "Mudanças oferecidas a você",
+    "none": "Ninguém ofereceu mudanças ainda.",
+    "by": "De {maker}, {when}",
+    "open": "Abrir"
+  },
+  "trackDialog": {
+    "title": "Acompanhar meu projeto",
+    "intro": "O Planeta guarda isto como o primeiro momento, só para você. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
+    "name": "Nome",
+    "description": "O que é?",
+    "keyNote": "Só este navegador pode mudar isso depois. Se os dados deste site forem apagados, ou se você usar outro navegador, ninguém mais pode.",
+    "confirm": "Começar a acompanhar",
+    "cancel": "Cancelar"
+  },
+  "shareDialog": {
+    "title": "Compartilhar no Planeta",
+    "intro": "Todo mundo no Planeta pode encontrar, abrir e remixar.",
+    "name": "Título",
+    "description": "Descrição",
+    "tags": "Etiquetas",
+    "newTag": "Outra etiqueta",
+    "addTag": "Adicionar",
+    "tagsNote": "Até {count} etiquetas.",
+    "confirm": "Compartilhar",
+    "cancel": "Cancelar"
+  },
+  "picture": {
+    "making": "Fazendo uma imagem do palco…",
+    "made": "O que o palco mostra no fim do projeto.",
+    "alt": "O palco no fim do projeto",
+    "none": "Vai sem imagem."
+  },
+  "momentDialog": {
+    "title": "Salvar este momento",
+    "intro": "Um novo momento de “{title}”, para voltar a ele depois.",
+    "message": "O que você mudou?",
+    "hint": "Coloquei bateria",
+    "save": "Salvar momento",
+    "saveAndGo": "Salvar e voltar",
+    "cancel": "Cancelar"
+  },
+  "goBackDialog": {
+    "title": "Você tem mudanças não salvas",
+    "body": "O seu projeto tem mudanças que não foram salvas como momento. Voltar coloca “{message}” no lugar delas. Desfazer traz as mudanças de volta.",
+    "confirm": "Voltar sem salvar",
+    "other": "Salvar um momento antes",
+    "cancel": "Continuar editando"
+  },
+  "clearDialog": {
+    "title": "Desfazer suas mudanças?",
+    "body": "O seu projeto volta para “{message}”, do jeito que você salvou da última vez. Desfazer traz as mudanças de volta.",
+    "confirm": "Desfazer minhas mudanças",
+    "cancel": "Continuar editando"
+  },
+  "reportDialog": {
+    "title": "Denunciar este projeto?",
+    "body": "Denuncie “{title}” se ele for maldoso ou perigoso. Alguém que cuida do Planeta vai verificar.",
+    "reason": "Por quê? (pode deixar em branco)",
+    "confirm": "Denunciar",
+    "cancel": "Cancelar"
+  },
+  "branchDialog": {
+    "title": "Criar um ramo",
+    "body": "Um ramo é uma segunda linha de momentos para “{title}”, começando no mais novo, para testar uma ideia.",
+    "name": "Nome do ramo",
+    "hint": "bateria-mais-rapida",
+    "confirm": "Criar ramo",
+    "cancel": "Cancelar"
+  },
+  "offerDialog": {
+    "title": "Oferecer suas mudanças?",
+    "body": "O projeto aberto vai para “{title}”, o projeto de onde o seu foi remixado, como mudanças que quem fez pode aceitar.",
+    "confirm": "Oferecer mudanças",
+    "cancel": "Cancelar"
+  },
+  "tutorial": {
+    "title": "Como o Planeta funciona",
+    "step": "Passo {number} de {count}",
+    "previous": "Voltar",
+    "next": "Próximo",
+    "done": "Pronto",
+    "close": "Fechar",
+    "trackTitle": "Acompanhar meu projeto",
+    "trackText": "Aperte Acompanhar meu projeto no menu do Planeta. O Planeta guarda o seu projeto como um álbum que lembra cada momento que você salvar. Você só faz isso uma vez para cada projeto.",
+    "momentTitle": "Salvar este momento",
+    "momentText": "Fez algo de que gostou? Aperte Salvar este momento e escreva uma notinha, como “coloquei bateria”. A notinha ajuda você a achar o que mudou se algo quebrar depois.",
+    "travelTitle": "Viagem no tempo",
+    "travelText": "A Viagem no tempo mostra cada momento que você salvou, do mais novo para o mais antigo. Aperte Voltar em um deles, e o seu projeto pula de volta para ele. Os momentos mais novos continuam na lista.",
+    "remixTitle": "Remixar do Planeta",
+    "remixText": "Viu um projeto de que gostou no Planeta? Aperte Remixar para ter a sua própria cópia, com o crédito de quem fez. Mude o que quiser e depois ofereça as suas mudanças de volta para essa pessoa."
+  },
+  "time": {
+    "justNow": "agora mesmo"
+  },
+  "done": {
+    "working": "Trabalhando…",
+    "opened": "Aberto.",
+    "notOpened": "Nada foi aberto.",
+    "remixOpened": "O seu remix está aberto e sendo acompanhado. Ele mostra quem fez o primeiro.",
+    "remixKept": "O seu remix está em Meus projetos.",
+    "tracked": "Acompanhamento iniciado. Cada momento que você salva fica guardado.",
+    "trackWaiting": "Você está sem internet. O acompanhamento começa quando a internet voltar.",
+    "shared": "Compartilhado no Planeta.",
+    "hidden": "Escondido. Só você consegue encontrar.",
+    "reported": "Denunciado. Obrigado.",
+    "downloaded": "Baixado.",
+    "momentSaved": "Momento salvo. Ele está na Viagem no tempo.",
+    "momentWaiting": "Salvo aqui. Vai para o Planeta quando a internet voltar.",
+    "synced": "O que você salvou sem internet já está no Planeta.",
+    "wentBack": "Voltou para aquele momento. Desfazer traz as suas mudanças de volta.",
+    "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
+    "branched": "Ramo criado.",
+    "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar."
+  },
+  "problems": {
+    "off": "O Planeta está desligado. Ligue nas Configurações.",
+    "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
+    "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",
+    "wrongKey": "Este navegador não pode mudar esse projeto.",
+    "notFound": "Esse projeto não está mais no Planeta.",
+    "badInput": "O Planeta não conseguiu usar isso. Confira as palavras e tente de novo.",
+    "tooBig": "O projeto é grande demais para compartilhar. Tente com menos sons ou imagens.",
+    "notOurs": "Esse projeto não foi feito com este app, então não dá para abrir aqui.",
+    "badVersion": "Não dá para ler esse momento.",
+    "noGoingBack": "Voltar precisa do plugin Pontos de salvamento. Abra o momento em vez disso.",
+    "tooManyWaiting": "Já tem 5 salvamentos esperando para sincronizar. Conecte-se à internet para enviá-los primeiro.",
+    "stillWaiting": "Este projeto está esperando para ir para a internet primeiro.",
+    "other": "Algo deu errado no servidor. Tente de novo."
+  },
+  "link": {
+    "pressPlay": "Toque em Executar para ouvir este projeto.",
+    "play": "Executar"
+  }
+}

@@ -1,5 +1,18 @@
 {
+  "title": "示波器",
+  "description": "用移動的波形，看看每隻海龜現在的聲音長什麼樣子。",
   "oscilloscope": {
-    "label": "示波器"
-  }
+    "label": "示波器",
+    "help": "點一下打開示波器：看每隻海龜現在聲音的形狀。"
+  },
+  "zoomIn": "放大",
+  "zoomOut": "縮小",
+  "pause": "暫停",
+  "wave": "海龜 {thread} 現在聲音的波形",
+  "noSound": "播放專案，就能看到每隻發出聲音的海龜的波形。",
+  "toolLine": "播放時看聲音的波形",
+  "play": "播放",
+  "zoomShown": "{zoom}×",
+  "turtles": "正在發聲的海龜：{count}",
+  "noStart": "按下播放時還沒有東西會開始。加一個啟動積木，然後按播放。"
 }

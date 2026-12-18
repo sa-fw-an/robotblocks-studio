@@ -193,8 +193,8 @@ function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
   }
   const focus = state.view.getState().focus;
   if (focus === undefined || !state.places.has(focus.block)) return false;
-  // Alt + arrows pans the view, which is the drawing's job.
-  const step = event.altKey ? undefined : readFocusStep(event);
+  // Alt + arrows pans the view and Shift + arrows moves the stack, which are the drawing's jobs.
+  const step = event.altKey || event.shiftKey ? undefined : readFocusStep(event);
   if (step !== undefined) {
     const nextFocus = findNextFocus(state.tree, focus, step);
     if (nextFocus !== undefined) state.view.setState({ focus: nextFocus });

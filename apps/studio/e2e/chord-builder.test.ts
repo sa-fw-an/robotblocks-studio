@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { openApp, pickPreset, workspace, workspaceBlocks } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { workspace, workspaceBlocks } from './workspace-page';
+import { dropdown } from './dropdown-page';
 import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
+import { acceptTurnOnPlugins } from './settings-page';
 
 test('a Chord builder block opens its bars; placed chords are made into a stack of notes', async ({
   page,
@@ -9,15 +12,13 @@ test('a Chord builder block opens its bars; placed chords are made into a stack 
   await openApp(page);
   await pickPreset(page, 'Music');
   await openTestProject(page, 'chord-builder.json');
-  await page
-    .getByRole('alertdialog', { name: 'Turn on plugins?' })
-    .getByRole('button', { name: 'Turn on' })
-    .click();
+  await acceptTurnOnPlugins(page);
   const toolBlock = workspace(page).locator('[data-block="c1"]');
   await expect(toolBlock).toHaveAttribute('aria-label', /^chord builder/);
   await toolBlock.click({ position: { x: 30, y: 12 } });
   const tool = page.getByRole('dialog', { name: 'Chord builder' });
-  await expect(tool.getByRole('combobox', { name: 'Key' })).toHaveValue('major G');
+  // The dropdown's button holds its hidden label too, so its name is checked, as a screen reader says it.
+  await expect(dropdown(tool, 'Key')).toHaveAccessibleName('Key G major');
   expect(await seriousFailures(page)).toEqual([]);
 
   await tool.getByRole('button', { name: 'Bar 1, beat 1: empty' }).click();

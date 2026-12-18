@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG 匯出",
+  "description": "把舞台上的繪圖存成 SVG 檔案：線條、填色和文字都變成形狀，放多大都很清楚。",
+  "label": "舞台繪圖（SVG）",
+  "labelNow": "舞台現在的繪圖（SVG）",
+  "save-svg": {
+    "label": "儲存為 SVG",
+    "slots": {
+      "file": "檔案"
+    },
+    "help": "把舞台上的畫按現在的樣子儲存為 SVG 檔案。"
+  },
+  "no-background": {
+    "label": "無背景",
+    "help": "這次執行儲存的 SVG 檔案不帶背景，畫就在透明的背景上。"
+  }
+}

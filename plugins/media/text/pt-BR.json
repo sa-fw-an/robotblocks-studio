@@ -1,6 +1,63 @@
 {
   "title": "Mídia",
+  "description": "Imagens, texto e sons: mostre no palco, vista uma tartaruga com uma imagem e fale palavras em voz alta.",
   "palettes": {
     "media": "Mídia"
+  },
+  "add-file": {
+    "label": "Adicionar uma imagem, um som ou um arquivo de dados…",
+    "step": "Adicionar um arquivo",
+    "added": "Adicionado. Escolha ele em um bloco com encaixe de arquivo.",
+    "refused": "Esse arquivo não pode ser adicionado. Use uma imagem, um som ou um arquivo JSON ou de texto de até 20 MB."
+  },
+  "errors": {
+    "missingFile": "Este navegador não tem esse arquivo. Adicione de novo com Adicionar uma imagem, um som ou um arquivo de dados.",
+    "notAPicture": "Isso não é uma imagem. Encaixe um bloco imagem.",
+    "noSound": "Ligue o plugin Som para tocar arquivos de som."
+  },
+  "image": {
+    "label": "imagem",
+    "slots": {
+      "file": "arquivo"
+    },
+    "help": "Uma imagem adicionada ao projeto, para os blocos mostrar e avatar. Sem nenhum arquivo escolhido, não é imagem nenhuma."
+  },
+  "show": {
+    "label": "mostrar",
+    "slots": {
+      "size": "tamanho",
+      "what": "o quê"
+    },
+    "help": "Mostra uma imagem ou um texto onde está a tartaruga. Uma imagem tem tamanho passos de largura; um texto tem tamanho passos de altura."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "tamanho",
+      "picture": "imagem"
+    },
+    "help": "Veste a tartaruga com uma imagem, de tamanho passos de largura. Sem imagem, a tartaruga continua com a cara dela."
+  },
+  "clear-media": {
+    "label": "apagar mídia",
+    "help": "Tira as imagens que esta tartaruga mostrou. O texto mostrado fica até o limpar."
+  },
+  "speak": {
+    "label": "falar",
+    "slots": {
+      "text": "texto"
+    },
+    "help": "Lê o texto em voz alta com a voz do próprio navegador."
+  },
+  "play-sound-file": {
+    "label": "tocar arquivo de som",
+    "slots": {
+      "file": "arquivo"
+    },
+    "help": "Toca um som adicionado ao projeto, no ritmo da música."
+  },
+  "stop-sound-file": {
+    "label": "parar arquivos de som",
+    "help": "Para todos os arquivos de som que estão tocando agora, seja qual for a tartaruga que começou."
   }
 }

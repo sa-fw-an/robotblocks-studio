@@ -1,6 +1,7 @@
 import '../save-points.css';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import { Icon, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { MAX_SAVE_POINTS } from '../save-point';
 import type { SavePoint } from '../save-point';
@@ -78,10 +79,16 @@ type ListProps = {
 
 function SavePointList({ state, shown, openDialog }: ListProps): ReactNode {
   const { api } = state;
-  if (shown.status !== 'ready') return <p>{api.text.find(shown.status)}</p>;
-  if (shown.savePoints.length === 0) return <p>{api.text.find('empty')}</p>;
+  if (shown.status !== 'ready' || shown.savePoints.length === 0) {
+    return (
+      <div className="rbs-tool-empty">
+        <Icon name="bookmark" />
+        <p>{api.text.find(shown.status === 'ready' ? 'empty' : shown.status)}</p>
+      </div>
+    );
+  }
   return (
-    <ul className="save-points-list rbs-tool-box" aria-label={api.text.find('listLabel')}>
+    <ul className="save-points-list" aria-label={api.text.find('listLabel')}>
       {shown.savePoints.map((savePoint) => (
         <SavePointRow
           key={savePoint.id}
@@ -111,23 +118,23 @@ export function SavePointsView({ api }: ToolProps): ReactNode {
   useEffect(() => {
     void loadSavePoints(state);
   }, [state]);
-  const limit = api.text.find('limit').replace('{count}', String(MAX_SAVE_POINTS));
   return (
-    <div className="rbs-tool-stack">
-      <div className="rbs-tool-row">
-        <button
-          type="button"
-          className="rbs-tool-main"
-          disabled={shown.status !== 'ready'}
-          onClick={() => {
+    <div className="rbs-tool-recipe">
+      <ToolActions
+        main={{
+          name: 'make',
+          label: api.text.find('make'),
+          icon: 'save',
+          isDisabled: shown.status !== 'ready',
+          act: () => {
             setDialog({ kind: 'make', name: timeWords(new Date()) });
-          }}
-        >
-          {api.text.find('make')}
-        </button>
+          },
+        }}
+      />
+      <div className="rbs-tool-recipe-body">
+        <SavePointList state={state} shown={shown} openDialog={setDialog} />
       </div>
-      <SavePointList state={state} shown={shown} openDialog={setDialog} />
-      <p className="save-points-limit">{limit}</p>
+      <ToolStatusLine words={api.text.find('limit').replace('{count}', String(MAX_SAVE_POINTS))} />
       {dialog !== undefined && (
         <SavePointDialog
           state={state}

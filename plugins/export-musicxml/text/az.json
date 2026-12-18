@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML ixracı",
+  "description": "Layihənin çaldığı musiqini MusicXML kimi saxlayır. MuseScore kimi nota proqramları onu nota yazısı kimi açır.",
+  "label": "MusicXML nota yazısı",
+  "save-musicxml": {
+    "label": "MusicXML kimi saxla",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Bu işləmənin indiyədək çaldığı musiqini MusicXML faylı kimi saxlayır."
+  }
+}

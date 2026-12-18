@@ -1,0 +1,172 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import {
+  LIST,
+  ROW,
+  SAVE_BASE64,
+  SAVE_BYTES,
+  fakeServer,
+  showPlanet,
+  storedMemory,
+} from './show-planet';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+async function openViewer(): Promise<HTMLElement> {
+  fireEvent.click(await screen.findByRole('button', { name: /Rain song/ }));
+  return screen.getByRole('dialog', { name: 'Rain song' });
+}
+
+test('Explore shows each shared project as a card with its maker and likes', async () => {
+  fakeServer(LIST);
+  await showPlanet();
+
+  const card = await screen.findByRole('button', { name: /Rain song/ });
+
+  expect(card.textContent).toContain('by Ana');
+  expect(card.textContent).toContain('Likes: 3');
+});
+
+test('a sort chip asks for the projects again in that order', async () => {
+  const calls = fakeServer(LIST);
+  await showPlanet();
+  await screen.findByRole('button', { name: /Rain song/ });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Most liked' }));
+
+  await vi.waitFor(() => {
+    expect(calls.at(-1)?.path).toContain('sort=likes');
+  });
+});
+
+test('the tags Planet shows first become chips that find projects with that tag', async () => {
+  const tags = {
+    loop: { TagName: 'Loop', IsTagUserAddable: '1', IsDisplayTag: '1', usageCount: 2 },
+  };
+  const calls = fakeServer({ ...LIST, '/tagManifest': { success: true, data: tags } });
+  await showPlanet();
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Loop' }));
+
+  await vi.waitFor(() => {
+    expect(calls.at(-1)?.path).toContain('topic=loop');
+  });
+});
+
+test('the search box finds projects by their words', async () => {
+  const calls = fakeServer(LIST);
+  await showPlanet();
+
+  const box = screen.getByRole('searchbox', { name: 'Search projects and people' });
+  fireEvent.change(box, { target: { value: 'rain' } });
+  fireEvent.submit(box);
+
+  await vi.waitFor(() => {
+    expect(calls.at(-1)?.path).toContain('/search?');
+  });
+  expect(screen.getByText('Projects that match “rain”')).toBeTruthy();
+});
+
+test('the viewer shows the project up close, with Remix as its main action', async () => {
+  fakeServer(LIST);
+  await showPlanet();
+
+  const viewer = await openViewer();
+
+  expect(within(viewer).getByText('Drops')).toBeTruthy();
+  expect(within(viewer).getByRole('button', { name: 'Remix' }).className).toContain('is-primary');
+});
+
+test('the viewer has one way back to the list, All projects, and it closes the viewer', async () => {
+  fakeServer(LIST);
+  await showPlanet();
+  const viewer = await openViewer();
+
+  expect(within(viewer).queryByRole('button', { name: 'Close the project' })).toBeNull();
+  fireEvent.click(within(viewer).getByRole('button', { name: 'All projects' }));
+
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
+});
+
+test('Remix makes a copy that is mine, opens it, and tracks it with credit to the original', async () => {
+  const encoded = btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64)));
+  const calls = fakeServer({
+    ...LIST,
+    '/fork': { repoName: 'fork-rain', key: 'k2', projectData: encoded },
+  });
+  const { openProject } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  await vi.waitFor(() => {
+    expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Rain song' });
+  });
+  expect(calls.find((call) => call.path === '/fork')?.body).toEqual({
+    repositoryName: 'rain-song',
+    creatorName: '',
+  });
+  expect(storedMemory()).toMatchObject({
+    mine: [
+      {
+        repoName: 'fork-rain',
+        ownerKey: 'k2',
+        project: 'p2',
+        remixedFrom: { repoName: 'rain-song', title: 'Rain song' },
+      },
+    ],
+  });
+});
+
+test('Like counts once for this browser, and pressing it again takes the like back', async () => {
+  const calls = fakeServer({ ...LIST, '/like': { repoName: 'rain-song', liked: true, likes: 4 } });
+  await showPlanet();
+  const viewer = await openViewer();
+
+  fireEvent.click(within(viewer).getByRole('button', { name: /Like/ }));
+
+  const liked = await within(viewer).findByRole('button', { name: /Liked/ });
+  expect(liked.getAttribute('aria-pressed')).toBe('true');
+  expect(liked.textContent).toContain('4');
+  expect(calls.at(-1)?.body).toMatchObject({ repoName: 'rain-song', like: true });
+});
+
+test('Report asks why, then tells the server', async () => {
+  const calls = fakeServer({ ...LIST, '/report': { message: 'ok' } });
+  await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Report…' }));
+  fireEvent.change(screen.getByLabelText('Why? (you can leave this empty)'), {
+    target: { value: 'Unkind words' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+
+  await vi.waitFor(() => {
+    expect(calls.at(-1)).toMatchObject({
+      path: '/report',
+      body: { repoName: 'rain-song', description: 'Unkind words' },
+    });
+  });
+});
+
+test('a project with a picture shows the one Planet keeps', async () => {
+  URL.createObjectURL = vi.fn(() => 'blob:picture');
+  fakeServer({
+    '/allRepos': { data: [{ ...ROW, hasThumbnail: 1 }], meta: { page: 1, totalPages: 1 } },
+  });
+  const fetchPicture = globalThis.fetch;
+  vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
+    url.includes('/thumbnail/')
+      ? Promise.resolve(new Response(new Blob(['png'], { type: 'image/png' })))
+      : fetchPicture(url, options),
+  );
+  await showPlanet();
+
+  const picture = await screen.findByRole('img', { name: 'The stage of “Rain song”' });
+
+  expect(picture.getAttribute('src')).toBe('blob:picture');
+});

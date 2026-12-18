@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Iniciante",
+    "about": "Para crianças pequenas e primeiros passos: menos blocos, botões maiores."
+  },
   "music": {
-    "name": "Música"
+    "name": "Música",
+    "about": "Para a maioria das pessoas e salas de aula: música, bateria e desenho."
   },
   "art": {
-    "name": "Arte"
+    "name": "Arte",
+    "about": "Para desenho e matemática, sem som."
+  },
+  "studio": {
+    "name": "Estúdio",
+    "about": "Para quem já tem experiência: todos os plugins, ferramentas e exportações."
+  },
+  "custom": {
+    "about": "Aberta a partir de um arquivo de predefinição."
   }
 }

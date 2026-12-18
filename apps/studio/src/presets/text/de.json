@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Einsteiger",
+    "about": "Für kleine Kinder und erste Schritte: weniger Blöcke, größere Knöpfe."
+  },
   "music": {
-    "name": "Musik"
+    "name": "Musik",
+    "about": "Für die meisten Leute und Klassen: Musik, Trommeln und Zeichnen."
   },
   "art": {
-    "name": "Kunst"
+    "name": "Kunst",
+    "about": "Zum Zeichnen und für Mathe, ohne Ton."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "Für erfahrene Macher: jedes Plugin, jedes Werkzeug und jeder Export."
+  },
+  "custom": {
+    "about": "Aus einer Vorlagendatei geöffnet."
   }
 }

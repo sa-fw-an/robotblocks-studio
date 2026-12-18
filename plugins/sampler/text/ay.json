@@ -1,0 +1,68 @@
+{
+  "title": "Sampler",
+  "description": "Mä sonido apkatam jan ukax qillqantam, kawki tonons qillqantatäna uk uchtam, ukat instrumento uchaña ukamp mä instrumentjam waqayam.",
+  "templates": {
+    "sampler": "sampler"
+  },
+  "sampler": {
+    "label": "sampler",
+    "help": "Ch'iqt'am Sampler herramienta jist'arañataki, manqhapankir muestra instrumento wakichi."
+  },
+  "sample-instrument": {
+    "label": "muestra",
+    "slots": {
+      "name": "suti",
+      "file": "archiwu",
+      "pitch": "tono",
+      "octave": "octava",
+      "cents": "centnaka"
+    },
+    "help": "Aka tonon qillqantat sonido archiwut aka sutini mä instrumento luri, instrumento uchañataki."
+  },
+  "tool": {
+    "title": "Sampler",
+    "line": "Mä sonido qillqantam ukat kunkanakjam waqayam",
+    "sound": "Sonido",
+    "pitch": "Qillqantatawa",
+    "useIt": "Instrumento uchaña {name} ukamp waqayam.",
+    "noFile": "Janiw sonidox utjkiti.",
+    "upload": "Mä sonido apkataña",
+    "refused": "Uka archiwux janiw apnaqaskaspati. 20 MB jan ukax juk'ampi jisk'a sonido archiwu ajllim.",
+    "playSample": "Sonido waqachaña",
+    "playPitch": "Tono waqachaña",
+    "noSampler": "Aka proyectox janiw sampler bloquenïkiti.",
+    "addSampler": "Mä sampler bloque yapxataña",
+    "record": "Grabaña",
+    "stopRecording": "Sayachiy",
+    "recording": "Qillqantaski… Sayachiy ch'iqt'am muestrjam apnaqañataki.",
+    "micRefused": "Micrófonox janiw apnaqaskaspati. Navegadoran jaysam, jan ukax mä sonido apkatam.",
+    "tuner": "Afinador",
+    "tuneWhat": "Mä sonido apkatam jan ukax qillqantam afinañataki.",
+    "finding": "Tono thaqaski…",
+    "noPitch": "Aka sonidox janiw qhana tononïkiti.",
+    "heard": "{note} ({hz} Hz) ukham ist'asi, {target} ukat {cents} cents jayana.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Qalltawir kutt'ayaña",
+    "listen": "Micrófonompi askichaña",
+    "listening": "Ist'askta… Q'uchum jan ukax mä nota waqayam.",
+    "liveHeard": "{note} ukham ist'asta, {target} ukat {cents} centnaka.",
+    "wave": "Sonidon ondapa",
+    "made": "Mä sampler bloque luratawa. Paskañax kutt'ayi."
+  },
+  "edits": {
+    "addSampler": "Mä sampler bloque yapxataña",
+    "change": "Muestra mayjt'ayaña",
+    "chooseFile": "Muestran sonidop ajlliña"
+  },
+  "custom-sample": {
+    "label": "sonido archiwu muestra",
+    "slots": {
+      "file": "archiwu",
+      "pitch": "tono",
+      "octave": "octava"
+    },
+    "help": "Mä sonido archiwu mä instrumentjam waqayi, aka tonon qillqantata. Instrumento uchaña bloquer mayachtam."
+  }
+}

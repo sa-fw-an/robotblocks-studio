@@ -1,19 +1,20 @@
 /* The Statistics tool. Colours come only from the theme's CSS variables. */
 
-.statistics h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 .statistics p {
   margin: 0;
+}
+
+.statistics .rbs-tool-split {
+  align-items: start;
+}
+
+.statistics-muted {
+  color: var(--ui-muted);
 }
 
 .statistics-chart {
   display: block;
   width: 100%;
-  max-width: 36rem;
   font-size: 12px;
   fill: var(--ui-text);
 }
@@ -35,14 +36,29 @@
 
 .statistics-numbers {
   display: grid;
-  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each number sits at the end of its line, so a column of numbers reads down the side. */
+.statistics-numbers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-muted);
+}
+
+.statistics-numbers li:last-child {
+  border-bottom: 0;
+}
+
 .statistics-numbers strong {
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 
 .statistics-warning {
@@ -57,4 +73,31 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* The rubric chart takes the whole width below the two cards. */
+.statistics-wide {
+  grid-column: 1 / -1;
+}
+
+.statistics-radar {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+  overflow: visible;
+  font-size: 11px;
+  fill: var(--ui-muted);
+}
+
+.statistics-radar-ring {
+  fill: none;
+  stroke: var(--ui-border);
+}
+
+.statistics-radar-shape {
+  fill: color-mix(in srgb, var(--ui-accent) 22%, transparent);
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }

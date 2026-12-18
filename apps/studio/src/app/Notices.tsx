@@ -1,15 +1,23 @@
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { listTitles, OpenReportDialog, useAnnounceOnce, Welcome } from '@rbs/app';
-import type { FindText, PluginOffer } from '@rbs/app';
+import {
+  INTRO_SEEN_KEY,
+  Intro,
+  listTitles,
+  OpenReportDialog,
+  useAnnounceOnce,
+  Welcome,
+} from '@rbs/app';
+import type { FindText, PluginOffer, PresetCard } from '@rbs/app';
 import { UpdatePrompt } from '@rbs/app/storage';
 import { findPluginsToOffer } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { useAppUpdate } from '../offline/app-update';
-import { readPresetChoice } from '../presets/preset-choice';
+import { findPresetLook } from '../presets/preset-looks';
 import { DEFAULT_PRESET_ID } from '../presets/shipped-presets';
 import type { AppParts } from './AppRoot';
-import { listPresetCards } from './PluginsDialog';
+import { listPresetCards } from './PluginsSettings';
+import { findStartScreen } from './start-flow';
 import { answerWelcome } from './welcome-answer';
 
 const CATALOG_INFOS = catalog.map((entry) => entry.info);
@@ -34,7 +42,7 @@ function usePluginOffer({ parts, findText }: NoticeProps): PluginOffer | undefin
   };
 }
 
-// The open report names plugins by their titles, like "Phrase Maker", not "phrase-maker".
+// The open report names plugins by their titles, like "Phrase maker", not "phrase-maker".
 function OpenReportWithOffer({ parts, findText }: NoticeProps): ReactNode {
   const offer = usePluginOffer({ parts, findText });
   const state = { catalog: CATALOG_INFOS, on: [], usedByProject: [], findText };
@@ -52,19 +60,46 @@ function OpenReportWithOffer({ parts, findText }: NoticeProps): ReactNode {
   );
 }
 
-// Shown until the user picks a preset or skips, once per user of this browser.
-function WelcomeNotice({ parts, findText }: NoticeProps): ReactNode {
+// The shipped presets' cards, each with its picture and family colour for the picker.
+function listPickerCards(findText: FindText): PresetCard[] {
+  return listPresetCards(findText).map((card) => ({ ...card, ...findPresetLook(card.id) }));
+}
+
+// The intro, then "Who's making today?", each once per user of this browser. Both cover the window.
+// The intro stays on top while it fades up into the picker, which goes in underneath once the intro is seen.
+function StartScreens({ parts, findText }: NoticeProps): ReactNode {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
-  if (readPresetChoice(values).presetId !== undefined) return null;
+  const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
+  const [isIntroLeaving, setIsIntroLeaving] = useState(false);
+  const screen = findStartScreen(values);
+  const isIntroShown = screen === 'intro' || isIntroLeaving;
   return (
-    <Welcome
-      presets={listPresetCards(findText)}
-      findText={findText}
-      choose={(presetId) => void answerWelcome(parts.pluginSet, presetId)}
-      skip={() => {
-        void parts.pluginSet.choosePreset(DEFAULT_PRESET_ID);
-      }}
-    />
+    <>
+      {screen === 'picker' && (
+        <Welcome
+          presets={listPickerCards(findText)}
+          findText={findText}
+          choose={(presetId) => void answerWelcome(parts.pluginSet, presetId)}
+          defaultPreset={DEFAULT_PRESET_ID}
+          skip={() => {
+            void parts.pluginSet.choosePreset(DEFAULT_PRESET_ID);
+          }}
+        />
+      )}
+      {isIntroShown && (
+        <Intro
+          registry={base.kernel.registry}
+          parts={{ kernel: base.kernel, findText }}
+          handOver={() => {
+            setIsIntroLeaving(true);
+            void parts.userSettings.change(INTRO_SEEN_KEY, true);
+          }}
+          finish={() => {
+            setIsIntroLeaving(false);
+          }}
+        />
+      )}
+    </>
   );
 }
 
@@ -87,7 +122,7 @@ export function Notices({ parts, findText }: NoticeProps): ReactNode {
   return (
     <>
       {isOpenElsewhere && <p className="rbs-notice">{findText('storage.openInAnotherTab')}</p>}
-      <WelcomeNotice parts={parts} findText={findText} />
+      <StartScreens parts={parts} findText={findText} />
       <OpenReportWithOffer parts={parts} findText={findText} />
       <UpdatePrompt
         isUpdateReady={update.isUpdateReady}

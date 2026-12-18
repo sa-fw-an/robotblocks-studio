@@ -1,6 +1,110 @@
 {
   "title": "Capteurs",
+  "description": "Des blocs qui réagissent au clavier, à la souris et aux clics sur les tortues, et qui demandent des réponses à écrire.",
   "palettes": {
     "sensors": "Capteurs"
+  },
+  "ask-box": {
+    "label": "Question",
+    "question": "Écris une réponse",
+    "ok": "OK",
+    "cancel": "Annuler"
+  },
+  "when-key-pressed": {
+    "label": "quand une touche est appuyée",
+    "slots": {
+      "key": "touche"
+    },
+    "help": "Lance sa pile chaque fois qu'une touche est appuyée pendant que le programme tourne. Tape une touche, comme a ou ArrowUp, ou laisse vide pour n'importe quelle touche."
+  },
+  "when-clicked": {
+    "label": "quand on clique sur la scène",
+    "help": "Lance sa pile chaque fois qu'on clique sur la scène pendant que le programme tourne."
+  },
+  "when-turtle-clicked": {
+    "label": "quand on clique sur la tortue",
+    "slots": {
+      "turtle": "tortue"
+    },
+    "help": "Lance sa pile quand on clique sur une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue."
+  },
+  "when-cursor-over": {
+    "label": "quand le curseur est sur la tortue",
+    "slots": {
+      "turtle": "tortue"
+    },
+    "help": "Lance sa pile quand la souris arrive sur une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue."
+  },
+  "when-cursor-out": {
+    "label": "quand le curseur quitte la tortue",
+    "slots": {
+      "turtle": "tortue"
+    },
+    "help": "Lance sa pile quand la souris quitte une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue."
+  },
+  "when-cursor-down": {
+    "label": "quand le bouton est appuyé sur la tortue",
+    "slots": {
+      "turtle": "tortue"
+    },
+    "help": "Lance sa pile quand on appuie sur le bouton de la souris au-dessus d'une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue."
+  },
+  "when-cursor-up": {
+    "label": "quand le bouton est relâché sur la tortue",
+    "slots": {
+      "turtle": "tortue"
+    },
+    "help": "Lance sa pile quand on relâche le bouton de la souris au-dessus d'une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue."
+  },
+  "key": {
+    "label": "touche",
+    "help": "La dernière touche appuyée, comme a ou ArrowLeft. Vide tant qu'aucune touche n'est appuyée."
+  },
+  "key-code": {
+    "label": "code de touche",
+    "help": "Le numéro de la dernière touche appuyée, comme 65 pour A ou 37 pour la flèche gauche. Le lire l'utilise, alors il vaut 0 jusqu'à la touche suivante."
+  },
+  "mouse-x": {
+    "label": "curseur x",
+    "help": "Où se trouve la souris de gauche à droite sur la scène. 0 quand elle est hors de la scène."
+  },
+  "mouse-y": {
+    "label": "curseur y",
+    "help": "Où se trouve la souris de haut en bas sur la scène. 0 quand elle est hors de la scène."
+  },
+  "mouse-down": {
+    "label": "bouton de la souris",
+    "help": "Oui tant que le bouton de la souris est appuyé sur la scène."
+  },
+  "time": {
+    "label": "temps",
+    "help": "Depuis combien de secondes ce fil tourne."
+  },
+  "pixel-color": {
+    "label": "couleur du pixel",
+    "help": "La couleur de la scène sous la tortue, en teinte de 0 à 100."
+  },
+  "pixel-red": {
+    "label": "rouge du pixel",
+    "help": "La part de rouge dans la couleur de la scène sous la tortue, de 0 à 100."
+  },
+  "pixel-green": {
+    "label": "vert du pixel",
+    "help": "La part de vert dans la couleur de la scène sous la tortue, de 0 à 100."
+  },
+  "pixel-blue": {
+    "label": "bleu du pixel",
+    "help": "La part de bleu dans la couleur de la scène sous la tortue, de 0 à 100."
+  },
+  "ask": {
+    "label": "demander",
+    "slots": {
+      "question": "question"
+    },
+    "help": "Montre une question dans une fenêtre et attend une réponse. Le bloc réponse donne ensuite ce qui a été écrit."
+  },
+  "answer": {
+    "label": "réponse",
+    "help": "La dernière réponse écrite pour un bloc demander dans ce fil : un nombre si elle se lit comme un nombre, sinon du texte. 0 avant la première."
   }
 }

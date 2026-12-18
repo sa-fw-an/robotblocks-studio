@@ -1,5 +1,53 @@
 {
+  "title": "Ritmo apoha",
+  "description": "Angu’atarara regla remboja’óva ritmo-pe, upéi eñongatu angu’atarara ha ritmo bloque-icha.",
+  "templates": {
+    "rhythm-maker": "ritmo apoha"
+  },
   "rhythm-maker": {
-    "label": "ritmo apoha"
-  }
+    "label": "ritmo apoha",
+    "help": "Eikutu embojuruja hag̃ua Ritmo apoha. Peteĩteĩ bloque emoĩ angu’atarara térã emoĩ tembiporu oĩva ipype ojapo peteĩ regla, ipuku ritmo bloque oĩva ipypeicha."
+  },
+  "tool": {
+    "rulers": "Regla",
+    "playAll": "Ombopu opavave",
+    "stop": "Joko",
+    "playRuler": "Ombopu {drum}",
+    "stopRuler": "Ejoko {drum}",
+    "saveRhythms": "Eñongatu ritmo",
+    "saveDrumMachine": "Eñongatu angu’atarara máquina",
+    "undo": "Embojevy",
+    "clear": "Emopotĩ",
+    "mode": "Peteĩ pehẽ ojeikutúvo",
+    "split": "Omboja’óta",
+    "join": "Ombojoajúta",
+    "rest": "Pytu’u",
+    "tap": "Ombota",
+    "parts": "Pehẽ-kuéra",
+    "cell": "{drum}, pehẽ {number}, {value}",
+    "restCell": "{drum}, pehẽ {number}, {value}, pytu’u",
+    "tapNow": "Embota pe pehẽ ko’ág̃a.",
+    "rhythmName": "ritmo",
+    "drumAction": "{drum} apopy",
+    "madeRhythms": "Ritmo apopy ojejapo. Ñembojevy oipe’a jey.",
+    "madeDrumMachine": "Angu’atarara máquina apopykuéra ojejapo. Ñembojevy oipe’a jey.",
+    "circleView": "Jere ra’ãnga",
+    "circle": "Regla kuã-icha, oñembopúva aravopapaha ojeréicha yvate guive",
+    "ringOrder": "Kuã mbytégui okápe:",
+    "more": "Ambue tembiapo",
+    "view": "Ehechauka regla",
+    "rowsView": "Hysýi",
+    "splitHint": "Eikutu peteĩ pehẽ eikytĩ hag̃ua {parts}-pe.",
+    "joinHint": "Eikutu peteĩ pehẽ embojoaju hag̃ua oúva ndive.",
+    "restHint": "Eikutu peteĩ pehẽ ejapo hag̃ua pytu’u, térã opu jey hag̃ua.",
+    "tapHint": "Eikutu peteĩ pehẽ, eha’arõ irundy jepapa, upéi embota peteĩ ritmo ipype.",
+    "countIn": "Ojepapa…",
+    "playing": "Oñembopu. Eikutu Joko emohu’ã hag̃ua.",
+    "status": "Pehẽ: {pieces}, pytu’u: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Eñongatu umi ritmo",
+    "saveDrumMachine": "Eñongatu angu’atarara máquina"
+  },
+  "toolDescription": "Embota angu’atarara ritmo"
 }

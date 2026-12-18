@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Partitura oikovéva",
+  "description": "Ehecha programa kuatia mba’epu ramo opu aja: inota, angu’atarara ha karumbe ñemongu’e peteĩ ára rysýipe.",
+  "live-score": {
+    "label": "partitura oikovéva",
+    "help": "Epoko embojuruja hag̃ua Partitura oikovéva: programa nota, angu’atarara ha karumbe ñemongu’e ojehaíva kuatia mba’epu ramo opu aja."
+  },
+  "empty": "Emboguejy Embopu rehecha hag̃ua partitura ko’ápe.",
+  "turtleNumber": "karumbe {number}",
+  "follow": "Emoirũ",
+  "zoom": {
+    "label": "Tuichakue jehecha",
+    "out": "Emomichĩve",
+    "in": "Emotuichave",
+    "reset": "{percent}, ejevy tuichakue jepiguápe"
+  },
+  "playBar": "Embopu compás {bar}",
+  "view": "Jehecha",
+  "staff": "Pentagrama",
+  "pianoRoll": "Piano rysýi",
+  "mode": {
+    "label": "Kokatu",
+    "view": "Jehecha",
+    "edit": "Emoambue"
+  },
+  "condensed": {
+    "parts": "Pehẽ-kuéra",
+    "separate": "Pehẽ ojepe’áva",
+    "condensed": "Oñembyatýva",
+    "name": "Opaite pehẽ",
+    "unavailable": "Oñembyatýva oikotevẽ opaite pehẽ oĩ peteĩchagua compás-pe, ojojogua hag̃ua compás línea. Ko’ã pehẽ oĩ compás iñambuévape: emoambue Pehẽ ojepe’áva-pe rehecha hag̃ua."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument}-pe",
+  "centsFromKey": "{cents} cents {key}-gui",
+  "clefLines": {
+    "forward": "tenonde gotyo",
+    "back": "tapykue gotyo",
+    "left": "asúpe",
+    "right": "akatúa",
+    "set": "emoĩ"
+  },
+  "moves": {
+    "forward": "tenonde gotyo {amount}",
+    "back": "tapykue gotyo {amount}",
+    "left": "asúpe {amount}",
+    "right": "akatúa {amount}",
+    "arc": "arco {angle}, radio {radius}",
+    "setHeading": "emoĩ rumbo {heading}",
+    "setXY": "emoĩ x {x}, y {y}",
+    "bezier": "bezier x {x}, y {y} peve"
+  },
+  "labels": {
+    "note": "{sound}, {value}, compás {bar}, {thread}",
+    "move": "{move}, {seconds} aravo’ivoi, {thread}",
+    "pickupNote": "{sound}, {value}, ñepyrũ mboyvegua, {thread}"
+  },
+  "values": {
+    "whole": "nota entera",
+    "half": "nota mbyte",
+    "quarter": "nota irundyha",
+    "eighth": "nota poapyha",
+    "sixteenth": "nota 16ha",
+    "thirtySecond": "nota 32ha",
+    "sixtyFourth": "nota 64ha",
+    "dotted": "{value} kyta reheve",
+    "doubleDotted": "{value} mokõi kyta reheve",
+    "other": "nota {value}"
+  },
+  "edit": {
+    "changed": "Oñemoambue {value}-pe.",
+    "fromBlocks": "Kóva ou ambue bloquegui. Emoambue bloque-kuérape.",
+    "onlyInBlocks": "Kóva ikatu oñemoambue bloque-kuérape añoite.",
+    "setDrum": "Ko angu’atarara ou peteĩ bloque emoĩ angu’atararágui. Emoambue bloque-kuérape.",
+    "changesAll": "Omoambue opaite {count} tenda ko bloque opuha.",
+    "added": "Oñembojoapy {value}. Emboguejy Embopu rehendu hag̃ua.",
+    "notOnce": "Nota oĩva ko tenda mboyve opu peteĩ jey ári. Embojoapy nota bloque-kuérape.",
+    "tied": "Oñembojoaju nota upeiguáre. Emboguejy Embopu rehendu hag̃ua.",
+    "untied": "Ñembojoaju oñembogue. Emboguejy Embopu rehendu hag̃ua.",
+    "noNextNote": "Ndaipóri nota kóva rire oñembojoaju hag̃ua.",
+    "tieNotNext": "Nota upeigua ndaha’éi bloque oĩva kóva rire voi. Embojoaju bloque-kuérape.",
+    "tieSamePitch": "Ñembojoaju ombojoaju pu peteĩchagua, ha ko’ã nota ndorekói peteĩva.",
+    "tupletMade": "Ojejapo peteĩ tuplet {count} nota reheve. Emboguejy Embopu rehendu hag̃ua.",
+    "tupletRemoved": "Tuplet oñembogue. Emboguejy Embopu rehendu hag̃ua.",
+    "tupletTooFew": "Ndaipóri {count} nota kóvagui.",
+    "tupletNotInRow": "Ko’ã {count} nota ndaha’éi bloque nota peteĩ rysýipe. Ejapo tuplet bloque-kuérape.",
+    "notTuplet": "Ko’ã {count} nota oñembojoapývo ome’ẽ nota repy jepiguáva, upévare ndojapói tuplet.",
+    "inTuplet": "Ko nota oĩma peteĩ tuplet-pe. Emoambue bloque-kuérape.",
+    "unevenShift": "Umi bloque ko’ãicha invertir ko nota jerére omongu’e peteĩteĩ pu iñambuéva. Emoambue bloque-kuérape.",
+    "tiedWrittenDifferently": "Ko’ã nota oñembojoajúva ojehai iñambuéva, upévare ndaikatúi oñemoambue oñondive. Emoambue bloque-kuérape.",
+    "condensed": "Emoambue Pehẽ ojepe’áva-pe remoambue hag̃ua."
+  },
+  "steps": {
+    "pitch": "Emoambue peteĩ pu Partitura oikovévape",
+    "length": "Emoambue peteĩ nota pukukue Partitura oikovévape",
+    "drum": "Emoambue peteĩ angu’atarara Partitura oikovévape",
+    "move": "Emoambue peteĩ karumbe ñemongu’e Partitura oikovévape",
+    "add": "Embojoapy peteĩ nota Partitura oikovévagui",
+    "tie": "Embojoaju nota Partitura oikovévape",
+    "untie": "Embojei nota Partitura oikovévape",
+    "tuplet": "Ejapo peteĩ tuplet Partitura oikovévape",
+    "untuplet": "Eipe’a peteĩ tuplet Partitura oikovévape"
+  },
+  "slots": {
+    "steps": "pykue",
+    "degrees": "grado",
+    "angle": "takamby",
+    "radius": "radio",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Jeheko jey, {passes} jey, {thread}"
+  },
+  "actions": {
+    "label": "Nota poravopyre",
+    "tie": "Embojoaju",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Tuplet mboy nota reheve",
+    "tupletOf": "Tuplet {count} nota reheve"
+  },
+  "toolLine": "Ehecha nota kuatia mba’epu ramo opu aja",
+  "play": "Embopu"
+}

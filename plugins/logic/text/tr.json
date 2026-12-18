@@ -1,165 +1,552 @@
 {
   "title": "Mantık",
+  "description": "Döngüler, seçimler, eylemler, değişkenler, yayınlar, sayılar, evet/hayır ve yazdırma.",
+  "printed": "Yazdırılan metin",
   "palettes": {
     "flow": "Akış",
     "action": "Eylem",
     "boxes": "Kutular",
     "number": "Sayı",
-    "boolean": "Boolean",
+    "boolean": "Evet/Hayır",
     "extras": "Ekstralar"
   },
+  "templates": {
+    "switch": "anahtar"
+  },
+  "errors": {
+    "reservedName": "'{name}' değişken adı olarak kullanılamaz. Lütfen başka bir tane seç.",
+    "noVariable": "'{name}' adında bir değişken yok.",
+    "variableNotNumber": "'{name}' değişkenini değiştirmek için içinde bir sayı olmalı.",
+    "noAction": "'{name}' adında bir eylem yok.",
+    "twoActions": "'{name}' adında iki eylem var.",
+    "noReturnValue": "'{name}' eylemi bir değer geri vermedi.",
+    "notInAction": "Bu sadece bir eylemin içinde çalışır.",
+    "notInSwitch": "Bu sadece bir anahtar bloğunun içinde çalışır.",
+    "noInput": "Bu eyleme {number} numaralı girdi verilmedi.",
+    "divideByZero": "Sıfıra bölemezsin.",
+    "noAnswer": "Bunun bir cevabı yok.",
+    "negativeSquareRoot": "{value} sayısının karekökünü alamazsın, çünkü sıfırdan küçük.",
+    "notFromMinusOneToOne": "Bunun için −1 ile 1 arasında bir sayı gerekir, ama sayı {value}.",
+    "emptyRange": "En küçük ve en büyük farklı sayılar olmalı.",
+    "notWhole": "İki sayı da tam sayı olmalı, ama {left} ve {right}."
+  },
+  "repeat": {
+    "label": "tekrarla",
+    "slots": {
+      "times": "kez"
+    },
+    "help": "İçindeki blokları, söylediğin kadar tekrar tekrar çalıştırır."
+  },
   "forever": {
-    "label": "sonsuza kadar"
+    "label": "sonsuza kadar",
+    "help": "İçindeki blokları, program durana kadar tekrar tekrar çalıştırır."
+  },
+  "if": {
+    "label": "eğer",
+    "slots": {
+      "test": "koşul"
+    },
+    "help": "İçindeki blokları sadece koşul evet ise çalıştırır."
   },
   "if-else": {
+    "label": "eğer",
+    "slots": {
+      "test": "koşul"
+    },
     "mouths": {
       "then": "o zaman",
-      "else": "else"
-    }
+      "else": "değilse"
+    },
+    "help": "Koşul evet ise 'o zaman' içindeki blokları çalıştırır. Değilse 'değilse' içindeki blokları çalıştırır."
+  },
+  "while": {
+    "label": "olduğu sürece",
+    "slots": {
+      "test": "koşul"
+    },
+    "help": "Koşul evet olduğu sürece içindeki blokları tekrar tekrar çalıştırır."
+  },
+  "until": {
+    "label": "olana kadar",
+    "slots": {
+      "test": "koşul"
+    },
+    "help": "Koşul evet olana kadar içindeki blokları tekrar tekrar çalıştırır."
+  },
+  "wait-until": {
+    "label": "olana kadar bekle",
+    "slots": {
+      "test": "koşul"
+    },
+    "help": "Koşul evet olana kadar bekler, sonra devam eder."
   },
   "switch": {
     "label": "anahtar",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "İçine 'durum' blokları koy. Değeri bu değerle aynı olan ilk durumu çalıştırır."
   },
   "case": {
-    "label": "case",
+    "label": "durum",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "'anahtar' içine girer. Bu değer anahtarın değeriyle aynıysa içindeki blokları çalıştırır."
   },
   "default": {
-    "label": "varsayılan"
+    "label": "varsayılan",
+    "help": "'anahtar' içindeki son blok olmalı. Üstündeki hiçbir durum uymadıysa içindeki blokları çalıştırır."
   },
   "stop": {
-    "label": "Durdur"
+    "label": "durdur",
+    "help": "İçinde olduğu döngüden ya da eylemden çıkar. İkisinin de dışındaysa bu kümeyi durdurur."
   },
   "start": {
     "label": "başlangıç",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Çal'a bastığında içindeki bloklar çalışır."
   },
   "action": {
     "label": "eylem",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Adı olan bir blok grubu. Onu 'yap' ya da 'hesapla' ile çalıştır."
   },
   "do": {
-    "label": "do",
+    "label": "yap",
     "slots": {
       "name": "ad",
       "inputs": "girdi"
-    }
+    },
+    "help": "Bu adlı eylemi çalıştırır ve ona bu girdileri verir. Girdi yoksa ve bir eylemin içindeyse o eylemin girdilerini aktarır."
   },
   "calc": {
-    "label": "hesaplamak",
+    "label": "hesapla",
     "slots": {
       "name": "ad",
       "inputs": "girdi"
-    }
+    },
+    "help": "Bu adlı eylemi çalıştırır ve onun geri döndürdüğü değeri verir."
   },
   "input": {
     "label": "girdi",
     "slots": {
       "number": "sayı"
-    }
+    },
+    "help": "Bu eyleme verilen girdilerden biri: girdi 1 ilkidir."
   },
   "return": {
-    "label": "geri dönüş",
+    "label": "döndür",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "Eylemi bitirir ve bu değeri 'hesapla' bloğuna geri verir."
   },
   "when-i-receive": {
+    "label": "bunu aldığımda",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu ad her yayınlandığında içindeki bloklar çalışır."
   },
   "broadcast": {
-    "label": "yayın",
+    "label": "yayınla",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır, sonra hemen devam eder."
   },
   "broadcast-and-wait": {
+    "label": "yayınla ve bekle",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır ve hepsi bitene kadar bekler."
+  },
+  "listen": {
+    "label": "olunca",
+    "slots": {
+      "event": "olay",
+      "action": "yap"
+    },
+    "help": "Bundan sonra bu ad her yayınlandığında, eylemi bu kümenin kaplumbağası olarak çalıştırır."
   },
   "set": {
+    "label": "ayarla",
     "slots": {
-      "name": "ad"
-    }
+      "name": "ad",
+      "value": "değer"
+    },
+    "help": "Bir değişkene bir değer koyar."
   },
   "get": {
     "label": "kutu",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bir değişkendeki değeri verir."
   },
   "change-by": {
+    "label": "değiştir",
     "slots": {
-      "name": "ad"
-    }
+      "name": "ad",
+      "by": "kadar"
+    },
+    "help": "Bu sayıyı bir değişkendeki sayıya ekler. Çıkarmak için eksi bir sayı kullan."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki sayıyı toplar. Kesirler tam kalır. İki taraftan biri kelimeyse onları birleştirir: 'perde ' + 4, 'perde 4' olur."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Sağdaki sayıyı soldakinden çıkarır. Kesirler tam kalır."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki sayıyı çarpar. Kesirler tam kalır."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayıyı sağdakine böler. Kesirler tam kalır."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayıyı sağdakine böldükten sonra kalanı verir."
+  },
+  "power": {
+    "label": "üs",
+    "slots": {
+      "left": "sayı",
+      "right": "üs"
+    },
+    "help": "Bir sayıyı bu kadar kez kendisiyle çarpar: 2 üssü 3, 8 eder."
   },
   "sqrt": {
-    "label": "sqrt",
+    "label": "karekök",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Kendisiyle çarpılınca bu sayıyı veren sayıyı verir."
   },
   "abs": {
-    "label": "abs",
+    "label": "mutlak değer",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Sayıyı eksi işareti olmadan verir."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Sayıyı işareti ters çevrilmiş olarak verir: 5, −5 olur."
   },
   "round-down": {
-    "label": "int",
+    "label": "aşağı yuvarla",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Bu sayıya eşit ya da ondan küçük olan tam sayıyı verir: 2.5, 2 olur."
+  },
+  "round": {
+    "label": "yuvarla",
+    "slots": { "value": "sayı" },
+    "help": "En yakın tam sayıyı verir: 2.5, 3 olur ve 2.4, 2 olur."
+  },
+  "round-up": {
+    "label": "yukarı yuvarla",
+    "slots": { "value": "sayı" },
+    "help": "Bu sayıya eşit ya da ondan büyük olan tam sayıyı verir: 2.5, 3 olur."
+  },
+  "random": {
+    "label": "rastgele",
+    "slots": {
+      "from": "en az",
+      "to": "en çok"
+    },
+    "help": "Rastgele seçilen bir tam sayı verir, ilk sayıdan ikinci sayıya kadar."
+  },
+  "one-of": {
+    "label": "biri",
+    "slots": {
+      "left": "bu",
+      "right": "şu"
+    },
+    "help": "İki değerden rastgele seçilen birini verir."
+  },
+  "distance": {
+    "label": "uzaklık",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "İki noktanın birbirinden ne kadar uzak olduğunu verir."
+  },
+  "keep-between": {
+    "label": "arasında tut",
+    "slots": {
+      "value": "sayı",
+      "low": "alt",
+      "high": "üst"
+    },
+    "help": "Sayıyı verir, ama hiçbir zaman alttan küçük ya da üstten büyük olmaz: 0 ile 10 arasında tutulan 15, 10 olur. Alt ve üst hangi sırada olursa olsun olur."
+  },
+  "blend": {
+    "label": "karıştır",
+    "slots": {
+      "from": "şundan",
+      "to": "şuna",
+      "amount": "miktar"
+    },
+    "help": "İlk sayıdan ikinciye giden yolun bir yerindeki sayıyı verir: miktar 0 ilk sayıdır, 1 ikinci sayıdır, 0.5 tam ortadır."
+  },
+  "rescale": {
+    "label": "yeniden ölçekle",
+    "slots": {
+      "value": "sayı",
+      "from-low": "eski en küçük",
+      "from-high": "eski en büyük",
+      "to-low": "yeni en küçük",
+      "to-high": "yeni en büyük"
+    },
+    "help": "Bir sayıyı bir aralıktan başka bir aralığa taşır: 5, 0 ile 10'un tam ortasıdır, bu yüzden 0 ile 100'ün tam ortası olan 50 olur."
+  },
+  "gcd": {
+    "label": "ebob",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki sayıyı da bölen en büyük tam sayıyı verir: 12 ile 18'in ebobu 6'dır."
+  },
+  "lcm": {
+    "label": "ekok",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki sayının da bölebildiği en küçük tam sayıyı verir: 4 ile 6'nın ekoku 12'dir."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "açı" },
+    "help": "Radyan cinsinden bir açının sinüsünü verir. π radyan yarım turdur."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "açı" },
+    "help": "Radyan cinsinden bir açının kosinüsünü verir. π radyan yarım turdur."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "açı" },
+    "help": "Radyan cinsinden bir açının tanjantını verir. π radyan yarım turdur."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "sayı" },
+    "help": "Sinüsü bu sayı olan açıyı radyan cinsinden verir. Sayı −1 ile 1 arasında olmalı."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "sayı" },
+    "help": "Kosinüsü bu sayı olan açıyı radyan cinsinden verir. Sayı −1 ile 1 arasında olmalı."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "sayı" },
+    "help": "Tanjantı bu sayı olan açıyı radyan cinsinden verir."
+  },
+  "to-degrees": {
+    "label": "dereceye",
+    "slots": { "value": "açı" },
+    "help": "Radyan cinsinden bir açıyı dereceye çevirir: π, 180 olur."
+  },
+  "to-radians": {
+    "label": "radyana",
+    "slots": { "value": "açı" },
+    "help": "Derece cinsinden bir açıyı radyana çevirir: 180, π olur."
+  },
+  "pi": {
+    "label": "π",
+    "help": "π sayısını verir, yaklaşık 3.14159: bir dairenin genişliği kenarına kaç kez sığar."
+  },
+  "e": {
+    "label": "e",
+    "help": "e sayısını verir, yaklaşık 2.71828."
+  },
+  "and": {
+    "label": "ve",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İkisi de evet ise evet."
+  },
+  "or": {
+    "label": "veya",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Biri ya da ikisi de evet ise evet."
   },
   "not": {
     "label": "değil",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "Evet'i hayır'a, hayır'ı evet'e çevirir."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İkisinden tam olarak biri evet ise evet."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki değer aynıysa evet."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki değer farklıysa evet."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayı sağdakinden küçükse evet."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayı sağdakinden büyükse evet."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayı sağdakinden küçük ya da ona eşitse evet."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldaki sayı sağdakinden büyük ya da ona eşitse evet."
   },
   "yes-no": {
+    "label": "evet/hayır",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "Sabit bir evet ya da hayır."
+  },
+  "number": {
+    "label": "sayı",
+    "slots": {
+      "value": "sayı"
+    },
+    "help": "Sayının kendisi. Bir sayı almak için bir yuvadan sayıyı dışarı sürükle."
+  },
+  "fraction": {
+    "label": "kesir",
+    "slots": {
+      "value": "kesir"
+    },
+    "help": "1/4 gibi tam bir kesir."
+  },
+  "text": {
+    "label": "metin",
+    "slots": {
+      "value": "metin"
+    },
+    "help": "Kelimelerin kendisi."
+  },
+  "wait": {
+    "label": "bekle",
+    "slots": {
+      "seconds": "saniye"
+    },
+    "help": "Bu kadar saniye bekler, sonra devam eder."
   },
   "print": {
-    "label": "print",
+    "label": "yazdır",
     "slots": {
       "value": "değer"
-    }
+    },
+    "help": "Bir değeri durum çubuğunda gösterir."
   },
   "comment": {
     "label": "yorum",
     "slots": {
       "text": "metin"
-    }
+    },
+    "help": "Programını okuyanlar için bir not. Çalışınca hiçbir şey yapmaz."
+  },
+  "breakpoint": {
+    "label": "durma noktası",
+    "help": "Bütün programı burada duraklatır, böylece etrafa bakabilirsin. Devam etmek için Sürdür'e ya da Adım'a bas."
   },
   "as-fraction": {
+    "label": "kesir olarak",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Sayıyı kesir olarak verir: 0.5, 1/2 olur."
   },
   "to-letter": {
-    "label": "ascii'ye",
+    "label": "harfe çevir",
     "slots": {
       "value": "sayı"
-    }
+    },
+    "help": "Bu numaralı harfi verir: 65 A'dır, 97 a'dır."
   }
 }

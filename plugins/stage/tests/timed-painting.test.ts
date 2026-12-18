@@ -15,6 +15,7 @@ function startWorld(isAnimated: boolean) {
       paintedAt.push(runTime);
       return isAnimated;
     },
+    repaintBackdrop: () => undefined,
     isAnimated: () => isAnimated,
   };
   const clock = {

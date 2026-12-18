@@ -12,8 +12,13 @@ function standIn(name: string) {
 
 function startWithOnlyItsNeeds() {
   return startPlugins({
-    catalog: [standIn('music'), standIn('score'), { info, load: () => Promise.resolve(contents) }],
-    chosen: ['music', 'score', info.name],
+    catalog: [
+      standIn('music'),
+      standIn('score'),
+      standIn('logic'),
+      { info, load: () => Promise.resolve(contents) },
+    ],
+    chosen: ['music', 'score', 'logic', info.name],
     base: makeBaseStandIns(),
     reportError: (error) => {
       throw error;

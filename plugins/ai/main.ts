@@ -3,41 +3,39 @@ import debuggerBlock from './blocks/debugger';
 import reflectionBlock from './blocks/reflection';
 import tuneMakerBlock from './blocks/tune-maker';
 import { watchFailures } from './run-failures';
-import { DebuggerView } from './tools/debugger-view';
-import { ReflectionView } from './tools/reflection-view';
-import { TuneView } from './tools/tune-view';
+import { AskView } from './tools/ask-view';
 
-// A window opens at its smallest size, so this fits the toolbar, a few messages and the box to write in.
-const MIN_WIDTH = 400;
-const MIN_HEIGHT = 520;
+// Ask opens docked as a column beside the blocks; this fits the mode chips, a few messages and the box to write in.
+const MIN_WIDTH = 340;
+const MIN_HEIGHT = 480;
+// Before Planet's button and Help, so Ask sits with the other places to go.
+const ASK_ORDER = 830;
 
-// Each tool asks the server's ai feature; the key stays on the server.
+// Ask asks the server's ai feature; the key stays on the server.
 export default definePlugin({
   blocks: [debuggerBlock, tuneMakerBlock, reflectionBlock],
   tools: [
     {
-      name: 'debugger',
-      title: 'ai.tools.debugger',
-      icon: 'help',
-      view: DebuggerView,
+      name: 'ask',
+      title: 'ai.tools.ask',
+      description: 'ai.tools.askLine',
+      icon: 'chat',
+      view: AskView,
       minWidth: MIN_WIDTH,
       minHeight: MIN_HEIGHT,
+      opensDocked: true,
     },
+  ],
+  pieces: [
     {
-      name: 'tune-maker',
-      title: 'ai.tools.tune-maker',
-      icon: 'sparkle',
-      view: TuneView,
-      minWidth: MIN_WIDTH,
-      minHeight: MIN_HEIGHT,
-    },
-    {
-      name: 'reflection',
-      title: 'ai.tools.reflection',
-      icon: 'book',
-      view: ReflectionView,
-      minWidth: MIN_WIDTH,
-      minHeight: MIN_HEIGHT,
+      name: 'ask',
+      space: 'toolbar.end',
+      order: ASK_ORDER,
+      label: 'ai.tools.ask',
+      icon: 'chat',
+      act: (api) => {
+        api.tools.open('ask');
+      },
     },
   ],
   start(api) {

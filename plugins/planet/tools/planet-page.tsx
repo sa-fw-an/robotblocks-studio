@@ -1,77 +1,114 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { Icon, IconButton, useFocusReturn } from '@rbs/plugin-api';
-import { findTracked } from '../planet-memory';
-import type { MyProject } from '../planet-memory';
-import { Explore } from './explore';
+import { Icon, IconButton } from '@rbs/plugin-api';
+import type { ListQuery } from '../explore-calls';
+import { Explore, FIRST_QUERY } from './explore';
 import { MyProjects } from './my-projects';
-import type { MineAsks } from './my-projects';
 import type { Dialog } from './planet-dialogs';
-import { Segmented } from './segmented';
+import { useTakeFocus } from './take-focus';
 import { trapTab } from './trap-tab';
 import type { Planet } from './use-planet';
 
-type PageProps = { planet: Planet; screen: 'explore' | 'mine'; ask: (dialog: Dialog) => void };
+type Screen = 'explore' | 'mine';
+type PageProps = { planet: Planet; screen: Screen; ask: (dialog: Dialog) => void };
 
-// The main action for the open project: start tracking it, or save this moment once it is tracked.
-function ProjectAction({ planet, ask }: Omit<PageProps, 'screen'>): ReactNode {
-  const tracked = findTracked(planet.memory, planet.api.program.read().id);
+// Long enough for a few words; the server takes up to 100 letters.
+const MOST_SEARCH_CHARS = 100;
+
+function ScreenTabs({ planet, screen }: Pick<PageProps, 'planet' | 'screen'>): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
-  const press = () => {
-    ask(
-      tracked === undefined
-        ? { kind: 'publish', target: null }
-        : { kind: 'moment', target: tracked },
-    );
-  };
+  const screens: Screen[] = ['explore', 'mine'];
   return (
-    <button
-      type="button"
-      className="planet-button is-primary"
-      disabled={planet.isBusy}
-      onClick={press}
-    >
-      <Icon name={tracked === undefined ? 'share' : 'bookmark'} />
-      {tracked === undefined ? find('menu.startTracking') : find('menu.saveMoment')}
-    </button>
+    <div className="planet-tabs" role="group" aria-label={find('page.screens')}>
+      {screens.map((each) => (
+        <button
+          key={each}
+          type="button"
+          aria-pressed={each === screen}
+          onClick={() => {
+            planet.hush();
+            planet.state.show(each);
+          }}
+        >
+          {find(`screens.${each}`)}
+        </button>
+      ))}
+    </div>
   );
 }
 
-function PageHeader({ planet, screen, ask, titleId }: PageProps & { titleId: string }): ReactNode {
+// The words search when the form is sent, with Enter.
+function SearchBox({
+  planet,
+  query,
+  search,
+}: {
+  planet: Planet;
+  query: ListQuery;
+  search: (query: ListQuery) => void;
+}) {
+  const [typed, setTyped] = useState(query.text);
+  const label = planet.api.text.find('page.search');
+  return (
+    <form
+      role="search"
+      className="planet-search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        search({ ...query, text: typed, page: 1 });
+      }}
+    >
+      <Icon name="search" />
+      <input
+        type="search"
+        value={typed}
+        aria-label={label}
+        placeholder={label}
+        maxLength={MOST_SEARCH_CHARS}
+        onChange={(event) => {
+          setTyped(event.target.value);
+        }}
+      />
+    </form>
+  );
+}
+
+type HeaderProps = PageProps & {
+  titleId: string;
+  query: ListQuery;
+  search: (query: ListQuery) => void;
+};
+
+function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
   return (
     <header className="planet-page-header">
-      <div className="planet-brand">
-        <span className="planet-brand-mark" aria-hidden="true">
-          <Icon name="globe" />
-        </span>
-        <div>
-          <h2 id={titleId}>{find('title')}</h2>
-          <p>{find('page.subtitle')}</p>
-        </div>
-      </div>
-      <Segmented
-        label={find('page.screens')}
-        segments={[
-          { value: 'explore', words: find('screens.explore') },
-          { value: 'mine', words: find('screens.mine') },
-        ]}
-        chosen={screen}
-        choose={(next) => {
-          planet.hush();
-          planet.state.show(next);
+      <span className="planet-brand">
+        <Icon name="globe" />
+        <h2 id={titleId}>{find('title')}</h2>
+      </span>
+      <ScreenTabs planet={planet} screen={screen} />
+      {screen === 'explore' && (
+        <SearchBox key={query.text} planet={planet} query={query} search={search} />
+      )}
+      <span className="planet-grow" />
+      <IconButton
+        icon="help"
+        label={find('page.tutorial')}
+        onClick={() => {
+          ask({ kind: 'tutorial' });
         }}
       />
-      <div className="planet-page-end">
-        <ProjectAction planet={planet} ask={ask} />
-        <IconButton
-          icon="close"
-          label={find('page.close')}
-          onClick={() => {
-            planet.state.show('nothing');
-          }}
-        />
-      </div>
+      <button
+        type="button"
+        className="planet-button"
+        onClick={() => {
+          planet.state.show('nothing');
+        }}
+      >
+        <Icon name="previous" />
+        {find('page.back')}
+      </button>
     </header>
   );
 }
@@ -85,55 +122,35 @@ function pressPageKey(event: KeyboardEvent<HTMLElement>, planet: Planet): void {
   planet.state.show('nothing');
 }
 
-// What My projects' buttons open.
-function mineAsks(ask: PageProps['ask']): MineAsks {
-  return {
-    startTracking: () => {
-      ask({ kind: 'publish', target: null });
-    },
-    update: (mine: MyProject) => {
-      ask({ kind: 'publish', target: mine });
-    },
-    remove: (mine: MyProject) => {
-      ask({ kind: 'delete', mine });
-    },
-    timeTravel: (mine: MyProject) => {
-      ask({ kind: 'history', target: mine });
-    },
-  };
-}
+type BodyProps = PageProps & { query: ListQuery; search: (query: ListQuery) => void };
 
-function PageBody({ planet, screen, ask }: PageProps): ReactNode {
+function PageBody({ planet, screen, ask, query, search }: BodyProps): ReactNode {
   return (
     <div className="planet-page-body">
-      <div className="planet-page-inner">
-        <p role="status" className="planet-status">
-          {planet.message}
-        </p>
-        {screen === 'explore' ? (
-          <Explore
-            api={planet.api}
-            planet={planet}
-            show={(project) => {
-              ask({ kind: 'viewer', project });
-            }}
-          />
-        ) : (
-          <MyProjects planet={planet} asks={mineAsks(ask)} />
-        )}
-      </div>
+      <p role="status" className="planet-status">
+        {planet.message}
+      </p>
+      {screen === 'explore' ? (
+        <Explore
+          planet={planet}
+          query={query}
+          search={search}
+          show={(project) => {
+            ask({ kind: 'viewer', project });
+          }}
+        />
+      ) : (
+        <MyProjects planet={planet} ask={ask} />
+      )}
     </div>
   );
 }
 
-/** The Planet page over the whole window: Explore everyone's projects, or My projects, with the open project's main action. */
+/** The Planet page over the whole window: Explore everyone's projects, or My projects with Time travel. */
 export function PlanetPage({ planet, screen, ask }: PageProps): ReactNode {
   const titleId = useId();
-  const page = useRef<HTMLElement>(null);
-  useFocusReturn();
-  useEffect(() => {
-    page.current?.focus();
-  }, []);
+  const page = useTakeFocus();
+  const [query, setQuery] = useState(FIRST_QUERY);
   return (
     <section
       ref={page}
@@ -146,8 +163,15 @@ export function PlanetPage({ planet, screen, ask }: PageProps): ReactNode {
         pressPageKey(event, planet);
       }}
     >
-      <PageHeader planet={planet} screen={screen} ask={ask} titleId={titleId} />
-      <PageBody planet={planet} screen={screen} ask={ask} />
+      <PageHeader
+        planet={planet}
+        screen={screen}
+        ask={ask}
+        titleId={titleId}
+        query={query}
+        search={setQuery}
+      />
+      <PageBody planet={planet} screen={screen} ask={ask} query={query} search={setQuery} />
     </section>
   );
 }

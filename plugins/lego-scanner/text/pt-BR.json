@@ -1,1 +1,46 @@
-{}
+{
+  "title": "Leitor de LEGO",
+  "description": "Transforme uma foto de peças coloridas em notas, ouça e guarde como uma ação.",
+  "lego-scanner": {
+    "label": "leitor de lego",
+    "help": "Clique para abrir o Leitor de LEGO. Tire ou escolha uma foto de peças coloridas num fundo liso: cada peça vira uma nota."
+  },
+  "choosePicture": "Escolher uma imagem",
+  "columns": "Colunas",
+  "play": "Executar",
+  "stop": "Parar",
+  "save": "Salvar como ação",
+  "picture": "A imagem lida",
+  "grid": "Notas",
+  "cell": "{pitch}, coluna {column}, {state}",
+  "on": "ligada",
+  "off": "desligada",
+  "noteOn": "Nota ligada",
+  "noteOff": "Nota desligada",
+  "noPicture": "Escolha uma imagem ou tire uma foto de peças num fundo liso. Você também pode clicar na grade para colocar notas com a mão.",
+  "scanned": "A imagem foi lida: cada peça é uma nota. Clique em uma casa para corrigir.",
+  "notAPicture": "Esse arquivo não é uma imagem que este navegador consegue ler.",
+  "cameraRefused": "Sem foto: a câmera não foi permitida, ou não existe câmera.",
+  "saved": "Ação do leitor de LEGO criada. Desfazer tira de volta.",
+  "actionName": "peças",
+  "steps": {
+    "save": "Salvar as notas lidas como uma ação"
+  },
+  "toolLine": "Leia uma foto de peças como notas",
+  "more": "Mais ações",
+  "clear": "Limpar",
+  "pickBackground": "Escolher o fundo",
+  "backgroundPicked": "Fundo escolhido. A imagem é lida de novo com essa cor como fundo.",
+  "liveCamera": "Câmera ao vivo",
+  "capture": "Capturar",
+  "livePicture": "A imagem ao vivo da câmera",
+  "asking": "Pedindo a câmera…",
+  "live": "A câmera está ao vivo: a grade a lê duas vezes por segundo. Aperte Capturar para ficar com esta imagem.",
+  "captured": "Imagem capturada. Clique em uma célula para corrigi-la.",
+  "zoom": "Zoom",
+  "zoomIn": "Aproximar",
+  "zoomOut": "Afastar",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "Salvar como arquivo .png",
+  "downloaded": "A grade foi salva como imagem PNG."
+}

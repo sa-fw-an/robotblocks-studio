@@ -3,9 +3,10 @@ import type { PluginInfo } from '@rbs/plugin-api';
 export default {
   name: 'timbre',
   version: 1,
-  api: 1,
+  api: 2,
   title: 'timbre.title',
   description: 'timbre.description',
   icon: 'wave',
   needs: ['tools', 'music', 'sound'],
+  group: 'tools',
 } satisfies PluginInfo;

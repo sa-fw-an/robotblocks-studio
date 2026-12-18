@@ -1,0 +1,38 @@
+{
+  "title": "LilyPond export",
+  "description": "Saves the music a project plays as a LilyPond file, which LilyPond turns into printed sheet music.",
+  "label": "LilyPond sheet music",
+  "settings": {
+    "title": {
+      "label": "Score title (empty: the project title)"
+    },
+    "fileName": {
+      "label": "File name (empty: the project title)"
+    },
+    "author": {
+      "label": "Author, written as the composer"
+    },
+    "includesMidi": {
+      "label": "Make a MIDI file too"
+    },
+    "includesTablature": {
+      "label": "Add guitar tablature"
+    },
+    "dedication": {
+      "label": "Dedication"
+    },
+    "copyright": {
+      "label": "Copyright"
+    },
+    "tagline": {
+      "label": "Footer line (empty: the usual one)"
+    }
+  },
+  "save-lilypond": {
+    "label": "save as LilyPond",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Saves the music this run has played so far as a LilyPond file."
+  }
+}

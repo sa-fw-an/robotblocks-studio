@@ -1,0 +1,59 @@
+{
+  "title": "Música teclado",
+  "description": "Piano teclanakan, computadora teclanakan jan ukax mä MIDI teclado ukan kunkanak waqayam, ukat kunka bloquenakar qillqantam.",
+  "music-keyboard": {
+    "label": "música teclado",
+    "help": "Ch'iqt'am Música teclado jist'arañataki: kunkanak waqayam ukat kunka bloquenakar qillqantam."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "clear": "Pichaña",
+  "makeBlocks": "Bloquenak luraña",
+  "octaveDown": "Octava manqhar",
+  "octaveUp": "Octava alaxar",
+  "tempo": "Tempo (sapa minutun p'ullpuqiynaka)",
+  "keys": "Piano teclanaka",
+  "otherKeys": "Hertz ukat tarula teclanaka",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Qillqantat kunkanaka",
+  "rest": "samaraña",
+  "noteLength": "{number} kunkan sunipa",
+  "split": "T'aqaña",
+  "splitNote": "{number} kunka pä t'aqar t'aqaña",
+  "delete": "Apsuña",
+  "deleteNote": "{number} kunka apsuña",
+  "hint": "Teclanak waqayam kunkanak qillqantañataki. Computadoran A ukat ; ukakama, W ukat P ukakama teclanakas waqayarakiwa.",
+  "midi": {
+    "ready": "MIDI mayachaña",
+    "connected": "MIDI mayachatawa",
+    "unavailable": "Janiw MIDI teclado jikxataskiti"
+  },
+  "steps": {
+    "makeNotes": "Kunka bloquenak luraña"
+  },
+  "toolDescription": "Kunkanak waqayam ukat bloquenakjam imam",
+  "more": "Juk'amp lurawinaka",
+  "octave": "Octava {octave}",
+  "playing": "Qillqantat kunkanakaw waqaski",
+  "oneNote": "1 kunka qillqantatawa",
+  "notes": "{count} kunkanakaw qillqantata",
+  "made": "Kunka bloquenakaw luratawa. Paskayax kutt'ayaniwa.",
+  "metronome": "Metrónomo",
+  "countIn": "Qillqantañax {count} ukan qalltani",
+  "add": "Yapxataña",
+  "addNoteAfter": "{number} nota copiap qhipäxapar yapxataña",
+  "addKey": {
+    "title": "Mä tecla yapxataña",
+    "kind": "Tecla kasta",
+    "kinds": {
+      "pitch": "Tono",
+      "hertz": "Hertz",
+      "drum": "Tarula"
+    },
+    "pitch": "Tono",
+    "octave": "Octava",
+    "hertz": "Hertz",
+    "drum": "Tarula",
+    "add": "Tecla yapxataña"
+  }
+}

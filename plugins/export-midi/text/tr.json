@@ -1,1 +1,6 @@
-{}
+{
+  "title": "MIDI dışa aktarma",
+  "description": "Programının çaldığı notaları başka müzik programları için bir MIDI dosyası olarak kaydeder.",
+  "label": "MIDI dosyası",
+  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra tekrar dışa aktar."
+}

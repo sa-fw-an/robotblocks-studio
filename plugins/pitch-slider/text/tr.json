@@ -1,13 +1,27 @@
 {
   "title": "Perde kaydırıcı",
+  "description": "İstediğin frekansa kaydır, kaydırırken dinle ve frekansları nota olarak sakla.",
   "templates": {
     "pitch-slider": "perde kaydırıcı"
   },
   "pitch-slider": {
-    "label": "perde kaydırıcı"
+    "label": "perde kaydırıcı",
+    "help": "Perde kaydırıcı'yı açmak için tıkla. İçindeki her hertz bloğu, frekansının bir oktav altından bir oktav üstüne kadar giden bir kaydırıcı verir."
   },
-  "moveUp": "yukarı hareket et",
-  "moveDown": "aşağı hareket et",
-  "reset": "Sıfırlama",
-  "actionName": "kaydırıcı"
+  "save": "Eylem olarak kaydet",
+  "hint": "Bir kaydırıcıyı sürükle ya da yarım ton taşımak için ok tuşlarını kullan (bir oktav için Shift).",
+  "slider": "{number}. kaydırıcı",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Yukarı taşı",
+  "moveDown": "Aşağı taşı",
+  "reset": "Sıfırla",
+  "actionName": "kaydırıcı",
+  "steps": {
+    "save": "Kaydırıcıları eylem olarak kaydet"
+  },
+  "toolDescription": "İstediğin perdeyi bulmak için kaydır",
+  "play": "Çal",
+  "stop": "Durdur",
+  "playingStatus": "{number}. kaydırıcı çalıyor",
+  "made": "Perde kaydırıcı eylemi yapıldı. Geri Al onu kaldırır."
 }

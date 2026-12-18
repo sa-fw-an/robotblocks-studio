@@ -1,0 +1,41 @@
+import type { MyProject } from '../planet-memory';
+import type { Offer } from '../read-versions';
+import { saveToText, textToSave } from '../save-text';
+import { makeBranch, offerChanges } from '../version-calls';
+import { ownedOf } from './project-tasks';
+import { openSaveFile } from './task-parts';
+import type { TaskParts } from './task-parts';
+
+/** A branch name GitHub takes: letters, numbers, dashes and dots, with no spaces. */
+export function branchNameFor(typed: string): string {
+  return typed
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '-')
+    .replace(/^[-.]+|[-.]+$/g, '');
+}
+
+/** Make a branch: a second line of versions of a project of mine, from its newest version. */
+export async function branchTask(parts: TaskParts, target: MyProject, typed: string) {
+  const owned = ownedOf(target);
+  if (owned === undefined) return 'problems.stillWaiting';
+  const name = branchNameFor(typed);
+  if (name === '') return 'problems.badInput';
+  const answer = await makeBranch(parts.server, { repoName: owned.repoName, name });
+  return answer.isOk ? 'done.branched' : answer.problem;
+}
+
+/** Offer my changes: asks the project a remix of mine came from to take the open project, as a pull request. */
+export async function offerTask(parts: TaskParts, target: MyProject) {
+  const owned = ownedOf(target);
+  if (owned === undefined) return 'problems.stillWaiting';
+  const save = saveToText(await parts.api.files.saveFile());
+  const answer = await offerChanges(parts.server, { repoName: owned.repoName, save });
+  return answer.isOk ? 'done.offered' : answer.problem;
+}
+
+/** Opens a change someone offered, the way Open a file… does, to look at it. */
+export async function openOfferTask({ api }: TaskParts, offer: Offer) {
+  const problem = await openSaveFile(api, textToSave(offer.save), offer.title);
+  return problem ?? 'done.opened';
+}

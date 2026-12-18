@@ -1,5 +1,108 @@
 {
+  "title": "音律",
+  "description": "看一看、听一听律制里的每一级，以及它的比率和音分，再把它存成设置音律积木。",
+  "templates": {
+    "temperament": "音律"
+  },
   "temperament": {
-    "label": "音律"
+    "label": "音律",
+    "help": "点击打开音律工具。在里面放一个设置音律积木，就会从它的律制开始。"
+  },
+  "tuning": "音律",
+  "base": "基础音高",
+  "playAll": "全部播放",
+  "stop": "停止",
+  "makeBlocks": "创建积木",
+  "editAsCustom": "改成自定义来编辑",
+  "addStep": "添加一级",
+  "removeStep": "移除一级",
+  "ratioOf": "第 {number} 级的比率",
+  "centsOf": "第 {number} 级的音分",
+  "refused": "这样不行：每一级都必须比前一级高，并且比八度低，音律会在八度处重复。",
+  "circle": "把音律的每一级画在一个等分半音的圆上",
+  "playStep": "播放第 {number} 级",
+  "table": {
+    "step": "级",
+    "ratio": "比率",
+    "cents": "音分",
+    "hertz": "赫兹",
+    "nearest": "最近的平均律半音，相差的音分"
+  },
+  "temperaments": {
+    "equal": "平均律（12 级）",
+    "just": "纯律",
+    "pythagorean": "毕达哥拉斯律",
+    "meantone": "中全音律（四分之一音差，12 级）",
+    "equal-5": "平均律（5 级）",
+    "equal-7": "平均律（7 级）",
+    "equal-17": "平均律（17 级）",
+    "equal-19": "平均律（19 级）",
+    "equal-31": "平均律（31 级）",
+    "meantone-third": "中全音律（1/3 音差，19 级）",
+    "meantone-quarter": "中全音律（1/4 音差，21 级）",
+    "custom": "自定义"
+  },
+  "steps": {
+    "makeTemperament": "生成一个音律积木",
+    "copyToCustom": "复制到自定义音律",
+    "changeStep": "修改自定义音律的一级",
+    "addStep": "给自定义音律添加一级",
+    "removeStep": "从自定义音律移除一级",
+    "divideEqually": "把自定义音律分成相等的级",
+    "changeOctave": "修改自定义音律的八度",
+    "loadScala": "把 .scl 文件载入自定义音律",
+    "stackRatio": "在自定义音律里叠加一个比率",
+    "newTemperament": "新建一个音律",
+    "renameTemperament": "重命名一个音律",
+    "applyPreview": "应用先试听过的修改"
+  },
+  "saveScala": "保存为 .scl 文件",
+  "equalDivision": "平均分级",
+  "fromStep": "从第几级",
+  "toStep": "到第几级",
+  "divisions": "等分数",
+  "divide": "等分",
+  "octaveSpace": "八度范围",
+  "changeOctave": "修改八度",
+  "scalaProblems": {
+    "empty": "这个 .scl 文件是空的：它没有说明，也没有音高数量。",
+    "badCount": "这个 .scl 文件在说明后面没有音高数量（1 到 500）。",
+    "wrongCount": "这个 .scl 文件说它有 {expected} 个音高，但实际有 {found} 个。",
+    "badPitch": "这个 .scl 文件有一行不是音高：“{line}”。音高可以是音分，比如 701.955，也可以是比率，比如 3/2。",
+    "notRising": "这个 .scl 文件里的每个音高都必须比前一个高。",
+    "unreadable": "这个文件读不了。",
+    "badJson": "读不了这个 .json 文件：它需要音高的个数和它们的比率，从 1 一直到八度。",
+    "wrongType": "选一个 .scl 或 .json 文件。"
+  },
+  "toolDescription": "改变音符的调音方式",
+  "more": "更多操作",
+  "customHeading": "修改自定义音律",
+  "status": "{temperament}：从 {base} 开始共 {count} 级，{hertz} Hz",
+  "made": "已创建音律积木。撤销就能还原。",
+  "importFile": "导入 .scl 或 .json 文件",
+  "saveJson": "保存为 .json 文件",
+  "moveStep": "圆圈上第 {number} 级的音分",
+  "stackRatio": "重复的比率",
+  "ratio": "比率",
+  "times": "次数",
+  "stack": "重复",
+  "cancel": "取消",
+  "temperamentName": "名称",
+  "nameRefused": "不能用这个名称：请选一个不为空、还没被用过、也不是内置音律的名称。",
+  "namedHeading": "修改{name}",
+  "newTemperament": {
+    "action": "新建音律…",
+    "title": "新建音律",
+    "confirm": "新建"
+  },
+  "renameTemperament": {
+    "action": "重命名…",
+    "title": "重命名音律",
+    "confirm": "重命名"
+  },
+  "preview": {
+    "switch": "应用前先试听修改",
+    "notApplied": "尚未应用",
+    "apply": "应用"
   }
 }

@@ -1,7 +1,25 @@
 {
+  "title": "Son",
+  "description": "Des instruments et des synthés, joués à des moments exacts, en rythme avec le programme.",
+  "hint": "Son",
+  "hints": {
+    "loading": "Chargement des sons…",
+    "tapToTurnOn": "Touche pour activer le son",
+    "pausedByDevice": "Le son a été mis en pause. Touche pour le réactiver."
+  },
   "picker": {
     "label": "Instrument",
+    "families": "Type d'instrument",
     "instruments": "Instrument"
+  },
+  "families": {
+    "keys": "claviers",
+    "bowed": "cordes frottées",
+    "plucked": "cordes pincées",
+    "wind": "vents",
+    "percussion": "percussions",
+    "electronic": "électroniques",
+    "more": "plus"
   },
   "instruments": {
     "electronic-synth": "synthétiseur électronique",

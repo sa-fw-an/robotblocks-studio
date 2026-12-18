@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI 파일",
+  "description": "음악 가져오기가 MIDI 파일(.mid, .midi)을 읽게 해 줘요.",
+  "notMidi": "그 파일은 MIDI 파일이 아니에요.",
+  "broken": "그 MIDI 파일은 망가졌거나 잘려 있어서 읽을 수 없어요.",
+  "smpteTime": "그 MIDI 파일은 시간을 박자가 아니라 영화 프레임으로 세서 음악으로 읽을 수 없어요.",
+  "severalSongs": "그 MIDI 파일에는 노래가 여러 개 차례로 들어 있어서 가져올 수 없어요."
+}

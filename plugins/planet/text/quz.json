@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planeta",
+  "description": "Proyectokunata internetpi rakinakuy, kutinaykipaq pachakunata waqaychay, hukkunapa rakisqankunata tariy, kichariy, chaqruytaq.",
+  "toolLine": "Proyectokunata rakinakuy, hukkunapa rakisqankunata tariy",
+  "home": {
+    "title": "Planeta"
+  },
+  "page": {
+    "screens": "Rikuchiy",
+    "back": "Proyectoyman kutiy",
+    "tutorial": "Imaynatam llamk’an",
+    "search": "Proyectokunata runakunatapas maskay"
+  },
+  "screens": {
+    "explore": "T’aqwiy",
+    "mine": "Mis proyectos"
+  },
+  "menu": {
+    "explore": "Planetata t’aqwiy",
+    "mine": "Mis proyectos",
+    "track": "Proyectoyta qatipay…",
+    "saveMoment": "Kay pachata waqaychay…",
+    "timeTravel": "Pachapi puriy",
+    "tutorial": "Imaynatam llamk’an",
+    "notTracked": "Manaraq qatipasqachu",
+    "notTrackedHint": "Qatipay waqaychasqayki sapa pachata hap’inaykipaq.",
+    "tracked": "Proyectoy: {title}",
+    "trackedHint": "Waqaychasqayki sapa pachaqa hap’isqam.",
+    "waiting": "Internetman rinanpaq suyashan"
+  },
+  "find": {
+    "allTags": "Llapan",
+    "tagsLabel": "Etiquetakuna",
+    "sort": "Ordenay",
+    "createdAt": "Aswan musuq",
+    "likes": "Aswan munasqa",
+    "downloads": "Aswan uraykachisqa",
+    "projectName": "A manta Z kama",
+    "searching": "“{words}” nisqawan tupaq proyectokuna",
+    "clearSearch": "Maskayta pichay",
+    "more": "Aswan rikuchiy",
+    "loading": "Proyectokunata tarishan…",
+    "emptyTitle": "Mana proyectokuna tarikunchu",
+    "emptyText": "Huk simikunata maskay, utaq huk etiquetata.",
+    "keptHere": "Planetaman mana chayayta atikunchu. Kaykunam kay navegador qhipa kuti rikusqan proyectokuna."
+  },
+  "card": {
+    "by": "{maker} nisqapa",
+    "noMaker": "pipapas",
+    "likes": "Munasqakuna: {count}",
+    "noPicture": "Mana siq’iyuqchu",
+    "pictureAlt": "“{title}” nisqapa qhawana pampan",
+    "remixedFrom": "“{title}” nisqamanta chaqrusqa"
+  },
+  "viewer": {
+    "back": "Llapan proyectokuna",
+    "noDescription": "Mana willakuyniyuqchu.",
+    "tags": "Etiquetakuna",
+    "downloads": "Uraykachisqakuna: {count}",
+    "changed": "{when} t’ikrasqa",
+    "remix": "Chaqruy",
+    "remixHistory": "Historianwan chaqruy",
+    "open": "Kichay",
+    "like": "Munay",
+    "liked": "Munasqa",
+    "download": "Uraykachiy",
+    "report": "Willay…",
+    "reported": "Willasqa",
+    "remixNote": "Chaqruyqa qampa kaq huk copiata ruran. Pi ñawpaq kaqta ruwasqanta nin."
+  },
+  "mineList": {
+    "label": "Kay navegadormanta qatipasqa",
+    "emptyTitle": "Manaraq imapas qatipasqachu",
+    "empty": "Huk proyectota qatipay waqaychasqayki sapa pachata hap’inaykipaq, listo kaspataq Planetapi rakinakuy.",
+    "track": "Proyectoyta qatipay…",
+    "openHere": "Kunan kichariy",
+    "shown": "Planetapi",
+    "hidden": "Qamllapaq",
+    "waiting": "Internetman rinanpaq suyashan",
+    "open": "Kichay",
+    "search": "Mis proyectos nisqapi maskay",
+    "noneFound": "Mana mayqin proyectoykipas tupanchu."
+  },
+  "travel": {
+    "title": "Pachapi puriy",
+    "intro": "“{title}” nisqamanta waqaychasqayki sapa pacha. Kutispaqa manam hayk’aqpas aswan musuqkunata borranchu.",
+    "loading": "Waqaychasqa pachakunata cargashan…",
+    "failed": "Planetaman mana chayayta atikunchu. Kay navegador waqaychasqanta rikuchishan.",
+    "empty": "Manaraq waqaychasqa pachakuna kanchu.",
+    "here": "Kaypim kashanki",
+    "newest": "Aswan musuq",
+    "waiting": "Kuskachanapaq suyashan",
+    "start": "Maypi qallarirqan",
+    "goBack": "Kutiy",
+    "goBackLabel": "“{message}” nisqaman kutiy",
+    "open": "Kichay",
+    "openLabel": "“{message}” kichariy",
+    "clear": "T’ikrasqaykunata paskay",
+    "saveMoment": "Kay pachata waqaychay…",
+    "notOpen": "Kay proyectota kichariy pachankunata waqaychanaykipaq.",
+    "waitingNote": "Kaypi waqaychasqa {count} kuskachanapaq suyashanku. {room} aswanraq suyayta atinku.",
+    "share": "Planetapi rakinakuy…",
+    "hide": "Planetamanta pakay",
+    "branch": "Huk k’allmata ruway…",
+    "duplicate": "Iskay kuti ruway",
+    "offer": "T’ikrasqaykunata haywariy…",
+    "download": "Uraykachiy",
+    "pictureAlt": "“{message}” pachapi qhawana pampa"
+  },
+  "offers": {
+    "title": "Qamman haywarisqa t’ikraykuna",
+    "none": "Manaraq pipas t’ikraykunata haywarinchu.",
+    "by": "{maker} nisqamanta, {when}",
+    "open": "Kichay"
+  },
+  "trackDialog": {
+    "title": "Proyectoyta qatipay",
+    "intro": "Planetaqa kayta ñawpaq pacha hina waqaychan, qamllapaq. Qhipaman aswan pachakunata waqaychay, mayqinmanpas kutiy, listo kaspataq rakinakuy.",
+    "name": "Suti",
+    "description": "Imataq?",
+    "keyNote": "Kay navegadorllam qhipaman t’ikrayta atinqa. Kay sitiopa datonkuna pichasqa kaptin, utaq huk navegadorta llamk’achinki chayqa, manam pipas atinqachu.",
+    "confirm": "Qatipayta qallariy",
+    "cancel": "Cancelar"
+  },
+  "shareDialog": {
+    "title": "Planetapi rakinakuy",
+    "intro": "Planetapi llapan runakuna tariyta, kichariyta, chaqruytapas atinku.",
+    "name": "Sutin",
+    "description": "Willakuy",
+    "tags": "Etiquetakuna",
+    "newTag": "Huk etiqueta",
+    "addTag": "Yapay",
+    "tagsNote": "{count} etiquetakunakama.",
+    "confirm": "Rakinakuy",
+    "cancel": "Cancelar"
+  },
+  "picture": {
+    "making": "Qhawana pampapa siq’inta ruwashan…",
+    "made": "Proyecto tukukuyninpi qhawana pampa rikuchisqan.",
+    "alt": "Proyecto tukukuyninpi qhawana pampa",
+    "none": "Mana siq’iyuq rin."
+  },
+  "momentDialog": {
+    "title": "Kay pachata waqaychay",
+    "intro": "“{title}” nisqapa musuq pachan, qhipaman kutinaykipaq.",
+    "message": "Imatataq t’ikrarqanki?",
+    "hint": "Tankarkunata yaparqani",
+    "save": "Pachata waqaychay",
+    "saveAndGo": "Waqaychay kutiypas",
+    "cancel": "Cancelar"
+  },
+  "goBackDialog": {
+    "title": "Mana waqaychasqa t’ikraykunayuqmi kanki",
+    "body": "Proyectoykiqa pacha hina mana waqaychasqa t’ikraykunayuqmi. Kutispaqa “{message}” nisqata paykunapa rantinpi churan. Paskayqa kutichimun.",
+    "confirm": "Mana waqaychaspa kutiy",
+    "other": "Ñawpaqta huk pachata waqaychay",
+    "cancel": "Llamk’ashallay"
+  },
+  "clearDialog": {
+    "title": "T’ikrasqaykikunata paskankichu?",
+    "body": "Proyectoykiqa “{message}” nisqaman kutin, qhipa kuti waqaychasqayki hina. Paskayqa t’ikraykunata kutichimun.",
+    "confirm": "T’ikrasqaykunata paskay",
+    "cancel": "Llamk’ashallay"
+  },
+  "reportDialog": {
+    "title": "Kay proyectotachu willanki?",
+    "body": "“{title}” nisqata willay mana sumaq sunquyuq utaq manchakuypaq kaptin. Planetata qhawaq runam qhawanqa.",
+    "reason": "Imanaqtin? (ch’usaqta saqiyta atinki)",
+    "confirm": "Willay",
+    "cancel": "Cancelar"
+  },
+  "branchDialog": {
+    "title": "Huk k’allmata ruway",
+    "body": "K’allmaqa “{title}” nisqapaq pachakunapa iskay kaq siq’inmi, aswan musuq pachanmanta qallarispa, huk yuyayta pruebanaykipaq.",
+    "name": "K’allmapa sutin",
+    "hint": "utqay-tankarkuna",
+    "confirm": "K’allmata ruway",
+    "cancel": "Cancelar"
+  },
+  "offerDialog": {
+    "title": "T’ikrasqaykikunata haywarinkichu?",
+    "body": "Kichasqa proyectoqa “{title}” nisqaman rin, qampa chaqrusqayki proyectoman, ruwaqnin hap’iyta atinan t’ikraykuna hina.",
+    "confirm": "T’ikraykunata haywariy",
+    "cancel": "Cancelar"
+  },
+  "tutorial": {
+    "title": "Imaynatam Planeta llamk’an",
+    "step": "{count} puriykunamanta {number} kaq puriy",
+    "previous": "Qhipaman",
+    "next": "Qatiq",
+    "done": "Tukusqa",
+    "close": "wisq’ay",
+    "trackTitle": "Proyectoyta qatipay",
+    "trackText": "Planeta menupi Proyectoyta qatipay nisqata ñit’iy. Planetaqa proyectoykita huk siq’ikuna p’anqa hina waqaychan, waqaychasqayki sapa pachata yuyarispa. Sapa proyectopaq huk kutillatam kayta ruwanki.",
+    "momentTitle": "Kay pachata waqaychay",
+    "momentText": "Munasqayki imatapas ruwarqankichu? Kay pachata waqaychay nisqata ñit’iy, huk pisi willakuytataq qillqay, “tankarkunata yaparqani” hina. Chay willakuyqa yanapasunki ima t’ikrasqanta tarinaykipaq, qhipaman imapas p’akikuptin.",
+    "travelTitle": "Pachapi puriy",
+    "travelText": "Pachapi puriyqa waqaychasqayki sapa pachata rikuchin, aswan musuqta ñawpaqta. Hukninpi Kutiy nisqata ñit’iy, proyectoykitaq chayman kutin. Aswan musuq pachakunaqa listapi qhipanku.",
+    "remixTitle": "Planetamanta chaqruy",
+    "remixText": "Planetapi munasqayki proyectota rikurqankichu? Chaqruy nisqata ñit’iy kikiyki copiata hap’inaykipaq, pi ruwasqanta riqsichispa. T’ikray, chaymanta t’ikrasqaykikunata paykunaman haywariy."
+  },
+  "time": {
+    "justNow": "kunallan"
+  },
+  "done": {
+    "working": "Llamk’ashan…",
+    "opened": "Kichasqa.",
+    "notOpened": "Manam imapas kichakurqanchu.",
+    "remixOpened": "Chaqrusqaykiqa kichasqa qatipasqataqmi. Pi ñawpaq kaqta ruwasqanta nin.",
+    "remixKept": "Chaqrusqaykiqa Mis proyectos nisqapin kashan.",
+    "tracked": "Qatipayqa qallarirqanmi. Waqaychasqayki sapa pachaqa hap’isqam.",
+    "trackWaiting": "Mana internetpichu kashanki. Qatipayqa internetman kutimuptiyki qallarinqa.",
+    "shared": "Planetapi rakinakusqa.",
+    "hidden": "Pakasqa. Qamllam tariyta atinki.",
+    "reported": "Willasqa. Sulpayki.",
+    "downloaded": "Uraykachisqa.",
+    "momentSaved": "Pacha waqaychasqa. Pachapi puriy nisqapim kashan.",
+    "momentWaiting": "Kaypi waqaychasqa. Internetman kutimuptiyki Planetaman rinqa.",
+    "synced": "Mana internetyuq waqaychasqaykikunaqa kunan Planetapim kashan.",
+    "wentBack": "Chay pachaman kutirqan. Paskayqa t’ikrasqaykikunata kutichimun.",
+    "cleared": "T’ikrasqaykikunaqa paskasqam. Paskayqa kutichimun.",
+    "branched": "K’allma ruwasqa.",
+    "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin."
+  },
+  "problems": {
+    "off": "Planetaqa wañuchisqam. Allichanakunapi hap’ichiy.",
+    "noAnswer": "Planetaqa mana kutichinchu. Huk ratumanta wakmanta ruway.",
+    "tooMany": "Ancha achkam huk kutipi. Huk rato suyay, chaymanta wakmanta ruway.",
+    "wrongKey": "Kay navegadorqa mana chay proyectota t’ikrayta atinchu.",
+    "notFound": "Chay proyectoqa manañam Planetapichu kashan.",
+    "badInput": "Planetaqa mana chayta llamk’achiyta atirqanchu. Simikunata qhaway, wakmanta ruwaytaq.",
+    "tooBig": "Proyectoqa ancha hatunmi rakinakunapaq. Aswan pisi t’uqyaykunawan utaq siq’ikunawan ruway.",
+    "notOurs": "Chay proyectoqa mana kay appwan ruwasqachu, chayrayku mana kaypi kichakuyta atinchu.",
+    "badVersion": "Chay pachaqa mana ñawinchakuyta atikunchu.",
+    "noGoingBack": "Kutinapaqqa Waqaychana pachakuna yapanata necesitan. Aswanpas pachata kichariy.",
+    "tooManyWaiting": "5 waqaychasqakunam ña kuskachanapaq suyashanku. Ñawpaqta internetman yaykuy kachanaykipaq.",
+    "stillWaiting": "Kay proyectoqa ñawpaqta internetman rinanpaq suyashan.",
+    "other": "Servidorpi imapas mana allinchu karqan. Wakmanta ruway."
+  },
+  "link": {
+    "pressPlay": "Kay llamk'ayta uyarinaykipaq Waqachiy ñit'iy.",
+    "play": "Waqachiy"
+  }
+}

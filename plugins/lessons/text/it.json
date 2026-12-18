@@ -1,0 +1,878 @@
+{
+  "title": "Lezioni",
+  "description": "Lezioni guidate in un'avventura tra le isole. Costruisci quello che ogni lezione chiede, controlla il tuo lavoro, trova i distintivi nascosti e conserva quello che hai imparato nel tuo Diario dell'esploratore.",
+  "toolLine": "Dieci lezioni guidate con distintivi, e il tuo Diario dell'esploratore",
+  "groups": {
+    "learn": "Imparare"
+  },
+  "home": {
+    "title": "Lezioni"
+  },
+  "views": {
+    "lessons": "Lezioni",
+    "journal": "Diario dell'esploratore"
+  },
+  "list": {
+    "lesson": "Lezione {number}",
+    "done": "Fatto",
+    "islandBadges": "Distintivi delle isole",
+    "badgeCount": "{count} distintivi su {total}",
+    "continue": "Continua la missione"
+  },
+  "lesson": {
+    "check": "Controlla il mio lavoro",
+    "back": "Tutte le lezioni",
+    "next": "Lezione successiva",
+    "nextName": "Lezione {number}: {title}",
+    "startOver": "Ricomincia questa lezione",
+    "rewards": "Premi dell'avventura",
+    "discoveries": "Scoperte",
+    "found": "Trovato",
+    "notFound": "Non ancora trovato",
+    "why": "Perché è importante",
+    "closeCard": "Chiudi",
+    "loaded": "I blocchi della lezione sono nel tuo spazio di lavoro.",
+    "needsPlugins": "Questa lezione ha bisogno di questi plugin attivi: {plugins}.",
+    "askReplace": "Se apri questa lezione, i suoi blocchi prendono il posto di quelli nel tuo spazio di lavoro. Puoi annullare. Vuoi continuare?",
+    "replace": "Apri la lezione",
+    "cancel": "Annulla",
+    "stepLabel": "Apri una lezione",
+    "more": "Altre azioni"
+  },
+  "result": {
+    "doneTitle": "Lezione completata",
+    "doneLine": "Frammento di melodia ritrovato. Hai trovato una pagina del diario di Capitan Cadence.",
+    "stillShining": "La canzone della lezione brilla ancora.",
+    "discovery": "Scoperta nascosta",
+    "alreadyTitle": "Scoperta già salvata",
+    "alreadyText": "Lyra ha già questo segno sulla sua mappa. Continua a esplorare l'isola per trovare un altro segreto.",
+    "islandBadge": "Distintivo dell'isola"
+  },
+  "prompt": {
+    "kicker": "Diario del capitano",
+    "text": "Ogni esploratore nota qualcosa di diverso. Prima di salpare di nuovo, salva un piccolo ricordo di oggi.",
+    "question": "Che cosa ti ha sorpreso oggi?",
+    "placeholder": "Ho scoperto…",
+    "save": "Salva",
+    "skip": "Salta",
+    "saved": "Il tuo Libro dell'esploratore ha un nuovo ricordo.",
+    "skipped": "Il Libro dell'esploratore tiene pronta una pagina bianca per quando vorrai scrivere."
+  },
+  "journal": {
+    "title": "Il mio Libro dell'esploratore",
+    "intro": "Ricordi di ogni isola che hai aiutato a risvegliare.",
+    "islandPages": "Pagine delle isole",
+    "myNotes": "I miei appunti",
+    "noNotes": "Salva qui le tue idee, le tue immagini a parole o i tuoi pensieri musicali.",
+    "empty": "Il tuo libro ti aspetta",
+    "emptyText": "Finisci una lezione e Capitan Cadence ti darà la prima pagina.",
+    "newNote": "Nuovo appunto",
+    "page": "Pagina {number}",
+    "noteCount": "Appunti: {count}",
+    "entryCount": "Voci: {count}",
+    "myNote": "Il mio appunto",
+    "back": "Il mio Libro dell'esploratore",
+    "titleLabel": "Titolo",
+    "titlePlaceholder": "Dai un nome al tuo appunto…",
+    "firstThought": "Primo pensiero",
+    "thoughtPlaceholder": "Scrivi tutto quello che vuoi ricordare…",
+    "saveNote": "Salva l'appunto",
+    "untitled": "Appunto senza titolo",
+    "blank": "Prima scrivi un titolo o un pensiero.",
+    "noteSaved": "Il tuo appunto è al sicuro in I miei appunti.",
+    "addThought": "Aggiungi un altro pensiero",
+    "morePlaceholder": "Scrivi qui altre cose…",
+    "addEntry": "Aggiungi una voce",
+    "deleteNote": "Elimina l'appunto",
+    "noteDeleted": "Quell'appunto non è più nel tuo libro.",
+    "learned": "Cose che ho imparato",
+    "addMemory": "Aggiungi un nuovo ricordo",
+    "memoryPlaceholder": "Oggi ho scoperto…",
+    "addMemoryButton": "Aggiungi il ricordo",
+    "noMemories": "Ancora nessun ricordo. Questa pagina è pronta per quando vorrai scrivere.",
+    "saveEdit": "Salva la modifica",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "added": "Aggiunto al tuo libro.",
+    "updated": "Il tuo Libro dell'esploratore ricorda la nuova versione.",
+    "removed": "Tolto dal tuo libro."
+  },
+  "story": {
+    "title": "Le Isole della Melodia Perduta",
+    "subtitle": "Alla ricerca del tesoro nascosto",
+    "heading": "La storia comincia",
+    "lyra": "Lyra, l'esploratrice",
+    "choon": "Choon, il robot musicale",
+    "1": "Ogni avventura ha bisogno di una squadra! Lyra è un'esploratrice senza paura, e Choon è il suo allegro robot musicale, che sente le melodie nascoste ovunque.",
+    "2": "La magica Grande Melodia che un tempo univa tutte le isole è sparita. I suoi pezzi sono sparsi per il mare. Risolvi enigmi musicali, trova le melodie nascoste e aiuta i tuoi nuovi amici a riportare la canzone prima che le isole restino in silenzio per sempre."
+  },
+  "islands": {
+    "echo": {
+      "name": "Isola dell'Eco",
+      "badge": "Guardiano dell'Isola dell'Eco",
+      "message": "Distintivo dell'isola: Guardiano dell'Isola dell'Eco. L'isola sente di nuovo la musica!"
+    },
+    "reef": {
+      "name": "Scogliera della Geometria Armonica",
+      "badge": "Navigatore della Scogliera Geometrica",
+      "message": "Distintivo dell'isola: Navigatore della Scogliera Geometrica. Ora Lyra sa leggere la mappa di forme e ritmi della scogliera!"
+    },
+    "bay": {
+      "name": "Baia dei Segnali",
+      "badge": "Custode dei Segnali della Baia",
+      "message": "Distintivo dell'isola: Custode dei Segnali della Baia. Ora ogni tartaruga della baia risponde al suo richiamo!"
+    },
+    "summit": {
+      "name": "Vetta della Luce delle Stelle",
+      "badge": "Custode della Grande Melodia",
+      "message": "Distintivo dell'isola: Custode della Grande Melodia. La canzone che un tempo univa tutte le isole è di nuovo intera."
+    },
+    "lighthouse": {
+      "name": "Faro del Battito",
+      "badge": "Guardiano del Faro del Battito",
+      "message": "Distintivo dell'isola: Guardiano del Faro del Battito. La lampada gira a tempo perfetto, e ogni isola sa di nuovo ritrovare la strada di casa."
+    },
+    "stones": {
+      "name": "Pietre Cantanti",
+      "badge": "Custode delle Pietre Cantanti",
+      "message": "Distintivo dell'isola: Custode delle Pietre Cantanti. Tutta la riva risponde al tuo tocco, e l'ultimo pezzo della Grande Melodia torna a casa."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Il ponte dell'Isola dell'Eco",
+      "journalTitle": "Isola dell'Eco",
+      "learned": {
+        "1": "Schemi che si ripetono",
+        "2": "Blocchi ripeti"
+      },
+      "story1": "Lyra e Choon mettono piede sull'Isola dell'Eco. Il ponte non c'è più, ma il mare canticchia ancora. Choon indica una vecchia mappa musicale incisa nella pietra.",
+      "story2": "\"Questi segni sono suoni\", sussurra Choon. \"Se prima li ascoltiamo, possiamo risvegliare il ponte.\"",
+      "mission": "La canzone del ponte",
+      "mission1": "Prova a suonare le azioni sciolte A e B. Quando i loro suoni ti sembrano familiari, metti sotto inizio dei blocchi fai per loro, nello stesso ordine della mappa musicale qui sopra.",
+      "mission2": "Premi Suona. Se il ponte comincia a brillare, premi Controlla il mio lavoro.",
+      "secrets": "Sentieri segreti",
+      "secrets1": "Quando il ponte si è alzato, prova a fare un piccolo cambiamento. L'isola potrebbe risponderti.",
+      "help": {
+        "changeOctave": {
+          "title": "Cambia ottava",
+          "text": "Ogni blocco altezza ha un nome e un'ottava, come sol 4. Cambia l'ottava di qualche nota: 5 le manda più in alto, 3 più in basso."
+        },
+        "useTranspose": {
+          "title": "Usa la trasposizione",
+          "text": "Metti alcuni blocchi dentro un blocco trasponi di semitoni. Ogni altezza lì dentro sale di quel numero di semitoni, o scende se il numero è minore di 0."
+        },
+        "makeLonger": {
+          "title": "Rendila più lunga",
+          "text": "Puoi allungare la canzone aggiungendo un altro blocco fai dopo gli altri, ripetendo un'azione che ti piace, oppure mettendo più note dentro un'azione prima di suonarla di nuovo.",
+          "why": "Così la melodia ha più tempo per viaggiare, senza cambiare l'idea principale."
+        },
+        "renameChunks": {
+          "title": "Rinomina le azioni",
+          "text": "Clicca sul nome di un blocco azione e scrivine uno nuovo. Dai lo stesso nome ai blocchi fai che la chiamano."
+        }
+      },
+      "notYet": {
+        "title": "Il ponte dorme ancora",
+        "text": "Choon sente qualche eco, ma la tavola di pietra aspetta A A B A. Prova di nuovo la canzone del ponte, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 1",
+        "2": "Pagina del diario del capitano n. 1",
+        "3": "Indizio del tesoro: il primo sentiero comincia dove l'eco risponde due volte."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Costruttore di ponti",
+          "message": "La tavola di pietra comincia a brillare. La musica risuona su tutta l'isola, e un ponte luminoso sale piano piano dall'oceano."
+        },
+        "nameKeeper": {
+          "label": "Custode dei nomi",
+          "message": "Scoperta nascosta: Custode dei nomi. Lyra scrive i nomi sulla mappa musicale con il suo stile da esploratrice."
+        },
+        "skyBuilder": {
+          "label": "Costruttore del cielo",
+          "message": "Scoperta nascosta: Costruttore del cielo. Il ponte sale ancora più in alto, fino alle nuvole."
+        },
+        "melodyShifter": {
+          "label": "Sposta-melodie",
+          "message": "Scoperta nascosta: Sposta-melodie. Il ponte brilla di un colore nuovo."
+        },
+        "treasureCoin": {
+          "label": "Moneta del tesoro segreta",
+          "message": "Hai trovato la Moneta del tesoro segreta. Hai scoperto un sentiero che Capitan Cadence non aveva mai segnato."
+        }
+      }
+    },
+    "2": {
+      "title": "L'eco del bosco di Sakura",
+      "journalTitle": "Bosco di Sakura",
+      "learned": {
+        "1": "Melodie più lunghe",
+        "2": "Azioni di melodia"
+      },
+      "story1": "Dall'altra parte del nuovo ponte, Lyra e Choon trovano un bosco di Sakura silenzioso. Da un ramo svolazza giù una pagina di diario: \"Canta l'antica melodia dei fiori, e i petali ti mostreranno il prossimo indizio.\"",
+      "story2": "Choon sente quattro azioni addormentate della canzone Sakura Sakura. Suonale una volta, poi guidale lungo il sentiero di petali.",
+      "mission": "La canzone dei petali",
+      "mission1": "Metti sotto inizio i blocchi fai per le azioni, nell'ordine del sentiero qui sopra. Fai fiorire il sentiero 4 volte, premi Suona, poi controlla il bosco.",
+      "secrets": "Petali nascosti",
+      "secrets1": "Quando gli alberi rispondono, prova una nuova idea. Alcuni petali nascondono distintivi segreti.",
+      "help": {
+        "renameChunks": {
+          "title": "Rinomina le azioni",
+          "text": "Clicca sul nome di un blocco azione e scrivine uno nuovo. Dai lo stesso nome ai blocchi fai che la chiamano."
+        },
+        "changeOctave": {
+          "title": "Solleva i petali",
+          "text": "Ogni blocco altezza ha un nome e un'ottava, come mi 4. Sposta qualche nota in un'altra ottava e ascolta i fiori volare più in alto."
+        },
+        "useTranspose": {
+          "title": "Usa la trasposizione",
+          "text": "Metti alcuni blocchi dentro un blocco trasponi di semitoni. Ogni altezza lì dentro sale di quel numero di semitoni, o scende se il numero è minore di 0."
+        },
+        "makeLonger": {
+          "title": "Allunga il sentiero",
+          "text": "Puoi allungare il sentiero aggiungendo un altro blocco fai, ripetendo l'azione di Sakura che preferisci, oppure mettendo più note dentro un'azione prima di usarla di nuovo.",
+          "why": "Un sentiero più lungo dà alla melodia più tempo per fiorire, mentre lo schema resta unito."
+        }
+      },
+      "notYet": {
+        "title": "Il bosco dorme ancora",
+        "text": "Choon sente qualche petalo, ma il sentiero non è finito. Segui il sentiero di petali con i blocchi fai sotto inizio, fallo fiorire 4 volte, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 2",
+        "2": "Pagina del diario del capitano n. 2",
+        "3": "Indizio del tesoro: segui i petali quando l'antico bosco canta quattro volte."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Eco di Sakura",
+          "message": "Gli alberi di Sakura cominciano a cantare. I petali volteggiano nell'aria e mostrano la prossima pagina del diario di Capitan Cadence."
+        },
+        "groveNameKeeper": {
+          "label": "Custode dei nomi del bosco",
+          "message": "Scoperta nascosta: Custode dei nomi del bosco. Lyra aggiunge i suoi nomi alla mappa di Sakura."
+        },
+        "petalLifter": {
+          "label": "Solleva-petali",
+          "message": "Scoperta nascosta: Solleva-petali. I fiori volano più in alto mentre la melodia sale."
+        },
+        "groveShifter": {
+          "label": "Sposta-bosco",
+          "message": "Scoperta nascosta: Sposta-bosco. Il bosco di Sakura brilla di un colore nuovo."
+        },
+        "petalTrailCoin": {
+          "label": "Moneta del sentiero di petali",
+          "message": "Hai trovato la Moneta del tesoro segreta. Il tuo sentiero di Sakura più lungo mostra petali che Capitan Cadence non aveva mai seguito."
+        }
+      }
+    },
+    "3": {
+      "title": "Il ritmo della Grotta del Battito",
+      "journalTitle": "Grotta del Battito",
+      "doneTitle": "Grotta del Battito completata",
+      "learned": {
+        "1": "Battito",
+        "2": "Creatore di ritmi",
+        "3": "Azioni di ritmo salvate"
+      },
+      "story1": "Oltre il bosco di Sakura, Lyra e Choon sentono un leggero picchiettio dentro una grotta blu. La mappa del tesoro è silenziosa, ma le pareti della grotta lampeggiano come un cuore che batte.",
+      "story2": "\"Questo indizio non comincia con una melodia\", dice Choon. \"È un battito. Dobbiamo costruire il ritmo prima che la prossima canzone si possa svegliare.\"",
+      "mission": "Il battito della grotta",
+      "mission1": "Clicca sul blocco creatore di ritmi per aprire il Creatore di ritmi. Crea un battito regolare, prova qualche cambiamento di ritmo lungo e corto, poi premi Salva i ritmi.",
+      "mission2": "Trova l'azione di ritmo salvata nella tavolozza Azione, metti sotto inizio un blocco fai che la chiama, premi Suona e ascolta il cuore della grotta.",
+      "secrets": "Battiti segreti",
+      "secrets1": "Quando la grotta comincia a lampeggiare, prova un esperimento di ritmo. Queste scoperte parlano di battito, di durata e del colore dei tamburi.",
+      "help": {
+        "openMaker": {
+          "title": "Apri il Creatore di ritmi",
+          "text": "Clicca sul blocco creatore di ritmi nel tuo spazio di lavoro. Ogni blocco imposta tamburo lì dentro diventa un righello che puoi toccare e dividere."
+        },
+        "saveRhythm": {
+          "title": "Salva i ritmi",
+          "text": "Dai forma al battito nel Creatore di ritmi, poi premi Salva i ritmi. Nello spazio di lavoro compare una nuova azione con il tuo ritmo. Chiamala da sotto inizio, così il tuo programma la suona.",
+          "why": "Salvare trasforma la tua idea di ritmo in uno schema che puoi usare di nuovo."
+        },
+        "changeLength": {
+          "title": "Cambia la durata delle note",
+          "text": "Cambia un ritmo, così il battito non ha più note tutte della stessa durata. Prova 1/2, 1/4 o un altro valore al posto di 1/1, poi ascolta di nuovo.",
+          "why": "Le note più lunghe e più corte cambiano lo schema del ritmo, mentre il battito continua ad andare avanti."
+        },
+        "swapDrum": {
+          "title": "Prova un altro tamburo",
+          "text": "Apri il menu dei tamburi su un blocco imposta tamburo e scegli un altro tamburo. Ogni nota lì dentro suonerà quel tamburo."
+        },
+        "drumMachine": {
+          "title": "Salva la drum machine",
+          "text": "Dopo aver provato un ritmo, premi Salva la drum machine nel Creatore di ritmi. Crea un'azione che suona subito i tamburi. Usala quando vuoi che il battito suoni come uno schema di percussioni."
+        }
+      },
+      "notYet": {
+        "title": "La Grotta del Battito è ancora silenziosa",
+        "text": "Choon sente il battito nel Creatore di ritmi, ma inizio non suona ancora il ritmo salvato. Premi Salva i ritmi, trova l'azione di ritmo, chiamala da sotto inizio, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 3",
+        "2": "Pagina del diario del capitano n. 3",
+        "3": "Indizio del tesoro: il prossimo sentiero si apre quando un battito regolare porta con sé un ritmo che cambia."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Custode della Grotta del Battito",
+          "message": "Le luci della grotta lampeggiano a tempo. Lyra e Choon salvano il sentiero del ritmo nel diario di Capitan Cadence."
+        },
+        "beatShaper": {
+          "label": "Modella-battiti",
+          "message": "Scoperta nascosta: Modella-battiti. Il battito della grotta si allunga e scatta mentre le tue note diventano più lunghe e più corte."
+        },
+        "drumTaster": {
+          "label": "Assaggia-tamburi",
+          "message": "Scoperta nascosta: Assaggia-tamburi. Un nuovo colore di tamburo risuona dalla parete della grotta."
+        },
+        "drumMachineBuilder": {
+          "label": "Costruttore di drum machine",
+          "message": "Scoperta nascosta: Costruttore di drum machine. La grotta risponde con uno schema di percussioni completo."
+        }
+      }
+    },
+    "4": {
+      "title": "Petto, schiocco, battimano: costruisci il ritmo",
+      "journalTitle": "Caletta del Ritmo del Corpo",
+      "doneTitle": "Caletta del Ritmo del Corpo completata",
+      "learned": {
+        "1": "Creatore di frasi",
+        "2": "Forma in due parti",
+        "3": "Percussioni con il corpo"
+      },
+      "story1": "La Grotta del Battito si apre su una caletta di pietra piena di luce. Sulla sabbia brillano tre incisioni: petto, schiocco e battimano. Choon batte lo schema sul suo guscio di metallo, e le rocce gli rispondono.",
+      "story2": "\"Questo ritmo ha due metà\", dice Lyra. \"Se mettiamo in fila nel tempo i suoni del corpo, la caletta ci mostrerà il prossimo segno del tesoro.\"",
+      "mission": "Mappa del ritmo del corpo",
+      "mission1": "Questo è il ritmo che la caletta sta battendo. Prima dillo ad alta voce insieme a Choon, un suono del corpo per ogni casella.",
+      "half1": "Metà 1: Petto, Battimano, Schiocco, Battimano, Petto, Battimano, Schiocco, Battimano",
+      "half2": "Metà 2: Petto, Battimano, Schiocco, Battimano, Petto, Battimano, Schiocco, Battimano-battimano",
+      "mission2": "Le due metà sono uguali fino all'ultima casella. Lì il battimano singolo diventa due battimani veloci nello stesso tempo, così il ritmo corre dritto nel giro successivo. I musicisti chiamano quella coppia veloce due sedicesimi.",
+      "mission3": "Apri il Creatore di frasi e dai a ogni suono del corpo la sua riga di tamburo. Tocca le caselle in modo che i tamburi suonino in quell'ordine, poi salva la Metà 1 come azione. Costruisci la Metà 2 nello stesso modo.",
+      "mission4": "Chiama le due azioni da sotto inizio, mettile dentro un blocco ripeti e premi Suona. La caletta dovrebbe rispondere battendo le mani.",
+      "secrets": "Ritmi del corpo segreti",
+      "secrets1": "Quando la caletta comincia a rispondere, prova una variazione del ritmo del corpo. Queste scoperte parlano di forma, ripetizioni, scelta dei suoni e remix.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Apri il Creatore di frasi",
+          "text": "Clicca sul blocco creatore di frasi nel tuo spazio di lavoro. Ogni blocco tamburo lì dentro diventa una riga, e ogni blocco ritmo dà le caselle in orizzontale."
+        },
+        "exportHalves": {
+          "title": "Salva due metà",
+          "text": "Costruisci la prima metà nel Creatore di frasi, poi premi Salva come azione. Costruisci la seconda metà con il finale veloce in sedicesimi e salva anche quella. Chiama le due azioni da sotto inizio.",
+          "why": "Due metà formano una domanda e una risposta: la prima metà presenta lo schema, la seconda cambia il finale."
+        },
+        "loopGroove": {
+          "title": "Ripeti il groove",
+          "text": "Metti un blocco ripeti sotto inizio e metti dentro tutti e due i blocchi fai. Prova a ripetere tutto il groove 2 o 4 volte.",
+          "why": "Un ritmo si sente meglio quando torna di nuovo."
+        },
+        "swapBodySounds": {
+          "title": "Cambia i suoni del corpo",
+          "text": "Apri il menu dei tamburi su un blocco tamburo dentro la tua azione salvata e scegli un suono diverso, come una campana o un battimano.",
+          "why": "Il tempo resta uguale, ma il colore del ritmo cambia."
+        },
+        "remixGroove": {
+          "title": "Crea il tuo groove",
+          "text": "Quando il tuo ritmo in due parti funziona, salva un'altra azione dal Creatore di frasi, oppure chiama una delle tue azioni un'altra volta sotto inizio.",
+          "why": "Stai allargando la forma oltre il ritmo che la caletta ti ha chiesto."
+        }
+      },
+      "notYet": {
+        "title": "La Caletta del Ritmo del Corpo aspetta",
+        "text": "Choon sente qualche colpo, ma la caletta ha bisogno di due azioni del Creatore di frasi chiamate da sotto inizio e ripetute con un blocco ripeti. Salva le due metà, chiama le due azioni dentro la ripetizione, poi controlla di nuovo."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 4",
+        "2": "Pagina del diario del capitano n. 4",
+        "3": "Indizio del tesoro: la porta del tesoro ascolta due risposte di ritmo del corpo dentro una sola ripetizione."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Costruttore del ritmo del corpo",
+          "message": "La caletta risponde battendo le mani in due parti. Lyra scrive il ritmo del corpo nel diario di Capitan Cadence."
+        },
+        "twoPartMapper": {
+          "label": "Cartografo delle due parti",
+          "message": "Scoperta nascosta: Cartografo delle due parti. La tua prima metà e la seconda si rispondono in modo chiaro."
+        },
+        "loopLeader": {
+          "label": "Capo delle ripetizioni",
+          "message": "Scoperta nascosta: Capo delle ripetizioni. Il ritmo del corpo gira e rigira finché tutti sentono il groove."
+        },
+        "bodySoundDesigner": {
+          "label": "Disegnatore di suoni del corpo",
+          "message": "Scoperta nascosta: Disegnatore di suoni del corpo. Lo stesso ritmo parla con un nuovo colore di suono."
+        },
+        "coveRemixer": {
+          "label": "Remixer della caletta",
+          "message": "Hai trovato la Moneta del tesoro segreta. La tua idea in più fa ballare la caletta in un modo nuovo."
+        }
+      }
+    },
+    "5": {
+      "title": "La Scogliera dei Tamburi di Forme",
+      "journalTitle": "Scogliera dei Tamburi di Forme",
+      "doneTitle": "Scogliera dei Tamburi di Forme completata",
+      "learned": {
+        "1": "Giri di 360 gradi",
+        "2": "Poligoni",
+        "3": "Geometria e ritmo"
+      },
+      "story1": "Quando la Caletta del Ritmo del Corpo ha risposto, la mappa di Capitan Cadence si piega in tre contorni luminosi. Choon sente ogni forma come un ritmo: un cerchio intero diviso in battiti uguali.",
+      "story2": "\"Un giro completo è di 360 gradi\", dice Choon. \"Dividi il giro in lati, e la tartaruga disegna il ritmo di una forma.\"",
+      "mission": "Il ritmo delle forme",
+      "mission1": "I blocchi sciolti ripeti, avanti e destra vanno sotto il blocco inizio che è già nello spazio di lavoro. Costruisci prima il quadrato, poi trascina fuori dalla tavolozza altri due blocchi inizio e costruisci lì accanto le altre due forme.",
+      "mission2": "Ogni svolta è un cerchio intero diviso tra i lati: 360 diviso 3 fa 120, diviso 4 fa 90, diviso 5 fa 72. Se giri a sinistra disegni la stessa forma nell'altro verso, e vale anche quello.",
+      "secrets": "Battiti di forme nascosti",
+      "secrets1": "Quando compaiono le tre forme, prova un trucco di geometria più profondo. Ognuno nasconde un distintivo.",
+      "help": {
+        "divideCircle": {
+          "title": "Dividi il cerchio",
+          "text": "Invece di scrivere l'angolo nel blocco destra, mettici dentro un blocco ÷ con 360 a sinistra e il numero di lati a destra. I blocchi calcolano l'angolo per te. Funziona con qualsiasi forma, così l'unico numero che devi cambiare è il numero di lati.",
+          "why": "Dividere un cerchio intero in lati uguali è la stessa mossa che dividere un battito intero in note uguali."
+        },
+        "useBox": {
+          "title": "Tieni i lati in una scatola",
+          "text": "Metti un blocco imposta sopra ripeti, dai alla scatola il nome che vuoi e mettici dentro il numero di lati. Poi metti un blocco scatola nel numero di ripeti, e un altro a destra di un blocco ÷, sotto il 360. Ora un solo numero decide tutta la forma.",
+          "why": "Una scatola è come un musicista che scrive una parte una volta sola e la usa in tanti punti: se cambi una cosa, cambiano tutte le copie."
+        },
+        "colorShape": {
+          "title": "Colora ogni forma",
+          "text": "Metti un blocco imposta colore o imposta tinta in cima alla pila di una forma, prima che cominci a disegnare, e dai a ogni forma il suo colore."
+        },
+        "extraPolygon": {
+          "title": "Disegna un'altra forma",
+          "text": "Copia una pila di inizio e cambia insieme il numero di ripeti e la svolta. Sei lati girano di 60, otto di 45, e per sette puoi arrotondare 360 ÷ 7 a 51: quasi giusto va benissimo. Più lati aggiungi, più la forma assomiglia a un cerchio.",
+          "why": "Dividere un intero in parti uguali sempre più piccole è anche il modo in cui funzionano le durate delle note, partendo dalla semibreve."
+        }
+      },
+      "notYet": {
+        "title": "La Scogliera delle Forme è ancora pallida",
+        "text": "Choon vede una parte della scogliera, ma servono tutte e tre le forme: ripeti 3 con destra 120, ripeti 4 con destra 90 e ripeti 5 con destra 72, ognuna con un avanti dentro ripeti. Costruiscile sotto dei blocchi inizio, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 5",
+        "2": "Pagina del diario del capitano n. 5",
+        "3": "Indizio del tesoro: il Cuore dell'Armonia ascolta i cerchi divisi in battiti di forme uguali."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Costruttore della Scogliera delle Forme",
+          "message": "La scogliera si accende con i ritmi del triangolo, del quadrato e del pentagono. Lyra salva l'indizio delle forme nel diario di Capitan Cadence."
+        },
+        "circleDivider": {
+          "label": "Divisore di cerchi",
+          "message": "Scoperta nascosta: Divisore di cerchi. Hai diviso 360 gradi come una semibreve divisa in battiti."
+        },
+        "boxGeometer": {
+          "label": "Geometra delle scatole",
+          "message": "Scoperta nascosta: Geometra delle scatole. Ora un solo numero salvato guida le ripetizioni e la svolta della forma."
+        },
+        "reefColorist": {
+          "label": "Colorista della scogliera",
+          "message": "Scoperta nascosta: Colorista della scogliera. La scogliera della geometria brilla di un colore nuovo."
+        },
+        "polygonExplorer": {
+          "label": "Esploratore di poligoni",
+          "message": "Hai trovato la Moneta del tesoro segreta. Hai disegnato una forma nuova che Capitan Cadence non aveva segnato sulla scogliera."
+        }
+      }
+    },
+    "6": {
+      "title": "La Laguna dei Poliritmi che Girano",
+      "journalTitle": "Laguna dei Poliritmi che Girano",
+      "doneTitle": "Laguna dei Poliritmi completata",
+      "learned": {
+        "1": "Poliritmi",
+        "2": "Duine e terzine",
+        "3": "Animazione a tempo con il suono"
+      },
+      "story1": "Oltre la Scogliera dei Tamburi di Forme, Lyra trova una laguna dove due increspature ballano insieme. Una batte in 2. L'altra batte in 3. Choon sussurra: \"Questo è un poliritmo: due ritmi che si muovono insieme, si incontrano e si separano.\"",
+      "story2": "La pagina di Capitan Cadence dice: \"Quando i battiti si muovono in modo diverso, fai mostrare il movimento a un avatar, così anche i tuoi occhi possono sentire il ritmo.\"",
+      "mission": "Missione della laguna",
+      "mission1": "I due blocchi creatore di ritmi nello spazio di lavoro battono già in 2 e in 3, quindi lasciali come sono. Tutto il resto è sciolto e va agganciato insieme.",
+      "item1": "Aggancia il blocco avatar sotto il blocco inizio, così sul palco c'è una tartaruga da guardare.",
+      "item2": "Aggancia a ogni nota fai lì sotto, nella stessa pila di inizio. Tutti e due i blocchi devono stare in quella pila, altrimenti non succede niente.",
+      "item3": "Trascina un blocco azione fuori dalla tavolozza Azione, lascia il suo nome action e mettici dentro qualcosa che muove la tartaruga. I blocchi sciolti destra e ÷ servono proprio a questo.",
+      "mission2": "Premi Suona e ascolta il momento in cui l'increspatura da 2 battiti e quella da 3 battiti si incontrano di nuovo.",
+      "secrets": "Trucchi nascosti delle increspature",
+      "secrets1": "La laguna ha segni in più per gli esploratori che rendono visibile il ritmo in modi nuovi.",
+      "help": {
+        "turnMotion": {
+          "title": "Gira a ogni nota",
+          "text": "Metti un blocco che fa girare dentro la tua azione e dagli l'angolo che vuoi. 360 ÷ 4 fa fare alla tartaruga un giro completo in quattro note, mentre un angolo più piccolo disegna una spirale lenta.",
+          "why": "Quando il giro si chiude nello stesso momento in cui il ritmo ricomincia, puoi vedere quanto è lungo lo schema invece di contarlo."
+        },
+        "noteMotion": {
+          "title": "Fai guidare la durata della nota",
+          "text": "Metti un blocco valore della nota nel numero del tuo blocco che fa girare, così una nota corta fa una svolta piccola e una nota lunga fa una svolta grande. Funzionano sia valore della nota sia note suonate.",
+          "why": "La durata delle note è la parte del ritmo più facile da sentire e più difficile da vedere, quindi vale la pena disegnarla almeno una volta."
+        },
+        "pitchVoice": {
+          "title": "Dai una voce a un'increspatura",
+          "text": "Dentro uno dei creatori di ritmi, metti un blocco altezza al posto del suo imposta tamburo, oppure usa un blocco imposta strumento. Lascia l'altra increspatura su un tamburo, così senti ancora i due ritmi che si allontanano.",
+          "why": "Un poliritmo è molto più facile da seguire quando le due parti hanno voci diverse: per questo nei cerchi di tamburi si mescolano tamburi acuti e gravi."
+        },
+        "extraRipple": {
+          "title": "Aggiungi una terza increspatura",
+          "text": "Copia un blocco creatore di ritmi e cambia il suo ritmo con qualsiasi numero che non sia 2 o 3. Quattro, cinque, sette: ognuno incontra gli altri due in un momento diverso.",
+          "why": "Ritmi che si ritrovano dopo un lungo tratto fanno sentire un groove regolare e sorprendente nello stesso momento."
+        }
+      },
+      "notYet": {
+        "title": "La laguna è ancora tranquilla",
+        "text": "Choon sente le increspature da 2 e da 3 battiti, ma ancora non si muove niente. Il blocco avatar e il blocco a ogni nota fai devono essere tutti e due agganciati sotto il blocco inizio, non lasciati sciolti. Collegali, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 6",
+        "2": "Pagina del diario del capitano n. 6",
+        "3": "Indizio del tesoro: il Cuore dell'Armonia appare quando battiti diversi si muovono insieme senza perdere la propria strada."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Direttore della laguna",
+          "message": "Le increspature in duine e in terzine cominciano a girare insieme. Lyra aggiunge il ritmo in movimento della laguna al diario di Capitan Cadence."
+        },
+        "extraRippleMaker": {
+          "label": "Creatore di increspature",
+          "message": "Scoperta nascosta: Creatore di increspature. Hai aggiunto un'increspatura di ritmo oltre lo schema da 2 e da 3 della laguna."
+        },
+        "avatarSpark": {
+          "label": "Scintilla dell'avatar",
+          "message": "Scoperta nascosta: Scintilla dell'avatar. Ora la laguna ha un artista sul palco."
+        },
+        "noteMotionMapper": {
+          "label": "Cartografo del movimento delle note",
+          "message": "Scoperta nascosta: Cartografo del movimento delle note. La tua animazione ascolta le durate delle note, proprio come aveva suggerito Capitan Cadence."
+        },
+        "singingRipple": {
+          "label": "Increspatura che canta",
+          "message": "Scoperta nascosta: Increspatura che canta. Hai aggiunto una voce intonata al ritmo in movimento."
+        },
+        "spinChoreographer": {
+          "label": "Coreografo delle giravolte",
+          "message": "Hai trovato la Moneta del tesoro segreta. Il tuo avatar gira con il ritmo e mostra le increspature della laguna che si allontanano e si ritrovano."
+        }
+      }
+    },
+    "7": {
+      "title": "L'anello dei segnali del direttore",
+      "journalTitle": "Anello dei segnali del direttore",
+      "doneTitle": "Anello dei segnali completato",
+      "learned": {
+        "1": "Trasmetti e ascolta",
+        "2": "Nomi di eventi costruiti con +",
+        "3": "Contare con resto"
+      },
+      "story1": "La laguna che gira porta Lyra e Choon nella Baia dei Segnali. Dodici piccole tartarughe con il tamburo stanno sedute in un grande cerchio, ma nessuna fa un suono. \"Non sentono il battito\", dice Choon. \"Ogni tartaruga aspetta di sentire il proprio nome.\"",
+      "story2": "Nel mezzo c'è il Signor Tartaruga, il direttore. La pagina di Capitan Cadence dice: \"Uno chiama, tanti ascoltano. Manda un nome nell'aria, e risponderà solo la tartaruga che porta quel nome.\"",
+      "tricks": "Due trucchi per l'anello",
+      "tricks1": "Sommare parole. Il blocco + somma i numeri, ma può anche unire le parole: \"event\" + 5 diventa event5.",
+      "tricks2": "Contare in cerchio. Il blocco resto conta e poi ricomincia. Resto 12 dà solo 0, 1, 2 … 11, e poi torna a 0. Funziona come contare i battiti in una battuta, solo che l'anello parte da 0 invece che da 1.",
+      "mission": "Missione dell'anello",
+      "mission1": "Le due azioni nello spazio di lavoro appartengono già alle tartarughe con il tamburo, e i blocchi sciolti lì accanto sono i tuoi ingredienti. Il tuo compito è svegliare il direttore.",
+      "item1": "Aggancia il blocco per sempre sotto il blocco inizio del Signor Tartaruga, poi mettici dentro il blocco arco, così il direttore continua a camminare intorno all'anello.",
+      "item2": "Aggiungi un trasmetti con un nome costruito dal blocco +, così chiama event0, event1, event2 e così via.",
+      "item3": "Usa il blocco resto, così dopo 11 il conteggio torna a 0 e il direttore non resta mai senza tartarughe da chiamare.",
+      "item4": "Tieni l'azione che prepara le tartarughe: usa quando … fai e imposta xy, così ogni tartaruga con il tamburo salta nell'anello quando sente il suo nome.",
+      "mission2": "Premi Suona, poi clicca su una tartaruga con il tamburo per cambiare il suono con cui risponde.",
+      "think": "Pensaci",
+      "think1": "Che cosa vuol dire trasmettere, fuori dai computer? Chi ascolta?",
+      "think2": "In che modo il Signor Tartaruga assomiglia a un direttore che conta 1, 2, 3 intorno a un cerchio di percussionisti?",
+      "think3": "Perché resto 12 non può mai arrivare a 12?",
+      "think4": "Che cosa succederebbe se due tartarughe ascoltassero lo stesso nome?",
+      "secrets": "Segnali nascosti",
+      "secrets1": "Quando l'anello gira, prova un trucco nuovo. Ognuno nasconde un distintivo.",
+      "help": {
+        "addTurtles": {
+          "title": "Aggiungi altre tartarughe",
+          "text": "Aggiungi un blocco inizio e dagli un numero come nome, poi chiama l'azione che prepara le tartarughe, così ascolta quel nome. Ripeti per tutte le tartarughe che vuoi. Due o tre bastano già per sentire il battito che viaggia, e dodici fanno il cerchio completo.",
+          "why": "Un cerchio di tamburi è fatto di tanti musicisti che suonano una parte ciascuno, non di uno solo che fa il giocoliere con tutte."
+        },
+        "ringDrum": {
+          "title": "Dai a una tartaruga il suo tamburo",
+          "text": "Apri l'azione che prepara le tartarughe e metti un blocco tamburo accanto al blocco quando … fai, così la tartaruga fa un suono quando viene chiamato il suo nome. Dai a ogni tartaruga un tamburo diverso e l'anello diventa una batteria intera.",
+          "why": "Tamburi diversi intorno al cerchio trasformano una fila di colpi in un ritmo che riesci davvero a seguire."
+        },
+        "toggleTrick": {
+          "title": "Passa da un tamburo all'altro",
+          "text": "Dentro l'azione che cambia, imposta una scatola con un calcolo che può dare solo 0 o 1: 1 − la scatola, oppure la scatola + 1 resto 2. In tutti e due i casi il numero cambia ogni volta che clicchi la tartaruga, e sceglie con quale dei due tamburi risponde.",
+          "why": "Alternare due suoni con un solo musicista è il modo in cui un batterista tiene il controtempo senza un secondo paio di mani."
+        },
+        "readBox": {
+          "title": "Leggi che cosa c'è nella scatola",
+          "text": "Metti un blocco scatola in qualsiasi posto dove va un numero, e il programma legge quello che c'è salvato dentro invece di un valore fisso. Il tamburo, la svolta, la prossima tartaruga da chiamare: ognuno di questi può uscire da una scatola.",
+          "why": "Un direttore tiene il conto nella testa e tutto il gruppo lo legge; una scatola è quel conto condiviso scritto su carta."
+        },
+        "turtleDance": {
+          "title": "Fai ballare le tartarughe",
+          "text": "Aggiungi un blocco che fa girare dentro l'azione che prepara le tartarughe, così ogni tartaruga si muove un po' quando viene chiamato il suo nome. Va bene qualsiasi angolo, e 30 gradi è una prima prova facile.",
+          "why": "I musicisti si muovono sul battito prima di suonarlo: così un gruppo resta insieme senza contare ad alta voce."
+        }
+      },
+      "notYet": {
+        "title": "L'anello è ancora silenzioso",
+        "text": "Choon vede le tartarughe, ma nessuno le sta chiamando. Il direttore ha bisogno di un arco dentro una ripetizione, di un trasmetti con il nome costruito con il blocco +, e di un blocco resto per far tornare il conteggio a 0. Tieni l'azione che prepara le tartarughe, con i suoi blocchi quando … fai e imposta xy."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 7",
+        "2": "Pagina del diario del capitano n. 7",
+        "3": "Indizio del tesoro: l'ultima porta si apre dove una voce chiama e tante rispondono, ognuna al suo turno."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Direttore dell'anello",
+          "message": "Il Signor Tartaruga chiama un nome, una tartaruga con il tamburo risponde, e l'anello comincia a girare. Lyra copia il cerchio dei segnali nel diario di Capitan Cadence."
+        },
+        "toggleTrickster": {
+          "label": "Mago dell'interruttore",
+          "message": "Scoperta nascosta: Mago dell'interruttore. Ora un piccolo calcolo fa passare un tamburo da un suono all'altro."
+        },
+        "ringDrummer": {
+          "label": "Percussionista dell'anello",
+          "message": "Scoperta nascosta: Percussionista dell'anello. Finalmente la Baia dei Segnali sente il battito che stava aspettando."
+        },
+        "turtleRingmaker": {
+          "label": "Costruttore dell'anello di tartarughe",
+          "message": "Scoperta nascosta: Costruttore dell'anello di tartarughe. Il tuo anello ha abbastanza tartarughe per passarsi il battito tutto intorno."
+        },
+        "boxReader": {
+          "label": "Lettore di scatole",
+          "message": "Scoperta nascosta: Lettore di scatole. Il direttore può guardare dentro una scatola e scoprire quale tamburo chiamare."
+        },
+        "ringDancer": {
+          "label": "Ballerino dell'anello",
+          "message": "Hai trovato la Moneta del tesoro segreta. Ora le tartarughe con il tamburo non suonano soltanto: ballano quando viene chiamato il loro nome."
+        }
+      }
+    },
+    "8": {
+      "title": "La canzone del cielo stellato",
+      "journalTitle": "Canzone del cielo stellato",
+      "doneTitle": "Cielo stellato completato",
+      "learned": {
+        "1": "L'altezza nel tempo",
+        "2": "Melodie con il Creatore di frasi",
+        "3": "Forma della canzone A1 A2 B B A1 A2"
+      },
+      "story1": "L'ultima chiamata dell'anello dei segnali spalanca la porta in cima al mondo. Oltre la porta, Lyra e Choon salgono sulla Vetta della Luce delle Stelle, dove la Grande Melodia fu cantata per la prima volta. Il cielo è buio. \"Le stelle si sono spente quando la canzone è andata perduta\", dice Choon. \"Cantala di nuovo e torneranno a brillare.\"",
+      "story2": "Ogni stella sta alla sua altezza. Una stella bassa nel cielo è una nota grave, e una stella alta nel cielo è una nota acuta. Leggere da sinistra a destra è come andare avanti nel tempo. Questa è l'altezza nel tempo, e le stelle scrivono la prima frase della canzone delle stelle.",
+      "song": "La canzone delle stelle",
+      "song1": "Cantala una volta prima di costruirla, così le tue orecchie sanno dove va. Twinkle Twinkle ha tre frasi:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Ogni altezza usa l'ottava 4, e il ritmo del Creatore di frasi va già bene: sei note corte e una lunga, esattamente sette stelle per frase.",
+      "mission": "Missione della vetta",
+      "mission1": "Il Creatore di frasi è già pronto con do, re, mi, fa, sol e la. Devi solo mettere al loro posto le stelle.",
+      "item1": "Clicca sul blocco creatore di frasi per aprire la griglia, poi clicca sulle caselle per costruire la frase A1.",
+      "item2": "Premi Salva come azione per trasformare quella frase in un'azione, poi costruisci e salva A2 e B nello stesso modo.",
+      "item3": "Chiama le tre azioni salvate con dei blocchi fai sotto inizio, nell'ordine della canzone: A1 A2 B B A1 A2.",
+      "item4": "Premi Suona. Se sembra la canzone delle stelle, il cielo si accende.",
+      "mission2": "Il trucco di Choon per ricordare l'ordine: è un panino. Le due frasi A sono il pane fuori, e B è il ripieno nel mezzo.",
+      "think": "Pensaci",
+      "think1": "Quale parte della canzone sale, e quale parte torna giù?",
+      "think2": "Perché la frase B si suona due volte nel mezzo?",
+      "think3": "Se una stella salisse di una riga, lì la canzone suonerebbe più acuta o più grave?",
+      "secrets": "Luce di stelle nascosta",
+      "secrets1": "Quando il cielo si accende, prova una nuova idea. Ognuna nasconde un distintivo.",
+      "help": {
+        "renameChunks": {
+          "title": "Dai un nome alle tre frasi",
+          "text": "Il Creatore di frasi chiama le frasi salvate action, action1 e action2. Clicca su un nome e scrivi sopra quello che vuoi, poi cambia i blocchi fai perché corrispondano. A1, A2 e B rendono facile leggere la forma della canzone, ma anche Twinkle e Sparkle vanno benissimo.",
+          "why": "I musicisti segnano le sezioni con delle lettere proprio per questo: le lettere mostrano la forma a colpo d'occhio."
+        },
+        "changeOctave": {
+          "title": "Manda una stella più in alto",
+          "text": "Ogni blocco altezza ha un nome e un'ottava, e questa canzone usa sempre la 4. Cambiane una con un altro numero: 5 manda quella nota più in alto, 3 più in basso. Provalo sull'ultima nota di una frase e ascolta dove atterra la frase.",
+          "why": "Lo stesso nome di nota in un'altra ottava è la stessa stella vista da più lontano: più alta, ma sempre quella nota."
+        },
+        "useTranspose": {
+          "title": "Sposta tutta la canzone",
+          "text": "Metti i blocchi fai che sono sotto inizio dentro un blocco trasponi di semitoni. Ogni nota si sposta di quel numero di semitoni, e la canzone mantiene la sua forma."
+        },
+        "starDance": {
+          "title": "Disegna mentre canta",
+          "text": "Metti un blocco che fa girare dentro una delle azioni delle frasi, così la tartaruga si muove a ogni frase, poi aggiungi lì sotto un blocco avanti. Qualsiasi angolo disegna qualcosa, e ogni frase lascia la sua forma sul palco.",
+          "why": "Vedere le frasi disegnate una accanto all'altra mostra che A1 e A2 hanno la stessa forma, ma partono da note diverse."
+        },
+        "harmonize": {
+          "title": "Aggiungi una seconda voce",
+          "text": "Aggiungi un secondo blocco inizio e chiama sotto di lui le stesse azioni delle frasi, così quando premi Suona due tartarughe cantano insieme. Metti un blocco trasponi intorno alla seconda pila e le voci si allontanano, creando un'armonia.",
+          "why": "Due voci che cantano la stessa melodia sempre alla stessa distanza sono il tipo di armonia più antico che esista."
+        }
+      },
+      "notYet": {
+        "title": "Le stelle sono ancora deboli",
+        "text": "Choon sente una parte della canzone delle stelle. Salva tutte e tre le frasi dal Creatore di frasi come azioni: do do sol sol la la sol, poi fa fa mi mi re re do, poi sol sol fa fa mi mi re. Chiamale sotto inizio come A1 A2 B B A1 A2."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 8",
+        "2": "Pagina del diario del capitano n. 8",
+        "3": "Tesoro trovato: la Grande Melodia è di nuovo intera, e ogni isola che hai risvegliato la canta con te."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Custode della canzone delle stelle",
+          "message": "Stella dopo stella la vetta si accende, e la Grande Melodia ritorna. Lyra scrive l'ultima pagina del diario di Capitan Cadence."
+        },
+        "sandwichNamer": {
+          "label": "Nomina-panini",
+          "message": "Scoperta nascosta: Nomina-panini. Le tue frasi hanno i nomi che hai scelto tu, così la forma si legge come una ricetta."
+        },
+        "highStar": {
+          "label": "Stella alta",
+          "message": "Scoperta nascosta: Stella alta. Ora una nota brilla da un'altra ottava."
+        },
+        "starVariation": {
+          "label": "Variazione delle stelle",
+          "message": "Scoperta nascosta: Variazione delle stelle. Hai spostato tutta la canzone in un posto nuovo, come fece Mozart proprio con questa melodia."
+        },
+        "starDancer": {
+          "label": "Ballerino delle stelle",
+          "message": "Scoperta nascosta: Ballerino delle stelle. La tartaruga gira con la melodia e disegna il cielo mentre canta."
+        },
+        "secondVoice": {
+          "label": "Seconda voce",
+          "message": "Hai trovato la Moneta del tesoro segreta. Un secondo blocco inizio si unisce, e la canzone delle stelle ha un'armonia."
+        }
+      }
+    },
+    "9": {
+      "title": "Il Faro del Battito",
+      "journalTitle": "Faro del Battito",
+      "doneTitle": "La lampada batte di nuovo",
+      "learned": {
+        "1": "Pulsazione",
+        "2": "Battito",
+        "3": "Metro"
+      },
+      "story1": "Oltre la vetta il mare diventa scuro. Lì c'è un faro con la sua grande lampada ferma, perché il guardiano che contava i suoi giri se n'è andato da tanto tempo. \"Tutte le isole regolavano gli orologi su quella luce\", dice Choon. \"Dalle un battito del cuore e si sveglierà.\"",
+      "story2": "Lyra si mette una mano sul petto e sente il suo battito: uno, due, uno, due. \"Ecco di che cosa ha bisogno la lampada\", dice. \"Un battito che non si perde mai.\"",
+      "mission": "Tic e tac",
+      "mission1": "Nel tuo spazio di lavoro c'è già un blocco per sempre che gira, con dentro una nota di tamburo. Aggiungi una seconda nota con dentro un tamburo e dalle un tamburo diverso, così la lampada fa tic e tac invece di ripetere sempre lo stesso suono. Premi Suona, poi controlla il faro.",
+      "secrets": "Ingranaggi nascosti",
+      "secrets1": "Quando la lampada gira, prova un ingranaggio nuovo. Ognuno nasconde un distintivo.",
+      "help": {
+        "swingPendulum": {
+          "title": "Fai oscillare il pendolo",
+          "text": "Metti un blocco imposta direzione in ogni nota della ripetizione: una rivolta un po' a sinistra, una un po' a destra. La tartaruga oscilla come il braccio di un metronomo."
+        },
+        "changeTempo": {
+          "title": "Cambia il tempo",
+          "text": "Metti un blocco tempo generale sopra il blocco per sempre e cambia i battiti al minuto. Un numero più grande fa correre la lampada, uno più piccolo la fa riposare."
+        },
+        "setMeter": {
+          "title": "Imposta il metro",
+          "text": "Metti un blocco imposta metro sopra il blocco per sempre, per esempio 4 battiti da 1/4. Ora il programma conta i battiti in battute."
+        },
+        "colorBeat": {
+          "title": "Colora ogni battito",
+          "text": "Quando un blocco imposta metro sta contando, il blocco conteggio dei battiti ti dice su quale battito sei. Metti conteggio dei battiti dentro imposta tinta e la lampada cambia colore a ogni battito. Se i colori sembrano troppo simili, prima moltiplicalo, perché la tinta va da 0 a 100.",
+          "why": "Sentire il battito e vederlo nello stesso momento rende molto più facile sentire la differenza tra battito e ritmo."
+        }
+      },
+      "notYet": {
+        "title": "La lampada dorme ancora",
+        "text": "Choon sente un tamburo che gira e rigira, ma un metronomo ha bisogno di due suoni diversi per fare tic e tac. Aggiungi un'altra nota con un tamburo dentro il blocco per sempre e dalle un tamburo diverso, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 9",
+        "2": "Pagina del diario del capitano n. 9",
+        "3": "Indizio del tesoro: la luce tiene il tempo per tutte le isole insieme."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Guardiano del faro",
+          "message": "Tic, tac. La grande lampada gira con il tuo battito e un raggio di luce attraversa l'acqua."
+        },
+        "pendulumSwinger": {
+          "label": "Oscilla-pendolo",
+          "message": "Scoperta nascosta: Oscilla-pendolo. La tartaruga si piega a sinistra e a destra con il battito, proprio come un vero metronomo."
+        },
+        "tempoMaster": {
+          "label": "Maestro del tempo",
+          "message": "Scoperta nascosta: Maestro del tempo. La lampada può correre come un cuore che corre, o riposare come un cuore che dorme."
+        },
+        "meterMarker": {
+          "label": "Segna-metro",
+          "message": "Scoperta nascosta: Segna-metro. Lyra scrive quanti battiti e di che tipo, e la lampada comincia a contare in battute."
+        },
+        "beatPainter": {
+          "label": "Pittore del battito",
+          "message": "Scoperta nascosta: Pittore del battito. Il raggio cambia colore a ogni battito, così puoi vedere la pulsazione oltre che sentirla."
+        }
+      }
+    },
+    "10": {
+      "title": "Le Pietre Cantanti",
+      "journalTitle": "Pietre Cantanti",
+      "doneTitle": "Le pietre rispondono alla tua mano",
+      "learned": {
+        "1": "Eventi di clic",
+        "2": "Azioni",
+        "3": "Programmi interattivi"
+      },
+      "story1": "Sull'ultima riva, una fila di pietre alte sta nella sabbia. Lyra ne tocca una e non succede niente. \"Non sono rotte\", dice Choon. \"Stanno aspettando. Una pietra così canta solo quando qualcuno la tocca, e qualcuno deve dirle che cosa cantare.\"",
+      "story2": "In un vero pianoforte un tasto spinge un martelletto, il martelletto colpisce una corda, e la corda canta. Qui un clic è il martelletto, e la nota che scegli è la corda.",
+      "mission": "Due pietre, due voci",
+      "mission1": "Una pietra funziona già. La sua tartaruga, che si chiama sol, ascolta con quando clicchi la tartaruga, e l'azione abbinata suona sol. Copia i blocchi inizio, quando clicchi la tartaruga e azione per costruire un secondo tasto con il suo nome e la sua nota, premi Suona, poi clicca sulle tue pietre.",
+      "secrets": "Voci nascoste",
+      "secrets1": "Quando due pietre ti rispondono, prova una nuova idea. Ognuna nasconde un distintivo.",
+      "help": {
+        "nameKeys": {
+          "title": "Dai un nome ai tasti",
+          "text": "Metti un blocco imposta nome in cima alla pila di inizio di ogni tasto e dai a ogni tasto il suo nome, come do e re."
+        },
+        "spreadKeys": {
+          "title": "Allarga i tasti",
+          "text": "Metti un blocco imposta xy in cima alla pila di inizio di ogni tasto, con una x diversa per ogni tasto, così le pietre stanno separate lungo la sabbia."
+        },
+        "addDrum": {
+          "title": "Aggiungi un tamburo",
+          "text": "Metti un blocco tamburo dentro una nota in una delle azioni dei tasti, così quella pietra risponde con un tamburo sotto la sua nota."
+        },
+        "addAvatar": {
+          "title": "Aggiungi un avatar",
+          "text": "Metti un blocco avatar in cima alla pila di inizio di un tasto e scegli un'immagine, così ogni tasto ha una faccia tutta sua."
+        }
+      },
+      "notYet": {
+        "title": "Le pietre restano in silenzio",
+        "text": "Choon sente una pietra che risponde alla tua mano, ma un pianoforte ha bisogno di più di un tasto. Copia i blocchi per costruire un secondo tasto con la sua nota, poi premi Controlla il mio lavoro."
+      },
+      "rewards": {
+        "1": "Frammento di melodia n. 10",
+        "2": "Pagina del diario del capitano n. 10",
+        "3": "Indizio del tesoro: una pietra risponde solo alla mano che la tocca."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Cantante di pietra",
+          "message": "Tocchi la prima pietra e canta, poi la seconda risponde con una voce diversa. La riva ha di nuovo un pianoforte."
+        },
+        "keyNamer": {
+          "label": "Nomina-tasti",
+          "message": "Scoperta nascosta: Nomina-tasti. Ora ogni pietra conosce il suo nome, così Lyra può chiamarle tutte."
+        },
+        "keySpacer": {
+          "label": "Distanzia-tasti",
+          "message": "Scoperta nascosta: Distanzia-tasti. Le pietre stanno separate lungo la sabbia, così la tua mano non ne colpisce mai due insieme."
+        },
+        "drumKey": {
+          "label": "Tasto tamburo",
+          "message": "Scoperta nascosta: Tasto tamburo. Una pietra risponde con un tamburo sotto la sua nota, e la sabbia trema un po'."
+        },
+        "avatarKey": {
+          "label": "Il volto della pietra",
+          "message": "Scoperta nascosta: Il volto della pietra. Ogni tasto ha una faccia tutta sua, e la riva ti guarda."
+        }
+      }
+    }
+  }
+}

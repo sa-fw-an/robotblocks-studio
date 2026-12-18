@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Ọrụ Music Blocks",
+  "description": "Ọ na-emepe ọrụ Music Blocks chekwara (faịlụ .tb na peeji echekwara dị ka HTML) dị ka ọrụ ebe a. Ngọngọ na-enweghị ihe dabara ebe a na-anọ dị ka ngọngọ isi awọ, ka ndị fọdụrụ ka na-agba.",
+  "notOldProject": "Faịlụ ahụ abụghị ọrụ Music Blocks. Mepee faịlụ .tb, ma ọ bụ peeji Music Blocks chekwara dị ka HTML.",
+  "damaged": "Ọrụ Music Blocks ahụ emebiela: a pụghị ịgụ ngọngọ ya.",
+  "skippedOne": "Ọrụ Music Blocks a na-eji otu ngọngọ ngwa a na-enweghị. Ọ na-egosi dị ka ngọngọ isi awọ, ikpo ya na-akwụsịkwa mgbe o ruru ya: {names}.",
+  "skippedMany": "Ọrụ Music Blocks a na-eji ngọngọ {count} ngwa a na-enweghị. Ha na-egosi dị ka ngọngọ isi awọ, ikpo na-akwụsịkwa mgbe o ruru otu n'ime ha: {names}.",
+  "unknownDrums": "Music Blocks gwuru gbaa drum ya maka aha drum ọ na-amaghị, ya mere ndị a na-egwukwa gbaa drum ebe a: {names}."
+}

@@ -124,7 +124,7 @@ export function makeBlockCtx(
     runStack: runners.runStack,
     isLastBlockOf: runners.isLastBlockOf,
     pause: () => {
-      state.pauseRun();
+      state.pauseRun(place.id);
     },
     fail: (code, params) => {
       throw new BlockFailure(code, params);

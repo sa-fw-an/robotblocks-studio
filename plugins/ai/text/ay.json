@@ -1,0 +1,124 @@
+{
+  "title": "Jiskt'aña",
+  "description": "Proyectomat mä AI jiskt'am: programamax jan walt'ki ukhax mä amuyt'ayawi, juk'a arunakat lurat mä q'uchu, jan ukax luratamat mä aruskipäwi. Chikt'at servidor muni, AI chiqap wakichatampi.",
+  "tools": {
+    "ask": "Jiskt'aña",
+    "askLine": "Aka proyectot jaysawinaka"
+  },
+  "modes": {
+    "label": "Kuns Jiskt'aña luri",
+    "helper": "Yanapiri",
+    "tune": "Q'uchu luriri",
+    "reflection": "Amuyt'awi"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Mä amuyt'ayawi churita",
+      "explain": "Proyectojat qhanañchita",
+      "fix": "Askichaña"
+    },
+    "tune": {
+      "happy": "Mä kusisit q'uchu luraña"
+    }
+  },
+  "debugger": {
+    "label": "AI jan walt'aw thaqiri",
+    "help": "Jiskt'aña Yanapirjam jist'arañatak ch'iqt'am: programamat aruskipam, jan walt'ki ukhax mä amuyt'ayaw katuqam, jan ukax taqpach mä proyecto luraña jan ukax mayjt'ayaña mayim."
+  },
+  "tune-maker": {
+    "label": "AI q'uchu luriri",
+    "help": "Jiskt'aña Q'uchu lurirjam jist'arañatak ch'iqt'am: munki uka q'uchut aruskipam, juk'a arunakamp mayjt'ayam, bloquenakjam yapxatam."
+  },
+  "reflection": {
+    "label": "AI amuyt'awi",
+    "help": "Mä Amuyt'awitak Jiskt'aña jist'arañatak ch'iqt'am: mä proyecto lurasax mä yatichirimp aruskipam, ukat kuns yatiqta uka juk'achat katuqam."
+  },
+  "debug": {
+    "question": "Mä jiskt'a jiskt'am, jan ukax kuns luraña jan ukax mayjt'ayaña uk sita",
+    "example": "Kunats q'uchujax janiw waqkiti?",
+    "log": "Yanapirimp aruskipäwima",
+    "intro": "Proyectomat jiskt'ma, jan ukax kuns lurañ jan ukax mayjt'ayañ munta ukx sita.",
+    "made": "Akax mä programawa.",
+    "codeLabel": "Programa códigjama",
+    "showCode": "Código uñacht'ayaña",
+    "cantRead": "Appax aka programa janïraw liyiskaspati: {problem} Askichañap mayita.",
+    "playing": "Programax proyectomankiwa, waqaskiwa. Mä paskañax kutt'ayi.",
+    "notPlaying": "Programax proyectomankiwa, ukampis Waqachiy ch'iqt'asax janiw kunas qalltkiti. Mä paskañax kutt'ayi.",
+    "makeChange": "Aka mayjt'awi luram",
+    "makeChangeWords": "Jisa, uka mayjt'awi proyectojan luram, ampi."
+  },
+  "tune": {
+    "wish": "Kawkïr q'uchus luraña?",
+    "example": "C ukan mä kusisit q'uchu",
+    "made": "Akax q'uchumawa.",
+    "abc": "ABC qillqanan q'uchu",
+    "added": "Q'uchux Qalltaña tamanakjam yapxatatawa. Mä paskañax kutt'ayi.",
+    "noReader": "Q'uchux janiw liyiskaspati: ABC Files pluginax jiwt'atawa.",
+    "noNotes": "Q'uchux janiw yapxatañatak kunkanakanikiti. Yaqha luraña yant'am.",
+    "log": "Q'uchu luririmp aruskipäwima",
+    "intro": "Kuna k'ataqa munta uk sita, nayaw bloquenakamp lurä.",
+    "showAbc": "ABC uñacht'ayaña",
+    "play": "Q'uchu waqachaña",
+    "stop": "Sayachiy"
+  },
+  "reflect": {
+    "intro": "Kuns lurta ukat parlt'asma, ukatsti kuns yatiqta uk qhanañcht'ma.",
+    "start": "Aruskipañ qalltaña",
+    "talk": "Yatichirimp aruskipäwima",
+    "mentor": "Yatichiri",
+    "answer": "Jaysawima",
+    "sumUp": "Jichhax juk'achaña",
+    "summary": "Juk'achata",
+    "mentors": {
+      "guide": "Irpiri",
+      "music": "Música",
+      "code": "Código"
+    },
+    "floor": {
+      "0": "¿Proyectoman kawkïr chiqapas juk'amp munta?",
+      "1": "¿Juk'amp pachanïsta ukaxa, kunsa mayjt'ayasma?",
+      "2": "¿Kunsa nayraqat yant'ta?"
+    },
+    "closing": "Yuspagara irnaqäwimat parlatamata.",
+    "closingNext": "Yuspagara irnaqäwimat parlatamata. Jutir kutix akham luraña munta: {nextStep}"
+  },
+  "status": {
+    "checking": "Servidor uñakipaski…",
+    "asking": "Amuyaski…",
+    "stillWorking": "Uka lurañanwa sarantaskta. Jach'a jaysawixa mä qawqha minutonak saraspa."
+  },
+  "problems": {
+    "noAnswer": "Servidorax janiw jayskiti. Sarantaski uk uñakipam, ukat wasitat yant'am.",
+    "tooMany": "Ukax walja jiskt'anakänwa. Mä minuto suyt'am, ukat wasitat jiskt'am.",
+    "badRequest": "Jiskt'ax sinti jaya jan ukax ch'usänwa. Juk'amp jisk'a luram, ukat wasitat yant'am.",
+    "badKey": "AI janiw walit wakichatäkiti: servidoran llavepax pantjatawa. Servidor apnaqki uka jaqir jiskt'am.",
+    "modelNotFound": "AI janiw walit wakichatäkiti: servidorax jan utjki uka modelo sutichi. Servidor apnaqki uka jaqir jiskt'am.",
+    "providerBusy": "AI jichhax wali irnaqaskiwa. Mä minuto suyt'am, ukat wasitat jiskt'am.",
+    "refused": "AI janiw jiskt'a katuqkänti. Yaqha arunakamp jiskt'am.",
+    "providerDown": "AI jichhax janiw jayskiti. Qhipat wasitat yant'am.",
+    "badAnswer": "AI jaysawipax janiw liyiñjamäkänti. Wasitat yant'am.",
+    "tooLong": "AI jaysawip tukuyañkamax chiqax tukusxi. Servidor apnaqki uka jaqir mayim, nayraqat jan amuyki uka modelo ajlliñapataki, jan ukax AI_REASONING_EFFORT wakichañapataki.",
+    "noCredit": "AI cuentax creditop tukusxi, ukatwa wasitat yant'añax janiw yanapkaniti. Servidor apnaqki uka jaqir AI cuenta uñakipañap mayim.",
+    "tooManyToday": "Jichhürux walja jiskt'ta. Qharürux kutt'anim juk'amp jiskt'añataki.",
+    "allUsedToday": "Jiskt'añax jichhürux taqinitakix kunjamti atki ukham jaysxiwa. Qharürux wasitat yant'am."
+  },
+  "chat": {
+    "newChat": "Machaq aruskipäwi",
+    "send": "Apayaña",
+    "you": "Juma",
+    "ai": "AI",
+    "put": "Proyectojar uchaña",
+    "starters": "Jank'ak qalltañanaka",
+    "note": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
+    "save": "Aruskipäwi waqaychaña",
+    "showBlocks": "Aka bloquenak irnaqañ chiqan uñacht'ayaña",
+    "learnMore": "Juk'amp yatiña"
+  },
+  "put": {
+    "where": "Kawkirus sarañapa?",
+    "replace": "Tamaja turkaña",
+    "add": "Machaq tamjam yapxataña",
+    "cancel": "Jaytaña",
+    "done": "Proyectomankiwa. Paskañax kutt'ayi."
+  }
+}

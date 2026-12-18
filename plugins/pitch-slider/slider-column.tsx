@@ -1,22 +1,10 @@
 import { useRef } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { rangeOf, stepFrequency, stepsForKey } from './frequencies';
 import type { SliderRange } from './frequencies';
 import { playTone } from './slider-blocks';
 
-const COLUMN_STYLE: CSSProperties = { display: 'grid', gap: 8, justifyItems: 'center' };
-// Vertical, with the low end at the bottom; the tool window's own input look doesn't suit a slider.
-const SLIDER_STYLE: CSSProperties = {
-  writingMode: 'vertical-lr',
-  direction: 'rtl',
-  width: 44,
-  height: 200,
-  padding: 0,
-  border: 'none',
-  background: 'transparent',
-  accentColor: 'var(--ui-accent)',
-};
 // While dragging, a short tone sounds at most this often, so the sound follows the slider without piling up.
 const DRAG_TONE_MILLISECONDS = 120;
 const DRAG_TONE_BEATS = 0.25;
@@ -53,7 +41,7 @@ function FrequencySlider({ api, label, hertzText, hz, range, setHz, moveTo }: Sl
       max={range.highest}
       step="any"
       value={hz}
-      style={SLIDER_STYLE}
+      className="pitch-slider-track"
       onKeyDown={onKeyDown}
       onChange={(event) => {
         const changed = Number(event.target.value);
@@ -66,16 +54,34 @@ function FrequencySlider({ api, label, hertzText, hz, range, setHz, moveTo }: Sl
   );
 }
 
+type MoveButtonProps = { words: string; to: number; moveTo: (hz: number) => void };
+
+// A button that moves the slider to one frequency and plays it.
+function MoveButton({ words, to, moveTo }: MoveButtonProps): ReactNode {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        moveTo(to);
+      }}
+    >
+      {words}
+    </button>
+  );
+}
+
 type ColumnProps = {
   api: PluginApi;
   number: number;
   hz: number;
   startingHz: number;
+  isSounding: boolean;
   setHz: (hz: number) => void;
 };
 
 /** One slider from an octave below its starting frequency to an octave above, with Move up, Move down and Reset. */
-export function SliderColumn({ api, number, hz, startingHz, setHz }: ColumnProps): ReactNode {
+export function SliderColumn(props: ColumnProps): ReactNode {
+  const { api, number, hz, startingHz, setHz } = props;
   const range = rangeOf(startingHz);
   const moveTo = (changed: number) => {
     setHz(changed);
@@ -85,33 +91,27 @@ export function SliderColumn({ api, number, hz, startingHz, setHz }: ColumnProps
   const hertzText = api.text.find('hertz').replace('{hertz}', hz.toFixed(2));
   const sliderProps = { api, label, hertzText, hz, range, setHz, moveTo };
   return (
-    <div role="group" aria-label={label} style={COLUMN_STYLE}>
-      <span aria-hidden="true">{hertzText}</span>
-      <button
-        type="button"
-        onClick={() => {
-          moveTo(stepFrequency(hz, 1, range));
-        }}
-      >
-        {api.text.find('moveUp')}
-      </button>
+    <div
+      role="group"
+      aria-label={label}
+      className="pitch-slider-column"
+      data-sounding={props.isSounding || undefined}
+    >
+      <span aria-hidden="true" className="pitch-slider-hertz">
+        {hertzText}
+      </span>
+      <MoveButton
+        words={api.text.find('moveUp')}
+        to={stepFrequency(hz, 1, range)}
+        moveTo={moveTo}
+      />
       <FrequencySlider {...sliderProps} />
-      <button
-        type="button"
-        onClick={() => {
-          moveTo(stepFrequency(hz, -1, range));
-        }}
-      >
-        {api.text.find('moveDown')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          moveTo(startingHz);
-        }}
-      >
-        {api.text.find('reset')}
-      </button>
+      <MoveButton
+        words={api.text.find('moveDown')}
+        to={stepFrequency(hz, -1, range)}
+        moveTo={moveTo}
+      />
+      <MoveButton words={api.text.find('reset')} to={startingHz} moveTo={moveTo} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /* The stage card. Colours come only from the theme's CSS variables. */
 
-/* It starts in the top end corner of the workspace (card.css draws the panel). */
+/* It starts in the top end corner of the workspace (card.css draws the panel). Once moved, StageCard.tsx puts it
+   in its corner. */
 .rbs-stage-card {
   inset-inline-end: 1rem;
   width: min(32rem, 60%);
@@ -14,8 +15,39 @@
     (100cqh - 1rem - var(--rbs-buttons-room) - var(--rbs-touch) - 3px) * var(--rbs-stage-ratio)
   );
 
-  max-width: var(--rbs-card-widest);
+  max-width: min(60%, var(--rbs-card-widest));
   min-width: min(15rem, var(--rbs-card-widest));
+}
+
+/* In a bottom corner it also stays above the tray while the tray shows (tray.css sets the room). */
+.rbs-stage-card[data-corner^='bottom'] {
+  margin-block-end: var(--rbs-tray-room, 0px);
+}
+
+/* The resize grip sits on the side that faces the workspace, so dragging it never pushes against an edge. */
+.rbs-stage-card[data-corner$='right'] .rbs-card-resize {
+  right: auto;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.rbs-stage-card[data-corner$='left'] .rbs-card-resize {
+  right: 0;
+  left: auto;
+  cursor: nwse-resize;
+}
+
+/* The grip's lines lean into the corner it sits in. */
+.rbs-stage-card[data-corner$='right'] .rbs-card-resize::after {
+  right: auto;
+  left: 1px;
+  scale: -1 1;
+}
+
+.rbs-stage-card[data-corner$='left'] .rbs-card-resize::after {
+  right: 1px;
+  left: auto;
+  scale: none;
 }
 
 /* The body keeps the stage's aspect ratio; the piece fills it and is never stretched. */
@@ -28,10 +60,6 @@
   border-end-end-radius: calc(var(--rbs-radius-panel) - 1px);
 }
 
-.rbs-stage-body[hidden] {
-  display: none;
-}
-
 /* The theme dims the stage in Dark, so a white drawing doesn't glare. Only the screen dims: the canvas keeps the
    project's own colours, for exports and for blocks that read a colour. */
 .rbs-stage-frame {
@@ -40,7 +68,7 @@
   filter: brightness(var(--stage-brightness));
 }
 
-/* Full screen fills the page with CSS, so the run controls can float on top. */
+/* Full screen fills the page with CSS, so the run controls can float on top: Play shows only once. */
 .rbs-stage-card[data-mode='full'] {
   position: fixed;
   inset: 0;
@@ -79,4 +107,10 @@
   z-index: 16;
   transform: translateX(-50%);
   background: var(--ui-panel);
+}
+
+/* A plugin's on/off button in the header, like a wrap switch, shows on with a soft accent fill. */
+.rbs-stage-card .rbs-card-buttons .rbs-icon-button[aria-pressed='true'] {
+  background: var(--rbs-surface-selected);
+  color: var(--ui-accent);
 }

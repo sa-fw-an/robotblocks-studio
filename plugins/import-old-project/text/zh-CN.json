@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks 项目",
+  "description": "把 Music Blocks 保存的项目（.tb 文件和保存为 HTML 的网页）在这里作为项目打开。这里没有对应的积木会保留为灰色积木，其余的照样能运行。",
+  "notOldProject": "这个文件不是 Music Blocks 项目。请打开 .tb 文件，或者 Music Blocks 保存为 HTML 的网页。",
+  "damaged": "这个 Music Blocks 项目损坏了：它的积木读不出来。",
+  "skippedOne": "这个 Music Blocks 项目用了 1 个本应用没有的积木。它显示为灰色积木，积木组运行到那里会停下来：{names}。",
+  "skippedMany": "这个 Music Blocks 项目用了 {count} 个本应用没有的积木。它们显示为灰色积木，积木组运行到其中一个时会停下来：{names}。",
+  "unknownDrums": "Music Blocks 遇到不认识的鼓名时会演奏大鼓，所以这些在这里也演奏大鼓：{names}。"
+}

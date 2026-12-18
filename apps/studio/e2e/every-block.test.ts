@@ -1,28 +1,24 @@
 import { expect, test } from '@playwright/test';
 import type { CDPSession, Locator, Page } from '@playwright/test';
+import { openApp } from './app-page';
+import { inWorkspace, workspaceBlocks } from './workspace-page';
 import {
   LOGIC_PALETTES,
-  bodyOf,
   choosePalette,
   choosePaletteWithKeys,
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
   paletteBlocks,
-  pickNewValue,
-  touchDrag,
-  typedValueFor,
-  workspaceBlocks,
-} from './app-page';
-import type { Point } from './app-page';
+} from './palette-page';
+import { bodyOf, middleOf, mouseDrag, touchDrag } from './pointer-page';
+import { pickNewValue, typedValueFor } from './picker-page';
+import type { Point } from './pointer-page';
 
 const DONE_WHEN =
   'Every Logic block can be added, moved, edited and deleted by mouse, touch and keyboard alone.';
 // Each test walks all of Logic's blocks, so it takes longer than a usual test.
 const EVERY_BLOCK_TIMEOUT_MS = 240_000;
 const LONG_PRESS_MS = 650;
-const MOVE_BY = { x: 160, y: 120 };
+// Small enough that the widest block, broadcast and wait, stays left of the stage window at 1280 px.
+const MOVE_BY = { x: 60, y: 120 };
 
 /** One way of using the app: how it drags, taps and long-presses. */
 type Hand = {

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Nota oxuyucusu",
+  "description": "Layihənin çaldığı notaları LilyPond, ABC və MusicXML ixracı üçün not yazısı kimi oxuyur.",
+  "roundedPitch": "{hz} Hs {pitch} kimi yazılır, {cents} sent fərqlə.",
+  "roundedPitches": "Bəzi səslər iki düymənin arasına düşür, ona görə ən yaxın düymədə yazılır. Faylın əvvəlində onlar hər birinin neçə sent fərqləndiyi ilə sadalanır.",
+  "nothingToSave": "Bu layihə hələ səs çıxarmır, ona görə yadda saxlamağa heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenə ixrac et.",
+  "nothingPlayedYet": "Bu işləmədə hələ heç bir not çalınmayıb, ona görə saxlanacaq bir şey yoxdur.",
+  "record-notation": {
+    "label": "notu yaz",
+    "help": "Bu dəstənin buradan sonra çaldığı notları saxlama blokları üçün yazmağa başlayır. Bir dəstə yazanda, saxlama blokları yalnız yazılmış notları yazır."
+  }
+}

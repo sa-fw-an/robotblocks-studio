@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import accent from '../blocks/accent';
 import instrumentVolume from '../blocks/instrument-volume';
+import instrumentVolumeFor from '../blocks/instrument-volume-for';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import setInstrument from '../blocks/set-instrument';
@@ -9,6 +10,7 @@ import setMasterVolume from '../blocks/set-master-volume';
 import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import volume from '../blocks/volume';
+import { MUSIC_TEMPLATES } from '../templates';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -118,4 +120,43 @@ test('the volume quick picks are dynamics, ppp 10 to fff 100', () => {
   expect(setVolume.slots).toMatchObject({
     volume: { quickPicks: [10, 20, 30, 40, 50, 60, 80, 100] },
   });
+});
+
+test('instrument volume for plays that instrument at its volume inside, then puts it back', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([setInstrument, { instrument: 'sound.piano' }])],
+  });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 70 });
+
+  runBlock(instrumentVolumeFor, world, { instrument: 'sound.piano', volume: 10 });
+
+  expect(runBlock(instrumentVolume, world, { instrument: 'sound.piano' })).toBe(70);
+});
+
+test('instrument volume for changes only the notes on its instrument', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([setInstrument, { instrument: 'sound.piano' }], [pitch, { pitch: SOL_4 }]),
+      PITCH_SOL,
+    ],
+  });
+
+  runBlock(instrumentVolumeFor, world, { instrument: 'sound.piano', volume: 10 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([10, 50]);
+});
+
+test('the dynamics ppp to fff are set volume holders from 10 to 100', () => {
+  const dynamics = MUSIC_TEMPLATES.filter((template) => template.palette === 'volume');
+
+  expect(dynamics.map((template) => [template.name, template.block])).toEqual([
+    ['ppp', { name: 'music.set-volume', slots: { volume: 10 } }],
+    ['pp', { name: 'music.set-volume', slots: { volume: 20 } }],
+    ['p', { name: 'music.set-volume', slots: { volume: 30 } }],
+    ['mp', { name: 'music.set-volume', slots: { volume: 40 } }],
+    ['mf', { name: 'music.set-volume', slots: { volume: 50 } }],
+    ['f', { name: 'music.set-volume', slots: { volume: 60 } }],
+    ['ff', { name: 'music.set-volume', slots: { volume: 80 } }],
+    ['fff', { name: 'music.set-volume', slots: { volume: 100 } }],
+  ]);
 });

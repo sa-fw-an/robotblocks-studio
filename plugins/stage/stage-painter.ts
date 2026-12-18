@@ -25,6 +25,8 @@ export type StagePainter = {
   resize(width: number, height: number): void;
   /** Paints the picture as it shows at this run time. Gives back true while an animated GIF or a sprite effect shows, so the caller paints again on the next screen frame. */
   paint(runTime: number): boolean;
+  /** Paints the backdrop again, as when the theme changes the default background, and leaves the drawing as it is. */
+  repaintBackdrop(): void;
   /** True when an animated GIF or a sprite effect is on the stage: only then does the picture depend on the run time. */
   isAnimated(): boolean;
 };
@@ -99,6 +101,10 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
       paint(lastRunTime);
     },
     paint,
+    repaintBackdrop() {
+      painted.backdropCount = undefined;
+      paint(lastRunTime);
+    },
     isAnimated: () =>
       picture.effects.size > 0 ||
       [...spriteImages(picture)].some((image) => parts.findImage(image)?.animation !== undefined),

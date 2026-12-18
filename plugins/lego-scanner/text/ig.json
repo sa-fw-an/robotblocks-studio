@@ -1,1 +1,46 @@
-{}
+{
+  "title": "Nyocha LEGO",
+  "description": "Mee ka foto brik nwere agba ghọọ ndetu, nụ ha, wee debe ha dị ka edinam.",
+  "lego-scanner": {
+    "label": "nyocha lego",
+    "help": "Pịa ka imepe Nyocha LEGO. See ma ọ bụ họrọ foto brik nwere agba n'elu ndabere dị larịị: brik ọ bụla na-aghọ ndetu."
+  },
+  "choosePicture": "Họrọ foto",
+  "columns": "Kọlụm",
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "save": "Chekwaa dị ka edinam",
+  "picture": "Foto e nyochara",
+  "grid": "Ndetu",
+  "cell": "{pitch}, kọlụm {column}, {state}",
+  "on": "gbanyere",
+  "off": "gbanyụrụ",
+  "noteOn": "Ndetu gbanyere",
+  "noteOff": "Ndetu gbanyụrụ",
+  "noPicture": "Họrọ foto ma ọ bụ see foto brik n'elu ndabere dị larịị. Ị nwekwara ike ịpị grid ka itinye ndetu n'aka.",
+  "scanned": "E nyochaala foto ahụ: brik ọ bụla bụ ndetu. Pịa igbe ka idozi ya.",
+  "notAPicture": "Faịlụ ahụ abụghị foto ihe nchọgharị a nwere ike ịgụ.",
+  "cameraRefused": "Enweghị foto: ekweghị ka igwefoto rụọ ọrụ, ma ọ bụ enweghị igwefoto.",
+  "saved": "Emeela edinam Nyocha LEGO. Wepu na-eweghachi ya.",
+  "actionName": "brik",
+  "steps": {
+    "save": "Chekwaa ndetu e nyochara dị ka edinam"
+  },
+  "toolLine": "Gụọ foto brik dị ka ndetu",
+  "more": "Edinam ndị ọzọ",
+  "clear": "Kpochapụ",
+  "pickBackground": "Họrọ ndabere",
+  "backgroundPicked": "Ahọrọla ndabere. A na-enyocha foto ahụ ọzọ jiri agba ahụ dị ka ndabere.",
+  "liveCamera": "Igwefoto ndụ",
+  "capture": "Were foto",
+  "livePicture": "Foto ndụ nke igwefoto",
+  "asking": "Na-arịọ maka igwefoto…",
+  "live": "Igwefoto na-arụ ọrụ ugbu a: grid na-agụ ya ugboro abụọ kwa sekọnd. Pịa Were foto iji debe foto a.",
+  "captured": "E werela foto ahụ. Pịa otu igbe iji dozie ya.",
+  "zoom": "Mee ka ọ buo ibu ma ọ bụ nta",
+  "zoomIn": "Mee ka ọ buo ibu",
+  "zoomOut": "Mee ka ọ dị nta",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "Chekwaa dị ka faịlụ .png",
+  "downloaded": "E chekwala grid ahụ dị ka foto PNG."
+}

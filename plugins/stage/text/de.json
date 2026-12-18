@@ -1,6 +1,28 @@
 {
+  "title": "Bühne",
+  "description": "Die Zeichenfläche, ihr Hintergrund, ihre Raster und Farben.",
+  "picture": "Das Bild auf der Bühne",
+  "buttons": {
+    "grid": "Raster",
+    "clear": "Bühne leeren",
+    "clearTitle": "Bühne leeren?",
+    "clearWords": "Das löscht die Zeichnung, nimmt alles von der Bühne und blendet das Raster aus. Deine Blöcke bleiben, wie sie sind.",
+    "clearStops": "Zuerst hält das Programm an.",
+    "clearConfirm": "Leeren",
+    "cancel": "Abbrechen"
+  },
+  "palettes": {
+    "stage": "Bühne"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Die Zeichnung behalten, wenn Spielen neu startet",
+      "help": "Wenn an, zeichnet Spielen über das, was schon auf der Bühne ist, statt leer anzufangen."
+    },
     "background": {
+      "label": "Standard-Hintergrund",
+      "help": "Die Farbe der Bühne, bevor ein Block eine andere setzt.",
+      "look": "Dem Aussehen der App folgen",
       "white": "Weiß",
       "grey": "Grau",
       "black": "Schwarz",
@@ -14,8 +36,11 @@
   },
   "picker": {
     "label": "Farbe",
+    "hue": "Farbton",
     "shade": "Schattierung",
     "grey": "grau",
+    "swatch": "Die Farbe, die du gewählt hast",
+    "namedColors": "Farben mit Namen",
     "colors": {
       "red": "rot",
       "orange": "Orange",
@@ -25,39 +50,73 @@
       "purple": "lila"
     }
   },
+  "errors": {
+    "notAColor": "Das ist keine Farbe. Benutze eine Zahl für einen Farbton oder Text wie #ff0000.",
+    "noSuchGrid": "Es gibt kein Raster mit dem Namen '{grid}'."
+  },
   "set-background": {
     "label": "Hintergrund",
     "slots": {
       "color": "Farbe"
-    }
+    },
+    "help": "Füllt die Bühne hinter der Zeichnung mit einer Farbe."
   },
   "show-grid": {
+    "label": "Raster zeigen",
     "slots": {
-      "grid": "Netz"
+      "grid": "Raster"
     },
+    "help": "Zeigt ein Raster hinter der Zeichnung, damit du Dinge leichter platzieren kannst. Wähle keins, um es zu verstecken.",
     "options": {
-      "none": "keiner",
+      "none": "keins",
       "cartesian": "Kartesisch",
-      "polar": "Polar-"
+      "polar": "polar",
+      "cartesian-polar": "Kartesisch und polar"
     }
   },
   "scroll": {
-    "label": "Scrollen Sie xy",
+    "label": "scrollen",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Verschiebt die Ansicht über die Bühne um x und y, sodass du einen anderen Teil der Zeichnung siehst."
   },
   "left": {
-    "label": "linksherum"
+    "label": "links",
+    "help": "Das x des linken Rands der Bühne."
   },
   "right": {
-    "label": "rechtsherum"
+    "label": "rechts",
+    "help": "Das x des rechten Rands der Bühne."
+  },
+  "top": {
+    "label": "oben",
+    "help": "Das y des oberen Rands der Bühne."
+  },
+  "bottom": {
+    "label": "unten",
+    "help": "Das y des unteren Rands der Bühne."
   },
   "width": {
-    "label": "Breite"
+    "label": "Breite",
+    "help": "Wie breit die Bühne ist, vom linken bis zum rechten Rand."
   },
   "height": {
-    "label": "Höhe"
+    "label": "Höhe",
+    "help": "Wie hoch die Bühne ist, vom unteren bis zum oberen Rand."
+  },
+  "fixed-color": {
+    "label": "Farbe",
+    "slots": {
+      "value": "Farbe"
+    },
+    "help": "Eine Farbe. Steck sie in einen Steckplatz, der eine Farbe nimmt."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Die Bühne leeren, nach einer Rückfrage"
+    }
   }
 }

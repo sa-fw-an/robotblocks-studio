@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Esportazione ABC",
+  "description": "Salva la musica che un progetto suona come ABC, una forma breve di spartito in testo che molti siti web sanno mostrare e suonare.",
+  "label": "Spartito ABC",
+  "save-abc": {
+    "label": "salva come ABC",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Salva come file ABC la musica che questa esecuzione ha suonato finora."
+  }
+}

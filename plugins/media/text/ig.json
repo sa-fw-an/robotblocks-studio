@@ -1,6 +1,63 @@
 {
   "title": "Mgbasa ozi",
+  "description": "Foto, ederede na ụda: gosi ha n'ogbo, yikwasị mbe foto, ma kwuo okwu n'olu dara ụda.",
   "palettes": {
     "media": "Mgbasa ozi"
+  },
+  "add-file": {
+    "label": "Tinye foto, ụda ma ọ bụ faịlụ data…",
+    "step": "Tinye faịlụ",
+    "added": "Etinyela ya. Họrọ ya na ngọngọ nwere oghere faịlụ.",
+    "refused": "A pụghị itinye faịlụ ahụ. Jiri foto, ụda ma ọ bụ faịlụ JSON ma ọ bụ ederede nke 20 MB ma ọ bụ obere karịa."
+  },
+  "errors": {
+    "missingFile": "Ihe nchọgharị a enweghị faịlụ ahụ. Tinye ya ọzọ site na Tinye foto, ụda ma ọ bụ faịlụ data.",
+    "notAPicture": "Nke ahụ abụghị foto. Tinye ngọngọ foto.",
+    "noSound": "Gbanye ngwa mgbakwunye Ụda ka igwu faịlụ ụda."
+  },
+  "image": {
+    "label": "foto",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Foto etinyere n'ọrụ ahụ, maka ngọngọ gosi na ọdịdị. Mgbe a họrọghị faịlụ, ọ bụghị foto."
+  },
+  "show": {
+    "label": "gosi",
+    "slots": {
+      "size": "nha",
+      "what": "gịnị"
+    },
+    "help": "Ọ na-egosi foto ma ọ bụ ederede ebe mbe nọ. Foto sara mbara nzọụkwụ nha; ederede dị elu nzọụkwụ nha."
+  },
+  "costume": {
+    "label": "ọdịdị",
+    "slots": {
+      "size": "nha",
+      "picture": "foto"
+    },
+    "help": "Ọ na-eyikwasị mbe foto, nke sara mbara nzọụkwụ nha. Mgbe ọ na-enweghị foto, mbe ahụ na-edebe ọdịdị nke ya."
+  },
+  "clear-media": {
+    "label": "hichapụ mgbasa ozi",
+    "help": "Ọ na-ewepụ foto mbe a gosiri. Ederede e gosiri na-anọ ruo mgbe Kpochapụ."
+  },
+  "speak": {
+    "label": "kwuo",
+    "slots": {
+      "text": "ederede"
+    },
+    "help": "Ọ na-agụpụta ederede ahụ n'olu dara ụda site n'olu ihe nchọgharị."
+  },
+  "play-sound-file": {
+    "label": "gwuo faịlụ ụda",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Ọ na-egwu ụda etinyere n'ọrụ ahụ, n'oge ya na egwu."
+  },
+  "stop-sound-file": {
+    "label": "kwụsị faịlụ ụda",
+    "help": "Ọ na-akwụsị faịlụ ụda ọ bụla na-egwu ugbu a, n'agbanyeghị mbe malitere ya."
   }
 }

@@ -1,13 +1,27 @@
 {
-  "title": "Pitch-Schieberegler",
+  "title": "Tonhöhen-Schieberegler",
+  "description": "Schieb zu jeder Frequenz, hör sie dabei und behalte die Frequenzen als Noten.",
   "templates": {
-    "pitch-slider": "Pitch-Schieberegler"
+    "pitch-slider": "Tonhöhen-Schieberegler"
   },
   "pitch-slider": {
-    "label": "Pitch-Schieberegler"
+    "label": "Tonhöhen-Schieberegler",
+    "help": "Klicke, um den Tonhöhen-Schieberegler zu öffnen. Jeder Hertz-Block darin gibt einen Schieberegler von einer Oktave unter seiner Frequenz bis zu einer Oktave darüber."
   },
-  "moveUp": "Bewegen Sie sich nach oben",
-  "moveDown": "Bewegen Sie sich nach unten",
+  "save": "Als Aktion speichern",
+  "hint": "Zieh einen Schieberegler oder benutze die Pfeiltasten, um einen Halbton weiterzugehen (mit Shift eine Oktave).",
+  "slider": "Schieberegler {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Nach oben",
+  "moveDown": "Nach unten",
   "reset": "Zurücksetzen",
-  "actionName": "Schieber"
+  "actionName": "Schieberegler",
+  "steps": {
+    "save": "Die Schieberegler als Aktion speichern"
+  },
+  "toolDescription": "Schieb, um jede Tonhöhe zu finden",
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "playingStatus": "Spielt Schieberegler {number}",
+  "made": "Die Schieberegler-Aktion ist gemacht. Rückgängig nimmt sie zurück."
 }

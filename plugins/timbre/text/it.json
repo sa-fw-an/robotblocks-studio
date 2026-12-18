@@ -1,48 +1,130 @@
 {
+  "title": "Timbro",
+  "description": "Progetta il tuo strumento con un sintetizzatore, un inviluppo e dei filtri, poi suonalo con imposta strumento.",
   "timbre": {
     "label": "timbro",
     "slots": {
       "name": "nome"
-    }
+    },
+    "help": "Clicca per aprire lo strumento Timbro. I blocchi che ha dentro creano uno strumento con questo nome, per imposta strumento."
   },
   "oscillator": {
+    "label": "oscillatore",
     "slots": {
       "type": "tipo",
       "partials": "parziali"
+    },
+    "help": "Dentro un blocco timbro: lo strumento è un sintetizzatore semplice con questa onda e le sue prime parziali.",
+    "options": {
+      "sine": "sinusoide",
+      "square": "quadra",
+      "triangle": "triangolare",
+      "sawtooth": "dente di sega"
     }
   },
   "am-synth": {
     "label": "Sintetizzatore AM",
     "slots": {
       "harmonicity": "armonicità"
-    }
+    },
+    "help": "Dentro un blocco timbro: lo strumento è un modulatore di ampiezza, un'onda che cambia il volume di un'altra."
   },
   "fm-synth": {
     "label": "Sintetizzatore FM",
     "slots": {
       "modulation": "indice di modulazione"
-    }
+    },
+    "help": "Dentro un blocco timbro: lo strumento è un modulatore di frequenza, un'onda che cambia l'altezza di un'altra."
   },
   "duo-synth": {
-    "label": "duo sintetizzatore",
+    "label": "sintetizzatore duo",
     "slots": {
       "rate": "frequenza del vibrato",
       "intensity": "intensità del vibrato"
-    }
+    },
+    "help": "Dentro un blocco timbro: lo strumento è fatto di due voci insieme, con questo vibrato."
   },
   "envelope": {
+    "label": "inviluppo",
     "slots": {
       "attack": "attacco",
       "decay": "decadimento",
-      "sustain": "sostenere",
-      "release": "pubblicazione"
-    }
+      "sustain": "sostegno",
+      "release": "rilascio"
+    },
+    "help": "Dentro un blocco timbro: come ogni nota sale, scende al suo livello di sostegno e svanisce, da 0 a 100."
   },
   "filter": {
+    "label": "filtro",
     "slots": {
       "type": "tipo",
       "rolloff": "rolloff",
       "frequency": "frequenza"
+    },
+    "help": "Dentro un blocco timbro: ogni nota passa attraverso questo filtro, che toglie una parte del suo suono.",
+    "options": {
+      "highpass": "passa-alto",
+      "lowpass": "passa-basso",
+      "bandpass": "passa-banda",
+      "highshelf": "shelving alti",
+      "lowshelf": "shelving bassi",
+      "notch": "elimina-banda",
+      "allpass": "passa-tutto",
+      "peaking": "a picco"
     }
+  },
+  "partial": {
+    "label": "parziale",
+    "slots": {
+      "weight": "peso"
+    },
+    "help": "Dentro un blocco timbro: quanto è forte l'armonico successivo, da 0 a 1. La prima parziale è la nota stessa."
+  },
+  "tool": {
+    "title": "Timbro",
+    "line": "Dai forma al suono del tuo strumento",
+    "useIt": "Suonalo con imposta strumento {name}.",
+    "play": "Suona",
+    "synth": "Sintetizzatore",
+    "kinds": {
+      "oscillator": "Oscillatore",
+      "am": "Sintetizzatore AM",
+      "fm": "Sintetizzatore FM",
+      "duo": "Sintetizzatore duo"
+    },
+    "envelope": "Inviluppo",
+    "effects": "Effetti",
+    "pickEffect": "Scegli un effetto per aggiungerlo al timbro.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Distorsione"
+    },
+    "effectSettings": {
+      "rate": "velocità",
+      "depth": "profondità",
+      "intensity": "intensità",
+      "delay": "ritardo (ms)",
+      "octaves": "ottave",
+      "base": "frequenza di base",
+      "amount": "quantità di distorsione"
+    },
+    "filters": "Filtri",
+    "addFilter": "Aggiungi un filtro",
+    "partials": "Parziali",
+    "addPartial": "Aggiungi una parziale",
+    "remove": "Togli",
+    "noTimbre": "Questo progetto non ha ancora un blocco timbro.",
+    "addTimbre": "Aggiungi un blocco timbro",
+    "made": "Blocco timbro creato. Annulla lo toglie."
+  },
+  "edits": {
+    "addTimbre": "Aggiungi un blocco timbro",
+    "change": "Cambia il timbro",
+    "chooseSynth": "Scegli il sintetizzatore del timbro",
+    "add": "Aggiungi al timbro",
+    "remove": "Togli dal timbro"
   }
 }

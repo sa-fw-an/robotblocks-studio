@@ -1,6 +1,20 @@
 {
   "title": "Kamera",
+  "description": "Kameradan resim alıp sahnede gösteren bloklar. Görüntü bu cihazda kalır.",
+  "refused": "Kamera kapalı, bu yüzden kamera resimleri boş. Kullanmak için tarayıcıda kameraya izin ver.",
   "palettes": {
     "camera": "Kamera"
+  },
+  "camera": {
+    "label": "kamera",
+    "help": "Kameranın şu an gördüğünün bir resmi, göster ve avatar blokları için. Çal'a bastığında tarayıcı bir kez kamera izni ister."
+  },
+  "video": {
+    "label": "video",
+    "help": "Her çalıştığında kameradan yeni bir resim. Hareketli görüntü görmek için onu bir sonsuza kadar döngüsünde göster."
+  },
+  "stop-camera": {
+    "label": "kamerayı durdur",
+    "help": "Kamerayı bırakır, böylece ışığı söner. Durdur da bunu yapar."
   }
 }

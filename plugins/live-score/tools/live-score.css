@@ -4,16 +4,27 @@
   height: 100%;
 }
 
-.live-score-empty,
-.live-score-status {
+.live-score-empty {
   margin: 0;
 }
 
+/* Play first, then the score's own view controls, on one row that wraps in a narrow window. */
+.live-score-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.live-score-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 /* The status line keeps its height when empty, so the score doesn't jump when it speaks. */
-.live-score-status {
+.live-score .rbs-tool-status {
   min-height: 1.25em;
-  font-size: 0.75rem;
-  color: var(--ui-muted);
 }
 
 /* The score scrolls both ways inside a frame; the staff names stay in view on the left. */

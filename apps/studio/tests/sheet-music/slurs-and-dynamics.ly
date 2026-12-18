@@ -6,7 +6,6 @@
 }
 
 partOne = {
-  \clef "treble"
   \key c \major
   \time 4/4
   \tempo 4 = 90
@@ -20,7 +19,7 @@ partOne = {
 
 \score {
   <<
-    \new Staff \with { instrumentName = "Marks" } \partOne
+    \new Staff \with { instrumentName = "Marks" } { \clef "treble" \partOne }
   >>
   \layout { }
   \midi { }

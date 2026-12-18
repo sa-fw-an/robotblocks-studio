@@ -208,34 +208,10 @@
   font-size: 0.875em;
 }
 
-/* Export and Tools: one full-width button each, with the file type or the tool's icon. */
-.rbs-export-list,
-.rbs-tools-list {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 /* Without the dialog buttons' small margin, a full-width row keeps both side gutters even. */
-.rbs-dialog :is(.rbs-examples, .rbs-export-list, .rbs-tools-list) button {
+.rbs-dialog .rbs-examples button {
   min-height: 3rem;
   margin: 0;
-}
-
-.rbs-export-list .rbs-icon,
-.rbs-tools-list .rbs-icon {
-  color: var(--ui-muted);
-}
-
-.rbs-export-list button,
-.rbs-tools-list button {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  text-align: start;
 }
 
 /* About: the app's name stands out, its version is quiet, then short sections of plain words. */

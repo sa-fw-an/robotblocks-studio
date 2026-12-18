@@ -1,5 +1,7 @@
 {
   "title": "Məntiq",
+  "description": "Dövrlər, seçimlər, əməliyyatlar, dəyişənlər, yayımlar, ədədlər, bəli/xeyr və çap.",
+  "printed": "Çap olunan mətn",
   "palettes": {
     "flow": "Axın",
     "action": "Əməliyyat",
@@ -8,158 +10,543 @@
     "boolean": "Məntiqi dəyər",
     "extras": "Əlavələr"
   },
+  "templates": {
+    "switch": "seçim"
+  },
+  "errors": {
+    "reservedName": "'{name}' dəyişən adı kimi istifadə edilə bilməz. Başqasını seç.",
+    "noVariable": "'{name}' adlı dəyişən yoxdur.",
+    "variableNotNumber": "'{name}' dəyişənini dəyişmək üçün onda ədəd olmalıdır.",
+    "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "twoActions": "'{name}' adlı iki əməliyyat var.",
+    "noReturnValue": "'{name}' əməliyyatı dəyər qaytarmadı.",
+    "notInAction": "Bu yalnız əməliyyatın içində işləyir.",
+    "notInSwitch": "Bu yalnız seçimin içində işləyir.",
+    "noInput": "Bu əməliyyata {number} nömrəli giriş verilməyib.",
+    "divideByZero": "Sıfıra bölmək olmaz.",
+    "noAnswer": "Bunun cavabı yoxdur.",
+    "negativeSquareRoot": "{value} ədədinin kvadrat kökünü almaq olmaz, çünki o, sıfırdan kiçikdir.",
+    "notFromMinusOneToOne": "Bunun üçün −1-dən 1-ə qədər ədəd lazımdır, amma bu {value}-dur.",
+    "emptyRange": "Köhnə aşağı hədd və köhnə yuxarı hədd fərqli ədədlər olmalıdır.",
+    "notWhole": "Hər iki ədəd tam olmalıdır, amma onlar {left} və {right}."
+  },
+  "repeat": {
+    "label": "təkrarla",
+    "slots": {
+      "times": "dəfə"
+    },
+    "help": "İçindəki blokları dediyin qədər dəfə təkrar-təkrar işlədir."
+  },
   "forever": {
-    "label": "həmişə"
+    "label": "həmişəlik",
+    "help": "İçindəki blokları proqram dayanana qədər təkrar-təkrar işlədir."
+  },
+  "if": {
+    "label": "əgər",
+    "slots": {
+      "test": "şərt"
+    },
+    "help": "İçindəki blokları yalnız şərt bəlidirsə işlədir."
   },
   "if-else": {
+    "label": "əgər",
+    "slots": {
+      "test": "şərt"
+    },
     "mouths": {
       "then": "onda",
       "else": "əks halda"
-    }
+    },
+    "help": "Şərt bəlidirsə, 'onda' içindəki blokları işlədir. Yoxsa, 'əks halda' içindəki blokları işlədir."
+  },
+  "while": {
+    "label": "nə qədər ki",
+    "slots": {
+      "test": "şərt"
+    },
+    "help": "Şərt bəli olduqca içindəki blokları təkrar-təkrar işlədir."
+  },
+  "until": {
+    "label": "o vaxta qədər ki",
+    "slots": {
+      "test": "şərt"
+    },
+    "help": "Şərt bəli olana qədər içindəki blokları təkrar-təkrar işlədir."
+  },
+  "wait-until": {
+    "label": "gözlə, ta ki",
+    "slots": {
+      "test": "şərt"
+    },
+    "help": "Şərt bəli olana qədər gözləyir, sonra davam edir."
   },
   "switch": {
     "label": "seçim",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "İçinə 'hal' blokları qoy. Dəyəri bu dəyərlə eyni olan ilk halı işlədir."
   },
   "case": {
     "label": "hal",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "'seçim' blokunun içinə gedir. Bu dəyər seçimin dəyəri ilə eynidirsə, içindəki blokları işlədir."
   },
   "default": {
-    "label": "Standart"
+    "label": "digər hallarda",
+    "help": "'seçim' blokunun içində sonuncu blok olmalıdır. Yuxarıdakı heç bir hal uyğun gəlmədisə, içindəki blokları işlədir."
   },
   "stop": {
-    "label": "Dayandır"
+    "label": "dayandır",
+    "help": "İçində olduğu dövrdən və ya əməliyyatdan çıxır. Hər ikisindən kənarda bu dəstəni dayandırır."
   },
   "start": {
     "label": "başla",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Səsləndir düyməsini basanda içindəki bloklar işləyir."
   },
   "action": {
     "label": "əməliyyat",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Adı olan bloklar qrupu. Onu 'İcra et' və ya 'Hesabla' ilə işlət."
   },
   "do": {
-    "label": "İcra et",
+    "label": "icra et",
     "slots": {
-      "name": "Ad",
-      "inputs": "Daxil et"
-    }
+      "name": "ad",
+      "inputs": "giriş"
+    },
+    "help": "Bu adlı əməliyyatı işlədir və ona bu girişləri verir. Girişsiz, əməliyyatın içində o əməliyyatın girişlərini ötürür."
   },
   "calc": {
-    "label": "Hesabla",
+    "label": "hesabla",
     "slots": {
-      "name": "Ad",
-      "inputs": "Daxil et"
-    }
+      "name": "ad",
+      "inputs": "giriş"
+    },
+    "help": "Bu adlı əməliyyatı işlədir və onun qaytardığı dəyəri geri verir."
   },
   "input": {
-    "label": "Daxil et",
+    "label": "giriş",
     "slots": {
       "number": "ədəd"
-    }
+    },
+    "help": "Bu əməliyyata verilən girişlərdən biri: giriş 1 birincisidir."
   },
   "return": {
-    "label": "Qaytar",
+    "label": "qaytar",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "Əməliyyatı bitirir və bu dəyəri 'Hesabla' blokuna qaytarır."
   },
   "when-i-receive": {
+    "label": "qəbul edəndə",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu ad hər dəfə yayımlananda içindəki bloklar işləyir."
   },
   "broadcast": {
-    "label": "Yayımla",
+    "label": "yayımla",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır, sonra dərhal davam edir."
   },
   "broadcast-and-wait": {
+    "label": "yayımla və gözlə",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır və hamısı bitənə qədər gözləyir."
+  },
+  "listen": {
+    "label": "hadisədə",
+    "slots": {
+      "event": "hadisə",
+      "action": "icra et"
+    },
+    "help": "İndidən etibarən bu ad hər dəfə yayımlananda əməliyyatı bu dəstənin tısbağası kimi işlədir."
   },
   "set": {
+    "label": "təyin et",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad",
+      "value": "dəyəri"
+    },
+    "help": "Dəyişənə dəyər qoyur."
   },
   "get": {
     "label": "qutu",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Dəyişəndəki dəyəri geri verir."
   },
   "change-by": {
+    "label": "dəyiş",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad",
+      "by": "bu qədər"
+    },
+    "help": "Bu ədədi dəyişəndəki ədədə əlavə edir. Çıxmaq üçün mənfi ədəd istifadə et."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki ədədi toplayır. Kəsrlər dəqiq qalır. Tərəflərdən biri sözdürsə, onları birləşdirir: 'nota ' + 4 'nota 4' olur."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Sağdakı ədədi soldakından çıxır. Kəsrlər dəqiq qalır."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki ədədi vurur. Kəsrlər dəqiq qalır."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədədi sağdakına bölür. Kəsrlər dəqiq qalır."
+  },
+  "mod": {
+    "label": "qalıq",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədədi sağdakına böləndən sonra qalanı geri verir."
+  },
+  "power": {
+    "label": "qüvvət",
+    "slots": {
+      "left": "ədəd",
+      "right": "qüvvət"
+    },
+    "help": "Ədədi özünə bu qədər dəfə vurur: 2-nin 3-cü qüvvəti 8-dir."
   },
   "sqrt": {
     "label": "kvadrat kök",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Özünə vurulanda bu ədədi verən ədədi geri verir."
   },
   "abs": {
     "label": "mütləq qiymət",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Ədədi mənfi işarəsi olmadan geri verir."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Ədədi işarəsi dəyişdirilmiş halda geri verir: 5 −5 olur."
   },
   "round-down": {
-    "label": "tam ədəd",
+    "label": "aşağı yuvarlaqlaşdır",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Bu ədədə bərabər və ya ondan kiçik tam ədədi geri verir: 2.5 2 olur."
+  },
+  "round": {
+    "label": "yuvarlaqlaşdır",
+    "slots": { "value": "ədəd" },
+    "help": "Ən yaxın tam ədədi geri verir: 2.5 3 olur, 2.4 isə 2 olur."
+  },
+  "round-up": {
+    "label": "yuxarı yuvarlaqlaşdır",
+    "slots": { "value": "ədəd" },
+    "help": "Bu ədədə bərabər və ya ondan böyük tam ədədi geri verir: 2.5 3 olur."
+  },
+  "random": {
+    "label": "təsadüfi",
+    "slots": {
+      "from": "başlanğıc",
+      "to": "son"
+    },
+    "help": "Birinci ədəddən ikinciyə qədər təsadüfən seçilmiş tam ədəd geri verir."
+  },
+  "one-of": {
+    "label": "birini seç",
+    "slots": {
+      "left": "bu",
+      "right": "o"
+    },
+    "help": "İki dəyərdən təsadüfən seçilmiş birini geri verir."
+  },
+  "distance": {
+    "label": "məsafə",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "İki nöqtənin bir-birindən nə qədər uzaq olduğunu geri verir."
+  },
+  "keep-between": {
+    "label": "arasında saxla",
+    "slots": {
+      "value": "ədəd",
+      "low": "aşağı hədd",
+      "high": "yuxarı hədd"
+    },
+    "help": "Ədədi geri verir, amma heç vaxt aşağı həddən kiçik və ya yuxarı həddən böyük olmur: 0 və 10 arasında saxlanan 15 10 olur. Aşağı və yuxarı hədd istənilən sırada ola bilər."
+  },
+  "blend": {
+    "label": "qarışdır",
+    "slots": {
+      "from": "başlanğıc",
+      "to": "son",
+      "amount": "miqdar"
+    },
+    "help": "Birinci ədəddən ikinciyə doğru yolun bir hissəsində olan ədədi geri verir: miqdar 0 birincidir, 1 ikincidir, 0.5 yarı yoldur."
+  },
+  "rescale": {
+    "label": "miqyası dəyiş",
+    "slots": {
+      "value": "ədəd",
+      "from-low": "köhnə aşağı hədd",
+      "from-high": "köhnə yuxarı hədd",
+      "to-low": "yeni aşağı hədd",
+      "to-high": "yeni yuxarı hədd"
+    },
+    "help": "Ədədi bir aralıqdan başqasına keçirir: 5 0-dan 10-a qədər yolun yarısıdır, ona görə 0-dan 100-ə qədər yolun yarısı olan 50-yə çevrilir."
+  },
+  "gcd": {
+    "label": "ƏBOB",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Hər iki ədədi bölən ən böyük tam ədədi geri verir: 12 və 18-in ƏBOB-u 6-dır."
+  },
+  "lcm": {
+    "label": "ƏKOB",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Hər iki ədədə bölünən ən kiçik tam ədədi geri verir: 4 və 6-nın ƏKOB-u 12-dir."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "bucaq" },
+    "help": "Radianla bucağın sinusunu geri verir. π radian yarım dövrədir."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "bucaq" },
+    "help": "Radianla bucağın kosinusunu geri verir. π radian yarım dövrədir."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "bucaq" },
+    "help": "Radianla bucağın tangensini geri verir. π radian yarım dövrədir."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "ədəd" },
+    "help": "Sinusu bu ədəd olan bucağı radianla geri verir. Ədəd −1-dən 1-ə qədər olmalıdır."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "ədəd" },
+    "help": "Kosinusu bu ədəd olan bucağı radianla geri verir. Ədəd −1-dən 1-ə qədər olmalıdır."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "ədəd" },
+    "help": "Tangensi bu ədəd olan bucağı radianla geri verir."
+  },
+  "to-degrees": {
+    "label": "dərəcəyə",
+    "slots": { "value": "bucaq" },
+    "help": "Radianla bucağı dərəcəyə çevirir: π 180 olur."
+  },
+  "to-radians": {
+    "label": "radiana",
+    "slots": { "value": "bucaq" },
+    "help": "Dərəcə ilə bucağı radiana çevirir: 180 π olur."
+  },
+  "pi": {
+    "label": "π",
+    "help": "π ədədini geri verir, təxminən 3.14159: dairənin eni onun kənarına neçə dəfə sığır."
+  },
+  "e": {
+    "label": "e",
+    "help": "e ədədini geri verir, təxminən 2.71828."
+  },
+  "and": {
+    "label": "və",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Hər ikisi bəlidirsə, bəli."
+  },
+  "or": {
+    "label": "və ya",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Biri və ya hər ikisi bəlidirsə, bəli."
   },
   "not": {
     "label": "deyil",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "Bəlini xeyrə, xeyri bəliyə çevirir."
+  },
+  "xor": {
+    "label": "yalnız biri",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İkisindən dəqiq biri bəlidirsə, bəli."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki dəyər eynidirsə, bəli."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "İki dəyər fərqlidirsə, bəli."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədəd sağdakından kiçikdirsə, bəli."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədəd sağdakından böyükdürsə, bəli."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədəd sağdakından kiçik və ya ona bərabərdirsə, bəli."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "sol",
+      "right": "sağ"
+    },
+    "help": "Soldakı ədəd sağdakından böyük və ya ona bərabərdirsə, bəli."
   },
   "yes-no": {
+    "label": "bəli/xeyr",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "Sabit bəli və ya xeyr."
+  },
+  "number": {
+    "label": "ədəd",
+    "slots": {
+      "value": "ədəd"
+    },
+    "help": "Ədədin özü. Ədəd almaq üçün onu yuvadan dartıb çıxar."
+  },
+  "fraction": {
+    "label": "kəsr",
+    "slots": {
+      "value": "kəsr"
+    },
+    "help": "Dəqiq kəsr, məsələn, 1/4."
+  },
+  "text": {
+    "label": "mətn",
+    "slots": {
+      "value": "mətn"
+    },
+    "help": "Sözlərin özü."
+  },
+  "wait": {
+    "label": "gözlə",
+    "slots": {
+      "seconds": "saniyə"
+    },
+    "help": "Bu qədər saniyə gözləyir, sonra davam edir."
   },
   "print": {
-    "label": "Çap et",
+    "label": "çap et",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "Dəyəri vəziyyət zolağında göstərir."
   },
   "comment": {
-    "label": "Şərh",
+    "label": "şərh",
     "slots": {
       "text": "mətn"
-    }
+    },
+    "help": "Proqramını oxuyanlar üçün qeyd. İşləyəndə heç nə etmir."
+  },
+  "breakpoint": {
+    "label": "dayanma nöqtəsi",
+    "help": "Bütün proqramı burada fasiləyə verir ki, ətrafa baxa biləsən. Davam etmək üçün Davam et və ya Addım düyməsini bas."
   },
   "as-fraction": {
+    "label": "kəsr kimi",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Ədədi kəsr kimi geri verir: 0.5 1/2 olur."
   },
   "to-letter": {
-    "label": "ASCII-yə çevir",
+    "label": "hərfə çevir",
     "slots": {
       "value": "ədəd"
-    }
+    },
+    "help": "Bu nömrəli hərfi geri verir: 65 A, 97 a hərfidir."
   }
 }

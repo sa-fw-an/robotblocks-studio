@@ -1,12 +1,32 @@
 {
-  "title": "Arpeggio nisqa",
+  "title": "Arpeggio",
+  "description": "Sapa pata grillapi huk kuskan tonota marcay, ukhunpi notakunata chaynintakama waqachisqata uyariy, chaymanta ruway hina waqaychay.",
   "templates": {
-    "arpeggio": "arpeggio nisqa"
+    "arpeggio": "arpeggio"
   },
-  "play": "waqachiy",
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "columns": "patakuna"
+    },
+    "help": "Ñit’iy Arpeggio llamk’anata kichanapaq, kay hayk’a patayuq grilla. Ukhunpi sapa notaqa sapa patapi huk kutilla waqan, patapa kuskan tonokunanwan wichachisqa."
+  },
+  "play": "Waqachiy",
   "stop": "Sayachiy",
-  "clear": "pichay",
-  "moveUp": "wichay",
-  "moveDown": "uraqay",
-  "actionName": "arpeggio nisqa"
+  "save": "Ruway hina waqaychay",
+  "clear": "Pichay",
+  "moveUp": "Wichayman kuyuchiy",
+  "moveDown": "Urayman kuyuchiy",
+  "grid": "Arpeggiopa patankuna",
+  "semitones": "Kuskan tonokuna",
+  "cell": "{step} pata, {semitones} kuskan tonokuna wichayman",
+  "actionName": "arpeggio",
+  "steps": {
+    "save": "Arpeggiota ruway hina waqaychay"
+  },
+  "toolDescription": "Tinkuq kunkata huk rikch’ayman t’ikray",
+  "more": "Aswan ruwaykuna",
+  "status": "{steps} patakunamanta {marked} marcasqa",
+  "playingStatus": "{steps} patakunamanta {step} kaqta waqachichkan",
+  "made": "Arpeggio ruwayta ruwarqan. Paskayqa kutichinmi."
 }

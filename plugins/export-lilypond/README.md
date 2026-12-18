@@ -1,7 +1,8 @@
 # export-lilypond plugin
 
-Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<title>.ly`, which
-[LilyPond](https://lilypond.org) turns into printed sheet music.
+Adds "LilyPond sheet music" to the project menu's Export…. It saves `<file name>.ly`, which
+[LilyPond](https://lilypond.org) turns into printed sheet music. The file name comes from
+Settings, or else the project title.
 
 ## What the file holds
 
@@ -12,8 +13,9 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
 - Pitches between two keys are written at the nearest key. They are listed in a comment at the
   top of the file, with how many cents each is off, and a warning says to look there.
 - Octave clefs as `\clef "bass_8"` and `\clef "treble^8"`, with the notes at their sounding pitch.
-- A header with the project title, then one music block for each part of the score: clef, key,
-  time signature, then one bar per line, each ending in a `|` bar check.
+- A header with the score title, dedication, composer, copyright and footer line from
+  Settings, then one music block for each part of the score: key, time signature, then one bar
+  per line, each ending in a `|` bar check. The clef is set on the part's staff, not in its music block.
 - Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
   `r`, tuplets as `\tuplet 3/2 { … }`. A pitch of a chord tied on its own has its `~` inside the
   brackets, right after it: `<c'~ e'>4`.
@@ -23,10 +25,42 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
   where the sound changes; LilyPond has no drum names for most of them, so they share
   `hiwoodblock`.
 - A `\score` block with a staff for each part, named after its thread, and `\midi`.
+- With guitar tablature on, a tab staff under the others, with a voice for each pitch part. Drum
+  parts have no tablature.
+
+## Blocks
+
+| Palette                 | Blocks                                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Extras (`logic.extras`) | `save-lilypond` (Command): saves the music this run played so far as a LilyPond file named in its `file` slot, with the settings below. |
+
+The save block waits until the run is heard at its place, then saves the notes every thread
+played before it, through the score service's `readWhenHeard`, as the Export menu would write
+them. Once a stack runs the score's `record-notation` block, it saves only the recorded notes. It saves no volume marks, since a live run keeps no sound bookings, and it saves nothing in
+a headless run, like an export of a project that holds it.
+
+## Settings
+
+In Settings › Plugins › LilyPond export, kept in this browser. The save block uses them too,
+except the file name: it saves under the name in its `file` slot.
+
+- **Score title**: written as the title in the header, quoted safely. Empty uses the project
+  title.
+- **File name**: the name of the file the Export menu saves. A `.ly` typed at the end is left off,
+  since the file always gets one. Empty uses the project title.
+- **Author**: written as the composer in the header. Empty leaves it out.
+- **Dedication**: written above the title. Empty leaves it out.
+- **Copyright**: written at the foot of the first page. Empty leaves it out.
+- **Footer line**: the tagline at the foot of the last page. Empty uses "Made with RobotBlocks
+  Studio".
+- **Make a MIDI file too**: on by default. Off leaves out `\midi`, so LilyPond makes only the
+  printed music.
+- **Add guitar tablature**: off by default. On adds the tab staff.
 
 ## Needs
 
-- `music` and `score`: the score service reads one headless render.
+- `music` and `score`: the score service reads one headless render, or what the live run played.
+- `logic`: the save block sits in its Extras palette.
 
 ## Services it gives
 

@@ -1,15 +1,68 @@
 {
+  "title": "Amostrador",
+  "description": "Envie ou grave um som, defina a altura em que ele foi gravado e toque como instrumento com definir instrumento.",
+  "templates": {
+    "sampler": "amostrador"
+  },
   "sampler": {
-    "label": "amostrador"
+    "label": "amostrador",
+    "help": "Clique para abrir a ferramenta Amostrador, que prepara o instrumento de amostra de dentro."
   },
   "sample-instrument": {
     "label": "amostra",
     "slots": {
       "name": "nome",
       "file": "arquivo",
-      "pitch": "determinar o tom",
+      "pitch": "altura",
       "octave": "oitava",
       "cents": "cents"
-    }
+    },
+    "help": "Cria um instrumento com este nome a partir de um arquivo de som gravado nesta altura, para usar em definir instrumento."
+  },
+  "tool": {
+    "title": "Amostrador",
+    "line": "Grave um som e toque como notas",
+    "sound": "Som",
+    "pitch": "Gravado em",
+    "useIt": "Toque com definir instrumento {name}.",
+    "noFile": "Nenhum som ainda.",
+    "upload": "Enviar um som",
+    "refused": "Não dá para usar esse arquivo. Escolha um arquivo de som de até 20 MB.",
+    "playSample": "Tocar o som",
+    "playPitch": "Tocar a altura",
+    "noSampler": "Este projeto ainda não tem um bloco amostrador.",
+    "addSampler": "Adicionar um bloco amostrador",
+    "record": "Gravar",
+    "stopRecording": "Parar",
+    "recording": "Gravando… Aperte Parar para usar como amostra.",
+    "micRefused": "Não dá para usar o microfone. Permita no navegador ou envie um som.",
+    "tuner": "Afinador",
+    "tuneWhat": "Envie ou grave um som para afiná-lo.",
+    "finding": "Procurando a altura…",
+    "noPitch": "Este som não tem uma altura clara.",
+    "heard": "Parece {note} ({hz} Hz), a {cents} cents de {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Reiniciar",
+    "listen": "Afinar com o microfone",
+    "listening": "Ouvindo… Cante ou toque uma nota.",
+    "liveHeard": "Você soa como {note}, a {cents} cents de {target}.",
+    "wave": "A forma de onda do som",
+    "made": "Bloco amostrador criado. Desfazer tira de volta."
+  },
+  "edits": {
+    "addSampler": "Adicionar um bloco amostrador",
+    "change": "Mudar a amostra",
+    "chooseFile": "Escolher o som da amostra"
+  },
+  "custom-sample": {
+    "label": "amostra de arquivo de som",
+    "slots": {
+      "file": "arquivo",
+      "pitch": "altura",
+      "octave": "oitava"
+    },
+    "help": "Toca um arquivo de som como instrumento, gravado nesta altura. Encaixe em definir instrumento."
   }
 }

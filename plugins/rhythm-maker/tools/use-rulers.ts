@@ -9,6 +9,9 @@ import type { SaveWords } from '../write-blocks';
 /** The rulers now, and the rulers before each change, for the tool's own Undo. */
 type RulerState = { rulers: Ruler[]; history: Ruler[][] };
 
+/** What the last save made, as a text key, and the rulers it saved. */
+type Made = { rulers: Ruler[]; words: string };
+
 type MakeStep = (
   project: Project,
   rulers: Ruler[],
@@ -41,7 +44,6 @@ function saveRulers(
     drumAction: api.text.find('tool.drumAction'),
   };
   api.program.apply(makeStep(project, rulers, words, openedFrom));
-  api.announce('tool.saved');
 }
 
 // The window keeps the rulers shown for its tool block, so closing and opening it again brings them back.
@@ -64,14 +66,18 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   const { openedFrom } = toolWindow;
   const [setup] = useState(() => readRulers(api.program.read(), openedFrom));
   const { state, keepState } = useKeptRulers(toolWindow, setup);
+  const [made, setMade] = useState<Made | undefined>(undefined);
 
   // Unsaved work is told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const save = (makeStep: MakeStep) => {
+  const save = (makeStep: MakeStep, madeWords: string) => {
     saveRulers(api, state.rulers, openedFrom, makeStep);
     toolWindow.setUnsavedWork(false);
+    setMade({ rulers: state.rulers, words: madeWords });
   };
   return {
     rulers: state.rulers,
+    // The status line says what the last save made until the rulers change.
+    madeWords: made?.rulers === state.rulers ? made.words : undefined,
     canUndo: state.history.length > 0,
     editRuler: (index: number, change: (ruler: Ruler) => Ruler) => {
       keepState(changeRuler(state, index, change));
@@ -85,10 +91,10 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
       toolWindow.setUnsavedWork(true);
     },
     saveRhythms: () => {
-      save(makeRhythmsStep);
+      save(makeRhythmsStep, 'madeRhythms');
     },
     saveDrumMachine: () => {
-      save(makeDrumMachineStep);
+      save(makeDrumMachineStep, 'madeDrumMachine');
     },
   };
 }

@@ -1,0 +1,878 @@
+{
+  "title": "Yatichäwinaka",
+  "description": "Mä wat'a thaqäwin yatichäwinaka. Sapa yatichäwix kuns mayi uk luram, irnaqäwim uñakipam, imantat chimpunak jikxatam, ukat yatiqatanakam Thaqirin Qillqapan imam.",
+  "toolLine": "Tunka yatichäwinaka chimpunakampi, ukat Thaqirin Qillqapa",
+  "groups": {
+    "learn": "Yatiqaña"
+  },
+  "home": {
+    "title": "Yatichäwinaka"
+  },
+  "views": {
+    "lessons": "Yatichäwinaka",
+    "journal": "Thaqirin Qillqapa"
+  },
+  "list": {
+    "lesson": "Yatichäwi {number}",
+    "done": "Tukuyata",
+    "islandBadges": "Wat'a chimpunaka",
+    "badgeCount": "{total} chimpunakat {count}",
+    "continue": "Thakhi sarantaskakim"
+  },
+  "lesson": {
+    "check": "Irnaqäwij uñakipaña",
+    "back": "Taqi yatichäwinaka",
+    "next": "Jutiri yatichäwi",
+    "nextName": "Yatichäwi {number}: {title}",
+    "startOver": "Aka yatichäwi wasitat qalltaña",
+    "rewards": "Thaqäwi katuqatanaka",
+    "discoveries": "Jikxatatanaka",
+    "found": "Jikxatata",
+    "notFound": "Janïr jikxatatäkiti",
+    "why": "Kunatsa wali askixa",
+    "closeCard": "Wisq'aña",
+    "loaded": "Yatichäwin bloquenakapax irnaqañ chiqamankiwa.",
+    "needsPlugins": "Aka yatichäwix aka pluginanak naktayatäñap muni: {plugins}.",
+    "askReplace": "Aka yatichäwi jist'aräsax bloquenakapaw irnaqañ chiqaman bloquenakam lantipxani. Uk paskasmawa. Sarantañati?",
+    "replace": "Yatichäwi jist'araña",
+    "cancel": "Jan lurañati",
+    "stepLabel": "Mä yatichäwi jist'araña",
+    "more": "Juk'amp lurawinaka"
+  },
+  "result": {
+    "doneTitle": "Yatichäwi tukuyata",
+    "doneLine": "Q'ochun mä t'aqapaw kutt'ayata. Capitán Cadence chachan qillqapat mä laphiw jikxatata.",
+    "stillShining": "Yatichäwi q'ochux qhanatkaskiwa.",
+    "discovery": "Imantat jikxatata",
+    "alreadyTitle": "Jikxatatax imatäxiwa",
+    "alreadyText": "Lyrax aka chimpu mapapanx utjxiwa. Wat'a uñakipaskakim yaqha imantat jikxatañataki.",
+    "islandBadge": "Wat'a chimpu"
+  },
+  "prompt": {
+    "kicker": "Capitán chachan qillqapa",
+    "text": "Sapa thaqirix yaqhachat kunanaks uñji. Janïr sarkasax, jichhürun mä jisk'a amtäwi imam.",
+    "question": "Jichhüruxa kunas muspharayätam?",
+    "placeholder": "Nayax jikxatta…",
+    "save": "Imaña",
+    "skip": "P'itaña",
+    "saved": "Thaqirin Pankamax machaq amtäwiniwa.",
+    "skipped": "Thaqirin Pankapax mä ch'usa laphiw wakicht'ata, kunapachatix qillqañ munkta ukhataki."
+  },
+  "journal": {
+    "title": "Thaqirin Pankaja",
+    "intro": "Taqi wat'anakat amtäwinaka, kawkïrinakti sartayañatak yanapt'ta.",
+    "islandPages": "Wat'a laphinaka",
+    "myNotes": "Qillqatanakaja",
+    "noNotes": "Amuyunakam, aru uñacht'awinakam jan ukax q'ochu amuyunakam akan imam.",
+    "empty": "Pankamax suyt'askiwa",
+    "emptyText": "Mä yatichäwi tukuyam, ukat Capitán Cadence chachax nayrïr laphi churätamxa.",
+    "newNote": "Machaq qillqata",
+    "page": "Laphi {number}",
+    "noteCount": "Qillqatanaka: {count}",
+    "entryCount": "Uchatanaka: {count}",
+    "myNote": "Qillqataja",
+    "back": "Thaqirin Pankaja",
+    "titleLabel": "Suti",
+    "titlePlaceholder": "Qillqatamar mä suti churam…",
+    "firstThought": "Nayrïr amuyu",
+    "thoughtPlaceholder": "Kuntix amtañ munkta uk qillqam…",
+    "saveNote": "Qillqata imaña",
+    "untitled": "Jan sutini qillqata",
+    "blank": "Nayraqatax mä suti jan ukax mä amuyu qillqam.",
+    "noteSaved": "Qillqatamax Qillqatanakaja ukan sum imatawa.",
+    "addThought": "Yaqha amuyu yapxataña",
+    "morePlaceholder": "Akan juk'amp qillqam…",
+    "addEntry": "Uchata yapxataña",
+    "deleteNote": "Qillqata chhaqtayaña",
+    "noteDeleted": "Uka qillqatax pankamat chhaqtxiwa.",
+    "learned": "Yatiqatanakaja",
+    "addMemory": "Machaq amtäwi yapxataña",
+    "memoryPlaceholder": "Jichhürux jikxatta…",
+    "addMemoryButton": "Amtäwi yapxataña",
+    "noMemories": "Janïraw amtäwinakax utjkiti. Aka laphix wakicht'atawa, kunapachatix qillqañ munkta ukhataki.",
+    "saveEdit": "Mayjt'ayata imaña",
+    "delete": "Chhaqtayaña",
+    "edit": "Mayjt'ayaña",
+    "added": "Pankamar yapxatatawa.",
+    "updated": "Thaqirin Pankamax machaq uñacht'äwi amtxiwa.",
+    "removed": "Pankamat apaqatawa."
+  },
+  "story": {
+    "1": "Sapa sarnaqäwix mä tamaw munaraki! Lyrax jan axsarir thaqiriwa, Choon chachax kusisit q'ochu robotapawa, kawkhans imantat q'ochunak ist'iri.",
+    "2": "Taqi wat'anak mayachir Jach'a Q'ochux chhaqtawayiwa. T'aqanakapax quta taypinw willitatawa. Q'ochu jiskt'awinak amuyt'am, imantat q'ochunak jikxatam, ukat machaq amigonakamar yanapt'am q'ochu kutt'ayañataki, janïr wat'anakax wiñayatak amukt'kasina.",
+    "title": "Chhaqat Q'ochun Wat'anakapa",
+    "subtitle": "Imantat qamir yänak thaqaña",
+    "heading": "Sarnaqäwix qalltiwa",
+    "lyra": "Lyra, thaqiri",
+    "choon": "Choon, q'ochu robot"
+  },
+  "islands": {
+    "echo": {
+      "name": "Eco Wat'a",
+      "badge": "Eco Wat'a Uñjiri",
+      "message": "Wat'a chimpu: Eco Wat'a Uñjiri. Wat'ax wasitampiw q'ochu ist'xi!"
+    },
+    "reef": {
+      "name": "Armonía Geometría Arrecife",
+      "badge": "Geometría Arrecife Pusiri",
+      "message": "Wat'a chimpu: Geometría Arrecife Pusiri. Lyrax arrecifen uñnaqa-ritmo mapap liyt'xiwa!"
+    },
+    "bay": {
+      "name": "Yatiyäwi Bahía",
+      "badge": "Yatiyäwi Bahía Arsu Uñjiri",
+      "message": "Wat'a chimpu: Yatiyäwi Bahía Arsu Uñjiri. Bahían sapa tortugax jichhax jupan jawsäwipar jaysxiwa!"
+    },
+    "summit": {
+      "name": "Warawar Qhana Pata",
+      "badge": "Jach'a Q'ochu Uñjiri",
+      "message": "Wat'a chimpu: Jach'a Q'ochu Uñjiri. Taqi wat'anak mayachkän uka q'ochux wasitat phuqhatawa."
+    },
+    "lighthouse": {
+      "name": "P'ullpuqiy Faro",
+      "badge": "P'ullpuqiy Faro Uñjiri",
+      "message": "Wat'a chimpu: P'ullpuqiy Faro Uñjiri. Lamparax suma pachaparuw muyu, ukat sapa wat'aw utapar kutt'añ thak jikxatxi."
+    },
+    "stones": {
+      "name": "Q'ochuri Qalanaka",
+      "badge": "Q'ochuri Qalanak Uñjiri",
+      "message": "Wat'a chimpu: Q'ochuri Qalanak Uñjiri. Taqpach quta thiyax amparamar jaysi, ukat Jach'a Q'ochun qhipïr t'aqapax utar kutt'xiwa."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Eco Wat'an Chakapa",
+      "journalTitle": "Eco Wat'a",
+      "learned": {
+        "1": "Uñacht'äwinaka",
+        "2": "Mayampi bloquenaka"
+      },
+      "story1": "Lyra Choonampix Eco Wat'ar mantapxi. Chakax janiw utjxiti, ukampis qutax hum hum sasaw q'ochuskakiwa. Choonax qalar k'atatat mä nayra q'ochu-mapa uñacht'ayi.",
+      "story2": "\"Aka chimpunakax arunakawa,\" Choonax jisk'at arsu. \"Nayraqat ist'añäni ukhax chakar sartayañäniwa.\"",
+      "mission": "Chaka q'ochu",
+      "mission1": "Jan chinuntat A ukat B lurawinak waqachim. Arunakapax uñt'at ist'askani ukhax, qalltaña manqhar luraña bloquenak uchantam, patan q'ochu-mapar kikipt'ayañataki.",
+      "mission2": "Waqachiy ch'iqt'am. Chakax qhanatañ qalltchi ukhax, Irnaqäwij uñakipaña ch'iqt'am.",
+      "secrets": "Imantat thakinaka",
+      "secrets1": "Chakax sartkani ukhax, mä jisk'a mayjt'äwi yant'am. Wat'ax jaysaspawa.",
+      "help": {
+        "changeOctave": {
+          "title": "Octava mayjt'ayaña",
+          "text": "Sapa tono bloquex mä sutini ukat mä octavaniwa, sol 4 ukham. Mä qhawqha kunkanakan octavap mayjt'ayam: 5 ukax alayar apayi, 3 ukax aynachar apayi."
+        },
+        "useTranspose": {
+          "title": "Transposición apnaqaña",
+          "text": "Yaqhip bloquenak mä semitono transposición bloque manqhar uchantam. Manqhan sapa tonox uka qhawqha semitononakaw alayar sarxi, jan ukax jakhux 0 sipan juk'akïchi ukhax aynachar."
+        },
+        "makeLonger": {
+          "title": "Juk'amp jaya luraña",
+          "text": "Q'ochux juk'amp jayaw lurasma: qhipapar yaqha luraña bloque yapxatasa, munat lurawim mayamp waqachisa, jan ukax mä lurawi manqhar juk'amp kunkanak uchantasa janïr wasitat waqachkasa.",
+          "why": "Ukhamatwa q'ochux juk'amp pachan sarnaqi, jach'a amuyup jan mayjt'ayasa."
+        },
+        "renameChunks": {
+          "title": "Lurawinakan sutip mayjt'ayaña",
+          "text": "Mä lurawi bloquen sutip ch'iqt'am ukat machaq sut qillqam. Uka jawsir luraña bloquenakarux pachpa suti ucharaktam."
+        }
+      },
+      "notYet": {
+        "title": "Chakax ikiskakiwa",
+        "text": "Choonax mä qhawqha ecos ist'i, ukampis qala tablax A A B A suyaski. Chaka q'ochu wasitat yant'am, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #1",
+        "2": "Capitán qillqapat laphi #1",
+        "3": "Qamir yänak amuyt'äwi: Nayrïr thakix kawkhantix ecos pä kuti jayski ukan qalltaraki."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Chaka Luriri",
+          "message": "Qala tablax qhanatañ qalltxi. Q'ochux wat'a taqpachan ist'asi, ukat mä qhant'ir chakax qutat k'achat sartaraki."
+        },
+        "nameKeeper": {
+          "label": "Suti Uñjiri",
+          "message": "Imantat jikxatata: Suti Uñjiri. Lyrax q'ochu mapar pachpa thaqiri sutinak uchi."
+        },
+        "skyBuilder": {
+          "label": "Alaxpacha Luriri",
+          "message": "Imantat jikxatata: Alaxpacha Luriri. Chakax qinayanakar juk'amp alayaruw jach'ati."
+        },
+        "melodyShifter": {
+          "label": "Q'ochu Mayjt'ayiri",
+          "message": "Imantat jikxatata: Q'ochu Mayjt'ayiri. Chakax machaq llimp'impiw qhanati."
+        },
+        "treasureCoin": {
+          "label": "Imantat Qamir Qullqi",
+          "message": "Imantat Qamir Qullqi jikxatata. Capitán Cadence chachan jan qillqat mä thak jikxatta."
+        }
+      }
+    },
+    "2": {
+      "title": "Sakura Quqanakan Ecopa",
+      "journalTitle": "Sakura Quqanaka",
+      "learned": {
+        "1": "Juk'amp jaya q'ochunaka",
+        "2": "Q'ochu lurawinaka"
+      },
+      "story1": "Machaq chaka khurkatar, Lyra Choonampix amukt'at Sakura quqanak jikxatapxi. Mä ramat qillqa laphiw jalt'aski: \"Nayra panqar q'ochu q'ochum, ukat panqar laphinakaw jutir amuyt'äwi uñacht'ayani.\"",
+      "story2": "Choonax Sakura Sakura q'ochut pusi ikinti lurawinak ist'i. Mä kuti waqachim, ukat panqar thakimp sarantayam.",
+      "mission": "Panqar q'ochu",
+      "mission1": "Qalltaña manqhar lurawinakatak luraña bloquenak uchantam, patan thakix kunjam sarki ukhama. Thakix pusi kuti panqarpan, Waqachiy ch'iqt'am, ukat quqanak uñakipam.",
+      "secrets": "Imantat panqaranaka",
+      "secrets1": "Quqanakax jayskani ukhax, mä machaq mayjt'äwi yant'am. Yaqhip panqaranakax imantat chimpunak imantapxi.",
+      "help": {
+        "renameChunks": {
+          "title": "Lurawinakan sutip mayjt'ayaña",
+          "text": "Mä lurawi bloquen sutip ch'iqt'am ukat machaq sut qillqam. Uka jawsir luraña bloquenakarux pachpa suti ucharaktam."
+        },
+        "changeOctave": {
+          "title": "Panqaranak alayar apaña",
+          "text": "Sapa tono bloquex mä sutini ukat mä octavaniwa, mi 4 ukham. Mä qhawqha kunkanak yaqha octavar apam, ukat panqaranakax juk'amp alayar thuqtapxi uk ist'am."
+        },
+        "useTranspose": {
+          "title": "Transposición apnaqaña",
+          "text": "Yaqhip bloquenak mä semitono transposición bloque manqhar uchantam. Manqhan sapa tonox uka qhawqha semitononakaw alayar sarxi, jan ukax jakhux 0 sipan juk'akïchi ukhax aynachar."
+        },
+        "makeLonger": {
+          "title": "Juk'amp jaya thak luraña",
+          "text": "Thakix juk'amp jayaw lurasma: yaqha luraña bloque yapxatasa, munat Sakura lurawim mayamp waqachisa, jan ukax mä lurawi manqhar juk'amp kunkanak uchantasa janïr wasitat apnaqkasa.",
+          "why": "Jaya thakix q'ochur juk'amp pach churi panqarañapataki, uñacht'äwix mayacht'atäskakiwa."
+        }
+      },
+      "notYet": {
+        "title": "Quqanakax ikiskakiwa",
+        "text": "Choonax yaqhip panqaranak ist'i, ukampis thakix janïr tukuskiti. Qalltaña manqhan luraña bloquenakamp panqar thak arktam, pusi kuti panqarpan, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #2",
+        "2": "Capitán qillqapat laphi #2",
+        "3": "Qamir yänak amuyt'äwi: Nayra quqanakax pusi kuti q'ochuski ukhax panqaranak arktam."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura Eco",
+          "message": "Sakura quqanakax q'ochuñ qalltapxi. Panqar laphinakax thayamp muyuntasaw Capitán Cadence chachan jutir qillqa laphip uñacht'ayapxi."
+        },
+        "groveNameKeeper": {
+          "label": "Quqanak Suti Uñjiri",
+          "message": "Imantat jikxatata: Quqanak Suti Uñjiri. Lyrax Sakura mapar pachpa sutinakap yapxati."
+        },
+        "petalLifter": {
+          "label": "Panqar Alayir Apiri",
+          "message": "Imantat jikxatata: Panqar Alayir Apiri. Q'ochux makhatkipan panqaranakax juk'amp alayaruw thuqtapxi."
+        },
+        "groveShifter": {
+          "label": "Quqanak Mayjt'ayiri",
+          "message": "Imantat jikxatata: Quqanak Mayjt'ayiri. Sakura quqanakax machaq llimp'impiw qhanapxi."
+        },
+        "petalTrailCoin": {
+          "label": "Panqar Thak Qullqi",
+          "message": "Imantat Qamir Qullqi jikxatata. Jaya Sakura thakimax Capitán Cadence chachan jan arkat panqaranak uñacht'ayi."
+        }
+      }
+    },
+    "3": {
+      "title": "P'ullpuqiy P'iyan Ritmopa",
+      "journalTitle": "P'ullpuqiy P'iya",
+      "doneTitle": "P'ullpuqiy P'iya tukuyata",
+      "learned": {
+        "1": "P'ullpuqiy",
+        "2": "Ritmo luriri",
+        "3": "Imat ritmo lurawinaka"
+      },
+      "story1": "Sakura quqanak khurkatar, Lyra Choonampix mä larama p'iya manqhan k'achat t'axt'axt'añ ist'apxi. Qamir yänak mapax amukiwa, ukampis p'iya pirqanakax chuyma p'ullpuqiy ukham ch'irmt'apxi.",
+      "story2": "\"Aka amuyt'äwix janiw nayraqat q'ochükiti,\" Choonax siwa. \"P'ullpuqiywa. Nayraqatax p'ullpuqiy lurañasawa, ukhamat jutir q'ochux sartañapataki.\"",
+      "mission": "P'ullpuqiy P'iyan p'ullpuqiypa",
+      "mission1": "ritmo luriri bloque ch'iqt'am Ritmo luriri jist'arañataki. Mä sum p'ullpuqiy luram, mä qhawqha jaya ukat jisk'a ritmo mayjt'äwinak yant'am, ukat Ritmonak waqaychaña ch'iqt'am.",
+      "mission2": "Imat ritmo lurawi Lurawi paletan thaqam, qalltaña manqhar uka luraña bloque uchantam, Waqachiy ch'iqt'am, ukat p'iyan chuyma p'ullpuqiyap ist'am.",
+      "secrets": "Imantat p'ullpuqiynaka",
+      "secrets1": "P'iyax ch'irmt'añ qalltkani ukhax, mä ritmo yant'äwi luram. Aka jikxatatanakax p'ullpuqiy, jayapa ukat tarula llimp'it parli.",
+      "help": {
+        "openMaker": {
+          "title": "Ritmo luriri jist'araña",
+          "text": "Irnaqañ chiqaman ritmo luriri bloque ch'iqt'am. Manqhan sapa tarula uchaña bloquex mä regla tukuwa, uk ch'iqt'asma ukat t'aqasma."
+        },
+        "saveRhythm": {
+          "title": "Ritmonak waqaychaña",
+          "text": "Ritmo luririn p'ullpuqiy wakicht'am, ukat Ritmonak waqaychaña ch'iqt'am. Ritmom imir machaq lurawiw irnaqañ chiqan uñstani. Qalltaña manqhat jawsam, ukhamat programamax waqachañapataki.",
+          "why": "Imasax ritmo amuyumax wasitat apnaqañ uñacht'äwiruw tukuyi."
+        },
+        "changeLength": {
+          "title": "Kunka jayapa mayjt'ayaña",
+          "text": "Mä ritmo mayjt'ayam, ukhamat p'ullpuqiyax janiw taqpach pachpa jayänxiti. 1/1 lantix 1/2, 1/4 jan ukax yaqha chani yant'am, ukat wasitat ist'am.",
+          "why": "Jaya ukat jisk'a kunkanakax ritmo uñacht'äwi mayjt'ayi, p'ullpuqiyax sarantaskakiwa."
+        },
+        "swapDrum": {
+          "title": "Yaqha tarula yant'aña",
+          "text": "Mä tarula uchaña bloquen tarula menú jist'aram ukat yaqha tarula ajllim. Manqhan sapa kunkax uka tarulampiw waqani."
+        },
+        "drumMachine": {
+          "title": "Tarula máquina waqaychaña",
+          "text": "Mä ritmo yant'asax, Ritmo luririn Tarula máquina waqaychaña ch'iqt'am. Ukax tarulanak mäkiw waqachir mä lurawi luri. P'ullpuqiyax percusión uñacht'äwi ukham ist'asiñap munkasax apnaqam."
+        }
+      },
+      "notYet": {
+        "title": "P'ullpuqiy P'iyax amukiskakiwa",
+        "text": "Choonax Ritmo luririn p'ullpuqiy ist'i, ukampis qalltañax janïr imat ritmo waqachkiti. Ritmonak waqaychaña ch'iqt'am, ritmo lurawi thaqam, qalltaña manqhat jawsam, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #3",
+        "2": "Capitán qillqapat laphi #3",
+        "3": "Qamir yänak amuyt'äwi: Jutir thakix jist'arasi kunapachatix sum p'ullpuqiyax mayjt'ir ritmo apki ukhaxa."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "P'ullpuqiy P'iya Uñjiri",
+          "message": "P'iya qhananakax pachaparuw ch'irmt'apxi. Lyra Choonampix ritmo thak Capitán Cadence chachan qillqapan imapxi."
+        },
+        "beatShaper": {
+          "label": "P'ullpuqiy Wakicht'iri",
+          "message": "Imantat jikxatata: P'ullpuqiy Wakicht'iri. Kunkanakamax jayaruw jisk'aruw tukupxi ukhax p'iya p'ullpuqiyax jach'ati ukat jisk'achasi."
+        },
+        "drumTaster": {
+          "label": "Tarula Yant'iri",
+          "message": "Imantat jikxatata: Tarula Yant'iri. Machaq tarula llimp'iw p'iya pirqat ist'asi."
+        },
+        "drumMachineBuilder": {
+          "label": "Tarula Máquina Luriri",
+          "message": "Imantat jikxatata: Tarula Máquina Luriri. P'iyax phuqhat percusión uñacht'äwimpiw jaysi."
+        }
+      }
+    },
+    "4": {
+      "title": "Chuyma, Lluqt'a, T'axlli: Ritmo Luraña",
+      "journalTitle": "Janchi P'ullpuqiy Qutañ Thiya",
+      "doneTitle": "Janchi P'ullpuqiy Qutañ Thiya tukuyata",
+      "learned": {
+        "1": "Frase luriri",
+        "2": "Pä t'aqan uñnaqa",
+        "3": "Janchimp percusión"
+      },
+      "story1": "P'ullpuqiy P'iyax mä qhana qala quta thiyaruw jist'arasi. Ch'allan kimsa k'atatanakaw qhanapxi: chuyma, lluqt'a ukat t'axlli. Choonax uka uñacht'äwi hierro janchipan t'axt'i, ukat qalanakax jaysapxi.",
+      "story2": "\"Aka ritmox pä chikataniwa,\" Lyrax siwa. \"Janchi arunak pacha taypin mapt'añäni ukhax, quta thiyax jutir qamir yänak chimpu uñacht'ayaspawa.\"",
+      "mission": "Janchi p'ullpuqiy mapa",
+      "mission1": "Akax quta thiyan t'axt'ir ritmopawa. Nayraqatax Choonamp jach'at arsum, sapa cajatak mä janchi aru.",
+      "half1": "Chikata 1: Chuyma, T'axlli, Lluqt'a, T'axlli, Chuyma, T'axlli, Lluqt'a, T'axlli",
+      "half2": "Chikata 2: Chuyma, T'axlli, Lluqt'a, T'axlli, Chuyma, T'axlli, Lluqt'a, T'axlli-t'axlli",
+      "mission2": "Pä chikatax pachpakiwa qhipïr cajkama. Ukanx mä sapa t'axllix pä jank'ak t'axlliruw tuku pachpa pachana, ukhamat ritmox jutir muyuruw chiqak sarantaraki. Musicuñanakax uka jank'ak paririx pä semicorchea sapxi.",
+      "mission3": "Frase luriri jist'aram ukat sapa janchi arur pachpa tarula fila churam. Cajanak ch'iqt'am, tarulanakax uka ordenar waqapxañapataki, ukat Chikata 1 lurawjam imam. Chikata 2 pachpa kasta luram.",
+      "mission4": "Pä lurawinak qalltaña manqhat jawsam, mayampi bloque manqhar uchantam, ukat Waqachiy ch'iqt'am. Quta thiyax t'axllimpiw jaysañapa.",
+      "secrets": "Imantat janchi p'ullpuqiynaka",
+      "secrets1": "Quta thiyax t'axllimp jaysañ qalltkani ukhax, mä janchi-ritmo mayjt'äwi yant'am. Aka jikxatatanakax uñnaqa, muyunaka, aru ajlliwinaka ukat machaqat mayacht'äwit parli.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Frase luriri jist'araña",
+          "text": "Irnaqañ chiqaman frase luriri bloque ch'iqt'am. Manqhan sapa tarula bloquex mä fila tuku, ukat sapa ritmo bloquex kupit ch'iqar cajanak churi."
+        },
+        "exportHalves": {
+          "title": "Pä chikata imaña",
+          "text": "Frase luririn nayrïr chikata luram, ukat Lurawijam waqaychaña ch'iqt'am. Payïr chikata jank'ak semicorchea tukuyäwipamp luram ukat ukhamaraki imam. Pä lurawinak qalltaña manqhat jawsam.",
+          "why": "Pä chikatax jawsäwi-jaysäwi uñnaqa luri: nayrïr chikatax uñacht'äwi uchi, payïr chikatax tukuyäwi mayjt'ayi."
+        },
+        "loopGroove": {
+          "title": "Groove muyuyaña",
+          "text": "Qalltaña manqhar mayampi bloque uchantam ukat pä luraña bloquenak manqhar uchantam. Taqpach groove 2 jan ukax 4 kuti mayampi yant'am.",
+          "why": "Ritmox wasitat kutt'ani ukhax juk'amp jasakiw amuyasi."
+        },
+        "swapBodySounds": {
+          "title": "Janchi arunak turkaña",
+          "text": "Imat lurawim manqhan mä tarula bloquen tarula menú jist'aram ukat yaqha aru ajllim, mä campana jan ukax mä t'axlli ukham.",
+          "why": "Pachax pachpakiwa, ukampis ritmon llimp'ipaw mayjt'i."
+        },
+        "remixGroove": {
+          "title": "Pachpa groovem luraña",
+          "text": "Pä t'aqan ritmomax walikïchi ukhax, yaqha Frase luriri lurawi imam, jan ukax qalltaña manqhan mä lurawim mayamp jawsam.",
+          "why": "Quta thiyan mayitapat sipan uñnaqa juk'amp jach'aptayasktawa."
+        }
+      },
+      "notYet": {
+        "title": "Janchi P'ullpuqiy Qutañ Thiyax suyt'askiwa",
+        "text": "Choonax yaqhip t'axt'äwinak ist'i, ukampis quta thiyax pä Frase luriri lurawinak qalltaña manqhat jawsatäñap muni, mayampi bloquemp muyuyata. Pä chikatanak imam, pä lurawinak muyu manqhan jawsam, ukat wasitat uñakipam."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #4",
+        "2": "Capitán qillqapat laphi #4",
+        "3": "Qamir yänak amuyt'äwi: Qamir yänak punkux mä muyu manqhan pä janchi-p'ullpuqiy jaysäwinak ist'i."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Janchi P'ullpuqiy Luriri",
+          "message": "Quta thiyax pä t'aqanw t'axllimp jaysi. Lyrax janchi ritmo Capitán Cadence chachan qillqapan qillqi."
+        },
+        "twoPartMapper": {
+          "label": "Pä T'aqa Mapt'iri",
+          "message": "Imantat jikxatata: Pä T'aqa Mapt'iri. Nayrïr chikatamampi payïr chikatamampix sum jaysasipxi."
+        },
+        "loopLeader": {
+          "label": "Muyu P'iqinchiri",
+          "message": "Imantat jikxatata: Muyu P'iqinchiri. Janchi p'ullpuqiyax muyuskakiwa taqiniw groove amuyapkañkama."
+        },
+        "bodySoundDesigner": {
+          "label": "Janchi Aru Wakicht'iri",
+          "message": "Imantat jikxatata: Janchi Aru Wakicht'iri. Pachpa ritmox machaq aru llimp'impiw arsu."
+        },
+        "coveRemixer": {
+          "label": "Quta Thiya Machaqtayiri",
+          "message": "Imantat Qamir Qullqi jikxatata. Janchi p'ullpuqiy yapxat amuyumax quta thiyar machaq kastat thuqt'ayi."
+        }
+      }
+    },
+    "5": {
+      "title": "Uñnaqa Tarulanakan Arrecifepa",
+      "journalTitle": "Uñnaqa Tarula Arrecife",
+      "doneTitle": "Uñnaqa Tarula Arrecife tukuyata",
+      "learned": {
+        "1": "360 grado muyunaka",
+        "2": "Polígononaka",
+        "3": "Geometría ukat ritmo"
+      },
+      "story1": "Janchi P'ullpuqiy Qutañ Thiyax t'axllimp jayskipan, Capitán Cadence chachan mapapax kimsa qhanatir uñnaqanakaruw mayt'asi. Choonax sapa uñnaqa ritmo ukham ist'i: mä phuqhat muyu kikip p'ullpuqiynakar t'aqata.",
+      "story2": "\"Mä phuqhat muyux 360 gradowa,\" Choonax siwa. \"Muyu thiyanakar t'aqam, ukat tortugax mä uñnaqan ritmop dibujani.\"",
+      "mission": "Uñnaqa ritmo",
+      "mission1": "Jan chinuntat mayampi, nayraqata ukat kupi bloquenakax irnaqañ chiqan utjkir qalltaña bloque manqharuw uchantasiñapa. Nayraqatax cuadrado luram, ukat paletat pä yaqha qalltaña bloquenak apsum ukat yaqha pä uñnaqanak jak'apan luram.",
+      "mission2": "Sapa muyux mä phuqhat muyuwa thiyanak taypin t'aqata: 360 kimsar t'aqatax 120, pusir 90, phisqar 72. Ch'iqar muyusax pachpa uñnaqa yaqha tuqiruw dibuji, ukas jakhurakiwa.",
+      "secrets": "Imantat uñnaqa p'ullpuqiynaka",
+      "secrets1": "Kimsa uñnaqanakax uñstkani ukhax, mä juk'amp manqhan geometría yant'äwi yant'am. Sapa mayax mä chimpu imanti.",
+      "help": {
+        "divideCircle": {
+          "title": "Muyu t'aqaña",
+          "text": "Kupi bloquer ángulo qillqañat sipanx, mä ÷ bloque uchantam, ch'iqa tuqir 360 ukat kupi tuqir thiyanakan jakhupa. Bloquenakaw ángulo jakhupxi. Kuna uñnaqatakis walikiwa, ukhamat thiyanakan jakhupakiw mayjt'ayañama.",
+          "why": "Mä phuqhat muyu kikip thiyanak taypin t'aqañax mä phuqhat p'ullpuqiy kikip kunkanak taypin t'aqañjamawa."
+        },
+        "useBox": {
+          "title": "Thiyanak mä cajan imaña",
+          "text": "Mayampi bloque patar mä uchaña bloque uchantam, cajar kuna sutis munkta uk churam, ukat thiyanakan jakhup ukar uchantam. Ukxarux mayampin jakhupar mä caja bloque uchantam, ukat yaqhap ÷ bloquen kupi tuqiparu 360 manqhar. Jichhax mä sapa jakhuw taqpach uñnaqa amti.",
+          "why": "Mä cajax kunjamtix musicuñax mä t'aqa mä kuti qillqi ukat walja chiqan apnaqi ukhamawa, ukhamat mä mayjt'äwix taqi copianak mayjt'ayi."
+        },
+        "colorShape": {
+          "title": "Sapa uñnaqar llimp'iña",
+          "text": "Mä uñnaqan pilapan patapar llimp'i uchaña jan ukax llimp'in samip uchaña bloque uchantam, janïr dibujañ qalltkipana, ukat sapa uñnaqar pachpa llimp'ip churam."
+        },
+        "extraPolygon": {
+          "title": "Suxtïr uñnaqa dibujaña",
+          "text": "Mä qalltaña pila copiam ukat mayampin jakhupampi muyumpi chikaw mayjt'ayam. Suxta thiyax 60 muyu, kimsaqallqux 45, ukat paqallqutakix 360 ÷ 7 aynachar 51 ukar muyuyasma: jak'akix walikiwa. Juk'amp thiyanak yapxattaxa, uñnaqax muyur juk'amp jak'achasi.",
+          "why": "Mä phuqhat juk'amp juk'amp kikip t'aqanakar t'aqañax kunjamtix kunka chaninakax luraski ukhamarakiwa, mä phuqhat kunkat aynachkama."
+        }
+      },
+      "notYet": {
+        "title": "Uñnaqa Arrecifex janïr sum qhanatkiti",
+        "text": "Choonax arrecifen mä t'aqap uñji, ukampis kimsa uñnaqanakaw munasi: mayampi 3 kupi 120 ukamp, mayampi 4 kupi 90 ukamp, ukat mayampi 5 kupi 72 ukamp, sapa mayan mayampi manqhan nayraqata bloqueni. Qalltaña bloquenak manqhan luram, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #5",
+        "2": "Capitán qillqapat laphi #5",
+        "3": "Qamir yänak amuyt'äwi: Armonía Chuymax kikip uñnaqa p'ullpuqiynakar t'aqat muyunak ist'i."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Uñnaqa Arrecife Luriri",
+          "message": "Arrecifex triángulo, cuadrado ukat pentágono ritmonakampiw qhanati. Lyrax uñnaqa amuyt'äwi Capitán Cadence chachan qillqapan imi."
+        },
+        "circleDivider": {
+          "label": "Muyu T'aqiri",
+          "message": "Imantat jikxatata: Muyu T'aqiri. 360 gradonak t'aqta, kunjamtix mä phuqhat kunkax p'ullpuqiynakar t'aqasi ukhama."
+        },
+        "boxGeometer": {
+          "label": "Caja Geometría Yatiri",
+          "message": "Imantat jikxatata: Caja Geometría Yatiri. Mä sapa imat jakhuw jichhax uñnaqan mayampipa muyupampi irpi."
+        },
+        "reefColorist": {
+          "label": "Arrecife Llimp'iri",
+          "message": "Imantat jikxatata: Arrecife Llimp'iri. Geometría arrecifex machaq llimp'impiw qhanati."
+        },
+        "polygonExplorer": {
+          "label": "Polígono Thaqiri",
+          "message": "Imantat Qamir Qullqi jikxatata. Capitán Cadence chachan arrecifen jan chimpt'at machaq uñnaqa dibujta."
+        }
+      }
+    },
+    "6": {
+      "title": "Muyir Polirritmonakan Lagunapa",
+      "journalTitle": "Muyir Polirritmo Laguna",
+      "doneTitle": "Polirritmo Laguna tukuyata",
+      "learned": {
+        "1": "Polirritmonaka",
+        "2": "Dosillonaka ukat tresillonaka",
+        "3": "Arumpi chika pachan animación"
+      },
+      "story1": "Uñnaqa Tarula Arrecife khurkatar, Lyrax mä laguna jikxati, ukan pä umaw muyunakax chikaw thuqt'apxi. Mä muyux 2 ukan t'axt'i. Maynix 3 ukan t'axt'i. Choonax jisk'at arsu: \"Ukax mä polirritmowa: pä ritmonakaw chikaw sarnaqapxi, jikisipxi ukat jaljtapxi.\"",
+      "story2": "Capitán Cadence chachan laphipax siwa: \"P'ullpuqiynakax yaqhachat sarnaqapki ukhax, mä uñnaqaw kuyuñap uñacht'ayañapa, ukhamat nayranakamax ritmo ist'arakispa.\"",
+      "mission": "Laguna lurañ thaqäwi",
+      "mission1": "Irnaqañ chiqan pä ritmo luriri bloquenakax 2 ukat 3 ukan t'axt'xapxiwa, ukhamakiw jaytam. Taqi yaqhanakax jan chinuntatawa, mayachañawa.",
+      "item1": "uñnaqa bloque qalltaña bloque manqhar mayacham, ukhamat escenarion mä tortugax uñjañatak utjañapataki.",
+      "item2": "sapa kunkan luraña uka manqhar mayacham, pachpa qalltaña pilana. Pä bloquenakax uka pilan utjañapawa, jan ukax janiw kunas sarantkaniti.",
+      "item3": "Lurawi paletat mä lurawi bloque apsum, sutipx lurawi jaytam, ukat manqhar tortuga kuyuchir kuns uchantam. Jan chinuntat kupi ukat ÷ bloquenakax ukatakiw utji.",
+      "mission2": "Waqachiy ch'iqt'am ukat 2 p'ullpuqiy muyumpi 3 p'ullpuqiy muyumpi wasitat jikisipki uka pacha ist'am.",
+      "secrets": "Imantat muyu yant'äwinaka",
+      "secrets1": "Lagunax yapxat chimpunakaniwa, ritmo machaq kastanakan uñacht'ayir thaqirinakataki.",
+      "help": {
+        "turnMotion": {
+          "title": "Sapa kunkan muyuña",
+          "text": "Lurawim manqhar mä muyu bloque uchantam ukat kuna ángulos munkta uk churam. 360 ÷ 4 ukax tortugar pusi kunkanakan taqpach muyuyi, mä jisk'a ángulox k'achat espiral dibuji.",
+          "why": "Muyux ritmo wasitat qalltki uka pachpa pachan tukuchi ukhax, uñacht'äwin jayap uñjasma jan jakhusa."
+        },
+        "noteMotion": {
+          "title": "Kunka jayapax irpañapa",
+          "text": "Muyu bloquen jakhupar mä kunka chani bloque uchantam, ukhamat jisk'a kunkax jisk'a muyu luri ukat jaya kunkax jach'a muyu. kunka chani ukat waqat kunkanaka paypachaw walikixa.",
+          "why": "Kunka jayapax ritmon jasak ist'añawa ukat ch'amapuniw uñjañaxa, ukatwa mä kuti dibujañax askixa."
+        },
+        "pitchVoice": {
+          "title": "Mä muyur kunka churaña",
+          "text": "Mä ritmo luriri manqhan, tarula uchaña kawkhan utjki ukar mä tono bloque uchantam, jan ukax mä instrumento uchaña bloque apnaqam. Yaqha muyux tarulan jaytam, ukhamat pä ritmonakax jaljtapki uk ist'askakismawa.",
+          "why": "Mä polirritmox pä t'aqanakax yaqha kunkanïpki ukhax juk'amp jasakiw arktasi, ukatwa tarula muyunakan alay ukat aynach tarulanak chamt'apxi."
+        },
+        "extraRipple": {
+          "title": "Kimsïr muyu yapxataña",
+          "text": "Mä ritmo luriri bloque copiam ukat ritmop 2 jan ukax 3 janïr ukhamar mayjt'ayam. Pusi, phisqa, paqallqu: sapa mayax yaqha pä muyunakamp yaqha pachanw jikisi.",
+          "why": "Ritmonakax jaya pachat wasitat jikisipki ukhax, mä groovex sum sayt'ata ukat muspharkañarakiw amuyasi."
+        }
+      },
+      "notYet": {
+        "title": "Lagunax amukiskakiwa",
+        "text": "Choonax 2 p'ullpuqiy ukat 3 p'ullpuqiy muyunak ist'i, ukampis janïr kunas kuyuskiti. uñnaqa bloquempi sapa kunkan luraña bloquempix qalltaña bloque manqhar mayachatäñapawa, jan jan chinuntat jaytatäñapakiti. Mayacham, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #6",
+        "2": "Capitán qillqapat laphi #6",
+        "3": "Qamir yänak amuyt'äwi: Armonía Chuymax uñstani kunapachatix yaqha p'ullpuqiynakax chikaw sarnaqapxi pachpa thakinakap jan chhaqtayasa."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Laguna Irpiri",
+          "message": "Dosillo ukat tresillo muyunakax chikaw muyuñ qalltapxi. Lyrax lagunan kuyur ritmop Capitán Cadence chachan qillqapar yapxati."
+        },
+        "extraRippleMaker": {
+          "label": "Yapxat Muyu Luriri",
+          "message": "Imantat jikxatata: Yapxat Muyu Luriri. Lagunan 2 ukat 3 uñacht'äwipat sipan juk'amp mä ritmo muyu yapxattawa."
+        },
+        "avatarSpark": {
+          "label": "Uñnaqa Lliphipi",
+          "message": "Imantat jikxatata: Uñnaqa Lliphipi. Lagunax jichhax mä uñacht'ayirini."
+        },
+        "noteMotionMapper": {
+          "label": "Kunka Kuyu Mapt'iri",
+          "message": "Imantat jikxatata: Kunka Kuyu Mapt'iri. Animaciónamax kunka chaninak ist'i, kunjamtix Capitán Cadence chachax amuyt'aykän ukhama."
+        },
+        "singingRipple": {
+          "label": "Q'ochuri Muyu",
+          "message": "Imantat jikxatata: Q'ochuri Muyu. Kuyur ritmor tononi mä kunka yapxattawa."
+        },
+        "spinChoreographer": {
+          "label": "Muyu Thuqt'ayiri",
+          "message": "Imantat Qamir Qullqi jikxatata. Uñnaqamax ritmomp chikaw muyu, ukat lagunan muyunakapax jaljtasa kutt'asaw uñacht'ayi."
+        }
+      }
+    },
+    "7": {
+      "title": "Irpirin Arsu Muyupa",
+      "journalTitle": "Irpiri Arsu Muyu",
+      "doneTitle": "Arsu Muyu tukuyata",
+      "learned": {
+        "1": "Yatiyaña ukat ist'aña",
+        "2": "+ ukamp lurat lurawi sutinaka",
+        "3": "mod ukamp jakhuña"
+      },
+      "story1": "Muyir lagunax Lyra Choonampir Yatiyäwi Bahíaruw api. Tunka payan jisk'a tarula tortuganakaw jach'a muyun qunt'atapxi tarulanakap katusa, ukat janiw maynis kuns waqachkiti. \"Janiw p'ullpuqiy amuyapkiti,\" Choonax siwa. \"Sapa tortugaw pachpa sutip ist'añ suyt'aski.\"",
+      "story2": "Taypinx Mr. Turtle, irpirix sayt'atawa. Capitán Cadence chachan laphipax siwa: \"Mä jawsiri, walja ist'irinaka. Mä sut thayar apayam, ukat uka sutin tortugakiw jaysani.\"",
+      "tricks": "Muyutak pä yant'äwinaka",
+      "tricks1": "Arunak yapxataña. + bloquex jakhunak yapxati, ukampis arunak mayachiraksnawa: \"event\" + 5 ukax event5 ukaruw tuku.",
+      "tricks2": "Muyun jakhuña. mod bloquex jakhu ukat wasitat qallti. Mod 12 ukax 0, 1, 2 … 11 ukakiw churi, ukat 0 ukar kutt'i. Mä compásan p'ullpuqiynak jakhuñjamawa, ukampis muyux 0 ukat qallti, janiw 1 ukatkiti.",
+      "mission": "Muyu lurañ thaqäwi",
+      "mission1": "Irnaqañ chiqan pä lurawinakax tarula tortuganakankxapxiwa, ukat jak'apan jan chinuntat bloquenakax yänakamawa. Lurañamax irpirir sartayañawa.",
+      "item1": "wiñayataki bloque Mr. Turtle chachan qalltaña bloque manqhar mayacham, ukat k'umu bloque manqhar uchantam, ukhamat irpirix muyu muyuntaskakiñapataki.",
+      "item2": "Mä yatiyaña yapxatam, sutipax + bloquemp luratäñapawa, ukhamat event0, event1, event2 ukat juk'amp jawsañapataki.",
+      "item3": "mod bloque apnaqam, ukhamat jakhux 11 qhipat 0 ukar kutt'añapataki ukat irpirix jawsañatak tortuganakax janipuniw tukuskaniti.",
+      "item4": "Tortuga wakicht'aña lurawi imaskam, ukax kunapachatixa … luraña ukat xy uchaña apnaqi, ukhamat sapa tarula tortugax sutip ist'kasin muyur thuqt'añapataki.",
+      "mission2": "Waqachiy ch'iqt'am, ukat mä tarula tortuga ch'iqt'am kuna arumpis jayski uk mayjt'ayañataki.",
+      "think": "Amuyt'am",
+      "think1": "Computadoranakat anqax yatiyañax kunsa sañ muni? Khitinakas ist'apxi?",
+      "think2": "Mr. Turtle chachax kunjamas mä irpirir uñtasi, tarula waqachirinakan muyupan 1, 2, 3 jakhuski ukhama?",
+      "think3": "Kunatsa mod 12 janipuniw 12 ukar purkaspati?",
+      "think4": "Pä tortuganakax pachpa sut ist'apxaspa ukhax kunas pasaspa?",
+      "secrets": "Imantat arsunaka",
+      "secrets1": "Muyux muyuñ qalltkani ukhax, mä machaq yant'äwi yant'am. Sapa mayax mä chimpu imanti.",
+      "help": {
+        "addTurtles": {
+          "title": "Juk'amp tortuganak yapxataña",
+          "text": "Mä qalltaña bloque yapxatam ukat sutipatak mä jakhu churam, ukat tortuga wakicht'aña lurawi jawsam, ukhamat uka sut ist'añapataki. Kawkha tortuganakatix munkta ukatak mayamp luram. Pä jan ukax kimsax p'ullpuqiy saraski uk ist'añatakix walikiwa, ukat tunka payax phuqhat muyu luri.",
+          "why": "Mä tarula muyux walja waqachirinakawa, sapa mayaw mä t'aqa katu, janiw mä sapa waqachirikix taqi kunsa apnaqkiti."
+        },
+        "ringDrum": {
+          "title": "Tortugar tarulap churaña",
+          "text": "Tortuga wakicht'aña lurawi jist'aram ukat kunapachatixa … luraña bloque jak'ar mä tarula bloque uchantam, ukhamat tortugax sutip jawsatäki ukhax arsuñapataki. Sapa tortugar yaqha tarula churam, ukat muyux taqpach tarula kitaruw tuku.",
+          "why": "Muyun yaqha tarulanakaw mä fila t'axt'äwinak arkañjam ritmoru tukuyi."
+        },
+        "toggleTrick": {
+          "title": "Pä tarulanak taypin turkaña",
+          "text": "Mayjt'ayaña lurawi manqhan, mä caja 0 jan ukax 1 ukarukiw purkaspa uka sumaruw uchaña: 1 − caja, jan ukax caja + 1 mod 2. Kunjamaskpas jakhux sapa kuti tortuga ch'iqt'ataki ukhax turkasi, ukat kawkïr pä tarulanakamps tortugax jayski uk ajlli.",
+          "why": "Mä waqachirin pä arunak taypin turkasiñax kunjamtix tarula waqachirix backbeat sarantayi yaqha ampar jan munasa ukhamawa."
+        },
+        "readBox": {
+          "title": "Cajan kunas utji uk liyt'aña",
+          "text": "Kawkhantix mä jakhu mantki ukar mä caja bloque uchantam, ukat programax ukan imatanak liyt'i, jan mä sayt'at chanimpiki. Tarula, muyu, jutir jawsañ tortuga: kawkïripas mä cajat mistuspawa.",
+          "why": "Mä irpirix jakhu p'iqipan imi ukat taqpach tamaw uk liyt'i; mä cajax uka mayacht'at jakhuwa qillqata."
+        },
+        "turtleDance": {
+          "title": "Tortuganak thuqt'ayaña",
+          "text": "Tortuga wakicht'aña lurawi manqhar mä muyu bloque yapxatam, ukhamat sapa tortugax sutip jawsatäki ukhax juk'a kuyuñapataki. Kuna ángulos walikiwa, ukat 30 grado jasak nayrïr yant'äwiwa.",
+          "why": "Waqachirinakax p'ullpuqiyar kuyupxi janïr waqachkasa, ukhamatwa mä tamax jan jach'at jakhusa chikaskakixa."
+        }
+      },
+      "notYet": {
+        "title": "Muyux amukiskakiwa",
+        "text": "Choonax tortuganak uñji, ukampis janiw khitis jawskiti. Irpirix mä muyu manqhan mä k'umu, + bloquemp lurat sutini mä yatiyaña, ukat jakhu 0 ukar kutt'ayañatak mä mod bloque munaraki. Tortuga wakicht'aña lurawi kunapachatixa … luraña ukat xy uchaña bloquenakapamp imaskam."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #7",
+        "2": "Capitán qillqapat laphi #7",
+        "3": "Qamir yänak amuyt'äwi: Qhipïr punkux jist'arasi kawkhantix mä kunkaw jawsi ukat walja jaysapxi, sapa mayaw pachaparu."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Muyu Irpiri",
+          "message": "Mr. Turtle chachax mä sut jawsi, mä tarula tortugaw jaysi, ukat muyux muyuñ qalltaraki. Lyrax arsu muyu Capitán Cadence chachan qillqapar qillqi."
+        },
+        "toggleTrickster": {
+          "label": "Turkañ Yatiri",
+          "message": "Imantat jikxatata: Turkañ Yatiri. Mä jisk'a sumaw jichhax mä tarular pä arunak taypin turkayi."
+        },
+        "ringDrummer": {
+          "label": "Muyu Tarula Waqachiri",
+          "message": "Imantat jikxatata: Muyu Tarula Waqachiri. Yatiyäwi Bahíax suyt'askän uka p'ullpuqiy qhipharux ist'xiwa."
+        },
+        "turtleRingmaker": {
+          "label": "Tortuga Muyu Luriri",
+          "message": "Imantat jikxatata: Tortuga Muyu Luriri. Muyumax p'ullpuqiy taqpach muyuntañapatakix waljaw tortuganakani."
+        },
+        "boxReader": {
+          "label": "Caja Liyt'iri",
+          "message": "Imantat jikxatata: Caja Liyt'iri. Irpirix mä caja manqhar uñjaspa ukat kawkïr tarulas jawsañapa uk yatiraki."
+        },
+        "ringDancer": {
+          "label": "Muyu Thuqt'iri",
+          "message": "Imantat Qamir Qullqi jikxatata. Tarula tortuganakax jichhax janiw waqachapkiti, sutinakap jawsatäki ukhax thuqt'apxarakiwa."
+        }
+      }
+    },
+    "8": {
+      "title": "Warawar Qhana Alaxpachan Q'ochupa",
+      "journalTitle": "Warawar Qhana Alaxpacha Q'ochu",
+      "doneTitle": "Warawar alaxpacha tukuyata",
+      "learned": {
+        "1": "Tono pacha taypina",
+        "2": "Frase luriri q'ochunaka",
+        "3": "Q'ochu uñnaqa A1 A2 B B A1 A2"
+      },
+      "story1": "Arsu muyun qhipïr jawsäwipax akapachan patapan punku jist'ari. Uka khurkatar Lyra Choonampix Warawar Qhana Patar makhatapxi, kawkhantix Jach'a Q'ochux nayrïr kuti q'ochuskäna. Patan alaxpachax ch'amakawa. \"Q'ochux chhaqtkän ukhax warawaranakax amukt'apxi,\" Choonax siwa. \"Q'ochumpi kutt'ayam ukat qhanapxani.\"",
+      "story2": "Sapa warawarax pachpa alturapanwa. Alaxpachan aynach warawarax mä aynach kunkawa, alaxpachan alay warawarax mä alay kunkawa. Ch'iqat kupiru liyt'añax pachan nayraqatar liyt'añawa. Ukax tono pacha taypinawa, ukat warawaranakax warawar q'ochun nayrïr fraseparuw qillqapxi.",
+      "song": "Warawar q'ochu",
+      "song1": "Janïr lurkasax mä kuti q'ochum, ukhamat jinchunakamax kawkir saraski uk yatipxañapataki. Twinkle Twinkle q'ochux kimsa frasenakaniwa:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Sapa tonox octava 4 apnaqi, ukat Frase luririn ritmopax walikixiwa: suxta jisk'a kunkanaka ukat mä jaya, sapa frasetak chiqpach paqallqu warawaranaka.",
+      "mission": "Pata lurañ thaqäwi",
+      "mission1": "Frase luririx do, re, mi, fa, sol ukat la ukanakamp wakicht'atäxiwa. Warawaranak uchañakiw munasi.",
+      "item1": "frase luriri bloque ch'iqt'am rejilla jist'arañataki, ukat cajanak ch'iqt'am frase A1 lurañataki.",
+      "item2": "Lurawijam waqaychaña ch'iqt'am uka frase mä lurawiru tukuyañataki, ukat A2 ukat B pachpa kasta luram ukat imam.",
+      "item3": "Kimsa imat lurawinakam qalltaña manqhan luraña bloquenakamp jawsam, q'ochu ordenapar: A1 A2 B B A1 A2.",
+      "item4": "Waqachiy ch'iqt'am. Warawar q'ochjam ist'aschi ukhax, alaxpachax qhanatani.",
+      "mission2": "Choonan amtañatak yant'äwipa: mä sándwich ukhamawa. Pä A frasenakax anqan t'ant'awa, ukat B taypin manqhankiriwa.",
+      "think": "Amuyt'am",
+      "think1": "Q'ochun kawkïr t'aqapas makhati, ukat kawkïr t'aqapas wasitat saraqi?",
+      "think2": "Kunatsa B frasex taypin pä kuti waqachasi?",
+      "think3": "Mä warawarax mä fila juk'amp alayar sarxaspa ukhax, q'ochux ukan juk'amp alay jan ukax juk'amp aynach ist'asispati?",
+      "secrets": "Imantat warawar qhananaka",
+      "secrets1": "Alaxpachax qhanatkani ukhax, mä machaq amuyu yant'am. Sapa mayax mä chimpu imanti.",
+      "help": {
+        "renameChunks": {
+          "title": "Kimsa frasenakar sutichaña",
+          "text": "Frase luririx imat frasenakamar action, action1 ukat action2 sasaw sutichi. Mä suti ch'iqt'am ukat kuntix munkta uk patapar qillqam, ukat luraña bloquenakarux pachpa suti uchaña. A1, A2 ukat B q'ochun uñnaqap sum liyt'ayi, ukampis Twinkle ukat Sparkle ukhamarakiw walikixa.",
+          "why": "Musicuñanakax t'aqanak letranakamp sutichapxi aka layku: letranakax uñnaqa mäkiw uñacht'ayi."
+        },
+        "changeOctave": {
+          "title": "Mä warawar alayar apayaña",
+          "text": "Sapa tono bloquex mä suti ukat mä octava apiwa, ukat aka q'ochux 4 taqpachan apnaqi. Maynir yaqha jakhur mayjt'ayam: 5 ukax uka kunka alayar apayi, 3 ukax aynachar apayi. Mä frasen qhipïr kunkapan yant'am ukat frasex kawkir purki uk ist'am.",
+          "why": "Pachpa kunka suti yaqha octavanx pachpa warawarawa juk'amp jayat uñjata: juk'amp alaya, ukampis pachpa kunkaskakiwa."
+        },
+        "useTranspose": {
+          "title": "Taqpach q'ochu kuyuña",
+          "text": "Qalltaña manqhan luraña bloquenak mä semitono transposición bloque manqhar uchantam. Sapa kunkax uka qhawqha semitononakaw sari, ukat q'ochux uñnaqap imaskakiwa."
+        },
+        "starDance": {
+          "title": "Q'ochuskipan dibujaña",
+          "text": "Mä frase lurawim manqhar mä muyu bloque uchantam, ukhamat tortugax sapa frasen kuyuñapataki, ukat manqhapar mä nayraqata bloque yapxatam. Kuna ángulos kuns dibuji, ukat sapa frasex escenarion pachpa uñnaqap jaytawayi.",
+          "why": "Frasenak jak'ana dibujatanak uñjasax A1 ukat A2 pachpa uñnaqaniwa yaqha kunkanakat qalltasa uk uñacht'ayi."
+        },
+        "harmonize": {
+          "title": "Payïr kunka yapxataña",
+          "text": "Payïr qalltaña bloque yapxatam ukat pachpa frase lurawinak manqhapan jawsam, ukhamat Waqachiy ch'iqt'kasax pä tortuganakaw chikaw q'ochupxani. Payïr pila muyuntasin mä transposición bloque uchantam, ukat kunkanakax armoníaruw jaljtapxani.",
+          "why": "Pä kunkanakax mä q'ochu mä sayt'at jaya taypin q'ochupki ukax armonía nayra kastapawa."
+        }
+      },
+      "notYet": {
+        "title": "Warawaranakax ch'amakaskakiwa",
+        "text": "Choonax warawar q'ochun mä t'aqap ist'i. Frase luririt kimsa frasenak lurawinakjam imam: do do sol sol la la sol, ukat fa fa mi mi re re do, ukat sol sol fa fa mi mi re. Qalltaña manqhan A1 A2 B B A1 A2 ukham jawsam."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #8",
+        "2": "Capitán qillqapat laphi #8",
+        "3": "Qamir yänak jikxatata: Jach'a Q'ochux wasitat phuqhatawa, ukat sartayat sapa wat'aw wasitat q'ochupxi."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Warawar Q'ochu Uñjiri",
+          "message": "Warawar warawaraw patax qhanati, ukat Jach'a Q'ochux kutt'xiwa. Lyrax Capitán Cadence chachan qillqapan qhipïr laphip qillqi."
+        },
+        "sandwichNamer": {
+          "label": "Sándwich Sutichiri",
+          "message": "Imantat jikxatata: Sándwich Sutichiri. Frasenakamax juma ajllit sutinakaniwa, ukhamat uñnaqax mä receta ukham liyt'asi."
+        },
+        "highStar": {
+          "label": "Alay Warawara",
+          "message": "Imantat jikxatata: Alay Warawara. Mä kunkax jichhax yaqha octavat qhanati."
+        },
+        "starVariation": {
+          "label": "Warawar Mayjt'awi",
+          "message": "Imantat jikxatata: Warawar Mayjt'awi. Taqpach q'ochu machaq chiqar kuyuyta, kunjamtix Mozart chachax aka pachpa q'ochump luräna ukhama."
+        },
+        "starDancer": {
+          "label": "Warawar Thuqt'iri",
+          "message": "Imantat jikxatata: Warawar Thuqt'iri. Tortugax q'ochump chikaw muyu ukat q'ochuskipan alaxpacha dibuji."
+        },
+        "secondVoice": {
+          "label": "Payïr Kunka",
+          "message": "Imantat Qamir Qullqi jikxatata. Payïr qalltaña bloquew mayachasi, ukat warawar q'ochux armoníaniwa."
+        }
+      }
+    },
+    "9": {
+      "title": "P'ullpuqiyan Faropa",
+      "journalTitle": "P'ullpuqiy Faro",
+      "doneTitle": "Lamparax wasitat p'ullpuqiyi",
+      "learned": {
+        "1": "Pulso",
+        "2": "P'ullpuqiy",
+        "3": "Compás"
+      },
+      "story1": "Pata khurkatarux qutax ch'amakaruw tuku. Ukan mä farow sayt'ata, jach'a lamparapax amukiwa, muyunakap jakhir uñjirix jayaw saraqawayi. \"Sapa wat'aw relojnakap uka qhanamp wakicht'äna,\" Choonax siwa. \"Mä chuyma p'ullpuqiy churam ukat sartani.\"",
+      "story2": "Lyrax amparap chuymapar uchi ukat pachpa pulsop amuyi: maya, paya, maya, paya. \"Ukwa lamparax munaraki,\" siwa. \"Mä p'ullpuqiy janipuniw jalaqtkiti.\"",
+      "mission": "Tic ukat tac",
+      "mission1": "Irnaqañ chiqan mä wiñayataki bloquew muyuskixa, manqhapan mä tarula kunkani. Manqhapan tarulani payïr kunka yapxatam ukat yaqha tarula churam, ukhamat lamparax tic tac sañapataki jan pachpak wasitat lurañapataki. Waqachiy ch'iqt'am, ukat faro uñakipam.",
+      "secrets": "Imantat engranajenaka",
+      "secrets1": "Lamparax muyuskani ukhax, mä machaq engranaje yant'am. Sapa mayax mä chimpu imanti.",
+      "help": {
+        "swingPendulum": {
+          "title": "Péndulo thuqt'ayaña",
+          "text": "Muyun sapa kunkapar mä uñtawi uchaña bloque uchantam: maynix juk'a ch'iqar uñtata, maynix juk'a kupir. Tortugax mä metrónomon amparapjamaw thuqt'i."
+        },
+        "changeTempo": {
+          "title": "Tempo mayjt'ayaña",
+          "text": "wiñayataki bloque patar mä jach'a tempo bloque uchantam ukat mä minuton p'ullpuqiynak mayjt'ayam. Jach'a jakhux lamparar jalayi, jisk'a jakhux samarayi."
+        },
+        "setMeter": {
+          "title": "Compás uchaña",
+          "text": "wiñayataki bloque patar mä compás kasta uchaña bloque uchantam, 1/4 ukan 4 p'ullpuqiynaka ukham. Jichhax programax p'ullpuqiynak compásanakan jakhu."
+        },
+        "colorBeat": {
+          "title": "Sapa p'ullpuqiy llimp'iña",
+          "text": "Mä compás kasta uchaña bloquex jakhuskani ukhax, p'ullpuqiy jakhu bloquex kawkïr p'ullpuqiyankta uk churi. p'ullpuqiy jakhu llimp'in samip uchaña manqhar uchantam ukat lamparax sapa p'ullpuqiyan llimp'ip mayjt'ayi. Llimp'inakax sinti kikipjam uñjaschi ukhax nayraqat multiplicam, llimp'in samipax 0 ukat 100 kama saraski layku.",
+          "why": "P'ullpuqiy ist'añax uñjañampi pachpa pachan p'ullpuqiympi ritmompi mayjt'äwip juk'amp jasak amuyayi."
+        }
+      },
+      "notYet": {
+        "title": "Lamparax ikiskakiwa",
+        "text": "Choonax mä sapa tarulaw muyu muyunti uk ist'i, ukampis mä metrónomox pä yaqha arunak munaraki tic tac sañapataki. wiñayataki bloque manqhar tarulani yaqha kunka yapxatam ukat yaqha tarula churam, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #9",
+        "2": "Capitán qillqapat laphi #9",
+        "3": "Qamir yänak amuyt'äwi: Qhanax taqi wat'anakatakiw chikaw pacha uñji."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Faro Uñjiri",
+          "message": "Tic, tac. Jach'a lamparax p'ullpuqiymamp muyu ukat mä qhanaw uma patxar thalaraki."
+        },
+        "pendulumSwinger": {
+          "label": "Péndulo Thuqt'ayiri",
+          "message": "Imantat jikxatata: Péndulo Thuqt'ayiri. Tortugax p'ullpuqiymp ch'iqar kupir k'umt'i, chiqpach metrónomo ukhama."
+        },
+        "tempoMaster": {
+          "label": "Tempo Yatiri",
+          "message": "Imantat jikxatata: Tempo Yatiri. Lamparax t'ijtir chuymjamaw jalaspa jan ukax ikir chuymjamaw samaraspa."
+        },
+        "meterMarker": {
+          "label": "Compás Chimpt'iri",
+          "message": "Imantat jikxatata: Compás Chimpt'iri. Lyrax qhawqha p'ullpuqiynakas ukat kuna kastas uk qillqi, ukat lamparax compásanakan jakhuñ qalltaraki."
+        },
+        "beatPainter": {
+          "label": "P'ullpuqiy Llimp'iri",
+          "message": "Imantat jikxatata: P'ullpuqiy Llimp'iri. Qhanax sapa p'ullpuqiyan llimp'ip mayjt'ayi, ukhamat pulso uñjasmawa ukhamarak ist'asmawa."
+        }
+      }
+    },
+    "10": {
+      "title": "Uka Q'ochuri Qalanaka",
+      "journalTitle": "Q'ochuri Qalanaka",
+      "doneTitle": "Qalanakax amparamar jaysapxi",
+      "learned": {
+        "1": "Ch'iqt'añ lurawinaka",
+        "2": "Lurawinaka",
+        "3": "Jaysir programanaka"
+      },
+      "story1": "Qhipïr quta thiyan, mä fila jach'a qalanakaw ch'allan sayt'ata. Lyrax maynir t'axt'i ukat janiw kunas pasaskiti. \"Janiw p'akjatäkiti,\" Choonax siwa. \"Suyt'askiwa. Akham qalax khitis llamkt'ki ukhakiw q'ochu, ukat maynix kuns q'ochuñapa uk yatiyañapawa.\"",
+      "story2": "Chiqpach pianonx mä teclax mä martillo ch'iqt'i, martillox mä cuerda jawq'i, ukat cuerdax q'ochu. Akanx mä ch'iqt'äwix martillowa, ukat ajllit kunkamax cuerdawa.",
+      "mission": "Pä qalanaka, pä kunkanaka",
+      "mission1": "Mä qalax walikixiwa. Tortugapax, sol sutini, tortuga ch'iqt'ki ukhaxa ukamp ist'i, ukat kikip lurawix sol waqachi. qalltaña, tortuga ch'iqt'ki ukhaxa ukat lurawi bloquenak copiam payïr tecla lurañataki pachpa sutipampi pachpa kunkapampi, Waqachiy ch'iqt'am, ukat qalanakam ch'iqt'am.",
+      "secrets": "Imantat kunkanaka",
+      "secrets1": "Pä qalanakax jaysapxätamxa ukhax, mä machaq amuyu yant'am. Sapa mayax mä chimpu imanti.",
+      "help": {
+        "nameKeys": {
+          "title": "Teclanakar sutichaña",
+          "text": "Sapa teclan qalltaña pilapan patapar mä suti uchaña bloque uchantam ukat sapa teclar pachpa sutip churam, do ukat re ukham."
+        },
+        "spreadKeys": {
+          "title": "Teclanak jaljtayaña",
+          "text": "Sapa teclan qalltaña pilapan patapar mä xy uchaña bloque uchantam, sapa teclatak yaqha x ukampi, ukhamat qalanakax ch'allan jaljtat sayt'apxañapataki."
+        },
+        "addDrum": {
+          "title": "Mä tarula yapxataña",
+          "text": "Mä tecla lurawin mä kunka manqhar mä tarula bloque uchantam, ukhamat uka qalax kunkap manqhan tarulamp jaysañapataki."
+        },
+        "addAvatar": {
+          "title": "Mä uñnaqa yapxataña",
+          "text": "Mä teclan qalltaña pilapan patapar mä uñnaqa bloque uchantam ukat mä dibujo ajllim, ukhamat sapa teclax pachpa ajanup uchasiñapataki."
+        }
+      },
+      "notYet": {
+        "title": "Qalanakax amukiskakiwa",
+        "text": "Choonax mä qalaw amparamar jaysi uk ist'i, ukampis mä pianox mä teclat sipan juk'amp munaraki. Bloquenak copiam payïr tecla pachpa kunkapamp lurañataki, ukat Irnaqäwij uñakipaña ch'iqt'am."
+      },
+      "rewards": {
+        "1": "Q'ochu t'aqa #10",
+        "2": "Capitán qillqapat laphi #10",
+        "3": "Qamir yänak amuyt'äwi: Mä qalax llamkt'ir ampararukiw jaysi."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Qala Q'ochuri",
+          "message": "Nayrïr qala llamkt'ta ukat q'ochu, ukat payïrix yaqha kunkampiw jaysi. Quta thiyax wasitat pianoniwa."
+        },
+        "keyNamer": {
+          "label": "Tecla Sutichiri",
+          "message": "Imantat jikxatata: Tecla Sutichiri. Sapa qalax jichhax pachpa sutip yati, ukhamat Lyrax kawkïrinakars jawsaspa."
+        },
+        "keySpacer": {
+          "label": "Tecla Jaljtayiri",
+          "message": "Imantat jikxatata: Tecla Jaljtayiri. Qalanakax ch'allan jaljtat sayt'apxi, ukhamat amparamax janipuniw pä chikaw ch'iqt'kiti."
+        },
+        "drumKey": {
+          "label": "Tarula Tecla",
+          "message": "Imantat jikxatata: Tarula Tecla. Mä qalax kunkap manqhan tarulamp jaysi, ukat ch'allax juk'a khatati."
+        },
+        "avatarKey": {
+          "label": "Qalan Ajanupa",
+          "message": "Imantat jikxatata: Qalan Ajanupa. Sapa teclax pachpa ajanup uchasi, ukat quta thiyax jumar uñtaraki."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Tono deslizador",
+  "description": "Kuna frecuenciaru lluskhachim, sarkasin ist'am, ukat frecuencianak kunkanakjam imam.",
+  "templates": {
+    "pitch-slider": "tono deslizador"
+  },
+  "pitch-slider": {
+    "label": "tono deslizador",
+    "help": "Ch'iqt'am Tono deslizador jist'arañataki. Manqhapankir sapa hertz bloquex mä deslizador churi, frecuenciapat mä octava manqhat mä octava alaxkama."
+  },
+  "save": "Lurawijam waqaychaña",
+  "hint": "Mä deslizador qatatim, jan ukax flecha teclanak apnaqam mä semitono kuyuñataki (Shift mä octavataki).",
+  "slider": "Deslizador {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Patxar apanaqaña",
+  "moveDown": "Aynachar apanaqaña",
+  "reset": "Qalltawir kutt'ayaña",
+  "actionName": "deslizador",
+  "steps": {
+    "save": "Deslizadoranak lurawijam waqaychaña"
+  },
+  "toolDescription": "Lluskhachim kuna tonos jikxatañataki",
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "playingStatus": "{number} deslizadoraw waqaski",
+  "made": "Tono deslizador lurawiw luratawa. Paskañax kutt'ayi."
+}

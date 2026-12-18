@@ -1,19 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import {
-  choosePaletteWithKeys,
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
-  openFile,
-  workspace,
-  workspaceBlocks,
-  chooseProjectAction,
-  paletteBlock,
-  politeWords,
-  withoutFilePickers,
-} from './app-page';
+import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { openFile, withoutFilePickers } from './open-project-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { choosePaletteWithKeys, paletteBlock } from './palette-page';
+import { middleOf, mouseDrag } from './pointer-page';
+import { politeWords } from './notification-page';
 
 // Goes to a palette's first block with the keyboard, picks it up with Enter and drops it on the first spot offered.
 async function addFirstBlockWithKeyboard(page: Page, palette: string): Promise<void> {
@@ -75,7 +68,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 async function saveToFile(page: Page): Promise<Buffer> {
   await withoutFilePickers(page);
   const download = page.waitForEvent('download');
-  await chooseProjectAction(page, 'Save to a file');
+  await chooseFromProjectMenu(page, 'Save');
   const path = await (await download).path();
   const { readFile } = await import('node:fs/promises');
   return readFile(path);

@@ -1,78 +1,220 @@
 {
+  "title": "Tour guiado",
+  "description": "Um tour de boas-vindas em slides para a sua primeira visita, com um tour curto que aponta as partes da janela, de novo quando você quiser.",
   "start": "Faça um tour",
+  "stepCount": "Passo {number} de {count}",
+  "back": "Voltar",
+  "skip": "Pular o tour",
   "next": "Próximo",
+  "done": "Pronto",
+  "steps": {
+    "palettes": "Estas são as paletas. Cada uma guarda blocos: arraste um bloco para fora ou aperte Enter nele.",
+    "workspace": "Este é o espaço de trabalho. Encaixe os blocos aqui para montar o seu programa.",
+    "play": "Aperte Executar para rodar o seu programa e Parar para terminar.",
+    "stage": "O palco mostra o que o seu programa desenha e move.",
+    "settings": "As Configurações guardam o seu idioma, a aparência e o tamanho da janela e os plugins. Você pode fazer este tour de novo pelo botão ao lado."
+  },
+  "slidesTitle": "Tour de boas-vindas",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Slide {number} de {count}",
+  "previousSlide": "Slide anterior",
+  "nextSlide": "Próximo slide",
+  "finish": "Terminar",
+  "close": "Fechar o tour",
+  "showMe": "Mostre para mim",
+  "showAround": "Mostre como tudo funciona",
+  "pictureWords": {
+    "run": {
+      "play": "Executar",
+      "stop": "Parar",
+      "step": "Passo",
+      "slow": "Devagar"
+    },
+    "home": "Início",
+    "untitled": "Projeto sem nome",
+    "saved": "Salvo",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "help": "Ajuda",
+    "more": "Mais",
+    "settings": "Configurações",
+    "projectMenu": {
+      "save": "Salvar",
+      "saveHelp": "Guardar como arquivo neste aparelho.",
+      "saveCopy": "Salvar uma cópia",
+      "saveCopyHelp": "Um novo arquivo com os mesmos blocos.",
+      "open": "Abrir…",
+      "openHelp": "Um projeto de Meus projetos ou um arquivo.",
+      "newProject": "Novo",
+      "newProjectHelp": "Comece com um espaço de trabalho vazio.",
+      "examples": "Exemplos…",
+      "examplesHelp": "Projetos prontos para tocar e mudar.",
+      "savePoints": "Pontos de salvamento…",
+      "savePointsHelp": "Guarde versões do seu projeto e traga de volta.",
+      "export": "Exportar…",
+      "exportHelp": "Faça uma imagem, um som ou um arquivo para compartilhar."
+    },
+    "pickerTitle": "Quem vai criar hoje?",
+    "starter": "Iniciante",
+    "music": "Música",
+    "art": "Arte",
+    "studio": "Estúdio",
+    "welcomeBack": "Que bom ver você de novo",
+    "lastProject": "Último projeto",
+    "savedJustNow": "Salvo agora mesmo",
+    "continue": "Continuar",
+    "newProject": "Novo projeto",
+    "newProjectAbout": "Comece com um espaço de trabalho vazio",
+    "examples": "Exemplos",
+    "examplesAbout": "Abra um projeto pronto para tocar",
+    "planet": "Planeta",
+    "lessons": "Lições",
+    "blocks": "Blocos",
+    "hidePanel": "Esconder o painel lateral",
+    "tools": "Ferramentas",
+    "add": "Adicionar",
+    "flow": "Fluxo",
+    "action": "Ação",
+    "graphics": "Gráficos",
+    "blockHelp": "Ajuda dos blocos",
+    "shortcuts": "Atalhos de teclado",
+    "about": "Sobre",
+    "duplicate": "Duplicar",
+    "copy": "Copiar",
+    "delete": "Excluir",
+    "saveToMyBlocks": "Salvar em Meus blocos",
+    "paste": "Colar",
+    "tidyUp": "Arrumar",
+    "collapseAll": "Recolher tudo",
+    "showAll": "Mostrar todos os blocos",
+    "select": "Selecionar blocos",
+    "trash": "Lixeira",
+    "zoomOut": "Reduzir",
+    "zoomIn": "Ampliar",
+    "stage": "Palco",
+    "grid": "Grade",
+    "wrap": "As tartarugas atravessam as bordas do palco",
+    "clear": "Limpar o palco",
+    "minimizeStage": "Minimizar o palco",
+    "maximizeStage": "Maximizar o palco",
+    "makeMusic": "Fazer música",
+    "phraseMaker": "Criador de frase",
+    "phraseMakerAbout": "Clique na grade para escrever uma melodia",
+    "rhythmMaker": "Criador de ritmo",
+    "rhythmMakerAbout": "Bata padrões de bateria",
+    "toolWindow": {
+      "minimize": "Minimizar",
+      "maximize": "Maximizar",
+      "dock": "Encaixar ao lado dos painéis laterais",
+      "undock": "Flutuar sobre a janela",
+      "close": "Fechar"
+    },
+    "saveAsAction": "Salvar como ação",
+    "toolStatus": "Linhas: 6 · notas: 7",
+    "ask": "Perguntar",
+    "askAbout": "Respostas sobre este projeto",
+    "helper": "Ajudante",
+    "tuneMaker": "Criador de melodias",
+    "reflection": "Reflexão",
+    "askModes": "Modos",
+    "askStatus": "Tudo o que Perguntar coloca é um passo só. Desfazer tira de volta.",
+    "general": "Geral",
+    "look": "Aparência e tamanho",
+    "plugins": "Plugins",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "highContrast": "Alto contraste",
+    "start": "iniciar",
+    "forward": "para frente",
+    "right": "direita",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Executar"
+    "welcome": {
+      "title": "Boas-vindas ao RobotBlocks Studio",
+      "text": "O RobotBlocks Studio é uma coleção de ferramentas para explorar música e desenho de um jeito divertido. Encaixe os blocos e depois aperte Executar."
     },
-    "stop": {
-      "title": "Parar"
+    "turtle": {
+      "title": "Conheça a tartaruga!",
+      "text": "Cada sequência iniciar tem uma tartaruga. Ela toca e desenha enquanto a sua sequência roda. Vamos começar o nosso tour!"
     },
-    "newProject": {
-      "title": "Novo projeto"
-    },
-    "openFile": {
-      "title": "Carregar projeto de um arquivo"
-    },
-    "save": {
-      "title": "Salvar projeto"
-    },
-    "examples": {
-      "title": "Exemplos"
-    },
-    "help": {
-      "title": "Ajuda"
-    },
-    "slow": {
-      "title": "Executar lentamente"
-    },
-    "step": {
-      "title": "Executar passo a passo"
-    },
-    "theme": {
-      "title": "Mudar tema"
-    },
-    "trash": {
-      "title": "Restaurar"
-    },
-    "language": {
-      "title": "Selecionar idioma",
-      "text": "Selecionar suas preferência de idioma."
-    },
-    "blockMenu": {
-      "title": "Menu Contextual para Blocos",
-      "text": "Clique com o botão direito em um bloco para acessar ações comuns."
-    },
-    "delete": {
-      "title": "Excluir",
-      "text": "Para excluir um bloco, clique com o botão direito sobre ele. Então você verá a opção de exclusão."
-    },
-    "copy": {
-      "title": "Copiar",
-      "text": "Para copiar um bloco, clique com o botão direito sobre ele. Então você verá a opção de cópia."
-    },
-    "grid": {
-      "title": "Grade"
-    },
-    "clear": {
-      "title": "Limpar"
+    "picker": {
+      "title": "Quem vai criar hoje?",
+      "text": "Na primeira vez que você vem, escolhe quem vai criar hoje: Iniciante, Música, Arte ou Estúdio. Os blocos e as ferramentas dessa escolha aparecem primeiro. Mude quando quiser em Configurações › Plugins › O que você cria."
     },
     "home": {
-      "title": "Início"
+      "title": "Início",
+      "text": "O Início abre toda vez que você volta. Continue o seu último projeto, comece um Novo projeto ou abra Exemplos, Planeta, Lições ou um dos Meus projetos. O ícone do app na barra de ferramentas abre o Início de novo."
     },
-    "select": {
-      "title": "Selecionar"
+    "toolbar": {
+      "title": "A barra de ferramentas",
+      "text": "O nome do projeto, Desfazer e Refazer ficam no começo da barra de ferramentas. Os botões de execução ficam no meio. No fim ficam botões como Ajuda, o tour e Configurações. Quando a janela é estreita, os botões que não cabem vão para Mais."
+    },
+    "projectMenu": {
+      "title": "O menu do projeto",
+      "text": "Aperte o nome do projeto para mudar o nome dele. Ali você também pode Salvar como arquivo, Salvar uma cópia, Abrir… outro, começar um Novo, escolher em Exemplos…, voltar a um dos Pontos de salvamento… ou Exportar… o projeto. Os seus projetos também são salvos sozinhos neste navegador."
     },
     "palettes": {
-      "title": "Botões de paleta"
+      "title": "Paletas",
+      "text": "A barra na borda da janela tem um botão para cada paleta. Aperte um para ver os blocos dele no painel lateral e arraste um bloco para o espaço de trabalho. Esconda o painel lateral para dar mais espaço aos seus blocos."
+    },
+    "blockMenu": {
+      "title": "O menu do bloco",
+      "text": "Clique com o botão direito em um bloco, ou mantenha-o pressionado, para abrir o menu dele: Ajuda, Duplicar, Copiar, Excluir e Salvar em Meus blocos."
+    },
+    "delete": {
+      "title": "Excluir, lixeira e desfazer",
+      "text": "Escolha Excluir no menu de um bloco ou aperte a tecla Delete. Os blocos excluídos esperam na lixeira, então você pode trazê-los de volta. Desfazer desfaz qualquer mudança."
+    },
+    "workspace": {
+      "title": "O espaço de trabalho",
+      "text": "Os botões no canto do espaço de trabalho selecionam vários blocos de uma vez, abrem a lixeira, mostram todos os seus blocos com Mostrar todos os blocos e afastam e aproximam a visão. Clique com o botão direito no espaço de trabalho para colar, arrumar os seus blocos ou recolher e expandir todos."
+    },
+    "play": {
+      "title": "Executar e Parar",
+      "text": "Aperte Executar para rodar o seu projeto e Parar para terminar. A tecla Espaço também executa e para, e Escape para."
+    },
+    "step": {
+      "title": "Passo e Devagar",
+      "text": "Aperte Passo para rodar o projeto um bloco de cada vez. Aperte Devagar para rodar devagar; em Configurações › Geral você escolhe quão devagar."
+    },
+    "stage": {
+      "title": "A janela do palco",
+      "text": "O palco mostra o que o seu programa desenha. Arraste o título dele para mover, e o canto para mudar o tamanho. Minimizar o coloca na bandeja, e Maximizar faz ele ocupar a janela toda."
+    },
+    "stageButtons": {
+      "title": "Grade, Atravessar bordas e Limpar",
+      "text": "Os botões do próprio palco: Grade desenha linhas atrás do desenho, Atravessar bordas faz uma tartaruga que sai por uma borda voltar pelo outro lado, e Limpar apaga o desenho."
+    },
+    "tools": {
+      "title": "Ferramentas",
+      "text": "Ferramentas, no pé da barra lateral, mostra todas as ferramentas em grupos, como Fazer música. No celular, é a aba Ferramentas embaixo. Cada ferramenta abre na sua própria janela: primeiro vem a ação principal, depois o trabalho e, embaixo, uma linha de status."
+    },
+    "ask": {
+      "title": "Perguntar",
+      "text": "Perguntar abre ao lado dos seus blocos. O Ajudante responde perguntas e pode criar ou consertar um projeto, o Criador de melodias cria melodias, e Reflexão conversa sobre o que você criou. Perguntar precisa de um servidor: coloque o endereço dele em Configurações › Geral."
+    },
+    "planetLessons": {
+      "title": "Planeta e Lições",
+      "text": "Planeta compartilha os seus projetos e encontra o que outras pessoas compartilham. Lições são passos guiados com medalhas e um Diário de Explorador. Abra pelo Início ou pela lista de ferramentas."
+    },
+    "settings": {
+      "title": "Configurações",
+      "text": "Em Configurações ficam o tema e o tamanho dos blocos em Aparência e tamanho, o seu idioma em Geral, e O que você cria e cada plugin em Plugins. Adicionar, no pé da barra lateral, coloca mais plugins no seu conjunto."
+    },
+    "help": {
+      "title": "Ajuda",
+      "text": "O botão Ajuda abre Ajuda dos blocos, que diz o que cada bloco faz; Atalhos de teclado, com todas as teclas; e Sobre. Aperte ? em um bloco para ler a ajuda dele."
+    },
+    "keys": {
+      "title": "Teclado",
+      "text": "Aperte F6 para pular entre a barra de ferramentas, as paletas, o espaço de trabalho e o palco. Tab anda dentro de cada um."
     },
     "done": {
-      "title": "Parabéns!"
+      "title": "Parabéns!",
+      "text": "Você terminou o tour. Divirta-se com o RobotBlocks Studio!"
     }
-  },
-  "pictureWords": {
-    "start": "iniciar",
-    "wrap": "envoltório",
-    "clear": "Limpar"
   }
 }

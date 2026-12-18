@@ -9,7 +9,7 @@ import { useCloseOnPressOutside } from '../press-outside';
 import { Icon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
-import { goHome, zoomStep } from './pan-zoom';
+import { showAllBlocks, zoomStep } from './pan-zoom';
 
 /** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
 export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
@@ -76,7 +76,7 @@ function SelectButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in. */
+/** The square buttons in the workspace corner: select, trash, show all blocks, zoom out and zoom in. */
 export function WorkspaceButtons(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { findText } = editor;
@@ -85,10 +85,10 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
       <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
-        kind="home"
-        words={findText('editor.home')}
+        kind="fullScreen"
+        words={findText('editor.showAll')}
         onPress={() => {
-          goHome(editor);
+          showAllBlocks(editor);
         }}
       />
       <SquareButton

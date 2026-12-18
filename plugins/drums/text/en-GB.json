@@ -1,0 +1,118 @@
+{
+  "title": "Drums",
+  "description": "Drums and sound effects that play in time with the notes.",
+  "palettes": {
+    "drum": "Drum"
+  },
+  "templates": {
+    "set-drum": "set drum",
+    "note-drum": "note with drum",
+    "map-pitch-to-drum": "map pitch to drum"
+  },
+  "errors": {
+    "unknownDrum": "There's no drum, sound effect or noise called '{name}'."
+  },
+  "picker": {
+    "drums": "Drums",
+    "bells": "Bells",
+    "effects": "Sound effects",
+    "animals": "Animals",
+    "families": "Kind of sound",
+    "sounds": "Sound"
+  },
+  "sounds": {
+    "kick": "kick drum",
+    "heavy-kick": "heavy kick drum",
+    "snare": "snare drum",
+    "hard-snare": "hard snare drum",
+    "soft-snare": "soft snare drum",
+    "snare-roll": "snare roll",
+    "tom": "tom tom",
+    "high-tom": "high tom",
+    "mid-tom": "mid tom",
+    "low-tom": "low tom",
+    "floor-tom": "floor tom",
+    "bass-drum": "bass drum",
+    "cup-drum": "cup drum",
+    "darbuka-drum": "darbuka drum",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "closed-hi-hat": "closed hi hat",
+    "open-hi-hat": "open hi hat",
+    "pedal-hi-hat": "pedal hi hat",
+    "ride-bell": "ride bell",
+    "cow-bell": "cow bell",
+    "high-cow-bell": "high cow bell",
+    "triangle-bell": "triangle bell",
+    "finger-cymbals": "finger cymbals",
+    "chime": "chime",
+    "gong": "gong",
+    "clang": "clang",
+    "crash": "crash",
+    "bottle": "bottle",
+    "clap": "clap",
+    "slap": "slap",
+    "splash": "splash",
+    "bubbles": "bubbles",
+    "raindrop": "raindrop",
+    "cat": "cat",
+    "cricket": "cricket",
+    "dog": "dog",
+    "duck": "duck"
+  },
+  "play-drum": {
+    "label": "drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "Plays a drum. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  "set-drum": {
+    "label": "set drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "Every pitch inside plays this drum instead, with the same rhythm."
+  },
+  "play-effect": {
+    "label": "sound effect",
+    "slots": {
+      "effect": "effect"
+    },
+    "help": "Plays a sound effect. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  "play-noise": {
+    "label": "noise",
+    "slots": {
+      "noise": "noise"
+    },
+    "help": "Plays white, pink or brown noise. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note.",
+    "options": {
+      "white-noise": "white noise",
+      "pink-noise": "pink noise",
+      "brown-noise": "brown noise"
+    }
+  },
+  "set-drum-volume": {
+    "label": "set drum volume",
+    "slots": {
+      "drum": "drum",
+      "volume": "volume"
+    },
+    "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume."
+  },
+  "fixed-drum": {
+    "label": "drum",
+    "slots": {
+      "value": "drum"
+    },
+    "help": "A drum or a sound, like kick drum."
+  },
+  "map-pitch-to-drum": {
+    "label": "map pitch to drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
+  }
+}

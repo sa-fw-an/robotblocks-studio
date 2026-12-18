@@ -1,165 +1,552 @@
 {
   "title": "邏輯",
+  "description": "迴圈、選擇、動作、變數、廣播、數字、是/否和印出。",
+  "printed": "印出的文字",
   "palettes": {
-    "flow": "流動",
+    "flow": "流程",
     "action": "動作",
     "boxes": "盒子",
     "number": "數字",
     "boolean": "布林值",
-    "extras": "額外的"
+    "extras": "其他"
+  },
+  "templates": {
+    "switch": "選擇"
+  },
+  "errors": {
+    "reservedName": "「{name}」不能當變數名稱。請換一個。",
+    "noVariable": "沒有叫做「{name}」的變數。",
+    "variableNotNumber": "變數「{name}」裡要放數字，才能改變它。",
+    "noAction": "沒有叫做「{name}」的動作。",
+    "twoActions": "有兩個動作都叫做「{name}」。",
+    "noReturnValue": "動作「{name}」沒有給回一個值。",
+    "notInAction": "這只能在動作裡面使用。",
+    "notInSwitch": "這只能在「選擇」裡面使用。",
+    "noInput": "這個動作沒有拿到第 {number} 個輸入。",
+    "divideByZero": "不能除以零。",
+    "noAnswer": "這個沒有答案。",
+    "negativeSquareRoot": "不能求 {value} 的平方根，因為它小於零。",
+    "notFromMinusOneToOne": "這裡需要 −1 到 1 之間的數字，但它是 {value}。",
+    "emptyRange": "「從最小」和「從最大」必須是不同的數字。",
+    "notWhole": "兩個數字都必須是整數，但它們是 {left} 和 {right}。"
+  },
+  "repeat": {
+    "label": "重複",
+    "slots": {
+      "times": "次數"
+    },
+    "help": "重複執行裡面的積木，你說幾次就幾次。"
   },
   "forever": {
-    "label": "持續執行"
+    "label": "持續執行",
+    "help": "重複執行裡面的積木，直到程式停止。"
+  },
+  "if": {
+    "label": "如果",
+    "slots": {
+      "test": "條件"
+    },
+    "help": "只有在條件是「是」的時候，才執行裡面的積木。"
   },
   "if-else": {
+    "label": "如果",
+    "slots": {
+      "test": "條件"
+    },
     "mouths": {
       "then": "則",
       "else": "否則"
-    }
+    },
+    "help": "如果條件是「是」，就執行「則」裡面的積木。如果不是，就執行「否則」裡面的積木。"
+  },
+  "while": {
+    "label": "當",
+    "slots": {
+      "test": "條件"
+    },
+    "help": "只要條件是「是」，就重複執行裡面的積木。"
+  },
+  "until": {
+    "label": "直到",
+    "slots": {
+      "test": "條件"
+    },
+    "help": "重複執行裡面的積木，直到條件是「是」。"
+  },
+  "wait-until": {
+    "label": "等待直到",
+    "slots": {
+      "test": "條件"
+    },
+    "help": "等到條件是「是」，然後繼續。"
   },
   "switch": {
-    "label": "轉變",
+    "label": "選擇",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "把「情況」積木放在裡面。會執行第一個值和這個值一樣的情況。"
   },
   "case": {
-    "label": "案件",
+    "label": "情況",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "放在「選擇」裡面。如果這個值和「選擇」的值一樣，就執行裡面的積木。"
   },
   "default": {
-    "label": "預設"
+    "label": "預設",
+    "help": "必須是「選擇」裡面的最後一個積木。如果上面沒有任何情況符合，就執行裡面的積木。"
   },
   "stop": {
-    "label": "停止"
+    "label": "停止",
+    "help": "離開它所在的迴圈或動作。如果兩者都不在，就停止這個積木串。"
   },
   "start": {
     "label": "啟動",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "按「播放」時，會執行裡面的積木。"
   },
   "action": {
     "label": "動作",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "一組有名字的積木。用「執行」或「計算」來執行它。"
   },
   "do": {
-    "label": "做",
+    "label": "執行",
     "slots": {
-      "name": "姓名",
+      "name": "名稱",
       "inputs": "輸入"
-    }
+    },
+    "help": "執行這個名字的動作，並給它這些輸入。如果沒有輸入，又是在動作裡面，就把那個動作的輸入傳下去。"
   },
   "calc": {
     "label": "計算",
     "slots": {
-      "name": "姓名",
+      "name": "名稱",
       "inputs": "輸入"
-    }
+    },
+    "help": "執行這個名字的動作，並給回它傳回的值。"
   },
   "input": {
     "label": "輸入",
     "slots": {
       "number": "數字"
-    }
+    },
+    "help": "給這個動作的其中一個輸入：輸入 1 是第一個。"
   },
   "return": {
     "label": "返回",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "結束動作，並把這個值給回「計算」。"
   },
   "when-i-receive": {
+    "label": "當我收到",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "每次廣播這個名字時，就會執行裡面的積木。"
   },
   "broadcast": {
-    "label": "pod送",
+    "label": "廣播",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "啟動每個有這個名字的「當我收到」積木串，然後馬上繼續。"
   },
   "broadcast-and-wait": {
+    "label": "廣播並等待",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "啟動每個有這個名字的「當我收到」積木串，並等到它們全部完成。"
+  },
+  "listen": {
+    "label": "當收到",
+    "slots": {
+      "event": "事件",
+      "action": "執行"
+    },
+    "help": "從現在開始，每次廣播這個名字時，就用這個積木串的海龜執行這個動作。"
   },
   "set": {
+    "label": "設定",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱",
+      "value": "為"
+    },
+    "help": "把一個值放進變數。"
   },
   "get": {
-    "label": "方塊",
+    "label": "盒子",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "給回變數裡的值。"
   },
   "change-by": {
+    "label": "改變",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱",
+      "by": "增加"
+    },
+    "help": "把這個數字加到變數裡的數字上。用負數就是減掉。"
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "把兩個數字加起來。分數會保持精確。如果有一邊是文字，就把它們接起來：'pitch ' + 4 會變成 'pitch 4'。"
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "用左邊的數字減掉右邊的數字。分數會保持精確。"
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "把兩個數字相乘。分數會保持精確。"
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "用左邊的數字除以右邊的數字。分數會保持精確。"
+  },
+  "mod": {
+    "label": "餘數",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "給回左邊的數字除以右邊的數字之後剩下的餘數。"
+  },
+  "power": {
+    "label": "次方",
+    "slots": {
+      "left": "數字",
+      "right": "次方"
+    },
+    "help": "把一個數字自己乘自己這麼多次：2 的 3 次方是 8。"
   },
   "sqrt": {
-    "label": "開方",
+    "label": "平方根",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "給回一個數字，它自己乘自己會等於這個數字。"
   },
   "abs": {
-    "label": "腹肌",
+    "label": "絕對值",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "給回去掉負號的數字。"
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "給回正負號相反的數字：5 會變成 −5。"
   },
   "round-down": {
-    "label": "整數",
+    "label": "向下取整",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "給回等於或小於這個數字的整數：2.5 會變成 2。"
+  },
+  "round": {
+    "label": "四捨五入",
+    "slots": { "value": "數字" },
+    "help": "給回最接近的整數：2.5 會變成 3，2.4 會變成 2。"
+  },
+  "round-up": {
+    "label": "向上取整",
+    "slots": { "value": "數字" },
+    "help": "給回等於或大於這個數字的整數：2.5 會變成 3。"
+  },
+  "random": {
+    "label": "隨機",
+    "slots": {
+      "from": "從",
+      "to": "到"
+    },
+    "help": "給回一個隨機選出的整數，從第一個數字到第二個數字。"
+  },
+  "one-of": {
+    "label": "其中一個",
+    "slots": {
+      "left": "這個",
+      "right": "那個"
+    },
+    "help": "隨機給回兩個值的其中一個。"
+  },
+  "distance": {
+    "label": "距離",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "給回兩個點相距多遠。"
+  },
+  "keep-between": {
+    "label": "保持在範圍內",
+    "slots": {
+      "value": "數字",
+      "low": "最小",
+      "high": "最大"
+    },
+    "help": "給回這個數字，但絕不低於最小、也不高於最大：15 保持在 0 和 10 之間會是 10。最小和最大可以前後對調。"
+  },
+  "blend": {
+    "label": "混合",
+    "slots": {
+      "from": "從",
+      "to": "到",
+      "amount": "比例"
+    },
+    "help": "給回從第一個數字到第二個數字中間某處的數字：比例 0 是第一個，1 是第二個，0.5 是正中間。"
+  },
+  "rescale": {
+    "label": "換算範圍",
+    "slots": {
+      "value": "數字",
+      "from-low": "從最小",
+      "from-high": "從最大",
+      "to-low": "到最小",
+      "to-high": "到最大"
+    },
+    "help": "把一個數字從一個範圍換到另一個範圍：5 在 0 到 10 的正中間，所以它會變成 50，也就是 0 到 100 的正中間。"
+  },
+  "gcd": {
+    "label": "最大公因數",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "給回能整除兩個數字的最大整數：12 和 18 的最大公因數是 6。"
+  },
+  "lcm": {
+    "label": "最小公倍數",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "給回兩個數字都能整除的最小整數：4 和 6 的最小公倍數是 12。"
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "角" },
+    "help": "給回一個弧度角的正弦。π 弧度是半圈。"
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "角" },
+    "help": "給回一個弧度角的餘弦。π 弧度是半圈。"
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "角" },
+    "help": "給回一個弧度角的正切。π 弧度是半圈。"
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "數字" },
+    "help": "給回正弦等於這個數字的角，單位是弧度。這個數字必須在 −1 到 1 之間。"
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "數字" },
+    "help": "給回餘弦等於這個數字的角，單位是弧度。這個數字必須在 −1 到 1 之間。"
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "數字" },
+    "help": "給回正切等於這個數字的角，單位是弧度。"
+  },
+  "to-degrees": {
+    "label": "轉為角度",
+    "slots": { "value": "角" },
+    "help": "把弧度角變成角度：π 會變成 180。"
+  },
+  "to-radians": {
+    "label": "轉為弧度",
+    "slots": { "value": "角" },
+    "help": "把角度變成弧度：180 會變成 π。"
+  },
+  "pi": {
+    "label": "π",
+    "help": "給回 π，大約 3.14159：圓的寬度能繞它的邊幾次。"
+  },
+  "e": {
+    "label": "e",
+    "help": "給回數字 e，大約 2.71828。"
+  },
+  "and": {
+    "label": "而且",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果兩個都是「是」，就是「是」。"
+  },
+  "or": {
+    "label": "或",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果其中一個或兩個都是「是」，就是「是」。"
   },
   "not": {
-    "label": "否",
+    "label": "不是",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "把「是」變成「否」，把「否」變成「是」。"
+  },
+  "xor": {
+    "label": "互斥或",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果兩個裡面剛好只有一個是「是」，就是「是」。"
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果兩個值一樣，就是「是」。"
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果兩個值不一樣，就是「是」。"
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果左邊的數字小於右邊的數字，就是「是」。"
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果左邊的數字大於右邊的數字，就是「是」。"
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果左邊的數字小於或等於右邊的數字，就是「是」。"
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "左邊",
+      "right": "右邊"
+    },
+    "help": "如果左邊的數字大於或等於右邊的數字，就是「是」。"
   },
   "yes-no": {
+    "label": "是/否",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "固定的「是」或「否」。"
+  },
+  "number": {
+    "label": "數字",
+    "slots": {
+      "value": "數字"
+    },
+    "help": "數字本身。從插槽裡把數字拖出來就能得到一個。"
+  },
+  "fraction": {
+    "label": "分數",
+    "slots": {
+      "value": "分數"
+    },
+    "help": "精確的分數，例如 1/4。"
+  },
+  "text": {
+    "label": "文字",
+    "slots": {
+      "value": "文字"
+    },
+    "help": "文字本身。"
+  },
+  "wait": {
+    "label": "等待",
+    "slots": {
+      "seconds": "秒數"
+    },
+    "help": "等待這麼多秒，然後繼續。"
   },
   "print": {
-    "label": "顯示",
+    "label": "印出",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "在狀態列顯示一個值。"
   },
   "comment": {
     "label": "註記",
     "slots": {
       "text": "文字"
-    }
+    },
+    "help": "給閱讀你程式的人看的註記。執行時它什麼都不做。"
+  },
+  "breakpoint": {
+    "label": "中斷點",
+    "help": "讓整個程式在這裡暫停，讓你可以到處看看。按「繼續執行」或「單步」來繼續。"
   },
   "as-fraction": {
+    "label": "轉成分數",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "把數字用分數給回來：0.5 會變成 1/2。"
   },
   "to-letter": {
-    "label": "轉為 ASCII",
+    "label": "轉成字母",
     "slots": {
       "value": "數字"
-    }
+    },
+    "help": "給回這個號碼的字母：65 是 A，97 是 a。"
   }
 }

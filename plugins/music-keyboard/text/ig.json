@@ -1,5 +1,59 @@
 {
+  "title": "Ahụigodo egwu",
+  "description": "Kpọọ ndetu na igodo piano, na igodo kọmputa ma ọ bụ na ahụigodo MIDI, ma dekọọ ha n'ime ngọngọ ndetu.",
   "music-keyboard": {
-    "label": "ahụigodo egwu"
+    "label": "ahụigodo egwu",
+    "help": "Pịa ka imepe Ahụigodo egwu: kpọọ ndetu ma dekọọ ha n'ime ngọngọ ndetu."
+  },
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "clear": "Kpochapụ",
+  "makeBlocks": "Mee ngọngọ",
+  "octaveDown": "Octave ala",
+  "octaveUp": "Octave elu",
+  "tempo": "Nwa oge (iti kwa nkeji)",
+  "keys": "Igodo piano",
+  "otherKeys": "Igodo hertz na drum",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Ndetu e dekọrọ",
+  "rest": "zuru ike",
+  "noteLength": "Ogologo ndetu {number}",
+  "split": "Kewaa",
+  "splitNote": "Kewaa ndetu {number} ụzọ abụọ",
+  "delete": "Hichapụ",
+  "deleteNote": "Hichapụ ndetu {number}",
+  "hint": "Kpọọ igodo ka ịdekọ ndetu. Igodo kọmputa A ruo ; na W ruo P na-akpọkwa ha.",
+  "midi": {
+    "ready": "Jikọọ MIDI",
+    "connected": "MIDI ejikọọla",
+    "unavailable": "Ahụghị ahụigodo MIDI ọ bụla"
+  },
+  "steps": {
+    "makeNotes": "Mee ngọngọ ndetu"
+  },
+  "toolDescription": "Kpọọ ndetu ma debe ha dị ka ngọngọ",
+  "more": "Edinam ndị ọzọ",
+  "octave": "Octave {octave}",
+  "playing": "Na-akpọ ndetu e dekọrọ",
+  "oneNote": "E dekọrọ ndetu 1",
+  "notes": "E dekọrọ ndetu: {count}",
+  "made": "Emeela ngọngọ ndetu. Wepu na-eweghachi ha.",
+  "metronome": "Metronome",
+  "countIn": "Ndekọ ga-amalite na {count}",
+  "add": "Tinye",
+  "addNoteAfter": "Tinye otu oyiri ndetu {number} n'azụ ya",
+  "addKey": {
+    "title": "Tinye igodo",
+    "kind": "Ụdị igodo",
+    "kinds": {
+      "pitch": "Pitch",
+      "hertz": "Hertz",
+      "drum": "Drum"
+    },
+    "pitch": "Pitch",
+    "octave": "Octave",
+    "hertz": "Hertz",
+    "drum": "Drum",
+    "add": "Tinye igodo ahụ"
   }
 }

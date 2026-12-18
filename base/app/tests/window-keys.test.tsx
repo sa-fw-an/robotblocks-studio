@@ -4,7 +4,8 @@ import { defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { messagesDelivered, SEA_CONTENTS } from './test-base';
-import { addStart, SEA_WITH_PIECES, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 
@@ -144,16 +145,20 @@ test('F6 moves to the next space and Shift+F6 to the one before', async () => {
   screen.getByRole('banner').focus();
 
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
-  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Palettes' }));
+  expect(document.activeElement).toBe(
+    screen.getByRole('navigation', { name: 'Palettes and tools' }),
+  );
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Side panel' }));
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
   expect(document.activeElement).toBe(screen.getByRole('main'));
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6', shiftKey: true });
-  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Palettes' }));
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Side panel' }));
 });
 
 test('arriving in the workspace with F6 says how many blocks it holds', async () => {
   const { announcer } = await showWindowWithStart();
-  screen.getByRole('region', { name: 'Palettes' }).focus();
+  screen.getByRole('region', { name: 'Side panel' }).focus();
 
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
   await act(() => Promise.resolve());
@@ -162,15 +167,64 @@ test('arriving in the workspace with F6 says how many blocks it holds', async ()
   expect(announcer.read().polite).toBe('Workspace, 1 block');
 });
 
-test('F6 goes in the order toolbar, palettes, workspace, stage, status, then round again', async () => {
+test('F6 goes in the order toolbar, rail, side panel, workspace, stage, status, then round again', async () => {
   await showWindowWithStart();
   const names: (string | null)[] = [];
   screen.getByRole('contentinfo').focus();
 
-  for (let press = 0; press < 6; press++) {
+  for (let press = 0; press < 7; press++) {
     fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
     names.push(document.activeElement?.getAttribute('aria-label') ?? null);
   }
 
-  expect(names).toEqual(['Toolbar', 'Palettes', 'Workspace', 'Stage', 'Status', 'Toolbar']);
+  expect(names).toEqual([
+    'Toolbar',
+    'Palettes and tools',
+    'Side panel',
+    'Workspace',
+    'Stage',
+    'Status',
+    'Toolbar',
+  ]);
+});
+
+test("Alt+R plays and Alt+S stops, read by the key's place so a Mac's Alt letters work", async () => {
+  const { calls } = await showWindowWithStart();
+
+  await act(async () => {
+    fireEvent.keyDown(document.body, { key: '®', code: 'KeyR', altKey: true });
+    await messagesDelivered();
+  });
+  fireEvent.keyDown(document.body, { key: 'ß', code: 'KeyS', altKey: true });
+
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play', 'stop']);
+});
+
+test('Alt+R does not play while typing in a text field', async () => {
+  const { calls } = await showWindowWithStart();
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+
+  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), {
+    key: '®',
+    code: 'KeyR',
+    altKey: true,
+  });
+
+  expect(calls.map((call) => call[0])).not.toContain('play');
+});
+
+test('Shift+Space makes the stage fill the screen, and again puts it back, without playing', async () => {
+  const { calls } = await showWindowWithStart();
+  const stage = screen.getByRole('region', { name: 'Stage' });
+
+  act(() => {
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space', shiftKey: true });
+  });
+  expect(stage.dataset.mode).toBe('full');
+  act(() => {
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space', shiftKey: true });
+  });
+
+  expect(stage.dataset.mode).toBe('card');
+  expect(calls.map((call) => call[0])).not.toContain('play');
 });

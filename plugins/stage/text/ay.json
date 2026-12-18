@@ -1,0 +1,122 @@
+{
+  "title": "Escenario",
+  "description": "Dibujo chiqa, qhipäxapa llikanakapa, ukat llimp'inaka.",
+  "picture": "Escenarion jamuqapa",
+  "buttons": {
+    "grid": "Rejilla",
+    "clear": "Escenario q'umachaña",
+    "clearTitle": "¿Escenario q'umachañati?",
+    "clearWords": "Dibujo chhaqtayi, escenariot taqi kunsa apsu, rejilla imantaraki. Bloqueman kunjamäkisa ukhamaw qhipharaki.",
+    "clearStops": "Nayraqatax programax sayt’ani.",
+    "clearConfirm": "Q'umachaña",
+    "cancel": "Jan sañani"
+  },
+  "palettes": {
+    "stage": "Escenario"
+  },
+  "settings": {
+    "keepDrawing": {
+      "label": "Waqachiy wasitat qalltkchixa ukhax dibujo imaña",
+      "help": "Ukax ch'amanchatäkchi ukhaxa, Anataña ukax escenarion utjki ukarukiw dibuji, machaq qalltañat sipansa."
+    },
+    "background": {
+      "label": "Nayrïr qhipäxa",
+      "help": "Escenarion saminakapa, mä bloque mayj saminak churañkama.",
+      "look": "Aplicación uñnaqap arkaña",
+      "white": "Janq'u",
+      "grey": "Uqi",
+      "black": "Ch'iyara",
+      "red": "Puka",
+      "orange": "Naranja",
+      "yellow": "Q'illu",
+      "green": "Qunir",
+      "blue": "Anqas",
+      "purple": "Kulli"
+    }
+  },
+  "picker": {
+    "label": "Llimp'i",
+    "hue": "llimp'in samipa",
+    "shade": "llanthu",
+    "grey": "uqi",
+    "swatch": "Ajllkta uka llimp'i",
+    "namedColors": "Sutini llimp'inaka",
+    "colors": {
+      "red": "wila",
+      "orange": "naranja",
+      "yellow": "q'illu",
+      "green": "ch'uxña",
+      "blue": "larama",
+      "purple": "kulli"
+    }
+  },
+  "errors": {
+    "notAColor": "Ukax janiw llimp'ïkiti. Llimp'in samipatak mä jakhu apnaqam, jan ukax #ff0000 ukham qillqa.",
+    "noSuchGrid": "Janiw '{grid}' sat llikax utjkiti."
+  },
+  "set-background": {
+    "label": "qhipa uñnaqa",
+    "slots": {
+      "color": "llimp'i"
+    },
+    "help": "Dibujo qhipäxan escenario mä llimp'imp phuqhachi."
+  },
+  "show-grid": {
+    "label": "llika uñacht'ayaña",
+    "slots": {
+      "grid": "llika"
+    },
+    "help": "Dibujo qhipäxan mä llika uñacht'ayi, kunanak uchañatak yanapt'añataki. Imantañatakix ni maya ajllim.",
+    "options": {
+      "none": "ni maya",
+      "cartesian": "cartesiano",
+      "polar": "polar",
+      "cartesian-polar": "Cartesiano ukat polar"
+    }
+  },
+  "scroll": {
+    "label": "kuyuchaña",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Escenarion uñnaqa x ukat y ukamp kuyuchi, ukhamat dibujon yaqha t'aqap uñjañamataki."
+  },
+  "left": {
+    "label": "ch'iqa",
+    "help": "Escenarion ch'iqa thiyapan x ukapa."
+  },
+  "right": {
+    "label": "kupi",
+    "help": "Escenarion kupi thiyapan x ukapa."
+  },
+  "top": {
+    "label": "alaxa",
+    "help": "Escenarion alaxa thiyapan y ukapa."
+  },
+  "bottom": {
+    "label": "manqha",
+    "help": "Escenarion manqha thiyapan y ukapa."
+  },
+  "width": {
+    "label": "lankhu",
+    "help": "Escenariox kunja lankhusa, ch'iqa thiyat kupi thiyakama."
+  },
+  "height": {
+    "label": "sayt'u",
+    "help": "Escenariox kunja jach'asa, manqha thiyat alaxa thiyakama."
+  },
+  "fixed-color": {
+    "label": "llimp'i",
+    "slots": {
+      "value": "llimp'i"
+    },
+    "help": "Mä llimp'i. Llimp'i katuqir mä chiqar uchtam."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Escenario q'umachaña, jiskt'asina"
+    }
+  }
+}

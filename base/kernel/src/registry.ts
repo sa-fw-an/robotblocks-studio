@@ -8,12 +8,14 @@ import type {
   PieceDefinition,
   PluginContents,
   PluginInfo,
+  ProjectMenuItemDefinition,
   SettingDefinition,
-  SettingsActionDefinition,
+  ShortcutDefinition,
   SlotTypeDefinition,
   TemplateBlock,
   TemplateDefinition,
   ToolDefinition,
+  ToolGroupDefinition,
 } from '@rbs/plugin-api';
 
 /** Everything the plugins that are on have added. Names are full names, like `logic.repeat`. */
@@ -29,10 +31,14 @@ export type Registry = {
   services: Map<string, object>;
   pieces: Map<string, PieceDefinition>;
   tools: Map<string, ToolDefinition>;
+  // In load order, then in the order each plugin lists them.
+  toolGroups: Map<string, ToolGroupDefinition>;
   exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
-  settingsActions: Map<string, SettingsActionDefinition>;
+  projectMenuItems: Map<string, ProjectMenuItemDefinition>;
   blockMenuItems: Map<string, BlockMenuItemDefinition>;
+  // In load order, so the plugin loaded first keeps a key two plugins give.
+  shortcuts: Map<string, ShortcutDefinition>;
   // Kept by plugin name, in load order. Added with `api.files.addOpener`, while the plugin is on.
   fileOpeners: Map<string, FileOpener[]>;
 };
@@ -47,10 +53,12 @@ export function makeEmptyRegistry(): Registry {
     services: new Map(),
     pieces: new Map(),
     tools: new Map(),
+    toolGroups: new Map(),
     exporters: new Map(),
     settings: new Map(),
-    settingsActions: new Map(),
+    projectMenuItems: new Map(),
     blockMenuItems: new Map(),
+    shortcuts: new Map(),
     fileOpeners: new Map(),
   };
 }
@@ -114,10 +122,12 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
   addByFullName(registry.pieces, plugin, contents.pieces);
   addByFullName(registry.tools, plugin, contents.tools);
+  addByFullName(registry.toolGroups, plugin, contents.toolGroups);
   addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
-  addByFullName(registry.settingsActions, plugin, contents.settingsActions);
+  addByFullName(registry.projectMenuItems, plugin, contents.projectMenuItems);
   addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
+  addByFullName(registry.shortcuts, plugin, contents.shortcuts);
   // Made empty now, so the plugins' openers stay in load order whenever they are added.
   registry.fileOpeners.set(plugin, []);
 }
@@ -140,10 +150,12 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.services, plugin);
   removeOwned(registry.pieces, plugin);
   removeOwned(registry.tools, plugin);
+  removeOwned(registry.toolGroups, plugin);
   removeOwned(registry.exporters, plugin);
   removeOwned(registry.settings, plugin);
-  removeOwned(registry.settingsActions, plugin);
+  removeOwned(registry.projectMenuItems, plugin);
   removeOwned(registry.blockMenuItems, plugin);
+  removeOwned(registry.shortcuts, plugin);
   registry.fileOpeners.delete(plugin);
 }
 

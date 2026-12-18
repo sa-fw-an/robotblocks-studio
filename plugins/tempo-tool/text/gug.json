@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Metrónomo rehendu, remoambue ha rembota hag̃ua peteĩ tempo, upéi eñongatu bloque emoĩ tempo-icha.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Eikutu embojuruja hag̃ua Tempo tembipuru’i. Ohechauka peteĩ metrónomo peteĩteĩ bloque emoĩ tempo térã tempo guasu oĩva ipype g̃uarã."
+  },
+  "play": "Embopu",
+  "stop": "Joko",
+  "makeBlocks": "Ejapo bloque",
+  "metronome": "Metrónomo {number}",
+  "bpm": "Tytýi aravo’ípe",
+  "slower": "Mbeguekatuve",
+  "faster": "Pya’eve",
+  "tap": "Embota",
+  "tapAgain": "Embota jey",
+  "toolLine": "Emoĩ ha eñandu tytýi",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Eikutu Embopu rehendu hag̃ua tytýi, térã embota.",
+    "playing": "Oñembopu. Emoambue peteĩ tempo ha ehendu pya’e.",
+    "made": "Bloque emoĩ tempo ojejapóma. Embojevy ogueraha jey chupekuéra."
+  },
+  "names": {
+    "largo": "Largo: mbegueterei",
+    "adagio": "Adagio: mbegue",
+    "andante": "Andante: oguatáicha",
+    "moderato": "Moderato: mbytegua",
+    "allegro": "Allegro: pya’e",
+    "presto": "Presto: pya’eterei"
+  },
+  "steps": {
+    "makeTempo": "Ejapo tempo bloque"
   }
 }

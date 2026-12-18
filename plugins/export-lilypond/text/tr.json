@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond dışa aktarma",
+  "description": "Bir projenin çaldığı müziği, LilyPond'un basılı notaya dönüştürdüğü bir LilyPond dosyası olarak kaydeder.",
+  "label": "LilyPond notası",
+  "settings": {
+    "title": {
+      "label": "Notanın başlığı (boş: projenin başlığı)"
+    },
+    "fileName": {
+      "label": "Dosya adı (boş: projenin başlığı)"
+    },
+    "author": {
+      "label": "Yazar, besteci olarak yazılır"
+    },
+    "includesMidi": {
+      "label": "Bir MIDI dosyası da yap"
+    },
+    "includesTablature": {
+      "label": "Gitar tablatürü ekle"
+    },
+    "dedication": {
+      "label": "İthaf"
+    },
+    "copyright": {
+      "label": "Telif hakkı"
+    },
+    "tagline": {
+      "label": "Alt satır (boş: her zamanki)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond olarak kaydet",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği LilyPond dosyası olarak kaydeder."
+  }
+}

@@ -20,6 +20,9 @@ export default definePlugin({
     {
       name: 'staircase',
       title: 'pitch-staircase.title',
+      description: 'pitch-staircase.toolDescription',
+      group: 'tools.pitch',
+      color: 'music.pitch',
       icon: 'stairs',
       view: StaircaseView,
       minWidth: 480,

@@ -28,6 +28,8 @@ type ToolFrameProps = ToolFrameParts & {
   layer: number;
   // On a phone only the top sheet shows.
   isHidden: boolean;
+  // Put away in the tray. It stays on the page, so the tool keeps its work.
+  isMinimized: boolean;
   memory: ToolMemory;
   place: ToolPlace;
   remember: (memory: ToolMemory) => void;
@@ -61,8 +63,7 @@ function frameStyle(props: ToolFrameProps, frame: Frame): CSSProperties {
   const style: CSSProperties = { zIndex: props.layer };
   if (!frame.isMovable) return style;
   const { x, y, width, height } = frame.moves.shownPlace;
-  const shownHeight = frame.isRolledUp ? 'auto' : height;
-  return { ...style, insetInlineStart: x, top: y, width, height: shownHeight };
+  return { ...style, insetInlineStart: x, top: y, width, height };
 }
 
 function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
@@ -132,9 +133,10 @@ function FrameInside(props: ToolFrameProps & { frame: Frame; titleId: string }):
       <ToolHeader
         titleId={titleId}
         title={findText(shown.definition.title)}
+        description={shown.definition.description}
         icon={shown.definition.icon}
+        color={shown.definition.color}
         mode={props.mode}
-        isRolledUp={frame.isRolledUp}
         isMaximized={frame.isMaximized}
         findText={findText}
         actions={frame.actions}
@@ -149,8 +151,8 @@ function FrameInside(props: ToolFrameProps & { frame: Frame; titleId: string }):
       <p id={`${titleId}-help`} hidden>
         {findText('window.tools.moveHelp')}
       </p>
-      {!frame.isRolledUp && <ToolBody {...props} />}
-      {frame.isMovable && !frame.isRolledUp && (
+      <ToolBody {...props} />
+      {frame.isMovable && (
         <div
           className="rbs-tool-resize"
           aria-hidden="true"
@@ -181,6 +183,8 @@ export function ToolFrame(props: ToolFrameProps): ReactNode {
       aria-describedby={frame.isMovable ? `${titleId}-help` : undefined}
       data-mode={mode}
       data-maximized={frame.isMaximized || undefined}
+      data-minimized={props.isMinimized || undefined}
+      inert={props.isMinimized}
       data-space
       data-rbs-target={`tool.${tool}`}
       tabIndex={-1}

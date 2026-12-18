@@ -1,6 +1,12 @@
 {
+  "title": "Örnekleyici",
+  "description": "Bir ses yükle ya da kaydet, kaydedildiği perdeyi ayarla ve enstrümanı ayarla ile onu bir enstrüman gibi çal.",
+  "templates": {
+    "sampler": "örnekleyici"
+  },
   "sampler": {
-    "label": "örnekleyici"
+    "label": "örnekleyici",
+    "help": "İçindeki örnek enstrümanı hazırlayan Örnekleyici aracını açmak için tıkla."
   },
   "sample-instrument": {
     "label": "örnek",
@@ -10,6 +16,53 @@
       "pitch": "perde",
       "octave": "oktav",
       "cents": "sent"
-    }
+    },
+    "help": "Bu perdede kaydedilmiş bir ses dosyasından, enstrümanı ayarla için bu adla bir enstrüman yapar."
+  },
+  "tool": {
+    "title": "Örnekleyici",
+    "line": "Bir ses kaydet ve onu nota olarak çal",
+    "sound": "Ses",
+    "pitch": "Kaydedildiği perde",
+    "useIt": "Onu enstrümanı ayarla {name} ile çal.",
+    "noFile": "Henüz ses yok.",
+    "upload": "Bir ses yükle",
+    "refused": "Bu dosya kullanılamaz. 20 MB ya da daha küçük bir ses dosyası seç.",
+    "playSample": "Sesi çal",
+    "playPitch": "Perdeyi çal",
+    "noSampler": "Bu projede henüz örnekleyici bloğu yok.",
+    "addSampler": "Örnekleyici bloğu ekle",
+    "record": "Kaydet",
+    "stopRecording": "Durdur",
+    "recording": "Kaydediliyor… Örnek olarak kullanmak için Durdur'a bas.",
+    "micRefused": "Mikrofon kullanılamıyor. Tarayıcıda ona izin ver ya da onun yerine bir ses yükle.",
+    "tuner": "Akort aleti",
+    "tuneWhat": "Akort etmek için bir ses yükle ya da kaydet.",
+    "finding": "Perde bulunuyor…",
+    "noPitch": "Bu sesin belirgin bir perdesi yok.",
+    "heard": "{note} ({hz} Hz) gibi duyuluyor, {target} perdesinden {cents} sent uzakta.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Sıfırla",
+    "listen": "Mikrofonla akort et",
+    "listening": "Dinleniyor… Şarkı söyle ya da bir nota çal.",
+    "liveHeard": "Sesin {note} gibi, {target} perdesinden {cents} sent uzakta.",
+    "wave": "Sesin dalga biçimi",
+    "made": "Örnekleyici bloğu yapıldı. Geri Al onu kaldırır."
+  },
+  "edits": {
+    "addSampler": "Örnekleyici bloğu ekle",
+    "change": "Örneği değiştir",
+    "chooseFile": "Örneğin sesini seç"
+  },
+  "custom-sample": {
+    "label": "ses dosyası örneği",
+    "slots": {
+      "file": "dosya",
+      "pitch": "perde",
+      "octave": "oktav"
+    },
+    "help": "Bu perdede kaydedilmiş bir ses dosyasını enstrüman olarak çalar. Onu enstrümanı ayarla bloğuna tak."
   }
 }

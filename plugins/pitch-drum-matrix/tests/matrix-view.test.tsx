@@ -122,3 +122,54 @@ test('the grid is one Tab stop and the arrow keys move between its cells', async
   expect(last.tabIndex).toBe(0);
   expect(start.tabIndex).toBe(-1);
 });
+
+test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+  vi.useFakeTimers();
+  await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+
+  const main = screen.getByRole('button', { name: 'Play' });
+  fireEvent.click(main);
+  act(() => {
+    vi.advanceTimersByTime(1);
+  });
+
+  expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
+  expect(main.textContent).toBe('Stop');
+  expect(screen.getByRole('status').textContent).toBe('Playing sol 4');
+});
+
+test('the status line says which pitch plays which drum, or how to start', async () => {
+  await showMatrix();
+  expect(screen.getByRole('status').textContent).toBe('Press a square to give a pitch a drum');
+
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'sol 4 plays kick drum · mi 4 plays snare drum',
+  );
+});
+
+test('after Make blocks the status line says what it made and that undo takes them back', async () => {
+  await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the pitch-drum blocks. Undo takes them back.',
+  );
+});
+
+test('Clear is in the more menu and takes every drum away', async () => {
+  const record = await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+
+  const cell = screen.getByRole('button', { name: 'mi 4, snare drum' });
+  expect(cell.getAttribute('aria-pressed')).toBe('false');
+  expect(record.unsavedWork.at(-1)).toBe(false);
+});

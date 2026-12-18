@@ -1,6 +1,9 @@
-import type { PlainValue, SettingDefinition } from '@rbs/plugin-api';
+import { Dropdown } from '@rbs/plugin-api';
+import type { DropdownOption, PlainValue, SettingDefinition } from '@rbs/plugin-api';
+import { useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { DraftBox } from './DraftBox';
 import { settingValue } from './setting-value';
 import { revealTheme } from './theme-reveal';
 
@@ -14,7 +17,10 @@ export type SettingControlProps = {
   value: PlainValue;
   label: string;
   choiceWords: (choice: string) => string;
-  isDisabled: boolean;
+  // The values a text setting offers in a dropdown, when its plugin gives them.
+  valueOptions: readonly DropdownOption[] | undefined;
+  // A project setting's box keeps what is typed once, so each value is one undo step.
+  isProject: boolean;
   change: (value: PlainValue) => void;
 };
 
@@ -34,17 +40,9 @@ function chooseTheme(
   });
 }
 
-function ChoiceButtons({
-  fullName,
-  choices,
-  value,
-  label,
-  choiceWords,
-  isDisabled,
-  change,
-}: ChoiceProps) {
+function ChoiceButtons({ fullName, choices, value, label, choiceWords, change }: ChoiceProps) {
   return (
-    <fieldset className="rbs-choice-buttons" disabled={isDisabled}>
+    <fieldset className="rbs-choice-buttons">
       <legend className="rbs-hidden">{label}</legend>
       {choices.map((choice) => (
         <label key={choice}>
@@ -64,41 +62,87 @@ function ChoiceButtons({
   );
 }
 
-function ChoiceList({ choices, value, label, choiceWords, isDisabled, change }: ChoiceProps) {
+function ChoiceList({ choices, value, label, choiceWords, change }: ChoiceProps) {
   return (
-    <select
-      aria-label={label}
+    <Dropdown
+      label={label}
+      options={choices.map((choice) => ({ value: choice, label: choiceWords(choice) }))}
       value={typeof value === 'string' ? value : ''}
-      disabled={isDisabled}
-      onChange={(event) => {
-        change(event.target.value);
-      }}
-    >
-      {choices.map((choice) => (
-        <option key={choice} value={choice}>
-          {choiceWords(choice)}
-        </option>
-      ))}
-    </select>
+      onChange={change}
+    />
   );
 }
 
-// A number that breaks the setting's rules, like a slow speed of 9 s, is not kept.
+function isAllowedNumber(definition: SettingDefinition, typed: number): boolean {
+  return settingValue(definition, typed) === typed;
+}
+
+// A number that breaks the setting's rules, like a slow speed of 9 s, is not kept, and its box says so.
 function NumberField(props: SettingControlProps): ReactNode {
-  const { definition, value, label, isDisabled, change } = props;
+  const { definition, value, label, change } = props;
   const rules = definition.type === 'number' ? definition.rules : undefined;
+  const [isWrong, setIsWrong] = useState(false);
+  if (props.isProject) {
+    return (
+      <DraftBox
+        type="number"
+        label={label}
+        kept={typeof value === 'number' ? String(value) : ''}
+        isAllowed={(typed) => typed !== '' && isAllowedNumber(definition, Number(typed))}
+        keep={(typed) => {
+          change(Number(typed));
+        }}
+      />
+    );
+  }
   return (
     <input
       type="number"
       aria-label={label}
+      aria-invalid={isWrong}
       defaultValue={typeof value === 'number' ? value : undefined}
       min={rules?.min}
       max={rules?.max}
       step="any"
-      disabled={isDisabled}
       onChange={(event) => {
         const typed = event.target.valueAsNumber;
-        if (settingValue(definition, typed) === typed) change(typed);
+        setIsWrong(!isAllowedNumber(definition, typed));
+        if (isAllowedNumber(definition, typed)) change(typed);
+      }}
+    />
+  );
+}
+
+// A value stored by another plugin, like a sound that isn't in the list, still shows as itself.
+function withValue(options: readonly DropdownOption[], value: string): readonly DropdownOption[] {
+  if (options.some((option) => option.value === value)) return options;
+  return [...options, { value, label: value }];
+}
+
+// A text with values to pick from is a dropdown; a project text is kept once it is typed; a user's text as typed.
+function TextField(props: SettingControlProps): ReactNode {
+  const { value, label, change } = props;
+  const text = typeof value === 'string' ? value : '';
+  if (props.valueOptions !== undefined) {
+    return (
+      <Dropdown
+        label={label}
+        options={withValue(props.valueOptions, text)}
+        value={text}
+        onChange={change}
+      />
+    );
+  }
+  if (props.isProject) {
+    return <DraftBox type="text" label={label} kept={text} isAllowed={() => true} keep={change} />;
+  }
+  return (
+    <input
+      type="text"
+      aria-label={label}
+      value={text}
+      onChange={(event) => {
+        change(event.target.value);
       }}
     />
   );
@@ -106,7 +150,7 @@ function NumberField(props: SettingControlProps): ReactNode {
 
 /** The control for one setting: a switch, a row of buttons, a dropdown, or a box to type in. */
 export function SettingControl(props: SettingControlProps): ReactNode {
-  const { definition, value, label, isDisabled, change } = props;
+  const { definition, value, label, change } = props;
   switch (definition.type) {
     case 'yes-no':
       return (
@@ -115,7 +159,6 @@ export function SettingControl(props: SettingControlProps): ReactNode {
           role="switch"
           aria-label={label}
           checked={value === true}
-          disabled={isDisabled}
           onChange={(event) => {
             change(event.target.checked);
           }}
@@ -132,16 +175,6 @@ export function SettingControl(props: SettingControlProps): ReactNode {
     case 'number':
       return <NumberField {...props} />;
     case 'text':
-      return (
-        <input
-          type="text"
-          aria-label={label}
-          value={typeof value === 'string' ? value : ''}
-          disabled={isDisabled}
-          onChange={(event) => {
-            change(event.target.value);
-          }}
-        />
-      );
+      return <TextField {...props} />;
   }
 }

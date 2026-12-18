@@ -1,98 +1,120 @@
 {
+  "title": "資料",
+  "description": "每個積木串有一個放值的堆疊，還有存放具名值的字典。",
   "palettes": {
     "heap": "堆疊",
     "dictionary": "字典"
   },
+  "errors": {
+    "notAHeap": "這不是堆疊。堆疊是放在方括號裡的清單，例如 [1, 2, 3]。",
+    "notADictionary": "這不是字典。字典放在大括號裡，例如 {\"key\": 0}。",
+    "reservedName": "「{key}」不能在這裡當名稱。請換一個。",
+    "missingFile": "選一個加進專案的資料檔案。如果已經選了，表示這個瀏覽器沒有它：請再加一次。",
+    "otherSite": "只能用這個應用程式的網站或它的伺服器上的網址。試試像 /heap.json 這樣的網址。",
+    "pageUnread": "沒辦法從這個網址載入堆疊。請檢查這個頁面是否存在而且會回應。",
+    "pageUnsent": "沒辦法把堆疊傳送到這個網址。請檢查這個頁面是否存在而且會回應。"
+  },
   "push": {
     "label": "存入堆疊",
-    "slots": {
-      "value": "值"
-    }
+    "slots": { "value": "值" },
+    "help": "把一個值放到堆疊的最上面。"
   },
   "pop": {
-    "label": "取出堆疊"
+    "label": "取出堆疊",
+    "help": "把堆疊最上面的值拿下來並給回來。空的堆疊會給 0。"
   },
   "index": {
-    "label": "索引堆",
-    "slots": {
-      "index": "指數"
-    }
+    "label": "堆疊索引",
+    "slots": { "index": "索引" },
+    "help": "給回堆疊裡這個位置的值，從 1 開始數。-1 是最後一個值。"
   },
   "set-entry": {
-    "slots": {
-      "index": "指數",
-      "value": "值"
-    }
+    "label": "設定堆疊項目",
+    "slots": { "index": "索引", "value": "值" },
+    "help": "把一個值放到堆疊裡的這個位置，從 1 開始數。"
   },
   "length": {
-    "label": "堆疊長度"
+    "label": "堆疊長度",
+    "help": "給回堆疊裡有幾個值。"
   },
   "is-empty": {
-    "label": "堆空？"
+    "label": "堆疊是空的？",
+    "help": "如果堆疊裡沒有值，就是「是」。"
   },
   "empty": {
-    "label": "清除堆疊"
+    "label": "清空堆疊",
+    "help": "把堆疊裡的每個值都拿出來。"
   },
   "reverse": {
-    "label": "反向堆"
+    "label": "反轉堆疊",
+    "help": "把堆疊上下顛倒：最上面的值會跑到最下面。"
   },
   "heap": {
-    "label": "堆疊"
+    "label": "堆疊",
+    "help": "把整個堆疊用文字給回來，例如 [1, 2, 3]。"
   },
   "show-heap": {
-    "label": "顯示堆疊"
+    "label": "顯示堆疊",
+    "help": "印出整個堆疊，例如 [1, 2, 3]。"
   },
   "save-heap": {
-    "label": "保存堆疊",
-    "slots": {
-      "file": "文件"
-    }
+    "label": "儲存堆疊",
+    "slots": { "file": "檔案" },
+    "help": "把堆疊存成你電腦上的檔案。"
   },
   "set-heap": {
-    "label": "設定堆",
-    "slots": {
-      "heap": "堆疊"
-    }
+    "label": "設定堆疊",
+    "slots": { "heap": "堆疊" },
+    "help": "用方括號裡的清單填滿堆疊，例如 [1, 2, 3]。"
+  },
+  "load-heap": {
+    "label": "載入堆疊",
+    "slots": { "file": "檔案" },
+    "help": "用加進專案的資料檔案填滿堆疊，檔案裡要有像 [1, 2, 3] 這樣的清單。"
+  },
+  "load-heap-from-web": {
+    "label": "從網路載入堆疊",
+    "slots": { "address": "網址" },
+    "help": "從這個應用程式的網站或它的伺服器上的網址填滿堆疊，這個網址會回傳像 [1, 2, 3] 這樣的清單。"
+  },
+  "save-heap-to-web": {
+    "label": "把堆疊儲存到網路",
+    "slots": { "address": "網址" },
+    "help": "把堆疊當成像 [1, 2, 3] 這樣的清單，傳送到這個應用程式的網站或它的伺服器上的網址。"
   },
   "set": {
     "label": "設定值",
-    "slots": {
-      "name": "姓名",
-      "key": "鑰匙",
-      "value": "值"
-    }
+    "slots": { "name": "名稱", "key": "鍵", "value": "值" },
+    "help": "把一個值存在這個名稱的字典裡的這個鍵下面。"
   },
   "get": {
-    "label": "獲得價值",
-    "slots": {
-      "name": "姓名",
-      "key": "鑰匙"
-    }
+    "label": "取得值",
+    "slots": { "name": "名稱", "key": "鍵" },
+    "help": "給回這個名稱的字典裡這個鍵下面的值，沒有的話就給 0。"
   },
   "dictionary": {
     "label": "字典",
-    "slots": {
-      "name": "姓名"
-    }
+    "slots": { "name": "名稱" },
+    "help": "把整個字典用文字給回來，例如 {\"key\": 0}。"
   },
   "show-dictionary": {
     "label": "顯示字典",
-    "slots": {
-      "name": "姓名"
-    }
+    "slots": { "name": "名稱" },
+    "help": "印出整個字典，例如 {\"key\": 0}。"
   },
   "save-dictionary": {
-    "label": "保存字典",
-    "slots": {
-      "name": "姓名",
-      "file": "文件"
-    }
+    "label": "儲存字典",
+    "slots": { "name": "名稱", "file": "檔案" },
+    "help": "把字典存成你電腦上的檔案。"
   },
   "set-dictionary": {
     "label": "設定字典",
-    "slots": {
-      "name": "姓名",
-      "dictionary": "字典"
-    }
+    "slots": { "name": "名稱", "dictionary": "字典" },
+    "help": "用大括號裡的文字填滿字典，例如 {\"key\": 0}。"
+  },
+  "load-dictionary": {
+    "label": "載入字典",
+    "slots": { "name": "名稱", "file": "檔案" },
+    "help": "用加進專案的資料檔案填滿字典，檔案裡要有像 {\"key\": 0} 這樣的文字。"
   }
 }

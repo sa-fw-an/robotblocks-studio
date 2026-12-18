@@ -1,4 +1,5 @@
-import type { PlainObject, PluginApi } from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
 import { askAi } from './ask-ai';
 import { newestMessages } from './chat-history';
@@ -6,13 +7,20 @@ import type { ChatCap, ChatReply } from './chat-history';
 import { failureText } from './debug-question';
 import { findLastFailure } from './run-failures';
 
-/** One message of the AI Debugger's chat. The AI's may hold a program in the code language, and the
+/** A checked place to learn more, from the server: its title and its web address. */
+export type LearnLink = { title: string; url: string };
+
+/** One message of Ask's Helper chat. The AI's may hold a program in the code language, and the
  * problem the app found reading it, when it still can't be read after one more try. */
 export type AssistantMessage = {
   role: 'learner' | 'ai';
   text: string;
   code?: string;
   problem?: string;
+  // The words offer a change, with no program yet: the app offers to ask for it.
+  canChange?: boolean;
+  // Checked places to learn more, shown under the words.
+  links?: LearnLink[];
   // The program is in the project now, so it goes to the model as the project, not again here.
   isPut?: boolean;
 };
@@ -35,24 +43,43 @@ function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainO
     text: sentText(message),
   }));
   const error = failureText(api.program.read(), findLastFailure());
-  return { guide: code.guide(), code: code.write(), error, messages: sent };
+  const project = api.program.read();
+  return { guide: code.guide(), code: code.write(), error, project, messages: sent };
 }
 
 /** The AI's answer, or words that say why there is none. */
 type Reply = ChatReply<AssistantMessage>;
 
+// The links come from outside the app, so only ones with a title and a plain web address are kept.
+function readLinks(links: PlainValue | undefined): LearnLink[] {
+  if (!Array.isArray(links)) return [];
+  const list: readonly PlainValue[] = links;
+  return list.flatMap((link) => {
+    if (!isPlainObject(link)) return [];
+    const { title, url } = link;
+    if (typeof title !== 'string' || typeof url !== 'string' || !/^https?:\/\//.test(url))
+      return [];
+    return [{ title, url }];
+  });
+}
+
+// The answer's words, whether they offer a change, and its links; the program, if any, is read after.
+function readAnswer(api: PluginApi, answer: PlainObject): AssistantMessage | undefined {
+  if (typeof answer.answer !== 'string') return undefined;
+  const text = answer.answer === '' ? api.text.find('debug.made') : answer.answer;
+  const message: AssistantMessage = { role: 'ai', text, links: readLinks(answer.links) };
+  return answer.canChange === true ? { ...message, canChange: true } : message;
+}
+
 async function askOnce(api: PluginApi, messages: readonly AssistantMessage[]): Promise<Reply> {
   const result = await askAi(api, '/ai/debug', chatBody(api, messages));
   if (!result.isAnswered) return { words: result.words };
-  const { answer, code } = result.answer;
-  if (typeof answer !== 'string') return { words: api.text.find('problems.badAnswer') };
-  const text = answer === '' ? api.text.find('debug.made') : answer;
-  if (typeof code !== 'string') return { message: { role: 'ai', text } };
+  const message = readAnswer(api, result.answer);
+  if (message === undefined) return { words: api.text.find('problems.badAnswer') };
+  const { code } = result.answer;
+  if (typeof code !== 'string') return { message };
   const problem = api.services.get<CodeService>('code').findProblem(code);
-  return {
-    message:
-      problem === undefined ? { role: 'ai', text, code } : { role: 'ai', text, code, problem },
-  };
+  return { message: problem === undefined ? { ...message, code } : { ...message, code, problem } };
 }
 
 // Sent for the model only, never shown: what the app couldn't read, so it writes the program again.
@@ -63,7 +90,7 @@ function fixRequest(problem: string): AssistantMessage {
   };
 }
 
-/** Sends the chat to the AI Debugger's route and gives the AI's answer. A program the app can't read
+/** Sends the chat to the Helper's route and gives the AI's answer. A program the app can't read
  * goes back once with its problem, for a fixed one; if that fails too, the first answer is kept with its problem. */
 export async function askAssistant(
   api: PluginApi,

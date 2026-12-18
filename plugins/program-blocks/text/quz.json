@@ -1,24 +1,59 @@
 {
   "title": "Programa",
+  "description": "Huk bloquekunata ruraq, tinkuchiq, purichiq, kuyuchiq, borraq bloquekuna, programa purishaqtin.",
   "palettes": {
     "program": "Programa"
   },
+  "errors": {
+    "noBlock": "Manam kanchu '{block}' id nisqayuq bloqueqa.",
+    "unknownBlock": "Chiqasta paqarichiyqa mana '{name}' nisqata riqsinchu. Kunka, tempo, ch’in, qallari, utaq bloquepa hunt’asqa sutinta llamk’achiy, turtle.forward hina.",
+    "notLoose": "'{block}' bloqueqa kikin pilanpa hanaqninpi kanan.",
+    "insideItself": "Huk pilaqa mana kikin ukhunpi tinkuchikuyta atinchu.",
+    "placeTaken": "'{block}' bloqueqa ña chaypi huk bloqueyuqmi.",
+    "pluggedBlock": "'{block}' bloqueqa huk t’uqupi k’askasqam, chayrayku mana sapallanta borrakuyta atinchu."
+  },
   "make-block": {
-    "label": "chiqasta paqarichiy",
+    "label": "bloque ruway",
     "slots": {
-      "name": "nombre",
+      "name": "suti",
       "inputs": "haykuna"
-    }
+    },
+    "help": "Musuq bloqueta ruran, id nisqantataq kutichin. Kunkata kunkawan, pusaq patawan, nota valorwan pruebay, sol, 4, 4 hina."
   },
   "connect-block": {
+    "label": "bloquekunata tinkuchiy",
+    "slots": {
+      "parent": "tayta",
+      "place": "maypi",
+      "child": "wawa"
+    },
     "options": {
-      "next": "uray"
-    }
+      "next": "urapi",
+      "do": "ukhupi"
+    },
+    "help": "Wawapa id nisqanwan pilata tayta bloquepa urayninpi, utaq ukhunpi warkun."
+  },
+  "run-block": {
+    "label": "bloqueta purichiy",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Kay id nisqayuq bloqueta purichin, urayninpi bloquekunatapas. Qallari bloqueqa kikin pilanta qallarichin."
   },
   "move-block": {
+    "label": "bloqueta kuyuchiy",
     "slots": {
+      "block": "bloque",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Kay id nisqayuq pilata llamkana pampapi x y nisqaman kuyuchin."
+  },
+  "delete-block": {
+    "label": "bloqueta borrar",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Kay id nisqayuq bloqueta borran, urayninpi ukhunpi sapa bloquetapas."
   }
 }

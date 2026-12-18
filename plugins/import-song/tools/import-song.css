@@ -1,0 +1,106 @@
+/* Import Music. Colours come only from the theme's CSS variables. */
+
+.import-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.import-body p {
+  margin: 0;
+}
+
+/* The drop target fills the window until a file is read. */
+.rbs-tool-body .import-drop {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 0.375rem;
+  min-height: 10rem;
+  padding: 1.5rem 1rem;
+  border: 1.5px dashed var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--rbs-surface-sunken);
+  text-align: center;
+}
+
+.import-drop .rbs-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--ui-muted);
+}
+
+.import-drop span {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: normal;
+}
+
+.rbs-tool-body .import-drop[data-over],
+.rbs-tool-body .import-drop:not(:disabled):hover {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 8%, var(--ui-panel));
+}
+
+.import-tune {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-muted);
+}
+
+.import-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.import-table caption {
+  padding-bottom: 0.375rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+  text-align: start;
+}
+
+.import-table th,
+.import-table td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: start;
+}
+
+.import-table thead th {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.import-table input[type='checkbox'] {
+  width: 1.125rem;
+  min-height: 1.125rem;
+  margin: 0;
+  accent-color: var(--ui-accent);
+}
+
+.import-warning {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ui-warning) 45%, var(--ui-border));
+  border-radius: var(--rbs-radius-control);
+  background: color-mix(in srgb, var(--ui-warning) 10%, var(--ui-panel));
+}
+
+.import-hint {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-body .import-drop {
+    transition:
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

@@ -7,7 +7,8 @@ export type UserSettings = {
   read: () => Readonly<Record<string, PlainValue>>;
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Changes one setting right away and stores it. A user setting is not an edit step, so undo skips it. */
+  /** Changes one setting right away and stores it. A user setting is not an edit step, so undo skips it.
+      Null forgets the user's own value, as Settings' Reset does, so the preset's value or the default shows. */
   change: (name: string, value: PlainValue) => Promise<void>;
 };
 

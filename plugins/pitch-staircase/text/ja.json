@@ -1,15 +1,35 @@
 {
-  "title": "音高の数列を作る",
+  "title": "音の階段",
+  "description": "周波数の比から音の高さの階段を作り、音階や和音として聞いて、アクションとして残します。",
   "templates": {
-    "pitch-staircase": "音高の数列を作る"
+    "pitch-staircase": "音の階段"
   },
   "pitch-staircase": {
-    "label": "音高の数列を作る"
+    "label": "音の階段",
+    "help": "クリックすると音の階段を開きます。中の音の高さやヘルツのブロックが 1 段ずつの階段になります。段をクリックすると、ある比だけはなれた段をたせます。"
   },
-  "playChord": "和音を再生する",
+  "playChord": "和音を鳴らす",
+  "playScale": "上がって下がって鳴らす",
   "ratio": "比率",
+  "ratioTop": "比の上の数",
+  "ratioBottom": "比の下の数",
+  "over": "/",
   "undo": "１つもどす",
-  "clear": "もとにもどす",
+  "clear": "クリア",
+  "save": "アクションとして保存",
+  "stairs": "段の一覧",
+  "stair": "{hertz} Hz、{pitch}、比 {ratio}",
+  "addStair": "この段の {ratio} 倍の段をたす",
   "play": "実行",
-  "actionName": "階段"
+  "playStair": "{pitch} を鳴らす",
+  "outOfRange": "その段は、段に使える周波数（27.5 Hz から 16744.04 Hz）の外にあります。",
+  "actionName": "階段",
+  "steps": {
+    "save": "階段をアクションとして保存する"
+  },
+  "toolDescription": "1 段ずつ音階を作ろう",
+  "more": "ほかの操作",
+  "stop": "停止",
+  "status": "段の数：{count}。段をクリックすると、{ratio} 倍高い段をたせます。",
+  "made": "音の階段のアクションを作りました。「１つもどす」で取り消せます。"
 }

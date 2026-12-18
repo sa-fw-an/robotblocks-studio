@@ -1,6 +1,20 @@
 {
   "title": "Cámara",
+  "description": "Cámaramanta siq’ikunata hap’iq bloquekuna, qhawana pampapi rikuchinapaq. Videoqa kay aparatollapim qhipakun.",
+  "refused": "Cámaraqa wañuchisqa, chaymi cámarapa siq’inkunaqa ch’usaq. Navegadorpi cámarata saqiy chaykunata llamk’achinaykipaq.",
   "palettes": {
     "camera": "Cámara"
+  },
+  "camera": {
+    "label": "cámara",
+    "help": "Kunan cámara rikusqanpa siq’in, rikuchiy, avatar bloquekunapaq. Waqachiyta ñit’ispaqa navegadorqa huk kutilla cámarata mañakun."
+  },
+  "video": {
+    "label": "video",
+    "help": "Sapa purispa cámaramanta musuq siq’i. Huk wiñaypaq muyuypi rikuchiy kuyuq videota rikunaykipaq."
+  },
+  "stop-camera": {
+    "label": "cámarata sayachiy",
+    "help": "Cámarata kacharin, chaymi k’anchaynin wañun. Sayachiypas kaytam ruwan."
   }
 }

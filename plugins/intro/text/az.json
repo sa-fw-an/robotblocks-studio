@@ -1,0 +1,29 @@
+{
+  "title": "Giriş",
+  "description": "Tətbiq ilk dəfə açılanda göstərilən qısa film: bloklar bir-birinə taxıldıqca sakit bir dünya oyanır.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Tax. Çal. Yarat.",
+  "chapterLine": "Fəsil 1 · Nəsə yarat",
+  "captions": {
+    "quiet": "Bir vaxtlar dünya sakit idi.",
+    "firstBlock": "Sonra kimsə ilk bloku taxdı.",
+    "townWakes": "Hər blok bir səs çıxardı və şəhərcik oyandı.",
+    "turtleDraws": "Tısbağa oyandı və çəkməyə başladı.",
+    "yourTurn": "İndi növbə səndədir."
+  },
+  "blocks": {
+    "start": "başla",
+    "noteC": "nota Do",
+    "noteE": "nota Mi",
+    "drum": "təbil",
+    "noteG": "nota Sol",
+    "penDown": "Qələmi endir"
+  },
+  "soundOff": "Səs söndürülüb",
+  "soundOn": "Səs açıqdır",
+  "continue": "Davam et"
+}

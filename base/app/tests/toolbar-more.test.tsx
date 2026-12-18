@@ -5,9 +5,10 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceDefinition, PluginApi } from '@rbs/plugin-api';
-import { SEA_WITH_PIECES, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
 
-// happy-dom lays nothing out, so every toolbar item is 50 px wide, the run tray 100 px, and the toolbar `room` px.
+// happy-dom lays nothing out, so every toolbar item is 50 px wide, the run buttons 100 px together, and the toolbar `room` px.
 const ITEM_WIDTH = 50;
 const RUN_WIDTH = 100;
 const sizes = { room: 1000 };

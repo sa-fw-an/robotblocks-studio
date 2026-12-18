@@ -1,6 +1,12 @@
 {
+  "title": "Sampler",
+  "description": "Bulite ma ọ bụ dekọọ ụda, tọọ pitch e dekọrọ ya na ya, ma kpọọ ya dị ka ngwa egwu site na tọọ ngwa egwu.",
+  "templates": {
+    "sampler": "sampler"
+  },
   "sampler": {
-    "label": "sampler"
+    "label": "sampler",
+    "help": "Pịa ka imepe ngwaọrụ Sampler, nke na-edozi ngwa egwu sample dị n'ime ya."
   },
   "sample-instrument": {
     "label": "sample",
@@ -10,6 +16,53 @@
       "pitch": "pitch",
       "octave": "octave",
       "cents": "cents"
-    }
+    },
+    "help": "Na-eme ngwa egwu nwere aha a site na faịlụ ụda e dekọrọ na pitch a, maka tọọ ngwa egwu."
+  },
+  "tool": {
+    "title": "Sampler",
+    "line": "Dekọọ ụda ma kpọọ ya dị ka ndetu",
+    "sound": "Ụda",
+    "pitch": "E dekọrọ ya na",
+    "useIt": "Kpọọ ya site na tọọ ngwa egwu {name}.",
+    "noFile": "Ọ dịbeghị ụda.",
+    "upload": "Bulite ụda",
+    "refused": "Enweghị ike iji faịlụ ahụ. Họrọ faịlụ ụda nke 20 MB ma ọ bụ obere karịa.",
+    "playSample": "Kpọọ ụda ahụ",
+    "playPitch": "Kpọọ pitch ahụ",
+    "noSampler": "Ọrụ a enwebeghị ngọngọ sampler.",
+    "addSampler": "Tinye ngọngọ sampler",
+    "record": "Dekọọ",
+    "stopRecording": "Kwụsị",
+    "recording": "Na-edekọ… Pịa Kwụsị ka iji ya dị ka sample.",
+    "micRefused": "Enweghị ike iji igwe okwu. Kwe ka ọ rụọ ọrụ n'ihe nchọgharị, ma ọ bụ bulite ụda kama.",
+    "tuner": "Ihe ndozi ụda",
+    "tuneWhat": "Bulite ma ọ bụ dekọọ ụda ka idozi ya.",
+    "finding": "Na-achọta pitch…",
+    "noPitch": "Ụda a enweghị pitch doro anya.",
+    "heard": "Ọ dị ka {note} ({hz} Hz), cents {cents} site na {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Tọgharia",
+    "listen": "Dozie ụda site na igwe okwu",
+    "listening": "Na-ege ntị… Bụọ abụ ma ọ bụ kpọọ otu ndetu.",
+    "liveHeard": "Ụda gị dị ka {note}, cents {cents} site na {target}.",
+    "wave": "Ọdịdị ebili mmiri nke ụda ahụ",
+    "made": "Emeela ngọngọ sampler. Wepu na-eweghachi ya."
+  },
+  "edits": {
+    "addSampler": "Tinye ngọngọ sampler",
+    "change": "Gbanwee sample ahụ",
+    "chooseFile": "Họrọ ụda sample ahụ"
+  },
+  "custom-sample": {
+    "label": "sample faịlụ ụda",
+    "slots": {
+      "file": "faịlụ",
+      "pitch": "pitch",
+      "octave": "octave"
+    },
+    "help": "Na-akpọ faịlụ ụda dị ka ngwa egwu, e dekọrọ na pitch a. Tinye ya na tọọ ngwa egwu."
   }
 }

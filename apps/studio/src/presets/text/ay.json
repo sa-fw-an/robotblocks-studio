@@ -1,0 +1,21 @@
+{
+  "starter": {
+    "name": "Qalltiri",
+    "about": "Jisk'a wawanakataki, nayrir kayunakataki: juk'a bloquenaka, jach'a botonanaka."
+  },
+  "music": {
+    "name": "Música",
+    "about": "Juk'amp jaqinakataki, aulanakataki: música, tarulanaka, dibujaña."
+  },
+  "art": {
+    "name": "Arte",
+    "about": "Dibujañataki, matemáticataki, jan sonidoni."
+  },
+  "studio": {
+    "name": "Estudio",
+    "about": "Yatiñan luririnakataki: taqi plugin, herramienta, hurquñanaka."
+  },
+  "custom": {
+    "about": "Mä preset archiwut jist'aratawa."
+  }
+}

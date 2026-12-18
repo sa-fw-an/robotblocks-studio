@@ -47,13 +47,14 @@ type TurtleThreadMemory = {
   // The corners of the shape being filled, one list for each part drawn without lifting the pen, or null when no `fill` is running.
   fillParts: StagePoint[][] | null;
   isHollow: boolean;
-  isWrapping: boolean;
+  // null when no `wrap` block is around the blocks running: the project's wrap setting decides then.
+  isWrapping: boolean | null;
   // The moves and turns made inside the note being built, drawn once music plans the note.
   noteSteps: NoteStep[];
 };
 
 type TurtleSharedMemory = {
-  // One turtle per stack, by the stack's top block id. Play makes this fresh, so every turtle goes home.
+  // One turtle per stack, by the stack's top block id. Play makes this fresh, so every turtle goes back to its start place.
   turtles: Record<string, Turtle>;
   // For each stack, the run times its floating ♪ marks end, so a turtle shows only a few at once.
   noteMarkEnds: Record<string, number[]>;
@@ -66,7 +67,7 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     turtle: thread.home,
     fillParts: null,
     isHollow: false,
-    isWrapping: false,
+    isWrapping: null,
     noteSteps: [],
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },

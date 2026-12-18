@@ -1,14 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseProjectAction, openApp, openFile, workspace, workspaceBlocks } from './app-page';
+import { openAppAtPicker, presetPicker, closeHome, openApp } from './app-page';
+import { openPluginsPage } from './settings-page';
+import { openFile } from './open-project-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 
 const TWO_COUNTERS = readFileSync(new URL('../tests/projects/two-counters.json', import.meta.url));
 const TWO_COUNTERS_BLOCKS = 11;
 
-async function openPluginsScreen(page: Page): Promise<Locator> {
-  await chooseProjectAction(page, 'Plugins and presets…');
-  return page.getByRole('dialog', { name: 'Plugins and presets' });
+// Escape closes Settings from any control on its Plugins page.
+async function closeSettings(screen: Locator): Promise<void> {
+  await screen.page().keyboard.press('Escape');
+  await expect(screen).toHaveCount(0);
 }
 
 async function openTwoCounters(page: Page): Promise<void> {
@@ -32,33 +36,59 @@ async function flipSwitch(screen: Locator, name: string): Promise<void> {
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
-test('Welcome picks a preset, once per user', async ({ page }) => {
+test('Settings › Plugins shows What you make and every switch in place, with no second dialog', async ({
+  page,
+}) => {
   await openApp(page);
-  const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
+  const screen = await openPluginsPage(page);
 
-  await welcome.getByRole('button', { name: /Starter/ }).click();
-  await expect(welcome).toHaveCount(0);
-  // Ticked, so the welcome tour does not open again after the reload.
+  await expect(screen.getByRole('group', { name: 'What you make' })).toBeVisible();
+  await expect(screen.getByRole('searchbox', { name: 'Find a plugin' })).toBeVisible();
+  await expect(screen.getByRole('switch', { name: 'Drums' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+});
+
+test('a switch on the Plugins page keeps Settings open, and Escape then closes it', async ({
+  page,
+}) => {
+  await openApp(page);
+  const screen = await openPluginsPage(page);
+
+  await flipSwitch(screen, 'Drums');
+
+  await expect(screen).toBeVisible();
+  await expect(screen.getByRole('switch', { name: 'Drums' })).toBeFocused();
+  await closeSettings(screen);
+});
+
+test('the picker picks a preset, once per user', async ({ page }) => {
+  await openAppAtPicker(page);
+  const picker = presetPicker(page);
+
+  await picker.getByRole('radio', { name: 'Starter', exact: true }).click();
+  await picker.getByRole('button', { name: 'Start' }).click();
+  await expect(picker).toHaveCount(0);
+  // The welcome tour opens after the picker; it does not open again after the reload.
   const tour = page.getByRole('dialog', { name: 'Welcome tour' });
-  await tour.getByRole('checkbox', { name: "Don't show again" }).check();
   await tour.getByRole('button', { name: 'Close the tour' }).click();
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
   await expect(screen.getByRole('radio', { name: /Starter/ })).toBeChecked();
   await page.reload();
+  await closeHome(page);
   await expect(workspace(page)).toBeVisible();
 
-  await expect(welcome).toHaveCount(0);
-  const screenAfterReload = await openPluginsScreen(page);
+  await expect(picker).toHaveCount(0);
+  const screenAfterReload = await openPluginsPage(page);
   await expect(screenAfterReload.getByRole('radio', { name: /Starter/ })).toBeChecked();
 });
 
-test('Every plugin can be turned on/off from the Plugins screen without a reload of the page (only an app rebuild).', async ({
+test('Every plugin can be turned on/off from Settings › Plugins without a reload of the page (only an app rebuild).', async ({
   page,
 }) => {
   await openApp(page);
   // A mark on the page itself: a reload would wipe it, a rebuild keeps it.
   await page.evaluate(() => Reflect.set(window, 'rbsSamePage', true));
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
   const names = await screen.locator('.rbs-plugin-name').allInnerTexts();
   expect(names.length).toBeGreaterThan(0);
 
@@ -72,7 +102,7 @@ test('Every plugin can be turned on/off from the Plugins screen without a reload
 
 test('a plugin switch works with the keyboard alone', async ({ page }) => {
   await openApp(page);
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
   const drums = screen.getByRole('switch', { name: 'Drums' });
 
   await drums.focus();
@@ -86,10 +116,15 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
 }) => {
   await openApp(page);
   await openTwoCounters(page);
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
 
   await flipSwitch(screen, 'Logic');
-  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
+  // The project uses Logic, so the app offers to turn it back on; this test keeps it off.
+  await page
+    .getByRole('alertdialog', { name: 'Turn on plugins?' })
+    .getByRole('button', { name: 'Not now' })
+    .click();
+  await closeSettings(screen);
 
   await expect(workspaceBlocks(page)).toHaveCount(TWO_COUNTERS_BLOCKS);
   await expect(
@@ -103,11 +138,11 @@ test('changing preset mid-edit keeps the project and its undo history', async ({
   await workspace(page).getByRole('button', { name: 'times: 3' }).first().click();
   await page.getByRole('dialog').getByRole('textbox').fill('7');
   await page.getByRole('dialog').getByRole('button', { name: 'OK' }).click();
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
 
   await screen.getByRole('radio', { name: /Art/ }).click();
   await expect(screen.getByRole('switch', { name: 'Sound' })).not.toBeChecked();
-  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
+  await closeSettings(screen);
 
   await expect(workspace(page).getByRole('button', { name: 'times: 7' })).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
@@ -116,10 +151,10 @@ test('changing preset mid-edit keeps the project and its undo history', async ({
 
 test('Opening a project that uses a plugin that is off offers to turn it on', async ({ page }) => {
   await openApp(page);
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
   await screen.getByRole('radio', { name: /Art/ }).click();
   await expect(screen.getByRole('switch', { name: 'Drums' })).not.toBeChecked();
-  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
+  await closeSettings(screen);
   // Drums is in the catalog but off; robot is in no catalog, so it is never offered.
   const projectText = TWO_COUNTERS.toString('utf8').replace(
     '"plugins": [{ "name": "logic", "version": 1 }]',
@@ -138,7 +173,7 @@ test('Opening a project that uses a plugin that is off offers to turn it on', as
   await offer.getByRole('button', { name: 'Turn on' }).click();
 
   await expect(offer).toHaveCount(0);
-  const screenAgain = await openPluginsScreen(page);
+  const screenAgain = await openPluginsPage(page);
   await expect(screenAgain.getByRole('switch', { name: 'Drums' })).toBeChecked();
 });
 
@@ -146,7 +181,7 @@ test('Turn all on and Turn all off flip every plugin, and Reset to preset brings
   page,
 }) => {
   await openApp(page);
-  const screen = await openPluginsScreen(page);
+  const screen = await openPluginsPage(page);
 
   await screen.getByRole('button', { name: 'Turn all on' }).click();
   await expect(screen.getByRole('switch', { checked: false })).toHaveCount(0);

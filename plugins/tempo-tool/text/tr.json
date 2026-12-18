@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Bir tempoyu dinlemek, değiştirmek ve vurmak için metronomlar; sonra onu tempo ayarla blokları olarak sakla.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Tempo aracını açmak için tıkla. İçindeki her tempo ayarla ya da ana tempo bloğu için bir metronom gösterir."
+  },
+  "play": "Çal",
+  "stop": "Durdur",
+  "makeBlocks": "Blok yap",
+  "metronome": "{number}. metronom",
+  "bpm": "Dakikadaki vuruş",
+  "slower": "Daha yavaş",
+  "faster": "Daha hızlı",
+  "tap": "Vur",
+  "tapAgain": "Yeniden vur",
+  "toolLine": "Vuruşu ayarla ve hisset",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Vuruşu duymak için Çal'a bas ya da onu kendin vur.",
+    "playing": "Çalıyor. Bir tempoyu değiştir ve hemen dinle.",
+    "made": "Tempo ayarla blokları yapıldı. Geri Al onları geri alır."
+  },
+  "names": {
+    "largo": "Largo: çok yavaş",
+    "adagio": "Adagio: yavaş",
+    "andante": "Andante: yürüyüş hızında",
+    "moderato": "Moderato: orta",
+    "allegro": "Allegro: hızlı",
+    "presto": "Presto: çok hızlı"
+  },
+  "steps": {
+    "makeTempo": "Tempo blokları yap"
   }
 }

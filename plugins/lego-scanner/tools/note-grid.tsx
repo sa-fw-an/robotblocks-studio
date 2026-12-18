@@ -17,7 +17,7 @@ const ARROW_MOVES: Record<string, Place> = {
 const PERCENT = 100;
 
 // Named as it is written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major.
-function pitchLabel(api: PluginApi, pitch: Pitch | undefined): string {
+export function pitchLabel(api: PluginApi, pitch: Pitch | undefined): string {
   if (pitch === undefined) return '';
   const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(pitch);
   if (semitones === undefined) return `${pitch.name} ${String(pitch.octave)}`;
@@ -108,9 +108,36 @@ function Cells({ api, scanner }: PartProps): ReactNode {
   );
 }
 
+// The live camera, else the chosen picture, at the chosen zoom around its middle, as the scan reads it.
+function BoardPicture({ api, scanner }: PartProps): ReactNode {
+  const style = { transform: `scale(${String(scanner.zoom / PERCENT)})` };
+  if (scanner.live.isLive) {
+    return (
+      <video
+        ref={scanner.live.video}
+        className="lego-scanner-picture"
+        style={style}
+        aria-label={api.text.find('livePicture')}
+        autoPlay
+        muted
+        playsInline
+      />
+    );
+  }
+  if (scanner.picture === undefined) return null;
+  return (
+    <img
+      className="lego-scanner-picture"
+      style={style}
+      src={scanner.picture.url}
+      alt={api.text.find('picture')}
+    />
+  );
+}
+
 /** The picture with the grid over it: a row for each pitch of the key, high at the top, a column for each 1/8 note. */
 export function NoteGrid({ api, scanner }: PartProps): ReactNode {
-  const { picture } = scanner;
+  const isEmpty = scanner.picture === undefined && !scanner.live.isLive;
   // The rows are named again as soon as the project's key changes.
   const musicKey = api.services.get<MusicKeyService>('music.key');
   useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
@@ -122,10 +149,8 @@ export function NoteGrid({ api, scanner }: PartProps): ReactNode {
           <li key={row}>{pitchLabel(api, pitch)}</li>
         ))}
       </ul>
-      <div className={picture === undefined ? 'lego-scanner-board is-empty' : 'lego-scanner-board'}>
-        {picture !== undefined && (
-          <img className="lego-scanner-picture" src={picture.url} alt={api.text.find('picture')} />
-        )}
+      <div className={isEmpty ? 'lego-scanner-board is-empty' : 'lego-scanner-board'}>
+        <BoardPicture api={api} scanner={scanner} />
         <Cells api={api} scanner={scanner} />
         <SweepLine api={api} scanner={scanner} />
       </div>

@@ -1,4 +1,5 @@
-import type { StagePoint } from './services';
+import { colorToRgb } from './color-formula';
+import type { StageColor, StagePoint } from './services';
 import { leavePointer, movePointer, pressPointer } from './stage-pointer';
 import type { Pixel, StagePointer } from './stage-pointer';
 import type { StagePicture } from './stage-picture';
@@ -41,55 +42,86 @@ function readPixel(canvas: PixelCanvas, middle: StagePoint, at: StagePoint): Pix
   return { red, green, blue, alpha };
 }
 
-/** The pixel at a stage point: the drawing's, or where the drawing is clear, the backdrop's, grid lines included. */
-export function readStagePixel(
-  layers: { drawing: PixelCanvas; backdrop: PixelCanvas },
-  middle: StagePoint,
-  at: StagePoint,
-): Pixel {
+function isScreenColor(pixel: Pixel, color: StageColor): boolean {
+  const { red, green, blue } = colorToRgb(color);
+  return pixel.red === red && pixel.green === green && pixel.blue === blue;
+}
+
+/** The stage layers a pixel is read from, and the background the screen paints when no block set one. */
+type PixelLayers = {
+  drawing: PixelCanvas;
+  backdrop: PixelCanvas;
+  screenBackground: () => StageColor;
+};
+
+/** The pixel at a stage point: the drawing's, or where the drawing is clear, the backdrop's, grid lines included.
+    Where the backdrop shows only the screen's background, the pixel is clear, so the project's own background
+    is read instead: a dark theme never changes what a block reads. */
+export function readStagePixel(layers: PixelLayers, middle: StagePoint, at: StagePoint): Pixel {
   const drawn = readPixel(layers.drawing, middle, at);
-  return drawn.alpha === 0 ? readPixel(layers.backdrop, middle, at) : drawn;
+  if (drawn.alpha !== 0) return drawn;
+  const backdrop = readPixel(layers.backdrop, middle, at);
+  return isScreenColor(backdrop, layers.screenBackground()) ? CLEAR_PIXEL : backdrop;
 }
 
 /** The holder of the stage canvases, the drawing and backdrop canvases, the picture and its pointer. */
-export type PointerParts = {
+export type PointerParts = PixelLayers & {
   holder: HTMLElement;
-  drawing: PixelCanvas;
-  backdrop: PixelCanvas;
   picture: StagePicture;
   pointer: StagePointer;
 };
 
-/** Follows the pointer over the stage view and lets the pointer read the picture. Gives back a stop. */
-export function watchPointer(parts: PointerParts): () => void {
+type PointerKind = 'pointermove' | 'pointerdown' | 'pointerup' | 'pointerleave' | 'pointercancel';
+
+// What each pointer event on the stage view does to the stage's pointer.
+function makeHandlers(parts: PointerParts): Record<PointerKind, (event: PointerEvent) => void> {
   const { holder, picture, pointer } = parts;
   const pointAt = (event: PointerEvent) => {
     const box = holder.getBoundingClientRect();
     const view = { left: box.left, top: box.top, width: box.width, height: box.height };
     return toStagePoint({ ...view, middle: picture.middle }, event.clientX, event.clientY);
   };
-  const onMove = (event: PointerEvent) => {
-    movePointer(pointer, picture, pointAt(event));
+  return {
+    pointermove: (event) => {
+      movePointer(pointer, picture, pointAt(event));
+    },
+    pointerdown: (event) => {
+      // Keeps the moves coming when a drag goes past the stage's edge.
+      holder.setPointerCapture(event.pointerId);
+      pressPointer(pointer, picture, pointAt(event), true);
+    },
+    pointerup: (event) => {
+      pressPointer(pointer, picture, pointAt(event), false);
+    },
+    pointerleave: () => {
+      leavePointer(pointer, picture);
+    },
+    pointercancel: () => {
+      leavePointer(pointer, picture);
+    },
   };
-  const onDown = (event: PointerEvent) => {
-    pressPointer(pointer, picture, pointAt(event), true);
-  };
-  const onUp = (event: PointerEvent) => {
-    pressPointer(pointer, picture, pointAt(event), false);
-  };
-  const onLeave = () => {
-    leavePointer(pointer);
-  };
-  holder.addEventListener('pointermove', onMove);
-  holder.addEventListener('pointerdown', onDown);
-  holder.addEventListener('pointerup', onUp);
-  holder.addEventListener('pointerleave', onLeave);
+}
+
+/** Follows the pointer over the stage view, lets the pointer read the picture and set the cursor. Gives back a stop. */
+export function watchPointer(parts: PointerParts): () => void {
+  const { holder, picture, pointer } = parts;
+  const handlers = makeHandlers(parts);
+  holder.addEventListener('pointermove', handlers.pointermove);
+  holder.addEventListener('pointerdown', handlers.pointerdown);
+  holder.addEventListener('pointerup', handlers.pointerup);
+  holder.addEventListener('pointerleave', handlers.pointerleave);
+  holder.addEventListener('pointercancel', handlers.pointercancel);
   pointer.readPixel = (at) => readStagePixel(parts, picture.middle, at);
+  pointer.showCursor = (cursor) => {
+    holder.style.cursor = cursor;
+  };
   return () => {
-    holder.removeEventListener('pointermove', onMove);
-    holder.removeEventListener('pointerdown', onDown);
-    holder.removeEventListener('pointerup', onUp);
-    holder.removeEventListener('pointerleave', onLeave);
+    holder.removeEventListener('pointermove', handlers.pointermove);
+    holder.removeEventListener('pointerdown', handlers.pointerdown);
+    holder.removeEventListener('pointerup', handlers.pointerup);
+    holder.removeEventListener('pointerleave', handlers.pointerleave);
+    holder.removeEventListener('pointercancel', handlers.pointercancel);
     pointer.readPixel = undefined;
+    pointer.showCursor = undefined;
   };
 }

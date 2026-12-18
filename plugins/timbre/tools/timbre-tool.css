@@ -1,70 +1,89 @@
 /* The Timbre tool. Colours come only from the theme's CSS variables. */
 
-.timbre-instrument {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+/* The sound's parts in two columns, one column once the window is narrow. */
+.timbre-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 0.75rem;
 }
 
-.timbre-instrument p,
+@container (max-width: 34rem) {
+  .timbre-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timbre-column {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
 .timbre-hint {
   margin: 0;
   color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
 }
 
-.timbre-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.5rem 0.75rem 0.75rem;
-}
-
-.timbre-section legend {
-  padding-inline: 0.25rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.timbre-kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-}
-
-.timbre-kind {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 40px;
-}
-
+/* A label, its control and its number on one line. */
 .timbre-setting {
   display: grid;
-  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 2fr) 3.5rem;
+  grid-template-columns: minmax(5rem, 1fr) minmax(6rem, 2fr) 2.75rem;
   align-items: center;
   gap: 0.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
 }
 
-.timbre-setting select {
+.timbre-setting .rbs-dropdown {
   grid-column: 2 / 4;
 }
 
+.rbs-tool-body .timbre-setting input[type='range'] {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--ui-accent);
+}
+
 .timbre-setting output {
+  color: var(--ui-text);
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
+/* One filter or partial, set apart from the next by a thin line. */
 .timbre-row {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.375rem;
   padding-block-end: 0.5rem;
   border-block-end: 1px solid var(--ui-border);
 }
 
 .timbre-remove {
-  align-self: flex-end;
+  justify-self: end;
+}
+
+.rbs-tool-body .timbre-add {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+}
+
+/* How loud a note is over time: the line in the accent colour, on a sunken strip. */
+.timbre-envelope {
+  width: 100%;
+  height: 4rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+}
+
+.timbre-envelope polyline {
+  fill: none;
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }

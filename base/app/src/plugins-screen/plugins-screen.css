@@ -1,31 +1,27 @@
-/* The Plugins and presets screen. Colours come only from the theme's CSS variables. */
+/* The Plugins page in Settings. Colours come only from the theme's CSS variables. */
 
-.rbs-plugins-screen {
-  width: min(48rem, 94vw);
+/* What you make sits like a setting row: its name and help line, then the cards, then a line under it. */
+.rbs-preset-group {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0 1rem;
+  border: none;
+  border-block-end: 1px solid var(--ui-border);
 }
 
-/* It opens outside the window, so the phone layout's rule for dialogs can't reach it; the same sizes choose it. */
-@media (max-width: 599px), (max-height: 499px) {
-  .rbs-dialog.rbs-plugins-screen {
-    inset: 0;
-    width: auto;
-    border: none;
-    border-radius: 0;
-  }
+.rbs-preset-group legend {
+  padding: 0;
+}
+
+.rbs-preset-group .rbs-setting-help {
+  display: block;
+  margin: 0.25rem 0 0;
 }
 
 .rbs-preset-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--rbs-gap);
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.rbs-preset-cards legend {
-  margin-block-end: var(--rbs-gap);
-  font-weight: var(--rbs-weight-strong);
+  margin-block-start: 0.75rem;
 }
 
 /* A preset card has the welcome's card look and icon tile (look.css); the chosen one also gets a tick. */
@@ -85,6 +81,13 @@
 .rbs-plugin-tool-buttons {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--rbs-gap);
+}
+
+.rbs-plugin-tool-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .rbs-plugin-tools input {
@@ -94,7 +97,7 @@
 }
 
 .rbs-plugin-list {
-  margin: 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -104,7 +107,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
+  padding: 1rem 0;
   border-block-end: 1px solid var(--ui-border);
 }
 
@@ -137,4 +140,26 @@
 
 .rbs-plugin-about {
   flex-basis: 100%;
+}
+
+/* Save as preset and Open preset sit under the cards, apart from the plugin list below. */
+.rbs-preset-files {
+  margin-block-end: 1.5rem;
+}
+
+/* Opened at a group, like Tools, the page stops with the group's heading in view, not under the edge. */
+.rbs-plugin-group {
+  scroll-margin-block-start: 2.5rem;
+}
+
+/* Each group of plugins has a small heading, with room above it to set it apart from the group before. */
+.rbs-plugin-group h4 {
+  margin: 1.5rem 0 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-plugin-row > .rbs-icon-button {
+  flex: none;
 }

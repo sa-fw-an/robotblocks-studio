@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ToolChoices } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { WAVES } from '../design-parts';
 import { chooseSynthStep, setSettingStep } from '../timbre-edits';
@@ -113,25 +114,24 @@ function DuoSettings(props: SectionProps): ReactNode {
 /** Which synth the timbre is, and that synth's own settings. */
 export function SynthSection(props: SectionProps): ReactNode {
   const { api, design, top } = props;
+  const title = api.text.find('tool.synth');
   return (
-    <fieldset className="timbre-section rbs-tool-box">
-      <legend>{api.text.find('tool.synth')}</legend>
-      <div className="timbre-kinds">
-        {KINDS.map(({ kind, block }) => (
-          <label key={kind} className="timbre-kind">
-            <input
-              type="radio"
-              name={`timbre-synth-${top}`}
-              checked={design.synth.kind === kind}
-              onChange={() => {
-                props.apply((project) => chooseSynthStep(project, top, block));
-              }}
-            />
-            {api.text.find(`tool.kinds.${kind}`)}
-          </label>
-        ))}
-      </div>
+    <section role="group" aria-label={title} className="rbs-tool-card">
+      <h3 className="rbs-tool-heading">{title}</h3>
+      <ToolChoices
+        label={title}
+        choices={KINDS.map(({ kind }) => ({
+          value: kind,
+          label: api.text.find(`tool.kinds.${kind}`),
+        }))}
+        chosen={design.synth.kind}
+        onChoose={(kind) => {
+          const block = KINDS.find((each) => each.kind === kind)?.block;
+          if (block === undefined || kind === design.synth.kind) return;
+          props.apply((project) => chooseSynthStep(project, top, block));
+        }}
+      />
       <SynthSettings {...props} />
-    </fieldset>
+    </section>
   );
 }

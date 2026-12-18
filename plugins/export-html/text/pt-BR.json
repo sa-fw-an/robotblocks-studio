@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Página web",
+  "description": "Salva o seu projeto como uma página web que toca ele, sem editor e sem instalar nada, e abre essa página de novo como projeto.",
+  "label": "Página web que toca o projeto (HTML)",
+  "notOurPage": "Essa página web não tem nenhum projeto. Abra uma página que este app salvou com Exportar."
+}

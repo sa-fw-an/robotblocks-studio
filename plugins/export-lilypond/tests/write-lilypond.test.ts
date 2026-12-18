@@ -88,7 +88,7 @@ test('a part with no name gets no instrument name, and the title is quoted safel
   );
 
   expect(text).toContain('  title = "My \\"best\\" \\\\ song"');
-  expect(text).toContain('    \\new Staff \\partOne');
+  expect(text).toContain('    \\new Staff { \\clef "treble" \\partOne }');
 });
 
 test("a whole-bar rest is LilyPond's R, as long as the bar", () => {

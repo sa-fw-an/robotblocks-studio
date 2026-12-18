@@ -1,165 +1,552 @@
 {
-  "title": "Lógica nisqa",
+  "title": "Lógica",
+  "description": "Muyuykuna, akllaykuna, ruwaykuna, tikrakuqkuna, lluqsichiykuna, yupaykuna, arí/manan, ñit’iy ima.",
+  "printed": "Ñit’isqa qillqa",
   "palettes": {
     "flow": "Purisqan",
     "action": "Ruway",
-    "boxes": "Cajas nisqakunata",
-    "number": "Yupana",
-    "boolean": "Boolean nisqa",
-    "extras": "Extras nisqakuna"
+    "boxes": "Tikrakuqkuna",
+    "number": "Yupay",
+    "boolean": "Arí/manan",
+    "extras": "Yapakuna"
+  },
+  "templates": {
+    "switch": "akllana"
+  },
+  "errors": {
+    "reservedName": "'{name}' nisqaqa mana tikrakuqpa sutin hina llamk’achikuyta atinchu. Hukta akllay.",
+    "noVariable": "Mana kanchu '{name}' sutiyuq tikrakuq.",
+    "variableNotNumber": "'{name}' tikrakuqqa yupayta hap’inan t’ikranapaq.",
+    "noAction": "Mana kanchu '{name}' sutiyuq ruway.",
+    "twoActions": "'{name}' sutiyuq iskay ruwaykuna kanku.",
+    "noReturnValue": "'{name}' ruwayqa mana chanita kutichimurqanchu.",
+    "notInAction": "Kayqa huk ruway ukhullapim llamk’an.",
+    "notInSwitch": "Kayqa huk akllana ukhullapim llamk’an.",
+    "noInput": "Kay ruwayman mana {number} haykuna yupayta qukurqanchu.",
+    "divideByZero": "Mana ch’usaqwan rakinkimanchu.",
+    "noAnswer": "Chaypaqqa mana kutichiy kanchu.",
+    "negativeSquareRoot": "{value} nisqapa saphinta mana hurquyta atinkichu, ch’usaqmanta aswan pisi kasqanrayku.",
+    "notFromMinusOneToOne": "Kayqa −1 manta 1 kama yupayta munan, ichaqa {value} kan.",
+    "emptyRange": "Uraymanta, hanaqmanta ima hukniray yupaykuna kanan.",
+    "notWhole": "Iskaynin yupaykunam hunt’a yupaykuna kanan, ichaqa {left}, {right} kanku."
+  },
+  "repeat": {
+    "label": "kutipay",
+    "slots": {
+      "times": "kutikuna"
+    },
+    "help": "Ukhupi bloquekunata kutin kutin purichin, nisqayki hayk’a kutikama."
   },
   "forever": {
-    "label": "wiñaypaq"
+    "label": "wiñaypaq",
+    "help": "Ukhupi bloquekunata kutin kutin purichin, programa sayanankama."
+  },
+  "if": {
+    "label": "sichus",
+    "slots": {
+      "test": "qhawana"
+    },
+    "help": "Ukhupi bloquekunata purichin qhawana arí kaptillan."
   },
   "if-else": {
+    "label": "sichus",
+    "slots": {
+      "test": "qhawana"
+    },
     "mouths": {
       "then": "chaynaqa",
       "else": "mana chayqa"
-    }
+    },
+    "help": "Qhawana arí kaptinqa, 'chaynaqa' nisqapi bloquekunata purichin. Mana kaptinqa, 'mana chayqa' nisqapi bloquekunata purichin."
+  },
+  "while": {
+    "label": "arí kaptinkama",
+    "slots": {
+      "test": "qhawana"
+    },
+    "help": "Ukhupi bloquekunata kutin kutin purichin, qhawana arí kaqtinkama."
+  },
+  "until": {
+    "label": "arí kanankama",
+    "slots": {
+      "test": "qhawana"
+    },
+    "help": "Ukhupi bloquekunata kutin kutin purichin, qhawana arí kanankama."
+  },
+  "wait-until": {
+    "label": "arí kanankama suyay",
+    "slots": {
+      "test": "qhawana"
+    },
+    "help": "Qhawana arí kanankama suyan, chaymanta qatipan."
   },
   "switch": {
-    "label": "tinkuchiy",
+    "label": "akllana",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "Ukhuman 'caso' bloquekunata churay. Ñawpaq caso chaninpa kay chaniwan kikin kaqtam purichin."
   },
   "case": {
     "label": "caso",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "'akllana' ukhuman rin. Kay chani akllanapa chaninwan kikin kaptin ukhupi bloquekunata purichin."
   },
   "default": {
-    "label": "Chhaynapaq rurasqa"
+    "label": "mana tupaptin",
+    "help": "'akllana' ukhupi qhipa bloque kanan. Hanaqninpi mana ima caso tupaptin ukhupi bloquekunata purichin."
   },
   "stop": {
-    "label": "Sayachiy"
+    "label": "sayachiy",
+    "help": "Kasqan muyuymanta utaq ruwaymanta lluqsin. Iskayninpa hawanpiqa kay tawqata sayachin."
   },
   "start": {
     "label": "qallari",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Ukhupi bloquekunaqa Waqachiyta ñit’iptiyki purinku."
   },
   "action": {
     "label": "ruway",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Sutiyuq bloquekunapa huñun. 'ruwachiy' utaq 'yupachiy' bloquewan purichiy."
   },
   "do": {
-    "label": "Ruray",
+    "label": "ruwachiy",
     "slots": {
-      "name": "nombre",
+      "name": "suti",
       "inputs": "haykuna"
-    }
+    },
+    "help": "Kay sutiyuq ruwayta purichin, kay haykunakunatataq qun. Mana haykunakuna kaptin, huk ruway ukhupi, chay ruwaypa haykunankunata qatichin."
   },
   "calc": {
-    "label": "Yuyakukuy",
+    "label": "yupachiy",
     "slots": {
-      "name": "nombre",
+      "name": "suti",
       "inputs": "haykuna"
-    }
+    },
+    "help": "Kay sutiyuq ruwayta purichin, kutichisqan chanitataq kutichimun."
   },
   "input": {
     "label": "haykuna",
     "slots": {
-      "number": "yupana"
-    }
+      "number": "yupay"
+    },
+    "help": "Kay ruwayman qusqa haykunakunamanta huknin: 1 haykunam ñawpaq kaq."
   },
   "return": {
-    "label": "kuti",
+    "label": "kutichiy",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "Ruwayta tukuchin, kay chanitataq 'yupachiy' bloqueman kutichin."
   },
   "when-i-receive": {
+    "label": "chaskiptiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Ukhupi bloquekunaqa sapa kuti kay suti lluqsichisqa kaptin purinku."
   },
   "broadcast": {
     "label": "lluqsichiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq llapan 'chaskiptiy' tawqakunata qallarichin, chaymanta chayllam qatipan."
   },
   "broadcast-and-wait": {
+    "label": "lluqsichiy, suyay",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq llapan 'chaskiptiy' tawqakunata qallarichin, llapanku tukunankamataq suyan."
+  },
+  "listen": {
+    "label": "sapa kuti",
+    "slots": {
+      "event": "ruwakuy",
+      "action": "ruway"
+    },
+    "help": "Kunanmanta, sapa kuti kay suti lluqsichisqa kaptin, ruwayta kay tawqapa tortugan hina purichin."
   },
   "set": {
+    "label": "takyachiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti",
+      "value": "kayman"
+    },
+    "help": "Huk chanita tikrakuqman churan."
   },
   "get": {
-    "label": "tawa k'uchu",
+    "label": "tikrakuq",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Tikrakuqpi chanita kutichimun."
   },
   "change-by": {
+    "label": "t’ikray",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti",
+      "by": "kaywan"
+    },
+    "help": "Kay yupayta tikrakuqpi yupayman yapan. Pisi yupayta llamk’achiy qichunaykipaq."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Iskay yupaykunata yapan. Rakisqa yupaykunaqa chiqanlla qhipakunku. Huknin simi kaptinqa, hukllachan: 'kunka ' + 4 nisqaqa 'kunka 4' kan."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Paña yupayta lluq’i yupaymanta qichun. Rakisqa yupaykunaqa chiqanlla qhipakunku."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Iskay yupaykunata miraychin. Rakisqa yupaykunaqa chiqanlla qhipakunku."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Lluq’i yupayta paña yupaywan rakin. Rakisqa yupaykunaqa chiqanlla qhipakunku."
+  },
+  "mod": {
+    "label": "puchu",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Lluq’i yupayta paña yupaywan rakispa puchuqta kutichimun."
+  },
+  "power": {
+    "label": "atiy",
+    "slots": {
+      "left": "yupay",
+      "right": "atiy"
+    },
+    "help": "Huk yupayta kikinwan kay hayk’a kutita miraychin: 2 atiy 3 nisqaqa 8 kan."
   },
   "sqrt": {
     "label": "saphi",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Kikinwan miraychisqa kay yupayta ruwaq yupayta kutichimun."
   },
   "abs": {
     "label": "abs",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Yupayta mana pisi siñanwan kutichimun."
   },
   "negative": {
+    "label": "−",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Yupayta siñanta tikrasqata kutichimun: 5 nisqaqa −5 kan."
   },
   "round-down": {
-    "label": "int",
+    "label": "uraman muyuchiy",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Kay yupaypi utaq uranpi hunt’a yupayta kutichimun: 2.5 nisqaqa 2 kan."
+  },
+  "round": {
+    "label": "muyuchiy",
+    "slots": { "value": "yupay" },
+    "help": "Aswan qayllapi kaq hunt’a yupayta kutichimun: 2.5 nisqaqa 3 kan, 2.4 nisqaqa 2 kan."
+  },
+  "round-up": {
+    "label": "hanayman muyuchiy",
+    "slots": { "value": "yupay" },
+    "help": "Kay yupaypi utaq hanaqninpi hunt’a yupayta kutichimun: 2.5 nisqaqa 3 kan."
+  },
+  "random": {
+    "label": "suerte",
+    "slots": {
+      "from": "kaymanta",
+      "to": "kaykama"
+    },
+    "help": "Suertewan akllasqa hunt’a yupayta kutichimun, ñawpaq yupaymanta iskay kaqkama."
+  },
+  "one-of": {
+    "label": "hukninta",
+    "slots": {
+      "left": "kayta",
+      "right": "chayta"
+    },
+    "help": "Iskay chanikunamanta hukninta kutichimun, suertewan akllasqata."
+  },
+  "distance": {
+    "label": "karukay",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Iskay chiqankuna hayk’a karupi kasqankuta kutichimun."
+  },
+  "keep-between": {
+    "label": "chawpipi waqaychay",
+    "slots": {
+      "value": "yupay",
+      "low": "uray",
+      "high": "hanaq"
+    },
+    "help": "Yupayta kutichimun, ichaqa manam hayk’aqpas uraymanta aswan pisichu nitaq hanaqmanta aswan hatunchu: 15 nisqa 0, 10 chawpipi waqaychasqa 10 kan. Uray, hanaq ima mayqin ladomanpas kanmanku."
+  },
+  "blend": {
+    "label": "chaqruy",
+    "slots": {
+      "from": "kaymanta",
+      "to": "kaykama",
+      "amount": "hayk’a"
+    },
+    "help": "Ñawpaq yupaymanta iskay kaqkama ñanpi huk yupayta kutichimun: hayk’a 0 ñawpaq kaq, 1 iskay kaq, 0.5 kuskanpi."
+  },
+  "rescale": {
+    "label": "huk tupuman apay",
+    "slots": {
+      "value": "yupay",
+      "from-low": "uraymanta",
+      "from-high": "hanaqmanta",
+      "to-low": "urayman",
+      "to-high": "hanaqman"
+    },
+    "help": "Huk yupayta huk tupumanta huk tupuman apan: 5 nisqaqa 0 manta 10 kama kuskanpi, chaymi 50 kanqa, 0 manta 100 kama kuskanpi."
+  },
+  "gcd": {
+    "label": "mch",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Iskaynin yupaykunata rakiq aswan hatun hunt’a yupayta kutichimun: 12, 18 nisqakunapa mchnin 6 kan."
+  },
+  "lcm": {
+    "label": "mcm",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Iskaynin yupaykuna rakisqan aswan huch’uy hunt’a yupayta kutichimun: 4, 6 nisqakunapa mcmnin 12 kan."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "k’uchu" },
+    "help": "Radianpi k’uchup senonta kutichimun. π radianqa kuskan muyuymi."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "k’uchu" },
+    "help": "Radianpi k’uchup cosenonta kutichimun. π radianqa kuskan muyuymi."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "k’uchu" },
+    "help": "Radianpi k’uchup tangententa kutichimun. π radianqa kuskan muyuymi."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "yupay" },
+    "help": "Senon kay yupay kaq k’uchuta radianpi kutichimun. Yupayqa −1 manta 1 kama kanan."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "yupay" },
+    "help": "Cosenon kay yupay kaq k’uchuta radianpi kutichimun. Yupayqa −1 manta 1 kama kanan."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "yupay" },
+    "help": "Tangenten kay yupay kaq k’uchuta radianpi kutichimun."
+  },
+  "to-degrees": {
+    "label": "gradoman",
+    "slots": { "value": "k’uchu" },
+    "help": "Radianpi k’uchuta gradoman tukuchin: π nisqaqa 180 kan."
+  },
+  "to-radians": {
+    "label": "radianman",
+    "slots": { "value": "k’uchu" },
+    "help": "Gradopi k’uchuta radianman tukuchin: 180 nisqaqa π kan."
+  },
+  "pi": {
+    "label": "π",
+    "help": "π kutichimun, 3.14159 hina: huk muyuq rakhun hayk’a kuti patanta muyun."
+  },
+  "e": {
+    "label": "e",
+    "help": "e yupayta kutichimun, 2.71828 hina."
+  },
+  "and": {
+    "label": "hinallataq",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, iskayninku arí kaptin."
+  },
+  "or": {
+    "label": "utaq",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, hukninku utaq iskayninku arí kaptin."
   },
   "not": {
     "label": "mana",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "Aríta mananman, manantataq ariman t’ikran."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, iskaymanta hukllan arí kaptin."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, iskay chanikuna kikin kaptinku."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, iskay chanikuna hukniray kaptinku."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, lluq’i yupay paña yupaymanta aswan pisi kaptin."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, lluq’i yupay paña yupaymanta aswan hatun kaptin."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, lluq’i yupay paña yupaymanta aswan pisi utaq kikin kaptin."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "lluq’i",
+      "right": "paña"
+    },
+    "help": "Arí, lluq’i yupay paña yupaymanta aswan hatun utaq kikin kaptin."
   },
   "yes-no": {
+    "label": "arí/manan",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "Mana t’ikrakuq arí utaq manan."
+  },
+  "number": {
+    "label": "yupay",
+    "slots": {
+      "value": "yupay"
+    },
+    "help": "Yupay kikin. Huk t’uqumanta yupayta hawaman aysay hukta hap’inaykipaq."
+  },
+  "fraction": {
+    "label": "rakisqa yupay",
+    "slots": {
+      "value": "rakisqa yupay"
+    },
+    "help": "Chiqan rakisqa yupay, 1/4 hina."
+  },
+  "text": {
+    "label": "qillqa",
+    "slots": {
+      "value": "qillqa"
+    },
+    "help": "Simikuna kikinkuna."
+  },
+  "wait": {
+    "label": "suyay",
+    "slots": {
+      "seconds": "segundokuna"
+    },
+    "help": "Kay hayk’a segundota suyan, chaymanta qatipan."
   },
   "print": {
-    "label": "ñit'iy",
+    "label": "willay",
     "slots": {
-      "value": "tupu"
-    }
+      "value": "chani"
+    },
+    "help": "Kakusqan barrapi huk chanita rikuchin."
   },
   "comment": {
-    "label": "rimariy",
+    "label": "yuyarina",
     "slots": {
       "text": "qillqa"
-    }
+    },
+    "help": "Programaykita ñawinchaq runakunapaq willakuy. Purispaqa mana imatapas ruwanchu."
+  },
+  "breakpoint": {
+    "label": "sayana",
+    "help": "Kaypi llapan programata sayaykachin, qhawarinaykipaq. Qatipay utaq Huk puriyta ñit’iy qatipanaykipaq."
   },
   "as-fraction": {
+    "label": "rakisqa yupay hina",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Yupayta rakisqa yupay hina kutichimun: 0.5 nisqaqa 1/2 kan."
   },
   "to-letter": {
-    "label": "ASCIIman",
+    "label": "letraman",
     "slots": {
-      "value": "yupana"
-    }
+      "value": "yupay"
+    },
+    "help": "Kay yupayniyuq letrata kutichimun: 65 nisqaqa A, 97 nisqaqa a."
   }
 }

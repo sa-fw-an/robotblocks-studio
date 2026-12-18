@@ -1,0 +1,68 @@
+{
+  "title": "Sampler",
+  "description": "Upload or record a sound, set the pitch it was recorded at, and play it as an instrument with set instrument.",
+  "templates": {
+    "sampler": "sampler"
+  },
+  "sampler": {
+    "label": "sampler",
+    "help": "Click to open the Sampler tool, which sets up the sample instrument inside."
+  },
+  "sample-instrument": {
+    "label": "sample",
+    "slots": {
+      "name": "name",
+      "file": "file",
+      "pitch": "pitch",
+      "octave": "octave",
+      "cents": "cents"
+    },
+    "help": "Makes an instrument with this name from a sound file recorded at this pitch, for set instrument."
+  },
+  "tool": {
+    "title": "Sampler",
+    "line": "Record a sound and play it as notes",
+    "sound": "Sound",
+    "pitch": "Recorded at",
+    "useIt": "Play it with set instrument {name}.",
+    "noFile": "No sound yet.",
+    "upload": "Upload a sound",
+    "refused": "That file can't be used. Pick a sound file of 20 MB or less.",
+    "playSample": "Play the sound",
+    "playPitch": "Play the pitch",
+    "noSampler": "This project has no sampler block yet.",
+    "addSampler": "Add a sampler block",
+    "record": "Record",
+    "stopRecording": "Stop",
+    "recording": "Recording… Press Stop to use it as the sample.",
+    "micRefused": "The microphone can't be used. Allow it in the browser, or upload a sound instead.",
+    "tuner": "Tuner",
+    "tuneWhat": "Upload or record a sound to tune it.",
+    "finding": "Finding the pitch…",
+    "noPitch": "This sound has no clear pitch.",
+    "heard": "It sounds like {note} ({hz} Hz), {cents} cents from {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Reset",
+    "listen": "Tune with the microphone",
+    "listening": "Listening… Sing or play a note.",
+    "liveHeard": "You sound like {note}, {cents} cents from {target}.",
+    "wave": "The sound's waveform",
+    "made": "Made a sampler block. Undo takes it back."
+  },
+  "edits": {
+    "addSampler": "Add a sampler block",
+    "change": "Change the sample",
+    "chooseFile": "Choose the sample's sound"
+  },
+  "custom-sample": {
+    "label": "sound file sample",
+    "slots": {
+      "file": "file",
+      "pitch": "pitch",
+      "octave": "octave"
+    },
+    "help": "Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
+  }
+}

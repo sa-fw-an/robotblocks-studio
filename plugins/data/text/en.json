@@ -9,7 +9,10 @@
     "notAHeap": "This isn't a heap. A heap is a list in brackets, like [1, 2, 3].",
     "notADictionary": "This isn't a dictionary. A dictionary is in curly brackets, like {\"key\": 0}.",
     "reservedName": "'{key}' can't be used as a name here. Please choose another.",
-    "missingFile": "Choose a data file added to the project. If it is chosen, this browser doesn't have it: add it again."
+    "missingFile": "Choose a data file added to the project. If it is chosen, this browser doesn't have it: add it again.",
+    "otherSite": "Only addresses on this app's site or its server can be used. Try an address like /heap.json.",
+    "pageUnread": "Couldn't load the heap from this address. Check that the page is there and answers.",
+    "pageUnsent": "Couldn't send the heap to this address. Check that the page is there and answers."
   },
   "push": {
     "label": "push",
@@ -68,6 +71,16 @@
     "label": "load heap",
     "slots": { "file": "file" },
     "help": "Fills the heap from a data file added to the project, holding a list like [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "load heap from web",
+    "slots": { "address": "address" },
+    "help": "Fills the heap from a web address on this app's site or its server, which answers with a list like [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "save heap to web",
+    "slots": { "address": "address" },
+    "help": "Sends the heap, as a list like [1, 2, 3], to a web address on this app's site or its server."
   },
   "set": {
     "label": "set value",

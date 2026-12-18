@@ -82,6 +82,7 @@
   },
   "tool": {
     "title": "Timbre",
+    "line": "Da forma al sonido de tu propio instrumento",
     "useIt": "Tócalo con poner instrumento {name}.",
     "play": "Tocar",
     "synth": "Sintetizador",
@@ -116,7 +117,9 @@
     "addPartial": "Añadir un parcial",
     "remove": "Quitar",
     "noTimbre": "Este proyecto aún no tiene un bloque timbre.",
-    "addTimbre": "Añadir un bloque timbre"
+    "noInstrument": "Aún no hay instrumento.",
+    "addTimbre": "Añadir un bloque timbre",
+    "made": "Bloque timbre creado. Deshacer lo quita."
   },
   "edits": {
     "addTimbre": "Añadir un bloque timbre",

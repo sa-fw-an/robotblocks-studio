@@ -1,5 +1,108 @@
 {
+  "title": "Tempérament",
+  "description": "Vois et écoute chaque degré d'un système d'accordage, avec son ratio et ses cents, et garde-le comme bloc définir le tempérament.",
+  "templates": {
+    "temperament": "tempérament"
+  },
   "temperament": {
-    "label": "tempérament"
+    "label": "tempérament",
+    "help": "Clique pour ouvrir l'outil Tempérament. Mets un bloc définir le tempérament à l'intérieur pour partir de son accordage."
+  },
+  "tuning": "Tempérament",
+  "base": "Hauteur de base",
+  "playAll": "Tout jouer",
+  "stop": "Arrêter",
+  "makeBlocks": "Créer les blocs",
+  "editAsCustom": "Modifier en personnalisé",
+  "addStep": "Ajouter un degré",
+  "removeStep": "Enlever un degré",
+  "ratioOf": "Ratio du degré {number}",
+  "centsOf": "Cents du degré {number}",
+  "refused": "Ça ne va pas : chaque degré doit être plus haut que le précédent et plus bas que l'octave, où le tempérament se répète.",
+  "circle": "Chaque degré du tempérament sur un cercle de demi-tons égaux",
+  "playStep": "Jouer le degré {number}",
+  "table": {
+    "step": "Degré",
+    "ratio": "Ratio",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Demi-ton égal le plus proche, écart en cents"
+  },
+  "temperaments": {
+    "equal": "égal (12 degrés)",
+    "just": "intonation juste",
+    "pythagorean": "pythagoricien",
+    "meantone": "mésotonique (quart de comma, 12 degrés)",
+    "equal-5": "égal (5 degrés)",
+    "equal-7": "égal (7 degrés)",
+    "equal-17": "égal (17 degrés)",
+    "equal-19": "égal (19 degrés)",
+    "equal-31": "égal (31 degrés)",
+    "meantone-third": "mésotonique (1/3 de comma, 19 degrés)",
+    "meantone-quarter": "mésotonique (1/4 de comma, 21 degrés)",
+    "custom": "personnalisé"
+  },
+  "steps": {
+    "makeTemperament": "Créer un bloc tempérament",
+    "copyToCustom": "Copier dans le tempérament personnalisé",
+    "changeStep": "Changer un degré du tempérament personnalisé",
+    "addStep": "Ajouter un degré au tempérament personnalisé",
+    "removeStep": "Enlever un degré du tempérament personnalisé",
+    "divideEqually": "Diviser le tempérament personnalisé en degrés égaux",
+    "changeOctave": "Changer l'octave du tempérament personnalisé",
+    "loadScala": "Charger un fichier .scl dans le tempérament personnalisé",
+    "stackRatio": "Empiler un ratio dans le tempérament personnalisé",
+    "newTemperament": "Créer un nouveau tempérament",
+    "renameTemperament": "Renommer un tempérament",
+    "applyPreview": "Appliquer les changements écoutés d’abord"
+  },
+  "saveScala": "Enregistrer en fichier .scl",
+  "equalDivision": "Divisions égales",
+  "fromStep": "Du degré",
+  "toStep": "au degré",
+  "divisions": "Divisions",
+  "divide": "Diviser",
+  "octaveSpace": "Taille de l'octave",
+  "changeOctave": "Changer l'octave",
+  "scalaProblems": {
+    "empty": "Ce fichier .scl est vide : il n'a ni description ni nombre de hauteurs.",
+    "badCount": "Ce fichier .scl n'a pas de nombre de hauteurs, de 1 à 500, après sa description.",
+    "wrongCount": "Ce fichier .scl dit qu'il a {expected} hauteurs, mais il en a {found}.",
+    "badPitch": "Ce fichier .scl a une ligne qui n'est pas une hauteur : « {line} ». Une hauteur, ce sont des cents comme 701.955, ou un ratio comme 3/2.",
+    "notRising": "Les hauteurs de ce fichier .scl doivent chacune être plus hautes que la précédente.",
+    "unreadable": "Impossible de lire ce fichier.",
+    "badJson": "Ce fichier .json ne peut pas être lu : il lui faut un nombre de hauteurs et leurs ratios, de 1 jusqu'à l'octave.",
+    "wrongType": "Choisis un fichier .scl ou .json."
+  },
+  "toolDescription": "Change la façon dont les notes sont accordées",
+  "more": "Plus d'actions",
+  "customHeading": "Changer le tempérament personnalisé",
+  "status": "{temperament} : {count} degrés depuis {base}, {hertz} Hz",
+  "made": "Bloc tempérament créé. Annuler le retire.",
+  "importFile": "Importer un fichier .scl ou .json",
+  "saveJson": "Enregistrer en fichier .json",
+  "moveStep": "Cents du degré {number} sur le cercle",
+  "stackRatio": "Ratio répété",
+  "ratio": "Ratio",
+  "times": "Fois",
+  "stack": "Répéter",
+  "cancel": "Annuler",
+  "temperamentName": "Nom",
+  "nameRefused": "Ce nom ne peut pas être utilisé : choisis-en un qui n’est pas vide, pas déjà pris, et qui n’est pas un des tempéraments intégrés.",
+  "namedHeading": "Changer {name}",
+  "newTemperament": {
+    "action": "Nouveau tempérament…",
+    "title": "Nouveau tempérament",
+    "confirm": "Créer"
+  },
+  "renameTemperament": {
+    "action": "Renommer…",
+    "title": "Renommer le tempérament",
+    "confirm": "Renommer"
+  },
+  "preview": {
+    "switch": "Écouter les changements avant de les appliquer",
+    "notApplied": "Pas encore appliqué",
+    "apply": "Appliquer"
   }
 }

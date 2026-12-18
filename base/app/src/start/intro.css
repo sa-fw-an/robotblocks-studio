@@ -1,0 +1,241 @@
+/* The intro: a still title screen over the whole page, on the page's own background.
+   Colours come only from the theme's CSS variables. */
+
+.rbs-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+/* The screen takes focus only so it hears keys; it is not a control, so it shows no ring. */
+.rbs-intro:focus {
+  outline: none;
+}
+
+.rbs-intro-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rbs-intro-title img {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.rbs-intro-title h1 {
+  margin: 1.75rem 0 0;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.rbs-intro-title p {
+  margin: 0.875rem 0 0;
+  color: var(--ui-muted);
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+}
+
+.rbs-intro-title .rbs-intro-hint {
+  margin-block-start: 3.5rem;
+  font-size: var(--rbs-text-sm);
+  font-weight: 400;
+}
+
+.rbs-intro-skip {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.5rem;
+  min-height: var(--rbs-touch);
+  padding: 0 1.125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rbs-intro-skip:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-intro-skip:hover {
+    border-color: var(--rbs-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The icon, the name and the line come up one after another, slowly. */
+  .rbs-intro-title > * {
+    animation: rbs-reveal var(--rbs-motion-reveal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-intro-title > :nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .rbs-intro-title > :nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  .rbs-intro-title > :nth-child(4) {
+    animation-delay: 900ms;
+  }
+
+  /* Leaving, everything fades into the page's background, like a chapter break: slow, and nothing moves.
+     Intro.tsx waits as long before the next screen comes in on the same background. */
+  .rbs-intro[data-leaving] > * {
+    animation: rbs-intro-leave 900ms cubic-bezier(0.45, 0, 0.55, 1) both;
+  }
+}
+
+/* With reduced motion it is a plain short fade. */
+@media (prefers-reduced-motion: reduce) {
+  .rbs-intro[data-leaving] > * {
+    animation: rbs-intro-leave 150ms linear both;
+  }
+}
+
+.rbs-intro[data-leaving] {
+  pointer-events: none;
+}
+
+@keyframes rbs-intro-leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* A plugin's intro: it fills the window on the curtain colour, set by FilmIntro. The plugin draws inside it;
+   the curtain covers it all when the intro leaves. */
+.rbs-intro-film {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rbs-intro-film:focus {
+  outline: none;
+}
+
+.rbs-intro-film[data-phase='black'],
+.rbs-intro-film[data-phase='up'] {
+  pointer-events: none;
+}
+
+/* The intro's own buttons, like Skip, in the film's colours: they borrow the words' colour. A plugin may use
+   this class for its buttons too, so they all match. */
+.rbs-intro-film-button,
+.rbs-intro-film .rbs-intro-skip {
+  position: static;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, currentcolor 40%, transparent);
+  border-radius: var(--rbs-radius-control);
+  background: inherit;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rbs-intro-film-button[aria-pressed='true'] {
+  border-color: currentcolor;
+}
+
+.rbs-intro-film-button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-intro-film-button:hover,
+  .rbs-intro-film .rbs-intro-skip:hover {
+    background: color-mix(in srgb, currentcolor 14%, transparent);
+  }
+}
+
+.rbs-intro-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rbs-intro-curtain p {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+/* The chapter break. These times are the ones in chapter-break.ts: to black, hold, fade up. */
+.rbs-intro-film[data-chapter='full'] .rbs-intro-curtain {
+  animation: rbs-intro-to-black 1400ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.rbs-intro-film[data-chapter='full'] .rbs-intro-curtain p {
+  animation: rbs-intro-chapter-line 1360ms 980ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.rbs-intro-film[data-chapter='short'] .rbs-intro-curtain {
+  animation: rbs-intro-to-black 350ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.rbs-intro-film[data-chapter='full'][data-phase='up'] {
+  animation: rbs-intro-leave 1000ms 400ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.rbs-intro-film[data-chapter='short'][data-phase='up'] {
+  animation: rbs-intro-leave 500ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.rbs-intro-film[data-chapter='plain'][data-phase='up'] {
+  animation: rbs-intro-leave 200ms ease both;
+}
+
+@keyframes rbs-intro-to-black {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rbs-intro-chapter-line {
+  0% {
+    opacity: 0;
+  }
+
+  40%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

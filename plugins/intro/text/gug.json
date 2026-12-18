@@ -1,0 +1,29 @@
+{
+  "title": "Ñemoñepyrũ",
+  "description": "Película mbykymi ojehecháva peteĩha jey app ojeavri jave: peteĩ yvy kirirĩ opáy bloque oñembojoajúvo.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Embojoaju. Embopu. Ejapo.",
+  "chapterLine": "Vore 1 · Ejapo mba’e",
+  "captions": {
+    "quiet": "Yma, ko yvy kirirĩ voi.",
+    "firstBlock": "Upéi peteĩ tapicha ombojoaju bloque peteĩha.",
+    "townWakes": "Opa bloque ojapo peteĩ pu, ha táva opáy.",
+    "turtleDraws": "Karumbe opáy ha oñepyrũ ohai.",
+    "yourTurn": "Ko’ág̃a nde jey."
+  },
+  "blocks": {
+    "start": "ñepyrũ",
+    "noteC": "embopu nota C",
+    "noteE": "embopu nota E",
+    "drum": "embopu angu’atarara",
+    "noteG": "embopu nota G",
+    "penDown": "emboguejy haiha"
+  },
+  "soundOff": "Pu ogue",
+  "soundOn": "Pu hendy",
+  "continue": "Eku’ejey"
+}

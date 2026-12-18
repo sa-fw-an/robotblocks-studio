@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from '@testing-library/react';
+import type { ShortcutDefinition } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
@@ -7,6 +8,18 @@ import { splitKeys } from '../src/window/shortcut-list';
 import { ShortcutsDialog } from '../src/window/ShortcutsDialog';
 
 afterEach(cleanup);
+
+const NO_SHORTCUTS = new Map<string, ShortcutDefinition>();
+
+function showShortcuts(shortcuts = NO_SHORTCUTS) {
+  render(
+    <ShortcutsDialog
+      findText={makeFindText({}, english)}
+      shortcuts={shortcuts}
+      close={() => undefined}
+    />,
+  );
+}
 
 test('keys split into one chip per key, and choices split at commas', () => {
   expect(splitKeys('Ctrl/Cmd+Shift+Z, Ctrl+Y')).toEqual([
@@ -20,7 +33,7 @@ test('a "+" at the end of keys is the plus key itself', () => {
 });
 
 test('Keyboard shortcuts shows each key as its own chip', () => {
-  render(<ShortcutsDialog findText={makeFindText({}, english)} close={() => undefined} />);
+  showShortcuts();
 
   const redoRow = screen.getByRole('row', { name: /Redo/ });
   const chips = [...redoRow.querySelectorAll('kbd')].map((chip) => chip.textContent);
@@ -28,7 +41,7 @@ test('Keyboard shortcuts shows each key as its own chip', () => {
 });
 
 test('Keyboard shortcuts lists Ctrl/Cmd+S to save to a file and Ctrl/Cmd+O to open one', () => {
-  render(<ShortcutsDialog findText={makeFindText({}, english)} close={() => undefined} />);
+  showShortcuts();
 
   const save = screen.getByRole('row', { name: /Save to a file/ });
   const open = screen.getByRole('row', { name: /Open a file/ });
@@ -40,4 +53,42 @@ test('Keyboard shortcuts lists Ctrl/Cmd+S to save to a file and Ctrl/Cmd+O to op
     'Ctrl/Cmd',
     'O',
   ]);
+});
+
+test('Keyboard shortcuts lists Alt+R, Alt+S, Shift+Space, Page Up, End and Shift+arrows', () => {
+  showShortcuts();
+
+  const keysOf = (name: RegExp) =>
+    [...screen.getByRole('row', { name }).querySelectorAll('kbd')].map((chip) => chip.textContent);
+  expect(keysOf(/^Alt R Play/)).toEqual(['Alt', 'R']);
+  expect(keysOf(/^Alt S Stop/)).toEqual(['Alt', 'S']);
+  expect(keysOf(/stage fill the screen/)).toEqual(['Shift', 'Space']);
+  expect(keysOf(/view up or down/)).toEqual(['Page Up', 'Page Down']);
+  expect(keysOf(/bottom of the workspace/)).toEqual(['End']);
+  expect(keysOf(/selected stacks/)).toEqual(['Shift', 'Arrow keys']);
+});
+
+test("a plugin's shortcut is listed with its own words, after the base's", () => {
+  const splash = {
+    name: 'splash',
+    keys: 'Alt+W',
+    text: 'window.shortcuts.rows.undo',
+    run: () => undefined,
+  };
+  showShortcuts(new Map([['sea.splash', splash]]));
+
+  const table = screen.getByRole('table', { name: english.window.shortcuts.groups.plugins });
+  expect(table.querySelectorAll('tbody tr')).toHaveLength(1);
+});
+
+test("a plugin's shortcut on a key the base uses is not listed", () => {
+  const taken = {
+    name: 'taken',
+    keys: 'Alt+R',
+    text: 'window.shortcuts.rows.undo',
+    run: () => undefined,
+  };
+  showShortcuts(new Map([['sea.taken', taken]]));
+
+  expect(screen.queryByRole('table', { name: english.window.shortcuts.groups.plugins })).toBeNull();
 });

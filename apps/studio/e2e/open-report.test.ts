@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp } from './app-page';
+import { openFile } from './open-project-page';
 
 // One block from a plugin this app doesn't have, and one link to a block that isn't there.
 const PROJECT_WITH_PROBLEMS = {

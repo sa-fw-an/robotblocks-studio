@@ -33,7 +33,8 @@ export function measureArea(card: HTMLElement): AreaSize {
   return { width: area?.clientWidth ?? 0, height: area?.clientHeight ?? 0 };
 }
 
-function measurePlace(card: HTMLElement): CardPlace {
+/** Where the card is now, measured in the page. */
+export function measurePlace(card: HTMLElement): CardPlace {
   return { x: card.offsetLeft, y: card.offsetTop, width: card.offsetWidth };
 }
 

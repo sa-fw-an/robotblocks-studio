@@ -1,0 +1,29 @@
+{
+  "title": "イントロ",
+  "description": "アプリを初めて開いたときに流れる短い映像です。ブロックがつながると、静かな世界が目をさまします。",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "つなげて、鳴らして、つくろう。",
+  "chapterLine": "第1章 · なにかをつくろう",
+  "captions": {
+    "quiet": "むかし、世界はしずかでした。",
+    "firstBlock": "ある日、だれかが最初のブロックをつなげました。",
+    "townWakes": "ブロックがひとつずつ音を鳴らし、町が目をさましました。",
+    "turtleDraws": "カメも目をさまして、絵をかきはじめました。",
+    "yourTurn": "さあ、きみの番です。"
+  },
+  "blocks": {
+    "start": "スタート",
+    "noteC": "音符 C",
+    "noteE": "音符 E",
+    "drum": "ドラム",
+    "noteG": "音符 G",
+    "penDown": "ペンを下ろす"
+  },
+  "soundOff": "音を消す",
+  "soundOn": "音を出す",
+  "continue": "つづける"
+}

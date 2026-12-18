@@ -1,78 +1,220 @@
 {
-  "start": "參觀一下",
+  "title": "導覽",
+  "description": "第一次來時的歡迎投影片導覽，還有一個介紹視窗的簡短指引導覽，隨時都能再看一次。",
+  "start": "開始導覽",
+  "stepCount": "第 {number} 步，共 {count} 步",
+  "back": "上一步",
+  "skip": "跳過導覽",
   "next": "下一個",
+  "done": "完成",
+  "steps": {
+    "palettes": "這些是調色盤。每個調色盤都放著積木：把積木拖出來，或在積木上按 Enter。",
+    "workspace": "這是工作區。在這裡把積木拼在一起，做出你的程式。",
+    "play": "按播放執行你的程式，按停止結束它。",
+    "stage": "舞台會顯示你的程式畫了什麼、移動了什麼。",
+    "settings": "設定裡有你的語言、視窗的外觀和大小，還有外掛。你可以用旁邊的按鈕再看一次這個導覽。"
+  },
+  "slidesTitle": "歡迎導覽",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "第 {number} 張投影片，共 {count} 張",
+  "previousSlide": "上一張投影片",
+  "nextSlide": "下一張投影片",
+  "finish": "結束",
+  "close": "關閉導覽",
+  "showMe": "指給我看",
+  "showAround": "帶我看看",
+  "pictureWords": {
+    "run": {
+      "play": "播放",
+      "stop": "停止",
+      "step": "單步",
+      "slow": "慢速"
+    },
+    "home": "首頁",
+    "untitled": "未命名專案",
+    "saved": "已儲存",
+    "undo": "復原",
+    "redo": "重做",
+    "help": "說明",
+    "more": "更多",
+    "settings": "設定",
+    "projectMenu": {
+      "save": "儲存",
+      "saveHelp": "把它存成這台裝置上的檔案。",
+      "saveCopy": "儲存副本",
+      "saveCopyHelp": "一個有相同積木的新檔案。",
+      "open": "開啟…",
+      "openHelp": "從「我的專案」或檔案開啟專案。",
+      "newProject": "新增",
+      "newProjectHelp": "從空白的工作區開始。",
+      "examples": "範例…",
+      "examplesHelp": "做好的專案，可以播放也可以修改。",
+      "savePoints": "存檔點…",
+      "savePointsHelp": "保留並找回你專案的不同版本。",
+      "export": "匯出…",
+      "exportHelp": "做成圖片、聲音或檔案來分享。"
+    },
+    "pickerTitle": "今天誰要來創作？",
+    "starter": "入門",
+    "music": "音樂",
+    "art": "美術",
+    "studio": "工作室",
+    "welcomeBack": "歡迎回來",
+    "lastProject": "上一個專案",
+    "savedJustNow": "剛剛儲存",
+    "continue": "繼續",
+    "newProject": "新專案",
+    "newProjectAbout": "從空白的工作區開始",
+    "examples": "範例",
+    "examplesAbout": "打開一個可以直接播放的專案",
+    "planet": "星球",
+    "lessons": "課程",
+    "blocks": "積木",
+    "hidePanel": "隱藏側邊面板",
+    "tools": "工具",
+    "add": "新增",
+    "flow": "流程",
+    "action": "動作",
+    "graphics": "圖形",
+    "blockHelp": "積木說明",
+    "shortcuts": "鍵盤快速鍵",
+    "about": "關於",
+    "duplicate": "複製一份",
+    "copy": "複製",
+    "delete": "刪除",
+    "saveToMyBlocks": "儲存到「我的積木」",
+    "paste": "貼上",
+    "tidyUp": "整理",
+    "collapseAll": "全部收合",
+    "showAll": "顯示全部積木",
+    "select": "選取積木",
+    "trash": "垃圾桶",
+    "zoomOut": "縮小",
+    "zoomIn": "放大",
+    "stage": "舞台",
+    "grid": "格線",
+    "wrap": "海龜在舞台邊緣環繞到另一側",
+    "clear": "清空舞台",
+    "minimizeStage": "把舞台最小化",
+    "maximizeStage": "把舞台放到最大",
+    "makeMusic": "做音樂",
+    "phraseMaker": "樂句製作器",
+    "phraseMakerAbout": "點方格來寫一首曲子",
+    "rhythmMaker": "節奏製作器",
+    "rhythmMakerAbout": "敲出鼓的節奏型",
+    "toolWindow": {
+      "minimize": "最小化",
+      "maximize": "放到最大",
+      "dock": "停靠在側邊面板旁",
+      "undock": "浮在視窗上",
+      "close": "關閉"
+    },
+    "saveAsAction": "儲存成動作",
+    "toolStatus": "6 列 · 7 個音符",
+    "ask": "提問",
+    "askAbout": "關於這個專案的回答",
+    "helper": "小幫手",
+    "tuneMaker": "曲調製作器",
+    "reflection": "回顧",
+    "askModes": "模式",
+    "askStatus": "「提問」放進來的東西都算一個步驟。按復原就能拿回來。",
+    "general": "一般",
+    "look": "外觀和大小",
+    "plugins": "外掛",
+    "theme": "主題",
+    "light": "淺色",
+    "dark": "深色",
+    "highContrast": "高對比",
+    "start": "啟動",
+    "forward": "前進",
+    "right": "右轉",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "玩"
+    "welcome": {
+      "title": "歡迎來到 RobotBlocks Studio",
+      "text": "RobotBlocks Studio 是一組工具，讓你用好玩的方式探索音樂和繪圖。把積木拼在一起，然後按播放。"
     },
-    "stop": {
-      "title": "停止"
+    "turtle": {
+      "title": "認識海龜！",
+      "text": "每一串啟動積木都有一隻海龜。積木串執行時，牠會演奏和畫圖。我們開始導覽吧！"
     },
-    "newProject": {
-      "title": "新專案"
-    },
-    "openFile": {
-      "title": "從檔案載入項目"
-    },
-    "save": {
-      "title": "保存項目"
-    },
-    "examples": {
-      "title": "範例"
-    },
-    "help": {
-      "title": "幫助"
-    },
-    "slow": {
-      "title": "慢跑"
-    },
-    "step": {
-      "title": "一步步運行"
-    },
-    "theme": {
-      "title": "更改主題"
-    },
-    "trash": {
-      "title": "恢復"
-    },
-    "language": {
-      "title": "選擇語言",
-      "text": "選擇您的語言偏好。"
-    },
-    "blockMenu": {
-      "title": "區塊的上下文選單",
-      "text": "右鍵單擊區塊可存取常用操作。"
-    },
-    "delete": {
-      "title": "刪除",
-      "text": "若要刪除區塊，請右鍵單擊它。然後你會看到刪除選項。"
-    },
-    "copy": {
-      "title": "複製",
-      "text": "要複製區塊，請右鍵單擊它。然後你會看到複製選項。"
-    },
-    "grid": {
-      "title": "網格"
-    },
-    "clear": {
-      "title": "清除"
+    "picker": {
+      "title": "今天誰要來創作？",
+      "text": "第一次來的時候，你要選今天誰來創作：入門、音樂、美術或工作室。選好的積木和工具會先出現。隨時可以在 設定 › 外掛 › 你要做什麼 裡更改。"
     },
     "home": {
-      "title": "家"
+      "title": "首頁",
+      "text": "每次回來都會開啟首頁。你可以繼續上一個專案、開始一個新專案，或開啟範例、星球、課程或我的專案裡的一個。按工具列上的應用程式圖示，可以再次開啟首頁。"
     },
-    "select": {
-      "title": "選擇"
+    "toolbar": {
+      "title": "工具列",
+      "text": "工具列開頭是專案名稱、復原和重做，中間是執行按鈕，最後是說明、導覽和設定等按鈕。視窗太窄時，放不下的按鈕會移到「更多」裡。"
+    },
+    "projectMenu": {
+      "title": "專案選單",
+      "text": "按專案名稱可以幫它改名，也可以「儲存」成檔案、「儲存副本」、「開啟…」別的專案、「新增」一個、從「範例…」裡挑一個、回到某個「存檔點…」，或「匯出…」。你的專案也會自動儲存在這個瀏覽器裡。"
     },
     "palettes": {
-      "title": "調色板按鈕"
+      "title": "調色盤",
+      "text": "視窗邊上的直欄裡，每個調色盤都有一個按鈕。按一個，側邊面板就會顯示它的積木，再把積木拖到工作區上。隱藏側邊面板，可以讓積木有更多空間。"
+    },
+    "blockMenu": {
+      "title": "積木選單",
+      "text": "在積木上按右鍵，或按住它不放，就能開啟它的選單：說明、複製一份、複製、刪除和儲存到「我的積木」。"
+    },
+    "delete": {
+      "title": "刪除、垃圾桶和復原",
+      "text": "在積木選單裡選「刪除」，或按 Delete 鍵。刪掉的積木會在垃圾桶裡等著，所以還能拿回來。「復原」可以取消任何變更。"
+    },
+    "workspace": {
+      "title": "工作區",
+      "text": "工作區角落的按鈕可以一次選取很多積木、開啟垃圾桶、「顯示全部積木」，還能縮小和放大。在工作區上按右鍵，可以貼上、整理你的積木，或全部收合和展開。"
+    },
+    "play": {
+      "title": "播放和停止",
+      "text": "按「播放」執行你的專案，按「停止」結束它。Space 鍵也能播放和停止，按 Escape 會停止。"
+    },
+    "step": {
+      "title": "單步和慢速",
+      "text": "按「單步」讓專案一次執行一個積木。按「慢速」讓它慢慢執行；在 設定 › 一般 裡可以設定有多慢。"
+    },
+    "stage": {
+      "title": "舞台視窗",
+      "text": "舞台會顯示你的程式畫出的東西。拖動它的標題可以移動它，拖動它的角可以改變大小。「最小化」把它收進托盤，「放到最大」讓它佔滿整個視窗。"
+    },
+    "stageButtons": {
+      "title": "格線、環繞和清空",
+      "text": "舞台自己的按鈕：「格線」在圖的後面畫出格線，「環繞」讓從一邊出去的海龜從另一邊回來，「清空」擦掉圖。"
+    },
+    "tools": {
+      "title": "工具",
+      "text": "直欄底部的「工具」會分組列出所有工具，例如「做音樂」。在手機上，它是底部的「工具」分頁。每個工具在自己的視窗裡開啟：最上面是主要動作，接著是要做的內容，最下面是一行狀態。"
+    },
+    "ask": {
+      "title": "提問",
+      "text": "「提問」會在積木旁邊開啟。「小幫手」回答問題，還能做出或修好專案；「曲調製作器」會寫曲調；「回顧」會和你聊聊你做的東西。「提問」需要伺服器：在 設定 › 一般 裡填上它的位址。"
+    },
+    "planetLessons": {
+      "title": "星球和課程",
+      "text": "在「星球」上可以分享你的專案，也能找到別人分享的作品。「課程」是一步一步的引導，有徽章和探險家日記。可以從首頁或工具清單開啟它們。"
+    },
+    "settings": {
+      "title": "設定",
+      "text": "在設定裡，「外觀和大小」有主題和積木大小，「一般」有語言，「外掛」有「你要做什麼」和每一個外掛。直欄底部的「新增」可以幫你加入更多外掛。"
+    },
+    "help": {
+      "title": "說明",
+      "text": "「說明」按鈕會開啟「積木說明」（說明每個積木做什麼）、「鍵盤快速鍵」（列出每個按鍵）和「關於」。在積木上按 ? 就能讀它的說明。"
+    },
+    "keys": {
+      "title": "鍵盤",
+      "text": "按 F6 在工具列、調色盤、工作區和舞台之間跳來跳去。按 Tab 在每個區域裡面移動。"
     },
     "done": {
-      "title": "恭喜！"
+      "title": "恭喜！",
+      "text": "你完成導覽了。好好享受 RobotBlocks Studio 吧！"
     }
-  },
-  "pictureWords": {
-    "start": "啟動",
-    "wrap": "裹",
-    "clear": "清除"
   }
 }

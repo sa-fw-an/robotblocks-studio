@@ -2,15 +2,27 @@
   "title": "Escenario",
   "description": "El área de dibujo, su fondo, sus cuadrículas y los colores.",
   "picture": "La imagen del escenario",
+  "buttons": {
+    "grid": "Cuadrícula",
+    "clear": "Limpiar el escenario",
+    "clearTitle": "¿Limpiar el escenario?",
+    "clearWords": "Esto borra el dibujo, quita todo del escenario y oculta la cuadrícula. Tus bloques se quedan como están.",
+    "clearStops": "Primero se detiene el programa.",
+    "clearConfirm": "Limpiar",
+    "cancel": "Cancelar"
+  },
   "palettes": {
     "stage": "Escenario"
   },
   "settings": {
     "keepDrawing": {
-      "label": "Conservar el dibujo cuando Reproducir empieza de nuevo"
+      "label": "Conservar el dibujo cuando Reproducir empieza de nuevo",
+      "help": "Si está activado, Reproducir dibuja sobre lo que ya hay en el escenario en vez de empezar limpio."
     },
     "background": {
       "label": "Fondo inicial",
+      "help": "El color del escenario antes de que un bloque ponga otro.",
+      "look": "Seguir el aspecto de la aplicación",
       "white": "Blanco",
       "grey": "Gris",
       "black": "Negro",
@@ -44,12 +56,16 @@
   },
   "set-background": {
     "label": "fondo",
-    "slots": { "color": "color" },
+    "slots": {
+      "color": "color"
+    },
     "help": "Llena el escenario detrás del dibujo con un color."
   },
   "show-grid": {
     "label": "mostrar cuadrícula",
-    "slots": { "grid": "cuadrícula" },
+    "slots": {
+      "grid": "cuadrícula"
+    },
     "help": "Muestra una cuadrícula detrás del dibujo, para ayudarte a colocar las cosas. Elige ninguna para ocultarla.",
     "options": {
       "none": "ninguna",
@@ -60,7 +76,10 @@
   },
   "scroll": {
     "label": "desplazar",
-    "slots": { "x": "x", "y": "y" },
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
     "help": "Mueve la vista por el escenario en x y en y, para que veas otra parte del dibujo."
   },
   "left": {
@@ -89,7 +108,15 @@
   },
   "fixed-color": {
     "label": "color",
-    "slots": { "value": "color" },
+    "slots": {
+      "value": "color"
+    },
     "help": "Un color. Ponlo en una ranura que acepte un color."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Limpiar el escenario, tras preguntar"
+    }
   }
 }

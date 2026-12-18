@@ -1,0 +1,38 @@
+{
+  "title": "Tempo",
+  "description": "Metrónomonaka mä tempo ist'añataki, mayjt'ayañataki ukat t'ast'añataki, ukat tempo uchaña bloquenakjam imañataki.",
+  "templates": {
+    "tempo": "tempo"
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "Ch'iqt'am Tempo herramienta jist'arañataki. Manqhapankir sapa tempo uchaña jan ukax jach'a tempo bloquetakix mä metrónomo uñacht'ayi."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquenak luraña",
+  "metronome": "{number} metrónomo",
+  "bpm": "Sapa minutun p'ullpuqiynaka",
+  "slower": "Juk'amp k'achata",
+  "faster": "Juk'amp jank'a",
+  "tap": "T'ast'aña",
+  "tapAgain": "Wasitat t'ast'am",
+  "toolLine": "P'ullpuqiy uchaña ukat sentiña",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Waqachiy ch'iqt'am p'ullpuqiy ist'añataki, jan ukax juma pachpa t'ast'am.",
+    "playing": "Waqaski. Mä tempo mayjt'ayam ukat jank'akiw ist'äta.",
+    "made": "Tempo uchaña bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+  },
+  "names": {
+    "largo": "Largo: sinti k'achata",
+    "adagio": "Adagio: k'achata",
+    "andante": "Andante: sarnaqañ kayjama",
+    "moderato": "Moderato: taypi",
+    "allegro": "Allegro: jank'a",
+    "presto": "Presto: sinti jank'a"
+  },
+  "steps": {
+    "makeTempo": "Tempo bloquenak luraña"
+  }
+}

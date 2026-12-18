@@ -47,7 +47,8 @@ export type Camera = {
   close(): void;
 };
 
-function letGo(stream: MediaStream | undefined): void {
+/** Stops every track of a stream, so the camera's light goes off. */
+export function letGo(stream: MediaStream | undefined): void {
   for (const track of stream?.getTracks() ?? []) track.stop();
 }
 
@@ -60,7 +61,8 @@ type CameraState = {
   isWanted: boolean;
 };
 
-async function askForStream(devices: CameraDevices): Promise<MediaStream | undefined> {
+/** Asks the browser for the camera. Undefined when the user says no or there is no camera. */
+export async function askForStream(devices: CameraDevices): Promise<MediaStream | undefined> {
   try {
     return await devices.askForStream();
   } catch {

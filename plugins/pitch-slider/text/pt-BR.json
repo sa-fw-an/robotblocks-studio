@@ -1,13 +1,27 @@
 {
-  "title": "Medir tom do slider",
+  "title": "Controle deslizante de altura",
+  "description": "Deslize até qualquer frequência, ouça enquanto desliza e guarde as frequências como notas.",
   "templates": {
-    "pitch-slider": "medir tom do slider"
+    "pitch-slider": "controle deslizante de altura"
   },
   "pitch-slider": {
-    "label": "medir tom do slider"
+    "label": "controle deslizante de altura",
+    "help": "Clique para abrir o Controle deslizante de altura. Cada bloco hertz de dentro vira um controle deslizante que vai de uma oitava abaixo da sua frequência até uma oitava acima."
   },
+  "save": "Salvar como ação",
+  "hint": "Arraste um slider ou use as teclas de seta para mover um semitom (Shift para uma oitava).",
+  "slider": "Slider {number}",
+  "hertz": "{hertz} Hz",
   "moveUp": "Mover para cima",
   "moveDown": "Mover para baixo",
   "reset": "Reiniciar",
-  "actionName": "slider"
+  "actionName": "controle deslizante",
+  "steps": {
+    "save": "Salvar os sliders como uma ação"
+  },
+  "toolDescription": "Deslize para achar qualquer altura",
+  "play": "Executar",
+  "stop": "Parar",
+  "playingStatus": "Tocando o slider {number}",
+  "made": "A ação do controle deslizante de altura foi feita. Desfazer tira de volta."
 }

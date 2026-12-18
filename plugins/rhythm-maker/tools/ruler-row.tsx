@@ -4,16 +4,14 @@ import { soundName } from '../rulers';
 import type { Ruler, RulerCell } from '../rulers';
 import type { Tapping } from './use-tapping';
 
-// A piece is as wide as it is long, so the rulers line up in time.
-const WHOLE_NOTE_WIDTH_PX = 480;
-const NARROWEST_PIECE_PX = 28;
-
 /** The tool's words by key, with values put into marks like `{drum}`. */
 export type Words = (key: string, values?: Record<string, string | number>) => string;
 
 type RulerRowProps = {
   ruler: Ruler;
   index: number;
+  // How long this ruler is beside the longest one, from 0 to 1.
+  share: number;
   litPiece: number | undefined;
   tapping: Tapping | undefined;
   words: Words;
@@ -21,8 +19,14 @@ type RulerRowProps = {
   onPiece: (piece: number) => void;
 };
 
-function pieceWidth(cell: RulerCell): number {
-  return Math.max(NARROWEST_PIECE_PX, fractionToNumber(cell.value) * WHOLE_NOTE_WIDTH_PX);
+/** How long a ruler lasts, in whole notes. */
+export function rulerLength(ruler: Ruler): number {
+  return ruler.cells.reduce((total, cell) => total + fractionToNumber(cell.value), 0);
+}
+
+// A piece grows as long as it lasts, so the rulers line up in time; the CSS keeps it wide enough to press.
+function pieceStyle(cell: RulerCell) {
+  return { flexGrow: fractionToNumber(cell.value) };
 }
 
 /** What a piece of ruler `index` shows now: playing, counting in, listening for taps, or nothing. */
@@ -51,7 +55,7 @@ export function RulerRow(props: RulerRowProps): ReactNode {
       >
         {words(isPlaying ? 'stopRuler' : 'playRuler', { drum: soundName(ruler) })}
       </button>
-      <div className="rhythm-maker-pieces">
+      <div className="rhythm-maker-pieces" style={{ width: `${String(props.share * 100)}%` }}>
         {ruler.cells.map((cell, piece) => {
           const value = fractionToText(cell.value);
           const label = { drum: soundName(ruler), number: piece + 1, value };
@@ -61,7 +65,7 @@ export function RulerRow(props: RulerRowProps): ReactNode {
               type="button"
               className={cell.isRest ? 'rhythm-maker-piece is-rest' : 'rhythm-maker-piece'}
               data-state={pieceState(props, piece)}
-              style={{ width: pieceWidth(cell) }}
+              style={pieceStyle(cell)}
               aria-label={words(cell.isRest ? 'restCell' : 'cell', label)}
               onClick={() => {
                 props.onPiece(piece);

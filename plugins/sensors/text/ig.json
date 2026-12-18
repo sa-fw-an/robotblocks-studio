@@ -1,6 +1,110 @@
 {
   "title": "Sensọ",
+  "description": "Ngọngọ na-aza ahụigodo, òké na ịpị mbe, ma na-ajụ maka azịza e dere ede.",
   "palettes": {
     "sensors": "Sensọ"
+  },
+  "ask-box": {
+    "label": "Ajụjụ",
+    "question": "Dee azịza",
+    "ok": "Ọ dị mma",
+    "cancel": "Kagbuo"
+  },
+  "when-key-pressed": {
+    "label": "mgbe a pịrị igodo",
+    "slots": {
+      "key": "igodo"
+    },
+    "help": "Na-eme nchịkọta ya oge ọ bụla a pịrị igodo mgbe mmemme na-arụ ọrụ. Dee igodo, dị ka a ma ọ bụ ArrowUp, ma ọ bụ hapụ ya efu maka igodo ọ bụla."
+  },
+  "when-clicked": {
+    "label": "mgbe a pịrị ogbo",
+    "help": "Na-eme nchịkọta ya oge ọ bụla a pịrị ogbo mgbe mmemme na-arụ ọrụ."
+  },
+  "when-turtle-clicked": {
+    "label": "mgbe a pịrị mbe",
+    "slots": {
+      "turtle": "mbe"
+    },
+    "help": "Na-eme nchịkọta ya mgbe a pịrị mbe. Dee aha ngọngọ bido nke mbe ahụ, ma ọ bụ hapụ ya efu maka mbe ọ bụla."
+  },
+  "when-cursor-over": {
+    "label": "mgbe cursor nọ n'elu mbe",
+    "slots": {
+      "turtle": "mbe"
+    },
+    "help": "Na-eme nchịkọta ya mgbe òké bịarutere n'elu mbe. Dee aha ngọngọ bido nke mbe ahụ, ma ọ bụ hapụ ya efu maka mbe ọ bụla."
+  },
+  "when-cursor-out": {
+    "label": "mgbe cursor hapụrụ mbe",
+    "slots": {
+      "turtle": "mbe"
+    },
+    "help": "Na-eme nchịkọta ya mgbe òké si n'elu mbe pụọ. Dee aha ngọngọ bido nke mbe ahụ, ma ọ bụ hapụ ya efu maka mbe ọ bụla."
+  },
+  "when-cursor-down": {
+    "label": "mgbe a pịrị bọtịnụ na mbe",
+    "slots": {
+      "turtle": "mbe"
+    },
+    "help": "Na-eme nchịkọta ya mgbe a pịrị bọtịnụ òké na mbe. Dee aha ngọngọ bido nke mbe ahụ, ma ọ bụ hapụ ya efu maka mbe ọ bụla."
+  },
+  "when-cursor-up": {
+    "label": "mgbe a hapụrụ bọtịnụ na mbe",
+    "slots": {
+      "turtle": "mbe"
+    },
+    "help": "Na-eme nchịkọta ya mgbe a hapụrụ bọtịnụ òké na mbe. Dee aha ngọngọ bido nke mbe ahụ, ma ọ bụ hapụ ya efu maka mbe ọ bụla."
+  },
+  "key": {
+    "label": "igodo",
+    "help": "Igodo ikpeazụ a pịrị, dị ka a ma ọ bụ ArrowLeft. Ọ bụ efu ruo mgbe a pịrị igodo."
+  },
+  "key-code": {
+    "label": "koodu igodo",
+    "help": "Nọmba igodo ikpeazụ a pịrị, dị ka 65 maka A ma ọ bụ 37 maka akụ aka ekpe. Ịgụ ya na-eji ya mee ihe, ya mere ọ bụ 0 ruo igodo na-esote."
+  },
+  "mouse-x": {
+    "label": "òké x",
+    "help": "Ebe òké dị n'obosara ogbo. 0 mgbe ọ nọghị n'ogbo."
+  },
+  "mouse-y": {
+    "label": "òké y",
+    "help": "Ebe òké dị elu na ala n'ogbo. 0 mgbe ọ nọghị n'ogbo."
+  },
+  "mouse-down": {
+    "label": "bọtịnụ òké",
+    "help": "Ee mgbe a na-pị bọtịnụ òké n'ogbo."
+  },
+  "time": {
+    "label": "oge",
+    "help": "Sekọnd ole mbe a ji na-arụ ọrụ."
+  },
+  "pixel-color": {
+    "label": "agba pixel",
+    "help": "Agba ogbo dị n'okpuru mbe ahụ, dị ka ụcha site na 0 ruo 100."
+  },
+  "pixel-red": {
+    "label": "uhie pixel",
+    "help": "Akụkụ uhie nke agba ogbo dị n'okpuru mbe ahụ, site na 0 ruo 100."
+  },
+  "pixel-green": {
+    "label": "akwụkwọ ndụ pixel",
+    "help": "Akụkụ akwụkwọ ndụ nke agba ogbo dị n'okpuru mbe ahụ, site na 0 ruo 100."
+  },
+  "pixel-blue": {
+    "label": "acha anụnụ anụnụ pixel",
+    "help": "Akụkụ acha anụnụ anụnụ nke agba ogbo dị n'okpuru mbe ahụ, site na 0 ruo 100."
+  },
+  "ask": {
+    "label": "jụọ",
+    "slots": {
+      "question": "ajụjụ"
+    },
+    "help": "Na-egosi ajụjụ na windo ma na-eche ruo mgbe a zara ya. Ngọngọ azịza na-enye ihe e dere."
+  },
+  "answer": {
+    "label": "azịza",
+    "help": "Azịza ikpeazụ e dere maka ngọngọ jụọ na mbe a: nọmba ma ọ bụrụ na ọ dị ka nọmba, ma ọ bụghị ya ederede. 0 tupu nke ọ bụla."
   }
 }

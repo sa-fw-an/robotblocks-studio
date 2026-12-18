@@ -68,13 +68,18 @@ const LIBRARY_RULES = [
     from: { path: '^plugins/', pathNot: '^plugins/[^/]+/tests/' },
     to: {
       dependencyTypes: [...NPM_TYPES, 'core'],
-      pathNot: 'node_modules/(react|react-dom|@types/react|tone|fflate|mediabunny)/',
+      pathNot: 'node_modules/(react|react-dom|@types/react|tone|fflate|mediabunny|three)/',
     },
   },
   {
     name: 'tone-only-in-sound',
     from: { pathNot: '^plugins/sound/' },
     to: { path: 'node_modules/tone/' },
+  },
+  {
+    name: 'three-only-in-intro',
+    from: { pathNot: '^plugins/intro/' },
+    to: { path: 'node_modules/three/' },
   },
   {
     name: 'mediabunny-only-in-export-video',
@@ -93,12 +98,28 @@ const LIBRARY_RULES = [
   },
 ];
 
-// The server runs on its own, outside the app: it uses only Node's built-in parts and its own files.
+// The libraries the server may use, with their types. jsonwebtoken may be used only in server/git-planet/.
+const SERVER_LIBRARIES = 'express|express-rate-limit|cors|octokit|jsonwebtoken';
+const SERVER_LIBRARY_PATH = `(^|node_modules/)(@types/)?(${SERVER_LIBRARIES})(/|$)`;
+const JSONWEBTOKEN_PATH = '(^|node_modules/)(@types/)?jsonwebtoken(/|$)';
+
+// The server runs on its own, outside the app: it uses Node's built-in parts, its own files and a few libraries.
 const SERVER_RULES = [
   {
-    name: 'server-uses-only-node-built-ins',
+    name: 'server-uses-only-allowed-packages',
     from: { path: '^server/', pathNot: '^server/tests/' },
-    to: { dependencyTypes: NPM_TYPES },
+    to: { dependencyTypes: NPM_TYPES, pathNot: SERVER_LIBRARY_PATH },
+  },
+  {
+    // An import that can't be found, like a fixture's, keeps its bare name, so the paths also match that.
+    name: 'server-libraries-only-in-server',
+    from: { pathNot: '^server/' },
+    to: { path: SERVER_LIBRARY_PATH },
+  },
+  {
+    name: 'jsonwebtoken-only-in-git-planet',
+    from: { pathNot: '^server/git-planet/' },
+    to: { path: JSONWEBTOKEN_PATH },
   },
   {
     name: 'server-imports-no-app-code',

@@ -3,9 +3,10 @@ import type { StagePictureService } from '../stage/services';
 import { renderVideoSound } from './video-sound';
 import { writeMp4 } from './write-mp4';
 
-// The stage's own 4:3 shape. H.264 needs even sizes.
-const VIDEO_WIDTH = 960;
-const VIDEO_HEIGHT = 720;
+/** The video's width in pixels: the stage's own 4:3 shape. H.264 needs even sizes. */
+export const VIDEO_WIDTH = 960;
+/** The video's height in pixels. */
+export const VIDEO_HEIGHT = 720;
 // The last picture stays a moment, and the last notes and effects fade out, as in the WAV export.
 const TAIL_SECONDS = 1.5;
 // The whole video is held in memory, so it is cut like a WAV: at 10 minutes on computers and

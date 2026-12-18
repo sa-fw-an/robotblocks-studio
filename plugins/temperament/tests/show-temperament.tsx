@@ -3,7 +3,6 @@ import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kern
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
-  Change,
   EditStep,
   NewBlock,
   PlainValue,
@@ -11,7 +10,7 @@ import type {
   Project,
   ToolWindow,
 } from '@rbs/plugin-api';
-import type { CustomTemperament, MusicKeyService, MusicTuningService } from '../../music/services';
+import type { MusicKeyService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -19,12 +18,14 @@ import info from '../plugin';
 import { TemperamentView } from '../temperament-view';
 import english from '../text/en.json' with { type: 'json' };
 import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
+import { applyTuningChange, fakeTuning } from './tuning-stand-in';
+import type { NamedStandIn, TuningRecord } from './tuning-stand-in';
 
-/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. `custom` and `octave` are music's custom temperament. */
-export type ToolRecord = {
+export { JUST_C4_HZ } from './tuning-stand-in';
+
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played, with music's temperaments as they are now. */
+export type ToolRecord = TuningRecord & {
   applied: EditStep[];
-  custom: string[];
-  octave: string;
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   unsavedWork: boolean[];
@@ -84,90 +85,10 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function isRising(ratios: readonly number[]): boolean {
-  return ratios.every((ratio, index) => index === 0 || ratio > (ratios[index - 1] ?? 0));
-}
-
-function readRatio(word: string): number {
-  const [top = NaN, bottom = 1] = word.split('/').map(Number);
-  return top / bottom;
-}
-
-// Like music's: 1/1 first, each ratio bigger than the last, all below the octave. Ratios here are fractions or decimals.
-function readRatios({ ratios, octave }: CustomTemperament): number[] | undefined {
-  const read = ratios.map(readRatio);
-  const isInOctave = (read.at(-1) ?? 2) < readRatio(octave);
-  return read[0] === 1 && isRising(read) && isInOctave ? read : undefined;
-}
-
-function setSetting(setting: string, before: string, after: string): Change {
-  return { kind: 'setSetting', plugin: 'music', setting, before, after };
-}
-
-/** The hertz music plays C4 at in just intonation. */
-export const JUST_C4_HZ = 264;
-
-const TEMPERAMENT_NAMES = [
-  'equal',
-  'just',
-  'equal-5',
-  'meantone-third',
-  'meantone-quarter',
-  'custom',
-];
-const JUST_RATIOS = [
-  '1/1',
-  '16/15',
-  '9/8',
-  '6/5',
-  '5/4',
-  '4/3',
-  '45/32',
-  '3/2',
-  '8/5',
-  '5/3',
-  '9/5',
-  '15/8',
-];
-const EQUAL_STEP_COUNTS: Record<string, number> = { equal: 12, 'equal-5': 5, 'meantone-third': 19 };
-
-// Music's meantone with 19 steps stands in as equal steps: the tool only shows what music gives.
-function fakeTuning(record: ToolRecord): MusicTuningService {
-  return {
-    temperamentNames: () => TEMPERAMENT_NAMES,
-    writtenRatiosOf: (name) => (name === 'just' ? JUST_RATIOS : undefined),
-    ratiosOf: (name) => {
-      const count = EQUAL_STEP_COUNTS[name];
-      if (count === undefined) return undefined;
-      return Array.from({ length: count }, (_unused, step) => 2 ** (step / count));
-    },
-    customTemperament: () => ({ ratios: record.custom, octave: record.octave }),
-    // Music's own hertz for C4 in just intonation, else equal temperament from A4 at 440 Hz.
-    baseHertz: (name, base) =>
-      name === 'just' && base.name === 'C' && base.octave === 4
-        ? JUST_C4_HZ
-        : PITCHES.hertzOfSemitones(PITCHES.semitonesOf(base) ?? 0),
-    customTemperamentChanges: (custom) => {
-      if (readRatios(custom) === undefined) return undefined;
-      const ratios = setSetting(
-        'custom-temperament',
-        record.custom.join(' '),
-        custom.ratios.join(' '),
-      );
-      if (custom.octave === record.octave) return [ratios];
-      return [ratios, setSetting('custom-octave', record.octave, custom.octave)];
-    },
-  };
-}
-
 // Applies a setting change as the Program would, then tells the tool, as program.changed does.
 function applyStep(step: EditStep, record: ToolRecord): void {
   record.applied.push(step);
-  for (const change of step.changes) {
-    if (change.kind !== 'setSetting' || typeof change.after !== 'string') continue;
-    if (change.setting === 'custom-temperament') record.custom = change.after.split(' ');
-    if (change.setting === 'custom-octave') record.octave = change.after;
-  }
+  for (const change of step.changes) applyTuningChange(change, record);
   record.tellProjectChanged();
 }
 
@@ -179,12 +100,17 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService) {
+function startTool(
+  setup: FoundBlock[],
+  record: ToolRecord,
+  key: MusicKeyService,
+  project: Project,
+) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
     ...base.program,
-    read: () => PROJECT,
+    read: () => project,
     apply: (step) => {
       applyStep(step, record);
     },
@@ -213,26 +139,48 @@ function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService
   });
 }
 
-/** Shows the Temperament tool with only its needs as stand-ins, opened from a tool block holding `setup`, in `key`. */
-export async function showTemperament(
-  setup: FoundBlock[] = [],
-  custom = ['1/1', '9/8', '5/4'],
-  octave = '2/1',
-  key = F_MAJOR_KEY,
+async function showWith(
+  record: ToolRecord,
+  setup: FoundBlock[],
+  key: MusicKeyService,
+  blocks: Project['blocks'] = {},
 ) {
-  const record: ToolRecord = {
-    applied: [],
-    custom,
-    octave,
-    written: [],
-    played: [],
-    unsavedWork: [],
-    tellProjectChanged: () => undefined,
-  };
-  const kernel = await startTool(setup, record, key);
+  const kernel = await startTool(setup, record, key, { ...PROJECT, blocks });
   record.tellProjectChanged = () => {
     kernel.messages.send('program.changed', null);
   };
   render(<TemperamentView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
+}
+
+function makeRecord(custom: string[], octave: string, named: NamedStandIn[]): ToolRecord {
+  return {
+    applied: [],
+    custom,
+    octave,
+    named,
+    written: [],
+    played: [],
+    unsavedWork: [],
+    tellProjectChanged: () => undefined,
+  };
+}
+
+/** Shows the Temperament tool with only its needs as stand-ins, opened from a tool block holding `setup`, in `key`. */
+export function showTemperament(
+  setup: FoundBlock[] = [],
+  custom = ['1/1', '9/8', '5/4'],
+  octave = '2/1',
+  key = F_MAJOR_KEY,
+) {
+  return showWith(makeRecord(custom, octave, []), setup, key);
+}
+
+/** Shows the Temperament tool in a project with these named temperaments and `blocks`, opened from a tool block holding `setup`. */
+export function showWithNamed(
+  named: NamedStandIn[],
+  setup: FoundBlock[] = [],
+  blocks: Project['blocks'] = {},
+) {
+  return showWith(makeRecord(['1/1', '9/8', '5/4'], '2/1', named), setup, F_MAJOR_KEY, blocks);
 }

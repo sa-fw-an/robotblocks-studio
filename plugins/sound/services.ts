@@ -189,6 +189,15 @@ export type SoundScopeService = {
   readWaves(): ThreadWave[];
 };
 
+/** The sound going to the speakers as a stream, and how to stop sending it there. */
+export type CapturedSound = { stream: MediaStream; release(): void };
+
+/** The `sound.output` service: the sound of a run as a stream, for a live recording of the stage. */
+export type SoundOutputService = {
+  /** Starts sending the sound to the speakers into a new stream too. Call `release` when the recording ends. */
+  captureStream(): CapturedSound;
+};
+
 /** What the microphone hears now. All 0 while it is closed, refused, or in a headless render. */
 export type MicReading = {
   // 0 to 100.

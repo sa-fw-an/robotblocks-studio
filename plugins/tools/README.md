@@ -1,7 +1,12 @@
 # tools plugin
 
-The Tools palette and its colour. It adds no blocks of its own: each tool plugin, like `timbre`,
+The Tool blocks palette and its colour. It adds no blocks of its own: each tool plugin, like `timbre`,
 puts its tool block here by the palette's full name, `tools.tools`.
+
+It also adds the tool groups the tools list sorts tools under, in this order: `tools.make` (Make
+music), `tools.pitch` (Pitch and scales), `tools.time` (Time), `tools.sound` (Sound),
+`tools.check` (See and check), `tools.bring` (Bring things in) and `tools.project` (Project). A
+tool names one as its `group`.
 
 ## Needs
 

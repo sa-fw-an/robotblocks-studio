@@ -1,0 +1,47 @@
+{
+  "title": "Veb keçidlər",
+  "description": "Başqa layihələri keçidlə açır, tətbiqi açan səhifədən rəqəm götürür və ona nəticə geri göndərir.",
+  "palettes": {
+    "links": "Keçidlər"
+  },
+  "return-to-url": {
+    "label": "URL-ə qaytar",
+    "slots": {
+      "value": "dəyər"
+    },
+    "help": "Bu tətbiqi açan səhifəyə, keçidinin outurl kimi verdiyi ünvana dəyər göndərir."
+  },
+  "link-input": {
+    "label": "keçid girişi",
+    "help": "Bu tətbiqi açan səhifədən, keçidinin inurl kimi verdiyi ünvandakı rəqəmi verir."
+  },
+  "open-project": {
+    "label": "layihəni aç",
+    "slots": {
+      "address": "ünvan"
+    },
+    "help": "Bu tətbiqin layihəsini yeni tabda açır, məsələn /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "palitranı aç",
+    "slots": {
+      "palette": "palitra"
+    },
+    "help": "Yan paneldə blok palitrasını adı ilə açır, məsələn rhythm və ya flow."
+  },
+  "errors": {
+    "noReturnAddress": "Bu tətbiq bu saytda nəticəni geri alan (outurl) keçidlə açılmayıb.",
+    "noLinkInput": "Bu tətbiq rəqəm verən (inurl) keçidlə açılmayıb.",
+    "otherSite": "Yalnız bu tətbiqin səhifələri açıla bilər. /?id=rain-song kimi ünvan yoxla.",
+    "unknownPalette": "Burada {name} adlı palitra yoxdur. rhythm və ya flow kimi ad yoxla."
+  },
+  "problems": {
+    "inputUnread": "Keçidin verdiyi rəqəmi oxumaq olmadı. Layihə onsuz açılır.",
+    "returnFailed": "Nəticəni geri göndərmək olmadı. Bu tətbiqi açan səhifə cavab vermədi.",
+    "tabBlocked": "Brauzer yeni tabı dayandırdı. Layihəni açmaq üçün Aç düyməsinə bas."
+  },
+  "done": {
+    "returned": "Nəticə geri göndərildi."
+  },
+  "open": "Aç"
+}

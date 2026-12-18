@@ -1,44 +1,37 @@
-import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
-import type { PluginApi } from '@rbs/plugin-api';
-import type { SharedProject } from '../planet-answers';
-import { ProjectPicture, TagList } from './project-picture';
-import { sayWhen } from './relative-time';
+import type { SharedProject } from '../read-projects';
+import { ProjectPicture } from './project-picture';
+import { useProjectPicture } from './use-picture';
+import type { Planet } from './use-planet';
 
-// Two tags keep a card to one calm row; the viewer shows every tag.
-const CARD_TAGS = 2;
+type ProjectCardProps = { planet: Planet; project: SharedProject; show: () => void };
 
-type ProjectCardProps = { api: PluginApi; project: SharedProject; show: () => void };
+/** Who made a project, or "by someone" when nobody gave a name. */
+export function makerLine(planet: Planet, maker: string): string {
+  if (maker === '' || maker === 'anonymous') return planet.api.text.find('card.noMaker');
+  return planet.api.text.find('card.by').replace('{maker}', maker);
+}
 
-/** One shared project in the grid: its picture, title, one line of description, tags, remixes and age.
- * Its title is a button that opens the viewer; the whole card answers a press. */
-export function ProjectCard({ api, project, show }: ProjectCardProps): ReactNode {
-  const titleId = useId();
-  const find = (key: string) => api.text.find(`card.${key}`);
+/** One shared project in Explore's grid: its picture, title, maker and likes. The whole card is one button. */
+export function ProjectCard({ planet, project, show }: ProjectCardProps): ReactNode {
+  const find = (key: string) => planet.api.text.find(`card.${key}`);
+  const picture = useProjectPicture(planet.parts, project.repoName, project.hasThumbnail);
   return (
-    <li className="planet-card" aria-labelledby={titleId}>
-      <ProjectPicture
-        thumbnail={project.thumbnail}
-        alt={find('pictureAlt').replace('{title}', project.title)}
-        noPicture={find('noPicture')}
-      />
-      <div className="planet-card-body">
-        <h3 id={titleId}>
-          <button type="button" className="planet-card-open" onClick={show}>
-            {project.title}
-          </button>
-        </h3>
-        {project.description !== '' && <p className="planet-card-text">{project.description}</p>}
-        <TagList tags={project.tags} label={find('tags')} most={CARD_TAGS} />
-        <p className="planet-card-meta">
-          <span className="planet-meta-item">
-            <Icon name="loop" />
-            {find('remixes').replace('{count}', String(project.remixes))}
+    <li>
+      <button type="button" className="planet-card" onClick={show}>
+        <ProjectPicture
+          src={picture}
+          alt={find('pictureAlt').replace('{title}', project.title)}
+          noPicture={find('noPicture')}
+        />
+        <span className="planet-card-body">
+          <strong className="planet-card-title">{project.title}</strong>
+          <span className="planet-card-meta">{makerLine(planet, project.maker)}</span>
+          <span className="planet-card-meta">
+            {find('likes').replace('{count}', String(project.likes))}
           </span>
-          <span>{sayWhen(api, project.updated)}</span>
-        </p>
-      </div>
+        </span>
+      </button>
     </li>
   );
 }

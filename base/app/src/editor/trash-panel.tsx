@@ -101,7 +101,8 @@ function OpenTrash(props: { editor: BlockEditor }) {
           ))}
         </ul>
       )}
-      {items.length > 0 ? (
+      {/* With one item, its own Restore and Delete forever already do this. */}
+      {items.length > 1 ? (
         <div className="rbs-trash-footer">
           <RestoreAllButton editor={editor} />
           <EmptyTrashButton editor={editor} />

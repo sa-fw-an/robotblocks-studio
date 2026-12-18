@@ -8,7 +8,7 @@ import { inWordOrder } from './word-order';
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };
 
-/** One section of the settings screen: the App's General or Look and size, or one plugin's. */
+/** One section of the settings screen: the App's General or Look and size, or one plugin's, listed under Plugins. */
 export type SettingSection = {
   name: string;
   // A full text key for the section's title.
@@ -18,21 +18,20 @@ export type SettingSection = {
   entries: SettingEntry[];
 };
 
-/** The Project section holds actions, not settings: New project, My projects and the rest. */
-export const PROJECT_SECTION = 'project';
+/** General holds the server address and Install app too, which are not plain settings. */
+export const GENERAL_SECTION = 'general';
+
+/** The Plugins section lists plugins to turn on; each plugin's own settings are sections under it. */
+export const PLUGINS_SECTION = 'plugins';
 
 const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
-  { name: PROJECT_SECTION, icon: 'file', settings: [] },
-  {
-    name: 'general',
-    icon: 'slider',
-    settings: ['app.language', 'app.slowSpeed', 'app.serverAddress'],
-  },
+  { name: GENERAL_SECTION, icon: 'slider', settings: ['app.language', 'app.slowSpeed'] },
   {
     name: 'look',
     icon: 'eye',
     settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'],
   },
+  { name: PLUGINS_SECTION, icon: 'puzzle', settings: [] },
 ];
 
 function entriesFor(names: string[], definitions: ReadonlyMap<string, SettingDefinition>) {
@@ -57,7 +56,7 @@ function pluginSection(
   };
 }
 
-/** The settings screen's sections: the App's own first, then one for each plugin that has settings, A to Z by title. */
+/** The settings screen's sections: the App's own first, Plugins last, then one for each plugin that has settings, A to Z by title. */
 export function listSettingSections(
   baseSettings: ReadonlyMap<string, SettingDefinition>,
   pluginSettings: ReadonlyMap<string, SettingDefinition>,

@@ -1,8 +1,21 @@
 {
+  "starter": {
+    "name": "Mmalite",
+    "about": "Maka ụmụaka na nzọụkwụ mbụ: ngọngọ ole na ole, bọtịnụ buru ibu."
+  },
   "music": {
-    "name": "Egwu"
+    "name": "Egwu",
+    "about": "Maka ọtụtụ mmadụ na klas: egwu, drum na ese ihe."
   },
   "art": {
-    "name": "Art"
+    "name": "Nka",
+    "about": "Maka ese ihe na mgbakọ na mwepụ, na-enweghị ụda."
+  },
+  "studio": {
+    "name": "Studio",
+    "about": "Maka ndị mepụtara ọtụtụ ihe: ngwa mgbakwunye, ngwaọrụ na mbupụ niile."
+  },
+  "custom": {
+    "about": "E mepere ya site na faịlụ preset."
   }
 }

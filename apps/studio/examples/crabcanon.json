@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 }
   ],
@@ -18,8 +18,8 @@
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
     { "top": "b561", "x": 40, "y": 478 },
-    { "top": "b563", "x": 237, "y": 478 },
-    { "top": "b573", "x": 329, "y": 40 }
+    { "top": "b563", "x": 237, "y": 901 },
+    { "top": "b573", "x": 329, "y": 463 }
   ],
   "blocks": {
     "b869": { "name": "music.movable-do", "slots": { "on": true }, "next": "b1" },

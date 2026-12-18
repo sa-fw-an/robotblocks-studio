@@ -1,16 +1,23 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 import { tabAfterArrow } from './tab-arrows';
 
 /** The one main area a phone shows at a time. */
-export type PhoneView = 'blocks' | 'stage' | 'panels';
+export type PhoneView = 'blocks' | 'stage' | 'tools';
 
 // The window area each tab shows.
 const VIEW_AREAS: Record<PhoneView, string> = {
   blocks: 'rbs-workspace',
   stage: 'rbs-stage',
-  panels: 'rbs-side-panels',
+  tools: 'rbs-side-panels',
+};
+
+const VIEW_ICONS: Record<PhoneView, IconName> = {
+  blocks: 'blocks',
+  stage: 'stage',
+  tools: 'toolGrid',
 };
 
 type PhoneBarProps = {
@@ -47,7 +54,7 @@ function ViewTabs({ views, chosen, choose, findText }: ViewTabsProps): ReactNode
             choose(view);
           }}
         >
-          <Icon name={view} />
+          <Icon name={VIEW_ICONS[view]} />
           {findText(`window.phone.${view}`)}
         </button>
       ))}
@@ -55,7 +62,7 @@ function ViewTabs({ views, chosen, choose, findText }: ViewTabsProps): ReactNode
   );
 }
 
-/** The phone's one bottom bar: the palette drawer's button, then the Blocks, Stage and Panels tabs. */
+/** The phone's one bottom bar: the palette drawer's button, then the Blocks, Stage and Tools tabs. */
 export function PhoneBar(props: PhoneBarProps): ReactNode {
   const { isPaletteOpen, togglePalettes, findText } = props;
   return (

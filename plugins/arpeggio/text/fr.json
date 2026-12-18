@@ -1,12 +1,32 @@
 {
   "title": "Arpège",
+  "description": "Marque un demi-ton pour chaque étape d'une grille et écoute les notes à l'intérieur jouées à travers elle, puis garde-la comme action.",
   "templates": {
     "arpeggio": "arpège"
   },
+  "arpeggio": {
+    "label": "arpège",
+    "slots": {
+      "columns": "étapes"
+    },
+    "help": "Clique pour ouvrir l'outil Arpège, une grille avec ce nombre d'étapes. Chaque note à l'intérieur est jouée une fois par étape, montée des demi-tons de l'étape."
+  },
   "play": "Jouer",
   "stop": "Arrêter",
+  "save": "Enregistrer comme action",
   "clear": "Effacer",
   "moveUp": "Déplacer vers le haut",
   "moveDown": "Déplacer vers le bas",
-  "actionName": "arpège"
+  "grid": "Étapes de l'arpège",
+  "semitones": "Demi-tons",
+  "cell": "Étape {step}, {semitones} demi-tons plus haut",
+  "actionName": "arpège",
+  "steps": {
+    "save": "Enregistrer l'arpège comme action"
+  },
+  "toolDescription": "Transformer un accord en motif",
+  "more": "Plus d'actions",
+  "status": "{marked} étapes marquées sur {steps}",
+  "playingStatus": "Lecture de l'étape {step} sur {steps}",
+  "made": "Action de l’arpège créée. Annuler la retire."
 }

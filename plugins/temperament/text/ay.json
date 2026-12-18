@@ -1,0 +1,108 @@
+{
+  "title": "Temperamento",
+  "description": "Mä afinación sistemán sapa sartap uñjam ist'am, ratiopampi centnakapampi, ukat mä temperamento uchaña bloquejam imam.",
+  "templates": {
+    "temperament": "temperamento"
+  },
+  "temperament": {
+    "label": "temperamento",
+    "help": "Ch'iqt'am Temperamento herramienta jist'arañataki. Manqhar mä temperamento uchaña bloque uchtam, uka afinacionapat qalltañataki."
+  },
+  "tuning": "Temperamento",
+  "base": "Tiyana tono",
+  "playAll": "Taqi waqachaña",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquenak luraña",
+  "editAsCustom": "Munañjamar mayjt'ayaña",
+  "addStep": "Sarta yapxataña",
+  "removeStep": "Sarta apsuña",
+  "ratioOf": "{number} sartan ratiopa",
+  "centsOf": "{number} sartan centnakapa",
+  "refused": "Ukax janiw tupkiti: sapa sartax nayrïrit juk'amp alaxañapawa ukat octavat juk'amp manqhañapawa, kawkhantix temperamentox wasitat qallti.",
+  "circle": "Kikpa semitononakan mä muyun temperamenton sapa sartapa",
+  "playStep": "{number} sarta waqachaña",
+  "table": {
+    "step": "Sarta",
+    "ratio": "Ratio",
+    "cents": "Centnaka",
+    "hertz": "Hertz",
+    "nearest": "Jak'a kikpa semitono, jithiqat centnaka"
+  },
+  "temperaments": {
+    "equal": "kikpa (12 sarta)",
+    "just": "justa afinación",
+    "pythagorean": "pitagórico",
+    "meantone": "meantone (pusi t'aqa coma, 12 sarta)",
+    "equal-5": "kikpa (5 sarta)",
+    "equal-7": "kikpa (7 sarta)",
+    "equal-17": "kikpa (17 sarta)",
+    "equal-19": "kikpa (19 sarta)",
+    "equal-31": "kikpa (31 sarta)",
+    "meantone-third": "meantone (1/3 coma, 19 sarta)",
+    "meantone-quarter": "meantone (1/4 coma, 21 sarta)",
+    "custom": "munañjama"
+  },
+  "steps": {
+    "makeTemperament": "Mä temperamento bloque luraña",
+    "copyToCustom": "Munañjama temperamentor copiaña",
+    "changeStep": "Munañjama temperamenton mä sartap mayjt'ayaña",
+    "addStep": "Munañjama temperamentor mä sarta yapxataña",
+    "removeStep": "Munañjama temperamentot mä sarta apsuña",
+    "divideEqually": "Munañjama temperamento kikpa sartanakar jaljaña",
+    "changeOctave": "Munañjama temperamenton octavap mayjt'ayaña",
+    "loadScala": "Munañjama temperamentor mä .scl archiwu apkataña",
+    "stackRatio": "Luratam temperamenton mä rilasyuna apilaña",
+    "newTemperament": "Machaq temperamento luraña",
+    "renameTemperament": "Mä temperamenton sutipa mayjt'ayaña",
+    "applyPreview": "Nayraqat ist'at mayjt'awinaka apnaqaña"
+  },
+  "saveScala": ".scl archiwjam waqaychaña",
+  "equalDivision": "Kikpa jaljawinaka",
+  "fromStep": "Sartat",
+  "toStep": "sartakama",
+  "divisions": "Jaljawinaka",
+  "divide": "Jaljaña",
+  "octaveSpace": "Octava jayapa",
+  "changeOctave": "Octava mayjt'ayaña",
+  "scalaProblems": {
+    "empty": "Uka .scl archiwux ch'usawa: janiw qhanañchäwipas tononakan jakhupas utjkiti.",
+    "badCount": "Uka .scl archiwux qhanañchäwip qhipat janiw tononakan jakhupanïkiti, 1 ukat 500 ukakama.",
+    "wrongCount": "Uka .scl archiwux {expected} tononakaniw sasaw sixa, ukampis {found} ukanakaniwa.",
+    "badPitch": "Uka .scl archiwux mä siq'iniwa, ukax janiw tonökiti: “{line}”. Mä tonox 701.955 ukham centnakawa, jan ukax 3/2 ukham mä ratiowa.",
+    "notRising": "Uka .scl archiwun sapa tonopax nayrïrit juk'amp alaxañapawa.",
+    "unreadable": "Uka archiwux janiw liyiñjamäkänti.",
+    "badJson": "Uka .json archiwux janiw liyiskaspati: qawqha tononakas ukat rilasyunanakapas munasi, 1 ukat octava ukakama.",
+    "wrongType": "Mä .scl jan ukax .json archiwu ajllim."
+  },
+  "toolDescription": "Kunjams kunkanakax afinasi uk mayjt'ayam",
+  "more": "Juk'amp lurawinaka",
+  "customHeading": "Munañjama temperamento mayjt'ayaña",
+  "status": "{temperament}: {base} ukat {count} sartanaka, {hertz} Hz",
+  "made": "Temperamento bloqueax luratawa. Paskañax kutt'ayi.",
+  "importFile": "Mä .scl jan ukax .json archiwu apkataña",
+  "saveJson": ".json archiwjam waqaychaña",
+  "moveStep": "{number} kayun centnakapa muyun",
+  "stackRatio": "Wasitat lurat rilasyuna",
+  "ratio": "Rilasyuna",
+  "times": "Kuti",
+  "stack": "Wasitat luraña",
+  "cancel": "Jan lurañati",
+  "temperamentName": "Suti",
+  "nameRefused": "Uka suti janiw apnaqañjamäkiti: mä suti ajlliñamawa, ch'usa janiwa, yaqha temperamenton sutipa janiwa, utjirinakat mayni janiwa.",
+  "namedHeading": "{name} mayjt'ayaña",
+  "newTemperament": {
+    "action": "Machaq temperamento…",
+    "title": "Machaq temperamento",
+    "confirm": "Luraña"
+  },
+  "renameTemperament": {
+    "action": "Suti mayjt'ayaña…",
+    "title": "Temperamenton sutipa mayjt'ayaña",
+    "confirm": "Suti mayjt'ayaña"
+  },
+  "preview": {
+    "switch": "Mayjt'awinaka janïr apnaqkasa ist'aña",
+    "notApplied": "Janïraw apnaqatäkiti",
+    "apply": "Apnaqaña"
+  }
+}

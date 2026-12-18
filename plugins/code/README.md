@@ -5,7 +5,7 @@ shows its block in the editor. The code can be edited and made back into blocks.
 
 ## The tool
 
-- Open it from **Settings › Tools…**. It adds no blocks.
+- Open it from the tools list. It adds no blocks.
 - Each stack is one `async function stack1(mouse) { … }`, in stack order (`write-code.ts`).
 - Most blocks are a call on `mouse`, like `await mouse.forward(100);`. A block with a mouth
   gets one `async () => { … }` per mouth after its slots, like
@@ -31,11 +31,16 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - The code follows every change to the project, undo and redo included.
 - The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
   move between lines; Enter, Space or a click on a line shows its block in the editor.
-- The code is written again only when the project changes, and each line is split into tokens
-  again only when the lines change.
-- **Copy code** puts the whole code on the clipboard.
-- Lines are coloured by a small reader that splits the code into words and signs
-  (`code-tokens.ts`).
+- **Play**, first in the bar, plays the project as the app's Play does; while a run goes it is
+  **Stop**, and while paused the bar shows **Continue**, **Step** and **Stop**. **Edit code**
+  follows. The ⋯ menu holds **Copy code**, **Load an example** (a scale written from blocks,
+  `example-program.ts`) and **Show the console**.
+- **The console** shows what print blocks print and each block that stops with a problem, with
+  its code line; pressing such a line shows the block. A new run clears it. Its divider resizes it.
+- **Code map** (a chip beside **Code**): a box per stack, with a line to each action it calls by
+  name; a name no action has is dashed, a name worked out while running is `?`. Pressing a box
+  shows its stack (`code-map.ts`, `code-map-layout.ts`).
+- Lines are coloured by a small reader of words and signs (`code-tokens.ts`).
 
 ## How to write it
 
@@ -47,7 +52,7 @@ written only while the list is open, and again only when the search changes.
 
 ## Save as a file
 
-**Settings › Export… › JavaScript code** saves the code the tool shows as `<project title>.js`.
+The project menu's **Export… › JavaScript code** saves the code the tool shows as `<project title>.js`.
 A project with no blocks saves nothing and says so.
 
 ## Edit code
@@ -60,11 +65,16 @@ A project with no blocks saves nothing and says so.
   never pass to a different block; any other stack goes to the right.
   A block with `// folded` at the end of its first line stays folded. Code that is the same as
   the blocks write changes nothing. **Cancel** leaves the blocks as they were.
-- **Make blocks and play** does Make blocks and, only if that worked, starts a run exactly as the
-  Play button does (`api.tools.play`). When nothing starts on Play, the tool says so.
-- While the code is typed, the tool reads it again each time typing pauses and shows its first
-  problem with its line, in the same words Make blocks uses. Screen readers hear each new problem
-  once, politely (`tools/use-live-problem.ts`). Make blocks still reads the code again.
+- While editing, **Play** comes first, then **Make blocks** and **Cancel**. Play reads the code
+  as typed: a problem goes to the console and nothing plays; else the code becomes blocks in a
+  project of their own, played with `api.tools.playProject`, so the real project never changes
+  and the code never runs as JavaScript (`code-run.ts`, `tools/play-code.ts`).
+- **Breakpoints**: press a line number, or use the ⋯ menu for the cursor's line. Only a line
+  ending in `;` or `{` takes one, never next to another (`breakpoints.ts`). The run pauses at the
+  block starting on that line, whose number fills with the accent colour. **Make blocks and play**
+  is in the ⋯ menu. A line with a problem gets a mark in the gutter (`tools/editor-text.tsx`).
+- Each time typing pauses, the status line shows the code's first problem, in Make blocks' words;
+  screen readers hear each new one once (`tools/use-live-problem.ts`).
 - If the blocks change while the code is edited, like a drag or an undo, Make blocks waits: the
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
   (`tools/code-editor.tsx`). `stack2` still means the second stack when the code was written,
@@ -113,9 +123,8 @@ plugins are switched on or off, so writing and reading the code never makes them
 
 ## Needs
 
-Nothing. It reads the project with `api.program.read()`, the blocks of every plugin that
-is on with `api.blocks`, shows blocks with `api.tools.showBlock` and presses Play with
-`api.tools.play`.
+Nothing. It uses `api.program`, `api.blocks` and `api.tools`. With the logic plugin on, the
+console shows `logic.printed`, whose `block` gives the code line.
 
 ## Services it gives
 

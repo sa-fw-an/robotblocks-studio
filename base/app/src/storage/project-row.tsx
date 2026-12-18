@@ -180,7 +180,7 @@ export function ProjectRow(props: ProjectRowProps) {
   const { project, findText } = props;
   const [mode, setMode] = useState<RowMode>('normal');
   const titleId = useId();
-  const title = project.title === '' ? findText('storage.untitled') : project.title;
+  const title = project.title === '' ? findText('window.untitled') : project.title;
   return (
     <li className="rbs-project-row">
       <span className="rbs-project-words">

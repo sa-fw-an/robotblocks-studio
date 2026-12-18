@@ -1,24 +1,59 @@
 {
   "title": "Proqram",
+  "description": "Proqram işləyərkən başqa blokları yaradan, birləşdirən, icra edən, yerini dəyişən və silən bloklar.",
   "palettes": {
     "program": "Proqram"
   },
+  "errors": {
+    "noBlock": "'{block}' id-li blok yoxdur.",
+    "unknownBlock": "Blok yarat '{name}' blokunu tanımır. note, tempo, silence, start və ya turtle.forward kimi blokun tam adını yaz.",
+    "notLoose": "'{block}' bloku öz dəstinin ən yuxarısında olmalıdır.",
+    "insideItself": "Dəst öz içinə birləşdirilə bilməz.",
+    "placeTaken": "'{block}' blokunun orada artıq bloku var.",
+    "pluggedBlock": "'{block}' bloku yuvaya qoşulub, ona görə onu təkbaşına silmək olmaz."
+  },
   "make-block": {
-    "label": "Blok yarat",
+    "label": "blok yarat",
     "slots": {
-      "name": "Ad",
-      "inputs": "Daxil et"
-    }
+      "name": "ad",
+      "inputs": "giriş"
+    },
+    "help": "Yeni blok yaradır və onun id-sini qaytarır. Səsin yüksəkliyi, oktava və nota dəyəri ilə nota yoxla, məsələn sol, 4, 4."
   },
   "connect-block": {
+    "label": "blokları birləşdir",
+    "slots": {
+      "parent": "ana blok",
+      "place": "yer",
+      "child": "alt blok"
+    },
     "options": {
-      "next": "aşağıda"
-    }
+      "next": "aşağıda",
+      "do": "içində"
+    },
+    "help": "Alt blokun id-li dəstini ana blokun altına və ya içinə asır."
+  },
+  "run-block": {
+    "label": "bloku icra et",
+    "slots": {
+      "block": "blok"
+    },
+    "help": "Bu id-li bloku və onun altındakı blokları icra edir. Başla bloku öz dəstini başladır."
   },
   "move-block": {
+    "label": "bloku apar",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "block": "blok",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Bu id-li dəsti iş sahəsində x və y nöqtəsinə aparır."
+  },
+  "delete-block": {
+    "label": "bloku sil",
+    "slots": {
+      "block": "blok"
+    },
+    "help": "Bu id-li bloku, onun altındakı və içindəki bütün blokları silir."
   }
 }

@@ -28,6 +28,8 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | Our files | Rewritten or copied from |
 | --- | --- |
 | `base/app/src/themes/` (block colours) | the block colour tables of each theme |
+| `base/app/src/window/window-keys.ts`, `base/app/src/editor/view-keys.ts`, `base/app/src/editor/stack-arrow-keys.ts`, the `shortcuts` of `plugins/stage/main.ts` and `plugins/export-blocks-image/main.ts` (Alt+R, Alt+S, Alt+E, Alt+B, Shift+Space, Page Up, Page Down, End, and moving a stack 20 px with the arrows) | `js/activity/keyboard-controller.js` |
+| `plugins/lessons/` (the ten lessons' story, hints, rewards and badges; the lesson checks; progress and the Explorer Journal; the starter blocks, converted from the lesson projects) | `js/practiceLessons/practiceLessons.json`, `practiceValidator.js`, `practiceManager.js`, `practiceUI.js`, `js/practice_projects/*.tb` |
 | `base/engine/src/block-runner.ts` (backward mouths) | `js/blocks/ActionBlocks.js` |
 | `plugins/*/colors.ts` (palette colours) | the light theme's palette colours |
 | `plugins/*/templates.ts` and the tool templates in `plugins/*/main.ts` | the palette macros (`makeMacro`) in `js/blocks/*.js` |
@@ -35,23 +37,34 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
 | `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
 | `plugins/chord-builder/` | `js/widgets/chordbuilder.js`, `chordbuilder` in `js/blocks/WidgetBlocks.js` |
-| `plugins/code/` (the `mouse` method names, like `playNote`, `setXY` and `penUp`) | `js/js-export/interface.js`, `js/widgets/jseditor.js` |
-| `plugins/data/` | `js/blocks/HeapBlocks.js`, `js/blocks/DictBlocks.js`, `js/turtleactions/DictActions.js` |
+| `plugins/code/` (the `mouse` method names, like `playNote`, `setXY` and `penUp`; the console and its resizing divider, the marked problem line, the example scale program, and the code map of which stacks call which actions) | `js/js-export/interface.js`, `js/widgets/jseditor.js`, `js/js-export/samples/sample.js`, `js/widgets/CallGraphAnalyzer.js`, `js/widgets/CallGraphLayout.js`, `js/widgets/CallGraphWidget.js` |
+| `plugins/data/` | `js/blocks/HeapBlocks.js`, `js/blocks/DictBlocks.js`, `js/turtleactions/DictActions.js`; `LoadHeapFromAppBlock` and `SaveHeapToAppBlock` in `js/blocks/ProgramBlocks.js` |
 | `plugins/drums/kit.ts` | `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/ensemble/` | `js/blocks/EnsembleBlocks.js` |
 | `plugins/export-abc/` | `js/abc.js` |
-| `plugins/export-lilypond/` | `js/lilypond.js` |
-| `plugins/import-old-project/` | the save file format of `js/SaveInterface.js` (`prepareHTML`) and `extractProjectDataFromHTML` in `js/utils/utils.js`; the block names and docks of `js/blocks/*.js` |
-| `plugins/lego-scanner/brick-colors.ts`, `scan-picture.ts` | `_getColorFamily` and `_rgbToHsl` in `js/widgets/legobricks.js` (the colour families by hue, saturation and lightness, and a cell that is not the background colour plays) |
+| `plugins/export-abc/blocks/`, `plugins/export-lilypond/blocks/`, `plugins/export-musicxml/blocks/`, `plugins/export-svg/blocks/`, `plugins/score/blocks/record-notation.ts` (saving a file while a program runs, leaving out the background, and recording notation) | `RecordNotationBlock`, `SaveABCBlock`, `SaveLilypondBlock`, `SaveMxmlBlock`, `SaveSVGBlock` and `NoBackgroundBlock` in `js/blocks/ExtrasBlocks.js`; `recordingNotation` in `js/turtle-singer.js` |
+| `plugins/export-video/` (the live recording: `recording-state.ts`, `record-sources.ts`, `live-recorder.ts`) | `js/activity/recorder.js` (filming the whole tab with its sound or only the canvas, a WebM file from MediaRecorder in 200 ms pieces, saving when sharing ends, an empty recording saving nothing, and stopping the tracks after) |
+| `plugins/sound/tone-capture.ts` | `recordCanvasOnly` in `js/activity/recorder.js` (the sound going to the speakers sent into a `MediaStreamDestination`, so a canvas recording has its sound) |
+| `plugins/export-lilypond/` | `js/lilypond.js`; the author, dedication, copyright, tagline, MIDI and guitar tablature options from `saveLYFile` in `js/SaveInterface.js` and `LILYPONDHEADER` in `js/lilypond.js` |
+| `plugins/import-old-project/` | the save file format of `js/SaveInterface.js` (`prepareHTML`) and `extractProjectDataFromHTML` in `js/utils/utils.js`; the block names and docks of `js/blocks/*.js`; the chord names of `CHORDNAMES`, the interval ratios of `INTERVALVALUES` (`js/utils/musicutils-constants.js`) and the temperament names of `PreDefinedTemperaments` (`js/utils/musicutils-temperament.js`); the tool block shapes of `cypress/fixtures/*-minimal.tb` in its tests |
+| `plugins/lego-scanner/brick-colors.ts`, `scan-picture.ts` | `_getColorFamily` and `_rgbToHsl` in `js/widgets/legobricks.js` (the colour families by hue, saturation and lightness, and a cell that is not the background colour plays); the eye dropper that picks the background from `js/widgets/LegoBricksEyeDropper.js` |
+| `plugins/lego-scanner/` live camera and zoom (`tools/use-live-camera.ts`, `zoom-picture.ts`, `tools/zoom-control.tsx`) | `_startWebcam`, `_stopWebcam` and the Capture button in `js/widgets/LegoBricksMedia.js` (live video under the grid read frame by frame, Capture keeping the frame on screen, letting go of a camera that answers after it was replaced); the zoom from 10% to 300% with − and + buttons, a slider and the percent in `js/widgets/LegoBricksLayout.js` (here the scan reads the picture as zoomed) |
+| `plugins/lego-scanner/scan-image.ts` | `_generateColorVisualization` in `js/widgets/LegoBricksVisualization.js` (a PNG of the scan with each row's name, saved as a download) |
+| `plugins/lego-scanner/tools/note-grid.tsx` (the sweep line) | The moving scan line of `js/widgets/LegoBricksPlayback.js` (a line that crosses the grid column by column while the notes play) |
+| `plugins/camera/live-stream.ts` | `_startWebcam` and `_stopWebcam` in `js/widgets/LegoBricksMedia.js` (asking for the camera with `getUserMedia` and stopping every track after) |
 | `plugins/logic/blocks/number.ts`, `text.ts` | `js/blocks/NumberBlocks.js`, `js/blocks/MediaBlocks.js` |
+| `plugins/logic/blocks/round.ts` (a half rounds away from zero) | `int` in `js/blocks/NumberBlocks.js`, `doInt` in `js/utils/mathutils.js` |
+| `plugins/logic/blocks/round-up.ts`, `sin.ts`, `cos.ts`, `tan.ts`, `asin.ts`, `acos.ts`, `atan.ts`, `to-degrees.ts`, `to-radians.ts`, `pi.ts`, `e.ts` | `plugins/maths.json` |
 | `plugins/media/` | `js/blocks/MediaBlocks.js` |
 | `plugins/meter-tool/` | `js/widgets/meterwidget.js` |
 | `plugins/mic/` | `loudness` and `pitch` in `js/blocks/SensorsBlocks.js` |
-| `plugins/mode-wheel/` | `js/widgets/modewidget.js` |
+| `plugins/mode-wheel/` | `js/widgets/modewidget.js`; the 5 to 55 equal steps, the .scl and JSON export and import, and landing a .scl file on the wheel's steps or the fewest that fit from `_findEdoSteps`, `_exportScl`, `_exportJson` and `_importFile` there; the tunings made of ratios in the tuning list from `_edoOptions`, and each tuning's remembered mode from `_edoNoteCache` |
+| `plugins/music/modes-service.ts` (modes in other numbers of equal steps, counted by fifths) | `getModePattern` in `js/utils/musicutils-modecore.js` |
 | `plugins/music-keyboard/` | `js/widgets/musickeyboard.js` |
-| `plugins/music/` | `js/blocks/PitchBlocks.js`, `RhythmBlocks.js`, `OrnamentBlocks.js`, `ToneBlocks.js`, `IntervalsBlocks.js`, `js/turtleactions/MeterActions.js`, `RhythmActions.js`, `ToneActions.js` |
+| `plugins/music/` | `js/blocks/PitchBlocks.js`, `RhythmBlocks.js`, `OrnamentBlocks.js`, `ToneBlocks.js`, `IntervalsBlocks.js`, `VolumeBlocks.js` (the volume holders and the dynamics ppp to fff), `js/turtleactions/MeterActions.js`, `RhythmActions.js`, `ToneActions.js` |
 | `plugins/music/modes.ts`, `chords.ts`, `blocks/interval-name.ts` | `PITCH_COLLECTIONS`, `PITCH_COLLECTION_ALIASES`, `CHORDNAMES`, `INTERVALVALUES` in `js/utils/musicutils-constants.js`, `CHORDVALUES` in `js/utils/musicutils-modecore.js` |
 | `plugins/music/interval-words.ts` | `SEMITONETOINTERVALMAP` in `js/utils/musicutils-i18n.js` |
+| `plugins/music/count-notes.ts`, `blocks/note-count.ts`, `blocks/note-values-sum.ts` | `NoteCounterBlock` and `NoteCounterBlock2` in `js/blocks/MeterBlocks.js`, `Singer.noteCounter` and `Singer.numberOfNotes` in `js/turtle-singer.js` |
 | `plugins/music/interval-temperaments.ts` | `TEMPERAMENT` in `js/utils/musicutils-temperament.js` (the ratios follow each tuning's definition) |
 | `plugins/music/staff-clefs.ts`, `staff-grid.ts`, staff colours in `colors.ts` | `TREBLE`, `ALTO`, `BASS`, `GRAND_G` in `js/artwork.js` |
 | `plugins/live-score/staff-glyphs.ts` (the treble and bass clef outlines, rescaled to staff steps) | `TREBLE`, `BASS` in `js/artwork.js` |
@@ -62,7 +75,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/pitch-staircase/` | `js/widgets/pitchstaircase.js` |
 | `plugins/program-blocks/` | `js/blocks/ProgramBlocks.js` |
 | `plugins/rhythm-maker/` | `js/widgets/rhythmruler.js` |
-| `plugins/sampler/` | `js/widgets/sampler.js` |
+| `plugins/sampler/` | `js/widgets/sampler.js`; the live microphone tuner and the waveform from `js/widgets/SamplerTuner.js` and `js/widgets/SamplerCanvas.js` |
 | `plugins/save-points/` | the idea of marking a moment, and asking what changed, in `js/gitDropdown.js` (kept in the browser, with no server) |
 | `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/score/general-midi.ts` | `MIDI_INSTRUMENTS` and `DRUM_MIDI_MAP` in `js/utils/musicutils-constants.js` |
@@ -70,20 +83,93 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |
 | `plugins/statistics/` | `js/widgets/statistics.js`, `js/rubrics.js` |
 | `plugins/status/` | `js/widgets/status.js` |
-| `plugins/temperament/` | `js/widgets/temperament.js`, `parseSclFile` in `js/utils/tuningformats.js` |
+| `plugins/temperament/` | `js/widgets/temperament.js` (its Create new temperament, JSON export and import, and named custom temperaments), `editMenus` and the preview of `js/widgets/TemperamentUI.js`, `parseSclFile` in `js/utils/tuningformats.js` |
+| `plugins/music/named-temperaments.ts` | the named custom temperaments of `addTemperamentToDictionary` and `updateTemperaments` in `js/utils/musicutils-temperament.js` |
 | `plugins/tempo-tool/` | `js/widgets/tempo.js` |
 | `plugins/timbre/` | `js/widgets/timbre.js` |
 | `plugins/tour/slides.ts` | `HELPCONTENT` in `js/turtledefs.js` (told in our words) |
 | `plugins/turtle/curves.ts` | `_estimateBezierSteps` in `js/turtle-painter.js` (the bezier step count) |
 | `plugins/turtle/pen-color-part.ts` | `GetColorComponentBlock` in `js/blocks/SensorsBlocks.js` |
-| `server/routes/planet*.ts` (the ideas: a secret owner key kept in the browser instead of accounts, a thumbnail with each project, tags, and remixes that record their source) | `planet/js/ServerInterface.js`, `planet/js/Publisher.js` |
+| `plugins/turtle/settings.ts` | `WRAP` in `js/toolbar-ui.js` and the wrap choice in `js/turtle-painter.js` (wrapping at the edges is on by default) |
+| `plugins/turtle/turtle-keys.ts`, `blocks/get-value.ts`, `blocks/set-value.ts` | `GetDictBlock2`, `SetDictBlock2` and `TurtleKeyBlock` in `js/blocks/DictBlocks.js`, `_GetDict` and `SetDictValue` in `js/turtleactions/DictActions.js` |
+| `plugins/turtle/turtle-dragging.ts`, `start-places.ts`, `plugins/stage/sprite-drag.ts` | the turtle `pressmove` drag while not running in `js/turtles.js`; a start block's saved `xcor`, `ycor` and `heading` in `js/project-manager.js` and `addTurtleStageProps` in `js/turtles.js` |
+| `plugins/stage/stage-buttons.tsx`, `grid-menu.ts`, `plugins/music/staff-choices.ts` | the stage's Clear and Grid buttons in `js/turtles.js`; `_allClear` in `js/activity.js` and its confirmation in `js/activity/clear-confirmation.js`; the grid list of `piemenuGrid` in `js/piemenus.js` and `js/activity/grid-controller.js` |
+| `plugins/web-links/` | `ReturnToURLBlock` in `js/blocks/ActionBlocks.js`; `OpenProjectBlock` and `OpenPaletteBlock` in `js/blocks/ProgramBlocks.js`; the `inurl` and `outurl` links of `js/project-manager.js` |
+
+## Planet's server
+
+The files in `server/git-planet/` are a port of the **Music Blocks Git backend**, © Sugar Labs and contributors,
+<https://github.com/sugarlabs/musicblocks-git-backend>. Its README says it is licensed under the AGPL
+(<https://www.gnu.org/licenses/agpl-3.0.en.html>); the repo has no licence file of its own, and its `package.json`
+says ISC. We use it under the AGPL, the same as this app. The tests in `server/tests/git-planet/` are ported from its
+Jest tests.
+
+- **Kept:** every route's path and answers, the folders (`config`, `controllers`, `middleware`, `routes`, `services`),
+  owner keys hashed into `metaData.json`, the rate limits, the SQLite list with its FTS5 search, and likes.
+- **Changes:** the code was rewritten in this app's TypeScript style, split into smaller files and functions, with
+  kebab-case file names. Its `utils` folder is `lib/`. SQLite is Node's own `node:sqlite` instead of better-sqlite3;
+  dotenv, uuid, fs-extra, simple-git (now the `git` program), Swagger and YAML were dropped. The parts that only
+  served projects moved from the old Planet (numeric `planetId` names, thumbnails kept in SQLite, `isMigrated`) were
+  left out, and so was the old app's name in the metadata and in report issues. Every GitHub call now goes through
+  one interface, with our own local stand-in for GitHub as the default.
+
+### Planet's front end
+
+`plugins/planet/` ports the Music Blocks Planet and Git menu front end, from the Music Blocks repo above:
+`planet/js/ServerInterface.js`, `Publisher.js`, `ProjectStorage.js`, `OfflineCommitManager.js`, `Planet.js`,
+`js/gitDropdown.js`, `js/gitTutorial.js`, and the `id`, `repo` and `run` links of `js/project-manager.js`. Its tests in `plugins/planet/tests/` are ported from their Jest tests.
+
+- **Kept:** the routes it calls and what it sends, owner keys kept in the browser by repo, the anonymous id for likes,
+  the order and tag lists, Track my project, saving a moment, Time travel with going back and undoing changes, the
+  unsaved-changes question, remix with credit, offline drafts with a cap of 5 that sync when the browser is back
+  online, and the four tutorial steps.
+- **Changes:** rewritten as React views and small TypeScript files in this app's style and words. Drafts live in
+  their own IndexedDB store. Branches, remixing with history and offering changes, which the old menu never showed,
+  are new.
+
+## The AI server
+
+Parts of `server/ai/` are ports of three Sugar Labs projects, rewritten in this app's TypeScript style. Each is
+used under its licence; GPL-3.0-or-later code may be combined with this AGPL-3.0-or-later app.
+
+- **mb-server-ai**, © Sugar Labs and contributors, <https://github.com/sugarlabs/mb-server-ai>, AGPL-3.0-or-later.
+  - **Kept:** the block knowledge and its BM25 search with its synonyms and translated words (`knowledge.py`),
+    reading a project as indented text with a heading for each stack and runs of notes on one line, and its checks
+    for common mistakes (`project.py`), the assistant's rules, style for writing a project, "Try it
+    yourself" line, offer to make a change, and borrowing from another project (`assistant.py`, `widgets.py`), the
+    child-safety rules, the checked places to learn more and the dropping of made-up links, and the limits per
+    caller a minute and a day and for everyone a day (`limits.py`).
+  - **Changes:** the knowledge is built from this app's own blocks, their English words and its example projects,
+    not the old app's; the model writes the app's code language instead of a block tree; links come back apart from
+    the words; Bedrock is reached through the same OpenAI-style call as every other provider.
+- **reflection-engine**, © 2026 Shubham Sharma, <https://github.com/sugarlabs/reflection-engine>, GPL-3.0-or-later.
+  - **Kept:** its rules for a reflection talk that only asks (no praise, no grading, no answers, the child's words as
+    data, one line each), the one model call a turn with its reads of the child, the output check, the ladder for a
+    stuck child, the offer to stop, the extension, the question about next time and its verbatim answer, and the
+    floor request. Its pytest tests were ported to Vitest in `server/tests/ai/`.
+  - **Changes:** the turn kinds and reads are kebab-case words in camelCase fields; a talk carries the project's
+    blocks and the chosen mentor as the kind of work; pictures are left out; the short note at the end of a talk is
+    this app's own.
+
+## The intro's title font
+
+The intro plugin draws its 3D title with **Helvetiker Bold**, the `helvetiker_bold.typeface.json` font that ships
+with three.js (`three/examples/fonts/`). It is bundled into the intro's own code, unchanged. Helvetiker is made from
+the MgOpen typefaces, © 2004 MAGENTA Ltd., under the MgOpen licence: the fonts may be copied and shared, also as part
+of a larger package, as long as the copyright and this permission notice go with them; changed fonts must not carry
+the name "MgOpen"; the fonts must not be sold on their own. They come "as is", without warranty of any kind. The full
+licence is the `LICENSE` file in that folder of three.js.
 
 ## Translations
 
-The words in each `text/<language>.json` file other than English, Spanish and Arabic come from the human
-translations of Music Blocks (its `po/*.po` files), used under AGPL-3.0-or-later. They were copied into this
-app's text files, matched by their English words. Thank you to everyone who translated them:
+Some of the words in each `text/<language>.json` file other than English, British English, Spanish and Arabic
+come from the human translations of Music Blocks (its `po/*.po` files), used under AGPL-3.0-or-later. They were
+copied into this app's text files, matched by their English words, and later corrected where the meaning was wrong
+for this app. The rest were written for this app. The Spanish, Hindi and Japanese words of `plugins/lessons/` were
+written with the Music Blocks lesson translations (`js/practiceLessons/practiceLessons.<es|hi|ja>.json`) as a
+reference. Thank you to everyone who translated them:
 
+- **Aymar aru** (`ay`, from `po/ayc.po`): Edgar Quispe Chambi
 - **Azərbaycanca** (`az`, from `po/az.po`): Jamal Ali
 - **বাংলা** (`bn`, from `po/bn.po`): Nasir Khan Saikat
 - **Deutsch** (`de`, from `po/de.po`): Gudrum Mathaes
@@ -94,6 +180,7 @@ app's text files, matched by their English words. Thank you to everyone who tran
 - **Igbo** (`ig`, from `po/ibo.po`): Chukwuebuka Abazie
 - **Italiano** (`it`, from `po/it.po`): arosella
 - **日本語** (`ja`, from `po/ja.po`): Devin Ulibarri; Sachiko Nakajima
+- **にほんご** (`ja-kana`, from `po/ja-kana.po`): Devin Ulibarri; Sachiko Nakajima
 - **한국어** (`ko`, from `po/ko.po`): Donghee Park
 - **मराठी** (`mr`, from `po/mr.po`): Harihara Vardhan
 - **Português (Brasil)** (`pt-BR`, from `po/pt.po`): Paulo Francisco Slomp; Walter Bender

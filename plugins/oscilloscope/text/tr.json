@@ -1,5 +1,18 @@
 {
+  "title": "Osiloskop",
+  "description": "Her kaplumbağanın sesinin şu anki şeklini hareketli dalgalar olarak gör.",
   "oscilloscope": {
-    "label": "osiloskop"
-  }
+    "label": "osiloskop",
+    "help": "Osiloskop'u açmak için tıkla: her kaplumbağanın sesinin şu anki şekli."
+  },
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır",
+  "pause": "Duraklat",
+  "wave": "{thread}. kaplumbağanın sesinin şu anki dalgası",
+  "noSound": "Ses çıkaran her kaplumbağanın dalgasını görmek için projeyi çal.",
+  "toolLine": "Ses çalarken ses dalgasını gör",
+  "play": "Çal",
+  "zoomShown": "{zoom}×",
+  "turtles": "Ses çıkaran kaplumbağalar: {count}",
+  "noStart": "Çal'a basınca henüz hiçbir şey başlamıyor. Bir başlangıç bloğu ekle, sonra Çal'a bas."
 }

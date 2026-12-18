@@ -19,6 +19,10 @@ type CodeRecord = {
   plays: number;
   // What the stand-in Play gives back: whether a stack started.
   playStarts: boolean;
+  // Each project played without saving, with the blocks it pauses at.
+  ran: { project: Project; pauseAt: readonly BlockId[] }[];
+  // Each press of Stop, Step or Continue.
+  controls: string[];
 };
 
 function findEnglish(fullKey: string): string {
@@ -53,6 +57,17 @@ function recordingBase(record: CodeRecord, readProject: () => Project) {
     record.plays += 1;
     return Promise.resolve(record.playStarts);
   };
+  base.tools.playProject = (project, options) => {
+    record.ran.push({ project, pauseAt: options?.pauseAt ?? [] });
+    return Promise.resolve(record.playStarts);
+  };
+  base.tools.stop = () => record.controls.push('stop');
+  base.tools.step = () => {
+    record.controls.push('step');
+    return Promise.resolve();
+  };
+  base.tools.resume = () => record.controls.push('resume');
+  base.engine = { ...base.engine, status: () => 'stopped' };
   base.program = {
     ...base.program,
     read: () => {
@@ -74,6 +89,8 @@ export async function showCode(project: Project) {
     reads: 0,
     plays: 0,
     playStarts: true,
+    ran: [],
+    controls: [],
   };
   const shown = { project };
   const base = recordingBase(record, () => shown.project);
@@ -94,5 +111,9 @@ export async function showCode(project: Project) {
       await Promise.resolve();
     });
   };
-  return { record, changeProject };
+  // Acts out a run's message, as the engine or a plugin would send it.
+  const sendMessage = (name: string, data: PlainValue) => {
+    kernel.messages.send(name, data);
+  };
+  return { record, changeProject, sendMessage };
 }

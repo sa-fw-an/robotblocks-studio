@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Servidor qhaway",
+  "description": "Rakinakusqa servidorta tapun ima qusqanta, chhaynapi chayta necesitaq yapanakuna wañunku imanaqtin nispa.",
+  "whyOff": {
+    "noAddress": "Mana servidor churasqachu. Allichanakunapi, Llapanpaq nisqa ukhupi, direccionninta qillqay.",
+    "noAnswer": "Servidorqa mana kutichinchu. Purishasqanta, Allichanakunapi direccionnin allin kasqantapas qhaway.",
+    "featureOff": "Servidorqa kutichinmi, ichaqa kay t’aqanqa manam allichasqachu."
+  }
+}

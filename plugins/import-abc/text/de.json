@@ -1,1 +1,6 @@
-{}
+{
+  "title": "ABC-Dateien",
+  "description": "Lässt Musik importieren ABC-Notendateien (.abc) lesen, jede Melodie eines Liederbuchs einzeln.",
+  "noTune": "Diese Datei enthält keine ABC-Melodie. Jede Melodie beginnt mit einer Zeile wie X:1.",
+  "tooLong": "Diese Musik würde zu lange spielen: Ihre Wiederholungen oder ihre D.C.- und D.S.-Sprünge laufen zu oft im Kreis. Die Datei ist vielleicht kaputt."
+}

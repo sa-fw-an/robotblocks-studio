@@ -1,10 +1,13 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { showSlider, TEMPO } from './show-slider';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 const HERTZ_440: FoundBlock = { id: 'b1', block: { name: 'music.hertz', slots: { hz: 440 } } };
 const HERTZ_220: FoundBlock = { id: 'b2', block: { name: 'music.hertz', slots: { hz: 220 } } };
@@ -80,4 +83,51 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
       },
     ],
   ]);
+});
+
+// A 1/8 note is half a beat.
+const EIGHTH_MILLISECONDS = 30_000 / TEMPO;
+
+test('Play is the first and only main action, and plays each slider in turn as a 1/8 note', async () => {
+  vi.useFakeTimers();
+  const record = await showSlider([HERTZ_440, HERTZ_220]);
+
+  const main = screen.getByRole('button', { name: 'Play' });
+  fireEvent.click(main);
+  act(() => {
+    vi.advanceTimersByTime(2 * EIGHTH_MILLISECONDS);
+  });
+
+  expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
+  expect(record.played.map((note) => note.hz)).toEqual([440, 220]);
+  expect(record.played[0]?.length).toBe(EIGHTH_MILLISECONDS / 1000);
+});
+
+test('while Play plays, it turns into Stop and the status line says which slider sounds', async () => {
+  vi.useFakeTimers();
+  await showSlider([HERTZ_440, HERTZ_220]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(EIGHTH_MILLISECONDS + 1);
+  });
+
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toBe('Playing slider 2');
+});
+
+test('the status line says how to move the sliders while nothing plays', async () => {
+  await showSlider([HERTZ_440]);
+
+  expect(screen.getByRole('status').textContent).toMatch(/arrow keys/);
+});
+
+test('after Save as action the status line says what it made and that undo takes it back', async () => {
+  await showSlider([HERTZ_440]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the pitch slider action. Undo takes it back.',
+  );
 });

@@ -1,15 +1,35 @@
 {
   "title": "Səsin yüksəkliyi pilləkəni",
+  "description": "Tezlik nisbətlərindən səs pilləkəni qur, onu qamma və ya akkord kimi dinlə və əməliyyat kimi saxla.",
   "templates": {
     "pitch-staircase": "səsin yüksəkliyi pilləkəni"
   },
   "pitch-staircase": {
-    "label": "səsin yüksəkliyi pilləkəni"
+    "label": "səsin yüksəkliyi pilləkəni",
+    "help": "Səsin yüksəkliyi pilləkənini açmaq üçün kliklə. İçindəki hər səs və ya hers bloku bir pillədir; bir nisbət uzaqda yeni pillə əlavə etmək üçün pilləyə kliklə."
   },
   "playChord": "Akkordu səsləndir",
+  "playScale": "Yuxarı və aşağı səsləndir",
   "ratio": "Nisbət",
+  "ratioTop": "Nisbət, yuxarı ədəd",
+  "ratioBottom": "Nisbət, aşağı ədəd",
+  "over": "/",
   "undo": "Geri al",
   "clear": "Təmizlə",
+  "save": "Əməliyyat kimi yadda saxla",
+  "stairs": "Pillələr",
+  "stair": "{hertz} Hs, {pitch}, nisbət {ratio}",
+  "addStair": "Bundan {ratio} dəfə olan pillə əlavə et",
   "play": "Səsləndir",
-  "actionName": "pilləkən"
+  "playStair": "{pitch} səsləndir",
+  "outOfRange": "Bu pillə bir pillənin ala biləcəyi tezliklərdən kənardadır: 27.5 Hs-dən 16744.04 Hs-ə qədər.",
+  "actionName": "pilləkən",
+  "steps": {
+    "save": "Pilləkəni əməliyyat kimi yadda saxla"
+  },
+  "toolDescription": "Qammanı pillə-pillə qur",
+  "more": "Başqa əməliyyatlar",
+  "stop": "Dayandır",
+  "status": "Pillələr: {count}. {ratio} dəfə yuxarı pillə əlavə etmək üçün pilləyə kliklə.",
+  "made": "Səsin yüksəkliyi pilləkəni əməliyyatı yaradıldı. Geri al onu geri qaytarır."
 }

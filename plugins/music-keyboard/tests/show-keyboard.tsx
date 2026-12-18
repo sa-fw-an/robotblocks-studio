@@ -133,6 +133,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
     hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
     holdNow: (note: Omit<NoteBooking, 'at' | 'length'>) => record.held.push(note),
     releaseNow: (channel: string) => record.released.push(channel),
+    listInstruments: () => ['sound.piano', 'drums.snare', 'drums.kick'],
     playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
       playInTime(record, steps, showStep),
   };

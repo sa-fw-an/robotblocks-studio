@@ -1,7 +1,9 @@
 {
   "title": "音楽",
+  "description": "音符、休符、音の高さ、テンポ、拍子、調、楽器、音量。",
+  "staffs": "五線譜",
   "palettes": {
-    "rhythm": "音符",
+    "rhythm": "リズム",
     "meter": "拍子",
     "pitch": "音の高さ",
     "intervals": "音程",
@@ -9,18 +11,101 @@
     "ornament": "そうしょく",
     "volume": "音量"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "音符",
+    "rest": "休符",
+    "note-g4": "G4 の音符",
+    "note-hertz": "392 ヘルツの音符",
+    "note-pitch-number": "音の高さの数 7 の音符",
+    "note-step": "1 つ上の音の音符",
+    "note-nth-modal-pitch": "モードの n 番目の音の音符",
+    "note-scale-degree": "音度 5 の音符",
+    "note-seconds": "秒で決める音符",
+    "whole-note": "全音符",
+    "half-note": "2分音符",
+    "quarter-note": "4分音符",
+    "eighth-note": "8分音符",
+    "sixteenth-note": "16分音符",
+    "thirty-second-note": "32分音符",
+    "sixty-fourth-note": "64分音符",
+    "tuplet": "～連符（タプル）",
+    "quintuplet": "5連符",
+    "septuplet": "7連符",
+    "pitch-g4": "音の高さ G4",
+    "accidental": "変化記号",
+    "flat": "フラット",
+    "sharp": "シャープ",
+    "pitch-as": "音の高さの変かん",
+    "midi": "MIDI",
+    "octave": "オクターヴ",
+    "unison": "ユニゾン（同じ音）",
+    "second": "2度",
+    "third": "3度",
+    "fourth": "4度",
+    "fifth": "5度",
+    "sixth": "6度",
+    "seventh": "7度",
+    "down-third": "3度下",
+    "down-sixth": "6度下",
+    "define-mode": "モードを定義する"
+  },
+  "errors": {
+    "notNoteValue": "音の長さは 1/4 のような数でなければなりませんが、'{value}' でした。",
+    "noteValueNotPositive": "音の長さは 0 より大きくなければなりません。",
+    "swingTooLong": "スウィングの量は、スウィングする音の長さより小さくしてください。そうしないと、2つ目の音の長さがなくなってしまいます。",
+    "notPitch": "'{value}' は音の高さではありません。sol 4 や G4 のように、名前とオクターヴを入れてみてください。",
+    "notInstrument": "'{value}' は楽器ではありません。",
+    "noAction": "'{name}' という名前のアクションはありません。",
+    "notTemperament": "'{value}' はこのブロックで使える音律ではありません。オリジナルの音律には、オリジナル音律の設定に 1/1 9/8 5/4 のような比が必要です。",
+    "notChoice": "'{value}' はこのブロックのえらべるものではありません。",
+    "needsStage": "このブロックにはステージのプラグインが必要です。設定でオンにしてください。"
+  },
   "settings": {
     "tempo": {
-      "label": "メトロノーム"
+      "label": "テンポ",
+      "help": "ブロックが別のテンポを決めるまで、音楽が鳴らす 1 分間の 4 分音符の数です。"
     },
     "meter": {
-      "label": "拍子"
+      "label": "拍子",
+      "help": "1 小節が何拍か、そしてどの音符を 1 拍にするかです。",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "調"
+      "label": "調",
+      "help": "曲が始まるときの調です。",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "モード（音階）",
+      "help": "曲が始まるときの音階です。",
       "major": "メジャー",
       "minor": "マイナー（短）",
       "dorian": "ドリアン音階",
@@ -34,10 +119,10 @@
       "natural-minor": "自然短音階",
       "harmonic-minor": "和声短音階",
       "melodic-minor": "旋律短音階",
-      "jazz-minor": "オルタード音階",
+      "jazz-minor": "ジャズ・マイナー音階",
       "arabic": "アラビア音階",
-      "byzantine": "ビザンティン",
-      "enigmatic": "ヴェルディの音階",
+      "byzantine": "ビザンティン音階",
+      "enigmatic": "エニグマティック音階",
       "ethiopian": "エチオピア音階",
       "geez": "ゲエズ音階",
       "hindu": "ヒンドゥー音階",
@@ -45,7 +130,7 @@
       "maqam": "マカーム音階",
       "romanian-minor": "ルーマニア・マイナー音階",
       "spanish-gypsy": "スパニッシュ・ジプシー音階",
-      "octatonic": "オクタトニック・スケール",
+      "octatonic": "オクタトニック音階",
       "spanish": "スペイン音階",
       "bebop": "ビバップ音階",
       "diminished": "ディミニッシュ（減）",
@@ -58,6 +143,7 @@
       "prometheus": "プロメテウス音階",
       "minor-pentatonic": "マイナー・ペンタトニック音階",
       "major-pentatonic": "メジャー・ペンタトニック音階",
+      "alt-pentatonic": "オルト・ペンタトニック音階",
       "chinese": "中国音階",
       "egyptian": "エジプト音階",
       "hirajoshi": "平調子",
@@ -67,133 +153,236 @@
       "custom": "オリジナル"
     },
     "instrument": {
-      "label": "楽器"
+      "label": "楽器",
+      "help": "ブロックが別の楽器をえらぶまで、音符を鳴らす楽器です。"
+    },
+    "pitch-names": {
+      "label": "音の名前",
+      "help": "音の高さを、ドレミ（do, re, mi）、アルファベット（C, D, E）、インドの名前（sa, re, ga）のどれで表示するかです。",
+      "solfege": "ドレミ",
+      "letters": "アルファベット",
+      "east-indian": "インド式（sa, re, ga）"
+    },
+    "a4": {
+      "label": "A4 の調律",
+      "help": "まん中のドの上のラ（A）が何ヘルツかです。"
     },
     "movable-do": {
-      "label": "移動ド"
+      "label": "移動ド",
+      "help": "オンのときは、ドが調の最初の音になります。オフのときは、ドはいつも C です。"
     },
     "temperament": {
       "label": "音律",
+      "help": "音の高さの合わせ方です。平均律か、ほかの調律のしかたをえらびます。",
+      "equal": "平均律（12 音）",
       "just": "純正律",
       "pythagorean": "ピタゴラス音律",
-      "custom": "オリジナル"
+      "meantone": "中全音律（4分の1コンマ、12 音）",
+      "equal-5": "平均律（5 音）",
+      "equal-7": "平均律（7 音）",
+      "equal-17": "平均律（17 音）",
+      "equal-19": "平均律（19 音）",
+      "equal-31": "平均律（31 音）",
+      "custom": "オリジナル",
+      "meantone-third": "中全音律（3分の1コンマ、19 音）",
+      "meantone-quarter": "中全音律（4分の1コンマ、21 音）"
+    },
+    "custom-temperament": {
+      "label": "オリジナルの音律",
+      "help": "1 オクターヴの中の各音が、基本の音の高さの何倍かを表す比です。1/1 から始めて、1/1 9/8 5/4 4/3 3/2 5/3 15/8 のように書きます。"
+    },
+    "custom-octave": {
+      "label": "オリジナルのオクターヴ",
+      "help": "オリジナルの音律がくり返す比です。オクターヴなら 2/1、ほかに 3/1 など。ほかの音律は 2/1 でくり返します。"
     }
   },
   "pitch-wheel": {
     "label": "音の高さ",
     "name": "名前",
-    "octave": "オクターヴの高さ"
+    "accidental": "シャープかフラット",
+    "octave": "オクターヴ"
   },
   "note-value-wheel": {
-    "label": "ノートの値",
+    "label": "音の長さ",
     "note": "音符",
-    "triplet": "３連符"
+    "kind": "付点か3連符",
+    "plain": "ふつう",
+    "dotted": "付点",
+    "triplet": "3連符"
   },
   "note": {
     "label": "音符",
     "slots": {
-      "value": "値"
-    }
+      "value": "長さ"
+    },
+    "help": "中の音の高さをいっしょに、この音の長さで鳴らします。1/4 は4分音符です。"
   },
   "rest": {
-    "label": "休符"
+    "label": "休符",
+    "help": "音符の中に入れると、その音符の長さだけ音を出さずに休みます。"
+  },
+  "dot": {
+    "label": "付点",
+    "slots": {
+      "dots": "付点の数"
+    },
+    "help": "中の音符を 1.5 倍の長さにします。付点 1/4 は 3/8 の長さです。"
   },
   "tie": {
-    "label": "タイ"
+    "label": "タイ",
+    "help": "中の同じ高さの音符をつないで、1 つの長い音にします。"
   },
   "note-value": {
-    "label": "音の長さ"
+    "label": "音の長さ",
+    "help": "このブロックが入っている音符の長さで、1/4 などです。音符の外では、最後に鳴った音符の長さです。"
   },
   "set-tempo": {
+    "label": "テンポをせってい",
     "slots": {
-      "bpm": "スピードを決める",
-      "beat-value": "１拍"
-    }
+      "bpm": "1 分間の拍の数",
+      "beat-value": "１拍の長さ"
+    },
+    "help": "このカメが鳴らす速さを、次の音符から決めます。"
   },
   "master-tempo": {
+    "label": "全体のテンポ",
     "slots": {
-      "bpm": "スピードを決める",
-      "beat-value": "１拍"
-    }
+      "bpm": "1 分間の拍の数",
+      "beat-value": "１拍の長さ"
+    },
+    "help": "自分のテンポを決めていないすべてのカメの、鳴らす速さを決めます。"
   },
   "set-meter": {
+    "label": "拍子をせってい",
     "slots": {
-      "value": "１拍"
-    }
+      "beats": "拍の数",
+      "value": "１拍の長さ"
+    },
+    "help": "1 小節が何拍か、そしてどの音符を 1 拍にするかを決めます。たとえば 1/4 が 3 拍です。"
   },
   "on-every-beat": {
-    "label": "全ての拍子にアクション実行",
+    "label": "拍ごとにアクション",
     "slots": {
       "action": "アクション"
-    }
+    },
+    "help": "このカメが鳴らしている間、毎拍の始めにアクションを実行します。"
   },
   "on-every-note": {
-    "label": "全ての音符にアクション実行",
+    "label": "音符ごとにアクション",
     "slots": {
       "action": "アクション"
-    }
+    },
+    "help": "このカメが鳴らす音符ごとに、その始めにアクションを実行します。"
   },
   "beat-count": {
-    "label": "拍の位置"
+    "label": "拍の位置",
+    "help": "このカメがいる小節の中の拍で、1、2、3、4 などです。2 拍目のまん中では 5/2 です。"
   },
   "notes-played": {
-    "label": "全体の拍の数",
+    "label": "鳴らした音符の数",
     "slots": {
-      "value": "値"
-    }
+      "value": "長さ"
+    },
+    "help": "このカメが今までに鳴らした、この長さの音符の数です。"
   },
   "whole-notes-played": {
-    "label": "さいせいされた全音符の数"
+    "label": "鳴らした全音符の数",
+    "help": "このカメが今までに鳴らした全音符の数です。"
+  },
+  "note-count": {
+    "label": "音符の数",
+    "slots": {
+      "action": "アクション"
+    },
+    "help": "アクションが鳴らす音符の数です。鳴らさずに数えます。休符も数えます。"
+  },
+  "note-values-sum": {
+    "label": "音価の合計",
+    "slots": {
+      "action": "アクション"
+    },
+    "help": "アクションの音符が続く長さを全音符で表します。鳴らさずに数えます。1/4 と 1/8 の音符で 3/8 です。"
   },
   "pitch": {
     "label": "音の高さ",
     "slots": {
       "pitch": "音の高さ"
-    }
+    },
+    "help": "sol 4 のような音の高さを、入っている音符にたします。"
   },
   "pitch-number": {
-    "label": "音の高さを数で表示",
+    "label": "音の高さの数",
     "slots": {
       "number": "すうち"
-    }
+    },
+    "help": "音の高さを数でたします。0 は C4、7 は G4 で、1 つごとに半音です。"
   },
   "hertz": {
     "label": "ヘルツ",
     "slots": {
       "hz": "ヘルツ"
-    }
+    },
+    "help": "440 のようにヘルツで決めた音の高さを、入っている音符にたします。"
   },
   "step-pitch": {
-    "label": "音階内を上る／下りる",
+    "label": "音階のステップ",
     "slots": {
-      "steps": "手順"
-    }
+      "steps": "ステップ数"
+    },
+    "help": "最後の音の高さから、音階でこの数だけはなれた音をたします。sol の 1 つ後は la です。"
   },
   "sharp": {
-    "label": "シャープ ♯"
+    "label": "シャープ ♯",
+    "help": "中の音の高さを半音上げます。"
   },
   "flat": {
-    "label": "フラット ♭"
+    "label": "フラット ♭",
+    "help": "中の音の高さを半音下げます。"
   },
   "current-pitch": {
-    "label": "現代の音の高さ"
+    "label": "今の音の高さ",
+    "help": "このカメが最後に鳴らした音の高さです。"
   },
   "pitch-as": {
+    "label": "音の高さを変かん",
     "slots": {
-      "pitch": "音の高さ"
+      "pitch": "音の高さ",
+      "as": "表し方"
     },
+    "help": "音の高さを、アルファベット、ドレミの名前、ヘルツ、音の高さの数、または音度や五線の上の高さなどで表します。",
     "options": {
+      "letter": "音名（文字）",
+      "solfege": "ドレミ",
       "hertz": "ヘルツ",
-      "pitch-number": "音の高さを数で表示",
+      "pitch-number": "音の高さの数",
       "alphabet": "アルファベット",
       "letter-class": "アルファベット・クラス",
+      "solfege-syllable": "ドレミの音名",
+      "solfege-class": "ドレミのクラス",
       "pitch-class": "ピッチ・クラス",
       "scalar-class": "音階クラス",
       "scale-degree": "音度",
-      "nth-degree": "ピッチ度",
-      "staff-y": "音部記号のｙ座標",
+      "nth-degree": "n 番目の音度",
+      "staff-y": "五線の y",
       "pitch-to-color": "音の高さを色に",
-      "pitch-to-shade": "音の高さををシェードに"
+      "pitch-to-shade": "音の高さをシェードに"
+    }
+  },
+  "random-solfege": {
+    "label": "ランダムなドレミ",
+    "slots": {
+      "from": "から",
+      "to": "まで"
+    },
+    "help": "最初の名前から 2 つ目の名前までの中から、ぐうぜんにえらんだドレミの名前です。sol から re なら次のオクターヴへ続きます：sol、la、ti、do、re。",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
@@ -202,7 +391,26 @@
       "key": "調",
       "mode": "モード（音階）"
     },
+    "help": "C メジャーのように、調とモードを決めます。音階のステップや音程はこれを使います。",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "メジャー",
       "minor": "マイナー（短）",
       "dorian": "ドリアン音階",
@@ -216,10 +424,10 @@
       "natural-minor": "自然短音階",
       "harmonic-minor": "和声短音階",
       "melodic-minor": "旋律短音階",
-      "jazz-minor": "オルタード音階",
+      "jazz-minor": "ジャズ・マイナー音階",
       "arabic": "アラビア音階",
-      "byzantine": "ビザンティン",
-      "enigmatic": "ヴェルディの音階",
+      "byzantine": "ビザンティン音階",
+      "enigmatic": "エニグマティック音階",
       "ethiopian": "エチオピア音階",
       "geez": "ゲエズ音階",
       "hindu": "ヒンドゥー音階",
@@ -227,7 +435,7 @@
       "maqam": "マカーム音階",
       "romanian-minor": "ルーマニア・マイナー音階",
       "spanish-gypsy": "スパニッシュ・ジプシー音階",
-      "octatonic": "オクタトニック・スケール",
+      "octatonic": "オクタトニック音階",
       "spanish": "スペイン音階",
       "bebop": "ビバップ音階",
       "diminished": "ディミニッシュ（減）",
@@ -240,6 +448,7 @@
       "prometheus": "プロメテウス音階",
       "minor-pentatonic": "マイナー・ペンタトニック音階",
       "major-pentatonic": "メジャー・ペンタトニック音階",
+      "alt-pentatonic": "オルト・ペンタトニック音階",
       "chinese": "中国音階",
       "egyptian": "エジプト音階",
       "hirajoshi": "平調子",
@@ -249,116 +458,224 @@
       "custom": "オリジナル"
     }
   },
-  "scalar-interval": {
-    "label": "音階の上下",
+  "movable-do": {
+    "label": "移動ド",
     "slots": {
-      "steps": "手順"
-    }
+      "on": "オン"
+    },
+    "help": "オンのときは、ドが調の最初の音になります。オフのときは、ドはいつも C です。"
+  },
+  "scalar-interval": {
+    "label": "音階の音程",
+    "slots": {
+      "steps": "ステップ数"
+    },
+    "help": "中の音の高さごとに、音階でこの数だけはなれた音もいっしょに鳴らします。4 つ上は 5 度です。"
   },
   "set-instrument": {
     "label": "音色をせってい",
     "slots": {
       "instrument": "楽器"
-    }
+    },
+    "help": "中の音符をこの楽器で鳴らします。"
   },
   "vibrato": {
     "label": "ビブラート",
     "slots": {
-      "intensity": "大きさ",
+      "intensity": "強さ",
       "rate": "はやさ"
-    }
+    },
+    "help": "中の音符の高さを、上下にふるわせます。"
+  },
+  "staccato": {
+    "label": "スタッカート",
+    "slots": {
+      "length": "長さ"
+    },
+    "help": "中の音符を短く、切って鳴らします。"
+  },
+  "slur": {
+    "label": "スラー",
+    "slots": {
+      "length": "長さ"
+    },
+    "help": "中の音符をなめらかにつなげて鳴らします。"
   },
   "set-volume": {
+    "label": "音量をせってい",
     "slots": {
       "volume": "音量"
-    }
+    },
+    "help": "中の音符をこの音量で鳴らします。0（音なし）から 100（いちばん大きい）までです。"
+  },
+  "crescendo": {
+    "label": "クレッシェンド",
+    "slots": {
+      "change": "変わる量"
+    },
+    "help": "中の音符を、1 つ前の音符よりこの分だけ大きくします。終わると音量はもとにもどります。"
   },
   "set-master-volume": {
     "label": "全体の音量をせってい",
     "slots": {
       "volume": "音量"
-    }
+    },
+    "help": "すべての音の音量を決めます。0（音なし）から 100（いちばん大きい）までです。"
+  },
+  "multiply-note-value": {
+    "label": "音の長さをかける",
+    "slots": {
+      "factor": "倍率"
+    },
+    "help": "中のすべての音の長さにこの数をかけます。1/2 なら 4分音符が 8分音符になります。"
   },
   "swing": {
+    "label": "スウィング",
     "slots": {
+      "amount": "スウィングの量",
       "value": "音の長さ"
-    }
+    },
+    "help": "この長さの音符の 2 つ組ごとに、1 つ目を長く、2 つ目を短くして、はずむリズムにします。"
   },
   "tuplet": {
-    "label": "～連符（タプル）",
+    "label": "連符",
     "slots": {
-      "value": "値"
-    }
+      "value": "長さ"
+    },
+    "help": "中の音符を集めて、それぞれの割合のまま、この 1 つの長さにおさめます。1/4 の中に 1/8 の音符が 3 つで 3連符になります。"
   },
   "rhythm": {
-    "label": "音符",
+    "label": "リズム",
     "slots": {
       "count": "音符の数",
       "value": "音の長さ"
-    }
+    },
+    "help": "1 つの長さの音符をこの数だけ鳴らします。たとえば 1/4 の音符を 3 つ。"
+  },
+  "skip-notes": {
+    "label": "音符を飛ばす",
+    "slots": {
+      "every": "いくつ"
+    },
+    "help": "中の音符が 1 つ鳴るたびに、この数の音符は時間をとったまま音を出しません。2 なら 1 つ鳴らして 2 つ飛ばします。"
   },
   "backward": {
-    "label": "ぎゃく向きに実行"
+    "label": "ぎゃく向きに実行",
+    "help": "中のブロックを下から上へ実行するので、メロディーが逆さまに鳴ります。"
+  },
+  "duplicate": {
+    "label": "くり返して鳴らす",
+    "slots": {
+      "times": "回"
+    },
+    "help": "中の音符を、それぞれこの回数続けて鳴らします。"
+  },
+  "note-seconds": {
+    "label": "秒で決める音符",
+    "slots": {
+      "seconds": "秒"
+    },
+    "help": "音符と同じですが、テンポに関係なくこの秒数だけ鳴ります。"
+  },
+  "wait-beats": {
+    "label": "拍を待つ",
+    "slots": {
+      "beats": "拍の数"
+    },
+    "help": "音楽に合わせたまま、この拍の数だけ待ってから続けます。"
   },
   "neighbour": {
-    "label": "音を加える",
+    "label": "となりの音",
     "slots": {
-      "steps": "手順",
+      "steps": "ステップ数",
       "value": "音の長さ"
-    }
+    },
+    "help": "中の音符が、sol la sol のように、近くの音にすばやく行ってもどってきます。"
+  },
+  "glide": {
+    "label": "グライド",
+    "slots": {
+      "length": "長さ"
+    },
+    "help": "中の音符が、前の音符からなめらかにすべって自分の高さになります。"
   },
   "staccato-factor": {
-    "label": "スタッカートの長さファクター"
+    "label": "スタッカートの長さファクター",
+    "help": "このブロックを囲むスタッカートの長さの逆数です。1/32 なら 32。スラーの中では 0 より小さくなります。"
   },
   "slur-factor": {
-    "label": "スラーの長さファクター"
+    "label": "スラーの長さファクター",
+    "help": "このブロックを囲むスラーの長さの逆数です。1/16 なら 16。スタッカートの中では 0 より小さくなります。"
   },
   "set-default-instrument": {
-    "label": "音色標準を設定",
+    "label": "標準の音色をせってい",
     "slots": {
       "instrument": "楽器"
-    }
+    },
+    "help": "ここから先、音符をこの楽器で鳴らします。"
   },
   "harmonic": {
-    "label": "ハーモニックス",
+    "label": "倍音",
     "slots": {
-      "harmonic": "ハーモニックス"
-    }
+      "harmonic": "倍音"
+    },
+    "help": "中の音の高さを、かわりにその倍音で鳴らします。1 は 1 オクターヴ上、2 は 1 オクターヴと 5 度上です。"
   },
   "tremolo": {
+    "label": "トレモロ",
     "slots": {
-      "depth": "大きさ"
-    }
+      "rate": "速さ（ヘルツ）",
+      "depth": "深さ"
+    },
+    "help": "中の音符を、大きくしたり小さくしたりして波打たせます。"
   },
   "chorus": {
+    "label": "コーラス",
     "slots": {
-      "delay": "ディレイ・エフェクター（ms）",
-      "depth": "大きさ"
-    }
+      "rate": "速さ（ヘルツ）",
+      "delay": "ディレイ（ms）",
+      "depth": "深さ"
+    },
+    "help": "中の音符を、いくつもの楽器がいっしょに鳴らしているように聞こえさせます。"
   },
   "phaser": {
+    "label": "フェイザー",
     "slots": {
+      "rate": "速さ（ヘルツ）",
       "octaves": "オクターヴ",
       "base": "基本周波数"
-    }
+    },
+    "help": "中の音符に、うねるような音をくわえます。"
+  },
+  "distortion": {
+    "label": "ディストーション",
+    "slots": {
+      "amount": "量"
+    },
+    "help": "中の音符を、ざらざらした音にします。"
   },
   "scale-degree": {
+    "label": "音度",
     "slots": {
-      "octave": "オクターヴの高さ"
-    }
+      "degree": "度",
+      "octave": "オクターヴ"
+    },
+    "help": "調の音階のこの度の音をたします。1 度は主音なので、C メジャーの 5 は sol です。"
   },
   "nth-modal-pitch": {
-    "label": "ピッチ度",
+    "label": "モードの n 番目の音",
     "slots": {
       "number": "すうち",
-      "octave": "オクターヴの高さ"
-    }
+      "octave": "オクターヴ"
+    },
+    "help": "主音を 0 として数え、調のモードでこの数だけ上の音をたします。"
   },
   "accidental": {
     "label": "変化記号",
     "slots": {
       "accidental": "変化記号"
     },
+    "help": "中のすべての音の高さを、このシャープやフラットの分だけ上げ下げします。シャープやフラットのブロックと同じです。ナチュラルは音の高さをそのままにします。",
     "options": {
       "natural": "ナチュラル ♮",
       "sharp": "シャープ ♯",
@@ -367,27 +684,41 @@
       "double-flat": "ダブルフラット 𝄫"
     }
   },
-  "scalar-transpose": {
-    "label": "調を変える",
+  "transpose": {
+    "label": "半音で移調",
     "slots": {
-      "steps": "手順"
-    }
+      "semitones": "半音の数"
+    },
+    "help": "中のすべての音の高さを、この半音の数だけ上げます。数が 0 より小さいときは下げます。0.5 は 4分音です。"
+  },
+  "scalar-transpose": {
+    "label": "音階で移調",
+    "slots": {
+      "steps": "ステップ数"
+    },
+    "help": "中のすべての音の高さを、調の音階にそってこの数だけ動かします。1 なら sol が la になります。"
   },
   "ratio-transpose": {
-    "label": "比で移動",
+    "label": "比で移調",
     "slots": {
       "ratio": "比率"
-    }
+    },
+    "help": "中のすべての音の高さのヘルツに、この比をかけます。2 は 1 オクターヴ上、1.5 は純正な 5 度です。"
   },
   "set-octave": {
+    "label": "オクターヴをせってい",
     "slots": {
       "octaves": "オクターヴ"
-    }
+    },
+    "help": "このブロックの後のすべての音を、この数だけオクターヴ高く鳴らします。0 より小さければ低くなります。0 でもとにもどります。"
   },
   "invert": {
+    "label": "反転",
     "slots": {
-      "pitch": "音の高さ"
+      "pitch": "音の高さ",
+      "style": "やり方"
     },
+    "help": "中のすべての音の高さを、この音を中心に鏡のように反転させます。偶数はこの音を中心に、奇数はその半音上を中心に、音階的は音階のステップで反転させます。",
     "options": {
       "even": "偶数",
       "odd": "奇数",
@@ -395,192 +726,398 @@
     }
   },
   "set-pitch-number-offset": {
-    "label": "音高の数字を初期化",
+    "label": "音の高さの数の 0 をせってい",
     "slots": {
       "pitch": "音の高さ"
-    }
+    },
+    "help": "ここから先、音の高さの数 0 を C4 のかわりにこの音にします。"
   },
   "number-to-pitch": {
-    "label": "数字をピッチに",
+    "label": "数を音の高さに",
     "slots": {
       "number": "すうち"
-    }
+    },
+    "help": "音の高さの数に当たる音です。0 は C4、7 は G4 です。"
   },
   "number-to-octave": {
-    "label": "数値をオクターヴ表記へ",
+    "label": "数をオクターヴに",
     "slots": {
       "number": "すうち"
-    }
+    },
+    "help": "音の高さの数に当たる音のオクターヴです。7 は G4 なので 4 です。"
   },
   "y-to-pitch": {
-    "label": "音の高さをy座に",
+    "label": "y を音の高さに",
     "slots": {
       "y": "yざひょう（たて）"
+    },
+    "help": "ステージ上のこの高さにある五線の音です。0 が C4 で、12.5 ごとに 1 音上がります。"
+  },
+  "show-staff": {
+    "label": "五線を表示",
+    "slots": {
+      "staff": "五線"
+    },
+    "help": "絵の後ろに五線を表示します。音部記号、今の調の調号、それぞれの線と間の音の名前と高さも出ます。C4 は y 0 にあり、1 つ上がるごとに 12.5 です。",
+    "options": {
+      "treble": "ト音記号",
+      "grand": "大譜表",
+      "mezzo-soprano": "メゾソプラノ記号",
+      "alto": "アルト記号",
+      "tenor": "テノール記号",
+      "bass": "ヘ音記号"
     }
   },
   "pitch-to-hertz": {
+    "label": "音の高さをヘルツに",
     "slots": {
       "pitch": "音の高さ"
-    }
+    },
+    "help": "今の音律で、この音の高さが何ヘルツで鳴るかです。"
   },
   "delta-pitch": {
-    "label": "音程の違い"
+    "label": "音の高さの変化",
+    "help": "最後の音の高さが、その前の音から何半音動いたかです。"
   },
   "consonant-step-up": {
-    "label": "音階内で~度上がる:"
+    "label": "音階で 1 つ上",
+    "help": "最後の音の高さから、音階の次の音まで何半音上かです。"
   },
   "consonant-step-down": {
-    "label": "音階内で~度下がる:"
+    "label": "音階で 1 つ下",
+    "help": "最後の音の高さから、音階の下の音まで何半音下かを、0 より小さい数で表します。"
   },
   "define-mode": {
     "label": "モードを定義する",
     "slots": {
       "name": "名前"
-    }
+    },
+    "help": "中の音の高さから、名前をつけてモードを作ります。その名前を「調をせってい」で使います。"
+  },
+  "semitone-interval": {
+    "label": "半音の音程",
+    "slots": {
+      "semitones": "半音の数"
+    },
+    "help": "中の音の高さごとに、この半音の数だけはなれた音もいっしょに鳴らします。7 は 5 度です。"
   },
   "ratio-interval": {
-    "label": "比で音程",
+    "label": "比の音程",
     "slots": {
       "ratio": "比率"
-    }
+    },
+    "help": "中の音の高さごとに、そのヘルツにこの比をかけた音もいっしょに鳴らします。1.5 は純正な 5 度です。"
   },
   "chord": {
-    "label": "の和音",
+    "label": "和音",
     "slots": {
-      "chord": "の和音"
+      "chord": "和音"
     },
+    "help": "中の音の高さを、それぞれこの和音のいちばん下の音として鳴らします。",
     "options": {
+      "triad-root": "三和音（基本形）",
+      "triad-first-inversion": "三和音（第1転回形）",
+      "triad-second-inversion": "三和音（第2転回形）",
+      "seventh-root": "七の和音（基本形）",
+      "seventh-first-inversion": "七の和音（第1転回形）",
+      "seventh-second-inversion": "七の和音（第2転回形）",
+      "seventh-third-inversion": "七の和音（第3転回形）",
+      "ninth-root": "九の和音（基本形）",
+      "thirteenth-root": "十三の和音（基本形）",
       "major": "メジャー",
       "minor": "マイナー（短）",
       "augmented": "オーギュメント（増）",
       "diminished": "ディミニッシュ（減）",
-      "major-seventh": "長七の和音（メイジャー・セブンス)",
+      "suspended-second": "サスフォー２（sus2）",
+      "suspended-fourth": "サスフォー（sus4）",
+      "major-seventh": "長七の和音（メイジャー・セブンス）",
       "minor-seventh": "短七の和音（マイナー・セブンス）",
       "dominant-seventh": "属七の和音（ドミナント・セブンス）",
       "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
+      "diminished-seventh": "減七の和音",
       "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
     }
   },
   "arpeggio": {
     "label": "アルペジオ",
     "slots": {
-      "chord": "の和音"
+      "chord": "和音"
     },
+    "help": "中の音符を、この和音の音ごとに 1 回ずつ、順番に鳴らします。メジャーの do なら do、mi、sol と鳴ります。",
     "options": {
+      "triad-root": "三和音（基本形）",
+      "triad-first-inversion": "三和音（第1転回形）",
+      "triad-second-inversion": "三和音（第2転回形）",
+      "seventh-root": "七の和音（基本形）",
+      "seventh-first-inversion": "七の和音（第1転回形）",
+      "seventh-second-inversion": "七の和音（第2転回形）",
+      "seventh-third-inversion": "七の和音（第3転回形）",
+      "ninth-root": "九の和音（基本形）",
+      "thirteenth-root": "十三の和音（基本形）",
       "major": "メジャー",
       "minor": "マイナー（短）",
       "augmented": "オーギュメント（増）",
       "diminished": "ディミニッシュ（減）",
-      "major-seventh": "長七の和音（メイジャー・セブンス)",
+      "suspended-second": "サスフォー２（sus2）",
+      "suspended-fourth": "サスフォー（sus4）",
+      "major-seventh": "長七の和音（メイジャー・セブンス）",
       "minor-seventh": "短七の和音（マイナー・セブンス）",
       "dominant-seventh": "属七の和音（ドミナント・セブンス）",
       "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
+      "diminished-seventh": "減七の和音",
       "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
     }
   },
   "doubly": {
-    "label": "重",
+    "label": "2倍",
     "slots": {
-      "interval": "音と音の間の間隔"
-    }
+      "interval": "音程"
+    },
+    "help": "音程の大きさを 2 倍にします。"
   },
   "set-temperament": {
+    "label": "音律をせってい",
     "slots": {
-      "temperament": "音律"
+      "temperament": "音律",
+      "base": "基本の音の高さ"
     },
+    "help": "ここから先、基本の音の高さから始めて、この音律で音の高さを合わせます。",
     "options": {
+      "equal": "平均律（12 音）",
       "just": "純正律",
       "pythagorean": "ピタゴラス音律",
-      "custom": "オリジナル"
+      "meantone": "中全音律（4分の1コンマ、12 音）",
+      "equal-5": "平均律（5 音）",
+      "equal-7": "平均律（7 音）",
+      "equal-17": "平均律（17 音）",
+      "equal-19": "平均律（19 音）",
+      "equal-31": "平均律（31 音）",
+      "custom": "オリジナル",
+      "meantone-third": "中全音律（3分の1コンマ、19 音）",
+      "meantone-quarter": "中全音律（4分の1コンマ、21 音）"
     }
   },
   "key": {
-    "label": "現代の調"
+    "label": "今の調",
+    "help": "今の調の最初の音で、C などです。"
   },
   "current-mode": {
-    "label": "現代の音階"
+    "label": "今のモード",
+    "help": "今の調のモードで、メジャーなどです。"
   },
   "mode-length": {
-    "label": "音階の音数"
+    "label": "音階の音数",
+    "help": "今の音階の音の数です。メジャーなら 7 です。"
   },
   "interval-number": {
-    "label": "音程を数で表示"
+    "label": "音程の数",
+    "help": "最後の音符の最初の 2 つの音の高さが何半音はなれているかです。do と sol なら 7 です。"
   },
   "current-interval": {
-    "label": "現在の音階"
+    "label": "今の音程",
+    "help": "最後の音符の最初の 2 つの音の高さの音程で、P5（完全5度）や m3（短3度）などです。↓ は 2 つ目のほうが低いという意味です。"
+  },
+  "measure-semitones": {
+    "label": "間の半音の数",
+    "slots": {
+      "from": "から",
+      "to": "まで"
+    },
+    "help": "1 つ目の音の高さから 2 つ目まで、何半音かです。"
+  },
+  "measure-scalar": {
+    "label": "間の音階のステップ",
+    "slots": {
+      "from": "から",
+      "to": "まで"
+    },
+    "help": "1 つ目の音の高さから 2 つ目まで、音階で何ステップかです。"
   },
   "temperament-length": {
-    "label": "音律の長さ"
+    "label": "音律の長さ",
+    "help": "今の音律の 1 オクターヴにある音の数です。平均律なら 12 です。"
+  },
+  "pickup": {
+    "label": "アウフタクト",
+    "slots": {
+      "length": "長さ"
+    },
+    "help": "最初の小節の前に来る音符です。たとえば、1 拍目から始まる曲の前の 4分音符です。拍と小節はその終わりから数えます。"
   },
   "bar-count": {
-    "label": "小節の数"
+    "label": "小節の数",
+    "help": "このカメがいる小節の番号で、1 から数えます。アウフタクトの間は 0 です。"
   },
   "on-strong-beat": {
     "label": "強拍に",
     "slots": {
-      "beat": "拍子",
+      "beat": "拍",
       "action": "アクション"
-    }
+    },
+    "help": "このカメの音符が小節のこの拍（たとえば 1 拍目）で始まるときに、アクションを実行します。4/4 の 8 のように小節の終わりをこえる拍は、8 拍ごとという意味です。"
   },
   "on-weak-beat": {
-    "label": "弱拍に～する",
+    "label": "弱拍に",
     "slots": {
       "action": "アクション"
-    }
+    },
+    "help": "このカメの音符が、小節の 1 拍目より後で、強拍ではないところで始まるときに、アクションを実行します。4/4 では、「強拍に」ブロックがほかをえらぶまで、1 拍目と 3 拍目が強拍です。"
   },
   "tempo-for": {
+    "label": "テンポを決めて鳴らす",
     "slots": {
-      "bpm": "スピードを決める",
-      "beat-value": "１拍"
-    }
+      "bpm": "1 分間の拍の数",
+      "beat-value": "１拍の長さ"
+    },
+    "help": "中の音符をこのテンポで鳴らします。その後、このカメは前のテンポにもどります。"
+  },
+  "free-time": {
+    "label": "自由な時間",
+    "help": "ここでは音符はいつも正しい時間を守るので、中のブロックはふだんどおりに鳴ります。"
   },
   "tempo": {
-    "label": "メトロノーム"
+    "label": "テンポ",
+    "help": "このカメが今鳴らしている速さで、1 分間の 4分音符の数です。"
   },
   "beat-factor": {
-    "label": "拍を～倍にするファクター"
+    "label": "拍を～倍にするファクター",
+    "help": "このブロックが入っている音符が何拍続くかです。4/4 の 8分音符は 1/2 拍です。音符の外では、最後に鳴った音符です。"
   },
   "current-meter": {
-    "label": "現代の拍子"
+    "label": "今の拍子",
+    "help": "このカメの拍子で、拍の数と 1 拍の長さで書きます。4:4 は 4分音符の 4 拍です。"
+  },
+  "accent": {
+    "label": "アクセント",
+    "slots": {
+      "change": "変わる量（%）"
+    },
+    "help": "中の音符を、このパーセントだけ大きくします。数が 0 より小さいときは小さくします。"
   },
   "set-instrument-volume": {
-    "label": "シンセの音量をせってい",
+    "label": "楽器の音量をせってい",
     "slots": {
       "instrument": "楽器",
       "volume": "音量"
-    }
+    },
+    "help": "ここから先、このカメのこの楽器の音符をこの音量で鳴らします。0（音なし）から 100（いちばん大きい）までです。"
+  },
+  "instrument-volume-for": {
+    "label": "楽器の音量（中だけ）",
+    "slots": {
+      "instrument": "楽器",
+      "volume": "音量"
+    },
+    "help": "中のこの楽器の音符をこの音量で鳴らします。0（音なし）から 100（いちばん大きい）までです。終わったら音量は元にもどります。"
+  },
+  "set-pan": {
+    "label": "左右の位置をせってい",
+    "slots": {
+      "pan": "左右の位置"
+    },
+    "help": "ここから先、このカメの音符を左（-100）、まん中（0）、右（100）から鳴らします。"
   },
   "volume": {
-    "label": "マスター音量"
+    "label": "全体の音量",
+    "help": "すべての音の全体の音量で、0 から 100 までです。最後の「全体の音量をせってい」で決めた値です。"
   },
   "instrument-volume": {
-    "label": "シンセの音量",
+    "label": "楽器の音量",
     "slots": {
       "instrument": "楽器"
-    }
+    },
+    "help": "このカメのこの楽器の音符が鳴る音量で、0 から 100 までです。"
+  },
+  "decrescendo": {
+    "label": "デクレッシェンド",
+    "slots": {
+      "change": "変わる量"
+    },
+    "help": "中の音符を、1 つ前の音符よりこの分だけ小さくします。終わると音量はもとにもどります。"
   },
   "semitone-neighbour": {
+    "label": "半音のとなりの音",
     "slots": {
-      "value": "値"
-    }
+      "steps": "半音の数",
+      "value": "長さ"
+    },
+    "help": "中の音符が、この半音の数だけはなれた音に行ってもどってきます。音符、となりの音、音符の順です。"
   },
   "simple-tuplet": {
+    "label": "かんたんな連符",
     "slots": {
-      "value": "値"
-    }
+      "count": "音符の数",
+      "value": "長さ"
+    },
+    "help": "1 つの長さの時間の中で、sol 4 の音符をこの数だけ鳴らします。1/2 の中に 3 つで 3連符になります。"
   },
   "scalar-delta-pitch": {
-    "label": "音階のよって音程の違い"
+    "label": "音階での音の高さの変化",
+    "help": "最後の音符が、その前の音符から音階で何ステップ動いたかです。下がるときは 0 より小さくなります。"
   },
   "interval-name": {
-    "label": "音と音の間の間隔",
+    "label": "音程",
     "slots": {
-      "interval": "音と音の間の間隔"
+      "interval": "音程"
     },
+    "help": "名前のある音程の半音の数で、完全5度なら 7 です。「半音の音程」や移調のブロックにつなげて使います。",
     "options": {
-      "whole-tone": "ホールトーン音階",
+      "perfect-1": "完全1度",
+      "diminished-2": "減2度",
+      "augmented-1": "増1度",
+      "chromatic-semitone": "半音階的半音",
+      "minor-2": "短2度",
+      "major-2": "長2度",
+      "whole-tone": "全音",
+      "diminished-3": "減3度",
+      "augmented-2": "増2度",
+      "minor-3": "短3度",
+      "major-3": "長3度",
+      "diminished-4": "減4度",
+      "augmented-3": "増3度",
+      "perfect-4": "完全4度",
+      "augmented-4": "増4度",
+      "diminished-5": "減5度",
+      "perfect-5": "完全5度",
+      "diminished-6": "減6度",
+      "augmented-5": "増5度",
+      "minor-6": "短6度",
+      "major-6": "長6度",
+      "diminished-7": "減7度",
+      "augmented-6": "増6度",
+      "minor-7": "短7度",
+      "major-7": "長7度",
+      "diminished-8": "減8度（d8）",
       "diminished-octave": "減8度",
-      "octave": "オクターヴの高さ"
+      "augmented-7": "増7度",
+      "perfect-8": "完全8度",
+      "octave": "オクターヴ",
+      "augmented-8": "増8度"
     }
+  },
+  "fixed-pitch": {
+    "label": "音の高さ",
+    "slots": {
+      "value": "音の高さ"
+    },
+    "help": "sol 4 のような音の高さです。音の高さを入れるスロットに入れます。"
+  },
+  "fixed-note-value": {
+    "label": "音の長さ",
+    "slots": {
+      "value": "音の長さ"
+    },
+    "help": "4分音符なら 1/4 のような、音の長さです。"
+  },
+  "fixed-instrument": {
+    "label": "楽器",
+    "slots": {
+      "value": "楽器"
+    },
+    "help": "ピアノのような楽器です。"
+  },
+  "menu": {
+    "muted": "ミュート",
+    "soloed": "ソロ"
   }
 }

@@ -1,15 +1,68 @@
 {
+  "title": "Səs nümunələyicisi",
+  "description": "Səs yüklə və ya yaz, onun yazıldığı səs yüksəkliyini təyin et və musiqi alətini təyin et bloku ilə onu musiqi aləti kimi çal.",
+  "templates": {
+    "sampler": "səs nümunələyicisi"
+  },
   "sampler": {
-    "label": "səs nümunələyicisi"
+    "label": "səs nümunələyicisi",
+    "help": "İçindəki səs nümunəsi alətini quran Səs nümunələyicisi alətini açmaq üçün kliklə."
   },
   "sample-instrument": {
     "label": "səs nümunəsi",
     "slots": {
-      "name": "Ad",
-      "file": "Fayl",
+      "name": "ad",
+      "file": "fayl",
       "pitch": "səsin yüksəkliyi",
       "octave": "oktava",
       "cents": "sent"
-    }
+    },
+    "help": "Bu səs yüksəkliyində yazılmış səs faylından musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır."
+  },
+  "tool": {
+    "title": "Səs nümunələyicisi",
+    "line": "Səs yaz və onu nota kimi çal",
+    "sound": "Səs",
+    "pitch": "Yazıldığı səs",
+    "useIt": "Onu musiqi alətini təyin et {name} ilə çal.",
+    "noFile": "Hələ səs yoxdur.",
+    "upload": "Səs yüklə",
+    "refused": "Bu fayldan istifadə etmək olmur. 20 MB və ya daha kiçik səs faylı seç.",
+    "playSample": "Səsi səsləndir",
+    "playPitch": "Səsin yüksəkliyini səsləndir",
+    "noSampler": "Bu layihədə hələ səs nümunələyicisi bloku yoxdur.",
+    "addSampler": "Səs nümunələyicisi bloku əlavə et",
+    "record": "Yaz",
+    "stopRecording": "Dayandır",
+    "recording": "Yazılır… Səs nümunəsi kimi istifadə etmək üçün Dayandır düyməsini bas.",
+    "micRefused": "Mikrofondan istifadə etmək olmur. Brauzerdə ona icazə ver və ya əvəzində səs yüklə.",
+    "tuner": "Kökləyici",
+    "tuneWhat": "Kökləmək üçün səs yüklə və ya yaz.",
+    "finding": "Səsin yüksəkliyi axtarılır…",
+    "noPitch": "Bu səsin aydın yüksəkliyi yoxdur.",
+    "heard": "Bu, {note} ({hz} Hs) kimi səslənir, {target} səsindən {cents} sent uzaqdır.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Sıfırla",
+    "listen": "Mikrofonla köklə",
+    "listening": "Dinlənilir… Mahnı oxu və ya bir nota çal.",
+    "liveHeard": "Səsin {note} kimidir, {target} səsindən {cents} sent uzaqdır.",
+    "wave": "Səsin dalğa forması",
+    "made": "Səs nümunələyicisi bloku yaradıldı. Geri al onu geri qaytarır."
+  },
+  "edits": {
+    "addSampler": "Səs nümunələyicisi bloku əlavə et",
+    "change": "Səs nümunəsini dəyiş",
+    "chooseFile": "Səs nümunəsinin səsini seç"
+  },
+  "custom-sample": {
+    "label": "səs faylı nümunəsi",
+    "slots": {
+      "file": "fayl",
+      "pitch": "səsin yüksəkliyi",
+      "octave": "oktava"
+    },
+    "help": "Bu səs yüksəkliyində yazılmış səs faylını musiqi aləti kimi çalır. Onu musiqi alətini təyin et blokuna qoş."
   }
 }

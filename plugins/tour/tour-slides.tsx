@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
-import { openAtStartSetting } from './open-at-start';
 import { SlidePicture } from './pictures/slide-picture';
 import { listSlideSteps, SLIDES } from './slides';
 import type { Slide } from './slides';
@@ -141,23 +140,6 @@ function ShowMeButton({
   );
 }
 
-function DontShowAgain({ api }: { api: PluginApi }): ReactNode {
-  const [isChecked, setChecked] = useState(() => !api.settings.read(openAtStartSetting));
-  return (
-    <label>
-      <input
-        type="checkbox"
-        checked={isChecked}
-        onChange={(event) => {
-          setChecked(event.target.checked);
-          api.settings.change(openAtStartSetting, !event.target.checked);
-        }}
-      />
-      {api.text.find('dontShowAgain')}
-    </label>
-  );
-}
-
 // The arrow keys follow the reading direction; Escape closes the tour only and must not also stop the program.
 function handleKeys(event: KeyboardEvent, props: SlidesProps): void {
   const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
@@ -211,10 +193,6 @@ export function TourSlides(props: SlidesProps): ReactNode {
   const current = SLIDES[slide] ?? SLIDES[0];
   const motion = useSeenSlides(slide);
   useFocusOnOpen(windowRef);
-  function finish(): void {
-    api.settings.change(openAtStartSetting, false);
-    close();
-  }
   if (current === undefined) return null;
   return (
     <div
@@ -232,9 +210,8 @@ export function TourSlides(props: SlidesProps): ReactNode {
       <div aria-live="polite">
         <SlideWords key={slide} api={api} slide={current} number={slide + 1} {...motion} />
       </div>
-      <SlideNav api={api} slide={slide} goTo={tour.goToSlide} finish={finish} />
+      <SlideNav api={api} slide={slide} goTo={tour.goToSlide} finish={close} />
       <div className="tour-footer">
-        <DontShowAgain api={api} />
         <ShowMeButton api={api} tour={tour} slide={current} />
       </div>
     </div>

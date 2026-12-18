@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Matrice hauteur-tambour",
+  "description": "Choisis le tambour que joue chaque hauteur, écoute-le, et garde-le en blocs.",
+  "templates": {
+    "pitch-drum-matrix": "matrice hauteur-tambour"
+  },
+  "pitch-drum-matrix": {
+    "label": "matrice hauteur-tambour",
+    "help": "Clique pour ouvrir la Matrice hauteur-tambour. Les blocs hauteur à l'intérieur sont ses lignes et les blocs tambour ses colonnes."
+  },
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "makeBlocks": "Créer les blocs",
+  "clear": "Effacer",
+  "pitch": "Hauteur",
+  "steps": {
+    "makeDrums": "Créer des blocs hauteur-tambour"
+  },
+  "drums": {
+    "kick": "grosse caisse",
+    "snare": "caisse claire",
+    "tom": "tom-tom",
+    "floor-tom": "tom de sol",
+    "bass-drum": "grosse caisse basse",
+    "cup-drum": "tambour en coupe",
+    "darbuka-drum": "darbouka",
+    "taiko": "taiko",
+    "hi-hat": "charleston",
+    "ride-bell": "cloche ride",
+    "cow-bell": "cloche de vache",
+    "triangle-bell": "triangle",
+    "finger-cymbals": "cymbalettes",
+    "chime": "carillon",
+    "gong": "gong",
+    "clang": "cliquetis",
+    "crash": "crash",
+    "bottle": "bouteille",
+    "clap": "claquement",
+    "slap": "claque",
+    "splash": "éclaboussure",
+    "bubbles": "bulles",
+    "raindrop": "goutte de pluie",
+    "cat": "chat",
+    "cricket": "grillon",
+    "dog": "chien",
+    "duck": "canard"
+  },
+  "toolDescription": "Mélange notes et tambours sur une seule grille",
+  "more": "Plus d'actions",
+  "emptyStatus": "Appuie sur une case pour donner un tambour à une hauteur",
+  "pairStatus": "{pitch} joue {drum}",
+  "playingStatus": "Lecture de {pitch}",
+  "made": "Blocs hauteur-tambour créés. Annuler les retire."
+}

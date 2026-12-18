@@ -1,1 +1,6 @@
-{}
+{
+  "title": "ABC archivokuna",
+  "description": "Taki apamuyta ABC partitura archivokunata (.abc) ñawinchachin, taki librupi sapa takita sapallanta.",
+  "noTune": "Chay archivopiqa mana ABC taki kanchu. Sapa takiqa X:1 hina siq’iwan qallarin.",
+  "tooLong": "Chay takiqa ancha unaytam waqanman: kutipayninkuna utaq D.C., D.S. phinkiyninkuna ancha achka kutita muyunku. Archivoqa p’akisqa kanmancha."
+}

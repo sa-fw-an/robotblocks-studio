@@ -1,0 +1,41 @@
+/* The light, time and Stop that show in the toolbar while a recording runs.
+   Colours come only from the theme's CSS variables. */
+
+.export-video-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem;
+  padding-inline-start: 0.625rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  font-size: var(--rbs-text-sm);
+}
+
+.export-video-light {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ui-error);
+}
+
+.export-video-words {
+  color: var(--ui-muted);
+}
+
+.export-video-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A slow fade says the recording is live; with reduced motion the light stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .export-video-light {
+    animation: export-video-blink 1.6s var(--rbs-ease-out) infinite alternate;
+  }
+}
+
+@keyframes export-video-blink {
+  to {
+    opacity: 0.35;
+  }
+}

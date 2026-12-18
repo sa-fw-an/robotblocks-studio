@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planet",
+  "description": "Layihələri onlayn paylaş, geri qayıtmaq üçün anları yadda saxla, başqalarının paylaşdıqlarını tap, aç və remiks et.",
+  "toolLine": "Layihələri paylaş, başqalarının paylaşdıqlarını tap",
+  "home": {
+    "title": "Planet"
+  },
+  "page": {
+    "screens": "Göstər",
+    "back": "Layihəmə qayıt",
+    "tutorial": "Necə işləyir",
+    "search": "Layihələri və adamları axtar"
+  },
+  "screens": {
+    "explore": "Kəşf et",
+    "mine": "Layihələrim"
+  },
+  "menu": {
+    "explore": "Planeti kəşf et",
+    "mine": "Layihələrim",
+    "track": "Layihəmi izlə…",
+    "saveMoment": "Bu anı yadda saxla…",
+    "timeTravel": "Zamanda səyahət",
+    "tutorial": "Necə işləyir",
+    "notTracked": "Hələ izlənmir",
+    "notTrackedHint": "Yadda saxladığın hər anı saxlamaq üçün onu izlə.",
+    "tracked": "Layihəm: {title}",
+    "trackedHint": "Yadda saxladığın hər an saxlanılır.",
+    "waiting": "Onlayn olmağı gözləyir"
+  },
+  "find": {
+    "allTags": "Hamısı",
+    "tagsLabel": "Teqlər",
+    "sort": "Sırala",
+    "createdAt": "Ən yenilər",
+    "likes": "Ən çox bəyənilənlər",
+    "downloads": "Ən çox endirilənlər",
+    "projectName": "A-dan Z-yə",
+    "searching": "“{words}” sözlərinə uyğun layihələr",
+    "clearSearch": "Axtarışı təmizlə",
+    "more": "Daha çox göstər",
+    "loading": "Layihələr axtarılır…",
+    "emptyTitle": "Heç bir layihə tapılmadı",
+    "emptyText": "Başqa sözlər və ya başqa teq yoxla.",
+    "keptHere": "Planetə qoşulmaq olmur. Bunlar bu brauzerin keçən dəfə gördüyü layihələrdir."
+  },
+  "card": {
+    "by": "müəllif: {maker}",
+    "noMaker": "müəllif: kimsə",
+    "likes": "Bəyənmələr: {count}",
+    "noPicture": "Şəkil yoxdur",
+    "pictureAlt": "“{title}” layihəsinin səhnəsi",
+    "remixedFrom": "“{title}” layihəsindən remiks edilib"
+  },
+  "viewer": {
+    "back": "Bütün layihələr",
+    "noDescription": "Təsvir yoxdur.",
+    "tags": "Teqlər",
+    "downloads": "Endirmələr: {count}",
+    "changed": "Dəyişdirilib: {when}",
+    "remix": "Remiks et",
+    "remixHistory": "Tarixçəsi ilə remiks et",
+    "open": "Aç",
+    "like": "Bəyən",
+    "liked": "Bəyənildi",
+    "download": "Endir",
+    "report": "Şikayət et…",
+    "reported": "Şikayət edildi",
+    "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır."
+  },
+  "mineList": {
+    "label": "Bu brauzerdən izlənənlər",
+    "emptyTitle": "Hələ heç nə izlənmir",
+    "empty": "Yadda saxladığın hər anı saxlamaq üçün layihəni izlə, hazır olanda isə onu Planetdə paylaş.",
+    "track": "Layihəmi izlə…",
+    "openHere": "İndi aç",
+    "shown": "Planetdə",
+    "hidden": "Yalnız sən",
+    "waiting": "Onlayn olmağı gözləyir",
+    "open": "Aç",
+    "search": "Layihələrimdə tap",
+    "noneFound": "Layihələrinin heç biri uyğun gəlmir."
+  },
+  "travel": {
+    "title": "Zamanda səyahət",
+    "intro": "“{title}” layihəsinin yadda saxladığın bütün anları. Geri qayıtmaq heç vaxt daha yeniləri silmir.",
+    "loading": "Yadda saxlanmış anlar yüklənir…",
+    "failed": "Planetə qoşulmaq olmur. Bu brauzerin saxladıqları göstərilir.",
+    "empty": "Hələ yadda saxlanmış an yoxdur.",
+    "here": "Sən buradasan",
+    "newest": "Ən yeni",
+    "waiting": "Sinxronlaşmanı gözləyir",
+    "start": "Başladığı yer",
+    "goBack": "Geri qayıt",
+    "goBackLabel": "“{message}” anına geri qayıt",
+    "open": "Aç",
+    "openLabel": "“{message}” anını aç",
+    "clear": "Dəyişikliklərimi geri al",
+    "saveMoment": "Bu anı yadda saxla…",
+    "notOpen": "Anlarını yadda saxlamaq üçün bu layihəni aç.",
+    "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
+    "share": "Planetdə paylaş…",
+    "hide": "Planetdən gizlət",
+    "branch": "Budaq yarat…",
+    "duplicate": "Nüsxəsini yarat",
+    "offer": "Dəyişikliklərimi təklif et…",
+    "download": "Endir",
+    "pictureAlt": "“{message}” anında səhnə"
+  },
+  "offers": {
+    "title": "Sənə təklif olunan dəyişikliklər",
+    "none": "Hələ heç kim dəyişiklik təklif etməyib.",
+    "by": "{maker} göndərib, {when}",
+    "open": "Aç"
+  },
+  "trackDialog": {
+    "title": "Layihəmi izlə",
+    "intro": "Planet bunu ilk an kimi yalnız sənin üçün saxlayır. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
+    "name": "Ad",
+    "description": "Bu nədir?",
+    "keyNote": "Sonradan onu yalnız bu brauzer dəyişə bilər. Bu saytın məlumatları silinsə və ya başqa brauzerdən istifadə etsən, heç kim dəyişə bilməz.",
+    "confirm": "İzləməyə başla",
+    "cancel": "Ləğv et"
+  },
+  "shareDialog": {
+    "title": "Planetdə paylaş",
+    "intro": "Planetdəki hər kəs onu tapa, aça və remiks edə bilər.",
+    "name": "Başlıq",
+    "description": "Təsvir",
+    "tags": "Teqlər",
+    "newTag": "Başqa teq",
+    "addTag": "Əlavə et",
+    "tagsNote": "Ən çox {count} teq.",
+    "confirm": "Paylaş",
+    "cancel": "Ləğv et"
+  },
+  "picture": {
+    "making": "Səhnənin şəkli çəkilir…",
+    "made": "Layihənin sonunda səhnədə görünən.",
+    "alt": "Layihənin sonunda səhnə",
+    "none": "Şəkilsiz göndərilir."
+  },
+  "momentDialog": {
+    "title": "Bu anı yadda saxla",
+    "intro": "“{title}” layihəsinin sonra geri qayıtmaq üçün yeni anı.",
+    "message": "Nəyi dəyişdin?",
+    "hint": "Təbillər əlavə etdim",
+    "save": "Anı yadda saxla",
+    "saveAndGo": "Yadda saxla və geri qayıt",
+    "cancel": "Ləğv et"
+  },
+  "goBackDialog": {
+    "title": "Yadda saxlanmamış dəyişikliklərin var",
+    "body": "Layihəndə an kimi yadda saxlanmamış dəyişikliklər var. Geri qayıtmaq onların yerinə “{message}” anını qoyur. Geri al onları qaytarır.",
+    "confirm": "Yadda saxlamadan geri qayıt",
+    "other": "Əvvəlcə anı yadda saxla",
+    "cancel": "Redaktəyə davam et"
+  },
+  "clearDialog": {
+    "title": "Dəyişikliklərini geri alırsan?",
+    "body": "Layihən sonuncu dəfə yadda saxladığın kimi “{message}” anına qayıdır. Geri al dəyişiklikləri qaytarır.",
+    "confirm": "Dəyişikliklərimi geri al",
+    "cancel": "Redaktəyə davam et"
+  },
+  "reportDialog": {
+    "title": "Bu layihədən şikayət edirsən?",
+    "body": "“{title}” kobud və ya təhlükəlidirsə, ondan şikayət et. Planetə baxan biri onu yoxlayacaq.",
+    "reason": "Niyə? (bunu boş saxlaya bilərsən)",
+    "confirm": "Şikayət et",
+    "cancel": "Ləğv et"
+  },
+  "branchDialog": {
+    "title": "Budaq yarat",
+    "body": "Budaq “{title}” layihəsi üçün ən yeni andan başlayan ikinci anlar xəttidir, ideyanı yoxlamaq üçündür.",
+    "name": "Budağın adı",
+    "hint": "daha-sürətli-təbillər",
+    "confirm": "Budağı yarat",
+    "cancel": "Ləğv et"
+  },
+  "offerDialog": {
+    "title": "Dəyişikliklərini təklif edirsən?",
+    "body": "Açıq layihə müəllifinin qəbul edə biləcəyi dəyişikliklər kimi “{title}” layihəsinə, yəni səninkinin remiks edildiyi layihəyə göndərilir.",
+    "confirm": "Dəyişiklikləri təklif et",
+    "cancel": "Ləğv et"
+  },
+  "tutorial": {
+    "title": "Planet necə işləyir",
+    "step": "Addım {number} / {count}",
+    "previous": "Geri",
+    "next": "Növbəti",
+    "done": "Hazırdır",
+    "close": "Bağla",
+    "trackTitle": "Layihəmi izlə",
+    "trackText": "Planet menyusunda Layihəmi izlə düyməsini bas. Planet layihəni yadda saxladığın hər anı xatırlayan albom kimi saxlayır. Bunu hər layihə üçün yalnız bir dəfə edirsən.",
+    "momentTitle": "Bu anı yadda saxla",
+    "momentText": "Xoşuna gələn bir şey düzəltdin? Bu anı yadda saxla düyməsini bas və “təbillər əlavə etdim” kimi qısa qeyd yaz. Sonra nəsə xarab olsa, qeyd nəyin dəyişdiyini tapmağa kömək edir.",
+    "travelTitle": "Zamanda səyahət",
+    "travelText": "Zamanda səyahət yadda saxladığın bütün anları göstərir, ən yenisi birinci. Birində Geri qayıt düyməsini bas və layihən ona qayıdır. Daha yeni anlar siyahıda qalır.",
+    "remixTitle": "Planetdən remiks et",
+    "remixText": "Planetdə xoşuna gələn layihə gördün? Öz nüsxəni almaq üçün Remiks et düyməsini bas, müəllifin adı da qalır. Onu dəyiş, sonra dəyişikliklərini ona geri təklif et."
+  },
+  "time": {
+    "justNow": "indicə"
+  },
+  "done": {
+    "working": "İşlənir…",
+    "opened": "Açıldı.",
+    "notOpened": "Heç nə açılmadı.",
+    "remixOpened": "Remiksin açıqdır və izlənir. Orada birincisini kimin yaratdığı yazılır.",
+    "remixKept": "Remiksin Layihələrim bölməsindədir.",
+    "tracked": "İzləmə başladı. Yadda saxladığın hər an saxlanılır.",
+    "trackWaiting": "Sən oflaynsan. İzləmə onlayn olanda başlayacaq.",
+    "shared": "Planetdə paylaşıldı.",
+    "hidden": "Gizlədildi. Onu yalnız sən tapa bilərsən.",
+    "reported": "Şikayət edildi. Təşəkkür edirik.",
+    "downloaded": "Endirildi.",
+    "momentSaved": "An yadda saxlanıldı. O, Zamanda səyahət bölməsindədir.",
+    "momentWaiting": "Burada saxlanıldı. Onlayn olanda Planetə göndəriləcək.",
+    "synced": "Oflayn ikən saxladıqların indi Planetdədir.",
+    "wentBack": "Həmin ana geri qayıdıldı. Geri al dəyişikliklərini qaytarır.",
+    "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
+    "branched": "Budaq yaradıldı.",
+    "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər."
+  },
+  "problems": {
+    "off": "Planet söndürülüb. Onu Ayarlarda yandır.",
+    "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
+    "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
+    "wrongKey": "Bu brauzer həmin layihəni dəyişə bilməz.",
+    "notFound": "Həmin layihə artıq Planetdə yoxdur.",
+    "badInput": "Planet bundan istifadə edə bilmədi. Sözləri yoxla və yenə cəhd et.",
+    "tooBig": "Layihə paylaşmaq üçün çox böyükdür. Daha az səs və ya şəkillə yoxla.",
+    "notOurs": "Həmin layihə bu tətbiqlə yaradılmayıb, ona görə burada açıla bilməz.",
+    "badVersion": "Həmin anı oxumaq olmur.",
+    "noGoingBack": "Geri qayıtmaq üçün Yadda saxlama nöqtələri plagini lazımdır. Əvəzində anı aç.",
+    "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
+    "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
+    "other": "Serverdə nəsə səhv getdi. Yenə yoxla."
+  },
+  "link": {
+    "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
+    "play": "Səsləndir"
+  }
+}

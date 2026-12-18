@@ -1,31 +1,60 @@
 {
+  "title": "Angu’atarara-kuéra",
+  "description": "Angu’atarara ha pu ñembojeguaha opúva nota ndive peteĩ jave.",
   "palettes": {
     "drum": "Angu’atarara"
   },
+  "templates": {
+    "set-drum": "emoĩ angu’atarara",
+    "note-drum": "nota angu’atarara ndive",
+    "map-pitch-to-drum": "emoĩ pu angu’atararápe"
+  },
+  "errors": {
+    "unknownDrum": "Ndaipóri angu’atarara, pu ñembojeguaha térã tyapu hérava '{name}'."
+  },
+  "picker": {
+    "drums": "Angu’atarara-kuéra",
+    "bells": "Campana-kuéra",
+    "effects": "Pu ñembojeguaha",
+    "animals": "Mymba-kuéra",
+    "families": "Pu reko",
+    "sounds": "Pu"
+  },
   "sounds": {
-    "kick": "kick tambor rehegua",
-    "snare": "mbaraka ñuhã rehegua",
-    "tom": "vacío vacío",
-    "floor-tom": "tom tom yvy atã pegua",
-    "bass-drum": "tambor bajo rehegua",
-    "cup-drum": "mba’yru mbaraka",
-    "darbuka-drum": "darbuka mbaraka",
+    "kick": "angu’atarara pyrũ",
+    "heavy-kick": "kick tambor pohýi",
+    "snare": "redoblante",
+    "hard-snare": "mbaraka ñuhã hatã",
+    "soft-snare": "mbaraka ñuhã kangy",
+    "snare-roll": "mbaraka ñuhã ñembojere",
+    "tom": "tom tom",
+    "high-tom": "tom yvate",
+    "mid-tom": "tom mbytegua",
+    "low-tom": "tom karape",
+    "floor-tom": "tom yvýpe",
+    "bass-drum": "bombo",
+    "cup-drum": "angu’atarara mba’yru",
+    "darbuka-drum": "angu’atarara darbuka",
     "taiko": "taiko",
-    "hi-hat": "hi sombrero",
-    "ride-bell": "montaña campana rehegua",
+    "hi-hat": "hi-hat",
+    "closed-hi-hat": "hi hat mbotypyre",
+    "open-hi-hat": "hi hat ijurujáva",
+    "pedal-hi-hat": "hi hat pedal",
+    "ride-bell": "campana ride",
     "cow-bell": "vaka campana",
-    "triangle-bell": "campana triángulo rehegua",
-    "finger-cymbals": "castañuelas",
-    "chime": "chime",
+    "high-cow-bell": "vaka campana yvate",
+    "triangle-bell": "triángulo",
+    "finger-cymbals": "platillo kuãme",
+    "chime": "campanita",
     "gong": "gong",
-    "clang": "sunu",
-    "crash": "ombeti",
+    "clang": "tyapu kuarepoti",
+    "crash": "platillo crash",
     "bottle": "liméta",
     "clap": "popete",
     "slap": "tovapete",
     "splash": "hypyi",
     "bubbles": "tyjúi",
-    "raindrop": "ama gota",
+    "raindrop": "ama tykue",
     "cat": "mbarakaja",
     "cricket": "kyju",
     "dog": "jagua",
@@ -35,36 +64,55 @@
     "label": "angu’atarara",
     "slots": {
       "drum": "angu’atarara"
-    }
+    },
+    "help": "Ombopu peteĩ angu’atarara. Peteĩ nota ryepýpe ipuku nota pukukue; ijehegui opu nota 1/4 ramo."
   },
   "set-drum": {
     "label": "emoĩ angu’atarara",
     "slots": {
       "drum": "angu’atarara"
-    }
+    },
+    "help": "Opaite pu ryepýpe ombopu ko angu’atarara hendaguépe, peteĩchagua ritmo reheve."
   },
   "play-effect": {
-    "label": "efecto sonoro rehegua",
+    "label": "efecto pu",
     "slots": {
-      "effect": "hahykuere"
-    }
+      "effect": "efecto"
+    },
+    "help": "Ombopu peteĩ pu ñembojeguaha. Peteĩ nota ryepýpe ipuku nota pukukue; ijehegui opu nota 1/4 ramo."
   },
   "play-noise": {
     "label": "tyapu",
     "slots": {
       "noise": "tyapu"
     },
+    "help": "Ombopu tyapu morotĩ, pytãũ’i térã marrón. Peteĩ nota ryepýpe ipuku nota pukukue; ijehegui opu nota 1/4 ramo.",
     "options": {
       "white-noise": "tyapu morotĩ",
-      "pink-noise": "ruido rosa rehegua",
-      "brown-noise": "ruido marrón rehegua"
+      "pink-noise": "tyapu pytãngy",
+      "brown-noise": "tyapu marrón"
     }
   },
   "set-drum-volume": {
-    "label": "omohenda volumen tambor rehegua",
+    "label": "emoĩ angu’atarara pu hatã",
     "slots": {
       "drum": "angu’atarara",
-      "volume": "tuichakue"
-    }
+      "volume": "pu hatã"
+    },
+    "help": "Ko’águi, ko angu’atarara opu ko pu hatã reheve: 0 kirirĩ, 100 hatãvéva. Ambue angu’atarara oñongatu nota pu hatã."
+  },
+  "fixed-drum": {
+    "label": "angu’atarara",
+    "slots": {
+      "value": "angu’atarara"
+    },
+    "help": "Peteĩ angu’atarara térã pu, ko’ãicha kick tambor."
+  },
+  "map-pitch-to-drum": {
+    "label": "emoĩ pu angu’atararápe",
+    "slots": {
+      "drum": "angu’atarara"
+    },
+    "help": "Ko’águi, opaite pu ryepýpe ombopu ko angu’atarara hendaguépe, oimeraẽ moõgui ou, rysýi opa peve."
   }
 }

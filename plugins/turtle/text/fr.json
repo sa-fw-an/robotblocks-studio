@@ -1,122 +1,264 @@
 {
+  "title": "Tortue",
+  "description": "Une tortue pour chaque pile, qui se déplace et dessine avec son crayon.",
   "palettes": {
     "graphics": "Graphismes",
-    "pen": "Stylo"
+    "pen": "Crayon"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Les tortues traversent les bords de la scène",
+      "help": "Si c’est activé, une tortue qui sort par un bord revient par le côté opposé. Un bloc de traversée change cela pour les blocs qu’il contient."
+    }
+  },
+  "edits": {
+    "moveStart": "Déplacer le point de départ d'une tortue",
+    "forgetStarts": "Renvoyer les tortues au centre",
+    "switchWrap": "Changer la traversée des bords de la scène"
+  },
+  "errors": {
+    "notColor": "Ce n'est pas une couleur que le crayon peut utiliser.",
+    "notTurtleKey": "Il n'y a pas de clé de tortue appelée {key}.",
+    "needsMusic": "Ce bloc a besoin de l'extension Musique. Active-la dans les Paramètres."
+  },
+  "forward": {
+    "label": "avancer",
+    "slots": {
+      "steps": "pas"
+    },
+    "help": "Fait avancer la tortue. Si son crayon est abaissé, elle trace une ligne."
+  },
+  "back": {
+    "label": "reculer",
+    "slots": {
+      "steps": "pas"
+    },
+    "help": "Fait reculer la tortue, sans se retourner. Si son crayon est abaissé, elle trace une ligne."
+  },
+  "left": {
+    "label": "gauche",
+    "slots": {
+      "degrees": "degrés"
+    },
+    "help": "Tourne la tortue vers la gauche de ce nombre de degrés."
+  },
+  "right": {
+    "label": "droite",
+    "slots": {
+      "degrees": "degrés"
+    },
+    "help": "Tourne la tortue vers la droite de ce nombre de degrés."
+  },
+  "set-heading": {
+    "label": "définir le cap",
+    "slots": {
+      "degrees": "degrés"
+    },
+    "help": "Tourne la tortue dans cette direction : 0 est vers le haut, 90 vers la droite, 180 vers le bas et 270 vers la gauche."
   },
   "set-xy": {
-    "label": "fixer xy",
+    "label": "définir xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Déplace la tortue à cet endroit de la scène. Le milieu est x 0, y 0."
   },
   "arc": {
     "label": "arc",
     "slots": {
       "angle": "angle",
       "radius": "rayon"
-    }
+    },
+    "help": "Déplace la tortue le long d'une partie de cercle. Un angle positif tourne à droite, un angle négatif tourne à gauche."
   },
   "bezier": {
-    "label": "bezier",
+    "label": "Bézier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Trace une courbe douce jusqu'à cet endroit, attirée vers les points de contrôle 1 et 2."
   },
   "control-point-1": {
     "label": "point de contrôle 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Choisit le premier point de contrôle de la prochaine courbe de Bézier."
   },
   "control-point-2": {
     "label": "point de contrôle 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Choisit le second point de contrôle de la prochaine courbe de Bézier."
   },
   "clear": {
-    "label": "Effacer"
+    "label": "effacer",
+    "help": "Efface le dessin de cette tortue et la renvoie à son point de départ avec un crayon neuf. Les dessins des autres tortues restent."
   },
   "wrap": {
-    "label": "envelopper",
+    "label": "traverser les bords",
     "slots": {
-      "mode": "envelopper"
+      "mode": "traverser les bords"
     },
     "options": {
-      "off": "arrêt"
-    }
+      "on": "activé",
+      "off": "désactivé"
+    },
+    "help": "Quand traverser les bords est activé, une tortue qui sort par un bord de la scène revient par l'autre côté, pour les blocs à l'intérieur."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Donne la position de la tortue de gauche à droite sur la scène. Le milieu est 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Donne la position de la tortue de haut en bas sur la scène. Le milieu est 0."
   },
   "heading": {
-    "label": "le cap"
+    "label": "cap",
+    "help": "Donne la direction de la tortue, en degrés : 0 est vers le haut et 90 vers la droite."
   },
   "pen-up": {
-    "label": "crayon levé"
+    "label": "crayon levé",
+    "help": "Lève le crayon, pour que la tortue bouge sans dessiner."
   },
   "pen-down": {
-    "label": "crayon abaissé"
+    "label": "crayon abaissé",
+    "help": "Abaisse le crayon, pour que la tortue dessine en bougeant."
   },
   "set-pen-size": {
-    "label": "fixe l'épaisseur du crayon",
+    "label": "définir l'épaisseur du crayon",
     "slots": {
       "size": "taille"
-    }
+    },
+    "help": "Change l'épaisseur du trait du crayon."
   },
   "set-color": {
-    "label": "fixer la couleur",
+    "label": "définir la couleur",
     "slots": {
-      "color": "la couleur"
-    }
+      "color": "couleur"
+    },
+    "help": "Change la couleur du crayon."
+  },
+  "set-hue": {
+    "label": "définir la teinte",
+    "slots": {
+      "hue": "teinte"
+    },
+    "help": "Change la couleur du crayon en faisant le tour de la roue des couleurs, de 0 à 100 : 0 est rouge, 20 jaune, 40 vert, 70 bleu et 90 violet."
   },
   "set-shade": {
-    "label": "fixer l'ombre",
+    "label": "définir la clarté",
     "slots": {
-      "shade": "l'ombre"
-    }
+      "shade": "clarté"
+    },
+    "help": "Change la couleur du crayon du foncé au clair : 0 est noir, 50 est la couleur elle-même, 100 est blanc."
   },
   "set-grey": {
-    "label": "fixer gris",
+    "label": "définir le gris",
     "slots": {
       "grey": "gris"
-    }
+    },
+    "help": "Change la vivacité de la couleur du crayon : 0 est gris, 100 est la couleur pleine."
+  },
+  "set-translucency": {
+    "label": "définir la transparence",
+    "slots": {
+      "translucency": "transparence"
+    },
+    "help": "Change la transparence du crayon : 0 est opaque, 100 est invisible."
   },
   "fill": {
-    "label": "remplir"
+    "label": "remplir",
+    "help": "Remplit la forme que la tortue dessine avec les blocs à l'intérieur, avec la couleur du crayon."
   },
   "hollow-line": {
-    "label": "ligne creuse"
+    "label": "ligne creuse",
+    "help": "Trace des lignes creuses au milieu, pour les blocs à l'intérieur."
   },
   "set-font": {
     "label": "définir la police",
     "slots": {
       "font": "police"
-    }
+    },
+    "help": "Change la police qu'utilise 'écrire'."
   },
   "write": {
+    "label": "écrire",
     "slots": {
       "text": "texte",
       "size": "taille"
-    }
+    },
+    "help": "Écrit du texte sur la scène là où se trouve la tortue, dans la direction où elle regarde."
   },
   "color": {
-    "label": "la couleur"
+    "label": "couleur",
+    "help": "Donne la teinte du crayon, de 0 à 100."
   },
   "shade": {
-    "label": "l'ombre"
+    "label": "clarté",
+    "help": "Donne la clarté du crayon, de 0 (noir) à 100 (blanc)."
   },
   "grey": {
-    "label": "gris"
+    "label": "gris",
+    "help": "Donne le gris du crayon, de 0 (gris) à 100 (couleur pleine)."
+  },
+  "pen-color": {
+    "label": "couleur du crayon",
+    "help": "Donne toute la couleur du crayon : teinte, clarté et gris ensemble. Branche-le dans définir la couleur ou le fond."
   },
   "pen-size": {
-    "label": "épaisseur du trait"
+    "label": "épaisseur du crayon",
+    "help": "Donne l'épaisseur du trait du crayon."
+  },
+  "pen-red": {
+    "label": "rouge",
+    "help": "Donne la quantité de rouge dans la couleur du crayon, de 0 à 100."
+  },
+  "pen-green": {
+    "label": "vert",
+    "help": "Donne la quantité de vert dans la couleur du crayon, de 0 à 100."
+  },
+  "pen-blue": {
+    "label": "bleu",
+    "help": "Donne la quantité de bleu dans la couleur du crayon, de 0 à 100."
+  },
+  "get-value": {
+    "label": "valeur de la tortue",
+    "slots": { "key": "clé" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "cap",
+      "color": "couleur",
+      "shade": "clarté",
+      "grey": "gris",
+      "pen-size": "épaisseur du crayon",
+      "font": "police",
+      "notes-played": "notes jouées par la tortue",
+      "note-value": "valeur de la note",
+      "pitch-number": "numéro de hauteur"
+    },
+    "help": "Donne une des valeurs de la tortue par sa clé : où elle est, où elle regarde, son crayon ou ce qu'elle a joué."
+  },
+  "set-value": {
+    "label": "définir la valeur de la tortue",
+    "slots": { "key": "clé", "value": "valeur" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "cap",
+      "color": "couleur",
+      "shade": "clarté",
+      "grey": "gris",
+      "pen-size": "épaisseur du crayon",
+      "font": "police"
+    },
+    "help": "Change une des valeurs de la tortue par sa clé, comme le bloc définir de cette clé."
   }
 }

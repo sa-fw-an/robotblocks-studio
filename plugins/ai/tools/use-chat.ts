@@ -22,7 +22,8 @@ export function useChat<Message extends SentMessage>() {
     const sent = newMessage === undefined ? messages : [...messages, newMessage];
     const number = chatNumber.current;
     setPending(newMessage);
-    setDraft('');
+    // An ask with no message, like Reflection's summary, keeps what the learner is typing.
+    if (newMessage !== undefined) setDraft('');
     setState({ isThinking: true, problem: undefined });
     void ask(sent).then((reply) => {
       if (number !== chatNumber.current) return;

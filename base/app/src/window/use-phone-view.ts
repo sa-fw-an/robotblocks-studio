@@ -22,5 +22,10 @@ export function usePhoneView(isDragging: boolean) {
     setIsPaletteOpen(!isPaletteOpen);
   }
 
-  return { view, isPaletteOpen, choose, togglePalettes };
+  // Blocks a tap added land in the Blocks view, so the drawer slides away to show them.
+  function closePalettes(): void {
+    setIsPaletteOpen(false);
+  }
+
+  return { view, isPaletteOpen, choose, togglePalettes, closePalettes };
 }

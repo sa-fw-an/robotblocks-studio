@@ -1,4 +1,4 @@
-/* The window's areas: palette bar, workspace, side panels and status bar, and their tablet sizes. Colours come only from the theme. */
+/* The window's areas: rail, side panel, workspace, phone panels and status bar, and their tablet sizes. Colours come only from the theme. */
 
 .rbs-middle {
   position: relative;
@@ -7,7 +7,7 @@
   min-height: 0;
 }
 
-/* The header row stays; only the palettes under it scroll (palette-space.css). */
+/* The header row stays; only the view under it scrolls (rail.css). */
 .rbs-palette-bar {
   display: flex;
   flex: none;
@@ -17,7 +17,7 @@
   border-inline-end: 1px solid var(--ui-border);
 }
 
-/* PaletteSpace.tsx sets the bar's width. Its end edge is a thin line to drag, wider to grab than it looks. */
+/* SidePanel.tsx sets the panel's width. Its end edge is a thin line to drag, wider to grab than it looks. */
 .rbs-palette-resizer {
   position: relative;
   z-index: 2;
@@ -59,8 +59,8 @@
   background: var(--ui-focus);
 }
 
-/* Hidden, the bar takes no room and its header folds into the workspace corner (PaletteFold.tsx).
-   Its palettes keep their width while they slide out, and stay out of reach once hidden. */
+/* Hidden, the panel takes no room; the rail shows a button to bring it back.
+   Its views keep their width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
   border-inline-end-width: 0;
 }
@@ -74,8 +74,8 @@
   translate: 100% 0;
 }
 
-/* The bar slides calmly; while an edge drag runs it follows the pointer at once. Visibility waits
-   for the slide to end before it hides the palettes. */
+/* The panel slides calmly; while an edge drag runs it follows the pointer at once. Visibility waits
+   for the slide to end before it hides the views. */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-palette-bar:not([data-resizing]) {
     transition: width var(--rbs-motion-calm) var(--rbs-ease-out);

@@ -1,15 +1,35 @@
 {
-  "title": "Tonleiter",
+  "title": "Tonleiter-Treppe",
+  "description": "Bau eine Treppe aus Tonhöhen mit Frequenzverhältnissen, hör sie als Tonleiter oder Akkord und behalte sie als Aktion.",
   "templates": {
-    "pitch-staircase": "Tonleiter"
+    "pitch-staircase": "Tonleiter-Treppe"
   },
   "pitch-staircase": {
-    "label": "Tonleiter"
+    "label": "Tonleiter-Treppe",
+    "help": "Klicke, um die Tonleiter-Treppe zu öffnen. Jeder Tonhöhen- oder Hertz-Block darin ist eine Stufe. Klicke auf eine Stufe, um eine im Abstand eines Verhältnisses hinzuzufügen."
   },
   "playChord": "Akkord spielen",
+  "playScale": "Hoch und runter spielen",
   "ratio": "Verhältnis",
-  "undo": "Rückgängig machen",
-  "clear": "Klar",
+  "ratioTop": "Verhältnis, obere Zahl",
+  "ratioBottom": "Verhältnis, untere Zahl",
+  "over": "/",
+  "undo": "Rückgängig",
+  "clear": "Leeren",
+  "save": "Als Aktion speichern",
+  "stairs": "Stufen",
+  "stair": "{hertz} Hz, {pitch}, Verhältnis {ratio}",
+  "addStair": "Eine Stufe hinzufügen, {ratio}-mal diese",
   "play": "Spielen",
-  "actionName": "Treppe"
+  "playStair": "{pitch} spielen",
+  "outOfRange": "Diese Stufe liegt außerhalb der Frequenzen, die eine Stufe haben kann, 27.5 Hz bis 16744.04 Hz.",
+  "actionName": "Treppe",
+  "steps": {
+    "save": "Die Treppe als Aktion speichern"
+  },
+  "toolDescription": "Bau eine Tonleiter Stufe für Stufe",
+  "more": "Mehr Aktionen",
+  "stop": "Anhalten",
+  "status": "Stufen: {count}. Klicke auf eine Stufe, um eine {ratio} höher hinzuzufügen.",
+  "made": "Die Treppen-Aktion ist gemacht. Rückgängig nimmt sie zurück."
 }

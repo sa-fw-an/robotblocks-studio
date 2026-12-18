@@ -1,1 +1,8 @@
-{}
+{
+  "title": "File MusicXML",
+  "description": "Permette a Importa musica di leggere i file di spartiti MusicXML (.musicxml, .xml e .mxl compressi).",
+  "notXml": "Quel file non è un file MusicXML: non è XML, oppure è rovinato.",
+  "notMusicXml": "Quel file XML non è uno spartito MusicXML.",
+  "brokenMxl": "Quel file MusicXML compresso (.mxl) è rovinato, oppure non contiene nessuna partitura.",
+  "tooLong": "Quella musica suonerebbe troppo a lungo: i suoi ritornelli o i salti D.C. e D.S. girano troppe volte. Il file potrebbe essere rovinato."
+}

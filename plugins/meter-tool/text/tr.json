@@ -1,5 +1,36 @@
 {
+  "title": "Ölçü",
+  "description": "Bir ölçüdeki vuruşları ve hangilerinin güçlü olduğunu seç, onları dinle ve blok olarak sakla.",
+  "templates": {
+    "meter": "ölçü"
+  },
   "meter": {
-    "label": "ölçü"
+    "label": "ölçü",
+    "help": "Ölçü aracını açmak için tıkla. Onun ölçüsünden başlamak için içine bir ölçü ayarla bloğu koy."
+  },
+  "play": "Çal",
+  "stop": "Durdur",
+  "makeBlocks": "Blok yap",
+  "beats": "Bir ölçüdeki vuruş",
+  "beatValue": "Vuruş değeri",
+  "beatValueTop": "Vuruş değeri, üstteki sayı",
+  "beatValueBottom": "Vuruş değeri, alttaki sayı",
+  "over": "/",
+  "hint": "Güçlü ya da zayıf yapmak için bir vuruşa bas. Güçlü vuruşlar daha tiz çalar.",
+  "strongBeats": "Güçlü vuruşlar",
+  "beat": "Vuruş {number}",
+  "toolLine": "Her ölçüdeki vuruşları seç",
+  "commonBeatValues": "Sık kullanılan vuruş değerleri",
+  "strong": "güçlü",
+  "weak": "zayıf",
+  "status": {
+    "strong": "{sign}: güçlü vuruşlar {beats}",
+    "noStrong": "{sign}: güçlü vuruş yok",
+    "made": "Ölçü blokları yapıldı. Geri Al onları kaldırır."
+  },
+  "more": "Diğer işlemler",
+  "reset": "Araç bloğunun ölçüsüne dön",
+  "steps": {
+    "makeMeter": "Ölçü blokları yap"
   }
 }

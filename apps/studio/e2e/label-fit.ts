@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { choosePalette, paletteTree } from './app-page';
+import { choosePalette, paletteRows } from './palette-page';
 
 // Runs in the page: each palette block's words, when they run past the block or under a slot on their row.
 // Right to left the blocks are mirrored, so the words run toward the left instead.
@@ -31,7 +31,7 @@ function findLabelOverflows(): string[] {
 /** Opens every palette in turn and lists the labels that don't fit, each with its palette's name. */
 export async function listPaletteOverflows(page: Page): Promise<string[]> {
   const overflows: string[] = [];
-  for (const row of await paletteTree(page).getByRole('treeitem', { level: 2 }).all()) {
+  for (const row of await paletteRows(page).all()) {
     const palette = (await row.innerText()).trim();
     await choosePalette(page, palette);
     const labels = await page.evaluate(findLabelOverflows);

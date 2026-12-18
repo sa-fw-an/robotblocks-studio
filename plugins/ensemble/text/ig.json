@@ -1,104 +1,153 @@
 {
-  "title": "Kpọkọta",
+  "title": "Ọtụtụ mbe",
+  "description": "Mbe ndị maara ibe ha: aha, ebe onye ọ bụla nọ, na ịgba ngọngọ dị ka mbe ọzọ.",
   "palettes": {
-    "ensemble": "Kpọkọta"
+    "ensemble": "Ọtụtụ mbe"
+  },
+  "errors": {
+    "noThread": "Ọ dịghị mbe a na-akpọ '{name}'.",
+    "noThreadNumber": "Ọ dịghị mbe nọmba {number}.",
+    "threadRunning": "Mbe '{name}' na-agbalarị.",
+    "needsTurtle": "Ngọngọ a chọrọ ngwa mgbakwunye Mbe. Gbanye ya na Ntọala.",
+    "needsData": "Ngọngọ a chọrọ ngwa mgbakwunye Data. Gbanye ya na Ntọala.",
+    "needsMusic": "Ngọngọ a chọrọ ngwa mgbakwunye Egwu. Gbanye ya na Ntọala.",
+    "notRunning": "Mbe '{name}' anaghị agba ugbu a."
   },
   "name": {
-    "label": "mbe aha"
+    "label": "aha mbe",
+    "help": "Ọ na-enyeghachi aha mbe a: aha dị na ngọngọ bido ya."
   },
   "set-name": {
-    "label": "ịtọ aha",
+    "label": "tọọ aha",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enye mbe a aha ọhụrụ ruo mgbe mmemme ahụ kwụsịrị."
   },
   "thread-count": {
-    "label": "nduru ọnụ"
+    "label": "ọnụ ọgụgụ mbe",
+    "help": "Ọ na-enyeghachi ọnụ ọgụgụ mbe dị: otu maka ngọngọ bido ọ bụla."
   },
   "nth-thread": {
-    "label": "aha nduru",
+    "label": "aha mbe nke n",
     "slots": {
       "number": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi aha mbe nwere nọmba a, na-agụ ngọngọ bido site na 1."
   },
   "thread-exists": {
-    "label": "hụrụ nduru",
+    "label": "hụrụ mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ee ma ọ bụrụ na e nwere mbe nwere aha a."
   },
   "as-thread": {
-    "label": "ịtọ nduru",
+    "label": "tọọ mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Mbe nwere aha a na-agba ngọngọ dị n'ime. Mgbe ahụ mbe a na-aga n'ihu."
   },
   "new-thread": {
-    "label": "nduru ọhụrụ",
+    "label": "mbe ọhụrụ",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-eme ngọngọ bido ọhụrụ nwere aha a, ma malite ya. Ọ bụrụ na e werela aha ahụ, ọ na-agbasa aha ahụ kama."
   },
   "start-thread": {
-    "label": "mbe bido",
+    "label": "bido mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-amalite ngọngọ bido nke mbe nwere aha a."
   },
   "stop-thread": {
-    "label": "kwusi mbe",
+    "label": "kwụsị mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-akwụsị mbe nwere aha a."
   },
   "sync": {
-    "label": "nduru mmekọrịta",
+    "label": "kwekọọ na mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-eche ruo mgbe mbe a jidere mbe nwere aha a, ka ha na-edebe oge ọnụ."
   },
   "thread-x": {
-    "label": "mbe x",
+    "label": "x mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enyeghachi x nke mbe nwere aha a."
   },
   "thread-y": {
-    "label": "mbe y",
+    "label": "y mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enyeghachi y nke mbe nwere aha a."
   },
   "thread-heading": {
-    "label": "nduru isi",
+    "label": "ụzọ isi mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enyeghachi ụzọ mbe nwere aha a chere ihu."
   },
   "thread-color": {
-    "label": "agba agba",
+    "label": "agba mbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enyeghachi agba pen nke mbe nwere aha a."
   },
   "set-thread-xy": {
+    "label": "tọọ xy mbe",
     "slots": {
       "name": "aha",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Ọ na-ebuga mbe nwere aha a na x na y. Ọ na-ese ahịrị ma ọ bụrụ na pen ya dị ala."
   },
   "set-thread-color": {
-    "label": "ịtọ nduru agba",
+    "label": "tọọ agba mbe",
     "slots": {
       "color": "agba"
-    }
+    },
+    "help": "Ọ na-agbanwe agba ọkpọ mbe a."
   },
   "thread-heap": {
-    "label": "mkpokoro nduru index",
+    "label": "obo mbe",
     "slots": {
       "name": "aha",
       "index": "ndeksi"
-    }
+    },
+    "help": "Ọ na-enyeghachi uru dị n'ebe a n'obo nke mbe nwere aha a, na-agụ site na 1."
+  },
+  "thread-pitch": {
+    "label": "nọmba pitch mbe",
+    "slots": {
+      "name": "aha"
+    },
+    "help": "Ọ na-enyeghachi pitch ikpeazụ mbe nwere aha a gwuru, dị ka nọmba pitch."
+  },
+  "thread-notes-played": {
+    "label": "ndetu mbe gwuru",
+    "slots": {
+      "name": "aha"
+    },
+    "help": "Ọ na-enyeghachi ọnụ ọgụgụ ndetu zuru oke mbe nwere aha a gwuru ruo ugbu a."
+  },
+  "thread-note-value": {
+    "label": "uru ndetu mbe",
+    "slots": {
+      "name": "aha"
+    },
+    "help": "Ọ na-enyeghachi uru ndetu mbe nwere aha a na-egwu ugbu a, ma ọ bụ nke ndetu ikpeazụ ya."
   }
 }

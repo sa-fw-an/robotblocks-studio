@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
-import { addStart, BROKEN_PIECE, SEA_WITH_PIECES, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { addStart, BROKEN_PIECE, SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
   cleanup();
@@ -14,11 +15,11 @@ function textsIn(name: string): string[] {
   return [...space.querySelectorAll('.rbs-space-item')].map((item) => item.textContent);
 }
 
-test('the editor fills the palette bar and the workspace', async () => {
+test('the editor fills the side panel and the workspace', async () => {
   await showWindow();
 
   expect(
-    within(screen.getByRole('region', { name: 'Palettes' })).getByText('palettes'),
+    within(screen.getByRole('region', { name: 'Side panel' })).getByText('palettes'),
   ).toBeTruthy();
   expect(
     within(screen.getByRole('main', { name: 'Workspace' })).getByText('workspace'),

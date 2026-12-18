@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Mba’epu kuatia moñe’ẽha",
+  "description": "Omoñe’ẽ nota peteĩ proyecto ombopúva mba’epu kuatia-icha, LilyPond, ABC ha MusicXML ñemondo-pe g̃uarã.",
+  "roundedPitch": "{hz} Hz ojehai {pitch}-icha, {cents} cents mombyrýpe.",
+  "roundedPitches": "Ndahetái pu oĩ mokõi tecla pa’ũme, upévare ojehai tecla hi’aguĩvévape. Ñongatuha ru’ã ohechauka chupekuéra, mbovy cents peteĩteĩ ojavýpa ndive.",
+  "nothingToSave": "Ko proyecto ndombopúi gueteri pu, upévare ndaipóri mba’eve ñeñongatu hag̃ua. Embojoapy peteĩ nota térã peteĩ angu’atarara, upéi eguenohẽ jey.",
+  "nothingPlayedYet": "Ko ñemboguatápe ndopúi gueteri mba’eveichagua nota, upévare ndaipóri mba’eve oñeñongatu hag̃ua.",
+  "record-notation": {
+    "label": "ñongatu mba’epu kuatia",
+    "help": "Oñepyrũ ohai umi nota ko rysýi ombopúva ko’águi, bloque ñongatuhápe g̃uarã. Peteĩ rysýi ohai vove, umi bloque ohai nota ojehaimbyrémente."
+  }
+}

@@ -11,7 +11,11 @@ import type {
   SoundService,
 } from '../../../plugins/sound/services';
 import { readColor } from '../../../plugins/stage/color-reading';
-import type { StagePointerService, StageSpritesService } from '../../../plugins/stage/services';
+import type {
+  StageGridsService,
+  StagePointerService,
+  StageSpritesService,
+} from '../../../plugins/stage/services';
 import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
@@ -90,6 +94,7 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
 const OFF_STAGE_POINTER: StagePointerService = {
   read: () => undefined,
   listen: () => () => undefined,
+  letDrag: () => () => undefined,
   colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
   rgbAt: () => ({ red: 255, green: 255, blue: 255 }),
 };
@@ -99,6 +104,7 @@ function fakeSprites(stage: FakeStage): StageSpritesService {
   return {
     setCostume: () => undefined,
     playEffect: () => undefined,
+    placeNow: () => undefined,
     findSprite: (id) => {
       const shown = stage.bookings.flatMap((booking) =>
         booking.kind === 'showSprite' && booking.id === id ? [booking.sprite] : [],
@@ -130,7 +136,8 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
           scroll: ignore,
         });
         api.services.provide('stage.sprites', fakeSprites(stage));
-        api.services.provide('stage.grids', { showRowGrid: ignore });
+        const grids: StageGridsService = { showRowGrid: ignore, offerGrids: ignore };
+        api.services.provide('stage.grids', grids);
         api.services.provide('stage.pointer', OFF_STAGE_POINTER);
       },
     }),

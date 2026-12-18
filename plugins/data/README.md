@@ -6,7 +6,7 @@ A heap of values for each stack, and dictionaries of named values.
 
 | Palette | Blocks |
 |---|---|
-| Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap`, `load-heap` |
+| Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap`, `load-heap`, `load-heap-from-web`, `save-heap-to-web` |
 | Dictionary | `set`, `get`, `dictionary`, `show-dictionary`, `save-dictionary`, `set-dictionary`, `load-dictionary` |
 
 How they behave:
@@ -26,6 +26,14 @@ How they behave:
   media plugin's "Add a picture, sound or data file…" button). Before Play, the plugin reads
   every such file in a file slot (`api.assets.read`), so the blocks never wait. A file this
   browser lacks stops the block with "missing file".
+- `load-heap-from-web` reads a heap from a web address, and `save-heap-to-web` sends the heap
+  there as JSON text, posted as plain text so the browser sends it without asking the other site
+  first. Like the web-links plugin's addresses, only this app's own site and the server's
+  (`api.server.address()`) are allowed; another site stops the block with a kind error and is
+  never fetched (`web-pages.ts`). What a page gives is only read as JSON: a list becomes the heap,
+  and anything else stops the block with "not a heap". The whole run waits for the page
+  (`api.engine.holdRunUntil`), up to 10 seconds; no answer, or an error answer, stops the block
+  with a kind error. A headless run, like an export, reads and sends nothing.
 
 ## Needs
 
@@ -37,7 +45,8 @@ How they behave:
 
 - `data` (`services.ts`): `readHeapEntry(ctx, stack, index)` reads another stack's heap (for
   ensemble's turtle index heap); `saveFile(fileName, text)` and `readFile(file)` are how
-  data's own blocks save and load files.
+  data's own blocks save and load files; `readWebPage(address)` and `sendToWebPage(address, text)`
+  are how they read and send a heap at a web address.
 
 ## Messages it sends
 

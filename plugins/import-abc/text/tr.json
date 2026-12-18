@@ -1,1 +1,6 @@
-{}
+{
+  "title": "ABC Dosyaları",
+  "description": "Müzik içe aktar'ın ABC nota dosyalarını (.abc) okumasını sağlar; bir melodi kitabındaki her melodi ayrı okunur.",
+  "noTune": "Bu dosyada ABC melodisi yok. Her melodi X:1 gibi bir satırla başlar.",
+  "tooLong": "Bu müzik çok uzun çalardı: tekrarları ya da D.C. ve D.S. atlamaları çok fazla kez dönüyor. Dosya bozuk olabilir."
+}

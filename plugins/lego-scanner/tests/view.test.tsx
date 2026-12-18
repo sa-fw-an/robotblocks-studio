@@ -136,6 +136,17 @@ test('Save as action writes the notes as one edit step: a bricks action of note 
   expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
+test('after Save as action the status line says the action is made and undo takes it back', async () => {
+  await showScanner();
+  fireEvent.click(cell('mi 4, column 1'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the LEGO scanner action. Undo takes it back.',
+  );
+});
+
 test('Play and Save as action wait until the grid has a note', async () => {
   await showScanner();
 
@@ -148,7 +159,7 @@ test('fewer columns keep the cells that still fit', async () => {
   fireEvent.click(cell('re 4, column 2'));
   fireEvent.click(cell('re 4, column 12'));
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Columns' }), { target: { value: '8' } });
+  fireEvent.click(screen.getByRole('button', { name: '8' }));
 
   expect(cellNames()).toHaveLength(8 * 8);
   expect(cell('re 4, column 2').getAttribute('aria-pressed')).toBe('true');
@@ -196,21 +207,36 @@ test('without the camera plugin only Choose a picture shows', async () => {
   await showScanner();
 
   expect(screen.getByRole('button', { name: 'Choose a picture' })).toBeDefined();
-  expect(screen.queryByRole('button', { name: 'Take a photo' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Live camera' })).toBeNull();
 });
 
-test('with the camera plugin Take a photo shows, and a refused camera says so', async () => {
-  const record = await showScanner({ takePhoto: () => Promise.resolve(undefined) });
+test('Play is the first action in the bar', async () => {
+  await showScanner();
 
-  await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Take a photo' }));
-    await Promise.resolve();
-  });
+  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Play');
+});
 
-  expect(screen.getByRole('status').textContent).toBe(
-    'No photo: the camera was not allowed, or there is no camera.',
+test('the chosen number of columns is the pressed chip', async () => {
+  await showScanner();
+
+  expect(screen.getByRole('button', { name: '16' }).getAttribute('aria-pressed')).toBe('true');
+});
+
+test('Clear in the ⋯ menu switches every cell off', async () => {
+  await showScanner();
+  fireEvent.click(cell('re 4, column 2'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+
+  expect(cell('re 4, column 2').getAttribute('aria-pressed')).toBe('false');
+});
+
+test('the eye dropper waits until there is a picture', async () => {
+  await showScanner();
+
+  expect(screen.getByRole('button', { name: 'Pick the background' })).toHaveProperty(
+    'disabled',
+    true,
   );
-  expect(record.announced).toEqual([
-    'No photo: the camera was not allowed, or there is no camera.',
-  ]);
 });

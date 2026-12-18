@@ -2,16 +2,13 @@ import { useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { CodeService, PutWay } from '../../code/services';
 
-/** The Replace or Add question, waiting for the learner. Undefined is Cancel. */
-export type PutAsk = { answer: (way: PutWay | undefined) => void };
-
-/** Puts a program the AI made in the project, then presses Play. A project with blocks first asks
- * whether to replace them or add the program beside them, as opening a file does. */
+/** Puts a program the AI made in the project, in one edit step, then presses Play, and keeps the words
+ * that say how it went. A project with blocks asks first whether to replace them or add beside them. */
 export function usePutProgram(api: PluginApi) {
-  const [question, setQuestion] = useState<PutAsk>();
   const [said, setSaid] = useState<string>();
 
-  const putAndPlay = (code: string, way: PutWay, onPut: () => void) => {
+  /** Puts the program in the way chosen; `onPut` runs once it is in. */
+  const put = (code: string, way: PutWay, onPut: () => void) => {
     const problem = api.services.get<CodeService>('code').put(code, way);
     if (problem !== undefined) {
       setSaid(problem);
@@ -23,23 +20,11 @@ export function usePutProgram(api: PluginApi) {
     });
   };
 
-  /** Puts the program in, after asking when the project has blocks; `onPut` runs once it is in. */
-  const start = (code: string, onPut: () => void) => {
-    setSaid(undefined);
-    if (api.program.read().stacks.length === 0) {
-      putAndPlay(code, 'replace', onPut);
-      return;
-    }
-    setQuestion({
-      answer: (way) => {
-        setQuestion(undefined);
-        if (way !== undefined) putAndPlay(code, way, onPut);
-      },
-    });
-  };
+  /** True when the project has blocks, so putting a program in asks where it goes. */
+  const asksWhere = () => api.program.read().stacks.length > 0;
 
   const forget = () => {
     setSaid(undefined);
   };
-  return { question, said, start, forget };
+  return { said, put, asksWhere, forget };
 }

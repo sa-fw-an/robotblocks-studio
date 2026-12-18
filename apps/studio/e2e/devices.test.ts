@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
+import { openApp } from './app-page';
+import { workspace } from './workspace-page';
 import { openTestProject } from './stage-page';
-import { openTool, showsDropdownArrow } from './tool-page';
+import { openTool, dropdownArrow } from './tool-page';
+import { readTrackStates } from './media-streams';
+import { acceptTurnOnPlugins } from './settings-page';
 
 // Chromium's fake microphone and camera, allowed without a question, so the test needs no real device.
 test.use({
@@ -24,23 +27,10 @@ function watchStreams(isRefused: boolean): void {
   };
 }
 
-// Each stream the app was given, as the states of its tracks, like ['live'] or ['ended'].
-function readTrackStates(page: Page): Promise<string[][]> {
-  return page.evaluate(() => {
-    const streams: unknown = Reflect.get(window, 'rbsStreams');
-    // Made by watchStreams above, so it is a list of streams.
-    return (streams as MediaStream[]).map((stream) =>
-      stream.getTracks().map((track) => track.readyState),
-    );
-  });
-}
-
 async function openMicAndCamera(page: Page): Promise<void> {
   await openApp(page);
   await openTestProject(page, 'mic-and-camera.json');
-  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
-  await offer.getByRole('button', { name: 'Turn on' }).click();
-  await expect(offer).toHaveCount(0);
+  await acceptTurnOnPlugins(page);
   // Turning plugins on rebuilds the app, and a rebuild stops any run,
   // so Play must wait until the blocks are no longer placeholders.
   await expect(workspace(page).locator('[data-block="v2"]')).toHaveAttribute(
@@ -100,12 +90,14 @@ test('the Sampler records from the microphone, keeps the clip as its sound, and 
 test('the Sampler says so when the microphone is refused', async ({ page }) => {
   const tool = await recordInSampler(page, true);
 
-  await expect(tool.getByRole('alert')).toContainText("The microphone can't be used");
+  // The tool's status line shows its problems, marked as a problem.
+  const said = tool.getByRole('status').filter({ hasText: "The microphone can't be used" });
+  await expect(said).toHaveAttribute('data-problem', 'true');
 });
 
 test("the Sampler's dropdowns show the arrow every tool window shares", async ({ page }) => {
   const tool = await openTool(page, 'Sampler');
   await tool.getByRole('button', { name: 'Add a sampler block' }).click();
 
-  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
+  await expect(dropdownArrow(tool)).toBeVisible();
 });

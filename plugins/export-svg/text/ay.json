@@ -1,0 +1,17 @@
+{
+  "title": "SVG hurquña",
+  "description": "Escenarion dibujop SVG archiwjam waqaychi: siq'inaka, phuqhachatanaka, arunakas uñnaqanakjama, kuna jach'a jisk'ans suma qhanakiw qhipari.",
+  "label": "Escenario dibujo (SVG)",
+  "labelNow": "Escenario dibujo jichhax kunjamas ukhama (SVG)",
+  "save-svg": {
+    "label": "SVG ukham waqaychaña",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Escenario dibujox jichha kunjamatix ukham SVG archiwur waqaychi."
+  },
+  "no-background": {
+    "label": "jan qhipa uñnaqani",
+    "help": "Aka sarantax SVG archiwunak waqaychki ukanakat qhipa uñnaqa apsu, ukhamat dibujox qhana qhipa uñnaqan qhiparayi."
+  }
+}

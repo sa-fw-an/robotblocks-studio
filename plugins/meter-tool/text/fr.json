@@ -1,5 +1,36 @@
 {
+  "title": "Métrique",
+  "description": "Choisis les temps d'une mesure et lesquels sont forts, écoute-les, et garde-les en blocs.",
+  "templates": {
+    "meter": "métrique"
+  },
   "meter": {
-    "label": "métrique"
+    "label": "métrique",
+    "help": "Clique pour ouvrir l'outil Métrique. Mets un bloc définir la métrique à l'intérieur pour partir de sa métrique."
+  },
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "makeBlocks": "Créer les blocs",
+  "beats": "Temps par mesure",
+  "beatValue": "Valeur du temps",
+  "beatValueTop": "Valeur du temps, nombre du haut",
+  "beatValueBottom": "Valeur du temps, nombre du bas",
+  "over": "/",
+  "hint": "Appuie sur un temps pour le rendre fort ou faible. Les temps forts jouent plus haut.",
+  "strongBeats": "Temps forts",
+  "beat": "Temps {number}",
+  "toolLine": "Choisir les temps de chaque mesure",
+  "commonBeatValues": "Valeurs de temps courantes",
+  "strong": "fort",
+  "weak": "faible",
+  "status": {
+    "strong": "{sign} : temps forts {beats}",
+    "noStrong": "{sign} : pas de temps forts",
+    "made": "Blocs de métrique créés. Annuler les retire."
+  },
+  "more": "Plus d'actions",
+  "reset": "Revenir à la métrique du bloc de l'outil",
+  "steps": {
+    "makeMeter": "Créer des blocs de métrique"
   }
 }

@@ -158,10 +158,30 @@ const INTERVALS: TemplateDefinition[] = [
   },
 ];
 
+// The dynamics, softest to loudest, as the volume their notes play at.
+const DYNAMICS: readonly (readonly [string, number])[] = [
+  ['ppp', 10],
+  ['pp', 20],
+  ['p', 30],
+  ['mp', 40],
+  ['mf', 50],
+  ['f', 60],
+  ['ff', 80],
+  ['fff', 100],
+];
+
+// The volume palette: each dynamic is a set volume holder, so it changes the notes inside on any instrument.
+const VOLUME: TemplateDefinition[] = DYNAMICS.map(([name, volume]) => ({
+  name,
+  palette: 'volume',
+  block: { name: 'music.set-volume', slots: { volume } },
+}));
+
 /** Music's templates. */
 export const MUSIC_TEMPLATES: TemplateDefinition[] = [
   ...RHYTHM,
   ...NOTE_LENGTHS,
   ...PITCH,
   ...INTERVALS,
+  ...VOLUME,
 ];

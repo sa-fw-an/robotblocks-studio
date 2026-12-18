@@ -1,15 +1,35 @@
 {
   "title": "Kunka siqachina",
+  "description": "Frecuencia ratiokunamanta kunkakunapa siqachinanta ruway, escala utaq tinkuq kunka hina uyariy, ruway hinataq waqaychay.",
   "templates": {
     "pitch-staircase": "Kunka siqachina"
   },
   "pitch-staircase": {
-    "label": "Kunka siqachina"
+    "label": "Kunka siqachina",
+    "help": "Ñit’iy Kunka siqachinata kicharinaykipaq. Ukhunpi sapa kunka utaq hertz bloqueqa huk patam; huk patata ñit’iy huk ratio karupi hukta yapanaykipaq."
   },
-  "playChord": "Tocar un acorde",
-  "ratio": "Rikuchiq",
-  "undo": "paskay",
-  "clear": "pichay",
-  "play": "waqachiy",
-  "actionName": "escalera"
+  "playChord": "Tinkuq kunkata waqachiy",
+  "playScale": "Wichayman urayman waqachiy",
+  "ratio": "Ratio",
+  "ratioTop": "Ratio, hanaq yupay",
+  "ratioBottom": "Ratio, uray yupay",
+  "over": "/",
+  "undo": "Paskay",
+  "clear": "Pichay",
+  "save": "Ruway hina waqaychay",
+  "stairs": "Patakuna",
+  "stair": "{hertz} Hz, {pitch}, ratio {ratio}",
+  "addStair": "Kay patamanta {ratio} kuti huk patata yapay",
+  "play": "Waqachiy",
+  "playStair": "{pitch} waqachiy",
+  "outOfRange": "Chay pataqa huk pata hap’inan frecuenciakunamanta hawapim kashan, 27.5 Hz manta 16744.04 Hz kama.",
+  "actionName": "siqana",
+  "steps": {
+    "save": "Siqachinata ruway hina waqaychay"
+  },
+  "toolDescription": "Huk escalata patamanta pataman ruway",
+  "more": "Aswan ruwaykuna",
+  "stop": "Sayachiy",
+  "status": "Patakuna: {count}. Huk patata ñit’iy {ratio} aswan hanaqpi hukta yapanaykipaq.",
+  "made": "Kunka siqachina ruwayta ruwarqan. Paskayqa kutichinmi."
 }

@@ -1,4 +1,4 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
 import type { StagePictureService } from '../stage/services';
 import { bytesToBase64 } from './base64';
 
@@ -10,11 +10,11 @@ const RENDER_SECONDS = 10;
 // The server takes no bigger picture than this, as a data URL.
 const MOST_THUMBNAIL_CHARS = 150_000;
 
-/** A small PNG of what the stage shows at the end of the project, as a data URL. Null with no stage, or when the picture is too big. */
-export async function makeThumbnail(api: PluginApi): Promise<string | null> {
+/** A small PNG of what the stage shows at the end of a project, as a data URL. Null with no stage, or when the picture is too big. */
+export async function makeThumbnail(api: PluginApi, project: Project): Promise<string | null> {
   const stage = api.services.find<StagePictureService>('stage.picture');
   if (stage === undefined) return null;
-  const render = await api.engine.renderHeadless(api.program.read(), { maxTime: RENDER_SECONDS });
+  const render = await api.engine.renderHeadless(project, { maxTime: RENDER_SECONDS });
   const canvas = new OffscreenCanvas(THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT);
   const context = canvas.getContext('2d');
   if (context === null) return null;

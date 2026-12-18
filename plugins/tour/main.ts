@@ -1,5 +1,4 @@
 import { definePlugin } from '@rbs/plugin-api';
-import { openAfterWelcome, openAtStartSetting } from './open-at-start';
 import { TourView } from './tour-view';
 import { openTour, startTourState } from './tour-state';
 
@@ -18,21 +17,11 @@ export default definePlugin({
       act: openTour,
     },
   ],
-  settings: [openAtStartSetting],
-  // Settings › Project opens the welcome tour again too.
-  settingsActions: [
-    {
-      name: 'start',
-      label: 'tour.start',
-      icon: 'compass',
-      act: openTour,
-    },
-  ],
   start(api) {
     const tour = startTourState(api);
-    // The first visit: the welcome tour opens once the user has answered the welcome.
+    // Only the first visit opens the welcome tour by itself. After that, the toolbar button opens it.
     api.messages.on('app.welcomed', () => {
-      openAfterWelcome(api, tour);
+      tour.openSlides();
     });
   },
 });

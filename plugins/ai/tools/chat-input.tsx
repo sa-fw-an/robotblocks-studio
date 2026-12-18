@@ -1,5 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useId } from 'react';
+import { Icon } from '@rbs/plugin-api';
 
 // The server takes a learner's message of up to 2000 characters.
 const MOST_MESSAGE_CHARACTERS = 2_000;
@@ -14,7 +15,15 @@ type ChatInputProps = {
   onSend: (text: string) => void;
 };
 
-/** The box at the bottom of a chat and its Send button. Enter sends; Shift+Enter starts a new line.
+function SendButton({ label, canSend }: { label: string; canSend: boolean }): ReactNode {
+  return (
+    <button type="submit" className="rbs-tool-main ai-send" aria-label={label} disabled={!canSend}>
+      <Icon name="send" />
+    </button>
+  );
+}
+
+/** The box at the bottom of a chat and its Send button, which shows only an arrow. Enter sends; Shift+Enter starts a new line.
  * A blank box sends nothing. */
 export function ChatInput(props: ChatInputProps): ReactNode {
   const inputId = useId();
@@ -36,7 +45,9 @@ export function ChatInput(props: ChatInputProps): ReactNode {
         sendNow();
       }}
     >
-      <label htmlFor={inputId}>{props.label}</label>
+      <label htmlFor={inputId} className="rbs-hidden">
+        {props.label}
+      </label>
       <div className="ai-chat-input-row">
         <textarea
           id={inputId}
@@ -49,9 +60,7 @@ export function ChatInput(props: ChatInputProps): ReactNode {
             props.onDraft(event.target.value);
           }}
         />
-        <button type="submit" className="rbs-tool-main" disabled={!canSend}>
-          {props.sendWords}
-        </button>
+        <SendButton label={props.sendWords} canSend={canSend} />
       </div>
     </form>
   );

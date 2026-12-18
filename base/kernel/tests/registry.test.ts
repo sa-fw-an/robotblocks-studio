@@ -60,6 +60,11 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.net',
   },
   {
+    contribution: 'toolGroups',
+    contents: { toolGroups: [{ name: 'make', title: 'sea.groups.make' }] },
+    addedName: 'sea.make',
+  },
+  {
     contribution: 'exporters',
     contents: {
       exporters: [
@@ -84,8 +89,12 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.salty',
   },
   {
-    contribution: 'settingsActions',
-    contents: { settingsActions: [{ name: 'dive', label: 'sea.dive', act: () => undefined }] },
+    contribution: 'projectMenuItems',
+    contents: {
+      projectMenuItems: [
+        { name: 'dive', label: 'sea.dive', help: 'sea.diveHelp', act: () => undefined },
+      ],
+    },
     addedName: 'sea.dive',
   },
   {
@@ -101,6 +110,13 @@ const CONTRIBUTIONS: ContributionCase[] = [
       ],
     },
     addedName: 'sea.calm',
+  },
+  {
+    contribution: 'shortcuts',
+    contents: {
+      shortcuts: [{ name: 'splash', keys: 'Alt+W', text: 'sea.splash', run: () => undefined }],
+    },
+    addedName: 'sea.splash',
   },
 ];
 
@@ -193,4 +209,15 @@ test("a template that uses a block of a plugin it doesn't need is switched off w
   const kernel = await startTestPlugins(catalog, ['sea', 'net']);
 
   expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
+});
+
+test('tool groups keep the order their plugin lists them in', async () => {
+  const toolGroups = [
+    { name: 'make', title: 'sea.groups.make' },
+    { name: 'listen', title: 'sea.groups.listen' },
+    { name: 'share', title: 'sea.groups.share' },
+  ];
+  const kernel = await startTestPlugins([makePlugin('sea', { contents: { toolGroups } })], ['sea']);
+
+  expect([...kernel.registry.toolGroups.keys()]).toEqual(['sea.make', 'sea.listen', 'sea.share']);
 });

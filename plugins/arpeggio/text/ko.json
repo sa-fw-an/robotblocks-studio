@@ -1,10 +1,32 @@
 {
+  "title": "아르페지오",
+  "description": "격자의 단계마다 반음을 표시하고 그 안의 음표가 차례로 연주되는 것을 들은 다음, 행동으로 보관해요.",
   "templates": {
     "arpeggio": "아르페지오"
   },
-  "play": "놀다",
-  "stop": "단계 실행",
-  "clear": "분명한",
+  "arpeggio": {
+    "label": "아르페지오",
+    "slots": {
+      "columns": "단계"
+    },
+    "help": "누르면 단계 수가 이만큼인 격자, 아르페지오 도구가 열려요. 안에 있는 음표마다 단계마다 한 번씩, 그 단계의 반음만큼 올라가서 연주돼요."
+  },
+  "play": "재생",
+  "stop": "정지",
+  "save": "행동으로 저장",
+  "clear": "지우기",
   "moveUp": "위로 이동",
-  "moveDown": "아래로 이동"
+  "moveDown": "아래로 이동",
+  "grid": "아르페지오 단계",
+  "semitones": "반음",
+  "cell": "{step}단계, 반음 {semitones}개 위",
+  "actionName": "아르페지오 패턴",
+  "steps": {
+    "save": "아르페지오를 행동으로 저장"
+  },
+  "toolDescription": "화음을 패턴으로 바꿔요",
+  "more": "동작 더 보기",
+  "status": "{steps}단계 중 {marked}단계 표시됨",
+  "playingStatus": "{steps}단계 중 {step}단계 연주 중",
+  "made": "아르페지오 행동을 만들었어요. 실행 취소로 되돌릴 수 있어요."
 }

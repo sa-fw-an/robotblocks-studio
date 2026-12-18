@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Outils",
+  "description": "La palette Blocs d’outils, où chaque extension d’outil met le bloc qui ouvre son outil, et les groupes de la liste des outils.",
+  "palettes": {
+    "tools": "Blocs d'outils"
+  },
+  "groups": {
+    "make": "Faire de la musique",
+    "pitch": "Hauteurs et gammes",
+    "time": "Temps",
+    "sound": "Son",
+    "check": "Voir et vérifier",
+    "bring": "Importer des choses",
+    "project": "Projet"
+  }
+}

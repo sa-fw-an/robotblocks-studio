@@ -1,5 +1,8 @@
 /** The Plugin API version. A plugin built for another version is not loaded. */
-export const PLUGIN_API_VERSION = 1;
+export const PLUGIN_API_VERSION = 2;
+
+/** The heading Settings › Plugins lists a plugin under: blocks, tool windows, files, or the app itself. */
+export type PluginGroup = 'blocks' | 'tools' | 'files' | 'app';
 
 /** The label in a plugin's plugin.ts: plain values only, read before the plugin's code. */
 export type PluginInfo = {
@@ -12,4 +15,8 @@ export type PluginInfo = {
   icon?: string;
   needs: string[];
   optionalNeeds?: string[];
+  // The server feature this plugin needs to work, like `planet`. Without it the plugin still loads.
+  serverFeature?: string;
+  // The heading Settings › Plugins lists it under. A plugin with none goes under Other, last.
+  group?: PluginGroup;
 };

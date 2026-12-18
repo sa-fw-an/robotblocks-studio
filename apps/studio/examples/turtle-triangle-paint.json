@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "data", "version": 1 },
     { "name": "sensors", "version": 1 }
   ],
@@ -25,7 +25,7 @@
     { "top": "b164", "x": 40, "y": 562 },
     { "top": "b168", "x": 40, "y": 649 },
     { "top": "b209", "x": 40, "y": 736 },
-    { "top": "b211", "x": 285, "y": 40 },
+    { "top": "b211", "x": 232, "y": 40 },
     { "top": "b233", "x": 40, "y": 823 },
     { "top": "b293", "x": 371, "y": 823 },
     { "top": "b317", "x": 371, "y": 910 },

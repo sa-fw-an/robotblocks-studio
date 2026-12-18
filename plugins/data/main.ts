@@ -20,12 +20,15 @@ import saveDictionaryBlock from './blocks/save-dictionary';
 import setDictionaryBlock from './blocks/set-dictionary';
 import loadHeapBlock from './blocks/load-heap';
 import loadDictionaryBlock from './blocks/load-dictionary';
+import loadHeapFromWebBlock from './blocks/load-heap-from-web';
+import saveHeapToWebBlock from './blocks/save-heap-to-web';
 import colors from './colors';
 import { loadDataFiles, readDataFile } from './data-files';
 import type { DataFiles } from './data-files';
 import { heapOfStack, readHeapEntry } from './heaps';
 import memory from './memory';
 import type { DataService } from './services';
+import { readWebPage, sendToWebPage } from './web-pages';
 
 // The run hooks get the plugin's `api`, so they find the files read for it by it.
 const filesOfApi = new WeakMap<PluginApi, DataFiles>();
@@ -51,6 +54,8 @@ export default definePlugin({
     saveHeapBlock,
     setHeapBlock,
     loadHeapBlock,
+    loadHeapFromWebBlock,
+    saveHeapToWebBlock,
     setBlock,
     getBlock,
     dictionaryBlock,
@@ -74,6 +79,8 @@ export default definePlugin({
         if (!api.engine.isRendering()) downloadFile(fileName, text, 'application/json');
       },
       readFile: (file) => readDataFile(files, file),
+      readWebPage: (address) => readWebPage(api, address),
+      sendToWebPage: (address, text) => sendToWebPage(api, address, text),
     };
     api.services.provide('data', service);
   },

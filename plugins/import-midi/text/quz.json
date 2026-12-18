@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI archivokuna",
+  "description": "Taki apamuyta MIDI archivokunata (.mid, .midi) ñawinchachin.",
+  "notMidi": "Chay archivoqa mana MIDI archivochu.",
+  "broken": "Chay MIDI archivoqa p’akisqa utaq kuchusqa, chaymi mana ñawinchakuyta atinchu.",
+  "smpteTime": "Chay MIDI archivoqa película siq’ikunapi tiempota yupan, mana p’ullpuqiykunapichu, chaymi mana taki hina ñawinchakuyta atinchu.",
+  "severalSongs": "Chay MIDI archivoqa achka takikunata hap’in, hukninpa qhipanpi huknin, chaykunataqa mana apamuyta atikunchu."
+}

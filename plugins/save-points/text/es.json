@@ -27,5 +27,6 @@
   "restored": "Punto de guardado restaurado. Deshacer trae de vuelta lo que tenías antes.",
   "restoreStep": "Restaurar punto de guardado",
   "restoreFailed": "Este punto de guardado no se puede restaurar. Tu proyecto está como estaba.",
-  "storageFailed": "No se pudieron escribir los puntos de guardado en este navegador. Puede que su almacenamiento esté lleno."
+  "storageFailed": "No se pudieron escribir los puntos de guardado en este navegador. Puede que su almacenamiento esté lleno.",
+  "toolLine": "Guarda y recupera versiones de tu proyecto"
 }

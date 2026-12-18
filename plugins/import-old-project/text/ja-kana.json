@@ -1,0 +1,9 @@
+{
+  "title": "Music Blocks の プロジェクト",
+  "description": "Music Blocks で ほぞん した プロジェクト（.tb ファイルと HTML で ほぞん した ページ）を ここの プロジェクトとして ひらきます。ここに あう ものが ない ブロックは はいいろの ブロックに なるので、ほかの ぶぶんは うごきます。",
+  "notOldProject": "その ファイルは Music Blocks の プロジェクトでは ありません。.tb ファイルか、Music Blocks が HTML で ほぞん した ページを ひらいてね。",
+  "damaged": "その Music Blocks の プロジェクトは こわれて います： ブロックが よめません。",
+  "skippedOne": "この Music Blocks の プロジェクトは、この アプリに ない ブロックを 1こ つかって います。はいいろの ブロックに なり、かたまりは そこで とまります： {names}。",
+  "skippedMany": "この Music Blocks の プロジェクトは、この アプリに ない ブロックを {count}こ つかって います。はいいろの ブロックに なり、かたまりは そこで とまります： {names}。",
+  "unknownDrums": "Music Blocks は しらない ドラムの なまえには キックドラムを ならして いたので、ここでも これらは キックドラムを ならします： {names}。"
+}

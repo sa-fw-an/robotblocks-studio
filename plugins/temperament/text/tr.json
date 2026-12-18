@@ -1,5 +1,108 @@
 {
+  "title": "Mizaç",
+  "description": "Bir akort sisteminin her adımını oranı ve sentiyle gör ve dinle, sonra onu mizaç ayarla bloğu olarak sakla.",
+  "templates": {
+    "temperament": "mizaç"
+  },
   "temperament": {
-    "label": "mizaç"
+    "label": "mizaç",
+    "help": "Mizaç aracını açmak için tıkla. Onun akortundan başlamak için içine bir mizaç ayarla bloğu koy."
+  },
+  "tuning": "Mizaç",
+  "base": "Temel perde",
+  "playAll": "Hepsini çal",
+  "stop": "Durdur",
+  "makeBlocks": "Blok yap",
+  "editAsCustom": "Özel olarak düzenle",
+  "addStep": "Adım ekle",
+  "removeStep": "Adımı kaldır",
+  "ratioOf": "{number}. adımın oranı",
+  "centsOf": "{number}. adımın senti",
+  "refused": "Bu sığmıyor: her adım bir öncekinden daha tiz ve mizacın tekrar ettiği oktavdan daha pes olmalı.",
+  "circle": "Mizacın her adımı, eşit yarım tonlardan oluşan bir çember üzerinde",
+  "playStep": "{number}. adımı çal",
+  "table": {
+    "step": "Adım",
+    "ratio": "Oran",
+    "cents": "Sent",
+    "hertz": "Hertz",
+    "nearest": "En yakın eşit yarım ton, sent farkı"
+  },
+  "temperaments": {
+    "equal": "eşit (12 adım)",
+    "just": "saf akort",
+    "pythagorean": "Pisagor",
+    "meantone": "ortalama ton (çeyrek koma, 12 adım)",
+    "equal-5": "eşit (5 adım)",
+    "equal-7": "eşit (7 adım)",
+    "equal-17": "eşit (17 adım)",
+    "equal-19": "eşit (19 adım)",
+    "equal-31": "eşit (31 adım)",
+    "meantone-third": "ortalama ton (1/3 koma, 19 adım)",
+    "meantone-quarter": "ortalama ton (1/4 koma, 21 adım)",
+    "custom": "özel"
+  },
+  "steps": {
+    "makeTemperament": "Mizaç bloğu yap",
+    "copyToCustom": "Özel mizaca kopyala",
+    "changeStep": "Özel mizacın bir adımını değiştir",
+    "addStep": "Özel mizaca bir adım ekle",
+    "removeStep": "Özel mizaçtan bir adım kaldır",
+    "divideEqually": "Özel mizacı eşit adımlara böl",
+    "changeOctave": "Özel mizacın oktavını değiştir",
+    "loadScala": "Özel mizaca bir .scl dosyası yükle",
+    "stackRatio": "Özel mizaçta bir oranı üst üste ekle",
+    "newTemperament": "Yeni bir mizaç oluştur",
+    "renameTemperament": "Bir mizacı yeniden adlandır",
+    "applyPreview": "Önce dinlenen değişiklikleri uygula"
+  },
+  "saveScala": ".scl dosyası olarak kaydet",
+  "equalDivision": "Eşit bölmeler",
+  "fromStep": "Başlangıç adımı",
+  "toStep": "bitiş adımı",
+  "divisions": "Bölme sayısı",
+  "divide": "Böl",
+  "octaveSpace": "Oktav aralığı",
+  "changeOctave": "Oktavı değiştir",
+  "scalaProblems": {
+    "empty": "Bu .scl dosyası boş: açıklaması ya da perde sayısı yok.",
+    "badCount": "Bu .scl dosyasında, açıklamasından sonra 1 ile 500 arasında bir perde sayısı yok.",
+    "wrongCount": "Bu .scl dosyası {expected} perdesi olduğunu söylüyor ama {found} perdesi var.",
+    "badPitch": "Bu .scl dosyasında perde olmayan bir satır var: “{line}”. Perde, 701.955 gibi sent ya da 3/2 gibi bir orandır.",
+    "notRising": "Bu .scl dosyasındaki perdelerin her biri bir öncekinden daha tiz olmalı.",
+    "unreadable": "Bu dosya okunamadı.",
+    "badJson": "Bu .json dosyası okunamıyor: perde sayısı ve 1'den oktava kadar oranları gerekiyor.",
+    "wrongType": "Bir .scl ya da .json dosyası seç."
+  },
+  "toolDescription": "Notaların nasıl akort edildiğini değiştir",
+  "more": "Diğer işlemler",
+  "customHeading": "Özel mizacı değiştir",
+  "status": "{temperament}: {base} perdesinden {count} adım, {hertz} Hz",
+  "made": "Mizaç bloğu yapıldı. Geri Al onu kaldırır.",
+  "importFile": "Bir .scl ya da .json dosyası içe aktar",
+  "saveJson": ".json dosyası olarak kaydet",
+  "moveStep": "Çemberdeki {number}. adımın senti",
+  "stackRatio": "Tekrarlanan oran",
+  "ratio": "Oran",
+  "times": "Kez",
+  "stack": "Tekrarla",
+  "cancel": "İptal",
+  "temperamentName": "Ad",
+  "nameRefused": "Bu ad kullanılamaz: boş olmayan, alınmamış ve hazır mizaçlardan biri olmayan bir ad seç.",
+  "namedHeading": "{name} değiştir",
+  "newTemperament": {
+    "action": "Yeni mizaç…",
+    "title": "Yeni mizaç",
+    "confirm": "Oluştur"
+  },
+  "renameTemperament": {
+    "action": "Yeniden adlandır…",
+    "title": "Mizacı yeniden adlandır",
+    "confirm": "Yeniden adlandır"
+  },
+  "preview": {
+    "switch": "Uygulamadan önce değişiklikleri dinle",
+    "notApplied": "Henüz uygulanmadı",
+    "apply": "Uygula"
   }
 }

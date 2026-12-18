@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks のプロジェクト",
+  "description": "Music Blocks で保存したプロジェクト（.tb ファイルと HTML で保存したページ）を、ここのプロジェクトとして開きます。ここに合うものがないブロックは灰色のブロックのままなので、ほかの部分は動きます。",
+  "notOldProject": "そのファイルは Music Blocks のプロジェクトではありません。.tb ファイルか、Music Blocks が HTML で保存したページを開いてください。",
+  "damaged": "その Music Blocks のプロジェクトはこわれています：ブロックが読めません。",
+  "skippedOne": "この Music Blocks のプロジェクトは、このアプリにないブロックを 1 こ使っています。灰色のブロックで表示され、スタックはそこまで来ると止まります：{names}。",
+  "skippedMany": "この Music Blocks のプロジェクトは、このアプリにないブロックを {count} こ使っています。灰色のブロックで表示され、スタックはそこまで来ると止まります：{names}。",
+  "unknownDrums": "Music Blocks は知らないドラムの名前のときキックドラムを鳴らしていたので、ここでもこれらはキックドラムを鳴らします：{names}。"
+}

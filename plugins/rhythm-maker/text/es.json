@@ -29,13 +29,25 @@
     "tapNow": "Marca la parte ahora.",
     "rhythmName": "ritmo",
     "drumAction": "acción {drum}",
-    "saved": "Guardado como bloques.",
+    "madeRhythms": "Acción de ritmo creada. Deshacer la quita.",
+    "madeDrumMachine": "Acciones de caja de ritmos creadas. Deshacer las quita.",
     "circleView": "Vista circular",
     "circle": "Reglas como anillos, tocadas en el sentido del reloj desde arriba",
-    "ringOrder": "Anillos desde el centro hacia fuera:"
+    "ringOrder": "Anillos desde el centro hacia fuera:",
+    "more": "Más acciones",
+    "view": "Mostrar las reglas como",
+    "rowsView": "Filas",
+    "splitHint": "Haz clic en una pieza para cortarla en {parts}.",
+    "joinHint": "Haz clic en una pieza para unirla con la siguiente.",
+    "restHint": "Haz clic en una pieza para hacerla silencio, o para que suene otra vez.",
+    "tapHint": "Haz clic en una pieza, espera cuatro tiempos y marca un ritmo en ella.",
+    "countIn": "Contando…",
+    "playing": "Tocando. Pulsa Parar para terminar.",
+    "status": "Piezas: {pieces}, silencios: {rests}. {hint}"
   },
   "steps": {
     "saveRhythms": "Guardar los ritmos",
     "saveDrumMachine": "Guardar la caja de ritmos"
-  }
+  },
+  "toolDescription": "Marca patrones de batería"
 }
