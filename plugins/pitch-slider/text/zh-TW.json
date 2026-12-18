@@ -1,13 +1,27 @@
 {
   "title": "音高滑桿",
+  "description": "滑到任何頻率，邊滑邊聽，再把這些頻率存成音符。",
   "templates": {
     "pitch-slider": "音高滑桿"
   },
   "pitch-slider": {
-    "label": "音高滑桿"
+    "label": "音高滑桿",
+    "help": "點一下打開音高滑桿。裡面的每個赫茲積木會變成一個滑桿，範圍從它的頻率低一個八度到高一個八度。"
   },
-  "moveUp": "向上移動",
+  "save": "儲存成動作",
+  "hint": "拖動滑桿，或用方向鍵一次移動一個半音（按住 Shift 一次移動一個八度）。",
+  "slider": "滑桿 {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "上移",
   "moveDown": "下移",
-  "reset": "重置",
-  "actionName": "滑桿"
+  "reset": "重設",
+  "actionName": "滑桿",
+  "steps": {
+    "save": "把滑桿存成動作"
+  },
+  "toolDescription": "滑動來找到任何音高",
+  "play": "播放",
+  "stop": "停止",
+  "playingStatus": "正在播放滑桿 {number}",
+  "made": "已做成音高滑桿動作。按復原就能拿回來。"
 }

@@ -1,0 +1,322 @@
+/* Planet's grid of project cards, their pictures and tags, its empty and loading states, and the
+   project viewer. Colours come only from the theme's CSS variables. */
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr));
+  gap: 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A card is one button: picture, title, maker and likes. A picked one has a soft accent edge and fill. */
+.planet-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  text-align: start;
+  cursor: pointer;
+}
+
+.planet-card[aria-pressed='true'] {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 6%, var(--ui-panel));
+}
+
+.planet-card:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .planet-card:hover {
+    border-color: var(--rbs-border-strong);
+    box-shadow: 0 2px 8px var(--ui-shadow);
+  }
+}
+
+/* The stage's shape, 4 by 3, whether there is a picture or not. */
+.planet-picture {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--rbs-surface-sunken);
+  object-fit: cover;
+}
+
+.planet-picture.is-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.375rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+}
+
+.planet-picture.is-empty .rbs-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  opacity: 0.6;
+}
+
+.planet-card-body {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem 0.75rem;
+}
+
+.planet-card-title {
+  overflow: hidden;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planet-card-meta {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-tags li {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-badge {
+  justify-self: start;
+  align-self: center;
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--rbs-radius-badge);
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+  font-size: var(--rbs-text-xs);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-badge.is-waiting {
+  background: color-mix(in srgb, var(--ui-warning) 16%, transparent);
+  color: var(--ui-text);
+}
+
+.planet-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-block: 3.5rem;
+  text-align: center;
+}
+
+.planet-empty-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+}
+
+.planet-empty h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-empty p {
+  max-width: 26rem;
+  margin: 0 0 0.5rem;
+  color: var(--ui-muted);
+}
+
+.planet-card.is-ghost {
+  cursor: default;
+}
+
+.planet-ghost-line {
+  display: block;
+  width: 70%;
+  height: 0.75rem;
+  margin: 0.25rem 0;
+  border-radius: 4px;
+  background: var(--rbs-surface-sunken);
+}
+
+.planet-ghost-line.is-short {
+  width: 40%;
+}
+
+.planet-quiet {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-remixed {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-remixed .rbs-icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  color: var(--ui-accent);
+}
+
+/* The viewer covers the Planet page: a bar, then the big picture with the words and actions beside it. */
+.planet-viewer {
+  position: fixed;
+  /* Just above the Planet page; the dialog boxes it opens go over it. */
+  z-index: 41;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-bg);
+}
+
+.planet-viewer:focus {
+  outline: none;
+}
+
+.planet-viewer-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+}
+
+.planet-viewer-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23.75rem;
+  align-items: start;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  overflow-y: auto;
+}
+
+.planet-viewer-body > .planet-picture {
+  max-height: 100%;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  object-fit: contain;
+}
+
+.planet-viewer-words {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.planet-viewer-words h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: var(--rbs-weight-strong);
+  line-height: 1.2;
+}
+
+.planet-by,
+.planet-viewer-text {
+  margin: 0;
+}
+
+.planet-by {
+  color: var(--ui-muted);
+}
+
+.planet-viewer-text {
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.planet-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-start: 1.125rem;
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.planet-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.planet-action-row.is-end {
+  flex-basis: 100%;
+}
+
+.planet-like-count {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .planet-viewer-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .planet-grid {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-card {
+    transition:
+      border-color 120ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .planet-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .planet-viewer {
+    animation: planet-rise-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}

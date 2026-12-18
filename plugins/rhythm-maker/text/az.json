@@ -1,5 +1,53 @@
 {
+  "title": "Ritm yaradıcısı",
+  "description": "Ritmlərə böldüyün təbil xətkeşləri, sonra onları təbil və ritm blokları kimi yadda saxla.",
+  "templates": {
+    "rhythm-maker": "ritm yaradıcısı"
+  },
   "rhythm-maker": {
-    "label": "ritm yaradıcısı"
-  }
+    "label": "ritm yaradıcısı",
+    "help": "Ritm yaradıcısını açmaq üçün ona kliklə. İçindəki hər təbili təyin et və ya musiqi alətini təyin et bloku içindəki ritm blokları uzunluğunda bir xətkeş yaradır."
+  },
+  "tool": {
+    "rulers": "Xətkeşlər",
+    "playAll": "Hamısını səsləndir",
+    "stop": "Dayandır",
+    "playRuler": "{drum} səsləndir",
+    "stopRuler": "{drum} dayandır",
+    "saveRhythms": "Ritmləri yadda saxla",
+    "saveDrumMachine": "Təbil maşınını yadda saxla",
+    "undo": "Geri al",
+    "clear": "Təmizlə",
+    "mode": "Parçaya klikləmək",
+    "split": "Böl",
+    "join": "Birləşdir",
+    "rest": "Pauza",
+    "tap": "Toxun",
+    "parts": "Hissələr",
+    "cell": "{drum}, {number}-ci parça, {value}",
+    "restCell": "{drum}, {number}-ci parça, {value}, pauza",
+    "tapNow": "İndi parçaya toxun.",
+    "rhythmName": "ritm",
+    "drumAction": "{drum} əməliyyatı",
+    "madeRhythms": "Ritm əməliyyatı yaradıldı. Geri al onu geri qaytarır.",
+    "madeDrumMachine": "Təbil maşını əməliyyatları yaradıldı. Geri al onları geri qaytarır.",
+    "circleView": "Dairə görünüşü",
+    "circle": "Halqa şəklində xətkeşlər, yuxarıdan saat əqrəbi istiqamətində çalınır",
+    "ringOrder": "Ortadan kənara doğru halqalar:",
+    "more": "Başqa əməliyyatlar",
+    "view": "Xətkeşləri belə göstər",
+    "rowsView": "Sətirlər",
+    "splitHint": "Parçanı {parts} hissəyə kəsmək üçün ona kliklə.",
+    "joinHint": "Parçanı növbətisi ilə birləşdirmək üçün ona kliklə.",
+    "restHint": "Parçanı pauza etmək və ya yenidən səsləndirmək üçün ona kliklə.",
+    "tapHint": "Parçaya kliklə, dörd sayı gözlə, sonra ona ritm vur.",
+    "countIn": "Sayılır…",
+    "playing": "Çalınır. Bitirmək üçün Dayandır düyməsini bas.",
+    "status": "Parçalar: {pieces}, pauzalar: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Ritmləri yadda saxla",
+    "saveDrumMachine": "Təbil maşınını yadda saxla"
+  },
+  "toolDescription": "Təbil ritmlərini vur"
 }

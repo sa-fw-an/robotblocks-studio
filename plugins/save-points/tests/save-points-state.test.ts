@@ -36,7 +36,7 @@ async function startSavePoints() {
   const open = { project: projectWithId('p1') };
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: () => open.project };
-  base.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
+  base.files.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
   base.notify = () => undefined;
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
@@ -98,4 +98,20 @@ test("deleting a project deletes its save points, and no other project's", async
     expect(await namesStoredFor('p1')).toEqual([]);
   });
   expect(await namesStoredFor('p2')).toEqual(['p2 verse']);
+});
+
+test('storage that failed to open is tried again on the next load', async () => {
+  const { state } = await startSavePoints();
+  state.storage = undefined;
+  vi.stubGlobal('indexedDB', {
+    open: () => {
+      throw new Error('No storage here');
+    },
+  });
+  await loadSavePoints(state);
+  vi.stubGlobal('indexedDB', makeFakeIndexedDb().indexedDB);
+
+  await loadSavePoints(state);
+
+  expect(state.shown.status).toBe('ready');
 });

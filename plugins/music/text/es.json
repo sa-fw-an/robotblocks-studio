@@ -1,6 +1,7 @@
 {
   "title": "Música",
   "description": "Notas, silencios, altura, tempo, compás, tonalidad, instrumento y volumen.",
+  "staffs": "Pentagramas",
   "palettes": {
     "rhythm": "Ritmo",
     "meter": "Compás",
@@ -11,6 +12,14 @@
     "volume": "Volumen"
   },
   "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
     "note": "nota",
     "rest": "silencio",
     "note-g4": "nota con G4",
@@ -62,7 +71,7 @@
   "settings": {
     "tempo": {
       "label": "Tempo",
-      "help": "Pulsos por minuto para cada tortuga que no pone su propio tempo."
+      "help": "Negras por minuto a las que suena la música, hasta que un bloque ponga otro tempo."
     },
     "meter": {
       "label": "Compás",
@@ -280,6 +289,20 @@
     "label": "redondas tocadas",
     "help": "Cuántas redondas ha tocado esta tortuga hasta ahora."
   },
+  "note-count": {
+    "label": "contador de notas",
+    "slots": {
+      "action": "acción"
+    },
+    "help": "Cuántas notas toca la acción, contadas sin tocarlas. Los silencios también cuentan."
+  },
+  "note-values-sum": {
+    "label": "suma de valores de nota",
+    "slots": {
+      "action": "acción"
+    },
+    "help": "Cuánto duran las notas de la acción, en redondas, contadas sin tocarlas: una nota de 1/4 y una de 1/8 dan 3/8."
+  },
   "pitch": {
     "label": "altura",
     "slots": {
@@ -347,7 +370,10 @@
   },
   "random-solfege": {
     "label": "solfeo al azar",
-    "slots": { "from": "desde", "to": "hasta" },
+    "slots": {
+      "from": "desde",
+      "to": "hasta"
+    },
     "help": "Da un nombre de solfeo elegido al azar, desde el primer nombre hasta el segundo. De sol a re sigue en la octava siguiente: sol, la, ti, do o re.",
     "options": {
       "do": "do",
@@ -976,6 +1002,14 @@
     },
     "help": "Desde aquí, las notas de esta tortuga con este instrumento suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte)."
   },
+  "instrument-volume-for": {
+    "label": "volumen del instrumento para",
+    "slots": {
+      "instrument": "instrumento",
+      "volume": "volumen"
+    },
+    "help": "Las notas de adentro con este instrumento suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte). Después, cada volumen vuelve a ser el de antes."
+  },
   "set-pan": {
     "label": "poner panorama",
     "slots": {
@@ -1063,17 +1097,23 @@
   },
   "fixed-pitch": {
     "label": "altura",
-    "slots": { "value": "altura" },
+    "slots": {
+      "value": "altura"
+    },
     "help": "Una altura, como sol 4. Ponla en una ranura que acepte una altura."
   },
   "fixed-note-value": {
     "label": "valor de nota",
-    "slots": { "value": "valor de nota" },
+    "slots": {
+      "value": "valor de nota"
+    },
     "help": "Un valor de nota, como 1/4 para una negra."
   },
   "fixed-instrument": {
     "label": "instrumento",
-    "slots": { "value": "instrumento" },
+    "slots": {
+      "value": "instrumento"
+    },
     "help": "Un instrumento, como el piano."
   },
   "menu": {

@@ -1,6 +1,63 @@
 {
-  "title": "Imayna llamk’anapaq",
+  "title": "Media",
+  "description": "Siq’ikuna, qillqa, t’uqyaykunapas: qhawana pampapi rikuchiy, tortugata huk siq’iwan p’achachiy, simikunatataq kunkawan rimay.",
   "palettes": {
-    "media": "Imayna llamk’anapaq"
+    "media": "Media"
+  },
+  "add-file": {
+    "label": "Huk siq’ita, t’uqyayta utaq datos archivota yapay…",
+    "step": "Huk archivota yapay",
+    "added": "Yapasqa. Archivo t’uquyuq bloquepi akllay.",
+    "refused": "Chay archivoqa mana yapakuyta atinchu. Siq’ita, t’uqyayta, utaq JSON utaq qillqa archivota llamk’achiy, 20 MB utaq aswan pisi."
+  },
+  "errors": {
+    "missingFile": "Kay navegadorqa mana chay archivoyuqchu. Huk siq’ita, t’uqyayta utaq datos archivota yapaywan kaqmanta yapay.",
+    "notAPicture": "Chayqa mana siq’ichu. Huk siq’i bloqueta k’askachiy.",
+    "noSound": "T’uqyay yapanata hap’ichiy t’uqyay archivokunata waqachinaykipaq."
+  },
+  "image": {
+    "label": "siq’i",
+    "slots": {
+      "file": "kipu"
+    },
+    "help": "Proyectoman yapasqa siq’i, rikuchiy, avatar bloquekunapaq. Mana archivo akllasqa kaptinqa, mana siq’ichu."
+  },
+  "show": {
+    "label": "rikuchiy",
+    "slots": {
+      "size": "sayay",
+      "what": "ima"
+    },
+    "help": "Tortugapa kasqanpi siq’ita utaq qillqata rikuchin. Siq’iqa sayay puriykuna kinrayniyuq; qillqaqa sayay puriykuna hatunniyuq."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "sayay",
+      "picture": "siq’i"
+    },
+    "help": "Tortugata huk siq’iwan p’achachin, sayay puriykuna kinrayniyuq. Mana siq’i kaptinqa, tortugaqa kikin rikch’ayninta waqaychan."
+  },
+  "clear-media": {
+    "label": "siq’ikunata pichay",
+    "help": "Kay tortuga rikuchisqan siq’ikunata qichun. Rikuchisqa qillqaqa pichanankama qhipakun."
+  },
+  "speak": {
+    "label": "rimay",
+    "slots": {
+      "text": "qillqa"
+    },
+    "help": "Qillqata navegadorpa kikin kunkanwan sinchita ñawinchan."
+  },
+  "play-sound-file": {
+    "label": "t’uqyay archivota waqachiy",
+    "slots": {
+      "file": "kipu"
+    },
+    "help": "Proyectoman yapasqa t’uqyayta waqachin, takiwan kuska."
+  },
+  "stop-sound-file": {
+    "label": "t’uqyay archivokunata sayachiy",
+    "help": "Kunan waqachkaq llapan t’uqyay archivokunata sayachin, mayqin tortugapas qallarichiqtinpas."
   }
 }

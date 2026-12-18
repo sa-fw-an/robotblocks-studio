@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Archivo MusicXML",
+  "description": "Omoneĩ Egueru mba’epu omoñe’ẽ hag̃ua archivo kuatia mba’epu MusicXML (.musicxml, .xml, ha .mxl oñembopiruvéva).",
+  "notXml": "Upe archivo ndaha’éi archivo MusicXML: ndaha’éi XML, térã oñembyai.",
+  "notMusicXml": "Upe archivo XML ndaha’éi kuatia mba’epu MusicXML.",
+  "brokenMxl": "Upe archivo MusicXML oñembopiruvéva (.mxl) oñembyai, térã ndorekói partitura.",
+  "tooLong": "Upe mba’epu opúta ipukuiterei: iñembohasa jey térã ijupi D.C. ha D.S. ojere hetaiterei jey. Ikatu pe archivo oñembyai."
+}

@@ -1,26 +1,26 @@
 # turtle plugin
 
-One turtle for each stack, which moves and draws with its pen as its stack runs. Every turtle goes home on Play.
+One turtle for each stack, which moves and draws with its pen as its stack runs. Every turtle goes back to its start place on Play.
 
 ## What it adds
 
 - **Graphics palette:** `forward`, `back`, `left`, `right`, `set-heading`, `set-xy`, `arc`, `bezier`,
   `control-point-1`, `control-point-2`, `clear`, `wrap` (holder), and the values `x`, `y`, `heading`.
+  Also `get-value` and `set-value`, which read and change the turtle by a key (see "Turtle values").
 - **Pen palette:** `pen-up`, `pen-down`, `set-pen-size`, `set-color`, `set-hue`, `set-shade`, `set-grey`,
   `set-translucency`, `fill` (holder), `hollow-line` (holder), `set-font`, `write`, and the values
   `color`, `shade`, `grey`, `pen-color` (all three as one colour), `pen-size`, and `pen-red`, `pen-green`, `pen-blue` (each part of the pen colour from 0 to 100, through the stage's `colorToRgb`).
 - **Shared memory:** one turtle per stack, by the stack's top block id. Play makes it fresh, so every
-  turtle starts again at home: centre, facing up, pen down, size 5, shade 50, grey 100, and a pen
-  colour by turtle number (0, 10, 20…). A clicked stack keeps its turtle where it stopped.
+  turtle starts again at its start place (home, the centre facing up, unless one is saved), pen down, size 5, shade 50, grey 100,
+  and a pen colour by turtle number (0, 10, 20…). A clicked stack keeps its turtle where it stopped. `clear` sends it to the centre.
+- **Plugin data:** `startPlaces`, a start place `{ x, y, heading }` for each stack, by its top block id (`start-places.ts`).
 - **Thread memory:** which turtle the thread drives, and what the `fill`, `hollow-line` and `wrap`
   mouths have switched on.
-- **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's
-  turtle at home on the stage as soon as its thread starts, before any block runs. A stack
-  with no `start` block shows its turtle the first time the turtle moves.
+- **Project setting:** `wrapAtEdges`, on for new projects; an upgrade step to version 2 turns it off in older ones.
+- **Stage button:** Wrap (`wrap-button.tsx`) in `stage.buttons` switches `wrapAtEdges` as one undoable step.
+- **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's turtle at its start place on the stage as soon as its thread starts, before any block runs. A stack with no `start` block shows its turtle the first time the turtle moves.
 
-Arcs and curves are drawn as many short straight steps. An arc takes one step for each 5 degrees.
-A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much
-longer the way through its control points is than the straight way (`curves.ts`).
+Arcs and curves are drawn as many short straight steps. An arc takes one step for each 5 degrees. A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much longer the way through its control points is than the straight way (`curves.ts`).
 
 A `fill` keeps the corners of each part drawn without lifting the pen; a pen-up move starts a new
 part, so separate shapes are never joined. It fills all parts as one shape at the end of its mouth,
@@ -31,6 +31,30 @@ that turtle's drawing; other turtles' drawings stay.
 
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
 stage service, so drawing lines up with the sound.
+
+## Wrapping at the edges
+
+The project setting `wrapAtEdges` (full name `turtle.wrapAtEdges`, shown in Settings) says what a
+turtle does at the stage edge. On, a turtle that goes off one edge comes back on at the other side.
+Off, the turtle goes on off the stage and only the part of its line on the stage is drawn. A `wrap`
+block overrides the setting for the blocks inside it. Nothing wraps inside a `fill`: a cut shape can't fill.
+
+New projects wrap. Projects saved before the setting came (turtle version 1) stopped at the edge,
+so opening one runs an upgrade step that turns the setting off, and it draws as it always did. A
+project from the old app lists no plugin versions, so no upgrade runs and it wraps, as it did there.
+
+## Turtle values
+
+`get-value` gives one of the turtle's values by its key: `x`, `y`, `heading`, `color` (the hue),
+`shade`, `grey`, `pen-size` and `font`, the same as the matching value block. Three more keys read
+what this thread has played, through the music plugin's `music` service: `notes-played` (whole notes
+so far), `note-value` and `pitch-number`. With music off, those three stop the thread with a kind error.
+
+`set-value` changes one of the first eight keys and does just what that key's set block does, through
+the same code (`turtle-setting.ts`): `x` and `y` move like `set-xy` (and draw with the pen down),
+`heading` turns like `set-heading`, `color` takes a colour or a hue like `set-color`. Shade and grey
+stay from 0 to 100 and pen size at 0 or more, like those blocks' slots. The music keys can't be set.
+Both work on this thread's turtle; to reach another, put them inside ensemble's `as-thread`.
 
 ## Moves inside a note
 
@@ -83,16 +107,23 @@ goes on, paused too, a click belongs to the program, so `when turtle clicked` st
 as before; a program that listens for clicks keeps running until Stop. The turtles are painted on
 the stage's canvas, so they can't take keyboard focus, and there is no key for this yet.
 
+## Dragging a turtle
+
+While the program is stopped, a turtle can be dragged to another place on the stage with the mouse or a finger (`turtle-dragging.ts`, through `stage.pointer`'s `letDrag`). The pointer shows a grab hand over a turtle. A press that moves only a little is still a tap, which shows the stack. While a run goes on, paused too, turtles can't be dragged.
+Dropping a turtle saves where it lies as its stack's start place, in whole stage units, as one edit step that undo takes back; the heading saved before stays.
+Play, and a headless run for an export, start that stack's turtle there. The same step drops places of stacks that were deleted, and Play ignores any left.
+While stopped, an undo or redo that changes a place moves that turtle on the stage at once (`stage.sprites`' `placeNow`). The stage's Clear forgets every place, as one edit step.
+An old project's start blocks bring their saved turtle place and heading through the importer.
+
 ## Needs
 
-- `stage`: the turtles draw on it, booking each line and each move of their picture at its run time.
-  The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the
-  stage and books its effects. `stage.pointer` tells it of clicks on a turtle.
+- `stage`: the turtles draw on it, booking each line and each move of their picture at its run time. The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the stage and books its effects. `stage.pointer` tells it of clicks on a turtle and lets it be dragged.
 
 ## Optional needs
 
 - `music`: its `music.notes` service tells the turtle of each note played, so the turtle shows it
   plays, and of each note's times, so moves inside a note draw across it. Without music, turtles only move and draw.
+  Its `music` service gives `get-value` what the thread has played, for the music keys.
 
 ## Services it gives
 
@@ -101,8 +132,13 @@ the stage's canvas, so they can't take keyboard focus, and there is no key for t
   turtle a thread drives, for `as-thread`), `writing` (the pen and font `write` uses, for media's
   `show`), `drawAfterMoves` (inside a note, keeps a drawing like `show`'s words to draw with the
   moves before it, as `write` does), `moveTo` another stack's turtle, and `setShellHue`
-  (the shell colour of the turtle's picture), and `picture` (the image the stage shows for a
+  (the shell colour of the turtle's picture), `spriteId` and `stackOfSprite` (a turtle's stage
+  sprite id, and back, for media's `costume` and the sensors' pointer Starts), and `picture` (the image the stage shows for a
   turtle number, so the welcome tour's turtle slide is the real turtle).
+
+## Messages it listens to
+
+- `stage.cleared`: forgets every start place. `program.changed`: moves a turtle whose start place changed, while stopped.
 
 ## Messages it sends
 

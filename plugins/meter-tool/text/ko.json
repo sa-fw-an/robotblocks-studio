@@ -1,5 +1,36 @@
 {
+  "title": "박자표",
+  "description": "한 마디의 박자 수와 그중 센박을 고르고, 들어 보고, 블록으로 보관해요.",
+  "templates": {
+    "meter": "박자표"
+  },
   "meter": {
-    "label": "미터"
+    "label": "박자표",
+    "help": "누르면 박자표 도구가 열려요. 안에 박자표 정하기 블록을 넣으면 그 박자표에서 시작해요."
+  },
+  "play": "재생",
+  "stop": "정지",
+  "makeBlocks": "블록 만들기",
+  "beats": "한 마디의 박자 수",
+  "beatValue": "박자 값",
+  "beatValueTop": "박자 값, 위 숫자",
+  "beatValueBottom": "박자 값, 아래 숫자",
+  "over": "/",
+  "hint": "박자를 눌러 센박이나 여린박으로 바꾸세요. 센박은 더 높은 소리로 연주돼요.",
+  "strongBeats": "센박",
+  "beat": "{number}박",
+  "toolLine": "마디마다 박자를 골라요",
+  "commonBeatValues": "자주 쓰는 박자 값",
+  "strong": "셈",
+  "weak": "여림",
+  "status": {
+    "strong": "{sign}: 센박 {beats}",
+    "noStrong": "{sign}: 센박 없음",
+    "made": "박자표 블록을 만들었어요. 실행 취소로 되돌릴 수 있어요."
+  },
+  "more": "동작 더 보기",
+  "reset": "도구 블록의 박자표로 되돌리기",
+  "steps": {
+    "makeMeter": "박자표 블록 만들기"
   }
 }

@@ -1,13 +1,27 @@
 {
   "title": "Pitch slide",
+  "description": "Mịfee ruo ugboro ọ bụla, nụ ya ka ị na-aga, ma debe ugboro ndị ahụ dị ka ndetu.",
   "templates": {
     "pitch-slider": "pitch slide"
   },
   "pitch-slider": {
-    "label": "pitch slide"
+    "label": "pitch slide",
+    "help": "Pịa ka imepe Pitch slide. Ngọngọ hertz ọ bụla dị n'ime ya na-enye ihe mmịfe site n'otu octave n'okpuru ugboro ya ruo otu octave n'elu."
   },
+  "save": "Chekwaa dị ka edinam",
+  "hint": "Dọkpụrụ ihe mmịfe, ma ọ bụ jiri igodo akụ bugharịa otu ọkara ụda (Shift maka otu octave).",
+  "slider": "Ihe mmịfe {number}",
+  "hertz": "{hertz} Hz",
   "moveUp": "Bulie elu",
-  "moveDown": "Gaa ala",
-  "reset": "Tọgharia",
-  "actionName": "ihe mmịfe"
+  "moveDown": "Wedata ala",
+  "reset": "Tọgharịa",
+  "actionName": "ihe mmịfe",
+  "steps": {
+    "save": "Chekwa ihe mmịfe dị ka edinam"
+  },
+  "toolDescription": "Mịfee ka ịchọta pitch ọ bụla",
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "playingStatus": "Na-akpọ ihe mmịfe {number}",
+  "made": "Emeela edinam pitch slide. Wepu na-eweghachi ya."
 }

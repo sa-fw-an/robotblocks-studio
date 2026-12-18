@@ -1,5 +1,48 @@
 {
+  "title": "Status",
+  "description": "Eine Live-Tabelle mit den Werten jeder Schildkröte, wie ihrem Tempo und ihrer letzten Tonhöhe, während das Programm läuft.",
   "status": {
-    "label": "Status"
+    "label": "Status",
+    "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen."
+  },
+  "nothingRunning": "Es läuft nichts. Drück Spielen, um hier die Werte jeder Schildkröte zu sehen.",
+  "caption": "Die Werte jeder Schildkröte, während das Programm läuft",
+  "thread": "Schildkröte",
+  "time": "Zeit (s)",
+  "yes": "ja",
+  "no": "nein",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Taktart",
+      "key": "Tonart",
+      "instrument": "Instrument",
+      "volume": "Lautstärke",
+      "wholeNotesPlayed": "Gespielte ganze Noten",
+      "beat": "Schlag",
+      "bar": "Takt",
+      "lastPitch": "Letzte Tonhöhe"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Richtung"
+    }
+  },
+  "harmony": {
+    "label": "Harmonie",
+    "consonant": "konsonant",
+    "dissonant": "dissonant",
+    "parallelFifths": "Quintparallelen",
+    "parallelOctaves": "Oktavparallelen",
+    "hiddenFifths": "verdeckte Quinten",
+    "hiddenOctaves": "verdeckte Oktaven"
+  },
+  "toolLine": "Sieh zu, wie sich Werte beim Laufen ändern",
+  "play": "Spielen",
+  "statusLine": {
+    "ready": "Drück Spielen, um zuzusehen, wie sich die Werte ändern.",
+    "running": "Läuft. Die Werte ändern sich, während die Blöcke laufen.",
+    "noStart": "Beim Spielen startet noch nichts. Füge einen Starten-Block hinzu und drück dann Spielen."
   }
 }

@@ -1,10 +1,13 @@
 import './editor.css';
+// The tree's defaults come first, so the search file's touch sizes win on a phone.
 import './palette-tree.css';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { KeyboardEvent } from 'react';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import './palette-search.css';
+import './palette-blocks.css';
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Icon, IconButton, useEnterKeys } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
+import { BlocksLinkContext } from '../window/rail/blocks-link';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
 import { readNumberedMyBlocks } from './my-blocks';
@@ -12,6 +15,7 @@ import { addToView } from './palette-blocks';
 import { searchPalettes, SearchTree, topResult } from './palette-search';
 import type { SearchFound } from './palette-search';
 import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from './palette-tree';
+import type { ToggleRow } from './tree-keys';
 
 // Which rows of the palette tree are open is kept per user, not in the project.
 const OPEN_ROWS_SETTING = 'app.paletteTree';
@@ -22,26 +26,6 @@ type SearchBoxProps = {
   setQuery: (query: string) => void;
   onEnter: () => void;
 };
-
-// An Enter that ends a composition, as when typing Japanese, only finishes the word. Safari ends
-// the composition before that Enter arrives, so its end is remembered until the key comes up.
-function useEnterKeys(onEnter: () => void) {
-  const hasJustComposed = useRef(false);
-  return {
-    onCompositionEnd: () => {
-      hasJustComposed.current = true;
-    },
-    onKeyUp: () => {
-      hasJustComposed.current = false;
-    },
-    onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
-      if (event.key !== 'Enter') return;
-      if (event.nativeEvent.isComposing || hasJustComposed.current) return;
-      event.preventDefault();
-      onEnter();
-    },
-  };
-}
 
 // A real text box, so screen readers and the keyboard reach it; Enter adds the top result.
 // The clear button empties it and puts focus back in it, ready for new words.
@@ -130,6 +114,39 @@ function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   return { openKeys, toggle, toggleAll, isAllOpen, myBlocks };
 }
 
+// Tells the rail which palettes show, and shows the palette the rail asks for: its plugin and itself open,
+// scrolled to the top, with any search cleared so the whole tree is back.
+function useRailLink(
+  editor: BlockEditor,
+  toggle: ToggleRow,
+  setQuery: (query: string) => void,
+): void {
+  const link = useContext(BlocksLinkContext);
+  const showPalettes = link?.showPalettes;
+  const jump = link?.jump;
+  useEffect(() => {
+    showPalettes?.(editor.palettes);
+  }, [showPalettes, editor]);
+  useEffect(() => {
+    if (jump === undefined) return;
+    const group = editor.palettes.find((each) =>
+      each.palettes.some((palette) => palette.fullName === jump.palette),
+    );
+    const palette = group?.palettes.find((each) => each.fullName === jump.palette);
+    if (group === undefined || palette === undefined) return;
+    setQuery('');
+    toggle(groupKey(group), true);
+    toggle(paletteKey(palette), true);
+  }, [jump]);
+}
+
+// The words in the search box, which the rail clears when it asks for a palette.
+function useSearchQuery(editor: BlockEditor, toggle: ToggleRow) {
+  const [query, setQuery] = useState('');
+  useRailLink(editor, toggle, setQuery);
+  return { query, setQuery };
+}
+
 type TreeToolsProps = {
   editor: BlockEditor;
   isAllOpen: boolean;
@@ -142,7 +159,7 @@ function TreeTools({ editor, isAllOpen, toggleAll }: TreeToolsProps) {
     <div className="rbs-tree-tools">
       <IconButton
         icon={isAllOpen ? 'collapseAll' : 'expandAll'}
-        label={editor.findText(isAllOpen ? 'editor.collapseAll' : 'editor.expandAll')}
+        label={editor.findText(isAllOpen ? 'editor.closeAllPalettes' : 'editor.openAllPalettes')}
         onClick={() => {
           toggleAll(!isAllOpen);
         }}
@@ -160,8 +177,8 @@ type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar`. */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
-  const [query, setQuery] = useState('');
   const { openKeys, toggle, toggleAll, isAllOpen, myBlocks } = useOpenRows(editor, userSettings);
+  const { query, setQuery } = useSearchQuery(editor, toggle);
   const found = query.trim() === '' ? undefined : searchPalettes(editor, query, myBlocks);
   return (
     <nav

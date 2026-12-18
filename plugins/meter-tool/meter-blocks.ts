@@ -1,5 +1,5 @@
-import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { FoundBlock, NewBlock, ToolsService } from '../tools/services';
+import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
+import type { FoundBlock, ToolsService } from '../tools/services';
 import { beatValueSlot, readSetMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
 
@@ -38,9 +38,18 @@ export function meterBlocks(meter: ToolMeter): NewBlock[] {
 }
 
 /** Writes the meter's blocks in one edit step, so one undo takes them back. */
-export function makeMeterBlocks(api: PluginApi, meter: ToolMeter): void {
+export function makeMeterBlocks(
+  api: PluginApi,
+  meter: ToolMeter,
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(
-    tools.addStackStep(api.program.read(), meterBlocks(meter), 'meter-tool.steps.makeMeter'),
+    tools.addStackStep(
+      api.program.read(),
+      meterBlocks(meter),
+      'meter-tool.steps.makeMeter',
+      toolBlock,
+    ),
   );
 }

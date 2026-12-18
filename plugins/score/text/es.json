@@ -2,5 +2,11 @@
   "title": "Lector de partituras",
   "description": "Lee las notas que toca un proyecto como una partitura, para exportar a LilyPond, ABC y MusicXML.",
   "roundedPitch": "{hz} Hz se escribe como {pitch}, a {cents} cents.",
-  "roundedPitches": "Algunas alturas caen entre dos teclas, así que se escriben en la tecla más cercana. El principio del archivo las enumera, con cuántos cents se aleja cada una."
+  "roundedPitches": "Algunas alturas caen entre dos teclas, así que se escriben en la tecla más cercana. El principio del archivo las enumera, con cuántos cents se aleja cada una.",
+  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar.",
+  "nothingPlayedYet": "Todavía no ha sonado ninguna nota en esta ejecución, así que no hay nada que guardar.",
+  "record-notation": {
+    "label": "grabar notación",
+    "help": "Empieza a grabar las notas que toca esta pila desde aquí, para los bloques de guardar. Cuando una pila graba, esos bloques escriben solo las notas grabadas."
+  }
 }

@@ -1,0 +1,1123 @@
+{
+  "title": "Música",
+  "description": "Kunkanaka, samarañanaka, tono, tempo, compás kasta, tonalidad, instrumento ukat volumen.",
+  "staffs": "Pentagramanaka",
+  "palettes": {
+    "rhythm": "Ritmo",
+    "meter": "Compás kasta",
+    "pitch": "Tono",
+    "intervals": "Intervalonaka",
+    "tone": "Timbre",
+    "ornament": "K'achachaña",
+    "volume": "Volumen"
+  },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "kunka",
+    "rest": "samaraña",
+    "note-g4": "kunka G4 ukampi",
+    "note-hertz": "kunka 392 hertz ukampi",
+    "note-pitch-number": "kunka tono jakhu 7 ukampi",
+    "note-step": "kunka mä sarta alaxa",
+    "note-nth-modal-pitch": "kunka n modal tonompi",
+    "note-scale-degree": "kunka escalan 5 grado ukampi",
+    "note-seconds": "kunka segundosana",
+    "whole-note": "phuqhat kunka",
+    "half-note": "1/2 kunka",
+    "quarter-note": "1/4 kunka",
+    "eighth-note": "1/8 kunka",
+    "sixteenth-note": "1/16 kunka",
+    "thirty-second-note": "1/32 kunka",
+    "sixty-fourth-note": "1/64 kunka",
+    "tuplet": "tupla",
+    "quintuplet": "quintillo",
+    "septuplet": "septillo",
+    "pitch-g4": "tono G4",
+    "accidental": "alteración",
+    "flat": "bemol",
+    "sharp": "sostenido",
+    "pitch-as": "tono mayjt'ayiri",
+    "midi": "MIDI",
+    "octave": "octava",
+    "unison": "unísono",
+    "second": "segunda",
+    "third": "tercera",
+    "fourth": "cuarta",
+    "fifth": "quinta",
+    "sixth": "sexta",
+    "seventh": "séptima",
+    "down-third": "aynachar tercera",
+    "down-sixth": "aynachar sexta",
+    "define-mode": "modo uñt'ayaña"
+  },
+  "errors": {
+    "notNoteValue": "Mä kunka chanix mä jakhuñapawa, 1/4 ukham, ukampis '{value}' katuqi.",
+    "noteValueNotPositive": "Mä kunka sunipax 0 ukat juk'ampiñapawa.",
+    "swingTooLong": "Swing ukan ch'amapax kunka chanit juk'akiñapawa, jan ukax sapa panin payïr kunkapax janiw sunipan qhiparkaniti.",
+    "notPitch": "'{value}' ukax janiw tonökiti. Mä suti ukat mä octava yant'am, sol 4 jan ukax G4 ukham.",
+    "notInstrument": "'{value}' ukax janiw instrumentökiti.",
+    "noAction": "Janiw '{name}' sat lurawix utjkiti.",
+    "notTemperament": "'{value}' ukax janiw aka bloquex apnaqkaspa uka temperamentökiti. Mä munañjama temperamentox 1/1 9/8 5/4 ukham ratio munaraki, munañjama temperamento wakicht'awina.",
+    "notChoice": "'{value}' ukax janiw aka bloquen ajllitanakapat mayïkiti.",
+    "needsStage": "Aka bloquex Escenario plugin munaraki. Wakicht'awinakan qhantayam."
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo",
+      "help": "Sapa minutun tawa t'aqa notanaka, musika uka tempompi tukt'i, mä bloque yaqha tempo uchkañkama."
+    },
+    "meter": {
+      "label": "Compás kasta",
+      "help": "Qawqha p'ullpuqiys mä compás luri, ukat kawki kunkas mä p'ullpuqiy katuqi.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
+    },
+    "key": {
+      "label": "Tonalidad",
+      "help": "Q'uchunakax aka tonalidadan qalltapxi.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
+    },
+    "mode": {
+      "label": "Modo",
+      "help": "Q'uchunakax aka escalan qalltapxi.",
+      "major": "jila",
+      "minor": "sullka",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "armónico jila",
+      "natural-minor": "natural sullka",
+      "harmonic-minor": "armónico sullka",
+      "melodic-minor": "melódico sullka",
+      "jazz-minor": "jazz sullka",
+      "arabic": "árabe",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "geez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "rumano sullka",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "disminuido",
+      "algerian": "argelino",
+      "chromatic": "cromático",
+      "minor-blues": "blues sullka",
+      "major-blues": "blues jila",
+      "whole-tone": "phuqhat tono",
+      "augmented": "aumentado",
+      "prometheus": "prometeo",
+      "minor-pentatonic": "pentatónico sullka",
+      "major-pentatonic": "pentatónico jila",
+      "alt-pentatonic": "mayja pentatónico",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "munañjama"
+    },
+    "instrument": {
+      "label": "Instrumento",
+      "help": "Kunkanakax aka instrumentompiw waqi, mä bloquex yaqha ajllinkama."
+    },
+    "pitch-names": {
+      "label": "Tonon sutinakapa",
+      "help": "Tononak solfeo (do, re, mi), letranaka (C, D, E) jan ukax Inti Jalsu India sutinakamp (sa, re, ga) uñacht'ayaña.",
+      "solfege": "Solfeo",
+      "letters": "Letranaka",
+      "east-indian": "Inti Jalsu India (sa, re, ga)"
+    },
+    "a4": {
+      "label": "A4 afinación",
+      "help": "Taypi C alaxpach A ukax qawqha hertz ukhamasa."
+    },
+    "movable-do": {
+      "label": "Kuyuri do",
+      "help": "Qhantatäkchixa, do ukax tonalidadan nayrïri kunkapawa. Jiwt'atäkchixa, do ukax sapa kutiw C."
+    },
+    "temperament": {
+      "label": "Temperamento",
+      "help": "Kunjams tononakax afinasi: kikpa temperamento, jan ukax yaqha afinación sistema.",
+      "equal": "kikpa (12 sarta)",
+      "just": "justa afinación",
+      "pythagorean": "pitagórico",
+      "meantone": "meantone (pusi t'aqa coma, 12 sarta)",
+      "equal-5": "kikpa (5 sarta)",
+      "equal-7": "kikpa (7 sarta)",
+      "equal-17": "kikpa (17 sarta)",
+      "equal-19": "kikpa (19 sarta)",
+      "equal-31": "kikpa (31 sarta)",
+      "custom": "munañjama",
+      "meantone-third": "meantone (1/3 coma, 19 sarta)",
+      "meantone-quarter": "meantone (1/4 coma, 21 sarta)"
+    },
+    "custom-temperament": {
+      "label": "Munañjama temperamento",
+      "help": "Mä octavan sapa sartan tiyana tonop alaxan ratiopa, 1/1 ukat qalltasa, 1/1 9/8 5/4 4/3 3/2 5/3 15/8 ukham."
+    },
+    "custom-octave": {
+      "label": "Munañjama octava",
+      "help": "Munañjama temperamentox kawki ratiot wasitat qallti, octavatakix 2/1 jan ukax 3/1 ukham. Yaqha temperamentonakax 2/1 ukan wasitat qalltapxi."
+    }
+  },
+  "pitch-wheel": {
+    "label": "Tono",
+    "name": "Suti",
+    "accidental": "Sostenido jan ukax bemol",
+    "octave": "Octava"
+  },
+  "note-value-wheel": {
+    "label": "Kunka chani",
+    "note": "Kunka",
+    "kind": "Ch'ikumpi jan ukax tresillo",
+    "plain": "sapaki",
+    "dotted": "ch'ikumpi",
+    "triplet": "tresillo"
+  },
+  "note": {
+    "label": "kunka",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Manqhapankir tononakax mayakiw waqi, aka kunka chanimpi: 1/4 ukax mä pusi t'aqa kunkawa."
+  },
+  "rest": {
+    "label": "samaraña",
+    "help": "Mä kunka manqhar uchtam, uka kunkan sunipkam amukt'añataki."
+  },
+  "dot": {
+    "label": "ch'iku",
+    "slots": {
+      "dots": "ch'ikunaka"
+    },
+    "help": "Manqhapankir kunkanakax chikat juk'amp jaya ukhamaw tuku: ch'ikumpi 1/4 ukax 3/8 sunipani."
+  },
+  "tie": {
+    "label": "wataña",
+    "help": "Manqhapankir kikpa tononi kunkanakax mä jaya kunkar mayachasi."
+  },
+  "note-value": {
+    "label": "kunka chani",
+    "help": "Aka bloquex kawki kunka manqhankchi uka kunka chani, 1/4 ukham. Kunka anqäxan, qhipa waqat kunkan chanipa."
+  },
+  "set-tempo": {
+    "label": "tempo uchaña",
+    "slots": {
+      "bpm": "minutun p'ullpuqiynaka",
+      "beat-value": "p'ullpuqiy chani"
+    },
+    "help": "Aka tortugax kunja jank'as waqi, uk uchi, jutïri kunkapat qalltasa."
+  },
+  "master-tempo": {
+    "label": "jach'a tempo",
+    "slots": {
+      "bpm": "minutun p'ullpuqiynaka",
+      "beat-value": "p'ullpuqiy chani"
+    },
+    "help": "Taqi tortuganakax kunja jank'as waqapxi, uk uchi, jupa pachpa tempo uchkchixa ukhamaxa janiwa."
+  },
+  "set-meter": {
+    "label": "compás kasta uchaña",
+    "slots": {
+      "beats": "p'ullpuqiynaka",
+      "value": "p'ullpuqiy chani"
+    },
+    "help": "Qawqha p'ullpuqiys mä compás luri, ukat kawki kunkas mä p'ullpuqiy katuqi, uk uchi, 1/4 ukan 3 p'ullpuqiy ukham."
+  },
+  "on-every-beat": {
+    "label": "sapa p'ullpuqiyan luraña",
+    "slots": {
+      "action": "lurawi"
+    },
+    "help": "Aka tortugax waqkasin sapa p'ullpuqiy qalltawin lurawi lurayi."
+  },
+  "on-every-note": {
+    "label": "sapa kunkan luraña",
+    "slots": {
+      "action": "lurawi"
+    },
+    "help": "Aka tortugax waqki uka sapa kunka qalltawin lurawi lurayi."
+  },
+  "beat-count": {
+    "label": "p'ullpuqiy jakhu",
+    "help": "Aka tortugax compás ukan kawki p'ullpuqiyankisa, 1, 2, 3 jan ukax 4 ukham. 2 p'ullpuqiy chikatanx 5/2 ukawa."
+  },
+  "notes-played": {
+    "label": "waqat kunkanaka",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Aka chanini qawqha kunkanaks aka tortugax jichhakama waqayi."
+  },
+  "whole-notes-played": {
+    "label": "waqat phuqhat kunkanaka",
+    "help": "Qawqha phuqhat kunkanaks aka tortugax jichhakama waqayi."
+  },
+  "note-count": {
+    "label": "kunkana jakhu",
+    "slots": {
+      "action": "lurawi"
+    },
+    "help": "Qawqha kunkanaks lurawix waqayi, jan waqayasa jakhutawa. Amukt’awinakas jakhutarakiwa."
+  },
+  "note-values-sum": {
+    "label": "kunkana chaninak yapxata",
+    "slots": {
+      "action": "lurawi"
+    },
+    "help": "Qawqha phuqhat kunkanakas lurawin kunkanakapax unxi, jan waqayasa jakhutawa: 1/4 ukat 1/8 kunkanakax 3/8 churi."
+  },
+  "pitch": {
+    "label": "tono",
+    "slots": {
+      "pitch": "tono"
+    },
+    "help": "Mä tono yapxati, sol 4 ukham, kawki kunka manqhankchi ukaru."
+  },
+  "pitch-number": {
+    "label": "tono jakhu",
+    "slots": {
+      "number": "jakhu"
+    },
+    "help": "Mä tono jakhupamp yapxati: 0 ukax C4, 7 ukax G4, ukat sapa sartax mä semitonowa."
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    },
+    "help": "Hertz ukan churat mä tono yapxati, 440 ukham, kawki kunka manqhankchi ukaru."
+  },
+  "step-pitch": {
+    "label": "escala sarta",
+    "slots": {
+      "steps": "sartanaka"
+    },
+    "help": "Qhipa tonot escalan aka jakhu sartanakan tono yapxati: sol qhipatx 1 ukax la."
+  },
+  "sharp": {
+    "label": "sostenido ♯",
+    "help": "Manqhapankir tononakax mä semitono alaxa tuku."
+  },
+  "flat": {
+    "label": "bemol ♭",
+    "help": "Manqhapankir tononakax mä semitono manqha tuku."
+  },
+  "current-pitch": {
+    "label": "jichha tono",
+    "help": "Aka tortugan qhipa waqayat tonopa."
+  },
+  "pitch-as": {
+    "label": "tono kunjama",
+    "slots": {
+      "pitch": "tono",
+      "as": "kunjama"
+    },
+    "help": "Mä tono letrjama, solfeo sutjama, hertz, tonon jakhupa, jan ukax yaqha tono yatiyawjam churi, escala gradopa jan ukax pentagraman alaxapa ukham.",
+    "options": {
+      "letter": "letra",
+      "solfege": "solfeo",
+      "hertz": "hertz",
+      "pitch-number": "tono jakhu",
+      "alphabet": "alfabeto",
+      "letter-class": "letra kasta",
+      "solfege-syllable": "solfeo silaba",
+      "solfege-class": "solfeo clase",
+      "pitch-class": "tono kasta",
+      "scalar-class": "escala kasta",
+      "scale-degree": "escala grado",
+      "nth-degree": "n grado",
+      "staff-y": "pentagrama y",
+      "pitch-to-color": "tonot llimp'iru",
+      "pitch-to-shade": "tonot llanthuru"
+    }
+  },
+  "random-solfege": {
+    "label": "azar solfeo",
+    "slots": {
+      "from": "aksata",
+      "to": "ukakama"
+    },
+    "help": "Chiqat ajllit mä solfeo suti churi, nayrïri sutit payïr sutikama. Sol re tuqix jutïri octavarux sarantaskakiwa: sol, la, ti, do jan ukax re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
+    }
+  },
+  "set-key": {
+    "label": "tonalidad uchaña",
+    "slots": {
+      "key": "tonalidad",
+      "mode": "modo"
+    },
+    "help": "Tonalidad ukat modo uchi, C jila ukham. Escala sartanakas intervalonakas uk apnaqapxi.",
+    "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
+      "major": "jila",
+      "minor": "sullka",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "armónico jila",
+      "natural-minor": "natural sullka",
+      "harmonic-minor": "armónico sullka",
+      "melodic-minor": "melódico sullka",
+      "jazz-minor": "jazz sullka",
+      "arabic": "árabe",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "geez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "rumano sullka",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "disminuido",
+      "algerian": "argelino",
+      "chromatic": "cromático",
+      "minor-blues": "blues sullka",
+      "major-blues": "blues jila",
+      "whole-tone": "phuqhat tono",
+      "augmented": "aumentado",
+      "prometheus": "prometeo",
+      "minor-pentatonic": "pentatónico sullka",
+      "major-pentatonic": "pentatónico jila",
+      "alt-pentatonic": "mayja pentatónico",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "munañjama"
+    }
+  },
+  "movable-do": {
+    "label": "kuyuri do",
+    "slots": {
+      "on": "qhantata"
+    },
+    "help": "Qhantatäkchixa, do ukax tonalidadan nayrïri kunkapawa. Jiwt'atäkchixa, do ukax sapa kutiw C."
+  },
+  "scalar-interval": {
+    "label": "escala intervalo",
+    "slots": {
+      "steps": "sartanaka"
+    },
+    "help": "Manqhapankir sapa tonox aka jakhu escala sartanak jayan waqarakiwa: 4 sarta alaxax mä quintawa."
+  },
+  "set-instrument": {
+    "label": "instrumento uchaña",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "Manqhapankir kunkanakax aka instrumentompiw waqapxi."
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "ch'ama",
+      "rate": "jank'akiwi"
+    },
+    "help": "Manqhapankir kunkanakan tonopax alaxar manqhar khatati."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "sunipa"
+    },
+    "help": "Manqhapankir kunkanakax jisk'a ukat t'aqa t'aqaw tuku."
+  },
+  "slur": {
+    "label": "ligadura",
+    "slots": {
+      "length": "sunipa"
+    },
+    "help": "Manqhapankir kunkanakax suma mayat mayaruw sarapxi."
+  },
+  "set-volume": {
+    "label": "volumen uchaña",
+    "slots": {
+      "volume": "volumen"
+    },
+    "help": "Manqhapankir kunkanakax aka volumenampiw waqapxi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "mayjt'awi"
+    },
+    "help": "Manqhapankir sapa kunkax nayrïrit aka juk'amp ch'amampiw waqi. Ukat volumenax kunjamätaynas ukhamaruw kutt'i."
+  },
+  "set-master-volume": {
+    "label": "jach'a volumen uchaña",
+    "slots": {
+      "volume": "volumen"
+    },
+    "help": "Taqi sonidon volumenap uchi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama."
+  },
+  "multiply-note-value": {
+    "label": "kunka chani miraychaña",
+    "slots": {
+      "factor": "factor"
+    },
+    "help": "Manqhapankir sapa kunka chanix akampiw jilxattayasi: 1/2 ukax 1/4 kunkanak 1/8 kunkanakaruw tukuyi."
+  },
+  "swing": {
+    "label": "swing",
+    "slots": {
+      "amount": "swing ch'amapa",
+      "value": "kunka chani"
+    },
+    "help": "Aka chanini sapa pä kunkanxa, nayrïrix juk'amp jaya ukat payïrix juk'amp jisk'a, thuqt'iri p'ullpuqiyataki."
+  },
+  "tuplet": {
+    "label": "tupla",
+    "slots": {
+      "value": "chani"
+    },
+    "help": "Manqhapankir kunkanak tantachi, ukat taqpachaniw aka mä chanir mantayi, sapa mayax t'aqap katxarusa: 1/4 ukan kimsa 1/8 kunkax tresillonak luri."
+  },
+  "rhythm": {
+    "label": "ritmo",
+    "slots": {
+      "count": "kunkanak jakhu",
+      "value": "kunka chani"
+    },
+    "help": "Mä chanin aka jakhu kunkanak waqayi, 1/4 ukan 3 kunka ukham."
+  },
+  "skip-notes": {
+    "label": "kunkanak jaltaña",
+    "slots": {
+      "every": "qawqha"
+    },
+    "help": "Manqhan waqki uka sapa kunka qhipatx aka jakhu kunkanakax amukt'apxi ukampis pachapax imasiwa: 2 ukax mä kunka waqayi, ukat pä p'itayi."
+  },
+  "backward": {
+    "label": "qhipäxaru",
+    "help": "Manqhapankir bloquenak manqhat alaxkam lurayi, ukhamat mä q'uchux qhipäxar waqi."
+  },
+  "duplicate": {
+    "label": "pä kutiyaña",
+    "slots": {
+      "times": "kuti"
+    },
+    "help": "Manqhapankir sapa kunkax aka jakhu kutiw arknaqasa waqi."
+  },
+  "note-seconds": {
+    "label": "kunka segundosana",
+    "slots": {
+      "seconds": "segundos"
+    },
+    "help": "Mä kunkjama, ukampis aka jakhu segundos sunipani, kuna tempos utjkchi ukhamarusa."
+  },
+  "wait-beats": {
+    "label": "p'ullpuqiynak suyaña",
+    "slots": {
+      "beats": "p'ullpuqiynaka"
+    },
+    "help": "Sarantañkamax aka jakhu p'ullpuqiynakaw suyi, músicamp chika pachapar sarasa."
+  },
+  "neighbour": {
+    "label": "jak'a kunka",
+    "slots": {
+      "steps": "sartanaka",
+      "value": "kunka chani"
+    },
+    "help": "Manqhapankir sapa kunkax jank'akiw mä jak'a tonor visitt'i ukat kutt'aniwa, sol la sol ukham."
+  },
+  "glide": {
+    "label": "glissando",
+    "slots": {
+      "length": "sunipa"
+    },
+    "help": "Manqhapankir sapa kunkax nayrïri kunkat suma lluskhasaw tonopar puri."
+  },
+  "staccato-factor": {
+    "label": "staccato factor",
+    "help": "Aka bloque muyuntki uka staccaton sunipat 1 jaljata: 1/32 ukatakix 32. Mä ligadura manqhanxa 0 ukat juk'akiwa."
+  },
+  "slur-factor": {
+    "label": "ligadura factor",
+    "help": "Aka bloque muyuntki uka ligaduran sunipat 1 jaljata: 1/16 ukatakix 16. Mä staccato manqhanxa 0 ukat juk'akiwa."
+  },
+  "set-default-instrument": {
+    "label": "nayrir instrumento uchaña",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "Akat sarantkasax kunkanakax aka instrumentompiw waqapxi."
+  },
+  "harmonic": {
+    "label": "armónico",
+    "slots": {
+      "harmonic": "armónico"
+    },
+    "help": "Manqhapankir sapa tonox armónicopjamaw waqi: 1 ukax mä octava alaxa, 2 ukax mä octava ukat mä quinta."
+  },
+  "tremolo": {
+    "label": "trémolo",
+    "slots": {
+      "rate": "jank'akiwi (hertz)",
+      "depth": "manqhawi"
+    },
+    "help": "Manqhapankir kunkanakax juk'amp ch'amani ukat juk'amp llamp'u, mayamp mayampiw waqapxi."
+  },
+  "chorus": {
+    "label": "coro",
+    "slots": {
+      "rate": "jank'akiwi (hertz)",
+      "delay": "qhipt'awi (ms)",
+      "depth": "manqhawi"
+    },
+    "help": "Manqhapankir kunkanakax walja instrumentonakas chikaw waqapki ukhamaw ist'asi."
+  },
+  "phaser": {
+    "label": "phaser",
+    "slots": {
+      "rate": "jank'akiwi (hertz)",
+      "octaves": "octavanaka",
+      "base": "saphi frecuencia"
+    },
+    "help": "Manqhapankir kunkanakar sarir jutir sonido yapxati."
+  },
+  "distortion": {
+    "label": "distorsión",
+    "slots": {
+      "amount": "qawqha"
+    },
+    "help": "Manqhapankir kunkanakax qhaqha ukat ch'axwa ukhamaw ist'asi."
+  },
+  "scale-degree": {
+    "label": "escala grado",
+    "slots": {
+      "degree": "grado",
+      "octave": "octava"
+    },
+    "help": "Tonalidad escalan aka gradopan tono yapxati: 1 gradox tónica ukawa, ukhamat C jilan 5 ukax sol."
+  },
+  "nth-modal-pitch": {
+    "label": "n modal tono",
+    "slots": {
+      "number": "jakhu",
+      "octave": "octava"
+    },
+    "help": "Tonalidad modon aka jakhu kunkanak alaxan tono yapxati, tónica 0 ukham jakhusa."
+  },
+  "accidental": {
+    "label": "alteración",
+    "slots": {
+      "accidental": "alteración"
+    },
+    "help": "Manqhapankir sapa tono aka sostenido jan ukax bemolampi alaxar jan ukax manqhar kuyuchi, sostenido ukat bemol bloquenakjama. Becuadro ukax tononak kunjamäkis ukhamaw jayti.",
+    "options": {
+      "natural": "becuadro ♮",
+      "sharp": "sostenido ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "pä sostenido 𝄪",
+      "double-flat": "pä bemol 𝄫"
+    }
+  },
+  "transpose": {
+    "label": "semitono transposición",
+    "slots": {
+      "semitones": "semitononaka"
+    },
+    "help": "Manqhapankir sapa tono aka jakhu semitononak alaxar kuyuchi, jan ukax jakhux 0 ukat juk'akïchixa ukhax manqhar. 0.5 ukax pusi t'aqa tonowa."
+  },
+  "scalar-transpose": {
+    "label": "escala transposición",
+    "slots": {
+      "steps": "sartanaka"
+    },
+    "help": "Manqhapankir sapa tono tonalidad escalan aka jakhu sartanakaw kuyuchi: 1 ukax sol la ukaruw tukuyi."
+  },
+  "ratio-transpose": {
+    "label": "ratiompi transponer",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Manqhapankir sapa tonon hertzipa aka ratiompiw jilxattayi: 2 ukax mä octava alaxa, 1.5 ukax mä q'uma quinta."
+  },
+  "set-octave": {
+    "label": "octava uchaña",
+    "slots": {
+      "octaves": "octavanaka"
+    },
+    "help": "Aka bloque qhipat sapa tonox aka jakhu octavanak alaxaruw waqi, jan ukax 0 ukat juk'akïchixa ukhax manqharu. 0 ukax kutt'ayi."
+  },
+  "invert": {
+    "label": "tikray",
+    "slots": {
+      "pitch": "tono",
+      "style": "kunjama"
+    },
+    "help": "Manqhapankir sapa tono aka tono muyuntasaw espejjam tikrayi. Panini ukax uka muyunti, chulla ukax alaxapan chika sartapa muyunti, escala ukax escala sartanakampi.",
+    "options": {
+      "even": "panini",
+      "odd": "chulla",
+      "scalar": "escala"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "tono jakhu qalltawi uchaña",
+    "slots": {
+      "pitch": "tono"
+    },
+    "help": "Akat sarantkasax tono jakhu 0 ukax aka tonowa, janiw C4 ukäxiti."
+  },
+  "number-to-pitch": {
+    "label": "jakhut tonoru",
+    "slots": {
+      "number": "jakhu"
+    },
+    "help": "Mä tono jakhutak tonopa: 0 ukax C4, 7 ukax G4."
+  },
+  "number-to-octave": {
+    "label": "jakhut octavaru",
+    "slots": {
+      "number": "jakhu"
+    },
+    "help": "Mä tono jakhun tonopan octavapa: 7 ukax G4, ukhamat 4."
+  },
+  "y-to-pitch": {
+    "label": "y tonoru",
+    "slots": {
+      "y": "y"
+    },
+    "help": "Escenarion aka alaxapan pentagrama tono: 0 ukan C4, sapa 12.5 ukan mä kunka alaxa."
+  },
+  "show-staff": {
+    "label": "pentagrama uñacht'ayaña",
+    "slots": {
+      "staff": "pentagrama"
+    },
+    "help": "Dibujo qhipäxan mä música pentagrama uñacht'ayi, clavepampi, jichha tonalidadan armadurapampi, ukat sapa siq'in ukat chiqan kunka sutipampi alaxapampi. C4 ukax y 0 ukankiwa, ukat alaxar sapa sartax 12.5.",
+    "options": {
+      "treble": "sol clave",
+      "grand": "jach'a pentagrama",
+      "mezzo-soprano": "mezzo-soprano",
+      "alto": "alto",
+      "tenor": "tenor",
+      "bass": "fa clave"
+    }
+  },
+  "pitch-to-hertz": {
+    "label": "tono hertz ukaru",
+    "slots": {
+      "pitch": "tono"
+    },
+    "help": "Aka tonox qawqha hertz ukan waqi, jichha temperamentona."
+  },
+  "delta-pitch": {
+    "label": "tono mayjt'awi",
+    "help": "Qhipa tonox nayrïrit qawqha semitononaks kuyuntawayi."
+  },
+  "consonant-step-up": {
+    "label": "escala sarta patxaru",
+    "help": "Qhipa tonot escalan jutïri kunkapkama qawqha semitononaks alaxar utji."
+  },
+  "consonant-step-down": {
+    "label": "escala sarta aynacharu",
+    "help": "Qhipa tonot escalan manqhapan kunkapkama qawqha semitononaks manqhar utji, 0 ukat jisk'a jakhjama."
+  },
+  "define-mode": {
+    "label": "modo uñt'ayaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Manqhapankir tononakat mä modo luri, sutipampi. Uka sutix tonalidad uchaña bloquen apnaqam."
+  },
+  "semitone-interval": {
+    "label": "semitono intervalo",
+    "slots": {
+      "semitones": "semitononaka"
+    },
+    "help": "Manqhapankir sapa tonox aka jakhu semitononak jayan waqarakiwa: 7 ukax mä quintawa."
+  },
+  "ratio-interval": {
+    "label": "ratio intervalo",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Manqhapankir sapa tonox hertzipan aka ratiomp jilxattayatampiw waqaraki: 1.5 ukax mä q'uma quintawa."
+  },
+  "chord": {
+    "label": "tinkuq kunka",
+    "slots": {
+      "chord": "tinkuq kunka"
+    },
+    "help": "Manqhapankir sapa tonox aka tinkuq kunkan manqha kunkapjamaw waqi.",
+    "options": {
+      "triad-root": "kimsa kunka (saphi chiqa)",
+      "triad-first-inversion": "kimsa kunka (1ri tikrata)",
+      "triad-second-inversion": "kimsa kunka (2ri tikrata)",
+      "seventh-root": "séptima (saphi chiqa)",
+      "seventh-first-inversion": "séptima (1ri tikrata)",
+      "seventh-second-inversion": "séptima (2ri tikrata)",
+      "seventh-third-inversion": "séptima (3ri tikrata)",
+      "ninth-root": "novena (saphi chiqa)",
+      "thirteenth-root": "decimotercera (saphi chiqa)",
+      "major": "jila",
+      "minor": "sullka",
+      "augmented": "aumentado",
+      "diminished": "disminuido",
+      "suspended-second": "suspendido 2ri",
+      "suspended-fourth": "suspendido 4ri",
+      "major-seventh": "jila 7",
+      "minor-seventh": "sullka 7",
+      "dominant-seventh": "dominante 7",
+      "minor-major-seventh": "sullka-jila 7",
+      "diminished-seventh": "disminuido 7ri",
+      "half-diminished-seventh": "chika disminuido 7"
+    }
+  },
+  "arpeggio": {
+    "label": "arpegio",
+    "slots": {
+      "chord": "tinkuq kunka"
+    },
+    "help": "Manqhapankir sapa kunka aka tinkuq kunkan sapa kunkapatak mä kutiw waqayi, mayat mayat: jilan do ukax do, mi, sol waqayi.",
+    "options": {
+      "triad-root": "kimsa kunka (saphi chiqa)",
+      "triad-first-inversion": "kimsa kunka (1ri tikrata)",
+      "triad-second-inversion": "kimsa kunka (2ri tikrata)",
+      "seventh-root": "séptima (saphi chiqa)",
+      "seventh-first-inversion": "séptima (1ri tikrata)",
+      "seventh-second-inversion": "séptima (2ri tikrata)",
+      "seventh-third-inversion": "séptima (3ri tikrata)",
+      "ninth-root": "novena (saphi chiqa)",
+      "thirteenth-root": "decimotercera (saphi chiqa)",
+      "major": "jila",
+      "minor": "sullka",
+      "augmented": "aumentado",
+      "diminished": "disminuido",
+      "suspended-second": "suspendido 2ri",
+      "suspended-fourth": "suspendido 4ri",
+      "major-seventh": "jila 7",
+      "minor-seventh": "sullka 7",
+      "dominant-seventh": "dominante 7",
+      "minor-major-seventh": "sullka-jila 7",
+      "diminished-seventh": "disminuido 7ri",
+      "half-diminished-seventh": "chika disminuido 7"
+    }
+  },
+  "doubly": {
+    "label": "pä kuti",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "help": "Mä intervalon jach'apa paya ukhamaruw tukuyi."
+  },
+  "set-temperament": {
+    "label": "temperamento uchaña",
+    "slots": {
+      "temperament": "temperamento",
+      "base": "tiyana tono"
+    },
+    "help": "Akat sarantkasax tononakax aka temperamentonw afinasi, tiyana tonot qalltasa.",
+    "options": {
+      "equal": "kikpa (12 sarta)",
+      "just": "justa afinación",
+      "pythagorean": "pitagórico",
+      "meantone": "meantone (pusi t'aqa coma, 12 sarta)",
+      "equal-5": "kikpa (5 sarta)",
+      "equal-7": "kikpa (7 sarta)",
+      "equal-17": "kikpa (17 sarta)",
+      "equal-19": "kikpa (19 sarta)",
+      "equal-31": "kikpa (31 sarta)",
+      "custom": "munañjama",
+      "meantone-third": "meantone (1/3 coma, 19 sarta)",
+      "meantone-quarter": "meantone (1/4 coma, 21 sarta)"
+    }
+  },
+  "key": {
+    "label": "jichha tonalidad",
+    "help": "Jichha tonalidadan nayrïri kunkapa, C ukham."
+  },
+  "current-mode": {
+    "label": "jichha modo",
+    "help": "Jichha tonalidadan modopa, jila ukham."
+  },
+  "mode-length": {
+    "label": "modo jaya",
+    "help": "Jichha escalax qawqha kunkanïsa: jilatakix 7."
+  },
+  "interval-number": {
+    "label": "intervalo jakhu",
+    "help": "Qhipa kunkan nayrïri pä tonopax qawqha semitononakas jayaraki, do ukat sol ukatakix 7 ukham."
+  },
+  "current-interval": {
+    "label": "jichha intervalo",
+    "help": "Qhipa kunkan nayrïri pä tonop taypin intervalo, P5 (justa quinta) jan ukax m3 (sullka tercera) ukham. ↓ ukax payïrix juk'amp manqhawa sañ muni."
+  },
+  "measure-semitones": {
+    "label": "semitononaka taypina",
+    "slots": {
+      "from": "aksata",
+      "to": "ukakama"
+    },
+    "help": "Nayrïri tonot payïrkama qawqha semitononakas utji."
+  },
+  "measure-scalar": {
+    "label": "escala sartanaka taypina",
+    "slots": {
+      "from": "aksata",
+      "to": "ukakama"
+    },
+    "help": "Nayrïri tonot payïrkama qawqha escala sartanakas utji."
+  },
+  "temperament-length": {
+    "label": "temperamento jaya",
+    "help": "Jichha temperamentox mä octavan qawqha sartanïsa: kikpa temperamentotakix 12."
+  },
+  "pickup": {
+    "label": "anacrusa",
+    "slots": {
+      "length": "sunipa"
+    },
+    "help": "Nayrïri compás nayraqat jutir kunkanaka, mä q'uchux 1 p'ullpuqiyan qalltkipan nayraqat 1/4 kunkjama. P'ullpuqiynakas compásanakas tukuyapat jakhusi."
+  },
+  "bar-count": {
+    "label": "compás jakhu",
+    "help": "Aka tortugax kawki compás jakhunkisa, 1 ukat qalltasa. Mä pallay pachanx 0 ukawa."
+  },
+  "on-strong-beat": {
+    "label": "ch'amani p'ullpuqiyan",
+    "slots": {
+      "beat": "p'ullpuqiy",
+      "action": "luraña"
+    },
+    "help": "Aka tortugan mä kunkapax compás ukan aka p'ullpuqiyan qalltki ukhaw lurawi lurayi, 1 p'ullpuqiy ukham. Compás tukuyat juk'amp mä p'ullpuqiy, 4/4 ukan 8 ukham, sapa 8 p'ullpuqiyaw sañ muni."
+  },
+  "on-weak-beat": {
+    "label": "llamp'u p'ullpuqiyan luraña",
+    "slots": {
+      "action": "lurawi"
+    },
+    "help": "Aka tortugan mä kunkapax compás ukan 1 p'ullpuqiy qhipat qalltki ukhaw lurawi lurayi, ukampis janiw ch'amani p'ullpuqiyankiti. 4/4 ukanx 1 ukat 3 p'ullpuqiynakaw ch'amanïpxi, mä ch'amani p'ullpuqiyan luraña bloquex yaqhanak ajllinkama."
+  },
+  "tempo-for": {
+    "label": "tempo ukataki",
+    "slots": {
+      "bpm": "minutun p'ullpuqiynaka",
+      "beat-value": "p'ullpuqiy chani"
+    },
+    "help": "Manqhapankir kunkanakax aka tempompiw waqapxi. Ukat qhipat aka tortugax nayra tempoparuw kutt'i."
+  },
+  "free-time": {
+    "label": "qhispi pacha",
+    "help": "Akanx kunkanakax sapa kutiw chiqpach pachap imapxi, ukhamat manqhapankir bloquenakax kunjamtix ukhamaw waqapxi."
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "Aka tortugax jichhax kunja jank'as waqi, sapa minutun pusi t'aqa kunkanakampi."
+  },
+  "beat-factor": {
+    "label": "p'ullpuqiy factor",
+    "help": "Aka bloquex kawki kunka manqhankchi uka kunkax qawqha p'ullpuqiys sunipani: 4/4 ukan 1/8 kunkax 1/2 p'ullpuqiywa. Kunka anqäxan, qhipa waqat kunka."
+  },
+  "current-meter": {
+    "label": "jichha compás kasta",
+    "help": "Aka tortugan compás kastapa, p'ullpuqiynakampi p'ullpuqiy chanimpi qillqata: 4:4 ukax 1/4 kunkan 4 p'ullpuqiyawa."
+  },
+  "accent": {
+    "label": "ch'amancht'awi",
+    "slots": {
+      "change": "mayjt'awi (%)"
+    },
+    "help": "Manqhapankir kunkanakax aka por ciento juk'amp ch'amaniw tuku, jan ukax jakhux 0 ukat juk'akïchixa ukhax juk'amp llamp'u."
+  },
+  "set-instrument-volume": {
+    "label": "instrumento volumen uchaña",
+    "slots": {
+      "instrument": "instrumento",
+      "volume": "volumen"
+    },
+    "help": "Akat sarantkasax aka tortugan aka instrumenton kunkanakapax aka volumenampiw waqapxi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama."
+  },
+  "instrument-volume-for": {
+    "label": "instrumento volumen ukataki",
+    "slots": {
+      "instrument": "instrumento",
+      "volume": "volumen"
+    },
+    "help": "Manqhapankir kunkanakax aka instrumenton aka volumenampiw waqapxi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama. Ukat sapa volumenax nayrjamaw kutt'i."
+  },
+  "set-pan": {
+    "label": "ch'iqa-kupi uchaña",
+    "slots": {
+      "pan": "ch'iqa-kupi"
+    },
+    "help": "Akat sarantkasax aka tortugan kunkanakapax ch'iqa (-100), taypi (0) jan ukax kupi (100) tuqitw ist'asi."
+  },
+  "volume": {
+    "label": "jach'a volumen",
+    "help": "Taqi sonidon jach'a volumenapa, 0 ukat 100 ukakama, qhipa jach'a volumen uchaña bloquex kunjam jaytkchi ukhama."
+  },
+  "instrument-volume": {
+    "label": "instrumento volumen",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "Aka tortugan aka instrumenton kunkanakapax kawki volumenamps waqapxi, 0 ukat 100 ukakama."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "mayjt'awi"
+    },
+    "help": "Manqhapankir sapa kunkax nayrïrit aka juk'amp llamp'uw waqi. Ukat volumenax kunjamätaynas ukhamaruw kutt'i."
+  },
+  "semitone-neighbour": {
+    "label": "semitono jak'a kunka",
+    "slots": {
+      "steps": "semitononaka",
+      "value": "chani"
+    },
+    "help": "Manqhapankir sapa kunkax aka jakhu semitononak jayan tonor visitt'i ukat kutt'aniwa: kunka, jak'a, kunka."
+  },
+  "simple-tuplet": {
+    "label": "sapa tupla",
+    "slots": {
+      "count": "kunkanaka",
+      "value": "chani"
+    },
+    "help": "Mä chanin pachapan sol 4 ukan aka jakhu kunkanak waqayi: 1/2 ukan 3 ukax tresillonak luri."
+  },
+  "scalar-delta-pitch": {
+    "label": "escala tono mayjt'awi",
+    "help": "Qhipa kunkax nayrïrit qawqha escala sartanakas kuyuntawayi, manqhar sarkchixa ukhax 0 ukat juk'aki."
+  },
+  "interval-name": {
+    "label": "intervalo",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "help": "Sutini intervalon semitononakapa, justa quintatakix 7 ukham. Semitono intervalo jan ukax semitono transposición bloquer mayachtam.",
+    "options": {
+      "perfect-1": "justa 1",
+      "diminished-2": "disminuido 2",
+      "augmented-1": "aumentado 1",
+      "chromatic-semitone": "cromático semitono",
+      "minor-2": "sullka 2",
+      "major-2": "jila 2",
+      "whole-tone": "phuqhat tono",
+      "diminished-3": "disminuido 3",
+      "augmented-2": "aumentado 2",
+      "minor-3": "sullka 3",
+      "major-3": "jila 3",
+      "diminished-4": "disminuido 4",
+      "augmented-3": "aumentado 3",
+      "perfect-4": "justa 4",
+      "augmented-4": "aumentado 4",
+      "diminished-5": "disminuido 5",
+      "perfect-5": "justa 5",
+      "diminished-6": "disminuido 6",
+      "augmented-5": "aumentado 5",
+      "minor-6": "sullka 6",
+      "major-6": "jila 6",
+      "diminished-7": "disminuido 7",
+      "augmented-6": "aumentado 6",
+      "minor-7": "sullka 7",
+      "major-7": "jila 7",
+      "diminished-8": "disminuido 8",
+      "diminished-octave": "disminuido octava",
+      "augmented-7": "aumentado 7",
+      "perfect-8": "justa 8",
+      "octave": "octava",
+      "augmented-8": "aumentado 8"
+    }
+  },
+  "fixed-pitch": {
+    "label": "tono",
+    "slots": {
+      "value": "tono"
+    },
+    "help": "Mä tono, sol 4 ukham. Tono katuqir mä chiqar uchtam."
+  },
+  "fixed-note-value": {
+    "label": "kunka chani",
+    "slots": {
+      "value": "kunka chani"
+    },
+    "help": "Mä kunka chani, 1/4 kunkatakix 1/4 ukham."
+  },
+  "fixed-instrument": {
+    "label": "instrumento",
+    "slots": {
+      "value": "instrumento"
+    },
+    "help": "Mä instrumento, piano ukham."
+  },
+  "menu": {
+    "muted": "Amukt'ayaña",
+    "soloed": "Sapaki"
+  }
+}

@@ -1,0 +1,339 @@
+/* The Planet page over the whole window: its header, tabs, search, buttons, fields and chips.
+   Colours come only from the theme's CSS variables. */
+
+.planet-page {
+  position: fixed;
+  /* Above tool windows and Settings; under the menus and dialog boxes, which open over it. */
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--rbs-font);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.planet-page:focus {
+  outline: none;
+}
+
+/* Planet's buttons, cards, menu and boxes share one look: the panel colour and the words around them. */
+.planet-button,
+.planet-card,
+.planet-menu,
+.planet-search input,
+.planet-field :is(input, textarea) {
+  box-sizing: border-box;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+/* The search box and the form's boxes: one height, a firm edge, the width of their column. */
+.planet-search input,
+.planet-field :is(input, textarea) {
+  width: 100%;
+  min-height: 2.375rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+}
+
+.planet-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 1rem 0.625rem 1.5rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+}
+
+.planet-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.planet-brand .rbs-icon {
+  color: var(--ui-accent);
+}
+
+.planet-brand h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-grow {
+  flex: 1;
+}
+
+/* Explore and My projects: plain words; the one showing has a soft accent fill. */
+.planet-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.planet-tabs button {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.planet-tabs button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-search {
+  position: relative;
+  width: min(21rem, 100%);
+}
+
+.planet-search .rbs-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.6875rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ui-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.planet-search input {
+  padding-inline: 2.125rem 0.75rem;
+}
+
+.planet-page-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 1.5rem 2rem;
+}
+
+/* Says how the last action went; it keeps its line, so the page never jumps when it speaks. */
+.planet-status {
+  min-height: 1.25rem;
+  margin: 0;
+  padding-block: 0.625rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* Planet's buttons: a compact panel button; the main one in the accent colour; a quiet one with no edge. */
+.planet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.planet-button .rbs-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.planet-button.is-primary {
+  border-color: transparent;
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+.planet-button.is-soft,
+.planet-button[aria-pressed='true'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+}
+
+.planet-button.is-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-muted);
+}
+
+.planet-button.is-small {
+  min-height: 2rem;
+  padding: 0 0.625rem;
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .planet-tabs button[aria-pressed='false']:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+
+  .planet-button:not(:disabled):hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
+
+  .planet-button.is-primary:not(:disabled):hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
+  }
+
+  .planet-button:is(.is-soft, [aria-pressed='true']):not(:disabled):hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  }
+
+  .planet-button.is-quiet:not(:disabled):hover {
+    border-color: transparent;
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+/* A field: its label above, small and muted, and the box stretched to its column. */
+.planet-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.planet-field label,
+.planet-label {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: 500;
+}
+
+.planet-field :is(input, textarea) {
+  margin: 0;
+  padding: 0 0.75rem;
+  font-size: var(--rbs-text-md);
+}
+
+.planet-field textarea {
+  padding-block: 0.5rem;
+  resize: vertical;
+}
+
+.planet-field :is(input, textarea):focus-visible,
+.planet-search input:focus-visible {
+  border-color: var(--ui-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 22%, transparent);
+}
+
+/* Explore's filters: tags at the start, the order at the end, on one row while they fit. */
+.planet-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 1.125rem;
+}
+
+.planet-search-note {
+  margin: 0;
+  font-weight: 500;
+}
+
+.planet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.planet-chips button {
+  min-height: 2.125rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: var(--rbs-text-sm);
+  cursor: pointer;
+}
+
+.planet-chips button[aria-pressed='true'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+  font-weight: var(--rbs-weight-strong);
+}
+
+@media (hover: hover) {
+  .planet-chips button[aria-pressed='false']:hover {
+    border-color: var(--rbs-border-strong);
+    color: var(--ui-text);
+  }
+}
+
+.planet-more {
+  display: flex;
+  margin: 1.5rem auto 0;
+}
+
+/* On a phone the header wraps: the search takes its own row under the tabs. */
+@media (max-width: 720px) {
+  .planet-page-header {
+    flex-wrap: wrap;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .planet-search {
+    order: 1;
+    width: 100%;
+  }
+
+  .planet-page-body {
+    padding-inline: 0.875rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .planet-button,
+  .planet-chips button,
+  .planet-field :is(input, textarea) {
+    min-height: var(--rbs-touch);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-page {
+    animation: planet-rise-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+
+  .planet-button,
+  .planet-tabs button,
+  .planet-chips button {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+}
+
+@keyframes planet-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

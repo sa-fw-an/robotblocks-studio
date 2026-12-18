@@ -1,0 +1,153 @@
+{
+  "title": "Ensamble",
+  "description": "Maynit maynit yatki uka tortuganaka: sutinaka, sapa mayax kawkinkis, yaqha tortugjam bloquenak sarantayaña.",
+  "palettes": {
+    "ensemble": "Ensamble"
+  },
+  "errors": {
+    "noThread": "'{name}' sat tortugax janiw utjkiti.",
+    "noThreadNumber": "{number} jakhuni tortugax janiw utjkiti.",
+    "threadRunning": "'{name}' tortugax sarantaskiwa.",
+    "needsTurtle": "Aka bloquex Tortuga plugin muni. Wakicht'awinakan qhantayam.",
+    "needsData": "Aka bloquex Datos plugin muni. Wakicht'awinakan qhantayam.",
+    "needsMusic": "Aka bloquex Música plugin muni. Wakicht'awinakan qhantayam.",
+    "notRunning": "'{name}' tortugax jichhax janiw sarantkiti."
+  },
+  "name": {
+    "label": "tortuga suti",
+    "help": "Aka tortugan sutip kutt'ayi: qalltaña bloquepan sutipa."
+  },
+  "set-name": {
+    "label": "suti uchaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Programax sayt'kama aka tortugar machaq suti churi."
+  },
+  "thread-count": {
+    "label": "tortuga jakhu",
+    "help": "Qawqha tortuganakas utji uk kutt'ayi: sapa qalltaña bloquetak maya."
+  },
+  "nth-thread": {
+    "label": "n tortuga suti",
+    "slots": {
+      "number": "jakhu"
+    },
+    "help": "Aka jakhuni tortugan sutip kutt'ayi, qalltaña bloquenak 1 ukat jakhuta."
+  },
+  "thread-exists": {
+    "label": "tortuga jikxatata",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Jisa, aka sutini tortugax utjchi ukhaxa."
+  },
+  "as-thread": {
+    "label": "tortugjama",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugax manqhan bloquenak sarantayi. Ukat aka tortugax sarantaskakiwa."
+  },
+  "new-thread": {
+    "label": "machaq tortuga",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutimp mä machaq qalltaña bloque luri, ukat qalltayi. Sutix apnaqatächi ukhaxa, uka suti yatiyi."
+  },
+  "start-thread": {
+    "label": "tortuga qalltayaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugan qalltaña bloquep qalltayi."
+  },
+  "stop-thread": {
+    "label": "tortuga sayachaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortuga sayachi."
+  },
+  "sync": {
+    "label": "tortuga chikachaña",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka tortugax aka sutini tortugar puriñkamaw suyi, ukhamat chik pachan sarapxañapataki."
+  },
+  "thread-x": {
+    "label": "tortuga x",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugan x ukap kutt'ayi."
+  },
+  "thread-y": {
+    "label": "tortuga y",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugan y ukap kutt'ayi."
+  },
+  "thread-heading": {
+    "label": "tortuga uñtawi",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugax kawkir uñtaski uk kutt'ayi."
+  },
+  "thread-color": {
+    "label": "tortuga llimp'i",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugan qillqanap llimp'ip kutt'ayi."
+  },
+  "set-thread-xy": {
+    "label": "tortuga xy uchaña",
+    "slots": {
+      "name": "suti",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Aka sutini tortuga x, y ukar apanaqi. Qillqanapax aynachankchi ukhax mä siq'i dibuji."
+  },
+  "set-thread-color": {
+    "label": "tortuga llimp'i uchaña",
+    "slots": {
+      "color": "llimp'i"
+    },
+    "help": "Aka tortugan lip'ichip llimp'ip mayjt'ayi."
+  },
+  "thread-heap": {
+    "label": "tortuga pila chiqa",
+    "slots": {
+      "name": "suti",
+      "index": "chiqa"
+    },
+    "help": "Aka sutini tortugan pilapan aka chiqapankir chani kutt'ayi, 1 ukat jakhuta."
+  },
+  "thread-pitch": {
+    "label": "tortuga tono jakhu",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugax qhipa tono waqayki uk kutt'ayi, tono jakhjama."
+  },
+  "thread-notes-played": {
+    "label": "tortuga waqat kunkanaka",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugax jichhakamax qawqha phuqhat kunkanaks waqayi uk kutt'ayi."
+  },
+  "thread-note-value": {
+    "label": "tortuga kunka chani",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Aka sutini tortugax jichha waqayki uka kunkan chanip kutt'ayi, jan ukax qhipa kunkapan chanip."
+  }
+}

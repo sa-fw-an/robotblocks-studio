@@ -5,7 +5,8 @@ import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { loadBaseWords } from '../src/window/languages';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
-import { addStart, SEA_WORDS, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { addStart, SEA_WORDS } from './sea-pieces';
 import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
@@ -51,6 +52,16 @@ test("the browser's own scrollbars and form controls follow the theme, and its o
     'dark',
     'dark',
   ]);
+});
+
+test('the page names its colour scheme, light or dark, for the light-dark() colours in CSS', async () => {
+  matchOnly([]);
+  const { userSettings } = await showWindow();
+  const inLight = document.documentElement.dataset.colorScheme;
+
+  await act(() => userSettings.change('app.theme', 'high-contrast'));
+
+  expect([inLight, document.documentElement.dataset.colorScheme]).toEqual(['light', 'dark']);
 });
 
 test('"Follow system" picks High contrast when the device asks for more contrast', async () => {

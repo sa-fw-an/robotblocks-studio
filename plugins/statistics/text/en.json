@@ -32,5 +32,24 @@
   "seconds": "{seconds} seconds",
   "endedWithError": "A block had an error, so some of what the project plays may be missing here.",
   "endedAtTimeLimit": "The project plays for more than {seconds} seconds, so only the start is counted.",
-  "endedAtBlockLimit": "The project runs too many blocks to finish, so only the start is counted."
+  "endedAtBlockLimit": "The project runs too many blocks to finish, so only the start is counted.",
+  "toolLine": "What your project uses and plays",
+  "total": "{count} blocks in the project",
+  "rubric": {
+    "title": "Skills used",
+    "caption": "How many kinds of block from each area",
+    "areas": {
+      "rhythm": "Rhythm",
+      "pitch": "Pitch",
+      "tone": "Tone",
+      "mouse": "Mouse",
+      "pen": "Pen",
+      "number": "Number",
+      "flow": "Flow",
+      "action": "Action",
+      "sensors": "Sensors",
+      "media": "Media",
+      "mice": "Mice"
+    }
+  }
 }

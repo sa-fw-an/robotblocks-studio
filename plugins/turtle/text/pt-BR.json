@@ -1,122 +1,264 @@
 {
+  "title": "Tartaruga",
+  "description": "Uma tartaruga para cada sequência, que anda e desenha com a sua caneta.",
   "palettes": {
     "graphics": "Gráficos",
     "pen": "Caneta"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "As tartarugas atravessam as bordas do palco",
+      "help": "Ligado, uma tartaruga que sai por uma borda volta pelo lado oposto. Um bloco de contornar muda isso para os blocos dentro dele."
+    }
+  },
+  "edits": {
+    "moveStart": "Mover o lugar de início de uma tartaruga",
+    "forgetStarts": "Mandar as tartarugas de volta ao centro",
+    "switchWrap": "Mudar a travessia nas bordas do palco"
+  },
+  "errors": {
+    "notColor": "Essa não é uma cor que a caneta pode usar.",
+    "notTurtleKey": "Não existe chave da tartaruga chamada {key}.",
+    "needsMusic": "Este bloco precisa do plugin Música. Ligue ele nas Configurações."
+  },
+  "forward": {
+    "label": "para frente",
+    "slots": {
+      "steps": "passos"
+    },
+    "help": "Move a tartaruga para frente. Com a caneta abaixada, ela desenha uma linha."
+  },
+  "back": {
+    "label": "para trás",
+    "slots": {
+      "steps": "passos"
+    },
+    "help": "Move a tartaruga para trás, sem se virar. Com a caneta abaixada, ela desenha uma linha."
+  },
+  "left": {
+    "label": "esquerda",
+    "slots": {
+      "degrees": "graus"
+    },
+    "help": "Vira a tartaruga para a esquerda esse número de graus."
+  },
+  "right": {
+    "label": "direita",
+    "slots": {
+      "degrees": "graus"
+    },
+    "help": "Vira a tartaruga para a direita esse número de graus."
+  },
+  "set-heading": {
+    "label": "definir direção",
+    "slots": {
+      "degrees": "graus"
+    },
+    "help": "Vira a tartaruga para esta direção: 0 é para cima, 90 é para a direita, 180 é para baixo e 270 é para a esquerda."
   },
   "set-xy": {
     "label": "definir xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Move a tartaruga para este lugar do palco. O meio é x 0, y 0."
   },
   "arc": {
-    "label": "arc",
+    "label": "arco",
     "slots": {
       "angle": "ângulo",
       "radius": "raio"
-    }
+    },
+    "help": "Move a tartaruga por um pedaço de um círculo. Um ângulo positivo curva para a direita, um negativo curva para a esquerda."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Desenha uma curva suave até este lugar, puxada na direção dos pontos de controle 1 e 2."
   },
   "control-point-1": {
     "label": "ponto de controle 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Define o primeiro ponto de controle da próxima curva bezier."
   },
   "control-point-2": {
     "label": "ponto de controle 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Define o segundo ponto de controle da próxima curva bezier."
   },
   "clear": {
-    "label": "Limpar"
+    "label": "limpar",
+    "help": "Apaga o desenho desta tartaruga e manda ela para o início com uma caneta nova. Os desenhos das outras tartarugas ficam."
   },
   "wrap": {
-    "label": "envoltório",
+    "label": "atravessar bordas",
     "slots": {
-      "mode": "envoltório"
+      "mode": "atravessar bordas"
     },
     "options": {
+      "on": "ligado",
       "off": "desligado"
-    }
+    },
+    "help": "Com 'atravessar bordas' ligado, uma tartaruga que sai por uma borda do palco volta pelo outro lado, para os blocos de dentro."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Dá o lugar da tartaruga de um lado ao outro do palco. O meio é 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Dá o lugar da tartaruga de cima a baixo do palco. O meio é 0."
   },
   "heading": {
-    "label": "rumo"
+    "label": "direção",
+    "help": "Dá a direção para onde a tartaruga está virada, em graus: 0 é para cima e 90 é para a direita."
   },
   "pen-up": {
-    "label": "levantar caneta"
+    "label": "levantar caneta",
+    "help": "Levanta a caneta, então a tartaruga anda sem desenhar."
   },
   "pen-down": {
-    "label": "baixar caneta"
+    "label": "baixar caneta",
+    "help": "Abaixa a caneta, então a tartaruga desenha enquanto anda."
   },
   "set-pen-size": {
-    "label": "definir largura do traço da caneta",
+    "label": "definir tamanho da caneta",
     "slots": {
       "size": "tamanho"
-    }
+    },
+    "help": "Muda a grossura do traço da caneta."
   },
   "set-color": {
     "label": "definir cor",
     "slots": {
       "color": "cor"
-    }
+    },
+    "help": "Muda a cor da caneta."
+  },
+  "set-hue": {
+    "label": "definir matiz",
+    "slots": {
+      "hue": "matiz"
+    },
+    "help": "Muda a cor da caneta dando a volta na roda de cores, de 0 a 100: 0 é vermelho, 20 é amarelo, 40 é verde, 70 é azul e 90 é roxo."
   },
   "set-shade": {
-    "label": "definir sombra",
+    "label": "definir claridade",
     "slots": {
-      "shade": "sombra"
-    }
+      "shade": "claridade"
+    },
+    "help": "Muda a cor da caneta de escura para clara: 0 é preto, 50 é a própria cor, 100 é branco."
   },
   "set-grey": {
     "label": "definir cinza",
     "slots": {
       "grey": "cinza"
-    }
+    },
+    "help": "Muda o quanto a cor da caneta é viva: 0 é cinza, 100 é a cor completa."
+  },
+  "set-translucency": {
+    "label": "definir transparência",
+    "slots": {
+      "translucency": "transparência"
+    },
+    "help": "Muda o quanto dá para ver através da caneta: 0 é sólida, 100 fica invisível."
   },
   "fill": {
-    "label": "preencher"
+    "label": "preencher",
+    "help": "Pinta por dentro a forma que a tartaruga desenha com os blocos de dentro, usando a cor da caneta."
   },
   "hollow-line": {
-    "label": "linha oca"
+    "label": "linha vazada",
+    "help": "Desenha linhas ocas no meio, para os blocos de dentro."
   },
   "set-font": {
     "label": "definir fonte",
     "slots": {
       "font": "fonte"
-    }
+    },
+    "help": "Muda a fonte que o bloco 'escrever' usa."
   },
   "write": {
+    "label": "escrever",
     "slots": {
       "text": "texto",
       "size": "tamanho"
-    }
+    },
+    "help": "Escreve um texto no palco onde a tartaruga está, virado para o mesmo lado que a tartaruga."
   },
   "color": {
-    "label": "cor"
+    "label": "cor",
+    "help": "Dá o matiz da caneta, de 0 a 100."
   },
   "shade": {
-    "label": "sombra"
+    "label": "claridade",
+    "help": "Dá a claridade da caneta, de 0 (preto) a 100 (branco)."
   },
   "grey": {
-    "label": "cinza"
+    "label": "cinza",
+    "help": "Dá o cinza da caneta, de 0 (cinza) a 100 (cor completa)."
+  },
+  "pen-color": {
+    "label": "cor da caneta",
+    "help": "Dá a cor inteira da caneta: matiz, claridade e cinza juntos. Encaixe em definir cor ou em plano de fundo."
   },
   "pen-size": {
-    "label": "largura do traço da caneta"
+    "label": "tamanho da caneta",
+    "help": "Dá a grossura do traço da caneta."
+  },
+  "pen-red": {
+    "label": "vermelho",
+    "help": "Dá quanto vermelho tem na cor da caneta, de 0 a 100."
+  },
+  "pen-green": {
+    "label": "verde",
+    "help": "Dá quanto verde tem na cor da caneta, de 0 a 100."
+  },
+  "pen-blue": {
+    "label": "azul",
+    "help": "Dá quanto azul tem na cor da caneta, de 0 a 100."
+  },
+  "get-value": {
+    "label": "valor da tartaruga",
+    "slots": { "key": "chave" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direção",
+      "color": "cor",
+      "shade": "claridade",
+      "grey": "cinza",
+      "pen-size": "tamanho da caneta",
+      "font": "fonte",
+      "notes-played": "notas tocadas da tartaruga",
+      "note-value": "valor de nota",
+      "pitch-number": "número da altura"
+    },
+    "help": "Dá um dos valores da tartaruga pela sua chave: onde ela está, para onde olha, sua caneta ou o que ela tocou."
+  },
+  "set-value": {
+    "label": "definir valor da tartaruga",
+    "slots": { "key": "chave", "value": "valor" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direção",
+      "color": "cor",
+      "shade": "claridade",
+      "grey": "cinza",
+      "pen-size": "tamanho da caneta",
+      "font": "fonte"
+    },
+    "help": "Muda um dos valores da tartaruga pela sua chave, igual ao bloco definir dessa chave."
   }
 }

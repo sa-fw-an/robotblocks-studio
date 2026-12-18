@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Canlı nota",
+  "description": "Program çalarken onu nota olarak gör: notaları, davulları ve kaplumbağa hareketleri tek bir zaman çizgisinde.",
+  "live-score": {
+    "label": "canlı nota",
+    "help": "Canlı notayı açmak için tıkla: programın notaları, davulları ve kaplumbağa hareketleri, çalarken nota olarak çizilir."
+  },
+  "empty": "Notayı burada görmek için Çal'a bas.",
+  "turtleNumber": "kaplumbağa {number}",
+  "follow": "Takip et",
+  "zoom": {
+    "label": "Yakınlaştırma",
+    "out": "Uzaklaştır",
+    "in": "Yakınlaştır",
+    "reset": "{percent}, normal boyuta dön"
+  },
+  "playBar": "{bar}. ölçüyü çal",
+  "view": "Görünüm",
+  "staff": "Porte",
+  "pianoRoll": "Piyano rulosu",
+  "mode": {
+    "label": "Mod",
+    "view": "Görüntüle",
+    "edit": "Düzenle"
+  },
+  "condensed": {
+    "parts": "Bölümler",
+    "separate": "Ayrı bölümler",
+    "condensed": "Birleşik",
+    "name": "Bütün bölümler",
+    "unavailable": "Birleşik görünüm için her bölümün aynı ölçü türünde olması gerekir, böylece ölçü çizgileri denk gelir. Bu bölümler farklı ölçü türlerinde: onları görmek için Ayrı bölümler'e geç."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} enstrümanına geçiş",
+  "centsFromKey": "{key} tonundan {cents} sent",
+  "clefLines": {
+    "forward": "ileri",
+    "back": "geri",
+    "left": "sol",
+    "right": "sağ",
+    "set": "ayarla"
+  },
+  "moves": {
+    "forward": "ileri {amount}",
+    "back": "geri {amount}",
+    "left": "sola {amount}",
+    "right": "sağa {amount}",
+    "arc": "yay {angle}, yarıçap {radius}",
+    "setHeading": "yönü ayarla {heading}",
+    "setXY": "x {x}, y {y} ayarla",
+    "bezier": "x {x}, y {y} noktasına bezier"
+  },
+  "labels": {
+    "note": "{sound}, {value}, ölçü {bar}, {thread}",
+    "move": "{move}, {seconds} saniye, {thread}",
+    "pickupNote": "{sound}, {value}, ön vuruş, {thread}"
+  },
+  "values": {
+    "whole": "birlik nota",
+    "half": "ikilik nota",
+    "quarter": "dörtlük nota",
+    "eighth": "sekizlik nota",
+    "sixteenth": "on altılık nota",
+    "thirtySecond": "otuz ikilik nota",
+    "sixtyFourth": "altmış dörtlük nota",
+    "dotted": "noktalı {value}",
+    "doubleDotted": "çift noktalı {value}",
+    "other": "{value} nota"
+  },
+  "edit": {
+    "changed": "{value} olarak değiştirildi.",
+    "fromBlocks": "Bu başka bloklardan geliyor. Onu bloklarda değiştir.",
+    "onlyInBlocks": "Bu sadece bloklarda değiştirilebilir.",
+    "setDrum": "Bu davul bir davul ayarla bloğundan geliyor. Onu bloklarda değiştir.",
+    "changesAll": "Bu bloğun çaldığı {count} yerin hepsini değiştirir.",
+    "added": "{value} eklendi. Duymak için Çal'a bas.",
+    "notOnce": "Bu noktadan önceki nota birden fazla kez çalıyor. Notayı bloklarda ekle.",
+    "tied": "Sonraki notaya bağlandı. Duymak için Çal'a bas.",
+    "untied": "Bağ kaldırıldı. Duymak için Çal'a bas.",
+    "noNextNote": "Bundan sonra bağlanacak bir nota yok.",
+    "tieNotNext": "Sonraki nota, bunun hemen arkasındaki blok değil. Onları bloklarda bağla.",
+    "tieSamePitch": "Bağ aynı perdeyi birleştirir ve bu notaların ortak perdesi yok.",
+    "tupletMade": "{count} notalık bir tuplet yapıldı. Duymak için Çal'a bas.",
+    "tupletRemoved": "Tuplet kaldırıldı. Duymak için Çal'a bas.",
+    "tupletTooFew": "Bundan başlayarak {count} nota yok.",
+    "tupletNotInRow": "Bu {count} nota arka arkaya gelen nota blokları değil. Tuplet'i bloklarda yap.",
+    "notTuplet": "Bu {count} nota toplanınca düz bir nota değeri ediyor, bu yüzden tuplet olmuyor.",
+    "inTuplet": "Bu nota zaten bir tuplet içinde. Onu bloklarda değiştir.",
+    "unevenShift": "Bu notanın çevresindeki ters çevir gibi bloklar her perdeyi farklı kaydırıyor. Onu bloklarda değiştir.",
+    "tiedWrittenDifferently": "Bu bağlı notalar farklı yazılmış, bu yüzden birlikte değişemezler. Onları bloklarda değiştir.",
+    "condensed": "Düzenlemek için Ayrı bölümler'e geç."
+  },
+  "steps": {
+    "pitch": "Canlı notada bir perdeyi değiştir",
+    "length": "Canlı notada bir notanın uzunluğunu değiştir",
+    "drum": "Canlı notada bir davulu değiştir",
+    "move": "Canlı notada bir kaplumbağa hareketini değiştir",
+    "add": "Canlı notadan bir nota ekle",
+    "tie": "Canlı notada notaları bağla",
+    "untie": "Canlı notada notaların bağını çöz",
+    "tuplet": "Canlı notada bir tuplet yap",
+    "untuplet": "Canlı notada bir tuplet'i kaldır"
+  },
+  "slots": {
+    "steps": "adımlar",
+    "degrees": "derece",
+    "angle": "açı",
+    "radius": "yarıçap",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Döngü, {passes} tur, {thread}"
+  },
+  "actions": {
+    "label": "Seçilen nota",
+    "tie": "Bağla",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Kaç notalık tuplet",
+    "tupletOf": "{count} notalık tuplet"
+  },
+  "toolLine": "Notaları çalarken nota yazısı olarak gör",
+  "play": "Çal"
+}

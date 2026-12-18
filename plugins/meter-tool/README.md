@@ -24,8 +24,12 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
   its 1/8 or 1/16 beats (1 and 4 in 6/8, 1, 4 and 7 in 9/8 or 9/16, 1, 4, 7 and 10 in 12/8), 1 and
   3 in any meter of 4 beats (4/4, or 12/8 counted in four 3/8 beats), else beat 1 (3/8, 5/8, 7/8,
   2/2, 3/2 and a meter of 1 beat).
-- Each beat is a button: pressed means strong. The beat sounding now has an outline.
-- **Play** goes round the bar at the project's tempo (from music's `music.tempo` service): a high note on
+- Chips pick the common beat values (1/2, 1/4, 1/8, 3/8) in one press. The time signature the
+  meter makes is drawn big, one number over the other: 2 beats of 3/8 read as 6 over 8.
+- Each beat is a tile that says strong or weak: pressed means strong. The beat sounding now has an outline.
+- The status line names the time signature and its strong beats, or says the blocks are made.
+- **Reset**, in the ⋯ menu, puts back the meter the tool block holds.
+- **Play**, first in the bar, goes round the bar at the project's tempo (from music's `music.tempo` service): a high note on
   strong beats, a low one on weak beats, each beat lasting its beat value. A preview in page time.
 - **Make blocks** writes `music.set-meter` (a whole beat value as a number, any other as text
   like `3/8`, as a note value slot saves it), then one `music.on-strong-beat` for each strong beat,
@@ -33,7 +37,7 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes.
 - `sound`: plays the beats.
 

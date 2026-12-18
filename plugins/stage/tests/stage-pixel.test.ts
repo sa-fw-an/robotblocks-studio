@@ -13,15 +13,18 @@ function canvasOf(red: number, alpha: number): PixelCanvas {
 }
 
 const MIDDLE = { x: 0, y: 0 };
+// The screen's background, which no test canvas here matches unless it says so.
+const SCREEN_BLACK = { hue: 0, shade: 0, grey: 0 };
+const screenBackground = () => SCREEN_BLACK;
 
 test('where something is drawn, the pixel is the drawing’s', () => {
-  const layers = { drawing: canvasOf(200, 255), backdrop: canvasOf(10, 255) };
+  const layers = { drawing: canvasOf(200, 255), backdrop: canvasOf(10, 255), screenBackground };
 
   expect(readStagePixel(layers, MIDDLE, { x: 5, y: 5 }).red).toBe(200);
 });
 
 test('where the drawing is clear, the pixel is the backdrop’s, so grid lines are read too', () => {
-  const layers = { drawing: canvasOf(0, 0), backdrop: canvasOf(10, 255) };
+  const layers = { drawing: canvasOf(0, 0), backdrop: canvasOf(10, 255), screenBackground };
 
   expect(readStagePixel(layers, MIDDLE, { x: 5, y: 5 })).toEqual({
     red: 10,
@@ -29,4 +32,10 @@ test('where the drawing is clear, the pixel is the backdrop’s, so grid lines a
     blue: 0,
     alpha: 255,
   });
+});
+
+test("where the backdrop shows only the screen's background, the pixel is clear, so the project's is read", () => {
+  const layers = { drawing: canvasOf(0, 0), backdrop: canvasOf(0, 255), screenBackground };
+
+  expect(readStagePixel(layers, MIDDLE, { x: 5, y: 5 }).alpha).toBe(0);
 });

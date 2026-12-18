@@ -1,4 +1,5 @@
 import type { Registry } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { BlockDefinition, BlockText } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 import { paletteOfBlock } from './palette-list';
@@ -41,7 +42,7 @@ function readBlockText(
 // lists still gives a colour name; the theme's fallback colours it.
 function findColorName(registry: Registry, fullName: string, palette: string): string {
   const paletteFullName = paletteOfBlock(fullName, palette);
-  const owner = paletteFullName.slice(0, paletteFullName.indexOf('.'));
+  const owner = pluginOfName(paletteFullName);
   const shortName = paletteFullName.slice(owner.length + 1);
   const color = registry.palettes.get(paletteFullName)?.color ?? shortName;
   return `${owner}.${color}`;

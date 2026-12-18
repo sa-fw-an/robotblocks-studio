@@ -318,7 +318,7 @@ test('scrolling away stops following the playhead, and Follow brings it back', a
 test('clicking a note, or Enter on it, shows the block that played it', async () => {
   const shown: string[] = [];
   const liveScore = await showLiveScore((base) => {
-    base.showBlock = (id) => shown.push(id);
+    base.tools.showBlock = (id) => shown.push(id);
   });
   await liveScore.send(notePlayed({ drums: ['drums.snare'], drumBlocks: ['d1'] }));
 
@@ -326,4 +326,10 @@ test('clicking a note, or Enter on it, shows the block that played it', async ()
   fireEvent.keyDown(document.querySelector('[data-block="d1"]') ?? document.body, { key: 'Enter' });
 
   expect(shown).toEqual(['p1', 'd1']);
+});
+
+test('Play comes first in the bar and presses the app’s Play', async () => {
+  await showLiveScore();
+
+  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Play');
 });

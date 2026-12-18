@@ -1,104 +1,153 @@
 {
-  "title": "Conjunto",
+  "title": "Tortuga huñu",
+  "description": "Paykuna purapura riqsinakuq tortugakuna: sutikuna, sapanka maypi kasqan, huk tortuga hina bloquekunata purichiy ima.",
   "palettes": {
-    "ensemble": "Conjunto"
+    "ensemble": "Tortuga huñu"
+  },
+  "errors": {
+    "noThread": "Mana kanchu '{name}' sutiyuq tortuga.",
+    "noThreadNumber": "Mana kanchu {number} yupayniyuq tortuga.",
+    "threadRunning": "'{name}' tortugaqa ñam purichkan.",
+    "needsTurtle": "Kay bloqueqa Tortuga yapanata munan. Allichanakunapi hap’ichiy.",
+    "needsData": "Kay bloqueqa Datokuna yapanata munan. Allichanakunapi hap’ichiy.",
+    "needsMusic": "Kay bloqueqa Taki yapanata munan. Allichanakunapi hap’ichiy.",
+    "notRunning": "'{name}' tortugaqa kunan mana purichkanchu."
   },
   "name": {
-    "label": "renombrar tortuga"
+    "label": "tortugapa sutin",
+    "help": "Kay tortugapa sutinta kutichimun: qallariy bloquenpi suti."
   },
   "set-name": {
-    "label": "Sutita tahachik",
+    "label": "suti churay",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay tortugaman musuq sutita qun, programa sayanankama."
   },
   "thread-count": {
-    "label": "tortuga yupay"
+    "label": "tortugakunapa yupaynin",
+    "help": "Hayk’a tortugakuna kasqanta kutichimun: sapa qallariy bloquepaq huk."
   },
   "nth-thread": {
-    "label": "n kaq tortuga suti",
+    "label": "n kaq tortugapa sutin",
     "slots": {
-      "number": "yupana"
-    }
+      "number": "yupay"
+    },
+    "help": "Kay yupayniyuq tortugapa sutinta kutichimun, qallariy bloquekunata 1 nisqamanta yupaspa."
   },
   "thread-exists": {
     "label": "tarisqa tortuga",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Arí, kay sutiyuq tortuga kaptin."
   },
   "as-thread": {
-    "label": "set tortuga",
+    "label": "tortugata churay",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugam ukhupi bloquekunata purichin. Chaymanta kay tortuga qatipan."
   },
   "new-thread": {
     "label": "musuq tortuga",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiwan musuq qallariy bloqueta ruwan, qallarichintaq. Suti hap’isqaña kaptinqa, rantinpi sutita lluqsichin."
   },
   "start-thread": {
-    "label": "iniciar tortuga",
+    "label": "tortugata qallarichiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugapa qallariy bloquenta qallarichin."
   },
   "stop-thread": {
-    "label": "detener tortuga",
+    "label": "tortugata sayachiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugata sayachin."
   },
   "sync": {
-    "label": "tortuga sincronización",
+    "label": "tortugakunata tupachiy",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay tortuga kay sutiyuq tortugaman chayanankama suyan, kuska tiempota waqaychanankupaq."
   },
   "thread-x": {
-    "label": "tortuga x",
+    "label": "tortugapa x",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugapa x nisqanta kutichimun."
   },
   "thread-y": {
-    "label": "tortuga y",
+    "label": "tortugapa y",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugapa y nisqanta kutichimun."
   },
   "thread-heading": {
-    "label": "tortuga umalliq",
+    "label": "tortugapa mayman",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortuga mayman qhawasqanta kutichimun."
   },
   "thread-color": {
-    "label": "tortuga color",
+    "label": "tortugapa llimp’in",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugapa qillqananpa llimp’inta kutichimun."
   },
   "set-thread-xy": {
+    "label": "tortuga xy takyachiy",
     "slots": {
-      "name": "nombre",
+      "name": "suti",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Kay sutiyuq tortugata x, y nisqaman kuyuchin. Qillqanan urayasqa kaptinqa siq’ita siq’in."
   },
   "set-thread-color": {
-    "label": "tortuga colorta churay",
+    "label": "tortugapa llimp’inta churay",
     "slots": {
-      "color": "llimp'i"
-    }
+      "color": "llimp’i"
+    },
+    "help": "Kay tortugapa caparazónninpa llimp’inta t’ikran."
   },
   "thread-heap": {
-    "label": "tortuga indis montón",
+    "label": "tortugapa qutunpi kaq",
     "slots": {
-      "name": "nombre",
-      "index": "posición"
-    }
+      "name": "suti",
+      "index": "ñiqi"
+    },
+    "help": "Kay sutiyuq tortugapa qutunpi kay k’itipi chanita kutichimun, 1 nisqamanta yupaspa."
+  },
+  "thread-pitch": {
+    "label": "tortugapa kunka yupaynin",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortugapa qhipa waqachisqan kunkata kutichimun, kunkapa yupaynin hina."
+  },
+  "thread-notes-played": {
+    "label": "tortugapa waqachisqan notakuna",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortuga kunankama hayk’a hunt’a notakunata waqachisqanta kutichimun."
+  },
+  "thread-note-value": {
+    "label": "tortugapa nota valornin",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Kay sutiyuq tortuga kunan waqachisqan notapa chaninta kutichimun, utaq qhipa notanpa chaninta."
   }
 }

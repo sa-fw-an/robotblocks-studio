@@ -1,0 +1,29 @@
+{
+  "title": "開場",
+  "description": "第一次打開應用程式時播放的短片：積木拼在一起，安靜的世界醒了過來。",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "拼起來。玩起來。做出來。",
+  "chapterLine": "第 1 章 · 做點什麼",
+  "captions": {
+    "quiet": "很久以前，世界一片安靜。",
+    "firstBlock": "後來，有人拼上了第一塊積木。",
+    "townWakes": "每塊積木都發出一個聲音，小鎮醒了過來。",
+    "turtleDraws": "海龜醒了，開始畫畫。",
+    "yourTurn": "現在輪到你了。"
+  },
+  "blocks": {
+    "start": "啟動",
+    "noteC": "演奏音符 C",
+    "noteE": "演奏音符 E",
+    "drum": "敲鼓",
+    "noteG": "演奏音符 G",
+    "penDown": "落筆"
+  },
+  "soundOff": "聲音已關",
+  "soundOn": "聲音已開",
+  "continue": "繼續"
+}

@@ -10,9 +10,8 @@ import { EmptyState } from '../window/EmptyState';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
-import { openAnyFile } from './open-any-file';
-import type { AnyFileOpening } from './open-any-file';
-import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from './open-choice';
+import { makeAnyFileOpening, openAnyFile } from './open-any-file';
+import { openAsChosen } from './open-choice';
 import type { OpenChoice } from './open-choice';
 import { findFilePickers } from './file-pickers';
 import { listOpenEndings, pickFileToOpen } from './pick-file';
@@ -20,9 +19,9 @@ import type { PickedFile } from './pick-file';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
-import { SameProjectQuestion } from './same-project-question';
 import { useMyProjects } from './use-my-projects';
 import type { ListedProjects } from './use-my-projects';
+import { useOpening } from './use-opening';
 
 export type MyProjectsProps = {
   storage: ProjectStorage;
@@ -163,12 +162,6 @@ function OpenFileButton({ findText, endings, open }: OpenFileButtonProps) {
   );
 }
 
-function anyFileOpening({ props, askHowToOpen }: Asking): AnyFileOpening {
-  const { storage, mergeSpot, findText, openReport } = props;
-  const openers = listFileOpeners(props.registry);
-  return { storage, askHowToOpen, mergeSpot, findText, openReport, openers };
-}
-
 // A new project, or a file a plugin showed itself, counts as opened too, so whoever showed My Projects can close it.
 // Cancel opens nothing.
 function openingActions(asking: Asking, attempt: Attempt) {
@@ -181,7 +174,9 @@ function openingActions(asking: Asking, attempt: Attempt) {
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
     openFile: (picked: PickedFile, choose: ChooseForSameProject) =>
-      openAndReport(() => openAnyFile(anyFileOpening(asking), picked, choose)),
+      openAndReport(() =>
+        openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked, choose),
+      ),
     startNewProject: () =>
       attempt(async () => {
         await storage.newProject();
@@ -193,8 +188,8 @@ function openingActions(asking: Asking, attempt: Attempt) {
 /** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups. */
 export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
-  const { listed, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
-  const { question, askHowToOpen } = useOpenChoice(storage);
+  const { listed, problemText, attempt } = useMyProjects(props);
+  const { askHowToOpen, choose, dialogs } = useOpening(storage, findText);
   const { openRow, openFile, startNewProject } = openingActions({ props, askHowToOpen }, attempt);
   // The dialog around it shows the title, so the area is named but has no second heading.
   return (
@@ -219,14 +214,7 @@ export function MyProjects(props: MyProjectsProps) {
         openRow={openRow}
       />
       <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
-      {pendingChoice !== undefined && (
-        <SameProjectQuestion
-          title={pendingChoice.title}
-          findText={findText}
-          onAnswer={pendingChoice.answer}
-        />
-      )}
-      {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
+      {dialogs}
     </section>
   );
 }

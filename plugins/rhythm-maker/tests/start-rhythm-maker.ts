@@ -9,7 +9,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeProject } from './projects';
 
 /** Everything the plugin asked of its stand-ins, so tests can check it. */
-type Asked = { applied: EditStep[]; hits: Omit<HitBooking, 'at'>[]; announced: string[] };
+type Asked = { applied: EditStep[]; hits: Omit<HitBooking, 'at'>[] };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
@@ -45,6 +45,7 @@ function makeFakeSound(asked: Asked): SoundService {
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
     releaseNow: notInThisFake,
+    playPreview: notInThisFake,
   };
 }
 
@@ -59,10 +60,9 @@ function musicAt(bpm: number): CatalogEntry {
 
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
 export async function startRhythmMaker(project: Project = makeProject(), bpm = 90) {
-  const asked: Asked = { applied: [], hits: [], announced: [] };
+  const asked: Asked = { applied: [], hits: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.announce = (words) => asked.announced.push(words);
   base.program = {
     read: () => project,
     apply: (step) => asked.applied.push(step),

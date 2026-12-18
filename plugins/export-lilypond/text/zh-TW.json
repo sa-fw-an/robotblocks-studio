@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond 匯出",
+  "description": "把專案演奏的音樂存成 LilyPond 檔案，LilyPond 會把它變成可以列印的樂譜。",
+  "label": "LilyPond 樂譜",
+  "settings": {
+    "title": {
+      "label": "樂譜標題（留空：用專案標題）"
+    },
+    "fileName": {
+      "label": "檔案名稱（留空：用專案標題）"
+    },
+    "author": {
+      "label": "作者，寫作作曲者"
+    },
+    "includesMidi": {
+      "label": "同時產生 MIDI 檔案"
+    },
+    "includesTablature": {
+      "label": "加上吉他六線譜"
+    },
+    "dedication": {
+      "label": "獻詞"
+    },
+    "copyright": {
+      "label": "版權"
+    },
+    "tagline": {
+      "label": "頁尾文字（留空：用平常的那句）"
+    }
+  },
+  "save-lilypond": {
+    "label": "儲存為 LilyPond",
+    "slots": {
+      "file": "檔案"
+    },
+    "help": "把這次執行到目前為止演奏的音樂儲存為 LilyPond 檔案。"
+  }
+}

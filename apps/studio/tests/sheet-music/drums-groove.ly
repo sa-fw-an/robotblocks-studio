@@ -23,7 +23,6 @@ partTwo = \drummode {
 }
 
 partThree = {
-  \clef "treble"
   \key c \major
   \time 4/4
   c'2 g'2 |
@@ -36,7 +35,7 @@ partThree = {
   <<
     \new DrumStaff \with { drumStyleTable = #(alist->hash-table '((bassdrum default #f -3) (hihat cross #f 5) (handclap cross #f 1) (snare default #f 1) (lowfloortom default #f -1))) } \partOne
     \new DrumStaff \with { drumStyleTable = #(alist->hash-table '((hiwoodblock default #f 0))) \override StaffSymbol.line-count = #1 } \partTwo
-    \new Staff \partThree
+    \new Staff { \clef "treble" \partThree }
   >>
   \layout { }
   \midi { }

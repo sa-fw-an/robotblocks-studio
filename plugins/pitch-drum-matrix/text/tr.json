@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Perde-davul matrisi",
+  "description": "Her perdenin çalacağı davulu seç, dinle ve blok olarak sakla.",
+  "templates": {
+    "pitch-drum-matrix": "perde-davul matrisi"
+  },
+  "pitch-drum-matrix": {
+    "label": "perde-davul matrisi",
+    "help": "Perde-davul matrisi'ni açmak için tıkla. İçindeki perde blokları onun satırları, davul blokları da sütunlarıdır."
+  },
+  "play": "Çal",
+  "stop": "Durdur",
+  "makeBlocks": "Blok yap",
+  "clear": "Temizle",
+  "pitch": "Perde",
+  "steps": {
+    "makeDrums": "Perde-davul blokları yap"
+  },
+  "drums": {
+    "kick": "kick davulu",
+    "snare": "trampet",
+    "tom": "tom tom",
+    "floor-tom": "floor tom",
+    "bass-drum": "bas davul",
+    "cup-drum": "kupa davulu",
+    "darbuka-drum": "darbuka davulu",
+    "taiko": "taiko",
+    "hi-hat": "hi-hat",
+    "ride-bell": "ride zili",
+    "cow-bell": "inek çanı",
+    "triangle-bell": "üçgen çan",
+    "finger-cymbals": "parmak zilleri",
+    "chime": "çan",
+    "gong": "gong",
+    "clang": "tangırtı",
+    "crash": "crash zili",
+    "bottle": "şişe",
+    "clap": "alkış",
+    "slap": "şaplak",
+    "splash": "şıpırtı",
+    "bubbles": "baloncuklar",
+    "raindrop": "yağmur damlası",
+    "cat": "kedi",
+    "cricket": "cırcır böceği",
+    "dog": "köpek",
+    "duck": "ördek"
+  },
+  "toolDescription": "Notaları ve davulları tek bir ızgarada karıştır",
+  "more": "Diğer işlemler",
+  "emptyStatus": "Bir perdeye davul vermek için bir kareye bas",
+  "pairStatus": "{pitch}, {drum} çalar",
+  "playingStatus": "{pitch} çalıyor",
+  "made": "Perde-davul blokları yapıldı. Geri Al onları kaldırır."
+}

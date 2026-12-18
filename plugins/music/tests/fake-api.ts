@@ -1,3 +1,4 @@
+import { makeApiStandIns } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { makeNoteHearers } from '../note-hearers';
 import type { NoteHearers } from '../note-hearers';
@@ -24,14 +25,6 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-// No project files here: an opener is never asked, and no save file is made, read or opened.
-const NO_FILES: PluginApi['files'] = {
-  addOpener: () => () => undefined,
-  saveFile: () => Promise.reject(new Error('No save file here')),
-  readFile: () => Promise.reject(new Error('No save file here')),
-  openProject: () => Promise.reject(new Error('No save file here')),
-};
-
 type FakeApiSetup = {
   settings?: Record<string, PlainValue>;
   sound?: FakeSound;
@@ -53,8 +46,9 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
   // Cast: music asks this fake only for the sound service and its own note hearers, by their types.
   const findService = (name: string) => (name === 'music.notes' ? hearers : sound) as never;
   const api: PluginApi = {
+    ...makeApiStandIns(),
     services: { provide: () => undefined, get: findService, find: findService },
-    messages: { send: (name) => sent.push(name), on: () => undefined },
+    messages: { send: (name) => sent.push(name), on: () => () => undefined },
     settings: {
       // Cast: a test sets each setting to a value of the type that setting holds.
       read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never,
@@ -74,13 +68,6 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       record: () => undefined,
     },
     time: FAKE_TIME,
-    tools: { open: () => undefined, showBlock: () => undefined },
-    assets: {
-      store: () => Promise.reject(new Error('Music keeps no assets')),
-      read: () => Promise.resolve(undefined),
-    },
-    files: NO_FILES,
-    server: { address: () => null },
   };
   return { api, sound, sent };
 }

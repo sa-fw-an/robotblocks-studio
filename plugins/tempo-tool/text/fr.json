@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Des métronomes pour écouter, changer et taper un tempo, puis le garder en blocs définir le tempo.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Clique pour ouvrir l'outil Tempo. Il montre un métronome pour chaque bloc définir le tempo ou tempo principal à l'intérieur."
+  },
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "makeBlocks": "Créer les blocs",
+  "metronome": "Métronome {number}",
+  "bpm": "Battements par minute",
+  "slower": "Plus lent",
+  "faster": "Plus rapide",
+  "tap": "Taper",
+  "tapAgain": "Tape encore",
+  "toolLine": "Choisis et ressens le battement",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Appuie sur Jouer pour entendre le battement, ou tape-le.",
+    "playing": "Lecture en cours. Change un tempo et entends-le tout de suite.",
+    "made": "Les blocs définir le tempo sont créés. Annuler les retire."
+  },
+  "names": {
+    "largo": "Largo : très lent",
+    "adagio": "Adagio : lent",
+    "andante": "Andante : à l'allure de la marche",
+    "moderato": "Moderato : moyen",
+    "allegro": "Allegro : rapide",
+    "presto": "Presto : très rapide"
+  },
+  "steps": {
+    "makeTempo": "Créer des blocs tempo"
   }
 }

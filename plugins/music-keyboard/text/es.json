@@ -30,5 +30,30 @@
   },
   "steps": {
     "makeNotes": "Crear bloques nota"
+  },
+  "toolDescription": "Toca notas y guárdalas como bloques",
+  "more": "Más acciones",
+  "octave": "Octava {octave}",
+  "playing": "Tocando las notas grabadas",
+  "oneNote": "1 nota grabada",
+  "notes": "{count} notas grabadas",
+  "made": "Bloques nota creados. Deshacer los quita.",
+  "metronome": "Metrónomo",
+  "countIn": "La grabación empieza en {count}",
+  "add": "Añadir",
+  "addNoteAfter": "Añadir una copia de la nota {number} después de ella",
+  "addKey": {
+    "title": "Añadir una tecla",
+    "kind": "Tipo de tecla",
+    "kinds": {
+      "pitch": "Tono",
+      "hertz": "Hercios",
+      "drum": "Tambor"
+    },
+    "pitch": "Tono",
+    "octave": "Octava",
+    "hertz": "Hercios",
+    "drum": "Tambor",
+    "add": "Añadir la tecla"
   }
 }

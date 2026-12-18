@@ -1,7 +1,8 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { HeadlessRender, Project } from '@rbs/plugin-api';
+import { makeFraction, PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { HeadlessRender, PluginApi, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { MusicSettingsService } from '../../music/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ScoreService } from '../services';
@@ -21,7 +22,16 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-// A plugin's tests may not import another plugin, so `music` is an empty stand-in.
+// A plugin's tests may not import another plugin, so `music` is a stand-in giving only the starting music.
+const MUSIC_SETTINGS: MusicSettingsService = {
+  startingMusic: () => ({
+    tempo: 90,
+    meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
+    key: { tonic: 'C', mode: 'major' },
+    a4: 440,
+  }),
+};
+
 const musicStandIn = {
   info: {
     name: 'music',
@@ -31,15 +41,25 @@ const musicStandIn = {
     description: '',
     needs: [],
   },
+  load: () =>
+    Promise.resolve({
+      start(api: PluginApi) {
+        api.services.provide('music.settings', MUSIC_SETTINGS);
+      },
+    }),
+};
+
+const logicStandIn = {
+  info: { ...musicStandIn.info, name: 'logic' },
   load: () => Promise.resolve({}),
 };
 
 function startWithOnlyItsNeeds() {
   return startPlugins({
-    catalog: [musicStandIn, { info, load: () => Promise.resolve(contents) }],
-    chosen: ['music', info.name],
+    catalog: [musicStandIn, logicStandIn, { info, load: () => Promise.resolve(contents) }],
+    chosen: ['music', 'logic', info.name],
     // The score words the pitches it rounds; here a text key stands for its words.
-    base: { ...makeBaseStandIns(), findText: (key: string) => key },
+    base: { ...makeBaseStandIns(), findText: (key: string) => key, notify: () => undefined },
     reportError: (error) => {
       throw error;
     },
@@ -58,12 +78,9 @@ test('the plugin loads and starts with only its needs, and its score service rea
   const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
 
   expect(kernel.turnedOff).toEqual([]);
-  expect(score.read(EMPTY_PROJECT, EMPTY_RENDER)).toEqual({
-    title: 'Quiet',
-    tempo: 90,
-    parts: [],
-    rounded: [],
-  });
+  // A render with no notes is nothing to save, so no score.
+  const render = () => Promise.resolve(EMPTY_RENDER);
+  expect(await score.read(EMPTY_PROJECT, { render })).toBeUndefined();
 });
 
 test('stopping the plugin leaves nothing behind', async () => {

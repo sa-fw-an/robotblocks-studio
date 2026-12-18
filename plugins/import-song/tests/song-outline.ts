@@ -1,6 +1,5 @@
 import { readFraction } from '@rbs/plugin-api';
-import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
-import type { NewBlock } from '../../tools/services';
+import type { Fraction, NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { ImportedNote, ImportedPart, ImportedSong } from '../services';
 import { songStacks } from '../song-stacks';
 

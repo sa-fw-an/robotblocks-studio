@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG ixracı",
+  "description": "Səhnədəki rəsmi SVG faylı kimi saxlayır: xətlər, doldurmalar və sözlər istənilən ölçüdə kəskin qalan fiqurlar kimi.",
+  "label": "Səhnədəki rəsm (SVG)",
+  "labelNow": "Səhnədəki indiki rəsm (SVG)",
+  "save-svg": {
+    "label": "SVG kimi saxla",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Səhnənin rəsmini indiki halı ilə SVG faylı kimi saxlayır."
+  },
+  "no-background": {
+    "label": "fonsuz",
+    "help": "Bu işləmənin saxladığı SVG fayllarına fonu qoymur, beləcə rəsm şəffaf fonda qalır."
+  }
+}

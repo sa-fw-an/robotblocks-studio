@@ -1,0 +1,219 @@
+/* The slides' pictures of the window's big parts: the toolbar, the picker, Home, the rail and side panel, a tool
+   window and Ask. Colours come only from theme variables. */
+
+/* A big title above a picture, like Home's and the picker's. */
+.tour-picture-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: var(--rbs-weight-strong);
+  text-align: center;
+}
+
+.tour-toolbar {
+  zoom: 0.75;
+  gap: 1.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+/* The picture has room for the whole name, so it isn't cut with "…". */
+.tour-toolbar :is(.rbs-toolbar-start, .rbs-toolbar-brand, .rbs-title) {
+  flex: none;
+  min-width: auto;
+}
+
+/* Small enough that the title and all seven items fit the picture. */
+.tour-project-title {
+  zoom: 0.5;
+  width: 23rem;
+}
+
+.tour-project-menu {
+  position: static;
+  margin-block-start: 0.5rem;
+}
+
+/* The picker's cards in one row, smaller than on the picker. */
+.tour-picker {
+  zoom: 0.7;
+}
+
+.tour-picker .rbs-picker-cards {
+  grid-template-columns: repeat(4, 9rem);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.tour-picker .rbs-picker-picture {
+  display: grid;
+  place-items: center;
+  color: var(--ui-muted);
+}
+
+.tour-picker .rbs-picker-picture .rbs-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.tour-home {
+  zoom: 0.55;
+  width: 46rem;
+  padding: 0;
+}
+
+.tour-home .rbs-home-continue {
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+}
+
+.tour-home .rbs-home-continue-button {
+  margin-block-start: 0.25rem;
+}
+
+.tour-planet-lessons .rbs-home-tiles {
+  grid-template-columns: repeat(2, 14rem);
+  margin: 0;
+}
+
+.tour-home .rbs-home-tiles {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* The rail and the side panel, cut off where the window's edge would go on. */
+.tour-rail {
+  align-self: stretch;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.tour-panel {
+  align-self: stretch;
+  width: 12rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.tour-window-edge {
+  zoom: 0.8;
+  gap: 0.75rem;
+}
+
+.tour-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding-inline: 0.75rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.tour-palette-row .rbs-family-shape {
+  width: 1.75rem;
+}
+
+.tour-panel-blocks {
+  padding: 0.25rem 1.5rem 0.75rem;
+}
+
+/* A tool window, its recipe drawn with the Plugin API's own action bar, status line and chips. */
+.tour-window {
+  flex: none;
+  width: 24rem;
+  box-shadow: var(--rbs-shadow);
+}
+
+.tour-window-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+/* Where the tool's own work goes: a quiet empty area. */
+.tour-tool-work {
+  height: 4.5rem;
+  border: 1px dashed var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+}
+
+.tour-tools-list {
+  flex: none;
+  width: 16rem;
+}
+
+.tour-tools-list .rbs-tools-group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-ask {
+  zoom: 0.8;
+}
+
+.tour-tray {
+  position: static;
+  align-self: flex-end;
+}
+
+.tour-tray-thumbnail {
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+
+.tour-list {
+  flex: none;
+  width: 11rem;
+}
+
+.tour-setting-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tour-key {
+  display: grid;
+  place-items: center;
+  min-width: 4rem;
+  height: 3.25rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--ui-border);
+  border-block-end-width: 3px;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  font-family: var(--rbs-font);
+  font-size: 1.125rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* On a phone the slide is narrow but tall, so wide pictures stack. */
+@media (max-width: 599px) {
+  .tour-home .rbs-home-tiles {
+    grid-template-columns: repeat(2, 9rem);
+  }
+
+  /* One card a row, its picture beside its name, as the picker itself shows them on a phone. */
+  .tour-picker .rbs-picker-cards {
+    grid-template-columns: 16rem;
+  }
+
+  .tour-planet-lessons .rbs-home-tiles {
+    grid-template-columns: 14rem;
+  }
+
+  .tour-home {
+    width: 24rem;
+  }
+
+  .tour-toolbar {
+    zoom: 0.58;
+  }
+
+  .tour-home .rbs-home-continue {
+    grid-template-columns: 1fr;
+  }
+}

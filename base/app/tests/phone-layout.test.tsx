@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, renderHook, screen, within } from '@testing-li
 import { afterEach, expect, test, vi } from 'vitest';
 import { usePhoneView } from '../src/window/use-phone-view';
 import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
 import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
@@ -25,17 +26,26 @@ function windowRoot(): HTMLElement {
   return root;
 }
 
+const NET_TOOL = {
+  name: 'net',
+  title: 'sea.net',
+  icon: 'grid',
+  view: () => null,
+  minWidth: 200,
+  minHeight: 120,
+};
+
 function bottomBar(): HTMLElement {
   return screen.getByRole('navigation', { name: 'Views' });
 }
 
-test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage and Panels tabs', async () => {
+test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage and Tools tabs', async () => {
   fakePhoneScreen();
 
   await showWindow();
 
   const tabs = within(bottomBar()).getAllByRole('tab');
-  expect(tabs.map((tab) => tab.textContent)).toEqual(['Blocks', 'Stage', 'Panels']);
+  expect(tabs.map((tab) => tab.textContent)).toEqual(['Blocks', 'Stage', 'Tools']);
   expect(within(bottomBar()).getByRole('button', { name: 'Palettes' })).toBeTruthy();
   expect(screen.queryByText('Works best on a bigger screen')).toBeNull();
 });
@@ -53,7 +63,7 @@ test('a tab shows its own area, one at a time', async () => {
 test('the Palettes button opens the drawer over the blocks', async () => {
   fakePhoneScreen();
   await showWindow();
-  fireEvent.click(screen.getByRole('tab', { name: 'Panels' }));
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Palettes' }));
 
@@ -78,32 +88,68 @@ test('the palette drawer slides away as soon as a drag starts', () => {
   expect(result.current.isPaletteOpen).toBe(false);
 });
 
-test('on a phone the status items show in the Panels tab, not in a second bottom bar', async () => {
-  fakePhoneScreen();
+test('the palette drawer slides away once a tap has added blocks, so they show', () => {
+  const { result } = renderHook(() => usePhoneView(false));
+  act(() => {
+    result.current.togglePalettes();
+  });
 
-  await showWindow();
+  act(() => {
+    result.current.closePalettes();
+  });
 
-  const panels = screen.getByRole('complementary', { name: 'Panels' });
-  expect(within(panels).getByRole('contentinfo', { name: 'Status' })).toBeTruthy();
+  expect(result.current.isPaletteOpen).toBe(false);
 });
 
-test('on a phone "Show me" in the Panels tab switches to the Blocks tab', async () => {
+test('on a phone the status items show in the Tools tab, not in a second bottom bar', async () => {
+  fakePhoneScreen();
+
+  await showWindow();
+
+  const tools = screen.getByRole('complementary', { name: 'Tools' });
+  expect(within(tools).getByRole('contentinfo', { name: 'Status' })).toBeTruthy();
+});
+
+test('on a phone the Tools tab lists the tools, and picking one opens it', async () => {
+  fakePhoneScreen();
+  await showWindow({ contents: { ...SEA_WITH_PIECES, tools: [NET_TOOL] } });
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
+
+  const tools = screen.getByRole('complementary', { name: 'Tools' });
+  fireEvent.click(within(tools).getByRole('button', { name: 'Net' }));
+
+  expect(screen.getByRole('dialog', { name: 'Net' })).toBeTruthy();
+});
+
+test('on a phone with no tools, the Tools tab offers to turn some on in Settings › Plugins', async () => {
   fakePhoneScreen();
   await showWindow();
-  fireEvent.click(screen.getByRole('tab', { name: 'Panels' }));
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
+
+  const tools = screen.getByRole('complementary', { name: 'Tools' });
+  fireEvent.click(within(tools).getByRole('button', { name: 'Turn on tools' }));
+
+  const settings = screen.getByRole('dialog', { name: 'Settings' });
+  expect(within(settings).getByRole('heading', { name: 'Plugins', level: 3 })).toBeTruthy();
+});
+
+test('on a phone "Show me" in the Tools tab switches to the Blocks tab', async () => {
+  fakePhoneScreen();
+  await showWindow();
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Problem in swim — Show me' }));
 
   expect(windowRoot().dataset.phoneView).toBe('blocks');
 });
 
-test('on a phone the stage fills its tab: it has no hide button and is remembered for phones', async () => {
+test('on a phone the stage fills its tab: it has no minimize button and is remembered for phones', async () => {
   fakePhoneScreen();
   const shown = await showWindow();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
 
-  expect(screen.queryByRole('button', { name: 'Hide the stage' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Minimize the stage' })).toBeNull();
   expect(shown.written.findLast(([name]) => name === 'app.stageCard.phone')?.[1]).toEqual({
     mode: 'full',
   });

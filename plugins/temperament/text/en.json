@@ -50,9 +50,12 @@
     "removeStep": "Remove a step from the custom temperament",
     "divideEqually": "Divide the custom temperament into equal steps",
     "changeOctave": "Change the octave of the custom temperament",
-    "loadScala": "Load a .scl file into the custom temperament"
+    "loadScala": "Load a .scl file into the custom temperament",
+    "stackRatio": "Stack a ratio in the custom temperament",
+    "newTemperament": "Make a new temperament",
+    "renameTemperament": "Rename a temperament",
+    "applyPreview": "Apply the changes heard first"
   },
-  "loadScala": "Load a .scl file",
   "saveScala": "Save as .scl file",
   "equalDivision": "Equal divisions",
   "fromStep": "From step",
@@ -67,6 +70,39 @@
     "wrongCount": "That .scl file says it has {expected} pitches, but it has {found}.",
     "badPitch": "That .scl file has a line that is not a pitch: “{line}”. A pitch is cents like 701.955, or a ratio like 3/2.",
     "notRising": "The pitches in that .scl file must each be higher than the one before.",
-    "unreadable": "That file could not be read."
+    "unreadable": "That file could not be read.",
+    "badJson": "That .json file can’t be read: it needs a count of pitches and their ratios, from 1 up to the octave.",
+    "wrongType": "Pick a .scl or .json file."
+  },
+  "toolDescription": "Change how notes are tuned",
+  "more": "More actions",
+  "customHeading": "Change the custom temperament",
+  "status": "{temperament}: {count} steps from {base}, {hertz} Hz",
+  "made": "Made the set temperament block. Undo takes it back.",
+  "importFile": "Import a .scl or .json file",
+  "saveJson": "Save as .json file",
+  "moveStep": "Cents of step {number} on the circle",
+  "stackRatio": "Ratio repeated",
+  "ratio": "Ratio",
+  "times": "Times",
+  "stack": "Repeat",
+  "cancel": "Cancel",
+  "temperamentName": "Name",
+  "nameRefused": "That name can’t be used: pick one that isn’t empty, isn’t taken, and isn’t one of the built-in temperaments.",
+  "namedHeading": "Change {name}",
+  "newTemperament": {
+    "action": "New temperament…",
+    "title": "New temperament",
+    "confirm": "Make"
+  },
+  "renameTemperament": {
+    "action": "Rename…",
+    "title": "Rename temperament",
+    "confirm": "Rename"
+  },
+  "preview": {
+    "switch": "Hear changes before applying",
+    "notApplied": "Not applied yet",
+    "apply": "Apply"
   }
 }

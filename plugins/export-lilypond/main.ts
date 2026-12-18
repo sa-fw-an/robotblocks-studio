@@ -1,21 +1,28 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { ScoreService } from '../score/services';
+import saveLilypondBlock from './blocks/save-lilypond';
+import { lilypondFileName, lilypondSettings, readLilypondOptions } from './lilypond-settings';
 import { writeLilypond } from './write-lilypond';
 
-// A program with `forever` is cut here. A text file stays small, so it may be as long as a MIDI file may.
-const LONGEST_SECONDS = 600;
-
 export default definePlugin({
+  blocks: [saveLilypondBlock],
+  settings: lilypondSettings,
   exporters: [
     {
       name: 'lilypond',
       label: 'export-lilypond.label',
       extension: 'ly',
       mimeType: 'text/x-lilypond',
+      fileName: (project, ctx) => lilypondFileName(ctx.api.settings, project),
       async run(project, ctx) {
-        const render = await ctx.render({ maxTime: LONGEST_SECONDS });
         const scoreService = ctx.api.services.get<ScoreService>('score');
-        return writeLilypond(scoreService.read(project, render), scoreService.meterNumbers);
+        const score = await scoreService.read(project, ctx);
+        if (score === undefined) return undefined;
+        return writeLilypond(
+          score,
+          scoreService.meterNumbers,
+          readLilypondOptions(ctx.api.settings),
+        );
       },
     },
   ],

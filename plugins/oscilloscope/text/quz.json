@@ -1,5 +1,18 @@
 {
+  "title": "Osciloscopio",
+  "description": "Sapa tortugapa t’uqyayninpa rikchayninta kunan rikuy, kuyuq unu qhaqakuna hina.",
   "oscilloscope": {
-    "label": "osciloscopio nisqawan"
-  }
+    "label": "osciloscopio",
+    "help": "Ñit’iy Osciloscopiota kicharinaykipaq: sapa tortugapa t’uqyayninpa rikchaynin kunan."
+  },
+  "zoomIn": "Zoom In nisqa",
+  "zoomOut": "Zoom Out nisqa",
+  "pause": "sayay",
+  "wave": "{thread} tortugapa t’uqyayninpa qhaqan kunan",
+  "noSound": "Proyectota waqachiy, t’uqyayta ruraq sapa tortugapaq qhaqata rikunaykipaq.",
+  "toolLine": "T’uqyay qhaqata rikuy waqashaqtin",
+  "play": "waqachiy",
+  "zoomShown": "{zoom}×",
+  "turtles": "T’uqyaq tortugakuna: {count}",
+  "noStart": "Manaraqmi imapas waqachiypi qallarinchu. Huk qallari bloqueta yapay, chaymanta waqachiyta ñit’iy."
 }

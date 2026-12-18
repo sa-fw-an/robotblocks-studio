@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML 匯出",
+  "description": "把專案演奏的音樂存成 MusicXML，MuseScore 這類記譜程式會把它打開成樂譜。",
+  "label": "MusicXML 樂譜",
+  "save-musicxml": {
+    "label": "儲存為 MusicXML",
+    "slots": {
+      "file": "檔案"
+    },
+    "help": "把這次執行到目前為止演奏的音樂儲存為 MusicXML 檔案。"
+  }
+}

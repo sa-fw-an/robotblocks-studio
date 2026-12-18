@@ -1,48 +1,130 @@
 {
+  "title": "Timbre",
+  "description": "Crée ton propre instrument à partir d'un synthé, d'une enveloppe et de filtres, puis joue-le avec définir l'instrument.",
   "timbre": {
     "label": "timbre",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Clique pour ouvrir l'outil Timbre. Les blocs à l'intérieur créent un instrument avec ce nom, pour définir l'instrument."
   },
   "oscillator": {
+    "label": "oscillateur",
     "slots": {
       "type": "type",
       "partials": "partiels"
+    },
+    "help": "Dans un bloc timbre : l'instrument est un synthé simple avec cette onde et ses premiers partiels.",
+    "options": {
+      "sine": "sinusoïde",
+      "square": "carré",
+      "triangle": "triangle",
+      "sawtooth": "dent de scie"
     }
   },
   "am-synth": {
     "label": "synthé AM",
     "slots": {
       "harmonicity": "harmonicité"
-    }
+    },
+    "help": "Dans un bloc timbre : l'instrument est un modulateur d'amplitude, une onde qui change le volume d'une autre."
   },
   "fm-synth": {
     "label": "synthé FM",
     "slots": {
       "modulation": "indice de modulation"
-    }
+    },
+    "help": "Dans un bloc timbre : l'instrument est un modulateur de fréquence, une onde qui change la hauteur d'une autre."
   },
   "duo-synth": {
     "label": "synthé duo",
     "slots": {
-      "rate": "taux de vibrato",
+      "rate": "vitesse du vibrato",
       "intensity": "intensité du vibrato"
-    }
+    },
+    "help": "Dans un bloc timbre : l'instrument est fait de deux voix ensemble, avec ce vibrato."
   },
   "envelope": {
+    "label": "enveloppe",
     "slots": {
       "attack": "attaque",
       "decay": "décroissance",
-      "sustain": "soutien",
+      "sustain": "maintien",
       "release": "relâchement"
-    }
+    },
+    "help": "Dans un bloc timbre : comment chaque note monte, descend jusqu'à son niveau de soutien, puis s'éteint, de 0 à 100."
   },
   "filter": {
+    "label": "filtre",
     "slots": {
       "type": "type",
-      "rolloff": "décroissance",
+      "rolloff": "pente",
       "frequency": "fréquence"
+    },
+    "help": "Dans un bloc timbre : chaque note passe par ce filtre, qui enlève une partie de son son.",
+    "options": {
+      "highpass": "passe-haut",
+      "lowpass": "passe-bas",
+      "bandpass": "passe-bande",
+      "highshelf": "plateau haut",
+      "lowshelf": "plateau bas",
+      "notch": "coupe-bande",
+      "allpass": "passe-tout",
+      "peaking": "en cloche"
     }
+  },
+  "partial": {
+    "label": "partiel",
+    "slots": {
+      "weight": "poids"
+    },
+    "help": "Dans un bloc timbre : le volume de l'harmonique suivante, de 0 à 1. Le premier partiel est la note elle-même."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Façonne le son de ton propre instrument",
+    "useIt": "Joue-le avec définir l'instrument {name}.",
+    "play": "Jouer",
+    "synth": "Synthé",
+    "kinds": {
+      "oscillator": "Oscillateur",
+      "am": "Synthé AM",
+      "fm": "Synthé FM",
+      "duo": "Synthé duo"
+    },
+    "envelope": "Enveloppe",
+    "effects": "Effets",
+    "pickEffect": "Choisis un effet pour l'ajouter au timbre.",
+    "effectKinds": {
+      "tremolo": "Trémolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Distorsion"
+    },
+    "effectSettings": {
+      "rate": "taux",
+      "depth": "profondeur",
+      "intensity": "intensité",
+      "delay": "délai (ms)",
+      "octaves": "octaves",
+      "base": "fréquence de base",
+      "amount": "quantité de distorsion"
+    },
+    "filters": "Filtres",
+    "addFilter": "Ajouter un filtre",
+    "partials": "Partiels",
+    "addPartial": "Ajouter un partiel",
+    "remove": "Enlever",
+    "noTimbre": "Ce projet n'a pas encore de bloc timbre.",
+    "addTimbre": "Ajouter un bloc timbre",
+    "made": "Bloc timbre créé. Annuler le retire."
+  },
+  "edits": {
+    "addTimbre": "Ajouter un bloc timbre",
+    "change": "Changer le timbre",
+    "chooseSynth": "Choisir le synthé du timbre",
+    "add": "Ajouter au timbre",
+    "remove": "Enlever du timbre"
   }
 }

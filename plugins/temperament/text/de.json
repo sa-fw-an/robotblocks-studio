@@ -1,5 +1,108 @@
 {
+  "title": "Temperament",
+  "description": "Sieh und hör jede Stufe eines Stimmungssystems mit ihrem Verhältnis und ihren Cent, und behalte es als Block Setze Temperament.",
+  "templates": {
+    "temperament": "Temperament"
+  },
   "temperament": {
-    "label": "Temperament"
+    "label": "Temperament",
+    "help": "Klicke, um das Werkzeug Temperament zu öffnen. Leg einen Block Setze Temperament hinein, um mit seiner Stimmung zu beginnen."
+  },
+  "tuning": "Temperament",
+  "base": "Grundton",
+  "playAll": "Alle spielen",
+  "stop": "Anhalten",
+  "makeBlocks": "Blöcke machen",
+  "editAsCustom": "Als eigenes bearbeiten",
+  "addStep": "Stufe hinzufügen",
+  "removeStep": "Stufe entfernen",
+  "ratioOf": "Verhältnis von Stufe {number}",
+  "centsOf": "Cent von Stufe {number}",
+  "refused": "Das passt nicht: Jede Stufe muss höher sein als die davor und tiefer als die Oktave, bei der sich das Temperament wiederholt.",
+  "circle": "Jede Stufe des Temperaments auf einem Kreis aus gleichen Halbtönen",
+  "playStep": "Stufe {number} spielen",
+  "table": {
+    "step": "Stufe",
+    "ratio": "Verhältnis",
+    "cents": "Cent",
+    "hertz": "Hertz",
+    "nearest": "Nächster gleichstufiger Halbton, Abweichung in Cent"
+  },
+  "temperaments": {
+    "equal": "gleichstufig (12 Stufen)",
+    "just": "reine Stimmung",
+    "pythagorean": "pythagoreisch",
+    "meantone": "mitteltönig (Viertelkomma, 12 Stufen)",
+    "equal-5": "gleichstufig (5 Stufen)",
+    "equal-7": "gleichstufig (7 Stufen)",
+    "equal-17": "gleichstufig (17 Stufen)",
+    "equal-19": "gleichstufig (19 Stufen)",
+    "equal-31": "gleichstufig (31 Stufen)",
+    "meantone-third": "mitteltönig (1/3 Komma, 19 Stufen)",
+    "meantone-quarter": "mitteltönig (1/4 Komma, 21 Stufen)",
+    "custom": "eigenes"
+  },
+  "steps": {
+    "makeTemperament": "Einen Temperament-Block machen",
+    "copyToCustom": "Ins eigene Temperament kopieren",
+    "changeStep": "Eine Stufe des eigenen Temperaments ändern",
+    "addStep": "Dem eigenen Temperament eine Stufe hinzufügen",
+    "removeStep": "Eine Stufe aus dem eigenen Temperament entfernen",
+    "divideEqually": "Das eigene Temperament in gleiche Stufen teilen",
+    "changeOctave": "Die Oktave des eigenen Temperaments ändern",
+    "loadScala": "Eine .scl-Datei ins eigene Temperament laden",
+    "stackRatio": "Ein Verhältnis im eigenen Temperament stapeln",
+    "newTemperament": "Ein neues Temperament erstellen",
+    "renameTemperament": "Ein Temperament umbenennen",
+    "applyPreview": "Die zuerst angehörten Änderungen übernehmen"
+  },
+  "saveScala": "Als .scl-Datei speichern",
+  "equalDivision": "Gleiche Teilung",
+  "fromStep": "Von Stufe",
+  "toStep": "bis Stufe",
+  "divisions": "Teile",
+  "divide": "Teilen",
+  "octaveSpace": "Oktavraum",
+  "changeOctave": "Oktave ändern",
+  "scalaProblems": {
+    "empty": "Diese .scl-Datei ist leer: Sie hat keine Beschreibung und keine Anzahl von Tonhöhen.",
+    "badCount": "Diese .scl-Datei hat nach ihrer Beschreibung keine Anzahl von Tonhöhen zwischen 1 und 500.",
+    "wrongCount": "Diese .scl-Datei sagt, sie hat {expected} Tonhöhen, aber sie hat {found}.",
+    "badPitch": "Diese .scl-Datei hat eine Zeile, die keine Tonhöhe ist: „{line}“. Eine Tonhöhe ist ein Cent-Wert wie 701.955 oder ein Verhältnis wie 3/2.",
+    "notRising": "Jede Tonhöhe in dieser .scl-Datei muss höher sein als die davor.",
+    "unreadable": "Diese Datei konnte nicht gelesen werden.",
+    "badJson": "Diese .json-Datei kann nicht gelesen werden: Sie braucht eine Anzahl von Tonhöhen und ihre Verhältnisse, von 1 bis zur Oktave.",
+    "wrongType": "Wähle eine .scl- oder .json-Datei."
+  },
+  "toolDescription": "Ändere, wie Noten gestimmt sind",
+  "more": "Mehr Aktionen",
+  "customHeading": "Das eigene Temperament ändern",
+  "status": "{temperament}: {count} Stufen ab {base}, {hertz} Hz",
+  "made": "Der Temperament-Block ist gemacht. Rückgängig nimmt ihn zurück.",
+  "importFile": "Eine .scl- oder .json-Datei importieren",
+  "saveJson": "Als .json-Datei speichern",
+  "moveStep": "Cent von Stufe {number} auf dem Kreis",
+  "stackRatio": "Wiederholtes Verhältnis",
+  "ratio": "Verhältnis",
+  "times": "Mal",
+  "stack": "Wiederholen",
+  "cancel": "Abbrechen",
+  "temperamentName": "Name",
+  "nameRefused": "Diesen Namen kannst du nicht nehmen: Wähle einen, der nicht leer ist, noch nicht vergeben ist und keines der eingebauten Temperamente ist.",
+  "namedHeading": "{name} ändern",
+  "newTemperament": {
+    "action": "Neues Temperament…",
+    "title": "Neues Temperament",
+    "confirm": "Erstellen"
+  },
+  "renameTemperament": {
+    "action": "Umbenennen…",
+    "title": "Temperament umbenennen",
+    "confirm": "Umbenennen"
+  },
+  "preview": {
+    "switch": "Änderungen vor dem Übernehmen anhören",
+    "notApplied": "Noch nicht übernommen",
+    "apply": "Übernehmen"
   }
 }

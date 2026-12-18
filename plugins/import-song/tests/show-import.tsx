@@ -1,9 +1,16 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { makeFraction, PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
-import type { NewBlock, ToolsService } from '../../tools/services';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
+import type { ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ImportedPart, ImportSongService, SongsRead } from '../services';
@@ -66,20 +73,14 @@ function fakeTools(record: ToolRecord): ToolsService {
       record.added.push(stacks.map((stack) => [...stack]));
       return step(label);
     },
-    addActionStep: (_project, _word, _blocks, label) => step(label),
+    addActionStep: (_project, _action, label) => step(label),
   };
 }
 
 function fakeWindow(record: ToolRecord): ToolWindow {
   return {
-    openedFrom: undefined,
-    mode: 'floating',
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
+    ...makeToolWindowStandIn(),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
 }
 
@@ -109,7 +110,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
-  base.openTool = (name) => record.openedTools.push(name);
+  base.tools.open = (name) => record.openedTools.push(name);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -130,6 +131,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
       }),
       standIn('drums'),
       standIn('logic'),
+      standIn('score'),
       standIn('fake-reader', fakeReader(songs), [info.name]),
     ],
     chosen: [info.name, 'fake-reader'],

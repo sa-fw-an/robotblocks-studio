@@ -25,20 +25,20 @@ const CENTS_PER_SEMITONE = 100;
 const MARGIN_KEYS = 1;
 
 // A pitch that is no name or hertz, which music never sends, is left off.
-function rollBars(note: LiveNote): RollBar[] {
+function rollBars(note: LiveNote, a4: number): RollBar[] {
   return note.pitches.flatMap(({ text, block, hz, isHeld }): RollBar[] => {
     const pitch = readPitch(text);
     if (pitch === undefined) return [];
-    const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz);
+    const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz, a4);
     const nearestKey = Math.round(semitones);
     const centsFromKey = Math.round((semitones - nearestKey) * CENTS_PER_SEMITONE);
     return [{ note, text, block, isHeld, semitones, nearestKey, centsFromKey }];
   });
 }
 
-/** Lays out the pitches of a thread's notes as piano-roll bars, each at its true height: from the hertz it sounds at, or else from its name. Undefined when no note has a pitch. */
-export function planPianoRoll(notes: readonly LiveNote[]): PianoRollPlan | undefined {
-  const bars = notes.flatMap(rollBars);
+/** Lays out the pitches of a thread's notes as piano-roll bars, each at its true height: from the hertz it sounds at, against the project's `a4`, or else from its name. Undefined when no note has a pitch. */
+export function planPianoRoll(notes: readonly LiveNote[], a4: number): PianoRollPlan | undefined {
+  const bars = notes.flatMap((note) => rollBars(note, a4));
   if (bars.length === 0) return undefined;
   const heights = bars.map(({ semitones }) => semitones);
   return {

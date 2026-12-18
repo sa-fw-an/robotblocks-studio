@@ -4,7 +4,7 @@ import type { StageContext, StageFrame } from './paint-drawing';
 import { paintSpritesOnTop } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
 import type { StageColor } from './services';
-import { dressedSprites } from './stage-picture';
+import { dressedSprites, spriteImages } from './stage-picture';
 import type { StagePicture } from './stage-picture';
 
 /** What the painter paints from, and the three canvases it paints on: the backdrop, the drawing over it, and sprites on top. */
@@ -25,6 +25,8 @@ export type StagePainter = {
   resize(width: number, height: number): void;
   /** Paints the picture as it shows at this run time. Gives back true while an animated GIF or a sprite effect shows, so the caller paints again on the next screen frame. */
   paint(runTime: number): boolean;
+  /** Paints the backdrop again, as when the theme changes the default background, and leaves the drawing as it is. */
+  repaintBackdrop(): void;
   /** True when an animated GIF or a sprite effect is on the stage: only then does the picture depend on the run time. */
   isAnimated(): boolean;
 };
@@ -99,10 +101,12 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
       paint(lastRunTime);
     },
     paint,
+    repaintBackdrop() {
+      painted.backdropCount = undefined;
+      paint(lastRunTime);
+    },
     isAnimated: () =>
       picture.effects.size > 0 ||
-      dressedSprites(picture).some(
-        ({ sprite }) => parts.findImage(sprite.image)?.animation !== undefined,
-      ),
+      [...spriteImages(picture)].some((image) => parts.findImage(image)?.animation !== undefined),
   };
 }

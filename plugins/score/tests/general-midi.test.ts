@@ -1,0 +1,115 @@
+import { expect, test } from 'vitest';
+import { drumOf, drumOfKeyAt, instrumentOf, midiDrumKey, programOf } from '../general-midi';
+
+// Every instrument with a General MIDI program of its own.
+const INSTRUMENTS_WITH_A_PROGRAM = [
+  'piano',
+  'celeste',
+  'vibraphone',
+  'xylophone',
+  'dulcimer',
+  'harmonium',
+  'guitar',
+  'acoustic-guitar',
+  'electric-guitar',
+  'bass',
+  'violin',
+  'viola',
+  'cello',
+  'double-bass',
+  'koto',
+  'trumpet',
+  'trombone',
+  'tuba',
+  'saxophone',
+  'oboe',
+  'bassoon',
+  'clarinet',
+  'flute',
+  'square',
+  'triangle',
+  'sine',
+  'electronic-synth',
+  'fm',
+  'sitar',
+  'banjo',
+].map((name) => `sound.${name}`);
+
+// Every drum with a General MIDI drum key of its own.
+const DRUMS_WITH_A_KEY = [
+  'bass-drum',
+  'kick',
+  'snare',
+  'hard-snare',
+  'clap',
+  'floor-tom',
+  'low-tom',
+  'mid-tom',
+  'high-tom',
+  'hi-hat',
+  'pedal-hi-hat',
+  'open-hi-hat',
+  'crash',
+  'ride-bell',
+  'finger-cymbals',
+  'splash',
+  'cow-bell',
+  'slap',
+  'cup-drum',
+  'darbuka-drum',
+  'chime',
+  'triangle-bell',
+  'raindrop',
+].map((name) => `drums.${name}`);
+
+test.each(INSTRUMENTS_WITH_A_PROGRAM)(
+  '%s, written to a MIDI file, reads back as itself',
+  (instrument) => {
+    expect(instrumentOf(programOf(instrument))).toBe(instrument);
+  },
+);
+
+test.each(DRUMS_WITH_A_KEY)('%s, written to a MIDI file, reads back as itself', (drum) => {
+  expect(drumOf(midiDrumKey(drum))).toBe(drum);
+});
+
+test('instruments write the General MIDI program of the same name, counted from 0', () => {
+  const programs = ['sound.piano', 'sound.violin', 'sound.flute', 'sound.square', 'sound.sawtooth'];
+
+  expect(programs.map(programOf)).toEqual([0, 40, 73, 80, 81]);
+});
+
+test('drums write the General MIDI drum key of the same name, like the slap as Slap, not Electric Snare', () => {
+  const drums = ['drums.snare', 'drums.hard-snare', 'drums.slap', 'drums.cup-drum', 'drums.taiko'];
+
+  expect(drums.map(midiDrumKey)).toEqual([38, 40, 28, 60, 41]);
+});
+
+test('the sawtooth writes 81, the sawtooth lead, and reads back as the default electronic synth', () => {
+  expect(programOf('sound.sawtooth')).toBe(81);
+  expect(instrumentOf(81)).toBe('sound.electronic-synth');
+});
+
+test('an instrument with no program of its own writes its nearest and reads back as that one', () => {
+  expect(programOf('sound.mandolin')).toBe(25);
+  expect(instrumentOf(25)).toBe('sound.acoustic-guitar');
+});
+
+test('every one of the 128 programs plays one of our instruments', () => {
+  const programs = Array.from({ length: 128 }, (_unused, program) => instrumentOf(program));
+
+  expect(programs.every((instrument) => instrument.startsWith('sound.'))).toBe(true);
+  expect(instrumentOf(19)).toBe('sound.harmonium');
+});
+
+test('a drum key no drum has plays as the kick, and an unknown drum writes the kick', () => {
+  expect(drumOf(100)).toBe('drums.kick');
+  expect(midiDrumKey('drums.unknown')).toBe(36);
+});
+
+test('in a notation file the drum at the place wins when the key is one of its keys', () => {
+  expect(drumOfKeyAt(41, 'drums.tom')).toBe('drums.tom');
+  expect(drumOfKeyAt(55, 'drums.clang')).toBe('drums.clang');
+  expect(drumOfKeyAt(38, 'drums.tom')).toBe('drums.snare');
+  expect([41, 55].map(drumOf)).toEqual(['drums.floor-tom', 'drums.splash']);
+});

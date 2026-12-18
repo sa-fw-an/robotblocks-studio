@@ -1,0 +1,29 @@
+{
+  "title": "Introdução",
+  "description": "Um filme curto que passa na primeira vez que o app abre: um mundo quieto acorda enquanto os blocos se encaixam.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Encaixe. Toque. Crie.",
+  "chapterLine": "Capítulo 1 · Crie algo",
+  "captions": {
+    "quiet": "Era uma vez um mundo em silêncio.",
+    "firstBlock": "Então alguém encaixou o primeiro bloco.",
+    "townWakes": "Cada bloco fez um som, e a cidade acordou.",
+    "turtleDraws": "A tartaruga acordou e começou a desenhar.",
+    "yourTurn": "Agora é a sua vez."
+  },
+  "blocks": {
+    "start": "iniciar",
+    "noteC": "nota C",
+    "noteE": "nota E",
+    "drum": "bateria",
+    "noteG": "nota G",
+    "penDown": "baixar caneta"
+  },
+  "soundOff": "Som desligado",
+  "soundOn": "Som ligado",
+  "continue": "Continuar"
+}

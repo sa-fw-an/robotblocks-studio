@@ -1,5 +1,53 @@
 {
+  "title": "Taki muyuchik ruwaq",
+  "description": "Tankar tupunakuna, taki muyuchikkunaman t’aqasqayki, chaymanta tankar taki muyuchik bloquekuna hina waqaychasqayki.",
+  "templates": {
+    "rhythm-maker": "taki muyuchik ruwaq"
+  },
   "rhythm-maker": {
-    "label": "kunka ruray"
-  }
+    "label": "taki muyuchik ruwaq",
+    "help": "Ñit’iy Taki muyuchik ruwaqta kicharinaykipaq. Ukhunpi sapa tankar churay utaq rawkana churay bloqueqa huk tupunata ruran, ukhunpi taki muyuchik bloquekuna hina sayaq."
+  },
+  "tool": {
+    "rulers": "Tupunakuna",
+    "playAll": "Llapanta waqachiy",
+    "stop": "Sayachiy",
+    "playRuler": "{drum} waqachiy",
+    "stopRuler": "{drum} sayachiy",
+    "saveRhythms": "Taki muyuchikkunata waqaychay",
+    "saveDrumMachine": "Tankar makinata waqaychay",
+    "undo": "paskay",
+    "clear": "pichay",
+    "mode": "Huk t’aqata ñit’ispa",
+    "split": "T’aqay",
+    "join": "Huñuy",
+    "rest": "Samay",
+    "tap": "Takay",
+    "parts": "T’aqakuna",
+    "cell": "{drum}, {number} kaq t’aqa, {value}",
+    "restCell": "{drum}, {number} kaq t’aqa, {value}, samay",
+    "tapNow": "Kunan t’aqata takay.",
+    "rhythmName": "taki muyuchik",
+    "drumAction": "{drum} ruway",
+    "madeRhythms": "Taki muyuchik ruwayta ruwarqan. Paskayqa kutichinmi.",
+    "madeDrumMachine": "Tankar makina ruwaykunata ruwarqan. Paskayqa kutichinmi.",
+    "circleView": "Muyu qhawana",
+    "circle": "Tupunakuna muyukuna hina, hanaqmanta pachaq muyuyninman waqachisqa",
+    "ringOrder": "Muyukuna chawpimanta hawaman:",
+    "more": "Aswan ruwaykuna",
+    "view": "Tupunakunata rikuchiy kayhina",
+    "rowsView": "Siq’ikuna",
+    "splitHint": "Huk t’aqata ñit’iy {parts} man kuchunaykipaq.",
+    "joinHint": "Huk t’aqata ñit’iy qatiqninwan huñunaykipaq.",
+    "restHint": "Huk t’aqata ñit’iy samayman t’ikranaykipaq, utaq wakmanta t’uqyananpaq.",
+    "tapHint": "Huk t’aqata ñit’iy, tawa yupaykunata suyay, chaymanta huk taki muyuchikta chayman takay.",
+    "countIn": "Yupashan…",
+    "playing": "Waqachishan. Sayachiyta ñit’iy tukunaykipaq.",
+    "status": "T’aqakuna: {pieces}, samaykuna: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Taki muyuchikkunata waqaychay",
+    "saveDrumMachine": "Tankar makinata waqaychay"
+  },
+  "toolDescription": "Tankar ruranakunata takay"
 }

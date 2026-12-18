@@ -1,5 +1,53 @@
 {
+  "title": "Ritim yapıcı",
+  "description": "Ritimlere böldüğün davul cetvelleri; sonra onları davul ve ritim blokları olarak kaydedersin.",
+  "templates": {
+    "rhythm-maker": "ritim yapıcı"
+  },
   "rhythm-maker": {
-    "label": "ritim yapıcı"
-  }
+    "label": "ritim yapıcı",
+    "help": "Ritim yapıcı'yı açmak için tıkla. İçindeki her davul ayarla ya da enstrümanı ayarla bloğu, içindeki ritim blokları kadar uzun bir cetvel yapar."
+  },
+  "tool": {
+    "rulers": "Cetveller",
+    "playAll": "Hepsini çal",
+    "stop": "Durdur",
+    "playRuler": "{drum} çal",
+    "stopRuler": "{drum} durdur",
+    "saveRhythms": "Ritimleri kaydet",
+    "saveDrumMachine": "Davul makinesini kaydet",
+    "undo": "Geri Al",
+    "clear": "Temizle",
+    "mode": "Bir parçaya tıklamak şunu yapar:",
+    "split": "Böl",
+    "join": "Birleştir",
+    "rest": "Sus",
+    "tap": "Vur",
+    "parts": "Parçalar",
+    "cell": "{drum}, {number}. parça, {value}",
+    "restCell": "{drum}, {number}. parça, {value}, sus",
+    "tapNow": "Parçaya şimdi vur.",
+    "rhythmName": "ritim",
+    "drumAction": "{drum} eylemi",
+    "madeRhythms": "Ritim eylemi yapıldı. Geri Al onu kaldırır.",
+    "madeDrumMachine": "Davul makinesi eylemleri yapıldı. Geri Al onları kaldırır.",
+    "circleView": "Daire görünümü",
+    "circle": "Halka şeklinde cetveller, üstten başlayarak saat yönünde çalar",
+    "ringOrder": "Ortadan dışarıya halkalar:",
+    "more": "Diğer işlemler",
+    "view": "Cetvelleri şöyle göster:",
+    "rowsView": "Satırlar",
+    "splitHint": "Bir parçayı {parts} parçaya kesmek için ona tıkla.",
+    "joinHint": "Bir parçayı sonrakine birleştirmek için ona tıkla.",
+    "restHint": "Bir parçayı susturmak ya da yeniden çaldırmak için ona tıkla.",
+    "tapHint": "Bir parçaya tıkla, dört sayış bekle, sonra içine bir ritim vur.",
+    "countIn": "Sayılıyor…",
+    "playing": "Çalıyor. Bitirmek için Durdur'a bas.",
+    "status": "Parçalar: {pieces}, suslar: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Ritimleri kaydet",
+    "saveDrumMachine": "Davul makinesini kaydet"
+  },
+  "toolDescription": "Davul desenleri vur"
 }

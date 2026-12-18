@@ -3,6 +3,7 @@ import type {
   StageColor,
   StageDrawing,
   StageEdges,
+  StagePoint,
   StagePointerService,
   StageService,
   StageSprite,
@@ -17,8 +18,11 @@ type StageBooking =
   | { at: number; kind: 'hideSprite'; id: string }
   | { at: number; kind: 'effect'; id: string; effect: StageSpriteEffect };
 
-/** A stage service that draws nothing: it only records each booking and its time. */
-export type FakeStage = StageService & { bookings: StageBooking[] };
+/** A stage service that draws nothing: it only records each booking and its time, and each sprite placed at once. */
+export type FakeStage = StageService & {
+  bookings: StageBooking[];
+  placed: { id: string; at: StagePoint }[];
+};
 
 const TEST_EDGES: StageEdges = { left: -200, right: 200, top: 150, bottom: -150 };
 const FAKE_SHADE = 50;
@@ -39,6 +43,7 @@ export function makeFakeStage(edges: StageEdges = TEST_EDGES): FakeStage {
   const bookings: StageBooking[] = [];
   return {
     bookings,
+    placed: [],
     draw(at, drawing) {
       bookings.push({ at, kind: 'draw', drawing });
     },
@@ -77,6 +82,7 @@ export function lastSpriteOn(stage: FakeStage): StageSprite | undefined {
 export const OFF_STAGE_POINTER: StagePointerService = {
   read: () => undefined,
   listen: () => () => undefined,
+  letDrag: () => () => undefined,
   colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
   rgbAt: () => ({ red: 255, green: 255, blue: 255 }),
 };
@@ -87,6 +93,9 @@ export function makeFakeSprites(stage: FakeStage): StageSpritesService {
     setCostume: () => undefined,
     playEffect(at, id, effect) {
       stage.bookings.push({ at, kind: 'effect', id, effect });
+    },
+    placeNow(id, at) {
+      stage.placed.push({ id, at });
     },
     findSprite(id) {
       let found: StageSprite | undefined;

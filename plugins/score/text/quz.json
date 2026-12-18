@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Taki p’anqa ñawinchaq",
+  "description": "Huk proyecto waqachisqan notakunata taki p’anqa hina ñawinchan, LilyPond, ABC MusicXML hurqunakunapaq.",
+  "roundedPitch": "{hz} Hz nisqaqa {pitch} hina qillqasqa, {cents} cents karupi.",
+  "roundedPitches": "Wakin kunkakunaqa iskay kichanakuna chawpinpi urmanku, chayrayku aswan qayllapi kichanapi qillqasqa kanku. Archivopa hanaqninqa paykunata listan, sapakama hayk’a cents pantasqanwan.",
+  "nothingToSave": "Kay proyectoqa manaraq ima t’uqyaytapas waqachinchu, chayrayku manam imapas waqaychanapaq kanchu. Huk notata utaq tankarta yapay, chaymanta wakmanta hurquy.",
+  "nothingPlayedYet": "Kay purichiypiqa manaraq ni huk notapas waqanchu, chayrayku mana imapas waqaychanapaq kanchu.",
+  "record-notation": {
+    "label": "taki qillqata waqaychay",
+    "help": "Kay tawqa kaymanta takisqan notakunata waqaychayta qallarin, waqaychana bloquekunapaq. Huk tawqa waqaychaptinqa, chay bloquekuna waqaychasqa notakunallata qillqanku."
+  }
+}

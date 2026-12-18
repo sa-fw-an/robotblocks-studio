@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { middleOf } from './app-page';
+import { middleOf } from './pointer-page';
 
 /** The two phone sizes the app is checked at, in portrait. */
 export const PHONES = [
@@ -8,15 +8,8 @@ export const PHONES = [
   { name: 'Android-size', width: 360, height: 800 },
 ];
 
-/** The dialogs Settings › Project opens that fill a phone's screen, by action and title. */
-export const PROJECT_DIALOGS = [
-  { action: 'Examples…', title: 'Examples' },
-  { action: 'Export…', title: 'Export' },
-  { action: 'Tools…', title: 'Tools' },
-  { action: 'Save as preset…', title: 'Save as preset' },
-  { action: 'Open preset…', title: 'Open preset' },
-  { action: 'Keyboard shortcuts', title: 'Keyboard shortcuts' },
-];
+/** The dialogs the project menu opens that fill a phone's screen, by menu item and title. */
+export const PROJECT_DIALOGS = [{ action: 'Examples…', title: 'Examples' }];
 
 /** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
@@ -28,8 +21,23 @@ export async function openPalettes(page: Page): Promise<void> {
   await expect(page.getByRole('navigation', { name: 'Palettes', exact: true })).toBeVisible();
 }
 
-export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Panels'): Promise<void> {
+export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Tools'): Promise<void> {
   await bottomBar(page).getByRole('tab', { name }).tap();
+}
+
+/** Opens the welcome tour from the toolbar: its own button, or on a narrow phone its item in More. */
+export async function openTour(page: Page): Promise<void> {
+  const toolbar = page.getByRole('banner', { name: 'Toolbar' });
+  const button = toolbar.getByRole('button', { name: 'Take a tour' });
+  if ((await button.count()) > 0) {
+    await button.click();
+    return;
+  }
+  await toolbar.getByRole('button', { name: 'More', exact: true }).click();
+  await page
+    .getByRole('menu', { name: 'More' })
+    .getByRole('menuitem', { name: 'Take a tour' })
+    .click();
 }
 
 /** Taps the middle of an element, as a finger would. */
@@ -50,6 +58,8 @@ export function smallControls(page: Page): Promise<string[]> {
         .filter((control) => control.checkVisibility({ visibilityProperty: true }))
         // Blocks in the workspace get their own invisible touch padding.
         .filter((control) => control.closest('.rbs-surface') === null)
+        // A closing popup's fading copy can't be pressed.
+        .filter((control) => control.closest('[inert]') === null)
         .filter((control) => {
           const box = control.getBoundingClientRect();
           return box.width < SMALLEST_TOUCH_PX - 0.5 || box.height < SMALLEST_TOUCH_PX - 0.5;

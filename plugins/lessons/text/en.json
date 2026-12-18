@@ -1,0 +1,878 @@
+{
+  "title": "Lessons",
+  "description": "Guided lessons on an island quest. Build what each lesson asks, check your work, find hidden badges, and keep what you learned in your Explorer Journal.",
+  "toolLine": "Ten guided lessons with badges, and your Explorer Journal",
+  "groups": {
+    "learn": "Learn"
+  },
+  "home": {
+    "title": "Lessons"
+  },
+  "views": {
+    "lessons": "Lessons",
+    "journal": "Explorer Journal"
+  },
+  "list": {
+    "lesson": "Lesson {number}",
+    "done": "Done",
+    "islandBadges": "Island badges",
+    "badgeCount": "{count} of {total} badges",
+    "continue": "Continue the quest"
+  },
+  "lesson": {
+    "check": "Check my work",
+    "back": "All lessons",
+    "next": "Next lesson",
+    "nextName": "Lesson {number}: {title}",
+    "startOver": "Start this lesson again",
+    "rewards": "Quest rewards",
+    "discoveries": "Discoveries",
+    "found": "Found",
+    "notFound": "Not found yet",
+    "why": "Why it matters",
+    "closeCard": "Close",
+    "loaded": "The lesson's blocks are in your workspace.",
+    "needsPlugins": "This lesson needs these plugins turned on: {plugins}.",
+    "askReplace": "Opening this lesson puts its blocks in place of the blocks in your workspace. You can undo it. Carry on?",
+    "replace": "Open the lesson",
+    "cancel": "Cancel",
+    "stepLabel": "Open a lesson",
+    "more": "More actions"
+  },
+  "result": {
+    "doneTitle": "Lesson complete",
+    "doneLine": "Melody fragment restored. A page of Captain Cadence's journal is found.",
+    "stillShining": "The lesson song is still shining.",
+    "discovery": "Hidden discovery",
+    "alreadyTitle": "Discovery already saved",
+    "alreadyText": "Lyra has this mark on her map already. Keep exploring the island for another secret.",
+    "islandBadge": "Island badge"
+  },
+  "prompt": {
+    "kicker": "Captain's journal",
+    "text": "Every explorer notices something different. Before you sail on, save one small memory from today.",
+    "question": "What surprised you today?",
+    "placeholder": "I discovered…",
+    "save": "Save",
+    "skip": "Skip",
+    "saved": "Your Explorer Book has a new memory.",
+    "skipped": "The Explorer Book keeps a blank page ready whenever you want to write."
+  },
+  "journal": {
+    "title": "My Explorer Book",
+    "intro": "Memories from every island you have helped wake up.",
+    "islandPages": "Island pages",
+    "myNotes": "My notes",
+    "noNotes": "Save your own ideas, word pictures or music thoughts here.",
+    "empty": "Your book is waiting",
+    "emptyText": "Finish a lesson and Captain Cadence will share the first page.",
+    "newNote": "New note",
+    "page": "Page {number}",
+    "noteCount": "Notes: {count}",
+    "entryCount": "Entries: {count}",
+    "myNote": "My note",
+    "back": "My Explorer Book",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Give your note a name…",
+    "firstThought": "First thought",
+    "thoughtPlaceholder": "Write anything you want to remember…",
+    "saveNote": "Save note",
+    "untitled": "Untitled note",
+    "blank": "Write a title or a thought first.",
+    "noteSaved": "Your note is tucked safely in My notes.",
+    "addThought": "Add another thought",
+    "morePlaceholder": "Write more here…",
+    "addEntry": "Add entry",
+    "deleteNote": "Delete note",
+    "noteDeleted": "That note is gone from your book.",
+    "learned": "Things I learned",
+    "addMemory": "Add a new memory",
+    "memoryPlaceholder": "Today I discovered…",
+    "addMemoryButton": "Add memory",
+    "noMemories": "No memories yet. This page is ready whenever you want to write.",
+    "saveEdit": "Save edit",
+    "delete": "Delete",
+    "edit": "Edit",
+    "added": "Added to your book.",
+    "updated": "Your Explorer Book remembers the new version.",
+    "removed": "Removed from your book."
+  },
+  "story": {
+    "title": "The Lost Melody Islands",
+    "subtitle": "Quest for the hidden treasure",
+    "heading": "The story begins",
+    "lyra": "Lyra, the explorer",
+    "choon": "Choon, the music robot",
+    "1": "Every adventure needs a team! Lyra is a fearless explorer, and Choon is her cheerful music robot who can hear melodies hidden everywhere.",
+    "2": "The magical Grand Melody that once joined all the islands has disappeared. Its pieces are scattered across the sea. Solve musical puzzles, find hidden melodies, and help your new friends bring the song back before the islands fall silent for ever."
+  },
+  "islands": {
+    "echo": {
+      "name": "Echo Island",
+      "badge": "Echo Island Guardian",
+      "message": "Island badge: Echo Island Guardian. The island can hear music again!"
+    },
+    "reef": {
+      "name": "Harmony Geometry Reef",
+      "badge": "Geometry Reef Navigator",
+      "message": "Island badge: Geometry Reef Navigator. Lyra can now read the reef's shape-rhythm map!"
+    },
+    "bay": {
+      "name": "Broadcast Bay",
+      "badge": "Broadcast Bay Signalkeeper",
+      "message": "Island badge: Broadcast Bay Signalkeeper. Every turtle in the bay answers its own call now!"
+    },
+    "summit": {
+      "name": "Starlight Summit",
+      "badge": "Keeper of the Grand Melody",
+      "message": "Island badge: Keeper of the Grand Melody. The song that once joined every island is whole again."
+    },
+    "lighthouse": {
+      "name": "Pulse Lighthouse",
+      "badge": "Pulse Lighthouse Keeper",
+      "message": "Island badge: Pulse Lighthouse Keeper. The lamp turns in perfect time, and every island can find its way home again."
+    },
+    "stones": {
+      "name": "Singing Stones",
+      "badge": "Singing Stones Keeper",
+      "message": "Island badge: Singing Stones Keeper. The whole shore answers your touch, and the last of the Grand Melody comes home."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "The Bridge of Echo Island",
+      "journalTitle": "Echo Island",
+      "learned": {
+        "1": "Patterns",
+        "2": "Repeat blocks"
+      },
+      "story1": "Lyra and Choon step onto Echo Island. The bridge is gone, but the sea is still humming. Choon points to an old song-map carved in stone.",
+      "story2": "\"These marks are sounds,\" Choon whispers. \"If we hear them first, we can wake the bridge.\"",
+      "mission": "Bridge song",
+      "mission1": "Try playing the loose A and B actions. When their sounds feel familiar, put do blocks for them under start to match the song-map above.",
+      "mission2": "Press Play. If the bridge starts to glow, press Check my work.",
+      "secrets": "Secret paths",
+      "secrets1": "After the bridge rises, try one small change. The island may answer.",
+      "help": {
+        "changeOctave": {
+          "title": "Change octave",
+          "text": "Every pitch block has a name and an octave, like sol 4. Change the octave of a few notes: 5 sends them up, 3 sends them down."
+        },
+        "useTranspose": {
+          "title": "Use transpose",
+          "text": "Put some blocks inside a semitone transpose block. Every pitch inside moves up by that many semitones, or down if the number is less than 0."
+        },
+        "makeLonger": {
+          "title": "Make it longer",
+          "text": "You can make the song longer by adding another do block after it, repeating a favourite action, or putting more notes inside an action before you play it again.",
+          "why": "This gives the melody more time to travel without changing the main idea."
+        },
+        "renameChunks": {
+          "title": "Rename the actions",
+          "text": "Click the name of an action block and type a new one. Change the do blocks that call it to the same name."
+        }
+      },
+      "notYet": {
+        "title": "The bridge is still sleeping",
+        "text": "Choon hears a few echoes, but the stone tablet is waiting for A A B A. Try the bridge song again, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #1",
+        "2": "Captain's journal page #1",
+        "3": "Treasure clue: The first path begins where echoes answer twice."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Bridge Builder",
+          "message": "The stone tablet begins to glow. Music echoes across the island, and a shining bridge slowly rises from the ocean."
+        },
+        "nameKeeper": {
+          "label": "Name Keeper",
+          "message": "Hidden discovery: Name Keeper. Lyra labels the music map in her own explorer style."
+        },
+        "skyBuilder": {
+          "label": "Sky Builder",
+          "message": "Hidden discovery: Sky Builder. The bridge stretches higher into the clouds."
+        },
+        "melodyShifter": {
+          "label": "Melody Shifter",
+          "message": "Hidden discovery: Melody Shifter. The bridge glows with a new colour."
+        },
+        "treasureCoin": {
+          "label": "Secret Treasure Coin",
+          "message": "Secret Treasure Coin found. You found a path Captain Cadence never recorded."
+        }
+      }
+    },
+    "2": {
+      "title": "The Sakura Grove Echo",
+      "journalTitle": "Sakura Grove",
+      "learned": {
+        "1": "Longer melodies",
+        "2": "Melody actions"
+      },
+      "story1": "Across the new bridge, Lyra and Choon find a silent Sakura grove. A journal page flutters from one branch: \"Sing the old blossom melody, and the petals will show the next clue.\"",
+      "story2": "Choon hears four sleepy actions from the song Sakura Sakura. Play them once, then guide them along the petal trail.",
+      "mission": "Petal song",
+      "mission1": "Put do blocks for the actions under start in the order of the trail above. Let the trail bloom 4 times, press Play, then check the grove.",
+      "secrets": "Hidden petals",
+      "secrets1": "When the trees answer, try one new twist. Some petals hide secret badges.",
+      "help": {
+        "renameChunks": {
+          "title": "Rename the actions",
+          "text": "Click the name of an action block and type a new one. Change the do blocks that call it to the same name."
+        },
+        "changeOctave": {
+          "title": "Lift the petals",
+          "text": "Every pitch block has a name and an octave, like mi 4. Move a few notes into another octave and listen to the blossoms float higher."
+        },
+        "useTranspose": {
+          "title": "Use transpose",
+          "text": "Put some blocks inside a semitone transpose block. Every pitch inside moves up by that many semitones, or down if the number is less than 0."
+        },
+        "makeLonger": {
+          "title": "Make a longer path",
+          "text": "You can make the path longer by adding another do block, repeating a favourite Sakura action, or putting more notes inside an action before you use it again.",
+          "why": "A longer path gives the melody more time to bloom while the pattern still feels connected."
+        }
+      },
+      "notYet": {
+        "title": "The grove is still sleeping",
+        "text": "Choon hears some petals, but the trail is not finished. Follow the petal trail with do blocks under start, let it bloom 4 times, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #2",
+        "2": "Captain's journal page #2",
+        "3": "Treasure clue: Follow the petals when the old grove sings four times."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura Echo",
+          "message": "The Sakura trees begin to sing. Petals swirl into the air and show Captain Cadence's next journal page."
+        },
+        "groveNameKeeper": {
+          "label": "Grove Name Keeper",
+          "message": "Hidden discovery: Grove Name Keeper. Lyra adds her own names to the Sakura map."
+        },
+        "petalLifter": {
+          "label": "Petal Lifter",
+          "message": "Hidden discovery: Petal Lifter. The blossoms float higher as the melody climbs."
+        },
+        "groveShifter": {
+          "label": "Grove Shifter",
+          "message": "Hidden discovery: Grove Shifter. The Sakura grove glows with a new colour."
+        },
+        "petalTrailCoin": {
+          "label": "Petal Trail Coin",
+          "message": "Secret Treasure Coin found. Your longer Sakura path shows petals Captain Cadence never followed."
+        }
+      }
+    },
+    "3": {
+      "title": "The Pulse Cave Rhythm",
+      "journalTitle": "Pulse Cave",
+      "doneTitle": "Pulse Cave complete",
+      "learned": {
+        "1": "Beat",
+        "2": "Rhythm maker",
+        "3": "Saved rhythm actions"
+      },
+      "story1": "Past the Sakura grove, Lyra and Choon hear a soft tapping inside a blue cave. The treasure map is quiet, but the cave walls blink like a heartbeat.",
+      "story2": "\"This clue is not a melody first,\" Choon says. \"It is a pulse. We need to build the beat before the next song can wake up.\"",
+      "mission": "Pulse Cave beat",
+      "mission1": "Click the rhythm maker block to open Rhythm maker. Make a steady beat, try a few long and short rhythm changes, then press Save rhythms.",
+      "mission2": "Find the saved rhythm action in the Action palette, put a do block for it under start, press Play, and listen for the cave's heartbeat.",
+      "secrets": "Secret beats",
+      "secrets1": "After the cave starts blinking, try a rhythm experiment. These discoveries are about beat, length and drum colour.",
+      "help": {
+        "openMaker": {
+          "title": "Open Rhythm maker",
+          "text": "Click the rhythm maker block in your workspace. Each set drum block inside it becomes one ruler you can tap and split."
+        },
+        "saveRhythm": {
+          "title": "Save rhythms",
+          "text": "Shape the pulse in Rhythm maker, then press Save rhythms. A new action holding your rhythm appears in the workspace. Call it from under start so your program plays it.",
+          "why": "Saving turns your rhythm idea into a pattern you can use again."
+        },
+        "changeLength": {
+          "title": "Change note lengths",
+          "text": "Change one rhythm so the pulse is no longer all the same length. Try 1/2, 1/4 or another value in place of 1/1, then listen again.",
+          "why": "Longer and shorter notes change the rhythm pattern while the beat keeps moving."
+        },
+        "swapDrum": {
+          "title": "Try another drum",
+          "text": "Open the drum menu on a set drum block and choose another drum. Every note inside plays that drum instead."
+        },
+        "drumMachine": {
+          "title": "Save drum machine",
+          "text": "After trying a rhythm, press Save drum machine in Rhythm maker. It makes an action that plays the drums straight away. Use it when you want the beat to sound like a percussion pattern."
+        }
+      },
+      "notYet": {
+        "title": "The Pulse Cave is still quiet",
+        "text": "Choon hears the beat in Rhythm maker, but start is not playing the saved rhythm yet. Press Save rhythms, find the rhythm action, call it from under start, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #3",
+        "2": "Captain's journal page #3",
+        "3": "Treasure clue: The next path opens when a steady pulse carries a changing rhythm."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Pulse Cave Keeper",
+          "message": "The cave lights blink in time. Lyra and Choon save the rhythm path in Captain Cadence's journal."
+        },
+        "beatShaper": {
+          "label": "Beat Shaper",
+          "message": "Hidden discovery: Beat Shaper. The cave pulse stretches and snaps as your notes become longer and shorter."
+        },
+        "drumTaster": {
+          "label": "Drum Taster",
+          "message": "Hidden discovery: Drum Taster. A new drum colour echoes from the cave wall."
+        },
+        "drumMachineBuilder": {
+          "label": "Drum Machine Builder",
+          "message": "Hidden discovery: Drum Machine Builder. The cave answers with a full percussion pattern."
+        }
+      }
+    },
+    "4": {
+      "title": "Chest, Snap, Clap: Build the Rhythm",
+      "journalTitle": "Body Beat Cove",
+      "doneTitle": "Body Beat Cove complete",
+      "learned": {
+        "1": "Phrase maker",
+        "2": "Two-part form",
+        "3": "Body percussion"
+      },
+      "story1": "The Pulse Cave opens onto a bright stone cove. Three carvings glow on the sand: chest, snap and clap. Choon taps the pattern on his metal shell, and the rocks answer back.",
+      "story2": "\"This rhythm has two halves,\" Lyra says. \"If we map the body sounds over time, the cove can show the next treasure mark.\"",
+      "mission": "Body beat map",
+      "mission1": "This is the rhythm the cove is tapping. Say it out loud with Choon first, one body sound for every box.",
+      "half1": "Half 1: Chest, Clap, Snap, Clap, Chest, Clap, Snap, Clap",
+      "half2": "Half 2: Chest, Clap, Snap, Clap, Chest, Clap, Snap, Clap-clap",
+      "mission2": "Both halves are the same until the very last box. There the single clap becomes two quick claps in the same amount of time, so the rhythm runs straight on into the next round. Musicians call that quick pair two sixteenth notes.",
+      "mission3": "Open Phrase maker and give each body sound its own drum row. Tap the boxes so the drums play in that order, then save Half 1 as an action. Build Half 2 the same way.",
+      "mission4": "Call both actions from under start, wrap them in a repeat block, and press Play. The cove should clap back.",
+      "secrets": "Secret body beats",
+      "secrets1": "Once the cove starts clapping back, try a body-rhythm twist. These discoveries are about form, loops, sound choices and remixing.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Open Phrase maker",
+          "text": "Click the phrase maker block in your workspace. Each drum block inside it becomes a row, and each rhythm block gives the boxes across."
+        },
+        "exportHalves": {
+          "title": "Save two halves",
+          "text": "Build the first half in Phrase maker, then press Save as action. Build the second half with its quick sixteenth-note ending and save that too. Call both actions from under start.",
+          "why": "Two halves make a call-and-answer shape: the first half sets the pattern, and the second half changes the ending."
+        },
+        "loopGroove": {
+          "title": "Loop the groove",
+          "text": "Put a repeat block under start and put both do blocks inside it. Try repeating the whole groove 2 or 4 times.",
+          "why": "A rhythm becomes easier to feel when it comes round again."
+        },
+        "swapBodySounds": {
+          "title": "Swap body sounds",
+          "text": "Open the drum menu on a drum block inside your saved action and choose a different sound, like a bell or a clap.",
+          "why": "The timing stays the same, but the colour of the rhythm changes."
+        },
+        "remixGroove": {
+          "title": "Make your own groove",
+          "text": "Once your two-part rhythm works, save another Phrase maker action, or call one of your actions one more time under start.",
+          "why": "You are stretching the form beyond the rhythm the cove asked for."
+        }
+      },
+      "notYet": {
+        "title": "The Body Beat Cove is waiting",
+        "text": "Choon hears some taps, but the cove needs two Phrase maker actions called from under start, looped with a repeat block. Save both halves, call both actions inside the loop, then check again."
+      },
+      "rewards": {
+        "1": "Melody fragment #4",
+        "2": "Captain's journal page #4",
+        "3": "Treasure clue: The treasure door listens for two body-beat answers inside one loop."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Body Beat Builder",
+          "message": "The cove claps back in two parts. Lyra records the body rhythm in Captain Cadence's journal."
+        },
+        "twoPartMapper": {
+          "label": "Two-Part Mapper",
+          "message": "Hidden discovery: Two-Part Mapper. Your first half and second half answer each other clearly."
+        },
+        "loopLeader": {
+          "label": "Loop Leader",
+          "message": "Hidden discovery: Loop Leader. The body beat circles round until everyone can feel the groove."
+        },
+        "bodySoundDesigner": {
+          "label": "Body Sound Designer",
+          "message": "Hidden discovery: Body Sound Designer. The same rhythm speaks with a new sound colour."
+        },
+        "coveRemixer": {
+          "label": "Cove Remixer",
+          "message": "Secret Treasure Coin found. Your extra body-beat idea makes the cove dance in a new way."
+        }
+      }
+    },
+    "5": {
+      "title": "The Shape Drum Reef",
+      "journalTitle": "Shape Drum Reef",
+      "doneTitle": "Shape Drum Reef complete",
+      "learned": {
+        "1": "360 degree turns",
+        "2": "Polygons",
+        "3": "Geometry and rhythm"
+      },
+      "story1": "After the Body Beat Cove claps back, Captain Cadence's map folds into three glowing outlines. Choon hears each shape like a rhythm: one whole circle split into equal beats.",
+      "story2": "\"A full turn is 360 degrees,\" Choon says. \"Split the turn into sides, and the turtle draws the rhythm of a shape.\"",
+      "mission": "Shape rhythm",
+      "mission1": "The loose repeat, forward and right blocks belong under the start block that is already in the workspace. Build the square first, then drag two more start blocks out of the palette and build the other two shapes beside it.",
+      "mission2": "Every turn is one whole circle shared out between the sides: 360 shared by 3 is 120, by 4 is 90, by 5 is 72. Turning left draws the same shape the other way round, and that counts too.",
+      "secrets": "Hidden shape beats",
+      "secrets1": "Once the three shapes appear, try one deeper geometry trick. Each one hides a badge.",
+      "help": {
+        "divideCircle": {
+          "title": "Share out the circle",
+          "text": "Instead of typing the angle into the right block, put a ÷ block into it with 360 on the left and the number of sides on the right. The blocks work the angle out for you. It works for any shape, so the only number you ever change is the number of sides.",
+          "why": "Sharing one whole circle between equal sides is the same move as sharing one whole beat between equal notes."
+        },
+        "useBox": {
+          "title": "Keep the sides in a box",
+          "text": "Put a set block above the repeat, give the box any name you like, and put the number of sides in it. Then put a box block into the repeat count, and another on the right of a ÷ block under 360. Now one number decides the whole shape.",
+          "why": "A box is how a musician writes a part once and uses it in several places, so one change changes every copy."
+        },
+        "colorShape": {
+          "title": "Colour each shape",
+          "text": "Put a set colour or set hue block at the top of a shape's stack, before it starts drawing, and give each shape its own colour."
+        },
+        "extraPolygon": {
+          "title": "Draw a sixth shape",
+          "text": "Copy one start stack and change the repeat number and the turn together. Six sides turn by 60, eight by 45, and for seven you can round 360 ÷ 7 down to 51: close is close enough. The more sides you add, the nearer the shape creeps to a circle.",
+          "why": "Splitting a whole into more and more equal parts is how note values work too, all the way down from a whole note."
+        }
+      },
+      "notYet": {
+        "title": "The Shape Reef is still faint",
+        "text": "Choon sees part of the reef, but it needs all three shapes: repeat 3 with right 120, repeat 4 with right 90, and repeat 5 with right 72, each with a forward inside the repeat. Build them under start blocks, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #5",
+        "2": "Captain's journal page #5",
+        "3": "Treasure clue: The Heart of Harmony listens for circles split into equal shape beats."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Shape Reef Builder",
+          "message": "The reef lights up with triangle, square and pentagon rhythms. Lyra saves the shape clue in Captain Cadence's journal."
+        },
+        "circleDivider": {
+          "label": "Circle Divider",
+          "message": "Hidden discovery: Circle Divider. You split 360 degrees like a whole note divided into beats."
+        },
+        "boxGeometer": {
+          "label": "Box Geometer",
+          "message": "Hidden discovery: Box Geometer. One stored number now guides the shape's repeat and turn."
+        },
+        "reefColorist": {
+          "label": "Reef Colourist",
+          "message": "Hidden discovery: Reef Colourist. The geometry reef glows with a new colour."
+        },
+        "polygonExplorer": {
+          "label": "Polygon Explorer",
+          "message": "Secret Treasure Coin found. You drew a new shape Captain Cadence did not mark on the reef."
+        }
+      }
+    },
+    "6": {
+      "title": "The Spinning Polyrhythm Lagoon",
+      "journalTitle": "Spinning Polyrhythm Lagoon",
+      "doneTitle": "Polyrhythm Lagoon complete",
+      "learned": {
+        "1": "Polyrhythms",
+        "2": "Duplets and triplets",
+        "3": "Animation in time with sound"
+      },
+      "story1": "Beyond the Shape Drum Reef, Lyra finds a lagoon where two ripples dance at once. One ripple taps in 2. The other taps in 3. Choon whispers, \"That is a polyrhythm: two rhythms moving together, meeting and separating.\"",
+      "story2": "Captain Cadence's page says: \"When the beats move differently, let an avatar show the motion so your eyes can hear the rhythm too.\"",
+      "mission": "Lagoon mission",
+      "mission1": "The two rhythm maker blocks in the workspace already tap in 2 and in 3, so leave them as they are. Everything else is lying loose and has to be snapped together.",
+      "item1": "Snap the avatar block under the start block, so there is a turtle on the stage to watch.",
+      "item2": "Snap on every note do underneath it, in the same start stack. Both blocks have to sit in that stack or nothing will run.",
+      "item3": "Drag an action block out of the Action palette, leave its name as action, and put something inside that moves the turtle. The loose right and ÷ blocks are there for exactly that.",
+      "mission2": "Press Play and listen for the moment when the 2-beat ripple and the 3-beat ripple meet again.",
+      "secrets": "Hidden ripple tricks",
+      "secrets1": "The lagoon has extra marks for explorers who make the rhythm visible in new ways.",
+      "help": {
+        "turnMotion": {
+          "title": "Turn on every note",
+          "text": "Put a turn block inside your action and give it any angle you like. 360 ÷ 4 carries the turtle right round in four notes, while a smaller angle draws a slow spiral instead.",
+          "why": "When the turn closes at the same moment the rhythm repeats, you can see the length of the pattern instead of counting it."
+        },
+        "noteMotion": {
+          "title": "Let note length steer",
+          "text": "Put a note value block into the number of your turn block, so a short note makes a small turn and a long one makes a big turn. Note value and notes played both work.",
+          "why": "Note length is the part of rhythm that is easiest to hear and hardest to see, so drawing it is worth doing once."
+        },
+        "pitchVoice": {
+          "title": "Give a ripple a voice",
+          "text": "Inside one of the rhythm makers, put a pitch block where its set drum sits, or use a set instrument block. Leave the other ripple on a drum so you can still hear the two rhythms pulling apart.",
+          "why": "A polyrhythm is much easier to follow when the two parts have different voices, which is why drum circles mix high and low drums."
+        },
+        "extraRipple": {
+          "title": "Add a third ripple",
+          "text": "Copy a rhythm maker block and change its rhythm to anything that is not 2 or 3. Four, five, seven: each one meets the other two at a different moment.",
+          "why": "Rhythms meeting again after a long stretch is how a groove can feel both steady and surprising at the same time."
+        }
+      },
+      "notYet": {
+        "title": "The lagoon is still quiet",
+        "text": "Choon hears the 2-beat and 3-beat ripples, but nothing is moving yet. The avatar block and the on every note do block both have to be snapped under the start block, not left loose. Connect them, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #6",
+        "2": "Captain's journal page #6",
+        "3": "Treasure clue: The Heart of Harmony appears when different beats move together without losing their own path."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Lagoon Conductor",
+          "message": "The duplet and triplet ripples begin to spin together. Lyra adds the lagoon's moving rhythm to Captain Cadence's journal."
+        },
+        "extraRippleMaker": {
+          "label": "Extra Ripple Maker",
+          "message": "Hidden discovery: Extra Ripple Maker. You added a rhythm ripple beyond the lagoon's 2 and 3 pattern."
+        },
+        "avatarSpark": {
+          "label": "Avatar Spark",
+          "message": "Hidden discovery: Avatar Spark. The lagoon has a performer now."
+        },
+        "noteMotionMapper": {
+          "label": "Note Motion Mapper",
+          "message": "Hidden discovery: Note Motion Mapper. Your animation listens to note values, just as Captain Cadence hinted."
+        },
+        "singingRipple": {
+          "label": "Singing Ripple",
+          "message": "Hidden discovery: Singing Ripple. You added a pitched voice to the moving rhythm."
+        },
+        "spinChoreographer": {
+          "label": "Spin Choreographer",
+          "message": "Secret Treasure Coin found. Your avatar turns with the rhythm and shows the lagoon's ripples drifting apart and back."
+        }
+      }
+    },
+    "7": {
+      "title": "The Conductor's Signal Ring",
+      "journalTitle": "Conductor's Signal Ring",
+      "doneTitle": "Signal Ring complete",
+      "learned": {
+        "1": "Broadcast and listen",
+        "2": "Event names built with +",
+        "3": "Counting with mod"
+      },
+      "story1": "The spinning lagoon carries Lyra and Choon into Broadcast Bay. Twelve small drum turtles sit in a wide circle holding their drums, and not one of them makes a sound. \"They cannot feel the beat,\" Choon says. \"Each turtle is waiting to hear its own name.\"",
+      "story2": "In the middle stands Mr. Turtle, the conductor. Captain Cadence's page says: \"One caller, many listeners. Send a name into the air, and only the turtle who owns that name will answer.\"",
+      "tricks": "Two tricks for the ring",
+      "tricks1": "Adding words. The + block adds numbers, but it can also join words together: \"event\" + 5 becomes event5.",
+      "tricks2": "Counting in a circle. The mod block counts and then starts over. Mod 12 only ever gives 0, 1, 2 … 11, and then goes back to 0. It works like counting beats in a bar, except the ring starts at 0 instead of 1.",
+      "mission": "Ring mission",
+      "mission1": "The two actions in the workspace already belong to the drum turtles, and the loose blocks beside them are your ingredients. Your job is to wake up the conductor.",
+      "item1": "Snap the forever block under Mr. Turtle's start block, then put the arc block inside it so the conductor keeps walking round the ring.",
+      "item2": "Add a broadcast whose name is built by the + block, so it calls event0, event1, event2 and onward.",
+      "item3": "Use the mod block so the count wraps back to 0 after 11 and the conductor never runs out of turtles to call.",
+      "item4": "Keep the turtle setup action, which uses on … do and set xy so each drum turtle jumps into the ring when it hears its name.",
+      "mission2": "Press Play, then click a drum turtle to change the sound it answers with.",
+      "think": "Think about",
+      "think1": "What does broadcast mean outside of computers? Who listens?",
+      "think2": "How is Mr. Turtle like a conductor counting 1, 2, 3 round a circle of drummers?",
+      "think3": "Why can mod 12 never reach 12?",
+      "think4": "What would happen if two turtles listened for the same name?",
+      "secrets": "Hidden signals",
+      "secrets1": "Once the ring turns, try one new trick. Each one hides a badge.",
+      "help": {
+        "addTurtles": {
+          "title": "Add more turtles",
+          "text": "Add a start block and give it a number for its name, then call the turtle setup action so it listens for that name. Repeat for as many turtles as you want. Two or three are already enough to hear the beat travel, and twelve make the full circle.",
+          "why": "A drum circle is many players holding one part each, not one player juggling all of them."
+        },
+        "ringDrum": {
+          "title": "Give a turtle its drum",
+          "text": "Open the turtle setup action and put a drum block in beside the on … do block, so the turtle makes a sound when its name is called. Give each turtle a different drum and the ring turns into a whole kit.",
+          "why": "Different drums round the circle are what turn a row of taps into a rhythm you can actually follow."
+        },
+        "toggleTrick": {
+          "title": "Flip between two drums",
+          "text": "Inside the change action, set a box to a sum that can only ever land on 0 or 1: 1 − the box, or the box + 1 mod 2. Either way the number flips every time the turtle is clicked, and it chooses which of two drums the turtle answers with.",
+          "why": "Taking turns between two sounds on one player is how a drummer keeps a backbeat going without a second pair of hands."
+        },
+        "readBox": {
+          "title": "Read what the box holds",
+          "text": "Put a box block anywhere a number goes, and the program reads what was stored there instead of a fixed value. The drum, the turn, the next turtle to call: any of them can come out of a box.",
+          "why": "A conductor keeps the count in their head and the whole group reads it; a box is that shared count written down."
+        },
+        "turtleDance": {
+          "title": "Make the turtles dance",
+          "text": "Add a turn block inside the turtle setup action so every turtle moves a little when its name is called. Any angle works, and 30 degrees is an easy first try.",
+          "why": "Players move on the beat before they play it, which is how a group stays together without counting out loud."
+        }
+      },
+      "notYet": {
+        "title": "The ring is still silent",
+        "text": "Choon can see the turtles, but nobody is calling them. The conductor needs an arc inside a loop, a broadcast whose name is built with the + block, and a mod block so the count wraps back to 0. Keep the turtle setup action with its on … do and set xy blocks."
+      },
+      "rewards": {
+        "1": "Melody fragment #7",
+        "2": "Captain's journal page #7",
+        "3": "Treasure clue: The last door opens where one voice calls and many answer, each in its turn."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Ring Conductor",
+          "message": "Mr. Turtle calls a name, a drum turtle answers, and the ring begins to turn. Lyra copies the signal circle into Captain Cadence's journal."
+        },
+        "toggleTrickster": {
+          "label": "Toggle Trickster",
+          "message": "Hidden discovery: Toggle Trickster. One small sum now flips a drum between two sounds."
+        },
+        "ringDrummer": {
+          "label": "Ring Drummer",
+          "message": "Hidden discovery: Ring Drummer. Broadcast Bay finally hears the beat it was waiting for."
+        },
+        "turtleRingmaker": {
+          "label": "Turtle Ringmaker",
+          "message": "Hidden discovery: Turtle Ringmaker. Your ring has enough turtles to pass the beat all the way round."
+        },
+        "boxReader": {
+          "label": "Box Reader",
+          "message": "Hidden discovery: Box Reader. The conductor can look inside a box and learn which drum to call for."
+        },
+        "ringDancer": {
+          "label": "Ring Dancer",
+          "message": "Secret Treasure Coin found. The drum turtles do not only play now, they dance when their name is called."
+        }
+      }
+    },
+    "8": {
+      "title": "The Starlight Sky Song",
+      "journalTitle": "Starlight Sky Song",
+      "doneTitle": "Starlight sky complete",
+      "learned": {
+        "1": "Pitch over time",
+        "2": "Phrase maker melodies",
+        "3": "Song form A1 A2 B B A1 A2"
+      },
+      "story1": "The signal ring's last call swings open the door at the top of the world. Beyond it Lyra and Choon climb to Starlight Summit, where the Grand Melody was first sung. The sky above is dark. \"The stars went quiet when the song was lost,\" Choon says. \"Sing them back and they will shine.\"",
+      "story2": "Every star sits at its own height. A star low in the sky is a low note, and a star high in the sky is a high note. Reading left to right is reading forward in time. That is pitch over time, and the stars spell the first phrase of the star song.",
+      "song": "The star song",
+      "song1": "Sing it once before you build it, so your ears know where it goes. Twinkle Twinkle has three phrases:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Every pitch uses octave 4, and Phrase maker's rhythm already fits: six short notes and one long one, exactly seven stars a phrase.",
+      "mission": "Summit mission",
+      "mission1": "Phrase maker is already set up with do, re, mi, fa, sol and la. You only need to place the stars.",
+      "item1": "Click the phrase maker block to open the grid, then click boxes to build phrase A1.",
+      "item2": "Press Save as action to turn that phrase into an action, then build and save A2 and B the same way.",
+      "item3": "Call your three saved actions with do blocks under start, in song order: A1 A2 B B A1 A2.",
+      "item4": "Press Play. If it sounds like the star song, the sky lights up.",
+      "mission2": "Choon's trick for remembering the order: it is a sandwich. The two A phrases are the bread on the outside, and B is the filling in the middle.",
+      "think": "Think about",
+      "think1": "Which part of the song climbs, and which part comes back down?",
+      "think2": "Why is the B phrase played twice in the middle?",
+      "think3": "If a star moved one row higher, would the song sound higher or lower there?",
+      "secrets": "Hidden starlight",
+      "secrets1": "Once the sky lights up, try one new idea. Each one hides a badge.",
+      "help": {
+        "renameChunks": {
+          "title": "Name your three phrases",
+          "text": "Phrase maker names your saved phrases action, action1 and action2. Click a name and type whatever you want over it, and change the do blocks to match. A1, A2 and B keep the shape of the song readable, but Twinkle and Sparkle work just as well.",
+          "why": "Musicians label sections with letters for exactly this reason: the letters show the form at a glance."
+        },
+        "changeOctave": {
+          "title": "Send one star higher",
+          "text": "Every pitch block carries a name and an octave, and this song uses 4 all the way through. Change one of them to another number: 5 sends that note up, 3 sends it down. Try it on the last note of a phrase and listen to where the phrase lands.",
+          "why": "The same note name in a different octave is the same star seen from further away: higher, but still that note."
+        },
+        "useTranspose": {
+          "title": "Move the whole song",
+          "text": "Put the do blocks under start inside a semitone transpose block. Every note moves by that many semitones, and the song keeps its shape."
+        },
+        "starDance": {
+          "title": "Draw while it sings",
+          "text": "Put a turn block inside one of your phrase actions so the turtle moves on every phrase, then add a forward block under it. Any angle draws something, and each phrase leaves its own shape on the stage.",
+          "why": "Seeing the phrases drawn side by side shows that A1 and A2 are the same shape starting from different notes."
+        },
+        "harmonize": {
+          "title": "Add a second voice",
+          "text": "Add a second start block and call the same phrase actions under it, so two turtles sing together when you press Play. Put a transpose block round the second stack and the voices move apart into harmony.",
+          "why": "Two voices singing one tune a fixed distance apart is the oldest kind of harmony there is."
+        }
+      },
+      "notYet": {
+        "title": "The stars are still dim",
+        "text": "Choon hears part of the star song. Save all three phrases from Phrase maker as actions: do do sol sol la la sol, then fa fa mi mi re re do, then sol sol fa fa mi mi re. Call them under start as A1 A2 B B A1 A2."
+      },
+      "rewards": {
+        "1": "Melody fragment #8",
+        "2": "Captain's journal page #8",
+        "3": "Treasure found: The Grand Melody is whole again, and every island you woke up sings it back."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Star Song Keeper",
+          "message": "Star by star the summit lights up, and the Grand Melody returns. Lyra writes the last page of Captain Cadence's journal."
+        },
+        "sandwichNamer": {
+          "label": "Sandwich Namer",
+          "message": "Hidden discovery: Sandwich Namer. Your phrases have names you chose, so the form reads like a recipe."
+        },
+        "highStar": {
+          "label": "High Star",
+          "message": "Hidden discovery: High Star. One note now shines from a different octave."
+        },
+        "starVariation": {
+          "label": "Star Variation",
+          "message": "Hidden discovery: Star Variation. You moved the whole song to a new place, the way Mozart did with this very tune."
+        },
+        "starDancer": {
+          "label": "Star Dancer",
+          "message": "Hidden discovery: Star Dancer. The turtle turns with the melody and draws the sky as it sings."
+        },
+        "secondVoice": {
+          "label": "Second Voice",
+          "message": "Secret Treasure Coin found. A second start block joins in, and the star song has harmony."
+        }
+      }
+    },
+    "9": {
+      "title": "The Pulse Lighthouse",
+      "journalTitle": "Pulse Lighthouse",
+      "doneTitle": "The lamp beats again",
+      "learned": {
+        "1": "Pulse",
+        "2": "Beat",
+        "3": "Meter"
+      },
+      "story1": "Past the summit the sea turns dark. A lighthouse stands there with its great lamp still, because the keeper who counted its turns is long gone. \"Every island set its clocks by that light,\" says Choon. \"Give it a heartbeat and it will wake.\"",
+      "story2": "Lyra puts a hand on her chest and feels her own pulse: one, two, one, two. \"That is what the lamp needs,\" she says. \"A beat that never wanders.\"",
+      "mission": "Tick and tock",
+      "mission1": "A forever block is already turning in your workspace with one drum note inside it. Add a second note with a drum inside and give it a different drum, so the lamp ticks and tocks instead of repeating itself. Press Play, then check the lighthouse.",
+      "secrets": "Hidden gears",
+      "secrets1": "Once the lamp is turning, try one new gear. Each one hides a badge.",
+      "help": {
+        "swingPendulum": {
+          "title": "Swing the pendulum",
+          "text": "Put a set heading block in each note of the loop: one facing a little left, one a little right. The turtle swings like the arm of a metronome."
+        },
+        "changeTempo": {
+          "title": "Change the tempo",
+          "text": "Put a master tempo block above the forever block and change the beats per minute. A bigger number makes the lamp race, a smaller one makes it rest."
+        },
+        "setMeter": {
+          "title": "Set the meter",
+          "text": "Put a set meter block above the forever block, like 4 beats of 1/4. Now the program counts the beats in bars."
+        },
+        "colorBeat": {
+          "title": "Colour every beat",
+          "text": "Once a set meter block is counting, the beat count block gives the beat you are on. Put beat count into set hue and the lamp changes colour on every beat. Multiply it first if the colours look too alike, because hue runs from 0 to 100.",
+          "why": "Hearing the beat and seeing it at the same time makes the difference between beat and rhythm much easier to feel."
+        }
+      },
+      "notYet": {
+        "title": "The lamp still sleeps",
+        "text": "Choon hears one drum going round and round, but a metronome needs two different sounds to tick and tock. Add another note with a drum inside the forever block and give it a different drum, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #9",
+        "2": "Captain's journal page #9",
+        "3": "Treasure clue: The light keeps time for every island at once."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Beacon Keeper",
+          "message": "Tick, tock. The great lamp turns with your beat and a beam sweeps out across the water."
+        },
+        "pendulumSwinger": {
+          "label": "Pendulum Swinger",
+          "message": "Hidden discovery: Pendulum Swinger. The turtle leans left and right with the beat, just like a real metronome."
+        },
+        "tempoMaster": {
+          "label": "Tempo Master",
+          "message": "Hidden discovery: Tempo Master. The lamp can race like a running heart or rest like a sleeping one."
+        },
+        "meterMarker": {
+          "label": "Meter Marker",
+          "message": "Hidden discovery: Meter Marker. Lyra writes how many beats and what kind, and the lamp starts counting in bars."
+        },
+        "beatPainter": {
+          "label": "Beat Painter",
+          "message": "Hidden discovery: Beat Painter. The beam changes colour on every beat, so you can see the pulse as well as hear it."
+        }
+      }
+    },
+    "10": {
+      "title": "The Singing Stones",
+      "journalTitle": "Singing Stones",
+      "doneTitle": "The stones answer your hand",
+      "learned": {
+        "1": "Click events",
+        "2": "Actions",
+        "3": "Interactive programs"
+      },
+      "story1": "On the last shore, a row of tall stones stands in the sand. Lyra taps one and nothing happens. \"They are not broken,\" says Choon. \"They are waiting. A stone like this only sings when someone touches it, and somebody has to tell it what to sing.\"",
+      "story2": "On a real piano a key pushes a hammer, the hammer strikes a string, and the string sings. Here a click is the hammer, and the note you choose is the string.",
+      "mission": "Two stones, two voices",
+      "mission1": "One stone already works. Its turtle, named sol, listens with when turtle clicked, and the matching action plays sol. Copy the start, when turtle clicked and action blocks to build a second key with its own name and its own note, press Play, then click your stones.",
+      "secrets": "Hidden voices",
+      "secrets1": "Once two stones answer you, try one new idea. Each one hides a badge.",
+      "help": {
+        "nameKeys": {
+          "title": "Name your keys",
+          "text": "Put a set name block at the top of each key's start stack and give every key its own name, like do and re."
+        },
+        "spreadKeys": {
+          "title": "Spread the keys",
+          "text": "Put a set xy block at the top of each key's start stack, with a different x for each key, so the stones stand apart along the sand."
+        },
+        "addDrum": {
+          "title": "Add a drum",
+          "text": "Put a drum block inside a note in one of the key actions, so that stone answers with a drum under its note."
+        },
+        "addAvatar": {
+          "title": "Add an avatar",
+          "text": "Put an avatar block at the top of a key's start stack and choose a picture, so each key wears a face of its own."
+        }
+      },
+      "notYet": {
+        "title": "The stones stay quiet",
+        "text": "Choon hears one stone answer your hand, but a piano needs more than one key. Copy the blocks to build a second key with its own note, then press Check my work."
+      },
+      "rewards": {
+        "1": "Melody fragment #10",
+        "2": "Captain's journal page #10",
+        "3": "Treasure clue: A stone answers only the hand that touches it."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Stone Singer",
+          "message": "You touch the first stone and it sings, then the second answers in a different voice. The shore has a piano again."
+        },
+        "keyNamer": {
+          "label": "Key Namer",
+          "message": "Hidden discovery: Key Namer. Every stone knows its own name now, so Lyra can call any of them."
+        },
+        "keySpacer": {
+          "label": "Key Spacer",
+          "message": "Hidden discovery: Key Spacer. The stones stand apart along the sand, so your hand never hits two at once."
+        },
+        "drumKey": {
+          "label": "Drum Key",
+          "message": "Hidden discovery: Drum Key. A stone answers with a drum under its note, and the sand shakes a little."
+        },
+        "avatarKey": {
+          "label": "Face of the Stone",
+          "message": "Hidden discovery: Face of the Stone. Each key wears a face of its own, and the shore looks back at you."
+        }
+      }
+    }
+  }
+}

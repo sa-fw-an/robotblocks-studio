@@ -6,8 +6,9 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { CodeView } from '../tools/code-view';
+import { TEST_PLUGINS } from './test-blocks';
 
-/** What the tool did: the blocks it showed, the words it said, and the steps it applied. */
+/** What the tool did: the blocks it showed, the words it said, the steps it applied, and its Play presses. */
 type CodeRecord = {
   shown: BlockId[];
   said: string[];
@@ -15,6 +16,13 @@ type CodeRecord = {
   unsavedWork: boolean[];
   // How many times the tool read the project.
   reads: number;
+  plays: number;
+  // What the stand-in Play gives back: whether a stack started.
+  playStarts: boolean;
+  // Each project played without saving, with the blocks it pauses at.
+  ran: { project: Project; pauseAt: readonly BlockId[] }[];
+  // Each press of Stop, Step or Continue.
+  controls: string[];
 };
 
 function findEnglish(fullKey: string): string {
@@ -29,7 +37,6 @@ function findEnglish(fullKey: string): string {
 function fakeWindow(record: CodeRecord): ToolWindow {
   return {
     openedFrom: undefined,
-    mode: 'floating',
     saved: undefined,
     savedWork: undefined,
     saveWork: () => undefined,
@@ -39,26 +46,57 @@ function fakeWindow(record: CodeRecord): ToolWindow {
   };
 }
 
-/** Shows the Code tool on a project, and gives a way to change the project as the Program would. */
-export async function showCode(project: Project) {
-  const record: CodeRecord = { shown: [], said: [], applied: [], unsavedWork: [], reads: 0 };
-  const shown = { project };
+// Base parts that keep what the tool did in `record`, and read the project from `readProject`.
+function recordingBase(record: CodeRecord, readProject: () => Project) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.showBlock = (id) => record.shown.push(id);
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.announce = (words) => record.said.push(words);
   base.notify = (notification) => record.said.push(notification.words);
+  base.tools.play = () => {
+    record.plays += 1;
+    return Promise.resolve(record.playStarts);
+  };
+  base.tools.playProject = (project, options) => {
+    record.ran.push({ project, pauseAt: options?.pauseAt ?? [] });
+    return Promise.resolve(record.playStarts);
+  };
+  base.tools.stop = () => record.controls.push('stop');
+  base.tools.step = () => {
+    record.controls.push('step');
+    return Promise.resolve();
+  };
+  base.tools.resume = () => record.controls.push('resume');
+  base.engine = { ...base.engine, status: () => 'stopped' };
   base.program = {
     ...base.program,
     read: () => {
       record.reads += 1;
-      return shown.project;
+      return readProject();
     },
     apply: (step) => record.applied.push(step),
   };
+  return base;
+}
+
+/** Shows the Code tool on a project, and gives a way to change the project as the Program would. */
+export async function showCode(project: Project) {
+  const record: CodeRecord = {
+    shown: [],
+    said: [],
+    applied: [],
+    unsavedWork: [],
+    reads: 0,
+    plays: 0,
+    playStarts: true,
+    ran: [],
+    controls: [],
+  };
+  const shown = { project };
+  const base = recordingBase(record, () => shown.project);
   const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
+    chosen: [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
     base,
     reportError: (error) => {
       throw error;
@@ -73,5 +111,9 @@ export async function showCode(project: Project) {
       await Promise.resolve();
     });
   };
-  return { record, changeProject };
+  // Acts out a run's message, as the engine or a plugin would send it.
+  const sendMessage = (name: string, data: PlainValue) => {
+    kernel.messages.send(name, data);
+  };
+  return { record, changeProject, sendMessage };
 }

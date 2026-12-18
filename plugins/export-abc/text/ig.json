@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Mbupụ ABC",
+  "description": "Ọ na-echekwa egwu ọrụ na-egwu dị ka ABC, ụdị ederede dị mkpụmkpụ nke akwụkwọ egwu ọtụtụ weebụsaịtị nwere ike igosi ma gwuo.",
+  "label": "Akwụkwọ egwu ABC",
+  "save-abc": {
+    "label": "chekwaa dị ka ABC",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Na-echekwa egwu nke ọgbụgba a gwuru ruo ugbu a dị ka faịlụ ABC."
+  }
+}

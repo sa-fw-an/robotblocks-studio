@@ -1,5 +1,5 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 
 /** One block of an old project: `[id, name or [name, { value }], x, y, connections]`. */
 export type OldBlock = {
@@ -11,20 +11,40 @@ export type OldBlock = {
   isCollapsed: boolean;
   // The old app writes `"muted": true` on a start block whose turtle is muted.
   isMuted: boolean;
+  // The old app writes `"name": "piano"` on a start block whose turtle has a name.
+  startName: string | undefined;
+  // The old app writes `"xcor"`, `"ycor"` and `"heading"` on a start block: where its turtle was when saved.
+  startPlace: { x: number; y: number; heading: number } | undefined;
   x: number;
   y: number;
   // The block above or around it first, then its docks in the old app's order.
   connections: (number | null)[];
 };
 
-type NameAndValue = Pick<OldBlock, 'name' | 'value' | 'isCollapsed' | 'isMuted'>;
+type NameAndValue = Pick<
+  OldBlock,
+  'name' | 'value' | 'isCollapsed' | 'isMuted' | 'startName' | 'startPlace'
+>;
 
 function isConnections(value: PlainValue | undefined): value is (number | null)[] {
   return isList(value) && value.every((item) => item === null || typeof item === 'number');
 }
 
+// Old files written before turtles were saved have no place; a missing heading faces up.
+function readStartPlace(extra: PlainObject): OldBlock['startPlace'] {
+  const { xcor, ycor, heading } = extra;
+  if (typeof xcor !== 'number' || typeof ycor !== 'number') return undefined;
+  return { x: xcor, y: ycor, heading: typeof heading === 'number' ? heading : 0 };
+}
+
 function readNameAndValue(entry: PlainValue | undefined): NameAndValue | undefined {
-  const plain = { value: undefined, isCollapsed: false, isMuted: false };
+  const plain = {
+    value: undefined,
+    isCollapsed: false,
+    isMuted: false,
+    startName: undefined,
+    startPlace: undefined,
+  };
   if (typeof entry === 'string') return { ...plain, name: entry };
   if (!isList(entry) || typeof entry[0] !== 'string') return undefined;
   // Newer files write `["number", { "value": 4 }]`; the oldest write `["number", 4]`.
@@ -35,6 +55,8 @@ function readNameAndValue(entry: PlainValue | undefined): NameAndValue | undefin
     value: extra.value,
     isCollapsed: extra.collapsed === true,
     isMuted: extra.muted === true,
+    startName: typeof extra.name === 'string' ? extra.name : undefined,
+    startPlace: readStartPlace(extra),
   };
 }
 

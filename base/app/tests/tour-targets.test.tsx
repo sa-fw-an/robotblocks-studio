@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { showWindow, SEA_WITH_PIECES } from './window-setup';
+import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 
@@ -28,12 +29,10 @@ test('a tour finds every space, every piece and every tool window by its name, n
       'palette.bar',
       'workspace',
       'stage',
-      'side.panels',
       'status.bar',
       'sea.boat',
       'sea.harbour',
       'sea.waves',
-      'sea.log',
       'sea.tide',
       'tool.sea.net',
     ]),

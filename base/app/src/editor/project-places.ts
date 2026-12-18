@@ -1,6 +1,5 @@
-import { isList } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectBlock, ProjectSlotValue, Stack } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
+import { isList, pluggedBlockId } from '@rbs/plugin-api';
+import type { BlockId, Project, ProjectSlotValue, Stack } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 
 /** Where every block sits now, as the spot it fills. A stack top fills a `newStack` spot at its position. */
@@ -38,16 +37,6 @@ export function findPlaces(project: Project): Places {
     }
   }
   return places;
-}
-
-/** The block and every block under it, following `next`. */
-export function listChain(
-  blocks: Record<BlockId, ProjectBlock>,
-  first: BlockId | undefined,
-): BlockId[] {
-  const chain: BlockId[] = [];
-  for (let id = first; id !== undefined; id = blocks[id]?.next) chain.push(id);
-  return chain;
 }
 
 /** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ and tidy up follow. */

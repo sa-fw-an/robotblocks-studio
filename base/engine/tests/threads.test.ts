@@ -2,7 +2,7 @@ import type { ProjectBlock, ThreadStartCtx } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
 import type { RunMessage } from '../src/index';
-import { makeProject, makeRunParts, saidWords } from './test-program';
+import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
 
 function namedMessages(messages: readonly RunMessage[], name: string): RunMessage[] {
   return messages.filter((message) => message.name === name);
@@ -183,12 +183,13 @@ test('a Play stack past the thread limit is reported, and the other stacks run',
 
 test('an outside trigger past the thread limit is reported instead of thrown', async () => {
   const extra = { k1: { name: 'test.key' } };
-  const result = await runHeadless(makeRunParts(makeBusyProject(extra, ['k1'])), {
-    seed: 1,
-    inputs: [{ at: 0.5, trigger: 'test.keyPressed', data: null }],
-  });
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(makeBusyProject(extra, ['k1'])));
+  await engine.play(1);
+  clock.advance(0);
+  engine.trigger('test.keyPressed', null);
 
-  expect(result.errors).toMatchObject([{ data: { block: 'k1', code: 'tooManyThreads' } }]);
+  const errors = namedMessages(messages, 'run.blockFailed');
+  expect(errors).toMatchObject([{ data: { block: 'k1', code: 'tooManyThreads' } }]);
 });
 
 const waitingProject = makeProject(
@@ -260,7 +261,7 @@ const selfStarting = makeProject(
 );
 
 test('a stack that triggers itself restarts, so the blocks after the trigger never run', async () => {
-  const result = await runHeadless(makeRunParts(selfStarting), { seed: 1, maxBlocks: 100 });
+  const result = await runHeadless(makeRunParts(selfStarting), { seed: 1, maxTime: 0.05 });
   const said = namedMessages(result.messages, 'test.said');
 
   expect(said.every((message) => message.data === 'before')).toBe(true);

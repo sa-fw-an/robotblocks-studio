@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Ferramentas",
+  "description": "A paleta Blocos de ferramentas, onde cada plugin de ferramenta coloca o bloco que abre a sua ferramenta, e os grupos da lista de ferramentas.",
+  "palettes": {
+    "tools": "Blocos de ferramentas"
+  },
+  "groups": {
+    "make": "Fazer música",
+    "pitch": "Alturas e escalas",
+    "time": "Tempo",
+    "sound": "Som",
+    "check": "Ver e conferir",
+    "bring": "Trazer coisas",
+    "project": "Projeto"
+  }
+}

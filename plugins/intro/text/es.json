@@ -1,0 +1,29 @@
+{
+  "title": "Introducción",
+  "description": "Una película corta que se ve la primera vez que se abre la app: un mundo tranquilo despierta cuando los bloques encajan.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Encaja. Toca. Crea.",
+  "chapterLine": "Capítulo 1 · Crea algo",
+  "captions": {
+    "quiet": "Hubo un tiempo en que el mundo estaba en silencio.",
+    "firstBlock": "Entonces alguien encajó el primer bloque.",
+    "townWakes": "Cada bloque hizo un sonido, y el pueblo despertó.",
+    "turtleDraws": "La tortuga despertó y empezó a dibujar.",
+    "yourTurn": "Ahora te toca a ti."
+  },
+  "blocks": {
+    "start": "empezar",
+    "noteC": "tocar nota Do",
+    "noteE": "tocar nota Mi",
+    "drum": "tocar tambor",
+    "noteG": "tocar nota Sol",
+    "penDown": "bajar lápiz"
+  },
+  "soundOff": "Sonido apagado",
+  "soundOn": "Sonido encendido",
+  "continue": "Continuar"
+}

@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Faịlụ ABC",
+  "description": "Ọ na-eme ka Bubata egwu gụọ faịlụ akwụkwọ egwu ABC (.abc), egwu ọ bụla n'akwụkwọ egwu n'onwe ya.",
+  "noTune": "Faịlụ ahụ enweghị egwu ABC ọ bụla. Egwu ọ bụla na-amalite n'ahịrị dị ka X:1.",
+  "tooLong": "Egwu ahụ ga-egwu ogologo oge karịrị akarị: ugboro ugboro ya ma ọ bụ mwụli D.C. na D.S. ya na-agagharị ọtụtụ ugboro. Faịlụ ahụ nwere ike imebi."
+}

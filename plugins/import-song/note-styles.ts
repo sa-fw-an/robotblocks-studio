@@ -1,4 +1,4 @@
-import type { NewBlock } from '../tools/services';
+import type { NewBlock } from '@rbs/plugin-api';
 import type { Segment } from './part-segments';
 import type { Hairpin } from './services';
 

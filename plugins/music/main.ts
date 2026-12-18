@@ -1,4 +1,5 @@
 import type { LogicService } from '../logic/services';
+import type { StageGridsService } from '../stage/services';
 import { definePlugin } from '@rbs/plugin-api';
 import noteBlock from './blocks/note';
 import restBlock from './blocks/rest';
@@ -13,6 +14,8 @@ import onEveryNoteBlock from './blocks/on-every-note';
 import beatCountBlock from './blocks/beat-count';
 import notesPlayedBlock from './blocks/notes-played';
 import wholeNotesPlayedBlock from './blocks/whole-notes-played';
+import noteCountBlock from './blocks/note-count';
+import noteValuesSumBlock from './blocks/note-values-sum';
 import pitchBlock from './blocks/pitch';
 import pitchNumberBlock from './blocks/pitch-number';
 import hertzBlock from './blocks/hertz';
@@ -99,6 +102,7 @@ import beatFactorBlock from './blocks/beat-factor';
 import currentMeterBlock from './blocks/current-meter';
 import accentBlock from './blocks/accent';
 import setInstrumentVolumeBlock from './blocks/set-instrument-volume';
+import instrumentVolumeForBlock from './blocks/instrument-volume-for';
 import setPanBlock from './blocks/set-pan';
 import volumeBlock from './blocks/volume';
 import instrumentVolumeBlock from './blocks/instrument-volume';
@@ -109,19 +113,21 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { printedPitchText } from './printed-pitch';
+import { makeSettingsService } from './settings-service';
 import { makeTempoService } from './tempo-service';
-import { listModes } from './modes';
+import { makeModesService } from './modes-service';
 import { makePitchesService } from './pitches-service';
 import { makeKeyService } from './key-service';
 import { makeNoteHearers } from './note-hearers';
 import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { STACK_SOUND_ITEMS } from './stack-sound';
+import { staffOffer } from './staff-choices';
 import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
 import { makeWordsService } from './words-service';
 import { noteValueSlotType } from './slots/note-value';
-import { pitchSlotType, pitchValueType } from './slots/pitch';
+import { pitchSlotType } from './slots/pitch';
 
 export default definePlugin({
   blocks: [
@@ -139,6 +145,8 @@ export default definePlugin({
     beatCountBlock,
     notesPlayedBlock,
     wholeNotesPlayedBlock,
+    noteCountBlock,
+    noteValuesSumBlock,
     pitchBlock,
     fixedPitchBlock,
     pitchNumberBlock,
@@ -227,6 +235,7 @@ export default definePlugin({
     currentMeterBlock,
     accentBlock,
     setInstrumentVolumeBlock,
+    instrumentVolumeForBlock,
     setPanBlock,
     volumeBlock,
     instrumentVolumeBlock,
@@ -243,7 +252,6 @@ export default definePlugin({
   templates: MUSIC_TEMPLATES,
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],
-  valueTypes: [pitchValueType],
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
@@ -253,11 +261,15 @@ export default definePlugin({
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));
     api.services.provide('music.tempo', makeTempoService(api));
+    api.services.provide('music.settings', makeSettingsService(api));
     api.services.provide('music.pitches', makePitchesService());
-    api.services.provide('music.modes', { listModes });
+    api.services.provide('music.modes', makeModesService());
     api.services.provide('music.key', makeKeyService(api));
     api.services.provide('music.notes', makeNoteHearers());
     api.services.provide('music.words', makeWordsService(api));
     api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
+    api.services
+      .find<StageGridsService>('stage.grids')
+      ?.offerGrids(staffOffer((key) => api.text.find(key)));
   },
 });

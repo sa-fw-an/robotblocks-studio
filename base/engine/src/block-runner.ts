@@ -1,4 +1,4 @@
-import { isList, START_MOUTH } from '@rbs/plugin-api';
+import { isList, listChain, START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -13,7 +13,6 @@ import type {
   SlotDefinition,
   Value,
 } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
@@ -128,7 +127,7 @@ function workOutLazySlot(
 function isLastBlockOf(run: StackRun, id: BlockId, top: BlockId): boolean {
   const { thread, state } = run;
   if (run.top !== top || thread.calledFrom.length === 0 || thread.backwardDepth > 0) return false;
-  return listChain(run, firstBlockOfStack(state, top)).at(-1) === id;
+  return listChain(state.readProject(), firstBlockOfStack(state, top)).at(-1) === id;
 }
 
 function* runStackInThread(
@@ -149,6 +148,8 @@ function* runStackInThread(
 function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   run.thread.activeBlocks.push({ block: id, top: run.top });
   yield* passLoopGuard(run);
+  // Pausing first makes this block wait, so Step or Continue runs it.
+  if (run.state.pauseAt.has(id)) run.state.pauseRun(id);
   yield* waitUntilAllowed(run);
   const block = readBlock(run.state, id);
   const found = run.state.blocks.get(block.name);
@@ -222,14 +223,6 @@ function* runBlocks(
   return undefined;
 }
 
-function listChain(run: StackRun, first: BlockId | undefined): BlockId[] {
-  const ids: BlockId[] = [];
-  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next) {
-    ids.push(id);
-  }
-  return ids;
-}
-
 function* runMouth(
   run: StackRun,
   holder: BlockId,
@@ -252,7 +245,7 @@ function* runBlocksBackward(
   first: BlockId | undefined,
   eachTimes: number,
 ): MayPause<Signal | undefined> {
-  for (const id of listChain(run, first).reverse()) {
+  for (const id of listChain(run.state.readProject(), first).reverse()) {
     const signal = yield* runOneBlockTimes(run, id, eachTimes);
     if (signal !== undefined) return signal;
   }

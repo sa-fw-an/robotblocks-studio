@@ -1,13 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { waitForStillPage } from './app-page';
 import { roundedBox } from './phone-page';
-import {
-  TABLET,
-  fingerTap,
-  fingerTapAt,
-  openAppByTouch,
-  openToolByTouch,
-  tapProjectAction,
-} from './touch-page';
+import { TABLET, fingerTap, fingerTapAt, openAppByTouch, openToolByTouch } from './touch-page';
+import { tapFromProjectMenu } from './project-menu-page';
 
 // How far into a window's body a finger taps, clear of its edges.
 const BODY_INSET = 8;
@@ -24,6 +19,8 @@ test.describe('on a tablet, where tool windows float', () => {
   }) => {
     const tempo = await openToolByTouch(page, 'Tempo');
     await openToolByTouch(page, 'Status');
+    // Measured once both windows have finished opening.
+    await waitForStillPage(page);
     const before = await roundedBox(tempo);
 
     // Near the top of its body, which the window in front does not cover.
@@ -46,12 +43,12 @@ test.describe('on a tablet, where tool windows float', () => {
   // A touch screen keeps a tapped button "hovered" until the next tap, so a tip shown on hover would stay.
   test('a tapped icon button leaves no tip showing', async ({ page }) => {
     const tempo = await openToolByTouch(page, 'Tempo');
-    const rollUp = tempo.getByRole('button', { name: 'Roll up' });
+    const maximize = tempo.getByRole('button', { name: 'Maximize' });
 
-    await fingerTap(page, rollUp);
+    await fingerTap(page, maximize);
 
-    const rollDown = tempo.getByRole('button', { name: 'Roll down' });
-    const tip = await rollDown.evaluate((button) => getComputedStyle(button, '::after').visibility);
+    const restore = tempo.getByRole('button', { name: 'Restore size' });
+    const tip = await restore.evaluate((button) => getComputedStyle(button, '::after').visibility);
     expect(tip).toBe('hidden');
   });
 
@@ -69,6 +66,20 @@ test.describe('on a tablet, where tool windows float', () => {
   });
 });
 
+test.describe('on a tablet, the tray', () => {
+  test.use({ viewport: TABLET });
+
+  test('minimize and the tray chip answer a tap', async ({ page }) => {
+    const tempo = await openToolByTouch(page, 'Tempo');
+
+    await fingerTap(page, tempo.getByRole('button', { name: 'Minimize' }));
+    await expect(tempo).toBeHidden();
+    await fingerTap(page, page.getByRole('button', { name: 'Bring back Tempo' }));
+
+    await expect(tempo).toBeVisible();
+  });
+});
+
 test.describe('on a phone, where tools and dialogs fill the screen', () => {
   test("tapping a tool sheet's close button closes it", async ({ page }) => {
     const tempo = await openToolByTouch(page, 'Tempo');
@@ -78,15 +89,22 @@ test.describe('on a phone, where tools and dialogs fill the screen', () => {
     await expect(tempo).toHaveCount(0);
   });
 
+  test('a tool sheet has no minimize: it already fills the phone', async ({ page }) => {
+    const tempo = await openToolByTouch(page, 'Tempo');
+
+    await expect(tempo.getByRole('button', { name: 'Minimize' })).toHaveCount(0);
+  });
+
   test("tapping a dialog's close button, then Settings' close button, closes each", async ({
     page,
   }) => {
-    await tapProjectAction(page, 'Tools…');
-    const tools = page.getByRole('dialog', { name: 'Tools' });
+    await tapFromProjectMenu(page, 'Examples…');
+    const examples = page.getByRole('dialog', { name: 'Examples' });
 
-    await fingerTap(page, tools.getByRole('button', { name: 'Close Tools' }));
-    await expect(tools).toHaveCount(0);
+    await fingerTap(page, examples.getByRole('button', { name: 'Close Examples' }));
+    await expect(examples).toHaveCount(0);
 
+    await page.getByRole('button', { name: 'Settings', exact: true }).tap();
     const settings = page.getByRole('dialog', { name: 'Settings' });
     await fingerTap(page, page.getByRole('button', { name: 'Close settings' }));
     await expect(settings).toHaveCount(0);

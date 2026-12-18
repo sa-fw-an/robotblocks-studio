@@ -1,0 +1,38 @@
+{
+  "title": "LilyPond hurquña",
+  "description": "Mä proyecto waqayki uka música mä LilyPond archiwjam waqaychi, LilyPond ukax ñit'it partiturar tukuyi.",
+  "label": "LilyPond partitura",
+  "settings": {
+    "title": {
+      "label": "Partitura sutipa (ch'usa: proyecto sutipa)"
+    },
+    "fileName": {
+      "label": "Archiwu sutipa (ch'usa: proyecto sutipa)"
+    },
+    "author": {
+      "label": "Qillqiri, compositor ukham qillqata"
+    },
+    "includesMidi": {
+      "label": "Mä MIDI archiwsa luraña"
+    },
+    "includesTablature": {
+      "label": "Guitarra tablatura yapxataña"
+    },
+    "dedication": {
+      "label": "Katuyaña"
+    },
+    "copyright": {
+      "label": "Qillqirin derechopa"
+    },
+    "tagline": {
+      "label": "Kayu siqi (ch'usa: sapa kuti ukhamarjama)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond ukham waqaychaña",
+    "slots": {
+      "file": "archiwu"
+    },
+    "help": "Aka sarantax jichhakam waqayki uka música LilyPond archiwur waqaychi."
+  }
+}

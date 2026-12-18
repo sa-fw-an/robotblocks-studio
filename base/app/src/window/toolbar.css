@@ -19,7 +19,7 @@
   min-width: 0;
 }
 
-/* On a wide window the run tray sits in the middle: both sides share the room left over equally.
+/* On a wide window the run buttons sit in the middle: both sides share the room left over equally.
    The end keeps room for all its buttons; a long title gives way with "…". */
 @media (min-width: 1024px) {
   .rbs-toolbar-start,
@@ -57,7 +57,7 @@
   min-height: var(--rbs-touch);
   align-items: flex-start;
   margin-block-end: calc(1.25em - var(--rbs-touch));
-  margin-inline-start: -0.25rem;
+  translate: -0.25rem 0;
   padding: 0;
   font: inherit;
   font-size: 0.9375rem;
@@ -68,6 +68,12 @@
   border: none;
   text-align: start;
   cursor: text;
+}
+
+/* The words' padding is pulled back so they line up with the save state under them. A shift, not a
+   negative margin, so the title's width still fits the whole name. */
+[dir='rtl'] .rbs-title-name {
+  translate: 0.25rem 0;
 }
 
 /* A long title is cut with "…"; the whole title is in its tip. */
@@ -109,20 +115,8 @@
 }
 
 /* The rename box, drawn like every text box (look.css). Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
-.rbs-title-field {
-  box-sizing: border-box;
-  width: 14rem;
-  max-width: 100%;
-  min-height: var(--rbs-touch);
-  padding: 0 0.5rem;
-  font-size: max(1rem, 16px);
-  font-weight: var(--rbs-weight-strong);
-}
 
 /* While renaming, the save state steps aside, so the box fits and the toolbar keeps its height. */
-.rbs-title:has(.rbs-title-field) .rbs-title-save {
-  display: none;
-}
 
 /* Undo and redo are one small group, set apart from the title by a hairline. */
 .rbs-undo-redo {
@@ -181,8 +175,17 @@
   cursor: default;
 }
 
+/* A greyed button greys only its icon, so its tip, which says why, stays easy to read. */
+.rbs-icon-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.rbs-icon-button[aria-disabled='true'] .rbs-icon {
+  opacity: 0.4;
+}
+
 @media (hover: hover) {
-  .rbs-icon-button:not(:disabled):hover {
+  .rbs-icon-button:not(:disabled, [aria-disabled='true']):hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
@@ -223,6 +226,22 @@
   }
 }
 
+/* A button whose panel is open hides its tip: the panel shows what it does, and would cover half the tip. */
+:is(.rbs-icon-button, .rbs-square-button)[data-tip][aria-expanded='true']::after {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A greyed button's tip also says why it is off, so it may wrap; it hangs toward the inside of the toolbar's
+   end, where the window's edge would cut it off. */
+.rbs-toolbar-end .rbs-icon-button[aria-disabled='true'][data-tip]::after {
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: 16rem;
+  white-space: normal;
+  transform-origin: var(--rbs-tip-end-origin);
+}
+
 /* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge
    would cut a centred tip off. They grow from the button's end corner, which flips right to left. */
 :root {
@@ -248,7 +267,7 @@
   transform-origin: var(--rbs-tip-end-origin);
 }
 
-/* The run controls are one tray of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
+/* The run controls are one row of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
    the speed. The welcome tour shows the very same buttons. */
 .rbs-run {
   display: flex;

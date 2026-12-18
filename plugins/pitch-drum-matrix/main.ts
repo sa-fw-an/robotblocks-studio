@@ -29,6 +29,9 @@ export default definePlugin({
     {
       name: 'matrix',
       title: 'pitch-drum-matrix.title',
+      description: 'pitch-drum-matrix.toolDescription',
+      group: 'tools.make',
+      color: 'drums.drum',
       icon: 'grid',
       view: MatrixView,
       minWidth: 320,

@@ -1,0 +1,91 @@
+/* The tools list: tools under small group headings, each a row with its tile, name and one line. */
+.rbs-tools-group + .rbs-tools-group {
+  margin-block-start: 1rem;
+}
+
+/* The heading's look comes from rbs-tool-heading in tool-parts.css; this lines it up with the rows. */
+.rbs-tools-group .rbs-tools-group-title {
+  margin-block-end: 0.25rem;
+  padding-inline: 0.5rem;
+}
+
+.rbs-tools-group-list {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The element names lift these rules over a dialog's own button look, so the rows stay flat in any panel. */
+ul.rbs-tools-group-list button.rbs-tools-row {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.125rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  ul.rbs-tools-group-list button.rbs-tools-row:hover {
+    background: var(--rbs-surface-hover);
+  }
+}
+
+.rbs-tools-tile {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--rbs-radius-control);
+  background: color-mix(in srgb, currentcolor 32%, var(--ui-panel));
+  color: var(--ui-muted);
+}
+
+/* The tile's text colour is the tool's colour, for the wash; the icon itself stays in the words' colour. */
+.rbs-tools-tile .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-text);
+}
+
+.rbs-tools-row-title {
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* A row with no line under its name keeps its name beside the middle of the tile. */
+.rbs-tools-row-title:last-child {
+  grid-row: span 2;
+}
+
+.rbs-tools-row-description {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ul.rbs-tools-group-list button.rbs-tools-row {
+    transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}
+
+/* No tool is on yet: the quiet line, then the button that leads to the tools to turn on, in the middle. */
+.rbs-tools-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-end: 1rem;
+}

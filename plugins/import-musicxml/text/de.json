@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML-Dateien",
+  "description": "Lässt Musik importieren MusicXML-Notendateien lesen (.musicxml, .xml und gepackte .mxl).",
+  "notXml": "Diese Datei ist keine MusicXML-Datei: Sie ist kein XML oder sie ist kaputt.",
+  "notMusicXml": "Diese XML-Datei enthält keine MusicXML-Noten.",
+  "brokenMxl": "Diese gepackte MusicXML-Datei (.mxl) ist kaputt oder enthält keine Partitur.",
+  "tooLong": "Diese Musik würde zu lange spielen: Ihre Wiederholungen oder ihre D.C.- und D.S.-Sprünge laufen zu oft im Kreis. Die Datei ist vielleicht kaputt."
+}

@@ -1,165 +1,552 @@
 {
-  "title": "Lógica rehegua",
+  "title": "Lógica",
+  "description": "Jeheko jey, poravo, apopy, mba’eryru, ñemomarandu, papaha, heẽ/nahániri ha jehai.",
+  "printed": "Haipyre ojehaíva",
   "palettes": {
     "flow": "Syry",
     "action": "Apopy",
     "boxes": "Mba’eryru",
     "number": "Papaha",
-    "boolean": "Boleano",
+    "boolean": "Heẽ/nahániri",
     "extras": "Ijykepegua"
   },
+  "templates": {
+    "switch": "poravoha"
+  },
+  "errors": {
+    "reservedName": "'{name}' ndaikatúi ojeipuru mba’eryru réra ramo. Eiporavo ambue.",
+    "noVariable": "Ndaipóri mba’eryru hérava '{name}'.",
+    "variableNotNumber": "Mba’eryru '{name}' oguerekova’erã papaha oñemoambue hag̃ua.",
+    "noAction": "Ndaipóri apopy hérava '{name}'.",
+    "twoActions": "Oĩ mokõi apopy hérava '{name}'.",
+    "noReturnValue": "Apopy '{name}' nome’ẽi jey tepy.",
+    "notInAction": "Kóva omba’apo apopy ryepýpe añoite.",
+    "notInSwitch": "Kóva omba’apo ‘poravoha’ ryepýpe añoite.",
+    "noInput": "Ko apopy nome’ẽi chupe entrada papaha {number}.",
+    "divideByZero": "Ndaikatúi rembojaoi cero rehe.",
+    "noAnswer": "Ndaipóri mbohovái upévape g̃uarã.",
+    "negativeSquareRoot": "Ndaikatúi reguenohẽ {value} hapo, cero-gui sa’ive rupi.",
+    "notFromMinusOneToOne": "Kóva oikotevẽ papaha −1 guive 1 peve, ha katu ha’e {value}.",
+    "emptyRange": "Karapegui ha yvategui oikova’erã papaha iñambuéva.",
+    "notWhole": "Mokõive papaha ha’eva’erã papaha ipy’ỹva, ha katu ha’e {left} ha {right}."
+  },
+  "repeat": {
+    "label": "japo jey",
+    "slots": {
+      "times": "jey"
+    },
+    "help": "Omboguata bloque ryepýpe jey jey, mboy jey reipotáva."
+  },
   "forever": {
-    "label": "tapiã guarã"
+    "label": "tapiã guarã",
+    "help": "Omboguata bloque ryepýpe jey jey, programa opyta peve."
+  },
+  "if": {
+    "label": "ramo",
+    "slots": {
+      "test": "ñeha’ã"
+    },
+    "help": "Omboguata bloque ryepýpe ñeha’ã heẽ ramo añoite."
   },
   "if-else": {
+    "label": "ramo",
+    "slots": {
+      "test": "ñeha’ã"
+    },
     "mouths": {
       "then": "upéicharõ",
       "else": "osino"
-    }
+    },
+    "help": "Ñeha’ã heẽ ramo, omboguata bloque oĩva ‘upéicharõ’-pe. Nahániriramo, omboguata bloque oĩva ‘osino’-pe."
+  },
+  "while": {
+    "label": "aja",
+    "slots": {
+      "test": "ñeha’ã"
+    },
+    "help": "Omboguata bloque ryepýpe jey jey, ñeha’ã heẽ aja."
+  },
+  "until": {
+    "label": "peve",
+    "slots": {
+      "test": "ñeha’ã"
+    },
+    "help": "Omboguata bloque ryepýpe jey jey, ñeha’ã heẽ peve."
+  },
+  "wait-until": {
+    "label": "eha’arõ peve",
+    "slots": {
+      "test": "ñeha’ã"
+    },
+    "help": "Oha’arõ ñeha’ã heẽ peve, upéi ohóvo."
   },
   "switch": {
-    "label": "myandyha",
+    "label": "poravoha",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Emoĩ bloque ‘ha’éramo’ ryepýpe. Omboguata ‘ha’éramo’ peteĩha itepy ojojoguáva ko tepy ndive."
   },
   "case": {
-    "label": "ojehúva",
+    "label": "ha’éramo",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Oike ‘poravoha’ ryepýpe. Omboguata bloque ryepýpe ko tepy ojojoguáramo ‘poravoha’ repy ndive."
   },
   "default": {
-    "label": "upevakuére"
+    "label": "ambuéramo",
+    "help": "Ha’eva’erã bloque paha ‘poravoha’ ryepýpe. Omboguata bloque ryepýpe ndojojoguáiramo mavave ‘ha’éramo’ yvategua."
   },
   "stop": {
-    "label": "Joko"
+    "label": "ejoko",
+    "help": "Osẽ jeheko jey térã apopy oĩháguigui. Mokõivéva okápe, ojoko ko rysýi."
   },
   "start": {
     "label": "ñepyrũ",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Bloque ryepýpe omba’apo remboguejy jave Embopu."
   },
   "action": {
     "label": "apopy",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Peteĩ bloque aty hérava. Emboguata ‘japo’ térã ‘papa’ reheve."
   },
   "do": {
-    "label": "japo",
+    "label": "ejapo",
     "slots": {
-      "name": "Téra",
+      "name": "téra",
       "inputs": "entrada"
-    }
+    },
+    "help": "Omboguata apopy ko téra reheve, ha ome’ẽ chupe ko’ã entrada. Entrada’ỹre, peteĩ apopy ryepýpe, ombohasa upe apopy entrada."
   },
   "calc": {
-    "label": "papa",
+    "label": "epapa",
     "slots": {
-      "name": "Téra",
+      "name": "téra",
       "inputs": "entrada"
-    }
+    },
+    "help": "Omboguata apopy ko téra reheve, ha ome’ẽ jey tepy ojevyuka."
   },
   "input": {
     "label": "entrada",
     "slots": {
       "number": "papaha"
-    }
+    },
+    "help": "Peteĩ entrada oñeme’ẽva ko apopýpe: entrada 1 ha’e peteĩha."
   },
   "return": {
-    "label": "oú jevy",
+    "label": "eme’ẽ jey",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Omohu’ã apopy ha ome’ẽ jey ko tepy ‘papa’-pe."
   },
   "when-i-receive": {
+    "label": "ahupytývo",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Bloque ryepýpe omba’apo ko téra oñemomarandu jave."
   },
   "broadcast": {
-    "label": "ome’ẽ",
+    "label": "emomarandu",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Omoñepyrũ opaite rysýi ‘ahupytývo’ ko téra reheve, upéi ohóvo pya’eterei."
   },
   "broadcast-and-wait": {
+    "label": "emomarandu ha eha’arõ",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Omoñepyrũ opaite rysýi ‘ahupytývo’ ko téra reheve, ha oha’arõ opavave opa peve."
+  },
+  "listen": {
+    "label": "ojehu jave",
+    "slots": {
+      "event": "jehu",
+      "action": "japo"
+    },
+    "help": "Ko’águi, ko téra oñemomarandu jave, omboguata apopy ko rysýi karumbe ramo."
   },
   "set": {
+    "label": "emoĩ",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra",
+      "value": "rehe"
+    },
+    "help": "Omoĩ peteĩ tepy peteĩ mba’eryrúpe."
   },
   "get": {
     "label": "mba’eryru",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ome’ẽ jey tepy oĩva peteĩ mba’eryrúpe."
   },
   "change-by": {
+    "label": "emoambue",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra",
+      "by": "rupi"
+    },
+    "help": "Ombojoapy ko papaha papaha oĩvape mba’eryrúpe. Eipuru papaha sa’ive cero-gui reipe’a hag̃ua."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ombojoapy mokõi papaha. Fracción opyta hekopete. Peteĩva ha’éramo ñe’ẽ, ombojoaju: 'pu ' + 4 ha’e 'pu 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Oipe’a papaha akatúa asúpe oĩvagui. Fracción opyta hekopete."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ombohetajey mokõi papaha. Fracción opyta hekopete."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ombojaoi papaha asúpe oĩva papaha akatúape. Fracción opyta hekopete."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ome’ẽ jey mba’épa opyta ombojaoi rire papaha asúpe oĩva akatúape."
+  },
+  "power": {
+    "label": "potencia",
+    "slots": {
+      "left": "papaha",
+      "right": "potencia"
+    },
+    "help": "Ombohetajey peteĩ papaha ijehe ko’ã jey: 2 potencia 3 ha’e 8."
   },
   "sqrt": {
-    "label": "hapó",
+    "label": "hapo cuadrada",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey papaha, ijehe oñembohetajeývo, ojapóva ko papaha."
   },
   "abs": {
     "label": "abs",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey papaha iseña sa’ive’ỹre."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey papaha iseña ojerévape: 5 oiko −5."
   },
   "round-down": {
-    "label": "convertir un número real a un entero",
+    "label": "emboapu’a guýpe",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey papaha ipy’ỹva ko papaha peve térã iguýpe: 2.5 oiko 2."
+  },
+  "round": {
+    "label": "emboapu’a",
+    "slots": { "value": "papaha" },
+    "help": "Ome’ẽ jey papaha ipy’ỹva hi’aguĩvéva: 2.5 oiko 3 ha 2.4 oiko 2."
+  },
+  "round-up": {
+    "label": "emboapu’a yvatépe",
+    "slots": { "value": "papaha" },
+    "help": "Ome’ẽ jey papaha ipy’ỹva ko papaha peve térã yvatevéva: 2.5 oiko 3."
+  },
+  "random": {
+    "label": "oimeraẽ",
+    "slots": {
+      "from": "guive",
+      "to": "peve"
+    },
+    "help": "Ome’ẽ jey peteĩ papaha ipy’ỹva oñeiporavóva po’ãre, papaha peteĩhágui mokõiha peve."
+  },
+  "one-of": {
+    "label": "peteĩ",
+    "slots": {
+      "left": "kóva",
+      "right": "upéva"
+    },
+    "help": "Ome’ẽ jey peteĩ mokõi tepygui, oñeiporavóva po’ãre."
+  },
+  "distance": {
+    "label": "mombyrykue",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Ome’ẽ jey mboy mombyrýpa oĩ mokõi kyta."
+  },
+  "keep-between": {
+    "label": "ejoko mbytépe",
+    "slots": {
+      "value": "papaha",
+      "low": "karape",
+      "high": "yvate"
+    },
+    "help": "Ome’ẽ jey papaha, ha katu araka’eve karape guýpe térã yvate ári: 15 ojokóva 0 ha 10 mbytépe ha’e 10. Karape ha yvate ikatu oĩ oimeraẽ hendápe."
+  },
+  "blend": {
+    "label": "embojehe’a",
+    "slots": {
+      "from": "guive",
+      "to": "peve",
+      "amount": "hetakue"
+    },
+    "help": "Ome’ẽ jey peteĩ papaha tape mbytépe papaha peteĩhágui mokõiha peve: hetakue 0 ha’e peteĩha, 1 ha’e mokõiha, 0.5 ha’e mbyteve."
+  },
+  "rescale": {
+    "label": "emohenda jey escala",
+    "slots": {
+      "value": "papaha",
+      "from-low": "karapegui",
+      "from-high": "yvategui",
+      "to-low": "karape peve",
+      "to-high": "yvate peve"
+    },
+    "help": "Omongu’e peteĩ papaha peteĩ rango-gui ambuépe: 5 oĩ mbytépe 0-gui 10 peve, upévare oiko 50, mbytépe 0-gui 100 peve."
+  },
+  "gcd": {
+    "label": "mcd",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ome’ẽ jey papaha ipy’ỹva tuichavéva ombojaóiva mokõive papaha: 12 ha 18 mcd ha’e 6."
+  },
+  "lcm": {
+    "label": "mcm",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Ome’ẽ jey papaha ipy’ỹva michĩvéva mokõive papaha ombojaóiva: 4 ha 6 mcm ha’e 12."
+  },
+  "sin": {
+    "label": "sen",
+    "slots": { "value": "ángulo" },
+    "help": "Ome’ẽ jey peteĩ ángulo radián-pe seno. π radián ha’e mbyte jere."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "ángulo" },
+    "help": "Ome’ẽ jey peteĩ ángulo radián-pe coseno. π radián ha’e mbyte jere."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "ángulo" },
+    "help": "Ome’ẽ jey peteĩ ángulo radián-pe tangente. π radián ha’e mbyte jere."
+  },
+  "asin": {
+    "label": "asen",
+    "slots": { "value": "papaha" },
+    "help": "Ome’ẽ jey ángulo, radián-pe, iseno ha’éva ko papaha. Papaha oĩva’erã −1 guive 1 peve."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "papaha" },
+    "help": "Ome’ẽ jey ángulo, radián-pe, icoseno ha’éva ko papaha. Papaha oĩva’erã −1 guive 1 peve."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "papaha" },
+    "help": "Ome’ẽ jey ángulo, radián-pe, itangente ha’éva ko papaha."
+  },
+  "to-degrees": {
+    "label": "grado-pe",
+    "slots": { "value": "ángulo" },
+    "help": "Omoambue ángulo radián-pe grado-pe: π oiko 180."
+  },
+  "to-radians": {
+    "label": "radián-pe",
+    "slots": { "value": "ángulo" },
+    "help": "Omoambue ángulo grado-pe radián-pe: 180 oiko π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Ome’ẽ jey π, 3.14159 rupi: mboy jey peteĩ círculo pypuku oike ijembe’ýre."
+  },
+  "e": {
+    "label": "e",
+    "help": "Ome’ẽ jey papaha e, 2.71828 rupi."
+  },
+  "and": {
+    "label": "ha",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ mokõivéva heẽ ramo."
+  },
+  "or": {
+    "label": "térã",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ peteĩ térã mokõivéva heẽ ramo."
   },
   "not": {
     "label": "nahániri",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Ombojere heẽ nahániripe, ha nahániri heẽme."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ peteĩete mokõivégui heẽ ramo."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ mokõi tepy ojojoguáramo."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ mokõi tepy iñambuéramo."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ papaha asúpe oĩva michĩvéramo akatúape oĩvagui."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ papaha asúpe oĩva tuichavéramo akatúape oĩvagui."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ papaha asúpe oĩva michĩvéramo térã ojojoguáramo akatúape oĩva ndive."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "asúpe",
+      "right": "akatúa"
+    },
+    "help": "Heẽ papaha asúpe oĩva tuichavéramo térã ojojoguáramo akatúape oĩva ndive."
   },
   "yes-no": {
+    "label": "heẽ/nahániri",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Peteĩ heẽ térã nahániri ñemohendapyre."
+  },
+  "number": {
+    "label": "papaha",
+    "slots": {
+      "value": "papaha"
+    },
+    "help": "Papaha voi. Enohẽ peteĩ papaha tendágui rehupyty hag̃ua peteĩ."
+  },
+  "fraction": {
+    "label": "fracción",
+    "slots": {
+      "value": "fracción"
+    },
+    "help": "Peteĩ fracción hekopete, ko’ãicha 1/4."
+  },
+  "text": {
+    "label": "haipyre",
+    "slots": {
+      "value": "haipyre"
+    },
+    "help": "Ñe’ẽ-kuéra voi."
+  },
+  "wait": {
+    "label": "eha’arõ",
+    "slots": {
+      "seconds": "aravo’ivoi"
+    },
+    "help": "Oha’arõ ko’ã aravo’ivoi, upéi ohóvo."
   },
   "print": {
-    "label": "imprimir",
+    "label": "ehai",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Ohechauka peteĩ tepy henda ryrúpe."
   },
   "comment": {
     "label": "mombe’u",
     "slots": {
       "text": "haipyre"
-    }
+    },
+    "help": "Peteĩ jehaipyre umi tapicha omoñe’ẽvape g̃uarã ne programa. Mba’eve ndojapói omba’apo jave."
+  },
+  "breakpoint": {
+    "label": "pytu’uha",
+    "help": "Omombyta programa entero ko’ápe, ikatu hag̃uáicha rema’ẽ jerekuévo. Emboguejy Eku’ejey térã Pykue rehóvo hag̃ua."
   },
   "as-fraction": {
+    "label": "fracción ramo",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey papaha fracción ramo: 0.5 oiko 1/2."
   },
   "to-letter": {
-    "label": "ASCII pe",
+    "label": "letra-pe",
     "slots": {
       "value": "papaha"
-    }
+    },
+    "help": "Ome’ẽ jey letra ko papaha reheve: 65 ha’e A, 97 ha’e a."
   }
 }

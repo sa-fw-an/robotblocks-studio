@@ -2,9 +2,9 @@ import { definePlugin } from '@rbs/plugin-api';
 import rhythmMakerBlock from './blocks/rhythm-maker';
 import { RhythmMakerView } from './tools/rhythm-maker-view';
 
-// Wide enough for a whole-note ruler beside its drum's name; longer rulers scroll.
+// Wide enough for the action bar and a ruler of a few pieces beside its drum's name; the rulers stretch to fit.
 // Tall enough for the circle view's rings under the buttons.
-const MIN_WIDTH = 680;
+const MIN_WIDTH = 520;
 const MIN_HEIGHT = 480;
 
 export default definePlugin({
@@ -38,6 +38,9 @@ export default definePlugin({
     {
       name: 'ruler',
       title: 'rhythm-maker.title',
+      description: 'rhythm-maker.toolDescription',
+      group: 'tools.make',
+      color: 'drums.drum',
       icon: 'ruler',
       view: RhythmMakerView,
       minWidth: MIN_WIDTH,

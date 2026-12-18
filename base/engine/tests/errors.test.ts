@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { runHeadless } from '../src/index';
 import { makeProject, makeRunParts, saidWords } from './test-program';
 
@@ -195,4 +195,18 @@ test("a block that sends another plugin's message goes red and the message is no
 
   expect(saidWords(result.messages)).toEqual([]);
   expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
+});
+
+test('a block that throws has its error, with its trace, shown in the console while developing', async () => {
+  const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'test.crash' } },
+    ['s1'],
+  );
+  await runHeadless(makeRunParts(project), { seed: 1 });
+
+  const logged: unknown = consoleError.mock.calls[0]?.[1];
+  consoleError.mockRestore();
+  expect(logged).toBeInstanceOf(Error);
+  expect(logged instanceof Error ? logged.stack : '').toContain('broken on purpose');
 });

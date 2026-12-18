@@ -1,0 +1,244 @@
+{
+  "title": "Planeta",
+  "description": "Proyectonak internet tuqi apakipam, kutt'añatak pachanak waqaycham, ukat yaqhanakax apakipapki uk thaqam, jist'aram, machaqar luram.",
+  "toolLine": "Proyectonak apakipam, yaqhanakax apakipapki uk thaqam",
+  "home": {
+    "title": "Planeta"
+  },
+  "page": {
+    "screens": "Uñacht'ayaña",
+    "back": "Proyectojar kutt'aña",
+    "tutorial": "Kunjams irnaqi",
+    "search": "Proyectonaka jaqinaka thaqaña"
+  },
+  "screens": {
+    "explore": "Uñakipaña",
+    "mine": "Proyectonakaja"
+  },
+  "menu": {
+    "explore": "Planeta uñakipaña",
+    "mine": "Proyectonakaja",
+    "track": "Proyectoj arkaña…",
+    "saveMoment": "Aka pacha waqaychaña…",
+    "timeTravel": "Pachan saraña",
+    "tutorial": "Kunjams irnaqi",
+    "notTracked": "Janiw arkaskiti",
+    "notTrackedHint": "Arkam, waqaychkta uka sapa pacha waqaychañataki.",
+    "tracked": "Proyectoja: {title}",
+    "trackedHint": "Waqaychkta uka sapa pachax waqaychatawa.",
+    "waiting": "Internetar mantañ suyaski"
+  },
+  "find": {
+    "allTags": "Taqpacha",
+    "tagsLabel": "Chimpunaka",
+    "sort": "Siqichaña",
+    "createdAt": "Machaqa",
+    "likes": "Juk'amp munata",
+    "downloads": "Juk'amp apaqata",
+    "projectName": "A ukat Z",
+    "searching": "“{words}” ukar tupki uka proyectonaka",
+    "clearSearch": "Thaqaña pichaña",
+    "more": "Juk'amp uñacht'ayaña",
+    "loading": "Proyectonak thaqaski…",
+    "emptyTitle": "Janiw proyectonakax jikxataskiti",
+    "emptyText": "Yaqha arunak yant'am, jan ukax yaqha chimpu.",
+    "keptHere": "Planetax janiw jikxataskiti. Akanakax aka navegadorax qhipa kut uñjki uka proyectonakawa."
+  },
+  "card": {
+    "by": "{maker} ukan luratapa",
+    "noMaker": "khitis luratapa",
+    "likes": "Munatanaka: {count}",
+    "noPicture": "Janiw jamuqax utjkiti",
+    "pictureAlt": "“{title}” ukan escenariopa",
+    "remixedFrom": "“{title}” ukat machaqar lurata"
+  },
+  "viewer": {
+    "back": "Taqi proyectonaka",
+    "noDescription": "Janiw qhanañchäwix utjkiti.",
+    "tags": "Chimpunaka",
+    "downloads": "Apaqatanaka: {count}",
+    "changed": "{when} mayjt'ayata",
+    "remix": "Machaqar luraña",
+    "remixHistory": "Sarnaqäwipamp machaqar luraña",
+    "open": "Jist'araña",
+    "like": "Munaña",
+    "liked": "Munatawa",
+    "download": "Apaqaña",
+    "report": "Yatiyaña…",
+    "reported": "Yatiyatawa",
+    "remixNote": "Machaqar lurañax jumankir mä copia luri. Khitis nayrïr luratayna uk qhanañchi."
+  },
+  "mineList": {
+    "label": "Aka navegadorat arkata",
+    "emptyTitle": "Janiw kunas arkaskiti",
+    "empty": "Mä proyecto arkam, waqaychkta uka sapa pacha waqaychañataki, ukat wakichtatäxtaxa ukhax Planetan apakipam.",
+    "track": "Proyectoj arkaña…",
+    "openHere": "Jichhax jist'aratawa",
+    "shown": "Planetana",
+    "hidden": "Jumakiwa",
+    "waiting": "Internetar mantañ suyaski",
+    "open": "Jist'araña",
+    "search": "Proyectonakajan thaqaña",
+    "noneFound": "Janiw kuna proyectonakamas tupkiti."
+  },
+  "travel": {
+    "title": "Pachan saraña",
+    "intro": "“{title}” ukan waqaychkta uka sapa pacha. Nayrar kutt'añax janipuniw machaq pachanak apsuyiti.",
+    "loading": "Waqaychat pachanak apkataski…",
+    "failed": "Planetax janiw jikxataskiti. Aka navegadorax waqaychkäna uk uñacht'ayaski.",
+    "empty": "Janiw waqaychat pachanakax utjkiti.",
+    "here": "Akankta",
+    "newest": "Machaqa",
+    "waiting": "Mayachañ suyaski",
+    "start": "Kawkis qalltawayi",
+    "goBack": "Kutt'aña",
+    "goBackLabel": "“{message}” ukar kutt'aña",
+    "open": "Jist'araña",
+    "openLabel": "“{message}” jist'araña",
+    "clear": "Mayjt'awinakaj paskaña",
+    "saveMoment": "Aka pacha waqaychaña…",
+    "notOpen": "Aka proyecto jist'aram pachanakap waqaychañataki.",
+    "waitingNote": "Akan waqaychat {count} mayachañ suyapxi. {room} juk'ampiw suyapxaspa.",
+    "share": "Planetan apakipaña…",
+    "hide": "Planetat imantaña",
+    "branch": "Mä rama luraña…",
+    "duplicate": "Pä kutiyaña",
+    "offer": "Mayjt'awinakaj churaña…",
+    "download": "Apaqaña",
+    "pictureAlt": "“{message}” ukan escenariopa"
+  },
+  "offers": {
+    "title": "Jumar churat mayjt'awinaka",
+    "none": "Janiw khitis mayjt'awinak churkiti.",
+    "by": "{maker} ukat, {when}",
+    "open": "Jist'araña"
+  },
+  "trackDialog": {
+    "title": "Proyectoj arkaña",
+    "intro": "Planetax akax nayrïri pachjam waqaychi, jumatakiki. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
+    "name": "Suti",
+    "description": "Kunasa?",
+    "keyNote": "Aka navegadorakiw qhipat mayjt'ayaspa. Aka sitio ukan datonakapax pichatächixa, jan ukax yaqha navegador apnaqätaxa, janiw khitis mayjt'aykaspati.",
+    "confirm": "Arkañ qalltaña",
+    "cancel": "Jaytaña"
+  },
+  "shareDialog": {
+    "title": "Planetan apakipaña",
+    "intro": "Planetan taqiniw jikxatapxaspa, jist'arapxaspa ukat machaqar lurapxaspa.",
+    "name": "Sutipa",
+    "description": "Qhanañchawi",
+    "tags": "Chimpunaka",
+    "newTag": "Yaqha chimpu",
+    "addTag": "Yapxataña",
+    "tagsNote": "{count} chimpunakakama.",
+    "confirm": "Chikt'aña",
+    "cancel": "Jaytaña"
+  },
+  "picture": {
+    "making": "Escenarion mä jamuqap luraski…",
+    "made": "Proyecto tukuyanx escenariox kuns uñacht'ayi.",
+    "alt": "Proyecto tukuyan escenario",
+    "none": "Jan jamuqampiw sari."
+  },
+  "momentDialog": {
+    "title": "Aka pacha waqaychaña",
+    "intro": "“{title}” ukan machaq pachapa, qhipat kutt'añataki.",
+    "message": "Kunsa mayjt'ayta?",
+    "hint": "Tarulanak yapxatta",
+    "save": "Pacha waqaychaña",
+    "saveAndGo": "Waqaychaña ukat kutt'aña",
+    "cancel": "Jaytaña"
+  },
+  "goBackDialog": {
+    "title": "Jan waqaychat mayjt'awinakamaw utji",
+    "body": "Proyectomax mä pachjam jan waqaychat mayjt'awinakaniwa. Kutt'añax “{message}” ukanakan lantipar uchi. Paskayax kutt'ayaniwa.",
+    "confirm": "Jan waqaychasa kutt'aña",
+    "other": "Nayraqat mä pacha waqaychaña",
+    "cancel": "Mayjt'ayaskakiña"
+  },
+  "clearDialog": {
+    "title": "Mayjt'awinakam paskañati?",
+    "body": "Proyectomax “{message}” ukaruw kutt'i, qhipa kut waqaychkta ukhama. Paskayax mayjt'awinak kutt'ayaniwa.",
+    "confirm": "Mayjt'awinakaj paskaña",
+    "cancel": "Mayjt'ayaskakiña"
+  },
+  "reportDialog": {
+    "title": "Aka proyecto yatiyañati?",
+    "body": "“{title}” yatiyam jan suma jan ukax jan jark'atäkchixa. Planeta uñjirix uñakipaniwa.",
+    "reason": "Kunatsa? (ch'usak jaytasmawa)",
+    "confirm": "Yatiyaña",
+    "cancel": "Jaytaña"
+  },
+  "branchDialog": {
+    "title": "Mä rama luraña",
+    "body": "Mä ramax “{title}” ukan payïr pachanakan siq'ipawa, machaq pachapat qalltasa, mä amuy yant'añataki.",
+    "name": "Raman sutipa",
+    "hint": "jank'a-tarulanaka",
+    "confirm": "Rama luraña",
+    "cancel": "Jaytaña"
+  },
+  "offerDialog": {
+    "title": "Mayjt'awinakam churañati?",
+    "body": "Jist'arat proyectox “{title}” ukaruw sari, kawkit jumankix machaqar luratäkäna uka proyectoru, luririx katuqaspa uka mayjt'awinakjama.",
+    "confirm": "Mayjt'awinak churaña",
+    "cancel": "Jaytaña"
+  },
+  "tutorial": {
+    "title": "Kunjams Planetax irnaqi",
+    "step": "{count} sartat {number} sarta",
+    "previous": "Qhiparu",
+    "next": "Jutiri",
+    "done": "Tukuta",
+    "close": "wisq'ay",
+    "trackTitle": "Proyectoj arkaña",
+    "trackText": "Planeta menún Proyectoj arkaña ch'iqt'am. Planetax proyectomx mä jamuqa pankjam waqaychi, waqaychkta uka sapa pach amtasa. Sapa proyectotakix mä kutikiw akham lurañama.",
+    "momentTitle": "Aka pacha waqaychaña",
+    "momentText": "Mä munkta uk lurtati? Aka pacha waqaychaña ch'iqt'am ukat mä jisk'a qillqat qillqam, “tarulanak yapxatta” ukham. Qhipat kunas p'akisichixa, uka qillqatax kunas mayjt'i uk jikxatañatakiw yanapt'ätam.",
+    "travelTitle": "Pachan saraña",
+    "travelText": "Pachan sarañax waqaychkta uka sapa pach uñacht'ayi, machaqapat qalltasa. Mayaxan Kutt'aña ch'iqt'am, ukat proyectomax ukaruw kutt'i. Machaq pachanakax listanxa qhiparakiwa.",
+    "remixTitle": "Planetat machaqar luraña",
+    "remixText": "Planetan mä munkta proyecto uñjtati? Machaqar luraña ch'iqt'am juma pachpan copiam katuqañataki, khitis luratayna uk qhanañchasa. Mayjt'ayam, ukat mayjt'awinakam jupanakar churam."
+  },
+  "time": {
+    "justNow": "jichhapacha"
+  },
+  "done": {
+    "working": "Irnaqaski…",
+    "opened": "Jist'aratawa.",
+    "notOpened": "Janiw kunas jist'aratäkiti.",
+    "remixOpened": "Machaqar luratamax jist'aratawa ukat arkatawa. Khitis nayrïr luratayna uk qhanañchi.",
+    "remixKept": "Machaqar luratamax Proyectonakajan utji.",
+    "tracked": "Arkañax qalltawayi. Waqaychkta uka sapa pachax waqaychatawa.",
+    "trackWaiting": "Internetat anqäxanktawa. Internetar kutt'ankasin arkañax qalltani.",
+    "shared": "Planetan apakipatawa.",
+    "hidden": "Imantatawa. Jumakiw jikxatasma.",
+    "reported": "Yatiyatawa. Yuspagara.",
+    "downloaded": "Apaqatawa.",
+    "momentSaved": "Pachax waqaychatawa. Pachan sarañankiwa.",
+    "momentWaiting": "Akan waqaychatawa. Internetar kutt'ankasin Planetar sarani.",
+    "synced": "Internetat anqäxan waqaychatanakamax jichhax Planetankiwa.",
+    "wentBack": "Uka pacharuw kutt'awayta. Paskayax mayjt'awinakam kutt'ayaniwa.",
+    "cleared": "Mayjt'awinakamax paskatawa. Paskayax kutt'ayaniwa.",
+    "branched": "Rama luratawa.",
+    "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa."
+  },
+  "problems": {
+    "off": "Planetax jiwt'atawa. Wakicht'awinakan qhantayam.",
+    "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
+    "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",
+    "wrongKey": "Aka navegadorax janiw uka proyecto mayjt'aykaspati.",
+    "notFound": "Uka proyectox janiw Planetankxiti.",
+    "badInput": "Planetax janiw uk apnaqkaspati. Arunak uñakipam ukat wasitat yant'am.",
+    "tooBig": "Proyectox sinti jach'awa apakipañataki. Juk'a sonidonakampi jan ukax jamuqanakampi yant'am.",
+    "notOurs": "Uka proyectox janiw aka app ukamp luratäkiti, ukatwa akan janiw jist'araskaspati.",
+    "badVersion": "Uka pachax janiw liyiskaspati.",
+    "noGoingBack": "Kutt'añatakix Waqaychañ chiqanaka plugin munaraki. Jan ukax pacha jist'aram.",
+    "tooManyWaiting": "5 waqaychatanakaw mayachañ suyaski. Internetar mantam nayraqat apayañataki.",
+    "stillWaiting": "Aka proyectox nayraqat internetar mantañ suyaski.",
+    "other": "Servidoran kunas jan walikïtayna. Wasitat yant'am."
+  },
+  "link": {
+    "pressPlay": "Aka lurawi ist'añatakix Waqachiy limt'am.",
+    "play": "Waqachiy"
+  }
+}

@@ -1,9 +1,14 @@
 {
-  "title": "Phrase Maker",
+  "title": "Phrase maker",
   "description": "A grid of pitches and drums by notes. Mark cells to build a melody, then save it as blocks.",
+  "toolDescription": "Click the grid to write a tune",
+  "templates": {
+    "c-major": "C major phrase maker",
+    "g-major": "G major phrase maker"
+  },
   "phrase-maker": {
     "label": "phrase maker",
-    "help": "Click it to open the Phrase Maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+    "help": "Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
   },
   "tool": {
     "grid": "Phrase grid",
@@ -76,17 +81,22 @@
       "x": "x",
       "y": "y"
     },
-    "saved": "Saved as an action.",
+    "made": "Made the phrase action. Undo takes it back.",
     "hertz": "{hz} Hz",
     "actionName": "action",
     "fileName": "phrase",
-    "unlinked": "The phrase maker block was deleted, so row changes now stay in this window."
+    "unlinked": "The phrase maker block was deleted, so row changes now stay in this window.",
+    "more": "More actions",
+    "showLyrics": "Show lyrics",
+    "hideLyrics": "Hide lyrics",
+    "status": "{rows} rows · {notes} notes · {marked} marked",
+    "playingStatus": "Playing note {number} of {notes}"
   },
   "steps": {
     "save": "Save the phrase as an action",
-    "addRow": "Add a Phrase Maker row",
-    "changeRow": "Change a Phrase Maker row",
-    "removeRow": "Remove a Phrase Maker row",
-    "sortRows": "Sort the Phrase Maker rows"
+    "addRow": "Add a Phrase maker row",
+    "changeRow": "Change a Phrase maker row",
+    "removeRow": "Remove a Phrase maker row",
+    "sortRows": "Sort the Phrase maker rows"
   }
 }

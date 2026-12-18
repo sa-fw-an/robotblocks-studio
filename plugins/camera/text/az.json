@@ -1,6 +1,20 @@
 {
   "title": "Kamera",
+  "description": "Səhnədə göstərmək üçün kameradan şəkil çəkən bloklar. Video bu cihazda qalır.",
+  "refused": "Kamera söndürülüb, ona görə kamera şəkilləri boşdur. Onları istifadə etmək üçün brauzerdə kameraya icazə ver.",
   "palettes": {
     "camera": "Kamera"
+  },
+  "camera": {
+    "label": "kamera",
+    "help": "Kameranın indi gördüyünün şəkli, göstər və avatar blokları üçün. Səsləndir basılanda brauzer kamera üçün bir dəfə icazə istəyir."
+  },
+  "video": {
+    "label": "video",
+    "help": "Hər dəfə işləyəndə kameradan yeni şəkil. Hərəkətli video görmək üçün onu həmişə dövründə göstər."
+  },
+  "stop-camera": {
+    "label": "kameranı dayandır",
+    "help": "Kameranı buraxır, ona görə onun işığı sönür. Dayandır da bunu edir."
   }
 }

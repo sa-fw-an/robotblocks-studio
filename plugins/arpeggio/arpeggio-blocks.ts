@@ -1,6 +1,6 @@
-import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { ToolsService } from '../tools/services';
 import type { SetupNote } from './arpeggio-setup';
 import { readColumnCount, readSetupNotes } from './arpeggio-setup';
 import type { Marks } from './marks';
@@ -41,11 +41,18 @@ function stepBlock(note: SetupNote, mark: number | undefined): NewBlock {
 }
 
 /** Writes an action that plays each note once per step, as Play does, in one edit step. */
-export function saveArpeggio(api: PluginApi, notes: readonly SetupNote[], marks: Marks): void {
+export function saveArpeggio(
+  api: PluginApi,
+  notes: readonly SetupNote[],
+  marks: Marks,
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');
   const blocks = notes
     .map((note) => spellNote(note, api))
     .flatMap((note) => marks.map((mark) => stepBlock(note, mark)));
-  api.program.apply(tools.addActionStep(api.program.read(), word, blocks, 'arpeggio.steps.save'));
+  api.program.apply(
+    tools.addActionStep(api.program.read(), { word, blocks }, 'arpeggio.steps.save', toolBlock),
+  );
 }

@@ -1,0 +1,264 @@
+{
+  "title": "Tortuga",
+  "description": "Sapa tamatak mä tortuga, qillqanapamp kuyki ukat dibujki.",
+  "palettes": {
+    "graphics": "Dibujonaka",
+    "pen": "Qillqana"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Turtunakax escenario thiyanakan muyuntapxi",
+      "help": "Ukax ch'amanchatäkchi ukhaxa, mä tortuga mä thiyat mistki ukaxa maysa thiyat kutt'aniwa. Mä muyuntañ bloqueraki manqhapankir bloquenakatakix mayjt'ayi."
+    }
+  },
+  "edits": {
+    "moveStart": "Mä turtle qalltañ chiqap apaña",
+    "forgetStarts": "Turtlenakar taypiru kutt'ayaña",
+    "switchWrap": "Escenario thiyanakan muyuñ mayjt'ayaña"
+  },
+  "errors": {
+    "notColor": "Ukax janiw qillqanax apnaqkaspa uka llimp'ïkiti.",
+    "notTurtleKey": "Janiw {key} sat tortuga llavex utjkiti.",
+    "needsMusic": "Aka bloquex Música plugin muni. Wakicht'awinakan qhantayam."
+  },
+  "forward": {
+    "label": "nayraqata",
+    "slots": {
+      "steps": "sartanaka"
+    },
+    "help": "Tortuga nayraqatar kuyuchi. Qillqanapax uraqankchixa, mä siq'i dibuji."
+  },
+  "back": {
+    "label": "qhipäxa",
+    "slots": {
+      "steps": "sartanaka"
+    },
+    "help": "Tortuga qhipäxar kuyuchi, jan muyusa. Qillqanapax uraqankchixa, mä siq'i dibuji."
+  },
+  "left": {
+    "label": "ch'iqa",
+    "slots": {
+      "degrees": "gradonaka"
+    },
+    "help": "Tortuga ch'iqa tuqir aka jakhu gradonak muyuyi."
+  },
+  "right": {
+    "label": "kupi",
+    "slots": {
+      "degrees": "gradonaka"
+    },
+    "help": "Tortuga kupi tuqir aka jakhu gradonak muyuyi."
+  },
+  "set-heading": {
+    "label": "uñtawi uchaña",
+    "slots": {
+      "degrees": "gradonaka"
+    },
+    "help": "Tortuga aka tuqir uñtañapatak muyuyi: 0 ukax alaxa, 90 ukax kupi, 180 ukax manqha ukat 270 ukax ch'iqa."
+  },
+  "set-xy": {
+    "label": "xy uchaña",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Tortuga escenarion aka chiqar kuyuchi. Taypix x 0, y 0 ukawa."
+  },
+  "arc": {
+    "label": "k'umu",
+    "slots": {
+      "angle": "k'uchu",
+      "radius": "illwa"
+    },
+    "help": "Tortuga mä muyun t'aqap tuqiw kuyuchi. Mä positivo k'uchux kupir k'umuchi, mä negativox ch'iqar k'umuchi."
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Aka chiqakam mä suma k'umu dibuji, apnaqañ ch'iqa 1 ukat 2 ukar jalaqata."
+  },
+  "control-point-1": {
+    "label": "apnaqañ ch'iqa 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Jutïri bezier k'umun nayrïri apnaqañ ch'iqaap uchi."
+  },
+  "control-point-2": {
+    "label": "apnaqañ ch'iqa 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Jutïri bezier k'umun payïri apnaqañ ch'iqaap uchi."
+  },
+  "clear": {
+    "label": "pichay",
+    "help": "Aka tortugan dibujop pichi ukat machaq qillqanamp utapar kutt'ayi. Yaqha tortuganakan dibujonakapax qhiparapxiwa."
+  },
+  "wrap": {
+    "label": "muyuntaña",
+    "slots": {
+      "mode": "muyuntaña"
+    },
+    "options": {
+      "on": "qhantata",
+      "off": "jiwt'ata"
+    },
+    "help": "Muyuntaña qhantatäkchixa, escenarion mä thiyapat mistki uka tortugax yaqha thiyat kutt'aniwa, manqhapankir bloquenakataki."
+  },
+  "x": {
+    "label": "x",
+    "help": "Escenarion kupit ch'iqar tortugax kawkinkisa uk churi. Taypix 0 ukawa."
+  },
+  "y": {
+    "label": "y",
+    "help": "Escenarion alaxat manqhar tortugax kawkinkisa uk churi. Taypix 0 ukawa."
+  },
+  "heading": {
+    "label": "uñtawi",
+    "help": "Tortugax kawki tuqirus uñti uk churi, gradonakan: 0 ukax alaxa ukat 90 ukax kupi."
+  },
+  "pen-up": {
+    "label": "qillqana aptaña",
+    "help": "Qillqana aytaña, ukhamat tortugax jan dibujasaw kuyu."
+  },
+  "pen-down": {
+    "label": "qillqana uchaña",
+    "help": "Qillqana uraqar uchi, ukhamat tortugax kuyukasaw dibuji."
+  },
+  "set-pen-size": {
+    "label": "qillqana jach'a jisk'a uchaña",
+    "slots": {
+      "size": "jach'a jisk'a"
+    },
+    "help": "Qillqanax kunja t'ijus dibuji uk mayjt'ayi."
+  },
+  "set-color": {
+    "label": "llimp'i uchaña",
+    "slots": {
+      "color": "llimp'i"
+    },
+    "help": "Qillqanan llimp'ip mayjt'ayi."
+  },
+  "set-hue": {
+    "label": "llimp'in samip uchaña",
+    "slots": {
+      "hue": "llimp'in samipa"
+    },
+    "help": "Qillqanan llimp'ip llimp'inakan muyup muyuntasaw mayjt'ayi, 0 ukat 100 ukakama: 0 ukax wila, 20 ukax q'illu, 40 ukax ch'uxña, 70 ukax larama ukat 90 ukax kulli."
+  },
+  "set-shade": {
+    "label": "llanthu uchaña",
+    "slots": {
+      "shade": "llanthu"
+    },
+    "help": "Qillqanan llimp'ip ch'amakat qhanakam mayjt'ayi: 0 ukax ch'iyara, 50 ukax llimp'i pachpa, 100 ukax janq'u."
+  },
+  "set-grey": {
+    "label": "uqi uchaña",
+    "slots": {
+      "grey": "uqi"
+    },
+    "help": "Qillqanan llimp'ipax kunja qhanas uk mayjt'ayi: 0 ukax uqi, 100 ukax taqpach llimp'i."
+  },
+  "set-translucency": {
+    "label": "qhanqhäwi uchaña",
+    "slots": {
+      "translucency": "qhanqhäwi"
+    },
+    "help": "Qillqanax kunja qhanatuqit uñjasis uk mayjt'ayi: 0 ukax jan qhanatuqi, 100 ukax janiw uñjaskiti."
+  },
+  "fill": {
+    "label": "phuqhachaña",
+    "help": "Manqhapankir bloquenakamp tortugax dibujki uka uñnaqa qillqanan llimp'ipampiw phuqhachi."
+  },
+  "hollow-line": {
+    "label": "ch'usa siq'i",
+    "help": "Taypipan ch'usa siq'inak dibuji, manqhapankir bloquenakataki."
+  },
+  "set-font": {
+    "label": "font uchaña",
+    "slots": {
+      "font": "font"
+    },
+    "help": "'qillqaña' bloquex kawki letra uñnaqs apnaqi uk mayjt'ayi."
+  },
+  "write": {
+    "label": "qillqaña",
+    "slots": {
+      "text": "qillqa",
+      "size": "jach'a jisk'a"
+    },
+    "help": "Tortugax kawkinkchi escenarion qillqa qillqi, tortugax kawkir uñtkchi ukar uñtata."
+  },
+  "color": {
+    "label": "llimp'i",
+    "help": "Qillqanan llimp'in samip churi, 0 ukat 100 ukakama."
+  },
+  "shade": {
+    "label": "llanthu",
+    "help": "Qillqanan llanthup churi, 0 (ch'iyara) ukat 100 (janq'u) ukakama."
+  },
+  "grey": {
+    "label": "uqi",
+    "help": "Qillqanan uqip churi, 0 (uqi) ukat 100 (taqpach llimp'i) ukakama."
+  },
+  "pen-color": {
+    "label": "qillqanan llimp'ipa",
+    "help": "Qillqanan taqpach llimp'ip churi: llimp'in samipa, llanthupa ukat uqipa chika. Llimp'i uchaña jan ukax qhipäxa bloquer mayachtam."
+  },
+  "pen-size": {
+    "label": "qillqana jach'a jisk'a",
+    "help": "Qillqanax kunja t'ijus dibuji uk churi."
+  },
+  "pen-red": {
+    "label": "wila",
+    "help": "Qillqanan llimp'ipan qawqha wilas utji uk churi, 0 ukat 100 ukakama."
+  },
+  "pen-green": {
+    "label": "ch'uxña",
+    "help": "Qillqanan llimp'ipan qawqha ch'uxñasa utji uk churi, 0 ukat 100 ukakama."
+  },
+  "pen-blue": {
+    "label": "larama",
+    "help": "Qillqanan llimp'ipan qawqha laramasa utji uk churi, 0 ukat 100 ukakama."
+  },
+  "get-value": {
+    "label": "tortuga chani",
+    "slots": { "key": "llave" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "uñtawi",
+      "color": "llimp'i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqana jach'a jisk'a",
+      "font": "font",
+      "notes-played": "tortuga waqat kunkanaka",
+      "note-value": "kunka chani",
+      "pitch-number": "tono jakhu"
+    },
+    "help": "Tortugan mä chanip llavepampi churi: kawkinkiti, kawkir uñtaski, qillqanapa, jan ukax kuns waqachawayi."
+  },
+  "set-value": {
+    "label": "tortuga chani uchaña",
+    "slots": { "key": "llave", "value": "chani" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "uñtawi",
+      "color": "llimp'i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqana jach'a jisk'a",
+      "font": "font"
+    },
+    "help": "Tortugan mä chanip llavepampi mayjt'ayi, uka llavetak uchaña bloque kikpa."
+  }
+}

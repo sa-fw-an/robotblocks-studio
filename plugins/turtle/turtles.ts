@@ -2,6 +2,7 @@ import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 import type { StagePen } from '../stage/services';
 import memory from './memory';
 import type { Turtle } from './memory';
+import { startPlaceOf } from './start-places';
 import { wrapIntoRange } from './wrap-into-range';
 
 export const HUE_STEP_PER_TURTLE = 10;
@@ -36,12 +37,16 @@ export function makeTurtleAtHome(stack: string, number: number): Turtle {
   };
 }
 
-/** The turtle of this stack. A stack's turtle is made at home the first time it is used. */
-export function turtleOfStack(ctx: Pick<BlockCtx, 'sharedMemory'>, stack: BlockId): Turtle {
+/** The turtle of this stack. It is made the first time it is used, at its start place: where it was dragged, or home. */
+export function turtleOfStack(
+  ctx: Pick<BlockCtx, 'sharedMemory' | 'program'>,
+  stack: BlockId,
+): Turtle {
   const turtles = ctx.sharedMemory(memory).turtles;
   const found = turtles[stack];
   if (found !== undefined) return found;
-  const made = makeTurtleAtHome(stack, Object.keys(turtles).length);
+  const atHome = makeTurtleAtHome(stack, Object.keys(turtles).length);
+  const made = { ...atHome, ...startPlaceOf(ctx.program.read(), stack) };
   turtles[stack] = made;
   return made;
 }

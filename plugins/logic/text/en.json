@@ -26,6 +26,7 @@
     "divideByZero": "You can't divide by zero.",
     "noAnswer": "There's no answer for that.",
     "negativeSquareRoot": "You can't take the square root of {value}, because it is less than zero.",
+    "notFromMinusOneToOne": "This needs a number from −1 to 1, but it is {value}.",
     "emptyRange": "From low and from high need to be different numbers.",
     "notWhole": "Both numbers need to be whole numbers, but they are {left} and {right}."
   },
@@ -197,6 +198,16 @@
     "slots": { "value": "number" },
     "help": "Gives back the whole number at or below this number: 2.5 becomes 2."
   },
+  "round": {
+    "label": "round",
+    "slots": { "value": "number" },
+    "help": "Gives back the nearest whole number: 2.5 becomes 3 and 2.4 becomes 2."
+  },
+  "round-up": {
+    "label": "round up",
+    "slots": { "value": "number" },
+    "help": "Gives back the whole number at or above this number: 2.5 becomes 3."
+  },
   "random": {
     "label": "random",
     "slots": { "from": "from", "to": "to" },
@@ -242,6 +253,54 @@
     "label": "lcm",
     "slots": { "left": "left", "right": "right" },
     "help": "Gives back the smallest whole number that both numbers divide: the lcm of 4 and 6 is 12."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "angle" },
+    "help": "Gives back the sine of an angle in radians. π radians is half a turn."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "angle" },
+    "help": "Gives back the cosine of an angle in radians. π radians is half a turn."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "angle" },
+    "help": "Gives back the tangent of an angle in radians. π radians is half a turn."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose sine is this number. The number must be from −1 to 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose cosine is this number. The number must be from −1 to 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose tangent is this number."
+  },
+  "to-degrees": {
+    "label": "to degrees",
+    "slots": { "value": "angle" },
+    "help": "Turns an angle in radians into degrees: π becomes 180."
+  },
+  "to-radians": {
+    "label": "to radians",
+    "slots": { "value": "angle" },
+    "help": "Turns an angle in degrees into radians: 180 becomes π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Gives back π, about 3.14159: how many times a circle's width fits around its edge."
+  },
+  "e": {
+    "label": "e",
+    "help": "Gives back the number e, about 2.71828."
   },
   "and": {
     "label": "and",

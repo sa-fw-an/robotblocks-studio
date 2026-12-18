@@ -11,29 +11,16 @@ import {
   AccessProvider,
   AppWindow,
   BASE_ENGLISH,
-  BlockHelpList,
-  HiddenProblemNotice,
   LiveRegions,
-  PaletteBar,
-  Workspace,
   changeBlockSize,
   chooseLanguageFiles,
-  drawEditorBlocks,
-  findMergeSpot,
-  findToolOfStack,
-  listPalettes,
-  makeBlockEditor,
   makeFindText,
-  makeFragments,
   makeKeyboardParts,
   makeLanguageFiles,
-  makePageTextMeasurer,
   readBaseSettings,
-  showBlock,
 } from '@rbs/app';
 import type {
   Announcer,
-  AppWindowProps,
   BaseSettingValues,
   BlockEditor,
   EditorState,
@@ -44,13 +31,12 @@ import type {
   OpenReport,
   ProjectSource,
   RunSource,
+  ServerConnector,
   ToolStore,
   UserSettings,
 } from '@rbs/app';
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
-import { isBlockShown } from '@rbs/kernel';
-import type { BlockId } from '@rbs/plugin-api';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { makePlayerFile } from '../player/player-file';
@@ -59,13 +45,17 @@ import { APP_VERSION } from '../start-base';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
 import type { LanguageWords } from './language-words';
+import type { WaitingNotifications } from './waiting-notifications';
 import { makePresetActions } from './custom-presets';
 import { Notices } from './Notices';
 import type { OtherTabWarning } from './other-tab-warning';
 import type { PluginOffer } from './plugin-offer';
 import { OFFERED_LANGUAGES } from './offered-languages';
 import type { PluginSet, PluginSetView } from './plugin-set';
-import { PluginsDialog } from './PluginsDialog';
+import { makePluginSwitches } from './plugin-switches';
+import { PluginsSettings } from './PluginsSettings';
+import { findStartScreen } from './start-flow';
+import { editorViews, useEditor } from './block-editor-parts';
 
 /** Everything the app root is handed once the base and storage have started. */
 export type AppParts = {
@@ -79,6 +69,8 @@ export type AppParts = {
   announcer: Announcer;
   // The window's notifications, which plugins send with `api.notify`.
   notifications: NotificationStore;
+  // Plugins' notifications reach the window through here, so one sent before the words arrive waits for them.
+  waitingNotifications: WaitingNotifications;
   otherTab: OtherTabWarning;
   openReport: OpenReport;
   offer: PluginOffer;
@@ -88,6 +80,8 @@ export type AppParts = {
   toolStore: ToolStore;
   // The browser's offer to install the app, heard from the very start.
   installOffer: InstallOffer;
+  // The one connection to the server, opened before the plugins start and kept across rebuilds.
+  serverConnector: ServerConnector;
 };
 
 // Reads the App's own settings, and draws blocks at the block size setting, live.
@@ -129,78 +123,9 @@ function useFindText(parts: AppParts, set: PluginSetView, language: string): Fin
     const findText = makeFindText(files, english);
     // Plugins find their words through api.text, so they follow the language too.
     set.base.setWords(findText);
+    parts.waitingNotifications.showInWords(findText);
     return findText;
   }, [language, parts, set]);
-}
-
-// A click on a tool block opens its tool instead of running anything.
-function runOrOpenTool(parts: AppParts, kernel: KernelSnapshot, top: BlockId): void {
-  const findBlock = (fullName: string) => kernel.registry.blocks.get(fullName);
-  const tool = findToolOfStack(parts.source.read(), findBlock, top);
-  if (tool === undefined) void parts.run.runStack(top);
-  else parts.toolStore.open(tool, { openedFrom: top });
-}
-
-// A new language or a rebuild lays every block out again, so the editor is made again.
-// Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay.
-function useEditor(
-  parts: AppParts,
-  set: PluginSetView,
-  kernel: KernelSnapshot,
-  findText: FindText,
-): BlockEditor {
-  const { source, storage } = parts;
-  const { base, preset } = set;
-  return useMemo(
-    () =>
-      makeBlockEditor(
-        {
-          source,
-          registry: kernel.registry,
-          apiFor: kernel.apiFor,
-          findText,
-          palettes: listPalettes(kernel, findText, (name) => isBlockShown(preset, name)),
-          view: parts.view,
-          measureText: makePageTextMeasurer(),
-          runStack: (top) => {
-            runOrOpenTool(parts, kernel, top);
-          },
-          fragments: makeFragments({
-            setup: base.programSetup,
-            readProject: () => source.read(),
-            storedAssetHashes: () => storage.storedAssetHashes(),
-            reportProblems: (problems) => {
-              parts.openReport.show(problems);
-            },
-          }),
-          userSettings: parts.userSettings,
-          readAsset: (asset) => base.assets.read(asset),
-        },
-        parts.editorState,
-      ),
-    [parts, base, kernel, preset, source, storage, findText],
-  );
-}
-
-// The Plugins and presets screen sits here, beside the window, since it rebuilds the app.
-function usePluginsDialog(parts: AppParts, findText: FindText) {
-  const [isOpen, setIsOpen] = useState(false);
-  const dialog = isOpen && (
-    <PluginsDialog
-      pluginSet={parts.pluginSet}
-      project={parts.source}
-      findText={findText}
-      close={() => {
-        setIsOpen(false);
-      }}
-    />
-  );
-  return {
-    open: () => {
-      setIsOpen(true);
-    },
-    dialog,
-  };
 }
 
 // The save state under the project title; while storage is full a notification offers a download.
@@ -232,35 +157,8 @@ type JoinedWindowProps = {
   findText: FindText;
   shownLanguage: string;
   editor: BlockEditor;
-  openPlugins: () => void;
   isDragging: boolean;
 };
-
-type EditorViews = Pick<
-  AppWindowProps,
-  | 'hiddenProblem'
-  | 'showBlock'
-  | 'palettes'
-  | 'workspace'
-  | 'blockHelp'
-  | 'blocksPicture'
-  | 'mergeSpot'
->;
-
-// The parts of the window that the block editor draws.
-function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
-  return {
-    hiddenProblem: (showBlocks) => <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />,
-    showBlock: (block) => {
-      showBlock(editor, block);
-    },
-    palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
-    workspace: <Workspace editor={editor} />,
-    blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,
-    blocksPicture: () => drawEditorBlocks(editor, parts.source.read()),
-    mergeSpot: () => findMergeSpot(editor.layoutsFor(parts.source.read())),
-  };
-}
 
 // The window, with the editor, saving and the notices joined in.
 function JoinedWindow(props: JoinedWindowProps): ReactNode {
@@ -273,8 +171,8 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       engine={set.base.engine}
       run={parts.run}
       project={parts.source}
-      storage={parts.storage.appStorage}
       userSettings={parts.userSettings}
+      isHomeAtStart={findStartScreen(parts.userSettings.read()) === 'none'}
       findText={findText}
       appVersion={APP_VERSION}
       wordsLanguage={props.shownLanguage}
@@ -283,15 +181,18 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       notifications={parts.notifications}
       projectStorage={parts.storage}
       examples={SHIPPED_EXAMPLES}
-      openPlugins={props.openPlugins}
+      pluginsPage={(links) => (
+        <PluginsSettings parts={parts} findText={findText} presetFiles={presets} links={links} />
+      )}
+      pluginSwitches={makePluginSwitches(parts.pluginSet, set)}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} />}
       {...editorViews(parts, props.editor)}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
-      presets={presets}
       installOffer={parts.installOffer}
+      serverConnection={parts.serverConnector}
       openReport={parts.openReport}
       keepProjectOpener={(openProject) => {
         set.base.setProjectOpener(openProject);
@@ -309,7 +210,6 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const findText = useFindText(parts, set, shownLanguage);
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
-  const plugins = usePluginsDialog(parts, findText);
   // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.
   const isDragging = useIsDragging(parts);
   return (
@@ -323,10 +223,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           findText={findText}
           shownLanguage={shownLanguage}
           editor={editor}
-          openPlugins={plugins.open}
           isDragging={isDragging}
         />
-        {plugins.dialog}
       </AccessProvider>
     </>
   );

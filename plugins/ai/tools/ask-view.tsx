@@ -1,0 +1,137 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { downloadFile, Dropdown, Icon } from '@rbs/plugin-api';
+import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import './ai.css';
+import type { AssistantMessage } from '../ask-assistant';
+import { ASK_MODES, modeOpenedFrom } from '../ask-modes';
+import { chatAsText } from '../chat-file';
+import type { SavedMessage } from '../chat-file';
+import type { AskMode } from '../ask-modes';
+import type { TuneMessage } from '../ask-tune';
+import { HelperChat } from './assistant-chat';
+import { ReflectionChat, useReflectionChat } from './reflection-chat';
+import { TuneChat } from './tune-chat';
+import { useAiCheck } from './use-ai-check';
+import { useChat } from './use-chat';
+
+/** What the bar does to the chat of the mode shown: empty it, or save it as a text file. */
+type ChatActions = { newChat: () => void; messages: readonly SavedMessage[] };
+
+type AskBarProps = {
+  api: PluginApi;
+  mode: AskMode;
+  onMode: (mode: AskMode) => void;
+  chat: ChatActions;
+};
+
+// Who said each message, by its role, in the saved file.
+function speakersOf(api: PluginApi): Record<string, string> {
+  return {
+    learner: api.text.find('chat.you'),
+    ai: api.text.find('chat.ai'),
+    mentor: api.text.find('reflect.mentor'),
+  };
+}
+
+function saveChat(api: PluginApi, mode: AskMode, messages: readonly SavedMessage[]): void {
+  const name = `${api.text.find('tools.ask')} - ${api.text.find(`modes.${mode}`)}.txt`;
+  downloadFile(name, chatAsText(messages, speakersOf(api)), 'text/plain');
+}
+
+// Each mode's one line about what it does, shown beside the mode and under it in the list.
+const MODE_ABOUT_KEYS: Readonly<Record<AskMode, string>> = {
+  helper: 'debug.intro',
+  tune: 'tune.intro',
+  reflection: 'reflect.intro',
+};
+
+function ChatButton(props: {
+  label: string;
+  icon: 'download' | 'newFile';
+  isOff: boolean;
+  act: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="rbs-icon-button"
+      aria-label={props.label}
+      data-tip={props.label}
+      disabled={props.isOff}
+      onClick={props.act}
+    >
+      <Icon name={props.icon} />
+    </button>
+  );
+}
+
+// The mode to pick and what it does, then Save the chat and New chat, which act only on the chat of
+// the mode shown and are off while it is empty.
+function AskBar({ api, mode, onMode, chat }: AskBarProps): ReactNode {
+  const find = (key: string) => api.text.find(key);
+  const isEmpty = chat.messages.length === 0;
+  return (
+    <div className="ai-bar">
+      <Dropdown
+        label={find('modes.label')}
+        options={ASK_MODES.map((value) => ({
+          value,
+          label: find(`modes.${value}`),
+          description: find(MODE_ABOUT_KEYS[value]),
+        }))}
+        value={mode}
+        onChange={(value) => {
+          const picked = ASK_MODES.find((name) => name === value);
+          if (picked !== undefined) onMode(picked);
+        }}
+      />
+      <p className="ai-bar-about">{find(MODE_ABOUT_KEYS[mode])}</p>
+      <span className="ai-bar-end">
+        <ChatButton
+          label={find('chat.save')}
+          icon="download"
+          isOff={isEmpty}
+          act={() => {
+            saveChat(api, mode, chat.messages);
+          }}
+        />
+        <ChatButton
+          label={find('chat.newChat')}
+          icon="newFile"
+          isOff={isEmpty}
+          act={chat.newChat}
+        />
+      </span>
+    </div>
+  );
+}
+
+/** Ask: one chat about the project, in three modes. Each mode keeps its own chat while Ask is open,
+ * so switching back finds it as it was. A tool block opens Ask in its own mode. */
+export function AskView({ api, toolWindow }: ToolProps): ReactNode {
+  const [mode, setMode] = useState(() => modeOpenedFrom(api.program.read(), toolWindow.openedFrom));
+  const check = useAiCheck(api);
+  const helper = useChat<AssistantMessage>();
+  const tune = useChat<TuneMessage>();
+  const reflection = useReflectionChat(api, toolWindow);
+  const chats: Record<AskMode, ChatActions> = {
+    helper: {
+      newChat: helper.newChat,
+      messages: helper.messages.map((message) => ({ ...message, made: message.code })),
+    },
+    tune: {
+      newChat: tune.newChat,
+      messages: tune.messages.map((message) => ({ ...message, made: message.abc })),
+    },
+    reflection: { newChat: reflection.chat.newChat, messages: reflection.chat.messages },
+  };
+  return (
+    <div className="ai-ask">
+      <AskBar api={api} mode={mode} onMode={setMode} chat={chats[mode]} />
+      {mode === 'helper' && <HelperChat api={api} check={check} chat={helper} />}
+      {mode === 'tune' && <TuneChat api={api} check={check} chat={tune} />}
+      {mode === 'reflection' && <ReflectionChat api={api} check={check} talk={reflection} />}
+    </div>
+  );
+}

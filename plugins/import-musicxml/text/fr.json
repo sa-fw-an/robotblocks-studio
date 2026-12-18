@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Fichiers MusicXML",
+  "description": "Permet à Importer de la musique de lire les fichiers de partition MusicXML (.musicxml, .xml, et .mxl compressé).",
+  "notXml": "Ce fichier n'est pas un fichier MusicXML : ce n'est pas du XML, ou il est cassé.",
+  "notMusicXml": "Ce fichier XML n'est pas une partition MusicXML.",
+  "brokenMxl": "Ce fichier MusicXML compressé (.mxl) est cassé, ou ne contient aucune partition.",
+  "tooLong": "Cette musique jouerait trop longtemps : ses reprises ou ses sauts D.C. et D.S. tournent trop de fois. Le fichier est peut-être cassé."
+}

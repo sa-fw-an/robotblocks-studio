@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -166,10 +167,6 @@ function stackParts(
   };
 }
 
-function notInThisFake(what: string): never {
-  throw new Error(`The fake ctx has no ${what}`);
-}
-
 function otherParts(record: FakeRecord, setup: FakeSetup) {
   const randomNumbers = [...(setup.randomNumbers ?? [])];
   const project = makeProject(setup.pluginData ?? {});
@@ -181,21 +178,13 @@ function otherParts(record: FakeRecord, setup: FakeSetup) {
     random: () => randomNumbers.shift() ?? 0,
     thread: THREAD,
     block: 'block1',
-    setting: () => notInThisFake('settings'),
-    service: () => notInThisFake('services'),
     sendFrom: (_api: unknown, name: string, data: PlainValue) => {
       record.sent.push({ name, data });
     },
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data });
     },
-    startThread: () => notInThisFake('startThread'),
-    stopThread: () => notInThisFake('stopThread'),
-    program: {
-      read: () => project,
-      apply: () => notInThisFake('edit steps'),
-      findSlotValues: () => notInThisFake('slot values'),
-    },
+    program: { ...makeCtxStandIns().program, read: () => project },
     pause: () => {
       record.pauseCount++;
     },
@@ -219,6 +208,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     sharedMemories: new Map(),
   };
   const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     ...waitParts(record),
     ...slotAndMouthParts(record, setup),
     ...memoryParts(record),

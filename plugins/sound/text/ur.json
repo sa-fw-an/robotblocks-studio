@@ -1,7 +1,25 @@
 {
+  "title": "آواز",
+  "description": "آلات اور سنتھ، بالکل ٹھیک وقت پر، پروگرام کے ساتھ ساتھ بجتے ہیں۔",
+  "hint": "آواز",
+  "hints": {
+    "loading": "آوازیں لوڈ ہو رہی ہیں…",
+    "tapToTurnOn": "آواز آن کرنے کے لیے تھپتھپائیں",
+    "pausedByDevice": "آواز رک گئی تھی۔ اسے واپس آن کرنے کے لیے تھپتھپائیں۔"
+  },
   "picker": {
     "label": "آلہ",
+    "families": "آلے کی قسم",
     "instruments": "آلہ"
+  },
+  "families": {
+    "keys": "کی بورڈ والے",
+    "bowed": "گز والے تار",
+    "plucked": "مضراب والے تار",
+    "wind": "ہوا والے",
+    "percussion": "ٹکرانے والے",
+    "electronic": "الیکٹرانک",
+    "more": "مزید"
   },
   "instruments": {
     "electronic-synth": "الیکٹرانک سنتھ",
@@ -13,7 +31,7 @@
     "cello": "سیلو",
     "double-bass": "ڈبل باس",
     "guitar": "گٹار",
-    "acoustic-guitar": "دونک گٹار",
+    "acoustic-guitar": "اکوسٹک گٹار",
     "electric-guitar": "الیکٹرک گٹار",
     "bass": "باس",
     "banjo": "بینجو",
@@ -34,9 +52,9 @@
     "sine": "سائن",
     "square": "مربع",
     "triangle": "مثلث",
-    "sawtooth": "چوٹوتھ",
-    "am": "AM synth",
+    "sawtooth": "آری دار",
+    "am": "AM سنتھ",
     "fm": "ایف ایم سنتھ",
-    "duo": "جوڑی synth"
+    "duo": "ڈوئو سنتھ"
   }
 }

@@ -1,31 +1,21 @@
 import { useSyncExternalStore } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { Dropdown } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
-import { LONGEST_SIXTEENTHS, canSplit, changeLength, deleteNote, splitNote } from './note-edits';
+import {
+  LONGEST_SIXTEENTHS,
+  addCopyAfter,
+  canSplit,
+  changeLength,
+  deleteNote,
+  splitNote,
+} from './note-edits';
 import { noteValueText } from './recording';
 import type { RecordedNote } from './recording';
 import { keyText } from './tool-keys';
 import type { NotesEdit } from './use-keyboard-notes';
 
-const LIST_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 6,
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-};
-// Small rounded boxes, never pills.
-const NOTE_STYLE: CSSProperties = {
-  display: 'grid',
-  gap: 4,
-  padding: '4px 8px',
-  border: '1px solid var(--ui-border)',
-  borderRadius: 'var(--rbs-radius-badge)',
-  background: 'var(--ui-bg)',
-};
-const CONTROLS_STYLE: CSSProperties = { display: 'flex', gap: 4 };
 const LENGTHS = Array.from({ length: LONGEST_SIXTEENTHS }, (_unused, index) => index + 1);
 
 type NoteProps = {
@@ -47,30 +37,28 @@ function LengthPicker({ note, index, edit, label }: NoteProps & { label: string 
   // A note held longer than a whole note keeps its own length on the list.
   const lengths = note.sixteenths > LONGEST_SIXTEENTHS ? [...LENGTHS, note.sixteenths] : LENGTHS;
   return (
-    <select
-      aria-label={label}
-      value={note.sixteenths}
-      onChange={(event) => {
-        edit((notes) => changeLength(notes, index, Number(event.target.value)));
+    <Dropdown
+      label={label}
+      options={lengths.map((sixteenths) => ({
+        value: String(sixteenths),
+        label: noteValueText(sixteenths),
+      }))}
+      value={String(note.sixteenths)}
+      onChange={(value) => {
+        edit((notes) => changeLength(notes, index, Number(value)));
       }}
-    >
-      {lengths.map((sixteenths) => (
-        <option key={sixteenths} value={sixteenths}>
-          {noteValueText(sixteenths)}
-        </option>
-      ))}
-    </select>
+    />
   );
 }
 
-/** One recorded note: its keys, its length to pick, and Split and Delete. */
+/** One recorded note: its keys, its length to pick, and Split, Add (a copy after it) and Delete. */
 function NoteItem(props: NoteProps): ReactNode {
   const { api, note, index, edit } = props;
   const words = (key: string) => api.text.find(key).replace('{number}', String(index + 1));
   return (
-    <li style={NOTE_STYLE}>
+    <li className="music-keyboard-note">
       <span>{noteWords(api, note)}</span>
-      <span style={CONTROLS_STYLE}>
+      <span className="music-keyboard-note-controls">
         <LengthPicker {...props} label={words('noteLength')} />
         <button
           type="button"
@@ -81,6 +69,15 @@ function NoteItem(props: NoteProps): ReactNode {
           }}
         >
           {api.text.find('split')}
+        </button>
+        <button
+          type="button"
+          aria-label={words('addNoteAfter')}
+          onClick={() => {
+            edit((notes) => addCopyAfter(notes, index));
+          }}
+        >
+          {api.text.find('add')}
         </button>
         <button
           type="button"
@@ -106,11 +103,10 @@ export function RecordedNotes(props: {
   // The recorded notes are named again as soon as the project's key changes.
   const musicKey = api.services.get<MusicKeyService>('music.key');
   useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
-  if (notes.length === 0) {
-    return <p style={{ margin: 0, color: 'var(--ui-muted)' }}>{api.text.find('hint')}</p>;
-  }
+  // With nothing recorded yet, the status line says how to start.
+  if (notes.length === 0) return null;
   return (
-    <ol aria-label={api.text.find('recorded')} style={LIST_STYLE}>
+    <ol aria-label={api.text.find('recorded')} className="music-keyboard-notes">
       {notes.map((note, index) => (
         <NoteItem key={index} api={api} note={note} index={index} edit={edit} />
       ))}

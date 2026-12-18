@@ -1,6 +1,5 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { stepWord } from './mode-blocks';
-import { STEPS_PER_OCTAVE } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 import { wedgePath, wordPlace } from './wedge-path';
 
@@ -10,24 +9,24 @@ const STEP_RING = { inner: 82, outer: MIDDLE, center: MIDDLE };
 // The step that is playing is marked on a thin ring inside the steps.
 const PLAY_RING = { inner: 62, outer: 76, center: MIDDLE };
 const WORD_SIZE = 15;
+// With many steps each wedge is narrow, so its word shrinks to fit, down to this size.
+const SMALLEST_WORD_SIZE = 7;
+const WORD_ROOM = 0.55;
+
+function wordSize(count: number): number {
+  const wedgeWidth = (Math.PI * (STEP_RING.inner + STEP_RING.outer)) / count;
+  return Math.max(SMALLEST_WORD_SIZE, Math.min(WORD_SIZE, Math.floor(wedgeWidth * WORD_ROOM)));
+}
 
 type PictureProps = {
   steps: ModeSteps;
+  // The note names of a tuning of named notes, else undefined.
+  stepNames: readonly string[] | undefined;
   playingStep: number | undefined;
   label: string;
   modeName: string;
   toggle: (step: number) => void;
 };
-
-// Wedges are the panel tinted toward the text; steps in the mode take the accent, like the base's wheel.
-function wedgeStyle(isIn: boolean): CSSProperties {
-  return {
-    fill: isIn ? 'var(--ui-accent)' : 'color-mix(in srgb, var(--ui-text) 6%, var(--ui-panel))',
-    stroke: 'var(--ui-panel)',
-    strokeWidth: 2,
-    cursor: 'pointer',
-  };
-}
 
 function pressOnKey(event: KeyboardEvent, press: () => void): void {
   if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -35,17 +34,21 @@ function pressOnKey(event: KeyboardEvent, press: () => void): void {
   press();
 }
 
-function StepWedge({ step, steps, toggle }: PictureProps & { step: number }): ReactNode {
+function StepWedge(props: PictureProps & { step: number }): ReactNode {
+  const { step, steps, toggle } = props;
+  const word = stepWord(step, steps.length, props.stepNames);
   const isIn = steps[step] === true;
-  const place = wordPlace(step, STEPS_PER_OCTAVE, STEP_RING);
+  const count = steps.length;
+  const place = wordPlace(step, count, STEP_RING);
   const press = () => {
     toggle(step);
   };
   return (
     <g
+      className="mode-wheel-step"
       role="checkbox"
       aria-checked={isIn}
-      aria-label={stepWord(step)}
+      aria-label={word}
       aria-disabled={step === 0}
       tabIndex={0}
       onClick={press}
@@ -53,37 +56,36 @@ function StepWedge({ step, steps, toggle }: PictureProps & { step: number }): Re
         pressOnKey(event, press);
       }}
     >
-      <path d={wedgePath(step, STEPS_PER_OCTAVE, STEP_RING)} style={wedgeStyle(isIn)} />
+      <path d={wedgePath(step, count, STEP_RING)} />
       <text
         x={place.x}
         y={place.y}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize={WORD_SIZE}
-        style={{ fill: isIn ? 'var(--ui-textOnColor)' : 'var(--ui-text)', pointerEvents: 'none' }}
+        fontSize={wordSize(count)}
       >
-        {stepWord(step)}
+        {word}
       </text>
     </g>
   );
 }
 
-/** The mode wheel: a wedge for each of the 12 steps, the playing step marked inside, and the mode's name in the middle. */
+/** The mode wheel: a wedge for each step of the octave, the playing step marked inside, and the mode's name in the middle. */
 export function ModeWheelPicture(props: PictureProps): ReactNode {
   return (
     <svg
       role="group"
       aria-label={props.label}
+      className="mode-wheel-picture"
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      style={{ display: 'block', width: '100%', maxWidth: SIZE, marginInline: 'auto' }}
     >
-      {Array.from({ length: STEPS_PER_OCTAVE }, (_unused, step) => (
+      {Array.from({ length: props.steps.length }, (_unused, step) => (
         <StepWedge key={step} step={step} {...props} />
       ))}
       {props.playingStep !== undefined && (
         <path
-          d={wedgePath(props.playingStep % STEPS_PER_OCTAVE, STEPS_PER_OCTAVE, PLAY_RING)}
-          style={{ fill: 'var(--ui-warning)' }}
+          className="mode-wheel-playing"
+          d={wedgePath(props.playingStep % props.steps.length, props.steps.length, PLAY_RING)}
         />
       )}
       <text
@@ -92,7 +94,7 @@ export function ModeWheelPicture(props: PictureProps): ReactNode {
         textAnchor="middle"
         dominantBaseline="central"
         fontSize={WORD_SIZE}
-        style={{ fill: 'var(--ui-text)', fontWeight: 600 }}
+        className="mode-wheel-name"
       >
         {props.modeName}
       </text>

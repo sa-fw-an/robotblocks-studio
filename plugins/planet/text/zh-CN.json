@@ -1,1 +1,244 @@
-{}
+{
+  "title": "星球",
+  "description": "在网上分享项目，保存可以回到的时刻，还能找到、打开和改编别人分享的作品。",
+  "toolLine": "分享项目，找到别人分享的作品",
+  "home": {
+    "title": "星球"
+  },
+  "page": {
+    "screens": "显示",
+    "back": "回到我的项目",
+    "tutorial": "怎么用",
+    "search": "搜索项目和用户"
+  },
+  "screens": {
+    "explore": "探索",
+    "mine": "我的项目"
+  },
+  "menu": {
+    "explore": "探索星球",
+    "mine": "我的项目",
+    "track": "跟踪我的项目…",
+    "saveMoment": "保存这个时刻…",
+    "timeTravel": "时光旅行",
+    "tutorial": "怎么用",
+    "notTracked": "还没有跟踪",
+    "notTrackedHint": "跟踪它，就能保留你保存的每个时刻。",
+    "tracked": "我的项目：{title}",
+    "trackedHint": "你保存的每个时刻都会留着。",
+    "waiting": "等待上线"
+  },
+  "find": {
+    "allTags": "全部",
+    "tagsLabel": "标签",
+    "sort": "排序",
+    "createdAt": "最新",
+    "likes": "最多点赞",
+    "downloads": "最多下载",
+    "projectName": "按字母 A 到 Z",
+    "searching": "和“{words}”相符的项目",
+    "clearSearch": "清除搜索",
+    "more": "显示更多",
+    "loading": "正在查找项目…",
+    "emptyTitle": "没有找到项目",
+    "emptyText": "试试别的词，或者换个标签。",
+    "keptHere": "连不上星球。这些是这个浏览器上次看到的项目。"
+  },
+  "card": {
+    "by": "作者：{maker}",
+    "noMaker": "作者：某人",
+    "likes": "点赞：{count}",
+    "noPicture": "没有图片",
+    "pictureAlt": "“{title}”的舞台",
+    "remixedFrom": "改编自“{title}”"
+  },
+  "viewer": {
+    "back": "所有项目",
+    "noDescription": "没有简介。",
+    "tags": "标签",
+    "downloads": "下载：{count}",
+    "changed": "修改于 {when}",
+    "remix": "改编",
+    "remixHistory": "连同历史一起改编",
+    "open": "打开",
+    "like": "点赞",
+    "liked": "已点赞",
+    "download": "下载",
+    "report": "举报…",
+    "reported": "已举报",
+    "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。"
+  },
+  "mineList": {
+    "label": "从这个浏览器跟踪的项目",
+    "emptyTitle": "还没有跟踪任何项目",
+    "empty": "跟踪一个项目，就能保留你保存的每个时刻，准备好了再把它分享到星球上。",
+    "track": "跟踪我的项目…",
+    "openHere": "现在打开",
+    "shown": "在星球上",
+    "hidden": "只有你",
+    "waiting": "等待上线",
+    "open": "打开",
+    "search": "在我的项目里查找",
+    "noneFound": "你的项目里没有相符的。"
+  },
+  "travel": {
+    "title": "时光旅行",
+    "intro": "“{title}”你保存过的每个时刻。回到过去不会删掉更新的时刻。",
+    "loading": "正在载入保存的时刻…",
+    "failed": "连不上星球。现在显示的是这个浏览器留下的内容。",
+    "empty": "还没有保存的时刻。",
+    "here": "你在这里",
+    "newest": "最新",
+    "waiting": "等待同步",
+    "start": "开始的地方",
+    "goBack": "回到这里",
+    "goBackLabel": "回到“{message}”",
+    "open": "打开",
+    "openLabel": "打开“{message}”",
+    "clear": "撤销我的修改",
+    "saveMoment": "保存这个时刻…",
+    "notOpen": "打开这个项目才能保存它的时刻。",
+    "waitingNote": "这里保存的 {count} 个时刻在等待同步。还能再等 {room} 个。",
+    "share": "分享到星球…",
+    "hide": "从星球隐藏",
+    "branch": "建一个分支…",
+    "duplicate": "复制一份",
+    "offer": "提供我的修改…",
+    "download": "下载",
+    "pictureAlt": "“{message}”时的舞台"
+  },
+  "offers": {
+    "title": "别人提供给你的修改",
+    "none": "还没有人提供修改。",
+    "by": "来自 {maker}，{when}",
+    "open": "打开"
+  },
+  "trackDialog": {
+    "title": "跟踪我的项目",
+    "intro": "星球会把现在这一刻存为第一个时刻，只有你能看到。之后可以保存更多时刻、回到其中任何一个，准备好了再分享。",
+    "name": "名称",
+    "description": "这是什么？",
+    "keyNote": "以后只有这个浏览器能修改它。如果这个网站的数据被清除了，或者你换了浏览器，就没有人能修改了。",
+    "confirm": "开始跟踪",
+    "cancel": "取消"
+  },
+  "shareDialog": {
+    "title": "分享到星球",
+    "intro": "星球上的每个人都能找到、打开和改编它。",
+    "name": "标题",
+    "description": "简介",
+    "tags": "标签",
+    "newTag": "再加一个标签",
+    "addTag": "添加",
+    "tagsNote": "最多 {count} 个标签。",
+    "confirm": "分享",
+    "cancel": "取消"
+  },
+  "picture": {
+    "making": "正在给舞台拍一张图…",
+    "made": "项目结束时舞台上显示的样子。",
+    "alt": "项目结束时的舞台",
+    "none": "它不带图片。"
+  },
+  "momentDialog": {
+    "title": "保存这个时刻",
+    "intro": "“{title}”的一个新时刻，以后可以回到这里。",
+    "message": "你改了什么？",
+    "hint": "加了鼓",
+    "save": "保存时刻",
+    "saveAndGo": "保存并回去",
+    "cancel": "取消"
+  },
+  "goBackDialog": {
+    "title": "你有没保存的修改",
+    "body": "你的项目有些修改还没存成时刻。回去会用“{message}”替换它们。撤销可以把它们找回来。",
+    "confirm": "不保存，直接回去",
+    "other": "先保存一个时刻",
+    "cancel": "继续编辑"
+  },
+  "clearDialog": {
+    "title": "要撤销你的修改吗？",
+    "body": "你的项目会回到你上次保存的“{message}”。撤销可以把修改找回来。",
+    "confirm": "撤销我的修改",
+    "cancel": "继续编辑"
+  },
+  "reportDialog": {
+    "title": "要举报这个项目吗？",
+    "body": "如果“{title}”不友善或不安全，就举报它。照看星球的人会检查它。",
+    "reason": "为什么？（可以不填）",
+    "confirm": "举报",
+    "cancel": "取消"
+  },
+  "branchDialog": {
+    "title": "建一个分支",
+    "body": "分支是“{title}”的第二条时刻线，从它最新的时刻开始，用来试一个新点子。",
+    "name": "分支名称",
+    "hint": "更快的鼓",
+    "confirm": "建分支",
+    "cancel": "取消"
+  },
+  "offerDialog": {
+    "title": "要提供你的修改吗？",
+    "body": "打开的项目会作为修改送到“{title}”，也就是你改编的原项目，它的作者可以采用这些修改。",
+    "confirm": "提供修改",
+    "cancel": "取消"
+  },
+  "tutorial": {
+    "title": "星球怎么用",
+    "step": "第 {number} 步，共 {count} 步",
+    "previous": "上一步",
+    "next": "下一步",
+    "done": "完成",
+    "close": "关闭",
+    "trackTitle": "跟踪我的项目",
+    "trackText": "在星球菜单里按“跟踪我的项目”。星球会像剪贴簿一样保管你的项目，记住你保存的每个时刻。每个项目只需要做一次。",
+    "momentTitle": "保存这个时刻",
+    "momentText": "做出了喜欢的东西？按“保存这个时刻”，写一句简短的说明，比如“加了鼓”。以后如果出了问题，这句说明能帮你找到改了什么。",
+    "travelTitle": "时光旅行",
+    "travelText": "时光旅行会显示你保存的每个时刻，最新的在最前面。在其中一个上按“回到这里”，你的项目就会跳回那个时刻。更新的时刻还会留在列表里。",
+    "remixTitle": "从星球改编",
+    "remixText": "在星球上看到喜欢的项目？按“改编”，就能得到一份你自己的副本，并写明是谁做的。修改它，然后把你的修改提供给原作者。"
+  },
+  "time": {
+    "justNow": "刚刚"
+  },
+  "done": {
+    "working": "处理中…",
+    "opened": "已打开。",
+    "notOpened": "什么都没有打开。",
+    "remixOpened": "你的改编已打开并开始跟踪。里面写明了最初是谁做的。",
+    "remixKept": "你的改编在“我的项目”里。",
+    "tracked": "开始跟踪了。你保存的每个时刻都会留着。",
+    "trackWaiting": "你现在离线。等你重新上线后就会开始跟踪。",
+    "shared": "已分享到星球。",
+    "hidden": "已隐藏。只有你能找到它。",
+    "reported": "已举报。谢谢你。",
+    "downloaded": "已下载。",
+    "momentSaved": "时刻已保存。它在时光旅行里。",
+    "momentWaiting": "已存在这里。等你重新上线后，它会传到星球。",
+    "synced": "你离线时保存的内容现在已经在星球上了。",
+    "wentBack": "已回到那个时刻。撤销可以把你的修改找回来。",
+    "cleared": "你的修改已撤销。撤销可以把它们找回来。",
+    "branched": "分支已建好。",
+    "offered": "你的修改已经提供出去了。原作者可以采用它们。"
+  },
+  "problems": {
+    "off": "星球已关闭。请在设置里打开它。",
+    "noAnswer": "星球没有回应。过一会儿再试一次。",
+    "tooMany": "一次太多了。等一会儿再试。",
+    "wrongKey": "这个浏览器不能修改那个项目。",
+    "notFound": "那个项目已经不在星球上了。",
+    "badInput": "星球用不了这些内容。检查一下文字再试一次。",
+    "tooBig": "项目太大，没法分享。试试少放一些声音或图片。",
+    "notOurs": "那个项目不是用这个应用做的，所以在这里打不开。",
+    "badVersion": "这个时刻读不出来。",
+    "noGoingBack": "回到过去需要存档点插件。请改为打开这个时刻。",
+    "tooManyWaiting": "已经有 5 个保存在等待同步。请先上线把它们发出去。",
+    "stillWaiting": "这个项目要先上线。",
+    "other": "服务器出了点问题。请再试一次。"
+  },
+  "link": {
+    "pressPlay": "按“播放”来听这个项目。",
+    "play": "播放"
+  }
+}

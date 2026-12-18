@@ -1,78 +1,220 @@
 {
-  "start": "pusay",
+  "title": "Pusasqa puriy",
+  "description": "Ñawpaq watukuyniykipaq diapositivakunapa allin hamusqayki puriynin, ventanapa pisi rikuchiq puriyninwan, munasqayki kutipi wakmanta.",
+  "start": "Puriyta qallariy",
+  "stepCount": "{count} puriykunamanta {number} kaq puriy",
+  "back": "Qhipaman",
+  "skip": "Puriyta saltay",
   "next": "Qatiq",
+  "done": "Tukusqa",
+  "steps": {
+    "palettes": "Kaykunam paletakuna. Sapakama bloquekunata hap’in: huk bloqueta hawaman aysay, utaq chaypi Enter ñit’iy.",
+    "workspace": "Kaymi llamkana pampa. Kaypi bloquekunata k’askachiy programaykita ruranaykipaq.",
+    "play": "Waqachiyta ñit’iy programaykita purichinaykipaq, Sayachiytataq tukunaykipaq.",
+    "stage": "Qhawana pampaqa programayki siq’isqanta kuyuchisqantapas rikuchin.",
+    "settings": "Allichanakunaqa simiykita, ventanapa rikchayninta sayayninta, yapanakunatapas hap’in. Kay puriyta wakmanta ruwayta atinki ladonpi botónmanta."
+  },
+  "slidesTitle": "Allin hamusqayki puriy",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "{count} diapositivakunamanta {number} kaq diapositiva",
+  "previousSlide": "Ñawpaq diapositiva",
+  "nextSlide": "Qatiq diapositiva",
+  "finish": "Tukuy",
+  "close": "Puriyta wisq’ay",
+  "showMe": "Rikuchiway",
+  "showAround": "Muyuriqta rikuchiway",
+  "pictureWords": {
+    "run": {
+      "play": "Waqachiy",
+      "stop": "Sayachiy",
+      "step": "Huk puriy",
+      "slow": "Pisi pisi"
+    },
+    "home": "Wasi",
+    "untitled": "Mana sutiyuq proyecto",
+    "saved": "Waqaychasqa",
+    "undo": "Paskay",
+    "redo": "Kaqmanta ruway",
+    "help": "Yanapay",
+    "more": "Aswan",
+    "settings": "Allichanakuna",
+    "projectMenu": {
+      "save": "waqaychay",
+      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
+      "saveCopy": "Huk copiata waqaychay",
+      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "open": "Kichay…",
+      "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
+      "newProject": "Musuq",
+      "newProjectHelp": "Ch’usaq llamkana pampawan qallariy.",
+      "examples": "Qhawarinakuna…",
+      "examplesHelp": "Waqachinapaq, t’ikranapaq ima listo proyectokuna.",
+      "savePoints": "Waqaychana pachakuna…",
+      "savePointsHelp": "Proyectoykipa versionninkunata waqaychay kutichiytaq.",
+      "export": "Hawaman hurquy…",
+      "exportHelp": "Rakinakunapaq huk siq’ita, t’uqyayta utaq archivota ruway."
+    },
+    "pickerTitle": "Pitaq kunan ruwanqa?",
+    "starter": "Qallariq",
+    "music": "Taki",
+    "art": "Siq’iy",
+    "studio": "Studio",
+    "welcomeBack": "Kaqmanta allinlla chayamuy",
+    "lastProject": "Qhipa proyecto",
+    "savedJustNow": "Kunallan waqaychasqa",
+    "continue": "Qatipay",
+    "newProject": "Nuevo proyecto",
+    "newProjectAbout": "Ch’usaq llamkana pampawan qallariy",
+    "examples": "Qhawarinakuna",
+    "examplesAbout": "Waqachinapaq listo proyectota kichay",
+    "planet": "Planeta",
+    "lessons": "Yachaqanakuna",
+    "blocks": "Bloquekuna",
+    "hidePanel": "Waqta panelta pakay",
+    "tools": "Llamk’anakuna",
+    "add": "Yapay",
+    "flow": "Purisqan",
+    "action": "Ruway",
+    "graphics": "Siq’ikuna",
+    "blockHelp": "Bloquepaq yanapay",
+    "shortcuts": "Teclado usqhay ñankuna",
+    "about": "Imamanta",
+    "duplicate": "Iskay kuti ruway",
+    "copy": "Kikinchay",
+    "delete": "Borrar",
+    "saveToMyBlocks": "Bloqueykunapi waqaychay",
+    "paste": "K’askachiy",
+    "tidyUp": "Allichay",
+    "collapseAll": "Llapanta huñuy",
+    "showAll": "Llapan bloquekunata rikuchiy",
+    "select": "Bloquekunata akllay",
+    "trash": "Q’upa",
+    "zoomOut": "Huch’uyyachiy",
+    "zoomIn": "Hatunyachiy",
+    "stage": "Qhawana pampa",
+    "grid": "Rejilla",
+    "wrap": "Charapakuna escenario patakunapi muyunku",
+    "clear": "Escenariota pichay",
+    "minimizeStage": "Qhawana pampata huch’uyyachiy",
+    "maximizeStage": "Qhawana pampata aswan hatunyachiy",
+    "makeMusic": "Takita ruway",
+    "phraseMaker": "Frase ruwaq",
+    "phraseMakerAbout": "Tawa kuchusqapi ñit’iy huk takita qillqanaykipaq",
+    "rhythmMaker": "Taki muyuchik ruwaq",
+    "rhythmMakerAbout": "Tankar ruranakunata takay",
+    "toolWindow": {
+      "minimize": "Huch’uyyachiy",
+      "maximize": "Aswan hatunyachiy",
+      "dock": "Waqta panelkunapa ladonpi churay",
+      "undock": "Ventanapa hawanpi tuytuchiy",
+      "close": "wisq’ay"
+    },
+    "saveAsAction": "Ruway hina waqaychay",
+    "toolStatus": "6 siq’ikuna · 7 notakuna",
+    "ask": "Tapuy",
+    "askAbout": "Kay proyectomanta kutichiykuna",
+    "helper": "Yanapaq",
+    "tuneMaker": "Taki ruwaq",
+    "reflection": "Yuyaymanay",
+    "askModes": "Imaynakuna",
+    "askStatus": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
+    "general": "Llapanpaq",
+    "look": "Rikchaynin, sayaynin ima",
+    "plugins": "Yapanakuna",
+    "theme": "Rikchay",
+    "light": "K’anchay",
+    "dark": "Tutayaq",
+    "highContrast": "Hatun contraste",
+    "start": "qallari",
+    "forward": "ñawpaqman",
+    "right": "paña",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "waqachiy"
+    "welcome": {
+      "title": "Allin hamusqayki RobotBlocks Studio nisqaman",
+      "text": "RobotBlocks Studio nisqaqa takita siq’iytapas kusikuywan t’aqwinapaq llamk’anakunapa huñunmi. Bloquekunata k’askachiy, chaymanta waqachiyta ñit’iy."
     },
-    "stop": {
-      "title": "Sayachiy"
+    "turtle": {
+      "title": "Tortugata riqsiy!",
+      "text": "Sapa Qallari pilaqa huk tortugayuqmi. Pilan purishaqtin waqachin siq’intaq. Puriyninchikta qallarisun!"
     },
-    "newProject": {
-      "title": "Nuevo proyecto"
-    },
-    "openFile": {
-      "title": "Proyectota archivomanta cargay"
-    },
-    "save": {
-      "title": "Proyectota waqaychay"
-    },
-    "examples": {
-      "title": "ahinakuna"
-    },
-    "help": {
-      "title": "Yanapay"
-    },
-    "slow": {
-      "title": "Pisi pisimanta phaway"
-    },
-    "step": {
-      "title": "Paso a paso phaway"
-    },
-    "theme": {
-      "title": "Tema cambiay"
-    },
-    "trash": {
-      "title": "Kawsarichiy"
-    },
-    "language": {
-      "title": "Simita akllay",
-      "text": "Munasqayki simita akllay."
-    },
-    "blockMenu": {
-      "title": "Bloques nisqapaq Menú Contextual nisqa",
-      "text": "Huk bloquepi paña ñit'iy común ruwaykunaman yaykunapaq."
-    },
-    "delete": {
-      "title": "Borrar",
-      "text": "Huk bloqueta chinkachinaykipaqqa paña ladopi ñit’iy. Chaymantataq rikunki borrar nisqa akllanata."
-    },
-    "copy": {
-      "title": "Kikinchay",
-      "text": "Bloqueta copianaykipaqqa paña ladopi ñitiy. Chaymantataq rikunki copia nisqa akllanata."
-    },
-    "grid": {
-      "title": "Tawa kuchusqa"
-    },
-    "clear": {
-      "title": "pichay"
+    "picker": {
+      "title": "Pitaq kunan ruwanqa?",
+      "text": "Ñawpaq kuti hamuspaqa, pitaq kunan ruwanqa chayta akllanki: Qallariq, Taki, Siq’iy utaq Studio. Chaypa bloquenkuna llamk’anankunapas ñawpaqta rikhurinku. Mayqen pachapas t’ikrayta atinki Allichanakuna › Yapanakuna › Ima ruwasqayki nisqapi."
     },
     "home": {
-      "title": "Wasi"
+      "title": "Wasi",
+      "text": "Wasiqa sapa kuti kutimuptiyki kichakun. Qhipa proyectoykita Qatipay, huk Nuevo proyecto qallariy, utaq Qhawarinakuna, Planeta, Yachaqanakuna utaq Mis proyectos nisqamanta hukta kichay. Llamk’anakunapa siq’inpi app nisqapa iconon Wasita wakmanta kichan."
     },
-    "select": {
-      "title": "Akllay"
+    "toolbar": {
+      "title": "Llamk’anakunapa siq’in",
+      "text": "Proyectopa sutin, Paskay, Kaqmanta ruway ima Llamk’anakunapa siq’inpa qallariyninpi kashanku, purichina botónkuna chawpipi, Yanapay, puriy, Allichanakuna hina botónkunataq tukukuyninpi. Ventana k’iti kaptinqa, mana haykuq botónkuna Aswan nisqaman ripunku."
+    },
+    "projectMenu": {
+      "title": "Proyectopa menún",
+      "text": "Proyectopa sutinta ñit’iy sutinta t’ikranaykipaq, utaq archivo hina waqaychanaykipaq, Huk copiata waqaychay, hukta Kichay…, Musuqta qallariy, Qhawarinakuna… nisqamanta akllay, Waqaychana pachakuna… nisqaman kutiy utaq Hawaman hurquy… nisqawan hurquy. Proyectoykikunaqa kay navegadorpi kikillanmanta waqaychakunku."
     },
     "palettes": {
-      "title": "Paleta nisqa botones"
+      "title": "Paletakuna",
+      "text": "Ventanapa patanpi kaq siq’ipiqa sapa paletapaq huk botón kan. Hukta ñit’iy bloquenkunata Waqta panelpi rikunaykipaq, chaymanta huk bloqueta Llamkana pampaman aysay. Waqta panelta pakay bloqueykikunapaq aswan k’itita qonaykipaq."
+    },
+    "blockMenu": {
+      "title": "Bloquepa menún",
+      "text": "Huk bloqueta paña botónwan ñit’iy, utaq ñit’ispa hap’iy, menúnta kichanaykipaq: Yanapay, Iskay kuti ruway, Kikinchay, Borrar, Bloqueykunapi waqaychay ima."
+    },
+    "delete": {
+      "title": "Borrar, q’upa, paskay",
+      "text": "Bloquepa menúnpi Borrar akllay, utaq Supr teclata ñit’iy. Borrasqa bloquekunaqa Q’upapi suyanku, chhaynapi kutichimuyta atinki. Paskayqa ima t’ikraytapas kutichin."
+    },
+    "workspace": {
+      "title": "Llamkana pampa",
+      "text": "Llamkana pampapa k’uchunpi botónkunaqa achka bloquekunata huk kutilla akllanku, Q’upata kichanku, Llapan bloquekunata rikuchiy nisqawan llapan bloqueykikunata rikuchinku, karuyachinku, qayllayachinku ima. Llamkana pampata paña botónwan ñit’iy k’askachinaykipaq, bloqueykikunata allichanaykipaq, utaq llapanta huñunaykipaq kicharinaykipaqpas."
+    },
+    "play": {
+      "title": "Waqachiy, Sayachiy",
+      "text": "Waqachiyta ñit’iy proyectoykita purichinaykipaq, Sayachiytataq tukunaykipaq. Espacio teclapas waqachin sayachintaq, Escapetaq sayachin."
+    },
+    "step": {
+      "title": "Huk puriy, Pisi pisi",
+      "text": "Huk puriyta ñit’iy proyectota huk bloquemanta huk bloquekama purichinaykipaq. Pisi pisita ñit’iy allillamanta purichinaykipaq; Allichanakuna › Llapanpaq nisqapi hayk’a allillamantachus churanki."
+    },
+    "stage": {
+      "title": "Qhawana pampapa ventanan",
+      "text": "Qhawana pampaqa programayki siq’isqanta rikuchin. Sutinta aysay kuyuchinaykipaq, k’uchuntataq aysay sayayninta t’ikranaykipaq. Huch’uyyachiyqa Huch’uyyachisqa ventanakunaman churan, Aswan hatunyachiytaq llapan ventanata hunt’achin."
+    },
+    "stageButtons": {
+      "title": "Rejilla, Matiy, Pichay",
+      "text": "Qhawana pampapa kikin botónninkuna: Rejillaqa siq’isqapa qhepanpi rejilla siq’ikunata siq’in, Matiyqa huk patanmanta lluqsiq tortugata huk ladomanta kutichimun, Pichaytaq siq’isqata pichan."
+    },
+    "tools": {
+      "title": "Llamk’anakuna",
+      "text": "Llamk’anakuna, siq’ipa urayninpi, llapan llamk’anakunata t’aqakunapi rikuchin, Takita ruway hina. Celularpiqa, uraypi Llamk’anakuna pestañam. Sapa llamk’anaqa kikin ventananpi kichakun: ñawpaqta hatun ruwaynin, chaymanta llamk’aynin, uraypitaq huk kakusqan siq’i."
+    },
+    "ask": {
+      "title": "Tapuy",
+      "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan: direccionninta Allichanakuna › Llapanpaq nisqapi yapay."
+    },
+    "planetLessons": {
+      "title": "Planeta, Yachaqanakuna",
+      "text": "Planetaqa proyectoykikunata rakin, hukkunapa rakisqantataq tarin. Yachaqanakunaqa insigniakunayuq, Purisqaypa Qelqanniyuq pusasqa puriykunam. Wasimanta kichay, utaq llamk’anakunapa listanmanta."
+    },
+    "settings": {
+      "title": "Allichanakuna",
+      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Yapanakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
+    },
+    "help": {
+      "title": "Yanapay",
+      "text": "Yanapay botónqa Bloquepaq yanapayta kichan, sapa bloque imata ruwasqanta willan, Teclado usqhay ñankunata, llapan teclakunawan, Imamantatawan. Huk bloquepi ? ñit’iy yanapayninta ñawinchanaykipaq."
+    },
+    "keys": {
+      "title": "Teclado",
+      "text": "F6 ñit’iy Llamkanakuna, paletakuna, llamkana pampa, qhawana pampa chawpipi phinkinaykipaq. Tab sapakama ukhupi kuyuchin."
     },
     "done": {
-      "title": "¡Ancha kusisqa!"
+      "title": "Allinmi ruwarqanki!",
+      "text": "Puriyta tukurqankiña. RobotBlocks Studio nisqawan kusikuy!"
     }
-  },
-  "pictureWords": {
-    "start": "qallari",
-    "wrap": "matiy",
-    "clear": "pichay"
   }
 }

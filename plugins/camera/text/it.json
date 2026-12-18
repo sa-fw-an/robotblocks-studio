@@ -1,6 +1,20 @@
 {
   "title": "Telecamera",
+  "description": "Blocchi che prendono immagini dalla telecamera da mostrare sul palco. Il video resta su questo dispositivo.",
+  "refused": "La telecamera è spenta, quindi le immagini della telecamera sono vuote. Permetti la telecamera nel browser per usarle.",
   "palettes": {
     "camera": "Telecamera"
+  },
+  "camera": {
+    "label": "telecamera",
+    "help": "Un'immagine di quello che la telecamera vede adesso, per i blocchi mostra e avatar. Il browser chiede una volta la telecamera quando premi Suona."
+  },
+  "video": {
+    "label": "video",
+    "help": "Una nuova immagine dalla telecamera ogni volta che viene eseguito. Mostralo in un ciclo per sempre per vedere il video in movimento."
+  },
+  "stop-camera": {
+    "label": "ferma telecamera",
+    "help": "Lascia andare la telecamera, così la sua luce si spegne. Anche Ferma lo fa."
   }
 }

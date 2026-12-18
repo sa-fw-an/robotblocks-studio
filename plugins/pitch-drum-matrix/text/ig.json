@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Matriks pitch na drum",
+  "description": "Họrọ drum pitch ọ bụla na-akpọ, nụ ya, ma debe ya dị ka ngọngọ.",
+  "templates": {
+    "pitch-drum-matrix": "matriks pitch na drum"
+  },
+  "pitch-drum-matrix": {
+    "label": "matriks pitch na drum",
+    "help": "Pịa ka imepe Matriks pitch na drum. Ngọngọ pitch dị n'ime ya bụ ahịrị ya, ngọngọ drum bụkwa kọlụm ya."
+  },
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "makeBlocks": "Mee ngọngọ",
+  "clear": "Kpochapụ",
+  "pitch": "Pitch",
+  "steps": {
+    "makeDrums": "Mee ngọngọ pitch na drum"
+  },
+  "drums": {
+    "kick": "gbaa drum",
+    "snare": "ịgbà ọnyà",
+    "tom": "efu efu",
+    "floor-tom": "n'ala tom",
+    "bass-drum": "bass drum",
+    "cup-drum": "iko drum",
+    "darbuka-drum": "drum darbuka",
+    "taiko": "taiko",
+    "hi-hat": "hi-hat",
+    "ride-bell": "gbaa mgbịrịgba",
+    "cow-bell": "mgbịrịgba ehi",
+    "triangle-bell": "mgbịrịgba triangle",
+    "finger-cymbals": "ájà mkpịsị aka",
+    "chime": "chime",
+    "gong": "gong",
+    "clang": "agba",
+    "crash": "okuku",
+    "bottle": "karama",
+    "clap": "kụọ aka",
+    "slap": "tie aka",
+    "splash": "ifesa",
+    "bubbles": "afụ",
+    "raindrop": "mmiri ozuzo",
+    "cat": "pusi",
+    "cricket": "abụzụ",
+    "dog": "nkịta",
+    "duck": "ọbọgwụ"
+  },
+  "toolDescription": "Gwakọta ndetu na drum n'otu grid",
+  "more": "Edinam ndị ọzọ",
+  "emptyStatus": "Pịa square ka inye pitch drum",
+  "pairStatus": "{pitch} na-akpọ {drum}",
+  "playingStatus": "Na-akpọ {pitch}",
+  "made": "Emeela ngọngọ pitch na drum. Wepu na-eweghachi ha."
+}

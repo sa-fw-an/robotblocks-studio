@@ -1,7 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import importMusicBlock from './blocks/import-music';
-import { drumOf, drumOfKeyAt, instrumentOf } from './general-midi';
+import { generalMidiOf } from './general-midi';
 import { graceLengths } from './grace-notes';
 import { makeSongOpener } from './opened-songs';
 import { playOrder } from './play-order';
@@ -34,6 +34,9 @@ export default definePlugin({
       name: 'import',
       title: 'import-song.title',
       icon: 'upload',
+      description: 'import-song.toolLine',
+      group: 'tools.bring',
+      color: 'music.pitch',
       view: ImportView,
       minWidth: MIN_WIDTH,
       minHeight: MIN_HEIGHT,
@@ -52,9 +55,7 @@ export default definePlugin({
       addSong: (song) => {
         addParts(api, songParts(api, song));
       },
-      instrumentOf,
-      drumOf,
-      drumOfKeyAt,
+      ...generalMidiOf(api),
       drumOnStaff,
       graceLengths,
       playOrder,

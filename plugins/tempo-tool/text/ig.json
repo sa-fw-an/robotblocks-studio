@@ -1,5 +1,38 @@
 {
+  "title": "Nwa oge",
+  "description": "Metronome iji nụ, gbanwee ma kụọ nwa oge, wee debe ya dị ka ngọngọ tọọ nwa oge.",
+  "templates": {
+    "tempo": "nwa oge"
+  },
   "tempo": {
-    "label": "nwa oge"
+    "label": "nwa oge",
+    "help": "Pịa ka imepe ngwaọrụ Nwa oge. Ọ na-egosi metronome maka ngọngọ tọọ nwa oge ma ọ bụ nwa oge isi ọ bụla dị n'ime ya."
+  },
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "makeBlocks": "Mee ngọngọ",
+  "metronome": "Metronome {number}",
+  "bpm": "Iti kwa nkeji",
+  "slower": "Nwayọọ karịa",
+  "faster": "Ọsọ karịa",
+  "tap": "Kụọ",
+  "tapAgain": "Kụọ ọzọ",
+  "toolLine": "Tọọ ma nụ iti",
+  "slider": "Nwa oge",
+  "status": {
+    "ready": "Pịa Gwuo egwu ka ịnụ iti, ma ọ bụ kụọ ya.",
+    "playing": "Na-akpọ. Gbanwee nwa oge ma nụ ya ozugbo.",
+    "made": "Emeela ngọngọ tọọ nwa oge. Wepu na-eweghachi ha."
+  },
+  "names": {
+    "largo": "Largo: nwayọọ nke ukwuu",
+    "adagio": "Adagio: nwayọọ",
+    "andante": "Andante: dị ka ije ụkwụ",
+    "moderato": "Moderato: n'etiti",
+    "allegro": "Allegro: ọsọ ọsọ",
+    "presto": "Presto: ọsọ nke ukwuu"
+  },
+  "steps": {
+    "makeTempo": "Mee ngọngọ nwa oge"
   }
 }

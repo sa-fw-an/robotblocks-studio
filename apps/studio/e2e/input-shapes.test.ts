@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp } from './app-page';
+import { openFile } from './open-project-page';
 
 const INPUT_SHAPES = new URL('../tests/projects/input-shapes.json', import.meta.url);
 

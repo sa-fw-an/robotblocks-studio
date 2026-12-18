@@ -1,57 +1,104 @@
 {
+  "title": "Tısbağa",
+  "description": "Hər dəst üçün qələmi ilə hərəkət edib çəkən bir tısbağa.",
   "palettes": {
     "graphics": "Qrafika",
     "pen": "Qələm"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Tısbağalar səhnə kənarından o biri tərəfə keçir",
+      "help": "Açıq olanda bir kənardan çıxan tısbağa qarşı tərəfdən qayıdır. Bükmə bloku bunu içindəki bloklar üçün dəyişir."
+    }
+  },
+  "edits": {
+    "moveStart": "Tısbağanın başlanğıc yerini dəyiş",
+    "forgetStarts": "Tısbağaları mərkəzə qaytar",
+    "switchWrap": "Səhnə kənarlarında keçidi dəyiş"
+  },
+  "errors": {
+    "notColor": "Bu, qələmin istifadə edə biləcəyi rəng deyil.",
+    "notTurtleKey": "{key} adlı tısbağa açarı yoxdur.",
+    "needsMusic": "Bu blok üçün Musiqi plagini lazımdır. Onu Ayarlarda aç."
+  },
   "forward": {
     "label": "irəli get",
     "slots": {
-      "steps": "pillələr"
-    }
+      "steps": "addımlar"
+    },
+    "help": "Tısbağanı irəli aparır. Qələmi aşağıdadırsa, xətt çəkir."
   },
   "back": {
     "label": "geri get",
     "slots": {
-      "steps": "pillələr"
-    }
+      "steps": "addımlar"
+    },
+    "help": "Tısbağanı dönmədən geri aparır. Qələmi aşağıdadırsa, xətt çəkir."
+  },
+  "left": {
+    "label": "sola dön",
+    "slots": {
+      "degrees": "dərəcə"
+    },
+    "help": "Tısbağanı bu qədər dərəcə sola döndərir."
+  },
+  "right": {
+    "label": "sağa dön",
+    "slots": {
+      "degrees": "dərəcə"
+    },
+    "help": "Tısbağanı bu qədər dərəcə sağa döndərir."
+  },
+  "set-heading": {
+    "label": "istiqaməti təyin et",
+    "slots": {
+      "degrees": "dərəcə"
+    },
+    "help": "Tısbağanı bu tərəfə çevirir: 0 yuxarı, 90 sağ, 180 aşağı, 270 isə soldur."
   },
   "set-xy": {
-    "label": "xy təyin et",
+    "label": "xy koordinatını təyin et",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Tısbağanı səhnədə bu yerə aparır. Orta x 0, y 0-dır."
   },
   "arc": {
     "label": "qövs",
     "slots": {
       "angle": "bucaq",
       "radius": "radius"
-    }
+    },
+    "help": "Tısbağanı dairənin bir hissəsi boyunca aparır. Müsbət bucaq sağa, mənfi bucaq sola əyilir."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Bu yerə 1 və 2 idarəetmə nöqtələrinə doğru çəkilən hamar əyri çəkir."
   },
   "control-point-1": {
     "label": "idarəetmə nöqtəsi 1",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Növbəti bezier əyrisinin birinci idarəetmə nöqtəsini təyin edir."
   },
   "control-point-2": {
     "label": "idarəetmə nöqtəsi 2",
     "slots": {
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Növbəti bezier əyrisinin ikinci idarəetmə nöqtəsini təyin edir."
   },
   "clear": {
-    "label": "Təmizlə"
+    "label": "təmizlə",
+    "help": "Bu tısbağanın rəsmini təmizləyir və onu təzə qələmlə evə göndərir. Başqa tısbağaların rəsmləri qalır."
   },
   "wrap": {
     "label": "ekran sərhədindən keçid",
@@ -59,76 +106,159 @@
       "mode": "ekran sərhədindən keçid"
     },
     "options": {
+      "on": "yanılı",
       "off": "sönülü"
-    }
+    },
+    "help": "Ekran sərhədindən keçid yanılı olanda, içindəki bloklar üçün səhnənin bir kənarından çıxan tısbağa o biri tərəfdən geri gəlir."
   },
   "x": {
-    "label": "x koordinatı"
+    "label": "x koordinatı",
+    "help": "Tısbağanın səhnədə soldan sağa yerini verir. Orta 0-dır."
   },
   "y": {
-    "label": "y koordinatı"
+    "label": "y koordinatı",
+    "help": "Tısbağanın səhnədə yuxarıdan aşağıya yerini verir. Orta 0-dır."
   },
   "heading": {
-    "label": "istiqamət"
+    "label": "istiqamət",
+    "help": "Tısbağanın baxdığı tərəfi dərəcə ilə verir: 0 yuxarı, 90 isə sağdır."
   },
   "pen-up": {
-    "label": "Qələmi qaldır"
+    "label": "qələmi qaldır",
+    "help": "Qələmi qaldırır, beləliklə tısbağa çəkmədən hərəkət edir."
   },
   "pen-down": {
-    "label": "Qələmi endir"
+    "label": "qələmi endir",
+    "help": "Qələmi endirir, beləliklə tısbağa hərəkət etdikcə çəkir."
   },
   "set-pen-size": {
-    "label": "Qələmin ölçüsünü təyin et",
+    "label": "qələmin ölçüsünü təyin et",
     "slots": {
-      "size": "Ölçü"
-    }
+      "size": "ölçü"
+    },
+    "help": "Qələmin nə qədər qalın çəkdiyini dəyişir."
   },
   "set-color": {
-    "label": "Rəngi təyin et",
+    "label": "rəngi təyin et",
     "slots": {
       "color": "rəng"
-    }
+    },
+    "help": "Qələmin rəngini dəyişir."
+  },
+  "set-hue": {
+    "label": "rəng tonunu təyin et",
+    "slots": {
+      "hue": "rəng tonu"
+    },
+    "help": "Qələmin rəngini rəng çarxı üzrə dəyişir, 0-dan 100-ə qədər: 0 qırmızı, 20 sarı, 40 yaşıl, 70 göy, 90 isə bənövşəyidir."
   },
   "set-shade": {
-    "label": "Çaları təyin et",
+    "label": "çaları təyin et",
     "slots": {
       "shade": "çalar"
-    }
+    },
+    "help": "Qələmin rəngini tünddən açığa dəyişir: 0 qara, 50 rəngin özü, 100 isə ağdır."
   },
   "set-grey": {
-    "label": "Bozluğu təyin et",
+    "label": "bozluğu təyin et",
     "slots": {
       "grey": "boz"
-    }
+    },
+    "help": "Qələm rənginin nə qədər parlaq olduğunu dəyişir: 0 boz, 100 isə tam rəngdir."
+  },
+  "set-translucency": {
+    "label": "şəffaflığı təyin et",
+    "slots": {
+      "translucency": "şəffaflıq"
+    },
+    "help": "Qələmin nə qədər şəffaf olduğunu dəyişir: 0 tam görünür, 100 heç görünmür."
   },
   "fill": {
-    "label": "Doldur"
+    "label": "doldur",
+    "help": "Tısbağanın içindəki bloklarla çəkdiyi fiquru qələmin rəngi ilə doldurur."
   },
   "hollow-line": {
-    "label": "içi boş xətt"
+    "label": "içi boş xətt",
+    "help": "İçindəki bloklar üçün içi boş xətlər çəkir."
   },
   "set-font": {
-    "label": "Şrifti təyin et",
+    "label": "şrifti təyin et",
     "slots": {
       "font": "şrift"
-    }
+    },
+    "help": "'yaz' blokunun istifadə etdiyi şrifti dəyişir."
   },
   "write": {
+    "label": "yaz",
     "slots": {
       "text": "mətn",
-      "size": "Ölçü"
-    }
+      "size": "ölçü"
+    },
+    "help": "Səhnədə tısbağanın olduğu yerdə, tısbağanın baxdığı tərəfə mətn yazır."
   },
   "color": {
-    "label": "rəng"
+    "label": "rəng",
+    "help": "Qələmin rəng tonunu verir, 0-dan 100-ə qədər."
   },
   "shade": {
-    "label": "çalar"
+    "label": "çalar",
+    "help": "Qələmin çalarını verir, 0-dan (qara) 100-ə (ağ) qədər."
   },
   "grey": {
-    "label": "boz"
+    "label": "boz",
+    "help": "Qələmin bozluğunu verir, 0-dan (boz) 100-ə (tam rəng) qədər."
+  },
+  "pen-color": {
+    "label": "qələmin rəngi",
+    "help": "Qələmin bütöv rəngini verir: rəng tonu, çalar və bozluq birlikdə. Onu rəngi təyin et və ya fon blokuna qoş."
   },
   "pen-size": {
-    "label": "qələmin ölçüsü"
+    "label": "qələmin ölçüsü",
+    "help": "Qələmin nə qədər qalın çəkdiyini verir."
+  },
+  "pen-red": {
+    "label": "qırmızı",
+    "help": "Qələmin rəngində nə qədər qırmızı olduğunu verir, 0-dan 100-ə qədər."
+  },
+  "pen-green": {
+    "label": "yaşıl",
+    "help": "Qələmin rəngində nə qədər yaşıl olduğunu verir, 0-dan 100-ə qədər."
+  },
+  "pen-blue": {
+    "label": "göy",
+    "help": "Qələmin rəngində nə qədər göy olduğunu verir, 0-dan 100-ə qədər."
+  },
+  "get-value": {
+    "label": "tısbağanın dəyəri",
+    "slots": { "key": "açar" },
+    "options": {
+      "x": "x koordinatı",
+      "y": "y koordinatı",
+      "heading": "istiqamət",
+      "color": "rəng",
+      "shade": "çalar",
+      "grey": "boz",
+      "pen-size": "qələmin ölçüsü",
+      "font": "şrift",
+      "notes-played": "tısbağanın çaldığı notalar",
+      "note-value": "nota dəyəri",
+      "pitch-number": "səsin yüksəkliyi nömrəsi"
+    },
+    "help": "Tısbağanın dəyərlərindən birini açarı ilə verir: harada olduğu, hansı tərəfə baxdığı, qələmi və ya nə çaldığı."
+  },
+  "set-value": {
+    "label": "tısbağanın dəyərini təyin et",
+    "slots": { "key": "açar", "value": "dəyər" },
+    "options": {
+      "x": "x koordinatı",
+      "y": "y koordinatı",
+      "heading": "istiqamət",
+      "color": "rəng",
+      "shade": "çalar",
+      "grey": "boz",
+      "pen-size": "qələmin ölçüsü",
+      "font": "şrift"
+    },
+    "help": "Tısbağanın dəyərlərindən birini açarı ilə dəyişir, həmin açarın təyin et bloku kimi."
   }
 }

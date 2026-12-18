@@ -6,12 +6,10 @@ import stopCameraBlock from './blocks/stop-camera';
 import { browserCameraDevices, makeCamera, takePhoto } from './camera';
 import type { Camera, CameraDevices } from './camera';
 import colors from './colors';
-import type { CameraPhotoService } from './services';
+import { makeLiveStream } from './live-stream';
+import type { CameraPhotoService, CameraStreamService } from './services';
 
 const CAMERA_BLOCKS = new Set(['camera.camera', 'camera.video']);
-
-// `stop` is handed no api, so this is its only way to let go of the camera.
-let startedCamera: Camera | undefined;
 
 function usesCamera(api: PluginApi): boolean {
   return Object.values(api.program.read().blocks).some((block) => CAMERA_BLOCKS.has(block.name));
@@ -25,19 +23,20 @@ export function makeCameraPlugin(devices: CameraDevices) {
     colors,
     start(api) {
       const camera = makeCamera(devices, api.engine);
-      startedCamera = camera;
       api.services.provide('camera', camera);
       // A tool's photo is its own short stream, so it never opens or closes the one Play uses.
       const photo: CameraPhotoService = { takePhoto: () => takePhoto(devices) };
       api.services.provide('camera.photo', photo);
+      // A tool's live video is its own stream too, kept until the tool stops it or closes.
+      api.services.provide('camera.stream', makeLiveStream(devices));
       // A run that ends by itself never calls `stopped`, so the camera is let go here too.
       api.messages.on('run.finished', () => {
         camera.close();
       });
     },
-    stop() {
-      startedCamera?.close();
-      startedCamera = undefined;
+    stop(api) {
+      api.services.get<Camera>('camera').close();
+      api.services.get<CameraStreamService>('camera.stream').stop();
     },
     run: {
       // Play is the click that may ask for the camera; a headless run never asks.

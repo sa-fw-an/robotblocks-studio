@@ -5,7 +5,7 @@ import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import type { Camera, CameraDevices } from '../camera';
 import { makeCameraPlugin } from '../main';
 import info from '../plugin';
-import type { CameraPhotoService } from '../services';
+import type { CameraPhotoService, CameraStreamService } from '../services';
 
 /** A fake camera: says yes or no, sees one picture, and records what happens; `allow` answers every waiting ask. */
 export function makeFakeDevices(isAllowed = true, whileWatching: () => void = () => undefined) {
@@ -76,6 +76,7 @@ export async function startCamera(
     render,
     camera: api.services.get<Camera>('camera'),
     photo: api.services.get<CameraPhotoService>('camera.photo'),
+    stream: api.services.get<CameraStreamService>('camera.stream'),
     prepare: (isHeadless: boolean) => contents.run?.prepare?.(api, { isHeadless }),
     pressStop: () => contents.run?.stopped?.(api),
   };

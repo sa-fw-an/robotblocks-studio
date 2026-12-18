@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Servidor jehecha",
+  "description": "Oporandu servidor ojepurúvape mba’épa ome’ẽ, upéicha plugin oikotevẽva chupe oñemboguete ha he’i mba’ére.",
+  "whyOff": {
+    "noAddress": "Ndaipóri servidor oñemohendáva. Ehai hendaguéra Ñemboheko-pe, Opaichagua guýpe.",
+    "noAnswer": "Servidor ndombohováiri. Ehecha oguatápa ha hendaguéra Ñemboheko-pe iporãpa.",
+    "featureOff": "Servidor ombohovái, ha katu ko ipehẽ ndojemohendái."
+  }
+}

@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Alətlər",
+  "description": "Alət blokları palitrası: hər alət plagini öz alətini açan bloku bura qoyur. Alətlər siyahısının qrupları da buradadır.",
+  "palettes": {
+    "tools": "Alət blokları"
+  },
+  "groups": {
+    "make": "Musiqi yarat",
+    "pitch": "Səslər və qammalar",
+    "time": "Vaxt",
+    "sound": "Səs",
+    "check": "Gör və yoxla",
+    "bring": "İçəri gətir",
+    "project": "Layihə"
+  }
+}

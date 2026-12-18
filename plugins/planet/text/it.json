@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Pianeta",
+  "description": "Condividi progetti online, salva momenti a cui tornare, e trova, apri e remixa quello che condividono gli altri.",
+  "toolLine": "Condividi progetti e trova quello che condividono gli altri",
+  "home": {
+    "title": "Pianeta"
+  },
+  "page": {
+    "screens": "Mostra",
+    "back": "Torna al mio progetto",
+    "tutorial": "Come funziona",
+    "search": "Cerca progetti e persone"
+  },
+  "screens": {
+    "explore": "Esplora",
+    "mine": "I miei progetti"
+  },
+  "menu": {
+    "explore": "Esplora il Pianeta",
+    "mine": "I miei progetti",
+    "track": "Segui il mio progetto…",
+    "saveMoment": "Salva questo momento…",
+    "timeTravel": "Viaggio nel tempo",
+    "tutorial": "Come funziona",
+    "notTracked": "Non ancora seguito",
+    "notTrackedHint": "Seguilo per tenere ogni momento che salvi.",
+    "tracked": "Il mio progetto: {title}",
+    "trackedHint": "Ogni momento che salvi viene tenuto.",
+    "waiting": "Aspetta di andare online"
+  },
+  "find": {
+    "allTags": "Tutti",
+    "tagsLabel": "Etichette",
+    "sort": "Ordina",
+    "createdAt": "Più nuovi",
+    "likes": "Più amati",
+    "downloads": "Più scaricati",
+    "projectName": "Dalla A alla Z",
+    "searching": "Progetti che corrispondono a “{words}”",
+    "clearSearch": "Cancella la ricerca",
+    "more": "Mostra altri",
+    "loading": "Sto cercando progetti…",
+    "emptyTitle": "Nessun progetto trovato",
+    "emptyText": "Prova altre parole, o un'altra etichetta.",
+    "keptHere": "Il Pianeta non è raggiungibile. Questi sono i progetti che questo browser ha visto l'ultima volta."
+  },
+  "card": {
+    "by": "di {maker}",
+    "noMaker": "di qualcuno",
+    "likes": "Mi piace: {count}",
+    "noPicture": "Nessuna immagine",
+    "pictureAlt": "Il palco di “{title}”",
+    "remixedFrom": "Remix di “{title}”"
+  },
+  "viewer": {
+    "back": "Tutti i progetti",
+    "noDescription": "Nessuna descrizione.",
+    "tags": "Etichette",
+    "downloads": "Download: {count}",
+    "changed": "Modificato {when}",
+    "remix": "Remixa",
+    "remixHistory": "Remixa con la sua storia",
+    "open": "Apri",
+    "like": "Mi piace",
+    "liked": "Ti piace",
+    "download": "Scarica",
+    "report": "Segnala…",
+    "reported": "Segnalato",
+    "remixNote": "Remixa crea una copia che è tua. Dice chi ha fatto la prima."
+  },
+  "mineList": {
+    "label": "Seguiti da questo browser",
+    "emptyTitle": "Ancora niente di seguito",
+    "empty": "Segui un progetto per tenere ogni momento che salvi, e condividilo sul Pianeta quando sei pronto.",
+    "track": "Segui il mio progetto…",
+    "openHere": "Aperto ora",
+    "shown": "Sul Pianeta",
+    "hidden": "Solo tu",
+    "waiting": "Aspetta di andare online",
+    "open": "Apri",
+    "search": "Cerca nei miei progetti",
+    "noneFound": "Nessuno dei tuoi progetti corrisponde."
+  },
+  "travel": {
+    "title": "Viaggio nel tempo",
+    "intro": "Ogni momento che hai salvato di “{title}”. Tornare indietro non elimina mai quelli più nuovi.",
+    "loading": "Sto caricando i momenti salvati…",
+    "failed": "Non riesco a raggiungere il Pianeta. Ti mostro quello che ha tenuto questo browser.",
+    "empty": "Ancora nessun momento salvato.",
+    "here": "Sei qui",
+    "newest": "Il più nuovo",
+    "waiting": "Aspetta di sincronizzarsi",
+    "start": "Da dove è partito",
+    "goBack": "Torna indietro",
+    "goBackLabel": "Torna a “{message}”",
+    "open": "Apri",
+    "openLabel": "Apri “{message}”",
+    "clear": "Annulla le mie modifiche",
+    "saveMoment": "Salva questo momento…",
+    "notOpen": "Apri questo progetto per salvare i suoi momenti.",
+    "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
+    "share": "Condividi sul Pianeta…",
+    "hide": "Nascondi dal Pianeta",
+    "branch": "Crea un ramo…",
+    "duplicate": "Duplica",
+    "offer": "Proponi le mie modifiche…",
+    "download": "Scarica",
+    "pictureAlt": "Il palco a “{message}”"
+  },
+  "offers": {
+    "title": "Modifiche proposte a te",
+    "none": "Ancora nessuno ha proposto modifiche.",
+    "by": "Da {maker}, {when}",
+    "open": "Apri"
+  },
+  "trackDialog": {
+    "title": "Segui il mio progetto",
+    "intro": "Il Pianeta tiene questo come primo momento, solo per te. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
+    "name": "Nome",
+    "description": "Che cos'è?",
+    "keyNote": "Solo questo browser potrà cambiarlo in futuro. Se i dati di questo sito vengono cancellati, o usi un altro browser, nessuno potrà farlo.",
+    "confirm": "Inizia a seguire",
+    "cancel": "Annulla"
+  },
+  "shareDialog": {
+    "title": "Condividi sul Pianeta",
+    "intro": "Tutti sul Pianeta possono trovarlo, aprirlo e remixarlo.",
+    "name": "Titolo",
+    "description": "Descrizione",
+    "tags": "Etichette",
+    "newTag": "Un'altra etichetta",
+    "addTag": "Aggiungi",
+    "tagsNote": "Etichette al massimo: {count}.",
+    "confirm": "Condividi",
+    "cancel": "Annulla"
+  },
+  "picture": {
+    "making": "Sto facendo un'immagine del palco…",
+    "made": "Quello che mostra il palco alla fine del progetto.",
+    "alt": "Il palco alla fine del progetto",
+    "none": "Va senza immagine."
+  },
+  "momentDialog": {
+    "title": "Salva questo momento",
+    "intro": "Un nuovo momento di “{title}”, a cui tornare più tardi.",
+    "message": "Che cosa hai cambiato?",
+    "hint": "Aggiunta la batteria",
+    "save": "Salva momento",
+    "saveAndGo": "Salva e torna indietro",
+    "cancel": "Annulla"
+  },
+  "goBackDialog": {
+    "title": "Hai modifiche non salvate",
+    "body": "Il tuo progetto ha modifiche non salvate come momento. Tornare indietro mette “{message}” al loro posto. Annulla le riporta indietro.",
+    "confirm": "Torna indietro senza salvare",
+    "other": "Prima salva un momento",
+    "cancel": "Continua a modificare"
+  },
+  "clearDialog": {
+    "title": "Annullare le tue modifiche?",
+    "body": "Il tuo progetto torna a “{message}”, come l'hai salvato l'ultima volta. Annulla riporta indietro le modifiche.",
+    "confirm": "Annulla le mie modifiche",
+    "cancel": "Continua a modificare"
+  },
+  "reportDialog": {
+    "title": "Segnalare questo progetto?",
+    "body": "Segnala “{title}” se è cattivo o non sicuro. Una persona che si prende cura del Pianeta lo controllerà.",
+    "reason": "Perché? (puoi lasciarlo vuoto)",
+    "confirm": "Segnala",
+    "cancel": "Annulla"
+  },
+  "branchDialog": {
+    "title": "Crea un ramo",
+    "body": "Un ramo è una seconda fila di momenti per “{title}”, che parte dal più nuovo, per provare un'idea.",
+    "name": "Nome del ramo",
+    "hint": "batteria-più-veloce",
+    "confirm": "Crea ramo",
+    "cancel": "Annulla"
+  },
+  "offerDialog": {
+    "title": "Proporre le tue modifiche?",
+    "body": "Il progetto aperto va a “{title}”, il progetto da cui hai fatto il tuo remix, come modifiche che il suo autore può prendere.",
+    "confirm": "Proponi modifiche",
+    "cancel": "Annulla"
+  },
+  "tutorial": {
+    "title": "Come funziona il Pianeta",
+    "step": "Passo {number} di {count}",
+    "previous": "Indietro",
+    "next": "Avanti",
+    "done": "Fatto",
+    "close": "Chiudi",
+    "trackTitle": "Segui il mio progetto",
+    "trackText": "Premi Segui il mio progetto nel menu del Pianeta. Il Pianeta tiene il tuo progetto come un album che ricorda ogni momento che salvi. Lo fai solo una volta per ogni progetto.",
+    "momentTitle": "Salva questo momento",
+    "momentText": "Hai fatto qualcosa che ti piace? Premi Salva questo momento e scrivi una nota breve, come “aggiunta la batteria”. La nota ti aiuta a trovare cosa è cambiato se poi qualcosa si rompe.",
+    "travelTitle": "Viaggio nel tempo",
+    "travelText": "Viaggio nel tempo mostra ogni momento che hai salvato, dal più nuovo. Premi Torna indietro su uno, e il tuo progetto salta indietro a quel momento. I momenti più nuovi restano nella lista.",
+    "remixTitle": "Remixa dal Pianeta",
+    "remixText": "Hai visto sul Pianeta un progetto che ti piace? Premi Remixa per avere una copia tutta tua, che dice chi l'ha fatto. Cambiala, poi proponi le tue modifiche a chi l'ha fatto."
+  },
+  "time": {
+    "justNow": "proprio ora"
+  },
+  "done": {
+    "working": "Ci sto lavorando…",
+    "opened": "Aperto.",
+    "notOpened": "Non è stato aperto niente.",
+    "remixOpened": "Il tuo remix è aperto e seguito. Dice chi ha fatto il primo.",
+    "remixKept": "Il tuo remix è in I miei progetti.",
+    "tracked": "Ora lo segui. Ogni momento che salvi viene tenuto.",
+    "trackWaiting": "Sei offline. Inizierà a essere seguito quando tornerai online.",
+    "shared": "Condiviso sul Pianeta.",
+    "hidden": "Nascosto. Solo tu puoi trovarlo.",
+    "reported": "Segnalato. Grazie.",
+    "downloaded": "Scaricato.",
+    "momentSaved": "Momento salvato. Lo trovi in Viaggio nel tempo.",
+    "momentWaiting": "Salvato qui. Andrà sul Pianeta quando tornerai online.",
+    "synced": "I salvataggi che hai fatto offline ora sono sul Pianeta.",
+    "wentBack": "Sei tornato a quel momento. Annulla riporta indietro le tue modifiche.",
+    "cleared": "Le tue modifiche sono state annullate. Annulla le riporta indietro.",
+    "branched": "Ramo creato.",
+    "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle."
+  },
+  "problems": {
+    "off": "Il Pianeta è spento. Attivalo nelle Impostazioni.",
+    "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
+    "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
+    "wrongKey": "Questo browser non può cambiare quel progetto.",
+    "notFound": "Quel progetto non è più sul Pianeta.",
+    "badInput": "Il Pianeta non ha potuto usarlo. Controlla le parole e riprova.",
+    "tooBig": "Il progetto è troppo grande per condividerlo. Provalo con meno suoni o immagini.",
+    "notOurs": "Quel progetto non è stato fatto con questa app, quindi non si può aprire qui.",
+    "badVersion": "Non riesco a leggere quel momento.",
+    "noGoingBack": "Per tornare indietro serve il plugin Punti di salvataggio. Apri invece il momento.",
+    "tooManyWaiting": "5 salvataggi aspettano già di sincronizzarsi. Prima vai online per inviarli.",
+    "stillWaiting": "Questo progetto aspetta prima di andare online.",
+    "other": "Qualcosa è andato storto sul server. Riprova."
+  },
+  "link": {
+    "pressPlay": "Premi Suona per ascoltare questo progetto.",
+    "play": "Suona"
+  }
+}

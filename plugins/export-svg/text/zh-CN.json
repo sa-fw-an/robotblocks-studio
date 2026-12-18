@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG 导出",
+  "description": "把舞台上的画保存为 SVG 文件：线条、填充和文字都变成图形，放多大都清晰。",
+  "label": "舞台画作（SVG）",
+  "labelNow": "舞台现在的画作（SVG）",
+  "save-svg": {
+    "label": "保存为 SVG",
+    "slots": {
+      "file": "文件"
+    },
+    "help": "把舞台上的画按现在的样子保存为 SVG 文件。"
+  },
+  "no-background": {
+    "label": "无背景",
+    "help": "这次运行保存的 SVG 文件不带背景，画就在透明的背景上。"
+  }
+}

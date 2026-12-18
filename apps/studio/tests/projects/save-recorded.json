@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "p_save_recorded",
+  "title": "Save recorded notes",
+  "created": "2026-12-17T00:00:00Z",
+  "modified": "2026-12-17T00:00:00Z",
+  "app": "0.9.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    },
+    {
+      "name": "export-abc",
+      "version": 1
+    },
+    {
+      "name": "score",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": "melody"
+      },
+      "inside": {
+        "do": "n1"
+      }
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p1"
+      },
+      "next": "r1"
+    },
+    "p1": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "r1": {
+      "name": "score.record-notation",
+      "slots": {},
+      "next": "n2"
+    },
+    "n2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p2"
+      },
+      "next": "a1"
+    },
+    "p2": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "a1": {
+      "name": "export-abc.save-abc",
+      "slots": {
+        "file": "tune.abc"
+      }
+    }
+  }
+}

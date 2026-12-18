@@ -3,12 +3,11 @@ import { expect, test } from 'vitest';
 import { readNoteValue } from '../note-value';
 import { readPitch } from '../pitch-value';
 import { noteValueSlotType } from '../slots/note-value';
-import { pitchSlotType, pitchValueType } from '../slots/pitch';
+import { pitchSlotType } from '../slots/pitch';
 
 test('a pitch slot shows a saved pitch with ♯ and ♭, and hertz with Hz', () => {
   expect(pitchSlotType.toText({ name: 'fa#', octave: 4 })).toBe('fa♯ 4');
   expect(pitchSlotType.toText(440)).toBe('440 Hz');
-  expect(pitchValueType.toText({ name: 'sol', octave: 4 })).toBe('sol 4');
 });
 
 test('typed text in a pitch slot is saved in the fixed form, or as hertz', () => {

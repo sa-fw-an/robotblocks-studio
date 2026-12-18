@@ -22,6 +22,9 @@
   },
   "tool": {
     "title": "Sampler",
+    "line": "Record a sound and play it as notes",
+    "sound": "Sound",
+    "pitch": "Recorded at",
     "useIt": "Play it with set instrument {name}.",
     "noFile": "No sound yet.",
     "upload": "Upload a sound",
@@ -42,7 +45,12 @@
     "flat": "♭",
     "sharp": "♯",
     "centsShown": "{cents}¢",
-    "resetCents": "Reset"
+    "resetCents": "Reset",
+    "listen": "Tune with the microphone",
+    "listening": "Listening… Sing or play a note.",
+    "liveHeard": "You sound like {note}, {cents} cents from {target}.",
+    "wave": "The sound's waveform",
+    "made": "Made a sampler block. Undo takes it back."
   },
   "edits": {
     "addSampler": "Add a sampler block",

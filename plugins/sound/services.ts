@@ -107,6 +107,13 @@ export type HitBooking = {
   pan?: number;
 };
 
+/** One step of a tool's preview: the notes and hits that start together, and how many seconds until the next step starts. */
+export type PreviewStep = {
+  seconds: number;
+  notes: Omit<NoteBooking, 'at'>[];
+  hits: Omit<HitBooking, 'at'>[];
+};
+
 /** What loading found. A failed instrument falls back to a simple synth, so the music still plays. */
 export type LoadReport = { failed: string[] };
 
@@ -132,6 +139,11 @@ export type SoundService = {
   holdNow(note: Omit<NoteBooking, 'at' | 'length'>): void;
   /** Fades out every preview on this channel that sounds now, like a key let go. */
   releaseNow(channel: string): void;
+  /** Plays a tool's preview outside any run: the steps one after another, booked on the sound clock, telling `showStep` each step's place as it sounds, then undefined after the last. Gives back a stop, which cancels the steps still to come. */
+  playPreview(
+    steps: readonly PreviewStep[],
+    showStep: (step: number | undefined) => void,
+  ): () => void;
   /** Fades out every voice of this instrument that sounds at run time `at`. A voice booked to start later still plays. */
   stopInstrument(instrument: string, at: number): void;
   /** Sets the volume of everything, 0 to 100, from this run time on. */
@@ -177,13 +189,20 @@ export type SoundScopeService = {
   readWaves(): ThreadWave[];
 };
 
+/** The sound going to the speakers as a stream, and how to stop sending it there. */
+export type CapturedSound = { stream: MediaStream; release(): void };
+
+/** The `sound.output` service: the sound of a run as a stream, for a live recording of the stage. */
+export type SoundOutputService = {
+  /** Starts sending the sound to the speakers into a new stream too. Call `release` when the recording ends. */
+  captureStream(): CapturedSound;
+};
+
 /** What the microphone hears now. All 0 while it is closed, refused, or in a headless render. */
 export type MicReading = {
   // 0 to 100.
   loudness: number;
   hz: number;
-  // How sure the pitch is, 0 to 1.
-  sureness: number;
 };
 
 /** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */

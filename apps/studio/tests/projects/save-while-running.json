@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "p_save_while_running",
+  "title": "Save while running",
+  "created": "2026-12-17T00:00:00Z",
+  "modified": "2026-12-17T00:00:00Z",
+  "app": "0.9.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "export-abc", "version": 1 },
+    { "name": "export-svg", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "melody" }, "inside": { "do": "n1" } },
+    "n1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "p1" },
+      "next": "f1"
+    },
+    "p1": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "f1": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "a1" },
+    "a1": { "name": "export-abc.save-abc", "slots": { "file": "tune.abc" }, "next": "v1" },
+    "v1": { "name": "export-svg.save-svg", "slots": { "file": "drawing.svg" } }
+  }
+}

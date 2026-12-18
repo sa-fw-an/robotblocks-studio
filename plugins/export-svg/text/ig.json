@@ -1,1 +1,17 @@
-{}
+{
+  "title": "Mbupụ SVG",
+  "description": "Ọ na-echekwa ihe e sere n'ogbo dị ka faịlụ SVG: ahịrị, ihe ejupụtara na okwu dị ka ọdịdị na-anọ nkọ n'nha ọ bụla.",
+  "label": "Ihe e sere n'ogbo (SVG)",
+  "labelNow": "Ihe e sere n'ogbo dị ka ọ dị ugbu a (SVG)",
+  "save-svg": {
+    "label": "chekwaa dị ka SVG",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Na-echekwa ihe osise ogbo ahụ dị ka ọ dị ugbu a dị ka faịlụ SVG."
+  },
+  "no-background": {
+    "label": "enweghị azụ",
+    "help": "Ọ naghị etinye azụ n'ime faịlụ SVG nke ọgbụgba a na-echekwa, ka ihe osise ahụ nọrọ n'azụ doro anya."
+  }
+}

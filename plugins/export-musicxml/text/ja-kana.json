@@ -1,0 +1,12 @@
+{
+  "title": "MusicXML エクスポート",
+  "description": "プロジェクトが ならす おんがくを MusicXML で ほぞん します。MuseScore などの がくふ ソフトで がくふとして ひらけます。",
+  "label": "MusicXML の がくふ",
+  "save-musicxml": {
+    "label": "MusicXML で ほぞん",
+    "slots": {
+      "file": "ファイル"
+    },
+    "help": "この じっこうで いままでに なった おんがくを MusicXML ファイル として ほぞん します。"
+  }
+}

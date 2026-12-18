@@ -1,14 +1,14 @@
 # import-abc plugin
 
-Lets Import Music (the `import-song` plugin's tool) read ABC files, `.abc`: sheet music written as
+Lets Import music (the `import-song` plugin's tool) read ABC files, `.abc`: sheet music written as
 plain text, by the ABC 2.1 standard. In its `start` it adds a reader with the `import-song`
 service's `addReader`, which adds a file opener too, so the app's Open a file… and a
-file dropped on the window open ABC files in Import Music. The window and the writing of blocks
+file dropped on the window open ABC files in Import music. The window and the writing of blocks
 are `import-song`'s.
 
 ## Blocks
 
-None. Import Music's tool block is `import-song`'s.
+None. Import music's tool block is `import-song`'s.
 
 ## How the file is read
 
@@ -44,7 +44,7 @@ The file is read as UTF-8 text, without any library.
   left out. They take the key and the bar's accidentals. Grace notes before a rest are left out,
   and a `>` or `<` after the note changes them with it.
 - **Ties:** `-` after a note or chord ties it to the next note of its pitch. Inside a chord,
-  `[C-E]` ties only C. Import Music joins each tie into one held note.
+  `[C-E]` ties only C. Import music joins each tie into one held note.
 - **Tuplets:** `(3abc` plays three in the time of two. `(p:q:r` plays the next r notes p in the
   time of q. With q left out: 2 in 3, 3 in 2, 4 in 3, 6 in 2, 8 in 3, and 5, 7 or 9 in 3 in a
   compound meter (6/8, 9/8, 12/8), else in 2.
@@ -68,11 +68,11 @@ The file is read as UTF-8 text, without any library.
   `volumeOf` says to every note of its voice after it, until the next mark. `!crescendo(!` or
   `!<(!` puts the voice's notes under a crescendo hairpin until `!crescendo)!` or `!<)!`, written
   after its last note; `!diminuendo(!` or `!>(!` to `!diminuendo)!` or `!>)!` a decrescendo. Notes
-  before the first mark play at music's starting volume. Import Music plays them in `set-volume`,
+  before the first mark play at music's starting volume. Import music plays them in `set-volume`,
   `crescendo`, `decrescendo`, `accent` and `staccato` blocks.
 - **Voices** (`abc-body.ts`): each `V:` voice is a part, named by its `name=` or `nm=`, switched to
   by a `V:` line or an inline `[V:1]`. Music before any `V:` is the header's first voice. `&`
-  starts more music from the start of the bar, in the same part; Import Music gives it a voice of
+  starts more music from the start of the bar, in the same part; Import music gives it a voice of
   its own.
 - **Fields in the music**, on their own line or inline like `[K:D]`, `[M:3/4]`, `[L:1/16]` and
   `[Q:1/4=60]`, change the key, meter, unit and tempo from their place on. Tempo, meter and key

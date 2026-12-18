@@ -1,24 +1,59 @@
 {
   "title": "Program",
+  "description": "Program çalışırken başka blokları yapan, bağlayan, çalıştıran, taşıyan ve silen bloklar.",
   "palettes": {
     "program": "Program"
   },
+  "errors": {
+    "noBlock": "'{block}' kimliğine sahip bir blok yok.",
+    "unknownBlock": "Blok yap, '{name}' adını tanımıyor. note, tempo, silence, start ya da turtle.forward gibi bir bloğun tam adını kullan.",
+    "notLoose": "'{block}' bloğunun kendi kümesinin en üstünde olması gerekir.",
+    "insideItself": "Bir küme kendi içine bağlanamaz.",
+    "placeTaken": "'{block}' bloğunun orada zaten bir bloğu var.",
+    "pluggedBlock": "'{block}' bloğu bir yuvaya takılı, bu yüzden tek başına silinemez."
+  },
   "make-block": {
-    "label": "blok yapmak",
+    "label": "blok yap",
     "slots": {
       "name": "ad",
       "inputs": "girdi"
-    }
+    },
+    "help": "Yeni bir blok yapar ve kimliğini geri verir. Bir perde, bir oktav ve bir nota değeriyle note dene, örneğin sol, 4, 4."
   },
   "connect-block": {
+    "label": "blokları bağla",
+    "slots": {
+      "parent": "üst",
+      "place": "yer",
+      "child": "alt"
+    },
     "options": {
-      "next": "aşağıda"
-    }
+      "next": "altına",
+      "do": "içine"
+    },
+    "help": "Alt bloğun kimliğine sahip kümeyi üst bloğun altına ya da içine asar."
+  },
+  "run-block": {
+    "label": "bloğu çalıştır",
+    "slots": {
+      "block": "blok"
+    },
+    "help": "Bu kimliğe sahip bloğu ve altındaki blokları çalıştırır. Bir başlangıç bloğu kendi kümesini başlatır."
   },
   "move-block": {
+    "label": "bloğu taşı",
     "slots": {
+      "block": "blok",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bu kimliğe sahip kümeyi çalışma alanında x ve y konumuna taşır."
+  },
+  "delete-block": {
+    "label": "bloğu sil",
+    "slots": {
+      "block": "blok"
+    },
+    "help": "Bu kimliğe sahip bloğu, altındaki ve içindeki her blokla birlikte siler."
   }
 }

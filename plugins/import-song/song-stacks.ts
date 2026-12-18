@@ -1,5 +1,5 @@
+import type { NewBlock } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
-import type { NewBlock } from '../tools/services';
 import { changeBlocks, keySteps } from './change-blocks';
 import { countBlocks, partStacks } from './part-blocks';
 import type { ImportedSong } from './services';

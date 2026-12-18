@@ -1,3 +1,4 @@
+import type { CodeShapes } from './code-shapes';
 import { readTokens } from './code-tokens';
 import type { Token } from './code-tokens';
 import { FOLDED_MARK } from './write-code';
@@ -5,7 +6,7 @@ import { FOLDED_MARK } from './write-code';
 // Deeper than any program a person writes, and shallow enough that reading never runs out of stack.
 const MOST_DEPTH = 200;
 
-// The line the code view writes for a block it can't show, like `// ! turtle.bezier: words`.
+// The line the code view writes for a block it can't show, like `// ! media.image: words`.
 // Any other comment that starts with `// !` is the person's own.
 const CANT_SHOW_LINE = /^\/\/ ! \S+: /;
 
@@ -20,17 +21,30 @@ export class CodeProblem extends Error {
   }
 }
 
-/** The tokens still to read, without spaces and comments, how deeply nested the reading is now, and the lines marked folded. */
+/** The tokens still to read, without spaces and comments after code, how deeply nested the reading is now, the lines marked folded, and the blocks the code may name. */
 export type Reader = {
   tokens: Token[];
   next: number;
   depth: number;
   lastLine: number;
   foldedLines: Set<number>;
+  shapes: CodeShapes;
 };
 
+// Spaces go, and so do comments after code on the same line, like `// folded`. A comment on a
+// line of its own stays, since inside a function it is a comment block.
+function keepTokens(all: readonly Token[]): Token[] {
+  const tokens: Token[] = [];
+  for (const token of all) {
+    if (token.kind === 'space') continue;
+    if (token.kind === 'comment' && tokens.at(-1)?.line === token.line) continue;
+    tokens.push(token);
+  }
+  return tokens;
+}
+
 /** A reader for code text. A `// !` line, or a character the code view doesn't read, is a problem. */
-export function startReading(text: string): Reader {
+export function startReading(text: string, shapes: CodeShapes): Reader {
   const all = readTokens(text);
   for (const token of all) {
     if (token.kind === 'comment' && CANT_SHOW_LINE.test(token.text)) {
@@ -40,17 +54,24 @@ export function startReading(text: string): Reader {
       throw new CodeProblem('problems.unexpected', token.line, { text: token.text.charAt(0) });
     }
   }
-  const tokens = all.filter((token) => token.kind !== 'space' && token.kind !== 'comment');
+  const tokens = keepTokens(all);
   const folded = all.filter(
     (token) => token.kind === 'comment' && token.text.trim() === FOLDED_MARK,
   );
   const foldedLines = new Set(folded.map((token) => token.line));
-  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines };
+  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines, shapes };
 }
 
-/** The next token, without taking it, or undefined at the end. */
+// Where the next token that isn't a comment is. Only a list of blocks reads comments.
+function nextCodeIndex(reader: Reader): number {
+  let index = reader.next;
+  while (reader.tokens[index]?.kind === 'comment') index += 1;
+  return index;
+}
+
+/** The next token that isn't a comment, without taking it, or undefined at the end. */
 export function peek(reader: Reader): Token | undefined {
-  return reader.tokens[reader.next];
+  return reader.tokens[nextCodeIndex(reader)];
 }
 
 /** Whether the next token is exactly this text. */
@@ -58,10 +79,19 @@ export function isNext(reader: Reader, text: string): boolean {
   return peek(reader)?.text === text;
 }
 
-/** Takes the next token. The end of the code here is a problem. */
+/** Takes the next token that isn't a comment, and any comments before it. The end of the code here is a problem. */
 export function take(reader: Reader): Token {
-  const token = peek(reader);
+  const index = nextCodeIndex(reader);
+  const token = reader.tokens[index];
   if (token === undefined) throw new CodeProblem('problems.endOfCode', reader.lastLine);
+  reader.next = index + 1;
+  return token;
+}
+
+/** Takes a comment on a line of its own, if it comes next. */
+export function takeComment(reader: Reader): Token | undefined {
+  const token = reader.tokens[reader.next];
+  if (token?.kind !== 'comment') return undefined;
   reader.next += 1;
   return token;
 }
@@ -76,7 +106,7 @@ export function takeText(reader: Reader, text: string): Token {
 /** Takes the next token if it is this text, and says whether it was. */
 export function takeIfNext(reader: Reader, text: string): boolean {
   if (!isNext(reader, text)) return false;
-  reader.next += 1;
+  take(reader);
   return true;
 }
 

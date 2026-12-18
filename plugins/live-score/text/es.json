@@ -119,5 +119,7 @@
     "tuplet": "Grupo irregular…",
     "tupletCounts": "Grupo irregular de cuántas notas",
     "tupletOf": "Grupo irregular de {count} notas"
-  }
+  },
+  "toolLine": "Mira las notas como partitura mientras suenan",
+  "play": "Tocar"
 }

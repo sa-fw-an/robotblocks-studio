@@ -1,165 +1,552 @@
 {
   "title": "Logik",
+  "description": "Schleifen, Entscheidungen, Aktionen, Variablen, Übertragungen, Zahlen, ja/nein und Ausgeben.",
+  "printed": "Ausgegebener Text",
   "palettes": {
-    "flow": "Programmfluss",
+    "flow": "Ablauf",
     "action": "Aktion",
-    "boxes": "Kästen",
+    "boxes": "Variablen",
     "number": "Zahl",
-    "boolean": "Logisch",
+    "boolean": "Ja/Nein",
     "extras": "Extras"
   },
+  "templates": {
+    "switch": "unterscheide"
+  },
+  "errors": {
+    "reservedName": "'{name}' kann nicht als Variablenname benutzt werden. Bitte wähle einen anderen.",
+    "noVariable": "Es gibt keine Variable namens '{name}'.",
+    "variableNotNumber": "Die Variable '{name}' muss eine Zahl enthalten, damit du sie ändern kannst.",
+    "noAction": "Es gibt keine Aktion namens '{name}'.",
+    "twoActions": "Es gibt zwei Aktionen namens '{name}'.",
+    "noReturnValue": "Die Aktion '{name}' hat keinen Wert zurückgegeben.",
+    "notInAction": "Das funktioniert nur in einer Aktion.",
+    "notInSwitch": "Das funktioniert nur in einem Block unterscheide.",
+    "noInput": "Diese Aktion hat keine Eingabe Nummer {number} bekommen.",
+    "divideByZero": "Durch null kann man nicht teilen.",
+    "noAnswer": "Darauf gibt es keine Antwort.",
+    "negativeSquareRoot": "Du kannst nicht die Quadratwurzel von {value} ziehen, weil die Zahl kleiner als null ist.",
+    "notFromMinusOneToOne": "Hier braucht es eine Zahl von −1 bis 1, aber es ist {value}.",
+    "emptyRange": "Von unten und von oben müssen verschiedene Zahlen sein.",
+    "notWhole": "Beide Zahlen müssen ganze Zahlen sein, aber sie sind {left} und {right}."
+  },
+  "repeat": {
+    "label": "wiederhole",
+    "slots": {
+      "times": "mal"
+    },
+    "help": "Führt die Blöcke darin immer wieder aus, so oft, wie du sagst."
+  },
   "forever": {
-    "label": "fortlaufend"
+    "label": "wiederhole fortlaufend",
+    "help": "Führt die Blöcke darin immer wieder aus, bis das Programm anhält."
+  },
+  "if": {
+    "label": "wenn",
+    "slots": {
+      "test": "Bedingung"
+    },
+    "help": "Führt die Blöcke darin nur aus, wenn die Bedingung ja ist."
   },
   "if-else": {
+    "label": "wenn",
+    "slots": {
+      "test": "Bedingung"
+    },
     "mouths": {
       "then": "dann",
       "else": "sonst"
-    }
+    },
+    "help": "Wenn die Bedingung ja ist, werden die Blöcke in 'dann' ausgeführt. Wenn nicht, die Blöcke in 'sonst'."
+  },
+  "while": {
+    "label": "solange",
+    "slots": {
+      "test": "Bedingung"
+    },
+    "help": "Führt die Blöcke darin immer wieder aus, solange die Bedingung ja ist."
+  },
+  "until": {
+    "label": "bis",
+    "slots": {
+      "test": "Bedingung"
+    },
+    "help": "Führt die Blöcke darin immer wieder aus, bis die Bedingung ja ist."
+  },
+  "wait-until": {
+    "label": "warte bis",
+    "slots": {
+      "test": "Bedingung"
+    },
+    "help": "Wartet, bis die Bedingung ja ist, und macht dann weiter."
   },
   "switch": {
-    "label": "schalten",
+    "label": "unterscheide",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Leg Blöcke 'Fall' hinein. Führt den ersten Fall aus, dessen Wert gleich diesem Wert ist."
   },
   "case": {
     "label": "Fall",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Gehört in 'unterscheide'. Führt die Blöcke darin aus, wenn dieser Wert gleich dem Wert von unterscheide ist."
   },
   "default": {
-    "label": "Standard"
+    "label": "sonst",
+    "help": "Muss der letzte Block in 'unterscheide' sein. Führt die Blöcke darin aus, wenn kein Fall darüber gepasst hat."
   },
   "stop": {
-    "label": "Anhalten"
+    "label": "stopp",
+    "help": "Verlässt die Schleife oder Aktion, in der er steckt. Außerhalb von beiden hält er diesen Blockstapel an."
   },
   "start": {
     "label": "Starten",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Die Blöcke darin laufen, wenn du Spielen drückst."
   },
   "action": {
     "label": "Aktion",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Eine Gruppe von Blöcken mit Namen. Führ sie mit 'mache' oder 'berechne' aus."
   },
   "do": {
-    "label": "Mache",
+    "label": "mache",
     "slots": {
       "name": "Name",
-      "inputs": "Eingang"
-    }
+      "inputs": "Eingabe"
+    },
+    "help": "Führt die Aktion mit diesem Namen aus und gibt ihr diese Eingaben. Ohne Eingaben in einer Aktion gibt er die Eingaben dieser Aktion weiter."
   },
   "calc": {
-    "label": "Berechne",
+    "label": "berechne",
     "slots": {
       "name": "Name",
-      "inputs": "Eingang"
-    }
+      "inputs": "Eingabe"
+    },
+    "help": "Führt die Aktion mit diesem Namen aus und gibt den Wert zurück, den sie zurückgibt."
   },
   "input": {
-    "label": "Eingang",
+    "label": "Eingabe",
     "slots": {
       "number": "Zahl"
-    }
+    },
+    "help": "Eine der Eingaben, die diese Aktion bekommen hat: Eingabe 1 ist die erste."
   },
   "return": {
-    "label": "Zurück",
+    "label": "gib zurück",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Beendet die Aktion und gibt diesen Wert an 'berechne' zurück."
   },
   "when-i-receive": {
+    "label": "wenn ich empfange",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Die Blöcke darin laufen jedes Mal, wenn dieser Name übertragen wird."
   },
   "broadcast": {
     "label": "übertrage",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und macht dann sofort weiter."
   },
   "broadcast-and-wait": {
+    "label": "übertrage und warte",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und wartet, bis alle fertig sind."
+  },
+  "listen": {
+    "label": "bei",
+    "slots": {
+      "event": "Ereignis",
+      "action": "mache"
+    },
+    "help": "Ab jetzt wird bei jeder Übertragung dieses Namens die Aktion als Schildkröte dieses Blockstapels ausgeführt."
   },
   "set": {
+    "label": "setze",
     "slots": {
-      "name": "Name"
-    }
+      "name": "Name",
+      "value": "auf"
+    },
+    "help": "Legt einen Wert in eine Variable."
   },
   "get": {
-    "label": "Box",
+    "label": "Variable",
     "slots": {
       "name": "Name"
-    }
+    },
+    "help": "Gibt den Wert in einer Variable zurück."
   },
   "change-by": {
+    "label": "ändere",
     "slots": {
-      "name": "Name"
-    }
+      "name": "Name",
+      "by": "um"
+    },
+    "help": "Zählt diese Zahl zur Zahl in einer Variable dazu. Nimm eine Minuszahl, um abzuziehen."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Zählt zwei Zahlen zusammen. Brüche bleiben genau. Wenn eine Seite ein Wort ist, werden sie zusammengehängt: 'Ton ' + 4 ist 'Ton 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Zieht die rechte Zahl von der linken ab. Brüche bleiben genau."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Multipliziert zwei Zahlen. Brüche bleiben genau."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Teilt die linke Zahl durch die rechte. Brüche bleiben genau."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Gibt zurück, was übrig bleibt, wenn man die linke Zahl durch die rechte teilt."
+  },
+  "power": {
+    "label": "hoch",
+    "slots": {
+      "left": "Zahl",
+      "right": "Hochzahl"
+    },
+    "help": "Multipliziert eine Zahl so oft mit sich selbst: 2 hoch 3 ist 8."
   },
   "sqrt": {
     "label": "Quadratwurzel",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt die Zahl zurück, die mit sich selbst multipliziert diese Zahl ergibt."
   },
   "abs": {
-    "label": "Bauchmuskeln",
+    "label": "Betrag",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt die Zahl ohne ihr Minuszeichen zurück."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt die Zahl mit umgedrehtem Vorzeichen zurück: Aus 5 wird −5."
   },
   "round-down": {
-    "label": "aufrunden",
+    "label": "abrunden",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt die ganze Zahl zurück, die gleich oder kleiner als diese Zahl ist: Aus 2.5 wird 2."
+  },
+  "round": {
+    "label": "runden",
+    "slots": { "value": "Zahl" },
+    "help": "Gibt die nächste ganze Zahl zurück: Aus 2.5 wird 3 und aus 2.4 wird 2."
+  },
+  "round-up": {
+    "label": "aufrunden",
+    "slots": { "value": "Zahl" },
+    "help": "Gibt die ganze Zahl zurück, die gleich oder größer als diese Zahl ist: Aus 2.5 wird 3."
+  },
+  "random": {
+    "label": "zufällig",
+    "slots": {
+      "from": "von",
+      "to": "bis"
+    },
+    "help": "Gibt eine ganze Zahl zurück, die zufällig gewählt wird, von der ersten Zahl bis zur zweiten."
+  },
+  "one-of": {
+    "label": "eins von",
+    "slots": {
+      "left": "dies",
+      "right": "das"
+    },
+    "help": "Gibt einen der zwei Werte zurück, zufällig gewählt."
+  },
+  "distance": {
+    "label": "Abstand",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Gibt zurück, wie weit zwei Punkte voneinander entfernt sind."
+  },
+  "keep-between": {
+    "label": "halte zwischen",
+    "slots": {
+      "value": "Zahl",
+      "low": "unten",
+      "high": "oben"
+    },
+    "help": "Gibt die Zahl zurück, aber nie unter unten oder über oben: 15 zwischen 0 und 10 gehalten ist 10. Unten und oben dürfen auch andersherum sein."
+  },
+  "blend": {
+    "label": "mische",
+    "slots": {
+      "from": "von",
+      "to": "bis",
+      "amount": "Anteil"
+    },
+    "help": "Gibt eine Zahl auf dem Weg von der ersten zur zweiten Zahl zurück: Anteil 0 ist die erste, 1 ist die zweite, 0.5 ist die Mitte."
+  },
+  "rescale": {
+    "label": "umrechnen",
+    "slots": {
+      "value": "Zahl",
+      "from-low": "von unten",
+      "from-high": "von oben",
+      "to-low": "nach unten",
+      "to-high": "nach oben"
+    },
+    "help": "Bringt eine Zahl von einem Bereich in einen anderen: 5 liegt in der Mitte von 0 bis 10, also wird es 50, die Mitte von 0 bis 100."
+  },
+  "gcd": {
+    "label": "ggT",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Gibt die größte ganze Zahl zurück, durch die sich beide Zahlen teilen lassen: Der ggT von 12 und 18 ist 6."
+  },
+  "lcm": {
+    "label": "kgV",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Gibt die kleinste ganze Zahl zurück, die sich durch beide Zahlen teilen lässt: Das kgV von 4 und 6 ist 12."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "Winkel" },
+    "help": "Gibt den Sinus eines Winkels im Bogenmaß zurück. π ist eine halbe Drehung."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "Winkel" },
+    "help": "Gibt den Kosinus eines Winkels im Bogenmaß zurück. π ist eine halbe Drehung."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "Winkel" },
+    "help": "Gibt den Tangens eines Winkels im Bogenmaß zurück. π ist eine halbe Drehung."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "Zahl" },
+    "help": "Gibt den Winkel im Bogenmaß zurück, dessen Sinus diese Zahl ist. Die Zahl muss von −1 bis 1 gehen."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "Zahl" },
+    "help": "Gibt den Winkel im Bogenmaß zurück, dessen Kosinus diese Zahl ist. Die Zahl muss von −1 bis 1 gehen."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "Zahl" },
+    "help": "Gibt den Winkel im Bogenmaß zurück, dessen Tangens diese Zahl ist."
+  },
+  "to-degrees": {
+    "label": "in Grad",
+    "slots": { "value": "Winkel" },
+    "help": "Wandelt einen Winkel im Bogenmaß in Grad um: Aus π wird 180."
+  },
+  "to-radians": {
+    "label": "in Bogenmaß",
+    "slots": { "value": "Winkel" },
+    "help": "Wandelt einen Winkel in Grad ins Bogenmaß um: Aus 180 wird π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Gibt π zurück, etwa 3.14159: so oft passt die Breite eines Kreises um seinen Rand."
+  },
+  "e": {
+    "label": "e",
+    "help": "Gibt die Zahl e zurück, etwa 2.71828."
+  },
+  "and": {
+    "label": "und",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn beide ja sind."
+  },
+  "or": {
+    "label": "oder",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn eins oder beide ja sind."
   },
   "not": {
     "label": "nicht",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Macht aus ja nein und aus nein ja."
+  },
+  "xor": {
+    "label": "entweder oder",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn genau eins von beiden ja ist."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die zwei Werte gleich sind."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die zwei Werte verschieden sind."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die linke Zahl kleiner als die rechte ist."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die linke Zahl größer als die rechte ist."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die linke Zahl kleiner als die rechte oder gleich groß ist."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "links",
+      "right": "rechts"
+    },
+    "help": "Ja, wenn die linke Zahl größer als die rechte oder gleich groß ist."
   },
   "yes-no": {
+    "label": "ja/nein",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Ein festes Ja oder Nein."
+  },
+  "number": {
+    "label": "Zahl",
+    "slots": {
+      "value": "Zahl"
+    },
+    "help": "Die Zahl selbst. Zieh eine Zahl aus einem Feld heraus, um eine zu bekommen."
+  },
+  "fraction": {
+    "label": "Bruch",
+    "slots": {
+      "value": "Bruch"
+    },
+    "help": "Ein genauer Bruch, wie 1/4."
+  },
+  "text": {
+    "label": "Text",
+    "slots": {
+      "value": "Text"
+    },
+    "help": "Die Wörter selbst."
+  },
+  "wait": {
+    "label": "warte",
+    "slots": {
+      "seconds": "Sekunden"
+    },
+    "help": "Wartet so viele Sekunden und macht dann weiter."
   },
   "print": {
-    "label": "Gib aus",
+    "label": "gib aus",
     "slots": {
       "value": "Wert"
-    }
+    },
+    "help": "Zeigt einen Wert in der Statusleiste."
   },
   "comment": {
-    "label": "Anmerkung",
+    "label": "Kommentar",
     "slots": {
       "text": "Text"
-    }
+    },
+    "help": "Eine Notiz für Leute, die dein Programm lesen. Sie macht nichts, wenn es läuft."
+  },
+  "breakpoint": {
+    "label": "Haltepunkt",
+    "help": "Hält das ganze Programm hier an, damit du dich umsehen kannst. Drück Weiter oder Schritt, um weiterzumachen."
   },
   "as-fraction": {
+    "label": "als Bruch",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt die Zahl als Bruch zurück: Aus 0.5 wird 1/2."
   },
   "to-letter": {
-    "label": "Zu ASCII",
+    "label": "als Buchstabe",
     "slots": {
       "value": "Zahl"
-    }
+    },
+    "help": "Gibt den Buchstaben mit dieser Nummer zurück: 65 ist A, 97 ist a."
   }
 }

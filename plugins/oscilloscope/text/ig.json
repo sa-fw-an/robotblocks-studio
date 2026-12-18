@@ -1,5 +1,18 @@
 {
+  "title": "Oscilloscope",
+  "description": "Hụ ọdịdị ụda mbe ọ bụla ugbu a, dị ka ebili mmiri na-agagharị.",
   "oscilloscope": {
-    "label": "oscilloscope"
-  }
+    "label": "oscilloscope",
+    "help": "Pịa ka imepe Oscilloscope: ọdịdị ụda mbe ọ bụla ugbu a."
+  },
+  "zoomIn": "Mee ka ọ dị nso",
+  "zoomOut": "Mee ka ọ dị anya",
+  "pause": "Kwụsịtụ",
+  "wave": "Ebili ụda mbe {thread} ugbu a",
+  "noSound": "Gwuo egwu ọrụ ahụ ka ịhụ ebili maka mbe ọ bụla na-eme ụda.",
+  "toolLine": "Hụ ebili ụda mgbe ọ na-akpọ",
+  "play": "Gwuo egwu",
+  "zoomShown": "{zoom}×",
+  "turtles": "Mbe na-eme ụda: {count}",
+  "noStart": "Ọ dịbeghị ihe na-amalite mgbe Gwuo egwu. Tinye ngọngọ bido, wee pịa Gwuo egwu."
 }

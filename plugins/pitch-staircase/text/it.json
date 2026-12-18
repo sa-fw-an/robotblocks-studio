@@ -1,15 +1,35 @@
 {
-  "title": "Scala a falde",
+  "title": "Scala di altezze",
+  "description": "Costruisci una scala di altezze con rapporti di frequenza, ascoltala come scala o come accordo e tienila come azione.",
   "templates": {
-    "pitch-staircase": "scala a falde"
+    "pitch-staircase": "scala di altezze"
   },
   "pitch-staircase": {
-    "label": "scala a falde"
+    "label": "scala di altezze",
+    "help": "Clicca per aprire la Scala delle altezze. Ogni blocco altezza o hertz che ha dentro è un gradino; clicca un gradino per aggiungerne uno a un rapporto di distanza."
   },
-  "playChord": "Suona un accordo",
+  "playChord": "Suona l'accordo",
+  "playScale": "Suona su e giù",
   "ratio": "Rapporto",
-  "undo": "disfare",
-  "clear": "Chiaro",
+  "ratioTop": "Rapporto, numero sopra",
+  "ratioBottom": "Rapporto, numero sotto",
+  "over": "/",
+  "undo": "Annulla",
+  "clear": "Cancella",
+  "save": "Salva come azione",
+  "stairs": "Gradini",
+  "stair": "{hertz} Hz, {pitch}, rapporto {ratio}",
+  "addStair": "Aggiungi un gradino {ratio} volte questo",
   "play": "Suona",
-  "actionName": "scala"
+  "playStair": "Suona {pitch}",
+  "outOfRange": "Quel gradino è fuori dalle frequenze che un gradino può avere, da 27.5 Hz a 16744.04 Hz.",
+  "actionName": "scala",
+  "steps": {
+    "save": "Salva la scala come azione"
+  },
+  "toolDescription": "Costruisci una scala passo dopo passo",
+  "more": "Altre azioni",
+  "stop": "Ferma",
+  "status": "Gradini: {count}. Clicca un gradino per aggiungerne uno {ratio} più in alto.",
+  "made": "Azione della scala di altezze creata. Annulla la toglie."
 }

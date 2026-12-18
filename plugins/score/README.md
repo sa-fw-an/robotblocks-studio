@@ -22,6 +22,8 @@ the same score. It adds no blocks and nothing on screen.
   list has one line for each such pitch, by its hertz, with how many cents it is off, in the
   language shown (`rounded-pitches.ts`). When there are any, `read` shows one warning that the
   exported file lists them.
+- A render with no notes is nothing to save: `read` warns so and gives undefined, and the sheet
+  music exporters save no file.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
   group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
@@ -30,7 +32,9 @@ the same score. It adds no blocks and nothing on screen.
   before ties only that pitch (`tiedPitches`, its places in `pitches`), and the other pitches
   are struck fresh.
 - A part starts with the key, meter and tempo its thread set before its first note
-  (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
+  (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's starting
+  music from `music.settings` (the project's settings, else the preset's, else music's
+  defaults), as Play starts.
   The score's tempo is the first part's.
 - A key past seven sharps or flats is written as the key that sounds the same, tonic and
   signature both: G♯ major is A♭ major with four flats, D♭ minor is C♯ minor (`key-signature.ts`).
@@ -64,7 +68,13 @@ the same score. It adds no blocks and nothing on screen.
   drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
   staff, the percussion line, named in words where the sound changes. Each drum carries its name
   in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
-  MIDI drum key, from `midi-drum-keys.ts` (a sound without one plays as the bass drum, 36).
+  MIDI drum key, from `general-midi.ts` (a sound without one plays as the bass drum, 36).
+- **General MIDI** has one table each way, in `general-midi.ts`: each instrument with its
+  programs (counted from 0, as a file writes them) and each drum with its drum keys. A file gets
+  the first one listed; a program or key reads back as the first sound that lists it. So every
+  instrument and drum with a General MIDI sound of its own comes back as itself (but the sawtooth,
+  which shares 81 with the default electronic synth, reads back as that), and one
+  without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
 
 ## Not yet
 
@@ -72,24 +82,41 @@ the same score. It adds no blocks and nothing on screen.
 - Notes inside notes as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Extras (`logic.extras`) | `record-notation` (Command): from here on, the notes its stack plays are recorded for the save blocks. |
+
+Without a `record-notation` block, the save blocks of the exporters write every note the run
+played before them. Once any stack runs one, they write only recorded notes: those its stack
+played at or after it (`heard-run.ts`). An unrecorded note before a recorded one leaves a rest.
+
 ## Needs
 
-- `music`: the score is made from music's messages.
+- `music`: the score is made from music's messages, and starts at `music.settings`.
+- `logic`: the record notation block sits in its Extras palette.
 - `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum
+- `score`: `read(project, ctx)` renders the project for an exporter (a `forever` program is cut
+  at 10 minutes) and gives the score, and `placeDrum(instrument)` gives how a drum
   is written (its name, place, head, staff and General MIDI key), for the Live score.
-  `writeHeard(project, notes, pickup)` writes the notes one thread played so far, as the Live
+  `writeHeard(notes, pickup)` writes the notes one thread played so far, as the Live
   score heard them, by the same rules as `read`: its pitches, drum kit and percussion line as
   parts, each written note keeping its run time in seconds and the blocks that played it
   (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
 stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
   signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
   `keySignature(tonic, mode)` gives
-  a key's sharps or flats, for the MIDI exporter. Types in `services.ts`.
+  a key's sharps or flats, for the MIDI exporter. `programOf(instrument)` gives the General MIDI
+  program the MIDI exporter writes; `instrumentOf(program)`, `drumOf(key)` and
+  `drumOfKeyAt(key, placed)` read one back, for Import music.
+  `readWhenHeard(runTime, use)` waits until the live run is heard at that run time, then reads the
+  notes played before it as a score and hands it to `use`, for the save blocks of the exporters;
+  it keeps the live run's messages for this (`heard-run.ts`). Types in `services.ts`.
 
 ## Messages it sends
 
-None.
+- `score.recordingStarted` `{ thread }`: a record notation block ran in this thread.

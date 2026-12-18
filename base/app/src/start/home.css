@@ -1,0 +1,274 @@
+/* Home: the last project, big tiles and My projects, over the whole window.
+   It sits under dialogs (z-index 20), so Examples opens over it. Colours come only from the theme's CSS variables. */
+
+.rbs-home {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  overflow-y: auto;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+
+.rbs-home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0 1.75rem;
+}
+
+/* On Home the brand sits in the top row, not in the corner as on the picker. */
+.rbs-home .rbs-start-brand {
+  position: static;
+}
+
+.rbs-home-page {
+  box-sizing: border-box;
+  width: min(70rem, 100%);
+  margin-inline: auto;
+  padding: 1rem 1.75rem 3rem;
+}
+
+.rbs-home h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.625rem, 3vw, 1.875rem);
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: -0.01em;
+}
+
+.rbs-home h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-home-page button {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-home-page button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+.rbs-home-meta {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* The Continue card: the project's blocks on the left, its name and the main button on the right. */
+.rbs-home-page .rbs-home-continue {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: var(--rbs-radius-panel);
+}
+
+.rbs-home-continue-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-muted);
+}
+
+.rbs-home-continue-picture img {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.rbs-home-continue-picture svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.rbs-home-continue-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.rbs-home-label {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-home-continue-title {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* It looks like the main button, though the whole card is the one button. */
+.rbs-home-continue-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-block-start: 1rem;
+  padding: 0 1.75rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-home-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.rbs-home-page .rbs-home-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 0 1.25rem;
+  border-radius: var(--rbs-radius-panel);
+}
+
+.rbs-home-tile-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-selected);
+  color: var(--ui-accent);
+}
+
+.rbs-home-tile[data-main] .rbs-home-tile-icon {
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+.rbs-home-tile-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+}
+
+.rbs-home-tile-title {
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-home-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-home-page .rbs-home-project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.75rem;
+  border-radius: var(--rbs-radius-panel);
+}
+
+.rbs-home-project-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 4 / 3;
+  margin-block-end: 0.5rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-muted);
+}
+
+.rbs-home-project-title {
+  overflow: hidden;
+  padding-inline: 0.25rem;
+  font-weight: var(--rbs-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-home-project .rbs-home-meta {
+  padding-inline: 0.25rem;
+}
+
+.rbs-home-problem {
+  color: var(--ui-error);
+}
+
+@media (hover: hover) {
+  .rbs-home-page button:hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
+
+  .rbs-home-continue:hover .rbs-home-continue-button {
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Home comes in calmly: the page fades in, and its parts rise one after another. */
+  .rbs-home {
+    animation: rbs-fade var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-home-page > * {
+    animation: rbs-rise var(--rbs-motion-rise) var(--rbs-ease-out) both;
+  }
+
+  .rbs-home-page > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .rbs-home-page > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .rbs-home-page > :nth-child(n + 4) {
+    animation-delay: 150ms;
+  }
+}
+
+/* On a phone the Continue card stacks its picture over its words. */
+@media (max-width: 600px) {
+  .rbs-home-page .rbs-home-continue {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .rbs-home-top {
+    padding-inline-start: 1rem;
+  }
+
+  .rbs-home-page {
+    padding-inline: 1rem;
+  }
+}

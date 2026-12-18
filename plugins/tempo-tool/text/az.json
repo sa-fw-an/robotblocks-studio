@@ -1,5 +1,38 @@
 {
+  "title": "Temp",
+  "description": "Tempi dinləmək, dəyişmək və vurmaq üçün metronomlar, sonra onu tempi təyin et blokları kimi saxla.",
+  "templates": {
+    "tempo": "temp"
+  },
   "tempo": {
-    "label": "temp"
+    "label": "temp",
+    "help": "Temp alətini açmaq üçün kliklə. O, içindəki hər tempi təyin et və ya ümumi temp bloku üçün metronom göstərir."
+  },
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "makeBlocks": "Blok yarat",
+  "metronome": "Metronom {number}",
+  "bpm": "Dəqiqədə zərb sayı",
+  "slower": "Daha yavaş",
+  "faster": "Daha sürətli",
+  "tap": "Vur",
+  "tapAgain": "Yenə vur",
+  "toolLine": "Ritmi təyin et və hiss et",
+  "slider": "Temp",
+  "status": {
+    "ready": "Ritmi eşitmək üçün Səsləndir düyməsini bas və ya onu özün vur.",
+    "playing": "Çalınır. Tempi dəyiş və dərhal eşit.",
+    "made": "Tempi təyin et blokları yaradıldı. Geri al onları geri götürür."
+  },
+  "names": {
+    "largo": "Largo: çox yavaş",
+    "adagio": "Adagio: yavaş",
+    "andante": "Andante: yeriş sürəti",
+    "moderato": "Moderato: orta",
+    "allegro": "Allegro: sürətli",
+    "presto": "Presto: çox sürətli"
+  },
+  "steps": {
+    "makeTempo": "Temp blokları yarat"
   }
 }

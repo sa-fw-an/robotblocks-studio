@@ -8,14 +8,16 @@ import { SoundHint } from './sound-hint';
 import { soundPitchService } from './find-pitch';
 import { browserMicDevices, makeMicService } from './mic';
 import { makeSoundRender } from './sound-render';
-import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
+import { LOUDEST_VOLUME } from './loudness';
+import { makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
 import { makeToneOutput } from './tone-output';
+import { soundOutputService } from './tone-capture';
 import { makeSoundScope } from './tone-scope';
 import { unlockOnTouch } from './unlock';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made.
+// No service gives back the sound output and its listeners, so they are kept here for `stop`.
 let letGoOfSound: (() => void) | undefined;
 
 function addBuiltInInstruments(sound: SoundService): void {
@@ -56,6 +58,7 @@ export default definePlugin({
     api.services.provide('sound.mic', mic);
     api.services.provide('sound.pitch', soundPitchService);
     api.services.provide('sound.names', makeNamesService(api));
+    api.services.provide('sound.output', soundOutputService);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
 import { TimbreTool } from '../tools/timbre-tool';
 import { startTimbre, timbreProject } from './start-timbre';
@@ -8,14 +9,8 @@ import { startTimbre, timbreProject } from './start-timbre';
 afterEach(cleanup);
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 'top',
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 async function showTool(project: Project) {
@@ -27,7 +22,7 @@ async function showTool(project: Project) {
 test('choosing another synth is one edit step that swaps the synth block in place', async () => {
   const { steps } = await showTool(timbreProject('bell', [{ name: 'timbre.oscillator' }]));
 
-  fireEvent.click(screen.getByRole('radio', { name: 'timbre.tool.kinds.fm' }));
+  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.kinds.fm' }));
 
   expect(steps).toHaveLength(1);
   expect(steps[0]?.source).toBe('tool');
@@ -82,16 +77,15 @@ test('after an undo the tool shows the project as it is again', async () => {
     await Promise.resolve();
   });
 
-  expect(screen.getByRole('radio', { name: 'timbre.tool.kinds.duo' })).toHaveProperty(
-    'checked',
-    true,
-  );
+  expect(
+    screen.getByRole('button', { name: 'timbre.tool.kinds.duo' }).getAttribute('aria-pressed'),
+  ).toBe('true');
 });
 
 test('picking an effect adds its block to the timbre, with its starting numbers', async () => {
   const { steps } = await showTool(timbreProject('bell'));
 
-  fireEvent.click(screen.getByRole('radio', { name: 'timbre.tool.effectKinds.chorus' }));
+  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.effectKinds.chorus' }));
 
   expect(steps).toHaveLength(1);
   expect(steps[0]?.changes[0]).toMatchObject({
@@ -121,13 +115,11 @@ test("an effect slider saves into the effect block and plays the preview with th
 test('the vibrato rate is a note value, saved as text like the vibrato block keeps it', async () => {
   const { steps } = await showTool(timbreProject('bell', [{ name: 'music.vibrato' }]));
 
-  const rate = screen.getByRole('combobox', { name: 'timbre.tool.effectSettings.rate' });
-  fireEvent.change(rate, { target: { value: '1/8' } });
+  fireEvent.click(screen.getByRole('button', { name: /^timbre\.tool\.effectSettings\.rate / }));
+  fireEvent.click(screen.getByRole('option', { name: '1/8' }));
 
-  expect(steps[0]?.changes.at(-1)).toMatchObject({
-    kind: 'addBlock',
-    block: { name: 'music.vibrato', slots: { intensity: 5, rate: '1/8' } },
-  });
+  expect(steps[0]?.changes).toHaveLength(1);
+  expect(steps[0]?.changes[0]).toMatchObject({ kind: 'setSlot', slot: 'rate', after: '1/8' });
 });
 
 test('in a project with no timbre block, the tool offers to add one', async () => {
@@ -137,4 +129,34 @@ test('in a project with no timbre block, the tool offers to add one', async () =
   fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.addTimbre' }));
 
   expect(steps[0]?.changes.map((change) => change.kind)).toEqual(['addBlock', 'addStack']);
+});
+
+test('after Add a timbre block the status line says it is made and undo takes it back', async () => {
+  const { shown } = await showTool({ ...timbreProject('bell'), stacks: [], blocks: {} });
+  // The real program changes the project on apply; this stand-in shows the new block by hand.
+  shown.project = timbreProject('bell');
+
+  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.addTimbre' }));
+
+  expect(screen.getByText('timbre.tool.made').getAttribute('role')).toBe('status');
+});
+
+test('in a project with no timbre block, the status line says there is no instrument yet', async () => {
+  await showTool({ ...timbreProject('bell'), stacks: [], blocks: {} });
+
+  expect(screen.getByRole('status').textContent).toBe('timbre.tool.noInstrument');
+});
+
+test('choosing the synth that is already chosen changes nothing', async () => {
+  const { steps } = await showTool(timbreProject('bell', [{ name: 'timbre.am-synth' }]));
+
+  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.kinds.am' }));
+
+  expect(steps).toHaveLength(0);
+});
+
+test('the status line says which instrument name plays the timbre', async () => {
+  await showTool(timbreProject('bell'));
+
+  expect(screen.getByText('timbre.tool.useIt').getAttribute('role')).toBe('status');
 });

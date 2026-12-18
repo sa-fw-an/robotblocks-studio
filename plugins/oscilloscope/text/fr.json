@@ -1,5 +1,18 @@
 {
+  "title": "Oscilloscope",
+  "description": "Vois la forme du son de chaque tortue en ce moment, sous forme d'ondes qui bougent.",
   "oscilloscope": {
-    "label": "oscilloscope"
-  }
+    "label": "oscilloscope",
+    "help": "Clique pour ouvrir l'Oscilloscope : la forme du son de chaque tortue en ce moment."
+  },
+  "zoomIn": "Agrandir",
+  "zoomOut": "Dézoomer",
+  "pause": "Pause",
+  "wave": "L'onde du son de la tortue {thread} en ce moment",
+  "noSound": "Lance le projet pour voir une onde pour chaque tortue qui fait un son.",
+  "toolLine": "Vois l'onde sonore pendant qu'elle joue",
+  "play": "Jouer",
+  "zoomShown": "{zoom}×",
+  "turtles": "Tortues qui jouent : {count}",
+  "noStart": "Rien ne commence encore avec Jouer. Ajoute un bloc commencer, puis appuie sur Jouer."
 }

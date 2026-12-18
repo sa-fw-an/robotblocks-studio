@@ -5,16 +5,16 @@ import type { ColorDefaults } from './colors';
 import type { ExporterDefinition } from './exporters';
 import type { Incoming, IncomingChanges } from './incoming';
 import type { PluginMemory } from './memory';
+import type { ProjectMenuItemDefinition } from './project-menu-items';
 import type { PaletteDefinition } from './palettes';
 import type { PieceDefinition } from './pieces';
 import type { Project } from './project';
 import type { RunHooks } from './run-hooks';
 import type { SettingDefinition } from './settings';
-import type { SettingsActionDefinition } from './settings-actions';
+import type { ShortcutDefinition } from './shortcuts';
 import type { SlotTypeDefinition } from './slots';
 import type { TemplateDefinition } from './templates';
-import type { ToolDefinition } from './tools';
-import type { ValueTypeDefinition } from './values';
+import type { ToolDefinition, ToolGroupDefinition } from './tools';
 
 /** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening. */
 export type TriggerDefinition = { name: string; outside?: boolean };
@@ -36,7 +36,6 @@ export type PluginContents = {
   // From colors.ts. The theme decides the real colours; these are only for names it doesn't list.
   colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];
-  valueTypes?: ValueTypeDefinition[];
   memory?: PluginMemory;
   // Short names; the Kernel adds the plugin's name in front, like `logic.printed`.
   messages?: string[];
@@ -44,17 +43,22 @@ export type PluginContents = {
   upgrades?: UpgradeStep[];
   pieces?: PieceDefinition[];
   tools?: ToolDefinition[];
+  // In the order the tools list shows them.
+  toolGroups?: ToolGroupDefinition[];
   exporters?: ExporterDefinition[];
   settings?: SettingDefinition[];
-  settingsActions?: SettingsActionDefinition[];
+  // Items in the project menu, after Examples….
+  projectMenuItems?: ProjectMenuItemDefinition[];
   blockMenuItems?: BlockMenuItemDefinition[];
+  // Alt shortcuts, like Alt+E. A key the base uses, or one another plugin gave first, does nothing.
+  shortcuts?: ShortcutDefinition[];
   run?: RunHooks;
   /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data. */
   adjustIncoming?: (incoming: Incoming) => IncomingChanges;
   /** Runs once when the plugin is switched on: provide services, listen to messages. */
   start?(api: PluginApi): void | Promise<void>;
-  /** Runs once when the plugin is switched off: let go of devices. The Kernel removes the rest. */
-  stop?(): void;
+  /** Runs once when the plugin is switched off, with the same `api` as `start`: let go of devices. The Kernel removes the rest. */
+  stop?(api: PluginApi): void;
 };
 
 /** Gives back the plugin's contents as they are. It is only there so TypeScript checks main.ts. */

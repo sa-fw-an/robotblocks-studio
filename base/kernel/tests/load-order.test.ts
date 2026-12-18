@@ -104,10 +104,10 @@ test('Loader handles: loop in needs. No plugin in the loop loads, and the loop i
 });
 
 test('Loader handles: wrong API version. The plugin is off and both versions are named', async () => {
-  const kernel = await startTestPlugins([makePlugin('old', { api: 0 })], ['old']);
+  const kernel = await startTestPlugins([makePlugin('old', { api: 1 })], ['old']);
 
   expect(kernel.turnedOff).toEqual([
-    { plugin: 'old', reason: 'wrongApi', builtFor: 0, supported: 1 },
+    { plugin: 'old', reason: 'wrongApi', builtFor: 1, supported: 2 },
   ]);
 });
 

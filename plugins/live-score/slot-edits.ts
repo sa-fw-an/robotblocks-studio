@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 
 /** What a block's slot holds, for the score's edits: a value typed in, or a plugged block, or something the score can't change. */
@@ -16,7 +16,7 @@ export function readSlot(
   const block = project.blocks[blockId];
   const value: PlainValue | undefined = block?.slots?.[slot];
   if (block?.name !== blockName || value === undefined || value === null) return { kind: 'other' };
-  if (isPlainObject(value) && typeof value.block === 'string') return { kind: 'plugged' };
+  if (pluggedBlockId(value) !== undefined) return { kind: 'plugged' };
   return { kind: 'plain', value };
 }
 

@@ -1,6 +1,20 @@
 {
   "title": "Kamera",
+  "description": "Blöcke, die Bilder von der Kamera nehmen und auf der Bühne zeigen. Das Video bleibt auf diesem Gerät.",
+  "refused": "Die Kamera ist aus, deshalb sind Kamerabilder leer. Erlaube die Kamera im Browser, um sie zu benutzen.",
   "palettes": {
     "camera": "Kamera"
+  },
+  "camera": {
+    "label": "Kamera",
+    "help": "Ein Bild von dem, was die Kamera gerade sieht, für die Blöcke zeigen und Avatar. Der Browser fragt einmal nach der Kamera, wenn du Spielen drückst."
+  },
+  "video": {
+    "label": "Video",
+    "help": "Jedes Mal, wenn er läuft, ein neues Bild von der Kamera. Zeig es in einem Block wiederhole fortlaufend, um bewegtes Video zu sehen."
+  },
+  "stop-camera": {
+    "label": "Kamera anhalten",
+    "help": "Gibt die Kamera frei, sodass ihr Licht ausgeht. Anhalten macht das auch."
   }
 }

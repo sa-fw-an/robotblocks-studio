@@ -1,1 +1,17 @@
-{}
+{
+  "title": "Esportazione SVG",
+  "description": "Salva il disegno del palco come file SVG: linee, riempimenti e parole come forme che restano nitide a ogni dimensione.",
+  "label": "Disegno del palco (SVG)",
+  "labelNow": "Disegno del palco com'è adesso (SVG)",
+  "save-svg": {
+    "label": "salva come SVG",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Salva il disegno del palco così com'è ora come file SVG."
+  },
+  "no-background": {
+    "label": "senza sfondo",
+    "help": "Toglie lo sfondo dai file SVG che questa esecuzione salva, così il disegno resta su uno sfondo trasparente."
+  }
+}

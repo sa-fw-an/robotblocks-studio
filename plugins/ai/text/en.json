@@ -1,59 +1,91 @@
 {
-  "title": "AI tools",
-  "description": "Ask an AI for a hint when your program goes wrong, for a tune made from a few words, or to talk about what you made. Needs the shared server with its AI part set up.",
+  "title": "Ask",
+  "description": "Ask an AI about your project: a hint when your program goes wrong, a tune made from a few words, or a talk about what you made. Needs the shared server with its AI part set up.",
   "tools": {
-    "debugger": "AI Debugger",
-    "tune-maker": "AI Tune Maker",
-    "reflection": "AI Reflection"
+    "ask": "Ask",
+    "askLine": "Answers about this project"
+  },
+  "modes": {
+    "label": "What Ask does",
+    "helper": "Helper",
+    "tune": "Tune maker",
+    "reflection": "Reflection"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Give me a hint",
+      "explain": "Explain my project",
+      "fix": "Fix it"
+    },
+    "tune": {
+      "happy": "Make a happy tune"
+    }
   },
   "debugger": {
     "label": "AI debugger",
-    "help": "Click to open the AI Debugger: ask why your program goes wrong, and get a hint that explains."
+    "help": "Click to open Ask as the Helper: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
   },
   "tune-maker": {
     "label": "AI tune maker",
-    "help": "Click to open the AI Tune Maker: describe a tune in a few words, and add the tune it makes as blocks."
+    "help": "Click to open Ask as the Tune maker: chat about the tune you want, change it with a few words, and add it as blocks."
   },
   "reflection": {
     "label": "AI reflection",
-    "help": "Click to open AI Reflection: after you make a project, a mentor asks you a few questions about it, then sums up what you learned."
+    "help": "Click to open Ask for a Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
   },
   "debug": {
-    "noError": "No block has failed since you last pressed Play. You can still ask about your program.",
-    "hasError": "A block failed when you last pressed Play. The AI sees which one.",
-    "question": "What do you want to know?",
+    "question": "Ask a question, or say what to make or change",
     "example": "Why doesn't my tune play?",
-    "ask": "Ask for a hint",
-    "answered": "Here is a hint. Try it, then press Play again."
+    "log": "Your chat with the Helper",
+    "intro": "Ask about your project, or say what to make or change.",
+    "made": "Here is a program.",
+    "codeLabel": "The program as code",
+    "showCode": "Show the code",
+    "cantRead": "The app can't read this program yet: {problem} Ask me to fix it.",
+    "playing": "The program is in your project and playing. One undo takes it back.",
+    "notPlaying": "The program is in your project, but nothing starts on Play. One undo takes it back.",
+    "makeChange": "Make this change",
+    "makeChangeWords": "Yes, please make that change in my project."
   },
   "tune": {
     "wish": "What tune shall I make?",
     "example": "a happy tune in C",
-    "make": "Make a tune",
-    "made": "Here is your tune, in ABC notation. Add it to see it as blocks.",
+    "made": "Here is your tune.",
     "abc": "The tune in ABC notation",
-    "add": "Add to project",
     "added": "The tune is added as Start stacks. One undo takes it back.",
     "noReader": "The tune can't be read: the ABC Files plugin is off.",
-    "noNotes": "The tune has no notes to add. Try making another one."
+    "noNotes": "The tune has no notes to add. Try making another one.",
+    "log": "Your chat with the Tune maker",
+    "intro": "Say what tune you want, and I make it as blocks.",
+    "showAbc": "Show the ABC",
+    "play": "Play the tune",
+    "stop": "Stop"
   },
   "reflect": {
-    "intro": "Made something? Talk about it with an AI mentor: a few questions, then a summary of what you learned. Nothing is kept once you close this window.",
+    "intro": "Talk about what you made, then sum up what you learned.",
     "start": "Start talking",
     "talk": "Your talk with the mentor",
     "mentor": "Mentor",
-    "learner": "You",
     "answer": "Your answer",
-    "send": "Send",
     "sumUp": "Sum up now",
-    "answered": "The mentor answered.",
     "summary": "Summary",
-    "summed": "Here is what you made and learned.",
-    "again": "Talk again"
+    "mentors": {
+      "guide": "Guide",
+      "music": "Music",
+      "code": "Code"
+    },
+    "floor": {
+      "0": "What part of your project do you like best?",
+      "1": "What would you change if you had more time?",
+      "2": "What did you try first?"
+    },
+    "closing": "Thanks for talking about your work.",
+    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}"
   },
   "status": {
     "checking": "Checking the server…",
-    "asking": "Thinking…"
+    "asking": "Thinking…",
+    "stillWorking": "Still working on it. A long answer can take a few minutes."
   },
   "problems": {
     "noAnswer": "The server did not answer. Check that it is running, then try again.",
@@ -66,6 +98,27 @@
     "providerDown": "The AI does not answer right now. Try again later.",
     "badAnswer": "The AI's answer could not be read. Try again.",
     "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT.",
-    "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account."
+    "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account.",
+    "tooManyToday": "You have asked a lot today. Come back tomorrow to ask more.",
+    "allUsedToday": "Ask has answered all it can for everyone today. Try again tomorrow."
+  },
+  "chat": {
+    "newChat": "New chat",
+    "send": "Send",
+    "you": "You",
+    "ai": "AI",
+    "put": "Put it in my project",
+    "starters": "Quick starts",
+    "note": "Anything Ask puts in is one step. Undo takes it back.",
+    "save": "Save the chat",
+    "showBlocks": "Show these blocks in the workspace",
+    "learnMore": "Learn more"
+  },
+  "put": {
+    "where": "Where should it go?",
+    "replace": "Replace my stack",
+    "add": "Add as a new stack",
+    "cancel": "Cancel",
+    "done": "In your project. Undo takes it back."
   }
 }

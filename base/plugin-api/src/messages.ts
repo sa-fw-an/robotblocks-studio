@@ -11,6 +11,6 @@ export type SentMessage = {
 export type MessagesApi = {
   /** Sends a message by full name, like `logic.printed`. Only the owner of the topic may send it. */
   send(name: string, data: PlainValue): void;
-  /** Listens to a message by full name, like `run.started`. The Kernel stops listening when the plugin stops. */
-  on(name: string, listener: (message: SentMessage) => void): void;
+  /** Listens to a message by full name, like `run.started`. Call the returned function to stop; the Kernel also stops when the plugin stops. */
+  on(name: string, listener: (message: SentMessage) => void): () => void;
 };

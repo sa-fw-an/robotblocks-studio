@@ -1,0 +1,110 @@
+{
+  "title": "Sensoranaka",
+  "description": "Teclado, ratón ukat tortuganakar ch'iqt'äwinakar jaysir bloquenaka, ukat qillqat jaysäwinak mayipxi.",
+  "palettes": {
+    "sensors": "Sensoranaka"
+  },
+  "ask-box": {
+    "label": "Jiskt'a",
+    "question": "Mä jaysäwi qillqam",
+    "ok": "Walikiwa",
+    "cancel": "Jaytaña"
+  },
+  "when-key-pressed": {
+    "label": "mä tecla limt'ki ukhaxa",
+    "slots": {
+      "key": "tecla"
+    },
+    "help": "Programa sarnaqkasin mä tecla limt'ki uka sapa kutiw tamap lurayi. Mä tecla qillqam, a jan ukax ArrowUp ukham, jan ukax ch'usak jaytam kuna teclatakis."
+  },
+  "when-clicked": {
+    "label": "escenario ch'iqt'ki ukhaxa",
+    "help": "Programa sarnaqkasin escenario ch'iqt'ki uka sapa kutiw tamap lurayi."
+  },
+  "when-turtle-clicked": {
+    "label": "tortuga ch'iqt'ki ukhaxa",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Mä tortuga ch'iqt'ki ukhaw tamap lurayi. Tortugan qalltaña bloquen sutip qillqam, jan ukax ch'usak jaytam kuna tortugatakis."
+  },
+  "when-cursor-over": {
+    "label": "cursor tortug patar purinkchixa",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratónax mä tortug patar purinkchixa ukhaw tamap lurayi. Tortugan qalltaña bloquen sutip qillqam, jan ukax ch'usak jaytam kuna tortugatakis."
+  },
+  "when-cursor-out": {
+    "label": "cursor tortugat mistunkchixa",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratónax mä tortugat mistunkchixa ukhaw tamap lurayi. Tortugan qalltaña bloquen sutip qillqam, jan ukax ch'usak jaytam kuna tortugatakis."
+  },
+  "when-cursor-down": {
+    "label": "tortug patan botón limt'ki ukhaxa",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Mä tortug patan ratón botón limt'ki ukhaw tamap lurayi. Tortugan qalltaña bloquen sutip qillqam, jan ukax ch'usak jaytam kuna tortugatakis."
+  },
+  "when-cursor-up": {
+    "label": "tortug patan botón antutki ukhaxa",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Mä tortug patan ratón botón antutki ukhaw tamap lurayi. Tortugan qalltaña bloquen sutip qillqam, jan ukax ch'usak jaytam kuna tortugatakis."
+  },
+  "key": {
+    "label": "tecla",
+    "help": "Qhipa limt'at tecla, a jan ukax ArrowLeft ukham. Mä tecla limt'kamax ch'usakiwa."
+  },
+  "key-code": {
+    "label": "tecla jakhu",
+    "help": "Qhipa limt'at teclan jakhupa, A ukatakix 65 jan ukax ch'iqa flechatakix 37 ukham. Liyiñax tukuyi, ukatwa jutïri teclkamax 0 ukawa."
+  },
+  "mouse-x": {
+    "label": "cursor x",
+    "help": "Ratónax escenarion kupit ch'iqar kawkinkisa. Escenarion anqäxankchixa ukhax 0."
+  },
+  "mouse-y": {
+    "label": "cursor y",
+    "help": "Ratónax escenarion alaxat manqhar kawkinkisa. Escenarion anqäxankchixa ukhax 0."
+  },
+  "mouse-down": {
+    "label": "mouse botón",
+    "help": "Ratón botón escenarion limt'atäkasinx jisa."
+  },
+  "time": {
+    "label": "pacha",
+    "help": "Aka hilox qawqha segundos sarnaqi."
+  },
+  "pixel-color": {
+    "label": "píxel llimp'i",
+    "help": "Tortuga manqhan escenarion llimp'ipa, 0 ukat 100 ukakam llimp'in samipjama."
+  },
+  "pixel-red": {
+    "label": "píxel wila",
+    "help": "Tortuga manqhan escenario llimp'in wila t'aqapa, 0 ukat 100 ukakama."
+  },
+  "pixel-green": {
+    "label": "píxel ch'uxña",
+    "help": "Tortuga manqhan escenario llimp'in ch'uxña t'aqapa, 0 ukat 100 ukakama."
+  },
+  "pixel-blue": {
+    "label": "píxel larama",
+    "help": "Tortuga manqhan escenario llimp'in larama t'aqapa, 0 ukat 100 ukakama."
+  },
+  "ask": {
+    "label": "jiskt'aña",
+    "slots": {
+      "question": "jiskt'a"
+    },
+    "help": "Mä ventanan mä jiskt'a uñacht'ayi ukat jaysañkamaw suyi. Ukat jaysäwi bloquex kuns qillqapxi uk churi."
+  },
+  "answer": {
+    "label": "jaysäwi",
+    "help": "Aka hilon mä jiskt'aña bloquetak qhipa qillqat jaysäwi: mä jakhu jakhjam liyisichixa, jan ukax qillqa. Janïr kunas utjkipanx 0."
+  }
+}

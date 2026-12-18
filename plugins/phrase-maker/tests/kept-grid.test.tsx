@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
@@ -15,14 +16,10 @@ async function showPhraseMaker(saved?: PlainValue) {
   const kept: PlainValue[] = [];
   const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
-    openedFrom: undefined,
-    mode: 'floating',
-    saved: undefined,
-    save: () => undefined,
+    ...makeToolWindowStandIn(),
     savedWork: saved,
     saveWork: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
   render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
   return { kept, unsavedWork };

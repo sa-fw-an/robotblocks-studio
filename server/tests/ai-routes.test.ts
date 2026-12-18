@@ -46,6 +46,7 @@ test('Sum up now, after one answer, is summed up by the real reflect route', asy
   // As the ai plugin sends it: the mentor's unanswered question is left out.
   const response = await postJson(`${address}/ai/reflect`, {
     outline: 'logic.start',
+    mentor: 'guide',
     messages: [
       { role: 'mentor', text: 'What did you make?' },
       { role: 'learner', text: 'A tune' },
@@ -62,6 +63,7 @@ test('a talk that ends with an unanswered question is refused', async () => {
 
   const response = await postJson(`${address}/ai/reflect`, {
     outline: '',
+    mentor: 'guide',
     messages: [{ role: 'mentor', text: 'What did you make?' }],
     isEnding: true,
   });

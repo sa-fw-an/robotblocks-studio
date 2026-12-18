@@ -1,6 +1,6 @@
-import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { NewBlock, ToolsService } from '../tools/services';
+import type { ToolsService } from '../tools/services';
 import type { Stair } from './stairs';
 import { nearestSemitones } from './stair-pitch';
 import { readSetupStairs } from './stairs';
@@ -39,12 +39,21 @@ function stairBlock(stair: Stair, key: MusicKeyService): NewBlock {
 }
 
 /** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step. */
-export function saveStairs(api: PluginApi, stairs: readonly Stair[]): void {
+export function saveStairs(
+  api: PluginApi,
+  stairs: readonly Stair[],
+  toolBlock: BlockId | undefined,
+): void {
   const tools = api.services.get<ToolsService>('tools');
   const key = api.services.get<MusicKeyService>('music.key');
   const word = api.text.find('actionName');
   const blocks = stairs.map((stair) => stairBlock(stair, key));
   api.program.apply(
-    tools.addActionStep(api.program.read(), word, blocks, 'pitch-staircase.steps.save'),
+    tools.addActionStep(
+      api.program.read(),
+      { word, blocks },
+      'pitch-staircase.steps.save',
+      toolBlock,
+    ),
   );
 }

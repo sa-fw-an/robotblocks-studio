@@ -1,14 +1,5 @@
 import { render } from '@testing-library/react';
-import type {
-  EditStep,
-  FilesApi,
-  PieceDefinition,
-  PieceProps,
-  PieceSpace,
-  PlainObject,
-  PlainValue,
-  PluginContents,
-} from '@rbs/plugin-api';
+import type { FilesApi, PlainValue, PluginContents, ServerConnection } from '@rbs/plugin-api';
 import {
   connectProgram,
   makeFindText,
@@ -16,115 +7,35 @@ import {
   makeToolStore,
   watchInstallOffer,
 } from '../src/index';
-import type { ExampleProject, FindText, PresetActions, ToolStore } from '../src/index';
+import type { ExampleProject, FindText, SettingsLinks, ToolStore } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { makeNotificationStore } from '../src/notifications/notification-store';
 import type { NotificationStore } from '../src/notifications/notification-store';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
-import { loadUserSettings } from '../src/window/user-settings';
+import { keepUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { Program } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
-import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
+import { SEA_WITH_PIECES, SEA_WORDS, Words } from './sea-pieces';
+import { makeProgram, startSea } from './test-base';
 import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
-
-/** The sea plugin's own words, as its text/en.json would hold them. */
-export const SEA_WORDS: PlainObject = {
-  title: 'Sea',
-  map: 'Map',
-  depth: { label: 'Depth', help: 'How deep the sea is.' },
-  calm: { label: 'Calm' },
-  boat: 'Boat',
-  harbour: 'Harbour',
-  log: 'Log',
-  waves: 'Waves',
-  tide: 'Tide',
-  broken: 'Broken',
-  net: 'Net',
-  crab: 'Crab',
-  keeper: 'Keeper',
-  adder: 'Adder',
-  count: 'Count',
-  rendered: 'Rendered',
-  nothing: 'Nothing',
-  nothingToSave: 'There is nothing to save.',
-};
-
-function Words({ text }: { text: string }) {
-  return <span>{text}</span>;
-}
-
-function Broken(): never {
-  throw new Error('This piece is broken');
-}
-
-/** A status item whose view throws while drawing. */
-export const BROKEN_PIECE: PieceDefinition = {
-  name: 'broken',
-  space: 'status.bar',
-  order: 500,
-  label: 'sea.broken',
-  view: Broken,
-};
-
-// Each piece shows its name only if it was handed its plugin's api.
-function piece(name: string, space: PieceSpace, order: number) {
-  return {
-    name,
-    space,
-    order,
-    label: `sea.${name}`,
-    view: ({ api }: PieceProps) => (
-      <Words text={typeof api.program.read === 'function' ? name : ''} />
-    ),
-  };
-}
-
-/** The sea plugin with a piece in every space a plugin may fill, and two settings. */
-export const SEA_WITH_PIECES: PluginContents = {
-  ...SEA_CONTENTS,
-  // The test colours are names, not #RRGGBB, so the window gets none; the theme tests cover colours.
-  colors: {},
-  pieces: [
-    piece('boat', 'toolbar.start', 400),
-    piece('harbour', 'toolbar.end', 850),
-    piece('map', 'stage', 20),
-    piece('waves', 'stage', 10),
-    piece('log', 'side.panels', 10),
-    piece('tide', 'status.bar', 400),
-  ],
-  settings: [
-    { name: 'depth', label: 'sea.depth.label', scope: 'project', type: 'number', default: 3 },
-    { name: 'calm', label: 'sea.calm.label', scope: 'user', type: 'yes-no', default: false },
-  ],
-};
-
-/** An edit step that adds a `sea.start` stack, so Play has something to start. */
-export function addStart(id: string): EditStep {
-  return {
-    label: 'Add start',
-    source: 'user',
-    changes: [
-      { kind: 'addBlock', id, block: { name: 'sea.start' } },
-      { kind: 'addStack', index: 0, stack: { top: id, x: 0, y: 0 } },
-    ],
-    focus: [id],
-  };
-}
 
 type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
+  isHomeAtStart?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
   examples?: readonly ExampleProject[];
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
+// One object, so the server row sees the connection stay the same.
+const NO_SERVER: ServerConnection = { kind: 'off' };
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
 type LateParts = { program?: Program; openProject?: FilesApi['openProject'] };
@@ -151,16 +62,20 @@ function makeWindowBase(
   toolStore: ToolStore,
   notifications: NotificationStore,
 ): BaseParts {
+  const standIns = makeBaseStandIns();
+  const { open, showBlock, showPalette } = toolStore;
   return {
-    ...makeBaseStandIns(),
+    ...standIns,
     findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
-    openTool: toolStore.open,
-    showBlock: toolStore.showBlock,
+    tools: { ...standIns.tools, open, showBlock, showPalette },
     notify: notifications.notify,
-    openProject: (file) => {
-      if (late.openProject === undefined) throw new Error('The window is not drawn yet');
-      return late.openProject(file);
+    files: {
+      ...standIns.files,
+      openProject: (file) => {
+        if (late.openProject === undefined) throw new Error('The window is not drawn yet');
+        return late.openProject(file);
+      },
     },
   };
 }
@@ -195,8 +110,11 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = await loadUserSettings(fakeStorage.storage);
-  const projectStorage = startProjectStorage({
+  const userSettings = keepUserSettings(
+    fakeStorage.storage,
+    await fakeStorage.storage.readUserSettings(),
+  );
+  const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
     source: project,
@@ -205,6 +123,8 @@ async function startWindowParts(options: WindowOptions) {
     onOpenElsewhere: () => undefined,
     messages: kernel.messages,
   });
+  // The fake keeps the settings and the save state, so tests can read and send them.
+  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
   return {
     kernel,
     program,
@@ -222,16 +142,23 @@ async function startWindowParts(options: WindowOptions) {
 
 type WindowParts = Awaited<ReturnType<typeof startWindowParts>>;
 
-// Teachers' presets as plain text: a file is `preset <name>`, and switching is only noted.
-function makeFakePresets(switched: string[]): PresetActions {
-  return {
-    save: (name) => `preset ${name}`,
-    open: (text) => {
-      if (!text.startsWith('preset ')) throw new Error('This is not a preset file');
-      const name = text.slice('preset '.length);
-      return { name, switchTo: () => switched.push(name) };
-    },
-  };
+// The plugins page says what it is, with its Tools group and a button for each plugin section it can open.
+function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
+  return (
+    <>
+      <Words text="The plugins page" />
+      <section data-plugin-group="tools" />
+      {sectionNames.map((name) => (
+        <button
+          key={name}
+          type="button"
+          onClick={() => {
+            openSection(name);
+          }}
+        >{`Open ${name}`}</button>
+      ))}
+    </>
+  );
 }
 
 // The editor's spaces are plain words in these tests.
@@ -253,12 +180,8 @@ function editorStandIns(shownBlocks: string[]) {
 }
 
 // Everything the window is handed.
-function windowProps(
-  parts: WindowParts,
-  options: WindowOptions,
-  noted: { openedPlugins: string[]; switchedPresets: string[]; shownBlocks: string[] },
-) {
-  const { kernel, fakeEngine, fakeStorage } = parts;
+function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownBlocks: string[] }) {
+  const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
     kernel,
@@ -266,8 +189,8 @@ function windowProps(
     engine: fakeEngine.engine,
     run: parts.run,
     project: parts.project,
-    storage: fakeStorage.storage,
     userSettings: parts.userSettings,
+    isHomeAtStart: options.isHomeAtStart ?? false,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
@@ -275,11 +198,15 @@ function windowProps(
     ...parts.voices,
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
-    openPlugins: () => noted.openedPlugins.push('plugins'),
+    pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
+    pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
+    serverConnection: {
+      connection: () => NO_SERVER,
+      watchConnection: () => () => undefined,
+    },
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',
     playerPage: () => Promise.resolve('<html>player</html>'),
-    presets: makeFakePresets(noted.switchedPresets),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
     keepProjectOpener: (openProject: FilesApi['openProject']) => {
@@ -291,10 +218,8 @@ function windowProps(
 /** Starts the sea plugin with the Kernel and draws the whole window around it. */
 export async function showWindow(options: WindowOptions = {}) {
   const parts = await startWindowParts(options);
-  const openedPlugins: string[] = [];
-  const switchedPresets: string[] = [];
   const shownBlocks: string[] = [];
-  const noted = { openedPlugins, switchedPresets, shownBlocks };
+  const noted = { shownBlocks };
   const openReport = makeOpenReport(parts.kernel.messages);
   const props = { ...windowProps(parts, options, noted), openReport };
   render(<AppWindow {...props} />);
@@ -304,8 +229,6 @@ export async function showWindow(options: WindowOptions = {}) {
     project: parts.project,
     userSettings: parts.userSettings,
     projectStorage: parts.projectStorage,
-    openedPlugins,
-    switchedPresets,
     shownBlocks,
     announcer: props.announcer,
     notifications: props.notifications,

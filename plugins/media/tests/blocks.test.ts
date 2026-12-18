@@ -42,7 +42,7 @@ test('image gives the picture of a file added to the project', async () => {
 test('image with no file chosen gives no picture', async () => {
   const world = await preparedMedia();
 
-  expect(runBlock(imageBlock, world.ctx, { file: '' })).toEqual({ picture: '' });
+  expect(runBlock(imageBlock, world.ctx, { file: { asset: '' } })).toEqual({ picture: '' });
 });
 
 test('image whose bytes this browser lacks stops with "missing file"', async () => {
@@ -95,7 +95,7 @@ test('avatar dresses the home stack’s turtle when the thread runs another stac
 test('avatar inside as-thread dresses the turtle this thread drives', async () => {
   const world = await preparedMedia();
   const picture = pictureOf(world);
-  const drivingS2 = { drivenStack: () => 's2' };
+  const drivingS2 = { drivenStack: () => 's2', spriteId: (stack: string) => `turtle.${stack}` };
   const service = (name: string) => (name === 'turtle' ? drivingS2 : world.ctx.service(name));
   const ctx = { ...world.ctx, service } as typeof world.ctx;
 
@@ -105,7 +105,7 @@ test('avatar inside as-thread dresses the turtle this thread drives', async () =
 });
 
 test('avatar only dresses the turtle: the turtle plugin puts it on the stage, not avatar', async () => {
-  const world = await preparedMedia({ turtle: undefined });
+  const world = await preparedMedia();
 
   runBlock(costumeBlock, world.ctx, { size: 300, picture: pictureOf(world) as never });
 
@@ -357,7 +357,7 @@ test('an export straight after opening loads the sound file, so play sound file 
 
 test('play sound file with no file plays nothing; with missing bytes it stops', async () => {
   const world = await preparedMedia();
-  runBlock(playSoundFileBlock, world.ctx, { file: '' });
+  runBlock(playSoundFileBlock, world.ctx, { file: { asset: '' } });
   expect(world.happened.hits).toEqual([]);
 
   const lacking = await preparedMedia({ hasBytes: false });

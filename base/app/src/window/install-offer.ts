@@ -26,7 +26,7 @@ export function watchInstallOffer(page: Window): InstallOffer {
     for (const listener of listeners) listener();
   }
   page.addEventListener('beforeinstallprompt', (event) => {
-    // Kept for Settings › Project › Install app, instead of the browser's own install bar.
+    // Kept for Settings › General › Install app, instead of the browser's own install bar.
     event.preventDefault();
     change(event);
   });

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Notenleser",
+  "description": "Liest die Noten, die ein Projekt spielt, als Notenschrift, für den Export als LilyPond, ABC und MusicXML.",
+  "roundedPitch": "{hz} Hz wird als {pitch} geschrieben, {cents} Cent daneben.",
+  "roundedPitches": "Manche Tonhöhen liegen zwischen zwei Tasten, darum werden sie bei der nächsten Taste geschrieben. Oben in der Datei stehen sie, mit wie vielen Cent jede daneben liegt.",
+  "nothingToSave": "Dieses Projekt spielt noch keinen Klang, darum gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere dann noch einmal.",
+  "nothingPlayedYet": "In diesem Lauf hat noch keine Note gespielt, also gibt es nichts zu speichern.",
+  "record-notation": {
+    "label": "Notation aufnehmen",
+    "help": "Beginnt, die Noten aufzunehmen, die dieser Blockstapel ab hier spielt, für die Speicherblöcke. Sobald ein Stapel aufnimmt, schreiben die Speicherblöcke nur aufgenommene Noten."
+  }
+}

@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Exportar vídeo",
+  "description": "Salva um vídeo do palco como arquivo MP4, com o som, do jeito que Executar mostra, feito mais rápido do que toca.",
+  "label": "Vídeo do palco, feito a partir dos blocos (MP4)",
+  "cannotEncode": "Este navegador não consegue fazer vídeos.",
+  "record": {
+    "label": "Gravar um vídeo ao vivo",
+    "stop": "Parar a gravação",
+    "recording": "Gravando",
+    "started": "Gravação iniciada. Aperte Parar para terminar.",
+    "saved": "Gravação parada. Arquivo salvo.",
+    "empty": "A gravação está vazia, então nenhum arquivo foi salvo.",
+    "failed": "A gravação não começou.",
+    "fileName": "Gravação"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Gravar um vídeo de",
+      "window": "A janela inteira, com som",
+      "stage": "Só o palco, com som"
+    }
+  }
+}

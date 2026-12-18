@@ -1,11 +1,12 @@
 # export-abc plugin
 
-Adds "ABC sheet music" to Settings › Project › Export…. It saves `<title>.abc`, a short text form
+Adds "ABC sheet music" to the project menu's Export…. It saves `<title>.abc`, a short text form
 of sheet music that many websites and programs show and play.
 
 ## What the file holds
 
 - Up to 10 minutes of the program: a `forever` program is cut there.
+- A project that plays no notes makes no file: the score service warns there is nothing to save.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
 - Pitches between two keys are written at the nearest key. They are listed in a comment at the
@@ -23,9 +24,21 @@ of sheet music that many websites and programs show and play.
   with one staff line (`clef=perc stafflines=1`), its sound named above the note (`"^gong"`)
   where the sound changes.
 
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Extras (`logic.extras`) | `save-abc` (Command): saves the music this run played so far as an ABC file named in its `file` slot. |
+
+The save block waits until the run is heard at its place, then saves the notes every thread
+played before it, through the score service's `readWhenHeard`, as the Export menu would write
+them. Once a stack runs the score's `record-notation` block, it saves only the recorded notes. It saves no volume marks, since a live run keeps no sound bookings, and it saves nothing in
+a headless run, like an export of a project that holds it.
+
 ## Needs
 
-- `music` and `score`: the score service reads one headless render.
+- `music` and `score`: the score service reads one headless render, or what the live run played.
+- `logic`: the save block sits in its Extras palette.
 
 ## Services it gives
 

@@ -3,7 +3,7 @@ import type { PlainValue, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makePlugin, messagesDelivered, startTestPlugins } from './test-plugins';
 
-const bellPlugin = makePlugin('bell', { contents: { messages: ['rang'] } });
+const bellPlugin = makePlugin('bell', { contents: { messages: ['rang', 'chimed'] } });
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -167,4 +167,29 @@ test('a message sent from a run reaches listeners with its run time', async () =
   await messagesDelivered();
 
   expect(heard).toEqual([{ name: 'bell.rang', data: 1, runTime: 0.5 }]);
+});
+
+test('a plugin stops hearing a message after it calls the function on gave back', async () => {
+  const { bell, kernel } = await startBellAndListener();
+  const heard: PlainValue[] = [];
+  const stopListening = kernel
+    .apiFor('clock')
+    .messages.on('bell.rang', (message) => heard.push(message.data));
+
+  bell.messages.send('bell.rang', 1);
+  await messagesDelivered();
+  stopListening();
+  bell.messages.send('bell.rang', 2);
+  await messagesDelivered();
+
+  expect(heard).toEqual([1]);
+});
+
+test('a message nobody listens to is not copied or queued', async () => {
+  const { kernel } = await startBellAndListener();
+  const copy = vi.spyOn(globalThis, 'structuredClone');
+
+  kernel.apiFor('bell').messages.send('bell.chimed', 1);
+
+  expect(copy).not.toHaveBeenCalled();
 });

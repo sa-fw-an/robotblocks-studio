@@ -1,5 +1,7 @@
 {
   "title": "Musiqi",
+  "description": "Notalar, pauzalar, səsin yüksəkliyi, temp, metr, tonallıq, musiqi aləti və səsin guruluğu.",
+  "staffs": "Not xətləri",
   "palettes": {
     "rhythm": "Ritm",
     "meter": "Metr",
@@ -9,18 +11,101 @@
     "ornament": "Bəzək",
     "volume": "Səsin guruluğu"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "nota",
+    "rest": "pauza",
+    "note-g4": "G4 ilə nota",
+    "note-hertz": "392 hers ilə nota",
+    "note-pitch-number": "səsin yüksəkliyi nömrəsi 7 ilə nota",
+    "note-step": "bir pillə yuxarı nota",
+    "note-nth-modal-pitch": "ladın n-ci səsi ilə nota",
+    "note-scale-degree": "qamma pilləsi 5 ilə nota",
+    "note-seconds": "saniyələrlə nota",
+    "whole-note": "bütöv nota",
+    "half-note": "yarım nota",
+    "quarter-note": "dörddəbir nota",
+    "eighth-note": "səkkizdəbir nota",
+    "sixteenth-note": "1/16 nota",
+    "thirty-second-note": "1/32 nota",
+    "sixty-fourth-note": "1/64 nota",
+    "tuplet": "xüsusi ritmik bölgü",
+    "quintuplet": "kvintol",
+    "septuplet": "septol",
+    "pitch-g4": "səsin yüksəkliyi G4",
+    "accidental": "alterasiya işarəsi",
+    "flat": "bemol",
+    "sharp": "diyez",
+    "pitch-as": "səsin yüksəkliyi çeviricisi",
+    "midi": "MIDI",
+    "octave": "oktava",
+    "unison": "prima",
+    "second": "sekunda",
+    "third": "tersiya",
+    "fourth": "kvarta",
+    "fifth": "kvinta",
+    "sixth": "seksta",
+    "seventh": "septima",
+    "down-third": "aşağı tersiya",
+    "down-sixth": "aşağı seksta",
+    "define-mode": "ladı müəyyən et"
+  },
+  "errors": {
+    "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
+    "noteValueNotPositive": "Notanın uzunluğu 0-dan çox olmalıdır.",
+    "swingTooLong": "Svinqin miqdarı aid olduğu nota dəyərindən az olmalıdır, yoxsa hər cütün ikinci notasına heç uzunluq qalmır.",
+    "notPitch": "'{value}' səsin yüksəkliyi deyil. Ad və oktava yaz, məsələn sol 4 və ya G4.",
+    "notInstrument": "'{value}' musiqi aləti deyil.",
+    "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
+    "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
+    "needsStage": "Bu blok üçün Səhnə plagini lazımdır. Onu Ayarlarda yandır."
+  },
   "settings": {
     "tempo": {
-      "label": "Temp"
+      "label": "Temp",
+      "help": "Musiqinin çalındığı dəqiqədə dörddəbir nota sayı, bir blok başqa temp təyin edənə qədər."
     },
     "meter": {
-      "label": "Metr"
+      "label": "Metr",
+      "help": "Bir xanədə neçə zərb olduğu və hansı notanın bir zərb aldığı.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Açar"
+      "label": "Tonallıq",
+      "help": "Mahnıların başladığı tonallıq.",
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "D#": "Re♯",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "G#": "Sol♯",
+      "Ab": "La♭",
+      "A": "La",
+      "A#": "La♯",
+      "Bb": "Si♭",
+      "B": "Si",
+      "Cb": "Do♭"
     },
     "mode": {
       "label": "Lad",
+      "help": "Mahnıların başladığı lad.",
       "major": "major",
       "minor": "minor",
       "dorian": "dorik",
@@ -31,162 +116,249 @@
       "ionian": "ionik",
       "aeolian": "eolik",
       "harmonic-major": "harmonik major",
-      "natural-minor": "bekar minor",
+      "natural-minor": "təbii minor",
       "harmonic-minor": "harmonik minor",
       "melodic-minor": "melodik minor",
-      "jazz-minor": "caz minoru",
+      "jazz-minor": "caz minor",
       "arabic": "ərəb",
-      "byzantine": "Bizans",
+      "byzantine": "bizans",
       "enigmatic": "müəmmalı",
-      "ethiopian": "Efiopiya",
+      "ethiopian": "efiop",
       "geez": "geez",
       "hindu": "hind",
       "hungarian": "macar",
       "maqam": "məqam",
-      "romanian-minor": "rumın minoru",
+      "romanian-minor": "rumın minor",
       "spanish-gypsy": "ispan qaraçı",
       "octatonic": "səkkiztonlu",
       "spanish": "ispan",
       "bebop": "bibop",
       "diminished": "əskildilmiş",
-      "algerian": "Əlcəzair",
+      "algerian": "əlcəzair",
       "chromatic": "xromatik",
-      "minor-blues": "minor bluzu",
-      "major-blues": "major bluzu",
+      "minor-blues": "minor blüz",
+      "major-blues": "major blüz",
       "whole-tone": "bütöv ton",
       "augmented": "artırılmış",
       "prometheus": "prometey",
-      "minor-pentatonic": "minor pentatonikası",
-      "major-pentatonic": "major pentatonikası",
-      "chinese": "Çin",
-      "egyptian": "Misir",
+      "minor-pentatonic": "minor pentatonika",
+      "major-pentatonic": "major pentatonika",
+      "alt-pentatonic": "alternativ pentatonika",
+      "chinese": "çin",
+      "egyptian": "misir",
       "hirajoshi": "hirajoshi",
       "in": "in",
       "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "Fərdi"
+      "custom": "fərdi"
     },
     "instrument": {
-      "label": "Musiqi aləti"
+      "label": "Musiqi aləti",
+      "help": "Başqa blok başqasını seçənə qədər notaların çalındığı musiqi aləti."
+    },
+    "pitch-names": {
+      "label": "Səs adları",
+      "help": "Səsləri solfecio (do, re, mi), hərflər (C, D, E) və ya Şərqi Hindistan adları (sa, re, ga) ilə göstər.",
+      "solfege": "Solfecio",
+      "letters": "Hərflər",
+      "east-indian": "Şərqi Hindistan (sa, re, ga)"
+    },
+    "a4": {
+      "label": "A4 kökləməsi",
+      "help": "Orta Do-dan yuxarıdakı La səsi neçə hersdir."
     },
     "movable-do": {
-      "label": "Hərəkətli Do"
+      "label": "Hərəkətli do",
+      "help": "Yanılı olanda do tonallığın birinci notası olur. Sönülü olanda do həmişə Do səsidir."
     },
     "temperament": {
       "label": "Temperasiya",
+      "help": "Səslərin necə köklənməsi: bərabər temperasiya və ya başqa kökləmə sistemi.",
+      "equal": "bərabər (12 pillə)",
       "just": "xalis kökləmə",
       "pythagorean": "Pifaqor",
-      "custom": "Fərdi"
+      "meantone": "orta ton (dörddəbir komma, 12 pillə)",
+      "equal-5": "bərabər (5 pillə)",
+      "equal-7": "bərabər (7 pillə)",
+      "equal-17": "bərabər (17 pillə)",
+      "equal-19": "bərabər (19 pillə)",
+      "equal-31": "bərabər (31 pillə)",
+      "custom": "fərdi",
+      "meantone-third": "orta ton (1/3 komma, 19 pillə)",
+      "meantone-quarter": "orta ton (1/4 komma, 21 pillə)"
+    },
+    "custom-temperament": {
+      "label": "Fərdi temperasiya",
+      "help": "Bir oktavadakı hər pillənin əsas səsə nisbəti, 1/1-dən başlayaraq, məsələn 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Fərdi oktava",
+      "help": "Fərdi temperasiyanın təkrarlandığı nisbət, məsələn oktava üçün 2/1 və ya 3/1. Başqa temperasiyalar 2/1-də təkrarlanır."
     }
   },
   "pitch-wheel": {
     "label": "Səsin yüksəkliyi",
     "name": "Ad",
+    "accidental": "Diyez və ya bemol",
     "octave": "Oktava"
   },
   "note-value-wheel": {
     "label": "Nota dəyəri",
     "note": "Nota",
+    "kind": "Nöqtəli və ya üçlü bölgü",
+    "plain": "adi",
+    "dotted": "nöqtəli",
     "triplet": "üçlü bölgü"
   },
   "note": {
     "label": "nota",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "İçindəki səsləri bu nota dəyəri boyunca birlikdə çalır: 1/4 dörddəbir notadır."
   },
   "rest": {
-    "label": "pauza"
+    "label": "pauza",
+    "help": "Həmin notanın uzunluğu qədər səssiz qalmaq üçün onu notanın içinə qoy."
+  },
+  "dot": {
+    "label": "nöqtə",
+    "slots": {
+      "dots": "nöqtələr"
+    },
+    "help": "İçindəki notaları yarısı qədər də uzadır: nöqtəli 1/4 3/8 qədər davam edir."
   },
   "tie": {
-    "label": "birləşdir"
+    "label": "liqa",
+    "help": "İçindəki eyni yüksəklikli notaları bir uzun notaya birləşdirir."
   },
   "note-value": {
-    "label": "nota dəyəri"
+    "label": "nota dəyəri",
+    "help": "Bu blokun içində olduğu notanın dəyəri, məsələn 1/4. Notadan kənarda isə son çalınan notanın dəyəri."
   },
   "set-tempo": {
+    "label": "tempi təyin et",
     "slots": {
       "bpm": "dəqiqədə zərb sayı",
       "beat-value": "zərb dəyəri"
-    }
+    },
+    "help": "Bu tısbağanın növbəti notasından başlayaraq nə qədər sürətlə çaldığını təyin edir."
   },
   "master-tempo": {
+    "label": "ümumi temp",
     "slots": {
       "bpm": "dəqiqədə zərb sayı",
       "beat-value": "zərb dəyəri"
-    }
+    },
+    "help": "Öz tempini təyin etməyibsə, hər tısbağanın nə qədər sürətlə çaldığını təyin edir."
   },
   "set-meter": {
+    "label": "metri təyin et",
     "slots": {
+      "beats": "zərblər",
       "value": "zərb dəyəri"
-    }
+    },
+    "help": "Bir xanədə neçə zərb olduğunu və hansı notanın bir zərb aldığını təyin edir, məsələn 1/4-lük 3 zərb."
   },
   "on-every-beat": {
-    "label": "Hər zərbdə icra et",
+    "label": "hər zərbdə icra et",
     "slots": {
       "action": "əməliyyat"
-    }
+    },
+    "help": "Bu tısbağa çalarkən hər zərbin əvvəlində əməliyyatı icra edir."
   },
   "on-every-note": {
-    "label": "Hər notada icra et",
+    "label": "hər notada icra et",
     "slots": {
       "action": "əməliyyat"
-    }
+    },
+    "help": "Bu tısbağanın çaldığı hər notanın əvvəlində əməliyyatı icra edir."
   },
   "beat-count": {
-    "label": "zərb sayı"
+    "label": "zərb sayı",
+    "help": "Bu tısbağanın xanədə olduğu zərb, məsələn 1, 2, 3 və ya 4. 2-ci zərbin ortasında bu 5/2 olur."
   },
   "notes-played": {
     "label": "çalınmış notalar",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "Bu tısbağanın indiyə qədər bu dəyərdə neçə nota çaldığı."
   },
   "whole-notes-played": {
-    "label": "çalınmış bütöv notalar"
+    "label": "çalınmış bütöv notalar",
+    "help": "Bu tısbağanın indiyə qədər neçə bütöv nota çaldığı."
+  },
+  "note-count": {
+    "label": "nota sayğacı",
+    "slots": {
+      "action": "əməliyyat"
+    },
+    "help": "Əməliyyatın neçə nota çaldığı, notalar çalınmadan sayılır. Fasilələr də sayılır."
+  },
+  "note-values-sum": {
+    "label": "nota dəyərlərinin cəmi",
+    "slots": {
+      "action": "əməliyyat"
+    },
+    "help": "Əməliyyatın notalarının bütöv notalarla nə qədər davam etdiyi, çalınmadan hesablanır: 1/4 və 1/8 nota 3/8 verir."
   },
   "pitch": {
     "label": "səsin yüksəkliyi",
     "slots": {
       "pitch": "səsin yüksəkliyi"
-    }
+    },
+    "help": "İçində olduğu notaya səsin yüksəkliyini əlavə edir, məsələn sol 4."
   },
   "pitch-number": {
     "label": "səsin yüksəkliyi nömrəsi",
     "slots": {
       "number": "ədəd"
-    }
+    },
+    "help": "Səsin yüksəkliyini nömrəsi ilə əlavə edir: 0 C4-dür, 7 G4-dür və hər pillə bir yarımtondur."
   },
   "hertz": {
     "label": "hers",
     "slots": {
       "hz": "hers"
-    }
+    },
+    "help": "İçində olduğu notaya hers ilə verilən səsin yüksəkliyini əlavə edir, məsələn 440."
   },
   "step-pitch": {
     "label": "qamma addımı",
     "slots": {
       "steps": "pillələr"
-    }
+    },
+    "help": "Son səsdən qammada bu qədər pillə uzaqdakı səsi əlavə edir: sol-dan sonra 1 la deməkdir."
   },
   "sharp": {
-    "label": "diyez ♯"
+    "label": "diyez ♯",
+    "help": "İçindəki səsləri bir yarımton yuxarı qaldırır."
   },
   "flat": {
-    "label": "bemol ♭"
+    "label": "bemol ♭",
+    "help": "İçindəki səsləri bir yarımton aşağı salır."
   },
   "current-pitch": {
-    "label": "cari səsin yüksəkliyi"
+    "label": "cari səsin yüksəkliyi",
+    "help": "Bu tısbağanın çaldığı son səs."
   },
   "pitch-as": {
+    "label": "səsin yüksəkliyi kimi",
     "slots": {
-      "pitch": "səsin yüksəkliyi"
+      "pitch": "səsin yüksəkliyi",
+      "as": "kimi"
     },
+    "help": "Səsin yüksəkliyini hərf, solfecio adı, hers, səsin yüksəkliyi nömrəsi və ya başqa məlumat kimi verir, məsələn qamma pilləsi və ya nota sətrindəki hündürlüyü.",
     "options": {
+      "letter": "hərf",
+      "solfege": "solfecio",
       "hertz": "hers",
       "pitch-number": "səsin yüksəkliyi nömrəsi",
       "alphabet": "əlifba",
       "letter-class": "hərf sinfi",
+      "solfege-syllable": "solfecio hecası",
+      "solfege-class": "solfecio sinfi",
       "pitch-class": "səsin yüksəkliyi sinfi",
       "scalar-class": "qamma sinfi",
       "scale-degree": "qamma pilləsi",
@@ -196,13 +368,49 @@
       "pitch-to-shade": "səsin yüksəkliyini çalara çevir"
     }
   },
-  "set-key": {
-    "label": "Tonallığı təyin et",
+  "random-solfege": {
+    "label": "təsadüfi solfecio",
     "slots": {
-      "key": "açar",
+      "from": "başlanğıc",
+      "to": "son"
+    },
+    "help": "Birinci addan ikinci ada qədər təsadüfən seçilmiş solfecio adı verir. Sol-dan re-yə qədər növbəti oktavaya keçir: sol, la, ti, do və ya re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
+    }
+  },
+  "set-key": {
+    "label": "tonallığı təyin et",
+    "slots": {
+      "key": "tonallıq",
       "mode": "lad"
     },
+    "help": "Tonallığı və ladı təyin edir, məsələn Do major. Qamma addımları və intervallar bundan istifadə edir.",
     "options": {
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "D#": "Re♯",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "G#": "Sol♯",
+      "Ab": "La♭",
+      "A": "La",
+      "A#": "La♯",
+      "Bb": "Si♭",
+      "B": "Si",
+      "Cb": "Do♭",
       "major": "major",
       "minor": "minor",
       "dorian": "dorik",
@@ -213,152 +421,261 @@
       "ionian": "ionik",
       "aeolian": "eolik",
       "harmonic-major": "harmonik major",
-      "natural-minor": "bekar minor",
+      "natural-minor": "təbii minor",
       "harmonic-minor": "harmonik minor",
       "melodic-minor": "melodik minor",
-      "jazz-minor": "caz minoru",
+      "jazz-minor": "caz minor",
       "arabic": "ərəb",
-      "byzantine": "Bizans",
+      "byzantine": "bizans",
       "enigmatic": "müəmmalı",
-      "ethiopian": "Efiopiya",
+      "ethiopian": "efiop",
       "geez": "geez",
       "hindu": "hind",
       "hungarian": "macar",
       "maqam": "məqam",
-      "romanian-minor": "rumın minoru",
+      "romanian-minor": "rumın minor",
       "spanish-gypsy": "ispan qaraçı",
       "octatonic": "səkkiztonlu",
       "spanish": "ispan",
       "bebop": "bibop",
       "diminished": "əskildilmiş",
-      "algerian": "Əlcəzair",
+      "algerian": "əlcəzair",
       "chromatic": "xromatik",
-      "minor-blues": "minor bluzu",
-      "major-blues": "major bluzu",
+      "minor-blues": "minor blüz",
+      "major-blues": "major blüz",
       "whole-tone": "bütöv ton",
       "augmented": "artırılmış",
       "prometheus": "prometey",
-      "minor-pentatonic": "minor pentatonikası",
-      "major-pentatonic": "major pentatonikası",
-      "chinese": "Çin",
-      "egyptian": "Misir",
+      "minor-pentatonic": "minor pentatonika",
+      "major-pentatonic": "major pentatonika",
+      "alt-pentatonic": "alternativ pentatonika",
+      "chinese": "çin",
+      "egyptian": "misir",
       "hirajoshi": "hirajoshi",
       "in": "in",
       "minyo": "minyo",
       "fibonacci": "fibonacci",
-      "custom": "Fərdi"
+      "custom": "fərdi"
     }
+  },
+  "movable-do": {
+    "label": "hərəkətli do",
+    "slots": {
+      "on": "yanılı"
+    },
+    "help": "Yanılı olanda do tonallığın birinci notası olur. Sönülü olanda do həmişə Do səsidir."
   },
   "scalar-interval": {
     "label": "qamma intervalı",
     "slots": {
       "steps": "pillələr"
-    }
+    },
+    "help": "İçindəki hər səs həm də bu qədər qamma pilləsi uzaqda çalınır: 4 pillə yuxarı kvintadır."
   },
   "set-instrument": {
     "label": "musiqi alətini təyin et",
     "slots": {
       "instrument": "musiqi aləti"
-    }
+    },
+    "help": "İçindəki notalar bu musiqi aləti ilə çalınır."
   },
   "vibrato": {
     "label": "vibrato",
     "slots": {
       "intensity": "intensivlik",
       "rate": "tezlik"
-    }
+    },
+    "help": "İçindəki notaların səsini yuxarı-aşağı titrədir."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "uzunluq"
+    },
+    "help": "İçindəki notaları qısa və ayrı-ayrı edir."
+  },
+  "slur": {
+    "label": "leqato",
+    "slots": {
+      "length": "uzunluq"
+    },
+    "help": "İçindəki notaları bir-birinə rəvan keçirir."
   },
   "set-volume": {
+    "label": "səsin guruluğunu təyin et",
     "slots": {
       "volume": "səsin guruluğu"
-    }
+    },
+    "help": "İçindəki notalar bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər."
+  },
+  "crescendo": {
+    "label": "kreşendo",
+    "slots": {
+      "change": "dəyişmə"
+    },
+    "help": "İçindəki hər nota əvvəlkindən bu qədər gur çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır."
   },
   "set-master-volume": {
-    "label": "Ümumi səs səviyyəsini təyin et",
+    "label": "ümumi guruluğu təyin et",
     "slots": {
       "volume": "səsin guruluğu"
-    }
+    },
+    "help": "Bütün səslərin guruluğunu təyin edir, 0-dan (səssiz) 100-ə (ən gur) qədər."
+  },
+  "multiply-note-value": {
+    "label": "nota dəyərini vur",
+    "slots": {
+      "factor": "vuruq"
+    },
+    "help": "İçindəki hər nota dəyərini bu ədədə vurur: 1/2 dörddəbir notaları səkkizdəbir notalara çevirir."
   },
   "swing": {
+    "label": "svinq",
     "slots": {
+      "amount": "svinq miqdarı",
       "value": "nota dəyəri"
-    }
+    },
+    "help": "Bu dəyərdəki hər cüt notada birincisi uzanır, ikincisi qısalır və ritm atılıb-düşən olur."
   },
   "tuplet": {
     "label": "xüsusi ritmik bölgü",
     "slots": {
       "value": "dəyər"
-    }
+    },
+    "help": "İçindəki notaları toplayıb hamısını bu bir dəyərə sığdırır, hər biri öz payını saxlayır: 1/4-ün içində üç 1/8 nota triol yaradır."
   },
   "rhythm": {
     "label": "ritm",
     "slots": {
       "count": "notaların sayı",
       "value": "nota dəyəri"
-    }
+    },
+    "help": "Bir dəyərdə bu qədər nota çalır, məsələn 1/4-lük 3 nota."
+  },
+  "skip-notes": {
+    "label": "notaları ötür",
+    "slots": {
+      "every": "neçə"
+    },
+    "help": "İçindəki hər çalınan notadan sonra bu qədər nota səssiz qalır, amma vaxtını saxlayır: 2 bir nota çalır, sonra ikisini ötürür."
   },
   "backward": {
-    "label": "tərsinə"
+    "label": "tərsinə",
+    "help": "İçindəki blokları aşağıdan yuxarıya icra edir, beləliklə melodiya tərsinə çalınır."
+  },
+  "duplicate": {
+    "label": "təkrarla",
+    "slots": {
+      "times": "dəfə"
+    },
+    "help": "İçindəki hər notanı ardıcıl bu qədər dəfə çalır."
+  },
+  "note-seconds": {
+    "label": "saniyələrlə nota",
+    "slots": {
+      "seconds": "saniyə"
+    },
+    "help": "Nota kimidir, amma temp nə olursa olsun, bu qədər saniyə davam edir."
+  },
+  "wait-beats": {
+    "label": "zərb gözlə",
+    "slots": {
+      "beats": "zərblər"
+    },
+    "help": "Davam etməzdən əvvəl bu qədər zərb gözləyir və musiqi ilə ayaqlaşır."
   },
   "neighbour": {
     "label": "qonşu",
     "slots": {
       "steps": "pillələr",
       "value": "nota dəyəri"
-    }
+    },
+    "help": "İçindəki hər nota tez qonşu səsə gedib qayıdır, məsələn sol la sol."
+  },
+  "glide": {
+    "label": "sürüşmə",
+    "slots": {
+      "length": "uzunluq"
+    },
+    "help": "İçindəki hər nota əvvəlki notadan öz səsinə rəvan sürüşür."
   },
   "staccato-factor": {
-    "label": "staccato əmsalı"
+    "label": "staccato əmsalı",
+    "help": "Bu bloku əhatə edən staccatonun uzunluğunun tərsi: 1/32 üçün 32. Leqatonun içində 0-dan azdır."
   },
   "slur-factor": {
-    "label": "bağlı ifa əmsalı"
+    "label": "leqato əmsalı",
+    "help": "Bu bloku əhatə edən leqatonun uzunluğunun tərsi: 1/16 üçün 16. Staccatonun içində 0-dan azdır."
   },
   "set-default-instrument": {
     "label": "standart musiqi alətini təyin et",
     "slots": {
       "instrument": "musiqi aləti"
-    }
+    },
+    "help": "Bundan sonra notalar bu musiqi aləti ilə çalınır."
   },
   "harmonic": {
     "label": "harmonik",
     "slots": {
       "harmonic": "harmonik"
-    }
+    },
+    "help": "İçindəki hər səs onun əvəzinə öz harmoniki kimi çalınır: 1 bir oktava yuxarı, 2 bir oktava və bir kvinta yuxarıdır."
   },
   "tremolo": {
+    "label": "tremolo",
     "slots": {
+      "rate": "tezlik (hers)",
       "depth": "dərinlik"
-    }
+    },
+    "help": "İçindəki notaları gah gur, gah zəif döyündürür."
   },
   "chorus": {
+    "label": "xor",
     "slots": {
+      "rate": "tezlik (hers)",
       "delay": "gecikmə (ms)",
       "depth": "dərinlik"
-    }
+    },
+    "help": "İçindəki notaları bir neçə alət birlikdə çalırmış kimi səsləndirir."
   },
   "phaser": {
+    "label": "feyzer",
     "slots": {
+      "rate": "tezlik (hers)",
       "octaves": "oktavalar",
       "base": "əsas tezlik"
-    }
+    },
+    "help": "İçindəki notalara dalğalanan səs əlavə edir."
+  },
+  "distortion": {
+    "label": "təhrif",
+    "slots": {
+      "amount": "miqdar"
+    },
+    "help": "İçindəki notaları kobud və xışıltılı səsləndirir."
   },
   "scale-degree": {
+    "label": "qamma pilləsi",
     "slots": {
+      "degree": "pillə",
       "octave": "oktava"
-    }
+    },
+    "help": "Tonallığın qammasında bu pillədəki səsi əlavə edir: 1-ci pillə tonikadır, ona görə Do majorda 5 sol-dur."
   },
   "nth-modal-pitch": {
     "label": "ladın n-ci səsinin yüksəkliyi",
     "slots": {
       "number": "ədəd",
       "octave": "oktava"
-    }
+    },
+    "help": "Tonikanı 0 sayaraq, tonallığın ladında bu qədər nota yuxarıdakı səsi əlavə edir."
   },
   "accidental": {
     "label": "alterasiya işarəsi",
     "slots": {
       "accidental": "alterasiya işarəsi"
     },
+    "help": "İçindəki hər səsi bu diyez və ya bemol qədər yuxarı və ya aşağı aparır, diyez və bemol blokları kimi. Bekar səsləri olduğu kimi saxlayır.",
     "options": {
       "natural": "bekar ♮",
       "sharp": "diyez ♯",
@@ -367,27 +684,41 @@
       "double-flat": "ikiqat bemol 𝄫"
     }
   },
+  "transpose": {
+    "label": "yarımtonla transpozisiya",
+    "slots": {
+      "semitones": "yarımtonlar"
+    },
+    "help": "İçindəki hər səsi bu qədər yarımton yuxarı aparır, ədəd 0-dan azdırsa aşağı. 0.5 dörddəbir tondur."
+  },
   "scalar-transpose": {
-    "label": "Qamma üzrə transpozisiya et",
+    "label": "qamma üzrə transpozisiya",
     "slots": {
       "steps": "pillələr"
-    }
+    },
+    "help": "İçindəki hər səsi tonallığın qamması üzrə bu qədər pillə aparır: 1 sol-u la edir."
   },
   "ratio-transpose": {
-    "label": "Nisbətlə transpozisiya et",
+    "label": "nisbətlə transpozisiya",
     "slots": {
       "ratio": "nisbət"
-    }
+    },
+    "help": "İçindəki hər səsin hersini bu nisbətə vurur: 2 bir oktava yuxarı, 1.5 xalis kvintadır."
   },
   "set-octave": {
+    "label": "oktavanı təyin et",
     "slots": {
       "octaves": "oktavalar"
-    }
+    },
+    "help": "Bu blokdan sonrakı hər səs bu qədər oktava yuxarı, 0-dan azdırsa aşağı çalınır. 0 onları geri qaytarır."
   },
   "invert": {
+    "label": "əks etdir",
     "slots": {
-      "pitch": "səsin yüksəkliyi"
+      "pitch": "səsin yüksəkliyi",
+      "style": "üsul"
     },
+    "help": "İçindəki hər səsi bu səsə görə güzgü kimi əks etdirir. Cüt onun ətrafında, tək ondan yuxarıdakı yarımton ətrafında, qamma üzrə isə qamma pillələri ilə əks etdirir.",
     "options": {
       "even": "cüt",
       "odd": "tək",
@@ -395,69 +726,115 @@
     }
   },
   "set-pitch-number-offset": {
-    "label": "Səsin yüksəkliyi nömrəsinin sürüşməsini təyin et",
+    "label": "səsin yüksəkliyi nömrəsinin sürüşməsini təyin et",
     "slots": {
       "pitch": "səsin yüksəkliyi"
-    }
+    },
+    "help": "Bundan sonra səsin yüksəkliyi nömrəsi 0 C4 yox, bu səs olur."
   },
   "number-to-pitch": {
     "label": "ədədi səsin yüksəkliyinə çevir",
     "slots": {
       "number": "ədəd"
-    }
+    },
+    "help": "Səsin yüksəkliyi nömrəsinə uyğun səs: 0 C4, 7 G4-dür."
   },
   "number-to-octave": {
     "label": "ədədi oktavaya çevir",
     "slots": {
       "number": "ədəd"
-    }
+    },
+    "help": "Səsin yüksəkliyi nömrəsinə uyğun səsin oktavası: 7 G4-dür, deməli 4."
   },
   "y-to-pitch": {
     "label": "y koordinatını səsin yüksəkliyinə çevir",
     "slots": {
       "y": "y koordinatı"
+    },
+    "help": "Səhnədə bu hündürlükdəki nota sətri səsi: 0-da C4, hər 12.5-də bir nota yuxarı."
+  },
+  "show-staff": {
+    "label": "nota sətrini göstər",
+    "slots": {
+      "staff": "nota sətri"
+    },
+    "help": "Rəsmin arxasında açarı, cari tonallığın açar işarələri və hər xətt ilə aralığın nota adı və hündürlüyü olan nota sətrini göstərir. C4 y 0-dadır və hər pillə yuxarı 12.5-dir.",
+    "options": {
+      "treble": "skripka açarı",
+      "grand": "böyük nota sətri",
+      "mezzo-soprano": "metso-soprano",
+      "alto": "alt",
+      "tenor": "tenor",
+      "bass": "bas"
     }
   },
   "pitch-to-hertz": {
+    "label": "səsin yüksəkliyini hersə çevir",
     "slots": {
       "pitch": "səsin yüksəkliyi"
-    }
+    },
+    "help": "Bu səsin cari temperasiyada neçə hers ilə çalındığı."
   },
   "delta-pitch": {
-    "label": "səsin yüksəkliyinin dəyişməsi"
+    "label": "səsin yüksəkliyinin dəyişməsi",
+    "help": "Son səsin əvvəlkindən neçə yarımton dəyişdiyi."
   },
   "consonant-step-up": {
-    "label": "qamma üzrə yuxarı addım"
+    "label": "qamma üzrə yuxarı addım",
+    "help": "Son səsdən qammanın növbəti notasına qədər neçə yarımton yuxarı olduğu."
   },
   "consonant-step-down": {
-    "label": "qamma üzrə aşağı addım"
+    "label": "qamma üzrə aşağı addım",
+    "help": "Son səsdən qammada aşağıdakı notaya qədər neçə yarımton aşağı olduğu, 0-dan az ədəd kimi."
   },
   "define-mode": {
-    "label": "Ladı müəyyən et",
+    "label": "ladı müəyyən et",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "İçindəki səslərdən adla lad yaradır. Bu adı tonallığı təyin et blokunda istifadə et."
+  },
+  "semitone-interval": {
+    "label": "yarımton intervalı",
+    "slots": {
+      "semitones": "yarımtonlar"
+    },
+    "help": "İçindəki hər səs həm də bu qədər yarımton uzaqda çalınır: 7 kvintadır."
   },
   "ratio-interval": {
     "label": "nisbət intervalı",
     "slots": {
       "ratio": "nisbət"
-    }
+    },
+    "help": "İçindəki hər səs həm də hersi bu nisbətə vurulmuş halda çalınır: 1.5 xalis kvintadır."
   },
   "chord": {
     "label": "akkord",
     "slots": {
       "chord": "akkord"
     },
+    "help": "İçindəki hər səs bu akkordun ən aşağı notası kimi çalınır.",
     "options": {
+      "triad-root": "üç səsli akkord (əsas vəziyyət)",
+      "triad-first-inversion": "üç səsli akkord (1-ci çevrilmə)",
+      "triad-second-inversion": "üç səsli akkord (2-ci çevrilmə)",
+      "seventh-root": "septakkord (əsas vəziyyət)",
+      "seventh-first-inversion": "septakkord (1-ci çevrilmə)",
+      "seventh-second-inversion": "septakkord (2-ci çevrilmə)",
+      "seventh-third-inversion": "septakkord (3-cü çevrilmə)",
+      "ninth-root": "nonakkord (əsas vəziyyət)",
+      "thirteenth-root": "tersdesimakkord (əsas vəziyyət)",
       "major": "major",
       "minor": "minor",
       "augmented": "artırılmış",
       "diminished": "əskildilmiş",
+      "suspended-second": "asılı sekunda",
+      "suspended-fourth": "asılı kvarta",
       "major-seventh": "böyük septakkord",
       "minor-seventh": "kiçik septakkord",
       "dominant-seventh": "dominant septakkord",
-      "minor-major-seventh": "minor major septakkordu",
+      "minor-major-seventh": "minor major septakkord",
+      "diminished-seventh": "əskildilmiş septakkord",
       "half-diminished-seventh": "yarım əskildilmiş septakkord"
     }
   },
@@ -466,15 +843,28 @@
     "slots": {
       "chord": "akkord"
     },
+    "help": "İçindəki hər notanı bu akkordun hər notası üçün bir dəfə, ardıcıl çalır: majorda do notası do, mi, sol çalır.",
     "options": {
+      "triad-root": "üç səsli akkord (əsas vəziyyət)",
+      "triad-first-inversion": "üç səsli akkord (1-ci çevrilmə)",
+      "triad-second-inversion": "üç səsli akkord (2-ci çevrilmə)",
+      "seventh-root": "septakkord (əsas vəziyyət)",
+      "seventh-first-inversion": "septakkord (1-ci çevrilmə)",
+      "seventh-second-inversion": "septakkord (2-ci çevrilmə)",
+      "seventh-third-inversion": "septakkord (3-cü çevrilmə)",
+      "ninth-root": "nonakkord (əsas vəziyyət)",
+      "thirteenth-root": "tersdesimakkord (əsas vəziyyət)",
       "major": "major",
       "minor": "minor",
       "augmented": "artırılmış",
       "diminished": "əskildilmiş",
+      "suspended-second": "asılı sekunda",
+      "suspended-fourth": "asılı kvarta",
       "major-seventh": "böyük septakkord",
       "minor-seventh": "kiçik septakkord",
       "dominant-seventh": "dominant septakkord",
-      "minor-major-seventh": "minor major septakkordu",
+      "minor-major-seventh": "minor major septakkord",
+      "diminished-seventh": "əskildilmiş septakkord",
       "half-diminished-seventh": "yarım əskildilmiş septakkord"
     }
   },
@@ -482,105 +872,252 @@
     "label": "ikiqat",
     "slots": {
       "interval": "interval"
-    }
+    },
+    "help": "İntervalın ölçüsünü iki dəfə artırır."
   },
   "set-temperament": {
+    "label": "temperasiyanı təyin et",
     "slots": {
-      "temperament": "temperasiya"
+      "temperament": "temperasiya",
+      "base": "əsas səs"
     },
+    "help": "Bundan sonra səslər əsas səsdən başlayaraq bu temperasiyada köklənir.",
     "options": {
+      "equal": "bərabər (12 pillə)",
       "just": "xalis kökləmə",
       "pythagorean": "Pifaqor",
-      "custom": "Fərdi"
+      "meantone": "orta ton (dörddəbir komma, 12 pillə)",
+      "equal-5": "bərabər (5 pillə)",
+      "equal-7": "bərabər (7 pillə)",
+      "equal-17": "bərabər (17 pillə)",
+      "equal-19": "bərabər (19 pillə)",
+      "equal-31": "bərabər (31 pillə)",
+      "custom": "fərdi",
+      "meantone-third": "orta ton (1/3 komma, 19 pillə)",
+      "meantone-quarter": "orta ton (1/4 komma, 21 pillə)"
     }
   },
   "key": {
-    "label": "cari tonallıq"
+    "label": "cari tonallıq",
+    "help": "Cari tonallığın birinci notası, məsələn Do."
   },
   "current-mode": {
-    "label": "cari lad"
+    "label": "cari lad",
+    "help": "Cari tonallığın ladı, məsələn major."
   },
   "mode-length": {
-    "label": "ladın uzunluğu"
+    "label": "ladın uzunluğu",
+    "help": "Cari qammada neçə nota olduğu: major üçün 7."
   },
   "interval-number": {
-    "label": "intervalın nömrəsi"
+    "label": "intervalın nömrəsi",
+    "help": "Son notanın ilk iki səsi arasında neçə yarımton olduğu, məsələn do və sol üçün 7."
   },
   "current-interval": {
-    "label": "cari interval"
+    "label": "cari interval",
+    "help": "Son notanın ilk iki səsi arasındakı interval, məsələn P5 (xalis kvinta) və ya m3 (kiçik tersiya). ↓ ikincinin daha aşağı olduğunu bildirir."
+  },
+  "measure-semitones": {
+    "label": "arasındakı yarımtonlar",
+    "slots": {
+      "from": "başlanğıc",
+      "to": "son"
+    },
+    "help": "Birinci səsdən ikinciyə qədər neçə yarımton olduğu."
+  },
+  "measure-scalar": {
+    "label": "arasındakı qamma pillələri",
+    "slots": {
+      "from": "başlanğıc",
+      "to": "son"
+    },
+    "help": "Birinci səsdən ikinciyə qədər qammanın neçə pilləsi olduğu."
   },
   "temperament-length": {
-    "label": "kök sisteminin uzunluğu"
+    "label": "temperasiyanın uzunluğu",
+    "help": "Cari temperasiyanın bir oktavada neçə pilləsi olduğu: bərabər temperasiya üçün 12."
+  },
+  "pickup": {
+    "label": "xanəqabağı",
+    "slots": {
+      "length": "uzunluq"
+    },
+    "help": "Birinci xanədən əvvəl gələn notalar, məsələn mahnı 1-ci zərbdən başlamazdan əvvəlki 1/4 nota. Zərblər və xanələr onun sonundan sayılır."
   },
   "bar-count": {
-    "label": "xanə sayı"
+    "label": "xanə sayı",
+    "help": "Bu tısbağanın olduğu xanənin nömrəsi, 1-dən başlayaraq. Xanəqabağı zamanı 0 olur."
   },
   "on-strong-beat": {
     "label": "güclü zərbdə",
     "slots": {
       "beat": "zərb",
-      "action": "İcra et"
-    }
+      "action": "icra et"
+    },
+    "help": "Bu tısbağanın notalarından biri xanənin bu zərbində başlayanda əməliyyatı icra edir, məsələn 1-ci zərb. Xanənin sonundan o yana olan zərb, məsələn 4/4-də 8, hər 8 zərbdən bir deməkdir."
   },
   "on-weak-beat": {
-    "label": "Zəif zərbdə icra et",
+    "label": "zəif zərbdə icra et",
     "slots": {
       "action": "əməliyyat"
-    }
+    },
+    "help": "Bu tısbağanın notalarından biri xanənin 1-ci zərbindən sonra, amma güclü zərbdə olmayaraq başlayanda əməliyyatı icra edir. 4/4-də, güclü zərbdə bloku başqalarını seçməyənə qədər 1-ci və 3-cü zərblər güclüdür."
   },
   "tempo-for": {
+    "label": "bu tempdə",
     "slots": {
       "bpm": "dəqiqədə zərb sayı",
       "beat-value": "zərb dəyəri"
-    }
+    },
+    "help": "İçindəki notalar bu tempdə çalınır. Onlardan sonra bu tısbağa əvvəlki tempinə qayıdır."
+  },
+  "free-time": {
+    "label": "sərbəst vaxt",
+    "help": "Notalar burada həmişə dəqiq vaxtı saxlayır, ona görə içindəki bloklar adi qaydada çalınır."
   },
   "tempo": {
-    "label": "temp"
+    "label": "temp",
+    "help": "Bu tısbağanın indi nə qədər sürətlə çaldığı, dəqiqədə dörddəbir nota ilə."
   },
   "beat-factor": {
-    "label": "zərb əmsalı"
+    "label": "zərb əmsalı",
+    "help": "Bu blokun içində olduğu notanın neçə zərb davam etdiyi: 4/4-də 1/8 nota yarım zərbdir. Notadan kənarda isə son çalınan nota."
   },
   "current-meter": {
-    "label": "cari metr"
+    "label": "cari metr",
+    "help": "Bu tısbağanın metri, zərb sayı və zərb dəyəri ilə yazılır: 4:4 1/4 notadan 4 zərb deməkdir."
+  },
+  "accent": {
+    "label": "vurğu",
+    "slots": {
+      "change": "dəyişmə (%)"
+    },
+    "help": "İçindəki notaları bu faiz qədər gur, ədəd 0-dan azdırsa zəif edir."
   },
   "set-instrument-volume": {
-    "label": "Sintezatorun səs səviyyəsini təyin et",
+    "label": "musiqi alətinin guruluğunu təyin et",
     "slots": {
       "instrument": "musiqi aləti",
       "volume": "səsin guruluğu"
-    }
+    },
+    "help": "Bundan sonra bu tısbağanın bu musiqi alətindəki notaları bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər."
+  },
+  "instrument-volume-for": {
+    "label": "musiqi alətinin guruluğu",
+    "slots": {
+      "instrument": "musiqi aləti",
+      "volume": "səsin guruluğu"
+    },
+    "help": "İçindəki bu musiqi alətindəki notalar bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər. Sonra hər guruluq əvvəlki kimi olur."
+  },
+  "set-pan": {
+    "label": "panoramı təyin et",
+    "slots": {
+      "pan": "panoram"
+    },
+    "help": "Bundan sonra bu tısbağanın notaları soldan (-100), ortadan (0) və ya sağdan (100) eşidilir."
   },
   "volume": {
-    "label": "ümumi səs səviyyəsi"
+    "label": "ümumi guruluq",
+    "help": "Bütün səslərin ümumi guruluğu, 0-dan 100-ə qədər, sonuncu ümumi guruluğu təyin et blokunun qoyduğu kimi."
   },
   "instrument-volume": {
-    "label": "sintezatorun səs səviyyəsi",
+    "label": "musiqi alətinin guruluğu",
     "slots": {
       "instrument": "musiqi aləti"
-    }
+    },
+    "help": "Bu tısbağanın bu musiqi alətindəki notalarının guruluğu, 0-dan 100-ə qədər."
+  },
+  "decrescendo": {
+    "label": "dekreşendo",
+    "slots": {
+      "change": "dəyişmə"
+    },
+    "help": "İçindəki hər nota əvvəlkindən bu qədər zəif çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır."
   },
   "semitone-neighbour": {
+    "label": "yarımton qonşusu",
     "slots": {
+      "steps": "yarımtonlar",
       "value": "dəyər"
-    }
+    },
+    "help": "İçindəki hər nota bu qədər yarımton uzaqdakı səsə gedib qayıdır: nota, qonşu, nota."
   },
   "simple-tuplet": {
+    "label": "sadə xüsusi bölgü",
     "slots": {
+      "count": "notalar",
       "value": "dəyər"
-    }
+    },
+    "help": "Bir dəyərin vaxtında sol 4 səsində bu qədər nota çalır: 1/2-nin içində 3 nota triol yaradır."
   },
   "scalar-delta-pitch": {
-    "label": "səsin yüksəkliyinin qamma üzrə dəyişməsi"
+    "label": "səsin yüksəkliyinin qamma üzrə dəyişməsi",
+    "help": "Son notanın əvvəlkindən qammada neçə pillə dəyişdiyi, aşağı gedəndə 0-dan az."
   },
   "interval-name": {
     "label": "interval",
     "slots": {
       "interval": "interval"
     },
+    "help": "Adlı intervaldakı yarımtonlar, məsələn xalis kvinta üçün 7. Onu yarımton intervalı və ya transpozisiya blokuna qoş.",
     "options": {
+      "perfect-1": "xalis 1",
+      "diminished-2": "əskildilmiş 2",
+      "augmented-1": "artırılmış 1",
+      "chromatic-semitone": "xromatik yarımton",
+      "minor-2": "kiçik 2",
+      "major-2": "böyük 2",
       "whole-tone": "bütöv ton",
-      "diminished-octave": "Əskildilmiş oktava",
-      "octave": "oktava"
+      "diminished-3": "əskildilmiş 3",
+      "augmented-2": "artırılmış 2",
+      "minor-3": "kiçik 3",
+      "major-3": "böyük 3",
+      "diminished-4": "əskildilmiş 4",
+      "augmented-3": "artırılmış 3",
+      "perfect-4": "xalis 4",
+      "augmented-4": "artırılmış 4",
+      "diminished-5": "əskildilmiş 5",
+      "perfect-5": "xalis 5",
+      "diminished-6": "əskildilmiş 6",
+      "augmented-5": "artırılmış 5",
+      "minor-6": "kiçik 6",
+      "major-6": "böyük 6",
+      "diminished-7": "əskildilmiş 7",
+      "augmented-6": "artırılmış 6",
+      "minor-7": "kiçik 7",
+      "major-7": "böyük 7",
+      "diminished-8": "əskildilmiş 8",
+      "diminished-octave": "əskildilmiş oktava",
+      "augmented-7": "artırılmış 7",
+      "perfect-8": "xalis 8",
+      "octave": "oktava",
+      "augmented-8": "artırılmış 8"
     }
+  },
+  "fixed-pitch": {
+    "label": "səsin yüksəkliyi",
+    "slots": {
+      "value": "səsin yüksəkliyi"
+    },
+    "help": "Səsin yüksəkliyi, məsələn sol 4. Onu səsin yüksəkliyi qəbul edən yerə qoy."
+  },
+  "fixed-note-value": {
+    "label": "nota dəyəri",
+    "slots": {
+      "value": "nota dəyəri"
+    },
+    "help": "Nota dəyəri, məsələn dörddəbir nota üçün 1/4."
+  },
+  "fixed-instrument": {
+    "label": "musiqi aləti",
+    "slots": {
+      "value": "musiqi aləti"
+    },
+    "help": "Musiqi aləti, məsələn pianino."
+  },
+  "menu": {
+    "muted": "Səssiz et",
+    "soloed": "Solo"
   }
 }

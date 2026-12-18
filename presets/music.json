@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "music",
   "name": "Music",
-  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "tour"],
+  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "tour", "intro"],
   "blocks": {
     "music": {
       "hide": [

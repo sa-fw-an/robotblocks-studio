@@ -1,7 +1,17 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { revealTheme } from '../src/window/theme-reveal';
 import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
+
+// The circle reveal is kept, but swaps at once here, so a test can see each theme change go through it.
+vi.mock('../src/window/theme-reveal', () => ({
+  revealTheme: vi.fn((_origin: HTMLElement, _theme: string, swap: () => void) => {
+    swap();
+    return Promise.resolve();
+  }),
+}));
 
 afterEach(cleanup);
 
@@ -10,15 +20,88 @@ function openSettings(): HTMLElement {
   return screen.getByRole('dialog', { name: 'Settings' });
 }
 
-test('"Settings screen shows base + plugin sections"', async () => {
+test('Settings lists General, Look and size and Plugins, then each plugin with settings', async () => {
   await showWindow();
 
   const dialog = openSettings();
 
   const sections = within(dialog).getByRole('navigation');
-  expect(within(sections).getByRole('button', { name: 'General' })).toBeTruthy();
-  expect(within(sections).getByRole('button', { name: 'Look and size' })).toBeTruthy();
-  expect(within(sections).getByRole('button', { name: 'Sea' })).toBeTruthy();
+  const names = within(sections)
+    .getAllByRole('button')
+    .map((button) => button.textContent);
+  expect(names).toEqual(['General', 'Look and size', 'Plugins', 'Sea']);
+});
+
+test('Settings opens on its General section', async () => {
+  await showWindow();
+
+  const dialog = openSettings();
+
+  expect(within(dialog).getByRole('heading', { name: 'General', level: 3 })).toBeTruthy();
+});
+
+test('the open section is marked as current', async () => {
+  await showWindow();
+  const dialog = openSettings();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+
+  expect(within(dialog).getByRole('button', { name: 'Plugins' }).getAttribute('aria-current')).toBe(
+    'true',
+  );
+  expect(within(dialog).getByRole('button', { name: 'General' }).getAttribute('aria-current')).toBe(
+    'false',
+  );
+});
+
+test('General no longer shows What you make, which lives under Plugins', async () => {
+  await showWindow();
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
+
+  expect(within(dialog).queryByText('What you make')).toBeNull();
+});
+
+test('General ends with the server address and how its connection is', async () => {
+  await showWindow();
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
+
+  expect(within(dialog).getByRole('textbox', { name: 'Server address' })).toBeTruthy();
+  expect(within(dialog).getByRole('status').textContent).toBe('Working on your own.');
+});
+
+test('the Plugins section shows the plugins page in Settings, with no second dialog', async () => {
+  await showWindow();
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+
+  expect(within(dialog).getByText('The plugins page')).toBeTruthy();
+  expect(screen.getAllByRole('dialog')).toEqual([dialog]);
+});
+
+test("the plugins page can open a plugin's own settings section", async () => {
+  await showWindow({ contents: SEA_WITH_PIECES });
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
+
+  expect(within(dialog).getByRole('heading', { name: 'Sea' })).toBeTruthy();
+});
+
+test('a section opened from the page takes the focus to its own button, as the opening button has gone', async () => {
+  await showWindow({ contents: SEA_WITH_PIECES });
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(
+      within(within(dialog).getByRole('navigation')).getByRole('button', { name: 'Sea' }),
+    );
+  });
 });
 
 test('each Settings section shows its icon before its name', async () => {
@@ -30,9 +113,9 @@ test('each Settings section shows its icon before its name', async () => {
     .getAllByRole('button')
     .map((button) => button.querySelector('svg.rbs-icon')?.getAttribute('class'));
   expect(icons).toEqual([
-    'rbs-icon rbs-icon-file',
     'rbs-icon rbs-icon-slider',
     'rbs-icon rbs-icon-eye',
+    'rbs-icon rbs-icon-puzzle',
     'rbs-icon rbs-icon-wave',
   ]);
 });
@@ -58,6 +141,17 @@ test('picking a theme changes it at once and stores it for this user', async () 
   expect(within(dialog).getByRole('radio', { name: 'Dark' })).toHaveProperty('checked', true);
 });
 
+test('a theme change grows as the circle reveal from the choice that was pressed', async () => {
+  await showWindow();
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Look and size' }));
+
+  fireEvent.click(within(dialog).getByRole('radio', { name: 'Dark' }));
+
+  const dark = within(dialog).getByRole('radio', { name: 'Dark' }).closest('label');
+  expect(vi.mocked(revealTheme)).toHaveBeenLastCalledWith(dark, 'dark', expect.any(Function));
+});
+
 test('a plugin user setting shows its name, its help line and where it is kept', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();
@@ -65,7 +159,7 @@ test('a plugin user setting shows its name, its help line and where it is kept',
 
   fireEvent.click(within(dialog).getByRole('switch', { name: 'Calm' }));
 
-  expect(within(dialog).getByText('You')).toBeTruthy();
+  expect(within(dialog).getByText('All projects')).toBeTruthy();
   expect(written).toEqual([['sea.calm', true]]);
 });
 
@@ -96,17 +190,6 @@ test('a slow speed outside 0.1 to 2 seconds is not kept', async () => {
   expect(written).toEqual([['app.slowSpeed', 1.5]]);
 });
 
-test('"Reset to defaults" puts the section back to its defaults', async () => {
-  const { written } = await showWindow({ stored: { 'app.theme': 'dark' } });
-  const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Look and size' }));
-
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Reset to defaults' }));
-
-  expect(written).toContainEqual(['app.theme', 'light']);
-  expect(within(dialog).getByRole('radio', { name: 'Light' })).toHaveProperty('checked', true);
-});
-
 test('the search box finds settings in every section', async () => {
   await showWindow();
   const dialog = openSettings();
@@ -130,6 +213,16 @@ test('Esc closes the settings and focus goes back to the Settings button', async
   expect(calls.map((call) => call[0])).not.toContain('stop');
 });
 
+test('Esc still closes the settings when a button that greyed out dropped the focus to the page', async () => {
+  await showWindow();
+  openSettings();
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
 test('"Stop works from a dialog": the settings screen leaves Stop pressable', async () => {
   const { calls } = await showWindow();
   openSettings();
@@ -137,4 +230,28 @@ test('"Stop works from a dialog": the settings screen leaves Stop pressable', as
   fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
 
   expect(calls).toContainEqual(['stop']);
+});
+
+test('a text setting with values to pick from is a dropdown of their words, and picking one changes the project', async () => {
+  const boatName = {
+    name: 'boat',
+    label: 'sea.boat',
+    scope: 'project',
+    type: 'text',
+    default: 'sea.dinghy',
+    pickFrom: () => [
+      { value: 'sea.dinghy', label: 'the dinghy' },
+      { value: 'sea.raft', label: 'the raft' },
+    ],
+  } as const;
+  const { program } = await showWindow({ contents: { ...SEA_WITH_PIECES, settings: [boatName] } });
+  const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Sea' }));
+
+  const dropdown = within(dialog).getByRole('button', { name: /Boat/ });
+  expect(dropdown.textContent).toContain('the dinghy');
+  fireEvent.click(dropdown);
+  fireEvent.click(screen.getByRole('option', { name: 'the raft' }));
+
+  expect(program.read().settings).toEqual({ sea: { boat: 'sea.raft' } });
 });

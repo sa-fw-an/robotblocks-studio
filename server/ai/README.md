@@ -13,64 +13,127 @@ provider on your own computer. `.env.example` has the lines for each provider, l
 `AI_MODEL=openai/gpt-oss-20b` for Groq. Model names change: check your provider's list of models
 before you choose one; a name it no longer has gives `model-not-found`.
 
-Choose a plain chat model. A reasoning model (OpenAI's o-series and GPT-5, or a Claude model with
-thinking on) thinks before it answers, and its thinking counts towards each tool's small answer
-limit (300 to 800 tokens), so it may run out and give no answer (`too-long`). The openai style
-names that limit `max_tokens`, which most providers know; newer OpenAI models want
+Choose a plain chat model, or set `AI_REASONING_EFFORT` for a thinking one. A reasoning model
+(OpenAI's o-series and GPT-5, or a Claude model with thinking on) thinks before it answers, and its
+thinking counts towards each tool's answer limit (300 to 4000 tokens), so it may run out and give no
+answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` sends no answer
+limit at all, so the thinking can't use it up; each tool's rules still keep the words short. The
+openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
 `max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
 
 When an answer stops because it ran out of tokens (`finish_reason` `length`, or Anthropic's
 `stop_reason` `max_tokens`), the half answer is never shown: the problem is `too-long`, and the app
 asks the owner to choose a model that doesn't think first, or to set `AI_REASONING_EFFORT`. That
 setting (`none`, `minimal`, `low`, `medium` or `high`) is sent as `reasoning_effort` in the openai
-style; each provider takes some of the values. Gemini, through its OpenAI-compatible address:
+style; each provider takes some of the values.
+
+A free tier is often full and answers busy (HTTP 429 or 503): the server gives `provider-busy`,
+and the app says the AI is busy and to try again in a minute. `AI_BACKUP_MODEL` names
+a second model on the same provider, with the same key and settings, that gets the question when
+the first one is busy. NVIDIA's free models, with a thinking one first and a backup:
 
 ```sh
-AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
-AI_MODEL=gemini-3.5-flash-lite
-AI_REASONING_EFFORT=none
+AI_BASE_URL=https://integrate.api.nvidia.com/v1
+AI_MODEL=moonshotai/kimi-k3.1-pro
+AI_REASONING_EFFORT=low
+AI_BACKUP_MODEL=z-ai/glm-5.3-flash
 ```
 
-## Free models we tried
+Amazon Bedrock works through its OpenAI-style address, with a Bedrock API key:
 
-On free tiers these worked best, in this order:
-
-- Groq `openai/gpt-oss-120b`: the best hints and tunes.
-- Groq `openai/gpt-oss-20b`.
-- Gemini `gemini-3.5-flash-lite`, with `AI_REASONING_EFFORT=none`.
-
-Free tiers often answer "busy" (HTTP 429 or 503). The server gives `provider-busy`, and the app
-says the AI is busy and to try again in a minute.
+```sh
+AI_BASE_URL=https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
+AI_API_KEY=your Bedrock API key
+AI_MODEL=openai.gpt-oss-120b-1:0
+AI_TOKENS_FIELD=max_completion_tokens
+```
 
 ## Its parts
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
-  provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 60
-  seconds (the app waits 130, enough for two asks: change both together), and gives the model's words, or a safe word for the problem: `bad-key`,
-  `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long` or
+  provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
+  seconds (the app waits 370, enough for two asks: change both together), and gives the model's
+  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long` or
   `no-credit`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
   Anthropic's `billing_error`): asking again won't help, unlike `provider-busy`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
-- `ai-route.ts`: one tool's route. Each caller may ask 10 times a minute (`../rate-limit.ts`), or
-  gets 429 `too-many`; a caller quiet for a minute is forgotten. Behind a proxy, set `TRUST_PROXY`,
-  or everyone shares one limit; a body with a field missing or too long gets 400 `bad-request`; a provider's
+- `ai-route.ts`: one tool's route. It checks the body first, so a body with a field missing or too
+  long gets 400 `bad-request` and never counts. Then the limits (`ai-limits.ts`), shared by every
+  tool: each caller may ask 10 times a minute and 100 times a day, and everyone together 500 times
+  a day. Over them is 429 `too-many`, `too-many-today` or `all-used-today`. Counts are kept in
+  memory, start again each day (UTC) and when the server starts, and count callers by
+  `callerGroup`, so behind a proxy set `TRUST_PROXY`, or everyone shares one limit. A provider's
   problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
-  can't read, the model is asked once more, told what was wrong; still wrong is 502 `bad-answer`.
+  can't read, the model is asked once more, told what was wrong; still wrong is 502 `bad-answer`,
+  unless the tool can show the words anyway (`toReplyAnyway`), as the Helper can: then the app
+  reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
+  the first words.
+- `ask-model.ts` also waits when a busy provider (429) says to come back within 40 seconds
+  (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+  needs this.
+- `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
+  model's messages. It must end with the learner's message; too many or too long messages, or a
+  blank one, get 400.
 - `abc-check.ts`: what the app's ABC reader can read: a meter like `M:4/4` or `M:C`, a `K:` key
   line, notes after it, and only the marks ABC uses. A sharp written `#` or a flat written as a
   letter `b`, like `Bb`, is a problem to send back.
+- `code-rules.ts`: how the app's code language is written (the language of the Code tool), with
+  recipes for notes, drums, shapes and a whole program. The app sends the list of every block (the
+  `code` plugin's guide) with each ask, since blocks change with the plugins that are on.
+- `block-specs.ts`, `knowledge.ts`, `search-words.ts`: what the tools know about the app. `data/blocks.json`
+  holds every block (its label, palette, slots, mouths and help, from `plugins/*/blocks/` and
+  `text/en.json`), and `data/knowledge.json` a card for each block and plugin, and each example
+  project as text. `knowledge.ts` finds the documents that best match a question (BM25 search),
+  with synonyms, like "faster" for the tempo blocks, also in Spanish, Portuguese, French, German
+  and Hindi. Both files are written by `build-knowledge.ts`: run `pnpm --filter @rbs/server
+  knowledge` after blocks, their English words or the examples change. A test fails while they are
+  out of date.
+- `project-reader.ts`, `render-project.ts`, `project-check.ts`: a project file read as a tree, then
+  written as text for the model (a heading for each stack that says when it runs, one block a line
+  by its label, a run of plain notes on one line, like `notes sol4 1/4, fa4 1/4`), and checked for
+  common mistakes: no start block, loose stacks, unknown blocks, silent notes, empty slots, and
+  actions used but not made, or made but not used.
+- `learn-links.ts`, `take-links.ts`: checked places to learn more, like Chrome Music Lab or
+  musictheory.net, offered to the Helper by the words of the question. The model may link at most
+  two; the server takes every link out of its words, keeps the checked ones in `links`, and drops
+  any other address.
+- `debug-rules.ts`, `debug-context.ts`, `debug-tool.ts`: the Helper. Its rules: answer a question
+  with a hint, or write a whole program for a wish, with a "Try it yourself:" line; how to write a
+  program like the example projects; and `[[change]]`, which ends words that suggest a change, so
+  the app can offer to make it (`canChange`). The reference holds the cards of the first 5 blocks
+  the project uses and the 2 documents that best match the question.
+- `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the
+  learner made, what took longest, what changed and what they want to try next. It never praises,
+  grades or answers for them, and their words are data. Each turn is one model call that gives the
+  question as JSON with its reads of the learner (`reflect-guard.ts` reads it, and checks the
+  question has a letter, is under 200 characters and is one line). The server decides the turn from
+  those reads and the kinds of the turns before (`reflect-policy.ts`): a simpler question, then a
+  choice of two or three parts for a stuck learner, the offer to stop after 4 answers (or sooner for
+  one who seems checked out), two more questions for one who wants more, then the question about
+  next time, whose answer ends the talk with their own words. A reply it can't use is a **floor
+  request**: no words, and the app asks a question of its own; three in a row end the talk.
+- `code-check.ts`: the mistakes models make most in the code language (variables, functions of
+  their own, the loop counter in a value), to send back once. The app reads the program again with
+  its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):
 
 | Route | Body | Answer |
 | --- | --- | --- |
-| `POST /ai/debug` | `{ outline, error, question }`: the program as plain text, its error (or `''`) and the learner's question (or `''`) | `{ answer }`: a hint that explains |
-| `POST /ai/tune` | `{ wish }`: what tune to make, like "a happy tune in C" | `{ abc }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`; else 502 `bad-answer` |
-| `POST /ai/reflect` | `{ outline, messages, isEnding }`: the project, the talk so far (up to 8 messages, mentor and learner by turns, mentor first, none blank) and whether to sum up | `{ answer }`: the mentor's next question, or the summary |
+| `POST /ai/debug` | `{ guide, code, error, messages }`: the code language's list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `project` (the project file, for the check and the block cards) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
+| `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
+| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks, the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `child-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
 
-The server keeps nothing of a talk: the app sends the whole talk each time.
+The server keeps nothing of a chat: the app sends its newest turns each time (Reflection: the whole talk, since its turns are counted).
+
+A Helper ask is big (the rules about 3300 tokens, the list of blocks 2700 more), and Groq's free tier
+refuses (413, `refused`) more than 8000 tokens a minute, answer limit included. So `debug-fit.ts`
+keeps each ask at 7000 tokens or fewer (about 3.5 characters a token), with 2000 to 4000 left for
+the answer. When it doesn't fit, it is sent smaller, step by step: the project as an outline; its
+first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks; only
+the newest message. The rules always go whole, and an ask is never refused for its size.
 
 Try it with Ollama, on your own computer, with no key:
 

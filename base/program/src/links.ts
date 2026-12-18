@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { isList, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { withoutField } from './without-field';
 
@@ -9,12 +9,6 @@ export type LinkSpot =
   | { kind: 'slot'; slot: string; index?: number };
 
 export type Link = { spot: LinkSpot; child: BlockId };
-
-export function pluggedBlockId(value: ProjectSlotValue): BlockId | undefined {
-  if (typeof value !== 'object' || value === null || isList(value)) return undefined;
-  if (!('block' in value)) return undefined;
-  return typeof value.block === 'string' ? value.block : undefined;
-}
 
 function slotLinks(slot: string, value: ProjectSlotValue): Link[] {
   if (!isList(value)) {

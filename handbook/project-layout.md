@@ -9,7 +9,7 @@
 | `apps/studio/` | The app itself: it starts the base, loads the plugins and builds the web page. |
 | `presets/` | Ready-made sets of plugins, like Music or Art. Plain JSON. |
 | `scripts/` | Repo tools: the lint checks and `pnpm new-plugin`. |
-| `server/` | The optional local server for plugins that need one. Plain Node, no libraries. See its [README](../server/README.md). |
+| `server/` | The optional local server for plugins that need one. Node with Express and a few other libraries. See its [README](../server/README.md). |
 
 ## The base: five layers
 
@@ -65,6 +65,8 @@ The project is plain data. Nothing writes to it directly. Every change is an **e
 ```ts
 api.program.apply({ kind: 'setSlot', id, slot: 'steps', before: 100, after: 50 });
 ```
+
+A step is all or nothing. It is refused if it breaks a rule, for example a slot value of the wrong kind (words in a number slot), so the next open never has to reset it.
 
 ## Time
 

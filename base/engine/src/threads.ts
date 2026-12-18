@@ -78,8 +78,10 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
   };
   state.threads.set(info.id, thread);
   for (const plugin of state.plugins) {
-    const ctx = makeThreadStartCtx(state, thread, plugin.name);
-    plugin.contents.run?.threadStarted?.(state.apiFor(plugin.name), ctx);
+    // Most plugins have no hook, so they cost no ctx.
+    const run = plugin.contents.run;
+    if (run?.threadStarted === undefined) continue;
+    run.threadStarted(state.apiFor(plugin.name), makeThreadStartCtx(state, thread, plugin.name));
   }
   sendRunMessage(state, 'run.threadStarted', { stack: info.stack, name: info.name }, { thread });
   return thread;
@@ -103,9 +105,6 @@ export function endThread(state: EngineState, thread: Thread): void {
   state.latestTime = Math.max(state.latestTime, thread.time);
   for (const helper of [...state.threads.values()]) {
     if (helper.helperOwner === thread.info.id) endThread(state, helper);
-  }
-  for (const plugin of state.plugins) {
-    plugin.contents.run?.threadEnded?.(state.apiFor(plugin.name), thread.info);
   }
   sendRunMessage(state, 'run.threadEnded', { stack: thread.info.stack }, { thread });
   state.bookHighlight(thread.time, { thread: thread.info.id, block: undefined });

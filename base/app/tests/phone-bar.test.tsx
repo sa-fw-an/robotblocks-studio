@@ -11,7 +11,7 @@ function showPhoneBar(direction: 'ltr' | 'rtl', choose: (view: string) => void):
   render(
     <div dir={direction}>
       <PhoneBar
-        views={['blocks', 'stage', 'panels']}
+        views={['blocks', 'stage', 'tools']}
         chosen="blocks"
         choose={choose}
         isPaletteOpen={false}

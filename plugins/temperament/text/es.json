@@ -50,9 +50,12 @@
     "removeStep": "Quitar un paso del temperamento personalizado",
     "divideEqually": "Dividir el temperamento personalizado en pasos iguales",
     "changeOctave": "Cambiar la octava del temperamento personalizado",
-    "loadScala": "Cargar un archivo .scl en el temperamento personalizado"
+    "loadScala": "Cargar un archivo .scl en el temperamento personalizado",
+    "stackRatio": "Apilar una razón en el temperamento personalizado",
+    "newTemperament": "Crear un temperamento nuevo",
+    "renameTemperament": "Renombrar un temperamento",
+    "applyPreview": "Aplicar los cambios escuchados antes"
   },
-  "loadScala": "Cargar un archivo .scl",
   "saveScala": "Guardar como archivo .scl",
   "equalDivision": "Divisiones iguales",
   "fromStep": "Del paso",
@@ -67,6 +70,39 @@
     "wrongCount": "Ese archivo .scl dice que tiene {expected} alturas, pero tiene {found}.",
     "badPitch": "Ese archivo .scl tiene una línea que no es una altura: «{line}». Una altura es cents como 701.955, o una razón como 3/2.",
     "notRising": "Cada altura de ese archivo .scl debe ser más aguda que la anterior.",
-    "unreadable": "No se pudo leer ese archivo."
+    "unreadable": "No se pudo leer ese archivo.",
+    "badJson": "No se puede leer ese archivo .json: necesita un número de tonos y sus razones, de 1 hasta la octava.",
+    "wrongType": "Elige un archivo .scl o .json."
+  },
+  "toolDescription": "Cambia cómo se afinan las notas",
+  "more": "Más acciones",
+  "customHeading": "Cambiar el temperamento personalizado",
+  "status": "{temperament}: {count} pasos desde {base}, {hertz} Hz",
+  "made": "Bloque de temperamento creado. Deshacer lo quita.",
+  "importFile": "Importar un archivo .scl o .json",
+  "saveJson": "Guardar como archivo .json",
+  "moveStep": "Cents del paso {number} en el círculo",
+  "stackRatio": "Razón repetida",
+  "ratio": "Razón",
+  "times": "Veces",
+  "stack": "Repetir",
+  "cancel": "Cancelar",
+  "temperamentName": "Nombre",
+  "nameRefused": "Ese nombre no se puede usar: elige uno que no esté vacío, que no esté usado y que no sea uno de los temperamentos incluidos.",
+  "namedHeading": "Cambiar {name}",
+  "newTemperament": {
+    "action": "Nuevo temperamento…",
+    "title": "Nuevo temperamento",
+    "confirm": "Crear"
+  },
+  "renameTemperament": {
+    "action": "Renombrar…",
+    "title": "Renombrar temperamento",
+    "confirm": "Renombrar"
+  },
+  "preview": {
+    "switch": "Escuchar los cambios antes de aplicarlos",
+    "notApplied": "Aún no aplicado",
+    "apply": "Aplicar"
   }
 }

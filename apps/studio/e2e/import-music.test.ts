@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset, workspaceBlocks } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { workspaceBlocks } from './workspace-page';
+import { chooseFromDropdown } from './dropdown-page';
 import { showTool } from './tool-page';
 
 // An ABC tune book of two tunes; the second has two voices, so it makes two Start stacks.
@@ -37,7 +39,7 @@ const VIOLIN_SCORE = `<?xml version="1.0" encoding="UTF-8"?>
 async function openImportMusic(page: Page): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Studio');
-  return showTool(page, 'Import Music');
+  return showTool(page, 'Import music');
 }
 
 async function chooseFile(tool: Locator, name: string, text: string): Promise<void> {
@@ -45,14 +47,14 @@ async function chooseFile(tool: Locator, name: string, text: string): Promise<vo
   await tool.getByLabel('Choose a music file').setInputFiles(file);
 }
 
-test('Import Music reads an ABC tune book: choose a tune, then add its parts as Start stacks', async ({
+test('Import music reads an ABC tune book: choose a tune, then add its parts as Start stacks', async ({
   page,
 }) => {
   const tool = await openImportMusic(page);
   const blocksBefore = await workspaceBlocks(page).count();
 
   await chooseFile(tool, 'tunes.abc', TUNE_BOOK);
-  await tool.getByRole('combobox', { name: 'Tune' }).selectOption({ label: 'Reel' });
+  await chooseFromDropdown(tool, 'Tune', 'Reel');
   await expect(tool.getByRole('row', { name: /Fiddle/ })).toBeVisible();
   await tool.getByRole('button', { name: 'Add to project' }).click();
 
@@ -62,7 +64,7 @@ test('Import Music reads an ABC tune book: choose a tune, then add its parts as 
   await expect(workspaceBlocks(page)).not.toHaveCount(blocksBefore);
 });
 
-test('Import Music reads a MusicXML score and lists its part with its instrument', async ({
+test('Import music reads a MusicXML score and lists its part with its instrument', async ({
   page,
 }) => {
   const tool = await openImportMusic(page);

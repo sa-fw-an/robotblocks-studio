@@ -47,3 +47,17 @@ test("a plugin's api.files.openProject reaches the window's way of opening files
 
   expect(opened).toEqual(['Rain']);
 });
+
+test("a plugin's api.files.openProject asked before the window draws waits for the window's opener", async () => {
+  const base = await startSea();
+  const opened: string[] = [];
+
+  const opening = base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
+  base.setProjectOpener((file) => {
+    opened.push(file.title);
+    return Promise.resolve(true);
+  });
+
+  expect(await opening).toBe(true);
+  expect(opened).toEqual(['Rain']);
+});

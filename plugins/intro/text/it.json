@@ -1,0 +1,29 @@
+{
+  "title": "Intro",
+  "description": "Un breve film che parte la prima volta che apri l’app: un mondo silenzioso si sveglia mentre i blocchi si incastrano.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Incastra. Suona. Crea.",
+  "chapterLine": "Capitolo 1 · Crea qualcosa",
+  "captions": {
+    "quiet": "C’era una volta un mondo silenzioso.",
+    "firstBlock": "Poi qualcuno incastrò il primo blocco.",
+    "townWakes": "Ogni blocco fece un suono, e la città si svegliò.",
+    "turtleDraws": "La tartaruga si svegliò e cominciò a disegnare.",
+    "yourTurn": "Ora tocca a te."
+  },
+  "blocks": {
+    "start": "inizio",
+    "noteC": "nota Do",
+    "noteE": "nota Mi",
+    "drum": "batteria",
+    "noteG": "nota Sol",
+    "penDown": "scendere penna"
+  },
+  "soundOff": "Audio spento",
+  "soundOn": "Audio acceso",
+  "continue": "Continua"
+}

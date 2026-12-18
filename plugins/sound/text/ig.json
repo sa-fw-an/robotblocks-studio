@@ -1,7 +1,25 @@
 {
+  "title": "Ụda",
+  "description": "Ngwa egwu na synth, a na-akpọ n'oge ziri ezi, na-eso mmemme.",
+  "hint": "Ụda",
+  "hints": {
+    "loading": "Na-ebubata ụda…",
+    "tapToTurnOn": "Pịa ka ịgbanye ụda",
+    "pausedByDevice": "Akwụsịtụrụ ụda. Pịa ka ịgbanyeghachi ya."
+  },
   "picker": {
-    "label": "Ngwa",
-    "instruments": "Ngwa"
+    "label": "Ngwa egwu",
+    "families": "Ụdị ngwa egwu",
+    "instruments": "Ngwa egwu"
+  },
+  "families": {
+    "keys": "igodo",
+    "bowed": "eriri a na-eji ụta akpọ",
+    "plucked": "eriri a na-akwọ aka",
+    "wind": "ikuku",
+    "percussion": "ihe a na-akụ akụ",
+    "electronic": "eletrọnịkị",
+    "more": "ndị ọzọ"
   },
   "instruments": {
     "electronic-synth": "electronic synth",
@@ -11,9 +29,9 @@
     "violin": "violin",
     "viola": "viola",
     "cello": "cello",
-    "double-bass": "bass abụọ",
-    "guitar": "ụbọ akwara",
-    "acoustic-guitar": "egwu egwu",
+    "double-bass": "double bass",
+    "guitar": "gita",
+    "acoustic-guitar": "gita acoustic",
     "electric-guitar": "gita eletrik",
     "bass": "bass",
     "banjo": "banjo",
@@ -24,8 +42,8 @@
     "flute": "ọjà",
     "clarinet": "clarinet",
     "saxophone": "saxophone",
-    "oboe": "obo",
-    "bassoon": "na bass",
+    "oboe": "oboe",
+    "bassoon": "bassoon",
     "trumpet": "opi",
     "trombone": "trombone",
     "tuba": "tuba",
@@ -33,7 +51,7 @@
     "vibraphone": "vibraphone",
     "sine": "sine",
     "square": "square",
-    "triangle": "triangul",
+    "triangle": "triangle",
     "sawtooth": "sawtooth",
     "am": "AM synth",
     "fm": "FM synth",

@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Sunucu denetimi",
+  "description": "Ortak sunucuya ne sunduğunu sorar; böylece ona ihtiyaç duyan eklentiler kapanır ve nedenini söyler.",
+  "whyOff": {
+    "noAddress": "Hiç sunucu ayarlanmamış. Adresini Ayarlar'da, Genel bölümüne yaz.",
+    "noAnswer": "Sunucu yanıt vermiyor. Çalıştığını ve Ayarlar'daki adresinin doğru olduğunu kontrol et.",
+    "featureOff": "Sunucu yanıt veriyor ama bu bölümü kurulmamış."
+  }
+}

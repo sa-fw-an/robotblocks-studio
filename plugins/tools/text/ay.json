@@ -1,0 +1,16 @@
+{
+  "title": "Herramientanaka",
+  "description": "Herramienta bloquenaka paleta, kawkhantix sapa herramienta pluginax herramientap jist’aña bloquep uchi, ukhamarak herramientanak listan tamanakapa.",
+  "palettes": {
+    "tools": "Herramienta bloquenaka"
+  },
+  "groups": {
+    "make": "Música luraña",
+    "pitch": "Tono ukat escalanaka",
+    "time": "Pacha",
+    "sound": "Sonido",
+    "check": "Uñjaña ukat uñakipaña",
+    "bring": "Kunanak apaniña",
+    "project": "Proyecto"
+  }
+}

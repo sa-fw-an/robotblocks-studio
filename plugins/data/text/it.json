@@ -1,98 +1,120 @@
 {
+  "title": "Dati",
+  "description": "Un mucchio di valori per ogni pila, e dizionari di valori con un nome.",
   "palettes": {
     "heap": "Mucchio",
     "dictionary": "Dizionario"
   },
+  "errors": {
+    "notAHeap": "Questo non è un mucchio. Un mucchio è una lista tra parentesi quadre, come [1, 2, 3].",
+    "notADictionary": "Questo non è un dizionario. Un dizionario sta tra parentesi graffe, come {\"key\": 0}.",
+    "reservedName": "'{key}' non si può usare come nome qui. Scegline un altro.",
+    "missingFile": "Scegli un file di dati aggiunto al progetto. Se è già scelto, questo browser non ce l'ha: aggiungilo di nuovo.",
+    "otherSite": "Si possono usare solo indirizzi del sito di questa app o del suo server. Prova un indirizzo come /heap.json.",
+    "pageUnread": "Non è stato possibile caricare il mucchio da questo indirizzo. Controlla che la pagina esista e risponda.",
+    "pageUnsent": "Non è stato possibile inviare il mucchio a questo indirizzo. Controlla che la pagina esista e risponda."
+  },
   "push": {
-    "label": "spingire",
-    "slots": {
-      "value": "valore"
-    }
+    "label": "metti nel mucchio",
+    "slots": { "value": "valore" },
+    "help": "Mette un valore in cima al mucchio."
   },
   "pop": {
-    "label": "pop"
+    "label": "togli dal mucchio",
+    "help": "Toglie il valore in cima al mucchio e lo restituisce. Un mucchio vuoto dà 0."
   },
   "index": {
-    "label": "mucchio di indici",
-    "slots": {
-      "index": "indice"
-    }
+    "label": "elemento del mucchio",
+    "slots": { "index": "indice" },
+    "help": "Restituisce il valore in questa posizione del mucchio, contando da 1. -1 è l'ultimo valore."
   },
   "set-entry": {
-    "slots": {
-      "index": "indice",
-      "value": "valore"
-    }
+    "label": "imposta elemento del mucchio",
+    "slots": { "index": "indice", "value": "valore" },
+    "help": "Mette un valore in questa posizione del mucchio, contando da 1."
   },
   "length": {
-    "label": "lunghezza dell'heap"
+    "label": "lunghezza del mucchio",
+    "help": "Restituisce quanti valori ci sono nel mucchio."
   },
   "is-empty": {
-    "label": "mucchio vuoto?"
+    "label": "mucchio vuoto?",
+    "help": "Sì se nel mucchio non ci sono valori."
   },
   "empty": {
-    "label": "vuotare pila"
+    "label": "svuota mucchio",
+    "help": "Toglie tutti i valori dal mucchio."
   },
   "reverse": {
-    "label": "mucchio inverso"
+    "label": "capovolgi mucchio",
+    "help": "Capovolge il mucchio: il valore in cima va in fondo."
   },
   "heap": {
-    "label": "mucchio"
+    "label": "mucchio",
+    "help": "Restituisce tutto il mucchio come testo, come [1, 2, 3]."
   },
   "show-heap": {
-    "label": "mostrare pila"
+    "label": "mostra mucchio",
+    "help": "Stampa tutto il mucchio, come [1, 2, 3]."
   },
   "save-heap": {
-    "label": "Salvare pila",
-    "slots": {
-      "file": "file"
-    }
+    "label": "salva mucchio",
+    "slots": { "file": "file" },
+    "help": "Salva il mucchio in un file sul tuo computer."
   },
   "set-heap": {
-    "label": "impostare l'heap",
-    "slots": {
-      "heap": "mucchio"
-    }
+    "label": "imposta mucchio",
+    "slots": { "heap": "mucchio" },
+    "help": "Riempie il mucchio da una lista tra parentesi quadre, come [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "carica mucchio",
+    "slots": { "file": "file" },
+    "help": "Riempie il mucchio da un file di dati aggiunto al progetto, che contiene una lista come [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "carica mucchio dal web",
+    "slots": { "address": "indirizzo" },
+    "help": "Riempie il mucchio da un indirizzo web del sito di questa app o del suo server, che risponde con una lista come [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "salva mucchio sul web",
+    "slots": { "address": "indirizzo" },
+    "help": "Invia il mucchio, come lista tipo [1, 2, 3], a un indirizzo web del sito di questa app o del suo server."
   },
   "set": {
-    "label": "impostare il valore",
-    "slots": {
-      "name": "nome",
-      "key": "chiave",
-      "value": "valore"
-    }
+    "label": "imposta valore",
+    "slots": { "name": "nome", "key": "chiave", "value": "valore" },
+    "help": "Tiene un valore sotto questa chiave nel dizionario con questo nome."
   },
   "get": {
-    "label": "ottenere valore",
-    "slots": {
-      "name": "nome",
-      "key": "chiave"
-    }
+    "label": "prendi valore",
+    "slots": { "name": "nome", "key": "chiave" },
+    "help": "Restituisce il valore sotto questa chiave nel dizionario con questo nome, oppure 0 se non c'è."
   },
   "dictionary": {
     "label": "dizionario",
-    "slots": {
-      "name": "nome"
-    }
+    "slots": { "name": "nome" },
+    "help": "Restituisce tutto il dizionario come testo, come {\"key\": 0}."
   },
   "show-dictionary": {
     "label": "mostra dizionario",
-    "slots": {
-      "name": "nome"
-    }
+    "slots": { "name": "nome" },
+    "help": "Stampa tutto il dizionario, come {\"key\": 0}."
   },
   "save-dictionary": {
     "label": "salva dizionario",
-    "slots": {
-      "name": "nome",
-      "file": "file"
-    }
+    "slots": { "name": "nome", "file": "file" },
+    "help": "Salva il dizionario in un file sul tuo computer."
   },
   "set-dictionary": {
     "label": "imposta dizionario",
-    "slots": {
-      "name": "nome",
-      "dictionary": "dizionario"
-    }
+    "slots": { "name": "nome", "dictionary": "dizionario" },
+    "help": "Riempie il dizionario da un testo tra parentesi graffe, come {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "carica dizionario",
+    "slots": { "name": "nome", "file": "file" },
+    "help": "Riempie il dizionario da un file di dati aggiunto al progetto, che contiene un testo come {\"key\": 0}."
   }
 }

@@ -1,6 +1,5 @@
 import { definePlugin } from '@rbs/plugin-api';
 import temperamentBlock from './blocks/temperament';
-import { countProjectChange } from './project-changes';
 import { TemperamentView } from './temperament-view';
 
 export default definePlugin({
@@ -21,13 +20,13 @@ export default definePlugin({
     {
       name: 'tuning',
       title: 'temperament.title',
+      description: 'temperament.toolDescription',
+      group: 'tools.pitch',
+      color: 'music.tone',
       icon: 'dial',
       view: TemperamentView,
       minWidth: 320,
       minHeight: 420,
     },
   ],
-  start(api) {
-    api.messages.on('program.changed', countProjectChange);
-  },
 });

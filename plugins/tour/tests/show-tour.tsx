@@ -47,18 +47,14 @@ export function TourPiece({ api }: PieceProps) {
   );
 }
 
-/** Starts the tour plugin with user settings kept in `userValues`, and shows its toolbar button. */
-export async function showTourButton(userValues: Record<string, PlainValue> = {}) {
+/** Starts the tour plugin and shows its toolbar button. */
+export async function showTourButton() {
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
     base: {
       ...makeBaseStandIns(),
       findText: findEnglish,
-      readSetting: (fullName, setting) => userValues[fullName] ?? setting.default,
-      changeUserSetting: (fullName, value) => {
-        userValues[fullName] = value;
-      },
     },
     reportError: (error) => {
       throw error;
@@ -73,6 +69,14 @@ export async function answerWelcome(kernel: Awaited<ReturnType<typeof showTourBu
   // Messages arrive a moment after they are sent.
   await act(async () => {
     kernel.messages.send('app.welcomed', {});
+    await Promise.resolve();
+  });
+}
+
+/** Sends the base's `app.homeClosed`, as the window does when Home closes. */
+export async function closeHome(kernel: Awaited<ReturnType<typeof showTourButton>>) {
+  await act(async () => {
+    kernel.messages.send('app.homeClosed', {});
     await Promise.resolve();
   });
 }

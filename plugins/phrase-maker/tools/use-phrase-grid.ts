@@ -13,7 +13,7 @@ import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
 import { gridToSave, restoreGrid } from '../saved-grid';
-import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
+import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
@@ -63,8 +63,7 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
-  api.program.apply(makeSaveStep(project, spelled, actionWord, placeBeside(project, openedFrom)));
-  api.announce('tool.saved');
+  api.program.apply(makeSaveStep(project, spelled, actionWord, openedFrom));
 }
 
 // Adding, changing, removing or sorting rows also changes the tool block's mouth.
@@ -157,12 +156,16 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     playIfMarked({ voice, tempo }, next, column, row);
     change(next);
   };
+  // The status line says the action is made until the grid changes.
+  const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);
   const save = () => {
     saveGrid(api, grid, toolWindow.openedFrom);
     toolWindow.setUnsavedWork(false);
+    setMadeFrom(grid);
   };
   const exportPage = () => {
     exportGrid(api, grid, pitchWords);
   };
-  return { ...state, optional, preview, music, pitchWords, toggle, save, exportPage };
+  const isMade = madeFrom === grid;
+  return { ...state, optional, preview, music, pitchWords, toggle, save, isMade, exportPage };
 }

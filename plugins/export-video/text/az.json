@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Video ixracı",
+  "description": "Səhnənin videosunu səsi ilə birlikdə, Səsləndir göstərdiyi kimi MP4 faylı kimi saxlayır. Video çalınmasından daha tez hazırlanır.",
+  "label": "Səhnənin videosu, bloklardan hazırlanır (MP4)",
+  "cannotEncode": "Bu brauzer video yarada bilmir.",
+  "record": {
+    "label": "Canlı video yaz",
+    "stop": "Yazmanı dayandır",
+    "recording": "Yazılır",
+    "started": "Yazma başladı. Bitirmək üçün Dayandır düyməsini bas.",
+    "saved": "Yazma dayandı. Fayl saxlanıldı.",
+    "empty": "Yazı boşdur, ona görə heç bir fayl saxlanılmadı.",
+    "failed": "Yazma başlamadı.",
+    "fileName": "Yazı"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Videoya yazılsın",
+      "window": "Bütün pəncərə, səslə",
+      "stage": "Yalnız səhnə, səslə"
+    }
+  }
+}

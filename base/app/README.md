@@ -12,7 +12,7 @@ It may import every layer below it.
 | `src/editor/` | the block editor: workspace, palettes, drag and drop, selection, trash, and the block and workspace menus (with the items plugins add to a block's menu) |
 | `src/pickers/` | the base's slot pickers: number pad, fraction wheel, lists, names and files |
 | `src/tools/` | tool windows that plugins open |
-| `src/plugins-screen/` | the Plugins and presets screen, and the first-run welcome |
+| `src/plugins-screen/` | Settings' Plugins page, and the first-run welcome |
 | `src/themes/` | the light, dark and high-contrast themes; the only place for colour values |
 | `src/storage/` | saving projects and settings in the browser |
 | `src/access/` | screen-reader announcements, and moving through blocks with the keyboard |

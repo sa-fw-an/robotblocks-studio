@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, openFile, workspace } from './app-page';
+import { openApp } from './app-page';
+import { openFile } from './open-project-page';
+import { workspace } from './workspace-page';
 
 /** What the page heard: each oscillator start's audio time, and the audio time of each line painted. */
 export type Recording = { noteStarts: number[]; paints: number[] };

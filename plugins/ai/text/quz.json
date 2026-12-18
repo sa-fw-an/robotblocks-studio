@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Tapuy",
+  "description": "Proyectoykimanta huk IAta tapuy: programayki pantaptin yanapa yuyay, pisi simikunamanta ruwasqa taki, utaq ruwasqaykimanta rimanakuy. Rakinakusqa servidorta munan, IA rakinwan allichasqata.",
+  "tools": {
+    "ask": "Tapuy",
+    "askLine": "Kay proyectomanta kutichiykuna"
+  },
+  "modes": {
+    "label": "Tapuy ima ruwan",
+    "helper": "Yanapaq",
+    "tune": "Taki ruwaq",
+    "reflection": "Yuyaymanay"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Huk yanapa yuyayta quway",
+      "explain": "Proyectoyta sut’ichay",
+      "fix": "Allichay"
+    },
+    "tune": {
+      "happy": "Kusisqa takita ruway"
+    }
+  },
+  "debugger": {
+    "label": "IA pantay maskaq",
+    "help": "Ñit’iy Tapuyta Yanapaq hina kichanapaq: programaykimanta rimay, pantaptin yanapa yuyayta hap’iy, utaq hunt’a proyectota ruwananta utaq t’ikrananta mañakuy."
+  },
+  "tune-maker": {
+    "label": "IA taki ruwaq",
+    "help": "Ñit’iy Tapuyta Taki ruwaq hina kichanapaq: munasqayki takimanta rimay, pisi simikunawan t’ikray, bloquekuna hinataq yapay."
+  },
+  "reflection": {
+    "label": "IA yuyaymanay",
+    "help": "Ñit’iy Tapuyta Yuyaymanaypaq kichanapaq: huk proyectota ruwaspa, huk yachachiqwan chaymanta rimay, chaymanta yachasqaykipa pisichasqanta hap’iy."
+  },
+  "debug": {
+    "question": "Huk tapuyta ruway, utaq ima ruwanapaq utaq t’ikranapaq kasqanta niy",
+    "example": "Imanaqtintaq takiyqa mana waqanchu?",
+    "log": "Yanapaqwan rimasqayki",
+    "intro": "Proyectoykimanta tapukuy, otaq imata ruranayta otaq tikranayta niway.",
+    "made": "Kaypi huk programa.",
+    "codeLabel": "Programa codigo hina",
+    "showCode": "Codigota rikuchiy",
+    "cantRead": "Appqa manaraq kay programata ñawinchayta atinchu: {problem} Allichanaypaq niway.",
+    "playing": "Programaqa proyectoykipiñam, waqachkantaq. Huk paskaylla kutichin.",
+    "notPlaying": "Programaqa proyectoykipiñam, ichaqa Waqachiyta ñit’ispa mana imapas qallarinchu. Huk paskaylla kutichin.",
+    "makeChange": "Kay t’ikrayta ruway",
+    "makeChangeWords": "Arí, ama hina kaspa, chay t’ikrayta proyectoypi ruway."
+  },
+  "tune": {
+    "wish": "Ima takitataq ruwasaq?",
+    "example": "C nisqapi kusisqa taki",
+    "made": "Kaypi takiyki.",
+    "abc": "Taki ABC qillqaypi",
+    "added": "Takiqa Qallariy tawqakuna hina yapasqañam. Huk paskaylla kutichin.",
+    "noReader": "Takiqa mana ñawinchakuyta atinchu: ABC archivokuna yapanaqa wañuchisqa.",
+    "noNotes": "Takipiqa mana yapanapaq notakuna kanchu. Huktawan ruwayta pruebay.",
+    "log": "Taki ruwaqwan rimasqayki",
+    "intro": "Ima takitachus munanki niway, bloquekunawan ruraykusaq.",
+    "showAbc": "ABCta rikuchiy",
+    "play": "Takita waqachiy",
+    "stop": "Sayachiy"
+  },
+  "reflect": {
+    "intro": "Rurasqaykimanta rimay, chaymanta yachasqaykita huñuy.",
+    "start": "Rimayta qallariy",
+    "talk": "Yachachiqwan rimasqayki",
+    "mentor": "Yachachiq",
+    "answer": "Kutichiyniyki",
+    "sumUp": "Kunan pisichay",
+    "summary": "Pisichasqa",
+    "mentors": {
+      "guide": "Pusaq",
+      "music": "taki",
+      "code": "Codigo"
+    },
+    "floor": {
+      "0": "¿Proyectoykimanta ima partetataq aswanta munakunki?",
+      "1": "¿Aswan pachayuq kawaq chayqa, imatataq t’ikrawaq?",
+      "2": "¿Imatataq ñawpaqta pruebarqanki?"
+    },
+    "closing": "Añaychay llamk’asqaykimanta rimasqaykirayku.",
+    "closingNext": "Añaychay llamk’asqaykimanta rimasqaykirayku. Hamuq kutipi ruwayta munanki: {nextStep}"
+  },
+  "status": {
+    "checking": "Servidorta qhawachkan…",
+    "asking": "Yuyaymanachkan…",
+    "stillWorking": "Llamk'achkanin. Hatun kutichiyqa wakin minutokunata unanmanmi."
+  },
+  "problems": {
+    "noAnswer": "Servidorqa mana kutichirqanchu. Purichkanchus chayta qhaway, chaymanta kaqmanta ruwariy.",
+    "tooMany": "Ancha achka tapuykuna karqan. Huk minutota suyay, chaymanta kaqmanta tapuy.",
+    "badRequest": "Tapuyqa ancha suni utaq ch’usaq karqan. Aswan pisillata ruway, kaqmanta pruebaytaq.",
+    "badKey": "IAqa mana allin allichasqachu: servidorpa kichanan pantasqa. Servidorta purichiq runata tapuy.",
+    "modelNotFound": "IAqa mana allin allichasqachu: servidorqa mana kaq modelotam sutichan. Servidorta purichiq runata tapuy.",
+    "providerBusy": "IAqa kunan ancha llamk’ayniyuq. Huk minutota suyay, chaymanta kaqmanta tapuy.",
+    "refused": "IAqa mana tapuyta chaskirqanchu. Huk simikunawan tapuyta pruebay.",
+    "providerDown": "IAqa kunan mana kutichinchu. Qhipaman kaqmanta pruebay.",
+    "badAnswer": "IApa kutichisqanqa mana ñawinchakuyta atirqanchu. Kaqmanta pruebay.",
+    "tooLong": "IAqa kutichiyninta manaraq tukuchkaspa k’itinta tukurqan. Servidorta purichiq runata niy mana ñawpaqta yuyaymanaq modelota akllananpaq, utaq AI_REASONING_EFFORT nisqata churananpaq.",
+    "noCredit": "IA cuentaqa creditonta tukurqanmi, chaymi kaqmanta pruebayqa mana yanapanqachu. Servidorta purichiq runata niy IA cuentata qhawananpaq.",
+    "tooManyToday": "Kunan p’unchaw ancha achkatam tapurqanki. Paqarin kutimuy aswan tapunaykipaq.",
+    "allUsedToday": "Tapuyqa kunan p’unchaw llapapaq atisqanta kutichinña. Paqarin wakmanta pruebay."
+  },
+  "chat": {
+    "newChat": "Musuq rimanakuy",
+    "send": "Apachiy",
+    "you": "Qam",
+    "ai": "IA",
+    "put": "Proyectoyman churay",
+    "starters": "Utqaylla qallarinakuna",
+    "note": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
+    "save": "Rimanakuyta waqaychay",
+    "showBlocks": "Kay bloquekunata llamkana pampapi rikuchiy",
+    "learnMore": "Aswanta yachay"
+  },
+  "put": {
+    "where": "Maymantaq rinan?",
+    "replace": "Tawqayta rantinchay",
+    "add": "Musuq tawqa hina yapay",
+    "cancel": "Cancelar",
+    "done": "Proyectoykipiñam. Paskayqa kutichinmi."
+  }
+}

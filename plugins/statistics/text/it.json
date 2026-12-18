@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Statistiche",
+  "description": "Un grafico dei blocchi che usa il tuo progetto, e numeri su cosa suona e disegna.",
+  "statistics": {
+    "label": "statistiche",
+    "help": "Clicca per aprire lo strumento Statistiche: un grafico dei blocchi che usa il tuo progetto, e numeri sulle note, i tamburi e i movimenti delle tartarughe che suona."
+  },
+  "refresh": "Aggiorna",
+  "counted": "Statistiche aggiornate.",
+  "uses": "Che cosa usa il tuo progetto",
+  "usesCaption": "Blocchi di ogni plugin",
+  "plugin": "Plugin",
+  "blocks": "Blocchi",
+  "noBlocks": "Ancora nessun blocco. Aggiungi qualche blocco per vederlo contato qui.",
+  "played": "Che cosa ha suonato",
+  "counting": "Sto suonando il progetto in silenzio per contare…",
+  "notes": "Note suonate:",
+  "noNotes": "Nessuna nota suonata",
+  "lowest": "Nota più bassa:",
+  "highest": "Nota più alta:",
+  "noteNames": "Nomi delle note usati:",
+  "listSeparator": ", ",
+  "triplets": "Note in terzine:",
+  "quintuplets": "Note in quintine:",
+  "drumHits": "Colpi di tamburo:",
+  "noDrums": "Nessun colpo di tamburo",
+  "moved": "Tartarughe che si sono mosse:",
+  "drew": "Tartarughe che hanno disegnato:",
+  "steps": "Passi: {steps}",
+  "noMoves": "Nessun movimento delle tartarughe",
+  "runLength": "Durata dell'esecuzione:",
+  "seconds": "Secondi: {seconds}",
+  "endedWithError": "Un blocco ha avuto un errore, quindi qui potrebbe mancare una parte di quello che suona il progetto.",
+  "endedAtTimeLimit": "Il progetto suona per più di {seconds} secondi, quindi viene contato solo l'inizio.",
+  "endedAtBlockLimit": "Il progetto esegue troppi blocchi per finire, quindi viene contato solo l'inizio.",
+  "toolLine": "Che cosa usa e suona il tuo progetto",
+  "total": "Blocchi nel progetto: {count}",
+  "rubric": {
+    "title": "Abilità usate",
+    "caption": "Quanti tipi di blocco da ogni area",
+    "areas": {
+      "rhythm": "Ritmo",
+      "pitch": "Altezza",
+      "tone": "Tono",
+      "mouse": "Topo",
+      "pen": "Penna",
+      "number": "Numero",
+      "flow": "Flusso",
+      "action": "Azione",
+      "sensors": "Sensori",
+      "media": "Media",
+      "mice": "Topi"
+    }
+  }
+}

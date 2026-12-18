@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Musiqi idxalı",
+  "description": "MIDI, ABC və ya MusicXML kimi musiqi faylını eyni musiqini çalan bloklara çevir.",
+  "import-music": {
+    "label": "musiqi idxal et",
+    "help": "Musiqi idxalını açmaq üçün kliklə. Musiqi faylı seç: onun hər hissəsi Başla dəstəsinə çevrilir və hamısı birlikdə səslənir."
+  },
+  "chooseFile": "Musiqi faylı seç",
+  "addParts": "Layihəyə əlavə et",
+  "noFile": "Musiqi faylı seç ({types}). Mahnının hər hissəsi öz Başla dəstəsinə çevrilir və hamısı birlikdə səslənir.",
+  "fileRead": "Fayl oxundu. Əlavə ediləcək hissələri seç.",
+  "added": "Hissələr Başla dəstələri kimi əlavə olundu. Bir dəfə geri almaq hamısını geri qaytarır.",
+  "unknownType": "Musiqi idxalı bu növ faylı oxuya bilmir.",
+  "notReadable": "Bu faylı oxumaq olmadı.",
+  "noNotes": "Bu mahnıda nota yoxdur.",
+  "manyBlocks": "Seçilmiş hissələr {count} blok yaradır, bu {limit} sayından çoxdur. Bu qədər böyük layihə yavaş ola bilər, ona görə daha az hissə əlavə etmək istəyə bilərsən.",
+  "howItReads": "MIDI notaları ən yaxın 1/16 notaya və ya üçlü bölgüyə keçir. Hər notanın nə qədər gur olduğu, forşlaqlar və başqa bəzəklər kənarda qalır.",
+  "tune": "Melodiya",
+  "tuneNumber": "Melodiya {number}",
+  "parts": "Hissələr",
+  "add": "Əlavə et",
+  "part": "Hissə",
+  "instrument": "Musiqi aləti",
+  "notes": "Notalar",
+  "blocks": "Bloklar",
+  "drums": "Təbillər",
+  "partNumber": "Hissə {number}",
+  "steps": {
+    "import": "Musiqi faylı idxal et"
+  },
+  "toolLine": "MIDI, ABC və ya MusicXML faylını bloka çevir",
+  "dropHere": "Musiqi faylını bura burax",
+  "dropTypes": "{types}, və ya seçmək üçün bas"
+}

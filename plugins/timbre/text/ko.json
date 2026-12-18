@@ -1,48 +1,130 @@
 {
+  "title": "음색",
+  "description": "신디사이저, 엔벨로프, 필터로 나만의 악기를 만들고 악기 정하기로 연주해요.",
   "timbre": {
     "label": "음색",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "누르면 음색 도구가 열려요. 안에 있는 블록이 이 이름의 악기를 만들어서 악기 정하기에 쓸 수 있어요."
   },
   "oscillator": {
+    "label": "오실레이터",
     "slots": {
       "type": "유형",
-      "partials": "부분"
+      "partials": "부분음"
+    },
+    "help": "음색 블록 안에서: 이 파형과 그 첫 부분음으로 만든 간단한 신디사이저 악기가 돼요.",
+    "options": {
+      "sine": "사인파",
+      "square": "사각파",
+      "triangle": "삼각파",
+      "sawtooth": "톱니파"
     }
   },
   "am-synth": {
     "label": "AM 신디사이저",
     "slots": {
-      "harmonicity": "조화"
-    }
+      "harmonicity": "조화도"
+    },
+    "help": "음색 블록 안에서: 한 파형이 다른 파형의 크기를 바꾸는 진폭 변조 악기가 돼요."
   },
   "fm-synth": {
     "label": "FM 신디사이저",
     "slots": {
       "modulation": "변조 지수"
-    }
+    },
+    "help": "음색 블록 안에서: 한 파형이 다른 파형의 음높이를 바꾸는 주파수 변조 악기가 돼요."
   },
   "duo-synth": {
     "label": "듀오 신디사이저",
     "slots": {
-      "rate": "비브라토 비율",
-      "intensity": "비브라토 강도"
-    }
+      "rate": "비브라토 빠르기",
+      "intensity": "비브라토 세기"
+    },
+    "help": "음색 블록 안에서: 이 비브라토가 들어간 두 목소리가 함께 나는 악기가 돼요."
   },
   "envelope": {
+    "label": "엔벨로프",
     "slots": {
-      "attack": "공격",
-      "decay": "부식",
-      "sustain": "지속시키다",
-      "release": "풀어 주다"
-    }
+      "attack": "어택",
+      "decay": "디케이",
+      "sustain": "서스테인",
+      "release": "릴리스"
+    },
+    "help": "음색 블록 안에서: 각 음이 커지고, 지속 크기로 줄고, 사라지는 모양을 0부터 100까지로 정해요."
   },
   "filter": {
+    "label": "필터",
     "slots": {
       "type": "유형",
       "rolloff": "롤오프",
-      "frequency": "빈도"
+      "frequency": "주파수"
+    },
+    "help": "음색 블록 안에서: 각 음이 이 필터를 지나면서 소리의 일부가 깎여요.",
+    "options": {
+      "highpass": "하이패스",
+      "lowpass": "로우패스",
+      "bandpass": "밴드패스",
+      "highshelf": "하이셸프",
+      "lowshelf": "로우셸프",
+      "notch": "노치",
+      "allpass": "올패스",
+      "peaking": "피킹"
     }
+  },
+  "partial": {
+    "label": "부분음",
+    "slots": {
+      "weight": "세기"
+    },
+    "help": "음색 블록 안에서: 다음 배음이 얼마나 큰지 0부터 1까지로 정해요. 첫 번째 부분음은 음 자체예요."
+  },
+  "tool": {
+    "title": "음색",
+    "line": "나만의 악기 소리를 다듬어요",
+    "useIt": "악기 정하기 {name}(으)로 연주해 보세요.",
+    "play": "재생",
+    "synth": "신디사이저",
+    "kinds": {
+      "oscillator": "오실레이터",
+      "am": "AM 신디사이저",
+      "fm": "FM 신디사이저",
+      "duo": "듀오 신디사이저"
+    },
+    "envelope": "엔벨로프",
+    "effects": "효과",
+    "pickEffect": "효과를 고르면 음색에 더해져요.",
+    "effectKinds": {
+      "tremolo": "트레몰로",
+      "vibrato": "비브라토",
+      "chorus": "코러스",
+      "phaser": "페이저",
+      "distortion": "디스토션"
+    },
+    "effectSettings": {
+      "rate": "빠르기",
+      "depth": "깊이",
+      "intensity": "세기",
+      "delay": "지연 (ms)",
+      "octaves": "옥타브 수",
+      "base": "기준 주파수",
+      "amount": "디스토션 양"
+    },
+    "filters": "필터",
+    "addFilter": "필터 추가",
+    "partials": "부분음",
+    "addPartial": "부분음 추가",
+    "remove": "빼기",
+    "noTimbre": "이 프로젝트에는 아직 음색 블록이 없어요.",
+    "addTimbre": "음색 블록 추가",
+    "made": "음색 블록을 만들었어요. 실행 취소로 되돌릴 수 있어요."
+  },
+  "edits": {
+    "addTimbre": "음색 블록 추가",
+    "change": "음색 바꾸기",
+    "chooseSynth": "음색의 신디사이저 고르기",
+    "add": "음색에 추가",
+    "remove": "음색에서 빼기"
   }
 }

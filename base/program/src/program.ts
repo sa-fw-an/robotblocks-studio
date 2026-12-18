@@ -57,12 +57,15 @@ function sendChanged(state: ProgramState, step: EditStep, source: ChangeSource):
 // A running program's edits join its open group, so one undo takes them all back.
 function addToHistory(state: ProgramState, step: EditStep): void {
   const group = state.undoSteps.at(-1);
+  // The group is added to in place: copying it for each edit would get slower as the run goes on.
   if (step.source === 'run' && state.isRunGroupOpen && group !== undefined) {
-    const joined = { ...group, changes: [...group.changes, ...step.changes], focus: step.focus };
-    state.undoSteps = [...state.undoSteps.slice(0, -1), joined];
+    for (const change of step.changes) group.changes.push(change);
+    group.focus = step.focus;
     return;
   }
-  const kept = step.source === 'run' ? { ...step, label: RUN_GROUP_LABEL } : step;
+  // A run's group gets its own list of changes, so adding to it never changes the step it came from.
+  const kept =
+    step.source === 'run' ? { ...step, label: RUN_GROUP_LABEL, changes: [...step.changes] } : step;
   state.undoSteps = [...state.undoSteps, kept].slice(-HISTORY_LIMIT);
   // A user's edit closes the group; the program's next edit starts a new one.
   state.isRunGroupOpen = step.source === 'run';

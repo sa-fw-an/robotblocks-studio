@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ייצוא MusicXML",
+  "description": "שומר את המוזיקה שהפרויקט מנגן כ-MusicXML, שתוכנות כתיבת תווים כמו MuseScore פותחות כתווים.",
+  "label": "תווים ב-MusicXML",
+  "save-musicxml": {
+    "label": "שמור כ־MusicXML",
+    "slots": {
+      "file": "קובץ"
+    },
+    "help": "שומר כקובץ MusicXML את המוזיקה שההרצה הזו ניגנה עד עכשיו."
+  }
+}

@@ -1,30 +1,39 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
+import express from 'express';
+import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
 import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
-import { readJsonBody, writeJson } from './json.ts';
+import { fieldOf, NOT_FOUND, readJsonBody, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
 import { findHandler } from './routes.ts';
-import type { Feature, Handler, RouteRequest, Routes } from './routes.ts';
+import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './routes.ts';
+import { makeEventsRoute } from './routes/events.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
-const NOT_FOUND: Reply = { status: 404, body: { error: 'not-found' } };
 const BAD_JSON: Reply = { status: 400, body: { error: 'bad-json' } };
 const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
 const SERVER_ERROR: Reply = { status: 500, body: { error: 'server-error' } };
 
-/** The health route plus the routes of every feature whose variables are filled in. */
-function listRoutes(config: Config, features: readonly Feature[]): Routes {
+/** The routes and routers of every feature whose variables are filled in, plus the health route, and the names of those features. */
+function listFeatures(config: Config, features: readonly (Feature | RouterFeature)[]) {
   const routes: Record<string, Handler> = {};
+  const routers: { path: string; router: Router }[] = [];
   const featuresOn: string[] = [];
   for (const feature of features) {
-    const featureRoutes = feature.makeRoutes(config.environment);
-    if (featureRoutes === null) continue;
-    Object.assign(routes, featureRoutes);
+    if ('makeRouter' in feature) {
+      const router = feature.makeRouter(config.environment);
+      if (router === null) continue;
+      routers.push({ path: feature.path, router });
+    } else {
+      const featureRoutes = feature.makeRoutes(config.environment);
+      if (featureRoutes === null) continue;
+      Object.assign(routes, featureRoutes);
+    }
     featuresOn.push(feature.name);
   }
-  return { ...routes, ...makeHealthRoutes(featuresOn) };
+  return { routes: { ...routes, ...makeHealthRoutes(featuresOn) }, routers, featuresOn };
 }
 
 // The server is where a route's error ends: it answers 500 and writes the error for whoever runs it.
@@ -50,43 +59,21 @@ function callerAddressOf(request: IncomingMessage, trustsProxy: boolean): string
 
 async function answerRoute(
   request: IncomingMessage,
-  routes: Routes,
+  handler: Handler,
   trustsProxy: boolean,
 ): Promise<Reply> {
-  const url = new URL(request.url ?? '/', 'http://localhost');
-  const handler = findHandler(routes, request.method ?? 'GET', url.pathname);
-  if (handler === undefined) return NOT_FOUND;
   const body = await readJsonBody(request);
   if (body.kind === 'bad-json') return BAD_JSON;
   if (body.kind === 'too-big') return TOO_BIG;
   return runHandler(handler, {
-    url,
+    url: new URL(request.url ?? '/', 'http://localhost'),
     body: body.kind === 'json' ? body.value : undefined,
     callerAddress: callerAddressOf(request, trustsProxy),
   });
 }
 
-async function answer(
-  request: IncomingMessage,
-  response: ServerResponse,
-  config: Config,
-  routes: Routes,
-) {
-  const headers = corsHeaders(request.headers.origin, config.allowedOrigins);
-  // The browser asks first before some calls from another page: the CORS headers are the answer.
-  if (request.method === 'OPTIONS') {
-    response.writeHead(204, headers).end();
-    return;
-  }
-  const caller = {
-    method: request.method ?? 'GET',
-    contentType: request.headers['content-type'],
-    origin: request.headers.origin,
-  };
-  const reply = mayChange(caller, config.allowedOrigins)
-    ? await answerRoute(request, routes, config.trustsProxy)
-    : FORBIDDEN;
-  writeJson(response, reply, headers);
+function sendReply(request: IncomingMessage, response: ServerResponse, reply: Reply): void {
+  writeJson(response, reply, {});
   // The rest of a too-big body is never read: hang up once the answer is sent.
   if (reply === TOO_BIG) {
     response.on('finish', () => {
@@ -95,19 +82,82 @@ async function answer(
   }
 }
 
-// Any error on the way, like a caller hanging up mid-body, ends here so it can never stop the server.
-function answerAfterError(response: ServerResponse, error: unknown): void {
+// Every call gets the CORS headers. The browser asks first before some calls from another page: they are the answer.
+function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
+  return (request, response, next) => {
+    for (const [name, value] of Object.entries(
+      corsHeaders(request.headers.origin, allowedOrigins),
+    )) {
+      response.setHeader(name, value);
+    }
+    if (request.method === 'OPTIONS') {
+      response.status(204).end();
+      return;
+    }
+    const caller = {
+      method: request.method,
+      contentType: request.headers['content-type'],
+      origin: request.headers.origin,
+    };
+    if (mayChange(caller, allowedOrigins)) next();
+    else sendReply(request, response, FORBIDDEN);
+  };
+}
+
+/** Answers the routes of the features that give plain routes, like health and ai. Any other path goes on. */
+function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
+  return (request, response, next) => {
+    const path = new URL(request.originalUrl, 'http://localhost').pathname;
+    const handler = findHandler(routes, request.method, path);
+    if (handler === undefined) {
+      next();
+      return;
+    }
+    answerRoute(request, handler, trustsProxy).then((reply) => {
+      sendReply(request, response, reply);
+    }, next);
+  };
+}
+
+// Express's JSON reader marks a broken or too-big body with its status.
+function replyForError(error: unknown): Reply {
+  const status = fieldOf(error, 'status');
+  if (status === BAD_JSON.status) return BAD_JSON;
+  if (status === TOO_BIG.status) return TOO_BIG;
   process.stderr.write(`${String(error)}\n`);
-  if (response.headersSent || response.destroyed) return;
-  writeJson(response, SERVER_ERROR, {});
+  return SERVER_ERROR;
+}
+
+// Any error on the way, like a caller hanging up mid-body, ends here so it can never stop the server.
+function answerAfterError(
+  error: unknown,
+  request: Request,
+  response: Response,
+  next: NextFunction,
+) {
+  // Once an answer has started, only Express can end it: it closes the connection.
+  if (response.headersSent) {
+    next(error);
+    return;
+  }
+  if (response.destroyed) return;
+  sendReply(request, response, replyForError(error));
 }
 
 /** Makes the HTTP server with its routes. Call `listen` on it to start. */
-export function makeServer(config: Config, features: readonly Feature[]): Server {
-  const routes = listRoutes(config, features);
-  return createServer((request, response) => {
-    answer(request, response, config, routes).catch((error: unknown) => {
-      answerAfterError(response, error);
-    });
+export function makeServer(config: Config, features: readonly (Feature | RouterFeature)[]): Server {
+  const { routes, routers, featuresOn } = listFeatures(config, features);
+  const app = express();
+  app.disable('x-powered-by');
+  // Behind a trusted proxy, Express reads the caller's address the same way callerAddressOf does.
+  app.set('trust proxy', config.trustsProxy ? 1 : false);
+  app.use(checkCaller(config.allowedOrigins));
+  app.get('/events', makeEventsRoute(featuresOn));
+  app.use(answerOwnRoutes(routes, config.trustsProxy));
+  for (const { path, router } of routers) app.use(path, router);
+  app.use((request: Request, response: Response) => {
+    sendReply(request, response, NOT_FOUND);
   });
+  app.use(answerAfterError);
+  return createServer(app);
 }

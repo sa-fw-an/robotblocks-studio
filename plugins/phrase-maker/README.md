@@ -1,8 +1,8 @@
 # phrase-maker plugin
 
-The Phrase Maker tool. A grid of pitches, drums and turtle drawings (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
+The Phrase maker tool. A grid of pitches, drums and turtle drawings (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
 
-The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, set up by the blocks in its mouth:
+The `phrase-maker` block sits in the Tool blocks palette. Clicking it opens the grid, set up by the blocks in its mouth:
 
 - `music.pitch`, `music.hertz` and `drums.play-drum` each add a row;
 - the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row;
@@ -14,7 +14,11 @@ The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, 
 
 Plugged value blocks are skipped. Without rows or columns, the defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
 
-Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes under the last row of its kind, or else under the last pitch, or else at the top. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
+The palette also offers two ready Phrase makers (`templates.ts`): `c-major` and `g-major`, a tool block holding that scale's eight pitches, from the top note down, and a `music.rhythm` of eight 1/4 notes.
+
+The window follows the tool recipe. **Play** is the main action, first; it turns into Stop while the grid plays. **Save as action** follows it. The ⋯ menu holds Sort, Clear, Show lyrics or Hide lyrics, and Export. The grid fills the window: its note columns widen to fill its width, keeping their lengths in proportion, and its rows share its height; a window too small for every row scrolls, showing only whole rows. A marked cell takes its row's block colour. The status line says how many rows, notes and marked cells the grid has, which note is playing, or that the tool block was deleted. In the tools list it is under Make music, in the pitch blocks' colour.
+
+Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes under the last row of its kind, or else under the last pitch, or else at the top. The arrow keys move around the grid, and Space marks the focused note. Show lyrics, in the ⋯ menu, shows a box under each note; saving ends each note with a `logic.print` of its words.
 
 A picked note can be split in 2 or 3, or into any number of parts from 2 to 10, joined with the next note, added after, removed or duplicated. A split into 2, 4 or 8 gives plain shorter notes; any other number gives a tuplet: that many equal notes in the time of the note, like five 1/20 notes in a 1/4. Each part keeps the marks, and the first keeps the words. A tuplet is the shortest run of tuplet notes that fills a plain note value, like three 1/12 notes in a 1/4. Duplicating a note of a tuplet copies the whole tuplet, so every tuplet still fills its time. A plain note can change its length to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, plain or dotted, and keeps its marks. A note of a tuplet can't: its tuplet's count changes it instead, from 2 to 10 notes in the same time. New notes come empty; before notes are taken away, the tool says how many of them have marks. A count of 2, 4 or 8 gives plain notes. Like split and join, these changes stay in the tool until it saves.
 
@@ -22,9 +26,9 @@ Saving writes each pitch in letters spelled for the project's key setting, throu
 
 The row editor picks a pitch row's pitch from one list of the 12 pitches of its octave, each named as the grid names it, and an octave box. The octave is the written one: C♭ 4 sounds as B3 but is in octave 4, and its list runs from C♭ 4 to B♭ 4. Picking a pitch or an octave writes the row in letters spelled for the key, so the editor, the grid and the saved blocks agree. A name music can't read is listed first, as typed, until a pitch is picked.
 
-Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
+Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from the tools list without a tool block, row changes stay in the tool.
 
-The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
+The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the status line says so and the tool keeps its rows, as when it opens from Settings.
 
 The tool window keeps the grid in this browser for its tool block (`toolWindow.saveWork`, one for each tool block in each project, the newest 20), so closing it and opening it again from the same tool block, or reloading the page, brings back the notes, the marked cells and the lyrics. When the block's rows have changed since, marks stay on the rows still there (the same pitch, hertz, drum or drawing) and a removed row's marks go, as when the open tool follows its tool block. When the note values the block's rhythms set up have changed, the tool starts from the block again. A kept grid is only in this browser, not in the project. Each tool block keeps its own, so a window that brings cells back has no unsaved work, and closing it does not ask.
 
@@ -36,15 +40,15 @@ The parts, each in its own file:
 - `saved-grid.ts`: the grid the tool window keeps, and reading it back;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
-- `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service). Pitch rows play on the instrument of the first `music.set-instrument` in the tool block's mouth, or the electronic synth without one;
 - `export-grid.ts`: the grid as a small web page;
-- `tools/`: the window's view; `grid-keys.ts` is where the arrow keys move the focus.
+- `templates.ts`: the palette's C major and G major Phrase makers;
+- `tools/`: the window's view; `phrase-actions.ts` holds its actions and status words, `use-stretch.ts` widens the columns to fill, and the arrow keys move the focus with `cellAfterKey` from `@rbs/plugin-api`.
 
 ## Needs
 
-- `tools`: its block sits in the Tools palette.
-- `sound`: the preview plays through `playNow` and `hitNow`.
+- `tools`: its block sits in the Tool blocks palette.
+- `sound`: Play books the columns with `playPreview`; a clicked cell plays with `playNow` and `hitNow`.
 - `music`: the saved blocks are its note, pitch and rest blocks; `music.pitches` reads the pitch rows and `music.key` spells and names the saved pitches.
 - `logic`: the saved phrase is a `logic.action`.
 - `drums` (optional): drum rows. With drums off, drum blocks make no rows.

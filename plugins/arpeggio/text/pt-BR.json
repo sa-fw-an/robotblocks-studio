@@ -1,12 +1,32 @@
 {
   "title": "Arpejo",
+  "description": "Marque um semitom para cada passo de uma grade e ouça as notas de dentro tocadas por ela, depois guarde como uma ação.",
   "templates": {
     "arpeggio": "arpejo"
   },
+  "arpeggio": {
+    "label": "arpejo",
+    "slots": {
+      "columns": "passos"
+    },
+    "help": "Clique para abrir a ferramenta Arpejo, uma grade com este número de passos. Cada nota de dentro toca uma vez por passo, subindo os semitons do passo."
+  },
   "play": "Executar",
   "stop": "Parar",
+  "save": "Salvar como ação",
   "clear": "Limpar",
   "moveUp": "Mover para cima",
   "moveDown": "Mover para baixo",
-  "actionName": "arpejo"
+  "grid": "Passos do arpejo",
+  "semitones": "Semitons",
+  "cell": "Passo {step}, {semitones} semitons acima",
+  "actionName": "arpejo",
+  "steps": {
+    "save": "Salvar o arpejo como uma ação"
+  },
+  "toolDescription": "Transforme um acorde em um padrão",
+  "more": "Mais ações",
+  "status": "{marked} de {steps} passos marcados",
+  "playingStatus": "Tocando o passo {step} de {steps}",
+  "made": "A ação do arpejo foi feita. Desfazer tira de volta."
 }

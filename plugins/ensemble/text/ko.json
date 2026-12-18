@@ -1,104 +1,153 @@
 {
   "title": "앙상블",
+  "description": "서로를 아는 거북이들이에요: 이름, 각자 있는 곳, 다른 거북이로 블록 실행하기.",
   "palettes": {
     "ensemble": "앙상블"
   },
+  "errors": {
+    "noThread": "'{name}'(이)라는 거북이는 없어요.",
+    "noThreadNumber": "{number}번 거북이는 없어요.",
+    "threadRunning": "거북이 '{name}'은(는) 이미 실행 중이에요.",
+    "needsTurtle": "이 블록에는 거북이 플러그인이 필요해요. 설정에서 켜세요.",
+    "needsData": "이 블록에는 데이터 플러그인이 필요해요. 설정에서 켜세요.",
+    "needsMusic": "이 블록에는 음악 플러그인이 필요해요. 설정에서 켜세요.",
+    "notRunning": "거북이 '{name}'은(는) 지금 실행 중이 아니에요."
+  },
   "name": {
-    "label": "거북이 이름"
+    "label": "거북이 이름",
+    "help": "이 거북이의 이름을 돌려줘요. 시작 블록에 적힌 이름이에요."
   },
   "set-name": {
     "label": "이름 설정",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "프로그램이 멈출 때까지 이 거북이에게 새 이름을 줘요."
   },
   "thread-count": {
-    "label": "거북이 수"
+    "label": "거북이 수",
+    "help": "거북이가 몇 마리인지 돌려줘요. 시작 블록 하나에 한 마리예요."
   },
   "nth-thread": {
     "label": "n번째 거북이 이름",
     "slots": {
       "number": "숫자"
-    }
+    },
+    "help": "시작 블록을 1부터 세어 이 번호의 거북이 이름을 돌려줘요."
   },
   "thread-exists": {
-    "label": "거북이 발견",
+    "label": "거북이가 있나요?",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이가 있으면 예예요."
   },
   "as-thread": {
-    "label": "거북이를 설정하다",
+    "label": "거북이로 실행",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이가 안에 있는 블록을 실행해요. 그다음 이 거북이가 계속해요."
   },
   "new-thread": {
-    "label": "새로운 거북이",
+    "label": "새 거북이",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름으로 새 시작 블록을 만들고 시작해요. 이름이 이미 있으면 대신 그 이름을 방송해요."
   },
   "start-thread": {
     "label": "거북이 시작",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이의 시작 블록을 시작해요."
   },
   "stop-thread": {
-    "label": "거북이를 멈춰라",
+    "label": "거북이 멈추기",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이를 멈춰요."
   },
   "sync": {
     "label": "거북이 동기화",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 거북이가 이 이름의 거북이를 따라잡을 때까지 기다려서 둘이 박자를 맞춰요."
   },
   "thread-x": {
-    "label": "거북이x",
+    "label": "거북이 x",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이의 x를 돌려줘요."
   },
   "thread-y": {
     "label": "거북이 y",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이의 y를 돌려줘요."
   },
   "thread-heading": {
-    "label": "거북이 제목",
+    "label": "거북이 방향",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이가 어느 쪽을 보고 있는지 돌려줘요."
   },
   "thread-color": {
     "label": "거북이 색",
     "slots": {
       "name": "이름"
-    }
+    },
+    "help": "이 이름의 거북이의 펜 색을 돌려줘요."
   },
   "set-thread-xy": {
+    "label": "거북이 xy 설정",
     "slots": {
       "name": "이름",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "이 이름의 거북이를 x와 y로 옮겨요. 펜이 내려가 있으면 선을 그려요."
   },
   "set-thread-color": {
-    "label": "거북이 색상 설정",
+    "label": "거북이 색 설정",
     "slots": {
       "color": "색"
-    }
+    },
+    "help": "이 거북이 등딱지의 색을 바꿔요."
   },
   "thread-heap": {
-    "label": "거북이 인덱스 힙",
+    "label": "거북이 힙 항목",
     "slots": {
       "name": "이름",
-      "index": "색인"
-    }
+      "index": "번호"
+    },
+    "help": "이 이름의 거북이의 힙에서 1부터 센 이 자리의 값을 돌려줘요."
+  },
+  "thread-pitch": {
+    "label": "거북이 음높이 번호",
+    "slots": {
+      "name": "이름"
+    },
+    "help": "이 이름의 거북이가 마지막으로 연주한 음높이를 음높이 번호로 돌려줘요."
+  },
+  "thread-notes-played": {
+    "label": "거북이가 연주한 음표",
+    "slots": {
+      "name": "이름"
+    },
+    "help": "이 이름의 거북이가 지금까지 연주한 온음표 수를 돌려줘요."
+  },
+  "thread-note-value": {
+    "label": "거북이 음표 길이",
+    "slots": {
+      "name": "이름"
+    },
+    "help": "이 이름의 거북이가 지금 연주하는 음표, 또는 마지막 음표의 값을 돌려줘요."
   }
 }

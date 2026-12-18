@@ -1,0 +1,37 @@
+/* The app's icon before the project's title, which opens Home. Colours come only from the theme. */
+
+.rbs-toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.rbs-home-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--rbs-touch);
+  height: var(--rbs-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rbs-home-button img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.rbs-home-button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-home-button:hover {
+    background: var(--rbs-surface-hover);
+  }
+}

@@ -1,8 +1,9 @@
 import type { ChildProcess } from 'node:child_process';
 import type { Server } from 'node:http';
 import { expect, test } from '@playwright/test';
-import { workspaceBlocks } from './app-page';
-import { openAiTool, startAiServer, startFakeProvider } from './ai-page';
+import { workspaceBlocks } from './workspace-page';
+import { openAsk, startAiServer, startFakeProvider } from './ai-page';
+import { openSettingsSection } from './settings-page';
 
 // One server on one port for the whole file.
 test.describe.configure({ mode: 'serial' });
@@ -10,11 +11,32 @@ test.describe.configure({ mode: 'serial' });
 let provider: Server;
 let server: ChildProcess;
 
+const SQUARE = [
+  'async function stack1(mouse) {',
+  "  await mouse.start('', async () => {",
+  '    for (let i = 0; i < 4; i++) {',
+  '      await mouse.forward(100);',
+  '      await mouse.right(90);',
+  '    }',
+  '  });',
+  '}',
+].join('\n');
+
 test.beforeAll(async () => {
   provider = await startFakeProvider({
     hint: 'Look at the **repeat** block.\n- How many times does it run?',
-    tune: 'X:1\nT:Happy\nM:4/4\nL:1/4\nK:C\nC D E F | G2 G2 |',
-    question: 'What did you make today?',
+    program: `Here is a square.\n\n\`\`\`js\n${SQUARE}\n\`\`\``,
+    tune: 'A happy one.\nX:1\nT:Happy\nM:4/4\nL:1/4\nK:C\nC D E F | G2 G2 |',
+    // Reflection's model answers each turn as one JSON object: the question and its reads of the learner.
+    question: JSON.stringify({
+      text: 'What did you make today?',
+      isOpen: true,
+      asksAboutPeople: false,
+      engagement: 'engaged',
+      childWantsStop: false,
+      childWantsMore: false,
+      flagOwnTurn: false,
+    }),
     summary: 'You made a happy tune.\n- You learned about repeat.',
   });
   server = await startAiServer(provider);
@@ -25,54 +47,103 @@ test.afterAll(() => {
   provider.close();
 });
 
-test('the AI Debugger sends a question and shows the hint as text, with a list', async ({
+const DEBUG_BOX = 'Ask a question, or say what to make or change';
+
+test('Ask opens docked from its toolbar button, as the Helper, with a hint as the first starter', async ({
   page,
 }) => {
-  const tool = await openAiTool(page, 'AI Debugger');
+  const ask = await openAsk(page);
 
-  await tool.getByRole('textbox', { name: 'What do you want to know?' }).fill('Why?');
-  await tool.getByRole('button', { name: 'Ask for a hint' }).click();
+  await expect(
+    page.getByRole('complementary', { name: 'Docked tools' }).getByRole('dialog', { name: 'Ask' }),
+  ).toBeVisible();
+  const starters = ask.getByRole('group', { name: 'Quick starts' }).getByRole('button');
+  await expect(starters.first()).toHaveText('Give me a hint');
+});
 
-  await expect(tool.getByRole('status')).toHaveText(
-    'Here is a hint. Try it, then press Play again.',
+test('the Helper answers a question as text with a list', async ({ page }) => {
+  const ask = await openAsk(page);
+
+  const chat = ask.getByRole('log', { name: 'Your chat with the Helper' });
+  await expect(chat.getByRole('listitem')).toHaveCount(0);
+  await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
+  await ask.getByRole('button', { name: 'Send' }).click();
+
+  await expect(chat.locator('strong')).toHaveCount(1);
+  await expect(chat.locator('strong')).toHaveText('repeat');
+  await expect(chat.getByRole('listitem').last()).toHaveText('How many times does it run?');
+});
+
+test('the Helper makes a program and puts it in the project, asking where when there are blocks', async ({
+  page,
+}) => {
+  const ask = await openAsk(page);
+
+  await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Make a square');
+  await ask.getByRole('button', { name: 'Send' }).click();
+  await ask.getByRole('button', { name: 'Put it in my project' }).click();
+  const where = ask.getByRole('group', { name: 'Where should it go?' });
+  if ((await where.count()) > 0)
+    await where.getByRole('button', { name: 'Replace my stack' }).click();
+
+  await expect(ask.getByRole('status')).toHaveText(
+    'The program is in your project and playing. One undo takes it back.',
   );
-  await expect(tool.locator('strong')).toHaveText('repeat');
-  await expect(tool.getByRole('listitem')).toHaveText('How many times does it run?');
+  await expect(ask.getByText('In your project. Undo takes it back.')).toBeVisible();
+  await expect(workspaceBlocks(page)).toHaveCount(4);
 });
 
-test('the AI Debugger is off, and says why, when no server address is set', async ({ page }) => {
-  const tool = await openAiTool(page, 'AI Debugger', '');
+test('the app keeps one connection to the server, and Settings shows it connected', async ({
+  page,
+}) => {
+  const connections: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/events')) connections.push(request.url());
+  });
+  await openAsk(page);
 
-  await expect(tool.getByRole('status')).toHaveText(/No server is set/);
-  await expect(tool.getByRole('button', { name: 'Ask for a hint' })).toBeDisabled();
+  const settings = await openSettingsSection(page, 'General');
+
+  await expect(settings.getByRole('status')).toHaveText(/^Connected: this server offers/);
+  expect(connections).toHaveLength(1);
 });
 
-test('the AI Tune Maker shows the tune in ABC notation and adds it as blocks', async ({ page }) => {
-  const tool = await openAiTool(page, 'AI Tune Maker');
+test('Ask is off, and says why, when no server address is set', async ({ page }) => {
+  const ask = await openAsk(page, 'Helper', '');
+
+  await expect(ask.getByRole('status')).toHaveText(/No server is set/);
+  await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
+  await expect(ask.getByRole('button', { name: 'Send' })).toBeDisabled();
+  await expect(ask.getByRole('button', { name: 'Give me a hint' })).toBeDisabled();
+});
+
+test('the Tune maker makes a tune in the chat and adds it as blocks', async ({ page }) => {
+  const ask = await openAsk(page, 'Tune maker');
   const blocksBefore = await workspaceBlocks(page).count();
 
-  await tool.getByRole('textbox', { name: 'What tune shall I make?' }).fill('a happy tune in C');
-  await tool.getByRole('button', { name: 'Make a tune' }).click();
-  await expect(tool.getByLabel('The tune in ABC notation')).toContainText('T:Happy');
-  await tool.getByRole('button', { name: 'Add to project' }).click();
+  await ask.getByRole('textbox', { name: 'What tune shall I make?' }).fill('a happy tune in C');
+  await ask.getByRole('button', { name: 'Send' }).click();
+  await ask.getByRole('button', { name: 'Show the ABC' }).click();
+  await expect(ask.getByLabel('The tune in ABC notation')).toContainText('T:Happy');
+  await ask.getByRole('button', { name: 'Put it in my project' }).click();
 
-  await expect(tool.getByRole('status')).toHaveText(
+  await expect(ask.getByRole('status')).toHaveText(
     'The tune is added as Start stacks. One undo takes it back.',
   );
   await expect(workspaceBlocks(page)).not.toHaveCount(blocksBefore);
 });
 
-test('AI Reflection asks a question, takes an answer, and sums up', async ({ page }) => {
-  const tool = await openAiTool(page, 'AI Reflection');
+test('Reflection asks a question, takes an answer, and sums up', async ({ page }) => {
+  const ask = await openAsk(page, 'Reflection');
 
-  await tool.getByRole('button', { name: 'Start talking' }).click();
-  const talk = tool.getByRole('log', { name: 'Your talk with the mentor' });
+  await ask.getByRole('button', { name: 'Start talking' }).click();
+  const talk = ask.getByRole('log', { name: 'Your talk with the mentor' });
   await expect(talk).toContainText('What did you make today?');
-  await tool.getByRole('textbox', { name: 'Your answer' }).fill('A happy tune');
-  await tool.getByRole('textbox', { name: 'Your answer' }).press('Enter');
+  await ask.getByRole('textbox', { name: 'Your answer' }).fill('A happy tune');
+  await ask.getByRole('textbox', { name: 'Your answer' }).press('Enter');
   await expect(talk).toContainText('A happy tune');
-  await tool.getByRole('button', { name: 'Sum up now' }).click();
+  await ask.getByRole('button', { name: 'Sum up now' }).click();
 
-  await expect(tool.getByRole('heading', { name: 'Summary' })).toBeVisible();
-  await expect(tool.getByRole('listitem').last()).toHaveText('You learned about repeat.');
+  await expect(ask.getByRole('heading', { name: 'Summary' })).toBeVisible();
+  await expect(talk.getByRole('listitem').last()).toHaveText('You learned about repeat.');
 });

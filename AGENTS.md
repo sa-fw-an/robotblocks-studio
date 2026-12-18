@@ -41,10 +41,10 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - No dead code, no commented-out code, no unused exports, no `TODO` without an issue link.
 - No checks for things the types already rule out. Check input only at the edges: files, user input, data from another plugin.
 - Don't catch an error you can't handle. No empty `catch`. No `catch` that only logs and carries on. Let the error reach the part that owns it (for example, the engine turns a block's error into a red block).
-- No `console.log` left behind. Real warnings go through the base's dev-only logger.
+- No `console.log` left behind. The base writes to the console in one place only: its dev-only logger, `base/engine/src/dev-log.ts`, which shows a crashed block's error with its trace while developing.
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
-- The server (`server/`) uses only Node's built-in parts, never a library. Nothing outside `server/` imports it, and it imports nothing from the app. Lint checks this.
-- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin).
+- The server (`server/`) uses Node's built-in parts and only these libraries: express, express-rate-limit, cors, octokit, and jsonwebtoken (only in `server/git-planet/`). Nothing outside `server/` imports it or them, and it imports nothing from the app. Lint checks this.
+- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin), three.js (only inside the `intro` plugin, loaded only when the intro plays), express, express-rate-limit, cors and octokit (only in `server/`), jsonwebtoken (only in `server/git-planet/`).
 - Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2. Also allowed, added when a step needs them: React Testing Library with happy-dom (editor tests, Step 2), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.

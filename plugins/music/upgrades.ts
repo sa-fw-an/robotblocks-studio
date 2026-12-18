@@ -1,3 +1,4 @@
+import { findParentLink, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue, Stack, UpgradeStep } from '@rbs/plugin-api';
 
 // The old tuplet's defaults: 3 notes in the time of 2.
@@ -12,29 +13,17 @@ function numberOr(value: ProjectSlotValue | undefined, fallback: number): number
   return typeof value === 'number' ? value : fallback;
 }
 
-function findParentOf(project: Project, id: BlockId): BlockId | undefined {
-  for (const [parentId, parent] of Object.entries(project.blocks)) {
-    if (parent.next === id || Object.values(parent.inside ?? {}).includes(id)) return parentId;
-  }
-  return undefined;
-}
-
 // The project isn't repaired yet when upgrades run, so a loop of links is possible.
 function findStackOf(project: Project, id: BlockId): Stack | undefined {
   const seen = new Set<BlockId>([id]);
   let top = id;
-  let parent = findParentOf(project, top);
+  let parent = findParentLink(project, top)?.parent;
   while (parent !== undefined && !seen.has(parent)) {
     seen.add(parent);
     top = parent;
-    parent = findParentOf(project, top);
+    parent = findParentLink(project, top)?.parent;
   }
   return project.stacks.find((stack) => stack.top === top);
-}
-
-function pluggedId(value: ProjectSlotValue | undefined): BlockId | undefined {
-  if (typeof value !== 'object' || value === null || !('block' in value)) return undefined;
-  return typeof value.block === 'string' ? value.block : undefined;
 }
 
 // Multiply note value has no slot for these blocks, so each becomes its own stack beside the old one.
@@ -47,7 +36,7 @@ function moveOutPluggedBlocks(
   const stack = findStackOf(project, tupletId);
   let movedCount = 0;
   for (const slotName of OLD_SLOTS) {
-    const plugged = pluggedId(slots[slotName]);
+    const plugged = pluggedBlockId(slots[slotName]);
     if (plugged === undefined || stack === undefined) continue;
     const y = stack.y + movedCount * MOVED_BLOCK_GAP;
     project.stacks.push({ top: plugged, x: stack.x + MOVED_BLOCK_GAP, y });

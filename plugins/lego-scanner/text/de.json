@@ -1,1 +1,46 @@
-{}
+{
+  "title": "LEGO-Scanner",
+  "description": "Verwandle ein Foto von bunten Steinen in Noten, hör sie dir an und behalte sie als Aktion.",
+  "lego-scanner": {
+    "label": "LEGO-Scanner",
+    "help": "Klick, um den LEGO-Scanner zu öffnen. Mach oder wähle ein Foto von bunten Steinen auf einem einfarbigen Hintergrund: Jeder Stein wird eine Note."
+  },
+  "choosePicture": "Ein Bild wählen",
+  "columns": "Spalten",
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "save": "Als Aktion speichern",
+  "picture": "Das gescannte Bild",
+  "grid": "Noten",
+  "cell": "{pitch}, Spalte {column}, {state}",
+  "on": "an",
+  "off": "aus",
+  "noteOn": "Note an",
+  "noteOff": "Note aus",
+  "noPicture": "Wähle ein Bild oder mach ein Foto von Steinen auf einem einfarbigen Hintergrund. Du kannst auch auf das Gitter klicken, um Noten von Hand hinzuzufügen.",
+  "scanned": "Das Bild ist gescannt: Jeder Stein ist eine Note. Klick auf ein Feld, um es zu korrigieren.",
+  "notAPicture": "Diese Datei ist kein Bild, das dieser Browser lesen kann.",
+  "cameraRefused": "Kein Foto: Die Kamera wurde nicht erlaubt, oder es gibt keine Kamera.",
+  "saved": "Die LEGO-Scanner-Aktion ist gemacht. Rückgängig nimmt sie zurück.",
+  "actionName": "Steine",
+  "steps": {
+    "save": "Die gescannten Noten als Aktion speichern"
+  },
+  "toolLine": "Ein Foto von Steinen als Noten lesen",
+  "more": "Mehr Aktionen",
+  "clear": "Leeren",
+  "pickBackground": "Den Hintergrund wählen",
+  "backgroundPicked": "Hintergrund gewählt. Das Bild wird mit dieser Farbe als Hintergrund noch einmal gescannt.",
+  "liveCamera": "Live-Kamera",
+  "capture": "Aufnehmen",
+  "livePicture": "Das Live-Bild der Kamera",
+  "asking": "Kamera wird angefragt…",
+  "live": "Die Kamera ist live: Das Gitter liest sie zweimal pro Sekunde. Drücke Aufnehmen, um dieses Bild zu behalten.",
+  "captured": "Bild aufgenommen. Klicke auf ein Feld, um es zu korrigieren.",
+  "zoom": "Zoom",
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "zoomShown": "{zoom} %",
+  "downloadPng": "Als .png-Datei speichern",
+  "downloaded": "Das Gitter ist als PNG-Bild gespeichert."
+}

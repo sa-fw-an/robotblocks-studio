@@ -43,7 +43,7 @@ async function startWithScanner(isMovableDo = false): Promise<TestBase> {
 function saveBricks(base: TestBase): void {
   const api = base.kernel.apiFor('lego-scanner');
   const rows = api.services.get<MusicKeyService>('music.key').scaleNotes(8).toReversed();
-  saveNotes(api, NOTES, rows, 4);
+  saveNotes(api, { notes: NOTES, columnCount: 4 }, rows, undefined);
 }
 
 // Each note as [pitches, note value].

@@ -1,82 +1,143 @@
 # ai plugin
 
-AI tools for learners: the AI Debugger gives a hint when a program goes wrong, the AI Tune Maker
-makes a tune from a few words, and AI Reflection talks about a finished project. Every tool asks
-the shared server's `ai` server feature, which calls an AI provider; the key stays on the server,
-and the app never calls a provider itself.
+**Ask**: one chat with an AI about the open project, in three modes. The **Helper** answers
+questions about the program, gives hints for its bugs, and makes or changes a whole project from a
+wish; the **Tune maker** makes a tune and changes it with a few words; **Reflection** talks with a
+mentor about a finished project. Ask uses the shared server's `ai` server feature
+(`serverFeature: 'ai'` in `plugin.ts`), which calls an AI provider; the key stays on the server, and
+the app never calls a provider itself.
 
 ## Blocks
 
-| Palette | Blocks |
-|---|---|
-| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens the AI Debugger. `tune-maker` (Start, trigger `tool`): a click opens the AI Tune Maker. `reflection` (Start, trigger `tool`): a click opens AI Reflection |
+| Palette               | Blocks                                                                                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tools (`tools.tools`) | `debugger` (Start, trigger `tool`): a click opens Ask as the Helper. `tune-maker` (Start, trigger `tool`): a click opens Ask as the Tune maker. `reflection` (Start, trigger `tool`): a click opens Ask for a Reflection |
 
-Settings › Tools… opens each tool too.
+The three blocks keep their released names; `ask-modes.ts` reads which one opened Ask.
 
-## How it works
+## Ask
 
-- **Switching off:** when a tool opens, it asks the `server-check` service whether the server has
-  the `ai` feature (`tools/use-ai-check.ts`). While it is off, the tool shows `whyOff`'s words and
-  its button is off. Nothing else in the app changes.
-- **Asking** (`ask-ai.ts`): `askAi` posts JSON to one route of the server, like `/ai/debug`, and
-  waits up to 130 seconds: the server may ask the model twice, 60 seconds each. The server's safe
-  word for a problem, like `bad-key` or `too-many`, becomes words of this plugin's own, under `problems` in `text/`. An answer cut short by the model's token
-  limit (`too-long`) is never shown; the words say to pick a model that doesn't think first.
-- **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's answer is shown as text,
+- One tool, `ask` (`tools/ask-view.tsx`), that first opens docked as a column beside the blocks
+  (`opensDocked`). The **Ask** button in the toolbar (`toolbar.end`, speech bubble icon) opens it too.
+- **Modes**: chips on top pick Helper, Tune maker or Reflection. Each mode keeps its own chat while
+  Ask is open, so switching back finds it as it was. **New chat** empties the chat of the mode
+  shown, and is off while it is empty.
+- **Save the chat** (`chat-file.ts`) downloads the chat of the mode shown as a text file: each
+  message under who said it, with the program or tune the AI made.
+- **Starters**: chips over the box. A starter sends its own words, like a typed message. The Helper's
+  come hint first: Give me a hint, Explain my project, Fix it. A tune has its own mode, so the Helper
+  has no starter for one. The Tune maker's: Make a happy tune, then Make it slower and Add a drum
+  beat, which change the last tune and are off until the chat has one. Reflection's are Start
+  talking and Sum up now.
+
+## The chat
+
+Every mode shares one chat look (`tools/chat-window.tsx`):
+
+- A hello on top that says what the mode can do.
+- The **log** (`tools/chat-log.tsx`): a list with `role="log"` and `aria-live="polite"`, so a
+  screen reader hears each new message. The learner's messages are soft cards in the accent tint at
+  the end of the line, the AI's at the start. While the AI thinks, a "Thinking…" line shows at the
+  end. The chat scrolls to the newest message.
+- **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's words are shown as text,
   never as HTML. Only two marks are read: lines that start with `- ` make a list, and `**words**`
   are bold. An empty line starts a new paragraph.
-- **Status:** each tool has one status line (`role="status"`), so screen readers hear "Thinking…",
-  the answer being ready, or the problem.
+- **Block links** (`block-links.ts`): bold words that name blocks in the project, like `**repeat**`,
+  are buttons. Pressing one makes each of those blocks glow in the workspace (`api.tools.showBlock`).
+- The **box** (`tools/chat-input.tsx`): a text box that grows a little as you type, with an arrow
+  Send button. Enter sends, Shift+Enter starts a new line, and Enter while an input method builds a
+  word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
+- One **status line** (`role="status"`) says why Ask is off, a problem, or what Ask did. Under the
+  box, a short line says that anything Ask puts in is one step that undo takes back.
+- **Nothing is kept** (`tools/use-chat.ts`): the chats live only while Ask is open. The server keeps
+  nothing either: the app sends the newest turns each time, at most a set count and number of
+  characters (`chat-history.ts`), oldest dropped first. A failed ask leaves the chat as it was and
+  gives the words back to the box, so you can send them again.
 
-## The AI Debugger
+## Asking
 
-- **The program** (`program-outline.ts`): the project as plain text, one block a line by its full
-  name with its slot values, like `music.note value="1/4"`. Blocks in a mouth sit indented under the
-  mouth's name, and a plugged-in Value is written in brackets. A project longer than 16000
-  characters is cut short.
-- **The error** (`run-failures.ts`): the plugin listens to `run.blockFailed` and keeps the last
-  block that failed until the next Play (`run.started`). Its line in the outline ends with
-  `<- red:` and the error code, and the error is sent too, like `music.note failed with emptySlot`.
-- **The question:** what the learner types, up to 500 characters, or nothing.
-- **The hint:** the server asks the model to explain what goes wrong in a few short sentences, then
-  give one hint or question that leads to the fix, not the whole answer.
+- **Switching off:** while Ask is open, it follows the `server-check` service's `watchFeature`
+  for the `ai` feature (`tools/use-ai-check.ts`), so it changes as soon as the server starts or
+  stops. While it is off, Ask shows `whyOff`'s words, and the starters and Send are off.
+- `askAi` (`ask-ai.ts`) posts JSON to one route of the server, like `/ai/debug`, and waits up to
+  370 seconds: the server may ask the model twice, 180 seconds each, and wait a little when the
+  provider is busy. The server's safe word for a problem, like `bad-key` or `too-many`, becomes
+  words of this plugin's own, under `problems` in `text/`, including `too-many-today` and
+  `all-used-today` when the day's asks are used up. An answer cut short by the model's token
+  limit (`too-long`) is never shown.
 
-## The AI Tune Maker
+## The Helper
 
-- **The wish:** what tune to make, like "a happy tune in C", up to 500 characters, sent to
-  `/ai/tune`. The server asks the model for a tune in ABC notation (plain text sheet music) of one
-  voice and single notes, and checks the app's ABC reader can read it; if not, it asks the model once
-  more with what was wrong.
-- **The tune** shows as ABC text in a box a keyboard can reach and scroll.
-- **Add to project** (`tune-song.ts`) reads the tune with the ABC reader Import Music has, from the
-  `import-abc` plugin (`listReaders`), then adds it with the `import-song` service's `addSong`: one
-  Start stack for each voice, in one edit step, so one undo takes it back. A tune the reader can't
-  read is said in the reader's own words, and nothing is added. The tune is data: it is only read,
-  never run.
+- **On opening:** the Helper shows one line about what it does and asks nothing until the learner
+  writes, so opening Ask never waits on the AI.
+- **What it sends** (`ask-assistant.ts`, to `/ai/debug`): the guide to the code language, the open
+  project written as code, the project file itself, the last error, and the chat. The guide is
+  every block's method with its slots, made from the blocks that are on, so the model writes only
+  blocks the app has. The AI's earlier programs go back inside its messages, so "make it faster"
+  changes the last program.
+- **The error** (`run-failures.ts`, `debug-question.ts`): the plugin listens to `run.blockFailed`
+  and keeps the last block that failed until the next Play (`run.started`). It is sent like
+  `music.note failed with emptySlot`.
+- **Words or a program:** for a question the AI answers in words, and for a bug it gives a hint
+  that leads to the fix, not the fix. For a wish to make, change or fix a project, it writes a
+  whole program in the code language.
+- **A change on offer:** words that suggest a change come with `canChange` and no program. Under
+  them, **Make this change** asks for it, as if the learner said yes; the program comes next.
+- **Learn more:** the server may give checked `links` (`[{ title, url }]`). They show under the
+  words as **Learn more** links that open in a new tab, never inside the words. Only a plain web
+  address is kept.
+- **Reading the program:** the app reads it with the `code` service. If it can't be read, the
+  problem goes back to the model once, unseen, for a fixed program. Still unreadable, the message
+  shows the problem, and the learner can ask again.
+- **The card** under a program (`tools/made-card.tsx`): **Put it in my project**, and **Show the
+  code**, which shows the program as text a keyboard can scroll.
+- **Put it in my project** (`tools/use-put-program.ts`): in a project with blocks the card first
+  asks, in place, **Where should it go?** with **Replace my stack**, **Add as a new stack** and
+  **Cancel**. Then the `code` service puts the blocks in, in one edit step, so one undo takes them
+  back, Ask presses Play (`api.tools.play`), and the card says the program is in the project.
 
-## AI Reflection
+## The Tune maker
 
-- **The talk** (`tools/use-reflection.ts`): **Start talking** sends the project's outline to
-  `/ai/reflect`. The mentor (the model) says what it thinks the project does and asks one question.
-  Each answer goes back with the whole talk, and the mentor says one kind thing about it and asks
-  the next question: what you made and why, what was hard, what you learned, what you would try next.
-- **The end:** after the third answer, or on **Sum up now**, the mentor sums up instead: a short list
-  of what you made and learned, and one idea to try next. **Talk again** starts over. A talk sent to
-  sum up always ends with an answer: on **Sum up now**, the mentor's last question, not answered
-  yet, is left out of it, but stays in the window.
-- **Nothing is kept:** the talk lives only in the open window. The server keeps nothing either; the
-  app sends the whole talk each time.
-- **Send** is off while the answer box is empty or only spaces; the server refuses a blank message
-  too. So is **Make a tune** in the AI Tune Maker. The AI Debugger may be asked with an empty box.
-- A failed ask leaves the talk as it was, with the answer still in its box, so you can send it again.
-- The talk is a list with `role="log"`, so a screen reader hears each new message.
+- Each wish or change, like "a happy tune in C", then "slower" or "add a second part", goes to
+  `/ai/tune` with the chat (`ask-tune.ts`). The AI's tunes go back inside its messages, so a change
+  starts from the last tune. The server asks for a tune in ABC notation (plain text sheet music) of
+  single notes, in one voice or two, and checks the app's ABC reader can read it.
+- The answer shows the AI's words, **Put it in my project**, **Show the ABC** and **Play the tune**.
+  A tune is always added beside the blocks, so it never asks where.
+- **Play the tune** (`tune-preview.ts`, `tools/use-tune-player.ts`) plays it before it is in the
+  project, through the `sound` service's `playPreview`, and turns into **Stop** while it plays.
+  Each part plays on its own instrument, or the piano.
+- **Put it in my project** (`tune-song.ts`) reads the tune with the ABC reader Import music has,
+  from the `import-abc` plugin (`listReaders`), then adds it with the `import-song` service's
+  `addSong`: one Start stack for each voice, in one edit step. A tune the reader can't read is said
+  in the reader's own words, and nothing is added. The tune is data: it is only read, never run.
+
+## Reflection
+
+- **Start talking** sends the project (`program-outline.ts` writes its outline too: one block a
+  line by its full name with its slot values, blocks in a mouth indented), its title, the mentor,
+  the whole talk (up to 24 messages) and what the learner said last time they would try next, to
+  `/ai/reflect` (`ask-mentor.ts`). The mentor asks one question at a time; it never praises or grades.
+- **Stamps:** each mentor question comes with its `kind`, `engagement` and `simplified`. They go
+  back with that question every time, since the server decides each next turn from them.
+- **Floor request:** an answer with no words means the server had no usable question, so Ask asks
+  one of its own simple questions (`reflect.floor` in `text/`), with the stamps the server gave.
+- **The end:** `{ end: { nextStep } }` ends the talk with a short closing that repeats the
+  learner's next step. The next step is kept for the tool (`toolWindow.save`) and sent with the next
+  talk. After it, New chat starts another talk.
+- **Mentor** picks who talks: the guide (the whole project), music or code. It goes with each message.
+- **Sum up now**, after at least one answer, asks for a short note of the talk, shown under a
+  **Summary** title. The mentor's last question, not answered yet, is left out of what is sent.
 
 ## Needs
 
-- `tools`: the Tools palette.
-- `server-check`: to find the server and know whether it has the `ai` feature.
+- `tools`: the Tool blocks palette.
+- `server-check`: to know whether the server has the `ai` feature, and to call it.
 - `import-song`: its `listReaders` and `addSong`, to turn a tune into blocks.
-- `import-abc`: so Import Music has its ABC reader.
+- `import-abc`: so Import music has its ABC reader.
+- `sound` (optional): to play a tune before it is added. Without it, Play the tune doesn't show.
+- `code`: the guide to the code language, the project as code, reading a program and putting it in
+  the project.
 
 ## Services it gives
 

@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { writeSaveFile } from '@rbs/program';
 import { RED_THEN_BLUE } from '../../../plugins/stage/tests/gif-world';
-import { openApp, openFile, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { openFile } from './open-project-page';
 
 // Long enough to see the GIF change twice, then to hold it while paused.
 const WAIT_SECONDS = 30;

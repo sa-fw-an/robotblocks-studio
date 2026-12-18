@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Metrônomos para ouvir, mudar e bater um tempo, e depois guardar como blocos definir tempo.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Clique para abrir a ferramenta Tempo. Ela mostra um metrônomo para cada bloco definir tempo ou tempo mestre de dentro."
+  },
+  "play": "Executar",
+  "stop": "Parar",
+  "makeBlocks": "Criar blocos",
+  "metronome": "Metrônomo {number}",
+  "bpm": "Batidas por minuto",
+  "slower": "Mais devagar",
+  "faster": "Mais rápido",
+  "tap": "Bater",
+  "tapAgain": "Bata de novo",
+  "toolLine": "Defina e sinta a batida",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Aperte Executar para ouvir a batida, ou bata o ritmo.",
+    "playing": "Tocando. Mude um tempo e ouça na mesma hora.",
+    "made": "Os blocos definir tempo foram criados. Desfazer tira eles."
+  },
+  "names": {
+    "largo": "Largo: muito lento",
+    "adagio": "Adagio: lento",
+    "andante": "Andante: no passo de quem caminha",
+    "moderato": "Moderato: médio",
+    "allegro": "Allegro: rápido",
+    "presto": "Presto: muito rápido"
+  },
+  "steps": {
+    "makeTempo": "Criar blocos de tempo"
   }
 }

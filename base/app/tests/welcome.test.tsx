@@ -1,20 +1,27 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { BASE_ENGLISH, makeFindText, Welcome } from '../src/index';
+
+// The picker eases out before it chooses; with reduced motion it chooses at once, so the tests stay short.
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+  vi.useFakeTimers();
+});
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
 const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
 const PRESETS = [
-  { id: 'small', title: 'Small', about: 'For first steps' },
-  { id: 'big', title: 'Big', about: 'For everything' },
+  { id: 'small', title: 'Small', about: 'For first steps', picture: 'small.svg#picture' },
+  { id: 'big', title: 'Big', about: 'For everything', color: 'sea.wave' },
 ];
 
-function showWelcome() {
+function showPicker() {
   const chosen: string[] = [];
   let skipCount = 0;
   render(
@@ -22,59 +29,84 @@ function showWelcome() {
       presets={PRESETS}
       findText={findText}
       choose={(id) => chosen.push(id)}
+      defaultPreset="big"
       skip={() => (skipCount += 1)}
     />,
   );
   return { chosen, skipped: () => skipCount };
 }
 
-function reduceMotion(): void {
-  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+function card(name: string): HTMLElement {
+  return screen.getByRole('radio', { name });
 }
 
-test('"Welcome picks a preset"', async () => {
-  const { chosen } = showWelcome();
+function pressStart(): void {
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  vi.runAllTimers();
+}
 
-  fireEvent.click(screen.getByRole('button', { name: /Small/ }));
+test('the picker asks who is making today and picks the default card, which Skip gives', () => {
+  showPicker();
 
-  await waitFor(() => {
-    expect(chosen).toEqual(['small']);
-  });
+  expect(screen.getByRole('dialog', { name: "Who's making today?" })).toBeTruthy();
+  expect(card('Big').getAttribute('aria-checked')).toBe('true');
+  expect(document.activeElement).toBe(card('Big'));
 });
 
-test('the welcome can be skipped', async () => {
-  const { skipped } = showWelcome();
+test('Start chooses the picked card', () => {
+  const { chosen } = showPicker();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
-
-  await waitFor(() => {
-    expect(skipped()).toBe(1);
-  });
-});
-
-test('the picked card shows it is chosen while the welcome eases out', () => {
-  const { chosen } = showWelcome();
-
-  fireEvent.click(screen.getByRole('button', { name: /Small/ }));
-
-  expect(screen.getByRole('button', { name: /Small/ }).dataset.chosen).toBe('true');
-  expect(chosen).toEqual([]);
-});
-
-test('with reduced motion the choice is made at once', () => {
-  reduceMotion();
-  const { chosen } = showWelcome();
-
-  fireEvent.click(screen.getByRole('button', { name: /Small/ }));
+  fireEvent.click(card('Small'));
+  pressStart();
 
   expect(chosen).toEqual(['small']);
 });
 
-test('the welcome asks who is using the app, without taking focus', () => {
-  showWelcome();
+test('the arrow keys move the pick and Enter chooses it', () => {
+  const { chosen } = showPicker();
 
-  expect(
-    screen.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' }),
-  ).toBeTruthy();
-  expect(document.activeElement).toBe(document.body);
+  fireEvent.keyDown(card('Big'), { key: 'ArrowLeft' });
+  fireEvent.keyDown(card('Small'), { key: 'Enter' });
+  vi.runAllTimers();
+
+  expect(document.activeElement).toBe(card('Small'));
+  expect(chosen).toEqual(['small']);
+});
+
+test('the arrow keys go round from the last card to the first', () => {
+  showPicker();
+
+  fireEvent.keyDown(card('Big'), { key: 'ArrowRight' });
+
+  expect(card('Small').getAttribute('aria-checked')).toBe('true');
+});
+
+test('the picker can be skipped', () => {
+  const { skipped, chosen } = showPicker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
+  vi.runAllTimers();
+
+  expect(skipped()).toBe(1);
+  expect(chosen).toEqual([]);
+});
+
+test('a card shows its picture and its line', () => {
+  showPicker();
+
+  expect(card('Small').querySelector('use')?.getAttribute('href')).toBe('small.svg#picture');
+  expect(card('Small').getAttribute('aria-describedby')).toBeTruthy();
+  expect(screen.getByText('For first steps')).toBeTruthy();
+});
+
+test('with full motion the picker eases out before it chooses, and chooses once', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const { chosen } = showPicker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  expect(chosen).toEqual([]);
+  vi.runAllTimers();
+
+  expect(chosen).toEqual(['big']);
 });

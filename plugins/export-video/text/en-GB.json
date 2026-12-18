@@ -1,0 +1,23 @@
+{
+  "title": "Video export",
+  "description": "Saves a video of the stage as an MP4 file, with the sound, just as Play shows it, made faster than it plays.",
+  "label": "Stage video, made from the blocks (MP4)",
+  "cannotEncode": "This browser can't make videos.",
+  "record": {
+    "label": "Record a live video",
+    "stop": "Stop recording",
+    "recording": "Recording",
+    "started": "Recording started. Press Stop to finish.",
+    "saved": "Recording stopped. File saved.",
+    "empty": "The recording is empty, so no file was saved.",
+    "failed": "Recording didn't start.",
+    "fileName": "Recording"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Record a video of",
+      "window": "The whole window, with sound",
+      "stage": "Only the stage, with sound"
+    }
+  }
+}

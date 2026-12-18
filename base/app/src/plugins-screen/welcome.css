@@ -1,182 +1,283 @@
-/* The first-run welcome: a banner that asks who is using the app, with one card per preset.
+/* "Who's making today?": the first-run picker over the whole page, one large card per preset.
    Colours come only from the theme's CSS variables. */
 
-.rbs-welcome {
-  padding: 1rem 1.25rem 1.125rem;
-  background: linear-gradient(180deg, var(--rbs-surface-selected), var(--ui-panel));
-}
-
-/* The question sits tight above its cards, so the banner takes little of the window. */
-.rbs-welcome > p {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: var(--rbs-weight-strong);
-  letter-spacing: -0.005em;
-}
-
-/* The preset cards share the row evenly and Skip stays small, so four cards keep the welcome short. */
-.rbs-welcome-choices {
+.rbs-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-block-start: 0.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4.5rem 1.5rem 2.5rem;
+  overflow-y: auto;
+  background: var(--ui-bg);
+  color: var(--ui-text);
 }
 
-.rbs-welcome-choices button {
+/* The app's icon and name, quietly in the top corner, as on Home. */
+.rbs-start-brand {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-start-brand img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.rbs-picker h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.rbs-picker-about {
+  margin: 0.625rem 0 0;
+  color: var(--ui-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.rbs-picker-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 16.5rem));
+  gap: 1.25rem;
+  margin-block: 2.75rem 2.25rem;
+}
+
+.rbs-picker-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem 0.75rem 1.125rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
   text-align: start;
   cursor: pointer;
 }
 
-.rbs-welcome-choices button:has(.rbs-preset-about) {
-  flex: 1 1 11rem;
+/* The picked card stands up a little, with the accent's soft fill and its edge in the accent. */
+.rbs-picker-card[aria-checked='true'] {
+  border-color: var(--ui-accent);
+  background: var(--rbs-surface-selected);
+  box-shadow: var(--rbs-shadow);
+  translate: 0 -0.5rem;
 }
 
-.rbs-preset-words {
+.rbs-picker-card:focus-visible,
+.rbs-picker-actions button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+/* The picture sits on a soft wash of the preset's family colour. */
+.rbs-picker-picture {
+  display: block;
+  aspect-ratio: 5 / 3;
+  margin-block-end: 0.625rem;
+  border-radius: var(--rbs-radius-control);
+  background: color-mix(in srgb, var(--rbs-family-fill, var(--ui-accent)) 16%, var(--ui-panel));
+}
+
+.rbs-picker-picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rbs-picker-name {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 0;
-}
-
-.rbs-welcome .rbs-preset-title {
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.375rem;
+  font-size: 1.3125rem;
   font-weight: var(--rbs-weight-strong);
 }
 
-/* Each card's line is small, so four cards stay one short row on a laptop. */
-.rbs-welcome .rbs-preset-about {
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-sm);
-  line-height: 1.35;
+.rbs-picker-shape {
+  flex: none;
+  width: 1.875rem;
+  height: 1.25rem;
 }
 
-/* Skip is a quiet text button beside the cards. */
-.rbs-welcome .rbs-welcome-skip {
+.rbs-picker-shape path {
+  fill: var(--rbs-family-fill, var(--ui-accent));
+  stroke: var(--rbs-family-stroke, var(--ui-accent));
+  stroke-width: 1.4;
+}
+
+.rbs-picker-line {
+  padding-inline: 0.375rem;
+  color: var(--ui-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.rbs-picker-actions {
+  display: flex;
   align-items: center;
-  padding-inline: 1rem;
-  border-color: transparent;
+  gap: 0.75rem;
+}
+
+.rbs-picker-actions button {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: var(--rbs-radius-control);
+  font: inherit;
+  font-weight: var(--rbs-weight-strong);
+  cursor: pointer;
+}
+
+/* Two classes, so the words keep the colour on the accent over the window's plain button colour. */
+.rbs-picker .rbs-picker-start {
+  min-width: 12.5rem;
+  border: 0;
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+  font-size: 1.0625rem;
+}
+
+/* Skip is quiet: no box until it is pointed at. */
+.rbs-picker-skip {
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ui-muted);
 }
 
+.rbs-picker-help {
+  margin: 0.875rem 0 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-align: center;
+}
+
 @media (hover: hover) {
-  .rbs-welcome-choices button:hover {
+  .rbs-picker-card:hover {
     border-color: var(--rbs-border-strong);
-    box-shadow: var(--rbs-shadow);
   }
 
-  .rbs-welcome .rbs-welcome-skip:hover {
-    border-color: transparent;
-    box-shadow: none;
+  .rbs-picker-card[aria-checked='true']:hover {
+    border-color: var(--ui-accent);
+  }
+
+  .rbs-picker-start:hover {
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
+  }
+
+  .rbs-picker-skip:hover {
     color: var(--ui-text);
   }
 }
 
-/* The picked card turns the accent colour while the welcome eases out (look.css draws its edge). */
-.rbs-welcome-choices button[data-chosen] .rbs-welcome-icon {
-  background: var(--ui-accent);
-  color: var(--ui-textOnColor);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* The cards come up one after another, a moment apart, after the banner itself rises in. */
-  .rbs-welcome-choices button {
-    animation: rbs-reveal var(--rbs-motion-reveal) var(--rbs-ease-out) both;
+  /* The heading, the cards and the buttons come up one after another on the page's background. */
+  .rbs-picker > * {
+    animation: rbs-rise var(--rbs-motion-rise) var(--rbs-ease-out) both;
   }
 
-  .rbs-welcome-choices button:nth-child(2) {
-    animation-delay: 50ms;
+  .rbs-picker > :nth-child(2) {
+    animation-delay: 60ms;
   }
 
-  .rbs-welcome-choices button:nth-child(3) {
-    animation-delay: 100ms;
+  .rbs-picker > :nth-child(3) {
+    animation-delay: 120ms;
   }
 
-  .rbs-welcome-choices button:nth-child(4) {
-    animation-delay: 150ms;
+  .rbs-picker > :nth-child(4) {
+    animation-delay: 180ms;
   }
 
-  .rbs-welcome-choices button:nth-child(n + 5) {
-    animation-delay: 200ms;
+  .rbs-picker > :nth-child(n + 5) {
+    animation-delay: 240ms;
   }
 
-  /* A card lifts gently under the pointer; its edge and shadow fade with it. */
-  .rbs-welcome .rbs-welcome-choices button {
+  /* Two classes, so it wins over the window's colour-only fade for every button. */
+  .rbs-picker .rbs-picker-card {
     transition:
+      translate var(--rbs-motion-calm) var(--rbs-ease-out),
+      box-shadow var(--rbs-motion-calm) var(--rbs-ease-out),
       border-color var(--rbs-motion-fast) var(--rbs-ease-out),
-      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
-      box-shadow var(--rbs-motion-fast) var(--rbs-ease-out),
-      translate var(--rbs-motion-fast) var(--rbs-ease-out);
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 
-  @media (hover: hover) {
-    .rbs-welcome .rbs-welcome-choices button:not(.rbs-welcome-skip):hover {
-      translate: 0 var(--rbs-lift-distance);
-    }
-  }
-
-  /* After a choice the whole banner fades and drifts up a little; Welcome.tsx waits as long. */
-  .rbs-welcome[data-leaving] {
-    animation: rbs-leave var(--rbs-motion-normal) var(--rbs-ease-in) both;
+  /* After Start the whole picker fades out; Welcome.tsx waits as long. */
+  .rbs-picker[data-leaving] {
+    animation: rbs-picker-leave var(--rbs-motion-normal) var(--rbs-ease-in) both;
   }
 }
 
-@keyframes rbs-leave {
+.rbs-picker[data-leaving] {
+  pointer-events: none;
+}
+
+@keyframes rbs-picker-leave {
   to {
     opacity: 0;
-    translate: 0 calc(var(--rbs-rise-distance) * -1);
   }
 }
 
-/* On a phone the cards are two short columns of icon and title, so the welcome stays small.
-   Each card's line stays in its name for screen readers, but is not shown. */
+/* A narrower window shows two cards a row; a phone shows one a row, its picture small at the side, so all four
+   and Start fit on the screen. */
+@media (max-width: 1180px) {
+  .rbs-picker {
+    justify-content: flex-start;
+  }
+
+  .rbs-picker-cards {
+    grid-template-columns: repeat(2, minmax(0, 16.5rem));
+  }
+}
+
 @media (max-width: 600px) {
-  .rbs-welcome-choices {
+  .rbs-picker {
+    padding-block-start: 4rem;
+  }
+
+  .rbs-picker-cards {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0.75rem;
+    margin-block: 1.5rem;
+  }
+
+  .rbs-picker-card {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    padding: 0.625rem;
   }
 
-  .rbs-welcome-choices button {
-    align-items: center;
-    padding: 0.375rem 0.625rem;
+  .rbs-picker-picture {
+    grid-row: 1 / 3;
+    aspect-ratio: 1;
+    margin: 0;
   }
 
-  .rbs-welcome .rbs-preset-about {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .rbs-picker-name {
+    font-size: 1.125rem;
   }
 
-  .rbs-welcome-icon {
-    width: 2rem;
-    height: 2rem;
-  }
-}
-
-/* On a short window the welcome stays small, so the workspace keeps room: tighter cards and no icons. */
-@media (max-height: 720px) {
-  .rbs-welcome {
-    padding-block: 0.625rem 0.75rem;
+  .rbs-picker-line {
+    font-size: 0.875rem;
+    line-height: 1.35;
   }
 
-  .rbs-welcome-choices {
-    gap: 0.5rem;
-    margin-block-start: 0.5rem;
-  }
-
-  .rbs-welcome-choices button {
-    padding: 0.5rem 0.75rem;
-  }
-
-  .rbs-welcome-choices button:has(.rbs-preset-about) {
-    flex-basis: 9rem;
-  }
-
-  .rbs-welcome-icon {
-    display: none;
+  .rbs-picker-card[aria-checked='true'] {
+    translate: none;
   }
 }

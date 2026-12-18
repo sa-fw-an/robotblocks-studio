@@ -1,15 +1,35 @@
 {
   "title": "Pitch steepụ",
+  "description": "Wuo steepụ pitch site n'oke ugboro, nụ ya dị ka usoro ụda ma ọ bụ ụdọ, ma debe ya dị ka edinam.",
   "templates": {
     "pitch-staircase": "pitch steepụ"
   },
   "pitch-staircase": {
-    "label": "pitch steepụ"
+    "label": "pitch steepụ",
+    "help": "Pịa ka imepe Pitch steepụ. Ngọngọ pitch ma ọ bụ hertz ọ bụla dị n'ime ya bụ steepụ; pịa steepụ ka ịgbakwunye otu dị oke anya."
   },
   "playChord": "Kpọọ ụdọ",
+  "playScale": "Kpọọ elu na ala",
   "ratio": "Oke",
+  "ratioTop": "Oke, nọmba elu",
+  "ratioBottom": "Oke, nọmba ala",
+  "over": "/",
   "undo": "Wepu",
   "clear": "Kpochapụ",
+  "save": "Chekwaa dị ka edinam",
+  "stairs": "Steepụ niile",
+  "stair": "{hertz} Hz, {pitch}, oke {ratio}",
+  "addStair": "Tinye steepụ dị ugboro {ratio} nke a",
   "play": "Gwuo egwu",
-  "actionName": "steepụ"
+  "playStair": "Kpọọ {pitch}",
+  "outOfRange": "Steepụ ahụ dị n'èzí ugboro steepụ nwere ike inwe, 27.5 Hz ruo 16744.04 Hz.",
+  "actionName": "steepụ",
+  "steps": {
+    "save": "Chekwa steepụ dị ka edinam"
+  },
+  "toolDescription": "Wuo usoro ụda nzọụkwụ site nzọụkwụ",
+  "more": "Edinam ndị ọzọ",
+  "stop": "Kwụsị",
+  "status": "Steepụ: {count}. Pịa steepụ ka ịgbakwunye otu dị {ratio} elu.",
+  "made": "Emeela edinam pitch steepụ. Wepu na-eweghachi ya."
 }

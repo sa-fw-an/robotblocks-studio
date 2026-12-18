@@ -150,6 +150,14 @@ export function placeSprite(
   changed(picture);
 }
 
+/** Moves a shown sprite to a stage point at once, not booked, as when the user drags it. */
+export function moveSprite(picture: StagePicture, id: string, at: StagePoint): void {
+  const sprite = picture.sprites.get(id);
+  if (sprite === undefined) return;
+  picture.sprites.set(id, { ...sprite, at });
+  changed(picture);
+}
+
 export function removeSprite(picture: StagePicture, id: string): void {
   picture.sprites.delete(id);
   picture.pictureStarts.delete(id);
@@ -209,6 +217,14 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
     (first, second) =>
       LAYER_ORDER.indexOf(first.sprite.layer) - LAYER_ORDER.indexOf(second.sprite.layer),
   );
+}
+
+/** Every picture a sprite has now: its own, and the costume it wears. */
+export function spriteImages(picture: StagePicture): Set<string> {
+  const images = new Set<string>();
+  for (const sprite of picture.sprites.values()) images.add(sprite.image);
+  for (const costume of picture.costumes.values()) images.add(costume.image);
+  return images;
 }
 
 /** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing. */

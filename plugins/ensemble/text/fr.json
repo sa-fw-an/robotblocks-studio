@@ -1,104 +1,153 @@
 {
   "title": "Ensemble",
+  "description": "Des tortues qui se connaissent : leurs noms, où chacune se trouve, et lancer des blocs comme une autre tortue.",
   "palettes": {
     "ensemble": "Ensemble"
   },
+  "errors": {
+    "noThread": "Il n'y a pas de tortue appelée '{name}'.",
+    "noThreadNumber": "Il n'y a pas de tortue numéro {number}.",
+    "threadRunning": "La tortue '{name}' tourne déjà.",
+    "needsTurtle": "Ce bloc a besoin de l'extension Tortue. Active-la dans les Paramètres.",
+    "needsData": "Ce bloc a besoin de l'extension Données. Active-la dans les Paramètres.",
+    "needsMusic": "Ce bloc a besoin de l'extension Musique. Active-la dans les Paramètres.",
+    "notRunning": "La tortue '{name}' ne tourne pas en ce moment."
+  },
   "name": {
-    "label": "nom de la tortue"
+    "label": "nom de la tortue",
+    "help": "Rend le nom de cette tortue : le nom sur son bloc commencer."
   },
   "set-name": {
-    "label": "régler le nom",
+    "label": "définir le nom",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Donne un nouveau nom à cette tortue jusqu'à l'arrêt du programme."
   },
   "thread-count": {
-    "label": "compte des tortues"
+    "label": "nombre de tortues",
+    "help": "Rend le nombre de tortues : une pour chaque bloc commencer."
   },
   "nth-thread": {
     "label": "nom de la n-ième tortue",
     "slots": {
       "number": "nombre"
-    }
+    },
+    "help": "Rend le nom de la tortue qui a ce numéro, en comptant les blocs commencer à partir de 1."
   },
   "thread-exists": {
     "label": "tortue trouvée",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Oui s'il existe une tortue avec ce nom."
   },
   "as-thread": {
-    "label": "régler la tortue",
+    "label": "définir la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "La tortue qui a ce nom lance les blocs à l'intérieur. Puis cette tortue continue."
   },
   "new-thread": {
     "label": "nouvelle tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Crée un nouveau bloc commencer avec ce nom, et le lance. Si le nom est déjà pris, il diffuse le nom à la place."
   },
   "start-thread": {
     "label": "démarrer la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Lance le bloc commencer de la tortue qui a ce nom."
   },
   "stop-thread": {
     "label": "arrêter la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Arrête la tortue qui a ce nom."
   },
   "sync": {
-    "label": "synchronisation de la tortue",
+    "label": "synchroniser la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Attend que cette tortue ait rattrapé la tortue qui a ce nom, pour qu'elles restent en rythme ensemble."
   },
   "thread-x": {
     "label": "tortue x",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Rend le x de la tortue qui a ce nom."
   },
   "thread-y": {
     "label": "tortue y",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Rend le y de la tortue qui a ce nom."
   },
   "thread-heading": {
     "label": "direction de la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Rend la direction vers laquelle regarde la tortue qui a ce nom."
   },
   "thread-color": {
     "label": "couleur de la tortue",
     "slots": {
       "name": "nom"
-    }
+    },
+    "help": "Rend la couleur du crayon de la tortue qui a ce nom."
   },
   "set-thread-xy": {
+    "label": "régler la tortue xy",
     "slots": {
       "name": "nom",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Déplace la tortue qui a ce nom vers x et y. Elle trace une ligne si son crayon est abaissé."
   },
   "set-thread-color": {
-    "label": "régler la couleur de la tortue",
+    "label": "définir la couleur de la tortue",
     "slots": {
-      "color": "la couleur"
-    }
+      "color": "couleur"
+    },
+    "help": "Change la couleur de la carapace de cette tortue."
   },
   "thread-heap": {
-    "label": "tas d'index de la tortue",
+    "label": "entrée du tas de la tortue",
     "slots": {
       "name": "nom",
       "index": "index"
-    }
+    },
+    "help": "Rend la valeur à cette place dans le tas de la tortue qui a ce nom, en comptant à partir de 1."
+  },
+  "thread-pitch": {
+    "label": "numéro de hauteur de la tortue",
+    "slots": {
+      "name": "nom"
+    },
+    "help": "Rend la dernière hauteur jouée par la tortue qui a ce nom, sous forme de numéro de hauteur."
+  },
+  "thread-notes-played": {
+    "label": "notes jouées par la tortue",
+    "slots": {
+      "name": "nom"
+    },
+    "help": "Rend le nombre de notes entières jouées jusqu'ici par la tortue qui a ce nom."
+  },
+  "thread-note-value": {
+    "label": "valeur de la note de la tortue",
+    "slots": {
+      "name": "nom"
+    },
+    "help": "Rend la valeur de la note que joue maintenant la tortue qui a ce nom, ou de sa dernière note."
   }
 }

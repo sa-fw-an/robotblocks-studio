@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Projetos do Music Blocks",
+  "description": "Abre aqui projetos salvos pelo Music Blocks (arquivos .tb e páginas salvas como HTML). Blocos sem um par aqui ficam como blocos cinza, e o resto ainda roda.",
+  "notOldProject": "Esse arquivo não é um projeto do Music Blocks. Abra um arquivo .tb, ou uma página que o Music Blocks salvou como HTML.",
+  "damaged": "Esse projeto do Music Blocks está danificado: não dá para ler os blocos dele.",
+  "skippedOne": "Este projeto do Music Blocks usa 1 bloco que este app não tem. Ele aparece como um bloco cinza, e a sequência dele para quando chega lá: {names}.",
+  "skippedMany": "Este projeto do Music Blocks usa blocos que este app não tem ({count}). Eles aparecem como blocos cinza, e uma sequência para quando chega em um deles: {names}.",
+  "unknownDrums": "O Music Blocks tocava o bumbo para nomes de tambor que não conhecia, então estes tocam o bumbo aqui também: {names}."
+}

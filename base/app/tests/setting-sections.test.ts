@@ -36,9 +36,9 @@ test('plugin sections go A to Z by title after the App sections, whatever the lo
   );
 
   expect(sections.map((section) => section.name)).toEqual([
-    'project',
     'general',
     'look',
+    'plugins',
     'apple',
     'zebra',
   ]);

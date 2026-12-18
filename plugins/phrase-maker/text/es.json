@@ -1,6 +1,11 @@
 {
   "title": "Creador de frases",
   "description": "Una cuadrícula de tonos y tambores por notas. Marca casillas para hacer una melodía y guárdala como bloques.",
+  "toolDescription": "Haz clic en la cuadrícula para escribir una melodía",
+  "templates": {
+    "c-major": "creador de frases en do mayor",
+    "g-major": "creador de frases en sol mayor"
+  },
   "phrase-maker": {
     "label": "creador de frases",
     "help": "Haz clic para abrir el Creador de frases. Los bloques de tono, tambor y ritmo de dentro dan sus filas y columnas."
@@ -76,11 +81,16 @@
       "x": "x",
       "y": "y"
     },
-    "saved": "Guardada como acción.",
+    "made": "Acción de frase creada. Deshacer la quita.",
     "hertz": "{hz} Hz",
     "actionName": "acción",
     "fileName": "frase",
-    "unlinked": "Se borró el bloque creador de frases, así que los cambios de filas ahora se quedan en esta ventana."
+    "unlinked": "Se borró el bloque creador de frases, así que los cambios de filas ahora se quedan en esta ventana.",
+    "more": "Más acciones",
+    "showLyrics": "Mostrar letra",
+    "hideLyrics": "Ocultar letra",
+    "status": "{rows} filas · {notes} notas · {marked} marcadas",
+    "playingStatus": "Tocando la nota {number} de {notes}"
   },
   "steps": {
     "save": "Guardar la frase como acción",

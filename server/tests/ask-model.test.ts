@@ -10,6 +10,7 @@ const OPENAI: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
+  backupModel: undefined,
 };
 const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
 const REQUEST: ModelRequest = {
@@ -150,6 +151,38 @@ test('the openai style sends reasoning_effort only when it is set', async () => 
   });
 });
 
+test('the openai style sends no answer limit to a model that thinks, so thinking cannot use it up', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel({ ...OPENAI, reasoningEffort: 'medium' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
+});
+
+test('a busy model hands the same question to the backup model, on the same provider', async () => {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>((_url, init) => {
+    const body = typeof init.body === 'string' ? init.body : '';
+    const isFirst = body.includes('"model":"small"');
+    return Promise.resolve(
+      isFirst
+        ? Response.json({ error: { message: 'busy' } }, { status: 503 })
+        : Response.json({ choices: [{ message: { content: 'From the backup' } }] }),
+    );
+  });
+  vi.stubGlobal('fetch', fetchFake);
+
+  const answer = await askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST);
+
+  expect(answer).toEqual({ text: 'From the backup' });
+  expect(fetchFake).toHaveBeenCalledTimes(2);
+});
+
+test('with no backup model, a busy model stays busy', async () => {
+  providerAnswers({ error: { message: 'busy' } }, 503);
+
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+});
+
 test('an account with no credit left is no-credit, not busy, whatever the provider', async () => {
   const openAi = {
     error: { message: 'You have no credits remaining', code: 'credit_balance_exhausted' },
@@ -174,4 +207,31 @@ test('a plain 429 rate limit is still busy', async () => {
   providerAnswers({ error: { type: 'rate_limit_error', message: 'Rate limited' } }, 429);
 
   expect(await askModel(ANTHROPIC, REQUEST)).toMatchObject({ problem: 'provider-busy' });
+});
+
+test('a busy provider that says to wait a short while is asked once more after the wait', async () => {
+  vi.useFakeTimers();
+  const busy = Response.json({}, { status: 429, headers: { 'retry-after': '2' } });
+  const fetchFake = vi
+    .fn<(url: string, init: RequestInit) => Promise<Response>>()
+    .mockResolvedValueOnce(busy)
+    .mockResolvedValue(Response.json({ choices: [{ message: { content: 'Hi' } }] }));
+  vi.stubGlobal('fetch', fetchFake);
+
+  const answer = askModel(OPENAI, REQUEST);
+  await vi.advanceTimersByTimeAsync(2_000);
+
+  expect(await answer).toEqual({ text: 'Hi' });
+  expect(fetchFake).toHaveBeenCalledTimes(2);
+  vi.useRealTimers();
+});
+
+test('a busy provider that says to wait long is not asked again', async () => {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
+    Promise.resolve(Response.json({}, { status: 429, headers: { 'retry-after': '600' } })),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+
+  expect(await askModel(OPENAI, REQUEST)).toEqual({ problem: 'provider-busy', detail: 'HTTP 429' });
+  expect(fetchFake).toHaveBeenCalledTimes(1);
 });

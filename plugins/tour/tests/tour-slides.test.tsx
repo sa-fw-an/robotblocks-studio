@@ -1,8 +1,6 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { PlainValue } from '@rbs/plugin-api';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import info from '../plugin';
 import { SLIDES } from '../slides';
 import english from '../text/en.json' with { type: 'json' };
 import { showTourButton, slidesWindow, startButton } from './show-tour';
@@ -82,9 +80,8 @@ test('Escape closes the slides and gives focus back to the tour button', async (
   expect(document.activeElement).toBe(startButton());
 });
 
-test('the last slide says Finish, which closes the tour and stops it opening at start', async () => {
-  const userValues: Record<string, PlainValue> = { 'tour.openAtStart': true };
-  await showTourButton(userValues);
+test('the last slide says Finish, which closes the tour', async () => {
+  await showTourButton();
   fireEvent.click(startButton());
   for (let slide = 1; slide < LAST; slide++) press('ArrowRight');
   expect(liveWords()).toContain(english.slides.done.title);
@@ -92,41 +89,6 @@ test('the last slide says Finish, which closes the tour and stops it opening at 
   fireEvent.click(screen.getByRole('button', { name: english.finish }));
 
   expect(screen.queryByRole('dialog')).toBeNull();
-  expect(userValues['tour.openAtStart']).toBe(false);
-});
-
-test('"Don\'t show again" is remembered as a user setting, and shows ticked next time', async () => {
-  const userValues: Record<string, PlainValue> = { 'tour.openAtStart': true };
-  await showTourButton(userValues);
-  fireEvent.click(startButton());
-
-  fireEvent.click(screen.getByRole('checkbox', { name: english.dontShowAgain }));
-  press('Escape');
-  fireEvent.click(startButton());
-
-  expect(userValues['tour.openAtStart']).toBe(false);
-  expect(screen.getByRole('checkbox', { name: english.dontShowAgain })).toHaveProperty(
-    'checked',
-    true,
-  );
-});
-
-test('"Take a tour" in Settings opens the slides again', async () => {
-  const kernel = await showTourButton();
-  const action = kernel.registry.settingsActions.get('tour.start');
-
-  act(() => {
-    action?.act(kernel.apiFor(info.name));
-  });
-
-  expect(action?.label).toBe('tour.start');
-  expect(slidesWindow().textContent).toContain(english.slides.welcome.title);
-});
-
-test('"Take a tour" in Settings shows the compass, like the toolbar button', async () => {
-  const kernel = await showTourButton();
-
-  expect(kernel.registry.settingsActions.get('tour.start')?.icon).toBe('compass');
 });
 
 test('every slide has a title and words in English', () => {

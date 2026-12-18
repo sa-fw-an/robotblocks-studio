@@ -1,0 +1,97 @@
+import type { DebugContext } from './debug-context.ts';
+import type { ModelMessage, ModelRequest } from './model-types.ts';
+
+/** The most tokens a Helper request may count, its answer limit included. Groq's free tier refuses
+ * (413) one over 8000 a minute; 1000 stay spare, as the count here is an estimate. */
+export const MOST_REQUEST_TOKENS = 7_000;
+// About 3.6 for these prompts, of English, code and lists of notes; rounded down, so the estimate runs high.
+const CHARACTERS_PER_TOKEN = 3.5;
+// Room for a whole program, like a song of 60 notes, after a little thinking.
+const LEAST_ANSWER_TOKENS = 2_000;
+const MOST_ANSWER_TOKENS = 4_000;
+// A shortened project keeps each stack's heading and first lines, for its first stacks.
+const SHORT_STACK_LINES = 4;
+const SHORT_PROJECT_STACKS = 8;
+// A slot's list of choices in the guide, like |'minor'|'dorian'|…, after its first choice.
+const MORE_CHOICES = /(?:\|'[^']*')+(?:\|…)?/g;
+
+/** What a Helper request holds that can be made smaller: the open project (as code, or as an outline
+ * of its blocks), the reference, the list of every block, another project to borrow from, and the chat. */
+export type HelperParts = {
+  project: string;
+  isOutline: boolean;
+  reference: string;
+  guide: string;
+  borrowCode: string;
+  chat: ModelMessage[];
+};
+
+/** A request before its answer limit is chosen. */
+type Prompt = Pick<ModelRequest, 'system' | 'messages'>;
+
+function shortStack(stack: string): string {
+  const lines = stack.split('\n');
+  // The heading, like `Stack 2 (an action, run by a do block):`, and the lines under it.
+  const kept = 1 + SHORT_STACK_LINES;
+  if (lines.length <= kept) return stack;
+  return [...lines.slice(0, kept), `  … and ${String(lines.length - kept)} more lines`].join('\n');
+}
+
+/** A project, as code or an outline, with each stack cut to its first lines, and only its first stacks.
+ * Stacks are split by a blank line, as both are written. */
+export function shortenProject(project: string): string {
+  const stacks = project.split('\n\n');
+  const shown = stacks.slice(0, SHORT_PROJECT_STACKS).map(shortStack);
+  const hidden = stacks.length - SHORT_PROJECT_STACKS;
+  if (hidden > 0) shown.push(`… and ${String(hidden)} more stacks`);
+  return shown.join('\n\n');
+}
+
+// The guide's groups for the plugins the project uses, like `## music`, each slot with its first choice only.
+function guideForUsedPlugins(guide: string, usedBlocks: readonly string[]): string {
+  const plugins = new Set(usedBlocks.map((name) => `## ${name.split('.')[0] ?? name}`));
+  const groups = guide.split(/\n(?=## )/);
+  const used = groups.filter((group) => plugins.has(group.split('\n')[0] ?? ''));
+  return used.join('\n').replace(MORE_CHOICES, '');
+}
+
+/** The Helper's parts, then smaller and smaller: the project as its outline; shortened, with no reference;
+ * the guide of its plugins only; no guide, borrowed project shortened; only the newest message. */
+export function smallerParts(
+  whole: HelperParts,
+  context: DebugContext,
+): [HelperParts, ...HelperParts[]] {
+  const outline =
+    context.outline === '' ? whole : { ...whole, project: context.outline, isOutline: true };
+  const short = { ...outline, project: shortenProject(outline.project), reference: '' };
+  const usedGuide = { ...short, guide: guideForUsedPlugins(whole.guide, context.usedBlocks) };
+  const noGuide = { ...usedGuide, guide: '', borrowCode: shortenProject(whole.borrowCode) };
+  const newestOnly = { ...noGuide, chat: whole.chat.slice(-1) };
+  return [whole, outline, short, usedGuide, noGuide, newestOnly];
+}
+
+function promptTokens(prompt: Prompt): number {
+  const characters = prompt.messages.reduce(
+    (sum, message) => sum + message.text.length,
+    prompt.system.length,
+  );
+  return Math.ceil(characters / CHARACTERS_PER_TOKEN);
+}
+
+/** The tokens a request counts for, as a provider like Groq counts them: its words and its answer limit. */
+export function requestTokens(request: ModelRequest): number {
+  return promptTokens(request) + request.maxTokens;
+}
+
+/** The first prompt that fits with room for a whole program, or else the last and smallest, never
+ * refused. Its answer limit is the room left, up to MOST_ANSWER_TOKENS. */
+export function fitRequest(prompts: readonly [Prompt, ...Prompt[]]): ModelRequest {
+  let chosen = prompts[0];
+  for (const prompt of prompts) {
+    chosen = prompt;
+    if (promptTokens(prompt) + LEAST_ANSWER_TOKENS <= MOST_REQUEST_TOKENS) break;
+  }
+  const room = MOST_REQUEST_TOKENS - promptTokens(chosen);
+  const maxTokens = Math.min(MOST_ANSWER_TOKENS, Math.max(LEAST_ANSWER_TOKENS, room));
+  return { ...chosen, maxTokens };
+}

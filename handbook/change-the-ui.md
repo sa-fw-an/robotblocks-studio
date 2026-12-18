@@ -4,15 +4,16 @@
 
 | What | Where | Rules |
 |---|---|---|
-| A plugin's tool window, like Phrase Maker | `plugins/<name>/tools/` | this page |
+| A plugin's tool window, like Phrase maker | `plugins/<name>/tools/` | this page |
 | A plugin's picker for its own slot type | `plugins/<name>/` | this page |
+| The intro on a first visit | `plugins/intro/`, in the `intro` space | [Play an intro](#play-an-intro) |
 | The app window, block editor, menus, settings | `base/app/src/` | this page, plus [change-the-base.md](change-the-base.md) |
 
 The UI is React. Editor view state may use zustand, and only inside `base/app`.
 
 ## Add a tool window
 
-A tool is a window a user opens from a tool block or the Tools menu.
+A tool is a window a user opens from a tool block or the tools list.
 
 1. Write a React component in `tools/wiggle-view.tsx`. It gets `api` and `toolWindow`:
 
@@ -45,11 +46,165 @@ To keep work in this browser after the window closes, use `toolWindow`:
   `plugins/arpeggio/saved-marks.ts`.
   Call `saveWork` only after the user changes something, never when the window opens, so
   opening many tool blocks can't push out real work. See `plugins/arpeggio/use-arpeggio.ts`.
+  You may call it on every click: the window writes the newest work at most once a second, and
+  at once when it closes or the page hides.
 - `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
 
 Neither is ever kept in the project.
 
+`toolWindow.setUnsavedWork(true)` marks work not yet written as blocks, so closing the window asks first. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
+
+A tool reaches the rest of the window through `api.tools`:
+
+| Use | Does |
+|---|---|
+| `api.tools.open(name)` | opens another of your plugin's tools, or brings it to the front |
+| `api.tools.showBlock(id)` | scrolls the editor to a block and makes it glow |
+| `api.tools.showPalette(fullName)` | opens the side panel at a palette, like `logic.flow` |
+| `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
+| `api.tools.playProject(project, { pauseAt })` | plays a project your tool made, without saving it: its edit steps go to a throwaway copy. The run pauses each time it reaches a block in `pauseAt`, and `run.paused` names that block |
+| `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Continue, as the run buttons do |
+
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
+
+### Shared looks for a tool window
+
+Every button, box and dropdown in a tool window is already compact and in the theme's colours: 36 px tall, 44 px on a touch screen or a phone. Build the layout from these shared classes before you write your own CSS. They live in `base/app/src/tools/tool-windows.css` and `tool-parts.css`.
+
+| Class | Use it for |
+|---|---|
+| `rbs-tool-stack` | the view's parts in a column, a little apart, with room around them |
+| `rbs-tool-row` | controls side by side, wrapping when the window is narrow |
+| `rbs-tool-box` | a framed part, like a grid |
+| `rbs-tool-main` | the one main button, like **Save**, in the accent colour |
+| `rbs-tool-quiet` | a less used button with no edge, like **Report…** |
+| `rbs-tool-danger` | a button with no edge that deletes, in the error colour |
+| `rbs-tool-tabs` | a box of `aria-pressed` buttons that switch screens; the chosen one is raised |
+| `rbs-tool-field` | a `<label>` with its words above its box: `<label className="rbs-tool-field">Title <input /></label>` |
+| `rbs-tool-form` | fields side by side while they fit, with the button lined up with the boxes |
+| `rbs-tool-section` with `rbs-tool-heading` | a group of parts under a small heading |
+| `rbs-tool-card` | a soft surface for one thing, like an answer |
+| `rbs-tool-empty` | nothing to show yet: an `Icon`, a short line and the next button, in the middle |
+| `rbs-tool-status` | the small line that says how things went; add `data-problem` when it is a problem |
+
+```tsx
+<div className="rbs-tool-stack">
+  <form className="rbs-tool-form">
+    <label className="rbs-tool-field">
+      {api.text.find('find.words')}
+      <input type="search" />
+    </label>
+    <button type="submit" className="rbs-tool-main">
+      {api.text.find('find.go')}
+    </button>
+  </form>
+  <p role="status" className="rbs-tool-status">{message}</p>
+</div>
+```
+
+### The tool recipe
+
+Every tool window follows one layout, the **tool recipe**, so a learner who knows one tool knows them all:
+
+1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end.
+2. The work in the middle. It fills the window and reflows when the window is narrow or docked.
+3. A status line at the foot that says how things went.
+
+Two tools are not windows, so they follow their own layout: **Ask** is a chat docked beside the blocks, with its send button under the messages, and **Planet** fills the page.
+
+The parts come from `@rbs/plugin-api`. They take your words as props, so every word still comes from `text/`:
+
+| Part | What it draws |
+|---|---|
+| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu |
+| `ToolMoreMenu` | the ⋯ button and its menu. Arrows and Home and End move, Escape closes, and focus goes back to the button |
+| `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
+| `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |
+
+Lay them out with these classes from `tool-parts.css`:
+
+| Class | Use it for |
+|---|---|
+| `rbs-tool-recipe` | the whole view: bar, work and status line, filling the window |
+| `rbs-tool-recipe-body` | the work. It measures its own width, so CSS inside can react with `@container` |
+| `rbs-tool-split` | two parts side by side, one under the other once the work is narrower than 30rem |
+
+```tsx
+import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import type { ToolProps } from '@rbs/plugin-api';
+
+export function WiggleView({ api, toolWindow }: ToolProps) {
+  const find = api.text.find;
+  return (
+    <div className="rbs-tool-recipe">
+      <ToolActions
+        main={{ name: 'play', label: find('play'), icon: 'play', act: () => void api.tools.play() }}
+        more={{ label: find('more'), items: [{ name: 'done', label: find('done'), act: toolWindow.close }] }}
+      />
+      <div className="rbs-tool-recipe-body">{/* the work */}</div>
+      <ToolStatusLine words={find('ready')} />
+    </div>
+  );
+}
+```
+
+A tool may also say more about itself in `main.ts`. Each field is optional:
+
+| Field | What it does |
+|---|---|
+| `description` | a full text key: the one line under the title and in the tools list |
+| `group` | the full name of a tool group, like `tools.make`. A plugin adds groups with `toolGroups: [{ name, title }]`, in the order the list shows them |
+| `color` | a colour name for the tool's tile |
+| `opensDocked` | `true` when the tool opens docked in the side panel the first time. After that it opens where the user last put it |
+
+Every tool window gets the same buttons from the base: minimize, maximize, dock and close, and a grip to resize it. Minimize puts the window in the tray at the bottom of the workspace, and its work stays. On a phone a tool is a full-screen sheet with only close.
+
+## Play an intro
+
+The first time someone opens the app, the base shows an intro, once. A plugin can play its own in the `intro`
+space; the `intro` plugin does, with a 3D film. Give a piece with `intro`:
+
+```ts
+pieces: [
+  {
+    name: 'film',
+    space: 'intro',
+    order: 0,
+    label: 'intro.title',
+    intro: { view: IntroFilm, chapterLine: 'intro.chapterLine' },
+  },
+],
+```
+
+The view gets `IntroProps`: `api`, `isStill`, `skipButton`, `end` and `fail`.
+
+- Show `skipButton` with your own buttons while the intro plays. Call `end()` once it has played to its end.
+- With reduced motion `isStill` is true: show one still frame and a way to go on.
+- If it cannot play, like a browser without 3D, call `fail()`. The base shows its own still title instead.
+- Stop a button's press from reaching the intro (`stopPropagation`): any other press or key leaves it.
+
+The base owns leaving. Skip, a key or a press fades to black quickly. After `end()` it fades to black, shows
+the chapter line, and fades up into the next screen. The view goes once the screen is black, so free what it
+holds when it goes. With no intro piece, or after `fail()`, the base shows a still title with the app's icon.
+
+## Add a button to the stage window
+
+A plugin can put buttons in the stage window's header, before minimize and maximize, in the `stage.buttons` space.
+They show in the window, in full screen and on a phone. Lower `order` comes first.
+
+- A piece with `act` and `icon` gets an icon button from the base, named by `label`.
+- A piece with `view` draws itself, like a button that opens a menu or asks first. Use the parts from
+  `@rbs/plugin-api`: `IconButton`, `Dropdown` with `icon`, and `DialogBox`.
+
+```ts
+pieces: [
+  { name: 'grid', space: 'stage.buttons', order: 100, label: 'stage.buttons.grid', view: GridButton },
+],
+```
+
+See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a plain
+`rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
+`plugins/turtle/wrap-button.tsx`.
 
 ## Add an item to a block's menu
 
@@ -72,6 +227,51 @@ blockMenuItems: [
 ```
 
 `label` is a full text key. `icon` names one of the base's icons. See `plugins/music/stack-sound.ts` for a real one.
+
+## Add an item to the project menu
+
+The project menu opens from the project's title in the toolbar. A plugin can add an item to it, after Examples…, for a
+job about the whole project. The menu closes, then `act` runs with the plugin's own `api`. List it in `main.ts`:
+
+```ts
+projectMenuItems: [
+  {
+    name: 'open',
+    label: 'save-points.open',
+    help: 'save-points.toolLine',
+    icon: 'bookmark',
+    act: (api) => {
+      api.tools.open('list');
+    },
+  },
+],
+```
+
+`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`.
+
+## Add a keyboard shortcut
+
+A plugin can give an Alt shortcut, like Alt+E. List it in `main.ts`:
+
+```ts
+shortcuts: [
+  {
+    name: 'clear',
+    keys: 'Alt+E',
+    text: 'wiggle.shortcuts.clear',
+    run: (api) => {
+      askToClear(api);
+    },
+  },
+],
+```
+
+- `keys` is Alt and one letter or digit, with Shift if you want it: `Alt+E` or `Alt+Shift+2`. The key is found by where it sits on the keyboard, so it works with any layout, and on a Mac, where Alt changes the letter typed.
+- `text` is a full text key with `keys` (the keys as Help shows them) and `action` (what it does) under it. Help › Keyboard shortcuts lists it after the app's own keys.
+- Instead of `run`, a shortcut can name one of the plugin's exporters, like `exporter: 'svg'`. Pressing it then saves the file as the project menu's Export… does.
+- It does nothing while the user types in a text box.
+- The base's own keys always win, and so does the plugin loaded first. A test in `apps/studio/tests/plugin-shortcuts.test.ts` fails if a shortcut clashes or is written another way.
+- Something that can't be undone asks first. See `plugins/stage/clear-question.ts`.
 
 ## Words
 
@@ -115,6 +315,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Every control works with the keyboard, in a sensible order.
 - Every button and input has a name a screen reader can say. Icons alone need an `aria-label` from `text/`.
 - Focus is always visible. Use `--ui-focus`.
+- A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
 - Something that changes without a click, like a result, is said out loud with `api.announce('key')`.
 - Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
 - Touch targets are big enough for a finger on a phone.

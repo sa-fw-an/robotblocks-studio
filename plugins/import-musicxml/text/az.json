@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML faylları",
+  "description": "Musiqi idxalına MusicXML nota faylları (.musicxml, .xml və sıxılmış .mxl) oxumağa imkan verir.",
+  "notXml": "Bu fayl MusicXML faylı deyil: XML deyil və ya xarabdır.",
+  "notMusicXml": "Bu XML faylı MusicXML nota yazısı deyil.",
+  "brokenMxl": "Bu sıxılmış MusicXML faylı (.mxl) xarabdır və ya içində partitura yoxdur.",
+  "tooLong": "Bu musiqi həddən uzun çalınardı: onun təkrarları və ya D.C. və D.S. keçidləri həddən çox dövr edir. Fayl xarab ola bilər."
+}

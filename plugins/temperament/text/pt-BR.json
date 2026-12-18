@@ -1,5 +1,108 @@
 {
+  "title": "Temperamento",
+  "description": "Veja e ouça cada passo de um sistema de afinação, com a proporção e os cents, e guarde como um bloco definir temperamento.",
+  "templates": {
+    "temperament": "temperamento"
+  },
   "temperament": {
-    "label": "temperamento"
+    "label": "temperamento",
+    "help": "Clique para abrir a ferramenta Temperamento. Coloque um bloco definir temperamento dentro para começar com a afinação dele."
+  },
+  "tuning": "Temperamento",
+  "base": "Altura base",
+  "playAll": "Tocar tudo",
+  "stop": "Parar",
+  "makeBlocks": "Criar blocos",
+  "editAsCustom": "Editar como personalizado",
+  "addStep": "Adicionar passo",
+  "removeStep": "Tirar passo",
+  "ratioOf": "Proporção do passo {number}",
+  "centsOf": "Cents do passo {number}",
+  "refused": "Isso não cabe: cada passo precisa ser mais alto que o anterior e mais baixo que a oitava, onde o temperamento se repete.",
+  "circle": "Cada passo do temperamento em um círculo de semitons iguais",
+  "playStep": "Tocar o passo {number}",
+  "table": {
+    "step": "Passo",
+    "ratio": "Proporção",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Semitom igual mais próximo, cents de diferença"
+  },
+  "temperaments": {
+    "equal": "igual (12 passos)",
+    "just": "entonação justa",
+    "pythagorean": "Pitagórico",
+    "meantone": "mesotônico (1/4 de coma, 12 passos)",
+    "equal-5": "igual (5 passos)",
+    "equal-7": "igual (7 passos)",
+    "equal-17": "igual (17 passos)",
+    "equal-19": "igual (19 passos)",
+    "equal-31": "igual (31 passos)",
+    "meantone-third": "mesotônico (1/3 de coma, 19 passos)",
+    "meantone-quarter": "mesotônico (1/4 de coma, 21 passos)",
+    "custom": "personalizado"
+  },
+  "steps": {
+    "makeTemperament": "Criar um bloco de temperamento",
+    "copyToCustom": "Copiar para o temperamento personalizado",
+    "changeStep": "Mudar um passo do temperamento personalizado",
+    "addStep": "Adicionar um passo ao temperamento personalizado",
+    "removeStep": "Tirar um passo do temperamento personalizado",
+    "divideEqually": "Dividir o temperamento personalizado em passos iguais",
+    "changeOctave": "Mudar a oitava do temperamento personalizado",
+    "loadScala": "Carregar um arquivo .scl no temperamento personalizado",
+    "stackRatio": "Empilhar uma proporção no temperamento personalizado",
+    "newTemperament": "Criar um novo temperamento",
+    "renameTemperament": "Renomear um temperamento",
+    "applyPreview": "Aplicar as mudanças ouvidas antes"
+  },
+  "saveScala": "Salvar como arquivo .scl",
+  "equalDivision": "Divisões iguais",
+  "fromStep": "Do passo",
+  "toStep": "ao passo",
+  "divisions": "Divisões",
+  "divide": "Dividir",
+  "octaveSpace": "Tamanho da oitava",
+  "changeOctave": "Mudar oitava",
+  "scalaProblems": {
+    "empty": "Esse arquivo .scl está vazio: não tem descrição nem contagem de alturas.",
+    "badCount": "Esse arquivo .scl não tem uma contagem de alturas, de 1 a 500, depois da descrição.",
+    "wrongCount": "Esse arquivo .scl diz que tem {expected} alturas, mas tem {found}.",
+    "badPitch": "Esse arquivo .scl tem uma linha que não é uma altura: “{line}”. Uma altura é em cents, como 701.955, ou uma proporção, como 3/2.",
+    "notRising": "Cada altura nesse arquivo .scl precisa ser mais alta que a anterior.",
+    "unreadable": "Não foi possível ler esse arquivo.",
+    "badJson": "Esse arquivo .json não pode ser lido: ele precisa de uma contagem de alturas e suas proporções, de 1 até a oitava.",
+    "wrongType": "Escolha um arquivo .scl ou .json."
+  },
+  "toolDescription": "Mude como as notas são afinadas",
+  "more": "Mais ações",
+  "customHeading": "Mudar o temperamento personalizado",
+  "status": "{temperament}: passos: {count}, a partir de {base}, {hertz} Hz",
+  "made": "O bloco de temperamento foi feito. Desfazer tira ele de volta.",
+  "importFile": "Importar um arquivo .scl ou .json",
+  "saveJson": "Salvar como arquivo .json",
+  "moveStep": "Cents do passo {number} no círculo",
+  "stackRatio": "Proporção repetida",
+  "ratio": "Proporção",
+  "times": "Vezes",
+  "stack": "Repetir",
+  "cancel": "Cancelar",
+  "temperamentName": "Nome",
+  "nameRefused": "Esse nome não pode ser usado: escolha um que não esteja vazio, não esteja em uso e não seja um dos temperamentos prontos.",
+  "namedHeading": "Mudar {name}",
+  "newTemperament": {
+    "action": "Novo temperamento…",
+    "title": "Novo temperamento",
+    "confirm": "Criar"
+  },
+  "renameTemperament": {
+    "action": "Renomear…",
+    "title": "Renomear temperamento",
+    "confirm": "Renomear"
+  },
+  "preview": {
+    "switch": "Ouvir as mudanças antes de aplicar",
+    "notApplied": "Ainda não aplicado",
+    "apply": "Aplicar"
   }
 }

@@ -1,5 +1,48 @@
 {
+  "title": "狀態",
+  "description": "程式執行時，即時顯示每隻海龜數值的表格，像是牠的速度和最後的音高。",
   "status": {
-    "label": "地位"
+    "label": "狀態",
+    "help": "點一下打開狀態工具：程式執行時，即時顯示每隻海龜數值的表格。在裡面放「印出」積木，每個裝一個數值，像是 x 或變數，來選擇要顯示的欄。"
+  },
+  "nothingRunning": "現在沒有東西在執行。按播放，就能在這裡看到每隻海龜的數值。",
+  "caption": "程式執行時每隻海龜的數值",
+  "thread": "海龜",
+  "time": "時間（秒）",
+  "yes": "是",
+  "no": "否",
+  "fields": {
+    "music": {
+      "tempo": "速度",
+      "meter": "拍號",
+      "key": "調",
+      "instrument": "樂器",
+      "volume": "音量",
+      "wholeNotesPlayed": "演奏的全音符數",
+      "beat": "拍",
+      "bar": "小節",
+      "lastPitch": "最後的音高"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "方向"
+    }
+  },
+  "harmony": {
+    "label": "和聲",
+    "consonant": "協和",
+    "dissonant": "不協和",
+    "parallelFifths": "平行五度",
+    "parallelOctaves": "平行八度",
+    "hiddenFifths": "隱伏五度",
+    "hiddenOctaves": "隱伏八度"
+  },
+  "toolLine": "在執行時看數值變化",
+  "play": "播放",
+  "statusLine": {
+    "ready": "按播放，看數值怎麼變化。",
+    "running": "執行中。積木執行時數值會跟著更新。",
+    "noStart": "按下播放時還沒有東西會開始。加一個啟動積木，然後按播放。"
   }
 }

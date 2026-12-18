@@ -1,11 +1,18 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
-import type { HitBooking, NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { HitBooking, NoteBooking, PreviewStep } from '../../sound/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
 import { KeyboardView } from '../keyboard-view';
@@ -67,7 +74,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, _word, _blocks, label) => ({
+    addActionStep: (_project, _action, label) => ({
       label,
       source: 'tool',
       changes: [],
@@ -78,14 +85,38 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
 
 function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
+    ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
-    mode: 'floating',
-    saved: undefined,
-    save: () => undefined,
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
+  };
+}
+
+// Like the real preview, each step sounds at its own time, on page timers here.
+function playInTime(
+  record: ToolRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  let milliseconds = 0;
+  const timers = steps.map((step, place) => {
+    const timer = setTimeout(() => {
+      record.played.push(...step.notes);
+      record.hits.push(...step.hits);
+      showStep(place);
+    }, milliseconds);
+    milliseconds += step.seconds * 1000;
+    return timer;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
   };
 }
 
@@ -102,6 +133,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
     hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
     holdNow: (note: Omit<NoteBooking, 'at' | 'length'>) => record.held.push(note),
     releaseNow: (channel: string) => record.released.push(channel),
+    listInstruments: () => ['sound.piano', 'drums.snare', 'drums.kick'],
+    playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
+      playInTime(record, steps, showStep),
   };
   return startPlugins({
     catalog: [

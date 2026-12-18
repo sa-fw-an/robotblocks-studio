@@ -1,60 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "开始"
-    },
-    "types": {
-      "number": "數字",
-      "text": "文本."
+  "pickers": {
+    "ok": "确定",
+    "close": "关闭",
+    "typeValue": "输入一个值",
+    "quickPicks": "快速选择",
+    "choices": "选项",
+    "keys": "数字键",
+    "deleteLast": "删掉最后一位数字",
+    "changeSign": "切换正负号",
+    "point": "小数点",
+    "yes": "是",
+    "no": "否",
+    "names": "名称",
+    "newName": "新名称",
+    "files": "文件",
+    "noFiles": "这个项目还没有文件。",
+    "problems": {
+      "unreadable": "这个值读不出来，所以保留上一个正确的值。",
+      "tooSmall": "请选 {min} 或更大的数。",
+      "notMoreThan": "请选一个比 {more} 大的数。",
+      "tooBig": "请选 {max} 或更小的数。",
+      "notWhole": "请选一个整数。",
+      "notAllowed": "请从这些里选一个：{allowed}。",
+      "empty": "这里不能为空。"
     }
   },
+  "access": {
+    "workspace": "积木",
+    "emptyWorkspace": "积木，空的",
+    "stack": "第 {number} 组",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}：{value}",
+    "empty": "空",
+    "yes": "是",
+    "no": "否",
+    "placeholder": "{name}，不可用",
+    "hiddenBlocks": "隐藏了 {count} 个积木",
+    "insideBlock": "在 {block} 里面",
+    "insideMouth": "在 {block} 的 {mouth} 里面",
+    "inSlot": "在 {block} 的 {slot} 里",
+    "position": "第 {position} 个积木，共 {count} 个",
+    "shapes": {
+      "command": "命令",
+      "holder": "容器",
+      "start": "开始",
+      "end": "结尾",
+      "value": "值，{type}",
+      "yes-no": "是或否"
+    },
+    "mouthsOne": "1 个嘴巴",
+    "mouthsMany": "{count} 个嘴巴",
+    "types": {
+      "number": "数字",
+      "text": "文本",
+      "yes-no": "是或否",
+      "anything": "任何值"
+    },
+    "spots": {
+      "next": "在 {block} 后面",
+      "aboveStack": "在 {block} 上面",
+      "newStack": "在这里新建一组"
+    },
+    "onlyChoice": "{spot}，唯一的位置",
+    "pickedUp": "正在移动 {block}。用方向键选位置，按 Enter 放下，按 Escape 取消。",
+    "nowhereToMove": "{block} 没有地方可以移动",
+    "moved": "已移动 {block}",
+    "notMoved": "{block} 留在原地",
+    "moveCancelled": "已取消移动",
+    "pulledOut": "已拉出 {slot}",
+    "cantPullOut": "{slot} 不能拉出来",
+    "deleted": "已删除 {block}",
+    "cut": "已剪切 {block}",
+    "selectedOne": "选中了 1 个积木",
+    "selectedMany": "选中了 {count} 个积木",
+    "selectionCleared": "已取消选择",
+    "selectionDeleted": "已删除选中的积木",
+    "selectionCut": "已剪切选中的积木",
+    "selectionCopied": "已复制选中的积木",
+    "selectionDuplicated": "已创建选中积木的副本",
+    "failed": "{block} 出了问题：{problem}",
+    "undid": "已撤销：{label}",
+    "collapsed": "已折叠",
+    "collapsedNow": "已折叠 {block}",
+    "expandedNow": "已展开 {block}",
+    "cantCollapse": "{block} 不能折叠",
+    "redid": "已重做：{label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "拼一拼，玩一玩，做出来。",
+      "skipIntro": "跳过",
+      "anyKey": "按任意键开始",
+      "pickerTitle": "今天你想做什么？",
+      "pickerAbout": "选一个你最想先做的东西。它的积木和工具会排在最前面。",
+      "pickerHelp": "你随时可以在设置里更改。用方向键选择，按 Enter 开始。",
+      "begin": "开始",
+      "skipPicker": "跳过",
+      "home": "主页",
+      "homeTitle": "欢迎回来",
+      "closeHome": "关闭主页",
+      "lastProject": "上一个项目",
+      "continue": "继续",
+      "savedWhen": "保存于 {when}",
+      "savedJustNow": "刚刚保存",
+      "newProject": "新项目",
+      "newProjectAbout": "从一个空白工作空间开始",
+      "examples": "示例",
+      "examplesAbout": "打开一个可以直接播放的项目",
+      "myProjects": "我的项目",
+      "noProjects": "你做的项目都保存在这里，就在这个浏览器里。"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
     "spaces": {
       "toolbar": "工具栏",
+      "palettes": "积木面板",
       "workspace": "工作空间",
+      "stage": "舞台",
+      "tools": "工具",
       "status": "状态"
     },
+    "untitled": "未命名项目",
     "undo": "撤销",
+    "redo": "重做",
+    "runControls": "运行控制",
     "play": "播放",
     "stop": "停止",
     "pause": "暂停",
+    "resume": "继续",
+    "step": "单步",
+    "normal": "正常",
+    "slow": "慢速",
+    "speedNow": "{slow}（现在 {speed}）",
+    "noStartHint": "先添加一个“开始”积木，再按播放。",
+    "runStatus": {
+      "running": "正在运行",
+      "paused": "已暂停",
+      "stopped": "已停止"
+    },
+    "saveState": {
+      "saved": "已保存",
+      "saving": "正在保存…",
+      "failed": "未保存"
+    },
+    "seed": "种子 {seed}",
+    "pieceFailed": "这部分停止工作了",
+    "pieceOff": "{label}：{why}",
+    "openSettings": "设置",
+    "more": "更多",
+    "notifications": {
+      "close": "关闭",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "帮助",
+      "blockHelp": "积木帮助",
+      "shortcuts": "键盘快捷键",
+      "about": "关于"
+    },
+    "blockHelp": {
+      "title": "积木帮助",
+      "close": "关闭积木帮助",
+      "search": "查找积木",
+      "noMatches": "没有符合搜索的积木。"
+    },
+    "about": {
+      "title": "关于 RobotBlocks Studio",
+      "close": "关闭“关于”",
+      "name": "RobotBlocks Studio",
+      "version": "版本 {version}",
+      "licenceTitle": "许可证",
+      "licence": "RobotBlocks Studio 是自由软件，使用 GNU Affero 通用公共许可证第 3 版或更高版本（AGPL-3.0-or-later）。",
+      "licenceMeaning": "简单来说：任何人都可以使用、学习、分享和修改它。谁分享修改过的版本，或者在网上运行修改过的版本给别人用，就必须用同样的许可证分享它的代码。",
+      "thanksTitle": "致谢",
+      "builtOn": "它建立在更早的开源作品之上：一些示例项目、声音、表格和代码来自其他自由项目。代码附带的 NOTICE.md 文件写明了它们的作者。",
+      "translators": "感谢每一位把这些文字翻译成其他语言的人。"
+    },
+    "settings": {
+      "title": "设置",
+      "close": "关闭设置",
+      "search": "搜索设置",
+      "noMatches": "没有符合搜索的设置。",
+      "sections": {
+        "general": "常规",
+        "look": "外观和大小",
+        "plugins": "插件"
+      },
+      "reset": "恢复默认",
+      "scope": {
+        "user": "所有项目",
+        "project": "这个项目"
+      },
+      "range": "从 {min} 到 {max}。",
+      "steps": {
+        "change": "更改设置",
+        "reset": "恢复设置"
+      },
+      "theme": {
+        "label": "主题",
+        "help": "浅色、深色、高对比度，或跟随这台设备。马上生效。",
+        "light": "浅色",
+        "dark": "深色",
+        "high-contrast": "高对比度",
+        "system": "跟随系统"
+      },
+      "language": {
+        "label": "语言",
+        "help": "积木上和窗口里的文字。"
+      },
+      "textSize": {
+        "label": "文字大小",
+        "help": "窗口里文字的大小。",
+        "small": "小",
+        "normal": "正常",
+        "large": "大",
+        "extra-large": "特大"
+      },
+      "blockStyle": {
+        "label": "积木样式",
+        "help": "柔和的颜色很安静；经典的颜色很鲜艳。",
+        "soft": "柔和",
+        "classic": "经典"
+      },
+      "blockSize": {
+        "label": "积木大小",
+        "help": "积木越大越容易点。",
+        "normal": "正常",
+        "large": "大",
+        "extra-large": "特大"
+      },
+      "slowSpeed": {
+        "label": "慢速速度",
+        "help": "开启慢速时，每个积木之间等待的秒数。"
+      },
+      "pluginsIntro": "插件会添加积木和工具。你可以打开预设里没有的插件。",
+      "whatYouMake": {
+        "label": "你想做什么",
+        "help": "哪些积木和工具排在最前面。改了它，下面的插件也会跟着变。"
+      },
+      "server": {
+        "label": "服务器地址",
+        "help": "你电脑上的服务器可以添加“提问”和“星球”。留空就自己独立使用。",
+        "example": "http://localhost:8787",
+        "off": "你在独自工作。",
+        "connecting": "正在连接…",
+        "lost": "连接断开了，正在重试。请检查服务器是否在运行。",
+        "connected": "已连接：这个服务器提供 {features}。",
+        "offersNothing": "已连接，但这个服务器现在什么也没提供。",
+        "badAddress": "这不是网址。网址以 http:// 或 https:// 开头。",
+        "turnOn": "打开 {plugins}",
+        "allOn": "它提供的功能都已打开"
+      },
+      "install": "安装应用",
+      "installHelp": "把 RobotBlocks Studio 装到这台设备上，它会像应用一样打开，没有网络也能用。"
+    },
     "project": {
-      "newProject": "新项目",
-      "myProjects": "我的项目…",
-      "shortcuts": "键盘快捷键"
+      "close": "关闭“我的项目”"
+    },
+    "projectMenu": {
+      "label": "项目",
+      "button": "{title}，项目菜单",
+      "close": "关闭项目菜单",
+      "save": "保存",
+      "saveHelp": "在这台设备上保存为文件。",
+      "saveCopy": "保存副本",
+      "saveCopyHelp": "一个有相同积木的新文件。",
+      "open": "打开…",
+      "openHelp": "从“我的项目”或文件打开项目。",
+      "newProject": "新建",
+      "newProjectHelp": "从一个空白工作空间开始。",
+      "examples": "示例…",
+      "examplesHelp": "现成的项目，可以播放和修改。",
+      "export": "导出…",
+      "exportHelp": "做成图片、声音或文件来分享。",
+      "fileOf": "一个 .{extension} 文件"
+    },
+    "examples": {
+      "title": "示例",
+      "close": "关闭示例",
+      "intro": "选一个示例，把它的副本作为新项目打开。",
+      "missingBlocks": "它的一些积木应用里还没有",
+      "openFailed": "这个示例打不开。请确认已经联网，然后再试一次。",
+      "search": "查找示例",
+      "noMatches": "没有符合搜索的示例。"
     },
     "shortcuts": {
       "title": "键盘快捷键",
+      "close": "关闭键盘快捷键",
+      "keys": "按键",
+      "action": "作用",
+      "groups": {
+        "app": "任何地方",
+        "editor": "积木",
+        "moving": "移动积木",
+        "plugins": "来自插件"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "空格键",
+          "action": "播放或停止。当读取按键的程序在运行时，空格键交给程序：按 Escape 停止"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "播放"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "关闭打开的内容，或者停止"
+        },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "撤销"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "重做"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "保存到文件"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "打开文件"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "跳到窗口的下一部分或上一部分"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "隐藏或显示侧边面板"
+        },
+        "help": {
+          "keys": "?",
+          "action": "当前选中积木的帮助"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "下一个或上一个积木"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "进入积木里面"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "回到包含这个积木的积木"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "这一组的第一个或最后一个积木"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "下一组或上一组"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "打开插槽的选择器，或拿起积木"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "只拿起这个积木，不带下面的积木"
+        },
+        "run": {
+          "keys": "R",
+          "action": "运行这一组"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "删除这个积木"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "折叠或展开这个积木"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "把插槽里的值拉出来，变成一个积木"
+        },
+        "menu": {
+          "keys": "Shift+F10，菜单键",
+          "action": "积木菜单"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "跳到积木面板"
+        },
+        "search": {
+          "keys": "/",
+          "action": "搜索积木面板"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "在搜索框里：添加第一个结果"
+        },
+        "pan": {
+          "keys": "Alt+方向键",
+          "action": "移动视图"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "复制、剪切、粘贴、创建副本"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "放大、缩小、回到 100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "显示所有积木"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "播放"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "停止"
+        },
+        "stageSize": {
+          "keys": "Shift+空格键",
+          "action": "让舞台占满屏幕，或者放回它的窗口"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "向上或向下移动视图"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "没有选中积木时：去到工作空间的最下面"
+        },
+        "moveStack": {
+          "keys": "Shift+方向键",
+          "action": "移动选中的积木组，或者当前选中积木所在的积木组"
+        },
         "chooseSpot": {
-          "keys": "方向键"
+          "keys": "方向键",
+          "action": "选择积木放在哪里"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "放在那里"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "放回原处"
         }
       }
     },
+    "openReport": {
+      "label": "打开时我们改了什么",
+      "close": "好的，关闭",
+      "fixedOne": "我们修复了这个项目里的 1 个问题。",
+      "fixedMany": "我们修复了这个项目里的 {count} 个问题。",
+      "needsPluginOne": "1 个积木需要 {plugin} 插件。",
+      "needsPluginMany": "{count} 个积木需要 {plugin} 插件。",
+      "notInAppOne": "1 个积木在这个应用里不可用，所以它显示为灰色积木，积木组运行到它时会停下来。",
+      "notInAppMany": "{count} 个积木在这个应用里不可用，所以它们显示为灰色积木，积木组运行到其中一个时会停下来。",
+      "unknownOne": "1 个积木是这个版本的 RobotBlocks Studio 不认识的新积木，所以不能使用。",
+      "unknownMany": "{count} 个积木是这个版本的 RobotBlocks Studio 不认识的新积木，所以不能使用。",
+      "newerPlugin": "这个项目用的是更新版本的 {plugin} 插件，所以有些积木暂时不能使用。",
+      "upgradeFailed": "我们没能更新 {plugin} 的积木，所以它们暂时不能使用。",
+      "missingAsset": "缺少文件 {name}。",
+      "tooManyBlocks": "什么也没有添加：一个项目最多只能有 50,000 个积木。"
+    },
+    "stageMoveHelp": "方向键移动舞台。Shift 加方向键改变它的大小。",
+    "tools": {
+      "maximize": "最大化",
+      "restore": "恢复大小",
+      "dock": "停靠在侧边面板旁边",
+      "undock": "浮在窗口上面",
+      "close": "关闭",
+      "docked": "停靠的工具",
+      "moveHelp": "Alt 加方向键移动这个窗口。Alt、Shift 加方向键改变它的大小。",
+      "stopped": "这个工具停止工作了。",
+      "reopen": "重新打开",
+      "closeQuestion": "不创建积木就关闭 {tool} 吗？",
+      "closeYes": "关闭",
+      "closeNo": "保持打开",
+      "minimize": "最小化",
+      "backToWindow": "回到窗口",
+      "minimizeStage": "最小化舞台",
+      "maximizeStage": "最大化舞台"
+    },
+    "export": {
+      "working": "正在制作 {name}…",
+      "done": "{name} 做好了。",
+      "failed": "{name} 没能做出来。"
+    },
+    "toolsList": {
+      "search": "查找工具",
+      "noMatches": "没有符合搜索的工具。",
+      "moreTools": "更多工具",
+      "noTools": "还没有打开任何工具。",
+      "turnOn": "打开工具"
+    },
+    "presets": {
+      "saveTitle": "另存为预设",
+      "openTitle": "打开预设",
+      "close": "关闭",
+      "saveIntro": "把现在打开的插件和你的设置保存为一个预设文件，可以分享给你的班级。主题和语言仍由每个人自己决定。",
+      "nameLabel": "预设名称",
+      "save": "保存预设",
+      "untitled": "我的预设",
+      "saved": "{name} 已保存。把这个文件分享给你的班级吧。",
+      "fileLabel": "选择一个预设文件…",
+      "notPreset": "这不是预设文件。",
+      "switchTitle": "切换预设？",
+      "switchQuestion": "切换到 {name} 吗？你的项目会保持打开。",
+      "switchYes": "切换",
+      "switchNo": "取消",
+      "saveButton": "另存为预设…",
+      "openButton": "打开预设…"
+    },
+    "tray": {
+      "label": "最小化的窗口",
+      "bringBack": "恢复 {name}"
+    },
     "languageName": "简体中文",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "积木面板栏宽度",
+    "rail": {
+      "label": "积木面板和工具",
+      "panel": "侧边面板",
+      "blocks": "积木",
+      "tools": "工具",
+      "add": "添加",
+      "addTitle": "添加插件",
+      "showPanel": "显示侧边面板",
+      "hidePanel": "隐藏侧边面板",
+      "nothingToAdd": "所有插件都已经在你的组合里了"
+    },
+    "phone": {
+      "bar": "视图",
+      "views": "主区域",
+      "palettes": "积木面板",
+      "blocks": "积木",
+      "stage": "舞台",
+      "tools": "工具"
+    },
+    "pseudoReversedName": "英语，单词反转（测试）",
+    "pseudoRightToLeftName": "英语，从右到左（测试）",
+    "skipToBlocks": "跳到积木",
+    "skipToStage": "跳到舞台",
+    "skipToRunControls": "跳到运行控制",
+    "spaceWithOneBlock": "{space}，1 个积木",
+    "spaceWithBlocks": "{space}，{count} 个积木"
   },
   "storage": {
     "myProjects": "我的项目",
     "newProject": "新项目",
+    "openFile": "打开文件…",
+    "open": "打开",
+    "rename": "重命名",
     "delete": "删除",
     "save": "保存",
-    "cancel": "取消"
+    "cancel": "取消",
+    "untitled": "未命名",
+    "projectName": "项目名称",
+    "noProjects": "还没有项目。新建一个开始吧。",
+    "deleteQuestion": "删除这个项目吗？删除后不能恢复。",
+    "exportAll": "全部导出",
+    "importBackup": "导入备份…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "下载旧版本",
+    "sameProject": "这个项目已经在“我的项目”里了：",
+    "replace": "替换它",
+    "keepBoth": "两个都保留",
+    "fileType": "RobotBlocks 项目",
+    "openableFiles": "RobotBlocks 能打开的文件",
+    "openFailed": "打不开这个文件",
+    "saveFailed": "保存不了这个文件",
+    "saveFailedWords": "你的项目还在这里。再试一次，或者保存到别的地方。",
+    "fileProblem": "{title}。{problem}",
+    "openChoice": {
+      "title": "替换还是合并？",
+      "words": "“替换”会打开 {title} 来代替这个项目。“合并”会把它的积木加到这个项目里；这个项目的设置保持不变。",
+      "replace": "替换",
+      "merge": "合并",
+      "mergeStep": "合并项目"
+    },
+    "saved": "已保存",
+    "saving": "正在保存…",
+    "full": "保存不了。你的浏览器空间不够了。请马上下载你的项目。",
+    "download": "下载",
+    "openInAnotherTab": "这个项目在另一个标签页里打开着。",
+    "updateTitle": "更新已就绪",
+    "updateReady": "新版本准备好了。做完后刷新一下好吗？",
+    "updateNeeded": "这个版本需要的一个文件不见了。刷新一下来获取新版本。",
+    "reload": "刷新",
+    "later": "稍后",
+    "fileProblems": {
+      "notAProject": "这不是 RobotBlocks 项目。",
+      "damaged": "这个项目文件损坏了。",
+      "newerFormat": "这个项目是用更新版本的 RobotBlocks Studio 做的。刷新一下来更新。",
+      "badPath": "这个文件里有些部分放在奇怪的位置，所以我们没有打开它。",
+      "tooManyFiles": "这个文件的部分太多了（超过 1,000 个）。",
+      "projectTooBig": "这个项目太大，打不开（超过 20 MB）。",
+      "assetTooBig": "这个文件里有一个声音或图片太大了（超过 20 MB）。",
+      "assetsTooBig": "这个文件里的声音和图片加起来太大了（超过 100 MB）。",
+      "backupTooBig": "这个备份太大，打不开（超过 500 MB，或者有一个项目超过 120 MB）。",
+      "tooManyBlocks": "什么也没有添加：一个项目最多只能有 50,000 个积木。"
+    }
   },
   "editor": {
+    "palettes": "积木面板",
+    "search": "搜索积木",
+    "clearSearch": "清除搜索",
+    "searchResults": "搜索结果",
+    "expandAll": "全部展开",
+    "collapseAll": "全部折叠",
+    "openAllPalettes": "展开所有积木面板",
+    "closeAllPalettes": "收起所有积木面板",
+    "noResults": "没有符合的积木",
+    "yes": "是",
+    "no": "否",
+    "choosePicture": "选择图片",
+    "chooseSound": "选择声音",
+    "chooseFile": "选择文件",
     "close": "关闭",
+    "trash": "回收站",
+    "trashEmpty": "回收站是空的。",
     "restore": "恢复",
+    "restoreAll": "全部恢复",
+    "showStack": "显示积木组 {stack}",
+    "emptyTrash": "清空回收站",
+    "emptyTrashAsk": "永久删除这些积木吗？",
+    "emptyTrashYes": "是的，清空",
+    "emptyTrashNo": "不，保留它们",
+    "deletedJustNow": "刚刚删除",
+    "deletedWhen": "删除于 {when}",
+    "moreBlocks": "还有 {count} 个",
+    "deleteForever": "永久删除",
+    "deleteForeverAsk": "永久删除这个吗？",
+    "deleteForeverNo": "保留它",
+    "showAll": "显示所有积木",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "help": "幫助",
+    "select": "选择积木",
+    "blockMenu": "积木菜单",
+    "workspaceMenu": "工作空间菜单",
+    "help": "帮助",
+    "example": {
+      "title": "示例：把它拖出来，或点一下添加",
+      "add": "添加 {block} 的示例：{words}"
+    },
+    "duplicate": "创建副本",
+    "duplicateJustThis": "只给这一个积木创建副本",
+    "takeOutJustThis": "只拿出这一个积木",
+    "copy": "复制",
     "delete": "删除",
-    "paste": "貼上",
-    "undo": "撤销"
+    "addSlot": "添加 {slot}",
+    "removeSlot": "移除 {slot}",
+    "paste": "粘贴",
+    "tidyUp": "整理",
+    "needsPlugin": "这个积木需要 {plugin} 插件。",
+    "belongsInside": "这个积木放在“{block}”积木里面效果最好。",
+    "warning": "警告",
+    "blocksInTrashOne": "1 个积木",
+    "collapse": "折叠",
+    "expand": "展开",
+    "expandBadge": "展开 {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} 出了问题",
+    "showMe": "带我去看",
+    "blocksInTrash": "{count} 个积木",
+    "steps": {
+      "add": "添加积木",
+      "move": "移动积木",
+      "delete": "删除积木",
+      "restore": "恢复积木",
+      "restoreAll": "恢复所有积木",
+      "duplicate": "创建积木副本",
+      "paste": "粘贴积木",
+      "tidy": "整理",
+      "collapse": "折叠积木",
+      "expand": "展开积木",
+      "setSlot": "更改值"
+    },
+    "errors": {
+      "pluginBug": "这个积木内部出了问题。",
+      "tooDeep": "动作里面套了太多层动作。",
+      "tooManyThreads": "同时运行的积木组太多了。",
+      "missingPlugin": "这个积木需要一个已关闭的插件。",
+      "needsNumber": "这里需要一个数字，但收到的是 {value}。",
+      "needsText": "这里需要文本，但收到的是 {value}。",
+      "needsYesNo": "这里需要“是”或“否”，但收到的是 {value}。",
+      "runningBlock": "不能移除正在运行的积木。",
+      "tooManyEdits": "这个程序对自己做了太多更改。",
+      "tooSmall": "{value} 在这里太小了。",
+      "tooBig": "{value} 在这里太大了。",
+      "needsWhole": "这里需要一个整数，但收到的是 {value}。",
+      "notAllowed": "{value} 不是这里的选项之一。",
+      "empty": "这里不能为空。"
+    },
+    "myBlocks": {
+      "title": "我的积木",
+      "saveTitle": "保存到“我的积木”",
+      "nameLabel": "名称",
+      "save": "保存",
+      "cancel": "取消",
+      "needs": "需要 {plugin} 插件"
+    }
+  },
+  "plugins": {
+    "search": "查找插件",
+    "noMatches": "没有符合搜索的插件。",
+    "reset": "恢复成预设",
+    "turnAllOn": "全部打开",
+    "turnAllOff": "全部关闭",
+    "tagNeeds": "需要 {names}",
+    "tagNeededBy": "{names} 需要它",
+    "askTurnOn": "{plugin} 还需要 {names}。也把它们打开吗？",
+    "askTurnOff": "{names} 需要 {plugin}。把它们全部关闭吗？",
+    "placeholders": "这些插件的积木会显示为灰色的占位积木，直到你重新打开插件。",
+    "turnOnTitle": "打开插件？",
+    "turnOffTitle": "关闭插件？",
+    "turnOff": "关闭",
+    "cancel": "取消",
+    "offer": "这个项目用到了 {names}。现在打开吗？",
+    "turnOn": "打开",
+    "notNow": "暂时不要",
+    "openSettings": "{name} 设置",
+    "groups": {
+      "blocks": "积木",
+      "tools": "工具",
+      "files": "文件",
+      "app": "应用",
+      "other": "其他"
+    }
   }
 }

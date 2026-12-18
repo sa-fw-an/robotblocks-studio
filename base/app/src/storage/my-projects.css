@@ -83,10 +83,6 @@
   box-sizing: border-box;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
   font-size: 1rem;
 }
 

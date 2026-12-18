@@ -1,5 +1,53 @@
 {
+  "title": "Créateur de rythme",
+  "description": "Des règles de tambour que tu coupes en rythmes, puis que tu gardes en blocs tambour et rythme.",
+  "templates": {
+    "rhythm-maker": "créateur de rythme"
+  },
   "rhythm-maker": {
-    "label": "créateur de rythme"
-  }
+    "label": "créateur de rythme",
+    "help": "Clique dessus pour ouvrir le Créateur de rythme. Chaque bloc définir le tambour ou définir l'instrument à l'intérieur crée une règle, aussi longue que les blocs rythme qu'il contient."
+  },
+  "tool": {
+    "rulers": "Règles",
+    "playAll": "Tout jouer",
+    "stop": "Arrêter",
+    "playRuler": "Jouer {drum}",
+    "stopRuler": "Arrêter {drum}",
+    "saveRhythms": "Enregistrer les rythmes",
+    "saveDrumMachine": "Enregistrer la boîte à rythmes",
+    "undo": "Annuler",
+    "clear": "Effacer",
+    "mode": "Un clic sur une partie va",
+    "split": "Couper",
+    "join": "Joindre",
+    "rest": "Silence",
+    "tap": "Taper",
+    "parts": "Parties",
+    "cell": "{drum}, partie {number}, {value}",
+    "restCell": "{drum}, partie {number}, {value}, silence",
+    "tapNow": "Tape la partie maintenant.",
+    "rhythmName": "rythme",
+    "drumAction": "action {drum}",
+    "madeRhythms": "Action de rythme créée. Annuler la retire.",
+    "madeDrumMachine": "Actions de boîte à rythmes créées. Annuler les retire.",
+    "circleView": "Vue en cercle",
+    "circle": "Les règles en anneaux, jouées dans le sens des aiguilles d'une montre depuis le haut",
+    "ringOrder": "Anneaux du milieu vers l'extérieur :",
+    "more": "Plus d'actions",
+    "view": "Montrer les règles en",
+    "rowsView": "Lignes",
+    "splitHint": "Clique sur une partie pour la couper en {parts}.",
+    "joinHint": "Clique sur une partie pour la joindre à la suivante.",
+    "restHint": "Clique sur une partie pour en faire un silence, ou pour qu'elle sonne de nouveau.",
+    "tapHint": "Clique sur une partie, attends quatre temps, puis tape un rythme dedans.",
+    "countIn": "Décompte…",
+    "playing": "Lecture en cours. Appuie sur Arrêter pour finir.",
+    "status": "Parties : {pieces}, silences : {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Enregistrer les rythmes",
+    "saveDrumMachine": "Enregistrer la boîte à rythmes"
+  },
+  "toolDescription": "Tape des motifs de batterie"
 }

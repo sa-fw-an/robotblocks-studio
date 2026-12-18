@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Export WAV",
+  "description": "Enregistre le son de ton programme en fichier WAV, créé plus vite qu'il ne joue.",
+  "label": "Fichier son WAV",
+  "nothingToSave": "Ce projet ne joue encore aucun son, donc il n'y a rien à enregistrer. Ajoute une note ou un tambour, puis exporte à nouveau."
+}

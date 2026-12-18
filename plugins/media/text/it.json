@@ -1,6 +1,63 @@
 {
   "title": "Media",
+  "description": "Immagini, testo e suoni: mostrali sul palco, vesti una tartaruga con un'immagine e leggi le parole ad alta voce.",
   "palettes": {
     "media": "Media"
+  },
+  "add-file": {
+    "label": "Aggiungi un'immagine, un suono o un file di dati…",
+    "step": "Aggiungi un file",
+    "added": "Aggiunto. Sceglilo in un blocco con una casella file.",
+    "refused": "Quel file non si può aggiungere. Usa un'immagine, un suono o un file JSON o di testo da 20 MB o meno."
+  },
+  "errors": {
+    "missingFile": "Questo browser non ha quel file. Aggiungilo di nuovo con Aggiungi un'immagine, un suono o un file di dati.",
+    "notAPicture": "Quella non è un'immagine. Inserisci un blocco immagine.",
+    "noSound": "Accendi il plugin Suono per suonare i file audio."
+  },
+  "image": {
+    "label": "immagine",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Un'immagine aggiunta al progetto, per i blocchi mostra e avatar. Se non scegli nessun file, non c'è nessuna immagine."
+  },
+  "show": {
+    "label": "mostra",
+    "slots": {
+      "size": "dimensione",
+      "what": "cosa"
+    },
+    "help": "Mostra un'immagine o un testo dove si trova la tartaruga. Un'immagine è larga dimensione passi; un testo è alto dimensione passi."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "dimensione",
+      "picture": "immagine"
+    },
+    "help": "Veste la tartaruga con un'immagine, larga dimensione passi. Senza immagine, la tartaruga tiene il suo aspetto."
+  },
+  "clear-media": {
+    "label": "cancella media",
+    "help": "Toglie le immagini che questa tartaruga ha mostrato. Il testo mostrato resta fino a pulisci."
+  },
+  "speak": {
+    "label": "parla",
+    "slots": {
+      "text": "testo"
+    },
+    "help": "Legge il testo ad alta voce con la voce del browser."
+  },
+  "play-sound-file": {
+    "label": "suona file audio",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Suona un suono aggiunto al progetto, a tempo con la musica."
+  },
+  "stop-sound-file": {
+    "label": "ferma file audio",
+    "help": "Ferma ogni file audio che sta suonando adesso, qualunque tartaruga l'abbia fatto partire."
   }
 }

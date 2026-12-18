@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { makeKeyService } from '../key-service';
 import { semitoneOf } from '../pitch-hertz';
+import { settingsOfApi } from '../player';
 import { defaultTuning } from '../thread-state';
 import { makeFakeApi } from './fake-api';
 
@@ -127,7 +128,7 @@ test('a pitch for a tool plays the same semitone with movable do on', () => {
 
   const pitch = makeKeyService(api).spellInProjectKey(B4 - 1);
 
-  expect(semitoneOf(pitch, defaultTuning(api.settings))).toBe(B4 - 1);
+  expect(semitoneOf(pitch, defaultTuning(settingsOfApi(api)))).toBe(B4 - 1);
 });
 
 test('a pitch for a tool in D minor spells the leading note C sharp', () => {
@@ -166,6 +167,7 @@ test('an open tool hears each project change, and the spelling text follows the 
     programChanged.push(() => {
       listener({ name: 'program.changed', data: {} });
     });
+    return () => undefined;
   };
   const service = makeKeyService(api);
   const heard: string[] = [];
@@ -178,4 +180,19 @@ test('an open tool hears each project change, and the spelling text follows the 
 
   expect(heard).toHaveLength(1);
   expect(heard[0]).toContain('B♭ 4');
+});
+
+test('the spelling text is worked out again only when the project changes', () => {
+  const settings = { key: 'C', mode: 'major', 'pitch-names': 'letters' };
+  const { api } = makeFakeApi({ settings });
+  const service = makeKeyService(api);
+  const inC = service.spellingNow();
+
+  settings.key = 'F';
+  const sameProject = service.spellingNow();
+  const project = { ...api.program.read() };
+  api.program.read = () => project;
+
+  expect(sameProject).toBe(inC);
+  expect(service.spellingNow()).toContain('B♭ 4');
 });

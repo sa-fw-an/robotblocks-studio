@@ -33,6 +33,8 @@ import sqrtBlock from './blocks/sqrt';
 import absBlock from './blocks/abs';
 import negativeBlock from './blocks/negative';
 import roundDownBlock from './blocks/round-down';
+import roundBlock from './blocks/round';
+import roundUpBlock from './blocks/round-up';
 import randomBlock from './blocks/random';
 import oneOfBlock from './blocks/one-of';
 import distanceBlock from './blocks/distance';
@@ -41,6 +43,16 @@ import blendBlock from './blocks/blend';
 import rescaleBlock from './blocks/rescale';
 import gcdBlock from './blocks/gcd';
 import lcmBlock from './blocks/lcm';
+import sinBlock from './blocks/sin';
+import cosBlock from './blocks/cos';
+import tanBlock from './blocks/tan';
+import asinBlock from './blocks/asin';
+import acosBlock from './blocks/acos';
+import atanBlock from './blocks/atan';
+import toDegreesBlock from './blocks/to-degrees';
+import toRadiansBlock from './blocks/to-radians';
+import piBlock from './blocks/pi';
+import eBlock from './blocks/e';
 import andBlock from './blocks/and';
 import orBlock from './blocks/or';
 import notBlock from './blocks/not';
@@ -106,6 +118,8 @@ export default definePlugin({
     absBlock,
     negativeBlock,
     roundDownBlock,
+    roundBlock,
+    roundUpBlock,
     randomBlock,
     oneOfBlock,
     distanceBlock,
@@ -114,6 +128,16 @@ export default definePlugin({
     rescaleBlock,
     gcdBlock,
     lcmBlock,
+    sinBlock,
+    cosBlock,
+    tanBlock,
+    asinBlock,
+    acosBlock,
+    atanBlock,
+    toDegreesBlock,
+    toRadiansBlock,
+    piBlock,
+    eBlock,
     andBlock,
     orBlock,
     notBlock,
@@ -160,20 +184,16 @@ export default definePlugin({
   ],
   start(api) {
     startPrintedLine(api);
-    const valueTexts: ValueText[] = [];
+    let pluginValueText: ValueText | undefined;
     const service: LogicService = {
       print(ctx, text) {
         ctx.sendFrom(api, 'logic.printed', { text, thread: ctx.thread.id });
       },
       addValueText(toText) {
-        valueTexts.push(toText);
+        pluginValueText = toText;
       },
       printedText(ctx, value) {
-        for (const toText of valueTexts) {
-          const text = toText(ctx, value);
-          if (text !== undefined) return text;
-        }
-        return valueToText(value);
+        return pluginValueText?.(ctx, value) ?? valueToText(value);
       },
     };
     api.services.provide('logic', service);

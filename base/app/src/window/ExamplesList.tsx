@@ -5,7 +5,8 @@ import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ReadAssetFile } from '../storage/index';
-import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from '../storage/open-choice';
+import { openAsChosen } from '../storage/open-choice';
+import { useOpening } from '../storage/use-opening';
 import { EmptyState } from './EmptyState';
 import { ListSearch } from './ListSearch';
 import { hasSearch, inWordOrder } from './word-order';
@@ -28,9 +29,11 @@ type ExamplesListProps = {
 };
 
 // Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
-function problemText(error: unknown, findText: FindText): string {
+// The browser says a fetch failed with a TypeError. Any other error is a bug, so it has no words.
+function problemText(error: unknown, findText: FindText): string | undefined {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
-  return findText('window.examples.openFailed');
+  if (error instanceof TypeError) return findText('window.examples.openFailed');
+  return undefined;
 }
 
 // Opens one example at a time, and keeps the words of the last problem. Cancel opens nothing.
@@ -38,7 +41,7 @@ function useExampleOpen(props: ExamplesListProps) {
   const { storage, findText, announcer, onOpened } = props;
   const [isOpening, setIsOpening] = useState(false);
   const [problem, setProblem] = useState('');
-  const { question, askHowToOpen } = useOpenChoice(storage);
+  const { askHowToOpen, dialogs } = useOpening(storage, findText);
 
   async function open(example: ExampleProject): Promise<void> {
     setIsOpening(true);
@@ -55,20 +58,24 @@ function useExampleOpen(props: ExamplesListProps) {
       if (problems === undefined) setIsOpening(false);
       else onOpened();
     } catch (error) {
-      // The problem is said once through the one announcer, not by a live region of its own.
+      setIsOpening(false);
       const words = problemText(error, findText);
+      if (words === undefined) {
+        window.reportError(error);
+        return;
+      }
+      // The problem is said once through the one announcer, not by a live region of its own.
       setProblem(words);
       announcer.announce(words, 'assertive');
-      setIsOpening(false);
     }
   }
-  return { isOpening, problem, open, question };
+  return { isOpening, problem, open, dialogs };
 }
 
 /** The examples, as buttons, A to Z, under a search box. Picking one opens a copy of it as a new project, or merges it in. */
 export function ExamplesList(props: ExamplesListProps): ReactNode {
   const { examples, findText } = props;
-  const { isOpening, problem, open, question } = useExampleOpen(props);
+  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
   const [search, setSearch] = useState('');
   const shown = inWordOrder(examples, (example) => example.title).filter((example) =>
     hasSearch(example.title, search),
@@ -99,7 +106,7 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
           </li>
         ))}
       </ul>
-      {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
+      {dialogs}
     </>
   );
 }

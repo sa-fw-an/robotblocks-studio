@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Pu ha angu’atarara kora’aty",
+  "description": "Eiporavo angu’atarara peteĩteĩ pu ombopúva, ehendu, ha eñongatu bloque-icha.",
+  "templates": {
+    "pitch-drum-matrix": "pu ha angu’atarara kora’aty"
+  },
+  "pitch-drum-matrix": {
+    "label": "pu ha angu’atarara kora’aty",
+    "help": "Eikutu embojuruja hag̃ua Pu ha angu’atarara kora’aty. Pu bloque oĩva ipype ha’e ihysýi ha angu’atarara bloque icolumna."
+  },
+  "play": "Embopu",
+  "stop": "Joko",
+  "makeBlocks": "Ejapo bloque",
+  "clear": "Emopotĩ",
+  "pitch": "Pu",
+  "steps": {
+    "makeDrums": "Ejapo pu ha angu’atarara bloque"
+  },
+  "drums": {
+    "kick": "angu’atarara pyrũ",
+    "snare": "redoblante",
+    "tom": "tom tom",
+    "floor-tom": "tom yvýpe",
+    "bass-drum": "bombo",
+    "cup-drum": "angu’atarara mba’yru",
+    "darbuka-drum": "angu’atarara darbuka",
+    "taiko": "taiko",
+    "hi-hat": "hi-hat",
+    "ride-bell": "campana ride",
+    "cow-bell": "vaka campana",
+    "triangle-bell": "triángulo",
+    "finger-cymbals": "platillo kuãme",
+    "chime": "campanita",
+    "gong": "gong",
+    "clang": "tyapu kuarepoti",
+    "crash": "platillo crash",
+    "bottle": "liméta",
+    "clap": "popete",
+    "slap": "tovapete",
+    "splash": "hypyi",
+    "bubbles": "tyjúi",
+    "raindrop": "ama tykue",
+    "cat": "mbarakaja",
+    "cricket": "kyju",
+    "dog": "jagua",
+    "duck": "ype"
+  },
+  "toolDescription": "Embojehe’a nota ha angu’atarara peteĩ kora’atýpe",
+  "more": "Ambue tembiapo",
+  "emptyStatus": "Eikutu peteĩ kora reme’ẽ hag̃ua peteĩ pu-pe peteĩ angu’atarara",
+  "pairStatus": "{pitch} ombopu {drum}",
+  "playingStatus": "Oñembopu {pitch}",
+  "made": "Ojejapo pu ha angu’atarara bloque. Ñembojevy oipe’a jey."
+}

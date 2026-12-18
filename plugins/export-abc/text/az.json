@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC ixracı",
+  "description": "Layihənin çaldığı musiqini ABC kimi saxlayır. ABC nota yazısının qısa mətn formasıdır, çox sayt onu göstərib səsləndirə bilir.",
+  "label": "ABC nota yazısı",
+  "save-abc": {
+    "label": "ABC kimi saxla",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Bu işləmənin indiyədək çaldığı musiqini ABC faylı kimi saxlayır."
+  }
+}

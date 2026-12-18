@@ -1,5 +1,18 @@
 {
+  "title": "Ossilloqraf",
+  "description": "Hər tısbağanın indiki səsinin formasını hərəkət edən dalğalar kimi gör.",
   "oscilloscope": {
-    "label": "ossilloqraf"
-  }
+    "label": "ossilloqraf",
+    "help": "Ossilloqrafı açmaq üçün kliklə: hər tısbağanın indiki səsinin forması."
+  },
+  "zoomIn": "Yaxınlaşdır",
+  "zoomOut": "Uzaqlaşdır",
+  "pause": "Fasilə ver",
+  "wave": "{thread} tısbağasının indiki səs dalğası",
+  "noSound": "Səs çıxaran hər tısbağanın dalğasını görmək üçün layihəni səsləndir.",
+  "toolLine": "Səs dalğasını çalınarkən gör",
+  "play": "Səsləndir",
+  "zoomShown": "{zoom}×",
+  "turtles": "Səslənən tısbağalar: {count}",
+  "noStart": "Səsləndir düyməsində hələ heç nə başlamır. Başla bloku əlavə et, sonra Səsləndir düyməsini bas."
 }

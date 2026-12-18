@@ -1,0 +1,12 @@
+{
+  "title": "Partitura liyiri",
+  "description": "Mä proyectox waqayki uka kunkanak partiturjam liyi, LilyPond, ABC ukat MusicXML hurquñataki.",
+  "roundedPitch": "{hz} Hz ukax {pitch} ukham qillqatawa, {cents} cents jayana.",
+  "roundedPitches": "Yaqhip tononakax pä tecla taypinkiwa, ukatwa jak'a teclan qillqatawa. Archiwun qalltapanx uka tononak qillqatawa, sapa mayax qawqha cents ukas jithiqi.",
+  "nothingToSave": "Aka proyectox janiw kuna sonidos waqaykiti, ukatwa janiw kunas waqaychañatak utjkiti. Mä kunka jan ukax mä tarula yapxatam, ukat wasitat hurquñ yant'am.",
+  "nothingPlayedYet": "Aka sarantanx janiw mä notas waqaykiti, ukhamax janiw kunas waqaychañatakix utjkiti.",
+  "record-notation": {
+    "label": "partitura qillqaña",
+    "help": "Aka tamax akat ukhar waqayki uka notanak qillqañ qalltayi, waqaychañ bloquenakataki. Mä tamax qillqañ qalltasinax, uka bloquenakax qillqat notanakak qillqapxi."
+  }
+}

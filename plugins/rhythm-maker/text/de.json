@@ -1,5 +1,53 @@
 {
+  "title": "Rhythmusmacher",
+  "description": "Trommel-Lineale, die du in Rhythmen teilst und dann als Trommel- und Rhythmusblöcke speicherst.",
+  "templates": {
+    "rhythm-maker": "Rhythmusmacher"
+  },
   "rhythm-maker": {
-    "label": "Rhythmusmacher"
-  }
+    "label": "Rhythmusmacher",
+    "help": "Klicke darauf, um den Rhythmusmacher zu öffnen. Jeder Trommel- oder Instrument-Block darin macht ein Lineal, so lang wie die Rhythmusblöcke darin."
+  },
+  "tool": {
+    "rulers": "Lineale",
+    "playAll": "Alle spielen",
+    "stop": "Anhalten",
+    "playRuler": "{drum} spielen",
+    "stopRuler": "{drum} anhalten",
+    "saveRhythms": "Rhythmen speichern",
+    "saveDrumMachine": "Drumcomputer speichern",
+    "undo": "Rückgängig",
+    "clear": "Leeren",
+    "mode": "Beim Klick auf ein Stück:",
+    "split": "Teilen",
+    "join": "Verbinden",
+    "rest": "Pause",
+    "tap": "Tippen",
+    "parts": "Teile",
+    "cell": "{drum}, Stück {number}, {value}",
+    "restCell": "{drum}, Stück {number}, {value}, Pause",
+    "tapNow": "Tipp jetzt das Stück an.",
+    "rhythmName": "Rhythmus",
+    "drumAction": "Aktion {drum}",
+    "madeRhythms": "Die Rhythmus-Aktion ist gemacht. Rückgängig nimmt sie zurück.",
+    "madeDrumMachine": "Die Drumcomputer-Aktionen sind gemacht. Rückgängig nimmt sie zurück.",
+    "circleView": "Kreisansicht",
+    "circle": "Lineale als Ringe, im Uhrzeigersinn von oben gespielt",
+    "ringOrder": "Ringe von der Mitte nach außen:",
+    "more": "Mehr Aktionen",
+    "view": "Zeige die Lineale als",
+    "rowsView": "Zeilen",
+    "splitHint": "Klicke auf ein Stück, um es in {parts} zu teilen.",
+    "joinHint": "Klicke auf ein Stück, um es mit dem nächsten zu verbinden.",
+    "restHint": "Klicke auf ein Stück, um es zur Pause zu machen oder wieder klingen zu lassen.",
+    "tapHint": "Klicke auf ein Stück, warte vier Zählzeiten und tippe dann einen Rhythmus hinein.",
+    "countIn": "Einzählen…",
+    "playing": "Spielt. Drück Anhalten, um aufzuhören.",
+    "status": "Stücke: {pieces}, Pausen: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Die Rhythmen speichern",
+    "saveDrumMachine": "Den Drumcomputer speichern"
+  },
+  "toolDescription": "Tippe Trommelmuster"
 }

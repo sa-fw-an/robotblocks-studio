@@ -52,8 +52,8 @@ export default definePlugin({
   messages: ['renamed'],
   start: startLiveNames,
   run: {
-    reset(api, run) {
-      if (!run.isHeadless) forgetLiveNames(api);
+    reset(_api, run) {
+      if (!run.isHeadless) forgetLiveNames();
     },
   },
 });

@@ -1,4 +1,5 @@
 import type { AssetsApi } from './assets';
+import type { BlockDefinition } from './blocks';
 import type { EditStep } from './edit-steps';
 import type { FilesApi } from './files';
 import type { HeadlessRender, RenderOptions } from './headless-render';
@@ -23,6 +24,12 @@ export type ProgramApi = {
   apply(step: EditStep): void;
   /** Every value typed into a slot of this type, each once, so `prepare` can load what a project names. */
   findSlotValues(slotType: SlotTypeName): PlainValue[];
+};
+
+/** Reading the blocks of every plugin that is on, for a tool that works on every block. It skips `needs` on purpose: it only reads. */
+export type BlocksApi = {
+  /** Every block of every plugin that is on, in load order: its full name, like `logic.repeat`, and its definition. Read them only. */
+  list(): readonly { name: string; definition: Readonly<BlockDefinition> }[];
 };
 
 /** Reaching the engine from outside a block. */
@@ -50,6 +57,7 @@ export type PluginApi = {
   settings: SettingsApi;
   text: TextApi;
   program: ProgramApi;
+  blocks: BlocksApi;
   engine: EngineApi;
   time: TimeApi;
   tools: ToolsApi;

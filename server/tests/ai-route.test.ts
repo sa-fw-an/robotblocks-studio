@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../ai/ai-config.ts';
 import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
 import type { AiTool } from '../ai/ai-route.ts';
-import { readText } from '../ai/read-input.ts';
+import { fieldOf, readTrimmedText } from '../json.ts';
 
 const CONFIG: AiConfig = {
   baseUrl: 'https://provider.test/v1',
@@ -11,12 +11,13 @@ const CONFIG: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
+  backupModel: undefined,
 };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
 const REPEAT: AiTool = {
   toRequest(body) {
-    const say = readText(body, 'say', 20);
+    const say = readTrimmedText(fieldOf(body, 'say'), 20);
     if (say === undefined) return undefined;
     return { system: 'Repeat.', messages: [{ role: 'user', text: say }], maxTokens: 10 };
   },
@@ -40,7 +41,7 @@ function providerSays(text: string) {
 
 test("the route replies with the model's words", async () => {
   providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => true, REPEAT);
+  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
 
   const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hello' }, callerAddress: '::1' });
 
@@ -49,7 +50,7 @@ test("the route replies with the model's words", async () => {
 
 test('a caller over the limit gets 429, and the model is not asked', async () => {
   const fetchFake = providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => false, REPEAT);
+  const route = makeAiRoute(CONFIG, () => 'too-many', REPEAT);
 
   const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hello' }, callerAddress: '::1' });
 
@@ -59,7 +60,7 @@ test('a caller over the limit gets 429, and the model is not asked', async () =>
 
 test('a body that is missing a field, or too long, gets 400', async () => {
   providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => true, REPEAT);
+  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
 
   const missing = await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
   const tooLong = await route({
@@ -72,10 +73,20 @@ test('a body that is missing a field, or too long, gets 400', async () => {
   expect(tooLong.status).toBe(400);
 });
 
+test('a wrong body is refused before it counts against the limits', async () => {
+  providerSays('hello');
+  const checkLimit = vi.fn(() => undefined);
+  const route = makeAiRoute(CONFIG, checkLimit, REPEAT);
+
+  await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
+
+  expect(checkLimit).not.toHaveBeenCalled();
+});
+
 test("a provider's problem gets 502 with only its safe word", async () => {
   vi.spyOn(process.stderr, 'write').mockReturnValue(true);
   vi.stubGlobal('fetch', () => Promise.resolve(Response.json({}, { status: 401 })));
-  const route = makeAiRoute(CONFIG, () => true, REPEAT);
+  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
 
   const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hi' }, callerAddress: '::1' });
 
@@ -103,7 +114,7 @@ function providerSaysInTurn(texts: string[]) {
 
 test('an answer the tool cannot use is sent back once with its problem, and the fixed one is replied', async () => {
   const fetchFake = providerSaysInTurn(['broken', 'fine']);
-  const route = makeAiRoute(CONFIG, () => true, NEEDS_FINE);
+  const route = makeAiRoute(CONFIG, () => undefined, NEEDS_FINE);
 
   const reply = await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
 
@@ -115,10 +126,42 @@ test('an answer the tool cannot use is sent back once with its problem, and the 
 test('an answer still broken after the second ask is a bad answer', async () => {
   vi.spyOn(process.stderr, 'write').mockReturnValue(true);
   const fetchFake = providerSaysInTurn(['broken', 'still broken']);
-  const route = makeAiRoute(CONFIG, () => true, NEEDS_FINE);
+  const route = makeAiRoute(CONFIG, () => undefined, NEEDS_FINE);
 
   const reply = await route({ url: URL_OF_ROUTE, body: {}, callerAddress: '::1' });
 
   expect(reply).toEqual({ status: 502, body: { error: 'bad-answer' } });
   expect(fetchFake).toHaveBeenCalledTimes(2);
+});
+
+test('words still wrong after the second ask go to the app when the tool can show them anyway', async () => {
+  providerSays('wrong');
+  const tool: AiTool = {
+    ...REPEAT,
+    toReply: () => ({ problem: 'always wrong' }),
+    toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
+  };
+  const route = makeAiRoute(CONFIG, () => undefined, tool);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hi' }, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 200, body: { anyway: 'wrong' } });
+});
+
+test('when asking again fails, a tool that can show words anyway gets the first ones', async () => {
+  const fetchFake = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: 'first' } }] }))
+    .mockResolvedValue(Response.json({}, { status: 413 }));
+  vi.stubGlobal('fetch', fetchFake);
+  const tool: AiTool = {
+    ...REPEAT,
+    toReply: () => ({ problem: 'always wrong' }),
+    toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
+  };
+  const route = makeAiRoute(CONFIG, () => undefined, tool);
+
+  const reply = await route({ url: URL_OF_ROUTE, body: { say: 'hi' }, callerAddress: '::1' });
+
+  expect(reply).toEqual({ status: 200, body: { anyway: 'first' } });
 });

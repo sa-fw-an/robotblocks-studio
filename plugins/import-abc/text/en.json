@@ -1,6 +1,6 @@
 {
   "title": "ABC Files",
-  "description": "Lets Import Music read ABC sheet music files (.abc), each tune of a tune book on its own.",
+  "description": "Lets Import music read ABC sheet music files (.abc), each tune of a tune book on its own.",
   "noTune": "That file holds no ABC tune. Each tune starts with a line like X:1.",
   "tooLong": "That music would play for too long: its repeats or its D.C. and D.S. jumps go round too many times. The file may be broken."
 }

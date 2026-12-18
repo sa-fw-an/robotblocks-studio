@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { openApp, pickPreset } from './app-page';
+import { openExample } from './open-project-page';
+import { openPluginsPage } from './settings-page';
+import { overlaps, readStackBoxes, readStageBox } from './stack-boxes';
+
+type ExampleEntry = { title: string };
+
+// The list is a file we ship, read the same way the app reads it.
+const EXAMPLES = JSON.parse(
+  readFileSync(new URL('../examples/examples.json', import.meta.url), 'utf8'),
+) as ExampleEntry[];
+const LAPTOP_WINDOW = { width: 1280, height: 800 };
+// Opening every example in one test takes minutes, so the list is cut into groups that run side by side.
+const GROUP_SIZE = 30;
+
+test.use({ viewport: LAPTOP_WINDOW });
+
+// With every plugin on, no example stops to ask to turn one on, and no block shows as a grey placeholder.
+async function turnOnEveryPlugin(page: Page): Promise<void> {
+  const screen = await openPluginsPage(page);
+  await screen.getByRole('button', { name: 'Turn all on' }).click();
+  await expect(screen.getByRole('switch', { checked: false })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+}
+
+// The title can change a moment before the new stacks are drawn, so wait until two reads agree.
+async function waitForStacksToSettle(page: Page): Promise<void> {
+  let lastRead = '';
+  await expect
+    .poll(async () => {
+      const read = JSON.stringify(await readStackBoxes(page));
+      const isSame = read === lastRead;
+      lastRead = read;
+      return isSame;
+    })
+    .toBe(true);
+}
+
+for (let start = 0; start < EXAMPLES.length; start += GROUP_SIZE) {
+  const group = EXAMPLES.slice(start, start + GROUP_SIZE);
+  const first = group[0]?.title;
+  const last = group.at(-1)?.title;
+
+  test(`examples ${first} to ${last} open with no stack under the stage window`, async ({
+    page,
+  }) => {
+    test.setTimeout(group.length * 10_000);
+    await openApp(page);
+    await pickPreset(page, 'Skip');
+    await turnOnEveryPlugin(page);
+    const examplesWithStacksUnder: string[] = [];
+
+    for (const { title } of group) {
+      await openExample(page, title);
+      await waitForStacksToSettle(page);
+      const stage = await readStageBox(page);
+      const boxes = await readStackBoxes(page);
+      const under = boxes.filter((box) => overlaps(box, stage));
+      if (under.length > 0) examplesWithStacksUnder.push(`${title}: ${under.length} stacks`);
+    }
+
+    expect(examplesWithStacksUnder).toEqual([]);
+  });
+}

@@ -1,15 +1,16 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type { BlockCtx, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import loudnessBlock from '../blocks/loudness';
 import pitchHeardBlock from '../blocks/pitch-heard';
 import { makeFakeMic, startMic } from './start-mic';
 
-const HEARD = { loudness: 42, hz: 440.4, sureness: 0.9 };
+const HEARD = { loudness: 42, hz: 440.4 };
 const USES_MIC = { b1: { name: 'mic.loudness' } };
 
-// The mic blocks use only `ctx.service`, so the rest of the ctx is left out.
+// The mic blocks use only `ctx.service`, so the rest of the ctx is stand-ins.
 function runWithMic(block: BlockDefinition, mic: object): unknown {
-  const ctx = { service: () => mic } as unknown as BlockCtx;
+  const ctx: BlockCtx = { ...makeCtxStandIns(), service: () => mic as never };
   if (block.shape !== 'value') throw new Error(`${block.name} is not a value block`);
   return block.run(ctx, {});
 }

@@ -1,0 +1,20 @@
+{
+  "title": "Cámara",
+  "description": "Cámarat jamuqanak apsuri bloquenaka, escenarion uñacht'ayañataki. Videox aka aparatonkiwa.",
+  "refused": "Cámarax jiwt'atawa, ukatwa cámara jamuqanakax ch'usawa. Apnaqañatakix navegadoran cámar jaytam.",
+  "palettes": {
+    "camera": "Cámara"
+  },
+  "camera": {
+    "label": "cámara",
+    "help": "Cámarax jichha uñjki uka mä jamuqa, uñacht'ayaña, uñnaqa bloquenakataki. Waqachiy ch'iqt'asax navegadorax mä kutikiw cámar mayi."
+  },
+  "video": {
+    "label": "video",
+    "help": "Sapa kuti sarantki ukhax cámarat mä machaq jamuqa. Mä wiñayataki muyun uñacht'ayam, kuyki uka video uñjañataki."
+  },
+  "stop-camera": {
+    "label": "cámara sayachaña",
+    "help": "Cámar jaytaraki, ukhamat qhanapax jiwt'i. Sayachiy ukax ukhamarakiw luri."
+  }
+}

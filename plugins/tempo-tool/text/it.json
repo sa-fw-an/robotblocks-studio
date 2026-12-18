@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Metronomi per ascoltare, cambiare e battere un tempo, poi tenerlo come blocchi imposta tempo.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Clicca per aprire lo strumento Tempo. Mostra un metronomo per ogni blocco imposta tempo o tempo generale che ha dentro."
+  },
+  "play": "Suona",
+  "stop": "Ferma",
+  "makeBlocks": "Crea blocchi",
+  "metronome": "Metronomo {number}",
+  "bpm": "Battiti al minuto",
+  "slower": "Più lento",
+  "faster": "Più veloce",
+  "tap": "Batti",
+  "tapAgain": "Batti ancora",
+  "toolLine": "Imposta e senti il battito",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Premi Suona per sentire il battito, o battilo tu.",
+    "playing": "Sto suonando. Cambia un tempo e lo senti subito.",
+    "made": "Ho creato i blocchi imposta tempo. Annulla li toglie."
+  },
+  "names": {
+    "largo": "Largo: molto lento",
+    "adagio": "Adagio: lento",
+    "andante": "Andante: a passo di camminata",
+    "moderato": "Moderato: medio",
+    "allegro": "Allegro: veloce",
+    "presto": "Presto: molto veloce"
+  },
+  "steps": {
+    "makeTempo": "Crea blocchi tempo"
   }
 }

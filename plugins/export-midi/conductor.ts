@@ -41,7 +41,7 @@ export function tempoChangesIn(messages: readonly SentMessage[]): TempoChange[] 
 }
 
 /** A meter written like `4/4`, or undefined when MIDI can't write it: its bottom number must be 1, 2, 4, 8… */
-export function readMeter(text: string): Meter | undefined {
+function readMeter(text: string): Meter | undefined {
   const [numerator, denominator] = text.split('/').map(Number);
   if (numerator === undefined || denominator === undefined) return undefined;
   if (!Number.isInteger(numerator) || numerator < 1) return undefined;

@@ -1,98 +1,120 @@
 {
+  "title": "Data",
+  "description": "Obo uru maka ikpo ọ bụla, na akwụkwọ ọkọwa okwu nke uru nwere aha.",
   "palettes": {
     "heap": "Obo",
-    "dictionary": "Akwụkwọ ọkọwa okwu"
+    "dictionary": "Ọkọwa okwu"
+  },
+  "errors": {
+    "notAHeap": "Nke a abụghị obo. Obo bụ ndepụta n'ime mkpọchi, dị ka [1, 2, 3].",
+    "notADictionary": "Nke a abụghị akwụkwọ ọkọwa okwu. Akwụkwọ ọkọwa okwu dị n'ime mkpọchi ọkpụkpụ, dị ka {\"key\": 0}.",
+    "reservedName": "A pụghị iji '{key}' dị ka aha ebe a. Biko họrọ nke ọzọ.",
+    "missingFile": "Họrọ faịlụ data etinyere n'ọrụ ahụ. Ọ bụrụ na ahọrọla ya, ihe nchọgharị a enweghị ya: tinye ya ọzọ.",
+    "otherSite": "Naanị adreesị dị na saịtị app a ma ọ bụ sava ya ka enwere ike iji. Nwaa adreesị dị ka /heap.json.",
+    "pageUnread": "Enweghị ike ibubata obo site na adreesị a. Lelee na ibe ahụ dị ma na-aza.",
+    "pageUnsent": "Enweghị ike iziga obo na adreesị a. Lelee na ibe ahụ dị ma na-aza."
   },
   "push": {
     "label": "kwaa",
-    "slots": {
-      "value": "uru"
-    }
+    "slots": { "value": "uru" },
+    "help": "Ọ na-etinye uru n'elu obo."
   },
   "pop": {
-    "label": "pop"
+    "label": "wepụta",
+    "help": "Ọ na-ewepụ uru dị n'elu obo, ma nyeghachi ya. Obo efu na-enye 0."
   },
   "index": {
     "label": "ndeksi obo",
-    "slots": {
-      "index": "ndeksi"
-    }
+    "slots": { "index": "ndeksi" },
+    "help": "Ọ na-enyeghachi uru dị n'ebe a n'obo, na-agụ site na 1. -1 bụ uru ikpeazụ."
   },
   "set-entry": {
-    "slots": {
-      "index": "ndeksi",
-      "value": "uru"
-    }
+    "label": "tọọ ihe dị n'obo",
+    "slots": { "index": "ndeksi", "value": "uru" },
+    "help": "Ọ na-etinye uru n'ebe a n'obo, na-agụ site na 1."
   },
   "length": {
-    "label": "obo ogologo"
+    "label": "ogologo obo",
+    "help": "Ọ na-enyeghachi ọnụ ọgụgụ uru dị n'obo."
   },
   "is-empty": {
-    "label": "ekpokwasị efu?"
+    "label": "obo efu?",
+    "help": "Ee ma ọ bụrụ na obo enweghị uru ọ bụla."
   },
   "empty": {
-    "label": "efu kpokọtara"
+    "label": "kpochapụ obo",
+    "help": "Ọ na-ewepụ uru niile n'obo."
   },
   "reverse": {
-    "label": "tụgharịa kpokọtara"
+    "label": "tụgharịa obo",
+    "help": "Ọ na-atụgharị obo: uru dị n'elu na-aga n'ala."
   },
   "heap": {
-    "label": "obo"
+    "label": "obo",
+    "help": "Ọ na-enyeghachi obo niile dị ka ederede, dị ka [1, 2, 3]."
   },
   "show-heap": {
-    "label": "show kpokọtara"
+    "label": "gosi obo",
+    "help": "Ọ na-ebipụta obo niile, dị ka [1, 2, 3]."
   },
   "save-heap": {
-    "label": "ịzọpụta kpokọtara",
-    "slots": {
-      "file": "faịlụ"
-    }
+    "label": "chekwaa obo",
+    "slots": { "file": "faịlụ" },
+    "help": "Ọ na-echekwa obo na faịlụ na kọmputa gị."
   },
   "set-heap": {
-    "label": "setịpụụrụ obo",
-    "slots": {
-      "heap": "obo"
-    }
+    "label": "tọọ obo",
+    "slots": { "heap": "obo" },
+    "help": "Ọ na-ejupụta obo site na ndepụta n'ime mkpọchi, dị ka [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "bubata obo",
+    "slots": { "file": "faịlụ" },
+    "help": "Ọ na-ejupụta obo site na faịlụ data etinyere n'ọrụ ahụ, nke nwere ndepụta dị ka [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "bubata obo site na web",
+    "slots": { "address": "adreesị" },
+    "help": "Ọ na-ejupụta obo site na adreesị web dị na saịtị app a ma ọ bụ sava ya, nke na-aza na ndepụta dị ka [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "chekwaa obo na web",
+    "slots": { "address": "adreesị" },
+    "help": "Ọ na-eziga obo, dị ka ndepụta dị ka [1, 2, 3], na adreesị web dị na saịtị app a ma ọ bụ sava ya."
   },
   "set": {
-    "label": "setịpụrụ uru",
-    "slots": {
-      "name": "aha",
-      "key": "ntughe",
-      "value": "uru"
-    }
+    "label": "tọọ uru",
+    "slots": { "name": "aha", "key": "ntughe", "value": "uru" },
+    "help": "Ọ na-edebe uru n'okpuru ntughe a n'akwụkwọ ọkọwa okwu nwere aha a."
   },
   "get": {
     "label": "nweta uru",
-    "slots": {
-      "name": "aha",
-      "key": "ntughe"
-    }
+    "slots": { "name": "aha", "key": "ntughe" },
+    "help": "Ọ na-enyeghachi uru dị n'okpuru ntughe a n'akwụkwọ ọkọwa okwu nwere aha a, ma ọ bụ 0 ma ọ bụrụ na ọ dịghị."
   },
   "dictionary": {
     "label": "akwụkwọ ọkọwa okwu",
-    "slots": {
-      "name": "aha"
-    }
+    "slots": { "name": "aha" },
+    "help": "Ọ na-enyeghachi akwụkwọ ọkọwa okwu niile dị ka ederede, dị ka {\"key\": 0}."
   },
   "show-dictionary": {
     "label": "gosi akwụkwọ ọkọwa okwu",
-    "slots": {
-      "name": "aha"
-    }
+    "slots": { "name": "aha" },
+    "help": "Ọ na-ebipụta akwụkwọ ọkọwa okwu niile, dị ka {\"key\": 0}."
   },
   "save-dictionary": {
-    "label": "chekwaa ọkọwa okwu",
-    "slots": {
-      "name": "aha",
-      "file": "faịlụ"
-    }
+    "label": "chekwaa akwụkwọ ọkọwa okwu",
+    "slots": { "name": "aha", "file": "faịlụ" },
+    "help": "Ọ na-echekwa akwụkwọ ọkọwa okwu na faịlụ na kọmputa gị."
   },
   "set-dictionary": {
-    "label": "tọọ ọkọwa okwu",
-    "slots": {
-      "name": "aha",
-      "dictionary": "akwụkwọ ọkọwa okwu"
-    }
+    "label": "tọọ akwụkwọ ọkọwa okwu",
+    "slots": { "name": "aha", "dictionary": "akwụkwọ ọkọwa okwu" },
+    "help": "Ọ na-ejupụta akwụkwọ ọkọwa okwu site n'ederede n'ime mkpọchi ọkpụkpụ, dị ka {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "bubata akwụkwọ ọkọwa okwu",
+    "slots": { "name": "aha", "file": "faịlụ" },
+    "help": "Ọ na-ejupụta akwụkwọ ọkọwa okwu site na faịlụ data etinyere n'ọrụ ahụ, nke nwere ederede dị ka {\"key\": 0}."
   }
 }

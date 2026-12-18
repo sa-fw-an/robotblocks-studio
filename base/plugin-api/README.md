@@ -9,7 +9,7 @@ It imports nothing from the other layers.
 | File | What it defines |
 |---|---|
 | `define-plugin.ts` | `definePlugin` and `PluginContents`: everything a plugin's `main.ts` may add |
-| `plugin-info.ts` | `PluginInfo`, the label in `plugin.ts`, and `PLUGIN_API_VERSION` |
+| `plugin-info.ts` | `PluginInfo`, the label in `plugin.ts`, and `PLUGIN_API_VERSION`. `serverFeature` names the server feature a plugin needs, like `planet` |
 | `blocks.ts` | `defineBlock` and the six block shapes |
 | `slots.ts` | slot definitions, slot types and the values a block's `run` gets |
 | `ctx.ts` | `BlockCtx`, the object a block's `run` gets |
@@ -18,9 +18,17 @@ It imports nothing from the other layers.
 | `server.ts` | `ServerApi`: where the shared server is, for plugins that call it |
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
+| `clear-project.ts` | `clearProjectChanges`: the changes that take away every stack and block, for a step that puts new ones in their place |
+| `project-links.ts` | `listChain` and `findParentLink`: read how a project's blocks hang together |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
-| `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app |
+| `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app. A tool may also name a `description`, a `group` from a plugin's `toolGroups`, a tile `color`, and `opensDocked`. A choice setting may add `moreChoices`, choices worked out from the project as it is now, like names made in it; `choicesNow` gives the fixed choices, then those. A text setting may give `pickFrom`, the values Settings offers in a dropdown, each with its words. An exporter may give `fileName`, its file's name without the extension; without one the file is named after the project title |
+| `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar, one main action first), `ToolMoreMenu` (the ⋯ menu), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |
+| `browser-database.ts` | `requestResult` and `writeCommitted`: wait for a browser database (IndexedDB) request or write, for plugins that keep their own database |
+| `dropdown.tsx` | `Dropdown`: the one dropdown every plugin and the window use. A button shows the current choice and opens a list; with `icon` the button shows only that icon, for a small header; options may have a `description` and a `group` heading. Its look is in `base/app/src/dropdown.css` |
+| `pieces.ts` | buttons, panels, status items and Home tiles (`home`) a plugin puts in the window; buttons in the stage window's header (`stage.buttons`); a toolbar button can be ready, greyed with a reason, or hidden (`watchButton`); the first-visit intro (`intro` space, `IntroProps`: the base owns Skip, the chapter break, reduced motion and the still fallback) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
+| `shortcuts.ts` | `ShortcutDefinition`: a plugin's Alt shortcut, like Alt+E. Its `keys` are Alt and one letter or digit, with Shift if wanted, read by where the key sits. It does nothing while typing, and the base's own keys always win. Help › Keyboard shortcuts lists it with the plugin's words |
+| `name-key.ts` | `nameKey`, the rule for when two names in name slots match |
 
 ## Rules
 

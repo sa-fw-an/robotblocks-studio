@@ -74,9 +74,84 @@ export function toIntervalId(text: string): string {
   return withDashes(text);
 }
 
+// The old chord names, as our chord dropdown ids.
+const CHORD_IDS: Record<string, string> = {
+  'triad (root position)': 'triad-root',
+  'triad (1st inversion)': 'triad-first-inversion',
+  'triad (2nd inversion)': 'triad-second-inversion',
+  'seventh (root position)': 'seventh-root',
+  'seventh (1st inversion)': 'seventh-first-inversion',
+  'seventh (2nd inversion)': 'seventh-second-inversion',
+  'seventh (3rd inversion)': 'seventh-third-inversion',
+  'ninth (root position)': 'ninth-root',
+  'thirteenth (root position)': 'thirteenth-root',
+  major: 'major',
+  minor: 'minor',
+  augmented: 'augmented',
+  diminished: 'diminished',
+  'major 7th': 'major-seventh',
+  'minor 7th': 'minor-seventh',
+  'dominant 7th': 'dominant-seventh',
+  'minor-major 7th': 'minor-major-seventh',
+  'fully-diminished 7th': 'diminished-seventh',
+  'half-diminished 7th': 'half-diminished-seventh',
+};
+// The old app plays its default chord, major, for a chord name it doesn't know.
+const DEFAULT_CHORD = 'major';
+
+// The old temperament names that aren't simply ours without a dash.
+const TEMPERAMENT_IDS: Record<string, string> = {
+  'just intonation': 'just',
+  Pythagorean: 'pythagorean',
+  '1/3 comma meantone': 'meantone-third',
+  '1/4 comma meantone': 'meantone-quarter',
+};
+
 // A temperament name like `equal19` as our dropdown id, like `equal-19`.
 function toTemperamentId(text: string): string {
-  return text.replace(/^equal(\d+)$/, 'equal-$1');
+  return lookUp(TEMPERAMENT_IDS, text) ?? text.replace(/^equal(\d+)$/, 'equal-$1');
+}
+
+// The pure ratio of each named interval, as the old ratio interval plays an interval name.
+const INTERVAL_RATIOS: Record<string, number> = {
+  'perfect 1': 1,
+  'diminished 2': 128 / 125,
+  'augmented 1': 25 / 24,
+  'chromatic semitone': 25 / 24,
+  'minor 2': 16 / 15,
+  'major 2': 9 / 8,
+  'whole tone': 9 / 8,
+  'diminished 3': 144 / 125,
+  'augmented 2': 75 / 64,
+  'minor 3': 6 / 5,
+  'major 3': 5 / 4,
+  'diminished 4': 32 / 25,
+  'augmented 3': 125 / 96,
+  'perfect 4': 4 / 3,
+  'augmented 4': 25 / 18,
+  'diminished 5': 36 / 25,
+  'perfect 5': 3 / 2,
+  'diminished 6': 192 / 125,
+  'augmented 5': 25 / 16,
+  'minor 6': 8 / 5,
+  'major 6': 5 / 3,
+  'diminished 7': 128 / 75,
+  'augmented 6': 125 / 72,
+  'minor 7': 16 / 9,
+  'major 7': 15 / 8,
+  'diminished 8': 48 / 25,
+  'diminished octave': 48 / 25,
+  'augmented 7': 125 / 64,
+  'perfect 8': 2,
+  octave: 2,
+  'augmented 8': 25 / 12,
+};
+// The old app plays a ratio of 1 for an interval name it doesn't know.
+const UNKNOWN_RATIO = 1;
+
+/** The pure ratio of an old interval name, like 3/2 for `perfect 5`; 1 for a name the old app doesn't know. */
+export function intervalRatio(name: string): number {
+  return lookUp(INTERVAL_RATIOS, name) ?? UNKNOWN_RATIO;
 }
 
 /** An old value as text: its text or number, else empty text. */
@@ -98,6 +173,10 @@ const LITERAL_READERS: Record<string, (value: PlainValue | undefined) => PlainVa
   modename: (value) => withDashes(asText(value)),
   accidentalname: (value) => toAccidentalId(asText(value)),
   temperamentname: (value) => toTemperamentId(asText(value)),
+  chordname: (value) => lookUp(CHORD_IDS, asText(value)) ?? DEFAULT_CHORD,
+  invertmode: (value) => asText(value).toLowerCase(),
+  filtertype: (value) => asText(value).toLowerCase(),
+  oscillatortype: (value) => asText(value).toLowerCase(),
   wrapmode: asText,
   boolean: (value) => value === true || value === 'true',
 };
