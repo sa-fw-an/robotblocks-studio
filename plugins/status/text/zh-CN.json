@@ -1,5 +1,48 @@
 {
+  "title": "状态",
+  "description": "程序运行时，一张实时表格显示每只乌龟的值，比如它的速度和上一个音高。",
   "status": {
-    "label": "状态"
+    "label": "状态",
+    "help": "点击打开状态工具：程序运行时，一张实时表格显示每只乌龟的值。在里面放显示积木，每个显示积木装一个值，比如 x 或一个变量，用来选择表格的列。"
+  },
+  "nothingRunning": "现在什么都没在运行。按播放，就能在这里看到每只乌龟的值。",
+  "caption": "程序运行时每只乌龟的值",
+  "thread": "乌龟",
+  "time": "时间（秒）",
+  "yes": "是",
+  "no": "否",
+  "fields": {
+    "music": {
+      "tempo": "速度",
+      "meter": "拍号",
+      "key": "调",
+      "instrument": "乐器",
+      "volume": "音量",
+      "wholeNotesPlayed": "演奏的全音符数",
+      "beat": "拍",
+      "bar": "小节",
+      "lastPitch": "上一个音高"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "方向"
+    }
+  },
+  "harmony": {
+    "label": "和声",
+    "consonant": "协和",
+    "dissonant": "不协和",
+    "parallelFifths": "平行五度",
+    "parallelOctaves": "平行八度",
+    "hiddenFifths": "隐伏五度",
+    "hiddenOctaves": "隐伏八度"
+  },
+  "toolLine": "运行时看着值变化",
+  "play": "播放",
+  "statusLine": {
+    "ready": "按播放，看值怎么变化。",
+    "running": "正在运行。积木运行时，值会更新。",
+    "noStart": "还没有东西会在播放时开始。加一个开始积木，再按播放。"
   }
 }

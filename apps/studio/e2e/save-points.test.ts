@@ -1,18 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import {
-  chooseProjectAction,
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
-  paletteBlock,
-  turnOnPlugins,
-  workspace,
-} from './app-page';
+import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { turnOnPlugins } from './settings-page';
+import { inWorkspace, workspace } from './workspace-page';
+import { paletteBlock } from './palette-page';
+import { middleOf, mouseDrag } from './pointer-page';
 
 async function openSavePoints(page: Page): Promise<Locator> {
-  await chooseProjectAction(page, 'Save points…');
+  await chooseFromProjectMenu(page, 'Save points…');
   const tool = page.getByRole('dialog', { name: 'Save points' });
   await expect(tool).toBeVisible();
   return tool;

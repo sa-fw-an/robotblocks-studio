@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond निर्यात",
+  "description": "प्रकल्प वाजवत असलेले संगीत LilyPond फाईल म्हणून जतन करते, जिचे LilyPond छापलेल्या स्वरलिपीत रूपांतर करते.",
+  "label": "LilyPond स्वरलिपी",
+  "settings": {
+    "title": {
+      "label": "स्वरलिपीचे शीर्षक (रिकामे: प्रोजेक्टचे शीर्षक)"
+    },
+    "fileName": {
+      "label": "फाईलचे नाव (रिकामे: प्रोजेक्टचे शीर्षक)"
+    },
+    "author": {
+      "label": "लेखक, संगीतकार म्हणून लिहिला जातो"
+    },
+    "includesMidi": {
+      "label": "एक MIDI फाईलही बनवा"
+    },
+    "includesTablature": {
+      "label": "गिटार टॅबलेचर जोडा"
+    },
+    "dedication": {
+      "label": "अर्पण"
+    },
+    "copyright": {
+      "label": "कॉपीराइट"
+    },
+    "tagline": {
+      "label": "तळओळ (रिकामी: नेहमीची)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond म्हणून जतन करा",
+    "slots": {
+      "file": "फाइल"
+    },
+    "help": "या रनमध्ये आतापर्यंत वाजलेले संगीत LilyPond फाइल म्हणून जतन करते."
+  }
+}

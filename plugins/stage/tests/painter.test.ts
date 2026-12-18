@@ -87,6 +87,19 @@ test('a new grid or background paints only the backdrop, and leaves every drawin
   expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
 });
 
+test('repainting the backdrop paints it again, and leaves every drawing as it is', () => {
+  const { picture, painter, backdropContext, drawingContext } = startPainter();
+  addDrawing(picture, lineFrom(0));
+  painter.paint(0);
+  backdropContext.calls.length = 0;
+  drawingContext.calls.length = 0;
+
+  painter.repaintBackdrop();
+
+  expect(callNames(backdropContext)).toContain('fillRect');
+  expect(countOf(callNames(drawingContext), 'stroke')).toBe(0);
+});
+
 test('a scroll clears the drawing canvas and paints every drawing again where it now is', () => {
   const { picture, painter, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));

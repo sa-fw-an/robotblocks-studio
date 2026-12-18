@@ -1,5 +1,18 @@
 {
+  "title": "示波器",
+  "description": "把每只乌龟现在的声音形状显示成移动的波形。",
   "oscilloscope": {
-    "label": "示波器"
-  }
+    "label": "示波器",
+    "help": "点击打开示波器：看每只乌龟现在声音的形状。"
+  },
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "pause": "暂停",
+  "wave": "乌龟 {thread} 现在声音的波形",
+  "noSound": "播放项目，就能看到每只发声乌龟的波形。",
+  "toolLine": "边播放边看声波",
+  "play": "播放",
+  "zoomShown": "{zoom}×",
+  "turtles": "正在发声的乌龟：{count}",
+  "noStart": "还没有东西会在播放时开始。加一个开始积木，再按播放。"
 }

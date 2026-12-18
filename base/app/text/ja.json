@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "スタート"
-    },
-    "types": {
-      "number": "すうち",
-      "text": "文字そざい"
+  "pickers": {
+    "ok": "OK",
+    "close": "閉じる",
+    "typeValue": "値を入力する",
+    "quickPicks": "すぐえらべる値",
+    "choices": "えらべるもの",
+    "keys": "数字キー",
+    "deleteLast": "最後の数字を消す",
+    "changeSign": "プラスとマイナスを切りかえる",
+    "point": "小数点",
+    "yes": "はい",
+    "no": "いいえ",
+    "names": "名前",
+    "newName": "新しい名前",
+    "files": "ファイル",
+    "noFiles": "このプロジェクトには、まだファイルがありません。",
+    "problems": {
+      "unreadable": "読めない値なので、前の正しい値のままにします。",
+      "tooSmall": "{min} 以上をえらんでください。",
+      "notMoreThan": "{more} より大きい数をえらんでください。",
+      "tooBig": "{max} 以下をえらんでください。",
+      "notWhole": "整数をえらんでください。",
+      "notAllowed": "この中からえらんでください：{allowed}。",
+      "empty": "空にはできません。"
     }
   },
+  "access": {
+    "workspace": "ブロック",
+    "emptyWorkspace": "ブロック、空っぽ",
+    "stack": "スタック {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "空っぽ",
+    "yes": "はい",
+    "no": "いいえ",
+    "placeholder": "{name}、使えません",
+    "hiddenBlocks": "かくれたブロック：{count} こ",
+    "insideBlock": "{block} の中",
+    "insideMouth": "{block} の中、{mouth}",
+    "inSlot": "{block} の {slot}",
+    "position": "{count} こ中 {position} 番目のブロック",
+    "shapes": {
+      "command": "命令",
+      "holder": "入れもの",
+      "start": "スタート",
+      "end": "おわり",
+      "value": "値、{type}",
+      "yes-no": "はい か いいえ"
+    },
+    "mouthsOne": "口 1 つ",
+    "mouthsMany": "口 {count} こ",
+    "types": {
+      "number": "すうち",
+      "text": "文字そざい",
+      "yes-no": "はい か いいえ",
+      "anything": "なんでも"
+    },
+    "spots": {
+      "next": "{block} の後",
+      "aboveStack": "{block} の上",
+      "newStack": "ここに新しいスタック"
+    },
+    "onlyChoice": "{spot}、ほかにはえらべません",
+    "pickedUp": "{block} を動かしています。矢印キーで場所をえらび、Enter で置き、Escape でやめます。",
+    "nowhereToMove": "{block} はどこにも動かせません",
+    "moved": "{block} を動かしました",
+    "notMoved": "{block} はそのままです",
+    "moveCancelled": "動かすのをやめました",
+    "pulledOut": "{slot} を取り出しました",
+    "cantPullOut": "{slot} は取り出せません",
+    "deleted": "{block} を消しました",
+    "cut": "{block} を切り取りました",
+    "selectedOne": "1 このブロックをえらびました",
+    "selectedMany": "ブロックを {count} こえらびました",
+    "selectionCleared": "えらぶのをやめました",
+    "selectionDeleted": "えらんだブロックを消しました",
+    "selectionCut": "えらんだブロックを切り取りました",
+    "selectionCopied": "えらんだブロックをコピーしました",
+    "selectionDuplicated": "えらんだブロックを複製しました",
+    "failed": "{block} に問題があります：{problem}",
+    "undid": "もとにもどしました：{label}",
+    "collapsed": "たたんである",
+    "collapsedNow": "{block} をたたみました",
+    "expandedNow": "{block} を広げました",
+    "cantCollapse": "{block} はたためません",
+    "redid": "やり直しました：{label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "つなげる。鳴らす。作る。",
+      "skipIntro": "とばす",
+      "anyKey": "どれかキーをおしてスタート",
+      "pickerTitle": "今日は何を作る？",
+      "pickerAbout": "はじめに作りたいものをえらんでね。そのブロックとツールが先に出てきます。",
+      "pickerHelp": "これは設定でいつでも変えられます。矢印キーでえらんで、Enter でスタートします。",
+      "begin": "スタート",
+      "skipPicker": "とばす",
+      "home": "ホーム",
+      "homeTitle": "おかえりなさい",
+      "closeHome": "ホームを閉じる",
+      "lastProject": "前のプロジェクト",
+      "continue": "つづける",
+      "savedWhen": "{when} に保存しました",
+      "savedJustNow": "たった今保存しました",
+      "newProject": "新しいプロジェクト",
+      "newProjectAbout": "空っぽのワークスペースから始めます",
+      "examples": "プロジェクトの見本",
+      "examplesAbout": "すぐに鳴らせるプロジェクトを開きます",
+      "myProjects": "自分のプロジェクト",
+      "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "うまくいきませんでした。何度も起きるときは、ページを読みこみ直してください。",
     "spaces": {
       "toolbar": "ツールバー",
+      "palettes": "パレット",
       "workspace": "ワークスペース",
+      "stage": "ステージ",
+      "tools": "ツール",
       "status": "実行じょうきょう"
     },
+    "untitled": "名前のないプロジェクト",
     "undo": "１つもどす",
+    "redo": "やり直す",
+    "runControls": "実行ボタン",
     "play": "実行",
     "stop": "停止",
-    "pause": "止める",
+    "pause": "一時停止",
+    "resume": "つづける",
+    "step": "１ステップ",
+    "normal": "ふつう",
+    "slow": "ゆっくり",
+    "speedNow": "{slow}（今は {speed}）",
+    "noStartHint": "スタートブロックを置いてから、実行をおしてください。",
+    "runStatus": {
+      "running": "実行中",
+      "paused": "一時停止中",
+      "stopped": "停止しました"
+    },
+    "saveState": {
+      "saved": "保存しました",
+      "saving": "保存中…",
+      "failed": "保存できていません"
+    },
+    "seed": "シード {seed}",
+    "pieceFailed": "この部分は動かなくなりました",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "設定",
+    "more": "もっと見る",
+    "notifications": {
+      "close": "閉じる",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "説明",
+      "blockHelp": "ブロックの説明",
+      "shortcuts": "キーボードのショートカット",
+      "about": "このアプリについて"
+    },
+    "blockHelp": {
+      "title": "ブロックの説明",
+      "close": "ブロックの説明を閉じる",
+      "search": "ブロックをさがす",
+      "noMatches": "さがしたブロックは見つかりませんでした。"
+    },
+    "about": {
+      "title": "RobotBlocks Studio について",
+      "close": "このアプリについてを閉じる",
+      "name": "RobotBlocks Studio",
+      "version": "バージョン {version}",
+      "licenceTitle": "ライセンス",
+      "licence": "RobotBlocks Studio は、GNU Affero General Public License のバージョン 3 またはそれ以降（AGPL-3.0-or-later）で公開されている自由なソフトウェアです。",
+      "licenceMeaning": "かんたんに言うと、だれでも使ったり、調べたり、ほかの人にわたしたり、変えたりできます。変えたものをほかの人にわたすときや、ネットで動かしてほかの人に使ってもらうときは、そのコードも同じライセンスでわたさなければなりません。",
+      "thanksTitle": "ありがとう",
+      "builtOn": "これまでのオープンソースの仕事をもとに作られています。見本のプロジェクト、音、表、コードの一部は、ほかの自由なプロジェクトから来ています。だれが作ったかは、コードについている NOTICE.md ファイルに書いてあります。",
+      "translators": "ことばをほかの言語に翻訳してくれたみなさん、ありがとうございます。"
+    },
+    "settings": {
+      "title": "設定",
+      "close": "設定を閉じる",
+      "search": "設定をさがす",
+      "noMatches": "さがした設定は見つかりませんでした。",
+      "sections": {
+        "general": "全般",
+        "look": "見た目と大きさ",
+        "plugins": "プラグイン"
+      },
+      "reset": "はじめの設定にもどす",
+      "scope": {
+        "user": "すべてのプロジェクト",
+        "project": "このプロジェクト"
+      },
+      "range": "{min} から {max} まで。",
+      "steps": {
+        "change": "設定を変える",
+        "reset": "設定をもどす"
+      },
+      "theme": {
+        "label": "テーマ",
+        "help": "ライト、ダーク、ハイコントラスト、またはこの機器に合わせる。すぐに変わります。",
+        "light": "ライト",
+        "dark": "ダーク",
+        "high-contrast": "ハイコントラスト",
+        "system": "システムに合わせる"
+      },
+      "language": {
+        "label": "言語",
+        "help": "ブロックや画面に出ることば。"
+      },
+      "textSize": {
+        "label": "文字の大きさ",
+        "help": "画面に出る文字の大きさ。",
+        "small": "小さい",
+        "normal": "ふつう",
+        "large": "大きい",
+        "extra-large": "とても大きい"
+      },
+      "blockStyle": {
+        "label": "ブロックのスタイル",
+        "help": "ソフトはおだやかな色、クラシックははっきりした色です。",
+        "soft": "ソフト",
+        "classic": "クラシック"
+      },
+      "blockSize": {
+        "label": "ブロックの大きさ",
+        "help": "大きいブロックのほうがタップしやすくなります。",
+        "normal": "ふつう",
+        "large": "大きい",
+        "extra-large": "とても大きい"
+      },
+      "slowSpeed": {
+        "label": "ゆっくりの速さ",
+        "help": "「ゆっくり」のとき、ブロックとブロックの間に待つ秒数。"
+      },
+      "pluginsIntro": "プラグインはブロックやツールを追加します。プリセットに入っていないものをオンにできます。",
+      "whatYouMake": {
+        "label": "作るもの",
+        "help": "どのブロックとツールを先に出すか。変えると下のプラグインも変わります。"
+      },
+      "server": {
+        "label": "サーバーのアドレス",
+        "help": "自分のコンピューターのサーバーで、「質問」と「プラネット」を追加できます。自分だけで使うなら空のままにします。",
+        "example": "http://localhost:8787",
+        "off": "ひとりで使っています。",
+        "connecting": "つないでいます…",
+        "lost": "つながりが切れました。もう一度ためしています。サーバーが動いているかたしかめてください。",
+        "connected": "つながりました：このサーバーでは {features} が使えます。",
+        "offersNothing": "つながりましたが、このサーバーで使えるものはまだありません。",
+        "badAddress": "それはウェブアドレスではありません。http:// か https:// で始まります。",
+        "turnOn": "{plugins} をオンにする",
+        "allOn": "使えるものは全部オンです"
+      },
+      "install": "アプリをインストール",
+      "installHelp": "この端末に RobotBlocks Studio を入れると、アプリのように開けます。オフラインでも使えます。"
+    },
     "project": {
-      "newProject": "新しいプロジェクト",
-      "myProjects": "自分のプロジェクト…",
-      "shortcuts": "キーボードのショートカット"
+      "close": "自分のプロジェクトを閉じる"
+    },
+    "projectMenu": {
+      "label": "プロジェクト",
+      "button": "{title}、プロジェクトメニュー",
+      "close": "プロジェクトメニューを閉じる",
+      "save": "保存する",
+      "saveHelp": "このデバイスにファイルとして取っておきます。",
+      "saveCopy": "コピーを保存",
+      "saveCopyHelp": "同じブロックの新しいファイルです。",
+      "open": "開く…",
+      "openHelp": "自分のプロジェクトかファイルから開きます。",
+      "newProject": "新しく作る",
+      "newProjectHelp": "空っぽのワークスペースから始めます。",
+      "examples": "プロジェクトの見本…",
+      "examplesHelp": "すぐに鳴らしたり変えたりできるプロジェクトです。",
+      "export": "書き出し…",
+      "exportHelp": "みんなに見せる絵、音、ファイルを作ります。",
+      "fileOf": ".{extension} ファイル"
+    },
+    "examples": {
+      "title": "プロジェクトの見本",
+      "close": "プロジェクトの見本を閉じる",
+      "intro": "見本をえらぶと、そのコピーが新しいプロジェクトとして開きます。",
+      "missingBlocks": "まだアプリにないブロックが入っています",
+      "openFailed": "この見本は開けませんでした。インターネットにつながっているかたしかめて、もう一度ためしてください。",
+      "search": "見本をさがす",
+      "noMatches": "さがした見本は見つかりませんでした。"
     },
     "shortcuts": {
       "title": "キーボードのショートカット",
+      "close": "キーボードのショートカットを閉じる",
+      "keys": "キー",
+      "action": "すること",
+      "groups": {
+        "app": "どこでも",
+        "editor": "ブロック",
+        "moving": "ブロックを動かすとき",
+        "plugins": "プラグインから"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "スペース",
+          "action": "実行か停止。キーを読むプログラムが動いているときは、スペースはプログラムに行きます：Escape で停止します"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "実行"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "開いているものを閉じる、または停止"
+        },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "１つもどす"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z、Ctrl+Y",
+          "action": "やり直す"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "ファイルに保存"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "ファイルを開く"
+        },
+        "spaces": {
+          "keys": "F6、Shift+F6",
+          "action": "画面の次の部分か前の部分へ行く"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "サイドパネルをかくす、または見せる"
+        },
+        "help": {
+          "keys": "?",
+          "action": "えらんでいるブロックの説明"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "次のブロックか前のブロック"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "ブロックの中に入る"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "このブロックを持っているブロックへ出る"
+        },
+        "homeEnd": {
+          "keys": "Home、End",
+          "action": "スタックの最初か最後のブロック"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "次のスタックか前のスタック"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "スロットのえらぶ画面を開く、またはブロックを持ち上げる"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "下のブロックはそのままで、このブロックだけ持ち上げる"
+        },
+        "run": {
+          "keys": "R",
+          "action": "このスタックを実行する"
+        },
+        "delete": {
+          "keys": "Delete、Backspace",
+          "action": "ブロックを消す"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "ブロックをたたむ、または広げる"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "スロットの値をブロックとして取り出す"
+        },
+        "menu": {
+          "keys": "Shift+F10、メニューキー",
+          "action": "ブロックのメニュー"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "パレットへ行く"
+        },
+        "search": {
+          "keys": "/",
+          "action": "パレットをさがす"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "さがす欄で：いちばん上の結果を追加する"
+        },
+        "pan": {
+          "keys": "Alt+矢印キー",
+          "action": "見る場所を動かす"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "コピー、切り取り、貼り付け、複製"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "ズームイン、ズームアウト、100% にもどす"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "ブロックを全部見せる"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "実行"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "停止"
+        },
+        "stageSize": {
+          "keys": "Shift+スペース",
+          "action": "ステージを画面いっぱいにする、または窓にもどす"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "見る場所を上か下に動かす"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "ブロックをえらんでいないとき：ワークスペースのいちばん下へ"
+        },
+        "moveStack": {
+          "keys": "Shift+矢印キー",
+          "action": "えらんだスタック、またはえらんでいるブロックのスタックを動かす"
+        },
         "chooseSpot": {
-          "keys": "矢印キー"
+          "keys": "矢印キー",
+          "action": "ブロックを置く場所をえらぶ"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "そこに置く"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "もとにもどす"
         }
       }
     },
+    "openReport": {
+      "label": "開くときに変えたこと",
+      "close": "OK、閉じる",
+      "fixedOne": "このプロジェクトの問題を 1 つ直しました。",
+      "fixedMany": "このプロジェクトの問題を {count} こ直しました。",
+      "needsPluginOne": "1 このブロックには {plugin} プラグインが必要です。",
+      "needsPluginMany": "{count} このブロックには {plugin} プラグインが必要です。",
+      "notInAppOne": "1 このブロックはこのアプリでは使えません。そのため灰色のブロックで表示され、スタックはそこまで来ると止まります。",
+      "notInAppMany": "{count} このブロックはこのアプリでは使えません。そのため灰色のブロックで表示され、スタックはそこまで来ると止まります。",
+      "unknownOne": "1 このブロックはこのバージョンの RobotBlocks Studio より新しいので、使えません。",
+      "unknownMany": "{count} このブロックはこのバージョンの RobotBlocks Studio より新しいので、使えません。",
+      "newerPlugin": "このプロジェクトは新しい {plugin} プラグインを使っているので、まだ使えないブロックがあります。",
+      "upgradeFailed": "{plugin} のブロックを新しくできなかったので、今は使えません。",
+      "missingAsset": "ファイル {name} が見つかりません。",
+      "tooManyBlocks": "何も追加しませんでした：1 つのプロジェクトに入るブロックは 50,000 こまでです。"
+    },
+    "stageMoveHelp": "矢印キーでステージを動かします。Shift と矢印キーで大きさを変えます。",
+    "tools": {
+      "maximize": "最大化",
+      "restore": "大きさをもとにもどす",
+      "dock": "サイドパネルのとなりにくっつける",
+      "undock": "画面の上にうかべる",
+      "close": "閉じる",
+      "docked": "くっつけたツール",
+      "moveHelp": "Alt と矢印キーでこのウィンドウを動かします。Alt と Shift と矢印キーで大きさを変えます。",
+      "stopped": "このツールは動かなくなりました。",
+      "reopen": "もう一度開く",
+      "closeQuestion": "ブロックを作らずに {tool} を閉じますか？",
+      "closeYes": "閉じる",
+      "closeNo": "開いたままにする",
+      "minimize": "最小化",
+      "backToWindow": "ウィンドウにもどす",
+      "minimizeStage": "ステージを最小化",
+      "maximizeStage": "ステージを最大化"
+    },
+    "export": {
+      "working": "{name} を作っています…",
+      "done": "{name} ができました。",
+      "failed": "{name} を作れませんでした。"
+    },
+    "toolsList": {
+      "search": "ツールをさがす",
+      "noMatches": "さがしたツールは見つかりませんでした。",
+      "moreTools": "ほかのツール",
+      "noTools": "オンになっているツールはまだありません。",
+      "turnOn": "ツールをオンにする"
+    },
+    "presets": {
+      "saveTitle": "プリセットとして保存",
+      "openTitle": "プリセットを開く",
+      "close": "閉じる",
+      "saveIntro": "今オンになっているプラグインと設定を、プリセットファイルとして保存します。クラスのみんなに配れます。テーマと言語は、それぞれの人のものがそのまま使われます。",
+      "nameLabel": "プリセットの名前",
+      "save": "プリセットを保存",
+      "untitled": "自分のプリセット",
+      "saved": "{name} を保存しました。ファイルをクラスのみんなに配りましょう。",
+      "fileLabel": "プリセットファイルをえらぶ…",
+      "notPreset": "これはプリセットファイルではありません。",
+      "switchTitle": "プリセットを切りかえますか？",
+      "switchQuestion": "{name} に切りかえますか？ プロジェクトは開いたままです。",
+      "switchYes": "切りかえる",
+      "switchNo": "キャンセル",
+      "saveButton": "プリセットとして保存…",
+      "openButton": "プリセットを開く…"
+    },
+    "tray": {
+      "label": "最小化したウィンドウ",
+      "bringBack": "{name} をもどす"
+    },
     "languageName": "日本語",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "パレットバーのはば",
+    "rail": {
+      "label": "パレットとツール",
+      "panel": "サイドパネル",
+      "blocks": "ブロック",
+      "tools": "ツール",
+      "add": "追加",
+      "addTitle": "プラグインを追加",
+      "showPanel": "サイドパネルを見せる",
+      "hidePanel": "サイドパネルをかくす",
+      "nothingToAdd": "プラグインはもう全部入っています"
+    },
+    "phone": {
+      "bar": "表示",
+      "views": "メインの場所",
+      "palettes": "パレット",
+      "blocks": "ブロック",
+      "stage": "ステージ",
+      "tools": "ツール"
+    },
+    "pseudoReversedName": "英語、文字を反対向きに（テスト）",
+    "pseudoRightToLeftName": "英語、右から左へ（テスト）",
+    "skipToBlocks": "ブロックへとぶ",
+    "skipToStage": "ステージへとぶ",
+    "skipToRunControls": "実行ボタンへとぶ",
+    "spaceWithOneBlock": "{space}、ブロック 1 こ",
+    "spaceWithBlocks": "{space}、ブロック {count} こ"
   },
   "storage": {
     "myProjects": "自分のプロジェクト",
     "newProject": "新しいプロジェクト",
+    "openFile": "ファイルを開く…",
+    "open": "開く",
+    "rename": "名前を変える",
     "delete": "消す",
     "save": "保存する",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "untitled": "名前なし",
+    "projectName": "プロジェクトの名前",
+    "noProjects": "プロジェクトはまだありません。新しく作って始めましょう。",
+    "deleteQuestion": "このプロジェクトを消しますか？ もとにはもどせません。",
+    "exportAll": "全部書き出す",
+    "importBackup": "バックアップを読みこむ…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "前のバージョンをダウンロード",
+    "sameProject": "このプロジェクトは、もう自分のプロジェクトに入っています：",
+    "replace": "置きかえる",
+    "keepBoth": "両方取っておく",
+    "fileType": "RobotBlocks のプロジェクト",
+    "openableFiles": "RobotBlocks で開けるファイル",
+    "openFailed": "ファイルを開けませんでした",
+    "saveFailed": "ファイルを保存できませんでした",
+    "saveFailedWords": "プロジェクトはまだここにあります。もう一度ためすか、べつの場所に保存してください。",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "置きかえる？ 合わせる？",
+      "words": "「置きかえる」は、このプロジェクトのかわりに {title} を開きます。「合わせる」は、そのブロックをこのプロジェクトに追加します。このプロジェクトの設定はそのままです。",
+      "replace": "置きかえる",
+      "merge": "合わせる",
+      "mergeStep": "プロジェクトを合わせる"
+    },
+    "saved": "保存しました",
+    "saving": "保存中…",
+    "full": "保存できませんでした。ブラウザの空きがありません。今すぐプロジェクトをダウンロードしてください。",
+    "download": "ダウンロード",
+    "openInAnotherTab": "このプロジェクトはべつのタブで開いています。",
+    "updateTitle": "アップデートの準備ができました",
+    "updateReady": "新しいバージョンの準備ができました。終わったら読みこみ直しますか？",
+    "updateNeeded": "このバージョンに必要なファイルがなくなりました。読みこみ直して新しいバージョンにしてください。",
+    "reload": "読みこみ直す",
+    "later": "あとで",
+    "fileProblems": {
+      "notAProject": "これは RobotBlocks のプロジェクトではありません。",
+      "damaged": "このプロジェクトファイルはこわれています。",
+      "newerFormat": "このプロジェクトは新しい RobotBlocks Studio で作られました。読みこみ直して新しくしてください。",
+      "badPath": "このファイルにはおかしな場所にある部分があるので、開きませんでした。",
+      "tooManyFiles": "このファイルは部分が多すぎます（1,000 より多い）。",
+      "projectTooBig": "このプロジェクトは大きすぎて開けません（20 MB より大きい）。",
+      "assetTooBig": "このファイルの中の音か絵が大きすぎます（20 MB より大きい）。",
+      "assetsTooBig": "このファイルの中の音と絵が、合わせて大きすぎます（100 MB より大きい）。",
+      "backupTooBig": "このバックアップは大きすぎて開けません（500 MB より大きいか、120 MB より大きいプロジェクトがあります）。",
+      "tooManyBlocks": "何も追加しませんでした：1 つのプロジェクトに入るブロックは 50,000 こまでです。"
+    }
   },
   "editor": {
+    "palettes": "パレット",
+    "search": "ブロックをさがす",
+    "clearSearch": "さがした言葉を消す",
+    "searchResults": "さがした結果",
+    "expandAll": "全部広げる",
+    "collapseAll": "全部たたむ",
+    "openAllPalettes": "パレットを全部開く",
+    "closeAllPalettes": "パレットを全部閉じる",
+    "noResults": "合うブロックがありません",
+    "yes": "はい",
+    "no": "いいえ",
+    "choosePicture": "絵をえらぶ",
+    "chooseSound": "音をえらぶ",
+    "chooseFile": "ファイルをえらぶ",
     "close": "閉じる",
+    "trash": "ゴミ箱",
+    "trashEmpty": "ゴミ箱は空っぽです。",
     "restore": "すてたブロックをもどす",
+    "restoreAll": "全部もどす",
+    "showStack": "スタック {stack} を見せる",
+    "emptyTrash": "ゴミ箱を空にする",
+    "emptyTrashAsk": "このブロックを完全に消しますか？",
+    "emptyTrashYes": "はい、空にする",
+    "emptyTrashNo": "いいえ、取っておく",
+    "deletedJustNow": "たった今消した",
+    "deletedWhen": "{when} に消した",
+    "moreBlocks": "ほか {count} こ",
+    "deleteForever": "完全に消す",
+    "deleteForeverAsk": "これを完全に消しますか？",
+    "deleteForeverNo": "取っておく",
+    "showAll": "ブロックを全部見せる",
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
+    "select": "ブロックをえらぶ",
+    "blockMenu": "ブロックのメニュー",
+    "workspaceMenu": "ワークスペースのメニュー",
     "help": "説明",
+    "example": {
+      "title": "れい：ドラッグして出すか、タップして追加",
+      "add": "{block} のれいを追加：{words}"
+    },
     "duplicate": "複製する",
+    "duplicateJustThis": "このブロックだけ複製する",
+    "takeOutJustThis": "このブロックだけ取り出す",
     "copy": "コピー",
     "delete": "消す",
+    "addSlot": "{slot} を追加",
+    "removeSlot": "{slot} を取る",
     "paste": "貼り付け",
-    "undo": "１つもどす"
+    "tidyUp": "整理する",
+    "needsPlugin": "このブロックには {plugin} プラグインが必要です。",
+    "belongsInside": "これは {block} ブロックの中で使うのがいちばんです。",
+    "warning": "注意",
+    "blocksInTrashOne": "ブロック 1 こ",
+    "collapse": "たたむ",
+    "expand": "広げる",
+    "expandBadge": "{hidden} を広げる",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} に問題があります",
+    "showMe": "見せて",
+    "blocksInTrash": "ブロック {count} こ",
+    "steps": {
+      "add": "ブロックを追加",
+      "move": "ブロックを動かす",
+      "delete": "ブロックを消す",
+      "restore": "ブロックをもどす",
+      "restoreAll": "ブロックを全部もどす",
+      "duplicate": "ブロックを複製",
+      "paste": "ブロックを貼り付け",
+      "tidy": "整理する",
+      "collapse": "ブロックをたたむ",
+      "expand": "ブロックを広げる",
+      "setSlot": "値を変える"
+    },
+    "errors": {
+      "pluginBug": "このブロックの中でうまくいかないことが起きました。",
+      "tooDeep": "アクションの中にアクションが多すぎます。",
+      "tooManyThreads": "同時に動いているスタックが多すぎます。",
+      "missingPlugin": "このブロックには、オフになっているプラグインが必要です。",
+      "needsNumber": "ここには数が必要ですが、{value} が来ました。",
+      "needsText": "ここには文字が必要ですが、{value} が来ました。",
+      "needsYesNo": "ここには「はい」か「いいえ」が必要ですが、{value} が来ました。",
+      "runningBlock": "動いているブロックは取れません。",
+      "tooManyEdits": "このプログラムは自分を変えすぎました。",
+      "tooSmall": "{value} はここでは小さすぎます。",
+      "tooBig": "{value} はここでは大きすぎます。",
+      "needsWhole": "ここには整数が必要ですが、{value} が来ました。",
+      "notAllowed": "{value} はここでえらべるものではありません。",
+      "empty": "空にはできません。"
+    },
+    "myBlocks": {
+      "title": "自分のブロック",
+      "saveTitle": "自分のブロックに保存",
+      "nameLabel": "名前",
+      "save": "保存する",
+      "cancel": "キャンセル",
+      "needs": "{plugin} プラグインが必要"
+    }
+  },
+  "plugins": {
+    "search": "プラグインをさがす",
+    "noMatches": "さがしたプラグインは見つかりませんでした。",
+    "reset": "プリセットにもどす",
+    "turnAllOn": "全部オンにする",
+    "turnAllOff": "全部オフにする",
+    "tagNeeds": "{names} が必要",
+    "tagNeededBy": "{names} が使っている",
+    "askTurnOn": "{plugin} には {names} も必要です。いっしょにオンにしますか？",
+    "askTurnOff": "{names} には {plugin} が必要です。全部オフにしますか？",
+    "placeholders": "これらのプラグインのブロックは、もう一度オンにするまで灰色のかわりのブロックで表示されます。",
+    "turnOnTitle": "プラグインをオンにしますか？",
+    "turnOffTitle": "プラグインをオフにしますか？",
+    "turnOff": "オフにする",
+    "cancel": "キャンセル",
+    "offer": "このプロジェクトは {names} を使っています。今オンにしますか？",
+    "turnOn": "オンにする",
+    "notNow": "今はしない",
+    "openSettings": "{name}の設定",
+    "groups": {
+      "blocks": "ブロック",
+      "tools": "ツール",
+      "files": "ファイル",
+      "app": "アプリ",
+      "other": "そのほか"
+    }
   }
 }

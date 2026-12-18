@@ -20,7 +20,7 @@ function instrumentName(api: PluginApi, part: SongPart): string {
 export function PartsTable({ api, importer }: PartsProps): ReactNode {
   if (importer.parts.length === 0) return null;
   return (
-    <table>
+    <table className="import-table">
       <caption>{api.text.find('parts')}</caption>
       <thead>
         <tr>

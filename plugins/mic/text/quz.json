@@ -1,5 +1,16 @@
 {
+  "title": "Micrófono",
+  "description": "Cuarto hayk’a sinchi kasqanta, huk t’uqyaypa kunkantapas micrófonowan uyariq bloquekuna.",
+  "refused": "Micrófonoqa wañuchisqa, chaymi t’uqyaypa kallpanpas kunkapas 0 ñawinchakun. Navegadorpi micrófonota saqiy chaykunata llamk’achinaykipaq.",
+  "palettes": {
+    "mic": "Micrófono"
+  },
   "loudness": {
-    "label": "p’ulin"
+    "label": "t’uqyaypa kallpan",
+    "help": "Kunan micrófono cuartota hayk’a sinchita uyarisqan, 0 manta 100 kama. Waqachiyta ñit’ispaqa navegadorqa huk kutilla micrófonota mañakun."
+  },
+  "pitch-heard": {
+    "label": "uyarisqa kunka",
+    "help": "Kunan micrófono uyarisqan kunka, hertzpi (Hz). Mana imatapas uyariptinqa 0."
   }
 }

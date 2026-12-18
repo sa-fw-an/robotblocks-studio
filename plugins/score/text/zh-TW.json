@@ -1,1 +1,12 @@
-{}
+{
+  "title": "樂譜讀取器",
+  "description": "把專案演奏的音符讀成樂譜，給 LilyPond、ABC 和 MusicXML 匯出使用。",
+  "roundedPitch": "{hz} Hz 寫成 {pitch}，相差 {cents} 音分。",
+  "roundedPitches": "有些音高落在兩個琴鍵之間，所以寫成最接近的琴鍵。檔案最上面會列出它們，以及每個差了幾音分。",
+  "nothingToSave": "這個專案還沒有發出任何聲音，所以沒有東西可以儲存。加一個音符或鼓，然後再匯出一次。",
+  "nothingPlayedYet": "這次執行還沒有演奏任何音符，所以沒有可儲存的內容。",
+  "record-notation": {
+    "label": "記錄樂譜",
+    "help": "開始記錄這個積木串從這裡起演奏的音符，供儲存積木使用。一旦有積木串在記錄，儲存積木就只寫記錄下來的音符。"
+  }
+}

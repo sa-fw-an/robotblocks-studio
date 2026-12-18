@@ -1,4 +1,4 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import { semitonesOfBase } from './base-pitch';
@@ -9,9 +9,6 @@ import type { CustomEdits } from './use-custom-edits';
 
 const CENTS_DECIMALS = 1;
 const HERTZ_DECIMALS = 2;
-const PICKED_STYLE: CSSProperties = {
-  background: 'color-mix(in srgb, var(--ui-accent) 14%, transparent)',
-};
 
 type TableProps = {
   api: PluginApi;
@@ -83,7 +80,7 @@ function StepRow(props: TableProps & { index: number; step: TemperamentStep }): 
   const { api, index, step, edit } = props;
   const cellProps = { api, index, step };
   return (
-    <tr style={index === props.pickedStep ? PICKED_STYLE : undefined}>
+    <tr data-picked={index === props.pickedStep || undefined}>
       <th scope="row">
         <button
           type="button"
@@ -113,7 +110,7 @@ function StepRow(props: TableProps & { index: number; step: TemperamentStep }): 
 export function TemperamentTable(props: TableProps): ReactNode {
   const heads = ['step', 'ratio', 'cents', 'hertz', 'nearest'];
   return (
-    <table>
+    <table className="temperament-table">
       <thead>
         <tr>
           {heads.map((head) => (

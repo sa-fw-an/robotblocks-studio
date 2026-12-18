@@ -1,0 +1,16 @@
+{
+  "title": "Tools",
+  "description": "The Tool blocks palette, where each tool plugin puts the block that opens its tool, and the groups of the tools list.",
+  "palettes": {
+    "tools": "Tool blocks"
+  },
+  "groups": {
+    "make": "Make music",
+    "pitch": "Pitch and scales",
+    "time": "Time",
+    "sound": "Sound",
+    "check": "See and check",
+    "bring": "Bring things in",
+    "project": "Project"
+  }
+}

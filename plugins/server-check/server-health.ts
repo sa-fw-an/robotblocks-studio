@@ -1,10 +1,9 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import type { ServerCheckService } from './services';
+import { callServer } from './server-call';
+import type { FeatureCheck, ServerCheckService } from './services';
 
 // Long enough for a slow computer, short enough that a missing server doesn't hold a plugin up.
 const ANSWER_WAIT_MS = 3000;
-// A server's features change when someone edits its settings, so a kept answer goes stale after a minute.
-const KEEP_ANSWER_MS = 60_000;
 
 // The answer comes from outside the app, so it is checked: `{ ok: true, features: [...] }`.
 function readFeatures(answer: unknown): string[] | null {
@@ -15,42 +14,60 @@ function readFeatures(answer: unknown): string[] | null {
   return features.filter((feature): feature is string => typeof feature === 'string');
 }
 
-// The features the server at this address offers, or null when it gives no good answer.
-async function askHealth(address: string): Promise<string[] | null> {
-  try {
-    const response = await fetch(`${address}/health`, {
-      signal: AbortSignal.timeout(ANSWER_WAIT_MS),
-    });
-    if (!response.ok) return null;
-    return readFeatures(await response.json());
-  } catch {
-    // No server, a timeout and broken JSON all mean the same to a plugin: the server does not answer.
-    return null;
-  }
+// One request to the server, for when its connection is not open yet.
+async function askHealth(address: string): Promise<readonly string[] | null> {
+  const answer = await callServer(address, '/health', { waitMs: ANSWER_WAIT_MS });
+  return answer.isOk ? readFeatures(answer.value) : null;
+}
+
+function checkIn(
+  features: readonly string[] | null,
+  feature: string,
+  address: string,
+): FeatureCheck {
+  if (features === null) return { isOn: false, reason: 'noAnswer' };
+  if (!features.includes(feature)) return { isOn: false, reason: 'featureOff' };
+  return { isOn: true, address };
+}
+
+// What the connection says now, or undefined while it is still opening.
+function liveCheck(api: PluginApi, feature: string): FeatureCheck | undefined {
+  const address = api.server.address();
+  if (address === null) return { isOn: false, reason: 'noAddress' };
+  const connection = api.server.connection();
+  if (connection.kind === 'connected') return checkIn(connection.features, feature, address);
+  if (connection.kind === 'lost') return { isOn: false, reason: 'noAnswer' };
+  return undefined;
+}
+
+// One request, for a call made while the connection is still opening or lost, so it gets a fresh answer.
+async function askOnce(api: PluginApi, feature: string): Promise<FeatureCheck> {
+  const address = api.server.address();
+  if (address === null) return { isOn: false, reason: 'noAddress' };
+  return checkIn(await askHealth(address), feature, address);
 }
 
 /** Makes the `server-check` service for the server address the person has set now. */
 export function makeServerCheck(api: PluginApi): ServerCheckService {
-  let asked: { address: string; features: string[]; askedAt: number } | undefined;
-
-  async function featuresAt(address: string): Promise<string[] | null> {
-    const isFresh = asked !== undefined && Date.now() - asked.askedAt < KEEP_ANSWER_MS;
-    if (isFresh && asked?.address === address) return asked.features;
-    const features = await askHealth(address);
-    // Only a good answer is kept, so a server started later is found on the next check.
-    if (features !== null) asked = { address, features, askedAt: Date.now() };
-    return features;
-  }
-
   return {
     async checkFeature(feature) {
-      const address = api.server.address();
-      if (address === null) return { isOn: false, reason: 'noAddress' };
-      const features = await featuresAt(address);
-      if (features === null) return { isOn: false, reason: 'noAnswer' };
-      if (!features.includes(feature)) return { isOn: false, reason: 'featureOff' };
-      return { isOn: true, address };
+      const live = liveCheck(api, feature);
+      if (live !== undefined && (live.isOn || live.reason !== 'noAnswer')) return live;
+      return askOnce(api, feature);
+    },
+    watchFeature(feature, show) {
+      const showLive = () => {
+        const check = liveCheck(api, feature);
+        if (check !== undefined) show(check);
+      };
+      showLive();
+      return api.server.watchConnection(showLive);
     },
     whyOff: (reason) => api.text.find(`whyOff.${reason}`),
+    async call(path, request) {
+      const address = api.server.address();
+      if (address === null) return { isOk: false, error: 'no-answer' };
+      return callServer(address, path, request);
+    },
   };
 }

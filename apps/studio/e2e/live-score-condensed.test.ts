@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { openApp, turnOnPlugins } from './app-page';
+import { openApp } from './app-page';
+import { turnOnPlugins } from './settings-page';
 import { chooseEditMode } from './live-score-page';
 import { openTestProject, waitForRunToEnd } from './stage-page';
 import { showTool } from './tool-page';
@@ -14,7 +15,10 @@ test('Condensed puts the round on one grand staff, where a head finds its block 
   await openTestProject(page, 'frere-jacques-round.json');
   await turnOnPlugins(page, ['Live score']);
   const tool = await showTool(page, 'Live score');
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page
+    .getByRole('group', { name: 'Run controls' })
+    .getByRole('button', { name: 'Play' })
+    .click();
   await waitForRunToEnd(page, ROUND_TIMEOUT_MS);
 
   await tool.getByRole('button', { name: 'Condensed' }).click();

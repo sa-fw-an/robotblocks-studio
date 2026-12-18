@@ -1,19 +1,29 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
 import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
-import type { Position, Project, ProjectAsset, ReadFileResult } from '@rbs/plugin-api';
+import type { Position, Project, ReadFileResult } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { blobWrites, listBlobHashes } from './asset-blobs';
 import { startAutosave } from './autosave';
 import type { Autosave } from './autosave';
+import { readExampleAssets } from './example-assets';
+import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import type { OtherTabs } from './other-tabs';
 import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
 import type { MergeParts } from './project-merge';
-import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './project-files';
+import { forgetLeftBlankProject, isBlankProject } from './blank-project';
+import {
+  fileHandleOf,
+  fileNameFor,
+  keepFileHandle,
+  makeSaveFile,
+  newProjectId,
+  settleSameProject,
+} from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
@@ -21,9 +31,6 @@ import { readFileWithoutOpening } from './read-file';
 import { deleteUnusedFiles, whenOnlyTab } from './unused-files';
 import { keepUpgradeBackup, listUpgradeBackups, upgradeBackupFile } from './upgrade-backup';
 import { makeUserSettings } from './user-settings';
-
-/** Reads one of an example's asset files by its path in the project, like `assets/a1.png`. */
-export type ReadAssetFile = (path: string) => Promise<Uint8Array | undefined>;
 
 /** What the storage part works with. `channelName` is usually `storageName(location.href)`. */
 export type ProjectStorageParts = {
@@ -44,6 +51,7 @@ export type ProjectStorage = {
   /** Opens the last opened project, or a new one if none is stored. Call it once at start. */
   openLastProject(): Promise<OpenProblem[]>;
   openProject(id: string): Promise<OpenProblem[]>;
+  /** Opens a new blank project, unless the open project is blank already. */
   newProject(): Promise<void>;
   renameProject(id: string, title: string): Promise<void>;
   deleteProject(id: string): Promise<void>;
@@ -92,13 +100,15 @@ function saveProjectText(running: Running): string {
   return running.program.save();
 }
 
-// Anything waiting for the old project is saved before another one replaces it.
+// Anything waiting for the old project is saved before another one replaces it. A blank one left behind goes.
 async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
   await running.autosave.flush();
+  const left = running.program.read();
   const problems = running.program.open(projectText);
   const id = running.program.read().id;
   running.otherTabs.announce(id);
   await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
+  await forgetLeftBlankProject(running, left, id);
   return problems;
 }
 
@@ -115,7 +125,20 @@ function askToKeepStorageSafe(): void {
   if ('storage' in navigator) void navigator.storage.persist();
 }
 
-async function newProject(running: Running): Promise<void> {
+// Stores a project's files, then opens it and stores it as its own entry in My Projects.
+// The files go first, so the editor's thumbnails find them as soon as the project shows.
+async function openAsNewEntry(
+  running: Running,
+  projectText: string,
+  assetFiles: AssetFiles,
+): Promise<OpenProblem[]> {
+  await running.database.write(await blobWrites(store.assetsOf(projectText), assetFiles));
+  const problems = await openText(running, projectText);
+  await running.database.write(store.projectWrites(saveProjectText(running)));
+  return problems;
+}
+
+async function makeNewProject(running: Running): Promise<void> {
   if ((await store.listProjects(running.database)).length === 0) askToKeepStorageSafe();
   const project = makeEmptyProject({
     id: newProjectId(),
@@ -123,8 +146,13 @@ async function newProject(running: Running): Promise<void> {
     now: new Date().toISOString(),
     appVersion: running.appVersion,
   });
-  await openText(running, JSON.stringify(project));
-  await running.database.write(store.projectWrites(saveProjectText(running)));
+  await openAsNewEntry(running, JSON.stringify(project), new Map());
+}
+
+// A blank project open now is the new project already, so My Projects doesn't fill with empty ones.
+async function newProject(running: Running): Promise<void> {
+  if (isBlankProject(running.program.read())) return;
+  await makeNewProject(running);
 }
 
 // The last opened project if it is still stored, else the last changed one, else a new one.
@@ -133,7 +161,7 @@ async function openLastProject(running: Running): Promise<OpenProblem[]> {
   const projects = await store.listProjects(running.database);
   const last = projects.find((project) => project.id === lastOpened) ?? projects[0];
   if (last !== undefined) return openProject(running, last.id);
-  await newProject(running);
+  await makeNewProject(running);
   return [];
 }
 
@@ -148,24 +176,17 @@ async function renameProject(running: Running, id: string, title: string): Promi
 
 // Another project opens first, so a waiting autosave can't bring the deleted one back.
 async function deleteProject(running: Running, id: string): Promise<void> {
-  if (running.program.read().id === id) {
+  const open = running.program.read();
+  if (open.id === id) {
     const projects = await store.listProjects(running.database);
     const other = projects.find((project) => project.id !== id);
-    if (other === undefined) await newProject(running);
+    if (other === undefined) await makeNewProject(running);
     else await openProject(running, other.id);
+    // Leaving a blank project has deleted it already, and told the plugins.
+    if (isBlankProject(open)) return;
   }
   await store.deleteProject(running.database, id);
   running.messages.send('app.projectDeleted', { id });
-}
-
-// Read back from browser storage, so it is checked before use.
-async function fileHandleOf(database: Database, id: string) {
-  const handle = await database.read('fileHandles', id);
-  return handle instanceof FileSystemFileHandle ? handle : undefined;
-}
-
-function keepFileHandle(database: Database, id: string, handle: FileSystemFileHandle) {
-  return database.write([{ store: 'fileHandles', key: id, value: handle }]);
 }
 
 function saveFile(running: Running): Promise<Uint8Array> {
@@ -179,7 +200,6 @@ async function saveToFile(running: Running, untitled: string) {
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files.
-// The files are stored first, so the editor's thumbnails find them as soon as the project shows.
 async function openFromFile(
   running: Running,
   bytes: Uint8Array,
@@ -187,26 +207,10 @@ async function openFromFile(
 ): Promise<OpenProblem[]> {
   const contents = readSaveFile(bytes);
   const projectText = await settleSameProject(running.database, contents.projectText, choose);
-  await running.database.write(await blobWrites(store.assetsOf(projectText), contents.assetFiles));
-  const problems = await openText(running, projectText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
+  return openAsNewEntry(running, projectText, contents.assetFiles);
 }
 
-// An example's asset files, by their path in the project, read the way a save file holds them.
-async function readExampleAssets(
-  assets: readonly ProjectAsset[],
-  readAssetFile: ReadAssetFile,
-): Promise<AssetFiles> {
-  const files = new Map<string, Uint8Array>();
-  for (const asset of assets) {
-    const bytes = await readAssetFile(asset.file);
-    if (bytes !== undefined) files.set(asset.file, bytes);
-  }
-  return files;
-}
-
-// The copy gets a new id and today's date, so it is a project of its own. Its files are stored first, as for a file.
+// The copy gets a new id and today's date, so it is a project of its own.
 async function openExample(
   running: Running,
   projectText: string,
@@ -215,13 +219,8 @@ async function openExample(
   const now = new Date().toISOString();
   const withId = store.withField(projectText, 'id', newProjectId());
   const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
-  const assets = store.assetsOf(copyText);
-  await running.database.write(
-    await blobWrites(assets, await readExampleAssets(assets, readAssetFile)),
-  );
-  const problems = await openText(running, copyText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
+  const files = await readExampleAssets(store.assetsOf(copyText), readAssetFile);
+  return openAsNewEntry(running, copyText, files);
 }
 
 async function mergeExample(

@@ -1,32 +1,15 @@
 import { useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { cellAfterKey } from '@rbs/plugin-api';
+import type { CellPlace, PluginApi } from '@rbs/plugin-api';
 import type { Marks } from './marks';
 import { HIGHEST_SEMITONE, isInScale } from './marks';
 
-const SCROLL_STYLE: CSSProperties = { overflowX: 'auto', maxWidth: '100%' };
-const CELL_STYLE: CSSProperties = { width: 44, padding: 0 };
-const HEADER_STYLE: CSSProperties = {
-  padding: '0 4px',
-  textAlign: 'center',
-  color: 'var(--ui-muted)',
-};
-// The rows of the scale are tinted, so a chord's notes are easy to find.
-const SCALE_CELL_STYLE: CSSProperties = {
-  ...CELL_STYLE,
-  background: 'var(--rbs-surface-selected)',
-};
 // Top row first: the octave (12 semitones up) down to the note itself (0).
 const ROWS = Array.from(
   { length: HIGHEST_SEMITONE + 1 },
   (_unused, place) => HIGHEST_SEMITONE - place,
 );
-const MOVES: Record<string, { rows: number; steps: number }> = {
-  ArrowUp: { rows: -1, steps: 0 },
-  ArrowDown: { rows: 1, steps: 0 },
-  ArrowLeft: { rows: 0, steps: -1 },
-  ArrowRight: { rows: 0, steps: 1 },
-};
 
 type GridProps = {
   api: PluginApi;
@@ -35,12 +18,6 @@ type GridProps = {
   toggle: (step: number, semitones: number) => void;
 };
 
-type Place = { row: number; step: number };
-
-function keep(value: number, count: number): number {
-  return Math.min(count - 1, Math.max(0, value));
-}
-
 type HeaderProps = { api: PluginApi; stepCount: number; soundingStep: number | undefined };
 
 // The steps are numbered from 1; the step sounding now is shown in bold.
@@ -48,15 +25,9 @@ function GridHeader({ api, stepCount, soundingStep }: HeaderProps): ReactNode {
   return (
     <thead>
       <tr>
-        <th scope="col" style={HEADER_STYLE}>
-          {api.text.find('semitones')}
-        </th>
+        <th scope="col">{api.text.find('semitones')}</th>
         {Array.from({ length: stepCount }, (_unused, step) => (
-          <th
-            key={step}
-            scope="col"
-            style={{ ...HEADER_STYLE, fontWeight: soundingStep === step ? 'bold' : undefined }}
-          >
+          <th key={step} scope="col" data-sounding={soundingStep === step || undefined}>
             {step + 1}
           </th>
         ))}
@@ -67,7 +38,7 @@ function GridHeader({ api, stepCount, soundingStep }: HeaderProps): ReactNode {
 
 type CellProps = {
   api: PluginApi;
-  place: Place;
+  place: CellPlace;
   semitones: number;
   isMarked: boolean;
   isFocused: boolean;
@@ -86,16 +57,16 @@ function GridCell({
 }: CellProps): ReactNode {
   const label = api.text
     .find('cell')
-    .replace('{step}', String(place.step + 1))
+    .replace('{step}', String(place.column + 1))
     .replace('{semitones}', String(semitones));
   return (
     <button
       type="button"
-      data-cell={`${String(place.row)}-${String(place.step)}`}
+      data-cell={`${String(place.row)}-${String(place.column)}`}
       tabIndex={isFocused ? 0 : -1}
       aria-pressed={isMarked}
       aria-label={label}
-      style={isInScale(semitones) && !isMarked ? SCALE_CELL_STYLE : CELL_STYLE}
+      data-in-scale={isInScale(semitones) || undefined}
       onFocus={focus}
       onClick={toggle}
     />
@@ -103,23 +74,20 @@ function GridCell({
 }
 
 // One cell takes Tab at a time; the arrow keys move it, and the browser's focus with it.
+// Shift with an arrow moves the marks instead, so it is left alone here.
 function useRovingFocus(stepCount: number) {
-  const [focused, setFocused] = useState<Place>({ row: ROWS.length - 1, step: 0 });
+  const [focused, setFocused] = useState<CellPlace>({ row: ROWS.length - 1, column: 0 });
   const table = useRef<HTMLTableElement>(null);
   const onKeyDown = (event: KeyboardEvent<HTMLTableElement>) => {
-    const move = MOVES[event.key];
-    if (move === undefined || event.shiftKey) return;
-    event.preventDefault();
-    // In right to left, the first step is on the right, so the arrows follow the screen.
+    if (event.shiftKey) return;
     const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
-    const steps = isRightToLeft ? -move.steps : move.steps;
-    const next = {
-      row: keep(focused.row + move.rows, ROWS.length),
-      step: keep(focused.step + steps, stepCount),
-    };
+    const size = { rows: ROWS.length, columns: stepCount };
+    const next = cellAfterKey(event.key, focused, size, isRightToLeft);
+    if (next === undefined) return;
+    event.preventDefault();
     setFocused(next);
     table.current
-      ?.querySelector<HTMLButtonElement>(`[data-cell="${String(next.row)}-${String(next.step)}"]`)
+      ?.querySelector<HTMLButtonElement>(`[data-cell="${String(next.row)}-${String(next.column)}"]`)
       ?.focus();
   };
   return { focused, setFocused, table, onKeyDown };
@@ -129,25 +97,28 @@ function useRovingFocus(stepCount: number) {
 export function ArpeggioGrid({ api, marks, soundingStep, toggle }: GridProps): ReactNode {
   const { focused, setFocused, table, onKeyDown } = useRovingFocus(marks.length);
   return (
-    <div style={SCROLL_STYLE}>
-      <table ref={table} aria-label={api.text.find('grid')} onKeyDown={onKeyDown}>
+    <div className="arpeggio-scroll">
+      <table
+        ref={table}
+        className="arpeggio-grid"
+        aria-label={api.text.find('grid')}
+        onKeyDown={onKeyDown}
+      >
         <GridHeader api={api} stepCount={marks.length} soundingStep={soundingStep} />
         <tbody>
           {ROWS.map((semitones, row) => (
             <tr key={semitones}>
-              <th scope="row" style={HEADER_STYLE}>
-                {semitones}
-              </th>
+              <th scope="row">{semitones}</th>
               {marks.map((mark, step) => (
-                <td key={step} style={{ padding: 1 }}>
+                <td key={step} data-sounding={soundingStep === step || undefined}>
                   <GridCell
                     api={api}
-                    place={{ row, step }}
+                    place={{ row, column: step }}
                     semitones={semitones}
                     isMarked={mark === semitones}
-                    isFocused={focused.row === row && focused.step === step}
+                    isFocused={focused.row === row && focused.column === step}
                     focus={() => {
-                      setFocused({ row, step });
+                      setFocused({ row, column: step });
                     }}
                     toggle={() => {
                       toggle(step, semitones);

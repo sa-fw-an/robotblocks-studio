@@ -1,5 +1,59 @@
 {
+  "title": "Taki t’upuna",
+  "description": "Notakunata piano kichanakunapi, computadorapa kichanankunapi utaq MIDI t’upunapi waqachiy, kunka bloquekunamantaq grabay.",
   "music-keyboard": {
-    "label": "taki t’upuna"
+    "label": "taki t’upuna",
+    "help": "Ñit’iy Taki t’upunata kicharinaykipaq: notakunata waqachiy, kunka bloquekunamantaq grabay."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "clear": "pichay",
+  "makeBlocks": "Bloquekunata ruway",
+  "octaveDown": "Pusaq pata uraman",
+  "octaveUp": "Pusaq pata wichayman",
+  "tempo": "Tempo (minutupi p’ullpuqiykuna)",
+  "keys": "Piano kichanakuna",
+  "otherKeys": "Hertz tankar kichanakunapas",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Grabasqa notakuna",
+  "rest": "samay",
+  "noteLength": "{number} kaq notapa unaynin",
+  "split": "T’aqay",
+  "splitNote": "{number} kaq notata iskayman t’aqay",
+  "delete": "Borrar",
+  "deleteNote": "{number} kaq notata borrar",
+  "hint": "Kichanakunata waqachiy notakunata grabanaykipaq. Computadorapa A manta ; kama W manta P kama kichanakunapas waqachinkutaq.",
+  "midi": {
+    "ready": "MIDI tinkuchiy",
+    "connected": "MIDI tinkusqa",
+    "unavailable": "Mana MIDI t’upuna tarikunchu"
+  },
+  "steps": {
+    "makeNotes": "Kunka bloquekunata ruway"
+  },
+  "toolDescription": "Notakunata waqachiy, bloquekuna hina waqaychaytaq",
+  "more": "Aswan ruwaykuna",
+  "octave": "Pusaq pata {octave}",
+  "playing": "Grabasqa notakunata waqachishan",
+  "oneNote": "1 nota grabasqa",
+  "notes": "Grabasqa notakuna: {count}",
+  "made": "Kunka bloquekunata ruwarqan. Paskayqa kutichinmi.",
+  "metronome": "Metrónomo",
+  "countIn": "Grabayqa {count} nisqapi qallarinqa",
+  "add": "Yapay",
+  "addNoteAfter": "{number} kaq notapa copianta qhipanman yapay",
+  "addKey": {
+    "title": "Huk kichanata yapay",
+    "kind": "Kichanapa rikch’aynin",
+    "kinds": {
+      "pitch": "Kunka",
+      "hertz": "Hertz",
+      "drum": "Tankar"
+    },
+    "pitch": "Kunka",
+    "octave": "Pusaq pata",
+    "hertz": "Hertz",
+    "drum": "Tankar",
+    "add": "Kichanata yapay"
   }
 }

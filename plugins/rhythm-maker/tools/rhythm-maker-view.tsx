@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import '../rhythm-maker.css';
 import { ModeBar } from './mode-bar';
+import type { View } from './mode-bar';
+import { rhythmMakerActions, rhythmMakerStatus } from './rhythm-maker-actions';
 import { RulerCircle } from './ruler-circle';
-import { RulerRow } from './ruler-row';
+import { RulerRow, rulerLength } from './ruler-row';
 import type { Words } from './ruler-row';
 import { useRhythmMaker } from './use-rhythm-maker';
 
@@ -19,53 +22,21 @@ function makeWords(api: PluginApi): Words {
 
 type Maker = ReturnType<typeof useRhythmMaker>;
 
-type ToolbarProps = {
-  words: Words;
-  maker: Maker;
-  isCircle: boolean;
-  onCircle: (isCircle: boolean) => void;
-};
-
-function Toolbar({ words, maker, isCircle, onCircle }: ToolbarProps): ReactNode {
-  const { rulers, preview } = maker;
-  return (
-    <div className="rbs-tool-row">
-      <button type="button" aria-pressed={preview.isPlaying} onClick={maker.playAll}>
-        {words(preview.isPlaying ? 'stop' : 'playAll')}
-      </button>
-      <button type="button" className="rbs-tool-main" onClick={rulers.saveRhythms}>
-        {words('saveRhythms')}
-      </button>
-      <button type="button" onClick={rulers.saveDrumMachine}>
-        {words('saveDrumMachine')}
-      </button>
-      <button type="button" disabled={!rulers.canUndo} onClick={rulers.undo}>
-        {words('undo')}
-      </button>
-      <button type="button" onClick={rulers.clear}>
-        {words('clear')}
-      </button>
-      <button
-        type="button"
-        aria-pressed={isCircle}
-        onClick={() => {
-          onCircle(!isCircle);
-        }}
-      >
-        {words('circleView')}
-      </button>
-    </div>
-  );
+// Each ruler is as long as its share of the longest one, so the rulers line up in time at any width.
+function longestLength(maker: Maker): number {
+  return Math.max(...maker.rulers.rulers.map(rulerLength));
 }
 
 function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode {
+  const longest = longestLength(maker);
   return (
-    <ul className="rhythm-maker-rulers rbs-tool-box" aria-label={words('rulers')}>
+    <ul className="rhythm-maker-rulers" aria-label={words('rulers')}>
       {maker.rulers.rulers.map((ruler, index) => (
         <RulerRow
           key={index}
           ruler={ruler}
           index={index}
+          share={rulerLength(ruler) / longest}
           litPiece={maker.preview.lit.get(index)}
           tapping={maker.tapping.tapping}
           words={words}
@@ -85,35 +56,34 @@ function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode 
 export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = makeWords(api);
   const maker = useRhythmMaker(api, toolWindow);
-  // The circular view: the same rulers as rings, pressed the same way.
-  const [isCircle, setIsCircle] = useState(false);
+  const [view, setView] = useState<View>('rows');
   return (
-    <div className="rhythm-maker rbs-tool-stack">
-      <Toolbar words={words} maker={maker} isCircle={isCircle} onCircle={setIsCircle} />
-      <ModeBar
-        words={words}
-        mode={maker.mode}
-        parts={maker.parts}
-        onMode={maker.setMode}
-        onParts={maker.setParts}
-      />
-      {maker.tapping.tapping?.isListening === true && (
-        <p className="rhythm-maker-tap-now" role="status">
-          {words('tapNow')}
-        </p>
-      )}
-      {isCircle ? (
-        <RulerCircle
-          rulers={maker.rulers.rulers}
-          lit={maker.preview.lit}
-          tapping={maker.tapping.tapping}
+    <div className="rhythm-maker rbs-tool-recipe">
+      <ToolActions {...rhythmMakerActions(words, maker)} />
+      <div className="rbs-tool-recipe-body rhythm-maker-body">
+        <ModeBar
           words={words}
-          onPlay={maker.playRuler}
-          onPiece={maker.pressPiece}
+          mode={maker.mode}
+          parts={maker.parts}
+          view={view}
+          onMode={maker.setMode}
+          onParts={maker.setParts}
+          onView={setView}
         />
-      ) : (
-        <RulerList words={words} maker={maker} />
-      )}
+        {view === 'circle' ? (
+          <RulerCircle
+            rulers={maker.rulers.rulers}
+            lit={maker.preview.lit}
+            tapping={maker.tapping.tapping}
+            words={words}
+            onPlay={maker.playRuler}
+            onPiece={maker.pressPiece}
+          />
+        ) : (
+          <RulerList words={words} maker={maker} />
+        )}
+      </div>
+      <ToolStatusLine words={rhythmMakerStatus(words, maker)} />
     </div>
   );
 }

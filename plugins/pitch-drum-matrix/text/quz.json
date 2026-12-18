@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Kunka-tankar matriz",
+  "description": "Sapa kunka waqachinan tankarta akllay, uyariy, bloquekuna hina waqaychaytaq.",
+  "templates": {
+    "pitch-drum-matrix": "kunka-tankar matriz"
+  },
+  "pitch-drum-matrix": {
+    "label": "kunka-tankar matriz",
+    "help": "Ñit’iy Kunka-tankar matrizta kicharinaykipaq. Ukhunpi kunka bloquekunam siq’inkuna, tankar bloquekunataq columnankuna."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquekunata ruway",
+  "clear": "pichay",
+  "pitch": "Kunka",
+  "steps": {
+    "makeDrums": "Kunka-tankar bloquekunata ruway"
+  },
+  "drums": {
+    "kick": "hayt’ana tankar",
+    "snare": "redoblante",
+    "tom": "tom tom",
+    "floor-tom": "pampa tom",
+    "bass-drum": "hatun tankar",
+    "cup-drum": "qiru tankar",
+    "darbuka-drum": "darbuka tankar",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "ride-bell": "ride kampana",
+    "cow-bell": "waka kampana",
+    "triangle-bell": "kimsa k’uchu kampana",
+    "finger-cymbals": "ruk’ana platillokuna",
+    "chime": "kampanilla",
+    "gong": "gong",
+    "clang": "raqhaqaqay",
+    "crash": "platillo",
+    "bottle": "wutilla",
+    "clap": "t’aqllay",
+    "slap": "ch’aqllay",
+    "splash": "ch’iqiy",
+    "bubbles": "phullpu",
+    "raindrop": "para sut’u",
+    "cat": "misi",
+    "cricket": "ch’illiku",
+    "dog": "allqu",
+    "duck": "patu"
+  },
+  "toolDescription": "Notakunata tankarkunatapas huk tawa kuchusqapi chaqruy",
+  "more": "Aswan ruwaykuna",
+  "emptyStatus": "Huk tawa k’uchuta ñit’iy huk kunkaman tankarta qunaykipaq",
+  "pairStatus": "{pitch} nisqaqa {drum} nisqata waqachin",
+  "playingStatus": "{pitch} waqachishan",
+  "made": "Kunka-tankar bloquekunata ruwarqan. Paskayqa kutichinmi."
+}

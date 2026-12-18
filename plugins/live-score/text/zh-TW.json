@@ -1,1 +1,125 @@
-{}
+{
+  "title": "即時樂譜",
+  "description": "在程式播放時把它看成樂譜：它的音符、鼓和海龜移動都在同一條時間軸上。",
+  "live-score": {
+    "label": "即時樂譜",
+    "help": "點一下，打開即時樂譜：程式的音符、鼓和海龜移動會在播放時畫成樂譜。"
+  },
+  "empty": "按「播放」就能在這裡看到樂譜。",
+  "turtleNumber": "海龜 {number}",
+  "follow": "跟隨",
+  "zoom": {
+    "label": "縮放",
+    "out": "縮小",
+    "in": "放大",
+    "reset": "{percent}，回到正常大小"
+  },
+  "playBar": "播放第 {bar} 小節",
+  "view": "檢視",
+  "staff": "五線譜",
+  "pianoRoll": "鋼琴捲簾",
+  "mode": {
+    "label": "模式",
+    "view": "檢視",
+    "edit": "編輯"
+  },
+  "condensed": {
+    "parts": "聲部",
+    "separate": "分開的聲部",
+    "condensed": "合併譜",
+    "name": "所有聲部",
+    "unavailable": "「合併譜」需要每個聲部都用同樣的拍號，小節線才會對齊。這些聲部的拍號不同：切換到「分開的聲部」來看它們。"
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "換成 {instrument}",
+  "centsFromKey": "距離 {key} {cents} 音分",
+  "clefLines": {
+    "forward": "前進",
+    "back": "後退",
+    "left": "左轉",
+    "right": "右轉",
+    "set": "設定"
+  },
+  "moves": {
+    "forward": "前進 {amount}",
+    "back": "後退 {amount}",
+    "left": "左轉 {amount}",
+    "right": "右轉 {amount}",
+    "arc": "弧線 {angle}，半徑 {radius}",
+    "setHeading": "設定方向 {heading}",
+    "setXY": "設定 x {x}，y {y}",
+    "bezier": "貝茲曲線到 x {x}，y {y}"
+  },
+  "labels": {
+    "note": "{sound}，{value}，第 {bar} 小節，{thread}",
+    "move": "{move}，{seconds} 秒，{thread}",
+    "pickupNote": "{sound}，{value}，弱起，{thread}"
+  },
+  "values": {
+    "whole": "全音符",
+    "half": "二分音符",
+    "quarter": "四分音符",
+    "eighth": "八分音符",
+    "sixteenth": "十六分音符",
+    "thirtySecond": "三十二分音符",
+    "sixtyFourth": "六十四分音符",
+    "dotted": "附點{value}",
+    "doubleDotted": "複附點{value}",
+    "other": "{value} 音符"
+  },
+  "edit": {
+    "changed": "已改成 {value}。",
+    "fromBlocks": "這是從其他積木來的。請在積木裡修改。",
+    "onlyInBlocks": "這個只能在積木裡修改。",
+    "setDrum": "這個鼓來自「設定鼓」積木。請在積木裡修改。",
+    "changesAll": "會改變這個積木演奏的全部 {count} 個地方。",
+    "added": "已加入 {value}。按「播放」聽聽看。",
+    "notOnce": "這個位置前面的音符會演奏不只一次。請在積木裡加入音符。",
+    "tied": "已連結到下一個音符。按「播放」聽聽看。",
+    "untied": "已拿掉連結線。按「播放」聽聽看。",
+    "noNextNote": "這個音符後面沒有可以連結的音符。",
+    "tieNotNext": "下一個音符不是緊接在這個後面的積木。請在積木裡把它們連結起來。",
+    "tieSamePitch": "連結線只能連接相同的音高，但這些音符沒有相同的音高。",
+    "tupletMade": "已用 {count} 個音符做成連音。按「播放」聽聽看。",
+    "tupletRemoved": "已拿掉連音。按「播放」聽聽看。",
+    "tupletTooFew": "從這個音符開始沒有 {count} 個音符。",
+    "tupletNotInRow": "這 {count} 個音符不是連在一起的音符積木。請在積木裡做連音。",
+    "notTuplet": "這 {count} 個音符加起來是普通的音符時值，所以不能做成連音。",
+    "inTuplet": "這個音符已經在連音裡了。請在積木裡修改。",
+    "unevenShift": "這個音符周圍有像「反轉」這樣的積木，會讓每個音高移動得不一樣。請在積木裡修改。",
+    "tiedWrittenDifferently": "這些連結的音符寫法不一樣，所以不能一起改變。請在積木裡修改它們。",
+    "condensed": "切換到「分開的聲部」才能編輯。"
+  },
+  "steps": {
+    "pitch": "在即時樂譜上改變音高",
+    "length": "在即時樂譜上改變音符長度",
+    "drum": "在即時樂譜上改變鼓",
+    "move": "在即時樂譜上改變海龜移動",
+    "add": "從即時樂譜加入音符",
+    "tie": "在即時樂譜上連結音符",
+    "untie": "在即時樂譜上取消連結音符",
+    "tuplet": "在即時樂譜上做連音",
+    "untuplet": "在即時樂譜上拿掉連音"
+  },
+  "slots": {
+    "steps": "步數",
+    "degrees": "度數",
+    "angle": "角度",
+    "radius": "半徑",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "迴圈，{passes} 次，{thread}"
+  },
+  "actions": {
+    "label": "選中的音符",
+    "tie": "連結線",
+    "tuplet": "連音…",
+    "tupletCounts": "幾個音符的連音",
+    "tupletOf": "{count} 個音符的連音"
+  },
+  "toolLine": "在音符播放時把它們看成樂譜",
+  "play": "播放"
+}

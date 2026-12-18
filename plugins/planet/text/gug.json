@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planeta",
+  "description": "Emoherakuã proyecto internet-pe, eñongatu momento rejevy hag̃ua upépe, ha ejuhu, embojuruja ha emoambue ambue tapicha omoherakuãva.",
+  "toolLine": "Emoherakuã proyecto ha ejuhu ambue tapicha omoherakuãva",
+  "home": {
+    "title": "Planeta"
+  },
+  "page": {
+    "screens": "Ehechauka",
+    "back": "Ejevy che proyecto-pe",
+    "tutorial": "Mba’éichapa omba’apo",
+    "search": "Eheka proyecto ha tapicha"
+  },
+  "screens": {
+    "explore": "Ehecha",
+    "mine": "Che proyecto-kuéra"
+  },
+  "menu": {
+    "explore": "Ehecha Planeta",
+    "mine": "Che proyecto-kuéra",
+    "track": "Ehapykueho che proyecto…",
+    "saveMoment": "Eñongatu ko momento…",
+    "timeTravel": "Eñeha’ã tiempo rupi",
+    "tutorial": "Mba’éichapa omba’apo",
+    "notTracked": "Ndojehapykuehói gueteri",
+    "notTrackedHint": "Ehapykueho eñongatu hag̃ua opa momento reñongatúva.",
+    "tracked": "Che proyecto: {title}",
+    "trackedHint": "Opa momento reñongatúva oñeñongatu.",
+    "waiting": "Oha’arõ oike hag̃ua internet-pe"
+  },
+  "find": {
+    "allTags": "Opavave",
+    "tagsLabel": "Etiqueta",
+    "sort": "Mohenda",
+    "createdAt": "Ipyahuvéva",
+    "likes": "Ojehayhuvéva",
+    "downloads": "Ojeguejyvéva",
+    "projectName": "A guive Z peve",
+    "searching": "Proyecto ojojogua “{words}” ndive",
+    "clearSearch": "Emopotĩ jeheka",
+    "more": "Ehechauka hetave",
+    "loading": "Ojeheka proyecto…",
+    "emptyTitle": "Ndojejuhúi proyecto",
+    "emptyText": "Eñeha’ã ambue ñe’ẽ reheve, térã ambue etiqueta.",
+    "keptHere": "Ndaikatúi oñeg̃uahẽ Planeta-pe. Ko’ãva ha’e proyecto ko navegador ohecha va’ekue ipahaitépe."
+  },
+  "card": {
+    "by": "{maker} rembiapo",
+    "noMaker": "peteĩ tapicha rembiapo",
+    "likes": "Ojehayhu: {count}",
+    "noPicture": "Ndaipóri ta’ãnga",
+    "pictureAlt": "“{title}” ñehechaukaha",
+    "remixedFrom": "Oñemoambue “{title}”-gui"
+  },
+  "viewer": {
+    "back": "Opa proyecto",
+    "noDescription": "Ndaipóri ñemombe’u.",
+    "tags": "Etiqueta",
+    "downloads": "Ñemboguejy: {count}",
+    "changed": "Oñemoambue {when}",
+    "remix": "Ejapo jey",
+    "remixHistory": "Ejapo jey itembiasakue ndive",
+    "open": "Embojuruja",
+    "like": "Ahayhu",
+    "liked": "Rehayhúma",
+    "download": "Emboguejy",
+    "report": "Emombe’u…",
+    "reported": "Oñemombe’úma",
+    "remixNote": "Ejapo jey ojapo peteĩ kópia nde mba’éva. He’i mávapa ojapo peteĩhagua."
+  },
+  "mineList": {
+    "label": "Ojehapykuehóva ko navegador-gui",
+    "emptyTitle": "Ndojehapykuehói gueteri mba’eve",
+    "empty": "Ehapykueho peteĩ proyecto eñongatu hag̃ua opa momento reñongatúva, ha emoherakuã Planeta-pe reime pyhápe.",
+    "track": "Ehapykueho che proyecto…",
+    "openHere": "Embojuruja ko’ág̃a",
+    "shown": "Planeta-pe",
+    "hidden": "Nde añoite",
+    "waiting": "Oha’arõ oike hag̃ua internet-pe",
+    "open": "Embojuruja",
+    "search": "Eheka che proyecto-kuérape",
+    "noneFound": "Ni peteĩ ne proyecto ndojojoguái."
+  },
+  "travel": {
+    "title": "Eñeha’ã tiempo rupi",
+    "intro": "Opa momento reñongatu va’ekue “{title}” rehegua. Rejevývo ndojeboguéi umi ipyahuvéva.",
+    "loading": "Ojehupi momento ñongatupyre…",
+    "failed": "Ndaikatúi oñeg̃uahẽ Planeta-pe. Ojehechauka ko navegador oñongatu va’ekue.",
+    "empty": "Ndaipóri gueteri momento ñongatupyre.",
+    "here": "Ko’ápe reime",
+    "newest": "Ipyahuvéva",
+    "waiting": "Oha’arõ oñembojoja hag̃ua",
+    "start": "Moõpa oñepyrũ",
+    "goBack": "Ejevy",
+    "goBackLabel": "Ejevy “{message}”-pe",
+    "open": "Embojuruja",
+    "openLabel": "Embojuruja “{message}”",
+    "clear": "Embogue che moambue",
+    "saveMoment": "Eñongatu ko momento…",
+    "notOpen": "Embojuruja ko proyecto eñongatu hag̃ua imomento.",
+    "waitingNote": "{count} oñeñongatúva ko’ápe oha’arõ oñembojoja hag̃ua. Ikatu oha’arõ {room} hetave.",
+    "share": "Emoherakuã Planeta-pe…",
+    "hide": "Emokañy Planeta-gui",
+    "branch": "Ejapo peteĩ rakã…",
+    "duplicate": "Embokõi",
+    "offer": "Eikuave’ẽ che moambue…",
+    "download": "Emboguejy",
+    "pictureAlt": "Ñehechaukaha “{message}”-pe"
+  },
+  "offers": {
+    "title": "Moambue ojeikuave’ẽva ndéve",
+    "none": "Avave ndoikuave’ẽi gueteri moambue.",
+    "by": "{maker}-gui, {when}",
+    "open": "Embojuruja"
+  },
+  "trackDialog": {
+    "title": "Ehapykueho che proyecto",
+    "intro": "Planeta oñongatu ko momento peteĩha-icha, nde añoitépe g̃uarã. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
+    "name": "Téra",
+    "description": "Mba’épa ha’e?",
+    "keyNote": "Ko navegador añoite ikatu omoambue upe rire. Oñemboguéramo ko tenda rehegua mba’ekuaarã, térã reipurúramo ambue navegador, avave ndaikatumo’ãi.",
+    "confirm": "Eñepyrũ ehapykueho",
+    "cancel": "Heja"
+  },
+  "shareDialog": {
+    "title": "Emoherakuã Planeta-pe",
+    "intro": "Opavave Planeta-pe ikatu ojuhu, ombojuruja ha ojapo jey.",
+    "name": "Téra",
+    "description": "Ñemombe’u",
+    "tags": "Etiqueta",
+    "newTag": "Ambue etiqueta",
+    "addTag": "Embojoapy",
+    "tagsNote": "{count} etiqueta peve.",
+    "confirm": "Emoherakuã",
+    "cancel": "Heja"
+  },
+  "picture": {
+    "making": "Ojejapo ñehechaukaha ra’ãnga…",
+    "made": "Mba’épa ohechauka ñehechaukaha proyecto pahápe.",
+    "alt": "Ñehechaukaha proyecto pahápe",
+    "none": "Oho ta’ãnga’ỹre."
+  },
+  "momentDialog": {
+    "title": "Eñongatu ko momento",
+    "intro": "Peteĩ momento pyahu “{title}” rehegua, rejevy hag̃ua upépe upe rire.",
+    "message": "Mba’épa remoambue?",
+    "hint": "Ambojoapy angu’atarara",
+    "save": "Eñongatu momento",
+    "saveAndGo": "Eñongatu ha ejevy",
+    "cancel": "Heja"
+  },
+  "goBackDialog": {
+    "title": "Ndereñongatúi gueteri ne moambue",
+    "body": "Ne proyecto oguereko moambue ndoñeñongatúiva momento-icha. Rejevývo omoĩ “{message}” hendaguépe. Embojevy ogueru jey chupekuéra.",
+    "confirm": "Ejevy eñongatu’ỹre",
+    "other": "Eñongatu raẽ peteĩ momento",
+    "cancel": "Esegi emoambue"
+  },
+  "clearDialog": {
+    "title": "Embogue piko ne moambue?",
+    "body": "Ne proyecto ojevy “{message}”-pe, reñongatu ipahaitépe haguéicha. Embojevy ogueru jey umi moambue.",
+    "confirm": "Embogue che moambue",
+    "cancel": "Esegi emoambue"
+  },
+  "reportDialog": {
+    "title": "Emombe’u piko ko proyecto?",
+    "body": "Emombe’u “{title}” ndaha’éiramo iporã térã ndaha’éiramo seguro. Peteĩ tapicha oñangarekóva Planeta rehe ohecháta.",
+    "reason": "Mba’ére? (ikatu reheja nandi)",
+    "confirm": "Emombe’u",
+    "cancel": "Heja"
+  },
+  "branchDialog": {
+    "title": "Ejapo peteĩ rakã",
+    "body": "Peteĩ rakã ha’e momento rysýi mokõiha “{title}” rehegua, oñepyrũva ipyahuvévagui, reñeha’ã hag̃ua peteĩ temiandu.",
+    "name": "Rakã réra",
+    "hint": "angu’atarara-pya’eve",
+    "confirm": "Ejapo rakã",
+    "cancel": "Heja"
+  },
+  "offerDialog": {
+    "title": "Eikuave’ẽ piko ne moambue?",
+    "body": "Proyecto ijurujáva oho “{title}”-pe, proyecto ne mba’e ojejapo jey haguégui, moambue ijapoha ikatúva ojagarra-icha.",
+    "confirm": "Eikuave’ẽ moambue",
+    "cancel": "Heja"
+  },
+  "tutorial": {
+    "title": "Mba’éichapa omba’apo Planeta",
+    "step": "Pykue {number} {count} apytégui",
+    "previous": "Tapykue",
+    "next": "Upeigua",
+    "done": "Oĩma",
+    "close": "Mboty",
+    "trackTitle": "Ehapykueho che proyecto",
+    "trackText": "Eikutu Ehapykueho che proyecto Planeta menú-pe. Planeta oñongatu ne proyecto peteĩ kuatiañe’ẽ ta’ãnga-icha imandu’áva opa momento reñongatúvare. Rejapo kóva peteĩ jey añoite peteĩteĩ proyecto-pe g̃uarã.",
+    "momentTitle": "Eñongatu ko momento",
+    "momentText": "Rejapo piko mba’e rehayhúva? Eikutu Eñongatu ko momento ha ehai peteĩ jehaipy mbykymi, ha’eháicha “ambojoapy angu’atarara”. Jehaipy nepytyvõ rejuhu hag̃ua mba’épa oñemoambue oñembyaíramo mba’e upe rire.",
+    "travelTitle": "Eñeha’ã tiempo rupi",
+    "travelText": "Eñeha’ã tiempo rupi ohechauka opa momento reñongatu va’ekue, ipyahuvéva raẽ. Eikutu Ejevy peteĩme, ha ne proyecto opo jey upépe. Momento ipyahuvéva opyta lista-pe.",
+    "remixTitle": "Ejapo jey Planeta-gui",
+    "remixText": "Rehecha piko Planeta-pe peteĩ proyecto rehayhúva? Eikutu Ejapo jey rehupyty hag̃ua nde kópia, ha’éva ijapoha réra reheve. Emoambue, upéi eikuave’ẽ ne moambue chupekuéra."
+  },
+  "time": {
+    "justNow": "ko’ág̃aite"
+  },
+  "done": {
+    "working": "Omba’apo…",
+    "opened": "Ojeipe’áma.",
+    "notOpened": "Ndojeipe’ái mba’eve.",
+    "remixOpened": "Ne rembiapo jey ijurujáma ha ojehapykuehóma. He’i mávapa ojapo peteĩhagua.",
+    "remixKept": "Ne rembiapo jey oĩ Che proyecto-kuérape.",
+    "tracked": "Oñepyrũma ñehapykueho. Opa momento reñongatúva oñeñongatu.",
+    "trackWaiting": "Ndereíri internet-pe. Ñehapykueho oñepyrũta reike jeývo internet-pe.",
+    "shared": "Oñemoherakuãma Planeta-pe.",
+    "hidden": "Oñeñomíma. Nde añoite ikatu rejuhu.",
+    "reported": "Oñemombe’úma. Aguyje.",
+    "downloaded": "Oñemboguejýma.",
+    "momentSaved": "Momento oñeñongatúma. Oĩ Eñeha’ã tiempo rupi-pe.",
+    "momentWaiting": "Oñeñongatu ko’ápe. Oho Planeta-pe reike jeývo internet-pe.",
+    "synced": "Umi reñongatu va’ekue internet’ỹre oĩma Planeta-pe ko’ág̃a.",
+    "wentBack": "Rejevýma upe momento-pe. Embojevy ogueru jey ne moambue.",
+    "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
+    "branched": "Rakã ojejapóma.",
+    "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra."
+  },
+  "problems": {
+    "off": "Planeta ogue hína. Emyendy Ñemboheko-pe.",
+    "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
+    "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
+    "wrongKey": "Ko navegador ndaikatúi omoambue upe proyecto.",
+    "notFound": "Upe proyecto ndaipóri véima Planeta-pe.",
+    "badInput": "Planeta ndaikatúi oipuru upéva. Ehecha umi ñe’ẽ ha eñeha’ã jey.",
+    "tooBig": "Proyecto tuichaiterei oñemoherakuã hag̃ua. Eñeha’ã sa’ivéva pu térã ta’ãnga ndive.",
+    "notOurs": "Upe proyecto ndojejapói ko app reheve, upévare ndaikatúi ojembojuruja ko’ápe.",
+    "badVersion": "Ndaikatúi ojelee upe momento.",
+    "noGoingBack": "Rejevy hag̃ua oikotevẽ Ñongatuha kyta plugin. Embojuruja upe momento hendaguépe.",
+    "tooManyWaiting": "5 ñongatupyre oha’arõma oñembojoja hag̃ua. Eike internet-pe emondo hag̃ua raẽ.",
+    "stillWaiting": "Ko proyecto oha’arõ raẽ oike hag̃ua internet-pe.",
+    "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey."
+  },
+  "link": {
+    "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",
+    "play": "Embopu"
+  }
+}

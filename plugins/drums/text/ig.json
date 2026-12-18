@@ -1,25 +1,54 @@
 {
+  "title": "Drum",
+  "description": "Drum na mmetụta ụda na-egwu n'oge ya na ndetu.",
   "palettes": {
     "drum": "Drum"
   },
+  "templates": {
+    "set-drum": "tọọ drum",
+    "note-drum": "ndetu nwere drum",
+    "map-pitch-to-drum": "tinye pitch na drum"
+  },
+  "errors": {
+    "unknownDrum": "Ọ dịghị drum, mmetụta ụda ma ọ bụ mkpọtụ a na-akpọ '{name}'."
+  },
+  "picker": {
+    "drums": "Drum",
+    "bells": "Mgbịrịgba",
+    "effects": "Mmetụta ụda",
+    "animals": "Anụmanụ",
+    "families": "Ụdị ụda",
+    "sounds": "Ụda"
+  },
   "sounds": {
-    "kick": "gbaa drum",
+    "kick": "drum ụkwụ",
+    "heavy-kick": "drum ụkwụ dị arọ",
     "snare": "ịgbà ọnyà",
-    "tom": "efu efu",
-    "floor-tom": "n'ala tom",
+    "hard-snare": "ịgbà ọnyà siri ike",
+    "soft-snare": "ịgbà ọnyà dị nro",
+    "snare-roll": "mpịakọta ịgbà ọnyà",
+    "tom": "tom tom",
+    "high-tom": "tom dị elu",
+    "mid-tom": "tom etiti",
+    "low-tom": "tom dị ala",
+    "floor-tom": "tom ala",
     "bass-drum": "bass drum",
     "cup-drum": "iko drum",
-    "darbuka-drum": "drum drum",
+    "darbuka-drum": "darbuka",
     "taiko": "taiko",
-    "hi-hat": "ndewo okpu",
-    "ride-bell": "gbaa mgbịrịgba",
+    "hi-hat": "hi-hat",
+    "closed-hi-hat": "hi-hat mechiri emechi",
+    "open-hi-hat": "hi-hat mepere emepe",
+    "pedal-hi-hat": "hi-hat pedal",
+    "ride-bell": "mgbịrịgba ride",
     "cow-bell": "mgbịrịgba ehi",
+    "high-cow-bell": "mgbịrịgba ehi dị elu",
     "triangle-bell": "mgbịrịgba triangle",
-    "finger-cymbals": "ájà mkpịsị aka",
+    "finger-cymbals": "cymbal mkpịsị aka",
     "chime": "chime",
     "gong": "gong",
-    "clang": "agba",
-    "crash": "okuku",
+    "clang": "ụda ígwè",
+    "crash": "crash",
     "bottle": "karama",
     "clap": "kụọ aka",
     "slap": "tie aka",
@@ -35,36 +64,55 @@
     "label": "drum",
     "slots": {
       "drum": "drum"
-    }
+    },
+    "help": "Ọ na-egwu drum. N'ime ndetu ọ na-adịru ogologo ndetu ahụ; n'onwe ya ọ na-egwu dị ka ndetu 1/4."
   },
   "set-drum": {
-    "label": "tọọ ilu",
+    "label": "tọọ drum",
     "slots": {
       "drum": "drum"
-    }
+    },
+    "help": "Pitch ọ bụla dị n'ime na-egwu drum a kama, na otu rhythm ahụ."
   },
   "play-effect": {
     "label": "mmetụta ụda",
     "slots": {
       "effect": "mmetụta"
-    }
+    },
+    "help": "Ọ na-egwu mmetụta ụda. N'ime ndetu ọ na-adịru ogologo ndetu ahụ; n'onwe ya ọ na-egwu dị ka ndetu 1/4."
   },
   "play-noise": {
     "label": "mkpọtụ",
     "slots": {
       "noise": "mkpọtụ"
     },
+    "help": "Ọ na-egwu mkpọtụ ọcha, pink ma ọ bụ aja aja. N'ime ndetu ọ na-adịru ogologo ndetu ahụ; n'onwe ya ọ na-egwu dị ka ndetu 1/4.",
     "options": {
       "white-noise": "mkpọtụ ọcha",
-      "pink-noise": "ụda pink",
+      "pink-noise": "mkpọtụ pink",
       "brown-noise": "mkpọtụ aja aja"
     }
   },
   "set-drum-volume": {
-    "label": "tọọ olu ilu",
+    "label": "tọọ olu drum",
     "slots": {
       "drum": "drum",
       "volume": "olu"
-    }
+    },
+    "help": "Site ugbu a gaa n'ihu, drum a na-egwu n'olu a: 0 bụ ịgbachi nkịtị, 100 kachasị ụda. Drum ndị ọzọ na-edebe olu ndetu ahụ."
+  },
+  "fixed-drum": {
+    "label": "drum",
+    "slots": {
+      "value": "drum"
+    },
+    "help": "Drum ma ọ bụ ụda, dị ka gbaa drum."
+  },
+  "map-pitch-to-drum": {
+    "label": "tinye pitch na drum",
+    "slots": {
+      "drum": "drum"
+    },
+    "help": "Site ugbu a gaa n'ihu, pitch ọ bụla dị n'ime na-egwu drum a kama, ebe ọ bụla ọ bịara, ruo mgbe ikpo ahụ gwụrụ."
   }
 }

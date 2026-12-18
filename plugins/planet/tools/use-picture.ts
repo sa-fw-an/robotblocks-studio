@@ -1,0 +1,80 @@
+import { useEffect, useState } from 'react';
+import { fetchThumbnail } from '../explore-calls';
+import type { MyProject } from '../planet-memory';
+import { textToSave } from '../save-text';
+import { makeThumbnail } from '../thumbnail';
+import type { Moment } from './moments';
+import { idOf } from './moments';
+import type { TaskParts } from './task-parts';
+import { saveOf } from './version-tasks';
+
+// Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again.
+function keptPicture(
+  { planet }: TaskParts,
+  name: string,
+  make: () => Promise<string | null>,
+): Promise<string | null> {
+  const kept = planet.pictures.get(name);
+  if (kept !== undefined) return kept;
+  const made = make();
+  planet.pictures.set(name, made);
+  return made;
+}
+
+// The page may only show pictures from itself, so the server's picture is shown from a blob: address.
+async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<string | null> {
+  const answer = await fetchThumbnail(parts.server, repoName);
+  return answer.isOk ? URL.createObjectURL(answer.value) : null;
+}
+
+// A version has no picture of its own on Planet, so it is drawn here from its save, like Share's picture.
+async function drawVersionPicture(
+  parts: TaskParts,
+  target: MyProject,
+  moment: Moment,
+): Promise<string | null> {
+  const save = await saveOf(parts, target, moment);
+  const saveFile = save.isOk ? textToSave(save.value) : undefined;
+  if (saveFile === undefined) return null;
+  const read = await parts.api.files.readFile(saveFile);
+  return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
+}
+
+function usePromised(make: () => Promise<string | null>, name: string): string | null {
+  const [picture, setPicture] = useState<string | null>(null);
+  useEffect(() => {
+    let isShown = true;
+    void make().then(
+      (made) => {
+        if (isShown) setPicture(made);
+      },
+      () => {
+        if (isShown) setPicture(null);
+      },
+    );
+    return () => {
+      isShown = false;
+    };
+    // The picture changes only with its name; `make` is a new function on every draw.
+  }, [name]);
+  return picture;
+}
+
+/** A project's picture on Planet as an address to show, or null while it loads or when it has none. */
+export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture: boolean) {
+  const name = `project:${repoName}`;
+  const make = () =>
+    hasPicture
+      ? keptPicture(parts, name, () => fetchProjectPicture(parts, repoName))
+      : Promise.resolve(null);
+  return usePromised(make, `${name}:${String(hasPicture)}`);
+}
+
+/** A picture of one moment of a project of mine, drawn from its save, or null while it is drawn. */
+export function useMomentPicture(parts: TaskParts, target: MyProject, moment: Moment) {
+  const name = `moment:${target.repoName}:${idOf(moment)}`;
+  return usePromised(
+    () => keptPicture(parts, name, () => drawVersionPicture(parts, target, moment)),
+    name,
+  );
+}

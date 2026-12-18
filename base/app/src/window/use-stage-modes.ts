@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { StageCardMemory, StageMode } from './stage-card-place';
 
-/** The button that changes a mode back: full screen, leave full screen, hide, or show. */
-export type StageButton = 'full' | 'leave' | 'hide' | 'show';
+/** The stage header's buttons: minimize, maximize, and Back to window. */
+type StageButton = 'minimize' | 'maximize' | 'back';
 
-// Each mode change puts focus on the button that changes it back.
-const BUTTON_BACK: Record<StageMode, StageButton> = { full: 'leave', hidden: 'show', card: 'hide' };
-
-/** Switches the stage card between card, full screen and hidden, and moves focus to match. */
+/** Switches the stage window between window, full screen and minimized. Going full screen and coming back puts
+    focus on the button that changes it back; the tray moves focus for minimize. */
 export function useStageModes(
   card: HTMLElement | null,
   memory: StageCardMemory,
@@ -22,10 +20,10 @@ export function useStageModes(
   }, [card, memory.mode, focusButton]);
 
   function changeMode(mode: StageMode): void {
-    // Leaving full screen goes back to the full-screen button, where the user came from.
-    const button = memory.mode === 'full' && mode === 'card' ? 'full' : BUTTON_BACK[mode];
     remember({ ...memory, mode });
-    setFocusButton(button);
+    if (mode === 'full') setFocusButton('back');
+    else if (memory.mode === 'full') setFocusButton('maximize');
+    else setFocusButton(undefined);
   }
 
   // Esc leaves full screen before it does anything else, like stopping the program.

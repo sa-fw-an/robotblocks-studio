@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { RhythmMakerView } from '../tools/rhythm-maker-view';
@@ -19,14 +20,11 @@ async function showRhythmMaker(bpm?: number, saved?: PlainValue, oldSaved?: Plai
   const unsavedWork: boolean[] = [];
   const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
-    openedFrom: undefined,
-    mode: 'floating',
+    ...makeToolWindowStandIn(),
     saved: oldSaved,
-    save: () => undefined,
     savedWork: saved,
     saveWork: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
   render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
   return { ...started, unsavedWork, kept };
@@ -91,10 +89,10 @@ test('Rest silences a piece, Join ties it to the next, and Undo takes each chang
   expect(screen.getByRole('button', { name: 'Undo' }).hasAttribute('disabled')).toBe(true);
 
   fireEvent.click(piece('snare, piece 1, 1'));
-  fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
   fireEvent.click(piece('snare, piece 2, 1/2'));
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
-  fireEvent.click(screen.getByRole('radio', { name: 'Join' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Join' }));
   fireEvent.click(piece('snare, piece 1, 1/2'));
   expect(pieceNames()).toEqual(['snare, piece 1, 1']);
 
@@ -102,23 +100,45 @@ test('Rest silences a piece, Join ties it to the next, and Undo takes each chang
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
 });
 
-test('Save drum machine applies one edit step for every ruler, then the window has no unsaved work', async () => {
+test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler, then the window has no unsaved work', async () => {
   const { asked, unsavedWork } = await showRhythmMaker();
 
   fireEvent.click(piece('kick, piece 1, 1'));
-  fireEvent.click(screen.getByRole('button', { name: 'Save drum machine' }));
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
 
   expect(asked.applied).toHaveLength(1);
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
   expect(unsavedWork).toEqual([true, false]);
-  expect(asked.announced).toEqual(['Saved as blocks.']);
+});
+
+test('after Save rhythms the status line says what it made, until a ruler changes', async () => {
+  await showRhythmMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save rhythms' }));
+  const made = screen.getByRole('status').textContent;
+  fireEvent.click(piece('kick, piece 1, 1'));
+
+  expect(made).toBe('Made the rhythm action. Undo takes it back.');
+  expect(screen.getByRole('status').textContent).not.toBe(made);
+});
+
+test('after Save drum machine the status line says what it made', async () => {
+  await showRhythmMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the drum machine actions. Undo takes them back.',
+  );
 });
 
 test('Play all plays every ruler from the start and goes round again until Stop, rests staying silent', async () => {
   const { asked } = await showRhythmMaker();
   fireEvent.click(piece('kick, piece 1, 1'));
-  fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
   fireEvent.click(piece('kick, piece 2, 1/2'));
   vi.useFakeTimers();
 
@@ -154,7 +174,7 @@ test('Tap counts in four hits, then splits the piece where the taps fell', async
   const { asked } = await showRhythmMaker();
   vi.useFakeTimers();
   const now = vi.spyOn(performance, 'now');
-  fireEvent.click(screen.getByRole('radio', { name: 'Tap' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Tap' }));
 
   fireEvent.click(piece('snare, piece 1, 1'));
   now.mockReturnValue(0);
@@ -182,6 +202,10 @@ function showCircle(): void {
   fireEvent.click(screen.getByRole('button', { name: 'Circle view' }));
 }
 
+function showRows(): void {
+  fireEvent.click(screen.getByRole('button', { name: 'Rows' }));
+}
+
 test('Circle view shows each ruler as a ring of arcs in place of the rows, and turns back', async () => {
   await showRhythmMaker();
 
@@ -189,7 +213,7 @@ test('Circle view shows each ruler as a ring of arcs in place of the rows, and t
   expect(screen.getByRole('group', { name: /^Rulers as rings/ })).toBeTruthy();
   expect(screen.queryByRole('list', { name: 'Rulers' })).toBeNull();
   expect(pieceNames()).toEqual(['snare, piece 1, 1']);
-  showCircle();
+  showRows();
 
   expect(screen.getByRole('list', { name: 'Rulers' })).toBeTruthy();
 });
@@ -200,11 +224,11 @@ test('in the circle a click on an arc splits that ruler, and Join joins it, the 
 
   fireEvent.click(piece('snare, piece 1, 1'));
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
-  fireEvent.click(screen.getByRole('radio', { name: 'Join' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Join' }));
   fireEvent.click(piece('snare, piece 1, 1/2'));
   expect(pieceNames()).toEqual(['snare, piece 1, 1']);
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-  showCircle();
+  showRows();
 
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
 });
@@ -236,4 +260,55 @@ test('in the circle the arc that sounds is lit while Play all plays', async () =
 
   expect(piece('snare, piece 1, 1').getAttribute('data-state')).toBe('playing');
   expect(screen.getByRole('button', { name: 'Stop snare' })).toBeTruthy();
+});
+
+test('Play all is the first and only main action, and turns into Stop while it plays', async () => {
+  await showRhythmMaker();
+  vi.useFakeTimers();
+
+  const main = screen.getByRole('button', { name: 'Play all' });
+  fireEvent.click(main);
+  act(() => {
+    vi.advanceTimersByTime(10);
+  });
+
+  expect(document.querySelectorAll('.rbs-tool-main')).toHaveLength(1);
+  expect(document.querySelector('.rbs-tool-actions button')).toBe(main);
+  expect(main.textContent).toBe('Stop');
+  expect(screen.getByRole('status').textContent).toBe('Playing. Press Stop to end.');
+});
+
+test('the status line counts the pieces and rests, and says what a click does in the chosen mode', async () => {
+  await showRhythmMaker();
+  fireEvent.click(piece('snare, piece 1, 1'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+  fireEvent.click(piece('snare, piece 2, 1/2'));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Pieces: 3, rests: 1. Click a piece to make it a rest, or sound again.',
+  );
+});
+
+test('Clear, in the ⋯ menu, puts the rulers back to the tool block’s setup', async () => {
+  await showRhythmMaker();
+  fireEvent.click(piece('snare, piece 1, 1'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+
+  expect(pieceNames()).toEqual(['snare, piece 1, 1']);
+});
+
+test('a ruler is as long as its share of the longest ruler, so the rulers line up in time', async () => {
+  await showRhythmMaker();
+
+  const rows = screen
+    .getByRole('list', { name: 'Rulers' })
+    .querySelectorAll('.rhythm-maker-pieces');
+
+  expect([...rows].map((row) => row.getAttribute('style'))).toEqual([
+    'width: 100%;',
+    'width: 100%;',
+  ]);
 });

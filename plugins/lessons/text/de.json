@@ -1,0 +1,878 @@
+{
+  "title": "Lektionen",
+  "description": "Geführte Lektionen auf einer Inselreise. Bau, was jede Lektion verlangt, prüf deine Arbeit, finde versteckte Abzeichen und bewahre, was du gelernt hast, in deinem Entdeckertagebuch auf.",
+  "toolLine": "Zehn geführte Lektionen mit Abzeichen und dein Entdeckertagebuch",
+  "groups": {
+    "learn": "Lernen"
+  },
+  "home": {
+    "title": "Lektionen"
+  },
+  "views": {
+    "lessons": "Lektionen",
+    "journal": "Entdeckertagebuch"
+  },
+  "list": {
+    "lesson": "Lektion {number}",
+    "done": "Fertig",
+    "islandBadges": "Insel-Abzeichen",
+    "badgeCount": "{count} von {total} Abzeichen",
+    "continue": "Die Reise fortsetzen"
+  },
+  "lesson": {
+    "check": "Meine Arbeit prüfen",
+    "back": "Alle Lektionen",
+    "next": "Nächste Lektion",
+    "nextName": "Lektion {number}: {title}",
+    "startOver": "Diese Lektion neu beginnen",
+    "rewards": "Belohnungen",
+    "discoveries": "Entdeckungen",
+    "found": "Gefunden",
+    "notFound": "Noch nicht gefunden",
+    "why": "Warum das wichtig ist",
+    "closeCard": "Schließen",
+    "loaded": "Die Blöcke der Lektion sind in deinem Arbeitsbereich.",
+    "needsPlugins": "Für diese Lektion müssen diese Plugins eingeschaltet sein: {plugins}.",
+    "askReplace": "Wenn du diese Lektion öffnest, ersetzen ihre Blöcke die Blöcke in deinem Arbeitsbereich. Du kannst das rückgängig machen. Weitermachen?",
+    "replace": "Lektion öffnen",
+    "cancel": "Abbrechen",
+    "stepLabel": "Eine Lektion öffnen",
+    "more": "Mehr Aktionen"
+  },
+  "result": {
+    "doneTitle": "Lektion geschafft",
+    "doneLine": "Ein Stück der Melodie ist zurück. Eine Seite aus Captain Cadences Tagebuch ist gefunden.",
+    "stillShining": "Das Lied der Lektion leuchtet noch.",
+    "discovery": "Versteckte Entdeckung",
+    "alreadyTitle": "Entdeckung schon gespeichert",
+    "alreadyText": "Lyra hat dieses Zeichen schon auf ihrer Karte. Erkunde die Insel weiter und finde ein anderes Geheimnis.",
+    "islandBadge": "Insel-Abzeichen"
+  },
+  "prompt": {
+    "kicker": "Tagebuch des Captains",
+    "text": "Jeder Entdecker bemerkt etwas anderes. Bevor du weitersegelst, halte eine kleine Erinnerung an heute fest.",
+    "question": "Was hat dich heute überrascht?",
+    "placeholder": "Ich habe entdeckt…",
+    "save": "Speichern",
+    "skip": "Überspringen",
+    "saved": "Dein Entdeckerbuch hat eine neue Erinnerung.",
+    "skipped": "Das Entdeckerbuch hält eine leere Seite für dich bereit, wann immer du schreiben möchtest."
+  },
+  "journal": {
+    "title": "Mein Entdeckerbuch",
+    "intro": "Erinnerungen von jeder Insel, die du aufgeweckt hast.",
+    "islandPages": "Inselseiten",
+    "myNotes": "Meine Notizen",
+    "noNotes": "Schreib hier deine eigenen Ideen, Wortbilder oder Musikgedanken auf.",
+    "empty": "Dein Buch wartet auf dich",
+    "emptyText": "Schließ eine Lektion ab, dann zeigt dir Captain Cadence die erste Seite.",
+    "newNote": "Neue Notiz",
+    "page": "Seite {number}",
+    "noteCount": "Notizen: {count}",
+    "entryCount": "Einträge: {count}",
+    "myNote": "Meine Notiz",
+    "back": "Mein Entdeckerbuch",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Gib deiner Notiz einen Namen…",
+    "firstThought": "Erster Gedanke",
+    "thoughtPlaceholder": "Schreib alles auf, was du dir merken möchtest…",
+    "saveNote": "Notiz speichern",
+    "untitled": "Notiz ohne Titel",
+    "blank": "Schreib zuerst einen Titel oder einen Gedanken.",
+    "noteSaved": "Deine Notiz liegt sicher in Meine Notizen.",
+    "addThought": "Noch einen Gedanken hinzufügen",
+    "morePlaceholder": "Schreib hier weiter…",
+    "addEntry": "Eintrag hinzufügen",
+    "deleteNote": "Notiz löschen",
+    "noteDeleted": "Diese Notiz ist aus deinem Buch verschwunden.",
+    "learned": "Was ich gelernt habe",
+    "addMemory": "Eine neue Erinnerung hinzufügen",
+    "memoryPlaceholder": "Heute habe ich entdeckt…",
+    "addMemoryButton": "Erinnerung hinzufügen",
+    "noMemories": "Noch keine Erinnerungen. Diese Seite ist bereit, wann immer du schreiben möchtest.",
+    "saveEdit": "Änderung speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "added": "Zu deinem Buch hinzugefügt.",
+    "updated": "Dein Entdeckerbuch merkt sich die neue Fassung.",
+    "removed": "Aus deinem Buch entfernt."
+  },
+  "story": {
+    "title": "Die Inseln der verlorenen Melodie",
+    "subtitle": "Die Suche nach dem versteckten Schatz",
+    "heading": "Die Geschichte beginnt",
+    "lyra": "Lyra, die Entdeckerin",
+    "choon": "Choon, der Musikroboter",
+    "1": "Jedes Abenteuer braucht ein Team! Lyra ist eine furchtlose Entdeckerin, und Choon ist ihr fröhlicher Musikroboter, der überall versteckte Melodien hören kann.",
+    "2": "Die magische Große Melodie, die einst alle Inseln verband, ist verschwunden. Ihre Stücke sind über das ganze Meer verstreut. Löse Musikrätsel, finde versteckte Melodien und hilf deinen neuen Freunden, das Lied zurückzuholen, bevor die Inseln für immer verstummen."
+  },
+  "islands": {
+    "echo": {
+      "name": "Echo-Insel",
+      "badge": "Hüter der Echo-Insel",
+      "message": "Insel-Abzeichen: Hüter der Echo-Insel. Die Insel kann wieder Musik hören!"
+    },
+    "reef": {
+      "name": "Harmonie-Formen-Riff",
+      "badge": "Lotse des Formen-Riffs",
+      "message": "Insel-Abzeichen: Lotse des Formen-Riffs. Lyra kann jetzt die Formen-Rhythmus-Karte des Riffs lesen!"
+    },
+    "bay": {
+      "name": "Signalbucht",
+      "badge": "Signalwächter der Bucht",
+      "message": "Insel-Abzeichen: Signalwächter der Bucht. Jede Schildkröte in der Bucht antwortet jetzt auf ihren eigenen Ruf!"
+    },
+    "summit": {
+      "name": "Sternenlicht-Gipfel",
+      "badge": "Hüter der Großen Melodie",
+      "message": "Insel-Abzeichen: Hüter der Großen Melodie. Das Lied, das einst alle Inseln verband, ist wieder ganz."
+    },
+    "lighthouse": {
+      "name": "Puls-Leuchtturm",
+      "badge": "Wärter des Puls-Leuchtturms",
+      "message": "Insel-Abzeichen: Wärter des Puls-Leuchtturms. Die Lampe dreht sich genau im Takt, und jede Insel findet wieder den Weg nach Hause."
+    },
+    "stones": {
+      "name": "Singende Steine",
+      "badge": "Hüter der singenden Steine",
+      "message": "Insel-Abzeichen: Hüter der singenden Steine. Der ganze Strand antwortet auf deine Berührung, und das letzte Stück der Großen Melodie kommt nach Hause."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Die Brücke der Echo-Insel",
+      "journalTitle": "Echo-Insel",
+      "learned": {
+        "1": "Muster",
+        "2": "Wiederholen-Blöcke"
+      },
+      "story1": "Lyra und Choon betreten die Echo-Insel. Die Brücke ist weg, aber das Meer summt noch. Choon zeigt auf eine alte Liedkarte, die in Stein gemeißelt ist.",
+      "story2": "„Diese Zeichen sind Klänge“, flüstert Choon. „Wenn wir sie zuerst hören, können wir die Brücke aufwecken.“",
+      "mission": "Brückenlied",
+      "mission1": "Spiel die losen Aktionen A und B einmal ab. Wenn dir ihre Klänge bekannt vorkommen, setz mache-Blöcke für sie unter Starten, so wie es die Liedkarte oben zeigt.",
+      "mission2": "Drück auf Spielen. Wenn die Brücke zu leuchten beginnt, drück auf Meine Arbeit prüfen.",
+      "secrets": "Geheime Wege",
+      "secrets1": "Wenn die Brücke aufgestiegen ist, probier eine kleine Änderung aus. Vielleicht antwortet die Insel.",
+      "help": {
+        "changeOctave": {
+          "title": "Oktave ändern",
+          "text": "Jeder Tonhöhe-Block hat einen Namen und eine Oktave, zum Beispiel sol 4. Ändere bei ein paar Noten die Oktave: 5 macht sie höher, 3 macht sie tiefer."
+        },
+        "useTranspose": {
+          "title": "Transponieren",
+          "text": "Leg ein paar Blöcke in einen Halbton-Transponieren-Block. Jede Tonhöhe darin geht um so viele Halbtöne nach oben, oder nach unten, wenn die Zahl kleiner als 0 ist."
+        },
+        "makeLonger": {
+          "title": "Mach es länger",
+          "text": "Du kannst das Lied länger machen: Hänge einen weiteren mache-Block an, wiederhole deine Lieblingsaktion oder leg mehr Noten in eine Aktion, bevor du sie noch einmal spielst.",
+          "why": "So hat die Melodie mehr Zeit zum Reisen, ohne dass sich die Grundidee ändert."
+        },
+        "renameChunks": {
+          "title": "Aktionen umbenennen",
+          "text": "Klick auf den Namen eines Aktion-Blocks und tippe einen neuen ein. Gib den mache-Blöcken, die sie aufrufen, denselben Namen."
+        }
+      },
+      "notYet": {
+        "title": "Die Brücke schläft noch",
+        "text": "Choon hört ein paar Echos, aber die Steintafel wartet auf A A B A. Probier das Brückenlied noch einmal und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 1",
+        "2": "Tagebuchseite des Captains Nr. 1",
+        "3": "Schatzhinweis: Der erste Weg beginnt dort, wo Echos zweimal antworten."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Brückenbauer",
+          "message": "Die Steintafel beginnt zu leuchten. Musik hallt über die Insel, und eine glänzende Brücke steigt langsam aus dem Meer."
+        },
+        "nameKeeper": {
+          "label": "Namenshüter",
+          "message": "Versteckte Entdeckung: Namenshüter. Lyra beschriftet die Musikkarte in ihrem eigenen Entdeckerstil."
+        },
+        "skyBuilder": {
+          "label": "Himmelsbauer",
+          "message": "Versteckte Entdeckung: Himmelsbauer. Die Brücke reicht höher bis in die Wolken."
+        },
+        "melodyShifter": {
+          "label": "Melodieschieber",
+          "message": "Versteckte Entdeckung: Melodieschieber. Die Brücke leuchtet in einer neuen Farbe."
+        },
+        "treasureCoin": {
+          "label": "Geheime Schatzmünze",
+          "message": "Geheime Schatzmünze gefunden. Du hast einen Weg entdeckt, den Captain Cadence nie aufgeschrieben hat."
+        }
+      }
+    },
+    "2": {
+      "title": "Das Echo im Sakura-Hain",
+      "journalTitle": "Sakura-Hain",
+      "learned": {
+        "1": "Längere Melodien",
+        "2": "Melodie-Aktionen"
+      },
+      "story1": "Hinter der neuen Brücke finden Lyra und Choon einen stillen Sakura-Hain. Eine Tagebuchseite flattert an einem Ast: „Sing die alte Blütenmelodie, dann zeigen dir die Blütenblätter den nächsten Hinweis.“",
+      "story2": "Choon hört vier verschlafene Aktionen aus dem Lied Sakura Sakura. Spiel sie einmal ab und führe sie dann den Blütenpfad entlang.",
+      "mission": "Blütenlied",
+      "mission1": "Setz mache-Blöcke für die Aktionen unter Starten, in der Reihenfolge des Pfads oben. Lass den Pfad 4-mal blühen, drück auf Spielen und prüf dann den Hain.",
+      "secrets": "Versteckte Blüten",
+      "secrets1": "Wenn die Bäume antworten, probier eine neue Wendung aus. Manche Blüten verstecken geheime Abzeichen.",
+      "help": {
+        "renameChunks": {
+          "title": "Aktionen umbenennen",
+          "text": "Klick auf den Namen eines Aktion-Blocks und tippe einen neuen ein. Gib den mache-Blöcken, die sie aufrufen, denselben Namen."
+        },
+        "changeOctave": {
+          "title": "Die Blüten heben",
+          "text": "Jeder Tonhöhe-Block hat einen Namen und eine Oktave, zum Beispiel mi 4. Schieb ein paar Noten in eine andere Oktave und hör zu, wie die Blüten höher schweben."
+        },
+        "useTranspose": {
+          "title": "Transponieren",
+          "text": "Leg ein paar Blöcke in einen Halbton-Transponieren-Block. Jede Tonhöhe darin geht um so viele Halbtöne nach oben, oder nach unten, wenn die Zahl kleiner als 0 ist."
+        },
+        "makeLonger": {
+          "title": "Einen längeren Pfad bauen",
+          "text": "Du kannst den Pfad länger machen: Füge einen weiteren mache-Block hinzu, wiederhole deine Lieblings-Sakura-Aktion oder leg mehr Noten in eine Aktion, bevor du sie noch einmal benutzt.",
+          "why": "Ein längerer Pfad gibt der Melodie mehr Zeit zum Blühen, und das Muster hängt trotzdem zusammen."
+        }
+      },
+      "notYet": {
+        "title": "Der Hain schläft noch",
+        "text": "Choon hört ein paar Blütenblätter, aber der Pfad ist noch nicht fertig. Folge dem Blütenpfad mit mache-Blöcken unter Starten, lass ihn 4-mal blühen und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 2",
+        "2": "Tagebuchseite des Captains Nr. 2",
+        "3": "Schatzhinweis: Folge den Blüten, wenn der alte Hain viermal singt."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura-Echo",
+          "message": "Die Sakura-Bäume fangen an zu singen. Blütenblätter wirbeln durch die Luft und zeigen die nächste Tagebuchseite von Captain Cadence."
+        },
+        "groveNameKeeper": {
+          "label": "Namenshüter des Hains",
+          "message": "Versteckte Entdeckung: Namenshüter des Hains. Lyra schreibt ihre eigenen Namen auf die Sakura-Karte."
+        },
+        "petalLifter": {
+          "label": "Blütenheber",
+          "message": "Versteckte Entdeckung: Blütenheber. Die Blüten schweben höher, während die Melodie steigt."
+        },
+        "groveShifter": {
+          "label": "Hainschieber",
+          "message": "Versteckte Entdeckung: Hainschieber. Der Sakura-Hain leuchtet in einer neuen Farbe."
+        },
+        "petalTrailCoin": {
+          "label": "Blütenpfad-Münze",
+          "message": "Geheime Schatzmünze gefunden. Dein längerer Sakura-Pfad zeigt Blüten, denen Captain Cadence nie gefolgt ist."
+        }
+      }
+    },
+    "3": {
+      "title": "Der Rhythmus der Pulshöhle",
+      "journalTitle": "Pulshöhle",
+      "doneTitle": "Pulshöhle geschafft",
+      "learned": {
+        "1": "Schlag",
+        "2": "Rhythmusmacher",
+        "3": "Gespeicherte Rhythmus-Aktionen"
+      },
+      "story1": "Hinter dem Sakura-Hain hören Lyra und Choon ein leises Klopfen in einer blauen Höhle. Die Schatzkarte ist still, aber die Höhlenwände blinken wie ein Herzschlag.",
+      "story2": "„Dieser Hinweis ist zuerst keine Melodie“, sagt Choon. „Es ist ein Puls. Wir müssen den Schlag bauen, bevor das nächste Lied aufwachen kann.“",
+      "mission": "Schlag der Pulshöhle",
+      "mission1": "Klick auf den Rhythmusmacher-Block, um den Rhythmusmacher zu öffnen. Mach einen gleichmäßigen Schlag, probier ein paar lange und kurze Rhythmusänderungen aus und drück dann auf Rhythmen speichern.",
+      "mission2": "Such die gespeicherte Rhythmus-Aktion in der Palette Aktion, setz einen mache-Block dafür unter Starten, drück auf Spielen und hör auf den Herzschlag der Höhle.",
+      "secrets": "Geheime Schläge",
+      "secrets1": "Wenn die Höhle zu blinken beginnt, probier ein Rhythmus-Experiment. Bei diesen Entdeckungen geht es um Schlag, Länge und Trommelklang.",
+      "help": {
+        "openMaker": {
+          "title": "Rhythmusmacher öffnen",
+          "text": "Klick auf den Rhythmusmacher-Block in deinem Arbeitsbereich. Jeder Setze Trommel-Block darin wird zu einem Lineal, das du antippen und teilen kannst."
+        },
+        "saveRhythm": {
+          "title": "Rhythmen speichern",
+          "text": "Gestalte den Puls im Rhythmusmacher und drück dann auf Rhythmen speichern. Eine neue Aktion mit deinem Rhythmus erscheint im Arbeitsbereich. Ruf sie unter Starten auf, damit dein Programm sie spielt.",
+          "why": "Beim Speichern wird deine Rhythmusidee zu einem Muster, das du wieder benutzen kannst."
+        },
+        "changeLength": {
+          "title": "Notenlängen ändern",
+          "text": "Ändere einen Rhythmus, damit der Puls nicht mehr überall gleich lang ist. Probier 1/2, 1/4 oder einen anderen Wert statt 1/1 und hör noch einmal zu.",
+          "why": "Längere und kürzere Noten verändern das Rhythmusmuster, während der Schlag weiterläuft."
+        },
+        "swapDrum": {
+          "title": "Eine andere Trommel probieren",
+          "text": "Öffne das Trommelmenü an einem Setze Trommel-Block und wähle eine andere Trommel. Jede Note darin spielt dann diese Trommel."
+        },
+        "drumMachine": {
+          "title": "Drumcomputer speichern",
+          "text": "Wenn du einen Rhythmus ausprobiert hast, drück im Rhythmusmacher auf Drumcomputer speichern. Das macht eine Aktion, die sofort die Trommeln spielt. Nimm sie, wenn der Schlag wie ein Schlagzeugmuster klingen soll."
+        }
+      },
+      "notYet": {
+        "title": "Die Pulshöhle ist noch still",
+        "text": "Choon hört den Schlag im Rhythmusmacher, aber Starten spielt den gespeicherten Rhythmus noch nicht. Drück auf Rhythmen speichern, such die Rhythmus-Aktion, ruf sie unter Starten auf und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 3",
+        "2": "Tagebuchseite des Captains Nr. 3",
+        "3": "Schatzhinweis: Der nächste Weg öffnet sich, wenn ein gleichmäßiger Puls einen wechselnden Rhythmus trägt."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Hüter der Pulshöhle",
+          "message": "Die Lichter der Höhle blinken im Takt. Lyra und Choon schreiben den Rhythmusweg in Captain Cadences Tagebuch."
+        },
+        "beatShaper": {
+          "label": "Schlagformer",
+          "message": "Versteckte Entdeckung: Schlagformer. Der Puls der Höhle dehnt sich und schnappt zurück, während deine Noten länger und kürzer werden."
+        },
+        "drumTaster": {
+          "label": "Trommelkoster",
+          "message": "Versteckte Entdeckung: Trommelkoster. Ein neuer Trommelklang hallt von der Höhlenwand."
+        },
+        "drumMachineBuilder": {
+          "label": "Drumcomputer-Bauer",
+          "message": "Versteckte Entdeckung: Drumcomputer-Bauer. Die Höhle antwortet mit einem ganzen Schlagzeugmuster."
+        }
+      }
+    },
+    "4": {
+      "title": "Brust, Schnipsen, Klatschen: Bau den Rhythmus",
+      "journalTitle": "Körperklang-Bucht",
+      "doneTitle": "Körperklang-Bucht geschafft",
+      "learned": {
+        "1": "Phrasenmacher",
+        "2": "Zweiteilige Form",
+        "3": "Körperpercussion"
+      },
+      "story1": "Die Pulshöhle öffnet sich zu einer hellen Steinbucht. Drei Zeichen leuchten im Sand: Brust, Schnipsen und Klatschen. Choon klopft das Muster auf seinen Metallpanzer, und die Felsen antworten.",
+      "story2": "„Dieser Rhythmus hat zwei Hälften“, sagt Lyra. „Wenn wir die Körperklänge über die Zeit aufzeichnen, kann uns die Bucht das nächste Schatzzeichen zeigen.“",
+      "mission": "Körperklang-Karte",
+      "mission1": "Das ist der Rhythmus, den die Bucht klopft. Sprich ihn zuerst zusammen mit Choon laut mit, ein Körperklang für jedes Kästchen.",
+      "half1": "Hälfte 1: Brust, Klatschen, Schnipsen, Klatschen, Brust, Klatschen, Schnipsen, Klatschen",
+      "half2": "Hälfte 2: Brust, Klatschen, Schnipsen, Klatschen, Brust, Klatschen, Schnipsen, Klatsch-Klatsch",
+      "mission2": "Beide Hälften sind gleich bis auf das allerletzte Kästchen. Dort wird aus dem einen Klatschen zweimal schnelles Klatschen in derselben Zeit, und der Rhythmus läuft direkt in die nächste Runde weiter. Musiker nennen dieses schnelle Paar zwei Sechzehntelnoten.",
+      "mission3": "Öffne den Phrasenmacher und gib jedem Körperklang seine eigene Trommelzeile. Tippe die Kästchen an, damit die Trommeln in dieser Reihenfolge spielen, und speichere Hälfte 1 dann als Aktion. Bau Hälfte 2 genauso.",
+      "mission4": "Ruf beide Aktionen unter Starten auf, leg sie in einen wiederhole-Block und drück auf Spielen. Die Bucht sollte zurückklatschen.",
+      "secrets": "Geheime Körperklänge",
+      "secrets1": "Wenn die Bucht zurückklatscht, probier eine Wendung mit dem Körperrhythmus. Bei diesen Entdeckungen geht es um Form, Schleifen, Klangauswahl und Remixe.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Phrasenmacher öffnen",
+          "text": "Klick auf den Phrasenmacher-Block in deinem Arbeitsbereich. Jeder Trommel-Block darin wird zu einer Zeile, und jeder Rhythmus-Block gibt die Kästchen in der Breite vor."
+        },
+        "exportHalves": {
+          "title": "Zwei Hälften speichern",
+          "text": "Bau die erste Hälfte im Phrasenmacher und drück dann auf Als Aktion speichern. Bau die zweite Hälfte mit ihrem schnellen Sechzehntel-Ende und speichere sie auch. Ruf beide Aktionen unter Starten auf.",
+          "why": "Zwei Hälften ergeben eine Ruf-und-Antwort-Form: Die erste Hälfte legt das Muster fest, und die zweite ändert das Ende."
+        },
+        "loopGroove": {
+          "title": "Den Groove wiederholen",
+          "text": "Setz einen wiederhole-Block unter Starten und leg beide mache-Blöcke hinein. Probier, den ganzen Groove 2- oder 4-mal zu wiederholen.",
+          "why": "Einen Rhythmus spürt man leichter, wenn er immer wiederkommt."
+        },
+        "swapBodySounds": {
+          "title": "Körperklänge tauschen",
+          "text": "Öffne das Trommelmenü an einem Trommel-Block in deiner gespeicherten Aktion und wähle einen anderen Klang, zum Beispiel eine Glocke oder ein Klatschen.",
+          "why": "Das Timing bleibt gleich, aber die Farbe des Rhythmus ändert sich."
+        },
+        "remixGroove": {
+          "title": "Bau deinen eigenen Groove",
+          "text": "Wenn dein zweiteiliger Rhythmus klappt, speichere noch eine Phrasenmacher-Aktion oder ruf eine deiner Aktionen unter Starten noch einmal auf.",
+          "why": "Du erweiterst die Form über den Rhythmus hinaus, den die Bucht verlangt hat."
+        }
+      },
+      "notYet": {
+        "title": "Die Körperklang-Bucht wartet",
+        "text": "Choon hört ein paar Klopfer, aber die Bucht braucht zwei Phrasenmacher-Aktionen, die unter Starten aufgerufen und mit einem wiederhole-Block wiederholt werden. Speichere beide Hälften, ruf beide Aktionen in der Schleife auf und prüf dann noch einmal."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 4",
+        "2": "Tagebuchseite des Captains Nr. 4",
+        "3": "Schatzhinweis: Die Schatztür lauscht auf zwei Körperklang-Antworten in einer Schleife."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Körperklang-Bauer",
+          "message": "Die Bucht klatscht in zwei Teilen zurück. Lyra schreibt den Körperrhythmus in Captain Cadences Tagebuch."
+        },
+        "twoPartMapper": {
+          "label": "Zweiteil-Kartograf",
+          "message": "Versteckte Entdeckung: Zweiteil-Kartograf. Deine erste und deine zweite Hälfte antworten einander deutlich."
+        },
+        "loopLeader": {
+          "label": "Schleifenführer",
+          "message": "Versteckte Entdeckung: Schleifenführer. Der Körperklang kreist so lange, bis alle den Groove spüren."
+        },
+        "bodySoundDesigner": {
+          "label": "Körperklang-Designer",
+          "message": "Versteckte Entdeckung: Körperklang-Designer. Derselbe Rhythmus spricht mit einer neuen Klangfarbe."
+        },
+        "coveRemixer": {
+          "label": "Buchten-Remixer",
+          "message": "Geheime Schatzmünze gefunden. Deine zusätzliche Körperklang-Idee bringt die Bucht auf neue Art zum Tanzen."
+        }
+      }
+    },
+    "5": {
+      "title": "Das Formen-Trommel-Riff",
+      "journalTitle": "Formen-Trommel-Riff",
+      "doneTitle": "Formen-Trommel-Riff geschafft",
+      "learned": {
+        "1": "Drehungen um 360 Grad",
+        "2": "Vielecke",
+        "3": "Geometrie und Rhythmus"
+      },
+      "story1": "Nachdem die Körperklang-Bucht zurückgeklatscht hat, faltet sich Captain Cadences Karte zu drei leuchtenden Umrissen. Choon hört jede Form wie einen Rhythmus: einen ganzen Kreis, geteilt in gleiche Schläge.",
+      "story2": "„Eine ganze Drehung sind 360 Grad“, sagt Choon. „Teil die Drehung in Seiten, und die Schildkröte zeichnet den Rhythmus einer Form.“",
+      "mission": "Formenrhythmus",
+      "mission1": "Die losen Blöcke wiederhole, vorwärts und rechts gehören unter den Starten-Block, der schon im Arbeitsbereich liegt. Bau zuerst das Quadrat. Zieh dann zwei weitere Starten-Blöcke aus der Palette und bau die anderen beiden Formen daneben.",
+      "mission2": "Jede Drehung ist ein ganzer Kreis, verteilt auf die Seiten: 360 geteilt durch 3 ist 120, durch 4 ist 90, durch 5 ist 72. Wenn du nach links drehst, zeichnest du dieselbe Form andersherum, und das zählt auch.",
+      "secrets": "Versteckte Formenschläge",
+      "secrets1": "Wenn die drei Formen erscheinen, probier einen kniffligeren Geometrie-Trick. Hinter jedem steckt ein Abzeichen.",
+      "help": {
+        "divideCircle": {
+          "title": "Den Kreis aufteilen",
+          "text": "Statt den Winkel in den rechts-Block zu tippen, leg einen ÷-Block hinein, mit 360 links und der Anzahl der Seiten rechts. Die Blöcke rechnen den Winkel für dich aus. Das klappt bei jeder Form, also musst du immer nur die Anzahl der Seiten ändern.",
+          "why": "Einen ganzen Kreis auf gleiche Seiten zu verteilen ist dasselbe, wie einen ganzen Schlag auf gleiche Noten zu verteilen."
+        },
+        "useBox": {
+          "title": "Die Seiten in einer Variable aufbewahren",
+          "text": "Setz einen setze-Block über den wiederhole-Block, gib der Variable einen Namen, den du magst, und leg die Anzahl der Seiten hinein. Dann leg einen Variable-Block in die Zahl von wiederhole und einen weiteren rechts in einen ÷-Block unter 360. Jetzt bestimmt eine einzige Zahl die ganze Form.",
+          "why": "So schreibt ein Musiker eine Stimme einmal auf und benutzt sie an mehreren Stellen: Eine Änderung ändert jede Kopie."
+        },
+        "colorShape": {
+          "title": "Jede Form einfärben",
+          "text": "Setz einen Setze Farbe- oder Setze Farbton-Block oben in den Stapel einer Form, bevor sie zu zeichnen beginnt, und gib jeder Form ihre eigene Farbe."
+        },
+        "extraPolygon": {
+          "title": "Eine sechste Form zeichnen",
+          "text": "Kopiere einen Starten-Stapel und ändere die Zahl bei wiederhole und die Drehung zusammen. Sechs Seiten drehen um 60, acht um 45, und bei sieben kannst du 360 ÷ 7 auf 51 abrunden: Ungefähr reicht. Je mehr Seiten du hinzufügst, desto näher kommt die Form an einen Kreis.",
+          "why": "Ein Ganzes in immer mehr gleiche Teile zu teilen, so funktionieren auch Notenwerte, von der ganzen Note an abwärts."
+        }
+      },
+      "notYet": {
+        "title": "Das Formen-Riff ist noch blass",
+        "text": "Choon sieht einen Teil des Riffs, aber es braucht alle drei Formen: wiederhole 3 mit rechts 120, wiederhole 4 mit rechts 90 und wiederhole 5 mit rechts 72, jeweils mit einem vorwärts im wiederhole-Block. Bau sie unter Starten-Blöcken und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 5",
+        "2": "Tagebuchseite des Captains Nr. 5",
+        "3": "Schatzhinweis: Das Herz der Harmonie lauscht auf Kreise, die in gleiche Formenschläge geteilt sind."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Formen-Riff-Bauer",
+          "message": "Das Riff leuchtet mit Dreieck-, Quadrat- und Fünfeck-Rhythmen. Lyra schreibt den Formenhinweis in Captain Cadences Tagebuch."
+        },
+        "circleDivider": {
+          "label": "Kreisteiler",
+          "message": "Versteckte Entdeckung: Kreisteiler. Du hast 360 Grad geteilt wie eine ganze Note, die in Schläge geteilt wird."
+        },
+        "boxGeometer": {
+          "label": "Variablen-Geometer",
+          "message": "Versteckte Entdeckung: Variablen-Geometer. Eine gespeicherte Zahl lenkt jetzt die Wiederholung und die Drehung der Form."
+        },
+        "reefColorist": {
+          "label": "Riff-Färber",
+          "message": "Versteckte Entdeckung: Riff-Färber. Das Geometrie-Riff leuchtet in einer neuen Farbe."
+        },
+        "polygonExplorer": {
+          "label": "Vieleck-Entdecker",
+          "message": "Geheime Schatzmünze gefunden. Du hast eine neue Form gezeichnet, die Captain Cadence nicht auf dem Riff markiert hat."
+        }
+      }
+    },
+    "6": {
+      "title": "Die wirbelnde Polyrhythmus-Lagune",
+      "journalTitle": "Wirbelnde Polyrhythmus-Lagune",
+      "doneTitle": "Polyrhythmus-Lagune geschafft",
+      "learned": {
+        "1": "Polyrhythmen",
+        "2": "Duolen und Triolen",
+        "3": "Animation im Takt zum Klang"
+      },
+      "story1": "Hinter dem Formen-Trommel-Riff findet Lyra eine Lagune, in der zwei Wellenkreise gleichzeitig tanzen. Ein Wellenkreis klopft in 2. Der andere klopft in 3. Choon flüstert: „Das ist ein Polyrhythmus: zwei Rhythmen, die sich zusammen bewegen, sich treffen und wieder auseinandergehen.“",
+      "story2": "Auf Captain Cadences Seite steht: „Wenn sich die Schläge unterschiedlich bewegen, lass einen Avatar die Bewegung zeigen, damit auch deine Augen den Rhythmus hören können.“",
+      "mission": "Lagunen-Auftrag",
+      "mission1": "Die beiden Rhythmusmacher-Blöcke im Arbeitsbereich klopfen schon in 2 und in 3, also lass sie, wie sie sind. Alles andere liegt lose herum und muss zusammengesteckt werden.",
+      "item1": "Steck den Avatar-Block unter den Starten-Block, damit eine Schildkröte auf der Bühne zu sehen ist.",
+      "item2": "Steck bei jeder Note mache darunter, in denselben Starten-Stapel. Beide Blöcke müssen in diesem Stapel sitzen, sonst läuft nichts.",
+      "item3": "Zieh einen Aktion-Block aus der Palette Aktion, lass seinen Namen action stehen und leg etwas hinein, das die Schildkröte bewegt. Die losen Blöcke rechts und ÷ sind genau dafür da.",
+      "mission2": "Drück auf Spielen und hör auf den Moment, in dem sich der 2er-Wellenkreis und der 3er-Wellenkreis wieder treffen.",
+      "secrets": "Versteckte Wellentricks",
+      "secrets1": "Die Lagune hat extra Zeichen für Entdecker, die den Rhythmus auf neue Arten sichtbar machen.",
+      "help": {
+        "turnMotion": {
+          "title": "Bei jeder Note drehen",
+          "text": "Leg einen Dreh-Block in deine Aktion und gib ihm einen beliebigen Winkel. 360 ÷ 4 dreht die Schildkröte in vier Noten einmal ganz herum, ein kleinerer Winkel zeichnet stattdessen eine langsame Spirale.",
+          "why": "Wenn sich die Drehung genau dann schließt, wenn sich der Rhythmus wiederholt, kannst du die Länge des Musters sehen, statt sie zu zählen."
+        },
+        "noteMotion": {
+          "title": "Die Notenlänge lenken lassen",
+          "text": "Leg einen Notenwert-Block in die Zahl deines Dreh-Blocks, damit eine kurze Note eine kleine Drehung macht und eine lange Note eine große. Notenwert und gespielte Noten funktionieren beide.",
+          "why": "Die Notenlänge ist der Teil des Rhythmus, den man am leichtesten hört und am schwersten sieht. Darum lohnt es sich, sie einmal zu zeichnen."
+        },
+        "pitchVoice": {
+          "title": "Einem Wellenkreis eine Stimme geben",
+          "text": "Setz in einem der Rhythmusmacher einen Tonhöhe-Block an die Stelle von Setze Trommel, oder nimm einen Setze Instrument-Block. Lass den anderen Wellenkreis bei einer Trommel, damit du die beiden Rhythmen noch auseinanderdriften hörst.",
+          "why": "Einem Polyrhythmus kann man viel leichter folgen, wenn die beiden Teile verschiedene Stimmen haben. Darum mischen Trommelkreise hohe und tiefe Trommeln."
+        },
+        "extraRipple": {
+          "title": "Einen dritten Wellenkreis hinzufügen",
+          "text": "Kopiere einen Rhythmusmacher-Block und ändere seinen Rhythmus auf etwas anderes als 2 oder 3. Vier, fünf, sieben: Jeder trifft die anderen beiden in einem anderen Moment.",
+          "why": "Wenn sich Rhythmen erst nach langer Zeit wieder treffen, kann sich ein Groove gleichzeitig gleichmäßig und überraschend anfühlen."
+        }
+      },
+      "notYet": {
+        "title": "Die Lagune ist noch still",
+        "text": "Choon hört die 2er- und 3er-Wellenkreise, aber noch bewegt sich nichts. Der Avatar-Block und der bei jeder Note mache-Block müssen beide unter den Starten-Block gesteckt sein, nicht lose herumliegen. Verbinde sie und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 6",
+        "2": "Tagebuchseite des Captains Nr. 6",
+        "3": "Schatzhinweis: Das Herz der Harmonie erscheint, wenn sich verschiedene Schläge zusammen bewegen, ohne ihren eigenen Weg zu verlieren."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Lagunen-Dirigent",
+          "message": "Die Duolen- und Triolen-Wellenkreise beginnen, sich zusammen zu drehen. Lyra schreibt den bewegten Rhythmus der Lagune in Captain Cadences Tagebuch."
+        },
+        "extraRippleMaker": {
+          "label": "Extra-Wellenmacher",
+          "message": "Versteckte Entdeckung: Extra-Wellenmacher. Du hast einen Rhythmus-Wellenkreis über das 2-und-3-Muster der Lagune hinaus hinzugefügt."
+        },
+        "avatarSpark": {
+          "label": "Avatar-Funke",
+          "message": "Versteckte Entdeckung: Avatar-Funke. Die Lagune hat jetzt einen Darsteller."
+        },
+        "noteMotionMapper": {
+          "label": "Notenbewegungs-Kartograf",
+          "message": "Versteckte Entdeckung: Notenbewegungs-Kartograf. Deine Animation hört auf Notenwerte, genau wie Captain Cadence angedeutet hat."
+        },
+        "singingRipple": {
+          "label": "Singender Wellenkreis",
+          "message": "Versteckte Entdeckung: Singender Wellenkreis. Du hast dem bewegten Rhythmus eine Stimme mit Tonhöhe gegeben."
+        },
+        "spinChoreographer": {
+          "label": "Dreh-Choreograf",
+          "message": "Geheime Schatzmünze gefunden. Dein Avatar dreht sich mit dem Rhythmus und zeigt, wie die Wellenkreise der Lagune auseinander- und wieder zusammentreiben."
+        }
+      }
+    },
+    "7": {
+      "title": "Der Signalring des Dirigenten",
+      "journalTitle": "Signalring des Dirigenten",
+      "doneTitle": "Signalring geschafft",
+      "learned": {
+        "1": "Übertragen und zuhören",
+        "2": "Ereignisnamen mit + bauen",
+        "3": "Zählen mit mod"
+      },
+      "story1": "Die wirbelnde Lagune trägt Lyra und Choon in die Signalbucht. Zwölf kleine Trommelschildkröten sitzen mit ihren Trommeln in einem großen Kreis, und keine von ihnen macht einen Ton. „Sie können den Schlag nicht spüren“, sagt Choon. „Jede Schildkröte wartet darauf, ihren eigenen Namen zu hören.“",
+      "story2": "In der Mitte steht Mr. Turtle, der Dirigent. Auf Captain Cadences Seite steht: „Einer ruft, viele hören zu. Schick einen Namen in die Luft, und nur die Schildkröte, der dieser Name gehört, antwortet.“",
+      "tricks": "Zwei Tricks für den Ring",
+      "tricks1": "Wörter zusammenzählen. Der +-Block zählt Zahlen zusammen, aber er kann auch Wörter verbinden: „event“ + 5 wird zu event5.",
+      "tricks2": "Im Kreis zählen. Der mod-Block zählt und fängt dann von vorn an. Mod 12 gibt immer nur 0, 1, 2 … 11 und geht dann zurück zu 0. Das ist wie Schläge in einem Takt zählen, nur dass der Ring bei 0 statt bei 1 anfängt.",
+      "mission": "Ring-Auftrag",
+      "mission1": "Die beiden Aktionen im Arbeitsbereich gehören schon den Trommelschildkröten, und die losen Blöcke daneben sind deine Zutaten. Deine Aufgabe ist es, den Dirigenten aufzuwecken.",
+      "item1": "Steck den wiederhole fortlaufend-Block unter Mr. Turtles Starten-Block und leg dann den Kreisbogen-Block hinein, damit der Dirigent immer weiter um den Ring läuft.",
+      "item2": "Füge einen übertrage-Block hinzu, dessen Name mit dem +-Block gebaut wird, damit er event0, event1, event2 und so weiter ruft.",
+      "item3": "Benutze den mod-Block, damit die Zählung nach 11 wieder auf 0 springt und dem Dirigenten nie die Schildkröten zum Rufen ausgehen.",
+      "item4": "Behalte die Aktion, die die Schildkröten aufstellt. Sie benutzt bei … mache und Setze xy, damit jede Trommelschildkröte in den Ring springt, wenn sie ihren Namen hört.",
+      "mission2": "Drück auf Spielen und klick dann auf eine Trommelschildkröte, um den Klang zu ändern, mit dem sie antwortet.",
+      "think": "Denk darüber nach",
+      "think1": "Was bedeutet übertragen außerhalb von Computern? Wer hört zu?",
+      "think2": "Wie ist Mr. Turtle wie ein Dirigent, der 1, 2, 3 um einen Kreis aus Trommlern zählt?",
+      "think3": "Warum kann mod 12 nie 12 erreichen?",
+      "think4": "Was würde passieren, wenn zwei Schildkröten auf denselben Namen hören?",
+      "secrets": "Versteckte Signale",
+      "secrets1": "Wenn sich der Ring dreht, probier einen neuen Trick. Hinter jedem steckt ein Abzeichen.",
+      "help": {
+        "addTurtles": {
+          "title": "Mehr Schildkröten hinzufügen",
+          "text": "Füge einen Starten-Block hinzu und gib ihm eine Zahl als Namen. Ruf dann die Aktion auf, die die Schildkröten aufstellt, damit sie auf diesen Namen hört. Wiederhole das für so viele Schildkröten, wie du willst. Zwei oder drei reichen schon, um den Schlag wandern zu hören, und zwölf machen den ganzen Kreis.",
+          "why": "Ein Trommelkreis besteht aus vielen Spielern, die je eine Stimme halten, nicht aus einem Spieler, der mit allen jongliert."
+        },
+        "ringDrum": {
+          "title": "Gib einer Schildkröte ihre Trommel",
+          "text": "Öffne die Aktion, die die Schildkröten aufstellt, und leg einen Trommel-Block neben den bei … mache-Block, damit die Schildkröte einen Ton macht, wenn ihr Name gerufen wird. Gib jeder Schildkröte eine andere Trommel, dann wird der Ring zu einem ganzen Schlagzeug.",
+          "why": "Verschiedene Trommeln im Kreis machen aus einer Reihe von Klopfern einen Rhythmus, dem man wirklich folgen kann."
+        },
+        "toggleTrick": {
+          "title": "Zwischen zwei Trommeln wechseln",
+          "text": "Setze in der Wechsel-Aktion eine Variable auf eine Rechnung, die immer nur 0 oder 1 ergeben kann: 1 − die Variable, oder die Variable + 1 mod 2. So oder so springt die Zahl bei jedem Klick auf die Schildkröte um und wählt, mit welcher von zwei Trommeln die Schildkröte antwortet.",
+          "why": "Zwischen zwei Klängen abzuwechseln ist die Art, wie ein Schlagzeuger einen Backbeat hält, ohne ein zweites Paar Hände."
+        },
+        "readBox": {
+          "title": "Lies, was in der Variable steckt",
+          "text": "Leg einen Variable-Block an eine Stelle, wo eine Zahl hingehört, und das Programm liest, was dort gespeichert wurde, statt eines festen Werts. Die Trommel, die Drehung, die nächste Schildkröte, die gerufen wird: Alles davon kann aus einer Variable kommen.",
+          "why": "Ein Dirigent hat die Zählung im Kopf, und die ganze Gruppe liest sie mit. Eine Variable ist diese gemeinsame Zählung, aufgeschrieben."
+        },
+        "turtleDance": {
+          "title": "Lass die Schildkröten tanzen",
+          "text": "Füge einen Dreh-Block in die Aktion ein, die die Schildkröten aufstellt, damit sich jede Schildkröte ein bisschen bewegt, wenn ihr Name gerufen wird. Jeder Winkel funktioniert, und 30 Grad sind ein guter erster Versuch.",
+          "why": "Musiker bewegen sich auf den Schlag, bevor sie ihn spielen. So bleibt eine Gruppe zusammen, ohne laut zu zählen."
+        }
+      },
+      "notYet": {
+        "title": "Der Ring ist noch still",
+        "text": "Choon sieht die Schildkröten, aber niemand ruft sie. Der Dirigent braucht einen Kreisbogen in einer Schleife, einen übertrage-Block, dessen Name mit dem +-Block gebaut wird, und einen mod-Block, damit die Zählung wieder auf 0 springt. Behalte die Aktion, die die Schildkröten aufstellt, mit ihren Blöcken bei … mache und Setze xy."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 7",
+        "2": "Tagebuchseite des Captains Nr. 7",
+        "3": "Schatzhinweis: Die letzte Tür öffnet sich dort, wo eine Stimme ruft und viele antworten, jede, wenn sie dran ist."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Ring-Dirigent",
+          "message": "Mr. Turtle ruft einen Namen, eine Trommelschildkröte antwortet, und der Ring beginnt sich zu drehen. Lyra zeichnet den Signalkreis in Captain Cadences Tagebuch ab."
+        },
+        "toggleTrickster": {
+          "label": "Wechsel-Trickser",
+          "message": "Versteckte Entdeckung: Wechsel-Trickser. Eine kleine Rechnung schaltet eine Trommel jetzt zwischen zwei Klängen hin und her."
+        },
+        "ringDrummer": {
+          "label": "Ring-Trommler",
+          "message": "Versteckte Entdeckung: Ring-Trommler. Die Signalbucht hört endlich den Schlag, auf den sie gewartet hat."
+        },
+        "turtleRingmaker": {
+          "label": "Schildkröten-Ringbauer",
+          "message": "Versteckte Entdeckung: Schildkröten-Ringbauer. Dein Ring hat genug Schildkröten, um den Schlag einmal ganz herumzureichen."
+        },
+        "boxReader": {
+          "label": "Variablen-Leser",
+          "message": "Versteckte Entdeckung: Variablen-Leser. Der Dirigent kann in eine Variable schauen und erfahren, welche Trommel er rufen soll."
+        },
+        "ringDancer": {
+          "label": "Ring-Tänzer",
+          "message": "Geheime Schatzmünze gefunden. Die Trommelschildkröten spielen jetzt nicht nur, sie tanzen auch, wenn ihr Name gerufen wird."
+        }
+      }
+    },
+    "8": {
+      "title": "Das Sternenlicht-Himmelslied",
+      "journalTitle": "Sternenlicht-Himmelslied",
+      "doneTitle": "Sternenhimmel geschafft",
+      "learned": {
+        "1": "Tonhöhe über die Zeit",
+        "2": "Melodien im Phrasenmacher",
+        "3": "Liedform A1 A2 B B A1 A2"
+      },
+      "story1": "Der letzte Ruf des Signalrings stößt die Tür ganz oben auf der Welt auf. Dahinter klettern Lyra und Choon auf den Sternenlicht-Gipfel, wo die Große Melodie zum ersten Mal gesungen wurde. Der Himmel ist dunkel. „Die Sterne sind verstummt, als das Lied verloren ging“, sagt Choon. „Sing sie zurück, dann leuchten sie wieder.“",
+      "story2": "Jeder Stern steht auf seiner eigenen Höhe. Ein Stern tief am Himmel ist ein tiefer Ton, und ein Stern hoch am Himmel ist ein hoher Ton. Von links nach rechts lesen heißt, in der Zeit vorwärts lesen. Das ist Tonhöhe über die Zeit, und die Sterne buchstabieren die erste Phrase des Sternenlieds.",
+      "song": "Das Sternenlied",
+      "song1": "Sing es einmal, bevor du es baust, damit deine Ohren wissen, wohin es geht. Twinkle Twinkle hat drei Phrasen:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Jede Tonhöhe benutzt Oktave 4, und der Rhythmus im Phrasenmacher passt schon: sechs kurze Noten und eine lange, genau sieben Sterne pro Phrase.",
+      "mission": "Gipfel-Auftrag",
+      "mission1": "Der Phrasenmacher ist schon mit do, re, mi, fa, sol und la eingerichtet. Du musst nur noch die Sterne setzen.",
+      "item1": "Klick auf den Phrasenmacher-Block, um das Raster zu öffnen, und klick dann auf Kästchen, um Phrase A1 zu bauen.",
+      "item2": "Drück auf Als Aktion speichern, um diese Phrase zu einer Aktion zu machen. Bau und speichere dann A2 und B genauso.",
+      "item3": "Ruf deine drei gespeicherten Aktionen mit mache-Blöcken unter Starten auf, in der Reihenfolge des Lieds: A1 A2 B B A1 A2.",
+      "item4": "Drück auf Spielen. Wenn es wie das Sternenlied klingt, leuchtet der Himmel auf.",
+      "mission2": "Choons Trick, um sich die Reihenfolge zu merken: Es ist ein Sandwich. Die beiden A-Phrasen sind das Brot außen, und B ist der Belag in der Mitte.",
+      "think": "Denk darüber nach",
+      "think1": "Welcher Teil des Lieds steigt, und welcher Teil kommt wieder herunter?",
+      "think2": "Warum wird die Phrase B in der Mitte zweimal gespielt?",
+      "think3": "Wenn ein Stern eine Zeile höher rutschen würde, würde das Lied dort höher oder tiefer klingen?",
+      "secrets": "Verstecktes Sternenlicht",
+      "secrets1": "Wenn der Himmel leuchtet, probier eine neue Idee aus. Hinter jeder steckt ein Abzeichen.",
+      "help": {
+        "renameChunks": {
+          "title": "Benenne deine drei Phrasen",
+          "text": "Der Phrasenmacher nennt deine gespeicherten Phrasen Aktion, Aktion1 und Aktion2. Klick auf einen Namen, tippe darüber, was du willst, und passe die mache-Blöcke an. A1, A2 und B machen die Form des Lieds gut lesbar, aber Twinkle und Sparkle gehen genauso gut.",
+          "why": "Genau deshalb beschriften Musiker Abschnitte mit Buchstaben: Die Buchstaben zeigen die Form auf einen Blick."
+        },
+        "changeOctave": {
+          "title": "Schick einen Stern höher",
+          "text": "Jeder Tonhöhe-Block hat einen Namen und eine Oktave, und dieses Lied benutzt durchgehend 4. Ändere eine davon auf eine andere Zahl: 5 macht diese Note höher, 3 macht sie tiefer. Probier es bei der letzten Note einer Phrase und hör, wo die Phrase landet.",
+          "why": "Derselbe Notenname in einer anderen Oktave ist derselbe Stern, von weiter weg gesehen: höher, aber immer noch dieser Ton."
+        },
+        "useTranspose": {
+          "title": "Verschieb das ganze Lied",
+          "text": "Leg die mache-Blöcke unter Starten in einen Halbton-Transponieren-Block. Jede Note verschiebt sich um so viele Halbtöne, und das Lied behält seine Form."
+        },
+        "starDance": {
+          "title": "Zeichnen, während es singt",
+          "text": "Leg einen Dreh-Block in eine deiner Phrasen-Aktionen, damit sich die Schildkröte bei jeder Phrase bewegt, und füge darunter einen vorwärts-Block hinzu. Jeder Winkel zeichnet etwas, und jede Phrase hinterlässt ihre eigene Form auf der Bühne.",
+          "why": "Wenn du die Phrasen nebeneinander gezeichnet siehst, erkennst du, dass A1 und A2 dieselbe Form haben, die bei verschiedenen Tönen beginnt."
+        },
+        "harmonize": {
+          "title": "Eine zweite Stimme hinzufügen",
+          "text": "Füge einen zweiten Starten-Block hinzu und ruf darunter dieselben Phrasen-Aktionen auf, damit zwei Schildkröten zusammen singen, wenn du auf Spielen drückst. Leg einen Transponieren-Block um den zweiten Stapel, und die Stimmen gehen auseinander in eine Harmonie.",
+          "why": "Zwei Stimmen, die eine Melodie in festem Abstand singen, sind die älteste Art von Harmonie, die es gibt."
+        }
+      },
+      "notYet": {
+        "title": "Die Sterne sind noch schwach",
+        "text": "Choon hört einen Teil des Sternenlieds. Speichere alle drei Phrasen aus dem Phrasenmacher als Aktionen: do do sol sol la la sol, dann fa fa mi mi re re do, dann sol sol fa fa mi mi re. Ruf sie unter Starten auf als A1 A2 B B A1 A2."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 8",
+        "2": "Tagebuchseite des Captains Nr. 8",
+        "3": "Schatz gefunden: Die Große Melodie ist wieder ganz, und jede Insel, die du aufgeweckt hast, singt sie zurück."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Hüter des Sternenlieds",
+          "message": "Stern für Stern leuchtet der Gipfel auf, und die Große Melodie kehrt zurück. Lyra schreibt die letzte Seite in Captain Cadences Tagebuch."
+        },
+        "sandwichNamer": {
+          "label": "Sandwich-Namensgeber",
+          "message": "Versteckte Entdeckung: Sandwich-Namensgeber. Deine Phrasen haben Namen, die du selbst gewählt hast, und die Form liest sich wie ein Rezept."
+        },
+        "highStar": {
+          "label": "Hoher Stern",
+          "message": "Versteckte Entdeckung: Hoher Stern. Eine Note leuchtet jetzt aus einer anderen Oktave."
+        },
+        "starVariation": {
+          "label": "Sternen-Variation",
+          "message": "Versteckte Entdeckung: Sternen-Variation. Du hast das ganze Lied an eine neue Stelle verschoben, so wie Mozart es mit genau dieser Melodie gemacht hat."
+        },
+        "starDancer": {
+          "label": "Sternentänzer",
+          "message": "Versteckte Entdeckung: Sternentänzer. Die Schildkröte dreht sich mit der Melodie und zeichnet den Himmel, während sie singt."
+        },
+        "secondVoice": {
+          "label": "Zweite Stimme",
+          "message": "Geheime Schatzmünze gefunden. Ein zweiter Starten-Block singt mit, und das Sternenlied hat eine Harmonie."
+        }
+      }
+    },
+    "9": {
+      "title": "Der Puls-Leuchtturm",
+      "journalTitle": "Puls-Leuchtturm",
+      "doneTitle": "Die Lampe schlägt wieder",
+      "learned": {
+        "1": "Puls",
+        "2": "Schlag",
+        "3": "Taktart"
+      },
+      "story1": "Hinter dem Gipfel wird das Meer dunkel. Dort steht ein Leuchtturm, und seine große Lampe steht still, denn der Wärter, der ihre Drehungen gezählt hat, ist schon lange fort. „Jede Insel hat ihre Uhren nach diesem Licht gestellt“, sagt Choon. „Gib ihm einen Herzschlag, dann wacht es auf.“",
+      "story2": "Lyra legt eine Hand auf ihre Brust und spürt ihren eigenen Puls: eins, zwei, eins, zwei. „Das braucht die Lampe“, sagt sie. „Einen Schlag, der nie abschweift.“",
+      "mission": "Tick und Tack",
+      "mission1": "Ein wiederhole fortlaufend-Block dreht sich schon in deinem Arbeitsbereich, mit einer Trommelnote darin. Füge eine zweite Note mit einer Trommel darin hinzu und gib ihr eine andere Trommel, damit die Lampe tickt und tackt, statt sich nur zu wiederholen. Drück auf Spielen und prüf dann den Leuchtturm.",
+      "secrets": "Versteckte Zahnräder",
+      "secrets1": "Wenn sich die Lampe dreht, probier ein neues Zahnrad aus. Hinter jedem steckt ein Abzeichen.",
+      "help": {
+        "swingPendulum": {
+          "title": "Lass das Pendel schwingen",
+          "text": "Leg einen Setze Richtung-Block in jede Note der Schleife: einen, der ein bisschen nach links zeigt, und einen, der ein bisschen nach rechts zeigt. Die Schildkröte schwingt wie der Arm eines Metronoms."
+        },
+        "changeTempo": {
+          "title": "Ändere das Tempo",
+          "text": "Setz einen Haupttempo-Block über den wiederhole fortlaufend-Block und ändere die Schläge pro Minute. Eine größere Zahl lässt die Lampe rasen, eine kleinere lässt sie ausruhen."
+        },
+        "setMeter": {
+          "title": "Stell die Taktart ein",
+          "text": "Setz einen Setze Taktart-Block über den wiederhole fortlaufend-Block, zum Beispiel 4 Schläge von 1/4. Jetzt zählt das Programm die Schläge in Takten."
+        },
+        "colorBeat": {
+          "title": "Färbe jeden Schlag",
+          "text": "Sobald ein Setze Taktart-Block zählt, gibt dir der Schlag im Takt-Block den Schlag, auf dem du gerade bist. Leg Schlag im Takt in Setze Farbton, dann ändert die Lampe bei jedem Schlag ihre Farbe. Nimm ihn zuerst mal, wenn die Farben zu ähnlich aussehen, denn der Farbton geht von 0 bis 100.",
+          "why": "Wenn du den Schlag gleichzeitig hörst und siehst, spürst du den Unterschied zwischen Schlag und Rhythmus viel leichter."
+        }
+      },
+      "notYet": {
+        "title": "Die Lampe schläft noch",
+        "text": "Choon hört eine Trommel immer rundherum, aber ein Metronom braucht zwei verschiedene Klänge, um zu ticken und zu tacken. Füge im wiederhole fortlaufend-Block noch eine Note mit einer Trommel hinzu, gib ihr eine andere Trommel und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 9",
+        "2": "Tagebuchseite des Captains Nr. 9",
+        "3": "Schatzhinweis: Das Licht hält den Takt für alle Inseln zugleich."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Leuchtfeuer-Wärter",
+          "message": "Tick, tack. Die große Lampe dreht sich mit deinem Schlag, und ein Lichtstrahl fegt über das Wasser."
+        },
+        "pendulumSwinger": {
+          "label": "Pendelschwinger",
+          "message": "Versteckte Entdeckung: Pendelschwinger. Die Schildkröte neigt sich mit dem Schlag nach links und rechts, genau wie ein echtes Metronom."
+        },
+        "tempoMaster": {
+          "label": "Tempomeister",
+          "message": "Versteckte Entdeckung: Tempomeister. Die Lampe kann rasen wie ein rennendes Herz oder ruhen wie ein schlafendes."
+        },
+        "meterMarker": {
+          "label": "Taktart-Schreiber",
+          "message": "Versteckte Entdeckung: Taktart-Schreiber. Lyra schreibt auf, wie viele Schläge und welche Art, und die Lampe beginnt, in Takten zu zählen."
+        },
+        "beatPainter": {
+          "label": "Schlagmaler",
+          "message": "Versteckte Entdeckung: Schlagmaler. Der Lichtstrahl ändert bei jedem Schlag seine Farbe, so kannst du den Puls sehen und hören."
+        }
+      }
+    },
+    "10": {
+      "title": "Die singenden Steine",
+      "journalTitle": "Singende Steine",
+      "doneTitle": "Die Steine antworten deiner Hand",
+      "learned": {
+        "1": "Klick-Ereignisse",
+        "2": "Aktionen",
+        "3": "Interaktive Programme"
+      },
+      "story1": "Am letzten Strand steht eine Reihe hoher Steine im Sand. Lyra klopft an einen, und nichts passiert. „Sie sind nicht kaputt“, sagt Choon. „Sie warten. Ein Stein wie dieser singt nur, wenn ihn jemand berührt, und jemand muss ihm sagen, was er singen soll.“",
+      "story2": "Bei einem echten Klavier drückt eine Taste auf einen Hammer, der Hammer schlägt auf eine Saite, und die Saite singt. Hier ist ein Klick der Hammer, und der Ton, den du auswählst, ist die Saite.",
+      "mission": "Zwei Steine, zwei Stimmen",
+      "mission1": "Ein Stein funktioniert schon. Seine Schildkröte heißt sol, sie hört mit wenn Schildkröte angeklickt zu, und die passende Aktion spielt sol. Kopiere die Blöcke Starten, wenn Schildkröte angeklickt und Aktion, um eine zweite Taste mit eigenem Namen und eigenem Ton zu bauen. Drück auf Spielen und klick dann auf deine Steine.",
+      "secrets": "Versteckte Stimmen",
+      "secrets1": "Wenn dir zwei Steine antworten, probier eine neue Idee aus. Hinter jeder steckt ein Abzeichen.",
+      "help": {
+        "nameKeys": {
+          "title": "Benenne deine Tasten",
+          "text": "Setz einen Namen setzen-Block oben in den Starten-Stapel jeder Taste und gib jeder Taste ihren eigenen Namen, zum Beispiel do und re."
+        },
+        "spreadKeys": {
+          "title": "Verteile die Tasten",
+          "text": "Setz einen Setze xy-Block oben in den Starten-Stapel jeder Taste, mit einem anderen x für jede Taste, damit die Steine auseinander im Sand stehen."
+        },
+        "addDrum": {
+          "title": "Füge eine Trommel hinzu",
+          "text": "Leg einen Trommel-Block in eine Note in einer der Tasten-Aktionen, damit dieser Stein mit einer Trommel unter seinem Ton antwortet."
+        },
+        "addAvatar": {
+          "title": "Füge einen Avatar hinzu",
+          "text": "Setz einen Avatar-Block oben in den Starten-Stapel einer Taste und wähle ein Bild, damit jede Taste ihr eigenes Gesicht trägt."
+        }
+      },
+      "notYet": {
+        "title": "Die Steine bleiben still",
+        "text": "Choon hört einen Stein auf deine Hand antworten, aber ein Klavier braucht mehr als eine Taste. Kopiere die Blöcke, um eine zweite Taste mit eigenem Ton zu bauen, und drück dann auf Meine Arbeit prüfen."
+      },
+      "rewards": {
+        "1": "Melodiestück Nr. 10",
+        "2": "Tagebuchseite des Captains Nr. 10",
+        "3": "Schatzhinweis: Ein Stein antwortet nur der Hand, die ihn berührt."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Steinsänger",
+          "message": "Du berührst den ersten Stein, und er singt. Dann antwortet der zweite mit einer anderen Stimme. Der Strand hat wieder ein Klavier."
+        },
+        "keyNamer": {
+          "label": "Tasten-Namensgeber",
+          "message": "Versteckte Entdeckung: Tasten-Namensgeber. Jeder Stein kennt jetzt seinen eigenen Namen, und Lyra kann jeden von ihnen rufen."
+        },
+        "keySpacer": {
+          "label": "Tasten-Verteiler",
+          "message": "Versteckte Entdeckung: Tasten-Verteiler. Die Steine stehen auseinander im Sand, so trifft deine Hand nie zwei auf einmal."
+        },
+        "drumKey": {
+          "label": "Trommeltaste",
+          "message": "Versteckte Entdeckung: Trommeltaste. Ein Stein antwortet mit einer Trommel unter seinem Ton, und der Sand bebt ein bisschen."
+        },
+        "avatarKey": {
+          "label": "Gesicht des Steins",
+          "message": "Versteckte Entdeckung: Gesicht des Steins. Jede Taste trägt ihr eigenes Gesicht, und der Strand schaut dich an."
+        }
+      }
+    }
+  }
+}

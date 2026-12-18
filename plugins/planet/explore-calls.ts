@@ -1,0 +1,99 @@
+import type { ServerCheckService } from '../server-check/services';
+import { findKeptList, keepList } from './browse-cache';
+import { askPlanet, checked, fetchPlanet } from './planet-request';
+import type { Answer } from './planet-request';
+import { readLikes, readProjectPage, readTagManifest } from './read-projects';
+import type { ProjectPage, TagChoice } from './read-projects';
+
+/** The orders Explore can list in, as the server names them. */
+export const ORDERS = ['createdAt', 'likes', 'downloads', 'projectName'] as const;
+
+/** An order Explore lists in: newest, most liked, most downloaded, or by name. */
+type Order = (typeof ORDERS)[number];
+
+/** What a list page asks for: words to search, one tag, the order, and the page from 1. */
+export type ListQuery = { text: string; tag: string; order: Order; page: number };
+
+// Enough cards for a few rows on a wide window; the server gives at most 50.
+const PAGE_SIZE = 24;
+
+function listPath({ text, tag, order, page }: ListQuery): string {
+  const search = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
+  // A search finds the best matches first, so it has no order or tag of its own.
+  if (text.trim() !== '') {
+    search.set('q', text.trim());
+    return `/search?${search.toString()}`;
+  }
+  search.set('sort', order);
+  if (tag !== '') search.set('topic', tag);
+  return `/allRepos?${search.toString()}`;
+}
+
+/** A page of projects, and whether it is what this browser kept because Planet can't be reached. */
+export type ListedPage = ProjectPage & { isKeptHere: boolean };
+
+function listed(answer: Answer<unknown>, isKeptHere: boolean): Answer<ListedPage> {
+  const page = checked(answer, readProjectPage);
+  return page.isOk ? { isOk: true, value: { ...page.value, isKeptHere } } : page;
+}
+
+/** One page of the projects shown on Planet. When Planet can't be reached, the first page as last seen here. */
+export async function listProjects(
+  server: ServerCheckService,
+  query: ListQuery,
+): Promise<Answer<ListedPage>> {
+  const answer = await askPlanet(server, { path: listPath(query) });
+  if (answer.isOk) {
+    keepList(query, answer.value);
+    return listed(answer, false);
+  }
+  const kept = findKeptList(query);
+  return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
+}
+
+/** Every tag of the projects on Planet, most used first. */
+export async function listTags(server: ServerCheckService): Promise<Answer<TagChoice[]>> {
+  return checked(await askPlanet(server, { path: '/tagManifest' }), readTagManifest);
+}
+
+/** Likes or unlikes a project for this browser's anonymous id. Gives back how many like it now. */
+export async function likeProject(
+  server: ServerCheckService,
+  like: { repoName: string; userId: string; like: boolean },
+): Promise<Answer<number>> {
+  return checked(await askPlanet(server, { path: '/like', method: 'POST', body: like }), readLikes);
+}
+
+/** Reports a project as unkind or unsafe, with why. */
+export async function reportProject(
+  server: ServerCheckService,
+  report: { repoName: string; description: string },
+): Promise<Answer<true>> {
+  const answer = await askPlanet(server, { path: '/report', method: 'POST', body: report });
+  return checked(answer, () => true);
+}
+
+/** A project's picture as bytes, or the text key that says why there is none. */
+export async function fetchThumbnail(
+  server: ServerCheckService,
+  repoName: string,
+): Promise<Answer<Blob>> {
+  const answer = await fetchPlanet(server, {
+    path: `/thumbnail/${encodeURIComponent(repoName)}`,
+  });
+  if (!answer.isOk) return answer;
+  const picture = await answer.value.blob();
+  // Only a picture becomes one: an answer of another type is never shown.
+  if (!picture.type.startsWith('image/')) return { isOk: false, problem: 'problems.other' };
+  return { isOk: true, value: picture };
+}
+
+/** A project's repo as a zip file, with every saved version in it. */
+export async function fetchZip(
+  server: ServerCheckService,
+  repoName: string,
+): Promise<Answer<Blob>> {
+  const answer = await fetchPlanet(server, { path: `/download/${encodeURIComponent(repoName)}` });
+  if (!answer.isOk) return answer;
+  return { isOk: true, value: await answer.value.blob() };
+}

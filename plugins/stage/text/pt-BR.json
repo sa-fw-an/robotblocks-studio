@@ -1,6 +1,28 @@
 {
+  "title": "Palco",
+  "description": "A área de desenho, o fundo, as grades e as cores.",
+  "picture": "A imagem do palco",
+  "buttons": {
+    "grid": "Grade",
+    "clear": "Limpar o palco",
+    "clearTitle": "Limpar o palco?",
+    "clearWords": "Isso apaga o desenho, tira tudo do palco e esconde a grade. Seus blocos ficam como estão.",
+    "clearStops": "Primeiro o programa para.",
+    "clearConfirm": "Limpar",
+    "cancel": "Cancelar"
+  },
+  "palettes": {
+    "stage": "Palco"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Manter o desenho quando Executar começar de novo",
+      "help": "Ligado, Tocar desenha por cima do que já está no palco em vez de começar do zero."
+    },
     "background": {
+      "label": "Fundo padrão",
+      "help": "A cor do palco antes que um bloco escolha outra.",
+      "look": "Seguir a aparência do app",
       "white": "Branco",
       "grey": "Cinza",
       "black": "Preto",
@@ -9,55 +31,92 @@
       "yellow": "Amarelo",
       "green": "Verde",
       "blue": "Azul",
-      "purple": "Púrpura"
+      "purple": "Roxo"
     }
   },
   "picker": {
     "label": "Cor",
-    "shade": "sombra",
+    "hue": "matiz",
+    "shade": "claridade",
     "grey": "cinza",
+    "swatch": "A cor que você escolheu",
+    "namedColors": "Cores com nome",
     "colors": {
       "red": "vermelho",
       "orange": "laranja",
       "yellow": "amarelo",
       "green": "verde",
       "blue": "azul",
-      "purple": "púrpura"
+      "purple": "roxo"
     }
+  },
+  "errors": {
+    "notAColor": "Isso não é uma cor. Use um número para um matiz ou um texto como #ff0000.",
+    "noSuchGrid": "Não existe nenhuma grade chamada '{grid}'."
   },
   "set-background": {
     "label": "plano de fundo",
     "slots": {
       "color": "cor"
-    }
+    },
+    "help": "Pinta o palco atrás do desenho com uma cor."
   },
   "show-grid": {
+    "label": "mostrar grade",
     "slots": {
-      "grid": "Grade"
+      "grid": "grade"
     },
+    "help": "Mostra uma grade atrás do desenho, para ajudar você a posicionar as coisas. Escolha nenhum para esconder.",
     "options": {
-      "none": "nenhum",
-      "cartesian": "Cartesiano",
-      "polar": "polar"
+      "none": "nenhuma",
+      "cartesian": "cartesiana",
+      "polar": "polar",
+      "cartesian-polar": "cartesiana e polar"
     }
   },
   "scroll": {
-    "label": "rolar xy",
+    "label": "rolar",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Move a visão pelo palco em x e y, para você ver outra parte do desenho."
   },
   "left": {
-    "label": "esquerda"
+    "label": "esquerda",
+    "help": "O x da borda esquerda do palco."
   },
   "right": {
-    "label": "direita"
+    "label": "direita",
+    "help": "O x da borda direita do palco."
+  },
+  "top": {
+    "label": "topo",
+    "help": "O y da borda de cima do palco."
+  },
+  "bottom": {
+    "label": "base",
+    "help": "O y da borda de baixo do palco."
   },
   "width": {
-    "label": "largura"
+    "label": "largura",
+    "help": "A largura do palco, da borda esquerda até a borda direita."
   },
   "height": {
-    "label": "altura"
+    "label": "altura",
+    "help": "A altura do palco, da borda de baixo até a borda de cima."
+  },
+  "fixed-color": {
+    "label": "cor",
+    "slots": {
+      "value": "cor"
+    },
+    "help": "Uma cor. Coloque em um encaixe que aceita uma cor."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Limpar o palco, depois de perguntar"
+    }
   }
 }

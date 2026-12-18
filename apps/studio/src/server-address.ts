@@ -19,3 +19,8 @@ export function chooseServerAddress(
 ): string | null {
   return cleanAddress(typed) ?? cleanAddress(built);
 }
+
+/** The server address in these user settings, else the one the app was built with, else none. */
+export function chosenServerAddress(values: Readonly<Record<string, PlainValue>>): string | null {
+  return chooseServerAddress(values['app.serverAddress'], import.meta.env.VITE_RBS_SERVER);
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Intro",
+  "description": "Ein kurzer Film, der beim ersten Öffnen der App läuft: Eine stille Welt wacht auf, wenn Blöcke zusammenrasten.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Stecken. Spielen. Machen.",
+  "chapterLine": "Kapitel 1 · Mach etwas",
+  "captions": {
+    "quiet": "Es war einmal eine stille Welt.",
+    "firstBlock": "Dann steckte jemand den ersten Block an.",
+    "townWakes": "Jeder Block machte einen Klang, und die Stadt wachte auf.",
+    "turtleDraws": "Die Schildkröte wachte auf und fing an zu malen.",
+    "yourTurn": "Jetzt bist du dran."
+  },
+  "blocks": {
+    "start": "Starten",
+    "noteC": "Note C",
+    "noteE": "Note E",
+    "drum": "Trommel",
+    "noteG": "Note G",
+    "penDown": "Stift an"
+  },
+  "soundOff": "Ton aus",
+  "soundOn": "Ton an",
+  "continue": "Weiter"
+}

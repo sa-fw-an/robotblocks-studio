@@ -1,0 +1,352 @@
+/* The globe's menu, My projects with Time travel, and the dialogs' forms and How it works.
+   Colours come only from the theme's CSS variables. */
+
+.planet-menu {
+  position: fixed;
+  z-index: 45;
+  width: min(19rem, calc(100vw - 24px));
+  padding: 0.375rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  box-shadow: var(--rbs-shadow);
+  font-family: var(--rbs-font);
+  font-size: var(--rbs-text-md);
+}
+
+.planet-menu-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-block-end: 0.375rem;
+  padding: 0.625rem 0.625rem 0.75rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.planet-menu-head div {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.planet-menu-head strong {
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-menu-head span:not(.planet-dot) {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-block-start: 0.375rem;
+  border-radius: 50%;
+  background: var(--ui-muted);
+}
+
+.planet-dot.is-on {
+  background: var(--ui-success);
+}
+
+.planet-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.375rem;
+  padding: 0 0.625rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.planet-menu button .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
+.planet-menu button:is(:hover, :focus-visible) {
+  background: var(--rbs-surface-hover);
+}
+
+.planet-menu button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+.planet-menu-line {
+  height: 1px;
+  margin: 0.375rem 0.25rem;
+  background: var(--ui-border);
+}
+
+/* My projects: the cards, and the picked one's Time travel in a panel that stays in view. */
+.planet-mine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.planet-mine-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.planet-mine-list .planet-field {
+  max-width: 21rem;
+}
+
+.planet-mine .planet-label {
+  display: block;
+  margin: 0;
+}
+
+.planet-grid.is-mine {
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+}
+
+.planet-travel {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.planet-travel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.planet-travel-head .rbs-icon {
+  color: var(--ui-accent);
+}
+
+.planet-travel-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-travel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* The path of moments: a line joins each small picture to the next, newest at the top. */
+.planet-path {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.625rem;
+  padding-block: 0.625rem;
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.planet-moment-picture {
+  display: block;
+  width: 4rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--rbs-surface-sunken);
+  aspect-ratio: 4 / 3;
+}
+
+.planet-moment-picture .planet-picture {
+  border: none;
+}
+
+.planet-moment-picture .planet-picture.is-empty .rbs-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.planet-moment.is-here .planet-moment-picture {
+  border-color: var(--ui-accent);
+}
+
+.planet-moment-words {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.planet-moment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.planet-moment-head strong {
+  overflow-wrap: anywhere;
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+}
+
+.planet-moment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block-start: 0.25rem;
+}
+
+.planet-offers {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.planet-offers h4 {
+  margin: 0;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-offers ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planet-offers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.planet-offers li div {
+  display: grid;
+}
+
+/* The dialogs' forms. */
+.planet-form {
+  display: grid;
+  gap: 0.875rem;
+  color: var(--ui-text);
+}
+
+.planet-form p {
+  margin: 0;
+}
+
+.planet-tag-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.planet-preview {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.625rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+}
+
+.planet-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.planet-preview figcaption {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-note {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--rbs-radius-control);
+  background: color-mix(in srgb, var(--ui-warning) 10%, transparent);
+  color: var(--ui-text);
+  font-size: var(--rbs-text-sm);
+}
+
+/* How it works: one step at a time, its picture above its words. */
+.planet-tutorial {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+
+.planet-tutorial h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.planet-tutorial p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.planet-tutorial-picture {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: var(--rbs-radius-panel);
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  color: var(--ui-accent);
+}
+
+.planet-tutorial-picture .rbs-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .planet-mine {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-travel {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planet-menu button {
+    transition: background-color 120ms ease;
+  }
+
+  .planet-moment {
+    animation: planet-rise-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}

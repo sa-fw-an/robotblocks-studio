@@ -1,0 +1,47 @@
+{
+  "title": "Web bağlantıları",
+  "description": "Başka projeleri bağlantıyla açar, uygulamayı açan sayfadan bir sayı alır ve ona bir sonuç geri gönderir.",
+  "palettes": {
+    "links": "Bağlantılar"
+  },
+  "return-to-url": {
+    "label": "URL'ye döndür",
+    "slots": {
+      "value": "değer"
+    },
+    "help": "Bu uygulamayı açan sayfaya, bağlantısının outurl olarak verdiği adrese bir değer gönderir."
+  },
+  "link-input": {
+    "label": "bağlantı girdisi",
+    "help": "Bu uygulamayı açan sayfadan, bağlantısının inurl olarak verdiği adresteki sayıyı verir."
+  },
+  "open-project": {
+    "label": "proje aç",
+    "slots": {
+      "address": "adres"
+    },
+    "help": "Bu uygulamanın bir projesini yeni sekmede açar, örneğin /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "palet aç",
+    "slots": {
+      "palette": "palet"
+    },
+    "help": "Yan paneldeki bir blok paletini adıyla açar, örneğin rhythm veya flow."
+  },
+  "errors": {
+    "noReturnAddress": "Bu uygulama bu sitede sonuç geri alan (outurl) bir bağlantıyla açılmadı.",
+    "noLinkInput": "Bu uygulama sayı veren (inurl) bir bağlantıyla açılmadı.",
+    "otherSite": "Yalnızca bu uygulamanın sayfaları açılabilir. /?id=rain-song gibi bir adres dene.",
+    "unknownPalette": "Burada {name} adında bir palet yok. rhythm veya flow gibi bir ad dene."
+  },
+  "problems": {
+    "inputUnread": "Bağlantının verdiği sayı okunamadı. Proje onsuz açılıyor.",
+    "returnFailed": "Sonuç geri gönderilemedi. Bu uygulamayı açan sayfa yanıt vermedi.",
+    "tabBlocked": "Tarayıcı yeni bir sekmeyi durdurdu. Projeyi açmak için Aç'a bas."
+  },
+  "done": {
+    "returned": "Sonuç geri gönderildi."
+  },
+  "open": "Aç"
+}

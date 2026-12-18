@@ -1,1 +1,12 @@
-{}
+{
+  "title": "블록 그림",
+  "description": "블록 그림을 SVG나 PNG 파일로 저장해요.",
+  "svgLabel": "블록 그림 (SVG)",
+  "pngLabel": "블록 그림 (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "블록 그림 저장 (SVG)"
+    }
+  }
+}

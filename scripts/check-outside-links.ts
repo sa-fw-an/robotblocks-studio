@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LINK = /https?:\/\/[^\s"'`<>()\\]+/g;
+// A link's name starts with a letter, a digit or `[`, so the words "starts with https://." name no link.
+const LINK = /https?:\/\/[a-zA-Z0-9[][^\s"'`<>()\\]*/g;
+// A server on this computer at any port, which the page policy allows. The port must end the name,
+// so `http://localhost:1@other.test` (a link to other.test) is still caught.
+const THIS_COMPUTER = /^http:\/\/(localhost|127\.0\.0\.1):(\d+|\*)(?![\w@:-])/;
 const TEXT_FILE = /\.(html|js|css|json|webmanifest|svg|txt)$/;
 
 // Addresses that are only words or names inside a file, never something the app fetches.
@@ -13,8 +17,8 @@ const ALLOWED_STARTS = [
   'https://www.webmproject.org/vp9/mp4/', // a mediabunny error message
   'https://aomediacodec.github.io/av1-isobmff/', // a mediabunny error message
   'https://www.w3.org/TR/webcodecs-', // mediabunny's error messages about codec names
-  'http://localhost:*', // the page policy's rule for a server on this computer
-  'http://127.0.0.1:*', // the same rule, by number
+  'http://www.magenta.gr', // the maker's address, in the licence words inside the intro's title font
+  'http://www.ellak.gr/fonts/MgOpen/license.html', // the licence's address, inside the same font
 ];
 
 /** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */
@@ -23,7 +27,9 @@ export function findOutsideLinks(fileText: string, serverAddress?: string): stri
   const hasServer = serverAddress !== undefined && serverAddress !== '';
   const allowed = hasServer ? [...ALLOWED_STARTS, serverAddress] : ALLOWED_STARTS;
   const links = fileText.match(LINK) ?? [];
-  return links.filter((link) => !allowed.some((start) => link.startsWith(start)));
+  return links.filter(
+    (link) => !THIS_COMPUTER.test(link) && !allowed.some((start) => link.startsWith(start)),
+  );
 }
 
 function listTextFiles(folder: string): string[] {

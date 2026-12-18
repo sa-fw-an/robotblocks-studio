@@ -1,0 +1,29 @@
+{
+  "title": "Intro",
+  "description": "Un petit film qui passe la première fois que l’app s’ouvre : un monde calme se réveille quand les blocs s’emboîtent.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Emboîte. Joue. Crée.",
+  "chapterLine": "Chapitre 1 · Crée quelque chose",
+  "captions": {
+    "quiet": "Il était une fois un monde silencieux.",
+    "firstBlock": "Puis quelqu’un a emboîté le premier bloc.",
+    "townWakes": "Chaque bloc a fait un son, et la ville s’est réveillée.",
+    "turtleDraws": "La tortue s’est réveillée et s’est mise à dessiner.",
+    "yourTurn": "Maintenant, c’est à toi."
+  },
+  "blocks": {
+    "start": "commencer",
+    "noteC": "note do",
+    "noteE": "note mi",
+    "drum": "tambour",
+    "noteG": "note sol",
+    "penDown": "crayon abaissé"
+  },
+  "soundOff": "Son coupé",
+  "soundOn": "Son activé",
+  "continue": "Continuer"
+}

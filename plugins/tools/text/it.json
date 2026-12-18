@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Strumenti",
+  "description": "La tavolozza Blocchi strumento, dove ogni plugin strumento mette il blocco che apre il suo strumento, e i gruppi dell’elenco degli strumenti.",
+  "palettes": {
+    "tools": "Blocchi strumento"
+  },
+  "groups": {
+    "make": "Fai musica",
+    "pitch": "Altezze e scale",
+    "time": "Tempo",
+    "sound": "Suono",
+    "check": "Guarda e controlla",
+    "bring": "Porta dentro cose",
+    "project": "Progetto"
+  }
+}

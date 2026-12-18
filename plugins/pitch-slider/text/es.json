@@ -18,5 +18,10 @@
   "actionName": "deslizador",
   "steps": {
     "save": "Guardar los deslizadores como acción"
-  }
+  },
+  "toolDescription": "Desliza para encontrar cualquier altura",
+  "play": "Tocar",
+  "stop": "Parar",
+  "playingStatus": "Tocando el deslizador {number}",
+  "made": "Acción del deslizador de tono creada. Deshacer la quita."
 }

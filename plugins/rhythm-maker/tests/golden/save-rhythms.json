@@ -4,20 +4,49 @@
   "changes": [
     {
       "kind": "addBlock",
-      "id": "rm1",
-      "block": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/2" } }
-    },
-    {
-      "kind": "addBlock",
       "id": "rm2",
-      "block": { "name": "music.rhythm", "slots": { "count": 2, "value": "1/4" }, "next": "rm1" }
+      "block": {
+        "name": "music.rhythm",
+        "slots": {
+          "count": 2,
+          "value": "1/4"
+        },
+        "next": "rm3"
+      }
     },
     {
       "kind": "addBlock",
       "id": "rm3",
-      "block": { "name": "logic.action", "slots": { "name": "rhythm" }, "inside": { "do": "rm2" } }
+      "block": {
+        "name": "music.rhythm",
+        "slots": {
+          "count": 1,
+          "value": "1/2"
+        }
+      }
     },
-    { "kind": "addStack", "index": 1, "stack": { "top": "rm3", "x": 460, "y": 60 } }
+    {
+      "kind": "addBlock",
+      "id": "rm1",
+      "block": {
+        "name": "logic.action",
+        "slots": {
+          "name": "rhythm"
+        },
+        "inside": {
+          "do": "rm2"
+        }
+      }
+    },
+    {
+      "kind": "addStack",
+      "index": 1,
+      "stack": {
+        "top": "rm1",
+        "x": 420,
+        "y": 60
+      }
+    }
   ],
-  "focus": ["rm3"]
+  "focus": ["rm1"]
 }

@@ -1,51 +1,119 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import { Icon } from '@rbs/plugin-api';
+import { findTracked } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { ActionButtons } from './action-buttons';
+import { EmptyState } from './empty-state';
+import type { Dialog } from './planet-dialogs';
+import { ProjectPicture } from './project-picture';
+import { TextBox } from './text-box';
+import { TimeTravel } from './time-travel';
+import { useProjectPicture } from './use-picture';
 import type { Planet } from './use-planet';
 
-type MyProjectsProps = {
-  api: PluginApi;
-  planet: Planet;
-  askToUpdate: (mine: MyProject) => void;
-  askToDelete: (mine: MyProject) => void;
-};
+type MineProps = { planet: Planet; ask: (dialog: Dialog) => void };
 
-/** The projects this browser published: open one, update it with the open project, or delete it. */
-export function MyProjects({ api, planet, askToUpdate, askToDelete }: MyProjectsProps): ReactNode {
-  const find = (key: string) => api.text.find(`mineList.${key}`);
-  if (planet.memory.mine.length === 0) return <p>{find('empty')}</p>;
+function statusOf(planet: Planet, mine: MyProject): string {
+  const find = (key: string) => planet.api.text.find(`mineList.${key}`);
+  if (mine.ownerKey === null) return find('waiting');
+  return find(mine.isShown ? 'shown' : 'hidden');
+}
+
+type CardProps = { planet: Planet; mine: MyProject; isPicked: boolean };
+
+// The picture is the one Planet keeps, sent when the project was tracked or shared.
+function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
+  const find = (key: string) => planet.api.text.find(key);
+  const picture = useProjectPicture(planet.parts, mine.repoName, mine.ownerKey !== null);
+  const isOpenHere = mine.project === planet.api.program.read().id;
   return (
-    <ul className="planet-mine">
-      {planet.memory.mine.map((mine) => (
-        <li key={mine.id}>
-          <span>{mine.title}</span>
-          <ActionButtons
-            label={mine.title}
-            isBusy={planet.isBusy}
-            actions={[
-              {
-                words: find('open'),
-                act: () => {
-                  planet.open(mine);
-                },
-              },
-              {
-                words: find('update'),
-                act: () => {
-                  askToUpdate(mine);
-                },
-              },
-              {
-                words: find('delete'),
-                act: () => {
-                  askToDelete(mine);
-                },
-              },
-            ]}
-          />
-        </li>
-      ))}
-    </ul>
+    <li>
+      <button
+        type="button"
+        className="planet-card"
+        aria-pressed={isPicked}
+        onClick={() => {
+          planet.state.showTimeTravel(mine.repoName);
+        }}
+      >
+        <ProjectPicture
+          src={picture}
+          alt={find('card.pictureAlt').replace('{title}', mine.title)}
+          noPicture={find('card.noPicture')}
+        />
+        <span className="planet-card-body">
+          <strong className="planet-card-title">{mine.title}</strong>
+          <span className="planet-card-meta">{statusOf(planet, mine)}</span>
+          {isOpenHere && <span className="planet-badge">{find('mineList.openHere')}</span>}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+// The one picked, else the one open now, else the newest.
+function pickedProject(planet: Planet): MyProject | undefined {
+  const { mine } = planet.memory;
+  const picked = mine.find((each) => each.repoName === planet.picked);
+  return picked ?? findTracked(planet.memory, planet.api.program.read().id) ?? mine[0];
+}
+
+function NoneYet({ planet, ask }: MineProps): ReactNode {
+  const find = (key: string) => planet.api.text.find(`mineList.${key}`);
+  return (
+    <EmptyState icon="folder" title={find('emptyTitle')} text={find('empty')}>
+      <button
+        type="button"
+        className="planet-button is-primary"
+        onClick={() => {
+          ask({ kind: 'track' });
+        }}
+      >
+        <Icon name="bookmark" />
+        {find('track')}
+      </button>
+    </EmptyState>
+  );
+}
+
+// Long enough for a project's title.
+const MOST_FIND_CHARS = 80;
+
+function matches(mine: MyProject, typed: string): boolean {
+  return mine.title.toLocaleLowerCase().includes(typed.trim().toLocaleLowerCase());
+}
+
+/** My projects: the projects this browser tracks, found by title, and the picked one's Time travel beside them. */
+export function MyProjects({ planet, ask }: MineProps): ReactNode {
+  const [typed, setTyped] = useState('');
+  const find = (key: string) => planet.api.text.find(`mineList.${key}`);
+  const picked = pickedProject(planet);
+  if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
+  const shown = planet.memory.mine.filter((mine) => matches(mine, typed));
+  return (
+    <div className="planet-mine">
+      <div className="planet-mine-list">
+        <p className="planet-label">{find('label')}</p>
+        <TextBox
+          label={find('search')}
+          type="search"
+          value={typed}
+          change={setTyped}
+          mostChars={MOST_FIND_CHARS}
+        />
+        {shown.length === 0 && <p className="planet-quiet">{find('noneFound')}</p>}
+        <ul className="planet-grid is-mine">
+          {shown.map((mine) => (
+            <MineCard
+              key={mine.repoName}
+              planet={planet}
+              mine={mine}
+              isPicked={mine.repoName === picked.repoName}
+            />
+          ))}
+        </ul>
+      </div>
+      <TimeTravel key={picked.repoName} planet={planet} target={picked} ask={ask} />
+    </div>
   );
 }

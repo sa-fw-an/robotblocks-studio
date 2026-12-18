@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Gezegen",
+  "description": "Projelerini çevrimiçi paylaş, geri dönebileceğin anları kaydet ve başkalarının paylaştıklarını bul, aç ve yeniden karıştır.",
+  "toolLine": "Projelerini paylaş, başkalarının paylaştıklarını bul",
+  "home": {
+    "title": "Gezegen"
+  },
+  "page": {
+    "screens": "Göster",
+    "back": "Projeme geri dön",
+    "tutorial": "Nasıl çalışır",
+    "search": "Proje ve kişi ara"
+  },
+  "screens": {
+    "explore": "Keşfet",
+    "mine": "Projelerim"
+  },
+  "menu": {
+    "explore": "Gezegen'i keşfet",
+    "mine": "Projelerim",
+    "track": "Projemi takip et…",
+    "saveMoment": "Bu anı kaydet…",
+    "timeTravel": "Zamanda yolculuk",
+    "tutorial": "Nasıl çalışır",
+    "notTracked": "Henüz takip edilmiyor",
+    "notTrackedHint": "Kaydettiğin her anı saklamak için onu takip et.",
+    "tracked": "Projem: {title}",
+    "trackedHint": "Kaydettiğin her an saklanır.",
+    "waiting": "Çevrimiçi olmayı bekliyor"
+  },
+  "find": {
+    "allTags": "Tümü",
+    "tagsLabel": "Etiketler",
+    "sort": "Sırala",
+    "createdAt": "En yeni",
+    "likes": "En çok beğenilen",
+    "downloads": "En çok indirilen",
+    "projectName": "A'dan Z'ye",
+    "searching": "“{words}” ile eşleşen projeler",
+    "clearSearch": "Aramayı temizle",
+    "more": "Daha fazla göster",
+    "loading": "Projeler bulunuyor…",
+    "emptyTitle": "Proje bulunamadı",
+    "emptyText": "Başka kelimeler ya da başka bir etiket dene.",
+    "keptHere": "Gezegen'e ulaşılamıyor. Bunlar, bu tarayıcının geçen sefer gördüğü projeler."
+  },
+  "card": {
+    "by": "yapan: {maker}",
+    "noMaker": "yapan: biri",
+    "likes": "Beğeni: {count}",
+    "noPicture": "Resim yok",
+    "pictureAlt": "“{title}” projesinin sahnesi",
+    "remixedFrom": "“{title}” projesinden yeniden karıştırıldı"
+  },
+  "viewer": {
+    "back": "Tüm projeler",
+    "noDescription": "Açıklama yok.",
+    "tags": "Etiketler",
+    "downloads": "İndirme: {count}",
+    "changed": "Değiştirildi: {when}",
+    "remix": "Yeniden karıştır",
+    "remixHistory": "Geçmişiyle yeniden karıştır",
+    "open": "Aç",
+    "like": "Beğen",
+    "liked": "Beğenildi",
+    "download": "İndir",
+    "report": "Bildir…",
+    "reported": "Bildirildi",
+    "remixNote": "Yeniden karıştırmak, sana ait bir kopya yapar. İlkini kimin yaptığını da söyler."
+  },
+  "mineList": {
+    "label": "Bu tarayıcıdan takip edilenler",
+    "emptyTitle": "Henüz takip edilen bir şey yok",
+    "empty": "Kaydettiğin her anı saklamak için bir projeyi takip et; hazır olduğunda onu Gezegen'de paylaş.",
+    "track": "Projemi takip et…",
+    "openHere": "Şimdi aç",
+    "shown": "Gezegen'de",
+    "hidden": "Yalnızca sen",
+    "waiting": "Çevrimiçi olmayı bekliyor",
+    "open": "Aç",
+    "search": "Projelerimde bul",
+    "noneFound": "Projelerinden hiçbiri eşleşmiyor."
+  },
+  "travel": {
+    "title": "Zamanda yolculuk",
+    "intro": "“{title}” projesinin kaydettiğin her anı. Geri gitmek, daha yenileri asla silmez.",
+    "loading": "Kaydedilmiş anlar yükleniyor…",
+    "failed": "Gezegen'e ulaşılamıyor. Bu tarayıcının sakladıkları gösteriliyor.",
+    "empty": "Henüz kaydedilmiş an yok.",
+    "here": "Buradasın",
+    "newest": "En yeni",
+    "waiting": "Eşitlenmeyi bekliyor",
+    "start": "Başladığı yer",
+    "goBack": "Geri git",
+    "goBackLabel": "“{message}” anına geri git",
+    "open": "Aç",
+    "openLabel": "“{message}” anını aç",
+    "clear": "Değişikliklerimi geri al",
+    "saveMoment": "Bu anı kaydet…",
+    "notOpen": "Anlarını kaydetmek için bu projeyi aç.",
+    "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
+    "share": "Gezegen'de paylaş…",
+    "hide": "Gezegen'den gizle",
+    "branch": "Bir dal oluştur…",
+    "duplicate": "Çoğalt",
+    "offer": "Değişikliklerimi öner…",
+    "download": "İndir",
+    "pictureAlt": "“{message}” anındaki sahne"
+  },
+  "offers": {
+    "title": "Sana önerilen değişiklikler",
+    "none": "Henüz kimse değişiklik önermedi.",
+    "by": "{maker} tarafından, {when}",
+    "open": "Aç"
+  },
+  "trackDialog": {
+    "title": "Projemi takip et",
+    "intro": "Gezegen bunu, yalnızca senin için, ilk an olarak saklar. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
+    "name": "Ad",
+    "description": "Bu ne?",
+    "keyNote": "Onu sonradan yalnızca bu tarayıcı değiştirebilir. Bu sitenin verileri silinirse ya da başka bir tarayıcı kullanırsan, kimse değiştiremez.",
+    "confirm": "Takibe başla",
+    "cancel": "İptal"
+  },
+  "shareDialog": {
+    "title": "Gezegen'de paylaş",
+    "intro": "Gezegen'deki herkes onu bulabilir, açabilir ve yeniden karıştırabilir.",
+    "name": "Başlık",
+    "description": "Açıklama",
+    "tags": "Etiketler",
+    "newTag": "Başka bir etiket",
+    "addTag": "Ekle",
+    "tagsNote": "En fazla {count} etiket.",
+    "confirm": "Paylaş",
+    "cancel": "İptal"
+  },
+  "picture": {
+    "making": "Sahnenin resmi yapılıyor…",
+    "made": "Projenin sonunda sahnede görünen.",
+    "alt": "Projenin sonundaki sahne",
+    "none": "Resimsiz gidiyor."
+  },
+  "momentDialog": {
+    "title": "Bu anı kaydet",
+    "intro": "“{title}” projesinin, sonra geri dönebileceğin yeni bir anı.",
+    "message": "Neyi değiştirdin?",
+    "hint": "Davul ekledim",
+    "save": "Anı kaydet",
+    "saveAndGo": "Kaydet ve geri git",
+    "cancel": "İptal"
+  },
+  "goBackDialog": {
+    "title": "Kaydedilmemiş değişikliklerin var",
+    "body": "Projende an olarak kaydedilmemiş değişiklikler var. Geri gitmek onların yerine “{message}” anını koyar. Geri Al onları geri getirir.",
+    "confirm": "Kaydetmeden geri git",
+    "other": "Önce bir an kaydet",
+    "cancel": "Düzenlemeye devam et"
+  },
+  "clearDialog": {
+    "title": "Değişikliklerin geri alınsın mı?",
+    "body": "Projen, en son kaydettiğin gibi “{message}” anına döner. Geri Al değişiklikleri geri getirir.",
+    "confirm": "Değişikliklerimi geri al",
+    "cancel": "Düzenlemeye devam et"
+  },
+  "reportDialog": {
+    "title": "Bu proje bildirilsin mi?",
+    "body": "“{title}” kaba ya da güvensizse onu bildir. Gezegen'le ilgilenen biri onu kontrol edecek.",
+    "reason": "Neden? (boş bırakabilirsin)",
+    "confirm": "Bildir",
+    "cancel": "İptal"
+  },
+  "branchDialog": {
+    "title": "Bir dal oluştur",
+    "body": "Dal, “{title}” için en yeni anından başlayan ikinci bir an dizisidir; bir fikri denemek içindir.",
+    "name": "Dal adı",
+    "hint": "daha-hızlı-davullar",
+    "confirm": "Dal oluştur",
+    "cancel": "İptal"
+  },
+  "offerDialog": {
+    "title": "Değişikliklerin önerilsin mi?",
+    "body": "Açık proje, seninkinin yeniden karıştırıldığı “{title}” projesine, yapanın alabileceği değişiklikler olarak gider.",
+    "confirm": "Değişiklikleri öner",
+    "cancel": "İptal"
+  },
+  "tutorial": {
+    "title": "Gezegen nasıl çalışır",
+    "step": "Adım {number} / {count}",
+    "previous": "Geri",
+    "next": "Sonraki",
+    "done": "Bitti",
+    "close": "Kapat",
+    "trackTitle": "Projemi takip et",
+    "trackText": "Gezegen menüsünde Projemi takip et'e bas. Gezegen projeni, kaydettiğin her anı hatırlayan bir anı defteri gibi saklar. Bunu her proje için yalnızca bir kez yaparsın.",
+    "momentTitle": "Bu anı kaydet",
+    "momentText": "Sevdiğin bir şey mi yaptın? Bu anı kaydet'e bas ve “davul ekledim” gibi kısa bir not yaz. Bu not, sonra bir şey bozulursa neyin değiştiğini bulmana yardım eder.",
+    "travelTitle": "Zamanda yolculuk",
+    "travelText": "Zamanda yolculuk, kaydettiğin her anı en yenisi başta olmak üzere gösterir. Birinde Geri git'e bas, projen o ana geri döner. Daha yeni anlar listede kalır.",
+    "remixTitle": "Gezegen'den yeniden karıştır",
+    "remixText": "Gezegen'de sevdiğin bir proje mi gördün? Kendi kopyanı almak için Yeniden karıştır'a bas; kopya, onu kimin yaptığını belirtir. Onu değiştir, sonra değişikliklerini ona geri öner."
+  },
+  "time": {
+    "justNow": "az önce"
+  },
+  "done": {
+    "working": "Çalışıyor…",
+    "opened": "Açıldı.",
+    "notOpened": "Hiçbir şey açılmadı.",
+    "remixOpened": "Yeniden karıştırman açık ve takip ediliyor. İlkini kimin yaptığını söyler.",
+    "remixKept": "Yeniden karıştırman Projelerim'de.",
+    "tracked": "Takip başladı. Kaydettiğin her an saklanır.",
+    "trackWaiting": "Çevrimdışısın. Takip, yeniden çevrimiçi olduğunda başlar.",
+    "shared": "Gezegen'de paylaşıldı.",
+    "hidden": "Gizlendi. Onu yalnızca sen bulabilirsin.",
+    "reported": "Bildirildi. Teşekkürler.",
+    "downloaded": "İndirildi.",
+    "momentSaved": "An kaydedildi. Zamanda yolculuk'ta.",
+    "momentWaiting": "Burada kaydedildi. Yeniden çevrimiçi olduğunda Gezegen'e gider.",
+    "synced": "Çevrimdışıyken yaptığın kayıtlar artık Gezegen'de.",
+    "wentBack": "O ana geri dönüldü. Geri Al değişikliklerini geri getirir.",
+    "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
+    "branched": "Dal oluşturuldu.",
+    "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir."
+  },
+  "problems": {
+    "off": "Gezegen kapalı. Onu Ayarlar'dan aç.",
+    "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
+    "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
+    "wrongKey": "Bu tarayıcı o projeyi değiştiremez.",
+    "notFound": "O proje artık Gezegen'de yok.",
+    "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",
+    "tooBig": "Proje paylaşmak için çok büyük. Daha az ses ya da resimle dene.",
+    "notOurs": "O proje bu uygulamayla yapılmamış, bu yüzden burada açılamaz.",
+    "badVersion": "O an okunamıyor.",
+    "noGoingBack": "Geri gitmek için Kayıt noktaları eklentisi gerekir. Onun yerine anı aç.",
+    "tooManyWaiting": "Zaten 5 kayıt eşitlenmeyi bekliyor. Önce onları göndermek için çevrimiçi ol.",
+    "stillWaiting": "Bu proje önce çevrimiçi olmayı bekliyor.",
+    "other": "Sunucuda bir şeyler ters gitti. Yeniden dene."
+  },
+  "link": {
+    "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",
+    "play": "Çal"
+  }
+}

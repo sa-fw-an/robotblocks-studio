@@ -1,5 +1,53 @@
 {
+  "title": "리듬 메이커",
+  "description": "드럼 자를 나눠서 리듬을 만들고, 드럼과 리듬 블록으로 저장해요.",
+  "templates": {
+    "rhythm-maker": "리듬 메이커"
+  },
   "rhythm-maker": {
-    "label": "리듬메이커"
-  }
+    "label": "리듬 메이커",
+    "help": "누르면 리듬 메이커가 열려요. 안에 있는 드럼 정하기나 악기 정하기 블록마다 자가 하나씩 생기고, 길이는 그 안의 리듬 블록만큼이에요."
+  },
+  "tool": {
+    "rulers": "자",
+    "playAll": "모두 재생",
+    "stop": "정지",
+    "playRuler": "{drum} 재생",
+    "stopRuler": "{drum} 정지",
+    "saveRhythms": "리듬 저장",
+    "saveDrumMachine": "드럼 머신 저장",
+    "undo": "실행 취소",
+    "clear": "지우기",
+    "mode": "조각을 누르면",
+    "split": "나누기",
+    "join": "합치기",
+    "rest": "쉼표",
+    "tap": "두드리기",
+    "parts": "나눌 개수",
+    "cell": "{drum}, {number}번 조각, {value}",
+    "restCell": "{drum}, {number}번 조각, {value}, 쉼표",
+    "tapNow": "지금 조각을 두드리세요.",
+    "rhythmName": "리듬",
+    "drumAction": "{drum} 행동",
+    "madeRhythms": "리듬 행동을 만들었어요. 실행 취소로 되돌릴 수 있어요.",
+    "madeDrumMachine": "드럼 머신 행동들을 만들었어요. 실행 취소로 되돌릴 수 있어요.",
+    "circleView": "원 보기",
+    "circle": "자를 고리로 보여 주고 맨 위에서부터 시계 방향으로 연주해요",
+    "ringOrder": "가운데에서 바깥쪽 순서의 고리:",
+    "more": "동작 더 보기",
+    "view": "자를 보여 주는 방식",
+    "rowsView": "줄",
+    "splitHint": "조각을 누르면 {parts}개로 잘라요.",
+    "joinHint": "조각을 누르면 다음 조각과 합쳐요.",
+    "restHint": "조각을 누르면 쉼표가 되거나 다시 소리가 나요.",
+    "tapHint": "조각을 누르고 네 번 셀 때까지 기다린 다음 리듬을 두드려 넣어요.",
+    "countIn": "세는 중…",
+    "playing": "재생 중이에요. 끝내려면 정지를 누르세요.",
+    "status": "조각: {pieces}, 쉼표: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "리듬 저장",
+    "saveDrumMachine": "드럼 머신 저장"
+  },
+  "toolDescription": "드럼 패턴을 두드려 만들어요"
 }

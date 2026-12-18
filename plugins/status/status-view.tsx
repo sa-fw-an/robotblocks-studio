@@ -1,4 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { Icon, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ThreadStatus, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { HarmonyRow } from './harmony-row';
@@ -6,8 +8,8 @@ import { pickColumns } from './status-columns';
 import type { StatusColumn } from './status-columns';
 import { listFields, valueText } from './status-values';
 import { useThreadList } from './use-thread-list';
+import './status.css';
 
-const TOOL_STYLE: CSSProperties = { padding: 12, overflowX: 'auto' };
 const TIME_DECIMALS = 1;
 
 // The Status tool has words for the fields the shipped plugins list; any other field shows its own name.
@@ -48,17 +50,13 @@ function ThreadRow({
   );
 }
 
-/** The Status tool: a live table with a row for each running thread and a column for each value picked inside its block. */
-export function StatusView({ api, toolWindow }: ToolProps): ReactNode {
-  const threads = useThreadList(api);
-  const columns = listColumns(api, toolWindow, threads);
-  if (threads.length === 0) {
-    return <p style={TOOL_STYLE}>{api.text.find('nothingRunning')}</p>;
-  }
+type TableProps = { api: PluginApi; threads: ThreadStatus[]; columns: StatusColumn[] };
+
+function StatusTable({ api, threads, columns }: TableProps): ReactNode {
   return (
-    <div style={TOOL_STYLE}>
-      <table>
-        <caption style={{ textAlign: 'start' }}>{api.text.find('caption')}</caption>
+    <div className="status-scroll">
+      <table className="status-table">
+        <caption>{api.text.find('caption')}</caption>
         <thead>
           <tr>
             <th scope="col">{api.text.find('thread')}</th>
@@ -77,6 +75,41 @@ export function StatusView({ api, toolWindow }: ToolProps): ReactNode {
         </tbody>
         <HarmonyRow api={api} threads={threads} columnCount={columns.length + 1} />
       </table>
+    </div>
+  );
+}
+
+function statusKey(isRunning: boolean, hasNoStart: boolean): string {
+  if (isRunning) return 'running';
+  return hasNoStart ? 'noStart' : 'ready';
+}
+
+/** The Status tool: a live table with a row for each running thread and a column for each value picked inside its block. */
+export function StatusView({ api, toolWindow }: ToolProps): ReactNode {
+  const threads = useThreadList(api);
+  const columns = listColumns(api, toolWindow, threads);
+  const [hasNoStart, setHasNoStart] = useState(false);
+  const isRunning = threads.length > 0;
+  // Play says false when no stack starts on Play; the status line then says what to add.
+  const play = async () => {
+    setHasNoStart(!(await api.tools.play()));
+  };
+  return (
+    <div className="rbs-tool-recipe">
+      <ToolActions
+        main={{ name: 'play', label: api.text.find('play'), icon: 'play', act: () => void play() }}
+      />
+      <div className="rbs-tool-recipe-body">
+        {isRunning ? (
+          <StatusTable api={api} threads={threads} columns={columns} />
+        ) : (
+          <div className="rbs-tool-empty">
+            <Icon name="table" />
+            <p>{api.text.find('nothingRunning')}</p>
+          </div>
+        )}
+      </div>
+      <ToolStatusLine words={api.text.find(`statusLine.${statusKey(isRunning, hasNoStart)}`)} />
     </div>
   );
 }

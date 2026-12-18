@@ -1,7 +1,7 @@
-import { mouthsOf } from '@rbs/plugin-api';
+import { mouthsOf, pluginOfName } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { findDefinition, pluginNameOf } from './placeholders';
+import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 // One thing the open check found. The App turns each kind into plain words from its text files.
@@ -31,7 +31,7 @@ function findPlaceholderProblem(
 ): OpenProblem | undefined {
   if (findDefinition(project, block, setup) !== undefined) return undefined;
 
-  const plugin = pluginNameOf(block.name);
+  const plugin = pluginOfName(block.name);
   if (!setup.plugins.some((installed) => installed.name === plugin)) {
     return { kind: 'missingPlugin', block: id, plugin };
   }

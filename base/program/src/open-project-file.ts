@@ -1,4 +1,5 @@
 import type { Project } from '@rbs/plugin-api';
+import { checkBlockCount, countBlocks } from './block-limit';
 import { findPlaceholderProblems } from './open-report';
 import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
@@ -15,6 +16,7 @@ export function openProjectFile(
   setup: ProgramSetup,
 ): { project: Project; problems: OpenProblem[] } {
   const read = readProjectFile(fileText);
+  checkBlockCount(countBlocks(read.project));
   const upgraded = runUpgrades(read.project, setup.plugins);
   const project = upgraded.project;
   // Slots first: resetting a bad slot can leave a plugged block loose, which the link repairs then fix.

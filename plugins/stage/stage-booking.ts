@@ -4,12 +4,15 @@ import { readColor } from './color-reading';
 import type {
   StageBookingName,
   StageColor,
+  StageGridOffer,
   StagePoint,
+  StageRowGrid,
   StageService,
   StageSprite,
 } from './services';
 import {
   addDrawing,
+  listenToPicture,
   makePicture,
   placeSprite,
   removeSprite,
@@ -17,9 +20,10 @@ import {
   setBackground,
   setGrid,
   setMiddle,
+  spriteImages,
 } from './stage-picture';
 import type { GridKind, StagePicture } from './stage-picture';
-import { forgetPictures } from './sprite-images';
+import { forgetPictures, forgetUnusedDataPictures } from './sprite-images';
 import type { PictureCache } from './sprite-images';
 import { edgesAround } from './stage-size';
 
@@ -39,8 +43,13 @@ export type Stage = {
   sprites: Map<string, StageSprite>;
   // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen.
   rendered: RunningPart;
-  // The sprite pictures the stage piece has loaded, kept until another project opens.
+  // The sprite pictures the stage piece has loaded, kept until another project opens. A `data:`
+  // picture goes as soon as no sprite has it.
   pictures: PictureCache;
+  // Grids other plugins offer in the stage window's Grid menu.
+  gridOffers: StageGridOffer[];
+  // The row grid the Grid menu showed last, so the menu can tick it while it shows.
+  menuGrid: { name: string; grid: StageRowGrid } | undefined;
 };
 
 /** What running blocks move: the middle and the sprites, of the screen or of a render. */
@@ -137,11 +146,17 @@ export function startStage(api: PluginApi): void {
     sprites: new Map(),
     rendered: makeRenderedPart(),
     pictures: new Map(),
+    gridOffers: [],
+    menuGrid: undefined,
   };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
   api.messages.on('program.opened', () => {
     clearStage(stage);
+  });
+  // Play and hiding a sprite both change the picture, so this lets go of what they took off.
+  listenToPicture(stage.picture, () => {
+    forgetUnusedDataPictures(stage.pictures, spriteImages(stage.picture));
   });
 }
 
@@ -165,4 +180,11 @@ function clearStage(stage: Stage): void {
   resetStage(stage, false);
   setGrid(stage.picture, 'none');
   forgetPictures(stage.pictures);
+}
+
+/** The stage window's Clear: stops a run, then erases the drawing, takes every sprite off, hides the grid and says so. */
+export function clearFromButton(api: PluginApi): void {
+  if (api.engine.status() !== 'stopped') api.tools.stop();
+  clearStage(findStage(api));
+  api.messages.send('stage.cleared', null);
 }

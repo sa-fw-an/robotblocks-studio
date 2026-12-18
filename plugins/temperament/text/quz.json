@@ -1,5 +1,108 @@
 {
+  "title": "Temperamento",
+  "description": "Huk afinacion sistemapa sapa patanta rikuy uyariytaq, ratiowan centswanpas, temperamento churay bloque hinataq waqaychay.",
+  "templates": {
+    "temperament": "temperamento"
+  },
   "temperament": {
-    "label": "munasqanman tikrakuq"
+    "label": "temperamento",
+    "help": "Ñit’iy Temperamento llamk’anata kicharinaykipaq. Ukhunpi temperamento churay bloqueta churay afinacionninmanta qallarinaykipaq."
+  },
+  "tuning": "Temperamento",
+  "base": "Tiyana kunka",
+  "playAll": "Llapanta waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquekunata ruway",
+  "editAsCustom": "Runachasqa hina t’ikray",
+  "addStep": "Patata yapay",
+  "removeStep": "Patata hurquy",
+  "ratioOf": "{number} kaq patapa ratio nisqan",
+  "centsOf": "{number} kaq patapa cents nisqan",
+  "refused": "Chayqa mana haykunchu: sapa pataqa ñawpaqninmanta aswan hanaq kanan, pusaq patamanta aswan uray, maypichus temperamento kutipakun.",
+  "circle": "Temperamentopa sapa patan kaqlla kuskan tonokunapa muyunpi",
+  "playStep": "{number} kaq patata waqachiy",
+  "table": {
+    "step": "Pata",
+    "ratio": "Ratio",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Aswan qaylla kaqlla kuskan tono, cents pantasqa"
+  },
+  "temperaments": {
+    "equal": "kaqlla (12 patakuna)",
+    "just": "solo entonación",
+    "pythagorean": "Pitagórico nisqa",
+    "meantone": "meantone (tawa t’aqa comma, 12 patakuna)",
+    "equal-5": "kaqlla (5 patakuna)",
+    "equal-7": "kaqlla (7 patakuna)",
+    "equal-17": "kaqlla (17 patakuna)",
+    "equal-19": "kaqlla (19 patakuna)",
+    "equal-31": "kaqlla (31 patakuna)",
+    "meantone-third": "meantone (1/3 comma, 19 patakuna)",
+    "meantone-quarter": "meantone (1/4 comma, 21 patakuna)",
+    "custom": "runachasqa"
+  },
+  "steps": {
+    "makeTemperament": "Huk temperamento bloqueta ruway",
+    "copyToCustom": "Runachasqa temperamentoman copiay",
+    "changeStep": "Runachasqa temperamentopa huk patanta t’ikray",
+    "addStep": "Runachasqa temperamentoman huk patata yapay",
+    "removeStep": "Runachasqa temperamentomanta huk patata hurquy",
+    "divideEqually": "Runachasqa temperamentota kaqlla patakunaman rakiy",
+    "changeOctave": "Runachasqa temperamentopa pusaq patanta t’ikray",
+    "loadScala": "Runachasqa temperamentoman huk .scl archivota cargay",
+    "stackRatio": "Ruwasqayki temperamentopi huk ratiota tawqay",
+    "newTemperament": "Musuq temperamentota ruray",
+    "renameTemperament": "Huk temperamentopa sutinta t’ikray",
+    "applyPreview": "Ñawpaqta uyarisqa t’ikraykunata churay"
+  },
+  "saveScala": ".scl archivo hina waqaychay",
+  "equalDivision": "Kaqlla rakiykuna",
+  "fromStep": "Patamanta",
+  "toStep": "patakama",
+  "divisions": "Rakiykuna",
+  "divide": "Rakiy",
+  "octaveSpace": "Pusaq patapa sayaynin",
+  "changeOctave": "Pusaq patata t’ikray",
+  "scalaProblems": {
+    "empty": "Chay .scl archivoqa ch’usaqmi: mana willakuyniyuq nitaq kunkakunapa yupayniyuqchu.",
+    "badCount": "Chay .scl archivoqa willakuyninpa qhipanpi mana kunkakunapa yupayniyuqchu, 1 manta 500 kama.",
+    "wrongCount": "Chay .scl archivoqa {expected} kunkakunayuq kasqanta nin, ichaqa {found} kunkakunayuqmi.",
+    "badPitch": "Chay .scl archivoqa mana kunka kaq siq’iyuqmi: “{line}”. Huk kunkaqa cents nisqam 701.955 hina, utaq ratio 3/2 hina.",
+    "notRising": "Chay .scl archivopi sapa kunkaqa ñawpaqninmanta aswan hanaq kanan.",
+    "unreadable": "Chay archivoqa mana ñawinchakuyta atirqanchu.",
+    "badJson": "Chay .json archivoqa mana ñawinchakuyta atinchu: kunkakunapa yupayninta, rationinkunatapas munan, 1 manta pusaq patakama.",
+    "wrongType": "Huk .scl utaq .json archivota akllay."
+  },
+  "toolDescription": "Notakuna imayna afinakusqankuta t’ikray",
+  "more": "Aswan ruwaykuna",
+  "customHeading": "Runachasqa temperamentota t’ikray",
+  "status": "{temperament}: {base} manta {count} patakuna, {hertz} Hz",
+  "made": "Temperamento bloqueta ruwarqan. Paskayqa kutichinmi.",
+  "importFile": "Huk .scl utaq .json archivota apamuy",
+  "saveJson": ".json archivo hina waqaychay",
+  "moveStep": "{number} kaq pasopa cents nisqan muyupi",
+  "stackRatio": "Kutipasqa ratio",
+  "ratio": "Ratio",
+  "times": "Kutikuna",
+  "stack": "Kutipay",
+  "cancel": "Saqiy",
+  "temperamentName": "Suti",
+  "nameRefused": "Chay sutiqa manam llamk’achikunmanchu: huk sutita akllay, ch’usaq mana kaqta, mana hap’isqa kaqta, mana kaqllaña temperamentokunamanta hukchu.",
+  "namedHeading": "{name} t’ikray",
+  "newTemperament": {
+    "action": "Musuq temperamento…",
+    "title": "Musuq temperamento",
+    "confirm": "Ruray"
+  },
+  "renameTemperament": {
+    "action": "Sutinta t’ikray…",
+    "title": "Temperamentopa sutinta t’ikray",
+    "confirm": "Sutinta t’ikray"
+  },
+  "preview": {
+    "switch": "T’ikraykunata uyariy manaraq churashaspa",
+    "notApplied": "Manaraqmi churasqachu",
+    "apply": "Churay"
   }
 }

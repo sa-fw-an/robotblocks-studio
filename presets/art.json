@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "art",
   "name": "Art",
-  "plugins": ["logic", "stage", "turtle", "tour"],
+  "plugins": ["logic", "stage", "turtle", "tour", "intro"],
   "blocks": {},
   "settings": {}
 }

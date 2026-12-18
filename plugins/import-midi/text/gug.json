@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Archivo MIDI",
+  "description": "Omoneĩ Egueru mba’epu omoñe’ẽ hag̃ua archivo MIDI (.mid ha .midi).",
+  "notMidi": "Upe archivo ndaha’éi archivo MIDI.",
+  "broken": "Upe archivo MIDI oñembyai térã oñekytĩ, upévare ndaikatúi oñemoñe’ẽ.",
+  "smpteTime": "Upe archivo MIDI oipapa ára película ta’ãnga rupi, ndaha’éi tytýi rupi, upévare ndaikatúi oñemoñe’ẽ mba’epu ramo.",
+  "severalSongs": "Upe archivo MIDI oguereko heta purahéi, peteĩ ambue rire, ndaikatúiva ojegueru."
+}

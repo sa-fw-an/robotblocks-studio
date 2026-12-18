@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Matriz de altura e bateria",
+  "description": "Escolha a bateria que cada altura toca, ouça e guarde como blocos.",
+  "templates": {
+    "pitch-drum-matrix": "matriz de altura e bateria"
+  },
+  "pitch-drum-matrix": {
+    "label": "matriz de altura e bateria",
+    "help": "Clique para abrir a Matriz de altura e bateria. Os blocos de altura de dentro são as linhas, e os blocos de bateria são as colunas."
+  },
+  "play": "Executar",
+  "stop": "Parar",
+  "makeBlocks": "Criar blocos",
+  "clear": "Limpar",
+  "pitch": "Altura",
+  "steps": {
+    "makeDrums": "Criar blocos de altura e bateria"
+  },
+  "drums": {
+    "kick": "bumbo",
+    "snare": "caixa",
+    "tom": "tom tom",
+    "floor-tom": "surdo",
+    "bass-drum": "bumbo grave",
+    "cup-drum": "tambor de taça",
+    "darbuka-drum": "darbuka",
+    "taiko": "taiko",
+    "hi-hat": "chimbal",
+    "ride-bell": "cúpula do prato",
+    "cow-bell": "sino de vaca",
+    "triangle-bell": "triângulo",
+    "finger-cymbals": "pratinhos de dedo",
+    "chime": "carrilhão",
+    "gong": "gongo",
+    "clang": "clang",
+    "crash": "prato crash",
+    "bottle": "garrafa",
+    "clap": "palmas",
+    "slap": "tapa",
+    "splash": "splash",
+    "bubbles": "bolhas",
+    "raindrop": "gota de chuva",
+    "cat": "gato",
+    "cricket": "grilo",
+    "dog": "cachorro",
+    "duck": "pato"
+  },
+  "toolDescription": "Misture notas e baterias em uma grade",
+  "more": "Mais ações",
+  "emptyStatus": "Aperte um quadrado para dar uma bateria a uma altura",
+  "pairStatus": "{pitch} toca {drum}",
+  "playingStatus": "Tocando {pitch}",
+  "made": "Os blocos de altura e bateria foram feitos. Desfazer tira eles de volta."
+}

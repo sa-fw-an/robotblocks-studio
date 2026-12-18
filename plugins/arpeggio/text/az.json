@@ -1,18 +1,32 @@
 {
   "title": "Arpecio",
+  "description": "Torun hər pilləsi üçün yarımton qeyd et, içindəki notaların onunla səsləndiyini eşit, sonra onu əməliyyat kimi saxla.",
   "templates": {
     "arpeggio": "arpecio"
   },
   "arpeggio": {
     "label": "arpecio",
     "slots": {
-      "columns": "pillələr"
-    }
+      "columns": "addımlar"
+    },
+    "help": "Bu qədər pilləli tor olan Arpecio alətini açmaq üçün kliklə. İçindəki hər nota hər pillədə bir dəfə, pillənin yarımtonları qədər yuxarı qaldırılaraq səslənir."
   },
   "play": "Səsləndir",
   "stop": "Dayandır",
+  "save": "Əməliyyat kimi yadda saxla",
   "clear": "Təmizlə",
   "moveUp": "Yuxarı apar",
   "moveDown": "Aşağı apar",
-  "actionName": "arpecio"
+  "grid": "Arpecio pillələri",
+  "semitones": "Yarımtonlar",
+  "cell": "Pillə {step}, {semitones} yarımton yuxarı",
+  "actionName": "arpecio",
+  "steps": {
+    "save": "Arpecionu əməliyyat kimi saxla"
+  },
+  "toolDescription": "Akkordu naxışa çevir",
+  "more": "Başqa əməliyyatlar",
+  "status": "{steps} pillədən {marked} qeyd olunub",
+  "playingStatus": "Səslənir: pillə {step} / {steps}",
+  "made": "Arpecio əməliyyatı yaradıldı. Geri al onu geri qaytarır."
 }

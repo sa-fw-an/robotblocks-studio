@@ -48,6 +48,20 @@ export type MusicTempoService = {
   projectTempo(): number;
 };
 
+/** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key and the hertz of A4. */
+export type StartingMusic = {
+  tempo: number;
+  meter: { beatsPerBar: number; beatValue: Fraction };
+  key: { tonic: string; mode: string };
+  a4: number;
+};
+
+/** The `music.settings` service: the project's starting music settings, so sheet music and exports start where Play starts. */
+export type MusicSettingsService = {
+  /** The project's settings, else the preset's, else music's defaults, each checked as music checks it. */
+  startingMusic(): StartingMusic;
+};
+
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
@@ -84,20 +98,44 @@ export type MusicWordsService = {
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
 export type NamedMode = { name: string; semitones: readonly number[] };
 
+/** A mode by music's name and the steps above its tonic of each of its notes, in an octave of `stepsPerOctave` equal steps (12 is semitones). */
+export type ModeInSteps = { name: string; steps: readonly number[]; stepsPerOctave: number };
+
+/** One of music's equal temperaments, like `equal-19`, and its steps to the octave. */
+export type EqualTemperament = { temperament: string; stepsPerOctave: number };
+
 /** The `music.modes` service: the list of modes, so a tool shows the same modes `set-key` knows. */
 export type MusicModesService = {
   /** Every mode a key can use, in the order of the mode picker, other names for the same mode included. */
   listModes(): NamedMode[];
+  /** The same modes in an octave of this many equal steps, each note counted by fifths as `set-key` plays it in that temperament: in 19 steps major is 0 3 6 8 11 14 17. */
+  listModesInSteps(stepsPerOctave: number): ModeInSteps[];
+  /** Music's equal temperaments, fewest steps first, so a tool knows which step counts a `define-mode` can play in. */
+  listEqualTemperaments(): EqualTemperament[];
+  /** The same modes in one of music's temperaments, like `just` or `meantone-third`: in a tuning of more than 12 named notes each note finds its own name's step, so C♯ is not D♭. */
+  listModesInTemperament(temperament: string): ModeInSteps[];
+  /** The letter names of each step of a tuning that is not equal, as a pitch slot saves them, like `Db`. Undefined for the equal ones. */
+  stepNames(temperament: string): readonly string[] | undefined;
 };
 
 /** The `music.tuning` service: what a tool reads and changes of the project's temperaments. */
 export type MusicTuningService = {
-  /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
+  /** Music's temperament names, in the order `set-temperament` lists them, the custom one last. */
+  temperamentNames(): readonly string[];
+  /** The names of the project's named custom temperaments, in the order they were made. */
+  namedTemperaments(): readonly string[];
+  /** A built-in temperament's step ratios as fractions, like `3/2`, when every step is one: just and Pythagorean. Undefined for the others. */
+  writtenRatiosOf(name: string): readonly string[] | undefined;
+  /** The step ratios above the base pitch of a temperament by music's name or a named one's. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;
-  /** The custom temperament as people write it. */
-  customTemperament(): CustomTemperament;
-  /** The changes that set the custom temperament to this, for the tool's own edit step. Undefined when it breaks the rules: 1/1 first, each ratio bigger than the last, all below the octave, which is above 1/1. */
-  customTemperamentChanges(custom: CustomTemperament): Change[] | undefined;
+  /** The custom temperament, or a named one by its name, as people write it. Any other name gives the custom one. */
+  customTemperament(name: string): CustomTemperament;
+  /** The changes that set `custom` or a named temperament to this, for the tool's own edit step. Undefined when it breaks the rules: 1/1 first, each ratio bigger than the last, all below the octave, which is above 1/1. */
+  customTemperamentChanges(name: string, custom: CustomTemperament): Change[] | undefined;
+  /** The changes that add a named temperament. Undefined when the name is empty, taken or one of music's own, or the ratios break the rules. */
+  newTemperamentChanges(name: string, custom: CustomTemperament): Change[] | undefined;
+  /** The changes that give a named temperament a new name. Undefined when there is none by that name or the new name can't be used. */
+  renameTemperamentChanges(name: string, newName: string): Change[] | undefined;
   /** The hertz music plays a temperament's base pitch at, like `{ name: 'C', octave: 4 }`, with the project's A4 setting: 264 for C4 in just intonation. */
   baseHertz(name: string, base: { name: string; octave: number }): number;
 };

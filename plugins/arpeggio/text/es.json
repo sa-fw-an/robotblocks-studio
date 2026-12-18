@@ -23,5 +23,10 @@
   "actionName": "arpegio",
   "steps": {
     "save": "Guardar el arpegio como acción"
-  }
+  },
+  "toolDescription": "Convierte un acorde en un patrón",
+  "more": "Más acciones",
+  "status": "{marked} de {steps} pasos marcados",
+  "playingStatus": "Tocando el paso {step} de {steps}",
+  "made": "Acción del arpegio creada. Deshacer la quita."
 }

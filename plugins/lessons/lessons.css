@@ -1,0 +1,241 @@
+/* The Lessons tool. Colours come only from the theme's CSS variables. */
+
+.rbs-lessons-body {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.rbs-lessons-body p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rbs-lessons-title {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.rbs-lessons-title span,
+.rbs-lessons-subtitle {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-lessons-title h3,
+.rbs-lessons-intro h3 {
+  margin: 0;
+  font-size: var(--rbs-text-lg);
+}
+
+.rbs-lessons-story {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.rbs-lessons-story h4 {
+  margin-top: 0.375rem;
+}
+
+.rbs-lessons-story ul,
+.rbs-lessons-rewards,
+.rbs-lessons-learned,
+.rbs-lessons-team {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.45;
+}
+
+/* A song-map: the actions to play, in order, as numbered boxes. */
+.rbs-lessons-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-lessons-map li {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--rbs-surface-sunken);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-lessons-hints,
+.rbs-lessons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rbs-tool-body .rbs-lessons-hints button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+}
+
+.rbs-lessons-hint h5 {
+  margin: 0;
+  font-size: var(--rbs-text-md);
+}
+
+.rbs-lessons-hint > button {
+  justify-self: start;
+}
+
+/* Badges: quiet boxes until found, then a soft accent fill and a tick. */
+.rbs-lessons-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-lessons-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px dashed var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-badge);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-lessons-badges li[data-found] {
+  border-style: solid;
+  border-color: var(--ui-accent);
+  background: var(--rbs-surface-selected);
+  color: var(--ui-text);
+}
+
+.rbs-lessons-badges .rbs-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.rbs-lessons-result h4 {
+  margin: 0;
+  font-size: var(--rbs-text-md);
+}
+
+.rbs-lessons-result[data-kind='done'],
+.rbs-lessons-result[data-kind='found'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-accent) 10%, var(--ui-panel));
+}
+
+/* A list of lessons or journal pages: number, title, and how far it got. */
+.rbs-lessons-picks {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-tool-body .rbs-lessons-pick,
+.rbs-tool-body .rbs-lessons-next {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.rbs-lessons-pick-number {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  white-space: nowrap;
+}
+
+.rbs-lessons-pick-title {
+  min-width: 0;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-lessons-pick-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  white-space: nowrap;
+}
+
+.rbs-lessons-pick[data-done] .rbs-lessons-pick-badges {
+  color: var(--ui-accent);
+}
+
+.rbs-lessons-pick-badges .rbs-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.rbs-tool-body .rbs-lessons-next {
+  grid-template-columns: 1fr;
+  gap: 0.125rem;
+}
+
+.rbs-lessons-next small {
+  color: var(--ui-muted);
+}
+
+.rbs-lessons-quiet {
+  color: var(--ui-muted);
+}
+
+.rbs-lessons-memories {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-lessons-memories textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  resize: vertical;
+}
+
+.rbs-lessons-pick-title,
+.rbs-lessons-memories p {
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 24rem) {
+  .rbs-tool-body .rbs-lessons-pick {
+    grid-template-columns: 1fr auto;
+  }
+
+  .rbs-lessons-pick-number {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-lessons-result,
+  .rbs-lessons-hint,
+  .rbs-lessons-prompt {
+    animation: rbs-lessons-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}
+
+@keyframes rbs-lessons-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}

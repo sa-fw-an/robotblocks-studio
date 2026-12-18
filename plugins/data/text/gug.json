@@ -1,98 +1,120 @@
 {
+  "title": "Mba’ekuaarã",
+  "description": "Peteĩ aty tepy peteĩteĩ rysýipe g̃uarã, ha ñe’ẽryru tepy héra reheve.",
   "palettes": {
-    "heap": "Chovi",
-    "dictionary": "Ñe'ẽryru"
+    "heap": "Aty",
+    "dictionary": "Ñe’ẽryru"
+  },
+  "errors": {
+    "notAHeap": "Kóva ndaha’éi peteĩ aty. Peteĩ aty ha’e lista corchete ryepýpe, ko’ãicha [1, 2, 3].",
+    "notADictionary": "Kóva ndaha’éi peteĩ ñe’ẽryru. Peteĩ ñe’ẽryru oĩ llave ryepýpe, ko’ãicha {\"key\": 0}.",
+    "reservedName": "'{key}' ndaikatúi ojeipuru téra ramo ko’ápe. Eiporavo ambue.",
+    "missingFile": "Eiporavo peteĩ archivo mba’ekuaarã oñembojoapýva proyecto-pe. Reiporavóma ramo, ko navegador ndorekói: embojoapy jey.",
+    "otherSite": "Ikatu ojeporu direcció ko app sitio térã iservidor-pegua añoite. Eñeha’ã peteĩ direcció ko’ãicha /heap.json.",
+    "pageUnread": "Ndaikatúi oñemyanyhẽ aty ko direcció-gui. Ehecha oĩpa página ha ombohováipa.",
+    "pageUnsent": "Ndaikatúi oñemondo aty ko direcció-pe. Ehecha oĩpa página ha ombohováipa."
   },
   "push": {
-    "label": "atyha",
-    "slots": {
-      "value": "tepy"
-    }
+    "label": "emoĩ ári",
+    "slots": { "value": "tepy" },
+    "help": "Omoĩ peteĩ tepy aty ári."
   },
   "pop": {
-    "label": "pe’a"
+    "label": "eipe’a",
+    "help": "Oipe’a tepy oĩva aty ári, ha ome’ẽ jey. Aty nandi ome’ẽ 0."
   },
   "index": {
-    "label": "tepy aty pe",
-    "slots": {
-      "index": "henda aty pe"
-    }
+    "label": "aty tenda",
+    "slots": { "index": "tenda" },
+    "help": "Ome’ẽ jey tepy oĩva ko tenda aty-pe, oipapávo 1-gui. -1 ha’e tepy paha."
   },
   "set-entry": {
-    "slots": {
-      "index": "henda aty pe",
-      "value": "tepy"
-    }
+    "label": "emoĩ aty tepy",
+    "slots": { "index": "tenda", "value": "tepy" },
+    "help": "Omoĩ peteĩ tepy ko tenda aty-pe, oipapávo 1-gui."
   },
   "length": {
-    "label": "aty jakatuha"
+    "label": "aty pukukue",
+    "help": "Ome’ẽ jey mboýpa tepy oĩ aty-pe."
   },
   "is-empty": {
-    "label": "aty nandi"
+    "label": "aty nandi?",
+    "help": "Heẽ aty ndorekóiramo tepy ipype."
   },
   "empty": {
-    "label": "emonandi pe chovi"
+    "label": "emonandi aty",
+    "help": "Oipe’a opaite tepy aty-gui."
   },
   "reverse": {
-    "label": "montón inverso rehegua"
+    "label": "embojere aty",
+    "help": "Ombojere aty: tepy yvategua oho iguýpe."
   },
   "heap": {
-    "label": "chovi"
+    "label": "aty",
+    "help": "Ome’ẽ jey aty entero haipyre ramo, ko’ãicha [1, 2, 3]."
   },
   "show-heap": {
-    "label": "oichuka aty"
+    "label": "ehechauka aty",
+    "help": "Ohai aty entero, ko’ãicha [1, 2, 3]."
   },
   "save-heap": {
     "label": "eñongatu aty",
-    "slots": {
-      "file": "tapykuererekahai"
-    }
+    "slots": { "file": "archivo" },
+    "help": "Oñongatu aty peteĩ archivo-pe ne computadora-pe."
   },
   "set-heap": {
-    "label": "omoambue aty repy",
-    "slots": {
-      "heap": "chovi"
-    }
+    "label": "emoĩ aty",
+    "slots": { "heap": "aty" },
+    "help": "Omyenyhẽ aty peteĩ lista corchete-pegui, ko’ãicha [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "emyanyhẽ aty",
+    "slots": { "file": "archivo" },
+    "help": "Omyenyhẽ aty peteĩ archivo mba’ekuaarãgui oñembojoapýva proyecto-pe, oguerekóva lista ko’ãicha [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "emyanyhẽ aty web-gui",
+    "slots": { "address": "direcció" },
+    "help": "Omyenyhẽ aty peteĩ direcció web-gui ko app sitio térã iservidor-pegua, ombohováiva lista ko’ãicha [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "eñongatu aty web-pe",
+    "slots": { "address": "direcció" },
+    "help": "Omondo aty, lista ko’ãicha [1, 2, 3], peteĩ direcció web-pe ko app sitio térã iservidor-pegua."
   },
   "set": {
-    "label": "omoĩ valor",
-    "slots": {
-      "name": "Téra",
-      "key": "clave",
-      "value": "tepy"
-    }
+    "label": "emoĩ tepy",
+    "slots": { "name": "téra", "key": "clave", "value": "tepy" },
+    "help": "Oñongatu peteĩ tepy ko clave guýpe ñe’ẽryru ko téra reheve."
   },
   "get": {
-    "label": "ohupyty valor",
-    "slots": {
-      "name": "Téra",
-      "key": "clave"
-    }
+    "label": "ehupyty tepy",
+    "slots": { "name": "téra", "key": "clave" },
+    "help": "Ome’ẽ jey tepy oĩva ko clave guýpe ñe’ẽryru ko téra reheve, térã 0 ndaipóriramo."
   },
   "dictionary": {
-    "label": "ñe'ẽryru",
-    "slots": {
-      "name": "Téra"
-    }
+    "label": "ñe’ẽryru",
+    "slots": { "name": "téra" },
+    "help": "Ome’ẽ jey ñe’ẽryru entero haipyre ramo, ko’ãicha {\"key\": 0}."
   },
   "show-dictionary": {
     "label": "ohechauka ñe’ẽryru",
-    "slots": {
-      "name": "Téra"
-    }
+    "slots": { "name": "téra" },
+    "help": "Ohai ñe’ẽryru entero, ko’ãicha {\"key\": 0}."
   },
   "save-dictionary": {
-    "label": "ñe’ẽryru ñeñongatu",
-    "slots": {
-      "name": "Téra",
-      "file": "tapykuererekahai"
-    }
+    "label": "eñongatu ñe’ẽryru",
+    "slots": { "name": "téra", "file": "archivo" },
+    "help": "Oñongatu ñe’ẽryru peteĩ archivo-pe ne computadora-pe."
   },
   "set-dictionary": {
-    "label": "ñe’ẽryru ñemohenda",
-    "slots": {
-      "name": "Téra",
-      "dictionary": "ñe'ẽryru"
-    }
+    "label": "emoĩ ñe’ẽryru",
+    "slots": { "name": "téra", "dictionary": "ñe’ẽryru" },
+    "help": "Omyenyhẽ ñe’ẽryru haipyre llave ryepýpe oĩvagui, ko’ãicha {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "emyanyhẽ ñe’ẽryru",
+    "slots": { "name": "téra", "file": "archivo" },
+    "help": "Omyenyhẽ ñe’ẽryru peteĩ archivo mba’ekuaarãgui oñembojoapýva proyecto-pe, oguerekóva haipyre ko’ãicha {\"key\": 0}."
   }
 }

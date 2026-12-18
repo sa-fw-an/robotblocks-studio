@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { inWorkspace, mouseDrag, openApp, paletteBlock, workspace } from './app-page';
-import type { Point } from './app-page';
+import { openApp } from './app-page';
+import { inWorkspace, workspace } from './workspace-page';
+import { paletteBlock } from './palette-page';
+import { mouseDrag } from './pointer-page';
+import type { Point } from './pointer-page';
 
 // A drop lands this far from its spot, well inside the snap distance.
 const NEAR_SPOT = 12;

@@ -1,6 +1,6 @@
 {
   "title": "Rueda de modos",
-  "description": "Una rueda con los 12 pasos de la octava: crea tu propio modo, escúchalo y guárdalo como un bloque definir modo.",
+  "description": "Una rueda con los pasos de la octava, 12 o cualquier número de 5 a 55: crea tu propio modo, escúchalo y guárdalo como un bloque definir modo.",
   "templates": {
     "mode-wheel": "rueda de modos"
   },
@@ -69,5 +69,35 @@
     "fibonacci": "Fibonacci",
     "custom": "personalizado"
   },
-  "loadMode": "Cargar un modo"
+  "loadMode": "Cargar un modo",
+  "toolDescription": "Elige una escala y escúchala",
+  "more": "Más acciones",
+  "mode": "Modo",
+  "changeIt": "Cámbialo",
+  "hint": "Haz clic en un paso de la rueda para añadirlo o quitarlo. Do siempre se queda.",
+  "status": "{mode}: {count} notas, pasos {gaps}",
+  "made": "Bloques de modo creados. Deshacer los quita.",
+  "exportScala": "Guardar como archivo .scl",
+  "exportJson": "Guardar como archivo .json",
+  "importMode": "Importar un archivo .scl o .json",
+  "fileProblems": {
+    "badScala": "No se puede leer ese archivo .scl: necesita un nombre, un número y luego un tono por línea.",
+    "badJson": "No se puede leer ese archivo .json: necesita un patrón de pasos, como [2, 2, 1, 2, 2, 2, 1].",
+    "notEqual": "Ese modo no encaja en una octava de 5 a 55 pasos iguales, así que la rueda no puede mostrarlo. Para una afinación hecha de razones, usa la herramienta Temperamento.",
+    "wrongType": "Elige un archivo .scl o .json.",
+    "unreadable": "No se pudo leer ese archivo."
+  },
+  "stepsPerOctave": "Pasos por octava",
+  "stepCount": "{count} pasos iguales",
+  "blocksToo": "Escuchar, compartir y crear bloques",
+  "hearOnly": "Escuchar y compartir",
+  "noTemperament": "Crear bloques funciona con {counts} pasos iguales, los temperamentos iguales en los que toca la música. Aun así puedes escuchar, exportar e importar este modo.",
+  "ratioTunings": "Afinaciones hechas de razones",
+  "tunings": {
+    "just": "Entonación justa",
+    "pythagorean": "Pitagórica",
+    "meantone": "Mesotónica (12 notas)",
+    "meantone-third": "Mesotónica de 1/3 de coma (19 notas)",
+    "meantone-quarter": "Mesotónica de 1/4 de coma (21 notas)"
+  }
 }

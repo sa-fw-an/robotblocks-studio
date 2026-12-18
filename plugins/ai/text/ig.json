@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Jụọ",
+  "description": "Jụọ AI gbasara ọrụ gị: ndụmọdụ mgbe mmemme gị mehiere, egwu e mere site n'okwu ole na ole, ma ọ bụ mkparịta ụka gbasara ihe i mere. Ọ chọrọ sava a na-ekerịta nwere akụkụ AI ya ka a hazie ya.",
+  "tools": {
+    "ask": "Jụọ",
+    "askLine": "Azịza gbasara ọrụ a"
+  },
+  "modes": {
+    "label": "Ihe Jụọ na-eme",
+    "helper": "Onye enyemaka",
+    "tune": "Onye na-emepụta egwu",
+    "reflection": "Ntụgharị uche"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Nye m ndụmọdụ",
+      "explain": "Kọwaa ọrụ m",
+      "fix": "Dozie ya"
+    },
+    "tune": {
+      "happy": "Mee egwu obi ụtọ"
+    }
+  },
+  "debugger": {
+    "label": "AI na-achọ mperi",
+    "help": "Pịa ka imepe Jụọ dị ka Onye enyemaka: kparịta ụka gbasara mmemme gị, nweta ndụmọdụ mgbe ọ mehiere, ma ọ bụ gwa ya ka o mee ma ọ bụ gbanwee ọrụ zuru ezu."
+  },
+  "tune-maker": {
+    "label": "AI na-emepụta egwu",
+    "help": "Pịa ka imepe Jụọ dị ka Onye na-emepụta egwu: kparịta ụka gbasara egwu ịchọrọ, gbanwee ya n'okwu ole na ole, ma tinye ya dị ka ngọngọ."
+  },
+  "reflection": {
+    "label": "AI ntụgharị uche",
+    "help": "Pịa ka imepe Jụọ maka Ntụgharị uche: mgbe i mechara ọrụ, soro onye ndụmọdụ kparịta ụka gbasara ya, wee nweta nchịkọta ihe ị mụtara."
+  },
+  "debug": {
+    "question": "Jụọ ajụjụ, ma ọ bụ kwuo ihe a ga-eme ma ọ bụ gbanwee",
+    "example": "Gịnị kpatara egwu m anaghị egwu?",
+    "log": "Mkparịta ụka gị na Onye enyemaka",
+    "intro": "Jụọ maka ọrụ gị, ma ọ bụ kwuo ihe a ga-eme ma ọ bụ gbanwee.",
+    "made": "Lee mmemme.",
+    "codeLabel": "Mmemme ahụ dị ka koodu",
+    "showCode": "Gosi koodu ahụ",
+    "cantRead": "Ngwa a enweghị ike ịgụ mmemme a ugbu a: {problem} Gwa m ka m dozie ya.",
+    "playing": "Mmemme ahụ dị n'ọrụ gị ma na-egwu. Otu Wepu ga-eweghachi ya.",
+    "notPlaying": "Mmemme ahụ dị n'ọrụ gị, mana ọ dịghị ihe na-amalite mgbe Gwuo egwu. Otu Wepu ga-eweghachi ya.",
+    "makeChange": "Mee mgbanwe a",
+    "makeChangeWords": "Ee, biko mee mgbanwe ahụ n'ọrụ m."
+  },
+  "tune": {
+    "wish": "Kedu egwu m ga-eme?",
+    "example": "egwu obi ụtọ na C",
+    "made": "Lee egwu gị.",
+    "abc": "Egwu ahụ n'ederede ABC",
+    "added": "Etinyela egwu ahụ dị ka ikpo Bido. Otu Wepu ga-eweghachi ya.",
+    "noReader": "A pụghị ịgụ egwu ahụ: ngwa mgbakwunye Faịlụ ABC gbanyụrụ.",
+    "noNotes": "Egwu ahụ enweghị ndetu a ga-etinye. Nwaa ime nke ọzọ.",
+    "log": "Mkparịta ụka gị na Onye na-emepụta egwu",
+    "intro": "Kwuo ụdị egwu ị chọrọ, m ga-eji blọk mee ya.",
+    "showAbc": "Gosi ABC ahụ",
+    "play": "Kpọọ egwu ahụ",
+    "stop": "Kwụsị"
+  },
+  "reflect": {
+    "intro": "Kwuo maka ihe i mere, wee chịkọta ihe ị mụtara.",
+    "start": "Malite ikwu okwu",
+    "talk": "Mkparịta ụka gị na onye ndụmọdụ",
+    "mentor": "Onye ndụmọdụ",
+    "answer": "Azịza gị",
+    "sumUp": "Chịkọta ugbu a",
+    "summary": "Nchịkọta",
+    "mentors": {
+      "guide": "Onye nduzi",
+      "music": "Egwu",
+      "code": "Koodu"
+    },
+    "floor": {
+      "0": "Akụkụ ọrụ gị ole ka ị kacha nwee mmasị na ya?",
+      "1": "Gịnị ka ị ga-agbanwe ma i nwee oge karịa?",
+      "2": "Gịnị ka i buru ụzọ nwalee?"
+    },
+    "closing": "Daalụ maka ikwu banyere ọrụ gị.",
+    "closingNext": "Daalụ maka ikwu banyere ọrụ gị. Oge ọzọ, ị chọrọ: {nextStep}"
+  },
+  "status": {
+    "checking": "Ana m eleba sava anya…",
+    "asking": "Ana m eche echiche…",
+    "stillWorking": "M ka na-arụ ya. Azịza ogologo nwere ike iwe nkeji ole na ole."
+  },
+  "problems": {
+    "noAnswer": "Sava azaghị. Lelee na ọ na-agba, wee nwaa ọzọ.",
+    "tooMany": "Nke ahụ bụ ọtụtụ ajụjụ. Chere otu nkeji, wee jụọ ọzọ.",
+    "badRequest": "Ajụjụ ahụ dị ogologo karịa ma ọ bụ tọgbọrọ chakoo. Mee ka ọ dị mkpụmkpụ wee nwaa ọzọ.",
+    "badKey": "E hazighị AI nke ọma: igodo sava ahụ ezighi ezi. Jụọ onye na-agba sava ahụ.",
+    "modelNotFound": "E hazighị AI nke ọma: sava ahụ na-akpọ aha model na-adịghị ya. Jụọ onye na-agba sava ahụ.",
+    "providerBusy": "AI nọ n'ọrụ ugbu a. Chere otu nkeji, wee jụọ ọzọ.",
+    "refused": "AI anabataghị ajụjụ ahụ. Nwaa ịjụ ya n'okwu ọzọ.",
+    "providerDown": "AI anaghị aza ugbu a. Nwaa ọzọ ma emechaa.",
+    "badAnswer": "A pụghị ịgụ azịza AI. Nwaa ọzọ.",
+    "tooLong": "Ohere gwụrụ AI tupu o mechaa azịza ya. Jụọ onye na-agba sava ahụ ka ọ họrọ model na-adịghị ebu ụzọ eche echiche, ma ọ bụ ka ọ tọọ AI_REASONING_EFFORT.",
+    "noCredit": "Akaụntụ AI agwụla kredit, ya mere ịnwa ọzọ agaghị enyere aka. Jụọ onye na-agba sava ahụ ka ọ lelee akaụntụ AI ahụ.",
+    "tooManyToday": "Ị jụọla ọtụtụ ihe taa. Lọghachi echi ka ị jụọ ọzọ.",
+    "allUsedToday": "Jụọ azaala ihe niile o nwere ike ịza maka onye ọ bụla taa. Nwaa ọzọ echi."
+  },
+  "chat": {
+    "newChat": "Mkparịta ụka ọhụrụ",
+    "send": "Zipu",
+    "you": "Gị",
+    "ai": "AI",
+    "put": "Tinye ya n'ọrụ m",
+    "starters": "Mmalite ngwa ngwa",
+    "note": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
+    "save": "Chekwaa mkparịta ụka ahụ",
+    "showBlocks": "Gosi ngọngọ ndị a n'oghere ọrụ",
+    "learnMore": "Mụtakwuo"
+  },
+  "put": {
+    "where": "Ebee ka o kwesịrị ịga?",
+    "replace": "Dochie ikpo m",
+    "add": "Tinye dị ka ikpo ọhụrụ",
+    "cancel": "Kagbuo",
+    "done": "Ọ dị n'ọrụ gị. Wepu na-eweghachi ya."
+  }
+}

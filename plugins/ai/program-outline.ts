@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { assetIdOf, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue } from '@rbs/plugin-api';
 
 // A big project is cut here, so a question to the model stays small. The server takes up to 20000.
@@ -9,10 +9,9 @@ const INDENT = '  ';
 export type MarkedBlock = { block: BlockId; words: string };
 
 function slotText(project: Project, value: ProjectSlotValue): string {
-  if (isPlainObject(value) && 'block' in value && typeof value.block === 'string') {
-    return `(${blockLine(project, value.block)})`;
-  }
-  if (isPlainObject(value) && 'asset' in value) return 'a file';
+  const plugged = pluggedBlockId(value);
+  if (plugged !== undefined) return `(${blockLine(project, plugged)})`;
+  if (assetIdOf(value) !== undefined) return 'a file';
   return JSON.stringify(value);
 }
 

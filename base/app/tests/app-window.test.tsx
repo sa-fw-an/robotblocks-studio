@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
-import { addStart, BROKEN_PIECE, SEA_WITH_PIECES, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { addStart, BROKEN_PIECE, SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
   cleanup();
@@ -14,25 +15,22 @@ function textsIn(name: string): string[] {
   return [...space.querySelectorAll('.rbs-space-item')].map((item) => item.textContent);
 }
 
-test('the editor fills the palette bar and the workspace', async () => {
+test('the editor fills the side panel and the workspace', async () => {
   await showWindow();
 
   expect(
-    within(screen.getByRole('region', { name: 'Palettes' })).getByText('palettes'),
+    within(screen.getByRole('region', { name: 'Side panel' })).getByText('palettes'),
   ).toBeTruthy();
   expect(
     within(screen.getByRole('main', { name: 'Workspace' })).getByText('workspace'),
   ).toBeTruthy();
 });
 
-test('"A test plugin adds a toolbar button, a status item, a stage tab, a side panel": all appear', async () => {
+test('"A test plugin adds a toolbar button, a status item and a stage": all appear', async () => {
   await showWindow();
 
   expect(within(screen.getByRole('banner')).getByText('boat')).toBeTruthy();
   expect(within(screen.getByRole('banner')).getByText('harbour')).toBeTruthy();
-  expect(
-    within(screen.getByRole('complementary', { name: 'Panels' })).getByText('log'),
-  ).toBeTruthy();
   expect(within(screen.getByRole('contentinfo')).getByText('tide')).toBeTruthy();
   expect(within(screen.getByRole('region', { name: 'Stage' })).getByText('waves')).toBeTruthy();
 });
@@ -40,21 +38,9 @@ test('"A test plugin adds a toolbar button, a status item, a stage tab, a side p
 test('pieces sit between the base items by their order numbers', async () => {
   await showWindow();
 
-  const startTexts = textsIn('Toolbar').slice(0, 3);
-  expect(startTexts[0]).toContain('Untitled project');
-  expect(startTexts[2]).toBe('boat');
-});
-
-test('"two stages" become tabs, and the lowest order is the default tab', async () => {
-  await showWindow();
-  const stage = screen.getByRole('region', { name: 'Stage' });
-
-  const tabs = within(stage).getAllByRole('tab');
-  expect(tabs.map((tab) => tab.textContent)).toEqual(['Waves', 'Map']);
-  expect(within(stage).getByRole('tabpanel').textContent).toBe('waves');
-
-  fireEvent.click(tabs[1] ?? stage);
-  expect(within(stage).getByRole('tabpanel').textContent).toBe('map');
+  const endTexts = textsIn('Toolbar').slice(-4);
+  expect(endTexts[0]).toBe('boat');
+  expect(endTexts[2]).toBe('harbour');
 });
 
 test('"All nine spaces exist and collapse when empty": no stage card and no panels without pieces', async () => {

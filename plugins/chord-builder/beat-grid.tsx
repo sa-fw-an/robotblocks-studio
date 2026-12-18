@@ -1,15 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { Beats } from './progression';
 
-const SCROLL_STYLE: CSSProperties = { overflowX: 'auto', maxWidth: '100%' };
-const HEADER_STYLE: CSSProperties = { padding: '0 4px', color: 'var(--ui-muted)' };
-const CELL_STYLE: CSSProperties = { width: 56 };
-// The beat sounding now is tinted, so the eye can follow Play.
-const SOUNDING_CELL_STYLE: CSSProperties = {
-  ...CELL_STYLE,
-  background: 'var(--rbs-surface-selected)',
-};
 type GridProps = {
   api: PluginApi;
   beats: Beats;
@@ -36,9 +28,7 @@ type BarProps = GridProps & { bar: number };
 function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: BarProps): ReactNode {
   return (
     <tr>
-      <th scope="row" style={HEADER_STYLE}>
-        {bar + 1}
-      </th>
+      <th scope="row">{bar + 1}</th>
       {beatNumbers(beatsPerBar).map((number) => {
         const beat = bar * beatsPerBar + number - 1;
         const chord = beats[beat];
@@ -48,7 +38,8 @@ function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: Bar
             <button
               type="button"
               aria-label={cellLabel(api, bar + 1, number, chordWords)}
-              style={beat === soundingBeat ? SOUNDING_CELL_STYLE : CELL_STYLE}
+              data-chord={chord !== undefined || undefined}
+              data-sounding={beat === soundingBeat || undefined}
               onClick={() => {
                 placeOnBeat(beat);
               }}
@@ -67,15 +58,13 @@ export function BeatGrid(props: GridProps): ReactNode {
   const { api, beats, beatsPerBar } = props;
   const bars = Array.from({ length: beats.length / beatsPerBar }, (_unused, bar) => bar);
   return (
-    <div style={SCROLL_STYLE}>
-      <table aria-label={api.text.find('grid')}>
+    <div className="chord-builder-scroll">
+      <table className="chord-builder-grid" aria-label={api.text.find('grid')}>
         <thead>
           <tr>
-            <th scope="col" style={HEADER_STYLE}>
-              {api.text.find('bar')}
-            </th>
+            <th scope="col">{api.text.find('bar')}</th>
             {beatNumbers(beatsPerBar).map((number) => (
-              <th key={number} scope="col" style={HEADER_STYLE}>
+              <th key={number} scope="col">
                 {number}
               </th>
             ))}

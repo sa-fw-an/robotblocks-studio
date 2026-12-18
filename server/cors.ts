@@ -9,7 +9,7 @@ export function corsHeaders(
   return {
     ...headers,
     'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PUT, OPTIONS',
     'access-control-allow-headers': 'content-type',
   };
 }

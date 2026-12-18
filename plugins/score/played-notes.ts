@@ -167,8 +167,10 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
     });
 }
 
-/** Every thread that played at least one note, with its notes, from a headless render. */
-export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
+/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. */
+export function readPlayedThreads(
+  render: Pick<HeadlessRender, 'bookings' | 'messages'>,
+): PlayedThread[] {
   const threads = startedThreads(render.messages);
   const volumes = volumeByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.

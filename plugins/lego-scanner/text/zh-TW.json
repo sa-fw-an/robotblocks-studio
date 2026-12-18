@@ -1,1 +1,46 @@
-{}
+{
+  "title": "樂高掃描器",
+  "description": "把彩色積木磚的照片變成音符，聽聽看，再把它們存成動作。",
+  "lego-scanner": {
+    "label": "樂高掃描器",
+    "help": "點一下，打開樂高掃描器。拍一張或選一張在素色背景上的彩色積木磚照片：每塊積木磚都會變成一個音符。"
+  },
+  "choosePicture": "選擇圖片",
+  "columns": "欄",
+  "play": "播放",
+  "stop": "停止",
+  "save": "儲存成動作",
+  "picture": "掃描的圖片",
+  "grid": "音符",
+  "cell": "{pitch}，第 {column} 欄，{state}",
+  "on": "開啟",
+  "off": "關閉",
+  "noteOn": "開啟音符",
+  "noteOff": "關閉音符",
+  "noPicture": "選一張圖片，或拍一張在素色背景上的積木磚照片。你也可以點格子，自己加入音符。",
+  "scanned": "圖片掃描好了：每塊積木磚是一個音符。點一個格子可以修正它。",
+  "notAPicture": "那個檔案不是這個瀏覽器讀得懂的圖片。",
+  "cameraRefused": "沒有照片：相機沒有被允許，或是沒有相機。",
+  "saved": "已做好樂高掃描器動作。按復原就能拿回來。",
+  "actionName": "積木磚",
+  "steps": {
+    "save": "把掃描的音符存成動作"
+  },
+  "toolLine": "把積木磚的照片讀成音符",
+  "more": "更多動作",
+  "clear": "清除",
+  "pickBackground": "選擇背景",
+  "backgroundPicked": "已選好背景。圖片會用這個顏色當背景重新掃描一次。",
+  "liveCamera": "即時相機",
+  "capture": "拍下",
+  "livePicture": "相機的即時畫面",
+  "asking": "正在請求使用相機…",
+  "live": "相機正在即時拍攝：方格每秒讀取兩次。按「拍下」保留這張畫面。",
+  "captured": "畫面已拍下。點一下格子就能修改。",
+  "zoom": "縮放",
+  "zoomIn": "放大",
+  "zoomOut": "縮小",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "儲存成 .png 檔案",
+  "downloaded": "方格已儲存為 PNG 圖片。"
+}

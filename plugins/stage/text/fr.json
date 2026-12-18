@@ -1,6 +1,28 @@
 {
+  "title": "Scène",
+  "description": "La zone de dessin, son fond, ses grilles et les couleurs.",
+  "picture": "L'image de la scène",
+  "buttons": {
+    "grid": "Grille",
+    "clear": "Effacer la scène",
+    "clearTitle": "Effacer la scène ?",
+    "clearWords": "Cela efface le dessin, retire tout de la scène et masque la grille. Tes blocs restent tels quels.",
+    "clearStops": "Le programme s'arrête d'abord.",
+    "clearConfirm": "Effacer",
+    "cancel": "Annuler"
+  },
+  "palettes": {
+    "stage": "Scène"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Garder le dessin quand Jouer recommence",
+      "help": "Si c’est activé, Jouer dessine par-dessus ce qui est déjà sur la scène au lieu de repartir de zéro."
+    },
     "background": {
+      "label": "Fond par défaut",
+      "help": "La couleur de la scène avant qu’un bloc en choisisse une autre.",
+      "look": "Suivre l'apparence de l'appli",
       "white": "Blanc",
       "grey": "Gris",
       "black": "Noir",
@@ -13,9 +35,12 @@
     }
   },
   "picker": {
-    "label": "La couleur",
-    "shade": "l'ombre",
+    "label": "Couleur",
+    "hue": "teinte",
+    "shade": "clarté",
     "grey": "gris",
+    "swatch": "La couleur que tu as choisie",
+    "namedColors": "Couleurs avec un nom",
     "colors": {
       "red": "rouge",
       "orange": "orange",
@@ -25,39 +50,73 @@
       "purple": "violet"
     }
   },
+  "errors": {
+    "notAColor": "Ce n'est pas une couleur. Utilise un nombre pour une teinte, ou un texte comme #ff0000.",
+    "noSuchGrid": "Il n'y a pas de grille nommée '{grid}'."
+  },
   "set-background": {
-    "label": "le fond",
+    "label": "fond",
     "slots": {
-      "color": "la couleur"
-    }
+      "color": "couleur"
+    },
+    "help": "Remplit la scène derrière le dessin avec une couleur."
   },
   "show-grid": {
+    "label": "montrer la grille",
     "slots": {
-      "grid": "Grille"
+      "grid": "grille"
     },
+    "help": "Montre une grille derrière le dessin, pour t'aider à placer les choses. Choisis aucune pour la cacher.",
     "options": {
-      "none": "aucun",
-      "cartesian": "Coordonnées cartésiennes",
-      "polar": "polaire"
+      "none": "aucune",
+      "cartesian": "cartésienne",
+      "polar": "polaire",
+      "cartesian-polar": "cartésienne et polaire"
     }
   },
   "scroll": {
-    "label": "défiler xy",
+    "label": "faire défiler",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Déplace la vue sur la scène de x et y, pour voir une autre partie du dessin."
   },
   "left": {
-    "label": "gauche"
+    "label": "gauche",
+    "help": "Le x du bord gauche de la scène."
   },
   "right": {
-    "label": "droite"
+    "label": "droite",
+    "help": "Le x du bord droit de la scène."
+  },
+  "top": {
+    "label": "haut",
+    "help": "Le y du bord du haut de la scène."
+  },
+  "bottom": {
+    "label": "bas",
+    "help": "Le y du bord du bas de la scène."
   },
   "width": {
-    "label": "largeur"
+    "label": "largeur",
+    "help": "La largeur de la scène, du bord gauche au bord droit."
   },
   "height": {
-    "label": "hauteur"
+    "label": "hauteur",
+    "help": "La hauteur de la scène, du bord du bas au bord du haut."
+  },
+  "fixed-color": {
+    "label": "couleur",
+    "slots": {
+      "value": "couleur"
+    },
+    "help": "Une couleur. Mets-la dans un emplacement qui prend une couleur."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Effacer la scène, après confirmation"
+    }
   }
 }

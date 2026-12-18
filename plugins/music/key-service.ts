@@ -1,7 +1,8 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
 import { modeOffsets } from './modes';
 import { C4_SEMITONE, pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
+import { settingsOfApi } from './player';
 import { pitchToTextInStyle } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { SEMITONES_PER_OCTAVE, semitoneOfDegree, tonicStep } from './scales';
@@ -20,17 +21,30 @@ function tuningInKey(projectTuning: Tuning, key: Key): Tuning {
 
 // Movable do never moves a letter, so letters are spelled as fixed do spells them.
 function letterInProjectKey(api: PluginApi, semitones: number): PitchValue {
-  const tuning = { ...defaultTuning(api.settings), isMovableDo: false };
+  const tuning = { ...defaultTuning(settingsOfApi(api)), isMovableDo: false };
   return pitchFromSemitone(semitones, 'letters', tuningInKey(tuning, tuning.key));
 }
 
 // The twelve names of octave 4 as a tool shows them: they change only when the spelling does.
-function spellingNow(api: PluginApi): string {
+function twelveNames(api: PluginApi): string {
   const octave = Array.from(
     { length: SEMITONES_PER_OCTAVE },
     (_unused, step) => C4_SEMITONE + step,
   );
   return octave.map((semitones) => pitchWords(api, semitones)).join(' ');
+}
+
+// Each tool row asks on every draw, so the names are worked out again only when the project or the pitch-names setting changes.
+function makeSpellingNow(api: PluginApi): () => string {
+  let last: { project: Project; style: string; names: string } | undefined;
+  return () => {
+    const project = api.program.read();
+    const style = api.settings.read(PITCH_NAMES_SETTING);
+    if (last?.project !== project || last.style !== style) {
+      last = { project, style, names: twelveNames(api) };
+    }
+    return last.names;
+  };
 }
 
 function pitchWords(api: PluginApi, semitones: number): string {
@@ -39,32 +53,22 @@ function pitchWords(api: PluginApi, semitones: number): string {
   return pitchToTextInStyle(pitch, api.settings.read(PITCH_NAMES_SETTING));
 }
 
-// A tool view can't hear messages itself, so music hears each project change and tells the open tools.
-function listenToProjectChanges(api: PluginApi): MusicKeyService['listenToKeyChanges'] {
-  const redraws = new Set<() => void>();
-  api.messages.on('program.changed', () => {
-    redraws.forEach((redraw) => {
-      redraw();
-    });
-  });
-  return (redraw) => {
-    redraws.add(redraw);
-    return () => redraws.delete(redraw);
-  };
-}
-
 /** Makes the `music.key` service, which names the notes of the project's key for a tool's rows. */
 export function makeKeyService(api: PluginApi): MusicKeyService {
   return {
     scaleNotes(count) {
       // A tool hears solfège as fixed do (`music.pitches`), so the notes are named in fixed do to sound in the key.
-      const tuning = { ...defaultTuning(api.settings), isMovableDo: false };
+      const tuning = { ...defaultTuning(settingsOfApi(api)), isMovableDo: false };
       return Array.from({ length: count }, (_unused, degree) =>
         pitchFromSemitone(C4_SEMITONE + semitoneOfDegree(degree, tuning.scale), 'solfege', tuning),
       );
     },
     spellPitch(semitones, key) {
-      return pitchFromSemitone(semitones, 'solfege', tuningInKey(defaultTuning(api.settings), key));
+      return pitchFromSemitone(
+        semitones,
+        'solfege',
+        tuningInKey(defaultTuning(settingsOfApi(api)), key),
+      );
     },
     spellInProjectKey(semitones) {
       return letterInProjectKey(api, semitones);
@@ -72,7 +76,8 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
     pitchWordsInProjectKey(semitones) {
       return pitchWords(api, semitones);
     },
-    listenToKeyChanges: listenToProjectChanges(api),
-    spellingNow: () => spellingNow(api),
+    // The key and mode are project settings, so any project change can change them.
+    listenToKeyChanges: (redraw) => api.messages.on('program.changed', redraw),
+    spellingNow: makeSpellingNow(api),
   };
 }

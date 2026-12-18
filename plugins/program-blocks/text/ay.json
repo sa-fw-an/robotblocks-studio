@@ -1,0 +1,59 @@
+{
+  "title": "Programa",
+  "description": "Programa sarnaqkasin yaqha bloquenak luririnaka, mayachirinaka, lurayirinaka, kuyuchirinaka ukat apsurinaka bloquenaka.",
+  "palettes": {
+    "program": "Programa"
+  },
+  "errors": {
+    "noBlock": "Janiw '{block}' id ukani bloquex utjkiti.",
+    "unknownBlock": "Bloque luraña ukax janiw '{name}' uñt'kiti. note, tempo, silence, start, jan ukax mä bloquen taqpach sutip apnaqam, turtle.forward ukham.",
+    "notLoose": "'{block}' bloquex pachpa tamapan alaxapankañapawa.",
+    "insideItself": "Mä tamax janiw pachpa manqhar mayachaskaspati.",
+    "placeTaken": "'{block}' bloquex ukan mä bloqueniwa.",
+    "pluggedBlock": "'{block}' bloquex mä chiqar mayachatawa, ukatwa sapakix janiw apsuskaspati."
+  },
+  "make-block": {
+    "label": "bloque luraña",
+    "slots": {
+      "name": "suti",
+      "inputs": "mantawi"
+    },
+    "help": "Mä machaq bloque luri ukat id ukap kutt'ayi. note mä tonompi, mä octavampi, mä kunka chanimpi yant'am, sol, 4, 4 ukham."
+  },
+  "connect-block": {
+    "label": "bloquenak mayachaña",
+    "slots": {
+      "parent": "awki",
+      "place": "chiqa",
+      "child": "wawa"
+    },
+    "options": {
+      "next": "aynachana",
+      "do": "manqhana"
+    },
+    "help": "Wawan id ukani tama awki bloque aynachapar jan ukax manqhapar warkt'i."
+  },
+  "run-block": {
+    "label": "bloque sarantayaña",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Aka id ukani bloque lurayi, ukat aynachapankir bloquenaka. Mä qalltaña bloquex pachpa tamap qalltayi."
+  },
+  "move-block": {
+    "label": "bloque apanaqaña",
+    "slots": {
+      "block": "bloque",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Aka id ukani tama irnaqañ chiqan x ukat y ukaruw kuyuchi."
+  },
+  "delete-block": {
+    "label": "bloque apsuña",
+    "slots": {
+      "block": "bloque"
+    },
+    "help": "Aka id ukani bloque apsu, ukat aynachapankir manqhapankir taqi bloquenaka."
+  }
+}

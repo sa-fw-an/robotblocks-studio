@@ -1,5 +1,12 @@
 {
   "title": "التصدير إلى MusicXML",
   "description": "يحفظ الموسيقى التي يعزفها المشروع بصيغة MusicXML، التي تفتحها برامج التدوين مثل MuseScore كنوتة موسيقية.",
-  "label": "نوتة MusicXML الموسيقية"
+  "label": "نوتة MusicXML الموسيقية",
+  "save-musicxml": {
+    "label": "احفظ بصيغة MusicXML",
+    "slots": {
+      "file": "ملف"
+    },
+    "help": "يحفظ الموسيقى التي عزفها هذا التشغيل حتى الآن في ملف MusicXML."
+  }
 }

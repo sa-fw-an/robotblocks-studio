@@ -59,7 +59,7 @@ test('a file no reader reads says so, and lists no parts', async () => {
 
   await chooseFile('song.txt', 'song');
 
-  expect(record.announced).toEqual(["Import Music can't read that kind of file."]);
+  expect(record.announced).toEqual(["Import music can't read that kind of file."]);
   expect(screen.queryByRole('table')).toBeNull();
 });
 
@@ -85,12 +85,13 @@ test('a file of several tunes lets you choose the tune, and lists its parts', as
   await showImport({ tunes: TWO_TUNES });
   await chooseFile('tunes.fake', 'tunes');
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Tune' }), { target: { value: '1' } });
-
+  fireEvent.click(screen.getByRole('button', { name: /^Tune/ }));
   expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
     'Jig',
     'Tune 2',
   ]);
+  fireEvent.click(screen.getByRole('option', { name: 'Tune 2' }));
+
   expect(rowNames()[1]).toBe('Flutesound.violin38');
 });
 
@@ -123,4 +124,21 @@ test('with no part chosen, Add to project is off', async () => {
   fireEvent.click(screen.getByRole('checkbox', { name: 'Part 2' }));
 
   expect(screen.getByRole('button', { name: 'Add to project' })).toHaveProperty('disabled', true);
+});
+
+test('a music file dropped on the drop target lists its parts', async () => {
+  await showImport({ song: SONG });
+  const file = new File(['song'], 'song.fake');
+
+  fireEvent.drop(screen.getByRole('button', { name: /Drop a music file here/ }), {
+    dataTransfer: { files: [file] },
+  });
+
+  expect(await screen.findByRole('checkbox', { name: 'Tune' })).toBeTruthy();
+});
+
+test('Add to project is the main action and comes first in the bar', async () => {
+  await showImport({ song: SONG });
+
+  expect(screen.getAllByRole('button')[0]?.textContent).toBe('Add to project');
 });

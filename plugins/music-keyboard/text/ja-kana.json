@@ -1,0 +1,59 @@
+{
+  "title": "キーボード",
+  "description": "ピアノの けんばん、コンピューターの キー、または MIDI キーボードで おんぷを ならして、おんぷ ブロックに ろくおん します。",
+  "music-keyboard": {
+    "label": "キーボード",
+    "help": "クリックすると キーボードが ひらきます：おんぷを ならして、おんぷ ブロックに ろくおん します。"
+  },
+  "play": "じっこう",
+  "stop": "ていし",
+  "clear": "しょうきょ",
+  "makeBlocks": "ブロックを つくる",
+  "octaveDown": "オクターヴ さげる",
+  "octaveUp": "オクターヴ あげる",
+  "tempo": "テンポ（1ぷんかんの はくの かず）",
+  "keys": "ピアノの けんばん",
+  "otherKeys": "ヘルツと ドラムの キー",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "ろくおん した おんぷ",
+  "rest": "きゅうふ",
+  "noteLength": "おんぷ {number} の ながさ",
+  "split": "わける",
+  "splitNote": "おんぷ {number} を 2つに わける",
+  "delete": "けす",
+  "deleteNote": "おんぷ {number} を けす",
+  "hint": "けんばんを ひくと おんぷが ろくおん されます。コンピューターの キー A から ; と W から P でも ひけます。",
+  "midi": {
+    "ready": "MIDI を つなぐ",
+    "connected": "MIDI が つながりました",
+    "unavailable": "MIDI キーボードが みつかりません"
+  },
+  "steps": {
+    "makeNotes": "おんぷ ブロックを つくる"
+  },
+  "toolDescription": "おんぷを ならして ブロックに しよう",
+  "more": "ほかの そうさ",
+  "octave": "オクターヴ {octave}",
+  "playing": "ろくおん した おんぷを さいせい ちゅう",
+  "oneNote": "ろくおん した おんぷ：1こ",
+  "notes": "ろくおん した おんぷ：{count}こ",
+  "made": "おんぷの ブロックを つくりました。１つもどすと もとに もどります。",
+  "metronome": "メトロノーム",
+  "countIn": "ろくおん かいしまで {count}",
+  "add": "ついか",
+  "addNoteAfter": "おんぷ {number} の コピーを その あとに ついか",
+  "addKey": {
+    "title": "キーを ついか",
+    "kind": "キーの しゅるい",
+    "kinds": {
+      "pitch": "おとの たかさ",
+      "hertz": "ヘルツ",
+      "drum": "ドラム"
+    },
+    "pitch": "おとの たかさ",
+    "octave": "オクターヴ",
+    "hertz": "ヘルツ",
+    "drum": "ドラム",
+    "add": "この キーを ついか"
+  }
+}

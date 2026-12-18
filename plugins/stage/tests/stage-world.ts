@@ -1,6 +1,6 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import type { PlainValue } from '@rbs/plugin-api';
+import type { PlainValue, RunState } from '@rbs/plugin-api';
 import contents from '../main';
 import info from '../plugin';
 import { findStage } from '../stage-booking';
@@ -10,6 +10,9 @@ const LIVE_RUN = { isHeadless: false };
 
 /** One `api.time.bookVisual` call: the run time and the change to show then. */
 type Booking = { at: number; show: () => void };
+
+/** The run as the stage sees it: whether a program runs, and how often Stop was pressed. */
+type FakeRun = { status: RunState; stops: number };
 
 /** A headless render the test can switch on: while it is on, the stage records into `recorded`. */
 type FakeRender = {
@@ -21,12 +24,21 @@ function makeBase(
   settings: Record<string, PlainValue>,
   bookings: Booking[],
   render: FakeRender,
+  run: FakeRun,
 ): BaseParts {
   const standIns = makeBaseStandIns();
   return {
     ...standIns,
+    tools: {
+      ...standIns.tools,
+      stop: () => {
+        run.stops += 1;
+        run.status = 'stopped';
+      },
+    },
     engine: {
       ...standIns.engine,
+      status: () => run.status,
       isRendering: () => render.isOn,
       record: (name, runTime, data) => render.recorded.push({ name, runTime, data }),
     },
@@ -44,23 +56,29 @@ function makeBase(
   };
 }
 
-/** Starts the stage plugin alone, with a fake clock that records every booking instead of showing it. */
-export async function startStageWorld(settings: Record<string, PlainValue> = {}) {
-  const bookings: Booking[] = [];
-  const render: FakeRender = { isOn: false, recorded: [] };
-  const kernel = await startPlugins({
+function startStageAlone(base: BaseParts) {
+  return startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
-    base: makeBase(settings, bookings, render),
+    base,
     reportError: (error) => {
       throw error;
     },
   });
+}
+
+/** Starts the stage plugin alone, with a fake clock that records every booking instead of showing it. */
+export async function startStageWorld(settings: Record<string, PlainValue> = {}) {
+  const bookings: Booking[] = [];
+  const render: FakeRender = { isOn: false, recorded: [] };
+  const run: FakeRun = { status: 'stopped', stops: 0 };
+  const kernel = await startStageAlone(makeBase(settings, bookings, render, run));
   const api = kernel.apiFor(info.name);
   return {
     api,
     bookings,
     render,
+    run,
     stage: findStage(api),
     service: api.services.get<StageBlocksService>('stage'),
     // Shows every booking made so far, as the engine does once they are due.

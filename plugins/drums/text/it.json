@@ -1,57 +1,92 @@
 {
+  "title": "Batteria",
+  "description": "Batteria ed effetti sonori che suonano a tempo con le note.",
   "palettes": {
     "drum": "Batteria"
   },
+  "templates": {
+    "set-drum": "imposta tamburo",
+    "note-drum": "nota con tamburo",
+    "map-pitch-to-drum": "associa altezza a tamburo"
+  },
+  "errors": {
+    "unknownDrum": "Non c'è nessun tamburo, effetto sonoro o rumore chiamato '{name}'."
+  },
+  "picker": {
+    "drums": "Tamburi",
+    "bells": "Campane",
+    "effects": "Effetti sonori",
+    "animals": "Animali",
+    "families": "Tipo di suono",
+    "sounds": "Suono"
+  },
   "sounds": {
+    "kick": "cassa",
+    "heavy-kick": "cassa potente",
     "snare": "rullante",
-    "tom": "vuoto vuoto",
-    "floor-tom": "timpano",
+    "hard-snare": "rullante forte",
+    "soft-snare": "rullante leggero",
+    "snare-roll": "rullo di rullante",
+    "tom": "tom tom",
+    "high-tom": "tom acuto",
+    "mid-tom": "tom medio",
+    "low-tom": "tom grave",
+    "floor-tom": "tom da terra",
+    "bass-drum": "grancassa",
     "cup-drum": "tamburo a tazza",
     "darbuka-drum": "tamburo darbuka",
     "taiko": "taiko",
-    "hi-hat": "ciao cappello",
-    "ride-bell": "cavalcare il campanello",
-    "cow-bell": "campanaccio di mucca",
-    "triangle-bell": "campana triangolare",
+    "hi-hat": "charleston",
+    "closed-hi-hat": "charleston chiuso",
+    "open-hi-hat": "charleston aperto",
+    "pedal-hi-hat": "charleston a pedale",
+    "ride-bell": "campana del ride",
+    "cow-bell": "campanaccio",
+    "high-cow-bell": "campanaccio acuto",
+    "triangle-bell": "triangolo",
     "finger-cymbals": "piatti da dito",
     "chime": "carillon",
     "gong": "gong",
     "clang": "clangore",
-    "crash": "incidente",
+    "crash": "piatto crash",
     "bottle": "bottiglia",
-    "clap": "applaudire",
+    "clap": "battito di mani",
     "slap": "schiaffo",
     "splash": "spruzzo",
     "bubbles": "bolle",
     "raindrop": "goccia di pioggia",
     "cat": "gatto",
-    "cricket": "cricket",
+    "cricket": "grillo",
     "dog": "cane",
     "duck": "anatra"
   },
   "play-drum": {
-    "label": "batteria",
+    "label": "tamburo",
     "slots": {
-      "drum": "batteria"
-    }
+      "drum": "tamburo"
+    },
+    "help": "Suona un tamburo. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4."
   },
   "set-drum": {
-    "label": "impostare il tamburo",
+    "label": "imposta tamburo",
     "slots": {
-      "drum": "batteria"
-    }
+      "drum": "tamburo"
+    },
+    "help": "Ogni altezza dentro suona invece questo tamburo, con lo stesso ritmo."
   },
   "play-effect": {
     "label": "effetto sonoro",
     "slots": {
       "effect": "effetto"
-    }
+    },
+    "help": "Suona un effetto sonoro. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4."
   },
   "play-noise": {
     "label": "rumore",
     "slots": {
       "noise": "rumore"
     },
+    "help": "Suona rumore bianco, rosa o marrone. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4.",
     "options": {
       "white-noise": "rumore bianco",
       "pink-noise": "rumore rosa",
@@ -59,10 +94,25 @@
     }
   },
   "set-drum-volume": {
-    "label": "impostare il volume del tamburo",
+    "label": "imposta volume del tamburo",
     "slots": {
-      "drum": "batteria",
+      "drum": "tamburo",
       "volume": "volume"
-    }
+    },
+    "help": "Da qui in poi, questo tamburo suona a questo volume: 0 è silenzio, 100 è il più forte. Gli altri tamburi tengono il volume della nota."
+  },
+  "fixed-drum": {
+    "label": "tamburo",
+    "slots": {
+      "value": "tamburo"
+    },
+    "help": "Un tamburo o un suono, come la cassa."
+  },
+  "map-pitch-to-drum": {
+    "label": "associa altezza a tamburo",
+    "slots": {
+      "drum": "tamburo"
+    },
+    "help": "Da qui in poi, ogni altezza dentro suona invece questo tamburo, ovunque arrivi, finché la pila non finisce."
   }
 }

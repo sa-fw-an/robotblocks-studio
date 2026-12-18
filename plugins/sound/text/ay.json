@@ -1,0 +1,60 @@
+{
+  "title": "Sonido",
+  "description": "Instrumento sintetizadoranaka, chiqpach pachanakan waqayata, programamp chika pachapar.",
+  "hint": "Sonido",
+  "hints": {
+    "loading": "Sonidonak apkataski…",
+    "tapToTurnOn": "Sonido qhantayañatakix t'ast'am",
+    "pausedByDevice": "Sonidox sayt'ayatawa. Wasitat qhantayañatakix t'ast'am."
+  },
+  "picker": {
+    "label": "Instrumento",
+    "families": "Instrumento kasta",
+    "instruments": "Instrumento"
+  },
+  "families": {
+    "keys": "teclanaka",
+    "bowed": "arcompi waqayat ch'akhanaka",
+    "plucked": "ch'ullt'at ch'akhanaka",
+    "wind": "phusaña",
+    "percussion": "t'axllinaka",
+    "electronic": "electrónico",
+    "more": "juk'ampi"
+  },
+  "instruments": {
+    "electronic-synth": "electrónico sintetizador",
+    "piano": "piano",
+    "harmonium": "armonio",
+    "celeste": "celesta",
+    "violin": "violin",
+    "viola": "viola",
+    "cello": "violonchelo",
+    "double-bass": "contrabajo",
+    "guitar": "guitarra",
+    "acoustic-guitar": "acústica guitarra",
+    "electric-guitar": "eléctrica guitarra",
+    "bass": "bajo",
+    "banjo": "banjo",
+    "mandolin": "mandolina",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcémele",
+    "flute": "flauta",
+    "clarinet": "clarinete",
+    "saxophone": "saxofón",
+    "oboe": "oboe",
+    "bassoon": "fagot",
+    "trumpet": "trompeta",
+    "trombone": "trombón",
+    "tuba": "tuba",
+    "xylophone": "xilófono",
+    "vibraphone": "vibráfono",
+    "sine": "seno",
+    "square": "tawa k'uchu",
+    "triangle": "kimsa k'uchu",
+    "sawtooth": "serrucho",
+    "am": "AM sintetizador",
+    "fm": "FM sintetizador",
+    "duo": "duo sintetizador"
+  }
+}

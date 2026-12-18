@@ -19,6 +19,17 @@
   "hint": "Pulsa un pulso para hacerlo fuerte o débil. Los pulsos fuertes suenan más agudos.",
   "strongBeats": "Pulsos fuertes",
   "beat": "Pulso {number}",
+  "toolLine": "Elige los pulsos de cada compás",
+  "commonBeatValues": "Valores de pulso comunes",
+  "strong": "fuerte",
+  "weak": "débil",
+  "status": {
+    "strong": "{sign}: pulsos fuertes {beats}",
+    "noStrong": "{sign}: sin pulsos fuertes",
+    "made": "Bloques de compás creados. Deshacer los quita."
+  },
+  "more": "Más acciones",
+  "reset": "Volver al compás del bloque de la herramienta",
   "steps": {
     "makeMeter": "Crear bloques de compás"
   }

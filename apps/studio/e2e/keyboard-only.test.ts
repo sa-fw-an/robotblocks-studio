@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { choosePaletteWithKeys, openApp, paletteBlock, politeWords, workspace } from './app-page';
+import { openApp } from './app-page';
+import { workspace } from './workspace-page';
+import { choosePaletteWithKeys, paletteBlock } from './palette-page';
+import { politeWords } from './notification-page';
 import {
   countDrawnPixels,
   readRecording,

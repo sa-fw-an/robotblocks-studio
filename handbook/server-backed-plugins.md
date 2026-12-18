@@ -6,7 +6,7 @@ The app must always work without a server. A plugin that needs one switches off 
 
 ## Run the server on your computer
 
-The server lives in `server/`. It is plain Node, with no libraries.
+The server lives in `server/`. It is Node with Express, and may use only the few libraries its [README](../server/README.md) names.
 
 ```sh
 cp server/.env.example server/.env   # once; fill in what you need
@@ -36,6 +36,14 @@ The **server address** comes from, in this order:
 
 A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`. Only an `http://` or `https://` address counts; one with a query (`?`) or a hash (`#`) is skipped.
 
+## The connection
+
+The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › General shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
+
+- A changed address closes the old connection and opens a new one by itself, half a second after the typing stops.
+- With no word from the server for a minute, or when it goes away, the connection is lost. The app tries again after 2 seconds, then waits twice as long after each failed try, up to 15 seconds.
+- A plugin reads it with `api.server.connection()` and hears each change with `api.server.watchConnection(listener)`. Most plugins use `server-check` instead, below.
+
 The built app's security rules (its Content Security Policy, in `apps/studio/checks/page-security.ts`) let it call only:
 
 - any `https://` address,
@@ -46,7 +54,7 @@ So a plain `http://` address on another computer, typed in Settings, is blocked 
 
 ## Switch off when there is no server
 
-Don't ask the server yourself. The `server-check` plugin asks it, with a short wait, keeps a good answer for a minute, and tells you why a feature is off.
+Don't ask the server yourself. The `server-check` plugin reads the connection, and tells you why a feature is off.
 
 1. Add it to `needs` in `plugin.ts`:
 
@@ -69,16 +77,13 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
      showMessage(serverCheck.whyOff(check.reason));
      return;
    }
-   await fetch(`${check.address}/projects`, {
-     method: 'POST',
-     headers: { 'content-type': 'application/json' },
-     body: JSON.stringify(project),
-   });
+   const answer = await serverCheck.call('/projects', { body: project, waitMs: 30_000 });
+   if (!answer.isOk) showMessage(wordsForError(answer.error));
    ```
 
-   Every call but a `GET` must send JSON, like this, or the server refuses it (403). The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
+   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
-   A real one: the `planet` plugin checks `planet` as its window opens, and says why when it is off (`plugins/planet/tools/use-server-feature.ts`).
+   A real one: the `planet` plugin checks `planet` for its toolbar button (`plugins/planet/watch-planet.ts`).
 
 `whyOff` gives words in the app's language for each reason:
 
@@ -88,7 +93,28 @@ Don't ask the server yourself. The `server-check` plugin asks it, with a short w
 | `noAnswer` | The server does not answer in time, or its answer is broken. |
 | `featureOff` | The server answers, but this server feature is not set up. |
 
-A failed check is not kept, so once the person starts the server or fixes the address, the next check finds it.
+`checkFeature` answers at once from the open connection. Only while the connection is still opening, or lost, does it ask the server once at `GET /health`, so a call made at that moment still gets a fresh answer.
+
+## Show a toolbar button only when the server has your feature
+
+A toolbar piece with `act` may give `watchButton`. The base calls it once, with your plugin's `api` and a `show` function, and draws the button the way each `show` says:
+
+| State | The button |
+|---|---|
+| `{ kind: 'ready' }` | Drawn as usual. It can move into More when the toolbar is narrow. |
+| `{ kind: 'greyed', why }` | Greyed. It stays in the tab order, and its tip and screen reader description say `why`. Pressing it does nothing. |
+| `{ kind: 'hidden' }` | Not drawn. |
+
+`watchButton` gives back a function that stops watching; the base calls it when the toolbar goes. Use `watchFeature`: it calls you each time the connection opens, is lost or the address changes, and asks the server nothing, so no timer is needed:
+
+```ts
+watchButton(api, show) {
+  const serverCheck = api.services.get<ServerCheckService>('server-check');
+  return serverCheck.watchFeature('share', (found) => {
+    show(found.isOn ? { kind: 'ready' } : { kind: 'greyed', why: serverCheck.whyOff(found.reason) });
+  });
+},
+```
 
 ## Don't
 

@@ -20,6 +20,9 @@ export default definePlugin({
     {
       name: 'slider',
       title: 'pitch-slider.title',
+      description: 'pitch-slider.toolDescription',
+      group: 'tools.pitch',
+      color: 'music.pitch',
       icon: 'slider',
       view: SliderView,
       minWidth: 320,

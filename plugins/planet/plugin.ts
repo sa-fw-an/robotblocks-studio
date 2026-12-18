@@ -3,10 +3,12 @@ import type { PluginInfo } from '@rbs/plugin-api';
 export default {
   name: 'planet',
   version: 1,
-  api: 1,
+  api: 2,
   title: 'planet.title',
   description: 'planet.description',
   icon: 'globe',
   needs: ['server-check'],
-  optionalNeeds: ['stage'],
+  optionalNeeds: ['stage', 'save-points'],
+  serverFeature: 'planet',
+  group: 'tools',
 } satisfies PluginInfo;

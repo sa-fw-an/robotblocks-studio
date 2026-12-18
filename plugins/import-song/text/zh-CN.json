@@ -1,1 +1,34 @@
-{}
+{
+  "title": "导入音乐",
+  "description": "把音乐文件（比如 MIDI、ABC 或 MusicXML 文件）变成演奏同样音乐的积木。",
+  "import-music": {
+    "label": "导入音乐",
+    "help": "点击打开“导入音乐”。选择一个音乐文件：它的每个声部都会变成一个“开始”积木组，所有声部一起演奏。"
+  },
+  "chooseFile": "选择音乐文件",
+  "addParts": "添加到项目",
+  "noFile": "选择一个音乐文件（{types}）。歌曲的每个声部都会变成单独的“开始”积木组，所有声部一起演奏。",
+  "fileRead": "文件已读取。选择要添加的声部。",
+  "added": "声部已添加为“开始”积木组。撤销一次就能全部还原。",
+  "unknownType": "“导入音乐”读不了这种文件。",
+  "notReadable": "这个文件读不了。",
+  "noNotes": "这首歌没有音符。",
+  "manyBlocks": "选中的声部会变成 {count} 个积木，超过了 {limit} 个。这么大的项目可能会很慢，你可以少添加几个声部。",
+  "howItReads": "MIDI 音符会移到最近的 1/16 音符或三连音上。每个音符的强弱、倚音和其他装饰音都会被省略。",
+  "tune": "曲子",
+  "tuneNumber": "第 {number} 首曲子",
+  "parts": "声部列表",
+  "add": "添加",
+  "part": "声部",
+  "instrument": "乐器",
+  "notes": "音符",
+  "blocks": "积木",
+  "drums": "鼓",
+  "partNumber": "第 {number} 声部",
+  "steps": {
+    "import": "导入音乐文件"
+  },
+  "toolLine": "把 MIDI、ABC 或 MusicXML 文件变成积木",
+  "dropHere": "把音乐文件拖到这里",
+  "dropTypes": "{types}，或者点一下来选择"
+}

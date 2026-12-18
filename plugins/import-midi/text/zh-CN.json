@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI 文件",
+  "description": "让“导入音乐”能读取 MIDI 文件（.mid 和 .midi）。",
+  "notMidi": "这个文件不是 MIDI 文件。",
+  "broken": "这个 MIDI 文件坏了或者不完整，所以读不了。",
+  "smpteTime": "这个 MIDI 文件按电影帧计时，不是按拍子，所以不能当作音乐读取。",
+  "severalSongs": "这个 MIDI 文件里一首接一首放了好几首歌，不能导入。"
+}

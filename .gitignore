@@ -18,6 +18,7 @@ docs/
 # The local server keeps its secrets and files here.
 server/.env
 server/data/
+server/*.pem
 
 # Build-time values for this computer only, like the server's address.
 apps/studio/.env.local

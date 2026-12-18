@@ -1,7 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, openFile, pickPreset, workspace, workspaceBlocks } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { openFile } from './open-project-page';
+import { workspace, workspaceBlocks } from './workspace-page';
+import { dropdown } from './dropdown-page';
+import { acceptTurnOnPlugins } from './settings-page';
 
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
@@ -9,7 +13,7 @@ const HOLD_MILLISECONDS = 300;
 // The narrowest window that still shows tool windows rather than phone sheets squeezes each note's controls.
 const NARROW_WINDOW = { width: 700, height: 800 };
 
-// Opens a project whose Music Keyboard block holds do to sol 4, then clicks the block to open the tool.
+// Opens a project whose Music keyboard block holds do to sol 4, then clicks the block to open the tool.
 async function openKeyboardBlock(page: Page): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Music');
@@ -18,12 +22,11 @@ async function openKeyboardBlock(page: Page): Promise<Locator> {
     mimeType: 'application/json',
     buffer: await readFile(KEYBOARD_DO_TO_SOL),
   });
-  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
-  await offer.getByRole('button', { name: 'Turn on' }).click();
+  await acceptTurnOnPlugins(page);
   const keyboardBlock = workspace(page).locator('[data-block="k1"]');
   await expect(keyboardBlock).toHaveAttribute('aria-label', /^music keyboard/);
   await keyboardBlock.click({ position: { x: 30, y: 12 } });
-  return page.getByRole('dialog', { name: 'Music Keyboard' });
+  return page.getByRole('dialog', { name: 'Music keyboard' });
 }
 
 async function holdKeys(page: Page, tool: Locator, names: readonly string[]): Promise<void> {
@@ -35,7 +38,7 @@ async function holdKeys(page: Page, tool: Locator, names: readonly string[]): Pr
   }
 }
 
-test('a Music Keyboard block holding do to sol opens a keyboard of just those keys, and Make blocks writes the edited notes', async ({
+test('a Music keyboard block holding do to sol opens a keyboard of just those keys, and Make blocks writes the edited notes', async ({
   page,
 }) => {
   const tool = await openKeyboardBlock(page);
@@ -67,9 +70,25 @@ test("each recorded note's length picker ends before its Split button begins, ev
   const tool = await openKeyboardBlock(page);
   await holdKeys(page, tool, ['do 4']);
 
-  const picker = await tool.getByRole('combobox', { name: 'Length of note 1' }).boundingBox();
+  const picker = await dropdown(tool, 'Length of note 1').boundingBox();
   const split = await tool.getByRole('button', { name: 'Split note 1 in two' }).boundingBox();
   expect(picker).not.toBeNull();
   expect(split).not.toBeNull();
   expect((picker?.x ?? 0) + (picker?.width ?? 0)).toBeLessThanOrEqual(split?.x ?? 0);
+});
+
+test('the Metronome counts in on the status line, and Clear in the more menu empties the recorded notes', async ({
+  page,
+}) => {
+  const tool = await openKeyboardBlock(page);
+  await tool.getByRole('button', { name: 'Metronome' }).click();
+  await expect(tool.getByRole('status')).toContainText('Recording starts in');
+
+  await holdKeys(page, tool, ['do 4']);
+  const notes = tool.getByRole('list', { name: 'Recorded notes' }).getByRole('listitem');
+  await expect(notes).not.toHaveCount(0);
+  await tool.getByRole('button', { name: 'More actions' }).click();
+  await tool.getByRole('menuitem', { name: 'Clear' }).click();
+
+  await expect(notes).toHaveCount(0);
 });

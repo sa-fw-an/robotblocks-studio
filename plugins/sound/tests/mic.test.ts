@@ -69,7 +69,7 @@ async function openedMic(options: { level?: number; loudBin?: number }, engine =
 test('a closed microphone reads silence', () => {
   const mic = makeMicService(makeFakeDevices().devices, LIVE);
 
-  expect(mic.read()).toEqual({ loudness: 0, hz: 0, sureness: 0 });
+  expect(mic.read()).toEqual({ loudness: 0, hz: 0 });
 });
 
 test('loudness is the wave’s root mean square times 100', async () => {
@@ -84,7 +84,6 @@ test('the pitch heard is the loudest frequency', async () => {
   const reading = mic.read();
 
   expect(reading.hz).toBeCloseTo((19 * SAMPLE_RATE) / SAMPLE_COUNT);
-  expect(reading.sureness).toBeGreaterThan(0.99);
 });
 
 test('a refused microphone opens as false and keeps reading silence', async () => {
@@ -130,7 +129,7 @@ test('a microphone that arrives after close is let go at once', async () => {
 test('an open microphone reads silence in a headless render, and the device is never read', async () => {
   const { mic, events } = await openedMic({ level: 0.5 }, { isRendering: () => true });
 
-  expect(mic.read()).toEqual({ loudness: 0, hz: 0, sureness: 0 });
+  expect(mic.read()).toEqual({ loudness: 0, hz: 0 });
   expect(events).toEqual(['asked']);
 });
 

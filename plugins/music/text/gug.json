@@ -1,24 +1,111 @@
 {
   "title": "Mba'epu",
+  "description": "Nota, pytu’u, pu, tempo, ta’ãha, clave, tembiporu ha pu hatã.",
+  "staffs": "Pentagrama-kuéra",
   "palettes": {
-    "rhythm": "Rítmo",
+    "rhythm": "Ritmo",
     "meter": "Ta’ãha",
-    "intervals": "Intervalos",
-    "ornament": "Adorno rehegua",
-    "volume": "Tuichakue"
+    "pitch": "Pu",
+    "intervals": "Intervalo",
+    "tone": "Pu reko",
+    "ornament": "Adorno",
+    "volume": "Pu hatã"
+  },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "nota",
+    "rest": "pytu’u",
+    "note-g4": "nota G4 ndive",
+    "note-hertz": "nota 392 hertz ndive",
+    "note-pitch-number": "nota pu papaha 7 ndive",
+    "note-step": "nota peteĩ grado yvate gotyo",
+    "note-nth-modal-pitch": "nota pu modal n ndive",
+    "note-scale-degree": "nota escala grado 5 ndive",
+    "note-seconds": "nota aravo’ivoi-pe",
+    "whole-note": "nota entera",
+    "half-note": "nota mbyte",
+    "quarter-note": "nota irundyha",
+    "eighth-note": "nota poapyha",
+    "sixteenth-note": "nota 1/16",
+    "thirty-second-note": "nota 1/32",
+    "sixty-fourth-note": "nota 1/64",
+    "tuplet": "tuplet",
+    "quintuplet": "quintillo",
+    "septuplet": "septillo",
+    "pitch-g4": "pu G4",
+    "accidental": "accidente",
+    "flat": "bemol",
+    "sharp": "sostenido",
+    "pitch-as": "pu moambueha",
+    "midi": "MIDI",
+    "octave": "octava",
+    "unison": "unísono",
+    "second": "mokõiha",
+    "third": "mbohapyha",
+    "fourth": "irundyha",
+    "fifth": "poha",
+    "sixth": "poteĩha",
+    "seventh": "pokõiha",
+    "down-third": "mbohapyha guýpe",
+    "down-sixth": "poteĩha guýpe",
+    "define-mode": "emohenda kokatu"
+  },
+  "errors": {
+    "notNoteValue": "Nota repy oikotevẽ papapy, ha’eháicha 1/4, ha katu ou '{value}'.",
+    "noteValueNotPositive": "Nota pukukue tuichavéta 0-gui.",
+    "swingTooLong": "Swing pukukue michĩvéta nota repy ombo swing-vagui, ani hag̃ua mokõiha nota opyta pukukue’ỹre.",
+    "notPitch": "'{value}' ndaha’éi peteĩ pu. Eñeha’ã peteĩ téra ha peteĩ octava ndive, ha’eháicha sol 4 térã G4.",
+    "notInstrument": "'{value}' ndaha’éi peteĩ tembiporu.",
+    "noAction": "Ndaipóri apopy hérava '{name}'.",
+    "notTemperament": "'{value}' ndaha’éi temperamento ko bloque ikatúva oipuru. Peteĩ mboavarekoha oikotevẽ ratio, ha’eháicha 1/1 9/8 5/4, temperamento mboavarekoha ñemboheko-pe.",
+    "notChoice": "'{value}' ndaha’éi ko bloque poravopyrã.",
+    "needsStage": "Ko bloque oikotevẽ Ñehechaukaha plugin. Emyendy Ñemboheko-pe."
   },
   "settings": {
     "tempo": {
-      "label": "Tempo"
+      "label": "Tempo",
+      "help": "Púrahéi ojehendu peteĩ aravo'ípe mbovy nota irundyha, peteĩ bloque omoĩ peve ambue tempo."
     },
     "meter": {
-      "label": "Ta’ãha"
+      "label": "Ta’ãha",
+      "help": "Mbovy tytýi ojapo peteĩ compás, ha mba’e nota oguereko peteĩ tytýi.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "Clave"
+      "label": "Clave",
+      "help": "Clave umi purahéi oñepyrũhápe.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "Kokatu",
+      "help": "Escala umi purahéi oñepyrũhápe.",
       "major": "guasuve",
       "minor": "michĩve",
       "dorian": "dorio",
@@ -28,164 +115,274 @@
       "locrian": "locrio",
       "ionian": "jónico",
       "aeolian": "eólico",
-      "harmonic-major": "mayor armónico rehegua",
-      "natural-minor": "menor natural rehegua",
-      "harmonic-minor": "armónico menor rehegua",
-      "melodic-minor": "menor melódico rehegua",
-      "jazz-minor": "jazz menor rehegua",
-      "arabic": "arabica",
+      "harmonic-major": "guasuve armónico",
+      "natural-minor": "michĩve natural",
+      "harmonic-minor": "michĩve armónico",
+      "melodic-minor": "michĩve melódico",
+      "jazz-minor": "jazz michĩve",
+      "arabic": "árabe",
       "byzantine": "bizantino",
-      "enigmatic": "enigmatico",
-      "ethiopian": "etiope",
-      "geez": "geez",
-      "hindu": "hindu",
-      "hungarian": "hungaro",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "ge’ez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
       "maqam": "maqam",
-      "romanian-minor": "menor de edad rumano rehegua",
-      "spanish-gypsy": "gitana español",
+      "romanian-minor": "rumano michĩve",
+      "spanish-gypsy": "gitano españolgua",
       "octatonic": "octatónico",
-      "spanish": "españaygua",
+      "spanish": "españolgua",
       "bebop": "bebop",
       "diminished": "momichĩ",
       "algerian": "argelino",
-      "chromatic": "cromatico",
+      "chromatic": "cromático",
       "minor-blues": "blues michĩvéva",
       "major-blues": "blues tuichavéva",
-      "whole-tone": "tono entero rehegua",
+      "whole-tone": "tono entero",
       "augmented": "mbohetapyre",
       "prometheus": "prometeo",
       "minor-pentatonic": "pentatónico michĩvéva",
       "major-pentatonic": "pentatónico tuichavéva",
+      "alt-pentatonic": "pentatónico ambue",
       "chinese": "chino",
       "egyptian": "egipcio",
       "hirajoshi": "hirajoshi",
-      "in": "pe",
-      "minyo": "omendáva",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "mboavarekoha"
     },
     "instrument": {
-      "label": "Tembiporu"
+      "label": "Tembiporu",
+      "help": "Tembiporu umi nota opu hag̃ua, peteĩ bloque oiporavo peve ambue."
+    },
+    "pitch-names": {
+      "label": "Pu réra",
+      "help": "Ehechauka pu solfeo-pe (do, re, mi), letra-pe (C, D, E) térã India Kuarahyresẽ réra-pe (sa, re, ga).",
+      "solfege": "Solfeo",
+      "letters": "Letra",
+      "east-indian": "India Kuarahyresẽ (sa, re, ga)"
+    },
+    "a4": {
+      "label": "A4 ñemohenda",
+      "help": "Mbovy hertz oguereko A oĩva C mbytegua ári."
     },
     "movable-do": {
-      "label": "Movible Do"
+      "label": "Do ojeréva",
+      "help": "Hendýramo, do ha’e clave nota peteĩha. Oguéramo, do ha’e meme C."
     },
     "temperament": {
-      "label": "Temperamento rehegua",
-      "just": "entonación añónte",
-      "pythagorean": "Pitágoras rehegua",
-      "custom": "mboavarekoha"
+      "label": "Temperamento",
+      "help": "Mba’éichapa oñemohenda pu: temperamento joja, térã ambue sistema afinación rehegua.",
+      "equal": "joja (12 grado)",
+      "just": "entonación justa",
+      "pythagorean": "Pitagórico",
+      "meantone": "mesotónico (1/4 coma, 12 grado)",
+      "equal-5": "joja (5 grado)",
+      "equal-7": "joja (7 grado)",
+      "equal-17": "joja (17 grado)",
+      "equal-19": "joja (19 grado)",
+      "equal-31": "joja (31 grado)",
+      "custom": "mboavarekoha",
+      "meantone-third": "mesotónico (1/3 coma, 19 grado)",
+      "meantone-quarter": "mesotónico (1/4 coma, 21 grado)"
+    },
+    "custom-temperament": {
+      "label": "Temperamento mboavarekoha",
+      "help": "Ratio pu ypy ári peteĩteĩ grado peteĩ octava-pe, oñepyrũva 1/1-gui, ha’eháicha 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Octava mboavarekoha",
+      "help": "Ratio temperamento mboavarekoha ojeporu jeývape, ha’eháicha 2/1 octava-pe g̃uarã térã 3/1. Ambue temperamento ojeporu jey 2/1-pe."
     }
   },
   "pitch-wheel": {
     "label": "Pu",
     "name": "Téra",
+    "accidental": "Sostenido térã bemol",
     "octave": "Octava"
   },
   "note-value-wheel": {
-    "label": "Ñañatendéke valor",
-    "note": "Ohesaho",
-    "triplet": "triplet"
+    "label": "Nota repy",
+    "note": "Nota",
+    "kind": "Kyta reheve térã tresillo",
+    "plain": "soromi",
+    "dotted": "kyta reheve",
+    "triplet": "tresillo"
   },
   "note": {
-    "label": "ohesaho",
+    "label": "nota",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Ombopu oñondive umi pu oĩva ipype, ko nota repy-pe: 1/4 ha’e nota irundyha."
   },
   "rest": {
-    "label": "pytu’u"
+    "label": "pytu’u",
+    "help": "Emoĩ peteĩ nota ryepýpe ekirirĩ hag̃ua upe nota pukukue aja."
+  },
+  "dot": {
+    "label": "kyta",
+    "slots": {
+      "dots": "kyta"
+    },
+    "help": "Ombopuku mbyte jey umi nota oĩva ipype: 1/4 kyta reheve opyta 3/8."
   },
   "tie": {
-    "label": "tie"
+    "label": "ñembojoaju",
+    "help": "Ombojoaju umi nota pu peteĩchagua oĩva ipype peteĩ nota puku-pe."
   },
   "note-value": {
-    "label": "kuatia’ihai repy"
+    "label": "nota repy",
+    "help": "Nota repy ko bloque oĩhápe, ha’eháicha 1/4. Nota okápe, nota ipahaitéva oñembopúva repy."
   },
   "set-tempo": {
+    "label": "emoĩ tempo",
     "slots": {
-      "bpm": "mbopypyre aravo’igui",
-      "beat-value": "golpe valor rehegua"
-    }
+      "bpm": "tytýi aravo’ípe",
+      "beat-value": "tytýi repy"
+    },
+    "help": "Omohenda mba’éichapa pya’e ombopu ko karumbe, nota oúva guive."
   },
   "master-tempo": {
+    "label": "tempo guasu",
     "slots": {
-      "bpm": "mbopypyre aravo’igui",
-      "beat-value": "golpe valor rehegua"
-    }
+      "bpm": "tytýi aravo’ípe",
+      "beat-value": "tytýi repy"
+    },
+    "help": "Omohenda mba’éichapa pya’e ombopu opa karumbe, omohenda’ỹrõ hempo tempo."
   },
   "set-meter": {
+    "label": "emoĩ ta’ãha",
     "slots": {
-      "value": "golpe valor rehegua"
-    }
+      "beats": "tytýi",
+      "value": "tytýi repy"
+    },
+    "help": "Omohenda mbovy tytýi ojapo peteĩ compás, ha mba’e nota oguereko peteĩ tytýi, ha’eháicha 3 tytýi 1/4 rehegua."
   },
   "on-every-beat": {
-    "label": "opa batida rehe ojapo",
+    "label": "opa tytýipe ejapo",
     "slots": {
       "action": "apopy"
-    }
+    },
+    "help": "Omboguata apopy opa tytýi ñepyrũme ko karumbe ombopu aja."
   },
   "on-every-note": {
-    "label": "opa nota ári ojapo",
+    "label": "opa notape ejapo",
     "slots": {
       "action": "apopy"
-    }
+    },
+    "help": "Omboguata apopy opa nota ñepyrũme ko karumbe ombopúva."
   },
   "beat-count": {
-    "label": "conteo de batida rehegua"
+    "label": "tytýi papapy",
+    "help": "Compás tytýi ko karumbe oĩhápe, ha’eháicha 1, 2, 3 térã 4. Tytýi 2 mbytépe ha’e 5/2."
   },
   "notes-played": {
-    "label": "notas ñembosaráipyre",
+    "label": "nota opúva",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Mbovy nota ko repy reheguáva ombopu ko karumbe ko’ág̃a peve."
   },
   "whole-notes-played": {
-    "label": "nota entera oñembopu"
+    "label": "nota entera opúva",
+    "help": "Mbovy nota entera ombopu ko karumbe ko’ág̃a peve."
+  },
+  "note-count": {
+    "label": "nota papaha",
+    "slots": {
+      "action": "apopy"
+    },
+    "help": "Mbovy nota ombopu apopy, ojepapa ombopu’ỹre. Pytu’u avei ojepapa."
+  },
+  "note-values-sum": {
+    "label": "nota repykue ñembyaty",
+    "slots": {
+      "action": "apopy"
+    },
+    "help": "Mboy aja opuku apopy nota, nota entera-pe, ojepapa ombopu’ỹre: nota 1/4 ha nota 1/8 ome’ẽ 3/8."
   },
   "pitch": {
     "label": "pu",
     "slots": {
       "pitch": "pu"
-    }
+    },
+    "help": "Ombojoapy peteĩ pu, ha’eháicha sol 4, nota oĩhápe."
   },
   "pitch-number": {
     "label": "pu papaha",
     "slots": {
       "number": "papaha"
-    }
+    },
+    "help": "Ombojoapy peteĩ pu ipapaha rupive: 0 ha’e C4, 7 ha’e G4, ha peteĩteĩ grado ha’e peteĩ semitono."
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
-    }
+    },
+    "help": "Ombojoapy peteĩ pu hertz-pe, ha’eháicha 440, nota oĩhápe."
+  },
+  "step-pitch": {
+    "label": "grado escalar",
+    "slots": {
+      "steps": "grado"
+    },
+    "help": "Ombojoapy pu oĩva ko’ãichagua grado escala-pe pu ipahaitévagui: 1 sol rire ha’e la."
   },
   "sharp": {
-    "label": "Agudas ♯"
+    "label": "sostenido ♯",
+    "help": "Ojupi peteĩ semitono umi pu oĩva ipype."
   },
   "flat": {
-    "label": "Pe ♭"
+    "label": "bemol ♭",
+    "help": "Oguejy peteĩ semitono umi pu oĩva ipype."
   },
   "current-pitch": {
-    "label": "tono ko’áĝagua"
+    "label": "pu ko’ag̃agua",
+    "help": "Pu ipahaitéva ko karumbe ombopu va’ekue."
   },
   "pitch-as": {
+    "label": "pu ojehechaukáva",
     "slots": {
-      "pitch": "pu"
+      "pitch": "pu",
+      "as": "mba’éicha"
     },
+    "help": "Ome’ẽ peteĩ pu letra-pe, solfeo réra-pe, hertz-pe, pu papaha-pe, térã ambue mba’e pu rehegua, ha’eháicha escala grado térã iyvatekue pentagrama-pe.",
     "options": {
+      "letter": "letra",
+      "solfege": "solfeo",
       "hertz": "hertz",
       "pitch-number": "pu papaha",
-      "alphabet": "alfabeto rehegua",
-      "letter-class": "letra clase rehegua",
-      "pitch-class": "clase de lanzamiento rehegua",
-      "scalar-class": "clase escalar rehegua",
-      "scale-degree": "ojupijupi",
-      "nth-degree": "nha grado rehegua",
-      "staff-y": "personal upépe",
-      "pitch-to-color": "pitch ha color",
-      "pitch-to-shade": "pitch a sombra"
+      "alphabet": "alfabeto",
+      "letter-class": "letra aty",
+      "solfege-syllable": "solfeo ñe’ẽpehẽ",
+      "solfege-class": "solfeo aty",
+      "pitch-class": "pu aty",
+      "scalar-class": "escalar aty",
+      "scale-degree": "escala grado",
+      "nth-degree": "grado papapy",
+      "staff-y": "pentagrama y",
+      "pitch-to-color": "pu sa’ýpe",
+      "pitch-to-shade": "pu ã-pe"
+    }
+  },
+  "random-solfege": {
+    "label": "solfeo oimeraẽva",
+    "slots": {
+      "from": "guive",
+      "to": "peve"
+    },
+    "help": "Ome’ẽ peteĩ solfeo réra ojeiporavóva oimeraẽ, téra peteĩhágui mokõiha peve. Sol guive re peve oho octava oúvape: sol, la, ti, do térã re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
@@ -194,7 +391,26 @@
       "key": "clave",
       "mode": "kokatu"
     },
+    "help": "Omohenda clave ha kokatu, ha’eháicha C guasuve. Grado escalar ha intervalo oipuru.",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "guasuve",
       "minor": "michĩve",
       "dorian": "dorio",
@@ -204,361 +420,704 @@
       "locrian": "locrio",
       "ionian": "jónico",
       "aeolian": "eólico",
-      "harmonic-major": "mayor armónico rehegua",
-      "natural-minor": "menor natural rehegua",
-      "harmonic-minor": "armónico menor rehegua",
-      "melodic-minor": "menor melódico rehegua",
-      "jazz-minor": "jazz menor rehegua",
-      "arabic": "arabica",
+      "harmonic-major": "guasuve armónico",
+      "natural-minor": "michĩve natural",
+      "harmonic-minor": "michĩve armónico",
+      "melodic-minor": "michĩve melódico",
+      "jazz-minor": "jazz michĩve",
+      "arabic": "árabe",
       "byzantine": "bizantino",
-      "enigmatic": "enigmatico",
-      "ethiopian": "etiope",
-      "geez": "geez",
-      "hindu": "hindu",
-      "hungarian": "hungaro",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "ge’ez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
       "maqam": "maqam",
-      "romanian-minor": "menor de edad rumano rehegua",
-      "spanish-gypsy": "gitana español",
+      "romanian-minor": "rumano michĩve",
+      "spanish-gypsy": "gitano españolgua",
       "octatonic": "octatónico",
-      "spanish": "españaygua",
+      "spanish": "españolgua",
       "bebop": "bebop",
       "diminished": "momichĩ",
       "algerian": "argelino",
-      "chromatic": "cromatico",
+      "chromatic": "cromático",
       "minor-blues": "blues michĩvéva",
       "major-blues": "blues tuichavéva",
-      "whole-tone": "tono entero rehegua",
+      "whole-tone": "tono entero",
       "augmented": "mbohetapyre",
       "prometheus": "prometeo",
       "minor-pentatonic": "pentatónico michĩvéva",
       "major-pentatonic": "pentatónico tuichavéva",
+      "alt-pentatonic": "pentatónico ambue",
       "chinese": "chino",
       "egyptian": "egipcio",
       "hirajoshi": "hirajoshi",
-      "in": "pe",
-      "minyo": "omendáva",
+      "in": "in",
+      "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "mboavarekoha"
     }
   },
+  "movable-do": {
+    "label": "do ojeréva",
+    "slots": {
+      "on": "hendy"
+    },
+    "help": "Hendýramo, do ha’e clave nota peteĩha. Oguéramo, do ha’e meme C."
+  },
+  "scalar-interval": {
+    "label": "intervalo escalar",
+    "slots": {
+      "steps": "grado"
+    },
+    "help": "Peteĩteĩ pu oĩva ipype ombopu avei ko’ãichagua grado escala-pe mombyrýpe: 4 grado yvate gotyo ha’e poha."
+  },
   "set-instrument": {
-    "label": "instrumento omoĩva",
+    "label": "emoĩ tembiporu",
     "slots": {
       "instrument": "tembiporu"
-    }
+    },
+    "help": "Umi nota oĩva ipype opu ko tembiporu reheve."
   },
   "vibrato": {
     "label": "vibrato",
     "slots": {
-      "intensity": "intensidad",
+      "intensity": "mbaretekue",
       "rate": "pya’ekue"
-    }
+    },
+    "help": "Ombovava umi nota oĩva ipype ojupi ha oguejy ipu-pe."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "pukukue"
+    },
+    "help": "Ombombyky ha omboja’o umi nota oĩva ipype."
+  },
+  "slur": {
+    "label": "ligado",
+    "slots": {
+      "length": "pukukue"
+    },
+    "help": "Umi nota oĩva ipype osyry porã ojoapykuéri."
   },
   "set-volume": {
+    "label": "emoĩ pu hatã",
     "slots": {
-      "volume": "tuichakue"
-    }
+      "volume": "pu hatã"
+    },
+    "help": "Umi nota oĩva ipype opu ko pu hatã reheve, 0 (kirirĩ) guive 100 (hatãvéva) peve."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "moambue"
+    },
+    "help": "Peteĩteĩ nota oĩva ipype hatãve ko’ãichagua tenondegua nota-gui. Upe rire pu hatã ojevy."
   },
   "set-master-volume": {
-    "label": "emohenda volumen maestro rehegua",
+    "label": "emoĩ pu hatã guasu",
     "slots": {
-      "volume": "tuichakue"
-    }
+      "volume": "pu hatã"
+    },
+    "help": "Omohenda opa pu hatã, 0 (kirirĩ) guive 100 (hatãvéva) peve."
+  },
+  "multiply-note-value": {
+    "label": "embohetave nota repy",
+    "slots": {
+      "factor": "mbohetaha"
+    },
+    "help": "Ombohetave opa nota repy oĩva ipype ko papapy reheve: 1/2 ombojere nota 1/4 nota 1/8-pe."
   },
   "swing": {
+    "label": "swing",
     "slots": {
-      "value": "kuatia’ihai repy"
-    }
+      "amount": "swing pukukue",
+      "value": "nota repy"
+    },
+    "help": "Peteĩteĩ mokõi nota ko repy reheguápe, peteĩha ipukuve ha mokõiha mbykyve, peteĩ tytýi opopóva g̃uarã."
   },
   "tuplet": {
     "label": "tuplet",
     "slots": {
       "value": "tepy"
-    }
+    },
+    "help": "Ombyaty umi nota oĩva ipype, upéi omoinge opavavépe ko repy peteĩmeme, peteĩteĩ oñongatúvo ipehẽ: mbohapy nota 1/8 peteĩ 1/4-pe ojapo tresillo."
   },
   "rhythm": {
-    "label": "rítmo",
+    "label": "ritmo",
     "slots": {
-      "count": "notas papaha",
-      "value": "kuatia’ihai repy"
-    }
+      "count": "mbovy nota",
+      "value": "nota repy"
+    },
+    "help": "Ombopu ko’ãichagua nota peteĩ repy reheve, ha’eháicha 3 nota 1/4 rehegua."
+  },
+  "skip-notes": {
+    "label": "ehasa nota",
+    "slots": {
+      "every": "mbovy"
+    },
+    "help": "Peteĩteĩ nota oĩva ipype opu rire, ko’ãichagua nota okirirĩ ha katu oñongatu itiempo: 2 ombopu peteĩ nota, upéi ohasa mokõi."
   },
   "backward": {
-    "label": "tapykuéotyo"
+    "label": "tapykue gotyo",
+    "help": "Omboguata umi bloque oĩva ipype guýgui yvate gotyo, upéicha peteĩ purahéi opu tapykuégui."
+  },
+  "duplicate": {
+    "label": "mokõi jey",
+    "slots": {
+      "times": "jey"
+    },
+    "help": "Ombopu peteĩteĩ nota oĩva ipype ko’ãichagua jey hysýipe."
+  },
+  "note-seconds": {
+    "label": "nota aravo’ivoi-pe",
+    "slots": {
+      "seconds": "aravo’ivoi"
+    },
+    "help": "Peteĩ nota-icha, ha katu opyta ko’ãichagua aravo’ivoi, oimeraẽ tempo."
+  },
+  "wait-beats": {
+    "label": "eha’arõ tytýi",
+    "slots": {
+      "beats": "tytýi"
+    },
+    "help": "Oha’arõ ko’ãichagua tytýi osegi mboyve, oñongatúvo tiempo mba’epu ndive."
   },
   "neighbour": {
+    "label": "ykeregua",
     "slots": {
-      "value": "kuatia’ihai repy"
-    }
+      "steps": "grado",
+      "value": "nota repy"
+    },
+    "help": "Peteĩteĩ nota oĩva ipype ovisita pya’e peteĩ pu hi’aguĩva ha ou jey, ha’eháicha sol la sol."
+  },
+  "glide": {
+    "label": "eñembosyry",
+    "slots": {
+      "length": "pukukue"
+    },
+    "help": "Peteĩteĩ nota oĩva ipype oñembosyry porã ipu-pe nota tenondeguagui."
   },
   "staccato-factor": {
-    "label": "staccato ypy"
+    "label": "staccato mbohetaha",
+    "help": "1 oñemboja’o staccato pukukuépe ko bloque jerére: 32 1/32-pe g̃uarã. Ligado ryepýpe ha’e michĩve 0-gui."
   },
   "slur-factor": {
-    "label": "legato ypy"
+    "label": "ligado mbohetaha",
+    "help": "1 oñemboja’o ligado pukukuépe ko bloque jerére: 16 1/16-pe g̃uarã. Staccato ryepýpe ha’e michĩve 0-gui."
   },
   "set-default-instrument": {
-    "label": "omohenda instrumento por defecto",
+    "label": "emoĩ tembiporu ypy",
     "slots": {
       "instrument": "tembiporu"
-    }
+    },
+    "help": "Ko’águi, umi nota opu ko tembiporu reheve."
   },
   "harmonic": {
-    "label": "armónico rehegua",
+    "label": "armónico",
     "slots": {
-      "harmonic": "armónico rehegua"
-    }
+      "harmonic": "armónico"
+    },
+    "help": "Peteĩteĩ pu oĩva ipype opu iarmónico-icha: 1 ha’e peteĩ octava yvateve, 2 peteĩ octava ha peteĩ poha."
   },
   "tremolo": {
+    "label": "trémolo",
     "slots": {
-      "depth": "hypy'ũ"
-    }
+      "rate": "pya’ekue (hertz)",
+      "depth": "hypy’ũ"
+    },
+    "help": "Umi nota oĩva ipype opu hatãve ha kirirĩve jey jey."
   },
   "chorus": {
+    "label": "coro",
     "slots": {
-      "delay": "retraso (MS) rehegua .",
-      "depth": "hypy'ũ"
-    }
+      "rate": "pya’ekue (hertz)",
+      "delay": "retraso (ms)",
+      "depth": "hypy’ũ"
+    },
+    "help": "Umi nota oĩva ipype ipu heta tembiporu ombopúvaicha oñondive."
   },
   "phaser": {
+    "label": "phaser",
     "slots": {
-      "octaves": "octava rehegua",
-      "base": "frecuencia base rehegua"
-    }
+      "rate": "pya’ekue (hertz)",
+      "octaves": "octava",
+      "base": "frecuencia ypy"
+    },
+    "help": "Ombojoapy peteĩ pu ojeréva umi nota oĩva ipype."
+  },
+  "distortion": {
+    "label": "distorsión",
+    "slots": {
+      "amount": "hetakue"
+    },
+    "help": "Umi nota oĩva ipype ipu hatã ha ky’a."
   },
   "scale-degree": {
+    "label": "escala grado",
     "slots": {
-      "octave": "Octava"
-    }
+      "degree": "grado",
+      "octave": "octava"
+    },
+    "help": "Ombojoapy pu oĩva ko grado-pe clave escala-pe: grado 1 ha’e tónica, upévare 5 C guasuve-pe ha’e sol."
   },
   "nth-modal-pitch": {
-    "label": "nha tono modal rehegua",
+    "label": "pu modal papapy",
     "slots": {
       "number": "papaha",
-      "octave": "Octava"
-    }
+      "octave": "octava"
+    },
+    "help": "Ombojoapy pu oĩva ko’ãichagua nota yvate gotyo clave kokatu-pe, ojepapávo tónica 0-icha."
   },
   "accidental": {
-    "label": "accidentalmente ojejapóva",
+    "label": "accidente",
     "slots": {
-      "accidental": "accidentalmente ojejapóva"
+      "accidental": "accidente"
     },
+    "help": "Omongu’e opa pu oĩva ipype yvate térã yvy gotyo ko sostenido térã bemol rupive, sostenido ha bemol bloque-icha. Natural oheja pu oĩháicha.",
     "options": {
-      "natural": "heko ypýva ♮",
-      "sharp": "Agudas ♯",
-      "flat": "Pe ♭",
-      "double-sharp": "doble haimbe 𝄪",
-      "double-flat": "doble plano 𝄫"
+      "natural": "natural ♮",
+      "sharp": "sostenido ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "doble sostenido 𝄪",
+      "double-flat": "doble bemol 𝄫"
     }
+  },
+  "transpose": {
+    "label": "emoambue semitono",
+    "slots": {
+      "semitones": "semitono"
+    },
+    "help": "Omongu’e opa pu oĩva ipype yvate gotyo ko’ãichagua semitono, térã yvy gotyo papapy michĩvéramo 0-gui. 0.5 ha’e cuarto de tono."
+  },
+  "scalar-transpose": {
+    "label": "emoambue escalar",
+    "slots": {
+      "steps": "grado"
+    },
+    "help": "Omongu’e opa pu oĩva ipype ko’ãichagua grado clave escala rupive: 1 ombojere sol la-pe."
   },
   "ratio-transpose": {
-    "label": "otranspone por relación rehegua",
+    "label": "emoambue tuichakue rupi",
     "slots": {
       "ratio": "tuichakue"
-    }
+    },
+    "help": "Ombohetave opa pu oĩva ipype hertz ko ratio reheve: 2 ha’e peteĩ octava yvate gotyo, 1.5 peteĩ poha potĩ."
   },
   "set-octave": {
+    "label": "emoĩ octava",
     "slots": {
-      "octaves": "octava rehegua"
-    }
+      "octaves": "octava"
+    },
+    "help": "Opa pu ko bloque rire opu ko’ãichagua octava yvateve, térã yvykeve michĩvéramo 0-gui. 0 omoĩ jey hendápe."
   },
   "invert": {
+    "label": "embojere",
     "slots": {
-      "pitch": "pu"
+      "pitch": "pu",
+      "style": "mba’éicha"
     },
+    "help": "Ombojere opa pu oĩva ipype ko pu jerére espejo-icha. Par ombojere hese, impar mbyte grado ári, escalar escala grado rupive.",
     "options": {
-      "even": "mokõi",
-      "odd": "jojaha’ỹ",
-      "scalar": "escalar rehegua"
+      "even": "par",
+      "odd": "impar",
+      "scalar": "escalar"
     }
   },
   "set-pitch-number-offset": {
-    "label": "Moĩ offset pu papaha",
+    "label": "emoĩ pu papaha ypy",
     "slots": {
       "pitch": "pu"
-    }
+    },
+    "help": "Ko’águi, pu papaha 0 ha’e ko pu C4 rangue."
   },
   "number-to-pitch": {
-    "label": "Pu papaha",
+    "label": "papaha pu-pe",
     "slots": {
       "number": "papaha"
-    }
+    },
+    "help": "Pu peteĩ pu papaha rehegua: 0 ha’e C4, 7 ha’e G4."
   },
   "number-to-octave": {
-    "label": "Octava papaha",
+    "label": "papaha octava-pe",
     "slots": {
       "number": "papaha"
-    }
+    },
+    "help": "Octava pu peteĩ pu papaha rehegua: 7 ha’e G4, upévare 4."
   },
   "y-to-pitch": {
-    "label": "y opitcha hagua",
+    "label": "y pu-pe",
     "slots": {
       "y": "y"
+    },
+    "help": "Pu pentagrama-pe ko yvatekue Ñehechaukaha-pe: C4 0-pe, peteĩ nota yvate gotyo peteĩteĩ 12.5-pe."
+  },
+  "show-staff": {
+    "label": "ehechauka pentagrama",
+    "slots": {
+      "staff": "pentagrama"
+    },
+    "help": "Ohechauka peteĩ pentagrama mba’epu rehegua ta’ãnga rapykuépe, iclave, clave ko’ag̃agua armadura, ha nota réra ha yvatekue peteĩteĩ línea ha pa’ũ rehegua. C4 oĩ y 0-pe, ha peteĩteĩ grado yvate gotyo ha’e 12.5.",
+    "options": {
+      "treble": "sol",
+      "grand": "pentagrama guasu",
+      "mezzo-soprano": "mezzosoprano",
+      "alto": "contralto",
+      "tenor": "tenor",
+      "bass": "fa"
     }
   },
   "pitch-to-hertz": {
+    "label": "pu hertz-pe",
     "slots": {
       "pitch": "pu"
-    }
+    },
+    "help": "Mbovy hertz-pe opu ko pu, temperamento ko’ag̃aguápe."
   },
   "delta-pitch": {
-    "label": "ñemoambue tono rehegua"
+    "label": "pu ñemoambue",
+    "help": "Mbovy semitono omongu’e pu ipahaitéva tenondeguágui."
   },
   "consonant-step-up": {
-    "label": "escalar paso yvate gotyo"
+    "label": "grado escalar yvate gotyo",
+    "help": "Mbovy semitono yvate gotyo oĩ pu ipahaitévagui escala nota oúva peve."
   },
   "consonant-step-down": {
-    "label": "escalar oguejy haguã"
+    "label": "grado escalar yvy gotyo",
+    "help": "Mbovy semitono yvy gotyo oĩ pu ipahaitévagui escala nota oĩva iguýpe peve, papapy michĩvéva 0-gui ramo."
   },
   "define-mode": {
-    "label": "odefini haguã modo",
+    "label": "emohenda kokatu",
     "slots": {
-      "name": "Téra"
-    }
+      "name": "téra"
+    },
+    "help": "Ojapo peteĩ kokatu umi pu oĩva ipype guive, téra reheve. Eipuru upe téra emoĩ clave-pe."
+  },
+  "semitone-interval": {
+    "label": "intervalo semitono",
+    "slots": {
+      "semitones": "semitono"
+    },
+    "help": "Peteĩteĩ pu oĩva ipype ombopu avei ko’ãichagua semitono mombyrýpe: 7 ha’e poha."
   },
   "ratio-interval": {
-    "label": "intervalo de relación rehegua",
+    "label": "intervalo tuichakue",
     "slots": {
       "ratio": "tuichakue"
-    }
+    },
+    "help": "Peteĩteĩ pu oĩva ipype opu avei ihertz ombohetávo ko ratio: 1.5 ha’e poha potĩ."
   },
   "chord": {
-    "label": "acorde rehegua",
+    "label": "acorde",
     "slots": {
-      "chord": "acorde rehegua"
+      "chord": "acorde"
     },
+    "help": "Peteĩteĩ pu oĩva ipype opu ko acorde nota iguyvegua-icha.",
     "options": {
+      "triad-root": "tríada (hapo)",
+      "triad-first-inversion": "tríada (inversión 1ha)",
+      "triad-second-inversion": "tríada (inversión 2ha)",
+      "seventh-root": "séptima (hapo)",
+      "seventh-first-inversion": "séptima (inversión 1ha)",
+      "seventh-second-inversion": "séptima (inversión 2ha)",
+      "seventh-third-inversion": "séptima (inversión 3ha)",
+      "ninth-root": "novena (hapo)",
+      "thirteenth-root": "decimotercera (hapo)",
       "major": "guasuve",
       "minor": "michĩve",
       "augmented": "mbohetapyre",
       "diminished": "momichĩ",
-      "major-seventh": "tuichavéva 7ha",
-      "minor-seventh": "menor 7ha rehegua",
-      "dominant-seventh": "dominante 7ha",
-      "minor-major-seventh": "menor-mayor 7ha rehegua",
-      "half-diminished-seventh": "medio disminuido 7o-pe"
+      "suspended-second": "suspendida 2ha",
+      "suspended-fourth": "suspendida 4ha",
+      "major-seventh": "7ha guasuve",
+      "minor-seventh": "7ha michĩve",
+      "dominant-seventh": "7ha dominante",
+      "minor-major-seventh": "7ha michĩve-guasuve",
+      "diminished-seventh": "7ha momichĩmbyre",
+      "half-diminished-seventh": "7ha momichĩmbyre mbyte"
     }
   },
   "arpeggio": {
-    "label": "arpeggio rehegua",
+    "label": "arpegio",
     "slots": {
-      "chord": "acorde rehegua"
+      "chord": "acorde"
     },
+    "help": "Ombopu peteĩteĩ nota oĩva ipype peteĩ jey peteĩteĩ acorde nota rehe, peteĩ ambue rire: do guasuve-pe ombopu do, mi, sol.",
     "options": {
+      "triad-root": "tríada (hapo)",
+      "triad-first-inversion": "tríada (inversión 1ha)",
+      "triad-second-inversion": "tríada (inversión 2ha)",
+      "seventh-root": "séptima (hapo)",
+      "seventh-first-inversion": "séptima (inversión 1ha)",
+      "seventh-second-inversion": "séptima (inversión 2ha)",
+      "seventh-third-inversion": "séptima (inversión 3ha)",
+      "ninth-root": "novena (hapo)",
+      "thirteenth-root": "decimotercera (hapo)",
       "major": "guasuve",
       "minor": "michĩve",
       "augmented": "mbohetapyre",
       "diminished": "momichĩ",
-      "major-seventh": "tuichavéva 7ha",
-      "minor-seventh": "menor 7ha rehegua",
-      "dominant-seventh": "dominante 7ha",
-      "minor-major-seventh": "menor-mayor 7ha rehegua",
-      "half-diminished-seventh": "medio disminuido 7o-pe"
+      "suspended-second": "suspendida 2ha",
+      "suspended-fourth": "suspendida 4ha",
+      "major-seventh": "7ha guasuve",
+      "minor-seventh": "7ha michĩve",
+      "dominant-seventh": "7ha dominante",
+      "minor-major-seventh": "7ha michĩve-guasuve",
+      "diminished-seventh": "7ha momichĩmbyre",
+      "half-diminished-seventh": "7ha momichĩmbyre mbyte"
     }
   },
   "doubly": {
-    "label": "doblemente",
+    "label": "doble",
     "slots": {
       "interval": "intervalo"
-    }
+    },
+    "help": "Omokõi peteĩ intervalo tuichakue."
   },
   "set-temperament": {
+    "label": "emoĩ temperamento",
     "slots": {
-      "temperament": "temperamento rehegua"
+      "temperament": "temperamento",
+      "base": "pu ypy"
     },
+    "help": "Ko’águi, umi pu oñemohenda ko temperamento-pe, oñepyrũvo pu ypýgui.",
     "options": {
-      "just": "entonación añónte",
-      "pythagorean": "Pitágoras rehegua",
-      "custom": "mboavarekoha"
+      "equal": "joja (12 grado)",
+      "just": "entonación justa",
+      "pythagorean": "Pitagórico",
+      "meantone": "mesotónico (1/4 coma, 12 grado)",
+      "equal-5": "joja (5 grado)",
+      "equal-7": "joja (7 grado)",
+      "equal-17": "joja (17 grado)",
+      "equal-19": "joja (19 grado)",
+      "equal-31": "joja (31 grado)",
+      "custom": "mboavarekoha",
+      "meantone-third": "mesotónico (1/3 coma, 19 grado)",
+      "meantone-quarter": "mesotónico (1/4 coma, 21 grado)"
     }
   },
   "key": {
-    "label": "clave ko’áĝagua"
+    "label": "clave ko’ag̃agua",
+    "help": "Clave ko’ag̃agua nota peteĩha, ha’eháicha C."
   },
   "current-mode": {
-    "label": "modo ko’áĝagua"
+    "label": "kokatu ko’ag̃agua",
+    "help": "Clave ko’ag̃agua kokatu, ha’eháicha guasuve."
   },
   "mode-length": {
-    "label": "modo pukukue"
+    "label": "kokatu pukukue",
+    "help": "Mbovy nota oguereko escala ko’ag̃agua: 7 guasuve-pe g̃uarã."
   },
   "interval-number": {
-    "label": "papapy intervalo rehegua"
+    "label": "intervalo papapy",
+    "help": "Mbovy semitono pa’ũ oĩ nota ipahaitéva mokõi pu peteĩha pa’ũme, ha’eháicha 7 do ha sol-pe g̃uarã."
   },
   "current-interval": {
-    "label": "intervalo ko’áĝagua"
+    "label": "intervalo ko’ag̃agua",
+    "help": "Intervalo nota ipahaitéva mokõi pu peteĩha pa’ũme, ha’eháicha P5 (poha hekopete) térã m3 (mbohapyha michĩve). ↓ he’ise mokõiha iguyvéva."
+  },
+  "measure-semitones": {
+    "label": "semitono pa’ũ",
+    "slots": {
+      "from": "guive",
+      "to": "peve"
+    },
+    "help": "Mbovy semitono oĩ pu peteĩhágui mokõiha peve."
+  },
+  "measure-scalar": {
+    "label": "escala grado pa’ũ",
+    "slots": {
+      "from": "guive",
+      "to": "peve"
+    },
+    "help": "Mbovy escala grado oĩ pu peteĩhágui mokõiha peve."
   },
   "temperament-length": {
-    "label": "temperamento pukukue"
+    "label": "temperamento pukukue",
+    "help": "Mbovy grado oguereko temperamento ko’ag̃agua peteĩ octava-pe: 12 temperamento joja-pe g̃uarã."
+  },
+  "pickup": {
+    "label": "anacrusa",
+    "slots": {
+      "length": "pukukue"
+    },
+    "help": "Nota oúva compás peteĩha mboyve, ha’eháicha peteĩ nota 1/4 peteĩ purahéi oñepyrũ mboyve tytýi 1-pe. Tytýi ha compás ojepapa ipahágui."
   },
   "bar-count": {
-    "label": "medida conteo rehegua"
+    "label": "compás papapy",
+    "help": "Compás ko karumbe oĩhápe papapy, 1 guive. Ha’e 0 anacrusa aja."
   },
   "on-strong-beat": {
-    "label": "batida mbarete rehe",
+    "label": "tytýi mbaretépe",
     "slots": {
       "beat": "tytýi",
-      "action": "japo"
-    }
+      "action": "ejapo"
+    },
+    "help": "Omboguata apopy ko karumbe nota oñepyrũvo compás ko tytýi-pe, ha’eháicha tytýi 1. Peteĩ tytýi compás paha rire, ha’eháicha 8 4/4-pe, he’ise opa 8 tytýi."
   },
   "on-weak-beat": {
-    "label": "on batida ikangyva ojapo",
+    "label": "tytýi kangypépe ejapo",
     "slots": {
       "action": "apopy"
-    }
+    },
+    "help": "Omboguata apopy ko karumbe nota oñepyrũvo compás tytýi 1 rire, ha katu ndaha’éiramo tytýi mbarete. 4/4-pe, tytýi 1 ha 3 imbarete, peteĩ tytýi mbarete rehe oiporavo peve ambue."
   },
   "tempo-for": {
+    "label": "tempo g̃uarã",
     "slots": {
-      "bpm": "mbopypyre aravo’igui",
-      "beat-value": "golpe valor rehegua"
-    }
+      "bpm": "tytýi aravo’ípe",
+      "beat-value": "tytýi repy"
+    },
+    "help": "Umi nota oĩva ipype opu ko tempo-pe. Upe rire, ko karumbe ojevy hempo yma guápe."
+  },
+  "free-time": {
+    "label": "tiempo sãso",
+    "help": "Umi nota oñongatu meme tiempo hekopete ko’ápe, upévare umi bloque oĩva ipype opu jepiveguáicha."
   },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Mba’éichapa pya’e ombopu ko karumbe ko’ág̃a, nota irundyha aravo’ípe."
   },
   "beat-factor": {
-    "label": "ypy de ritmo"
+    "label": "tytýi mbohetaha",
+    "help": "Mbovy tytýi opyta nota ko bloque oĩhápe: nota 1/8 4/4-pe ha’e 1/2 tytýi. Nota okápe, nota ipahaitéva oñembopúva."
   },
   "current-meter": {
-    "label": "medidor de corriente rehegua"
+    "label": "ta’ãha ko’ag̃agua",
+    "help": "Ko karumbe ta’ãha, ojehaíva tytýi ha tytýi repy-icha: 4:4 ha’e 4 tytýi nota 1/4 rehegua."
+  },
+  "accent": {
+    "label": "acento",
+    "slots": {
+      "change": "moambue (%)"
+    },
+    "help": "Ombohatãve umi nota oĩva ipype ko porcentaje rupive, térã ombokirirĩve papapy michĩvéramo 0-gui."
   },
   "set-instrument-volume": {
-    "label": "omohenda volumen sintetizador rehegua",
+    "label": "emoĩ tembiporu pu hatã",
     "slots": {
       "instrument": "tembiporu",
-      "volume": "tuichakue"
-    }
+      "volume": "pu hatã"
+    },
+    "help": "Ko’águi, ko karumbe nota ko tembiporúpe opu ko pu hatã reheve, 0 (kirirĩ) guive 100 (hatãvéva) peve."
+  },
+  "instrument-volume-for": {
+    "label": "tembiporu pu hatã",
+    "slots": {
+      "instrument": "tembiporu",
+      "volume": "pu hatã"
+    },
+    "help": "Umi nota oĩva ipype ko tembiporúpe opu ko pu hatã reheve, 0 (kirirĩ) guive 100 (hatãvéva) peve. Upéi opaite pu hatã oho jey yma guáicha."
+  },
+  "set-pan": {
+    "label": "emoĩ panorama",
+    "slots": {
+      "pan": "panorama"
+    },
+    "help": "Ko’águi, ko karumbe nota opu asúgui (-100), mbytégui (0) térã akatúagui (100)."
   },
   "volume": {
-    "label": "volumen maestro rehegua"
+    "label": "pu hatã guasu",
+    "help": "Opa pu hatã guasu, 0 guive 100 peve, emoĩ pu hatã guasu ipahaitéva oheja haguéicha."
   },
   "instrument-volume": {
-    "label": "volumen sintetizador rehegua",
+    "label": "tembiporu pu hatã",
     "slots": {
       "instrument": "tembiporu"
-    }
+    },
+    "help": "Pu hatã ko karumbe nota ko tembiporúpe opu hag̃ua, 0 guive 100 peve."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "moambue"
+    },
+    "help": "Peteĩteĩ nota oĩva ipype kirirĩve ko’ãichagua tenondegua nota-gui. Upe rire pu hatã ojevy."
   },
   "semitone-neighbour": {
+    "label": "ykeregua semitono",
     "slots": {
+      "steps": "semitono",
       "value": "tepy"
-    }
+    },
+    "help": "Peteĩteĩ nota oĩva ipype ovisita pu oĩva ko’ãichagua semitono mombyrýpe ha ou jey: nota, ykeregua, nota."
   },
   "simple-tuplet": {
+    "label": "tuplet soro",
     "slots": {
+      "count": "nota",
       "value": "tepy"
-    }
+    },
+    "help": "Ombopu ko’ãichagua nota sol 4-pe peteĩ repy tiempo-pe: 3 peteĩ 1/2-pe ojapo tresillo."
   },
   "scalar-delta-pitch": {
-    "label": "ñemoambue escalar tono rehegua"
+    "label": "pu ñemoambue escalar",
+    "help": "Mbovy escala grado omongu’e nota ipahaitéva tenondegua nota-gui, michĩve 0-gui oguejývo."
   },
   "interval-name": {
     "label": "intervalo",
     "slots": {
       "interval": "intervalo"
     },
+    "help": "Semitono oĩva peteĩ intervalo héravape, ha’eháicha 7 poha hekopete-pe g̃uarã. Emoinge intervalo semitono térã emoambue semitono-pe.",
     "options": {
-      "whole-tone": "tono entero rehegua",
-      "diminished-octave": "Octava oñemboguejýva",
-      "octave": "Octava"
+      "perfect-1": "hekopete 1",
+      "diminished-2": "momichĩ 2",
+      "augmented-1": "mbohetapyre 1",
+      "chromatic-semitone": "semitono cromático",
+      "minor-2": "michĩve 2",
+      "major-2": "guasuve 2",
+      "whole-tone": "tono entero",
+      "diminished-3": "momichĩ 3",
+      "augmented-2": "mbohetapyre 2",
+      "minor-3": "michĩve 3",
+      "major-3": "guasuve 3",
+      "diminished-4": "momichĩ 4",
+      "augmented-3": "mbohetapyre 3",
+      "perfect-4": "hekopete 4",
+      "augmented-4": "mbohetapyre 4",
+      "diminished-5": "momichĩ 5",
+      "perfect-5": "hekopete 5",
+      "diminished-6": "momichĩ 6",
+      "augmented-5": "mbohetapyre 5",
+      "minor-6": "michĩve 6",
+      "major-6": "guasuve 6",
+      "diminished-7": "momichĩ 7",
+      "augmented-6": "mbohetapyre 6",
+      "minor-7": "michĩve 7",
+      "major-7": "guasuve 7",
+      "diminished-8": "momichĩ 8",
+      "diminished-octave": "octava momichĩ",
+      "augmented-7": "mbohetapyre 7",
+      "perfect-8": "hekopete 8",
+      "octave": "octava",
+      "augmented-8": "mbohetapyre 8"
     }
+  },
+  "fixed-pitch": {
+    "label": "pu",
+    "slots": {
+      "value": "pu"
+    },
+    "help": "Peteĩ pu, ha’eháicha sol 4. Emoĩ peteĩ tenda oipysyhóva pu-pe."
+  },
+  "fixed-note-value": {
+    "label": "nota repy",
+    "slots": {
+      "value": "nota repy"
+    },
+    "help": "Peteĩ nota repy, ha’eháicha 1/4 nota irundyha-pe g̃uarã."
+  },
+  "fixed-instrument": {
+    "label": "tembiporu",
+    "slots": {
+      "value": "tembiporu"
+    },
+    "help": "Peteĩ tembiporu, ha’eháicha piano."
+  },
+  "menu": {
+    "muted": "Mbokirirĩ",
+    "soloed": "Ha’eño"
   }
 }

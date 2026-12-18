@@ -1,5 +1,18 @@
 {
+  "title": "Osciloscopio",
+  "description": "Ehecha peteĩteĩ karumbe pu ra’ãnga ko’ág̃a, yvytu ondulación oguatáva-icha.",
   "oscilloscope": {
-    "label": "osciloscopio rehegua"
-  }
+    "label": "osciloscopio",
+    "help": "Eikutu embojuruja hag̃ua Osciloscopio: peteĩteĩ karumbe pu ra’ãnga ko’ág̃a."
+  },
+  "zoomIn": "Emotuichave",
+  "zoomOut": "Emomichĩve",
+  "pause": "Mombyta",
+  "wave": "Karumbe {thread} pu ondulación ko’ág̃a",
+  "noSound": "Ombopu proyecto rehecha hag̃ua peteĩ ondulación peteĩteĩ karumbe ombopúva pu-pe g̃uarã.",
+  "toolLine": "Ehecha pu ondulación opu aja",
+  "play": "Embopu",
+  "zoomShown": "{zoom}×",
+  "turtles": "Karumbe opúva: {count}",
+  "noStart": "Mba’eve ndoñepyrũi gueteri Embopu-pe. Embojoapy peteĩ bloque ñepyrũ, upéi eikutu Embopu."
 }

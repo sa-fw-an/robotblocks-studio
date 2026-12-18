@@ -33,6 +33,15 @@ test("the menu's list names each language as its own words file does", async () 
   expect(names).toMatchObject({ en: 'English', es: 'Español', ar: 'العربية', ja: '日本語' });
 });
 
+test('British English, Japanese in kana and Aymara are offered', async () => {
+  expect(listLanguageNames(false)).toMatchObject({
+    'en-GB': 'English (UK)',
+    'ja-kana': 'にほんご',
+    ay: 'Aymar aru',
+  });
+  expect(await wordsOf('en-GB', 'editor.trash')).toBe('Bin');
+});
+
 test('Arabic, Hebrew and Urdu are the right-to-left languages', async () => {
   const everyLanguage = await loadEveryLanguage();
   const directionOf = (files: LanguageFiles) => makeFindText(files, {})('window.direction');

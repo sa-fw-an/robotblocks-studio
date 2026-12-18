@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Nlele sava",
+  "description": "Na-ajụ sava a na-ekerịta ihe ọ na-enye, ka ngwa mgbakwunye ndị chọrọ ya gbanyụọ ma kwuo ihe kpatara ya.",
+  "whyOff": {
+    "noAddress": "Atọbeghị sava ọ bụla. Dee adreesị ya na Ntọala, n'okpuru Izugbe.",
+    "noAnswer": "Sava ahụ anaghị aza. Lelee na ọ na-arụ ọrụ na na adreesị ya na Ntọala ziri ezi.",
+    "featureOff": "Sava ahụ na-aza, mana edozibeghị akụkụ a nke ya."
+  }
+}

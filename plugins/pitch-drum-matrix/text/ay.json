@@ -1,0 +1,54 @@
+{
+  "title": "Tono-tarula llika",
+  "description": "Sapa tonox kawki tarul waqayi uk ajllim, ist'am, ukat bloquenakjam imam.",
+  "templates": {
+    "pitch-drum-matrix": "tono-tarula llika"
+  },
+  "pitch-drum-matrix": {
+    "label": "tono-tarula llika",
+    "help": "Ch'iqt'am Tono-tarula llika jist'arañataki. Manqhapankir tono bloquenakax filanakapawa, tarula bloquenakas columnanakapawa."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquenak luraña",
+  "clear": "Pichaña",
+  "pitch": "Tono",
+  "steps": {
+    "makeDrums": "Tono-tarula bloquenak luraña"
+  },
+  "drums": {
+    "kick": "Hayt'ana wankar",
+    "snare": "wankar",
+    "tom": "tom tom",
+    "floor-tom": "pampa tom",
+    "bass-drum": "jach'a wankar",
+    "cup-drum": "qiru wankar",
+    "darbuka-drum": "wankar darbuka",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "ride-bell": "ride kampana",
+    "cow-bell": "waka kampana",
+    "triangle-bell": "kimsa k'uchu kampana",
+    "finger-cymbals": "luk'ana platillonaka",
+    "chime": "jisk'a kampananaka",
+    "gong": "gong",
+    "clang": "q'iju",
+    "crash": "q'axta",
+    "bottle": "qhispillu wutilla",
+    "clap": "t'axllirt'äwi",
+    "slap": "t'axlli",
+    "splash": "ch'itiqiri",
+    "bubbles": "jupuqunaka",
+    "raindrop": "jallu ch'aqa",
+    "cat": "phisi",
+    "cricket": "jirillu",
+    "dog": "anuqara",
+    "duck": "patu"
+  },
+  "toolDescription": "Kunkanaka tarulanaka mä llikan chakum",
+  "more": "Juk'amp lurawinaka",
+  "emptyStatus": "Mä tonor tarula churañatakix mä caja ch'iqt'am",
+  "pairStatus": "{pitch} ukax {drum} waqayi",
+  "playingStatus": "{pitch} waqaski",
+  "made": "Tono-tarula bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+}

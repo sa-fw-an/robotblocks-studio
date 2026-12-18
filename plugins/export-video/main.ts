@@ -1,5 +1,16 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { makeVideo } from './make-video';
+import { recordWhatSetting } from './record-setting';
+import { RecordingLight } from './recording-light';
+import {
+  startRecordingState,
+  stopRecording,
+  toggleRecording,
+  watchRecordButton,
+} from './recording-state';
+
+// Among the plugin buttons at the toolbar's end, before Help (850).
+const RECORD_ORDER = 700;
 
 export default definePlugin({
   exporters: [
@@ -12,4 +23,23 @@ export default definePlugin({
       run: (_project, ctx) => makeVideo(ctx),
     },
   ],
+  pieces: [
+    {
+      name: 'record',
+      space: 'toolbar.end',
+      order: RECORD_ORDER,
+      label: 'export-video.record.label',
+      icon: 'record',
+      view: RecordingLight,
+      act: toggleRecording,
+      watchButton: watchRecordButton,
+    },
+  ],
+  settings: [recordWhatSetting],
+  start(api) {
+    startRecordingState(api);
+  },
+  stop(api) {
+    stopRecording(api);
+  },
 });

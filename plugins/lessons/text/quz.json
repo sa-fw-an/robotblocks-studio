@@ -1,0 +1,878 @@
+{
+  "title": "Yachaqanakuna",
+  "description": "Huk wat’a puriypi pusasqa yachaqanakuna. Sapa yachaqana mañakusqanta ruway, llamkasqaykita qhawariy, pakasqa insigniakunata tariy, yachasqaykitataq Purisqaypa Qelqanpi waqaychay.",
+  "toolLine": "Chunka pusasqa yachaqanakuna insigniakunawan, Purisqaypa Qelqanwan",
+  "groups": {
+    "learn": "Yachay"
+  },
+  "home": {
+    "title": "Yachaqanakuna"
+  },
+  "views": {
+    "lessons": "Yachaqanakuna",
+    "journal": "Purisqaypa Qelqan"
+  },
+  "list": {
+    "lesson": "{number} kaq yachaqana",
+    "done": "Tukusqa",
+    "islandBadges": "Wat’akunapa insignian",
+    "badgeCount": "{total} insigniakunamanta {count}",
+    "continue": "Puriyta qatiy"
+  },
+  "lesson": {
+    "check": "Llamkasqayta qhawariy",
+    "back": "Llapan yachaqanakuna",
+    "next": "Qatiq yachaqana",
+    "nextName": "{number} kaq yachaqana: {title}",
+    "startOver": "Kay yachaqanata wakmanta qallariy",
+    "rewards": "Puriypa premionkuna",
+    "discoveries": "Tarisqakuna",
+    "found": "Tarisqa",
+    "notFound": "Manaraq tarisqachu",
+    "why": "Imaraykum allin",
+    "closeCard": "Wisq’ay",
+    "loaded": "Yachaqanapa bloquenkunaqa Llamkana pampaykipiñam kachkan.",
+    "needsPlugins": "Kay yachaqanaqa kay yapanakunata kichasqata munan: {plugins}.",
+    "askReplace": "Kay yachaqanata kichaspaykiqa, Llamkana pampaykipi kaq bloquekunapa rantinpim paypa bloquenkunata churanqa. Paskaytam atinki. ¿Qatinkichu?",
+    "replace": "Yachaqanata kichay",
+    "cancel": "Saqiy",
+    "stepLabel": "Huk yachaqanata kichay",
+    "more": "Aswan ruwaykuna"
+  },
+  "result": {
+    "doneTitle": "Yachaqana tukusqa",
+    "doneLine": "Takipa huk p’itinmi kutimun. Capitán Cadencepa qelqanmanta huk raphim tarisqa.",
+    "stillShining": "Yachaqanapa takinqa kanchachkanraqmi.",
+    "discovery": "Pakasqa tarisqa",
+    "alreadyTitle": "Kay tarisqaqa waqaychasqañam",
+    "alreadyText": "Lyraqa kay unanchatam mapanpi hap’inña. Wat’apiqa purillay, huk pakasqata maskaspa.",
+    "islandBadge": "Wat’apa insignian"
+  },
+  "prompt": {
+    "kicker": "Capitánpa qelqan",
+    "text": "Sapa purikuqmi hukniray kaqta rikun. Manaraq wampuspa, kunan p’unchaymanta huk huch’uy yuyarinata waqaychay.",
+    "question": "¿Imam kunan p’unchay musphachisunki?",
+    "placeholder": "Tarirqani…",
+    "save": "Waqaychay",
+    "skip": "Saltay",
+    "saved": "Purisqaypa Qelqanqa musuq yuyarinayuqñam.",
+    "skipped": "Purisqaypa Qelqanqa ch’usaq raphitam waqaychan, qelqayta munaspaykipaq."
+  },
+  "journal": {
+    "title": "Purisqaypa Qelqan",
+    "intro": "Rikchachisqayki sapa wat’amanta yuyarinakuna.",
+    "islandPages": "Wat’akunapa raphin",
+    "myNotes": "Qelqasqaykuna",
+    "noNotes": "Kaypi waqaychay yuyayniykikunata, simiwan siq’isqakunata utaq takimanta yuyayniykikunata.",
+    "empty": "Qelqaykiqa suyachkasunkim",
+    "emptyText": "Huk yachaqanata tukuy, Capitán Cadencetaq ñawpaq raphita qosunki.",
+    "newNote": "Musuq qelqasqa",
+    "page": "{number} kaq raphi",
+    "noteCount": "Qelqasqakuna: {count}",
+    "entryCount": "Yaykusqakuna: {count}",
+    "myNote": "Qelqasqay",
+    "back": "Purisqaypa Qelqan",
+    "titleLabel": "Suti",
+    "titlePlaceholder": "Qelqasqaykiman huk sutita churay…",
+    "firstThought": "Ñawpaq yuyay",
+    "thoughtPlaceholder": "Yuyarinaykipaq imatapas qelqay…",
+    "saveNote": "Qelqasqata waqaychay",
+    "untitled": "Mana sutiyuq qelqasqa",
+    "blank": "Ñawpaqta huk sutita utaq huk yuyayta qelqay.",
+    "noteSaved": "Qelqasqaykiqa Qelqasqaykunapi allintam waqaychasqa.",
+    "addThought": "Huk yuyayta yapay",
+    "morePlaceholder": "Kaypi astawan qelqay…",
+    "addEntry": "Yapay",
+    "deleteNote": "Qelqasqata pichay",
+    "noteDeleted": "Chay qelqasqaqa qelqaykimanta chinkanñam.",
+    "learned": "Yachasqaykuna",
+    "addMemory": "Musuq yuyarinata yapay",
+    "memoryPlaceholder": "Kunan p’unchay tarirqani…",
+    "addMemoryButton": "Yuyarinata yapay",
+    "noMemories": "Manaraqmi yuyarinakuna kanchu. Kay raphiqa qelqayta munaspaykipaq suyachkan.",
+    "saveEdit": "T’ikrasqata waqaychay",
+    "delete": "Pichay",
+    "edit": "T’ikray",
+    "added": "Qelqaykimanmi yapasqa.",
+    "updated": "Purisqaypa Qelqanqa musuq kaqtam yuyarin.",
+    "removed": "Qelqaykimantam hurqusqa."
+  },
+  "story": {
+    "1": "¡Sapa puriymi huk t’aqata munan! Lyraqa mana manchakuq purikuqmi, Choontaq paypa kusisqa taki robotnin, maypipas pakasqa takikunata uyariq.",
+    "2": "Llapan wat’akunata huñuq Hatun Takiqa chinkanñam. P’itinkunaqa lamar quchapi ch’iqisqam kachkan. Takimanta watuchikunata kutichiy, pakasqa takikunata tariy, musuq masiykikunatataq yanapay takita kutichimunankupaq, manaraq wat’akuna wiñaypaq upallanankama.",
+    "title": "Chinkasqa Takipa Wat’ankuna",
+    "subtitle": "Pakasqa qhapaq kaqta maskaspa",
+    "heading": "Willakuy qallarin",
+    "lyra": "Lyra, purikuq",
+    "choon": "Choon, taki robot"
+  },
+  "islands": {
+    "echo": {
+      "name": "Rapaq Wat’a",
+      "badge": "Rapaq Wat’apa Qhawaqnin",
+      "message": "Wat’apa insignian: Rapaq Wat’apa Qhawaqnin. ¡Wat’aqa wakmantam takita uyarin!"
+    },
+    "reef": {
+      "name": "Sumaq Siq’ikunapa Qaqan",
+      "badge": "Siq’i Qaqapa Wamp’uqnin",
+      "message": "Wat’apa insignian: Siq’i Qaqapa Wamp’uqnin. ¡Lyraqa qaqapa siq’i-ritmo mapantam leeyta atinña!"
+    },
+    "bay": {
+      "name": "Lluqsichiy Qocha K’uchu",
+      "badge": "Lluqsichiy Qocha K’uchupa Unancha Waqaychaqnin",
+      "message": "Wat’apa insignian: Lluqsichiy Qocha K’uchupa Unancha Waqaychaqnin. ¡Qocha k’uchupi sapa tortugam kunanqa paypa waqyasqanman kutichin!"
+    },
+    "summit": {
+      "name": "Ch’aska K’anchay Urqu Puntan",
+      "badge": "Hatun Takipa Waqaychaqnin",
+      "message": "Wat’apa insignian: Hatun Takipa Waqaychaqnin. Llapan wat’akunata huñuq takiqa wakmantam hunt’asqa."
+    },
+    "lighthouse": {
+      "name": "P’ullpuqiy K’anchana Wasi",
+      "badge": "P’ullpuqiy K’anchana Wasipa Waqaychaqnin",
+      "message": "Wat’apa insignian: P’ullpuqiy K’anchana Wasipa Waqaychaqnin. K’anchanaqa allin pachapim muyun, sapa wat’ataq wasinman kutiy ñanta wakmanta tarin."
+    },
+    "stones": {
+      "name": "Takiq Rumikuna",
+      "badge": "Takiq Rumikunapa Waqaychaqnin",
+      "message": "Wat’apa insignian: Takiq Rumikunapa Waqaychaqnin. Llapan qocha patam llamiykiman kutichin, Hatun Takipa qhipa p’itintaq wasinman kutimun."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Rapaq Wat’apa Chakan",
+      "journalTitle": "Rapaq Wat’a",
+      "learned": {
+        "1": "Kutipakuq siq’ikuna",
+        "2": "Kutipay bloquekuna"
+      },
+      "story1": "Lyrawan Choonwan Rapaq Wat’aman chayanku. Chakaqa manañam kanchu, ichaqa lamar quchaqa hump’arichkanraqmi. Choonqa rumipi llamk’asqa huk machu taki-mapata rikuchin.",
+      "story2": "“Kay unanchakunaqa uyarikuykunam”, nispa Choon pakallapi nin. “Ñawpaqta uyarisunchik chayqa, chakata rikchachisunmanmi.”",
+      "mission": "Chakapa takin",
+      "mission1": "Ch’ulla A, B ruwaykunata waqachispa qallariy. Uyarikuyninkuta riqsispaykiqa, qallari ukhupi paykunapaq ruwachiy bloquekunata churay, hawapi kaq taki-mapa hina.",
+      "mission2": "Waqachiyta ñit’iy. Chakaqa k’anchayta qallarin chayqa, Llamkasqayta qhawariyta ñit’iy.",
+      "secrets": "Pakasqa ñankuna",
+      "secrets1": "Chaka hatarisqanmanta, huk huch’uy t’ikrayta ruwaykuy. Wat’aqa kutichisunkimanmi.",
+      "help": {
+        "changeOctave": {
+          "title": "Octavata t’ikray",
+          "text": "Sapa kunka bloquem huk sutiyuq huk octavayuqtaq, sol 4 hina. Wakin notakunapa octavanta t’ikray: 5 wichachin, 3 uraykachin."
+        },
+        "useTranspose": {
+          "title": "T’ikrayta llamk’achiy",
+          "text": "Wakin bloquekunata huk kuskan tono t’ikray bloque ukhuman churay. Ukhupi kaq sapa kunkam chay yupay semitonokama wichan, yupay 0-manta pisi kaptinqa uraykun."
+        },
+        "makeLonger": {
+          "title": "Aswan sunichay",
+          "text": "Takita sunichayta atinkim qhipanpi huk ruwachiy bloqueta yapaspa, munasqayki ruwayta kutipaspa, utaq huk ruway ukhuman aswan notakunata churaspa manaraq wakmanta waqachispa.",
+          "why": "Kayqa takiman aswan pachata qon puriyninpaq, hatun yuyayninta mana t’ikraspa."
+        },
+        "renameChunks": {
+          "title": "Ruwaykunapa sutinta t’ikray",
+          "text": "Huk ruway bloquepa sutinta ñit’iy, musuq sutitataq qelqay. Payta waqyaq ruwachiy bloquekunatapas chay kikin sutiman t’ikray."
+        }
+      },
+      "notYet": {
+        "title": "Chakaqa puñuchkanraqmi",
+        "text": "Choonqa wakin rapaqkunata uyarin, ichaqa rumi qelqaqa A A B A-tam suyachkan. Chakapa takinta wakmanta ruway, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #1",
+        "2": "Capitánpa qelqanpa raphin #1",
+        "3": "Qhapaq kaqpa unanchan: Ñawpaq ñanqa rapaqkuna iskay kutita kutichisqanpim qallarin."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Chaka Ruwaq",
+          "message": "Rumi qelqaqa k’anchayta qallarin. Takiqa wat’a hunt’ataq rapan, huk k’anchaq chakataq lamar quchamanta allillamanta hatarimun."
+        },
+        "nameKeeper": {
+          "label": "Suti Waqaychaq",
+          "message": "Pakasqa tarisqa: Suti Waqaychaq. Lyraqa taki mapata paypa kikin purikuq hinanpi sutichan."
+        },
+        "skyBuilder": {
+          "label": "Hanaq Pacha Ruwaq",
+          "message": "Pakasqa tarisqa: Hanaq Pacha Ruwaq. Chakaqa phuyukunakama aswan hanaqman chutakun."
+        },
+        "melodyShifter": {
+          "label": "Taki T’ikraq",
+          "message": "Pakasqa tarisqa: Taki T’ikraq. Chakaqa musuq llimp’iwanmi k’anchan."
+        },
+        "treasureCoin": {
+          "label": "Pakasqa Qhapaq Qolqe",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Capitán Cadence mana hayk’app qelqasqan ñantam tarirqanki."
+        }
+      }
+    },
+    "2": {
+      "title": "Sakura Sach’a-sach’apa Rapaqnin",
+      "journalTitle": "Sakura Sach’a-sach’a",
+      "learned": {
+        "1": "Aswan suni takikuna",
+        "2": "Taki ruwaykuna"
+      },
+      "story1": "Musuq chakata chimpaspa, Lyrawan Choonwan upallalla Sakura sach’a-sach’ata tarinku. Huk k’allmamanta qelqapa raphin phawaykachan: “Machu t’ika takita takiy, t’ika raphikunataq qatiq unanchata rikuchisunki.”",
+      "story2": "Choonqa Sakura Sakura takimanta tawa puñuq ruwaykunata uyarin. Huk kutita waqachiy, chaymanta t’ika raphi ñanninta pusay.",
+      "mission": "T’ika raphipa takin",
+      "mission1": "Ruwaykunapaq ruwachiy bloquekunata qallari ukhupi churay, hawapi kaq ñan hina. Ñanta tawa kutita t’ikachiy, Waqachiyta ñit’iy, chaymanta sach’a-sach’ata qhawariy.",
+      "secrets": "Pakasqa t’ika raphikuna",
+      "secrets1": "Sach’akuna kutichiptinku, huk musuq t’ikrayta ruwaykuy. Wakin t’ika raphikunam pakasqa insigniakunata pakan.",
+      "help": {
+        "renameChunks": {
+          "title": "Ruwaykunapa sutinta t’ikray",
+          "text": "Huk ruway bloquepa sutinta ñit’iy, musuq sutitataq qelqay. Payta waqyaq ruwachiy bloquekunatapas chay kikin sutiman t’ikray."
+        },
+        "changeOctave": {
+          "title": "T’ika raphikunata hoqariy",
+          "text": "Sapa kunka bloquem huk sutiyuq huk octavayuqtaq, mi 4 hina. Wakin notakunata huk octavaman astay, uyariytaq t’ikakuna aswan hanaqman phawasqanta."
+        },
+        "useTranspose": {
+          "title": "T’ikrayta llamk’achiy",
+          "text": "Wakin bloquekunata huk kuskan tono t’ikray bloque ukhuman churay. Ukhupi kaq sapa kunkam chay yupay semitonokama wichan, yupay 0-manta pisi kaptinqa uraykun."
+        },
+        "makeLonger": {
+          "title": "Aswan suni ñanta ruway",
+          "text": "Ñanta sunichayta atinkim huk ruwachiy bloqueta yapaspa, munasqayki Sakura ruwayta kutipaspa, utaq huk ruway ukhuman aswan notakunata churaspa manaraq wakmanta llamk’achispa.",
+          "why": "Aswan suni ñanqa takiman aswan pachata qon t’ikananpaq, siq’inqa huñusqallataq kachkan."
+        }
+      },
+      "notYet": {
+        "title": "Sach’a-sach’aqa puñuchkanraqmi",
+        "text": "Choonqa wakin t’ika raphikunata uyarin, ichaqa ñanqa manaraq tukusqachu. T’ika raphi ñanta qatiy qallari ukhupi ruwachiy bloquekunawan, tawa kutita t’ikachiy, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #2",
+        "2": "Capitánpa qelqanpa raphin #2",
+        "3": "Qhapaq kaqpa unanchan: Machu sach’a-sach’a tawa kutita takiptin, t’ika raphikunata qatiy."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakurapa Rapaqnin",
+          "message": "Sakura sach’akunaqa takiyta qallarinku. T’ika raphikunaqa wayrapi muyunku, Capitán Cadencepa qatiq raphintataq rikuchinku."
+        },
+        "groveNameKeeper": {
+          "label": "Sach’a-sach’apa Suti Waqaychaqnin",
+          "message": "Pakasqa tarisqa: Sach’a-sach’apa Suti Waqaychaqnin. Lyraqa Sakura mapaman paypa kikin sutinkunata yapan."
+        },
+        "petalLifter": {
+          "label": "T’ika Raphi Hoqariq",
+          "message": "Pakasqa tarisqa: T’ika Raphi Hoqariq. Taki wichaptinmi t’ikakuna aswan hanaqman phawanku."
+        },
+        "groveShifter": {
+          "label": "Sach’a-sach’a T’ikraq",
+          "message": "Pakasqa tarisqa: Sach’a-sach’a T’ikraq. Sakura sach’a-sach’aqa musuq llimp’iwanmi k’anchan."
+        },
+        "petalTrailCoin": {
+          "label": "T’ika Raphi Ñanpa Qolqen",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Aswan suni Sakura ñanniykiqa Capitán Cadence mana hayk’app qatisqan t’ika raphikunatam rikuchin."
+        }
+      }
+    },
+    "3": {
+      "title": "P’ullpuqiy Mach’aypa Ritmon",
+      "journalTitle": "P’ullpuqiy Mach’ay",
+      "doneTitle": "P’ullpuqiy Mach’ay tukusqa",
+      "learned": {
+        "1": "P’ullpuqiy",
+        "2": "Taki muyuchik ruwaq",
+        "3": "Waqaychasqa taki muyuchik ruwaykuna"
+      },
+      "story1": "Sakura sach’a-sach’ata pasaspa, Lyrawan Choonwan huk anqas mach’ay ukhupi llamp’u takakuyta uyarinku. Qhapaq kaqpa mapanqa upallam, ichaqa mach’aypa perqankunaqa sonqo p’ullpuqiy hinam k’anchapakunku.",
+      "story2": "“Kay unanchaqa manam ñawpaqtaqa takichu”, nin Choon. “P’ullpuqiymi. Ñawpaqta p’ullpuqiyta ruwananchik, manaraq qatiq taki rikchananpaq.”",
+      "mission": "P’ullpuqiy Mach’aypa p’ullpuqiynin",
+      "mission1": "Taki muyuchik ruwaq bloqueta ñit’iy Taki muyuchik ruwaqta kichanaykipaq. Huk takyasqa p’ullpuqiyta ruway, wakin suni pisi ritmo t’ikraykunata ruway, chaymanta Taki muyuchikkunata waqaychayta ñit’iy.",
+      "mission2": "Waqaychasqa taki muyuchik ruwayta Ruway paletapi tariy, paypaq huk ruwachiy bloqueta qallari ukhupi churay, Waqachiyta ñit’iy, mach’aypa sonqo p’ullpuqiynintataq uyariy.",
+      "secrets": "Pakasqa p’ullpuqiykuna",
+      "secrets1": "Mach’ay k’anchapakuyta qallariptin, huk ritmo pruebata ruway. Kay tarisqakunaqa p’ullpuqiymanta, sunimanta, tankarpa llimp’inmantam.",
+      "help": {
+        "openMaker": {
+          "title": "Taki muyuchik ruwaqta kichay",
+          "text": "Llamkana pampaykipi taki muyuchik ruwaq bloqueta ñit’iy. Ukhupi sapa tankar churay bloquem huk tupunaman tukun, ñit’inaykipaq rakinaykipaqpas."
+        },
+        "saveRhythm": {
+          "title": "Taki muyuchikkunata waqaychay",
+          "text": "Taki muyuchik ruwaqpi p’ullpuqiyta ruway, chaymanta Taki muyuchikkunata waqaychayta ñit’iy. Llamkana pampapi ritmoykita hap’iq musuq ruwaymi rikhurin. Qallari ukhumanta waqyay programayki waqachinanpaq.",
+          "why": "Waqaychaspaqa ritmo yuyayniykim wakmanta llamk’achinayki siq’iman tukun."
+        },
+        "changeLength": {
+          "title": "Notakunapa sunin t’ikray",
+          "text": "Huk ritmota t’ikray, p’ullpuqiy llapanpi kikin suni manaña kananpaq. 1/1-pa rantinpi 1/2, 1/4 utaq huk chanita churay, wakmantataq uyariy.",
+          "why": "Aswan suni aswan pisi notakunam ritmopa siq’inta t’ikran, p’ullpuqiytaq purichkallanpuni."
+        },
+        "swapDrum": {
+          "title": "Huk tankarta churay",
+          "text": "Huk tankar churay bloquepi tankar menúta kichay, huk tankartataq akllay. Ukhupi kaq sapa notam chay tankarta waqachin."
+        },
+        "drumMachine": {
+          "title": "Tankar makinata waqaychay",
+          "text": "Huk ritmota ruwaspa, Taki muyuchik ruwaqpi Tankar makinata waqaychayta ñit’iy. Tankarkunata chaylla waqachiq ruwaytam ruwan. Llamk’achiy p’ullpuqiy tankar siq’i hina uyarikunanta munaspa."
+        }
+      },
+      "notYet": {
+        "title": "P’ullpuqiy Mach’ayqa upallanraqmi",
+        "text": "Choonqa Taki muyuchik ruwaqpi p’ullpuqiyta uyarin, ichaqa qallariqa manaraq waqaychasqa ritmota waqachinchu. Taki muyuchikkunata waqaychayta ñit’iy, taki muyuchik ruwayta tariy, qallari ukhumanta waqyay, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #3",
+        "2": "Capitánpa qelqanpa raphin #3",
+        "3": "Qhapaq kaqpa unanchan: Qatiq ñanqa kichakun takyasqa p’ullpuqiy t’ikrakuq ritmota apaptin."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "P’ullpuqiy Mach’aypa Waqaychaqnin",
+          "message": "Mach’aypa k’anchaykunaqa pachanpi k’anchapakunku. Lyrawan Choonwan ritmo ñanta Capitán Cadencepa qelqanpi waqaychanku."
+        },
+        "beatShaper": {
+          "label": "P’ullpuqiy Ruwaq",
+          "message": "Pakasqa tarisqa: P’ullpuqiy Ruwaq. Notaykikuna aswan suni aswan pisi kaptinmi mach’aypa p’ullpuqiynin chutakun t’oqyantaq."
+        },
+        "drumTaster": {
+          "label": "Tankar Malliq",
+          "message": "Pakasqa tarisqa: Tankar Malliq. Mach’ay perqamantam musuq tankar llimp’i rapan."
+        },
+        "drumMachineBuilder": {
+          "label": "Tankar Makina Ruwaq",
+          "message": "Pakasqa tarisqa: Tankar Makina Ruwaq. Mach’ayqa hunt’a tankar siq’iwanmi kutichin."
+        }
+      }
+    },
+    "4": {
+      "title": "Qhasqo, T’oqyay, T’aqllay: Ritmota Ruway",
+      "journalTitle": "Ukhu P’ullpuqiy Qocha K’uchu",
+      "doneTitle": "Ukhu P’ullpuqiy Qocha K’uchu tukusqa",
+      "learned": {
+        "1": "Frase ruwaq",
+        "2": "Iskay t’aqayuq siq’i",
+        "3": "Ukhuwan tankariy"
+      },
+      "story1": "P’ullpuqiy Mach’ayqa huk k’anchaq rumi qocha k’uchumanmi kichakun. Aqupi kimsa llamk’asqa unanchakuna k’anchanku: qhasqo, t’oqyay, t’aqllay. Choonqa siq’ita fierro qaranpi takan, rumikunataq kutichinku.",
+      "story2": "“Kay ritmoqa iskay kuskanniyuqmi”, nin Lyra. “Ukhu uyarikuykunata pachapi mapachasunchik chayqa, qocha k’uchum qatiq qhapaq kaqpa unanchanta rikuchinqa.”",
+      "mission": "Ukhu p’ullpuqiypa mapan",
+      "mission1": "Kaymi qocha k’uchu takasqan ritmo. Ñawpaqta Choonwan kuska sinchita niy, sapa cajapaq huk ukhu uyarikuy.",
+      "half1": "Kuskan 1: Qhasqo, T’aqllay, T’oqyay, T’aqllay, Qhasqo, T’aqllay, T’oqyay, T’aqllay",
+      "half2": "Kuskan 2: Qhasqo, T’aqllay, T’oqyay, T’aqllay, Qhasqo, T’aqllay, T’oqyay, T’aqllay-t’aqllay",
+      "mission2": "Iskaynin kuskankunaqa kikinmi qhipa cajakama. Chaypim ch’ulla t’aqllay iskay usqhay t’aqllayman tukun kikin pachapi, ritmotaq chiqanta qatiq muyuman purin. Takiqkunaqa chay usqhay iskaytaqa iskay chunka soqtayuq kaq notakuna nispam sutichanku.",
+      "mission3": "Frase ruwaqta kichay, sapa ukhu uyarikuymantaq paypa tankar sinrinta qoy. Cajakunata ñit’iy tankarkuna chay sinripi waqanankupaq, chaymanta Kuskan 1-ta ruway hina waqaychay. Kuskan 2-tapas kikillanta ruway.",
+      "mission4": "Iskaynin ruwaykunata qallari ukhumanta waqyay, kutipay bloquewan p’intuy, Waqachiytataq ñit’iy. Qocha k’uchuqa t’aqllaywanmi kutichinan.",
+      "secrets": "Pakasqa ukhu p’ullpuqiykuna",
+      "secrets1": "Qocha k’uchu t’aqllaywan kutichiyta qallariptin, huk ukhu-ritmo t’ikrayta ruway. Kay tarisqakunaqa siq’imanta, muyukunamanta, uyarikuy akllaymanta, wakmanta ruwaymantam.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Frase ruwaqta kichay",
+          "text": "Llamkana pampaykipi frase ruwaq bloqueta ñit’iy. Ukhupi sapa tankar bloquem huk sinriman tukun, sapa taki muyuchik bloquetaq chimpaq cajakunata qon."
+        },
+        "exportHalves": {
+          "title": "Iskay kuskankunata waqaychay",
+          "text": "Frase ruwaqpi ñawpaq kuskanta ruway, chaymanta Ruway hina waqaychayta ñit’iy. Iskay kaq kuskanta usqhay iskay chunka soqtayuq kaq tukukuyninwan ruway, chaytapas waqaychay. Iskaynin ruwaykunata qallari ukhumanta waqyay.",
+          "why": "Iskay kuskankunaqa waqyay-kutichiy siq’itam ruwanku: ñawpaq kuskanmi siq’ita churan, iskay kaq kuskantaq tukukuyta t’ikran."
+        },
+        "loopGroove": {
+          "title": "Ritmota muyuchiy",
+          "text": "Qallari ukhupi huk kutipay bloqueta churay, iskaynin ruwachiy bloquekunatataq ukhunman churay. Llapan ritmota 2 utaq 4 kutita kutipachiy.",
+          "why": "Huk ritmoqa aswan facilta sientekun wakmanta kutimuptin."
+        },
+        "swapBodySounds": {
+          "title": "Ukhu uyarikuykunata t’ikray",
+          "text": "Waqaychasqa ruwayniyki ukhupi huk tankar bloquepa tankar menúnta kichay, huk uyarikuytataq akllay, campana utaq t’aqllay hina.",
+          "why": "Pachaqa kikillanmi, ichaqa ritmopa llimp’inmi t’ikrakun."
+        },
+        "remixGroove": {
+          "title": "Kikiykipa ritmoykita ruway",
+          "text": "Iskay t’aqayuq ritmoyki llamk’aptinña, huk Frase ruwaq ruwayta waqaychay, utaq huk ruwayniykita qallari ukhupi huk kutita aswan waqyay.",
+          "why": "Qocha k’uchu mañakusqan ritmomanta aswan karumanmi siq’ita chutachkanki."
+        }
+      },
+      "notYet": {
+        "title": "Ukhu P’ullpuqiy Qocha K’uchuqa suyachkanmi",
+        "text": "Choonqa wakin takakuykunata uyarin, ichaqa qocha k’uchuqa iskay Frase ruwaq ruwaykunatam munan, qallari ukhumanta waqyasqata, kutipay bloquewan muyuchisqata. Iskaynin kuskankunata waqaychay, iskaynin ruwaykunata muyu ukhupi waqyay, chaymanta wakmanta qhawariy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #4",
+        "2": "Capitánpa qelqanpa raphin #4",
+        "3": "Qhapaq kaqpa unanchan: Qhapaq kaqpa punkunqa huk muyu ukhupi iskay ukhu p’ullpuqiy kutichiykunatam uyarin."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Ukhu P’ullpuqiy Ruwaq",
+          "message": "Qocha k’uchuqa iskay t’aqapi t’aqllaywan kutichin. Lyraqa ukhu ritmota Capitán Cadencepa qelqanpi qelqan."
+        },
+        "twoPartMapper": {
+          "label": "Iskay T’aqa Mapachaq",
+          "message": "Pakasqa tarisqa: Iskay T’aqa Mapachaq. Ñawpaq kuskaykiwan iskay kaq kuskaykiwanmi sut’ita kutichinakunku."
+        },
+        "loopLeader": {
+          "label": "Muyu Pusaq",
+          "message": "Pakasqa tarisqa: Muyu Pusaq. Ukhu p’ullpuqiyqa muyuchkan llapanku ritmota sientenankukama."
+        },
+        "bodySoundDesigner": {
+          "label": "Ukhu Uyarikuy Ruwaq",
+          "message": "Pakasqa tarisqa: Ukhu Uyarikuy Ruwaq. Kikin ritmom musuq uyarikuy llimp’iwan rimachkan."
+        },
+        "coveRemixer": {
+          "label": "Qocha K’uchu Wakmanta Ruwaq",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Yapasqa ukhu p’ullpuqiy yuyayniykim qocha k’uchuta musuq hinata tusuchin."
+        }
+      }
+    },
+    "5": {
+      "title": "Siq’i Tankarkunapa Qaqan",
+      "journalTitle": "Siq’i Tankar Qaqa",
+      "doneTitle": "Siq’i Tankar Qaqa tukusqa",
+      "learned": {
+        "1": "360 gradopa muyuynin",
+        "2": "Achka k’uchuyuq siq’ikuna",
+        "3": "Geometría ritmowan"
+      },
+      "story1": "Ukhu P’ullpuqiy Qocha K’uchu t’aqllaywan kutichisqanmanta, Capitán Cadencepa mapanqa kimsa k’anchaq siq’ikunaman k’uyukun. Choonqa sapa siq’ita ritmo hina uyarin: huk hunt’a muyu kikin p’ullpuqiykunaman rakisqa.",
+      "story2": "“Huk hunt’a muyuqa 360 gradom”, nin Choon. “Muyuyta patakunaman rakiy, tortugataq huk siq’ipa ritmonta siq’inqa.”",
+      "mission": "Siq’ipa ritmon",
+      "mission1": "Ch’ulla kutipay, ñawpaqman, paña bloquekunaqa Llamkana pampapi kaqña qallari bloque ukhupim kanan. Ñawpaqta tawa k’uchuta ruway, chaymanta paletamanta iskay qallari bloquekunata aysay, wak iskay siq’ikunatataq ladonpi ruway.",
+      "mission2": "Sapa muyuyqa huk hunt’a muyum patakunapura rakisqa: 360-ta 3-man rakispa 120, 4-man 90, 5-man 72. Lloq’eman muyuspaqa kikin siq’itam huk ladomanta siq’inki, chaypas allinmi.",
+      "secrets": "Pakasqa siq’i p’ullpuqiykuna",
+      "secrets1": "Kimsa siq’ikuna rikhuriptinku, huk aswan ukhu geometría yachayta ruway. Sapakamam huk insigniata pakan.",
+      "help": {
+        "divideCircle": {
+          "title": "Muyuta rakiy",
+          "text": "Paña bloqueman ángulota qelqanaykipa rantinpi, huk ÷ bloqueta churay, lloq’enpi 360-wan, pañanpitaq patakunapa yupayninwan. Bloquekunam ángulota tarisunki. Ima siq’ipaqpas allinmi, chayraykum patakunapa yupayllata t’ikranki.",
+          "why": "Huk hunt’a muyuta kikin patakunapura rakiyqa, huk hunt’a p’ullpuqiyta kikin notakunapura rakiy hinallam."
+        },
+        "useBox": {
+          "title": "Patakunata tikrakuqpi waqaychay",
+          "text": "Kutipaypa hawanpi huk takyachiy bloqueta churay, tikrakuqman munasqayki sutita qoy, patakunapa yupaynintataq ukhunman churay. Chaymanta kutipaypa yupayninman huk tikrakuq bloqueta churay, hukta 360 urapi kaq ÷ bloquepa pañanman. Kunanqa huk yupayllam llapan siq’ita kamachin.",
+          "why": "Tikrakuqqa takiq huk t’aqata huk kutilla qelqaspa achka chiqakunapi llamk’achisqan hinam, huk t’ikrayllawan llapan copiakuna t’ikrakunanpaq."
+        },
+        "colorShape": {
+          "title": "Sapa siq’ita llimp’iy",
+          "text": "Huk siq’ipa bloque montonninpa hawanpi, manaraq siq’iyta qallarichkaspa, llimp’ita churay utaq llimp’i rikchayta churay bloqueta churay, sapa siq’imantaq paypa llimp’inta qoy."
+        },
+        "extraPolygon": {
+          "title": "Soqta kaq siq’ita siq’iy",
+          "text": "Huk qallari montonta copiay, kutipay yupaytawan muyuytawan kuska t’ikray. Soqta patakuna 60-ta muyunku, pusaq 45-ta, qanchispaqtaq 360 ÷ 7-ta 51-man uraykachiyta atinki: qayllaqa allinmi. Aswan patakunata yapaspaykiqa, siq’iqa muyuman aswan qayllakun.",
+          "why": "Huk hunt’ata aswan aswan kikin t’aqakunaman rakiyqa nota chanikunapa llamk’ayninmi, hunt’a notamanta uraykuspa."
+        }
+      },
+      "notYet": {
+        "title": "Siq’i Qaqaqa pisillatam k’anchan",
+        "text": "Choonqa qaqapa huk t’aqantam rikun, ichaqa kimsantin siq’ikunatam munan: kutipay 3 paña 120-wan, kutipay 4 paña 90-wan, kutipay 5 paña 72-wan, sapakama kutipay ukhupi ñawpaqmanwan. Qallari bloquekuna ukhupi ruway, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #5",
+        "2": "Capitánpa qelqanpa raphin #5",
+        "3": "Qhapaq kaqpa unanchan: Sumaq Kawsaypa Sonqonqa kikin siq’i p’ullpuqiykunaman rakisqa muyukunatam uyarin."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Siq’i Qaqa Ruwaq",
+          "message": "Qaqaqa kimsa k’uchuyuq, tawa k’uchuyuq, pichqa k’uchuyuq ritmokunawanmi k’anchan. Lyraqa siq’i unanchata Capitán Cadencepa qelqanpi waqaychan."
+        },
+        "circleDivider": {
+          "label": "Muyu Rakiq",
+          "message": "Pakasqa tarisqa: Muyu Rakiq. 360 gradokunata rakirqanki, hunt’a notata p’ullpuqiykunaman rakisqa hina."
+        },
+        "boxGeometer": {
+          "label": "Tikrakuq Siq’iq",
+          "message": "Pakasqa tarisqa: Tikrakuq Siq’iq. Huk waqaychasqa yupayllam kunan siq’ipa kutipayninta muyuyninta pusan."
+        },
+        "reefColorist": {
+          "label": "Qaqa Llimp’iq",
+          "message": "Pakasqa tarisqa: Qaqa Llimp’iq. Geometría qaqaqa musuq llimp’iwanmi k’anchan."
+        },
+        "polygonExplorer": {
+          "label": "Siq’i Maskaq",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Capitán Cadence qaqapi mana unanchasqan musuq siq’itam siq’irqanki."
+        }
+      }
+    },
+    "6": {
+      "title": "Muyuq Achka Ritmokunapa Qochan",
+      "journalTitle": "Muyuq Achka Ritmoyuq Qocha",
+      "doneTitle": "Achka Ritmoyuq Qocha tukusqa",
+      "learned": {
+        "1": "Achka ritmokuna kuska",
+        "2": "Iskaykuna kimsakunapas",
+        "3": "Uyarikuywan kuska kuyuchiy"
+      },
+      "story1": "Siq’i Tankar Qaqata pasaspa, Lyraqa huk qochata tarin, chaypim iskay quchapa muyunkuna kuska tusunku. Hukninqa 2-pi takan. Hukninqa 3-pi takan. Choonqa pakallapi nin: “Chayqa achka ritmom: iskay ritmokuna kuska purinku, tupanku, t’aqakunkutaq.”",
+      "story2": "Capitán Cadencepa raphinmi nin: “P’ullpuqiykuna hukniray puriptinku, huk avatar kuyuyta rikuchichun, ñawiykikunapas ritmota uyarinankupaq.”",
+      "mission": "Qochapa ruwanan",
+      "mission1": "Llamkana pampapi kaq iskay taki muyuchik ruwaq bloquekunaqa 2-pi 3-pipas takankuñam, chayraykum kikillanta saqey. Wakin llapanmi ch’ullalla kachkan, k’askachinataq.",
+      "item1": "Avatar bloqueta qallari bloquepa urapinman k’askachiy, qhawana pampapi qhawanaykipaq huk tortuga kananpaq.",
+      "item2": "Sapa notapi ruway bloqueta urapinman k’askachiy, kikin qallari montonpi. Iskaynin bloquekunam chay montonpi kananku, mana chayqa manam imapas purinqachu.",
+      "item3": "Ruway paletamanta huk ruway bloqueta aysay, sutintaq ruway hinalla saqey, ukhunmantaq tortugata kuyuchiq imatapas churay. Ch’ulla paña, ÷ bloquekunaqa chaypaqmi kachkanku.",
+      "mission2": "Waqachiyta ñit’iy, uyariytaq 2 p’ullpuqiy muyuwan 3 p’ullpuqiy muyuwan wakmanta tupasqanku pachata.",
+      "secrets": "Pakasqa muyu yachaykuna",
+      "secrets1": "Qochaqa aswan unanchakunayuqmi ritmota musuq ñankunapi rikuchiq purikuqkunapaq.",
+      "help": {
+        "turnMotion": {
+          "title": "Sapa notapi muyuy",
+          "text": "Ruwayniyki ukhupi huk muyuy bloqueta churay, munasqayki ángulotataq qoy. 360 ÷ 4-qa tortugata tawa notapi hunt’ata muyuchin, aswan huch’uy ángulotaq allillamanta muyuq siq’ita siq’in.",
+          "why": "Muyuy ritmo kutipakusqan kikin pachapi wisq’akuptinqa, siq’ipa suninta rikunki mana yupaspa."
+        },
+        "noteMotion": {
+          "title": "Notapa suninta pusachun",
+          "text": "Muyuy bloqueykipa yupayninman huk nota valor bloqueta churay, pisi notaqa huch’uy muyuyta ruwananpaq, suni notataq hatun muyuyta. Nota valor waqachisqa notakunapas allinmi.",
+          "why": "Notapa suninqa ritmopa uyarinapaq aswan facil, rikunapaq aswan sasa t’aqanmi, chayraykum huk kutita siq’iyqa allin."
+        },
+        "pitchVoice": {
+          "title": "Huk muyuman kunkata qoy",
+          "text": "Huk taki muyuchik ruwaq ukhupi, tankar churay kasqan chiqapi huk kunka bloqueta churay, utaq rawkana churay bloqueta llamk’achiy. Wak muyutaq tankarpi saqey, iskay ritmokuna t’aqakusqankuta uyarinaykipaq.",
+          "why": "Achka ritmoqa iskay t’aqakuna hukniray kunkayuq kaptinmi aswan facil qatinapaq, chayraykum tankar muyukunaqa hanaq ura tankarkunata chaqrunku."
+        },
+        "extraRipple": {
+          "title": "Kimsa kaq muyuta yapay",
+          "text": "Huk taki muyuchik ruwaq bloqueta copiay, ritmontataq mana 2 mana 3 kaqman t’ikray. Tawa, pichqa, qanchis: sapakamam wak iskaywan hukniray pachapi tupan.",
+          "why": "Ritmokuna unay pachamanta wakmanta tupaspankum huk ritmoqa takyasqa musphachikuqtaq kuska kanman."
+        }
+      },
+      "notYet": {
+        "title": "Qochaqa upallanraqmi",
+        "text": "Choonqa 2 p’ullpuqiy 3 p’ullpuqiy muyukunata uyarin, ichaqa manaraq imapas kuyunchu. Avatar bloque, sapa notapi ruway bloque iskayninmi qallari bloquepa urapinman k’askachisqa kananku, mana ch’ullallachu. K’askachiy, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #6",
+        "2": "Capitánpa qelqanpa raphin #6",
+        "3": "Qhapaq kaqpa unanchan: Sumaq Kawsaypa Sonqonqa rikhurin hukniray p’ullpuqiykuna kuska puriptinku, sapakama paypa ñanninta mana chinkachispa."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Qocha Pusaq",
+          "message": "Iskaypi kimsapi muyukunaqa kuska muyuyta qallarinku. Lyraqa qochapa kuyuq ritmonta Capitán Cadencepa qelqanman yapan."
+        },
+        "extraRippleMaker": {
+          "label": "Yapa Muyu Ruwaq",
+          "message": "Pakasqa tarisqa: Yapa Muyu Ruwaq. Qochapa 2, 3 siq’inmanta aswan huk ritmo muyutam yaparqanki."
+        },
+        "avatarSpark": {
+          "label": "Avatar K’anchay",
+          "message": "Pakasqa tarisqa: Avatar K’anchay. Qochaqa kunanqa huk pukllaqniyuqmi."
+        },
+        "noteMotionMapper": {
+          "label": "Nota Kuyuy Mapachaq",
+          "message": "Pakasqa tarisqa: Nota Kuyuy Mapachaq. Kuyuchiyniykiqa nota chanikunatam uyarin, Capitán Cadence willasqan hina."
+        },
+        "singingRipple": {
+          "label": "Takiq Muyu",
+          "message": "Pakasqa tarisqa: Takiq Muyu. Kuyuq ritmoman kunkayuq huk kunkatam yaparqanki."
+        },
+        "spinChoreographer": {
+          "label": "Muyuy Tusuchiq",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Avatarniykiqa ritmowan kuskam muyun, qochapa muyunkunatataq t’aqakuspa kutimuspa rikuchin."
+        }
+      }
+    },
+    "7": {
+      "title": "Pusaqpa Unanchankunapa Muyun",
+      "journalTitle": "Pusaqpa Unancha Muyun",
+      "doneTitle": "Unancha Muyu tukusqa",
+      "learned": {
+        "1": "Lluqsichiy uyariypas",
+        "2": "+ -wan ruwasqa ruwakuypa sutinkuna",
+        "3": "Puchuwan yupay"
+      },
+      "story1": "Muyuq qochaqa Lyrata Choontawan Lluqsichiy Qocha K’uchumanmi apan. Chunka iskayniyuq huch’uy tankar tortugakunam hatun muyupi tiyachkanku tankarninkuta hap’ispa, manataq hukllapas uyarikunchu. “Manam p’ullpuqiyta sientenkuchu”, nin Choon. “Sapa tortugam paypa sutinta uyariyta suyachkan.”",
+      "story2": "Chawpipim Señor Tortuga sayachkan, pusaq. Capitán Cadencepa raphinmi nin: “Huk waqyaq, achka uyariqkuna. Wayraman huk sutita kachay, chay sutiyuq tortugallam kutichinqa.”",
+      "tricks": "Muyupaq iskay yachaykuna",
+      "tricks1": "Simikunata yapay. + bloqueqa yupaykunatam yapan, ichaqa simikunatapas huñunmanmi: “event” + 5 event5-man tukun.",
+      "tricks2": "Muyupi yupay. Puchu bloqueqa yupan, chaymanta wakmanta qallarin. Puchu 12-qa 0, 1, 2 … 11-llatam qon, chaymanta 0-man kutin. Compáspi p’ullpuqiykunata yupay hinam, ichaqa muyuqa 1-manta mana, 0-manta qallarin.",
+      "mission": "Muyupa ruwanan",
+      "mission1": "Llamkana pampapi kaq iskay ruwaykunaqa tankar tortugakunapaqñam, ladonpi kaq ch’ulla bloquekunataq yanapanaykikuna. Ruwanaykiqa pusaqta rikchachiymi.",
+      "item1": "Wiñaypaq bloqueta Señor Tortugapa qallari bloquenpa urapinman k’askachiy, chaymanta k’umu bloqueta ukhunman churay, pusaq muyupi purichkallananpaq.",
+      "item2": "Huk lluqsichiyta yapay, sutintaq + bloquewan ruwasqa kachun, event0, event1, event2 hinallataq waqyananpaq.",
+      "item3": "Puchu bloqueta llamk’achiy, yupay 11-manta 0-man kutinanpaq, pusaqtaq mana hayk’appas waqyanan tortugakunata tukunanpaq.",
+      "item4": "Tortuga allichay ruwayta waqaychay, sapa kuti … ruwachiy, xy churaytawan llamk’achin, sapa tankar tortuga sutinta uyarispa muyuman p’itanqa.",
+      "mission2": "Waqachiyta ñit’iy, chaymanta huk tankar tortugata ñit’iy kutichisqan uyarikuyta t’ikranaykipaq.",
+      "think": "Yuyaymanay",
+      "think1": "¿Imatam niyta munan lluqsichiy computadorakunamanta hawapi? ¿Pikunam uyarinku?",
+      "think2": "¿Imaynatam Señor Tortuga tankaqkunapa muyunpi 1, 2, 3 yupaq pusaq hina?",
+      "think3": "¿Imaraykum puchu 12 mana hayk’appas 12-man chayanmanchu?",
+      "think4": "¿Imam kanman iskay tortugakuna kikin sutita uyarinkuman chayqa?",
+      "secrets": "Pakasqa unanchakuna",
+      "secrets1": "Muyu muyuyta qallariptin, huk musuq yachayta ruway. Sapakamam huk insigniata pakan.",
+      "help": {
+        "addTurtles": {
+          "title": "Aswan tortugakunata yapay",
+          "text": "Huk qallari bloqueta yapay, sutinpaqtaq huk yupayta qoy, chaymanta tortuga allichay ruwayta waqyay chay sutita uyarinanpaq. Munasqayki tortugakunakama kutipay. Iskay kimsallam p’ullpuqiy purisqanta uyarinapaq, chunka iskayniyuqtaq hunt’a muyuta ruwanku.",
+          "why": "Tankar muyuqa sapa pukllaq huk t’aqallata hap’isqanmi, manam huk pukllaq llapanta hap’ispa pukllasqanchu."
+        },
+        "ringDrum": {
+          "title": "Tortugaman tankarninta qoy",
+          "text": "Tortuga allichay ruwayta kichay, sapa kuti … ruwachiy bloquepa ladonman huk tankar bloqueta churay, tortuga sutinta waqyaptinku uyarikunanpaq. Sapa tortugaman hukniray tankarta qoy, muyutaq hunt’a tankar huñuman tukunqa.",
+          "why": "Muyupi hukniray tankarkunam huk siq’i takakuykunata chiqap qatinapaq ritmoman tukuchin."
+        },
+        "toggleTrick": {
+          "title": "Iskay tankarkunapura t’ikray",
+          "text": "T’ikray ruway ukhupi, huk tikrakuqta 0-llaman utaq 1-llaman chayaq yapakuyman takyachiy: 1 − tikrakuq, utaq tikrakuq + 1 puchu 2. Ima hinapas yupayqa tortugata ñit’iptiyki sapa kutim t’ikrakun, iskay tankarkunamanta mayqinwanmi tortuga kutichinqa chaytam akllan.",
+          "why": "Huk pukllaqpi iskay uyarikuykunapura t’ikraspam huk tankaqqa backbeatta purichin mana iskay kaq makikunata munaspa."
+        },
+        "readBox": {
+          "title": "Tikrakuq hap’isqanta leey",
+          "text": "Huk tikrakuq bloqueta yupay rinan maypipas churay, programataq chaypi waqaychasqata leenqa, mana takyasqa chanita. Tankar, muyuy, qatiq waqyana tortuga: mayqinpas huk tikrakuqmanta lluqsimunmanmi.",
+          "why": "Pusaqqa yupayta umanpi hap’in, llapan t’aqataq leen; huk tikrakuqqa chay rakinakusqa yupay qelqasqam."
+        },
+        "turtleDance": {
+          "title": "Tortugakunata tusuchiy",
+          "text": "Tortuga allichay ruway ukhupi huk muyuy bloqueta yapay, sapa tortuga sutinta waqyaptinku pisillata kuyunanpaq. Ima ángulopas allinmi, 30 gradotaq facil ñawpaq pruebam.",
+          "why": "Pukllaqkunaqa manaraq waqachispa p’ullpuqiypi kuyunku, chhaynatam t’aqa kuska kan mana sinchita yupaspa."
+        }
+      },
+      "notYet": {
+        "title": "Muyuqa upallanraqmi",
+        "text": "Choonqa tortugakunata rikun, ichaqa manam pipas waqyanchu. Pusaqqa huk muyu ukhupi k’umutam munan, + bloquewan ruwasqa sutiyuq lluqsichiytam, puchu bloquetataq yupay 0-man kutinanpaq. Tortuga allichay ruwayta sapa kuti … ruwachiy, xy churay bloquekunantinwan waqaychay."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #7",
+        "2": "Capitánpa qelqanpa raphin #7",
+        "3": "Qhapaq kaqpa unanchan: Qhipa punkuqa kichakun huk kunka waqyaptin achkataq kutichiptinku, sapakama paypa kutinpi."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Muyu Pusaq",
+          "message": "Señor Tortuga huk sutita waqyan, huk tankar tortuga kutichin, muyutaq muyuyta qallarin. Lyraqa unancha muyuta Capitán Cadencepa qelqanman qelqan."
+        },
+        "toggleTrickster": {
+          "label": "T’ikray Yachaq",
+          "message": "Pakasqa tarisqa: T’ikray Yachaq. Huk huch’uy yapakuyllam kunan tankarta iskay uyarikuykunapura t’ikran."
+        },
+        "ringDrummer": {
+          "label": "Muyu Tankaq",
+          "message": "Pakasqa tarisqa: Muyu Tankaq. Lluqsichiy Qocha K’uchuqa suyasqan p’ullpuqiytam tukukuypi uyarin."
+        },
+        "turtleRingmaker": {
+          "label": "Tortuga Muyu Ruwaq",
+          "message": "Pakasqa tarisqa: Tortuga Muyu Ruwaq. Muyuykiqa p’ullpuqiyta llapan muyunpi pasachinankupaq tortugakunayuqmi."
+        },
+        "boxReader": {
+          "label": "Tikrakuq Leeq",
+          "message": "Pakasqa tarisqa: Tikrakuq Leeq. Pusaqqa tikrakuq ukhuta qhawarispa mayqin tankartam waqyanan chayta yachanmanmi."
+        },
+        "ringDancer": {
+          "label": "Muyu Tusuq",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Tankar tortugakunaqa kunanqa manam waqachillankuchu, sutinkuta waqyaptinku tusunkupas."
+        }
+      }
+    },
+    "8": {
+      "title": "Ch’aska K’anchay Hanaq Pachapa Takin",
+      "journalTitle": "Ch’aska K’anchay Hanaq Pacha Taki",
+      "doneTitle": "Ch’aska k’anchay hanaq pacha tukusqa",
+      "learned": {
+        "1": "Kunka pachapi",
+        "2": "Frase ruwaqwan takikuna",
+        "3": "Takipa siq’in A1 A2 B B A1 A2"
+      },
+      "story1": "Unancha muyupa qhipa waqyayninmi pachapa puntanpi kaq punkuta kichan. Chaypa qhipanpim Lyrawan Choonwan Ch’aska K’anchay Urqu Puntanman wichanku, maypim Hatun Taki ñawpaqta takisqa karqan. Hanaq pachaqa tutayaqmi. “Takiqa chinkaptinmi ch’askakuna upallarqanku”, nin Choon. “Takiwan kutichimuy, k’anchanqakutaq.”",
+      "story2": "Sapa ch’askam paypa kikin altonpi kachkan. Hanaq pachapi ura ch’askaqa ura notam, hanaq ch’askataq hanaq nota. Lloq’emanta pañaman leeyqa pachapi ñawpaqman leeymi. Chaymi kunka pachapi, ch’askakunataq ch’aska takipa ñawpaq frasenta qelqanku.",
+      "song": "Ch’aska taki",
+      "song1": "Manaraq ruwachkaspa huk kutita takiy, rinriykikuna maymanmi rin chayta yachanankupaq. Twinkle Twinkle kimsa frasekunayuqmi:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Sapa kunkam octava 4-ta llamk’achin, Frase ruwaqpa ritmontaq allinñam: soqta pisi notakuna huk suni notawan, sapa frasepaq qanchis ch’askakuna.",
+      "mission": "Urqu puntapa ruwanan",
+      "mission1": "Frase ruwaqqa do, re, mi, fa, sol, la-wan allichasqañam. Ch’askakunallatam churanayki.",
+      "item1": "Frase ruwaq bloqueta ñit’iy grillata kichanaykipaq, chaymanta cajakunata ñit’iy A1 frasepaq.",
+      "item2": "Ruway hina waqaychayta ñit’iy chay frase ruwayman tukunanpaq, chaymanta A2-ta B-tapas kikillanta ruway waqaychaytaq.",
+      "item3": "Kimsa waqaychasqa ruwayniykikunata qallari ukhupi ruwachiy bloquekunawan waqyay, takipa sinrinpi: A1 A2 B B A1 A2.",
+      "item4": "Waqachiyta ñit’iy. Ch’aska taki hina uyarikun chayqa, hanaq pacha k’anchan.",
+      "mission2": "Choonpa yachaynin sinrita yuyarinapaq: huk t’anta hina. Iskay A frasekunaqa hawapi t’antam, B-taq chawpipi hunt’achiq.",
+      "think": "Yuyaymanay",
+      "think1": "¿Takipa mayqin t’aqanmi wichan, mayqintaq kutimun uraykuspa?",
+      "think2": "¿Imaraykum B frase chawpipi iskay kutita waqan?",
+      "think3": "Huk ch’aska huk sinri hanaqman kuyunman chayqa, ¿chaypi takiqa aswan hanaq utaq aswan ura uyarikunmanchu?",
+      "secrets": "Pakasqa ch’aska k’anchay",
+      "secrets1": "Hanaq pacha k’anchariptin, huk musuq yuyayta ruway. Sapakamam huk insigniata pakan.",
+      "help": {
+        "renameChunks": {
+          "title": "Kimsa frasekunata sutichay",
+          "text": "Frase ruwaqqa waqaychasqa frasekunata action, action1, action2 nispa sutichan. Huk sutita ñit’iy, munasqaykita hawanpi qelqay, ruwachiy bloquekunatapas kikinman t’ikray. A1, A2, B-qa takipa siq’inta leenapaq hinam waqaychan, ichaqa Twinkle, Sparklepas allillataqmi.",
+          "why": "Takiqkunaqa chayraykum t’aqakunata letrakunawan unanchanku: letrakunam siq’ita huk qhawariyllapi rikuchin."
+        },
+        "changeOctave": {
+          "title": "Huk ch’askata hanaqman kachay",
+          "text": "Sapa kunka bloquem huk sutiyuq huk octavayuqtaq, kay takitaq tukuypi 4-ta llamk’achin. Hukninta huk yupayman t’ikray: 5 chay notata wichachin, 3 uraykachin. Huk frasepa qhipa notanpi ruway, uyariytaq frase mayman chayasqanta.",
+          "why": "Kikin nota suti huk octavapiqa kikin ch’askam aswan karumanta qhawasqa: aswan hanaq, ichaqa kikin notallam."
+        },
+        "useTranspose": {
+          "title": "Llapan takita kuyuchiy",
+          "text": "Qallari ukhupi kaq ruwachiy bloquekunata huk kuskan tono t’ikray bloque ukhuman churay. Sapa notam chay yupay semitonokama kuyun, takitaq siq’inta waqaychan."
+        },
+        "starDance": {
+          "title": "Takichkaptin siq’iy",
+          "text": "Huk frase ruwayniyki ukhupi huk muyuy bloqueta churay, tortuga sapa frasepi kuyunanpaq, chaymanta urapinman huk ñawpaqman bloqueta yapay. Ima ángulopas imatapas siq’inmi, sapa frasetaq qhawana pampapi paypa siq’inta saqen.",
+          "why": "Frasekunata kuska siq’isqata rikuspaqa A1 A2-pas kikin siq’i kasqanmi rikukun, hukniray notakunamanta qallarispa."
+        },
+        "harmonize": {
+          "title": "Iskay kaq kunkata yapay",
+          "text": "Iskay kaq qallari bloqueta yapay, kikin frase ruwaykunata urapinpi waqyay, Waqachiyta ñit’iptiyki iskay tortugakuna kuska takinankupaq. Iskay kaq montonta huk t’ikray bloquewan p’intuy, kunkakunataq armoníaman t’aqakunqa.",
+          "why": "Iskay kunkakuna huk takita takyasqa karupi takispaqa, chaymi aswan machu armonía."
+        }
+      },
+      "notYet": {
+        "title": "Ch’askakunaqa pisillatam k’anchanku",
+        "text": "Choonqa ch’aska takipa huk t’aqantam uyarin. Kimsantin frasekunata Frase ruwaqmanta ruway hina waqaychay: do do sol sol la la sol, chaymanta fa fa mi mi re re do, chaymanta sol sol fa fa mi mi re. Qallari ukhupi A1 A2 B B A1 A2 hina waqyay."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #8",
+        "2": "Capitánpa qelqanpa raphin #8",
+        "3": "Qhapaq kaq tarisqa: Hatun Takiqa wakmantam hunt’asqa, rikchachisqayki sapa wat’ataq kutichispa takin."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Ch’aska Takipa Waqaychaqnin",
+          "message": "Ch’aska ch’askamanta urqu puntaqa k’anchan, Hatun Takitaq kutimun. Lyraqa Capitán Cadencepa qelqanpa qhipa raphinta qelqan."
+        },
+        "sandwichNamer": {
+          "label": "T’anta Sutichaq",
+          "message": "Pakasqa tarisqa: T’anta Sutichaq. Frasekunaykiqa akllasqayki sutiyuqmi, chayraykum siq’iqa wayk’una qelqa hina leekun."
+        },
+        "highStar": {
+          "label": "Hanaq Ch’aska",
+          "message": "Pakasqa tarisqa: Hanaq Ch’aska. Huk notam kunan huk octavamanta k’anchan."
+        },
+        "starVariation": {
+          "label": "Ch’aska T’ikray",
+          "message": "Pakasqa tarisqa: Ch’aska T’ikray. Llapan takitam musuq chiqaman kuyuchirqanki, Mozart kikin kay takiwan ruwasqan hina."
+        },
+        "starDancer": {
+          "label": "Ch’aska Tusuq",
+          "message": "Pakasqa tarisqa: Ch’aska Tusuq. Tortugaqa takiwan kuskam muyun, takichkaspataq hanaq pachata siq’in."
+        },
+        "secondVoice": {
+          "label": "Iskay kaq Kunka",
+          "message": "Pakasqa Qhapaq Qolqe tarisqa. Iskay kaq qallari bloquem yapakun, ch’aska takitaq armoníayuq."
+        }
+      }
+    },
+    "9": {
+      "title": "P’ullpuqiypa K’anchana Wasin",
+      "journalTitle": "P’ullpuqiy K’anchana Wasi",
+      "doneTitle": "K’anchanaqa wakmantam p’ullpuqin",
+      "learned": {
+        "1": "Sonqo p’ullpuqiy",
+        "2": "P’ullpuqiy",
+        "3": "Tupuna"
+      },
+      "story1": "Urqu puntata pasaspa lamar quchaqa tutayan. Chaypim huk k’anchana wasi sayachkan hatun k’anchananwan mana kuyuspa, muyuyninta yupaq waqaychaqqa unayña ripusqanrayku. “Sapa wat’am relojninta chay k’anchaywan allicharqan”, nin Choon. “Huk sonqo p’ullpuqiyta qoy, rikchanqataq.”",
+      "story2": "Lyraqa makinta qhasqonman churan, kikinpa p’ullpuqiynintataq sienten: huk, iskay, huk, iskay. “Chaytam k’anchana munan”, nin. “Huk p’ullpuqiy mana hayk’appas pantaq.”",
+      "mission": "Tik tak",
+      "mission1": "Llamkana pampaykipiqa huk wiñaypaq bloqueñam muyuchkan, ukhunpitaq huk tankar nota. Ukhunpi tankaryuq iskay kaq notata yapay, hukniray tankartataq qoy, k’anchana tik tak nispa waqananpaq, mana kikillanta kutipanapaq. Waqachiyta ñit’iy, chaymanta k’anchana wasita qhawariy.",
+      "secrets": "Pakasqa ruedakuna",
+      "secrets1": "K’anchana muyuyta qallariptin, huk musuq ruedata malliy. Sapakamam huk insigniata pakan.",
+      "help": {
+        "swingPendulum": {
+          "title": "Péndulota kuyuchiy",
+          "text": "Muyupa sapa notanpi huk mayman churay bloqueta churay: hukninta pisilla lloq’eman qhawaq, hukninta pisilla pañaman. Tortugaqa metrónomopa makin hinam kuyun."
+        },
+        "changeTempo": {
+          "title": "Tempota t’ikray",
+          "text": "Wiñaypaq bloquepa hawanpi huk llapanpa tempon bloqueta churay, minutopi p’ullpuqiykunatataq t’ikray. Aswan hatun yupayqa k’anchanata phawachin, aswan huch’uytaq samachin."
+        },
+        "setMeter": {
+          "title": "Tupunata churay",
+          "text": "Wiñaypaq bloquepa hawanpi huk tupuna churay bloqueta churay, 1/4-pa 4 p’ullpuqiyninkuna hina. Kunanqa programam p’ullpuqiykunata compáskunapi yupan."
+        },
+        "colorBeat": {
+          "title": "Sapa p’ullpuqiyta llimp’iy",
+          "text": "Huk tupuna churay bloque yupachkaptinña, p’ullpuqiyta yupay bloquem kunan kachkanki chay p’ullpuqiyta qon. P’ullpuqiyta yupayta llimp’i rikchayta churayman churay, k’anchanataq sapa p’ullpuqiypi llimp’inta t’ikran. Llimp’ikuna kaqlla rikhurinku chayqa ñawpaqta mirachiy, llimp’i rikchayqa 0-manta 100-kamam rin.",
+          "why": "P’ullpuqiyta kuska uyarispa rikuspaqa, p’ullpuqiywan ritmowan hukniray kasqanta aswan facilta sientekun."
+        }
+      },
+      "notYet": {
+        "title": "K’anchanaqa puñuchkanraqmi",
+        "text": "Choonqa huk tankarllata uyarin muyuspa muyuspa, ichaqa metrónomoqa iskay hukniray uyarikuykunatam munan tik tak ninanpaq. Wiñaypaq bloque ukhupi tankaryuq huk notata yapay, hukniray tankartataq qoy, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #9",
+        "2": "Capitánpa qelqanpa raphin #9",
+        "3": "Qhapaq kaqpa unanchan: K’anchayqa llapan wat’akunapaq kuskam pachata waqaychan."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "K’anchana Waqaychaq",
+          "message": "Tik, tak. Hatun k’anchanaqa p’ullpuqiykiwan muyun, huk k’anchaytaq yaku hawanta pichan."
+        },
+        "pendulumSwinger": {
+          "label": "Péndulo Kuyuchiq",
+          "message": "Pakasqa tarisqa: Péndulo Kuyuchiq. Tortugaqa p’ullpuqiywan lloq’eman pañaman k’umukun, chiqap metrónomo hina."
+        },
+        "tempoMaster": {
+          "label": "Tempo Yachaq",
+          "message": "Pakasqa tarisqa: Tempo Yachaq. K’anchanaqa phawaq sonqo hina phawanmanmi, utaq puñuq sonqo hina samanmanmi."
+        },
+        "meterMarker": {
+          "label": "Tupuna Unanchaq",
+          "message": "Pakasqa tarisqa: Tupuna Unanchaq. Lyraqa hayk’a p’ullpuqiykuna, ima hinataq kasqanta qelqan, k’anchanataq compáskunapi yupayta qallarin."
+        },
+        "beatPainter": {
+          "label": "P’ullpuqiy Llimp’iq",
+          "message": "Pakasqa tarisqa: P’ullpuqiy Llimp’iq. K’anchayqa sapa p’ullpuqiypi llimp’inta t’ikran, chayraykum p’ullpuqiyta rikunki uyarinkitaq."
+        }
+      }
+    },
+    "10": {
+      "title": "Chay Takiq Rumikuna",
+      "journalTitle": "Takiq Rumikuna",
+      "doneTitle": "Rumikunaqa makiykimanmi kutichinku",
+      "learned": {
+        "1": "Ñit’iy ruwakuykuna",
+        "2": "Ruwaykuna",
+        "3": "Rimanakuq programakuna"
+      },
+      "story1": "Qhipa qocha patapi, huk sinri hatun rumikuna aqupi sayachkanku. Lyraqa huknin takan, manataq imapas kanchu. “Manam p’akisqachu kanku”, nin Choon. “Suyachkankum. Kay hina rumiqa pillapas llamiptinmi takin, pillapas imatam takinan chayta willananmi.”",
+      "story2": "Chiqap pianopiqa huk teclam martillota tanqan, martillotaq huk cuerdata waqtan, cuerdataq takin. Kaypiqa huk ñit’iymi martillo, akllasqayki notataq cuerda.",
+      "mission": "Iskay rumikuna, iskay kunkakuna",
+      "mission1": "Huk rumim llamk’anña. Tortugan, sol sutiyuq, tortuga ñit’isqa kaptin nispa uyarin, tupaq ruwaytaq sol waqachin. Qallari, tortuga ñit’isqa kaptin, ruway bloquekunata copiay iskay kaq teclata ruwanaykipaq paypa kikin sutinwan paypa kikin notanwan, Waqachiyta ñit’iy, chaymanta rumikunaykita ñit’iy.",
+      "secrets": "Pakasqa kunkakuna",
+      "secrets1": "Iskay rumikuna kutichisuptiyki, huk musuq yuyayta ruway. Sapakamam huk insigniata pakan.",
+      "help": {
+        "nameKeys": {
+          "title": "Teclaykikunata sutichay",
+          "text": "Sapa teclapa qallari montonninpa hawanpi huk suti churay bloqueta churay, sapa teclamantaq paypa kikin sutinta qoy, do, re hina."
+        },
+        "spreadKeys": {
+          "title": "Teclakunata t’aqay",
+          "text": "Sapa teclapa qallari montonninpa hawanpi huk xy churay bloqueta churay, sapa teclapaq hukniray x-wan, rumikuna aqupi t’aqasqa sayanankupaq."
+        },
+        "addDrum": {
+          "title": "Huk tankarta yapay",
+          "text": "Huk tecla ruwaypi huk nota ukhuman huk tankar bloqueta churay, chay rumi notan urapi tankarwan kutichinanpaq."
+        },
+        "addAvatar": {
+          "title": "Huk avatarta yapay",
+          "text": "Huk teclapa qallari montonninpa hawanpi huk avatar bloqueta churay, huk siq’isqatataq akllay, sapa tecla paypa kikin uyanta churakunanpaq."
+        }
+      },
+      "notYet": {
+        "title": "Rumikunaqa upallallam kanku",
+        "text": "Choonqa huk rumi makiykiman kutichisqanta uyarin, ichaqa pianoqa huk teclamanta aswantam munan. Bloquekunata copiay iskay kaq teclata ruwanaykipaq paypa kikin notanwan, chaymanta Llamkasqayta qhawariyta ñit’iy."
+      },
+      "rewards": {
+        "1": "Takipa p’itin #10",
+        "2": "Capitánpa qelqanpa raphin #10",
+        "3": "Qhapaq kaqpa unanchan: Huk rumiqa llamiq makillamanmi kutichin."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Rumi Takiq",
+          "message": "Ñawpaq rumita llamiptiyki takin, chaymanta iskay kaq hukniray kunkawan kutichin. Qocha patam wakmanta pianoyuq."
+        },
+        "keyNamer": {
+          "label": "Tecla Sutichaq",
+          "message": "Pakasqa tarisqa: Tecla Sutichaq. Sapa rumim kunan kikinpa sutinta yachan, Lyrataq mayqintapas waqyanmanmi."
+        },
+        "keySpacer": {
+          "label": "Tecla T’aqaq",
+          "message": "Pakasqa tarisqa: Tecla T’aqaq. Rumikunaqa aqupi t’aqasqam sayanku, makiykitaq mana hayk’appas iskayta kuskata waqtanchu."
+        },
+        "drumKey": {
+          "label": "Tankar Tecla",
+          "message": "Pakasqa tarisqa: Tankar Tecla. Huk rumim notan urapi tankarwan kutichin, aqutaq pisillata kuyun."
+        },
+        "avatarKey": {
+          "label": "Rumipa Uyan",
+          "message": "Pakasqa tarisqa: Rumipa Uyan. Sapa teclam paypa kikin uyanta churakun, qocha pataqa qanta kutichispa qhawasunki."
+        }
+      }
+    }
+  }
+}

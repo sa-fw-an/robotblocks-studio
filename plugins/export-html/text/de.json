@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Webseite",
+  "description": "Speichert dein Projekt als eine Webseite, die es spielt, ohne Editor und ohne Installation, und öffnet so eine Seite wieder als ihr Projekt.",
+  "label": "Webseite, die es spielt (HTML)",
+  "notOurPage": "Diese Webseite enthält kein Projekt. Öffne eine Seite, die diese App mit Exportieren gespeichert hat."
+}

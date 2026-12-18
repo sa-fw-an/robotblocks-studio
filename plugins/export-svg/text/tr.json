@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG dışa aktarma",
+  "description": "Sahnedeki çizimi SVG dosyası olarak kaydeder: çizgiler, dolgular ve kelimeler, her boyutta keskin kalan şekiller olur.",
+  "label": "Sahne çizimi (SVG)",
+  "labelNow": "Sahnenin şu anki çizimi (SVG)",
+  "save-svg": {
+    "label": "SVG olarak kaydet",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Sahnenin çizimini şu anki hâliyle SVG dosyası olarak kaydeder."
+  },
+  "no-background": {
+    "label": "arka plan yok",
+    "help": "Bu çalışmanın kaydettiği SVG dosyalarına arka planı koymaz, böylece çizim saydam bir arka planda durur."
+  }
+}

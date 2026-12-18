@@ -2,7 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, openFile, pickPreset, turnOnPlugins } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { exportFromProjectMenu } from './project-menu-page';
+import { turnOnPlugins } from './settings-page';
+import { openFile } from './open-project-page';
 
 const EXPORT_TONES = readFileSync(new URL('../tests/projects/export-tones.json', import.meta.url));
 
@@ -19,13 +22,9 @@ const SOUNDING_RMS = 0.05;
 const SILENT_RMS = 0.001;
 const A4_KEY = 69;
 
-async function exportFile(page: Page, label: RegExp): Promise<Buffer> {
-  await chooseProjectAction(page, 'Export…');
-  const download = page.waitForEvent('download');
-  await page.getByRole('dialog', { name: 'Export' }).getByRole('button', { name: label }).click();
-  const file = await readFile(await (await download).path());
-  await page.keyboard.press('Escape');
-  return file;
+async function exportFile(page: Page, fileType: string): Promise<Buffer> {
+  const download = await exportFromProjectMenu(page, fileType);
+  return readFile(await download.path());
 }
 
 // How loud the left channel is between two run times: the root of the mean square of its samples.
@@ -55,7 +54,7 @@ test.beforeEach(async ({ page }) => {
 test('Export… makes a MIDI file: format 1, 480 ticks to a quarter note, with the A4 notes', async ({
   page,
 }) => {
-  const midi = await exportFile(page, /^MIDI file/);
+  const midi = await exportFile(page, 'MIDI file');
 
   expect(midi.toString('latin1', 0, 4)).toBe('MThd');
   expect(midi.readUInt16BE(8)).toBe(1);
@@ -66,7 +65,7 @@ test('Export… makes a MIDI file: format 1, 480 ticks to a quarter note, with t
 test('Export… makes a WAV file with an exact header and length, sounding where live play books its notes', async ({
   page,
 }) => {
-  const wav = await exportFile(page, /^WAV sound file/);
+  const wav = await exportFile(page, 'WAV sound file');
 
   const dataBytes = WAV_SECONDS * SAMPLE_RATE * BYTES_PER_FRAME;
   expect(wav.toString('latin1', 0, 4)).toBe('RIFF');
@@ -111,7 +110,7 @@ test('a WAV export plays each instrument at its set loudness, within 1.5 dB', as
   });
   await expect(page.locator('.rbs-title-name')).toHaveText('Loudness');
 
-  const wav = await exportFile(page, /^WAV sound file/);
+  const wav = await exportFile(page, 'WAV sound file');
 
   for (const [index, [instrument, expectedDecibels]] of NOTE_DECIBELS.entries()) {
     const start = index * NOTE_GAP_SECONDS;

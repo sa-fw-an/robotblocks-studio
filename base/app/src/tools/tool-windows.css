@@ -47,58 +47,38 @@
   outline-offset: -2px;
 }
 
-/* Dragging the title bar moves the window, so the browser must not scroll the page. */
-.rbs-tool-header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0.875rem 0.1875rem;
-  border-block-end: 1px solid var(--ui-border);
-  background: var(--rbs-surface-sunken);
-  touch-action: none;
-  user-select: none;
-}
-
-.rbs-tool-header > .rbs-icon {
-  flex: none;
-  color: var(--ui-accent);
-}
-
-.rbs-tool-window[data-mode='floating']:not([data-maximized]) .rbs-tool-header {
-  cursor: grab;
-}
-
-.rbs-tool-title {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  font-size: var(--rbs-text-md);
-  font-weight: var(--rbs-weight-strong);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.rbs-tool-buttons {
-  display: flex;
-  flex: none;
-}
-
+/* The body measures its own width, so a tool's CSS can reflow with @container as the window is resized. */
 .rbs-tool-body {
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  container-type: inline-size;
   overflow: auto;
+  font-size: var(--rbs-text-md);
+  line-height: 1.45;
+}
+
+/* A tool's own controls are compact, so a small window still has room for its work. */
+.rbs-tool-body :is(button, input) {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
   font-size: var(--rbs-text-md);
 }
 
-/* A tool's own controls are full touch targets in the theme's colours, like the dialogs'. */
-.rbs-tool-body :is(button, input, select) {
+/* A finger needs a full touch target: on a touch screen, and in a phone's full-screen sheet. */
+@media (pointer: coarse) {
+  .rbs-tool-body :is(button, input) {
+    min-height: var(--rbs-touch);
+  }
+}
+
+.rbs-tool-window[data-mode='sheet'] .rbs-tool-body :is(button, input) {
   min-height: var(--rbs-touch);
-  padding: 0 0.75rem;
 }
 
 .rbs-tool-body button {
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -121,21 +101,54 @@
   color: var(--ui-textOnColor);
 }
 
-/* Only a real mouse hovers; hovering changes only the border. */
+/* An off main action stays a soft accent, so it still reads as the main one but clearly waits. */
+.rbs-tool-body button.rbs-tool-main:disabled {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+  color: var(--ui-muted);
+}
+
+/* Only a real mouse hovers; hovering changes only the colours. */
 @media (hover: hover) {
   .rbs-tool-body button:not(:disabled, [aria-pressed='true'], .rbs-tool-main):hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-sunken);
   }
+
+  .rbs-tool-body button.rbs-tool-main:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
+  }
 }
 
-.rbs-tool-body :is(input, select) {
+.rbs-tool-body :is(input, .rbs-dropdown) {
   border-color: var(--rbs-border-strong);
 }
 
-.rbs-tool-body :is(button, input, select):focus-visible {
+.rbs-tool-body :is(button, input):focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: 1px;
+}
+
+/* A box being typed in gets an accent edge, its focus outline hugs it, and a soft halo shows round both. */
+.rbs-tool-body :is(input:not([type='range'], [type='checkbox'], [type='radio']), textarea):focus {
+  border-color: var(--ui-accent);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 16%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-body button {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .rbs-tool-body :is(input, textarea) {
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
 }
 
 .rbs-tool-body table {
@@ -154,7 +167,7 @@
   flex-direction: column;
   gap: 0.75rem;
   box-sizing: border-box;
-  padding: 0.75rem;
+  padding: 0.875rem 1rem;
 }
 
 /* A row of a tool's controls that wraps when the window is narrow. */

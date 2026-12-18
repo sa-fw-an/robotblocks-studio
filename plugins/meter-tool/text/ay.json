@@ -1,0 +1,36 @@
+{
+  "title": "Compás kasta",
+  "description": "Mä compásan p'ullpuqiynak ajllim, kawkïrinakas ch'amapxi uksa, ist'am, ukat bloquenakjam imam.",
+  "templates": {
+    "meter": "compás kasta"
+  },
+  "meter": {
+    "label": "compás kasta",
+    "help": "Compás kasta herramienta jist'arañatak ch'iqt'am. Compás kastapat qalltañatakix manqhar mä compás kasta uchaña bloque uchantam."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquenak luraña",
+  "beats": "Mä compásan p'ullpuqiynaka",
+  "beatValue": "P'ullpuqiy chani",
+  "beatValueTop": "P'ullpuqiy chani, patxa jakhu",
+  "beatValueBottom": "P'ullpuqiy chani, aynacha jakhu",
+  "over": "/",
+  "hint": "Ch'amani jan ukax llamp'u lurañatakix mä p'ullpuqiy ch'iqt'am. Ch'amani p'ullpuqiynakax juk'amp jach'at waqi.",
+  "strongBeats": "Ch'amani p'ullpuqiynaka",
+  "beat": "P'ullpuqiy {number}",
+  "toolLine": "Sapa compásan p'ullpuqiynak ajlliña",
+  "commonBeatValues": "Uñt'at p'ullpuqiy chaninaka",
+  "strong": "ch'amani",
+  "weak": "llamp'u",
+  "status": {
+    "strong": "{sign}: ch'amani p'ullpuqiynaka {beats}",
+    "noStrong": "{sign}: janiw ch'amani p'ullpuqiyax utjkiti",
+    "made": "Compás kasta bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+  },
+  "more": "Juk'amp lurawinaka",
+  "reset": "Herramienta bloquen compásapar kutt'ayaña",
+  "steps": {
+    "makeMeter": "Compás kasta bloquenak luraña"
+  }
+}

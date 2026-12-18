@@ -4,65 +4,141 @@
   "changes": [
     {
       "kind": "addBlock",
-      "id": "rm1",
-      "block": { "name": "drums.play-drum", "slots": { "drum": "snare" } }
+      "id": "rm5",
+      "block": {
+        "name": "drums.play-drum",
+        "slots": {
+          "drum": "snare"
+        }
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "rm4",
+      "block": {
+        "name": "music.note",
+        "slots": {
+          "value": "1/4"
+        },
+        "inside": {
+          "do": "rm5"
+        }
+      }
     },
     {
       "kind": "addBlock",
       "id": "rm2",
-      "block": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "rm1" } }
-    },
-    { "kind": "addBlock", "id": "rm3", "block": { "name": "music.rest" } },
-    {
-      "kind": "addBlock",
-      "id": "rm4",
-      "block": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "rm3" } }
-    },
-    {
-      "kind": "addBlock",
-      "id": "rm5",
       "block": {
         "name": "logic.repeat",
-        "slots": { "times": 2 },
-        "inside": { "do": "rm2" },
-        "next": "rm4"
+        "slots": {
+          "times": 2
+        },
+        "next": "rm3",
+        "inside": {
+          "do": "rm4"
+        }
       }
     },
     {
       "kind": "addBlock",
       "id": "rm6",
       "block": {
-        "name": "logic.action",
-        "slots": { "name": "snare action" },
-        "inside": { "do": "rm5" }
+        "name": "music.rest"
       }
     },
-    { "kind": "addStack", "index": 1, "stack": { "top": "rm6", "x": 460, "y": 60 } },
     {
       "kind": "addBlock",
-      "id": "rm7",
-      "block": { "name": "drums.play-drum", "slots": { "drum": "kick" } }
+      "id": "rm3",
+      "block": {
+        "name": "music.note",
+        "slots": {
+          "value": "1/2"
+        },
+        "inside": {
+          "do": "rm6"
+        }
+      }
     },
     {
       "kind": "addBlock",
-      "id": "rm8",
-      "block": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "rm7" } }
+      "id": "rm1",
+      "block": {
+        "name": "logic.action",
+        "slots": {
+          "name": "snare action"
+        },
+        "inside": {
+          "do": "rm2"
+        }
+      }
     },
     {
-      "kind": "addBlock",
-      "id": "rm9",
-      "block": { "name": "logic.repeat", "slots": { "times": 2 }, "inside": { "do": "rm8" } }
+      "kind": "addStack",
+      "index": 1,
+      "stack": {
+        "top": "rm1",
+        "x": 420,
+        "y": 60
+      }
     },
     {
       "kind": "addBlock",
       "id": "rm10",
       "block": {
-        "name": "logic.action",
-        "slots": { "name": "kick action" },
-        "inside": { "do": "rm9" }
+        "name": "drums.play-drum",
+        "slots": {
+          "drum": "kick"
+        }
       }
     },
-    { "kind": "addStack", "index": 2, "stack": { "top": "rm10", "x": 700, "y": 60 } }
+    {
+      "kind": "addBlock",
+      "id": "rm9",
+      "block": {
+        "name": "music.note",
+        "slots": {
+          "value": "1/2"
+        },
+        "inside": {
+          "do": "rm10"
+        }
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "rm8",
+      "block": {
+        "name": "logic.repeat",
+        "slots": {
+          "times": 2
+        },
+        "inside": {
+          "do": "rm9"
+        }
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "rm7",
+      "block": {
+        "name": "logic.action",
+        "slots": {
+          "name": "kick action"
+        },
+        "inside": {
+          "do": "rm8"
+        }
+      }
+    },
+    {
+      "kind": "addStack",
+      "index": 2,
+      "stack": {
+        "top": "rm7",
+        "x": 740,
+        "y": 60
+      }
+    }
   ],
-  "focus": ["rm6", "rm10"]
+  "focus": ["rm1", "rm7"]
 }

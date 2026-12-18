@@ -1,14 +1,15 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { IconButton } from '@rbs/plugin-api';
-import type { AppWindowProps } from './AppWindow';
+import { IconButton, pluginOfName } from '@rbs/plugin-api';
+import type { AppWindowProps } from './app-window-props';
 import { listBaseSettings } from './base-settings';
-import { ProjectActions } from './ProjectActions';
-import { listSettingSections } from './setting-sections';
+import { GENERAL_SECTION, listSettingSections } from './setting-sections';
+import type { SettingsDoor, SettingsPlace } from './settings-door';
 import { SettingsScreen } from './SettingsScreen';
 
+type SettingsProps = AppWindowProps & { place: SettingsPlace; close: () => void };
+
 // The settings screen lists the App's own sections, then one per plugin.
-function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
+function Settings(props: SettingsProps): ReactNode {
   const { kernel } = props;
   const sections = listSettingSections(
     listBaseSettings(Object.keys(props.languages)),
@@ -16,56 +17,27 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
     kernel.plugins,
     props.findText,
   );
-  const projectActions = (
-    <ProjectActions
-      storage={props.projectStorage}
-      findText={props.findText}
-      announcer={props.announcer}
-      examples={props.examples}
-      openPlugins={props.openPlugins}
-      closeSettings={props.close}
-      exportParts={{
-        kernel,
-        readProject: () => props.project.read(),
-        lastSeed: () => props.run.read().seed,
-        whileExporting: (work) => props.run.whileExporting(work),
-        blocksPicture: props.blocksPicture,
-        playerPage: props.playerPage,
-      }}
-      plugins={kernel.plugins.map((plugin) => plugin.info)}
-      openTool={(tool) => {
-        props.toolStore.open(tool);
-      }}
-      presets={props.presets}
-      mergeSpot={props.mergeSpot}
-      installOffer={props.installOffer}
-      notifications={props.notifications}
-      openReport={props.openReport}
-    />
-  );
-  return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
+  const valueOptions = (fullName: string) => {
+    const definition = kernel.registry.settings.get(fullName);
+    if (definition?.type !== 'text' || definition.pickFrom === undefined) return undefined;
+    return definition.pickFrom(kernel.apiFor(pluginOfName(fullName)));
+  };
+  return <SettingsScreen {...props} sections={sections} valueOptions={valueOptions} />;
 }
 
-/** The gear button and the screen it opens, with the project actions as its first section. */
-export function SettingsButton(props: AppWindowProps): ReactNode {
-  const [isOpen, setIsOpen] = useState(false);
+/** The gear button, and the settings screen wherever it was opened from. The gear opens it at General. */
+export function SettingsButton(props: AppWindowProps & { door: SettingsDoor }): ReactNode {
+  const { door } = props;
   return (
     <>
       <IconButton
         icon="settings"
         label={props.findText('window.openSettings')}
         onClick={() => {
-          setIsOpen(true);
+          door.open({ section: GENERAL_SECTION });
         }}
       />
-      {isOpen && (
-        <Settings
-          {...props}
-          close={() => {
-            setIsOpen(false);
-          }}
-        />
-      )}
+      {door.place !== undefined && <Settings {...props} place={door.place} close={door.close} />}
     </>
   );
 }

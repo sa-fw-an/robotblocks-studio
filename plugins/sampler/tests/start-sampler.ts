@@ -17,6 +17,7 @@ import type {
   SoundPitchService,
   SoundService,
 } from '../../sound/services';
+import { vi } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 
@@ -66,15 +67,22 @@ function makeFakeSound(calls: Calls): SoundService {
     stopInstrument: () => undefined,
     holdNow: () => undefined,
     releaseNow: () => undefined,
+    playPreview: () => () => undefined,
   };
 }
 
 // A microphone that says yes, or no when `isMicRefused`, and records RECORDED_CLIP.
 function makeFakeMic(calls: Calls, isMicRefused: boolean): SoundMicService {
   return {
-    open: () => Promise.resolve(false),
-    read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
-    close: () => undefined,
+    open: () => {
+      calls.mic.push('open');
+      return Promise.resolve(!isMicRefused);
+    },
+    // The fake hears la 4, a little sharp.
+    read: () => ({ loudness: 50, hz: 442 }),
+    close: () => {
+      calls.mic.push('close');
+    },
     startRecording: () => {
       calls.mic.push('start');
       return Promise.resolve(!isMicRefused);
@@ -110,6 +118,14 @@ export function samplerProject(inside: ProjectBlock[] = []): Project {
     blocks,
   };
 }
+
+// This page has no audio decoder, so every file decodes as one short loud-then-quiet sound.
+class FakeDecoder {
+  decodeAudioData(): Promise<{ getChannelData: () => Float32Array }> {
+    return Promise.resolve({ getChannelData: () => new Float32Array([0.9, -0.5, 0.1, 0]) });
+  }
+}
+vi.stubGlobal('OfflineAudioContext', FakeDecoder);
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, standInContents: PluginContents): CatalogEntry {

@@ -2,15 +2,27 @@
   "title": "Stage",
   "description": "The drawing area, its background and grids, and colours.",
   "picture": "The stage picture",
+  "buttons": {
+    "grid": "Grid",
+    "clear": "Clear the stage",
+    "clearTitle": "Clear the stage?",
+    "clearWords": "This erases the drawing, takes everything off the stage and hides the grid. Your blocks stay as they are.",
+    "clearStops": "The program stops first.",
+    "clearConfirm": "Clear",
+    "cancel": "Cancel"
+  },
   "palettes": {
     "stage": "Stage"
   },
   "settings": {
     "keepDrawing": {
-      "label": "Keep the drawing when Play starts again"
+      "label": "Keep the drawing when Play starts again",
+      "help": "When on, Play draws over what is already on the stage instead of starting clean."
     },
     "background": {
       "label": "Default background",
+      "help": "The colour of the stage before a block sets one.",
+      "look": "Follow the app’s look",
       "white": "White",
       "grey": "Grey",
       "black": "Black",
@@ -44,12 +56,16 @@
   },
   "set-background": {
     "label": "background",
-    "slots": { "color": "colour" },
+    "slots": {
+      "color": "colour"
+    },
     "help": "Fills the stage behind the drawing with a colour."
   },
   "show-grid": {
     "label": "show grid",
-    "slots": { "grid": "grid" },
+    "slots": {
+      "grid": "grid"
+    },
     "help": "Shows a grid behind the drawing, to help you place things. Pick none to hide it.",
     "options": {
       "none": "none",
@@ -60,7 +76,10 @@
   },
   "scroll": {
     "label": "scroll",
-    "slots": { "x": "x", "y": "y" },
+    "slots": {
+      "x": "x",
+      "y": "y"
+    },
     "help": "Moves the view across the stage by x and y, so you see a different part of the drawing."
   },
   "left": {
@@ -89,7 +108,15 @@
   },
   "fixed-color": {
     "label": "colour",
-    "slots": { "value": "colour" },
+    "slots": {
+      "value": "colour"
+    },
     "help": "A colour. Put it in a slot that takes a colour."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Clear the stage, after asking"
+    }
   }
 }

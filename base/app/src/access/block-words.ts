@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { assetIdOf, isList, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AssetRef,
   BlockDefinition,
@@ -11,7 +11,6 @@ import type {
   SlotDefinition,
   SlotTypeName,
 } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
 import { chosenAsset, wantedFileWords } from '../editor/file-face';
@@ -70,7 +69,10 @@ function readValue(
   if (value === undefined || value === null || value === '')
     return reading.findText('access.empty');
   if (isList(value)) return value.map((item) => readValue(reading, item, slotType)).join(', ');
-  if (typeof value === 'object' && (pluggedBlockId(value) !== undefined || 'asset' in value)) {
+  if (
+    typeof value === 'object' &&
+    (pluggedBlockId(value) !== undefined || assetIdOf(value) !== undefined)
+  ) {
     return readObject(reading, value);
   }
   const pluginType = slotType === undefined ? undefined : reading.findSlotType(slotType);

@@ -1,4 +1,4 @@
-import { isPlainObject, ROW_HEIGHT } from '@rbs/plugin-api';
+import { assetIdOf, ROW_HEIGHT } from '@rbs/plugin-api';
 import type {
   IconName,
   Project,
@@ -33,8 +33,9 @@ export function chosenAsset(
   project: Project,
   value: ProjectSlotValue | undefined,
 ): ProjectAsset | undefined {
-  if (!isPlainObject(value) || !('asset' in value)) return undefined;
-  return project.assets.find((asset) => asset.id === value.asset);
+  const assetId = assetIdOf(value);
+  if (assetId === undefined) return undefined;
+  return project.assets.find((asset) => asset.id === assetId);
 }
 
 /** The words an empty file slot shows and says, like "Choose a picture", so a tap's job is clear. */

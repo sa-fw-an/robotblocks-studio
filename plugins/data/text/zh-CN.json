@@ -1,98 +1,120 @@
 {
+  "title": "数据",
+  "description": "每个积木组都有一个值的堆，还有存放带名字的值的字典。",
   "palettes": {
-    "heap": "堆积",
+    "heap": "堆",
     "dictionary": "字典"
   },
+  "errors": {
+    "notAHeap": "这不是堆。堆是放在方括号里的列表，比如 [1, 2, 3]。",
+    "notADictionary": "这不是字典。字典放在花括号里，比如 {\"key\": 0}。",
+    "reservedName": "这里不能用“{key}”做名字。请换一个。",
+    "missingFile": "请选择一个已添加到项目里的数据文件。如果已经选了，说明这个浏览器里没有它：请再添加一次。",
+    "otherSite": "只能用这个应用的网站或它的服务器上的地址。试试像 /heap.json 这样的地址。",
+    "pageUnread": "没能从这个地址载入堆。请检查这个页面是否存在并且会回应。",
+    "pageUnsent": "没能把堆发送到这个地址。请检查这个页面是否存在并且会回应。"
+  },
   "push": {
-    "label": "存入堆疊",
-    "slots": {
-      "value": "值"
-    }
+    "label": "放入堆",
+    "slots": { "value": "值" },
+    "help": "把一个值放到堆的最上面。"
   },
   "pop": {
-    "label": "取出堆疊"
+    "label": "从堆取出",
+    "help": "把堆最上面的值拿下来，并给出它。空堆会给出 0。"
   },
   "index": {
     "label": "堆索引",
-    "slots": {
-      "index": "索引"
-    }
+    "slots": { "index": "索引" },
+    "help": "给出堆里这个位置的值，从 1 开始数。-1 是最后一个值。"
   },
   "set-entry": {
-    "slots": {
-      "index": "索引",
-      "value": "值"
-    }
+    "label": "设置堆条目",
+    "slots": { "index": "索引", "value": "值" },
+    "help": "把一个值放到堆里这个位置，从 1 开始数。"
   },
   "length": {
-    "label": "堆长度"
+    "label": "堆长度",
+    "help": "给出堆里有多少个值。"
   },
   "is-empty": {
-    "label": "堆是否为空？"
+    "label": "堆是否为空？",
+    "help": "如果堆里没有值，就是“是”。"
   },
   "empty": {
-    "label": "清除堆疊"
+    "label": "清空堆",
+    "help": "把所有值都从堆里拿出来。"
   },
   "reverse": {
-    "label": "反转堆"
+    "label": "反转堆",
+    "help": "把堆倒过来：最上面的值到最下面。"
   },
   "heap": {
-    "label": "堆积"
+    "label": "堆",
+    "help": "把整个堆作为文本给出，比如 [1, 2, 3]。"
   },
   "show-heap": {
-    "label": "顯示堆疊"
+    "label": "显示堆",
+    "help": "打印整个堆，比如 [1, 2, 3]。"
   },
   "save-heap": {
     "label": "保存堆",
-    "slots": {
-      "file": "文件"
-    }
+    "slots": { "file": "文件" },
+    "help": "把堆保存为你电脑上的一个文件。"
   },
   "set-heap": {
     "label": "设置堆",
-    "slots": {
-      "heap": "堆积"
-    }
+    "slots": { "heap": "堆" },
+    "help": "用方括号里的列表填满堆，比如 [1, 2, 3]。"
+  },
+  "load-heap": {
+    "label": "载入堆",
+    "slots": { "file": "文件" },
+    "help": "用项目里添加的数据文件填满堆，文件里放着像 [1, 2, 3] 这样的列表。"
+  },
+  "load-heap-from-web": {
+    "label": "从网上载入堆",
+    "slots": { "address": "地址" },
+    "help": "从这个应用的网站或它的服务器上的网址填满堆，这个网址会回一个像 [1, 2, 3] 这样的列表。"
+  },
+  "save-heap-to-web": {
+    "label": "把堆保存到网上",
+    "slots": { "address": "地址" },
+    "help": "把堆当作像 [1, 2, 3] 这样的列表，发送到这个应用的网站或它的服务器上的网址。"
   },
   "set": {
     "label": "设置值",
-    "slots": {
-      "name": "名称",
-      "key": "调",
-      "value": "值"
-    }
+    "slots": { "name": "名称", "key": "键", "value": "值" },
+    "help": "在这个名字的字典里，把一个值存在这个键下面。"
   },
   "get": {
     "label": "获取值",
-    "slots": {
-      "name": "名称",
-      "key": "调"
-    }
+    "slots": { "name": "名称", "key": "键" },
+    "help": "给出这个名字的字典里这个键下面的值，如果没有就给出 0。"
   },
   "dictionary": {
     "label": "字典",
-    "slots": {
-      "name": "名称"
-    }
+    "slots": { "name": "名称" },
+    "help": "把整个字典作为文本给出，比如 {\"key\": 0}。"
   },
   "show-dictionary": {
     "label": "显示字典",
-    "slots": {
-      "name": "名称"
-    }
+    "slots": { "name": "名称" },
+    "help": "打印整个字典，比如 {\"key\": 0}。"
   },
   "save-dictionary": {
     "label": "保存字典",
-    "slots": {
-      "name": "名称",
-      "file": "文件"
-    }
+    "slots": { "name": "名称", "file": "文件" },
+    "help": "把字典保存为你电脑上的一个文件。"
   },
   "set-dictionary": {
     "label": "设置字典",
-    "slots": {
-      "name": "名称",
-      "dictionary": "字典"
-    }
+    "slots": { "name": "名称", "dictionary": "字典" },
+    "help": "用花括号里的文本填满字典，比如 {\"key\": 0}。"
+  },
+  "load-dictionary": {
+    "label": "载入字典",
+    "slots": { "name": "名称", "file": "文件" },
+    "help": "用项目里添加的数据文件填满字典，文件里放着像 {\"key\": 0} 这样的文本。"
   }
 }

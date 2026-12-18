@@ -1,6 +1,28 @@
 {
+  "title": "무대",
+  "description": "그림을 그리는 곳과 그 배경, 격자, 색이에요.",
+  "picture": "무대 그림",
+  "buttons": {
+    "grid": "격자",
+    "clear": "무대 지우기",
+    "clearTitle": "무대를 지울까요?",
+    "clearWords": "그림을 지우고, 무대 위의 모든 것을 치우고, 격자를 숨깁니다. 블록은 그대로 남아요.",
+    "clearStops": "먼저 프로그램이 멈춰요.",
+    "clearConfirm": "지우기",
+    "cancel": "취소"
+  },
+  "palettes": {
+    "stage": "무대"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "재생을 다시 시작할 때 그림 남겨 두기",
+      "help": "켜면 실행할 때 무대를 비우지 않고 이미 있는 그림 위에 그려요."
+    },
     "background": {
+      "label": "기본 배경",
+      "help": "블록이 다른 색을 정하기 전의 무대 색이에요.",
+      "look": "앱 모양 따르기",
       "white": "하양",
       "grey": "회색",
       "black": "검정",
@@ -14,8 +36,11 @@
   },
   "picker": {
     "label": "색",
+    "hue": "색조",
     "shade": "명암",
     "grey": "회색",
+    "swatch": "고른 색",
+    "namedColors": "이름 있는 색",
     "colors": {
       "red": "빨강",
       "orange": "주황",
@@ -25,39 +50,73 @@
       "purple": "보라"
     }
   },
+  "errors": {
+    "notAColor": "그건 색이 아니에요. 색조는 숫자로, 아니면 #ff0000 같은 텍스트로 적어 주세요.",
+    "noSuchGrid": "'{grid}'(이)라는 격자는 없어요."
+  },
   "set-background": {
     "label": "배경",
     "slots": {
       "color": "색"
-    }
+    },
+    "help": "그림 뒤의 무대를 색으로 채워요."
   },
   "show-grid": {
+    "label": "격자 보이기",
     "slots": {
-      "grid": "그리드"
+      "grid": "격자"
     },
+    "help": "그림 뒤에 격자를 보여 줘서 물건을 놓기 쉽게 해요. 숨기려면 없음을 고르세요.",
     "options": {
       "none": "없음",
-      "cartesian": "데카르",
-      "polar": "극선"
+      "cartesian": "직교 좌표",
+      "polar": "극좌표",
+      "cartesian-polar": "직교 좌표와 극좌표"
     }
   },
   "scroll": {
-    "label": "xy 스크롤",
+    "label": "화면 옮기기",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "무대 화면을 x와 y만큼 옮겨서 그림의 다른 부분을 볼 수 있게 해요."
   },
   "left": {
-    "label": "왼쪽"
+    "label": "왼쪽",
+    "help": "무대 왼쪽 끝의 x예요."
   },
   "right": {
-    "label": "오른쪽"
+    "label": "오른쪽",
+    "help": "무대 오른쪽 끝의 x예요."
+  },
+  "top": {
+    "label": "위",
+    "help": "무대 위쪽 끝의 y예요."
+  },
+  "bottom": {
+    "label": "아래",
+    "help": "무대 아래쪽 끝의 y예요."
   },
   "width": {
-    "label": "너비"
+    "label": "너비",
+    "help": "무대의 왼쪽 끝부터 오른쪽 끝까지 너비예요."
   },
   "height": {
-    "label": "키"
+    "label": "높이",
+    "help": "무대의 아래쪽 끝부터 위쪽 끝까지 높이예요."
+  },
+  "fixed-color": {
+    "label": "색",
+    "slots": {
+      "value": "색"
+    },
+    "help": "색이에요. 색이 들어가는 칸에 끼워 쓰세요."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "물어본 뒤 무대 지우기"
+    }
   }
 }

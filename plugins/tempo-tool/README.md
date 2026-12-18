@@ -14,8 +14,11 @@ metronome at 90 quarter notes a minute.
 
 ## The tool
 
-- **Play** starts every metronome; each clicks on its beats and its ball crosses once a
+- **Play**, first in the bar, starts every metronome; each clicks on its beats and its ball crosses once a
   beat. The click is a short electronic synth note, a preview in page time.
+- Each metronome is a card: its tempo drawn big between **Slower** and **Faster**, the tempo's
+  Italian name (Largo up to Presto), a slider from 30 to 240, the ball, and **Tap**. Cards sit
+  side by side when the window is wide. The status line says what to do next, or that the blocks are made.
 - **Slower** and **Faster** change a tempo by a tenth, at least 1. The box takes a typed tempo
   when it is left or Enter is pressed. Tempos stay from 30 to 1000, like music's tempo blocks.
 - **Tap**: tap twice or more; the tempo is a minute over the average gap between the last 5
@@ -25,7 +28,7 @@ metronome at 90 quarter notes a minute.
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
+- `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it reads and writes.
 - `sound`: plays the clicks.
 

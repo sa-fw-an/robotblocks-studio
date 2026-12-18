@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import { PLUGIN_API_VERSION, isPlainObject, makeFraction } from '@rbs/plugin-api';
 import type {
   PlainObject,
   PlainValue,
@@ -10,6 +10,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import { vi } from 'vitest';
+import type { StartingMusic } from '../../music/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -31,16 +32,19 @@ function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
 }
 
-const TOOL_WINDOW: ToolWindow = {
-  openedFrom: undefined,
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
+// The music a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
+const STARTING_MUSIC: StartingMusic = {
+  tempo: 90,
+  meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
+  key: { tonic: 'C', mode: 'major' },
+  a4: 440,
 };
+
+const musicStandIn = standIn('music', (api) => {
+  api.services.provide('music.settings', { startingMusic: () => STARTING_MUSIC });
+});
+
+const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 /** What the sound stand-in was asked to play, by its function's name. */
 type PlayedSound = { called: string; booking: PlainObject };
@@ -74,7 +78,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools'),
-      standIn('music'),
+      musicStandIn,
       standIn('score', (api) => {
         api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
       }),

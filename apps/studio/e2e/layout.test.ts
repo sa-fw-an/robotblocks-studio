@@ -46,14 +46,13 @@ for (const viewport of [
   test.describe(`short window, ${viewport.width} × ${viewport.height}`, () => {
     test.use({ viewport });
 
-    test('the stage card never covers the workspace buttons, with the welcome or without it', async ({
+    test('the stage card never covers the workspace buttons, in the default preset or in Art', async ({
       page,
     }) => {
       await openApp(page);
-      await expect(page.getByRole('region', { name: /^Who is using/ })).toBeVisible();
       expect(await cardMeetsButtons(page)).toBe(false);
 
-      await pickPreset(page, 'Skip');
+      await pickPreset(page, 'Art');
 
       expect(await cardMeetsButtons(page)).toBe(false);
     });

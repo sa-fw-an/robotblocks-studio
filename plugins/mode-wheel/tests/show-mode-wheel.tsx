@@ -1,12 +1,19 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  NewBlock,
+  PlainValue,
+  PluginContents,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import type { NoteBooking } from '../../sound/services';
-import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
-import { MODES_STAND_IN } from './modes-stand-in';
+import { MODES_SERVICE_STAND_IN, TUNING_SERVICE_STAND_IN } from './modes-stand-in';
 import { ModeWheelView } from '../mode-wheel-view';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -63,7 +70,7 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
       changes: [],
       focus: [],
     }),
-    addActionStep: (_project, _word, _blocks, label) => ({
+    addActionStep: (_project, _action, label) => ({
       label,
       source: 'tool',
       changes: [],
@@ -74,14 +81,11 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
 
 function fakeWindow(saved: PlainValue | undefined, record: ModeWheelRecord): ToolWindow {
   return {
+    ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
-    mode: 'floating',
     saved,
-    savedWork: undefined,
-    saveWork: () => undefined,
     save: (value) => record.saved.push(value),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
 }
 
@@ -101,7 +105,8 @@ function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
         api.services.provide('tools', fakeTools(setup, record));
       }),
       standIn('music', (api) => {
-        api.services.provide('music.modes', { listModes: () => MODES_STAND_IN });
+        api.services.provide('music.modes', MODES_SERVICE_STAND_IN);
+        api.services.provide('music.tuning', TUNING_SERVICE_STAND_IN);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);

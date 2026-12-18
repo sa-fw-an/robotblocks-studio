@@ -1,5 +1,36 @@
 {
+  "title": "Metr",
+  "description": "Xanədəki zərbləri və onlardan hansılarının güclü olduğunu seç, onları eşit və blok kimi saxla.",
+  "templates": {
+    "meter": "metr"
+  },
   "meter": {
-    "label": "metr"
+    "label": "metr",
+    "help": "Metr alətini açmaq üçün kliklə. Onun metrindən başlamaq üçün içinə Metri təyin et bloku qoy."
+  },
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "makeBlocks": "Blok yarat",
+  "beats": "Xanədə zərb sayı",
+  "beatValue": "Zərb dəyəri",
+  "beatValueTop": "Zərb dəyəri, üst ədəd",
+  "beatValueBottom": "Zərb dəyəri, alt ədəd",
+  "over": "/",
+  "hint": "Zərbi güclü və ya zəif etmək üçün onu bas. Güclü zərblər daha yüksək səslənir.",
+  "strongBeats": "Güclü zərblər",
+  "beat": "Zərb {number}",
+  "toolLine": "Hər xanədəki zərbləri seç",
+  "commonBeatValues": "Geniş yayılmış zərb dəyərləri",
+  "strong": "güclü",
+  "weak": "zəif",
+  "status": {
+    "strong": "{sign}: güclü zərblər {beats}",
+    "noStrong": "{sign}: güclü zərb yoxdur",
+    "made": "Metr blokları yaradıldı. Geri al onları geri qaytarır."
+  },
+  "more": "Başqa əməliyyatlar",
+  "reset": "Alət blokunun metrinə qayıt",
+  "steps": {
+    "makeMeter": "Metr blokları yarat"
   }
 }

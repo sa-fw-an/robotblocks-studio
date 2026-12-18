@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Arquivos MusicXML",
+  "description": "Deixa Importar música ler arquivos de partitura MusicXML (.musicxml, .xml e .mxl compactado).",
+  "notXml": "Esse arquivo não é um arquivo MusicXML: não é XML, ou está com defeito.",
+  "notMusicXml": "Esse arquivo XML não é uma partitura MusicXML.",
+  "brokenMxl": "Esse arquivo MusicXML compactado (.mxl) está com defeito, ou não tem partitura.",
+  "tooLong": "Essa música tocaria por tempo demais: as repetições ou os saltos D.C. e D.S. dão voltas demais. O arquivo pode estar com defeito."
+}

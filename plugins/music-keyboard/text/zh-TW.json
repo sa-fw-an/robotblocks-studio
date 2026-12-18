@@ -1,5 +1,59 @@
 {
+  "title": "音樂鍵盤",
+  "description": "用鋼琴鍵、電腦鍵盤或 MIDI 鍵盤彈奏音符，並把它們錄成音符積木。",
   "music-keyboard": {
-    "label": "音樂鍵盤"
+    "label": "音樂鍵盤",
+    "help": "點一下打開音樂鍵盤：彈奏音符，並把它們錄成音符積木。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "clear": "清除",
+  "makeBlocks": "做成積木",
+  "octaveDown": "低一個八度",
+  "octaveUp": "高一個八度",
+  "tempo": "速度（每分鐘拍數）",
+  "keys": "鋼琴鍵",
+  "otherKeys": "赫茲鍵和鼓鍵",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "錄好的音符",
+  "rest": "休止符",
+  "noteLength": "第 {number} 個音符的長度",
+  "split": "分開",
+  "splitNote": "把第 {number} 個音符分成兩個",
+  "delete": "刪除",
+  "deleteNote": "刪除第 {number} 個音符",
+  "hint": "彈奏琴鍵來錄下音符。電腦鍵盤的 A 到 ; 和 W 到 P 也可以彈。",
+  "midi": {
+    "ready": "連接 MIDI",
+    "connected": "MIDI 已連接",
+    "unavailable": "找不到 MIDI 鍵盤"
+  },
+  "steps": {
+    "makeNotes": "做出音符積木"
+  },
+  "toolDescription": "彈奏音符，並把它們存成積木",
+  "more": "更多動作",
+  "octave": "八度 {octave}",
+  "playing": "正在播放錄好的音符",
+  "oneNote": "錄了 1 個音符",
+  "notes": "錄了 {count} 個音符",
+  "made": "已做出音符積木。按復原就能拿回來。",
+  "metronome": "節拍器",
+  "countIn": "錄音倒數：{count}",
+  "add": "新增",
+  "addNoteAfter": "在第 {number} 個音符後面加一個它的複本",
+  "addKey": {
+    "title": "新增一個鍵",
+    "kind": "鍵的種類",
+    "kinds": {
+      "pitch": "音高",
+      "hertz": "赫茲",
+      "drum": "鼓"
+    },
+    "pitch": "音高",
+    "octave": "八度",
+    "hertz": "赫茲",
+    "drum": "鼓",
+    "add": "新增這個鍵"
   }
 }

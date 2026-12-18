@@ -1,1 +1,244 @@
-{}
+{
+  "title": "Planète",
+  "description": "Partage des projets en ligne, enregistre des moments où revenir plus tard, et trouve, ouvre et remixe ce que les autres partagent.",
+  "toolLine": "Partage des projets et trouve ce que les autres partagent",
+  "home": {
+    "title": "Planète"
+  },
+  "page": {
+    "screens": "Afficher",
+    "back": "Retour à mon projet",
+    "tutorial": "Comment ça marche",
+    "search": "Chercher des projets et des personnes"
+  },
+  "screens": {
+    "explore": "Explorer",
+    "mine": "Mes projets"
+  },
+  "menu": {
+    "explore": "Explorer Planète",
+    "mine": "Mes projets",
+    "track": "Suivre mon projet…",
+    "saveMoment": "Enregistrer ce moment…",
+    "timeTravel": "Voyage dans le temps",
+    "tutorial": "Comment ça marche",
+    "notTracked": "Pas encore suivi",
+    "notTrackedHint": "Suis-le pour garder chaque moment que tu enregistres.",
+    "tracked": "Mon projet : {title}",
+    "trackedHint": "Chaque moment que tu enregistres est gardé.",
+    "waiting": "En attente d'être en ligne"
+  },
+  "find": {
+    "allTags": "Tous",
+    "tagsLabel": "Étiquettes",
+    "sort": "Trier",
+    "createdAt": "Les plus récents",
+    "likes": "Les plus aimés",
+    "downloads": "Les plus téléchargés",
+    "projectName": "De A à Z",
+    "searching": "Projets qui correspondent à « {words} »",
+    "clearSearch": "Effacer la recherche",
+    "more": "Afficher plus",
+    "loading": "Recherche de projets…",
+    "emptyTitle": "Aucun projet trouvé",
+    "emptyText": "Essaie d'autres mots, ou une autre étiquette.",
+    "keptHere": "Impossible de joindre Planète. Voici les projets que ce navigateur a vus la dernière fois."
+  },
+  "card": {
+    "by": "par {maker}",
+    "noMaker": "par quelqu'un",
+    "likes": "J'aime : {count}",
+    "noPicture": "Pas d'image",
+    "pictureAlt": "La scène de « {title} »",
+    "remixedFrom": "Remixé depuis « {title} »"
+  },
+  "viewer": {
+    "back": "Tous les projets",
+    "noDescription": "Pas de description.",
+    "tags": "Étiquettes",
+    "downloads": "Téléchargements : {count}",
+    "changed": "Modifié {when}",
+    "remix": "Remixer",
+    "remixHistory": "Remixer avec son historique",
+    "open": "Ouvrir",
+    "like": "J'aime",
+    "liked": "Aimé",
+    "download": "Télécharger",
+    "report": "Signaler…",
+    "reported": "Signalé",
+    "remixNote": "Remixer crée une copie qui est à toi. Elle indique qui a fait la première."
+  },
+  "mineList": {
+    "label": "Suivis depuis ce navigateur",
+    "emptyTitle": "Rien de suivi pour l'instant",
+    "empty": "Suis un projet pour garder chaque moment que tu enregistres, et partage-le sur Planète quand tu es prêt.",
+    "track": "Suivre mon projet…",
+    "openHere": "Ouvert maintenant",
+    "shown": "Sur Planète",
+    "hidden": "Seulement toi",
+    "waiting": "En attente d'être en ligne",
+    "open": "Ouvrir",
+    "search": "Chercher dans mes projets",
+    "noneFound": "Aucun de tes projets ne correspond."
+  },
+  "travel": {
+    "title": "Voyage dans le temps",
+    "intro": "Chaque moment que tu as enregistré de « {title} ». Revenir en arrière n'efface jamais les plus récents.",
+    "loading": "Chargement des moments enregistrés…",
+    "failed": "Impossible de joindre Planète. Voici ce que ce navigateur a gardé.",
+    "empty": "Pas encore de moment enregistré.",
+    "here": "Tu es ici",
+    "newest": "Le plus récent",
+    "waiting": "En attente de synchronisation",
+    "start": "Le début",
+    "goBack": "Revenir",
+    "goBackLabel": "Revenir à « {message} »",
+    "open": "Ouvrir",
+    "openLabel": "Ouvrir « {message} »",
+    "clear": "Annuler mes changements",
+    "saveMoment": "Enregistrer ce moment…",
+    "notOpen": "Ouvre ce projet pour enregistrer ses moments.",
+    "waitingNote": "Moments enregistrés ici en attente de synchronisation : {count}. Encore {room} peuvent attendre.",
+    "share": "Partager sur Planète…",
+    "hide": "Cacher de Planète",
+    "branch": "Créer une branche…",
+    "duplicate": "Dupliquer",
+    "offer": "Proposer mes changements…",
+    "download": "Télécharger",
+    "pictureAlt": "La scène à « {message} »"
+  },
+  "offers": {
+    "title": "Changements qu'on te propose",
+    "none": "Personne n'a encore proposé de changements.",
+    "by": "De {maker}, {when}",
+    "open": "Ouvrir"
+  },
+  "trackDialog": {
+    "title": "Suivre mon projet",
+    "intro": "Planète garde ceci comme premier moment, seulement pour toi. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
+    "name": "Nom",
+    "description": "Qu'est-ce que c'est ?",
+    "keyNote": "Seul ce navigateur pourra le modifier plus tard. Si les données de ce site sont effacées, ou si tu utilises un autre navigateur, personne ne pourra.",
+    "confirm": "Commencer le suivi",
+    "cancel": "Annuler"
+  },
+  "shareDialog": {
+    "title": "Partager sur Planète",
+    "intro": "Tout le monde sur Planète peut le trouver, l'ouvrir et le remixer.",
+    "name": "Titre",
+    "description": "Description",
+    "tags": "Étiquettes",
+    "newTag": "Une autre étiquette",
+    "addTag": "Ajouter",
+    "tagsNote": "Jusqu'à {count} étiquettes.",
+    "confirm": "Partager",
+    "cancel": "Annuler"
+  },
+  "picture": {
+    "making": "Création d'une image de la scène…",
+    "made": "Ce que montre la scène à la fin du projet.",
+    "alt": "La scène à la fin du projet",
+    "none": "Il part sans image."
+  },
+  "momentDialog": {
+    "title": "Enregistrer ce moment",
+    "intro": "Un nouveau moment de « {title} », où revenir plus tard.",
+    "message": "Qu'est-ce que tu as changé ?",
+    "hint": "Ajout de tambours",
+    "save": "Enregistrer le moment",
+    "saveAndGo": "Enregistrer et revenir",
+    "cancel": "Annuler"
+  },
+  "goBackDialog": {
+    "title": "Tu as des changements non enregistrés",
+    "body": "Ton projet a des changements qui ne sont pas enregistrés comme moment. Revenir en arrière met « {message} » à leur place. Annuler les fait revenir.",
+    "confirm": "Revenir sans enregistrer",
+    "other": "Enregistrer d'abord un moment",
+    "cancel": "Continuer à modifier"
+  },
+  "clearDialog": {
+    "title": "Annuler tes changements ?",
+    "body": "Ton projet revient à « {message} », comme tu l'as enregistré la dernière fois. Annuler fait revenir les changements.",
+    "confirm": "Annuler mes changements",
+    "cancel": "Continuer à modifier"
+  },
+  "reportDialog": {
+    "title": "Signaler ce projet ?",
+    "body": "Signale « {title} » s'il est méchant ou dangereux. Une personne qui s'occupe de Planète va le vérifier.",
+    "reason": "Pourquoi ? (tu peux laisser vide)",
+    "confirm": "Signaler",
+    "cancel": "Annuler"
+  },
+  "branchDialog": {
+    "title": "Créer une branche",
+    "body": "Une branche est une deuxième suite de moments pour « {title} », qui part de son moment le plus récent, pour essayer une idée.",
+    "name": "Nom de la branche",
+    "hint": "tambours-plus-rapides",
+    "confirm": "Créer la branche",
+    "cancel": "Annuler"
+  },
+  "offerDialog": {
+    "title": "Proposer tes changements ?",
+    "body": "Le projet ouvert est envoyé à « {title} », le projet que tu as remixé, comme des changements que son auteur peut reprendre.",
+    "confirm": "Proposer les changements",
+    "cancel": "Annuler"
+  },
+  "tutorial": {
+    "title": "Comment marche Planète",
+    "step": "Étape {number} sur {count}",
+    "previous": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "close": "Fermer",
+    "trackTitle": "Suivre mon projet",
+    "trackText": "Appuie sur Suivre mon projet dans le menu Planète. Planète garde ton projet comme un album qui se souvient de chaque moment que tu enregistres. Tu ne le fais qu'une fois par projet.",
+    "momentTitle": "Enregistrer ce moment",
+    "momentText": "Tu as fait quelque chose qui te plaît ? Appuie sur Enregistrer ce moment et écris une petite note, comme « ajout de tambours ». La note t'aide à retrouver ce qui a changé si quelque chose casse plus tard.",
+    "travelTitle": "Voyage dans le temps",
+    "travelText": "Voyage dans le temps montre chaque moment que tu as enregistré, le plus récent en premier. Appuie sur Revenir sur l'un d'eux, et ton projet y retourne. Les moments plus récents restent dans la liste.",
+    "remixTitle": "Remixer depuis Planète",
+    "remixText": "Tu as vu un projet qui te plaît sur Planète ? Appuie sur Remixer pour avoir ta propre copie, avec le nom de la personne qui l'a fait. Change-le, puis propose-lui tes changements."
+  },
+  "time": {
+    "justNow": "à l'instant"
+  },
+  "done": {
+    "working": "En cours…",
+    "opened": "Ouvert.",
+    "notOpened": "Rien n'a été ouvert.",
+    "remixOpened": "Ton remix est ouvert et suivi. Il indique qui a fait le premier.",
+    "remixKept": "Ton remix est dans Mes projets.",
+    "tracked": "Le suivi a commencé. Chaque moment que tu enregistres est gardé.",
+    "trackWaiting": "Tu n'es pas connecté. Le suivi commencera quand tu seras de nouveau en ligne.",
+    "shared": "Partagé sur Planète.",
+    "hidden": "Caché. Toi seul peux le trouver.",
+    "reported": "Signalé. Merci.",
+    "downloaded": "Téléchargé.",
+    "momentSaved": "Moment enregistré. Il est dans Voyage dans le temps.",
+    "momentWaiting": "Enregistré ici. Il ira sur Planète quand tu seras de nouveau en ligne.",
+    "synced": "Ce que tu as enregistré hors ligne est maintenant sur Planète.",
+    "wentBack": "Retour à ce moment. Annuler fait revenir tes changements.",
+    "cleared": "Tes changements sont annulés. Annuler les fait revenir.",
+    "branched": "Branche créée.",
+    "offered": "Tes changements sont proposés. Son auteur peut les reprendre."
+  },
+  "problems": {
+    "off": "Planète est désactivée. Active-la dans les Paramètres.",
+    "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
+    "tooMany": "Trop de demandes à la fois. Attends un peu, puis réessaie.",
+    "wrongKey": "Ce navigateur ne peut pas modifier ce projet.",
+    "notFound": "Ce projet n'est plus sur Planète.",
+    "badInput": "Planète n'a pas pu utiliser ça. Vérifie les mots et réessaie.",
+    "tooBig": "Le projet est trop gros pour être partagé. Essaie avec moins de sons ou d'images.",
+    "notOurs": "Ce projet n'a pas été fait avec cette appli, alors il ne peut pas s'ouvrir ici.",
+    "badVersion": "Impossible de lire ce moment.",
+    "noGoingBack": "Pour revenir en arrière, il faut l'extension Points de sauvegarde. Ouvre plutôt le moment.",
+    "tooManyWaiting": "5 enregistrements attendent déjà d'être synchronisés. Connecte-toi pour les envoyer d'abord.",
+    "stillWaiting": "Ce projet doit d'abord être mis en ligne.",
+    "other": "Un problème est arrivé sur le serveur. Réessaie."
+  },
+  "link": {
+    "pressPlay": "Appuie sur Jouer pour écouter ce projet.",
+    "play": "Jouer"
+  }
+}

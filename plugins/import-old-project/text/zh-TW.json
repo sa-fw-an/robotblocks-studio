@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks 專案",
+  "description": "把 Music Blocks 存的專案（.tb 檔案和存成 HTML 的網頁）在這裡打開成專案。在這裡找不到對應的積木會留成灰色積木，其他部分還是能執行。",
+  "notOldProject": "那個檔案不是 Music Blocks 專案。請打開 .tb 檔案，或 Music Blocks 存成 HTML 的網頁。",
+  "damaged": "那個 Music Blocks 專案損壞了：讀不出它的積木。",
+  "skippedOne": "這個 Music Blocks 專案用了 1 個這個 App 沒有的積木。它會顯示成灰色積木，積木串執行到那裡時會停下來：{names}。",
+  "skippedMany": "這個 Music Blocks 專案用了 {count} 個這個 App 沒有的積木。它們會顯示成灰色積木，積木串執行到其中一個時會停下來：{names}。",
+  "unknownDrums": "Music Blocks 遇到不認識的鼓名稱時會演奏大鼓，所以這些在這裡也演奏大鼓：{names}。"
+}

@@ -1,18 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import {
-  chooseLanguage,
-  isEveryLoadedFileKept,
-  SHIPPED_PRESETS,
-  choosePalette,
-  inWorkspace,
-  mouseDrag,
-  openApp,
-  paletteBlock,
-  paletteBlocks,
-  pickPreset,
-  workspaceBlocks,
-} from './app-page';
+import { closeHome, SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
+import { chooseLanguage } from './settings-page';
+import { inWorkspace, workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
+import { mouseDrag } from './pointer-page';
+import { isEveryLoadedFileKept } from './offline-page';
 import { listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
 
@@ -145,26 +138,27 @@ test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async 
   expect(await readsLeftToRight(fraction.first())).toBe(true);
 });
 
-test(`"${DONE_WHEN}": the stage card goes full screen, hides and resizes from its left corner`, async ({
+test(`"${DONE_WHEN}": the stage starts in the top left corner, grows from its grip facing the workspace, maximizes and minimizes`, async ({
   page,
 }) => {
   // The card only grows while it still fits above the workspace buttons, so the window is tall enough to grow it.
   await page.setViewportSize({ width: 1280, height: 900 });
   await openInLanguage(page, 'en-x-rtl');
   const card = page.locator('#rbs-stage');
+  await expect(card).toHaveAttribute('data-corner', 'top-left');
   const before = await boxOf(card);
-  const corner = await boxOf(card.locator('.rbs-card-resize'));
+  const grip = await boxOf(card.locator('.rbs-card-resize'));
 
-  expect(corner.x).toBeLessThan(before.x + before.width / 2);
+  expect(grip.x).toBeGreaterThan(before.x + before.width / 2);
 
-  await mouseDrag(page, { x: corner.x + 10, y: corner.y + 10 }, { x: corner.x - 50, y: corner.y });
+  await mouseDrag(page, { x: grip.x + 10, y: grip.y + 10 }, { x: grip.x + 60, y: grip.y });
   expect((await boxOf(card)).width).toBeGreaterThan(before.width + 40);
 
-  await page.getByRole('button', { name: 'Full screen' }).click();
+  await page.getByRole('button', { name: 'Maximize the stage' }).click();
   await expect(card).toHaveAttribute('data-mode', 'full');
-  await page.getByRole('button', { name: 'Leave full screen' }).click();
-  await page.getByRole('button', { name: 'Hide the stage' }).click();
-  await expect(card).toHaveAttribute('data-mode', 'hidden');
+  await page.getByRole('button', { name: 'Back to window' }).click();
+  await page.getByRole('button', { name: 'Minimize the stage' }).click();
+  await expect(card).toHaveAttribute('data-mode', 'minimized');
 });
 
 // A words file is built as assets/text/<language>-<8-letter hash>.js.
@@ -205,6 +199,7 @@ test('a language chosen on the first visit still shows after an offline reload',
 
   await context.setOffline(true);
   await page.reload();
+  await closeHome(page);
 
   await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
 });

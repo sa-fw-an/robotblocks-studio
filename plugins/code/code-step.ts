@@ -1,3 +1,4 @@
+import { clearProjectChanges } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -8,13 +9,15 @@ import type {
   Stack,
 } from '@rbs/plugin-api';
 import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
+import type { PutWay } from './services';
 
 const ID_START = 'code';
 // Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
 const STACK_GAP_X = 320;
 const FIRST_STACK = { x: 40, y: 40 };
 
-type Adder = { changes: Change[]; makeId: () => BlockId };
+// `lines` keeps each new block's code line, for a run of the code that pauses and points at lines.
+type Adder = { changes: Change[]; makeId: () => BlockId; lines?: Map<BlockId, number> };
 
 // Ids only need to be unique in this project, so a counter that skips taken ids is enough.
 function makeIdMaker(project: Project): () => BlockId {
@@ -48,6 +51,7 @@ function addBlock(adder: Adder, read: ReadBlock, next?: BlockId, keptId?: BlockI
   if (next !== undefined) block.next = next;
   if (read.collapsed === true) block.collapsed = true;
   adder.changes.push({ kind: 'addBlock', id, block });
+  adder.lines?.set(id, read.line);
   return id;
 }
 
@@ -123,13 +127,7 @@ export function replaceStacksStep(
   writtenTops: readonly BlockId[],
   label: string,
 ): EditStep {
-  const changes: Change[] = [];
-  project.stacks.toReversed().forEach((stack, reversedIndex) => {
-    changes.push({ kind: 'removeStack', index: project.stacks.length - 1 - reversedIndex, stack });
-  });
-  for (const [id, block] of Object.entries(project.blocks)) {
-    changes.push({ kind: 'removeBlock', id, block });
-  }
+  const changes = clearProjectChanges(project);
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
   const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
@@ -142,4 +140,48 @@ export function replaceStacksStep(
     tops.push(top);
   });
   return { label, source: 'tool', changes, focus: tops };
+}
+
+/** One edit step that puts the stacks read from the code in the project: in place of every stack
+ * (`replace`), from the top left, or to the right of them (`add`). One undo takes it back. */
+export function putStacksStep(
+  project: Project,
+  stacks: readonly ReadStack[],
+  way: PutWay,
+  label: string,
+): EditStep {
+  const changes: Change[] = way === 'replace' ? clearProjectChanges(project) : [];
+  // Replaced stacks are gone, so the new ones start where the first stack of an empty project goes.
+  const placedBeside = way === 'replace' ? { ...project, stacks: [] } : project;
+  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const tops: BlockId[] = [];
+  for (const stack of stacks) {
+    const top = addChain(adder, stack.blocks);
+    if (top === undefined) continue;
+    const place = placeBeside(placedBeside, tops.length + 1);
+    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    tops.push(top);
+  }
+  return { label, source: 'tool', changes, focus: tops };
+}
+
+/** The read stacks as a project of their own, made from `project`'s settings, plugins and files: for a run that never touches the project. Gives each block's code line too. */
+export function makeCodeProject(
+  project: Project,
+  stacks: readonly ReadStack[],
+): { project: Project; lines: Map<BlockId, number> } {
+  const empty: Project = { ...project, stacks: [], blocks: {} };
+  const lines = new Map<BlockId, number>();
+  // New ids skip the real project's, so the editor's highlights never land on a real block.
+  const adder: Adder = { changes: [], makeId: makeIdMaker(project), lines };
+  const made: Project = structuredClone(empty);
+  for (const stack of stacks) {
+    const top = addChain(adder, stack.blocks);
+    // Nobody sees this project, so every stack can sit in one place.
+    if (top !== undefined) made.stacks.push({ top, ...FIRST_STACK });
+  }
+  for (const change of adder.changes) {
+    if (change.kind === 'addBlock') made.blocks[change.id] = change.block;
+  }
+  return { project: made, lines };
 }

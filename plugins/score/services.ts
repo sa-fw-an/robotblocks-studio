@@ -1,4 +1,4 @@
-import type { Fraction, HeadlessRender, Project } from '@rbs/plugin-api';
+import type { ExportCtx, Fraction, Project } from '@rbs/plugin-api';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
@@ -138,14 +138,12 @@ export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart;
 
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
-  /** Turns the `music.notePlayed` messages of a render of this project into a score, for an exporter. With pitches between two keys it warns once that the file lists them. */
-  read(project: Project, render: HeadlessRender): Score;
+  /** Renders the project for an exporter, cutting a `forever` at 10 minutes, and turns its `music.notePlayed` messages into a score. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. Undefined, after a warning that there is nothing to save, when no note played. */
+  read(project: Project, ctx: Pick<ExportCtx, 'render'>): Promise<Score | undefined>;
+  /** When the live run is heard at this run time, reads what it played before then as sheet music and hands it to `use`, for the blocks that save a score while a program runs. Without the sound of each note, no volume marks are written. Warns, and skips `use`, when no note played yet. Does nothing in a headless render, like an export. */
+  readWhenHeard(runTime: number, use: (score: Score) => void): void;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
-  writeHeard(
-    project: Project,
-    notes: readonly HeardNote[],
-    pickup: Fraction | undefined,
-  ): HeardScore;
+  writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
@@ -154,4 +152,12 @@ export type ScoreService = {
   keySignature(tonic: string, mode: string): ScoreKey;
   /** The numbers a time signature shows for a meter, by the one rule every exporter and the Live score use: 2 beats of 3/8 shows 6 over 8. */
   meterNumbers: MeterNumbers;
+  /** The General MIDI program (0 to 127) an instrument plays as, like 40 for `sound.violin`, for the MIDI exporter. */
+  programOf(instrument: string): number;
+  /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40, for the importers. Every program `programOf` writes reads back as its instrument. */
+  instrumentOf(program: number): string;
+  /** Our nearest drum for a General MIDI drum key, like `drums.snare` for 38, for the importers. */
+  drumOf(key: number): string;
+  /** Our drum for a General MIDI drum key in a notation file: the drum placed at the note's line when the key is one of its keys, else `drumOf`. So the tom, written with key 41, isn't read as the floor tom. */
+  drumOfKeyAt(key: number, placed: string): string;
 };

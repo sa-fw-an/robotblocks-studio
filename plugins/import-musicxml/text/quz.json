@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML archivokuna",
+  "description": "Taki apamuyta MusicXML partitura archivokunata (.musicxml, .xml, k’ichkichasqa .mxl ima) ñawinchachin.",
+  "notXml": "Chay archivoqa mana MusicXML archivochu: mana XMLchu, utaq p’akisqa.",
+  "notMusicXml": "Chay XML archivoqa mana MusicXML partiturachu.",
+  "brokenMxl": "Chay k’ichkichasqa MusicXML archivoqa (.mxl) p’akisqa, utaq mana partiturata hap’inchu.",
+  "tooLong": "Chay takiqa ancha unaytam waqanman: kutipayninkuna utaq D.C., D.S. phinkiyninkuna ancha achka kutita muyunku. Archivoqa p’akisqa kanmancha."
+}

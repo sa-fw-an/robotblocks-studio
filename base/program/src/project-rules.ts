@@ -2,7 +2,7 @@ import type { BlockDefinition, BlockId, Project } from '@rbs/plugin-api';
 import { listLinks, markStack } from './links';
 import type { Link } from './links';
 import type { OpenProblem } from './open-report';
-import { findDefinition } from './placeholders';
+import { makeDefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 const SLOT_SHAPES: readonly string[] = ['value', 'yes-no'];
@@ -31,14 +31,21 @@ export function findShapeProblem(
   return { kind: 'wrongPlace', block: link.child };
 }
 
-function checkLink(project: Project, parentId: BlockId, link: Link, setup: ProgramSetup): void {
+type DefinitionFinder = ReturnType<typeof makeDefinitionFinder>;
+
+function checkLink(
+  project: Project,
+  parentId: BlockId,
+  link: Link,
+  findDefinition: DefinitionFinder,
+): void {
   const parent = project.blocks[parentId];
   const child = project.blocks[link.child];
   if (parent === undefined || child === undefined) {
     throw new Error(`Block ${parentId} links to missing block ${link.child}`);
   }
-  const parentDefinition = findDefinition(project, parent, setup);
-  const childDefinition = findDefinition(project, child, setup);
+  const parentDefinition = findDefinition(parent);
+  const childDefinition = findDefinition(child);
   const problem = findShapeProblem(parentId, parentDefinition, link, childDefinition);
   if (problem !== undefined) {
     throw new Error(`Block ${problem.block} breaks a rule: ${problem.kind}`);
@@ -46,10 +53,11 @@ function checkLink(project: Project, parentId: BlockId, link: Link, setup: Progr
 }
 
 function findParents(project: Project, setup: ProgramSetup): Set<BlockId> {
+  const findDefinition = makeDefinitionFinder(project, setup);
   const hasParent = new Set<BlockId>();
   for (const [parentId, parent] of Object.entries(project.blocks)) {
     for (const link of listLinks(parent)) {
-      checkLink(project, parentId, link, setup);
+      checkLink(project, parentId, link, findDefinition);
       if (hasParent.has(link.child)) throw new Error(`Block ${link.child} has two parents`);
       hasParent.add(link.child);
     }

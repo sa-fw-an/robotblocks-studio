@@ -3,7 +3,6 @@ import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
-import { isThreadSilent } from './stack-sound';
 
 // One channel per thread and instrument, so one thread's sound never changes another's.
 function channelOf(player: Player, instrument: string): string {
@@ -79,15 +78,15 @@ function bookPitchParts(
   });
 }
 
-/** Books every pitch and drum of a planned note with the sound service, at the note's exact start.
+/** Books every pitch and drum of a planned note with the sound service, at the note's exact start, unless the stack is silent.
  * Inside a tie, `notesAfter` are the notes that follow it, which may hold its pitches on. */
 export function bookSounds(
   player: Player,
   note: PlannedNote,
   notesAfter: readonly PlannedNote[],
+  isSilent: boolean,
 ): void {
-  // Read at each note, so a stack muted or soloed while it plays changes at once.
-  if (isThreadSilent(player.ctx)) return;
+  if (isSilent) return;
   bookPitchParts(player, note, notesAfter);
   for (const { drum } of note.drums) {
     const hit: HitBooking = {
@@ -113,7 +112,7 @@ function shiftFields(note: PlannedNote) {
 }
 
 /** Tells everyone what played: the one record that tests and exporters read, and the note hearers if it sounds. */
-export function sendNotePlayed(player: Player, note: PlannedNote): void {
+export function sendNotePlayed(player: Player, note: PlannedNote, isSilent: boolean): void {
   player.send('music.notePlayed', {
     thread: player.ctx.thread.id,
     pitches: note.pitches.map((pitch) => pitch.text),
@@ -137,7 +136,7 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     ...(note.heldFromBlocks.length === 0 ? {} : { heldFromBlocks: note.heldFromBlocks }),
     ...shiftFields(note),
     // Only in a muted or soloed-out stack, so exports leave out what isn't heard.
-    ...(isThreadSilent(player.ctx) ? { isSilent: true } : {}),
+    ...(isSilent ? { isSilent: true } : {}),
   });
   const isSounding = note.pitches.length > 0 || note.drums.length > 0;
   if (isSounding) player.hearers.tell(player.ctx, note.start);

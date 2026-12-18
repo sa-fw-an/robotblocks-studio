@@ -1,0 +1,29 @@
+{
+  "title": "פתיחה",
+  "description": "סרט קצר שמוצג בפעם הראשונה שהאפליקציה נפתחת: עולם שקט מתעורר כשהבלוקים מתחברים.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "חבר. נגן. צור.",
+  "chapterLine": "פרק 1 · ליצור משהו",
+  "captions": {
+    "quiet": "פעם, העולם היה שקט.",
+    "firstBlock": "ואז מישהו חיבר את הבלוק הראשון.",
+    "townWakes": "כל בלוק השמיע צליל, והעיירה התעוררה.",
+    "turtleDraws": "הצב התעורר והתחיל לצייר.",
+    "yourTurn": "עכשיו תורך."
+  },
+  "blocks": {
+    "start": "התחל",
+    "noteC": "נגן תו C",
+    "noteE": "נגן תו E",
+    "drum": "תופף בתוף",
+    "noteG": "נגן תו G",
+    "penDown": "הורד עט"
+  },
+  "soundOff": "הצליל כבוי",
+  "soundOn": "הצליל פועל",
+  "continue": "המשך"
+}

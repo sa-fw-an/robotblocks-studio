@@ -84,3 +84,33 @@ test('Make blocks keeps each tempo block’s beat value, so 120 eighth notes a m
     [{ name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } }],
   ]);
 });
+
+test('Play comes first in the action bar and turns into Stop while it plays', async () => {
+  await showTempo();
+  const play = screen.getAllByRole('button')[0];
+
+  expect(play?.textContent).toBe('Play');
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toContain('Playing');
+});
+
+test('the slider sets the tempo and the card names it', async () => {
+  await showTempo();
+
+  fireEvent.change(screen.getByRole('slider', { name: 'Tempo' }), { target: { value: '180' } });
+
+  expect(tempoOf('Metronome 1')).toBe('180');
+  expect(screen.getByText('Presto: very fast')).toBeTruthy();
+});
+
+test('after Make blocks the status line says undo takes them back', async () => {
+  await showTempo();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the set tempo blocks. Undo takes them back.',
+  );
+});

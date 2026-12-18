@@ -21,18 +21,40 @@ test("a codec rule quoted in the video library's error messages is allowed", () 
   expect(findOutsideLinks(message)).toEqual([]);
 });
 
-test('the server address the app is built with is allowed', () => {
-  const built = 'fetch("http://localhost:8787/health")';
+test("the licence words inside the intro's title font are allowed", () => {
+  const font =
+    '"vendor_url":"http://www.magenta.gr","license_url":"http://www.ellak.gr/fonts/MgOpen/license.html"';
 
-  expect(findOutsideLinks(built, 'http://localhost:8787')).toEqual([]);
-  expect(findOutsideLinks(built)).toEqual(['http://localhost:8787/health']);
+  expect(findOutsideLinks(font)).toEqual([]);
 });
 
-test("the page policy's rule for a server on this computer is allowed, but not a real local address", () => {
-  const policy = 'connect-src https: http://localhost:* http://127.0.0.1:*';
+test('the server address the app is built with is allowed', () => {
+  const built = 'fetch("https://server.example.org/health")';
+
+  expect(findOutsideLinks(built, 'https://server.example.org')).toEqual([]);
+  expect(findOutsideLinks(built)).toEqual(['https://server.example.org/health']);
+});
+
+test('a server on this computer is allowed at any port, as the page policy allows', () => {
+  const policy = 'connect-src https: http://localhost:* http://127.0.0.1:*; img-src';
+  const help =
+    'Like http://localhost:8787. Or http://localhost:8787। Or http://127.0.0.1:8787/health';
 
   expect(findOutsideLinks(policy)).toEqual([]);
-  expect(findOutsideLinks('fetch("http://localhost:8787")')).toEqual(['http://localhost:8787']);
+  expect(findOutsideLinks(help)).toEqual([]);
+});
+
+test('a link that only starts like a server on this computer is caught', () => {
+  expect(findOutsideLinks('http://localhost.other.test/ http://localhost:1@other.test/')).toEqual([
+    'http://localhost.other.test/',
+    'http://localhost:1@other.test/',
+  ]);
+});
+
+test('the words "it starts with https://" name no link, in any language', () => {
+  const words = 'It starts with http:// or https://. 웹 주소는 https://로 시작해요. http://\u200e';
+
+  expect(findOutsideLinks(words)).toEqual([]);
 });
 
 test('an empty server address allows nothing more', () => {

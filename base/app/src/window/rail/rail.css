@@ -1,0 +1,212 @@
+/* The rail, the side panel's parts and the small palette blocks. Colours come only from the theme. */
+
+.rbs-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 4.5rem;
+  padding-block: 8px;
+  overflow: hidden;
+  background: var(--ui-panel);
+  border-inline-end: 1px solid var(--ui-border);
+}
+
+.rbs-rail:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+/* Only the palettes scroll, so Tools and Add always stay at the foot. */
+.rbs-rail-palettes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rbs-rail-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A thin line and a little room between one plugin's palettes and the next. */
+.rbs-rail-group + .rbs-rail-group::before,
+.rbs-rail-views::before {
+  content: '';
+  flex: none;
+  height: 1px;
+  margin: 6px 16px;
+  background: var(--ui-border);
+}
+
+.rbs-rail-views {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.rbs-rail-show {
+  flex: none;
+  align-self: center;
+  margin-block-end: 6px;
+}
+
+/* Inside the rail, so it wins over the window's own button rule. */
+.rbs-rail .rbs-rail-item {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 1px 6px;
+  padding: 5px 2px 4px;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 10px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.rbs-rail-item > .rbs-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* A long name wraps onto a second line, split inside a word only when it must, so every button keeps the
+   rail's width. A name longer still is cut after two lines. */
+.rbs-rail-words {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (hover: hover) {
+  .rbs-rail .rbs-rail-item:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+/* The palette at the top of the side panel, and the view the panel shows, get a soft accent fill. */
+.rbs-rail .rbs-rail-item[aria-current='true'],
+.rbs-rail .rbs-rail-item[aria-pressed='true'] {
+  background: var(--rbs-surface-selected);
+  color: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-rail-item[aria-pressed='true'] > .rbs-icon {
+  color: var(--ui-accent);
+}
+
+.rbs-rail-item:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-rail-item {
+    transition:
+      background var(--rbs-motion-fast) var(--rbs-ease-out),
+      color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}
+
+/* A small block in a palette's colour. With no colour it is drawn in the window's quiet colours. */
+.rbs-family-shape {
+  display: block;
+  flex: none;
+  width: 33px;
+  height: 22px;
+  fill: var(--rbs-surface-sunken);
+  stroke: var(--rbs-border-strong);
+  stroke-width: 1.4;
+}
+
+.rbs-tree-row > .rbs-family-shape {
+  width: 27px;
+  height: 18px;
+}
+
+/* In the side panel the header is a calm row on the panel's own colour. Its icon lines up with the search
+   box's edge below (palette-tree.css pads the palettes 10 px). */
+.rbs-palette-bar .rbs-card-header {
+  padding-inline-start: 10px;
+  border-radius: 0;
+  background: var(--ui-panel);
+}
+
+.rbs-palette-slide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* look.css gives it the window's thin, quiet scrollbar. */
+.rbs-palette-scroll,
+.rbs-side-panel-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rbs-palette-scroll[hidden] {
+  display: none;
+}
+
+.rbs-side-panel-list {
+  padding: 4px 10px 16px;
+}
+
+/* The Add view: each plugin the preset leaves out, with its colour, its one line and its switch. */
+.rbs-add-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-add-row > .rbs-family-shape {
+  width: 30px;
+  height: 20px;
+}
+
+.rbs-add-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rbs-add-name {
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* One line each, so the list stays easy to scan; a screen reader still reads it all. */
+.rbs-add-about {
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

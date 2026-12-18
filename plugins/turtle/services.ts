@@ -28,6 +28,10 @@ export type TurtleService = {
   moveTo(ctx: BlockCtx, stack: BlockId, x: number, y: number): void;
   /** Gives the picture of the turtle this thread drives the shell colour nearest this hue (0 to 100). */
   setShellHue(ctx: BlockCtx, hue: number): void;
+  /** The stage sprite id of this stack's turtle, like `turtle.s1`. */
+  spriteId(stack: BlockId): string;
+  /** The stack whose turtle this stage sprite is, or undefined when the sprite is no turtle. */
+  stackOfSprite(sprite: string | undefined): BlockId | undefined;
   /** The picture the stage shows for the turtle with this number, as an image URL, like the tour's turtle slide. */
   picture(turtleNumber: number): string;
 };

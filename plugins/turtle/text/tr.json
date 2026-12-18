@@ -1,45 +1,104 @@
 {
+  "title": "Kaplumbağa",
+  "description": "Her küme için kalemiyle hareket eden ve çizen bir kaplumbağa.",
   "palettes": {
     "graphics": "Grafik",
     "pen": "Kalem"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Kaplumbağalar sahne kenarlarında öbür taraftan çıkar",
+      "help": "Açıkken bir kenardan çıkan kaplumbağa öbür taraftan geri gelir. Sarma bloğu bunu içindeki bloklar için değiştirir."
+    }
+  },
+  "edits": {
+    "moveStart": "Bir kaplumbağanın başlangıç yerini taşı",
+    "forgetStarts": "Kaplumbağaları ortaya geri gönder",
+    "switchWrap": "Sahne kenarlarında öbür taraftan çıkmayı değiştir"
+  },
+  "errors": {
+    "notColor": "Bu, kalemin kullanabileceği bir renk değil.",
+    "notTurtleKey": "{key} adında bir kaplumbağa anahtarı yok.",
+    "needsMusic": "Bu blok Müzik eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç."
+  },
+  "forward": {
+    "label": "ileri",
+    "slots": {
+      "steps": "adımlar"
+    },
+    "help": "Kaplumbağayı ileri taşır. Kalemi aşağıdaysa bir çizgi çizer."
+  },
+  "back": {
+    "label": "geri",
+    "slots": {
+      "steps": "adımlar"
+    },
+    "help": "Kaplumbağayı dönmeden geri taşır. Kalemi aşağıdaysa bir çizgi çizer."
+  },
+  "left": {
+    "label": "sol",
+    "slots": {
+      "degrees": "derece"
+    },
+    "help": "Kaplumbağayı bu kadar derece sola döndürür."
+  },
+  "right": {
+    "label": "sağ",
+    "slots": {
+      "degrees": "derece"
+    },
+    "help": "Kaplumbağayı bu kadar derece sağa döndürür."
+  },
+  "set-heading": {
+    "label": "yönü ayarla",
+    "slots": {
+      "degrees": "derece"
+    },
+    "help": "Kaplumbağayı bu yöne çevirir: 0 yukarı, 90 sağ, 180 aşağı ve 270 sol."
   },
   "set-xy": {
     "label": "xy'yi ayarla",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Kaplumbağayı sahnede bu yere taşır. Orta nokta x 0, y 0'dır."
   },
   "arc": {
     "label": "yay",
     "slots": {
       "angle": "açı",
       "radius": "yarıçap"
-    }
+    },
+    "help": "Kaplumbağayı bir çemberin bir parçası boyunca taşır. Pozitif açı sağa, negatif açı sola kıvrılır."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bu yere, 1. ve 2. kontrol noktalarına doğru çekilen yumuşak bir eğri çizer."
   },
   "control-point-1": {
     "label": "kontrol noktası 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bir sonraki bezier eğrisinin ilk kontrol noktasını ayarlar."
   },
   "control-point-2": {
     "label": "kontrol noktası 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bir sonraki bezier eğrisinin ikinci kontrol noktasını ayarlar."
   },
   "clear": {
-    "label": "Temizle"
+    "label": "temizle",
+    "help": "Bu kaplumbağanın çizimini temizler ve onu yeni bir kalemle başlangıç noktasına gönderir. Diğer kaplumbağaların çizimleri kalır."
   },
   "wrap": {
     "label": "sarma",
@@ -47,76 +106,159 @@
       "mode": "sarma"
     },
     "options": {
+      "on": "açık",
       "off": "kapalı"
-    }
+    },
+    "help": "Sarma açıkken, içindeki bloklar için sahnenin bir kenarından çıkan kaplumbağa öbür taraftan geri gelir."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Kaplumbağanın sahnede soldan sağa konumunu verir. Orta nokta 0'dır."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Kaplumbağanın sahnede aşağıdan yukarıya konumunu verir. Orta nokta 0'dır."
   },
   "heading": {
-    "label": "başlık"
+    "label": "yön",
+    "help": "Kaplumbağanın baktığı yönü derece olarak verir: 0 yukarı, 90 sağdır."
   },
   "pen-up": {
-    "label": "kalem yukarı"
+    "label": "kalem yukarı",
+    "help": "Kalemi kaldırır, böylece kaplumbağa çizmeden hareket eder."
   },
   "pen-down": {
-    "label": "kalem aşağı"
+    "label": "kalem aşağı",
+    "help": "Kalemi indirir, böylece kaplumbağa hareket ederken çizer."
   },
   "set-pen-size": {
     "label": "kalem boyutunu ayarla",
     "slots": {
       "size": "boyut"
-    }
+    },
+    "help": "Kalemin ne kadar kalın çizdiğini değiştirir."
   },
   "set-color": {
     "label": "renk ayarla",
     "slots": {
       "color": "renk"
-    }
+    },
+    "help": "Kalemin rengini değiştirir."
+  },
+  "set-hue": {
+    "label": "renk tonu ayarla",
+    "slots": {
+      "hue": "renk tonu"
+    },
+    "help": "Kalemin rengini renk çarkı üzerinde 0 ile 100 arasında değiştirir: 0 kırmızı, 20 sarı, 40 yeşil, 70 mavi ve 90 mor."
   },
   "set-shade": {
     "label": "gölge ayarla",
     "slots": {
       "shade": "gölge"
-    }
+    },
+    "help": "Kalemin rengini koyudan açığa değiştirir: 0 siyah, 50 rengin kendisi, 100 beyaz."
   },
   "set-grey": {
     "label": "griyi ayarla",
     "slots": {
       "grey": "gri"
-    }
+    },
+    "help": "Kalem renginin ne kadar canlı olduğunu değiştirir: 0 gri, 100 tam renk."
+  },
+  "set-translucency": {
+    "label": "saydamlık ayarla",
+    "slots": {
+      "translucency": "saydamlık"
+    },
+    "help": "Kalemin ne kadar saydam olduğunu değiştirir: 0 tam dolu, 100 görünmez."
   },
   "fill": {
-    "label": "doldur"
+    "label": "doldur",
+    "help": "Kaplumbağanın içindeki bloklarla çizdiği şekli kalem rengiyle doldurur."
   },
   "hollow-line": {
-    "label": "içi boş çizgi"
+    "label": "içi boş çizgi",
+    "help": "İçindeki bloklar için ortası boş çizgiler çizer."
   },
   "set-font": {
     "label": "yazı tipini ayarla",
     "slots": {
       "font": "yazı tipi"
-    }
+    },
+    "help": "'yaz' bloğunun kullandığı yazı tipini değiştirir."
   },
   "write": {
+    "label": "yaz",
     "slots": {
       "text": "metin",
       "size": "boyut"
-    }
+    },
+    "help": "Kaplumbağanın olduğu yere, kaplumbağanın baktığı yöne doğru sahneye metin yazar."
   },
   "color": {
-    "label": "renk"
+    "label": "renk",
+    "help": "Kalemin renk tonunu 0 ile 100 arasında verir."
   },
   "shade": {
-    "label": "gölge"
+    "label": "gölge",
+    "help": "Kalemin gölgesini 0 (siyah) ile 100 (beyaz) arasında verir."
   },
   "grey": {
-    "label": "gri"
+    "label": "gri",
+    "help": "Kalemin grisini 0 (gri) ile 100 (tam renk) arasında verir."
+  },
+  "pen-color": {
+    "label": "kalem rengi",
+    "help": "Kalemin bütün rengini verir: renk tonu, gölge ve gri birlikte. Onu renk ayarla ya da arka plan bloğuna tak."
   },
   "pen-size": {
-    "label": "kalem boyutu"
+    "label": "kalem boyutu",
+    "help": "Kalemin ne kadar kalın çizdiğini verir."
+  },
+  "pen-red": {
+    "label": "kırmızı",
+    "help": "Kalem renginde ne kadar kırmızı olduğunu verir, 0 ile 100 arasında."
+  },
+  "pen-green": {
+    "label": "yeşil",
+    "help": "Kalem renginde ne kadar yeşil olduğunu verir, 0 ile 100 arasında."
+  },
+  "pen-blue": {
+    "label": "mavi",
+    "help": "Kalem renginde ne kadar mavi olduğunu verir, 0 ile 100 arasında."
+  },
+  "get-value": {
+    "label": "kaplumbağa değeri",
+    "slots": { "key": "anahtar" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "yön",
+      "color": "renk",
+      "shade": "gölge",
+      "grey": "gri",
+      "pen-size": "kalem boyutu",
+      "font": "yazı tipi",
+      "notes-played": "kaplumbağanın çaldığı notalar",
+      "note-value": "nota değeri",
+      "pitch-number": "perde numarası"
+    },
+    "help": "Kaplumbağanın bir değerini anahtarıyla verir: nerede olduğu, nereye baktığı, kalemi ya da ne çaldığı."
+  },
+  "set-value": {
+    "label": "kaplumbağa değerini ayarla",
+    "slots": { "key": "anahtar", "value": "değer" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "yön",
+      "color": "renk",
+      "shade": "gölge",
+      "grey": "gri",
+      "pen-size": "kalem boyutu",
+      "font": "yazı tipi"
+    },
+    "help": "Kaplumbağanın bir değerini anahtarıyla değiştirir, tıpkı o anahtarın ayarla bloğu gibi."
   }
 }

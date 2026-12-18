@@ -1,13 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import {
-  chooseProjectAction,
-  expectSettingsClosed,
-  openApp,
-  openExample,
-  pickPreset,
-  workspaceBlocks,
-} from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { chooseFromProjectMenu, projectMenu } from './project-menu-page';
+import { openExample } from './open-project-page';
+import { workspaceBlocks } from './workspace-page';
 import {
   countBackdropPixels,
   countDrawnPixels,
@@ -15,15 +11,16 @@ import {
   readRecording,
   recordSoundAndDrawing,
 } from './stage-page';
+import { overlaps, readStackBoxes, readStageBox } from './stack-boxes';
 
 const PHONE = { width: 390, height: 844 };
 
 async function expectDialogsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Examples' })).toHaveCount(0);
-  await expectSettingsClosed(page);
+  await expect(projectMenu(page)).toHaveCount(0);
 }
 
-test('picking an example opens it as a new project and closes Examples and Settings', async ({
+test('picking an example opens it as a new project and closes Examples and the project menu', async ({
   page,
 }) => {
   await openApp(page);
@@ -33,10 +30,30 @@ test('picking an example opens it as a new project and closes Examples and Setti
   await expectDialogsClosed(page);
 });
 
+test('Examples… in the project menu opens the same examples, and picking one closes them', async ({
+  page,
+}) => {
+  await openApp(page);
+
+  await page.getByRole('button', { name: 'Untitled project, project menu' }).click();
+  await page
+    .getByRole('dialog', { name: 'Project' })
+    .getByRole('button', { name: /^Examples…/ })
+    .click();
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  await examples
+    .getByRole('button', { name: /Frere Jacques/ })
+    .first()
+    .click();
+
+  await expect(examples).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Project' })).toHaveCount(0);
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: PHONE, hasTouch: true });
 
-  test('picking an example closes Examples and Settings there too', async ({ page }) => {
+  test('picking an example closes Examples and the project menu there too', async ({ page }) => {
     await openApp(page);
 
     await openExample(page, 'Frere Jacques');
@@ -56,7 +73,7 @@ test('Merge adds an example whose action names clash; Play runs with no error, a
   await expect(workspaceBlocks(page)).not.toHaveCount(0);
   const blocksBefore = await workspaceBlocks(page).count();
 
-  await chooseProjectAction(page, 'Examples…');
+  await chooseFromProjectMenu(page, 'Examples…');
   const examples = page.getByRole('dialog', { name: 'Examples' });
   await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
   await page
@@ -128,33 +145,6 @@ const CROWDED_EXAMPLES = [
   'CrosswordPuzzle',
 ];
 
-type Box = { x: number; y: number; width: number; height: number };
-
-function overlaps(first: Box, second: Box): boolean {
-  const across =
-    Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
-  const down =
-    Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
-  return across > 0 && down > 0;
-}
-
-// Each stack's box on the page, around the blocks drawn in it. Blocks far off screen are not drawn.
-function readStackBoxes(page: Page): Promise<Box[]> {
-  return page.locator('.rbs-stack').evaluateAll((stacks) =>
-    stacks.flatMap((stack) => {
-      const rects = [...stack.querySelectorAll('.rbs-block')].map((block) =>
-        block.getBoundingClientRect(),
-      );
-      if (rects.length === 0) return [];
-      const left = Math.min(...rects.map((rect) => rect.left));
-      const top = Math.min(...rects.map((rect) => rect.top));
-      const right = Math.max(...rects.map((rect) => rect.right));
-      const bottom = Math.max(...rects.map((rect) => rect.bottom));
-      return [{ x: left, y: top, width: right - left, height: bottom - top }];
-    }),
-  );
-}
-
 test.describe('in a wide window', () => {
   test.use({ viewport: WIDE_WINDOW });
 
@@ -165,8 +155,7 @@ test.describe('in a wide window', () => {
 
       await openExample(page, title);
 
-      const stage = await page.locator('#rbs-stage').boundingBox();
-      if (stage === null) throw new Error('The stage window is not shown');
+      const stage = await readStageBox(page);
       const boxes = await readStackBoxes(page);
       expect(boxes.length).toBeGreaterThan(0);
       const touching = boxes.filter((box, index) =>

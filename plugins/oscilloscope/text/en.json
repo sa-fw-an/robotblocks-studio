@@ -9,5 +9,10 @@
   "zoomOut": "Zoom out",
   "pause": "Pause",
   "wave": "The wave of turtle {thread}'s sound now",
-  "noSound": "Play the project to see a wave for each turtle that makes a sound."
+  "noSound": "Play the project to see a wave for each turtle that makes a sound.",
+  "toolLine": "See the sound wave while it plays",
+  "play": "Play",
+  "zoomShown": "{zoom}×",
+  "turtles": "Turtles sounding: {count}",
+  "noStart": "Nothing starts on Play yet. Add a start block, then press Play."
 }

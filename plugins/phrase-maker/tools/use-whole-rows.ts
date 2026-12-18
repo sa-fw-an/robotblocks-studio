@@ -6,11 +6,14 @@ function fitWholeRows(area: HTMLElement): void {
   const row = area.querySelector('tr');
   if (row === null) return;
   area.style.maxHeight = '';
+  // When every row fits, the rows stretch to fill the area, so there is nothing to trim.
+  if (area.scrollHeight <= area.clientHeight) return;
   const scrollbar = area.offsetHeight - area.clientHeight;
-  const rowsStart =
-    row.getBoundingClientRect().top - area.getBoundingClientRect().top + area.scrollTop;
-  const rowsThatFit = Math.floor((area.clientHeight - rowsStart) / row.offsetHeight);
-  const wholeRows = rowsStart + Math.max(1, rowsThatFit) * row.offsetHeight;
+  // The exact height, not offsetHeight, which rounds: a rounded-up row can make the last whole row look cut.
+  const rowBox = row.getBoundingClientRect();
+  const rowsStart = rowBox.top - area.getBoundingClientRect().top + area.scrollTop;
+  const rowsThatFit = Math.floor((area.clientHeight - rowsStart) / rowBox.height);
+  const wholeRows = rowsStart + Math.max(1, rowsThatFit) * rowBox.height;
   if (wholeRows < area.scrollHeight) area.style.maxHeight = `${String(wholeRows + scrollbar)}px`;
 }
 

@@ -1,1 +1,34 @@
-{}
+{
+  "title": "匯入音樂",
+  "description": "把音樂檔案，例如 MIDI、ABC 或 MusicXML 檔案，變成演奏同樣音樂的積木。",
+  "import-music": {
+    "label": "匯入音樂",
+    "help": "點一下，打開「匯入音樂」。選一個音樂檔案：它的每個聲部都會變成一個「啟動」積木串，全部一起演奏。"
+  },
+  "chooseFile": "選擇音樂檔案",
+  "addParts": "加進專案",
+  "noFile": "選擇一個音樂檔案（{types}）。歌曲的每個聲部都會變成自己的「啟動」積木串，全部一起演奏。",
+  "fileRead": "檔案已讀取。選擇要加入的聲部。",
+  "added": "聲部已經加成「啟動」積木串。復原一次就能全部拿回來。",
+  "unknownType": "「匯入音樂」讀不了這種檔案。",
+  "notReadable": "無法讀取這個檔案。",
+  "noNotes": "那首歌沒有音符。",
+  "manyBlocks": "選的聲部會做出 {count} 個積木，超過 {limit} 個。這麼大的專案可能會變慢，所以你可以少加一些聲部。",
+  "howItReads": "MIDI 音符會移到最接近的 1/16 音符或三連音。每個音符的音量、倚音和其他裝飾音都不會加入。",
+  "tune": "曲子",
+  "tuneNumber": "第 {number} 首曲子",
+  "parts": "聲部清單",
+  "add": "加入",
+  "part": "聲部",
+  "instrument": "樂器",
+  "notes": "音符",
+  "blocks": "積木",
+  "drums": "鼓",
+  "partNumber": "第 {number} 聲部",
+  "steps": {
+    "import": "匯入音樂檔案"
+  },
+  "toolLine": "把 MIDI、ABC 或 MusicXML 檔案變成積木",
+  "dropHere": "把音樂檔案拖放到這裡",
+  "dropTypes": "{types}，或按這裡選一個"
+}

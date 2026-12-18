@@ -1,0 +1,59 @@
+{
+  "title": "Music keyboard",
+  "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
+  "music-keyboard": {
+    "label": "music keyboard",
+    "help": "Click to open the Music keyboard: play notes and record them into note blocks."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "clear": "Clear",
+  "makeBlocks": "Make blocks",
+  "octaveDown": "Octave down",
+  "octaveUp": "Octave up",
+  "tempo": "Tempo (beats per minute)",
+  "keys": "Piano keys",
+  "otherKeys": "Hertz and drum keys",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Recorded notes",
+  "rest": "rest",
+  "noteLength": "Length of note {number}",
+  "split": "Split",
+  "splitNote": "Split note {number} in two",
+  "delete": "Delete",
+  "deleteNote": "Delete note {number}",
+  "hint": "Play the keys to record notes. The computer keys A to ; and W to P play them too.",
+  "midi": {
+    "ready": "Connect MIDI",
+    "connected": "MIDI connected",
+    "unavailable": "No MIDI keyboard found"
+  },
+  "steps": {
+    "makeNotes": "Make note blocks"
+  },
+  "toolDescription": "Play notes and keep them as blocks",
+  "more": "More actions",
+  "octave": "Octave {octave}",
+  "playing": "Playing the recorded notes",
+  "oneNote": "1 note recorded",
+  "notes": "{count} notes recorded",
+  "made": "Made the note blocks. Undo takes them back.",
+  "metronome": "Metronome",
+  "countIn": "Recording starts in {count}",
+  "add": "Add",
+  "addNoteAfter": "Add a copy of note {number} after it",
+  "addKey": {
+    "title": "Add a key",
+    "kind": "Kind of key",
+    "kinds": {
+      "pitch": "Pitch",
+      "hertz": "Hertz",
+      "drum": "Drum"
+    },
+    "pitch": "Pitch",
+    "octave": "Octave",
+    "hertz": "Hertz",
+    "drum": "Drum",
+    "add": "Add the key"
+  }
+}

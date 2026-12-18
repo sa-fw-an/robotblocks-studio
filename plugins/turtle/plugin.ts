@@ -2,11 +2,12 @@ import type { PluginInfo } from '@rbs/plugin-api';
 
 export default {
   name: 'turtle',
-  version: 1,
-  api: 1,
+  version: 2,
+  api: 2,
   title: 'turtle.title',
   description: 'turtle.description',
   icon: 'pen',
   needs: ['stage'],
   optionalNeeds: ['music'],
+  group: 'blocks',
 } satisfies PluginInfo;

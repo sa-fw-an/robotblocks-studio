@@ -1,21 +1,20 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseTheme, openApp, pickPreset, workspace, workspaceBlocks } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { acceptTurnOnPlugins, chooseTheme } from './settings-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 import { seriousFailures } from './axe-page';
 import { PHONES, sidewaysOverflow, smallControls } from './phone-page';
 import { openTestProject } from './stage-page';
 import { showTool } from './tool-page';
 
-// Opens a project holding a Pitch Staircase (sol 3, do 4), a Pitch Slider (440 and 220 Hz) and a
+// Opens a project holding a Pitch staircase (sol 3, do 4), a Pitch slider (440 and 220 Hz) and a
 // three-step Arpeggio (a 1/8 note of la 4), turning their plugins on.
 async function openPitchTools(page: Page): Promise<void> {
   await openApp(page);
   await pickPreset(page, 'Music');
   await openTestProject(page, 'pitch-tools.json');
-  await page
-    .getByRole('alertdialog', { name: 'Turn on plugins?' })
-    .getByRole('button', { name: 'Turn on' })
-    .click();
+  await acceptTurnOnPlugins(page);
   // The tools' plugins are on once their blocks are no longer placeholders.
   await expect(workspace(page).locator('[data-block="s1"]')).toHaveAttribute(
     'aria-label',
@@ -45,10 +44,10 @@ async function saveAsAction(page: Page, tool: Locator): Promise<number> {
   return blocksBefore;
 }
 
-test('a Pitch Staircase block opens stairs from its pitches, and Save as action writes them', async ({
+test('a Pitch staircase block opens stairs from its pitches, and Save as action writes them', async ({
   page,
 }) => {
-  const tool = await openToolBlock(page, 's1', 'Pitch Staircase');
+  const tool = await openToolBlock(page, 's1', 'Pitch staircase');
   const stairs = tool.getByRole('list', { name: 'Stairs' }).getByRole('listitem');
   await expect(stairs).toHaveCount(2);
 
@@ -61,10 +60,10 @@ test('a Pitch Staircase block opens stairs from its pitches, and Save as action 
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 3 + 1);
 });
 
-test('a Pitch Slider block opens a slider for each hertz block, moved by the arrow keys', async ({
+test('a Pitch slider block opens a slider for each hertz block, moved by the arrow keys', async ({
   page,
 }) => {
-  const tool = await openToolBlock(page, 'h1', 'Pitch Slider');
+  const tool = await openToolBlock(page, 'h1', 'Pitch slider');
   const first = tool.getByRole('slider', { name: 'Slider 1' });
   await expect(first).toHaveAttribute('aria-valuetext', '440.00 Hz');
   await expect(tool.getByRole('slider', { name: 'Slider 2' })).toHaveAttribute(
@@ -103,8 +102,8 @@ test('an Arpeggio block opens a grid of its steps; marks are made by keyboard an
 
 const THEMES = ['Light', 'Dark', 'High contrast'];
 const TOOLS = [
-  { block: 's1', title: 'Pitch Staircase' },
-  { block: 'h1', title: 'Pitch Slider' },
+  { block: 's1', title: 'Pitch staircase' },
+  { block: 'h1', title: 'Pitch slider' },
   { block: 'a1', title: 'Arpeggio' },
 ];
 

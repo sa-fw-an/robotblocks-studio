@@ -1,1 +1,38 @@
-{}
+{
+  "title": "Esportazione LilyPond",
+  "description": "Salva la musica che un progetto suona come file LilyPond, che LilyPond trasforma in uno spartito stampato.",
+  "label": "Spartito LilyPond",
+  "settings": {
+    "title": {
+      "label": "Titolo dello spartito (vuoto: il titolo del progetto)"
+    },
+    "fileName": {
+      "label": "Nome del file (vuoto: il titolo del progetto)"
+    },
+    "author": {
+      "label": "Autore, scritto come compositore"
+    },
+    "includesMidi": {
+      "label": "Crea anche un file MIDI"
+    },
+    "includesTablature": {
+      "label": "Aggiungi l'intavolatura per chitarra"
+    },
+    "dedication": {
+      "label": "Dedica"
+    },
+    "copyright": {
+      "label": "Copyright"
+    },
+    "tagline": {
+      "label": "Riga a piè di pagina (vuota: quella solita)"
+    }
+  },
+  "save-lilypond": {
+    "label": "salva come LilyPond",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Salva come file LilyPond la musica che questa esecuzione ha suonato finora."
+  }
+}

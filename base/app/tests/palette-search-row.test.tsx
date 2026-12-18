@@ -35,23 +35,23 @@ test('one small icon button with a tip, beside the search box, opens or closes e
   await mountEditor(emptyProject);
   const row = searchBox().closest('.rbs-search-row');
 
-  const button = screen.getByRole('button', { name: 'Expand all' });
+  const button = screen.getByRole('button', { name: 'Open every palette' });
 
-  expect(button.dataset.tip).toBe('Expand all');
+  expect(button.dataset.tip).toBe('Open every palette');
   expect(button.querySelector('.rbs-icon-expandAll')).not.toBeNull();
   expect(row?.contains(button)).toBe(true);
-  expect(screen.queryByRole('button', { name: 'Collapse all' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Close every palette' })).toBeNull();
 });
 
-test('the tree button flips to Collapse all once every row is open, and back after closing them', async () => {
+test('the tree button flips to Close every palette once every row is open, and back after closing them', async () => {
   await mountEditor(emptyProject);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
-  const button = screen.getByRole('button', { name: 'Collapse all' });
-  expect(button.dataset.tip).toBe('Collapse all');
+  fireEvent.click(screen.getByRole('button', { name: 'Open every palette' }));
+  const button = screen.getByRole('button', { name: 'Close every palette' });
+  expect(button.dataset.tip).toBe('Close every palette');
   expect(button.querySelector('.rbs-icon-collapseAll')).not.toBeNull();
-  expect(screen.queryByRole('button', { name: 'Expand all' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Open every palette' })).toBeNull();
 
   fireEvent.click(button);
-  expect(screen.getByRole('button', { name: 'Expand all' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Open every palette' })).toBeTruthy();
 });

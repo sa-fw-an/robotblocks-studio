@@ -1,0 +1,91 @@
+/* The Meter tool. Colours come only from the theme's CSS variables. */
+
+.meter-tool-body {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+/* The beats, the beat value and the time signature side by side; they wrap in a narrow window. */
+.meter-tool-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 1rem 1.5rem;
+}
+
+.rbs-tool-body .meter-tool-box {
+  width: 4.5rem;
+}
+
+.meter-tool-fraction {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-muted);
+}
+
+/* The time signature as a score writes it, one number over the other. */
+.meter-tool-sign {
+  display: grid;
+  justify-items: center;
+  margin-inline-start: auto;
+  padding: 0 0.5rem;
+  font-size: 2rem;
+  font-weight: var(--rbs-weight-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.meter-tool-sign span:first-child {
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--ui-text);
+}
+
+.meter-tool-sign span:last-child {
+  padding-top: 0.25rem;
+}
+
+/* One tile per beat; the tiles share the width and wrap when there are many. */
+.meter-tool-beats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.rbs-tool-body .meter-tool-beat {
+  display: grid;
+  place-items: center;
+  gap: 0.125rem;
+  min-height: 4rem;
+  padding: 0.375rem;
+  border-radius: var(--rbs-radius-panel);
+}
+
+.meter-tool-beat b {
+  font-size: 1.25rem;
+}
+
+.meter-tool-beat small {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* A strong beat gets the soft accent fill, so Play stays the strong colour in the window. */
+.rbs-tool-body .meter-tool-beat[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-accent) 16%, var(--ui-panel));
+  color: var(--ui-text);
+}
+
+/* The beat sounding now gets a thick outline, so strong beats still show while playing. */
+.meter-tool-beat[data-playing] {
+  outline: 3px solid var(--ui-warning);
+  outline-offset: 2px;
+}
+
+.meter-tool-hint {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}

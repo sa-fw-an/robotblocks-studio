@@ -5,8 +5,21 @@
     "graphics": "Graphics",
     "pen": "Pen"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Turtles wrap at the stage edges",
+      "help": "When on, a turtle that goes off one edge comes back on the other side. A wrap block changes this for the blocks inside it."
+    }
+  },
+  "edits": {
+    "moveStart": "Move a turtle's starting place",
+    "forgetStarts": "Send the turtles back to the centre",
+    "switchWrap": "Change wrapping at the stage edges"
+  },
   "errors": {
-    "notColor": "That isn't a colour the pen can use."
+    "notColor": "That isn't a colour the pen can use.",
+    "notTurtleKey": "There's no turtle key called {key}.",
+    "needsMusic": "This block needs the Music plugin. Turn it on in Settings."
   },
   "forward": {
     "label": "forward",
@@ -167,5 +180,38 @@
   "pen-blue": {
     "label": "blue",
     "help": "Gives how much blue is in the pen colour, from 0 to 100."
+  },
+  "get-value": {
+    "label": "turtle value",
+    "slots": { "key": "key" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "heading",
+      "color": "colour",
+      "shade": "shade",
+      "grey": "grey",
+      "pen-size": "pen size",
+      "font": "font",
+      "notes-played": "turtle notes played",
+      "note-value": "note value",
+      "pitch-number": "pitch number"
+    },
+    "help": "Gives one of the turtle's values by its key: where it is, which way it faces, its pen, or what it has played."
+  },
+  "set-value": {
+    "label": "set turtle value",
+    "slots": { "key": "key", "value": "value" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "heading",
+      "color": "colour",
+      "shade": "shade",
+      "grey": "grey",
+      "pen-size": "pen size",
+      "font": "font"
+    },
+    "help": "Changes one of the turtle's values by its key, just like the set block for that key."
   }
 }

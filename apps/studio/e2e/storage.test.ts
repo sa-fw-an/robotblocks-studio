@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, paletteBlock, workspaceBlocks } from './app-page';
+import { openApp } from './app-page';
+import { workspaceBlocks } from './workspace-page';
+import { paletteBlock } from './palette-page';
 
 // Reads browser storage itself, so the test knows the project really reached IndexedDB.
 function storedRepeatCount(page: Page): Promise<number> {

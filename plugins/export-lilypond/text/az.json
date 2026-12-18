@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond ixracı",
+  "description": "Layihənin çaldığı musiqini LilyPond faylı kimi saxlayır. LilyPond onu çap olunmuş nota yazısına çevirir.",
+  "label": "LilyPond nota yazısı",
+  "settings": {
+    "title": {
+      "label": "Notun adı (boş: layihənin adı)"
+    },
+    "fileName": {
+      "label": "Faylın adı (boş: layihənin adı)"
+    },
+    "author": {
+      "label": "Müəllif, bəstəkar kimi yazılır"
+    },
+    "includesMidi": {
+      "label": "MIDI faylı da hazırla"
+    },
+    "includesTablature": {
+      "label": "Gitara tabulaturası əlavə et"
+    },
+    "dedication": {
+      "label": "İthaf"
+    },
+    "copyright": {
+      "label": "Müəllif hüququ"
+    },
+    "tagline": {
+      "label": "Alt sətir (boş: adi sətir)"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond kimi saxla",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Bu işləmənin indiyədək çaldığı musiqini LilyPond faylı kimi saxlayır."
+  }
+}

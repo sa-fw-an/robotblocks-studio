@@ -1,0 +1,6 @@
+{
+  "title": "MIDI export",
+  "description": "Saves the notes your program plays as a MIDI file, for other music programs.",
+  "label": "MIDI file",
+  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again."
+}

@@ -3,7 +3,8 @@ import type { RefObject } from 'react';
 
 const CLOSING_CLASS = 'is-closing';
 
-// The copy is only a picture of the closed popup: screen readers skip it, presses go through it, and it has no ids.
+// The copy is only a picture of the closed popup: screen readers skip it, presses go through it, and it has
+// no ids or roles, so nothing that looks for a dialog finds it while it fades.
 function makeClosingCopy(popup: HTMLElement): HTMLElement | undefined {
   const copy = popup.cloneNode(true);
   if (!(copy instanceof HTMLElement)) return undefined;
@@ -13,6 +14,7 @@ function makeClosingCopy(popup: HTMLElement): HTMLElement | undefined {
   copy.removeAttribute('role');
   copy.removeAttribute('id');
   for (const named of copy.querySelectorAll('[id]')) named.removeAttribute('id');
+  for (const part of copy.querySelectorAll('[role]')) part.removeAttribute('role');
   return copy;
 }
 

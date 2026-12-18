@@ -9,7 +9,10 @@
     "notAHeap": "Esto no es una pila. Una pila es una lista entre corchetes, como [1, 2, 3].",
     "notADictionary": "Esto no es un diccionario. Un diccionario va entre llaves, como {\"clave\": 0}.",
     "reservedName": "'{key}' no se puede usar como nombre aquí. Elige otro.",
-    "missingFile": "Elige un archivo de datos añadido al proyecto. Si ya está elegido, este navegador no lo tiene: añádelo de nuevo."
+    "missingFile": "Elige un archivo de datos añadido al proyecto. Si ya está elegido, este navegador no lo tiene: añádelo de nuevo.",
+    "otherSite": "Solo se pueden usar direcciones del sitio de esta app o de su servidor. Prueba una dirección como /heap.json.",
+    "pageUnread": "No se pudo cargar la pila desde esta dirección. Comprueba que la página existe y responde.",
+    "pageUnsent": "No se pudo enviar la pila a esta dirección. Comprueba que la página existe y responde."
   },
   "push": {
     "label": "empujar",
@@ -68,6 +71,16 @@
     "label": "cargar pila",
     "slots": { "file": "archivo" },
     "help": "Llena la pila desde un archivo de datos añadido al proyecto, con una lista como [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "cargar pila de la web",
+    "slots": { "address": "dirección" },
+    "help": "Llena la pila desde una dirección web del sitio de esta app o de su servidor, que responde con una lista como [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "guardar pila en la web",
+    "slots": { "address": "dirección" },
+    "help": "Envía la pila, en forma de lista como [1, 2, 3], a una dirección web del sitio de esta app o de su servidor."
   },
   "set": {
     "label": "fijar valor",

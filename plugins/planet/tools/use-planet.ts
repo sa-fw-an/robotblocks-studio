@@ -1,48 +1,60 @@
-import { useRef, useState } from 'react';
-import type { ToolProps } from '@rbs/plugin-api';
-import type { PublishForm } from '../planet-actions';
-import { readMemory } from '../planet-memory';
+import { useState, useSyncExternalStore } from 'react';
+import type { PluginApi } from '@rbs/plugin-api';
+import type { ServerCheckService } from '../../server-check/services';
 import type { MyProject, PlanetMemory } from '../planet-memory';
-import {
-  deleteTask,
-  openTask,
-  publishTask,
-  remixTask,
-  reportTask,
-  updateTask,
-} from './planet-tasks';
-import type { NamedProject, TaskParts } from './planet-tasks';
+import { findPlanet } from '../planet-state';
+import type { PlanetState, Shown } from '../planet-state';
+import type { Offer } from '../read-versions';
+import { syncAndTell } from '../watch-online';
+import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
+import type { NamedProject } from './explore-tasks';
+import type { Moment } from './moments';
+import { branchTask, offerTask, openOfferTask } from './offer-tasks';
+import { hideTask, shareTask, trackTask } from './project-tasks';
+import type { ProjectForm } from './project-tasks';
+import type { TaskParts } from './task-parts';
+import { clearChangesTask, goBackTask, openMomentTask, saveMomentTask } from './version-tasks';
 
-/** Planet's window state and what its buttons do. Each action says how it went in `message`. */
-export type Planet = {
-  address: string;
+/** What Planet's buttons do: each runs one task, and says how it went. */
+type PlanetActions = {
+  open: (project: NamedProject) => void;
+  remix: (project: NamedProject, withHistory: boolean) => void;
+  report: (project: NamedProject, reason: string) => void;
+  download: (project: NamedProject) => void;
+  track: (form: ProjectForm) => void;
+  share: (form: ProjectForm, target: MyProject) => void;
+  hide: (target: MyProject) => void;
+  saveMoment: (message: string, target: MyProject) => void;
+  // Saves a moment first, then goes back, from the unsaved-changes question.
+  saveThenGoBack: (message: string, target: MyProject, moment: Moment) => void;
+  openMoment: (target: MyProject, moment: Moment) => void;
+  goBack: (target: MyProject, moment: Moment) => void;
+  clearChanges: (target: MyProject, here: Moment) => void;
+  branch: (target: MyProject, name: string) => void;
+  offer: (target: MyProject) => void;
+  openOffer: (offer: Offer) => void;
+};
+
+/** Planet's state for its views, and what their buttons do. Each action says how it went in `message`. */
+export type Planet = PlanetActions & {
+  api: PluginApi;
+  server: ServerCheckService;
+  state: PlanetState;
+  // The same parts a task gets, for views that fetch on their own, like pictures.
+  parts: TaskParts;
+  shown: Shown;
+  picked: string | null;
   memory: PlanetMemory;
   message: string;
   isBusy: boolean;
-  say(key: string): void;
-  open(project: NamedProject): void;
-  remix(project: NamedProject): void;
-  report(project: NamedProject): void;
-  // With a target, the open project replaces that one of mine.
-  publish(form: PublishForm, target: MyProject | null): void;
-  remove(mine: MyProject): void;
+  say: (key: string) => void;
+  // Clears what the status line says, like when another screen shows.
+  hush: () => void;
 };
 
-// What this browser keeps lives in a ref too, so a task that ends later changes the newest copy.
-function useMemory({ toolWindow }: ToolProps) {
-  const [memory, setMemory] = useState(() => readMemory(toolWindow.saved));
-  const latest = useRef(memory);
-  const remember: TaskParts['remember'] = (change) => {
-    latest.current = change(latest.current);
-    setMemory(latest.current);
-    toolWindow.save(latest.current);
-  };
-  return { memory, latest: () => latest.current, remember };
-}
-
-// One task at a time: the buttons wait while one runs, and how it went is said when it ends.
-// A task that fails on the way, like a save file that can't be made, says so, and the person can try again.
-function useTaskRunner({ api }: ToolProps) {
+// One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the
+// Planet page closed, it is said as a notification. A task that went well is a good time to send drafts.
+function useTaskRunner(api: PluginApi, state: PlanetState) {
   const [message, setMessage] = useState('');
   const [isBusy, setBusy] = useState(false);
   const say = (key: string) => {
@@ -56,36 +68,102 @@ function useTaskRunner({ api }: ToolProps) {
       .then((key) => {
         say(key);
         setBusy(false);
+        const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
+        if (!isPageOpen) api.notify(key);
+        if (key.startsWith('done.') && navigator.onLine) void syncAndTell(api);
       });
   }
-  return { message, isBusy, say, run };
+  const hush = () => {
+    setMessage('');
+  };
+  return { message, isBusy, say, hush, run };
 }
 
-/** Planet's state for one window, with what this browser keeps: its own projects' owner keys and the last remix. */
-export function usePlanet(props: ToolProps, address: string): Planet {
-  const { memory, latest, remember } = useMemory(props);
-  const { message, isBusy, say, run } = useTaskRunner(props);
-  const parts: TaskParts = { api: props.api, address, memory: latest, remember };
+type Run = (task: () => Promise<string>) => void;
+
+// What Explore and My projects' buttons do with a whole project.
+function projectActions(parts: TaskParts, run: Run) {
   return {
-    address,
-    memory,
-    message,
-    isBusy,
-    say,
-    open: (project) => {
+    open: (project: NamedProject) => {
       run(() => openTask(parts, project));
     },
-    remix: (project) => {
-      run(() => remixTask(parts, project));
+    remix: (project: NamedProject, withHistory: boolean) => {
+      run(() => remixTask(parts, project, withHistory));
     },
-    report: (project) => {
-      run(() => reportTask(parts, project));
+    report: (project: NamedProject, reason: string) => {
+      run(() => reportTask(parts, project, reason));
     },
-    publish: (form, target) => {
-      run(() => (target === null ? publishTask(parts, form) : updateTask(parts, form, target)));
+    download: (project: NamedProject) => {
+      run(() => downloadTask(parts, project));
     },
-    remove: (mine) => {
-      run(() => deleteTask(parts, mine));
+    track: (form: ProjectForm) => {
+      run(() => trackTask(parts, form));
     },
+    share: (form: ProjectForm, target: MyProject) => {
+      run(() => shareTask(parts, form, target));
+    },
+    hide: (target: MyProject) => {
+      run(() => hideTask(parts, target));
+    },
+  };
+}
+
+// What Time travel's buttons do with one project's moments.
+function momentActions(parts: TaskParts, run: Run) {
+  return {
+    saveMoment: (message: string, target: MyProject) => {
+      run(() => saveMomentTask(parts, message, target));
+    },
+    saveThenGoBack: (message: string, target: MyProject, moment: Moment) => {
+      run(async () => {
+        const saved = await saveMomentTask(parts, message, target);
+        return saved.startsWith('done.') ? goBackTask(parts, target, moment) : saved;
+      });
+    },
+    openMoment: (target: MyProject, moment: Moment) => {
+      run(() => openMomentTask(parts, target, moment));
+    },
+    goBack: (target: MyProject, moment: Moment) => {
+      run(() => goBackTask(parts, target, moment));
+    },
+    clearChanges: (target: MyProject, here: Moment) => {
+      run(() => clearChangesTask(parts, target, here));
+    },
+    branch: (target: MyProject, name: string) => {
+      run(() => branchTask(parts, target, name));
+    },
+    offer: (target: MyProject) => {
+      run(() => offerTask(parts, target));
+    },
+    openOffer: (offer: Offer) => {
+      run(() => openOfferTask(parts, offer));
+    },
+  };
+}
+
+function makeActions(parts: TaskParts, run: Run): PlanetActions {
+  return { ...projectActions(parts, run), ...momentActions(parts, run) };
+}
+
+/** Planet's state, with what this browser keeps: its own projects' owner keys, likes and reports. */
+export function usePlanet(api: PluginApi): Planet {
+  const state = findPlanet(api);
+  const shown = useSyncExternalStore(state.subscribe, state.readShown);
+  const picked = useSyncExternalStore(state.subscribe, state.readPicked);
+  const memory = useSyncExternalStore(state.subscribe, state.readMemory);
+  const { message, isBusy, say, hush, run } = useTaskRunner(api, state);
+  const server = api.services.get<ServerCheckService>('server-check');
+  const parts: TaskParts = { api, server, planet: state };
+  const status = { message, isBusy, say, hush };
+  return {
+    api,
+    server,
+    state,
+    parts,
+    shown,
+    picked,
+    memory,
+    ...status,
+    ...makeActions(parts, run),
   };
 }

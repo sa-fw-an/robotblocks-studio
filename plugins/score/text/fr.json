@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Lecteur de partition",
+  "description": "Lit les notes qu'un projet joue comme une partition, pour les exports LilyPond, ABC et MusicXML.",
+  "roundedPitch": "{hz} Hz est écrit {pitch}, à {cents} cents d'écart.",
+  "roundedPitches": "Certaines hauteurs tombent entre deux touches, alors elles sont écrites sur la touche la plus proche. Le haut du fichier les liste, avec l'écart en cents de chacune.",
+  "nothingToSave": "Ce projet ne joue encore aucun son, alors il n'y a rien à enregistrer. Ajoute une note ou un tambour, puis exporte de nouveau.",
+  "nothingPlayedYet": "Aucune note n'a encore été jouée dans cette exécution, il n'y a donc rien à enregistrer.",
+  "record-notation": {
+    "label": "enregistrer la notation",
+    "help": "Commence à enregistrer les notes que joue cette pile à partir d'ici, pour les blocs d'enregistrement. Dès qu'une pile enregistre, ces blocs n'écrivent que les notes enregistrées."
+  }
+}

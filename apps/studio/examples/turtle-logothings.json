@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 2 }
   ],
   "settings": {},
   "pluginData": {},
@@ -16,8 +16,8 @@
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
     { "top": "b18", "x": 40, "y": 372 },
-    { "top": "b33", "x": 288, "y": 40 },
-    { "top": "b36", "x": 40, "y": 672 }
+    { "top": "b33", "x": 288, "y": 463 },
+    { "top": "b36", "x": 40, "y": 1095 }
   ],
   "blocks": {
     "b21": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b23" },

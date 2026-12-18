@@ -146,25 +146,10 @@
 
 .tour-footer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.tour-footer label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  /* Kept even on a slide with no "Show me", so the arrows don't jump between slides. */
   min-height: var(--rbs-touch);
-  color: var(--ui-muted);
-  cursor: pointer;
-}
-
-.tour-footer input {
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--ui-accent);
 }
 
 /* On a phone the window is a full sheet. */

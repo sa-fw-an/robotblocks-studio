@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { choosePalette, inWorkspace, openApp, paletteBlock, workspace } from './app-page';
-import type { Point } from './app-page';
+import { openApp } from './app-page';
+import { inWorkspace, workspace } from './workspace-page';
+import { choosePalette, paletteBlock } from './palette-page';
+import type { Point } from './pointer-page';
 
 test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 

@@ -1,13 +1,22 @@
 import { expect, test } from 'vitest';
 import { startAi } from './stand-ins';
 
-test('the plugin loads and starts with only its needs, and adds its tools', async () => {
+test('the plugin loads and starts with only its needs, and adds Ask with its toolbar button', async () => {
   const kernel = await startAi();
 
   expect(kernel.turnedOff).toEqual([]);
-  expect(kernel.registry.tools.has('ai.debugger')).toBe(true);
-  expect(kernel.registry.tools.has('ai.tune-maker')).toBe(true);
-  expect(kernel.registry.tools.has('ai.reflection')).toBe(true);
+  expect([...kernel.registry.tools.keys()]).toEqual(['ai.ask']);
+  expect(kernel.registry.tools.get('ai.ask')?.opensDocked).toBe(true);
+  expect(kernel.registry.pieces.get('ai.ask')?.space).toBe('toolbar.end');
+});
+
+test('each of the three tool blocks opens Ask', async () => {
+  const kernel = await startAi();
+
+  for (const block of ['ai.debugger', 'ai.tune-maker', 'ai.reflection']) {
+    const definition = kernel.registry.blocks.get(block);
+    expect(definition !== undefined && 'tool' in definition ? definition.tool : '').toBe('ask');
+  }
 });
 
 test('stopping the plugin leaves nothing behind', async () => {

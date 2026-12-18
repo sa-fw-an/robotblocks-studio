@@ -5,7 +5,7 @@ import type { ImportedSong, ImportSongService } from '../import-song/services';
 type TuneRead = { song: ImportedSong } | { words: string };
 
 /** Reads a tune in ABC notation with the ABC reader Import Music has, from the `import-abc` plugin. */
-function readTune(api: PluginApi, abc: string): TuneRead {
+export function readTune(api: PluginApi, abc: string): TuneRead {
   const importSong = api.services.get<ImportSongService>('import-song');
   const reader = importSong.listReaders().find((found) => found.extensions.includes('.abc'));
   if (reader === undefined) return { words: api.text.find('tune.noReader') };
@@ -17,10 +17,11 @@ function readTune(api: PluginApi, abc: string): TuneRead {
   return { song };
 }
 
-/** Adds a tune as Start stacks in one edit step, so one undo takes it back. Gives the words to say. */
-export function addTune(api: PluginApi, abc: string): string {
+/** Adds a tune as Start stacks in one edit step, so one undo takes it back. Gives whether it was
+ * added, and the words to say. */
+export function addTune(api: PluginApi, abc: string): { isAdded: boolean; words: string } {
   const read = readTune(api, abc);
-  if ('words' in read) return read.words;
+  if ('words' in read) return { isAdded: false, words: read.words };
   api.services.get<ImportSongService>('import-song').addSong(read.song);
-  return api.text.find('tune.added');
+  return { isAdded: true, words: api.text.find('tune.added') };
 }

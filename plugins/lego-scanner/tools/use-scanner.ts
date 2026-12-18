@@ -5,8 +5,9 @@ import type { ToolsService } from '../../tools/services';
 import { findNotes } from '../grid-notes';
 import { readSetupRows } from '../setup-rows';
 import { saveNotes } from '../write-blocks';
+import type { Picture } from '../scan-picture';
 import { useGrid } from './use-grid';
-import { usePicture } from './use-picture';
+import { useScanPicture } from './use-scan-picture';
 import { useSweepPlayer } from './use-sweep-player';
 
 // One row for each note of the key, from its tonic up to the tonic an octave higher.
@@ -20,6 +21,26 @@ function startingRows(api: PluginApi, toolBlock: BlockId | undefined) {
   return api.services.get<MusicKeyService>('music.key').scaleNotes(KEY_ROW_COUNT).toReversed();
 }
 
+type Grid = ReturnType<typeof useGrid>;
+
+// While the eye dropper is on, a press on a cell picks the background instead of switching the cell.
+function useEyeDropper(grid: Grid, pixels: Picture | undefined, say: (key: string) => void) {
+  const [isPicking, setIsPicking] = useState(false);
+  return {
+    isPicking,
+    setIsPicking,
+    toggle: (row: number, column: number) => {
+      if (!isPicking || pixels === undefined) {
+        grid.toggle(row, column);
+        return;
+      }
+      grid.pickBackground(pixels, row, column);
+      setIsPicking(false);
+      say('backgroundPicked');
+    },
+  };
+}
+
 /** The Lego Scanner's grid, picture and player, and everything its buttons can do. */
 export function useScanner(props: ToolProps) {
   const { api, toolWindow } = props;
@@ -31,22 +52,26 @@ export function useScanner(props: ToolProps) {
   };
   const player = useSweepPlayer(api);
   const grid = useGrid(props, pitches.length, player.stop);
-  const shown = usePicture(api, { scan: grid.scan, say });
+  const scanned = useScanPicture(api, grid, say);
+  const dropper = useEyeDropper(grid, scanned.seen, say);
 
   return {
     ...grid,
-    ...shown,
+    ...scanned,
     pitches,
     message,
+    say,
     player,
+    ...dropper,
     changeColumns: (columns: number) => {
-      grid.changeColumns(columns, shown.picture?.pixels);
+      grid.changeColumns(columns, scanned.seen);
     },
     play: () => {
       player.play(findNotes(grid.cells), pitches, grid.columnCount);
     },
     save: () => {
-      saveNotes(api, findNotes(grid.cells), pitches, grid.columnCount);
+      const notes = findNotes(grid.cells);
+      saveNotes(api, { notes, columnCount: grid.columnCount }, pitches, toolWindow.openedFrom);
       toolWindow.setUnsavedWork(false);
       say('saved');
     },

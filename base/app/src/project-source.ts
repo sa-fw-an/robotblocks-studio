@@ -1,7 +1,6 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
-import type { ChangedMessage, ChangeSource, Program } from '@rbs/program';
+import type { EditStep, Project } from '@rbs/plugin-api';
+import type { ChangedMessage, Program } from '@rbs/program';
 
 /** What happened to the project: an edit step, undo or redo changed it, a whole project was opened, or it got a new title. */
 export type ProjectUpdate =
@@ -21,27 +20,6 @@ export type ProjectSource = {
   canRedo(): boolean;
 };
 
-const CHANGE_SOURCES: readonly ChangeSource[] = ['user', 'tool', 'run', 'undo', 'redo'];
-
-function readIds(data: PlainObject, field: string): BlockId[] {
-  const ids = data[field];
-  return isList(ids) ? ids.filter((id) => typeof id === 'string') : [];
-}
-
-// Messages carry plain data, so the change is read back field by field.
-function readChange(data: PlainValue): ChangedMessage {
-  if (!isPlainObject(data)) throw new Error('program.changed carried no change');
-  const source = CHANGE_SOURCES.find((known) => known === data.source);
-  if (source === undefined) throw new Error(`program.changed has an unknown source`);
-  return {
-    label: typeof data.label === 'string' ? data.label : '',
-    source,
-    added: readIds(data, 'added'),
-    removed: readIds(data, 'removed'),
-    changed: readIds(data, 'changed'),
-  };
-}
-
 /** Joins the Program and the Kernel's messages into the one project source the App's parts share. */
 export function connectProgram(
   program: Program,
@@ -52,7 +30,8 @@ export function connectProgram(
     for (const listener of listeners) listener(update);
   }
   messages.on('program.changed', (message) => {
-    tellEveryone({ kind: 'changed', change: readChange(message.data) });
+    // Only the Program can send program.changed, and it always sends a ChangedMessage.
+    tellEveryone({ kind: 'changed', change: message.data as ChangedMessage });
   });
   messages.on('program.opened', () => {
     tellEveryone({ kind: 'opened' });

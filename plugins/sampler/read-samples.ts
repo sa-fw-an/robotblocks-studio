@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { assetIdOf, listChain, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   BlockId,
   PlainValue,
@@ -27,20 +27,19 @@ const SLOTS: SlotDefinitions = sampleInstrumentBlock.slots ?? {};
 // A slot holding a plugged block, or no saved value, reads as the block's default.
 function readSlot(block: ProjectBlock, slot: string): PlainValue | undefined {
   const saved = block.slots?.[slot];
-  if (saved === undefined || (isPlainObject(saved) && 'block' in saved))
-    return SLOTS[slot]?.default;
+  if (saved === undefined || pluggedBlockId(saved) !== undefined) return SLOTS[slot]?.default;
   return saved;
 }
 
 function readAsset(project: Project, block: ProjectBlock): ProjectAsset | undefined {
-  const file = readSlot(block, 'file');
-  if (!isPlainObject(file)) return undefined;
-  return project.assets.find((asset) => asset.id === file.asset);
+  const assetId = assetIdOf(readSlot(block, 'file'));
+  if (assetId === undefined) return undefined;
+  return project.assets.find((asset) => asset.id === assetId);
 }
 
 /** The instrument a custom-sample block plays: one for each sound file and pitch. */
 export function customSampleInstrument(file: PlainValue, pitch: string, octave: number): string {
-  const assetId = isPlainObject(file) && typeof file.asset === 'string' ? file.asset : '';
+  const assetId = assetIdOf(file) ?? '';
   return `sampler.file-${assetId}-${pitch}${String(octave)}`;
 }
 
@@ -98,9 +97,5 @@ export function readSamples(project: Project): Sample[] {
 
 /** The blocks straight inside a sampler block, top to bottom. */
 export function listInside(project: Project, top: BlockId): BlockId[] {
-  const ids: BlockId[] = [];
-  for (let id = project.blocks[top]?.inside?.do; id !== undefined; id = project.blocks[id]?.next) {
-    ids.push(id);
-  }
-  return ids;
+  return listChain(project, project.blocks[top]?.inside?.do);
 }

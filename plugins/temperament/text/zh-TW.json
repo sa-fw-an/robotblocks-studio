@@ -1,5 +1,108 @@
 {
+  "title": "律制",
+  "description": "看看並聽聽一種調音方式的每一步，以及它的比率和音分，再把它存成設定律制積木。",
+  "templates": {
+    "temperament": "律制"
+  },
   "temperament": {
-    "label": "氣質"
+    "label": "律制",
+    "help": "點一下打開律制工具。在裡面放一個設定律制積木，就會從它的調音方式開始。"
+  },
+  "tuning": "律制",
+  "base": "基準音高",
+  "playAll": "全部播放",
+  "stop": "停止",
+  "makeBlocks": "做成積木",
+  "editAsCustom": "當作自訂來編輯",
+  "addStep": "加一步",
+  "removeStep": "移除一步",
+  "ratioOf": "第 {number} 步的比率",
+  "centsOf": "第 {number} 步的音分",
+  "refused": "這樣放不進去：每一步都必須比前一步高，而且比八度低，律制會在八度重複。",
+  "circle": "把律制的每一步放在一個平均分成半音的圓上",
+  "playStep": "演奏第 {number} 步",
+  "table": {
+    "step": "步",
+    "ratio": "比率",
+    "cents": "音分",
+    "hertz": "赫茲",
+    "nearest": "最接近的平均律半音，相差的音分"
+  },
+  "temperaments": {
+    "equal": "平均律（12 步）",
+    "just": "純律",
+    "pythagorean": "畢達哥拉斯律",
+    "meantone": "中全音律（1/4 音差，12 步）",
+    "equal-5": "平均律（5 步）",
+    "equal-7": "平均律（7 步）",
+    "equal-17": "平均律（17 步）",
+    "equal-19": "平均律（19 步）",
+    "equal-31": "平均律（31 步）",
+    "meantone-third": "中全音律（1/3 音差，19 步）",
+    "meantone-quarter": "中全音律（1/4 音差，21 步）",
+    "custom": "自訂"
+  },
+  "steps": {
+    "makeTemperament": "做出律制積木",
+    "copyToCustom": "複製到自訂律制",
+    "changeStep": "修改自訂律制的一步",
+    "addStep": "在自訂律制加一步",
+    "removeStep": "從自訂律制移除一步",
+    "divideEqually": "把自訂律制平均分成好幾步",
+    "changeOctave": "修改自訂律制的八度",
+    "loadScala": "把 .scl 檔案載入自訂律制",
+    "stackRatio": "在自訂律制裡疊加一個比率",
+    "newTemperament": "新增一個律制",
+    "renameTemperament": "重新命名一個律制",
+    "applyPreview": "套用先試聽過的修改"
+  },
+  "saveScala": "儲存成 .scl 檔案",
+  "equalDivision": "平均分割",
+  "fromStep": "從第幾步",
+  "toStep": "到第幾步",
+  "divisions": "分成幾份",
+  "divide": "分割",
+  "octaveSpace": "八度範圍",
+  "changeOctave": "修改八度",
+  "scalaProblems": {
+    "empty": "這個 .scl 檔案是空的：它沒有說明，也沒有音高的數量。",
+    "badCount": "這個 .scl 檔案在說明後面沒有音高的數量（從 1 到 500）。",
+    "wrongCount": "這個 .scl 檔案說它有 {expected} 個音高，但實際上有 {found} 個。",
+    "badPitch": "這個 .scl 檔案有一行不是音高：「{line}」。音高是像 701.955 這樣的音分，或像 3/2 這樣的比率。",
+    "notRising": "這個 .scl 檔案裡的每個音高都必須比前一個高。",
+    "unreadable": "無法讀取這個檔案。",
+    "badJson": "讀不了這個 .json 檔案：它需要音高的數量和它們的比率，從 1 一直到八度。",
+    "wrongType": "選一個 .scl 或 .json 檔案。"
+  },
+  "toolDescription": "改變音符怎麼調音",
+  "more": "更多動作",
+  "customHeading": "修改自訂律制",
+  "status": "{temperament}：從 {base} 開始共 {count} 步，{hertz} Hz",
+  "made": "已做成律制積木。按復原就能拿回來。",
+  "importFile": "匯入 .scl 或 .json 檔案",
+  "saveJson": "儲存成 .json 檔案",
+  "moveStep": "圓圈上第 {number} 步的音分",
+  "stackRatio": "重複的比率",
+  "ratio": "比率",
+  "times": "次數",
+  "stack": "重複",
+  "cancel": "取消",
+  "temperamentName": "名稱",
+  "nameRefused": "不能用這個名稱：請選一個不是空白、還沒被用過、也不是內建律制的名稱。",
+  "namedHeading": "修改{name}",
+  "newTemperament": {
+    "action": "新增律制…",
+    "title": "新增律制",
+    "confirm": "新增"
+  },
+  "renameTemperament": {
+    "action": "重新命名…",
+    "title": "重新命名律制",
+    "confirm": "重新命名"
+  },
+  "preview": {
+    "switch": "套用前先試聽修改",
+    "notApplied": "尚未套用",
+    "apply": "套用"
   }
 }

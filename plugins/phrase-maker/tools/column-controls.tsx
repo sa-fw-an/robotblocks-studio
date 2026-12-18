@@ -1,4 +1,4 @@
-import { fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { Dropdown, fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -38,6 +38,7 @@ type PickAndDoProps = {
 };
 
 // A list to pick from and a button that does it: a picked option changes nothing until the button is pressed.
+// An option that can't be done, like the length the note has now, greys the button.
 function PickAndDo(props: PickAndDoProps): ReactNode {
   const [picked, setPicked] = useState(props.start);
   const noteId = useId();
@@ -45,19 +46,7 @@ function PickAndDo(props: PickAndDoProps): ReactNode {
   const note = props.noteFor?.(picked) ?? '';
   return (
     <span className="phrase-maker-pick">
-      <select
-        aria-label={props.label}
-        value={picked}
-        onChange={(event) => {
-          setPicked(event.currentTarget.value);
-        }}
-      >
-        {props.options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.isOff}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <Dropdown label={props.label} options={props.options} value={picked} onChange={setPicked} />
       <button
         type="button"
         disabled={isOff}

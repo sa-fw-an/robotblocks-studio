@@ -1,0 +1,47 @@
+{
+  "title": "Liens web",
+  "description": "Ouvre d'autres projets par un lien, prend un nombre de la page qui a ouvert l'app et lui renvoie un résultat.",
+  "palettes": {
+    "links": "Liens"
+  },
+  "return-to-url": {
+    "label": "renvoyer à l'URL",
+    "slots": {
+      "value": "valeur"
+    },
+    "help": "Envoie une valeur à la page qui a ouvert cette app, à l'adresse donnée par son lien comme outurl."
+  },
+  "link-input": {
+    "label": "entrée du lien",
+    "help": "Donne le nombre de la page qui a ouvert cette app, à l'adresse donnée par son lien comme inurl."
+  },
+  "open-project": {
+    "label": "ouvrir le projet",
+    "slots": {
+      "address": "adresse"
+    },
+    "help": "Ouvre un projet de cette app dans un nouvel onglet, comme /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "ouvrir la palette",
+    "slots": {
+      "palette": "palette"
+    },
+    "help": "Ouvre une palette de blocs dans le panneau latéral par son nom, comme rhythm ou flow."
+  },
+  "errors": {
+    "noReturnAddress": "Cette app n'a pas été ouverte par un lien qui reprend un résultat (outurl) sur ce site.",
+    "noLinkInput": "Cette app n'a pas été ouverte par un lien qui donne un nombre (inurl).",
+    "otherSite": "Seules les pages de cette app peuvent s'ouvrir. Essaie une adresse comme /?id=rain-song.",
+    "unknownPalette": "Il n'y a pas de palette nommée {name} ici. Essaie un nom comme rhythm ou flow."
+  },
+  "problems": {
+    "inputUnread": "Impossible de lire le nombre du lien. Le projet s'ouvre sans lui.",
+    "returnFailed": "Impossible de renvoyer le résultat. La page qui a ouvert cette app n'a pas répondu.",
+    "tabBlocked": "Le navigateur a bloqué un nouvel onglet. Appuie sur Ouvrir pour ouvrir le projet."
+  },
+  "done": {
+    "returned": "Résultat renvoyé."
+  },
+  "open": "Ouvrir"
+}

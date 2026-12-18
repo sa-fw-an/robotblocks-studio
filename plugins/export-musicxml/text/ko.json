@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML 내보내기",
+  "description": "프로젝트가 연주하는 음악을 MusicXML로 저장해요. MuseScore 같은 악보 프로그램에서 악보로 열 수 있어요.",
+  "label": "MusicXML 악보",
+  "save-musicxml": {
+    "label": "MusicXML(으)로 저장",
+    "slots": {
+      "file": "파일"
+    },
+    "help": "이번 실행에서 지금까지 연주한 음악을 MusicXML 파일로 저장합니다."
+  }
+}

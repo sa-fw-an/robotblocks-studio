@@ -3,7 +3,7 @@ import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, ProgramApi, Project } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
-import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
+import type { HitBooking, NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -15,7 +15,6 @@ type Asked = {
   applied: EditStep[];
   notes: Omit<NoteBooking, 'at'>[];
   hits: Omit<HitBooking, 'at'>[];
-  announced: string[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -56,6 +55,34 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
     releaseNow: notInThisFake,
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+  };
+}
+
+// Like the real preview, each step sounds and lights up at its own time, on page timers here.
+function playInTime(
+  record: Asked,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  let milliseconds = 0;
+  const timers = steps.map((step, place) => {
+    const timer = setTimeout(() => {
+      record.notes.push(...step.notes);
+      record.hits.push(...step.hits);
+      showStep(place);
+    }, milliseconds);
+    milliseconds += step.seconds * 1000;
+    return timer;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
   };
 }
 
@@ -96,10 +123,9 @@ export async function startPhraseMaker(
     musicKey = F_MAJOR_KEY,
   }: { hasTurtle?: boolean; musicKey?: MusicKeyService } = {},
 ) {
-  const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
+  const record: Asked = { applied: [], notes: [], hits: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.announce = (words) => record.announced.push(words);
   const shown = { project };
   base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);

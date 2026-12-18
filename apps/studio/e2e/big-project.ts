@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { bodyOf, openFile } from './app-page';
+import { openFile } from './open-project-page';
+import { bodyOf } from './pointer-page';
 
 /** Where each stack sits and how many blocks it has: a Start holding waits. */
 export type StackPlan = { x: number; y: number; blocks: number };

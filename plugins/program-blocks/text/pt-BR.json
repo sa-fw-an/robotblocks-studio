@@ -1,24 +1,59 @@
 {
   "title": "Programa",
+  "description": "Blocos que criam, conectam, executam, movem e excluem outros blocos enquanto o programa roda.",
   "palettes": {
     "program": "Programa"
   },
+  "errors": {
+    "noBlock": "Não existe nenhum bloco com o id '{block}'.",
+    "unknownBlock": "Criar bloco não conhece '{name}'. Use note, tempo, silence, start ou o nome completo de um bloco, como turtle.forward.",
+    "notLoose": "O bloco '{block}' precisa estar no topo da sua própria sequência.",
+    "insideItself": "Uma sequência não pode ser conectada dentro dela mesma.",
+    "placeTaken": "O bloco '{block}' já tem um bloco ali.",
+    "pluggedBlock": "O bloco '{block}' está conectado em um encaixe, então não pode ser excluído sozinho."
+  },
   "make-block": {
-    "label": "fazer bloco",
+    "label": "criar bloco",
     "slots": {
       "name": "nome",
       "inputs": "entrada"
-    }
+    },
+    "help": "Cria um bloco novo e devolve o id dele. Experimente note com uma altura, uma oitava e um valor de nota, como sol, 4, 4."
   },
   "connect-block": {
+    "label": "conectar blocos",
+    "slots": {
+      "parent": "pai",
+      "place": "lugar",
+      "child": "filho"
+    },
     "options": {
-      "next": "abaixo"
-    }
+      "next": "abaixo",
+      "do": "dentro"
+    },
+    "help": "Pendura a sequência com o id do filho embaixo do bloco pai, ou dentro dele."
+  },
+  "run-block": {
+    "label": "executar bloco",
+    "slots": {
+      "block": "bloco"
+    },
+    "help": "Executa o bloco com este id e os blocos embaixo dele. Um bloco iniciar começa a sua própria sequência."
   },
   "move-block": {
+    "label": "mover bloco",
     "slots": {
+      "block": "bloco",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Move a sequência com este id para x e y no espaço de trabalho."
+  },
+  "delete-block": {
+    "label": "excluir bloco",
+    "slots": {
+      "block": "bloco"
+    },
+    "help": "Exclui o bloco com este id e todos os blocos embaixo e dentro dele."
   }
 }

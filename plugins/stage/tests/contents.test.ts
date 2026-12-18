@@ -104,15 +104,21 @@ test('"Stage has no idea turtles exist": no stage code names turtles', () => {
   expect(findCodeLinesNaming(/turtle/i)).toEqual([]);
 });
 
-test('stage gives the color value type and slot type', () => {
-  expect(main.valueTypes?.map((type) => type.name)).toEqual(['color']);
+test('stage gives the color slot type', () => {
   expect(main.slotTypes?.map((type) => [type.name, type.holds])).toEqual([
     ['color', 'stage.color'],
   ]);
 });
 
 test('the stage piece keeps the stage’s shape in the stage space', () => {
-  expect(main.pieces).toMatchObject([
-    { name: 'stage', space: 'stage', aspectRatio: STAGE_WIDTH / STAGE_HEIGHT },
-  ]);
+  expect(main.pieces?.find((piece) => piece.space === 'stage')).toMatchObject({
+    name: 'stage',
+    aspectRatio: STAGE_WIDTH / STAGE_HEIGHT,
+  });
+});
+
+test('the stage window gets a Grid and a Clear button, in that order', () => {
+  const buttons = main.pieces?.filter((piece) => piece.space === 'stage.buttons');
+
+  expect(buttons?.map((piece) => piece.name)).toEqual(['grid', 'clear']);
 });

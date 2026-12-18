@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon } from '@rbs/plugin-api';
 import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import { FILTER_KINDS, ROLLOFFS } from '../design-parts';
 import type { ChainLink } from '../mouth-chain';
@@ -22,7 +23,7 @@ export function RemoveButton({ props, id }: { props: SectionProps; id: BlockId }
   return (
     <button
       type="button"
-      className="timbre-remove"
+      className="timbre-remove rbs-tool-danger"
       onClick={() => {
         props.apply((project) => removeBlockStep(project, props.top, id));
       }}
@@ -92,20 +93,22 @@ type ListSectionProps = {
 function ListSection({ props, blockName, legend, addWords, Row }: ListSectionProps): ReactNode {
   const rows = props.links.filter((link) => link.block.name === blockName);
   return (
-    <fieldset className="timbre-section rbs-tool-box">
-      <legend>{props.api.text.find(legend)}</legend>
+    <section role="group" aria-label={props.api.text.find(legend)} className="rbs-tool-card">
+      <h3 className="rbs-tool-heading">{props.api.text.find(legend)}</h3>
       {rows.map((link) => (
         <Row key={link.id} props={props} link={link} />
       ))}
       <button
         type="button"
+        className="timbre-add"
         onClick={() => {
           props.apply((project) => addBlockStep(project, props.top, blockName));
         }}
       >
+        <Icon name="plus" />
         {props.api.text.find(addWords)}
       </button>
-    </fieldset>
+    </section>
   );
 }
 

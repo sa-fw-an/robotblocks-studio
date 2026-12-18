@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Werkzeuge",
+  "description": "Die Palette Werkzeugblöcke, in die jedes Werkzeug-Plugin den Block legt, der sein Werkzeug öffnet, und die Gruppen der Werkzeugliste.",
+  "palettes": {
+    "tools": "Werkzeugblöcke"
+  },
+  "groups": {
+    "make": "Musik machen",
+    "pitch": "Tonhöhe und Tonleitern",
+    "time": "Zeit",
+    "sound": "Klang",
+    "check": "Ansehen und prüfen",
+    "bring": "Dinge hereinholen",
+    "project": "Projekt"
+  }
+}

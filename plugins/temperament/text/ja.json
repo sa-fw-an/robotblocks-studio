@@ -1,5 +1,108 @@
 {
+  "title": "音律",
+  "description": "調律のしかたの各ステップを、比とセントといっしょに見て聞いて、「音律をせってい」ブロックとして残します。",
+  "templates": {
+    "temperament": "音律"
+  },
   "temperament": {
-    "label": "音律"
+    "label": "音律",
+    "help": "クリックすると音律のツールを開きます。中に「音律をせってい」ブロックを入れると、その調律から始められます。"
+  },
+  "tuning": "音律",
+  "base": "基本の音の高さ",
+  "playAll": "全部鳴らす",
+  "stop": "停止",
+  "makeBlocks": "ブロックを作る",
+  "editAsCustom": "オリジナルとして編集",
+  "addStep": "ステップをたす",
+  "removeStep": "ステップを消す",
+  "ratioOf": "ステップ {number} の比",
+  "centsOf": "ステップ {number} のセント",
+  "refused": "それは合いません。それぞれのステップは、1 つ前より高く、音律がくり返すオクターヴより低くなければなりません。",
+  "circle": "同じ半音で区切った円の上の、音律の各ステップ",
+  "playStep": "ステップ {number} を鳴らす",
+  "table": {
+    "step": "ステップ",
+    "ratio": "比率",
+    "cents": "セント",
+    "hertz": "ヘルツ",
+    "nearest": "いちばん近い平均律の半音と、そのずれ（セント）"
+  },
+  "temperaments": {
+    "equal": "平均律（12 音）",
+    "just": "純正律",
+    "pythagorean": "ピタゴラス音律",
+    "meantone": "中全音律（4分の1コンマ、12 音）",
+    "equal-5": "平均律（5 音）",
+    "equal-7": "平均律（7 音）",
+    "equal-17": "平均律（17 音）",
+    "equal-19": "平均律（19 音）",
+    "equal-31": "平均律（31 音）",
+    "meantone-third": "中全音律（3分の1コンマ、19 音）",
+    "meantone-quarter": "中全音律（4分の1コンマ、21 音）",
+    "custom": "オリジナル"
+  },
+  "steps": {
+    "makeTemperament": "音律のブロックを作る",
+    "copyToCustom": "オリジナルの音律にコピーする",
+    "changeStep": "オリジナルの音律のステップを変える",
+    "addStep": "オリジナルの音律にステップをたす",
+    "removeStep": "オリジナルの音律からステップを消す",
+    "divideEqually": "オリジナルの音律を同じ間かくのステップに分ける",
+    "changeOctave": "オリジナルの音律のオクターヴを変える",
+    "loadScala": ".scl ファイルをオリジナルの音律に読みこむ",
+    "stackRatio": "オリジナルの音律に比を重ねる",
+    "newTemperament": "新しい音律を作る",
+    "renameTemperament": "音律の名前を変える",
+    "applyPreview": "先に聞いた変更を適用する"
+  },
+  "saveScala": ".scl ファイルとして保存",
+  "equalDivision": "同じ間かくに分ける",
+  "fromStep": "はじめのステップ",
+  "toStep": "おわりのステップ",
+  "divisions": "分ける数",
+  "divide": "分ける",
+  "octaveSpace": "オクターヴのはば",
+  "changeOctave": "オクターヴを変える",
+  "scalaProblems": {
+    "empty": "その .scl ファイルは空です。説明も音の高さの数もありません。",
+    "badCount": "その .scl ファイルには、説明の後に 1 から 500 までの音の高さの数がありません。",
+    "wrongCount": "その .scl ファイルには音の高さが {expected} 個あると書いてありますが、{found} 個しかありません。",
+    "badPitch": "その .scl ファイルに、音の高さではない行があります：「{line}」。音の高さは 701.955 のようなセントか、3/2 のような比で書きます。",
+    "notRising": "その .scl ファイルの音の高さは、それぞれ 1 つ前より高くなければなりません。",
+    "unreadable": "そのファイルは読めませんでした。",
+    "badJson": "その .json ファイルは読めません。音の高さの数と、1 からオクターヴまでの比が必要です。",
+    "wrongType": ".scl か .json のファイルをえらんでね。"
+  },
+  "toolDescription": "音の合わせ方を変えよう",
+  "more": "ほかの操作",
+  "customHeading": "オリジナルの音律を変える",
+  "status": "{temperament}：{base} から {count} ステップ、{hertz} Hz",
+  "made": "音律のブロックを作りました。「１つもどす」で取り消せます。",
+  "importFile": ".scl か .json のファイルを読みこむ",
+  "saveJson": ".json ファイルとして保存",
+  "moveStep": "円の上のステップ {number} のセント",
+  "stackRatio": "くり返す比",
+  "ratio": "比",
+  "times": "回数",
+  "stack": "くり返す",
+  "cancel": "キャンセル",
+  "temperamentName": "名前",
+  "nameRefused": "その名前は使えません：空でなく、まだ使われておらず、最初からある音律でない名前にしてください。",
+  "namedHeading": "{name}を変える",
+  "newTemperament": {
+    "action": "新しい音律…",
+    "title": "新しい音律",
+    "confirm": "作る"
+  },
+  "renameTemperament": {
+    "action": "名前を変える…",
+    "title": "音律の名前を変える",
+    "confirm": "名前を変える"
+  },
+  "preview": {
+    "switch": "適用する前に変更を聞く",
+    "notApplied": "まだ適用されていません",
+    "apply": "適用"
   }
 }

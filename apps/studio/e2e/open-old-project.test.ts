@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openFile, pickPreset, workspaceBlocks } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { openFile } from './open-project-page';
+import { workspaceBlocks } from './workspace-page';
 import { readRecording, recordSoundAndDrawing } from './stage-page';
 
 // A page the old app saved as HTML: drums and a melody of do and sol, in a forever loop.
@@ -12,7 +14,7 @@ const BEAT_PAGE = readFileSync(
 // A start block holding one old block this app has no block for.
 const UNMAPPED_PROJECT = JSON.stringify([
   [0, ['start', {}], 100, 100, [null, 1, null]],
-  [1, ['openpalette', {}], 0, 0, [0, null]],
+  [1, ['displaygrid', {}], 0, 0, [0, null]],
 ]);
 
 const PAGE_FILE = { name: 'beat-factor-fun.html', mimeType: 'text/html', buffer: BEAT_PAGE };
@@ -88,13 +90,13 @@ test("an old block this app doesn't have is named in the open report, in the imp
   await openStudio(page);
 
   await openFile(page, {
-    name: 'palette.tb',
+    name: 'grid.tb',
     mimeType: 'application/json',
     buffer: Buffer.from(UNMAPPED_PROJECT),
   });
 
   const report = page.getByRole('alertdialog', { name: 'What we changed when opening' });
   await expect(report).toContainText("uses 1 block this app doesn't have");
-  await expect(report).toContainText(': openpalette.');
+  await expect(report).toContainText(': displaygrid.');
   await expect(report).not.toContainText('old-app');
 });

@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useId, useRef } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { NOTCH_DEPTH } from '@rbs/plugin-api';
 import { useBlockKeyboard } from '../access/access-hooks';
 import { useGlide } from './block-glide';
@@ -13,6 +13,7 @@ import {
   hiddenCountPlace,
   outlineStyle,
 } from './block-parts';
+import { uiColorVariable } from '../themes/theme';
 import { fillWords } from '../window/language-files';
 import type { Spot } from '../spots';
 import type { BlockBox, SlotBox } from './layout-types';
@@ -51,12 +52,19 @@ function blockClass(status: BlockStatus): string {
   return classes.join(' ');
 }
 
+// The outline's colours are set on the path itself, so a failed block's error colour is set there too.
+function blockOutlineStyle(props: BlockViewProps): CSSProperties {
+  const style = outlineStyle(props.box.look, props.isRunning);
+  if (props.failure === undefined) return style;
+  return { ...style, stroke: `var(${uiColorVariable('error')})` };
+}
+
 // The red error shows in a speech bubble beside the block, with the plugin's kid-friendly words.
 // It is no live region: the one announcer says it once, and the block's description repeats it.
 function FailureBubble(props: { id: string; box: BlockBox; failure: string | undefined }) {
   if (props.failure === undefined) return null;
   return (
-    <span id={props.id} className="rbs-failure" style={{ left: props.box.bodyWidth }}>
+    <span id={props.id} className="rbs-failure" style={{ left: props.box.width }}>
       {props.failure}
     </span>
   );
@@ -162,7 +170,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
         height={box.height + NOTCH_DEPTH}
         aria-hidden="true"
       >
-        <path d={box.outline} style={outlineStyle(box.look, props.isRunning)} />
+        <path d={box.outline} style={blockOutlineStyle(props)} />
       </svg>
       <BlockWords box={box} />
       <Slots box={box} target={props.slotTarget} actions={actions} />

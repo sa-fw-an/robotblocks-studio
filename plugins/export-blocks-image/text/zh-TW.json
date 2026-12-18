@@ -1,1 +1,12 @@
-{}
+{
+  "title": "積木圖片",
+  "description": "把你的積木存成圖片，SVG 或 PNG 檔案。",
+  "svgLabel": "積木的圖片（SVG）",
+  "pngLabel": "積木的圖片（PNG）",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "儲存積木圖片 (SVG)"
+    }
+  }
+}

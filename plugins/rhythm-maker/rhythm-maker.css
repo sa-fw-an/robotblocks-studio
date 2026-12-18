@@ -1,41 +1,22 @@
 /* The Rhythm Maker. Colours come only from the theme's CSS variables. */
 
-/* The modes are one row of choices, joined like the window's other choice buttons, never pills. */
-.rhythm-maker-choice {
-  display: inline-flex;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  overflow: hidden;
+/* The work: the choices on top, then the rulers or the circle filling the rest of the window. */
+.rhythm-maker-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.rhythm-maker-choice label {
-  display: inline-flex;
+.rhythm-maker-controls {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: var(--rbs-touch);
-  padding: 0 0.875rem;
-  background: var(--ui-panel);
-  cursor: pointer;
+  gap: 0.5rem 1rem;
 }
 
-.rhythm-maker-choice label + label {
-  border-inline-start: 1px solid var(--ui-border);
-}
-
-.rhythm-maker-choice input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.rhythm-maker-choice label:has(input:checked) {
-  background: var(--rbs-surface-selected);
-  color: var(--ui-text);
-  font-weight: 600;
-}
-
-.rhythm-maker-choice label:has(input:focus-visible) {
-  outline: 2px solid var(--ui-focus);
-  outline-offset: -2px;
+/* Rows or circle is a different kind of choice from the modes, so it sits at the far end. */
+.rhythm-maker-view {
+  margin-inline-start: auto;
 }
 
 .rhythm-maker-parts {
@@ -48,55 +29,61 @@
   width: 5rem;
 }
 
-.rhythm-maker-tap-now {
-  margin: 0;
-  color: var(--ui-accent);
-  font-weight: 600;
-}
-
-/* The rulers scroll sideways inside the window, so long rulers fit a phone's sheet too. */
+/* The rulers share the height they are given, so a bigger window gives bigger pieces to press,
+   but a row stays no taller than a big button. */
 .rhythm-maker-rulers {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.375rem;
+  min-height: 0;
   margin: 0;
-  padding: 0.5rem;
-  overflow-x: auto;
+  padding: 0;
+  overflow: auto;
   list-style: none;
-  background: var(--ui-bg);
 }
 
 .rhythm-maker-ruler {
-  display: flex;
-  align-items: stretch;
+  display: grid;
+  flex: 1 1 2.75rem;
+  grid-template-columns: 7rem minmax(0, 1fr);
   gap: 0.5rem;
+  min-height: 2.75rem;
+  max-height: 6rem;
 }
 
 .rhythm-maker .rhythm-maker-play {
-  position: sticky;
-  inset-inline-start: 0;
-  z-index: 1;
-  flex: none;
-  min-width: 6.5rem;
-  border-color: transparent;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  border-color: var(--block-drums-drum-stroke, var(--ui-border));
   background: var(--block-drums-drum-fill, var(--ui-panel));
   color: var(--block-text, var(--ui-text));
   text-align: start;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.rhythm-maker .rhythm-maker-play[aria-pressed='true'] {
-  border-color: var(--ui-text);
+/* A playing ruler keeps its drum colour, with a ring to show it sounds. */
+.rbs-tool-body .rhythm-maker .rhythm-maker-play[aria-pressed='true'] {
+  border-color: var(--block-drums-drum-stroke, var(--ui-accent));
+  background: var(--block-drums-drum-fill, var(--ui-accent));
+  color: var(--block-text, var(--ui-textOnColor));
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
 }
 
+/* Its width is the ruler's share of the longest ruler, set by the view. */
 .rhythm-maker-pieces {
   display: flex;
-  flex: none;
+  min-width: 0;
 }
 
-/* Pieces sit edge to edge like a ruler's marks, in two alternating shades. */
+/* Pieces sit edge to edge like a ruler's marks, in two alternating shades; each stays wide enough to press. */
 .rhythm-maker .rhythm-maker-piece {
-  flex: none;
+  flex-basis: 0;
+  min-width: 1.75rem;
+  height: auto;
   padding: 0;
   overflow: hidden;
   border-radius: 0;
@@ -116,31 +103,43 @@
   border-end-end-radius: var(--rbs-radius-control);
 }
 
-.rhythm-maker .rhythm-maker-piece:nth-child(even) {
-  background: var(--rbs-surface-selected);
+/* A sounding piece is a wash of the drum colour; every other one is a little stronger, so the cuts show. */
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece {
+  border-color: var(--block-drums-drum-stroke, var(--ui-border));
+  background: color-mix(
+    in srgb,
+    var(--block-drums-drum-fill, var(--ui-accent)) 45%,
+    var(--ui-panel)
+  );
+  color: var(--ui-text);
 }
 
-.rhythm-maker .rhythm-maker-piece.is-rest {
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece:nth-child(even) {
+  background: color-mix(
+    in srgb,
+    var(--block-drums-drum-fill, var(--ui-accent)) 75%,
+    var(--ui-panel)
+  );
+}
+
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece.is-rest {
   background: var(--ui-bg);
+  border-color: var(--rbs-border-strong);
   color: var(--ui-muted);
   border-style: dashed;
 }
 
-.rhythm-maker .rhythm-maker-piece[data-state='playing'],
-.rhythm-maker .rhythm-maker-piece[data-state='listening'] {
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='playing'],
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='listening'] {
   background: var(--ui-accent);
   color: var(--ui-textOnColor);
 }
 
-.rhythm-maker .rhythm-maker-piece[data-state='counting'] {
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='counting'] {
   border-color: var(--ui-accent);
 }
 
 /* The circular view: one ring per ruler, its pieces as arcs, as big as the window has room for. */
-.rhythm-maker:has(.rhythm-maker-circle) {
-  height: 100%;
-}
-
 .rhythm-maker-circle {
   display: flex;
   flex: 1;
@@ -149,6 +148,8 @@
   gap: 0.5rem;
   min-height: 0;
   padding: 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-bg);
 }
 
@@ -156,8 +157,7 @@
   display: block;
   flex: 1 1 0;
   width: 100%;
-  min-height: 12rem;
-  max-height: 22rem;
+  min-height: 8rem;
 }
 
 .rhythm-maker-arc {
@@ -169,18 +169,20 @@
   outline: none;
 }
 
+/* Arcs take the same drum-colour washes as the pieces in the rows. */
 .rhythm-maker-arc path {
-  fill: var(--ui-panel);
-  stroke: var(--ui-border);
+  fill: color-mix(in srgb, var(--block-drums-drum-fill, var(--ui-accent)) 45%, var(--ui-panel));
+  stroke: var(--block-drums-drum-stroke, var(--ui-border));
   stroke-width: 1;
 }
 
 .rhythm-maker-arc.is-shaded path {
-  fill: var(--rbs-surface-selected);
+  fill: color-mix(in srgb, var(--block-drums-drum-fill, var(--ui-accent)) 75%, var(--ui-panel));
 }
 
 .rhythm-maker-arc.is-rest path {
   fill: var(--ui-bg);
+  stroke: var(--rbs-border-strong);
   stroke-dasharray: 4 3;
 }
 

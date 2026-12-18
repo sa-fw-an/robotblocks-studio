@@ -1,0 +1,88 @@
+/* The Chord builder. Colours come only from the theme's CSS variables. */
+
+/* The settings and chords on top; the grid of beats takes the rest of the work. */
+.chord-builder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* The chips sit under a muted field label, but their own words keep the text colour. */
+.chord-builder-body .rbs-tool-choices button {
+  color: var(--ui-text);
+}
+
+.chord-builder-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.chord-builder-grid {
+  width: 100%;
+  height: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.rbs-tool-body .chord-builder-grid :is(th, td) {
+  padding: 0;
+  border: 0;
+}
+
+.rbs-tool-body .chord-builder-grid th {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The first column holds the bar numbers; the beats share the rest. */
+.chord-builder-grid th:first-child {
+  width: 3rem;
+}
+
+.rbs-tool-body .chord-builder-grid button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 2.5rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  color: var(--ui-text);
+  background: var(--ui-panel);
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* A beat that holds a chord takes the pitch blocks' colour, so it reads like the notes it writes. */
+.rbs-tool-body .chord-builder-grid button[data-chord] {
+  border-color: var(--block-music-pitch-stroke, var(--ui-accent));
+  background: var(--block-music-pitch-fill, var(--ui-accent));
+  color: var(--block-text, var(--ui-text));
+}
+
+/* The beat sounding now is ringed, so the eye can follow Play. */
+.rbs-tool-body .chord-builder-grid button[data-sounding] {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .rbs-tool-body .chord-builder-grid button:not([data-chord]):hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-body .chord-builder-grid button {
+    transition:
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

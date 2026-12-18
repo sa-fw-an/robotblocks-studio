@@ -1,5 +1,6 @@
-import type { Fraction, Project } from '@rbs/plugin-api';
-import { a4OfSetting, startOf } from './music-settings';
+import type { Fraction } from '@rbs/plugin-api';
+import type { StartingMusic } from '../music/services';
+import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
 import type { NameOf, PartFrame } from './parts';
 import type { PlayedNote, PlayedThread } from './played-notes';
@@ -27,15 +28,15 @@ function playedNoteOf(heard: HeardNote): PlayedNote {
 
 /** Writes the notes one thread played as the Live score shows them: each part as `readScore` writes it, with its stack's pickup, every written note keeping its time and blocks. */
 export function writeHeard(
-  project: Project,
+  music: StartingMusic,
   notes: readonly HeardNote[],
   pickup: Fraction | undefined,
   nameOf: NameOf,
 ): HeardScore {
   const played = notes.map(playedNoteOf);
   const thread: PlayedThread = { thread: 1, stack: '', name: '', notes: played };
-  const start = startOf(project, played);
-  const frame: PartFrame = { name: '', start, a4: a4OfSetting(project), pickup, nameOf };
+  const start = startOf(music, played);
+  const frame: PartFrame = { name: '', start, a4: music.a4, pickup, nameOf };
   const parts = {
     pitch: pitchedPart(thread, frame),
     kit: drumPart(thread, frame, 'kit'),

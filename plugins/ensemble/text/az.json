@@ -1,104 +1,153 @@
 {
   "title": "Ansambl",
+  "description": "Bir-birindən xəbərdar olan tısbağalar: adlar, hər birinin harada olduğu və blokları başqa tısbağa kimi işlətmək.",
   "palettes": {
     "ensemble": "Ansambl"
   },
+  "errors": {
+    "noThread": "'{name}' adlı tısbağa yoxdur.",
+    "noThreadNumber": "{number} nömrəli tısbağa yoxdur.",
+    "threadRunning": "'{name}' tısbağası artıq işləyir.",
+    "needsTurtle": "Bu blok üçün Tısbağa plagini lazımdır. Onu Ayarlarda aç.",
+    "needsData": "Bu blok üçün Verilənlər plagini lazımdır. Onu Ayarlarda aç.",
+    "needsMusic": "Bu blok üçün Musiqi plagini lazımdır. Onu Ayarlarda aç.",
+    "notRunning": "'{name}' tısbağası indi işləmir."
+  },
   "name": {
-    "label": "tısbağanın adı"
+    "label": "tısbağanın adı",
+    "help": "Bu tısbağanın adını geri verir: onun başla blokundakı ad."
   },
   "set-name": {
-    "label": "Ad təyin et",
+    "label": "adı təyin et",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Proqram dayanana qədər bu tısbağaya yeni ad verir."
   },
   "thread-count": {
-    "label": "tısbağaların sayı"
+    "label": "tısbağaların sayı",
+    "help": "Neçə tısbağa olduğunu geri verir: hər başla bloku üçün bir."
   },
   "nth-thread": {
     "label": "n-ci tısbağanın adı",
     "slots": {
       "number": "ədəd"
-    }
+    },
+    "help": "Başla bloklarını 1-dən sayaraq bu nömrəli tısbağanın adını geri verir."
   },
   "thread-exists": {
     "label": "tısbağa tapıldı?",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adda tısbağa varsa, bəli."
   },
   "as-thread": {
-    "label": "Tısbağanı təyin et",
+    "label": "tısbağa kimi",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağa içindəki blokları işlədir. Sonra bu tısbağa davam edir."
   },
   "new-thread": {
     "label": "yeni tısbağa",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adla yeni başla bloku yaradır və onu başladır. Ad artıq tutulubsa, əvəzinə adı yayımlayır."
   },
   "start-thread": {
-    "label": "Tısbağanı başlat",
+    "label": "tısbağanı başlat",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın başla blokunu başladır."
   },
   "stop-thread": {
-    "label": "Tısbağanı dayandır",
+    "label": "tısbağanı dayandır",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanı dayandırır."
   },
   "sync": {
-    "label": "Tısbağaları sinxronlaşdır",
+    "label": "tısbağa ilə uyğunlaş",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu tısbağa həmin adlı tısbağaya çatana qədər gözləyir ki, onlar birlikdə ritmi saxlasınlar."
   },
   "thread-x": {
     "label": "tısbağanın x koordinatı",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın x koordinatını geri verir."
   },
   "thread-y": {
     "label": "tısbağanın y koordinatı",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın y koordinatını geri verir."
   },
   "thread-heading": {
     "label": "tısbağanın istiqaməti",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın hansı tərəfə baxdığını geri verir."
   },
   "thread-color": {
     "label": "tısbağanın rəngi",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın qələm rəngini geri verir."
   },
   "set-thread-xy": {
+    "label": "tısbağanın xy koordinatını təyin et",
     "slots": {
-      "name": "Ad",
-      "x": "x koordinatı",
-      "y": "y koordinatı"
-    }
+      "name": "ad",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "Bu adlı tısbağanı x və y nöqtəsinə aparır. Qələmi aşağıdadırsa, xətt çəkir."
   },
   "set-thread-color": {
-    "label": "Tısbağanın rəngini təyin et",
+    "label": "tısbağanın rəngini təyin et",
     "slots": {
       "color": "rəng"
-    }
+    },
+    "help": "Bu tısbağanın çanağının rəngini dəyişir."
   },
   "thread-heap": {
-    "label": "Tısbağanın yığınından indekslə al",
+    "label": "tısbağanın yığın elementi",
     "slots": {
-      "name": "Ad",
+      "name": "ad",
       "index": "indeks"
-    }
+    },
+    "help": "Bu adlı tısbağanın yığınında bu yerdəki dəyəri 1-dən sayaraq geri verir."
+  },
+  "thread-pitch": {
+    "label": "tısbağanın səs yüksəkliyi nömrəsi",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın çaldığı son səs yüksəkliyini səs yüksəkliyi nömrəsi kimi geri verir."
+  },
+  "thread-notes-played": {
+    "label": "tısbağanın çaldığı notalar",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın indiyə qədər neçə bütöv nota çaldığını geri verir."
+  },
+  "thread-note-value": {
+    "label": "tısbağanın nota dəyəri",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı tısbağanın indi çaldığı və ya son çaldığı notanın dəyərini geri verir."
   }
 }

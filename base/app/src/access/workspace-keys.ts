@@ -8,15 +8,8 @@ import { describeSlot, nameBlock } from './block-words';
 import { canCollapse, makeFoldStep } from '../editor/collapse-steps';
 import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
+import { isTyping } from '../window/window-keys';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
-
-const TYPING_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];
-
-/** Keys are ignored while a text box, picker or search box has focus. */
-export function isTyping(target: EventTarget): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return TYPING_TAGS.includes(target.tagName) || target.isContentEditable;
-}
 
 function readFocusStep(event: KeyboardEvent): FocusStep | undefined {
   const isStackKey = event.ctrlKey || event.metaKey;
@@ -200,8 +193,8 @@ function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
   }
   const focus = state.view.getState().focus;
   if (focus === undefined || !state.places.has(focus.block)) return false;
-  // Alt + arrows pans the view, which is the drawing's job.
-  const step = event.altKey ? undefined : readFocusStep(event);
+  // Alt + arrows pans the view and Shift + arrows moves the stack, which are the drawing's jobs.
+  const step = event.altKey || event.shiftKey ? undefined : readFocusStep(event);
   if (step !== undefined) {
     const nextFocus = findNextFocus(state.tree, focus, step);
     if (nextFocus !== undefined) state.view.setState({ focus: nextFocus });

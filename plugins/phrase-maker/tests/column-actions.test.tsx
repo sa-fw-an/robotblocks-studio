@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
@@ -13,14 +14,8 @@ async function showPhraseMaker(openedFrom?: string) {
   const project = openedFrom === undefined ? undefined : makeToolProject([]);
   const started = await startPhraseMaker(project);
   const toolWindow: ToolWindow = {
+    ...makeToolWindowStandIn(),
     openedFrom,
-    mode: 'floating',
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
-    setUnsavedWork: () => undefined,
-    close: () => undefined,
   };
   render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
   return started;
@@ -33,9 +28,8 @@ function noteValues(): string[] {
 }
 
 function pick(list: string, option: string): void {
-  const box = screen.getByRole('combobox', { name: list });
-  const value = within(box).getByRole('option', { name: option }).getAttribute('value') ?? '';
-  fireEvent.change(box, { target: { value } });
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${list}\\b`) }));
+  fireEvent.click(screen.getByRole('option', { name: option }));
 }
 
 function pickNote(number: number, value: string): void {
@@ -107,7 +101,7 @@ test('a note in a tuplet offers its tuplet count instead of a length, and says w
 
   pickNote(1, '1/12');
 
-  expect(screen.queryByRole('combobox', { name: 'New length' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^New length\b/ })).toBeNull();
   expect(screen.getByText("A tuplet's notes change length with its count.")).toBeDefined();
   pick('Notes in the tuplet', '5');
   press('Set tuplet count');

@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Mbupụ vidiyo",
+  "description": "Ọ na-echekwa vidiyo ogbo dị ka faịlụ MP4, nwere ụda, otu Gwuo egwu si egosi ya, e mere ya ọsọ ọsọ karịa ka ọ na-egwu.",
+  "label": "Vidiyo ogbo, e mere site na ngọngọ (MP4)",
+  "cannotEncode": "Ihe nchọgharị a enweghị ike ime vidiyo.",
+  "record": {
+    "label": "Dekọọ vidiyo ndụ",
+    "stop": "Kwụsị ndekọ",
+    "recording": "Na-edekọ",
+    "started": "Ndekọ amalitela. Pịa Kwụsị ka ị mechaa.",
+    "saved": "Ndekọ akwụsịla. E chekwala faịlụ.",
+    "empty": "Ndekọ ahụ tọgbọ chakoo, ya mere e chekwaghị faịlụ ọ bụla.",
+    "failed": "Ndekọ amalitebeghị.",
+    "fileName": "Ndekọ"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Dekọọ vidiyo nke",
+      "window": "Windo niile, nwere ụda",
+      "stage": "Naanị ogbo, ya na ụda"
+    }
+  }
+}

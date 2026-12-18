@@ -1,1 +1,125 @@
-{}
+{
+  "title": "实时乐谱",
+  "description": "在程序播放时把它显示为乐谱：它的音符、鼓声和乌龟动作都在同一条时间线上。",
+  "live-score": {
+    "label": "实时乐谱",
+    "help": "点击打开“实时乐谱”：程序播放时，它的音符、鼓声和乌龟动作会画成乐谱。"
+  },
+  "empty": "按播放就能在这里看到乐谱。",
+  "turtleNumber": "乌龟 {number}",
+  "follow": "跟随",
+  "zoom": {
+    "label": "缩放",
+    "out": "缩小",
+    "in": "放大",
+    "reset": "{percent}，回到正常大小"
+  },
+  "playBar": "播放第 {bar} 小节",
+  "view": "视图",
+  "staff": "五线谱",
+  "pianoRoll": "钢琴卷帘",
+  "mode": {
+    "label": "模式",
+    "view": "查看",
+    "edit": "编辑"
+  },
+  "condensed": {
+    "parts": "声部",
+    "separate": "分开的声部",
+    "condensed": "合并显示",
+    "name": "所有声部",
+    "unavailable": "合并显示需要所有声部的拍号相同，这样小节线才能对齐。这些声部的拍号不同：切换到“分开的声部”来查看它们。"
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "换成 {instrument}",
+  "centsFromKey": "与 {key} 相差 {cents} 音分",
+  "clefLines": {
+    "forward": "前进",
+    "back": "后退",
+    "left": "左转",
+    "right": "右转",
+    "set": "设置"
+  },
+  "moves": {
+    "forward": "前进 {amount}",
+    "back": "后退 {amount}",
+    "left": "左转 {amount}",
+    "right": "右转 {amount}",
+    "arc": "弧形 {angle}，半径 {radius}",
+    "setHeading": "设置方向 {heading}",
+    "setXY": "设置 x {x}，y {y}",
+    "bezier": "贝塞尔曲线到 x {x}，y {y}"
+  },
+  "labels": {
+    "note": "{sound}，{value}，第 {bar} 小节，{thread}",
+    "move": "{move}，{seconds} 秒，{thread}",
+    "pickupNote": "{sound}，{value}，弱起，{thread}"
+  },
+  "values": {
+    "whole": "全音符",
+    "half": "二分音符",
+    "quarter": "四分音符",
+    "eighth": "八分音符",
+    "sixteenth": "十六分音符",
+    "thirtySecond": "三十二分音符",
+    "sixtyFourth": "六十四分音符",
+    "dotted": "附点{value}",
+    "doubleDotted": "复附点{value}",
+    "other": "{value} 音符"
+  },
+  "edit": {
+    "changed": "已改为 {value}。",
+    "fromBlocks": "这是从其他积木来的。请在积木里修改它。",
+    "onlyInBlocks": "这只能在积木里修改。",
+    "setDrum": "这个鼓来自一个“设置鼓声”积木。请在积木里修改它。",
+    "changesAll": "会修改这个积木演奏的全部 {count} 个地方。",
+    "added": "已添加 {value}。按播放来听听。",
+    "notOnce": "这个位置前面的音符演奏了不止一次。请在积木里添加音符。",
+    "tied": "已和下一个音符连起来。按播放来听听。",
+    "untied": "已去掉连音线。按播放来听听。",
+    "noNextNote": "这个音符后面没有可以连起来的音符。",
+    "tieNotNext": "下一个音符不是紧跟在这个积木后面的积木。请在积木里把它们连起来。",
+    "tieSamePitch": "连音线只能连接相同的音高，而这些音符没有相同的音高。",
+    "tupletMade": "已把 {count} 个音符做成连音组。按播放来听听。",
+    "tupletRemoved": "已去掉连音组。按播放来听听。",
+    "tupletTooFew": "从这个音符开始不够 {count} 个音符。",
+    "tupletNotInRow": "这 {count} 个音符不是连在一起的音符积木。请在积木里做连音组。",
+    "notTuplet": "这 {count} 个音符加起来是一个普通的音符时值，所以不能组成连音组。",
+    "inTuplet": "这个音符已经在一个连音组里了。请在积木里修改它。",
+    "unevenShift": "这个音符周围有像“倒影”这样的积木，会让每个音高移动得不一样。请在积木里修改它。",
+    "tiedWrittenDifferently": "这些连起来的音符写法不同，所以不能一起修改。请在积木里修改它们。",
+    "condensed": "切换到“分开的声部”才能编辑。"
+  },
+  "steps": {
+    "pitch": "在实时乐谱上更改音高",
+    "length": "在实时乐谱上更改音符长度",
+    "drum": "在实时乐谱上更改鼓声",
+    "move": "在实时乐谱上更改乌龟动作",
+    "add": "从实时乐谱添加音符",
+    "tie": "在实时乐谱上连接音符",
+    "untie": "在实时乐谱上取消连接音符",
+    "tuplet": "在实时乐谱上做连音组",
+    "untuplet": "在实时乐谱上去掉连音组"
+  },
+  "slots": {
+    "steps": "步数",
+    "degrees": "度数",
+    "angle": "角度",
+    "radius": "半径",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "循环，{passes} 遍，{thread}"
+  },
+  "actions": {
+    "label": "选中的音符",
+    "tie": "连音线",
+    "tuplet": "连音组…",
+    "tupletCounts": "几个音符的连音组",
+    "tupletOf": "{count} 个音符的连音组"
+  },
+  "toolLine": "在音符播放时把它们显示为乐谱",
+  "play": "播放"
+}

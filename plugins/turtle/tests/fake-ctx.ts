@@ -1,3 +1,4 @@
+import { makeCtxStandIns } from '@rbs/kernel';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -6,6 +7,7 @@ import type {
   PlainObject,
   PlainValue,
   PluginMemory,
+  Project,
   RunResult,
   Signal,
 } from '@rbs/plugin-api';
@@ -19,11 +21,30 @@ export class FakeFailure extends Error {
   }
 }
 
-/** The run, as all threads see it: one stage, one shared memory per plugin, and whether music is building a note. */
+/** The run, as all threads see it: one stage, one shared memory per plugin, whether music is building a note,
+ * the project's turtle settings by name (a setting not there reads as its default), and the project. */
 export type FakeRun = {
   stage: FakeStage;
   shared: Map<PluginMemory, PlainObject>;
   isInNote: boolean;
+  settings: Record<string, PlainValue>;
+  project: Project;
+};
+
+/** A project with no blocks, for a test to spread and fill. */
+export const EMPTY_PROJECT: Project = {
+  format: 1,
+  id: 'test',
+  title: 'Test',
+  created: '2026-10-01T10:00:00Z',
+  modified: '2026-10-01T10:00:00Z',
+  app: 'test',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
 };
 
 /** One thread in the fake run. A test sets `now` and what its mouths run. */
@@ -38,17 +59,13 @@ export type FakeThread = {
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
-  return { stage, shared: new Map(), isInNote: false };
+  return { stage, shared: new Map(), isInNote: false, settings: {}, project: EMPTY_PROJECT };
 }
 
 // Music's `music.notes` as a turtle block asks it: only whether a note is being built.
 function fakeService(run: FakeRun, name: string): object {
   if (name === 'music.notes') return { isBuilding: () => run.isInNote };
   return run.stage;
-}
-
-function notInThisFake(what: string): never {
-  throw new Error(`The fake ctx has no ${what}`);
 }
 
 function firstMemory(definition: PluginMemory, part: 'thread' | 'shared', stack: string) {
@@ -88,14 +105,6 @@ function memoryParts(
   };
 }
 
-function makeNoProgram(): BlockCtx['program'] {
-  return {
-    read: () => notInThisFake('project'),
-    apply: () => notInThisFake('edit steps'),
-    findSlotValues: () => notInThisFake('slot values'),
-  };
-}
-
 /** A thread that runs the stack `stack`, at run time 0, in this fake run. */
 export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
   const thread: ThreadTiming = {
@@ -105,33 +114,19 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     sent: [],
   };
   const ctx: BlockCtx = {
+    ...makeCtxStandIns(),
     ...memoryParts(run, stack),
     now: () => thread.now,
     service: (name) => fakeService(run, name) as never,
+    setting: (setting) => (run.settings[setting.name] ?? setting.default) as never,
+    program: { ...makeCtxStandIns().program, read: () => run.project },
     runMouth: () => runFakeMouth(thread),
     fail: (code: string) => {
       throw new FakeFailure(code);
     },
     thread: { id: 1, name: '', stack, home: stack },
     block: 'block1',
-    value: () => notInThisFake('lazy slots'),
-    wait: () => notInThisFake('wait'),
-    waitUntil: () => notInThisFake('waitUntil'),
-    waitUntilTrue: () => notInThisFake('waitUntilTrue'),
-    waitForThreads: () => notInThisFake('waitForThreads'),
-    random: () => notInThisFake('random'),
-    setting: () => notInThisFake('settings'),
     send: (name, data) => thread.sent.push({ name, data }),
-    sendFrom: () => notInThisFake('messages'),
-    trigger: () => notInThisFake('triggers'),
-    findStacks: () => notInThisFake('findStacks'),
-    runStack: () => notInThisFake('runStack'),
-    isLastBlockOf: () => notInThisFake('isLastBlockOf'),
-    stackDepth: 0,
-    startThread: () => notInThisFake('startThread'),
-    stopThread: () => notInThisFake('stopThread'),
-    program: makeNoProgram(),
-    pause: () => notInThisFake('pause'),
   };
   return Object.assign(thread, { ctx });
 }

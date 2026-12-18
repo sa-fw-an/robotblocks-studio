@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset, workspace } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { workspace } from './workspace-page';
+import { acceptTurnOnPlugins } from './settings-page';
 import { openTestProject } from './stage-page';
 
 /** Turns on Edit in an open Live score, which opens in View. */
@@ -28,13 +30,16 @@ export async function playIntoLiveScore(
   await pickPreset(page, 'Music');
   await openTestProject(page, fileName);
   // The Music preset has no Live score, so the project offers to turn it on.
-  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
-  await offer.getByRole('button', { name: 'Turn on' }).click();
+  await acceptTurnOnPlugins(page);
   await workspace(page)
     .locator('[data-block="ls"]')
     .click({ position: { x: 30, y: 12 } });
   const tool = page.getByRole('dialog', { name: 'Live score' });
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  // The toolbar's Play; the Live score window has a Play button of its own.
+  await page
+    .getByRole('group', { name: 'Run controls' })
+    .getByRole('button', { name: 'Play' })
+    .click();
   await expect(tool.locator(drawn)).toBeVisible();
   return tool;
 }

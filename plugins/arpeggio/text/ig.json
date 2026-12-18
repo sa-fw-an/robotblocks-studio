@@ -1,12 +1,32 @@
 {
   "title": "Apeggio",
+  "description": "Kaa ọkara ụda maka nzọụkwụ ọ bụla nke grid ma nụ ka ndetu dị n'ime ya na-egwu site na ya, wee debe ya dị ka edinam.",
   "templates": {
     "arpeggio": "apeggio"
   },
+  "arpeggio": {
+    "label": "apeggio",
+    "slots": {
+      "columns": "nzọụkwụ"
+    },
+    "help": "Pịa ka imepe ngwaọrụ Apeggio, grid nwere nzọụkwụ ndị a. A na-egwu ndetu ọ bụla dị n'ime otu ugboro n'otu nzọụkwụ, ebuliri elu site na ọkara ụda nke nzọụkwụ ahụ."
+  },
   "play": "Gwuo egwu",
-  "stop": "kwụsị",
+  "stop": "Kwụsị",
+  "save": "Chekwaa dị ka edinam",
   "clear": "Kpochapụ",
   "moveUp": "Bulie elu",
-  "moveDown": "Gaa ala",
-  "actionName": "apeggio"
+  "moveDown": "Wedata ala",
+  "grid": "Nzọụkwụ apeggio",
+  "semitones": "Ọkara ụda",
+  "cell": "Nzọụkwụ {step}, ọkara ụda {semitones} n'elu",
+  "actionName": "apeggio",
+  "steps": {
+    "save": "Chekwaa apeggio dị ka edinam"
+  },
+  "toolDescription": "Mee ka ụdọ ghọọ usoro",
+  "more": "Edinam ndị ọzọ",
+  "status": "Akaala {marked} n'ime nzọụkwụ {steps}",
+  "playingStatus": "Ana m egwu nzọụkwụ {step} n'ime {steps}",
+  "made": "Emeela edinam apeggio. Wepu na-eweghachi ya."
 }

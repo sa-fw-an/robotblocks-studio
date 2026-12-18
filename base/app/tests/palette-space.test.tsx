@@ -18,73 +18,62 @@ function fakeTabletScreen(): void {
 }
 
 function paletteSpace(): HTMLElement {
-  return screen.getByRole('region', { name: 'Palettes' });
+  return screen.getByRole('region', { name: 'Side panel' });
 }
 
-function workspaceSpace(): HTMLElement {
-  return screen.getByRole('main', { name: 'Workspace' });
+function rail(): HTMLElement {
+  return screen.getByRole('navigation', { name: 'Palettes and tools' });
 }
 
-test('the hide button folds the palette bar into a header bar in the workspace corner, remembered for this user', async () => {
+test('the hide button slides the side panel away, remembered for this user, with focus on the rail’s show button', async () => {
   const { written } = await showWindow();
 
-  fireEvent.click(within(paletteSpace()).getByRole('button', { name: 'Hide the palettes' }));
+  fireEvent.click(within(paletteSpace()).getByRole('button', { name: 'Hide the side panel' }));
 
   expect(paletteSpace().dataset.closed).toBe('true');
   expect(written.at(-1)).toEqual(['app.paletteBarClosed', true]);
-  const showButton = within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' });
+  const showButton = within(rail()).getByRole('button', { name: 'Show the side panel' });
   expect(document.activeElement).toBe(showButton);
 });
 
-test('the folded palette bar is the same card header bar as a folded stage', async () => {
+test('the rail’s show button brings the side panel back, with focus on its hide button', async () => {
   await showWindow({ stored: { 'app.paletteBarClosed': true } });
 
-  const showButton = within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' });
-  const folded = showButton.closest('.rbs-card');
-  expect(folded?.getAttribute('data-mode')).toBe('hidden');
-  expect(folded?.querySelector('.rbs-card-header > .rbs-icon-palettes')).not.toBeNull();
-  expect(folded?.querySelector('h2')?.textContent).toBe('Palettes');
-  expect(showButton.dataset.tip).toBe('Show the palettes');
-});
-
-test('the show button brings the palette bar back, with focus on its hide button', async () => {
-  await showWindow({ stored: { 'app.paletteBarClosed': true } });
-
-  fireEvent.click(within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' }));
+  fireEvent.click(within(rail()).getByRole('button', { name: 'Show the side panel' }));
 
   expect(paletteSpace().dataset.closed).toBeUndefined();
   expect(document.activeElement).toBe(
-    within(paletteSpace()).getByRole('button', { name: 'Hide the palettes' }),
+    within(paletteSpace()).getByRole('button', { name: 'Hide the side panel' }),
   );
-  expect(within(workspaceSpace()).queryByRole('button', { name: 'Show the palettes' })).toBeNull();
+  expect(within(rail()).queryByRole('button', { name: 'Show the side panel' })).toBeNull();
 });
 
-test('a folded palette bar stays folded the next time the window opens', async () => {
+test('a hidden side panel stays hidden the next time the window opens', async () => {
   await showWindow({ stored: { 'app.paletteBarClosed': true } });
 
   expect(paletteSpace().dataset.closed).toBe('true');
 });
 
-test('hidden, the palette bar takes no room and is no longer a space F6 goes to', async () => {
+test('hidden, the side panel takes no room and is no longer a space F6 goes to', async () => {
   await showWindow({ stored: { 'app.paletteBarClosed': true } });
 
   expect(paletteSpace().style.width).toBe('0px');
   expect(paletteSpace().hasAttribute('data-space')).toBe(false);
 });
 
-test('while the bar slides shut, its palettes keep their width, so they slide out whole', async () => {
+test('while the panel slides shut, its view keeps its width, so it slides out whole', async () => {
   await showWindow({ stored: { 'app.paletteBarClosed': true, 'app.paletteBarWidth': 300 } });
 
   const slide = paletteSpace().querySelector<HTMLElement>('.rbs-palette-slide');
   expect(slide?.style.width).toBe('300px');
 });
 
-test('the palette bar’s header row shows the palette icon and its name', async () => {
+test('the side panel’s header row names the view it shows, starting with the blocks', async () => {
   await showWindow();
 
   const header = paletteSpace().querySelector('.rbs-card-header');
   expect(header?.firstElementChild?.classList.contains('rbs-icon-palettes')).toBe(true);
-  expect(within(paletteSpace()).getByRole('heading', { name: 'Palettes' })).toBeTruthy();
+  expect(within(paletteSpace()).getByRole('heading', { name: 'Blocks' })).toBeTruthy();
 });
 
 const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0 };
@@ -164,13 +153,13 @@ test('a double-click on the edge puts the bar back to its starting width', async
   expect(written.at(-1)).toEqual(['app.paletteBarWidth', null]);
 });
 
-test('a folded palette bar has no edge to drag', async () => {
+test('a hidden side panel has no edge to drag', async () => {
   await showWindow({ stored: { 'app.paletteBarClosed': true } });
 
   expect(screen.queryByRole('separator')).toBeNull();
 });
 
-test('Ctrl/Cmd B hides the palette bar and shows it again, and it is remembered for this user', async () => {
+test('Ctrl/Cmd B hides the side panel and shows it again, and it is remembered for this user', async () => {
   const { written } = await showWindow();
 
   fireEvent.keyDown(document.body, { key: 'b', metaKey: true });
@@ -181,14 +170,14 @@ test('Ctrl/Cmd B hides the palette bar and shows it again, and it is remembered 
   expect(paletteSpace().dataset.closed).toBeUndefined();
 });
 
-test('hiding the bar with the keys while focus is in it moves focus to the show button', async () => {
+test('hiding the panel with the keys while focus is in it moves focus to the rail’s show button', async () => {
   await showWindow();
   paletteSpace().focus();
 
   fireEvent.keyDown(paletteSpace(), { key: 'b', ctrlKey: true });
 
   expect(document.activeElement).toBe(
-    within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' }),
+    within(rail()).getByRole('button', { name: 'Show the side panel' }),
   );
 });
 

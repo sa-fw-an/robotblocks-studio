@@ -1,0 +1,44 @@
+/* The Status tool. Colours come only from the theme's CSS variables. */
+
+/* A table wider than the window scrolls sideways on its own, so the action bar stays put. */
+.status-scroll {
+  overflow-x: auto;
+}
+
+.status-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-table caption {
+  padding-bottom: 0.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-align: start;
+}
+
+.status-table th,
+.status-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.status-table thead th {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.status-table tbody th {
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* The harmony row sums up every thread, so it sits apart on a sunken strip. */
+.status-table tfoot :is(th, td) {
+  border-bottom: 0;
+  background: var(--rbs-surface-sunken);
+  white-space: normal;
+}

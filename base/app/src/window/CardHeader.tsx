@@ -8,17 +8,24 @@ import './card.css';
 /** How the title moves the card, and the words that tell a screen reader how. */
 type CardHandle = { moves: CardMoves; help: string };
 
-/** One icon button at the end of a card's header. Its name lets focus come back to it after a change. */
-export type CardButton = { name: string; icon: IconName; label: string; press: () => void };
+/** One button at the end of a card's header. Its name lets focus come back to it after a change. With
+    `hasWords` it shows its label beside its icon. */
+export type CardButton = {
+  name: string;
+  icon: IconName;
+  label: string;
+  press: () => void;
+  hasWords?: boolean;
+};
 
 type CardHeaderProps = {
   icon: IconName;
   title: string;
-  // Undefined when the card can't move: docked, full screen, folded, or on a phone.
+  // Undefined when the card can't move: docked, full screen, or on a phone.
   handle: CardHandle | undefined;
   buttons: CardButton[];
-  // Shown between the title and the buttons, like the stage's tabs.
-  children?: ReactNode;
+  // Plugin buttons drawn before the card's own, like the stage window's.
+  pieces?: ReactNode;
 };
 
 type CardTitleProps = Pick<CardHeaderProps, 'title' | 'handle'>;
@@ -46,23 +53,42 @@ function CardTitle({ title, handle }: CardTitleProps): ReactNode {
   );
 }
 
+function WordsButton({ button }: { button: CardButton }): ReactNode {
+  return (
+    <button
+      type="button"
+      className="rbs-icon-button rbs-card-words-button"
+      data-card-button={button.name}
+      onClick={button.press}
+    >
+      <Icon name={button.icon} />
+      {button.label}
+    </button>
+  );
+}
+
 // Like the window's other icon buttons, each with a name so focus can come back to it after a change.
-function CardButtons({ buttons }: { buttons: CardButton[] }): ReactNode {
+function CardButtons({ buttons, pieces }: Pick<CardHeaderProps, 'buttons' | 'pieces'>): ReactNode {
   return (
     <div className="rbs-card-buttons">
-      {buttons.map((button) => (
-        <button
-          key={button.name}
-          type="button"
-          className="rbs-icon-button"
-          aria-label={button.label}
-          data-tip={button.label}
-          data-card-button={button.name}
-          onClick={button.press}
-        >
-          <Icon name={button.icon} />
-        </button>
-      ))}
+      {pieces}
+      {buttons.map((button) =>
+        button.hasWords === true ? (
+          <WordsButton key={button.name} button={button} />
+        ) : (
+          <button
+            key={button.name}
+            type="button"
+            className="rbs-icon-button"
+            aria-label={button.label}
+            data-tip={button.label}
+            data-card-button={button.name}
+            onClick={button.press}
+          >
+            <Icon name={button.icon} />
+          </button>
+        ),
+      )}
     </div>
   );
 }
@@ -73,15 +99,17 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
   y: start.y + moveY,
 });
 
-/** A card's header: its icon and name, which move the card, and its buttons. A hidden card folds into just this
-    bar. The stage card and the floating palette bar share it. */
+/** A card's header: its icon and name, which move the card, and its buttons. The stage window and the floating
+    palette bar share it. */
 export function CardHeader(props: CardHeaderProps): ReactNode {
   const { handle } = props;
 
-  // A drag that starts on a button or tab is a press, not a move.
+  // A drag that starts on a button is a press, not a move.
   function dragHeader(event: PointerEvent<HTMLElement>): void {
     if (handle === undefined || !(event.target instanceof Element)) return;
     if (event.target.closest('button') !== null) return;
+    // A menu a header button opens is drawn on the page, but React still passes its presses up here.
+    if (!event.currentTarget.contains(event.target)) return;
     handle.moves.followPointer(event, moveCard);
   }
 
@@ -89,8 +117,7 @@ export function CardHeader(props: CardHeaderProps): ReactNode {
     <div className="rbs-card-header" onPointerDown={dragHeader}>
       <Icon name={props.icon} />
       <CardTitle {...props} />
-      {props.children}
-      <CardButtons buttons={props.buttons} />
+      <CardButtons buttons={props.buttons} pieces={props.pieces} />
     </div>
   );
 }

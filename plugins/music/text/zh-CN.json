@@ -1,26 +1,111 @@
 {
   "title": "音乐",
+  "description": "音符、休止符、音高、速度、拍号、调、乐器和音量。",
+  "staffs": "五线谱",
   "palettes": {
     "rhythm": "节奏",
-    "meter": "节拍",
+    "meter": "拍号",
     "pitch": "音高",
     "intervals": "音程",
     "tone": "音调",
     "ornament": "装饰音",
     "volume": "音量"
   },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "音符",
+    "rest": "休止符",
+    "note-g4": "G4 音符",
+    "note-hertz": "392 赫兹的音符",
+    "note-pitch-number": "音高编号 7 的音符",
+    "note-step": "升高一级的音符",
+    "note-nth-modal-pitch": "第 n 阶音高的音符",
+    "note-scale-degree": "音级 5 的音符",
+    "note-seconds": "按秒计的音符",
+    "whole-note": "全音符",
+    "half-note": "二分音符",
+    "quarter-note": "四分音符",
+    "eighth-note": "八分音符",
+    "sixteenth-note": "1/16 音符",
+    "thirty-second-note": "1/32 音符",
+    "sixty-fourth-note": "1/64 音符",
+    "tuplet": "连音",
+    "quintuplet": "五连音",
+    "septuplet": "七连音",
+    "pitch-g4": "音高 G4",
+    "accidental": "变音记号",
+    "flat": "降号",
+    "sharp": "升号",
+    "pitch-as": "音高转换器",
+    "midi": "MIDI",
+    "octave": "八度",
+    "unison": "同度",
+    "second": "二度",
+    "third": "三度",
+    "fourth": "四度",
+    "fifth": "五度",
+    "sixth": "六度",
+    "seventh": "七度",
+    "down-third": "向下三度",
+    "down-sixth": "向下六度",
+    "define-mode": "定义调式"
+  },
+  "errors": {
+    "notNoteValue": "音符时值必须是数字，比如 1/4，但收到的是“{value}”。",
+    "noteValueNotPositive": "音符长度必须大于 0。",
+    "swingTooLong": "摇摆的量必须小于它所摇摆的音符时值，不然每对音符里的第二个音就没有长度了。",
+    "notPitch": "“{value}”不是音高。试试名称加八度，比如 sol 4 或 G4。",
+    "notInstrument": "“{value}”不是乐器。",
+    "noAction": "没有叫“{name}”的动作。",
+    "notTemperament": "“{value}”不是这个积木能用的音律。自定义音律需要在自定义音律设置里写比率，比如 1/1 9/8 5/4。",
+    "notChoice": "“{value}”不是这个积木的选项之一。",
+    "needsStage": "这个积木需要舞台插件。请在设置里打开它。"
+  },
   "settings": {
     "tempo": {
-      "label": "速度"
+      "label": "速度",
+      "help": "音乐每分钟演奏的四分音符数，直到有积木设定别的速度。"
     },
     "meter": {
-      "label": "节拍"
+      "label": "拍号",
+      "help": "一小节有几拍，以及哪种音符算一拍。",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
     },
     "key": {
-      "label": "调"
+      "label": "调",
+      "help": "歌曲开始时的调。",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "调式",
+      "help": "歌曲开始时的音阶。",
       "major": "大调音阶",
       "minor": "小调音阶",
       "dorian": "多利安调式",
@@ -39,155 +124,265 @@
       "byzantine": "拜占庭调式",
       "enigmatic": "谜样调式",
       "ethiopian": "埃塞俄比亚调式",
-      "geez": "geez",
+      "geez": "吉兹调式",
       "hindu": "印度调式",
       "hungarian": "匈牙利调式",
-      "maqam": "maqam",
+      "maqam": "木卡姆调式",
       "romanian-minor": "罗马尼亚小调",
       "spanish-gypsy": "西班牙吉普赛调式",
       "octatonic": "八音阶",
       "spanish": "西班牙调式",
-      "bebop": "bebop",
-      "diminished": "减音程",
-      "algerian": "algerian",
+      "bebop": "比波普调式",
+      "diminished": "减音阶",
+      "algerian": "阿尔及利亚调式",
       "chromatic": "半音阶",
       "minor-blues": "小调布鲁斯",
       "major-blues": "大调布鲁斯",
       "whole-tone": "全音音阶",
-      "augmented": "增音程",
+      "augmented": "增音阶",
       "prometheus": "普罗米修斯音阶",
       "minor-pentatonic": "小调五声音阶",
       "major-pentatonic": "大调五声音阶",
+      "alt-pentatonic": "变化五声音阶",
       "chinese": "中国调式",
       "egyptian": "埃及调式",
-      "hirajoshi": "平调式",
-      "in": "in",
+      "hirajoshi": "平调子",
+      "in": "都节调式",
       "minyo": "民谣调式",
       "fibonacci": "斐波那契",
       "custom": "自定义"
     },
     "instrument": {
-      "label": "乐器"
+      "label": "乐器",
+      "help": "音符演奏时用的乐器，直到有积木选了别的乐器。"
+    },
+    "pitch-names": {
+      "label": "音名",
+      "help": "用唱名（do、re、mi）、字母（C、D、E）或印度音名（sa、re、ga）显示音高。",
+      "solfege": "唱名",
+      "letters": "字母",
+      "east-indian": "印度音名（sa、re、ga）"
+    },
+    "a4": {
+      "label": "A4 调音",
+      "help": "中央 C 上方的 A 是多少赫兹。"
     },
     "movable-do": {
-      "label": "可移调的Do"
+      "label": "可移调的 do",
+      "help": "打开时，do 是调的第一个音。关闭时，do 永远是 C。"
     },
     "temperament": {
       "label": "音律",
+      "help": "音高怎样调音：十二平均律，或者别的律制。",
+      "equal": "平均律（12 级）",
       "just": "纯律",
       "pythagorean": "毕达哥拉斯律",
-      "custom": "自定义"
+      "meantone": "中全音律（四分之一音差，12 级）",
+      "equal-5": "平均律（5 级）",
+      "equal-7": "平均律（7 级）",
+      "equal-17": "平均律（17 级）",
+      "equal-19": "平均律（19 级）",
+      "equal-31": "平均律（31 级）",
+      "custom": "自定义",
+      "meantone-third": "中全音律（1/3 音差，19 级）",
+      "meantone-quarter": "中全音律（1/4 音差，21 级）"
+    },
+    "custom-temperament": {
+      "label": "自定义音律",
+      "help": "一个八度里每一级相对基础音高的比率，从 1/1 开始，比如 1/1 9/8 5/4 4/3 3/2 5/3 15/8。"
+    },
+    "custom-octave": {
+      "label": "自定义八度",
+      "help": "自定义音律重复时用的比率，比如八度是 2/1，也可以是 3/1。其他音律都在 2/1 重复。"
     }
   },
   "pitch-wheel": {
     "label": "音高",
     "name": "名称",
+    "accidental": "升号或降号",
     "octave": "八度"
   },
   "note-value-wheel": {
-    "label": "音符值",
+    "label": "音符时值",
     "note": "音符",
+    "kind": "附点或三连音",
+    "plain": "普通",
+    "dotted": "附点",
     "triplet": "三连音"
   },
   "note": {
     "label": "音符",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "把里面的音高按这个音符时值一起演奏：1/4 是四分音符。"
   },
   "rest": {
-    "label": "休止符"
+    "label": "休止符",
+    "help": "放进音符里，在这个音符的长度里保持安静。"
+  },
+  "dot": {
+    "label": "附点",
+    "slots": {
+      "dots": "附点数"
+    },
+    "help": "让里面的音符再长出一半：附点 1/4 持续 3/8。"
   },
   "tie": {
-    "label": "连音"
+    "label": "延音线",
+    "help": "把里面音高相同的音符连成一个长音。"
   },
   "note-value": {
-    "label": "音符时值"
+    "label": "音符时值",
+    "help": "这个积木所在音符的时值，比如 1/4。在音符外面时，是上一个演奏的音符的时值。"
   },
   "set-tempo": {
+    "label": "设置速度",
     "slots": {
       "bpm": "每分钟节拍数",
       "beat-value": "节拍值"
-    }
+    },
+    "help": "设置这只乌龟演奏得多快，从它的下一个音符开始。"
   },
   "master-tempo": {
+    "label": "主速度",
     "slots": {
       "bpm": "每分钟节拍数",
       "beat-value": "节拍值"
-    }
+    },
+    "help": "设置每只乌龟演奏得多快，除非它设定了自己的速度。"
   },
   "set-meter": {
+    "label": "设置拍号",
     "slots": {
+      "beats": "拍数",
       "value": "节拍值"
-    }
+    },
+    "help": "设置一小节有几拍，以及哪种音符算一拍，比如 3 拍、每拍 1/4。"
   },
   "on-every-beat": {
-    "label": "在每个拍子执行",
+    "label": "在每一拍执行",
     "slots": {
-      "action": "動作"
-    }
+      "action": "动作"
+    },
+    "help": "这只乌龟演奏时，在每一拍开始时运行这个动作。"
   },
   "on-every-note": {
     "label": "在每个音符执行",
     "slots": {
-      "action": "動作"
-    }
+      "action": "动作"
+    },
+    "help": "在这只乌龟演奏的每个音符开始时运行这个动作。"
   },
   "beat-count": {
-    "label": "节拍计数"
+    "label": "节拍计数",
+    "help": "这只乌龟正在小节的第几拍，比如 1、2、3 或 4。第 2 拍过了一半时是 5/2。"
   },
   "notes-played": {
     "label": "演奏的音符数",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "这只乌龟到现在演奏了多少个这种时值的音符。"
   },
   "whole-notes-played": {
-    "label": "演奏的全音符数"
+    "label": "演奏的全音符数",
+    "help": "这只乌龟到现在演奏了多少个全音符。"
+  },
+  "note-count": {
+    "label": "音符计数",
+    "slots": {
+      "action": "动作"
+    },
+    "help": "这个动作演奏多少个音符，不演奏就数出来。休止符也算。"
+  },
+  "note-values-sum": {
+    "label": "音符时值总和",
+    "slots": {
+      "action": "动作"
+    },
+    "help": "这个动作的音符一共持续多少个全音符，不演奏就算出来：一个 1/4 音符和一个 1/8 音符得 3/8。"
   },
   "pitch": {
     "label": "音高",
     "slots": {
       "pitch": "音高"
-    }
+    },
+    "help": "给所在的音符加一个音高，比如 sol 4。"
   },
   "pitch-number": {
     "label": "音高编号",
     "slots": {
-      "number": "數字"
-    }
+      "number": "数字"
+    },
+    "help": "按编号加一个音高：0 是 C4，7 是 G4，每一级是一个半音。"
   },
   "hertz": {
     "label": "赫兹",
     "slots": {
       "hz": "赫兹"
-    }
+    },
+    "help": "给所在的音符加一个用赫兹表示的音高，比如 440。"
+  },
+  "step-pitch": {
+    "label": "音阶级进",
+    "slots": {
+      "steps": "级数"
+    },
+    "help": "加上从上一个音高起、沿音阶走这么多级的音高：sol 之后走 1 级是 la。"
   },
   "sharp": {
-    "label": "升号 ♯"
+    "label": "升号 ♯",
+    "help": "让里面的音高升高一个半音。"
   },
   "flat": {
-    "label": "降号 ♭"
+    "label": "降号 ♭",
+    "help": "让里面的音高降低一个半音。"
   },
   "current-pitch": {
-    "label": "当前音高"
+    "label": "当前音高",
+    "help": "这只乌龟上一个演奏的音高。"
   },
   "pitch-as": {
+    "label": "音高转为",
     "slots": {
-      "pitch": "音高"
+      "pitch": "音高",
+      "as": "转为"
     },
+    "help": "把音高变成字母、唱名、赫兹、音高编号，或其他音高信息，比如它的音级或在五线谱上的高度。",
     "options": {
+      "letter": "字母",
+      "solfege": "唱名",
       "hertz": "赫兹",
       "pitch-number": "音高编号",
       "alphabet": "字母表",
       "letter-class": "字母类别",
+      "solfege-syllable": "唱名音节",
+      "solfege-class": "唱名类别",
       "pitch-class": "音高类别",
-      "scalar-class": "标量类别",
+      "scalar-class": "音阶类别",
       "scale-degree": "音级",
-      "nth-degree": "第n度音",
-      "staff-y": "五线谱Y坐标",
-      "pitch-to-color": "音高到颜色",
-      "pitch-to-shade": "音高到阴影"
+      "nth-degree": "第 n 级",
+      "staff-y": "五线谱 y",
+      "pitch-to-color": "音高转颜色",
+      "pitch-to-shade": "音高转色调"
+    }
+  },
+  "random-solfege": {
+    "label": "随机唱名",
+    "slots": {
+      "from": "从",
+      "to": "到"
+    },
+    "help": "随机选一个唱名，从第一个名字到第二个。从 sol 到 re 会接着进入下一个八度：sol、la、ti、do 或 re。",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
     }
   },
   "set-key": {
@@ -196,7 +391,26 @@
       "key": "调",
       "mode": "调式"
     },
+    "help": "设置调和调式，比如 C 大调。音阶级进和音程会用到它。",
     "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
       "major": "大调音阶",
       "minor": "小调音阶",
       "dorian": "多利安调式",
@@ -215,230 +429,413 @@
       "byzantine": "拜占庭调式",
       "enigmatic": "谜样调式",
       "ethiopian": "埃塞俄比亚调式",
-      "geez": "geez",
+      "geez": "吉兹调式",
       "hindu": "印度调式",
       "hungarian": "匈牙利调式",
-      "maqam": "maqam",
+      "maqam": "木卡姆调式",
       "romanian-minor": "罗马尼亚小调",
       "spanish-gypsy": "西班牙吉普赛调式",
       "octatonic": "八音阶",
       "spanish": "西班牙调式",
-      "bebop": "bebop",
-      "diminished": "减音程",
-      "algerian": "algerian",
+      "bebop": "比波普调式",
+      "diminished": "减音阶",
+      "algerian": "阿尔及利亚调式",
       "chromatic": "半音阶",
       "minor-blues": "小调布鲁斯",
       "major-blues": "大调布鲁斯",
       "whole-tone": "全音音阶",
-      "augmented": "增音程",
+      "augmented": "增音阶",
       "prometheus": "普罗米修斯音阶",
       "minor-pentatonic": "小调五声音阶",
       "major-pentatonic": "大调五声音阶",
+      "alt-pentatonic": "变化五声音阶",
       "chinese": "中国调式",
       "egyptian": "埃及调式",
-      "hirajoshi": "平调式",
-      "in": "in",
+      "hirajoshi": "平调子",
+      "in": "都节调式",
       "minyo": "民谣调式",
       "fibonacci": "斐波那契",
       "custom": "自定义"
     }
   },
+  "movable-do": {
+    "label": "可移调的 do",
+    "slots": {
+      "on": "打开"
+    },
+    "help": "打开时，do 是调的第一个音。关闭时，do 永远是 C。"
+  },
+  "scalar-interval": {
+    "label": "音阶音程",
+    "slots": {
+      "steps": "级数"
+    },
+    "help": "里面的每个音高还会在相隔这么多音阶级的地方一起响：向上 4 级是五度。"
+  },
   "set-instrument": {
     "label": "设置乐器",
     "slots": {
       "instrument": "乐器"
-    }
+    },
+    "help": "里面的音符用这个乐器演奏。"
   },
   "vibrato": {
     "label": "颤音",
     "slots": {
       "intensity": "强度",
       "rate": "速率"
-    }
+    },
+    "help": "让里面的音符音高上下颤动。"
+  },
+  "staccato": {
+    "label": "断音",
+    "slots": {
+      "length": "长度"
+    },
+    "help": "让里面的音符短促又分开。"
+  },
+  "slur": {
+    "label": "连奏",
+    "slots": {
+      "length": "长度"
+    },
+    "help": "让里面的音符顺滑地连在一起。"
   },
   "set-volume": {
+    "label": "设置音量",
     "slots": {
       "volume": "音量"
-    }
+    },
+    "help": "里面的音符用这个音量演奏，从 0（无声）到 100（最响）。"
+  },
+  "crescendo": {
+    "label": "渐强",
+    "slots": {
+      "change": "变化量"
+    },
+    "help": "里面的每个音符都比前一个响这么多。之后音量会恢复。"
   },
   "set-master-volume": {
     "label": "设置主音量",
     "slots": {
       "volume": "音量"
-    }
+    },
+    "help": "设置所有声音的音量，从 0（无声）到 100（最响）。"
+  },
+  "multiply-note-value": {
+    "label": "音符时值乘以",
+    "slots": {
+      "factor": "倍数"
+    },
+    "help": "把里面每个音符时值乘以这个数：1/2 会把 1/4 音符变成 1/8 音符。"
   },
   "swing": {
+    "label": "摇摆",
     "slots": {
+      "amount": "摇摆量",
       "value": "音符时值"
-    }
+    },
+    "help": "在每对这种时值的音符里，第一个变长、第二个变短，节奏就会跳跃起来。"
   },
   "tuplet": {
-    "label": "复音符组",
+    "label": "连音",
     "slots": {
       "value": "值"
-    }
+    },
+    "help": "把里面的音符收起来，全部放进这一个时值里，每个音保持自己的比例：三个 1/8 音符放进 1/4 就成了三连音。"
   },
   "rhythm": {
     "label": "节奏",
     "slots": {
       "count": "音符数量",
       "value": "音符时值"
-    }
+    },
+    "help": "演奏这么多个同一时值的音符，比如 3 个 1/4 音符。"
+  },
+  "skip-notes": {
+    "label": "跳过音符",
+    "slots": {
+      "every": "跳过几个"
+    },
+    "help": "里面每演奏一个音符后，接下来这么多个音符不发声但保留时间：2 表示演奏一个音，再跳过两个。"
   },
   "backward": {
-    "label": "后退"
+    "label": "倒放",
+    "help": "从下往上运行里面的积木，让曲子倒着演奏。"
+  },
+  "duplicate": {
+    "label": "重复音符",
+    "slots": {
+      "times": "次数"
+    },
+    "help": "把里面的每个音符连续演奏这么多次。"
+  },
+  "note-seconds": {
+    "label": "按秒计的音符",
+    "slots": {
+      "seconds": "秒"
+    },
+    "help": "像音符一样，但不管速度多少，都持续这么多秒。"
+  },
+  "wait-beats": {
+    "label": "等待拍数",
+    "slots": {
+      "beats": "拍数"
+    },
+    "help": "等待这么多拍再继续，和音乐保持同步。"
   },
   "neighbour": {
+    "label": "邻音",
     "slots": {
+      "steps": "级数",
       "value": "音符时值"
-    }
+    },
+    "help": "里面的每个音符快速去一下附近的音高再回来，比如 sol la sol。"
+  },
+  "glide": {
+    "label": "滑音",
+    "slots": {
+      "length": "长度"
+    },
+    "help": "里面的每个音符从前一个音符顺滑地滑到自己的音高。"
   },
   "staccato-factor": {
-    "label": "断音因子"
+    "label": "断音因子",
+    "help": "1 除以这个积木外面断音的长度：1/32 时是 32。在连奏里面时小于 0。"
   },
   "slur-factor": {
-    "label": "连音因子"
+    "label": "连奏因子",
+    "help": "1 除以这个积木外面连奏的长度：1/16 时是 16。在断音里面时小于 0。"
   },
   "set-default-instrument": {
     "label": "设置默认乐器",
     "slots": {
       "instrument": "乐器"
-    }
+    },
+    "help": "从这里开始，音符用这个乐器演奏。"
   },
   "harmonic": {
-    "label": "谐波",
+    "label": "泛音",
     "slots": {
-      "harmonic": "谐波"
-    }
+      "harmonic": "泛音"
+    },
+    "help": "里面的每个音高改为演奏它的泛音：1 是高一个八度，2 是高一个八度加五度。"
   },
   "tremolo": {
+    "label": "震音",
     "slots": {
+      "rate": "速率（赫兹）",
       "depth": "深度"
-    }
+    },
+    "help": "让里面的音符一阵响一阵轻地跳动。"
   },
   "chorus": {
+    "label": "合唱",
     "slots": {
+      "rate": "速率（赫兹）",
       "delay": "延迟（毫秒）",
       "depth": "深度"
-    }
+    },
+    "help": "让里面的音符听起来像好几件乐器一起演奏。"
   },
   "phaser": {
+    "label": "移相",
     "slots": {
+      "rate": "速率（赫兹）",
       "octaves": "八度",
       "base": "基频"
-    }
+    },
+    "help": "给里面的音符加上一种来回扫动的声音。"
+  },
+  "distortion": {
+    "label": "失真",
+    "slots": {
+      "amount": "程度"
+    },
+    "help": "让里面的音符听起来粗糙又毛糙。"
   },
   "scale-degree": {
+    "label": "音级",
     "slots": {
+      "degree": "级",
       "octave": "八度"
-    }
+    },
+    "help": "加上调的音阶里这个级的音高：第 1 级是主音，所以 C 大调的 5 是 sol。"
   },
   "nth-modal-pitch": {
-    "label": "第n阶音高",
+    "label": "第 n 阶音高",
     "slots": {
-      "number": "數字",
+      "number": "数字",
       "octave": "八度"
-    }
+    },
+    "help": "加上沿调式往上数这么多个音的音高，主音算 0。"
   },
   "accidental": {
-    "label": "意外音符",
+    "label": "变音记号",
     "slots": {
-      "accidental": "意外音符"
+      "accidental": "变音记号"
     },
+    "help": "把里面的每个音高按这个升号或降号上下移动，就像升号和降号积木。还原号让音高保持不变。",
     "options": {
-      "natural": "还原音符 ♮",
+      "natural": "还原号 ♮",
       "sharp": "升号 ♯",
       "flat": "降号 ♭",
-      "double-sharp": "双升音符 𝄪",
-      "double-flat": "双降音符 𝄫"
+      "double-sharp": "重升号 𝄪",
+      "double-flat": "重降号 𝄫"
     }
+  },
+  "transpose": {
+    "label": "半音移调",
+    "slots": {
+      "semitones": "半音数"
+    },
+    "help": "把里面的每个音高升高这么多个半音，数字小于 0 时就降低。0.5 是四分之一音。"
+  },
+  "scalar-transpose": {
+    "label": "音阶移调",
+    "slots": {
+      "steps": "级数"
+    },
+    "help": "把里面的每个音高沿调的音阶移动这么多级：1 会把 sol 变成 la。"
   },
   "ratio-transpose": {
     "label": "按比例移调",
     "slots": {
       "ratio": "比率"
-    }
+    },
+    "help": "把里面每个音高的赫兹乘以这个比率：2 是高一个八度，1.5 是纯五度。"
   },
   "set-octave": {
+    "label": "设置八度",
     "slots": {
       "octaves": "八度"
-    }
+    },
+    "help": "这个积木之后的每个音高都高这么多个八度，小于 0 就低。0 会让它们回到原位。"
   },
   "invert": {
+    "label": "倒影",
     "slots": {
-      "pitch": "音高"
+      "pitch": "音高",
+      "style": "方式"
     },
+    "help": "把里面的每个音高以这个音高为中心翻转。偶数以它为中心，奇数以它上方半音的中点为中心，音阶方式按音阶级翻转。",
     "options": {
       "even": "偶数",
       "odd": "奇数",
-      "scalar": "标量"
+      "scalar": "音阶"
     }
   },
   "set-pitch-number-offset": {
     "label": "设置音高编号偏移",
     "slots": {
       "pitch": "音高"
-    }
+    },
+    "help": "从这里开始，音高编号 0 是这个音高，而不是 C4。"
   },
   "number-to-pitch": {
     "label": "数字转音高",
     "slots": {
-      "number": "數字"
-    }
+      "number": "数字"
+    },
+    "help": "音高编号对应的音高：0 是 C4，7 是 G4。"
   },
   "number-to-octave": {
     "label": "数字转八度",
     "slots": {
-      "number": "數字"
-    }
+      "number": "数字"
+    },
+    "help": "音高编号对应音高的八度：7 是 G4，所以是 4。"
   },
   "y-to-pitch": {
-    "label": "y坐标转音高",
+    "label": "y 转音高",
     "slots": {
-      "y": "Y座標"
+      "y": "y"
+    },
+    "help": "舞台上这个高度对应的五线谱音高：0 是 C4，每高 12.5 就高一个音。"
+  },
+  "show-staff": {
+    "label": "显示五线谱",
+    "slots": {
+      "staff": "谱表"
+    },
+    "help": "在画面后面显示五线谱，带有谱号、当前调的调号，以及每条线和每个间的音名和高度。C4 在 y 0，每往上一级是 12.5。",
+    "options": {
+      "treble": "高音谱表",
+      "grand": "大谱表",
+      "mezzo-soprano": "次女高音谱表",
+      "alto": "中音谱表",
+      "tenor": "次中音谱表",
+      "bass": "低音谱表"
     }
   },
   "pitch-to-hertz": {
+    "label": "音高转赫兹",
     "slots": {
       "pitch": "音高"
-    }
+    },
+    "help": "这个音高在当前音律下是多少赫兹。"
   },
   "delta-pitch": {
-    "label": "音高变化"
+    "label": "音高变化",
+    "help": "上一个音高比它前面那个移动了多少个半音。"
   },
   "consonant-step-up": {
-    "label": "音阶上行"
+    "label": "音阶上行",
+    "help": "从上一个音高到音阶里上面一个音有多少个半音。"
   },
   "consonant-step-down": {
-    "label": "音阶下行"
+    "label": "音阶下行",
+    "help": "从上一个音高到音阶里下面一个音有多少个半音，用小于 0 的数表示。"
   },
   "define-mode": {
     "label": "定义调式",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "用里面的音高按名称做出一个调式。在设置调里使用这个名称。"
+  },
+  "semitone-interval": {
+    "label": "半音音程",
+    "slots": {
+      "semitones": "半音数"
+    },
+    "help": "里面的每个音高还会在相隔这么多半音的地方一起响：7 是五度。"
   },
   "ratio-interval": {
     "label": "比例音程",
     "slots": {
       "ratio": "比率"
-    }
+    },
+    "help": "里面的每个音高还会以它的赫兹乘以这个比率一起响：1.5 是纯五度。"
   },
   "chord": {
     "label": "和弦",
     "slots": {
       "chord": "和弦"
     },
+    "help": "里面的每个音高作为这个和弦的最低音来演奏。",
     "options": {
-      "major": "大调音阶",
-      "minor": "小调音阶",
-      "augmented": "增音程",
-      "diminished": "减音程",
-      "major-seventh": "大七度",
-      "minor-seventh": "小七度",
-      "dominant-seventh": "属七度",
-      "minor-major-seventh": "小大七度",
-      "half-diminished-seventh": "半减七度"
+      "triad-root": "三和弦（原位）",
+      "triad-first-inversion": "三和弦（第一转位）",
+      "triad-second-inversion": "三和弦（第二转位）",
+      "seventh-root": "七和弦（原位）",
+      "seventh-first-inversion": "七和弦（第一转位）",
+      "seventh-second-inversion": "七和弦（第二转位）",
+      "seventh-third-inversion": "七和弦（第三转位）",
+      "ninth-root": "九和弦（原位）",
+      "thirteenth-root": "十三和弦（原位）",
+      "major": "大三和弦",
+      "minor": "小三和弦",
+      "augmented": "增三和弦",
+      "diminished": "减三和弦",
+      "suspended-second": "挂二和弦",
+      "suspended-fourth": "挂四和弦",
+      "major-seventh": "大七和弦",
+      "minor-seventh": "小七和弦",
+      "dominant-seventh": "属七和弦",
+      "minor-major-seventh": "小大七和弦",
+      "diminished-seventh": "减七和弦",
+      "half-diminished-seventh": "半减七和弦"
     }
   },
   "arpeggio": {
@@ -446,121 +843,281 @@
     "slots": {
       "chord": "和弦"
     },
+    "help": "把里面的每个音符按这个和弦的每个音各演奏一次，一个接一个：大调里的 do 会演奏 do、mi、sol。",
     "options": {
-      "major": "大调音阶",
-      "minor": "小调音阶",
-      "augmented": "增音程",
-      "diminished": "减音程",
-      "major-seventh": "大七度",
-      "minor-seventh": "小七度",
-      "dominant-seventh": "属七度",
-      "minor-major-seventh": "小大七度",
-      "half-diminished-seventh": "半减七度"
+      "triad-root": "三和弦（原位）",
+      "triad-first-inversion": "三和弦（第一转位）",
+      "triad-second-inversion": "三和弦（第二转位）",
+      "seventh-root": "七和弦（原位）",
+      "seventh-first-inversion": "七和弦（第一转位）",
+      "seventh-second-inversion": "七和弦（第二转位）",
+      "seventh-third-inversion": "七和弦（第三转位）",
+      "ninth-root": "九和弦（原位）",
+      "thirteenth-root": "十三和弦（原位）",
+      "major": "大三和弦",
+      "minor": "小三和弦",
+      "augmented": "增三和弦",
+      "diminished": "减三和弦",
+      "suspended-second": "挂二和弦",
+      "suspended-fourth": "挂四和弦",
+      "major-seventh": "大七和弦",
+      "minor-seventh": "小七和弦",
+      "dominant-seventh": "属七和弦",
+      "minor-major-seventh": "小大七和弦",
+      "diminished-seventh": "减七和弦",
+      "half-diminished-seventh": "半减七和弦"
     }
   },
   "doubly": {
     "label": "双倍",
     "slots": {
       "interval": "音程"
-    }
+    },
+    "help": "把音程的大小加倍。"
   },
   "set-temperament": {
+    "label": "设置音律",
     "slots": {
-      "temperament": "音律"
+      "temperament": "音律",
+      "base": "基础音高"
     },
+    "help": "从这里开始，音高按这个音律调音，从基础音高开始。",
     "options": {
+      "equal": "平均律（12 级）",
       "just": "纯律",
       "pythagorean": "毕达哥拉斯律",
-      "custom": "自定义"
+      "meantone": "中全音律（四分之一音差，12 级）",
+      "equal-5": "平均律（5 级）",
+      "equal-7": "平均律（7 级）",
+      "equal-17": "平均律（17 级）",
+      "equal-19": "平均律（19 级）",
+      "equal-31": "平均律（31 级）",
+      "custom": "自定义",
+      "meantone-third": "中全音律（1/3 音差，19 级）",
+      "meantone-quarter": "中全音律（1/4 音差，21 级）"
     }
   },
   "key": {
-    "label": "当前调"
+    "label": "当前调",
+    "help": "当前调的第一个音，比如 C。"
   },
   "current-mode": {
-    "label": "当前调式"
+    "label": "当前调式",
+    "help": "当前调的调式，比如大调。"
   },
   "mode-length": {
-    "label": "调式长度"
+    "label": "调式长度",
+    "help": "当前音阶有几个音：大调是 7 个。"
   },
   "interval-number": {
-    "label": "音程编号"
+    "label": "音程编号",
+    "help": "上一个音符的前两个音高相差几个半音，比如 do 和 sol 是 7。"
   },
   "current-interval": {
-    "label": "当前音程"
+    "label": "当前音程",
+    "help": "上一个音符前两个音高之间的音程，比如 P5（纯五度）或 m3（小三度）。↓ 表示第二个音比较低。"
+  },
+  "measure-semitones": {
+    "label": "之间的半音数",
+    "slots": {
+      "from": "从",
+      "to": "到"
+    },
+    "help": "从第一个音高到第二个音高有多少个半音。"
+  },
+  "measure-scalar": {
+    "label": "之间的音阶级数",
+    "slots": {
+      "from": "从",
+      "to": "到"
+    },
+    "help": "从第一个音高到第二个音高有多少个音阶级。"
   },
   "temperament-length": {
-    "label": "音律长度"
+    "label": "音律长度",
+    "help": "当前音律在一个八度里有多少级：平均律是 12 级。"
+  },
+  "pickup": {
+    "label": "弱起",
+    "slots": {
+      "length": "长度"
+    },
+    "help": "在第一小节之前出现的音符，比如歌曲从第 1 拍开始前的一个 1/4 音符。拍和小节从它结束的地方开始数。"
   },
   "bar-count": {
-    "label": "小节数"
+    "label": "小节数",
+    "help": "这只乌龟所在小节的编号，从 1 开始。弱起时是 0。"
   },
   "on-strong-beat": {
     "label": "在强拍执行",
     "slots": {
-      "beat": "节拍",
+      "beat": "拍",
       "action": "执行"
-    }
+    },
+    "help": "当这只乌龟的某个音符在小节的这一拍开始时，运行这个动作，比如第 1 拍。超过小节末尾的拍，比如 4/4 里的 8，表示每 8 拍一次。"
   },
   "on-weak-beat": {
     "label": "在弱拍执行",
     "slots": {
-      "action": "動作"
-    }
+      "action": "动作"
+    },
+    "help": "当这只乌龟的某个音符在小节第 1 拍之后、但不在强拍上开始时，运行这个动作。在 4/4 里，第 1 拍和第 3 拍是强拍，除非“在强拍执行”积木选了别的拍。"
   },
   "tempo-for": {
+    "label": "临时速度",
     "slots": {
       "bpm": "每分钟节拍数",
       "beat-value": "节拍值"
-    }
+    },
+    "help": "里面的音符用这个速度演奏。演奏完后，这只乌龟回到原来的速度。"
+  },
+  "free-time": {
+    "label": "自由时间",
+    "help": "这里的音符总是保持准确的时间，所以里面的积木照常演奏。"
   },
   "tempo": {
-    "label": "速度"
+    "label": "速度",
+    "help": "这只乌龟现在演奏得多快，用每分钟多少个四分音符表示。"
   },
   "beat-factor": {
-    "label": "节拍因子"
+    "label": "节拍因子",
+    "help": "这个积木所在的音符持续几拍：4/4 里的 1/8 音符是 1/2 拍。在音符外面时，是上一个演奏的音符。"
   },
   "current-meter": {
-    "label": "当前拍号"
+    "label": "当前拍号",
+    "help": "这只乌龟的拍号，写成拍数和节拍值：4:4 是 4 拍、每拍一个 1/4 音符。"
+  },
+  "accent": {
+    "label": "重音",
+    "slots": {
+      "change": "变化量（%）"
+    },
+    "help": "让里面的音符按这个百分比变响，数字小于 0 时变轻。"
   },
   "set-instrument-volume": {
-    "label": "设置合成器音量",
+    "label": "设置乐器音量",
     "slots": {
       "instrument": "乐器",
       "volume": "音量"
-    }
+    },
+    "help": "从这里开始，这只乌龟在这个乐器上的音符用这个音量演奏，从 0（无声）到 100（最响）。"
+  },
+  "instrument-volume-for": {
+    "label": "乐器音量（只对里面）",
+    "slots": {
+      "instrument": "乐器",
+      "volume": "音量"
+    },
+    "help": "里面这个乐器上的音符用这个音量演奏，从 0（无声）到 100（最响）。之后每个音量都回到原来的样子。"
+  },
+  "set-pan": {
+    "label": "设置声道位置",
+    "slots": {
+      "pan": "声道位置"
+    },
+    "help": "从这里开始，这只乌龟的音符从左边（-100）、中间（0）或右边（100）发出声音。"
   },
   "volume": {
-    "label": "主音量"
+    "label": "主音量",
+    "help": "所有声音的主音量，从 0 到 100，就是最近一次“设置主音量”留下的值。"
   },
   "instrument-volume": {
-    "label": "合成器音量",
+    "label": "乐器音量",
     "slots": {
       "instrument": "乐器"
-    }
+    },
+    "help": "这只乌龟在这个乐器上的音符演奏时的音量，从 0 到 100。"
+  },
+  "decrescendo": {
+    "label": "渐弱",
+    "slots": {
+      "change": "变化量"
+    },
+    "help": "里面的每个音符都比前一个轻这么多。之后音量会恢复。"
   },
   "semitone-neighbour": {
+    "label": "半音邻音",
     "slots": {
+      "steps": "半音数",
       "value": "值"
-    }
+    },
+    "help": "里面的每个音符去一下相隔这么多半音的音高再回来：音符、邻音、音符。"
   },
   "simple-tuplet": {
+    "label": "简单连音",
     "slots": {
+      "count": "音符数",
       "value": "值"
-    }
+    },
+    "help": "在一个时值的时间里，用 sol 4 演奏这么多个音符：在 1/2 里放 3 个就是三连音。"
   },
   "scalar-delta-pitch": {
-    "label": "音阶音高变化"
+    "label": "音阶音高变化",
+    "help": "上一个音符比前一个音符移动了多少个音阶级，往下时小于 0。"
   },
   "interval-name": {
     "label": "音程",
     "slots": {
       "interval": "音程"
     },
+    "help": "一个有名称的音程包含的半音数，比如纯五度是 7。把它接到半音音程或移调积木里。",
     "options": {
-      "whole-tone": "全音音阶",
+      "perfect-1": "纯 1 度",
+      "diminished-2": "减 2 度",
+      "augmented-1": "增 1 度",
+      "chromatic-semitone": "半音",
+      "minor-2": "小 2 度",
+      "major-2": "大 2 度",
+      "whole-tone": "全音",
+      "diminished-3": "减 3 度",
+      "augmented-2": "增 2 度",
+      "minor-3": "小 3 度",
+      "major-3": "大 3 度",
+      "diminished-4": "减 4 度",
+      "augmented-3": "增 3 度",
+      "perfect-4": "纯 4 度",
+      "augmented-4": "增 4 度",
+      "diminished-5": "减 5 度",
+      "perfect-5": "纯 5 度",
+      "diminished-6": "减 6 度",
+      "augmented-5": "增 5 度",
+      "minor-6": "小 6 度",
+      "major-6": "大 6 度",
+      "diminished-7": "减 7 度",
+      "augmented-6": "增 6 度",
+      "minor-7": "小 7 度",
+      "major-7": "大 7 度",
+      "diminished-8": "减 8 度",
       "diminished-octave": "减八度",
-      "octave": "八度"
+      "augmented-7": "增 7 度",
+      "perfect-8": "纯 8 度",
+      "octave": "八度",
+      "augmented-8": "增 8 度"
     }
+  },
+  "fixed-pitch": {
+    "label": "音高",
+    "slots": {
+      "value": "音高"
+    },
+    "help": "一个音高，比如 sol 4。把它放进需要音高的插槽里。"
+  },
+  "fixed-note-value": {
+    "label": "音符时值",
+    "slots": {
+      "value": "音符时值"
+    },
+    "help": "一个音符时值，比如四分音符是 1/4。"
+  },
+  "fixed-instrument": {
+    "label": "乐器",
+    "slots": {
+      "value": "乐器"
+    },
+    "help": "一种乐器，比如钢琴。"
+  },
+  "menu": {
+    "muted": "静音",
+    "soloed": "独奏"
   }
 }

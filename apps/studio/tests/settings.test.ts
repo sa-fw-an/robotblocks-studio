@@ -118,3 +118,33 @@ test("a broken user value is skipped for the preset's value", async () => {
 
   expect(base.kernel.apiFor('snail').settings.read(SHELL)).toBe('spotted');
 });
+
+const HOUSE = {
+  name: 'house',
+  label: 'snail.settings.house.label',
+  scope: 'project',
+  type: 'choice',
+  default: 'round',
+  choices: ['round', 'spiral'],
+  moreChoices: (project) => {
+    const names = project.pluginData.snail;
+    return Array.isArray(names) ? names.filter((name) => typeof name === 'string') : [];
+  },
+} satisfies SettingDefinition;
+
+const houseSnail = makeTestPlugin('snail', [], definePlugin({ settings: [HOUSE] }));
+
+test('a choice the plugin adds from the project reads as saved, and one it lacks as the default', async () => {
+  const base = await startTestBase(['snail'], [houseSnail]);
+  const project = makeEmptyProject({ id: 'p1', title: '', now: '', appVersion: '0.1.0' });
+  const pluginData = { snail: ['conch'] };
+  openProject(
+    base,
+    JSON.stringify({ ...project, pluginData, settings: { snail: { house: 'conch' } } }),
+  );
+
+  expect(base.kernel.apiFor('snail').settings.read(HOUSE)).toBe('conch');
+
+  openProject(base, JSON.stringify({ ...project, settings: { snail: { house: 'conch' } } }));
+  expect(base.kernel.apiFor('snail').settings.read(HOUSE)).toBe('round');
+});

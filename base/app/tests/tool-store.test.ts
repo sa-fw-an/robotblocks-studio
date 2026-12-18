@@ -29,6 +29,32 @@ test('a window with no unsaved work closes at once', () => {
   expect(openTools(store)).toEqual([]);
 });
 
+test('a minimized window stays open, and restoring it brings it to the front', () => {
+  const store = makeToolStore();
+  store.open('sea.net');
+  store.open('sea.crab');
+
+  store.minimize('sea.net');
+  expect(store.read().map((open) => [open.tool, open.isMinimized])).toEqual([
+    ['sea.net', true],
+    ['sea.crab', false],
+  ]);
+  store.restore('sea.net');
+
+  expect(openTools(store)).toEqual(['sea.crab', 'sea.net']);
+  expect(store.read().at(-1)?.isMinimized).toBe(false);
+});
+
+test('opening a minimized tool again brings it back from the tray', () => {
+  const store = makeToolStore();
+  store.open('sea.net');
+  store.minimize('sea.net');
+
+  store.open('sea.net');
+
+  expect(store.read()[0]?.isMinimized).toBe(false);
+});
+
 test('closeAllBut keeps only the windows of tools that are still on', () => {
   const store = makeToolStore();
   store.open('sea.net');
@@ -64,11 +90,11 @@ test('new windows open stepped down from the corner, at least their minimum size
   });
 });
 
-test('broken stored memory falls back to a floating window in its first place', () => {
+test('broken stored memory is left out, so the tool opens as its definition says', () => {
   const stored = { 'sea.net': { isDocked: 'yes', place: { x: 'left' } } };
 
-  expect(readToolMemory(stored, 'sea.net')).toEqual({ isDocked: false });
-  expect(readToolMemory('nonsense', 'sea.net')).toEqual({ isDocked: false });
+  expect(readToolMemory(stored, 'sea.net')).toEqual({});
+  expect(readToolMemory('nonsense', 'sea.net')).toEqual({});
 });
 
 test("changing one tool's memory keeps every other tool's", () => {

@@ -20,7 +20,7 @@ import {
   makeExpandAllStep,
   makeFoldStep,
 } from './collapse-steps';
-import { goHome, screenToWorld } from './pan-zoom';
+import { screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
 // What a menu item may depend on: the editor, and the block or the world point the menu is for.
@@ -129,13 +129,13 @@ function paste({ editor, world }: MenuFor): void {
   void pasteClipboard(editor, world);
 }
 
+function hasStacks({ editor }: MenuFor): boolean {
+  return editor.source.read().stacks.length > 0;
+}
+
 function tidyUp({ editor }: MenuFor): void {
   const project = editor.source.read();
   editor.source.apply(makeTidyStep(project, editor.layoutsFor(project)));
-}
-
-function home({ editor }: MenuFor): void {
-  goHome(editor);
 }
 
 // Hidden when there is nothing to collapse or expand, as other items that don't apply are.
@@ -155,30 +155,12 @@ function expandAll({ editor }: MenuFor): void {
   editor.source.apply(makeExpandAllStep(editor.source.read()));
 }
 
-function canUndo({ editor }: MenuFor): boolean {
-  return editor.source.canUndo();
-}
-
-function undo({ editor }: MenuFor): void {
-  editor.source.undo();
-}
-
-function canRedo({ editor }: MenuFor): boolean {
-  return editor.source.canRedo();
-}
-
-function redo({ editor }: MenuFor): void {
-  editor.source.redo();
-}
-
+// Show all blocks, Undo and Redo are left out: their buttons always show, in the corner and the toolbar.
 const WORKSPACE_MENU: readonly MenuEntry[] = [
   { words: 'editor.paste', icon: 'paste', isShown: hasClipboard, act: paste },
-  { words: 'editor.tidyUp', icon: 'tidy', isShown: always, act: tidyUp },
-  { words: 'editor.home', icon: 'home', isShown: always, act: home },
+  { words: 'editor.tidyUp', icon: 'tidy', isShown: hasStacks, act: tidyUp },
   { words: 'editor.collapseAll', icon: 'rollUp', isShown: canCollapseAll, act: collapseAll },
   { words: 'editor.expandAll', icon: 'rollDown', isShown: canExpandAll, act: expandAll },
-  { words: 'editor.undo', icon: 'undo', isShown: canUndo, act: undo },
-  { words: 'editor.redo', icon: 'redo', isShown: canRedo, act: redo },
 ];
 
 // Adding an optional slot opens its picker; a picked value shows it.

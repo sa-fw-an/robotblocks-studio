@@ -1,5 +1,36 @@
 {
+  "title": "Tupuna",
+  "description": "Huk tupusqapi p’ullpuqiykunata, mayqinkunachus kallpayuq kasqankutapas akllay, uyariy, bloquekuna hinataq waqaychay.",
+  "templates": {
+    "meter": "tupuna"
+  },
   "meter": {
-    "label": "tupuna"
+    "label": "tupuna",
+    "help": "Ñit’iy Tupuna llamk’anata kichanapaq. Ukhupi tupunata takyachiy bloqueta churay tupunanmanta qallarinapaq."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquekunata ruway",
+  "beats": "Huk tupusqapi p’ullpuqiykuna",
+  "beatValue": "P’ullpuqiypa chanin",
+  "beatValueTop": "P’ullpuqiypa chanin, hanaq yupay",
+  "beatValueBottom": "P’ullpuqiypa chanin, uray yupay",
+  "over": "/",
+  "hint": "Huk p’ullpuqiyta ñit’iy kallpayuq utaq mana kallpayuq kananpaq. Kallpayuq p’ullpuqiykunaqa aswan hanaqta waqanku.",
+  "strongBeats": "Kallpayuq p’ullpuqiykuna",
+  "beat": "P’ullpuqiy {number}",
+  "toolLine": "Sapa tupusqapi p’ullpuqiykunata akllay",
+  "commonBeatValues": "Riqsisqa p’ullpuqiy chanikuna",
+  "strong": "kallpayuq",
+  "weak": "mana kallpayuq",
+  "status": {
+    "strong": "{sign}: kallpayuq p’ullpuqiykuna {beats}",
+    "noStrong": "{sign}: mana kallpayuq p’ullpuqiykuna kanchu",
+    "made": "Tupuna bloquekunata ruwarqan. Paskayqa kutichinmi."
+  },
+  "more": "Aswan ruwaykuna",
+  "reset": "Llamk’ana bloquepa tupunanman kutichiy",
+  "steps": {
+    "makeMeter": "Tupuna bloquekunata ruway"
   }
 }

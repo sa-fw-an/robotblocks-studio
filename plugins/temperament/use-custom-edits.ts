@@ -11,21 +11,33 @@ import {
   writeRatio,
 } from './custom-ratios';
 import type { EqualDivision } from './custom-ratios';
+import { withStackedRatio } from './stacked-ratio';
+import type { Fraction } from '@rbs/plugin-api';
+import { CUSTOM_TEMPERAMENT, isEditable } from './temperament-steps';
 import type { TemperamentStep } from './temperament-steps';
+import type { Preview } from './use-preview';
 
 type EditsSetup = {
   api: PluginApi;
+  // The temperament shown: `custom`, a named one, or one of music's that Edit as custom copies.
+  name: string;
   steps: readonly TemperamentStep[];
   // The ratio the shown temperament repeats at, where its last step's gap ends.
   octave: TemperamentStep;
   pickedStep: number | undefined;
   pick: (step: number | undefined) => void;
+  preview: Preview;
 };
 
 // Each action is one edit step, so one undo takes it back. Music says no to a list that breaks its rules.
-function saveCustom(api: PluginApi, custom: CustomTemperament, label: string): boolean {
+function saveCustom(
+  api: PluginApi,
+  name: string,
+  custom: CustomTemperament,
+  label: string,
+): boolean {
   const tuning = api.services.get<MusicTuningService>('music.tuning');
-  const changes = tuning.customTemperamentChanges(custom);
+  const changes = tuning.customTemperamentChanges(name, custom);
   if (changes === undefined) return false;
   api.program.apply({
     label: `temperament.steps.${label}`,
@@ -36,30 +48,79 @@ function saveCustom(api: PluginApi, custom: CustomTemperament, label: string): b
   return true;
 }
 
-function exactText(step: TemperamentStep): string {
+/** A step's ratio as it is saved: a fraction stays one, any other is written exactly, not to 4 decimals. */
+export function exactText(step: TemperamentStep): string {
   return step.ratioText.includes('/') ? step.ratioText : writeRatio(step.ratio);
 }
 
-/** The changes the tool makes to music's custom temperament, and whether the last one was refused. */
-export function useCustomEdits({ api, steps, octave, pickedStep, pick }: EditsSetup) {
+// Saves a change, or holds it in the preview while the preview is on, and says whether music refused it.
+function useSaving(api: PluginApi, name: string, preview: Preview) {
   const [isRefused, setIsRefused] = useState(false);
-  const ratios = steps.map((step) => step.ratioText);
-  const stepCents = { steps: steps.map((step) => step.cents), octave: octave.cents };
-  const saveAt = (changed: readonly string[], octaveText: string, label: string): boolean => {
-    const isSaved = saveCustom(api, { ratios: changed, octave: octaveText }, label);
+  // A file or a copy changes the project at once, so changes held before it are dropped.
+  const saveNow = (target: string, custom: CustomTemperament, label: string): boolean => {
+    preview.discard();
+    const isSaved = saveCustom(api, target, custom, label);
     setIsRefused(!isSaved);
     return isSaved;
   };
+  const saveAt = (changed: readonly string[], octaveText: string, label: string): boolean => {
+    const custom = { ratios: changed, octave: octaveText };
+    if (!preview.isOn) return saveNow(name, custom, label);
+    const isHeld = preview.hold(custom);
+    setIsRefused(!isHeld);
+    return isHeld;
+  };
+  return { isRefused, saveNow, saveAt };
+}
+
+type SaveNow = (target: string, custom: CustomTemperament, label: string) => boolean;
+
+// These change the project at once, even while the preview is on: a copy, and a loaded file.
+function directEdits(
+  { api, name, steps, octave }: Pick<EditsSetup, 'api' | 'name' | 'steps' | 'octave'>,
+  saveNow: SaveNow,
+) {
+  return {
+    // Worked-out ratios are shown to 4 decimals, so they are saved from the exact ratio instead.
+    copyToCustom: () =>
+      saveNow(
+        CUSTOM_TEMPERAMENT,
+        { ratios: steps.map(exactText), octave: exactText(octave) },
+        'copyToCustom',
+      ),
+    // A file goes into the temperament shown when the tool can change it, else into the custom one.
+    loadScala: (loaded: CustomTemperament) => {
+      const tuning = api.services.get<MusicTuningService>('music.tuning');
+      return saveNow(isEditable(name, tuning) ? name : CUSTOM_TEMPERAMENT, loaded, 'loadScala');
+    },
+  };
+}
+
+/** The changes the tool makes to the custom temperament or a named one, and whether the last one was refused. */
+export function useCustomEdits({
+  api,
+  name,
+  steps,
+  octave,
+  pickedStep,
+  pick,
+  preview,
+}: EditsSetup) {
+  const { isRefused, saveNow, saveAt } = useSaving(api, name, preview);
+  const ratios = steps.map((step) => step.ratioText);
+  const stepCents = { steps: steps.map((step) => step.cents), octave: octave.cents };
   const save = (changed: readonly string[], label: string) =>
     saveAt(changed, exactText(octave), label);
   return {
     isRefused,
-    // Worked-out ratios are shown to 4 decimals, so they are saved from the exact ratio instead.
-    copyToCustom: () => save(steps.map(exactText), 'copyToCustom'),
+    ...directEdits({ api, name, steps, octave }, saveNow),
     changeRatio: (step: number, typed: string) =>
       save(withRatio(ratios, step, typed), 'changeStep'),
     changeCents: (step: number, cents: number) =>
       save(withCents(ratios, step, cents), 'changeStep'),
+    stackRatio: (ratio: Fraction, times: number) => {
+      if (save(withStackedRatio(ratios, stepCents, ratio, times), 'stackRatio')) pick(undefined);
+    },
     addStep: () => {
       const { ratios: changed, added } = withStepAdded(ratios, stepCents, pickedStep);
       if (save(changed, 'addStep')) pick(added);
@@ -74,9 +135,8 @@ export function useCustomEdits({ api, steps, octave, pickedStep, pick }: EditsSe
       const stretched = withOctave(ratios, stepCents, changed.cents);
       saveAt(stretched, changed.ratioText, 'changeOctave');
     },
-    loadScala: (loaded: CustomTemperament) => saveAt(loaded.ratios, loaded.octave, 'loadScala'),
   };
 }
 
-/** What the tool can do to the custom temperament. */
+/** What the tool can do to the custom temperament or a named one. */
 export type CustomEdits = ReturnType<typeof useCustomEdits>;

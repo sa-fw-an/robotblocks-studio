@@ -1,0 +1,878 @@
+{
+  "title": "Mbo’epy",
+  "description": "Mbo’epy moakãmbyre peteĩ jeheka ypa’ũme. Ejapo opa mbo’epy ojeruréva, ehecha ne rembiapo, ejuhu techaukaha kañymbyre, ha eñongatu reikuaáva ne Jeheka’ára Kuatiaryrúpe.",
+  "toolLine": "Pa mbo’epy moakãmbyre techaukaha ndive, ha ne Jeheka’ára Kuatiaryru",
+  "groups": {
+    "learn": "Ñemoarandu"
+  },
+  "home": {
+    "title": "Mbo’epy"
+  },
+  "views": {
+    "lessons": "Mbo’epy",
+    "journal": "Jeheka’ára Kuatiaryru"
+  },
+  "list": {
+    "lesson": "Mbo’epy {number}",
+    "done": "Oĩma",
+    "islandBadges": "Ypa’ũ techaukaha",
+    "badgeCount": "{count} techaukaha {total} apytégui",
+    "continue": "Eho tenonde ñeha'ãme"
+  },
+  "lesson": {
+    "check": "Ehecha che rembiapo",
+    "back": "Opaite mbo’epy",
+    "next": "Mbo’epy upeigua",
+    "nextName": "Mbo’epy {number}: {title}",
+    "startOver": "Eñepyrũ jey ko mbo’epy",
+    "rewards": "Jeheka jopói",
+    "discoveries": "Jejuhu",
+    "found": "Ojejuhúma",
+    "notFound": "Ndojejuhúi gueteri",
+    "why": "Mba’érepa iporã",
+    "closeCard": "Emboty",
+    "loaded": "Mbo’epy bloque oĩma ne mba’apoha rendápe.",
+    "needsPlugins": "Ko mbo’epy oikotevẽ ko’ã plugin oñemyendýva: {plugins}.",
+    "askReplace": "Reipe’áramo ko mbo’epy, ibloque oike umi bloque oĩva ne mba’apoha rendápe rendaguépe. Ikatu rembojevy. Resegíta piko?",
+    "replace": "Eipe’a mbo’epy",
+    "cancel": "Ejei",
+    "stepLabel": "Eipe’a peteĩ mbo’epy",
+    "more": "Ambue tembiapo"
+  },
+  "result": {
+    "doneTitle": "Mbo’epy opáma",
+    "doneLine": "Melodía pehẽngue ojeguerujey. Ojejuhu peteĩ rogue Captain Cadence kuatiaryru mba’e.",
+    "stillShining": "Mbo’epy purahéi omimbi gueteri.",
+    "discovery": "Jejuhu kañymbyre",
+    "alreadyTitle": "Ko jejuhu oñeñongatúma",
+    "alreadyText": "Lyra oguerekóma ko techa ijapysakáme. Eheka jey ypa’ũre ambue mba’e kañymbyre.",
+    "islandBadge": "Ypa’ũ techaukaha"
+  },
+  "prompt": {
+    "kicker": "Capitán kuatiaryru",
+    "text": "Opa jeheka’ára ohecha mba’e iñambuéva. Reho mboyve, eñongatu peteĩ mandu’a michĩ ko árapegua.",
+    "question": "Mba’épa ndéve nemondýi ko árape?",
+    "placeholder": "Ajuhu…",
+    "save": "Eñongatu",
+    "skip": "Ehasa",
+    "saved": "Ne Jeheka’ára Kuatiaryru oguereko peteĩ mandu’a pyahu.",
+    "skipped": "Jeheka’ára Kuatiaryru oñongatu peteĩ rogue morotĩ, reipotáramo rehai."
+  },
+  "journal": {
+    "title": "Che Jeheka’ára Kuatiaryru",
+    "intro": "Mandu’a opa ypa’ũ reipytyvõva’ekue ombopáy hag̃ua.",
+    "islandPages": "Ypa’ũ rogue",
+    "myNotes": "Che jehaipyrekuéra",
+    "noNotes": "Eñongatu ko’ápe ne remiandu, ne ñe’ẽ ra’ãnga térã ne remiandu purahéi rehegua.",
+    "empty": "Ne kuatiaryru oha’arõ",
+    "emptyText": "Emohu’ã peteĩ mbo’epy ha Captain Cadence ome’ẽta ndéve rogue peteĩha.",
+    "newNote": "Jehaipyre pyahu",
+    "page": "Rogue {number}",
+    "noteCount": "Jehaipyre: {count}",
+    "entryCount": "Jehaipyre’i: {count}",
+    "myNote": "Che jehaipyre",
+    "back": "Che Jeheka’ára Kuatiaryru",
+    "titleLabel": "Téra",
+    "titlePlaceholder": "Emoĩ téra ne jehaipyrépe…",
+    "firstThought": "Temiandu peteĩha",
+    "thoughtPlaceholder": "Ehai oimeraẽ mba’e remandu’aséva…",
+    "saveNote": "Eñongatu jehaipyre",
+    "untitled": "Jehaipyre héra’ỹva",
+    "blank": "Ehai raẽ peteĩ téra térã peteĩ temiandu.",
+    "noteSaved": "Ne jehaipyre oĩ porã Che jehaipyrépe.",
+    "addThought": "Embojoapy ambue temiandu",
+    "morePlaceholder": "Ehaive ko’ápe…",
+    "addEntry": "Embojoapy jehaipyre’i",
+    "deleteNote": "Embogue jehaipyre",
+    "noteDeleted": "Upe jehaipyre noĩvéima ne kuatiaryrúpe.",
+    "learned": "Umi mba’e aikuaáva",
+    "addMemory": "Embojoapy mandu’a pyahu",
+    "memoryPlaceholder": "Ko árape ajuhu…",
+    "addMemoryButton": "Embojoapy mandu’a",
+    "noMemories": "Ndaipóri gueteri mandu’a. Ko rogue oha’arõ, reipotáramo rehai.",
+    "saveEdit": "Eñongatu ñemoambue",
+    "delete": "Embogue",
+    "edit": "Emoambue",
+    "added": "Oñembojoapy ne kuatiaryrúpe.",
+    "updated": "Ne Jeheka’ára Kuatiaryru imandu’a pe ñemoambue pyahúre.",
+    "removed": "Oñemboguéma ne kuatiaryrúgui."
+  },
+  "story": {
+    "1": "Opa aventura oikotevẽ peteĩ aty! Lyra ha’e peteĩ jeheka’ára ndokyhyjéiva, ha Choon ha’e irobot purahéi rehegua vy’apáva, ohendúva melodía kañymbyre opa hendápe.",
+    "2": "Melodía Guasu mba’embohapéva ojoajuva’ekue opa ypa’ũ okañýma. Ipehẽngue isarambi yguasúre. Embohovái purahéi ñembosarái, ejuhu melodía kañymbyre, ha eipytyvõ ne irũ pyahúpe ogueru jey hag̃ua purahéi, ypa’ũnguéra okirirĩ mboyve opa ára g̃uarã.",
+    "title": "Melodía Kañymbyre Ypa’ũnguéra",
+    "subtitle": "Jeheka mba’erepy kañymbyre",
+    "heading": "Mombe’upy oñepyrũ",
+    "lyra": "Lyra, jeheka’ára",
+    "choon": "Choon, robot purahéi rehegua"
+  },
+  "islands": {
+    "echo": {
+      "name": "Ñe’ẽjevy Ypa’ũ",
+      "badge": "Ñe’ẽjevy Ypa’ũ Ñangarekoha",
+      "message": "Ypa’ũ techaukaha: Ñe’ẽjevy Ypa’ũ Ñangarekoha. Ypa’ũ ohendu jeýma purahéi!"
+    },
+    "reef": {
+      "name": "Ta’ãngaita Joajurei Arrecife",
+      "badge": "Ta’ãngaita Arrecife Tape Mboguataha",
+      "message": "Ypa’ũ techaukaha: Ta’ãngaita Arrecife Tape Mboguataha. Lyra ikatúma omoñe’ẽ arrecife ra’ãnga ha ritmo mapa!"
+    },
+    "bay": {
+      "name": "Marandu Ysyry Ryepy",
+      "badge": "Marandu Ysyry Ryepy Ñangarekoha",
+      "message": "Ypa’ũ techaukaha: Marandu Ysyry Ryepy Ñangarekoha. Opa karumbe ysyry ryepýpe ombohovái ko’ág̃a ijehenói tee!"
+    },
+    "summit": {
+      "name": "Mbyja Rendy Yvyty",
+      "badge": "Melodía Guasu Ñangarekoha",
+      "message": "Ypa’ũ techaukaha: Melodía Guasu Ñangarekoha. Purahéi ojoajuva’ekue opa ypa’ũ oĩmba jeýma."
+    },
+    "lighthouse": {
+      "name": "Tytýi Tesapeha",
+      "badge": "Tytýi Tesapeha Ñangarekoha",
+      "message": "Ypa’ũ techaukaha: Tytýi Tesapeha Ñangarekoha. Tesapeha ojere hekopete, ha opa ypa’ũ ikatu ojuhu jey hape hógape."
+    },
+    "stones": {
+      "name": "Ita Opurahéiva",
+      "badge": "Ita Opurahéiva Ñangarekoha",
+      "message": "Ypa’ũ techaukaha: Ita Opurahéiva Ñangarekoha. Opa ysyry rembe’y ombohovái nde po, ha Melodía Guasu pehẽngue paha og̃uahẽ hógape."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Ñe’ẽjevy Ypa’ũ Pasarela",
+      "journalTitle": "Ñe’ẽjevy Ypa’ũ",
+      "learned": {
+        "1": "Ta’ãngarã",
+        "2": "Bloque japo jey"
+      },
+      "story1": "Lyra ha Choon oguejy Ñe’ẽjevy Ypa’ũme. Pasarela okañýma, ha katu yguasu opurahéi gueteri michĩmi. Choon ohechauka peteĩ purahéi mapa itúi ojehaiva’ekue itápe.",
+      "story2": "\"Ko’ã techa ha’e pu,\" he’i Choon mbeguemi. \"Rohendúramo raẽ, ikatu romombáy pasarela.\"",
+      "mission": "Pasarela purahéi",
+      "mission1": "Embopu umi apopy A ha B oĩva ijeheguíva. Reikuaa porãma vove ipu, emoĩ bloque ejapo ichupe ñepyrũ guýpe, ojogua hag̃uáicha purahéi mapa oĩva yvate gotyo.",
+      "mission2": "Eikutu Embopu. Pasarela oñepyrũramo omimbi, eikutu Ehecha che rembiapo.",
+      "secrets": "Tape kañymbyre",
+      "secrets1": "Pasarela opu’ã rire, emoambue peteĩ mba’e michĩmi. Ypa’ũ ikatu ombohovái.",
+      "help": {
+        "changeOctave": {
+          "title": "Emoambue octava",
+          "text": "Opa bloque pu oguereko téra ha octava, ko’ãicha: sol 4. Emoambue octava mbovymi nota rehegua: 5 omondo yvate gotyo, 3 omondo yvy gotyo."
+        },
+        "useTranspose": {
+          "title": "Eiporu emoambue semitono",
+          "text": "Emoĩ mbovymi bloque peteĩ bloque emoambue semitono ryepýpe. Opa pu oĩva ipype ojupi umi semitono papapy, térã oguejy pe papapy michĩvéramo 0-gui."
+        },
+        "makeLonger": {
+          "title": "Embopuku",
+          "text": "Ikatu embopuku purahéi embojoapývo ambue bloque ejapo upe rire, rembopu jeývo peteĩ apopy rehayhuvéva, térã emoĩvévo nota peteĩ apopy ryepýpe rembopu jey mboyve.",
+          "why": "Péicha melodía oguereko aravo hetave oguata hag̃ua, ha temiandu tenondegua ndoñemoambuéi."
+        },
+        "renameChunks": {
+          "title": "Emoambue apopy réra",
+          "text": "Eikutu peteĩ bloque apopy réra ha ehai téra pyahu. Emoambue umi bloque ejapo ohenóiva ichupe, oguereko hag̃ua pe téra peteĩchagua."
+        }
+      },
+      "notYet": {
+        "title": "Pasarela oke gueteri",
+        "text": "Choon ohendu mbovymi ñe’ẽjevy, ha katu ita kuatia oha’arõ A A B A. Embopu jey pasarela purahéi, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #1",
+        "2": "Capitán kuatiaryru rogue #1",
+        "3": "Mba’erepy techa: Tape peteĩha oñepyrũ ñe’ẽjevy ombohováihápe mokõi jey."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Pasarela Apoha",
+          "message": "Ita kuatia oñepyrũ omimbi. Purahéi oñe’ẽjevy opa ypa’ũre, ha peteĩ pasarela omimbíva opu’ã mbeguemi yguasúgui."
+        },
+        "nameKeeper": {
+          "label": "Téra Ñangarekoha",
+          "message": "Jejuhu kañymbyre: Téra Ñangarekoha. Lyra omoĩ téra purahéi mapápe ijeheka’ára reko teépe."
+        },
+        "skyBuilder": {
+          "label": "Ára Apoha",
+          "message": "Jejuhu kañymbyre: Ára Apoha. Pasarela oho yvatevépe arai gotyo."
+        },
+        "melodyShifter": {
+          "label": "Melodía Moambueha",
+          "message": "Jejuhu kañymbyre: Melodía Moambueha. Pasarela omimbi sa’y pyahúpe."
+        },
+        "treasureCoin": {
+          "label": "Mba’erepy Kañymbyre Pirapire",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Rejuhu peteĩ tape Captain Cadence ohai’ỹva’ekue araka’eve."
+        }
+      }
+    },
+    "2": {
+      "title": "Sakura Ka’aguy Ñe’ẽjevy",
+      "journalTitle": "Sakura Ka’aguy",
+      "learned": {
+        "1": "Melodía ipukuvéva",
+        "2": "Melodía apopy"
+      },
+      "story1": "Pasarela pyahu rasa rire, Lyra ha Choon ojuhu peteĩ ka’aguy sakura okirirĩva. Peteĩ kuatiaryru rogue oveve peteĩ hakãgui: \"Epurahéi pe yvoty melodía itúiva, ha hogue ohechaukáta techa upeigua.\"",
+      "story2": "Choon ohendu irundy apopy ikerupáva purahéi Sakura Sakura-gui. Embopu peteĩ jey, upéi emboguata chupekuéra yvoty rogue rapére.",
+      "mission": "Yvoty rogue purahéi",
+      "mission1": "Emoĩ bloque ejapo umi apopy rehegua ñepyrũ guýpe, tape oĩva yvate gotyo rekópe. Eheja tape ipoty 4 jey, eikutu Embopu, upéi ehecha ka’aguy.",
+      "secrets": "Yvoty rogue kañymbyre",
+      "secrets1": "Yvyra ombohováivo, eñeha’ã peteĩ mba’e pyahu. Mbovymi yvoty rogue omokañy techaukaha kañymbyre.",
+      "help": {
+        "renameChunks": {
+          "title": "Emoambue apopy réra",
+          "text": "Eikutu peteĩ bloque apopy réra ha ehai téra pyahu. Emoambue umi bloque ejapo ohenóiva ichupe, oguereko hag̃ua pe téra peteĩchagua."
+        },
+        "changeOctave": {
+          "title": "Emopu’ã yvoty rogue",
+          "text": "Opa bloque pu oguereko téra ha octava, ko’ãicha: mi 4. Emondo mbovymi nota ambue octavape ha ehendu mba’éichapa yvoty oveve yvatevépe."
+        },
+        "useTranspose": {
+          "title": "Eiporu emoambue semitono",
+          "text": "Emoĩ mbovymi bloque peteĩ bloque emoambue semitono ryepýpe. Opa pu oĩva ipype ojupi umi semitono papapy, térã oguejy pe papapy michĩvéramo 0-gui."
+        },
+        "makeLonger": {
+          "title": "Ejapo tape ipukuvéva",
+          "text": "Ikatu embopuku tape embojoapývo ambue bloque ejapo, rembopu jeývo peteĩ apopy Sakura rehayhuvéva, térã emoĩvévo nota peteĩ apopy ryepýpe reiporu jey mboyve.",
+          "why": "Tape ipukuvéva ome’ẽ melodíape aravo hetave ipoty hag̃ua, ha ta’ãngarã ojoaju gueteri."
+        }
+      },
+      "notYet": {
+        "title": "Ka’aguy oke gueteri",
+        "text": "Choon ohendu mbovymi yvoty rogue, ha katu tape ndopái gueteri. Eho yvoty rogue rapére bloque ejapo ndive ñepyrũ guýpe, eheja ipoty 4 jey, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #2",
+        "2": "Capitán kuatiaryru rogue #2",
+        "3": "Mba’erepy techa: Eho yvoty rogue rapykuéri ka’aguy itúiva opurahéi vove irundy jey."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Sakura Ñe’ẽjevy",
+          "message": "Yvyra sakura oñepyrũ opurahéi. Yvoty rogue ojere yvytúpe ha ohechauka Captain Cadence kuatiaryru rogue upeigua."
+        },
+        "groveNameKeeper": {
+          "label": "Ka’aguy Téra Ñangarekoha",
+          "message": "Jejuhu kañymbyre: Ka’aguy Téra Ñangarekoha. Lyra omoĩ ijehegui téra Sakura mapápe."
+        },
+        "petalLifter": {
+          "label": "Yvoty Rogue Mopu’ãha",
+          "message": "Jejuhu kañymbyre: Yvoty Rogue Mopu’ãha. Yvoty oveve yvatevépe melodía ojupívo."
+        },
+        "groveShifter": {
+          "label": "Ka’aguy Moambueha",
+          "message": "Jejuhu kañymbyre: Ka’aguy Moambueha. Ka’aguy sakura omimbi sa’y pyahúpe."
+        },
+        "petalTrailCoin": {
+          "label": "Yvoty Rape Pirapire",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Ne tape Sakura ipukuvéva ohechauka yvoty rogue Captain Cadence ohapykuereho’ỹva’ekue."
+        }
+      }
+    },
+    "3": {
+      "title": "Tytýi Kuarahy’ỹ Ritmo",
+      "journalTitle": "Tytýi Itakuára",
+      "doneTitle": "Tytýi Itakuára opáma",
+      "learned": {
+        "1": "Tytýi",
+        "2": "Ritmo apoha",
+        "3": "Ritmo apopy ñongatupyre"
+      },
+      "story1": "Sakura ka’aguy rasa rire, Lyra ha Choon ohendu peteĩ ñembota’i suave peteĩ itakuára hovy ryepýpe. Mba’erepy mapa okirirĩ, ha katu itakuára korapy omimbi ha ogue ñe’ã tytýicha.",
+      "story2": "\"Ko techa ndaha’éi raẽ melodía,\" he’i Choon. \"Ha’e peteĩ tytýi. Ñaikotevẽ jajapo raẽ tytýi, purahéi upeigua opáy mboyve.\"",
+      "mission": "Tytýi Itakuára tytýi",
+      "mission1": "Eikutu bloque ritmo apoha eipe’a hag̃ua Ritmo apoha. Ejapo peteĩ tytýi hekopete, eñeha’ã mbovymi ritmo ipuku ha mbyky, upéi eikutu Eñongatu ritmo.",
+      "mission2": "Eheka ritmo apopy ñongatupyre Apopy paletape, emoĩ peteĩ bloque ejapo ichupe ñepyrũ guýpe, eikutu Embopu, ha ehendu itakuára ñe’ã tytýi.",
+      "secrets": "Tytýi kañymbyre",
+      "secrets1": "Itakuára oñepyrũ rire omimbi, eñeha’ã peteĩ ritmo pyahu. Ko’ã jejuhu oñe’ẽ tytýi, ipukukue ha angu’atarara sa’y rehe.",
+      "help": {
+        "openMaker": {
+          "title": "Eipe’a Ritmo apoha",
+          "text": "Eikutu bloque ritmo apoha ne mba’apoha rendápe. Opa bloque emoĩ angu’atarara oĩva ipype oiko peteĩ regla rehe ikatúva reikutu ha emboja’o."
+        },
+        "saveRhythm": {
+          "title": "Eñongatu ritmo",
+          "text": "Ejapo tytýi Ritmo apoha-pe, upéi eikutu Eñongatu ritmo. Peteĩ apopy pyahu oguerekóva ne ritmo osẽ mba’apoha rendápe. Ehenói ichupe ñepyrũ guýgui ne programa ombopu hag̃ua.",
+          "why": "Eñongatúvo, ne ritmo oiko peteĩ ta’ãngarã ikatúva reiporu jey."
+        },
+        "changeLength": {
+          "title": "Emoambue nota pukukue",
+          "text": "Emoambue peteĩ ritmo, tytýi anive hag̃ua peteĩchagua pukukue opa hendápe. Eñeha’ã 1/2, 1/4 térã ambue repy 1/1 rendaguépe, upéi ehendu jey.",
+          "why": "Nota ipukuvéva ha mbykyvéva omoambue ritmo, ha tytýi oguata gueteri."
+        },
+        "swapDrum": {
+          "title": "Eñeha’ã ambue angu’atarara",
+          "text": "Eipe’a angu’atarara menú peteĩ bloque emoĩ angu’atarara-pe ha eiporavo ambue angu’atarara. Opa nota oĩva ipype ombopúta upe angu’atarara."
+        },
+        "drumMachine": {
+          "title": "Eñongatu angu’atarara máquina",
+          "text": "Reñeha’ã rire peteĩ ritmo, eikutu Eñongatu angu’atarara máquina Ritmo apoha-pe. Ojapo peteĩ apopy ombopúva angu’atarara pya’e. Eiporu reipotáramo tytýi oñehendu peteĩ ta’ãngarã percusiónicha."
+        }
+      },
+      "notYet": {
+        "title": "Tytýi Itakuára okirirĩ gueteri",
+        "text": "Choon ohendu tytýi Ritmo apoha-pe, ha katu ñepyrũ nombopúi gueteri ritmo ñongatupyre. Eikutu Eñongatu ritmo, eheka ritmo apopy, ehenói ichupe ñepyrũ guýgui, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #3",
+        "2": "Capitán kuatiaryru rogue #3",
+        "3": "Mba’erepy techa: Tape upeigua ojepe’a peteĩ tytýi hekopetéva ogueraha jave peteĩ ritmo oñemoambuéva."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Tytýi Itakuára Ñangarekoha",
+          "message": "Itakuára tesape omimbi tytýi rehe. Lyra ha Choon oñongatu ritmo rape Captain Cadence kuatiaryrúpe."
+        },
+        "beatShaper": {
+          "label": "Tytýi Apoha",
+          "message": "Jejuhu kañymbyre: Tytýi Apoha. Itakuára tytýi oñembopuku ha oñembombyky ne nota ipukuve ha imbykyvévo."
+        },
+        "drumTaster": {
+          "label": "Angu’atarara Ñeha’ãha",
+          "message": "Jejuhu kañymbyre: Angu’atarara Ñeha’ãha. Peteĩ angu’atarara sa’y pyahu oñe’ẽjevy itakuára korapýgui."
+        },
+        "drumMachineBuilder": {
+          "label": "Angu’atarara Máquina Apoha",
+          "message": "Jejuhu kañymbyre: Angu’atarara Máquina Apoha. Itakuára ombohovái peteĩ ta’ãngarã percusión henyhẽva ndive."
+        }
+      }
+    },
+    "4": {
+      "title": "Pyti’a, Kuã, Popeteĩ: Ejapo Ritmo",
+      "journalTitle": "Tete Tytýi Ysyry Ryepy",
+      "doneTitle": "Tete Tytýi Ysyry Ryepy opáma",
+      "learned": {
+        "1": "Ñe’ẽjoaju apoha",
+        "2": "Mokõi vore ta’ãngarã",
+        "3": "Tete percusión"
+      },
+      "story1": "Tytýi Itakuára ojepe’a peteĩ ysyry ryepy itáva omimbívape. Mbohapy ta’ãnga omimbi ýpe: pyti’a, kuã ha popeteĩ. Choon ombota ta’ãngarã ipire itaju ári, ha ita ombohovái.",
+      "story2": "\"Ko ritmo oguereko mokõi mbyte,\" he’i Lyra. \"Ñamoĩramo tete pu aravo rehe, ysyry ryepy ikatu ohechauka mba’erepy techa upeigua.\"",
+      "mission": "Tete tytýi mapa",
+      "mission1": "Kóva ha’e ritmo ysyry ryepy ombotáva. Ere raẽ hatã Choon ndive, peteĩ tete pu opa kora g̃uarã.",
+      "half1": "Mbyte 1: Pyti’a, Popeteĩ, Kuã, Popeteĩ, Pyti’a, Popeteĩ, Kuã, Popeteĩ",
+      "half2": "Mbyte 2: Pyti’a, Popeteĩ, Kuã, Popeteĩ, Pyti’a, Popeteĩ, Kuã, Popeteĩ-popeteĩ",
+      "mission2": "Mokõivéva mbyte peteĩchagua kora pahápe peve. Upépe popeteĩ ijeheguíva oiko mokõi popeteĩ pya’éva upe aravo peteĩchagua ryepýpe, ha ritmo osegi tapia jere upeiguápe. Purahéi mbo’ehára ohenói upe mokõi pya’éva mokõi nota semicorchea.",
+      "mission3": "Eipe’a Ñe’ẽjoaju apoha ha eme’ẽ opa tete pu peteĩ angu’atarara rysýi ijehegui. Eikutu kora angu’atarara opu hag̃ua upe rekópe, upéi eñongatu Mbyte 1 apopy ramo. Ejapo Mbyte 2 upéicha avei.",
+      "mission4": "Ehenói mokõivéva apopy ñepyrũ guýgui, emoĩ chupekuéra peteĩ bloque japo jey ryepýpe, ha eikutu Embopu. Ysyry ryepy ombohováita popeteĩ ndive.",
+      "secrets": "Tete tytýi kañymbyre",
+      "secrets1": "Ysyry ryepy oñepyrũ rire ombohovái, eñeha’ã peteĩ mba’e pyahu tete ritmo ndive. Ko’ã jejuhu oñe’ẽ ta’ãngarã, jere, pu jeporavo ha ñembojeheregua rehe.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Eipe’a Ñe’ẽjoaju apoha",
+          "text": "Eikutu bloque ñe’ẽjoaju apoha ne mba’apoha rendápe. Opa bloque angu’atarara oĩva ipype oiko peteĩ rysýi, ha opa bloque ritmo ome’ẽ kora ojoykére."
+        },
+        "exportHalves": {
+          "title": "Eñongatu mokõi mbyte",
+          "text": "Ejapo mbyte peteĩha Ñe’ẽjoaju apoha-pe, upéi eikutu Eñongatu apopy ramo. Ejapo mbyte mokõiha ipaha semicorchea pya’éva ndive ha eñongatu avei. Ehenói mokõivéva apopy ñepyrũ guýgui.",
+          "why": "Mokõi mbyte ojapo porandu ha mbohovái: mbyte peteĩha omoĩ ta’ãngarã, ha mbyte mokõiha omoambue ipaha."
+        },
+        "loopGroove": {
+          "title": "Ejere ritmo",
+          "text": "Emoĩ peteĩ bloque japo jey ñepyrũ guýpe ha emoĩ mokõivéva bloque ejapo ipype. Eñeha’ã embopu jey opaite ritmo 2 térã 4 jey.",
+          "why": "Ritmo ñandu hasyve’ỹ ou jey jave."
+        },
+        "swapBodySounds": {
+          "title": "Emoambue tete pu",
+          "text": "Eipe’a angu’atarara menú peteĩ bloque angu’atarara oĩvape ne apopy ñongatupyre ryepýpe ha eiporavo ambue pu, campana térã popeteĩcha.",
+          "why": "Aravo peteĩchagua opyta, ha katu ritmo sa’y oñemoambue."
+        },
+        "remixGroove": {
+          "title": "Ejapo ne ritmo tee",
+          "text": "Ne ritmo mokõi vore iporã rire, eñongatu ambue apopy Ñe’ẽjoaju apoha-gui, térã ehenói peteĩ ne apopy peteĩ jey ñepyrũ guýpe.",
+          "why": "Embotuichave ta’ãngarã ysyry ryepy ojeruréva ritmo rasa."
+        }
+      },
+      "notYet": {
+        "title": "Tete Tytýi Ysyry Ryepy oha’arõ",
+        "text": "Choon ohendu mbovymi ñembota, ha katu ysyry ryepy oikotevẽ mokõi apopy Ñe’ẽjoaju apoha-gui oñehenóiva ñepyrũ guýgui, peteĩ bloque japo jey ryepýpe. Eñongatu mokõivéva mbyte, ehenói mokõivéva apopy jere ryepýpe, upéi ehecha jey."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #4",
+        "2": "Capitán kuatiaryru rogue #4",
+        "3": "Mba’erepy techa: Mba’erepy rokẽ ohendu mokõi tete tytýi mbohovái peteĩ jere ryepýpe."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Tete Tytýi Apoha",
+          "message": "Ysyry ryepy ombohovái popeteĩ ndive mokõi vore. Lyra ohai tete ritmo Captain Cadence kuatiaryrúpe."
+        },
+        "twoPartMapper": {
+          "label": "Mokõi Vore Mapa Apoha",
+          "message": "Jejuhu kañymbyre: Mokõi Vore Mapa Apoha. Ne mbyte peteĩha ha mokõiha ojombohovái hesakã porãme."
+        },
+        "loopLeader": {
+          "label": "Jere Sãmbyhyha",
+          "message": "Jejuhu kañymbyre: Jere Sãmbyhyha. Tete tytýi ojere opavave oñandu peve ritmo."
+        },
+        "bodySoundDesigner": {
+          "label": "Tete Pu Apoha",
+          "message": "Jejuhu kañymbyre: Tete Pu Apoha. Ritmo peteĩchagua oñe’ẽ pu sa’y pyahúpe."
+        },
+        "coveRemixer": {
+          "label": "Ysyry Ryepy Mbojeheregua",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Ne tete tytýi temiandu pyahu ombojeroky ysyry ryepy ambue háicha."
+        }
+      }
+    },
+    "5": {
+      "title": "Pe Ta’ãnga Angu’atarara Arrecife",
+      "journalTitle": "Ta’ãnga Angu’atarara Arrecife",
+      "doneTitle": "Ta’ãnga Angu’atarara Arrecife opáma",
+      "learned": {
+        "1": "Jere 360 grado",
+        "2": "Polígono",
+        "3": "Geometría ha ritmo"
+      },
+      "story1": "Tete Tytýi Ysyry Ryepy ombohovái rire, Captain Cadence mapa oñepo’i mbohapy ta’ãnga omimbívape. Choon ohendu opa ta’ãnga ritmocha: peteĩ círculo henyhẽva oñemboja’óva tytýi peteĩchaguápe.",
+      "story2": "\"Peteĩ jere henyhẽva ha’e 360 grado,\" he’i Choon. \"Emboja’o jere hembe’ýpe, ha karumbe ohaíta peteĩ ta’ãnga ritmo.\"",
+      "mission": "Ta’ãnga ritmo",
+      "mission1": "Umi bloque japo jey, tenonde gotyo ha akatúa oĩva ijeheguíva oĩ va’erã bloque ñepyrũ oĩmavape mba’apoha rendápe guýpe. Ejapo raẽ cuadrado, upéi eguenohẽ mokõi bloque ñepyrũ paletagui ha ejapo ambue mokõi ta’ãnga ijykére.",
+      "mission2": "Opa jere ha’e peteĩ círculo henyhẽva oñemboja’óva hembe’y apytépe: 360 oñemboja’óvo 3-pe ha’e 120, 4-pe ha’e 90, 5-pe ha’e 72. Ejeréramo asu gotyo, ohai ta’ãnga peteĩchagua ambue gotyo, ha upéva oñeipapa avei.",
+      "secrets": "Ta’ãnga tytýi kañymbyre",
+      "secrets1": "Mbohapy ta’ãnga osẽ rire, eñeha’ã peteĩ geometría mba’e pyahu. Peteĩteĩ omokañy peteĩ techaukaha.",
+      "help": {
+        "divideCircle": {
+          "title": "Emboja’o círculo",
+          "text": "Ehai rangue ángulo bloque akatúa-pe, emoĩ ipype peteĩ bloque ÷, 360 asu gotyo ha hembe’y papapy akatúa gotyo. Bloque ojapo ndéve cuenta. Iporã oimeraẽ ta’ãnga g̃uarã, ha papapy remoambuéva añoite ha’e hembe’y papapy.",
+          "why": "Emboja’ovo peteĩ círculo henyhẽva hembe’y peteĩchagua apytépe ha’e peteĩchagua emboja’óvo peteĩ tytýi henyhẽva nota peteĩchagua apytépe."
+        },
+        "useBox": {
+          "title": "Eñongatu hembe’y mba’eryrúpe",
+          "text": "Emoĩ peteĩ bloque emoĩ japo jey ári, eme’ẽ mba’eryrúpe téra reipotaháicha, ha emoĩ ipype hembe’y papapy. Upéi emoĩ peteĩ bloque mba’eryru japo jey papapýpe, ha ambue bloque ÷ akatúa gotyo, 360 guýpe. Ko’ág̃a peteĩ papapy añoite oipota opaite ta’ãnga.",
+          "why": "Mba’eryru ha’e mba’éichapa peteĩ purahéi apoha ohai peteĩ vore peteĩ jey ha oiporu heta hendápe, ha peteĩ ñemoambue omoambue opa kópia."
+        },
+        "colorShape": {
+          "title": "Embosa’y opa ta’ãnga",
+          "text": "Emoĩ peteĩ bloque emoĩ sa’y térã emoĩ sa’y ypy peteĩ ta’ãnga bloque aty ári, oñepyrũ mboyve ohai, ha eme’ẽ opa ta’ãngape isa’y tee."
+        },
+        "extraPolygon": {
+          "title": "Ehai ta’ãnga poteĩha",
+          "text": "Ekopia peteĩ bloque ñepyrũ aty ha emoambue japo jey papapy ha jere oñondive. Poteĩ hembe’y ojere 60, poapy 45, ha pokõi g̃uarã ikatu emboapu’a 360 ÷ 7 ha eguejy 51-pe: hi’aguĩ ha’e iporã. Hembe’y hetavévo, ta’ãnga hi’aguĩve círculo-gui.",
+          "why": "Emboja’óvo peteĩ mba’e henyhẽva hetave ha hetave vore peteĩchaguápe ha’e avei mba’éichapa nota repy omba’apo, nota henyhẽva guive."
+        }
+      },
+      "notYet": {
+        "title": "Ta’ãnga Arrecife ndohesakãi gueteri",
+        "text": "Choon ohecha arrecife vore, ha katu oikotevẽ mbohapyvéva ta’ãnga: japo jey 3 akatúa 120 ndive, japo jey 4 akatúa 90 ndive, ha japo jey 5 akatúa 72 ndive, peteĩteĩ peteĩ tenonde gotyo ndive japo jey ryepýpe. Ejapo chupekuéra bloque ñepyrũ guýpe, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #5",
+        "2": "Capitán kuatiaryru rogue #5",
+        "3": "Mba’erepy techa: Joajurei Korasõ ohendu círculo oñemboja’óva ta’ãnga tytýi peteĩchaguápe."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Ta’ãnga Arrecife Apoha",
+          "message": "Arrecife ohesape triángulo, cuadrado ha pentágono ritmo ndive. Lyra oñongatu ta’ãnga techa Captain Cadence kuatiaryrúpe."
+        },
+        "circleDivider": {
+          "label": "Círculo Mboja’oha",
+          "message": "Jejuhu kañymbyre: Círculo Mboja’oha. Remboja’o 360 grado peteĩ nota henyhẽva oñemboja’óvaicha tytýipe."
+        },
+        "boxGeometer": {
+          "label": "Mba’eryru Geometría Apoha",
+          "message": "Jejuhu kañymbyre: Mba’eryru Geometría Apoha. Peteĩ papapy ñongatupyre ko’ág̃a omboguata ta’ãnga japo jey ha jere."
+        },
+        "reefColorist": {
+          "label": "Arrecife Mbosa’yha",
+          "message": "Jejuhu kañymbyre: Arrecife Mbosa’yha. Geometría arrecife omimbi sa’y pyahúpe."
+        },
+        "polygonExplorer": {
+          "label": "Polígono Jeheka’ára",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Rehai peteĩ ta’ãnga pyahu Captain Cadence omarka’ỹva’ekue arrecifépe."
+        }
+      }
+    },
+    "6": {
+      "title": "Pe Polirritmo Laguna Ojeréva",
+      "journalTitle": "Polirritmo Laguna Ojeréva",
+      "doneTitle": "Polirritmo Laguna opáma",
+      "learned": {
+        "1": "Polirritmo",
+        "2": "Dosillo ha tresillo",
+        "3": "Ta’ãnga omýiva pu ndive"
+      },
+      "story1": "Ta’ãnga Angu’atarara Arrecife rasa rire, Lyra ojuhu peteĩ laguna mokõi yvu’i ojerokyha oñondive. Peteĩ yvu’i ombota 2-pe. Ambue ombota 3-pe. Choon he’i mbeguemi: \"Upéva ha’e polirritmo: mokõi ritmo oguatáva oñondive, ojotopa ha oñemomombyrýva.\"",
+      "story2": "Captain Cadence rogue he’i: \"Tytýi oguata jave iñambuéháicha, eheja peteĩ avatar ohechauka mýi, nde resa ohendu hag̃ua avei ritmo.\"",
+      "mission": "Laguna rembiapo",
+      "mission1": "Mokõi bloque ritmo apoha oĩva mba’apoha rendápe ombotáma 2-pe ha 3-pe, upévare eheja chupekuéra upéicha. Ambue mba’e oĩ ijeheguíva ha eñemoĩ va’erã oñondive.",
+      "item1": "Emoĩ bloque avatar bloque ñepyrũ guýpe, oĩ hag̃ua peteĩ karumbe ñehechaukahápe reme’ẽ hag̃ua.",
+      "item2": "Emoĩ opa notape ejapo hapykuéri, upe ñepyrũ aty ryepýpe avei. Mokõivéva bloque oĩ va’erã upe atýpe, ndaupéiramo mba’eve nomba’apomo’ãi.",
+      "item3": "Eguenohẽ peteĩ bloque apopy Apopy paletagui, eheja héra apopy, ha emoĩ ipype peteĩ mba’e omongu’éva karumbe. Umi bloque akatúa ha ÷ oĩva ijeheguíva oĩ upéva g̃uarãite.",
+      "mission2": "Eikutu Embopu ha ehendu mba’e jave yvu’i 2 tytýi ha yvu’i 3 tytýi ojotopa jey.",
+      "secrets": "Yvu’i mba’e kañymbyre",
+      "secrets1": "Laguna oguereko techa hetave umi jeheka’ára ohechaukávape ritmo ambue háicha.",
+      "help": {
+        "turnMotion": {
+          "title": "Ejere opa notape",
+          "text": "Emoĩ peteĩ bloque jere ne apopy ryepýpe ha eme’ẽ ichupe oimeraẽ ángulo. 360 ÷ 4 ojere karumbe peteĩ jere henyhẽva irundy notape, ha ángulo michĩvéva katu ohai peteĩ espiral mbegue.",
+          "why": "Jere oñembotývo upe aravo peteĩchaguápe ritmo oñepyrũ jey jave, ikatu rehecha ta’ãngarã pukukue reipapa rangue."
+        },
+        "noteMotion": {
+          "title": "Nota pukukue tomboguata",
+          "text": "Emoĩ peteĩ bloque nota repy ne bloque jere papapýpe, nota mbyky ojapo hag̃ua jere michĩ ha nota ipuku jere tuicha. Nota repy ha nota opúva mokõivéva oiko.",
+          "why": "Nota pukukue ha’e ritmo vore hasyve’ỹva oñehendu hag̃ua ha hasyvéva oñehecha hag̃ua, upévare iporã ehai peteĩ jey."
+        },
+        "pitchVoice": {
+          "title": "Eme’ẽ yvu’ípe peteĩ ñe’ẽ",
+          "text": "Peteĩ ritmo apoha ryepýpe, emoĩ peteĩ bloque pu oĩháme emoĩ angu’atarara, térã eiporu peteĩ bloque emoĩ tembiporu. Eheja ambue yvu’i angu’atarara ndive, rehendu hag̃ua gueteri mokõi ritmo ojoavýva.",
+          "why": "Polirritmo hasyve’ỹ ojeheja hag̃ua mokõi vore oguereko jave ñe’ẽ iñambuéva, upévare angu’atarara jere ombojehe’a angu’atarara yvate ha yvy."
+        },
+        "extraRipple": {
+          "title": "Embojoapy yvu’i mbohapyha",
+          "text": "Ekopia peteĩ bloque ritmo apoha ha emoambue iritmo oimeraẽ mba’épe ndaha’éiva 2 térã 3. Irundy, po, pokõi: peteĩteĩ ojotopa ambue mokõi ndive aravo iñambuévape.",
+          "why": "Ritmo ojotopa jey aravo puku rire ha’e mba’éichapa peteĩ ritmo ikatu oñeñandu hekopete ha ñemondýicha avei."
+        }
+      },
+      "notYet": {
+        "title": "Laguna okirirĩ gueteri",
+        "text": "Choon ohendu yvu’i 2 tytýi ha 3 tytýi, ha katu mba’eve nomýi gueteri. Bloque avatar ha bloque opa notape ejapo mokõivéva oñemoĩ va’erã bloque ñepyrũ guýpe, ani ijeheguíva. Embojoaju chupekuéra, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #6",
+        "2": "Capitán kuatiaryru rogue #6",
+        "3": "Mba’erepy techa: Joajurei Korasõ osẽ tytýi iñambuéva oguata jave oñondive, ikañy’ỹre hape tee."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Laguna Sãmbyhyha",
+          "message": "Yvu’i dosillo ha tresillo oñepyrũ ojere oñondive. Lyra omoĩ laguna ritmo omýiva Captain Cadence kuatiaryrúpe."
+        },
+        "extraRippleMaker": {
+          "label": "Yvu’i Pyahu Apoha",
+          "message": "Jejuhu kañymbyre: Yvu’i Pyahu Apoha. Rembojoapy peteĩ ritmo yvu’i laguna ta’ãngarã 2 ha 3 ári."
+        },
+        "avatarSpark": {
+          "label": "Avatar Rendy",
+          "message": "Jejuhu kañymbyre: Avatar Rendy. Laguna oguerekóma peteĩ ñembosaraiha."
+        },
+        "noteMotionMapper": {
+          "label": "Nota Mýi Mapa Apoha",
+          "message": "Jejuhu kañymbyre: Nota Mýi Mapa Apoha. Ne ta’ãnga omýiva ohendu nota repy, Captain Cadence he’iháicha."
+        },
+        "singingRipple": {
+          "label": "Yvu’i Opurahéiva",
+          "message": "Jejuhu kañymbyre: Yvu’i Opurahéiva. Rembojoapy peteĩ ñe’ẽ pu reheguáva ritmo omýivape."
+        },
+        "spinChoreographer": {
+          "label": "Jere Jeroky Apoha",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Ne avatar ojere ritmo ndive ha ohechauka laguna yvu’i oñemomombyry ha ou jey."
+        }
+      }
+    },
+    "7": {
+      "title": "Pe Sãmbyhyha Marandu Jere",
+      "journalTitle": "Sãmbyhyha Marandu Jere",
+      "doneTitle": "Marandu Jere opáma",
+      "learned": {
+        "1": "Emomarandu ha ehendu",
+        "2": "Tembiaporã réra ojejapóva + ndive",
+        "3": "Papapy mod ndive"
+      },
+      "story1": "Laguna ojeréva ogueraha Lyra ha Choon Marandu Ysyry Ryepýpe. Pakõi karumbe michĩ angu’atarara reheguáva oguapy peteĩ jere tuichápe iangu’atarara ndive, ha ni peteĩ ndojapói pu. \"Ndoñandúi tytýi,\" he’i Choon. \"Opa karumbe oha’arõ ohendu héra tee.\"",
+      "story2": "Mbytépe oñemoĩ Mr. Turtle, sãmbyhyha. Captain Cadence rogue he’i: \"Peteĩ ohenóiva, heta ohendúva. Emondo peteĩ téra yvytúpe, ha karumbe upe téra jára añoite ombohováita.\"",
+      "tricks": "Mokõi mba’e jere g̃uarã",
+      "tricks1": "Embojoapy ñe’ẽ. Bloque + ombojoapy papapy, ha katu ikatu avei ombojoaju ñe’ẽ: \"event\" + 5 oiko event5.",
+      "tricks2": "Papapy jere ramo. Bloque mod oipapa ha upéi oñepyrũ jey. Mod 12 ome’ẽ 0, 1, 2 … 11 añoite, ha upéi ojevy 0-pe. Oiko oñeipapaháicha tytýi peteĩ compás-pe, ha katu jere oñepyrũ 0-gui 1 rangue.",
+      "mission": "Jere rembiapo",
+      "mission1": "Mokõi apopy oĩva mba’apoha rendápe ha’éma umi karumbe angu’atarara reheguáva mba’e, ha umi bloque ijeheguíva oĩva ijykére ha’e ne mba’e’i. Ne rembiapo ha’e emombáy sãmbyhyha.",
+      "item1": "Emoĩ bloque tapiã guarã Mr. Turtle bloque ñepyrũ guýpe, upéi emoĩ bloque arco ipype, sãmbyhyha oguata hag̃ua tapiã jere jerére.",
+      "item2": "Embojoapy peteĩ emomarandu héra ojejapóva bloque + ndive, ohenói hag̃ua event0, event1, event2 ha upéi.",
+      "item3": "Eiporu bloque mod, papapy ojevy hag̃ua 0-pe 11 rire ha sãmbyhyha ndopamo’ãi karumbe ohenói hag̃ua.",
+      "item4": "Eñongatu apopy karumbe ñembosako’i, oiporúva ojehu jave … ejapo ha emoĩ xy, opa karumbe angu’atarara reheguáva opo hag̃ua jérepe ohendu vove héra.",
+      "mission2": "Eikutu Embopu, upéi eikutu peteĩ karumbe angu’atarara reheguávape emoambue hag̃ua pu ombohováiva.",
+      "think": "Epensa",
+      "think1": "Mba’épa he’ise emomarandu computadora okápe? Máva piko ohendu?",
+      "think2": "Mba’éichapa Mr. Turtle ojogua peteĩ sãmbyhyha oipapáva 1, 2, 3 peteĩ angu’atarara ombopúva jere jerére?",
+      "think3": "Mba’érepa mod 12 araka’eve ndog̃uahẽi 12-pe?",
+      "think4": "Mba’épa oikóta mokõi karumbe ohendúramo téra peteĩchagua?",
+      "secrets": "Marandu kañymbyre",
+      "secrets1": "Jere ojere rire, eñeha’ã peteĩ mba’e pyahu. Peteĩteĩ omokañy peteĩ techaukaha.",
+      "help": {
+        "addTurtles": {
+          "title": "Embojoapy karumbe",
+          "text": "Embojoapy peteĩ bloque ñepyrũ ha eme’ẽ ichupe peteĩ papapy héra ramo, upéi ehenói apopy karumbe ñembosako’i ohendu hag̃ua upe téra. Ejapo jey karumbe reipotaháicha. Mokõi térã mbohapy oĩma ehendu hag̃ua tytýi oguata, ha pakõi ojapo jere henyhẽva.",
+          "why": "Peteĩ angu’atarara jere ha’e heta ombopúva, peteĩteĩ oguereko peteĩ vore, ndaha’éi peteĩ ombopúva oguerekóva opavave."
+        },
+        "ringDrum": {
+          "title": "Eme’ẽ karumbépe iangu’atarara",
+          "text": "Eipe’a apopy karumbe ñembosako’i ha emoĩ peteĩ bloque angu’atarara bloque ojehu jave … ejapo ykére, karumbe ojapo hag̃ua pu oñehenóivo héra. Eme’ẽ opa karumbépe angu’atarara iñambuéva ha jere oiko peteĩ batería henyhẽva.",
+          "why": "Angu’atarara iñambuéva jere jerére omoambue ñembota rysýi peteĩ ritmo ikatúvape rehapykueho."
+        },
+        "toggleTrick": {
+          "title": "Emoambue mokõi angu’atarara apytépe",
+          "text": "Apopy change ryepýpe, emoĩ peteĩ mba’eryru peteĩ cuenta ikatúva og̃uahẽ 0 térã 1-pe añoite: 1 − mba’eryru, térã mba’eryru + 1 mod 2. Mokõivévape papapy oñemoambue opa jey ojeikutúvo karumbe, ha oiporavo mokõi angu’atarara apytégui mávapa ombohováita.",
+          "why": "Ombopu jey jey mokõi pu peteĩ ombopúva ndive ha’e mba’éichapa peteĩ angu’atarara ombopúva ogueraha backbeat oikotevẽ’ỹre ambue mokõi po."
+        },
+        "readBox": {
+          "title": "Emoñe’ẽ mba’eryru oguerekóva",
+          "text": "Emoĩ peteĩ bloque mba’eryru oimeraẽ papapy oikehápe, ha programa omoñe’ẽ oñeñongatuva’ekue upépe peteĩ repy ojeikuaa’ypýva rangue. Angu’atarara, jere, karumbe upeigua oñehenóitava: oimeraẽva ikatu osẽ peteĩ mba’eryrúgui.",
+          "why": "Peteĩ sãmbyhyha oñongatu papapy iñakãme ha opa aty omoñe’ẽ; mba’eryru ha’e upe papapy oñemoiruva’ekue ojehaipyre."
+        },
+        "turtleDance": {
+          "title": "Ejerokyka karumbe",
+          "text": "Embojoapy peteĩ bloque jere apopy karumbe ñembosako’i ryepýpe, opa karumbe ojeroky’i hag̃ua oñehenóivo héra. Oimeraẽ ángulo oiko, ha 30 grado ha’e peteĩ ñeha’ã peteĩha hasyve’ỹva.",
+          "why": "Ombopúva oñemongu’e tytýi rehe ombopu mboyve, ha péicha peteĩ aty opyta oñondive oipapa’ỹre hatã."
+        }
+      },
+      "notYet": {
+        "title": "Jere okirirĩ gueteri",
+        "text": "Choon ohecha karumbe, ha katu avave nohenóii chupekuéra. Sãmbyhyha oikotevẽ peteĩ arco peteĩ jere ryepýpe, peteĩ emomarandu héra ojejapóva bloque + ndive, ha peteĩ bloque mod papapy ojevy hag̃ua 0-pe. Eñongatu apopy karumbe ñembosako’i ibloque ojehu jave … ejapo ha emoĩ xy ndive."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #7",
+        "2": "Capitán kuatiaryru rogue #7",
+        "3": "Mba’erepy techa: Rokẽ paha ojepe’a peteĩ ñe’ẽ ohenóihápe ha heta ombohovái, peteĩteĩ ijerápe."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Jere Sãmbyhyha",
+          "message": "Mr. Turtle ohenói peteĩ téra, peteĩ karumbe angu’atarara reheguáva ombohovái, ha jere oñepyrũ ojere. Lyra ohai marandu jere Captain Cadence kuatiaryrúpe."
+        },
+        "toggleTrickster": {
+          "label": "Ñemoambue Arandu",
+          "message": "Jejuhu kañymbyre: Ñemoambue Arandu. Peteĩ cuenta michĩ ko’ág̃a omoambue peteĩ angu’atarara mokõi pu apytépe."
+        },
+        "ringDrummer": {
+          "label": "Jere Angu’atarara Mbopuha",
+          "message": "Jejuhu kañymbyre: Jere Angu’atarara Mbopuha. Marandu Ysyry Ryepy ohendu ipahápe tytýi oha’arõva’ekue."
+        },
+        "turtleRingmaker": {
+          "label": "Karumbe Jere Apoha",
+          "message": "Jejuhu kañymbyre: Karumbe Jere Apoha. Ne jere oguereko karumbe hetaite ohasa hag̃ua tytýi opa jere jerére."
+        },
+        "boxReader": {
+          "label": "Mba’eryru Moñe’ẽha",
+          "message": "Jejuhu kañymbyre: Mba’eryru Moñe’ẽha. Sãmbyhyha ikatu omañá mba’eryru ryepýpe ha oikuaa mba’e angu’atararápa ohenóita."
+        },
+        "ringDancer": {
+          "label": "Jere Jerokyha",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Karumbe angu’atarara reheguáva ndombopúi añoite ko’ág̃a, ojeroky avei oñehenóivo héra."
+        }
+      }
+    },
+    "8": {
+      "title": "Pe Mbyja Rendy Ára Purahéi",
+      "journalTitle": "Mbyja Rendy Ára Purahéi",
+      "doneTitle": "Mbyja rendy ára opáma",
+      "learned": {
+        "1": "Pu aravo rehe",
+        "2": "Ñe’ẽjoaju apoha melodía",
+        "3": "Purahéi ta’ãngarã A1 A2 B B A1 A2"
+      },
+      "story1": "Marandu jere henói paha oipe’a rokẽ oĩva yvy ape yvatetehápe. Upe rasa Lyra ha Choon ojupi Mbyja Rendy Yvytýpe, Melodía Guasu ojepurahéiha peteĩha jey. Ára yvate pytũ. \"Mbyjakuéra okirirĩ purahéi okañývo,\" he’i Choon. \"Epurahéi jey chupekuéra ha omimbíta.\"",
+      "story2": "Opa mbyja oĩ ijyvatekuépe. Mbyja ijyvy’ỹva ára ha’e nota ijyvýva, ha mbyja yvate ára ha’e nota yvatéva. Emoñe’ẽ asu guive akatúa peve ha’e emoñe’ẽ tenonde gotyo aravo rehe. Upéva ha’e pu aravo rehe, ha mbyjakuéra ohai mbyja purahéi ñe’ẽjoaju peteĩha.",
+      "song": "Mbyja purahéi",
+      "song1": "Epurahéi peteĩ jey ejapo mboyve, nde apysa oikuaa hag̃ua moõpa oho. Twinkle Twinkle oguereko mbohapy ñe’ẽjoaju:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Opa pu oiporu octava 4, ha Ñe’ẽjoaju apoha ritmo oĩ porãma: poteĩ nota mbyky ha peteĩ ipuku, pokõi mbyja peteĩ ñe’ẽjoaju g̃uarã.",
+      "mission": "Yvyty rembiapo",
+      "mission1": "Ñe’ẽjoaju apoha oĩma ñembosako’ipyre do, re, mi, fa, sol ha la ndive. Remoĩ va’erã mbyja añoite.",
+      "item1": "Eikutu bloque ñe’ẽjoaju apoha eipe’a hag̃ua kora, upéi eikutu kora ejapo hag̃ua ñe’ẽjoaju A1.",
+      "item2": "Eikutu Eñongatu apopy ramo emoambue hag̃ua upe ñe’ẽjoaju apopýpe, upéi ejapo ha eñongatu A2 ha B upéicha avei.",
+      "item3": "Ehenói ne mbohapy apopy ñongatupyre bloque ejapo ndive ñepyrũ guýpe, purahéi rekópe: A1 A2 B B A1 A2.",
+      "item4": "Eikutu Embopu. Oñehendúramo mbyja purahéicha, ára ohesape.",
+      "mission2": "Choon mba’e’i nemandu’a hag̃ua tysýire: ha’e peteĩ sándwich. Mokõi ñe’ẽjoaju A ha’e mbujape okapegua, ha B ha’e mbytepegua.",
+      "think": "Epensa",
+      "think1": "Mba’e vore purahéipa ojupi, ha mba’e vorépa oguejy jey?",
+      "think2": "Mba’érepa ñe’ẽjoaju B ojepurahéi mokõi jey mbytépe?",
+      "think3": "Peteĩ mbyja ojupíramo peteĩ rysýi yvatevépe, purahéi oñehendúta piko yvatevé térã ijyvyve upépe?",
+      "secrets": "Mbyja rendy kañymbyre",
+      "secrets1": "Ára ohesape rire, eñeha’ã peteĩ temiandu pyahu. Peteĩteĩ omokañy peteĩ techaukaha.",
+      "help": {
+        "renameChunks": {
+          "title": "Emoĩ téra ne mbohapy ñe’ẽjoajúpe",
+          "text": "Ñe’ẽjoaju apoha omoĩ téra ne ñe’ẽjoaju ñongatupyrépe action, action1 ha action2. Eikutu peteĩ téra ha ehai reipotáva ári, ha emoambue bloque ejapo ojogua hag̃ua. A1, A2 ha B ombohesakã purahéi ta’ãngarã, ha katu Twinkle ha Sparkle iporã avei.",
+          "why": "Purahéi mbo’ehára omoĩ téra vore rehe letra ndive upéva rehe: letra ohechauka ta’ãngarã peteĩ ma’ẽme."
+        },
+        "changeOctave": {
+          "title": "Emondo peteĩ mbyja yvatevépe",
+          "text": "Opa bloque pu oguereko téra ha octava, ha ko purahéi oiporu 4 ñepyrũ guive opa peve. Emoambue peteĩva ambue papapýpe: 5 omondo upe nota yvate gotyo, 3 omondo yvy gotyo. Eñeha’ã peteĩ ñe’ẽjoaju nota pahápe ha ehendu moõpa og̃uahẽ ñe’ẽjoaju.",
+          "why": "Nota réra peteĩchagua ambue octavape ha’e mbyja peteĩchagua ojehecháva mombyryvégui: yvatevé, ha katu upe nota gueteri."
+        },
+        "useTranspose": {
+          "title": "Emongu’e opaite purahéi",
+          "text": "Emoĩ bloque ejapo oĩva ñepyrũ guýpe peteĩ bloque emoambue semitono ryepýpe. Opa nota oñemongu’e umi semitono papapy, ha purahéi oñongatu ita’ãngarã."
+        },
+        "starDance": {
+          "title": "Ehai opurahéi aja",
+          "text": "Emoĩ peteĩ bloque jere peteĩ ne ñe’ẽjoaju apopy ryepýpe karumbe oñemongu’e hag̃ua opa ñe’ẽjoajúpe, upéi embojoapy peteĩ bloque tenonde gotyo iguýpe. Oimeraẽ ángulo ohai mba’e, ha opa ñe’ẽjoaju oheja ita’ãnga tee ñehechaukahápe.",
+          "why": "Rehechávo ñe’ẽjoaju ojehaipyre ojoykére ohechauka A1 ha A2 ha’eha ta’ãnga peteĩchagua oñepyrũva nota iñambuévagui."
+        },
+        "harmonize": {
+          "title": "Embojoapy mokõiha ñe’ẽ",
+          "text": "Embojoapy mokõiha bloque ñepyrũ ha ehenói upe ñe’ẽjoaju apopy peteĩchagua iguýpe, mokõi karumbe opurahéi hag̃ua oñondive reikutúvo Embopu. Emoĩ peteĩ bloque emoambue semitono mokõiha aty jerére ha ñe’ẽnguéra oñemomombyry joajurei gotyo.",
+          "why": "Mokõi ñe’ẽ opurahéiva peteĩ purahéi peteĩ mombyrykue peteĩchaguápe ha’e joajurei itujavéva oĩva."
+        }
+      },
+      "notYet": {
+        "title": "Mbyjakuéra omimbi’ỹ gueteri",
+        "text": "Choon ohendu mbyja purahéi vore. Eñongatu mbohapyvéva ñe’ẽjoaju Ñe’ẽjoaju apoha-gui apopy ramo: do do sol sol la la sol, upéi fa fa mi mi re re do, upéi sol sol fa fa mi mi re. Ehenói chupekuéra ñepyrũ guýpe A1 A2 B B A1 A2 ramo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #8",
+        "2": "Capitán kuatiaryru rogue #8",
+        "3": "Mba’erepy ojejuhúma: Melodía Guasu oĩmba jey, ha opa ypa’ũ remombáyva’ekue opurahéi jey."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Mbyja Purahéi Ñangarekoha",
+          "message": "Mbyja ha mbyja yvyty ohesape, ha Melodía Guasu ou jey. Lyra ohai Captain Cadence kuatiaryru rogue paha."
+        },
+        "sandwichNamer": {
+          "label": "Sándwich Téra Moĩha",
+          "message": "Jejuhu kañymbyre: Sándwich Téra Moĩha. Ne ñe’ẽjoaju oguereko téra reiporavova’ekue, ha ta’ãngarã ojelee peteĩ receta-icha."
+        },
+        "highStar": {
+          "label": "Mbyja Yvate",
+          "message": "Jejuhu kañymbyre: Mbyja Yvate. Peteĩ nota ko’ág̃a omimbi ambue octavagui."
+        },
+        "starVariation": {
+          "label": "Mbyja Ñemoambue",
+          "message": "Jejuhu kañymbyre: Mbyja Ñemoambue. Remongu’e opaite purahéi peteĩ tenda pyahúpe, Mozart ojapova’ekueháicha ko purahéi tee ndive."
+        },
+        "starDancer": {
+          "label": "Mbyja Jerokyha",
+          "message": "Jejuhu kañymbyre: Mbyja Jerokyha. Karumbe ojere melodía ndive ha ohai ára opurahéi aja."
+        },
+        "secondVoice": {
+          "label": "Mokõiha Ñe’ẽ",
+          "message": "Ojejuhu Mba’erepy Kañymbyre Pirapire. Mokõiha bloque ñepyrũ oike, ha mbyja purahéi oguereko joajurei."
+        }
+      }
+    },
+    "9": {
+      "title": "Pe Tytýi Tesapeha",
+      "journalTitle": "Tytýi Tesapeha",
+      "doneTitle": "Tesape otytýi jey",
+      "learned": {
+        "1": "Tytýi",
+        "2": "Tytýi ñepapa",
+        "3": "Ta’ãha"
+      },
+      "story1": "Yvyty rasa rire yguasu oiko pytũ. Upépe oĩ peteĩ tesapeha ijyvate, itesape guasu nomýiri, pe ñangarekoha oipapava’ekue ijere oho mombyryma rupi. \"Opa ypa’ũ omoĩ ikuarahy ára upe tesape rehe,\" he’i Choon. \"Eme’ẽ ichupe peteĩ korasõ tytýi ha opáyta.\"",
+      "story2": "Lyra omoĩ ipo ipyti’áre ha oñandu ikorasõ tytýi: peteĩ, mokõi, peteĩ, mokõi. \"Upéva oikotevẽ tesape,\" he’i. \"Peteĩ tytýi ndoikuevéiva araka’eve.\"",
+      "mission": "Tik ha tok",
+      "mission1": "Peteĩ bloque tapiã guarã ojere ne mba’apoha rendápe ha oguereko ipype peteĩ nota angu’atarara ndive. Embojoapy mokõiha nota angu’atarara ndive ipype ha eme’ẽ ichupe ambue angu’atarara, tesape ojapo hag̃ua tik ha tok, ojerepeti rangue. Eikutu Embopu, upéi ehecha tesapeha.",
+      "secrets": "Engranaje kañymbyre",
+      "secrets1": "Tesape ojere rire, eñeha’ã peteĩ engranaje pyahu. Peteĩteĩ omokañy peteĩ techaukaha.",
+      "help": {
+        "swingPendulum": {
+          "title": "Emyaky’o péndulo",
+          "text": "Emoĩ peteĩ bloque emoĩ rumbo opa notape jere ryepýpe: peteĩ omañáva michĩmi asu gotyo, ambue michĩmi akatúa gotyo. Karumbe oñemyaky’o peteĩ metrónomo jyva’icha."
+        },
+        "changeTempo": {
+          "title": "Emoambue tempo",
+          "text": "Emoĩ peteĩ bloque tempo guasu bloque tapiã guarã ári ha emoambue tytýi minuto peteĩme. Papapy tuichavévape tesape odipara, michĩvévape opytu’u."
+        },
+        "setMeter": {
+          "title": "Emoĩ ta’ãha",
+          "text": "Emoĩ peteĩ bloque emoĩ ta’ãha bloque tapiã guarã ári, ko’ãicha 4 tytýi 1/4 rehegua. Ko’ág̃a programa oipapa tytýi compás-pe."
+        },
+        "colorBeat": {
+          "title": "Embosa’y opa tytýi",
+          "text": "Peteĩ bloque emoĩ ta’ãha oipapa rire, bloque tytýi papapy ome’ẽ tytýi reiméva. Emoĩ tytýi papapy emoĩ sa’y ypy-pe ha tesape omoambue isa’y opa tytýipe. Embohetaiterei raẽ sa’y ojoguaitereíramo, sa’y ypy oho 0 guive 100 peve.",
+          "why": "Rehendu ha rehecha jave tytýi oñondive, hasyve’ỹve reñandu hag̃ua mba’épa iñambue tytýi ha ritmo apytépe."
+        }
+      },
+      "notYet": {
+        "title": "Tesape oke gueteri",
+        "text": "Choon ohendu peteĩ angu’atarara ojeréva jere jerére, ha katu metrónomo oikotevẽ mokõi pu iñambuéva ojapo hag̃ua tik ha tok. Embojoapy ambue nota angu’atarara ndive bloque tapiã guarã ryepýpe ha eme’ẽ ichupe ambue angu’atarara, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #9",
+        "2": "Capitán kuatiaryru rogue #9",
+        "3": "Mba’erepy techa: Tesape oñangareko aravo rehe opa ypa’ũ g̃uarã peteĩ jave."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Tesapeha Ñangarekoha",
+          "message": "Tik, tok. Tesape guasu ojere ne tytýi ndive ha peteĩ tesape ohasa y ári."
+        },
+        "pendulumSwinger": {
+          "label": "Péndulo Myaky’oha",
+          "message": "Jejuhu kañymbyre: Péndulo Myaky’oha. Karumbe oñemyaky’o asu ha akatúa gotyo tytýi ndive, peteĩ metrónomo añeteguaicha."
+        },
+        "tempoMaster": {
+          "label": "Tempo Ruvicha",
+          "message": "Jejuhu kañymbyre: Tempo Ruvicha. Tesape ikatu odipara peteĩ korasõ oñaníváicha térã opytu’u peteĩ korasõ okéváicha."
+        },
+        "meterMarker": {
+          "label": "Ta’ãha Moĩha",
+          "message": "Jejuhu kañymbyre: Ta’ãha Moĩha. Lyra ohai mboy tytýi ha mba’éichagua, ha tesape oñepyrũ oipapa compás-pe."
+        },
+        "beatPainter": {
+          "label": "Tytýi Mbosa’yha",
+          "message": "Jejuhu kañymbyre: Tytýi Mbosa’yha. Tesape omoambue isa’y opa tytýipe, ikatu hag̃uáicha rehecha ha rehendu tytýi."
+        }
+      }
+    },
+    "10": {
+      "title": "Umi Ita Opurahéiva",
+      "journalTitle": "Ita Opurahéiva",
+      "doneTitle": "Ita ombohovái nde po",
+      "learned": {
+        "1": "Jeikutu tembiaporã",
+        "2": "Apopy",
+        "3": "Programa ñemongeta reheguáva"
+      },
+      "story1": "Ysyry rembe’y pahápe, peteĩ rysýi ita ijyvatéva oñemboja’ýpe. Lyra ombota peteĩme ha mba’eve ndoikói. \"Nombyaipái,\" he’i Choon. \"Oha’arõ hína. Peteĩ ita ko’ãichagua opurahéi añoite oñepokóivo hese, ha peteĩva he’i va’erã ichupe mba’épa opurahéita.\"",
+      "story2": "Peteĩ piano añeteguápe peteĩ tecla omboty peteĩ martillo, martillo oinupã peteĩ cuerda, ha cuerda opurahéi. Ko’ápe peteĩ jeikutu ha’e martillo, ha nota reiporavóva ha’e cuerda.",
+      "mission": "Mokõi ita, mokõi ñe’ẽ",
+      "mission1": "Peteĩ ita oikóma. Ikarumbe, héra sol, ohendu karumbe ojeikutúvo ndive, ha apopy ojoguáva ombopu sol. Ekopia bloque ñepyrũ, karumbe ojeikutúvo ha apopy ejapo hag̃ua mokõiha tecla héra tee ha inota tee ndive, eikutu Embopu, upéi eikutu ne itakuérape.",
+      "secrets": "Ñe’ẽ kañymbyre",
+      "secrets1": "Mokõi ita ombohovái rire ndéve, eñeha’ã peteĩ temiandu pyahu. Peteĩteĩ omokañy peteĩ techaukaha.",
+      "help": {
+        "nameKeys": {
+          "title": "Emoĩ téra ne teclakuérape",
+          "text": "Emoĩ peteĩ bloque emoĩ téra opa tecla bloque ñepyrũ aty ári ha eme’ẽ opa teclape héra tee, do ha re-icha."
+        },
+        "spreadKeys": {
+          "title": "Emosarambi tecla",
+          "text": "Emoĩ peteĩ bloque emoĩ xy opa tecla bloque ñepyrũ aty ári, x iñambuéva peteĩteĩ tecla g̃uarã, ita oñemoĩ hag̃ua ojoavy ýre."
+        },
+        "addDrum": {
+          "title": "Embojoapy angu’atarara",
+          "text": "Emoĩ peteĩ bloque angu’atarara peteĩ nota ryepýpe peteĩ tecla apopýpe, upe ita ombohovái hag̃ua angu’atarara ndive inota guýpe."
+        },
+        "addAvatar": {
+          "title": "Embojoapy avatar",
+          "text": "Emoĩ peteĩ bloque avatar peteĩ tecla bloque ñepyrũ aty ári ha eiporavo peteĩ ta’ãnga, opa tecla oguereko hag̃ua hova tee."
+        }
+      },
+      "notYet": {
+        "title": "Ita okirirĩ gueteri",
+        "text": "Choon ohendu peteĩ ita ombohováiva nde po, ha katu piano oikotevẽ hetave tecla peteĩgui. Ekopia bloque ejapo hag̃ua mokõiha tecla inota tee ndive, upéi eikutu Ehecha che rembiapo."
+      },
+      "rewards": {
+        "1": "Melodía pehẽngue #10",
+        "2": "Capitán kuatiaryru rogue #10",
+        "3": "Mba’erepy techa: Peteĩ ita ombohovái po opokóva hese añoite."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Ita Purahéiha",
+          "message": "Repoko ita peteĩhápe ha opurahéi, upéi mokõiha ombohovái ambue ñe’ẽme. Ysyry rembe’y oguereko jeýma piano."
+        },
+        "keyNamer": {
+          "label": "Tecla Téra Moĩha",
+          "message": "Jejuhu kañymbyre: Tecla Téra Moĩha. Opa ita oikuaáma héra, upévare Lyra ikatu ohenói oimeraẽvape."
+        },
+        "keySpacer": {
+          "label": "Tecla Mosarambiha",
+          "message": "Jejuhu kañymbyre: Tecla Mosarambiha. Ita oñemoĩ ojoavy ýre, ha nde po araka’eve ndopokomo’ãi mokõime peteĩ jave."
+        },
+        "drumKey": {
+          "label": "Angu’atarara Tecla",
+          "message": "Jejuhu kañymbyre: Angu’atarara Tecla. Peteĩ ita ombohovái angu’atarara ndive inota guýpe, ha yvyku’i oryrýi michĩmi."
+        },
+        "avatarKey": {
+          "label": "Ita Rova",
+          "message": "Jejuhu kañymbyre: Ita Rova. Opa tecla oguereko hova tee, ha ysyry rembe’y omaña jey nderehe."
+        }
+      }
+    }
+  }
+}

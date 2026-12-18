@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 2 }
   ],
   "settings": {},
   "pluginData": {},
@@ -16,7 +16,7 @@
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
     { "top": "b8", "x": 40, "y": 425 },
-    { "top": "b40", "x": 339, "y": 40 }
+    { "top": "b40", "x": 339, "y": 463 }
   ],
   "blocks": {
     "b12": { "name": "turtle.pen-up", "next": "b14" },

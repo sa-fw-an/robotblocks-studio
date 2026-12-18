@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Video hawaman hurquy",
+  "description": "Qhawana pampapa videonta MP4 archivo hina waqaychan, t’uqyaywan, Waqachiy rikuchisqan hina, waqasqanmanta aswan utqaylla ruwasqa.",
+  "label": "Qhawana pampapa videon, bloquekunamanta ruwasqa (MP4)",
+  "cannotEncode": "Kay navegadorqa mana videokunata ruwayta atinchu.",
+  "record": {
+    "label": "Kunan pacha videota grabay",
+    "stop": "Grabayta sayachiy",
+    "recording": "Grabachkan",
+    "started": "Grabayqa qallarirqanña. Tukunapaq Sayachiyta ñit’iy.",
+    "saved": "Grabayqa sayarqanña. Archivoqa waqaychasqañam.",
+    "empty": "Grabayqa ch’usaqmi, chayrayku mana ima archivopas waqaychakurqanchu.",
+    "failed": "Grabayqa manam qallarirqanchu.",
+    "fileName": "Grabasqa"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Huk videota grabay",
+      "window": "Llapan ventana, t’uqyaywan",
+      "stage": "Qhawana pampalla, t’uqyaywan"
+    }
+  }
+}

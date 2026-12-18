@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML hawaman hurquy",
+  "description": "Proyectopa waqachisqan takita MusicXML hina waqaychan, MuseScore hina programakunam partitura hina kichanku.",
+  "label": "MusicXML partitura",
+  "save-musicxml": {
+    "label": "MusicXML hina waqaychay",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Kay purichiypa kunankama waqachisqan takita MusicXML archivoman waqaychan."
+  }
+}

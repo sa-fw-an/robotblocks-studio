@@ -56,6 +56,12 @@
   transform-origin: 50% 100%;
 }
 
+/* The tray of minimized windows sits just above, on the tool layer (12): while a button shows its tip,
+   the buttons rise over that layer, so the tip isn't hidden behind a tray chip. */
+.rbs-workspace-buttons:has(.rbs-square-button:is(:hover, :focus-visible)) {
+  z-index: 13;
+}
+
 .rbs-workspace-buttons .rbs-square-button[data-tip]:last-child::after {
   inset-inline-end: 0;
   transform-origin: var(--rbs-tip-end-bottom-origin);
@@ -96,7 +102,9 @@
   padding: 0 12px;
 }
 
-.rbs-my-block-form button {
+/* The help bubble's Close is drawn like the form's buttons. */
+.rbs-my-block-form button,
+.rbs-bubble > button {
   min-height: 44px;
   padding: 0 14px;
   font-weight: var(--rbs-weight-strong);
@@ -104,7 +112,8 @@
 }
 
 @media (hover: hover) {
-  .rbs-my-block-form button:hover {
+  .rbs-my-block-form button:hover,
+  .rbs-bubble > button:hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-hover);
   }

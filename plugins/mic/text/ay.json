@@ -1,0 +1,16 @@
+{
+  "title": "Micrófono",
+  "description": "Bloquenakax micrófono tuqiw uta manqhan kunjam ch'amampis ist'asi, ukat mä sonidon tonop ist'apxi.",
+  "refused": "Micrófonox jiwt'atawa, ukatwa ch'amapasa tonopasa 0 uñacht'ayi. Navegadoran micrófono apnaqañ jaytam, uka apnaqañataki.",
+  "palettes": {
+    "mic": "Micrófono"
+  },
+  "loudness": {
+    "label": "kunka ch'ama",
+    "help": "Kunjam ch'amampis micrófonox uta manqhan jichhax ist'i, 0 ukat 100 ukakama. Navegadorax mä kutikiw micrófono mayi waqachiy ch'iqt'ki ukhaxa."
+  },
+  "pitch-heard": {
+    "label": "ist'ata tono",
+    "help": "Micrófonox jichha ist'ki uka tono, hertz (Hz) ukampi. Janiw kunsa ist'kchixa ukhax 0."
+  }
+}

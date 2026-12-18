@@ -1,98 +1,120 @@
 {
+  "title": "데이터",
+  "description": "묶음마다 하나씩 있는 값의 힙, 그리고 이름 붙은 값의 사전이에요.",
   "palettes": {
-    "heap": "더미",
+    "heap": "힙",
     "dictionary": "사전"
+  },
+  "errors": {
+    "notAHeap": "힙이 아니에요. 힙은 [1, 2, 3]처럼 대괄호 안에 든 목록이에요.",
+    "notADictionary": "사전이 아니에요. 사전은 {\"key\": 0}처럼 중괄호 안에 들어 있어요.",
+    "reservedName": "'{key}'은(는) 여기에서 이름으로 쓸 수 없어요. 다른 이름을 고르세요.",
+    "missingFile": "프로젝트에 넣은 데이터 파일을 고르세요. 이미 골랐다면 이 브라우저에 그 파일이 없는 거예요. 다시 넣어 주세요.",
+    "otherSite": "이 앱의 사이트나 서버에 있는 주소만 쓸 수 있어요. /heap.json 같은 주소를 써 보세요.",
+    "pageUnread": "이 주소에서 힙을 불러오지 못했어요. 페이지가 있고 답하는지 확인하세요.",
+    "pageUnsent": "이 주소로 힙을 보내지 못했어요. 페이지가 있고 답하는지 확인하세요."
   },
   "push": {
     "label": "넣기",
-    "slots": {
-      "value": "값"
-    }
+    "slots": { "value": "값" },
+    "help": "힙 맨 위에 값을 올려요."
   },
   "pop": {
-    "label": "빼기"
+    "label": "빼기",
+    "help": "힙 맨 위의 값을 꺼내서 돌려줘요. 빈 힙은 0을 줘요."
   },
   "index": {
-    "label": "인덱스 힙",
-    "slots": {
-      "index": "색인"
-    }
+    "label": "힙 항목",
+    "slots": { "index": "번호" },
+    "help": "힙에서 이 자리에 있는 값을 1부터 세어 돌려줘요. -1은 마지막 값이에요."
   },
   "set-entry": {
-    "slots": {
-      "index": "색인",
-      "value": "값"
-    }
+    "label": "힙 항목 설정",
+    "slots": { "index": "번호", "value": "값" },
+    "help": "힙에서 1부터 센 이 자리에 값을 넣어요."
   },
   "length": {
-    "label": "힙 길이"
+    "label": "힙 길이",
+    "help": "힙에 값이 몇 개 있는지 돌려줘요."
   },
   "is-empty": {
-    "label": "힙이 비어 있나요?"
+    "label": "힙이 비었나요?",
+    "help": "힙에 값이 하나도 없으면 예예요."
   },
   "empty": {
-    "label": "빈 힙"
+    "label": "힙 비우기",
+    "help": "힙에서 값을 모두 꺼내요."
   },
   "reverse": {
-    "label": "역방향 힙"
+    "label": "힙 뒤집기",
+    "help": "힙을 뒤집어요: 맨 위 값이 맨 아래로 가요."
   },
   "heap": {
-    "label": "더미"
+    "label": "힙",
+    "help": "힙 전체를 [1, 2, 3] 같은 텍스트로 돌려줘요."
   },
   "show-heap": {
-    "label": "힙 표시"
+    "label": "힙 보여 주기",
+    "help": "힙 전체를 [1, 2, 3]처럼 출력해요."
   },
   "save-heap": {
     "label": "힙 저장",
-    "slots": {
-      "file": "파일"
-    }
+    "slots": { "file": "파일" },
+    "help": "힙을 내 컴퓨터에 파일로 저장해요."
   },
   "set-heap": {
     "label": "힙 설정",
-    "slots": {
-      "heap": "더미"
-    }
+    "slots": { "heap": "힙" },
+    "help": "[1, 2, 3]처럼 대괄호 안의 목록으로 힙을 채워요."
+  },
+  "load-heap": {
+    "label": "힙 불러오기",
+    "slots": { "file": "파일" },
+    "help": "프로젝트에 넣은 데이터 파일에 있는 [1, 2, 3] 같은 목록으로 힙을 채워요."
+  },
+  "load-heap-from-web": {
+    "label": "웹에서 힙 불러오기",
+    "slots": { "address": "주소" },
+    "help": "이 앱의 사이트나 서버에 있는 웹 주소에서 힙을 채워요. 그 주소는 [1, 2, 3] 같은 목록으로 답해요."
+  },
+  "save-heap-to-web": {
+    "label": "웹에 힙 저장",
+    "slots": { "address": "주소" },
+    "help": "힙을 [1, 2, 3] 같은 목록으로 이 앱의 사이트나 서버에 있는 웹 주소에 보내요."
   },
   "set": {
-    "label": "설정값",
-    "slots": {
-      "name": "이름",
-      "key": "열쇠",
-      "value": "값"
-    }
+    "label": "값 설정",
+    "slots": { "name": "이름", "key": "키", "value": "값" },
+    "help": "이 이름의 사전에 이 키로 값을 보관해요."
   },
   "get": {
-    "label": "가치를 얻다",
-    "slots": {
-      "name": "이름",
-      "key": "열쇠"
-    }
+    "label": "값 가져오기",
+    "slots": { "name": "이름", "key": "키" },
+    "help": "이 이름의 사전에서 이 키에 있는 값을 돌려줘요. 없으면 0을 줘요."
   },
   "dictionary": {
     "label": "사전",
-    "slots": {
-      "name": "이름"
-    }
+    "slots": { "name": "이름" },
+    "help": "사전 전체를 {\"key\": 0} 같은 텍스트로 돌려줘요."
   },
   "show-dictionary": {
-    "label": "사전을 보여주다",
-    "slots": {
-      "name": "이름"
-    }
+    "label": "사전 보여 주기",
+    "slots": { "name": "이름" },
+    "help": "사전 전체를 {\"key\": 0}처럼 출력해요."
   },
   "save-dictionary": {
     "label": "사전 저장",
-    "slots": {
-      "name": "이름",
-      "file": "파일"
-    }
+    "slots": { "name": "이름", "file": "파일" },
+    "help": "사전을 내 컴퓨터에 파일로 저장해요."
   },
   "set-dictionary": {
     "label": "사전 설정",
-    "slots": {
-      "name": "이름",
-      "dictionary": "사전"
-    }
+    "slots": { "name": "이름", "dictionary": "사전" },
+    "help": "{\"key\": 0}처럼 중괄호 안의 텍스트로 사전을 채워요."
+  },
+  "load-dictionary": {
+    "label": "사전 불러오기",
+    "slots": { "name": "이름", "file": "파일" },
+    "help": "프로젝트에 넣은 데이터 파일에 있는 {\"key\": 0} 같은 텍스트로 사전을 채워요."
   }
 }

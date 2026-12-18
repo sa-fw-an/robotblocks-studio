@@ -10,7 +10,7 @@ const PICTURE = `data:image/png;base64,${PICTURE_BASE64}`;
 test('an old block we have no block for becomes a placeholder that keeps its name and values', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['notecounter', {}], 0, 0, [0, 2, 3]],
+    [1, ['displaygrid', {}], 0, 0, [0, 2, 3]],
     [2, ['number', { value: 7 }], 0, 0, [1]],
     [3, ['forward', {}], 0, 0, [1, 4, null]],
     [4, ['number', { value: 50 }], 0, 0, [3]],
@@ -19,7 +19,7 @@ test('an old block we have no block for becomes a placeholder that keeps its nam
   const { project } = await openAsProject('unknown.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b1).toEqual({
-    name: 'old-app.notecounter',
+    name: 'old-app.displaygrid',
     slots: { arg1: 7 },
     next: 'b3',
   });
@@ -80,7 +80,7 @@ test('a block named like a field every object has is only a placeholder', async 
   expect(project.blocks.b0?.name).toBe('old-app.constructor');
 });
 
-test('a block that saves a drawing while running is left out, and the blocks below move up', async () => {
+test('a block that saves a drawing while running becomes the save SVG block with its file name', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, ['savesvg', {}], 0, 0, [0, 2, 3]],
@@ -90,8 +90,37 @@ test('a block that saves a drawing while running is left out, and the blocks bel
 
   const { project } = await openAsProject('save.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b0).toEqual({ name: 'logic.start', inside: { do: 'b3' } });
-  expect(project.blocks.b1).toBeUndefined();
+  expect(project.blocks.b1).toEqual({
+    name: 'export-svg.save-svg',
+    slots: { file: 'drawing.svg' },
+    next: 'b3',
+  });
+});
+
+test('the block that records notation becomes the record notation block', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['recordnotation', {}], 0, 0, [0, null]],
+  ];
+
+  const { project } = await openAsProject('record.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'score.record-notation' });
+});
+
+test('a block that saves MusicXML while running becomes the save MusicXML block', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['savemxml', {}], 0, 0, [0, 2, null]],
+    [2, ['text', { value: 'song.xml' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('save.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'export-musicxml.save-musicxml',
+    slots: { file: 'song.xml' },
+  });
 });
 
 test('an old set colour after shade 0 becomes our set colour, so the pen is coloured again, not black', async () => {
@@ -125,6 +154,19 @@ test('an old project with no muted start keeps no music data', async () => {
   const { project } = await openAsProject('plain.tb', JSON.stringify(blocks));
 
   expect(project.pluginData).toEqual({});
+});
+
+test("an old start's saved turtle place becomes the turtle's start place, and one at home saves none", async () => {
+  const blocks = [
+    [0, ['start', { xcor: -50, ycor: 20.5, heading: 450 }], 0, 0, [null, null, null]],
+    [1, ['start', { xcor: 0, ycor: 0, heading: 0 }], 300, 0, [null, null, null]],
+  ];
+
+  const { project } = await openAsProject('places.tb', JSON.stringify(blocks));
+
+  expect(project.pluginData).toEqual({
+    turtle: { startPlaces: { b0: { x: -50, y: 20.5, heading: 90 } } },
+  });
 });
 
 test('an old clamp of a number becomes our keep-between, with the value, low and high in order', async () => {
@@ -161,4 +203,69 @@ test('the old red, green and blue blocks read the pixel under the turtle, as the
     { name: 'sensors.pixel-green' },
     { name: 'sensors.pixel-blue' },
   ]);
+});
+
+test("the old turtle's own get and set value with a turtle key become turtle get and set value", async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['setDict2', {}], 0, 0, [0, 2, 3, 4]],
+    [2, ['turtlekey', { value: 'pen size' }], 0, 0, [1]],
+    [3, ['number', { value: 10 }], 0, 0, [1]],
+    [4, ['forward', {}], 0, 0, [1, 5, null]],
+    [5, ['getDict2', {}], 0, 0, [4, 6]],
+    [6, ['text', { value: 'heading' }], 0, 0, [5]],
+  ];
+
+  const { project } = await openAsProject('turtle-keys.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'turtle.set-value',
+    slots: { key: 'pen-size', value: 10 },
+    next: 'b4',
+  });
+  expect(project.blocks.b5).toEqual({ name: 'turtle.get-value', slots: { key: 'heading' } });
+});
+
+test("the old turtle's own set value keeps the dictionary for other keys and read-only ones", async () => {
+  const blocks = [
+    [0, ['setDict2', {}], 0, 0, [null, 1, 2, 3]],
+    [1, ['text', { value: 'score' }], 0, 0, [0]],
+    [2, ['number', { value: 1 }], 0, 0, [0]],
+    [3, ['setDict2', {}], 0, 0, [0, 4, 5, null]],
+    [4, ['turtlekey', { value: 'note value' }], 0, 0, [3]],
+    [5, ['number', { value: 2 }], 0, 0, [3]],
+  ];
+
+  const { project } = await openAsProject('own-dictionary.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0?.name).toBe('data.set');
+  expect(project.blocks.b3?.name).toBe('data.set');
+});
+
+test('a block that hands a value back to the page becomes return to URL', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['returnToUrl', {}], 0, 0, [0, 2, null]],
+    [2, ['number', { value: 7 }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('return.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'web-links.return-to-url', slots: { value: 7 } });
+});
+
+test('a name kept on an old start block becomes the start block name', async () => {
+  const blocks = [[0, ['start', { name: 'conductor' }], 0, 0, [null, null, null]]];
+
+  const { project } = await openAsProject('named.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'logic.start', slots: { name: 'conductor' } });
+});
+
+test('an old start block with the default name start gets no name', async () => {
+  const blocks = [[0, ['start', { name: 'start' }], 0, 0, [null, null, null]]];
+
+  const { project } = await openAsProject('unnamed.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'logic.start' });
 });

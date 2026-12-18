@@ -1,0 +1,35 @@
+{
+  "title": "Pitch staircase",
+  "description": "Build a staircase of pitches from frequency ratios, hear it as a scale or a chord, and keep it as an action.",
+  "templates": {
+    "pitch-staircase": "pitch staircase"
+  },
+  "pitch-staircase": {
+    "label": "pitch staircase",
+    "help": "Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+  },
+  "playChord": "Play chord",
+  "playScale": "Play up and down",
+  "ratio": "Ratio",
+  "ratioTop": "Ratio, top number",
+  "ratioBottom": "Ratio, bottom number",
+  "over": "/",
+  "undo": "Undo",
+  "clear": "Clear",
+  "save": "Save as action",
+  "stairs": "Stairs",
+  "stair": "{hertz} Hz, {pitch}, ratio {ratio}",
+  "addStair": "Add a stair {ratio} times this one",
+  "play": "Play",
+  "playStair": "Play {pitch}",
+  "outOfRange": "That stair is outside the frequencies a stair can have, 27.5 Hz to 16744.04 Hz.",
+  "actionName": "stair",
+  "steps": {
+    "save": "Save the staircase as an action"
+  },
+  "toolDescription": "Build a scale step by step",
+  "more": "More actions",
+  "stop": "Stop",
+  "status": "Stairs: {count}. Click a stair to add one {ratio} higher.",
+  "made": "Made the pitch staircase action. Undo takes it back."
+}

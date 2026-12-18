@@ -1,6 +1,63 @@
 {
   "title": "Medya",
+  "description": "Resimler, metinler ve sesler: onları sahnede göster, bir kaplumbağaya resim giydir ve kelimeleri sesli söyle.",
   "palettes": {
     "media": "Medya"
+  },
+  "add-file": {
+    "label": "Resim, ses ya da veri dosyası ekle…",
+    "step": "Dosya ekle",
+    "added": "Eklendi. Onu dosya yuvası olan bir blokta seç.",
+    "refused": "Bu dosya eklenemiyor. 20 MB ya da daha küçük bir resim, ses, JSON ya da metin dosyası kullan."
+  },
+  "errors": {
+    "missingFile": "Bu tarayıcıda o dosya yok. Onu Resim, ses ya da veri dosyası ekle ile tekrar ekle.",
+    "notAPicture": "Bu bir resim değil. Bir resim bloğu tak.",
+    "noSound": "Ses dosyalarını çalmak için Ses eklentisini aç."
+  },
+  "image": {
+    "label": "resim",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Projeye eklenmiş bir resim, göster ve avatar blokları için. Dosya seçilmezse resim olmaz."
+  },
+  "show": {
+    "label": "göster",
+    "slots": {
+      "size": "boyut",
+      "what": "ne"
+    },
+    "help": "Kaplumbağanın olduğu yerde bir resim ya da metin gösterir. Resim boyut kadar adım geniş, metin boyut kadar adım yüksek olur."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "boyut",
+      "picture": "resim"
+    },
+    "help": "Kaplumbağaya boyut kadar adım genişliğinde bir resim giydirir. Resim yoksa kaplumbağa kendi görünüşünü korur."
+  },
+  "clear-media": {
+    "label": "medyayı sil",
+    "help": "Bu kaplumbağanın gösterdiği resimleri kaldırır. Gösterilen metin temizle'ye kadar kalır."
+  },
+  "speak": {
+    "label": "konuş",
+    "slots": {
+      "text": "metin"
+    },
+    "help": "Metni tarayıcının kendi sesiyle sesli okur."
+  },
+  "play-sound-file": {
+    "label": "ses dosyası çal",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Projeye eklenmiş bir sesi müzikle aynı zamanda çalar."
+  },
+  "stop-sound-file": {
+    "label": "ses dosyalarını durdur",
+    "help": "Şu an çalan bütün ses dosyalarını, hangi kaplumbağa başlatmış olursa olsun, durdurur."
   }
 }

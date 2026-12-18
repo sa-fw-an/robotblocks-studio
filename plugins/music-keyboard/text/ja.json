@@ -1,5 +1,59 @@
 {
+  "title": "ミュージックキーボード",
+  "description": "ピアノのけんばん、パソコンのキー、MIDI キーボードで音を鳴らして、音符のブロックに記録します。",
   "music-keyboard": {
-    "label": "キーボード"
+    "label": "キーボード",
+    "help": "クリックするとミュージックキーボードを開きます。音を鳴らして、音符のブロックに記録できます。"
+  },
+  "play": "実行",
+  "stop": "停止",
+  "clear": "クリア",
+  "makeBlocks": "ブロックを作る",
+  "octaveDown": "オクターヴ下げる",
+  "octaveUp": "オクターヴ上げる",
+  "tempo": "テンポ（1 分間の拍の数）",
+  "keys": "ピアノのけんばん",
+  "otherKeys": "ヘルツとドラムのキー",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "記録した音符",
+  "rest": "休符",
+  "noteLength": "音符 {number} の長さ",
+  "split": "分ける",
+  "splitNote": "音符 {number} を 2 つに分ける",
+  "delete": "消す",
+  "deleteNote": "音符 {number} を消す",
+  "hint": "けんばんを弾いて音符を記録しよう。パソコンの A から ; と W から P のキーでも弾けます。",
+  "midi": {
+    "ready": "MIDI をつなぐ",
+    "connected": "MIDI がつながりました",
+    "unavailable": "MIDI キーボードが見つかりません"
+  },
+  "steps": {
+    "makeNotes": "音符のブロックを作る"
+  },
+  "toolDescription": "音を弾いてブロックとして残そう",
+  "more": "ほかの操作",
+  "octave": "オクターヴ {octave}",
+  "playing": "記録した音符を鳴らしています",
+  "oneNote": "記録した音符：1",
+  "notes": "記録した音符：{count}",
+  "made": "音符のブロックを作りました。「１つもどす」で取り消せます。",
+  "metronome": "メトロノーム",
+  "countIn": "録音開始まで {count}",
+  "add": "追加",
+  "addNoteAfter": "音符 {number} のコピーをそのあとに追加",
+  "addKey": {
+    "title": "キーを追加",
+    "kind": "キーの種類",
+    "kinds": {
+      "pitch": "音の高さ",
+      "hertz": "ヘルツ",
+      "drum": "ドラム"
+    },
+    "pitch": "音の高さ",
+    "octave": "オクターヴ",
+    "hertz": "ヘルツ",
+    "drum": "ドラム",
+    "add": "このキーを追加"
   }
 }

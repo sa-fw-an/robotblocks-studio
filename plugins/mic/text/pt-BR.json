@@ -1,5 +1,16 @@
 {
+  "title": "Microfone",
+  "description": "Blocos que ouvem, pelo microfone, o quanto a sala está barulhenta e a altura de um som.",
+  "refused": "O microfone está desligado, então intensidade e altura ficam em 0. Permita o microfone no navegador para usá-los.",
+  "palettes": {
+    "mic": "Microfone"
+  },
   "loudness": {
-    "label": "intensidade"
+    "label": "intensidade",
+    "help": "Quão alto o microfone ouve a sala agora, de 0 a 100. O navegador pede o microfone uma vez quando você aperta Executar."
+  },
+  "pitch-heard": {
+    "label": "altura ouvida",
+    "help": "A altura que o microfone ouve agora, em hertz (Hz). 0 quando não ouve nada."
   }
 }

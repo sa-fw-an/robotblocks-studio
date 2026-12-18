@@ -1,5 +1,4 @@
-/* A card over the workspace, like the stage card or the floating palette bar. Colours come only from the
-   theme's CSS variables. */
+/* A card over the workspace, like the stage window. Colours come only from the theme's CSS variables. */
 
 /* A panel with no shadow in a top corner of the workspace; look.css gives its edge, corners and colour. */
 .rbs-card {
@@ -44,12 +43,6 @@
   white-space: nowrap;
 }
 
-.rbs-card-header .rbs-tabs {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-}
-
 .rbs-card-buttons {
   display: flex;
   margin-inline-start: auto;
@@ -90,14 +83,19 @@
   }
 }
 
-/* Hidden, a card folds into its header bar in the workspace corner: its name and a show button. */
-.rbs-card[data-mode='hidden'] {
-  width: auto;
-  min-width: 0;
+/* A header button that says its words, like Back to window. It is also an icon button, so it is as quiet as
+   the icon buttons beside it, with the same height, corners and hover; this adds room for its words. */
+.rbs-card-words-button {
+  gap: 0.375rem;
+  margin-inline-start: 0.25rem;
+  padding-inline: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.rbs-card[data-mode='hidden'] .rbs-card-header {
-  gap: 0.75rem;
-  border-block-end: none;
-  border-radius: calc(var(--rbs-radius-panel) - 1px);
+.rbs-card-words-button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
 }

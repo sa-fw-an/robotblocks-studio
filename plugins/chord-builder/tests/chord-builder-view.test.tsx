@@ -20,6 +20,12 @@ function beat(bar: number, number: number, chord: string): HTMLElement {
   });
 }
 
+// A dropdown is named by its label, then the words of its chosen option.
+function pick(label: string, words: string): void {
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${label}`) }));
+  fireEvent.click(screen.getByRole('option', { name: words }));
+}
+
 function pickChord(chord: string): void {
   fireEvent.click(within(screen.getByRole('group', { name: 'Chord to place' })).getByText(chord));
 }
@@ -34,9 +40,11 @@ test('the grid has 4 beats for each bar of the tool block', async () => {
 test('picking 3 beats a bar gives each bar 3 beats', async () => {
   await showChordBuilder({ bars: 2 });
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Beats in a bar' }), {
-    target: { value: '3' },
-  });
+  fireEvent.click(
+    within(screen.getByRole('group', { name: 'Beats in a bar' })).getByRole('button', {
+      name: '3',
+    }),
+  );
 
   const grid = screen.getByRole('table', { name: 'Chord progression' });
   expect(within(grid).getAllByRole('button')).toHaveLength(6);
@@ -45,7 +53,7 @@ test('picking 3 beats a bar gives each bar 3 beats', async () => {
 test('a set-key block inside the tool block picks the key it starts in', async () => {
   await showChordBuilder({ setup: [SET_KEY_G] });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major G');
+  expect(screen.getByRole('button', { name: 'Key G major' })).toBeDefined();
 });
 
 test('a set-key block that says minor opens the tool in that minor key, with its chords', async () => {
@@ -56,7 +64,7 @@ test('a set-key block that says minor opens the tool in that minor key, with its
 
   await showChordBuilder({ setup: [setKeyMinor] });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'minor F#');
+  expect(screen.getByRole('button', { name: 'Key F♯ minor' })).toBeDefined();
   const chords = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
     'button',
   );
@@ -78,9 +86,7 @@ test('changing to a minor key moves the placed chords to their minor numerals', 
   await showChordBuilder({ bars: 1 });
   fireEvent.click(beat(1, 1, 'empty'));
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
-    target: { value: 'minor A' },
-  });
+  pick('Key', 'A minor');
 
   expect(beat(1, 1, 'i').textContent).toBe('i');
 });
@@ -123,7 +129,7 @@ test('pressing a beat that holds the picked chord empties it again', async () =>
 test('the chords kept for its tool block come back when the tool opens', async () => {
   await showChordBuilder({ savedWork: { tonic: 'D', mode: 'major', beats: ['vi', '', '', 'V'] } });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major D');
+  expect(screen.getByRole('button', { name: 'Key D major' })).toBeDefined();
   expect(beat(1, 1, 'vi')).toBeDefined();
   expect(beat(1, 4, 'V')).toBeDefined();
 });
@@ -132,8 +138,19 @@ test('chords kept for the whole tool, not for its tool block, do not come back',
   const record = await showChordBuilder({ saved: { tonic: 'D', mode: 'major', beats: ['vi'] } });
   fireEvent.click(beat(1, 1, 'empty'));
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'major C');
+  expect(screen.getByRole('button', { name: 'Key C major' })).toBeDefined();
   expect(record.keptForTool).toEqual([]);
+});
+
+test('after Make blocks the status line says what it made and that undo takes them back', async () => {
+  await showChordBuilder({ bars: 1, setup: [SET_KEY_G] });
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the chord blocks. Undo takes them back.',
+  );
 });
 
 test('"Every tool that writes blocks undoes in one step": Make blocks writes the progression in one edit step', async () => {
@@ -181,25 +198,20 @@ test('Play plays each chord on its own beat and skips an empty beat', async () =
 test('picking a key writes it into the tool block’s set-key in one edit step, so reopening shows it', async () => {
   const record = await showChordBuilder({ setup: [SET_KEY_G] });
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
-    target: { value: 'minor D' },
-  });
+  pick('Key', 'D minor');
 
   expect(record.applied).toHaveLength(1);
   expect(record.applied[0]?.label).toBe('chord-builder.steps.changeKey');
-  expect(record.applied[0]?.changes.at(-1)).toEqual({
-    kind: 'addBlock',
-    id: 'k1',
-    block: { name: 'music.set-key', slots: { key: 'D', mode: 'minor' } },
-  });
+  expect(record.applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'k1', slot: 'key', before: 'G', after: 'D' },
+    { kind: 'setSlot', id: 'k1', slot: 'mode', before: 'major', after: 'minor' },
+  ]);
 });
 
 test('with no set-key inside the tool block, picking a key changes only the tool', async () => {
   const record = await showChordBuilder();
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Key' }), {
-    target: { value: 'minor D' },
-  });
+  pick('Key', 'D minor');
 
   expect(record.applied).toEqual([]);
   expect(record.keptWork.at(-1)).toMatchObject({ tonic: 'D', mode: 'minor' });
@@ -207,6 +219,8 @@ test('with no set-key inside the tool block, picking a key changes only the tool
 
 test('the key list offers C flat major', async () => {
   await showChordBuilder();
+
+  fireEvent.click(screen.getByRole('button', { name: /^Key/ }));
 
   expect(screen.getByRole('option', { name: 'C♭ major' })).toBeDefined();
 });
@@ -219,7 +233,7 @@ test('a set-key block in dorian opens the tool in that dorian key, with its chor
 
   await showChordBuilder({ setup: [setKeyDorian] });
 
-  expect(screen.getByRole('combobox', { name: 'Key' })).toHaveProperty('value', 'dorian D');
+  expect(screen.getByRole('button', { name: 'Key D dorian' })).toBeDefined();
   const chords = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
     'button',
   );
@@ -237,11 +251,58 @@ test('a set-key block in dorian opens the tool in that dorian key, with its chor
 test('picking a famous progression fills the beats with its chords and keeps it', async () => {
   const record = await showChordBuilder({ bars: 1 });
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Famous progressions' }), {
-    target: { value: 'pop' },
-  });
+  pick('Famous progressions', 'Pop (I–V–vi–IV)');
 
   expect(beat(1, 2, 'V')).toBeDefined();
   expect(beat(1, 4, 'IV')).toBeDefined();
   expect(record.keptWork.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
+});
+
+test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+  await showChordBuilder({ bars: 1 });
+  fireEvent.click(beat(1, 1, 'empty'));
+  vi.useFakeTimers();
+
+  const main = screen.getByRole('button', { name: 'Play' });
+  fireEvent.click(main);
+  act(() => {
+    vi.advanceTimersByTime(1);
+  });
+
+  expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
+  expect(main.textContent).toBe('Stop');
+  expect(screen.getByRole('status').textContent).toBe('Playing bar 1, beat 1');
+});
+
+test('the status line says the key and how many beats hold a chord', async () => {
+  await showChordBuilder({ bars: 2 });
+
+  fireEvent.click(beat(1, 3, 'empty'));
+
+  expect(screen.getByRole('status').textContent).toBe('C major: 1 of 8 beats hold a chord');
+});
+
+test('Clear is in the more menu and empties every beat', async () => {
+  await showChordBuilder({ bars: 1 });
+  fireEvent.click(beat(1, 2, 'empty'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+
+  expect(beat(1, 2, 'empty').textContent).toBe('');
+});
+
+test('the picked chord is the pressed chip', async () => {
+  await showChordBuilder();
+
+  pickChord('IV');
+
+  const chips = within(screen.getByRole('group', { name: 'Chord to place' })).getAllByRole(
+    'button',
+  );
+  expect(
+    chips
+      .filter((chip) => chip.getAttribute('aria-pressed') === 'true')
+      .map((chip) => chip.textContent),
+  ).toEqual(['IV']);
 });

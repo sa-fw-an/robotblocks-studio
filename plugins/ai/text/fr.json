@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Demander",
+  "description": "Pose des questions à une IA sur ton projet : un indice quand ton programme ne marche pas, un air créé à partir de quelques mots, ou une discussion sur ce que tu as créé. Il faut le serveur partagé avec sa partie IA installée.",
+  "tools": {
+    "ask": "Demander",
+    "askLine": "Des réponses sur ce projet"
+  },
+  "modes": {
+    "label": "Ce que fait Demander",
+    "helper": "Assistant",
+    "tune": "Créateur d'airs",
+    "reflection": "Réflexion"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Donne-moi un indice",
+      "explain": "Explique mon projet",
+      "fix": "Répare-le"
+    },
+    "tune": {
+      "happy": "Crée un air joyeux"
+    }
+  },
+  "debugger": {
+    "label": "débogueur IA",
+    "help": "Clique pour ouvrir Demander en mode Assistant : discute de ton programme, reçois un indice quand il ne marche pas, ou demande-lui de créer ou changer tout un projet."
+  },
+  "tune-maker": {
+    "label": "créateur d'airs IA",
+    "help": "Clique pour ouvrir Demander en mode Créateur d'airs : discute de l'air que tu veux, change-le avec quelques mots, et ajoute-le en blocs."
+  },
+  "reflection": {
+    "label": "réflexion IA",
+    "help": "Clique pour ouvrir Demander pour une Réflexion : après avoir créé un projet, discutes-en avec un mentor, puis reçois un résumé de ce que tu as appris."
+  },
+  "debug": {
+    "question": "Pose une question, ou dis ce qu'il faut créer ou changer",
+    "example": "Pourquoi mon air ne joue pas ?",
+    "log": "Ta discussion avec l'Assistant",
+    "intro": "Pose une question sur ton projet, ou dis ce qu'il faut créer ou changer.",
+    "made": "Voici un programme.",
+    "codeLabel": "Le programme en code",
+    "showCode": "Afficher le code",
+    "cantRead": "L'appli ne peut pas encore lire ce programme : {problem} Demande-moi de le réparer.",
+    "playing": "Le programme est dans ton projet et il joue. Une seule annulation le retire.",
+    "notPlaying": "Le programme est dans ton projet, mais rien ne démarre avec Jouer. Une seule annulation le retire.",
+    "makeChange": "Faire ce changement",
+    "makeChangeWords": "Oui, fais ce changement dans mon projet, s'il te plaît."
+  },
+  "tune": {
+    "wish": "Quel air dois-je créer ?",
+    "example": "un air joyeux en do",
+    "made": "Voici ton air.",
+    "abc": "L'air en notation ABC",
+    "added": "L'air est ajouté en piles commence. Une seule annulation le retire.",
+    "noReader": "Impossible de lire l'air : l'extension Fichiers ABC est désactivée.",
+    "noNotes": "L'air n'a pas de notes à ajouter. Essaie d'en créer un autre.",
+    "log": "Ta discussion avec le Créateur d'airs",
+    "intro": "Dis quelle mélodie tu veux, et je la fais en blocs.",
+    "showAbc": "Afficher l'ABC",
+    "play": "Jouer l'air",
+    "stop": "Arrêter"
+  },
+  "reflect": {
+    "intro": "Parle de ce que tu as fait, puis résume ce que tu as appris.",
+    "start": "Commencer à parler",
+    "talk": "Ta discussion avec le mentor",
+    "mentor": "Mentor",
+    "answer": "Ta réponse",
+    "sumUp": "Résumer maintenant",
+    "summary": "Résumé",
+    "mentors": {
+      "guide": "Guide",
+      "music": "Musique",
+      "code": "Code"
+    },
+    "floor": {
+      "0": "Quelle partie de ton projet préfères-tu ?",
+      "1": "Que changerais-tu si tu avais plus de temps ?",
+      "2": "Qu'as-tu essayé en premier ?"
+    },
+    "closing": "Merci d'avoir parlé de ton travail.",
+    "closingNext": "Merci d'avoir parlé de ton travail. La prochaine fois, tu veux : {nextStep}"
+  },
+  "status": {
+    "checking": "Vérification du serveur…",
+    "asking": "Je réfléchis…",
+    "stillWorking": "J'y travaille encore. Une longue réponse peut prendre quelques minutes."
+  },
+  "problems": {
+    "noAnswer": "Le serveur n'a pas répondu. Vérifie qu'il est lancé, puis réessaie.",
+    "tooMany": "Ça fait beaucoup de questions. Attends une minute, puis redemande.",
+    "badRequest": "La question était trop longue ou vide. Raccourcis-la et réessaie.",
+    "badKey": "L'IA n'est pas bien installée : la clé du serveur est fausse. Demande à la personne qui s'occupe du serveur.",
+    "modelNotFound": "L'IA n'est pas bien installée : le serveur donne un modèle qui n'existe pas. Demande à la personne qui s'occupe du serveur.",
+    "providerBusy": "L'IA est occupée en ce moment. Attends une minute, puis redemande.",
+    "refused": "L'IA n'a pas accepté la question. Essaie de la poser autrement.",
+    "providerDown": "L'IA ne répond pas en ce moment. Réessaie plus tard.",
+    "badAnswer": "Impossible de lire la réponse de l'IA. Réessaie.",
+    "tooLong": "L'IA a manqué de place avant de finir sa réponse. Demande à la personne qui s'occupe du serveur de choisir un modèle qui ne réfléchit pas d'abord, ou de régler AI_REASONING_EFFORT.",
+    "noCredit": "Le compte IA n'a plus de crédit, donc réessayer ne servira à rien. Demande à la personne qui s'occupe du serveur de vérifier le compte IA.",
+    "tooManyToday": "Tu as posé beaucoup de questions aujourd'hui. Reviens demain pour en poser d'autres.",
+    "allUsedToday": "Demander a répondu à tout ce qu'il peut pour tout le monde aujourd'hui. Réessaie demain."
+  },
+  "chat": {
+    "newChat": "Nouvelle discussion",
+    "send": "Envoyer",
+    "you": "Toi",
+    "ai": "IA",
+    "put": "Le mettre dans mon projet",
+    "starters": "Pour démarrer vite",
+    "note": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
+    "save": "Enregistrer la discussion",
+    "showBlocks": "Afficher ces blocs dans l'espace de travail",
+    "learnMore": "En savoir plus"
+  },
+  "put": {
+    "where": "Où doit-il aller ?",
+    "replace": "Remplacer ma pile",
+    "add": "Ajouter comme nouvelle pile",
+    "cancel": "Annuler",
+    "done": "Dans ton projet. Annuler le retire."
+  }
+}

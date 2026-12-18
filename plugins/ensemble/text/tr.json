@@ -1,104 +1,153 @@
 {
   "title": "Topluluk",
+  "description": "Birbirini tanıyan kaplumbağalar: adlar, her birinin nerede olduğu ve blokları başka bir kaplumbağa olarak çalıştırmak.",
   "palettes": {
     "ensemble": "Topluluk"
   },
+  "errors": {
+    "noThread": "'{name}' adında bir kaplumbağa yok.",
+    "noThreadNumber": "{number} numaralı bir kaplumbağa yok.",
+    "threadRunning": "'{name}' kaplumbağası zaten çalışıyor.",
+    "needsTurtle": "Bu blok Kaplumbağa eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
+    "needsData": "Bu blok Veri eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
+    "needsMusic": "Bu blok Müzik eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
+    "notRunning": "'{name}' kaplumbağası şu an çalışmıyor."
+  },
   "name": {
-    "label": "kaplumbağa adı"
+    "label": "kaplumbağa adı",
+    "help": "Bu kaplumbağanın adını verir: başlangıç bloğundaki ad."
   },
   "set-name": {
-    "label": "set adı",
+    "label": "adı ayarla",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Program durana kadar bu kaplumbağaya yeni bir ad verir."
   },
   "thread-count": {
-    "label": "kaplumbağa sayımı"
+    "label": "kaplumbağa sayısı",
+    "help": "Kaç kaplumbağa olduğunu verir: her başlangıç bloğu için bir tane."
   },
   "nth-thread": {
-    "label": "n'inci kaplumbağa adı",
+    "label": "n'inci kaplumbağanın adı",
     "slots": {
       "number": "sayı"
-    }
+    },
+    "help": "Bu numaralı kaplumbağanın adını verir, başlangıç bloklarını 1'den sayarak."
   },
   "thread-exists": {
     "label": "kaplumbağa bulundu",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adda bir kaplumbağa varsa evet."
   },
   "as-thread": {
-    "label": "kaplumbağa ayarla",
+    "label": "kaplumbağa olarak",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağa içindeki blokları çalıştırır. Sonra bu kaplumbağa devam eder."
   },
   "new-thread": {
     "label": "yeni kaplumbağa",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adla yeni bir başlangıç bloğu yapar ve onu başlatır. Ad alınmışsa onun yerine adı yayınlar."
   },
   "start-thread": {
     "label": "kaplumbağa başlat",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağanın başlangıç bloğunu başlatır."
   },
   "stop-thread": {
     "label": "kaplumbağayı durdur",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağayı durdurur."
   },
   "sync": {
-    "label": "kaplumbağa senkronizasyonu",
+    "label": "kaplumbağayla eşitle",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu kaplumbağa, bu adlı kaplumbağaya yetişene kadar bekler, böylece birlikte zamanı tutarlar."
   },
   "thread-x": {
     "label": "kaplumbağa x",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağanın x değerini verir."
   },
   "thread-y": {
     "label": "kaplumbağa y",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağanın y değerini verir."
   },
   "thread-heading": {
     "label": "kaplumbağa yönü",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağanın hangi yöne baktığını verir."
   },
   "thread-color": {
     "label": "kaplumbağa rengi",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Bu adlı kaplumbağanın kalem rengini verir."
   },
   "set-thread-xy": {
+    "label": "kaplumbağa xy ayarla",
     "slots": {
       "name": "ad",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bu adlı kaplumbağayı x ve y'ye taşır. Kalemi aşağıdaysa bir çizgi çizer."
   },
   "set-thread-color": {
     "label": "kaplumbağa rengini ayarla",
     "slots": {
       "color": "renk"
-    }
+    },
+    "help": "Bu kaplumbağanın kabuğunun rengini değiştirir."
   },
   "thread-heap": {
-    "label": "turtle dizin yığını",
+    "label": "kaplumbağa yığınında sıradaki",
     "slots": {
       "name": "ad",
-      "index": "dizin"
-    }
+      "index": "sıra"
+    },
+    "help": "Bu adlı kaplumbağanın yığınında bu yerdeki değeri verir, 1'den sayarak."
+  },
+  "thread-pitch": {
+    "label": "kaplumbağa perde numarası",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı kaplumbağanın çaldığı son perdeyi perde numarası olarak verir."
+  },
+  "thread-notes-played": {
+    "label": "kaplumbağanın çaldığı notalar",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı kaplumbağanın şimdiye kadar kaç tam nota çaldığını verir."
+  },
+  "thread-note-value": {
+    "label": "kaplumbağa nota değeri",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "Bu adlı kaplumbağanın şu an çaldığı notanın ya da son notasının değerini verir."
   }
 }

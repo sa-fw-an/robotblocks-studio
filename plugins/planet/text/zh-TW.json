@@ -1,1 +1,244 @@
-{}
+{
+  "title": "星球",
+  "description": "在網路上分享專案、存下可以回去的時刻，並找到、打開和改編別人分享的作品。",
+  "toolLine": "分享專案，找到別人分享的作品",
+  "home": {
+    "title": "星球"
+  },
+  "page": {
+    "screens": "顯示",
+    "back": "回到我的專案",
+    "tutorial": "怎麼使用",
+    "search": "搜尋專案和人"
+  },
+  "screens": {
+    "explore": "探索",
+    "mine": "我的專案"
+  },
+  "menu": {
+    "explore": "探索星球",
+    "mine": "我的專案",
+    "track": "追蹤我的專案…",
+    "saveMoment": "儲存這個時刻…",
+    "timeTravel": "時光旅行",
+    "tutorial": "怎麼使用",
+    "notTracked": "還沒追蹤",
+    "notTrackedHint": "追蹤它，就能留下你存的每個時刻。",
+    "tracked": "我的專案：{title}",
+    "trackedHint": "你存的每個時刻都會留著。",
+    "waiting": "等待上線"
+  },
+  "find": {
+    "allTags": "全部",
+    "tagsLabel": "標籤",
+    "sort": "排序",
+    "createdAt": "最新",
+    "likes": "最多人喜歡",
+    "downloads": "最多人下載",
+    "projectName": "A 到 Z",
+    "searching": "符合「{words}」的專案",
+    "clearSearch": "清除搜尋",
+    "more": "顯示更多",
+    "loading": "正在找專案…",
+    "emptyTitle": "找不到專案",
+    "emptyText": "試試別的字，或換一個標籤。",
+    "keptHere": "連不上星球。這些是這個瀏覽器上次看到的專案。"
+  },
+  "card": {
+    "by": "作者：{maker}",
+    "noMaker": "作者：某個人",
+    "likes": "喜歡：{count}",
+    "noPicture": "沒有圖片",
+    "pictureAlt": "「{title}」的舞台",
+    "remixedFrom": "改編自「{title}」"
+  },
+  "viewer": {
+    "back": "所有專案",
+    "noDescription": "沒有說明。",
+    "tags": "標籤",
+    "downloads": "下載次數：{count}",
+    "changed": "修改於 {when}",
+    "remix": "改編",
+    "remixHistory": "連同歷史紀錄一起改編",
+    "open": "開啟",
+    "like": "喜歡",
+    "liked": "已喜歡",
+    "download": "下載",
+    "report": "檢舉…",
+    "reported": "已檢舉",
+    "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。"
+  },
+  "mineList": {
+    "label": "從這個瀏覽器追蹤的專案",
+    "emptyTitle": "還沒有追蹤任何專案",
+    "empty": "追蹤一個專案，就能留下你存的每個時刻，準備好時再分享到星球。",
+    "track": "追蹤我的專案…",
+    "openHere": "現在打開",
+    "shown": "在星球上",
+    "hidden": "只有你",
+    "waiting": "等待上線",
+    "open": "開啟",
+    "search": "在我的專案裡尋找",
+    "noneFound": "沒有符合的專案。"
+  },
+  "travel": {
+    "title": "時光旅行",
+    "intro": "「{title}」你存下的每個時刻。回到過去絕不會刪掉比較新的時刻。",
+    "loading": "正在載入存下的時刻…",
+    "failed": "連不上星球。顯示這個瀏覽器留下來的內容。",
+    "empty": "還沒有存下任何時刻。",
+    "here": "你在這裡",
+    "newest": "最新",
+    "waiting": "等待同步",
+    "start": "一開始的地方",
+    "goBack": "回到這裡",
+    "goBackLabel": "回到「{message}」",
+    "open": "開啟",
+    "openLabel": "打開「{message}」",
+    "clear": "復原我的修改",
+    "saveMoment": "儲存這個時刻…",
+    "notOpen": "打開這個專案，才能存下它的時刻。",
+    "waitingNote": "這裡有 {count} 個存檔在等待同步。還可以再等 {room} 個。",
+    "share": "分享到星球…",
+    "hide": "從星球隱藏",
+    "branch": "建立分支…",
+    "duplicate": "複製一份",
+    "offer": "提供我的修改…",
+    "download": "下載",
+    "pictureAlt": "「{message}」時的舞台"
+  },
+  "offers": {
+    "title": "別人提供給你的修改",
+    "none": "還沒有人提供修改。",
+    "by": "來自 {maker}，{when}",
+    "open": "開啟"
+  },
+  "trackDialog": {
+    "title": "追蹤我的專案",
+    "intro": "星球會把這個當作第一個時刻，只給你看。之後可以再存更多時刻、回到任何一個時刻，準備好時再分享出去。",
+    "name": "名稱",
+    "description": "這是什麼？",
+    "keyNote": "之後只有這個瀏覽器能修改它。如果這個網站的資料被清除，或你換了別的瀏覽器，就沒有人能修改了。",
+    "confirm": "開始追蹤",
+    "cancel": "取消"
+  },
+  "shareDialog": {
+    "title": "分享到星球",
+    "intro": "星球上的每個人都能找到它、打開它和改編它。",
+    "name": "標題",
+    "description": "說明",
+    "tags": "標籤",
+    "newTag": "另一個標籤",
+    "addTag": "新增",
+    "tagsNote": "最多 {count} 個標籤。",
+    "confirm": "分享",
+    "cancel": "取消"
+  },
+  "picture": {
+    "making": "正在做舞台的圖片…",
+    "made": "專案結束時舞台上顯示的畫面。",
+    "alt": "專案結束時的舞台",
+    "none": "它不會附上圖片。"
+  },
+  "momentDialog": {
+    "title": "儲存這個時刻",
+    "intro": "「{title}」的一個新時刻，讓你之後可以回來。",
+    "message": "你改了什麼？",
+    "hint": "加了鼓",
+    "save": "儲存時刻",
+    "saveAndGo": "儲存並回去",
+    "cancel": "取消"
+  },
+  "goBackDialog": {
+    "title": "你有還沒存的修改",
+    "body": "你的專案有些修改還沒存成時刻。回去會用「{message}」取代它們。復原可以把它們找回來。",
+    "confirm": "不儲存直接回去",
+    "other": "先儲存一個時刻",
+    "cancel": "繼續編輯"
+  },
+  "clearDialog": {
+    "title": "要復原你的修改嗎？",
+    "body": "你的專案會回到「{message}」，也就是你上次存的樣子。復原可以把修改找回來。",
+    "confirm": "復原我的修改",
+    "cancel": "繼續編輯"
+  },
+  "reportDialog": {
+    "title": "要檢舉這個專案嗎？",
+    "body": "如果「{title}」不友善或不安全，就檢舉它。照顧星球的人會去檢查。",
+    "reason": "為什麼？（可以不填）",
+    "confirm": "檢舉",
+    "cancel": "取消"
+  },
+  "branchDialog": {
+    "title": "建立分支",
+    "body": "分支是「{title}」的第二條時刻路線，從它最新的時刻開始，讓你試試新點子。",
+    "name": "分支名稱",
+    "hint": "更快的鼓",
+    "confirm": "建立",
+    "cancel": "取消"
+  },
+  "offerDialog": {
+    "title": "要提供你的修改嗎？",
+    "body": "打開的專案會送到「{title}」，也就是你改編的原始專案，變成它的作者可以採用的修改。",
+    "confirm": "提供修改",
+    "cancel": "取消"
+  },
+  "tutorial": {
+    "title": "星球怎麼運作",
+    "step": "第 {number} 步，共 {count} 步",
+    "previous": "上一步",
+    "next": "下一步",
+    "done": "完成",
+    "close": "關閉",
+    "trackTitle": "追蹤我的專案",
+    "trackText": "在星球選單裡按「追蹤我的專案」。星球會像剪貼簿一樣保存你的專案，記住你存下的每個時刻。每個專案只要做一次。",
+    "momentTitle": "儲存這個時刻",
+    "momentText": "做出喜歡的東西了嗎？按「儲存這個時刻」，寫一句簡短的說明，像是「加了鼓」。之後如果有東西壞掉，這句說明能幫你找到改了什麼。",
+    "travelTitle": "時光旅行",
+    "travelText": "時光旅行會列出你存下的每個時刻，最新的在最上面。在其中一個按「回到這裡」，你的專案就會跳回那個時刻。比較新的時刻會留在清單裡。",
+    "remixTitle": "從星球改編",
+    "remixText": "在星球上看到喜歡的專案了嗎？按「改編」得到一份你自己的副本，上面會標明是誰做的。修改它，然後把你的修改提供給對方。"
+  },
+  "time": {
+    "justNow": "剛剛"
+  },
+  "done": {
+    "working": "處理中…",
+    "opened": "已打開。",
+    "notOpened": "沒有打開任何東西。",
+    "remixOpened": "你的改編已經打開，也開始追蹤了。上面會寫出最早是誰做的。",
+    "remixKept": "你的改編在「我的專案」裡。",
+    "tracked": "開始追蹤了。你存的每個時刻都會留著。",
+    "trackWaiting": "你現在離線。等你回到線上就會開始追蹤。",
+    "shared": "已分享到星球。",
+    "hidden": "已隱藏。只有你找得到它。",
+    "reported": "已檢舉。謝謝你。",
+    "downloaded": "已下載。",
+    "momentSaved": "時刻已存下。它在時光旅行裡。",
+    "momentWaiting": "已存在這裡。等你回到線上，它就會送到星球。",
+    "synced": "你離線時的存檔現在已經在星球上了。",
+    "wentBack": "已回到那個時刻。復原可以把你的修改找回來。",
+    "cleared": "你的修改已經復原。再按復原可以把它們找回來。",
+    "branched": "分支已建立。",
+    "offered": "你的修改已經提供出去。它的作者可以採用。"
+  },
+  "problems": {
+    "off": "星球是關著的。請到設定裡打開它。",
+    "noAnswer": "星球沒有回應。等一下再試試。",
+    "tooMany": "一次太多了。等一會兒再試試。",
+    "wrongKey": "這個瀏覽器不能修改那個專案。",
+    "notFound": "那個專案已經不在星球上了。",
+    "badInput": "星球無法使用這些內容。檢查一下文字再試試。",
+    "tooBig": "這個專案太大，無法分享。試著減少一些聲音或圖片。",
+    "notOurs": "那個專案不是用這個應用程式做的，所以不能在這裡打開。",
+    "badVersion": "無法讀取那個時刻。",
+    "noGoingBack": "回到過去需要「存檔點」外掛。改成打開那個時刻吧。",
+    "tooManyWaiting": "已經有 5 個存檔在等待同步。請先上線把它們送出去。",
+    "stillWaiting": "這個專案要先等待上線。",
+    "other": "伺服器出了點問題。請再試一次。"
+  },
+  "link": {
+    "pressPlay": "按「播放」來聽這個專案。",
+    "play": "播放"
+  }
+}

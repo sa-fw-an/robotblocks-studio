@@ -1,5 +1,6 @@
 import type {
   BlockDefinition,
+  BlockId,
   Booking,
   PlainObject,
   PluginApi,
@@ -38,8 +39,10 @@ type FoundBlock = { definition: BlockDefinition; plugin: string };
 
 export type EngineState = RunParts & {
   sendMessage(message: RunMessage): void;
-  // Called by a breakpoint block. A headless run never pauses.
-  pauseRun(): void;
+  // Called by a breakpoint block, or on reaching a block in `pauseAt`, which it names. A headless run never pauses.
+  pauseRun(block?: BlockId): void;
+  // The run pauses each time it reaches one of these blocks, as Play asked.
+  pauseAt: ReadonlySet<BlockId>;
   // A headless run has no screen, so it books nothing.
   bookHighlight(runTime: number, highlight: Highlight): void;
   blocks: Map<string, FoundBlock>;
@@ -117,6 +120,7 @@ export function createEngineState(parts: StateParts): EngineState {
     failureCounts: new Map(),
     runEdits: 0,
     bookings: [],
+    pauseAt: new Set(),
   };
 }
 

@@ -59,8 +59,9 @@ test('Copy code puts the whole code on the clipboard and says so', async () => {
   vi.stubGlobal('navigator', { clipboard: { writeText } });
   const { record } = await showCode(makeProject({ b1: { name: 'turtle.clear' } }, ['b1']));
 
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy code' }));
     await Promise.resolve();
   });
 
@@ -99,4 +100,23 @@ test('the code is written again only when the project changes, not each time the
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
   expect(record.reads).toBe(readsBefore);
+});
+
+test('How to write it writes no examples while it is closed', async () => {
+  await showCode(SQUARE);
+
+  expect(screen.queryByRole('searchbox', { name: 'Find a block by its code' })).toBeNull();
+});
+
+test('How to write it finds a block by its code', async () => {
+  await showCode(SQUARE);
+  fireEvent.click(screen.getByText('How to write it'));
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a block by its code' }), {
+    target: { value: 'penup' },
+  });
+
+  expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    'await mouse.penUp();',
+  ]);
 });

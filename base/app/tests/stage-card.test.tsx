@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { createPortal } from 'react-dom';
 import { afterEach, expect, onTestFinished, test } from 'vitest';
 import type { PieceDefinition, PlainValue } from '@rbs/plugin-api';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
-import { SEA_WITH_PIECES, SEA_WORDS, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES, SEA_WORDS } from './sea-pieces';
 
 afterEach(cleanup);
 
@@ -43,60 +45,66 @@ test('the header shows the stage icon before its name, like a tool window', asyn
   expect(header?.firstElementChild?.classList.contains('rbs-icon-stage')).toBe(true);
 });
 
-test('the hide button folds the card into its header bar, with focus on the show button', async () => {
+test('minimize puts the stage in the tray, with focus on its chip', async () => {
   await showWindow();
+  screen.getByRole('button', { name: 'Minimize the stage' }).focus();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Minimize the stage' }));
 
-  const showButton = within(stageCard()).getByRole('button', { name: 'Show the stage' });
-  expect(document.activeElement).toBe(showButton);
-  expect(within(stageCard()).getByRole('heading', { name: 'Stage' })).toBeTruthy();
-  expect(within(stageCard()).queryByRole('button', { name: 'Full screen' })).toBeNull();
+  expect(stageCard().dataset.mode).toBe('minimized');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Bring back Stage' }));
 });
 
-test('the piece stays on the page while the card is hidden, so its drawing is kept', async () => {
+test('the piece stays on the page while the stage is minimized, so its drawing is kept', async () => {
   await showWindow();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Minimize the stage' }));
 
   expect(stageCard().textContent).toContain('waves');
 });
 
-test('the show button brings the card back, with focus on the hide button', async () => {
+test('a stage hidden by an older version opens minimized', async () => {
   await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'hidden' } } });
 
-  fireEvent.click(within(stageCard()).getByRole('button', { name: 'Show the stage' }));
-
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide the stage' }));
+  expect(stageCard().dataset.mode).toBe('minimized');
 });
 
 test('full screen is left with Escape, which does not stop the program', async () => {
   const shown = await showWindow();
-  fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
-  const leaveButton = screen.getByRole('button', { name: 'Leave full screen' });
-  expect(document.activeElement).toBe(leaveButton);
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
+  const backButton = screen.getByRole('button', { name: 'Back to window' });
+  expect(document.activeElement).toBe(backButton);
 
-  fireEvent.keyDown(leaveButton, { key: 'Escape' });
+  fireEvent.keyDown(backButton, { key: 'Escape' });
 
   expect(stageCard().dataset.mode).toBe('card');
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Full screen' }));
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Maximize the stage' }));
   expect(shown.calls).not.toContainEqual(['stop']);
 });
 
 test('Escape stops the program again once full screen is left', async () => {
   const shown = await showWindow();
-  fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
-  fireEvent.keyDown(screen.getByRole('button', { name: 'Leave full screen' }), { key: 'Escape' });
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Back to window' }), { key: 'Escape' });
 
-  fireEvent.keyDown(screen.getByRole('button', { name: 'Full screen' }), { key: 'Escape' });
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Maximize the stage' }), { key: 'Escape' });
 
   expect(shown.calls).toContainEqual(['stop']);
+});
+
+test('Escape leaves full screen even when focus is outside the stage, and does not stop the program', async () => {
+  const shown = await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'full' } } });
+
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+
+  expect(stageCard().dataset.mode).toBe('card');
+  expect(shown.calls).not.toContainEqual(['stop']);
 });
 
 test('the mode is remembered for this layout size, not in the project', async () => {
   const shown = await showWindow();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
 
   expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({ mode: 'full' });
   expect(shown.program.read().settings).toEqual({});
@@ -114,72 +122,135 @@ test('the stage keeps the aspect ratio its piece gives', async () => {
   expect(stageCard().style.getPropertyValue('--rbs-stage-ratio')).toBe('2');
 });
 
-test('arrow keys on the title move the card, and Shift with arrow keys resizes it', async () => {
-  const place = { x: 100, y: 50, width: 300 };
-  const shown = await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'card', place } } });
+test('full screen shows one labelled button back, and no Play of its own', async () => {
+  await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'full' } } });
+
+  expect(within(stageCard()).getByRole('button', { name: 'Back to window' }).textContent).toBe(
+    'Back to window',
+  );
+  expect(within(stageCard()).queryByRole('button', { name: 'Play' })).toBeNull();
+});
+
+test('arrow keys on the title move the window to the next corner; Shift and arrows change its width', async () => {
+  const shown = await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'card' } } });
   giveSizes(stageCard());
   const title = within(stageCard()).getByRole('heading', { name: 'Stage' });
 
-  fireEvent.keyDown(title, { key: 'ArrowRight' });
-  fireEvent.keyDown(title, { key: 'ArrowDown', shiftKey: true });
+  fireEvent.keyDown(title, { key: 'ArrowDown' });
+  fireEvent.keyDown(title, { key: 'ArrowLeft' });
+  fireEvent.keyDown(title, { key: 'ArrowRight', shiftKey: true });
 
   expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
     mode: 'card',
-    place: { x: 116, y: 50, width: 316 },
+    corner: 'bottom-left',
+    width: 316,
   });
-  expect(stageCard().style.left).toBe('116px');
+  expect(stageCard().style.left).toBe('16px');
 });
 
-test('"stays inside the workspace": a key move past the edge stops at it', async () => {
-  const place = { x: 690, y: 0, width: 300 };
-  const shown = await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'card', place } } });
-  giveSizes(stageCard());
-
-  fireEvent.keyDown(within(stageCard()).getByRole('heading', { name: 'Stage' }), {
-    key: 'ArrowRight',
-  });
-
-  expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
-    mode: 'card',
-    place: { x: 700, y: 0, width: 300 },
-  });
-});
-
-test('dragging the header moves the card and remembers where it was dropped', async () => {
-  const place = { x: 100, y: 50, width: 300 };
-  const shown = await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'card', place } } });
+test('a window dropped after a drag snaps to the nearest corner', async () => {
+  const shown = await showWindow();
   giveSizes(stageCard());
   const header = within(stageCard()).getByRole('heading', { name: 'Stage' });
 
+  // happy-dom puts the card at 0, 0; dragged to the lower right quarter, it lands in that corner.
   fireEvent.pointerDown(header, { button: 0, pointerId: 1, clientX: 0, clientY: 0 });
-  fireEvent.pointerMove(header, { pointerId: 1, clientX: 40, clientY: 30 });
+  fireEvent.pointerMove(header, { pointerId: 1, clientX: 600, clientY: 300 });
+  expect(stageCard().style.left).toBe('600px');
   fireEvent(header, new Event('lostpointercapture', { bubbles: true }));
 
   expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
     mode: 'card',
-    place: { x: 140, y: 80, width: 300 },
+    corner: 'bottom-right',
+  });
+  expect(stageCard().style.right).toBe('16px');
+  expect(stageCard().style.bottom).toBe('64px');
+});
+
+test('in a right corner the grip faces the workspace, so dragging it left makes the window wider', async () => {
+  const stored = { 'app.stageCard.desktop': { mode: 'card', corner: 'top-right' } };
+  const shown = await showWindow({ stored });
+  giveSizes(stageCard());
+  const grip = stageCard().querySelector('.rbs-card-resize');
+  if (grip === null) throw new Error('The stage window has no resize grip');
+
+  fireEvent.pointerDown(grip, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });
+  fireEvent.pointerMove(grip, { pointerId: 1, clientX: 360, clientY: 0 });
+  fireEvent(grip, new Event('lostpointercapture', { bubbles: true }));
+
+  expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
+    mode: 'card',
+    corner: 'top-right',
+    width: 340,
   });
 });
 
-test('right to left, the resize corner is on the left, so dragging it left makes the card wider', async () => {
+test('right to left, the window starts in the top left corner', async () => {
   onTestFinished(() => {
     document.documentElement.dir = '';
   });
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
   const rightToLeft = makeFindText(makePseudoLanguage('en-x-rtl', english), english);
-  const place = { x: 400, y: 50, width: 300 };
-  const stored = { 'app.stageCard.desktop': { mode: 'card', place } };
-  const shown = await showWindow({ stored, findText: rightToLeft });
-  giveSizes(stageCard());
-  const corner = stageCard().querySelector('.rbs-card-resize');
-  if (corner === null) throw new Error('The card has no resize corner');
 
-  fireEvent.pointerDown(corner, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });
-  fireEvent.pointerMove(corner, { pointerId: 1, clientX: 360, clientY: 0 });
-  fireEvent(corner, new Event('lostpointercapture', { bubbles: true }));
+  await showWindow({ findText: rightToLeft });
 
-  expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
-    mode: 'card',
-    place: { x: 360, y: 50, width: 340 },
+  expect(stageCard().dataset.corner).toBe('top-left');
+});
+
+const NET_BUTTON: PieceDefinition = {
+  name: 'net',
+  space: 'stage.buttons',
+  order: 10,
+  label: 'sea.net',
+  icon: 'grid',
+  act: (api) => {
+    api.notify('net');
+  },
+};
+
+test('a stage.buttons piece shows in the stage header, before minimize', async () => {
+  await showWindow({
+    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_BUTTON] },
   });
+
+  const header = within(stageCard())
+    .getAllByRole('button')
+    .map((button) => button.getAttribute('aria-label'));
+
+  expect(header.slice(0, 3)).toEqual(['Net', 'Minimize the stage', 'Maximize the stage']);
+});
+
+test('a stage.buttons piece stays in the header in full screen', async () => {
+  await showWindow({
+    stored: { 'app.stageCard.desktop': { mode: 'full' } },
+    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_BUTTON] },
+  });
+
+  expect(within(stageCard()).getByRole('button', { name: 'Net' })).toBeDefined();
+});
+
+const MENU_NAME = 'Nets';
+
+// Like a menu a header button opens: drawn on the page, outside the header.
+const NET_MENU: PieceDefinition = {
+  ...NET_BUTTON,
+  act: undefined,
+  view: () => createPortal(<div role="listbox" aria-label={MENU_NAME} />, document.body),
+};
+
+test('a press in a menu a stage button opened does not drag the stage window', async () => {
+  await showWindow({
+    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), NET_MENU] },
+  });
+  giveSizes(stageCard());
+  const menu = screen.getByRole('listbox', { name: MENU_NAME });
+  const leftBefore = stageCard().style.left;
+
+  fireEvent.pointerDown(menu, { button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+  // The header would hold the pointer during a drag, so the move comes to it.
+  const header = stageCard().querySelector('.rbs-card-header');
+  if (header === null) throw new Error('The stage window has no header');
+  fireEvent.pointerMove(header, { pointerId: 1, clientX: 600, clientY: 300 });
+
+  expect(stageCard().style.left).toBe(leftBefore);
 });

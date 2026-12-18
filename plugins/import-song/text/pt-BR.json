@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Importar música",
+  "description": "Transforme um arquivo de música, como MIDI, ABC ou MusicXML, em blocos que tocam a mesma música.",
+  "import-music": {
+    "label": "importar música",
+    "help": "Clique para abrir Importar música. Escolha um arquivo de música: cada parte dele vira uma sequência iniciar, e todas tocam juntas."
+  },
+  "chooseFile": "Escolher um arquivo de música",
+  "addParts": "Adicionar ao projeto",
+  "noFile": "Escolha um arquivo de música ({types}). Cada parte da música vira a sua própria sequência iniciar, e todas tocam juntas.",
+  "fileRead": "O arquivo foi lido. Escolha as partes para adicionar.",
+  "added": "As partes foram adicionadas como sequências iniciar. Um Desfazer tira todas de volta.",
+  "unknownType": "Importar música não consegue ler esse tipo de arquivo.",
+  "notReadable": "Não foi possível ler esse arquivo.",
+  "noNotes": "Essa música não tem notas.",
+  "manyBlocks": "As partes escolhidas fazem {count} blocos, mais que {limit}. Um projeto tão grande pode ficar lento, então talvez seja melhor adicionar menos partes.",
+  "howItReads": "As notas MIDI vão para a nota de 1/16 mais próxima, ou para uma tercina. A força de cada nota, as apojaturas e outros ornamentos ficam de fora.",
+  "tune": "Melodia",
+  "tuneNumber": "Melodia {number}",
+  "parts": "Partes",
+  "add": "Adicionar",
+  "part": "Parte",
+  "instrument": "Instrumento",
+  "notes": "Notas",
+  "blocks": "Blocos",
+  "drums": "Bateria",
+  "partNumber": "Parte {number}",
+  "steps": {
+    "import": "Importar um arquivo de música"
+  },
+  "toolLine": "Transforme um arquivo MIDI, ABC ou MusicXML em blocos",
+  "dropHere": "Solte um arquivo de música aqui",
+  "dropTypes": "{types}, ou aperte para escolher um"
+}

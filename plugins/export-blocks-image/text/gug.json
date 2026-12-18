@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Bloque ta’ãnga",
+  "description": "Oñongatu peteĩ ta’ãnga ne bloque rehegua, archivo SVG térã PNG ramo.",
+  "svgLabel": "Bloque ta’ãnga (SVG)",
+  "pngLabel": "Bloque ta’ãnga (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Eñongatu peteĩ ta'ãnga bloque-kuéra rehegua (SVG)"
+    }
+  }
+}

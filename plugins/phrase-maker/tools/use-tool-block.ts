@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import { replaceRows, rowKey } from '../grid';
 import type { Grid, GridRow } from '../grid';
-import { listenToProjectChanges } from '../project-changes';
 import { readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
 
@@ -34,7 +33,7 @@ export function useToolBlock({ api, openedFrom, plugins, firstRows, takeRows }: 
   );
   useEffect(() => {
     if (openedFrom === undefined) return;
-    return listenToProjectChanges(() => {
+    return api.messages.on('program.changed', () => {
       const project = api.program.read();
       const isThere = project.blocks[openedFrom] !== undefined;
       setIsLinked(isThere);

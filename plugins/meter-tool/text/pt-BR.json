@@ -1,5 +1,36 @@
 {
+  "title": "Metro",
+  "description": "Escolha as batidas de um compasso e quais delas são fortes, ouça e guarde como blocos.",
+  "templates": {
+    "meter": "metro"
+  },
   "meter": {
-    "label": "metro"
+    "label": "metro",
+    "help": "Clique para abrir a ferramenta Metro. Coloque um bloco definir metro dentro para começar pelo metro dele."
+  },
+  "play": "Executar",
+  "stop": "Parar",
+  "makeBlocks": "Criar blocos",
+  "beats": "Batidas por compasso",
+  "beatValue": "Valor da batida",
+  "beatValueTop": "Valor da batida, número de cima",
+  "beatValueBottom": "Valor da batida, número de baixo",
+  "over": "/",
+  "hint": "Aperte uma batida para deixar ela forte ou fraca. Batidas fortes tocam mais agudo.",
+  "strongBeats": "Batidas fortes",
+  "beat": "Batida {number}",
+  "toolLine": "Escolha as batidas de cada compasso",
+  "commonBeatValues": "Valores de batida comuns",
+  "strong": "forte",
+  "weak": "fraca",
+  "status": {
+    "strong": "{sign}: batidas fortes {beats}",
+    "noStrong": "{sign}: nenhuma batida forte",
+    "made": "Os blocos de metro foram feitos. Desfazer tira eles de volta."
+  },
+  "more": "Mais ações",
+  "reset": "Voltar ao metro do bloco da ferramenta",
+  "steps": {
+    "makeMeter": "Criar blocos de metro"
   }
 }

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import type { PluginContents, ToolDefinition, ToolProps } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
-import { showWindow, SEA_WITH_PIECES } from './window-setup';
+import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES } from './sea-pieces';
 import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
@@ -18,7 +19,7 @@ const NET_WORDS = { start: 'Start a grid', done: 'Done', keep: 'Keep a knot' };
 function NetView({ api, toolWindow }: ToolProps) {
   return (
     <div>
-      <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}, ${toolWindow.mode}`}</p>
+      <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}`}</p>
       <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
       <p>{`kept ${toolWindow.savedWork === undefined ? 'nothing' : JSON.stringify(toolWindow.savedWork)}`}</p>
       <button
@@ -87,7 +88,19 @@ const NET: ToolDefinition = {
 };
 const CRAB: ToolDefinition = { ...NET, name: 'crab', title: 'sea.crab', view: BrokenView };
 const KEEPER: ToolDefinition = { ...NET, name: 'keeper', title: 'sea.keeper', view: KeeperView };
-const SEA_WITH_TOOLS: PluginContents = { ...SEA_WITH_PIECES, tools: [NET, CRAB, KEEPER] };
+// A tool that first opens docked starts in the side panel.
+const HARBOUR: ToolDefinition = {
+  ...NET,
+  name: 'harbour',
+  title: 'sea.harbour',
+  description: 'sea.tide',
+  color: 'sea.waves',
+  opensDocked: true,
+};
+const SEA_WITH_TOOLS: PluginContents = {
+  ...SEA_WITH_PIECES,
+  tools: [NET, CRAB, KEEPER, HARBOUR],
+};
 
 async function showWithTools() {
   const shown = await showWindow({ contents: SEA_WITH_TOOLS });
@@ -106,7 +119,7 @@ test('"Tool windows: open": a tool opens as a dialog that takes focus, with its 
 
   const dialog = screen.getByRole('dialog', { name: 'Net' });
   expect(document.activeElement).toBe(dialog);
-  expect(within(dialog).getByText('net from b7, floating')).toBeTruthy();
+  expect(within(dialog).getByText('net from b7')).toBeTruthy();
   expect(within(dialog).getByText('has api')).toBeTruthy();
 });
 
@@ -187,17 +200,42 @@ test('"crash contained": a tool that throws says so, with Reopen and Close, and 
 test('"dock": docking moves the window beside the side panels, and the choice is remembered', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
+  expect(screen.getByRole('dialog', { name: 'Net' }).dataset.mode).toBe('floating');
 
   fireEvent.click(screen.getByRole('button', { name: 'Dock beside the side panels' }));
 
   const docked = screen.getByRole('complementary', { name: 'Docked tools' });
-  expect(within(docked).getByText('net from nowhere, docked')).toBeTruthy();
+  expect(within(docked).getByRole('dialog', { name: 'Net' })).toBeTruthy();
   expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
     'sea.net': { isDocked: true },
   });
 });
 
-test('"maximize, roll up": maximize fills the workspace; roll up keeps only the title bar', async () => {
+test('a tool that first opens docked starts in the side panel until the user floats it', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.harbour');
+  const docked = screen.getByRole('complementary', { name: 'Docked tools' });
+  expect(within(docked).getByRole('dialog', { name: 'Harbour' })).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Float over the window' }));
+
+  expect(screen.getByRole('dialog', { name: 'Harbour' }).dataset.mode).toBe('floating');
+  expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
+    'sea.harbour': { isDocked: false },
+  });
+});
+
+test("the header shows the tool's coloured tile, its title and its one line", async () => {
+  const shown = await showWithTools();
+  shown.open('sea.harbour');
+  const header = byTarget('tool.sea.harbour').querySelector('.rbs-tool-header');
+
+  const tile = header?.querySelector<HTMLElement>('.rbs-tool-tile');
+  expect(tile?.style.background).toBe('var(--block-sea-waves-fill)');
+  expect(header?.querySelector('.rbs-tool-line')?.textContent).toBe('Tide');
+});
+
+test('"maximize": maximize fills the workspace, and Ctrl+Shift+M brings it back', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   const dialog = screen.getByRole('dialog', { name: 'Net' });
@@ -206,10 +244,8 @@ test('"maximize, roll up": maximize fills the workspace; roll up keeps only the 
   expect(dialog.dataset.maximized).toBe('true');
   expect(screen.getByRole('main', { name: 'Workspace' }).contains(dialog)).toBe(true);
   fireEvent.keyDown(dialog, { key: 'M', ctrlKey: true, shiftKey: true });
-  expect(dialog.dataset.maximized).toBeUndefined();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Roll up' }));
-  expect(within(dialog).queryByText('Start a grid')).toBeNull();
+  expect(dialog.dataset.maximized).toBeUndefined();
 });
 
 test('"positions remembered": Alt and arrow keys move the window, and its place is stored for this layout', async () => {
@@ -225,7 +261,7 @@ test('"positions remembered": Alt and arrow keys move the window, and its place 
   fireEvent.keyDown(dialog, { key: 'ArrowDown', altKey: true, shiftKey: true });
 
   expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
-    'sea.net': { isDocked: false, place: { x: 32, y: 16, width: 420, height: 336 } },
+    'sea.net': { place: { x: 32, y: 16, width: 420, height: 336 } },
   });
 });
 
@@ -241,6 +277,15 @@ test('"sheets on phone": on a phone a tool is a full-screen sheet, and only the 
   expect(net.dataset.mode).toBe('sheet');
   expect(net.hidden).toBe(true);
   expect(screen.getByRole('dialog', { name: 'Crab' }).hidden).toBe(false);
+});
+
+test('a phone sheet has no minimize button: it already fills the screen', async () => {
+  fakePhoneScreen();
+  const shown = await showWithTools();
+
+  shown.open('sea.net');
+
+  expect(screen.queryByRole('button', { name: 'Minimize' })).toBeNull();
 });
 
 test('a tool keeps its work for the tool block that opened it, and gets it back only from that block', async () => {

@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { ProjectSlotValue } from '@rbs/plugin-api';
-import type { FoundBlock, NewBlock } from '../../tools/services';
+import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock } from '../../tools/services';
 import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showStaircase, TEMPO } from './show-staircase';
 
@@ -78,6 +78,12 @@ test('a stair above 16744.04 Hz is refused with a message', async () => {
   expect(screen.getByRole('status').textContent).toMatch(/outside/);
 });
 
+// Clear is in the ⋯ menu.
+function chooseMore(item: string): void {
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: item }));
+}
+
 test('Undo takes back the last stair added, and Clear the rest; the block’s stair stays', async () => {
   await showStaircase([SOL_3]);
   clickStair('sol 3');
@@ -85,9 +91,23 @@ test('Undo takes back the last stair added, and Clear the rest; the block’s st
 
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   expect(stairTexts()).toHaveLength(2);
-  fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  chooseMore('Clear');
 
   expect(stairTexts()).toEqual(['Play196.00 Hz, sol 3, ratio 1/1']);
+});
+
+test('Undo sits in the action bar after Save as action, and is off until a stair is added', async () => {
+  await showStaircase([SOL_3]);
+
+  const bar = [...document.querySelectorAll('.rbs-tool-actions > button')];
+
+  expect(bar.map((button) => button.textContent)).toEqual([
+    'Play up and down',
+    'Play chord',
+    'Save as action',
+    'Undo',
+  ]);
+  expect(screen.getByRole('button', { name: 'Undo' })).toHaveProperty('disabled', true);
 });
 
 test('Play up and down plays each stair for a beat, lowest to highest and back', async () => {
@@ -100,8 +120,36 @@ test('Play up and down plays each stair for a beat, lowest to highest and back',
   });
 
   expect(record.played.map((note) => Math.round(note.hz))).toEqual([196, 262, 196]);
-  const playScale = screen.getByRole('button', { name: 'Play up and down' });
-  expect(playScale.getAttribute('aria-pressed')).toBe('false');
+  expect(screen.getByRole('button', { name: 'Play up and down' })).toBeTruthy();
+});
+
+test('Play up and down is the first and only main action', async () => {
+  await showStaircase([SOL_3, DO_4]);
+
+  const bar = screen.getByRole('button', { name: 'Play up and down' }).parentElement;
+
+  expect(bar?.querySelector('button')?.textContent).toBe('Play up and down');
+  expect(document.querySelectorAll('.rbs-tool-main')).toHaveLength(1);
+});
+
+test('the status line says how many stairs there are and what a click adds', async () => {
+  await showStaircase([SOL_3]);
+
+  clickStair('sol 3');
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Stairs: 2. Click a stair to add one 3/2 higher.',
+  );
+});
+
+test('after Save as action the status line says what it made and that undo takes it back', async () => {
+  await showStaircase([SOL_3]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'Made the pitch staircase action. Undo takes it back.',
+  );
 });
 
 test('Play chord plays every stair at once', async () => {

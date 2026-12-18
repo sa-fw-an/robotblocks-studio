@@ -1,6 +1,6 @@
 # import-song plugin
 
-Import Music: a music file becomes blocks that play the same music, one Start stack for each
+Import music: a music file becomes blocks that play the same music, one Start stack for each
 part, added in one edit step, so one undo takes them all back. This plugin owns the one window
 and the one writer. Each file type is read by its own plugin (a **reader**): `import-midi` reads
 MIDI files. A reader turns its file into one plain shape, an imported song, so every file type
@@ -10,15 +10,15 @@ becomes blocks the same way.
 
 | Palette | Blocks |
 |---|---|
-| Tools (`tools.tools`) | `import-music` (Start, trigger `tool`): a click opens Import Music |
+| Tools (`tools.tools`) | `import-music` (Start, trigger `tool`): a click opens Import music |
 
-The tool reads nothing from the block's mouth. Settings › Tools… opens it too.
+The tool reads nothing from the block's mouth. The tools list opens it too.
 
 ## The tool
 
-- **Open from the app:** a music file chosen with the app's Open a file… or dropped on the window
-  opens Import Music with the file already read and its parts listed, as if chosen here. If the
-  window is open, the new file replaces what it showed.
+- **Open from the app:** a music file opened or dropped on the window opens Import music with
+  it read and its parts listed. If the window is open, the new file replaces what it showed.
+- **Add to project** comes first in the bar. Until a file is read, a drop target fills the window.
 - **Choose a music file** opens the browser's file picker, which offers every file ending a reader
   reads. The ending chooses the reader, so `song.MID` is read as MIDI. The file is read at once,
   and its parts are listed in a table: a box to choose each, its name (or "Part 2"), its instrument
@@ -40,7 +40,7 @@ gives the file's songs, each with a title, or the text key of a problem. It must
 file is the user's own, so anything in it may be wrong.
 
 `addReader` also adds a file opener for those endings with the reader plugin's `api.files`, so
-the app's Open a file… and a dropped file open them in Import Music. It is the reader plugin's
+the app's Open a file… and a dropped file open them in Import music. It is the reader plugin's
 opener, so its problems are the reader's own text keys, and it goes when the reader plugin stops.
 The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the
 window, and says it handled the file.
@@ -101,18 +101,18 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 ## Needs
 
-- `tools`: the Tools palette, and `addStacksStep` to add every part in one edit step.
+- `tools`: the Tool blocks palette, and `addStacksStep` to add every part in one edit step.
 - `music`: `music.key`'s `spellPitch`, to name pitches the file doesn't spell; and its blocks.
 - `drums`, `logic`: the blocks the stacks are made of.
 - `sound`: the instrument names shown in the table (`sound.names`).
+- `score`: the General MIDI table the MIDI exporter writes by (`general-midi.ts` reads it back).
 
 ## Services it gives
 
 - `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
-  `instrumentOf(program)` (our nearest instrument for each General MIDI program, so every program
-  the MIDI exporter writes comes back as its instrument) and `drumOf(key)` (the kit sound General
-  MIDI names for a drum key, like `splash` for 55, which the clang also writes; else the kick).
-  `drumOfKeyAt(key, placed)` keeps a notation file's placed drum if the key is one of its keys.
+  `instrumentOf(program)` and `drumOf(key)` (the score's table read back, a drum by its short
+  name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
+  keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by

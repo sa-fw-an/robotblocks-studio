@@ -32,5 +32,24 @@
   "seconds": "{seconds} segundos",
   "endedWithError": "Un bloque tuvo un error, así que puede faltar aquí algo de lo que toca el proyecto.",
   "endedAtTimeLimit": "El proyecto toca durante más de {seconds} segundos, así que solo se cuenta el principio.",
-  "endedAtBlockLimit": "El proyecto ejecuta demasiados bloques para terminar, así que solo se cuenta el principio."
+  "endedAtBlockLimit": "El proyecto ejecuta demasiados bloques para terminar, así que solo se cuenta el principio.",
+  "toolLine": "Lo que tu proyecto usa y toca",
+  "total": "{count} bloques en el proyecto",
+  "rubric": {
+    "title": "Habilidades usadas",
+    "caption": "Cuántos tipos de bloque de cada área",
+    "areas": {
+      "rhythm": "Ritmo",
+      "pitch": "Altura",
+      "tone": "Timbre",
+      "mouse": "Ratón",
+      "pen": "Lápiz",
+      "number": "Número",
+      "flow": "Flujo",
+      "action": "Acción",
+      "sensors": "Sensores",
+      "media": "Medios",
+      "mice": "Ratones"
+    }
+  }
 }

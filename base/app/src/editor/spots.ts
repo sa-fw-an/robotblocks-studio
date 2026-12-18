@@ -1,12 +1,11 @@
-import { START_MOUTH, isList } from '@rbs/plugin-api';
+import { START_MOUTH, isList, listChain, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Position, Project, Shape, SlotDefinition } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockForm } from './block-form';
 import { isSlotHidden, readBlockForm } from './block-form';
 import { formOf, listMovingIds, movingLast, movingTop } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
-import { findPlaces, listChain, slotItems, sortStacks } from './project-places';
+import { findPlaces, slotItems, sortStacks } from './project-places';
 import type { Places } from './project-places';
 import { slotWants, valueFits } from './value-fit';
 
@@ -46,7 +45,7 @@ function spotsAlongChain(
   spotsOf: (id: BlockId, form: BlockForm) => Spot[],
 ): Spot[] {
   const spots: Spot[] = [];
-  for (const id of listChain(search.project.blocks, first)) {
+  for (const id of listChain(search.project, first)) {
     if (search.moving.has(id)) continue;
     spots.push(...spotsOf(id, formOf(search.registry, search.project, search.places, id)));
   }

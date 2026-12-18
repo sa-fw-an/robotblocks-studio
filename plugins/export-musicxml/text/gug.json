@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML ñeguenohẽ",
+  "description": "Oñongatu mba’epu peteĩ proyecto ombopúva MusicXML ramo, umi programa notación rehegua, ko’ãicha MuseScore, ombojurujáva kuatia mba’epu ramo.",
+  "label": "MusicXML kuatia mba’epu",
+  "save-musicxml": {
+    "label": "ñongatu MusicXML ramo",
+    "slots": {
+      "file": "marandurenda"
+    },
+    "help": "Oñongatu mba’epu ko ñemboguata ombopúva ko’ãgaite peve MusicXML marandurenda ramo."
+  }
+}

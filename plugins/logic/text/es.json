@@ -26,6 +26,7 @@
     "divideByZero": "No se puede dividir entre cero.",
     "noAnswer": "No hay respuesta para eso.",
     "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero.",
+    "notFromMinusOneToOne": "Esto necesita un número entre −1 y 1, pero es {value}.",
     "emptyRange": "«Desde bajo» y «desde alto» tienen que ser números distintos.",
     "notWhole": "Los dos números tienen que ser enteros, pero son {left} y {right}."
   },
@@ -197,6 +198,16 @@
     "slots": { "value": "número" },
     "help": "Devuelve el número entero igual o menor que este número: 2.5 se vuelve 2."
   },
+  "round": {
+    "label": "redondear",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número entero más cercano: 2.5 se vuelve 3 y 2.4 se vuelve 2."
+  },
+  "round-up": {
+    "label": "redondear arriba",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número entero igual o mayor que este número: 2.5 se vuelve 3."
+  },
   "random": {
     "label": "al azar",
     "slots": { "from": "de", "to": "a" },
@@ -242,6 +253,54 @@
     "label": "mcm",
     "slots": { "left": "izquierda", "right": "derecha" },
     "help": "Devuelve el menor número entero que los dos números dividen: el mcm de 4 y 6 es 12."
+  },
+  "sin": {
+    "label": "sen",
+    "slots": { "value": "ángulo" },
+    "help": "Devuelve el seno de un ángulo en radianes. π radianes es media vuelta."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "ángulo" },
+    "help": "Devuelve el coseno de un ángulo en radianes. π radianes es media vuelta."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "ángulo" },
+    "help": "Devuelve la tangente de un ángulo en radianes. π radianes es media vuelta."
+  },
+  "asin": {
+    "label": "asen",
+    "slots": { "value": "número" },
+    "help": "Devuelve el ángulo, en radianes, cuyo seno es este número. El número debe estar entre −1 y 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "número" },
+    "help": "Devuelve el ángulo, en radianes, cuyo coseno es este número. El número debe estar entre −1 y 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "número" },
+    "help": "Devuelve el ángulo, en radianes, cuya tangente es este número."
+  },
+  "to-degrees": {
+    "label": "a grados",
+    "slots": { "value": "ángulo" },
+    "help": "Convierte un ángulo en radianes a grados: π se vuelve 180."
+  },
+  "to-radians": {
+    "label": "a radianes",
+    "slots": { "value": "ángulo" },
+    "help": "Convierte un ángulo en grados a radianes: 180 se vuelve π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Devuelve π, más o menos 3.14159: cuántas veces cabe el ancho de un círculo en su borde."
+  },
+  "e": {
+    "label": "e",
+    "help": "Devuelve el número e, más o menos 2.71828."
   },
   "and": {
     "label": "y",

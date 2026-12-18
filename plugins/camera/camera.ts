@@ -23,9 +23,10 @@ export const browserCameraDevices: CameraDevices = {
     video.playsInline = true;
     video.srcObject = stream;
     await video.play();
+    // One canvas for every snapshot, as a `show` loop takes one each pass.
+    const canvas = document.createElement('canvas');
     return {
       snapshot: () => {
-        const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         canvas.getContext('2d')?.drawImage(video, 0, 0);
@@ -46,7 +47,8 @@ export type Camera = {
   close(): void;
 };
 
-function letGo(stream: MediaStream | undefined): void {
+/** Stops every track of a stream, so the camera's light goes off. */
+export function letGo(stream: MediaStream | undefined): void {
   for (const track of stream?.getTracks() ?? []) track.stop();
 }
 
@@ -59,7 +61,8 @@ type CameraState = {
   isWanted: boolean;
 };
 
-async function askForStream(devices: CameraDevices): Promise<MediaStream | undefined> {
+/** Asks the browser for the camera. Undefined when the user says no or there is no camera. */
+export async function askForStream(devices: CameraDevices): Promise<MediaStream | undefined> {
   try {
     return await devices.askForStream();
   } catch {

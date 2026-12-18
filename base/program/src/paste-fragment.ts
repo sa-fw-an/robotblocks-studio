@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { assetIdOf, isList, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   Change,
   EditStep,
@@ -11,16 +11,12 @@ import type {
 } from '@rbs/plugin-api';
 import { adjustIncoming } from './adjust-incoming';
 import { sortedBlocks } from './block-order';
-import { assetIdOf, FRAGMENT_MARKER } from './copy-blocks';
-import { pluggedBlockId } from './links';
+import { FRAGMENT_MARKER } from './copy-blocks';
+import { checkBlockCount, countBlocks } from './block-limit';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
 import { isFields } from './project-shape';
-import { ProjectFileError } from './read-project-file';
-
-// The most blocks a project may hold (not final). The editor's 1,000 and 5,000 are speed goals, not limits.
-const MAX_PROJECT_BLOCKS = 50_000;
 
 /** What a paste needs from the App: where it goes, new ids, and which asset bytes this browser has. */
 export type PasteSetup = {
@@ -127,8 +123,7 @@ export type Join = { from: Position; way: IncomingWay; setup: ProgramSetup };
 
 // Refused as a whole, so nothing changes.
 function checkBlockLimit(incoming: Project, target: Project): void {
-  const total = Object.keys(target.blocks).length + Object.keys(incoming.blocks).length;
-  if (total > MAX_PROJECT_BLOCKS) throw new ProjectFileError('tooManyBlocks');
+  checkBlockCount(countBlocks(target) + countBlocks(incoming));
 }
 
 /** One edit step adding an opened project's files, blocks and stacks with new ids, after the plugins adjust them. Paste and merge share it. Throws `tooManyBlocks` if the project would go over its block limit. */

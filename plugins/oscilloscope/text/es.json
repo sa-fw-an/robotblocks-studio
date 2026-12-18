@@ -9,5 +9,10 @@
   "zoomOut": "Alejar",
   "pause": "Pausa",
   "wave": "La onda del sonido de la tortuga {thread} ahora",
-  "noSound": "Toca el proyecto para ver una onda por cada tortuga que suene."
+  "noSound": "Toca el proyecto para ver una onda por cada tortuga que suene.",
+  "toolLine": "Mira la onda del sonido mientras suena",
+  "play": "Tocar",
+  "zoomShown": "{zoom}×",
+  "turtles": "Tortugas sonando: {count}",
+  "noStart": "Nada empieza con Tocar todavía. Añade un bloque empezar y pulsa Tocar."
 }

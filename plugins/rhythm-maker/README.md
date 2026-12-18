@@ -1,8 +1,17 @@
 # rhythm-maker plugin
 
-The Rhythm Maker tool. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
+The Rhythm maker tool. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
 
-The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a drum ruler, and each `music.set-instrument` an instrument ruler, as long as the `music.rhythm` blocks inside it. An instrument ruler plays middle C on its instrument. A `logic.repeat` with a plain number inside it adds the pieces in its mouth that many times, at most 256 pieces in all, so repeats inside repeats can't freeze the page. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+The `rhythm-maker` block sits in the Tool blocks palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a drum ruler, and each `music.set-instrument` an instrument ruler, as long as the `music.rhythm` blocks inside it. An instrument ruler plays middle C on its instrument. A `logic.repeat` with a plain number inside it adds the pieces in its mouth that many times, at most 256 pieces in all, so repeats inside repeats can't freeze the page. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+
+The window follows the tool recipe. **Play all** is the main action, first; **Save rhythms** and
+**Undo** follow it, and **Save drum machine** and **Clear** wait in the ⋯ menu. Under the bar, chips
+pick the mode and, at the far end, **Rows** or **Circle view**. The rulers fill the window: each
+ruler is as long as its share of the longest one, and each piece as long as it lasts, so the rulers
+line up in time at any width; a piece never gets too thin to press, and the rulers scroll when
+there are too many pieces. The status line counts the pieces and rests and says what a click does
+in the chosen mode; while it plays, or while Tap counts in and listens, it says so. In the tools
+list it is under Make music, in the drum blocks' colour.
 
 A click on a piece does what the mode says:
 
@@ -11,7 +20,7 @@ A click on a piece does what the mode says:
 - **Rest**: makes it silent, or sounding again;
 - **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes. A tap that rounds onto the start of the piece, or onto the tap before it, is ignored.
 
-**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Circle view again shows the rows.
+**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Rows shows the rows again.
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 
@@ -33,7 +42,7 @@ The parts, each in its own file:
 
 ## Needs
 
-- `tools`: its block sits in the Tools palette.
+- `tools`: its block sits in the Tool blocks palette.
 - `sound`: the preview plays drums through `hitNow` and instruments through `playNow`.
 - `music`, `drums`: the saved blocks are rhythm, note and drum blocks.
 - `logic`: the saved blocks are in `logic.action`s, with `logic.repeat`.

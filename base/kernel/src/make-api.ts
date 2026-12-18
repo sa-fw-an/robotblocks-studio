@@ -1,5 +1,5 @@
+import { pluginOfName } from '@rbs/plugin-api';
 import type {
-  BlockId,
   EngineApi,
   FilesApi,
   MessagesApi,
@@ -12,6 +12,7 @@ import type {
   ServicesApi,
   SettingDefinition,
   SettingsApi,
+  ToolsApi,
 } from '@rbs/plugin-api';
 import type { MessageBus } from './message-bus';
 import { isOwnedBy } from './registry';
@@ -28,11 +29,11 @@ export type WindowNotification = {
 };
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api`. */
-export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'> & {
-  /** Opens a tool window by the tool's full name, like `phrase-maker.grid`. */
-  openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
-  /** Scrolls the editor to a block and flashes it, for `api.tools.showBlock`. */
-  showBlock(id: BlockId): void;
+export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets' | 'server'> & {
+  /** Like `api.tools`, but `open` takes the tool's full name, like `phrase-maker.grid`. */
+  tools: ToolsApi;
+  /** Like `api.files`, less `addOpener`, which the Kernel makes for each plugin. */
+  files: Omit<FilesApi, 'addOpener'>;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default. */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it. */
@@ -43,14 +44,6 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   announce(words: string, loudness?: 'polite' | 'assertive'): void;
   /** Shows a notification in the window, which screen readers hear too. */
   notify(notification: WindowNotification): void;
-  /** The open project's save file, for `api.files.saveFile`. */
-  saveFile: FilesApi['saveFile'];
-  /** Reads save file bytes without opening them, for `api.files.readFile`. */
-  readFile: FilesApi['readFile'];
-  /** Opens save file bytes the way Open a file… does, for `api.files.openProject`. */
-  openProject: FilesApi['openProject'];
-  /** The shared server's address with no slash at the end, or null when none is set. */
-  serverAddress(): string | null;
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -58,17 +51,13 @@ export type LoadedPlugin = { info: PluginInfo; contents: PluginContents; isStart
 
 type KernelParts = { registry: Registry; bus: MessageBus; base: BaseParts };
 
-function ownerOf(name: string): string {
-  return name.split('.')[0] ?? name;
-}
-
 function isBaseTopic(topic: string): boolean {
   return BASE_TOPICS.includes(topic);
 }
 
 /** Throws unless the message is `<plugin>.<a short name in the plugin's messages>`. */
 export function checkCanSend(plugin: string, name: string, messages: readonly string[] = []): void {
-  const isMine = ownerOf(name) === plugin && messages.includes(name.slice(plugin.length + 1));
+  const isMine = pluginOfName(name) === plugin && messages.includes(name.slice(plugin.length + 1));
   if (!isMine) throw new Error(`${plugin} can't send "${name}": it isn't in its messages`);
 }
 
@@ -88,8 +77,8 @@ function checkCanProvide(plugin: LoadedPlugin, name: string, registry: Registry)
 function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
   const me = plugin.info.name;
   function checkCanUse(name: string): void {
-    if (canUse(plugin.info, ownerOf(name))) return;
-    throw new Error(`${me} asked for "${name}", but ${ownerOf(name)} is not in its needs`);
+    if (canUse(plugin.info, pluginOfName(name))) return;
+    throw new Error(`${me} asked for "${name}", but ${pluginOfName(name)} is not in its needs`);
   }
 
   return {
@@ -134,11 +123,11 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
       bus.send({ name, data });
     },
     on(name, hear) {
-      const topic = ownerOf(name);
+      const topic = pluginOfName(name);
       if (!isBaseTopic(topic) && !canUse(info, topic)) {
         throw new Error(`${info.name} can't listen to "${name}": ${topic} is not in its needs`);
       }
-      bus.on(name, hear, info.name);
+      return bus.on(name, hear, info.name);
     },
   };
 }
@@ -191,9 +180,7 @@ function makeFiles(plugin: LoadedPlugin, parts: KernelParts): FilesApi {
         if (at !== -1) openers.splice(at, 1);
       };
     },
-    saveFile: parts.base.saveFile,
-    readFile: parts.base.readFile,
-    openProject: parts.base.openProject,
+    ...parts.base.files,
   };
 }
 
@@ -209,18 +196,19 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
       pluginTitle: (name) => findPluginTitle(parts.base, name),
     },
     program: parts.base.program,
+    blocks: {
+      list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
+    },
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     assets: parts.base.assets,
     files: makeFiles(plugin, parts),
-    server: { address: () => parts.base.serverAddress() },
+    server: parts.base.server,
     // A plugin opens only its own tools, by short name.
     tools: {
+      ...parts.base.tools,
       open: (name, options) => {
-        parts.base.openTool(`${plugin.info.name}.${name}`, options);
-      },
-      showBlock: (id) => {
-        parts.base.showBlock(id);
+        parts.base.tools.open(`${plugin.info.name}.${name}`, options);
       },
     },
     announce: (key, loudness) => {

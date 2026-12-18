@@ -1,0 +1,56 @@
+/** Planet's tables. `projects` lists every project repo; only rows with `visible = 1` are shown to others. */
+export const PROJECT_TABLES = `
+  CREATE TABLE IF NOT EXISTS projects (
+    repoName       TEXT PRIMARY KEY,
+    projectName    TEXT NOT NULL DEFAULT '',
+    description    TEXT NOT NULL DEFAULT '',
+    theme          TEXT NOT NULL DEFAULT '',
+    creatorName    TEXT NOT NULL DEFAULT '',
+    searchKeywords TEXT NOT NULL DEFAULT '',
+    likes          INTEGER NOT NULL DEFAULT 0,
+    downloads      INTEGER NOT NULL DEFAULT 0,
+    hasThumbnail   INTEGER NOT NULL DEFAULT 0,
+    visible        INTEGER NOT NULL DEFAULT 1,
+    createdAt      TEXT NOT NULL DEFAULT (datetime('now')),
+    updatedAt      TEXT NOT NULL DEFAULT (datetime('now')),
+    hashedKey      TEXT NOT NULL DEFAULT ''
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_projects_visible_created_at ON projects(visible, createdAt DESC);
+  CREATE INDEX IF NOT EXISTS idx_projects_visible_likes ON projects(visible, likes DESC);
+  CREATE INDEX IF NOT EXISTS idx_projects_visible_downloads ON projects(visible, downloads DESC);
+
+  CREATE TABLE IF NOT EXISTS project_likes (
+    repoName  TEXT NOT NULL,
+    userId    TEXT NOT NULL,
+    createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (repoName, userId),
+    FOREIGN KEY (repoName) REFERENCES projects(repoName) ON DELETE CASCADE
+  );
+`;
+
+// The search index reads its words from `projects`; the three triggers keep it in step with each change.
+/** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
+export const SEARCH_INDEX = `
+  CREATE VIRTUAL TABLE IF NOT EXISTS projects_fts USING fts5(
+    repoName, projectName, description, creatorName, searchKeywords,
+    content = 'projects', content_rowid = 'rowid'
+  );
+
+  CREATE TRIGGER IF NOT EXISTS projects_ai AFTER INSERT ON projects BEGIN
+    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords)
+    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords);
+  END;
+
+  CREATE TRIGGER IF NOT EXISTS projects_ad AFTER DELETE ON projects BEGIN
+    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords)
+    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords);
+  END;
+
+  CREATE TRIGGER IF NOT EXISTS projects_au AFTER UPDATE ON projects BEGIN
+    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords)
+    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords);
+    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords)
+    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords);
+  END;
+`;

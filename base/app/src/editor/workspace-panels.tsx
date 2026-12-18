@@ -6,10 +6,10 @@ import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { BlockExample } from './block-example';
 import { useCloseOnPressOutside } from '../press-outside';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
-import { goHome, zoomStep } from './pan-zoom';
+import { showAllBlocks, zoomStep } from './pan-zoom';
 
 /** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
 export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
@@ -76,7 +76,7 @@ function SelectButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in. */
+/** The square buttons in the workspace corner: select, trash, show all blocks, zoom out and zoom in. */
 export function WorkspaceButtons(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { findText } = editor;
@@ -85,10 +85,10 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
       <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
-        kind="home"
-        words={findText('editor.home')}
+        kind="fullScreen"
+        words={findText('editor.showAll')}
         onPress={() => {
-          goHome(editor);
+          showAllBlocks(editor);
         }}
       />
       <SquareButton
@@ -158,7 +158,7 @@ function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
 function helpWords(editor: BlockEditor, blockName: string): string {
   const help = editor.findLook(blockName)?.text.help;
   if (help !== undefined) return help;
-  const plugin = blockName.slice(0, blockName.indexOf('.'));
+  const plugin = pluginOfName(blockName);
   return fillWords(editor.findText('editor.needsPlugin'), { plugin });
 }
 

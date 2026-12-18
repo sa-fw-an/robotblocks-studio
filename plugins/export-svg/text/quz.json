@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG hawaman hurquy",
+  "description": "Qhawana pampapa siq’isqanta SVG archivo hina waqaychan: siq’ikuna, hunt’achisqakuna, simikunapas rikch’ay hina, ima sayaypipas ch’uya qhipakuq.",
+  "label": "Qhawana pampapa siq’isqan (SVG)",
+  "labelNow": "Qhawana pampapa siq’isqan kunan kasqan hina (SVG)",
+  "save-svg": {
+    "label": "SVG hina waqaychay",
+    "slots": {
+      "file": "archivo"
+    },
+    "help": "Escenariopa siq’isqanta kunan kasqanman hina SVG archivoman waqaychan."
+  },
+  "no-background": {
+    "label": "mana qhipa rikch’ayniyuq",
+    "help": "Kay purichiy waqaychasqan SVG archivokunamanta qhipa rikch’ayta hurqun, chhaynapi siq’iyqa ch’uya qhipa rikch’aypi qhepan."
+  }
+}

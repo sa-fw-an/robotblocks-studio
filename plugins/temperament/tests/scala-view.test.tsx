@@ -15,9 +15,17 @@ afterEach(() => {
   downloads.length = 0;
 });
 
-function pickFile(text: string): void {
-  const file = new File([text], 'tuning.scl', { type: 'text/plain' });
-  fireEvent.change(screen.getByLabelText('Load a .scl file'), { target: { files: [file] } });
+// The less used actions are in the ⋯ menu.
+function chooseFromMore(name: string): void {
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name }));
+}
+
+function pickFile(text: string, name = 'tuning.scl'): void {
+  const file = new File([text], name, { type: 'text/plain' });
+  fireEvent.change(screen.getByLabelText('Import a .scl or .json file'), {
+    target: { files: [file] },
+  });
 }
 
 test('loading a .scl file makes it the custom temperament, in one edit step, and shows it', async () => {
@@ -29,9 +37,7 @@ test('loading a .scl file makes it the custom temperament, in one edit step, and
     expect(record.custom).toEqual(['1/1', '6/5', '1.498307']);
   });
   expect(record.applied.map((step) => step.label)).toEqual(['temperament.steps.loadScala']);
-  expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'Temperament' }).value).toBe(
-    'custom',
-  );
+  expect(screen.getByRole('button', { name: 'Temperament custom' })).toBeDefined();
 });
 
 test('a bad .scl file changes nothing, and the tool says what is wrong', async () => {
@@ -47,7 +53,7 @@ test('a bad .scl file changes nothing, and the tool says what is wrong', async (
 test('Save as .scl file downloads the temperament shown as a .scl file', async () => {
   await showTemperament();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Save as .scl file' }));
+  chooseFromMore('Save as .scl file');
 
   expect(downloads).toHaveLength(1);
   expect(downloads[0]?.fileName).toBe('temperament-equal.scl');
@@ -70,11 +76,40 @@ test('a .scl file that repeats at 3/1 loads, setting the custom octave in the sa
 
 test('a custom temperament that repeats at 3/1 saves as a .scl file ending with 3/1', async () => {
   await showTemperament(undefined, ['1/1', '5/2'], '3/1');
-  fireEvent.change(screen.getByRole('combobox', { name: 'Temperament' }), {
-    target: { value: 'custom' },
-  });
+  fireEvent.click(screen.getByRole('button', { name: /^Temperament/ }));
+  fireEvent.click(screen.getByRole('option', { name: 'custom' }));
 
-  fireEvent.click(screen.getByRole('button', { name: 'Save as .scl file' }));
+  chooseFromMore('Save as .scl file');
 
   expect(String(downloads[0]?.contents)).toMatch(/\n2\n!\n5\/2\n3\/1\n$/);
+});
+
+test('Save as .json file downloads the temperament shown as a .json file', async () => {
+  await showTemperament();
+
+  chooseFromMore('Save as .json file');
+
+  expect(downloads[0]?.fileName).toBe('temperament-equal.json');
+  const file: unknown = JSON.parse(String(downloads[0]?.contents));
+  expect(file).toMatchObject({ name: 'equal (12 steps)', pitchNumber: 12 });
+});
+
+test('importing a .json file makes it the custom temperament, in one edit step', async () => {
+  const record = await showTemperament();
+
+  pickFile('{"name": "x", "pitchNumber": 2, "ratios": [1, 1.5, 2]}', 'x.json');
+
+  await waitFor(() => {
+    expect(record.custom).toEqual(['1/1', '1.5']);
+  });
+  expect(record.applied).toHaveLength(1);
+});
+
+test('a file that is neither .scl nor .json is not read', async () => {
+  const record = await showTemperament();
+
+  pickFile('1/1', 'tuning.txt');
+
+  expect(await screen.findByText('Pick a .scl or .json file.')).toBeTruthy();
+  expect(record.applied).toEqual([]);
 });

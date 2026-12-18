@@ -1,1 +1,12 @@
-{}
+{
+  "title": "积木图片",
+  "description": "把你的积木保存成图片，格式为 SVG 或 PNG 文件。",
+  "svgLabel": "积木图片（SVG）",
+  "pngLabel": "积木图片（PNG）",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "保存积木图片 (SVG)"
+    }
+  }
+}

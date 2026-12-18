@@ -1,0 +1,53 @@
+{
+  "title": "Rhythm maker",
+  "description": "Drum rulers you split into rhythms, then save as drum and rhythm blocks.",
+  "templates": {
+    "rhythm-maker": "rhythm maker"
+  },
+  "rhythm-maker": {
+    "label": "rhythm maker",
+    "help": "Click it to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
+  },
+  "tool": {
+    "rulers": "Rulers",
+    "playAll": "Play all",
+    "stop": "Stop",
+    "playRuler": "Play {drum}",
+    "stopRuler": "Stop {drum}",
+    "saveRhythms": "Save rhythms",
+    "saveDrumMachine": "Save drum machine",
+    "undo": "Undo",
+    "clear": "Clear",
+    "mode": "Clicking a piece will",
+    "split": "Split",
+    "join": "Join",
+    "rest": "Rest",
+    "tap": "Tap",
+    "parts": "Parts",
+    "cell": "{drum}, piece {number}, {value}",
+    "restCell": "{drum}, piece {number}, {value}, rest",
+    "tapNow": "Tap the piece now.",
+    "rhythmName": "rhythm",
+    "drumAction": "{drum} action",
+    "madeRhythms": "Made the rhythm action. Undo takes it back.",
+    "madeDrumMachine": "Made the drum machine actions. Undo takes them back.",
+    "circleView": "Circle view",
+    "circle": "Rulers as rings, played clockwise from the top",
+    "ringOrder": "Rings from the middle out:",
+    "more": "More actions",
+    "view": "Show the rulers as",
+    "rowsView": "Rows",
+    "splitHint": "Click a piece to cut it into {parts}.",
+    "joinHint": "Click a piece to join it to the next one.",
+    "restHint": "Click a piece to make it a rest, or sound again.",
+    "tapHint": "Click a piece, wait for four counts, then tap a rhythm into it.",
+    "countIn": "Counting in…",
+    "playing": "Playing. Press Stop to end.",
+    "status": "Pieces: {pieces}, rests: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Save the rhythms",
+    "saveDrumMachine": "Save the drum machine"
+  },
+  "toolDescription": "Tap out drum patterns"
+}

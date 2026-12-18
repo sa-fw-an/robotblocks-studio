@@ -7,13 +7,17 @@ export type UserSettings = {
   read: () => Readonly<Record<string, PlainValue>>;
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Changes one setting right away and stores it. A user setting is not an edit step, so undo skips it. */
+  /** Changes one setting right away and stores it. A user setting is not an edit step, so undo skips it.
+      Null forgets the user's own value, as Settings' Reset does, so the preset's value or the default shows. */
   change: (name: string, value: PlainValue) => Promise<void>;
 };
 
-/** Reads the stored user settings once, then keeps them in memory and writes each change through. */
-export async function loadUserSettings(storage: AppStorage): Promise<UserSettings> {
-  let values = await storage.readUserSettings();
+/** Keeps the user settings read at start in memory, and writes each change through to storage. */
+export function keepUserSettings(
+  storage: Pick<AppStorage, 'writeUserSetting'>,
+  storedValues: Readonly<Record<string, PlainValue>>,
+): UserSettings {
+  let values = storedValues;
   const listeners = new Set<() => void>();
   return {
     read: () => values,

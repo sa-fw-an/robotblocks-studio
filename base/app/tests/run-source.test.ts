@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import type { Project } from '@rbs/plugin-api';
+import type { ProgramApi, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { connectRun } from '../src/window/run-source';
 import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
@@ -44,6 +44,25 @@ test('Play with no Start stack plays nothing and says so', async () => {
   const { run, calls } = setUp({ ...makeStartProject(), stacks: [] });
 
   expect(await run.play()).toBe(false);
+  expect(calls).toEqual([]);
+});
+
+function programOf(project: Project): ProgramApi {
+  return { read: () => project, apply: () => undefined, findSlotValues: () => [] };
+}
+
+test("a tool's own program plays in place of the project, pausing where it asks", async () => {
+  const { run, calls } = setUp({ ...makeStartProject(), stacks: [] });
+  const own = { ...makeStartProject(), title: 'Own' };
+
+  expect(await run.playProgram(programOf(own), { pauseAt: ['b1'] })).toBe(true);
+  expect(calls).toEqual([['play', 'Own', 'b1']]);
+});
+
+test("a tool's own program with no Start stack plays nothing", async () => {
+  const { run, calls } = setUp();
+
+  expect(await run.playProgram(programOf({ ...makeStartProject(), stacks: [] }))).toBe(false);
   expect(calls).toEqual([]);
 });
 

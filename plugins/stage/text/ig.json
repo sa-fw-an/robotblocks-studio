@@ -1,63 +1,122 @@
 {
+  "title": "Ogbo",
+  "description": "Ebe a na-ese ihe, ndabere ya na grid ya, na agba.",
+  "picture": "Foto ogbo",
+  "buttons": {
+    "grid": "Grid",
+    "clear": "Hichapụ ogbo",
+    "clearTitle": "Ị̀ chọrọ ihichapụ ogbo?",
+    "clearWords": "Nke a na-ehichapụ ihe osise, na-ewepụ ihe niile n'ogbo ma zoo grid. Blọọkụ gị ga-anọgide otu ha dị.",
+    "clearStops": "Mmemme ahụ ga-ebu ụzọ kwụsị.",
+    "clearConfirm": "Hichapụ",
+    "cancel": "Kagbuo"
+  },
+  "palettes": {
+    "stage": "Ogbo"
+  },
   "settings": {
+    "keepDrawing": {
+      "label": "Debe eserese ahụ mgbe Gwuo egwu malitere ọzọ",
+      "help": "Mgbe ọ gbanyere, Kpọọ na-ese n’elu ihe dịlarị na ogbo kama ịmalite ọhụrụ."
+    },
     "background": {
+      "label": "Ndabere ndabara",
+      "help": "Agba ogbo tupu ngọngọ etinye agba ọzọ.",
+      "look": "Soro ọdịdị ngwa ahụ",
       "white": "Ọcha",
       "grey": "Isi awọ",
-      "black": "Nwa",
+      "black": "Ojii",
       "red": "Uhie",
       "orange": "Oroma",
       "yellow": "Edo edo",
-      "green": "Akwụkwọ ndụ akwụkwọ ndụ",
+      "green": "Akwụkwọ ndụ",
       "blue": "Acha anụnụ anụnụ",
       "purple": "Odo odo"
     }
   },
   "picker": {
     "label": "Agba",
+    "hue": "ụcha",
     "shade": "ndo",
     "grey": "isi awọ",
+    "swatch": "Agba ị họrọ",
+    "namedColors": "Agba nwere aha",
     "colors": {
       "red": "uhie",
       "orange": "oroma",
       "yellow": "edo edo",
-      "green": "akwụkwọ ndụ akwụkwọ ndụ",
+      "green": "akwụkwọ ndụ",
       "blue": "acha anụnụ anụnụ",
       "purple": "odo odo"
     }
+  },
+  "errors": {
+    "notAColor": "Nke ahụ abụghị agba. Jiri nọmba maka ụcha, ma ọ bụ ederede dị ka #ff0000.",
+    "noSuchGrid": "Enweghị grid a na-akpọ '{grid}'."
   },
   "set-background": {
     "label": "ndabere",
     "slots": {
       "color": "agba"
-    }
+    },
+    "help": "Na-eji agba mejupụta ogbo n'azụ eserese ahụ."
   },
   "show-grid": {
+    "label": "gosi grid",
     "slots": {
-      "grid": "Grid"
+      "grid": "grid"
     },
+    "help": "Na-egosi grid n'azụ eserese ahụ, iji nyere gị aka idowe ihe. Họrọ onweghi ka ị zoo ya.",
     "options": {
       "none": "onweghi",
       "cartesian": "Cartesian",
-      "polar": "pola"
+      "polar": "pola",
+      "cartesian-polar": "Cartesian na pola"
     }
   },
   "scroll": {
-    "label": "mpịakọta xy",
+    "label": "mpịakọta",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-ebugharị ihe ị na-ahụ n'ogbo site na x na y, ka ị hụ akụkụ ọzọ nke eserese ahụ."
   },
   "left": {
-    "label": "ekpe"
+    "label": "ekpe",
+    "help": "x nke nsọtụ aka ekpe nke ogbo."
   },
   "right": {
-    "label": "nri"
+    "label": "nri",
+    "help": "x nke nsọtụ aka nri nke ogbo."
+  },
+  "top": {
+    "label": "elu",
+    "help": "y nke nsọtụ elu nke ogbo."
+  },
+  "bottom": {
+    "label": "ala",
+    "help": "y nke nsọtụ ala nke ogbo."
   },
   "width": {
-    "label": "obosara"
+    "label": "obosara",
+    "help": "Otu ogbo si sara mbara, site na nsọtụ aka ekpe ruo nsọtụ aka nri."
   },
   "height": {
-    "label": "elu"
+    "label": "ịdị elu",
+    "help": "Otu ogbo si toro ogologo, site na nsọtụ ala ruo nsọtụ elu."
+  },
+  "fixed-color": {
+    "label": "agba",
+    "slots": {
+      "value": "agba"
+    },
+    "help": "Agba. Tinye ya n'oghere na-anabata agba."
+  },
+  "shortcuts": {
+    "clear": {
+      "keys": "Alt+E",
+      "action": "Hichapụ ogbo ahụ, mgbe ajụchara"
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { Dropdown } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 
 type ChoiceProps = {
@@ -10,19 +11,12 @@ type ChoiceProps = {
 /** A drop-down list for one part of a row, like its pitch name or its drum. */
 export function Choice(props: ChoiceProps): ReactNode {
   return (
-    <select
-      aria-label={props.label}
+    <Dropdown
+      label={props.label}
+      options={props.options}
       value={props.value}
-      onChange={(event) => {
-        props.onPick(event.currentTarget.value);
-      }}
-    >
-      {props.options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+      onChange={props.onPick}
+    />
   );
 }
 

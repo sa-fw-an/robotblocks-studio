@@ -1,8 +1,20 @@
 import type { BlockRule } from './block-rule';
 import { asText, toIntervalId } from './old-values';
 
-/** Keys, intervals, tone, ornaments, volume and drums, by old block name. Set key is in music-specials.ts. */
+// The parts of an instrument made inside a timbre block.
+const TIMBRE_RULES: Record<string, BlockRule> = {
+  amsynth: { name: 'timbre.am-synth', slots: ['harmonicity'] },
+  fmsynth: { name: 'timbre.fm-synth', slots: ['modulation'] },
+  duosynth: { name: 'timbre.duo-synth', slots: ['rate', 'intensity'] },
+  oscillator: { name: 'timbre.oscillator', slots: ['type', 'partials'] },
+  partial: { name: 'timbre.partial', slots: ['weight'] },
+  envelope: { name: 'timbre.envelope', slots: ['attack', 'decay', 'sustain', 'release'] },
+  filter: { name: 'timbre.filter', slots: ['type', 'rolloff', 'frequency'] },
+};
+
+/** Keys, intervals, tone, ornaments, volume, drums and timbre parts, by old block name. Set key is in music-specials.ts. */
 export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
+  ...TIMBRE_RULES,
   movable: { name: 'music.movable-do', slots: ['on'] },
   interval: { name: 'music.scalar-interval', slots: ['steps'], mouths: ['do'] },
   semitoneinterval: { name: 'music.semitone-interval', slots: ['semitones'], mouths: ['do'] },
@@ -33,6 +45,16 @@ export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
   setnotevolume: { name: 'music.set-master-volume', slots: ['volume'] },
   setnotevolume2: { name: 'music.set-volume', slots: ['volume'], mouths: ['do'] },
   setsynthvolume: { name: 'music.set-instrument-volume', slots: ['instrument', 'volume'] },
+  setsynthvolume2: {
+    name: 'music.instrument-volume-for',
+    slots: ['instrument', 'volume'],
+    mouths: ['do'],
+  },
+  // The old "set relative volume" makes the notes inside this many percent louder, as our accent does.
+  articulation: { name: 'music.accent', slots: ['change'], mouths: ['do'] },
+  setdrumvolume: { name: 'drums.set-drum-volume', slots: ['drum', 'volume'] },
+  synthvolumefactor: { name: 'music.instrument-volume', slots: ['instrument'], isValue: true },
+  setdefaultinstrument: { name: 'music.set-default-instrument', slots: ['instrument'] },
   setpanning: { name: 'music.set-pan', slots: ['pan'] },
   notevolumefactor: { name: 'music.volume', isValue: true },
   playdrum: { name: 'drums.play-drum', slots: ['drum'] },

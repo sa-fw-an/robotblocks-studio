@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
+import { openApp } from './app-page';
+import { workspace } from './workspace-page';
 import {
   makeBigProject,
   measureDrag,

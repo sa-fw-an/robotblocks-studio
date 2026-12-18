@@ -1,0 +1,53 @@
+{
+  "title": "Ritmo luriri",
+  "description": "Ritmonakar t'aqkta uka tarula reglanaka, ukat tarula ukat ritmo bloquenakjam waqaychkta.",
+  "templates": {
+    "rhythm-maker": "ritmo luriri"
+  },
+  "rhythm-maker": {
+    "label": "ritmo luriri",
+    "help": "Ch'iqt'am Ritmo luriri jist'arañataki. Manqhapankir sapa tarula uchaña jan ukax instrumento uchaña bloquex mä regla luri, manqhapankir ritmo bloquenakjam jaya."
+  },
+  "tool": {
+    "rulers": "Reglanaka",
+    "playAll": "Taqi waqachaña",
+    "stop": "Sayachiy",
+    "playRuler": "{drum} waqachaña",
+    "stopRuler": "{drum} sayachaña",
+    "saveRhythms": "Ritmonak waqaychaña",
+    "saveDrumMachine": "Tarula máquina waqaychaña",
+    "undo": "paskay",
+    "clear": "Pichaña",
+    "mode": "Mä t'aqa ch'iqt'asax",
+    "split": "T'aqaña",
+    "join": "Mayachaña",
+    "rest": "Samaraña",
+    "tap": "T'ast'aña",
+    "parts": "Chiqanaka",
+    "cell": "{drum}, {number} t'aqa, {value}",
+    "restCell": "{drum}, {number} t'aqa, {value}, samaraña",
+    "tapNow": "Jichhax t'aqa t'ast'am.",
+    "rhythmName": "ritmo",
+    "drumAction": "{drum} lurawi",
+    "madeRhythms": "Ritmo lurawi luratawa. Paskañax kutt'ayi.",
+    "madeDrumMachine": "Tarula máquina lurawinak luratawa. Paskayax kutt'ayaniwa.",
+    "circleView": "Muyu uñnaqa",
+    "circle": "Reglanakax muyunakjama, alaxat reloj muyuyjam waqayata",
+    "ringOrder": "Taypit anqäxar muyunaka:",
+    "more": "Juk'amp lurawinaka",
+    "view": "Reglanak uñacht'ayaña kunjama",
+    "rowsView": "Filanaka",
+    "splitHint": "Mä t'aqa ch'iqt'am {parts} ukar khuchuñataki.",
+    "joinHint": "Mä t'aqa ch'iqt'am jutïrimp mayachañataki.",
+    "restHint": "Mä t'aqa ch'iqt'am samarañar tukuyañataki, jan ukax wasitat waqañapataki.",
+    "tapHint": "Mä t'aqa ch'iqt'am, pusi jakhuñ suyam, ukat mä ritmo t'ast'am.",
+    "countIn": "Jakhusa mantaski…",
+    "playing": "Waqaski. Tukuyañatakix Sayachiy ch'iqt'am.",
+    "status": "T'aqanaka: {pieces}, samarañanaka: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Ritmonak waqaychaña",
+    "saveDrumMachine": "Tarula máquina waqaychaña"
+  },
+  "toolDescription": "Tarula uñacht'äwinak t'ast'am"
+}

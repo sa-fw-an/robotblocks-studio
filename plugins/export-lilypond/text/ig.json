@@ -1,1 +1,38 @@
-{}
+{
+  "title": "Mbupụ LilyPond",
+  "description": "Ọ na-echekwa egwu ọrụ na-egwu dị ka faịlụ LilyPond, nke LilyPond na-eme ka ọ ghọọ akwụkwọ egwu e biri ebi.",
+  "label": "Akwụkwọ egwu LilyPond",
+  "settings": {
+    "title": {
+      "label": "Aha akwụkwọ egwu (efu: aha ọrụ ahụ)"
+    },
+    "fileName": {
+      "label": "Aha faịlụ (efu: aha ọrụ ahụ)"
+    },
+    "author": {
+      "label": "Onye dere ya, e dere dị ka onye dere egwu"
+    },
+    "includesMidi": {
+      "label": "Mee faịlụ MIDI kwa"
+    },
+    "includesTablature": {
+      "label": "Tinye tablature guitar"
+    },
+    "dedication": {
+      "label": "Nraranye"
+    },
+    "copyright": {
+      "label": "Ikike nwe"
+    },
+    "tagline": {
+      "label": "Ahịrị ala (efu: nke a na-emebu)"
+    }
+  },
+  "save-lilypond": {
+    "label": "chekwaa dị ka LilyPond",
+    "slots": {
+      "file": "faịlụ"
+    },
+    "help": "Na-echekwa egwu nke ọgbụgba a gwuru ruo ugbu a dị ka faịlụ LilyPond."
+  }
+}

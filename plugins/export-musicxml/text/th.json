@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ส่งออก MusicXML",
+  "description": "บันทึกเพลงที่โครงการเล่นเป็น MusicXML ซึ่งโปรแกรมเขียนโน้ตอย่าง MuseScore เปิดเป็นโน้ตเพลงได้",
+  "label": "โน้ตเพลง MusicXML",
+  "save-musicxml": {
+    "label": "บันทึกเป็น MusicXML",
+    "slots": {
+      "file": "ไฟล์"
+    },
+    "help": "บันทึกดนตรีที่การเล่นรอบนี้เล่นมาจนถึงตอนนี้เป็นไฟล์ MusicXML"
+  }
+}

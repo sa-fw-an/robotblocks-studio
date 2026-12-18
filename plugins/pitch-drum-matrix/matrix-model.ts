@@ -1,7 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
-import type { ProjectSlotValue } from '@rbs/plugin-api';
+import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
-import type { FoundBlock, NewBlock } from '../tools/services';
+import type { FoundBlock } from '../tools/services';
 
 /** A pitch as music saves it, like `{ name: 'sol', octave: 4 }`. */
 export type MatrixPitch = { name: string; octave: number };

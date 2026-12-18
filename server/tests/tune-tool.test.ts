@@ -3,8 +3,11 @@ import { findTune, tuneTool } from '../ai/tune-tool.ts';
 
 const TUNE = 'X:1\nT:Happy\nM:4/4\nL:1/4\nK:C\nC D E F | G4 |';
 
-test("the tune is found in the model's words, without code fences or other words", () => {
-  expect(findTune(`Here you go!\n\`\`\`abc\n${TUNE}\n\`\`\``)).toEqual({ abc: TUNE });
+test("the tune is found in the model's words, without code fences, with the words before it", () => {
+  expect(findTune(`Here you go!\n\`\`\`abc\n${TUNE}\n\`\`\``)).toEqual({
+    abc: TUNE,
+    answer: 'Here you go!',
+  });
 });
 
 test('words with no X: line, or no K: line, hold no tune', () => {
@@ -23,22 +26,38 @@ test('a tune the app cannot read is a problem to send back: a bad meter, # sharp
 test('a tune with a cut-time meter, accidentals, chords of marks and annotations is fine', () => {
   const tune = 'X:1\nM:C|\nL:1/8\nK:D\n"D" !p! ^F2 _B,2 =c>d {g}e2 | [K:G] (3GAB g4 :|';
 
-  expect(findTune(tune)).toEqual({ abc: tune });
+  expect(findTune(tune)).toEqual({ abc: tune, answer: '' });
 });
 
-test('a found tune is replied as { abc }, and a broken one as a problem to fix', () => {
-  expect(tuneTool.toReply(TUNE)).toEqual({ status: 200, body: { abc: TUNE } });
-  expect(tuneTool.toReply('no tune')).toHaveProperty('problem');
+test('a found tune is replied as { abc, answer }, and a broken one as a problem to fix', () => {
+  expect(tuneTool.toReply(`A happy one.\n${TUNE}`, undefined)).toEqual({
+    status: 200,
+    body: { abc: TUNE, answer: 'A happy one.' },
+  });
+  expect(tuneTool.toReply('no tune', undefined)).toHaveProperty('problem');
 });
 
-test('an empty wish is refused', () => {
-  expect(tuneTool.toRequest({ wish: ' ' })).toBeUndefined();
-  expect(tuneTool.toRequest({ wish: 'a happy tune' })?.messages).toEqual([
+test('the chat goes to the model, the learner as the user and the AI as the model', () => {
+  const messages = [
+    { role: 'learner', text: 'a happy tune' },
+    { role: 'ai', text: TUNE },
+    { role: 'learner', text: 'slower' },
+  ];
+
+  expect(tuneTool.toRequest({ messages })?.messages).toEqual([
     { role: 'user', text: 'a happy tune' },
+    { role: 'assistant', text: TUNE },
+    { role: 'user', text: 'slower' },
   ]);
 });
 
-test("a wish as long as the app's question box allows, 500 characters, is taken", () => {
-  expect(tuneTool.toRequest({ wish: 'a'.repeat(500) })).toBeDefined();
-  expect(tuneTool.toRequest({ wish: 'a'.repeat(501) })).toBeUndefined();
+test('an empty chat, a blank wish, or a wish longer than the box takes is refused', () => {
+  expect(tuneTool.toRequest({ messages: [] })).toBeUndefined();
+  expect(tuneTool.toRequest({ messages: [{ role: 'learner', text: ' ' }] })).toBeUndefined();
+  expect(
+    tuneTool.toRequest({ messages: [{ role: 'learner', text: 'a'.repeat(2_001) }] }),
+  ).toBeUndefined();
+  expect(
+    tuneTool.toRequest({ messages: [{ role: 'learner', text: 'a'.repeat(2_000) }] }),
+  ).toBeDefined();
 });

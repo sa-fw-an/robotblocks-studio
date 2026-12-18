@@ -1,3 +1,4 @@
+import { nameKey } from '@rbs/plugin-api';
 import type { BlockCtx, SlotDefinitions, Value } from '@rbs/plugin-api';
 import memory from './memory';
 
@@ -8,11 +9,6 @@ export const DICTIONARY_NAME_SLOTS = {
 
 // This name would change how every object works, so it can't be a name or a key.
 const RESERVED_KEY = '__proto__';
-
-// Trim, squash runs of spaces, then simple lowercase, so dictionary names match like variable names do.
-function nameKey(name: string): string {
-  return name.trim().replace(/\s+/g, ' ').toLowerCase();
-}
 
 /** Stops the thread kindly if this key is the one JavaScript keeps for itself. */
 export function checkKey(ctx: BlockCtx, key: string): void {

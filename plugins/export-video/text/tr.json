@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Video dışa aktarma",
+  "description": "Sahnenin videosunu, sesiyle birlikte, Çal'ın gösterdiği gibi bir MP4 dosyası olarak kaydeder; çalmasından daha hızlı yapılır.",
+  "label": "Sahne videosu, bloklardan yapılır (MP4)",
+  "cannotEncode": "Bu tarayıcı video yapamıyor.",
+  "record": {
+    "label": "Canlı video kaydet",
+    "stop": "Kaydı durdur",
+    "recording": "Kaydediliyor",
+    "started": "Kayıt başladı. Bitirmek için Durdur'a bas.",
+    "saved": "Kayıt durdu. Dosya kaydedildi.",
+    "empty": "Kayıt boş, bu yüzden hiçbir dosya kaydedilmedi.",
+    "failed": "Kayıt başlamadı.",
+    "fileName": "Kayıt"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Videoya kaydedilecek olan",
+      "window": "Tüm pencere, sesle",
+      "stage": "Yalnızca sahne, sesli"
+    }
+  }
+}

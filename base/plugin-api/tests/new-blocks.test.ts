@@ -1,0 +1,131 @@
+import { expect, test } from 'vitest';
+import { makeIdMaker, newStacksStep } from '../src/index';
+import type { EditStep, Project } from '../src/index';
+
+function makeProject(): Project {
+  return {
+    format: 1,
+    id: 'p1',
+    title: '',
+    created: '',
+    modified: '',
+    app: '',
+    plugins: [],
+    settings: {},
+    pluginData: {},
+    assets: [],
+    stacks: [
+      { top: 'tool1', x: 100, y: 60 },
+      { top: 'other', x: 500, y: 20 },
+    ],
+    blocks: { tool1: { name: 'toy.tool' }, other: { name: 'toy.say' }, new2: { name: 'toy.say' } },
+  };
+}
+
+function addedNames(step: EditStep): unknown[] {
+  return step.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'toy.group'
+      ? [change.block.slots?.name]
+      : [],
+  );
+}
+
+test('an id maker counts up and skips ids the project has', () => {
+  const makeId = makeIdMaker(makeProject(), 'new');
+
+  expect([makeId(), makeId(), makeId()]).toEqual(['new1', 'new3', 'new4']);
+});
+
+test('a new stack is one edit step: its blocks with new ids, linked, then the stack', () => {
+  const step = newStacksStep(makeProject(), {
+    label: 'toy.write',
+    idStart: 'new',
+    stacks: [
+      [
+        { name: 'toy.wrap', slots: { size: 1 }, inside: { do: [{ name: 'toy.say' }] } },
+        { name: 'toy.say' },
+      ],
+    ],
+  });
+
+  expect(step).toEqual({
+    label: 'toy.write',
+    source: 'tool',
+    changes: [
+      { kind: 'addBlock', id: 'new4', block: { name: 'toy.say' } },
+      {
+        kind: 'addBlock',
+        id: 'new1',
+        block: { name: 'toy.wrap', slots: { size: 1 }, next: 'new3', inside: { do: 'new4' } },
+      },
+      { kind: 'addBlock', id: 'new3', block: { name: 'toy.say' } },
+      { kind: 'addStack', index: 2, stack: { top: 'new1', x: 820, y: 20 } },
+    ],
+    focus: ['new1'],
+  });
+});
+
+test('a Value block plugged into a slot is its own block, and the slot points to it', () => {
+  const plus = { name: 'toy.plus', slots: { left: 1 } };
+  const step = newStacksStep(makeProject(), {
+    label: 'toy.write',
+    idStart: 'new',
+    stacks: [[{ name: 'toy.say', plugged: { words: plus } }]],
+  });
+
+  expect(step.changes.slice(0, 2)).toEqual([
+    { kind: 'addBlock', id: 'new3', block: plus },
+    {
+      kind: 'addBlock',
+      id: 'new1',
+      block: { name: 'toy.say', slots: { words: { block: 'new3' } } },
+    },
+  ]);
+});
+
+test('stacks go side by side, beside the stack the given block starts', () => {
+  const step = newStacksStep(makeProject(), {
+    label: 'toy.write',
+    idStart: 'new',
+    stacks: [[{ name: 'toy.say' }], [{ name: 'toy.say' }]],
+    beside: 'tool1',
+  });
+
+  const stacks = step.changes.flatMap((change) => (change.kind === 'addStack' ? [change] : []));
+  expect(stacks.map((change) => [change.index, change.stack])).toEqual([
+    [2, { top: 'new1', x: 420, y: 60 }],
+    [3, { top: 'new3', x: 740, y: 60 }],
+  ]);
+  expect(step.focus).toEqual(['new1', 'new3']);
+});
+
+test('in an empty project the first stack goes near the corner', () => {
+  const project = { ...makeProject(), stacks: [], blocks: {} };
+  const step = newStacksStep(project, {
+    label: 'toy.write',
+    idStart: 'new',
+    stacks: [[{ name: 'toy.say' }]],
+  });
+
+  expect(step.changes.at(-1)).toEqual({
+    kind: 'addStack',
+    index: 0,
+    stack: { top: 'new1', x: 40, y: 40 },
+  });
+});
+
+test('a unique slot takes the first free text, ignoring case, among the project and this step', () => {
+  const project = makeProject();
+  project.blocks.a1 = { name: 'toy.group', slots: { name: 'Stair' } };
+  project.blocks.a2 = { name: 'toy.group', slots: { name: 'stair1' } };
+  project.blocks.a3 = { name: 'toy.other', slots: { name: 'song' } };
+  const group = (name: string) => ({ name: 'toy.group', slots: { name }, uniqueSlot: 'name' });
+
+  const step = newStacksStep(project, {
+    label: 'toy.write',
+    idStart: 'new',
+    stacks: [[group('stair')], [group('stair')], [group('song')]],
+  });
+
+  expect(addedNames(step)).toEqual(['stair2', 'stair3', 'song']);
+});

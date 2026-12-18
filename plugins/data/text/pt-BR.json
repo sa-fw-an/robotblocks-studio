@@ -1,98 +1,120 @@
 {
+  "title": "Dados",
+  "description": "Uma pilha de valores para cada sequência, e dicionários de valores com nome.",
   "palettes": {
     "heap": "Pilha",
     "dictionary": "Dicionário"
   },
+  "errors": {
+    "notAHeap": "Isto não é uma pilha. Uma pilha é uma lista entre colchetes, como [1, 2, 3].",
+    "notADictionary": "Isto não é um dicionário. Um dicionário fica entre chaves, como {\"key\": 0}.",
+    "reservedName": "'{key}' não pode ser usado como nome aqui. Escolha outro, por favor.",
+    "missingFile": "Escolha um arquivo de dados adicionado ao projeto. Se ele já está escolhido, este navegador não tem o arquivo: adicione de novo.",
+    "otherSite": "Só dá para usar endereços do site deste app ou do servidor dele. Tente um endereço como /heap.json.",
+    "pageUnread": "Não foi possível carregar a pilha deste endereço. Veja se a página existe e responde.",
+    "pageUnsent": "Não foi possível enviar a pilha para este endereço. Veja se a página existe e responde."
+  },
   "push": {
-    "label": "empurrar",
-    "slots": {
-      "value": "valor"
-    }
+    "label": "empilhar",
+    "slots": { "value": "valor" },
+    "help": "Coloca um valor no topo da pilha."
   },
   "pop": {
-    "label": "pop"
+    "label": "desempilhar",
+    "help": "Tira o valor do topo da pilha e devolve ele. Uma pilha vazia devolve 0."
   },
   "index": {
-    "label": "pilha índice",
-    "slots": {
-      "index": "índice"
-    }
+    "label": "índice da pilha",
+    "slots": { "index": "índice" },
+    "help": "Devolve o valor neste lugar da pilha, contando a partir de 1. -1 é o último valor."
   },
   "set-entry": {
-    "slots": {
-      "index": "índice",
-      "value": "valor"
-    }
+    "label": "definir item da pilha",
+    "slots": { "index": "índice", "value": "valor" },
+    "help": "Coloca um valor neste lugar da pilha, contando a partir de 1."
   },
   "length": {
-    "label": "comprimento da pilha"
+    "label": "comprimento da pilha",
+    "help": "Devolve quantos valores há na pilha."
   },
   "is-empty": {
-    "label": "pilha vazia?"
+    "label": "pilha vazia?",
+    "help": "Sim se a pilha não tem nenhum valor."
   },
   "empty": {
-    "label": "pilha vazia"
+    "label": "esvaziar pilha",
+    "help": "Tira todos os valores da pilha."
   },
   "reverse": {
-    "label": "pilha reversa"
+    "label": "inverter pilha",
+    "help": "Vira a pilha de cabeça para baixo: o valor do topo vai para o fundo."
   },
   "heap": {
-    "label": "pilha"
+    "label": "pilha",
+    "help": "Devolve a pilha inteira como texto, como [1, 2, 3]."
   },
   "show-heap": {
-    "label": "mostrar pilha"
+    "label": "mostrar pilha",
+    "help": "Imprime a pilha inteira, como [1, 2, 3]."
   },
   "save-heap": {
     "label": "salvar pilha",
-    "slots": {
-      "file": "arquivo"
-    }
+    "slots": { "file": "arquivo" },
+    "help": "Salva a pilha em um arquivo no seu computador."
   },
   "set-heap": {
     "label": "definir pilha",
-    "slots": {
-      "heap": "pilha"
-    }
+    "slots": { "heap": "pilha" },
+    "help": "Enche a pilha com uma lista entre colchetes, como [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "carregar pilha",
+    "slots": { "file": "arquivo" },
+    "help": "Enche a pilha com um arquivo de dados adicionado ao projeto, que tem uma lista como [1, 2, 3]."
+  },
+  "load-heap-from-web": {
+    "label": "carregar pilha da web",
+    "slots": { "address": "endereço" },
+    "help": "Enche a pilha a partir de um endereço web do site deste app ou do servidor dele, que responde com uma lista como [1, 2, 3]."
+  },
+  "save-heap-to-web": {
+    "label": "salvar pilha na web",
+    "slots": { "address": "endereço" },
+    "help": "Envia a pilha, em forma de lista como [1, 2, 3], para um endereço web do site deste app ou do servidor dele."
   },
   "set": {
     "label": "definir valor",
-    "slots": {
-      "name": "nome",
-      "key": "chave",
-      "value": "valor"
-    }
+    "slots": { "name": "nome", "key": "chave", "value": "valor" },
+    "help": "Guarda um valor com esta chave no dicionário com este nome."
   },
   "get": {
     "label": "obter valor",
-    "slots": {
-      "name": "nome",
-      "key": "chave"
-    }
+    "slots": { "name": "nome", "key": "chave" },
+    "help": "Devolve o valor desta chave no dicionário com este nome, ou 0 se não houver."
   },
   "dictionary": {
     "label": "dicionário",
-    "slots": {
-      "name": "nome"
-    }
+    "slots": { "name": "nome" },
+    "help": "Devolve o dicionário inteiro como texto, como {\"key\": 0}."
   },
   "show-dictionary": {
     "label": "mostrar dicionário",
-    "slots": {
-      "name": "nome"
-    }
+    "slots": { "name": "nome" },
+    "help": "Imprime o dicionário inteiro, como {\"key\": 0}."
   },
   "save-dictionary": {
     "label": "salvar dicionário",
-    "slots": {
-      "name": "nome",
-      "file": "arquivo"
-    }
+    "slots": { "name": "nome", "file": "arquivo" },
+    "help": "Salva o dicionário em um arquivo no seu computador."
   },
   "set-dictionary": {
     "label": "definir dicionário",
-    "slots": {
-      "name": "nome",
-      "dictionary": "dicionário"
-    }
+    "slots": { "name": "nome", "dictionary": "dicionário" },
+    "help": "Enche o dicionário com um texto entre chaves, como {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "carregar dicionário",
+    "slots": { "name": "nome", "file": "arquivo" },
+    "help": "Enche o dicionário com um arquivo de dados adicionado ao projeto, que tem um texto como {\"key\": 0}."
   }
 }

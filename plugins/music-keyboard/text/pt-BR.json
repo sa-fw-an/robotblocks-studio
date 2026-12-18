@@ -1,5 +1,59 @@
 {
+  "title": "Teclado musical",
+  "description": "Toque notas em teclas de piano, nas teclas do computador ou em um teclado MIDI, e grave tudo em blocos de nota.",
   "music-keyboard": {
-    "label": "teclado de música"
+    "label": "teclado musical",
+    "help": "Clique para abrir o Teclado musical: toque notas e grave tudo em blocos de nota."
+  },
+  "play": "Executar",
+  "stop": "Parar",
+  "clear": "Limpar",
+  "makeBlocks": "Criar blocos",
+  "octaveDown": "Oitava abaixo",
+  "octaveUp": "Oitava acima",
+  "tempo": "Tempo (batidas por minuto)",
+  "keys": "Teclas de piano",
+  "otherKeys": "Teclas de hertz e de bateria",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Notas gravadas",
+  "rest": "pausa",
+  "noteLength": "Duração da nota {number}",
+  "split": "Dividir",
+  "splitNote": "Dividir a nota {number} em duas",
+  "delete": "Excluir",
+  "deleteNote": "Excluir a nota {number}",
+  "hint": "Toque as teclas para gravar notas. As teclas do computador de A até ; e de W até P também tocam.",
+  "midi": {
+    "ready": "Conectar MIDI",
+    "connected": "MIDI conectado",
+    "unavailable": "Nenhum teclado MIDI encontrado"
+  },
+  "steps": {
+    "makeNotes": "Criar blocos de nota"
+  },
+  "toolDescription": "Toque notas e guarde como blocos",
+  "more": "Mais ações",
+  "octave": "Oitava {octave}",
+  "playing": "Tocando as notas gravadas",
+  "oneNote": "1 nota gravada",
+  "notes": "Notas gravadas: {count}",
+  "made": "Os blocos de nota foram feitos. Desfazer tira eles de volta.",
+  "metronome": "Metrônomo",
+  "countIn": "A gravação começa em {count}",
+  "add": "Adicionar",
+  "addNoteAfter": "Adicionar uma cópia da nota {number} depois dela",
+  "addKey": {
+    "title": "Adicionar uma tecla",
+    "kind": "Tipo de tecla",
+    "kinds": {
+      "pitch": "Altura",
+      "hertz": "Hertz",
+      "drum": "Bateria"
+    },
+    "pitch": "Altura",
+    "octave": "Oitava",
+    "hertz": "Hertz",
+    "drum": "Bateria",
+    "add": "Adicionar a tecla"
   }
 }

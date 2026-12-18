@@ -1,0 +1,8 @@
+{
+  "title": "MusicXML ファイル",
+  "description": "「おんがくを よみこむ」で MusicXML の がくふ ファイル（.musicxml、.xml、あっしゅく した .mxl）を よめる ように します。",
+  "notXml": "その ファイルは MusicXML ファイルでは ありません： XML では ないか、こわれて います。",
+  "notMusicXml": "その XML ファイルは MusicXML の がくふでは ありません。",
+  "brokenMxl": "その あっしゅく した MusicXML ファイル（.mxl）は こわれて いるか、がくふが はいって いません。",
+  "tooLong": "その おんがくは ながく なりすぎます： くりかえしや D.C. と D.S. の ジャンプが なんども まわりすぎます。ファイルが こわれて いるかも しれません。"
+}

@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Fichiers ABC",
+  "description": "Permet à Importer de la musique de lire les fichiers de partition ABC (.abc), chaque air d'un recueil séparément.",
+  "noTune": "Ce fichier ne contient aucun air ABC. Chaque air commence par une ligne comme X:1.",
+  "tooLong": "Cette musique jouerait trop longtemps : ses reprises ou ses sauts D.C. et D.S. tournent trop de fois. Le fichier est peut-être cassé."
+}

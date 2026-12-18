@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
   PlainValue,
@@ -32,14 +32,8 @@ function findEnglish(fullKey: string): string {
 }
 
 const TOOL_WINDOW: ToolWindow = {
+  ...makeToolWindowStandIn(),
   openedFrom: 'tool1',
-  mode: 'floating',
-  saved: undefined,
-  savedWork: undefined,
-  saveWork: () => undefined,
-  save: () => undefined,
-  setUnsavedWork: () => undefined,
-  close: () => undefined,
 };
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
@@ -336,4 +330,16 @@ test('a variable column finds the variable whatever spaces sit between its words
   });
 
   expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['2.3', '7', '', '']);
+});
+
+test('with nothing running, the status line says to press Play', async () => {
+  await showStatus({ now: [] });
+
+  expect(screen.getByRole('status').textContent).toBe('Press Play to watch the values change.');
+});
+
+test('while threads run, the status line says the values follow the run', async () => {
+  await showStatus({ now: [DRUMMER] });
+
+  expect(screen.getByRole('status').textContent).toContain('Running');
 });

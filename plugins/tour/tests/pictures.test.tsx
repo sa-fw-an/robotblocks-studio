@@ -57,11 +57,100 @@ test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", (
   }
 });
 
-test("the settings slides draw the toolbar's own Settings and tour icons", () => {
-  const picture = showPicture('newProject');
+test("the help slide draws the toolbar's own Help, tour and Settings icons", () => {
+  const picture = showPicture('help');
 
-  expect(iconPathIn(picture, 'settings')).toBe(windowIconPath('settings'));
-  expect(iconPathIn(picture, 'compass')).toBe(windowIconPath('compass'));
+  for (const name of ['help', 'compass', 'settings'] as const) {
+    expect(iconPathIn(picture, name), name).toBe(windowIconPath(name));
+  }
+});
+
+test("the block menu lists the block editor's items for one block, in its order", () => {
+  const picture = showPicture('blockMenu');
+
+  const rows = [...picture.querySelectorAll('.tour-menu button')].map((row) => row.textContent);
+
+  expect(rows).toEqual([
+    'pictureWords.help',
+    'pictureWords.duplicate',
+    'pictureWords.copy',
+    'pictureWords.delete',
+    'pictureWords.saveToMyBlocks',
+  ]);
+});
+
+test('the delete slide lights Delete in the block menu', () => {
+  const picture = showPicture('delete');
+
+  expect(picture.querySelector('.tour-lit-row')?.textContent).toBe('pictureWords.delete');
+});
+
+test("the stage window's header has Grid, Wrap and Clear, then minimize and maximize", () => {
+  const picture = showPicture('stageButtons');
+
+  const icons = [...picture.querySelectorAll('.rbs-card-buttons .rbs-icon')].map((icon) =>
+    icon.getAttribute('class'),
+  );
+
+  expect(icons).toEqual([
+    'rbs-icon rbs-icon-grid',
+    'rbs-icon rbs-icon-wrapEdges',
+    'rbs-icon rbs-icon-eraser',
+    'rbs-icon rbs-icon-minimize',
+    'rbs-icon rbs-icon-maximize',
+  ]);
+});
+
+test("the project menu lists the window's items in its order", () => {
+  const picture = showPicture('projectMenu');
+
+  const names = [...picture.querySelectorAll('.rbs-project-menu-name')].map(
+    (name) => name.textContent,
+  );
+
+  expect(names).toEqual([
+    'pictureWords.projectMenu.save',
+    'pictureWords.projectMenu.saveCopy',
+    'pictureWords.projectMenu.open',
+    'pictureWords.projectMenu.newProject',
+    'pictureWords.projectMenu.examples',
+    'pictureWords.projectMenu.savePoints',
+    'pictureWords.projectMenu.export',
+  ]);
+});
+
+test("the workspace menu lists Paste, Tidy up and Collapse all, in the block editor's order", () => {
+  const picture = showPicture('workspace');
+
+  const rows = [...picture.querySelectorAll('.tour-menu button')].map((row) => row.textContent);
+
+  expect(rows).toEqual(['pictureWords.paste', 'pictureWords.tidyUp', 'pictureWords.collapseAll']);
+});
+
+test("the workspace's corner has Show all blocks with the window's four-corners icon", () => {
+  const picture = showPicture('workspace');
+
+  const showAll = picture.querySelector('[aria-label="pictureWords.showAll"]');
+
+  expect(showAll?.querySelector('path')?.getAttribute('d')).toBe(windowIconPath('fullScreen'));
+});
+
+test("Settings' sections are General, Look and size, and Plugins", () => {
+  const picture = showPicture('settings');
+
+  const sections = [...picture.querySelectorAll('.rbs-settings-group button')].map(
+    (section) => section.textContent,
+  );
+
+  expect(sections).toEqual(['pictureWords.general', 'pictureWords.look', 'pictureWords.plugins']);
+});
+
+test('the picker has Studio picked, as the window picks it at first', () => {
+  const picture = showPicture('picker');
+
+  const picked = picture.querySelector('[role="radio"][aria-checked="true"]');
+
+  expect(picked?.textContent).toBe('pictureWords.studio');
 });
 
 test("the turtle slide shows the turtle plugin's own picture on the stage's background", () => {
@@ -85,7 +174,11 @@ test('a picture block with no shape given is a plain command, with no mouth', ()
 
 test("the pictures' styles use only the theme's colours", () => {
   const colorValue = /#[0-9a-f]{3,8}\b|\b(rgb|hsl)a?\(|\b(white|black)\b/i;
-  for (const file of ['../tour-slides.css', '../pictures/tour-pictures.css']) {
+  for (const file of [
+    '../tour-slides.css',
+    '../pictures/tour-pictures.css',
+    '../pictures/tour-window-pictures.css',
+  ]) {
     const css = readFileSync(new URL(file, import.meta.url), 'utf8');
     expect(css.replaceAll('white-space', ''), file).not.toMatch(colorValue);
   }

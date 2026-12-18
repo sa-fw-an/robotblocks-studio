@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import type { PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
+import { makeApiStandIns } from '@rbs/kernel';
+import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import { makeFindText } from '../src/index';
 import { PickerWordsContext } from '../src/pickers/picker-words';
 import { Wheel } from '../src/pickers/wheel';
@@ -13,44 +14,8 @@ const LETTER_WIDTH = 0.6;
 /** What a picker sent back: every preview and every commit, and the words it announced. */
 export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[]; announced: string[] };
 
-function notInThisTest(): never {
-  throw new Error('This picker test hands no plugin api');
-}
-
-// The base pickers never use the api, so every part of it throws.
-const NO_API: PluginApi = {
-  services: { provide: notInThisTest, get: notInThisTest, find: notInThisTest },
-  messages: { send: notInThisTest, on: notInThisTest },
-  settings: { read: notInThisTest, change: notInThisTest },
-  text: { find: notInThisTest, pluginTitle: notInThisTest },
-  announce: notInThisTest,
-  notify: notInThisTest,
-  program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
-  engine: {
-    trigger: notInThisTest,
-    holdRunUntil: notInThisTest,
-    renderHeadless: notInThisTest,
-    isRendering: notInThisTest,
-    status: notInThisTest,
-    listThreads: notInThisTest,
-    record: notInThisTest,
-  },
-  time: {
-    now: notInThisTest,
-    toClockTime: notInThisTest,
-    provideClock: notInThisTest,
-    bookVisual: notInThisTest,
-  },
-  tools: { open: notInThisTest, showBlock: notInThisTest },
-  assets: { store: notInThisTest, read: notInThisTest },
-  files: {
-    addOpener: notInThisTest,
-    saveFile: notInThisTest,
-    readFile: notInThisTest,
-    openProject: notInThisTest,
-  },
-  server: { address: () => null },
-};
+// The base pickers never use the api, so every part of it is a stand-in.
+const NO_API = makeApiStandIns();
 
 type GivenProps = Partial<
   Pick<PickerProps, 'value' | 'rules' | 'quickPicks' | 'options' | 'pickerOptions'>

@@ -30,6 +30,7 @@ async function watchStage(backdrop: PixelCanvas) {
     backdrop,
     picture: world.stage.picture,
     pointer: findPointer(world.api),
+    screenBackground: () => BACKGROUND,
   });
   return world.api.services.get<StagePointerService>('stage.pointer');
 }
@@ -45,4 +46,22 @@ test('over a white grid line, the colour is the line’s, not the background', a
   const pointer = await watchStage(canvasOf(255, 255, 255, 255));
 
   expect(pointer.colorAt({ x: 5, y: 5 }).shade).toBe(100);
+});
+
+test("on a dark screen, a stage that follows the app's look still reads as the project's white", async () => {
+  const world = await startStageWorld();
+  const dark = { hue: 0, shade: 12, grey: 0 };
+  const { red, green, blue } = colorToRgb(dark);
+  watchPointer({
+    holder: document.createElement('div'),
+    drawing: canvasOf(0, 0, 0, 0),
+    backdrop: canvasOf(red, green, blue, 255),
+    picture: world.stage.picture,
+    pointer: findPointer(world.api),
+    screenBackground: () => dark,
+  });
+
+  const pointer = world.api.services.get<StagePointerService>('stage.pointer');
+
+  expect(pointer.colorAt({ x: 5, y: 5 })).toEqual({ hue: 0, shade: 100, grey: 0 });
 });

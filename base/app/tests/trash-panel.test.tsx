@@ -224,3 +224,14 @@ test('a double click on Restore all puts every item back only once', async () =>
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(mounted.source.read().stacks).toHaveLength(2);
 });
+
+test('with one item, the trash offers only its own Restore and Delete forever, not Restore all or Empty trash', async () => {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'b1', false);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  expect(screen.getByRole('button', { name: 'Restore' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Restore all' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Empty trash' })).toBeNull();
+});

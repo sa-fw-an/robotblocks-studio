@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { middleOf } from './app-page';
+import { middleOf } from './pointer-page';
 import { playIntoLiveScore, zoomInThrough } from './live-score-page';
 
 test('Zoom in draws the clef bigger, and the percentage button puts it back', async ({ page }) => {

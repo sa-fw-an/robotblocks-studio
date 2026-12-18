@@ -1,78 +1,220 @@
 {
-  "start": "Ejapo peteĩ gira",
-  "next": "Ag̃ui",
+  "title": "Jehechauka moakãmbyre",
+  "description": "Peteĩ jehechauka mbohasa rehegua reg̃uahẽ peteĩhápe g̃uarã, ovetã jehechauka mbykymi ndive, jey reipotáramo.",
+  "start": "Eñepyrũ jehechauka",
+  "stepCount": "Pykue {number} {count} apytégui",
+  "back": "Tapykue",
+  "skip": "Ehasa jehechauka",
+  "next": "Upeigua",
+  "done": "Oĩma",
+  "steps": {
+    "palettes": "Ko’ãva ha’e paleta. Peteĩteĩ oguereko bloque: eguenohẽ peteĩ bloque, térã eikutu Enter hese.",
+    "workspace": "Kóva ha’e mba’apoha renda. Ejoaju bloque ko’ápe ejapo hag̃ua ne programa.",
+    "play": "Eikutu Embopu emboguata hag̃ua ne programa, ha Joko emohu’ã hag̃ua.",
+    "stage": "Ñehechaukaha ohechauka mba’épa ohai ha omongu’e ne programa.",
+    "settings": "Ñemboheko oguereko ne ñe’ẽ, ovetã ra’ãnga ha tuichakue, ha plugin. Ikatu rejapo jey ko jehechauka votõ ijykepegua guive."
+  },
+  "slidesTitle": "Jehechauka ñemomaitei",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Mbohasa {number} {count} apytégui",
+  "previousSlide": "Mbohasa tenondegua",
+  "nextSlide": "Mbohasa oúva",
+  "finish": "Mohu’ã",
+  "close": "Emboty jehechauka",
+  "showMe": "Ehechauka chéve",
+  "showAround": "Ehechauka chéve opa mba’e",
+  "pictureWords": {
+    "run": {
+      "play": "Embopu",
+      "stop": "Joko",
+      "step": "Pykue",
+      "slow": "Mbegue"
+    },
+    "home": "Óga",
+    "untitled": "Proyecto héra’ỹva",
+    "saved": "Oñeñongatu",
+    "undo": "Embojevy",
+    "redo": "Japo jey",
+    "help": "Ñepytyvõ",
+    "more": "Hetave",
+    "settings": "Ñemboheko",
+    "projectMenu": {
+      "save": "Eñongatu",
+      "saveHelp": "Eñongatu archivo ramo ko mba’e’okápe.",
+      "saveCopy": "Eñongatu peteĩ kópia",
+      "saveCopyHelp": "Archivo pyahu umi bloque peteĩchagua reheve.",
+      "open": "Embojuruja…",
+      "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
+      "newProject": "Pyahu",
+      "newProjectHelp": "Eñepyrũ peteĩ mba’apoha renda nandi reheve.",
+      "examples": "Techapyrã…",
+      "examplesHelp": "Proyecto oĩmbáma embopu ha emoambue hag̃ua.",
+      "savePoints": "Ñongatuha kyta…",
+      "savePointsHelp": "Eñongatu ha egueru jey ne proyecto versión.",
+      "export": "Eguenohẽ…",
+      "exportHelp": "Ejapo ta’ãnga, pu térã archivo emoherakuã hag̃ua."
+    },
+    "pickerTitle": "Mávapa ojapo ko árape?",
+    "starter": "Ñepyrũrã",
+    "music": "Mba’epu",
+    "art": "Temiporã",
+    "studio": "Estudio",
+    "welcomeBack": "Eg̃uahẽporãjey",
+    "lastProject": "Proyecto paha",
+    "savedJustNow": "Oñeñongatu ko’ág̃aite",
+    "continue": "Eku’ejey",
+    "newProject": "Proyecto pyahu",
+    "newProjectAbout": "Eñepyrũ peteĩ mba’apoha renda nandi reheve",
+    "examples": "Techapyrã",
+    "examplesAbout": "Embojuruja peteĩ proyecto oĩmbáma ñembopu hag̃ua",
+    "planet": "Planeta",
+    "lessons": "Mbo’epy",
+    "blocks": "Bloque-kuéra",
+    "hidePanel": "Emokañy panel ykegua",
+    "tools": "Tembipuru’i",
+    "add": "Embojoapy",
+    "flow": "Syry",
+    "action": "Apopy",
+    "graphics": "Ta’ãnga",
+    "blockHelp": "Bloque ñepytyvõ",
+    "shortcuts": "Tecla pya’e",
+    "about": "Rehegua",
+    "duplicate": "Embokõi",
+    "copy": "Ekopia",
+    "delete": "Embogue",
+    "saveToMyBlocks": "Eñongatu Che Bloque-kuérape",
+    "paste": "Emboja",
+    "tidyUp": "Emohenda porã",
+    "collapseAll": "Embotymba",
+    "showAll": "Ehechauka opaite bloque",
+    "select": "Eiporavo bloque",
+    "trash": "Yty ryru",
+    "zoomOut": "Emomichĩve",
+    "zoomIn": "Emotuichave",
+    "stage": "Ñehechaukaha",
+    "grid": "Kuadrikula",
+    "wrap": "Karumbe ohasa escenario rembe'ýre ha osẽ ambue gotyo",
+    "clear": "Emopotĩ escenario",
+    "minimizeStage": "Emomichĩmba ñehechaukaha",
+    "maximizeStage": "Emotuichaite ñehechaukaha",
+    "makeMusic": "Ejapo mba’epu",
+    "phraseMaker": "Ñe’ẽjoaju apoha",
+    "phraseMakerAbout": "Eikutu kora’aty ehai hag̃ua peteĩ purahéi",
+    "rhythmMaker": "Ritmo apoha",
+    "rhythmMakerAbout": "Embota angu’atarara ritmo",
+    "toolWindow": {
+      "minimize": "Emomichĩmba",
+      "maximize": "Emotuichaite",
+      "dock": "Emoĩ panel ykére",
+      "undock": "Eveve ovetã ári",
+      "close": "Mboty"
+    },
+    "saveAsAction": "Eñongatu apopy ramo",
+    "toolStatus": "6 hysýi · 7 nota",
+    "ask": "Porandu",
+    "askAbout": "Ñembohovái ko proyecto rehegua",
+    "helper": "Pytyvõhára",
+    "tuneMaker": "Purahéi apoha",
+    "reflection": "Ñepy’amongeta",
+    "askModes": "Mba’éicha",
+    "askStatus": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
+    "general": "Opaichagua",
+    "look": "Ta’ãngarupi ha tuichakue",
+    "plugins": "Plugin-kuéra",
+    "theme": "Tema",
+    "light": "Tesakã",
+    "dark": "Pytũ",
+    "highContrast": "Contraste yvate",
+    "start": "ñepyrũ",
+    "forward": "tenonde gotyo",
+    "right": "akatúa",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Ñembosarái"
+    "welcome": {
+      "title": "Eg̃uahẽ porãite RobotBlocks Studio-pe",
+      "text": "RobotBlocks Studio ha’e peteĩ tembipuru’i aty rehesa’ỹijo hag̃ua mba’epu ha ta’ãnga rejapo vy’ápe. Ejoaju bloque, upéi eikutu Embopu."
     },
-    "stop": {
-      "title": "Joko"
+    "turtle": {
+      "title": "Eikuaa karumbe!",
+      "text": "Peteĩteĩ rysýi Ñepyrũ oguereko peteĩ karumbe. Ombopu ha ohai hysýi oguata aja. Ñañepyrũ ñande jeguata!"
     },
-    "newProject": {
-      "title": "Proyecto pyahu"
-    },
-    "openFile": {
-      "title": "Ehupi jejaposéva ñongatuhape"
-    },
-    "save": {
-      "title": "Eñongatu jejaposéva"
-    },
-    "examples": {
-      "title": "Techapyrã"
-    },
-    "help": {
-      "title": " Ñepytyvõ"
-    },
-    "slow": {
-      "title": "Eñani mbeguekatu"
-    },
-    "step": {
-      "title": "Embopu guatahápe"
-    },
-    "theme": {
-      "title": "Omoambue tema"
-    },
-    "trash": {
-      "title": "Mbohekopyahu"
-    },
-    "language": {
-      "title": "Eiporavo ñe’ẽ",
-      "text": "Eiporavo ne ñe’ẽ reipotáva."
-    },
-    "blockMenu": {
-      "title": "Menú Contextual umi Bloque-pe g̃uarã",
-      "text": "Emoinge nde po akatúa peteĩ bloque-pe reike hag̃ua umi tembiapo jepiveguápe."
-    },
-    "delete": {
-      "title": "mbogue",
-      "text": "Embogue hag̃ua peteĩ bloque, eñemboguejy akatúa gotyo hese. Upéi rehecháta pe opción embogue."
-    },
-    "copy": {
-      "title": "Mbohesegua",
-      "text": "Ojekopia hag̃ua peteĩ bloque, ojepyso akatúa gotyo hese. Upéi rehecháta pe opción ojekopia hag̃ua."
-    },
-    "grid": {
-      "title": "Kora'aty"
-    },
-    "clear": {
-      "title": "Hesakã"
+    "picker": {
+      "title": "Mávapa ojapo ko árape?",
+      "text": "Peteĩha jey reju jave, eiporavo mávapa ojapo ko árape: Ñepyrũrã, Mba’epu, Temiporã térã Estudio. Ibloque ha itembipuru’i ojehechauka raẽ. Ikatu emoambue oimeraẽ jave Ñemboheko › Plugin-kuéra › Mba’e rejapóva-pe."
     },
     "home": {
-      "title": "Óga"
+      "title": "Óga",
+      "text": "Óga ijuruja peteĩteĩ jey reju jave. Eku’ejey ne proyecto pahápe, eñepyrũ peteĩ Proyecto pyahu, térã embojuruja Techapyrã, Planeta, Mbo’epy térã peteĩ Che proyecto-kuéra-gui. App ra’ãnga’i Tembipuru’i ryrúpe ombojuruja jey Óga."
     },
-    "select": {
-      "title": "Poravo"
+    "toolbar": {
+      "title": "Tembipuru’i ryru",
+      "text": "Proyecto réra, Embojevy ha Japo jey oĩ Tembipuru’i ryru ñepyrũme, votõ omboguatáva mbytépe, ha votõ ha’eháicha Ñepytyvõ, jehechauka ha Ñemboheko ipahápe. Ovetã ipo’i jave, votõ ndoikekuaáiva oho Hetave-pe."
+    },
+    "projectMenu": {
+      "title": "Proyecto menú",
+      "text": "Eikutu proyecto réra emoambue hag̃ua héra, térã Eñongatu archivo ramo, Eñongatu peteĩ kópia, Embojuruja… ambue, eñepyrũ peteĩ Pyahu, eiporavo Techapyrã…-gui, ejevy peteĩ Ñongatuha kyta…-pe térã Eguenohẽ… chupe. Ne proyecto-kuéra oñeñongatu avei ijeheguiete ko navegador-pe."
     },
     "palettes": {
-      "title": "Yvyra pe votõkuera"
+      "title": "Paleta-kuéra",
+      "text": "Ovetã rembe’ýpe oĩva barra oguereko peteĩ votõ peteĩteĩ paletarã. Eikutu peteĩ rehecha hag̃ua ibloque Panel ykeguápe, upéi egueraha peteĩ bloque Mba’apoha rendápe. Emokañy panel ykegua ne bloque-kuéra oguereko hag̃ua tenda hetave."
+    },
+    "blockMenu": {
+      "title": "Bloque menú",
+      "text": "Eikutu bloque mouse akatúa gotyo, térã ejopy ha ejepyta hese, embojuruja hag̃ua imenú: Ñepytyvõ, Embokõi, Ekopia, Embogue ha Eñongatu Che Bloque-kuérape."
+    },
+    "delete": {
+      "title": "Embogue, yty ryru ha embojevy",
+      "text": "Eiporavo Embogue bloque menúpe, térã eikutu tecla Supr. Bloque oñembogue va’ekue oha’arõ Yty ryrúpe, upévare ikatu eru jey. Embojevy oipe’a oimeraẽ ñemoambue."
+    },
+    "workspace": {
+      "title": "Mba’apoha renda",
+      "text": "Mba’apoha renda iñesquinápe oĩva votõ oiporavo heta bloque peteĩ jeýpe, ombojuruja Yty ryru, ohechauka opavave ne bloque Ehechauka opaite bloque ndive, ha omomichĩve ha omotuichave. Eikutu Mba’apoha renda mouse akatúa gotyo emboja hag̃ua, emohenda porã hag̃ua ne bloque-kuéra, térã embotymba ha embojuruja hag̃ua opavave."
+    },
+    "play": {
+      "title": "Embopu ha Joko",
+      "text": "Eikutu Embopu emboguata hag̃ua ne proyecto, ha Joko emohu’ã hag̃ua. Tecla Espacio avei ombopu ha ojoko, ha Escape ojoko."
+    },
+    "step": {
+      "title": "Pykue ha Mbegue",
+      "text": "Eikutu Pykue emboguata hag̃ua proyecto peteĩ bloque peteĩ jeýpe. Eikutu Mbegue emboguata hag̃ua mbeguekatu; Ñemboheko › Opaichagua omoĩ mba’éichapa mbegue."
+    },
+    "stage": {
+      "title": "Ñehechaukaha ovetã",
+      "text": "Ñehechaukaha ohechauka mba’épa ohai ne programa. Egueraha héra emongu’e hag̃ua, ha iñesquina emoambue hag̃ua ituichakue. Emomichĩmba omoĩ Ovetã-kuéra mbomichĩmbypyre-pe, ha Emotuichaite omyenyhẽ ovetã."
+    },
+    "stageButtons": {
+      "title": "Kuadrikula, Jere ha Mopotĩ",
+      "text": "Ñehechaukaha votõ tee: Kuadrikula ohai kuadrikula rysýi ta’ãnga rapykuépe, Jere ogueru jey karumbe osẽva peteĩ rembe’ýgui ambue gotyo, ha Mopotĩ ombogue ta’ãnga."
+    },
+    "tools": {
+      "title": "Tembipuru’i",
+      "text": "Tembipuru’i, barra ipahápe, ohechauka opavave tembipuru’i aty-aty, ha’eháicha Ejapo mba’epu. Celular-pe, ha’e Tembipuru’i pestaña iguýpe. Peteĩteĩ tembipuru’i ijuruja iñovetã teépe: raẽ ijapopy tenondegua, upéi imba’apo, ha iguýpe peteĩ henda rysýi."
+    },
+    "ask": {
+      "title": "Porandu",
+      "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor: emoĩ hendaguã Ñemboheko › Opaichagua-pe."
+    },
+    "planetLessons": {
+      "title": "Planeta ha Mbo’epy",
+      "text": "Planeta omoherakuã ne proyecto-kuéra ha ojuhu ambue omoherakuãva. Mbo’epy ha’e pykue oisãmbyhýva, techaukaha ha Jeheka’ára Kuatiaryru reheve. Embojuruja Óga-gui, térã tembipuru’i lista-gui."
+    },
+    "settings": {
+      "title": "Ñemboheko",
+      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Plugin-kuéra-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
+    },
+    "help": {
+      "title": "Ñepytyvõ",
+      "text": "Votõ Ñepytyvõ ombojuruja Bloque ñepytyvõ, he’íva mba’épa ojapo peteĩteĩ bloque, Tecla pya’e, opavave tecla reheve, ha Rehegua. Eikutu ? peteĩ bloque ári emoñe’ẽ hag̃ua iñepytyvõ."
+    },
+    "keys": {
+      "title": "Teclado",
+      "text": "Eikutu F6 rehopo hag̃ua tembipuru’i ryru, paleta, mba’apoha renda ha ñehechaukaha pa’ũme. Tab omongu’e peteĩteĩ ryepýpe."
     },
     "done": {
-      "title": "Vy'apavê!"
+      "title": "Vy'apavê!",
+      "text": "Remohu’ãma jehechauka. Evy’a RobotBlocks Studio ndive!"
     }
-  },
-  "pictureWords": {
-    "start": "ñepyrũ",
-    "wrap": "ape",
-    "clear": "Hesakã"
   }
 }

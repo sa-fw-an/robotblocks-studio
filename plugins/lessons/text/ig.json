@@ -1,0 +1,878 @@
+{
+  "title": "Ihe ọmụmụ",
+  "description": "Ihe ọmụmụ e duru gị na njem ịchọ akụ n'agwaetiti. Wuo ihe ihe ọmụmụ ọ bụla rịọrọ, lelee ọrụ gị, chọta baajị zoro ezo, ma debe ihe ị mụtara n'Akwụkwọ Onye Nchọpụta gị.",
+  "toolLine": "Ihe ọmụmụ iri e duru gị nwere baajị, na Akwụkwọ Onye Nchọpụta gị",
+  "groups": {
+    "learn": "Mụta"
+  },
+  "home": {
+    "title": "Ihe ọmụmụ"
+  },
+  "views": {
+    "lessons": "Ihe ọmụmụ",
+    "journal": "Akwụkwọ Onye Nchọpụta"
+  },
+  "list": {
+    "lesson": "Ihe ọmụmụ {number}",
+    "done": "Emechaala",
+    "islandBadges": "Baajị agwaetiti",
+    "badgeCount": "Baajị {count} n'ime {total}",
+    "continue": "Gaa n'ihu na njem ahụ"
+  },
+  "lesson": {
+    "check": "Lelee ọrụ m",
+    "back": "Ihe ọmụmụ niile",
+    "next": "Ihe ọmụmụ na-esote",
+    "nextName": "Ihe ọmụmụ {number}: {title}",
+    "startOver": "Malite ihe ọmụmụ a ọzọ",
+    "rewards": "Ụgwọ ọrụ njem",
+    "discoveries": "Ihe achọpụtara",
+    "found": "Achọtala",
+    "notFound": "Achọtabeghị",
+    "why": "Ihe mere o ji dị mkpa",
+    "closeCard": "Mechie",
+    "loaded": "Ngọngọ ihe ọmụmụ a dị n'Oghere ọrụ gị ugbu a.",
+    "needsPlugins": "Ihe ọmụmụ a chọrọ ka i gbanwuo ngwa mgbakwunye ndị a: {plugins}.",
+    "askReplace": "Imeghe ihe ọmụmụ a ga-etinye ngọngọ ya n'ọnọdụ ngọngọ dị n'Oghere ọrụ gị. Ị nwere ike iwepu ya. Ị ga-aga n'ihu?",
+    "replace": "Meghee ihe ọmụmụ ahụ",
+    "cancel": "Kagbuo",
+    "stepLabel": "Meghee ihe ọmụmụ",
+    "more": "Edinam ndị ọzọ"
+  },
+  "result": {
+    "doneTitle": "Ihe ọmụmụ agwụla",
+    "doneLine": "Ọ bụ iberibe egwu ka eweghachiri. Achọtala otu peeji akwụkwọ Captain Cadence.",
+    "stillShining": "Egwu ihe ọmụmụ a ka na-enwu.",
+    "discovery": "Ihe achọpụtara zoro ezo",
+    "alreadyTitle": "Edebeelarị ihe achọpụtara a",
+    "alreadyText": "Lyra edeelarị akara a na maapụ ya. Gaa n'ihu na-enyocha agwaetiti ahụ ka ịchọta ihe nzuzo ọzọ.",
+    "islandBadge": "Baajị agwaetiti"
+  },
+  "prompt": {
+    "kicker": "Akwụkwọ Captain",
+    "text": "Onye nchọpụta ọ bụla na-ahụ ihe dị iche. Tupu ị gawa n'ihu, debe otu obere ncheta nke taa.",
+    "question": "Gịnị tụrụ gị n'anya taa?",
+    "placeholder": "Achọpụtara m…",
+    "save": "Chekwaa",
+    "skip": "Wụfee",
+    "saved": "Akwụkwọ Onye Nchọpụta gị nwere ncheta ọhụrụ.",
+    "skipped": "Akwụkwọ Onye Nchọpụta na-edebe peeji efu dị njikere mgbe ọ bụla ịchọrọ ide ihe."
+  },
+  "journal": {
+    "title": "Akwụkwọ Onye Nchọpụta m",
+    "intro": "Ncheta sitere n'agwaetiti ọ bụla i nyeere aka ịkpọte.",
+    "islandPages": "Peeji agwaetiti",
+    "myNotes": "Ndetu m niile",
+    "noNotes": "Debe echiche gị, foto okwu gị ma ọ bụ echiche egwu gị ebe a.",
+    "empty": "Akwụkwọ gị na-eche gị",
+    "emptyText": "Mechaa otu ihe ọmụmụ, Captain Cadence ga-ekesa peeji mbụ.",
+    "newNote": "Ndetu ọhụrụ",
+    "page": "Peeji {number}",
+    "noteCount": "Ndetu: {count}",
+    "entryCount": "Ihe edere: {count}",
+    "myNote": "Ndetu m",
+    "back": "Akwụkwọ Onye Nchọpụta m",
+    "titleLabel": "Aha",
+    "titlePlaceholder": "Nye ndetu gị aha…",
+    "firstThought": "Echiche mbụ",
+    "thoughtPlaceholder": "Dee ihe ọ bụla ịchọrọ icheta…",
+    "saveNote": "Chekwaa ndetu",
+    "untitled": "Ndetu enweghị aha",
+    "blank": "Buru ụzọ dee aha ma ọ bụ echiche.",
+    "noteSaved": "E debere ndetu gị nke ọma na Ndetu m.",
+    "addThought": "Tinye echiche ọzọ",
+    "morePlaceholder": "Dee ihe ọzọ ebe a…",
+    "addEntry": "Tinye ihe",
+    "deleteNote": "Hichapụ ndetu",
+    "noteDeleted": "Ndetu ahụ apụọla n'akwụkwọ gị.",
+    "learned": "Ihe m mụtara",
+    "addMemory": "Tinye ncheta ọhụrụ",
+    "memoryPlaceholder": "Taa achọpụtara m…",
+    "addMemoryButton": "Tinye ncheta",
+    "noMemories": "Enwebeghị ncheta. Peeji a dị njikere mgbe ọ bụla ịchọrọ ide ihe.",
+    "saveEdit": "Chekwaa mgbanwe",
+    "delete": "Hichapụ",
+    "edit": "Dezie",
+    "added": "Etinyela ya n'akwụkwọ gị.",
+    "updated": "Akwụkwọ Onye Nchọpụta gị na-echeta ụdị ọhụrụ ahụ.",
+    "removed": "Ewepụla ya n'akwụkwọ gị."
+  },
+  "story": {
+    "1": "Njem ọ bụla chọrọ otu! Lyra bụ onye nchọpụta na-adịghị atụ egwu, Choon bụkwa robot egwu ya nwere obi ụtọ, nke na-anụ egwu zoro ezo ebe niile.",
+    "2": "Egwu Ukwu dị ebube nke jikọtara agwaetiti niile n'oge gara aga apụọla. Iberibe ya gbasasịrị n'oké osimiri. Dozie ọnụ egwu, chọta egwu zoro ezo, ma nyere ndị enyi gị ọhụrụ aka ịlaghachi egwu ahụ tupu agwaetiti ndị ahụ adaa nkịtị ruo mgbe ebighị ebi.",
+    "title": "Agwaetiti Egwu Furu Efu",
+    "subtitle": "Njem ịchọ akụ zoro ezo",
+    "heading": "Akụkọ ahụ malitere",
+    "lyra": "Lyra, onye nchọpụta",
+    "choon": "Choon, robot egwu"
+  },
+  "islands": {
+    "echo": {
+      "name": "Agwaetiti Ụda Ọzọ",
+      "badge": "Onye Nche Agwaetiti Ụda Ọzọ",
+      "message": "Baajị agwaetiti: Onye Nche Agwaetiti Ụda Ọzọ. Agwaetiti ahụ na-anụ egwu ọzọ!"
+    },
+    "reef": {
+      "name": "Okwute Mmiri Udo Ọdịdị",
+      "badge": "Onye Ndu Okwute Mmiri Ọdịdị",
+      "message": "Baajị agwaetiti: Onye Ndu Okwute Mmiri Ọdịdị. Lyra nwere ike ịgụ maapụ ọdịdị na rhythm nke okwute mmiri ahụ ugbu a!"
+    },
+    "bay": {
+      "name": "Ọdụ Mmiri Ozi",
+      "badge": "Onye Nche Akara Ọdụ Mmiri Ozi",
+      "message": "Baajị agwaetiti: Onye Nche Akara Ọdụ Mmiri Ozi. Mbe ọ bụla nọ n'ọdụ mmiri ahụ na-aza oku nke ya ugbu a!"
+    },
+    "summit": {
+      "name": "Elu Ugwu Ìhè Kpakpando",
+      "badge": "Onye Nche Egwu Ukwu",
+      "message": "Baajị agwaetiti: Onye Nche Egwu Ukwu. Egwu ahụ jikọtara agwaetiti niile n'oge gara aga zuru ezu ọzọ."
+    },
+    "lighthouse": {
+      "name": "Ụlọ Ọkụ Iti Obi",
+      "badge": "Onye Nche Ụlọ Ọkụ Iti Obi",
+      "message": "Baajị agwaetiti: Onye Nche Ụlọ Ọkụ Iti Obi. Oriọna ahụ na-agba gburugburu n'oge zuru oke, agwaetiti ọ bụla nwekwara ike ịchọta ụzọ ụlọ ọzọ."
+    },
+    "stones": {
+      "name": "Okwute Na-abụ Abụ",
+      "badge": "Onye Nche Okwute Na-abụ Abụ",
+      "message": "Baajị agwaetiti: Onye Nche Okwute Na-abụ Abụ. Ikpere mmiri niile na-aza aka gị, iberibe ikpeazụ nke Egwu Ukwu alọtakwala."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Àkwà Mmiri nke Agwaetiti Ụda Ọzọ",
+      "journalTitle": "Agwaetiti Ụda Ọzọ",
+      "learned": {
+        "1": "Usoro",
+        "2": "Ngọngọ ugboro ugboro"
+      },
+      "story1": "Lyra na Choon zọbatara n'Agwaetiti Ụda Ọzọ. Àkwà mmiri ahụ apụọla, mana oké osimiri ka na-ama jijiji. Choon na-egosi maapụ egwu ochie a pịrị n'okwute.",
+      "story2": "\"Akara ndị a bụ ụda,\" ka Choon na-ekwu nwayọ. \"Ọ bụrụ na anyị buru ụzọ nụ ha, anyị nwere ike ịkpọte àkwà mmiri ahụ.\"",
+      "mission": "Egwu àkwà mmiri",
+      "mission1": "Nwaa ịgba edinam A na B ndị nọ n'onwe ha. Mgbe ụda ha malitere ịmara gị, tinye ngọngọ eme maka ha n'okpuru bido ka ha dakọrịta na maapụ egwu dị n'elu.",
+      "mission2": "Pịa Gwuo egwu. Ọ bụrụ na àkwà mmiri ahụ amalite inwu, pịa Lelee ọrụ m.",
+      "secrets": "Ụzọ nzuzo",
+      "secrets1": "Mgbe àkwà mmiri ahụ bilitere, nwaa otu obere mgbanwe. Agwaetiti ahụ nwere ike ịza gị.",
+      "help": {
+        "changeOctave": {
+          "title": "Gbanwee octave",
+          "text": "Ngọngọ pitch ọ bụla nwere aha na octave, dịka sol 4. Gbanwee octave nke ndetu ole na ole: 5 na-ezigara ha elu, 3 na-ezigara ha ala."
+        },
+        "useTranspose": {
+          "title": "Jiri transpose",
+          "text": "Tinye ngọngọ ụfọdụ n'ime ngọngọ bugharịa ọkara ụda. Pitch ọ bụla dị n'ime ya na-arị elu site n'ọnụ ọgụgụ ọkara ụda ahụ, ma ọ bụ na-agbada ma ọ bụrụ na ọnụ ọgụgụ ahụ erughị 0."
+        },
+        "makeLonger": {
+          "title": "Mee ya ka ọ dị ogologo",
+          "text": "Ị nwere ike ime ka egwu ahụ dị ogologo site n'itinye ngọngọ eme ọzọ n'azụ ya, ikwughachi edinam ị kacha hụ n'anya, ma ọ bụ itinye ndetu ndị ọzọ n'ime edinam tupu ị gbaa ya ọzọ.",
+          "why": "Nke a na-enye egwu ahụ oge karịa ịga njem n'agbanweghị isi echiche ya."
+        },
+        "renameChunks": {
+          "title": "Gbanwee aha edinam",
+          "text": "Pịa aha ngọngọ edinam ma dee aha ọhụrụ. Gbanwee ngọngọ eme na-akpọ ya ka ha nwee otu aha ahụ."
+        }
+      },
+      "notYet": {
+        "title": "Àkwà mmiri ahụ ka na-ehi ụra",
+        "text": "Choon na-anụ ụda ọzọ ole na ole, mana mbadamba okwute ahụ na-eche A A B A. Nwaa egwu àkwà mmiri ahụ ọzọ, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #1",
+        "2": "Peeji akwụkwọ Captain #1",
+        "3": "Ihe ngosi akụ: Ụzọ mbụ na-amalite ebe ụda ọzọ na-aza ugboro abụọ."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Onye Na-ewu Àkwà Mmiri",
+          "message": "Mbadamba okwute ahụ amalite inwu. Egwu na-ada n'agwaetiti niile, àkwà mmiri na-enwu enwu na-ebili nwayọọ nwayọọ n'oké osimiri."
+        },
+        "nameKeeper": {
+          "label": "Onye Nche Aha",
+          "message": "Ihe achọpụtara zoro ezo: Onye Nche Aha. Lyra na-akpọ akara dị na maapụ egwu ahụ aha n'ụzọ nke ya dịka onye nchọpụta."
+        },
+        "skyBuilder": {
+          "label": "Onye Na-ewu Elu Igwe",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ewu Elu Igwe. Àkwà mmiri ahụ na-agbatị elu ruo n'ígwé ojii."
+        },
+        "melodyShifter": {
+          "label": "Onye Na-akwaga Egwu",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akwaga Egwu. Àkwà mmiri ahụ na-enwu na agba ọhụrụ."
+        },
+        "treasureCoin": {
+          "label": "Mkpụrụ Ego Akụ Nzuzo",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Ịchọtara ụzọ Captain Cadence edeghị edee."
+        }
+      }
+    },
+    "2": {
+      "title": "Ụda Ọzọ nke Ọhịa Sakura",
+      "journalTitle": "Ọhịa Sakura",
+      "learned": {
+        "1": "Egwu dị ogologo",
+        "2": "Edinam egwu"
+      },
+      "story1": "N'ofe àkwà mmiri ọhụrụ ahụ, Lyra na Choon hụrụ ọhịa Sakura dara nkịtị. Otu peeji akwụkwọ na-efegharị n'otu alaka: \"Bụọ egwu okooko osisi ochie ahụ, okooko ndị ahụ ga-egosi ihe ngosi ọzọ.\"",
+      "story2": "Choon na-anụ edinam anọ na-ehi ụra site n'egwu Sakura Sakura. Gbaa ha otu ugboro, wee duo ha n'ụzọ okooko osisi.",
+      "mission": "Egwu okooko osisi",
+      "mission1": "Tinye ngọngọ eme maka edinam ndị ahụ n'okpuru bido n'usoro ụzọ dị n'elu. Mee ka ụzọ ahụ too okooko ugboro 4, pịa Gwuo egwu, wee lelee ọhịa ahụ.",
+      "secrets": "Okooko osisi zoro ezo",
+      "secrets1": "Mgbe osisi ndị ahụ zara, nwaa otu ụzọ ọhụrụ. Ụfọdụ okooko osisi na-ezo baajị nzuzo.",
+      "help": {
+        "renameChunks": {
+          "title": "Gbanwee aha edinam",
+          "text": "Pịa aha ngọngọ edinam ma dee aha ọhụrụ. Gbanwee ngọngọ eme na-akpọ ya ka ha nwee otu aha ahụ."
+        },
+        "changeOctave": {
+          "title": "Bulie okooko osisi",
+          "text": "Ngọngọ pitch ọ bụla nwere aha na octave, dịka mi 4. Bugaa ndetu ole na ole n'octave ọzọ ma gee ntị ka okooko osisi ndị ahụ na-ese n'elu karịa."
+        },
+        "useTranspose": {
+          "title": "Jiri transpose",
+          "text": "Tinye ngọngọ ụfọdụ n'ime ngọngọ bugharịa ọkara ụda. Pitch ọ bụla dị n'ime ya na-arị elu site n'ọnụ ọgụgụ ọkara ụda ahụ, ma ọ bụ na-agbada ma ọ bụrụ na ọnụ ọgụgụ ahụ erughị 0."
+        },
+        "makeLonger": {
+          "title": "Mee ụzọ dị ogologo",
+          "text": "Ị nwere ike ime ka ụzọ ahụ dị ogologo site n'itinye ngọngọ eme ọzọ, ikwughachi edinam Sakura ị kacha hụ n'anya, ma ọ bụ itinye ndetu ndị ọzọ n'ime edinam tupu i jiri ya ọzọ.",
+          "why": "Ụzọ dị ogologo na-enye egwu ahụ oge karịa ịmepụta okooko ebe usoro ahụ ka na-ejikọ ọnụ."
+        }
+      },
+      "notYet": {
+        "title": "Ọhịa ahụ ka na-ehi ụra",
+        "text": "Choon na-anụ okooko osisi ụfọdụ, mana ụzọ ahụ agwụbeghị. Soro ụzọ okooko osisi ahụ na ngọngọ eme n'okpuru bido, mee ka ọ too okooko ugboro 4, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #2",
+        "2": "Peeji akwụkwọ Captain #2",
+        "3": "Ihe ngosi akụ: Soro okooko osisi mgbe ọhịa ochie ahụ na-abụ abụ ugboro anọ."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Ụda Ọzọ Sakura",
+          "message": "Osisi Sakura amalite ịbụ abụ. Okooko osisi na-agbagharị n'ikuku ma gosi peeji akwụkwọ Captain Cadence na-esote."
+        },
+        "groveNameKeeper": {
+          "label": "Onye Nche Aha Ọhịa",
+          "message": "Ihe achọpụtara zoro ezo: Onye Nche Aha Ọhịa. Lyra na-etinye aha nke ya na maapụ Sakura."
+        },
+        "petalLifter": {
+          "label": "Onye Na-ebuli Okooko",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ebuli Okooko. Okooko osisi na-ese elu karịa ka egwu ahụ na-arị elu."
+        },
+        "groveShifter": {
+          "label": "Onye Na-akwaga Ọhịa",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akwaga Ọhịa. Ọhịa Sakura ahụ na-enwu na agba ọhụrụ."
+        },
+        "petalTrailCoin": {
+          "label": "Mkpụrụ Ego Ụzọ Okooko",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Ụzọ Sakura gị dị ogologo na-egosi okooko osisi Captain Cadence esoghị."
+        }
+      }
+    },
+    "3": {
+      "title": "Rhythm nke Ọgba Iti Obi",
+      "journalTitle": "Ọgba Iti Obi",
+      "doneTitle": "Ọgba Iti Obi agwụla",
+      "learned": {
+        "1": "Iti",
+        "2": "Onye na-eme rhythm",
+        "3": "Edinam rhythm echekwara"
+      },
+      "story1": "N'ofe ọhịa Sakura, Lyra na Choon nụrụ ụda nwayọ na-akụ n'ime ọgba na-acha anụnụ anụnụ. Maapụ akụ ahụ dara nkịtị, mana mgbidi ọgba ahụ na-amụ amụ dịka obi na-akụ.",
+      "story2": "\"Ihe ngosi a abụghị egwu na mbụ,\" ka Choon kwuru. \"Ọ bụ iti obi. Anyị ga-ebu ụzọ wuo iti ahụ tupu egwu na-esote ewee teta.\"",
+      "mission": "Iti Ọgba Iti Obi",
+      "mission1": "Pịa ngọngọ onye na-eme rhythm ka imeghe Onye na-eme rhythm. Mee iti kwụsiri ike, nwaa mgbanwe rhythm ole na ole dị ogologo na dị mkpụmkpụ, wee pịa Chekwaa rhythm.",
+      "mission2": "Chọta edinam rhythm echekwara na palette Edinam, tinye ngọngọ eme maka ya n'okpuru bido, pịa Gwuo egwu, ma gee ntị n'iti obi ọgba ahụ.",
+      "secrets": "Iti nzuzo",
+      "secrets1": "Mgbe ọgba ahụ malitere ịmụ amụ, nwaa ule rhythm. Ihe achọpụtara ndị a bụ maka iti, ogologo na agba drum.",
+      "help": {
+        "openMaker": {
+          "title": "Meghee Onye na-eme rhythm",
+          "text": "Pịa ngọngọ onye na-eme rhythm dị n'Oghere ọrụ gị. Ngọngọ tọọ drum ọ bụla dị n'ime ya na-aghọ otu rula ị nwere ike ịpị ma kewaa."
+        },
+        "saveRhythm": {
+          "title": "Chekwaa rhythm",
+          "text": "Hazie iti obi ahụ n'Onye na-eme rhythm, wee pịa Chekwaa rhythm. Edinam ọhụrụ jidere rhythm gị ga-apụta n'Oghere ọrụ. Kpọọ ya site n'okpuru bido ka mmemme gị gbaa ya.",
+          "why": "Ichekwa na-eme ka echiche rhythm gị ghọọ usoro ị nwere ike iji ọzọ."
+        },
+        "changeLength": {
+          "title": "Gbanwee ogologo ndetu",
+          "text": "Gbanwee otu rhythm ka iti obi ahụ ghara inwe otu ogologo niile. Nwaa 1/2, 1/4 ma ọ bụ uru ọzọ n'ọnọdụ 1/1, wee gee ntị ọzọ.",
+          "why": "Ndetu dị ogologo na ndị dị mkpụmkpụ na-agbanwe usoro rhythm ebe iti ahụ ka na-aga n'ihu."
+        },
+        "swapDrum": {
+          "title": "Nwaa drum ọzọ",
+          "text": "Meghee menu drum na ngọngọ tọọ drum ma họrọ drum ọzọ. Ndetu ọ bụla dị n'ime ya ga-akụ drum ahụ kama."
+        },
+        "drumMachine": {
+          "title": "Chekwaa igwe drum",
+          "text": "Mgbe ịnwasịrị rhythm, pịa Chekwaa igwe drum n'Onye na-eme rhythm. Ọ na-eme edinam na-akụ drum ozugbo. Jiri ya mgbe ịchọrọ ka iti ahụ dị ka usoro ihe ọkpọ egwu."
+        }
+      },
+      "notYet": {
+        "title": "Ọgba Iti Obi ka dara nkịtị",
+        "text": "Choon na-anụ iti ahụ n'Onye na-eme rhythm, mana bido anaghị agba rhythm echekwara ugbu a. Pịa Chekwaa rhythm, chọta edinam rhythm ahụ, kpọọ ya site n'okpuru bido, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #3",
+        "2": "Peeji akwụkwọ Captain #3",
+        "3": "Ihe ngosi akụ: Ụzọ na-esote na-emeghe mgbe iti obi kwụsiri ike na-ebu rhythm na-agbanwe agbanwe."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Onye Nche Ọgba Iti Obi",
+          "message": "Ọkụ ọgba ahụ na-amụ amụ n'oge. Lyra na Choon na-echekwa ụzọ rhythm ahụ n'akwụkwọ Captain Cadence."
+        },
+        "beatShaper": {
+          "label": "Onye Na-akpụ Iti",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akpụ Iti. Iti obi ọgba ahụ na-agbatị ma na-amachi ka ndetu gị na-adị ogologo na mkpụmkpụ."
+        },
+        "drumTaster": {
+          "label": "Onye Na-anwa Drum",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-anwa Drum. Agba drum ọhụrụ na-ada site na mgbidi ọgba ahụ."
+        },
+        "drumMachineBuilder": {
+          "label": "Onye Na-ewu Igwe Drum",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ewu Igwe Drum. Ọgba ahụ na-aza na usoro ihe ọkpọ egwu zuru ezu."
+        }
+      }
+    },
+    "4": {
+      "title": "Obi, Mkpịsị, Aka: Wuo Rhythm",
+      "journalTitle": "Ọdụ Mmiri Iti Ahụ",
+      "doneTitle": "Ọdụ Mmiri Iti Ahụ agwụla",
+      "learned": {
+        "1": "Onye na-eme ahịrịokwu egwu",
+        "2": "Ụdị nwere akụkụ abụọ",
+        "3": "Iti egwu n'ahụ"
+      },
+      "story1": "Ọgba Iti Obi na-emeghe gaa n'ọdụ mmiri okwute na-enwu enwu. Ihe atụ atọ a pịrị apị na-enwu n'aja: obi, mkpịsị na aka. Choon na-akụ usoro ahụ na shel igwe ya, okwute ndị ahụ na-azakwa.",
+      "story2": "\"Rhythm a nwere ọkara abụọ,\" ka Lyra kwuru. \"Ọ bụrụ na anyị edee ụda ahụ n'usoro oge, ọdụ mmiri ahụ nwere ike igosi akara akụ na-esote.\"",
+      "mission": "Maapụ iti ahụ",
+      "mission1": "Nke a bụ rhythm ọdụ mmiri ahụ na-akụ. Buru ụzọ kwuo ya n'olu dara ụda gị na Choon, otu ụda ahụ maka igbe ọ bụla.",
+      "half1": "Ọkara 1: Obi, Aka, Mkpịsị, Aka, Obi, Aka, Mkpịsị, Aka",
+      "half2": "Ọkara 2: Obi, Aka, Mkpịsị, Aka, Obi, Aka, Mkpịsị, Aka-aka",
+      "mission2": "Ọkara abụọ ahụ bụ otu ihe ruo n'igbe ikpeazụ. N'ebe ahụ, otu ịkụ aka na-aghọ ịkụ aka abụọ ngwa ngwa n'otu oge ahụ, ka rhythm ahụ gaa n'ihu ozugbo n'agba na-esote. Ndị na-agụ egwu na-akpọ abụọ ngwa ngwa ahụ ndetu nke iri na isii abụọ.",
+      "mission3": "Meghee Onye na-eme ahịrịokwu egwu ma nye ụda ahụ ọ bụla ahịrị drum nke ya. Pịa igbe ndị ahụ ka drum ndị ahụ kụọ n'usoro ahụ, wee chekwaa Ọkara 1 dị ka edinam. Wuo Ọkara 2 n'otu ụzọ ahụ.",
+      "mission4": "Kpọọ edinam abụọ ahụ site n'okpuru bido, kechie ha na ngọngọ ugboro ugboro, wee pịa Gwuo egwu. Ọdụ mmiri ahụ kwesịrị ịkụ aka zaghachi.",
+      "secrets": "Iti ahụ nzuzo",
+      "secrets1": "Ozugbo ọdụ mmiri ahụ malitere ịkụ aka zaghachi, nwaa mgbanwe rhythm ahụ. Ihe achọpụtara ndị a bụ maka ụdị, ntụgharị, nhọrọ ụda na ịgwakọta ọzọ.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Meghee Onye na-eme ahịrịokwu egwu",
+          "text": "Pịa ngọngọ onye na-eme ahịrịokwu egwu dị n'Oghere ọrụ gị. Ngọngọ drum ọ bụla dị n'ime ya na-aghọ ahịrị, ngọngọ rhythm ọ bụla na-enye igbe ndị dị n'ofe."
+        },
+        "exportHalves": {
+          "title": "Chekwaa ọkara abụọ",
+          "text": "Wuo ọkara mbụ n'Onye na-eme ahịrịokwu egwu, wee pịa Chekwaa dị ka edinam. Wuo ọkara nke abụọ nwere njedebe ndetu nke iri na isii ngwa ngwa ma chekwaa ya kwa. Kpọọ edinam abụọ ahụ site n'okpuru bido.",
+          "why": "Ọkara abụọ na-eme ụdị oku na nzaghachi: ọkara mbụ na-etọ usoro ahụ, ọkara nke abụọ na-agbanwe njedebe."
+        },
+        "loopGroove": {
+          "title": "Tụgharịa groove ahụ",
+          "text": "Tinye ngọngọ ugboro ugboro n'okpuru bido ma tinye ngọngọ eme abụọ ahụ n'ime ya. Nwaa ikwughachi groove ahụ niile ugboro 2 ma ọ bụ 4.",
+          "why": "Rhythm na-adị mfe inwe mmetụta ya mgbe ọ na-alọghachi ọzọ."
+        },
+        "swapBodySounds": {
+          "title": "Gbanwee ụda ahụ",
+          "text": "Meghee menu drum na ngọngọ drum dị n'ime edinam gị echekwara ma họrọ ụda ọzọ, dịka mgbịrịgba ma ọ bụ ịkụ aka.",
+          "why": "Oge ahụ na-anọgide otu, mana agba rhythm ahụ na-agbanwe."
+        },
+        "remixGroove": {
+          "title": "Mee groove nke gị",
+          "text": "Ozugbo rhythm gị nwere akụkụ abụọ rụrụ ọrụ, chekwaa edinam Onye na-eme ahịrịokwu egwu ọzọ, ma ọ bụ kpọọ otu n'ime edinam gị otu ugboro ọzọ n'okpuru bido.",
+          "why": "Ị na-agbatị ụdị ahụ karịa rhythm ọdụ mmiri ahụ rịọrọ."
+        }
+      },
+      "notYet": {
+        "title": "Ọdụ Mmiri Iti Ahụ ka na-eche",
+        "text": "Choon na-anụ ịkụ ụfọdụ, mana ọdụ mmiri ahụ chọrọ edinam Onye na-eme ahịrịokwu egwu abụọ a kpọrọ site n'okpuru bido, tụgharịa na ngọngọ ugboro ugboro. Chekwaa ọkara abụọ ahụ, kpọọ edinam abụọ ahụ n'ime ntụgharị ahụ, wee lelee ọzọ."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #4",
+        "2": "Peeji akwụkwọ Captain #4",
+        "3": "Ihe ngosi akụ: Ọnụ ụzọ akụ na-ege ntị maka nzaghachi iti ahụ abụọ n'ime otu ntụgharị."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Onye Na-ewu Iti Ahụ",
+          "message": "Ọdụ mmiri ahụ na-akụ aka zaghachi n'akụkụ abụọ. Lyra na-edekọ rhythm ahụ n'akwụkwọ Captain Cadence."
+        },
+        "twoPartMapper": {
+          "label": "Onye Na-ese Akụkụ Abụọ",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ese Akụkụ Abụọ. Ọkara mbụ gị na ọkara nke abụọ na-aza onwe ha nke ọma."
+        },
+        "loopLeader": {
+          "label": "Onye Ndu Ntụgharị",
+          "message": "Ihe achọpụtara zoro ezo: Onye Ndu Ntụgharị. Iti ahụ na-agba gburugburu ruo mgbe onye ọ bụla nwere mmetụta groove ahụ."
+        },
+        "bodySoundDesigner": {
+          "label": "Onye Na-emepụta Ụda Ahụ",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-emepụta Ụda Ahụ. Otu rhythm ahụ na-ekwu okwu na agba ụda ọhụrụ."
+        },
+        "coveRemixer": {
+          "label": "Onye Na-agwakọta Ọdụ Mmiri",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Echiche iti ahụ ọzọ gị na-eme ka ọdụ mmiri ahụ gbaa egwu n'ụzọ ọhụrụ."
+        }
+      }
+    },
+    "5": {
+      "title": "Okwute Mmiri nke Drum Ọdịdị",
+      "journalTitle": "Okwute Mmiri Drum Ọdịdị",
+      "doneTitle": "Okwute Mmiri Drum Ọdịdị agwụla",
+      "learned": {
+        "1": "Ntụgharị ogo 360",
+        "2": "Polygon",
+        "3": "Geometry na rhythm"
+      },
+      "story1": "Mgbe Ọdụ Mmiri Iti Ahụ kụsịrị aka zaghachi, maapụ Captain Cadence na-apịaji ghọọ ụdị atọ na-enwu enwu. Choon na-anụ ọdịdị ọ bụla dịka rhythm: otu okirikiri zuru ezu e kewara ka ọ bụrụ iti hà nhata.",
+      "story2": "\"Ntụgharị zuru ezu bụ ogo 360,\" ka Choon kwuru. \"Kewaa ntụgharị ahụ n'akụkụ, mbe ahụ ga-ese rhythm nke ọdịdị.\"",
+      "mission": "Rhythm ọdịdị",
+      "mission1": "Ngọngọ ugboro ugboro, gaa n'ihu na nri ndị nọ n'onwe ha bụ nke ngọngọ bido dịlarị n'Oghere ọrụ. Buru ụzọ wuo square ahụ, wee dọpụta ngọngọ bido abụọ ọzọ site na palette ma wuo ọdịdị abụọ ndị ọzọ n'akụkụ ya.",
+      "mission2": "Ntụgharị ọ bụla bụ otu okirikiri zuru ezu e kesara n'etiti akụkụ ndị ahụ: 360 kesara 3 bụ 120, kesara 4 bụ 90, kesara 5 bụ 72. Ịtụgharị n'aka ekpe na-ese otu ọdịdị ahụ n'ụzọ ọzọ, nke ahụkwa dị mma.",
+      "secrets": "Iti ọdịdị zoro ezo",
+      "secrets1": "Ozugbo ọdịdị atọ ahụ pụtara, nwaa otu aghụghọ geometry miri emi. Nke ọ bụla na-ezo baajị.",
+      "help": {
+        "divideCircle": {
+          "title": "Kesaa okirikiri ahụ",
+          "text": "Kama ide akụkụ ahụ na ngọngọ nri, tinye ngọngọ ÷ n'ime ya, nwere 360 n'aka ekpe na ọnụ ọgụgụ akụkụ n'aka nri. Ngọngọ ndị ahụ ga-agbakọ akụkụ ahụ maka gị. Ọ na-arụ ọrụ maka ọdịdị ọ bụla, ya mere naanị ọnụ ọgụgụ ị na-agbanwe bụ ọnụ ọgụgụ akụkụ.",
+          "why": "Ikesa otu okirikiri zuru ezu n'etiti akụkụ hà nhata bụ otu ihe ahụ dịka ikesa otu iti zuru ezu n'etiti ndetu hà nhata."
+        },
+        "useBox": {
+          "title": "Debe akụkụ n'igbe",
+          "text": "Tinye ngọngọ tọọ n'elu ugboro ugboro, nye igbe ahụ aha ọ bụla ịchọrọ, ma tinye ọnụ ọgụgụ akụkụ n'ime ya. Wee tinye ngọngọ igbe na ọnụ ọgụgụ ugboro ugboro, na nke ọzọ n'aka nri ngọngọ ÷ n'okpuru 360. Ugbu a, otu ọnụ ọgụgụ na-ekpebi ọdịdị ahụ niile.",
+          "why": "Igbe bụ otu onye egwu si ede akụkụ otu ugboro wee jiri ya n'ọtụtụ ebe, ya mere otu mgbanwe na-agbanwe mbipụta ọ bụla."
+        },
+        "colorShape": {
+          "title": "Tee ọdịdị ọ bụla agba",
+          "text": "Tinye ngọngọ tọọ agba ma ọ bụ tọọ ụcha n'elu nchịkọta ọdịdị, tupu ọ malite ise ihe, ma nye ọdịdị ọ bụla agba nke ya."
+        },
+        "extraPolygon": {
+          "title": "See ọdịdị nke isii",
+          "text": "Detuo otu nchịkọta bido ma gbanwee ọnụ ọgụgụ ugboro ugboro na ntụgharị ọnụ. Akụkụ isii na-atụgharị 60, asatọ na-atụgharị 45, maka asaa ị nwere ike ime ka 360 ÷ 7 bụrụ 51: ịdị nso zuru ezu. Ka ị na-agbakwunye akụkụ, ka ọdịdị ahụ na-abịaru okirikiri nso.",
+          "why": "Ikewa otu ihe zuru ezu n'ọtụtụ akụkụ hà nhata bụ otu uru ndetu si arụ ọrụ, site na ndetu zuru ezu ruo ala."
+        }
+      },
+      "notYet": {
+        "title": "Okwute Mmiri Ọdịdị ka adịghị ike",
+        "text": "Choon na-ahụ akụkụ okwute mmiri ahụ, mana ọ chọrọ ọdịdị atọ ahụ niile: ugboro ugboro 3 na nri 120, ugboro ugboro 4 na nri 90, na ugboro ugboro 5 na nri 72, nke ọ bụla nwere gaa n'ihu n'ime ugboro ugboro ahụ. Wuo ha n'okpuru ngọngọ bido, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #5",
+        "2": "Peeji akwụkwọ Captain #5",
+        "3": "Ihe ngosi akụ: Obi nke Udo na-ege ntị maka okirikiri e kewara ka ọ bụrụ iti ọdịdị hà nhata."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Onye Na-ewu Okwute Mmiri Ọdịdị",
+          "message": "Okwute mmiri ahụ na-enwu na rhythm triangle, square na pentagon. Lyra na-echekwa ihe ngosi ọdịdị ahụ n'akwụkwọ Captain Cadence."
+        },
+        "circleDivider": {
+          "label": "Onye Na-ekewa Okirikiri",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ekewa Okirikiri. I kewara ogo 360 dịka ndetu zuru ezu e kewara ka ọ bụrụ iti."
+        },
+        "boxGeometer": {
+          "label": "Onye Geometry Igbe",
+          "message": "Ihe achọpụtara zoro ezo: Onye Geometry Igbe. Otu ọnụ ọgụgụ echekwara na-eduzi ugboro ugboro na ntụgharị nke ọdịdị ahụ ugbu a."
+        },
+        "reefColorist": {
+          "label": "Onye Na-ete Agba Okwute Mmiri",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ete Agba Okwute Mmiri. Okwute mmiri geometry ahụ na-enwu na agba ọhụrụ."
+        },
+        "polygonExplorer": {
+          "label": "Onye Nchọpụta Polygon",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. I sere ọdịdị ọhụrụ Captain Cadence edeghị n'okwute mmiri ahụ."
+        }
+      }
+    },
+    "6": {
+      "title": "Ọdọ Mmiri nke Polyrhythm Na-atụgharị",
+      "journalTitle": "Ọdọ Mmiri Polyrhythm Na-atụgharị",
+      "doneTitle": "Ọdọ Mmiri Polyrhythm agwụla",
+      "learned": {
+        "1": "Polyrhythm",
+        "2": "Duplet na triplet",
+        "3": "Ihe na-emegharị n'oge ụda"
+      },
+      "story1": "N'ofe Okwute Mmiri Drum Ọdịdị, Lyra hụrụ ọdọ mmiri ebe ebili mmiri abụọ na-agba egwu n'otu oge. Otu ebili mmiri na-akụ na 2. Nke ọzọ na-akụ na 3. Choon na-ekwu nwayọ, \"Nke ahụ bụ polyrhythm: rhythm abụọ na-aga ọnụ, na-ezute ma na-ekewa.\"",
+      "story2": "Peeji Captain Cadence na-ekwu: \"Mgbe iti na-aga n'ụzọ dị iche, mee ka ọdịdị gosi mmegharị ahụ ka anya gị nwekwa ike ịnụ rhythm ahụ.\"",
+      "mission": "Ọrụ ọdọ mmiri",
+      "mission1": "Ngọngọ onye na-eme rhythm abụọ dị n'Oghere ọrụ na-akụlarị na 2 na na 3, ya mere hapụ ha otu ha dị. Ihe ndị ọzọ niile nọ n'onwe ha, a ga-ejikọtakwa ha ọnụ.",
+      "item1": "Jikọọ ngọngọ ọdịdị n'okpuru ngọngọ bido, ka mbe dị n'ogbo maka ilele.",
+      "item2": "Jikọọ na ndetu ọ bụla mee n'okpuru ya, n'otu nchịkọta bido ahụ. Ngọngọ abụọ ahụ ga-anọrịrị na nchịkọta ahụ, ma ọ bụghị ya, ọ dịghị ihe ga-arụ ọrụ.",
+      "item3": "Dọpụta ngọngọ edinam site na palette Edinam, hapụ aha ya ka ọ bụrụ action, ma tinye ihe na-ebugharị mbe ahụ n'ime ya. Ngọngọ nri na ÷ ndị nọ n'onwe ha dị ebe ahụ kpọmkwem maka nke ahụ.",
+      "mission2": "Pịa Gwuo egwu ma gee ntị maka oge ebili mmiri iti 2 na ebili mmiri iti 3 na-ezute ọzọ.",
+      "secrets": "Aghụghọ ebili mmiri zoro ezo",
+      "secrets1": "Ọdọ mmiri ahụ nwere akara ndị ọzọ maka ndị nchọpụta na-eme ka a hụ rhythm n'ụzọ ọhụrụ.",
+      "help": {
+        "turnMotion": {
+          "title": "Tụgharịa na ndetu ọ bụla",
+          "text": "Tinye ngọngọ ntụgharị n'ime edinam gị ma nye ya akụkụ ọ bụla ịchọrọ. 360 ÷ 4 na-ebugharị mbe ahụ gburugburu na ndetu anọ, ebe akụkụ dị obere na-ese spiral nwayọọ kama.",
+          "why": "Mgbe ntụgharị ahụ mechiri n'otu oge rhythm ahụ na-ekwughachi, ị nwere ike ịhụ ogologo usoro ahụ kama ịgụ ya."
+        },
+        "noteMotion": {
+          "title": "Mee ka ogologo ndetu duzie",
+          "text": "Tinye ngọngọ uru ndetu na ọnụ ọgụgụ ngọngọ ntụgharị gị, ka ndetu dị mkpụmkpụ mee obere ntụgharị, nke dị ogologo mee nnukwu ntụgharị. Uru ndetu na ndetu egwuru abụọ na-arụ ọrụ.",
+          "why": "Ogologo ndetu bụ akụkụ rhythm kacha dị mfe ịnụ ma kacha sie ike ịhụ, ya mere ise ya kwesịrị ime otu ugboro."
+        },
+        "pitchVoice": {
+          "title": "Nye ebili mmiri olu",
+          "text": "N'ime otu n'ime onye na-eme rhythm ndị ahụ, tinye ngọngọ pitch ebe tọọ drum ya nọ, ma ọ bụ jiri ngọngọ tọọ ngwa egwu. Hapụ ebili mmiri nke ọzọ na drum ka ị ka nwee ike ịnụ rhythm abụọ ahụ na-adọpụ iche.",
+          "why": "Polyrhythm na-adị mfe isochi mgbe akụkụ abụọ ahụ nwere olu dị iche, ọ bụ ya mere ndị na-akụ drum n'okirikiri ji agwakọta drum dị elu na nke dị ala."
+        },
+        "extraRipple": {
+          "title": "Tinye ebili mmiri nke atọ",
+          "text": "Detuo ngọngọ onye na-eme rhythm ma gbanwee rhythm ya ka ọ bụrụ ihe ọ bụla na-abụghị 2 ma ọ bụ 3. Anọ, ise, asaa: nke ọ bụla na-ezute abụọ ndị ọzọ n'oge dị iche.",
+          "why": "Rhythm na-ezute ọzọ mgbe ogologo oge gachara bụ otu groove si enwe mmetụta kwụsiri ike ma tụọkwa n'anya n'otu oge."
+        }
+      },
+      "notYet": {
+        "title": "Ọdọ mmiri ahụ ka dara nkịtị",
+        "text": "Choon na-anụ ebili mmiri iti 2 na iti 3, mana ọ dịghị ihe na-emegharị ugbu a. Ngọngọ ọdịdị na ngọngọ na ndetu ọ bụla mee ga-ejikọrịrị n'okpuru ngọngọ bido, a gaghị ahapụ ha n'onwe ha. Jikọọ ha, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #6",
+        "2": "Peeji akwụkwọ Captain #6",
+        "3": "Ihe ngosi akụ: Obi nke Udo na-apụta mgbe iti dị iche na-aga ọnụ n'atụfughị ụzọ nke ha."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Onye Ndu Egwu Ọdọ Mmiri",
+          "message": "Ebili mmiri duplet na triplet na-amalite ịtụgharị ọnụ. Lyra na-etinye rhythm na-emegharị nke ọdọ mmiri ahụ n'akwụkwọ Captain Cadence."
+        },
+        "extraRippleMaker": {
+          "label": "Onye Na-eme Ebili Mmiri Ọzọ",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-eme Ebili Mmiri Ọzọ. I tinyere ebili mmiri rhythm karịa usoro 2 na 3 nke ọdọ mmiri ahụ."
+        },
+        "avatarSpark": {
+          "label": "Ọkụ Ọdịdị",
+          "message": "Ihe achọpụtara zoro ezo: Ọkụ Ọdịdị. Ọdọ mmiri ahụ nwere onye na-eme ihe ngosi ugbu a."
+        },
+        "noteMotionMapper": {
+          "label": "Onye Na-ese Mmegharị Ndetu",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ese Mmegharị Ndetu. Ihe na-emegharị gị na-ege uru ndetu ntị, dịka Captain Cadence kwuru."
+        },
+        "singingRipple": {
+          "label": "Ebili Mmiri Na-abụ Abụ",
+          "message": "Ihe achọpụtara zoro ezo: Ebili Mmiri Na-abụ Abụ. I tinyere olu nwere pitch na rhythm na-emegharị."
+        },
+        "spinChoreographer": {
+          "label": "Onye Na-ahazi Ntụgharị",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Ọdịdị gị na-atụgharị na rhythm ma na-egosi ebili mmiri ọdọ mmiri ahụ na-ekewa ma na-alọghachi."
+        }
+      }
+    },
+    "7": {
+      "title": "Mgbanaka Akara nke Onye Ndu Egwu",
+      "journalTitle": "Mgbanaka Akara Onye Ndu Egwu",
+      "doneTitle": "Mgbanaka Akara agwụla",
+      "learned": {
+        "1": "Gbasaa na ige ntị",
+        "2": "Aha ihe omume e ji + wuo",
+        "3": "Ịgụ ọnụ na mod"
+      },
+      "story1": "Ọdọ mmiri na-atụgharị ahụ na-ebuga Lyra na Choon n'Ọdụ Mmiri Ozi. Mbe drum iri na abụọ nọ ọdụ n'okirikiri sara mbara jide drum ha, ọ dịghịkwa otu n'ime ha na-eme ụda. \"Ha enweghị ike inwe mmetụta iti ahụ,\" ka Choon kwuru. \"Mbe ọ bụla na-eche ịnụ aha nke ya.\"",
+      "story2": "N'etiti ahụ, Mr. Turtle, onye ndu egwu, guzo. Peeji Captain Cadence na-ekwu: \"Otu onye na-akpọ, ọtụtụ na-ege ntị. Ziga aha n'ikuku, naanị mbe nwere aha ahụ ga-aza.\"",
+      "tricks": "Aghụghọ abụọ maka mgbanaka ahụ",
+      "tricks1": "Ịgbakwunye okwu. Ngọngọ + na-agbakwunye ọnụ ọgụgụ, mana ọ nwekwara ike ijikọ okwu ọnụ: \"event\" + 5 na-aghọ event5.",
+      "tricks2": "Ịgụ ọnụ n'okirikiri. Ngọngọ mod na-agụ ọnụ wee malite ọzọ. Mod 12 na-enye naanị 0, 1, 2 … 11, wee laghachi na 0. Ọ na-arụ ọrụ dịka ịgụ iti n'otu agba, ma mgbanaka ahụ na-amalite na 0 kama 1.",
+      "mission": "Ọrụ mgbanaka",
+      "mission1": "Edinam abụọ dị n'Oghere ọrụ bụlarị nke mbe drum ndị ahụ, ngọngọ ndị nọ n'onwe ha n'akụkụ ha bụ ihe ị ga-eji. Ọrụ gị bụ ịkpọte onye ndu egwu ahụ.",
+      "item1": "Jikọọ ngọngọ ruo mgbe ebighị ebi n'okpuru ngọngọ bido nke Mr. Turtle, wee tinye ngọngọ arc n'ime ya ka onye ndu egwu ahụ na-aga gburugburu mgbanaka ahụ.",
+      "item2": "Tinye gbasaa nke e ji ngọngọ + wuo aha ya, ka ọ kpọọ event0, event1, event2 na ndị ọzọ.",
+      "item3": "Jiri ngọngọ mod ka ọnụ ọgụgụ ahụ laghachi na 0 mgbe 11 gachara, ka mbe ndị a ga-akpọ ghara ịgwụ onye ndu egwu ahụ.",
+      "item4": "Debe edinam nhazi mbe ahụ, nke na-eji na … eme na tọọ xy ka mbe drum ọ bụla wụba n'ime mgbanaka ahụ mgbe ọ nụrụ aha ya.",
+      "mission2": "Pịa Gwuo egwu, wee pịa mbe drum ka ị gbanwee ụda ọ na-eji aza.",
+      "think": "Chee echiche banyere",
+      "think1": "Gịnị ka gbasaa pụtara n'èzí kọmputa? Ònye na-ege ntị?",
+      "think2": "Olee otu Mr. Turtle si dị ka onye ndu egwu na-agụ 1, 2, 3 gburugburu okirikiri ndị na-akụ drum?",
+      "think3": "Gịnị mere mod 12 enweghị ike iru 12?",
+      "think4": "Gịnị ga-eme ma ọ bụrụ na mbe abụọ na-ege ntị maka otu aha ahụ?",
+      "secrets": "Akara zoro ezo",
+      "secrets1": "Ozugbo mgbanaka ahụ malitere ịtụgharị, nwaa otu aghụghọ ọhụrụ. Nke ọ bụla na-ezo baajị.",
+      "help": {
+        "addTurtles": {
+          "title": "Tinye mbe ndị ọzọ",
+          "text": "Tinye ngọngọ bido ma nye ya ọnụ ọgụgụ dịka aha ya, wee kpọọ edinam nhazi mbe ahụ ka ọ na-ege ntị maka aha ahụ. Mee nke a maka mbe ole ịchọrọ. Abụọ ma ọ bụ atọ zuru ịnụ iti ahụ ka ọ na-aga, iri na abụọ na-emezu okirikiri ahụ.",
+          "why": "Okirikiri drum bụ ọtụtụ ndị na-akụ, onye ọ bụla jide otu akụkụ, ọ bụghị otu onye na-ejide ha niile."
+        },
+        "ringDrum": {
+          "title": "Nye mbe drum ya",
+          "text": "Meghee edinam nhazi mbe ahụ ma tinye ngọngọ drum n'akụkụ ngọngọ na … eme, ka mbe ahụ mee ụda mgbe a kpọrọ aha ya. Nye mbe ọ bụla drum dị iche, mgbanaka ahụ ga-aghọ ngwa drum zuru ezu.",
+          "why": "Drum dị iche gburugburu okirikiri ahụ bụ ihe na-eme ka ahịrị ịkụ ghọọ rhythm ị nwere ike isochi n'ezie."
+        },
+        "toggleTrick": {
+          "title": "Gbanwee n'etiti drum abụọ",
+          "text": "N'ime edinam mgbanwe ahụ, tọọ igbe ka ọ bụrụ nchịkọta nwere ike ịbụ naanị 0 ma ọ bụ 1: 1 − igbe ahụ, ma ọ bụ igbe ahụ + 1 mod 2. N'ụzọ ọ bụla, ọnụ ọgụgụ ahụ na-agbanwe oge ọ bụla a pịrị mbe ahụ, ọ na-ahọrọkwa drum n'ime abụọ mbe ahụ ga-eji aza.",
+          "why": "Ịgbanwe n'etiti ụda abụọ n'otu onye na-akụ bụ otu onye na-akụ drum si edobe backbeat n'enweghị aka abụọ ọzọ."
+        },
+        "readBox": {
+          "title": "Gụọ ihe dị n'igbe",
+          "text": "Tinye ngọngọ igbe ebe ọ bụla ọnụ ọgụgụ na-aga, mmemme ahụ na-agụkwa ihe e debere n'ebe ahụ kama uru a kpọrọ akpọ. Drum ahụ, ntụgharị ahụ, mbe na-esote a ga-akpọ: ihe ọ bụla n'ime ha nwere ike isi n'igbe pụta.",
+          "why": "Onye ndu egwu na-edebe ọnụ ọgụgụ n'isi ya, otu ahụ niile na-agụkwa ya; igbe bụ ọnụ ọgụgụ ahụ a na-ekerịta e dere ede."
+        },
+        "turtleDance": {
+          "title": "Mee ka mbe gbaa egwu",
+          "text": "Tinye ngọngọ ntụgharị n'ime edinam nhazi mbe ahụ ka mbe ọ bụla megharịa ntakịrị mgbe a kpọrọ aha ya. Akụkụ ọ bụla na-arụ ọrụ, ogo 30 bụkwa mbido dị mfe.",
+          "why": "Ndị na-akụ egwu na-emegharị n'iti tupu ha akụọ ya, nke a bụ otu otu si anọkọ ọnụ n'agụghị ọnụ n'olu dara ụda."
+        }
+      },
+      "notYet": {
+        "title": "Mgbanaka ahụ ka dara nkịtị",
+        "text": "Choon na-ahụ mbe ndị ahụ, mana ọ dịghị onye na-akpọ ha. Onye ndu egwu ahụ chọrọ arc n'ime ntụgharị, gbasaa nke e ji ngọngọ + wuo aha ya, na ngọngọ mod ka ọnụ ọgụgụ ahụ laghachi na 0. Debe edinam nhazi mbe ahụ na ngọngọ na … eme na tọọ xy ya."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #7",
+        "2": "Peeji akwụkwọ Captain #7",
+        "3": "Ihe ngosi akụ: Ọnụ ụzọ ikpeazụ na-emeghe ebe otu olu na-akpọ, ọtụtụ na-aza, nke ọ bụla n'oge ya."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Onye Ndu Egwu Mgbanaka",
+          "message": "Mr. Turtle na-akpọ aha, mbe drum na-aza, mgbanaka ahụ amalitekwa ịtụgharị. Lyra na-edetuo okirikiri akara ahụ n'akwụkwọ Captain Cadence."
+        },
+        "toggleTrickster": {
+          "label": "Onye Aghụghọ Mgbanwe",
+          "message": "Ihe achọpụtara zoro ezo: Onye Aghụghọ Mgbanwe. Otu obere nchịkọta na-agbanwe drum n'etiti ụda abụọ ugbu a."
+        },
+        "ringDrummer": {
+          "label": "Onye Na-akụ Drum Mgbanaka",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akụ Drum Mgbanaka. Ọdụ Mmiri Ozi mechara nụ iti ọ na-eche."
+        },
+        "turtleRingmaker": {
+          "label": "Onye Na-eme Mgbanaka Mbe",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-eme Mgbanaka Mbe. Mgbanaka gị nwere mbe zuru ezu iji nyefee iti ahụ gburugburu."
+        },
+        "boxReader": {
+          "label": "Onye Na-agụ Igbe",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-agụ Igbe. Onye ndu egwu ahụ nwere ike ilenye n'ime igbe ma mụta drum ọ ga-akpọ."
+        },
+        "ringDancer": {
+          "label": "Onye Na-agba Egwu Mgbanaka",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Mbe drum ndị ahụ anaghị naanị akụ ugbu a, ha na-agba egwu mgbe a kpọrọ aha ha."
+        }
+      }
+    },
+    "8": {
+      "title": "Egwu Elu Igwe nke Ìhè Kpakpando",
+      "journalTitle": "Egwu Elu Igwe Ìhè Kpakpando",
+      "doneTitle": "Elu igwe ìhè kpakpando agwụla",
+      "learned": {
+        "1": "Pitch n'ime oge",
+        "2": "Egwu Onye na-eme ahịrịokwu egwu",
+        "3": "Ụdị egwu A1 A2 B B A1 A2"
+      },
+      "story1": "Oku ikpeazụ nke mgbanaka akara ahụ na-emeghe ọnụ ụzọ dị n'elu ụwa. N'ofe ya, Lyra na Choon rịgoro n'Elu Ugwu Ìhè Kpakpando, ebe a bụrụ Egwu Ukwu na mbụ. Elu igwe dị n'elu gbara ọchịchịrị. \"Kpakpando dara nkịtị mgbe egwu ahụ furu efu,\" ka Choon kwuru. \"Bụọ ha abụ ka ha lọta, ha ga-enwu.\"",
+      "story2": "Kpakpando ọ bụla nọ n'ogo elu nke ya. Kpakpando dị ala na mbara igwe bụ ndetu dị ala, kpakpando dị elu na mbara igwe bụ ndetu dị elu. Ịgụ site n'aka ekpe gaa n'aka nri bụ ịgụ n'ihu n'oge. Nke ahụ bụ pitch n'ime oge, kpakpando ndị ahụ na-edekwa ahịrịokwu mbụ nke egwu kpakpando.",
+      "song": "Egwu kpakpando",
+      "song1": "Bụọ ya otu ugboro tupu i wuo ya, ka ntị gị mara ebe ọ na-aga. Twinkle Twinkle nwere ahịrịokwu atọ:",
+      "phraseA1": "A1: do do sol sol la la sol",
+      "phraseA2": "A2: fa fa mi mi re re do",
+      "phraseB": "B: sol sol fa fa mi mi re",
+      "song2": "Pitch ọ bụla na-eji octave 4, rhythm Onye na-eme ahịrịokwu egwu dabakwara: ndetu mkpụmkpụ isii na otu ogologo, kpakpando asaa kpọmkwem n'ahịrịokwu ọ bụla.",
+      "mission": "Ọrụ elu ugwu",
+      "mission1": "Onye na-eme ahịrịokwu egwu ahazielarị do, re, mi, fa, sol na la. Naanị ihe ị ga-eme bụ idobe kpakpando ndị ahụ.",
+      "item1": "Pịa ngọngọ onye na-eme ahịrịokwu egwu ka imeghe grid ahụ, wee pịa igbe iji wuo ahịrịokwu A1.",
+      "item2": "Pịa Chekwaa dị ka edinam ka ahịrịokwu ahụ ghọọ edinam, wee wuo ma chekwaa A2 na B n'otu ụzọ ahụ.",
+      "item3": "Kpọọ edinam atọ gị echekwara na ngọngọ eme n'okpuru bido, n'usoro egwu ahụ: A1 A2 B B A1 A2.",
+      "item4": "Pịa Gwuo egwu. Ọ bụrụ na ọ dị ka egwu kpakpando, elu igwe ga-enwu.",
+      "mission2": "Aghụghọ Choon maka icheta usoro ahụ: ọ bụ sandwich. Ahịrịokwu A abụọ ahụ bụ achịcha dị n'èzí, B bụkwa ihe dị n'etiti.",
+      "think": "Chee echiche banyere",
+      "think1": "Kedu akụkụ egwu ahụ na-arị elu, kedụkwa akụkụ na-agbadata?",
+      "think2": "Gịnị mere a na-akpọ ahịrịokwu B ugboro abụọ n'etiti?",
+      "think3": "Ọ bụrụ na kpakpando ebiri otu ahịrị elu, egwu ahụ ọ ga-ada elu ka ọ bụ ala n'ebe ahụ?",
+      "secrets": "Ìhè kpakpando zoro ezo",
+      "secrets1": "Ozugbo elu igwe nwuru, nwaa otu echiche ọhụrụ. Nke ọ bụla na-ezo baajị.",
+      "help": {
+        "renameChunks": {
+          "title": "Nye ahịrịokwu atọ gị aha",
+          "text": "Onye na-eme ahịrịokwu egwu na-akpọ ahịrịokwu gị echekwara action, action1 na action2. Pịa aha ma dee ihe ọ bụla ịchọrọ n'elu ya, ma gbanwee ngọngọ eme ka ha dakọrịta. A1, A2 na B na-eme ka ọdịdị egwu ahụ dị mfe ịgụ, mana Twinkle na Sparkle na-arụkwa ọrụ nke ọma.",
+          "why": "Ndị na-agụ egwu na-eji mkpụrụedemede akpọ akụkụ aha maka nke a: mkpụrụedemede na-egosi ụdị ahụ ozugbo."
+        },
+        "changeOctave": {
+          "title": "Zigara otu kpakpando elu",
+          "text": "Ngọngọ pitch ọ bụla nwere aha na octave, egwu a na-ejikwa 4 site na mbido ruo ọgwụgwụ. Gbanwee otu n'ime ha ka ọ bụrụ ọnụ ọgụgụ ọzọ: 5 na-ezigara ndetu ahụ elu, 3 na-ezigara ya ala. Nwaa ya na ndetu ikpeazụ nke ahịrịokwu ma gee ntị ebe ahịrịokwu ahụ na-ada.",
+          "why": "Otu aha ndetu n'octave dị iche bụ otu kpakpando ahụ a hụrụ site n'ebe dị anya: dị elu karịa, mana ọ ka bụ ndetu ahụ."
+        },
+        "useTranspose": {
+          "title": "Bugharịa egwu ahụ niile",
+          "text": "Tinye ngọngọ eme ndị dị n'okpuru bido n'ime ngọngọ bugharịa ọkara ụda. Ndetu ọ bụla na-akwaga site n'ọnụ ọgụgụ ọkara ụda ahụ, egwu ahụ na-edobekwa ọdịdị ya."
+        },
+        "starDance": {
+          "title": "See ihe ka ọ na-abụ abụ",
+          "text": "Tinye ngọngọ ntụgharị n'ime otu n'ime edinam ahịrịokwu gị ka mbe ahụ megharịa n'ahịrịokwu ọ bụla, wee tinye ngọngọ gaa n'ihu n'okpuru ya. Akụkụ ọ bụla na-ese ihe, ahịrịokwu ọ bụla na-ahapụkwa ọdịdị nke ya n'ogbo.",
+          "why": "Ịhụ ahịrịokwu ndị ahụ e sere n'akụkụ ibe ha na-egosi na A1 na A2 nwere otu ọdịdị ahụ na-amalite na ndetu dị iche."
+        },
+        "harmonize": {
+          "title": "Tinye olu nke abụọ",
+          "text": "Tinye ngọngọ bido nke abụọ ma kpọọ otu edinam ahịrịokwu ahụ n'okpuru ya, ka mbe abụọ bụkọọ abụ ọnụ mgbe ị pịrị Gwuo egwu. Tinye ngọngọ transpose gburugburu nchịkọta nke abụọ, olu ndị ahụ ga-ekewa ghọọ harmony.",
+          "why": "Olu abụọ na-abụ otu egwu n'ebe dị anya kwụsiri ike bụ ụdị harmony kacha ochie dị."
+        }
+      },
+      "notYet": {
+        "title": "Kpakpando ka na-enwu nwayọ",
+        "text": "Choon na-anụ akụkụ egwu kpakpando. Chekwaa ahịrịokwu atọ ahụ niile site n'Onye na-eme ahịrịokwu egwu dị ka edinam: do do sol sol la la sol, wee fa fa mi mi re re do, wee sol sol fa fa mi mi re. Kpọọ ha n'okpuru bido dị ka A1 A2 B B A1 A2."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #8",
+        "2": "Peeji akwụkwọ Captain #8",
+        "3": "Achọtala akụ: Egwu Ukwu zuru ezu ọzọ, agwaetiti ọ bụla i kpọtere na-abụghachikwa ya."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Onye Nche Egwu Kpakpando",
+          "message": "Kpakpando na kpakpando, elu ugwu ahụ na-enwu, Egwu Ukwu na-alọghachi. Lyra na-ede peeji ikpeazụ nke akwụkwọ Captain Cadence."
+        },
+        "sandwichNamer": {
+          "label": "Onye Na-akpọ Sandwich Aha",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akpọ Sandwich Aha. Ahịrịokwu gị nwere aha ị họọrọ, ya mere a na-agụ ụdị ahụ dịka usoro nri."
+        },
+        "highStar": {
+          "label": "Kpakpando Dị Elu",
+          "message": "Ihe achọpụtara zoro ezo: Kpakpando Dị Elu. Otu ndetu na-enwu ugbu a site n'octave dị iche."
+        },
+        "starVariation": {
+          "label": "Mgbanwe Kpakpando",
+          "message": "Ihe achọpụtara zoro ezo: Mgbanwe Kpakpando. I bugara egwu ahụ niile n'ebe ọhụrụ, dịka Mozart mere na egwu a n'onwe ya."
+        },
+        "starDancer": {
+          "label": "Onye Na-agba Egwu Kpakpando",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-agba Egwu Kpakpando. Mbe ahụ na-atụgharị na egwu ahụ ma na-ese elu igwe ka ọ na-abụ abụ."
+        },
+        "secondVoice": {
+          "label": "Olu Nke Abụọ",
+          "message": "Achọtala Mkpụrụ Ego Akụ Nzuzo. Ngọngọ bido nke abụọ sonyere, egwu kpakpando nwekwara harmony."
+        }
+      }
+    },
+    "9": {
+      "title": "Ụlọ Ọkụ nke Iti Obi",
+      "journalTitle": "Ụlọ Ọkụ Iti Obi",
+      "doneTitle": "Oriọna ahụ na-akụ ọzọ",
+      "learned": {
+        "1": "Iti obi",
+        "2": "Iti",
+        "3": "Mita"
+      },
+      "story1": "N'ofe elu ugwu ahụ, oké osimiri na-agba ọchịchịrị. Ụlọ ọkụ guzo n'ebe ahụ, nnukwu oriọna ya kwụ ọtọ, n'ihi na onye nche na-agụ ntụgharị ya apụọla kemgbe. \"Agwaetiti ọ bụla na-edozi elekere ya site n'ìhè ahụ,\" ka Choon kwuru. \"Nye ya iti obi, ọ ga-eteta.\"",
+      "story2": "Lyra tinyere aka n'obi ya ma nụ iti obi nke ya: otu, abụọ, otu, abụọ. \"Nke ahụ bụ ihe oriọna ahụ chọrọ,\" ka o kwuru. \"Iti na-adịghị awagharị.\"",
+      "mission": "Tik na tok",
+      "mission1": "Ngọngọ ruo mgbe ebighị ebi na-atụgharịlarị n'Oghere ọrụ gị nwere otu ndetu drum n'ime ya. Tinye ndetu nke abụọ nwere drum n'ime ya ma nye ya drum dị iche, ka oriọna ahụ kụọ tik na tok kama ikwughachi onwe ya. Pịa Gwuo egwu, wee lelee ụlọ ọkụ ahụ.",
+      "secrets": "Ngwa igwe zoro ezo",
+      "secrets1": "Ozugbo oriọna ahụ na-atụgharị, nwaa otu ngwa igwe ọhụrụ. Nke ọ bụla na-ezo baajị.",
+      "help": {
+        "swingPendulum": {
+          "title": "Fegharịa pendulum ahụ",
+          "text": "Tinye ngọngọ tọọ ụzọ isi n'ime ndetu ọ bụla nke ntụgharị ahụ: otu chere ntakịrị n'aka ekpe, otu ntakịrị n'aka nri. Mbe ahụ na-efegharị dịka aka metronome."
+        },
+        "changeTempo": {
+          "title": "Gbanwee tempo",
+          "text": "Tinye ngọngọ nwa oge isi n'elu ngọngọ ruo mgbe ebighị ebi ma gbanwee iti kwa nkeji. Ọnụ ọgụgụ ka ukwuu na-eme ka oriọna ahụ gbaa ọsọ, nke dị obere na-eme ka o zuo ike."
+        },
+        "setMeter": {
+          "title": "Tọọ mita",
+          "text": "Tinye ngọngọ tọọ mita n'elu ngọngọ ruo mgbe ebighị ebi, dịka iti 4 nke 1/4. Ugbu a, mmemme ahụ na-agụ iti n'agba."
+        },
+        "colorBeat": {
+          "title": "Tee iti ọ bụla agba",
+          "text": "Ozugbo ngọngọ tọọ mita na-agụ ọnụ, ngọngọ ọnụ ọgụgụ iti na-enye iti ị nọ na ya. Tinye ọnụ ọgụgụ iti n'ime tọọ ụcha, oriọna ahụ ga-agbanwe agba n'iti ọ bụla. Buru ụzọ mụbaa ya ma ọ bụrụ na agba ndị ahụ yiri onwe ha nke ukwuu, n'ihi na ụcha na-aga site na 0 ruo 100.",
+          "why": "Ịnụ iti ahụ na ịhụ ya n'otu oge na-eme ka ọdịiche dị n'etiti iti na rhythm dị mfe inwe mmetụta."
+        }
+      },
+      "notYet": {
+        "title": "Oriọna ahụ ka na-ehi ụra",
+        "text": "Choon na-anụ otu drum na-agba gburugburu, mana metronome chọrọ ụda abụọ dị iche iji kụọ tik na tok. Tinye ndetu ọzọ nwere drum n'ime ngọngọ ruo mgbe ebighị ebi ma nye ya drum dị iche, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #9",
+        "2": "Peeji akwụkwọ Captain #9",
+        "3": "Ihe ngosi akụ: Ìhè ahụ na-edebe oge maka agwaetiti niile n'otu oge."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Onye Nche Ìhè",
+          "message": "Tik, tok. Nnukwu oriọna ahụ na-atụgharị na iti gị, ìhè na-ekpochapụkwa n'ofe mmiri."
+        },
+        "pendulumSwinger": {
+          "label": "Onye Na-efegharị Pendulum",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-efegharị Pendulum. Mbe ahụ na-adabere n'aka ekpe na n'aka nri na iti ahụ, dịka metronome n'ezie."
+        },
+        "tempoMaster": {
+          "label": "Onye Isi Tempo",
+          "message": "Ihe achọpụtara zoro ezo: Onye Isi Tempo. Oriọna ahụ nwere ike ịgba ọsọ dịka obi na-agba ọsọ ma ọ bụ zuo ike dịka obi na-ehi ụra."
+        },
+        "meterMarker": {
+          "label": "Onye Na-ede Mita",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ede Mita. Lyra na-ede iti ole na ụdị ha, oriọna ahụ amalitekwa ịgụ n'agba."
+        },
+        "beatPainter": {
+          "label": "Onye Na-ete Iti Agba",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-ete Iti Agba. Ìhè ahụ na-agbanwe agba n'iti ọ bụla, ka ị hụ iti obi ahụ ma nụkwa ya."
+        }
+      }
+    },
+    "10": {
+      "title": "Okwute ndị Na-abụ Abụ",
+      "journalTitle": "Okwute Na-abụ Abụ",
+      "doneTitle": "Okwute ndị ahụ na-aza aka gị",
+      "learned": {
+        "1": "Ihe omume ịpị",
+        "2": "Edinam",
+        "3": "Mmemme na-emekọrịta ihe"
+      },
+      "story1": "N'ikpere mmiri ikpeazụ, ahịrị okwute toro ogologo guzo n'aja. Lyra kụrụ otu, ọ dịghị ihe mere. \"Ha emebighị emebi,\" ka Choon kwuru. \"Ha na-eche. Okwute dị otu a na-abụ abụ naanị mgbe mmadụ metụrụ ya aka, mmadụ aghaghịkwa ịgwa ya ihe ọ ga-abụ.\"",
+      "story2": "Na piano n'ezie, mkpịsị igodo na-akwali hama, hama ahụ na-akụ eriri, eriri ahụ na-abụkwa abụ. N'ebe a, ịpị bụ hama ahụ, ndetu ị họọrọ bụkwa eriri ahụ.",
+      "mission": "Okwute abụọ, olu abụọ",
+      "mission1": "Otu okwute na-arụlarị ọrụ. Mbe ya, aha ya bụ sol, na-ege ntị na mgbe a pịrị mbe, edinam dabara ya na-akpọkwa sol. Detuo ngọngọ bido, mgbe a pịrị mbe na edinam iji wuo mkpịsị igodo nke abụọ nwere aha nke ya na ndetu nke ya, pịa Gwuo egwu, wee pịa okwute gị.",
+      "secrets": "Olu zoro ezo",
+      "secrets1": "Ozugbo okwute abụọ zara gị, nwaa otu echiche ọhụrụ. Nke ọ bụla na-ezo baajị.",
+      "help": {
+        "nameKeys": {
+          "title": "Nye mkpịsị igodo gị aha",
+          "text": "Tinye ngọngọ tọọ aha n'elu nchịkọta bido nke mkpịsị igodo ọ bụla ma nye mkpịsị igodo ọ bụla aha nke ya, dịka do na re."
+        },
+        "spreadKeys": {
+          "title": "Gbasaa mkpịsị igodo ndị ahụ",
+          "text": "Tinye ngọngọ tọọ xy n'elu nchịkọta bido nke mkpịsị igodo ọ bụla, nwere x dị iche maka mkpịsị igodo ọ bụla, ka okwute ndị ahụ guzo iche iche n'aja."
+        },
+        "addDrum": {
+          "title": "Tinye drum",
+          "text": "Tinye ngọngọ drum n'ime ndetu n'otu n'ime edinam mkpịsị igodo, ka okwute ahụ jiri drum n'okpuru ndetu ya zaa."
+        },
+        "addAvatar": {
+          "title": "Tinye ọdịdị",
+          "text": "Tinye ngọngọ ọdịdị n'elu nchịkọta bido nke mkpịsị igodo ma họrọ foto, ka mkpịsị igodo ọ bụla nwee ihu nke ya."
+        }
+      },
+      "notYet": {
+        "title": "Okwute ndị ahụ ka dara nkịtị",
+        "text": "Choon na-anụ otu okwute ka ọ na-aza aka gị, mana piano chọrọ ihe karịrị otu mkpịsị igodo. Detuo ngọngọ ndị ahụ iji wuo mkpịsị igodo nke abụọ nwere ndetu nke ya, wee pịa Lelee ọrụ m."
+      },
+      "rewards": {
+        "1": "Iberibe egwu #10",
+        "2": "Peeji akwụkwọ Captain #10",
+        "3": "Ihe ngosi akụ: Okwute na-aza naanị aka metụrụ ya."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Okwute Na-abụ Abụ",
+          "message": "I metụrụ okwute mbụ aka, ọ bụrụ abụ, nke abụọ wee zaa n'olu dị iche. Ikpere mmiri ahụ nwere piano ọzọ."
+        },
+        "keyNamer": {
+          "label": "Onye Na-akpọ Mkpịsị Igodo Aha",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-akpọ Mkpịsị Igodo Aha. Okwute ọ bụla maara aha nke ya ugbu a, ya mere Lyra nwere ike ịkpọ nke ọ bụla n'ime ha."
+        },
+        "keySpacer": {
+          "label": "Onye Na-agbasa Mkpịsị Igodo",
+          "message": "Ihe achọpụtara zoro ezo: Onye Na-agbasa Mkpịsị Igodo. Okwute ndị ahụ guzo iche iche n'aja, ya mere aka gị anaghị akụ abụọ n'otu oge."
+        },
+        "drumKey": {
+          "label": "Mkpịsị Igodo Drum",
+          "message": "Ihe achọpụtara zoro ezo: Mkpịsị Igodo Drum. Okwute na-eji drum n'okpuru ndetu ya aza, aja ahụ na-amakwa jijiji ntakịrị."
+        },
+        "avatarKey": {
+          "label": "Ihu Okwute",
+          "message": "Ihe achọpụtara zoro ezo: Ihu Okwute. Mkpịsị igodo ọ bụla nwere ihu nke ya, ikpere mmiri ahụ na-elekwa gị anya."
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,23 @@
 {
   "title": "Exportar vídeo",
   "description": "Guarda un vídeo del escenario como un archivo MP4, con el sonido, tal como lo muestra Reproducir, hecho más rápido de lo que dura.",
-  "label": "Vídeo del escenario (MP4)",
-  "cannotEncode": "Este navegador no puede hacer vídeos."
+  "label": "Vídeo del escenario, hecho con los bloques (MP4)",
+  "cannotEncode": "Este navegador no puede hacer vídeos.",
+  "record": {
+    "label": "Grabar un vídeo en directo",
+    "stop": "Detener la grabación",
+    "recording": "Grabando",
+    "started": "Grabación iniciada. Pulsa Detener para terminar.",
+    "saved": "Grabación detenida. Archivo guardado.",
+    "empty": "La grabación está vacía, así que no se guardó ningún archivo.",
+    "failed": "La grabación no empezó.",
+    "fileName": "Grabación"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Grabar un vídeo de",
+      "window": "Toda la ventana, con sonido",
+      "stage": "Solo el escenario, con sonido"
+    }
+  }
 }

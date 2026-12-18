@@ -1,1 +1,125 @@
-{}
+{
+  "title": "Akwụkwọ egwu ozugbo",
+  "description": "Hụ mmemme ahụ dị ka akwụkwọ egwu mgbe ọ na-egwu: ndetu ya, drum na mmegharị mbe n'otu usoro oge.",
+  "live-score": {
+    "label": "akwụkwọ egwu ozugbo",
+    "help": "Pịa ka imepe Akwụkwọ egwu ozugbo: ndetu, drum na mmegharị mbe nke mmemme ahụ e sere dị ka akwụkwọ egwu mgbe ọ na-egwu."
+  },
+  "empty": "Pịa Gwuo egwu ka ị hụ akwụkwọ egwu ebe a.",
+  "turtleNumber": "mbe {number}",
+  "follow": "Soro",
+  "zoom": {
+    "label": "Nha nlele",
+    "out": "Mee ka ọ dị anya",
+    "in": "Mee ka ọ dị nso",
+    "reset": "{percent}, laghachi na nha nkịtị"
+  },
+  "playBar": "Kpọọ ogwe {bar}",
+  "view": "Echiche",
+  "staff": "Ahịrị egwu",
+  "pianoRoll": "Ahịrị piano",
+  "mode": {
+    "label": "Ọnọdụ",
+    "view": "Lee",
+    "edit": "Dezie"
+  },
+  "condensed": {
+    "parts": "Akụkụ",
+    "separate": "Akụkụ dị iche iche",
+    "condensed": "Jikọtara ọnụ",
+    "name": "Akụkụ niile",
+    "unavailable": "Jikọtara ọnụ chọrọ ka akụkụ niile nọrọ n'otu mita, ka ahịrị ogwe ha dabara. Akụkụ ndị a nọ na mita dị iche iche: gbanwee gaa na Akụkụ dị iche iche ka ị hụ ha."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "gaa na {instrument}",
+  "centsFromKey": "cents {cents} site na {key}",
+  "clefLines": {
+    "forward": "gaa n'ihu",
+    "back": "laghachi azụ",
+    "left": "ekpe",
+    "right": "nri",
+    "set": "tọọ"
+  },
+  "moves": {
+    "forward": "n'ihu {amount}",
+    "back": "azụ {amount}",
+    "left": "ekpe {amount}",
+    "right": "nri {amount}",
+    "arc": "aak {angle}, okirikiri {radius}",
+    "setHeading": "tọọ isi {heading}",
+    "setXY": "tọọ x {x}, y {y}",
+    "bezier": "bezier gaa x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, ogwe {bar}, {thread}",
+    "move": "{move}, sekọnd {seconds}, {thread}",
+    "pickupNote": "{sound}, {value}, mmalite, {thread}"
+  },
+  "values": {
+    "whole": "ndetu zuru oke",
+    "half": "ọkara ndetu",
+    "quarter": "otu ụzọ n'ụzọ anọ ndetu",
+    "eighth": "otu ụzọ n'ụzọ asatọ ndetu",
+    "sixteenth": "otu ụzọ n'ụzọ iri na isii ndetu",
+    "thirtySecond": "otu ụzọ n'ụzọ iri atọ na abụọ ndetu",
+    "sixtyFourth": "otu ụzọ n'ụzọ iri isii na anọ ndetu",
+    "dotted": "{value} nwere ntụpọ",
+    "doubleDotted": "{value} nwere ntụpọ abụọ",
+    "other": "ndetu {value}"
+  },
+  "edit": {
+    "changed": "Agbanweela ya ka ọ bụrụ {value}.",
+    "fromBlocks": "Nke a sitere na ngọngọ ndị ọzọ. Gbanwee ya na ngọngọ ahụ.",
+    "onlyInBlocks": "Naanị na ngọngọ ka a ga-agbanwe nke a.",
+    "setDrum": "Drum a sitere na ngọngọ tọọ drum. Gbanwee ya na ngọngọ ahụ.",
+    "changesAll": "Ọ na-agbanwe ebe {count} niile ngọngọ a na-egwu.",
+    "added": "Etinyela {value}. Pịa Gwuo egwu ka ị nụ ya.",
+    "notOnce": "Ndetu dị tupu ebe a na-egwu karịa otu ugboro. Tinye ndetu ahụ na ngọngọ.",
+    "tied": "Ejikọtara ya na ndetu na-esote. Pịa Gwuo egwu ka ị nụ ya.",
+    "untied": "Ewepụla njikọ ahụ. Pịa Gwuo egwu ka ị nụ ya.",
+    "noNextNote": "Ọ dịghị ndetu dị mgbe nke a gachara a ga-ejikọ na ya.",
+    "tieNotNext": "Ndetu na-esote abụghị ngọngọ dị ozugbo mgbe nke a gasịrị. Jikọọ ha na ngọngọ.",
+    "tieSamePitch": "Njikọ na-ejikọ otu pitch ahụ, ndetu ndị a enweghịkwa pitch ha nwekọrọ.",
+    "tupletMade": "Emere tuplet nke ndetu {count}. Pịa Gwuo egwu ka ị nụ ya.",
+    "tupletRemoved": "Ewepụla tuplet ahụ. Pịa Gwuo egwu ka ị nụ ya.",
+    "tupletTooFew": "Ọ dịghị ndetu {count} site na nke a.",
+    "tupletNotInRow": "Ndetu {count} ndị a abụghị ngọngọ ndetu n'usoro. Mee tuplet ahụ na ngọngọ.",
+    "notTuplet": "Ndetu {count} ndị a na-agbakọ ruo uru ndetu nkịtị, ya mere ha anaghị eme tuplet.",
+    "inTuplet": "Ndetu a adịlarị na tuplet. Gbanwee ya na ngọngọ.",
+    "unevenShift": "Ngọngọ dị ka invert gburugburu ndetu a na-ebugharị pitch ọ bụla n'ụzọ dị iche. Gbanwee ya na ngọngọ.",
+    "tiedWrittenDifferently": "E dere ndetu ejikọrọ ndị a n'ụzọ dị iche, ya mere ha enweghị ike ịgbanwe ọnụ. Gbanwee ha na ngọngọ.",
+    "condensed": "Gbanwee gaa na Akụkụ dị iche iche ka idezi."
+  },
+  "steps": {
+    "pitch": "Gbanwee pitch na Akwụkwọ egwu ozugbo",
+    "length": "Gbanwee ogologo ndetu na Akwụkwọ egwu ozugbo",
+    "drum": "Gbanwee drum na Akwụkwọ egwu ozugbo",
+    "move": "Gbanwee mmegharị mbe na Akwụkwọ egwu ozugbo",
+    "add": "Tinye ndetu site na Akwụkwọ egwu ozugbo",
+    "tie": "Jikọọ ndetu na Akwụkwọ egwu ozugbo",
+    "untie": "Tọpụ ndetu na Akwụkwọ egwu ozugbo",
+    "tuplet": "Mee tuplet na Akwụkwọ egwu ozugbo",
+    "untuplet": "Wepụ tuplet na Akwụkwọ egwu ozugbo"
+  },
+  "slots": {
+    "steps": "nzọụkwụ",
+    "degrees": "ogo",
+    "angle": "n'akuku",
+    "radius": "okirikiri",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Loop, ugboro {passes}, {thread}"
+  },
+  "actions": {
+    "label": "Ndetu ahọrọ",
+    "tie": "Jikọọ",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Tuplet nke ndetu ole",
+    "tupletOf": "Tuplet nke ndetu {count}"
+  },
+  "toolLine": "Hụ ndetu dị ka akwụkwọ egwu mgbe ha na-egwu",
+  "play": "Gwuo egwu"
+}

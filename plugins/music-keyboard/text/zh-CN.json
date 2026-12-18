@@ -1,5 +1,59 @@
 {
+  "title": "音乐键盘",
+  "description": "在钢琴键、电脑键盘或 MIDI 键盘上演奏音符，并把它们录成音符积木。",
   "music-keyboard": {
-    "label": "music keyboard"
+    "label": "音乐键盘",
+    "help": "点击打开音乐键盘：演奏音符，并把它们录成音符积木。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "clear": "清除",
+  "makeBlocks": "创建积木",
+  "octaveDown": "降低八度",
+  "octaveUp": "升高八度",
+  "tempo": "速度（每分钟拍数）",
+  "keys": "钢琴键",
+  "otherKeys": "赫兹键和鼓键",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "录下的音符",
+  "rest": "休止符",
+  "noteLength": "第 {number} 个音符的长度",
+  "split": "拆分",
+  "splitNote": "把第 {number} 个音符拆成两个",
+  "delete": "删除",
+  "deleteNote": "删除第 {number} 个音符",
+  "hint": "弹奏琴键来录音符。电脑键盘上的 A 到 ; 和 W 到 P 也能弹。",
+  "midi": {
+    "ready": "连接 MIDI",
+    "connected": "MIDI 已连接",
+    "unavailable": "没有找到 MIDI 键盘"
+  },
+  "steps": {
+    "makeNotes": "生成音符积木"
+  },
+  "toolDescription": "弹奏音符，把它们存成积木",
+  "more": "更多操作",
+  "octave": "第 {octave} 八度",
+  "playing": "正在播放录下的音符",
+  "oneNote": "录下了 1 个音符",
+  "notes": "录下的音符数：{count}",
+  "made": "已生成音符积木。撤销就能还原。",
+  "metronome": "节拍器",
+  "countIn": "录音倒数：{count}",
+  "add": "添加",
+  "addNoteAfter": "在第 {number} 个音符后面加一个它的副本",
+  "addKey": {
+    "title": "添加一个键",
+    "kind": "键的种类",
+    "kinds": {
+      "pitch": "音高",
+      "hertz": "赫兹",
+      "drum": "鼓"
+    },
+    "pitch": "音高",
+    "octave": "八度",
+    "hertz": "赫兹",
+    "drum": "鼓",
+    "add": "添加这个键"
   }
 }

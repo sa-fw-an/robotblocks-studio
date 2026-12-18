@@ -12,10 +12,10 @@ a stack's pickup and for edits.
 
 ## The tool
 
-- The plugin keeps the score from its start, so a window opened mid-run shows the whole run. A
-  new run empties it at `run.started` or its first `run.threadStarted`, whichever comes first
-  after `run.finished` or `run.stopped`; Stop leaves it on screen. A headless render never
-  reaches it.
+- **Play** comes first in the bar; the status line says what an edit did. The score is kept from
+  its start, so a window opened mid-run shows the whole run. A new run empties it at `run.started`
+  or its first `run.threadStarted`, whichever comes first after `run.finished` or `run.stopped`;
+  Stop leaves it on screen. A headless render never reaches it.
 - Each thread is named by its Start block, or "turtle 2" without one; ids count from 1 in the
   order of `run.threadStarted`. The window draws at most once a screen frame, after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
@@ -28,8 +28,8 @@ a stack's pickup and for edits.
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
 - **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a row per key, keys
   named on the left (`C4`, `C♯4`…), each note a bar as long as its sound, joined to the bar before
-  when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`), so a pitch
-  between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
+  when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`, against
+  the project's A4 from `music.settings`, as the staff spells it), so a pitch between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
   sits by its name. The keys sounding now show in the theme's accent, never black.
 - **Condensed:** the Separate parts/Condensed switch puts every thread's pitches on one grand staff, a reduction: from C4 up on the treble staff, lower on the bass. Parts sharing a staff in a bar point their stems up (the higher half) or down (the lower half); parts of one direction and one rhythm merge into chords, otherwise later ones move a head right; a unison of one value shares a head, of two values the lower moves right. Rests are hidden. Bars, key, meter and tempo come from the first part; parts in different meters make it unavailable, and the score says why. Drums keep their own staves. A view only: an edit tried there says "Switch to Separate parts to edit."
 - **Drum staff:** the kit by the score's drum key and heads (× hi-hat, crash, clap; diamond ride
@@ -114,7 +114,7 @@ The parts, each in its own file:
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
-- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the staves' lines and steps, a note value's head, a drum's step;
+- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`: pitch names, the staves' lines and steps, a note value's head;
 - `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
@@ -128,14 +128,14 @@ The parts, each in its own file:
   `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
   `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`,
   `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
-  `block-links.ts` (a holder put round notes or taken away), `new-block-id.ts`, `played-note.ts`;
+  `block-links.ts` (a holder put round notes or taken away), `played-note.ts`;
 - `tools/`: the view; `note-edits.ts` turns a drag or key into an edit, `note-actions.tsx`
   gives the picked note's buttons.
 
 ## Needs
 
-- `tools`: its block sits in the Tools palette.
-- `music`: the notes it draws come from `music.notePlayed`, the bars from `music.meterChanged`.
+- `tools`: its block sits in the Tool blocks palette.
+- `music`: notes from `music.notePlayed`, bars from `music.meterChanged`, A4 from `music.settings`.
 - `score`: writes the notes and places the drums, by the sheet music exporters' rules.
 - `drums`, `turtle` (optional): drums only play with drums on; moves come from `turtle.moved`.
 - `logic` (optional): the loop brackets come from `logic.passStarted` and `logic.loopEnded`.

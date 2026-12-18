@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MusicXML Dosyaları",
+  "description": "Müzik içe aktar'ın MusicXML nota dosyalarını (.musicxml, .xml ve sıkıştırılmış .mxl) okumasını sağlar.",
+  "notXml": "Bu dosya bir MusicXML dosyası değil: XML değil ya da bozuk.",
+  "notMusicXml": "Bu XML dosyası bir MusicXML notası değil.",
+  "brokenMxl": "Bu sıkıştırılmış MusicXML dosyası (.mxl) bozuk ya da içinde nota yok.",
+  "tooLong": "Bu müzik çok uzun çalardı: tekrarları ya da D.C. ve D.S. atlamaları çok fazla kez dönüyor. Dosya bozuk olabilir."
+}

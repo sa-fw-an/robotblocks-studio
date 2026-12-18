@@ -3,7 +3,7 @@ import type { StageGridsService } from './services';
 import { findStage, makeBook } from './stage-booking';
 import { setGrid } from './stage-picture';
 
-/** Gives the `stage.grids` service, for plugins that make their own grids, like music's staffs. Call it in `start`, after `startStage`. */
+/** Gives the `stage.grids` service, for plugins that make their own grids, like music's staffs, and offer them in the Grid menu. Call it in `start`, after `startStage`. */
 export function startGrids(api: PluginApi): void {
   const stage = findStage(api);
   const book = makeBook(api);
@@ -12,6 +12,9 @@ export function startGrids(api: PluginApi): void {
       book(at, ['stage.rowGrid', grid], () => {
         setGrid(stage.picture, grid);
       });
+    },
+    offerGrids: (offer) => {
+      stage.gridOffers.push(offer);
     },
   };
   api.services.provide('stage.grids', service);

@@ -1,115 +1,48 @@
-import type { Kernel } from '@rbs/kernel';
-import type { BlockId, FilesApi, Position, Project } from '@rbs/plugin-api';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { Notifications } from '../notifications/Notifications';
-import type { NotificationStore } from '../notifications/notification-store';
-import type { ProjectSource } from '../project-source';
-import type { AppStorage } from '../storage';
+import { HomeScreen } from '../start/HomeScreen';
 import { useFileActions } from '../storage/index';
-import type { ProjectStorage } from '../storage/index';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
-import type { InstallOffer } from './install-offer';
-import type { OpenReport } from './open-report';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
-import type { ExampleProject } from './ExamplesList';
-import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
 import { PageTitle } from './PageTitle';
 import { PhoneBar } from './PhoneBar';
+import { ProjectTitle } from './ProjectBar';
+import { exportFromKey } from './export-from-key';
 import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
-import type { RunEngine, RunSource } from './run-source';
 import { SettingsButton } from './SettingsButton';
+import { PLUGINS_SECTION } from './setting-sections';
+import { useSettingsDoor } from './settings-door';
+import type { SettingsDoor, SettingsPlace } from './settings-door';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
 import { useShownBlocks } from './use-shown-blocks';
-import type { UserSettings } from './user-settings';
-import type { ToolStore } from '../tools/tool-store';
-import type { PresetActions } from './PresetForms';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
+import type { AppWindowProps } from './app-window-props';
+import '../dropdown.css';
 import './window.css';
 import './toolbar.css';
 import './layout.css';
 import './settings.css';
+import './setting-rows.css';
+import './server-row.css';
 import './dialogs.css';
 import './switch.css';
 import './phone.css';
 import './safe-area.css';
 import './look.css';
 import './motion.css';
-
-/** Everything the join hands the window: the base's parts, the words, and the editor's views. */
-export type AppWindowProps = {
-  kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
-  // The base's own messages, like `app.keyPressed`, go out here.
-  messages: Pick<Kernel['messages'], 'send'>;
-  // The run controls drive it, and the window shows its booked drawings on every screen frame.
-  engine: RunEngine & DrawingEngine;
-  run: RunSource;
-  project: ProjectSource;
-  storage: AppStorage;
-  userSettings: UserSettings;
-  findText: FindText;
-  // The app's release version, which Help ▸ About shows; the join knows it from its build.
-  appVersion: string;
-  // The language findText speaks: the setting's, once its words have arrived.
-  wordsLanguage: string;
-  // Each language the base has words for, by code, with its name in that language.
-  languages: Readonly<Record<string, string>>;
-  // The app's one screen-reader voice.
-  announcer: Announcer;
-  // What plugins and the App send with `notify`, shown under the toolbar.
-  notifications: NotificationStore;
-  // Settings' Project section saves and opens projects here.
-  projectStorage: ProjectStorage;
-  // The example projects Settings' Project section offers; the join holds their files.
-  examples: readonly ExampleProject[];
-  // The Plugins and presets screen is the join's, since it rebuilds the app.
-  openPlugins: () => void;
-  // The save state under the title, the palette bar and the workspace come from other App parts.
-  saveStatus: ReactNode;
-  // Warnings that stay while they apply, like an update or the project open in another tab.
-  notices: ReactNode;
-  // "Problem in a block — show me" in the status bar, from the editor.
-  // It gets a way to show the Blocks tab, since on a phone the status bar sits in the Panels tab.
-  hiddenProblem: (showBlocks: () => void) => ReactNode;
-  // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock`.
-  showBlock: (block: BlockId) => void;
-  palettes: ReactNode;
-  workspace: ReactNode;
-  // Every block the palettes show, with its help, for Help ▸ Block help.
-  // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
-  blockHelp: (showBlocks: () => void) => ReactNode;
-  // True while blocks are being dragged: on a phone the palette drawer then slides away.
-  isDragging: boolean;
-  // The open tool windows, kept by the App across rebuilds.
-  toolStore: ToolStore;
-  // Exporters get the blocks as an SVG; the editor that lays them out is the join's.
-  blocksPicture: () => string;
-  // The play-only page for the HTML exporter is the join's build, so the join fills it.
-  playerPage: (project: Project) => Promise<string>;
-  // Teachers' presets are the join's, since switching preset rebuilds the app.
-  presets: PresetActions;
-  // Where a merged project's blocks go: right of the blocks now, from the editor's layout.
-  mergeSpot: () => Position;
-  // The browser's offer to install the app, which Settings › Project shows.
-  installOffer: InstallOffer;
-  // A file opener's own lines about the file it opened go in the open report.
-  openReport: Pick<OpenReport, 'showPluginLines'>;
-  // The window hands its way of opening save files to the join, for a plugin's `api.files.openProject`.
-  keepProjectOpener: (openProject: FilesApi['openProject']) => void;
-};
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
   return (
@@ -150,16 +83,25 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   useEffect(() => {
     props.keepProjectOpener(files.openProject);
   });
-  useWindowKeys(rootRef, { ...props, files });
+  useWindowKeys(rootRef, {
+    ...props,
+    files,
+    exportWith: (exporter) => {
+      exportFromKey(props, exporter);
+    },
+  });
   const fileDrop = useFileDrop(files.openFile);
   useDrawingFrames(props.engine);
   useFailureNotices(props.notifications, props.findText);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
+// "Turn on tools" in a tools list with no tools opens Settings here.
+const TOOL_PLUGINS: SettingsPlace = { section: PLUGINS_SECTION, group: 'tools' };
+
 // The Stage tab shows only when a plugin fills the stage space.
 function phoneViews(hasStage: boolean): PhoneView[] {
-  return hasStage ? ['blocks', 'stage', 'panels'] : ['blocks', 'panels'];
+  return hasStage ? ['blocks', 'stage', 'tools'] : ['blocks', 'tools'];
 }
 
 // The phone CSS reads which tab shows and whether the palette drawer is open from these.
@@ -171,7 +113,7 @@ function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOp
   };
 }
 
-// On a phone the status bar sits in the Panels tab, so its "Show me" first switches to the Blocks tab.
+// On a phone the status bar sits in the Tools tab, so its "Show me" first switches to the Blocks tab.
 function drawStatusBar(
   props: AppWindowProps,
   parts: PieceParts,
@@ -180,6 +122,7 @@ function drawStatusBar(
   return (
     <StatusBar
       {...props}
+      storage={props.projectStorage.appStorage}
       pieces={listPieces(props.kernel.registry, 'status.bar')}
       parts={parts}
       hiddenProblem={props.hiddenProblem(() => {
@@ -189,15 +132,24 @@ function drawStatusBar(
   );
 }
 
+type ToolbarSettings = {
+  slowSeconds: number;
+  settingsDoor: SettingsDoor;
+  choosePhoneView: (view: PhoneView) => void;
+  openHome: () => void;
+};
+
 function drawToolbar(
   props: AppWindowProps,
   parts: PieceParts,
-  settings: { slowSeconds: number; choosePhoneView: (view: PhoneView) => void },
+  settings: ToolbarSettings,
 ): ReactNode {
   return (
     <Toolbar
       {...props}
       slowSeconds={settings.slowSeconds}
+      openHome={settings.openHome}
+      projectTitle={<ProjectTitle {...props} />}
       registry={props.kernel.registry}
       parts={parts}
       helpButton={
@@ -208,9 +160,66 @@ function drawToolbar(
             settings.choosePhoneView('blocks');
           }}
           appVersion={props.appVersion}
+          shortcuts={props.kernel.registry.shortcuts}
         />
       }
-      settingsButton={<SettingsButton {...props} />}
+      settingsButton={<SettingsButton {...props} door={settings.settingsDoor} />}
+    />
+  );
+}
+
+// Home opens at the start of a later visit, and from the toolbar's icon.
+// Once it closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
+function useHome(props: AppWindowProps) {
+  const [isOpen, setIsOpen] = useState(props.isHomeAtStart);
+  const home = isOpen && (
+    <HomeScreen
+      {...props}
+      close={() => {
+        setIsOpen(false);
+        props.messages.send('app.homeClosed', {});
+      }}
+    />
+  );
+  return {
+    home,
+    open: () => {
+      setIsOpen(true);
+    },
+  };
+}
+
+// On a phone, a block that a tool shows brings the Blocks tab forward first.
+function usePhoneWithShownBlocks(props: AppWindowProps) {
+  const phone = usePhoneView(props.isDragging);
+  useShownBlocks({
+    ...props,
+    showBlocks: () => {
+      phone.choose('blocks');
+    },
+  });
+  return phone;
+}
+
+type MiddleParts = {
+  isPhone: boolean;
+  statusBar: ReactNode;
+  phone: ReturnType<typeof usePhoneView>;
+  settingsDoor: SettingsDoor;
+};
+
+function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddleParts): ReactNode {
+  return (
+    <WindowMiddle
+      {...props}
+      registry={props.kernel.registry}
+      parts={parts}
+      toolParts={{ ...props, store: props.toolStore }}
+      phoneStatusBar={middle.isPhone ? middle.statusBar : undefined}
+      tellBlocksAdded={middle.phone.closePalettes}
+      turnOnTools={() => {
+        middle.settingsDoor.open(TOOL_PLUGINS);
+      }}
     />
   );
 }
@@ -220,22 +229,13 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
   const rootRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
-  const phone = usePhoneView(props.isDragging);
+  const phone = usePhoneWithShownBlocks(props);
   const { settings, fileDialogs, fileDrop } = useWindowSetup(rootRef, props);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
-  useShownBlocks({
-    ...props,
-    showBlocks: () => {
-      phone.choose('blocks');
-    },
-  });
-  // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab.
-  const bottomBar = (
-    <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />
-  );
-
+  const home = useHome(props);
+  const settingsDoor = useSettingsDoor();
   return (
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />
@@ -243,18 +243,20 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       {props.notices}
       {drawToolbar(props, parts, {
         slowSeconds: settings.slowSpeed,
+        settingsDoor,
         choosePhoneView: phone.choose,
+        openHome: home.open,
       })}
       <Notifications store={props.notifications} findText={findText} />
-      <WindowMiddle
-        {...props}
-        registry={kernel.registry}
-        parts={parts}
-        toolParts={{ ...props, store: props.toolStore }}
-        phoneStatusBar={isPhone ? statusBar : undefined}
-      />
-      {isPhone ? bottomBar : statusBar}
+      {drawMiddle(props, parts, { isPhone, statusBar, phone, settingsDoor })}
+      {/* On a phone the one bottom bar is the tab bar, so the status items move into the Tools tab. */}
+      {isPhone ? (
+        <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />
+      ) : (
+        statusBar
+      )}
       {fileDialogs}
+      {home.home}
     </div>
   );
 }

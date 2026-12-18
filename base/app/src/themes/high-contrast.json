@@ -57,6 +57,11 @@
       "stroke": "#00CCCC",
       "highlight": "#00CCCC"
     },
+    "stage.backdrop": {
+      "fill": "#FFFFFF",
+      "stroke": "#E0E0E0",
+      "highlight": "#E0E0E0"
+    },
     "stage.stage": {
       "fill": "#FF29FF",
       "stroke": "#FF8CFF",
@@ -146,6 +151,11 @@
       "fill": "#FF29FF",
       "stroke": "#FF8CFF",
       "highlight": "#FFB3FF"
+    },
+    "web-links.links": {
+      "fill": "#FFFFFF",
+      "stroke": "#CCCCCC",
+      "highlight": "#CCCCCC"
     }
   }
 }

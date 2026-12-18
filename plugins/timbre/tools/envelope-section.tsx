@@ -1,18 +1,20 @@
 import type { ReactNode } from 'react';
 import { setSettingStep } from '../timbre-edits';
 import type { SectionProps } from './section-props';
+import { EnvelopePicture } from './envelope-picture';
 import { SettingSlider } from './setting-slider';
 
 // The envelope block's slots count 0 to 100; the design keeps seconds and a 0 to 1 level.
 const PERCENT = 100;
 const PARTS = ['attack', 'decay', 'sustain', 'release'] as const;
 
-/** The envelope's four sliders. The first change adds an envelope block if the timbre has none. */
+/** The envelope's shape and its four sliders. The first change adds an envelope block if the timbre has none. */
 export function EnvelopeSection(props: SectionProps): ReactNode {
   const { api, design, top } = props;
   return (
-    <fieldset className="timbre-section rbs-tool-box">
-      <legend>{api.text.find('tool.envelope')}</legend>
+    <section role="group" aria-label={api.text.find('tool.envelope')} className="rbs-tool-card">
+      <h3 className="rbs-tool-heading">{api.text.find('tool.envelope')}</h3>
+      <EnvelopePicture envelope={design.envelope} />
       {PARTS.map((part) => (
         <SettingSlider
           key={part}
@@ -27,6 +29,6 @@ export function EnvelopeSection(props: SectionProps): ReactNode {
           }}
         />
       ))}
-    </fieldset>
+    </section>
   );
 }

@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Statistik",
+  "description": "Ein Diagramm, welche Blöcke dein Projekt benutzt, und Zahlen dazu, was es spielt und zeichnet.",
+  "statistics": {
+    "label": "Statistik",
+    "help": "Klicke, um das Werkzeug Statistik zu öffnen: ein Diagramm der Blöcke, die dein Projekt benutzt, und Zahlen zu den Noten, Trommeln und Schildkröten-Bewegungen, die es spielt."
+  },
+  "refresh": "Aktualisieren",
+  "counted": "Statistik aktualisiert.",
+  "uses": "Was dein Projekt benutzt",
+  "usesCaption": "Blöcke aus jedem Plugin",
+  "plugin": "Plugin",
+  "blocks": "Blöcke",
+  "noBlocks": "Noch keine Blöcke. Füge Blöcke hinzu, um sie hier gezählt zu sehen.",
+  "played": "Was es gespielt hat",
+  "counting": "Das Projekt wird zum Zählen leise abgespielt…",
+  "notes": "Gespielte Noten:",
+  "noNotes": "Keine Noten gespielt",
+  "lowest": "Tiefste Note:",
+  "highest": "Höchste Note:",
+  "noteNames": "Benutzte Notennamen:",
+  "listSeparator": ", ",
+  "triplets": "Noten in Triolen:",
+  "quintuplets": "Noten in Quintolen:",
+  "drumHits": "Trommelschläge:",
+  "noDrums": "Keine Trommelschläge",
+  "moved": "Schildkröten bewegt:",
+  "drew": "Schildkröten gezeichnet:",
+  "steps": "{steps} Schritte",
+  "noMoves": "Keine Schildkröten-Bewegungen",
+  "runLength": "Laufzeit:",
+  "seconds": "{seconds} Sekunden",
+  "endedWithError": "Ein Block hatte einen Fehler, darum fehlt hier vielleicht ein Teil von dem, was das Projekt spielt.",
+  "endedAtTimeLimit": "Das Projekt spielt länger als {seconds} Sekunden, darum wird nur der Anfang gezählt.",
+  "endedAtBlockLimit": "Das Projekt führt zu viele Blöcke aus, um fertig zu werden, darum wird nur der Anfang gezählt.",
+  "toolLine": "Was dein Projekt benutzt und spielt",
+  "total": "Blöcke im Projekt: {count}",
+  "rubric": {
+    "title": "Benutzte Fähigkeiten",
+    "caption": "Wie viele Arten von Blöcken aus jedem Bereich",
+    "areas": {
+      "rhythm": "Rhythmus",
+      "pitch": "Tonhöhe",
+      "tone": "Ton",
+      "mouse": "Maus",
+      "pen": "Stift",
+      "number": "Zahl",
+      "flow": "Ablauf",
+      "action": "Aktion",
+      "sensors": "Sensoren",
+      "media": "Medien",
+      "mice": "Mäuse"
+    }
+  }
+}

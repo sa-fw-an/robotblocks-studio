@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { addStart, showWindow } from './window-setup';
+import { showWindow } from './window-setup';
+import { addStart } from './sea-pieces';
 import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
@@ -40,7 +41,7 @@ test('on a phone, showing a block switches to the Blocks tab first', async () =>
   fakePhoneScreen();
   const shown = await showWindow();
   shown.program.apply(addStart('b1'));
-  fireEvent.click(screen.getByRole('tab', { name: 'Panels' }));
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
 
   act(() => {
     shown.kernel.apiFor('sea').tools.showBlock('b1');

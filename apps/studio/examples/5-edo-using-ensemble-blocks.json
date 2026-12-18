@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
     { "name": "ensemble", "version": 1 },
@@ -28,7 +28,7 @@
     }
   ],
   "stacks": [
-    { "top": "b131w", "x": 405, "y": 40 },
+    { "top": "b131w", "x": 405, "y": 463 },
     { "top": "b0", "x": 40, "y": 320 },
     { "top": "b34", "x": 180, "y": 127 },
     { "top": "b58", "x": 180, "y": 40 },
