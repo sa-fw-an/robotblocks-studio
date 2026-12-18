@@ -1,10 +1,32 @@
 {
+  "title": "Arpeggio",
+  "description": "Markiere für jeden Schritt eines Gitters einen Halbton, hör die Noten darin hindurchgespielt und behalte es dann als Aktion.",
   "templates": {
     "arpeggio": "Arpeggio"
   },
+  "arpeggio": {
+    "label": "Arpeggio",
+    "slots": {
+      "columns": "Schritte"
+    },
+    "help": "Klick, um das Werkzeug Arpeggio zu öffnen, ein Gitter mit so vielen Schritten. Jede Note darin wird einmal pro Schritt gespielt, um die Halbtöne des Schritts nach oben verschoben."
+  },
   "play": "Spielen",
   "stop": "Anhalten",
-  "clear": "Klar",
-  "moveUp": "Bewegen Sie sich nach oben",
-  "moveDown": "Bewegen Sie sich nach unten"
+  "save": "Als Aktion speichern",
+  "clear": "Leeren",
+  "moveUp": "Nach oben",
+  "moveDown": "Nach unten",
+  "grid": "Arpeggio-Schritte",
+  "semitones": "Halbtöne",
+  "cell": "Schritt {step}, {semitones} Halbtöne höher",
+  "actionName": "arpeggio",
+  "steps": {
+    "save": "Das Arpeggio als Aktion speichern"
+  },
+  "toolDescription": "Einen Akkord in ein Muster verwandeln",
+  "more": "Mehr Aktionen",
+  "status": "{marked} von {steps} Schritten markiert",
+  "playingStatus": "Spiele Schritt {step} von {steps}",
+  "made": "Die Arpeggio-Aktion ist gemacht. Rückgängig nimmt sie zurück."
 }

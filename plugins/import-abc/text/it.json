@@ -1,1 +1,6 @@
-{}
+{
+  "title": "File ABC",
+  "description": "Permette a Importa musica di leggere i file di spartiti ABC (.abc), ogni melodia di una raccolta per conto suo.",
+  "noTune": "Quel file non contiene nessuna melodia ABC. Ogni melodia comincia con una riga come X:1.",
+  "tooLong": "Quella musica suonerebbe troppo a lungo: i suoi ritornelli o i salti D.C. e D.S. girano troppe volte. Il file potrebbe essere rovinato."
+}

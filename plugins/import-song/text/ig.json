@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Bubata egwu",
+  "description": "Mee ka faịlụ egwu, dị ka faịlụ MIDI, ABC ma ọ bụ MusicXML, ghọọ ngọngọ na-egwu otu egwu ahụ.",
+  "import-music": {
+    "label": "bubata egwu",
+    "help": "Pịa ka imepe Bubata egwu. Họrọ faịlụ egwu: akụkụ ya ọ bụla na-aghọ ikpo Bido, ha niile na-egwukọkwa ọnụ."
+  },
+  "chooseFile": "Họrọ faịlụ egwu",
+  "addParts": "Tinye n'ọrụ",
+  "noFile": "Họrọ faịlụ egwu ({types}). Akụkụ egwu ọ bụla na-aghọ ikpo Bido nke ya, ha niile na-egwukọkwa ọnụ.",
+  "fileRead": "Agụọla faịlụ ahụ. Họrọ akụkụ ndị a ga-etinye.",
+  "added": "Etinyela akụkụ ndị ahụ dị ka ikpo Bido. Otu Wepu ga-eweghachi ha niile.",
+  "unknownType": "Bubata egwu enweghị ike ịgụ ụdị faịlụ ahụ.",
+  "notReadable": "A pụghị ịgụ faịlụ ahụ.",
+  "noNotes": "Egwu ahụ enweghị ndetu ọ bụla.",
+  "manyBlocks": "Akụkụ ahọrọ na-eme ngọngọ {count}, karịa {limit}. Ọrụ buru ibu otu a nwere ike ịdị nwayọọ, ya mere ị nwere ike ịchọ itinye akụkụ ole na ole.",
+  "howItReads": "Ndetu MIDI na-aga na ndetu 1/16 kacha nso, ma ọ bụ atọ. Ụda ndetu ọ bụla, ndetu grace na ihe ịchọ mma ndị ọzọ ka a hapụrụ.",
+  "tune": "Egwu",
+  "tuneNumber": "Egwu {number}",
+  "parts": "Akụkụ egwu",
+  "add": "Tinye",
+  "part": "Akụkụ",
+  "instrument": "Ngwa",
+  "notes": "Ndetu",
+  "blocks": "Ngọngọ",
+  "drums": "Drum",
+  "partNumber": "Akụkụ {number}",
+  "steps": {
+    "import": "Bubata faịlụ egwu"
+  },
+  "toolLine": "Mee ka faịlụ MIDI, ABC ma ọ bụ MusicXML ghọọ ngọngọ",
+  "dropHere": "Tụda faịlụ egwu ebe a",
+  "dropTypes": "{types}, ma ọ bụ pịa ka ịhọrọ otu"
+}

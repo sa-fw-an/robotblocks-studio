@@ -1,25 +1,58 @@
 {
+  "title": "Trommeln",
+  "description": "Trommeln und Soundeffekte, die im Takt mit den Noten spielen.",
   "palettes": {
     "drum": "Trommel"
   },
+  "templates": {
+    "set-drum": "Trommel Auswahlen",
+    "note-drum": "Note mit Trommel",
+    "map-pitch-to-drum": "Tonhöhe auf Trommel legen"
+  },
+  "errors": {
+    "unknownDrum": "Es gibt keine Trommel, keinen Soundeffekt und kein Rauschen namens '{name}'."
+  },
+  "picker": {
+    "drums": "Trommeln",
+    "bells": "Glocken",
+    "effects": "Soundeffekte",
+    "animals": "Tiere",
+    "families": "Art von Klang",
+    "sounds": "Klang"
+  },
   "sounds": {
-    "snare": "Snare",
+    "kick": "Bassdrum",
+    "heavy-kick": "schwere Bassdrum",
+    "snare": "kleine Trommel",
+    "hard-snare": "harte Snare",
+    "soft-snare": "weiche Snare",
+    "snare-roll": "Snare-Wirbel",
+    "tom": "Tom-Tom",
+    "high-tom": "hohe Tom",
+    "mid-tom": "mittlere Tom",
+    "low-tom": "tiefe Tom",
+    "floor-tom": "Standtom",
+    "bass-drum": "große Trommel",
     "cup-drum": "Bechertrommel",
     "darbuka-drum": "Darbuka",
     "taiko": "Taiko",
     "hi-hat": "Hi-Hat",
+    "closed-hi-hat": "geschlossene Hi-Hat",
+    "open-hi-hat": "offene Hi-Hat",
+    "pedal-hi-hat": "Pedal-Hi-Hat",
     "ride-bell": "Ride-Becken",
     "cow-bell": "Kuhglocke",
+    "high-cow-bell": "hohe Kuhglocke",
     "triangle-bell": "Triangel",
-    "finger-cymbals": "Zimbel",
-    "chime": "Glockenspiel",
+    "finger-cymbals": "Fingerzimbeln",
+    "chime": "Windspiel",
     "gong": "Gong",
-    "clang": "Klang",
-    "crash": "Krachen",
+    "clang": "Scheppern",
+    "crash": "Crash-Becken",
     "bottle": "Flasche",
     "clap": "Klatschen",
-    "slap": "Schlag",
-    "splash": "Spritzen",
+    "slap": "Klaps",
+    "splash": "Splash-Becken",
     "bubbles": "Blasen",
     "raindrop": "Regentropfen",
     "cat": "Katze",
@@ -31,36 +64,55 @@
     "label": "Trommel",
     "slots": {
       "drum": "Trommel"
-    }
+    },
+    "help": "Spielt eine Trommel. In einer Note dauert sie so lange wie die Note, allein spielt sie als 1/4-Note."
   },
   "set-drum": {
-    "label": "Trommel Auswahlen",
+    "label": "Setze Trommel",
     "slots": {
       "drum": "Trommel"
-    }
+    },
+    "help": "Jede Tonhöhe darin spielt stattdessen diese Trommel, mit demselben Rhythmus."
   },
   "play-effect": {
     "label": "Soundeffekt",
     "slots": {
-      "effect": "Wirkung"
-    }
+      "effect": "Effekt"
+    },
+    "help": "Spielt einen Soundeffekt. In einer Note dauert er so lange wie die Note, allein spielt er als 1/4-Note."
   },
   "play-noise": {
-    "label": "Lärm",
+    "label": "Rauschen",
     "slots": {
-      "noise": "Lärm"
+      "noise": "Rauschen"
     },
+    "help": "Spielt weißes, rosa oder braunes Rauschen. In einer Note dauert es so lange wie die Note, allein spielt es als 1/4-Note.",
     "options": {
       "white-noise": "weißes Rauschen",
-      "pink-noise": "Rosa Rauschen",
+      "pink-noise": "rosa Rauschen",
       "brown-noise": "braunes Rauschen"
     }
   },
   "set-drum-volume": {
-    "label": "Trommellautstärke einstellen",
+    "label": "Setze Trommellautstärke",
     "slots": {
       "drum": "Trommel",
-      "volume": "Volumen"
-    }
+      "volume": "Lautstärke"
+    },
+    "help": "Ab hier spielt diese Trommel mit dieser Lautstärke: 0 ist stumm, 100 ist am lautesten. Andere Trommeln behalten die Lautstärke der Note."
+  },
+  "fixed-drum": {
+    "label": "Trommel",
+    "slots": {
+      "value": "Trommel"
+    },
+    "help": "Eine Trommel oder ein Klang, zum Beispiel Bassdrum."
+  },
+  "map-pitch-to-drum": {
+    "label": "Tonhöhe auf Trommel legen",
+    "slots": {
+      "drum": "Trommel"
+    },
+    "help": "Ab hier spielt jede Tonhöhe darin stattdessen diese Trommel, egal wo sie vorkommt, bis der Blockstapel endet."
   }
 }

@@ -23,6 +23,8 @@ const HEAP_BLOCKS = [
   'save-heap',
   'set-heap',
   'load-heap',
+  'load-heap-from-web',
+  'save-heap-to-web',
 ];
 const DICTIONARY_BLOCKS = [
   'set',
@@ -43,7 +45,9 @@ function findErrorCodes(): string[] {
   const blockFiles = readdirSync(new URL('blocks', PLUGIN_FOLDER)).map((file) => `blocks/${file}`);
   const codes = [...rootFiles, ...blockFiles].flatMap((file) => {
     const code = readFileSync(new URL(file, PLUGIN_FOLDER), 'utf8');
-    return [...code.matchAll(/ctx\.fail\('([A-Za-z]+)'/g)].map((match) => match[1] ?? '');
+    // A block fails with `ctx.fail('code')`; a service hands it a code as `failCode: 'code'`.
+    const found = code.matchAll(/(?:ctx\.fail\(|failCode: )'([A-Za-z]+)'/g);
+    return [...found].map((match) => match[1] ?? '');
   });
   return [...new Set(codes)].sort();
 }

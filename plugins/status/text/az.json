@@ -1,5 +1,48 @@
 {
+  "title": "Vəziyyət",
+  "description": "Proqram işləyərkən hər tısbağanın dəyərlərinin, məsələn tempinin və son səsinin canlı cədvəli.",
   "status": {
-    "label": "Vəziyyət"
+    "label": "vəziyyət",
+    "help": "Vəziyyət alətini açmaq üçün kliklə: proqram işləyərkən hər tısbağanın dəyərlərinin canlı cədvəli. Sütunları seçmək üçün içinə hər biri x və ya dəyişən kimi bir dəyər saxlayan çap et blokları qoy."
+  },
+  "nothingRunning": "Heç nə işləmir. Hər tısbağanın dəyərlərini burada görmək üçün Səsləndir düyməsini bas.",
+  "caption": "Proqram işləyərkən hər tısbağanın dəyərləri",
+  "thread": "Tısbağa",
+  "time": "Vaxt (san)",
+  "yes": "bəli",
+  "no": "xeyr",
+  "fields": {
+    "music": {
+      "tempo": "Temp",
+      "meter": "Metr",
+      "key": "Tonallıq",
+      "instrument": "Musiqi aləti",
+      "volume": "Səsin guruluğu",
+      "wholeNotesPlayed": "Çalınmış bütöv notalar",
+      "beat": "Zərb",
+      "bar": "Xanə",
+      "lastPitch": "Son səs"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "İstiqamət"
+    }
+  },
+  "harmony": {
+    "label": "Harmoniya",
+    "consonant": "konsonans",
+    "dissonant": "dissonans",
+    "parallelFifths": "paralel kvintalar",
+    "parallelOctaves": "paralel oktavalar",
+    "hiddenFifths": "gizli kvintalar",
+    "hiddenOctaves": "gizli oktavalar"
+  },
+  "toolLine": "İşləyərkən dəyərlərin dəyişməsini izlə",
+  "play": "Səsləndir",
+  "statusLine": {
+    "ready": "Dəyərlərin dəyişməsini izləmək üçün Səsləndir düyməsini bas.",
+    "running": "İşləyir. Bloklar icra olunduqca dəyərlər yenilənir.",
+    "noStart": "Səsləndir düyməsində hələ heç nə başlamır. Başla bloku əlavə et, sonra Səsləndir düyməsini bas."
   }
 }

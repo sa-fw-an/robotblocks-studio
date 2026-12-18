@@ -3,5 +3,10 @@
   "description": "Reads the notes a project plays as sheet music, for the LilyPond, ABC and MusicXML exports.",
   "roundedPitch": "{hz} Hz is written as {pitch}, {cents} cents away.",
   "roundedPitches": "Some pitches fall between two keys, so they are written at the nearest key. The top of the file lists them, with how many cents each is off.",
-  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again."
+  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again.",
+  "nothingPlayedYet": "No note has played yet in this run, so there is nothing to save.",
+  "record-notation": {
+    "label": "record notation",
+    "help": "Starts recording the notes this stack plays from here on, for the save blocks. Once a stack records, the save blocks write only recorded notes."
+  }
 }

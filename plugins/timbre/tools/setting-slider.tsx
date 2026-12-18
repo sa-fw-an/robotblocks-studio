@@ -1,3 +1,4 @@
+import { Dropdown } from '@rbs/plugin-api';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -51,21 +52,18 @@ export function SettingChoice(props: SettingChoiceProps): ReactNode {
   return (
     <label className="timbre-setting">
       <span>{props.label}</span>
-      <select
+      <Dropdown
+        label={props.label}
+        options={props.choices.map((choice) => ({
+          value: String(choice.value),
+          label: choice.word,
+        }))}
         value={String(props.value)}
-        onChange={(event) => {
-          const picked = props.choices.find(
-            (choice) => String(choice.value) === event.target.value,
-          );
+        onChange={(value) => {
+          const picked = props.choices.find((choice) => String(choice.value) === value);
           if (picked !== undefined) props.onCommit(picked.value);
         }}
-      >
-        {props.choices.map((choice) => (
-          <option key={choice.value} value={String(choice.value)}>
-            {choice.word}
-          </option>
-        ))}
-      </select>
+      />
     </label>
   );
 }

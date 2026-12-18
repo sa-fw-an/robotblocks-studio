@@ -75,7 +75,7 @@ test('an old black or white value is the number the old app loads it as: 0 or 10
   expect(project.blocks.b3?.slots).toEqual({ grey: 100 });
 });
 
-test('the old int rounds to the nearest whole number, so a half is added before our round-down', async () => {
+test('the old int becomes our round, which also rounds to the nearest whole number', async () => {
   const blocks = [
     [0, ['print', {}], 0, 0, [null, 1, null]],
     [1, ['int', {}], 0, 0, [0, 2]],
@@ -85,14 +85,20 @@ test('the old int rounds to the nearest whole number, so a half is added before 
 
   const { project } = await openAsProject('int.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b1).toEqual({
-    name: 'logic.round-down',
-    slots: { value: { block: 'b1h' } },
-  });
-  expect(project.blocks.b1h).toEqual({
-    name: 'logic.plus',
-    slots: { left: { block: 'b2' }, right: 0.5 },
-  });
+  expect(project.blocks.b1).toEqual({ name: 'logic.round', slots: { value: { block: 'b2' } } });
+});
+
+test('the old maths plugin blocks become our maths blocks', async () => {
+  const blocks = [
+    [0, ['print', {}], 0, 0, [null, 1, null]],
+    [1, ['sin', {}], 0, 0, [0, 2]],
+    [2, ['pi', {}], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('maths.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'logic.sin', slots: { value: { block: 'b2' } } });
+  expect(project.blocks.b2).toEqual({ name: 'logic.pi' });
 });
 
 test('the old chord builder opens our Chord builder, in the key of the set key block inside it', async () => {
@@ -140,4 +146,47 @@ test('the old note to frequency gives the hertz of its name and octave, as our p
     name: 'music.pitch-to-hertz',
     slots: { pitch: { name: 'G', octave: 5 } },
   });
+});
+
+test('the old note counter around a do action counts that action without playing it, as our note count does', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['print', {}], 0, 0, [0, 2, null]],
+    [2, ['notecounter2', {}], 0, 0, [1, 3]],
+    [3, ['nameddo', { value: 'riff' }], 0, 0, [2, null]],
+    [4, ['print', {}], 0, 0, [null, 5, null]],
+    [5, ['notecounter', {}], 0, 0, [4, 6]],
+    [6, ['nameddo', { value: 'riff' }], 0, 0, [5, 7]],
+    [7, ['nameddo', { value: 'more' }], 0, 0, [6, null]],
+  ];
+
+  const { project } = await openAsProject('counter.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b2).toEqual({ name: 'music.note-count', slots: { action: 'riff' } });
+  expect(project.blocks.b5?.name).toBe('old-app.notecounter');
+});
+
+test('the old app heap blocks read and send a heap at their web address, as our web heap blocks do', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['loadHeapFromApp', {}], 0, 0, [0, 2, 3, 4]],
+    [2, ['text', { value: 'appName' }], 0, 0, [1]],
+    [3, ['text', { value: '/scores.json' }], 0, 0, [1]],
+    [4, ['saveHeapToApp', {}], 0, 0, [1, 5, 6, null]],
+    [5, ['text', { value: 'appName' }], 0, 0, [4]],
+    [6, ['text', { value: '/scores' }], 0, 0, [4]],
+  ];
+
+  const { project, reportLines } = await openAsProject('web-heap.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'data.load-heap-from-web',
+    slots: { address: '/scores.json' },
+    next: 'b4',
+  });
+  expect(project.blocks.b4).toEqual({
+    name: 'data.save-heap-to-web',
+    slots: { address: '/scores' },
+  });
+  expect(reportLines).toEqual([]);
 });

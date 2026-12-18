@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { chooseProjectAction, openApp, openFile, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { exportFromProjectMenu } from './project-menu-page';
+import { openFile } from './open-project-page';
 
 const EXPORT_TONES = readFileSync(new URL('../tests/projects/export-tones.json', import.meta.url));
 
@@ -19,14 +21,9 @@ test('Export… makes a Stage video: an MP4 file with an H.264 picture track and
     buffer: EXPORT_TONES,
   });
   await expect(page.locator('.rbs-title-name')).toHaveText('Export tones');
-  await chooseProjectAction(page, 'Export…');
 
-  const download = page.waitForEvent('download');
-  await page
-    .getByRole('dialog', { name: 'Export' })
-    .getByRole('button', { name: /^Stage video/ })
-    .click();
-  const video = await readFile(await (await download).path());
+  const download = await exportFromProjectMenu(page, 'Stage video, made from the blocks (MP4)');
+  const video = await readFile(await download.path());
 
   expect(video.toString('latin1', FTYP_AT, FTYP_AT + 4)).toBe('ftyp');
   expect(video.includes(Buffer.from('avc1'))).toBe(true);

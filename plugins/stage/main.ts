@@ -9,6 +9,7 @@ import bottomBlock from './blocks/bottom';
 import widthBlock from './blocks/width';
 import heightBlock from './blocks/height';
 import fixedColorBlock from './blocks/fixed-color';
+import { setAskingToClear } from './clear-question';
 import { ColorPicker } from './color-picker';
 import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
@@ -19,6 +20,7 @@ import { dropGrowingLines } from './stage-picture';
 import { startGrids } from './stage-grids';
 import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
+import { ClearButton, GridButton } from './stage-buttons';
 import { startSprites } from './stage-sprites';
 import { StageView } from './stage-view';
 
@@ -35,6 +37,7 @@ export default definePlugin({
     widthBlock,
     heightBlock,
   ],
+  messages: ['cleared'],
   palettes: [{ name: 'stage', color: 'stage', icon: 'stage' }],
   colors,
   slotTypes: [
@@ -54,6 +57,31 @@ export default definePlugin({
       label: 'stage.title',
       view: StageView,
       aspectRatio: STAGE_WIDTH / STAGE_HEIGHT,
+    },
+    {
+      name: 'grid',
+      space: 'stage.buttons',
+      order: 100,
+      label: 'stage.buttons.grid',
+      view: GridButton,
+    },
+    {
+      name: 'clear',
+      space: 'stage.buttons',
+      order: 200,
+      label: 'stage.buttons.clear',
+      view: ClearButton,
+    },
+  ],
+  // Alt+E clears as the old app's does, but asks first like the Clear button, since a drawing can't be undone.
+  shortcuts: [
+    {
+      name: 'clear',
+      keys: 'Alt+E',
+      text: 'stage.shortcuts.clear',
+      run: (api) => {
+        setAskingToClear(api, true);
+      },
     },
   ],
   settings: [keepDrawingSetting, backgroundSetting],

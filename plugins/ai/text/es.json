@@ -1,34 +1,51 @@
 {
-  "title": "Herramientas de IA",
-  "description": "Pide a una IA una pista cuando tu programa falla, una melodía hecha con pocas palabras, o habla de lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
+  "title": "Preguntar",
+  "description": "Pregunta a una IA por tu proyecto: una pista cuando tu programa falla, una melodía hecha con pocas palabras, o una charla sobre lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
   "tools": {
-    "debugger": "Depurador IA",
-    "tune-maker": "Creador de melodías IA",
-    "reflection": "Reflexión IA"
+    "ask": "Preguntar",
+    "askLine": "Respuestas sobre este proyecto"
+  },
+  "modes": {
+    "label": "Qué hace Preguntar",
+    "helper": "Ayudante",
+    "tune": "Creador de melodías",
+    "reflection": "Reflexión"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Dame una pista",
+      "explain": "Explica mi proyecto",
+      "fix": "Arréglalo"
+    },
+    "tune": {
+      "happy": "Haz una melodía alegre"
+    }
   },
   "debugger": {
     "label": "depurador IA",
-    "help": "Haz clic para abrir el Depurador IA: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero."
+    "help": "Haz clic para abrir Preguntar como Ayudante: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero."
   },
   "tune-maker": {
     "label": "creador de melodías IA",
-    "help": "Haz clic para abrir el Creador de melodías IA: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques."
+    "help": "Haz clic para abrir Preguntar como Creador de melodías: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques."
   },
   "reflection": {
     "label": "reflexión IA",
-    "help": "Haz clic para abrir Reflexión IA: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste."
+    "help": "Haz clic para abrir Preguntar para una Reflexión: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste."
   },
   "debug": {
     "question": "Haz una pregunta, o di qué crear o cambiar",
     "example": "¿Por qué no suena mi melodía?",
-    "log": "Tu chat con el Depurador IA",
-    "intro": "Pregunta por qué falla tu programa, o dime qué crear o cambiar, como «un ritmo de tambor con una estrella que gira» o «hazlo más rápido». Veo tus bloques y el último error.",
+    "log": "Tu chat con el Ayudante",
+    "intro": "Pregunta sobre tu proyecto o di qué hacer o cambiar.",
     "made": "Aquí tienes un programa.",
     "codeLabel": "El programa como código",
     "showCode": "Mostrar el código",
     "cantRead": "La aplicación aún no puede leer este programa: {problem} Pídeme que lo arregle.",
     "playing": "El programa está en tu proyecto y suena. Un deshacer lo quita.",
-    "notPlaying": "El programa está en tu proyecto, pero nada empieza con Reproducir. Un deshacer lo quita."
+    "notPlaying": "El programa está en tu proyecto, pero nada empieza con Reproducir. Un deshacer lo quita.",
+    "makeChange": "Hacer este cambio",
+    "makeChangeWords": "Sí, por favor haz ese cambio en mi proyecto."
   },
   "tune": {
     "wish": "¿Qué melodía hago?",
@@ -38,12 +55,14 @@
     "added": "La melodía se ha añadido como pilas de Inicio. Un deshacer la quita.",
     "noReader": "No se puede leer la melodía: el plugin Archivos ABC está desactivado.",
     "noNotes": "La melodía no tiene notas que añadir. Prueba a crear otra.",
-    "log": "Tu chat con el Creador de melodías IA",
-    "intro": "Háblame de una melodía, como «una melodía alegre en Do». Luego pide cambios, como «más lenta» o «añade una segunda voz».",
-    "showAbc": "Mostrar el ABC"
+    "log": "Tu chat con el Creador de melodías",
+    "intro": "Di qué melodía quieres y la hago con bloques.",
+    "showAbc": "Mostrar el ABC",
+    "play": "Tocar la melodía",
+    "stop": "Detener"
   },
   "reflect": {
-    "intro": "¿Has creado algo? Habla de ello con un mentor IA y luego resume lo que aprendiste. No se guarda nada al cerrar esta ventana.",
+    "intro": "Habla de lo que hiciste y luego resume lo que aprendiste.",
     "start": "Empezar a hablar",
     "talk": "Tu charla con el mentor",
     "mentor": "Mentor",
@@ -54,11 +73,19 @@
       "guide": "Guía",
       "music": "Música",
       "code": "Código"
-    }
+    },
+    "floor": {
+      "0": "¿Qué parte de tu proyecto te gusta más?",
+      "1": "¿Qué cambiarías si tuvieras más tiempo?",
+      "2": "¿Qué probaste primero?"
+    },
+    "closing": "Gracias por hablar de tu trabajo.",
+    "closingNext": "Gracias por hablar de tu trabajo. La próxima vez quieres: {nextStep}"
   },
   "status": {
     "checking": "Comprobando el servidor…",
-    "asking": "Pensando…"
+    "asking": "Pensando…",
+    "stillWorking": "Sigo trabajando. Una respuesta larga puede tardar unos minutos."
   },
   "problems": {
     "noAnswer": "El servidor no respondió. Comprueba que está en marcha y vuelve a intentarlo.",
@@ -71,21 +98,27 @@
     "providerDown": "La IA no responde ahora. Inténtalo más tarde.",
     "badAnswer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez.",
     "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT.",
-    "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA."
+    "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA.",
+    "tooManyToday": "Hoy has preguntado mucho. Vuelve mañana para preguntar más.",
+    "allUsedToday": "Preguntar ya respondió todo lo que puede hoy para todos. Inténtalo mañana."
   },
   "chat": {
-    "toolbar": "Chat",
     "newChat": "Nuevo chat",
     "send": "Enviar",
     "you": "Tú",
     "ai": "IA",
-    "put": "Ponerlo en mi proyecto"
+    "put": "Ponerlo en mi proyecto",
+    "starters": "Para empezar",
+    "note": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
+    "save": "Guardar el chat",
+    "showBlocks": "Mostrar estos bloques en el espacio de trabajo",
+    "learnMore": "Aprende más"
   },
   "put": {
-    "title": "¿Poner el programa en tu proyecto?",
-    "words": "Tu proyecto ya tiene bloques. ¿Los reemplazas por el nuevo programa o lo añades al lado? Un deshacer lo quita.",
-    "replace": "Reemplazar mis bloques",
-    "add": "Añadir al lado",
-    "cancel": "Cancelar"
+    "where": "¿Dónde lo pongo?",
+    "replace": "Reemplazar mi pila",
+    "add": "Añadir como pila nueva",
+    "cancel": "Cancelar",
+    "done": "En tu proyecto. Deshacer lo quita."
   }
 }

@@ -12,7 +12,7 @@ const presetFiles = import.meta.glob<string>('../../../../presets/*.json', {
 const SHIPPED_ORDER = ['starter', 'music', 'art', 'studio'];
 
 /** The preset a new user gets when the welcome is skipped. */
-export const DEFAULT_PRESET_ID = 'music';
+export const DEFAULT_PRESET_ID = 'studio';
 
 function byShippedOrder(first: Preset, second: Preset): number {
   return SHIPPED_ORDER.indexOf(first.id) - SHIPPED_ORDER.indexOf(second.id);

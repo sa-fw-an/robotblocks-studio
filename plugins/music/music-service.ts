@@ -6,7 +6,7 @@ import type { Tuning } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
 import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitch-numbers';
 import { addToNote, emptyNote } from './play-note';
-import { playerForService } from './player';
+import { playerForService, settingsOfApi } from './player';
 import { isThreadSilent } from './stack-sound';
 import type { MusicService } from './services';
 import { tuningOf } from './thread-state';
@@ -57,7 +57,7 @@ export function makeMusicService(api: PluginApi): MusicService {
     readPlayed(ctx, thread) {
       const other = ctx.memoryOf(thread, musicMemory);
       if (other === undefined) return undefined;
-      const tuning = tuningOf(api.settings, other);
+      const tuning = tuningOf(settingsOfApi(api), other);
       return {
         pitchNumber: lastPitchNumber(other, ctx.memory(musicMemory), tuning),
         wholeNotesPlayed: other.wholeNotesPlayed,

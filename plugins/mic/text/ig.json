@@ -1,5 +1,16 @@
 {
+  "title": "Igwe okwu",
+  "description": "Ngọngọ na-anụ otú ụlọ si dị ụda na pitch nke ụda, site n'igwe okwu.",
+  "refused": "Igwe okwu gbanyụrụ, ya mere keuzu na pitch na-agụ 0. Kwe ka igwe okwu rụọ ọrụ n'ihe nchọgharị ka i jiri ha.",
+  "palettes": {
+    "mic": "Igwe okwu"
+  },
   "loudness": {
-    "label": "keuzu"
+    "label": "ike ụda",
+    "help": "Otú igwe okwu si anụ ụda ụlọ ugbu a, site na 0 ruo 100. Ihe nchọgharị na-ajụ otu ugboro maka igwe okwu mgbe ị pịa Gwuo egwu."
+  },
+  "pitch-heard": {
+    "label": "pitch a nụrụ",
+    "help": "Pitch igwe okwu na-anụ ugbu a, na hertz (Hz). 0 mgbe ọ na-anụghị ihe ọ bụla."
   }
 }

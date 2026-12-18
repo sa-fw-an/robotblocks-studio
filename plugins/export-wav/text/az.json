@@ -1,1 +1,6 @@
-{}
+{
+  "title": "WAV ixracı",
+  "description": "Proqramının səsini WAV faylı kimi saxlayır. Fayl çalınmasından daha tez hazırlanır.",
+  "label": "WAV səs faylı",
+  "nothingToSave": "Bu layihə hələ səs çalmır, ona görə saxlanacaq heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenidən ixrac et."
+}

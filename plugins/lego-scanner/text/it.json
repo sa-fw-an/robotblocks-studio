@@ -1,1 +1,46 @@
-{}
+{
+  "title": "Scanner LEGO",
+  "description": "Trasforma la foto di mattoncini colorati in note, ascoltale e tienile come azione.",
+  "lego-scanner": {
+    "label": "scanner lego",
+    "help": "Clicca per aprire lo Scanner LEGO. Scatta o scegli una foto di mattoncini colorati su uno sfondo semplice: ogni mattoncino diventa una nota."
+  },
+  "choosePicture": "Scegli un'immagine",
+  "columns": "Colonne",
+  "play": "Suona",
+  "stop": "Ferma",
+  "save": "Salva come azione",
+  "picture": "L'immagine scansionata",
+  "grid": "Note",
+  "cell": "{pitch}, colonna {column}, {state}",
+  "on": "acceso",
+  "off": "spento",
+  "noteOn": "Nota accesa",
+  "noteOff": "Nota spenta",
+  "noPicture": "Scegli un'immagine o scatta una foto di mattoncini su uno sfondo semplice. Puoi anche cliccare la griglia per aggiungere note a mano.",
+  "scanned": "L'immagine è scansionata: ogni mattoncino è una nota. Clicca una casella per correggerla.",
+  "notAPicture": "Quel file non è un'immagine che questo browser sa leggere.",
+  "cameraRefused": "Nessuna foto: la telecamera non è stata permessa, oppure non c'è una telecamera.",
+  "saved": "Azione dello scanner LEGO creata. Annulla la toglie.",
+  "actionName": "mattoncini",
+  "steps": {
+    "save": "Salva le note scansionate come azione"
+  },
+  "toolLine": "Leggi la foto di mattoncini come note",
+  "more": "Altre azioni",
+  "clear": "Cancella",
+  "pickBackground": "Scegli lo sfondo",
+  "backgroundPicked": "Sfondo scelto. L'immagine viene scansionata di nuovo con quel colore come sfondo.",
+  "liveCamera": "Telecamera dal vivo",
+  "capture": "Cattura",
+  "livePicture": "L'immagine dal vivo della telecamera",
+  "asking": "Richiesta della telecamera…",
+  "live": "La telecamera è dal vivo: la griglia la legge due volte al secondo. Premi Cattura per tenere questa immagine.",
+  "captured": "Immagine catturata. Fai clic su una casella per correggerla.",
+  "zoom": "Zoom",
+  "zoomIn": "Ingrandisci",
+  "zoomOut": "Rimpicciolisci",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "Salva come file .png",
+  "downloaded": "La griglia è salvata come immagine PNG."
+}

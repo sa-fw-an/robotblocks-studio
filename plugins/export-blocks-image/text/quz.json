@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Bloquekunapa siq’in",
+  "description": "Bloqueykikunapa siq’inta waqaychan, SVG utaq PNG archivo hina.",
+  "svgLabel": "Bloquekunapa siq’in (SVG)",
+  "pngLabel": "Bloquekunapa siq’in (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Bloquekunap siq'isqanta waqaychay (SVG)"
+    }
+  }
+}

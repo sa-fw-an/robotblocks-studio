@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Proyecto Music Blocks",
+  "description": "Ombojuruja proyecto Music Blocks oñongatu va’ekue (archivo .tb ha kuatiarogue oñeñongatúva HTML ramo) proyecto ramo ko’ápe. Bloque ndojojoguáiva mba’evéndie ko’ápe opyta bloque hungyicha, upévare hembýva omba’apo gueteri.",
+  "notOldProject": "Upe archivo ndaha’éi proyecto Music Blocks. Embojuruja peteĩ archivo .tb, térã peteĩ kuatiarogue Music Blocks oñongatu va’ekue HTML ramo.",
+  "damaged": "Upe proyecto Music Blocks oñembyai: ibloque ndaikatúi oñemoñe’ẽ.",
+  "skippedOne": "Ko proyecto Music Blocks oipuru 1 bloque ko aplicación ndorekóiva. Ojehechauka bloque hungyicha, ha irysýi opyta og̃uahẽvo upépe: {names}.",
+  "skippedMany": "Ko proyecto Music Blocks oipuru {count} bloque ko aplicación ndorekóiva. Ojehechauka bloque hungyicha, ha rysýi opyta og̃uahẽvo peteĩvape: {names}.",
+  "unknownDrums": "Music Blocks ombopu kick tambor umi angu’atarara réra ndoikuaáiva rehe, upévare ko’ãva ombopu avei kick tambor ko’ápe: {names}."
+}

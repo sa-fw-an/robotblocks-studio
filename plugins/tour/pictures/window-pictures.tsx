@@ -1,123 +1,99 @@
 import type { ReactNode } from 'react';
-import { Icon, IconButton } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
+import { Icon } from '@rbs/plugin-api';
 import { OneBlock, forwardBlock } from './block-pictures';
-import { ActionList, SectionList, SettingsButtons } from './window-parts';
+import { Menu, word } from './window-parts';
 import type { Find, PictureRow } from './window-parts';
 
-// Pictures of the Settings screen, the palettes, the welcome's presets and the keyboard.
+// Pictures of the workspace, its menus, Settings and the keyboard.
 
-const IGNORE = (): void => undefined;
+// The block menu's rows for one block on its own, in the block editor's order and with its icons.
+const BLOCK_MENU: PictureRow[] = [
+  { icon: 'help', words: 'help' },
+  { icon: 'duplicate', words: 'duplicate' },
+  { icon: 'copy', words: 'copy' },
+  { icon: 'trash', words: 'delete' },
+  { icon: 'bookmark', words: 'saveToMyBlocks' },
+];
 
-// Settings' Project actions in the window's order, with the window's icons.
-const PROJECT_ACTIONS: PictureRow[] = [
-  { icon: 'newFile', words: 'newProject' },
-  { icon: 'folder', words: 'myProjects' },
-  { icon: 'book', words: 'examples' },
-  { icon: 'download', words: 'saveToFile' },
+/** `forward 100` with its block menu open beside it, one row lit, or none. */
+export function BlockMenu({ find, lit }: { find: Find; lit?: string }): ReactNode {
+  return (
+    <div className="tour-row">
+      <OneBlock {...forwardBlock(find)} />
+      <Menu find={find} rows={BLOCK_MENU} lit={lit} />
+    </div>
+  );
+}
+
+// The workspace menu with blocks copied and no stack collapsed yet, in the block editor's order.
+const WORKSPACE_MENU: PictureRow[] = [
+  { icon: 'paste', words: 'paste' },
+  { icon: 'tidy', words: 'tidyUp' },
+  { icon: 'rollUp', words: 'collapseAll' },
+];
+
+const WORKSPACE_BUTTONS: PictureRow[] = [
+  { icon: 'select', words: 'select' },
+  { icon: 'trash', words: 'trash' },
+  { icon: 'fullScreen', words: 'showAll' },
+  { icon: 'minus', words: 'zoomOut' },
+  { icon: 'plus', words: 'zoomIn' },
+];
+
+/** The workspace with its own faint dot grid, its menu open, and its square buttons in the corner. */
+export function WorkspacePicture({ find }: { find: Find }): ReactNode {
+  return (
+    <div className="tour-workspace">
+      <span className="rbs-workspace-grid" />
+      <Menu find={find} rows={WORKSPACE_MENU} />
+      <div className="rbs-workspace-buttons">
+        {WORKSPACE_BUTTONS.map((button) => (
+          <button
+            key={button.words}
+            type="button"
+            className="rbs-square-button"
+            aria-label={word(find, button.words)}
+          >
+            <Icon name={button.icon} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Settings' sections in the window's order, with the window's icons.
+const SECTIONS: PictureRow[] = [
+  { icon: 'slider', words: 'general' },
+  { icon: 'eye', words: 'look' },
   { icon: 'puzzle', words: 'plugins' },
 ];
 
-// A picture has room for three rows: the lit one and its neighbours.
-const SHOWN_ROWS = 3;
+const THEMES = ['light', 'dark', 'highContrast'];
 
-function rowsAround(rows: PictureRow[], lit: string): PictureRow[] {
-  const index = rows.findIndex((row) => row.words === lit);
-  const first = Math.min(Math.max(0, index - 1), rows.length - SHOWN_ROWS);
-  return rows.slice(first, first + SHOWN_ROWS);
-}
-
-/** Settings opened from its toolbar button, at its Project list, one action lit. */
-export function ProjectActions({ find, lit }: { find: Find; lit: string }): ReactNode {
+/** Settings at Look and size: its sections at the side, and the Theme row with its choices. */
+export function SettingsPicture({ find }: { find: Find }): ReactNode {
   return (
-    <div className="tour-column">
-      <SettingsButtons find={find} />
-      <ActionList find={find} rows={rowsAround(PROJECT_ACTIONS, lit)} lit={lit} />
-    </div>
-  );
-}
-
-const APP_SECTIONS: PictureRow[] = [
-  { icon: 'file', words: 'project' },
-  { icon: 'slider', words: 'general' },
-  { icon: 'eye', words: 'look' },
-];
-
-/** Settings opened from its toolbar button, at one of its sections. */
-export function SettingsSection({ find, lit }: { find: Find; lit: string }): ReactNode {
-  return (
-    <div className="tour-column">
-      <SettingsButtons find={find} />
-      <SectionList find={find} rows={APP_SECTIONS} lit={lit} />
-    </div>
-  );
-}
-
-// The palettes' icons and block colours, as their plugins give them.
-const PALETTES: { name: string; icon: IconName; colorName: string }[] = [
-  { name: 'flow', icon: 'loop', colorName: 'logic.flow' },
-  { name: 'action', icon: 'bolt', colorName: 'logic.action' },
-  { name: 'graphics', icon: 'curve', colorName: 'turtle.graphics' },
-];
-
-function PaletteRows({ find }: { find: Find }): ReactNode {
-  return PALETTES.map((palette) => {
-    const colors = palette.colorName.replace('.', '-');
-    const style = {
-      background: `var(--block-${colors}-fill)`,
-      borderColor: `var(--block-${colors}-stroke)`,
-    };
-    return (
-      <span key={palette.name} className="tour-palette-row">
-        <span className="rbs-tree-swatch" style={style}>
-          <Icon name={palette.icon} />
-        </span>
-        {find(`pictureWords.${palette.name}`)}
-      </span>
-    );
-  });
-}
-
-/** The palette bar: its hide button and palettes, and a block dragged out of one onto the workspace. */
-export function PaletteBar(props: { find: Find; isHideLit: boolean }): ReactNode {
-  const { find } = props;
-  const hide = (
-    <IconButton icon="hide" label={find('pictureWords.hidePalettes')} onClick={IGNORE} />
-  );
-  return (
-    <div className="tour-row">
-      <div className="tour-palette-bar">
-        {props.isHideLit ? <span className="tour-lit">{hide}</span> : hide}
-        <PaletteRows find={find} />
+    <div className="tour-row tour-small">
+      <div className="rbs-settings-group tour-list">
+        {SECTIONS.map((row) => (
+          <button key={row.words} type="button" aria-current={row.words === 'look'}>
+            <Icon name={row.icon} />
+            {word(find, row.words)}
+          </button>
+        ))}
       </div>
-      {!props.isHideLit && <OneBlock {...forwardBlock(find)} />}
-    </div>
-  );
-}
-
-const PRESETS: { name: string; icon: IconName }[] = [
-  { name: 'starter', icon: 'blocks' },
-  { name: 'music', icon: 'quaver' },
-  { name: 'art', icon: 'pen' },
-  { name: 'studio', icon: 'tool' },
-];
-
-/** The presets as the welcome shows them, each with its icon; one is chosen. */
-export function PresetCards({ find }: { find: Find }): ReactNode {
-  return (
-    <div className="rbs-welcome-choices tour-presets">
-      {PRESETS.map((preset) => (
-        <button
-          key={preset.name}
-          type="button"
-          data-chosen={preset.name === 'music' ? true : undefined}
-        >
-          <span className="rbs-welcome-icon">
-            <Icon name={preset.icon} />
-          </span>
-          <span className="rbs-preset-title">{find(`pictureWords.${preset.name}`)}</span>
-        </button>
-      ))}
+      <div className="rbs-setting-row tour-setting-row">
+        <span className="rbs-setting-name">{word(find, 'theme')}</span>
+        <fieldset className="rbs-choice-buttons">
+          {THEMES.map((theme) => (
+            <label key={theme}>
+              <input type="radio" name="tour-theme" checked={theme === 'light'} readOnly />
+              <span>{word(find, theme)}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
     </div>
   );
 }
@@ -126,8 +102,8 @@ export function PresetCards({ find }: { find: Find }): ReactNode {
 export function KeyCaps({ find }: { find: Find }): ReactNode {
   return (
     <div className="tour-row">
-      <kbd className="tour-key">{find('pictureWords.keyF6')}</kbd>
-      <kbd className="tour-key">{find('pictureWords.keyTab')}</kbd>
+      <kbd className="tour-key">{word(find, 'keyF6')}</kbd>
+      <kbd className="tour-key">{word(find, 'keyTab')}</kbd>
     </div>
   );
 }

@@ -27,5 +27,8 @@
   "partNumber": "Parte {number}",
   "steps": {
     "import": "Importar un archivo de música"
-  }
+  },
+  "toolLine": "Convierte un archivo MIDI, ABC o MusicXML en bloques",
+  "dropHere": "Suelta aquí un archivo de música",
+  "dropTypes": "{types}, o pulsa para elegir uno"
 }

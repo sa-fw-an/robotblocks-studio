@@ -1,5 +1,38 @@
 {
+  "title": "Tempo",
+  "description": "Metrónomokuna huk tempota uyarinaykipaq, t’ikranaykipaq, takanaykipaqpas, chaymanta tempo churay bloquekuna hina waqaychanaykipaq.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
-    "label": "tempo"
+    "label": "tempo",
+    "help": "Ñit’iy Tempo llamk’anata kicharinaykipaq. Ukhunpi sapa tempo churay utaq llapanpa tempon bloquepaq huk metrónomota rikuchin."
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "makeBlocks": "Bloquekunata ruway",
+  "metronome": "Metrónomo {number}",
+  "bpm": "Minutupi p’ullpuqiykuna",
+  "slower": "Aswan pisi pisi",
+  "faster": "Aswan utqay",
+  "tap": "Takay",
+  "tapAgain": "Wakmanta takay",
+  "toolLine": "P’ullpuqiyta churay musyakuytaq",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Waqachiyta ñit’iy p’ullpuqiyta uyarinaykipaq, utaq takaspa churay.",
+    "playing": "Waqachishan. Huk tempota t’ikray, chaylla uyariy.",
+    "made": "Tempo churay bloquekuna ruwasqa. Paskayqa kutichin."
+  },
+  "names": {
+    "largo": "Largo: ancha pisi pisi",
+    "adagio": "Adagio: pisi pisi",
+    "andante": "Andante: puriq hina",
+    "moderato": "Moderato: chawpi",
+    "allegro": "Allegro: utqay",
+    "presto": "Presto: ancha utqay"
+  },
+  "steps": {
+    "makeTempo": "Tempo bloquekunata ruway"
   }
 }

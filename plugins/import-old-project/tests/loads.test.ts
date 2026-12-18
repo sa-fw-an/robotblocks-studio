@@ -37,14 +37,14 @@ test('stopping the plugin leaves nothing behind', async () => {
 test("the plugin's file opener gives the open report its own lines", async () => {
   const kernel = await startWithOnlyItsNeeds();
   const [opener] = kernel.registry.fileOpeners.get(info.name) ?? [];
-  const blocks = [[0, ['openpalette', {}], 0, 0, [null, null]]];
+  const blocks = [[0, ['displaygrid', {}], 0, 0, [null, null]]];
   const bytes = new TextEncoder().encode(JSON.stringify(blocks));
 
-  const opened = await opener?.open({ name: 'palette.tb', bytes });
+  const opened = await opener?.open({ name: 'grid.tb', bytes });
 
   expect(opener?.extensions).toEqual(['.tb', '.html']);
   const lines = opened?.kind === 'project' ? opened.reportLines : undefined;
-  expect(lines).toEqual([findEnglish('skippedOne').replace('{names}', 'openpalette')]);
+  expect(lines).toEqual([findEnglish('skippedOne').replace('{names}', 'displaygrid')]);
 });
 
 test("a damaged file gives one of the plugin's own text keys, as the app looks them up", async () => {

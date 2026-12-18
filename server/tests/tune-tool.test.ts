@@ -30,11 +30,11 @@ test('a tune with a cut-time meter, accidentals, chords of marks and annotations
 });
 
 test('a found tune is replied as { abc, answer }, and a broken one as a problem to fix', () => {
-  expect(tuneTool.toReply(`A happy one.\n${TUNE}`)).toEqual({
+  expect(tuneTool.toReply(`A happy one.\n${TUNE}`, undefined)).toEqual({
     status: 200,
     body: { abc: TUNE, answer: 'A happy one.' },
   });
-  expect(tuneTool.toReply('no tune')).toHaveProperty('problem');
+  expect(tuneTool.toReply('no tune', undefined)).toHaveProperty('problem');
 });
 
 test('the chat goes to the model, the learner as the user and the AI as the model', () => {

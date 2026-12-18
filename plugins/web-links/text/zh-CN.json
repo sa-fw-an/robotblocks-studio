@@ -1,0 +1,47 @@
+{
+  "title": "网页链接",
+  "description": "通过链接打开其他项目，从打开本应用的页面取一个数，并把结果发回给它。",
+  "palettes": {
+    "links": "链接"
+  },
+  "return-to-url": {
+    "label": "返回到网址",
+    "slots": {
+      "value": "值"
+    },
+    "help": "把一个值发送给打开本应用的页面，发到其链接以 outurl 给出的地址。"
+  },
+  "link-input": {
+    "label": "链接输入",
+    "help": "给出打开本应用的页面提供的数，来自其链接以 inurl 给出的地址。"
+  },
+  "open-project": {
+    "label": "打开项目",
+    "slots": {
+      "address": "地址"
+    },
+    "help": "在新标签页中打开本应用的项目，例如 /?id=rain-song&run=true。"
+  },
+  "open-palette": {
+    "label": "打开积木区",
+    "slots": {
+      "palette": "积木区"
+    },
+    "help": "按名称在侧边栏打开一个积木区，例如 rhythm 或 flow。"
+  },
+  "errors": {
+    "noReturnAddress": "本应用不是由本网站上接收结果的链接（outurl）打开的。",
+    "noLinkInput": "本应用不是由提供数的链接（inurl）打开的。",
+    "otherSite": "只能打开本应用的页面。试试 /?id=rain-song 这样的地址。",
+    "unknownPalette": "这里没有叫 {name} 的积木区。试试 rhythm 或 flow 这样的名称。"
+  },
+  "problems": {
+    "inputUnread": "无法读取链接给出的数。项目将在没有它的情况下打开。",
+    "returnFailed": "无法发回结果。打开本应用的页面没有回应。",
+    "tabBlocked": "浏览器拦截了新标签页。按“打开”来打开项目。"
+  },
+  "done": {
+    "returned": "结果已发回。"
+  },
+  "open": "打开"
+}

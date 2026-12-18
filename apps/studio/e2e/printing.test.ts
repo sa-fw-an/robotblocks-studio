@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp } from './app-page';
+import { openFile } from './open-project-page';
 
 const TWO_COUNTERS = new URL('../tests/projects/two-counters.json', import.meta.url);
 

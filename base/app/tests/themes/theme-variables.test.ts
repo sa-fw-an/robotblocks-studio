@@ -27,12 +27,12 @@ test('Dark dims the stage a little; Light and High contrast show it as drawn', (
 test('a colour name the theme lists uses the theme table, not the plugin default', () => {
   const variables = themeVariables(
     THEMES.dark ?? lightTheme,
-    new Map([['logic.flow', '#D98A43']]),
+    new Map([['stage.backdrop', '#FFFFFF']]),
     'classic',
   );
 
-  expect(variables.get('--block-logic-flow-fill')).toBe('#5D4037');
-  expect(variables.get('--block-logic-flow-stroke')).toBe('#3E2723');
+  expect(variables.get('--block-stage-backdrop-fill')).toBe('#1C1F28');
+  expect(variables.get('--block-stage-backdrop-stroke')).toBe('#14161D');
 });
 
 test('a colour name the theme does not list gets colours from the plugin default', () => {

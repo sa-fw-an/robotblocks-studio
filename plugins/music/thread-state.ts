@@ -1,6 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction } from '@rbs/plugin-api';
-import type { SettingsReader } from './player';
+import type { SettingsReader, TuningSettings } from './player';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
 import type { DefinedMode, Meter, MusicThreadMemory, TemperamentChoice } from './memory';
@@ -23,7 +23,8 @@ import {
   TEMPERAMENT_SETTING,
   TEMPO_SETTING,
 } from './settings';
-import { EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf } from './temperaments';
+import { choiceByName } from './named-temperaments';
+import { CUSTOM_TEMPERAMENT, EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf } from './temperaments';
 
 /** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000. */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
@@ -56,15 +57,12 @@ export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Me
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
 /** The temperament a name and base pitch choose, with its ratios and the octave it repeats at. */
 export function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Temperament {
-  const custom = readCustomTemperament(settings);
-  const ratios = ratiosOf(choice.name, custom);
+  // A named custom temperament brings its own ratios, and plays as the custom one does.
+  const custom = choice.custom ?? readCustomTemperament(settings);
+  const name = choice.custom === undefined ? choice.name : CUSTOM_TEMPERAMENT;
+  const ratios = ratiosOf(name, custom);
   if (ratios === undefined) return EQUAL_TEMPERAMENT;
-  return {
-    name: choice.name,
-    ratios,
-    octaveRatio: octaveRatioOf(choice.name, custom),
-    base: choice.base,
-  };
+  return { name, ratios, octaveRatio: octaveRatioOf(name, custom), base: choice.base };
 }
 
 // A mode made in a temperament like `equal-19` counts the tonic in that temperament's steps too.
@@ -81,9 +79,10 @@ function scaleOf(key: Key, modes: Record<string, DefinedMode>): Scale {
 }
 
 /** The tuning from the settings alone, before any block changes the key, movable do or temperament. */
-export function defaultTuning(settings: SettingsReader): Tuning {
+export function defaultTuning(settings: TuningSettings): Tuning {
   const key = { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) };
-  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: EQUAL_TEMPERAMENT.base };
+  const name = settings.read(TEMPERAMENT_SETTING);
+  const temperament = choiceByName(settings.readProject(), name, EQUAL_TEMPERAMENT.base);
   return {
     key,
     scale: scaleOf(key, {}),
@@ -93,7 +92,7 @@ export function defaultTuning(settings: SettingsReader): Tuning {
   };
 }
 
-export function tuningOf(settings: SettingsReader, thread: MusicThreadMemory): Tuning {
+export function tuningOf(settings: TuningSettings, thread: MusicThreadMemory): Tuning {
   const tuning = defaultTuning(settings);
   const key = thread.key ?? tuning.key;
   return {

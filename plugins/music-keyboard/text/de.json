@@ -1,5 +1,59 @@
 {
+  "title": "Musiktastatur",
+  "description": "Spiel Noten auf Klaviertasten, auf der Computertastatur oder auf einem MIDI-Keyboard und nimm sie als Notenblöcke auf.",
   "music-keyboard": {
-    "label": "Musiktastatur"
+    "label": "Musiktastatur",
+    "help": "Klicke, um die Musiktastatur zu öffnen: Spiel Noten und nimm sie als Notenblöcke auf."
+  },
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "clear": "Leeren",
+  "makeBlocks": "Blöcke machen",
+  "octaveDown": "Oktave tiefer",
+  "octaveUp": "Oktave höher",
+  "tempo": "Tempo (Schläge pro Minute)",
+  "keys": "Klaviertasten",
+  "otherKeys": "Hertz- und Trommeltasten",
+  "hertzKey": "{hertz} Hz",
+  "recorded": "Aufgenommene Noten",
+  "rest": "Pause",
+  "noteLength": "Länge von Note {number}",
+  "split": "Teilen",
+  "splitNote": "Note {number} in zwei teilen",
+  "delete": "Löschen",
+  "deleteNote": "Note {number} löschen",
+  "hint": "Spiel die Tasten, um Noten aufzunehmen. Die Computertasten A bis ; und W bis P spielen sie auch.",
+  "midi": {
+    "ready": "MIDI verbinden",
+    "connected": "MIDI verbunden",
+    "unavailable": "Kein MIDI-Keyboard gefunden"
+  },
+  "steps": {
+    "makeNotes": "Notenblöcke machen"
+  },
+  "toolDescription": "Spiel Noten und behalte sie als Blöcke",
+  "more": "Mehr Aktionen",
+  "octave": "Oktave {octave}",
+  "playing": "Die aufgenommenen Noten spielen",
+  "oneNote": "1 Note aufgenommen",
+  "notes": "Aufgenommene Noten: {count}",
+  "made": "Die Notenblöcke sind gemacht. Rückgängig nimmt sie zurück.",
+  "metronome": "Metronom",
+  "countIn": "Aufnahme beginnt in {count}",
+  "add": "Hinzufügen",
+  "addNoteAfter": "Eine Kopie von Note {number} dahinter einfügen",
+  "addKey": {
+    "title": "Eine Taste hinzufügen",
+    "kind": "Art der Taste",
+    "kinds": {
+      "pitch": "Tonhöhe",
+      "hertz": "Hertz",
+      "drum": "Trommel"
+    },
+    "pitch": "Tonhöhe",
+    "octave": "Oktave",
+    "hertz": "Hertz",
+    "drum": "Trommel",
+    "add": "Die Taste hinzufügen"
   }
 }

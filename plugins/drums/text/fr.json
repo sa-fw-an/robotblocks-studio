@@ -1,17 +1,48 @@
 {
+  "title": "Tambours",
+  "description": "Des tambours et des effets sonores qui jouent en rythme avec les notes.",
   "palettes": {
     "drum": "Tambour"
   },
+  "templates": {
+    "set-drum": "définir le tambour",
+    "note-drum": "note avec tambour",
+    "map-pitch-to-drum": "associer la hauteur au tambour"
+  },
+  "errors": {
+    "unknownDrum": "Il n'y a pas de tambour, d'effet sonore ou de bruit appelé '{name}'."
+  },
+  "picker": {
+    "drums": "Tambours",
+    "bells": "Cloches",
+    "effects": "Effets sonores",
+    "animals": "Animaux",
+    "families": "Type de son",
+    "sounds": "Son"
+  },
   "sounds": {
+    "kick": "grosse caisse",
+    "heavy-kick": "grosse caisse lourde",
     "snare": "caisse claire",
+    "hard-snare": "caisse claire forte",
+    "soft-snare": "caisse claire douce",
+    "snare-roll": "roulement de caisse claire",
     "tom": "tom-tom",
+    "high-tom": "tom aigu",
+    "mid-tom": "tom médium",
+    "low-tom": "tom grave",
     "floor-tom": "tom de sol",
+    "bass-drum": "grosse caisse basse",
     "cup-drum": "tambour en coupe",
     "darbuka-drum": "darbouka",
     "taiko": "taiko",
     "hi-hat": "charleston",
+    "closed-hi-hat": "charleston fermé",
+    "open-hi-hat": "charleston ouvert",
+    "pedal-hi-hat": "charleston à pédale",
     "ride-bell": "cloche ride",
     "cow-bell": "cloche de vache",
+    "high-cow-bell": "cloche de vache aiguë",
     "triangle-bell": "triangle",
     "finger-cymbals": "cymbalettes",
     "chime": "carillon",
@@ -19,7 +50,7 @@
     "clang": "cliquetis",
     "crash": "crash",
     "bottle": "bouteille",
-    "clap": "claquement",
+    "clap": "claquement de mains",
     "slap": "claque",
     "splash": "éclaboussure",
     "bubbles": "bulles",
@@ -27,31 +58,35 @@
     "cat": "chat",
     "cricket": "grillon",
     "dog": "chien",
-    "duck": "cane"
+    "duck": "canard"
   },
   "play-drum": {
     "label": "tambour",
     "slots": {
       "drum": "tambour"
-    }
+    },
+    "help": "Joue un tambour. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4."
   },
   "set-drum": {
     "label": "définir le tambour",
     "slots": {
       "drum": "tambour"
-    }
+    },
+    "help": "Chaque hauteur à l'intérieur joue ce tambour à la place, avec le même rythme."
   },
   "play-effect": {
     "label": "effet sonore",
     "slots": {
       "effect": "effet"
-    }
+    },
+    "help": "Joue un effet sonore. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4."
   },
   "play-noise": {
     "label": "bruit",
     "slots": {
       "noise": "bruit"
     },
+    "help": "Joue un bruit blanc, rose ou brun. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4.",
     "options": {
       "white-noise": "bruit blanc",
       "pink-noise": "bruit rose",
@@ -59,10 +94,25 @@
     }
   },
   "set-drum-volume": {
-    "label": "régler le volume du tambour",
+    "label": "définir le volume du tambour",
     "slots": {
       "drum": "tambour",
       "volume": "volume"
-    }
+    },
+    "help": "À partir d'ici, ce tambour joue à ce volume : 0 est muet, 100 est le plus fort. Les autres tambours gardent le volume de la note."
+  },
+  "fixed-drum": {
+    "label": "tambour",
+    "slots": {
+      "value": "tambour"
+    },
+    "help": "Un tambour ou un son, comme grosse caisse."
+  },
+  "map-pitch-to-drum": {
+    "label": "associer la hauteur au tambour",
+    "slots": {
+      "drum": "tambour"
+    },
+    "help": "À partir d'ici, chaque hauteur à l'intérieur joue ce tambour à la place, où qu'elle arrive, jusqu'à la fin de la pile."
   }
 }

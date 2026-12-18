@@ -14,20 +14,27 @@ export function problemWords(api: PluginApi, problem: CodeProblem): string {
   return words;
 }
 
-/** The words for the code's first problem, as Make blocks would show them, or undefined when it reads cleanly. */
-export function findCodeProblem(api: PluginApi, text: string): string | undefined {
-  const read = readCode(text, codeShapesOf(api.blocks));
-  return 'problem' in read ? problemWords(api, read.problem) : undefined;
+/** A problem in the code, said in words, and the line it is on, counted from 1. */
+export type LineProblem = { words: string; line: number };
+
+function lineProblem(api: PluginApi, problem: CodeProblem): LineProblem {
+  return { words: problemWords(api, problem), line: problem.line };
 }
 
-/** Reads the code and swaps the project's stacks for its blocks in one undoable step. A problem changes nothing and gives its words. */
+/** The code's first problem, as Make blocks would show it, or undefined when it reads cleanly. */
+export function findCodeProblem(api: PluginApi, text: string): LineProblem | undefined {
+  const read = readCode(text, codeShapesOf(api.blocks));
+  return 'problem' in read ? lineProblem(api, read.problem) : undefined;
+}
+
+/** Reads the code and swaps the project's stacks for its blocks in one undoable step. A problem changes nothing and is given back. */
 export function makeBlocksFromCode(
   api: PluginApi,
   text: string,
   writtenTops: readonly BlockId[],
-): string | undefined {
+): LineProblem | undefined {
   const read = readCode(text, codeShapesOf(api.blocks));
-  if ('problem' in read) return problemWords(api, read.problem);
+  if ('problem' in read) return lineProblem(api, read.problem);
   const project = api.program.read();
   api.program.apply(replaceStacksStep(project, read.stacks, writtenTops, 'code.steps.makeBlocks'));
   api.announce('madeBlocks');

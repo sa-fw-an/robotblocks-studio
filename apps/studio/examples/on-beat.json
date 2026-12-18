@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
     { "name": "drums", "version": 1 }
@@ -18,12 +18,12 @@
   "assets": [],
   "stacks": [
     { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b8", "x": 298, "y": 40 },
-    { "top": "b29", "x": 298, "y": 468 },
+    { "top": "b8", "x": 298, "y": 463 },
+    { "top": "b29", "x": 298, "y": 891 },
     { "top": "b41", "x": 40, "y": 736 },
     { "top": "b53", "x": 40, "y": 1004 },
-    { "top": "b67", "x": 276, "y": 736 },
-    { "top": "b106", "x": 276, "y": 1004 }
+    { "top": "b67", "x": 276, "y": 1159 },
+    { "top": "b106", "x": 276, "y": 1427 }
   ],
   "blocks": {
     "b1": { "name": "turtle.pen-up", "next": "b2" },

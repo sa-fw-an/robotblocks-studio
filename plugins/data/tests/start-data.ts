@@ -29,9 +29,18 @@ function projectWith(files: AddedFiles): Project {
 }
 
 /** Starts data with only its needs. `isRendering` says whether a headless render is running; every added file is in a file slot. */
-export async function startData(isRendering = false, files: AddedFiles = []) {
+export async function startData(
+  isRendering = false,
+  files: AddedFiles = [],
+  serverAddress: string | null = null,
+) {
   const base = makeBaseStandIns();
-  base.engine = { ...base.engine, isRendering: () => isRendering };
+  base.engine = {
+    ...base.engine,
+    isRendering: () => isRendering,
+    holdRunUntil: (ready) => ready.then(() => undefined),
+  };
+  base.server = { ...base.server, address: () => serverAddress };
   base.program = {
     read: () => projectWith(files),
     apply: () => undefined,

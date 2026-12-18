@@ -5,6 +5,5 @@
   "damaged": "That Music Blocks project is damaged: its blocks can't be read.",
   "skippedOne": "This Music Blocks project uses 1 block this app doesn't have. It shows as a grey block, and its stack stops when it gets there: {names}.",
   "skippedMany": "This Music Blocks project uses {count} blocks this app doesn't have. They show as grey blocks, and a stack stops when it gets to one: {names}.",
-  "leftOut": "Left out: {names}. These Music Blocks blocks save a file while the project plays; here, save the drawing or the music from Export.",
   "unknownDrums": "Music Blocks played its kick drum for drum names it didn't know, so these play the kick drum here too: {names}."
 }

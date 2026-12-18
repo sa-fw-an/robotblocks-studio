@@ -17,6 +17,21 @@
   "faster": "Más rápido",
   "tap": "Marcar",
   "tapAgain": "Marca otra vez",
+  "toolLine": "Pon y siente el pulso",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Pulsa Tocar para oír el pulso, o márcalo tú.",
+    "playing": "Sonando. Cambia un tempo y lo oirás al momento.",
+    "made": "Bloques poner tempo creados. Deshacer los quita."
+  },
+  "names": {
+    "largo": "Largo: muy lento",
+    "adagio": "Adagio: lento",
+    "andante": "Andante: a paso de caminar",
+    "moderato": "Moderato: medio",
+    "allegro": "Allegro: rápido",
+    "presto": "Presto: muy rápido"
+  },
   "steps": {
     "makeTempo": "Crear bloques de tempo"
   }

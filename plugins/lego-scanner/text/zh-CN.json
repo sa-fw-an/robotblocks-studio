@@ -1,1 +1,46 @@
-{}
+{
+  "title": "乐高扫描器",
+  "description": "把彩色积木块的照片变成音符，听一听，再把它们保存为一个动作。",
+  "lego-scanner": {
+    "label": "乐高扫描器",
+    "help": "点击打开“乐高扫描器”。拍一张或选一张纯色背景上彩色积木块的照片：每块积木块变成一个音符。"
+  },
+  "choosePicture": "选择图片",
+  "columns": "列",
+  "play": "播放",
+  "stop": "停止",
+  "save": "保存为动作",
+  "picture": "扫描的图片",
+  "grid": "音符",
+  "cell": "{pitch}，第 {column} 列，{state}",
+  "on": "开",
+  "off": "关",
+  "noteOn": "音符开",
+  "noteOff": "音符关",
+  "noPicture": "选一张图片，或者拍一张纯色背景上积木块的照片。你也可以点网格，自己动手添加音符。",
+  "scanned": "图片已扫描：每块积木块是一个音符。点一个格子来修改它。",
+  "notAPicture": "这个文件不是这个浏览器能读的图片。",
+  "cameraRefused": "没有照片：没有允许使用摄像头，或者没有摄像头。",
+  "saved": "已做好乐高扫描器动作。撤销就能还原。",
+  "actionName": "积木块",
+  "steps": {
+    "save": "把扫描的音符保存为动作"
+  },
+  "toolLine": "把积木块照片读成音符",
+  "more": "更多操作",
+  "clear": "清除",
+  "pickBackground": "选择背景",
+  "backgroundPicked": "已选好背景。图片会用这个颜色当背景重新扫描。",
+  "liveCamera": "实时摄像头",
+  "capture": "拍下",
+  "livePicture": "摄像头的实时画面",
+  "asking": "正在请求使用摄像头…",
+  "live": "摄像头正在实时拍摄：网格每秒读取两次。按“拍下”保留这张画面。",
+  "captured": "画面已拍下。点击格子可以修改。",
+  "zoom": "缩放",
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "zoomShown": "{zoom}%",
+  "downloadPng": "保存为 .png 文件",
+  "downloaded": "网格已保存为 PNG 图片。"
+}

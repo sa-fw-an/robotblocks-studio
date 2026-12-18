@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Leitor de partitura",
+  "description": "Lê as notas que um projeto toca como partitura, para as exportações LilyPond, ABC e MusicXML.",
+  "roundedPitch": "{hz} Hz está escrito como {pitch}, a {cents} cents de distância.",
+  "roundedPitches": "Algumas alturas ficam entre duas teclas, então são escritas na tecla mais próxima. O começo do arquivo lista essas alturas, com quantos cents cada uma está fora.",
+  "nothingToSave": "Este projeto ainda não toca nenhum som, então não tem nada para salvar. Coloque uma nota ou uma bateria e exporte de novo.",
+  "nothingPlayedYet": "Nenhuma nota tocou ainda nesta execução, então não há nada para salvar.",
+  "record-notation": {
+    "label": "gravar notação",
+    "help": "Começa a gravar as notas que esta sequência toca daqui em diante, para os blocos de salvar. Quando uma sequência grava, esses blocos escrevem só as notas gravadas."
+  }
+}

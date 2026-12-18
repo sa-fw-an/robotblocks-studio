@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { makeKeyService } from '../key-service';
 import { semitoneOf } from '../pitch-hertz';
+import { settingsOfApi } from '../player';
 import { defaultTuning } from '../thread-state';
 import { makeFakeApi } from './fake-api';
 
@@ -127,7 +128,7 @@ test('a pitch for a tool plays the same semitone with movable do on', () => {
 
   const pitch = makeKeyService(api).spellInProjectKey(B4 - 1);
 
-  expect(semitoneOf(pitch, defaultTuning(api.settings))).toBe(B4 - 1);
+  expect(semitoneOf(pitch, defaultTuning(settingsOfApi(api)))).toBe(B4 - 1);
 });
 
 test('a pitch for a tool in D minor spells the leading note C sharp', () => {

@@ -1,33 +1,47 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { middleOf, openApp } from './app-page';
-import type { Point } from './app-page';
+import { openAppAtPicker, presetPicker } from './app-page';
+import { bottomBar, showView } from './phone-page';
+import { middleOf } from './pointer-page';
+import { railToolsButton } from './tool-page';
+import type { Point } from './pointer-page';
 
 /** A tablet held sideways: big enough that tool windows float instead of filling the screen. */
 export const TABLET = { width: 1024, height: 768 };
 
-/** Opens the app and picks a preset in the welcome with a finger, then closes the tour. */
+/** Opens the app as a first visit and answers the picker with a finger: a card and Start, then closes the tour; or Skip. */
 export async function openAppByTouch(page: Page, preset: string): Promise<void> {
-  await openApp(page);
-  const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
-  await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).tap();
-  await expect(welcome).toHaveCount(0);
-  if (preset === 'Skip') return;
+  await openAppAtPicker(page);
+  const picker = presetPicker(page);
+  if (preset === 'Skip') {
+    await picker.getByRole('button', { name: 'Skip' }).tap();
+    await expect(picker).toHaveCount(0);
+    return;
+  }
+  await picker.getByRole('radio', { name: preset, exact: true }).tap();
+  await picker.getByRole('button', { name: 'Start' }).tap();
+  await expect(picker).toHaveCount(0);
   const tour = page.getByRole('dialog', { name: 'Welcome tour' });
   await tour.getByRole('button', { name: 'Close the tour' }).tap();
   await expect(tour).toHaveCount(0);
 }
 
-/** Opens Settings and taps one of its project actions, like "Tools…". */
-export async function tapProjectAction(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'Settings', exact: true }).tap();
-  await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).tap();
+// The tools list with a finger: on a phone in the bottom bar's Tools tab, elsewhere in the side panel, which the
+// rail's Tools button shows. Pressing that button again would hide the list, so it is tapped only when hidden.
+async function tapOpenToolsList(page: Page): Promise<Locator> {
+  if ((await bottomBar(page).count()) > 0) {
+    await showView(page, 'Tools');
+    return page.getByRole('complementary', { name: 'Tools', exact: true });
+  }
+  const toolsButton = railToolsButton(page);
+  if ((await toolsButton.getAttribute('aria-pressed')) !== 'true') await toolsButton.tap();
+  return page.getByRole('region', { name: 'Side panel' });
 }
 
-/** Opens a tool from Settings › Tools… with a finger. */
+/** Opens a tool from the tools list with a finger. A row's name is its title, then its one line. */
 export async function openToolByTouch(page: Page, title: string): Promise<Locator> {
-  await tapProjectAction(page, 'Tools…');
-  await page.getByRole('dialog', { name: 'Tools' }).getByRole('button', { name: title }).tap();
+  const list = await tapOpenToolsList(page);
+  await list.getByRole('button', { name: new RegExp(`^${title}\\b`) }).tap();
   const tool = page.getByRole('dialog', { name: title });
   await expect(tool).toBeVisible();
   return tool;

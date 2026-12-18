@@ -1,0 +1,85 @@
+/* The Pitch-Drum Matrix. Colours come only from the theme's CSS variables. */
+
+/* The grid fills the work, so a bigger window gives bigger cells; it scrolls only when it can't shrink. */
+.pitch-drum-matrix-body {
+  overflow: auto;
+}
+
+.pitch-drum-matrix-grid {
+  width: 100%;
+  height: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.rbs-tool-body .pitch-drum-matrix-grid :is(th, td) {
+  padding: 0;
+  border: 0;
+}
+
+.rbs-tool-body .pitch-drum-matrix-grid thead th {
+  padding-block-end: 0.125rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+  text-align: center;
+  vertical-align: bottom;
+}
+
+/* The first column names the pitches; the drums share the rest. */
+.pitch-drum-matrix-grid th:first-child {
+  width: 4.5rem;
+}
+
+/* Each pitch's name sits on a soft wash of the pitch blocks' colour. */
+.rbs-tool-body .pitch-drum-matrix-grid tbody th {
+  padding-inline: 0.5rem;
+  border-radius: var(--rbs-radius-badge);
+  background: color-mix(
+    in srgb,
+    var(--block-music-pitch-fill, var(--ui-accent)) 40%,
+    var(--ui-panel)
+  );
+  color: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
+  white-space: nowrap;
+}
+
+.rbs-tool-body .pitch-drum-matrix-grid button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: var(--rbs-touch);
+  min-height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-panel);
+}
+
+/* A pitch's drum takes the drum blocks' colour, so it reads like the block it writes. */
+.rbs-tool-body .pitch-drum-matrix-grid button[aria-pressed='true'] {
+  border-color: var(--block-drums-drum-stroke, var(--ui-accent));
+  background: var(--block-drums-drum-fill, var(--ui-accent));
+}
+
+/* The row playing now is ringed, its name and its drum, so the eye can follow Play. */
+.rbs-tool-body .pitch-drum-matrix-grid tr[data-playing] :is(th, button[aria-pressed='true']) {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .rbs-tool-body .pitch-drum-matrix-grid button[aria-pressed='false']:hover {
+    background: var(--rbs-surface-hover);
+    border-color: var(--rbs-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-body .pitch-drum-matrix-grid button {
+    transition-property: border-color, background-color;
+    transition-duration: var(--rbs-motion-fast);
+  }
+}

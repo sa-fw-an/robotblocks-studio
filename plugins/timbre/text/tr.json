@@ -1,48 +1,130 @@
 {
+  "title": "Tını",
+  "description": "Bir synth, bir zarf ve filtrelerden kendi enstrümanını tasarla, sonra onu enstrümanı ayarla ile çal.",
   "timbre": {
     "label": "tını",
     "slots": {
       "name": "ad"
-    }
+    },
+    "help": "Tını aracını açmak için tıkla. İçindeki bloklar, enstrümanı ayarla için bu adla bir enstrüman yapar."
   },
   "oscillator": {
+    "label": "osilatör",
     "slots": {
-      "type": "tip",
-      "partials": "partialler"
+      "type": "tür",
+      "partials": "kısmi sesler"
+    },
+    "help": "Bir tını bloğunun içinde: enstrüman, bu dalganın ve ilk partiallerinin basit bir synth'idir.",
+    "options": {
+      "sine": "sinüs",
+      "square": "kare",
+      "triangle": "üçgen",
+      "sawtooth": "testere dişi"
     }
   },
   "am-synth": {
-    "label": "am synth",
+    "label": "AM synth",
     "slots": {
       "harmonicity": "armoniklik"
-    }
+    },
+    "help": "Bir tını bloğunun içinde: enstrüman bir genlik modülatörüdür; bir dalga başka bir dalganın ses yüksekliğini değiştirir."
   },
   "fm-synth": {
-    "label": "fm synth",
+    "label": "FM synth",
     "slots": {
       "modulation": "modülasyon indeksi"
-    }
+    },
+    "help": "Bir tını bloğunun içinde: enstrüman bir frekans modülatörüdür; bir dalga başka bir dalganın perdesini değiştirir."
   },
   "duo-synth": {
     "label": "duo synth",
     "slots": {
-      "rate": "vibrato oranı",
+      "rate": "vibrato hızı",
       "intensity": "vibrato yoğunluğu"
-    }
+    },
+    "help": "Bir tını bloğunun içinde: enstrüman, bu vibratoyla birlikte çalan iki sestir."
   },
   "envelope": {
+    "label": "zarf",
     "slots": {
       "attack": "atak",
-      "decay": "çürüme",
+      "decay": "sönme",
       "sustain": "sustain",
       "release": "release"
-    }
+    },
+    "help": "Bir tını bloğunun içinde: her notanın nasıl yükseldiği, sürdürme seviyesine nasıl indiği ve nasıl söndüğü, 0 ile 100 arasında."
   },
   "filter": {
+    "label": "filtre",
     "slots": {
-      "type": "tip",
-      "rolloff": "rollloff",
+      "type": "tür",
+      "rolloff": "rolloff",
       "frequency": "frekans"
+    },
+    "help": "Bir tını bloğunun içinde: her nota, sesinin bir kısmını alan bu filtreden geçerek çalar.",
+    "options": {
+      "highpass": "yüksek geçiren",
+      "lowpass": "alçak geçiren",
+      "bandpass": "bant geçiren",
+      "highshelf": "yüksek raf",
+      "lowshelf": "alçak raf",
+      "notch": "çentik",
+      "allpass": "tüm geçiren",
+      "peaking": "tepe"
     }
+  },
+  "partial": {
+    "label": "partial",
+    "slots": {
+      "weight": "ağırlık"
+    },
+    "help": "Bir tını bloğunun içinde: bir sonraki armoniğin ne kadar yüksek sesli olduğu, 0 ile 1 arasında. İlk partial notanın kendisidir."
+  },
+  "tool": {
+    "title": "Tını",
+    "line": "Kendi enstrüman sesini biçimlendir",
+    "useIt": "Onu enstrümanı ayarla {name} ile çal.",
+    "play": "Çal",
+    "synth": "Synth",
+    "kinds": {
+      "oscillator": "Osilatör",
+      "am": "AM synth",
+      "fm": "FM synth",
+      "duo": "Duo synth"
+    },
+    "envelope": "Zarf",
+    "effects": "Efektler",
+    "pickEffect": "Tınıya eklemek için bir efekt seç.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Koro",
+      "phaser": "Phaser",
+      "distortion": "Bozulma"
+    },
+    "effectSettings": {
+      "rate": "hız",
+      "depth": "derinlik",
+      "intensity": "yoğunluk",
+      "delay": "gecikme (ms)",
+      "octaves": "oktav",
+      "base": "temel frekans",
+      "amount": "bozulma miktarı"
+    },
+    "filters": "Filtreler",
+    "addFilter": "Filtre ekle",
+    "partials": "Partialler",
+    "addPartial": "Partial ekle",
+    "remove": "Kaldır",
+    "noTimbre": "Bu projede henüz tını bloğu yok.",
+    "addTimbre": "Tını bloğu ekle",
+    "made": "Tını bloğu yapıldı. Geri Al onu kaldırır."
+  },
+  "edits": {
+    "addTimbre": "Tını bloğu ekle",
+    "change": "Tınıyı değiştir",
+    "chooseSynth": "Tınının synth'ini seç",
+    "add": "Tınıya ekle",
+    "remove": "Tınıdan kaldır"
   }
 }

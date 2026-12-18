@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Lettore di spartiti",
+  "description": "Legge come spartito le note che suona un progetto, per le esportazioni LilyPond, ABC e MusicXML.",
+  "roundedPitch": "{hz} Hz è scritto come {pitch}, a {cents} cent di distanza.",
+  "roundedPitches": "Alcune altezze cadono tra due tasti, quindi sono scritte sul tasto più vicino. L'inizio del file le elenca, con quanti cent è spostata ognuna.",
+  "nothingToSave": "Questo progetto non suona ancora nessun suono, quindi non c'è niente da salvare. Aggiungi una nota o un tamburo, poi esporta di nuovo.",
+  "nothingPlayedYet": "In questa esecuzione non ha ancora suonato nessuna nota, quindi non c'è niente da salvare.",
+  "record-notation": {
+    "label": "registra la notazione",
+    "help": "Inizia a registrare le note che questa pila suona da qui in poi, per i blocchi di salvataggio. Quando una pila registra, questi blocchi scrivono solo le note registrate."
+  }
+}

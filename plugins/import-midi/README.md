@@ -1,14 +1,14 @@
 # import-midi plugin
 
-Lets Import Music (the `import-song` plugin's tool) read Standard MIDI Files, `.mid` and `.midi`.
+Lets Import music (the `import-song` plugin's tool) read Standard MIDI Files, `.mid` and `.midi`.
 In its `start` it adds a reader with the `import-song` service's `addReader`, which adds a file
 opener too, so the app's Open a file… and a file dropped on the window open MIDI files in
-Import Music. The window, the parts table and the writing of blocks are all `import-song`'s, the
+Import music. The window, the parts table and the writing of blocks are all `import-song`'s, the
 same for every file type.
 
 ## Blocks
 
-None. Import Music's tool block is `import-song`'s.
+None. Import music's tool block is `import-song`'s.
 
 ## How the file is read
 

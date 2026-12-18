@@ -1,1 +1,54 @@
-{}
+{
+  "title": "Tonhöhen-Trommel-Matrix",
+  "description": "Wähle die Trommel, die jede Tonhöhe spielt, hör sie dir an und behalte sie als Blöcke.",
+  "templates": {
+    "pitch-drum-matrix": "Tonhöhen-Trommel-Matrix"
+  },
+  "pitch-drum-matrix": {
+    "label": "Tonhöhen-Trommel-Matrix",
+    "help": "Klicke, um die Tonhöhen-Trommel-Matrix zu öffnen. Die Tonhöhen-Blöcke darin sind ihre Zeilen und die Trommel-Blöcke ihre Spalten."
+  },
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "makeBlocks": "Blöcke machen",
+  "clear": "Leeren",
+  "pitch": "Tonhöhe",
+  "steps": {
+    "makeDrums": "Tonhöhen-Trommel-Blöcke machen"
+  },
+  "drums": {
+    "kick": "Bassdrum",
+    "snare": "Snare",
+    "tom": "Tom-Tom",
+    "floor-tom": "Standtom",
+    "bass-drum": "große Trommel",
+    "cup-drum": "Bechertrommel",
+    "darbuka-drum": "Darbuka",
+    "taiko": "Taiko",
+    "hi-hat": "Hi-Hat",
+    "ride-bell": "Ride-Becken",
+    "cow-bell": "Kuhglocke",
+    "triangle-bell": "Triangel",
+    "finger-cymbals": "Zimbel",
+    "chime": "Glockenspiel",
+    "gong": "Gong",
+    "clang": "Klang",
+    "crash": "Krachen",
+    "bottle": "Flasche",
+    "clap": "Klatschen",
+    "slap": "Schlag",
+    "splash": "Spritzen",
+    "bubbles": "Blasen",
+    "raindrop": "Regentropfen",
+    "cat": "Katze",
+    "cricket": "Grille",
+    "dog": "Hund",
+    "duck": "Ente"
+  },
+  "toolDescription": "Misch Noten und Trommeln in einem Raster",
+  "more": "Mehr Aktionen",
+  "emptyStatus": "Drück auf ein Feld, um einer Tonhöhe eine Trommel zu geben",
+  "pairStatus": "{pitch} spielt {drum}",
+  "playingStatus": "Spielt {pitch}",
+  "made": "Die Tonhöhen-Trommel-Blöcke sind gemacht. Rückgängig nimmt sie zurück."
+}

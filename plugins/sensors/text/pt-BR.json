@@ -1,6 +1,110 @@
 {
   "title": "Sensores",
+  "description": "Blocos que reagem ao teclado, ao mouse e a cliques nas tartarugas, e que pedem respostas digitadas.",
   "palettes": {
     "sensors": "Sensores"
+  },
+  "ask-box": {
+    "label": "Pergunta",
+    "question": "Digite uma resposta",
+    "ok": "OK",
+    "cancel": "Cancelar"
+  },
+  "when-key-pressed": {
+    "label": "quando tecla pressionada",
+    "slots": {
+      "key": "tecla"
+    },
+    "help": "Executa a sua sequência cada vez que uma tecla é pressionada enquanto o programa roda. Digite uma tecla, como a ou ArrowUp, ou deixe vazio para qualquer tecla."
+  },
+  "when-clicked": {
+    "label": "quando clicar no palco",
+    "help": "Executa a sua sequência cada vez que alguém clica no palco enquanto o programa roda."
+  },
+  "when-turtle-clicked": {
+    "label": "quando clicar na tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Executa a sua sequência quando alguém clica em uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga."
+  },
+  "when-cursor-over": {
+    "label": "quando cursor sobre tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Executa a sua sequência quando o mouse entra em cima de uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga."
+  },
+  "when-cursor-out": {
+    "label": "quando cursor sai da tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Executa a sua sequência quando o mouse sai de cima de uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga."
+  },
+  "when-cursor-down": {
+    "label": "quando botão pressionado na tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Executa a sua sequência quando o botão do mouse é pressionado em uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga."
+  },
+  "when-cursor-up": {
+    "label": "quando botão solto na tartaruga",
+    "slots": {
+      "turtle": "tartaruga"
+    },
+    "help": "Executa a sua sequência quando o botão do mouse é solto em uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga."
+  },
+  "key": {
+    "label": "tecla",
+    "help": "A última tecla pressionada, como a ou ArrowLeft. Fica vazio até alguém apertar uma tecla."
+  },
+  "key-code": {
+    "label": "código da tecla",
+    "help": "O número da última tecla pressionada, como 65 para A ou 37 para a seta para a esquerda. Ler o número gasta ele, então fica 0 até a próxima tecla."
+  },
+  "mouse-x": {
+    "label": "cursor x",
+    "help": "Onde o mouse está de um lado ao outro do palco. 0 quando está fora do palco."
+  },
+  "mouse-y": {
+    "label": "cursor y",
+    "help": "Onde o mouse está de cima a baixo do palco. 0 quando está fora do palco."
+  },
+  "mouse-down": {
+    "label": "botão do mouse",
+    "help": "Sim enquanto o botão do mouse está pressionado no palco."
+  },
+  "time": {
+    "label": "tempo decorrido",
+    "help": "Há quantos segundos esta tartaruga está rodando."
+  },
+  "pixel-color": {
+    "label": "cor do pixel",
+    "help": "A cor do palco embaixo da tartaruga, como um matiz de 0 a 100."
+  },
+  "pixel-red": {
+    "label": "vermelho do pixel",
+    "help": "A parte vermelha da cor do palco embaixo da tartaruga, de 0 a 100."
+  },
+  "pixel-green": {
+    "label": "verde do pixel",
+    "help": "A parte verde da cor do palco embaixo da tartaruga, de 0 a 100."
+  },
+  "pixel-blue": {
+    "label": "azul do pixel",
+    "help": "A parte azul da cor do palco embaixo da tartaruga, de 0 a 100."
+  },
+  "ask": {
+    "label": "perguntar",
+    "slots": {
+      "question": "pergunta"
+    },
+    "help": "Mostra uma pergunta em uma janela e espera até alguém responder. Depois, o bloco resposta dá o que foi digitado."
+  },
+  "answer": {
+    "label": "resposta",
+    "help": "A última resposta digitada para um bloco perguntar nesta tartaruga: um número se der para ler como número, se não, texto. 0 antes de qualquer resposta."
   }
 }

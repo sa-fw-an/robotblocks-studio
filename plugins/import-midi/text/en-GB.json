@@ -1,0 +1,8 @@
+{
+  "title": "MIDI Files",
+  "description": "Lets Import music read MIDI files (.mid and .midi).",
+  "notMidi": "That file is not a MIDI file.",
+  "broken": "That MIDI file is broken or cut short, so it can't be read.",
+  "smpteTime": "That MIDI file counts time in film frames, not in beats, so it can't be read as music.",
+  "severalSongs": "That MIDI file holds several songs, one after another, which can't be imported."
+}

@@ -61,7 +61,7 @@
   top: 0;
   overflow: visible;
   /* A soft, close shadow lifts each block a little off the workspace. */
-  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ui-text) 22%, transparent));
+  filter: drop-shadow(0 1px 1.5px var(--rbs-block-shadow));
 }
 
 /* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp. */
@@ -203,14 +203,16 @@
   pointer-events: none;
 }
 
+/* A failed block's outline is thicker; its error colour is set on the path (block-view.tsx). */
 .rbs-block.is-failed .rbs-outline path {
-  stroke: var(--ui-error);
   stroke-width: 3px;
 }
 
 .rbs-failure {
   position: absolute;
   top: -8px;
+  /* The bubble sits outside its block's narrow box, so it sizes to its words, not to that box. */
+  width: max-content;
   max-width: 240px;
   padding: 6px 10px;
   border: 2px solid var(--ui-error);
@@ -221,7 +223,8 @@
   pointer-events: auto;
 }
 
-.rbs-warning-badge {
+/* `.rbs-block` in front wins over the window's rule that buttons inherit their colour. */
+.rbs-block .rbs-warning-badge {
   position: absolute;
   left: -10px;
   top: -10px;

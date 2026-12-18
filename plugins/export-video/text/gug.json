@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Video ñeguenohẽ",
+  "description": "Oñongatu peteĩ video ñehechaukaha rehegua archivo MP4 ramo, pu reheve, Embopu ohechaukaháicha, ojejapóva pya’eve opúgui.",
+  "label": "Ñehechaukaha video, bloque-kuéragui ojejapóva (MP4)",
+  "cannotEncode": "Ko navegador ndaikatúi ojapo video.",
+  "record": {
+    "label": "Egraba peteĩ video ko’ag̃aite",
+    "stop": "Ejoko grabación",
+    "recording": "Ojegrabahína",
+    "started": "Grabación oñepyrũma. Ejopy Joko emohu’ã hag̃ua.",
+    "saved": "Grabación ojejokóma. Archivo oñeñongatúma.",
+    "empty": "Grabación nandi, upévare ndojeñongatúi mba’eveichagua archivo.",
+    "failed": "Grabación noñepyrũi.",
+    "fileName": "Grabación"
+  },
+  "settings": {
+    "recordWhat": {
+      "label": "Egraba peteĩ video",
+      "window": "Ovetã tuichakue, pu reheve",
+      "stage": "Ñehechaukaha añoite, pu’ndive"
+    }
+  }
+}

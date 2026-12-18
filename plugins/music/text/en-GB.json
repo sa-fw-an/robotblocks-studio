@@ -1,0 +1,1123 @@
+{
+  "title": "Music",
+  "description": "Notes, rests, pitch, tempo, metre, key, instrument and volume.",
+  "staffs": "Staves",
+  "palettes": {
+    "rhythm": "Rhythm",
+    "meter": "Metre",
+    "pitch": "Pitch",
+    "intervals": "Intervals",
+    "tone": "Tone",
+    "ornament": "Ornament",
+    "volume": "Volume"
+  },
+  "templates": {
+    "ppp": "ppp",
+    "pp": "pp",
+    "p": "p",
+    "mp": "mp",
+    "mf": "mf",
+    "f": "f",
+    "ff": "ff",
+    "fff": "fff",
+    "note": "note",
+    "rest": "rest",
+    "note-g4": "note with G4",
+    "note-hertz": "note with 392 hertz",
+    "note-pitch-number": "note with pitch number 7",
+    "note-step": "note one step up",
+    "note-nth-modal-pitch": "note with nth modal pitch",
+    "note-scale-degree": "note with scale degree 5",
+    "note-seconds": "note in seconds",
+    "whole-note": "semibreve",
+    "half-note": "minim",
+    "quarter-note": "crotchet",
+    "eighth-note": "quaver",
+    "sixteenth-note": "1/16 note",
+    "thirty-second-note": "1/32 note",
+    "sixty-fourth-note": "1/64 note",
+    "tuplet": "tuplet",
+    "quintuplet": "quintuplet",
+    "septuplet": "septuplet",
+    "pitch-g4": "pitch G4",
+    "accidental": "accidental",
+    "flat": "flat",
+    "sharp": "sharp",
+    "pitch-as": "pitch converter",
+    "midi": "MIDI",
+    "octave": "octave",
+    "unison": "unison",
+    "second": "second",
+    "third": "third",
+    "fourth": "fourth",
+    "fifth": "fifth",
+    "sixth": "sixth",
+    "seventh": "seventh",
+    "down-third": "down third",
+    "down-sixth": "down sixth",
+    "define-mode": "define mode"
+  },
+  "errors": {
+    "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
+    "noteValueNotPositive": "A note length must be more than 0.",
+    "swingTooLong": "Swing's amount must be less than the note value it swings, or the second note of each pair has no length left.",
+    "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
+    "notInstrument": "'{value}' isn't an instrument.",
+    "noAction": "There's no action called '{name}'.",
+    "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
+    "notChoice": "'{value}' isn't one of this block's choices.",
+    "needsStage": "This block needs the Stage plugin. Turn it on in Settings."
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo",
+      "help": "Crotchets per minute that the music plays at, until a block sets another tempo."
+    },
+    "meter": {
+      "label": "Metre",
+      "help": "How many beats make a bar, and which note gets one beat.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
+    },
+    "key": {
+      "label": "Key",
+      "help": "The key songs start in.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭"
+    },
+    "mode": {
+      "label": "Mode",
+      "help": "The scale songs start in.",
+      "major": "Major",
+      "minor": "Minor",
+      "dorian": "Dorian",
+      "phrygian": "Phrygian",
+      "lydian": "Lydian",
+      "mixolydian": "Mixolydian",
+      "locrian": "Locrian",
+      "ionian": "Ionian",
+      "aeolian": "Aeolian",
+      "harmonic-major": "Harmonic major",
+      "natural-minor": "Natural minor",
+      "harmonic-minor": "Harmonic minor",
+      "melodic-minor": "Melodic minor",
+      "jazz-minor": "Jazz minor",
+      "arabic": "Arabic",
+      "byzantine": "Byzantine",
+      "enigmatic": "Enigmatic",
+      "ethiopian": "Ethiopian",
+      "geez": "Geez",
+      "hindu": "Hindu",
+      "hungarian": "Hungarian",
+      "maqam": "Maqam",
+      "romanian-minor": "Romanian minor",
+      "spanish-gypsy": "Spanish gypsy",
+      "octatonic": "Octatonic",
+      "spanish": "Spanish",
+      "bebop": "Bebop",
+      "diminished": "Diminished",
+      "algerian": "Algerian",
+      "chromatic": "Chromatic",
+      "minor-blues": "Minor blues",
+      "major-blues": "Major blues",
+      "whole-tone": "Whole tone",
+      "augmented": "Augmented",
+      "prometheus": "Prometheus",
+      "minor-pentatonic": "Minor pentatonic",
+      "major-pentatonic": "Major pentatonic",
+      "alt-pentatonic": "Alt pentatonic",
+      "chinese": "Chinese",
+      "egyptian": "Egyptian",
+      "hirajoshi": "Hirajoshi",
+      "in": "In",
+      "minyo": "Minyo",
+      "fibonacci": "Fibonacci",
+      "custom": "Custom"
+    },
+    "instrument": {
+      "label": "Instrument",
+      "help": "The instrument notes play with, until a block picks another."
+    },
+    "pitch-names": {
+      "label": "Pitch names",
+      "help": "Show pitches as solfège (do, re, mi), letters (C, D, E) or East Indian names (sa, re, ga).",
+      "solfege": "Solfège",
+      "letters": "Letters",
+      "east-indian": "East Indian (sa, re, ga)"
+    },
+    "a4": {
+      "label": "A4 tuning",
+      "help": "How many hertz the A above middle C is."
+    },
+    "movable-do": {
+      "label": "Movable do",
+      "help": "When on, do is the first note of the key. When off, do is always C."
+    },
+    "temperament": {
+      "label": "Temperament",
+      "help": "How pitches are tuned: equal temperament, or another tuning system.",
+      "equal": "Equal (12 steps)",
+      "just": "Just intonation",
+      "pythagorean": "Pythagorean",
+      "meantone": "Meantone (quarter-comma, 12 steps)",
+      "equal-5": "Equal (5 steps)",
+      "equal-7": "Equal (7 steps)",
+      "equal-17": "Equal (17 steps)",
+      "equal-19": "Equal (19 steps)",
+      "equal-31": "Equal (31 steps)",
+      "custom": "Custom",
+      "meantone-third": "Meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "Meantone (1/4 comma, 21 steps)"
+    },
+    "custom-temperament": {
+      "label": "Custom temperament",
+      "help": "The ratio above the base pitch of each step in one octave, starting with 1/1, like 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Custom octave",
+      "help": "The ratio the custom temperament repeats at, like 2/1 for the octave or 3/1. Other temperaments repeat at 2/1."
+    }
+  },
+  "pitch-wheel": {
+    "label": "Pitch",
+    "name": "Name",
+    "accidental": "Sharp or flat",
+    "octave": "Octave"
+  },
+  "note-value-wheel": {
+    "label": "Note value",
+    "note": "Note",
+    "kind": "Dotted or triplet",
+    "plain": "plain",
+    "dotted": "dotted",
+    "triplet": "triplet"
+  },
+  "note": {
+    "label": "note",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Plays the pitches inside it together, for this note value: 1/4 is a crotchet."
+  },
+  "rest": {
+    "label": "rest",
+    "help": "Put it inside a note to be quiet for that note's length."
+  },
+  "dot": {
+    "label": "dot",
+    "slots": {
+      "dots": "dots"
+    },
+    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+  },
+  "tie": {
+    "label": "tie",
+    "help": "Joins notes of the same pitch inside it into one long note."
+  },
+  "note-value": {
+    "label": "note value",
+    "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
+  },
+  "set-tempo": {
+    "label": "set tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast this turtle plays, from its next note on."
+  },
+  "master-tempo": {
+    "label": "master tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast every turtle plays, unless it has set its own tempo."
+  },
+  "set-meter": {
+    "label": "set metre",
+    "slots": {
+      "beats": "beats",
+      "value": "beat value"
+    },
+    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4."
+  },
+  "on-every-beat": {
+    "label": "on every beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every beat while this turtle plays."
+  },
+  "on-every-note": {
+    "label": "on every note do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every note this turtle plays."
+  },
+  "beat-count": {
+    "label": "beat count",
+    "help": "The beat of the bar this turtle is on, like 1, 2, 3 or 4. Halfway through beat 2 it is 5/2."
+  },
+  "notes-played": {
+    "label": "notes played",
+    "slots": {
+      "value": "value"
+    },
+    "help": "How many notes of this value this turtle has played so far."
+  },
+  "whole-notes-played": {
+    "label": "semibreves played",
+    "help": "How many semibreves this turtle has played so far."
+  },
+  "note-count": {
+    "label": "note count",
+    "slots": {
+      "action": "action"
+    },
+    "help": "How many notes the action plays, counted without playing them. Rests count too."
+  },
+  "note-values-sum": {
+    "label": "sum note values",
+    "slots": {
+      "action": "action"
+    },
+    "help": "How long the notes of the action last, in semibreves, counted without playing them: a crotchet and a quaver give 3/8."
+  },
+  "pitch": {
+    "label": "pitch",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "Adds a pitch, like sol 4, to the note it is inside."
+  },
+  "pitch-number": {
+    "label": "pitch number",
+    "slots": {
+      "number": "number"
+    },
+    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone."
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    },
+    "help": "Adds a pitch given in hertz, like 440, to the note it is inside."
+  },
+  "step-pitch": {
+    "label": "scalar step",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+  },
+  "sharp": {
+    "label": "sharp ♯",
+    "help": "Makes the pitches inside it one semitone higher."
+  },
+  "flat": {
+    "label": "flat ♭",
+    "help": "Makes the pitches inside it one semitone lower."
+  },
+  "current-pitch": {
+    "label": "current pitch",
+    "help": "The last pitch this turtle played."
+  },
+  "pitch-as": {
+    "label": "pitch as",
+    "slots": {
+      "pitch": "pitch",
+      "as": "as"
+    },
+    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another pitch fact, like its scale degree or its height on the staff.",
+    "options": {
+      "letter": "letter",
+      "solfege": "solfège",
+      "hertz": "hertz",
+      "pitch-number": "pitch number",
+      "alphabet": "alphabet",
+      "letter-class": "letter class",
+      "solfege-syllable": "solfège syllable",
+      "solfege-class": "solfège class",
+      "pitch-class": "pitch class",
+      "scalar-class": "scalar class",
+      "scale-degree": "scale degree",
+      "nth-degree": "nth degree",
+      "staff-y": "staff y",
+      "pitch-to-color": "pitch to colour",
+      "pitch-to-shade": "pitch to shade"
+    }
+  },
+  "random-solfege": {
+    "label": "random solfège",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "Gives a solfège name picked by chance, from the first name up to the second. Sol to re goes on into the next octave: sol, la, ti, do or re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
+    }
+  },
+  "set-key": {
+    "label": "set key",
+    "slots": {
+      "key": "key",
+      "mode": "mode"
+    },
+    "help": "Sets the key and mode, like C major. Scalar steps and intervals use it.",
+    "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "D#": "D♯",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "G#": "G♯",
+      "Ab": "A♭",
+      "A": "A",
+      "A#": "A♯",
+      "Bb": "B♭",
+      "B": "B",
+      "Cb": "C♭",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian",
+      "ionian": "ionian",
+      "aeolian": "aeolian",
+      "harmonic-major": "harmonic major",
+      "natural-minor": "natural minor",
+      "harmonic-minor": "harmonic minor",
+      "melodic-minor": "melodic minor",
+      "jazz-minor": "jazz minor",
+      "arabic": "arabic",
+      "byzantine": "byzantine",
+      "enigmatic": "enigmatic",
+      "ethiopian": "ethiopian",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungarian",
+      "maqam": "maqam",
+      "romanian-minor": "romanian minor",
+      "spanish-gypsy": "spanish gypsy",
+      "octatonic": "octatonic",
+      "spanish": "spanish",
+      "bebop": "bebop",
+      "diminished": "diminished",
+      "algerian": "algerian",
+      "chromatic": "chromatic",
+      "minor-blues": "minor blues",
+      "major-blues": "major blues",
+      "whole-tone": "whole tone",
+      "augmented": "augmented",
+      "prometheus": "prometheus",
+      "minor-pentatonic": "minor pentatonic",
+      "major-pentatonic": "major pentatonic",
+      "alt-pentatonic": "alt pentatonic",
+      "chinese": "chinese",
+      "egyptian": "egyptian",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "custom"
+    }
+  },
+  "movable-do": {
+    "label": "movable do",
+    "slots": {
+      "on": "on"
+    },
+    "help": "When on, do is the first note of the key. When off, do is always C."
+  },
+  "scalar-interval": {
+    "label": "scalar interval",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth."
+  },
+  "set-instrument": {
+    "label": "set instrument",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The notes inside play with this instrument."
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensity",
+      "rate": "rate"
+    },
+    "help": "Makes the notes inside wobble up and down in pitch."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside short and separate."
+  },
+  "slur": {
+    "label": "slur",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside run smoothly into each other."
+  },
+  "set-volume": {
+    "label": "set volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
+  },
+  "set-master-volume": {
+    "label": "set master volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  },
+  "multiply-note-value": {
+    "label": "multiply note value",
+    "slots": {
+      "factor": "factor"
+    },
+    "help": "Multiplies every note value inside by this: 1/2 turns 1/4 notes into 1/8 notes."
+  },
+  "swing": {
+    "label": "swing",
+    "slots": {
+      "amount": "swing amount",
+      "value": "note value"
+    },
+    "help": "In each pair of notes of this value, the first gets longer and the second shorter, for a bouncy beat."
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets."
+  },
+  "rhythm": {
+    "label": "rhythm",
+    "slots": {
+      "count": "number of notes",
+      "value": "note value"
+    },
+    "help": "Plays this many notes of one value, like 3 notes of 1/4."
+  },
+  "skip-notes": {
+    "label": "skip notes",
+    "slots": {
+      "every": "how many"
+    },
+    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two."
+  },
+  "backward": {
+    "label": "backward",
+    "help": "Runs the blocks inside from the bottom to the top, so a tune plays backwards."
+  },
+  "duplicate": {
+    "label": "duplicate",
+    "slots": {
+      "times": "times"
+    },
+    "help": "Plays each note inside this many times in a row."
+  },
+  "note-seconds": {
+    "label": "note in seconds",
+    "slots": {
+      "seconds": "seconds"
+    },
+    "help": "Like a note, but it lasts this many seconds, whatever the tempo."
+  },
+  "wait-beats": {
+    "label": "wait beats",
+    "slots": {
+      "beats": "beats"
+    },
+    "help": "Waits this many beats before going on, keeping in time with the music."
+  },
+  "neighbour": {
+    "label": "neighbour",
+    "slots": {
+      "steps": "steps",
+      "value": "note value"
+    },
+    "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
+  },
+  "glide": {
+    "label": "glide",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Each note inside slides smoothly into its pitch from the note before."
+  },
+  "staccato-factor": {
+    "label": "staccato factor",
+    "help": "1 over the length of the staccato around this block: 32 for 1/32. Inside a slur it is less than 0."
+  },
+  "slur-factor": {
+    "label": "slur factor",
+    "help": "1 over the length of the slur around this block: 16 for 1/16. Inside a staccato it is less than 0."
+  },
+  "set-default-instrument": {
+    "label": "set default instrument",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "From here on, notes play with this instrument."
+  },
+  "harmonic": {
+    "label": "harmonic",
+    "slots": {
+      "harmonic": "harmonic"
+    },
+    "help": "Each pitch inside plays as its harmonic instead: 1 is an octave higher, 2 an octave and a fifth."
+  },
+  "tremolo": {
+    "label": "tremolo",
+    "slots": {
+      "rate": "rate (hertz)",
+      "depth": "depth"
+    },
+    "help": "Makes the notes inside pulse louder and quieter."
+  },
+  "chorus": {
+    "label": "chorus",
+    "slots": {
+      "rate": "rate (hertz)",
+      "delay": "delay (ms)",
+      "depth": "depth"
+    },
+    "help": "Makes the notes inside sound like several instruments playing together."
+  },
+  "phaser": {
+    "label": "phaser",
+    "slots": {
+      "rate": "rate (hertz)",
+      "octaves": "octaves",
+      "base": "base frequency"
+    },
+    "help": "Adds a sweeping sound to the notes inside."
+  },
+  "distortion": {
+    "label": "distortion",
+    "slots": {
+      "amount": "amount"
+    },
+    "help": "Makes the notes inside sound rough and fuzzy."
+  },
+  "scale-degree": {
+    "label": "scale degree",
+    "slots": {
+      "degree": "degree",
+      "octave": "octave"
+    },
+    "help": "Adds the pitch at this degree of the key's scale: degree 1 is the tonic, so 5 in C major is sol."
+  },
+  "nth-modal-pitch": {
+    "label": "nth modal pitch",
+    "slots": {
+      "number": "number",
+      "octave": "octave"
+    },
+    "help": "Adds the pitch this many notes up the key's mode, counting the tonic as 0."
+  },
+  "accidental": {
+    "label": "accidental",
+    "slots": {
+      "accidental": "accidental"
+    },
+    "help": "Moves every pitch inside up or down by this sharp or flat, like the sharp and flat blocks. Natural leaves pitches as they are.",
+    "options": {
+      "natural": "natural ♮",
+      "sharp": "sharp ♯",
+      "flat": "flat ♭",
+      "double-sharp": "double sharp 𝄪",
+      "double-flat": "double flat 𝄫"
+    }
+  },
+  "transpose": {
+    "label": "semitone transpose",
+    "slots": {
+      "semitones": "semitones"
+    },
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone."
+  },
+  "scalar-transpose": {
+    "label": "scalar transpose",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Moves every pitch inside this many steps along the key's scale: 1 makes sol into la."
+  },
+  "ratio-transpose": {
+    "label": "transpose by ratio",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
+  },
+  "set-octave": {
+    "label": "set octave",
+    "slots": {
+      "octaves": "octaves"
+    },
+    "help": "Every pitch after this block plays this many octaves higher, or lower if less than 0. 0 puts them back."
+  },
+  "invert": {
+    "label": "invert",
+    "slots": {
+      "pitch": "pitch",
+      "style": "style"
+    },
+    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the semitone above it, scalar by scale steps.",
+    "options": {
+      "even": "even",
+      "odd": "odd",
+      "scalar": "scalar"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "set pitch number offset",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "From here on, pitch number 0 is this pitch instead of C4."
+  },
+  "number-to-pitch": {
+    "label": "number to pitch",
+    "slots": {
+      "number": "number"
+    },
+    "help": "The pitch for a pitch number: 0 is C4, 7 is G4."
+  },
+  "number-to-octave": {
+    "label": "number to octave",
+    "slots": {
+      "number": "number"
+    },
+    "help": "The octave of the pitch for a pitch number: 7 is G4, so 4."
+  },
+  "y-to-pitch": {
+    "label": "y to pitch",
+    "slots": {
+      "y": "y"
+    },
+    "help": "The staff pitch at this height on the stage: C4 at 0, one note up for every 12.5."
+  },
+  "show-staff": {
+    "label": "show staff",
+    "slots": {
+      "staff": "staff"
+    },
+    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5.",
+    "options": {
+      "treble": "treble",
+      "grand": "grand staff",
+      "mezzo-soprano": "mezzo-soprano",
+      "alto": "alto",
+      "tenor": "tenor",
+      "bass": "bass"
+    }
+  },
+  "pitch-to-hertz": {
+    "label": "pitch to hertz",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "How many hertz this pitch plays at, in the current temperament."
+  },
+  "delta-pitch": {
+    "label": "change in pitch",
+    "help": "How many semitones the last pitch moved from the one before it."
+  },
+  "consonant-step-up": {
+    "label": "scalar step up",
+    "help": "How many semitones up it is from the last pitch to the next note of the scale."
+  },
+  "consonant-step-down": {
+    "label": "scalar step down",
+    "help": "How many semitones down it is from the last pitch to the note of the scale below it, as a number less than 0."
+  },
+  "define-mode": {
+    "label": "define mode",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+  },
+  "semitone-interval": {
+    "label": "semitone interval",
+    "slots": {
+      "semitones": "semitones"
+    },
+    "help": "Each pitch inside also plays this many semitones away: 7 is a fifth."
+  },
+  "ratio-interval": {
+    "label": "ratio interval",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Each pitch inside also plays at its hertz times this ratio: 1.5 is a pure fifth."
+  },
+  "chord": {
+    "label": "chord",
+    "slots": {
+      "chord": "chord"
+    },
+    "help": "Each pitch inside plays as the bottom note of this chord.",
+    "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
+      "major": "major",
+      "minor": "minor",
+      "augmented": "augmented",
+      "diminished": "diminished",
+      "suspended-second": "suspended 2nd",
+      "suspended-fourth": "suspended 4th",
+      "major-seventh": "major 7th",
+      "minor-seventh": "minor 7th",
+      "dominant-seventh": "dominant 7th",
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
+    }
+  },
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "chord": "chord"
+    },
+    "help": "Plays each note inside once for each note of this chord, one after another: do in major plays do, mi, sol.",
+    "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
+      "major": "major",
+      "minor": "minor",
+      "augmented": "augmented",
+      "diminished": "diminished",
+      "suspended-second": "suspended 2nd",
+      "suspended-fourth": "suspended 4th",
+      "major-seventh": "major 7th",
+      "minor-seventh": "minor 7th",
+      "dominant-seventh": "dominant 7th",
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
+    }
+  },
+  "doubly": {
+    "label": "doubly",
+    "slots": {
+      "interval": "interval"
+    },
+    "help": "Doubles the size of an interval."
+  },
+  "set-temperament": {
+    "label": "set temperament",
+    "slots": {
+      "temperament": "temperament",
+      "base": "base pitch"
+    },
+    "help": "From here on, pitches are tuned in this temperament, starting from the base pitch.",
+    "options": {
+      "equal": "equal (12 steps)",
+      "just": "just intonation",
+      "pythagorean": "Pythagorean",
+      "meantone": "meantone (quarter-comma, 12 steps)",
+      "equal-5": "equal (5 steps)",
+      "equal-7": "equal (7 steps)",
+      "equal-17": "equal (17 steps)",
+      "equal-19": "equal (19 steps)",
+      "equal-31": "equal (31 steps)",
+      "custom": "custom",
+      "meantone-third": "meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
+    }
+  },
+  "key": {
+    "label": "current key",
+    "help": "The first note of the current key, like C."
+  },
+  "current-mode": {
+    "label": "current mode",
+    "help": "The mode of the current key, like major."
+  },
+  "mode-length": {
+    "label": "mode length",
+    "help": "How many notes the current scale has: 7 for major."
+  },
+  "interval-number": {
+    "label": "interval number",
+    "help": "How many semitones apart the first two pitches of the last note are, like 7 for do and sol."
+  },
+  "current-interval": {
+    "label": "current interval",
+    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+  },
+  "measure-semitones": {
+    "label": "semitones between",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "How many semitones it is from the first pitch to the second."
+  },
+  "measure-scalar": {
+    "label": "scale steps between",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  "temperament-length": {
+    "label": "temperament length",
+    "help": "How many steps the current temperament has in one octave: 12 for equal temperament."
+  },
+  "pickup": {
+    "label": "pickup",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end."
+  },
+  "bar-count": {
+    "label": "bar count",
+    "help": "The number of the bar this turtle is in, from 1. It is 0 during a pickup."
+  },
+  "on-strong-beat": {
+    "label": "on strong beat",
+    "slots": {
+      "beat": "beat",
+      "action": "do"
+    },
+    "help": "Runs the action when one of this turtle's notes starts on this beat of the bar, like beat 1. A beat past the end of the bar, like 8 in 4/4, means every 8 beats."
+  },
+  "on-weak-beat": {
+    "label": "on weak beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action when one of this turtle's notes starts after beat 1 of the bar, but not on a strong beat. In 4/4, beats 1 and 3 are strong until an on strong beat picks others."
+  },
+  "tempo-for": {
+    "label": "tempo for",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "The notes inside play at this tempo. After them, this turtle goes back to its tempo before."
+  },
+  "free-time": {
+    "label": "free time",
+    "help": "Notes always keep exact time here, so the blocks inside play as usual."
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "How fast this turtle plays now, in crotchets per minute."
+  },
+  "beat-factor": {
+    "label": "beat factor",
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
+  },
+  "current-meter": {
+    "label": "current metre",
+    "help": "This turtle's metre, written as beats and beat value: 4:4 is 4 beats of a 1/4 note."
+  },
+  "accent": {
+    "label": "accent",
+    "slots": {
+      "change": "change (%)"
+    },
+    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0."
+  },
+  "set-instrument-volume": {
+    "label": "set instrument volume",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    },
+    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "instrument-volume-for": {
+    "label": "instrument volume for",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    },
+    "help": "The notes inside on this instrument play at this volume, from 0 (silent) to 100 (loudest). Afterwards every volume goes back."
+  },
+  "set-pan": {
+    "label": "set pan",
+    "slots": {
+      "pan": "pan"
+    },
+    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
+  },
+  "volume": {
+    "label": "master volume",
+    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
+  },
+  "instrument-volume": {
+    "label": "instrument volume",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  "semitone-neighbour": {
+    "label": "semitone neighbour",
+    "slots": {
+      "steps": "semitones",
+      "value": "value"
+    },
+    "help": "Each note inside visits the pitch this many semitones away and comes back: note, neighbour, note."
+  },
+  "simple-tuplet": {
+    "label": "simple tuplet",
+    "slots": {
+      "count": "notes",
+      "value": "value"
+    },
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
+  },
+  "scalar-delta-pitch": {
+    "label": "scalar change in pitch",
+    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
+  },
+  "interval-name": {
+    "label": "interval",
+    "slots": {
+      "interval": "interval"
+    },
+    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose.",
+    "options": {
+      "perfect-1": "perfect 1",
+      "diminished-2": "diminished 2",
+      "augmented-1": "augmented 1",
+      "chromatic-semitone": "chromatic semitone",
+      "minor-2": "minor 2",
+      "major-2": "major 2",
+      "whole-tone": "whole tone",
+      "diminished-3": "diminished 3",
+      "augmented-2": "augmented 2",
+      "minor-3": "minor 3",
+      "major-3": "major 3",
+      "diminished-4": "diminished 4",
+      "augmented-3": "augmented 3",
+      "perfect-4": "perfect 4",
+      "augmented-4": "augmented 4",
+      "diminished-5": "diminished 5",
+      "perfect-5": "perfect 5",
+      "diminished-6": "diminished 6",
+      "augmented-5": "augmented 5",
+      "minor-6": "minor 6",
+      "major-6": "major 6",
+      "diminished-7": "diminished 7",
+      "augmented-6": "augmented 6",
+      "minor-7": "minor 7",
+      "major-7": "major 7",
+      "diminished-8": "diminished 8",
+      "diminished-octave": "diminished octave",
+      "augmented-7": "augmented 7",
+      "perfect-8": "perfect 8",
+      "octave": "octave",
+      "augmented-8": "augmented 8"
+    }
+  },
+  "fixed-pitch": {
+    "label": "pitch",
+    "slots": {
+      "value": "pitch"
+    },
+    "help": "A pitch, like sol 4. Put it in a slot that takes a pitch."
+  },
+  "fixed-note-value": {
+    "label": "note value",
+    "slots": {
+      "value": "note value"
+    },
+    "help": "A note value, like 1/4 for a crotchet."
+  },
+  "fixed-instrument": {
+    "label": "instrument",
+    "slots": {
+      "value": "instrument"
+    },
+    "help": "An instrument, like piano."
+  },
+  "menu": {
+    "muted": "Mute",
+    "soloed": "Solo"
+  }
+}

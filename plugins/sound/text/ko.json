@@ -1,7 +1,25 @@
 {
+  "title": "소리",
+  "description": "프로그램과 박자를 맞춰 정확한 시간에 연주하는 악기와 신디사이저예요.",
+  "hint": "소리",
+  "hints": {
+    "loading": "소리를 불러오는 중…",
+    "tapToTurnOn": "눌러서 소리 켜기",
+    "pausedByDevice": "소리가 멈췄어요. 눌러서 다시 켜 주세요."
+  },
   "picker": {
-    "label": "기구",
-    "instruments": "기구"
+    "label": "악기",
+    "families": "악기 종류",
+    "instruments": "악기"
+  },
+  "families": {
+    "keys": "건반 악기",
+    "bowed": "찰현악기",
+    "plucked": "발현악기",
+    "wind": "관악기",
+    "percussion": "타악기",
+    "electronic": "전자 악기",
+    "more": "더 보기"
   },
   "instruments": {
     "electronic-synth": "전자 신디사이저",
@@ -15,7 +33,7 @@
     "guitar": "기타",
     "acoustic-guitar": "어쿠스틱 기타",
     "electric-guitar": "일렉트릭 기타",
-    "bass": "베이스.",
+    "bass": "베이스",
     "banjo": "밴조",
     "mandolin": "만돌린",
     "sitar": "시타르",
@@ -25,16 +43,16 @@
     "clarinet": "클라리넷",
     "saxophone": "색소폰",
     "oboe": "오보에",
-    "bassoon": "베이스에",
+    "bassoon": "바순",
     "trumpet": "트럼펫",
     "trombone": "트롬본",
     "tuba": "튜바",
-    "xylophone": "목금",
+    "xylophone": "실로폰",
     "vibraphone": "비브라폰",
-    "sine": "사인",
-    "square": "정사각형",
-    "triangle": "삼각형",
-    "sawtooth": "톱니",
+    "sine": "사인파",
+    "square": "사각파",
+    "triangle": "삼각파",
+    "sawtooth": "톱니파",
     "am": "AM 신디사이저",
     "fm": "FM 신디사이저",
     "duo": "듀오 신디사이저"

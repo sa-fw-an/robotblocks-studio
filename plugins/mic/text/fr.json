@@ -1,5 +1,16 @@
 {
+  "title": "Microphone",
+  "description": "Des blocs qui entendent à quel point la pièce est bruyante et la hauteur d'un son, grâce au microphone.",
+  "refused": "Le microphone est désactivé, donc le volume et la hauteur valent 0. Autorise le microphone dans le navigateur pour les utiliser.",
+  "palettes": {
+    "mic": "Microphone"
+  },
   "loudness": {
-    "label": "volume"
+    "label": "niveau sonore",
+    "help": "À quel point le microphone entend la pièce fort maintenant, de 0 à 100. Le navigateur demande une fois le microphone quand tu appuies sur Jouer."
+  },
+  "pitch-heard": {
+    "label": "hauteur entendue",
+    "help": "La hauteur que le microphone entend maintenant, en hertz (Hz). 0 quand il n'entend rien."
   }
 }

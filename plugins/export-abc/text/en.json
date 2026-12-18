@@ -1,5 +1,12 @@
 {
   "title": "ABC export",
   "description": "Saves the music a project plays as ABC, a short text form of sheet music that many websites can show and play.",
-  "label": "ABC sheet music"
+  "label": "ABC sheet music",
+  "save-abc": {
+    "label": "save as ABC",
+    "slots": {
+      "file": "file"
+    },
+    "help": "Saves the music this run has played so far as an ABC file."
+  }
 }

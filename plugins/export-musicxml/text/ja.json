@@ -1,1 +1,12 @@
-{}
+{
+  "title": "MusicXML 書き出し",
+  "description": "プロジェクトが鳴らす音楽を MusicXML で保存します。MuseScore のような楽ふソフトで楽ふとして開けます。",
+  "label": "MusicXML の楽ふ",
+  "save-musicxml": {
+    "label": "MusicXML で保存",
+    "slots": {
+      "file": "ファイル"
+    },
+    "help": "この実行でこれまでに鳴った音楽を MusicXML ファイルとして保存します。"
+  }
+}

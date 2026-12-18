@@ -1,0 +1,54 @@
+{
+  "title": "おとの たかさと ドラムの ひょう",
+  "description": "それぞれの おとの たかさで ならす ドラムを えらんで、きいて、ブロック として のこせます。",
+  "templates": {
+    "pitch-drum-matrix": "おとの たかさと ドラムの ひょう"
+  },
+  "pitch-drum-matrix": {
+    "label": "おとの たかさと ドラムの ひょう",
+    "help": "クリックすると「おとの たかさと ドラムの ひょう」が ひらきます。なかの おとの たかさ ブロックが ぎょう、ドラム ブロックが れつ に なります。"
+  },
+  "play": "じっこう",
+  "stop": "ていし",
+  "makeBlocks": "ブロックを つくる",
+  "clear": "しょうきょ",
+  "pitch": "おとの たかさ",
+  "steps": {
+    "makeDrums": "おとの たかさと ドラムの ブロックを つくる"
+  },
+  "drums": {
+    "kick": "キックドラム",
+    "snare": "スネアドラム",
+    "tom": "タムタム",
+    "floor-tom": "フロアタム",
+    "bass-drum": "バスドラム",
+    "cup-drum": "カップドラム",
+    "darbuka-drum": "ダラブッカ",
+    "taiko": "たいこ",
+    "hi-hat": "ハイハット",
+    "ride-bell": "ライドベル",
+    "cow-bell": "カウベル",
+    "triangle-bell": "トライアングル",
+    "finger-cymbals": "フィンガー シンバル",
+    "chime": "チャイム",
+    "gong": "ドラ",
+    "clang": "カチャカチャ",
+    "crash": "クラッシュ",
+    "bottle": "あきびん",
+    "clap": "てびょうし",
+    "slap": "ピシャリ",
+    "splash": "しぶき",
+    "bubbles": "あわ",
+    "raindrop": "あめのしずく",
+    "cat": "ねこ",
+    "cricket": "こおろぎ",
+    "dog": "いぬ",
+    "duck": "あひる"
+  },
+  "toolDescription": "おんぷと ドラムを 1つの マスめで まぜよう",
+  "more": "ほかの そうさ",
+  "emptyStatus": "マスを おして、おとの たかさに ドラムを わりあてて ください",
+  "pairStatus": "{pitch} で {drum} が なります",
+  "playingStatus": "{pitch} を さいせい ちゅう",
+  "made": "おとの たかさと ドラムの ブロックを つくりました。１つもどすと もとに もどります。"
+}

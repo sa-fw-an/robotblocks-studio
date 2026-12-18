@@ -1,165 +1,552 @@
 {
   "title": "Mgbagha",
+  "description": "Loop, nhọrọ, edinam, ihe na-agbanwe, ozi, nọmba, ee/mba na ibipụta.",
+  "printed": "Ederede e bipụtara",
   "palettes": {
     "flow": "Igba",
     "action": "Edinam",
     "boxes": "Akpati",
     "number": "Nọmba",
-    "boolean": "Boolean",
-    "extras": "Yana mgbakwunye"
+    "boolean": "Ee/mba",
+    "extras": "Ihe ndị ọzọ"
+  },
+  "templates": {
+    "switch": "ịgbanwee"
+  },
+  "errors": {
+    "reservedName": "A pụghị iji '{name}' dị ka aha ihe na-agbanwe. Biko họrọ nke ọzọ.",
+    "noVariable": "Ọ dịghị ihe na-agbanwe a na-akpọ '{name}'.",
+    "variableNotNumber": "Ihe na-agbanwe '{name}' kwesịrị ijide nọmba ka a gbanwee ya.",
+    "noAction": "Ọ dịghị edinam a na-akpọ '{name}'.",
+    "twoActions": "E nwere edinam abụọ a na-akpọ '{name}'.",
+    "noReturnValue": "Edinam '{name}' enyeghachighị uru.",
+    "notInAction": "Nke a na-arụ ọrụ naanị n'ime edinam.",
+    "notInSwitch": "Nke a na-arụ ọrụ naanị n'ime ịgbanwee.",
+    "noInput": "E nyeghị edinam a ntinye nọmba {number}.",
+    "divideByZero": "Ị pụghị iji efu kee.",
+    "noAnswer": "Ọ dịghị azịza maka nke ahụ.",
+    "negativeSquareRoot": "Ị pụghị inweta sqrt nke {value}, n'ihi na ọ dị obere karịa efu.",
+    "notFromMinusOneToOne": "Nke a chọrọ nọmba site na −1 ruo 1, mana ọ bụ {value}.",
+    "emptyRange": "Site na ala na site n'elu ga-abụrịrị nọmba dị iche.",
+    "notWhole": "Nọmba abụọ ahụ ga-abụrịrị nọmba zuru oke, mana ha bụ {left} na {right}."
+  },
+  "repeat": {
+    "label": "ugboro ugboro",
+    "slots": {
+      "times": "ugboro"
+    },
+    "help": "Ọ na-agba ngọngọ dị n'ime ugboro ugboro, ọnụ ọgụgụ ugboro ị kwuru."
   },
   "forever": {
-    "label": "ruo mgbe ebighị ebi"
+    "label": "ruo mgbe ebighị ebi",
+    "help": "Ọ na-agba ngọngọ dị n'ime ugboro ugboro, ruo mgbe mmemme ahụ kwụsịrị."
+  },
+  "if": {
+    "label": "ọ bụrụ",
+    "slots": {
+      "test": "nnwale"
+    },
+    "help": "Ọ na-agba ngọngọ dị n'ime naanị ma ọ bụrụ na nnwale ahụ bụ ee."
   },
   "if-else": {
+    "label": "ọ bụrụ",
+    "slots": {
+      "test": "nnwale"
+    },
     "mouths": {
       "then": "mgbe ahụ",
-      "else": "ọzọ"
-    }
+      "else": "ma ọ bụghị ya"
+    },
+    "help": "Ọ bụrụ na nnwale ahụ bụ ee, ọ na-agba ngọngọ dị na 'mgbe ahụ'. Ọ bụrụ na ọ bụghị, ọ na-agba ngọngọ dị na 'ọzọ'."
+  },
+  "while": {
+    "label": "mgbe",
+    "slots": {
+      "test": "nnwale"
+    },
+    "help": "Ọ na-agba ngọngọ dị n'ime ugboro ugboro, ma ọ bụrụhaala na nnwale ahụ bụ ee."
+  },
+  "until": {
+    "label": "ruo mgbe",
+    "slots": {
+      "test": "nnwale"
+    },
+    "help": "Ọ na-agba ngọngọ dị n'ime ugboro ugboro, ruo mgbe nnwale ahụ bụ ee."
+  },
+  "wait-until": {
+    "label": "chere ruo mgbe",
+    "slots": {
+      "test": "nnwale"
+    },
+    "help": "Ọ na-eche ruo mgbe nnwale ahụ bụ ee, wee gaa n'ihu."
   },
   "switch": {
     "label": "ịgbanwee",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Tinye ngọngọ 'ikpe' n'ime. Ọ na-agba ikpe mbụ nke uru ya dị ka uru a."
   },
   "case": {
-    "label": "ikpe",
+    "label": "mgbe ọ bụ",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ọ na-aga n'ime 'ịgbanwee'. Ọ na-agba ngọngọ dị n'ime ma ọ bụrụ na uru a dị ka uru ịgbanwee ahụ."
   },
   "default": {
-    "label": "ndabara"
+    "label": "ndabara",
+    "help": "Ọ ga-abụrịrị ngọngọ ikpeazụ n'ime 'ịgbanwee'. Ọ na-agba ngọngọ dị n'ime ma ọ bụrụ na ọ dịghị ikpe dị n'elu ya dabara."
   },
   "stop": {
-    "label": "kwụsị"
+    "label": "kwụsị",
+    "help": "Ọ na-apụ na loop ma ọ bụ edinam ọ nọ na ya. N'èzí ha abụọ, ọ na-akwụsị ikpo a."
   },
   "start": {
     "label": "bido",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ngọngọ dị n'ime na-agba mgbe ị pịa Gwuo egwu."
   },
   "action": {
     "label": "edinam",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Otu ngọngọ nwere aha. Jiri 'eme' ma ọ bụ 'gbakọọ' gbaa ya."
   },
   "do": {
     "label": "eme",
     "slots": {
       "name": "aha",
       "inputs": "ntinye"
-    }
+    },
+    "help": "Ọ na-agba edinam nwere aha a, ma nye ya ntinye ndị a. Mgbe ọ na-enweghị ntinye, n'ime edinam, ọ na-enyefe ntinye edinam ahụ."
   },
   "calc": {
     "label": "gbakọọ",
     "slots": {
       "name": "aha",
       "inputs": "ntinye"
-    }
+    },
+    "help": "Ọ na-agba edinam nwere aha a, ma nyeghachi uru ọ laghachiri."
   },
   "input": {
     "label": "ntinye",
     "slots": {
       "number": "nọmba"
-    }
+    },
+    "help": "Otu n'ime ntinye e nyere edinam a: ntinye 1 bụ nke mbụ."
   },
   "return": {
     "label": "laghachi",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ọ na-akwụsị edinam ahụ ma nyeghachi uru a na 'gbakọọ'."
   },
   "when-i-receive": {
+    "label": "mgbe m natara",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ngọngọ dị n'ime na-agba oge ọ bụla a gbasara aha a."
   },
   "broadcast": {
-    "label": "agbasa ozi n'ikuku`",
+    "label": "gbasaa",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-amalite ikpo 'mgbe m natara' ọ bụla nwere aha a, wee gaa n'ihu ozugbo."
   },
   "broadcast-and-wait": {
+    "label": "gbasaa ma chere",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-amalite ikpo 'mgbe m natara' ọ bụla nwere aha a, ma chere ruo mgbe ha niile mechara."
+  },
+  "listen": {
+    "label": "na",
+    "slots": {
+      "event": "ihe omume",
+      "action": "eme"
+    },
+    "help": "Site ugbu a gaa n'ihu, oge ọ bụla a gbasara aha a, ọ na-agba edinam ahụ dị ka mbe ikpo a."
   },
   "set": {
+    "label": "tọọ",
     "slots": {
-      "name": "aha"
-    }
+      "name": "aha",
+      "value": "ka ọ bụrụ"
+    },
+    "help": "Ọ na-etinye uru n'ime ihe na-agbanwe."
   },
   "get": {
     "label": "igbe",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Ọ na-enyeghachi uru dị n'ihe na-agbanwe."
   },
   "change-by": {
+    "label": "gbanwee",
     "slots": {
-      "name": "aha"
-    }
+      "name": "aha",
+      "by": "site na"
+    },
+    "help": "Ọ na-agbakwunye nọmba a na nọmba dị n'ihe na-agbanwe. Jiri nọmba mwepu wepụ."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-agbakọ nọmba abụọ. Ọnụọgụ nkebi na-anọ kpọmkwem. Ọ bụrụ na otu akụkụ bụ okwu, ọ na-ejikọ ha: 'pitch ' + 4 bụ 'pitch 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-ewepụ nọmba nri na nke ekpe. Ọnụọgụ nkebi na-anọ kpọmkwem."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-amụba nọmba abụọ. Ọnụọgụ nkebi na-anọ kpọmkwem."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-eji nọmba nri kee nọmba ekpe. Ọnụọgụ nkebi na-anọ kpọmkwem."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-enyeghachi ihe fọdụrụ mgbe e jiri nọmba nri kee nọmba ekpe."
+  },
+  "power": {
+    "label": "ike",
+    "slots": {
+      "left": "nọmba",
+      "right": "ike"
+    },
+    "help": "Ọ na-amụba nọmba n'onwe ya ugboro ndị a: 2 n'ike 3 bụ 8."
   },
   "sqrt": {
     "label": "sqrt",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi nọmba nke, mgbe a mụbara ya n'onwe ya, na-eme nọmba a."
   },
   "abs": {
     "label": "abs",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi nọmba ahụ na-enweghị akara mwepu ya."
   },
   "negative": {
+    "label": "−",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi nọmba ahụ na akara ya atụgharịrị: 5 na-aghọ −5."
   },
   "round-down": {
-    "label": "int",
+    "label": "nọmba zuru oke n'ala",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi nọmba zuru oke dị na ma ọ bụ n'okpuru nọmba a: 2.5 na-aghọ 2."
+  },
+  "round": {
+    "label": "mechie nọmba",
+    "slots": { "value": "nọmba" },
+    "help": "Ọ na-enyeghachi nọmba zuru oke kacha nso: 2.5 na-aghọ 3, 2.4 na-aghọ 2."
+  },
+  "round-up": {
+    "label": "nọmba zuru oke n'elu",
+    "slots": { "value": "nọmba" },
+    "help": "Ọ na-enyeghachi nọmba zuru oke dị na ma ọ bụ n'elu nọmba a: 2.5 na-aghọ 3."
+  },
+  "random": {
+    "label": "na mberede",
+    "slots": {
+      "from": "site na",
+      "to": "ruo"
+    },
+    "help": "Ọ na-enyeghachi nọmba zuru oke a họpụtara na mberede, site na nọmba mbụ ruo nke abụọ."
+  },
+  "one-of": {
+    "label": "otu n'ime",
+    "slots": {
+      "left": "nke a",
+      "right": "nke ahụ"
+    },
+    "help": "Ọ na-enyeghachi otu n'ime uru abụọ ahụ, a họpụtara na mberede."
+  },
+  "distance": {
+    "label": "anya",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Ọ na-enyeghachi otú ntụpọ abụọ si dị anya n'etiti ha."
+  },
+  "keep-between": {
+    "label": "debe n'etiti",
+    "slots": {
+      "value": "nọmba",
+      "low": "ala",
+      "high": "elu"
+    },
+    "help": "Ọ na-enyeghachi nọmba ahụ, mana ọ dịghị mgbe n'okpuru ala ma ọ bụ n'elu elu: 15 e debere n'etiti 0 na 10 bụ 10. Ala na elu nwere ike ịdị n'usoro ọ bụla."
+  },
+  "blend": {
+    "label": "gwakọta",
+    "slots": {
+      "from": "site na",
+      "to": "ruo",
+      "amount": "ọnụ ọgụgụ"
+    },
+    "help": "Ọ na-enyeghachi nọmba dị n'akụkụ ụzọ site na nọmba mbụ ruo nke abụọ: ọnụ ọgụgụ 0 bụ nke mbụ, 1 bụ nke abụọ, 0.5 bụ n'etiti."
+  },
+  "rescale": {
+    "label": "gbanwee ọkwa",
+    "slots": {
+      "value": "nọmba",
+      "from-low": "site na ala",
+      "from-high": "site n'elu",
+      "to-low": "ruo ala",
+      "to-high": "ruo elu"
+    },
+    "help": "Ọ na-ebuga nọmba site n'otu oke gaa na nke ọzọ: 5 dị n'etiti 0 na 10, ya mere ọ na-aghọ 50, n'etiti 0 na 100."
+  },
+  "gcd": {
+    "label": "gcd",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-enyeghachi nọmba zuru oke kachasị ibu nke na-ekewa nọmba abụọ ahụ: gcd nke 12 na 18 bụ 6."
+  },
+  "lcm": {
+    "label": "lcm",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ọ na-enyeghachi nọmba zuru oke kachasị nta nke nọmba abụọ ahụ na-ekewa: lcm nke 4 na 6 bụ 12."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "akụkụ" },
+    "help": "Ọ na-enyeghachi sine nke akụkụ na radian. π radian bụ ọkara ntụgharị."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "akụkụ" },
+    "help": "Ọ na-enyeghachi cosine nke akụkụ na radian. π radian bụ ọkara ntụgharị."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "akụkụ" },
+    "help": "Ọ na-enyeghachi tangent nke akụkụ na radian. π radian bụ ọkara ntụgharị."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "nọmba" },
+    "help": "Ọ na-enyeghachi akụkụ, na radian, nke sine ya bụ nọmba a. Nọmba ahụ ga-esi na −1 ruo 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "nọmba" },
+    "help": "Ọ na-enyeghachi akụkụ, na radian, nke cosine ya bụ nọmba a. Nọmba ahụ ga-esi na −1 ruo 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "nọmba" },
+    "help": "Ọ na-enyeghachi akụkụ, na radian, nke tangent ya bụ nọmba a."
+  },
+  "to-degrees": {
+    "label": "gaa na digrii",
+    "slots": { "value": "akụkụ" },
+    "help": "Ọ na-agbanwe akụkụ na radian ka ọ bụrụ digrii: π na-aghọ 180."
+  },
+  "to-radians": {
+    "label": "gaa na radian",
+    "slots": { "value": "akụkụ" },
+    "help": "Ọ na-agbanwe akụkụ na digrii ka ọ bụrụ radian: 180 na-aghọ π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Ọ na-enyeghachi π, ihe dị ka 3.14159: ugboro ole obosara gburugburu na-adaba n'ọnụ ya."
+  },
+  "e": {
+    "label": "e",
+    "help": "Ọ na-enyeghachi nọmba e, ihe dị ka 2.71828."
+  },
+  "and": {
+    "label": "na",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na ha abụọ bụ ee."
+  },
+  "or": {
+    "label": "ma ọ bụ",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na otu ma ọ bụ ha abụọ bụ ee."
   },
   "not": {
     "label": "bụghị",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ọ na-eme ka ee ghọọ mba, mba ghọọ ee."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na naanị otu n'ime ha abụọ bụ ee."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na uru abụọ ahụ bụ otu."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na uru abụọ ahụ dị iche."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na nọmba ekpe dị obere karịa nke nri."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na nọmba ekpe karịrị nke nri."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na nọmba ekpe dị obere karịa ma ọ bụ hà ka nke nri."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "ekpe",
+      "right": "nri"
+    },
+    "help": "Ee ma ọ bụrụ na nọmba ekpe karịrị ma ọ bụ hà ka nke nri."
   },
   "yes-no": {
+    "label": "ee/mba",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ee ma ọ bụ mba a kwadoro."
+  },
+  "number": {
+    "label": "nọmba",
+    "slots": {
+      "value": "nọmba"
+    },
+    "help": "Nọmba ahụ n'onwe ya. Dọpụta nọmba n'oghere ka i nweta otu."
+  },
+  "fraction": {
+    "label": "ọnụọgụ nkebi",
+    "slots": {
+      "value": "ọnụọgụ nkebi"
+    },
+    "help": "Ọnụọgụ nkebi kpọmkwem, dị ka 1/4."
+  },
+  "text": {
+    "label": "ederede",
+    "slots": {
+      "value": "ederede"
+    },
+    "help": "Okwu ahụ n'onwe ha."
+  },
+  "wait": {
+    "label": "chere",
+    "slots": {
+      "seconds": "sekọnd"
+    },
+    "help": "Ọ na-eche sekọnd ndị a, wee gaa n'ihu."
   },
   "print": {
     "label": "ebipụta",
     "slots": {
       "value": "uru"
-    }
+    },
+    "help": "Ọ na-egosi uru n'ogwe okwa."
   },
   "comment": {
-    "label": "ikwu",
+    "label": "nkọwa",
     "slots": {
       "text": "ederede"
-    }
+    },
+    "help": "Ihe e dere maka ndị na-agụ mmemme gị. Ọ dịghị ihe ọ na-eme mgbe ọ na-agba."
+  },
+  "breakpoint": {
+    "label": "ebe nkwụsịtụ",
+    "help": "Ọ na-akwụsịtụ mmemme niile ebe a, ka i lee anya gburugburu. Pịa Gaa n'ihu ma ọ bụ Otu nzọụkwụ ka ịga n'ihu."
   },
   "as-fraction": {
+    "label": "dị ka ọnụọgụ nkebi",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi nọmba ahụ dị ka ọnụọgụ nkebi: 0.5 na-aghọ 1/2."
   },
   "to-letter": {
-    "label": "na ASCII",
+    "label": "gaa na mkpụrụedemede",
     "slots": {
       "value": "nọmba"
-    }
+    },
+    "help": "Ọ na-enyeghachi mkpụrụedemede nwere nọmba a: 65 bụ A, 97 bụ a."
   }
 }

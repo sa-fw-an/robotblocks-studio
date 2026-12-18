@@ -16,8 +16,6 @@ export type Conversion = {
   stacks: Stack[];
   // Old blocks we have no block for, with how many became placeholders.
   unsupported: Map<string, number>;
-  // Old blocks left out on purpose, because they work another way here.
-  leftOut: Set<string>;
   // Fixed drum names our kit lacks, written as the kick drum.
   unknownDrums: Set<string>;
   // The ids of the old blocks converted so far: a broken file may link a block twice, or in a loop.

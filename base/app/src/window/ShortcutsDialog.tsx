@@ -1,6 +1,8 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
+import type { ShortcutDefinition } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { listUsableShortcuts } from './plugin-shortcuts';
 import { SHORTCUT_GROUPS, splitKeys } from './shortcut-list';
 import type { ShortcutGroup } from './shortcut-list';
 import { WindowDialog } from './WindowDialog';
@@ -23,11 +25,14 @@ function KeyChips({ keys }: { keys: string }): ReactNode {
   );
 }
 
+// A row's words: a full text key with `keys` and `action` under it.
+type TableProps = { findText: FindText; caption: string; rows: readonly string[] };
+
 // One table per group, so a screen reader says the keys and what they do together.
-function ShortcutTable({ findText, group }: { findText: FindText; group: ShortcutGroup }) {
+function ShortcutTable({ findText, caption, rows }: TableProps) {
   return (
     <table className="rbs-shortcuts">
-      <caption>{findText(`window.shortcuts.groups.${group.name}`)}</caption>
+      <caption>{caption}</caption>
       <thead>
         <tr>
           <th scope="col">{findText('window.shortcuts.keys')}</th>
@@ -35,12 +40,12 @@ function ShortcutTable({ findText, group }: { findText: FindText; group: Shortcu
         </tr>
       </thead>
       <tbody>
-        {group.rows.map((row) => (
+        {rows.map((row) => (
           <tr key={row}>
             <td>
-              <KeyChips keys={findText(`window.shortcuts.rows.${row}.keys`)} />
+              <KeyChips keys={findText(`${row}.keys`)} />
             </td>
-            <td>{findText(`window.shortcuts.rows.${row}.action`)}</td>
+            <td>{findText(`${row}.action`)}</td>
           </tr>
         ))}
       </tbody>
@@ -48,9 +53,21 @@ function ShortcutTable({ findText, group }: { findText: FindText; group: Shortcu
   );
 }
 
+function baseRows(group: ShortcutGroup): string[] {
+  return group.rows.map((row) => `window.shortcuts.rows.${row}`);
+}
+
+type ShortcutsDialogProps = {
+  findText: FindText;
+  // The plugins' shortcuts, listed after the base's own in a group of their own.
+  shortcuts: ReadonlyMap<string, ShortcutDefinition>;
+  close: () => void;
+};
+
 /** Keyboard shortcuts: the app's one list of keys, in a dialog over the window. */
-export function ShortcutsDialog(props: { findText: FindText; close: () => void }): ReactNode {
+export function ShortcutsDialog(props: ShortcutsDialogProps): ReactNode {
   const { findText } = props;
+  const pluginRows = listUsableShortcuts(props.shortcuts).map((usable) => usable.shortcut.text);
   return (
     <WindowDialog
       title={findText('window.shortcuts.title')}
@@ -58,8 +75,20 @@ export function ShortcutsDialog(props: { findText: FindText; close: () => void }
       close={props.close}
     >
       {SHORTCUT_GROUPS.map((group) => (
-        <ShortcutTable key={group.name} findText={findText} group={group} />
+        <ShortcutTable
+          key={group.name}
+          findText={findText}
+          caption={findText(`window.shortcuts.groups.${group.name}`)}
+          rows={baseRows(group)}
+        />
       ))}
+      {pluginRows.length > 0 && (
+        <ShortcutTable
+          findText={findText}
+          caption={findText('window.shortcuts.groups.plugins')}
+          rows={pluginRows}
+        />
+      )}
     </WindowDialog>
   );
 }

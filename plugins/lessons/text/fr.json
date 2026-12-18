@@ -1,0 +1,878 @@
+{
+  "title": "Leçons",
+  "description": "Des leçons guidées pour une quête sur les îles. Construis ce que chaque leçon demande, vérifie ton travail, trouve des badges cachés et garde ce que tu as appris dans ton Journal d'explorateur.",
+  "toolLine": "Dix leçons guidées avec des badges, et ton Journal d'explorateur",
+  "groups": {
+    "learn": "Apprendre"
+  },
+  "home": {
+    "title": "Leçons"
+  },
+  "views": {
+    "lessons": "Leçons",
+    "journal": "Journal d'explorateur"
+  },
+  "list": {
+    "lesson": "Leçon {number}",
+    "done": "Terminée",
+    "islandBadges": "Badges des îles",
+    "badgeCount": "{count} badges sur {total}",
+    "continue": "Continuer la quête"
+  },
+  "lesson": {
+    "check": "Vérifier mon travail",
+    "back": "Toutes les leçons",
+    "next": "Leçon suivante",
+    "nextName": "Leçon {number} : {title}",
+    "startOver": "Recommencer cette leçon",
+    "rewards": "Récompenses de la quête",
+    "discoveries": "Découvertes",
+    "found": "Trouvée",
+    "notFound": "Pas encore trouvée",
+    "why": "Pourquoi c'est important",
+    "closeCard": "Fermer",
+    "loaded": "Les blocs de la leçon sont dans ton espace de travail.",
+    "needsPlugins": "Cette leçon a besoin de ces plugins activés : {plugins}.",
+    "askReplace": "Ouvrir cette leçon remplace les blocs de ton espace de travail par les siens. Tu peux annuler. On continue ?",
+    "replace": "Ouvrir la leçon",
+    "cancel": "Annuler",
+    "stepLabel": "Ouvrir une leçon",
+    "more": "Plus d'actions"
+  },
+  "result": {
+    "doneTitle": "Leçon terminée",
+    "doneLine": "Un morceau de mélodie est retrouvé. Une page du journal du Capitaine Cadence aussi.",
+    "stillShining": "La chanson de la leçon brille encore.",
+    "discovery": "Découverte cachée",
+    "alreadyTitle": "Découverte déjà enregistrée",
+    "alreadyText": "Lyra a déjà cette marque sur sa carte. Continue d'explorer l'île pour trouver un autre secret.",
+    "islandBadge": "Badge de l'île"
+  },
+  "prompt": {
+    "kicker": "Journal du capitaine",
+    "text": "Chaque explorateur remarque quelque chose de différent. Avant de reprendre la mer, garde un petit souvenir d'aujourd'hui.",
+    "question": "Qu'est-ce qui t'a surpris aujourd'hui ?",
+    "placeholder": "J'ai découvert…",
+    "save": "Enregistrer",
+    "skip": "Passer",
+    "saved": "Ton Livre d'explorateur a un nouveau souvenir.",
+    "skipped": "Le Livre d'explorateur garde une page blanche pour toi, quand tu veux écrire."
+  },
+  "journal": {
+    "title": "Mon Livre d'explorateur",
+    "intro": "Les souvenirs de toutes les îles que tu as aidé à réveiller.",
+    "islandPages": "Pages des îles",
+    "myNotes": "Mes notes",
+    "noNotes": "Écris ici tes idées, tes images en mots ou tes pensées musicales.",
+    "empty": "Ton livre t'attend",
+    "emptyText": "Termine une leçon et le Capitaine Cadence te donnera la première page.",
+    "newNote": "Nouvelle note",
+    "page": "Page {number}",
+    "noteCount": "Notes : {count}",
+    "entryCount": "Entrées : {count}",
+    "myNote": "Ma note",
+    "back": "Mon Livre d'explorateur",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Donne un nom à ta note…",
+    "firstThought": "Première pensée",
+    "thoughtPlaceholder": "Écris tout ce que tu veux retenir…",
+    "saveNote": "Enregistrer la note",
+    "untitled": "Note sans titre",
+    "blank": "Écris d'abord un titre ou une pensée.",
+    "noteSaved": "Ta note est bien rangée dans Mes notes.",
+    "addThought": "Ajouter une autre pensée",
+    "morePlaceholder": "Écris la suite ici…",
+    "addEntry": "Ajouter une entrée",
+    "deleteNote": "Supprimer la note",
+    "noteDeleted": "Cette note a quitté ton livre.",
+    "learned": "Ce que j'ai appris",
+    "addMemory": "Ajouter un nouveau souvenir",
+    "memoryPlaceholder": "Aujourd'hui, j'ai découvert…",
+    "addMemoryButton": "Ajouter le souvenir",
+    "noMemories": "Pas encore de souvenirs. Cette page est prête quand tu veux écrire.",
+    "saveEdit": "Enregistrer la modification",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "added": "Ajouté à ton livre.",
+    "updated": "Ton Livre d'explorateur garde la nouvelle version.",
+    "removed": "Retiré de ton livre."
+  },
+  "story": {
+    "title": "Les Îles de la Mélodie perdue",
+    "subtitle": "À la recherche du trésor caché",
+    "heading": "L'histoire commence",
+    "lyra": "Lyra, l'exploratrice",
+    "choon": "Choon, le robot musicien",
+    "1": "Toute aventure a besoin d'une équipe ! Lyra est une exploratrice qui n'a peur de rien, et Choon est son joyeux robot musicien. Il entend les mélodies cachées partout.",
+    "2": "La Grande Mélodie magique qui reliait autrefois toutes les îles a disparu. Ses morceaux sont éparpillés sur la mer. Résous des énigmes musicales, trouve les mélodies cachées et aide tes nouveaux amis à ramener la chanson avant que les îles ne deviennent silencieuses pour toujours."
+  },
+  "islands": {
+    "echo": {
+      "name": "Île de l'Écho",
+      "badge": "Gardien de l'Île de l'Écho",
+      "message": "Badge de l'île : Gardien de l'Île de l'Écho. L'île entend de nouveau la musique !"
+    },
+    "reef": {
+      "name": "Récif de la Géométrie harmonieuse",
+      "badge": "Navigateur du Récif de la Géométrie",
+      "message": "Badge de l'île : Navigateur du Récif de la Géométrie. Lyra sait maintenant lire la carte des formes et des rythmes du récif !"
+    },
+    "bay": {
+      "name": "Baie des Signaux",
+      "badge": "Gardien des signaux de la Baie",
+      "message": "Badge de l'île : Gardien des signaux de la Baie. Chaque tortue de la baie répond maintenant à son propre appel !"
+    },
+    "summit": {
+      "name": "Sommet de la Lumière des étoiles",
+      "badge": "Gardien de la Grande Mélodie",
+      "message": "Badge de l'île : Gardien de la Grande Mélodie. La chanson qui reliait toutes les îles est de nouveau complète."
+    },
+    "lighthouse": {
+      "name": "Phare de la Pulsation",
+      "badge": "Gardien du Phare de la Pulsation",
+      "message": "Badge de l'île : Gardien du Phare de la Pulsation. La lampe tourne parfaitement en rythme, et chaque île peut de nouveau retrouver son chemin."
+    },
+    "stones": {
+      "name": "Pierres chantantes",
+      "badge": "Gardien des Pierres chantantes",
+      "message": "Badge de l'île : Gardien des Pierres chantantes. Tout le rivage répond à ta main, et le dernier morceau de la Grande Mélodie revient."
+    }
+  },
+  "levels": {
+    "1": {
+      "title": "Le pont de l'Île de l'Écho",
+      "journalTitle": "Île de l'Écho",
+      "learned": {
+        "1": "Les motifs",
+        "2": "Les blocs « répéter »"
+      },
+      "story1": "Lyra et Choon posent le pied sur l'Île de l'Écho. Le pont a disparu, mais la mer fredonne encore. Choon montre une vieille carte musicale gravée dans la pierre.",
+      "story2": "« Ces marques sont des sons, chuchote Choon. Si on les écoute d'abord, on pourra réveiller le pont. »",
+      "mission": "La chanson du pont",
+      "mission1": "Essaie de jouer les actions A et B qui traînent. Quand leurs sons te semblent familiers, mets des blocs « faire » pour elles sous « commencer », dans l'ordre de la carte musicale ci-dessus.",
+      "mission2": "Appuie sur Jouer. Si le pont commence à briller, appuie sur Vérifier mon travail.",
+      "secrets": "Chemins secrets",
+      "secrets1": "Quand le pont s'est levé, essaie un petit changement. L'île pourrait te répondre.",
+      "help": {
+        "changeOctave": {
+          "title": "Changer d'octave",
+          "text": "Chaque bloc « hauteur » a un nom et une octave, comme sol 4. Change l'octave de quelques notes : 5 les fait monter, 3 les fait descendre."
+        },
+        "useTranspose": {
+          "title": "Transposer",
+          "text": "Mets quelques blocs dans un bloc « transposer en demi-tons ». Chaque hauteur à l'intérieur monte de ce nombre de demi-tons, ou descend si le nombre est plus petit que 0."
+        },
+        "makeLonger": {
+          "title": "Rallonger la chanson",
+          "text": "Tu peux rallonger la chanson en ajoutant un autre bloc « faire » après, en répétant ton action préférée, ou en mettant plus de notes dans une action avant de la rejouer.",
+          "why": "La mélodie a ainsi plus de temps pour voyager, sans changer l'idée principale."
+        },
+        "renameChunks": {
+          "title": "Renommer les actions",
+          "text": "Clique sur le nom d'un bloc « action » et tape un nouveau nom. Donne le même nom aux blocs « faire » qui l'appellent."
+        }
+      },
+      "notYet": {
+        "title": "Le pont dort encore",
+        "text": "Choon entend quelques échos, mais la tablette de pierre attend A A B A. Essaie encore la chanson du pont, puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 1",
+        "2": "Page du journal du capitaine n° 1",
+        "3": "Indice du trésor : le premier chemin commence là où les échos répondent deux fois."
+      },
+      "badges": {
+        "bridgeBuilder": {
+          "label": "Bâtisseur de pont",
+          "message": "La tablette de pierre se met à briller. La musique résonne sur toute l'île, et un pont lumineux sort lentement de l'océan."
+        },
+        "nameKeeper": {
+          "label": "Gardien des noms",
+          "message": "Découverte cachée : Gardien des noms. Lyra écrit les noms sur la carte musicale, à sa façon d'exploratrice."
+        },
+        "skyBuilder": {
+          "label": "Bâtisseur du ciel",
+          "message": "Découverte cachée : Bâtisseur du ciel. Le pont monte encore plus haut, jusque dans les nuages."
+        },
+        "melodyShifter": {
+          "label": "Déplaceur de mélodie",
+          "message": "Découverte cachée : Déplaceur de mélodie. Le pont brille d'une nouvelle couleur."
+        },
+        "treasureCoin": {
+          "label": "Pièce au trésor secrète",
+          "message": "Pièce au trésor secrète trouvée. Tu as trouvé un chemin que le Capitaine Cadence n'avait jamais noté."
+        }
+      }
+    },
+    "2": {
+      "title": "L'écho du bosquet de Sakura",
+      "journalTitle": "Bosquet de Sakura",
+      "learned": {
+        "1": "Les mélodies plus longues",
+        "2": "Les actions de mélodie"
+      },
+      "story1": "De l'autre côté du nouveau pont, Lyra et Choon trouvent un bosquet de cerisiers Sakura tout silencieux. Une page de journal s'envole d'une branche : « Chante la vieille mélodie des fleurs, et les pétales montreront le prochain indice. »",
+      "story2": "Choon entend quatre actions endormies de la chanson Sakura Sakura. Joue-les une fois, puis guide-les le long du chemin de pétales.",
+      "mission": "La chanson des pétales",
+      "mission1": "Mets des blocs « faire » pour les actions sous « commencer », dans l'ordre du chemin ci-dessus. Fais fleurir le chemin 4 fois, appuie sur Jouer, puis vérifie le bosquet.",
+      "secrets": "Pétales cachés",
+      "secrets1": "Quand les arbres répondent, essaie une nouvelle idée. Certains pétales cachent des badges secrets.",
+      "help": {
+        "renameChunks": {
+          "title": "Renommer les actions",
+          "text": "Clique sur le nom d'un bloc « action » et tape un nouveau nom. Donne le même nom aux blocs « faire » qui l'appellent."
+        },
+        "changeOctave": {
+          "title": "Faire monter les pétales",
+          "text": "Chaque bloc « hauteur » a un nom et une octave, comme mi 4. Mets quelques notes dans une autre octave et écoute les fleurs s'envoler plus haut."
+        },
+        "useTranspose": {
+          "title": "Transposer",
+          "text": "Mets quelques blocs dans un bloc « transposer en demi-tons ». Chaque hauteur à l'intérieur monte de ce nombre de demi-tons, ou descend si le nombre est plus petit que 0."
+        },
+        "makeLonger": {
+          "title": "Rallonger le chemin",
+          "text": "Tu peux rallonger le chemin en ajoutant un autre bloc « faire », en répétant ton action Sakura préférée, ou en mettant plus de notes dans une action avant de la réutiliser.",
+          "why": "Un chemin plus long laisse à la mélodie plus de temps pour fleurir, et le motif reste bien relié."
+        }
+      },
+      "notYet": {
+        "title": "Le bosquet dort encore",
+        "text": "Choon entend quelques pétales, mais le chemin n'est pas fini. Suis le chemin de pétales avec des blocs « faire » sous « commencer », fais-le fleurir 4 fois, puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 2",
+        "2": "Page du journal du capitaine n° 2",
+        "3": "Indice du trésor : suis les pétales quand le vieux bosquet chante quatre fois."
+      },
+      "badges": {
+        "sakuraEcho": {
+          "label": "Écho de Sakura",
+          "message": "Les cerisiers Sakura se mettent à chanter. Les pétales tourbillonnent dans l'air et montrent la page suivante du journal du Capitaine Cadence."
+        },
+        "groveNameKeeper": {
+          "label": "Gardien des noms du bosquet",
+          "message": "Découverte cachée : Gardien des noms du bosquet. Lyra ajoute ses propres noms sur la carte de Sakura."
+        },
+        "petalLifter": {
+          "label": "Souffleur de pétales",
+          "message": "Découverte cachée : Souffleur de pétales. Les fleurs s'envolent plus haut quand la mélodie monte."
+        },
+        "groveShifter": {
+          "label": "Déplaceur du bosquet",
+          "message": "Découverte cachée : Déplaceur du bosquet. Le bosquet de Sakura brille d'une nouvelle couleur."
+        },
+        "petalTrailCoin": {
+          "label": "Pièce du chemin de pétales",
+          "message": "Pièce au trésor secrète trouvée. Ton chemin de Sakura plus long montre des pétales que le Capitaine Cadence n'a jamais suivis."
+        }
+      }
+    },
+    "3": {
+      "title": "Le rythme de la Grotte de la Pulsation",
+      "journalTitle": "Grotte de la Pulsation",
+      "doneTitle": "Grotte de la Pulsation terminée",
+      "learned": {
+        "1": "La pulsation",
+        "2": "Le Créateur de rythme",
+        "3": "Les actions de rythme enregistrées"
+      },
+      "story1": "Après le bosquet de Sakura, Lyra et Choon entendent un petit tapotement dans une grotte bleue. La carte au trésor ne dit rien, mais les murs de la grotte clignotent comme un cœur qui bat.",
+      "story2": "« Cet indice n'est pas d'abord une mélodie, dit Choon. C'est une pulsation. Il faut construire le battement avant que la prochaine chanson puisse se réveiller. »",
+      "mission": "Le battement de la grotte",
+      "mission1": "Clique sur le bloc « créateur de rythme » pour ouvrir le Créateur de rythme. Fais un battement régulier, essaie quelques rythmes longs et courts, puis appuie sur Enregistrer les rythmes.",
+      "mission2": "Trouve l'action de rythme enregistrée dans la palette Action, mets un bloc « faire » pour elle sous « commencer », appuie sur Jouer et écoute le cœur de la grotte battre.",
+      "secrets": "Battements secrets",
+      "secrets1": "Quand la grotte commence à clignoter, fais une expérience avec le rythme. Ces découvertes parlent de pulsation, de durée et de couleur des tambours.",
+      "help": {
+        "openMaker": {
+          "title": "Ouvrir le Créateur de rythme",
+          "text": "Clique sur le bloc « créateur de rythme » dans ton espace de travail. Chaque bloc « définir le tambour » à l'intérieur devient une règle que tu peux taper et découper."
+        },
+        "saveRhythm": {
+          "title": "Enregistrer les rythmes",
+          "text": "Façonne la pulsation dans le Créateur de rythme, puis appuie sur Enregistrer les rythmes. Une nouvelle action qui contient ton rythme apparaît dans l'espace de travail. Appelle-la sous « commencer » pour que ton programme la joue.",
+          "why": "Enregistrer transforme ton idée de rythme en un motif que tu peux réutiliser."
+        },
+        "changeLength": {
+          "title": "Changer la durée des notes",
+          "text": "Change un rythme pour que la pulsation n'ait plus toujours la même durée. Essaie 1/2, 1/4 ou une autre valeur à la place de 1/1, puis écoute de nouveau.",
+          "why": "Les notes plus longues et plus courtes changent le motif rythmique, pendant que la pulsation continue d'avancer."
+        },
+        "swapDrum": {
+          "title": "Essayer un autre tambour",
+          "text": "Ouvre le menu des tambours sur un bloc « définir le tambour » et choisis un autre tambour. Chaque note à l'intérieur joue alors ce tambour."
+        },
+        "drumMachine": {
+          "title": "Enregistrer la boîte à rythmes",
+          "text": "Après avoir essayé un rythme, appuie sur Enregistrer la boîte à rythmes dans le Créateur de rythme. Cela crée une action qui joue tout de suite les tambours. Utilise-la quand tu veux que le battement sonne comme un motif de percussions."
+        }
+      },
+      "notYet": {
+        "title": "La Grotte de la Pulsation est encore silencieuse",
+        "text": "Choon entend le battement dans le Créateur de rythme, mais « commencer » ne joue pas encore le rythme enregistré. Appuie sur Enregistrer les rythmes, trouve l'action de rythme, appelle-la sous « commencer », puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 3",
+        "2": "Page du journal du capitaine n° 3",
+        "3": "Indice du trésor : le prochain chemin s'ouvre quand une pulsation régulière porte un rythme qui change."
+      },
+      "badges": {
+        "pulseCaveKeeper": {
+          "label": "Gardien de la Grotte de la Pulsation",
+          "message": "Les lumières de la grotte clignotent en rythme. Lyra et Choon notent le chemin du rythme dans le journal du Capitaine Cadence."
+        },
+        "beatShaper": {
+          "label": "Sculpteur de battements",
+          "message": "Découverte cachée : Sculpteur de battements. La pulsation de la grotte s'étire et claque quand tes notes deviennent plus longues et plus courtes."
+        },
+        "drumTaster": {
+          "label": "Goûteur de tambours",
+          "message": "Découverte cachée : Goûteur de tambours. Une nouvelle couleur de tambour résonne sur le mur de la grotte."
+        },
+        "drumMachineBuilder": {
+          "label": "Constructeur de boîte à rythmes",
+          "message": "Découverte cachée : Constructeur de boîte à rythmes. La grotte répond avec tout un motif de percussions."
+        }
+      }
+    },
+    "4": {
+      "title": "Poitrine, claquement, frappé : construis le rythme",
+      "journalTitle": "Crique des percussions corporelles",
+      "doneTitle": "Crique des percussions corporelles terminée",
+      "learned": {
+        "1": "Le Créateur de phrases",
+        "2": "La forme en deux parties",
+        "3": "Les percussions corporelles"
+      },
+      "story1": "La Grotte de la Pulsation s'ouvre sur une crique de pierre toute lumineuse. Trois dessins brillent sur le sable : poitrine, claquement de doigts et frappé de mains. Choon tape le motif sur sa coque de métal, et les rochers lui répondent.",
+      "story2": "« Ce rythme a deux moitiés, dit Lyra. Si on place les sons du corps dans le temps, la crique pourra montrer la prochaine marque du trésor. »",
+      "mission": "La carte des percussions corporelles",
+      "mission1": "Voici le rythme que tape la crique. Dis-le d'abord à voix haute avec Choon, un son du corps pour chaque case.",
+      "half1": "Moitié 1 : Poitrine, Mains, Doigts, Mains, Poitrine, Mains, Doigts, Mains",
+      "half2": "Moitié 2 : Poitrine, Mains, Doigts, Mains, Poitrine, Mains, Doigts, Mains-mains",
+      "mission2": "Les deux moitiés sont pareilles jusqu'à la toute dernière case. Là, le frappé de mains devient deux frappés rapides dans le même temps, et le rythme repart tout droit vers le tour suivant. Les musiciens appellent cette paire rapide deux doubles croches.",
+      "mission3": "Ouvre le Créateur de phrases et donne à chaque son du corps sa propre ligne de tambour. Clique sur les cases pour que les tambours jouent dans cet ordre, puis enregistre la Moitié 1 comme action. Construis la Moitié 2 de la même façon.",
+      "mission4": "Appelle les deux actions sous « commencer », mets-les dans un bloc « répéter » et appuie sur Jouer. La crique devrait te répondre en tapant des mains.",
+      "secrets": "Percussions corporelles secrètes",
+      "secrets1": "Quand la crique commence à te répondre, essaie une variation du rythme du corps. Ces découvertes parlent de forme, de boucles, de choix de sons et de remix.",
+      "help": {
+        "openPhraseMaker": {
+          "title": "Ouvrir le Créateur de phrases",
+          "text": "Clique sur le bloc « créateur de phrases » dans ton espace de travail. Chaque bloc « tambour » à l'intérieur devient une ligne, et chaque bloc « rythme » donne les cases de gauche à droite."
+        },
+        "exportHalves": {
+          "title": "Enregistrer les deux moitiés",
+          "text": "Construis la première moitié dans le Créateur de phrases, puis appuie sur Enregistrer comme action. Construis la deuxième moitié avec sa fin rapide en doubles croches et enregistre-la aussi. Appelle les deux actions sous « commencer ».",
+          "why": "Deux moitiés font une forme question-réponse : la première moitié installe le motif, et la deuxième change la fin."
+        },
+        "loopGroove": {
+          "title": "Faire tourner le groove",
+          "text": "Mets un bloc « répéter » sous « commencer » et mets les deux blocs « faire » dedans. Essaie de répéter tout le groove 2 ou 4 fois.",
+          "why": "Un rythme est plus facile à sentir quand il revient."
+        },
+        "swapBodySounds": {
+          "title": "Changer les sons du corps",
+          "text": "Ouvre le menu des tambours sur un bloc « tambour » dans ton action enregistrée et choisis un autre son, comme une cloche ou un frappé de mains.",
+          "why": "Le temps reste le même, mais la couleur du rythme change."
+        },
+        "remixGroove": {
+          "title": "Invente ton propre groove",
+          "text": "Quand ton rythme en deux parties marche, enregistre une autre action du Créateur de phrases, ou appelle une de tes actions une fois de plus sous « commencer ».",
+          "why": "Tu étires la forme au-delà du rythme que la crique t'a demandé."
+        }
+      },
+      "notYet": {
+        "title": "La Crique des percussions corporelles attend",
+        "text": "Choon entend quelques tapes, mais la crique a besoin de deux actions du Créateur de phrases appelées sous « commencer », dans une boucle avec un bloc « répéter ». Enregistre les deux moitiés, appelle les deux actions dans la boucle, puis vérifie de nouveau."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 4",
+        "2": "Page du journal du capitaine n° 4",
+        "3": "Indice du trésor : la porte du trésor attend deux réponses en percussions corporelles dans une seule boucle."
+      },
+      "badges": {
+        "bodyBeatBuilder": {
+          "label": "Bâtisseur de percussions corporelles",
+          "message": "La crique répond en deux parties. Lyra note le rythme du corps dans le journal du Capitaine Cadence."
+        },
+        "twoPartMapper": {
+          "label": "Cartographe en deux parties",
+          "message": "Découverte cachée : Cartographe en deux parties. Ta première moitié et ta deuxième moitié se répondent clairement."
+        },
+        "loopLeader": {
+          "label": "Chef de boucle",
+          "message": "Découverte cachée : Chef de boucle. Les percussions corporelles tournent en rond jusqu'à ce que tout le monde sente le groove."
+        },
+        "bodySoundDesigner": {
+          "label": "Créateur de sons du corps",
+          "message": "Découverte cachée : Créateur de sons du corps. Le même rythme parle avec une nouvelle couleur de son."
+        },
+        "coveRemixer": {
+          "label": "Remixeur de la crique",
+          "message": "Pièce au trésor secrète trouvée. Ton idée de percussions en plus fait danser la crique d'une nouvelle façon."
+        }
+      }
+    },
+    "5": {
+      "title": "Le Récif des tambours de formes",
+      "journalTitle": "Récif des tambours de formes",
+      "doneTitle": "Récif des tambours de formes terminé",
+      "learned": {
+        "1": "Les tours de 360 degrés",
+        "2": "Les polygones",
+        "3": "La géométrie et le rythme"
+      },
+      "story1": "Quand la Crique des percussions corporelles a répondu, la carte du Capitaine Cadence se plie en trois contours lumineux. Choon entend chaque forme comme un rythme : un cercle entier partagé en battements égaux.",
+      "story2": "« Un tour complet, c'est 360 degrés, dit Choon. Partage le tour en côtés, et la tortue dessine le rythme d'une forme. »",
+      "mission": "Le rythme des formes",
+      "mission1": "Les blocs « répéter », « avancer » et « droite » qui traînent vont sous le bloc « commencer » qui est déjà dans l'espace de travail. Construis d'abord le carré, puis sors deux autres blocs « commencer » de la palette et construis les deux autres formes à côté.",
+      "mission2": "Chaque virage, c'est un cercle entier partagé entre les côtés : 360 partagé en 3, ça fait 120, en 4, ça fait 90, en 5, ça fait 72. Tourner à gauche dessine la même forme dans l'autre sens, et ça compte aussi.",
+      "secrets": "Battements de formes cachés",
+      "secrets1": "Quand les trois formes apparaissent, essaie une astuce de géométrie plus poussée. Chacune cache un badge.",
+      "help": {
+        "divideCircle": {
+          "title": "Partager le cercle",
+          "text": "Au lieu de taper l'angle dans le bloc « droite », mets-y un bloc « ÷ » avec 360 à gauche et le nombre de côtés à droite. Les blocs calculent l'angle pour toi. Ça marche pour toutes les formes, alors le seul nombre à changer, c'est le nombre de côtés.",
+          "why": "Partager un cercle entier en côtés égaux, c'est le même geste que partager un battement entier en notes égales."
+        },
+        "useBox": {
+          "title": "Garder les côtés dans une boîte",
+          "text": "Mets un bloc « définir » au-dessus de « répéter », donne à la boîte le nom que tu veux et mets-y le nombre de côtés. Ensuite, mets un bloc « boîte » dans le nombre de répétitions, et un autre à droite d'un bloc « ÷ », sous 360. Maintenant, un seul nombre décide de toute la forme.",
+          "why": "Une boîte, c'est comme un musicien qui écrit une partie une seule fois et l'utilise à plusieurs endroits : un seul changement change toutes les copies."
+        },
+        "colorShape": {
+          "title": "Colorier chaque forme",
+          "text": "Mets un bloc « définir la couleur » ou « définir la teinte » en haut de la pile d'une forme, avant qu'elle commence à dessiner, et donne à chaque forme sa propre couleur."
+        },
+        "extraPolygon": {
+          "title": "Dessiner une autre forme",
+          "text": "Copie une pile « commencer » et change en même temps le nombre de répétitions et le virage. Six côtés tournent de 60, huit de 45, et pour sept tu peux arrondir 360 ÷ 7 à 51 : presque, c'est assez bien. Plus tu ajoutes de côtés, plus la forme ressemble à un cercle.",
+          "why": "Partager un tout en parties égales de plus en plus nombreuses, c'est aussi comme ça que marchent les valeurs de notes, en partant de la ronde."
+        }
+      },
+      "notYet": {
+        "title": "Le Récif des formes est encore pâle",
+        "text": "Choon voit une partie du récif, mais il faut les trois formes : « répéter » 3 avec « droite » 120, « répéter » 4 avec « droite » 90, et « répéter » 5 avec « droite » 72, chacune avec un « avancer » dans le « répéter ». Construis-les sous des blocs « commencer », puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 5",
+        "2": "Page du journal du capitaine n° 5",
+        "3": "Indice du trésor : le Cœur de l'Harmonie écoute les cercles partagés en battements de formes égaux."
+      },
+      "badges": {
+        "shapeReefBuilder": {
+          "label": "Bâtisseur du Récif des formes",
+          "message": "Le récif s'allume avec les rythmes du triangle, du carré et du pentagone. Lyra note l'indice des formes dans le journal du Capitaine Cadence."
+        },
+        "circleDivider": {
+          "label": "Partageur de cercle",
+          "message": "Découverte cachée : Partageur de cercle. Tu as partagé 360 degrés comme une ronde partagée en battements."
+        },
+        "boxGeometer": {
+          "label": "Géomètre des boîtes",
+          "message": "Découverte cachée : Géomètre des boîtes. Un seul nombre rangé guide maintenant la répétition et le virage de la forme."
+        },
+        "reefColorist": {
+          "label": "Coloriste du récif",
+          "message": "Découverte cachée : Coloriste du récif. Le récif de géométrie brille d'une nouvelle couleur."
+        },
+        "polygonExplorer": {
+          "label": "Explorateur de polygones",
+          "message": "Pièce au trésor secrète trouvée. Tu as dessiné une nouvelle forme que le Capitaine Cadence n'avait pas marquée sur le récif."
+        }
+      }
+    },
+    "6": {
+      "title": "Le Lagon tournoyant des polyrythmes",
+      "journalTitle": "Lagon tournoyant des polyrythmes",
+      "doneTitle": "Lagon des polyrythmes terminé",
+      "learned": {
+        "1": "Les polyrythmes",
+        "2": "Les duolets et les triolets",
+        "3": "L'animation en rythme avec le son"
+      },
+      "story1": "Après le Récif des tambours de formes, Lyra trouve un lagon où deux vagues dansent en même temps. Une vague tape en 2. L'autre tape en 3. Choon chuchote : « C'est un polyrythme : deux rythmes qui avancent ensemble, se retrouvent et se séparent. »",
+      "story2": "La page du Capitaine Cadence dit : « Quand les battements bougent différemment, laisse un avatar montrer le mouvement, pour que tes yeux entendent aussi le rythme. »",
+      "mission": "La mission du lagon",
+      "mission1": "Les deux blocs « créateur de rythme » de l'espace de travail tapent déjà en 2 et en 3, alors laisse-les comme ils sont. Tout le reste traîne et doit être assemblé.",
+      "item1": "Accroche le bloc « avatar » sous le bloc « commencer », pour qu'il y ait une tortue à regarder sur la scène.",
+      "item2": "Accroche « sur chaque note faire » en dessous, dans la même pile « commencer ». Les deux blocs doivent être dans cette pile, sinon rien ne se passe.",
+      "item3": "Sors un bloc « action » de la palette Action, laisse-lui le nom action, et mets dedans quelque chose qui fait bouger la tortue. Les blocs « droite » et « ÷ » qui traînent sont là exactement pour ça.",
+      "mission2": "Appuie sur Jouer et écoute le moment où la vague à 2 temps et la vague à 3 temps se retrouvent.",
+      "secrets": "Astuces de vagues cachées",
+      "secrets1": "Le lagon a des marques en plus pour les explorateurs qui rendent le rythme visible de nouvelles façons.",
+      "help": {
+        "turnMotion": {
+          "title": "Tourner à chaque note",
+          "text": "Mets un bloc pour tourner dans ton action et donne-lui l'angle que tu veux. 360 ÷ 4 fait faire un tour complet à la tortue en quatre notes, alors qu'un angle plus petit dessine plutôt une lente spirale.",
+          "why": "Quand le tour se ferme au moment où le rythme recommence, tu vois la longueur du motif au lieu de la compter."
+        },
+        "noteMotion": {
+          "title": "Laisser la durée des notes diriger",
+          "text": "Mets un bloc « valeur de la note » dans le nombre de ton bloc pour tourner : une note courte fait un petit virage et une note longue un grand virage. « valeur de la note » et « notes jouées » marchent tous les deux.",
+          "why": "La durée des notes, c'est la partie du rythme la plus facile à entendre et la plus difficile à voir. Ça vaut la peine de la dessiner au moins une fois."
+        },
+        "pitchVoice": {
+          "title": "Donner une voix à une vague",
+          "text": "Dans un des créateurs de rythme, mets un bloc « hauteur » à la place de son « définir le tambour », ou utilise un bloc « définir l'instrument ». Laisse l'autre vague sur un tambour, pour entendre encore les deux rythmes s'éloigner l'un de l'autre.",
+          "why": "Un polyrythme est bien plus facile à suivre quand les deux parties ont des voix différentes. C'est pour ça que les cercles de tambours mélangent des tambours aigus et graves."
+        },
+        "extraRipple": {
+          "title": "Ajouter une troisième vague",
+          "text": "Copie un bloc « créateur de rythme » et change son rythme pour n'importe quoi sauf 2 ou 3. Quatre, cinq, sept : chacun retrouve les deux autres à un moment différent.",
+          "why": "Des rythmes qui se retrouvent après un long moment, c'est ce qui rend un groove à la fois régulier et surprenant."
+        }
+      },
+      "notYet": {
+        "title": "Le lagon est encore calme",
+        "text": "Choon entend les vagues à 2 temps et à 3 temps, mais rien ne bouge encore. Le bloc « avatar » et le bloc « sur chaque note faire » doivent tous les deux être accrochés sous le bloc « commencer », pas laissés de côté. Assemble-les, puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 6",
+        "2": "Page du journal du capitaine n° 6",
+        "3": "Indice du trésor : le Cœur de l'Harmonie apparaît quand des battements différents avancent ensemble sans perdre leur propre chemin."
+      },
+      "badges": {
+        "lagoonConductor": {
+          "label": "Chef d'orchestre du lagon",
+          "message": "Les vagues en duolets et en triolets se mettent à tourner ensemble. Lyra ajoute le rythme mouvant du lagon dans le journal du Capitaine Cadence."
+        },
+        "extraRippleMaker": {
+          "label": "Créateur de vague en plus",
+          "message": "Découverte cachée : Créateur de vague en plus. Tu as ajouté une vague de rythme en plus du motif à 2 et à 3 du lagon."
+        },
+        "avatarSpark": {
+          "label": "Étincelle d'avatar",
+          "message": "Découverte cachée : Étincelle d'avatar. Le lagon a maintenant un artiste sur scène."
+        },
+        "noteMotionMapper": {
+          "label": "Cartographe des mouvements de notes",
+          "message": "Découverte cachée : Cartographe des mouvements de notes. Ton animation écoute les valeurs de notes, comme le Capitaine Cadence l'avait laissé entendre."
+        },
+        "singingRipple": {
+          "label": "Vague chantante",
+          "message": "Découverte cachée : Vague chantante. Tu as ajouté une voix avec des hauteurs au rythme qui bouge."
+        },
+        "spinChoreographer": {
+          "label": "Chorégraphe des tours",
+          "message": "Pièce au trésor secrète trouvée. Ton avatar tourne avec le rythme et montre les vagues du lagon qui s'éloignent et reviennent."
+        }
+      }
+    },
+    "7": {
+      "title": "Le Cercle des signaux du chef d'orchestre",
+      "journalTitle": "Cercle des signaux du chef d'orchestre",
+      "doneTitle": "Cercle des signaux terminé",
+      "learned": {
+        "1": "Diffuser et écouter",
+        "2": "Des noms d'événements construits avec +",
+        "3": "Compter avec mod"
+      },
+      "story1": "Le lagon tournoyant emmène Lyra et Choon jusqu'à la Baie des Signaux. Douze petites tortues sont assises en grand cercle avec leurs tambours, et aucune ne fait de bruit. « Elles ne sentent pas le battement, dit Choon. Chaque tortue attend d'entendre son propre nom. »",
+      "story2": "Au milieu se tient M. Tortue, le chef d'orchestre. La page du Capitaine Cadence dit : « Un qui appelle, beaucoup qui écoutent. Lance un nom dans l'air, et seule la tortue qui porte ce nom répondra. »",
+      "tricks": "Deux astuces pour le cercle",
+      "tricks1": "Additionner des mots. Le bloc « + » additionne des nombres, mais il peut aussi coller des mots ensemble : « event » + 5 donne event5.",
+      "tricks2": "Compter en rond. Le bloc « mod » compte puis recommence. Mod 12 donne seulement 0, 1, 2 … 11, puis revient à 0. C'est comme compter les temps dans une mesure, sauf que le cercle commence à 0 au lieu de 1.",
+      "mission": "La mission du cercle",
+      "mission1": "Les deux actions de l'espace de travail appartiennent déjà aux tortues à tambour, et les blocs qui traînent à côté sont tes ingrédients. Ton travail, c'est de réveiller le chef d'orchestre.",
+      "item1": "Accroche le bloc « toujours » sous le bloc « commencer » de M. Tortue, puis mets le bloc « arc » dedans, pour que le chef d'orchestre continue de marcher autour du cercle.",
+      "item2": "Ajoute un « diffuser » dont le nom est construit avec le bloc « + », pour qu'il appelle event0, event1, event2 et ainsi de suite.",
+      "item3": "Utilise le bloc « mod » pour que le compte revienne à 0 après 11 : le chef d'orchestre aura toujours des tortues à appeler.",
+      "item4": "Garde l'action qui installe les tortues. Elle utilise « sur … faire » et « définir xy », pour que chaque tortue à tambour saute dans le cercle quand elle entend son nom.",
+      "mission2": "Appuie sur Jouer, puis clique sur une tortue à tambour pour changer le son avec lequel elle répond.",
+      "think": "À quoi réfléchir",
+      "think1": "Que veut dire « diffuser » en dehors des ordinateurs ? Qui écoute ?",
+      "think2": "En quoi M. Tortue ressemble-t-il à un chef d'orchestre qui compte 1, 2, 3 autour d'un cercle de batteurs ?",
+      "think3": "Pourquoi mod 12 ne peut-il jamais arriver à 12 ?",
+      "think4": "Que se passerait-il si deux tortues attendaient le même nom ?",
+      "secrets": "Signaux cachés",
+      "secrets1": "Quand le cercle tourne, essaie une nouvelle astuce. Chacune cache un badge.",
+      "help": {
+        "addTurtles": {
+          "title": "Ajouter des tortues",
+          "text": "Ajoute un bloc « commencer » et donne-lui un nombre comme nom, puis appelle l'action qui installe les tortues pour qu'elle écoute ce nom. Recommence pour autant de tortues que tu veux. Deux ou trois suffisent déjà pour entendre le battement voyager, et douze font le cercle complet.",
+          "why": "Un cercle de tambours, c'est beaucoup de joueurs qui tiennent chacun une partie, pas un seul joueur qui jongle avec toutes."
+        },
+        "ringDrum": {
+          "title": "Donner son tambour à une tortue",
+          "text": "Ouvre l'action qui installe les tortues et mets un bloc « tambour » à côté du bloc « sur … faire », pour que la tortue fasse un son quand on appelle son nom. Donne un tambour différent à chaque tortue, et le cercle devient une batterie complète.",
+          "why": "Des tambours différents tout autour du cercle, c'est ce qui transforme une suite de tapes en un rythme que tu peux vraiment suivre."
+        },
+        "toggleTrick": {
+          "title": "Passer d'un tambour à l'autre",
+          "text": "Dans l'action de changement, mets dans une boîte un calcul qui ne peut donner que 0 ou 1 : 1 − la boîte, ou la boîte + 1 mod 2. Dans les deux cas, le nombre bascule à chaque clic sur la tortue, et il choisit avec lequel des deux tambours la tortue répond.",
+          "why": "Alterner entre deux sons, c'est comme ça qu'un batteur garde un contretemps sans avoir besoin d'une deuxième paire de mains."
+        },
+        "readBox": {
+          "title": "Lire ce qu'il y a dans la boîte",
+          "text": "Mets un bloc « boîte » partout où va un nombre, et le programme lit ce qui a été rangé dedans au lieu d'une valeur fixe. Le tambour, le virage, la prochaine tortue à appeler : tout ça peut sortir d'une boîte.",
+          "why": "Un chef d'orchestre garde le compte dans sa tête et tout le groupe le suit ; une boîte, c'est ce compte partagé écrit noir sur blanc."
+        },
+        "turtleDance": {
+          "title": "Faire danser les tortues",
+          "text": "Ajoute un bloc pour tourner dans l'action qui installe les tortues, pour que chaque tortue bouge un peu quand on appelle son nom. N'importe quel angle marche, et 30 degrés est un bon premier essai.",
+          "why": "Les musiciens bougent sur le battement avant de le jouer. C'est comme ça qu'un groupe reste ensemble sans compter à voix haute."
+        }
+      },
+      "notYet": {
+        "title": "Le cercle est encore silencieux",
+        "text": "Choon voit les tortues, mais personne ne les appelle. Le chef d'orchestre a besoin d'un « arc » dans une boucle, d'un « diffuser » dont le nom est construit avec le bloc « + », et d'un bloc « mod » pour que le compte revienne à 0. Garde l'action qui installe les tortues, avec ses blocs « sur … faire » et « définir xy »."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 7",
+        "2": "Page du journal du capitaine n° 7",
+        "3": "Indice du trésor : la dernière porte s'ouvre là où une voix appelle et où beaucoup répondent, chacune à son tour."
+      },
+      "badges": {
+        "ringConductor": {
+          "label": "Chef d'orchestre du cercle",
+          "message": "M. Tortue appelle un nom, une tortue à tambour répond, et le cercle se met à tourner. Lyra recopie le cercle des signaux dans le journal du Capitaine Cadence."
+        },
+        "toggleTrickster": {
+          "label": "As de la bascule",
+          "message": "Découverte cachée : As de la bascule. Un petit calcul fait maintenant passer un tambour d'un son à l'autre."
+        },
+        "ringDrummer": {
+          "label": "Batteur du cercle",
+          "message": "Découverte cachée : Batteur du cercle. La Baie des Signaux entend enfin le battement qu'elle attendait."
+        },
+        "turtleRingmaker": {
+          "label": "Bâtisseur du cercle de tortues",
+          "message": "Découverte cachée : Bâtisseur du cercle de tortues. Ton cercle a assez de tortues pour faire passer le battement tout autour."
+        },
+        "boxReader": {
+          "label": "Lecteur de boîte",
+          "message": "Découverte cachée : Lecteur de boîte. Le chef d'orchestre peut regarder dans une boîte et savoir quel tambour appeler."
+        },
+        "ringDancer": {
+          "label": "Danseur du cercle",
+          "message": "Pièce au trésor secrète trouvée. Les tortues à tambour ne se contentent plus de jouer : elles dansent aussi quand on appelle leur nom."
+        }
+      }
+    },
+    "8": {
+      "title": "La Chanson du ciel étoilé",
+      "journalTitle": "Chanson du ciel étoilé",
+      "doneTitle": "Ciel étoilé terminé",
+      "learned": {
+        "1": "La hauteur dans le temps",
+        "2": "Les mélodies du Créateur de phrases",
+        "3": "La forme de chanson A1 A2 B B A1 A2"
+      },
+      "story1": "Le dernier appel du cercle des signaux ouvre la porte en haut du monde. Derrière, Lyra et Choon grimpent jusqu'au Sommet de la Lumière des étoiles, là où la Grande Mélodie a été chantée pour la première fois. Le ciel au-dessus est tout noir. « Les étoiles se sont tues quand la chanson s'est perdue, dit Choon. Rechante-la et elles brilleront. »",
+      "story2": "Chaque étoile est à sa propre hauteur. Une étoile basse dans le ciel est une note grave, et une étoile haute est une note aiguë. Lire de gauche à droite, c'est avancer dans le temps. C'est la hauteur dans le temps, et les étoiles écrivent la première phrase de la chanson des étoiles.",
+      "song": "La chanson des étoiles",
+      "song1": "Chante-la une fois avant de la construire, pour que tes oreilles sachent où elle va. Twinkle Twinkle a trois phrases :",
+      "phraseA1": "A1 : do do sol sol la la sol",
+      "phraseA2": "A2 : fa fa mi mi ré ré do",
+      "phraseB": "B : sol sol fa fa mi mi ré",
+      "song2": "Chaque hauteur utilise l'octave 4, et le rythme du Créateur de phrases est déjà prêt : six notes courtes et une longue, exactement sept étoiles par phrase.",
+      "mission": "La mission du sommet",
+      "mission1": "Le Créateur de phrases est déjà réglé avec do, ré, mi, fa, sol et la. Tu n'as plus qu'à placer les étoiles.",
+      "item1": "Clique sur le bloc « créateur de phrases » pour ouvrir la grille, puis clique sur des cases pour construire la phrase A1.",
+      "item2": "Appuie sur Enregistrer comme action pour transformer cette phrase en action, puis construis et enregistre A2 et B de la même façon.",
+      "item3": "Appelle tes trois actions enregistrées avec des blocs « faire » sous « commencer », dans l'ordre de la chanson : A1 A2 B B A1 A2.",
+      "item4": "Appuie sur Jouer. Si ça ressemble à la chanson des étoiles, le ciel s'allume.",
+      "mission2": "L'astuce de Choon pour retenir l'ordre : c'est un sandwich. Les deux phrases A sont le pain à l'extérieur, et B est la garniture au milieu.",
+      "think": "À quoi réfléchir",
+      "think1": "Quelle partie de la chanson monte, et quelle partie redescend ?",
+      "think2": "Pourquoi la phrase B est-elle jouée deux fois au milieu ?",
+      "think3": "Si une étoile montait d'une ligne, la chanson serait-elle plus aiguë ou plus grave à cet endroit ?",
+      "secrets": "Lumière des étoiles cachée",
+      "secrets1": "Quand le ciel s'allume, essaie une nouvelle idée. Chacune cache un badge.",
+      "help": {
+        "renameChunks": {
+          "title": "Nommer tes trois phrases",
+          "text": "Le Créateur de phrases appelle tes phrases enregistrées action, action1 et action2. Clique sur un nom, tape ce que tu veux à la place, et change les blocs « faire » pour qu'ils correspondent. A1, A2 et B gardent la forme de la chanson facile à lire, mais Twinkle et Sparkle marchent tout aussi bien.",
+          "why": "C'est exactement pour ça que les musiciens nomment les parties avec des lettres : les lettres montrent la forme d'un coup d'œil."
+        },
+        "changeOctave": {
+          "title": "Faire monter une étoile",
+          "text": "Chaque bloc « hauteur » a un nom et une octave, et cette chanson utilise 4 du début à la fin. Change l'une d'elles pour un autre nombre : 5 fait monter cette note, 3 la fait descendre. Essaie sur la dernière note d'une phrase et écoute où la phrase atterrit.",
+          "why": "Le même nom de note dans une autre octave, c'est la même étoile vue de plus loin : plus haute, mais toujours la même note."
+        },
+        "useTranspose": {
+          "title": "Déplacer toute la chanson",
+          "text": "Mets les blocs « faire » qui sont sous « commencer » dans un bloc « transposer en demi-tons ». Chaque note bouge de ce nombre de demi-tons, et la chanson garde sa forme."
+        },
+        "starDance": {
+          "title": "Dessiner pendant qu'elle chante",
+          "text": "Mets un bloc pour tourner dans une de tes actions de phrase, pour que la tortue bouge à chaque phrase, puis ajoute un bloc « avancer » en dessous. N'importe quel angle dessine quelque chose, et chaque phrase laisse sa propre forme sur la scène.",
+          "why": "Voir les phrases dessinées côte à côte montre que A1 et A2 ont la même forme, mais commencent sur des notes différentes."
+        },
+        "harmonize": {
+          "title": "Ajouter une deuxième voix",
+          "text": "Ajoute un deuxième bloc « commencer » et appelle les mêmes actions de phrase en dessous, pour que deux tortues chantent ensemble quand tu appuies sur Jouer. Mets un bloc « transposer en demi-tons » autour de la deuxième pile, et les voix s'écartent pour faire une harmonie.",
+          "why": "Deux voix qui chantent le même air à une distance fixe, c'est la plus ancienne forme d'harmonie qui existe."
+        }
+      },
+      "notYet": {
+        "title": "Les étoiles sont encore pâles",
+        "text": "Choon entend une partie de la chanson des étoiles. Enregistre les trois phrases du Créateur de phrases comme actions : do do sol sol la la sol, puis fa fa mi mi ré ré do, puis sol sol fa fa mi mi ré. Appelle-les sous « commencer » dans l'ordre A1 A2 B B A1 A2."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 8",
+        "2": "Page du journal du capitaine n° 8",
+        "3": "Trésor trouvé : la Grande Mélodie est de nouveau complète, et chaque île que tu as réveillée la chante à son tour."
+      },
+      "badges": {
+        "starSongKeeper": {
+          "label": "Gardien de la chanson des étoiles",
+          "message": "Étoile après étoile, le sommet s'allume et la Grande Mélodie revient. Lyra écrit la dernière page du journal du Capitaine Cadence."
+        },
+        "sandwichNamer": {
+          "label": "Nommeur de sandwich",
+          "message": "Découverte cachée : Nommeur de sandwich. Tes phrases ont des noms que tu as choisis, alors la forme se lit comme une recette."
+        },
+        "highStar": {
+          "label": "Étoile haute",
+          "message": "Découverte cachée : Étoile haute. Une note brille maintenant depuis une autre octave."
+        },
+        "starVariation": {
+          "label": "Variation des étoiles",
+          "message": "Découverte cachée : Variation des étoiles. Tu as déplacé toute la chanson ailleurs, comme Mozart l'a fait avec cet air-là."
+        },
+        "starDancer": {
+          "label": "Danseur des étoiles",
+          "message": "Découverte cachée : Danseur des étoiles. La tortue tourne avec la mélodie et dessine le ciel pendant qu'elle chante."
+        },
+        "secondVoice": {
+          "label": "Deuxième voix",
+          "message": "Pièce au trésor secrète trouvée. Un deuxième bloc « commencer » se joint au chant, et la chanson des étoiles a une harmonie."
+        }
+      }
+    },
+    "9": {
+      "title": "Le Phare de la Pulsation",
+      "journalTitle": "Phare de la Pulsation",
+      "doneTitle": "La lampe bat de nouveau",
+      "learned": {
+        "1": "La pulsation",
+        "2": "Le battement",
+        "3": "La métrique"
+      },
+      "story1": "Après le sommet, la mer devient sombre. Un phare se dresse là, avec sa grande lampe immobile, car le gardien qui comptait ses tours est parti depuis longtemps. « Toutes les îles réglaient leurs horloges sur cette lumière, dit Choon. Donne-lui un cœur qui bat, et elle se réveillera. »",
+      "story2": "Lyra pose la main sur sa poitrine et sent son propre pouls : un, deux, un, deux. « Voilà ce dont la lampe a besoin, dit-elle. Un battement qui ne s'égare jamais. »",
+      "mission": "Tic et tac",
+      "mission1": "Un bloc « toujours » tourne déjà dans ton espace de travail avec une note de tambour dedans. Ajoute une deuxième note avec un tambour dedans et donne-lui un tambour différent, pour que la lampe fasse tic et tac au lieu de se répéter. Appuie sur Jouer, puis vérifie le phare.",
+      "secrets": "Engrenages cachés",
+      "secrets1": "Quand la lampe tourne, essaie un nouvel engrenage. Chacun cache un badge.",
+      "help": {
+        "swingPendulum": {
+          "title": "Faire balancer le pendule",
+          "text": "Mets un bloc « définir le cap » dans chaque note de la boucle : un tourné un peu à gauche, un un peu à droite. La tortue se balance comme le bras d'un métronome."
+        },
+        "changeTempo": {
+          "title": "Changer le tempo",
+          "text": "Mets un bloc « tempo principal » au-dessus du bloc « toujours » et change le nombre de battements par minute. Un nombre plus grand fait courir la lampe, un plus petit la fait se reposer."
+        },
+        "setMeter": {
+          "title": "Régler la métrique",
+          "text": "Mets un bloc « définir la métrique » au-dessus du bloc « toujours », par exemple 4 temps de 1/4. Maintenant, le programme compte les temps par mesures."
+        },
+        "colorBeat": {
+          "title": "Colorier chaque battement",
+          "text": "Quand un bloc « définir la métrique » compte, le bloc « compte des battements » donne le temps où tu es. Mets « compte des battements » dans « définir la teinte », et la lampe change de couleur à chaque temps. Multiplie-le d'abord si les couleurs se ressemblent trop, parce que la teinte va de 0 à 100.",
+          "why": "Entendre le battement et le voir en même temps aide beaucoup à sentir la différence entre battement et rythme."
+        }
+      },
+      "notYet": {
+        "title": "La lampe dort encore",
+        "text": "Choon entend un tambour qui tourne en rond, mais un métronome a besoin de deux sons différents pour faire tic et tac. Ajoute une autre note avec un tambour dans le bloc « toujours » et donne-lui un tambour différent, puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 9",
+        "2": "Page du journal du capitaine n° 9",
+        "3": "Indice du trésor : la lumière garde le temps pour toutes les îles à la fois."
+      },
+      "badges": {
+        "beaconKeeper": {
+          "label": "Gardien du phare",
+          "message": "Tic, tac. La grande lampe tourne avec ton battement, et un rayon balaie la mer."
+        },
+        "pendulumSwinger": {
+          "label": "Balanceur de pendule",
+          "message": "Découverte cachée : Balanceur de pendule. La tortue penche à gauche et à droite avec le battement, comme un vrai métronome."
+        },
+        "tempoMaster": {
+          "label": "Maître du tempo",
+          "message": "Découverte cachée : Maître du tempo. La lampe peut courir comme un cœur qui s'emballe ou se reposer comme un cœur qui dort."
+        },
+        "meterMarker": {
+          "label": "Marqueur de métrique",
+          "message": "Découverte cachée : Marqueur de métrique. Lyra écrit combien de temps et de quelle sorte, et la lampe se met à compter par mesures."
+        },
+        "beatPainter": {
+          "label": "Peintre des battements",
+          "message": "Découverte cachée : Peintre des battements. Le rayon change de couleur à chaque temps, alors tu peux voir la pulsation en plus de l'entendre."
+        }
+      }
+    },
+    "10": {
+      "title": "Les Pierres chantantes",
+      "journalTitle": "Pierres chantantes",
+      "doneTitle": "Les pierres répondent à ta main",
+      "learned": {
+        "1": "Les événements de clic",
+        "2": "Les actions",
+        "3": "Les programmes interactifs"
+      },
+      "story1": "Sur le dernier rivage, une rangée de grandes pierres se dresse dans le sable. Lyra en touche une, et rien ne se passe. « Elles ne sont pas cassées, dit Choon. Elles attendent. Une pierre comme ça ne chante que si quelqu'un la touche, et quelqu'un doit lui dire quoi chanter. »",
+      "story2": "Sur un vrai piano, une touche pousse un marteau, le marteau frappe une corde, et la corde chante. Ici, un clic est le marteau, et la note que tu choisis est la corde.",
+      "mission": "Deux pierres, deux voix",
+      "mission1": "Une pierre marche déjà. Sa tortue, qui s'appelle sol, écoute avec « quand on clique sur la tortue », et l'action qui va avec joue sol. Copie les blocs « commencer », « quand on clique sur la tortue » et « action » pour construire une deuxième touche avec son propre nom et sa propre note, appuie sur Jouer, puis clique sur tes pierres.",
+      "secrets": "Voix cachées",
+      "secrets1": "Quand deux pierres te répondent, essaie une nouvelle idée. Chacune cache un badge.",
+      "help": {
+        "nameKeys": {
+          "title": "Nommer tes touches",
+          "text": "Mets un bloc « définir le nom » en haut de la pile « commencer » de chaque touche et donne à chaque touche son propre nom, comme do et ré."
+        },
+        "spreadKeys": {
+          "title": "Écarter les touches",
+          "text": "Mets un bloc « définir xy » en haut de la pile « commencer » de chaque touche, avec un x différent pour chaque touche, pour que les pierres soient bien séparées sur le sable."
+        },
+        "addDrum": {
+          "title": "Ajouter un tambour",
+          "text": "Mets un bloc « tambour » dans une note d'une des actions de touche, pour que cette pierre réponde avec un tambour sous sa note."
+        },
+        "addAvatar": {
+          "title": "Ajouter un avatar",
+          "text": "Mets un bloc « avatar » en haut de la pile « commencer » d'une touche et choisis une image, pour que chaque touche ait son propre visage."
+        }
+      },
+      "notYet": {
+        "title": "Les pierres restent silencieuses",
+        "text": "Choon entend une pierre répondre à ta main, mais un piano a besoin de plus d'une touche. Copie les blocs pour construire une deuxième touche avec sa propre note, puis appuie sur Vérifier mon travail."
+      },
+      "rewards": {
+        "1": "Morceau de mélodie n° 10",
+        "2": "Page du journal du capitaine n° 10",
+        "3": "Indice du trésor : une pierre ne répond qu'à la main qui la touche."
+      },
+      "badges": {
+        "stoneSinger": {
+          "label": "Chanteur des pierres",
+          "message": "Tu touches la première pierre et elle chante, puis la deuxième répond avec une autre voix. Le rivage a de nouveau un piano."
+        },
+        "keyNamer": {
+          "label": "Nommeur de touches",
+          "message": "Découverte cachée : Nommeur de touches. Chaque pierre connaît maintenant son propre nom, alors Lyra peut appeler n'importe laquelle."
+        },
+        "keySpacer": {
+          "label": "Écarteur de touches",
+          "message": "Découverte cachée : Écarteur de touches. Les pierres sont bien séparées sur le sable, alors ta main n'en touche jamais deux à la fois."
+        },
+        "drumKey": {
+          "label": "Touche tambour",
+          "message": "Découverte cachée : Touche tambour. Une pierre répond avec un tambour sous sa note, et le sable tremble un peu."
+        },
+        "avatarKey": {
+          "label": "Visage de la pierre",
+          "message": "Découverte cachée : Visage de la pierre. Chaque touche a son propre visage, et le rivage te regarde."
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import type { StageService } from '../../stage/services';
-import { findTurtle } from '../turtles';
+import { setPenColor } from '../turtle-setting';
 
 export default defineBlock({
   name: 'set-color',
@@ -16,11 +15,6 @@ export default defineBlock({
   // A number is read as a hue, so 0 is red.
   slots: { color: { type: 'stage.color', default: 0 } },
   run(ctx, { color }) {
-    const read = ctx.service<StageService>('stage').readColor(color);
-    if (read === undefined) return ctx.fail('notColor');
-    const turtle = findTurtle(ctx);
-    turtle.hue = read.hue;
-    turtle.shade = read.shade;
-    turtle.grey = read.grey;
+    if (!setPenColor(ctx, color)) ctx.fail('notColor');
   },
 });

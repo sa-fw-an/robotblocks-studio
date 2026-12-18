@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "শুরু করো"
-    },
-    "types": {
-      "number": "সংখ্যা",
-      "text": "টেক্সট"
+  "pickers": {
+    "ok": "ঠিক আছে",
+    "close": "বন্ধ",
+    "typeValue": "একটা মান লেখো",
+    "quickPicks": "চটজলদি বাছাই",
+    "choices": "বিকল্পগুলো",
+    "keys": "সংখ্যার কী",
+    "deleteLast": "শেষ অঙ্কটা মুছে দাও",
+    "changeSign": "যোগ বা বিয়োগ চিহ্ন বদলাও",
+    "point": "দশমিক বিন্দু",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "names": "নামগুলো",
+    "newName": "নতুন নাম",
+    "files": "ফাইলগুলো",
+    "noFiles": "এই প্রকল্পে এখনও কোনো ফাইল নেই।",
+    "problems": {
+      "unreadable": "ওটা পড়া যাচ্ছে না, তাই আগের ঠিক মানটাই থাকছে।",
+      "tooSmall": "{min} বা তার বেশি বাছো।",
+      "notMoreThan": "{more}-এর চেয়ে বড় একটা সংখ্যা বাছো।",
+      "tooBig": "{max} বা তার কম বাছো।",
+      "notWhole": "একটা পূর্ণ সংখ্যা বাছো।",
+      "notAllowed": "এগুলোর একটা বাছো: {allowed}।",
+      "empty": "এটা খালি রাখা যাবে না।"
     }
   },
+  "access": {
+    "workspace": "ব্লক",
+    "emptyWorkspace": "ব্লক, খালি",
+    "stack": "স্ট্যাক {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "খালি",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "placeholder": "{name}, পাওয়া যাচ্ছে না",
+    "hiddenBlocks": "লুকানো ব্লক: {count}",
+    "insideBlock": "{block}-এর ভেতরে",
+    "insideMouth": "{block}-এর ভেতরে, {mouth}",
+    "inSlot": "{block}-এর {slot} ঘরে",
+    "position": "{count}টির মধ্যে {position} নম্বর ব্লক",
+    "shapes": {
+      "command": "নির্দেশ",
+      "holder": "ধারক",
+      "start": "শুরু করো",
+      "end": "শেষ",
+      "value": "মান, {type}",
+      "yes-no": "হ্যাঁ বা না"
+    },
+    "mouthsOne": "1টি মুখ",
+    "mouthsMany": "{count}টি মুখ",
+    "types": {
+      "number": "সংখ্যা",
+      "text": "টেক্সট",
+      "yes-no": "হ্যাঁ বা না",
+      "anything": "যেকোনো কিছু"
+    },
+    "spots": {
+      "next": "{block}-এর পরে",
+      "aboveStack": "{block}-এর ওপরে",
+      "newStack": "এখানে নতুন স্ট্যাক"
+    },
+    "onlyChoice": "{spot}, একমাত্র বিকল্প",
+    "pickedUp": "{block} সরানো হচ্ছে। তীর কী দিয়ে জায়গা বাছো, Enter চাপলে বসবে, Escape চাপলে বাতিল।",
+    "nowhereToMove": "{block} কোথাও সরানো যাবে না",
+    "moved": "{block} সরানো হলো",
+    "notMoved": "{block} আগের জায়গাতেই রইল",
+    "moveCancelled": "সরানো বাতিল হলো",
+    "pulledOut": "{slot} টেনে বের করা হলো",
+    "cantPullOut": "{slot} টেনে বের করা যাবে না",
+    "deleted": "{block} মুছে ফেলা হলো",
+    "cut": "{block} কাটা হলো",
+    "selectedOne": "1টি ব্লক বাছা হয়েছে",
+    "selectedMany": "{count}টি ব্লক বাছা হয়েছে",
+    "selectionCleared": "বাছাই মুছে দেওয়া হলো",
+    "selectionDeleted": "বাছা ব্লকগুলো মুছে ফেলা হলো",
+    "selectionCut": "বাছা ব্লকগুলো কাটা হলো",
+    "selectionCopied": "বাছা ব্লকগুলো কপি করা হলো",
+    "selectionDuplicated": "বাছা ব্লকগুলোর ডুপ্লিকেট বানানো হলো",
+    "failed": "{block}-এ সমস্যা: {problem}",
+    "undid": "ফেরানো হলো: {label}",
+    "collapsed": "গোটানো",
+    "collapsedNow": "{block} গোটানো হলো",
+    "expandedNow": "{block} খোলা হলো",
+    "cantCollapse": "{block} গোটানো যাবে না",
+    "redid": "আবার করা হলো: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "জোড়ো। বাজাও। বানাও।",
+      "skipIntro": "বাদ দাও",
+      "anyKey": "শুরু করতে যেকোনো কী চাপো",
+      "pickerTitle": "আজ কে বানাচ্ছে?",
+      "pickerAbout": "প্রথমে কী বানাতে চাও বাছো। তার ব্লক আর টুল আগে দেখা যাবে।",
+      "pickerHelp": "এটা যেকোনো সময় সেটিংসে বদলাতে পারো। বাছতে তীর কী আর শুরু করতে Enter চাপো।",
+      "begin": "শুরু করো",
+      "skipPicker": "বাদ দাও",
+      "home": "হোম",
+      "homeTitle": "আবার স্বাগতম",
+      "closeHome": "হোম বন্ধ করো",
+      "lastProject": "শেষ প্রকল্প",
+      "continue": "চালিয়ে যাও",
+      "savedWhen": "সংরক্ষিত {when}",
+      "savedJustNow": "এইমাত্র সংরক্ষিত",
+      "newProject": "নতুন প্রকল্প",
+      "newProjectAbout": "খালি কর্মক্ষেত্র দিয়ে শুরু করো",
+      "examples": "উদাহরণ",
+      "examplesAbout": "চালানোর জন্য তৈরি একটা প্রকল্প খোলো",
+      "myProjects": "আমার প্রকল্প",
+      "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "কিছু একটা গোলমাল হয়েছে। বারবার হলে পেজটা আবার লোড করো।",
     "spaces": {
       "toolbar": "টুলবার",
+      "palettes": "প্যালেট",
       "workspace": "কর্মক্ষেত্র",
+      "stage": "মঞ্চ",
+      "tools": "টুল",
       "status": "অবস্থা"
     },
+    "untitled": "নামহীন প্রকল্প",
     "undo": "পূর্বাবস্থায় ফেরান",
-    "play": "খেলা",
+    "redo": "আবার করো",
+    "runControls": "চালানোর নিয়ন্ত্রণ",
+    "play": "বাজাও",
     "stop": "থামুন",
     "pause": "বিরতি",
+    "resume": "আবার চালাও",
+    "step": "এক ধাপ",
+    "normal": "স্বাভাবিক",
+    "slow": "ধীরে",
+    "speedNow": "{slow} (এখন {speed})",
+    "noStartHint": "“শুরু করো” ব্লক যোগ করো, তারপর “বাজাও” চাপো।",
+    "runStatus": {
+      "running": "চলছে",
+      "paused": "থেমে আছে",
+      "stopped": "থামানো হয়েছে"
+    },
+    "saveState": {
+      "saved": "সংরক্ষিত",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "failed": "সংরক্ষিত হয়নি"
+    },
+    "seed": "বীজ {seed}",
+    "pieceFailed": "এই অংশটা কাজ করা বন্ধ করেছে",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "সেটিংস",
+    "more": "আরও",
+    "notifications": {
+      "close": "বন্ধ",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "সাহায্য",
+      "blockHelp": "ব্লকের সাহায্য",
+      "shortcuts": "কীবোর্ড শর্টকাট",
+      "about": "পরিচিতি"
+    },
+    "blockHelp": {
+      "title": "ব্লকের সাহায্য",
+      "close": "ব্লকের সাহায্য বন্ধ করো",
+      "search": "ব্লক খোঁজো",
+      "noMatches": "তোমার খোঁজের সাথে কোনো ব্লক মেলেনি।"
+    },
+    "about": {
+      "title": "RobotBlocks Studio পরিচিতি",
+      "close": "পরিচিতি বন্ধ করো",
+      "name": "RobotBlocks Studio",
+      "version": "সংস্করণ {version}",
+      "licenceTitle": "লাইসেন্স",
+      "licence": "RobotBlocks Studio একটি মুক্ত সফটওয়্যার, যা GNU Affero General Public License-এর সংস্করণ 3 বা তার পরের কোনো সংস্করণের অধীনে দেওয়া (AGPL-3.0-or-later)।",
+      "licenceMeaning": "সহজ কথায়: যে কেউ এটা ব্যবহার করতে, শিখতে, অন্যকে দিতে আর বদলাতে পারে। কেউ বদলানো কপি অন্যকে দিলে, বা অন্যদের ব্যবহারের জন্য অনলাইনে চালালে, তার কোডও একই লাইসেন্সে সবাইকে দিতে হবে।",
+      "thanksTitle": "ধন্যবাদ",
+      "builtOn": "আগের ওপেন-সোর্স কাজের ওপর তৈরি: কিছু উদাহরণ প্রকল্প, শব্দ, তালিকা আর কোড অন্য মুক্ত প্রকল্প থেকে এসেছে। কোডের সাথে থাকা NOTICE.md ফাইলে লেখা আছে কারা সেগুলো বানিয়েছেন।",
+      "translators": "যাঁরা শব্দগুলো অন্য ভাষায় অনুবাদ করেছেন, তাঁদের সবাইকে ধন্যবাদ।"
+    },
+    "settings": {
+      "title": "সেটিংস",
+      "close": "সেটিংস বন্ধ করো",
+      "search": "সেটিংস খোঁজো",
+      "noMatches": "তোমার খোঁজের সাথে কোনো সেটিং মেলেনি।",
+      "sections": {
+        "general": "সাধারণ",
+        "look": "চেহারা আর আকার",
+        "plugins": "প্লাগইন"
+      },
+      "reset": "আগের মতো করে দাও",
+      "scope": {
+        "user": "সব প্রকল্প",
+        "project": "এই প্রকল্প"
+      },
+      "range": "{min} থেকে {max} পর্যন্ত।",
+      "steps": {
+        "change": "একটা সেটিং বদলাও",
+        "reset": "সেটিং আগের মতো করো"
+      },
+      "theme": {
+        "label": "থিম",
+        "help": "হালকা, গাঢ়, বেশি কনট্রাস্ট, বা এই যন্ত্রের মতো। সঙ্গে সঙ্গে বদলায়।",
+        "light": "হালকা",
+        "dark": "গাঢ়",
+        "high-contrast": "বেশি কনট্রাস্ট",
+        "system": "সিস্টেমের মতো"
+      },
+      "language": {
+        "label": "ভাষা",
+        "help": "ব্লকে আর উইন্ডোতে লেখা শব্দ।"
+      },
+      "textSize": {
+        "label": "লেখার আকার",
+        "help": "উইন্ডোর শব্দগুলোর আকার।",
+        "small": "ছোট",
+        "normal": "স্বাভাবিক",
+        "large": "বড়",
+        "extra-large": "অনেক বড়"
+      },
+      "blockStyle": {
+        "label": "ব্লকের ধরন",
+        "help": "নরম রং শান্ত; ক্লাসিক রং উজ্জ্বল।",
+        "soft": "নরম",
+        "classic": "ক্লাসিক"
+      },
+      "blockSize": {
+        "label": "ব্লকের আকার",
+        "help": "বড় ব্লকে ট্যাপ করা সহজ।",
+        "normal": "স্বাভাবিক",
+        "large": "বড়",
+        "extra-large": "অনেক বড়"
+      },
+      "slowSpeed": {
+        "label": "ধীর গতি",
+        "help": "“ধীরে” চালু থাকলে প্রতিটি ব্লকের মাঝে কত সেকেন্ড অপেক্ষা করবে।"
+      },
+      "pluginsIntro": "প্লাগইন ব্লক আর টুল যোগ করে। তোমার প্রিসেটে যেগুলো নেই, সেগুলো চালু করো।",
+      "whatYouMake": {
+        "label": "তুমি কী বানাও",
+        "help": "কোন ব্লক আর টুল আগে দেখা যাবে। এটা বদলালে নিচের প্লাগইনগুলোও বদলায়।"
+      },
+      "server": {
+        "label": "সার্ভারের ঠিকানা",
+        "help": "তোমার কম্পিউটারের একটা সার্ভার “জিজ্ঞাসা” আর “প্ল্যানেট” যোগ করতে পারে। নিজে নিজে কাজ করতে খালি রাখো।",
+        "example": "http://localhost:8787",
+        "off": "তুমি নিজে নিজে কাজ করছ।",
+        "connecting": "যুক্ত হচ্ছে…",
+        "lost": "সংযোগ হারিয়ে গেছে, আবার চেষ্টা হচ্ছে। দেখো সার্ভার চলছে কি না।",
+        "connected": "যুক্ত হয়েছে: এই সার্ভারে আছে {features}।",
+        "offersNothing": "যুক্ত হয়েছে, কিন্তু এই সার্ভারে এখনও কিছু নেই।",
+        "badAddress": "এটা ওয়েব ঠিকানা নয়। ঠিকানা শুরু হয় http:// বা https:// দিয়ে।",
+        "turnOn": "{plugins} চালু করো",
+        "allOn": "এতে যা আছে সব চালু আছে"
+      },
+      "install": "অ্যাপ ইনস্টল করো",
+      "installHelp": "RobotBlocks Studio এই ডিভাইসে রাখো, যাতে এটা অ্যাপের মতো খোলে, ইন্টারনেট ছাড়াও।"
+    },
     "project": {
-      "newProject": "নতুন প্রকল্প",
-      "myProjects": "আমার প্রকল্প…",
-      "shortcuts": "কীবোর্ড শর্টকাট"
+      "close": "আমার প্রকল্প বন্ধ করো"
+    },
+    "projectMenu": {
+      "label": "প্রকল্প",
+      "button": "{title}, প্রকল্পের মেনু",
+      "close": "প্রকল্পের মেনু বন্ধ করো",
+      "save": "সংরক্ষণ করুন",
+      "saveHelp": "এই ডিভাইসে ফাইল হিসেবে রেখে দাও।",
+      "saveCopy": "একটা কপি সংরক্ষণ করো",
+      "saveCopyHelp": "একই ব্লক দিয়ে একটা নতুন ফাইল।",
+      "open": "খোলো…",
+      "openHelp": "“আমার প্রকল্প” বা কোনো ফাইল থেকে একটা প্রকল্প।",
+      "newProject": "নতুন",
+      "newProjectHelp": "খালি কর্মক্ষেত্র দিয়ে শুরু করো।",
+      "examples": "উদাহরণ…",
+      "examplesHelp": "চালানো আর বদলানোর জন্য তৈরি প্রকল্প।",
+      "export": "এক্সপোর্ট…",
+      "exportHelp": "অন্যকে দেওয়ার জন্য ছবি, শব্দ বা ফাইল বানাও।",
+      "fileOf": "একটা .{extension} ফাইল"
+    },
+    "examples": {
+      "title": "উদাহরণ",
+      "close": "উদাহরণ বন্ধ করো",
+      "intro": "একটা উদাহরণ বাছো, তার একটা কপি নতুন প্রকল্প হিসেবে খুলবে।",
+      "missingBlocks": "এর কিছু ব্লক এখনও অ্যাপে নেই",
+      "openFailed": "এই উদাহরণটা খোলা গেল না। তুমি অনলাইনে আছ কি না দেখো, তারপর আবার চেষ্টা করো।",
+      "search": "উদাহরণ খোঁজো",
+      "noMatches": "তোমার খোঁজের সাথে কোনো উদাহরণ মেলেনি।"
     },
     "shortcuts": {
       "title": "কীবোর্ড শর্টকাট",
+      "close": "কীবোর্ড শর্টকাট বন্ধ করো",
+      "keys": "কী",
+      "action": "কী করে",
+      "groups": {
+        "app": "সব জায়গায়",
+        "editor": "ব্লক",
+        "moving": "ব্লক সরানো",
+        "plugins": "প্লাগইন থেকে"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "বাজাও বা থামাও। কী পড়ে এমন প্রোগ্রাম চলার সময় Space প্রোগ্রামের কাছে যায়: তখন Escape দিয়ে থামাও"
+        },
         "play": {
-          "action": "খেলা"
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "বাজাও"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "যা খোলা আছে বন্ধ করো, বা থামাও"
         },
         "undo": {
+          "keys": "Ctrl/Cmd+Z",
           "action": "পূর্বাবস্থায় ফেরান"
         },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "আবার করো"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "ফাইলে সংরক্ষণ করুন"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "একটা ফাইল খোলো"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "উইন্ডোর পরের বা আগের অংশে যাও"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "পাশের প্যানেল লুকাও বা দেখাও"
+        },
+        "help": {
+          "keys": "?",
+          "action": "বাছা ব্লকের সাহায্য"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "পরের বা আগের ব্লক"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "ব্লকের ভেতরে যাও"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "যে ব্লক এটাকে ধরে আছে, সেখানে বেরিয়ে যাও"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "স্ট্যাকের প্রথম বা শেষ ব্লক"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "পরের বা আগের স্ট্যাক"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "ঘরের বাছাই-তালিকা খোলো, বা ব্লক তুলে নাও"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "নিচের ব্লকগুলো বাদে শুধু এই ব্লকটা তুলে নাও"
+        },
+        "run": {
+          "keys": "R",
+          "action": "এই স্ট্যাকটা চালাও"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "ব্লকটা মুছে দাও"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "ব্লকটা গোটাও বা খোলো"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "ঘরের মানটা ব্লক হিসেবে টেনে বের করো"
+        },
+        "menu": {
+          "keys": "Shift+F10, মেনু কী",
+          "action": "ব্লকের মেনু"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "প্যালেটে যাও"
+        },
+        "search": {
+          "keys": "/",
+          "action": "প্যালেটে খোঁজো"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "খোঁজার বাক্সে: সবচেয়ে ওপরের ফলাফল যোগ করো"
+        },
+        "pan": {
+          "keys": "Alt+তীর কী",
+          "action": "দৃশ্য সরাও"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "কপি, কাটা, পেস্ট, ডুপ্লিকেট"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "জুম ইন, জুম আউট, আবার 100%-এ"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "সব ব্লক দেখাও"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "বাজাও"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "থামুন"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "মঞ্চকে পুরো পর্দা জুড়ে দেখাও, বা তার জানালায় ফিরিয়ে দাও"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "দৃশ্য ওপরে বা নিচে সরাও"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "কোনো ব্লক বাছা না থাকলে: কর্মক্ষেত্রের একদম নিচে যাও"
+        },
+        "moveStack": {
+          "keys": "Shift+তীর কী",
+          "action": "বাছা স্ট্যাকগুলো, বা বাছা ব্লকের স্ট্যাক সরাও"
+        },
         "chooseSpot": {
-          "keys": "তীর কী"
+          "keys": "তীর কী",
+          "action": "ব্লকটা কোথায় যাবে বাছো"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "ওখানে বসিয়ে দাও"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "আগের জায়গায় ফিরিয়ে দাও"
         }
       }
     },
+    "openReport": {
+      "label": "খোলার সময় আমরা যা বদলেছি",
+      "close": "ঠিক আছে, বন্ধ করো",
+      "fixedOne": "এই প্রকল্পে আমরা 1টি সমস্যা ঠিক করেছি।",
+      "fixedMany": "এই প্রকল্পে আমরা {count}টি সমস্যা ঠিক করেছি।",
+      "needsPluginOne": "1টি ব্লকের জন্য {plugin} প্লাগইন দরকার।",
+      "needsPluginMany": "{count}টি ব্লকের জন্য {plugin} প্লাগইন দরকার।",
+      "notInAppOne": "1টি ব্লক এই অ্যাপে নেই, তাই সেটা ধূসর ব্লক হিসেবে দেখাবে, আর কোনো স্ট্যাক সেখানে পৌঁছালে থেমে যাবে।",
+      "notInAppMany": "{count}টি ব্লক এই অ্যাপে নেই, তাই সেগুলো ধূসর ব্লক হিসেবে দেখাবে, আর কোনো স্ট্যাক সেগুলোর কোনোটায় পৌঁছালে থেমে যাবে।",
+      "unknownOne": "1টি ব্লক RobotBlocks Studio-র এই সংস্করণের কাছে নতুন, তাই সেটা ব্যবহার করা যাবে না।",
+      "unknownMany": "{count}টি ব্লক RobotBlocks Studio-র এই সংস্করণের কাছে নতুন, তাই সেগুলো ব্যবহার করা যাবে না।",
+      "newerPlugin": "এই প্রকল্পে {plugin} প্লাগইনের নতুন সংস্করণ ব্যবহার হয়েছে, তাই কিছু ব্লক এখনও ব্যবহার করা যাবে না।",
+      "upgradeFailed": "আমরা {plugin} ব্লকগুলো হালনাগাদ করতে পারিনি, তাই আপাতত সেগুলো ব্যবহার করা যাবে না।",
+      "missingAsset": "{name} ফাইলটা পাওয়া যাচ্ছে না।",
+      "tooManyBlocks": "কিছুই যোগ হয়নি: একটা প্রকল্পে বড়জোর 50,000টি ব্লক রাখা যায়।"
+    },
+    "stageMoveHelp": "তীর কী দিয়ে মঞ্চ সরাও। Shift আর তীর কী দিয়ে এর আকার বদলাও।",
+    "tools": {
+      "maximize": "বড় করো",
+      "restore": "আগের আকারে ফেরাও",
+      "dock": "পাশের প্যানেলের পাশে আটকে দাও",
+      "undock": "উইন্ডোর ওপরে ভাসিয়ে রাখো",
+      "close": "বন্ধ",
+      "docked": "আটকানো টুল",
+      "moveHelp": "Alt আর তীর কী দিয়ে এই উইন্ডো সরাও। Alt, Shift আর তীর কী দিয়ে এর আকার বদলাও।",
+      "stopped": "এই টুলটা কাজ করা বন্ধ করেছে।",
+      "reopen": "আবার খোলো",
+      "closeQuestion": "ব্লক না বানিয়েই {tool} বন্ধ করবে?",
+      "closeYes": "বন্ধ",
+      "closeNo": "খোলা রাখো",
+      "minimize": "ছোট করো",
+      "backToWindow": "উইন্ডোতে ফেরাও",
+      "minimizeStage": "মঞ্চ ছোট করো",
+      "maximizeStage": "মঞ্চ বড় করো"
+    },
+    "export": {
+      "working": "{name} বানানো হচ্ছে…",
+      "done": "{name} তৈরি।",
+      "failed": "{name} বানানো গেল না।"
+    },
+    "toolsList": {
+      "search": "টুল খোঁজো",
+      "noMatches": "তোমার খোঁজের সাথে কোনো টুল মেলেনি।",
+      "moreTools": "আরও টুল",
+      "noTools": "এখনও কোনো টুল চালু করা হয়নি।",
+      "turnOn": "টুল চালু করো"
+    },
+    "presets": {
+      "saveTitle": "প্রিসেট হিসেবে সংরক্ষণ",
+      "openTitle": "প্রিসেট খোলো",
+      "close": "বন্ধ",
+      "saveIntro": "এখন চালু থাকা প্লাগইন আর তোমার সেটিংস একটা প্রিসেট ফাইলে সংরক্ষণ করে, যেটা তুমি তোমার ক্লাসের সাথে ভাগ করতে পারো। থিম আর ভাষা প্রত্যেকের নিজের মতোই থাকে।",
+      "nameLabel": "প্রিসেটের নাম",
+      "save": "প্রিসেট সংরক্ষণ করো",
+      "untitled": "আমার প্রিসেট",
+      "saved": "{name} সংরক্ষিত হয়েছে। ফাইলটা তোমার ক্লাসের সাথে ভাগ করো।",
+      "fileLabel": "একটা প্রিসেট ফাইল বাছো…",
+      "notPreset": "এটা প্রিসেট ফাইল নয়।",
+      "switchTitle": "প্রিসেট বদলাবে?",
+      "switchQuestion": "{name}-এ বদলাবে? তোমার প্রকল্প খোলাই থাকবে।",
+      "switchYes": "বদলাও",
+      "switchNo": "বাতিল করুন",
+      "saveButton": "প্রিসেট হিসেবে সংরক্ষণ…",
+      "openButton": "প্রিসেট খোলো…"
+    },
+    "tray": {
+      "label": "ছোট করা উইন্ডো",
+      "bringBack": "{name} ফিরিয়ে আনো"
+    },
     "languageName": "বাংলা",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "প্যালেট বারের চওড়া",
+    "rail": {
+      "label": "প্যালেট আর টুল",
+      "panel": "পাশের প্যানেল",
+      "blocks": "ব্লক",
+      "tools": "টুল",
+      "add": "যোগ করো",
+      "addTitle": "প্লাগইন যোগ করো",
+      "showPanel": "পাশের প্যানেল দেখাও",
+      "hidePanel": "পাশের প্যানেল লুকাও",
+      "nothingToAdd": "সব প্লাগইন আগেই তোমার সেটে আছে"
+    },
+    "phone": {
+      "bar": "দৃশ্য",
+      "views": "মূল জায়গা",
+      "palettes": "প্যালেট",
+      "blocks": "ব্লক",
+      "stage": "মঞ্চ",
+      "tools": "টুল"
+    },
+    "pseudoReversedName": "ইংরেজি, শব্দ উল্টো (পরীক্ষা)",
+    "pseudoRightToLeftName": "ইংরেজি, ডান থেকে বাঁয়ে (পরীক্ষা)",
+    "skipToBlocks": "ব্লকে চলে যাও",
+    "skipToStage": "মঞ্চে চলে যাও",
+    "skipToRunControls": "চালানোর বোতামে চলে যাও",
+    "spaceWithOneBlock": "{space}, 1টি ব্লক",
+    "spaceWithBlocks": "{space}, {count}টি ব্লক"
   },
   "storage": {
     "myProjects": "আমার প্রকল্প",
     "newProject": "নতুন প্রকল্প",
+    "openFile": "একটা ফাইল খোলো…",
+    "open": "খোলো",
+    "rename": "নাম বদলাও",
     "delete": "মুছুন",
     "save": "সংরক্ষণ করুন",
-    "cancel": "বাতিল করুন"
+    "cancel": "বাতিল করুন",
+    "untitled": "নামহীন",
+    "projectName": "প্রকল্পের নাম",
+    "noProjects": "এখনও কোনো প্রকল্প নেই। শুরু করতে একটা নতুন বানাও।",
+    "deleteQuestion": "এই প্রকল্পটা মুছবে? এটা আর ফেরানো যাবে না।",
+    "exportAll": "সব এক্সপোর্ট করো",
+    "importBackup": "ব্যাকআপ আনো…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "পুরোনো সংস্করণ ডাউনলোড করো",
+    "sameProject": "এই প্রকল্পটা আগেই “আমার প্রকল্প”-এ আছে:",
+    "replace": "এটা বদলে দাও",
+    "keepBoth": "দুটোই রাখো",
+    "fileType": "RobotBlocks প্রকল্প",
+    "openableFiles": "যে ফাইলগুলো RobotBlocks খুলতে পারে",
+    "openFailed": "ফাইলটা খোলা গেল না",
+    "saveFailed": "ফাইলটা সংরক্ষণ করা গেল না",
+    "saveFailedWords": "তোমার প্রকল্প এখনও এখানেই আছে। আবার চেষ্টা করো, বা অন্য কোথাও সংরক্ষণ করো।",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "বদলাবে না মেশাবে?",
+      "words": "“বদলাও” চাপলে এই প্রকল্পের জায়গায় {title} খুলবে। “মেশাও” চাপলে এর ব্লকগুলো এই প্রকল্পে যোগ হবে; এই প্রকল্পের সেটিংস যেমন আছে তেমনই থাকবে।",
+      "replace": "বদলাও",
+      "merge": "মেশাও",
+      "mergeStep": "একটা প্রকল্প মেশাও"
+    },
+    "saved": "সংরক্ষিত",
+    "saving": "সংরক্ষণ হচ্ছে…",
+    "full": "সংরক্ষণ করা গেল না। তোমার ব্রাউজারে আর জায়গা নেই। এখনই তোমার প্রকল্প ডাউনলোড করো।",
+    "download": "ডাউনলোড করো",
+    "openInAnotherTab": "এই প্রকল্পটা অন্য একটা ট্যাবে খোলা আছে।",
+    "updateTitle": "আপডেট তৈরি",
+    "updateReady": "নতুন সংস্করণ তৈরি। কাজ শেষ হলে আবার লোড করবে?",
+    "updateNeeded": "এই সংস্করণের দরকারি একটা ফাইল আর নেই। নতুন সংস্করণ পেতে আবার লোড করো।",
+    "reload": "আবার লোড করো",
+    "later": "পরে",
+    "fileProblems": {
+      "notAProject": "এটা RobotBlocks প্রকল্প নয়।",
+      "damaged": "এই প্রকল্প ফাইলটা নষ্ট হয়ে গেছে।",
+      "newerFormat": "এই প্রকল্পটা RobotBlocks Studio-র নতুন সংস্করণে বানানো। হালনাগাদ করতে আবার লোড করো।",
+      "badPath": "এই ফাইলের কিছু অংশ অদ্ভুত জায়গায় আছে, তাই আমরা এটা খুলিনি।",
+      "tooManyFiles": "এই ফাইলে অনেক বেশি অংশ আছে (1,000-এর বেশি)।",
+      "projectTooBig": "এই প্রকল্পটা খোলার জন্য খুব বড় (20 MB-এর বেশি)।",
+      "assetTooBig": "এই ফাইলের একটা শব্দ বা ছবি খুব বড় (20 MB-এর বেশি)।",
+      "assetsTooBig": "এই ফাইলের শব্দ আর ছবিগুলো মিলিয়ে খুব বড় (100 MB-এর বেশি)।",
+      "backupTooBig": "এই ব্যাকআপটা খোলার জন্য খুব বড় (500 MB-এর বেশি, বা কোনো একটা প্রকল্প 120 MB-এর বেশি)।",
+      "tooManyBlocks": "কিছুই যোগ হয়নি: একটা প্রকল্পে বড়জোর 50,000টি ব্লক রাখা যায়।"
+    }
   },
   "editor": {
+    "palettes": "প্যালেট",
+    "search": "ব্লক খোঁজো",
+    "clearSearch": "খোঁজা মুছে দাও",
+    "searchResults": "খোঁজার ফলাফল",
+    "expandAll": "সব খোলো",
+    "collapseAll": "সব গোটাও",
+    "openAllPalettes": "সব প্যালেট খোলো",
+    "closeAllPalettes": "সব প্যালেট বন্ধ করো",
+    "noResults": "কোনো ব্লক মেলেনি",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "choosePicture": "একটা ছবি বাছো",
+    "chooseSound": "একটা শব্দ বাছো",
+    "chooseFile": "একটা ফাইল বাছো",
     "close": "বন্ধ",
+    "trash": "ময়লার ঝুড়ি",
+    "trashEmpty": "ময়লার ঝুড়ি খালি।",
     "restore": "পুনরুদ্ধার করুন",
+    "restoreAll": "সব ফিরিয়ে আনো",
+    "showStack": "{stack} স্ট্যাকটা দেখাও",
+    "emptyTrash": "ময়লার ঝুড়ি খালি করো",
+    "emptyTrashAsk": "এই ব্লকগুলো চিরতরে মুছে দেবে?",
+    "emptyTrashYes": "হ্যাঁ, খালি করো",
+    "emptyTrashNo": "না, রেখে দাও",
+    "deletedJustNow": "এইমাত্র মোছা হয়েছে",
+    "deletedWhen": "মোছা হয়েছে {when}",
+    "moreBlocks": "আরও +{count}",
+    "deleteForever": "চিরতরে মুছে দাও",
+    "deleteForeverAsk": "এটা চিরতরে মুছে দেবে?",
+    "deleteForeverNo": "রেখে দাও",
+    "showAll": "সব ব্লক দেখাও",
     "zoomIn": "জুম ইন করুন",
     "zoomOut": "জুম আউট করুন",
+    "select": "ব্লক বাছো",
+    "blockMenu": "ব্লকের মেনু",
+    "workspaceMenu": "কর্মক্ষেত্রের মেনু",
     "help": "সাহায্য",
+    "example": {
+      "title": "উদাহরণ: টেনে বের করো, বা ট্যাপ করে যোগ করো",
+      "add": "{block}-এর উদাহরণ যোগ করো: {words}"
+    },
     "duplicate": "ডুপ্লিকেট",
+    "duplicateJustThis": "শুধু এই ব্লকটার ডুপ্লিকেট বানাও",
+    "takeOutJustThis": "শুধু এই ব্লকটা বের করে নাও",
     "copy": "কপি",
     "delete": "মুছুন",
+    "addSlot": "{slot} যোগ করো",
+    "removeSlot": "{slot} সরিয়ে দাও",
     "paste": "পেস্ট",
-    "undo": "পূর্বাবস্থায় ফেরান"
+    "tidyUp": "গুছিয়ে রাখো",
+    "needsPlugin": "এই ব্লকের জন্য {plugin} প্লাগইন দরকার।",
+    "belongsInside": "এটা একটা {block} ব্লকের ভেতরে সবচেয়ে ভালো কাজ করে।",
+    "warning": "সতর্কতা",
+    "blocksInTrashOne": "1টি ব্লক",
+    "collapse": "গোটাও",
+    "expand": "খোলো",
+    "expandBadge": "{hidden} খোলো",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block}-এ সমস্যা",
+    "showMe": "আমাকে দেখাও",
+    "blocksInTrash": "{count}টি ব্লক",
+    "steps": {
+      "add": "ব্লক যোগ",
+      "move": "ব্লক সরানো",
+      "delete": "ব্লক মোছা",
+      "restore": "ব্লক ফিরিয়ে আনা",
+      "restoreAll": "সব ব্লক ফিরিয়ে আনা",
+      "duplicate": "ব্লকের ডুপ্লিকেট",
+      "paste": "ব্লক পেস্ট",
+      "tidy": "গোছানো",
+      "collapse": "ব্লক গোটানো",
+      "expand": "ব্লক খোলা",
+      "setSlot": "মান বদলানো"
+    },
+    "errors": {
+      "pluginBug": "এই ব্লকের ভেতরে কিছু একটা গোলমাল হয়েছে।",
+      "tooDeep": "একটার ভেতরে আরেকটা করে অনেক বেশি অ্যাকশন হয়ে গেছে।",
+      "tooManyThreads": "একসাথে অনেক বেশি স্ট্যাক চলছে।",
+      "missingPlugin": "এই ব্লকের জন্য এমন একটা প্লাগইন দরকার যেটা বন্ধ আছে।",
+      "needsNumber": "এখানে একটা সংখ্যা দরকার, কিন্তু পাওয়া গেছে {value}।",
+      "needsText": "এখানে টেক্সট দরকার, কিন্তু পাওয়া গেছে {value}।",
+      "needsYesNo": "এখানে হ্যাঁ বা না দরকার, কিন্তু পাওয়া গেছে {value}।",
+      "runningBlock": "চলতে থাকা ব্লক সরানো যায় না।",
+      "tooManyEdits": "এই প্রোগ্রাম নিজেকে অনেক বেশি বার বদলেছে।",
+      "tooSmall": "এখানে {value} খুব ছোট।",
+      "tooBig": "এখানে {value} খুব বড়।",
+      "needsWhole": "এখানে একটা পূর্ণ সংখ্যা দরকার, কিন্তু পাওয়া গেছে {value}।",
+      "notAllowed": "{value} এখানকার বিকল্পগুলোর একটা নয়।",
+      "empty": "এটা খালি রাখা যাবে না।"
+    },
+    "myBlocks": {
+      "title": "আমার ব্লক",
+      "saveTitle": "আমার ব্লকে সংরক্ষণ করো",
+      "nameLabel": "নাম",
+      "save": "সংরক্ষণ করুন",
+      "cancel": "বাতিল করুন",
+      "needs": "{plugin} প্লাগইন দরকার"
+    }
+  },
+  "plugins": {
+    "search": "প্লাগইন খোঁজো",
+    "noMatches": "তোমার খোঁজের সাথে কোনো প্লাগইন মেলেনি।",
+    "reset": "প্রিসেটের মতো করে দাও",
+    "turnAllOn": "সব চালু করো",
+    "turnAllOff": "সব বন্ধ করো",
+    "tagNeeds": "দরকার: {names}",
+    "tagNeededBy": "{names}-এর দরকার",
+    "askTurnOn": "{plugin}-এর জন্য {names}-ও দরকার। সেগুলোও চালু করবে?",
+    "askTurnOff": "{names}-এর জন্য {plugin} দরকার। সবগুলো বন্ধ করবে?",
+    "placeholders": "এই প্লাগইনগুলোর ব্লক ধূসর খালি ব্লক হিসেবে দেখাবে, যতক্ষণ না তুমি আবার সেগুলো চালু করো।",
+    "turnOnTitle": "প্লাগইন চালু করবে?",
+    "turnOffTitle": "প্লাগইন বন্ধ করবে?",
+    "turnOff": "বন্ধ করো",
+    "cancel": "বাতিল করুন",
+    "offer": "এই প্রকল্পে {names} ব্যবহার হয়েছে। এখন চালু করবে?",
+    "turnOn": "চালু করো",
+    "notNow": "এখন না",
+    "openSettings": "{name} সেটিংস",
+    "groups": {
+      "blocks": "ব্লক",
+      "tools": "টুল",
+      "files": "ফাইল",
+      "app": "অ্যাপ",
+      "other": "অন্যান্য"
+    }
   }
 }

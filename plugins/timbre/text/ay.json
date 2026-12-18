@@ -1,0 +1,130 @@
+{
+  "title": "Timbre",
+  "description": "Juma pachpa instrumentom mä sintetizadorat, mä envolventet ukat filtronakat luram, ukat instrumento uchaña ukamp waqayam.",
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "suti"
+    },
+    "help": "Ch'iqt'am Timbre herramienta jist'arañataki. Manqhapankir bloquenakax aka sutini mä instrumento lurapxi, instrumento uchañataki."
+  },
+  "oscillator": {
+    "label": "oscilador",
+    "slots": {
+      "type": "kasta",
+      "partials": "parcialanaka"
+    },
+    "help": "Mä timbre bloque manqhana: instrumentox aka thuqtan ukat nayrïri parcialanakapan mä jasa sintetizadorawa.",
+    "options": {
+      "sine": "seno",
+      "square": "tawa k'uchu",
+      "triangle": "kimsa k'uchu",
+      "sawtooth": "serrucho"
+    }
+  },
+  "am-synth": {
+    "label": "AM sintetizador",
+    "slots": {
+      "harmonicity": "armonicidad"
+    },
+    "help": "Mä timbre bloque manqhana: instrumentox mä amplitud modulador ukawa, mä thuqtax yaqhan ch'amap mayjt'ayi."
+  },
+  "fm-synth": {
+    "label": "FM sintetizador",
+    "slots": {
+      "modulation": "modulación índice"
+    },
+    "help": "Mä timbre bloque manqhana: instrumentox mä frecuencia modulador ukawa, mä thuqtax yaqhan tonop mayjt'ayi."
+  },
+  "duo-synth": {
+    "label": "duo sintetizador",
+    "slots": {
+      "rate": "vibrato jank'akiwi",
+      "intensity": "vibrato ch'ama"
+    },
+    "help": "Mä timbre bloque manqhana: instrumentox pä kunkaw chika, aka vibratompi."
+  },
+  "envelope": {
+    "label": "envolvente",
+    "slots": {
+      "attack": "ataque",
+      "decay": "caída",
+      "sustain": "sostén",
+      "release": "jaytawi"
+    },
+    "help": "Mä timbre bloque manqhana: sapa kunkax kunjams makati, sustain niveliparu saraqi, ukat chhaqtawayi, 0 ukat 100 ukakama."
+  },
+  "filter": {
+    "label": "filtro",
+    "slots": {
+      "type": "kasta",
+      "rolloff": "rolloff",
+      "frequency": "frecuencia"
+    },
+    "help": "Mä timbre bloque manqhana: sapa kunkax aka filtro tuqiw waqi, sonidopat mä juk'a apsu.",
+    "options": {
+      "highpass": "highpass",
+      "lowpass": "lowpass",
+      "bandpass": "bandpass",
+      "highshelf": "highshelf",
+      "lowshelf": "lowshelf",
+      "notch": "notch",
+      "allpass": "allpass",
+      "peaking": "peaking"
+    }
+  },
+  "partial": {
+    "label": "parcial",
+    "slots": {
+      "weight": "jathipa"
+    },
+    "help": "Mä timbre bloque manqhana: jutïri armónicox kunja ch'amampis waqi, 0 ukat 1 ukakama. Nayrïri parcialx kunka pachpawa."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Juma pachpa instrumenton sonidop luram",
+    "useIt": "Instrumento uchaña {name} ukamp waqayam.",
+    "play": "waqachiy",
+    "synth": "Sintetizador",
+    "kinds": {
+      "oscillator": "Oscilador",
+      "am": "AM sintetizador",
+      "fm": "FM sintetizador",
+      "duo": "Duo sintetizador"
+    },
+    "envelope": "Envolvente",
+    "effects": "Efectonaka",
+    "pickEffect": "Mä efecto ajllim timbrer yapxatañataki.",
+    "effectKinds": {
+      "tremolo": "Trémolo",
+      "vibrato": "Vibrato",
+      "chorus": "Coro",
+      "phaser": "Phaser",
+      "distortion": "Distorsión"
+    },
+    "effectSettings": {
+      "rate": "jank'akiwi",
+      "depth": "manqhawi",
+      "intensity": "ch'ama",
+      "delay": "qhipt'awi (ms)",
+      "octaves": "octavanaka",
+      "base": "saphi frecuencia",
+      "amount": "distorsión qawqha"
+    },
+    "filters": "Filtronaka",
+    "addFilter": "Mä filtro yapxataña",
+    "partials": "Parcialanaka",
+    "addPartial": "Mä parcial yapxataña",
+    "remove": "Apsuña",
+    "noTimbre": "Aka proyectox janiw timbre bloquenïkiti.",
+    "addTimbre": "Mä timbre bloque yapxataña",
+    "made": "Mä timbre bloque luratawa. Paskañax kutt'ayi."
+  },
+  "edits": {
+    "addTimbre": "Mä timbre bloque yapxataña",
+    "change": "Timbre mayjt'ayaña",
+    "chooseSynth": "Timbren sintetizadorap ajlliña",
+    "add": "Timbrer yapxataña",
+    "remove": "Timbret apsuña"
+  }
+}

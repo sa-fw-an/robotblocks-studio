@@ -82,6 +82,7 @@
   },
   "tool": {
     "title": "Timbre",
+    "line": "Shape your own instrument sound",
     "useIt": "Play it with set instrument {name}.",
     "play": "Play",
     "synth": "Synth",
@@ -116,7 +117,9 @@
     "addPartial": "Add a partial",
     "remove": "Remove",
     "noTimbre": "This project has no timbre block yet.",
-    "addTimbre": "Add a timbre block"
+    "noInstrument": "No instrument yet.",
+    "addTimbre": "Add a timbre block",
+    "made": "Made a timbre block. Undo takes it back."
   },
   "edits": {
     "addTimbre": "Add a timbre block",

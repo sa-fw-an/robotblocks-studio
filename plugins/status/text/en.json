@@ -37,5 +37,12 @@
     "parallelOctaves": "parallel octaves",
     "hiddenFifths": "hidden fifths",
     "hiddenOctaves": "hidden octaves"
+  },
+  "toolLine": "Watch values change while it runs",
+  "play": "Play",
+  "statusLine": {
+    "ready": "Press Play to watch the values change.",
+    "running": "Running. Values update as the blocks run.",
+    "noStart": "Nothing starts on Play yet. Add a start block, then press Play."
   }
 }

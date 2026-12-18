@@ -1,9 +1,22 @@
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { BlockCtx, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { BlockCtx, PluginApi, ServerApi, ServerConnection, ToolWindow } from '@rbs/plugin-api';
 import { makePluginApi } from './make-api';
 import type { BaseParts, LoadedPlugin } from './make-api';
 import { makeMessageBus } from './message-bus';
 import { makeEmptyRegistry } from './registry';
+
+// With no upper layers there is no Settings to set a server in, so a plugin sees none and switches off.
+// The connection is one object, so a view that reads it sees it stay the same.
+const NO_CONNECTION: ServerConnection = { kind: 'off' };
+
+// A new one each time, since a test may change its address.
+function makeNoServer(): ServerApi {
+  return {
+    address: () => null,
+    connection: () => NO_CONNECTION,
+    watchConnection: () => () => undefined,
+  };
+}
 
 function notJoinedYet(): never {
   throw new Error('This part of the base is a stand-in here: it is not joined to the Kernel');
@@ -17,9 +30,17 @@ export function makeBaseStandIns(): BaseParts {
     findText: notJoinedYet,
     announce: notJoinedYet,
     notify: notJoinedYet,
-    tools: { open: notJoinedYet, showBlock: notJoinedYet, play: notJoinedYet },
-    // With no upper layers there is no Settings to set a server in, so a plugin sees none and switches off.
-    server: { address: () => null },
+    tools: {
+      open: notJoinedYet,
+      showBlock: notJoinedYet,
+      showPalette: notJoinedYet,
+      play: notJoinedYet,
+      playProject: notJoinedYet,
+      stop: notJoinedYet,
+      step: notJoinedYet,
+      resume: notJoinedYet,
+    },
+    server: makeNoServer(),
     files: { saveFile: notJoinedYet, readFile: notJoinedYet, openProject: notJoinedYet },
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },

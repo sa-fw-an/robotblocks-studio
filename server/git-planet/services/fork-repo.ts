@@ -1,0 +1,53 @@
+import { randomUUID } from 'node:crypto';
+import { fieldOf } from '../../json.ts';
+import { getGitHost } from '../lib/choose-git-host.ts';
+import { createMetaData, generateKey, hashKey } from '../lib/hash.ts';
+import { getRepoJson } from '../lib/repo-file.ts';
+
+/** What a new fork gives back: its repo, its owner key, its save (encoded for the app) and its description. */
+export type Fork = { repoName: string; key: string; projectData: string; description: string };
+
+/** The names a fork is made with: its maker's and its own. */
+export type ForkNames = { creatorName: string; projectName: string };
+
+/** The metaData.json of a fork: a new owner key, and where it came from. */
+export function makeForkMeta(originalRepoUrl: string, originalMeta: unknown, names: ForkNames) {
+  const key = generateKey();
+  const theme = fieldOf(originalMeta, 'theme');
+  const meta = {
+    ...createMetaData(
+      hashKey(key),
+      typeof theme === 'string' ? theme : 'default',
+      names.projectName,
+      names.creatorName,
+    ),
+    forkedFrom: originalRepoUrl,
+  };
+  return { key, meta };
+}
+
+/** Copies a project's newest save into a new repo of its own, with a new owner key. */
+export async function forkRepo(originalRepo: string, names: ForkNames): Promise<Fork> {
+  const host = getGitHost();
+  const projectData = await getRepoJson(host, originalRepo, 'projectData.json');
+  const originalMeta = await getRepoJson(host, originalRepo, 'metaData.json');
+  const { key, meta } = makeForkMeta(host.repoUrl(originalRepo), originalMeta, names);
+  const repoName = `fork-${originalRepo}-${randomUUID()}`;
+  await host.createRepo(repoName, `Fork of ${originalRepo}`);
+  const files = { 'projectData.json': projectData, 'metaData.json': meta };
+  await Promise.all(
+    Object.entries(files).map(([path, value]) =>
+      host.putFile(repoName, {
+        path,
+        message: `Add ${path}`,
+        base64: Buffer.from(JSON.stringify(value)).toString('base64'),
+      }),
+    ),
+  );
+  // Encoded the way getProjectData encodes an older repo's save, so the app decodes it the same way.
+  const encodedProjectData = Buffer.from(encodeURIComponent(JSON.stringify(projectData))).toString(
+    'base64',
+  );
+  const description = await host.getDescription(originalRepo);
+  return { repoName, key, projectData: encodedProjectData, description };
+}

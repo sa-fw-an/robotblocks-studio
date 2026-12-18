@@ -1,12 +1,12 @@
 {
-  "title": "Pitch Slider",
+  "title": "Pitch slider",
   "description": "Slide to any frequency, hear it as you go, and keep the frequencies as notes.",
   "templates": {
     "pitch-slider": "pitch slider"
   },
   "pitch-slider": {
     "label": "pitch slider",
-    "help": "Click to open the Pitch Slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above."
+    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above."
   },
   "save": "Save as action",
   "hint": "Drag a slider, or use the arrow keys to move by a semitone (Shift for an octave).",
@@ -18,5 +18,10 @@
   "actionName": "slider",
   "steps": {
     "save": "Save the sliders as an action"
-  }
+  },
+  "toolDescription": "Slide to find any pitch",
+  "play": "Play",
+  "stop": "Stop",
+  "playingStatus": "Playing slider {number}",
+  "made": "Made the pitch slider action. Undo takes it back."
 }

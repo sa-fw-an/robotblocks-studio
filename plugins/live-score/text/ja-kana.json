@@ -1,0 +1,125 @@
+{
+  "title": "ライブ がくふ",
+  "description": "プログラムが うごいて いる あいだ、がくふで みられます： おんぷ、ドラム、タートルの うごきが １つの タイムラインに ならびます。",
+  "live-score": {
+    "label": "ライブ がくふ",
+    "help": "クリックすると ライブ がくふが ひらきます： プログラムの おんぷ、ドラム、タートルの うごきが、うごいて いる あいだ がくふとして かかれます。"
+  },
+  "empty": "じっこうを おすと、ここに がくふが でます。",
+  "turtleNumber": "タートル {number}",
+  "follow": "おいかける",
+  "zoom": {
+    "label": "ズーム",
+    "out": "ズームアウト",
+    "in": "ズームイン",
+    "reset": "{percent}、ふつうの おおきさに もどす"
+  },
+  "playBar": "しょうせつ {bar} を ならす",
+  "view": "ひょうじ",
+  "staff": "ごせんふ",
+  "pianoRoll": "ピアノロール",
+  "mode": {
+    "label": "モード",
+    "view": "みる",
+    "edit": "へんしゅう"
+  },
+  "condensed": {
+    "parts": "パート",
+    "separate": "パートを わける",
+    "condensed": "まとめる",
+    "name": "ぜんぶの パート",
+    "unavailable": "まとめるには、しょうせつの せんが そろう ように、ぜんぶの パートが おなじ ひょうしで ないと いけません。この パートは ひょうしが ちがいます： みるには 「パートを わける」に してね。"
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "{instrument} へ",
+  "centsFromKey": "{key} から {cents} セント",
+  "clefLines": {
+    "forward": "まえへ すすむ",
+    "back": "うしろへ すすむ",
+    "left": "ひだりに まがる",
+    "right": "みぎに まがる",
+    "set": "せってい"
+  },
+  "moves": {
+    "forward": "まえへ すすむ {amount}",
+    "back": "うしろへ すすむ {amount}",
+    "left": "ひだりに まがる {amount}",
+    "right": "みぎに まがる {amount}",
+    "arc": "えんを えがく {angle}、はんけい {radius}",
+    "setHeading": "むきを かえる {heading}",
+    "setXY": "x {x}、y {y} に いどう",
+    "bezier": "ベジェきょくせんで x {x}、y {y} へ"
+  },
+  "labels": {
+    "note": "{sound}、{value}、しょうせつ {bar}、{thread}",
+    "move": "{move}、{seconds} びょう、{thread}",
+    "pickupNote": "{sound}、{value}、ピックアップ、{thread}"
+  },
+  "values": {
+    "whole": "ぜんおんぷ",
+    "half": "２ぶん おんぷ",
+    "quarter": "４ぶん おんぷ",
+    "eighth": "８ぶん おんぷ",
+    "sixteenth": "１６ぶん おんぷ",
+    "thirtySecond": "３２ぶん おんぷ",
+    "sixtyFourth": "６４ぶん おんぷ",
+    "dotted": "ふてん {value}",
+    "doubleDotted": "ふくふてん {value}",
+    "other": "{value} おんぷ"
+  },
+  "edit": {
+    "changed": "{value} に かえました。",
+    "fromBlocks": "これは ほかの ブロックから きて います。ブロックで かえてね。",
+    "onlyInBlocks": "これは ブロックで しか かえられません。",
+    "setDrum": "この ドラムは 「ドラムを せってい」 ブロックから きて います。ブロックで かえてね。",
+    "changesAll": "この ブロックが なる {count}かしょ ぜんぶが かわります。",
+    "added": "{value} を ついか しました。じっこうを おして きいてね。",
+    "notOnce": "この ばしょの まえの おんぷは なんども なります。ブロックで おんぷを ついか してね。",
+    "tied": "つぎの おんぷと タイで つなぎました。じっこうを おして きいてね。",
+    "untied": "タイを とりました。じっこうを おして きいてね。",
+    "noNextNote": "この あとに タイで つなぐ おんぷが ありません。",
+    "tieNotNext": "つぎの おんぷは この すぐ あとの ブロックでは ありません。ブロックで タイを つないでね。",
+    "tieSamePitch": "タイは おなじ たかさの おとを つなぎますが、この おんぷには おなじ たかさが ありません。",
+    "tupletMade": "{count}この おんぷで れんぷを つくりました。じっこうを おして きいてね。",
+    "tupletRemoved": "れんぷを とりました。じっこうを おして きいてね。",
+    "tupletTooFew": "ここから {count}この おんぷが ありません。",
+    "tupletNotInRow": "この {count}この おんぷは ならんだ おんぷ ブロックでは ありません。ブロックで れんぷを つくってね。",
+    "notTuplet": "この {count}この おんぷは あわせると ふつうの おんぷの ながさに なるので、れんぷに なりません。",
+    "inTuplet": "この おんぷは もう れんぷの なかです。ブロックで かえてね。",
+    "unevenShift": "この おんぷの まわりの てんかい などの ブロックは、おとの たかさを それぞれ ちがう ように うごかします。ブロックで かえてね。",
+    "tiedWrittenDifferently": "この タイの おんぷは かきかたが ちがうので、いっしょに かえられません。ブロックで かえてね。",
+    "condensed": "へんしゅう するには 「パートを わける」に してね。"
+  },
+  "steps": {
+    "pitch": "ライブ がくふで おとの たかさを かえる",
+    "length": "ライブ がくふで おんぷの ながさを かえる",
+    "drum": "ライブ がくふで ドラムを かえる",
+    "move": "ライブ がくふで タートルの うごきを かえる",
+    "add": "ライブ がくふから おんぷを ついか",
+    "tie": "ライブ がくふで おんぷを タイで つなぐ",
+    "untie": "ライブ がくふで タイを とる",
+    "tuplet": "ライブ がくふで れんぷを つくる",
+    "untuplet": "ライブ がくふで れんぷを とる"
+  },
+  "slots": {
+    "steps": "ほすう",
+    "degrees": "ど",
+    "angle": "かくど",
+    "radius": "はんけい",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "ループ、{passes}かい、{thread}"
+  },
+  "actions": {
+    "label": "えらんだ おんぷ",
+    "tie": "タイ",
+    "tuplet": "れんぷ…",
+    "tupletCounts": "なん おんぷの れんぷ",
+    "tupletOf": "{count}おんぷの れんぷ"
+  },
+  "toolLine": "なって いる おんぷを がくふで みる",
+  "play": "じっこう"
+}

@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Musik importieren",
+  "description": "Verwandle eine Musikdatei, zum Beispiel eine MIDI-, ABC- oder MusicXML-Datei, in Blöcke, die dieselbe Musik spielen.",
+  "import-music": {
+    "label": "Musik importieren",
+    "help": "Klick, um Musik importieren zu öffnen. Wähle eine Musikdatei: Jede ihrer Stimmen wird ein Starten-Blockstapel, und alle spielen zusammen."
+  },
+  "chooseFile": "Eine Musikdatei wählen",
+  "addParts": "Zum Projekt hinzufügen",
+  "noFile": "Wähle eine Musikdatei ({types}). Jede Stimme des Lieds wird ein eigener Starten-Blockstapel, und alle spielen zusammen.",
+  "fileRead": "Die Datei ist gelesen. Wähle die Stimmen, die du hinzufügen willst.",
+  "added": "Die Stimmen sind als Starten-Blockstapel hinzugefügt. Einmal Rückgängig nimmt sie alle zurück.",
+  "unknownType": "Musik importieren kann diese Art von Datei nicht lesen.",
+  "notReadable": "Diese Datei konnte nicht gelesen werden.",
+  "noNotes": "Dieses Lied hat keine Noten.",
+  "manyBlocks": "Die gewählten Stimmen ergeben {count} Blöcke, mehr als {limit}. Ein so großes Projekt kann langsam sein, vielleicht willst du weniger Stimmen hinzufügen.",
+  "howItReads": "MIDI-Noten rücken auf die nächste 1/16-Note oder Triole. Wie laut jede Note ist, Vorschläge und andere Verzierungen werden weggelassen.",
+  "tune": "Melodie",
+  "tuneNumber": "Melodie {number}",
+  "parts": "Stimmen",
+  "add": "Hinzufügen",
+  "part": "Stimme",
+  "instrument": "Instrument",
+  "notes": "Noten",
+  "blocks": "Blöcke",
+  "drums": "Trommeln",
+  "partNumber": "Stimme {number}",
+  "steps": {
+    "import": "Eine Musikdatei importieren"
+  },
+  "toolLine": "Eine MIDI-, ABC- oder MusicXML-Datei in Blöcke verwandeln",
+  "dropHere": "Leg eine Musikdatei hier ab",
+  "dropTypes": "{types}, oder drück hier, um eine zu wählen"
+}

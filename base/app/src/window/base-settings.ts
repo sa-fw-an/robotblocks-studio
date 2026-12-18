@@ -62,7 +62,7 @@ const SLOW_SPEED: SettingDefinition = {
 // Empty means the address the app was built with, if any.
 const SERVER_ADDRESS: SettingDefinition = {
   name: 'serverAddress',
-  label: 'window.settings.serverAddress.label',
+  label: 'window.settings.server.label',
   scope: 'user',
   type: 'text',
   default: '',

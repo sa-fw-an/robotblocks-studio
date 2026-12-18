@@ -1,5 +1,108 @@
 {
+  "title": "Temperamento",
+  "description": "Ehecha ha ehendu peteĩteĩ grado peteĩ sistema afinación rehegua, iratio ha icents ndive, ha eñongatu bloque emoĩ temperamento-icha.",
+  "templates": {
+    "temperament": "temperamento"
+  },
   "temperament": {
-    "label": "temperamento rehegua"
+    "label": "temperamento",
+    "help": "Eikutu embojuruja hag̃ua Temperamento tembipuru’i. Emoĩ peteĩ bloque emoĩ temperamento ipype eñepyrũ hag̃ua iafinación guive."
+  },
+  "tuning": "Temperamento",
+  "base": "Pu ypy",
+  "playAll": "Ombopu opavave",
+  "stop": "Joko",
+  "makeBlocks": "Ejapo bloque",
+  "editAsCustom": "Emoambue mboavarekoha-icha",
+  "addStep": "Embojoapy grado",
+  "removeStep": "Enohẽ grado",
+  "ratioOf": "Grado {number} ratio",
+  "centsOf": "Grado {number} cents",
+  "refused": "Upéva ndoikéi: peteĩteĩ grado ijyvateve va’erã tenondeguágui ha iguyveve octava-gui, temperamento ojeporu jeyhápe.",
+  "circle": "Peteĩteĩ temperamento grado peteĩ jere semitono jojáva ári",
+  "playStep": "Ombopu grado {number}",
+  "table": {
+    "step": "Grado",
+    "ratio": "Ratio",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Semitono joja hi’aguĩvéva, cents ojavýva"
+  },
+  "temperaments": {
+    "equal": "joja (12 grado)",
+    "just": "entonación justa",
+    "pythagorean": "Pitagórico",
+    "meantone": "mesotónico (1/4 coma, 12 grado)",
+    "equal-5": "joja (5 grado)",
+    "equal-7": "joja (7 grado)",
+    "equal-17": "joja (17 grado)",
+    "equal-19": "joja (19 grado)",
+    "equal-31": "joja (31 grado)",
+    "meantone-third": "mesotónico (1/3 coma, 19 grado)",
+    "meantone-quarter": "mesotónico (1/4 coma, 21 grado)",
+    "custom": "mboavarekoha"
+  },
+  "steps": {
+    "makeTemperament": "Ejapo peteĩ bloque temperamento",
+    "copyToCustom": "Ekopia temperamento mboavarekoha-pe",
+    "changeStep": "Emoambue peteĩ grado temperamento mboavarekoha-pe",
+    "addStep": "Embojoapy peteĩ grado temperamento mboavarekoha-pe",
+    "removeStep": "Enohẽ peteĩ grado temperamento mboavarekoha-gui",
+    "divideEqually": "Emboja’o temperamento mboavarekoha grado jojápe",
+    "changeOctave": "Emoambue temperamento mboavarekoha octava",
+    "loadScala": "Emyanyhẽ peteĩ archivo .scl temperamento mboavarekoha-pe",
+    "stackRatio": "Emboja’o peteĩ tuichakue temperamento nde ejapova’ekuépe",
+    "newTemperament": "Ejapo temperamento pyahu",
+    "renameTemperament": "Emoambue peteĩ temperamento réra",
+    "applyPreview": "Eiporu umi ñemoambue rehendúva raẽve"
+  },
+  "saveScala": "Eñongatu archivo .scl-icha",
+  "equalDivision": "Ñemboja’o joja",
+  "fromStep": "Grado guive",
+  "toStep": "grado peve",
+  "divisions": "Ñemboja’o",
+  "divide": "Emboja’o",
+  "octaveSpace": "Octava pa’ũ",
+  "changeOctave": "Emoambue octava",
+  "scalaProblems": {
+    "empty": "Ko archivo .scl nandi: ndoguerekói ñemombe’u térã pu papapy.",
+    "badCount": "Ko archivo .scl ndoguerekói pu papapy, 1 guive 500 peve, iñemombe’u rire.",
+    "wrongCount": "Ko archivo .scl he’i oguerekoha {expected} pu, ha katu oguereko {found}.",
+    "badPitch": "Ko archivo .scl oguereko peteĩ línea ndaha’éiva pu: “{line}”. Peteĩ pu ha’e cents ha’eháicha 701.955, térã peteĩ ratio ha’eháicha 3/2.",
+    "notRising": "Pu oĩva upe archivo .scl-pe ijyvateve va’erã peteĩteĩ tenondeguágui.",
+    "unreadable": "Upe archivo ndaikatúi oñemoñe’ẽ.",
+    "badJson": "Ko archivo .json ndaikatúi oñemoñe’ẽ: oikotevẽ mboy pu ha umi tuichakue, 1 guive octava peve.",
+    "wrongType": "Eiporavo peteĩ archivo .scl térã .json."
+  },
+  "toolDescription": "Emoambue mba’éichapa oñemohenda nota",
+  "more": "Ambue tembiapo",
+  "customHeading": "Emoambue temperamento mboavarekoha",
+  "status": "{temperament}: {count} grado {base} guive, {hertz} Hz",
+  "made": "Ojejapo bloque temperamento. Ñembojevy oipe’a jey.",
+  "importFile": "Egueru peteĩ archivo .scl térã .json",
+  "saveJson": "Eñongatu archivo .json ramo",
+  "moveStep": "Grado {number} cents círculo-pe",
+  "stackRatio": "Tuichakue ojejapo jeýva",
+  "ratio": "Tuichakue",
+  "times": "Jey",
+  "stack": "Japo jey",
+  "cancel": "Heja",
+  "temperamentName": "Téra",
+  "nameRefused": "Ko téra ndaikatúi ojeporu: eiporavo peteĩ ndanandi'ýva, ndojeporúiva ha ndaha'éiva peteĩ temperamento oĩmava'ekuégui.",
+  "namedHeading": "Emoambue {name}",
+  "newTemperament": {
+    "action": "Temperamento pyahu…",
+    "title": "Temperamento pyahu",
+    "confirm": "Ejapo"
+  },
+  "renameTemperament": {
+    "action": "Emoambue téra…",
+    "title": "Emoambue temperamento réra",
+    "confirm": "Emoambue téra"
+  },
+  "preview": {
+    "switch": "Ehendu umi ñemoambue reiporu mboyve",
+    "notApplied": "Ojeporu'ỹre gueteri",
+    "apply": "Eiporu"
   }
 }

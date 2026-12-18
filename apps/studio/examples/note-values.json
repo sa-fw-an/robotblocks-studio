@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
     { "name": "data", "version": 1 }
@@ -17,10 +17,10 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 40, "y": 40 },
-    { "top": "b40", "x": 40, "y": 691 },
-    { "top": "b62", "x": 40, "y": 948 },
-    { "top": "b66", "x": 443, "y": 691 }
+    { "top": "b0", "x": 40, "y": 463 },
+    { "top": "b40", "x": 40, "y": 1114 },
+    { "top": "b62", "x": 40, "y": 1371 },
+    { "top": "b66", "x": 443, "y": 1114 }
   ],
   "blocks": {
     "b64": { "name": "logic.do", "slots": { "name": "setup" }, "next": "b17" },

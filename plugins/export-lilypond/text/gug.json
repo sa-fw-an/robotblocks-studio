@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond ñeguenohẽ",
+  "description": "Oñongatu mba’epu peteĩ proyecto ombopúva archivo LilyPond ramo, LilyPond ombojeréva kuatia mba’epu imprentapyrépe.",
+  "label": "LilyPond kuatia mba’epu",
+  "settings": {
+    "title": {
+      "label": "Partitúra réra (nandi: proyecto réra)"
+    },
+    "fileName": {
+      "label": "Archivo réra (nandi: proyecto réra)"
+    },
+    "author": {
+      "label": "Ohaíva, ojehai compositor ramo"
+    },
+    "includesMidi": {
+      "label": "Ejapo avei peteĩ archivo MIDI"
+    },
+    "includesTablature": {
+      "label": "Embojoapy guitarra tablatura"
+    },
+    "dedication": {
+      "label": "Ñeme’ẽ"
+    },
+    "copyright": {
+      "label": "Ohaíva derécho"
+    },
+    "tagline": {
+      "label": "Líña yvy gotyo (nandi: jepiguáva)"
+    }
+  },
+  "save-lilypond": {
+    "label": "ñongatu LilyPond ramo",
+    "slots": {
+      "file": "marandurenda"
+    },
+    "help": "Oñongatu mba’epu ko ñemboguata ombopúva ko’ãgaite peve LilyPond marandurenda ramo."
+  }
+}

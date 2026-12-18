@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Export PNG",
+  "description": "Enregistre une image de la scène en fichier PNG, telle que la scène l'affiche à la fin d'une exécution.",
+  "label": "Image de la scène (PNG)",
+  "labelNow": "Image de la scène telle qu'elle est maintenant (PNG)"
+}

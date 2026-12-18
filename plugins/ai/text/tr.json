@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Sor",
+  "description": "Projen hakkında bir yapay zekâya sor: programın ters gittiğinde bir ipucu, birkaç kelimeden yapılan bir melodi ya da yaptığın şey hakkında bir sohbet. Yapay zekâ bölümü kurulmuş ortak sunucuya ihtiyaç duyar.",
+  "tools": {
+    "ask": "Sor",
+    "askLine": "Bu proje hakkında cevaplar"
+  },
+  "modes": {
+    "label": "Sor ne yapar",
+    "helper": "Yardımcı",
+    "tune": "Melodi yapıcı",
+    "reflection": "Düşünme"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Bana bir ipucu ver",
+      "explain": "Projemi açıkla",
+      "fix": "Düzelt"
+    },
+    "tune": {
+      "happy": "Neşeli bir melodi yap"
+    }
+  },
+  "debugger": {
+    "label": "Yapay zekâ hata ayıklayıcı",
+    "help": "Sor'u Yardımcı olarak açmak için tıkla: programın hakkında sohbet et, ters gittiğinde ipucu al ya da ondan bütün bir projeyi yapmasını veya değiştirmesini iste."
+  },
+  "tune-maker": {
+    "label": "Yapay zekâ melodi yapıcı",
+    "help": "Sor'u Melodi yapıcı olarak açmak için tıkla: istediğin melodi hakkında sohbet et, birkaç kelimeyle değiştir ve blok olarak ekle."
+  },
+  "reflection": {
+    "label": "Yapay zekâ düşünme",
+    "help": "Sor'u Düşünme için açmak için tıkla: bir proje yaptıktan sonra bir rehberle onun hakkında sohbet et, sonra ne öğrendiğinin özetini al."
+  },
+  "debug": {
+    "question": "Bir soru sor ya da neyin yapılacağını veya değiştirileceğini söyle",
+    "example": "Melodim neden çalmıyor?",
+    "log": "Yardımcı ile sohbetin",
+    "intro": "Projen hakkında soru sor ya da neyin yapılacağını veya değişeceğini söyle.",
+    "made": "İşte bir program.",
+    "codeLabel": "Kod olarak program",
+    "showCode": "Kodu göster",
+    "cantRead": "Uygulama bu programı henüz okuyamıyor: {problem} Bunu düzeltmemi iste.",
+    "playing": "Program projende ve çalıyor. Bir kez geri almak onu kaldırır.",
+    "notPlaying": "Program projende, ama Çal'a basınca hiçbir şey başlamıyor. Bir kez geri almak onu kaldırır.",
+    "makeChange": "Bu değişikliği yap",
+    "makeChangeWords": "Evet, lütfen bu değişikliği projemde yap."
+  },
+  "tune": {
+    "wish": "Hangi melodiyi yapayım?",
+    "example": "C'de neşeli bir melodi",
+    "made": "İşte melodin.",
+    "abc": "ABC yazımıyla melodi",
+    "added": "Melodi başlangıç kümeleri olarak eklendi. Bir kez geri almak onu kaldırır.",
+    "noReader": "Melodi okunamıyor: ABC Dosyaları eklentisi kapalı.",
+    "noNotes": "Melodide eklenecek nota yok. Başka bir tane yapmayı dene.",
+    "log": "Melodi yapıcı ile sohbetin",
+    "intro": "Nasıl bir ezgi istediğini söyle, onu bloklarla yapayım.",
+    "showAbc": "ABC'yi göster",
+    "play": "Melodiyi çal",
+    "stop": "Durdur"
+  },
+  "reflect": {
+    "intro": "Yaptığın şey hakkında konuş, sonra öğrendiklerini özetle.",
+    "start": "Konuşmaya başla",
+    "talk": "Rehberle konuşman",
+    "mentor": "Rehber",
+    "answer": "Cevabın",
+    "sumUp": "Şimdi özetle",
+    "summary": "Özet",
+    "mentors": {
+      "guide": "Yol gösterici",
+      "music": "Müzik",
+      "code": "Kod"
+    },
+    "floor": {
+      "0": "Projenin en çok hangi kısmını seviyorsun?",
+      "1": "Daha çok zamanın olsaydı neyi değiştirirdin?",
+      "2": "İlk önce neyi denedin?"
+    },
+    "closing": "Çalışman hakkında konuştuğun için teşekkürler.",
+    "closingNext": "Çalışman hakkında konuştuğun için teşekkürler. Bir dahaki sefere yapmak istediğin: {nextStep}"
+  },
+  "status": {
+    "checking": "Sunucu kontrol ediliyor…",
+    "asking": "Düşünüyor…",
+    "stillWorking": "Hâlâ üzerinde çalışıyor. Uzun bir yanıt birkaç dakika sürebilir."
+  },
+  "problems": {
+    "noAnswer": "Sunucu cevap vermedi. Çalıştığından emin ol, sonra tekrar dene.",
+    "tooMany": "Bu çok fazla soruydu. Bir dakika bekle, sonra tekrar sor.",
+    "badRequest": "Soru çok uzundu ya da boştu. Kısalt ve tekrar dene.",
+    "badKey": "Yapay zekâ doğru kurulmamış: sunucunun anahtarı yanlış. Sunucuyu çalıştıran kişiye sor.",
+    "modelNotFound": "Yapay zekâ doğru kurulmamış: sunucu orada olmayan bir modelin adını veriyor. Sunucuyu çalıştıran kişiye sor.",
+    "providerBusy": "Yapay zekâ şu an meşgul. Bir dakika bekle, sonra tekrar sor.",
+    "refused": "Yapay zekâ soruyu kabul etmedi. Başka kelimelerle sormayı dene.",
+    "providerDown": "Yapay zekâ şu an cevap vermiyor. Daha sonra tekrar dene.",
+    "badAnswer": "Yapay zekânın cevabı okunamadı. Tekrar dene.",
+    "tooLong": "Yapay zekânın cevabını bitirmeden yeri doldu. Sunucuyu çalıştıran kişiden önce düşünmeyen bir model seçmesini ya da AI_REASONING_EFFORT ayarını yapmasını iste.",
+    "noCredit": "Yapay zekâ hesabının kredisi bitti, bu yüzden tekrar denemek işe yaramaz. Sunucuyu çalıştıran kişiden yapay zekâ hesabını kontrol etmesini iste.",
+    "tooManyToday": "Bugün çok soru sordun. Daha fazla sormak için yarın yine gel.",
+    "allUsedToday": "Sor bugün herkes için verebileceği bütün cevapları verdi. Yarın tekrar dene."
+  },
+  "chat": {
+    "newChat": "Yeni sohbet",
+    "send": "Gönder",
+    "you": "Sen",
+    "ai": "Yapay zekâ",
+    "put": "Projeme koy",
+    "starters": "Hızlı başlangıçlar",
+    "note": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
+    "save": "Sohbeti kaydet",
+    "showBlocks": "Bu blokları çalışma alanında göster",
+    "learnMore": "Daha fazla bilgi"
+  },
+  "put": {
+    "where": "Nereye gitsin?",
+    "replace": "Kümemin yerine koy",
+    "add": "Yeni küme olarak ekle",
+    "cancel": "İptal",
+    "done": "Projende. Geri Al onu kaldırır."
+  }
+}

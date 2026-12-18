@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI Dosyaları",
+  "description": "Müzik içe aktar'ın MIDI dosyalarını (.mid ve .midi) okumasını sağlar.",
+  "notMidi": "Bu dosya bir MIDI dosyası değil.",
+  "broken": "Bu MIDI dosyası bozuk ya da yarım, bu yüzden okunamıyor.",
+  "smpteTime": "Bu MIDI dosyası zamanı vuruşla değil film kareleriyle sayıyor, bu yüzden müzik olarak okunamıyor.",
+  "severalSongs": "Bu MIDI dosyası arka arkaya birkaç şarkı tutuyor; bunlar içe aktarılamaz."
+}

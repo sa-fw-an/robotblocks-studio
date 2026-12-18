@@ -17,6 +17,21 @@
   "faster": "Faster",
   "tap": "Tap",
   "tapAgain": "Tap again",
+  "toolLine": "Set and feel the beat",
+  "slider": "Tempo",
+  "status": {
+    "ready": "Press Play to hear the beat, or tap it in.",
+    "playing": "Playing. Change a tempo and hear it at once.",
+    "made": "Made the set tempo blocks. Undo takes them back."
+  },
+  "names": {
+    "largo": "Largo: very slow",
+    "adagio": "Adagio: slow",
+    "andante": "Andante: a walking pace",
+    "moderato": "Moderato: medium",
+    "allegro": "Allegro: fast",
+    "presto": "Presto: very fast"
+  },
   "steps": {
     "makeTempo": "Make tempo blocks"
   }

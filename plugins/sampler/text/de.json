@@ -1,15 +1,68 @@
 {
+  "title": "Sampler",
+  "description": "Lade einen Klang hoch oder nimm ihn auf, gib die Tonhöhe an, in der er aufgenommen wurde, und spiel ihn mit Setze Instrument als Instrument.",
+  "templates": {
+    "sampler": "Sampler"
+  },
   "sampler": {
-    "label": "Sampler"
+    "label": "Sampler",
+    "help": "Klicke, um das Werkzeug Sampler zu öffnen. Es richtet das Sample-Instrument darin ein."
   },
   "sample-instrument": {
-    "label": "Probe",
+    "label": "Sample",
     "slots": {
       "name": "Name",
       "file": "Datei",
-      "pitch": "Tonlage",
+      "pitch": "Tonhöhe",
       "octave": "Oktave",
       "cents": "Cent"
-    }
+    },
+    "help": "Macht ein Instrument mit diesem Namen aus einer Klangdatei, die in dieser Tonhöhe aufgenommen wurde, für Setze Instrument."
+  },
+  "tool": {
+    "title": "Sampler",
+    "line": "Nimm einen Klang auf und spiel ihn als Noten",
+    "sound": "Klang",
+    "pitch": "Aufgenommen in",
+    "useIt": "Spiel ihn mit Setze Instrument {name}.",
+    "noFile": "Noch kein Klang.",
+    "upload": "Einen Klang hochladen",
+    "refused": "Diese Datei kann nicht benutzt werden. Wähle eine Klangdatei mit höchstens 20 MB.",
+    "playSample": "Den Klang spielen",
+    "playPitch": "Die Tonhöhe spielen",
+    "noSampler": "Dieses Projekt hat noch keinen Sampler-Block.",
+    "addSampler": "Einen Sampler-Block hinzufügen",
+    "record": "Aufnehmen",
+    "stopRecording": "Anhalten",
+    "recording": "Nimmt auf… Drück Anhalten, um es als Sample zu benutzen.",
+    "micRefused": "Das Mikrofon kann nicht benutzt werden. Erlaube es im Browser oder lade stattdessen einen Klang hoch.",
+    "tuner": "Stimmgerät",
+    "tuneWhat": "Lade einen Klang hoch oder nimm ihn auf, um ihn zu stimmen.",
+    "finding": "Die Tonhöhe wird gesucht…",
+    "noPitch": "Dieser Klang hat keine klare Tonhöhe.",
+    "heard": "Es klingt wie {note} ({hz} Hz), {cents} Cent von {target} entfernt.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Zurücksetzen",
+    "listen": "Mit dem Mikrofon stimmen",
+    "listening": "Hört zu… Sing oder spiel eine Note.",
+    "liveHeard": "Du klingst wie {note}, {cents} Cent von {target} entfernt.",
+    "wave": "Die Wellenform des Klangs",
+    "made": "Ein Sampler-Block ist gemacht. Rückgängig nimmt ihn zurück."
+  },
+  "edits": {
+    "addSampler": "Einen Sampler-Block hinzufügen",
+    "change": "Das Sample ändern",
+    "chooseFile": "Den Klang des Samples wählen"
+  },
+  "custom-sample": {
+    "label": "Sample aus Klangdatei",
+    "slots": {
+      "file": "Datei",
+      "pitch": "Tonhöhe",
+      "octave": "Oktave"
+    },
+    "help": "Spielt eine Klangdatei als Instrument, aufgenommen in dieser Tonhöhe. Steck ihn in Setze Instrument."
   }
 }

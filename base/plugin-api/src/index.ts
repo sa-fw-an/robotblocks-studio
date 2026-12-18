@@ -35,7 +35,11 @@ export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './c
 export { definePlugin } from './define-plugin';
 export { DialogBox } from './dialog-box';
 export type { DialogBoxProps, DialogButton } from './dialog-box';
+export { requestResult, writeCommitted } from './browser-database';
 export { downloadFile } from './download-file';
+export { Dropdown } from './dropdown';
+export type { DropdownProps } from './dropdown';
+export type { DropdownOption } from './dropdown-options';
 export { pluginOfName } from './full-name';
 export { useEnterKeys } from './enter-keys';
 export { useFocusReturn } from './focus-return';
@@ -69,13 +73,21 @@ export { nameKey } from './name-key';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
+export { clearProjectChanges } from './clear-project';
 export { makeIdMaker, newStacksStep } from './new-blocks';
 export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';
 export type { NotificationKind, NotifyOptions } from './notifications';
 export type { PaletteDefinition } from './palettes';
 export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from './pickers';
-export type { PieceButtonState, PieceDefinition, PieceProps, PieceSpace } from './pieces';
+export type {
+  IntroDefinition,
+  IntroProps,
+  PieceButtonState,
+  PieceDefinition,
+  PieceProps,
+  PieceSpace,
+} from './pieces';
 export { useRedrawOnProjectChange } from './redraw-on-change';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
@@ -83,7 +95,7 @@ export { findParentLink, listChain } from './project-links';
 export type { ParentLink } from './project-links';
 export type { PlainObject, PlainValue } from './plain-value';
 export { PLUGIN_API_VERSION } from './plugin-info';
-export type { PluginInfo } from './plugin-info';
+export type { PluginGroup, PluginInfo } from './plugin-info';
 export type {
   AssetRef,
   BlockId,
@@ -98,10 +110,12 @@ export type {
 export { RunButtons } from './run-buttons';
 export type { RunButtonsProps, RunButtonWords } from './run-buttons';
 export type { RunHooks, RunInfo, ThreadStartCtx } from './run-hooks';
-export type { ServerApi } from './server';
+export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
+export { choicesNow } from './settings';
 export type { SettingDefinition, SettingsApi } from './settings';
-export type { SettingsActionDefinition } from './settings-actions';
+export type { ProjectMenuItemDefinition } from './project-menu-items';
+export type { ShortcutDefinition } from './shortcuts';
 export { assetIdOf, pluggedBlockId } from './slot-ids';
 export type {
   AnySlotValues,
@@ -127,7 +141,24 @@ export type {
   ThreadStatus,
 } from './thread';
 export type { TemplateBlock, TemplateDefinition } from './templates';
+export { ToolActions, ToolChoices, ToolMoreMenu, ToolStatusLine } from './tool-recipe';
+export type {
+  ToolAction,
+  ToolActionsProps,
+  ToolChoice,
+  ToolChoicesProps,
+  ToolMoreMenuProps,
+  ToolStatusLineProps,
+} from './tool-recipe';
 export type { TextApi } from './text';
-export type { ToolDefinition, ToolProps, ToolsApi, ToolWindow, ToolWindowMode } from './tools';
+export type {
+  PlayProjectOptions,
+  ToolDefinition,
+  ToolGroupDefinition,
+  ToolProps,
+  ToolsApi,
+  ToolWindow,
+  ToolWindowMode,
+} from './tools';
 export type { Clock, TimeApi } from './time';
 export type { BaseValueTypeName, Value, ValueTypeName } from './values';

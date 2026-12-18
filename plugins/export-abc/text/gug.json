@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC ñeguenohẽ",
+  "description": "Oñongatu mba’epu peteĩ proyecto ombopúva ABC ramo, peteĩ haipyre mbykýva kuatia mba’epu rehegua heta web ikatúva ohechauka ha ombopu.",
+  "label": "ABC kuatia mba’epu",
+  "save-abc": {
+    "label": "ñongatu ABC ramo",
+    "slots": {
+      "file": "marandurenda"
+    },
+    "help": "Oñongatu mba’epu ko ñemboguata ombopúva ko’ãgaite peve ABC marandurenda ramo."
+  }
+}

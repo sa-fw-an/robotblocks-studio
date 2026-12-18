@@ -7,6 +7,7 @@ import {
   makeAnnouncer,
   makeEditorState,
   makeNotificationStore,
+  makeServerConnector,
   makeEditorView,
   makeOpenReport,
   makeToolStore,
@@ -37,6 +38,7 @@ import { makeAppTimer } from './app-timer';
 import { AppRoot } from './AppRoot';
 import type { AppParts } from './AppRoot';
 import { followCurrentEngine } from './current-engine';
+import { connectAtStart, followServerAddress } from './follow-server-address';
 import { startLanguageWords } from './language-words';
 import type { LanguageWords } from './language-words';
 import { OFFERED_LANGUAGES } from './offered-languages';
@@ -45,19 +47,29 @@ import { makePluginOffer } from './plugin-offer';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { withPresetUnderneath } from './settings-with-preset';
+import { waitForWords } from './waiting-notifications';
 
 type Opened = { database: Database; channelName: string };
 
 function connectRunSource(base: Base, pluginSet: PluginSet) {
+  const engine = followCurrentEngine(pluginSet);
   const run = connectRun({
-    engine: followCurrentEngine(pluginSet),
+    engine,
     // The base's listeners stay across rebuilds, so the first Kernel's messages always work.
     messages: base.kernel.messages,
     readProject: () => base.program.read(),
     findBlock: (fullName) => pluginSet.read().base.kernel.registry.blocks.get(fullName),
   });
   // A tool's api.tools.play presses this same Play, so it prepares and starts the run the same way.
-  base.setPlayer(run.play);
+  base.setRunner({
+    ...run,
+    stop: () => {
+      engine.stop();
+    },
+    resume: () => {
+      engine.resume();
+    },
+  });
   return run;
 }
 
@@ -106,7 +118,15 @@ function startPluginSet(
 type StoredValues = Readonly<Record<string, PlainValue>>;
 
 // Made before the base and kept in the app root's parts. The words started loading at the same time.
-type EarlyParts = Pick<AppParts, 'announcer' | 'notifications' | 'installOffer' | 'toolStore'> & {
+type EarlyParts = Pick<
+  AppParts,
+  | 'announcer'
+  | 'notifications'
+  | 'waitingNotifications'
+  | 'installOffer'
+  | 'toolStore'
+  | 'serverConnector'
+> & {
   storedValues: StoredValues;
   languageWords: Promise<LanguageWords>;
 };
@@ -190,13 +210,15 @@ function startFirstBase(
       showHiddenTabVisuals(started.parts);
     }),
     announce: early.announcer.announce,
-    notify: early.notifications.notify,
+    notify: early.waitingNotifications.notify,
     openTool: early.toolStore.open,
     showBlock: early.toolStore.showBlock,
+    showPalette: early.toolStore.showPalette,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
     },
+    serverConnection: early.serverConnector,
   });
 }
 
@@ -213,19 +235,24 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const first = { preset, changes: choice.changes };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
+  const notifications = makeNotificationStore(announcer);
   const early: EarlyParts = {
     announcer,
-    notifications: makeNotificationStore(announcer),
+    notifications,
+    waitingNotifications: waitForWords(notifications.notify),
     installOffer,
     toolStore: makeToolStore(),
+    serverConnector: makeServerConnector(),
     storedValues,
     // The words load while the base starts, since they need only the stored settings.
     languageWords: startWords(storedValues, preset),
   };
   const started: { parts?: AppParts } = {};
+  connectAtStart(early.serverConnector, storedValues);
   const base = await startFirstBase(first, database, early, started);
   const parts = await startParts({ base, ...first }, { database, channelName }, early);
   started.parts = parts;
+  followServerAddress(parts.serverConnector, parts.userSettings);
   createRoot(rootElement).render(
     <StrictMode>
       <AppRoot parts={parts} />

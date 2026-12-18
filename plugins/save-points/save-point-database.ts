@@ -1,3 +1,4 @@
+import { requestResult, writeCommitted } from '@rbs/plugin-api';
 import { MAX_SAVE_POINTS, newestFirst } from './save-point';
 import type { SavePoint } from './save-point';
 import { isStoredSavePoint } from './stored-save-point';
@@ -7,6 +8,7 @@ const DATABASE_VERSION = 1;
 const SAVE_POINTS = 'savePoints';
 const BY_PROJECT = 'byProject';
 const SAVE_FILES = 'saveFiles';
+const REQUEST_FAILED = 'A save point request failed';
 
 /** Each project's save points in this browser. Every change is one transaction and gives back the project's list, newest first. */
 export type SavePointStorage = {
@@ -24,32 +26,6 @@ function databaseName(): string {
   return `robotblocks-save-points:${new URL('./', location.href).pathname}`;
 }
 
-function finished<Result>(request: IDBRequest<Result>): Promise<Result> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => {
-      resolve(request.result);
-    };
-    request.onerror = () => {
-      reject(request.error ?? new Error('A save point request failed'));
-    };
-  });
-}
-
-// A write counts once the browser has committed it, not just accepted it.
-// A full disk aborts the transaction with a QuotaExceededError, and fires no error event.
-function committed(transaction: IDBTransaction): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const fail = () => {
-      reject(transaction.error ?? new Error('A save point write failed'));
-    };
-    transaction.addEventListener('complete', () => {
-      resolve();
-    });
-    transaction.addEventListener('error', fail);
-    transaction.addEventListener('abort', fail);
-  });
-}
-
 function openDatabase(): Promise<IDBDatabase> {
   const request = indexedDB.open(databaseName(), DATABASE_VERSION);
   request.onupgradeneeded = () => {
@@ -57,11 +33,14 @@ function openDatabase(): Promise<IDBDatabase> {
     savePoints.createIndex(BY_PROJECT, 'projectId');
     request.result.createObjectStore(SAVE_FILES);
   };
-  return finished(request);
+  return requestResult(request, REQUEST_FAILED);
 }
 
 async function listOf(savePoints: IDBObjectStore, projectId: string): Promise<SavePoint[]> {
-  const stored: unknown[] = await finished(savePoints.index(BY_PROJECT).getAll(projectId));
+  const stored: unknown[] = await requestResult(
+    savePoints.index(BY_PROJECT).getAll(projectId),
+    REQUEST_FAILED,
+  );
   return newestFirst(stored.filter(isStoredSavePoint));
 }
 
@@ -72,7 +51,7 @@ async function change(
   work: (transaction: IDBTransaction) => Promise<void>,
 ): Promise<SavePoint[]> {
   const transaction = database.transaction([SAVE_POINTS, SAVE_FILES], 'readwrite');
-  const commit = committed(transaction);
+  const commit = writeCommitted(transaction, 'A save point write failed');
   await work(transaction);
   const savePoints = await listOf(transaction.objectStore(SAVE_POINTS), projectId);
   await commit;
@@ -97,7 +76,7 @@ async function add(transaction: IDBTransaction, savePoint: SavePoint, saveFile: 
 
 async function rename(transaction: IDBTransaction, id: string, name: string): Promise<void> {
   const savePoints = transaction.objectStore(SAVE_POINTS);
-  const stored: unknown = await finished(savePoints.get(id));
+  const stored: unknown = await requestResult(savePoints.get(id), REQUEST_FAILED);
   if (isStoredSavePoint(stored)) savePoints.put({ ...stored, name });
 }
 
@@ -115,7 +94,10 @@ async function removeProject(transaction: IDBTransaction, projectId: string): Pr
 
 async function readSaveFile(database: IDBDatabase, id: string): Promise<Uint8Array | undefined> {
   const transaction = database.transaction(SAVE_FILES);
-  const stored: unknown = await finished(transaction.objectStore(SAVE_FILES).get(id));
+  const stored: unknown = await requestResult(
+    transaction.objectStore(SAVE_FILES).get(id),
+    REQUEST_FAILED,
+  );
   return stored instanceof Uint8Array ? stored : undefined;
 }
 

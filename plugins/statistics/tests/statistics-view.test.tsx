@@ -100,9 +100,11 @@ function fakeOf(project: Project, render: HeadlessRender): FakeBase {
 test('the chart has a bar for each plugin, labelled by its title, most blocks first', async () => {
   await showStatistics(fakeOf(MELODY, renderOf([])));
 
-  const labels = [...document.querySelectorAll('svg text')].map((text) => text.textContent);
+  const labels = [...document.querySelectorAll('svg.statistics-chart text')].map(
+    (text) => text.textContent,
+  );
   expect(labels).toEqual(['Music', '2', 'Logic', '1', 'other', '1']);
-  expect(document.querySelectorAll('svg rect')).toHaveLength(3);
+  expect(document.querySelectorAll('svg.statistics-chart rect')).toHaveLength(3);
 });
 
 test('screen readers get the same numbers as a table', async () => {
@@ -135,7 +137,7 @@ test('an empty project and a silent run say there is nothing to count', async ()
   await showStatistics(fakeOf(projectOf({}), renderOf([], { endTime: 0 })));
 
   expect(screen.getByText(/No blocks yet/)).not.toBeNull();
-  expect(document.querySelector('svg')).toBeNull();
+  expect(document.querySelector('svg.statistics-chart')).toBeNull();
   const lines = screen.getAllByRole('listitem').map((line) => line.textContent);
   expect(lines).toEqual([
     'No notes played',
@@ -168,7 +170,22 @@ test('Refresh counts the changed project again and says when it is done', async 
   });
   await screen.findByText('Notes played:', { exact: false });
 
-  const labels = [...document.querySelectorAll('svg text')].map((text) => text.textContent);
+  const labels = [...document.querySelectorAll('svg.statistics-chart text')].map(
+    (text) => text.textContent,
+  );
   expect(labels).toEqual(['Turtle', '1']);
   expect(fake.announced).toEqual(['Statistics updated.', 'Statistics updated.']);
+});
+
+test('the status line says how many blocks were counted once the run is done', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf(PLAYED)));
+
+  expect(await screen.findByText('4 blocks in the project')).not.toBeNull();
+});
+
+test('the rubric chart lists all eleven areas for screen readers', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf([])));
+
+  const table = screen.getByRole('table', { name: 'How many kinds of block from each area' });
+  expect(within(table).getAllByRole('row')).toHaveLength(11);
 });

@@ -19,6 +19,17 @@
   "hint": "Press a beat to make it strong or weak. Strong beats play higher.",
   "strongBeats": "Strong beats",
   "beat": "Beat {number}",
+  "toolLine": "Choose the beats in each bar",
+  "commonBeatValues": "Common beat values",
+  "strong": "strong",
+  "weak": "weak",
+  "status": {
+    "strong": "{sign}: strong beats {beats}",
+    "noStrong": "{sign}: no strong beats",
+    "made": "Made the meter blocks. Undo takes them back."
+  },
+  "more": "More actions",
+  "reset": "Reset to the tool block's meter",
   "steps": {
     "makeMeter": "Make meter blocks"
   }

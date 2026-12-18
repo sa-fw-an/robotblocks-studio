@@ -1,5 +1,48 @@
 {
+  "title": "Okwa",
+  "description": "Tebụl na-agbanwe agbanwe nke uru mbe ọ bụla, dị ka nwa oge ya na pitch ikpeazụ ya, mgbe mmemme na-arụ ọrụ.",
   "status": {
-    "label": "okwa"
+    "label": "okwa",
+    "help": "Pịa ka imepe ngwaọrụ Okwa: tebụl na-agbanwe agbanwe nke uru mbe ọ bụla mgbe mmemme na-arụ ọrụ. Tinye ngọngọ ebipụta n'ime ya, nke ọ bụla jide uru dị ka x ma ọ bụ igbe, ka ịhọrọ kọlụm."
+  },
+  "nothingRunning": "Ọ dịghị ihe na-arụ ọrụ. Pịa Gwuo egwu ka ịhụ uru mbe ọ bụla ebe a.",
+  "caption": "Uru mbe ọ bụla mgbe mmemme na-arụ ọrụ",
+  "thread": "Mbe",
+  "time": "Oge (s)",
+  "yes": "ee",
+  "no": "mba",
+  "fields": {
+    "music": {
+      "tempo": "Nwa oge",
+      "meter": "Mita",
+      "key": "Ntughe",
+      "instrument": "Ngwa",
+      "volume": "Olu",
+      "wholeNotesPlayed": "Egwuru ndetu niile",
+      "beat": "Iti",
+      "bar": "Ogwe",
+      "lastPitch": "Pitch ikpeazụ"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Ụzọ isi"
+    }
+  },
+  "harmony": {
+    "label": "Nkwekọ ụda",
+    "consonant": "na-ekwekọ",
+    "dissonant": "anaghị ekwekọ",
+    "parallelFifths": "nke ise yiri ibe ha",
+    "parallelOctaves": "octave yiri ibe ha",
+    "hiddenFifths": "nke ise zoro ezo",
+    "hiddenOctaves": "octave zoro ezo"
+  },
+  "toolLine": "Lelee ka uru na-agbanwe mgbe ọ na-arụ ọrụ",
+  "play": "Gwuo egwu",
+  "statusLine": {
+    "ready": "Pịa Gwuo egwu ka ị lelee ka uru na-agbanwe.",
+    "running": "Na-arụ ọrụ. Uru na-emelite ka ngọngọ na-arụ ọrụ.",
+    "noStart": "Ọ dịbeghị ihe na-amalite mgbe Gwuo egwu. Tinye ngọngọ bido, wee pịa Gwuo egwu."
   }
 }

@@ -1,1 +1,55 @@
-{}
+{
+  "title": "Ọnụ ọgụgụ",
+  "description": "Chaatị nke ngọngọ ọrụ gị na-eji, na nọmba gbasara ihe ọ na-akpọ na ihe ọ na-ese.",
+  "statistics": {
+    "label": "ọnụ ọgụgụ",
+    "help": "Pịa ka imepe ngwaọrụ Ọnụ ọgụgụ: chaatị nke ngọngọ ọrụ gị na-eji, na nọmba gbasara ndetu, drum na mmegharị mbe ọ na-akpọ."
+  },
+  "refresh": "Mee ọhụrụ",
+  "counted": "Emelitere ọnụ ọgụgụ.",
+  "uses": "Ihe ọrụ gị na-eji",
+  "usesCaption": "Ngọngọ si na ngwa mgbakwunye ọ bụla",
+  "plugin": "Ngwa mgbakwunye",
+  "blocks": "Ngọngọ",
+  "noBlocks": "Ọ dịbeghị ngọngọ. Tinye ngọngọ ụfọdụ ka ịhụ ka a gụrụ ha ebe a.",
+  "played": "Ihe ọ kpọrọ",
+  "counting": "Na-akpọ ọrụ ahụ n'ụda nkịtị iji gụọ…",
+  "notes": "Ndetu a kpọrọ:",
+  "noNotes": "Ọ dịghị ndetu a kpọrọ",
+  "lowest": "Ndetu kachasị ala:",
+  "highest": "Ndetu kachasị elu:",
+  "noteNames": "Aha ndetu e jiri:",
+  "listSeparator": ",",
+  "triplets": "Ndetu dị n'atọ n'otu:",
+  "quintuplets": "Ndetu dị n'ise n'otu:",
+  "drumHits": "Ịkụ drum:",
+  "noDrums": "Ọ dịghị ịkụ drum",
+  "moved": "Mbe bugharịrị:",
+  "drew": "Mbe sere:",
+  "steps": "nzọụkwụ {steps}",
+  "noMoves": "Ọ dịghị mmegharị mbe",
+  "runLength": "Ogologo ọrụ:",
+  "seconds": "sekọnd {seconds}",
+  "endedWithError": "Otu ngọngọ nwere njehie, ya mere ụfọdụ ihe ọrụ ahụ na-akpọ nwere ike ọ gaghị adị ebe a.",
+  "endedAtTimeLimit": "Ọrụ ahụ na-akpọ ihe karịrị sekọnd {seconds}, ya mere ọ bụ naanị mmalite ka a gụrụ.",
+  "endedAtBlockLimit": "Ọrụ ahụ na-eme ọtụtụ ngọngọ nke ukwuu ka o mechaa, ya mere ọ bụ naanị mmalite ka a gụrụ.",
+  "toolLine": "Ihe ọrụ gị na-eji na ihe ọ na-akpọ",
+  "total": "Ngọngọ dị n'ọrụ ahụ: {count}",
+  "rubric": {
+    "title": "Nkà ejiri",
+    "caption": "Ụdị ngọngọ ole sitere n'akụkụ ọ bụla",
+    "areas": {
+      "rhythm": "Rhythm",
+      "pitch": "Pitch",
+      "tone": "Ụda",
+      "mouse": "Òké",
+      "pen": "Pen",
+      "number": "Nọmba",
+      "flow": "Igba",
+      "action": "Edinam",
+      "sensors": "Sensọ",
+      "media": "Mgbasa ozi",
+      "mice": "Ụmụ òké"
+    }
+  }
+}

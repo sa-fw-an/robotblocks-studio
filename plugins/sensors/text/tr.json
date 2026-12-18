@@ -1,6 +1,110 @@
 {
   "title": "Sensörler",
+  "description": "Klavyeye, fareye ve kaplumbağalara yapılan tıklamalara tepki veren ve yazılı yanıt isteyen bloklar.",
   "palettes": {
     "sensors": "Sensörler"
+  },
+  "ask-box": {
+    "label": "Soru",
+    "question": "Bir yanıt yaz",
+    "ok": "Tamam",
+    "cancel": "İptal"
+  },
+  "when-key-pressed": {
+    "label": "tuşa basılınca",
+    "slots": {
+      "key": "tuş"
+    },
+    "help": "Program çalışırken her tuşa basıldığında kümesini çalıştırır. a ya da ArrowUp gibi bir tuş yaz veya herhangi bir tuş için boş bırak."
+  },
+  "when-clicked": {
+    "label": "sahneye tıklanınca",
+    "help": "Program çalışırken sahneye her tıklandığında kümesini çalıştırır."
+  },
+  "when-turtle-clicked": {
+    "label": "kaplumbağaya tıklanınca",
+    "slots": {
+      "turtle": "kaplumbağa"
+    },
+    "help": "Bir kaplumbağaya tıklandığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+  },
+  "when-cursor-over": {
+    "label": "imleç kaplumbağanın üstüne gelince",
+    "slots": {
+      "turtle": "kaplumbağa"
+    },
+    "help": "Fare bir kaplumbağanın üstüne geldiğinde kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+  },
+  "when-cursor-out": {
+    "label": "imleç kaplumbağadan çıkınca",
+    "slots": {
+      "turtle": "kaplumbağa"
+    },
+    "help": "Fare bir kaplumbağanın üstünden çıktığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+  },
+  "when-cursor-down": {
+    "label": "kaplumbağanın üstünde düğmeye basılınca",
+    "slots": {
+      "turtle": "kaplumbağa"
+    },
+    "help": "Bir kaplumbağanın üstünde fare düğmesine basıldığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+  },
+  "when-cursor-up": {
+    "label": "kaplumbağanın üstünde düğme bırakılınca",
+    "slots": {
+      "turtle": "kaplumbağa"
+    },
+    "help": "Bir kaplumbağanın üstünde fare düğmesi bırakıldığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+  },
+  "key": {
+    "label": "tuş",
+    "help": "Basılan son tuş, örneğin a ya da ArrowLeft. Bir tuşa basılana kadar boştur."
+  },
+  "key-code": {
+    "label": "tuş kodu",
+    "help": "Basılan son tuşun numarası, örneğin A için 65 ya da sol ok için 37. Onu okumak onu tüketir, bu yüzden bir sonraki tuşa kadar 0'dır."
+  },
+  "mouse-x": {
+    "label": "imleç x",
+    "help": "Farenin sahnede soldan sağa nerede olduğu. Fare sahnenin dışındayken 0."
+  },
+  "mouse-y": {
+    "label": "imleç y",
+    "help": "Farenin sahnede aşağıdan yukarıya nerede olduğu. Fare sahnenin dışındayken 0."
+  },
+  "mouse-down": {
+    "label": "fare düğmesi",
+    "help": "Sahnede fare düğmesine basılıyken evet."
+  },
+  "time": {
+    "label": "zaman",
+    "help": "Bu iş parçacığının kaç saniyedir çalıştığı."
+  },
+  "pixel-color": {
+    "label": "piksel rengi",
+    "help": "Kaplumbağanın altındaki sahne rengi, 0 ile 100 arasında bir renk tonu olarak."
+  },
+  "pixel-red": {
+    "label": "piksel kırmızı",
+    "help": "Kaplumbağanın altındaki sahne renginin kırmızı kısmı, 0 ile 100 arasında."
+  },
+  "pixel-green": {
+    "label": "piksel yeşil",
+    "help": "Kaplumbağanın altındaki sahne renginin yeşil kısmı, 0 ile 100 arasında."
+  },
+  "pixel-blue": {
+    "label": "piksel mavi",
+    "help": "Kaplumbağanın altındaki sahne renginin mavi kısmı, 0 ile 100 arasında."
+  },
+  "ask": {
+    "label": "sor",
+    "slots": {
+      "question": "soru"
+    },
+    "help": "Bir pencerede bir soru gösterir ve yanıtlanana kadar bekler. Sonra yanıt bloğu yazılanı verir."
+  },
+  "answer": {
+    "label": "yanıt",
+    "help": "Bu iş parçacığında bir sor bloğuna yazılan son yanıt: sayı gibi okunuyorsa sayı, değilse metin. Hiç yanıt yokken 0."
   }
 }

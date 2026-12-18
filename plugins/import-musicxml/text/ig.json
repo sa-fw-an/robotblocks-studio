@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Faịlụ MusicXML",
+  "description": "Ọ na-eme ka Bubata egwu gụọ faịlụ akwụkwọ egwu MusicXML (.musicxml, .xml, na .mxl a kpakọrọ akpakọ).",
+  "notXml": "Faịlụ ahụ abụghị faịlụ MusicXML: ọ bụghị XML, ma ọ bụ ọ mebiri emebi.",
+  "notMusicXml": "Faịlụ XML ahụ abụghị akwụkwọ egwu MusicXML.",
+  "brokenMxl": "Faịlụ MusicXML a kpakọrọ akpakọ (.mxl) ahụ mebiri emebi, ma ọ bụ enweghị akwụkwọ egwu.",
+  "tooLong": "Egwu ahụ ga-egwu ogologo oge karịrị akarị: ugboro ugboro ya ma ọ bụ mwụli D.C. na D.S. ya na-agagharị ọtụtụ ugboro. Faịlụ ahụ nwere ike imebi."
+}

@@ -23,5 +23,10 @@
   "actionName": "arpeggio",
   "steps": {
     "save": "Save the arpeggio as an action"
-  }
+  },
+  "toolDescription": "Turn a chord into a pattern",
+  "more": "More actions",
+  "status": "{marked} of {steps} steps marked",
+  "playingStatus": "Playing step {step} of {steps}",
+  "made": "Made the arpeggio action. Undo takes it back."
 }

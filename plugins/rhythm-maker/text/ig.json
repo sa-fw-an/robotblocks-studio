@@ -1,5 +1,53 @@
 {
+  "title": "Onye na-eme rhythm",
+  "description": "Rula drum ị na-ekewa ka ha bụrụ rhythm, wee chekwaa dị ka ngọngọ drum na rhythm.",
+  "templates": {
+    "rhythm-maker": "onye na-eme rhythm"
+  },
   "rhythm-maker": {
-    "label": "onye na-eme rhythm"
-  }
+    "label": "onye na-eme rhythm",
+    "help": "Pịa ya ka imepe Onye na-eme rhythm. Ngọngọ tọọ drum ma ọ bụ tọọ ngwa egwu ọ bụla dị n'ime ya na-eme rula, ogologo ya dị ka ngọngọ rhythm dị n'ime ya."
+  },
+  "tool": {
+    "rulers": "Rula",
+    "playAll": "Kpọọ ha niile",
+    "stop": "Kwụsị",
+    "playRuler": "Kpọọ {drum}",
+    "stopRuler": "Kwụsị {drum}",
+    "saveRhythms": "Chekwaa rhythm",
+    "saveDrumMachine": "Chekwaa igwe drum",
+    "undo": "Wepu",
+    "clear": "Kpochapụ",
+    "mode": "Ịpị otu iberibe ga-",
+    "split": "Kewaa",
+    "join": "Jikọọ",
+    "rest": "Zuru ike",
+    "tap": "Kụọ",
+    "parts": "Akụkụ",
+    "cell": "{drum}, iberibe {number}, {value}",
+    "restCell": "{drum}, iberibe {number}, {value}, izu ike",
+    "tapNow": "Kụọ iberibe ahụ ugbu a.",
+    "rhythmName": "rhythm",
+    "drumAction": "edinam {drum}",
+    "madeRhythms": "Emeela edinam rhythm. Wepu na-eweghachi ya.",
+    "madeDrumMachine": "Emeela edinam igwe drum. Wepu na-eweghachi ha.",
+    "circleView": "Ọdịdị okirikiri",
+    "circle": "Rula dị ka mgbanaka, a na-akpọ site n'elu gaa n'aka nri",
+    "ringOrder": "Mgbanaka site n'etiti gaa n'èzí:",
+    "more": "Edinam ndị ọzọ",
+    "view": "Gosi rula dị ka",
+    "rowsView": "Ahịrị",
+    "splitHint": "Pịa iberibe ka ịkewa ya ụzọ {parts}.",
+    "joinHint": "Pịa iberibe ka ijikọ ya na nke na-esote.",
+    "restHint": "Pịa iberibe ka ọ bụrụ izu ike, ma ọ bụ ka ọ daa ụda ọzọ.",
+    "tapHint": "Pịa iberibe, chere ka a gụọ anọ, wee kụọ rhythm n'ime ya.",
+    "countIn": "Na-agụ ọnụ…",
+    "playing": "Na-akpọ. Pịa Kwụsị ka ịkwụsị.",
+    "status": "Iberibe: {pieces}, izu ike: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Chekwaa rhythm ndị ahụ",
+    "saveDrumMachine": "Chekwaa igwe drum ahụ"
+  },
+  "toolDescription": "Kụọ usoro drum"
 }

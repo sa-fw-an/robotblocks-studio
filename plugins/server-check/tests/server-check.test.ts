@@ -1,4 +1,5 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { ServerConnection } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
@@ -6,16 +7,37 @@ import type { ServerCheckService } from '../services';
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  vi.useRealTimers();
 });
 
-async function startServerCheck(address: string | null): Promise<ServerCheckService> {
+// A stand-in for the app's connection to the server: a test sets it with `change`.
+function makeConnection(first: ServerConnection) {
+  let connection = first;
+  const listeners = new Set<() => void>();
+  return {
+    connection: () => connection,
+    watchConnection(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    change(next: ServerConnection) {
+      connection = next;
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
+async function startServerCheck(
+  address: string | null,
+  connection = makeConnection({ kind: 'connecting' }),
+): Promise<ServerCheckService> {
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
     base: {
       ...makeBaseStandIns(),
-      server: { address: () => address },
+      server: { address: () => address, ...connection },
       findText: (key) => `words for ${key}`,
     },
     reportError: (error) => {
@@ -31,11 +53,20 @@ function serverAnswers(answer: unknown) {
   return fetchFake;
 }
 
-test('a feature the server lists is on, with the address to call', async () => {
-  serverAnswers({ ok: true, features: ['ai'] });
-  const check = await startServerCheck('http://localhost:8787');
+test('while connected, a feature the server offers is on at once, and nothing is asked', async () => {
+  const fetchFake = serverAnswers({});
+  const connected = makeConnection({ kind: 'connected', features: ['ai'] });
+  const check = await startServerCheck('http://localhost:8787', connected);
 
   expect(await check.checkFeature('ai')).toEqual({ isOn: true, address: 'http://localhost:8787' });
+  expect(fetchFake).not.toHaveBeenCalled();
+});
+
+test('while connected, a feature the server does not offer is off', async () => {
+  const connected = makeConnection({ kind: 'connected', features: [] });
+  const check = await startServerCheck('http://localhost:8787', connected);
+
+  expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'featureOff' });
 });
 
 test('with no server address set, a feature is off and the server is never asked', async () => {
@@ -46,9 +77,20 @@ test('with no server address set, a feature is off and the server is never asked
   expect(fetchFake).not.toHaveBeenCalled();
 });
 
+test('while the connection is still opening, the server is asked once at /health', async () => {
+  const fetchFake = serverAnswers({ ok: true, features: ['ai'] });
+  const check = await startServerCheck('http://localhost:8787');
+
+  expect(await check.checkFeature('ai')).toEqual({ isOn: true, address: 'http://localhost:8787' });
+  expect(fetchFake).toHaveBeenCalledExactlyOnceWith(
+    'http://localhost:8787/health',
+    expect.anything(),
+  );
+});
+
 test('a server that does not answer turns the feature off', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
-  const check = await startServerCheck('http://localhost:8787');
+  const check = await startServerCheck('http://localhost:8787', makeConnection({ kind: 'lost' }));
 
   expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'noAnswer' });
 });
@@ -60,39 +102,39 @@ test('an answer that is not a health answer counts as no answer', async () => {
   expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'noAnswer' });
 });
 
-test('a feature the server does not list is off', async () => {
-  serverAnswers({ ok: true, features: [] });
-  const check = await startServerCheck('http://localhost:8787');
+test('watchFeature shows each change of the connection, and asks the server nothing', async () => {
+  const fetchFake = serverAnswers({});
+  const connection = makeConnection({ kind: 'connecting' });
+  const check = await startServerCheck('http://localhost:8787', connection);
+  const shown: unknown[] = [];
+  check.watchFeature('ai', (found) => shown.push(found));
 
-  expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'featureOff' });
+  connection.change({ kind: 'connected', features: ['ai'] });
+  connection.change({ kind: 'lost' });
+
+  expect(shown).toEqual([
+    { isOn: true, address: 'http://localhost:8787' },
+    { isOn: false, reason: 'noAnswer' },
+  ]);
+  expect(fetchFake).not.toHaveBeenCalled();
 });
 
-test('a good answer is kept, so the server is not asked again at once', async () => {
-  const fetchFake = serverAnswers({ ok: true, features: ['ai'] });
-  const check = await startServerCheck('http://localhost:8787');
+test('watchFeature stops showing once stopped', async () => {
+  const connection = makeConnection({ kind: 'connecting' });
+  const check = await startServerCheck('http://localhost:8787', connection);
+  const shown: unknown[] = [];
+  const stop = check.watchFeature('ai', (found) => shown.push(found));
 
-  await check.checkFeature('ai');
-  await check.checkFeature('planet');
+  stop();
+  connection.change({ kind: 'connected', features: ['ai'] });
 
-  expect(fetchFake).toHaveBeenCalledOnce();
+  expect(shown).toEqual([]);
 });
 
 test('whyOff gives the words for the reason, from this plugin', async () => {
   const check = await startServerCheck(null);
 
   expect(check.whyOff('noAnswer')).toBe('words for server-check.whyOff.noAnswer');
-});
-
-test('a kept answer goes stale after a minute, so the server is asked again', async () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  const fetchFake = serverAnswers({ ok: true, features: ['ai'] });
-  const check = await startServerCheck('http://localhost:8787');
-
-  await check.checkFeature('ai');
-  vi.setSystemTime(Date.now() + 61_000);
-  await check.checkFeature('ai');
-
-  expect(fetchFake).toHaveBeenCalledTimes(2);
 });
 
 test('call posts a JSON body to the route and gives back the answer', async () => {

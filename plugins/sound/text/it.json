@@ -1,13 +1,31 @@
 {
+  "title": "Suono",
+  "description": "Strumenti e sintetizzatori, suonati in momenti esatti, a tempo con il programma.",
+  "hint": "Suono",
+  "hints": {
+    "loading": "Sto caricando i suoni…",
+    "tapToTurnOn": "Tocca per attivare il suono",
+    "pausedByDevice": "Il suono è stato messo in pausa. Tocca per riattivarlo."
+  },
   "picker": {
     "label": "Strumento",
+    "families": "Tipo di strumento",
     "instruments": "Strumento"
+  },
+  "families": {
+    "keys": "tastiere",
+    "bowed": "archi",
+    "plucked": "corde pizzicate",
+    "wind": "fiati",
+    "percussion": "percussioni",
+    "electronic": "elettronici",
+    "more": "altri"
   },
   "instruments": {
     "electronic-synth": "sintetizzatore elettronico",
     "piano": "pianoforte",
     "harmonium": "armonio",
-    "celeste": "celeste",
+    "celeste": "celesta",
     "violin": "violino",
     "viola": "viola",
     "cello": "violoncello",
@@ -20,23 +38,23 @@
     "mandolin": "mandolino",
     "sitar": "sitar",
     "koto": "koto",
-    "dulcimer": "dulcimer",
+    "dulcimer": "salterio",
     "flute": "flauto",
     "clarinet": "clarinetto",
     "saxophone": "sassofono",
     "oboe": "oboe",
-    "bassoon": "al basso",
+    "bassoon": "fagotto",
     "trumpet": "tromba",
     "trombone": "trombone",
     "tuba": "tuba",
     "xylophone": "xilofono",
     "vibraphone": "vibrafono",
-    "sine": "seno",
-    "square": "piazza",
+    "sine": "sinusoide",
+    "square": "quadra",
     "triangle": "triangolo",
-    "sawtooth": "a dente di sega",
+    "sawtooth": "dente di sega",
     "am": "Sintetizzatore AM",
     "fm": "Sintetizzatore FM",
-    "duo": "duo sintetizzatore"
+    "duo": "sintetizzatore duo"
   }
 }

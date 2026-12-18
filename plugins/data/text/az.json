@@ -1,98 +1,120 @@
 {
+  "title": "Verilənlər",
+  "description": "Hər dəstə üçün dəyərlər yığını və adlı dəyərlər lüğətləri.",
   "palettes": {
     "heap": "Yığın",
     "dictionary": "Lüğət"
   },
+  "errors": {
+    "notAHeap": "Bu yığın deyil. Yığın mötərizədəki siyahıdır, məsələn, [1, 2, 3].",
+    "notADictionary": "Bu lüğət deyil. Lüğət fiqurlu mötərizədədir, məsələn, {\"key\": 0}.",
+    "reservedName": "'{key}' burada ad kimi istifadə edilə bilməz. Başqasını seç.",
+    "missingFile": "Layihəyə əlavə olunmuş verilənlər faylını seç. Əgər seçilibsə, bu brauzerdə o yoxdur: onu yenidən əlavə et.",
+    "otherSite": "Yalnız bu tətbiqin saytında və ya serverində olan ünvanlar işlədilə bilər. /heap.json kimi ünvan sına.",
+    "pageUnread": "Yığını bu ünvandan yükləmək olmadı. Səhifənin olduğunu və cavab verdiyini yoxla.",
+    "pageUnsent": "Yığını bu ünvana göndərmək olmadı. Səhifənin olduğunu və cavab verdiyini yoxla."
+  },
   "push": {
-    "label": "Yığına əlavə et",
-    "slots": {
-      "value": "dəyər"
-    }
+    "label": "yığına əlavə et",
+    "slots": { "value": "dəyər" },
+    "help": "Dəyəri yığının üstünə qoyur."
   },
   "pop": {
-    "label": "Yığından çıxar"
+    "label": "yığından çıxar",
+    "help": "Yığının üstündəki dəyəri götürür və geri verir. Boş yığın 0 verir."
   },
   "index": {
-    "label": "Yığından indekslə al",
-    "slots": {
-      "index": "indeks"
-    }
+    "label": "yığın elementi",
+    "slots": { "index": "indeks" },
+    "help": "Yığında bu yerdəki dəyəri 1-dən sayaraq geri verir. -1 sonuncu dəyərdir."
   },
   "set-entry": {
-    "slots": {
-      "index": "indeks",
-      "value": "dəyər"
-    }
+    "label": "yığın elementini təyin et",
+    "slots": { "index": "indeks", "value": "dəyər" },
+    "help": "Dəyəri yığında bu yerə 1-dən sayaraq qoyur."
   },
   "length": {
-    "label": "yığının uzunluğu"
+    "label": "yığının uzunluğu",
+    "help": "Yığında neçə dəyər olduğunu geri verir."
   },
   "is-empty": {
-    "label": "yığın boşdur?"
+    "label": "yığın boşdur?",
+    "help": "Yığında heç bir dəyər yoxdursa, bəli."
   },
   "empty": {
-    "label": "Yığını boşalt"
+    "label": "yığını boşalt",
+    "help": "Yığından bütün dəyərləri çıxarır."
   },
   "reverse": {
-    "label": "Yığını tərsinə çevir"
+    "label": "yığını tərsinə çevir",
+    "help": "Yığını tərsinə çevirir: üstdəki dəyər ən aşağıya gedir."
   },
   "heap": {
-    "label": "yığın"
+    "label": "yığın",
+    "help": "Bütün yığını mətn kimi geri verir, məsələn, [1, 2, 3]."
   },
   "show-heap": {
-    "label": "Yığını göstər"
+    "label": "yığını göstər",
+    "help": "Bütün yığını çap edir, məsələn, [1, 2, 3]."
   },
   "save-heap": {
-    "label": "Yığını yadda saxla",
-    "slots": {
-      "file": "Fayl"
-    }
+    "label": "yığını yadda saxla",
+    "slots": { "file": "fayl" },
+    "help": "Yığını kompüterində fayla saxlayır."
   },
   "set-heap": {
-    "label": "Yığında qiymət təyin et",
-    "slots": {
-      "heap": "yığın"
-    }
+    "label": "yığını təyin et",
+    "slots": { "heap": "yığın" },
+    "help": "Yığını mötərizədəki siyahıdan doldurur, məsələn, [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "yığını yüklə",
+    "slots": { "file": "fayl" },
+    "help": "Yığını layihəyə əlavə olunmuş, [1, 2, 3] kimi siyahı saxlayan verilənlər faylından doldurur."
+  },
+  "load-heap-from-web": {
+    "label": "yığını vebdən yüklə",
+    "slots": { "address": "ünvan" },
+    "help": "Yığını bu tətbiqin saytında və ya serverində olan, [1, 2, 3] kimi siyahı ilə cavab verən veb ünvandan doldurur."
+  },
+  "save-heap-to-web": {
+    "label": "yığını vebə saxla",
+    "slots": { "address": "ünvan" },
+    "help": "Yığını [1, 2, 3] kimi siyahı şəklində bu tətbiqin saytında və ya serverində olan veb ünvana göndərir."
   },
   "set": {
-    "label": "Qiyməti təyin et",
-    "slots": {
-      "name": "Ad",
-      "key": "açar",
-      "value": "dəyər"
-    }
+    "label": "dəyəri təyin et",
+    "slots": { "name": "ad", "key": "açar", "value": "dəyər" },
+    "help": "Dəyəri bu adlı lüğətdə bu açarın altında saxlayır."
   },
   "get": {
-    "label": "Qiyməti al",
-    "slots": {
-      "name": "Ad",
-      "key": "açar"
-    }
+    "label": "dəyəri al",
+    "slots": { "name": "ad", "key": "açar" },
+    "help": "Bu adlı lüğətdə bu açarın altındakı dəyəri, yoxdursa 0 geri verir."
   },
   "dictionary": {
     "label": "lüğət",
-    "slots": {
-      "name": "Ad"
-    }
+    "slots": { "name": "ad" },
+    "help": "Bütün lüğəti mətn kimi geri verir, məsələn, {\"key\": 0}."
   },
   "show-dictionary": {
-    "label": "Lüğəti göstər",
-    "slots": {
-      "name": "Ad"
-    }
+    "label": "lüğəti göstər",
+    "slots": { "name": "ad" },
+    "help": "Bütün lüğəti çap edir, məsələn, {\"key\": 0}."
   },
   "save-dictionary": {
-    "label": "Lüğəti yadda saxla",
-    "slots": {
-      "name": "Ad",
-      "file": "Fayl"
-    }
+    "label": "lüğəti yadda saxla",
+    "slots": { "name": "ad", "file": "fayl" },
+    "help": "Lüğəti kompüterində fayla saxlayır."
   },
   "set-dictionary": {
-    "label": "Lüğəti təyin et",
-    "slots": {
-      "name": "Ad",
-      "dictionary": "lüğət"
-    }
+    "label": "lüğəti təyin et",
+    "slots": { "name": "ad", "dictionary": "lüğət" },
+    "help": "Lüğəti fiqurlu mötərizədəki mətndən doldurur, məsələn, {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "lüğəti yüklə",
+    "slots": { "name": "ad", "file": "fayl" },
+    "help": "Lüğəti layihəyə əlavə olunmuş, {\"key\": 0} kimi mətn saxlayan verilənlər faylından doldurur."
   }
 }

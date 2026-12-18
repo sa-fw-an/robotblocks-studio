@@ -1,6 +1,24 @@
 {
+  "title": "ドラム",
+  "description": "音符に合わせて鳴るドラムとこうかおん。",
   "palettes": {
     "drum": "ドラム"
+  },
+  "templates": {
+    "set-drum": "ドラムをせってい",
+    "note-drum": "ドラムつきの音符",
+    "map-pitch-to-drum": "音の高さをドラムにする"
+  },
+  "errors": {
+    "unknownDrum": "「{name}」という名前のドラム、こうかおん、ノイズはありません。"
+  },
+  "picker": {
+    "drums": "ドラム",
+    "bells": "ベル",
+    "effects": "こうかおん",
+    "animals": "動物",
+    "families": "音の種類",
+    "sounds": "音"
   },
   "sounds": {
     "kick": "キックドラム",
@@ -16,15 +34,15 @@
     "floor-tom": "フロアタム",
     "bass-drum": "バスドラム",
     "cup-drum": "カップドラム",
-    "darbuka-drum": "ダブカドラム",
+    "darbuka-drum": "ダルブッカ",
     "taiko": "太鼓",
     "hi-hat": "ハイハット",
-    "closed-hi-hat": "シンバル（クローズ）",
-    "open-hi-hat": "シンバル（オープン）",
-    "pedal-hi-hat": "シンバル（ペダル）",
+    "closed-hi-hat": "ハイハット（クローズ）",
+    "open-hi-hat": "ハイハット（オープン）",
+    "pedal-hi-hat": "ハイハット（ペダル）",
     "ride-bell": "ライドベル",
     "cow-bell": "カウベル",
-    "high-cow-bell": "ソニックカウベル",
+    "high-cow-bell": "カウベル（高）",
     "triangle-bell": "トライアングル",
     "finger-cymbals": "フィンガーシンバル",
     "chime": "チャイム",
@@ -46,25 +64,29 @@
     "label": "ドラム",
     "slots": {
       "drum": "ドラム"
-    }
+    },
+    "help": "ドラムを鳴らします。音符の中では音符と同じ長さ、それだけのときは 4 分音符の長さで鳴ります。"
   },
   "set-drum": {
     "label": "ドラムをせってい",
     "slots": {
       "drum": "ドラム"
-    }
+    },
+    "help": "中の音の高さは全部、同じリズムでこのドラムのかわりに鳴ります。"
   },
   "play-effect": {
     "label": "こうかおん",
     "slots": {
       "effect": "こうかおん"
-    }
+    },
+    "help": "こうかおんを鳴らします。音符の中では音符と同じ長さ、それだけのときは 4 分音符の長さで鳴ります。"
   },
   "play-noise": {
     "label": "ノイズ",
     "slots": {
       "noise": "ノイズ"
     },
+    "help": "ホワイト、ピンク、ブラウンのノイズを鳴らします。音符の中では音符と同じ長さ、それだけのときは 4 分音符の長さで鳴ります。",
     "options": {
       "white-noise": "ホワイトノイズ",
       "pink-noise": "ピンクノイズ",
@@ -76,6 +98,21 @@
     "slots": {
       "drum": "ドラム",
       "volume": "音量"
-    }
+    },
+    "help": "ここから先、このドラムはこの音量で鳴ります：0 は無音、100 がいちばん大きい音です。ほかのドラムは音符の音量のままです。"
+  },
+  "fixed-drum": {
+    "label": "ドラム",
+    "slots": {
+      "value": "ドラム"
+    },
+    "help": "キックドラムのような、ドラムや音。"
+  },
+  "map-pitch-to-drum": {
+    "label": "音の高さをドラムにする",
+    "slots": {
+      "drum": "ドラム"
+    },
+    "help": "ここから先、中の音の高さは、どこにあっても全部このドラムのかわりに鳴ります。スタックが終わるまで続きます。"
   }
 }

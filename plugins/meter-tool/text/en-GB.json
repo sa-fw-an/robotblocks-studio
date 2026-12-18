@@ -1,0 +1,36 @@
+{
+  "title": "Metre",
+  "description": "Choose the beats in a bar and which of them are strong, hear them, and keep them as blocks.",
+  "templates": {
+    "meter": "metre"
+  },
+  "meter": {
+    "label": "metre",
+    "help": "Click to open the Metre tool. Put a set metre block inside to start from its metre."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "makeBlocks": "Make blocks",
+  "beats": "Beats in a bar",
+  "beatValue": "Beat value",
+  "beatValueTop": "Beat value, top number",
+  "beatValueBottom": "Beat value, bottom number",
+  "over": "/",
+  "hint": "Press a beat to make it strong or weak. Strong beats play higher.",
+  "strongBeats": "Strong beats",
+  "beat": "Beat {number}",
+  "toolLine": "Choose the beats in each bar",
+  "commonBeatValues": "Common beat values",
+  "strong": "strong",
+  "weak": "weak",
+  "status": {
+    "strong": "{sign}: strong beats {beats}",
+    "noStrong": "{sign}: no strong beats",
+    "made": "Made the metre blocks. Undo takes them back."
+  },
+  "more": "More actions",
+  "reset": "Reset to the tool block's metre",
+  "steps": {
+    "makeMeter": "Make metre blocks"
+  }
+}

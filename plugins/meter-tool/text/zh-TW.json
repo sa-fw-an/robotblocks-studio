@@ -1,5 +1,36 @@
 {
+  "title": "拍號",
+  "description": "選擇每小節的拍數，以及哪幾拍是強拍，聽聽看，再把它們存成積木。",
+  "templates": {
+    "meter": "拍號"
+  },
   "meter": {
-    "label": "儀表"
+    "label": "拍號",
+    "help": "點一下，打開拍號工具。把「設定拍號」積木放在裡面，就會從它的拍號開始。"
+  },
+  "play": "播放",
+  "stop": "停止",
+  "makeBlocks": "做成積木",
+  "beats": "每小節的拍數",
+  "beatValue": "拍子的時值",
+  "beatValueTop": "拍子的時值，上面的數字",
+  "beatValueBottom": "拍子的時值，下面的數字",
+  "over": "/",
+  "hint": "按一下拍子，讓它變成強拍或弱拍。強拍的聲音比較高。",
+  "strongBeats": "強拍",
+  "beat": "第 {number} 拍",
+  "toolLine": "選擇每小節的拍子",
+  "commonBeatValues": "常用的拍子時值",
+  "strong": "強",
+  "weak": "弱",
+  "status": {
+    "strong": "{sign}：強拍是 {beats}",
+    "noStrong": "{sign}：沒有強拍",
+    "made": "已做成拍號積木。按復原就能拿回來。"
+  },
+  "more": "更多動作",
+  "reset": "回到工具積木的拍號",
+  "steps": {
+    "makeMeter": "做成拍號積木"
   }
 }

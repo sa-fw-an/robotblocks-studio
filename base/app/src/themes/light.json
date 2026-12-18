@@ -57,6 +57,11 @@
       "stroke": "#1DBCBD",
       "highlight": "#1DBCBD"
     },
+    "stage.backdrop": {
+      "fill": "#FFFFFF",
+      "stroke": "#E0E0E0",
+      "highlight": "#E0E0E0"
+    },
     "stage.stage": {
       "fill": "#92A9FF",
       "stroke": "#5370DC",
@@ -146,6 +151,11 @@
       "fill": "#92A9FF",
       "stroke": "#5370DC",
       "highlight": "#5370DC"
+    },
+    "web-links.links": {
+      "fill": "#C4C4C4",
+      "stroke": "#A0A0A0",
+      "highlight": "#A0A0A0"
     }
   },
   "softBlocks": {
@@ -188,6 +198,11 @@
       "fill": "#8DDDDD",
       "stroke": "#3D9FA0",
       "highlight": "#3D9FA0"
+    },
+    "stage.backdrop": {
+      "fill": "#FFFFFF",
+      "stroke": "#E0E0E0",
+      "highlight": "#E0E0E0"
     },
     "stage.stage": {
       "fill": "#ABBBF1",
@@ -278,6 +293,11 @@
       "fill": "#ABBBF1",
       "stroke": "#6D7DB7",
       "highlight": "#6D7DB7"
+    },
+    "web-links.links": {
+      "fill": "#CECECE",
+      "stroke": "#8F8F8F",
+      "highlight": "#8F8F8F"
     }
   }
 }

@@ -1,0 +1,29 @@
+{
+  "title": "Uñt'ayawi",
+  "description": "Jisk'a pelicula, app nayrïr kuti jist'arasax uñjasi: amukt'at uraqix sartaraki bloquenakax mayacht'asipkan ukhaxa.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Mayacht'am. Waqachim. Luram.",
+  "chapterLine": "1 T'aqa · Kuns luram",
+  "captions": {
+    "quiet": "Mä pachanx, uraqix amukt'atänwa.",
+    "firstBlock": "Ukatsti khitis nayrïr bloque mayacht'äna.",
+    "townWakes": "Sapa bloquex mä sonido luräna, markas sartawayxänwa.",
+    "turtleDraws": "Tortugax sartasin dibujañ qalltäna.",
+    "yourTurn": "Jichhax jumankiw."
+  },
+  "blocks": {
+    "start": "qalltaña",
+    "noteC": "kunka C waqachiña",
+    "noteE": "kunka E waqachiña",
+    "drum": "tarula waqachiña",
+    "noteG": "kunka G waqachiña",
+    "penDown": "qillqana uchaña"
+  },
+  "soundOff": "Sonido amukt'ata",
+  "soundOn": "Sonido ist'asi",
+  "continue": "Nayrar sartaña"
+}

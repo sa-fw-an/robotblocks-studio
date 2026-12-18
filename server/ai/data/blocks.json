@@ -1,0 +1,6026 @@
+[
+  {
+    "name": "ai.debugger",
+    "plugin": "Ask",
+    "palette": "",
+    "label": "AI debugger",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open Ask as the Helper: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
+  },
+  {
+    "name": "ai.reflection",
+    "plugin": "Ask",
+    "palette": "",
+    "label": "AI reflection",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open Ask for a Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
+  },
+  {
+    "name": "ai.tune-maker",
+    "plugin": "Ask",
+    "palette": "",
+    "label": "AI tune maker",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open Ask as the Tune maker: chat about the tune you want, change it with a few words, and add it as blocks."
+  },
+  {
+    "name": "arpeggio.arpeggio",
+    "plugin": "Arpeggio",
+    "palette": "",
+    "label": "arpeggio",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [
+      {
+        "name": "columns",
+        "label": "steps"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Arpeggio tool, a grid with this many steps. Each note inside is played once per step, moved up by the step's semitones."
+  },
+  {
+    "name": "camera.camera",
+    "plugin": "Camera",
+    "palette": "Camera",
+    "label": "camera",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "A picture of what the camera sees now, for the show and avatar blocks. The browser asks once for the camera when you press Play."
+  },
+  {
+    "name": "camera.stop-camera",
+    "plugin": "Camera",
+    "palette": "Camera",
+    "label": "stop camera",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Lets go of the camera, so its light goes off. Stop does this too."
+  },
+  {
+    "name": "camera.video",
+    "plugin": "Camera",
+    "palette": "Camera",
+    "label": "video",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "A new picture from the camera each time it runs. Show it in a forever loop to see moving video."
+  },
+  {
+    "name": "chord-builder.chord-builder",
+    "plugin": "Chord builder",
+    "palette": "",
+    "label": "chord builder",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [
+      {
+        "name": "bars",
+        "label": "bars"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
+  },
+  {
+    "name": "data.dictionary",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "dictionary",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the whole dictionary as text, like {\"key\": 0}."
+  },
+  {
+    "name": "data.empty",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "empty heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Takes every value out of the heap."
+  },
+  {
+    "name": "data.get",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "get value",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "key",
+        "label": "key"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the value under this key in the dictionary with this name, or 0 if there is none."
+  },
+  {
+    "name": "data.heap",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "heap",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back the whole heap as text, like [1, 2, 3]."
+  },
+  {
+    "name": "data.index",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "index heap",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "index",
+        "label": "index"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the value at this place in the heap, counting from 1. -1 is the last value."
+  },
+  {
+    "name": "data.is-empty",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "heap empty?",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Yes if the heap has no values in it."
+  },
+  {
+    "name": "data.length",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "heap length",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back how many values are in the heap."
+  },
+  {
+    "name": "data.load-dictionary",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "load dictionary",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the dictionary from a data file added to the project, holding text like {\"key\": 0}."
+  },
+  {
+    "name": "data.load-heap-from-web",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "load heap from web",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "address",
+        "label": "address"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the heap from a web address on this app's site or its server, which answers with a list like [1, 2, 3]."
+  },
+  {
+    "name": "data.load-heap",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "load heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the heap from a data file added to the project, holding a list like [1, 2, 3]."
+  },
+  {
+    "name": "data.pop",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "pop",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0."
+  },
+  {
+    "name": "data.push",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "push",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Puts a value on top of the heap."
+  },
+  {
+    "name": "data.reverse",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "reverse heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Turns the heap upside down: the top value goes to the bottom."
+  },
+  {
+    "name": "data.save-dictionary",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "save dictionary",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the dictionary to a file on your computer."
+  },
+  {
+    "name": "data.save-heap-to-web",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "save heap to web",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "address",
+        "label": "address"
+      }
+    ],
+    "mouths": [],
+    "help": "Sends the heap, as a list like [1, 2, 3], to a web address on this app's site or its server."
+  },
+  {
+    "name": "data.save-heap",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "save heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the heap to a file on your computer."
+  },
+  {
+    "name": "data.set-dictionary",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "set dictionary",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "dictionary",
+        "label": "dictionary"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the dictionary from text in curly brackets, like {\"key\": 0}."
+  },
+  {
+    "name": "data.set-entry",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "set heap entry",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "index",
+        "label": "index"
+      },
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Puts a value at this place in the heap, counting from 1."
+  },
+  {
+    "name": "data.set-heap",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "set heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "heap",
+        "label": "heap"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the heap from a list in brackets, like [1, 2, 3]."
+  },
+  {
+    "name": "data.set",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "set value",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "key",
+        "label": "key"
+      },
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Keeps a value under this key in the dictionary with this name."
+  },
+  {
+    "name": "data.show-dictionary",
+    "plugin": "Data",
+    "palette": "Dictionary",
+    "label": "show dictionary",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Prints the whole dictionary, like {\"key\": 0}."
+  },
+  {
+    "name": "data.show-heap",
+    "plugin": "Data",
+    "palette": "Heap",
+    "label": "show heap",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Prints the whole heap, like [1, 2, 3]."
+  },
+  {
+    "name": "drums.fixed-drum",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "drum",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "drum"
+      }
+    ],
+    "mouths": [],
+    "help": "A drum or a sound, like kick drum."
+  },
+  {
+    "name": "drums.map-pitch-to-drum",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "map pitch to drum",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "drum",
+        "label": "drum"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
+  },
+  {
+    "name": "drums.play-drum",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "drum",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "drum",
+        "label": "drum"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays a drum. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  {
+    "name": "drums.play-effect",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "sound effect",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "effect",
+        "label": "effect"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays a sound effect. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  {
+    "name": "drums.play-noise",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "noise",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "noise",
+        "label": "noise"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays white, pink or brown noise. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  {
+    "name": "drums.set-drum-volume",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "set drum volume",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "drum",
+        "label": "drum"
+      },
+      {
+        "name": "volume",
+        "label": "volume"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume."
+  },
+  {
+    "name": "drums.set-drum",
+    "plugin": "Drums",
+    "palette": "Drum",
+    "label": "set drum",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "drum",
+        "label": "drum"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Every pitch inside plays this drum instead, with the same rhythm."
+  },
+  {
+    "name": "ensemble.as-thread",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "set turtle",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The turtle with this name runs the blocks inside. Then this turtle carries on."
+  },
+  {
+    "name": "ensemble.name",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle name",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back the name of this turtle: the name on its start block."
+  },
+  {
+    "name": "ensemble.new-thread",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "new turtle",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Makes a new start block with this name, and starts it. If the name is taken, it broadcasts the name instead."
+  },
+  {
+    "name": "ensemble.nth-thread",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "nth turtle name",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the name of the turtle with this number, counting start blocks from 1."
+  },
+  {
+    "name": "ensemble.set-name",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "set name",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives this turtle a new name until the program stops."
+  },
+  {
+    "name": "ensemble.set-thread-color",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "set turtle color",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "color",
+        "label": "color"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes the colour of this turtle's shell."
+  },
+  {
+    "name": "ensemble.set-thread-xy",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "set turtle xy",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the turtle with this name to x and y. It draws a line if its pen is down."
+  },
+  {
+    "name": "ensemble.start-thread",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "start turtle",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Starts the start block of the turtle with this name."
+  },
+  {
+    "name": "ensemble.stop-thread",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "stop turtle",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Stops the turtle with this name."
+  },
+  {
+    "name": "ensemble.sync",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle sync",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Waits until this turtle has caught up with the turtle with this name, so they keep time together."
+  },
+  {
+    "name": "ensemble.thread-color",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle color",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the pen colour of the turtle with this name."
+  },
+  {
+    "name": "ensemble.thread-count",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle count",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back how many turtles there are: one for each start block."
+  },
+  {
+    "name": "ensemble.thread-exists",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "found turtle",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if there is a turtle with this name."
+  },
+  {
+    "name": "ensemble.thread-heading",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle heading",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back which way the turtle with this name is facing."
+  },
+  {
+    "name": "ensemble.thread-heap",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle index heap",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "index",
+        "label": "index"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the value at this place in the heap of the turtle with this name, counting from 1."
+  },
+  {
+    "name": "ensemble.thread-note-value",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle note value",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the value of the note the turtle with this name plays now, or of its last note."
+  },
+  {
+    "name": "ensemble.thread-notes-played",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle notes played",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back how many whole notes the turtle with this name has played so far."
+  },
+  {
+    "name": "ensemble.thread-pitch",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle pitch number",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the last pitch the turtle with this name played, as a pitch number."
+  },
+  {
+    "name": "ensemble.thread-x",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle x",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the x of the turtle with this name."
+  },
+  {
+    "name": "ensemble.thread-y",
+    "plugin": "Ensemble",
+    "palette": "Ensemble",
+    "label": "turtle y",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the y of the turtle with this name."
+  },
+  {
+    "name": "export-abc.save-abc",
+    "plugin": "ABC export",
+    "palette": "",
+    "label": "save as ABC",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the music this run has played so far as an ABC file."
+  },
+  {
+    "name": "export-lilypond.save-lilypond",
+    "plugin": "LilyPond export",
+    "palette": "",
+    "label": "save as LilyPond",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the music this run has played so far as a LilyPond file."
+  },
+  {
+    "name": "export-musicxml.save-musicxml",
+    "plugin": "MusicXML export",
+    "palette": "",
+    "label": "save as MusicXML",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the music this run has played so far as a MusicXML file."
+  },
+  {
+    "name": "export-svg.no-background",
+    "plugin": "SVG export",
+    "palette": "",
+    "label": "no background",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Leaves the background out of the SVG files this run saves, so the drawing sits on a clear background."
+  },
+  {
+    "name": "export-svg.save-svg",
+    "plugin": "SVG export",
+    "palette": "",
+    "label": "save as SVG",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Saves the stage's drawing as it is now as an SVG file."
+  },
+  {
+    "name": "import-song.import-music",
+    "plugin": "Import music",
+    "palette": "",
+    "label": "import music",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open Import music. Choose a music file: each of its parts becomes a Start stack, and all of them play together."
+  },
+  {
+    "name": "lego-scanner.lego-scanner",
+    "plugin": "LEGO scanner",
+    "palette": "",
+    "label": "lego scanner",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the LEGO scanner. Take or choose a photo of coloured bricks on a plain background: each brick becomes a note."
+  },
+  {
+    "name": "live-score.live-score",
+    "plugin": "Live score",
+    "palette": "",
+    "label": "live score",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Live score: the program's notes, drums and turtle moves drawn as sheet music while it plays."
+  },
+  {
+    "name": "logic.abs",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "abs",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the number without its minus sign."
+  },
+  {
+    "name": "logic.acos",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "acos",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the angle, in radians, whose cosine is this number. The number must be from −1 to 1."
+  },
+  {
+    "name": "logic.action",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "action",
+    "shape": "start",
+    "trigger": "call",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "A named group of blocks. Run it with 'do' or 'calc'."
+  },
+  {
+    "name": "logic.and",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "and",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if both are yes."
+  },
+  {
+    "name": "logic.as-fraction",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "as fraction",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the number as a fraction: 0.5 becomes 1/2."
+  },
+  {
+    "name": "logic.asin",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "asin",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the angle, in radians, whose sine is this number. The number must be from −1 to 1."
+  },
+  {
+    "name": "logic.at-least",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "≥",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the left number is more than or the same as the right one."
+  },
+  {
+    "name": "logic.at-most",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "≤",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the left number is less than or the same as the right one."
+  },
+  {
+    "name": "logic.atan",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "atan",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the angle, in radians, whose tangent is this number."
+  },
+  {
+    "name": "logic.blend",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "blend",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "from",
+        "label": "from"
+      },
+      {
+        "name": "to",
+        "label": "to"
+      },
+      {
+        "name": "amount",
+        "label": "amount"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back a number part of the way from the first number to the second: amount 0 is the first, 1 is the second, 0.5 is halfway."
+  },
+  {
+    "name": "logic.breakpoint",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "breakpoint",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Pauses the whole program here, so you can look around. Press Resume or Step to carry on."
+  },
+  {
+    "name": "logic.broadcast-and-wait",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "broadcast and wait",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Starts every 'when I receive' stack with this name, and waits until they have all finished."
+  },
+  {
+    "name": "logic.broadcast",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "broadcast",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Starts every 'when I receive' stack with this name, then carries on straight away."
+  },
+  {
+    "name": "logic.calc",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "calc",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "inputs",
+        "label": "input"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action with this name, and gives back the value it returns."
+  },
+  {
+    "name": "logic.case",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "case",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Goes inside 'switch'. Runs the blocks inside if this value is the same as the switch's value."
+  },
+  {
+    "name": "logic.change-by",
+    "plugin": "Logic",
+    "palette": "Boxes",
+    "label": "change",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "by",
+        "label": "by"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds this number to the number in a variable. Use a minus number to take away."
+  },
+  {
+    "name": "logic.comment",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "comment",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "text",
+        "label": "text"
+      }
+    ],
+    "mouths": [],
+    "help": "A note for people reading your program. It does nothing when it runs."
+  },
+  {
+    "name": "logic.cos",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "cos",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "angle"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the cosine of an angle in radians. π radians is half a turn."
+  },
+  {
+    "name": "logic.default",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "default",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Must be the last block inside 'switch'. Runs the blocks inside if no case above it matched."
+  },
+  {
+    "name": "logic.distance",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "distance",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x1",
+        "label": "x1"
+      },
+      {
+        "name": "y1",
+        "label": "y1"
+      },
+      {
+        "name": "x2",
+        "label": "x2"
+      },
+      {
+        "name": "y2",
+        "label": "y2"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back how far apart two points are."
+  },
+  {
+    "name": "logic.divide",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "÷",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Divides the left number by the right one. Fractions stay exact."
+  },
+  {
+    "name": "logic.do",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "do",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "inputs",
+        "label": "input"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action with this name, and gives it these inputs. With no inputs, inside an action, it passes on that action's inputs."
+  },
+  {
+    "name": "logic.e",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "e",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back the number e, about 2.71828."
+  },
+  {
+    "name": "logic.equal",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "=",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the two values are the same."
+  },
+  {
+    "name": "logic.forever",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "forever",
+    "shape": "end",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside again and again, until the program stops."
+  },
+  {
+    "name": "logic.fraction",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "fraction",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "fraction"
+      }
+    ],
+    "mouths": [],
+    "help": "An exact fraction, like 1/4."
+  },
+  {
+    "name": "logic.gcd",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "gcd",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the biggest whole number that divides both numbers: the gcd of 12 and 18 is 6."
+  },
+  {
+    "name": "logic.get",
+    "plugin": "Logic",
+    "palette": "Boxes",
+    "label": "box",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the value in a variable."
+  },
+  {
+    "name": "logic.if-else",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "if",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "test",
+        "label": "test"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "then",
+        "label": "then"
+      },
+      {
+        "name": "else",
+        "label": "else"
+      }
+    ],
+    "help": "If the test is yes, runs the blocks in 'then'. If not, runs the blocks in 'else'."
+  },
+  {
+    "name": "logic.if",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "if",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "test",
+        "label": "test"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside only if the test is yes."
+  },
+  {
+    "name": "logic.input",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "input",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "One of the inputs given to this action: input 1 is the first."
+  },
+  {
+    "name": "logic.keep-between",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "keep between",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      },
+      {
+        "name": "low",
+        "label": "low"
+      },
+      {
+        "name": "high",
+        "label": "high"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10. Low and high may be either way round."
+  },
+  {
+    "name": "logic.lcm",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "lcm",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the smallest whole number that both numbers divide: the lcm of 4 and 6 is 12."
+  },
+  {
+    "name": "logic.less",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "<",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the left number is less than the right one."
+  },
+  {
+    "name": "logic.listen",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "on",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "event",
+        "label": "event"
+      },
+      {
+        "name": "action",
+        "label": "do"
+      }
+    ],
+    "mouths": [],
+    "help": "From now on, each time this name is broadcast, runs the action as this stack's turtle."
+  },
+  {
+    "name": "logic.minus",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "−",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Takes the right number away from the left one. Fractions stay exact."
+  },
+  {
+    "name": "logic.mod",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "mod",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back what is left over after dividing the left number by the right one."
+  },
+  {
+    "name": "logic.more",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": ">",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the left number is more than the right one."
+  },
+  {
+    "name": "logic.negative",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "−",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the number with its sign flipped: 5 becomes −5."
+  },
+  {
+    "name": "logic.not-equal",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "≠",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if the two values are different."
+  },
+  {
+    "name": "logic.not",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "not",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns yes into no, and no into yes."
+  },
+  {
+    "name": "logic.number",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "number",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "The number itself. Drag a number out of a slot to get one."
+  },
+  {
+    "name": "logic.one-of",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "one of",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "this"
+      },
+      {
+        "name": "right",
+        "label": "that"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back one of the two values, picked by chance."
+  },
+  {
+    "name": "logic.or",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "or",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if one or both are yes."
+  },
+  {
+    "name": "logic.pi",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "π",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives back π, about 3.14159: how many times a circle's width fits around its edge."
+  },
+  {
+    "name": "logic.plus",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "+",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds two numbers. Fractions stay exact. If either side is a word, it joins them: 'pitch ' + 4 is 'pitch 4'."
+  },
+  {
+    "name": "logic.power",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "power",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "number"
+      },
+      {
+        "name": "right",
+        "label": "power"
+      }
+    ],
+    "mouths": [],
+    "help": "Multiplies a number by itself this many times: 2 to the power 3 is 8."
+  },
+  {
+    "name": "logic.print",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "print",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Shows a value in the status bar."
+  },
+  {
+    "name": "logic.random",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "random",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "from",
+        "label": "from"
+      },
+      {
+        "name": "to",
+        "label": "to"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back a whole number picked by chance, from the first number to the second."
+  },
+  {
+    "name": "logic.repeat",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "repeat",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "times",
+        "label": "times"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside again and again, as many times as you say."
+  },
+  {
+    "name": "logic.rescale",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "rescale",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      },
+      {
+        "name": "from-low",
+        "label": "from low"
+      },
+      {
+        "name": "from-high",
+        "label": "from high"
+      },
+      {
+        "name": "to-low",
+        "label": "to low"
+      },
+      {
+        "name": "to-high",
+        "label": "to high"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves a number from one range to another: 5 is halfway from 0 to 10, so it becomes 50, halfway from 0 to 100."
+  },
+  {
+    "name": "logic.return",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "return",
+    "shape": "end",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Ends the action and gives back this value to 'calc'."
+  },
+  {
+    "name": "logic.round-down",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "round down",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the whole number at or below this number: 2.5 becomes 2."
+  },
+  {
+    "name": "logic.round-up",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "round up",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the whole number at or above this number: 2.5 becomes 3."
+  },
+  {
+    "name": "logic.round",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "round",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the nearest whole number: 2.5 becomes 3 and 2.4 becomes 2."
+  },
+  {
+    "name": "logic.set",
+    "plugin": "Logic",
+    "palette": "Boxes",
+    "label": "set",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "value",
+        "label": "to"
+      }
+    ],
+    "mouths": [],
+    "help": "Puts a value into a variable."
+  },
+  {
+    "name": "logic.sin",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "sin",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "angle"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the sine of an angle in radians. π radians is half a turn."
+  },
+  {
+    "name": "logic.sqrt",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "square root",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the number that, multiplied by itself, makes this number."
+  },
+  {
+    "name": "logic.start",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "start",
+    "shape": "start",
+    "trigger": "play",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The blocks inside run when you press Play."
+  },
+  {
+    "name": "logic.stop",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "stop",
+    "shape": "end",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Leaves the loop or action it is in. Outside of both, it stops this stack."
+  },
+  {
+    "name": "logic.switch",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "switch",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Put 'case' blocks inside. Runs the first case whose value is the same as this value."
+  },
+  {
+    "name": "logic.tan",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "tan",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "angle"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the tangent of an angle in radians. π radians is half a turn."
+  },
+  {
+    "name": "logic.text",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "text",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "text"
+      }
+    ],
+    "mouths": [],
+    "help": "The words themselves."
+  },
+  {
+    "name": "logic.times",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "×",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Multiplies two numbers. Fractions stay exact."
+  },
+  {
+    "name": "logic.to-degrees",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "to degrees",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "angle"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns an angle in radians into degrees: π becomes 180."
+  },
+  {
+    "name": "logic.to-letter",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "to letter",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives back the letter with this number: 65 is A, 97 is a."
+  },
+  {
+    "name": "logic.to-radians",
+    "plugin": "Logic",
+    "palette": "Number",
+    "label": "to radians",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "angle"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns an angle in degrees into radians: 180 becomes π."
+  },
+  {
+    "name": "logic.until",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "until",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "test",
+        "label": "test"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside again and again, until the test is yes."
+  },
+  {
+    "name": "logic.wait-until",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "wait until",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "test",
+        "label": "test"
+      }
+    ],
+    "mouths": [],
+    "help": "Waits until the test is yes, then carries on."
+  },
+  {
+    "name": "logic.wait",
+    "plugin": "Logic",
+    "palette": "Extras",
+    "label": "wait",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "seconds",
+        "label": "seconds"
+      }
+    ],
+    "mouths": [],
+    "help": "Waits this many seconds, then carries on."
+  },
+  {
+    "name": "logic.when-i-receive",
+    "plugin": "Logic",
+    "palette": "Action",
+    "label": "when I receive",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The blocks inside run each time this name is broadcast."
+  },
+  {
+    "name": "logic.while",
+    "plugin": "Logic",
+    "palette": "Flow",
+    "label": "while",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "test",
+        "label": "test"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside again and again, as long as the test is yes."
+  },
+  {
+    "name": "logic.xor",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "xor",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "left",
+        "label": "left"
+      },
+      {
+        "name": "right",
+        "label": "right"
+      }
+    ],
+    "mouths": [],
+    "help": "Yes if exactly one of the two is yes."
+  },
+  {
+    "name": "logic.yes-no",
+    "plugin": "Logic",
+    "palette": "Boolean",
+    "label": "yes/no",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "A fixed yes or no."
+  },
+  {
+    "name": "media.clear-media",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "erase media",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Takes away the pictures this turtle showed. Shown text stays until clear."
+  },
+  {
+    "name": "media.costume",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "avatar",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "size",
+        "label": "size"
+      },
+      {
+        "name": "picture",
+        "label": "picture"
+      }
+    ],
+    "mouths": [],
+    "help": "Dresses the turtle in a picture, size steps wide. With no picture, the turtle keeps its own look."
+  },
+  {
+    "name": "media.image",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "image",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+  },
+  {
+    "name": "media.play-sound-file",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "play sound file",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays a sound added to the project, in time with the music."
+  },
+  {
+    "name": "media.show",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "show",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "size",
+        "label": "size"
+      },
+      {
+        "name": "what",
+        "label": "what"
+      }
+    ],
+    "mouths": [],
+    "help": "Shows a picture or text at the turtle. A picture is size steps wide; text is size steps tall."
+  },
+  {
+    "name": "media.speak",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "speak",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "text",
+        "label": "text"
+      }
+    ],
+    "mouths": [],
+    "help": "Reads the text aloud with the browser's own voice."
+  },
+  {
+    "name": "media.stop-sound-file",
+    "plugin": "Media",
+    "palette": "Media",
+    "label": "stop sound files",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Stops every sound file playing now, whichever turtle started it."
+  },
+  {
+    "name": "meter-tool.meter",
+    "plugin": "Meter",
+    "palette": "",
+    "label": "meter",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter."
+  },
+  {
+    "name": "mic.loudness",
+    "plugin": "Microphone",
+    "palette": "Microphone",
+    "label": "loudness",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How loud the microphone hears the room now, from 0 to 100. The browser asks once for the microphone when you press Play."
+  },
+  {
+    "name": "mic.pitch-heard",
+    "plugin": "Microphone",
+    "palette": "Microphone",
+    "label": "pitch heard",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The pitch the microphone hears now, in hertz (Hz). 0 when it hears nothing."
+  },
+  {
+    "name": "mode-wheel.mode-wheel",
+    "plugin": "Mode wheel",
+    "palette": "",
+    "label": "mode wheel",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the mode wheel. Put a set key block inside to start from its mode."
+  },
+  {
+    "name": "music.accent",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "accent",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "change",
+        "label": "change (%)"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0."
+  },
+  {
+    "name": "music.accidental",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "accidental",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "accidental",
+        "label": "accidental"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Moves every pitch inside up or down by this sharp or flat, like the sharp and flat blocks. Natural leaves pitches as they are."
+  },
+  {
+    "name": "music.arpeggio",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "arpeggio",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "chord",
+        "label": "chord"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Plays each note inside once for each note of this chord, one after another: do in major plays do, mi, sol."
+  },
+  {
+    "name": "music.backward",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "backward",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside from the bottom to the top, so a tune plays backwards."
+  },
+  {
+    "name": "music.bar-count",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "bar count",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The number of the bar this turtle is in, from 1. It is 0 during a pickup."
+  },
+  {
+    "name": "music.beat-count",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "beat count",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The beat of the bar this turtle is on, like 1, 2, 3 or 4. Halfway through beat 2 it is 5/2."
+  },
+  {
+    "name": "music.beat-factor",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "beat factor",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
+  },
+  {
+    "name": "music.chord",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "chord",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "chord",
+        "label": "chord"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each pitch inside plays as the bottom note of this chord."
+  },
+  {
+    "name": "music.chorus",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "chorus",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "rate",
+        "label": "rate (hertz)"
+      },
+      {
+        "name": "delay",
+        "label": "delay (ms)"
+      },
+      {
+        "name": "depth",
+        "label": "depth"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside sound like several instruments playing together."
+  },
+  {
+    "name": "music.consonant-step-down",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scalar step down",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many semitones down it is from the last pitch to the note of the scale below it, as a number less than 0."
+  },
+  {
+    "name": "music.consonant-step-up",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scalar step up",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many semitones up it is from the last pitch to the next note of the scale."
+  },
+  {
+    "name": "music.crescendo",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "crescendo",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "change",
+        "label": "change"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
+  },
+  {
+    "name": "music.current-interval",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "current interval",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+  },
+  {
+    "name": "music.current-meter",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "current meter",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "This turtle's meter, written as beats and beat value: 4:4 is 4 beats of a 1/4 note."
+  },
+  {
+    "name": "music.current-mode",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "current mode",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The mode of the current key, like major."
+  },
+  {
+    "name": "music.current-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "current pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The last pitch this turtle played."
+  },
+  {
+    "name": "music.decrescendo",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "decrescendo",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "change",
+        "label": "change"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  {
+    "name": "music.define-mode",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "define mode",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+  },
+  {
+    "name": "music.delta-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "change in pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many semitones the last pitch moved from the one before it."
+  },
+  {
+    "name": "music.distortion",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "distortion",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "amount",
+        "label": "amount"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside sound rough and fuzzy."
+  },
+  {
+    "name": "music.dot",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "dot",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "dots",
+        "label": "dots"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+  },
+  {
+    "name": "music.doubly",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "doubly",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "interval",
+        "label": "interval"
+      }
+    ],
+    "mouths": [],
+    "help": "Doubles the size of an interval."
+  },
+  {
+    "name": "music.duplicate",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "duplicate",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "times",
+        "label": "times"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Plays each note inside this many times in a row."
+  },
+  {
+    "name": "music.fixed-instrument",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "instrument",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "instrument"
+      }
+    ],
+    "mouths": [],
+    "help": "An instrument, like piano."
+  },
+  {
+    "name": "music.fixed-note-value",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "note value",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "note value"
+      }
+    ],
+    "mouths": [],
+    "help": "A note value, like 1/4 for a quarter note."
+  },
+  {
+    "name": "music.fixed-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "pitch"
+      }
+    ],
+    "mouths": [],
+    "help": "A pitch, like sol 4. Put it in a slot that takes a pitch."
+  },
+  {
+    "name": "music.flat",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "flat ♭",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the pitches inside it one semitone lower."
+  },
+  {
+    "name": "music.free-time",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "free time",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Notes always keep exact time here, so the blocks inside play as usual."
+  },
+  {
+    "name": "music.glide",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "glide",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "length",
+        "label": "length"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each note inside slides smoothly into its pitch from the note before."
+  },
+  {
+    "name": "music.harmonic",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "harmonic",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "harmonic",
+        "label": "harmonic"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each pitch inside plays as its harmonic instead: 1 is an octave higher, 2 an octave and a fifth."
+  },
+  {
+    "name": "music.hertz",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "hertz",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "hz",
+        "label": "hertz"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds a pitch given in hertz, like 440, to the note it is inside."
+  },
+  {
+    "name": "music.instrument-volume-for",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "instrument volume for",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "instrument",
+        "label": "instrument"
+      },
+      {
+        "name": "volume",
+        "label": "volume"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The notes inside on this instrument play at this volume, from 0 (silent) to 100 (loudest). Afterwards every volume goes back."
+  },
+  {
+    "name": "music.instrument-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "instrument volume",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "instrument",
+        "label": "instrument"
+      }
+    ],
+    "mouths": [],
+    "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
+  },
+  {
+    "name": "music.interval-name",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "interval",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "interval",
+        "label": "interval"
+      }
+    ],
+    "mouths": [],
+    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose."
+  },
+  {
+    "name": "music.interval-number",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "interval number",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many semitones apart the first two pitches of the last note are, like 7 for do and sol."
+  },
+  {
+    "name": "music.invert",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "invert",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pitch",
+        "label": "pitch"
+      },
+      {
+        "name": "style",
+        "label": "style"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the half step above it, scalar by scale steps."
+  },
+  {
+    "name": "music.key",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "current key",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The first note of the current key, like C."
+  },
+  {
+    "name": "music.master-tempo",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "master tempo",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "bpm",
+        "label": "beats per minute"
+      },
+      {
+        "name": "beat-value",
+        "label": "beat value"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets how fast every turtle plays, unless it has set its own tempo."
+  },
+  {
+    "name": "music.measure-scalar",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "scale steps between",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "from",
+        "label": "from"
+      },
+      {
+        "name": "to",
+        "label": "to"
+      }
+    ],
+    "mouths": [],
+    "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  {
+    "name": "music.measure-semitones",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "semitones between",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "from",
+        "label": "from"
+      },
+      {
+        "name": "to",
+        "label": "to"
+      }
+    ],
+    "mouths": [],
+    "help": "How many semitones it is from the first pitch to the second."
+  },
+  {
+    "name": "music.mode-length",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "mode length",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many notes the current scale has: 7 for major."
+  },
+  {
+    "name": "music.movable-do",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "movable do",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "on",
+        "label": "on"
+      }
+    ],
+    "mouths": [],
+    "help": "When on, do is the first note of the key. When off, do is always C."
+  },
+  {
+    "name": "music.multiply-note-value",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "multiply note value",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "factor",
+        "label": "factor"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Multiplies every note value inside by this: 1/2 turns 1/4 notes into 1/8 notes."
+  },
+  {
+    "name": "music.neighbour",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "neighbour",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      },
+      {
+        "name": "value",
+        "label": "note value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
+  },
+  {
+    "name": "music.note-count",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "note count",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "action",
+        "label": "action"
+      }
+    ],
+    "mouths": [],
+    "help": "How many notes the action plays, counted without playing them. Rests count too."
+  },
+  {
+    "name": "music.note-seconds",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "note in seconds",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "seconds",
+        "label": "seconds"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Like a note, but it lasts this many seconds, whatever the tempo."
+  },
+  {
+    "name": "music.note-value",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "note value",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
+  },
+  {
+    "name": "music.note-values-sum",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "sum note values",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "action",
+        "label": "action"
+      }
+    ],
+    "mouths": [],
+    "help": "How long the notes of the action last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
+  },
+  {
+    "name": "music.note",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "note",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Plays the pitches inside it together, for this note value: 1/4 is a quarter note."
+  },
+  {
+    "name": "music.notes-played",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "notes played",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "How many notes of this value this turtle has played so far."
+  },
+  {
+    "name": "music.nth-modal-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "nth modal pitch",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds the pitch this many notes up the key's mode, counting the tonic as 0."
+  },
+  {
+    "name": "music.number-to-octave",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "number to octave",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "The octave of the pitch for a pitch number: 7 is G4, so 4."
+  },
+  {
+    "name": "music.number-to-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "number to pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "The pitch for a pitch number: 0 is C4, 7 is G4."
+  },
+  {
+    "name": "music.on-every-beat",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "on every beat do",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "action",
+        "label": "action"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action at the start of every beat while this turtle plays."
+  },
+  {
+    "name": "music.on-every-note",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "on every note do",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "action",
+        "label": "action"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action at the start of every note this turtle plays."
+  },
+  {
+    "name": "music.on-strong-beat",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "on strong beat",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "beat",
+        "label": "beat"
+      },
+      {
+        "name": "action",
+        "label": "do"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action when one of this turtle's notes starts on this beat of the bar, like beat 1. A beat past the end of the bar, like 8 in 4/4, means every 8 beats."
+  },
+  {
+    "name": "music.on-weak-beat",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "on weak beat do",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "action",
+        "label": "action"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the action when one of this turtle's notes starts after beat 1 of the bar, but not on a strong beat. In 4/4, beats 1 and 3 are strong until an on strong beat picks others."
+  },
+  {
+    "name": "music.phaser",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "phaser",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "rate",
+        "label": "rate (hertz)"
+      },
+      {
+        "name": "octaves",
+        "label": "octaves"
+      },
+      {
+        "name": "base",
+        "label": "base frequency"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Adds a sweeping sound to the notes inside."
+  },
+  {
+    "name": "music.pickup",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "pickup",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "length",
+        "label": "length"
+      }
+    ],
+    "mouths": [],
+    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end."
+  },
+  {
+    "name": "music.pitch-as",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "pitch as",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pitch",
+        "label": "pitch"
+      },
+      {
+        "name": "as",
+        "label": "as"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another pitch fact, like its scale degree or its height on the staff."
+  },
+  {
+    "name": "music.pitch-number",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "pitch number",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "number",
+        "label": "number"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone."
+  },
+  {
+    "name": "music.pitch-to-hertz",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "pitch to hertz",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pitch",
+        "label": "pitch"
+      }
+    ],
+    "mouths": [],
+    "help": "How many hertz this pitch plays at, in the current temperament."
+  },
+  {
+    "name": "music.pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "pitch",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pitch",
+        "label": "pitch"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds a pitch, like sol 4, to the note it is inside."
+  },
+  {
+    "name": "music.random-solfege",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "random solfège",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "from",
+        "label": "from"
+      },
+      {
+        "name": "to",
+        "label": "to"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives a solfège name picked by chance, from the first name up to the second. Sol to re goes on into the next octave: sol, la, ti, do or re."
+  },
+  {
+    "name": "music.ratio-interval",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "ratio interval",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "ratio",
+        "label": "ratio"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each pitch inside also plays at its hertz times this ratio: 1.5 is a pure fifth."
+  },
+  {
+    "name": "music.ratio-transpose",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "transpose by ratio",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "ratio",
+        "label": "ratio"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
+  },
+  {
+    "name": "music.rest",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "rest",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Put it inside a note to be quiet for that note's length."
+  },
+  {
+    "name": "music.rhythm",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "rhythm",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "count",
+        "label": "number of notes"
+      },
+      {
+        "name": "value",
+        "label": "note value"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays this many notes of one value, like 3 notes of 1/4."
+  },
+  {
+    "name": "music.scalar-delta-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scalar change in pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
+  },
+  {
+    "name": "music.scalar-interval",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "scalar interval",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth."
+  },
+  {
+    "name": "music.scalar-transpose",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scalar transpose",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Moves every pitch inside this many steps along the key's scale: 1 makes sol into la."
+  },
+  {
+    "name": "music.scale-degree",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scale degree",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "degree",
+        "label": "degree"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds the pitch at this degree of the key's scale: degree 1 is the tonic, so 5 in C major is sol."
+  },
+  {
+    "name": "music.semitone-interval",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "semitone interval",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "semitones",
+        "label": "semitones"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each pitch inside also plays this many semitones away: 7 is a fifth."
+  },
+  {
+    "name": "music.semitone-neighbour",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "semitone neighbour",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "semitones"
+      },
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Each note inside visits the pitch this many semitones away and comes back: note, neighbour, note."
+  },
+  {
+    "name": "music.set-default-instrument",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "set default instrument",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "instrument",
+        "label": "instrument"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, notes play with this instrument."
+  },
+  {
+    "name": "music.set-instrument-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "set instrument volume",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "instrument",
+        "label": "instrument"
+      },
+      {
+        "name": "volume",
+        "label": "volume"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  {
+    "name": "music.set-instrument",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "set instrument",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "instrument",
+        "label": "instrument"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The notes inside play with this instrument."
+  },
+  {
+    "name": "music.set-key",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "set key",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      },
+      {
+        "name": "mode",
+        "label": "mode"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets the key and mode, like C major. Scalar steps and intervals use it."
+  },
+  {
+    "name": "music.set-master-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "set master volume",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "volume",
+        "label": "volume"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  },
+  {
+    "name": "music.set-meter",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "set meter",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "beats",
+        "label": "beats"
+      },
+      {
+        "name": "value",
+        "label": "beat value"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4."
+  },
+  {
+    "name": "music.set-octave",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "set octave",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "octaves",
+        "label": "octaves"
+      }
+    ],
+    "mouths": [],
+    "help": "Every pitch after this block plays this many octaves higher, or lower if less than 0. 0 puts them back."
+  },
+  {
+    "name": "music.set-pan",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "set pan",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pan",
+        "label": "pan"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
+  },
+  {
+    "name": "music.set-pitch-number-offset",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "set pitch number offset",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "pitch",
+        "label": "pitch"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, pitch number 0 is this pitch instead of C4."
+  },
+  {
+    "name": "music.set-temperament",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "set temperament",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "temperament",
+        "label": "temperament"
+      },
+      {
+        "name": "base",
+        "label": "base pitch"
+      }
+    ],
+    "mouths": [],
+    "help": "From here on, pitches are tuned in this temperament, starting from the base pitch."
+  },
+  {
+    "name": "music.set-tempo",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "set tempo",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "bpm",
+        "label": "beats per minute"
+      },
+      {
+        "name": "beat-value",
+        "label": "beat value"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets how fast this turtle plays, from its next note on."
+  },
+  {
+    "name": "music.set-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "set volume",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "volume",
+        "label": "volume"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  {
+    "name": "music.sharp",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "sharp ♯",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the pitches inside it one semitone higher."
+  },
+  {
+    "name": "music.show-staff",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "show staff",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "staff",
+        "label": "staff"
+      }
+    ],
+    "mouths": [],
+    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5."
+  },
+  {
+    "name": "music.simple-tuplet",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "simple tuplet",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "count",
+        "label": "notes"
+      },
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
+  },
+  {
+    "name": "music.skip-notes",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "skip notes",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "every",
+        "label": "how many"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two."
+  },
+  {
+    "name": "music.slur-factor",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "slur factor",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "1 over the length of the slur around this block: 16 for 1/16. Inside a staccato it is less than 0."
+  },
+  {
+    "name": "music.slur",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "slur",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "length",
+        "label": "length"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside run smoothly into each other."
+  },
+  {
+    "name": "music.staccato-factor",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "staccato factor",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "1 over the length of the staccato around this block: 32 for 1/32. Inside a slur it is less than 0."
+  },
+  {
+    "name": "music.staccato",
+    "plugin": "Music",
+    "palette": "Ornament",
+    "label": "staccato",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "length",
+        "label": "length"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside short and separate."
+  },
+  {
+    "name": "music.step-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "scalar step",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+  },
+  {
+    "name": "music.swing",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "swing",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "amount",
+        "label": "swing amount"
+      },
+      {
+        "name": "value",
+        "label": "note value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "In each pair of notes of this value, the first gets longer and the second shorter, for a bouncy beat."
+  },
+  {
+    "name": "music.temperament-length",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "temperament length",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many steps the current temperament has in one octave: 12 for equal temperament."
+  },
+  {
+    "name": "music.tempo-for",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "tempo for",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "bpm",
+        "label": "beats per minute"
+      },
+      {
+        "name": "beat-value",
+        "label": "beat value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "The notes inside play at this tempo. After them, this turtle goes back to its tempo before."
+  },
+  {
+    "name": "music.tempo",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "tempo",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How fast this turtle plays now, in quarter notes per minute."
+  },
+  {
+    "name": "music.tie",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "tie",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Joins notes of the same pitch inside it into one long note."
+  },
+  {
+    "name": "music.transpose",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "semitone transpose",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "semitones",
+        "label": "semitones"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone."
+  },
+  {
+    "name": "music.tremolo",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "tremolo",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "rate",
+        "label": "rate (hertz)"
+      },
+      {
+        "name": "depth",
+        "label": "depth"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside pulse louder and quieter."
+  },
+  {
+    "name": "music.tuplet",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "tuplet",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets."
+  },
+  {
+    "name": "music.vibrato",
+    "plugin": "Music",
+    "palette": "Tone",
+    "label": "vibrato",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "intensity",
+        "label": "intensity"
+      },
+      {
+        "name": "rate",
+        "label": "rate"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes the notes inside wobble up and down in pitch."
+  },
+  {
+    "name": "music.volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "master volume",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
+  },
+  {
+    "name": "music.wait-beats",
+    "plugin": "Music",
+    "palette": "Rhythm",
+    "label": "wait beats",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "beats",
+        "label": "beats"
+      }
+    ],
+    "mouths": [],
+    "help": "Waits this many beats before going on, keeping in time with the music."
+  },
+  {
+    "name": "music.whole-notes-played",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "whole notes played",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many whole notes this turtle has played so far."
+  },
+  {
+    "name": "music.y-to-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "y to pitch",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "The staff pitch at this height on the stage: C4 at 0, one note up for every 12.5."
+  },
+  {
+    "name": "music-keyboard.music-keyboard",
+    "plugin": "Music keyboard",
+    "palette": "",
+    "label": "music keyboard",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Music keyboard: play notes and record them into note blocks."
+  },
+  {
+    "name": "oscilloscope.oscilloscope",
+    "plugin": "Oscilloscope",
+    "palette": "",
+    "label": "oscilloscope",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now."
+  },
+  {
+    "name": "phrase-maker.phrase-maker",
+    "plugin": "Phrase maker",
+    "palette": "",
+    "label": "phrase maker",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+  },
+  {
+    "name": "pitch-drum-matrix.pitch-drum-matrix",
+    "plugin": "Pitch-drum matrix",
+    "palette": "",
+    "label": "pitch-drum matrix",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Pitch-drum matrix. The pitch blocks inside are its rows and the drum blocks its columns."
+  },
+  {
+    "name": "pitch-slider.pitch-slider",
+    "plugin": "Pitch slider",
+    "palette": "",
+    "label": "pitch slider",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above."
+  },
+  {
+    "name": "pitch-staircase.pitch-staircase",
+    "plugin": "Pitch staircase",
+    "palette": "",
+    "label": "pitch staircase",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+  },
+  {
+    "name": "program-blocks.connect-block",
+    "plugin": "Program",
+    "palette": "Program",
+    "label": "connect blocks",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "parent",
+        "label": "parent"
+      },
+      {
+        "name": "place",
+        "label": "place"
+      },
+      {
+        "name": "child",
+        "label": "child"
+      }
+    ],
+    "mouths": [],
+    "help": "Hangs the stack with the child's id below the parent block, or inside it."
+  },
+  {
+    "name": "program-blocks.delete-block",
+    "plugin": "Program",
+    "palette": "Program",
+    "label": "delete block",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "block",
+        "label": "block"
+      }
+    ],
+    "mouths": [],
+    "help": "Deletes the block with this id, and every block below it and inside it."
+  },
+  {
+    "name": "program-blocks.make-block",
+    "plugin": "Program",
+    "palette": "Program",
+    "label": "make block",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "inputs",
+        "label": "input"
+      }
+    ],
+    "mouths": [],
+    "help": "Makes a new block and gives back its id. Try note with a pitch, an octave and a note value, like sol, 4, 4."
+  },
+  {
+    "name": "program-blocks.move-block",
+    "plugin": "Program",
+    "palette": "Program",
+    "label": "move block",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "block",
+        "label": "block"
+      },
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the stack with this id to x and y in the workspace."
+  },
+  {
+    "name": "program-blocks.run-block",
+    "plugin": "Program",
+    "palette": "Program",
+    "label": "run block",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "block",
+        "label": "block"
+      }
+    ],
+    "mouths": [],
+    "help": "Runs the block with this id, and the blocks below it. A start block starts its own stack."
+  },
+  {
+    "name": "rhythm-maker.rhythm-maker",
+    "plugin": "Rhythm maker",
+    "palette": "",
+    "label": "rhythm maker",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click it to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
+  },
+  {
+    "name": "sampler.custom-sample",
+    "plugin": "Sampler",
+    "palette": "",
+    "label": "sound file sample",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "file",
+        "label": "file"
+      },
+      {
+        "name": "pitch",
+        "label": "pitch"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      }
+    ],
+    "mouths": [],
+    "help": "Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
+  },
+  {
+    "name": "sampler.sample-instrument",
+    "plugin": "Sampler",
+    "palette": "",
+    "label": "sample",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "file",
+        "label": "file"
+      },
+      {
+        "name": "pitch",
+        "label": "pitch"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      },
+      {
+        "name": "cents",
+        "label": "cents"
+      }
+    ],
+    "mouths": [],
+    "help": "Makes an instrument with this name from a sound file recorded at this pitch, for set instrument."
+  },
+  {
+    "name": "sampler.sampler",
+    "plugin": "Sampler",
+    "palette": "",
+    "label": "sampler",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Sampler tool, which sets up the sample instrument inside."
+  },
+  {
+    "name": "score.record-notation",
+    "plugin": "Sheet music reader",
+    "palette": "",
+    "label": "record notation",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Starts recording the notes this stack plays from here on, for the save blocks. Once a stack records, the save blocks write only recorded notes."
+  },
+  {
+    "name": "sensors.answer",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "answer",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any."
+  },
+  {
+    "name": "sensors.ask",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "ask",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "question",
+        "label": "question"
+      }
+    ],
+    "mouths": [],
+    "help": "Shows a question in a dialog and waits until it is answered. The answer block then gives what was typed."
+  },
+  {
+    "name": "sensors.key-code",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "key code",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The number of the last key pressed, like 65 for A or 37 for the left arrow. Reading it uses it up, so it is 0 until the next key."
+  },
+  {
+    "name": "sensors.key",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "key",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The last key pressed, like a or ArrowLeft. Empty until a key is pressed."
+  },
+  {
+    "name": "sensors.mouse-down",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "mouse button",
+    "shape": "yes-no",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Yes while the mouse button is pressed on the stage."
+  },
+  {
+    "name": "sensors.mouse-x",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "cursor x",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Where the mouse is across the stage. 0 when it is off the stage."
+  },
+  {
+    "name": "sensors.mouse-y",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "cursor y",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Where the mouse is up and down the stage. 0 when it is off the stage."
+  },
+  {
+    "name": "sensors.pixel-blue",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "pixel blue",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The blue part of the stage colour under the turtle, from 0 to 100."
+  },
+  {
+    "name": "sensors.pixel-color",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "pixel colour",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The colour of the stage under the turtle, as a hue from 0 to 100."
+  },
+  {
+    "name": "sensors.pixel-green",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "pixel green",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The green part of the stage colour under the turtle, from 0 to 100."
+  },
+  {
+    "name": "sensors.pixel-red",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "pixel red",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The red part of the stage colour under the turtle, from 0 to 100."
+  },
+  {
+    "name": "sensors.time",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "time",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How many seconds this thread has been running."
+  },
+  {
+    "name": "sensors.when-clicked",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when stage clicked",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack each time the stage is clicked while the program runs."
+  },
+  {
+    "name": "sensors.when-cursor-down",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when button down on turtle",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "turtle",
+        "label": "turtle"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack when the mouse button is pressed on a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  {
+    "name": "sensors.when-cursor-out",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when cursor leaves turtle",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "turtle",
+        "label": "turtle"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack when the mouse moves off a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  {
+    "name": "sensors.when-cursor-over",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when cursor over turtle",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "turtle",
+        "label": "turtle"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack when the mouse moves onto a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  {
+    "name": "sensors.when-cursor-up",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when button up on turtle",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "turtle",
+        "label": "turtle"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack when the mouse button is let go on a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  {
+    "name": "sensors.when-key-pressed",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when key pressed",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack each time a key is pressed while the program runs. Type a key, like a or ArrowUp, or leave it empty for any key."
+  },
+  {
+    "name": "sensors.when-turtle-clicked",
+    "plugin": "Sensors",
+    "palette": "Sensors",
+    "label": "when turtle clicked",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "turtle",
+        "label": "turtle"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs its stack when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  {
+    "name": "stage.bottom",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "bottom",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The y of the bottom edge of the stage."
+  },
+  {
+    "name": "stage.fixed-color",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "colour",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "colour"
+      }
+    ],
+    "mouths": [],
+    "help": "A colour. Put it in a slot that takes a colour."
+  },
+  {
+    "name": "stage.height",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "height",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How tall the stage is, from the bottom edge to the top edge."
+  },
+  {
+    "name": "stage.left",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "left",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The x of the left edge of the stage."
+  },
+  {
+    "name": "stage.right",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "right",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The x of the right edge of the stage."
+  },
+  {
+    "name": "stage.scroll",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "scroll",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the view across the stage by x and y, so you see a different part of the drawing."
+  },
+  {
+    "name": "stage.set-background",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "background",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "color",
+        "label": "colour"
+      }
+    ],
+    "mouths": [],
+    "help": "Fills the stage behind the drawing with a colour."
+  },
+  {
+    "name": "stage.show-grid",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "show grid",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "grid",
+        "label": "grid"
+      }
+    ],
+    "mouths": [],
+    "help": "Shows a grid behind the drawing, to help you place things. Pick none to hide it."
+  },
+  {
+    "name": "stage.top",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "top",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "The y of the top edge of the stage."
+  },
+  {
+    "name": "stage.width",
+    "plugin": "Stage",
+    "palette": "Stage",
+    "label": "width",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How wide the stage is, from the left edge to the right edge."
+  },
+  {
+    "name": "statistics.statistics",
+    "plugin": "Statistics",
+    "palette": "",
+    "label": "statistics",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Statistics tool: a chart of the blocks your project uses, and numbers about the notes, drums and turtle moves it plays."
+  },
+  {
+    "name": "status.status",
+    "plugin": "Status",
+    "palette": "",
+    "label": "status",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Status tool: a live table of each turtle's values while the program runs. Put print blocks inside, each holding a value like x or a variable, to pick the columns."
+  },
+  {
+    "name": "temperament.temperament",
+    "plugin": "Temperament",
+    "palette": "",
+    "label": "temperament",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning."
+  },
+  {
+    "name": "tempo-tool.tempo",
+    "plugin": "Tempo",
+    "palette": "",
+    "label": "tempo",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Tempo tool. It shows a metronome for each set tempo or master tempo block inside."
+  },
+  {
+    "name": "timbre.am-synth",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "AM synth",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "harmonicity",
+        "label": "harmonicity"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: the instrument is an amplitude modulator, one wave changing the loudness of another."
+  },
+  {
+    "name": "timbre.duo-synth",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "duo synth",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "rate",
+        "label": "vibrato rate"
+      },
+      {
+        "name": "intensity",
+        "label": "vibrato intensity"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: the instrument is two voices together, with this vibrato."
+  },
+  {
+    "name": "timbre.envelope",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "envelope",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "attack",
+        "label": "attack"
+      },
+      {
+        "name": "decay",
+        "label": "decay"
+      },
+      {
+        "name": "sustain",
+        "label": "sustain"
+      },
+      {
+        "name": "release",
+        "label": "release"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: how each note rises, falls to its sustain level, and fades out, from 0 to 100."
+  },
+  {
+    "name": "timbre.filter",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "filter",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "type",
+        "label": "type"
+      },
+      {
+        "name": "rolloff",
+        "label": "rolloff"
+      },
+      {
+        "name": "frequency",
+        "label": "frequency"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: each note plays through this filter, which takes away some of its sound."
+  },
+  {
+    "name": "timbre.fm-synth",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "FM synth",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "modulation",
+        "label": "modulation index"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
+  },
+  {
+    "name": "timbre.oscillator",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "oscillator",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "type",
+        "label": "type"
+      },
+      {
+        "name": "partials",
+        "label": "partials"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: the instrument is a simple synth of this wave and its first partials."
+  },
+  {
+    "name": "timbre.partial",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "partial",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "weight",
+        "label": "weight"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+  },
+  {
+    "name": "timbre.timbre",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "timbre",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  {
+    "name": "turtle.arc",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "arc",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "angle",
+        "label": "angle"
+      },
+      {
+        "name": "radius",
+        "label": "radius"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the turtle along part of a circle. A positive angle curves right, a negative one curves left."
+  },
+  {
+    "name": "turtle.back",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "back",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the turtle backward, without turning round. With its pen down, it draws a line."
+  },
+  {
+    "name": "turtle.bezier",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "bezier",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2."
+  },
+  {
+    "name": "turtle.clear",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "clear",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Clears this turtle's drawing and sends it home with a fresh pen. Other turtles' drawings stay."
+  },
+  {
+    "name": "turtle.color",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "colour",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the pen's hue, from 0 to 100."
+  },
+  {
+    "name": "turtle.control-point-1",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "control point 1",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets the first control point of the next bezier curve."
+  },
+  {
+    "name": "turtle.control-point-2",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "control point 2",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Sets the second control point of the next bezier curve."
+  },
+  {
+    "name": "turtle.fill",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "fill",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Fills in the shape the turtle draws with the blocks inside, using the pen colour."
+  },
+  {
+    "name": "turtle.forward",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "forward",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "steps"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the turtle forward. With its pen down, it draws a line."
+  },
+  {
+    "name": "turtle.get-value",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "turtle value",
+    "shape": "value",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      }
+    ],
+    "mouths": [],
+    "help": "Gives one of the turtle's values by its key: where it is, which way it faces, its pen, or what it has played."
+  },
+  {
+    "name": "turtle.grey",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "grey",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the pen's grey, from 0 (grey) to 100 (full colour)."
+  },
+  {
+    "name": "turtle.heading",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "heading",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the way the turtle faces, in degrees: 0 is up and 90 is right."
+  },
+  {
+    "name": "turtle.hollow-line",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "hollow line",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Draws lines with a hollow centre, for the blocks inside."
+  },
+  {
+    "name": "turtle.left",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "left",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "degrees",
+        "label": "degrees"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns the turtle to the left by this many degrees."
+  },
+  {
+    "name": "turtle.pen-blue",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "blue",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives how much blue is in the pen colour, from 0 to 100."
+  },
+  {
+    "name": "turtle.pen-color",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "pen colour",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the pen's whole colour: hue, shade and grey together. Plug it into set colour or background."
+  },
+  {
+    "name": "turtle.pen-down",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "pen down",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Puts the pen down, so the turtle draws as it moves."
+  },
+  {
+    "name": "turtle.pen-green",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "green",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives how much green is in the pen colour, from 0 to 100."
+  },
+  {
+    "name": "turtle.pen-red",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "red",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives how much red is in the pen colour, from 0 to 100."
+  },
+  {
+    "name": "turtle.pen-size",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "pen size",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives how thick the pen draws."
+  },
+  {
+    "name": "turtle.pen-up",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "pen up",
+    "shape": "command",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Lifts the pen, so the turtle moves without drawing."
+  },
+  {
+    "name": "turtle.right",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "right",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "degrees",
+        "label": "degrees"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns the turtle to the right by this many degrees."
+  },
+  {
+    "name": "turtle.set-color",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set colour",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "color",
+        "label": "colour"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes the pen colour."
+  },
+  {
+    "name": "turtle.set-font",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set font",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "font",
+        "label": "font"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes the font that 'write' uses."
+  },
+  {
+    "name": "turtle.set-grey",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set grey",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "grey",
+        "label": "grey"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+  },
+  {
+    "name": "turtle.set-heading",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "set heading",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "degrees",
+        "label": "degrees"
+      }
+    ],
+    "mouths": [],
+    "help": "Turns the turtle to face this way: 0 is up, 90 is right, 180 is down and 270 is left."
+  },
+  {
+    "name": "turtle.set-hue",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set hue",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "hue",
+        "label": "hue"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes the pen colour round the colour wheel, from 0 to 100: 0 is red, 20 is yellow, 40 is green, 70 is blue and 90 is purple."
+  },
+  {
+    "name": "turtle.set-pen-size",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set pen size",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "size",
+        "label": "size"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes how thick the pen draws."
+  },
+  {
+    "name": "turtle.set-shade",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set shade",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "shade",
+        "label": "shade"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes the pen colour from dark to light: 0 is black, 50 is the colour itself, 100 is white."
+  },
+  {
+    "name": "turtle.set-translucency",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "set translucency",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "translucency",
+        "label": "translucency"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes how see-through the pen is: 0 is solid, 100 can't be seen."
+  },
+  {
+    "name": "turtle.set-value",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "set turtle value",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      },
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Changes one of the turtle's values by its key, just like the set block for that key."
+  },
+  {
+    "name": "turtle.set-xy",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "set xy",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "x",
+        "label": "x"
+      },
+      {
+        "name": "y",
+        "label": "y"
+      }
+    ],
+    "mouths": [],
+    "help": "Moves the turtle to this place on the stage. The middle is x 0, y 0."
+  },
+  {
+    "name": "turtle.shade",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "shade",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the pen's shade, from 0 (black) to 100 (white)."
+  },
+  {
+    "name": "turtle.wrap",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "wrap",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "mode",
+        "label": "wrap"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "With wrap on, a turtle that goes off one edge of the stage comes back on the other side, for the blocks inside."
+  },
+  {
+    "name": "turtle.write",
+    "plugin": "Turtle",
+    "palette": "Pen",
+    "label": "write",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "text",
+        "label": "text"
+      },
+      {
+        "name": "size",
+        "label": "size"
+      }
+    ],
+    "mouths": [],
+    "help": "Writes text on the stage where the turtle is, facing the way the turtle faces."
+  },
+  {
+    "name": "turtle.x",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "x",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the turtle's place across the stage. The middle is 0."
+  },
+  {
+    "name": "turtle.y",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "y",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the turtle's place up and down the stage. The middle is 0."
+  },
+  {
+    "name": "web-links.link-input",
+    "plugin": "Web links",
+    "palette": "Links",
+    "label": "link input",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "Gives the number from the page that opened this app, at the address its link gave as inurl."
+  },
+  {
+    "name": "web-links.open-palette",
+    "plugin": "Web links",
+    "palette": "Links",
+    "label": "open palette",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "palette",
+        "label": "palette"
+      }
+    ],
+    "mouths": [],
+    "help": "Opens a palette of blocks in the side panel, by its name, like rhythm or flow."
+  },
+  {
+    "name": "web-links.open-project",
+    "plugin": "Web links",
+    "palette": "Links",
+    "label": "open project",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "address",
+        "label": "address"
+      }
+    ],
+    "mouths": [],
+    "help": "Opens a project of this app in a new tab, like /?id=rain-song&run=true."
+  },
+  {
+    "name": "web-links.return-to-url",
+    "plugin": "Web links",
+    "palette": "Links",
+    "label": "return to URL",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "value",
+        "label": "value"
+      }
+    ],
+    "mouths": [],
+    "help": "Sends a value back to the page that opened this app, at the address its link gave as outurl."
+  }
+]

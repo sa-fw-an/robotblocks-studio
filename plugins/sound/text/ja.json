@@ -1,7 +1,25 @@
 {
+  "title": "サウンド",
+  "description": "楽器とシンセサイザーを、プログラムに合わせて正確なタイミングで鳴らします。",
+  "hint": "サウンド",
+  "hints": {
+    "loading": "音を読みこんでいます…",
+    "tapToTurnOn": "タップすると音が出るようになります",
+    "pausedByDevice": "音が止まりました。タップするとまた出るようになります。"
+  },
   "picker": {
     "label": "楽器",
+    "families": "楽器の種類",
     "instruments": "楽器"
+  },
+  "families": {
+    "keys": "けんばん楽器",
+    "bowed": "弓で弾く弦楽器",
+    "plucked": "指で弾く弦楽器",
+    "wind": "管楽器",
+    "percussion": "打楽器",
+    "electronic": "電子楽器",
+    "more": "そのほか"
   },
   "instruments": {
     "electronic-synth": "シンセサイザー",
@@ -11,11 +29,11 @@
     "violin": "バイオリン",
     "viola": "ビオラ",
     "cello": "チェロ",
-    "double-bass": "ダブルベース",
+    "double-bass": "コントラバス",
     "guitar": "ギター",
-    "acoustic-guitar": "アコースティック",
+    "acoustic-guitar": "アコースティックギター",
     "electric-guitar": "エレキギター",
-    "bass": "コントラバス",
+    "bass": "ベース",
     "banjo": "バンジョー",
     "mandolin": "マンドリン",
     "sitar": "シタール",
@@ -37,6 +55,6 @@
     "sawtooth": "ぎざぎざの波",
     "am": "AM シンセ",
     "fm": "FM シンセ",
-    "duo": "シーケンサー込みシンセ"
+    "duo": "デュオシンセ"
   }
 }

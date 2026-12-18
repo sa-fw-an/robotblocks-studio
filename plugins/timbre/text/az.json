@@ -1,48 +1,130 @@
 {
+  "title": "Tembr",
+  "description": "Sintezator, zərf və filtrlərdən öz musiqi alətini qur, sonra onu musiqi alətini təyin et bloku ilə çal.",
   "timbre": {
     "label": "tembr",
     "slots": {
-      "name": "Ad"
-    }
+      "name": "ad"
+    },
+    "help": "Tembr alətini açmaq üçün kliklə. İçindəki bloklar musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır."
   },
   "oscillator": {
+    "label": "osilyator",
     "slots": {
-      "type": "Növ",
+      "type": "növ",
       "partials": "harmonik tərkib hissələri"
+    },
+    "help": "Tembr blokunun içində: musiqi aləti bu dalğadan və onun ilk harmonik tərkib hissələrindən ibarət sadə sintezatordur.",
+    "options": {
+      "sine": "sinus",
+      "square": "kvadrat",
+      "triangle": "üçbucaq",
+      "sawtooth": "mişar dişi"
     }
   },
   "am-synth": {
     "label": "amplitud modulyasiyalı sintezator",
     "slots": {
       "harmonicity": "harmoniklik"
-    }
+    },
+    "help": "Tembr blokunun içində: musiqi aləti amplitud modulyatorudur, bir dalğa digərinin guruluğunu dəyişir."
   },
   "fm-synth": {
     "label": "tezlik modulyasiyalı sintezator",
     "slots": {
       "modulation": "modulyasiya indeksi"
-    }
+    },
+    "help": "Tembr blokunun içində: musiqi aləti tezlik modulyatorudur, bir dalğa digərinin səs yüksəkliyini dəyişir."
   },
   "duo-synth": {
     "label": "ikili sintezator",
     "slots": {
       "rate": "vibrato sürəti",
       "intensity": "vibrato intensivliyi"
-    }
+    },
+    "help": "Tembr blokunun içində: musiqi aləti bu vibrato ilə birlikdə səslənən iki səsdir."
   },
   "envelope": {
+    "label": "zərf",
     "slots": {
       "attack": "yüksəlmə",
       "decay": "azalma",
       "sustain": "saxlanma",
       "release": "sönmə"
-    }
+    },
+    "help": "Tembr blokunun içində: hər notanın necə yüksəldiyi, saxlanma səviyyəsinə endiyi və söndüyü, 0-dan 100-ə qədər."
   },
   "filter": {
+    "label": "filtr",
     "slots": {
-      "type": "Növ",
+      "type": "növ",
       "rolloff": "zəifləmə sürəti",
       "frequency": "tezlik"
+    },
+    "help": "Tembr blokunun içində: hər nota səsinin bir hissəsini götürən bu filtrdən keçərək çalınır.",
+    "options": {
+      "highpass": "yüksək tezlik filtri",
+      "lowpass": "alçaq tezlik filtri",
+      "bandpass": "zolaq filtri",
+      "highshelf": "yüksək tezlik rəfi",
+      "lowshelf": "alçaq tezlik rəfi",
+      "notch": "kəsici filtr",
+      "allpass": "faza filtri",
+      "peaking": "pik filtri"
     }
+  },
+  "partial": {
+    "label": "harmonik tərkib hissəsi",
+    "slots": {
+      "weight": "çəki"
+    },
+    "help": "Tembr blokunun içində: növbəti harmonikin nə qədər gur olduğu, 0-dan 1-ə qədər. Birinci tərkib hissəsi notanın özüdür."
+  },
+  "tool": {
+    "title": "Tembr",
+    "line": "Öz musiqi alətinin səsini qur",
+    "useIt": "Onu musiqi alətini təyin et {name} ilə çal.",
+    "play": "Səsləndir",
+    "synth": "Sintezator",
+    "kinds": {
+      "oscillator": "Osilyator",
+      "am": "Amplitud modulyasiyalı sintezator",
+      "fm": "Tezlik modulyasiyalı sintezator",
+      "duo": "İkili sintezator"
+    },
+    "envelope": "Zərf",
+    "effects": "Effektlər",
+    "pickEffect": "Tembrə əlavə etmək üçün effekt seç.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Xor",
+      "phaser": "Feyzer",
+      "distortion": "Təhrif"
+    },
+    "effectSettings": {
+      "rate": "tezlik",
+      "depth": "dərinlik",
+      "intensity": "intensivlik",
+      "delay": "gecikmə (ms)",
+      "octaves": "oktavalar",
+      "base": "əsas tezlik",
+      "amount": "təhrifin miqdarı"
+    },
+    "filters": "Filtrlər",
+    "addFilter": "Filtr əlavə et",
+    "partials": "Harmonik tərkib hissələri",
+    "addPartial": "Harmonik tərkib hissəsi əlavə et",
+    "remove": "Çıxar",
+    "noTimbre": "Bu layihədə hələ tembr bloku yoxdur.",
+    "addTimbre": "Tembr bloku əlavə et",
+    "made": "Tembr bloku yaradıldı. Geri al onu geri qaytarır."
+  },
+  "edits": {
+    "addTimbre": "Tembr bloku əlavə et",
+    "change": "Tembri dəyiş",
+    "chooseSynth": "Tembrin sintezatorunu seç",
+    "add": "Tembrə əlavə et",
+    "remove": "Tembrdən çıxar"
   }
 }

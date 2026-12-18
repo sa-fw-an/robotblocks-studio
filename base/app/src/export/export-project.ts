@@ -53,6 +53,7 @@ export async function exportProject(
   const made = await parts.whileExporting(() => definition.run(project, ctx));
   if (made === undefined) return undefined;
   const bytes = await toBytes(made);
-  const fileName = fileNameFor(project.title, untitled, definition.extension);
+  const name = definition.fileName?.(project, ctx) ?? project.title;
+  const fileName = fileNameFor(name, untitled, definition.extension);
   return { fileName, bytes, type: definition.mimeType };
 }

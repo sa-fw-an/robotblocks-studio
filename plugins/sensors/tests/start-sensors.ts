@@ -49,6 +49,7 @@ function makeFakeStage(): {
   const pointer: StagePointerService = {
     read: () => stage.pointer,
     listen: (hear) => listenWith(listeners, hear),
+    letDrag: () => () => undefined,
     colorAt: (at) => {
       stage.readAt.push(at);
       return stage.color;

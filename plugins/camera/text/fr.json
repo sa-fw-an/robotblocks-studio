@@ -1,6 +1,20 @@
 {
   "title": "Caméra",
+  "description": "Des blocs qui prennent des images de la caméra pour les montrer sur la scène. La vidéo reste sur cet appareil.",
+  "refused": "La caméra est désactivée, donc les images de la caméra sont vides. Autorise la caméra dans le navigateur pour les utiliser.",
   "palettes": {
     "camera": "Caméra"
+  },
+  "camera": {
+    "label": "caméra",
+    "help": "Une image de ce que la caméra voit maintenant, pour les blocs montrer et avatar. Le navigateur demande une fois la caméra quand tu appuies sur Jouer."
+  },
+  "video": {
+    "label": "vidéo",
+    "help": "Une nouvelle image de la caméra à chaque fois qu'il s'exécute. Montre-la dans une boucle toujours pour voir une vidéo qui bouge."
+  },
+  "stop-camera": {
+    "label": "arrêter la caméra",
+    "help": "Libère la caméra, pour que sa lumière s'éteigne. Arrêter le fait aussi."
   }
 }

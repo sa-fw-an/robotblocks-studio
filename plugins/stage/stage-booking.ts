@@ -4,7 +4,9 @@ import { readColor } from './color-reading';
 import type {
   StageBookingName,
   StageColor,
+  StageGridOffer,
   StagePoint,
+  StageRowGrid,
   StageService,
   StageSprite,
 } from './services';
@@ -44,6 +46,10 @@ export type Stage = {
   // The sprite pictures the stage piece has loaded, kept until another project opens. A `data:`
   // picture goes as soon as no sprite has it.
   pictures: PictureCache;
+  // Grids other plugins offer in the stage window's Grid menu.
+  gridOffers: StageGridOffer[];
+  // The row grid the Grid menu showed last, so the menu can tick it while it shows.
+  menuGrid: { name: string; grid: StageRowGrid } | undefined;
 };
 
 /** What running blocks move: the middle and the sprites, of the screen or of a render. */
@@ -140,6 +146,8 @@ export function startStage(api: PluginApi): void {
     sprites: new Map(),
     rendered: makeRenderedPart(),
     pictures: new Map(),
+    gridOffers: [],
+    menuGrid: undefined,
   };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
@@ -172,4 +180,11 @@ function clearStage(stage: Stage): void {
   resetStage(stage, false);
   setGrid(stage.picture, 'none');
   forgetPictures(stage.pictures);
+}
+
+/** The stage window's Clear: stops a run, then erases the drawing, takes every sprite off, hides the grid and says so. */
+export function clearFromButton(api: PluginApi): void {
+  if (api.engine.status() !== 'stopped') api.tools.stop();
+  clearStage(findStage(api));
+  api.messages.send('stage.cleared', null);
 }

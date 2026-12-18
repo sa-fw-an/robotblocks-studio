@@ -1,0 +1,178 @@
+/* The project menu drops from the project title. Colours come only from the theme's CSS variables. */
+
+.rbs-title {
+  position: relative;
+}
+
+/* The title opens a menu now, so it has a small arrow after its words. */
+.rbs-title .rbs-title-name {
+  gap: 0.125rem;
+  cursor: pointer;
+}
+
+/* The words sit at the top of the tall touch target, so the arrow lines up with their middle. */
+.rbs-title-name > .rbs-icon {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-block-start: 0.1875rem;
+  color: var(--ui-muted);
+}
+
+.rbs-project-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-start: -0.5rem;
+  z-index: 45;
+  display: grid;
+  gap: 0.375rem;
+  box-sizing: border-box;
+  width: min(21rem, calc(100vw - 1rem));
+  max-height: calc(100vh - 5rem);
+  padding: 0.75rem 0.5rem 0.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+  box-shadow: var(--rbs-shadow);
+  color: var(--ui-text);
+  font-size: var(--rbs-text-md);
+  font-weight: normal;
+}
+
+.rbs-project-menu-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  padding: 0 0 0.5rem 0.5rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-project-menu-name-field {
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.rbs-project-menu-name-field label {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
+.rbs-project-menu-name-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 0.625rem;
+  font: inherit;
+  font-size: max(1rem, 16px);
+  font-weight: var(--rbs-weight-strong);
+  color: var(--ui-text);
+  border-radius: var(--rbs-radius-control);
+  border: 1px solid var(--rbs-border-strong);
+  background: var(--ui-panel);
+}
+
+.rbs-project-menu-name-field input:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 1px;
+}
+
+.rbs-project-menu-list {
+  display: grid;
+  gap: 1px;
+}
+
+.rbs-project-menu-item,
+.rbs-project-menu-exports button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.375rem 0.625rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-project-menu-item > .rbs-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
+.rbs-project-menu-words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.rbs-project-menu-name {
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-project-menu-help {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* Export's arrow turns over while its list is open. */
+.rbs-project-menu-item[aria-expanded] > .rbs-icon:last-child {
+  width: 1rem;
+  height: 1rem;
+}
+
+.rbs-project-menu-item[aria-expanded='true'] > .rbs-icon:last-child {
+  transform: rotate(180deg);
+}
+
+/* The file types sit under Export…, set in past its icon. */
+.rbs-project-menu-exports {
+  display: grid;
+  gap: 1px;
+  margin: 0 0 0.25rem;
+  padding: 0 0 0 2.375rem;
+  list-style: none;
+}
+
+.rbs-project-menu-exports button {
+  display: grid;
+  gap: 0;
+  min-height: 2.5rem;
+}
+
+@media (hover: hover) {
+  .rbs-project-menu-item:hover,
+  .rbs-project-menu-exports button:hover {
+    background: var(--rbs-surface-hover);
+  }
+}
+
+.rbs-project-menu button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-project-menu {
+    animation: rbs-project-menu-in var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+
+  .rbs-project-menu-item[aria-expanded] > .rbs-icon:last-child {
+    transition: transform var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}
+
+@keyframes rbs-project-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}

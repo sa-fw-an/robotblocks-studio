@@ -10,6 +10,7 @@ function startWorld() {
   const shown: { at: number; grid: StageRowGrid }[] = [];
   const grids: StageGridsService = {
     showRowGrid: (at, grid) => shown.push({ at, grid }),
+    offerGrids: () => {},
   };
   const world = makeFakeWorld({ services: { 'stage.grids': grids } });
   return { world, shown };

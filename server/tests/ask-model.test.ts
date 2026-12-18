@@ -10,6 +10,7 @@ const OPENAI: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
+  backupModel: undefined,
 };
 const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
 const REQUEST: ModelRequest = {
@@ -148,6 +149,38 @@ test('the openai style sends reasoning_effort only when it is set', async () => 
   expect(JSON.parse(typeof init.body === 'string' ? init.body : '{}')).toMatchObject({
     reasoning_effort: 'none',
   });
+});
+
+test('the openai style sends no answer limit to a model that thinks, so thinking cannot use it up', async () => {
+  const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
+
+  await askModel({ ...OPENAI, reasoningEffort: 'medium' }, REQUEST);
+
+  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
+});
+
+test('a busy model hands the same question to the backup model, on the same provider', async () => {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>((_url, init) => {
+    const body = typeof init.body === 'string' ? init.body : '';
+    const isFirst = body.includes('"model":"small"');
+    return Promise.resolve(
+      isFirst
+        ? Response.json({ error: { message: 'busy' } }, { status: 503 })
+        : Response.json({ choices: [{ message: { content: 'From the backup' } }] }),
+    );
+  });
+  vi.stubGlobal('fetch', fetchFake);
+
+  const answer = await askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST);
+
+  expect(answer).toEqual({ text: 'From the backup' });
+  expect(fetchFake).toHaveBeenCalledTimes(2);
+});
+
+test('with no backup model, a busy model stays busy', async () => {
+  providerAnswers({ error: { message: 'busy' } }, 503);
+
+  expect(await askModel(OPENAI, REQUEST)).toMatchObject({ problem: 'provider-busy' });
 });
 
 test('an account with no credit left is no-credit, not busy, whatever the provider', async () => {

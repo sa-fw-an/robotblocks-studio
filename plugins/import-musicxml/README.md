@@ -1,14 +1,14 @@
 # import-musicxml plugin
 
-Lets Import Music (the `import-song` plugin's tool) read MusicXML files, the sheet music files
+Lets Import music (the `import-song` plugin's tool) read MusicXML files, the sheet music files
 notation programs like MuseScore write: `.musicxml`, `.xml`, and compressed `.mxl`. In its
 `start` it adds a reader with the `import-song` service's `addReader`, which adds a file opener
 too, so the app's Open a file… and a file dropped on the window open MusicXML files in
-Import Music. The window and the writing of blocks are `import-song`'s.
+Import music. The window and the writing of blocks are `import-song`'s.
 
 ## Blocks
 
-None. Import Music's tool block is `import-song`'s.
+None. Import music's tool block is `import-song`'s.
 
 ## How the file is read
 
@@ -25,7 +25,7 @@ None. Import Music's tool block is `import-song`'s.
 - **Notes** (`note-reading.ts`): each note lasts its `duration` in divisions (`divisions` a quarter
   note), so tuplets (`time-modification`) are exact. A `<chord/>` note starts with the note before
   it. `<backup>` goes back and `<forward>` goes on, so several voices of a part, or the two staves
-  of a piano, are read into one part; Import Music gives each voice its own stack where needed.
+  of a piano, are read into one part; Import music gives each voice its own stack where needed.
   Rests take time; a cue note takes time but plays nothing.
 - **Grace notes** (`<grace/>`) play before the next note, in its time: they start where it would,
   and it starts after them and plays the rest, so the measure keeps its length. `slash="yes"` is an
@@ -41,7 +41,7 @@ None. Import Music's tool block is `import-song`'s.
   where it sits. A `<wedge>` (crescendo or diminuendo) puts the notes that start from it until its
   stop under a crescendo or decrescendo hairpin, the same way. A direction's `<offset>` moves its
   time; a mark on a note counts from that note's start. Notes before the first mark play at
-  music's starting volume. Import Music plays them in `set-volume`, `crescendo`, `decrescendo`,
+  music's starting volume. Import music plays them in `set-volume`, `crescendo`, `decrescendo`,
   `accent` and `staccato` blocks.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.

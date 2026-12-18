@@ -1,0 +1,53 @@
+{
+  "title": "リズムメーカー",
+  "description": "ドラムの ものさしを わけて リズムを つくり、ドラム と リズムの ブロック として ほぞん します。",
+  "templates": {
+    "rhythm-maker": "リズムメーカー"
+  },
+  "rhythm-maker": {
+    "label": "リズムメーカー",
+    "help": "クリックすると リズムメーカーが ひらきます。なかの「ドラムを せってい」や「ねいろを せってい」の ブロック ごとに、なかの リズム ブロックと おなじ ながさの ものさしが できます。"
+  },
+  "tool": {
+    "rulers": "ものさし",
+    "playAll": "すべてさいせい",
+    "stop": "ていし",
+    "playRuler": "{drum} を さいせい",
+    "stopRuler": "{drum} を とめる",
+    "saveRhythms": "リズムだけをほぞん",
+    "saveDrumMachine": "ドラムマシンとして ほぞん",
+    "undo": "１つもどす",
+    "clear": "しょうきょ",
+    "mode": "ピースを クリック すると",
+    "split": "わける",
+    "join": "つなげる",
+    "rest": "きゅうふ",
+    "tap": "タップ",
+    "parts": "わける かず",
+    "cell": "{drum}、ピース {number}、{value}",
+    "restCell": "{drum}、ピース {number}、{value}、きゅうふ",
+    "tapNow": "いま ピースを タップ して ください。",
+    "rhythmName": "リズム",
+    "drumAction": "{drum} の アクション",
+    "madeRhythms": "リズムの アクションを つくりました。１つもどすと もとに もどります。",
+    "madeDrumMachine": "ドラムマシンの アクションを つくりました。１つもどすと もとに もどります。",
+    "circleView": "まる で みる",
+    "circle": "ものさしを わ に して、うえから とけいまわりに ならします",
+    "ringOrder": "まんなかから そとへ じゅんに ならぶ わ：",
+    "more": "ほかの そうさ",
+    "view": "ものさしの みせかた",
+    "rowsView": "ぎょう",
+    "splitHint": "ピースを クリック すると {parts} に わけられます。",
+    "joinHint": "ピースを クリック すると つぎの ピースと つながります。",
+    "restHint": "ピースを クリック すると きゅうふ に なります。もういちど クリック すると また おとが なります。",
+    "tapHint": "ピースを クリック して、4つ かぞえる まで まって から、リズムを タップ して ください。",
+    "countIn": "かぞえて います…",
+    "playing": "さいせい ちゅう。「ていし」で おわります。",
+    "status": "ピース：{pieces}、きゅうふ：{rests}。{hint}"
+  },
+  "steps": {
+    "saveRhythms": "リズムを ほぞん",
+    "saveDrumMachine": "ドラムマシンを ほぞん"
+  },
+  "toolDescription": "ドラムの パターンを タップ しよう"
+}

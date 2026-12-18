@@ -1,0 +1,77 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import type { PullRequest } from './git-host.ts';
+import { httpError } from './http-error.ts';
+import { branchSha } from './local-git.ts';
+import {
+  existingRepoFolder,
+  isSafeName,
+  localGithubDir,
+  localHtmlUrl,
+  localOrg,
+} from './local-github-paths.ts';
+
+type Pull = PullRequest & { number: number; state: string };
+
+// Pull requests and issues are not part of git itself, so the stand-in keeps them as JSON lists.
+function readList(path: string): unknown[] {
+  if (!existsSync(path)) return [];
+  const list: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  return Array.isArray(list) ? list : [];
+}
+
+function writeList(path: string, list: unknown[]): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(list, null, 2));
+}
+
+function pullsFile(repo: string): string {
+  return join(existingRepoFolder(repo), 'planet-pulls.json');
+}
+
+/** The open pull requests of a local repo. */
+export function listOpenPulls(repo: string): Promise<PullRequest[]> {
+  // Kept only by createPull below, so each one has this shape.
+  const pulls = readList(pullsFile(repo)) as Pull[];
+  return Promise.resolve(pulls.filter((pull) => pull.state === 'open'));
+}
+
+/** Opens a pull request in a local repo, from a branch that exists, and answers it the way GitHub does. */
+export async function createPull(
+  repo: string,
+  pull: { title: string; head: string; base: string; body: string },
+): Promise<{ html_url: string }> {
+  const path = pullsFile(repo);
+  if ((await branchSha(existingRepoFolder(repo), pull.head)) === undefined) {
+    throw httpError(422, 'Validation Failed: head branch not found');
+  }
+  const list = readList(path);
+  const number = list.length + 1;
+  const created = {
+    number,
+    title: pull.title,
+    body: pull.body,
+    state: 'open',
+    html_url: localHtmlUrl(repo, `/pull/${number}`),
+    head: { ref: pull.head },
+    base: { ref: pull.base },
+    created_at: new Date().toISOString(),
+  };
+  writeList(path, [...list, created]);
+  return created;
+}
+
+/** Keeps a new issue, like a report, for the repo named. The repo needs not exist, so reports are never lost. */
+export function createIssue(
+  repo: string,
+  issue: { title: string; body: string; labels: string[] },
+): Promise<void> {
+  if (!isSafeName(repo)) return Promise.reject(httpError(404, 'Not Found'));
+  const path = join(localGithubDir(), 'issues', localOrg(), `${repo}.json`);
+  const list = readList(path);
+  writeList(path, [
+    ...list,
+    { number: list.length + 1, state: 'open', created_at: new Date().toISOString(), ...issue },
+  ]);
+  return Promise.resolve();
+}

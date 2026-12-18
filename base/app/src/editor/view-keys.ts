@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import type { BlockEditor } from './block-editor';
-import { goHome, panView, resetZoom, zoomStep } from './pan-zoom';
+import { showAllBlocks, goToBottom, panView, resetZoom, zoomStep } from './pan-zoom';
 
 // How far one Alt + arrow press moves the view, in screen px.
 const KEY_PAN_STEP = 40;
@@ -40,15 +40,27 @@ function pressZoomKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return true;
 }
 
+// Page Up and Page Down move the view by half the workspace's height; End goes to the lowest stack.
+// With a block focused, End is the block tree's key and never gets here.
+function pressPageKey(editor: BlockEditor, event: KeyboardEvent): boolean {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return false;
+  const halfHeight = (editor.elements.workspace?.getBoundingClientRect().height ?? 0) / 2;
+  if (event.key === 'PageUp') panView(editor, { x: 0, y: halfHeight });
+  else if (event.key === 'PageDown') panView(editor, { x: 0, y: -halfHeight });
+  else if (event.key === 'End') goToBottom(editor);
+  else return false;
+  return true;
+}
+
 function focusSearch(editor: BlockEditor): void {
   editor.elements.palette?.querySelector<HTMLElement>('input[type="search"]')?.focus();
 }
 
-// Keys pressed with no Ctrl, Cmd or Alt: Shift 1 is Home (fit all), and / goes to the palette search.
+// Keys pressed with no Ctrl, Cmd or Alt: Shift 1 shows all blocks, and / goes to the palette search.
 function pressPlainKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   if (event.ctrlKey || event.metaKey || event.altKey) return false;
   if (event.code === 'Digit1' && event.shiftKey) {
-    goHome(editor);
+    showAllBlocks(editor);
     return true;
   }
   if (event.key === '/') {
@@ -58,10 +70,13 @@ function pressPlainKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return false;
 }
 
-/** The keys that change the view, not the project: Alt + arrows, the zoom keys, `Shift 1` and `/`. Gives back true when the key was one of them. */
+/** The keys that change the view, not the project: Alt + arrows, the zoom keys, Page Up, Page Down, End, `Shift 1` and `/`. Gives back true when the key was one of them. */
 export function pressViewKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   const isOurs =
-    pressPanKey(editor, event) || pressZoomKey(editor, event) || pressPlainKey(editor, event);
+    pressPanKey(editor, event) ||
+    pressZoomKey(editor, event) ||
+    pressPageKey(editor, event) ||
+    pressPlainKey(editor, event);
   if (isOurs) event.preventDefault();
   return isOurs;
 }

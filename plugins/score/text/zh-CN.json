@@ -1,1 +1,12 @@
-{}
+{
+  "title": "乐谱读取器",
+  "description": "把项目演奏的音符读成乐谱，用于 LilyPond、ABC 和 MusicXML 导出。",
+  "roundedPitch": "{hz} Hz 写成 {pitch}，相差 {cents} 音分。",
+  "roundedPitches": "有些音高落在两个琴键之间，所以写成最近的那个键。文件开头列出了它们，以及每个偏了多少音分。",
+  "nothingToSave": "这个项目还没有发出声音，所以没有东西可以保存。加一个音符或一个鼓，再导出一次。",
+  "nothingPlayedYet": "这次运行还没有演奏任何音符，所以没有可保存的内容。",
+  "record-notation": {
+    "label": "记录乐谱",
+    "help": "开始记录这组积木从这里起演奏的音符，供保存积木使用。一旦有一组积木在记录，保存积木就只写记录下来的音符。"
+  }
+}

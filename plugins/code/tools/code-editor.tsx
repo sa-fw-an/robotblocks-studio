@@ -1,58 +1,36 @@
-import { useState } from 'react';
-import type { ReactNode } from 'react';
-import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
-import { makeBlocksFromCode } from '../make-blocks';
+import { useRef } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, ToolAction, ToolActionsProps } from '@rbs/plugin-api';
+import type { LineProblem } from '../make-blocks';
+import { moreActions, playProject, runActions } from './code-actions';
+import { CodeConsolePanel } from './code-console';
+import { cursorLine, EditorText } from './editor-text';
+import type { GutterMarks } from './editor-text';
+import { HowToWrite } from './how-to-write';
+import type { CodeConsole } from './use-code-console';
+import { useEditedCode } from './use-edited-code';
+import type { EditParts, EditedCode } from './use-edited-code';
 import { useLiveProblem } from './use-live-problem';
+import { playCode } from './play-code';
+import { useBreakpoints } from './use-breakpoints';
+import type { LineOf } from './use-run-output';
+import type { RunNow } from './use-run-state';
 
-type CodeEditorProps = {
-  api: PluginApi;
-  toolWindow: ToolWindow;
-  // The code as the blocks write it now. It moves on when the project changes during editing.
-  code: string;
-  // The top of each stack the code is written from, which moves on with the code.
-  tops: BlockId[];
-  close: () => void;
+type CodeEditorProps = EditParts & {
+  output: CodeConsole;
+  run: RunNow;
+  lineOf: LineOf;
+  setRunLines: (lines: Map<BlockId, number>) => void;
+  loadExample: (text: string) => void;
 };
-
-type ButtonsProps = {
-  api: PluginApi;
-  isStale: boolean;
-  // Gives true once the blocks match the code.
-  makeBlocks: () => boolean;
-  cancel: () => void;
-};
-
-// Plays as the Play button does, and says why when no stack starts on Play.
-async function playMadeBlocks(api: PluginApi): Promise<void> {
-  const hasStarted = await api.tools.play();
-  if (!hasStarted) api.notify('nothingPlays', { kind: 'warning' });
-}
-
-function EditorButtons({ api, isStale, makeBlocks, cancel }: ButtonsProps): ReactNode {
-  const makeBlocksAndPlay = () => {
-    if (makeBlocks()) void playMadeBlocks(api);
-  };
-  return (
-    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
-      <button type="button" className="rbs-tool-main" disabled={isStale} onClick={makeBlocks}>
-        {api.text.find('makeBlocks')}
-      </button>
-      <button type="button" disabled={isStale} onClick={makeBlocksAndPlay}>
-        {api.text.find('makeBlocksAndPlay')}
-      </button>
-      <button type="button" onClick={cancel}>
-        {api.text.find('cancel')}
-      </button>
-    </div>
-  );
-}
 
 type StaleProps = { api: PluginApi; loadNewCode: () => void; replaceAnyway: () => void };
 
 // The blocks changed while the person edited, so Make blocks would undo that change without a word.
 function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode {
   return (
-    <div role="alert" className="code-problem rbs-tool-stack">
+    <div role="alert" className="rbs-tool-card code-stale">
       <p>{api.text.find('blocksChanged')}</p>
       <div className="rbs-tool-row">
         <button type="button" onClick={loadNewCode}>
@@ -66,81 +44,139 @@ function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode
   );
 }
 
-type ProblemsProps = { api: PluginApi; text: string; problem: string | undefined };
+type Breakpoints = ReturnType<typeof useBreakpoints>;
 
-// The live line stays on the page, so a screen reader hears each new problem once, politely.
-// Make blocks' own problem says the same words, so the live one waits until that is gone.
-function ProblemLines({ api, text, problem }: ProblemsProps): ReactNode {
-  const liveProblem = useLiveProblem(api, text);
+// The ⋯ menu: Make blocks and play, a breakpoint on the cursor's line, then the menu both modes share.
+function editorMore(props: CodeEditorProps, edited: EditedCode, marks: EditorMarks): ToolAction[] {
+  const { api, output } = props;
+  const find = (key: string) => api.text.find(key);
+  const makeAndPlay: ToolAction = {
+    name: 'makeAndPlay',
+    label: find('makeBlocksAndPlay'),
+    icon: 'play',
+    isDisabled: edited.isStale,
+    act: () => {
+      if (edited.makeBlocks()) void playProject(api, output);
+    },
+  };
+  const breakpoint: ToolAction = {
+    name: 'breakpoint',
+    label: find('breakpoints.atCursor'),
+    icon: 'pause',
+    act: () => {
+      const box = marks.textRef.current;
+      if (box !== null) marks.breakpoints.toggle(cursorLine(box));
+    },
+  };
+  return [
+    makeAndPlay,
+    breakpoint,
+    ...moreActions({ api, code: edited.text, output, loadExample: props.loadExample }),
+  ];
+}
+
+type EditorMarks = { breakpoints: Breakpoints; textRef: RefObject<HTMLTextAreaElement | null> };
+
+function editorActions(
+  props: CodeEditorProps,
+  edited: EditedCode,
+  marks: EditorMarks,
+): ToolActionsProps {
+  const { api, output } = props;
+  const find = (key: string) => api.text.find(key);
+  const parts = { api, output, setRunLines: props.setRunLines, showProblem: edited.setProblem };
+  const play = () => void playCode(parts, edited.text, marks.breakpoints.breakpoints);
+  const actions = runActions(api, props.run.status, play);
+  const make: ToolAction = {
+    name: 'make',
+    label: find('makeBlocks'),
+    icon: 'blocks',
+    isDisabled: edited.isStale,
+    act: edited.makeBlocks,
+  };
+  const cancel: ToolAction = {
+    name: 'cancel',
+    label: find('cancel'),
+    icon: 'close',
+    act: edited.stopEditing,
+  };
+  return {
+    main: actions.main,
+    others: [...actions.others, make, cancel],
+    more: { label: find('more'), items: editorMore(props, edited, marks) },
+  };
+}
+
+// While paused at a block of the code, the status line says which line; else a live problem, or how to go on.
+function statusLine(
+  props: CodeEditorProps,
+  pausedLine: number | undefined,
+  liveProblem: LineProblem | undefined,
+) {
+  const find = (key: string) => props.api.text.find(key);
+  if (pausedLine !== undefined)
+    return { words: find('pausedAt').replace('{line}', String(pausedLine)) };
+  if (liveProblem !== undefined) return { words: liveProblem.words, isProblem: true };
+  return { words: find('editHint') };
+}
+
+type BodyProps = CodeEditorProps & {
+  edited: EditedCode;
+  marks: Omit<GutterMarks, 'toggleBreakpoint'>;
+  breakpoints: Breakpoints;
+  textRef: RefObject<HTMLTextAreaElement | null>;
+};
+
+function EditorBody({ api, output, edited, marks, breakpoints, textRef }: BodyProps): ReactNode {
   return (
-    <>
-      {problem !== undefined && (
+    <div className="rbs-tool-recipe-body code-body">
+      {edited.isStale && (
+        <StaleNotice api={api} loadNewCode={edited.loadNewCode} replaceAnyway={edited.makeBlocks} />
+      )}
+      {edited.problem !== undefined && (
         <p role="alert" className="code-problem">
-          {problem}
+          {edited.problem.words}
         </p>
       )}
-      <p role="status" className="code-problem">
-        {problem === undefined ? liveProblem : undefined}
-      </p>
-    </>
+      <EditorText
+        {...marks}
+        api={api}
+        text={edited.text}
+        changeText={edited.changeText}
+        textRef={textRef}
+        toggleBreakpoint={breakpoints.toggle}
+      />
+      <CodeConsolePanel api={api} output={output} />
+      <HowToWrite api={api} />
+    </div>
   );
 }
 
-/** Edits the code as plain text. Make blocks turns it back into the project's stacks. */
-export function CodeEditor({ api, toolWindow, code, tops, close }: CodeEditorProps): ReactNode {
-  const [startCode, setStartCode] = useState(code);
-  // The stacks the code was written from, so `stack2` still means that stack after the blocks change.
-  const [startTops, setStartTops] = useState(tops);
-  const [text, setText] = useState(code);
-  const [problem, setProblem] = useState<string | undefined>();
-  const changeText = (newText: string) => {
-    setText(newText);
-    setProblem(undefined);
-    toolWindow.setUnsavedWork(newText !== startCode);
+/** Edits the code as plain text. Make blocks turns it back into the project's stacks; Play runs it as it is. */
+export function CodeEditor(props: CodeEditorProps): ReactNode {
+  const { api, output, run } = props;
+  const edited = useEditedCode(props);
+  const liveProblem = useLiveProblem(api, edited.text);
+  const breakpoints = useBreakpoints(api, edited.text, output);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const pausedLine = run.pausedAt === undefined ? undefined : props.lineOf(run.pausedAt);
+  const marks = {
+    problem: edited.problem ?? liveProblem,
+    breakpoints: breakpoints.breakpoints,
+    pausedLine,
   };
-  const stopEditing = () => {
-    toolWindow.setUnsavedWork(false);
-    close();
-  };
-  const makeBlocks = (): boolean => {
-    // The same code as the blocks write gives the same blocks, so new ids would only add an undo step.
-    const found = text === code ? undefined : makeBlocksFromCode(api, text, startTops);
-    if (found !== undefined) {
-      setProblem(found);
-      return false;
-    }
-    stopEditing();
-    return true;
-  };
-  const loadNewCode = () => {
-    setStartCode(code);
-    setStartTops(tops);
-    setText(code);
-    setProblem(undefined);
-    toolWindow.setUnsavedWork(false);
-  };
-  const isStale = code !== startCode;
+  const shownLiveProblem = edited.problem === undefined ? liveProblem : undefined;
   return (
-    <>
-      <EditorButtons api={api} isStale={isStale} makeBlocks={makeBlocks} cancel={stopEditing} />
-      {isStale && <StaleNotice api={api} loadNewCode={loadNewCode} replaceAnyway={makeBlocks} />}
-      <ProblemLines api={api} text={text} problem={problem} />
-      <EditorText api={api} text={text} changeText={changeText} />
-    </>
-  );
-}
-
-function EditorText(props: { api: PluginApi; text: string; changeText: (text: string) => void }) {
-  return (
-    <textarea
-      className="code-lines"
-      dir="ltr"
-      spellCheck={false}
-      aria-label={props.api.text.find('editLabel')}
-      value={props.text}
-      onChange={(event) => {
-        props.changeText(event.target.value);
-      }}
-    />
+    <div className="rbs-tool-recipe code-tool">
+      <ToolActions {...editorActions(props, edited, { breakpoints, textRef })} />
+      <EditorBody
+        {...props}
+        edited={edited}
+        marks={marks}
+        breakpoints={breakpoints}
+        textRef={textRef}
+      />
+      <ToolStatusLine {...statusLine(props, pausedLine, shownLiveProblem)} />
+    </div>
   );
 }

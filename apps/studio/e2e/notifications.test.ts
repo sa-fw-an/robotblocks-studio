@@ -1,15 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import {
-  chooseLanguage,
-  inWorkspace,
-  middleOf,
-  mouseDrag,
-  openApp,
-  paletteBlocks,
-  paletteTree,
-  pickPreset,
-} from './app-page';
+import { openApp, pickPreset } from './app-page';
+import { chooseLanguage } from './settings-page';
+import { inWorkspace } from './workspace-page';
+import { paletteBlocks, paletteTree } from './palette-page';
+import { middleOf, mouseDrag } from './pointer-page';
 
 const FULL = "We couldn't save. Your browser is out of space. Download your project now.";
 const PHONE = { width: 390, height: 844 };

@@ -1,0 +1,736 @@
+{
+  "pickers": {
+    "ok": "Walikiwa",
+    "close": "wisq'ay",
+    "typeValue": "Mä chani qillqt'am",
+    "quickPicks": "Jank'ak ajlliñanaka",
+    "choices": "Ajlliñanaka",
+    "keys": "Jakhu teclanaka",
+    "deleteLast": "Qhipa jakhu apsuña",
+    "changeSign": "Mayjt'ayaña jilxatata jan ukax jakhuqata",
+    "point": "Ch'iqa",
+    "yes": "jisa",
+    "no": "janiwa",
+    "names": "Sutinaka",
+    "newName": "Machaq suti",
+    "files": "Archiwunaka",
+    "noFiles": "Aka proyectox janiw kuna archiwunis utjkiti.",
+    "problems": {
+      "unreadable": "Ukax janiw liyiskaspati, ukatwa qhipa wali chanix qhiparaski.",
+      "tooSmall": "{min} jan ukax juk'amp ajllim.",
+      "notMoreThan": "{more} sipan juk'amp jakhu ajllim.",
+      "tooBig": "{max} jan ukax juk'ampi pisi ajllim.",
+      "notWhole": "Mä phuqhat jakhu ajllim.",
+      "notAllowed": "Akanakat maya ajllim: {allowed}.",
+      "empty": "Akax janiw ch'usäkaspati."
+    }
+  },
+  "access": {
+    "workspace": "Bloquenaka",
+    "emptyWorkspace": "Bloquenaka, ch'usa",
+    "stack": "Tama {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "ch'usa",
+    "yes": "jisa",
+    "no": "janiwa",
+    "placeholder": "{name}, janiw utjkiti",
+    "hiddenBlocks": "{count} bloque imantata",
+    "insideBlock": "{block} manqhana",
+    "insideMouth": "{block} manqhana, {mouth}",
+    "inSlot": "{block} ukan {slot} ukana",
+    "position": "bloque {position} / {count}",
+    "shapes": {
+      "command": "kamachi",
+      "holder": "katuri",
+      "start": "qalltaña",
+      "end": "tukuya",
+      "value": "chani, {type}",
+      "yes-no": "jisa jan ukax janiwa"
+    },
+    "mouthsOne": "1 laka",
+    "mouthsMany": "{count} laka",
+    "types": {
+      "number": "jakhu",
+      "text": "qillqa",
+      "yes-no": "jisa jan ukax janiwa",
+      "anything": "kunas"
+    },
+    "spots": {
+      "next": "{block} qhipata",
+      "aboveStack": "{block} patxata",
+      "newStack": "machaq tama akana"
+    },
+    "onlyChoice": "{spot}, sapa ajlliña",
+    "pickedUp": "{block} apanaktaski. Flecha teclanakampi mä chiqa ajllim, Enter ukampi uchtam, Escape ukampi jaytam.",
+    "nowhereToMove": "{block} janiw kawkirus apanaqkaspati",
+    "moved": "{block} apanaqatawa",
+    "notMoved": "{block} pachpa chiqan qhiparäna",
+    "moveCancelled": "Apanaqaña jaytatawa",
+    "pulledOut": "{slot} apsutawa",
+    "cantPullOut": "{slot} janiw apsuskaspati",
+    "deleted": "{block} apsutawa",
+    "cut": "{block} khuchhutawa",
+    "selectedOne": "1 bloque ajllitawa",
+    "selectedMany": "{count} bloque ajllitawa",
+    "selectionCleared": "Ajllitax pichatawa",
+    "selectionDeleted": "Ajllit bloquenakax apsutawa",
+    "selectionCut": "Ajllit bloquenakax khuchhutawa",
+    "selectionCopied": "Ajllit bloquenakax apaqatawa",
+    "selectionDuplicated": "Ajllit bloquenakax pä kutiyatawa",
+    "failed": "{block} ukan jan walt'awi: {problem}",
+    "undid": "Paskatawa: {label}",
+    "collapsed": "phuqharata",
+    "collapsedNow": "{block} phuqharatawa",
+    "expandedNow": "{block} jach'aptayatawa",
+    "cantCollapse": "{block} janiw phuqharaskaspati",
+    "redid": "Wasitat luratawa: {label}"
+  },
+  "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "Mayachaña. Waqachiña. Luraña.",
+      "skipIntro": "Jaltaña",
+      "anyKey": "Qalltañatakix kuna teclas ch'iqt'am",
+      "pickerTitle": "Khitis jichhürux luraski?",
+      "pickerAbout": "Nayraqat kuns luraña munta uk ajllim. Uka bloquenakapa, herramientanakapa nayraqat uñstani.",
+      "pickerHelp": "Wakicht'awinakan kunapachas mayjt'ayasmawa. Flecha teclanakampi ajllim, Enter ukampi qalltam.",
+      "begin": "Qalltaña",
+      "skipPicker": "Jaltaña",
+      "home": "Uta",
+      "homeTitle": "Wasitat aski jutawi",
+      "closeHome": "Uta wisq'ay",
+      "lastProject": "Qhipa proyecto",
+      "continue": "Nayrar sartaña",
+      "savedWhen": "{when} waqaychatawa",
+      "savedJustNow": "Jichhak waqaychatawa",
+      "newProject": "Machaq proyecto",
+      "newProjectAbout": "Ch'usa irnaqañ chiqampi qalltaña",
+      "examples": "Ejemplonaka",
+      "examplesAbout": "Waqachañatak wakicht'at mä proyecto jist'araña",
+      "myProjects": "Proyectonakaja",
+      "noProjects": "Lurat proyectonakamax akan imatawa, aka navegadoran."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "Kunas jan walt'iwa. Wasitat jan walt'ani ukhaxa, uka página wasitat apkatam.",
+    "languageName": "Aymar aru",
+    "direction": "ltr",
+    "paletteWidth": "Paleta barra lankhu",
+    "rail": {
+      "label": "Paletanaka, herramientanaka",
+      "panel": "Thiyan panel",
+      "blocks": "Bloquenaka",
+      "tools": "Herramientanaka",
+      "add": "Yapxataña",
+      "addTitle": "Pluginanak yapxataña",
+      "showPanel": "Thiyan panel uñacht'ayaña",
+      "hidePanel": "Thiyan panel imantaña",
+      "nothingToAdd": "Taqi pluginanakax juma tamaman utjxiwa"
+    },
+    "phone": {
+      "bar": "Uñjañanaka",
+      "views": "Jach'a chiqa",
+      "palettes": "Paletanaka",
+      "blocks": "Bloquenaka",
+      "stage": "Escenario",
+      "tools": "Herramientanaka"
+    },
+    "pseudoReversedName": "Inglés, arunakax kutt'ayata (yant'a)",
+    "pseudoRightToLeftName": "Inglés, kupit ch'iqaru (yant'a)",
+    "skipToBlocks": "Bloquenakar jaltaña",
+    "skipToStage": "Escenariour jaltaña",
+    "skipToRunControls": "Sarantayañ apnaqañanakar jaltaña",
+    "spaceWithOneBlock": "{space}, 1 bloque",
+    "spaceWithBlocks": "{space}, {count} bloque",
+    "spaces": {
+      "toolbar": "Herramienta barra",
+      "palettes": "Paletanaka",
+      "workspace": "Irnaqañ chiqa",
+      "stage": "Escenario",
+      "tools": "Herramientanaka",
+      "status": "Kunjamasa"
+    },
+    "untitled": "Jan sutini proyecto",
+    "undo": "paskay",
+    "redo": "Wasitat luraña",
+    "runControls": "Sarantayañ apnaqañanaka",
+    "play": "waqachiy",
+    "stop": "Sayachiy",
+    "pause": "sayay",
+    "resume": "Wasitat sarantaña",
+    "step": "Mä sarta",
+    "normal": "Sapakuti",
+    "slow": "K'achata",
+    "speedNow": "{slow} (jichhax {speed})",
+    "noStartHint": "Mä Qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am.",
+    "runStatus": {
+      "running": "Sarantaski",
+      "paused": "Sayt'atawa",
+      "stopped": "Sayatawa"
+    },
+    "saveState": {
+      "saved": "Waqaychatawa",
+      "saving": "Waqaychaski…",
+      "failed": "Janiw waqaychatäkiti"
+    },
+    "seed": "Jatha {seed}",
+    "pieceFailed": "Aka chiqax janiw irnaqxiti",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "Wakicht'awinaka",
+    "more": "Juk'ampi",
+    "notifications": {
+      "close": "wisq'ay",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "Yanapa",
+      "blockHelp": "Bloque yanapa",
+      "shortcuts": "Teclado jank'ak lurañanaka",
+      "about": "Tuqita"
+    },
+    "blockHelp": {
+      "title": "Bloque yanapa",
+      "close": "Bloque yanapa wisq'ay",
+      "search": "Mä bloque thaqaña",
+      "noMatches": "Janiw kuna bloquis thaqatamar kikpakiti."
+    },
+    "about": {
+      "title": "RobotBlocks Studio tuqita",
+      "close": "Tuqita wisq'ay",
+      "name": "RobotBlocks Studio",
+      "version": "Versión {version}",
+      "licenceTitle": "Licencia",
+      "licence": "RobotBlocks Studio ukax qhispi software ukawa, GNU Affero General Public License, versión 3 jan ukax juk'amp machaqa (AGPL-3.0-or-later) uka manqhana.",
+      "licenceMeaning": "Jasak arunakampi: khitis apnaqaspa, yatxatarakispa, mayninakamp chikt'arakispa, mayjt'ayarakispawa. Khititix mayjt'ayat copia chikt'ani, jan ukax internet tuqin mayninakatak sarantayani ukaxa, pachpa licenciampiw códigop chikt'añapa.",
+      "thanksTitle": "Yuspagara",
+      "builtOn": "Nayra qhispi lurawinak patxaru luratawa: yaqha ejemplo proyectonaka, sonidonaka, tablanaka, códigonakas yaqha qhispi proyectonakat juti. Códigomp chik jutki uka NOTICE.md archiwux khitinakas lurapxäna uk siwa.",
+      "translators": "Arunak yaqha arunakar jaqukipapki uka taqinitakix yuspagara."
+    },
+    "settings": {
+      "title": "Wakicht'awinaka",
+      "close": "Wakicht'awinak wisq'ay",
+      "search": "Wakicht'awinak thaqaña",
+      "noMatches": "Janiw kuna wakicht'awis thaqatamar kikpakiti.",
+      "sections": {
+        "general": "Taqinitaki",
+        "look": "Uñnaqa, jach'a jisk'a",
+        "plugins": "Pluginanaka"
+      },
+      "reset": "Nayrir wakicht'awinakar kutt'ayaña",
+      "scope": {
+        "user": "Taqi proyectonaka",
+        "project": "Aka proyecto"
+      },
+      "range": "{min} ukat {max} kama.",
+      "steps": {
+        "change": "Mä wakicht'aw mayjt'ayaña",
+        "reset": "Wakicht'awinak kutt'ayaña"
+      },
+      "theme": {
+        "label": "Tema",
+        "help": "Qhana, Ch'amaka, Jach'a contraste, jan ukax aka aparatjamaraki. Jank'akiw mayjt'i.",
+        "light": "Qhana",
+        "dark": "Ch'amaka",
+        "high-contrast": "Jach'a contraste",
+        "system": "Sistema arkaña"
+      },
+      "language": {
+        "label": "Aru",
+        "help": "Bloquenakan, ventanan arunaka."
+      },
+      "textSize": {
+        "label": "Qillqa jach'a jisk'a",
+        "help": "Ventanan arunakan jach'a jisk'apa.",
+        "small": "Jisk'a",
+        "normal": "Sapakuti",
+        "large": "Jach'a",
+        "extra-large": "Wali jach'a"
+      },
+      "blockStyle": {
+        "label": "Bloque uñnaqa",
+        "help": "Suma llimp'inakax samarañawa; Nayra llimp'inakax qhanawa.",
+        "soft": "Suma",
+        "classic": "Nayra"
+      },
+      "blockSize": {
+        "label": "Bloque jach'a jisk'a",
+        "help": "Jach'a bloquenakax jasakiw ch'iqt'añataki.",
+        "normal": "Sapakuti",
+        "large": "Jach'a",
+        "extra-large": "Wali jach'a"
+      },
+      "slowSpeed": {
+        "label": "K'achat sarta",
+        "help": "K'achata ukax sarantki ukhax bloquenak taypin qawqha segundos suyaña."
+      },
+      "pluginsIntro": "Pluginanakax bloquenaka, herramientanak yapxati. Presetamax jaytki ukanak qhantayam.",
+      "whatYouMake": {
+        "label": "Kuns luraskta",
+        "help": "Kawkïr bloquenaksa, herramientanaksa nayraqat uñacht'ayaña. Mayjt'ayasax aka manqhankir pluginanakaw mayjt'i."
+      },
+      "server": {
+        "label": "Servidor chiqapa",
+        "help": "Computadoraman mä servidorax Jiskt'aña, Planet ukanak yapxatarakispawa. Ch'usa jaytam, sapaki irnaqañataki.",
+        "example": "http://localhost:8787",
+        "off": "Sapakiw irnaqaskta.",
+        "connecting": "Mayachasiski…",
+        "lost": "Mayachawix pirdxiwa, wasitat yant'askiwa. Servidorax sarantaski uk uñakipam.",
+        "connected": "Mayachatawa: aka servidorax {features} churi.",
+        "offersNothing": "Mayachatawa, ukampis aka servidorax janiw kunsa churkiti.",
+        "badAddress": "Ukax janiw web chiqäkiti. http:// jan ukax https:// ukampiw qallti.",
+        "turnOn": "{plugins} qhantayaña",
+        "allOn": "Taqi churkixa qhantatawa"
+      },
+      "install": "App uchaña",
+      "installHelp": "RobotBlocks Studio aka aparatur uchma, ukhamat app ukham jist’asispa, internet janis utjkipansa."
+    },
+    "project": {
+      "close": "Proyectonakaja wisq'ay"
+    },
+    "projectMenu": {
+      "label": "Proyecto",
+      "button": "{title}, proyecto menú",
+      "close": "Proyecto menú wisq'ay",
+      "save": "waqaychay",
+      "saveHelp": "Aka aparaton mä archiwjam imaña.",
+      "saveCopy": "Mä copia waqaychaña",
+      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "open": "Jist'araña…",
+      "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
+      "newProject": "Machaqa",
+      "newProjectHelp": "Ch'usa irnaqañ chiqampi qalltaña.",
+      "examples": "Ejemplonaka…",
+      "examplesHelp": "Waqachañataki, mayjt'ayañatak wakicht'at proyectonaka.",
+      "export": "Hurquña…",
+      "exportHelp": "Chikt'añatakix mä jamuqa, mä sonido jan ukax mä archiwu luraña.",
+      "fileOf": "Mä .{extension} archiwu"
+    },
+    "examples": {
+      "title": "Ejemplonaka",
+      "close": "Ejemplonak wisq'ay",
+      "intro": "Mä ejemplo ajllim, machaq proyectjam mä copiap jist'arañataki.",
+      "missingBlocks": "Yaqhip bloquenakapax janiw app ukan utjkiti",
+      "openFailed": "Aka ejemplox janiw jist'arañjamäkänti. Internetan utjtam uk uñakipam, ukat wasitat yant'am.",
+      "search": "Mä ejemplo thaqaña",
+      "noMatches": "Janiw kuna ejemplos thaqatamar kikpakiti."
+    },
+    "shortcuts": {
+      "title": "Teclado jank'ak lurañanaka",
+      "close": "Teclado jank'ak lurañanak wisq'ay",
+      "keys": "Teclanaka",
+      "action": "Luri",
+      "groups": {
+        "app": "Taqi chiqana",
+        "editor": "Bloquenaka",
+        "moving": "Mä bloque apanaqaña",
+        "plugins": "Plugins ukanakat"
+      },
+      "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "Waqachaña jan ukax sayachaña. Teclanak liyki uka programax sarantkasaxa, Space ukax programaruw sari: Escape ukampi sayachaña"
+        },
+        "play": {
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "waqachiy"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "Jist'aratäki uk wisq'ay, jan ukax sayachaña"
+        },
+        "undo": {
+          "keys": "Ctrl/Cmd+Z",
+          "action": "paskay"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "Wasitat luraña"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "Mä archiwur waqaychaña"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Mä archiwu jist'araña"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "Ventanan jutir jan ukax nayrir chiqapar saraña"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "Thiyan panel imantaña jan ukax uñacht'ayaña"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Ajllit bloquetak yanapa"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Jutir jan ukax nayrir bloque"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "Mä bloque manqhar mantaña"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Aka bloque katuki uka bloquer mistuña"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "Taman nayrir jan ukax qhipa bloquepa"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "Jutir jan ukax nayrir tama"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "Mä uchañan ajlliripa jist'araña, jan ukax mä bloque aptaña"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "Aka bloquekik aptaña, janiw aynacha bloquenakapa"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Aka tama sarantayaña"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "Bloque apsuña"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "Bloque phuqharaña jan ukax jach'aptayaña"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "Mä uchañan chanip bloquejam apsuña"
+        },
+        "menu": {
+          "keys": "Shift+F10, Menú tecla",
+          "action": "Bloque menú"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Paletanakar saraña"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Paletanakan thaqaña"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "Thaqañ cajanxa: nayrïr jikxatat yapxataña"
+        },
+        "pan": {
+          "keys": "Alt+Flecha teclanaka",
+          "action": "Uñjaña apanaqaña"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "Apaqaña, khuchhuña, pegaña, pä kutiyaña"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "Jak'achaña, jayachaña, 100% ukar kutt'aña"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "Taqi bloquenak uñacht'ayaña"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "waqachiy"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "Sayachiy"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "Escenario pantalla taqpach phuqhantaña, jan ukax ventanapar kutt'ayaña"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "Uñjaña alayar jan ukax aynachar apanaqaña"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "Jan ajllit bloqueni: irnaqañ chiqan aynach tuqir saraña"
+        },
+        "moveStack": {
+          "keys": "Shift+Flecha teclanaka",
+          "action": "Ajllit tamanak apanaqaña, jan ukax ajllit bloquen tamap"
+        },
+        "chooseSpot": {
+          "keys": "Flecha teclanaka",
+          "action": "Kawkirus bloquex sarani uk ajlliña"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "Ukar uchaña"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Kutt'ayaña"
+        }
+      }
+    },
+    "openReport": {
+      "label": "Jist'arkasax kuns mayjt'ayapxta",
+      "close": "Walikiwa, wisq'ay",
+      "fixedOne": "Aka proyectonx 1 jan walt'aw askichapxta.",
+      "fixedMany": "Aka proyectonx {count} jan walt'aw askichapxta.",
+      "needsPluginOne": "1 bloquex {plugin} plugin munaraki.",
+      "needsPluginMany": "{count} bloquex {plugin} plugin munapxi.",
+      "notInAppOne": "1 bloquex aka appan janiw utjkiti, ukatwa uqi bloquejam uñsti, mä tamas ukar purisax sayt'iwa.",
+      "notInAppMany": "{count} bloquex aka appan janiw utjkiti, ukatwa uqi bloquenakjam uñsti, mä tamas mayniru purisax sayt'iwa.",
+      "unknownOne": "1 bloquex aka RobotBlocks Studio versión ukatakix machaqawa, ukatwa janiw apnaqkaspati.",
+      "unknownMany": "{count} bloquex aka RobotBlocks Studio versión ukatakix machaqawa, ukatwa janiw apnaqkaspati.",
+      "newerPlugin": "Aka proyectox mä juk'amp machaq {plugin} plugin apnaqi, ukatwa yaqhip bloquenakax janïraw apnaqkaspati.",
+      "upgradeFailed": "{plugin} bloquenak machaqar tukuyañax janiw puedkiti, ukatwa jichhax janiw apnaqkaspati.",
+      "missingAsset": "{name} archiwux chhaqtawa.",
+      "tooManyBlocks": "Janiw kunas yapxatatäkiti: mä proyectox 50.000 bloquekamakiw katxaspa."
+    },
+    "stageMoveHelp": "Flecha teclanakax escenario apanaqi. Shift, flecha teclanakampix jach'a jisk'ap mayjt'ayi.",
+    "tools": {
+      "maximize": "Jach'aptayaña",
+      "restore": "Jach'a jisk'ap kutt'ayaña",
+      "dock": "Thiyan panelanak jak'an uchaña",
+      "undock": "Ventana patxan tuyuña",
+      "close": "wisq'ay",
+      "docked": "Uchat herramientanaka",
+      "moveHelp": "Alt, flecha teclanakax aka ventana apanaqi. Alt, Shift, flecha teclanakax jach'a jisk'ap mayjt'ayi.",
+      "stopped": "Aka herramientax janiw irnaqxiti.",
+      "reopen": "Wasitat jist'araña",
+      "closeQuestion": "Bloquenak jan lurasa {tool} wisq'aytati?",
+      "closeYes": "wisq'ay",
+      "closeNo": "Jist'arat jaytaña",
+      "minimize": "Jisk'achaña",
+      "backToWindow": "Ventanar kutt'aña",
+      "minimizeStage": "Escenario jisk'aptayaña",
+      "maximizeStage": "Escenario jach'aptayaña"
+    },
+    "export": {
+      "working": "{name} luraski…",
+      "done": "{name} wakichataxiwa.",
+      "failed": "{name} janiw lurasiñjamäkänti."
+    },
+    "toolsList": {
+      "search": "Mä herramienta thaqaña",
+      "noMatches": "Janiw kuna herramientas thaqatamar kikpakiti.",
+      "moreTools": "Juk'amp herramientanaka",
+      "noTools": "Janïraw kuna herramientas irnaqañ qalltkiti.",
+      "turnOn": "Herramientanak qalltayaña"
+    },
+    "presets": {
+      "saveTitle": "Preset ukham waqaychaña",
+      "openTitle": "Preset jist'araña",
+      "close": "wisq'ay",
+      "saveIntro": "Jichha qhantat pluginanaka, wakicht'awinakamampi, mä preset archiwjam waqaychi, aulamamp chikt'añataki. Temasa, arusa sapa maynin pachpankiwa.",
+      "nameLabel": "Preset suti",
+      "save": "Preset waqaychaña",
+      "untitled": "Presetaja",
+      "saved": "{name} waqaychatawa. Archiwu aulamamp chikt'am.",
+      "fileLabel": "Mä preset archiwu ajlliña…",
+      "notPreset": "Akax janiw preset archiwükiti.",
+      "switchTitle": "Preset mayjt'ayaña?",
+      "switchQuestion": "{name} ukar mayjt'ayañati? Proyectomax jist'aratakiw qhipari.",
+      "switchYes": "Mayjt'ayaña",
+      "switchNo": "Jaytaña",
+      "saveButton": "Preset ukham waqaychaña…",
+      "openButton": "Preset jist'araña…"
+    },
+    "tray": {
+      "label": "Jisk'aptayat ventananaka",
+      "bringBack": "{name} kutt'ayaña"
+    }
+  },
+  "storage": {
+    "myProjects": "Proyectonakaja",
+    "newProject": "Machaq proyecto",
+    "openFile": "Mä archiwu jist'araña…",
+    "open": "Jist'araña",
+    "rename": "Suti mayjt'ayaña",
+    "delete": "Apsuña",
+    "save": "waqaychay",
+    "cancel": "Jaytaña",
+    "untitled": "Jan sutini",
+    "projectName": "Proyecto suti",
+    "noProjects": "Janïraw proyectonakax utjkiti. Qalltañatakix machaqa luram.",
+    "deleteQuestion": "Aka proyecto apsuñati? Akax janiw kutt'ayaskaspati.",
+    "exportAll": "Taqi hurquña",
+    "importBackup": "Backup apkataña…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "Nayra versión apaqaña",
+    "sameProject": "Aka proyectox Proyectonakajan utjxiwa:",
+    "replace": "Ukar turkaña",
+    "keepBoth": "Paypach imaña",
+    "fileType": "RobotBlocks proyecto",
+    "openableFiles": "RobotBlocks jist'arkaspa uka archiwunaka",
+    "openFailed": "Archiwux janiw jist'arañjamäkänti",
+    "saveFailed": "Archiwux janiw waqaychañjamäkänti",
+    "saveFailedWords": "Proyectomax akankaskiwa. Wasitat yant'am, jan ukax yaqha chiqar waqaycham.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "Turkañati jan ukax mayachañati?",
+      "words": "Turkañax {title} aka proyecto lantiw jist'ari. Mayachañax bloquenakap aka proyector yapxati; aka proyecton wakicht'awinakapax pachpankiwa.",
+      "replace": "Turkaña",
+      "merge": "Mayachaña",
+      "mergeStep": "Mä proyecto mayachaña"
+    },
+    "saved": "Waqaychatawa",
+    "saving": "Waqaychaski…",
+    "full": "Janiw waqaychañjamäkänti. Navegadoramax janiw chiqan utjxiti. Jichhpach proyectom apaqam.",
+    "download": "Apaqaña",
+    "openInAnotherTab": "Aka proyectox yaqha pestañan jist'aratawa.",
+    "updateTitle": "Machaqar tukuyañax wakichatawa",
+    "updateReady": "Mä machaq versiónax wakichatawa. Tukuyasax wasitat apkatañati?",
+    "updateNeeded": "Aka versión munki uka mä archiwux chhaqtawa. Machaq versión katuqañatakix wasitat apkatam.",
+    "reload": "Wasitat apkataña",
+    "later": "Qhipata",
+    "fileProblems": {
+      "notAProject": "Akax janiw RobotBlocks proyectökiti.",
+      "damaged": "Aka proyecto archiwux q'añuchatawa.",
+      "newerFormat": "Aka proyectox mä juk'amp machaq RobotBlocks Studio ukampiw luratäna. Machaqar tukuyañatakix wasitat apkatam.",
+      "badPath": "Aka archiwux yaqha chiqanakan chiqanakaniwa, ukatwa janiw jist'arapkti.",
+      "tooManyFiles": "Aka archiwux sinti walja chiqanakaniwa (1.000 sipan juk'ampi).",
+      "projectTooBig": "Aka proyectox sinti jach'awa jist'arañataki (20 MB sipan juk'ampi).",
+      "assetTooBig": "Aka archiwun mä sonidox jan ukax jamuqax sinti jach'awa (20 MB sipan juk'ampi).",
+      "assetsTooBig": "Aka archiwun sonidonakapasa jamuqanakapasa mayachatax sinti jach'awa (100 MB sipan juk'ampi).",
+      "backupTooBig": "Aka backupax sinti jach'awa jist'arañataki (500 MB sipan juk'ampi, jan ukax mä proyectox 120 MB sipan juk'ampi).",
+      "tooManyBlocks": "Janiw kunas yapxatatäkiti: mä proyectox 50.000 bloquekamakiw katxaspa."
+    }
+  },
+  "editor": {
+    "palettes": "Paletanaka",
+    "search": "Bloquenak thaqaña",
+    "clearSearch": "Thaqaña pichaña",
+    "searchResults": "Thaqat jikxatatanaka",
+    "expandAll": "Taqi jach'aptayaña",
+    "collapseAll": "Taqi phuqharaña",
+    "openAllPalettes": "Taqi paletanak jist'araña",
+    "closeAllPalettes": "Taqi paletanak jist'antaña",
+    "noResults": "Janiw kuna bloquis kikpakiti",
+    "yes": "jisa",
+    "no": "janiwa",
+    "choosePicture": "Mä jamuqa ajlliña",
+    "chooseSound": "Mä sonido ajlliña",
+    "chooseFile": "Mä archiwu ajlliña",
+    "close": "wisq'ay",
+    "trash": "Q'añu wayaqa",
+    "trashEmpty": "Q'añu wayaqax ch'usawa.",
+    "restore": "Kutt'ayaña",
+    "restoreAll": "Taqi kutt'ayaña",
+    "showStack": "{stack} tama uñacht'ayaña",
+    "emptyTrash": "Q'añu wayaqa ch'usachaña",
+    "emptyTrashAsk": "Aka bloquenak wiñayatak apsuñati?",
+    "emptyTrashYes": "Jisa, ch'usachaña",
+    "emptyTrashNo": "Janiwa, imaña",
+    "deletedJustNow": "jichhak apsuta",
+    "deletedWhen": "{when} apsuta",
+    "moreBlocks": "+{count} juk'ampi",
+    "deleteForever": "Wiñayatak apsuña",
+    "deleteForeverAsk": "Akax wiñayatak apsuñati?",
+    "deleteForeverNo": "Imaña",
+    "showAll": "Taqi bloquenak uñacht'ayaña",
+    "zoomIn": "Jak'achaña",
+    "zoomOut": "Jayachaña",
+    "select": "Bloquenak ajlliña",
+    "blockMenu": "Bloque menú",
+    "workspaceMenu": "Irnaqañ chiqa menú",
+    "help": "Yanapa",
+    "example": {
+      "title": "Ejemplo: anqar arrastram, jan ukax yapxatañatak ch'iqt'am",
+      "add": "{block} ukan ejemplop yapxataña: {words}"
+    },
+    "duplicate": "Pä kutiyaña",
+    "duplicateJustThis": "Aka bloquekik pä kutiyaña",
+    "takeOutJustThis": "Aka bloquekik apsuña",
+    "copy": "Apaqaña",
+    "delete": "Apsuña",
+    "addSlot": "{slot} yapxataña",
+    "removeSlot": "{slot} apsuña",
+    "paste": "Pegaña",
+    "tidyUp": "Suma wakichaña",
+    "needsPlugin": "Aka bloquex {plugin} plugin munaraki.",
+    "belongsInside": "Akax mä {block} bloque manqhan juk'amp wal irnaqi.",
+    "warning": "Amuyt'ayawi",
+    "blocksInTrashOne": "1 bloque",
+    "collapse": "Phuqharaña",
+    "expand": "Jach'aptayaña",
+    "expandBadge": "{hidden} jach'aptayaña",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} ukan jan walt'awi",
+    "showMe": "Uñacht'ayita",
+    "blocksInTrash": "{count} bloque",
+    "steps": {
+      "add": "Bloque yapxataña",
+      "move": "Bloquenak apanaqaña",
+      "delete": "Bloquenak apsuña",
+      "restore": "Bloquenak kutt'ayaña",
+      "restoreAll": "Taqi bloquenak kutt'ayaña",
+      "duplicate": "Bloquenak pä kutiyaña",
+      "paste": "Bloquenak pegaña",
+      "tidy": "Suma wakichaña",
+      "collapse": "Bloquenak phuqharaña",
+      "expand": "Bloquenak jach'aptayaña",
+      "setSlot": "Chani mayjt'ayaña"
+    },
+    "errors": {
+      "pluginBug": "Aka bloque manqhan kunas jan walt'iwa.",
+      "tooDeep": "Sinti walja lurawinakaw maynit maynin manqhapanki.",
+      "tooManyThreads": "Sinti walja tamanakaw mä kutin sarantaski.",
+      "missingPlugin": "Aka bloquex mä plugin muni, ukax jiwt'atawa.",
+      "needsNumber": "Akax mä jakhu muni, ukampis {value} katuqi.",
+      "needsText": "Akax qillqa muni, ukampis {value} katuqi.",
+      "needsYesNo": "Akax jisa jan ukax janiwa muni, ukampis {value} katuqi.",
+      "runningBlock": "Sarantki uka bloquex janiw apsuskaspati.",
+      "tooManyEdits": "Aka programax pachpatakix sinti walja mayjt'awinak luri.",
+      "tooSmall": "{value} akax sinti jisk'awa.",
+      "tooBig": "{value} akax sinti jach'awa.",
+      "needsWhole": "Akax mä phuqhat jakhu muni, ukampis {value} katuqi.",
+      "notAllowed": "{value} akax janiw ajlliñanakat maykiti.",
+      "empty": "Akax janiw ch'usäkaspati."
+    },
+    "myBlocks": {
+      "title": "Bloquenakaja",
+      "saveTitle": "Bloquenakajar waqaychaña",
+      "nameLabel": "Suti",
+      "save": "waqaychay",
+      "cancel": "Jaytaña",
+      "needs": "{plugin} plugin muni"
+    }
+  },
+  "plugins": {
+    "search": "Mä plugin thaqaña",
+    "noMatches": "Janiw kuna pluginas thaqatamar kikpakiti.",
+    "reset": "Presetar kutt'ayaña",
+    "turnAllOn": "Taqi qhantayaña",
+    "turnAllOff": "Taqi jiwt'ayaña",
+    "tagNeeds": "{names} muni",
+    "tagNeededBy": "{names} ukax muni",
+    "askTurnOn": "{plugin} ukax {names} munarakiwa. Ukanaks qhantayañati?",
+    "askTurnOff": "{names} ukax {plugin} muni. Taqi jiwt'ayañati?",
+    "placeholders": "Aka pluginanakan bloquenakapax uqi lantinakjam uñstani, wasitat qhantayañkama.",
+    "turnOnTitle": "Pluginanak qhantayañati?",
+    "turnOffTitle": "Pluginanak jiwt'ayañati?",
+    "turnOff": "Jiwt'ayaña",
+    "cancel": "Jaytaña",
+    "offer": "Aka proyectox {names} apnaqi. Jichhax qhantayañati?",
+    "turnOn": "Qhantayaña",
+    "notNow": "Janiw jichhaxa",
+    "openSettings": "{name} wakicht'awinaka",
+    "groups": {
+      "blocks": "Bloquenaka",
+      "tools": "Herramientanaka",
+      "files": "Archivonaka",
+      "app": "Aplicación",
+      "other": "Yaqhanaka"
+    }
+  }
+}

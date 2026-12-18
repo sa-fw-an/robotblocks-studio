@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "התחל"
-    },
-    "types": {
-      "number": "מספר",
-      "text": "טקסט"
+  "pickers": {
+    "ok": "אישור",
+    "close": "סגור",
+    "typeValue": "הקלד ערך",
+    "quickPicks": "בחירות מהירות",
+    "choices": "אפשרויות",
+    "keys": "מקשי מספרים",
+    "deleteLast": "מחק את הספרה האחרונה",
+    "changeSign": "החלף פלוס או מינוס",
+    "point": "נקודה",
+    "yes": "כן",
+    "no": "לא",
+    "names": "שמות",
+    "newName": "שם חדש",
+    "files": "קבצים",
+    "noFiles": "בפרויקט הזה עדיין אין קבצים.",
+    "problems": {
+      "unreadable": "אי אפשר לקרוא את זה, אז הערך הטוב האחרון נשאר.",
+      "tooSmall": "בחר {min} או יותר.",
+      "notMoreThan": "בחר מספר גדול מ-{more}.",
+      "tooBig": "בחר {max} או פחות.",
+      "notWhole": "בחר מספר שלם.",
+      "notAllowed": "בחר אחד מאלה: {allowed}.",
+      "empty": "זה לא יכול להיות ריק."
     }
   },
+  "access": {
+    "workspace": "בלוקים",
+    "emptyWorkspace": "בלוקים, ריק",
+    "stack": "רצף {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "ריק",
+    "yes": "כן",
+    "no": "לא",
+    "placeholder": "{name}, לא זמין",
+    "hiddenBlocks": "בלוקים מוסתרים: {count}",
+    "insideBlock": "בתוך {block}",
+    "insideMouth": "בתוך {block}, {mouth}",
+    "inSlot": "בחריץ {slot} של {block}",
+    "position": "בלוק {position} מתוך {count}",
+    "shapes": {
+      "command": "פקודה",
+      "holder": "מחזיק",
+      "start": "התחל",
+      "end": "סוף",
+      "value": "ערך, {type}",
+      "yes-no": "כן או לא"
+    },
+    "mouthsOne": "פה אחד",
+    "mouthsMany": "פיות: {count}",
+    "types": {
+      "number": "מספר",
+      "text": "טקסט",
+      "yes-no": "כן או לא",
+      "anything": "כל דבר"
+    },
+    "spots": {
+      "next": "אחרי {block}",
+      "aboveStack": "מעל {block}",
+      "newStack": "רצף חדש כאן"
+    },
+    "onlyChoice": "{spot}, הבחירה היחידה",
+    "pickedUp": "מזיז את {block}. מקשי החצים בוחרים מקום, Enter משחרר, Escape מבטל.",
+    "nowhereToMove": "אי אפשר להזיז את {block} לשום מקום",
+    "moved": "{block} הוזז",
+    "notMoved": "{block} נשאר במקומו",
+    "moveCancelled": "ההזזה בוטלה",
+    "pulledOut": "{slot} נשלף החוצה",
+    "cantPullOut": "אי אפשר לשלוף את {slot} החוצה",
+    "deleted": "{block} נמחק",
+    "cut": "{block} נגזר",
+    "selectedOne": "בלוק אחד נבחר",
+    "selectedMany": "בלוקים שנבחרו: {count}",
+    "selectionCleared": "הבחירה נוקתה",
+    "selectionDeleted": "הבלוקים שנבחרו נמחקו",
+    "selectionCut": "הבלוקים שנבחרו נגזרו",
+    "selectionCopied": "הבלוקים שנבחרו הועתקו",
+    "selectionDuplicated": "הבלוקים שנבחרו שוכפלו",
+    "failed": "בעיה ב-{block}: {problem}",
+    "undid": "בוטל: {label}",
+    "collapsed": "מכווץ",
+    "collapsedNow": "{block} כווץ",
+    "expandedNow": "{block} נפתח",
+    "cantCollapse": "אי אפשר לכווץ את {block}",
+    "redid": "בוצע שוב: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "מחברים. מנגנים. יוצרים.",
+      "skipIntro": "דלג",
+      "anyKey": "לחץ על מקש כלשהו כדי להתחיל",
+      "pickerTitle": "מה יוצרים היום?",
+      "pickerAbout": "בחר מה אתה רוצה ליצור קודם. הבלוקים והכלים שלו יופיעו ראשונים.",
+      "pickerHelp": "אפשר לשנות את זה בכל זמן בהגדרות. השתמש במקשי החצים כדי לבחור וב-Enter כדי להתחיל.",
+      "begin": "התחל",
+      "skipPicker": "דלג על הבחירה",
+      "home": "בית",
+      "homeTitle": "ברוך שובך",
+      "closeHome": "סגור את הבית",
+      "lastProject": "הפרויקט האחרון",
+      "continue": "המשך",
+      "savedWhen": "נשמר {when}",
+      "savedJustNow": "נשמר עכשיו",
+      "newProject": "פרויקט חדש",
+      "newProjectAbout": "התחל עם סביבת עבודה ריקה",
+      "examples": "דוגמאות",
+      "examplesAbout": "פתח פרויקט שמוכן לנגינה",
+      "myProjects": "הפרויקטים שלי",
+      "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה."
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "משהו השתבש. אם זה קורה שוב ושוב, טען את הדף מחדש.",
     "spaces": {
       "toolbar": "סרגל כלים",
+      "palettes": "פלטות",
       "workspace": "סביבת עבודה",
-      "status": "מַצָב"
+      "stage": "במה",
+      "tools": "כלים",
+      "status": "מצב"
     },
-    "undo": "לבטל",
-    "play": "לְשַׂחֵק",
+    "untitled": "פרויקט ללא שם",
+    "undo": "בטל",
+    "redo": "בצע שוב",
+    "runControls": "כפתורי הפעלה",
+    "play": "נגן",
     "stop": "עצור",
-    "pause": "הַפסָקָה",
+    "pause": "השהה",
+    "resume": "המשך",
+    "step": "צעד",
+    "normal": "רגיל",
+    "slow": "לאט",
+    "speedNow": "{slow} (עכשיו {speed})",
+    "noStartHint": "הוסף בלוק \"התחל\", ואז לחץ על נגן.",
+    "runStatus": {
+      "running": "פועל",
+      "paused": "מושהה",
+      "stopped": "נעצר"
+    },
+    "saveState": {
+      "saved": "נשמר",
+      "saving": "שומר…",
+      "failed": "לא נשמר"
+    },
+    "seed": "זרע {seed}",
+    "pieceFailed": "החלק הזה הפסיק לעבוד",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "הגדרות",
+    "more": "עוד",
+    "notifications": {
+      "close": "סגור",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "עזרה",
+      "blockHelp": "עזרה לבלוקים",
+      "shortcuts": "קיצורי מקלדת",
+      "about": "אודות"
+    },
+    "blockHelp": {
+      "title": "עזרה לבלוקים",
+      "close": "סגור את עזרה לבלוקים",
+      "search": "חפש בלוק",
+      "noMatches": "אין בלוקים שמתאימים לחיפוש."
+    },
+    "about": {
+      "title": "אודות RobotBlocks Studio",
+      "close": "סגור את אודות",
+      "name": "RobotBlocks Studio",
+      "version": "גרסה {version}",
+      "licenceTitle": "רישיון",
+      "licence": "RobotBlocks Studio היא תוכנה חופשית תחת הרישיון GNU Affero General Public License, גרסה 3 ואילך (AGPL-3.0-or-later).",
+      "licenceMeaning": "במילים פשוטות: כל אחד יכול להשתמש בה, ללמוד אותה, לשתף אותה ולשנות אותה. מי שמשתף עותק ששונה, או מפעיל עותק כזה ברשת בשביל אחרים, חייב לשתף את הקוד שלו תחת אותו רישיון.",
+      "thanksTitle": "תודות",
+      "builtOn": "בנויה על עבודת קוד פתוח קודמת: חלק מפרויקטי הדוגמה, הצלילים, הטבלאות והקוד מגיעים מפרויקטים חופשיים אחרים. הקובץ NOTICE.md שמגיע עם הקוד אומר מי יצר אותם.",
+      "translators": "תודה לכל מי שתרגם את המילים לשפות אחרות."
+    },
+    "settings": {
+      "title": "הגדרות",
+      "close": "סגור את ההגדרות",
+      "search": "חפש בהגדרות",
+      "noMatches": "אין הגדרות שמתאימות לחיפוש.",
+      "sections": {
+        "general": "כללי",
+        "look": "מראה וגודל",
+        "plugins": "תוספים"
+      },
+      "reset": "חזור לברירת המחדל",
+      "scope": {
+        "user": "כל הפרויקטים",
+        "project": "הפרויקט הזה"
+      },
+      "range": "מ־{min} עד {max}.",
+      "steps": {
+        "change": "שינוי הגדרה",
+        "reset": "איפוס הגדרות"
+      },
+      "theme": {
+        "label": "ערכת נושא",
+        "help": "בהיר, כהה, ניגודיות גבוהה או כמו המכשיר הזה. משתנה מיד.",
+        "light": "בהיר",
+        "dark": "כהה",
+        "high-contrast": "ניגודיות גבוהה",
+        "system": "לפי המערכת"
+      },
+      "language": {
+        "label": "שפה",
+        "help": "המילים על הבלוקים ובחלון."
+      },
+      "textSize": {
+        "label": "גודל טקסט",
+        "help": "גודל המילים בחלון.",
+        "small": "קטן",
+        "normal": "רגיל",
+        "large": "גדול",
+        "extra-large": "גדול מאוד"
+      },
+      "blockStyle": {
+        "label": "סגנון בלוקים",
+        "help": "צבעים רכים הם רגועים; צבעים קלאסיים הם בוהקים.",
+        "soft": "רך",
+        "classic": "קלאסי"
+      },
+      "blockSize": {
+        "label": "גודל בלוקים",
+        "help": "קל יותר להקיש על בלוקים גדולים.",
+        "normal": "רגיל",
+        "large": "גדול",
+        "extra-large": "גדול מאוד"
+      },
+      "slowSpeed": {
+        "label": "מהירות איטית",
+        "help": "כמה שניות לחכות בין בלוק לבלוק כשמצב לאט פועל."
+      },
+      "pluginsIntro": "תוספים מוסיפים בלוקים וכלים. הפעל את אלה שהערכה שלך משאירה בחוץ.",
+      "whatYouMake": {
+        "label": "מה אתה יוצר",
+        "help": "אילו בלוקים וכלים מופיעים ראשונים. שינוי שלו משנה את התוספים שלמטה."
+      },
+      "server": {
+        "label": "כתובת השרת",
+        "help": "שרת במחשב שלך יכול להוסיף את שאל ואת כוכב הלכת. השאר ריק כדי לעבוד לבד.",
+        "example": "http://localhost:8787",
+        "off": "אתה עובד לבד.",
+        "connecting": "מתחבר…",
+        "lost": "החיבור אבד, מנסה שוב. בדוק שהשרת פועל.",
+        "connected": "מחובר: השרת הזה מציע {features}.",
+        "offersNothing": "מחובר, אבל השרת הזה עוד לא מציע כלום.",
+        "badAddress": "זו לא כתובת אינטרנט. היא מתחילה ב-http://‎ או ב-https://‎.",
+        "turnOn": "הפעל את {plugins}",
+        "allOn": "כל מה שהוא מציע פועל"
+      },
+      "install": "התקן את האפליקציה",
+      "installHelp": "שים את RobotBlocks Studio במכשיר הזה, כך שייפתח כמו אפליקציה, גם בלי אינטרנט."
+    },
     "project": {
-      "newProject": "פרוייקט חדש",
-      "myProjects": "הפרויקטים שלי…",
-      "shortcuts": "קיצורי דרך במקלדת"
+      "close": "סגור את הפרויקטים שלי"
+    },
+    "projectMenu": {
+      "label": "פרויקט",
+      "button": "{title}, תפריט הפרויקט",
+      "close": "סגור את תפריט הפרויקט",
+      "save": "שמור",
+      "saveHelp": "שמור אותו כקובץ במכשיר הזה.",
+      "saveCopy": "שמור עותק",
+      "saveCopyHelp": "קובץ חדש עם אותם בלוקים.",
+      "open": "פתח…",
+      "openHelp": "פרויקט מהפרויקטים שלי או מקובץ.",
+      "newProject": "חדש",
+      "newProjectHelp": "התחל עם סביבת עבודה ריקה.",
+      "examples": "דוגמאות…",
+      "examplesHelp": "פרויקטים מוכנים לנגן ולשנות.",
+      "export": "ייצוא…",
+      "exportHelp": "צור תמונה, צליל או קובץ לשיתוף.",
+      "fileOf": "קובץ ‎.{extension}"
+    },
+    "examples": {
+      "title": "דוגמאות",
+      "close": "סגור את הדוגמאות",
+      "intro": "בחר דוגמה כדי לפתוח עותק שלה כפרויקט חדש.",
+      "missingBlocks": "חלק מהבלוקים שלה עדיין לא באפליקציה",
+      "openFailed": "אי אפשר היה לפתוח את הדוגמה הזאת. בדוק שאתה מחובר לאינטרנט ונסה שוב.",
+      "search": "חפש דוגמה",
+      "noMatches": "אין דוגמאות שמתאימות לחיפוש."
     },
     "shortcuts": {
       "title": "קיצורי דרך במקלדת",
+      "close": "סגור את קיצורי המקלדת",
+      "keys": "מקשים",
+      "action": "פעולה",
+      "groups": {
+        "app": "בכל מקום",
+        "editor": "בלוקים",
+        "moving": "הזזת בלוק",
+        "plugins": "מתוספים"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "רווח",
+          "action": "נגן או עצור. כשרצה תוכנית שקוראת מקשים, הרווח הולך לתוכנית: עצור עם Escape"
+        },
         "play": {
-          "action": "לְשַׂחֵק"
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "נגן"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "סגור את מה שפתוח, או עצור"
         },
         "undo": {
-          "action": "לבטל"
+          "keys": "Ctrl/Cmd+Z",
+          "action": "בטל"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "בצע שוב"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "שמור לקובץ"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "פתח קובץ"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "עבור לחלק הבא או הקודם של החלון"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "הסתר או הצג את לוח הצד"
+        },
+        "help": {
+          "keys": "?",
+          "action": "עזרה לבלוק שבפוקוס"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "הבלוק הבא או הקודם"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "היכנס לתוך בלוק"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "צא אל הבלוק שמחזיק את הבלוק הזה"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "הבלוק הראשון או האחרון ברצף"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "הרצף הבא או הקודם"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "פתח את הבוחר של חריץ, או הרם בלוק"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "הרם רק את הבלוק הזה, בלי הבלוקים שמתחתיו"
+        },
+        "run": {
+          "keys": "R",
+          "action": "הפעל את הרצף הזה"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "מחק את הבלוק"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "כווץ או פתח את הבלוק"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "שלוף את הערך של חריץ החוצה כבלוק"
+        },
+        "menu": {
+          "keys": "Shift+F10, מקש התפריט",
+          "action": "תפריט הבלוק"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "עבור לפלטות"
+        },
+        "search": {
+          "keys": "/",
+          "action": "חפש בפלטות"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "בתיבת החיפוש: הוסף את התוצאה הראשונה"
+        },
+        "pan": {
+          "keys": "Alt+מקשי החצים",
+          "action": "הזז את התצוגה"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "העתק, גזור, הדבק, שכפל"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "הגדל, הקטן, חזרה ל-100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "הצג את כל הבלוקים"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "נגן"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "עצור"
+        },
+        "stageSize": {
+          "keys": "Shift+רווח",
+          "action": "הבמה ממלאת את המסך, או חוזרת לחלון שלה"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "הזז את התצוגה למעלה או למטה"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "בלי בלוק בפוקוס: עבור לתחתית סביבת העבודה"
+        },
+        "moveStack": {
+          "keys": "Shift+מקשי החצים",
+          "action": "הזז את הרצפים שנבחרו, או את הרצף של הבלוק שבפוקוס"
         },
         "chooseSpot": {
-          "keys": "מקשי החצים"
+          "keys": "מקשי החצים",
+          "action": "בחר לאן הבלוק הולך"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "שחרר אותו שם"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "החזר אותו למקום"
         }
       }
     },
+    "openReport": {
+      "label": "מה שינינו כשפתחנו",
+      "close": "אישור, סגור",
+      "fixedOne": "תיקנו בעיה אחת בפרויקט הזה.",
+      "fixedMany": "תיקנו בפרויקט הזה בעיות: {count}.",
+      "needsPluginOne": "בלוק אחד צריך את התוסף {plugin}.",
+      "needsPluginMany": "בלוקים שצריכים את התוסף {plugin}: {count}.",
+      "notInAppOne": "בלוק אחד לא זמין באפליקציה הזאת, אז הוא מוצג כבלוק אפור, ורצף עוצר כשהוא מגיע אליו.",
+      "notInAppMany": "בלוקים שלא זמינים באפליקציה הזאת: {count}. הם מוצגים כבלוקים אפורים, ורצף עוצר כשהוא מגיע לאחד מהם.",
+      "unknownOne": "בלוק אחד חדש מדי לגרסה הזאת של RobotBlocks Studio, אז אי אפשר להשתמש בו.",
+      "unknownMany": "בלוקים חדשים מדי לגרסה הזאת של RobotBlocks Studio: {count}. אי אפשר להשתמש בהם.",
+      "newerPlugin": "הפרויקט הזה משתמש בתוסף {plugin} חדש יותר, אז עדיין אי אפשר להשתמש בחלק מהבלוקים.",
+      "upgradeFailed": "לא הצלחנו לעדכן את הבלוקים של {plugin}, אז בינתיים אי אפשר להשתמש בהם.",
+      "missingAsset": "הקובץ {name} חסר.",
+      "tooManyBlocks": "שום דבר לא נוסף: בפרויקט יכולים להיות לכל היותר 50,000 בלוקים."
+    },
+    "stageMoveHelp": "מקשי החצים מזיזים את הבמה. Shift ומקשי החצים משנים את הגודל שלה.",
+    "tools": {
+      "maximize": "הגדל לגודל מלא",
+      "restore": "החזר לגודל הקודם",
+      "dock": "הצמד ליד לוחות הצד",
+      "undock": "הצף מעל החלון",
+      "close": "סגור",
+      "docked": "כלים מוצמדים",
+      "moveHelp": "Alt ומקשי החצים מזיזים את החלון הזה. Alt, Shift ומקשי החצים משנים את הגודל שלו.",
+      "stopped": "הכלי הזה הפסיק לעבוד.",
+      "reopen": "פתח מחדש",
+      "closeQuestion": "לסגור את {tool} בלי ליצור בלוקים?",
+      "closeYes": "סגור",
+      "closeNo": "השאר פתוח",
+      "minimize": "מזער",
+      "backToWindow": "חזרה לחלון",
+      "minimizeStage": "מזער את הבמה",
+      "maximizeStage": "הגדל את הבמה"
+    },
+    "export": {
+      "working": "יוצר את {name}…",
+      "done": "{name} מוכן.",
+      "failed": "לא הצלחנו ליצור את {name}."
+    },
+    "toolsList": {
+      "search": "חפש כלי",
+      "noMatches": "אין כלים שמתאימים לחיפוש.",
+      "moreTools": "עוד כלים",
+      "noTools": "עדיין לא הופעלו כלים.",
+      "turnOn": "הפעל כלים"
+    },
+    "presets": {
+      "saveTitle": "שמור כערכה",
+      "openTitle": "פתח ערכה",
+      "close": "סגור",
+      "saveIntro": "שומר את התוספים שפועלים עכשיו ואת ההגדרות שלך כקובץ ערכה שאפשר לשתף עם הכיתה. ערכת הנושא והשפה נשארות של כל אחד.",
+      "nameLabel": "שם הערכה",
+      "save": "שמור ערכה",
+      "untitled": "הערכה שלי",
+      "saved": "{name} נשמרה. שתף את הקובץ עם הכיתה שלך.",
+      "fileLabel": "בחר קובץ ערכה…",
+      "notPreset": "זה לא קובץ ערכה.",
+      "switchTitle": "להחליף ערכה?",
+      "switchQuestion": "לעבור אל {name}? הפרויקט שלך נשאר פתוח.",
+      "switchYes": "החלף",
+      "switchNo": "ביטול",
+      "saveButton": "שמור כערכה…",
+      "openButton": "פתח ערכה…"
+    },
+    "tray": {
+      "label": "חלונות ממוזערים",
+      "bringBack": "החזר את {name}"
+    },
     "languageName": "עברית",
-    "direction": "rtl"
+    "direction": "rtl",
+    "paletteWidth": "רוחב סרגל הפלטות",
+    "rail": {
+      "label": "פלטות וכלים",
+      "panel": "לוח צד",
+      "blocks": "בלוקים",
+      "tools": "כלים",
+      "add": "הוסף",
+      "addTitle": "הוסף תוספים",
+      "showPanel": "הצג את לוח הצד",
+      "hidePanel": "הסתר את לוח הצד",
+      "nothingToAdd": "כל התוספים כבר נמצאים בערכה שלך"
+    },
+    "phone": {
+      "bar": "תצוגות",
+      "views": "אזור ראשי",
+      "palettes": "פלטות",
+      "blocks": "בלוקים",
+      "stage": "במה",
+      "tools": "כלים"
+    },
+    "pseudoReversedName": "אנגלית, מילים הפוכות (בדיקה)",
+    "pseudoRightToLeftName": "אנגלית, מימין לשמאל (בדיקה)",
+    "skipToBlocks": "דלג לבלוקים",
+    "skipToStage": "דלג לבמה",
+    "skipToRunControls": "דלג לכפתורי ההפעלה",
+    "spaceWithOneBlock": "{space}, בלוק אחד",
+    "spaceWithBlocks": "{space}, בלוקים: {count}"
   },
   "storage": {
     "myProjects": "הפרויקטים שלי",
-    "newProject": "פרוייקט חדש",
-    "delete": "מחיקה",
-    "save": "לְהַצִיל",
-    "cancel": "לְבַטֵל"
+    "newProject": "פרויקט חדש",
+    "openFile": "פתח קובץ…",
+    "open": "פתח",
+    "rename": "שנה שם",
+    "delete": "מחק",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "untitled": "ללא שם",
+    "projectName": "שם הפרויקט",
+    "noProjects": "עדיין אין פרויקטים. צור פרויקט חדש כדי להתחיל.",
+    "deleteQuestion": "למחוק את הפרויקט הזה? אי אפשר לבטל את זה.",
+    "exportAll": "ייצא הכול",
+    "importBackup": "ייבא גיבוי…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "הורד את הגרסה הישנה",
+    "sameProject": "הפרויקט הזה כבר נמצא בפרויקטים שלי:",
+    "replace": "החלף אותו",
+    "keepBoth": "שמור את שניהם",
+    "fileType": "פרויקט RobotBlocks",
+    "openableFiles": "קבצים ש-RobotBlocks יכולה לפתוח",
+    "openFailed": "לא הצלחנו לפתוח את הקובץ",
+    "saveFailed": "לא הצלחנו לשמור את הקובץ",
+    "saveFailedWords": "הפרויקט שלך עדיין כאן. נסה שוב, או שמור אותו במקום אחר.",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "להחליף או למזג?",
+      "words": "החלפה פותחת את {title} במקום הפרויקט הזה. מיזוג מוסיף את הבלוקים שלו לפרויקט הזה; ההגדרות של הפרויקט הזה נשארות.",
+      "replace": "החלף",
+      "merge": "מזג",
+      "mergeStep": "מיזוג פרויקט"
+    },
+    "saved": "נשמר",
+    "saving": "שומר…",
+    "full": "לא הצלחנו לשמור. בדפדפן שלך נגמר המקום. הורד את הפרויקט שלך עכשיו.",
+    "download": "הורד",
+    "openInAnotherTab": "הפרויקט הזה פתוח בכרטיסייה אחרת.",
+    "updateTitle": "עדכון מוכן",
+    "updateReady": "גרסה חדשה מוכנה. לטעון מחדש כשתסיים?",
+    "updateNeeded": "קובץ שהגרסה הזאת צריכה נעלם. טען מחדש כדי לקבל את הגרסה החדשה.",
+    "reload": "טען מחדש",
+    "later": "אחר כך",
+    "fileProblems": {
+      "notAProject": "זה לא פרויקט RobotBlocks.",
+      "damaged": "קובץ הפרויקט הזה פגום.",
+      "newerFormat": "הפרויקט הזה נוצר בגרסה חדשה יותר של RobotBlocks Studio. טען מחדש כדי לעדכן.",
+      "badPath": "בקובץ הזה יש חלקים במקומות מוזרים, אז לא פתחנו אותו.",
+      "tooManyFiles": "בקובץ הזה יש יותר מדי חלקים (יותר מ-1,000).",
+      "projectTooBig": "הפרויקט הזה גדול מדי לפתיחה (יותר מ-20 MB).",
+      "assetTooBig": "צליל או תמונה בקובץ הזה גדולים מדי (יותר מ-20 MB).",
+      "assetsTooBig": "הצלילים והתמונות בקובץ הזה גדולים מדי ביחד (יותר מ-100 MB).",
+      "backupTooBig": "הגיבוי הזה גדול מדי לפתיחה (יותר מ-500 MB, או פרויקט אחד יותר מ-120 MB).",
+      "tooManyBlocks": "שום דבר לא נוסף: בפרויקט יכולים להיות לכל היותר 50,000 בלוקים."
+    }
   },
   "editor": {
+    "palettes": "פלטות",
+    "search": "חפש בלוקים",
+    "clearSearch": "נקה את החיפוש",
+    "searchResults": "תוצאות חיפוש",
+    "expandAll": "פתח הכול",
+    "collapseAll": "כווץ הכול",
+    "openAllPalettes": "פתח את כל הפלטות",
+    "closeAllPalettes": "סגור את כל הפלטות",
+    "noResults": "אין בלוקים מתאימים",
+    "yes": "כן",
+    "no": "לא",
+    "choosePicture": "בחר תמונה",
+    "chooseSound": "בחר צליל",
+    "chooseFile": "בחר קובץ",
     "close": "סגור",
-    "restore": "לשחזר",
-    "zoomIn": "לְהִתְמַקֵד",
-    "zoomOut": "זום אאוט",
+    "trash": "פח",
+    "trashEmpty": "הפח ריק.",
+    "restore": "שחזר",
+    "restoreAll": "שחזר הכול",
+    "showStack": "הצג את הרצף {stack}",
+    "emptyTrash": "רוקן את הפח",
+    "emptyTrashAsk": "למחוק את הבלוקים האלה לתמיד?",
+    "emptyTrashYes": "כן, רוקן אותו",
+    "emptyTrashNo": "לא, השאר אותם",
+    "deletedJustNow": "נמחק עכשיו",
+    "deletedWhen": "נמחק {when}",
+    "moreBlocks": "+{count} נוספים",
+    "deleteForever": "מחק לתמיד",
+    "deleteForeverAsk": "למחוק את זה לתמיד?",
+    "deleteForeverNo": "השאר את זה",
+    "showAll": "הצג את כל הבלוקים",
+    "zoomIn": "הגדל",
+    "zoomOut": "הקטן",
+    "select": "בחר בלוקים",
+    "blockMenu": "תפריט הבלוק",
+    "workspaceMenu": "תפריט סביבת העבודה",
     "help": "עזרה",
-    "duplicate": "לְשַׁכְפֵּל",
+    "example": {
+      "title": "דוגמה: גרור אותה החוצה, או הקש כדי להוסיף אותה",
+      "add": "הוסף את הדוגמה של {block}: {words}"
+    },
+    "duplicate": "שכפל",
+    "duplicateJustThis": "שכפל רק את הבלוק הזה",
+    "takeOutJustThis": "הוצא רק את הבלוק הזה",
     "copy": "העתק",
-    "delete": "מחיקה",
+    "delete": "מחק",
+    "addSlot": "הוסף {slot}",
+    "removeSlot": "הסר {slot}",
     "paste": "הדבק",
-    "undo": "לבטל"
+    "tidyUp": "סדר",
+    "needsPlugin": "הבלוק הזה צריך את התוסף {plugin}.",
+    "belongsInside": "זה עובד הכי טוב בתוך בלוק {block}.",
+    "warning": "אזהרה",
+    "blocksInTrashOne": "בלוק אחד",
+    "collapse": "כווץ",
+    "expand": "פתח",
+    "expandBadge": "פתח את {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "בעיה ב-{block}",
+    "showMe": "הראה לי",
+    "blocksInTrash": "בלוקים: {count}",
+    "steps": {
+      "add": "הוספת בלוק",
+      "move": "הזזת בלוקים",
+      "delete": "מחיקת בלוקים",
+      "restore": "שחזור בלוקים",
+      "restoreAll": "שחזור כל הבלוקים",
+      "duplicate": "שכפול בלוקים",
+      "paste": "הדבקת בלוקים",
+      "tidy": "סידור",
+      "collapse": "כיווץ בלוקים",
+      "expand": "פתיחת בלוקים",
+      "setSlot": "שינוי ערך"
+    },
+    "errors": {
+      "pluginBug": "משהו השתבש בתוך הבלוק הזה.",
+      "tooDeep": "יותר מדי פעולות אחת בתוך השנייה.",
+      "tooManyThreads": "יותר מדי רצפים פועלים בבת אחת.",
+      "missingPlugin": "הבלוק הזה צריך תוסף שכבוי.",
+      "needsNumber": "כאן צריך מספר, אבל הגיע {value}.",
+      "needsText": "כאן צריך טקסט, אבל הגיע {value}.",
+      "needsYesNo": "כאן צריך כן או לא, אבל הגיע {value}.",
+      "runningBlock": "אי אפשר להסיר בלוק שפועל עכשיו.",
+      "tooManyEdits": "התוכנית הזאת עשתה יותר מדי שינויים בעצמה.",
+      "tooSmall": "{value} קטן מדי כאן.",
+      "tooBig": "{value} גדול מדי כאן.",
+      "needsWhole": "כאן צריך מספר שלם, אבל הגיע {value}.",
+      "notAllowed": "{value} הוא לא אחת האפשרויות כאן.",
+      "empty": "זה לא יכול להיות ריק."
+    },
+    "myBlocks": {
+      "title": "הבלוקים שלי",
+      "saveTitle": "שמור בבלוקים שלי",
+      "nameLabel": "שם",
+      "save": "שמור",
+      "cancel": "ביטול",
+      "needs": "צריך את התוסף {plugin}"
+    }
+  },
+  "plugins": {
+    "search": "חפש תוסף",
+    "noMatches": "אין תוספים שמתאימים לחיפוש.",
+    "reset": "חזור לערכה",
+    "turnAllOn": "הפעל הכול",
+    "turnAllOff": "כבה הכול",
+    "tagNeeds": "צריך את {names}",
+    "tagNeededBy": "{names} צריכים אותו",
+    "askTurnOn": "{plugin} צריך גם את {names}. להפעיל גם אותם?",
+    "askTurnOff": "{names} צריכים את {plugin}. לכבות את כולם?",
+    "placeholders": "בלוקים מהתוספים האלה יוצגו כבלוקים אפורים שומרי מקום, עד שתפעיל אותם שוב.",
+    "turnOnTitle": "להפעיל תוספים?",
+    "turnOffTitle": "לכבות תוספים?",
+    "turnOff": "כבה",
+    "cancel": "ביטול",
+    "offer": "הפרויקט הזה משתמש ב-{names}. להפעיל עכשיו?",
+    "turnOn": "הפעל",
+    "notNow": "לא עכשיו",
+    "openSettings": "הגדרות {name}",
+    "groups": {
+      "blocks": "בלוקים",
+      "tools": "כלים",
+      "files": "קבצים",
+      "app": "האפליקציה",
+      "other": "אחר"
+    }
   }
 }

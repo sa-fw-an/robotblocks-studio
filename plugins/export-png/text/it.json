@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Esportazione PNG",
+  "description": "Salva un'immagine del palco come file PNG, proprio come il palco la mostra alla fine dell'esecuzione.",
+  "label": "Immagine del palco (PNG)",
+  "labelNow": "Immagine del palco com'è adesso (PNG)"
+}

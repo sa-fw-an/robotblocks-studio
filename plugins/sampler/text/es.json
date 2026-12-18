@@ -22,6 +22,9 @@
   },
   "tool": {
     "title": "Muestreador",
+    "line": "Graba un sonido y tócalo como notas",
+    "sound": "Sonido",
+    "pitch": "Grabado en",
     "useIt": "Tócalo con poner instrumento {name}.",
     "noFile": "Aún no hay sonido.",
     "upload": "Subir un sonido",
@@ -42,7 +45,12 @@
     "flat": "♭",
     "sharp": "♯",
     "centsShown": "{cents}¢",
-    "resetCents": "Restablecer"
+    "resetCents": "Restablecer",
+    "listen": "Afinar con el micrófono",
+    "listening": "Escuchando… Canta o toca una nota.",
+    "liveHeard": "Suenas como {note}, a {cents} cents de {target}.",
+    "wave": "La forma de onda del sonido",
+    "made": "Bloque muestreador creado. Deshacer lo quita."
   },
   "edits": {
     "addSampler": "Añadir un bloque muestreador",

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Blok resmi",
+  "description": "Bloklarının resmini SVG ya da PNG dosyası olarak kaydeder.",
+  "svgLabel": "Blokların resmi (SVG)",
+  "pngLabel": "Blokların resmi (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Blokların resmini kaydet (SVG)"
+    }
+  }
+}

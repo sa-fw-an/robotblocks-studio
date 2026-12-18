@@ -51,3 +51,23 @@ test('a dictionary set in one stack is read in another, and each stack keeps its
 
   expect(printed).toEqual(['3', '{"do":1}', '0']);
 });
+
+test('an export reads and sends no heap at a web address, and carries on', async () => {
+  const base = await startTestBase(['logic', 'data']);
+  openProject(
+    base,
+    projectText([
+      [
+        block('data.push', { value: 1 }),
+        block('data.load-heap-from-web', { address: '/heap.json' }),
+        block('data.save-heap-to-web', { address: '/answer' }),
+        block('data.show-heap'),
+      ],
+    ]),
+  );
+
+  const render = await base.kernel.apiFor('data').engine.renderHeadless(base.program.read());
+
+  expect(render.endReason).toBe('finished');
+  expect(printedLines(render.messages)).toEqual(['[1]']);
+});

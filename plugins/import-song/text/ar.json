@@ -27,5 +27,8 @@
   "partNumber": "الجزء {number}",
   "steps": {
     "import": "استيراد ملف موسيقى"
-  }
+  },
+  "toolLine": "حوّل ملف MIDI أو ABC أو MusicXML إلى كتل",
+  "dropHere": "أفلت ملف موسيقى هنا",
+  "dropTypes": "{types}، أو اضغط لاختيار ملف"
 }

@@ -5,6 +5,7 @@ import type { PluginContents } from '@rbs/plugin-api';
 import type { CodeService, PutWay } from '../../code/services';
 import type { ImportedSong, ImportSongService, SongReader } from '../../import-song/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
+import type { PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 
@@ -20,6 +21,10 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
 function serverCheckSaying(check: FeatureCheck): PluginContents {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve(check),
+    watchFeature: (_feature, show) => {
+      show(check);
+      return () => undefined;
+    },
     whyOff: (reason) => `off because ${reason}`,
     // Like the real one, at the checked address: the test's stand-in fetch gives the answer.
     call: async (path, { body, waitMs }) => {
@@ -108,25 +113,52 @@ function codeKeeping(record: CodeRecord): PluginContents {
   };
 }
 
-/** Starts the ai plugin with stand-ins for its needs; the server check gives `check`, each song
- * Import Music is asked to add goes in `addedSongs`, and each program put goes in `codeRecord`. */
-export function startAi(
-  check: FeatureCheck = { isOn: true, address: SERVER },
-  base: BaseParts = makeBaseStandIns(),
-  addedSongs: ImportedSong[] = [],
-  codeRecord: CodeRecord = newCodeRecord(),
-) {
+/** A sound stand-in that keeps each tune preview it is asked to play, as its steps. */
+function soundKeeping(previews: PreviewStep[][]): PluginContents {
+  const service: Pick<SoundService, 'load' | 'playPreview'> = {
+    load: () => Promise.resolve({ failed: [] }),
+    playPreview: (steps) => {
+      previews.push([...steps]);
+      return () => undefined;
+    },
+  };
+  return {
+    start: (api) => {
+      api.services.provide('sound', service);
+    },
+  };
+}
+
+/** What the stand-ins do: the server check's answer, the base parts, and where they keep what the
+ * plugin asked of them. Each is optional. */
+type AiStandIns = {
+  check?: FeatureCheck;
+  base?: BaseParts;
+  // Each song Import Music is asked to add.
+  addedSongs?: ImportedSong[];
+  // Each program put in the project.
+  codeRecord?: CodeRecord;
+  // With it, a sound stand-in keeps each tune played.
+  previews?: PreviewStep[][];
+};
+
+/** Starts the ai plugin with stand-ins for its needs. */
+export function startAi(standIns: AiStandIns = {}) {
+  const { previews } = standIns;
+  // Sound is optional: only a test that plays a tune gives it.
+  const sound = previews === undefined ? [] : [standIn('sound', soundKeeping(previews))];
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
-      standIn('server-check', serverCheckSaying(check)),
-      standIn('import-song', importSongKeeping(addedSongs)),
+      standIn('server-check', serverCheckSaying(standIns.check ?? { isOn: true, address: SERVER })),
+      standIn('import-song', importSongKeeping(standIns.addedSongs ?? [])),
       standIn('import-abc', {}),
-      standIn('code', codeKeeping(codeRecord)),
+      standIn('code', codeKeeping(standIns.codeRecord ?? newCodeRecord())),
+      ...sound,
     ],
-    chosen: [info.name],
-    base,
+    chosen: previews === undefined ? [info.name] : [info.name, 'sound'],
+    base: standIns.base ?? makeBaseStandIns(),
     reportError: (error) => {
       throw error;
     },

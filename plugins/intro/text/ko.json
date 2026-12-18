@@ -1,0 +1,29 @@
+{
+  "title": "인트로",
+  "description": "앱을 처음 열 때 나오는 짧은 영상이에요. 블록이 맞춰지면 조용한 세상이 깨어나요.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "맞추고. 재생하고. 만들어요.",
+  "chapterLine": "1장 · 무언가 만들어 봐요",
+  "captions": {
+    "quiet": "옛날에 세상은 조용했어요.",
+    "firstBlock": "그때 누군가 첫 번째 블록을 맞췄어요.",
+    "townWakes": "블록마다 소리가 났고, 마을이 깨어났어요.",
+    "turtleDraws": "거북이가 깨어나 그림을 그리기 시작했어요.",
+    "yourTurn": "이제 네 차례예요."
+  },
+  "blocks": {
+    "start": "시작",
+    "noteC": "음표 C 연주",
+    "noteE": "음표 E 연주",
+    "drum": "북 치기",
+    "noteG": "음표 G 연주",
+    "penDown": "펜 그리기"
+  },
+  "soundOff": "소리 끔",
+  "soundOn": "소리 켬",
+  "continue": "계속"
+}

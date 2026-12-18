@@ -1,62 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "เริ่ม"
-    },
-    "types": {
-      "number": "ตัวเลข",
-      "text": "ถ้ดไป"
+  "pickers": {
+    "ok": "ตกลง",
+    "close": "ปิด",
+    "typeValue": "พิมพ์ค่า",
+    "quickPicks": "ตัวเลือกด่วน",
+    "choices": "ตัวเลือก",
+    "keys": "ปุ่มตัวเลข",
+    "deleteLast": "ลบตัวเลขตัวสุดท้าย",
+    "changeSign": "สลับบวกหรือลบ",
+    "point": "จุดทศนิยม",
+    "yes": "ใช่",
+    "no": "ไม่ใช่",
+    "names": "ชื่อ",
+    "newName": "ชื่อใหม่",
+    "files": "ไฟล์",
+    "noFiles": "โครงการนี้ยังไม่มีไฟล์",
+    "problems": {
+      "unreadable": "อ่านค่านั้นไม่ได้ จึงใช้ค่าเดิมที่ถูกต้องต่อไป",
+      "tooSmall": "เลือก {min} หรือมากกว่า",
+      "notMoreThan": "เลือกตัวเลขที่มากกว่า {more}",
+      "tooBig": "เลือก {max} หรือน้อยกว่า",
+      "notWhole": "เลือกจำนวนเต็ม",
+      "notAllowed": "เลือกหนึ่งอย่างจากนี้: {allowed}",
+      "empty": "ช่องนี้ว่างไม่ได้"
     }
   },
+  "access": {
+    "workspace": "บล็อก",
+    "emptyWorkspace": "บล็อก ว่างเปล่า",
+    "stack": "ชุดบล็อก {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "ว่าง",
+    "yes": "ใช่",
+    "no": "ไม่ใช่",
+    "placeholder": "{name} ใช้ไม่ได้",
+    "hiddenBlocks": "ซ่อนบล็อกอยู่ {count} บล็อก",
+    "insideBlock": "อยู่ใน {block}",
+    "insideMouth": "อยู่ใน {block}, {mouth}",
+    "inSlot": "อยู่ในช่อง {slot} ของ {block}",
+    "position": "บล็อกที่ {position} จาก {count}",
+    "shapes": {
+      "command": "คำสั่ง",
+      "holder": "ตัวครอบ",
+      "start": "เริ่ม",
+      "end": "ตัวจบ",
+      "value": "ค่า, {type}",
+      "yes-no": "ใช่หรือไม่ใช่"
+    },
+    "mouthsOne": "ช่องด้านใน 1 ช่อง",
+    "mouthsMany": "ช่องด้านใน {count} ช่อง",
+    "types": {
+      "number": "ตัวเลข",
+      "text": "ข้อความ",
+      "yes-no": "ใช่หรือไม่ใช่",
+      "anything": "อะไรก็ได้"
+    },
+    "spots": {
+      "next": "ต่อจาก {block}",
+      "aboveStack": "เหนือ {block}",
+      "newStack": "ชุดบล็อกใหม่ตรงนี้"
+    },
+    "onlyChoice": "{spot} มีที่เดียวให้เลือก",
+    "pickedUp": "กำลังย้าย {block} ใช้ปุ่มลูกศรเลือกที่วาง กด Enter เพื่อวาง กด Escape เพื่อยกเลิก",
+    "nowhereToMove": "{block} ย้ายไปที่ไหนไม่ได้",
+    "moved": "ย้าย {block} แล้ว",
+    "notMoved": "{block} อยู่ที่เดิม",
+    "moveCancelled": "ยกเลิกการย้ายแล้ว",
+    "pulledOut": "ดึง {slot} ออกมาแล้ว",
+    "cantPullOut": "ดึง {slot} ออกมาไม่ได้",
+    "deleted": "ลบ {block} แล้ว",
+    "cut": "ตัด {block} แล้ว",
+    "selectedOne": "เลือกอยู่ 1 บล็อก",
+    "selectedMany": "เลือกอยู่ {count} บล็อก",
+    "selectionCleared": "ยกเลิกการเลือกแล้ว",
+    "selectionDeleted": "ลบบล็อกที่เลือกแล้ว",
+    "selectionCut": "ตัดบล็อกที่เลือกแล้ว",
+    "selectionCopied": "คัดลอกบล็อกที่เลือกแล้ว",
+    "selectionDuplicated": "ทำซ้ำบล็อกที่เลือกแล้ว",
+    "failed": "มีปัญหาใน {block}: {problem}",
+    "undid": "เลิกทำแล้ว: {label}",
+    "collapsed": "ย่ออยู่",
+    "collapsedNow": "ย่อ {block} แล้ว",
+    "expandedNow": "ขยาย {block} แล้ว",
+    "cantCollapse": "{block} ย่อไม่ได้",
+    "redid": "ทำอีกครั้งแล้ว: {label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "ต่อ เล่น สร้าง",
+      "skipIntro": "ข้าม",
+      "anyKey": "กดปุ่มใดก็ได้เพื่อเริ่ม",
+      "pickerTitle": "วันนี้ใครจะสร้างอะไร?",
+      "pickerAbout": "เลือกสิ่งที่อยากสร้างก่อน บล็อกและเครื่องมือของสิ่งนั้นจะขึ้นมาก่อน",
+      "pickerHelp": "เปลี่ยนได้ทุกเมื่อในการตั้งค่า ใช้ปุ่มลูกศรเลือก แล้วกด Enter เพื่อเริ่ม",
+      "begin": "เริ่ม",
+      "skipPicker": "ข้าม",
+      "home": "หน้าแรก",
+      "homeTitle": "ยินดีต้อนรับกลับมา",
+      "closeHome": "ปิดหน้าแรก",
+      "lastProject": "โครงการล่าสุด",
+      "continue": "ทำต่อ",
+      "savedWhen": "บันทึกเมื่อ {when}",
+      "savedJustNow": "บันทึกเมื่อสักครู่",
+      "newProject": "โครงการใหม่",
+      "newProjectAbout": "เริ่มด้วยพื้นที่ทำงานว่าง ๆ",
+      "examples": "ตัวอย่าง",
+      "examplesAbout": "เปิดโครงการที่พร้อมเล่นแล้ว",
+      "myProjects": "โครงการของฉัน",
+      "noProjects": "โครงการที่คุณสร้างจะเก็บไว้ที่นี่ ในเบราว์เซอร์นี้"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "มีบางอย่างผิดพลาด ถ้ายังเกิดขึ้นอีก ให้โหลดหน้านี้ใหม่",
     "spaces": {
       "toolbar": "แถบเครื่องมือ",
+      "palettes": "หมวดบล็อก",
       "workspace": "พื้นที่ทำงาน",
+      "stage": "เวที",
+      "tools": "เครื่องมือ",
       "status": "สถานะ"
     },
-    "undo": "ยกเลิกคำสั่งเก่า",
+    "untitled": "โครงการไม่มีชื่อ",
+    "undo": "เลิกทำ",
+    "redo": "ทำอีกครั้ง",
+    "runControls": "ปุ่มควบคุมการเล่น",
     "play": "เล่น",
     "stop": "หยุด",
     "pause": "หยุดชั่วคราว",
+    "resume": "เล่นต่อ",
+    "step": "ทีละขั้น",
+    "normal": "ปกติ",
+    "slow": "ช้า",
+    "speedNow": "{slow} (ตอนนี้ {speed})",
+    "noStartHint": "เพิ่มบล็อกเริ่ม แล้วกดเล่น",
+    "runStatus": {
+      "running": "กำลังเล่น",
+      "paused": "หยุดชั่วคราว",
+      "stopped": "หยุดแล้ว"
+    },
+    "saveState": {
+      "saved": "บันทึกแล้ว",
+      "saving": "กำลังบันทึก…",
+      "failed": "ยังไม่ได้บันทึก"
+    },
+    "seed": "เมล็ดสุ่ม {seed}",
+    "pieceFailed": "ส่วนนี้หยุดทำงาน",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "การตั้งค่า",
+    "more": "เพิ่มเติม",
+    "notifications": {
+      "close": "ปิด",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "ช่วยเหลือ",
+      "blockHelp": "วิธีใช้บล็อก",
+      "shortcuts": "แป้นพิมพ์ลัด",
+      "about": "เกี่ยวกับ"
+    },
+    "blockHelp": {
+      "title": "วิธีใช้บล็อก",
+      "close": "ปิดวิธีใช้บล็อก",
+      "search": "ค้นหาบล็อก",
+      "noMatches": "ไม่มีบล็อกที่ตรงกับคำค้น"
+    },
+    "about": {
+      "title": "เกี่ยวกับ RobotBlocks Studio",
+      "close": "ปิดหน้าเกี่ยวกับ",
+      "name": "RobotBlocks Studio",
+      "version": "รุ่น {version}",
+      "licenceTitle": "สัญญาอนุญาต",
+      "licence": "RobotBlocks Studio เป็นซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU Affero General Public License รุ่น 3 หรือใหม่กว่า (AGPL-3.0-or-later)",
+      "licenceMeaning": "พูดง่าย ๆ คือ ใครก็ใช้ ศึกษา แบ่งปัน และแก้ไขได้ ใครที่แบ่งปันฉบับที่แก้ไขแล้ว หรือเปิดให้คนอื่นใช้ทางออนไลน์ ต้องแบ่งปันโค้ดด้วยสัญญาอนุญาตเดียวกัน",
+      "thanksTitle": "ขอบคุณ",
+      "builtOn": "สร้างต่อจากงานโอเพนซอร์สก่อนหน้า: โครงการตัวอย่าง เสียง ตาราง และโค้ดบางส่วนมาจากโครงการเสรีอื่น ๆ ไฟล์ NOTICE.md ที่มากับโค้ดบอกว่าใครเป็นคนสร้าง",
+      "translators": "ขอบคุณทุกคนที่แปลคำต่าง ๆ เป็นภาษาอื่น"
+    },
+    "settings": {
+      "title": "การตั้งค่า",
+      "close": "ปิดการตั้งค่า",
+      "search": "ค้นหาการตั้งค่า",
+      "noMatches": "ไม่มีการตั้งค่าที่ตรงกับคำค้น",
+      "sections": {
+        "general": "ทั่วไป",
+        "look": "หน้าตาและขนาด",
+        "plugins": "ปลั๊กอิน"
+      },
+      "reset": "คืนค่าเริ่มต้น",
+      "scope": {
+        "user": "ทุกโครงการ",
+        "project": "โครงการนี้"
+      },
+      "range": "ตั้งแต่ {min} ถึง {max}",
+      "steps": {
+        "change": "เปลี่ยนการตั้งค่า",
+        "reset": "คืนค่าการตั้งค่า"
+      },
+      "theme": {
+        "label": "ธีม",
+        "help": "สว่าง มืด คอนทราสต์สูง หรือตามอุปกรณ์นี้ เปลี่ยนทันที",
+        "light": "สว่าง",
+        "dark": "มืด",
+        "high-contrast": "คอนทราสต์สูง",
+        "system": "ตามระบบ"
+      },
+      "language": {
+        "label": "ภาษา",
+        "help": "คำบนบล็อกและในหน้าต่าง"
+      },
+      "textSize": {
+        "label": "ขนาดตัวอักษร",
+        "help": "ขนาดของคำในหน้าต่าง",
+        "small": "เล็ก",
+        "normal": "ปกติ",
+        "large": "ใหญ่",
+        "extra-large": "ใหญ่พิเศษ"
+      },
+      "blockStyle": {
+        "label": "แบบบล็อก",
+        "help": "สีนุ่มดูสบายตา สีคลาสสิกดูสดใส",
+        "soft": "นุ่ม",
+        "classic": "คลาสสิก"
+      },
+      "blockSize": {
+        "label": "ขนาดบล็อก",
+        "help": "บล็อกใหญ่ขึ้นแตะได้ง่ายขึ้น",
+        "normal": "ปกติ",
+        "large": "ใหญ่",
+        "extra-large": "ใหญ่พิเศษ"
+      },
+      "slowSpeed": {
+        "label": "ความเร็วแบบช้า",
+        "help": "จำนวนวินาทีที่รอระหว่างบล็อกเมื่อเปิดแบบช้า"
+      },
+      "pluginsIntro": "ปลั๊กอินเพิ่มบล็อกและเครื่องมือ เปิดตัวที่พรีเซ็ตของคุณไม่ได้ใส่ไว้",
+      "whatYouMake": {
+        "label": "สิ่งที่คุณสร้าง",
+        "help": "บล็อกและเครื่องมือไหนขึ้นมาก่อน ถ้าเปลี่ยน ปลั๊กอินด้านล่างก็จะเปลี่ยนด้วย"
+      },
+      "server": {
+        "label": "ที่อยู่เซิร์ฟเวอร์",
+        "help": "เซิร์ฟเวอร์ในคอมพิวเตอร์ของคุณเพิ่มถามและแพลนเน็ตได้ ปล่อยว่างไว้เพื่อทำงานด้วยตัวเอง",
+        "example": "http://localhost:8787",
+        "off": "กำลังทำงานด้วยตัวเอง",
+        "connecting": "กำลังเชื่อมต่อ…",
+        "lost": "การเชื่อมต่อหลุด กำลังลองใหม่ ตรวจดูว่าเซิร์ฟเวอร์เปิดอยู่",
+        "connected": "เชื่อมต่อแล้ว: เซิร์ฟเวอร์นี้มี {features}",
+        "offersNothing": "เชื่อมต่อแล้ว แต่เซิร์ฟเวอร์นี้ยังไม่มีอะไรให้ใช้",
+        "badAddress": "นั่นไม่ใช่ที่อยู่เว็บ ที่อยู่เว็บขึ้นต้นด้วย http:// หรือ https://",
+        "turnOn": "เปิด {plugins}",
+        "allOn": "ทุกอย่างที่เซิร์ฟเวอร์มีให้เปิดอยู่แล้ว"
+      },
+      "install": "ติดตั้งแอป",
+      "installHelp": "ติดตั้ง RobotBlocks Studio ไว้ในเครื่องนี้ เพื่อเปิดได้เหมือนแอป แม้ไม่มีอินเทอร์เน็ต"
+    },
     "project": {
-      "newProject": "โครงการใหม่",
-      "myProjects": "โครงการของฉัน…",
-      "shortcuts": "แป้นพิมพ์ลัด"
+      "close": "ปิดโครงการของฉัน"
+    },
+    "projectMenu": {
+      "label": "โครงการ",
+      "button": "{title}, เมนูโครงการ",
+      "close": "ปิดเมนูโครงการ",
+      "save": "บันทึก",
+      "saveHelp": "เก็บเป็นไฟล์ในเครื่องนี้",
+      "saveCopy": "บันทึกสำเนา",
+      "saveCopyHelp": "ไฟล์ใหม่ที่มีบล็อกเหมือนกัน",
+      "open": "เปิด…",
+      "openHelp": "โครงการจากโครงการของฉันหรือจากไฟล์",
+      "newProject": "ใหม่",
+      "newProjectHelp": "เริ่มด้วยพื้นที่ทำงานว่าง ๆ",
+      "examples": "ตัวอย่าง…",
+      "examplesHelp": "โครงการสำเร็จรูปให้เล่นและแก้ไข",
+      "export": "ส่งออก…",
+      "exportHelp": "สร้างภาพ เสียง หรือไฟล์เพื่อแบ่งปัน",
+      "fileOf": "ไฟล์ .{extension}"
+    },
+    "examples": {
+      "title": "ตัวอย่าง",
+      "close": "ปิดตัวอย่าง",
+      "intro": "เลือกตัวอย่างเพื่อเปิดสำเนาเป็นโครงการใหม่",
+      "missingBlocks": "บล็อกบางตัวของตัวอย่างนี้ยังไม่มีในแอป",
+      "openFailed": "เปิดตัวอย่างนี้ไม่ได้ ตรวจดูว่าออนไลน์อยู่ แล้วลองอีกครั้ง",
+      "search": "ค้นหาตัวอย่าง",
+      "noMatches": "ไม่มีตัวอย่างที่ตรงกับคำค้น"
     },
     "shortcuts": {
       "title": "แป้นพิมพ์ลัด",
+      "close": "ปิดแป้นพิมพ์ลัด",
+      "keys": "ปุ่ม",
+      "action": "ทำอะไร",
+      "groups": {
+        "app": "ทุกที่",
+        "editor": "บล็อก",
+        "moving": "ย้ายบล็อก",
+        "plugins": "จากปลั๊กอิน"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "เล่นหรือหยุด ขณะที่โปรแกรมที่อ่านปุ่มกำลังเล่น ปุ่ม Space จะส่งไปให้โปรแกรม ให้หยุดด้วย Escape"
+        },
         "play": {
+          "keys": "Ctrl/Cmd+Enter",
           "action": "เล่น"
         },
+        "escape": {
+          "keys": "Escape",
+          "action": "ปิดสิ่งที่เปิดอยู่ หรือหยุด"
+        },
         "undo": {
-          "action": "ยกเลิกคำสั่งเก่า"
+          "keys": "Ctrl/Cmd+Z",
+          "action": "เลิกทำ"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "ทำอีกครั้ง"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "บันทึกเป็นไฟล์"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "เปิดไฟล์"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "ไปส่วนถัดไปหรือส่วนก่อนหน้าของหน้าต่าง"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "ซ่อนหรือแสดงแผงด้านข้าง"
+        },
+        "help": {
+          "keys": "?",
+          "action": "วิธีใช้ของบล็อกที่เลือกอยู่"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "บล็อกถัดไปหรือบล็อกก่อนหน้า"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "เข้าไปในบล็อก"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "ออกไปที่บล็อกที่ครอบบล็อกนี้อยู่"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "บล็อกแรกหรือบล็อกสุดท้ายของชุดบล็อก"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "ชุดบล็อกถัดไปหรือก่อนหน้า"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "เปิดตัวเลือกของช่อง หรือหยิบบล็อกขึ้นมา"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "หยิบเฉพาะบล็อกนี้ ไม่เอาบล็อกที่อยู่ข้างล่าง"
+        },
+        "run": {
+          "keys": "R",
+          "action": "เล่นชุดบล็อกนี้"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "ลบบล็อก"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "ย่อหรือขยายบล็อก"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "ดึงค่าในช่องออกมาเป็นบล็อก"
+        },
+        "menu": {
+          "keys": "Shift+F10, ปุ่มเมนู",
+          "action": "เมนูบล็อก"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "ไปที่หมวดบล็อก"
+        },
+        "search": {
+          "keys": "/",
+          "action": "ค้นหาในหมวดบล็อก"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "ในช่องค้นหา: เพิ่มผลลัพธ์อันแรก"
+        },
+        "pan": {
+          "keys": "Alt+ปุ่มลูกศร",
+          "action": "เลื่อนมุมมอง"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "คัดลอก ตัด วาง ทำซ้ำ"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "ซูมเข้า ซูมออก กลับไปที่ 100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "แสดงบล็อกทั้งหมด"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "เล่น"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "หยุด"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "ให้เวทีเต็มจอ หรือกลับไปอยู่ในหน้าต่างของมัน"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "เลื่อนมุมมองขึ้นหรือลง"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "เมื่อไม่ได้เลือกบล็อก: ไปที่ด้านล่างสุดของพื้นที่ทำงาน"
+        },
+        "moveStack": {
+          "keys": "Shift+ปุ่มลูกศร",
+          "action": "ย้ายชุดบล็อกที่เลือก หรือชุดของบล็อกที่เลือกอยู่"
         },
         "chooseSpot": {
-          "keys": "ปุ่มลูกศร"
+          "keys": "ปุ่มลูกศร",
+          "action": "เลือกที่ที่จะวางบล็อก"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "วางตรงนั้น"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "วางกลับที่เดิม"
         }
       }
     },
+    "openReport": {
+      "label": "สิ่งที่เราเปลี่ยนตอนเปิด",
+      "close": "ตกลง ปิด",
+      "fixedOne": "เราแก้ปัญหาในโครงการนี้ 1 อย่าง",
+      "fixedMany": "เราแก้ปัญหาในโครงการนี้ {count} อย่าง",
+      "needsPluginOne": "มี 1 บล็อกที่ต้องใช้ปลั๊กอิน {plugin}",
+      "needsPluginMany": "มี {count} บล็อกที่ต้องใช้ปลั๊กอิน {plugin}",
+      "notInAppOne": "มี 1 บล็อกที่ไม่มีในแอปนี้ จึงแสดงเป็นบล็อกสีเทา และชุดบล็อกจะหยุดเมื่อมาถึงบล็อกนั้น",
+      "notInAppMany": "มี {count} บล็อกที่ไม่มีในแอปนี้ จึงแสดงเป็นบล็อกสีเทา และชุดบล็อกจะหยุดเมื่อมาถึงบล็อกเหล่านั้น",
+      "unknownOne": "มี 1 บล็อกที่ใหม่กว่า RobotBlocks Studio รุ่นนี้ จึงใช้ไม่ได้",
+      "unknownMany": "มี {count} บล็อกที่ใหม่กว่า RobotBlocks Studio รุ่นนี้ จึงใช้ไม่ได้",
+      "newerPlugin": "โครงการนี้ใช้ปลั๊กอิน {plugin} รุ่นใหม่กว่า บล็อกบางตัวจึงยังใช้ไม่ได้",
+      "upgradeFailed": "เราอัปเดตบล็อก {plugin} ไม่ได้ ตอนนี้จึงยังใช้บล็อกเหล่านั้นไม่ได้",
+      "missingAsset": "ไฟล์ {name} หายไป",
+      "tooManyBlocks": "ไม่ได้เพิ่มอะไรเลย: โครงการหนึ่งมีบล็อกได้มากที่สุด 50,000 บล็อก"
+    },
+    "stageMoveHelp": "ปุ่มลูกศรย้ายเวที กด Shift กับปุ่มลูกศรเพื่อเปลี่ยนขนาด",
+    "tools": {
+      "maximize": "ขยายเต็ม",
+      "restore": "คืนขนาดเดิม",
+      "dock": "ติดไว้ข้างแผงด้านข้าง",
+      "undock": "ลอยอยู่เหนือหน้าต่าง",
+      "close": "ปิด",
+      "docked": "เครื่องมือที่ติดไว้",
+      "moveHelp": "กด Alt กับปุ่มลูกศรเพื่อย้ายหน้าต่างนี้ กด Alt, Shift กับปุ่มลูกศรเพื่อเปลี่ยนขนาด",
+      "stopped": "เครื่องมือนี้หยุดทำงาน",
+      "reopen": "เปิดอีกครั้ง",
+      "closeQuestion": "ปิด {tool} โดยไม่สร้างบล็อกไหม?",
+      "closeYes": "ปิด",
+      "closeNo": "เปิดไว้",
+      "minimize": "ย่อเก็บ",
+      "backToWindow": "กลับไปที่หน้าต่าง",
+      "minimizeStage": "ย่อเก็บเวที",
+      "maximizeStage": "ขยายเวทีเต็ม"
+    },
+    "export": {
+      "working": "กำลังสร้าง {name}…",
+      "done": "{name} พร้อมแล้ว",
+      "failed": "สร้าง {name} ไม่ได้"
+    },
+    "toolsList": {
+      "search": "ค้นหาเครื่องมือ",
+      "noMatches": "ไม่มีเครื่องมือที่ตรงกับคำค้น",
+      "moreTools": "เครื่องมืออื่น ๆ",
+      "noTools": "ยังไม่ได้เปิดเครื่องมือใดเลย",
+      "turnOn": "เปิดเครื่องมือ"
+    },
+    "presets": {
+      "saveTitle": "บันทึกเป็นพรีเซ็ต",
+      "openTitle": "เปิดพรีเซ็ต",
+      "close": "ปิด",
+      "saveIntro": "บันทึกปลั๊กอินที่เปิดอยู่ตอนนี้และการตั้งค่าของคุณเป็นไฟล์พรีเซ็ต เพื่อแบ่งปันให้เพื่อนในชั้นเรียน ธีมและภาษายังเป็นของแต่ละคนเหมือนเดิม",
+      "nameLabel": "ชื่อพรีเซ็ต",
+      "save": "บันทึกพรีเซ็ต",
+      "untitled": "พรีเซ็ตของฉัน",
+      "saved": "บันทึก {name} แล้ว แบ่งปันไฟล์ให้เพื่อนในชั้นเรียนได้เลย",
+      "fileLabel": "เลือกไฟล์พรีเซ็ต…",
+      "notPreset": "นี่ไม่ใช่ไฟล์พรีเซ็ต",
+      "switchTitle": "เปลี่ยนพรีเซ็ตไหม?",
+      "switchQuestion": "เปลี่ยนเป็น {name} ไหม? โครงการของคุณยังเปิดอยู่",
+      "switchYes": "เปลี่ยน",
+      "switchNo": "ยกเลิก",
+      "saveButton": "บันทึกเป็นพรีเซ็ต…",
+      "openButton": "เปิดพรีเซ็ต…"
+    },
+    "tray": {
+      "label": "หน้าต่างที่ย่อเก็บไว้",
+      "bringBack": "เรียก {name} กลับมา"
+    },
     "languageName": "ไทย",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "ความกว้างแถบหมวดบล็อก",
+    "rail": {
+      "label": "หมวดบล็อกและเครื่องมือ",
+      "panel": "แผงด้านข้าง",
+      "blocks": "บล็อก",
+      "tools": "เครื่องมือ",
+      "add": "เพิ่ม",
+      "addTitle": "เพิ่มปลั๊กอิน",
+      "showPanel": "แสดงแผงด้านข้าง",
+      "hidePanel": "ซ่อนแผงด้านข้าง",
+      "nothingToAdd": "ปลั๊กอินทุกตัวอยู่ในชุดของคุณแล้ว"
+    },
+    "phone": {
+      "bar": "มุมมอง",
+      "views": "พื้นที่หลัก",
+      "palettes": "หมวดบล็อก",
+      "blocks": "บล็อก",
+      "stage": "เวที",
+      "tools": "เครื่องมือ"
+    },
+    "pseudoReversedName": "อังกฤษ กลับคำ (ทดสอบ)",
+    "pseudoRightToLeftName": "อังกฤษ ขวาไปซ้าย (ทดสอบ)",
+    "skipToBlocks": "ข้ามไปที่บล็อก",
+    "skipToStage": "ข้ามไปที่เวที",
+    "skipToRunControls": "ข้ามไปที่ปุ่มควบคุมการเล่น",
+    "spaceWithOneBlock": "{space}, 1 บล็อก",
+    "spaceWithBlocks": "{space}, {count} บล็อก"
   },
   "storage": {
     "myProjects": "โครงการของฉัน",
     "newProject": "โครงการใหม่",
+    "openFile": "เปิดไฟล์…",
+    "open": "เปิด",
+    "rename": "เปลี่ยนชื่อ",
     "delete": "ลบ",
     "save": "บันทึก",
-    "cancel": "ยกเลิก"
+    "cancel": "ยกเลิก",
+    "untitled": "ไม่มีชื่อ",
+    "projectName": "ชื่อโครงการ",
+    "noProjects": "ยังไม่มีโครงการ สร้างโครงการใหม่เพื่อเริ่มเลย",
+    "deleteQuestion": "ลบโครงการนี้ไหม? ลบแล้วเอากลับคืนไม่ได้",
+    "exportAll": "ส่งออกทั้งหมด",
+    "importBackup": "นำเข้าข้อมูลสำรอง…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "ดาวน์โหลดรุ่นเก่า",
+    "sameProject": "โครงการนี้มีอยู่ในโครงการของฉันแล้ว:",
+    "replace": "แทนที่",
+    "keepBoth": "เก็บไว้ทั้งสองอัน",
+    "fileType": "โครงการ RobotBlocks",
+    "openableFiles": "ไฟล์ที่ RobotBlocks เปิดได้",
+    "openFailed": "เปิดไฟล์ไม่ได้",
+    "saveFailed": "บันทึกไฟล์ไม่ได้",
+    "saveFailedWords": "โครงการของคุณยังอยู่ที่นี่ ลองอีกครั้ง หรือบันทึกไว้ที่อื่น",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "แทนที่หรือรวมกัน?",
+      "words": "แทนที่ คือเปิด {title} แทนโครงการนี้ รวมกัน คือเพิ่มบล็อกของมันเข้ามาในโครงการนี้ และการตั้งค่าของโครงการนี้ยังเหมือนเดิม",
+      "replace": "แทนที่",
+      "merge": "รวมกัน",
+      "mergeStep": "รวมโครงการ"
+    },
+    "saved": "บันทึกแล้ว",
+    "saving": "กำลังบันทึก…",
+    "full": "เราบันทึกไม่ได้ เพราะพื้นที่ในเบราว์เซอร์ของคุณเต็มแล้ว ดาวน์โหลดโครงการของคุณเก็บไว้ตอนนี้เลย",
+    "download": "ดาวน์โหลด",
+    "openInAnotherTab": "โครงการนี้เปิดอยู่ในแท็บอื่น",
+    "updateTitle": "อัปเดตพร้อมแล้ว",
+    "updateReady": "รุ่นใหม่พร้อมแล้ว โหลดใหม่เมื่อทำเสร็จไหม?",
+    "updateNeeded": "ไฟล์ที่รุ่นนี้ต้องใช้หายไป โหลดใหม่เพื่อรับรุ่นใหม่",
+    "reload": "โหลดใหม่",
+    "later": "ไว้ทีหลัง",
+    "fileProblems": {
+      "notAProject": "นี่ไม่ใช่โครงการ RobotBlocks",
+      "damaged": "ไฟล์โครงการนี้เสียหาย",
+      "newerFormat": "โครงการนี้สร้างด้วย RobotBlocks Studio รุ่นที่ใหม่กว่า โหลดใหม่เพื่ออัปเดต",
+      "badPath": "ไฟล์นี้มีบางส่วนอยู่ในที่แปลก ๆ เราจึงไม่เปิด",
+      "tooManyFiles": "ไฟล์นี้มีส่วนย่อยมากเกินไป (เกิน 1,000 ส่วน)",
+      "projectTooBig": "โครงการนี้ใหญ่เกินกว่าจะเปิดได้ (เกิน 20 MB)",
+      "assetTooBig": "เสียงหรือภาพในไฟล์นี้ใหญ่เกินไป (เกิน 20 MB)",
+      "assetsTooBig": "เสียงและภาพในไฟล์นี้รวมกันใหญ่เกินไป (เกิน 100 MB)",
+      "backupTooBig": "ข้อมูลสำรองนี้ใหญ่เกินกว่าจะเปิดได้ (เกิน 500 MB หรือมีโครงการหนึ่งเกิน 120 MB)",
+      "tooManyBlocks": "ไม่ได้เพิ่มอะไรเลย: โครงการหนึ่งมีบล็อกได้มากที่สุด 50,000 บล็อก"
+    }
   },
   "editor": {
+    "palettes": "หมวดบล็อก",
+    "search": "ค้นหาบล็อก",
+    "clearSearch": "ล้างการค้นหา",
+    "searchResults": "ผลการค้นหา",
+    "expandAll": "ขยายทั้งหมด",
+    "collapseAll": "ย่อทั้งหมด",
+    "openAllPalettes": "เปิดหมวดบล็อกทั้งหมด",
+    "closeAllPalettes": "ปิดหมวดบล็อกทั้งหมด",
+    "noResults": "ไม่มีบล็อกที่ตรงกัน",
+    "yes": "ใช่",
+    "no": "ไม่ใช่",
+    "choosePicture": "เลือกภาพ",
+    "chooseSound": "เลือกเสียง",
+    "chooseFile": "เลือกไฟล์",
     "close": "ปิด",
+    "trash": "ถังขยะ",
+    "trashEmpty": "ถังขยะว่างอยู่",
     "restore": "คืนค่า",
+    "restoreAll": "คืนทั้งหมด",
+    "showStack": "แสดงชุดบล็อก {stack}",
+    "emptyTrash": "เทถังขยะ",
+    "emptyTrashAsk": "ลบบล็อกเหล่านี้ถาวรไหม?",
+    "emptyTrashYes": "ใช่ เทเลย",
+    "emptyTrashNo": "ไม่ เก็บไว้",
+    "deletedJustNow": "ลบเมื่อสักครู่",
+    "deletedWhen": "ลบเมื่อ {when}",
+    "moreBlocks": "+อีก {count}",
+    "deleteForever": "ลบถาวร",
+    "deleteForeverAsk": "ลบอันนี้ถาวรไหม?",
+    "deleteForeverNo": "เก็บไว้",
+    "showAll": "แสดงบล็อกทั้งหมด",
     "zoomIn": "ซูมเข้า",
     "zoomOut": "ซูมออก",
+    "select": "เลือกบล็อก",
+    "blockMenu": "เมนูบล็อก",
+    "workspaceMenu": "เมนูพื้นที่ทำงาน",
     "help": "ช่วยเหลือ",
+    "example": {
+      "title": "ตัวอย่าง: ลากออกไป หรือแตะเพื่อเพิ่ม",
+      "add": "เพิ่มตัวอย่างของ {block}: {words}"
+    },
     "duplicate": "ทำซ้ำ",
+    "duplicateJustThis": "ทำซ้ำเฉพาะบล็อกนี้",
+    "takeOutJustThis": "เอาออกเฉพาะบล็อกนี้",
     "copy": "คัดลอก",
     "delete": "ลบ",
+    "addSlot": "เพิ่ม {slot}",
+    "removeSlot": "เอา {slot} ออก",
     "paste": "วาง",
-    "undo": "ยกเลิกคำสั่งเก่า"
+    "tidyUp": "จัดให้เรียบร้อย",
+    "needsPlugin": "บล็อกนี้ต้องใช้ปลั๊กอิน {plugin}",
+    "belongsInside": "บล็อกนี้ใช้ได้ดีที่สุดเมื่ออยู่ในบล็อก {block}",
+    "warning": "คำเตือน",
+    "blocksInTrashOne": "1 บล็อก",
+    "collapse": "ย่อ",
+    "expand": "ขยาย",
+    "expandBadge": "ขยาย {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "มีปัญหาใน {block}",
+    "showMe": "พาไปดู",
+    "blocksInTrash": "{count} บล็อก",
+    "steps": {
+      "add": "เพิ่มบล็อก",
+      "move": "ย้ายบล็อก",
+      "delete": "ลบบล็อก",
+      "restore": "คืนบล็อก",
+      "restoreAll": "คืนบล็อกทั้งหมด",
+      "duplicate": "ทำซ้ำบล็อก",
+      "paste": "วางบล็อก",
+      "tidy": "จัดให้เรียบร้อย",
+      "collapse": "ย่อบล็อก",
+      "expand": "ขยายบล็อก",
+      "setSlot": "เปลี่ยนค่า"
+    },
+    "errors": {
+      "pluginBug": "มีบางอย่างผิดพลาดในบล็อกนี้",
+      "tooDeep": "มีการกระทำซ้อนกันมากเกินไป",
+      "tooManyThreads": "มีชุดบล็อกเล่นพร้อมกันมากเกินไป",
+      "missingPlugin": "บล็อกนี้ต้องใช้ปลั๊กอินที่ปิดอยู่",
+      "needsNumber": "ตรงนี้ต้องเป็นตัวเลข แต่ได้ {value}",
+      "needsText": "ตรงนี้ต้องเป็นข้อความ แต่ได้ {value}",
+      "needsYesNo": "ตรงนี้ต้องเป็นใช่หรือไม่ใช่ แต่ได้ {value}",
+      "runningBlock": "เอาบล็อกที่กำลังทำงานออกไม่ได้",
+      "tooManyEdits": "โปรแกรมนี้เปลี่ยนตัวเองมากเกินไป",
+      "tooSmall": "{value} เล็กเกินไปสำหรับตรงนี้",
+      "tooBig": "{value} ใหญ่เกินไปสำหรับตรงนี้",
+      "needsWhole": "ตรงนี้ต้องเป็นจำนวนเต็ม แต่ได้ {value}",
+      "notAllowed": "{value} ไม่ใช่หนึ่งในตัวเลือกตรงนี้",
+      "empty": "ช่องนี้ว่างไม่ได้"
+    },
+    "myBlocks": {
+      "title": "บล็อกของฉัน",
+      "saveTitle": "บันทึกไว้ในบล็อกของฉัน",
+      "nameLabel": "ชื่อ",
+      "save": "บันทึก",
+      "cancel": "ยกเลิก",
+      "needs": "ต้องใช้ปลั๊กอิน {plugin}"
+    }
+  },
+  "plugins": {
+    "search": "ค้นหาปลั๊กอิน",
+    "noMatches": "ไม่มีปลั๊กอินที่ตรงกับคำค้น",
+    "reset": "กลับไปเป็นแบบพรีเซ็ต",
+    "turnAllOn": "เปิดทั้งหมด",
+    "turnAllOff": "ปิดทั้งหมด",
+    "tagNeeds": "ต้องใช้ {names}",
+    "tagNeededBy": "{names} ต้องใช้",
+    "askTurnOn": "{plugin} ต้องใช้ {names} ด้วย เปิดด้วยเลยไหม?",
+    "askTurnOff": "{names} ต้องใช้ {plugin} ปิดทั้งหมดเลยไหม?",
+    "placeholders": "บล็อกจากปลั๊กอินเหล่านี้จะแสดงเป็นบล็อกแทนที่สีเทา จนกว่าคุณจะเปิดกลับมา",
+    "turnOnTitle": "เปิดปลั๊กอินไหม?",
+    "turnOffTitle": "ปิดปลั๊กอินไหม?",
+    "turnOff": "ปิด",
+    "cancel": "ยกเลิก",
+    "offer": "โครงการนี้ใช้ {names} เปิดตอนนี้เลยไหม?",
+    "turnOn": "เปิด",
+    "notNow": "ไม่ใช่ตอนนี้",
+    "openSettings": "การตั้งค่า {name}",
+    "groups": {
+      "blocks": "บล็อก",
+      "tools": "เครื่องมือ",
+      "files": "ไฟล์",
+      "app": "แอป",
+      "other": "อื่น ๆ"
+    }
   }
 }

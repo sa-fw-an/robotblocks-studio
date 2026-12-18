@@ -41,15 +41,37 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **`ctx`** | The object a block's `run` gets. | context |
 | **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
+| **plugin group** | A heading Settings › Plugins lists plugins under: Blocks, Tools, Files, The app, or Other. A plugin names its own in `plugin.ts`. | category |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
 | **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |
 | **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
+
+## Window
+
+| Word | Means | Don't say |
+|---|---|---|
+| **rail** | The thin column at the window's edge: a button for each palette, grouped by plugin, then Tools and Add. A button opens its part in the side panel. | sidebar, nav |
+| **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
+| **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |
+| **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
+| **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |
+| **Home** | The screen of tiles shown first, before a tool or the blocks fill the window. Plugins add tiles in the `home` space. | dashboard, landing |
+| **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a chapter break into the next screen. | splash, onboarding |
+| **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Plugins › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |
+| **project menu** | The menu that opens from the project's title in the toolbar: its name, then Save, Save a copy (only where the browser has file pickers), Open, New, Examples, the plugins' items like Save points, and Export. It is the one home of these; Settings holds only settings. | file menu |
+| **tool group** | A heading the tools list sorts tools under, like Make or Listen. A plugin lists them in `toolGroups`. | category, section |
+| **dropdown** | A button that shows the current choice and opens a list to pick another. Every one in the app is the plugin API's `Dropdown`. | select, combobox |
+| **tool recipe** | The one layout every tool window follows: an action bar with one main action, the work, and a status line. See [change-the-ui.md](change-the-ui.md#the-tool-recipe). | template, layout kit |
+| **lesson** | One guided step of the Lessons tool's quest: a story, starter blocks, a goal that Check my work checks, and badges. | practice level, exercise |
+| **badge** | A mark a learner earns in a lesson: the lesson's own when its goal is met, or a hidden discovery. Finishing an island's lessons earns its island badge. | achievement, trophy |
+| **Explorer Journal** | The Lessons tool's book: a page for each finished lesson with the learner's memories, and their own note pages. Kept in this browser, never in the project. | diary, notebook |
 
 ## Projects
 
 | Word | Means | Don't say |
 |---|---|---|
 | **project** | One piece of work: blocks, stacks, settings, files. | document, sketch |
+| **blank project** | A project with no title, no stacks and no files. New keeps a blank project open instead of making another, opening another project deletes it, and Home shows no Continue for it. | empty project |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
 | **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, commit (a **version** is Planet's) |
@@ -76,12 +98,32 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
 | **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
-| **Planet** | The server feature for sharing projects: publish, find, open and remix them. | gallery, community |
-| **owner key** | The secret Planet gives back when you publish. Only it can update or delete that project. | password, token |
-| **version** | One saved state of a project on Planet, numbered from 1, with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | commit, revision |
-| **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Start tracking** publishes it. | synced |
-| **Time travel** | Planet's list of a project's versions, newest first, to open one or go back to it. | history panel |
-| **remix** | A changed copy of someone's shared project, published as a new project that records where it came from. | fork |
+| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. Settings shows it: Connected, Connecting…, Lost connection, or Working on your own. | socket, link, subscription |
+| **ping** | The small message the server sends on the connection every 25 seconds, so the app knows it is still there. | heartbeat, keep-alive |
+| **Planet** | The server feature for sharing projects: each project is a repo with its history. Track, save moments, travel back, share, find, like and remix. | gallery, community |
+| **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
+| **owner key** | The secret Planet gives back when you track a project or remix one. Only it can save, share or hide that project. This browser keeps it. | password, token |
+| **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
+| **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Track my project** makes the repo, hidden until you share it. | synced |
+| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it back. | publish (the server's word) |
+| **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
+| **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
+| **branch** | A second line of versions in a project, started from its newest one. | |
+| **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
+| **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in AI Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
+
+Planet's server keeps git's words. The window uses these instead:
+
+| Server | Window |
+|---|---|
+| create | Track my project |
+| commit, edit | Save this moment |
+| commit history | Time travel |
+| publish, toggle visibility | Share on Planet, Hide from Planet |
+| fork | Remix |
+| fork with history | Remix with its history, Duplicate |
+| pull request | Offer my changes, changes offered to you |
+| branch | branch |

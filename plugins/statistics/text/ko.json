@@ -1,1 +1,55 @@
-{}
+{
+  "title": "통계",
+  "description": "프로젝트가 쓰는 블록을 보여 주는 차트와, 연주하고 그리는 것에 대한 숫자예요.",
+  "statistics": {
+    "label": "통계",
+    "help": "누르면 통계 도구가 열려요. 프로젝트가 쓰는 블록의 차트와, 연주하는 음표, 드럼, 거북이 움직임에 대한 숫자를 볼 수 있어요."
+  },
+  "refresh": "새로 고침",
+  "counted": "통계를 새로 고쳤어요.",
+  "uses": "프로젝트가 쓰는 것",
+  "usesCaption": "플러그인별 블록",
+  "plugin": "플러그인",
+  "blocks": "블록",
+  "noBlocks": "아직 블록이 없어요. 블록을 넣으면 여기서 개수를 셀 수 있어요.",
+  "played": "연주한 것",
+  "counting": "개수를 세려고 프로젝트를 소리 없이 재생하는 중…",
+  "notes": "연주한 음표:",
+  "noNotes": "연주한 음표 없음",
+  "lowest": "가장 낮은 음:",
+  "highest": "가장 높은 음:",
+  "noteNames": "쓴 음 이름:",
+  "listSeparator": ",",
+  "triplets": "셋잇단음표 안의 음표:",
+  "quintuplets": "5연음 안의 음표:",
+  "drumHits": "드럼 친 횟수:",
+  "noDrums": "드럼 친 횟수 없음",
+  "moved": "거북이가 움직인 거리:",
+  "drew": "거북이가 그린 거리:",
+  "steps": "{steps}걸음",
+  "noMoves": "거북이 움직임 없음",
+  "runLength": "실행 시간:",
+  "seconds": "{seconds}초",
+  "endedWithError": "어떤 블록에 오류가 있어서 프로젝트가 연주하는 것 중 일부가 여기서 빠졌을 수 있어요.",
+  "endedAtTimeLimit": "프로젝트가 {seconds}초보다 오래 연주돼서 앞부분만 셌어요.",
+  "endedAtBlockLimit": "프로젝트가 너무 많은 블록을 실행해서 끝나지 않으므로 앞부분만 셌어요.",
+  "toolLine": "프로젝트가 쓰고 연주하는 것",
+  "total": "프로젝트 안의 블록: {count}개",
+  "rubric": {
+    "title": "사용한 기술",
+    "caption": "영역별로 쓴 블록 종류 수",
+    "areas": {
+      "rhythm": "리듬",
+      "pitch": "음높이",
+      "tone": "음색",
+      "mouse": "생쥐",
+      "pen": "펜",
+      "number": "숫자",
+      "flow": "흐름",
+      "action": "행동",
+      "sensors": "센서",
+      "media": "미디어",
+      "mice": "생쥐들"
+    }
+  }
+}

@@ -1,48 +1,130 @@
 {
+  "title": "音色",
+  "description": "用合成器、包络和滤波器设计你自己的乐器，再用设置乐器演奏它。",
   "timbre": {
     "label": "音色",
     "slots": {
       "name": "名称"
-    }
+    },
+    "help": "点击打开音色工具。里面的积木会做出一个叫这个名称的乐器，给设置乐器用。"
   },
   "oscillator": {
+    "label": "振荡器",
     "slots": {
       "type": "类型",
-      "partials": "部分谐波"
+      "partials": "泛音"
+    },
+    "help": "在音色积木里：这个乐器是一个简单的合成器，用这种波形和它的前几个泛音。",
+    "options": {
+      "sine": "正弦波",
+      "square": "方波",
+      "triangle": "三角波",
+      "sawtooth": "锯齿波"
     }
   },
   "am-synth": {
     "label": "AM 合成器",
     "slots": {
-      "harmonicity": "谐波性"
-    }
+      "harmonicity": "谐波比"
+    },
+    "help": "在音色积木里：这个乐器是调幅合成器，用一个波形改变另一个波形的响度。"
   },
   "fm-synth": {
     "label": "FM 合成器",
     "slots": {
       "modulation": "调制指数"
-    }
+    },
+    "help": "在音色积木里：这个乐器是调频合成器，用一个波形改变另一个波形的音高。"
   },
   "duo-synth": {
-    "label": "duo synth",
+    "label": "双音合成器",
     "slots": {
       "rate": "颤音速率",
       "intensity": "颤音强度"
-    }
+    },
+    "help": "在音色积木里：这个乐器是两个声部一起发声，带有这个颤音。"
   },
   "envelope": {
+    "label": "包络",
     "slots": {
-      "attack": "起音时间",
-      "decay": "衰减时间",
-      "sustain": "持续时间",
-      "release": "释放时间"
-    }
+      "attack": "起音",
+      "decay": "衰减",
+      "sustain": "保持",
+      "release": "释放"
+    },
+    "help": "在音色积木里：每个音符怎样升起、落到持续的音量，再渐渐消失，从 0 到 100。"
   },
   "filter": {
+    "label": "滤波器",
     "slots": {
       "type": "类型",
       "rolloff": "衰减斜率",
       "frequency": "频率"
+    },
+    "help": "在音色积木里：每个音符都会经过这个滤波器，它会去掉一部分声音。",
+    "options": {
+      "highpass": "高通",
+      "lowpass": "低通",
+      "bandpass": "带通",
+      "highshelf": "高架",
+      "lowshelf": "低架",
+      "notch": "陷波",
+      "allpass": "全通",
+      "peaking": "峰值"
     }
+  },
+  "partial": {
+    "label": "泛音",
+    "slots": {
+      "weight": "强度"
+    },
+    "help": "在音色积木里：下一个泛音有多响，从 0 到 1。第一个泛音就是音符本身。"
+  },
+  "tool": {
+    "title": "音色",
+    "line": "塑造你自己的乐器声音",
+    "useIt": "用设置乐器 {name} 来演奏它。",
+    "play": "播放",
+    "synth": "合成器",
+    "kinds": {
+      "oscillator": "振荡器",
+      "am": "AM 合成器",
+      "fm": "FM 合成器",
+      "duo": "双声部合成器"
+    },
+    "envelope": "包络",
+    "effects": "效果",
+    "pickEffect": "选一个效果，把它加到音色里。",
+    "effectKinds": {
+      "tremolo": "震音",
+      "vibrato": "颤音",
+      "chorus": "合唱",
+      "phaser": "移相",
+      "distortion": "失真"
+    },
+    "effectSettings": {
+      "rate": "速率",
+      "depth": "深度",
+      "intensity": "强度",
+      "delay": "延迟（毫秒）",
+      "octaves": "八度",
+      "base": "基频",
+      "amount": "失真程度"
+    },
+    "filters": "滤波器",
+    "addFilter": "添加滤波器",
+    "partials": "泛音",
+    "addPartial": "添加泛音",
+    "remove": "移除",
+    "noTimbre": "这个项目还没有音色积木。",
+    "addTimbre": "添加音色积木",
+    "made": "已做好音色积木。撤销就能还原。"
+  },
+  "edits": {
+    "addTimbre": "添加音色积木",
+    "change": "修改音色",
+    "chooseSynth": "选择音色的合成器",
+    "add": "添加到音色",
+    "remove": "从音色移除"
   }
 }

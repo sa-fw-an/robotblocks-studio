@@ -1,1 +1,6 @@
-{}
+{
+  "title": "ABC faylları",
+  "description": "Musiqi idxalına ABC nota faylları (.abc) oxumağa imkan verir. Melodiya kitabının hər melodiyası ayrıca oxunur.",
+  "noTune": "Bu faylda ABC melodiyası yoxdur. Hər melodiya X:1 kimi sətirlə başlayır.",
+  "tooLong": "Bu musiqi həddən uzun çalınardı: onun təkrarları və ya D.C. və D.S. keçidləri həddən çox dövr edir. Fayl xarab ola bilər."
+}

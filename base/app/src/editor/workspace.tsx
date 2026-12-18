@@ -8,36 +8,33 @@ import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
 import { useAnnounceFailures } from './announce-failures';
 import { useAutoScroll } from './auto-scroll';
-import { listMisplacedBlocks } from './belongs-inside';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
-import { listMovingIds } from './moving-blocks';
-import { projectAfterMove } from './move-step';
-import type { MovingBlocks } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
-import { failureWords } from './run-feedback';
 import { findBox } from './find-box';
-import { useHiddenFailures } from './hidden-problem';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { ThumbnailsContext } from './thumbnails';
 import { findDrawnArea, StackView } from './stack-view';
-import type { Size, WorkspaceStatus } from './stack-view';
-import type { BlockBox, StackLayout } from './layout-types';
+import type { Size } from './stack-view';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
-import { BlockBubble, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
+import { BlockBubble, WorkspaceButtons } from './workspace-panels';
 import { OffScreenMarks } from './off-screen-marks';
 import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
 import { useAnnounceSelection } from './announce-selection';
-import { listSelectedBlocks } from './selection';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
-import type { GroupDrag } from './workspace-view';
 import { WorkspaceGrid } from './workspace-grid';
+import {
+  useDragParts,
+  useRunningByStack,
+  useShownProject,
+  useWorkspaceStatus,
+} from './world-status';
 import { useProject } from '../window/use-project';
 
 // Where keyboard move mode would drop the blocks now.
@@ -106,102 +103,6 @@ function useKeyboardPreview(editor: BlockEditor, project: Project): DropPreview 
   return point === undefined
     ? undefined
     : { spot: keyboardMove.spot, point, width: KEYBOARD_MARK_WIDTH };
-}
-
-// The parts of a drag the world draws. Each stays the same object while only the pointer moves,
-// so following the pointer redraws only the ghost.
-function useDragParts(editor: BlockEditor) {
-  return {
-    moving: useStore(editor.workspace, (state) => state.drag?.moving),
-    group: useStore(editor.workspace, (state) => state.drag?.group),
-    lifted: useStore(editor.workspace, (state) => state.drag?.lifted),
-    target: useStore(editor.workspace, (state) => state.drag?.target),
-  };
-}
-
-type DragParts = ReturnType<typeof useDragParts>;
-
-// While dragging, the world shows the project as the drop would leave it: the blocks below a spot
-// move down to make room, and a slot grows to fit. Away from any spot, it shows the blocks lifted out.
-function useShownProject(editor: BlockEditor, project: Project, drag: DragParts): Project {
-  const { moving, lifted, target } = drag;
-  return useMemo(() => {
-    if (moving === undefined || lifted === undefined) return project;
-    if (target === undefined) return lifted;
-    return projectAfterMove(project, editor.registry, moving, target.spot);
-  }, [editor, project, moving, lifted, target]);
-}
-
-function useWorkspaceStatus(
-  editor: BlockEditor,
-  project: Project,
-  drag: DragParts,
-): WorkspaceStatus {
-  const failed = useStore(editor.feedback.store, (state) => state.failures);
-  const failures = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.entries(failed).map(([block, failure]) => [
-          block,
-          failureWords(editor.findText, failure),
-        ]),
-      ),
-    [failed, editor],
-  );
-  const hiddenFailures = useHiddenFailures(editor, project, failed);
-  const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
-  // Only what the drag lifts, never its pointer, so a pointer move redraws no stack.
-  const moving = useMemo(
-    () => listDraggedIds(project, drag.moving, drag.group),
-    [project, drag.moving, drag.group],
-  );
-  const selection = useStore(editor.view, (state) => state.selection);
-  const selected = useMemo(() => listSelectedBlocks(project, selection), [project, selection]);
-  return useMemo(
-    () => ({
-      failures,
-      hiddenFailures,
-      misplaced,
-      moving,
-      selected,
-      warningWords: (box: BlockBox) =>
-        belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
-      expandWords: editor.findText('editor.expandBadge'),
-    }),
-    [failures, hiddenFailures, misplaced, moving, selected, editor, project],
-  );
-}
-
-// The blocks a drag moves, which show faded where they would drop, or where they were for several.
-function listDraggedIds(
-  project: Project,
-  moving: MovingBlocks | undefined,
-  group: GroupDrag | undefined,
-): ReadonlySet<BlockId> {
-  if (group !== undefined) return listSelectedBlocks(project, group.tops);
-  if (moving === undefined) return new Set<BlockId>();
-  return listMovingIds(project, moving);
-}
-
-// Which stack each glowing block is in, so a glow redraws only its own stack.
-function useRunningByStack(
-  editor: BlockEditor,
-  layouts: readonly StackLayout[],
-): ReadonlyMap<BlockId, ReadonlySet<BlockId>> {
-  const running = useStore(editor.feedback.store, (state) => state.running);
-  // A block a tool asked to show glows the same way.
-  const flashing = useStore(editor.view, (state) => state.flashing);
-  return useMemo(() => {
-    const byStack = new Map<BlockId, Set<BlockId>>();
-    const glowing =
-      flashing === undefined ? [...running.values()] : [...running.values(), flashing];
-    for (const block of glowing) {
-      const top = findBox(layouts, block)?.stack.top;
-      if (top === undefined) continue;
-      byStack.set(top, (byStack.get(top) ?? new Set()).add(block));
-    }
-    return byStack;
-  }, [running, flashing, layouts]);
 }
 
 // Stack spots show a bar where the blocks will go; slot spots get a thick outline instead.

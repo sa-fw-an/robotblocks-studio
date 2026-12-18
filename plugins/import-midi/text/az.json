@@ -1,1 +1,8 @@
-{}
+{
+  "title": "MIDI faylları",
+  "description": "Musiqi idxalına MIDI faylları (.mid və .midi) oxumağa imkan verir.",
+  "notMidi": "Bu fayl MIDI faylı deyil.",
+  "broken": "Bu MIDI faylı xarabdır və ya yarımçıqdır, ona görə oxuna bilməz.",
+  "smpteTime": "Bu MIDI faylı vaxtı zərblərlə yox, film kadrları ilə sayır, ona görə musiqi kimi oxuna bilməz.",
+  "severalSongs": "Bu MIDI faylında bir-birinin ardınca bir neçə mahnı var, onları idxal etmək olmur."
+}

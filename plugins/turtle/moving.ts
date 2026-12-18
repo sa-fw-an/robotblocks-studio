@@ -6,6 +6,7 @@ import type { LineLook } from './hollow-outline';
 import memory from './memory';
 import type { Turtle } from './memory';
 import { isInNote, keepNoteStep } from './note-steps';
+import { wrapAtEdgesSetting } from './settings';
 import { showTurtle } from './sprites';
 import { isSamePoint, linesAlong, travelPieces } from './travel';
 import type { TravelPiece } from './travel';
@@ -52,7 +53,8 @@ export function moveTurtle(
   const modes = ctx.memory(memory);
   const edges = ctx.service<StageService>('stage').edges();
   // Nothing wraps while a fill runs: a shape cut in pieces at the edges can't be filled.
-  const isWrapping = modes.isWrapping && modes.fillParts === null;
+  const isWrapping =
+    (modes.isWrapping ?? ctx.setting(wrapAtEdgesSetting)) && modes.fillParts === null;
   const pieces: TravelPiece[] = [];
   const travelModes = { isWrapping, isPenDown: turtle.isPenDown };
   for (const { dx, dy } of moves) {

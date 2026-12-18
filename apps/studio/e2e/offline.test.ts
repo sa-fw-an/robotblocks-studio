@@ -1,7 +1,11 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { isEveryLoadedFileKept, openApp, openExample, paletteBlock, workspace } from './app-page';
+import { closeHome, openApp } from './app-page';
+import { openExample } from './open-project-page';
+import { workspace } from './workspace-page';
+import { paletteBlock } from './palette-page';
+import { isEveryLoadedFileKept } from './offline-page';
 
 // The built piano recording's address, like assets/media/piano-1a2b3c.mp3, as the sound plugin asks for it.
 function pianoAddress(): string {
@@ -23,6 +27,7 @@ function decodeInPage(address: string): Promise<number> {
 async function reloadUnderServiceWorker(page: Page): Promise<void> {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
+  await closeHome(page);
   await expect
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
     .toBe(true);
@@ -50,6 +55,7 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
 
   await context.setOffline(true);
   await page.reload();
+  await closeHome(page);
 
   await expect(workspace(page)).toBeVisible();
   await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
@@ -95,5 +101,6 @@ test('an example opened once opens again while offline', async ({ page, context 
 
   await context.setOffline(true);
   await page.reload();
+  await closeHome(page);
   await openExample(page, 'Frere Jacques');
 });

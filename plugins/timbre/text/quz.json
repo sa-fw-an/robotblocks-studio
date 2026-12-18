@@ -1,48 +1,130 @@
 {
+  "title": "Kunkariq",
+  "description": "Kikiyki rawkanata ruway sintetizadormanta, envolventemanta, filtrokunamantapas, chaymanta rawkana churaywan waqachiy.",
   "timbre": {
     "label": "kunkariq",
     "slots": {
-      "name": "nombre"
-    }
+      "name": "suti"
+    },
+    "help": "Ñit’iy Kunkariq llamk’anata kicharinaykipaq. Ukhunpi bloquekunaqa kay sutiyuq rawkanata ruranku, rawkana churaypaq."
   },
   "oscillator": {
+    "label": "osciladur",
     "slots": {
-      "type": "typo",
+      "type": "laya",
       "partials": "chawakuna"
+    },
+    "help": "Kunkariq bloque ukhupi: rawkanaqa kay qhaqapa ñawpaq chawankunapapas ch’uya sintetizadorninmi.",
+    "options": {
+      "sine": "sinu",
+      "square": "tawa k’uchu",
+      "triangle": "kimsa k’uchu",
+      "sawtooth": "sierra kiru"
     }
   },
   "am-synth": {
-    "label": "AM pisiyachiqnin",
+    "label": "AM sintetizador",
     "slots": {
-      "harmonicity": "tupasqa"
-    }
+      "harmonicity": "armonía yupay"
+    },
+    "help": "Kunkariq bloque ukhupi: rawkanaqa amplitud moduladormi, huk qhaqa hukpa volumenninta t’ikraspa."
   },
   "fm-synth": {
-    "label": "FM pisiyachiqnin",
+    "label": "FM sintetizador",
     "slots": {
-      "modulation": "imanas kunka tupasqa"
-    }
+      "modulation": "modulación yupay"
+    },
+    "help": "Kunkariq bloque ukhupi: rawkanaqa frecuencia moduladormi, huk qhaqa hukpa kunkanta t’ikraspa."
   },
   "duo-synth": {
-    "label": "iskayman pisiyachiqnin",
+    "label": "iskay sintetizador",
     "slots": {
-      "rate": "vibratupa usqhachiq",
-      "intensity": "vibratupa kallpachaynin"
-    }
+      "rate": "vibratopa utqaynin",
+      "intensity": "vibratopa kallpan"
+    },
+    "help": "Kunkariq bloque ukhupi: rawkanaqa iskay kunkakuna kuskam, kay vibratowan."
   },
   "envelope": {
+    "label": "envolvente",
     "slots": {
-      "attack": "atacar",
-      "decay": "Pisipayay",
+      "attack": "qallariy",
+      "decay": "pisipayay",
       "sustain": "hap’ipay",
-      "release": "waqmanta ñawinchay"
-    }
+      "release": "kachariy"
+    },
+    "help": "Kunkariq bloque ukhupi: sapa nota imayna wichasqan, hap’ipay patanman urmasqan, chinkasqanpas, 0 manta 100 kama."
   },
   "filter": {
+    "label": "filtro",
     "slots": {
-      "type": "typo",
-      "rolloff": "rolloff nisqa",
-      "frequency": "Kutipayaq"
+      "type": "laya",
+      "rolloff": "rolloff",
+      "frequency": "frecuencia"
+    },
+    "help": "Kunkariq bloque ukhupi: sapa notaqa kay filtronta waqan, t’uqyayninmanta wakinta hurqun.",
+    "options": {
+      "highpass": "hanaq pasaq",
+      "lowpass": "uray pasaq",
+      "bandpass": "chawpi pasaq",
+      "highshelf": "hanaq pata",
+      "lowshelf": "uray pata",
+      "notch": "k’utu",
+      "allpass": "llapan pasaq",
+      "peaking": "puntapi"
     }
+  },
+  "partial": {
+    "label": "chawa",
+    "slots": {
+      "weight": "llasa"
+    },
+    "help": "Kunkariq bloque ukhupi: qatiq armónico hayk’a qapariq kasqan, 0 manta 1 kama. Ñawpaq chawaqa kikin notam."
+  },
+  "tool": {
+    "title": "Kunkariq",
+    "line": "Kikiyki rawkanapa t’uqyayninta ruway",
+    "useIt": "Rawkana churay {name} nisqawan waqachiy.",
+    "play": "waqachiy",
+    "synth": "Sintetizador",
+    "kinds": {
+      "oscillator": "Osciladur",
+      "am": "AM sintetizador",
+      "fm": "FM sintetizador",
+      "duo": "iskay sintetizador"
+    },
+    "envelope": "Envolvente",
+    "effects": "Qatiyninkuna",
+    "pickEffect": "Huk qatiynita akllay kunkariqman yapanaykipaq.",
+    "effectKinds": {
+      "tremolo": "Tremolo nisqa",
+      "vibrato": "Vibrato",
+      "chorus": "Coro",
+      "phaser": "Phaser nisqa",
+      "distortion": "Q’apchiy"
+    },
+    "effectSettings": {
+      "rate": "utqay",
+      "depth": "ukhun kay",
+      "intensity": "kallpa",
+      "delay": "qhipariy (ms)",
+      "octaves": "pusaq patakuna",
+      "base": "tiyananpi sapakuti ruranan",
+      "amount": "q’apchiypa sayaynin"
+    },
+    "filters": "Filtrokuna",
+    "addFilter": "Huk filtrota yapay",
+    "partials": "Chawakuna",
+    "addPartial": "Huk chawata yapay",
+    "remove": "Hurquy",
+    "noTimbre": "Kay proyectoqa manaraq kunkariq bloqueyuqchu.",
+    "addTimbre": "Huk kunkariq bloqueta yapay",
+    "made": "Huk kunkariq bloqueta ruwarqan. Paskayqa kutichinmi."
+  },
+  "edits": {
+    "addTimbre": "Huk kunkariq bloqueta yapay",
+    "change": "Kunkariqta t’ikray",
+    "chooseSynth": "Kunkariqpa sintetizadorninta akllay",
+    "add": "Kunkariqman yapay",
+    "remove": "Kunkariqmanta hurquy"
   }
 }

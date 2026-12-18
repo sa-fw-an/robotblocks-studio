@@ -1,0 +1,47 @@
+{
+  "title": "Link web",
+  "description": "Apre altri progetti con un link, prende un numero dalla pagina che ha aperto l'app e le rimanda un risultato.",
+  "palettes": {
+    "links": "Link"
+  },
+  "return-to-url": {
+    "label": "torna all'URL",
+    "slots": {
+      "value": "valore"
+    },
+    "help": "Manda un valore alla pagina che ha aperto questa app, all'indirizzo che il suo link ha dato come outurl."
+  },
+  "link-input": {
+    "label": "ingresso del link",
+    "help": "Dà il numero dalla pagina che ha aperto questa app, all'indirizzo che il suo link ha dato come inurl."
+  },
+  "open-project": {
+    "label": "apri progetto",
+    "slots": {
+      "address": "indirizzo"
+    },
+    "help": "Apre un progetto di questa app in una nuova scheda, come /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "apri tavolozza",
+    "slots": {
+      "palette": "tavolozza"
+    },
+    "help": "Apre una tavolozza di blocchi nel pannello laterale per nome, come rhythm o flow."
+  },
+  "errors": {
+    "noReturnAddress": "Questa app non è stata aperta da un link che riceve un risultato (outurl) su questo sito.",
+    "noLinkInput": "Questa app non è stata aperta da un link che dà un numero (inurl).",
+    "otherSite": "Si possono aprire solo pagine di questa app. Prova un indirizzo come /?id=rain-song.",
+    "unknownPalette": "Qui non c'è nessuna tavolozza chiamata {name}. Prova un nome come rhythm o flow."
+  },
+  "problems": {
+    "inputUnread": "Impossibile leggere il numero del link. Il progetto si apre senza.",
+    "returnFailed": "Impossibile rimandare il risultato. La pagina che ha aperto questa app non ha risposto.",
+    "tabBlocked": "Il browser ha bloccato una nuova scheda. Premi Apri per aprire il progetto."
+  },
+  "done": {
+    "returned": "Risultato rimandato."
+  },
+  "open": "Apri"
+}

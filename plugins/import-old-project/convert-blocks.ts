@@ -3,6 +3,7 @@ import {
   FRACTION_SLOTS,
   NUMBERS_ONLY_BLOCKS,
   SPECIAL_VALUES,
+  TOOL_STARTS,
   UNSUPPORTED_VALUES,
 } from './block-kinds';
 import type { BlockRule } from './block-rule';
@@ -16,7 +17,12 @@ import { withKnownDrum } from './unknown-drums';
 
 // Our blocks that end a stack: nothing may follow them.
 const END_BLOCKS = new Set(['logic.forever', 'logic.stop', 'logic.return']);
-const START_BLOCKS = new Set(['logic.start', 'logic.action', 'logic.when-i-receive']);
+const START_BLOCKS = new Set([
+  'logic.start',
+  'logic.action',
+  'logic.when-i-receive',
+  ...TOOL_STARTS,
+]);
 // A placeholder is named after a plugin that doesn't exist, so it keeps the old block as it was.
 const PLACEHOLDER_PLUGIN = 'old-app';
 

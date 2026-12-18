@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Foto ngọngọ",
+  "description": "Ọ na-echekwa foto ngọngọ gị, dị ka faịlụ SVG ma ọ bụ PNG.",
+  "svgLabel": "Foto ngọngọ (SVG)",
+  "pngLabel": "Foto ngọngọ (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "Chekwaa foto nke blọọkụ ndị ahụ (SVG)"
+    }
+  }
+}

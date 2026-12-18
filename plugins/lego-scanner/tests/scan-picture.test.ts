@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
 import type { Rgb } from '../brick-colors';
 import { colorFamily } from '../brick-colors';
-import { scanPicture } from '../scan-picture';
+import { cellFamily, scanPicture } from '../scan-picture';
 import type { Picture } from '../scan-picture';
+import { keepZoomInRange, zoomPicture } from '../zoom-picture';
 
 const GREEN_PLATE: Rgb = { red: 40, green: 150, blue: 60 };
 const RED_BRICK: Rgb = { red: 200, green: 30, blue: 30 };
@@ -72,4 +73,37 @@ test('two shades of one colour are one family, and greys go by how light they ar
   expect(colorFamily({ red: 250, green: 240, blue: 225 })).toBe('white');
   expect(colorFamily({ red: 128, green: 128, blue: 130 })).toBe('grey');
   expect(colorFamily({ red: 10, green: 10, blue: 10 })).toBe('black');
+});
+
+test('a background picked with the eye dropper wins over the colour most cells have', () => {
+  const picture = paint([
+    [WHITE_PAPER, WHITE_PAPER, GREEN_PLATE],
+    [WHITE_PAPER, RED_BRICK, WHITE_PAPER],
+  ]);
+  const size = { rows: 2, columns: 3 };
+
+  expect(scanPicture(picture, size, cellFamily(picture, size, 0, 2))).toEqual([
+    [true, true, false],
+    [true, true, true],
+  ]);
+});
+
+test('zoomed in to 200%, the grid reads the middle of the picture', () => {
+  const picture = paint([[GREEN_PLATE, RED_BRICK, GREEN_PLATE, GREEN_PLATE]]);
+
+  expect(scanPicture(zoomPicture(picture, 200), { rows: 1, columns: 4 }, 'green')).toEqual([
+    [true, true, false, false],
+  ]);
+});
+
+test('zoomed out to 50%, the edges hold no picture, so no brick is read there', () => {
+  const picture = paint([[RED_BRICK, RED_BRICK, RED_BRICK, RED_BRICK]]);
+
+  expect(scanPicture(zoomPicture(picture, 50), { rows: 1, columns: 4 }, 'green')).toEqual([
+    [false, true, true, false],
+  ]);
+});
+
+test('the zoom stays between 10% and 300%', () => {
+  expect([keepZoomInRange(5), keepZoomInRange(150), keepZoomInRange(400)]).toEqual([10, 150, 300]);
 });

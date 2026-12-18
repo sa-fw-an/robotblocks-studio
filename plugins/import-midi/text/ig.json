@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Faịlụ MIDI",
+  "description": "Ọ na-eme ka Bubata egwu gụọ faịlụ MIDI (.mid na .midi).",
+  "notMidi": "Faịlụ ahụ abụghị faịlụ MIDI.",
+  "broken": "Faịlụ MIDI ahụ mebiri emebi ma ọ bụ bee mkpụmkpụ, ya mere a pụghị ịgụ ya.",
+  "smpteTime": "Faịlụ MIDI ahụ na-agụ oge na fireemu fim, ọ bụghị n'iti, ya mere a pụghị ịgụ ya dị ka egwu.",
+  "severalSongs": "Faịlụ MIDI ahụ nwere ọtụtụ egwu, otu n'azụ ibe ya, nke a pụghị ibubata."
+}

@@ -1,5 +1,59 @@
 {
+  "title": "Musiqi klaviaturası",
+  "description": "Notaları pianino düymələrində, kompüter düymələrində və ya MIDI klaviaturasında çal və onları nota bloklarına yaz.",
   "music-keyboard": {
-    "label": "musiqi klaviaturası"
+    "label": "musiqi klaviaturası",
+    "help": "Musiqi klaviaturasını açmaq üçün kliklə: notaları çal və onları nota bloklarına yaz."
+  },
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "clear": "Təmizlə",
+  "makeBlocks": "Blok yarat",
+  "octaveDown": "Oktava aşağı",
+  "octaveUp": "Oktava yuxarı",
+  "tempo": "Temp (dəqiqədə zərb sayı)",
+  "keys": "Pianino düymələri",
+  "otherKeys": "Hers və təbil düymələri",
+  "hertzKey": "{hertz} Hs",
+  "recorded": "Yazılmış notalar",
+  "rest": "pauza",
+  "noteLength": "{number}-ci notanın uzunluğu",
+  "split": "Böl",
+  "splitNote": "{number}-ci notanı ikiyə böl",
+  "delete": "Sil",
+  "deleteNote": "{number}-ci notanı sil",
+  "hint": "Notaları yazmaq üçün düymələri çal. Kompüterin A-dan ;-ə qədər və W-dan P-yə qədər düymələri də onları çalır.",
+  "midi": {
+    "ready": "MIDI qoş",
+    "connected": "MIDI qoşuldu",
+    "unavailable": "MIDI klaviaturası tapılmadı"
+  },
+  "steps": {
+    "makeNotes": "Nota blokları yarat"
+  },
+  "toolDescription": "Notaları çal və onları blok kimi saxla",
+  "more": "Başqa əməliyyatlar",
+  "octave": "Oktava {octave}",
+  "playing": "Yazılmış notalar çalınır",
+  "oneNote": "1 nota yazıldı",
+  "notes": "Yazılmış notalar: {count}",
+  "made": "Nota blokları yaradıldı. Geri al onları geri qaytarır.",
+  "metronome": "Metronom",
+  "countIn": "Yazı başlayır: {count}",
+  "add": "Əlavə et",
+  "addNoteAfter": "{number}-ci notanın surətini ondan sonra əlavə et",
+  "addKey": {
+    "title": "Düymə əlavə et",
+    "kind": "Düymənin növü",
+    "kinds": {
+      "pitch": "Səsin yüksəkliyi",
+      "hertz": "Hers",
+      "drum": "Təbil"
+    },
+    "pitch": "Səsin yüksəkliyi",
+    "octave": "Oktava",
+    "hertz": "Hers",
+    "drum": "Təbil",
+    "add": "Düyməni əlavə et"
   }
 }

@@ -1,16 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import {
-  bodyOf,
-  choosePalette,
-  inWorkspace,
-  middleOf,
-  openApp,
-  paletteBlock,
-  touchDrag,
-  workspace,
-  workspaceBlocks,
-} from './app-page';
+import { openApp } from './app-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlock } from './palette-page';
+import { bodyOf, middleOf, touchDrag } from './pointer-page';
 import {
   PHONES,
   bottomBar,
@@ -23,6 +16,7 @@ import {
   smallTextBoxes,
   tap,
 } from './phone-page';
+import { tapFromProjectMenu } from './project-menu-page';
 
 const DONE_WHEN = 'Phone layout passes its 390 px tests.';
 const THEMES = ['Light', 'Dark', 'High contrast'];
@@ -107,7 +101,7 @@ async function tapLowerHalf(page: Page, target: Locator): Promise<void> {
 }
 
 async function checkEveryView(page: Page): Promise<void> {
-  for (const view of ['Blocks', 'Stage', 'Panels'] as const) {
+  for (const view of ['Blocks', 'Stage', 'Tools'] as const) {
     await showView(page, view);
     expect(await sidewaysOverflow(page)).toBe(0);
     expect(await smallControls(page)).toEqual([]);
@@ -135,7 +129,9 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
 
-  await page.getByRole('button', { name: 'My projects…' }).tap();
+  await page.getByRole('button', { name: 'Close settings' }).tap();
+
+  await tapFromProjectMenu(page, 'Open…');
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   await expect(myProjects).toBeVisible();
   // It rises into place first, so the check waits for the rise to end.
@@ -144,7 +140,6 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   await myProjects.getByRole('button', { name: 'Close' }).tap();
-  await page.getByRole('button', { name: 'Close settings' }).tap();
   await expect(bottomBar(page)).toBeVisible();
 }
 
@@ -172,7 +167,6 @@ for (const phone of PHONES) {
         page,
       }) => {
         await openApp(page);
-        await page.getByRole('button', { name: 'Skip' }).tap();
         await chooseTheme(page, theme);
 
         await checkEveryView(page);
@@ -193,7 +187,6 @@ for (const phone of PHONES) {
     test('Tapping a value box near the top edge opens its picker', async ({ page }) => {
       await openApp(page);
       await buildProgram(page);
-      await page.getByRole('button', { name: 'Skip' }).tap();
       await panForwardPastTopEdge(page);
 
       await tapLowerHalf(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
@@ -210,7 +203,6 @@ test.describe('phone held sideways, 844 × 390', () => {
     page,
   }) => {
     await openApp(page);
-    await page.getByRole('button', { name: 'Skip' }).tap();
 
     await expect(bottomBar(page)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeInViewport();

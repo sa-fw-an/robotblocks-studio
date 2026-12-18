@@ -4,7 +4,7 @@ Each file type is its own plugin, like `export-midi` or `import-abc`. Make one w
 
 ## Save to a new file type (exporter)
 
-An exporter shows up in **Settings › Export…**. Add it to `exporters` in `main.ts`:
+An exporter shows up in the project menu's **Export…**. Add it to `exporters` in `main.ts`:
 
 ```ts
 export default definePlugin({
@@ -40,7 +40,7 @@ Read from the **render**, not from the blocks. The render is what the program re
 
 ## Open a new music file type (song reader)
 
-Music files (MIDI, ABC, MusicXML) all open in the Import Music window of the `import-song` plugin. Your plugin only reads the file into one shared song shape.
+Music files (MIDI, ABC, MusicXML) all open in the Import music window of the `import-song` plugin. Your plugin only reads the file into one shared song shape.
 
 1. Add `needs: ['import-song']` to `plugin.ts`.
 2. In `start`, add a reader:

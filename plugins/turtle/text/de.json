@@ -1,122 +1,264 @@
 {
+  "title": "Schildkröte",
+  "description": "Eine Schildkröte für jeden Blockstapel, die sich bewegt und mit ihrem Stift zeichnet.",
   "palettes": {
     "graphics": "Grafik",
     "pen": "Stift"
+  },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Schildkröten kommen am gegenüberliegenden Bühnenrand wieder herein",
+      "help": "Wenn an, kommt eine Schildkröte, die über einen Rand geht, auf der anderen Seite wieder herein. Ein Umbruch-Block ändert das für die Blöcke in ihm."
+    }
+  },
+  "edits": {
+    "moveStart": "Startplatz einer Schildkröte verschieben",
+    "forgetStarts": "Schildkröten zurück in die Mitte schicken",
+    "switchWrap": "Umlauf an den Bühnenrändern ändern"
+  },
+  "errors": {
+    "notColor": "Das ist keine Farbe, die der Stift benutzen kann.",
+    "notTurtleKey": "Es gibt keinen Schildkrötenschlüssel namens {key}.",
+    "needsMusic": "Dieser Block braucht das Plugin Musik. Schalte es in den Einstellungen ein."
+  },
+  "forward": {
+    "label": "vorwärts",
+    "slots": {
+      "steps": "Schritte"
+    },
+    "help": "Bewegt die Schildkröte vorwärts. Wenn ihr Stift unten ist, zeichnet sie eine Linie."
+  },
+  "back": {
+    "label": "rückwärts",
+    "slots": {
+      "steps": "Schritte"
+    },
+    "help": "Bewegt die Schildkröte rückwärts, ohne dass sie sich umdreht. Wenn ihr Stift unten ist, zeichnet sie eine Linie."
+  },
+  "left": {
+    "label": "links",
+    "slots": {
+      "degrees": "Grad"
+    },
+    "help": "Dreht die Schildkröte um so viel Grad nach links."
+  },
+  "right": {
+    "label": "rechts",
+    "slots": {
+      "degrees": "Grad"
+    },
+    "help": "Dreht die Schildkröte um so viel Grad nach rechts."
+  },
+  "set-heading": {
+    "label": "Setze Richtung",
+    "slots": {
+      "degrees": "Grad"
+    },
+    "help": "Dreht die Schildkröte in diese Richtung: 0 ist oben, 90 ist rechts, 180 ist unten und 270 ist links."
   },
   "set-xy": {
     "label": "Setze xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Bewegt die Schildkröte an diese Stelle auf der Bühne. Die Mitte ist x 0, y 0."
   },
   "arc": {
     "label": "Kreisbogen",
     "slots": {
       "angle": "Winkel",
       "radius": "Radius"
-    }
+    },
+    "help": "Bewegt die Schildkröte auf einem Stück eines Kreises. Ein positiver Winkel biegt nach rechts, ein negativer nach links."
   },
   "bezier": {
-    "label": "Bezier",
+    "label": "Bézier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Zeichnet eine weiche Kurve zu dieser Stelle, gezogen zu den Kontrollpunkten 1 und 2."
   },
   "control-point-1": {
     "label": "Kontrollpunkt 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Setzt den ersten Kontrollpunkt der nächsten Bezier-Kurve."
   },
   "control-point-2": {
     "label": "Kontrollpunkt 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Setzt den zweiten Kontrollpunkt der nächsten Bezier-Kurve."
   },
   "clear": {
-    "label": "Klar"
+    "label": "Leeren",
+    "help": "Löscht die Zeichnung dieser Schildkröte und schickt sie mit einem frischen Stift nach Hause. Die Zeichnungen anderer Schildkröten bleiben."
   },
   "wrap": {
-    "label": "wickeln",
+    "label": "Ränder verbinden",
     "slots": {
-      "mode": "wickeln"
+      "mode": "Ränder verbinden"
     },
     "options": {
+      "on": "an",
       "off": "aus"
-    }
+    },
+    "help": "Wenn Ränder verbinden an ist, kommt eine Schildkröte, die an einem Rand der Bühne hinausläuft, für die Blöcke darin auf der anderen Seite wieder herein."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Gibt die Stelle der Schildkröte quer über die Bühne. Die Mitte ist 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Gibt die Stelle der Schildkröte oben und unten auf der Bühne. Die Mitte ist 0."
   },
   "heading": {
-    "label": "Richtung"
+    "label": "Richtung",
+    "help": "Gibt die Richtung, in die die Schildkröte schaut, in Grad: 0 ist oben und 90 ist rechts."
   },
   "pen-up": {
-    "label": "Stift aus"
+    "label": "Stift hoch",
+    "help": "Hebt den Stift hoch, sodass sich die Schildkröte bewegt, ohne zu zeichnen."
   },
   "pen-down": {
-    "label": "Stift an"
+    "label": "Stift runter",
+    "help": "Setzt den Stift ab, sodass die Schildkröte beim Bewegen zeichnet."
   },
   "set-pen-size": {
     "label": "Setze Stiftdicke",
     "slots": {
       "size": "Größe"
-    }
+    },
+    "help": "Ändert, wie dick der Stift zeichnet."
   },
   "set-color": {
     "label": "Setze Farbe",
     "slots": {
       "color": "Farbe"
-    }
+    },
+    "help": "Ändert die Farbe des Stifts."
+  },
+  "set-hue": {
+    "label": "Setze Farbton",
+    "slots": {
+      "hue": "Farbton"
+    },
+    "help": "Ändert die Farbe des Stifts rund um den Farbkreis, von 0 bis 100: 0 ist rot, 20 ist gelb, 40 ist grün, 70 ist blau und 90 ist lila."
   },
   "set-shade": {
     "label": "Setze Schattierung",
     "slots": {
       "shade": "Schattierung"
-    }
+    },
+    "help": "Ändert die Farbe des Stifts von dunkel zu hell: 0 ist schwarz, 50 ist die Farbe selbst, 100 ist weiß."
   },
   "set-grey": {
-    "label": "Intensität bestimmen",
+    "label": "Setze Grau",
     "slots": {
-      "grey": "grau"
-    }
+      "grey": "Grau"
+    },
+    "help": "Ändert, wie kräftig die Farbe des Stifts ist: 0 ist grau, 100 ist volle Farbe."
+  },
+  "set-translucency": {
+    "label": "Setze Durchsichtigkeit",
+    "slots": {
+      "translucency": "Durchsichtigkeit"
+    },
+    "help": "Ändert, wie durchsichtig der Stift ist: 0 ist ganz deckend, 100 ist unsichtbar."
   },
   "fill": {
-    "label": "Füllen"
+    "label": "Füllen",
+    "help": "Füllt die Form, die die Schildkröte mit den Blöcken darin zeichnet, mit der Farbe des Stifts."
   },
   "hollow-line": {
-    "label": "Bogen"
+    "label": "Hohllinie",
+    "help": "Zeichnet für die Blöcke darin Linien, die in der Mitte hohl sind."
   },
   "set-font": {
-    "label": "Schriftart",
+    "label": "Setze Schriftart",
     "slots": {
       "font": "Schriftart"
-    }
+    },
+    "help": "Ändert die Schriftart, die 'schreiben' benutzt."
   },
   "write": {
+    "label": "schreiben",
     "slots": {
       "text": "Text",
       "size": "Größe"
-    }
+    },
+    "help": "Schreibt Text auf die Bühne, dort wo die Schildkröte ist, in die Richtung, in die die Schildkröte schaut."
   },
   "color": {
-    "label": "Farbe"
+    "label": "Farbe",
+    "help": "Gibt den Farbton des Stifts, von 0 bis 100."
   },
   "shade": {
-    "label": "Schattierung"
+    "label": "Schattierung",
+    "help": "Gibt die Schattierung des Stifts, von 0 (schwarz) bis 100 (weiß)."
   },
   "grey": {
-    "label": "grau"
+    "label": "Grau",
+    "help": "Gibt das Grau des Stifts, von 0 (grau) bis 100 (volle Farbe)."
+  },
+  "pen-color": {
+    "label": "Stiftfarbe",
+    "help": "Gibt die ganze Farbe des Stifts: Farbton, Schattierung und Grau zusammen. Steck sie in Setze Farbe oder Hintergrund."
   },
   "pen-size": {
-    "label": "Stiftdicke"
+    "label": "Stiftdicke",
+    "help": "Gibt, wie dick der Stift zeichnet."
+  },
+  "pen-red": {
+    "label": "rot",
+    "help": "Gibt, wie viel Rot in der Farbe des Stifts ist, von 0 bis 100."
+  },
+  "pen-green": {
+    "label": "grün",
+    "help": "Gibt, wie viel Grün in der Farbe des Stifts ist, von 0 bis 100."
+  },
+  "pen-blue": {
+    "label": "blau",
+    "help": "Gibt, wie viel Blau in der Farbe des Stifts ist, von 0 bis 100."
+  },
+  "get-value": {
+    "label": "Schildkrötenwert",
+    "slots": { "key": "Schlüssel" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "Richtung",
+      "color": "Farbe",
+      "shade": "Schattierung",
+      "grey": "Grau",
+      "pen-size": "Stiftdicke",
+      "font": "Schriftart",
+      "notes-played": "gespielte Noten der Schildkröte",
+      "note-value": "Notenwert",
+      "pitch-number": "Tonhöhennummer"
+    },
+    "help": "Gibt einen Wert der Schildkröte über seinen Schlüssel: wo sie ist, wohin sie schaut, ihren Stift oder was sie gespielt hat."
+  },
+  "set-value": {
+    "label": "Setze Schildkrötenwert",
+    "slots": { "key": "Schlüssel", "value": "Wert" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "Richtung",
+      "color": "Farbe",
+      "shade": "Schattierung",
+      "grey": "Grau",
+      "pen-size": "Stiftdicke",
+      "font": "Schriftart"
+    },
+    "help": "Ändert einen Wert der Schildkröte über seinen Schlüssel, genau wie der Setze-Block für diesen Schlüssel."
   }
 }

@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks proyectokuna",
+  "description": "Music Blockswan waqaychasqa proyectokunata (.tb archivokuna, HTML hina waqaychasqa p’anqakunapas) kaypi proyecto hina kichan. Kaypi mana tupaq bloquekunaqa uqi bloque hina qhipakunku, chaymi puchuqninqa purillanpuni.",
+  "notOldProject": "Chay archivoqa mana Music Blocks proyectochu. Huk .tb archivota kichay, utaq Music Blocks HTML hina waqaychasqan p’anqata.",
+  "damaged": "Chay Music Blocks proyectoqa p’akisqa: bloquenkunaqa mana ñawinchakuyta atinchu.",
+  "skippedOne": "Kay Music Blocks proyectoqa kay app mana kapuqnin 1 bloqueta llamk’achin. Uqi bloque hina rikhurin, tawqantaq chayman chayaspa sayan: {names}.",
+  "skippedMany": "Kay Music Blocks proyectoqa kay app mana kapuqnin bloquekunata llamk’achin: {count}. Uqi bloquekuna hina rikhurinku, tawqataq hukninman chayaspa sayan: {names}.",
+  "unknownDrums": "Music Blocksqa mana riqsisqan tankar sutikunapaq hayt’ana tankarninta waqachirqan, chaymi kaykunapas kaypi hayt’ana tankarta waqachinku: {names}."
+}

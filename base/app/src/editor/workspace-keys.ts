@@ -3,6 +3,7 @@ import { isTyping } from '../window/window-keys';
 import { copyToClipboard, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { cancelDrag } from './drag-control';
+import { pressStackArrowKey } from './stack-arrow-keys';
 import { pressViewKey } from './view-keys';
 import { toWorld } from './workspace-view';
 
@@ -42,9 +43,10 @@ function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return true;
 }
 
-/** The editor's own keys in the workspace: copy, paste, the view keys and Escape. Ignored while a text box has focus. */
+/** The editor's own keys in the workspace: copy, paste, Shift + arrows, the view keys and Escape. Ignored while a text box has focus. */
 export function pressWorkspaceKey(editor: BlockEditor, event: KeyboardEvent): void {
-  if (isTyping(event.target) || pressCopyKey(editor, event) || pressViewKey(editor, event)) return;
+  if (isTyping(event.target) || pressCopyKey(editor, event)) return;
+  if (pressStackArrowKey(editor, event) || pressViewKey(editor, event)) return;
   if (event.key !== 'Escape' || !hasSomethingOpen(editor)) return;
   event.preventDefault();
   closeEverything(editor);

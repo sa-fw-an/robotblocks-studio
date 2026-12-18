@@ -1,6 +1,110 @@
 {
   "title": "Musyapakuq",
+  "description": "Teclado, ratón, tortugakunapi ñit’iykunaman kutichiq bloquekuna, qillqasqa kutichiykunata tapuqkunapas.",
   "palettes": {
     "sensors": "Musyapakuq"
+  },
+  "ask-box": {
+    "label": "Tapuy",
+    "question": "Huk kutichiyta qillqay",
+    "ok": "Allinmi",
+    "cancel": "Cancelar"
+  },
+  "when-key-pressed": {
+    "label": "kichana ñit’isqa kaptin",
+    "slots": {
+      "key": "kichana"
+    },
+    "help": "Sapa kuti huk kichana ñit’isqa kaptin pilanta purichin, programa purishaqtin. Huk kichanata qillqay, a utaq ArrowUp hina, utaq ch’usaqta saqiy ima kichanapaqpas."
+  },
+  "when-clicked": {
+    "label": "qhawana pampa ñit’isqa kaptin",
+    "help": "Sapa kuti qhawana pampa ñit’isqa kaptin pilanta purichin, programa purishaqtin."
+  },
+  "when-turtle-clicked": {
+    "label": "tortuga ñit’isqa kaptin",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Huk tortuga ñit’isqa kaptin pilanta purichin. Tortugapa qallari bloquenpa sutinta qillqay, utaq ch’usaqta saqiy ima tortugapaqpas."
+  },
+  "when-cursor-over": {
+    "label": "cursor tortuga hawapi kaptin",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratón huk tortuga hawaman kuyuptin pilanta purichin. Tortugapa qallari bloquenpa sutinta qillqay, utaq ch’usaqta saqiy ima tortugapaqpas."
+  },
+  "when-cursor-out": {
+    "label": "cursor tortugamanta lluqsiptin",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratón huk tortugamanta lluqsiptin pilanta purichin. Tortugapa qallari bloquenpa sutinta qillqay, utaq ch’usaqta saqiy ima tortugapaqpas."
+  },
+  "when-cursor-down": {
+    "label": "tortugapi botón ñit’isqa kaptin",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratónpa botónnin huk tortugapi ñit’isqa kaptin pilanta purichin. Tortugapa qallari bloquenpa sutinta qillqay, utaq ch’usaqta saqiy ima tortugapaqpas."
+  },
+  "when-cursor-up": {
+    "label": "tortugapi botón kacharisqa kaptin",
+    "slots": {
+      "turtle": "tortuga"
+    },
+    "help": "Ratónpa botónnin huk tortugapi kacharisqa kaptin pilanta purichin. Tortugapa qallari bloquenpa sutinta qillqay, utaq ch’usaqta saqiy ima tortugapaqpas."
+  },
+  "key": {
+    "label": "kichana",
+    "help": "Qhipa ñit’isqa kichana, a utaq ArrowLeft hina. Ch’usaqmi huk kichana ñit’isqa kanankama."
+  },
+  "key-code": {
+    "label": "kichanapa yupaynin",
+    "help": "Qhipa ñit’isqa kichanapa yupaynin, A paq 65 utaq lluq’i flechapaq 37 hina. Ñawinchaspaqa tukunki, chayrayku 0 mi qatiq kichanakama."
+  },
+  "mouse-x": {
+    "label": "cursorpa x",
+    "help": "Ratón qhawana pampapi lluq’imanta pañaman maypi kasqan. Qhawana pampamanta hawapi kaptinqa 0."
+  },
+  "mouse-y": {
+    "label": "cursorpa y",
+    "help": "Ratón qhawana pampapi hanaqmanta urayman maypi kasqan. Qhawana pampamanta hawapi kaptinqa 0."
+  },
+  "mouse-down": {
+    "label": "ratónpa botónnin",
+    "help": "Arí, ratónpa botónnin qhawana pampapi ñit’isqa kashaqtin."
+  },
+  "time": {
+    "label": "pacha",
+    "help": "Hayk’a segundokunata kay hilo purishan."
+  },
+  "pixel-color": {
+    "label": "pixelpa llimp’in",
+    "help": "Tortuga urayninpi qhawana pampapa llimp’in, 0 manta 100 kama llimp’i rikchay hina."
+  },
+  "pixel-red": {
+    "label": "pixel puka",
+    "help": "Tortuga urayninpi qhawana pampapa llimp’inpa puka t’aqan, 0 manta 100 kama."
+  },
+  "pixel-green": {
+    "label": "pixel qunir",
+    "help": "Tortuga urayninpi qhawana pampapa llimp’inpa qunir t’aqan, 0 manta 100 kama."
+  },
+  "pixel-blue": {
+    "label": "pixel anqas",
+    "help": "Tortuga urayninpi qhawana pampapa llimp’inpa anqas t’aqan, 0 manta 100 kama."
+  },
+  "ask": {
+    "label": "tapuy",
+    "slots": {
+      "question": "tapuy"
+    },
+    "help": "Huk ventanapi tapuyta rikuchin, kutichisqa kanankama suyan. Chaymanta kutichiy bloqueqa qillqasqata qun."
+  },
+  "answer": {
+    "label": "kutichiy",
+    "help": "Kay hilopi tapuy bloquepaq qhipa qillqasqa kutichiy: yupay hina ñawinchakuptin yupay, mana chayqa qillqa. Manaraq kaptinqa 0."
   }
 }

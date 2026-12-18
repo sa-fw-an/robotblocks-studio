@@ -1,98 +1,120 @@
 {
+  "title": "Veri",
+  "description": "Her küme için bir değer yığını ve adlı değerlerden oluşan sözlükler.",
   "palettes": {
     "heap": "Yığın",
     "dictionary": "Sözlük"
   },
+  "errors": {
+    "notAHeap": "Bu bir yığın değil. Yığın, köşeli parantez içinde bir listedir, örneğin [1, 2, 3].",
+    "notADictionary": "Bu bir sözlük değil. Sözlük, süslü parantez içindedir, örneğin {\"key\": 0}.",
+    "reservedName": "'{key}' burada ad olarak kullanılamaz. Lütfen başka bir tane seç.",
+    "missingFile": "Projeye eklenmiş bir veri dosyası seç. Zaten seçiliyse bu tarayıcıda yok: onu tekrar ekle.",
+    "otherSite": "Yalnızca bu uygulamanın sitesindeki ya da sunucusundaki adresler kullanılabilir. /heap.json gibi bir adres dene.",
+    "pageUnread": "Yığın bu adresten yüklenemedi. Sayfanın var olduğunu ve yanıt verdiğini kontrol et.",
+    "pageUnsent": "Yığın bu adrese gönderilemedi. Sayfanın var olduğunu ve yanıt verdiğini kontrol et."
+  },
   "push": {
-    "label": "itmek",
-    "slots": {
-      "value": "değer"
-    }
+    "label": "yığına koy",
+    "slots": { "value": "değer" },
+    "help": "Yığının en üstüne bir değer koyar."
   },
   "pop": {
-    "label": "pop"
+    "label": "yığından al",
+    "help": "Yığının en üstündeki değeri alır ve geri verir. Boş bir yığın 0 verir."
   },
   "index": {
-    "label": "dizin yığını",
-    "slots": {
-      "index": "dizin"
-    }
+    "label": "yığında sıradaki",
+    "slots": { "index": "sıra" },
+    "help": "Yığında bu yerdeki değeri verir, 1'den sayarak. -1 son değerdir."
   },
   "set-entry": {
-    "slots": {
-      "index": "dizin",
-      "value": "değer"
-    }
+    "label": "yığın girdisini ayarla",
+    "slots": { "index": "sıra", "value": "değer" },
+    "help": "Yığında bu yere bir değer koyar, 1'den sayarak."
   },
   "length": {
-    "label": "yığın uzunluğu"
+    "label": "yığın uzunluğu",
+    "help": "Yığında kaç değer olduğunu verir."
   },
   "is-empty": {
-    "label": "yığın boş?"
+    "label": "yığın boş?",
+    "help": "Yığında hiç değer yoksa evet."
   },
   "empty": {
-    "label": "boş yığın"
+    "label": "boş yığın",
+    "help": "Yığındaki bütün değerleri çıkarır."
   },
   "reverse": {
-    "label": "ters yığın"
+    "label": "yığını ters çevir",
+    "help": "Yığını ters çevirir: en üstteki değer en alta gider."
   },
   "heap": {
-    "label": "yığın"
+    "label": "yığın",
+    "help": "Bütün yığını metin olarak verir, örneğin [1, 2, 3]."
   },
   "show-heap": {
-    "label": "yığını göster"
+    "label": "yığını göster",
+    "help": "Bütün yığını yazdırır, örneğin [1, 2, 3]."
   },
   "save-heap": {
     "label": "yığını kaydet",
-    "slots": {
-      "file": "dosya"
-    }
+    "slots": { "file": "dosya" },
+    "help": "Yığını bilgisayarında bir dosyaya kaydeder."
   },
   "set-heap": {
-    "label": "yığın ayarla",
-    "slots": {
-      "heap": "yığın"
-    }
+    "label": "yığını ayarla",
+    "slots": { "heap": "yığın" },
+    "help": "Yığını köşeli parantez içindeki bir listeden doldurur, örneğin [1, 2, 3]."
+  },
+  "load-heap": {
+    "label": "yığını yükle",
+    "slots": { "file": "dosya" },
+    "help": "Yığını, projeye eklenmiş ve [1, 2, 3] gibi bir liste tutan bir veri dosyasından doldurur."
+  },
+  "load-heap-from-web": {
+    "label": "yığını webden yükle",
+    "slots": { "address": "adres" },
+    "help": "Yığını, bu uygulamanın sitesinde ya da sunucusunda olan ve [1, 2, 3] gibi bir listeyle yanıt veren bir web adresinden doldurur."
+  },
+  "save-heap-to-web": {
+    "label": "yığını webe kaydet",
+    "slots": { "address": "adres" },
+    "help": "Yığını [1, 2, 3] gibi bir liste olarak bu uygulamanın sitesinde ya da sunucusunda olan bir web adresine gönderir."
   },
   "set": {
     "label": "değer ayarla",
-    "slots": {
-      "name": "ad",
-      "key": "anahtar",
-      "value": "değer"
-    }
+    "slots": { "name": "ad", "key": "anahtar", "value": "değer" },
+    "help": "Bu adlı sözlükte bu anahtarın altında bir değer saklar."
   },
   "get": {
     "label": "değer al",
-    "slots": {
-      "name": "ad",
-      "key": "anahtar"
-    }
+    "slots": { "name": "ad", "key": "anahtar" },
+    "help": "Bu adlı sözlükte bu anahtarın altındaki değeri verir, yoksa 0 verir."
   },
   "dictionary": {
     "label": "sözlük",
-    "slots": {
-      "name": "ad"
-    }
+    "slots": { "name": "ad" },
+    "help": "Bütün sözlüğü metin olarak verir, örneğin {\"key\": 0}."
   },
   "show-dictionary": {
-    "label": "sözlük göster",
-    "slots": {
-      "name": "ad"
-    }
+    "label": "sözlüğü göster",
+    "slots": { "name": "ad" },
+    "help": "Bütün sözlüğü yazdırır, örneğin {\"key\": 0}."
   },
   "save-dictionary": {
     "label": "sözlüğü kaydet",
-    "slots": {
-      "name": "ad",
-      "file": "dosya"
-    }
+    "slots": { "name": "ad", "file": "dosya" },
+    "help": "Sözlüğü bilgisayarında bir dosyaya kaydeder."
   },
   "set-dictionary": {
-    "label": "sözlük ayarla",
-    "slots": {
-      "name": "ad",
-      "dictionary": "sözlük"
-    }
+    "label": "sözlüğü ayarla",
+    "slots": { "name": "ad", "dictionary": "sözlük" },
+    "help": "Sözlüğü süslü parantez içindeki metinden doldurur, örneğin {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "sözlüğü yükle",
+    "slots": { "name": "ad", "file": "dosya" },
+    "help": "Sözlüğü, projeye eklenmiş ve {\"key\": 0} gibi metin tutan bir veri dosyasından doldurur."
   }
 }

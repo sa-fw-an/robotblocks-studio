@@ -160,6 +160,8 @@ export type StageSpritesService = {
   playEffect(at: number, id: string, effect: StageSpriteEffect): void;
   /** Where a sprite was last booked, so a plugin can put things beside it. Undefined when it isn't on the stage. */
   findSprite(id: string): StageSprite | undefined;
+  /** Moves a shown sprite on screen at once, not at a run time, for a place chosen while stopped, like undoing a drag. */
+  placeNow(id: string, at: StagePoint): void;
 };
 
 /** Something the pointer did on the stage. `sprite` is the id of the sprite under it, like `turtle.s1`, if any. */
@@ -175,6 +177,12 @@ export type StagePointerService = {
   read(): { at: StagePoint; isDown: boolean } | undefined;
   /** Hears each pointer event on the stage as it happens. Gives back a function that stops listening. */
   listen(hear: (event: StagePointerEvent) => void): () => void;
+  /** Lets the user drag a sprite by its id while `canDrag` says yes, on screen only, with a grab cursor over it; a drag is not a click.
+   * `dropped` hears where the sprite was let go. Gives back a function that stops it. */
+  letDrag(
+    canDrag: (sprite: string) => boolean,
+    dropped: (sprite: string, at: StagePoint) => void,
+  ): () => void;
   /** The colour of the picture at a point, for `pixel-color`. */
   colorAt(at: StagePoint): StageColor;
   /** The screen red, green and blue (each 0 to 255) of the picture at a point, a see-through pixel blended with the background. */
@@ -214,8 +222,16 @@ export type StageRowGrid = {
   marks: readonly StageGridMark[];
 };
 
+/** A grid another plugin offers in the stage window's Grid menu. `name` is a full name, like `music.treble`. */
+export type StageGridChoice = { name: string; words: () => string; grid: () => StageRowGrid };
+
+/** Grids another plugin offers in the Grid menu, under one heading. `words` give the current language's words. */
+export type StageGridOffer = { heading: () => string; choices: readonly StageGridChoice[] };
+
 /** The `stage.grids` service: grids other plugins make, shown in place of the stage's own grid. */
 export type StageGridsService = {
   /** Books showing a row grid at a run time. A `show-grid` block puts the stage's own grid back. */
   showRowGrid(at: number, grid: StageRowGrid): void;
+  /** Lists more grids in the stage window's Grid menu, after the stage's own. Call it in `start`. */
+  offerGrids(offer: StageGridOffer): void;
 };

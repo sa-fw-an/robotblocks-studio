@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
-import { workspace, workspaceBlocks } from './app-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 import { PHONES } from './phone-page';
 import { openFromBlock, openPhraseAndRhythm } from './phrase-and-rhythm-page';
-import { openTool, showsDropdownArrow } from './tool-page';
+import { openTool, dropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
 const SAVED_BLOCKS = 15;
@@ -18,8 +18,14 @@ async function markMelody(tool: Locator): Promise<void> {
   }
 }
 
-test('build a melody in Phrase Maker, save it, undo it, redo it, and play it', async ({ page }) => {
-  const tool = await openTool(page, 'Phrase Maker');
+// Lyrics is a less used action, so it is in the tool's more menu.
+async function showLyrics(tool: Locator): Promise<void> {
+  await tool.getByRole('button', { name: 'More actions' }).click();
+  await tool.getByRole('menuitem', { name: 'Show lyrics' }).click();
+}
+
+test('build a melody in Phrase maker, save it, undo it, redo it, and play it', async ({ page }) => {
+  const tool = await openTool(page, 'Phrase maker');
   const blocksBefore = await workspaceBlocks(page).count();
 
   await markMelody(tool);
@@ -42,14 +48,14 @@ test('opened from its block, a new row is written into the block, shown again on
   page,
 }) => {
   await openPhraseAndRhythm(page);
-  let tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  let tool = await openFromBlock(page, 'p1', 'Phrase maker');
   const blocksBefore = await workspaceBlocks(page).count();
 
   await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1);
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Close' }).click();
-  tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  tool = await openFromBlock(page, 'p1', 'Phrase maker');
   await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
 
   await tool.press('Control+z');
@@ -60,7 +66,7 @@ test('an undo in the workspace takes a new row out of the open grid, and its mar
   page,
 }) => {
   await openPhraseAndRhythm(page);
-  const tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  const tool = await openFromBlock(page, 'p1', 'Phrase maker');
   await tool.getByRole('button', { name: 'mi 4, note 2' }).click();
   await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
   await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
@@ -78,7 +84,7 @@ test('an undo in the workspace takes a new row out of the open grid, and its mar
 test('with only the keyboard, the arrow keys move around the grid and Space marks a note', async ({
   page,
 }) => {
-  const tool = await openTool(page, 'Phrase Maker');
+  const tool = await openTool(page, 'Phrase maker');
   await tool.getByRole('button', { name: 'ti 4, note 1' }).focus();
 
   await page.keyboard.press('ArrowDown');
@@ -95,7 +101,7 @@ test('a picked drum row takes the same accent as a picked pitch row, so its name
 }) => {
   // Without motion the colours are final at once, not part way through a fade.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const tool = await openTool(page, 'Phrase Maker');
+  const tool = await openTool(page, 'Phrase maker');
   const look = (name: string) =>
     tool.getByRole('button', { name, exact: true }).evaluate((button) => {
       const style = getComputedStyle(button);
@@ -112,8 +118,8 @@ test('a picked drum row takes the same accent as a picked pitch row, so its name
 test('with Lyrics on, the words stay in view under the notes while the grid scrolls', async ({
   page,
 }) => {
-  const tool = await openTool(page, 'Phrase Maker');
-  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const tool = await openTool(page, 'Phrase maker');
+  await showLyrics(tool);
   await tool.getByRole('button', { name: 'ti 4, note 1' }).scrollIntoViewIfNeeded();
 
   const words = tool.getByRole('textbox', { name: 'Lyrics, note 1' });
@@ -125,17 +131,17 @@ test('with Lyrics on, the words stay in view under the notes while the grid scro
 });
 
 test("a picked row's dropdowns show the arrow every tool window shares", async ({ page }) => {
-  const tool = await openTool(page, 'Phrase Maker');
+  const tool = await openTool(page, 'Phrase maker');
   await tool.getByRole('button', { name: 'sol 4', exact: true }).click();
 
-  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
+  await expect(dropdownArrow(tool)).toBeVisible();
 });
 
 test('with Lyrics on, the lyrics and note values are a band below the grid, so no row hides half under them', async ({
   page,
 }) => {
-  const tool = await openTool(page, 'Phrase Maker');
-  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const tool = await openTool(page, 'Phrase maker');
+  await showLyrics(tool);
 
   const gridArea = tool.getByRole('grid').locator('..');
   const footer = tool
@@ -155,8 +161,8 @@ test('with Lyrics on, the lyrics and note values are a band below the grid, so n
 test('at rest the grid shows only whole rows, none cut in half at its bottom edge', async ({
   page,
 }) => {
-  const tool = await openTool(page, 'Phrase Maker');
-  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const tool = await openTool(page, 'Phrase maker');
+  await showLyrics(tool);
 
   const grid = tool.getByRole('grid');
   await expect
@@ -174,8 +180,8 @@ test('the word boxes line up with their notes, also when the grid scrolls sidewa
   page,
 }) => {
   await page.setViewportSize({ width: 700, height: 600 });
-  const tool = await openTool(page, 'Phrase Maker');
-  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const tool = await openTool(page, 'Phrase maker');
+  await showLyrics(tool);
   await tool
     .getByRole('grid')
     .locator('..')
@@ -191,8 +197,8 @@ test('the word boxes line up with their notes, also when the grid scrolls sidewa
 });
 
 test("a long word stays inside its note's column and ends in an ellipsis", async ({ page }) => {
-  const tool = await openTool(page, 'Phrase Maker');
-  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const tool = await openTool(page, 'Phrase maker');
+  await showLyrics(tool);
   const words = tool.getByRole('textbox', { name: 'Lyrics, note 1' });
   await words.fill('supercalifragilistic');
   await words.blur();
@@ -207,11 +213,11 @@ test("a long word stays inside its note's column and ends in an ellipsis", async
 });
 
 for (const phone of PHONES) {
-  test(`on an ${phone.name} phone the Phrase Maker is a sheet whose grid scrolls and saves`, async ({
+  test(`on an ${phone.name} phone the Phrase maker is a sheet whose grid scrolls and saves`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: phone.width, height: phone.height });
-    const tool = await openTool(page, 'Phrase Maker');
+    const tool = await openTool(page, 'Phrase maker');
     const box = await tool.boundingBox();
     expect(box?.width).toBe(phone.width);
 
@@ -223,8 +229,8 @@ for (const phone of PHONES) {
       'aria-pressed',
       'true',
     );
-    await expect(page.getByRole('status').filter({ hasText: 'Saved as an action.' })).toHaveCount(
-      1,
-    );
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Made the phrase action. Undo takes it back.' }),
+    ).toHaveCount(1);
   });
 }

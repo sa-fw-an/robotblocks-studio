@@ -1,60 +1,736 @@
 {
-  "access": {
-    "shapes": {
-      "start": "啟動"
-    },
-    "types": {
-      "number": "數字",
-      "text": "文字"
+  "pickers": {
+    "ok": "確定",
+    "close": "關閉",
+    "typeValue": "輸入一個值",
+    "quickPicks": "快速選擇",
+    "choices": "選項",
+    "keys": "數字鍵",
+    "deleteLast": "刪掉最後一位數字",
+    "changeSign": "切換正負號",
+    "point": "小數點",
+    "yes": "是",
+    "no": "否",
+    "names": "名稱",
+    "newName": "新名稱",
+    "files": "檔案",
+    "noFiles": "這個專案還沒有檔案。",
+    "problems": {
+      "unreadable": "這個值讀不懂，所以保留上一個正確的值。",
+      "tooSmall": "請選 {min} 或更大的數。",
+      "notMoreThan": "請選比 {more} 大的數。",
+      "tooBig": "請選 {max} 或更小的數。",
+      "notWhole": "請選一個整數。",
+      "notAllowed": "請從這些裡面選一個：{allowed}。",
+      "empty": "這裡不能是空的。"
     }
   },
+  "access": {
+    "workspace": "積木",
+    "emptyWorkspace": "積木，空的",
+    "stack": "積木串 {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "空的",
+    "yes": "是",
+    "no": "否",
+    "placeholder": "{name}，無法使用",
+    "hiddenBlocks": "隱藏了 {count} 個積木",
+    "insideBlock": "在 {block} 裡面",
+    "insideMouth": "在 {block} 的 {mouth} 裡面",
+    "inSlot": "在 {block} 的 {slot} 裡",
+    "position": "第 {position} 個積木，共 {count} 個",
+    "shapes": {
+      "command": "指令",
+      "holder": "容器",
+      "start": "啟動",
+      "end": "結尾",
+      "value": "值，{type}",
+      "yes-no": "是或否"
+    },
+    "mouthsOne": "1 個開口",
+    "mouthsMany": "{count} 個開口",
+    "types": {
+      "number": "數字",
+      "text": "文字",
+      "yes-no": "是或否",
+      "anything": "任何東西"
+    },
+    "spots": {
+      "next": "在 {block} 後面",
+      "aboveStack": "在 {block} 上面",
+      "newStack": "在這裡開新的積木串"
+    },
+    "onlyChoice": "{spot}，唯一的選擇",
+    "pickedUp": "正在移動 {block}。用方向鍵選位置，按 Enter 放下，按 Escape 取消。",
+    "nowhereToMove": "{block} 沒有地方可以移動",
+    "moved": "已移動 {block}",
+    "notMoved": "{block} 留在原來的地方",
+    "moveCancelled": "已取消移動",
+    "pulledOut": "已拉出 {slot}",
+    "cantPullOut": "{slot} 不能拉出來",
+    "deleted": "已刪除 {block}",
+    "cut": "已剪下 {block}",
+    "selectedOne": "已選取 1 個積木",
+    "selectedMany": "已選取 {count} 個積木",
+    "selectionCleared": "已取消選取",
+    "selectionDeleted": "已刪除選取的積木",
+    "selectionCut": "已剪下選取的積木",
+    "selectionCopied": "已複製選取的積木",
+    "selectionDuplicated": "已再製選取的積木",
+    "failed": "{block} 出了問題：{problem}",
+    "undid": "已復原：{label}",
+    "collapsed": "已收合",
+    "collapsedNow": "已收合 {block}",
+    "expandedNow": "已展開 {block}",
+    "cantCollapse": "{block} 不能收合",
+    "redid": "已重做：{label}"
+  },
   "window": {
+    "start": {
+      "appName": "RobotBlocks Studio",
+      "tagline": "拼起來。播放。創作。",
+      "skipIntro": "略過",
+      "anyKey": "按任意鍵開始",
+      "pickerTitle": "今天誰要來創作？",
+      "pickerAbout": "選出你想先做的東西。它的積木和工具會排在最前面。",
+      "pickerHelp": "你隨時可以在「設定」裡更改。用方向鍵選擇，按 Enter 開始。",
+      "begin": "開始",
+      "skipPicker": "略過",
+      "home": "首頁",
+      "homeTitle": "歡迎回來",
+      "closeHome": "關閉首頁",
+      "lastProject": "上一個專案",
+      "continue": "繼續",
+      "savedWhen": "{when}儲存",
+      "savedJustNow": "剛剛儲存",
+      "newProject": "新專案",
+      "newProjectAbout": "從空白的工作區開始",
+      "examples": "範例",
+      "examplesAbout": "打開一個可以直接播放的專案",
+      "myProjects": "我的專案",
+      "noProjects": "你做的專案會保存在這裡，就在這個瀏覽器裡。"
+    },
+    "pageTitle": "{title} – RobotBlocks Studio",
+    "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",
     "spaces": {
       "toolbar": "工具列",
-      "workspace": "工作空間",
-      "status": "地位"
+      "palettes": "調色盤",
+      "workspace": "工作區",
+      "stage": "舞台",
+      "tools": "工具",
+      "status": "狀態"
     },
-    "undo": "撤銷",
-    "play": "玩",
+    "untitled": "未命名專案",
+    "undo": "復原",
+    "redo": "重做",
+    "runControls": "執行控制",
+    "play": "播放",
     "stop": "停止",
     "pause": "暫停",
+    "resume": "繼續執行",
+    "step": "單步",
+    "normal": "正常",
+    "slow": "慢速",
+    "speedNow": "{slow}（目前 {speed}）",
+    "noStartHint": "加一個「啟動」積木，然後按「播放」。",
+    "runStatus": {
+      "running": "執行中",
+      "paused": "已暫停",
+      "stopped": "已停止"
+    },
+    "saveState": {
+      "saved": "已儲存",
+      "saving": "儲存中…",
+      "failed": "未儲存"
+    },
+    "seed": "種子 {seed}",
+    "pieceFailed": "這個部分停止運作了",
+    "pieceOff": "{label}: {why}",
+    "openSettings": "設定",
+    "more": "更多",
+    "notifications": {
+      "close": "關閉",
+      "count": "×{count}"
+    },
+    "help": {
+      "open": "說明",
+      "blockHelp": "積木說明",
+      "shortcuts": "鍵盤快速鍵",
+      "about": "關於"
+    },
+    "blockHelp": {
+      "title": "積木說明",
+      "close": "關閉積木說明",
+      "search": "尋找積木",
+      "noMatches": "沒有符合搜尋的積木。"
+    },
+    "about": {
+      "title": "關於 RobotBlocks Studio",
+      "close": "關閉「關於」",
+      "name": "RobotBlocks Studio",
+      "version": "版本 {version}",
+      "licenceTitle": "授權",
+      "licence": "RobotBlocks Studio 是自由軟體，採用 GNU Affero 通用公共授權條款第 3 版或更新版本（AGPL-3.0-or-later）。",
+      "licenceMeaning": "簡單來說：任何人都可以使用、研究、分享和修改它。分享修改過的版本，或在網路上執行給別人用的人，必須用同樣的授權分享它的程式碼。",
+      "thanksTitle": "感謝",
+      "builtOn": "建立在先前的開放原始碼成果上：有些範例專案、聲音、表格和程式碼來自其他自由軟體專案。程式碼附帶的 NOTICE.md 檔案寫著是誰做的。",
+      "translators": "謝謝每一位把這些文字翻譯成其他語言的人。"
+    },
+    "settings": {
+      "title": "設定",
+      "close": "關閉設定",
+      "search": "搜尋設定",
+      "noMatches": "沒有符合搜尋的設定。",
+      "sections": {
+        "general": "一般",
+        "look": "外觀和大小",
+        "plugins": "外掛"
+      },
+      "reset": "恢復成預設值",
+      "scope": {
+        "user": "所有專案",
+        "project": "這個專案"
+      },
+      "range": "從 {min} 到 {max}。",
+      "steps": {
+        "change": "更改設定",
+        "reset": "恢復設定"
+      },
+      "theme": {
+        "label": "主題",
+        "help": "淺色、深色、高對比，或跟隨這台裝置。會馬上改變。",
+        "light": "淺色",
+        "dark": "深色",
+        "high-contrast": "高對比",
+        "system": "跟隨系統"
+      },
+      "language": {
+        "label": "語言",
+        "help": "積木上和視窗裡的文字。"
+      },
+      "textSize": {
+        "label": "文字大小",
+        "help": "視窗裡文字的大小。",
+        "small": "小",
+        "normal": "正常",
+        "large": "大",
+        "extra-large": "特大"
+      },
+      "blockStyle": {
+        "label": "積木樣式",
+        "help": "柔和的顏色比較平靜；經典的顏色比較鮮豔。",
+        "soft": "柔和",
+        "classic": "經典"
+      },
+      "blockSize": {
+        "label": "積木大小",
+        "help": "積木越大越容易點。",
+        "normal": "正常",
+        "large": "大",
+        "extra-large": "特大"
+      },
+      "slowSpeed": {
+        "label": "慢速速度",
+        "help": "開啟「慢速」時，每個積木之間要等幾秒。"
+      },
+      "pluginsIntro": "外掛會加入積木和工具。把你的預設集沒有包含的外掛打開。",
+      "whatYouMake": {
+        "label": "你要做什麼",
+        "help": "哪些積木和工具排在最前面。改了它，下面的外掛也會跟著變。"
+      },
+      "server": {
+        "label": "伺服器位址",
+        "help": "你電腦上的伺服器可以加入「提問」和「星球」。留空就可以自己做。",
+        "example": "http://localhost:8787",
+        "off": "你正在獨自工作。",
+        "connecting": "連線中…",
+        "lost": "連線中斷了，正在重試。請確認伺服器正在執行。",
+        "connected": "已連線：這個伺服器提供 {features}。",
+        "offersNothing": "已連線，但這個伺服器還沒有提供任何東西。",
+        "badAddress": "這不是網址。網址是以 http:// 或 https:// 開頭的。",
+        "turnOn": "開啟 {plugins}",
+        "allOn": "它提供的功能都已經開啟"
+      },
+      "install": "安裝 App",
+      "installHelp": "把 RobotBlocks Studio 裝到這台裝置上，它會像 App 一樣開啟，沒有網路也能用。"
+    },
     "project": {
-      "newProject": "新專案",
-      "myProjects": "我的項目…",
-      "shortcuts": "鍵盤快速鍵"
+      "close": "關閉「我的專案」"
+    },
+    "projectMenu": {
+      "label": "專案",
+      "button": "{title}，專案選單",
+      "close": "關閉專案選單",
+      "save": "儲存",
+      "saveHelp": "把它存成這台裝置上的檔案。",
+      "saveCopy": "儲存副本",
+      "saveCopyHelp": "一個有相同積木的新檔案。",
+      "open": "開啟…",
+      "openHelp": "從「我的專案」或檔案開啟專案。",
+      "newProject": "新增",
+      "newProjectHelp": "從空白的工作區開始。",
+      "examples": "範例…",
+      "examplesHelp": "做好的專案，可以播放也可以修改。",
+      "export": "匯出…",
+      "exportHelp": "做成圖片、聲音或檔案來分享。",
+      "fileOf": ".{extension} 檔案"
+    },
+    "examples": {
+      "title": "範例",
+      "close": "關閉範例",
+      "intro": "選一個範例，打開它的副本當作新專案。",
+      "missingBlocks": "它的一些積木還沒有加入這個 App",
+      "openFailed": "這個範例打不開。請確認你有連上網路，然後再試一次。",
+      "search": "尋找範例",
+      "noMatches": "沒有符合搜尋的範例。"
     },
     "shortcuts": {
       "title": "鍵盤快速鍵",
+      "close": "關閉鍵盤快速鍵",
+      "keys": "按鍵",
+      "action": "功能",
+      "groups": {
+        "app": "任何地方",
+        "editor": "積木",
+        "moving": "移動積木",
+        "plugins": "來自外掛"
+      },
       "rows": {
+        "playOrStop": {
+          "keys": "Space",
+          "action": "播放或停止。當會讀取按鍵的程式在執行時，Space 會交給程式：用 Escape 停止"
+        },
         "play": {
-          "action": "玩"
+          "keys": "Ctrl/Cmd+Enter",
+          "action": "播放"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "關閉打開的東西，或停止"
         },
         "undo": {
-          "action": "撤銷"
+          "keys": "Ctrl/Cmd+Z",
+          "action": "復原"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
+          "action": "重做"
+        },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "儲存成檔案"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "開啟檔案"
+        },
+        "spaces": {
+          "keys": "F6, Shift+F6",
+          "action": "到視窗的下一個或上一個部分"
+        },
+        "paletteBar": {
+          "keys": "Ctrl/Cmd+B",
+          "action": "隱藏或顯示側邊面板"
+        },
+        "help": {
+          "keys": "?",
+          "action": "目前選中積木的說明"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "下一個或上一個積木"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "進入積木裡面"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "出去到包住這個積木的積木"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "積木串的第一個或最後一個積木"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
+          "action": "下一個或上一個積木串"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "打開插槽的選擇器，或拿起積木"
+        },
+        "moveJustThis": {
+          "keys": "Shift+Enter",
+          "action": "只拿起這個積木，不拿下面的積木"
+        },
+        "run": {
+          "keys": "R",
+          "action": "執行這個積木串"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "刪除積木"
+        },
+        "collapse": {
+          "keys": "C",
+          "action": "收合或展開積木"
+        },
+        "pullOut": {
+          "keys": "U",
+          "action": "把插槽裡的值拉出來變成積木"
+        },
+        "menu": {
+          "keys": "Shift+F10、選單鍵",
+          "action": "積木選單"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "到調色盤"
+        },
+        "search": {
+          "keys": "/",
+          "action": "搜尋調色盤"
+        },
+        "searchAdd": {
+          "keys": "Enter",
+          "action": "在搜尋框裡：加入第一個結果"
+        },
+        "pan": {
+          "keys": "Alt+方向鍵",
+          "action": "移動畫面"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd+C, X, V, D",
+          "action": "複製、剪下、貼上、再製"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
+          "action": "放大、縮小、回到 100%"
+        },
+        "fitAll": {
+          "keys": "Shift+1",
+          "action": "顯示全部積木"
+        },
+        "altPlay": {
+          "keys": "Alt+R",
+          "action": "播放"
+        },
+        "altStop": {
+          "keys": "Alt+S",
+          "action": "停止"
+        },
+        "stageSize": {
+          "keys": "Shift+Space",
+          "action": "讓舞台佔滿螢幕，或放回它的視窗"
+        },
+        "pageUpDown": {
+          "keys": "Page Up, Page Down",
+          "action": "向上或向下移動畫面"
+        },
+        "bottom": {
+          "keys": "End",
+          "action": "沒有選中積木時：到工作區的最下面"
+        },
+        "moveStack": {
+          "keys": "Shift+方向鍵",
+          "action": "移動選中的積木串，或目前選中積木所在的積木串"
         },
         "chooseSpot": {
-          "keys": "方向鍵"
+          "keys": "方向鍵",
+          "action": "選擇積木要放的位置"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "放在那裡"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "放回去"
         }
       }
     },
+    "openReport": {
+      "label": "打開時我們改了什麼",
+      "close": "好，關閉",
+      "fixedOne": "我們修好了這個專案裡的 1 個問題。",
+      "fixedMany": "我們修好了這個專案裡的 {count} 個問題。",
+      "needsPluginOne": "有 1 個積木需要 {plugin} 外掛。",
+      "needsPluginMany": "有 {count} 個積木需要 {plugin} 外掛。",
+      "notInAppOne": "有 1 個積木在這個 App 裡無法使用，所以它會顯示成灰色積木，積木串執行到它時會停下來。",
+      "notInAppMany": "有 {count} 個積木在這個 App 裡無法使用，所以它們會顯示成灰色積木，積木串執行到其中一個時會停下來。",
+      "unknownOne": "有 1 個積木是這個版本的 RobotBlocks Studio 還不認識的，所以不能使用。",
+      "unknownMany": "有 {count} 個積木是這個版本的 RobotBlocks Studio 還不認識的，所以不能使用。",
+      "newerPlugin": "這個專案使用了比較新的 {plugin} 外掛，所以有些積木還不能使用。",
+      "upgradeFailed": "我們沒辦法更新 {plugin} 的積木，所以暫時不能使用它們。",
+      "missingAsset": "找不到檔案 {name}。",
+      "tooManyBlocks": "沒有加入任何東西：一個專案最多只能放 50,000 個積木。"
+    },
+    "stageMoveHelp": "方向鍵可以移動舞台。Shift 加方向鍵可以改變它的大小。",
+    "tools": {
+      "maximize": "放到最大",
+      "restore": "恢復大小",
+      "dock": "停靠在側邊面板旁",
+      "undock": "浮在視窗上",
+      "close": "關閉",
+      "docked": "停靠的工具",
+      "moveHelp": "Alt 加方向鍵可以移動這個視窗。Alt、Shift 加方向鍵可以改變它的大小。",
+      "stopped": "這個工具停止運作了。",
+      "reopen": "重新開啟",
+      "closeQuestion": "不做積木就關閉 {tool} 嗎？",
+      "closeYes": "關閉",
+      "closeNo": "保持開啟",
+      "minimize": "最小化",
+      "backToWindow": "回到視窗",
+      "minimizeStage": "把舞台最小化",
+      "maximizeStage": "把舞台放到最大"
+    },
+    "export": {
+      "working": "正在製作 {name}…",
+      "done": "{name} 做好了。",
+      "failed": "{name} 做不出來。"
+    },
+    "toolsList": {
+      "search": "尋找工具",
+      "noMatches": "沒有符合搜尋的工具。",
+      "moreTools": "更多工具",
+      "noTools": "還沒有開啟任何工具。",
+      "turnOn": "開啟工具"
+    },
+    "presets": {
+      "saveTitle": "另存為預設集",
+      "openTitle": "開啟預設集",
+      "close": "關閉",
+      "saveIntro": "把現在開啟的外掛和你的設定，存成一個可以分享給全班的預設集檔案。主題和語言還是每個人自己的。",
+      "nameLabel": "預設集名稱",
+      "save": "儲存預設集",
+      "untitled": "我的預設集",
+      "saved": "{name} 已儲存。把檔案分享給你的班級吧。",
+      "fileLabel": "選擇預設集檔案…",
+      "notPreset": "這不是預設集檔案。",
+      "switchTitle": "要切換預設集嗎？",
+      "switchQuestion": "要切換到 {name} 嗎？你的專案會保持開啟。",
+      "switchYes": "切換",
+      "switchNo": "取消",
+      "saveButton": "另存為預設集…",
+      "openButton": "開啟預設集…"
+    },
+    "tray": {
+      "label": "已最小化的視窗",
+      "bringBack": "叫回 {name}"
+    },
     "languageName": "繁體中文",
-    "direction": "ltr"
+    "direction": "ltr",
+    "paletteWidth": "調色盤列寬度",
+    "rail": {
+      "label": "調色盤和工具",
+      "panel": "側邊面板",
+      "blocks": "積木",
+      "tools": "工具",
+      "add": "新增",
+      "addTitle": "新增外掛",
+      "showPanel": "顯示側邊面板",
+      "hidePanel": "隱藏側邊面板",
+      "nothingToAdd": "每個外掛都已經在你的組合裡了"
+    },
+    "phone": {
+      "bar": "檢視",
+      "views": "主要區域",
+      "palettes": "調色盤",
+      "blocks": "積木",
+      "stage": "舞台",
+      "tools": "工具"
+    },
+    "pseudoReversedName": "英文，字順反轉（測試）",
+    "pseudoRightToLeftName": "英文，由右到左（測試）",
+    "skipToBlocks": "跳到積木",
+    "skipToStage": "跳到舞台",
+    "skipToRunControls": "跳到執行控制",
+    "spaceWithOneBlock": "{space}，1 個積木",
+    "spaceWithBlocks": "{space}，{count} 個積木"
   },
   "storage": {
-    "myProjects": "我的項目",
+    "myProjects": "我的專案",
     "newProject": "新專案",
+    "openFile": "開啟檔案…",
+    "open": "開啟",
+    "rename": "重新命名",
     "delete": "刪除",
-    "save": "節省",
-    "cancel": "取消"
+    "save": "儲存",
+    "cancel": "取消",
+    "untitled": "未命名",
+    "projectName": "專案名稱",
+    "noProjects": "還沒有專案。做一個新的來開始吧。",
+    "deleteQuestion": "要刪除這個專案嗎？刪除後無法復原。",
+    "exportAll": "全部匯出",
+    "importBackup": "匯入備份…",
+    "backupFileName": "robotblocks-backup.zip",
+    "downloadOldVersion": "下載舊版本",
+    "sameProject": "這個專案已經在「我的專案」裡了：",
+    "replace": "取代它",
+    "keepBoth": "兩個都保留",
+    "fileType": "RobotBlocks 專案",
+    "openableFiles": "RobotBlocks 可以開啟的檔案",
+    "openFailed": "無法開啟檔案",
+    "saveFailed": "無法儲存檔案",
+    "saveFailedWords": "你的專案還在這裡。再試一次，或存到別的地方。",
+    "fileProblem": "{title}. {problem}",
+    "openChoice": {
+      "title": "取代還是合併？",
+      "words": "「取代」會打開 {title} 來代替這個專案。「合併」會把它的積木加進這個專案；這個專案的設定不變。",
+      "replace": "取代",
+      "merge": "合併",
+      "mergeStep": "合併專案"
+    },
+    "saved": "已儲存",
+    "saving": "儲存中…",
+    "full": "我們沒辦法儲存。你的瀏覽器空間不夠了。請馬上下載你的專案。",
+    "download": "下載",
+    "openInAnotherTab": "這個專案已經在另一個分頁打開了。",
+    "updateTitle": "更新已準備好",
+    "updateReady": "新版本已經準備好了。做完之後要重新載入嗎？",
+    "updateNeeded": "這個版本需要的一個檔案不見了。重新載入來取得新版本。",
+    "reload": "重新載入",
+    "later": "稍後",
+    "fileProblems": {
+      "notAProject": "這不是 RobotBlocks 專案。",
+      "damaged": "這個專案檔案損壞了。",
+      "newerFormat": "這個專案是用比較新的 RobotBlocks Studio 做的。重新載入來更新。",
+      "badPath": "這個檔案有些部分放在奇怪的位置，所以我們沒有打開它。",
+      "tooManyFiles": "這個檔案的部分太多了（超過 1,000 個）。",
+      "projectTooBig": "這個專案太大，打不開（超過 20 MB）。",
+      "assetTooBig": "這個檔案裡有聲音或圖片太大了（超過 20 MB）。",
+      "assetsTooBig": "這個檔案裡的聲音和圖片加起來太大了（超過 100 MB）。",
+      "backupTooBig": "這個備份太大，打不開（超過 500 MB，或其中一個專案超過 120 MB）。",
+      "tooManyBlocks": "沒有加入任何東西：一個專案最多只能放 50,000 個積木。"
+    }
   },
   "editor": {
+    "palettes": "調色盤",
+    "search": "搜尋積木",
+    "clearSearch": "清除搜尋",
+    "searchResults": "搜尋結果",
+    "expandAll": "全部展開",
+    "collapseAll": "全部收合",
+    "openAllPalettes": "展開所有調色盤",
+    "closeAllPalettes": "收起所有調色盤",
+    "noResults": "沒有符合的積木",
+    "yes": "是",
+    "no": "否",
+    "choosePicture": "選擇圖片",
+    "chooseSound": "選擇聲音",
+    "chooseFile": "選擇檔案",
     "close": "關閉",
-    "restore": "恢復",
+    "trash": "垃圾桶",
+    "trashEmpty": "垃圾桶是空的。",
+    "restore": "還原",
+    "restoreAll": "全部還原",
+    "showStack": "顯示積木串 {stack}",
+    "emptyTrash": "清空垃圾桶",
+    "emptyTrashAsk": "要永久刪除這些積木嗎？",
+    "emptyTrashYes": "是，清空",
+    "emptyTrashNo": "不，保留它們",
+    "deletedJustNow": "剛剛刪除",
+    "deletedWhen": "{when}刪除",
+    "moreBlocks": "還有 {count} 個",
+    "deleteForever": "永久刪除",
+    "deleteForeverAsk": "要永久刪除這個嗎？",
+    "deleteForeverNo": "保留",
+    "showAll": "顯示全部積木",
     "zoomIn": "放大",
     "zoomOut": "縮小",
-    "help": "幫助",
+    "select": "選取積木",
+    "blockMenu": "積木選單",
+    "workspaceMenu": "工作區選單",
+    "help": "說明",
+    "example": {
+      "title": "範例：把它拖出來，或點一下加入",
+      "add": "加入 {block} 的範例：{words}"
+    },
+    "duplicate": "複製一份",
+    "duplicateJustThis": "只再製這個積木",
+    "takeOutJustThis": "只拿出這個積木",
+    "copy": "複製",
     "delete": "刪除",
+    "addSlot": "加入 {slot}",
+    "removeSlot": "移除 {slot}",
     "paste": "貼上",
-    "undo": "撤銷"
+    "tidyUp": "整理",
+    "needsPlugin": "這個積木需要 {plugin} 外掛。",
+    "belongsInside": "這個積木放在「{block}」積木裡面效果最好。",
+    "warning": "警告",
+    "blocksInTrashOne": "1 個積木",
+    "collapse": "收合",
+    "expand": "展開",
+    "expandBadge": "展開 {hidden}",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "{block} 出了問題",
+    "showMe": "指給我看",
+    "blocksInTrash": "{count} 個積木",
+    "steps": {
+      "add": "新增積木",
+      "move": "移動積木",
+      "delete": "刪除積木",
+      "restore": "還原積木",
+      "restoreAll": "還原全部積木",
+      "duplicate": "再製積木",
+      "paste": "貼上積木",
+      "tidy": "整理",
+      "collapse": "收合積木",
+      "expand": "展開積木",
+      "setSlot": "更改值"
+    },
+    "errors": {
+      "pluginBug": "這個積木裡面出了點問題。",
+      "tooDeep": "太多動作一層包一層了。",
+      "tooManyThreads": "同時執行的積木串太多了。",
+      "missingPlugin": "這個積木需要一個已關閉的外掛。",
+      "needsNumber": "這裡需要數字，但拿到的是 {value}。",
+      "needsText": "這裡需要文字，但拿到的是 {value}。",
+      "needsYesNo": "這裡需要「是」或「否」，但拿到的是 {value}。",
+      "runningBlock": "不能移除正在執行的積木。",
+      "tooManyEdits": "這個程式對自己做了太多修改。",
+      "tooSmall": "{value} 在這裡太小了。",
+      "tooBig": "{value} 在這裡太大了。",
+      "needsWhole": "這裡需要整數，但拿到的是 {value}。",
+      "notAllowed": "{value} 不是這裡的選項之一。",
+      "empty": "這裡不能是空的。"
+    },
+    "myBlocks": {
+      "title": "我的積木",
+      "saveTitle": "儲存到「我的積木」",
+      "nameLabel": "名稱",
+      "save": "儲存",
+      "cancel": "取消",
+      "needs": "需要 {plugin} 外掛"
+    }
+  },
+  "plugins": {
+    "search": "尋找外掛",
+    "noMatches": "沒有符合搜尋的外掛。",
+    "reset": "恢復成預設集",
+    "turnAllOn": "全部開啟",
+    "turnAllOff": "全部關閉",
+    "tagNeeds": "需要 {names}",
+    "tagNeededBy": "{names} 需要它",
+    "askTurnOn": "{plugin} 也需要 {names}。要一起開啟嗎？",
+    "askTurnOff": "{names} 需要 {plugin}。要全部關閉嗎？",
+    "placeholders": "這些外掛的積木會顯示成灰色的替代積木，直到你再把外掛打開。",
+    "turnOnTitle": "要開啟外掛嗎？",
+    "turnOffTitle": "要關閉外掛嗎？",
+    "turnOff": "關閉",
+    "cancel": "取消",
+    "offer": "這個專案使用了 {names}。現在要開啟嗎？",
+    "turnOn": "開啟",
+    "notNow": "現在不要",
+    "openSettings": "{name} 設定",
+    "groups": {
+      "blocks": "積木",
+      "tools": "工具",
+      "files": "檔案",
+      "app": "應用程式",
+      "other": "其他"
+    }
   }
 }

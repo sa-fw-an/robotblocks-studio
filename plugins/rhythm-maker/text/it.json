@@ -1,5 +1,53 @@
 {
+  "title": "Creatore di ritmi",
+  "description": "Righelli di batteria che dividi in ritmi, poi salvi come blocchi di batteria e di ritmo.",
+  "templates": {
+    "rhythm-maker": "creatore di ritmi"
+  },
   "rhythm-maker": {
-    "label": "creatore di ritmo"
-  }
+    "label": "creatore di ritmi",
+    "help": "Cliccalo per aprire il Creatore di ritmi. Ogni blocco imposta tamburo o imposta strumento che ha dentro crea un righello, lungo quanto i blocchi ritmo che contiene."
+  },
+  "tool": {
+    "rulers": "Righelli",
+    "playAll": "Suona tutto",
+    "stop": "Ferma",
+    "playRuler": "Suona {drum}",
+    "stopRuler": "Ferma {drum}",
+    "saveRhythms": "Salva i ritmi",
+    "saveDrumMachine": "Salva la drum machine",
+    "undo": "Annulla",
+    "clear": "Cancella",
+    "mode": "Cliccare un pezzo lo",
+    "split": "Divide",
+    "join": "Unisce",
+    "rest": "Rende pausa",
+    "tap": "Batte",
+    "parts": "Parti",
+    "cell": "{drum}, pezzo {number}, {value}",
+    "restCell": "{drum}, pezzo {number}, {value}, pausa",
+    "tapNow": "Batti il pezzo adesso.",
+    "rhythmName": "ritmo",
+    "drumAction": "azione {drum}",
+    "madeRhythms": "Azione del ritmo creata. Annulla la toglie.",
+    "madeDrumMachine": "Azioni della drum machine create. Annulla le toglie.",
+    "circleView": "Vista a cerchio",
+    "circle": "Righelli come anelli, suonati in senso orario partendo dall'alto",
+    "ringOrder": "Anelli dal centro verso l'esterno:",
+    "more": "Altre azioni",
+    "view": "Mostra i righelli come",
+    "rowsView": "Righe",
+    "splitHint": "Clicca un pezzo per tagliarlo in {parts}.",
+    "joinHint": "Clicca un pezzo per unirlo al successivo.",
+    "restHint": "Clicca un pezzo per renderlo una pausa, o per farlo suonare di nuovo.",
+    "tapHint": "Clicca un pezzo, aspetta quattro colpi, poi batti un ritmo dentro.",
+    "countIn": "Conto alla rovescia…",
+    "playing": "Sto suonando. Premi Ferma per finire.",
+    "status": "Pezzi: {pieces}, pause: {rests}. {hint}"
+  },
+  "steps": {
+    "saveRhythms": "Salva i ritmi",
+    "saveDrumMachine": "Salva la drum machine"
+  },
+  "toolDescription": "Batti dei ritmi di batteria"
 }

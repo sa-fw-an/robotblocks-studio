@@ -3,18 +3,20 @@ export type WindowKeyAction =
   | 'playOrStop'
   | 'play'
   | 'stop'
+  | 'escape'
   | 'undo'
   | 'redo'
   | 'save'
   | 'open'
   | 'nextSpace'
   | 'previousSpace'
-  | 'togglePalettes';
+  | 'togglePalettes'
+  | 'growOrShrinkStage';
 
 /** The parts of a key press the window looks at. A browser `KeyboardEvent` has all of them. */
 export type KeyPress = Pick<
   KeyboardEvent,
-  'key' | 'code' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'target' | 'defaultPrevented'
+  'key' | 'code' | 'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'target' | 'defaultPrevented'
 >;
 
 const TYPING_FIELDS = 'input, textarea, select, [contenteditable="true"]';
@@ -42,15 +44,33 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
   return undefined;
 }
 
+// Read by where the key sits, because on a Mac Alt turns the typed letter into another character.
+const ALT_ACTIONS: Readonly<Record<string, WindowKeyAction>> = { KeyR: 'play', KeyS: 'stop' };
+
+/** True for a key the base uses with Alt, with or without Shift, so no plugin shortcut may take it. */
+export function isBaseAltKey(code: string): boolean {
+  return code in ALT_ACTIONS;
+}
+
+function findAltAction(press: KeyPress): WindowKeyAction | undefined {
+  return ALT_ACTIONS[press.code];
+}
+
+// Space presses a focused control, and Shift Space does too, so neither plays or resizes then.
+function findSpaceAction(press: KeyPress): WindowKeyAction | undefined {
+  if (isInside(press.target, CONTROLS)) return undefined;
+  return press.shiftKey ? 'growOrShrinkStage' : 'playOrStop';
+}
+
 /** The action for a key press, or undefined. A press another part already used, or one made while typing, does nothing. */
 export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefined {
   if (press.defaultPrevented) return undefined;
   if (press.key === 'F6') return press.shiftKey ? 'previousSpace' : 'nextSpace';
   if (isTyping(press.target)) return undefined;
   if (press.ctrlKey || press.metaKey) return findCommandAction(press);
-  if (press.key === 'Escape') return 'stop';
-  if (press.key === ' ' && !isInside(press.target, CONTROLS)) return 'playOrStop';
-  return undefined;
+  if (press.key === 'Escape') return 'escape';
+  if (press.altKey) return findAltAction(press);
+  return press.key === ' ' ? findSpaceAction(press) : undefined;
 }
 
 /** Whether a key press goes on to plugins as `app.keyPressed`: only one nothing else used, made while not typing, with no Ctrl or Cmd. */

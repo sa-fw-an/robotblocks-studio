@@ -1,8 +1,10 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { ScoreService } from '../score/services';
+import saveMusicXmlBlock from './blocks/save-musicxml';
 import { writeMusicXml } from './write-musicxml';
 
 export default definePlugin({
+  blocks: [saveMusicXmlBlock],
   exporters: [
     {
       name: 'musicxml',

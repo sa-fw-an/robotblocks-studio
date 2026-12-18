@@ -1,1 +1,46 @@
-{}
+{
+  "title": "LEGO skaneri",
+  "description": "Rəngli kərpiclərin fotosunu notalara çevir, onları eşit və əməliyyat kimi saxla.",
+  "lego-scanner": {
+    "label": "lego skaneri",
+    "help": "LEGO skanerini açmaq üçün kliklə. Sadə fonda rəngli kərpiclərin fotosunu çək və ya seç: hər kərpic notaya çevrilir."
+  },
+  "choosePicture": "Şəkil seç",
+  "columns": "Sütunlar",
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "save": "Əməliyyat kimi yadda saxla",
+  "picture": "Skan olunmuş şəkil",
+  "grid": "Notalar",
+  "cell": "{pitch}, sütun {column}, {state}",
+  "on": "yanılı",
+  "off": "sönülü",
+  "noteOn": "Nota açıq",
+  "noteOff": "Nota sönülü",
+  "noPicture": "Sadə fonda kərpiclərin şəklini seç və ya fotosunu çək. Notaları əllə əlavə etmək üçün tora da klikləyə bilərsən.",
+  "scanned": "Şəkil skan olundu: hər kərpic bir notadır. Düzəltmək üçün xanaya kliklə.",
+  "notAPicture": "Bu fayl bu brauzerin oxuya bildiyi şəkil deyil.",
+  "cameraRefused": "Foto yoxdur: kameraya icazə verilmədi və ya kamera yoxdur.",
+  "saved": "LEGO skaneri əməliyyatı yaradıldı. Geri al onu geri qaytarır.",
+  "actionName": "kərpiclər",
+  "steps": {
+    "save": "Skan olunmuş notaları əməliyyat kimi saxla"
+  },
+  "toolLine": "Kərpiclərin fotosunu notalar kimi oxu",
+  "more": "Başqa əməliyyatlar",
+  "clear": "Təmizlə",
+  "pickBackground": "Fonu seç",
+  "backgroundPicked": "Fon seçildi. Şəkil o rəng fon sayılaraq yenidən skan edilir.",
+  "liveCamera": "Canlı kamera",
+  "capture": "Çək",
+  "livePicture": "Kameranın canlı görüntüsü",
+  "asking": "Kamera üçün icazə istənilir…",
+  "live": "Kamera canlıdır: tor onu saniyədə iki dəfə oxuyur. Bu şəkli saxlamaq üçün Çək düyməsini bas.",
+  "captured": "Şəkil çəkildi. Düzəltmək üçün xanaya kliklə.",
+  "zoom": "Yaxınlaşdırma",
+  "zoomIn": "Yaxınlaşdır",
+  "zoomOut": "Uzaqlaşdır",
+  "zoomShown": "%{zoom}",
+  "downloadPng": ".png faylı kimi yadda saxla",
+  "downloaded": "Tor PNG şəkli kimi saxlanıldı."
+}

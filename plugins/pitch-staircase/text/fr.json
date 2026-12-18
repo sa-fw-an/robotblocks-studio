@@ -1,15 +1,35 @@
 {
   "title": "Escalier de hauteur",
+  "description": "Construis un escalier de hauteurs à partir de ratios de fréquences, écoute-le comme une gamme ou un accord, et garde-le comme action.",
   "templates": {
     "pitch-staircase": "escalier de hauteur"
   },
   "pitch-staircase": {
-    "label": "escalier de hauteur"
+    "label": "escalier de hauteur",
+    "help": "Clique pour ouvrir l'Escalier de hauteur. Chaque bloc hauteur ou hertz à l'intérieur est une marche ; clique sur une marche pour en ajouter une à un ratio de distance."
   },
   "playChord": "Jouer l'accord",
+  "playScale": "Jouer en montant et en descendant",
   "ratio": "Ratio",
+  "ratioTop": "Ratio, nombre du haut",
+  "ratioBottom": "Ratio, nombre du bas",
+  "over": "/",
   "undo": "Annuler",
   "clear": "Effacer",
+  "save": "Enregistrer comme action",
+  "stairs": "Marches",
+  "stair": "{hertz} Hz, {pitch}, ratio {ratio}",
+  "addStair": "Ajouter une marche {ratio} fois celle-ci",
   "play": "Jouer",
-  "actionName": "escalier"
+  "playStair": "Jouer {pitch}",
+  "outOfRange": "Cette marche est en dehors des fréquences possibles pour une marche, de 27.5 Hz à 16744.04 Hz.",
+  "actionName": "escalier",
+  "steps": {
+    "save": "Enregistrer l'escalier comme action"
+  },
+  "toolDescription": "Construis une gamme marche par marche",
+  "more": "Plus d'actions",
+  "stop": "Arrêter",
+  "status": "Marches : {count}. Clique sur une marche pour en ajouter une {ratio} fois plus haut.",
+  "made": "Action de l’escalier de hauteur créée. Annuler la retire."
 }

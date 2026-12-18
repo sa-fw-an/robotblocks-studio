@@ -2,34 +2,33 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
-import { PicturePreview, usePicture } from './stage-picture';
 import { TextBox } from './text-box';
-import type { MomentForm } from './version-tasks';
 
-// Matches what the server takes, so the box stops the person before the server would.
+// Long enough for a short note; a commit's first line reads best short.
 const MOST_MESSAGE_CHARS = 100;
 
 type MomentDialogProps = {
   api: PluginApi;
   projectTitle: string;
-  save: (form: MomentForm) => void;
+  // Save and go back, when it opened from the unsaved-changes question.
+  isBeforeGoingBack: boolean;
+  save: (message: string) => void;
   cancel: () => void;
 };
 
-/** Save this moment: a short line about what changed, and a new picture of the stage. */
-export function MomentDialog({ api, projectTitle, save, cancel }: MomentDialogProps): ReactNode {
+/** Save this moment: a short note about what changed, which Time travel shows beside the moment. */
+export function MomentDialog(props: MomentDialogProps): ReactNode {
+  const { api, projectTitle, save, cancel } = props;
   const [message, setMessage] = useState('');
-  const picture = usePicture(api);
-  const isReady = picture.kind === 'made' && message.trim() !== '';
   const find = (key: string) => api.text.find(`momentDialog.${key}`);
   return (
     <DialogBox
       role="dialog"
       title={find('title')}
       confirm={{
-        words: find('save'),
+        words: find(props.isBeforeGoingBack ? 'saveAndGo' : 'save'),
         press: () => {
-          if (isReady) save({ message, thumbnail: picture.thumbnail });
+          if (message.trim() !== '') save(message);
         },
       }}
       cancel={{ words: find('cancel'), press: cancel }}
@@ -43,7 +42,6 @@ export function MomentDialog({ api, projectTitle, save, cancel }: MomentDialogPr
           change={setMessage}
           mostChars={MOST_MESSAGE_CHARS}
         />
-        <PicturePreview api={api} picture={picture} />
       </div>
     </DialogBox>
   );

@@ -1,15 +1,68 @@
 {
+  "title": "取樣器",
+  "description": "上傳或錄一段聲音，設定它錄音時的音高，再用設定樂器把它當作樂器來演奏。",
+  "templates": {
+    "sampler": "取樣器"
+  },
   "sampler": {
-    "label": "取樣器"
+    "label": "取樣器",
+    "help": "點一下打開取樣器工具，它會設定裡面的取樣樂器。"
   },
   "sample-instrument": {
-    "label": "樣本",
+    "label": "取樣",
     "slots": {
-      "name": "姓名",
-      "file": "文件",
-      "pitch": "瀝青",
+      "name": "名稱",
+      "file": "檔案",
+      "pitch": "音高",
       "octave": "八度",
       "cents": "音分"
-    }
+    },
+    "help": "用一個在這個音高錄的聲音檔案，做出一個有這個名字的樂器，給設定樂器使用。"
+  },
+  "tool": {
+    "title": "取樣器",
+    "line": "錄一段聲音，把它當作音符來演奏",
+    "sound": "聲音",
+    "pitch": "錄音時的音高",
+    "useIt": "用「設定樂器 {name}」來演奏它。",
+    "noFile": "還沒有聲音。",
+    "upload": "上傳聲音",
+    "refused": "這個檔案不能用。請選一個 20 MB 以內的聲音檔案。",
+    "playSample": "播放這段聲音",
+    "playPitch": "播放這個音高",
+    "noSampler": "這個專案還沒有取樣器積木。",
+    "addSampler": "加一個取樣器積木",
+    "record": "錄音",
+    "stopRecording": "停止",
+    "recording": "錄音中… 按停止，就會把它當作取樣。",
+    "micRefused": "不能使用麥克風。請在瀏覽器裡允許，或改成上傳聲音。",
+    "tuner": "調音器",
+    "tuneWhat": "上傳或錄一段聲音來調音。",
+    "finding": "正在找音高…",
+    "noPitch": "這段聲音沒有清楚的音高。",
+    "heard": "聽起來像 {note}（{hz} Hz），和 {target} 差 {cents} 音分。",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "重設",
+    "listen": "用麥克風調音",
+    "listening": "正在聽… 唱一個音，或彈一個音。",
+    "liveHeard": "你聽起來像 {note}，和 {target} 差 {cents} 音分。",
+    "wave": "聲音的波形",
+    "made": "已做好取樣器積木。按復原就能拿回來。"
+  },
+  "edits": {
+    "addSampler": "加一個取樣器積木",
+    "change": "修改取樣",
+    "chooseFile": "選擇取樣的聲音"
+  },
+  "custom-sample": {
+    "label": "聲音檔案取樣",
+    "slots": {
+      "file": "檔案",
+      "pitch": "音高",
+      "octave": "八度"
+    },
+    "help": "把聲音檔案當作樂器來演奏，它是在這個音高錄的。把它插進設定樂器積木。"
   }
 }

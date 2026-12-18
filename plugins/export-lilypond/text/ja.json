@@ -1,1 +1,38 @@
-{}
+{
+  "title": "LilyPond 書き出し",
+  "description": "プロジェクトが鳴らす音楽を LilyPond ファイルで保存します。LilyPond で印刷用の楽ふにできます。",
+  "label": "LilyPond の楽ふ",
+  "settings": {
+    "title": {
+      "label": "楽譜のタイトル（空のとき: プロジェクトのタイトル）"
+    },
+    "fileName": {
+      "label": "ファイル名（空のとき: プロジェクトのタイトル）"
+    },
+    "author": {
+      "label": "作者（作曲者として書かれます）"
+    },
+    "includesMidi": {
+      "label": "MIDI ファイルも作る"
+    },
+    "includesTablature": {
+      "label": "ギターのタブ譜を加える"
+    },
+    "dedication": {
+      "label": "献辞"
+    },
+    "copyright": {
+      "label": "著作権"
+    },
+    "tagline": {
+      "label": "下の行（空のとき: いつもの行）"
+    }
+  },
+  "save-lilypond": {
+    "label": "LilyPond で保存",
+    "slots": {
+      "file": "ファイル"
+    },
+    "help": "この実行でこれまでに鳴った音楽を LilyPond ファイルとして保存します。"
+  }
+}

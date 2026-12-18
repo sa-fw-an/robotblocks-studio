@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ภาพบล็อก",
+  "description": "บันทึกภาพบล็อกของคุณเป็นไฟล์ SVG หรือ PNG",
+  "svgLabel": "ภาพบล็อก (SVG)",
+  "pngLabel": "ภาพบล็อก (PNG)",
+  "shortcuts": {
+    "svg": {
+      "keys": "Alt+B",
+      "action": "บันทึกภาพของบล็อก (SVG)"
+    }
+  }
+}

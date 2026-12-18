@@ -1,48 +1,130 @@
 {
+  "title": "音色",
+  "description": "用合成器、包絡和濾波器設計你自己的樂器，再用設定樂器來演奏它。",
   "timbre": {
     "label": "音色",
     "slots": {
-      "name": "姓名"
-    }
+      "name": "名稱"
+    },
+    "help": "點一下打開音色工具。裡面的積木會做出一個有這個名字的樂器，給設定樂器使用。"
   },
   "oscillator": {
+    "label": "振盪器",
     "slots": {
       "type": "類型",
-      "partials": "部分"
+      "partials": "分音"
+    },
+    "help": "放在音色積木裡：這個樂器是一個簡單的合成器，用這種波形和它最前面的幾個分音。",
+    "options": {
+      "sine": "正弦波",
+      "square": "方波",
+      "triangle": "三角波",
+      "sawtooth": "鋸齒波"
     }
   },
   "am-synth": {
-    "label": "AM合成器",
+    "label": "AM 合成器",
     "slots": {
-      "harmonicity": "和諧性"
-    }
+      "harmonicity": "和諧度"
+    },
+    "help": "放在音色積木裡：這個樂器是振幅調變器，用一個波形改變另一個波形的大小聲。"
   },
   "fm-synth": {
-    "label": "調頻合成器",
+    "label": "FM 合成器",
     "slots": {
-      "modulation": "調製指數"
-    }
+      "modulation": "調變指數"
+    },
+    "help": "放在音色積木裡：這個樂器是頻率調變器，用一個波形改變另一個波形的音高。"
   },
   "duo-synth": {
-    "label": "二重奏合成器",
+    "label": "雙音合成器",
     "slots": {
       "rate": "顫音率",
       "intensity": "顫音強度"
-    }
+    },
+    "help": "放在音色積木裡：這個樂器是兩個聲音一起，帶有這個顫音。"
   },
   "envelope": {
+    "label": "包絡",
     "slots": {
-      "attack": "攻擊",
-      "decay": "衰變",
-      "sustain": "維持",
-      "release": "發布"
-    }
+      "attack": "起音",
+      "decay": "衰減",
+      "sustain": "延持",
+      "release": "釋音"
+    },
+    "help": "放在音色積木裡：每個音符怎麼升起、降到持續的音量，再慢慢消失，從 0 到 100。"
   },
   "filter": {
+    "label": "濾波器",
     "slots": {
       "type": "類型",
       "rolloff": "滾降",
       "frequency": "頻率"
+    },
+    "help": "放在音色積木裡：每個音符都經過這個濾波器演奏，它會拿掉一部分的聲音。",
+    "options": {
+      "highpass": "高通",
+      "lowpass": "低通",
+      "bandpass": "帶通",
+      "highshelf": "高架",
+      "lowshelf": "低架",
+      "notch": "陷波",
+      "allpass": "全通",
+      "peaking": "峰值"
     }
+  },
+  "partial": {
+    "label": "分音",
+    "slots": {
+      "weight": "比重"
+    },
+    "help": "放在音色積木裡：下一個泛音有多大聲，從 0 到 1。第一個分音就是音符本身。"
+  },
+  "tool": {
+    "title": "音色",
+    "line": "塑造你自己的樂器聲音",
+    "useIt": "用「設定樂器 {name}」來演奏它。",
+    "play": "播放",
+    "synth": "合成器",
+    "kinds": {
+      "oscillator": "振盪器",
+      "am": "AM 合成器",
+      "fm": "FM 合成器",
+      "duo": "雙音合成器"
+    },
+    "envelope": "包絡",
+    "effects": "效果",
+    "pickEffect": "選一個效果，把它加進音色。",
+    "effectKinds": {
+      "tremolo": "震音",
+      "vibrato": "顫音",
+      "chorus": "合唱效果",
+      "phaser": "相位效果",
+      "distortion": "破音"
+    },
+    "effectSettings": {
+      "rate": "速率",
+      "depth": "深度",
+      "intensity": "強度",
+      "delay": "延遲（毫秒）",
+      "octaves": "八度數",
+      "base": "基準頻率",
+      "amount": "破音程度"
+    },
+    "filters": "濾波器",
+    "addFilter": "加一個濾波器",
+    "partials": "分音",
+    "addPartial": "加一個分音",
+    "remove": "移除",
+    "noTimbre": "這個專案還沒有音色積木。",
+    "addTimbre": "加一個音色積木",
+    "made": "已做好音色積木。按復原就能拿回來。"
+  },
+  "edits": {
+    "addTimbre": "加一個音色積木",
+    "change": "修改音色",
+    "chooseSynth": "選擇音色的合成器",
+    "add": "加進音色",
+    "remove": "從音色移除"
   }
 }

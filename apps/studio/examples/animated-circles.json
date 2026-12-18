@@ -8,7 +8,7 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 },
+    { "name": "turtle", "version": 2 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 }
   ],
@@ -19,13 +19,13 @@
     { "top": "b0", "x": 40, "y": 1340 },
     { "top": "b18", "x": 40, "y": 127 },
     { "top": "b26", "x": 40, "y": 214 },
-    { "top": "b34", "x": 268, "y": 40 },
+    { "top": "b34", "x": 268, "y": 463 },
     { "top": "b42", "x": 40, "y": 690 },
     { "top": "b50", "x": 40, "y": 40 },
     { "top": "b58", "x": 40, "y": 1166 },
     { "top": "b67", "x": 40, "y": 1253 },
-    { "top": "b90", "x": 268, "y": 1085 },
-    { "top": "b120", "x": 268, "y": 690 }
+    { "top": "b90", "x": 268, "y": 1508 },
+    { "top": "b120", "x": 268, "y": 1113 }
   ],
   "blocks": {
     "b7": { "name": "logic.change-by", "slots": { "name": "box1", "by": 10 }, "next": "b4" },

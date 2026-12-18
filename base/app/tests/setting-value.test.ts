@@ -76,3 +76,21 @@ test('a stored Block style of Classic is kept; anything else is Soft', () => {
   expect(readBaseSettings({ 'app.blockStyle': 'classic' }, ['en']).blockStyle).toBe('classic');
   expect(readBaseSettings({ 'app.blockStyle': 'neon' }, ['en']).blockStyle).toBe('soft');
 });
+
+const SHELL: SettingDefinition = {
+  name: 'shell',
+  label: 'sea.shell',
+  scope: 'project',
+  type: 'choice',
+  default: 'round',
+  choices: ['round', 'spiral'],
+  moreChoices: (project) => Object.keys(project.settings.sea ?? {}),
+};
+
+test('a choice the plugin adds from the project fits when the project is given', () => {
+  const project = makeStartProject({ sea: { conch: true } });
+
+  expect(settingValue(SHELL, 'conch', project)).toBe('conch');
+  expect(settingValue(SHELL, 'conch')).toBe('round');
+  expect(settingValue(SHELL, 'pearl', project)).toBe('round');
+});

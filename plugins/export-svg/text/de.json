@@ -1,1 +1,17 @@
-{}
+{
+  "title": "SVG-Export",
+  "description": "Speichert die Zeichnung der Bühne als SVG-Datei: Linien, Füllungen und Wörter als Formen, die bei jeder Größe scharf bleiben.",
+  "label": "Bühnenzeichnung (SVG)",
+  "labelNow": "Bühnenzeichnung, wie sie jetzt ist (SVG)",
+  "save-svg": {
+    "label": "als SVG speichern",
+    "slots": {
+      "file": "Datei"
+    },
+    "help": "Speichert die Zeichnung der Bühne, wie sie jetzt ist, als SVG-Datei."
+  },
+  "no-background": {
+    "label": "kein Hintergrund",
+    "help": "Lässt den Hintergrund in den SVG-Dateien weg, die dieser Lauf speichert, sodass die Zeichnung auf einem durchsichtigen Hintergrund liegt."
+  }
+}

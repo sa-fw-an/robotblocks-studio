@@ -119,6 +119,16 @@ test("the window's settings show the preset's values until the user changes them
   expect(windowSettings.read()['app.textSize']).toBe('small');
 });
 
+test("a setting reset to null in Settings shows the preset's value again", async () => {
+  const { pluginSet, userSettings } = await startPluginSet('starter');
+  const windowSettings = withPresetUnderneath(userSettings, pluginSet);
+  await windowSettings.change('app.textSize', 'small');
+
+  await windowSettings.change('app.textSize', null);
+
+  expect(windowSettings.read()['app.textSize']).toBe('large');
+});
+
 test('choosing a preset settles once the app is built for it', async () => {
   const { pluginSet } = await startPluginSet('music');
 

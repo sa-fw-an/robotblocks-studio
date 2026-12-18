@@ -1,6 +1,12 @@
 {
+  "title": "Échantillonneur",
+  "description": "Envoie ou enregistre un son, indique la hauteur à laquelle il a été enregistré, et joue-le comme un instrument avec définir l'instrument.",
+  "templates": {
+    "sampler": "échantillonneur"
+  },
   "sampler": {
-    "label": "échantillonneur"
+    "label": "échantillonneur",
+    "help": "Clique pour ouvrir l'outil Échantillonneur, qui règle l'instrument échantillon à l'intérieur."
   },
   "sample-instrument": {
     "label": "échantillon",
@@ -10,6 +16,53 @@
       "pitch": "hauteur",
       "octave": "octave",
       "cents": "cents"
-    }
+    },
+    "help": "Crée un instrument avec ce nom à partir d'un fichier son enregistré à cette hauteur, pour définir l'instrument."
+  },
+  "tool": {
+    "title": "Échantillonneur",
+    "line": "Enregistre un son et joue-le comme des notes",
+    "sound": "Son",
+    "pitch": "Enregistré à",
+    "useIt": "Joue-le avec définir l'instrument {name}.",
+    "noFile": "Pas encore de son.",
+    "upload": "Envoyer un son",
+    "refused": "Ce fichier ne peut pas être utilisé. Choisis un fichier son de 20 Mo ou moins.",
+    "playSample": "Jouer le son",
+    "playPitch": "Jouer la hauteur",
+    "noSampler": "Ce projet n'a pas encore de bloc échantillonneur.",
+    "addSampler": "Ajouter un bloc échantillonneur",
+    "record": "Enregistrer",
+    "stopRecording": "Arrêter",
+    "recording": "Enregistrement… Appuie sur Arrêter pour l'utiliser comme échantillon.",
+    "micRefused": "Le micro ne peut pas être utilisé. Autorise-le dans le navigateur, ou envoie plutôt un son.",
+    "tuner": "Accordeur",
+    "tuneWhat": "Envoie ou enregistre un son pour l'accorder.",
+    "finding": "Recherche de la hauteur…",
+    "noPitch": "Ce son n'a pas de hauteur claire.",
+    "heard": "On dirait {note} ({hz} Hz), à {cents} cents de {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Réinitialiser",
+    "listen": "Accorder avec le microphone",
+    "listening": "J'écoute… Chante ou joue une note.",
+    "liveHeard": "Tu sonnes comme {note}, à {cents} cents de {target}.",
+    "wave": "La forme d'onde du son",
+    "made": "Bloc échantillonneur créé. Annuler le retire."
+  },
+  "edits": {
+    "addSampler": "Ajouter un bloc échantillonneur",
+    "change": "Changer l'échantillon",
+    "chooseFile": "Choisir le son de l'échantillon"
+  },
+  "custom-sample": {
+    "label": "échantillon de fichier son",
+    "slots": {
+      "file": "fichier",
+      "pitch": "hauteur",
+      "octave": "octave"
+    },
+    "help": "Joue un fichier son comme un instrument, enregistré à cette hauteur. Branche-le dans définir l'instrument."
   }
 }

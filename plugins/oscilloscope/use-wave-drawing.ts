@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { PluginApi, ThreadId } from '@rbs/plugin-api';
 import type { SoundScopeService, ThreadWave } from '../sound/services';
+import type { BoxSize } from './use-box-size';
 import { wavePoints } from './wave-points';
 
 const LINE_WIDTH = 2;
@@ -50,12 +51,18 @@ function isSameThreads(first: readonly ThreadId[], second: readonly ThreadWave[]
   );
 }
 
-/** What the view draws: the threads that have sounded, and the box holding one canvas for each, in that order. */
-export type WaveDrawing = { threads: ThreadId[]; boxRef: RefObject<HTMLDivElement | null> };
+/** How to draw: the box holding one canvas per thread, its size, the zoom, and whether the picture is paused. */
+export type WaveView = {
+  boxRef: RefObject<HTMLDivElement | null>;
+  size: BoxSize;
+  zoom: number;
+  isPaused: boolean;
+};
 
-/** Draws each thread's sound on every screen frame, one wave per turtle. Paused, it draws the last waves once, and again on each zoom. */
-export function useWaveDrawing(api: PluginApi, zoom: number, isPaused: boolean): WaveDrawing {
-  const boxRef = useRef<HTMLDivElement>(null);
+/** Draws each thread's sound on every screen frame, one wave per turtle, and gives the threads that have sounded.
+ * Paused, it draws the last waves once, and again on each zoom or resize. */
+export function useWaveDrawing(api: PluginApi, view: WaveView): ThreadId[] {
+  const { boxRef, size, zoom, isPaused } = view;
   const lastWaves = useRef<ThreadWave[]>([]);
   const [threads, setThreads] = useState<ThreadId[]>([]);
   useEffect(() => {
@@ -75,6 +82,6 @@ export function useWaveDrawing(api: PluginApi, zoom: number, isPaused: boolean):
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [api, zoom, isPaused, threads]);
-  return { threads, boxRef };
+  }, [api, boxRef, size, zoom, isPaused, threads]);
+  return threads;
 }

@@ -29,6 +29,12 @@ export function makeFakeMessages() {
 
 type FakeMessages = ReturnType<typeof makeFakeMessages>;
 
+// A Play of a tool's own program records the program's title, and the blocks it pauses at.
+function playCall(seed: number, options?: Parameters<RunEngine['play']>[1]): (string | number)[] {
+  if (options?.program === undefined) return ['play', seed];
+  return ['play', options.program.read().title, (options.pauseAt ?? []).join(' ')];
+}
+
 /** An Engine that only records calls, counts the times it was asked to show drawings, and sends the run messages a real one would. */
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunState = 'stopped';
@@ -42,7 +48,7 @@ export function makeFakeEngine(messages: FakeMessages) {
   }
   const engine: RunEngine & DrawingEngine = {
     status: () => status,
-    play: (seed) => become(['play', seed], 'running', 'run.started'),
+    play: (seed, options) => become(playCall(seed, options), 'running', 'run.started'),
     step: (seed) => become(['step', seed], 'paused', 'run.paused'),
     clickStack: (top, seed) => become(['clickStack', top, seed], 'running', 'run.started'),
     stop: () => {

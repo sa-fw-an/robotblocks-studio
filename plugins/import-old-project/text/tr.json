@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music Blocks Projeleri",
+  "description": "Music Blocks ile kaydedilmiş projeleri (.tb dosyaları ve HTML olarak kaydedilmiş sayfalar) burada proje olarak açar. Burada karşılığı olmayan bloklar gri blok olarak kalır, böylece geri kalanı yine çalışır.",
+  "notOldProject": "Bu dosya bir Music Blocks projesi değil. Bir .tb dosyası ya da Music Blocks'un HTML olarak kaydettiği bir sayfayı aç.",
+  "damaged": "Bu Music Blocks projesi bozuk: blokları okunamıyor.",
+  "skippedOne": "Bu Music Blocks projesi, bu uygulamada olmayan 1 blok kullanıyor. Gri bir blok olarak görünür ve kümesi oraya gelince durur: {names}.",
+  "skippedMany": "Bu Music Blocks projesi, bu uygulamada olmayan {count} blok kullanıyor. Gri bloklar olarak görünürler ve bir küme onlardan birine gelince durur: {names}.",
+  "unknownDrums": "Music Blocks, bilmediği davul adları için kick davulunu çalardı, bu yüzden bunlar burada da kick davulunu çalar: {names}."
+}

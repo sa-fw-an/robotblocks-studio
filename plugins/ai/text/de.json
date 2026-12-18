@@ -1,1 +1,124 @@
-{}
+{
+  "title": "Fragen",
+  "description": "Frag eine KI zu deinem Projekt: ein Tipp, wenn dein Programm schiefgeht, eine Melodie aus ein paar Wörtern oder ein Gespräch über das, was du gemacht hast. Braucht den gemeinsamen Server mit eingerichtetem KI-Teil.",
+  "tools": {
+    "ask": "Fragen",
+    "askLine": "Antworten zu diesem Projekt"
+  },
+  "modes": {
+    "label": "Was Fragen macht",
+    "helper": "Helfer",
+    "tune": "Melodiemacher",
+    "reflection": "Rückblick"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Gib mir einen Tipp",
+      "explain": "Erklär mein Projekt",
+      "fix": "Repariere es"
+    },
+    "tune": {
+      "happy": "Mach eine fröhliche Melodie"
+    }
+  },
+  "debugger": {
+    "label": "KI-Fehlersucher",
+    "help": "Klick, um Fragen als Helfer zu öffnen: Chatte über dein Programm, hol dir einen Tipp, wenn es schiefgeht, oder lass ein ganzes Projekt machen oder ändern."
+  },
+  "tune-maker": {
+    "label": "KI-Melodiemacher",
+    "help": "Klick, um Fragen als Melodiemacher zu öffnen: Chatte über die Melodie, die du willst, ändere sie mit ein paar Wörtern und füge sie als Blöcke hinzu."
+  },
+  "reflection": {
+    "label": "KI-Rückblick",
+    "help": "Klick, um Fragen für einen Rückblick zu öffnen: Wenn du ein Projekt gemacht hast, chatte mit einem Mentor darüber und hol dir dann eine Zusammenfassung, was du gelernt hast."
+  },
+  "debug": {
+    "question": "Stell eine Frage oder sag, was gemacht oder geändert werden soll",
+    "example": "Warum spielt meine Melodie nicht?",
+    "log": "Dein Chat mit dem Helfer",
+    "intro": "Frag etwas zu deinem Projekt oder sag, was ich bauen oder ändern soll.",
+    "made": "Hier ist ein Programm.",
+    "codeLabel": "Das Programm als Code",
+    "showCode": "Den Code zeigen",
+    "cantRead": "Die App kann dieses Programm noch nicht lesen: {problem} Bitte mich, es zu reparieren.",
+    "playing": "Das Programm ist in deinem Projekt und spielt. Einmal Rückgängig nimmt es zurück.",
+    "notPlaying": "Das Programm ist in deinem Projekt, aber bei Spielen startet nichts. Einmal Rückgängig nimmt es zurück.",
+    "makeChange": "Diese Änderung machen",
+    "makeChangeWords": "Ja, bitte mach diese Änderung in meinem Projekt."
+  },
+  "tune": {
+    "wish": "Welche Melodie soll ich machen?",
+    "example": "eine fröhliche Melodie in C",
+    "made": "Hier ist deine Melodie.",
+    "abc": "Die Melodie in ABC-Notation",
+    "added": "Die Melodie ist als Starten-Blockstapel hinzugefügt. Einmal Rückgängig nimmt sie zurück.",
+    "noReader": "Die Melodie kann nicht gelesen werden: Das Plugin ABC-Dateien ist aus.",
+    "noNotes": "Die Melodie hat keine Noten zum Hinzufügen. Versuch, eine andere zu machen.",
+    "log": "Dein Chat mit dem Melodiemacher",
+    "intro": "Sag, welche Melodie du willst, und ich baue sie aus Blöcken.",
+    "showAbc": "ABC zeigen",
+    "play": "Die Melodie spielen",
+    "stop": "Anhalten"
+  },
+  "reflect": {
+    "intro": "Sprich über das, was du gemacht hast, und fasse dann zusammen, was du gelernt hast.",
+    "start": "Gespräch beginnen",
+    "talk": "Dein Gespräch mit dem Mentor",
+    "mentor": "Mentor",
+    "answer": "Deine Antwort",
+    "sumUp": "Jetzt zusammenfassen",
+    "summary": "Zusammenfassung",
+    "mentors": {
+      "guide": "Begleiter",
+      "music": "Musik",
+      "code": "Code"
+    },
+    "floor": {
+      "0": "Welcher Teil deines Projekts gefällt dir am besten?",
+      "1": "Was würdest du ändern, wenn du mehr Zeit hättest?",
+      "2": "Was hast du zuerst ausprobiert?"
+    },
+    "closing": "Danke, dass du über deine Arbeit gesprochen hast.",
+    "closingNext": "Danke, dass du über deine Arbeit gesprochen hast. Nächstes Mal willst du: {nextStep}"
+  },
+  "status": {
+    "checking": "Server wird geprüft…",
+    "asking": "Denke nach…",
+    "stillWorking": "Ich arbeite noch daran. Eine lange Antwort kann ein paar Minuten dauern."
+  },
+  "problems": {
+    "noAnswer": "Der Server hat nicht geantwortet. Prüfe, ob er läuft, und versuch es noch einmal.",
+    "tooMany": "Das waren viele Fragen. Warte eine Minute und frag dann noch einmal.",
+    "badRequest": "Die Frage war zu lang oder leer. Mach sie kürzer und versuch es noch einmal.",
+    "badKey": "Die KI ist nicht richtig eingerichtet: Der Schlüssel des Servers ist falsch. Frag die Person, die den Server betreibt.",
+    "modelNotFound": "Die KI ist nicht richtig eingerichtet: Der Server nennt ein Modell, das es nicht gibt. Frag die Person, die den Server betreibt.",
+    "providerBusy": "Die KI ist gerade beschäftigt. Warte eine Minute und frag dann noch einmal.",
+    "refused": "Die KI hat die Frage nicht angenommen. Versuch, sie anders zu formulieren.",
+    "providerDown": "Die KI antwortet gerade nicht. Versuch es später noch einmal.",
+    "badAnswer": "Die Antwort der KI konnte nicht gelesen werden. Versuch es noch einmal.",
+    "tooLong": "Der KI ist der Platz ausgegangen, bevor sie ihre Antwort fertig hatte. Bitte die Person, die den Server betreibt, ein Modell zu wählen, das nicht erst nachdenkt, oder AI_REASONING_EFFORT einzustellen.",
+    "noCredit": "Das KI-Konto hat kein Guthaben mehr, deshalb hilft nochmal Versuchen nicht. Bitte die Person, die den Server betreibt, das KI-Konto zu prüfen.",
+    "tooManyToday": "Du hast heute viel gefragt. Komm morgen wieder, um mehr zu fragen.",
+    "allUsedToday": "Fragen hat heute für alle so viel geantwortet, wie es kann. Versuch es morgen noch einmal."
+  },
+  "chat": {
+    "newChat": "Neuer Chat",
+    "send": "Senden",
+    "you": "Du",
+    "ai": "KI",
+    "put": "In mein Projekt einfügen",
+    "starters": "Schnellstart",
+    "note": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
+    "save": "Den Chat speichern",
+    "showBlocks": "Diese Blöcke im Arbeitsplatz zeigen",
+    "learnMore": "Mehr erfahren"
+  },
+  "put": {
+    "where": "Wohin soll es?",
+    "replace": "Meinen Blockstapel ersetzen",
+    "add": "Als neuen Blockstapel hinzufügen",
+    "cancel": "Abbrechen",
+    "done": "In deinem Projekt. Rückgängig nimmt es zurück."
+  }
+}

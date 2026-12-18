@@ -11,6 +11,8 @@ value the blocks inside the status block pick.
 
 ## The tool
 
+- **Play**, first in the bar, plays the project as the app's Play does. The status line says
+  whether values are following a run.
 - It reads `api.engine.listThreads()` four times a second on a page timer. Each row shows the
   thread's name, its run time in seconds, and its fields. Stopped, it says nothing is running.
 - The blocks inside the status block pick the columns: each `logic.print` there adds a
@@ -61,7 +63,7 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 
 ## Needs
 
-- `tools`: the Tools palette, and the `tools` service to read the blocks inside the status block.
+- `tools`: the Tool blocks palette, and the `tools` service to read the blocks inside the status block.
 
 ## Optional needs
 

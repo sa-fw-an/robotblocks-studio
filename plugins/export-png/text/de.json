@@ -1,1 +1,6 @@
-{}
+{
+  "title": "PNG-Export",
+  "description": "Speichert ein Bild der Bühne als PNG-Datei, genau so, wie die Bühne am Ende eines Durchlaufs aussieht.",
+  "label": "Bühnenbild (PNG)",
+  "labelNow": "Bühnenbild, wie es jetzt ist (PNG)"
+}

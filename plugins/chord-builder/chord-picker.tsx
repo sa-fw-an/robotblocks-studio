@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Dropdown, ToolChoices } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { chordNames } from './chords';
 import type { ChordName, Mode } from './chords';
@@ -17,22 +18,22 @@ type KeyPickerProps = { api: PluginApi; chosen: Key; changeKey: (key: Key) => vo
 
 /** The list of keys in every mode. The chords stay on their steps: a numeral means the same step in any key. */
 export function KeyPicker({ api, chosen, changeKey }: KeyPickerProps): ReactNode {
+  const label = api.text.find('key');
   return (
-    <label className="rbs-tool-row">
-      {api.text.find('key')}
-      <select
+    <label className="rbs-tool-field">
+      {label}
+      <Dropdown
+        label={label}
+        options={KEYS.map((key) => ({
+          value: keyValue(key),
+          label: api.text.find(`keys.${key.mode}.${key.tonic}`),
+        }))}
         value={keyValue(chosen)}
-        onChange={(event) => {
-          const key = KEYS.find((known) => keyValue(known) === event.target.value);
+        onChange={(value) => {
+          const key = KEYS.find((known) => keyValue(known) === value);
           if (key !== undefined) changeKey(key);
         }}
-      >
-        {KEYS.map((key) => (
-          <option key={keyValue(key)} value={keyValue(key)}>
-            {api.text.find(`keys.${key.mode}.${key.tonic}`)}
-          </option>
-        ))}
-      </select>
+      />
     </label>
   );
 }
@@ -43,24 +44,21 @@ type BeatsPickerProps = {
   change: (beatsPerBar: number) => void;
 };
 
-/** The list of how many beats make a bar: 2, 3, 4 or 6. */
+/** Chips for how many beats make a bar: 2, 3, 4 or 6. */
 export function BeatsPicker({ api, chosen, change }: BeatsPickerProps): ReactNode {
+  const label = api.text.find('beatsPerBar');
   return (
-    <label className="rbs-tool-row">
-      {api.text.find('beatsPerBar')}
-      <select
-        value={chosen}
-        onChange={(event) => {
-          change(Number(event.target.value));
+    <div className="rbs-tool-field">
+      <span aria-hidden="true">{label}</span>
+      <ToolChoices
+        label={label}
+        choices={BEAT_CHOICES.map((choice) => ({ value: String(choice), label: String(choice) }))}
+        chosen={String(chosen)}
+        onChoose={(value) => {
+          change(Number(value));
         }}
-      >
-        {BEAT_CHOICES.map((choice) => (
-          <option key={choice} value={choice}>
-            {choice}
-          </option>
-        ))}
-      </select>
-    </label>
+      />
+    </div>
   );
 }
 
@@ -68,23 +66,23 @@ type FamousPickerProps = { api: PluginApi; fill: (famous: FamousProgression) => 
 
 /** The list of famous progressions: picking one fills the beats with it. The list then shows its first line again. */
 export function FamousPicker({ api, fill }: FamousPickerProps): ReactNode {
+  const label = api.text.find('famous');
+  const options = FAMOUS_PROGRESSIONS.map((famous) => ({
+    value: famous.name,
+    label: api.text.find(`famousProgressions.${famous.name}`),
+  }));
   return (
-    <label className="rbs-tool-row">
-      {api.text.find('famous')}
-      <select
+    <label className="rbs-tool-field">
+      {label}
+      <Dropdown
+        label={label}
+        options={[{ value: '', label: api.text.find('pickFamous') }, ...options]}
         value=""
-        onChange={(event) => {
-          const famous = FAMOUS_PROGRESSIONS.find((known) => known.name === event.target.value);
+        onChange={(value) => {
+          const famous = FAMOUS_PROGRESSIONS.find((known) => known.name === value);
           if (famous !== undefined) fill(famous);
         }}
-      >
-        <option value="">{api.text.find('pickFamous')}</option>
-        {FAMOUS_PROGRESSIONS.map((famous) => (
-          <option key={famous.name} value={famous.name}>
-            {api.text.find(`famousProgressions.${famous.name}`)}
-          </option>
-        ))}
-      </select>
+      />
     </label>
   );
 }
@@ -96,22 +94,21 @@ type ChordButtonsProps = {
   pick: (chord: ChordName) => void;
 };
 
-/** A button for each chord of the key's mode: pressing one picks it to place next and plays it. */
+/** A chip for each chord of the key's mode: pressing one picks it to place next and plays it. */
 export function ChordButtons({ api, mode, picked, pick }: ChordButtonsProps): ReactNode {
+  const label = api.text.find('chords');
   return (
-    <div role="group" aria-label={api.text.find('chords')} className="rbs-tool-row">
-      {chordNames(mode).map((chord) => (
-        <button
-          key={chord}
-          type="button"
-          aria-pressed={chord === picked}
-          onClick={() => {
-            pick(chord);
-          }}
-        >
-          {api.text.find(`chordNames.${chord}`)}
-        </button>
-      ))}
+    <div className="rbs-tool-field chord-builder-chords">
+      <span aria-hidden="true">{label}</span>
+      <ToolChoices
+        label={label}
+        choices={chordNames(mode).map((chord) => ({
+          value: chord,
+          label: api.text.find(`chordNames.${chord}`),
+        }))}
+        chosen={picked}
+        onChoose={pick}
+      />
     </div>
   );
 }

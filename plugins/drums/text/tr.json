@@ -1,33 +1,62 @@
 {
+  "title": "Davullar",
+  "description": "Notalarla aynı zamanda çalan davullar ve ses efektleri.",
   "palettes": {
     "drum": "Davul"
   },
+  "templates": {
+    "set-drum": "davul ayarla",
+    "note-drum": "davullu nota",
+    "map-pitch-to-drum": "perdeyi davula eşle"
+  },
+  "errors": {
+    "unknownDrum": "'{name}' adında bir davul, ses efekti ya da gürültü yok."
+  },
+  "picker": {
+    "drums": "Davullar",
+    "bells": "Çanlar",
+    "effects": "Ses efektleri",
+    "animals": "Hayvanlar",
+    "families": "Ses türü",
+    "sounds": "Ses"
+  },
   "sounds": {
-    "kick": "tekme davulu",
+    "kick": "kick davulu",
+    "heavy-kick": "güçlü kick davulu",
     "snare": "trampet",
+    "hard-snare": "sert trampet",
+    "soft-snare": "yumuşak trampet",
+    "snare-roll": "trampet rulosu",
     "tom": "tom tom",
-    "floor-tom": "zemin tom",
+    "high-tom": "tiz tom",
+    "mid-tom": "orta tom",
+    "low-tom": "pes tom",
+    "floor-tom": "floor tom",
     "bass-drum": "bas davul",
-    "cup-drum": "fincan tamburu",
+    "cup-drum": "kupa davulu",
     "darbuka-drum": "darbuka davulu",
     "taiko": "taiko",
-    "hi-hat": "merhaba şapka",
-    "ride-bell": "çana binmek",
+    "hi-hat": "hi-hat",
+    "closed-hi-hat": "kapalı hi-hat",
+    "open-hi-hat": "açık hi-hat",
+    "pedal-hi-hat": "pedal hi-hat",
+    "ride-bell": "ride zili",
     "cow-bell": "inek çanı",
+    "high-cow-bell": "tiz inek çanı",
     "triangle-bell": "üçgen çan",
     "finger-cymbals": "parmak zilleri",
     "chime": "çan",
     "gong": "gong",
-    "clang": "clang",
-    "crash": "çarpma",
+    "clang": "çın",
+    "crash": "crash zili",
     "bottle": "şişe",
     "clap": "alkış",
-    "slap": "tokat",
-    "splash": "sıçrama",
+    "slap": "şaplak",
+    "splash": "şıpırtı",
     "bubbles": "baloncuklar",
     "raindrop": "yağmur damlası",
     "cat": "kedi",
-    "cricket": "kriket",
+    "cricket": "cırcır böceği",
     "dog": "köpek",
     "duck": "ördek"
   },
@@ -35,25 +64,29 @@
     "label": "davul",
     "slots": {
       "drum": "davul"
-    }
+    },
+    "help": "Bir davul çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar."
   },
   "set-drum": {
-    "label": "set davulu",
+    "label": "davulu ayarla",
     "slots": {
       "drum": "davul"
-    }
+    },
+    "help": "İçindeki her perde, aynı ritimle, onun yerine bu davulu çalar."
   },
   "play-effect": {
     "label": "ses efekti",
     "slots": {
       "effect": "efekt"
-    }
+    },
+    "help": "Bir ses efekti çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar."
   },
   "play-noise": {
     "label": "gürültü",
     "slots": {
       "noise": "gürültü"
     },
+    "help": "Beyaz, pembe ya da kahverengi gürültü çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar.",
     "options": {
       "white-noise": "beyaz gürültü",
       "pink-noise": "pembe gürültü",
@@ -65,6 +98,21 @@
     "slots": {
       "drum": "davul",
       "volume": "ses seviyesi"
-    }
+    },
+    "help": "Buradan sonra bu davul bu ses seviyesinde çalar: 0 sessizdir, 100 en yüksektir. Diğer davullar notanın ses seviyesini korur."
+  },
+  "fixed-drum": {
+    "label": "davul",
+    "slots": {
+      "value": "davul"
+    },
+    "help": "Bir davul ya da ses, örneğin kick davulu."
+  },
+  "map-pitch-to-drum": {
+    "label": "perdeyi davula eşle",
+    "slots": {
+      "drum": "davul"
+    },
+    "help": "Buradan sonra içindeki her perde, nerede gelirse gelsin, küme bitene kadar onun yerine bu davulu çalar."
   }
 }

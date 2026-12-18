@@ -1,52 +1,49 @@
 import { useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { ReactNode } from 'react';
+import {
+  ToolActions,
+  ToolChoices,
+  ToolStatusLine,
+  fractionToText,
+  makeFraction,
+} from '@rbs/plugin-api';
+import type { Fraction, PluginApi, ToolProps } from '@rbs/plugin-api';
+import { BeatButtons, MeterSign, timeSignature } from './meter-beats';
 import { makeMeterBlocks, readSetupMeter } from './meter-blocks';
-import { MOST_BEATS, makeMeter, toggleStrongBeat } from './meter-model';
+import { MOST_BEATS, makeMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
 import { useMeterPlayer } from './use-meter-player';
+import './meter-tool.css';
 
-const NUMBER_STYLE: CSSProperties = { width: '5em' };
-// The beat sounding now gets a thick outline, so strong (filled) beats still show while playing.
-const PLAYING_STYLE: CSSProperties = { outline: '3px solid var(--ui-warning)', outlineOffset: 2 };
+// The beat values most meters use, one press away; the boxes still take any other.
+const COMMON_BEAT_VALUES: Fraction[] = [
+  { top: 1, bottom: 2 },
+  { top: 1, bottom: 4 },
+  { top: 1, bottom: 8 },
+  { top: 3, bottom: 8 },
+];
 
-type NumberBoxProps = {
-  label: string;
-  value: number;
-  most: number;
-  change: (value: number) => void;
-};
-
-function NumberBox({ label, value, most, change }: NumberBoxProps): ReactNode {
-  return (
-    <label className="rbs-tool-row">
-      {label}
-      <input
-        type="number"
-        min={1}
-        max={most}
-        value={value}
-        style={NUMBER_STYLE}
-        onChange={(event) => {
-          const typed = Number(event.target.value);
-          if (typed >= 1) change(typed);
-        }}
-      />
-    </label>
-  );
+function fractionText(value: Fraction): string {
+  return fractionToText(makeFraction(value.top, value.bottom));
 }
 
-type PartBoxProps = { label: string; value: number; change: (value: number) => void };
+const COMMON_CHOICES = COMMON_BEAT_VALUES.map((value) => ({
+  value: fractionText(value),
+  label: fractionText(value),
+}));
 
-// One part of the beat value, its top or bottom number: any whole number from 1, as `set-meter` allows.
-function PartBox({ label, value, change }: PartBoxProps): ReactNode {
+type BoxProps = { label: string; value: number; most?: number; change: (value: number) => void };
+
+// Any whole number from 1, as `set-meter` allows; the beats box stops at its most.
+function WholeNumberBox({ label, value, most, change }: BoxProps): ReactNode {
   return (
     <input
       type="number"
+      className="meter-tool-box"
       min={1}
+      max={most}
       aria-label={label}
       value={value}
-      style={NUMBER_STYLE}
       onChange={(event) => {
         const typed = Number(event.target.value);
         if (Number.isInteger(typed) && typed >= 1) change(typed);
@@ -57,25 +54,40 @@ function PartBox({ label, value, change }: PartBoxProps): ReactNode {
 
 type MeterProps = { api: PluginApi; meter: ToolMeter; change: (meter: ToolMeter) => void };
 
-// The beat value as a fraction, like 3/8 for a dotted quarter-note beat.
-function BeatValueBoxes({ api, meter, change }: MeterProps): ReactNode {
+// The beat value as a fraction, like 3/8 for a dotted quarter-note beat, typed or picked from the common ones.
+function BeatValueField({ api, meter, change }: MeterProps): ReactNode {
+  const find = (key: string) => api.text.find(key);
   const { beatValue } = meter;
+  const setValue = (value: Fraction) => {
+    change(makeMeter(meter.beats, value));
+  };
   return (
-    <div role="group" aria-label={api.text.find('beatValue')} className="rbs-tool-row">
-      <span>{api.text.find('beatValue')}</span>
-      <PartBox
-        label={api.text.find('beatValueTop')}
-        value={beatValue.top}
-        change={(top) => {
-          change(makeMeter(meter.beats, { ...beatValue, top }));
-        }}
-      />
-      <span aria-hidden="true">{api.text.find('over')}</span>
-      <PartBox
-        label={api.text.find('beatValueBottom')}
-        value={beatValue.bottom}
-        change={(bottom) => {
-          change(makeMeter(meter.beats, { ...beatValue, bottom }));
+    <div role="group" aria-label={find('beatValue')} className="rbs-tool-section">
+      <span className="rbs-tool-heading">{find('beatValue')}</span>
+      <div className="meter-tool-fraction">
+        <WholeNumberBox
+          label={find('beatValueTop')}
+          value={beatValue.top}
+          change={(top) => {
+            setValue({ ...beatValue, top });
+          }}
+        />
+        <span aria-hidden="true">{find('over')}</span>
+        <WholeNumberBox
+          label={find('beatValueBottom')}
+          value={beatValue.bottom}
+          change={(bottom) => {
+            setValue({ ...beatValue, bottom });
+          }}
+        />
+      </div>
+      <ToolChoices
+        label={find('commonBeatValues')}
+        choices={COMMON_CHOICES}
+        chosen={fractionText(beatValue)}
+        onChoose={(text) => {
+          const [top, bottom] = text.split('/').map(Number);
+          setValue({ top: top ?? 1, bottom: bottom ?? 1 });
         }}
       />
     </div>
@@ -83,76 +95,95 @@ function BeatValueBoxes({ api, meter, change }: MeterProps): ReactNode {
 }
 
 // A new number of beats or beat value starts again from that meter's default strong beats.
-function MeterBoxes({ api, meter, change }: MeterProps): ReactNode {
+function MeterFields({ api, meter, change }: MeterProps): ReactNode {
+  const find = (key: string) => api.text.find(key);
   return (
-    <div className="rbs-tool-row">
-      <NumberBox
-        label={api.text.find('beats')}
-        value={meter.beats}
-        most={MOST_BEATS}
-        change={(beats) => {
-          change(makeMeter(beats, meter.beatValue));
-        }}
-      />
-      <BeatValueBoxes api={api} meter={meter} change={change} />
+    <div className="meter-tool-fields">
+      <label className="rbs-tool-section">
+        <span className="rbs-tool-heading">{find('beats')}</span>
+        <WholeNumberBox
+          label={find('beats')}
+          value={meter.beats}
+          most={MOST_BEATS}
+          change={(beats) => {
+            change(makeMeter(beats, meter.beatValue));
+          }}
+        />
+      </label>
+      <BeatValueField api={api} meter={meter} change={change} />
+      <MeterSign meter={meter} />
     </div>
   );
 }
 
-function BeatButtons({ api, meter, change, playingBeat }: MeterProps & { playingBeat?: number }) {
-  const beats = Array.from({ length: meter.beats }, (_unused, index) => index + 1);
-  return (
-    <div role="group" aria-label={api.text.find('strongBeats')} className="rbs-tool-row">
-      {beats.map((beat) => (
-        <button
-          key={beat}
-          type="button"
-          aria-pressed={meter.strongBeats.includes(beat)}
-          aria-label={api.text.find('beat').replace('{number}', String(beat))}
-          style={beat === playingBeat ? PLAYING_STYLE : undefined}
-          onClick={() => {
-            change(toggleStrongBeat(meter, beat));
-          }}
-        >
-          {beat}
-        </button>
-      ))}
-    </div>
-  );
+function statusWords(api: PluginApi, meter: ToolMeter, isMade: boolean): string {
+  const find = (key: string) => api.text.find(key);
+  if (isMade) return find('status.made');
+  const { top, bottom } = timeSignature(meter);
+  const sign = `${top}/${bottom}`;
+  if (meter.strongBeats.length === 0) return find('status.noStrong').replace('{sign}', sign);
+  return find('status.strong')
+    .replace('{sign}', sign)
+    .replace('{beats}', meter.strongBeats.join(', '));
+}
+
+// The meter being changed, and what the bar's actions do to it.
+function useMeterTool({ api, toolWindow }: ToolProps) {
+  const [meter, setMeter] = useState(() => readSetupMeter(api, toolWindow.openedFrom));
+  const [isMade, setIsMade] = useState(false);
+  const change = (changed: ToolMeter) => {
+    setMeter(changed);
+    setIsMade(false);
+    toolWindow.setUnsavedWork(true);
+  };
+  return {
+    meter,
+    isMade,
+    change,
+    // Back to the meter the tool block holds, as when the tool opened.
+    reset: () => {
+      change(readSetupMeter(api, toolWindow.openedFrom));
+      toolWindow.setUnsavedWork(false);
+    },
+    makeBlocks: () => {
+      makeMeterBlocks(api, meter, toolWindow.openedFrom);
+      toolWindow.setUnsavedWork(false);
+      setIsMade(true);
+    },
+  };
 }
 
 /** The Meter tool: how many beats in a bar, the beat value, and which beats are strong, to hear and write as blocks. */
-export function MeterView({ api, toolWindow }: ToolProps): ReactNode {
-  const [meter, setMeter] = useState(() => readSetupMeter(api, toolWindow.openedFrom));
+export function MeterView(props: ToolProps): ReactNode {
+  const { api } = props;
+  const find = (key: string) => api.text.find(key);
+  const { meter, isMade, change, reset, makeBlocks } = useMeterTool(props);
   const [isPlaying, setIsPlaying] = useState(false);
   const playingBeat = useMeterPlayer(api, meter, isPlaying);
-  const change = (changed: ToolMeter) => {
-    setMeter(changed);
-    toolWindow.setUnsavedWork(true);
-  };
-  const makeBlocks = () => {
-    makeMeterBlocks(api, meter, toolWindow.openedFrom);
-    toolWindow.setUnsavedWork(false);
+  const togglePlay = () => {
+    setIsPlaying(!isPlaying);
   };
   return (
-    <div className="rbs-tool-stack">
-      <MeterBoxes api={api} meter={meter} change={change} />
-      <p style={{ margin: 0, color: 'var(--ui-muted)' }}>{api.text.find('hint')}</p>
-      <BeatButtons api={api} meter={meter} change={change} playingBeat={playingBeat} />
-      <div className="rbs-tool-row">
-        <button
-          type="button"
-          aria-pressed={isPlaying}
-          onClick={() => {
-            setIsPlaying(!isPlaying);
-          }}
-        >
-          {api.text.find(isPlaying ? 'stop' : 'play')}
-        </button>
-        <button type="button" onClick={makeBlocks}>
-          {api.text.find('makeBlocks')}
-        </button>
+    <div className="rbs-tool-recipe">
+      <ToolActions
+        main={{
+          name: 'play',
+          label: find(isPlaying ? 'stop' : 'play'),
+          icon: isPlaying ? 'stop' : 'play',
+          act: togglePlay,
+        }}
+        others={[{ name: 'make', label: find('makeBlocks'), icon: 'blocks', act: makeBlocks }]}
+        more={{
+          label: find('more'),
+          items: [{ name: 'reset', label: find('reset'), icon: 'undo', act: reset }],
+        }}
+      />
+      <div className="rbs-tool-recipe-body meter-tool-body">
+        <MeterFields api={api} meter={meter} change={change} />
+        <BeatButtons api={api} meter={meter} change={change} playingBeat={playingBeat} />
+        <p className="meter-tool-hint">{find('hint')}</p>
       </div>
+      <ToolStatusLine words={statusWords(api, meter, isMade)} />
     </div>
   );
 }

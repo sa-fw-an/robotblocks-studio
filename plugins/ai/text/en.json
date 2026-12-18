@@ -1,34 +1,51 @@
 {
-  "title": "AI tools",
-  "description": "Ask an AI for a hint when your program goes wrong, for a tune made from a few words, or to talk about what you made. Needs the shared server with its AI part set up.",
+  "title": "Ask",
+  "description": "Ask an AI about your project: a hint when your program goes wrong, a tune made from a few words, or a talk about what you made. Needs the shared server with its AI part set up.",
   "tools": {
-    "debugger": "AI Debugger",
-    "tune-maker": "AI Tune Maker",
-    "reflection": "AI Reflection"
+    "ask": "Ask",
+    "askLine": "Answers about this project"
+  },
+  "modes": {
+    "label": "What Ask does",
+    "helper": "Helper",
+    "tune": "Tune maker",
+    "reflection": "Reflection"
+  },
+  "starters": {
+    "helper": {
+      "hint": "Give me a hint",
+      "explain": "Explain my project",
+      "fix": "Fix it"
+    },
+    "tune": {
+      "happy": "Make a happy tune"
+    }
   },
   "debugger": {
     "label": "AI debugger",
-    "help": "Click to open the AI Debugger: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
+    "help": "Click to open Ask as the Helper: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
   },
   "tune-maker": {
     "label": "AI tune maker",
-    "help": "Click to open the AI Tune Maker: chat about the tune you want, change it with a few words, and add it as blocks."
+    "help": "Click to open Ask as the Tune maker: chat about the tune you want, change it with a few words, and add it as blocks."
   },
   "reflection": {
     "label": "AI reflection",
-    "help": "Click to open AI Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
+    "help": "Click to open Ask for a Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
   },
   "debug": {
     "question": "Ask a question, or say what to make or change",
     "example": "Why doesn't my tune play?",
-    "log": "Your chat with the AI Debugger",
-    "intro": "Ask why your program goes wrong, or tell me what to make or change, like “a drum beat with a spinning star” or “make it faster”. I see your blocks and the last error.",
+    "log": "Your chat with the Helper",
+    "intro": "Ask about your project, or say what to make or change.",
     "made": "Here is a program.",
     "codeLabel": "The program as code",
     "showCode": "Show the code",
     "cantRead": "The app can't read this program yet: {problem} Ask me to fix it.",
     "playing": "The program is in your project and playing. One undo takes it back.",
-    "notPlaying": "The program is in your project, but nothing starts on Play. One undo takes it back."
+    "notPlaying": "The program is in your project, but nothing starts on Play. One undo takes it back.",
+    "makeChange": "Make this change",
+    "makeChangeWords": "Yes, please make that change in my project."
   },
   "tune": {
     "wish": "What tune shall I make?",
@@ -38,12 +55,14 @@
     "added": "The tune is added as Start stacks. One undo takes it back.",
     "noReader": "The tune can't be read: the ABC Files plugin is off.",
     "noNotes": "The tune has no notes to add. Try making another one.",
-    "log": "Your chat with the AI Tune Maker",
-    "intro": "Tell me about a tune, like “a happy tune in C”. Then ask for changes, like “slower” or “add a second part”.",
-    "showAbc": "Show the ABC"
+    "log": "Your chat with the Tune maker",
+    "intro": "Say what tune you want, and I make it as blocks.",
+    "showAbc": "Show the ABC",
+    "play": "Play the tune",
+    "stop": "Stop"
   },
   "reflect": {
-    "intro": "Made something? Talk about it with an AI mentor, then sum up what you learned. Nothing is kept once you close this window.",
+    "intro": "Talk about what you made, then sum up what you learned.",
     "start": "Start talking",
     "talk": "Your talk with the mentor",
     "mentor": "Mentor",
@@ -54,11 +73,19 @@
       "guide": "Guide",
       "music": "Music",
       "code": "Code"
-    }
+    },
+    "floor": {
+      "0": "What part of your project do you like best?",
+      "1": "What would you change if you had more time?",
+      "2": "What did you try first?"
+    },
+    "closing": "Thanks for talking about your work.",
+    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}"
   },
   "status": {
     "checking": "Checking the server…",
-    "asking": "Thinking…"
+    "asking": "Thinking…",
+    "stillWorking": "Still working on it. A long answer can take a few minutes."
   },
   "problems": {
     "noAnswer": "The server did not answer. Check that it is running, then try again.",
@@ -71,21 +98,27 @@
     "providerDown": "The AI does not answer right now. Try again later.",
     "badAnswer": "The AI's answer could not be read. Try again.",
     "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT.",
-    "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account."
+    "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account.",
+    "tooManyToday": "You have asked a lot today. Come back tomorrow to ask more.",
+    "allUsedToday": "Ask has answered all it can for everyone today. Try again tomorrow."
   },
   "chat": {
-    "toolbar": "Chat",
     "newChat": "New chat",
     "send": "Send",
     "you": "You",
     "ai": "AI",
-    "put": "Put it in my project"
+    "put": "Put it in my project",
+    "starters": "Quick starts",
+    "note": "Anything Ask puts in is one step. Undo takes it back.",
+    "save": "Save the chat",
+    "showBlocks": "Show these blocks in the workspace",
+    "learnMore": "Learn more"
   },
   "put": {
-    "title": "Put the program in your project?",
-    "words": "Your project already has blocks. Replace them with the new program, or add it beside them? One undo takes it back.",
-    "replace": "Replace my blocks",
-    "add": "Add beside them",
-    "cancel": "Cancel"
+    "where": "Where should it go?",
+    "replace": "Replace my stack",
+    "add": "Add as a new stack",
+    "cancel": "Cancel",
+    "done": "In your project. Undo takes it back."
   }
 }

@@ -1,0 +1,203 @@
+/* The Music Keyboard. Colours come only from the theme's CSS variables. */
+
+/* The whole tool takes the computer keys, so it is focusable, but only its keys show the focus. */
+.music-keyboard:focus {
+  outline: none;
+}
+
+/* Settings on top, then the keys, which take the space left, then the recorded notes. */
+.music-keyboard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.music-keyboard-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.music-keyboard-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.music-keyboard-field input {
+  width: 5.5rem;
+  color: var(--ui-text);
+}
+
+.music-keyboard-octave {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.rbs-tool-body .music-keyboard-octave button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  padding: 0;
+}
+
+.rbs-tool-window[data-mode='sheet'] .music-keyboard-octave button {
+  width: var(--rbs-touch);
+}
+
+/* A part that is on, like the metronome, shows a soft accent fill, so Play stays the strong one. */
+.rbs-tool-body .music-keyboard-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.rbs-tool-body .music-keyboard-toggle[aria-pressed='true'] {
+  color: var(--ui-text);
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+}
+
+/* Adding a key: its fields in a soft box under the settings. */
+.music-keyboard-add-key {
+  padding: 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--rbs-surface-sunken);
+}
+
+.music-keyboard-add-key .rbs-tool-choices {
+  grid-column: 1 / -1;
+}
+
+/* The keys stretch to fill the width and grow with the window; when too narrow, only they scroll sideways. */
+.music-keyboard-piano {
+  display: flex;
+  flex: 1 1 9rem;
+  min-height: 9rem;
+  max-height: 24rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The narrowest a white key gets before the keys scroll sideways. */
+.music-keyboard-row {
+  position: relative;
+  flex: 1;
+  min-width: calc(var(--music-keyboard-white-keys) * 1.625rem);
+}
+
+/* On a phone's sheet even a black key, 0.66 of a white key (piano-keys.tsx), is a full touch target. */
+.rbs-tool-window[data-mode='sheet'] .music-keyboard-row {
+  min-width: calc(var(--music-keyboard-white-keys) * var(--rbs-touch) / 0.66);
+}
+
+.rbs-tool-body .music-keyboard-key {
+  touch-action: none;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-badge);
+  color: var(--ui-muted);
+  /* In a dark theme the keys are lifted off the panel, so the black keys, in the window's darkest colour, stand out. */
+  background: light-dark(var(--ui-panel), color-mix(in srgb, var(--ui-text) 22%, var(--ui-panel)));
+  font-size: var(--rbs-text-xs);
+}
+
+.rbs-tool-body .music-keyboard-piano .music-keyboard-key {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 0 0.5rem;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+/* Black keys are dark in a light theme and darker than the white keys in a dark one, like a real piano. */
+.rbs-tool-body .music-keyboard-piano .music-keyboard-key[data-black] {
+  z-index: 1;
+  bottom: 38%;
+  border-color: light-dark(var(--ui-text), var(--ui-border));
+  background: light-dark(var(--ui-text), var(--ui-bg));
+}
+
+/* A held key takes the pitch blocks' colour, so it reads like the notes it records. */
+.rbs-tool-body .music-keyboard-key[aria-pressed='true'],
+.rbs-tool-body .music-keyboard-piano .music-keyboard-key[data-black][aria-pressed='true'] {
+  color: var(--block-text, var(--ui-text));
+  background: var(--block-music-pitch-fill, var(--ui-accent));
+  border-color: var(--block-music-pitch-stroke, var(--ui-accent));
+}
+
+/* The hertz and drum keys: as tall as a black key, so they are easy to press too. */
+.music-keyboard-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rbs-tool-body .music-keyboard-extra .music-keyboard-key {
+  min-width: 4rem;
+  height: 5rem;
+  color: var(--ui-text);
+  font-size: var(--rbs-text-md);
+}
+
+/* The recorded notes, in a line that wraps; a long recording scrolls in its own box. */
+.music-keyboard-notes {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-height: 0;
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.music-keyboard-note {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: color-mix(
+    in srgb,
+    var(--block-music-pitch-fill, var(--ui-accent)) 18%,
+    var(--ui-panel)
+  );
+}
+
+.music-keyboard-note > span:first-child {
+  font-weight: var(--rbs-weight-strong);
+}
+
+.music-keyboard-note-controls {
+  display: flex;
+  gap: 0.25rem;
+}
+
+@media (hover: hover) {
+  .rbs-tool-body .music-keyboard-key[aria-pressed='false']:hover {
+    border-color: var(--ui-muted);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-body .music-keyboard-key {
+    transition:
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

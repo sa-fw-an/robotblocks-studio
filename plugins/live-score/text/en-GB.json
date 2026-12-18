@@ -1,0 +1,125 @@
+{
+  "title": "Live score",
+  "description": "See the program as sheet music while it plays: its notes, drums and turtle moves on one timeline.",
+  "live-score": {
+    "label": "live score",
+    "help": "Click to open the Live score: the program's notes, drums and turtle moves drawn as sheet music while it plays."
+  },
+  "empty": "Press Play to see the score here.",
+  "turtleNumber": "turtle {number}",
+  "follow": "Follow",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Zoom out",
+    "in": "Zoom in",
+    "reset": "{percent}, back to normal size"
+  },
+  "playBar": "Play bar {bar}",
+  "view": "View",
+  "staff": "Staff",
+  "pianoRoll": "Piano roll",
+  "mode": {
+    "label": "Mode",
+    "view": "View",
+    "edit": "Edit"
+  },
+  "condensed": {
+    "parts": "Parts",
+    "separate": "Separate parts",
+    "condensed": "Condensed",
+    "name": "All parts",
+    "unavailable": "Condensed needs every part in the same metre, so their bar lines match. These parts are in different metres: switch to Separate parts to see them."
+  },
+  "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "to {instrument}",
+  "centsFromKey": "{cents} cents from {key}",
+  "clefLines": {
+    "forward": "forward",
+    "back": "back",
+    "left": "left",
+    "right": "right",
+    "set": "set"
+  },
+  "moves": {
+    "forward": "forward {amount}",
+    "back": "back {amount}",
+    "left": "left {amount}",
+    "right": "right {amount}",
+    "arc": "arc {angle}, radius {radius}",
+    "setHeading": "set heading {heading}",
+    "setXY": "set x {x}, y {y}",
+    "bezier": "bezier to x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, bar {bar}, {thread}",
+    "move": "{move}, {seconds} seconds, {thread}",
+    "pickupNote": "{sound}, {value}, pickup, {thread}"
+  },
+  "values": {
+    "whole": "semibreve",
+    "half": "minim",
+    "quarter": "crotchet",
+    "eighth": "quaver",
+    "sixteenth": "semiquaver",
+    "thirtySecond": "demisemiquaver",
+    "sixtyFourth": "sixty-fourth note",
+    "dotted": "dotted {value}",
+    "doubleDotted": "double-dotted {value}",
+    "other": "{value} note"
+  },
+  "edit": {
+    "changed": "Changed to {value}.",
+    "fromBlocks": "This comes from other blocks. Change it in the blocks.",
+    "onlyInBlocks": "This can only be changed in the blocks.",
+    "setDrum": "This drum comes from a set drum block. Change it in the blocks.",
+    "changesAll": "Changes all {count} places this block plays.",
+    "added": "Added {value}. Press Play to hear it.",
+    "notOnce": "The note before this spot plays more than once. Add the note in the blocks.",
+    "tied": "Tied to the next note. Press Play to hear it.",
+    "untied": "Tie taken away. Press Play to hear it.",
+    "noNextNote": "There is no note after this one to tie to.",
+    "tieNotNext": "The next note is not the block right after this one. Tie them in the blocks.",
+    "tieSamePitch": "A tie joins the same pitch, and these notes share none.",
+    "tupletMade": "Made a tuplet of {count} notes. Press Play to hear it.",
+    "tupletRemoved": "Tuplet taken away. Press Play to hear it.",
+    "tupletTooFew": "There are not {count} notes from this one.",
+    "tupletNotInRow": "These {count} notes are not note blocks in a row. Make the tuplet in the blocks.",
+    "notTuplet": "These {count} notes add up to a plain note value, so they make no tuplet.",
+    "inTuplet": "This note is already in a tuplet. Change it in the blocks.",
+    "unevenShift": "Blocks like invert around this note move each pitch differently. Change it in the blocks.",
+    "tiedWrittenDifferently": "These tied notes are written differently, so they can't change together. Change them in the blocks.",
+    "condensed": "Switch to Separate parts to edit."
+  },
+  "steps": {
+    "pitch": "Change a pitch on the Live score",
+    "length": "Change a note's length on the Live score",
+    "drum": "Change a drum on the Live score",
+    "move": "Change a turtle move on the Live score",
+    "add": "Add a note from the Live score",
+    "tie": "Tie notes on the Live score",
+    "untie": "Untie notes on the Live score",
+    "tuplet": "Make a tuplet on the Live score",
+    "untuplet": "Take a tuplet away on the Live score"
+  },
+  "slots": {
+    "steps": "steps",
+    "degrees": "degrees",
+    "angle": "angle",
+    "radius": "radius",
+    "x": "x",
+    "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Loop, {passes} passes, {thread}"
+  },
+  "actions": {
+    "label": "Picked note",
+    "tie": "Tie",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Tuplet of how many notes",
+    "tupletOf": "Tuplet of {count} notes"
+  },
+  "toolLine": "See the notes as sheet music while they play",
+  "play": "Play"
+}

@@ -1,78 +1,220 @@
 {
-  "start": "Fai un giro",
-  "next": "Prossimo",
+  "title": "Visita guidata",
+  "description": "Una visita di benvenuto a diapositive per la tua prima volta, con una breve visita che indica le parti della finestra, da rifare quando vuoi.",
+  "start": "Fai la visita",
+  "stepCount": "Passo {number} di {count}",
+  "back": "Indietro",
+  "skip": "Salta la visita",
+  "next": "Avanti",
+  "done": "Fatto",
+  "steps": {
+    "palettes": "Queste sono le tavolozze. Ognuna contiene dei blocchi: trascina fuori un blocco, o premi Enter su di esso.",
+    "workspace": "Questo è lo spazio di lavoro. Qui unisci i blocchi per creare il tuo programma.",
+    "play": "Premi Suona per eseguire il tuo programma, e Ferma per finirlo.",
+    "stage": "Il palco mostra quello che il tuo programma disegna e muove.",
+    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita dal pulsante lì accanto."
+  },
+  "slidesTitle": "Visita di benvenuto",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Diapositiva {number} di {count}",
+  "previousSlide": "Diapositiva precedente",
+  "nextSlide": "Diapositiva successiva",
+  "finish": "Finisci",
+  "close": "Chiudi la visita",
+  "showMe": "Fammi vedere",
+  "showAround": "Fammi fare un giro",
+  "pictureWords": {
+    "run": {
+      "play": "Suona",
+      "stop": "Ferma",
+      "step": "Passo",
+      "slow": "Lento"
+    },
+    "home": "Home",
+    "untitled": "Progetto senza nome",
+    "saved": "Salvato",
+    "undo": "Annulla",
+    "redo": "Rifai",
+    "help": "Aiuto",
+    "more": "Altro",
+    "settings": "Impostazioni",
+    "projectMenu": {
+      "save": "Salva",
+      "saveHelp": "Tienilo come file su questo dispositivo.",
+      "saveCopy": "Salva una copia",
+      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "open": "Apri…",
+      "openHelp": "Un progetto da I miei progetti o da un file.",
+      "newProject": "Nuovo",
+      "newProjectHelp": "Comincia con uno spazio di lavoro vuoto.",
+      "examples": "Esempi…",
+      "examplesHelp": "Progetti già pronti da suonare e cambiare.",
+      "savePoints": "Punti di salvataggio…",
+      "savePointsHelp": "Tieni e riporta indietro versioni del tuo progetto.",
+      "export": "Esporta…",
+      "exportHelp": "Crea un'immagine, un suono o un file da condividere."
+    },
+    "pickerTitle": "Chi crea oggi?",
+    "starter": "Principiante",
+    "music": "Musica",
+    "art": "Arte",
+    "studio": "Studio",
+    "welcomeBack": "Bentornato",
+    "lastProject": "Ultimo progetto",
+    "savedJustNow": "Salvato proprio ora",
+    "continue": "Continua",
+    "newProject": "Nuovo progetto",
+    "newProjectAbout": "Comincia con uno spazio di lavoro vuoto",
+    "examples": "Esempi",
+    "examplesAbout": "Apri un progetto pronto da suonare",
+    "planet": "Pianeta",
+    "lessons": "Lezioni",
+    "blocks": "Blocchi",
+    "hidePanel": "Nascondi il pannello laterale",
+    "tools": "Strumenti",
+    "add": "Aggiungi",
+    "flow": "Flusso",
+    "action": "Azione",
+    "graphics": "Grafica",
+    "blockHelp": "Aiuto sui blocchi",
+    "shortcuts": "Scorciatoie da tastiera",
+    "about": "Informazioni",
+    "duplicate": "Duplica",
+    "copy": "Copia",
+    "delete": "Elimina",
+    "saveToMyBlocks": "Salva in I miei blocchi",
+    "paste": "Incolla",
+    "tidyUp": "Riordina",
+    "collapseAll": "Comprimi tutto",
+    "showAll": "Mostra tutti i blocchi",
+    "select": "Seleziona blocchi",
+    "trash": "Cestino",
+    "zoomOut": "Rimpicciolisci",
+    "zoomIn": "Ingrandisci",
+    "stage": "Palco",
+    "grid": "Griglia",
+    "wrap": "Le tartarughe riappaiono dal lato opposto ai bordi della scena",
+    "clear": "Pulisci il palco",
+    "minimizeStage": "Riduci il palco a icona",
+    "maximizeStage": "Ingrandisci il palco",
+    "makeMusic": "Fai musica",
+    "phraseMaker": "Creatore di frasi",
+    "phraseMakerAbout": "Clicca la griglia per scrivere una melodia",
+    "rhythmMaker": "Creatore di ritmi",
+    "rhythmMakerAbout": "Batti dei ritmi di batteria",
+    "toolWindow": {
+      "minimize": "Riduci a icona",
+      "maximize": "Ingrandisci",
+      "dock": "Aggancia accanto ai pannelli laterali",
+      "undock": "Fai galleggiare sopra la finestra",
+      "close": "Chiudi"
+    },
+    "saveAsAction": "Salva come azione",
+    "toolStatus": "Righe: 6 · note: 7",
+    "ask": "Chiedi",
+    "askAbout": "Risposte su questo progetto",
+    "helper": "Aiutante",
+    "tuneMaker": "Crea melodie",
+    "reflection": "Riflessione",
+    "askModes": "Modalità",
+    "askStatus": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
+    "general": "Generale",
+    "look": "Aspetto e dimensioni",
+    "plugins": "Plugin",
+    "theme": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "highContrast": "Alto contrasto",
+    "start": "inizio",
+    "forward": "avanti",
+    "right": "destra",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
   "slides": {
-    "play": {
-      "title": "Suona"
+    "welcome": {
+      "title": "Benvenuto in RobotBlocks Studio",
+      "text": "RobotBlocks Studio è una raccolta di strumenti per esplorare la musica e il disegno in modo divertente. Unisci i blocchi, poi premi Suona."
     },
-    "stop": {
-      "title": "Interrompere"
+    "turtle": {
+      "title": "Ecco la tartaruga!",
+      "text": "Ogni pila Inizio ha una tartaruga. Suona e disegna mentre la sua pila viene eseguita. Iniziamo la nostra visita!"
     },
-    "newProject": {
-      "title": "Nuovo progetto"
-    },
-    "openFile": {
-      "title": "Aprire progetto da file"
-    },
-    "save": {
-      "title": "Salvare il progetto"
-    },
-    "examples": {
-      "title": "Esempi"
-    },
-    "help": {
-      "title": "Aiuto"
-    },
-    "slow": {
-      "title": "Riproduzione lenta"
-    },
-    "step": {
-      "title": "Correre paso per paso"
-    },
-    "theme": {
-      "title": "Cambia tema"
-    },
-    "trash": {
-      "title": "Ripristina"
-    },
-    "language": {
-      "title": "Seleziona lingua",
-      "text": "Seleziona la lingua"
-    },
-    "blockMenu": {
-      "title": "Menu contestuale per i blocchi",
-      "text": "Fare clic con il tasto destro su un blocco per accedere alle azioni comuni."
-    },
-    "delete": {
-      "title": "Elimina",
-      "text": "Per eliminare un blocco, fai clic con il pulsante destro del mouse su di esso. Quindi vedrai l'opzione di eliminazione."
-    },
-    "copy": {
-      "title": "Copia",
-      "text": "Per copiare un blocco, fai clic con il pulsante destro del mouse su di esso. Quindi vedrai l'opzione di copia."
-    },
-    "grid": {
-      "title": "Griglia"
-    },
-    "clear": {
-      "title": "Chiaro"
+    "picker": {
+      "title": "Chi crea oggi?",
+      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Plugin › Cosa crei."
     },
     "home": {
-      "title": "Casa"
+      "title": "Home",
+      "text": "La Home si apre ogni volta che torni. Continua il tuo ultimo progetto, inizia un Nuovo progetto, oppure apri Esempi, Pianeta, Lezioni o uno de I miei progetti. L'icona dell'app nella barra degli strumenti riapre la Home."
     },
-    "select": {
-      "title": "Selezionare"
+    "toolbar": {
+      "title": "La barra degli strumenti",
+      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto, la visita e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
+    },
+    "projectMenu": {
+      "title": "Il menu del progetto",
+      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche Salva per tenerlo come file, Salva una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano anche da soli in questo browser."
     },
     "palettes": {
-      "title": "Pulsanti della tavolozza"
+      "title": "Tavolozze",
+      "text": "La barra sul bordo della finestra ha un pulsante per ogni tavolozza. Premine uno per vedere i suoi blocchi nel pannello laterale, poi trascina un blocco nello spazio di lavoro. Nascondi il pannello laterale per dare più spazio ai tuoi blocchi."
+    },
+    "blockMenu": {
+      "title": "Il menu del blocco",
+      "text": "Clicca con il tasto destro su un blocco, o tienilo premuto, per aprire il suo menu: Aiuto, Duplica, Copia, Elimina e Salva in I miei blocchi."
+    },
+    "delete": {
+      "title": "Elimina, cestino e annulla",
+      "text": "Scegli Elimina nel menu di un blocco, o premi il tasto Delete. I blocchi eliminati aspettano nel cestino, così puoi riprenderli. Annulla toglie qualsiasi modifica."
+    },
+    "workspace": {
+      "title": "Lo spazio di lavoro",
+      "text": "I pulsanti nell'angolo dello spazio di lavoro selezionano tanti blocchi insieme, aprono il cestino, mostrano tutti i tuoi blocchi con Mostra tutti i blocchi, e rimpiccioliscono e ingrandiscono. Clicca con il tasto destro sullo spazio di lavoro per incollare, riordinare i tuoi blocchi, o comprimerli ed espanderli tutti."
+    },
+    "play": {
+      "title": "Suona e Ferma",
+      "text": "Premi Suona per eseguire il tuo progetto, e Ferma per finirlo. Anche il tasto Spazio suona e ferma, ed Escape ferma."
+    },
+    "step": {
+      "title": "Passo e Lento",
+      "text": "Premi Passo per eseguire il progetto un blocco alla volta. Premi Lento per eseguirlo piano; in Impostazioni › Generale scegli quanto piano."
+    },
+    "stage": {
+      "title": "La finestra del palco",
+      "text": "Il palco mostra quello che il tuo programma disegna. Trascina il suo titolo per spostarlo, e il suo angolo per cambiarne la dimensione. Riduci a icona lo mette nel vassoio, e Ingrandisci gli fa riempire la finestra."
+    },
+    "stageButtons": {
+      "title": "Griglia, Avvolgi e Pulisci",
+      "text": "I pulsanti del palco: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
+    },
+    "tools": {
+      "title": "Strumenti",
+      "text": "Strumenti, in fondo alla barra laterale, elenca tutti gli strumenti in gruppi, come Fai musica. Su un telefono, è la scheda Strumenti in basso. Ogni strumento si apre nella sua finestra: prima la sua azione principale, poi il suo lavoro, e in basso una riga di stato."
+    },
+    "ask": {
+      "title": "Chiedi",
+      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server: aggiungi il suo indirizzo in Impostazioni › Generale."
+    },
+    "planetLessons": {
+      "title": "Pianeta e Lezioni",
+      "text": "Pianeta condivide i tuoi progetti e trova quello che condividono gli altri. Le Lezioni sono passi guidati con distintivi e un Diario dell'esploratore. Aprili dalla Home o dall'elenco degli strumenti."
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Plugin. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
+    },
+    "help": {
+      "title": "Aiuto",
+      "text": "Il pulsante Aiuto apre Aiuto sui blocchi, che dice cosa fa ogni blocco, Scorciatoie da tastiera, con tutti i tasti, e Informazioni. Premi ? su un blocco per leggere il suo aiuto."
+    },
+    "keys": {
+      "title": "Tastiera",
+      "text": "Premi F6 per saltare tra la barra degli strumenti, le tavolozze, lo spazio di lavoro e il palco. Tab si muove dentro ognuno."
     },
     "done": {
-      "title": "Congratulazioni!"
+      "title": "Congratulazioni!",
+      "text": "Hai finito la visita. Divertiti con RobotBlocks Studio!"
     }
-  },
-  "pictureWords": {
-    "start": "inizio",
-    "wrap": "avvolgere",
-    "clear": "Chiaro"
   }
 }

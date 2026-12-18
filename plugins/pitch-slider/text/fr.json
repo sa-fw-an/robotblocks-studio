@@ -1,13 +1,27 @@
 {
   "title": "Curseur de hauteur",
+  "description": "Fais glisser jusqu'à n'importe quelle fréquence, écoute-la en même temps, et garde les fréquences comme notes.",
   "templates": {
     "pitch-slider": "curseur de hauteur"
   },
   "pitch-slider": {
-    "label": "curseur de hauteur"
+    "label": "curseur de hauteur",
+    "help": "Clique pour ouvrir le Curseur de hauteur. Chaque bloc hertz à l'intérieur donne un curseur qui va d'une octave sous sa fréquence à une octave au-dessus."
   },
+  "save": "Enregistrer comme action",
+  "hint": "Fais glisser un curseur, ou utilise les touches fléchées pour bouger d'un demi-ton (Maj pour une octave).",
+  "slider": "Curseur {number}",
+  "hertz": "{hertz} Hz",
   "moveUp": "Déplacer vers le haut",
   "moveDown": "Déplacer vers le bas",
   "reset": "Réinitialiser",
-  "actionName": "curseur"
+  "actionName": "curseur",
+  "steps": {
+    "save": "Enregistrer les curseurs comme action"
+  },
+  "toolDescription": "Fais glisser pour trouver n'importe quelle hauteur",
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "playingStatus": "Lecture du curseur {number}",
+  "made": "Action du curseur de hauteur créée. Annuler la retire."
 }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { addTap, ballPlace, fasterTempo, keepTempo, slowerTempo } from '../tempo-model';
+import { addTap, ballPlace, fasterTempo, keepTempo, slowerTempo, tempoName } from '../tempo-model';
 
 test('faster and slower change the tempo by a tenth', () => {
   expect(fasterTempo(90)).toBe(99);
@@ -32,4 +32,11 @@ test('only the last 5 taps count', () => {
 test('the ball crosses once a beat, then comes back', () => {
   expect(ballPlace(0.25)).toBe(0.25);
   expect(ballPlace(1.25)).toBe(0.75);
+});
+
+test('a tempo is named by the band it falls in: 90 walks, 120 is allegro, 200 is presto', () => {
+  expect(tempoName(59)).toBe('largo');
+  expect(tempoName(90)).toBe('andante');
+  expect(tempoName(120)).toBe('allegro');
+  expect(tempoName(200)).toBe('presto');
 });

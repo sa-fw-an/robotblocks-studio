@@ -1,0 +1,16 @@
+{
+  "title": "Microphone",
+  "description": "Blocks that hear how loud the room is and the pitch of a sound, through the microphone.",
+  "refused": "The microphone is off, so loudness and pitch read 0. Allow the microphone in the browser to use them.",
+  "palettes": {
+    "mic": "Microphone"
+  },
+  "loudness": {
+    "label": "loudness",
+    "help": "How loud the microphone hears the room now, from 0 to 100. The browser asks once for the microphone when you press Play."
+  },
+  "pitch-heard": {
+    "label": "pitch heard",
+    "help": "The pitch the microphone hears now, in hertz (Hz). 0 when it hears nothing."
+  }
+}

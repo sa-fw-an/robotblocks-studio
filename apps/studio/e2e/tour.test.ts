@@ -1,10 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseProjectAction, openApp } from './app-page';
+import { home, openApp, openAppAtPicker, presetPicker } from './app-page';
+import { chooseLanguage } from './settings-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { choosePalette, paletteBlock } from './palette-page';
+import { bodyOf, middleOf, mouseDrag } from './pointer-page';
 import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
-const SLIDE_COUNT = 33;
+const SLIDE_COUNT = 21;
 
 function slides(page: Page): Locator {
   return page.getByRole('dialog', { name: 'Welcome tour' });
@@ -15,7 +19,28 @@ function pointerCard(page: Page): Locator {
 }
 
 async function pickMusic(page: Page): Promise<void> {
-  await page.getByRole('button', { name: /^Music/ }).click();
+  await presetPicker(page).getByRole('radio', { name: 'Music', exact: true }).click();
+  await presetPicker(page).getByRole('button', { name: 'Start' }).click();
+}
+
+// A later visit opens at Home.
+async function reloadAndCloseHome(page: Page): Promise<void> {
+  await page.reload();
+  await home(page).getByRole('button', { name: 'Close Home' }).click();
+}
+
+// The compass button, or its item in More when the toolbar is too narrow for it.
+async function openTourFromToolbar(page: Page): Promise<void> {
+  const button = page.getByRole('button', { name: 'Take a tour' });
+  if ((await button.count()) > 0) {
+    await button.click();
+    return;
+  }
+  await page.getByRole('button', { name: 'More' }).click();
+  await page
+    .getByRole('menu', { name: 'More' })
+    .getByRole('menuitem', { name: 'Take a tour' })
+    .click();
 }
 
 async function startPointerTour(page: Page): Promise<void> {
@@ -35,6 +60,35 @@ async function readAllSteps(page: Page): Promise<string[]> {
   return words;
 }
 
+// The parts of the open slide's picture that reach outside the picture's box, by class name.
+function partsOutsidePicture(page: Page): Promise<string[]> {
+  return slides(page)
+    .locator('.tour-picture')
+    .evaluate((picture) => {
+      const box = picture.getBoundingClientRect();
+      const parts = [...picture.querySelectorAll<HTMLElement>('.tour-picture-art > *')];
+      return parts
+        .filter((part) => {
+          const edge = part.getBoundingClientRect();
+          return (
+            edge.left < box.left - 1 ||
+            edge.right > box.right + 1 ||
+            edge.top < box.top - 1 ||
+            edge.bottom > box.bottom + 1
+          );
+        })
+        .map((part) => part.className);
+    });
+}
+
+// Presses Next until the slide with this title shows.
+async function goToSlide(page: Page, title: string): Promise<void> {
+  const words = slides(page).locator('[aria-live="polite"]');
+  while (!(await words.innerText()).includes(title)) {
+    await slides(page).getByRole('button', { name: 'Next slide' }).click();
+  }
+}
+
 // Animations still running in the page, by name. A finished one is not counted.
 function runningAnimations(page: Page): Promise<string[]> {
   return page.evaluate(() =>
@@ -52,10 +106,10 @@ for (const size of [
   test.describe(`on a ${size.name}`, () => {
     test.use({ viewport: size.viewport, hasTouch: size.isMobile, isMobile: size.isMobile });
 
-    test('the first visit: the welcome opens the slides, which come back until "Don\'t show again"', async ({
+    test('the first visit: the picker opens the slides; a later visit does not, and the compass does', async ({
       page,
     }) => {
-      await openApp(page);
+      await openAppAtPicker(page);
       await pickMusic(page);
       await expect(slides(page)).toBeFocused();
       await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
@@ -64,14 +118,28 @@ for (const size of [
 
       await slides(page).getByRole('button', { name: 'Next slide' }).click();
       await expect(slides(page)).toContainText('Meet the turtle!');
-      await page.reload();
-      await expect(slides(page)).toBeVisible();
-      await slides(page).getByRole('checkbox', { name: "Don't show again" }).check();
-      await slides(page).getByRole('button', { name: 'Close the tour' }).click();
-      await page.reload();
+      await reloadAndCloseHome(page);
 
-      await expect(page.getByRole('button', { name: 'Take a tour' })).toBeVisible();
+      // The workspace shows the app is ready.
+      await expect(workspace(page)).toBeVisible();
       await expect(slides(page)).toHaveCount(0);
+      await openTourFromToolbar(page);
+      await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
+    });
+
+    test('every slide fits its picture inside the slide and its controls on screen', async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await openAppAtPicker(page);
+      await pickMusic(page);
+
+      for (let slide = 1; slide <= SLIDE_COUNT; slide++) {
+        await expect(slides(page)).toContainText(`${slide}/${SLIDE_COUNT}`);
+        expect(await partsOutsidePicture(page), `slide ${slide}`).toEqual([]);
+        expect(await controlsOffScreen(page), `slide ${slide}`).toEqual([]);
+        if (slide < SLIDE_COUNT) await page.keyboard.press('ArrowRight');
+      }
     });
   });
 }
@@ -122,15 +190,6 @@ test('"the tour plugin runs and skips hidden targets": a hidden stage is left ou
   expect(steps.join(' ')).not.toContain(STAGE_WORDS);
 });
 
-test('"Take a tour" in Settings closes Settings and opens the slides', async ({ page }) => {
-  await openApp(page);
-
-  await chooseProjectAction(page, 'Take a tour');
-
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
-  await expect(slides(page)).toBeFocused();
-});
-
 test('arrow keys move between slides, and Escape closes them with focus back on the tour button', async ({
   page,
 }) => {
@@ -171,12 +230,8 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
   page,
 }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General', exact: true }).click();
-  await settings.getByRole('combobox', { name: 'Language' }).selectOption('ar');
+  await chooseLanguage(page, 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.keyboard.press('Escape');
 
   await page.getByRole('button', { name: 'خذ جولة' }).click();
   await page.keyboard.press('ArrowLeft');
@@ -184,4 +239,26 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
   const window = page.getByRole('dialog', { name: 'جولة الترحيب' });
   await expect(window).toContainText('تعرّف على السلحفاة!');
   expect(await controlsOffScreen(page)).toEqual([]);
+});
+
+test("the delete slide's picture lists the real block menu's items, in its order", async ({
+  page,
+}) => {
+  await openApp(page);
+  await choosePalette(page, 'Graphics');
+  await mouseDrag(
+    page,
+    await middleOf(paletteBlock(page, 'forward 100')),
+    await inWorkspace(page, { x: 200, y: 150 }),
+  );
+  const at = await bodyOf(workspaceBlocks(page).first());
+  await page.mouse.click(at.x, at.y, { button: 'right' });
+  const realItems = await page.getByRole('menuitem').allInnerTexts();
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await goToSlide(page, 'Delete, trash and undo');
+  const pictureItems = await slides(page).locator('.tour-menu button').allInnerTexts();
+
+  expect(pictureItems).toEqual(realItems);
 });

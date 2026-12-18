@@ -1,0 +1,47 @@
+{
+  "title": "Njikọ weebụ",
+  "description": "Ọ na-eji njikọ emepe ọrụ ndị ọzọ, were nọmba site na ibe meghere ngwa a, ma zighachi ya nsonaazụ.",
+  "palettes": {
+    "links": "Njikọ"
+  },
+  "return-to-url": {
+    "label": "laghachi na URL",
+    "slots": {
+      "value": "uru"
+    },
+    "help": "Ọ na-ezigara ibe meghere ngwa a uru, na adreesị njikọ ya nyere dịka outurl."
+  },
+  "link-input": {
+    "label": "ntinye njikọ",
+    "help": "Ọ na-enye nọmba sitere na ibe meghere ngwa a, na adreesị njikọ ya nyere dịka inurl."
+  },
+  "open-project": {
+    "label": "mepee ọrụ",
+    "slots": {
+      "address": "adreesị"
+    },
+    "help": "Ọ na-emepe ọrụ nke ngwa a na taabụ ọhụrụ, dịka /?id=rain-song&run=true."
+  },
+  "open-palette": {
+    "label": "mepee paleti",
+    "slots": {
+      "palette": "paleti"
+    },
+    "help": "Ọ na-emepe paleti blọọkụ n'akụkụ panel site n'aha ya, dịka rhythm ma ọ bụ flow."
+  },
+  "errors": {
+    "noReturnAddress": "Ọ bụghị njikọ na-anabata nsonaazụ (outurl) na saịtị a meghere ngwa a.",
+    "noLinkInput": "Ọ bụghị njikọ na-enye nọmba (inurl) meghere ngwa a.",
+    "otherSite": "Naanị ibe nke ngwa a nwere ike imepe. Nwaa adreesị dịka /?id=rain-song.",
+    "unknownPalette": "Enweghị paleti aha ya bụ {name} ebe a. Nwaa aha dịka rhythm ma ọ bụ flow."
+  },
+  "problems": {
+    "inputUnread": "Enweghị ike ịgụ nọmba njikọ ahụ nyere. Ọrụ ahụ na-emepe na-enweghị ya.",
+    "returnFailed": "Enweghị ike izighachi nsonaazụ. Ibe meghere ngwa a azaghị.",
+    "tabBlocked": "Ihe nchọgharị kwụsịrị taabụ ọhụrụ. Pịa Mepee iji mepee ọrụ ahụ."
+  },
+  "done": {
+    "returned": "E zighachiri nsonaazụ."
+  },
+  "open": "Mepee"
+}

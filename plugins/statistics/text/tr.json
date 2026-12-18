@@ -1,1 +1,55 @@
-{}
+{
+  "title": "İstatistikler",
+  "description": "Projenin hangi blokları kullandığını gösteren bir grafik ve çaldıkları ile çizdikleri hakkında sayılar.",
+  "statistics": {
+    "label": "istatistikler",
+    "help": "İstatistikler aracını açmak için tıkla: projenin kullandığı blokların grafiği ve çaldığı notalar, davullar ve kaplumbağa hareketleri hakkında sayılar."
+  },
+  "refresh": "Yenile",
+  "counted": "İstatistikler güncellendi.",
+  "uses": "Projenin kullandıkları",
+  "usesCaption": "Her eklentiden bloklar",
+  "plugin": "Eklenti",
+  "blocks": "Bloklar",
+  "noBlocks": "Henüz blok yok. Burada sayıldıklarını görmek için birkaç blok ekle.",
+  "played": "Çaldıkları",
+  "counting": "Saymak için proje sessizce çalınıyor…",
+  "notes": "Çalınan notalar:",
+  "noNotes": "Hiç nota çalınmadı",
+  "lowest": "En pes nota:",
+  "highest": "En tiz nota:",
+  "noteNames": "Kullanılan nota adları:",
+  "listSeparator": ",",
+  "triplets": "Üçlemedeki notalar:",
+  "quintuplets": "Beşlemedeki notalar:",
+  "drumHits": "Davul vuruşları:",
+  "noDrums": "Hiç davul vuruşu yok",
+  "moved": "Hareket eden kaplumbağalar:",
+  "drew": "Çizen kaplumbağalar:",
+  "steps": "{steps} adım",
+  "noMoves": "Hiç kaplumbağa hareketi yok",
+  "runLength": "Çalışma süresi:",
+  "seconds": "{seconds} saniye",
+  "endedWithError": "Bir blokta hata oldu, bu yüzden projenin çaldıklarının bir kısmı burada eksik olabilir.",
+  "endedAtTimeLimit": "Proje {seconds} saniyeden uzun çalıyor, bu yüzden yalnızca başı sayıldı.",
+  "endedAtBlockLimit": "Proje bitiremeyecek kadar çok blok çalıştırıyor, bu yüzden yalnızca başı sayıldı.",
+  "toolLine": "Projenin kullandıkları ve çaldıkları",
+  "total": "Projedeki blok sayısı: {count}",
+  "rubric": {
+    "title": "Kullanılan beceriler",
+    "caption": "Her alandan kaç çeşit blok var",
+    "areas": {
+      "rhythm": "Ritim",
+      "pitch": "Perde",
+      "tone": "Ton",
+      "mouse": "Kaplumbağa",
+      "pen": "Kalem",
+      "number": "Sayı",
+      "flow": "Akış",
+      "action": "Eylem",
+      "sensors": "Sensörler",
+      "media": "Medya",
+      "mice": "Kaplumbağalar"
+    }
+  }
+}

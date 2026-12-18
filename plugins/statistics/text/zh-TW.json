@@ -1,1 +1,55 @@
-{}
+{
+  "title": "統計",
+  "description": "一張你的專案用了哪些積木的圖表，以及它演奏和畫了什麼的數字。",
+  "statistics": {
+    "label": "統計",
+    "help": "點一下打開統計工具：一張你的專案用到的積木的圖表，以及它演奏的音符、鼓和海龜移動的數字。"
+  },
+  "refresh": "重新整理",
+  "counted": "統計已更新。",
+  "uses": "你的專案用了什麼",
+  "usesCaption": "每個外掛的積木",
+  "plugin": "外掛",
+  "blocks": "積木",
+  "noBlocks": "還沒有積木。加一些積木，就能在這裡看到數量。",
+  "played": "它演奏了什麼",
+  "counting": "正在安靜地播放專案來計算…",
+  "notes": "演奏的音符：",
+  "noNotes": "沒有演奏音符",
+  "lowest": "最低的音符：",
+  "highest": "最高的音符：",
+  "noteNames": "用到的音名：",
+  "listSeparator": "、",
+  "triplets": "三連音裡的音符：",
+  "quintuplets": "五連音裡的音符：",
+  "drumHits": "打鼓次數：",
+  "noDrums": "沒有打鼓",
+  "moved": "移動過的海龜：",
+  "drew": "畫過圖的海龜：",
+  "steps": "{steps} 步",
+  "noMoves": "海龜沒有移動",
+  "runLength": "執行時間：",
+  "seconds": "{seconds} 秒",
+  "endedWithError": "有一個積木出錯了，所以專案演奏的部分內容可能沒有出現在這裡。",
+  "endedAtTimeLimit": "這個專案演奏超過 {seconds} 秒，所以只計算開頭的部分。",
+  "endedAtBlockLimit": "這個專案執行的積木太多，無法跑完，所以只計算開頭的部分。",
+  "toolLine": "你的專案用了什麼、演奏了什麼",
+  "total": "專案裡有 {count} 個積木",
+  "rubric": {
+    "title": "用到的技能",
+    "caption": "每個領域用了幾種積木",
+    "areas": {
+      "rhythm": "節奏",
+      "pitch": "音高",
+      "tone": "音色",
+      "mouse": "老鼠",
+      "pen": "畫筆",
+      "number": "數字",
+      "flow": "流程",
+      "action": "動作",
+      "sensors": "感應器",
+      "media": "媒體",
+      "mice": "多隻老鼠"
+    }
+  }
+}

@@ -1,5 +1,16 @@
 {
+  "title": "Mikrofon",
+  "description": "Mikrofon aracılığıyla odanın ne kadar gürültülü olduğunu ve bir sesin perdesini duyan bloklar.",
+  "refused": "Mikrofon kapalı, bu yüzden ses yüksekliği ve perde 0 okunur. Kullanmak için tarayıcıda mikrofona izin ver.",
+  "palettes": {
+    "mic": "Mikrofon"
+  },
   "loudness": {
-    "label": "ses yüksekliği"
+    "label": "ses yüksekliği",
+    "help": "Mikrofonun odayı şu an ne kadar yüksek duyduğu, 0'dan 100'e kadar. Çal'a bastığında tarayıcı bir kez mikrofon izni ister."
+  },
+  "pitch-heard": {
+    "label": "duyulan perde",
+    "help": "Mikrofonun şu an duyduğu perde, hertz (Hz) olarak. Hiçbir şey duymadığında 0."
   }
 }

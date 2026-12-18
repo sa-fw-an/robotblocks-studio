@@ -1,13 +1,27 @@
 {
-  "title": "Deslizador de tono rehegua",
+  "title": "Pu mbosyryha",
+  "description": "Embosyry oimeraẽ frecuencia peve, ehendu reho aja, ha eñongatu frecuencia nota-icha.",
   "templates": {
-    "pitch-slider": "deslizador de tono rehegua"
+    "pitch-slider": "pu mbosyryha"
   },
   "pitch-slider": {
-    "label": "deslizador de tono rehegua"
+    "label": "pu mbosyryha",
+    "help": "Eikutu embojuruja hag̃ua Pu mbosyryha. Peteĩteĩ hertz bloque oĩva ipype ome’ẽ peteĩ mbosyryha octava ifrecuencia guýpe guive octava ári peve."
   },
-  "moveUp": "Eñemongu’e yvate gotyo",
-  "moveDown": "Eñemongu’e oguejy haguã",
-  "reset": "Reset jey",
-  "actionName": "embosyrỹi"
+  "save": "Eñongatu apopy ramo",
+  "hint": "Eraha peteĩ mbosyryha, térã eipuru flecha tecla rehova peteĩ semitono (Shift peteĩ octava-pe g̃uarã).",
+  "slider": "Mbosyryha {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Emongu’e yvate gotyo",
+  "moveDown": "Emongu’e yvy gotyo",
+  "reset": "Emoñepyrũ jey",
+  "actionName": "mbosyryha",
+  "steps": {
+    "save": "Eñongatu mbosyryha apopy-icha"
+  },
+  "toolDescription": "Embosyry rejuhu hag̃ua oimeraẽ pu",
+  "play": "Embopu",
+  "stop": "Joko",
+  "playingStatus": "Oñembopu mbosyryha {number}",
+  "made": "Ojejapo pu mbosyryha apopy. Ñembojevy oipe’a jey."
 }

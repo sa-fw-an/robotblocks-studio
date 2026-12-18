@@ -4,7 +4,9 @@ import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
+import { vi } from 'vitest';
 import contents from '../main';
+import { makeFakeDraftsDb } from './fake-drafts-db';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 
@@ -22,24 +24,13 @@ function findEnglish(fullKey: string): string {
 function serverCheckStandIn(check: FeatureCheck) {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve(check),
-    whyOff: (reason) => `off because ${reason}`,
-    // Like the real one, at the checked address: the test's stand-in fetch gives the answer.
-    call: async (path, { body, waitMs }) => {
-      const address = check.isOn ? check.address : '';
-      const sent = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
-      try {
-        const response = await fetch(`${address}${path}`, {
-          ...sent,
-          signal: AbortSignal.timeout(waitMs),
-        });
-        const value: unknown = await response.json();
-        if (response.ok) return { isOk: true, value };
-        const hasError = typeof value === 'object' && value !== null && 'error' in value;
-        return { isOk: false, error: hasError ? String(value.error) : 'no-answer' };
-      } catch {
-        return { isOk: false, error: 'no-answer' };
-      }
+    watchFeature: (_feature, show) => {
+      show(check);
+      return () => undefined;
     },
+    whyOff: (reason) => `off because ${reason}`,
+    // Planet calls its routes itself, at the address the check gives.
+    call: () => Promise.resolve({ isOk: false, error: 'no-answer' }),
   };
   return standIn('server-check', 'server-check', service);
 }
@@ -58,13 +49,14 @@ function standIn(plugin: string, serviceName: string, service: object) {
   };
 }
 
-/** Starts Planet with only its needs: server-check giving `check`, and base parts the test changes.
- * With `restore`, a stand-in save-points plugin gives it, for going back to a version. */
+/** Starts Planet with server-check giving `check`, its drafts in a fresh fake IndexedDB, and with
+ * `restore` a stand-in save-points plugin for going back to a version. */
 export function startPlanet(
   check: FeatureCheck,
   base: Partial<BaseParts> = {},
   restore?: SavePointsRestoreService,
 ) {
+  vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
   const savePoints =
     restore === undefined ? [] : [standIn('save-points', 'save-points.restore', restore)];
   return startPlugins({

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Ihe na-agụ akwụkwọ egwu",
+  "description": "Na-agụ ndetu ọrụ na-akpọ dị ka akwụkwọ egwu, maka mbupụ LilyPond, ABC na MusicXML.",
+  "roundedPitch": "E dere {hz} Hz dị ka {pitch}, cents {cents} anya.",
+  "roundedPitches": "Ụfọdụ pitch dabara n'etiti igodo abụọ, ya mere e dere ha n'igodo kacha nso. Elu faịlụ ahụ depụtara ha, ya na cents ole nke ọ bụla dịpụrụ.",
+  "nothingToSave": "Ọrụ a anaghị eme ụda ọ bụla ka ugbu a, ya mere ọ dịghị ihe a ga-echekwa. Tinye ndetu ma ọ bụ drum, wee bupụ ọzọ.",
+  "nothingPlayedYet": "O nweghị ndetu ọ bụla gwuru n'ọgbụgba a, ya mere ọ dịghị ihe a ga-echekwa.",
+  "record-notation": {
+    "label": "dekọọ ndetu egwu",
+    "help": "Ọ na-amalite idekọ ndetu ikpo a na-akpọ site ebe a gaa n'ihu, maka ngọngọ nchekwa. Ozugbo ikpo ọ bụla dekọrọ, ngọngọ ndị ahụ na-ede naanị ndetu e dekọrọ."
+  }
+}

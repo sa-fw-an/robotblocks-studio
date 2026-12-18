@@ -1,79 +1,220 @@
 {
+  "title": "Bələdçi tur",
+  "description": "İlk gəlişin üçün slaydlardan ibarət salamlama turu və pəncərə ilə qısa göstərici turu, istədiyin vaxt yenidən.",
   "start": "Tanışlıq turuna başla",
+  "stepCount": "Addım {number} / {count}",
+  "back": "Geri",
+  "skip": "Turu ötür",
   "next": "Növbəti",
-  "slides": {
-    "play": {
-      "title": "Səsləndir"
-    },
-    "stop": {
-      "title": "Dayandır"
-    },
-    "newProject": {
-      "title": "Yeni layihə"
-    },
-    "openFile": {
-      "title": "Layihəni fayldan yüklə"
-    },
-    "save": {
-      "title": "Layihəni yadda saxla"
-    },
-    "examples": {
-      "title": "Nümunələr"
-    },
-    "help": {
-      "title": "Kömək"
-    },
-    "slow": {
-      "title": "Yavaş icra et"
-    },
-    "step": {
-      "title": "Addım-addım icra et"
-    },
-    "theme": {
-      "title": "Temanı dəyiş"
-    },
-    "trash": {
-      "title": "Bərpa et"
-    },
-    "language": {
-      "title": "Dil seç",
-      "text": "Üstünlük verdiyin dili seç."
-    },
-    "blockMenu": {
-      "title": "Bloklar üçün kontekst menyusu",
-      "text": "Əsas əməliyyatlara keçmək üçün blokun üzərinə sağ kliklə."
-    },
-    "delete": {
-      "title": "Sil",
-      "text": "Bloku silmək üçün üzərinə sağ kliklə. Sonra silmə seçimini görəcəksən."
-    },
-    "copy": {
-      "title": "Kopyala",
-      "text": "Bloku kopyalamaq üçün üzərinə sağ kliklə. Sonra kopyalama seçimini görəcəksən."
-    },
-    "grid": {
-      "title": "Tor"
-    },
-    "clear": {
-      "title": "Təmizlə"
-    },
-    "home": {
-      "title": "Əsas səhifə"
-    },
-    "select": {
-      "title": "Seç"
-    },
-    "palettes": {
-      "title": "Palitra düymələri"
-    },
-    "done": {
-      "title": "Təbriklər!"
-    }
+  "done": "Hazırdır",
+  "steps": {
+    "palettes": "Bunlar palitralardır. Hər birində bloklar var: bloku dartıb çıxar və ya onun üzərində Enter bas.",
+    "workspace": "Bu iş sahəsidir. Proqramını yaratmaq üçün blokları burada bir-birinə birləşdir.",
+    "play": "Proqramını icra etmək üçün Səsləndir, dayandırmaq üçün Dayandır düyməsini bas.",
+    "stage": "Səhnə proqramının çəkdiyini və hərəkət etdirdiyini göstərir.",
+    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu onun yanındakı düymədən yenidən keçə bilərsən."
   },
+  "slidesTitle": "Salamlama turu",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Slayd {number} / {count}",
+  "previousSlide": "Əvvəlki slayd",
+  "nextSlide": "Növbəti slayd",
+  "finish": "Bitir",
+  "close": "Turu bağla",
+  "showMe": "Mənə göstər",
+  "showAround": "Mənə hər şeyi göstər",
   "pictureWords": {
+    "run": {
+      "play": "Səsləndir",
+      "stop": "Dayandır",
+      "step": "Addım",
+      "slow": "Yavaş"
+    },
+    "home": "Əsas səhifə",
+    "untitled": "Adsız layihə",
+    "saved": "Yadda saxlanıb",
+    "undo": "Geri al",
+    "redo": "Təkrar et",
+    "help": "Kömək",
+    "more": "Daha çox",
+    "settings": "Ayarlar",
+    "projectMenu": {
+      "save": "Yadda saxla",
+      "saveHelp": "Bu cihazda fayl kimi saxla.",
+      "saveCopy": "Nüsxəsini yadda saxla",
+      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "open": "Aç…",
+      "openHelp": "Layihələrimdən və ya fayldan layihə.",
+      "newProject": "Yeni",
+      "newProjectHelp": "Boş iş sahəsi ilə başla.",
+      "examples": "Nümunələr…",
+      "examplesHelp": "Səsləndirib dəyişmək üçün hazır layihələr.",
+      "savePoints": "Yadda saxlama nöqtələri…",
+      "savePointsHelp": "Layihənin versiyalarını saxla və geri qaytar.",
+      "export": "İxrac et…",
+      "exportHelp": "Paylaşmaq üçün şəkil, səs və ya fayl yarat."
+    },
+    "pickerTitle": "Bu gün kim yaradır?",
+    "starter": "Başlanğıc",
+    "music": "Musiqi",
+    "art": "İncəsənət",
+    "studio": "Studiya",
+    "welcomeBack": "Yenidən xoş gəldin",
+    "lastProject": "Son layihə",
+    "savedJustNow": "İndicə yadda saxlanıb",
+    "continue": "Davam et",
+    "newProject": "Yeni layihə",
+    "newProjectAbout": "Boş iş sahəsi ilə başla",
+    "examples": "Nümunələr",
+    "examplesAbout": "Səsləndirməyə hazır layihəni aç",
+    "planet": "Planet",
+    "lessons": "Dərslər",
+    "blocks": "Bloklar",
+    "hidePanel": "Yan paneli gizlət",
+    "tools": "Alətlər",
+    "add": "Əlavə et",
+    "flow": "Axın",
+    "action": "Əməliyyat",
+    "graphics": "Qrafika",
+    "blockHelp": "Blok haqqında kömək",
+    "shortcuts": "Klaviatura qısayolları",
+    "about": "Haqqında",
+    "duplicate": "Nüsxəsini yarat",
+    "copy": "Kopyala",
+    "delete": "Sil",
+    "saveToMyBlocks": "Mənim bloklarıma saxla",
+    "paste": "Yapışdır",
+    "tidyUp": "Səliqəyə sal",
+    "collapseAll": "Hamısını yığ",
+    "showAll": "Bütün blokları göstər",
+    "select": "Blokları seç",
+    "trash": "Zibil qutusu",
+    "zoomOut": "Uzaqlaşdır",
+    "zoomIn": "Yaxınlaşdır",
+    "stage": "Səhnə",
+    "grid": "Tor",
+    "wrap": "Tısbağalar səhnə kənarından o biri tərəfə keçir",
+    "clear": "Səhnəni təmizlə",
+    "minimizeStage": "Səhnəni kiçilt",
+    "maximizeStage": "Səhnəni böyüt",
+    "makeMusic": "Musiqi yarat",
+    "phraseMaker": "Fraza yaradıcısı",
+    "phraseMakerAbout": "Melodiya yazmaq üçün tora kliklə",
+    "rhythmMaker": "Ritm yaradıcısı",
+    "rhythmMakerAbout": "Təbil ritmlərini vur",
+    "toolWindow": {
+      "minimize": "Kiçilt",
+      "maximize": "Böyüt",
+      "dock": "Yan panellərin yanına bərkit",
+      "undock": "Pəncərənin üstündə sərbəst burax",
+      "close": "Bağla"
+    },
+    "saveAsAction": "Əməliyyat kimi yadda saxla",
+    "toolStatus": "Sətir: 6 · Nota: 7",
+    "ask": "Soruş",
+    "askAbout": "Bu layihə haqqında cavablar",
+    "helper": "Köməkçi",
+    "tuneMaker": "Melodiya yaradıcısı",
+    "reflection": "Düşüncə",
+    "askModes": "Rejimlər",
+    "askStatus": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
+    "general": "Ümumi",
+    "look": "Görünüş və ölçü",
+    "plugins": "Plaginlər",
+    "theme": "Tema",
+    "light": "Açıq",
+    "dark": "Tünd",
+    "highContrast": "Yüksək kontrast",
     "start": "başla",
     "forward": "irəli get",
-    "wrap": "ekran sərhədindən keçid",
-    "clear": "Təmizlə"
+    "right": "sağa dön",
+    "keyF6": "F6",
+    "keyTab": "Tab"
+  },
+  "slides": {
+    "welcome": {
+      "title": "RobotBlocks Studio-ya xoş gəldin",
+      "text": "RobotBlocks Studio musiqini və rəsmi əyləncəli şəkildə kəşf etmək üçün alətlər toplusudur. Blokları bir-birinə birləşdir, sonra Səsləndir düyməsini bas."
+    },
+    "turtle": {
+      "title": "Tısbağa ilə tanış ol!",
+      "text": "Hər Başla dəstinin bir tısbağası var. Dəsti icra olunduqca o, çalır və çəkir. Gəl turumuza başlayaq!"
+    },
+    "picker": {
+      "title": "Bu gün kim yaradır?",
+      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Plaginlər › Nə yaradırsan bölməsində dəyişə bilərsən."
+    },
+    "home": {
+      "title": "Əsas səhifə",
+      "text": "Hər dəfə qayıdanda Əsas səhifə açılır. Son layihənə Davam et, Yeni layihə başla, və ya Nümunələr, Planet, Dərslər, yaxud Layihələrim içindən birini aç. Alətlər panelindəki tətbiq ikonu Əsas səhifəni yenidən açır."
+    },
+    "toolbar": {
+      "title": "Alətlər paneli",
+      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək, tur və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
+    },
+    "projectMenu": {
+      "title": "Layihə menyusu",
+      "text": "Layihənin adına bas: adını dəyiş, onu fayl kimi Yadda saxla, Nüsxəsini yadda saxla, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü də yadda saxlanır."
+    },
+    "palettes": {
+      "title": "Palitralar",
+      "text": "Pəncərənin kənarındakı zolaqda hər palitra üçün bir düymə var. Bloklarını yan paneldə görmək üçün birinə bas, sonra bloku iş sahəsinə sürüklə. Bloklarına daha çox yer açmaq üçün Yan paneli gizlət."
+    },
+    "blockMenu": {
+      "title": "Blok menyusu",
+      "text": "Menyusunu açmaq üçün bloka sağ kliklə və ya basıb saxla: Kömək, Nüsxəsini yarat, Kopyala, Sil və Mənim bloklarıma saxla."
+    },
+    "delete": {
+      "title": "Silmək, zibil qutusu və geri almaq",
+      "text": "Blok menyusunda Sil seç və ya Delete düyməsini bas. Silinmiş bloklar zibil qutusunda gözləyir, ona görə onları geri qaytara bilərsən. Geri al istənilən dəyişikliyi geri qaytarır."
+    },
+    "workspace": {
+      "title": "İş sahəsi",
+      "text": "İş sahəsinin küncündəki düymələr bir dəfəyə çox blok seçir, zibil qutusunu açır, Bütün blokları göstər ilə bütün bloklarını göstərir, uzaqlaşdırır və yaxınlaşdırır. Yapışdırmaq, bloklarını səliqəyə salmaq, ya da hamısını yığıb açmaq üçün iş sahəsinə sağ kliklə."
+    },
+    "play": {
+      "title": "Səsləndir və Dayandır",
+      "text": "Layihəni işə salmaq üçün Səsləndir, bitirmək üçün Dayandır düyməsini bas. Boşluq düyməsi də səsləndirir və dayandırır, Escape isə dayandırır."
+    },
+    "step": {
+      "title": "Addım və Yavaş",
+      "text": "Layihəni hər dəfə bir blok icra etmək üçün Addım düyməsini bas. Yavaş icra etmək üçün Yavaş düyməsini bas; nə qədər yavaş olacağını Ayarlar › Ümumi təyin edir."
+    },
+    "stage": {
+      "title": "Səhnə pəncərəsi",
+      "text": "Səhnə proqramının çəkdiyini göstərir. Yerini dəyişmək üçün başlığını, ölçüsünü dəyişmək üçün küncünü sürüklə. Kiçilt onu kiçildilmiş pəncərələrə qoyur, Böyüt isə onunla bütün pəncərəni doldurur."
+    },
+    "stageButtons": {
+      "title": "Tor, Keçid və Təmizlə",
+      "text": "Səhnənin öz düymələri: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
+    },
+    "tools": {
+      "title": "Alətlər",
+      "text": "Zolağın aşağısındakı Alətlər bütün alətləri Musiqi yarat kimi qruplarla göstərir. Telefonda bu, aşağıdakı Alətlər vərəqidir. Alət öz pəncərəsində açılır: əvvəl əsas əməliyyatı, sonra işi, aşağıda isə vəziyyət sətri gəlir."
+    },
+    "ask": {
+      "title": "Soruş",
+      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır: ünvanını Ayarlar › Ümumi bölməsində əlavə et."
+    },
+    "planetLessons": {
+      "title": "Planet və Dərslər",
+      "text": "Planet layihələrini paylaşır və başqalarının paylaşdıqlarını tapır. Dərslər nişanlar və Kəşfiyyatçı Gündəliyi olan bələdçili addımlardır. Onları Əsas səhifədən və ya alətlər siyahısından aç."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Plaginlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
+    },
+    "help": {
+      "title": "Kömək",
+      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas."
+    },
+    "keys": {
+      "title": "Klaviatura",
+      "text": "Alətlər paneli, palitralar, iş sahəsi və səhnə arasında keçmək üçün F6 bas. Tab hər birinin içində hərəkət edir."
+    },
+    "done": {
+      "title": "Təbriklər!",
+      "text": "Turu bitirdin. RobotBlocks Studio-dan zövq al!"
+    }
   }
 }

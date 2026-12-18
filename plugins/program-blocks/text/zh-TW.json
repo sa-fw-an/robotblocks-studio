@@ -1,24 +1,59 @@
 {
   "title": "程式",
+  "description": "在程式執行時，製作、連接、執行、移動和刪除其他積木的積木。",
   "palettes": {
     "program": "程式"
   },
+  "errors": {
+    "noBlock": "沒有 id 是「{block}」的積木。",
+    "unknownBlock": "製作積木不認識「{name}」。請用 note、tempo、silence、start，或積木的完整名稱，像是 turtle.forward。",
+    "notLoose": "積木「{block}」必須在它自己那一串積木的最上面。",
+    "insideItself": "一串積木不能接到自己裡面。",
+    "placeTaken": "積木「{block}」那個位置已經有積木了。",
+    "pluggedBlock": "積木「{block}」插在一個插槽裡，所以不能單獨刪除。"
+  },
   "make-block": {
-    "label": "製作區塊",
+    "label": "做成積木",
     "slots": {
-      "name": "姓名",
+      "name": "名稱",
       "inputs": "輸入"
-    }
+    },
+    "help": "做出一個新積木，並給你它的 id。試試用音高、八度和音符時值做一個音符，像是 sol、4、4。"
   },
   "connect-block": {
+    "label": "連接積木",
+    "slots": {
+      "parent": "上層積木",
+      "place": "位置",
+      "child": "下層積木"
+    },
     "options": {
-      "next": "以下"
-    }
+      "next": "下面",
+      "do": "裡面"
+    },
+    "help": "把 id 是下層積木的那串積木，掛在上層積木的下面或裡面。"
+  },
+  "run-block": {
+    "label": "執行積木",
+    "slots": {
+      "block": "積木"
+    },
+    "help": "執行這個 id 的積木，以及它下面的積木。啟動積木會開始它自己的那一串。"
   },
   "move-block": {
+    "label": "移動積木",
     "slots": {
-      "x": "X座標",
-      "y": "Y座標"
-    }
+      "block": "積木",
+      "x": "x",
+      "y": "y"
+    },
+    "help": "把這個 id 的那串積木移到工作區裡的 x 和 y。"
+  },
+  "delete-block": {
+    "label": "刪除積木",
+    "slots": {
+      "block": "積木"
+    },
+    "help": "刪除這個 id 的積木，以及它下面和裡面的每個積木。"
   }
 }

@@ -26,5 +26,10 @@
   "actionName": "escalón",
   "steps": {
     "save": "Guardar la escalera como acción"
-  }
+  },
+  "toolDescription": "Construye una escala paso a paso",
+  "more": "Más acciones",
+  "stop": "Parar",
+  "status": "Escalones: {count}. Haz clic en un escalón para añadir uno {ratio} más alto.",
+  "made": "Acción de la escalera de tonos creada. Deshacer la quita."
 }

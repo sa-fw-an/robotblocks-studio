@@ -1,1 +1,12 @@
-{}
+{
+  "title": "ABC dışa aktarma",
+  "description": "Bir projenin çaldığı müziği ABC olarak kaydeder; ABC, birçok web sitesinin gösterip çalabildiği kısa bir nota yazısıdır.",
+  "label": "ABC notası",
+  "save-abc": {
+    "label": "ABC olarak kaydet",
+    "slots": {
+      "file": "dosya"
+    },
+    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği ABC dosyası olarak kaydeder."
+  }
+}

@@ -1,48 +1,130 @@
 {
+  "title": "Timbre",
+  "description": "Chepụta ngwa egwu nke gị site na synth, envelope na filter, wee kpọọ ya site na tọọ ngwa egwu.",
   "timbre": {
     "label": "timbre",
     "slots": {
       "name": "aha"
-    }
+    },
+    "help": "Pịa ka imepe ngwaọrụ Timbre. Ngọngọ ndị dị n'ime ya na-eme ngwa egwu nwere aha a, maka tọọ ngwa egwu."
   },
   "oscillator": {
+    "label": "oscillator",
     "slots": {
       "type": "ụdị",
       "partials": "akụkụ"
+    },
+    "help": "N'ime ngọngọ timbre: ngwa egwu ahụ bụ synth dị mfe nke ebili a na akụkụ mbụ ya.",
+    "options": {
+      "sine": "sine",
+      "square": "square",
+      "triangle": "triangul",
+      "sawtooth": "sawtooth"
     }
   },
   "am-synth": {
     "label": "AM synth",
     "slots": {
       "harmonicity": "nkwekọ"
-    }
+    },
+    "help": "N'ime ngọngọ timbre: ngwa egwu ahụ bụ amplitude modulator, otu ebili na-agbanwe ike ụda nke ọzọ."
   },
   "fm-synth": {
     "label": "FM synth",
     "slots": {
-      "modulation": "index modulation"
-    }
+      "modulation": "ndeksi modulation"
+    },
+    "help": "N'ime ngọngọ timbre: ngwa egwu ahụ bụ frequency modulator, otu ebili na-agbanwe pitch nke ọzọ."
   },
   "duo-synth": {
     "label": "duo synth",
     "slots": {
       "rate": "ọnụego vibrato",
       "intensity": "ike vibrato"
-    }
+    },
+    "help": "N'ime ngọngọ timbre: ngwa egwu ahụ bụ olu abụọ ọnụ, ya na vibrato a."
   },
   "envelope": {
+    "label": "envelope",
     "slots": {
-      "attack": "mbuso agha",
-      "decay": "ire ere",
-      "sustain": "kwadoro",
+      "attack": "mmalite",
+      "decay": "mbelata",
+      "sustain": "nọgide",
       "release": "ntọhapụ"
-    }
+    },
+    "help": "N'ime ngọngọ timbre: otu ndetu ọ bụla si ebili, daa ruo ọkwa kwadoro ya, ma kwụsị nwayọọ, site na 0 ruo 100."
   },
   "filter": {
+    "label": "filter",
     "slots": {
       "type": "ụdị",
-      "rolloff": "mpịakọta",
-      "frequency": "ugboro ole"
+      "rolloff": "rolloff",
+      "frequency": "ugboro"
+    },
+    "help": "N'ime ngọngọ timbre: ndetu ọ bụla na-akpọ site na filter a, nke na-ewepụ ụfọdụ ụda ya.",
+    "options": {
+      "highpass": "highpass",
+      "lowpass": "lowpass",
+      "bandpass": "bandpass",
+      "highshelf": "highshelf",
+      "lowshelf": "lowshelf",
+      "notch": "notch",
+      "allpass": "allpass",
+      "peaking": "peaking"
     }
+  },
+  "partial": {
+    "label": "akụkụ",
+    "slots": {
+      "weight": "ibu"
+    },
+    "help": "N'ime ngọngọ timbre: otu harmonic na-esote si ada ụda, site na 0 ruo 1. Akụkụ mbụ bụ ndetu ahụ n'onwe ya."
+  },
+  "tool": {
+    "title": "Timbre",
+    "line": "Chepụta ụda ngwa egwu nke gị",
+    "useIt": "Kpọọ ya site na tọọ ngwa egwu {name}.",
+    "play": "Gwuo egwu",
+    "synth": "Synth",
+    "kinds": {
+      "oscillator": "Oscillator",
+      "am": "AM synth",
+      "fm": "FM synth",
+      "duo": "Duo synth"
+    },
+    "envelope": "Envelope",
+    "effects": "Mmetụta",
+    "pickEffect": "Họrọ mmetụta ka ịgbakwunye ya na timbre ahụ.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Mmebi ụda"
+    },
+    "effectSettings": {
+      "rate": "ọnụego",
+      "depth": "omimi",
+      "intensity": "ike",
+      "delay": "igbu oge (ms)",
+      "octaves": "octaves",
+      "base": "ugboro ntọala",
+      "amount": "ọnụ mmebi ụda"
+    },
+    "filters": "Filter",
+    "addFilter": "Tinye filter",
+    "partials": "Akụkụ",
+    "addPartial": "Tinye akụkụ",
+    "remove": "Wepụ",
+    "noTimbre": "Ọrụ a enwebeghị ngọngọ timbre.",
+    "addTimbre": "Tinye ngọngọ timbre",
+    "made": "Emeela ngọngọ timbre. Wepu na-eweghachi ya."
+  },
+  "edits": {
+    "addTimbre": "Tinye ngọngọ timbre",
+    "change": "Gbanwee timbre ahụ",
+    "chooseSynth": "Họrọ synth timbre ahụ",
+    "add": "Tinye na timbre ahụ",
+    "remove": "Wepụ na timbre ahụ"
   }
 }

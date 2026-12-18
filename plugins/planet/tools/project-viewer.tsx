@@ -1,121 +1,98 @@
-import type { ReactNode } from 'react';
+import { useId } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
-import type { SharedProject } from '../planet-answers';
-import { ActionButtons } from './action-buttons';
-import type { Action } from './action-buttons';
+import type { SharedProject } from '../read-projects';
+import { makerLine } from './project-card';
 import { ProjectPicture, TagList } from './project-picture';
 import { sayWhen } from './relative-time';
-import { Sheet } from './sheet';
+import { useTakeFocus } from './take-focus';
+import { trapTab } from './trap-tab';
 import type { Planet } from './use-planet';
+import { useProjectPicture } from './use-picture';
+import { ViewerActions } from './viewer-actions';
 
 type ViewerProps = {
   planet: Planet;
   project: SharedProject;
   close: () => void;
-  askToReport: (project: SharedProject) => void;
+  askToReport: () => void;
 };
 
-function Fact({ icon, words }: { icon: IconName; words: string }): ReactNode {
-  return (
-    <li>
-      <Icon name={icon} />
-      {words}
-    </li>
-  );
+// Escape closes the viewer only: not the Planet page under it, and not the program.
+function pressViewerKey(event: KeyboardEvent<HTMLElement>, close: () => void): void {
+  trapTab(event);
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  event.stopPropagation();
+  close();
 }
 
-function Facts({ planet, project }: { planet: Planet; project: SharedProject }): ReactNode {
+function ViewerFacts({ planet, project }: Pick<ViewerProps, 'planet' | 'project'>): ReactNode {
   const find = (key: string) => planet.api.text.find(`viewer.${key}`);
   return (
-    <ul className="planet-facts">
-      <Fact
-        icon="loop"
-        words={planet.api.text.find('card.remixes').replace('{count}', String(project.remixes))}
-      />
-      <Fact icon="layers" words={find('versions').replace('{count}', String(project.versions))} />
-      <Fact
-        icon="pen"
-        words={find('changed').replace('{when}', sayWhen(planet.api, project.updated))}
-      />
-    </ul>
+    <p className="planet-facts">
+      <span>{find('downloads').replace('{count}', String(project.downloads))}</span>
+      <span>{find('changed').replace('{when}', sayWhen(planet.api, project.updated))}</span>
+    </p>
   );
 }
 
-// Open and Remix close the viewer first, so the app's own "Replace or merge?" shows over the window.
-function ViewerActions({ planet, project, close, askToReport }: ViewerProps): ReactNode {
-  const find = (key: string) => planet.api.text.find(`card.${key}`);
-  const then = (act: () => void) => () => {
-    close();
-    act();
-  };
-  const actions: Action[] = [
-    {
-      words: find('open'),
-      icon: 'folder',
-      look: 'is-primary',
-      act: then(() => {
-        planet.open(project);
-      }),
-    },
-    {
-      words: find('remix'),
-      icon: 'loop',
-      act: then(() => {
-        planet.remix(project);
-      }),
-    },
-    {
-      words: find('report'),
-      look: 'is-quiet',
-      act: () => {
-        askToReport(project);
-      },
-    },
-  ];
-  return (
-    <ActionButtons
-      className="planet-viewer-actions"
-      label={project.title}
-      actions={actions}
-      isBusy={planet.isBusy}
-    />
-  );
-}
-
-/** One shared project up close: a big picture, its words, tags and history, with Open, Remix and Report. */
-export function ProjectViewer(props: ViewerProps): ReactNode {
-  const { planet, project } = props;
+function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
+  const { planet, project, titleId } = props;
   const find = (key: string) => planet.api.text.find(key);
-  const remixedFrom = project.remixedFromTitle;
   return (
-    <Sheet
-      title={project.title}
-      closeLabel={find('viewer.close')}
-      close={props.close}
-      place="middle"
+    <div className="planet-viewer-words">
+      <h2 id={titleId}>{project.title}</h2>
+      <p className="planet-by">{makerLine(planet, project.maker)}</p>
+      <p className="planet-viewer-text">
+        {project.description === '' ? find('viewer.noDescription') : project.description}
+      </p>
+      <TagList tags={project.tags} label={find('viewer.tags')} />
+      <ViewerFacts planet={planet} project={project} />
+      <ViewerActions
+        planet={planet}
+        project={project}
+        close={props.close}
+        askToReport={props.askToReport}
+      />
+      <p className="planet-quiet">{find('viewer.remixNote')}</p>
+    </div>
+  );
+}
+
+/** One shared project up close, over Explore: a big picture, its words, tags and facts, with Remix as the main action. */
+export function ProjectViewer(props: ViewerProps): ReactNode {
+  const { planet, project, close } = props;
+  const titleId = useId();
+  const view = useTakeFocus();
+  const picture = useProjectPicture(planet.parts, project.repoName, project.hasThumbnail);
+  const find = (key: string) => planet.api.text.find(key);
+  return (
+    <section
+      ref={view}
+      className="planet-viewer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        pressViewerKey(event, close);
+      }}
     >
-      <div className="planet-viewer">
+      <div className="planet-viewer-bar">
+        <button type="button" className="planet-button is-quiet" onClick={close}>
+          <Icon name="previous" />
+          {find('viewer.back')}
+        </button>
+      </div>
+      <div className="planet-viewer-body">
         <ProjectPicture
-          thumbnail={project.thumbnail}
+          src={picture}
           alt={find('card.pictureAlt').replace('{title}', project.title)}
           noPicture={find('card.noPicture')}
         />
-        <div className="planet-viewer-words">
-          {remixedFrom !== null && (
-            <p className="planet-remixed">
-              <Icon name="loop" />
-              {find('card.remixedFrom').replace('{title}', remixedFrom)}
-            </p>
-          )}
-          <p className="planet-viewer-text">
-            {project.description === '' ? find('viewer.noDescription') : project.description}
-          </p>
-          <TagList tags={project.tags} label={find('card.tags')} />
-          <Facts planet={planet} project={project} />
-          <ViewerActions {...props} />
-        </div>
+        <ViewerWords {...props} titleId={titleId} />
       </div>
-    </Sheet>
+    </section>
   );
 }

@@ -1,45 +1,104 @@
 {
+  "title": "Mbe",
+  "description": "Mbe maka nchịkọta ọ bụla nke na-agagharị ma na-eji pen ya ese ihe.",
   "palettes": {
     "graphics": "Eserese",
     "pen": "Pen"
   },
+  "settings": {
+    "wrapAtEdges": {
+      "label": "Mbe na-agafe n'akụkụ ọzọ na nsọtụ ogbo",
+      "help": "Mgbe ọ gbanyere, mbe si n’otu ọnụ pụọ na-alọghachi n’akụkụ nke ọzọ. Ngọngọ ntụgharị na-agbanwe nke a maka ngọngọ ndị dị n’ime ya."
+    }
+  },
+  "edits": {
+    "moveStart": "Bugharịa ebe mbekwu na-amalite",
+    "forgetStarts": "Zighachi mbekwu ndị ahụ n'etiti",
+    "switchWrap": "Gbanwee ngafe n'nsọtụ ogbo"
+  },
+  "errors": {
+    "notColor": "Nke ahụ abụghị agba pen nwere ike iji.",
+    "notTurtleKey": "Enweghị ntughe mbe a na-akpọ {key}.",
+    "needsMusic": "Ngọngọ a chọrọ ngwa mgbakwunye Egwu. Gbanye ya na Ntọala."
+  },
+  "forward": {
+    "label": "gaa n'ihu",
+    "slots": {
+      "steps": "nzọụkwụ"
+    },
+    "help": "Na-ebugharị mbe ahụ n'ihu. Mgbe pen ya dị n'ala, ọ na-ese ahịrị."
+  },
+  "back": {
+    "label": "laghachi azụ",
+    "slots": {
+      "steps": "nzọụkwụ"
+    },
+    "help": "Na-ebugharị mbe ahụ azụ, n'atụgharịghị. Mgbe pen ya dị n'ala, ọ na-ese ahịrị."
+  },
+  "left": {
+    "label": "ekpe",
+    "slots": {
+      "degrees": "ogo"
+    },
+    "help": "Na-atụgharị mbe ahụ n'aka ekpe site n'ogo ole a."
+  },
+  "right": {
+    "label": "nri",
+    "slots": {
+      "degrees": "ogo"
+    },
+    "help": "Na-atụgharị mbe ahụ n'aka nri site n'ogo ole a."
+  },
+  "set-heading": {
+    "label": "tọọ ụzọ isi",
+    "slots": {
+      "degrees": "ogo"
+    },
+    "help": "Na-atụgharị mbe ahụ ka o lee anya n'ụzọ a: 0 bụ elu, 90 bụ aka nri, 180 bụ ala, 270 bụkwa aka ekpe."
+  },
   "set-xy": {
-    "label": "set xy",
+    "label": "tọọ xy",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-ebugharị mbe ahụ gaa n'ebe a n'ogbo. Etiti bụ x 0, y 0."
   },
   "arc": {
-    "label": "aak",
+    "label": "arc",
     "slots": {
-      "angle": "n'akuku",
-      "radius": "okirikiri"
-    }
+      "angle": "nkuku",
+      "radius": "radius"
+    },
+    "help": "Na-ebugharị mbe ahụ n'akụkụ okirikiri. Akụkụ dị mma na-ehulata n'aka nri, nke na-adịghị mma na-ehulata n'aka ekpe."
   },
   "bezier": {
     "label": "bezier",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-ese akụkụ dị nro ruo ebe a, a na-adọkpụrụ ya gaa n'ebe njikwa 1 na 2."
   },
   "control-point-1": {
     "label": "ebe njikwa 1",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-atọ ebe njikwa mbụ nke akụkụ bezier na-esote."
   },
   "control-point-2": {
     "label": "ebe njikwa 2",
     "slots": {
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-atọ ebe njikwa nke abụọ nke akụkụ bezier na-esote."
   },
   "clear": {
-    "label": "Kpochapụ"
+    "label": "kpochapụ",
+    "help": "Na-ekpochapụ eserese mbe a ma zipụ ya n'ụlọ ya na pen ọhụrụ. Eserese mbe ndị ọzọ na-anọ."
   },
   "wrap": {
     "label": "kechie",
@@ -47,76 +106,159 @@
       "mode": "kechie"
     },
     "options": {
+      "on": "gbanyere",
       "off": "gbanyụọ"
-    }
+    },
+    "help": "Mgbe kechie gbanyere, mbe si n'otu nsọtụ ogbo pụọ na-alaghachi n'akụkụ nke ọzọ, maka ngọngọ ndị dị n'ime ya."
   },
   "x": {
-    "label": "x"
+    "label": "x",
+    "help": "Na-enye ebe mbe ahụ dị n'obosara ogbo. Etiti bụ 0."
   },
   "y": {
-    "label": "y"
+    "label": "y",
+    "help": "Na-enye ebe mbe ahụ dị elu na ala n'ogbo. Etiti bụ 0."
   },
   "heading": {
-    "label": "isiokwu"
+    "label": "ụzọ isi",
+    "help": "Na-enye ụzọ mbe ahụ na-ele anya, n'ogo: 0 bụ elu, 90 bụkwa aka nri."
   },
   "pen-up": {
-    "label": "pen elu"
+    "label": "pen elu",
+    "help": "Na-ebuli pen ahụ, ya mere mbe ahụ na-agagharị n'esereghị ihe."
   },
   "pen-down": {
-    "label": "pen ala"
+    "label": "pen ala",
+    "help": "Na-etinye pen ahụ n'ala, ya mere mbe ahụ na-ese ihe ka ọ na-agagharị."
   },
   "set-pen-size": {
-    "label": "set pen size",
+    "label": "tọọ nha pen",
     "slots": {
-      "size": "size"
-    }
+      "size": "nha"
+    },
+    "help": "Na-agbanwe otu pen si ese ahịrị ọkpụrụkpụ."
   },
   "set-color": {
-    "label": "set agba",
+    "label": "tọọ agba",
     "slots": {
       "color": "agba"
-    }
+    },
+    "help": "Na-agbanwe agba pen."
+  },
+  "set-hue": {
+    "label": "tọọ ụcha",
+    "slots": {
+      "hue": "ụcha"
+    },
+    "help": "Na-agbanwe agba pen gburugburu wiil agba, site na 0 ruo 100: 0 bụ uhie, 20 bụ edo edo, 40 bụ akwụkwọ ndụ, 70 bụ acha anụnụ anụnụ, 90 bụkwa odo odo."
   },
   "set-shade": {
-    "label": "set ndo",
+    "label": "tọọ ndo",
     "slots": {
       "shade": "ndo"
-    }
+    },
+    "help": "Na-agbanwe agba pen site n'ọchịchịrị ruo n'ìhè: 0 bụ oji, 50 bụ agba ahụ n'onwe ya, 100 bụ ọcha."
   },
   "set-grey": {
-    "label": "set isi awọ",
+    "label": "tọọ isi awọ",
     "slots": {
       "grey": "isi awọ"
-    }
+    },
+    "help": "Na-agbanwe otu agba pen si na-enwu: 0 bụ isi awọ, 100 bụ agba zuru oke."
+  },
+  "set-translucency": {
+    "label": "tọọ nghọta",
+    "slots": {
+      "translucency": "nghọta"
+    },
+    "help": "Na-agbanwe otu e si ahụ ihe site na pen ahụ: 0 siri ike, 100 enweghị ike ịhụ ya."
   },
   "fill": {
-    "label": "imeju"
+    "label": "jupụta",
+    "help": "Na-eji agba pen mejupụta ọdịdị mbe ahụ na-ese site na ngọngọ ndị dị n'ime ya."
   },
   "hollow-line": {
-    "label": "oghere ogbara"
+    "label": "ahịrị oghere",
+    "help": "Na-ese ahịrị nwere oghere n'etiti, maka ngọngọ ndị dị n'ime ya."
   },
   "set-font": {
-    "label": "ịtọ font",
+    "label": "tọọ font",
     "slots": {
       "font": "font"
-    }
+    },
+    "help": "Na-agbanwe font nke 'dee' na-eji."
   },
   "write": {
+    "label": "dee",
     "slots": {
       "text": "ederede",
-      "size": "size"
-    }
+      "size": "nha"
+    },
+    "help": "Na-ede ederede n'ogbo ebe mbe ahụ nọ, na-ele anya n'ụzọ mbe ahụ na-ele."
   },
   "color": {
-    "label": "agba"
+    "label": "agba",
+    "help": "Na-enye ụcha pen, site na 0 ruo 100."
   },
   "shade": {
-    "label": "ndo"
+    "label": "ndo",
+    "help": "Na-enye ndo pen, site na 0 (oji) ruo 100 (ọcha)."
   },
   "grey": {
-    "label": "isi awọ"
+    "label": "isi awọ",
+    "help": "Na-enye isi awọ pen, site na 0 (isi awọ) ruo 100 (agba zuru oke)."
+  },
+  "pen-color": {
+    "label": "agba pen",
+    "help": "Na-enye agba pen niile: ụcha, ndo na isi awọ ọnụ. Tinye ya na set agba ma ọ bụ ndabere."
   },
   "pen-size": {
-    "label": "pen size"
+    "label": "nha pen",
+    "help": "Na-enye otu pen si ese ahịrị ọkpụrụkpụ."
+  },
+  "pen-red": {
+    "label": "uhie",
+    "help": "Na-enye uhie ole dị n'agba pen, site na 0 ruo 100."
+  },
+  "pen-green": {
+    "label": "akwụkwọ ndụ",
+    "help": "Na-enye akwụkwọ ndụ ole dị n'agba pen, site na 0 ruo 100."
+  },
+  "pen-blue": {
+    "label": "acha anụnụ anụnụ",
+    "help": "Na-enye acha anụnụ anụnụ ole dị n'agba pen, site na 0 ruo 100."
+  },
+  "get-value": {
+    "label": "uru mbe",
+    "slots": { "key": "ntughe" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "ụzọ isi",
+      "color": "agba",
+      "shade": "ndo",
+      "grey": "isi awọ",
+      "pen-size": "nha pen",
+      "font": "font",
+      "notes-played": "ndetu mbe gwuru",
+      "note-value": "uru ndetu",
+      "pitch-number": "nọmba pitch"
+    },
+    "help": "Na-enye otu n'ime uru mbe site na ntughe ya: ebe ọ nọ, ụzọ o chere ihu, pen ya, ma ọ bụ ihe ọ gwuru."
+  },
+  "set-value": {
+    "label": "tọọ uru mbe",
+    "slots": { "key": "ntughe", "value": "uru" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "ụzọ isi",
+      "color": "agba",
+      "shade": "ndo",
+      "grey": "isi awọ",
+      "pen-size": "nha pen",
+      "font": "font"
+    },
+    "help": "Na-agbanwe otu n'ime uru mbe site na ntughe ya, dịka ngọngọ tọọ nke ntughe ahụ."
   }
 }

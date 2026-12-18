@@ -1,0 +1,68 @@
+import { expect, test } from 'vitest';
+import { makeAiLimit, readAiLimits } from '../../ai/ai-limits.ts';
+
+const DAY_MS = 86_400_000;
+const MINUTE_MS = 60_000;
+
+function clock(start: number) {
+  const time = { now: start };
+  return { now: () => time.now, wait: (ms: number) => (time.now += ms) };
+}
+
+test('the limits have defaults, and each one can be set', () => {
+  expect(readAiLimits({})).toEqual({ perMinute: 10, perCallerDaily: 100, dailyTotal: 500 });
+  expect(readAiLimits({ AI_PER_MINUTE: '3', AI_DAILY_TOTAL: '50' })).toEqual({
+    perMinute: 3,
+    perCallerDaily: 100,
+    dailyTotal: 50,
+  });
+  expect(() => readAiLimits({ AI_PER_CALLER_DAILY: 'lots' })).toThrow('AI_PER_CALLER_DAILY');
+});
+
+test('a caller over the minute waits for the minute to pass', () => {
+  const time = clock(0);
+  const check = makeAiLimit({ perMinute: 2, perCallerDaily: 100, dailyTotal: 500 }, time.now);
+
+  expect([check('1.2.3.4'), check('1.2.3.4'), check('1.2.3.4')]).toEqual([
+    undefined,
+    undefined,
+    'too-many',
+  ]);
+  time.wait(MINUTE_MS);
+  expect(check('1.2.3.4')).toBeUndefined();
+});
+
+test('a caller over the day waits for tomorrow, and others may still ask', () => {
+  const time = clock(0);
+  const check = makeAiLimit({ perMinute: 10, perCallerDaily: 2, dailyTotal: 500 }, time.now);
+
+  expect([check('1.2.3.4'), check('1.2.3.4'), check('1.2.3.4')]).toEqual([
+    undefined,
+    undefined,
+    'too-many-today',
+  ]);
+  expect(check('5.6.7.8')).toBeUndefined();
+  time.wait(DAY_MS);
+  expect(check('1.2.3.4')).toBeUndefined();
+});
+
+test("once everyone's asks for the day are used, no one may ask until tomorrow", () => {
+  const time = clock(0);
+  const check = makeAiLimit({ perMinute: 10, perCallerDaily: 100, dailyTotal: 2 }, time.now);
+
+  expect([check('1.1.1.1'), check('2.2.2.2'), check('3.3.3.3')]).toEqual([
+    undefined,
+    undefined,
+    'all-used-today',
+  ]);
+  time.wait(DAY_MS);
+  expect(check('3.3.3.3')).toBeUndefined();
+});
+
+test('a caller over both limits hears about the day, which lasts longer', () => {
+  const check = makeAiLimit({ perMinute: 1, perCallerDaily: 1, dailyTotal: 500 }, () => 0);
+
+  check('1.2.3.4');
+
+  expect(check('1.2.3.4')).toBe('too-many-today');
+});

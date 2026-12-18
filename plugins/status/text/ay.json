@@ -1,0 +1,48 @@
+{
+  "title": "Kunjamasa",
+  "description": "Programa sarnaqkasin sapa tortugan chaninakapan jakaskir tablapa, tempopa ukat qhipa tonopa ukham.",
+  "status": {
+    "label": "kunjamasa",
+    "help": "Ch'iqt'am Kunjamasa herramienta jist'arañataki: programa sarnaqkasin sapa tortugan chaninakapan jakaskir tablapa. Manqhar ñit'iña bloquenak uchtam, sapa mayax x jan ukax mä variable ukham mä chanini, columnanak ajlliñataki."
+  },
+  "nothingRunning": "Janiw kunas sarnaqkiti. Waqachiy ch'iqt'am sapa tortugan chaninakap akan uñjañataki.",
+  "caption": "Programa sarnaqkasin sapa tortugan chaninakapa",
+  "thread": "Tortuga",
+  "time": "Pacha (s)",
+  "yes": "jisa",
+  "no": "janiwa",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Compás kasta",
+      "key": "Tonalidad",
+      "instrument": "Instrumento",
+      "volume": "Volumen",
+      "wholeNotesPlayed": "Waqayat phuqhat kunkanaka",
+      "beat": "P'ullpuqiy",
+      "bar": "Compás",
+      "lastPitch": "Qhipa tono"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Mayman"
+    }
+  },
+  "harmony": {
+    "label": "Armonía",
+    "consonant": "suma tupt'ata",
+    "dissonant": "jan tupt'ata",
+    "parallelFifths": "paralelo quintanaka",
+    "parallelOctaves": "paralelo octavanaka",
+    "hiddenFifths": "imantat quintanaka",
+    "hiddenOctaves": "imantat octavanaka"
+  },
+  "toolLine": "Sarnaqkasin chaninakax kunjams mayjt'i uk uñjam",
+  "play": "waqachiy",
+  "statusLine": {
+    "ready": "Waqachiy ch'iqt'am chaninakax kunjams mayjt'i uk uñjañataki.",
+    "running": "Sarnaqaski. Bloquenakax sarnaqkasin chaninakax machaqar tuki.",
+    "noStart": "Waqachiy ukampix janiw kunas qalltkiti. Mä qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am."
+  }
+}

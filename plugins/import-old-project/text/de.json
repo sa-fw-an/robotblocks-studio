@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Music-Blocks-Projekte",
+  "description": "Öffnet Projekte, die mit Music Blocks gespeichert wurden (.tb-Dateien und als HTML gespeicherte Seiten), hier als Projekte. Blöcke ohne Gegenstück hier bleiben graue Blöcke, damit der Rest trotzdem läuft.",
+  "notOldProject": "Diese Datei ist kein Music-Blocks-Projekt. Öffne eine .tb-Datei oder eine Seite, die Music Blocks als HTML gespeichert hat.",
+  "damaged": "Dieses Music-Blocks-Projekt ist beschädigt: Seine Blöcke können nicht gelesen werden.",
+  "skippedOne": "Dieses Music-Blocks-Projekt benutzt 1 Block, den diese App nicht hat. Er wird als grauer Block gezeigt, und sein Blockstapel hält an, wenn er dort ankommt: {names}.",
+  "skippedMany": "Dieses Music-Blocks-Projekt benutzt Blöcke, die diese App nicht hat (Anzahl: {count}). Sie werden als graue Blöcke gezeigt, und ein Blockstapel hält an, wenn er zu einem davon kommt: {names}.",
+  "unknownDrums": "Music Blocks hat für Trommelnamen, die es nicht kannte, seine Bassdrum gespielt, deshalb spielen diese hier auch die Bassdrum: {names}."
+}

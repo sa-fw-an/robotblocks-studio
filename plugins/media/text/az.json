@@ -1,6 +1,63 @@
 {
   "title": "Media",
+  "description": "Şəkillər, mətn və səslər: onları səhnədə göstər, tısbağanı şəklə geyindir və sözləri ucadan söylə.",
   "palettes": {
     "media": "Media"
+  },
+  "add-file": {
+    "label": "Şəkil, səs və ya verilənlər faylı əlavə et…",
+    "step": "Fayl əlavə et",
+    "added": "Əlavə olundu. Onu fayl yuvası olan blokda seç.",
+    "refused": "Bu faylı əlavə etmək olmur. 20 MB və ya daha kiçik şəkil, səs, JSON və ya mətn faylı istifadə et."
+  },
+  "errors": {
+    "missingFile": "Bu brauzerdə həmin fayl yoxdur. Onu Şəkil, səs və ya verilənlər faylı əlavə et ilə yenidən əlavə et.",
+    "notAPicture": "Bu şəkil deyil. Şəkil bloku qoş.",
+    "noSound": "Səs fayllarını səsləndirmək üçün Səs plaginini aç."
+  },
+  "image": {
+    "label": "şəkil",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Layihəyə əlavə olunmuş şəkil, göstər və avatar blokları üçün. Fayl seçilməyibsə, şəkil yoxdur."
+  },
+  "show": {
+    "label": "göstər",
+    "slots": {
+      "size": "ölçü",
+      "what": "nəyi"
+    },
+    "help": "Tısbağanın olduğu yerdə şəkil və ya mətn göstərir. Şəklin eni ölçü qədər addımdır; mətnin hündürlüyü ölçü qədər addımdır."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": {
+      "size": "ölçü",
+      "picture": "şəkil"
+    },
+    "help": "Tısbağanı eni ölçü qədər addım olan şəklə geyindirir. Şəkil yoxdursa, tısbağa öz görünüşünü saxlayır."
+  },
+  "clear-media": {
+    "label": "medianı sil",
+    "help": "Bu tısbağanın göstərdiyi şəkilləri götürür. Göstərilən mətn Təmizlə blokuna qədər qalır."
+  },
+  "speak": {
+    "label": "danış",
+    "slots": {
+      "text": "mətn"
+    },
+    "help": "Mətni brauzerin öz səsi ilə ucadan oxuyur."
+  },
+  "play-sound-file": {
+    "label": "səs faylını səsləndir",
+    "slots": {
+      "file": "fayl"
+    },
+    "help": "Layihəyə əlavə olunmuş səsi musiqi ilə bir ritmdə səsləndirir."
+  },
+  "stop-sound-file": {
+    "label": "səs fayllarını dayandır",
+    "help": "Hansı tısbağanın başlatmasından asılı olmayaraq indi səslənən bütün səs fayllarını dayandırır."
   }
 }

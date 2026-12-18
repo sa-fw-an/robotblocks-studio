@@ -1,16 +1,10 @@
 import { useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { cellAfterKey, placeInside } from '@rbs/plugin-api';
 import type { CellPlace, GridSize, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import type { Matrix } from './matrix-model';
 import { pitchWords } from './matrix-sounds';
-
-// The row playing now is tinted.
-const PLAYING_ROW: CSSProperties = {
-  background: 'color-mix(in srgb, var(--ui-warning) 18%, transparent)',
-};
-const CELL_STYLE: CSSProperties = { minWidth: 'var(--rbs-touch)', width: '100%' };
 
 type GridProps = {
   api: PluginApi;
@@ -19,8 +13,8 @@ type GridProps = {
   mark: (row: number, drum: string) => void;
 };
 
-// The drum's words from this plugin's text, or its id when the plugin has none for it.
-function drumWords(api: PluginApi, drum: string): string {
+/** The drum's words from this plugin's text, or its id when the plugin has none for it. */
+export function drumWords(api: PluginApi, drum: string): string {
   const key = `drums.${drum}`;
   const words = api.text.find(key);
   return words.endsWith(key) ? drum : words;
@@ -81,7 +75,6 @@ function MatrixCell({
         tabIndex={isFocused ? 0 : -1}
         aria-pressed={isPressed}
         aria-label={label}
-        style={CELL_STYLE}
         onFocus={focus}
         onKeyDown={(event) => {
           moveFocus(event, place, size);
@@ -101,11 +94,11 @@ export function MatrixGrid({ api, matrix, playingRow, mark }: GridProps): ReactN
   const size = { rows: matrix.pitches.length, columns: matrix.drums.length };
   const focused = placeInside(lastFocused, size);
   return (
-    <table>
+    <table className="pitch-drum-matrix-grid">
       <MatrixHeader api={api} drums={matrix.drums} />
       <tbody>
         {matrix.pitches.map((pitch, row) => (
-          <tr key={row} style={row === playingRow ? PLAYING_ROW : undefined}>
+          <tr key={row} data-playing={row === playingRow || undefined}>
             <th scope="row">{pitchWords(api, pitch)}</th>
             {matrix.drums.map((drum, column) => (
               <MatrixCell

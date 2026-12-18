@@ -36,17 +36,22 @@ export function wrapSemitone(semitone: number): number {
   return ((semitone % SEMITONES_PER_OCTAVE) + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE;
 }
 
+/** Whether the tool can change this temperament: the custom one, or one of the project's named ones. */
+export function isEditable(name: string, tuning: MusicTuningService): boolean {
+  return name === CUSTOM_TEMPERAMENT || tuning.namedTemperaments().includes(name);
+}
+
 /** The steps of a temperament from its base pitch up to, but not including, the octave. */
 export function stepsOf(name: string, tuning: MusicTuningService): TemperamentStep[] {
-  if (name === CUSTOM_TEMPERAMENT) return tuning.customTemperament().ratios.map(writtenStep);
+  if (isEditable(name, tuning)) return tuning.customTemperament(name).ratios.map(writtenStep);
   const written = tuning.writtenRatiosOf(name);
   if (written !== undefined) return written.map(writtenStep);
   return (tuning.ratiosOf(name) ?? []).map(decimalStep);
 }
 
-/** The ratio a temperament repeats at, as a step above the last: the custom octave for the custom one, else 2/1. */
+/** The ratio a temperament repeats at, as a step above the last: its own octave for one the tool can change, else 2/1. */
 export function octaveOf(name: string, tuning: MusicTuningService): TemperamentStep {
-  if (name === CUSTOM_TEMPERAMENT) return writtenStep(tuning.customTemperament().octave);
+  if (isEditable(name, tuning)) return writtenStep(tuning.customTemperament(name).octave);
   return writtenStep(OCTAVE_TEXT);
 }
 

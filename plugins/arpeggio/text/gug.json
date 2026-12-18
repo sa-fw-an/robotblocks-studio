@@ -1,12 +1,32 @@
 {
-  "title": "Arpeggio rehegua",
+  "title": "Arpegio",
+  "description": "Ehechauka peteĩ semitono peteĩteĩ pykuépe g̃uarã peteĩ kora’aty-pe ha ehendu umi nota ryepýpe oñembopúva hese, upéi ejoko apopy ramo.",
   "templates": {
-    "arpeggio": "arpeggio rehegua"
+    "arpeggio": "arpegio"
   },
-  "play": "Ñembosarái",
+  "arpeggio": {
+    "label": "arpegio",
+    "slots": {
+      "columns": "pykue"
+    },
+    "help": "Epoko embojuruja hag̃ua tembipuru’i Arpegio, peteĩ kora’aty ko’ã pykue reheve. Peteĩteĩ nota ryepýpe opu peteĩ jey peteĩteĩ pykuépe, ojupi pykue semitono-kuéra."
+  },
+  "play": "Embopu",
   "stop": "Joko",
-  "clear": "Hesakã",
-  "moveUp": "Eñemongu’e yvate gotyo",
-  "moveDown": "Eñemongu’e oguejy haguã",
-  "actionName": "arpeggio rehegua"
+  "save": "Eñongatu apopy ramo",
+  "clear": "Emopotĩ",
+  "moveUp": "Emongu’e yvate gotyo",
+  "moveDown": "Emongu’e yvy gotyo",
+  "grid": "Arpegio pykue",
+  "semitones": "Semitono-kuéra",
+  "cell": "Pykue {step}, {semitones} semitono yvate gotyo",
+  "actionName": "arpegio",
+  "steps": {
+    "save": "Eñongatu arpegio apopy ramo"
+  },
+  "toolDescription": "Emoambue peteĩ acorde ñemboheko ramo",
+  "more": "Ambue tembiapo",
+  "status": "{marked} {steps} pykuégui ojehechaukáma",
+  "playingStatus": "Opu hína pykue {step} {steps}-gui",
+  "made": "Ojejapo arpegio apopy. Ñembojevy oipe’a jey."
 }

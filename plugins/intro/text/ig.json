@@ -1,0 +1,29 @@
+{
+  "title": "Mmalite",
+  "description": "Obere ihe nkiri na-egwu oge mbụ ngwa ahụ meghere: ụwa dị jụụ na-eteta ka ngọngọ na-ejikọ ọnụ.",
+  "name": "RobotBlocks Studio",
+  "titleLines": {
+    "first": "RobotBlocks",
+    "second": "Studio"
+  },
+  "tagline": "Jikọọ. Gwuo. Mepụta.",
+  "chapterLine": "Isi 1 · Mepụta ihe",
+  "captions": {
+    "quiet": "N'oge gara aga, ụwa dị jụụ.",
+    "firstBlock": "Mgbe ahụ, otu onye jikọrọ ngọngọ mbụ.",
+    "townWakes": "Ngọngọ ọ bụla mere ụda, obodo ahụ wee teta.",
+    "turtleDraws": "Mbe ahụ tetara wee malite ise ihe.",
+    "yourTurn": "Ugbu a, ọ bụ oge gị."
+  },
+  "blocks": {
+    "start": "bido",
+    "noteC": "gwuo ndetu C",
+    "noteE": "gwuo ndetu E",
+    "drum": "gwuo drum",
+    "noteG": "gwuo ndetu G",
+    "penDown": "pen ala"
+  },
+  "soundOff": "Ụda gbanyụrụ",
+  "soundOn": "Ụda na-arụ ọrụ",
+  "continue": "Gaa n'ihu"
+}

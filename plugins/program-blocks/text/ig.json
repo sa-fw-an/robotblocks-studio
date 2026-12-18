@@ -1,24 +1,59 @@
 {
   "title": "Mmemme",
+  "description": "Ngọngọ na-eme, jikọọ, na-eme ka ọ rụọ ọrụ, na-ebugharị ma na-ehichapụ ngọngọ ndị ọzọ mgbe mmemme na-arụ ọrụ.",
   "palettes": {
     "program": "Mmemme"
+  },
+  "errors": {
+    "noBlock": "Enweghị ngọngọ nwere id '{block}'.",
+    "unknownBlock": "Mee ngọngọ amaghị '{name}'. Jiri note, tempo, silence, start, ma ọ bụ aha zuru ezu nke ngọngọ dị ka turtle.forward.",
+    "notLoose": "Ngọngọ '{block}' kwesịrị ịnọ n'elu nchịkọta nke ya.",
+    "insideItself": "Enweghị ike ijikọ nchịkọta n'ime onwe ya.",
+    "placeTaken": "Ngọngọ '{block}' enweelarị ngọngọ ebe ahụ.",
+    "pluggedBlock": "Etinyere ngọngọ '{block}' n'oghere, ya mere enweghị ike ihichapụ ya naanị ya."
   },
   "make-block": {
     "label": "mee ngọngọ",
     "slots": {
       "name": "aha",
       "inputs": "ntinye"
-    }
+    },
+    "help": "Na-eme ngọngọ ọhụrụ ma nyeghachi id ya. Nwaa note nwere pitch, octave na uru ndetu, dị ka sol, 4, 4."
   },
   "connect-block": {
+    "label": "jikọọ ngọngọ",
+    "slots": {
+      "parent": "nne ya",
+      "place": "ebe",
+      "child": "nwa ya"
+    },
     "options": {
-      "next": "n'okpuru"
-    }
+      "next": "n'okpuru",
+      "do": "n'ime"
+    },
+    "help": "Na-akwụnye nchịkọta nwere id nwa ya n'okpuru ngọngọ nne ya, ma ọ bụ n'ime ya."
+  },
+  "run-block": {
+    "label": "mee ngọngọ ka ọ rụọ",
+    "slots": {
+      "block": "ngọngọ"
+    },
+    "help": "Na-eme ka ngọngọ nwere id a rụọ ọrụ, ya na ngọngọ ndị dị n'okpuru ya. Ngọngọ bido na-amalite nchịkọta nke ya."
   },
   "move-block": {
+    "label": "bugharịa ngọngọ",
     "slots": {
+      "block": "ngọngọ",
       "x": "x",
       "y": "y"
-    }
+    },
+    "help": "Na-ebugharị nchịkọta nwere id a gaa na x na y n'Oghere ọrụ."
+  },
+  "delete-block": {
+    "label": "hichapụ ngọngọ",
+    "slots": {
+      "block": "ngọngọ"
+    },
+    "help": "Na-ehichapụ ngọngọ nwere id a, na ngọngọ ọ bụla dị n'okpuru ya na n'ime ya."
   }
 }

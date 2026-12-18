@@ -1,1 +1,6 @@
-{}
+{
+  "title": "Page web",
+  "description": "Enregistre ton projet comme une seule page web qui le joue, sans éditeur et sans installation, et rouvre une telle page comme son projet.",
+  "label": "Page web qui le joue (HTML)",
+  "notOurPage": "Cette page web ne contient aucun projet. Ouvre une page que cette appli a enregistrée avec Exporter."
+}

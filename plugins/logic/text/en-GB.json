@@ -1,0 +1,552 @@
+{
+  "title": "Logic",
+  "description": "Loops, choices, actions, variables, broadcasts, numbers, yes/no and printing.",
+  "printed": "Printed text",
+  "palettes": {
+    "flow": "Flow",
+    "action": "Action",
+    "boxes": "Boxes",
+    "number": "Number",
+    "boolean": "Boolean",
+    "extras": "Extras"
+  },
+  "templates": {
+    "switch": "switch"
+  },
+  "errors": {
+    "reservedName": "'{name}' can't be used as a variable name. Please choose another.",
+    "noVariable": "There's no variable called '{name}'.",
+    "variableNotNumber": "The variable '{name}' needs to hold a number to change it.",
+    "noAction": "There's no action called '{name}'.",
+    "twoActions": "There are two actions called '{name}'.",
+    "noReturnValue": "The action '{name}' didn't give back a value.",
+    "notInAction": "This only works inside an action.",
+    "notInSwitch": "This only works inside a switch.",
+    "noInput": "This action wasn't given an input number {number}.",
+    "divideByZero": "You can't divide by zero.",
+    "noAnswer": "There's no answer for that.",
+    "negativeSquareRoot": "You can't take the square root of {value}, because it is less than zero.",
+    "notFromMinusOneToOne": "This needs a number from −1 to 1, but it is {value}.",
+    "emptyRange": "From low and from high need to be different numbers.",
+    "notWhole": "Both numbers need to be whole numbers, but they are {left} and {right}."
+  },
+  "repeat": {
+    "label": "repeat",
+    "slots": {
+      "times": "times"
+    },
+    "help": "Runs the blocks inside again and again, as many times as you say."
+  },
+  "forever": {
+    "label": "forever",
+    "help": "Runs the blocks inside again and again, until the program stops."
+  },
+  "if": {
+    "label": "if",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Runs the blocks inside only if the test is yes."
+  },
+  "if-else": {
+    "label": "if",
+    "slots": {
+      "test": "test"
+    },
+    "mouths": {
+      "then": "then",
+      "else": "else"
+    },
+    "help": "If the test is yes, runs the blocks in 'then'. If not, runs the blocks in 'else'."
+  },
+  "while": {
+    "label": "while",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Runs the blocks inside again and again, as long as the test is yes."
+  },
+  "until": {
+    "label": "until",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Runs the blocks inside again and again, until the test is yes."
+  },
+  "wait-until": {
+    "label": "wait until",
+    "slots": {
+      "test": "test"
+    },
+    "help": "Waits until the test is yes, then carries on."
+  },
+  "switch": {
+    "label": "switch",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Put 'case' blocks inside. Runs the first case whose value is the same as this value."
+  },
+  "case": {
+    "label": "case",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Goes inside 'switch'. Runs the blocks inside if this value is the same as the switch's value."
+  },
+  "default": {
+    "label": "default",
+    "help": "Must be the last block inside 'switch'. Runs the blocks inside if no case above it matched."
+  },
+  "stop": {
+    "label": "stop",
+    "help": "Leaves the loop or action it is in. Outside of both, it stops this stack."
+  },
+  "start": {
+    "label": "start",
+    "slots": {
+      "name": "name"
+    },
+    "help": "The blocks inside run when you press Play."
+  },
+  "action": {
+    "label": "action",
+    "slots": {
+      "name": "name"
+    },
+    "help": "A named group of blocks. Run it with 'do' or 'calc'."
+  },
+  "do": {
+    "label": "do",
+    "slots": {
+      "name": "name",
+      "inputs": "input"
+    },
+    "help": "Runs the action with this name, and gives it these inputs. With no inputs, inside an action, it passes on that action's inputs."
+  },
+  "calc": {
+    "label": "calc",
+    "slots": {
+      "name": "name",
+      "inputs": "input"
+    },
+    "help": "Runs the action with this name, and gives back the value it returns."
+  },
+  "input": {
+    "label": "input",
+    "slots": {
+      "number": "number"
+    },
+    "help": "One of the inputs given to this action: input 1 is the first."
+  },
+  "return": {
+    "label": "return",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Ends the action and gives back this value to 'calc'."
+  },
+  "when-i-receive": {
+    "label": "when I receive",
+    "slots": {
+      "name": "name"
+    },
+    "help": "The blocks inside run each time this name is broadcast."
+  },
+  "broadcast": {
+    "label": "broadcast",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Starts every 'when I receive' stack with this name, then carries on straight away."
+  },
+  "broadcast-and-wait": {
+    "label": "broadcast and wait",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Starts every 'when I receive' stack with this name, and waits until they have all finished."
+  },
+  "listen": {
+    "label": "on",
+    "slots": {
+      "event": "event",
+      "action": "do"
+    },
+    "help": "From now on, each time this name is broadcast, runs the action as this stack's turtle."
+  },
+  "set": {
+    "label": "set",
+    "slots": {
+      "name": "name",
+      "value": "to"
+    },
+    "help": "Puts a value into a variable."
+  },
+  "get": {
+    "label": "box",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Gives back the value in a variable."
+  },
+  "change-by": {
+    "label": "change",
+    "slots": {
+      "name": "name",
+      "by": "by"
+    },
+    "help": "Adds this number to the number in a variable. Use a minus number to take away."
+  },
+  "plus": {
+    "label": "+",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Adds two numbers. Fractions stay exact. If either side is a word, it joins them: 'pitch ' + 4 is 'pitch 4'."
+  },
+  "minus": {
+    "label": "−",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Takes the right number away from the left one. Fractions stay exact."
+  },
+  "times": {
+    "label": "×",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Multiplies two numbers. Fractions stay exact."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Divides the left number by the right one. Fractions stay exact."
+  },
+  "mod": {
+    "label": "mod",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Gives back what is left over after dividing the left number by the right one."
+  },
+  "power": {
+    "label": "power",
+    "slots": {
+      "left": "number",
+      "right": "power"
+    },
+    "help": "Multiplies a number by itself this many times: 2 to the power 3 is 8."
+  },
+  "sqrt": {
+    "label": "square root",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the number that, multiplied by itself, makes this number."
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the number without its minus sign."
+  },
+  "negative": {
+    "label": "−",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the number with its sign flipped: 5 becomes −5."
+  },
+  "round-down": {
+    "label": "round down",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the whole number at or below this number: 2.5 becomes 2."
+  },
+  "round": {
+    "label": "round",
+    "slots": { "value": "number" },
+    "help": "Gives back the nearest whole number: 2.5 becomes 3 and 2.4 becomes 2."
+  },
+  "round-up": {
+    "label": "round up",
+    "slots": { "value": "number" },
+    "help": "Gives back the whole number at or above this number: 2.5 becomes 3."
+  },
+  "random": {
+    "label": "random",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "Gives back a whole number picked by chance, from the first number to the second."
+  },
+  "one-of": {
+    "label": "one of",
+    "slots": {
+      "left": "this",
+      "right": "that"
+    },
+    "help": "Gives back one of the two values, picked by chance."
+  },
+  "distance": {
+    "label": "distance",
+    "slots": {
+      "x1": "x1",
+      "y1": "y1",
+      "x2": "x2",
+      "y2": "y2"
+    },
+    "help": "Gives back how far apart two points are."
+  },
+  "keep-between": {
+    "label": "keep between",
+    "slots": {
+      "value": "number",
+      "low": "low",
+      "high": "high"
+    },
+    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10. Low and high may be either way round."
+  },
+  "blend": {
+    "label": "blend",
+    "slots": {
+      "from": "from",
+      "to": "to",
+      "amount": "amount"
+    },
+    "help": "Gives back a number part of the way from the first number to the second: amount 0 is the first, 1 is the second, 0.5 is halfway."
+  },
+  "rescale": {
+    "label": "rescale",
+    "slots": {
+      "value": "number",
+      "from-low": "from low",
+      "from-high": "from high",
+      "to-low": "to low",
+      "to-high": "to high"
+    },
+    "help": "Moves a number from one range to another: 5 is halfway from 0 to 10, so it becomes 50, halfway from 0 to 100."
+  },
+  "gcd": {
+    "label": "gcd",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Gives back the biggest whole number that divides both numbers: the gcd of 12 and 18 is 6."
+  },
+  "lcm": {
+    "label": "lcm",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Gives back the smallest whole number that both numbers divide: the lcm of 4 and 6 is 12."
+  },
+  "sin": {
+    "label": "sin",
+    "slots": { "value": "angle" },
+    "help": "Gives back the sine of an angle in radians. π radians is half a turn."
+  },
+  "cos": {
+    "label": "cos",
+    "slots": { "value": "angle" },
+    "help": "Gives back the cosine of an angle in radians. π radians is half a turn."
+  },
+  "tan": {
+    "label": "tan",
+    "slots": { "value": "angle" },
+    "help": "Gives back the tangent of an angle in radians. π radians is half a turn."
+  },
+  "asin": {
+    "label": "asin",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose sine is this number. The number must be from −1 to 1."
+  },
+  "acos": {
+    "label": "acos",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose cosine is this number. The number must be from −1 to 1."
+  },
+  "atan": {
+    "label": "atan",
+    "slots": { "value": "number" },
+    "help": "Gives back the angle, in radians, whose tangent is this number."
+  },
+  "to-degrees": {
+    "label": "to degrees",
+    "slots": { "value": "angle" },
+    "help": "Turns an angle in radians into degrees: π becomes 180."
+  },
+  "to-radians": {
+    "label": "to radians",
+    "slots": { "value": "angle" },
+    "help": "Turns an angle in degrees into radians: 180 becomes π."
+  },
+  "pi": {
+    "label": "π",
+    "help": "Gives back π, about 3.14159: how many times a circle's width fits around its edge."
+  },
+  "e": {
+    "label": "e",
+    "help": "Gives back the number e, about 2.71828."
+  },
+  "and": {
+    "label": "and",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if both are yes."
+  },
+  "or": {
+    "label": "or",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if one or both are yes."
+  },
+  "not": {
+    "label": "not",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Turns yes into no, and no into yes."
+  },
+  "xor": {
+    "label": "xor",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if exactly one of the two is yes."
+  },
+  "equal": {
+    "label": "=",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the two values are the same."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the two values are different."
+  },
+  "less": {
+    "label": "<",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the left number is less than the right one."
+  },
+  "more": {
+    "label": ">",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the left number is more than the right one."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the left number is less than or the same as the right one."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": {
+      "left": "left",
+      "right": "right"
+    },
+    "help": "Yes if the left number is more than or the same as the right one."
+  },
+  "yes-no": {
+    "label": "yes/no",
+    "slots": {
+      "value": "value"
+    },
+    "help": "A fixed yes or no."
+  },
+  "number": {
+    "label": "number",
+    "slots": {
+      "value": "number"
+    },
+    "help": "The number itself. Drag a number out of a slot to get one."
+  },
+  "fraction": {
+    "label": "fraction",
+    "slots": {
+      "value": "fraction"
+    },
+    "help": "An exact fraction, like 1/4."
+  },
+  "text": {
+    "label": "text",
+    "slots": {
+      "value": "text"
+    },
+    "help": "The words themselves."
+  },
+  "wait": {
+    "label": "wait",
+    "slots": {
+      "seconds": "seconds"
+    },
+    "help": "Waits this many seconds, then carries on."
+  },
+  "print": {
+    "label": "print",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Shows a value in the status bar."
+  },
+  "comment": {
+    "label": "comment",
+    "slots": {
+      "text": "text"
+    },
+    "help": "A note for people reading your program. It does nothing when it runs."
+  },
+  "breakpoint": {
+    "label": "breakpoint",
+    "help": "Pauses the whole program here, so you can look around. Press Resume or Step to carry on."
+  },
+  "as-fraction": {
+    "label": "as fraction",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the number as a fraction: 0.5 becomes 1/2."
+  },
+  "to-letter": {
+    "label": "to letter",
+    "slots": {
+      "value": "number"
+    },
+    "help": "Gives back the letter with this number: 65 is A, 97 is a."
+  }
+}

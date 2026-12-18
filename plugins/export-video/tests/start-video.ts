@@ -38,8 +38,8 @@ const TEST_SOUND: RenderedSound = {
   ],
 };
 
-// A plugin's tests may not import another plugin, so each need is a stand-in that keeps what it is asked.
-function standIn(name: string, start: (api: PluginApi) => void): CatalogEntry {
+/** A plugin's tests may not import another plugin, so each need is a stand-in that keeps what it is asked. */
+export function standIn(name: string, start: (api: PluginApi) => void): CatalogEntry {
   const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
   const plugin = definePlugin({ start });
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(plugin) };

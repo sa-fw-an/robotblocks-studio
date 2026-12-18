@@ -1,29 +1,29 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 
-type ProjectPictureProps = { thumbnail: string | null; alt: string; noPicture: string };
+type ProjectPictureProps = { src: string | null; alt: string; noPicture: string };
 
-/** A shared project's picture in the stage's shape, 4 by 3, or a quiet stand-in when it has none. */
-export function ProjectPicture({ thumbnail, alt, noPicture }: ProjectPictureProps): ReactNode {
-  if (thumbnail === null) {
+/** A project's picture in the stage's shape, 4 by 3, or a quiet stand-in while it has none. */
+export function ProjectPicture({ src, alt, noPicture }: ProjectPictureProps): ReactNode {
+  if (src === null) {
     return (
-      <div className="planet-picture is-empty">
+      <span className="planet-picture is-empty">
         <Icon name="image" />
         <span>{noPicture}</span>
-      </div>
+      </span>
     );
   }
-  return <img className="planet-picture" src={thumbnail} alt={alt} />;
+  return <img className="planet-picture" src={src} alt={alt} />;
 }
 
-type TagListProps = { tags: readonly string[]; label: string; most?: number };
+type TagListProps = { tags: readonly string[]; label: string };
 
-/** A project's tags as small boxes. Only the first `most` show, so a card keeps one row. */
-export function TagList({ tags, label, most = tags.length }: TagListProps): ReactNode {
+/** A project's tags as small quiet boxes. */
+export function TagList({ tags, label }: TagListProps): ReactNode {
   if (tags.length === 0) return null;
   return (
     <ul className="planet-tags" aria-label={label}>
-      {tags.slice(0, most).map((tag) => (
+      {tags.map((tag) => (
         <li key={tag}>{tag}</li>
       ))}
     </ul>

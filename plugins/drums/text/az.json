@@ -1,19 +1,48 @@
 {
+  "title": "Təbillər",
+  "description": "Notalarla bir ritmdə səslənən təbillər və səs effektləri.",
   "palettes": {
     "drum": "Təbil"
   },
+  "templates": {
+    "set-drum": "Təbili təyin et",
+    "note-drum": "təbilli nota",
+    "map-pitch-to-drum": "səsin yüksəkliyini təbilə bağla"
+  },
+  "errors": {
+    "unknownDrum": "'{name}' adlı təbil, səs effekti və ya küy yoxdur."
+  },
+  "picker": {
+    "drums": "Təbillər",
+    "bells": "Zənglər",
+    "effects": "Səs effektləri",
+    "animals": "Heyvanlar",
+    "families": "Səsin növü",
+    "sounds": "Səs"
+  },
   "sounds": {
     "kick": "pedallı təbil",
+    "heavy-kick": "ağır pedallı təbil",
     "snare": "kiçik təbil",
+    "hard-snare": "sərt kiçik təbil",
+    "soft-snare": "yumşaq kiçik təbil",
+    "snare-roll": "kiçik təbil trelli",
     "tom": "tom təbili",
+    "high-tom": "yüksək tom təbili",
+    "mid-tom": "orta tom təbili",
+    "low-tom": "alçaq tom təbili",
     "floor-tom": "yerüstü tom təbili",
-    "bass-drum": "bas təbili",
+    "bass-drum": "bas təbil",
     "cup-drum": "qədəhşəkilli təbil",
     "darbuka-drum": "darbuka təbili",
     "taiko": "tayko",
     "hi-hat": "pedallı qoşa zil",
+    "closed-hi-hat": "qapalı qoşa zil",
+    "open-hi-hat": "açıq qoşa zil",
+    "pedal-hi-hat": "pedalla qoşa zil",
     "ride-bell": "zil göbəyinin səsi",
     "cow-bell": "inək zınqırovu",
+    "high-cow-bell": "yüksək inək zınqırovu",
     "triangle-bell": "üçbucaq zəng",
     "finger-cymbals": "barmaq zilləri",
     "chime": "zəng səsi",
@@ -35,25 +64,29 @@
     "label": "təbil",
     "slots": {
       "drum": "təbil"
-    }
+    },
+    "help": "Təbil çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir."
   },
   "set-drum": {
-    "label": "Təbili təyin et",
+    "label": "təbili təyin et",
     "slots": {
       "drum": "təbil"
-    }
+    },
+    "help": "İçindəki hər səs yüksəkliyi əvəzinə bu təbili eyni ritmlə çalır."
   },
   "play-effect": {
     "label": "səs effekti",
     "slots": {
       "effect": "effekt"
-    }
+    },
+    "help": "Səs effekti çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir."
   },
   "play-noise": {
     "label": "küy",
     "slots": {
       "noise": "küy"
     },
+    "help": "Ağ, çəhrayı və ya qəhvəyi küy çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir.",
     "options": {
       "white-noise": "ağ küy",
       "pink-noise": "çəhrayı küy",
@@ -61,10 +94,25 @@
     }
   },
   "set-drum-volume": {
-    "label": "Təbilin səs səviyyəsini təyin et",
+    "label": "təbilin guruluğunu təyin et",
     "slots": {
       "drum": "təbil",
       "volume": "səsin guruluğu"
-    }
+    },
+    "help": "Bundan sonra bu təbil bu səs guruluğunda çalır: 0 səssizdir, 100 ən gurdur. Başqa təbillər notanın guruluğunu saxlayır."
+  },
+  "fixed-drum": {
+    "label": "təbil",
+    "slots": {
+      "value": "təbil"
+    },
+    "help": "Təbil və ya səs, məsələn, pedallı təbil."
+  },
+  "map-pitch-to-drum": {
+    "label": "səsin yüksəkliyini təbilə bağla",
+    "slots": {
+      "drum": "təbil"
+    },
+    "help": "Bundan sonra içindəki hər səs yüksəkliyi, harada gəlməsindən asılı olmayaraq, dəstə bitənə qədər əvəzinə bu təbili çalır."
   }
 }

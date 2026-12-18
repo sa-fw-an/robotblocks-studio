@@ -1,0 +1,108 @@
+{
+  "title": "おんりつ",
+  "description": "ちょうりつの それぞれの ステップを、ひ と セントと いっしょに みて きいて、「おんりつを せってい」ブロック として のこせます。",
+  "templates": {
+    "temperament": "おんりつ"
+  },
+  "temperament": {
+    "label": "おんりつ",
+    "help": "クリックすると おんりつ ツールが ひらきます。なかに「おんりつを せってい」ブロックを いれると、その ちょうりつから はじめられます。"
+  },
+  "tuning": "おんりつ",
+  "base": "もとの おと",
+  "playAll": "すべてさいせい",
+  "stop": "ていし",
+  "makeBlocks": "ブロックを つくる",
+  "editAsCustom": "オリジナル として へんしゅう",
+  "addStep": "ステップを ふやす",
+  "removeStep": "ステップを へらす",
+  "ratioOf": "ステップ {number} の ひ",
+  "centsOf": "ステップ {number} の セント",
+  "refused": "それは あいません：それぞれの ステップは、1つ まえの ステップ より たかく、おんりつ が くりかえす オクターヴ より ひくく ないと いけません。",
+  "circle": "はんおんを ひとしく ならべた えんの うえの、おんりつの それぞれの ステップ",
+  "playStep": "ステップ {number} を さいせい",
+  "table": {
+    "step": "ステップ",
+    "ratio": "ひ",
+    "cents": "セント",
+    "hertz": "ヘルツ",
+    "nearest": "いちばん ちかい へいきんりつの はんおん、ずれ（セント）"
+  },
+  "temperaments": {
+    "equal": "へいきんりつ（12 ステップ）",
+    "just": "じゅんせいりつ",
+    "pythagorean": "ピタゴラス おんりつ",
+    "meantone": "ミーントーン（1/4 コンマ、12 ステップ）",
+    "equal-5": "へいきんりつ（5 ステップ）",
+    "equal-7": "へいきんりつ（7 ステップ）",
+    "equal-17": "へいきんりつ（17 ステップ）",
+    "equal-19": "へいきんりつ（19 ステップ）",
+    "equal-31": "へいきんりつ（31 ステップ）",
+    "meantone-third": "ミーントーン（1/3 コンマ、19 ステップ）",
+    "meantone-quarter": "ミーントーン（1/4 コンマ、21 ステップ）",
+    "custom": "オリジナル"
+  },
+  "steps": {
+    "makeTemperament": "おんりつ ブロックを つくる",
+    "copyToCustom": "オリジナル おんりつ に コピー",
+    "changeStep": "オリジナル おんりつ の ステップを かえる",
+    "addStep": "オリジナル おんりつ に ステップを ふやす",
+    "removeStep": "オリジナル おんりつ から ステップを へらす",
+    "divideEqually": "オリジナル おんりつ を ひとしい ステップに わける",
+    "changeOctave": "オリジナル おんりつ の オクターヴを かえる",
+    "loadScala": ".scl ファイルを オリジナル おんりつ に よみこむ",
+    "stackRatio": "オリジナル おんりつ に ひを かさねる",
+    "newTemperament": "あたらしい おんりつ を つくる",
+    "renameTemperament": "おんりつ の なまえを かえる",
+    "applyPreview": "さきに きいた かえかたを つかう"
+  },
+  "saveScala": ".scl ファイルとして ほぞん",
+  "equalDivision": "ひとしい わけかた",
+  "fromStep": "はじめの ステップ",
+  "toStep": "おわりの ステップ",
+  "divisions": "わける かず",
+  "divide": "わける",
+  "octaveSpace": "オクターヴの はば",
+  "changeOctave": "オクターヴを かえる",
+  "scalaProblems": {
+    "empty": "その .scl ファイルは から です。せつめい も おとの かず も ありません。",
+    "badCount": "その .scl ファイルには、せつめいの あとに 1 から 500 までの おとの かずが ありません。",
+    "wrongCount": "その .scl ファイルには おとが {expected}こ ある と かいて ありますが、じっさいは {found}こ です。",
+    "badPitch": "その .scl ファイルに、おとの たかさ では ない ぎょうが あります：「{line}」。おとの たかさは 701.955 の ような セント か、3/2 の ような ひ です。",
+    "notRising": "その .scl ファイルの おとは、それぞれ 1つ まえの おと より たかく ないと いけません。",
+    "unreadable": "その ファイルは よめませんでした。",
+    "badJson": "その .json ファイルは よめません。おとの かずと、1 から オクターヴ までの ひが ひつようです。",
+    "wrongType": ".scl か .json の ファイルを えらんでね。"
+  },
+  "toolDescription": "おとの あわせかたを かえよう",
+  "more": "ほかの そうさ",
+  "customHeading": "オリジナル おんりつ を かえる",
+  "status": "{temperament}：{base} から {count} ステップ、{hertz} Hz",
+  "made": "おんりつの ブロックを つくりました。１つもどすと もとに もどります。",
+  "importFile": ".scl か .json の ファイルを よみこむ",
+  "saveJson": ".json ファイルとして ほぞん",
+  "moveStep": "えんの うえの ステップ {number} の セント",
+  "stackRatio": "くりかえす ひ",
+  "ratio": "ひ",
+  "times": "かいすう",
+  "stack": "くりかえす",
+  "cancel": "やめる",
+  "temperamentName": "なまえ",
+  "nameRefused": "その なまえは つかえません: からではなく、まだ つかわれていなくて、さいしょから ある おんりつ でない なまえに してね。",
+  "namedHeading": "{name} を かえる",
+  "newTemperament": {
+    "action": "あたらしい おんりつ…",
+    "title": "あたらしい おんりつ",
+    "confirm": "つくる"
+  },
+  "renameTemperament": {
+    "action": "なまえを かえる…",
+    "title": "おんりつ の なまえを かえる",
+    "confirm": "なまえを かえる"
+  },
+  "preview": {
+    "switch": "かえる まえに きいてみる",
+    "notApplied": "まだ かわっていません",
+    "apply": "かえる"
+  }
+}

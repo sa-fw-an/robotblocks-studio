@@ -23,8 +23,17 @@ const VALUE_SETTERS: Record<string, { setter: string; slot: string }> = {
   notevolumefactor: { setter: 'music.set-master-volume', slot: 'volume' },
 };
 
+// The old app names a new turtle "start", so that name is no name of its own.
+const OLD_UNNAMED_START = 'start';
+
+// A name the old start block kept becomes our start block's name, which names its turtle.
+function startSlots(block: OldBlock): Record<string, PlainValue> {
+  const name = block.startName;
+  return name === undefined || name === '' || name === OLD_UNNAMED_START ? {} : { name };
+}
+
 function convertStart(conversion: Conversion, block: OldBlock): Made {
-  const start: ProjectBlock = { name: 'logic.start', slots: {} };
+  const start: ProjectBlock = { name: 'logic.start', slots: startSlots(block) };
   conversion.start = start;
   const inside = convertChain(conversion, docksOf(block)[0] ?? null);
   conversion.start = undefined;
