@@ -191,9 +191,9 @@
   }
 }
 
-/* An icon's words show on hover and on keyboard focus. The tip is always there but hidden,
-   so it can grow out of its button and shrink back into it (motion.css). */
-:is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
+/* An icon's words, or a preset card's line about who it is for, show on hover and on keyboard focus.
+   The tip is always there but hidden, so it can grow out of its button and shrink back into it (motion.css). */
+:is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card)[data-tip]::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 0.375rem);
@@ -213,14 +213,17 @@
   transform-origin: 50% 0;
 }
 
-:is(.rbs-icon-button, .rbs-square-button)[data-tip]:focus-visible::after {
+:is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card)[data-tip]:is(
+    :focus-visible,
+    :has(:focus-visible)
+  )::after {
   opacity: 1;
   visibility: visible;
 }
 
 /* Only a real mouse hovers: a touch screen keeps a tapped button "hovered", so its tip would stay. */
 @media (hover: hover) {
-  :is(.rbs-icon-button, .rbs-square-button)[data-tip]:hover::after {
+  :is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card)[data-tip]:hover::after {
     opacity: 1;
     visibility: visible;
   }

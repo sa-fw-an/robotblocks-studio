@@ -198,6 +198,16 @@ test('picking a preset card chooses that preset', () => {
   expect(calls.presets).toEqual(['big']);
 });
 
+test('a preset card is described by who it is for, its tip', () => {
+  showScreen([]);
+
+  const big = screen.getByRole('radio', { name: /Big/ });
+
+  expect(document.getElementById(big.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+    'For everything',
+  );
+});
+
 test("each plugin row starts with its plugin's icon, or the plain plugin icon", () => {
   showScreen([]);
 
