@@ -27,6 +27,14 @@ test('the project title opens the project menu, with the name box focused', asyn
   }
 });
 
+test('the project menu never scrolls sideways, so nothing in it is cut off', async ({ page }) => {
+  const menu = await openMenu(page);
+
+  const overflow = await menu.evaluate((element) => element.scrollWidth - element.clientWidth);
+
+  expect(overflow).toBe(0);
+});
+
 test('Escape closes the project menu and gives the focus back to the title', async ({ page }) => {
   await openMenu(page);
 

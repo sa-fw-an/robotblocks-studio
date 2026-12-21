@@ -48,6 +48,12 @@
   border-block-end: 1px solid var(--ui-border);
 }
 
+/* The close button's tip would hang past the menu's edge and make it scroll sideways, so it hangs toward the inside. */
+.rbs-project-menu-head .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: var(--rbs-tip-end-origin);
+}
+
 .rbs-project-menu-name-field {
   display: grid;
   flex: 1;
