@@ -19,14 +19,23 @@
 
 .rbs-preset-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: var(--rbs-gap);
   margin-block-start: 0.75rem;
 }
 
 /* A preset card has the welcome's card look and icon tile (look.css); the chosen one also gets a tick. */
 .rbs-preset-card {
+  position: relative;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
   cursor: pointer;
+}
+
+.rbs-preset-card .rbs-preset-icon {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .rbs-preset-card-words {
@@ -69,6 +78,33 @@
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
   line-height: 1.4;
+}
+
+/* With a mouse, a card shows only its icon and title, and who it is for shows as its tip (toolbar.css),
+   as wide as the card, so a card at the page's edge can't push it off. The words stay for screen readers.
+   A touch screen has no hover, so there the line stays inside the card and there is no tip. */
+/* Inside the cards' row, so it wins over the shared tip rule whichever file loads last. */
+.rbs-preset-cards .rbs-preset-card[data-tip]::after {
+  inset-inline: 0;
+  white-space: normal;
+  line-height: 1.4;
+  transform-origin: 1rem 0;
+}
+
+@media (hover: hover) {
+  .rbs-preset-card .rbs-preset-about {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (hover: none) {
+  .rbs-preset-card[data-tip]::after {
+    display: none;
+  }
 }
 
 /* The search box and the buttons share a row when there is room; on a phone the buttons wrap below it. */
