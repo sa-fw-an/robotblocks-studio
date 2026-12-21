@@ -6,7 +6,6 @@
   flex-direction: column;
   width: 4.5rem;
   padding-block: 8px;
-  overflow: hidden;
   background: var(--ui-panel);
   border-inline-end: 1px solid var(--ui-border);
 }
@@ -51,6 +50,14 @@
   flex: none;
   align-self: center;
   margin-block-end: 6px;
+}
+
+/* The rail is narrow, so this tip opens beside its button, over the workspace, not under it where it would be cut. */
+.rbs-rail .rbs-rail-show[data-tip]::after {
+  top: 50%;
+  inset-inline-start: calc(100% + 0.375rem);
+  translate: 0 -50%;
+  transform-origin: 0 50%;
 }
 
 /* Inside the rail, so it wins over the window's own button rule. */

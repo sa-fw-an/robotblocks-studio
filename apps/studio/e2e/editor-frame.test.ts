@@ -97,6 +97,26 @@ test('Tools shows the tools list; a second press hides the panel, and the rail b
   await expect(sidePanel(page).getByRole('heading', { name: 'Tools' })).toBeVisible();
 });
 
+test("the side panel button's tip opens beside it, where the rail can't cut it off", async ({
+  page,
+}) => {
+  await openApp(page);
+  const tools = rail(page).getByRole('button', { name: 'Tools', exact: true });
+  await tools.click();
+  await tools.click();
+  const show = rail(page).getByRole('button', { name: 'Show the side panel' });
+
+  await show.hover();
+
+  // A tip is drawn by ::after, so its place is read from its style: its left edge, from the button's.
+  const tipLeft = await show.evaluate((button) =>
+    Number.parseFloat(getComputedStyle(button, '::after').left),
+  );
+  const buttonWidth = await show.evaluate((button) => button.getBoundingClientRect().width);
+  expect(tipLeft).toBeGreaterThanOrEqual(buttonWidth);
+  await expect(rail(page)).not.toHaveCSS('overflow', 'hidden');
+});
+
 test('the view the panel shows is remembered after a reload', async ({ page }) => {
   await openApp(page);
 
