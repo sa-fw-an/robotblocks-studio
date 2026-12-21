@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { home, openApp } from './app-page';
+import { openExample } from './open-project-page';
+import { paletteBlock } from './palette-page';
+import { middleOf, mouseDrag } from './pointer-page';
+import { chooseFromProjectMenu, projectMenu, projectMenuButton } from './project-menu-page';
+import { turnOnPlugins } from './settings-page';
+import { inWorkspace } from './workspace-page';
+
+const EXAMPLE = 'Turtle Graphics forward';
+
+async function addRepeatBlock(page: Page): Promise<void> {
+  await mouseDrag(
+    page,
+    await middleOf(paletteBlock(page, 'repeat 4')),
+    await inWorkspace(page, { x: 200, y: 160 }),
+  );
+}
+
+// Names the open project from the project menu's name box, then makes a new one, so each is stored.
+async function makeNamedProject(page: Page, title: string): Promise<void> {
+  await projectMenuButton(page).click();
+  await projectMenu(page).getByRole('textbox', { name: 'Project name' }).fill(title);
+  await page.keyboard.press('Enter');
+  await chooseFromProjectMenu(page, 'New');
+}
+
+test('Replace with an example keeps one project in My Projects, and a save point keeps the old blocks', async ({
+  page,
+}) => {
+  await openApp(page);
+  await turnOnPlugins(page, ['Save points']);
+  await addRepeatBlock(page);
+
+  await openExample(page, EXAMPLE);
+
+  await chooseFromProjectMenu(page, 'Open…');
+  const myProjects = page.getByRole('dialog', { name: 'My Projects' });
+  await expect(myProjects.getByRole('listitem')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(myProjects).toHaveCount(0);
+  await chooseFromProjectMenu(page, 'Save points…');
+  const savePoints = page.getByRole('dialog', { name: 'Save points' });
+  await expect(
+    savePoints.getByRole('listitem').filter({ hasText: `Before opening ${EXAMPLE}` }),
+  ).toBeVisible();
+});
+
+test("Home's Find a project keeps only the cards that match, once there are more than six", async ({
+  page,
+}) => {
+  await openApp(page);
+  for (const title of ['Rain', 'Wind', 'Sea', 'Sun', 'Moon', 'Star', 'Snow']) {
+    await makeNamedProject(page, title);
+  }
+  await page.getByRole('button', { name: 'Home', exact: true }).click();
+
+  await home(page).getByRole('searchbox', { name: 'Find a project' }).fill('sn');
+
+  await expect(home(page).getByRole('button', { name: /^Snow/ })).toBeVisible();
+  await expect(home(page).getByRole('button', { name: /^Rain/ })).toHaveCount(0);
+});

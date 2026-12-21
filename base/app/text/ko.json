@@ -110,6 +110,8 @@
       "examplesAbout": "바로 재생할 수 있는 프로젝트를 열어요",
       "myProjects": "내 프로젝트",
       "noProjects": "내가 만든 프로젝트는 이 브라우저 안, 여기에 보관돼요.",
+      "findProject": "프로젝트 찾기",
+      "noProjectsMatch": "맞는 프로젝트가 없어요",
       "projectMore": "{title} 더 보기",
       "renameProject": "이름 바꾸기…",
       "duplicateProject": "복제",

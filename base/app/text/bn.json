@@ -110,6 +110,8 @@
       "examplesAbout": "চালানোর জন্য তৈরি একটা প্রকল্প খোলো",
       "myProjects": "আমার প্রকল্প",
       "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।",
+      "findProject": "একটি প্রকল্প খুঁজুন",
+      "noProjectsMatch": "কোনো প্রকল্প মেলেনি",
       "projectMore": "{title}-এর জন্য আরও",
       "renameProject": "নাম বদলান…",
       "duplicateProject": "প্রতিলিপি",

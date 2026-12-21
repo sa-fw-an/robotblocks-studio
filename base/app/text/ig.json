@@ -110,6 +110,8 @@
       "examplesAbout": "Mepee ọrụ dị njikere ịgba",
       "myProjects": "Ọrụ m",
       "noProjects": "Ọrụ ị mere na-anọ ebe a, n'ihe nchọgharị a.",
+      "findProject": "Chọta ọrụ",
+      "noProjectsMatch": "Ọ dịghị ọrụ dabara",
       "projectMore": "Ndị ọzọ maka {title}",
       "renameProject": "Gbanwee aha…",
       "duplicateProject": "Mepụtagharịa",

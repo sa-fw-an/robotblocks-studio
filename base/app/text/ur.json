@@ -110,6 +110,8 @@
       "examplesAbout": "ایسا پروجیکٹ کھولیں جو چلنے کے لیے تیار ہے",
       "myProjects": "میرے پروجیکٹس",
       "noProjects": "آپ کے بنائے ہوئے پروجیکٹس یہاں، اسی براؤزر میں رکھے جاتے ہیں۔",
+      "findProject": "پروجیکٹ تلاش کریں",
+      "noProjectsMatch": "کوئی پروجیکٹ نہیں ملا",
       "projectMore": "{title} کے لیے مزید",
       "renameProject": "نام بدلیں…",
       "duplicateProject": "نقل بنائیں",

@@ -110,6 +110,8 @@
       "examplesAbout": "Səsləndirməyə hazır layihəni aç",
       "myProjects": "Layihələrim",
       "noProjects": "Yaratdığın layihələr burada, bu brauzerdə saxlanılır.",
+      "findProject": "Layihə tap",
+      "noProjectsMatch": "Uyğun layihə yoxdur",
       "projectMore": "{title} üçün daha çox",
       "renameProject": "Adını dəyiş…",
       "duplicateProject": "Surətini çıxar",

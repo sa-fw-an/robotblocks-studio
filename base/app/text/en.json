@@ -110,6 +110,8 @@
       "examplesAbout": "Open a project that is ready to play",
       "myProjects": "My projects",
       "noProjects": "Projects you make are kept here, in this browser.",
+      "findProject": "Find a project",
+      "noProjectsMatch": "No projects match",
       "projectMore": "More for {title}",
       "renameProject": "Rename…",
       "duplicateProject": "Duplicate",

@@ -110,6 +110,8 @@
       "examplesAbout": "Çalmaya hazır bir proje aç",
       "myProjects": "Projelerim",
       "noProjects": "Yaptığın projeler burada, bu tarayıcıda saklanır.",
+      "findProject": "Proje bul",
+      "noProjectsMatch": "Eşleşen proje yok",
       "projectMore": "{title} için daha fazla",
       "renameProject": "Yeniden adlandır…",
       "duplicateProject": "Çoğalt",
