@@ -109,7 +109,13 @@
       "examples": "Örnekler",
       "examplesAbout": "Çalmaya hazır bir proje aç",
       "myProjects": "Projelerim",
-      "noProjects": "Yaptığın projeler burada, bu tarayıcıda saklanır."
+      "noProjects": "Yaptığın projeler burada, bu tarayıcıda saklanır.",
+      "projectMore": "{title} için daha fazla",
+      "renameProject": "Yeniden adlandır…",
+      "duplicateProject": "Çoğalt",
+      "downloadProject": "İndir",
+      "deleteProject": "Sil…",
+      "copyOf": "{title} kopya"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Bir şeyler ters gitti. Tekrar olursa sayfayı yeniden yükle.",

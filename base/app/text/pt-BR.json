@@ -109,7 +109,13 @@
       "examples": "Exemplos",
       "examplesAbout": "Abra um projeto pronto para tocar",
       "myProjects": "Meus projetos",
-      "noProjects": "Os projetos que você faz ficam guardados aqui, neste navegador."
+      "noProjects": "Os projetos que você faz ficam guardados aqui, neste navegador.",
+      "projectMore": "Mais para {title}",
+      "renameProject": "Renomear…",
+      "duplicateProject": "Duplicar",
+      "downloadProject": "Baixar",
+      "deleteProject": "Excluir…",
+      "copyOf": "{title} cópia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Algo deu errado. Se continuar acontecendo, recarregue a página.",

@@ -109,7 +109,13 @@
       "examples": "उदाहरणे",
       "examplesAbout": "वाजवायला तयार असलेला प्रकल्प उघडा",
       "myProjects": "माझे प्रकल्प",
-      "noProjects": "तुम्ही बनवलेले प्रकल्प इथे, या ब्राउझरमध्ये ठेवले जातात."
+      "noProjects": "तुम्ही बनवलेले प्रकल्प इथे, या ब्राउझरमध्ये ठेवले जातात.",
+      "projectMore": "{title} साठी अधिक",
+      "renameProject": "नाव बदला…",
+      "duplicateProject": "प्रत बनवा",
+      "downloadProject": "डाउनलोड",
+      "deleteProject": "हटवा…",
+      "copyOf": "{title} प्रत"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "काहीतरी चुकले. असे पुन्हा पुन्हा होत असेल तर पान रीलोड करा.",

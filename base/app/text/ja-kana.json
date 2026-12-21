@@ -109,7 +109,13 @@
       "examples": "プロジェクトの みほん",
       "examplesAbout": "すぐに じっこう できる プロジェクトを ひらく",
       "myProjects": "じぶんの プロジェクト",
-      "noProjects": "つくった プロジェクトは この ブラウザの ここに しまわれます。"
+      "noProjects": "つくった プロジェクトは この ブラウザの ここに しまわれます。",
+      "projectMore": "{title} の そのほか",
+      "renameProject": "なまえを かえる…",
+      "duplicateProject": "ふくせい",
+      "downloadProject": "ダウンロード",
+      "deleteProject": "けす…",
+      "copyOf": "{title} の コピー"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "なにか うまく いきませんでした。なんども おきる ときは ページを よみこみなおしてね。",

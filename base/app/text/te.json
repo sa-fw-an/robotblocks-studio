@@ -109,7 +109,13 @@
       "examples": "ఉదాహరణలు",
       "examplesAbout": "ప్లే చేయడానికి సిద్ధంగా ఉన్న ప్రాజెక్టును తెరవండి",
       "myProjects": "నా ప్రాజెక్టులు",
-      "noProjects": "మీరు తయారు చేసే ప్రాజెక్టులు ఇక్కడ, ఈ బ్రౌజర్‌లో ఉంటాయి."
+      "noProjects": "మీరు తయారు చేసే ప్రాజెక్టులు ఇక్కడ, ఈ బ్రౌజర్‌లో ఉంటాయి.",
+      "projectMore": "{title} కోసం మరిన్ని",
+      "renameProject": "పేరు మార్చు…",
+      "duplicateProject": "నకలు చేయి",
+      "downloadProject": "డౌన్‌లోడ్",
+      "deleteProject": "తొలగించు…",
+      "copyOf": "{title} నకలు"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "ఏదో తప్పు జరిగింది. మళ్లీ మళ్లీ జరిగితే, పేజీని రీలోడ్ చేయండి.",

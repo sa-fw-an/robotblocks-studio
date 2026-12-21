@@ -109,7 +109,13 @@
       "examples": "Techapyrã",
       "examplesAbout": "Embojuruja peteĩ proyecto oĩmbáma ñembopu hag̃ua",
       "myProjects": "Che proyecto-kuéra",
-      "noProjects": "Umi proyecto rejapóva oñeñongatu ko’ápe, ko navegador-pe."
+      "noProjects": "Umi proyecto rejapóva oñeñongatu ko’ápe, ko navegador-pe.",
+      "projectMore": "Hetave {title}-pe guarã",
+      "renameProject": "Emoambue téra…",
+      "duplicateProject": "Mokõiguáva",
+      "downloadProject": "Mboguejy",
+      "deleteProject": "Mboguete…",
+      "copyOf": "{title} kópia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Oĩ mba’e ndoikóiva. Ojehu jeýramo, emyanyhẽ jey kuatiarogue.",

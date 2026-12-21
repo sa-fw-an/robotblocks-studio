@@ -168,7 +168,7 @@ test('My projects lists the other stored projects, and a card opens one', async 
   });
   fireEvent.click(screen.getByRole('button', { name: 'Home' }));
 
-  fireEvent.click(await screen.findByRole('button', { name: /Harbour song/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Harbour song/ }));
 
   await waitFor(() => {
     expect(window.projectStorage.currentProject().id).toBe(firstId);

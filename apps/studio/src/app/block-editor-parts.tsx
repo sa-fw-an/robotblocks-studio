@@ -90,7 +90,7 @@ export function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
     palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
     workspace: <Workspace editor={editor} />,
     blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,
-    blocksPicture: () => drawEditorBlocks(editor, parts.source.read()),
+    blocksPicture: (project) => drawEditorBlocks(editor, project ?? parts.source.read()),
     mergeSpot: () => findMergeSpot(editor.layoutsFor(parts.source.read())),
   };
 }

@@ -109,7 +109,13 @@
       "examples": "எடுத்துக்காட்டுகள்",
       "examplesAbout": "இசைக்கத் தயாரான ஒரு திட்டத்தைத் திற",
       "myProjects": "எனது திட்டங்கள்",
-      "noProjects": "நீ உருவாக்கும் திட்டங்கள் இங்கே, இந்த உலாவியில் வைக்கப்படும்."
+      "noProjects": "நீ உருவாக்கும் திட்டங்கள் இங்கே, இந்த உலாவியில் வைக்கப்படும்.",
+      "projectMore": "{title} க்கு மேலும்",
+      "renameProject": "பெயர் மாற்று…",
+      "duplicateProject": "நகலெடு",
+      "downloadProject": "பதிவிறக்கு",
+      "deleteProject": "நீக்கு…",
+      "copyOf": "{title} நகல்"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "ஏதோ தவறு நடந்தது. இது மீண்டும் மீண்டும் நடந்தால், பக்கத்தை மீண்டும் ஏற்று.",

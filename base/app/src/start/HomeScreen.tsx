@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { Kernel } from '@rbs/kernel';
 import { IconButton, useFocusReturn } from '@rbs/plugin-api';
-import type { Position } from '@rbs/plugin-api';
+import type { Position, Project } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
@@ -24,7 +24,7 @@ type HomeScreenProps = {
   announcer: Pick<Announcer, 'announce'>;
   examples: readonly ExampleProject[];
   mergeSpot: () => Position;
-  blocksPicture: () => string;
+  blocksPicture: (project?: Project) => string;
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
   close: () => void;
 };
@@ -108,6 +108,7 @@ function HomePage(
         findText={findText}
         announcer={props.announcer}
         plugins={props.kernel.plugins.map(({ info }) => info)}
+        blocksPicture={props.blocksPicture}
         onOpened={close}
       />
     </div>

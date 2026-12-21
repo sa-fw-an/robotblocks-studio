@@ -109,7 +109,13 @@
       "examples": "דוגמאות",
       "examplesAbout": "פתח פרויקט שמוכן לנגינה",
       "myProjects": "הפרויקטים שלי",
-      "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה."
+      "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה.",
+      "projectMore": "עוד עבור {title}",
+      "renameProject": "שינוי שם…",
+      "duplicateProject": "שכפול",
+      "downloadProject": "הורדה",
+      "deleteProject": "מחיקה…",
+      "copyOf": "עותק של {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "משהו השתבש. אם זה קורה שוב ושוב, טען את הדף מחדש.",

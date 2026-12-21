@@ -109,7 +109,13 @@
       "examples": "أمثلة",
       "examplesAbout": "افتح مشروعًا جاهزًا للتشغيل",
       "myProjects": "مشاريعي",
-      "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح."
+      "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح.",
+      "projectMore": "المزيد لـ {title}",
+      "renameProject": "إعادة التسمية…",
+      "duplicateProject": "تكرار",
+      "downloadProject": "تنزيل",
+      "deleteProject": "حذف…",
+      "copyOf": "نسخة من {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
