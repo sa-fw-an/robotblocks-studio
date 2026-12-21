@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { FindText } from '../find-text';
 import { Notifications } from '../notifications/Notifications';
 import { HomeScreen } from '../start/HomeScreen';
+import { useHomeAddress } from './home-address';
 import { useFileActions } from '../storage/index';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
@@ -168,25 +169,14 @@ function drawToolbar(
   );
 }
 
-// Home opens at the start of a later visit, and from the toolbar's icon.
+// Home opens at the start of a later visit, and from the toolbar's icon. It is its own page, `#home`.
 // Once it closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
 function useHome(props: AppWindowProps) {
-  const [isOpen, setIsOpen] = useState(props.isHomeAtStart);
-  const home = isOpen && (
-    <HomeScreen
-      {...props}
-      close={() => {
-        setIsOpen(false);
-        props.messages.send('app.homeClosed', {});
-      }}
-    />
-  );
-  return {
-    home,
-    open: () => {
-      setIsOpen(true);
-    },
-  };
+  const address = useHomeAddress(props.isHomeAtStart, () => {
+    props.messages.send('app.homeClosed', {});
+  });
+  const home = address.isOpen && <HomeScreen {...props} close={address.close} />;
+  return { home, open: address.open };
 }
 
 // On a phone, a block that a tool shows brings the Blocks tab forward first.
