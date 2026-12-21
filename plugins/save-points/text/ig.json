@@ -28,5 +28,7 @@
   "restoreStep": "Weghachite ebe nchekwa",
   "restoreFailed": "Enweghị ike iweghachite ebe nchekwa a. Ọrụ gị dị otu o dị.",
   "storageFailed": "Enweghị ike ide ebe nchekwa n'ihe nchọgharị a. Ebe nchekwa ya nwere ike ijupụta.",
-  "toolLine": "Debe ma weghachite ụdị ọrụ gị dị iche iche"
+  "toolLine": "Debe ma weghachite ụdị ọrụ gị dị iche iche",
+  "beforeOpening": "Tupu imeghe {title}",
+  "beforeOpeningUntitled": "Tupu imeghe ọrụ ọzọ"
 }

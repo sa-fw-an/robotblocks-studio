@@ -28,5 +28,7 @@
   "restoreStep": "Ripristina punto di salvataggio",
   "restoreFailed": "Questo punto di salvataggio non si può ripristinare. Il tuo progetto è com'era.",
   "storageFailed": "Non è stato possibile scrivere i punti di salvataggio in questo browser. La sua memoria potrebbe essere piena.",
-  "toolLine": "Tieni e riporta indietro versioni del tuo progetto"
+  "toolLine": "Tieni e riporta indietro versioni del tuo progetto",
+  "beforeOpening": "Prima di aprire {title}",
+  "beforeOpeningUntitled": "Prima di aprire un altro progetto"
 }
