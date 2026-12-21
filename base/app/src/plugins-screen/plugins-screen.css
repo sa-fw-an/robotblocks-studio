@@ -107,11 +107,17 @@
   }
 }
 
-/* The search box and the buttons share a row when there is room; on a phone the buttons wrap below it. */
+/* The search box and the buttons share a row when there is room; on a phone the buttons wrap below it.
+   The row stays at the top while the plugins scroll under it, on a strip of the panel's colour. */
 .rbs-plugin-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: var(--rbs-gap);
+  padding-block: 0.5rem;
+  background: var(--ui-panel);
 }
 
 .rbs-plugin-tool-buttons {

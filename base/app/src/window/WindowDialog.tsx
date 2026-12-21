@@ -40,7 +40,7 @@ export function WindowDialog(props: WindowDialogProps): ReactNode {
         <h2 id={titleId}>{title}</h2>
         <IconButton icon="close" label={closeLabel} onClick={close} />
       </div>
-      {props.children}
+      <div className="rbs-dialog-body">{props.children}</div>
     </div>
   );
 }

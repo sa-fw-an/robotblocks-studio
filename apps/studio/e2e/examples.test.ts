@@ -166,3 +166,24 @@ test.describe('in a wide window', () => {
     });
   }
 });
+
+test('the Examples search box and title stay in view while the list scrolls under them', async ({
+  page,
+}) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  await chooseFromProjectMenu(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  const search = examples.getByRole('searchbox', { name: 'Find an example' });
+  const before = await search.boundingBox();
+
+  await examples.locator('.rbs-dialog-body').evaluate((body) => {
+    body.scrollBy(0, 400);
+  });
+
+  await expect(examples.getByRole('heading', { name: 'Examples' })).toBeInViewport();
+  await expect(search).toBeInViewport();
+  const after = await search.boundingBox();
+  expect(after?.y).toBeLessThan(before?.y ?? 0);
+  expect(after?.y).toBeGreaterThan(0);
+});
