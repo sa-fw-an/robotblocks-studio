@@ -102,7 +102,6 @@ function HomePage(
       <h1 id={props.titleId}>{findText('window.start.homeTitle')}</h1>
       <ContinueCard {...props} continueProject={close} />
       <Tiles {...props} />
-      <h2>{findText('window.start.myProjects')}</h2>
       <ProjectCards
         storage={props.projectStorage}
         findText={findText}

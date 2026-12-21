@@ -110,6 +110,8 @@
       "examplesAbout": "เปิดโครงการที่พร้อมเล่นแล้ว",
       "myProjects": "โครงการของฉัน",
       "noProjects": "โครงการที่คุณสร้างจะเก็บไว้ที่นี่ ในเบราว์เซอร์นี้",
+      "findProject": "ค้นหาโปรเจกต์",
+      "noProjectsMatch": "ไม่มีโปรเจกต์ที่ตรงกัน",
       "projectMore": "เพิ่มเติมสำหรับ {title}",
       "renameProject": "เปลี่ยนชื่อ…",
       "duplicateProject": "ทำสำเนา",

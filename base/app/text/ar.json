@@ -110,6 +110,8 @@
       "examplesAbout": "افتح مشروعًا جاهزًا للتشغيل",
       "myProjects": "مشاريعي",
       "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح.",
+      "findProject": "ابحث عن مشروع",
+      "noProjectsMatch": "لا توجد مشاريع مطابقة",
       "projectMore": "المزيد لـ {title}",
       "renameProject": "إعادة التسمية…",
       "duplicateProject": "تكرار",

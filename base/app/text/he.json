@@ -110,6 +110,8 @@
       "examplesAbout": "פתח פרויקט שמוכן לנגינה",
       "myProjects": "הפרויקטים שלי",
       "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה.",
+      "findProject": "חיפוש פרויקט",
+      "noProjectsMatch": "אין פרויקטים תואמים",
       "projectMore": "עוד עבור {title}",
       "renameProject": "שינוי שם…",
       "duplicateProject": "שכפול",

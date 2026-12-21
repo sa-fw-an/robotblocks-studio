@@ -110,6 +110,8 @@
       "examplesAbout": "すぐに鳴らせるプロジェクトを開きます",
       "myProjects": "自分のプロジェクト",
       "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。",
+      "findProject": "プロジェクトを探す",
+      "noProjectsMatch": "一致するプロジェクトはありません",
       "projectMore": "{title} のその他",
       "renameProject": "名前を変更…",
       "duplicateProject": "複製",

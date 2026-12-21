@@ -110,6 +110,8 @@
       "examplesAbout": "すぐに じっこう できる プロジェクトを ひらく",
       "myProjects": "じぶんの プロジェクト",
       "noProjects": "つくった プロジェクトは この ブラウザの ここに しまわれます。",
+      "findProject": "プロジェクトを さがす",
+      "noProjectsMatch": "あう プロジェクトが ありません",
       "projectMore": "{title} の そのほか",
       "renameProject": "なまえを かえる…",
       "duplicateProject": "ふくせい",

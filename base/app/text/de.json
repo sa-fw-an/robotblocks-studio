@@ -110,6 +110,8 @@
       "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
       "myProjects": "Meine Projekte",
       "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt.",
+      "findProject": "Projekt suchen",
+      "noProjectsMatch": "Keine passenden Projekte",
       "projectMore": "Mehr zu {title}",
       "renameProject": "Umbenennen…",
       "duplicateProject": "Duplizieren",

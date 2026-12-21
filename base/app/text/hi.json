@@ -110,6 +110,8 @@
       "examplesAbout": "ऐसा प्रोजेक्ट खोलें जो बजने के लिए तैयार है",
       "myProjects": "मेरे प्रोजेक्ट",
       "noProjects": "आप जो प्रोजेक्ट बनाते हैं, वे यहीं इसी ब्राउज़र में रखे जाते हैं।",
+      "findProject": "प्रोजेक्ट खोजें",
+      "noProjectsMatch": "कोई प्रोजेक्ट नहीं मिला",
       "projectMore": "{title} के लिए और",
       "renameProject": "नाम बदलें…",
       "duplicateProject": "प्रतिलिपि बनाएँ",

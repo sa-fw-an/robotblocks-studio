@@ -110,6 +110,8 @@
       "examplesAbout": "Apri un progetto pronto da suonare",
       "myProjects": "I miei progetti",
       "noProjects": "I progetti che crei restano qui, in questo browser.",
+      "findProject": "Trova un progetto",
+      "noProjectsMatch": "Nessun progetto corrisponde",
       "projectMore": "Altro per {title}",
       "renameProject": "Rinomina…",
       "duplicateProject": "Duplica",

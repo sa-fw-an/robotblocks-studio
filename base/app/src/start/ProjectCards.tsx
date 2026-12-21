@@ -1,3 +1,4 @@
+import './project-cards.css';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo, Project } from '@rbs/plugin-api';
@@ -8,12 +9,17 @@ import type { ProjectStorage, ProjectSummary } from '../storage/index';
 import { isBlankProject } from '../storage/blank-project';
 import { useMyProjects } from '../storage/use-my-projects';
 import { EmptyState } from '../window/EmptyState';
+import { ListSearch } from '../window/ListSearch';
+import { hasSearch } from '../window/word-order';
 import { ProjectCardMenu } from './ProjectCardMenu';
 import { sayWhenSaved } from './saved-when';
 import { useStoredProjects } from './use-stored-projects';
 
 // A card with no picture shows the icons of this many of the project's plugins at most.
 const MOST_ICONS = 3;
+
+// Up to this many projects are easy to see at a glance; more get a search box beside the heading.
+const MOST_WITHOUT_SEARCH = 6;
 
 type ProjectCardsProps = {
   storage: ProjectStorage;
@@ -71,10 +77,15 @@ type CardProps = Omit<ProjectCardsProps, 'onOpened' | 'announcer'> &
     attempt: (action: () => Promise<void>) => Promise<void>;
   };
 
+// A project with no title shows, and is found by, the word for untitled.
+function titleOf(summary: ProjectSummary, findText: FindText): string {
+  return summary.title === '' ? findText('window.untitled') : summary.title;
+}
+
 // The card opens the project; its More button is beside it, not in it, so each is its own button.
 function ProjectCard(props: CardProps): ReactNode {
   const { summary, findText } = props;
-  const title = summary.title === '' ? findText('window.untitled') : summary.title;
+  const title = titleOf(summary, findText);
   return (
     <li className="rbs-home-project-card">
       <button type="button" className="rbs-home-project" onClick={props.open}>
@@ -97,16 +108,76 @@ function isWorthACard(summary: ProjectSummary, stored: ReadonlyMap<string, Proje
   return project === undefined || !isBlankProject(project);
 }
 
-/** The projects kept in this browser, as cards. The open one is left out: the Continue card is for it.
-    So is a blank one, with no title, blocks or files: there is nothing in it to go back to. */
+type HeadProps = {
+  findText: FindText;
+  hasSearchBox: boolean;
+  search: string;
+  setSearch: (search: string) => void;
+};
+
+// The heading, and a search box on the same row once there are many projects.
+function ProjectsHead({ findText, hasSearchBox, search, setSearch }: HeadProps): ReactNode {
+  return (
+    <div className="rbs-home-projects-head">
+      <h2>{findText('window.start.myProjects')}</h2>
+      {hasSearchBox && (
+        <ListSearch
+          label={findText('window.start.findProject')}
+          search={search}
+          setSearch={setSearch}
+        />
+      )}
+    </div>
+  );
+}
+
+type CardListProps = Omit<CardProps, 'summary' | 'stored' | 'open'> & {
+  shown: ProjectSummary[];
+  stored: ReadonlyMap<string, Project | undefined>;
+  open: (summary: ProjectSummary) => void;
+  isSearching: boolean;
+};
+
+// The cards, or a line that says there are none yet, or none that match the search.
+function CardList({ shown, stored, open, isSearching, ...props }: CardListProps): ReactNode {
+  const { findText } = props;
+  if (shown.length === 0) {
+    const words = isSearching ? 'window.start.noProjectsMatch' : 'window.start.noProjects';
+    return <EmptyState icon="folder" words={findText(words)} />;
+  }
+  return (
+    <ul className="rbs-home-projects">
+      {shown.map((summary) => (
+        <ProjectCard
+          {...props}
+          key={summary.id}
+          summary={summary}
+          stored={stored.get(summary.id)}
+          open={() => {
+            open(summary);
+          }}
+        />
+      ))}
+    </ul>
+  );
+}
+
+/** The heading and the projects kept in this browser, as cards. The open one is left out: the Continue card is
+    for it. So is a blank one, with no title, blocks or files: there is nothing in it to go back to. */
 export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const { storage, findText } = props;
+  const [search, setSearch] = useState('');
   const { listed, problemText, attempt } = useMyProjects(props);
   const stored = useStoredProjects(storage, listed.projects);
   if (stored === undefined) return null;
   const openId = storage.currentProject().id;
-  const shown = listed.projects.filter(
+  const worthACard = listed.projects.filter(
     (summary) => summary.id !== openId && isWorthACard(summary, stored),
+  );
+  const hasSearchBox = worthACard.length > MOST_WITHOUT_SEARCH;
+  const isSearching = hasSearchBox && search.trim() !== '';
+  const shown = worthACard.filter(
+    (summary) => !isSearching || hasSearch(titleOf(summary, findText), search),
   );
   function open(summary: ProjectSummary): void {
     void attempt(async () => {
@@ -116,25 +187,9 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
   }
   return (
     <>
+      <ProjectsHead {...{ findText, hasSearchBox, search, setSearch }} />
       {problemText !== '' && <p className="rbs-home-problem">{problemText}</p>}
-      {shown.length === 0 ? (
-        <EmptyState icon="folder" words={findText('window.start.noProjects')} />
-      ) : (
-        <ul className="rbs-home-projects">
-          {shown.map((summary) => (
-            <ProjectCard
-              {...props}
-              key={summary.id}
-              summary={summary}
-              stored={stored.get(summary.id)}
-              attempt={attempt}
-              open={() => {
-                open(summary);
-              }}
-            />
-          ))}
-        </ul>
-      )}
+      <CardList {...props} {...{ shown, stored, open, isSearching, attempt }} />
     </>
   );
 }

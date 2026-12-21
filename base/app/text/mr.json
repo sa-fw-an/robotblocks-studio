@@ -110,6 +110,8 @@
       "examplesAbout": "वाजवायला तयार असलेला प्रकल्प उघडा",
       "myProjects": "माझे प्रकल्प",
       "noProjects": "तुम्ही बनवलेले प्रकल्प इथे, या ब्राउझरमध्ये ठेवले जातात.",
+      "findProject": "प्रकल्प शोधा",
+      "noProjectsMatch": "जुळणारे प्रकल्प नाहीत",
       "projectMore": "{title} साठी अधिक",
       "renameProject": "नाव बदला…",
       "duplicateProject": "प्रत बनवा",
