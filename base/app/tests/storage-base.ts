@@ -1,3 +1,4 @@
+import { listReplaceKeepers } from '@rbs/kernel';
 import { connectProgram } from '../src/index';
 import { startProjectStorage } from '../src/storage/index';
 import { makeMemoryDatabase } from './memory-database';
@@ -21,6 +22,7 @@ export async function startStorage(database: MemoryDatabase = makeMemoryDatabase
     appVersion: '0.1.0',
     onOpenElsewhere: (projectId) => openElsewhere.push(projectId),
     messages: kernel.messages,
+    replaceKeepers: () => listReplaceKeepers(kernel.registry),
   });
   return { kernel, database, program, source, storage, openElsewhere };
 }

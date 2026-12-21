@@ -178,6 +178,7 @@ function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
     state.bus.removeListeners(name);
     state.apis.delete(name);
     state.registry.fileOpeners.delete(name);
+    state.registry.replaceKeepers.delete(name);
   }
   return stopped.map((plugin) => plugin.info.name);
 }

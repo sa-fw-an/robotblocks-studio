@@ -65,7 +65,14 @@ export {
 export type { Fraction } from './fraction';
 export { cellAfterKey, placeInside } from './grid-keys';
 export type { CellPlace, GridSize } from './grid-keys';
-export type { FileOpener, FilesApi, OpenedFile, OpenerResult, ReadFileResult } from './files';
+export type {
+  FileOpener,
+  FilesApi,
+  OpenedFile,
+  OpenerResult,
+  ReadFileResult,
+  ReplaceKeeper,
+} from './files';
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';

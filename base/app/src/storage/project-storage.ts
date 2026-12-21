@@ -1,28 +1,33 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
-import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
-import type { Position, Project, ReadFileResult } from '@rbs/plugin-api';
+import type { OpenProblem, Program } from '@rbs/program';
+import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
-import { blobWrites, listBlobHashes } from './asset-blobs';
+import { listBlobHashes } from './asset-blobs';
 import { startAutosave } from './autosave';
-import type { Autosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
-import type { OtherTabs } from './other-tabs';
+import {
+  LAST_PROJECT_KEY,
+  openAsNewEntry,
+  openText,
+  replaceOpenProject,
+  saveProjectText,
+} from './open-text';
+import type { Running } from './open-text';
 import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
 import type { MergeParts } from './project-merge';
-import { forgetLeftBlankProject, isBlankProject } from './blank-project';
+import { isBlankProject } from './blank-project';
 import {
   fileHandleOf,
   fileNameFor,
   keepFileHandle,
   makeSaveFile,
   newProjectId,
-  settleSameProject,
 } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
@@ -43,6 +48,8 @@ export type ProjectStorageParts = {
   onOpenElsewhere: (projectId: string) => void;
   // A deleted project is told to plugins as `app.projectDeleted`.
   messages: Pick<Kernel['messages'], 'send'>;
+  // The plugins' keepers, asked for each time, as plugins come and go: they run before Replace.
+  replaceKeepers: () => readonly ReplaceKeeper[];
 };
 
 /** Everything My Projects, the app menu and the update prompt need from browser storage. */
@@ -61,11 +68,12 @@ export type ProjectStorage = {
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes without opening them, for `api.files.readFile`. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
-  openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
+  /** Opens a save file in place of the open project, which keeps its card in My Projects. */
+  openFromFile(bytes: Uint8Array): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
   fileHandleOf(id: string): Promise<FileSystemFileHandle | undefined>;
   keepFileHandle(id: string, handle: FileSystemFileHandle): Promise<void>;
-  /** Opens a copy of an example as a new project in My Projects, with its asset files, so the example never changes. */
+  /** Opens a copy of an example in place of the open project, with its asset files, so the example never changes. */
   openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
   /** The project open now, so opening another asks "Replace or merge?" only when it has blocks. */
   currentProject(): Project;
@@ -96,28 +104,6 @@ export type ProjectStorage = {
   readStoredProject(id: string): Promise<Project | undefined>;
 };
 
-type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
-
-const LAST_PROJECT_KEY = 'lastProject';
-
-// Every save says which version of the app saved it.
-function saveProjectText(running: Running): string {
-  running.program.setAppVersion(running.appVersion);
-  return running.program.save();
-}
-
-// Anything waiting for the old project is saved before another one replaces it. A blank one left behind goes.
-async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
-  await running.autosave.flush();
-  const left = running.program.read();
-  const problems = running.program.open(projectText);
-  const id = running.program.read().id;
-  running.otherTabs.announce(id);
-  await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
-  await forgetLeftBlankProject(running, left, id);
-  return problems;
-}
-
 async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
   const text = await store.readProjectText(running.database, id);
   if (text === undefined) throw new Error(`Project ${id} is not stored`);
@@ -129,19 +115,6 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
 // Asked when the first project is made, never on first load. Missing over plain http.
 function askToKeepStorageSafe(): void {
   if ('storage' in navigator) void navigator.storage.persist();
-}
-
-// Stores a project's files, then opens it and stores it as its own entry in My Projects.
-// The files go first, so the editor's thumbnails find them as soon as the project shows.
-async function openAsNewEntry(
-  running: Running,
-  projectText: string,
-  assetFiles: AssetFiles,
-): Promise<OpenProblem[]> {
-  await running.database.write(await blobWrites(store.assetsOf(projectText), assetFiles));
-  const problems = await openText(running, projectText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
 }
 
 async function makeNewProject(running: Running): Promise<void> {
@@ -205,28 +178,21 @@ async function saveToFile(running: Running, untitled: string) {
   return { fileName: fileNameFor(running.program.read().title, untitled, 'rbs'), bytes };
 }
 
-// Opening a file adds it to My Projects as its own entry, with its asset files.
-async function openFromFile(
-  running: Running,
-  bytes: Uint8Array,
-  choose: ChooseForSameProject,
-): Promise<OpenProblem[]> {
+// Opening a file puts it into the open project, with its asset files, so My Projects keeps one card.
+function openFromFile(running: Running, bytes: Uint8Array): Promise<OpenProblem[]> {
   const contents = readSaveFile(bytes);
-  const projectText = await settleSameProject(running.database, contents.projectText, choose);
-  return openAsNewEntry(running, projectText, contents.assetFiles);
+  return replaceOpenProject(running, contents.projectText, contents.assetFiles);
 }
 
-// The copy gets a new id and today's date, so it is a project of its own.
+// A copy goes into the open project, so the example itself never changes. The copy is changed today.
 async function openExample(
   running: Running,
   projectText: string,
   readAssetFile: ReadAssetFile,
 ): Promise<OpenProblem[]> {
-  const now = new Date().toISOString();
-  const withId = store.withField(projectText, 'id', newProjectId());
-  const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
+  const copyText = store.withField(projectText, 'modified', new Date().toISOString());
   const files = await readExampleAssets(store.assetsOf(copyText), readAssetFile);
-  return openAsNewEntry(running, copyText, files);
+  return replaceOpenProject(running, copyText, files);
 }
 
 async function mergeExample(
@@ -272,8 +238,7 @@ function makeFileActions(running: Running) {
     saveToFile: (untitled: string) => saveToFile(running, untitled),
     saveFile: () => saveFile(running),
     readFile: (bytes: Uint8Array) => readFileWithoutOpening(running, bytes),
-    openFromFile: (bytes: Uint8Array, choose: ChooseForSameProject) =>
-      openFromFile(running, bytes, choose),
+    openFromFile: (bytes: Uint8Array) => openFromFile(running, bytes),
     fileHandleOf: (id: string) => fileHandleOf(running.database, id),
     keepFileHandle: (id: string, handle: FileSystemFileHandle) =>
       keepFileHandle(running.database, id, handle),

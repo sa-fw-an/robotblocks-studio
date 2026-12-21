@@ -202,19 +202,16 @@ test('a file a plugin shows itself counts as opened, so whoever showed My Projec
   });
 });
 
-test('a file already in My Projects asks in a dialog, and Escape keeps both', async () => {
+test('a file opened from My Projects goes into the open project, so no second card appears', async () => {
   const { storage } = await showMyProjects();
-  // A named project: a blank one would go from My Projects once another opens.
   await act(() => storage.renameProject(storage.currentProject().id, 'Waves'));
   const sameProject = new File([new Uint8Array(await storage.saveFile())], 'again.rbs');
+  await act(() => storage.renameProject(storage.currentProject().id, 'Rain'));
 
   fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [sameProject] } });
-  const question = await screen.findByRole('alertdialog', {
-    name: 'This project is already in My Projects:',
-  });
-  fireEvent.keyDown(question, { key: 'Escape' });
 
   await waitFor(() => {
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(storage.currentProject().title).toBe('Waves');
   });
+  expect(await storage.listProjects()).toHaveLength(1);
 });

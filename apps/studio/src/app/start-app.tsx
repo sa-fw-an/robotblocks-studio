@@ -24,9 +24,9 @@ import {
 } from '@rbs/app/storage';
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
-import { choosePlugins } from '@rbs/kernel';
+import { choosePlugins, listReplaceKeepers } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
-import type { PlainValue } from '@rbs/plugin-api';
+import type { PlainValue, ReplaceKeeper } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
 import { presetValuesByFullName } from '../joined-settings';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
@@ -77,7 +77,7 @@ function connectRunSource(base: Base, pluginSet: PluginSet) {
 async function startStorage(
   base: Base,
   opened: Opened,
-  parts: Pick<AppParts, 'source' | 'otherTab'>,
+  parts: Pick<AppParts, 'source' | 'otherTab'> & { replaceKeepers: () => ReplaceKeeper[] },
 ) {
   const storage = startProjectStorage({
     database: opened.database,
@@ -89,6 +89,7 @@ async function startStorage(
       parts.otherTab.show();
     },
     messages: base.kernel.messages,
+    replaceKeepers: parts.replaceKeepers,
   });
   await storage.openLastProject();
   base.setStorage({
@@ -144,9 +145,14 @@ async function startParts(
   // Made before storage opens the last project, so they hear what that open finds.
   const openReport = makeOpenReport(base.kernel.messages);
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
-  const storage = await startStorage(base, opened, { source, otherTab });
+  // Storage starts before the plugin set, so until then the first plugins' keepers are the ones that run.
+  const late: { pluginSet?: PluginSet } = {};
+  const replaceKeepers = () =>
+    listReplaceKeepers((late.pluginSet?.read().base ?? base).kernel.registry);
+  const storage = await startStorage(base, opened, { source, otherTab, replaceKeepers });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
+  late.pluginSet = pluginSet;
   return {
     pluginSet,
     source,

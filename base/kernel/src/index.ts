@@ -7,7 +7,7 @@ export {
 export type { TurnedOff } from './load-order';
 export { checkCanSend } from './make-api';
 export type { BaseParts, WindowNotification } from './make-api';
-export { listFileOpeners, listTemplateBlocks } from './registry';
+export { listFileOpeners, listReplaceKeepers, listTemplateBlocks } from './registry';
 export type { ListedOpener, Registry } from './registry';
 export { findPluginsToOffer } from './plugins-to-offer';
 export {

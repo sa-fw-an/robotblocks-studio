@@ -173,9 +173,9 @@ function openingActions(asking: Asking, attempt: Attempt) {
     });
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
-    openFile: (picked: PickedFile, choose: ChooseForSameProject) =>
+    openFile: (picked: PickedFile) =>
       openAndReport(() =>
-        openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked, choose),
+        openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked),
       ),
     startNewProject: () =>
       attempt(async () => {
@@ -202,7 +202,7 @@ export function MyProjects(props: MyProjectsProps) {
         <OpenFileButton
           findText={findText}
           endings={listOpenEndings(listFileOpeners(props.registry))}
-          open={(picked) => void openFile(picked, choose)}
+          open={(picked) => void openFile(picked)}
         />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}

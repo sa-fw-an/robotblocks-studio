@@ -44,19 +44,19 @@ test('Escape closes My Projects and gives focus back to the project title', asyn
   expect(document.activeElement).toBe(title);
 });
 
-test('picking an example opens a copy as a new project, and closes Examples', async () => {
+test('picking an example opens a copy in the open project, and closes Examples', async () => {
   const { projectStorage, program } = await showWindow({ examples: [makeExample('Swim', false)] });
   await projectStorage.openLastProject();
-  // A named project: a blank one would go from My Projects once the example opens.
   await act(() => projectStorage.renameProject(program.read().id, 'Waves'));
+  const openId = program.read().id;
 
   fireEvent.click(within(openExamples()).getByRole('button', { name: 'Swim' }));
 
   await waitFor(() => {
     expect(program.read().title).toBe('Swim');
   });
-  expect(program.read().id).not.toBe('p_example');
-  expect(await projectStorage.listProjects()).toHaveLength(2);
+  expect(program.read().id).toBe(openId);
+  expect(await projectStorage.listProjects()).toHaveLength(1);
   expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
 });
 
