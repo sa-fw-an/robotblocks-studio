@@ -109,7 +109,13 @@
       "examples": "プロジェクトの見本",
       "examplesAbout": "すぐに鳴らせるプロジェクトを開きます",
       "myProjects": "自分のプロジェクト",
-      "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。"
+      "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。",
+      "projectMore": "{title} のその他",
+      "renameProject": "名前を変更…",
+      "duplicateProject": "複製",
+      "downloadProject": "ダウンロード",
+      "deleteProject": "削除…",
+      "copyOf": "{title} のコピー"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "うまくいきませんでした。何度も起きるときは、ページを読みこみ直してください。",

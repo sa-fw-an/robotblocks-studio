@@ -109,7 +109,13 @@
       "examples": "예제",
       "examplesAbout": "바로 재생할 수 있는 프로젝트를 열어요",
       "myProjects": "내 프로젝트",
-      "noProjects": "내가 만든 프로젝트는 이 브라우저 안, 여기에 보관돼요."
+      "noProjects": "내가 만든 프로젝트는 이 브라우저 안, 여기에 보관돼요.",
+      "projectMore": "{title} 더 보기",
+      "renameProject": "이름 바꾸기…",
+      "duplicateProject": "복제",
+      "downloadProject": "다운로드",
+      "deleteProject": "삭제…",
+      "copyOf": "{title} 사본"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "문제가 생겼어요. 계속 그러면 페이지를 새로 고치세요.",

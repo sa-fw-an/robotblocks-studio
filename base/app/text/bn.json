@@ -109,7 +109,13 @@
       "examples": "উদাহরণ",
       "examplesAbout": "চালানোর জন্য তৈরি একটা প্রকল্প খোলো",
       "myProjects": "আমার প্রকল্প",
-      "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।"
+      "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।",
+      "projectMore": "{title}-এর জন্য আরও",
+      "renameProject": "নাম বদলান…",
+      "duplicateProject": "প্রতিলিপি",
+      "downloadProject": "ডাউনলোড",
+      "deleteProject": "মুছুন…",
+      "copyOf": "{title} প্রতিলিপি"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "কিছু একটা গোলমাল হয়েছে। বারবার হলে পেজটা আবার লোড করো।",

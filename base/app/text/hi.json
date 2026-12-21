@@ -109,7 +109,13 @@
       "examples": "उदाहरण",
       "examplesAbout": "ऐसा प्रोजेक्ट खोलें जो बजने के लिए तैयार है",
       "myProjects": "मेरे प्रोजेक्ट",
-      "noProjects": "आप जो प्रोजेक्ट बनाते हैं, वे यहीं इसी ब्राउज़र में रखे जाते हैं।"
+      "noProjects": "आप जो प्रोजेक्ट बनाते हैं, वे यहीं इसी ब्राउज़र में रखे जाते हैं।",
+      "projectMore": "{title} के लिए और",
+      "renameProject": "नाम बदलें…",
+      "duplicateProject": "प्रतिलिपि बनाएँ",
+      "downloadProject": "डाउनलोड",
+      "deleteProject": "हटाएँ…",
+      "copyOf": "{title} प्रतिलिपि"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "कुछ गड़बड़ हो गई। अगर ऐसा बार-बार हो, तो पेज दोबारा लोड करें।",

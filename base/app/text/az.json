@@ -109,7 +109,13 @@
       "examples": "Nümunələr",
       "examplesAbout": "Səsləndirməyə hazır layihəni aç",
       "myProjects": "Layihələrim",
-      "noProjects": "Yaratdığın layihələr burada, bu brauzerdə saxlanılır."
+      "noProjects": "Yaratdığın layihələr burada, bu brauzerdə saxlanılır.",
+      "projectMore": "{title} üçün daha çox",
+      "renameProject": "Adını dəyiş…",
+      "duplicateProject": "Surətini çıxar",
+      "downloadProject": "Endir",
+      "deleteProject": "Sil…",
+      "copyOf": "{title} surəti"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Nəsə səhv getdi. Bu təkrarlanarsa, səhifəni yenidən yüklə.",

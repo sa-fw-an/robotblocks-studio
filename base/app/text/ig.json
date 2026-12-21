@@ -109,7 +109,13 @@
       "examples": "Ihe atụ",
       "examplesAbout": "Mepee ọrụ dị njikere ịgba",
       "myProjects": "Ọrụ m",
-      "noProjects": "Ọrụ ị mere na-anọ ebe a, n'ihe nchọgharị a."
+      "noProjects": "Ọrụ ị mere na-anọ ebe a, n'ihe nchọgharị a.",
+      "projectMore": "Ndị ọzọ maka {title}",
+      "renameProject": "Gbanwee aha…",
+      "duplicateProject": "Mepụtagharịa",
+      "downloadProject": "Budata",
+      "deleteProject": "Hichapụ…",
+      "copyOf": "{title} oyiri"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Ihe adịghị mma mere. Ọ bụrụ na ọ na-eme ọzọ, bugharịa peeji ahụ.",

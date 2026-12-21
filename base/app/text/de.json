@@ -109,7 +109,13 @@
       "examples": "Beispiele",
       "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
       "myProjects": "Meine Projekte",
-      "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt."
+      "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt.",
+      "projectMore": "Mehr zu {title}",
+      "renameProject": "Umbenennen…",
+      "duplicateProject": "Duplizieren",
+      "downloadProject": "Herunterladen",
+      "deleteProject": "Löschen…",
+      "copyOf": "{title} Kopie"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Etwas ist schiefgelaufen. Wenn das öfter passiert, lade die Seite neu.",

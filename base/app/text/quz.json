@@ -109,7 +109,13 @@
       "examples": "Qhawarinakuna",
       "examplesAbout": "Waqachinapaq listo proyectota kichay",
       "myProjects": "Mis proyectos",
-      "noProjects": "Ruwasqayki proyectokunaqa kaypi waqaychakun, kay navegadorpi."
+      "noProjects": "Ruwasqayki proyectokunaqa kaypi waqaychakun, kay navegadorpi.",
+      "projectMore": "{title} paq astawan",
+      "renameProject": "Sutinta t'ikray…",
+      "duplicateProject": "Iskayachiy",
+      "downloadProject": "Uraykachiy",
+      "deleteProject": "Pichay…",
+      "copyOf": "{title} iskaychasqa"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Imapas mana allinchu karqan. Kaqmanta kaqmanta kaptinqa, p’anqata kaqmanta cargay.",

@@ -109,7 +109,13 @@
       "examples": "範例",
       "examplesAbout": "打開一個可以直接播放的專案",
       "myProjects": "我的專案",
-      "noProjects": "你做的專案會保存在這裡，就在這個瀏覽器裡。"
+      "noProjects": "你做的專案會保存在這裡，就在這個瀏覽器裡。",
+      "projectMore": "{title} 的更多操作",
+      "renameProject": "重新命名…",
+      "duplicateProject": "複製",
+      "downloadProject": "下載",
+      "deleteProject": "刪除…",
+      "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",

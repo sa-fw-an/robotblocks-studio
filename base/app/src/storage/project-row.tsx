@@ -57,8 +57,8 @@ function RenameForm(props: {
   );
 }
 
-// Delete can't be undone, so it is drawn in the error colour and Cancel takes the focus.
-function DeleteDialog(props: {
+/** Asks before a project is deleted. Delete can't be undone, so it is drawn in the error colour and Cancel takes the focus. */
+export function DeleteDialog(props: {
   title: string;
   findText: FindText;
   onDone: (isDeleting: boolean) => void;

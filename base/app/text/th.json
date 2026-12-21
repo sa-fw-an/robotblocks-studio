@@ -109,7 +109,13 @@
       "examples": "ตัวอย่าง",
       "examplesAbout": "เปิดโครงการที่พร้อมเล่นแล้ว",
       "myProjects": "โครงการของฉัน",
-      "noProjects": "โครงการที่คุณสร้างจะเก็บไว้ที่นี่ ในเบราว์เซอร์นี้"
+      "noProjects": "โครงการที่คุณสร้างจะเก็บไว้ที่นี่ ในเบราว์เซอร์นี้",
+      "projectMore": "เพิ่มเติมสำหรับ {title}",
+      "renameProject": "เปลี่ยนชื่อ…",
+      "duplicateProject": "ทำสำเนา",
+      "downloadProject": "ดาวน์โหลด",
+      "deleteProject": "ลบ…",
+      "copyOf": "สำเนา {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "มีบางอย่างผิดพลาด ถ้ายังเกิดขึ้นอีก ให้โหลดหน้านี้ใหม่",

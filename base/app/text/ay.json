@@ -109,7 +109,13 @@
       "examples": "Ejemplonaka",
       "examplesAbout": "Waqachañatak wakicht'at mä proyecto jist'araña",
       "myProjects": "Proyectonakaja",
-      "noProjects": "Lurat proyectonakamax akan imatawa, aka navegadoran."
+      "noProjects": "Lurat proyectonakamax akan imatawa, aka navegadoran.",
+      "projectMore": "{title} ukat juk'ampi",
+      "renameProject": "Suti mayjt'aya…",
+      "duplicateProject": "Payïr lurt'aña",
+      "downloadProject": "Apaqaña",
+      "deleteProject": "Chhaqtayaña…",
+      "copyOf": "{title} payïri"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Kunas jan walt'iwa. Wasitat jan walt'ani ukhaxa, uka página wasitat apkatam.",

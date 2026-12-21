@@ -75,7 +75,8 @@ export type AppWindowProps = {
   // The open tool windows, kept by the App across rebuilds.
   toolStore: ToolStore;
   // Exporters get the blocks as an SVG; the editor that lays them out is the join's.
-  blocksPicture: () => string;
+  // Home's cards pass a stored project; with none it draws the open one.
+  blocksPicture: (project?: Project) => string;
   // The play-only page for the HTML exporter is the join's build, so the join fills it.
   playerPage: (project: Project) => Promise<string>;
   // Where a merged project's blocks go: right of the blocks now, from the editor's layout.

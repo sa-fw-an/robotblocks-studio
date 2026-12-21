@@ -28,6 +28,7 @@ import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
 import { readFileWithoutOpening } from './read-file';
+import { duplicateStoredProject, readStoredProject, storedProjectFile } from './stored-projects';
 import { deleteUnusedFiles, whenOnlyTab } from './unused-files';
 import { keepUpgradeBackup, listUpgradeBackups, upgradeBackupFile } from './upgrade-backup';
 import { makeUserSettings } from './user-settings';
@@ -88,6 +89,11 @@ export type ProjectStorage = {
   storedAssetHashes(): Promise<Set<string>>;
   /** Saves any waiting change now: before a reload or a plugin rebuild. */
   flush(): Promise<void>;
+  /** A stored project as a save file, without opening it. */
+  storedProjectFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  duplicateProject(id: string, title: string): Promise<void>;
+  /** A stored project read without opening it, for its picture on Home; undefined if it can't be read. */
+  readStoredProject(id: string): Promise<Project | undefined>;
 };
 
 type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
@@ -245,6 +251,21 @@ async function importBackupOver(
   if (storedIds.includes(openId)) await openProject(running, openId);
 }
 
+// The open project's waiting changes are saved first, so its stored copy is up to date.
+function makeStoredActions(running: Running) {
+  return {
+    storedProjectFile: async (id: string, untitled: string) => {
+      await running.autosave.flush();
+      return storedProjectFile(running.database, id, untitled);
+    },
+    duplicateProject: async (id: string, title: string) => {
+      await running.autosave.flush();
+      await duplicateStoredProject(running.database, id, title);
+    },
+    readStoredProject: (id: string) => readStoredProject(running.database, id),
+  };
+}
+
 // Saving to and opening from save files, and the device files they were opened from.
 function makeFileActions(running: Running) {
   return {
@@ -295,5 +316,6 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
       ),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
+    ...makeStoredActions(running),
   };
 }

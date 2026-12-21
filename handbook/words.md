@@ -71,7 +71,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | Word | Means | Don't say |
 |---|---|---|
 | **project** | One piece of work: blocks, stacks, settings, files. | document, sketch |
-| **blank project** | A project with no title, no stacks and no files. New keeps a blank project open instead of making another, opening another project deletes it, and Home shows no Continue for it. | empty project |
+| **blank project** | A project with no title, no stacks and no files. New keeps a blank project open instead of making another, opening another project deletes it, and Home shows no Continue or card for it. | empty project |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
 | **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, commit (a **version** is Planet's) |

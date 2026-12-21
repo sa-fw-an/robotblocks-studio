@@ -109,7 +109,13 @@
       "examples": "示例",
       "examplesAbout": "打开一个可以直接播放的项目",
       "myProjects": "我的项目",
-      "noProjects": "你做的项目都保存在这里，就在这个浏览器里。"
+      "noProjects": "你做的项目都保存在这里，就在这个浏览器里。",
+      "projectMore": "{title} 的更多操作",
+      "renameProject": "重命名…",
+      "duplicateProject": "复制",
+      "downloadProject": "下载",
+      "deleteProject": "删除…",
+      "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
