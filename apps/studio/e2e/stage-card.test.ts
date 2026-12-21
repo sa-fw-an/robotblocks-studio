@@ -108,3 +108,21 @@ test('the resize grip faces the workspace: on the left of a window in a right co
   expect(gapFromLeftEdge).toBeLessThanOrEqual(1);
   await expect(card.locator('.rbs-card-resize')).toHaveCSS('cursor', 'nesw-resize');
 });
+
+test("a narrow stage card keeps every header button inside the card's edge", async ({ page }) => {
+  await openApp(page);
+  const card = page.locator('.rbs-stage-card');
+  const NARROWEST = '200px';
+  await card.evaluate((element, width) => {
+    element.style.width = width;
+    element.style.minWidth = width;
+  }, NARROWEST);
+
+  const spill = await card.locator('.rbs-card-header').evaluate((header) => {
+    const edge = header.getBoundingClientRect().right;
+    const buttons = [...header.querySelectorAll('button')];
+    return Math.max(...buttons.map((button) => button.getBoundingClientRect().right)) - edge;
+  });
+
+  expect(spill).toBeLessThanOrEqual(0);
+});

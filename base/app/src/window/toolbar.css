@@ -170,6 +170,33 @@
   cursor: pointer;
 }
 
+/* A card's or tool window's header measures its own width. When the window is narrow its title is cut short
+   and its icon buttons get a little narrower, so they all still fit inside the header. */
+:is(.rbs-card-header, .rbs-tool-header) {
+  container-type: inline-size;
+}
+
+@container (max-width: 20rem) {
+  :is(.rbs-card-buttons, .rbs-tool-buttons) .rbs-icon-button {
+    min-width: 2rem;
+  }
+}
+
+/* Narrower still, a title cut to a letter or two says nothing, so it is hidden; screen readers still read it. */
+@container (max-width: 13.5rem) {
+  :is(.rbs-card-title, .rbs-tool-names) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :is(.rbs-card-buttons, .rbs-tool-buttons) .rbs-icon-button {
+    min-width: 1.875rem;
+  }
+}
+
 .rbs-icon-button:disabled {
   opacity: 0.4;
   cursor: default;
