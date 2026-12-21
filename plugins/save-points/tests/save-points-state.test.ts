@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { listReplaceKeepers, makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
@@ -38,6 +38,8 @@ async function startSavePoints() {
   base.program = { ...base.program, read: () => open.project };
   base.files.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
   base.notify = () => undefined;
+  base.findText = (fullKey) =>
+    fullKey === 'save-points.beforeOpening' ? 'Before {title}' : fullKey;
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
@@ -114,4 +116,13 @@ test('storage that failed to open is tried again on the next load', async () => 
   await loadSavePoints(state);
 
   expect(state.shown.status).toBe('ready');
+});
+
+test('Replace keeps a save point of the old project first, named after the project coming in', async () => {
+  const { kernel } = await startSavePoints();
+  const [keep] = listReplaceKeepers(kernel.registry);
+
+  await keep?.({ title: 'Swim' });
+
+  expect(await namesStoredFor('p1')).toEqual(['Before Swim']);
 });

@@ -28,5 +28,7 @@
   "restoreStep": "Waqaychana pachata kawsarichiy",
   "restoreFailed": "Kay waqaychana pachaqa mana kawsarichiyta atikunchu. Proyectoykiqa kasqan hinallam.",
   "storageFailed": "Waqaychana pachakunaqa mana kay navegadorpi qillqakuyta atirqanchu. Waqaychananqa hunt’asqachá.",
-  "toolLine": "Proyectoykipa versionninkunata waqaychay kutichiytaq"
+  "toolLine": "Proyectoykipa versionninkunata waqaychay kutichiytaq",
+  "beforeOpening": "{title} kichanaykama",
+  "beforeOpeningUntitled": "Huk proyecto kichanaykama"
 }

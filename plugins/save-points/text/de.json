@@ -28,5 +28,7 @@
   "restoreStep": "Speicherpunkt wiederherstellen",
   "restoreFailed": "Dieser Speicherpunkt kann nicht wiederhergestellt werden. Dein Projekt ist, wie es war.",
   "storageFailed": "Die Speicherpunkte konnten in diesem Browser nicht geschrieben werden. Sein Speicher ist vielleicht voll.",
-  "toolLine": "Behalte Versionen deines Projekts und hol sie zurück"
+  "toolLine": "Behalte Versionen deines Projekts und hol sie zurück",
+  "beforeOpening": "Vor dem Öffnen von {title}",
+  "beforeOpeningUntitled": "Vor dem Öffnen eines anderen Projekts"
 }
