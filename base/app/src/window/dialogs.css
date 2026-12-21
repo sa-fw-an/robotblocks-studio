@@ -27,6 +27,11 @@
   overflow-y: auto;
 }
 
+.rbs-dialog-body:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
 .rbs-dialog-body > :first-child {
   margin-block-start: 0.75rem;
 }
