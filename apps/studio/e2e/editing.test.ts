@@ -88,7 +88,6 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
     mimeType: 'application/zip',
     buffer: saved,
   });
-  await page.getByRole('button', { name: 'Replace it' }).click();
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(2);
 

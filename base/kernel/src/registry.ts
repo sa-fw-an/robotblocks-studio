@@ -9,6 +9,7 @@ import type {
   PluginContents,
   PluginInfo,
   ProjectMenuItemDefinition,
+  ReplaceKeeper,
   SettingDefinition,
   ShortcutDefinition,
   SlotTypeDefinition,
@@ -41,6 +42,8 @@ export type Registry = {
   shortcuts: Map<string, ShortcutDefinition>;
   // Kept by plugin name, in load order. Added with `api.files.addOpener`, while the plugin is on.
   fileOpeners: Map<string, FileOpener[]>;
+  // Kept the same way. Added with `api.files.beforeReplace`, while the plugin is on.
+  replaceKeepers: Map<string, ReplaceKeeper[]>;
 };
 
 export function makeEmptyRegistry(): Registry {
@@ -60,6 +63,7 @@ export function makeEmptyRegistry(): Registry {
     blockMenuItems: new Map(),
     shortcuts: new Map(),
     fileOpeners: new Map(),
+    replaceKeepers: new Map(),
   };
 }
 
@@ -128,8 +132,9 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.projectMenuItems, plugin, contents.projectMenuItems);
   addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
   addByFullName(registry.shortcuts, plugin, contents.shortcuts);
-  // Made empty now, so the plugins' openers stay in load order whenever they are added.
+  // Made empty now, so the plugins' openers and keepers stay in load order whenever they are added.
   registry.fileOpeners.set(plugin, []);
+  registry.replaceKeepers.set(plugin, []);
 }
 
 /** Tells whether a full name, like `sound.mixer`, or a service name, like `sound`, is this plugin's. */
@@ -157,6 +162,7 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.blockMenuItems, plugin);
   removeOwned(registry.shortcuts, plugin);
   registry.fileOpeners.delete(plugin);
+  registry.replaceKeepers.delete(plugin);
 }
 
 /** A plugin's file opener, with the plugin's name, so its problem key finds the plugin's words. */
@@ -167,4 +173,9 @@ export function listFileOpeners(registry: Pick<Registry, 'fileOpeners'>): Listed
   return [...registry.fileOpeners].flatMap(([plugin, openers]) =>
     openers.map((opener) => ({ plugin, opener })),
   );
+}
+
+/** Every keeper that runs before Replace, in load order. */
+export function listReplaceKeepers(registry: Pick<Registry, 'replaceKeepers'>): ReplaceKeeper[] {
+  return [...registry.replaceKeepers.values()].flat();
 }
