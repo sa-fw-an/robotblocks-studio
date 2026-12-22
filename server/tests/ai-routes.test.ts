@@ -12,6 +12,7 @@ const running: Server[] = [];
 afterEach(() => {
   for (const server of running.splice(0)) server.close();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 // The real server with the real ai feature; only the AI provider is a stand-in.
@@ -32,11 +33,12 @@ async function startAiServer(): Promise<string> {
   return `http://localhost:${String(port)}`;
 }
 
-function postJson(url: string, body: unknown) {
+function postJson(url: string, body: unknown, signal?: AbortSignal) {
   return fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
+    signal,
   });
 }
 
@@ -69,4 +71,32 @@ test('a talk that ends with an unanswered question is refused', async () => {
   });
 
   expect(response.status).toBe(400);
+});
+
+test('when the app hangs up, the server stops its call to the model', async () => {
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+  const address = await startAiServer();
+  const modelSignals: (AbortSignal | null | undefined)[] = [];
+  vi.stubGlobal('fetch', (url: string, init: RequestInit) => {
+    if (!url.startsWith(PROVIDER)) return realFetch(url, init);
+    modelSignals.push(init.signal);
+    // The model never answers by itself.
+    return new Promise(() => undefined);
+  });
+  const app = new AbortController();
+
+  const asking = postJson(
+    `${address}/ai/tune`,
+    { messages: [{ role: 'learner', text: 'a happy tune' }] },
+    app.signal,
+  );
+  await vi.waitFor(() => {
+    expect(modelSignals).toHaveLength(1);
+  });
+  app.abort();
+
+  await expect(asking).rejects.toThrow();
+  await vi.waitFor(() => {
+    expect(modelSignals[0]?.aborted).toBe(true);
+  });
 });
