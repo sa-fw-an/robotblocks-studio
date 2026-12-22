@@ -178,7 +178,7 @@
     },
     "share": {
       "title": "Compártelo",
-      "text": "Pulsa el nombre del proyecto y luego {window.projectMenu.export}. Ahí puedes hacer una imagen, un sonido o una partitura.\n{export-html.label} hace una sola página que toca tu proyecto en cualquier navegador. Lo que hay en la lista depende de los complementos activados."
+      "text": "Pulsa el nombre del proyecto y luego {window.projectMenu.export}. Ahí puedes hacer una imagen, un sonido o una partitura. Para guardar un sonido con el micrófono, el ratón o las teclas, pulsa {export-wav.live.label}.\n{export-html.label} hace una sola página que toca tu proyecto en cualquier navegador. Lo que hay en la lista depende de los complementos activados."
     },
     "offline": {
       "title": "¿Sin internet?",
