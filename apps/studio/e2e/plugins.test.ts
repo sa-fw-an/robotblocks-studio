@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openAppAtPicker, presetPicker, closeHome, openApp } from './app-page';
+import { openAppAtPicker, presetPicker, openApp } from './app-page';
 import { openPluginsPage } from './settings-page';
 import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
@@ -74,7 +74,6 @@ test('the picker picks a preset, once per user', async ({ page }) => {
   const screen = await openPluginsPage(page);
   await expect(screen.getByRole('radio', { name: /Starter/ })).toBeChecked();
   await page.reload();
-  await closeHome(page);
   await expect(workspace(page)).toBeVisible();
 
   await expect(picker).toHaveCount(0);

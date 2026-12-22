@@ -70,7 +70,7 @@ test('the picker shows once: a later visit opens at Home, with the chosen preset
   await openAppAtPicker(page);
   await answerPicker(page, 'Art');
 
-  await page.reload();
+  await page.goto('/');
 
   await expect(home(page)).toBeVisible();
   await expect(presetPicker(page)).toHaveCount(0);

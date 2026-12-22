@@ -120,6 +120,7 @@
       "copyOf": "{title} copia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Ese proyecto no está en este navegador. Los proyectos se quedan en el navegador donde se crearon.",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "languageName": "Español",
     "direction": "ltr",
