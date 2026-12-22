@@ -266,3 +266,18 @@ test('a drag paints the cells it crosses, and dragging a note’s end makes the 
   await page.mouse.up();
   await expect(tool.getByRole('button', { name: 'Note 1, 1/4' })).toHaveCount(0);
 });
+
+test('on a phone each note length sits under its own column, also after the grid scrolls sideways', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const tool = await openTool(page, 'Phrase maker');
+
+  for (const scrolled of [0, 60]) {
+    await tool.locator('.phrase-maker-scroll').evaluate((grid, left) => {
+      grid.scrollLeft = left;
+    }, scrolled);
+    const cell = await middleOf(tool, 'ti 4, note 3');
+    await expect.poll(async () => (await middleOf(tool, 'Note 3, 1/4')).x).toBeCloseTo(cell.x, 0);
+  }
+});
