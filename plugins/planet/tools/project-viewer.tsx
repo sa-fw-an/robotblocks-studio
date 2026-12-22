@@ -55,6 +55,9 @@ function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
         close={props.close}
         askToReport={props.askToReport}
       />
+      <p role="status" className="planet-status">
+        {planet.message}
+      </p>
       <p className="planet-quiet">{find('viewer.remixNote')}</p>
     </div>
   );

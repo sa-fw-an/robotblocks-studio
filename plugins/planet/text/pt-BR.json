@@ -74,7 +74,10 @@
     "download": "Baixar",
     "report": "Denunciar…",
     "reported": "Denunciado",
-    "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira."
+    "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira.",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link copiado",
+    "linkLabel": "Copie o link daqui"
   },
   "mineList": {
     "label": "Acompanhados neste navegador",

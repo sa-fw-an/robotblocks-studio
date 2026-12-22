@@ -74,7 +74,10 @@
     "download": "Herunterladen",
     "report": "Melden…",
     "reported": "Gemeldet",
-    "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat."
+    "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat.",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert",
+    "linkLabel": "Kopiere den Link von hier"
   },
   "mineList": {
     "label": "Von diesem Browser verfolgt",

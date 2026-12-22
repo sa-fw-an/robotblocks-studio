@@ -74,7 +74,10 @@
     "download": "İndir",
     "report": "Bildir…",
     "reported": "Bildirildi",
-    "remixNote": "Yeniden karıştırmak, sana ait bir kopya yapar. İlkini kimin yaptığını da söyler."
+    "remixNote": "Yeniden karıştırmak, sana ait bir kopya yapar. İlkini kimin yaptığını da söyler.",
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı",
+    "linkLabel": "Bağlantıyı buradan kopyala"
   },
   "mineList": {
     "label": "Bu tarayıcıdan takip edilenler",

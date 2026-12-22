@@ -74,7 +74,10 @@
     "download": "Descargar",
     "report": "Denunciar…",
     "reported": "Denunciado",
-    "remixNote": "Remezclar hace una copia que es tuya. Dice quién hizo la primera."
+    "remixNote": "Remezclar hace una copia que es tuya. Dice quién hizo la primera.",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "linkLabel": "Copia el enlace desde aquí"
   },
   "mineList": {
     "label": "Seguidos desde este navegador",

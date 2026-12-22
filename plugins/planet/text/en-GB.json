@@ -74,7 +74,10 @@
     "download": "Download",
     "report": "Report…",
     "reported": "Reported",
-    "remixNote": "Remix makes a copy that is yours. It says who made the first one."
+    "remixNote": "Remix makes a copy that is yours. It says who made the first one.",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkLabel": "Copy the link from here"
   },
   "mineList": {
     "label": "Tracked from this browser",

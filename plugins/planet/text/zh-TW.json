@@ -74,7 +74,10 @@
     "download": "下載",
     "report": "檢舉…",
     "reported": "已檢舉",
-    "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。"
+    "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。",
+    "copyLink": "複製連結",
+    "linkCopied": "已複製連結",
+    "linkLabel": "從這裡複製連結"
   },
   "mineList": {
     "label": "從這個瀏覽器追蹤的專案",

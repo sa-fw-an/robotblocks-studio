@@ -74,7 +74,10 @@
     "download": "Emboguejy",
     "report": "Emombe’u…",
     "reported": "Oñemombe’úma",
-    "remixNote": "Ejapo jey ojapo peteĩ kópia nde mba’éva. He’i mávapa ojapo peteĩhagua."
+    "remixNote": "Ejapo jey ojapo peteĩ kópia nde mba’éva. He’i mávapa ojapo peteĩhagua.",
+    "copyLink": "Ekopia joaju",
+    "linkCopied": "Joaju oñekopia",
+    "linkLabel": "Ekopia joaju ko’águi"
   },
   "mineList": {
     "label": "Ojehapykuehóva ko navegador-gui",

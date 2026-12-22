@@ -74,7 +74,10 @@
     "download": "Budata",
     "report": "Kọọ…",
     "reported": "Akọọla ya",
-    "remixNote": "Mee nke gị na-eme mbipụta nke bụ nke gị. Ọ na-ekwu onye mere nke mbụ."
+    "remixNote": "Mee nke gị na-eme mbipụta nke bụ nke gị. Ọ na-ekwu onye mere nke mbụ.",
+    "copyLink": "Detuo njikọ",
+    "linkCopied": "Edetuola njikọ",
+    "linkLabel": "Detuo njikọ ahụ ebe a"
   },
   "mineList": {
     "label": "A na-eso ya site na ihe nchọgharị a",
