@@ -100,7 +100,7 @@
 }
 
 /* The saved modes, one a row: its name, which puts it on the wheel, and its bin. */
-.mode-wheel-own {
+.mode-wheel-side .mode-wheel-own {
   display: grid;
   gap: 0.25rem;
   margin: 0;
@@ -124,12 +124,6 @@
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.rbs-tool-body .mode-wheel-own-name[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
-  color: var(--ui-text);
 }
 
 .mode-wheel-deleted {
