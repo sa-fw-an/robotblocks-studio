@@ -123,7 +123,14 @@ export function startPitchedVoice(
   const vibrato = addVibrato(synth, request);
   const parts = vibrato === undefined ? [synth] : [synth, vibrato];
   const silentAt = request.at + request.length + RELEASE_SECONDS;
-  return { parts: [...parts, ...between, ...effects, fader], fader, silentAt };
+  return {
+    parts: [...parts, ...between, ...effects, fader],
+    fader,
+    silentAt,
+    bend: (hz, seconds, at) => {
+      synth.frequency.exponentialRampTo(hz, seconds, at);
+    },
+  };
 }
 
 /** Starts one synth voice at its clock time, through its effects and pan, then its fader, into `output`. */

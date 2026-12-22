@@ -3,7 +3,13 @@ import type { InputNode, ToneAudioNode } from 'tone';
 import type { VoiceRequest } from './sound-output';
 
 /** One playing voice: every Tone part it made, the gain it ends in, and the clock time it is silent by. */
-export type ToneVoice = { parts: ToneAudioNode[]; fader: Gain; silentAt: number };
+export type ToneVoice = {
+  parts: ToneAudioNode[];
+  fader: Gain;
+  silentAt: number;
+  // Slides its pitch over `seconds` from clock time `at`. A voice with no pitch has none.
+  bend?: (hz: number, seconds: number, at: number) => void;
+};
 
 export function disposeToneVoice(voice: ToneVoice): void {
   for (const part of voice.parts) part.dispose();
