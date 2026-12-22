@@ -37,6 +37,8 @@ export const NUMBERS_ONLY_BLOCKS: ReadonlySet<string> = new Set([
 export const FRACTION_SLOTS: ReadonlySet<string> = new Set([
   'music.note value',
   'music.rhythm value',
+  'music.simple-tuplet value',
+  'music.tuplet value',
   'music.set-tempo beat-value',
   'music.master-tempo beat-value',
   'music.set-meter value',

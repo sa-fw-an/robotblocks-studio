@@ -102,6 +102,8 @@ blocks work this way on purpose:
   others; ours always gives the note value, 1/4.
 - **Note to frequency** gives the exact hertz in the thread's temperament here; the old block
   rounded it to a whole number.
+- **A simple tuplet inside a tuplet** gave each of its notes the whole note value there; ours always
+  fits them into one, as outside.
 - **The app heap blocks** kept their heap under the name in their first slot, apart from the
   turtles' heaps. Ours read into and send the heap of their own stack, the one the other heap
   blocks use, so the name is left out. An address on another site turns the block red here.
