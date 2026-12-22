@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test } from 'vitest';
+import { useHomeAddress } from '../src/window/home-address';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -65,4 +66,14 @@ test('closing Home that the visit started on takes #home off the address', async
   await waitFor(() => {
     expect(location.hash).toBe('');
   });
+});
+
+test('answering the first-visit picker leaves the address plain, so closing Home later shows the blocks', () => {
+  const { rerender } = renderHook(({ isAtStart }) => useHomeAddress(isAtStart, () => {}), {
+    initialProps: { isAtStart: false },
+  });
+
+  rerender({ isAtStart: true });
+
+  expect(location.hash).toBe('');
 });
