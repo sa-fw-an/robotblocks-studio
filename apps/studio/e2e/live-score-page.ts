@@ -31,8 +31,9 @@ export async function playIntoLiveScore(
   await openTestProject(page, fileName);
   // The Music preset has no Live score, so the project offers to turn it on.
   await acceptTurnOnPlugins(page);
+  // The block is a grey placeholder, which opens nothing, until its plugin has started.
   await workspace(page)
-    .locator('[data-block="ls"]')
+    .locator('[data-block="ls"]:not(.is-placeholder)')
     .click({ position: { x: 30, y: 12 } });
   const tool = page.getByRole('dialog', { name: 'Live score' });
   // The toolbar's Play; the Live score window has a Play button of its own.
