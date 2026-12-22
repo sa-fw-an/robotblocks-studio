@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Estes blocos são um pequeno programa. Arraste os blocos para encaixar ou separar.",
+    "changeTitle": "Mude um valor",
+    "change": "Aperte um número em um bloco e escolha outro. Depois aperte Executar para ver o que mudou.",
+    "findBlocks": "Cada paleta guarda blocos. Abra uma e arraste um bloco para fora.",
+    "keepTitle": "Continue criando",
+    "keep": "Seu projeto é salvo sozinho. Os exemplos estão no menu do nome dele, e o tour completo está em Ajuda."
+  },
   "slides": {
     "welcome": {
       "title": "Boas-vindas ao RobotBlocks Studio",

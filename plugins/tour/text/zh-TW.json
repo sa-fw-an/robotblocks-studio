@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "這些積木是一個小程式。拖動積木可以接上或拆開。",
+    "changeTitle": "改一個數值",
+    "change": "按積木裡的數字，選另一個。再按「播放」，看看有什麼變化。",
+    "findBlocks": "每個調色盤裡都有積木。打開一個，再把積木拖出來。",
+    "keepTitle": "繼續創作",
+    "keep": "你的專案會自動儲存。範例在專案名稱下的選單裡，完整導覽在「說明」裡。"
+  },
   "slides": {
     "welcome": {
       "title": "歡迎來到 RobotBlocks Studio",

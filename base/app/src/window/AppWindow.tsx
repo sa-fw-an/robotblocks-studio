@@ -166,6 +166,8 @@ function drawToolbar(
           showBlocks={() => {
             settings.choosePhoneView('blocks');
           }}
+          pieces={listPieces(props.kernel.registry, 'help')}
+          parts={parts}
           appVersion={props.appVersion}
           shortcuts={props.kernel.registry.shortcuts}
         />

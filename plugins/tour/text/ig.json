@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Ngọngọ ndị a bụ obere mmemme. Dọrọ ngọngọ iji jikọta ha ma ọ bụ kewaa ha.",
+    "changeTitle": "Gbanwee uru",
+    "change": "Pịa nọmba dị na ngọngọ ma họrọ ọzọ. Mgbe ahụ pịa Gwuo egwu ka ịhụ ihe gbanwere.",
+    "findBlocks": "Paleti ọ bụla nwere ngọngọ. Mepee otu, wee dọpụta ngọngọ.",
+    "keepTitle": "Gaa n'ihu",
+    "keep": "Ọrụ gị na-echekwa onwe ya. Ihe atụ dị na menu dị n'okpuru aha ya, njem zuru ezu dịkwa na Enyemaka."
+  },
   "slides": {
     "welcome": {
       "title": "Nnọọ na RobotBlocks Studio",

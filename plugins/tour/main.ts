@@ -16,12 +16,20 @@ export default definePlugin({
       view: TourView,
       act: openTour,
     },
+    {
+      name: 'help',
+      space: 'help',
+      order: 100,
+      label: 'tour.start',
+      icon: 'compass',
+      act: openTour,
+    },
   ],
   start(api) {
     const tour = startTourState(api);
-    // Only the first visit opens the welcome tour by itself. After that, the toolbar button opens it.
+    // Only the first visit gets the short welcome tour. After that, the toolbar button and Help open all the slides.
     api.messages.on('app.welcomed', () => {
-      tour.openSlides();
+      tour.openWelcome();
     });
   },
 });
