@@ -57,7 +57,7 @@ test('turning a step on plays it and keeps the steps and tuning in the project, 
     steps: [true, true, true, false, true, true, false, true, false, true, false, true],
     tuning: '',
   };
-  expect(record.saved.at(-1)).toEqual(kept);
+  expect(record.saved.at(-1)).toEqual({ ...kept, ownModes: [] });
   expect(record.kept.at(-1)).toEqual({ ...kept, setup: { mode: '', temperament: '' } });
 });
 

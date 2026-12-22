@@ -30,8 +30,11 @@ export function blankMode(api: PluginApi, tuning: string, stepsPerOctave: number
   return { steps: clearSteps(count), tuning };
 }
 
-// The browser keeps the last mode as its steps and tuning; an older wheel kept only the steps.
-function readSaved(api: PluginApi, saved: PlainValue | undefined): WheelMode | undefined {
+/** A kept mode, its steps and tuning; an older wheel kept only the steps. Undefined when it isn't one. */
+export function readWheelMode(
+  api: PluginApi,
+  saved: PlainValue | undefined,
+): WheelMode | undefined {
   if (isStepList(saved)) return { steps: saved, tuning: EQUAL_STEPS };
   if (!isPlainObject(saved) || !isStepList(saved.steps)) return undefined;
   const { steps, tuning } = saved;
@@ -73,7 +76,7 @@ function readKept(api: PluginApi, toolWindow: ToolWindow): WheelMode | undefined
   if (!isPlainObject(kept) || !isPlainObject(kept.setup)) return undefined;
   const { mode, temperament } = readSetup(api, toolWindow);
   const isSameSetup = kept.setup.mode === mode && kept.setup.temperament === temperament;
-  return isSameSetup ? readSaved(api, kept) : undefined;
+  return isSameSetup ? readWheelMode(api, kept) : undefined;
 }
 
 // A `set-key` picks the mode in that tuning. Without either, the wheel starts from the last mode, else from major in 12 steps.
@@ -84,7 +87,7 @@ function firstMode(api: PluginApi, toolWindow: ToolWindow): WheelMode {
   const modes = modesOf(api, start);
   const fromSetup = stepsOfMode(setup.mode, modes);
   if (fromSetup !== undefined) return { ...start, steps: fromSetup };
-  const saved = tuned === undefined ? readSaved(api, toolWindow.saved) : undefined;
+  const saved = tuned === undefined ? readWheelMode(api, toolWindow.saved) : undefined;
   return saved ?? { ...start, steps: stepsOfMode('major', modes) ?? start.steps };
 }
 
