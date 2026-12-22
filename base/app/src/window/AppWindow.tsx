@@ -225,7 +225,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
   const home = useHome(props);
-  const settingsDoor = useSettingsDoor();
+  const settingsDoor = useSettingsDoor(props.toolStore);
   return (
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />

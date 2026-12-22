@@ -39,17 +39,18 @@ export const NO_USER_SETTINGS: Pick<BaseSetup, 'readUserValues' | 'changeUserSet
   changeUserSetting: () => undefined,
 };
 
-/** For pages and tests with no tool windows: opening a tool, or showing a block or palette, says this page has none. */
-export const NO_TOOL_WINDOWS: Pick<BaseSetup, 'openTool' | 'showBlock' | 'showPalette'> = {
-  openTool: () => {
-    throw new Error('This page has no tool windows');
-  },
-  showBlock: () => {
-    throw new Error('This page has no block editor to show a block in');
-  },
-  showPalette: () => {
-    throw new Error('This page has no palettes to show');
-  },
+const refuse = (why: string) => (): never => {
+  throw new Error(why);
+};
+
+type ToolWindows = Pick<BaseSetup, 'openTool' | 'showBlock' | 'showPalette' | 'openSettings'>;
+
+/** For pages and tests with no tool windows: each way a plugin reaches the window says this page has none. */
+export const NO_TOOL_WINDOWS: ToolWindows = {
+  openTool: refuse('This page has no tool windows'),
+  showBlock: refuse('This page has no block editor to show a block in'),
+  showPalette: refuse('This page has no palettes to show'),
+  openSettings: refuse('This page has no Settings'),
 };
 
 /** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
@@ -63,10 +64,11 @@ type BaseSetup = PluginChoice & {
   announce: BaseParts['announce'];
   // The window's notifications, which plugins send with `api.notify`.
   notify: BaseParts['notify'];
-  // How the App's window opens tool windows and shows a block or palette, which plugins reach with `api.tools`.
+  // How the App's window opens tool windows and Settings, and shows a block or palette, which plugins reach with `api.tools`.
   openTool: BaseParts['tools']['open'];
   showBlock: BaseParts['tools']['showBlock'];
   showPalette: BaseParts['tools']['showPalette'];
+  openSettings: BaseParts['tools']['openSettings'];
   // Where the pictures and sounds users add are kept.
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
@@ -162,6 +164,7 @@ function makeForwardingTools(late: LateParts, setup: BaseSetup): BaseParts['tool
     open: setup.openTool,
     showBlock: setup.showBlock,
     showPalette: setup.showPalette,
+    openSettings: setup.openSettings,
     play: () => joined(late.runner).play(),
     playProject: (project, options) =>
       joined(late.runner).playProgram(makeThrowawayProgram(late, project), options),

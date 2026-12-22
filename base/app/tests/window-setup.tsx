@@ -63,12 +63,12 @@ function makeWindowBase(
   notifications: NotificationStore,
 ): BaseParts {
   const standIns = makeBaseStandIns();
-  const { open, showBlock, showPalette } = toolStore;
+  const { open, showBlock, showPalette, openSettings } = toolStore;
   return {
     ...standIns,
     findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
-    tools: { ...standIns.tools, open, showBlock, showPalette },
+    tools: { ...standIns.tools, open, showBlock, showPalette, openSettings },
     notify: notifications.notify,
     files: {
       ...standIns.files,
