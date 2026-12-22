@@ -109,10 +109,6 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-.tour-palette-row .rbs-family-shape {
-  width: 1.75rem;
-}
-
 .tour-panel-blocks {
   padding: 0.25rem 1.5rem 0.75rem;
 }

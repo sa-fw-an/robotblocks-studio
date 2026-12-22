@@ -2,20 +2,35 @@ import type { ReactNode } from 'react';
 import { Icon, ToolActions, ToolChoices, ToolStatusLine } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { OneBlock, forwardBlock } from './block-pictures';
-import { FamilyShape } from './start-pictures';
 import { CardHeaderPicture, IGNORE, PictureButton, blockColors, word } from './window-parts';
 import type { Find } from './window-parts';
 
 // Pictures of the rail, the side panel and the tool windows.
 
+type Palette = { name: string; colorName: string; icon: IconName };
+
 // Two plugins' palettes, as the rail groups them; Graphics is the one shown in the side panel.
-const RAIL_GROUPS: { name: string; colorName: string }[][] = [
+const GRAPHICS: Palette = { name: 'graphics', colorName: 'turtle.graphics', icon: 'curve' };
+const RAIL_GROUPS: Palette[][] = [
   [
-    { name: 'flow', colorName: 'logic.flow' },
-    { name: 'action', colorName: 'logic.action' },
+    { name: 'flow', colorName: 'logic.flow', icon: 'loop' },
+    { name: 'action', colorName: 'logic.action', icon: 'bolt' },
   ],
-  [{ name: 'graphics', colorName: 'turtle.graphics' }],
+  [GRAPHICS],
 ];
+
+// A palette's icon on a tile in its colour, as the rail and the side panel show it.
+function PaletteTile({ palette }: { palette: Palette }): ReactNode {
+  const { fill, stroke } = blockColors(palette.colorName);
+  return (
+    <span
+      className="rbs-palette-tile"
+      style={{ background: fill, borderColor: stroke, color: 'var(--block-text)' }}
+    >
+      <Icon name={palette.icon} />
+    </span>
+  );
+}
 
 function RailButton(props: { icon: ReactNode; words: string; isCurrent?: boolean }): ReactNode {
   return (
@@ -36,7 +51,7 @@ function Rail({ find, view }: { find: Find; view: 'blocks' | 'tools' }): ReactNo
             {group.map((palette) => (
               <RailButton
                 key={palette.name}
-                icon={<FamilyShape className="rbs-family-shape" colorName={palette.colorName} />}
+                icon={<PaletteTile palette={palette} />}
                 words={word(find, palette.name)}
                 isCurrent={view === 'blocks' && palette.name === 'graphics'}
               />
@@ -66,7 +81,7 @@ export function RailAndPanel({ find }: { find: Find }): ReactNode {
           <PictureButton find={find} icon="hide" words="hidePanel" isLit />
         </CardHeaderPicture>
         <span className="tour-palette-row">
-          <FamilyShape className="rbs-family-shape" colorName="turtle.graphics" />
+          <PaletteTile palette={GRAPHICS} />
           {word(find, 'graphics')}
         </span>
         <div className="tour-panel-blocks">
