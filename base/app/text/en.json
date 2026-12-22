@@ -170,6 +170,7 @@
     "normal": "Normal",
     "slow": "Slow",
     "speedNow": "{slow} (now {speed})",
+    "emptyHint": "Drag a block here, or open {examples}.",
     "noStartHint": "Add a Start block, then press Play.",
     "runStatus": {
       "running": "Running",

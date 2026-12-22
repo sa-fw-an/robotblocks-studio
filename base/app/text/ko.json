@@ -141,6 +141,7 @@
     "normal": "보통",
     "slow": "느리게",
     "speedNow": "{slow} (지금 {speed})",
+    "emptyHint": "블록을 여기로 끌어오거나 {examples}를 여세요.",
     "noStartHint": "시작 블록을 넣은 다음 재생을 누르세요.",
     "runStatus": {
       "running": "실행 중",

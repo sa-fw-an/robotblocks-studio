@@ -141,6 +141,7 @@
     "normal": "Normal",
     "slow": "Devagar",
     "speedNow": "{slow} (agora {speed})",
+    "emptyHint": "Arraste um bloco para cá ou abra {examples}.",
     "noStartHint": "Coloque um bloco iniciar e depois aperte Executar.",
     "runStatus": {
       "running": "Executando",

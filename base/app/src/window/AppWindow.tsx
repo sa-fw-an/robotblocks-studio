@@ -7,6 +7,7 @@ import { useHomeAddress } from './home-address';
 import { useFileActions } from '../storage/index';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import { EmptyHint } from './EmptyHint';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import { useFailureNotices } from './failure-notices';
@@ -202,6 +203,12 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
   return (
     <WindowMiddle
       {...props}
+      workspace={
+        <>
+          {props.workspace}
+          <EmptyHint {...props} />
+        </>
+      }
       registry={props.kernel.registry}
       parts={parts}
       toolParts={{ ...props, store: props.toolStore }}

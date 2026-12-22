@@ -141,6 +141,7 @@
     "normal": "Nkịtị",
     "slow": "Nwayọọ",
     "speedNow": "{slow} (ugbu a {speed})",
+    "emptyHint": "Dọrọ ngọngọ bịa ebe a, ma ọ bụ mepee {examples}.",
     "noStartHint": "Tinye ngọngọ Bido, wee pịa Gwuo egwu.",
     "runStatus": {
       "running": "Ọ na-agba",

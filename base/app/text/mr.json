@@ -141,6 +141,7 @@
     "normal": "सामान्य",
     "slow": "हळू",
     "speedNow": "{slow} (आता {speed})",
+    "emptyHint": "एक ब्लॉक इथे ओढा, किंवा {examples} उघडा.",
     "noStartHint": "सुरूवात ब्लॉक जोडा, मग वाजवा दाबा.",
     "runStatus": {
       "running": "चालू आहे",

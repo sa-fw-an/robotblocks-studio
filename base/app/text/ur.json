@@ -141,6 +141,7 @@
     "normal": "عام",
     "slow": "آہستہ",
     "speedNow": "{slow} (ابھی {speed})",
+    "emptyHint": "کوئی بلاک یہاں کھینچیں، یا {examples} کھولیں۔",
     "noStartHint": "ایک شروع کریں بلاک لگائیں، پھر چلائیں دبائیں۔",
     "runStatus": {
       "running": "چل رہا ہے",

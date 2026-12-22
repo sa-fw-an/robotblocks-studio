@@ -141,6 +141,7 @@
     "normal": "ふつう",
     "slow": "ゆっくり",
     "speedNow": "{slow}（今は {speed}）",
+    "emptyHint": "ブロックをここにドラッグするか、{examples}を開いてください。",
     "noStartHint": "スタートブロックを置いてから、実行をおしてください。",
     "runStatus": {
       "running": "実行中",

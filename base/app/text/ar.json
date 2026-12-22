@@ -168,6 +168,7 @@
     "normal": "عادية",
     "slow": "بطيئة",
     "speedNow": "{slow} (الآن {speed})",
+    "emptyHint": "اسحب كتلة إلى هنا، أو افتح {examples}.",
     "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
     "runStatus": {
       "running": "يعمل",

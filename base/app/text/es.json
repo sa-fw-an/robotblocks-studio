@@ -168,6 +168,7 @@
     "normal": "Normal",
     "slow": "Lento",
     "speedNow": "{slow} (ahora {speed})",
+    "emptyHint": "Arrastra un bloque aquí o abre {examples}.",
     "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
     "runStatus": {
       "running": "Funcionando",

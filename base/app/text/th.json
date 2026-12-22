@@ -141,6 +141,7 @@
     "normal": "ปกติ",
     "slow": "ช้า",
     "speedNow": "{slow} (ตอนนี้ {speed})",
+    "emptyHint": "ลากบล็อกมาที่นี่ หรือเปิด{examples}",
     "noStartHint": "เพิ่มบล็อกเริ่ม แล้วกดเล่น",
     "runStatus": {
       "running": "กำลังเล่น",
