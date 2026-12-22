@@ -1,4 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import beatCount from '../blocks/beat-count';
 import masterTempo from '../blocks/master-tempo';
@@ -123,4 +124,42 @@ test('on every note runs the action inside this thread at the start of each note
 
 test('a beat hook naming an action that does not exist stops the thread with a kind error', () => {
   expect(() => runBlock(onEveryBeat, makeFakeWorld(), { action: 'nothing' })).toThrow('noAction');
+});
+
+// A program whose tempo block a test can change while the notes play. The fake world runs every block as `block1`.
+function worldWithTempoBlock(name: string) {
+  const blocks: Project['blocks'] = {
+    block1: { name, slots: { bpm: 60, 'beat-value': '1/4' } },
+  };
+  const world = makeFakeWorld({ blocks });
+  const typeTempo = (bpm: number) => {
+    blocks.block1 = { name, slots: { bpm, 'beat-value': '1/4' } };
+  };
+  return { world, typeTempo };
+}
+
+test('a set tempo changed while the program plays is heard from the next note on', () => {
+  const { world, typeTempo } = worldWithTempoBlock('music.set-tempo');
+  runBlock(setTempo, world, { bpm: 60, 'beat-value': '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  typeTempo(120);
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.now).toBe(1 + 1 / 2);
+  expect(world.sent).toContainEqual({
+    name: 'music.tempoChanged',
+    runTime: 1,
+    data: { thread: 1, bpm: 120, isMaster: false },
+  });
+});
+
+test('a master tempo changed while the program plays changes every thread that follows it', () => {
+  const { world, typeTempo } = worldWithTempoBlock('music.master-tempo');
+  runBlock(masterTempo, world, { bpm: 60, 'beat-value': '1/4' });
+
+  typeTempo(240);
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.now).toBe(1 / 4);
 });
