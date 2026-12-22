@@ -53,7 +53,7 @@ async function keepOldProject(running: Running, keepers: readonly ReplaceKeeper[
 
 /** Puts another project into the open one: its blocks, files, title and last change, under the open project's
     id and creation date, so My Projects keeps one card for it. The plugins' keepers run first, so they can keep a
-    copy of the old one, like a save point. The old device file is forgotten: Save writes to it only if it is
+    copy of the old one, like a save point, and `app.projectReplaced` tells them once it is done. The old device file is forgotten: Save writes to it only if it is
     opened again. */
 export async function replaceOpenProject(
   running: Running,
@@ -67,5 +67,11 @@ export async function replaceOpenProject(
   const withId = store.withField(projectText, 'id', open.id);
   const intoOpen = store.withField(withId, 'created', open.created);
   await running.database.write([{ store: 'fileHandles', key: open.id, remove: true }]);
-  return openAsNewEntry(running, intoOpen, assetFiles);
+  try {
+    return await openAsNewEntry(running, intoOpen, assetFiles);
+  } finally {
+    // Told even when storing fails after the project opened: the old one is gone from the screen by then.
+    const isReplaced = running.program.read() !== open;
+    if (isReplaced) running.messages.send('app.projectReplaced', { id: open.id });
+  }
 }
