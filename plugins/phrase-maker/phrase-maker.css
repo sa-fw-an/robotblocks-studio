@@ -48,7 +48,9 @@
   height: 100%;
 }
 
+/* As wide as its columns say, never squeezed to fit, so the lengths under a scrolling grid stay under their columns. */
 .phrase-maker-grid {
+  width: max-content;
   border-collapse: separate;
   border-spacing: 0;
   padding: 0.25rem;
