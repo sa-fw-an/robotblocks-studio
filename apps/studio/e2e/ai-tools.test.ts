@@ -102,7 +102,7 @@ test('the app keeps one connection to the server, and Settings shows it connecte
   });
   await openAsk(page);
 
-  const settings = await openSettingsSection(page, 'General');
+  const settings = await openSettingsSection(page, 'Online');
 
   await expect(settings.getByRole('status')).toHaveText(/^Connected: this server offers/);
   expect(connections).toHaveLength(1);

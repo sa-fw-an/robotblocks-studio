@@ -47,11 +47,11 @@ export async function turnOnPlugins(page: Page, titles: readonly string[]): Prom
   await expect(screen).toHaveCount(0);
 }
 
-/** Types the server address in Settings › General, as a user would, closes Settings, and waits until it is stored. */
+/** Types the server address in Settings › Online, as a user would, closes Settings, and waits until it is stored. */
 export async function setServerAddress(page: Page, address: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
+  await settings.getByRole('button', { name: 'Online' }).click();
   await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);

@@ -25,7 +25,7 @@ How to add a server feature: [server/README.md](../server/README.md).
 
 The **server address** comes from, in this order:
 
-1. **Settings ▸ General ▸ Server address**, typed by the person using the app.
+1. **Settings ▸ Online ▸ Server address**, typed by the person using the app.
 2. `VITE_RBS_SERVER` in `apps/studio/.env.local`, read by `pnpm build` and the dev server. Git never keeps that file. The build's check for outside addresses allows this one.
 
    ```sh
@@ -38,7 +38,7 @@ A plugin reads it with `api.server.address()`. It gives the address with no slas
 
 ## The connection
 
-The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › General shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
+The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › Online shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
 
 - A changed address closes the old connection and opens a new one by itself, half a second after the typing stops.
 - With no word from the server for a minute, or when it goes away, the connection is lost. The app tries again after 2 seconds, then waits twice as long after each failed try, up to 15 seconds.

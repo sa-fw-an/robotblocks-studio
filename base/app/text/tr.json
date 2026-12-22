@@ -193,6 +193,7 @@
       "sections": {
         "general": "Genel",
         "look": "Görünüm ve boyut",
+        "online": "Çevrimiçi",
         "plugins": "Eklentiler"
       },
       "reset": "Varsayılanlara dön",

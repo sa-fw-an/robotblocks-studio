@@ -193,6 +193,7 @@
       "sections": {
         "general": "Geral",
         "look": "Aparência e tamanho",
+        "online": "On-line",
         "plugins": "Plugins"
       },
       "reset": "Voltar ao padrão",

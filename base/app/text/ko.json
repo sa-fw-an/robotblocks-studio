@@ -193,6 +193,7 @@
       "sections": {
         "general": "일반",
         "look": "모양과 크기",
+        "online": "온라인",
         "plugins": "플러그인"
       },
       "reset": "기본값으로 되돌리기",
