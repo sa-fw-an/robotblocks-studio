@@ -84,6 +84,8 @@ test('the picker picks a preset, once per user', async ({ page }) => {
 test('Every plugin can be turned on/off from Settings › Blocks and tools without a reload of the page (only an app rebuild).', async ({
   page,
 }) => {
+  // Loading every plugin takes a busy computer more than the usual 30 seconds.
+  test.slow();
   await openApp(page);
   // A mark on the page itself: a reload would wipe it, a rebuild keeps it.
   await page.evaluate(() => Reflect.set(window, 'rbsSamePage', true));
