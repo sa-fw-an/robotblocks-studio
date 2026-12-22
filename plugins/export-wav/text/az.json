@@ -2,5 +2,16 @@
   "title": "WAV ixracı",
   "description": "Proqramının səsini WAV faylı kimi saxlayır. Fayl çalınmasından daha tez hazırlanır.",
   "label": "WAV səs faylı",
-  "nothingToSave": "Bu layihə hələ səs çalmır, ona görə saxlanacaq heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenidən ixrac et."
+  "nothingToSave": "Bu layihə hələ səs çalmır, ona görə saxlanacaq heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenidən ixrac et.",
+  "live": {
+    "label": "Səsi canlı yaz (WAV)",
+    "help": "Layihəni çalır və eşitdiyini saxlayır; mikrofon, siçan və düymələrlə birlikdə",
+    "recording": "Səs yazılır",
+    "stop": "Səs yazmağı dayandır",
+    "started": "Səs yazılır. Bitirmək üçün Dayandır düyməsini bas.",
+    "saved": "Yazı saxlanıldı.",
+    "cannotRecord": "Bu brauzer səs yaza bilmir.",
+    "nothingPlays": "Səsləndir ilə başlayan yığın yoxdur, ona görə yazılacaq heç nə yoxdur.",
+    "fileName": "Yazı"
+  }
 }

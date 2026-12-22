@@ -76,6 +76,7 @@
     "flow": "Ablauf",
     "action": "Aktion",
     "graphics": "Grafik",
+    "guide": "Anleitung",
     "takeTour": "Mach eine Tour",
     "blockHelp": "Blockhilfe",
     "shortcuts": "Tastaturkürzel",
@@ -214,7 +215,7 @@
     },
     "help": {
       "title": "Hilfe",
-      "text": "Der Knopf Hilfe öffnet Blockhilfe, die sagt, was jeder Block macht, Tastaturkürzel, mit jeder Taste, und Über. Drück ? auf einem Block, um seine Hilfe zu lesen."
+      "text": "Der Knopf Hilfe öffnet Blockhilfe, die sagt, was jeder Block macht, Tastaturkürzel, mit jeder Taste, und Über. Drück ? auf einem Block, um seine Hilfe zu lesen. Die Anleitung hat kurze Seiten zum Lesen, mit Blöcken zum Ausprobieren."
     },
     "keys": {
       "title": "Tastatur",

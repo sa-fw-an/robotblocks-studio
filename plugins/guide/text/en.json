@@ -1,0 +1,272 @@
+{
+  "title": "Guide",
+  "description": "Short pages on how to make projects, in Help, with blocks to try.",
+  "firstProject": {
+    "title": "Your first project",
+    "about": "Draw a square and add a sound.",
+    "square": {
+      "title": "Draw a square",
+      "text": "Drag the blocks below into the workspace, or tap them.\nPress {window.play}. The turtle draws a square on the stage.\nPress {window.play} again to see it once more."
+    },
+    "change": {
+      "title": "Change a number",
+      "text": "Press the number on {turtle.forward.label} and pick another one. Then press {window.play}. The square is now bigger or smaller."
+    },
+    "sound": {
+      "title": "Add a sound",
+      "text": "Put this {music.note.label} inside the {logic.repeat.label}, under {turtle.right.label}. Now each side of the square has a sound."
+    },
+    "undo": {
+      "title": "Made a mistake?",
+      "text": "Press {window.undo}. It takes back your last change. {window.redo} brings it back. So try things out!"
+    }
+  },
+  "blocks": {
+    "title": "Blocks",
+    "about": "Find them, snap them together and take them away.",
+    "find": {
+      "title": "Find a block",
+      "text": "Press a palette at the side of the window to see its blocks. You can also type a word in {editor.search}.\nTap a block to add it, or drag it to the place you want."
+    },
+    "snap": {
+      "title": "Snap blocks together",
+      "text": "Drag a block near another one and let go. They snap together.\nWhen you drag a block, the blocks under it come too. To move only one, open its menu and pick {editor.takeOutJustThis}. Right-click a block to open its menu, or press and hold it."
+    },
+    "mouth": {
+      "title": "Blocks with a mouth",
+      "text": "Some blocks have a mouth. What you put in it belongs to that block. {logic.repeat.label} runs the blocks in its mouth again and again."
+    },
+    "value": {
+      "title": "Blocks that give a value",
+      "text": "Some blocks fit into a slot, in place of a number or a word. Here {logic.random.label} picks how far the turtle goes."
+    },
+    "start": {
+      "title": "Where a program starts",
+      "text": "{window.play} runs every stack with a {logic.start.label} block on top.\nWith two {logic.start.label} blocks, both stacks run at the same time. Each one has its own turtle."
+    },
+    "delete": {
+      "title": "Take a block away",
+      "text": "Open the block's menu and pick {editor.delete}, or press the Delete key. The block waits in the {editor.trash}, so you can bring it back."
+    },
+    "help": {
+      "title": "What does a block do?",
+      "text": "Open the block's menu and pick {editor.help}. To read about every block, press {window.help.open} and then {window.help.blockHelp}."
+    }
+  },
+  "music": {
+    "title": "Music",
+    "about": "Notes, tunes, chords, speed and instruments.",
+    "note": {
+      "title": "One note",
+      "text": "A {music.note.label} says how long the sound lasts. The {music.pitch.label} inside says how high it is.\nThe number after the pitch is its octave. A bigger number sounds higher."
+    },
+    "tune": {
+      "title": "A tune",
+      "text": "Put notes one under the other. They play from top to bottom."
+    },
+    "length": {
+      "title": "Long, short and quiet",
+      "text": "A 1/4 note is a quarter note. 1/2 lasts twice as long, and 1/8 half as long.\nWith a {music.rest.label} inside, a note is quiet for its whole length."
+    },
+    "chord": {
+      "title": "A chord",
+      "text": "Pitches inside the same note play together. Three or more make a chord."
+    },
+    "speed": {
+      "title": "Fast or slow",
+      "text": "{music.set-tempo.label} says how many beats play in one minute. A bigger number is faster. Put it above the notes."
+    },
+    "instrument": {
+      "title": "Choose an instrument",
+      "text": "The notes inside {music.set-instrument.label} play with that instrument. Press its name to choose another."
+    }
+  },
+  "drums": {
+    "title": "Drums",
+    "about": "Play a drum, make a beat and add it to a tune.",
+    "one": {
+      "title": "One drum",
+      "text": "Put a {drums.play-drum.label} inside a {music.note.label}. The note says how long to wait before the next one. Press the drum's name to choose another."
+    },
+    "pattern": {
+      "title": "A beat",
+      "text": "{logic.forever.label} plays the drums in its mouth again and again, until you press {window.stop}."
+    },
+    "together": {
+      "title": "Drums with a tune",
+      "text": "Give the drums a {logic.start.label} of their own. The tune and the drums then play at the same time."
+    }
+  },
+  "drawing": {
+    "title": "Drawing",
+    "about": "Move the turtle, and choose its colours and lines.",
+    "move": {
+      "title": "Move and turn",
+      "text": "{turtle.forward.label} moves the turtle and draws a line. {turtle.right.label} turns it. 90 degrees is a square corner."
+    },
+    "pen": {
+      "title": "Colour and thickness",
+      "text": "{turtle.set-color.label} and {turtle.set-pen-size.label} change the lines that come after them. Lines already drawn stay as they are."
+    },
+    "lift": {
+      "title": "Move without a line",
+      "text": "After {turtle.pen-up.label} the turtle moves but does not draw. {turtle.pen-down.label} makes it draw again."
+    },
+    "place": {
+      "title": "Go to a place",
+      "text": "{turtle.set-xy.label} sends the turtle to a place on the stage. The middle is x 0, y 0. A bigger x is more to the right, and a bigger y is higher up."
+    },
+    "fill": {
+      "title": "Fill a shape",
+      "text": "{turtle.fill.label} paints the inside of the shape you draw in its mouth."
+    },
+    "stage": {
+      "title": "The stage",
+      "text": "The stage has buttons of its own. {stage.buttons.grid} shows lines that help you find a place. {stage.buttons.clear} takes the drawing away, and your blocks stay."
+    }
+  },
+  "actions": {
+    "title": "Actions and boxes",
+    "about": "Name some blocks, and keep a number for later.",
+    "make": {
+      "title": "Make an action",
+      "text": "An {logic.action.label} gives a name to the blocks inside it. This one is called square, because it draws a square. It waits until you use it."
+    },
+    "use": {
+      "title": "Use an action",
+      "text": "{logic.do.label} runs the action with the same name. Use it as often as you like. If you change the action, it changes everywhere. Add the action above first."
+    },
+    "box": {
+      "title": "Keep a number in a box",
+      "text": "A box holds a number under a name. {logic.set.label} puts a number in, {logic.get.label} gives it back, and {logic.change-by.label} adds to it.\nHere each side is a little longer than the last, so the turtle draws a spiral."
+    }
+  },
+  "tools": {
+    "title": "Tools",
+    "about": "Windows that help you make music and see what happens.",
+    "open": {
+      "title": "Open a tool",
+      "text": "Press {window.rail.tools} at the side of the window, then a tool's name. On a phone, {window.phone.tools} is in the bar at the bottom.\nNo tools there? Press {window.toolsList.turnOn}."
+    },
+    "make": {
+      "title": "Make music",
+      "text": "In the {phrase-maker.title} you mark squares in a grid to write a tune. In the {music-keyboard.title} you play piano keys. In the {rhythm-maker.title} you split a drum's line into a rhythm.\nWhen you like what you hear, the tool turns it into blocks."
+    },
+    "see": {
+      "title": "See what happens",
+      "text": "The {live-score.title} shows your notes as sheet music. {status.title} shows numbers that change while the program runs. {statistics.title} counts your blocks and your notes."
+    },
+    "lessons": {
+      "title": "Learn step by step",
+      "text": "{lessons.title} are short tasks with badges to collect."
+    }
+  },
+  "saving": {
+    "title": "Saving and sharing",
+    "about": "Keep your project, and show it to others.",
+    "itself": {
+      "title": "It saves by itself",
+      "text": "Your project is kept in this browser as you work. Find it again on {window.start.home}, under {window.start.myProjects}.\nIf someone clears this browser's data, those projects are gone. So keep a file of the ones you love."
+    },
+    "file": {
+      "title": "Keep a file",
+      "text": "Press your project's name at the top of the window.\nPick {window.projectMenu.save}. Your browser saves a file.\nOn another computer, press the project's name, pick {window.projectMenu.open} and choose the file."
+    },
+    "back": {
+      "title": "Go back to an older one",
+      "text": "{save-points.open} in the same menu keeps copies with a name, so you can go back to one. If you don't see it, turn on {save-points.title} in {window.openSettings}, under {window.settings.sections.plugins}."
+    },
+    "share": {
+      "title": "Share it",
+      "text": "Press the project's name, then {window.projectMenu.export}. There you can make a picture, a sound or sheet music. To save a sound with the microphone, the mouse or keys in it, press {export-wav.live.label} instead.\n{export-html.label} makes one page that plays your project in any browser. What is in the list depends on the plugins that are on."
+    },
+    "offline": {
+      "title": "No internet?",
+      "text": "Once you have opened the app with the internet on, it also opens without it. Only what needs a server, like {planet.title}, has to wait."
+    }
+  },
+  "phone": {
+    "title": "On a phone",
+    "about": "Find your way with a finger.",
+    "views": {
+      "title": "The bar at the bottom",
+      "text": "A phone shows one part at a time. Tap {window.phone.blocks}, {window.phone.stage} or {window.phone.tools} to change it. {window.phone.palettes} opens the blocks you can add."
+    },
+    "add": {
+      "title": "Add and move blocks",
+      "text": "Tap a block in a palette to add it. To drag it out, press and hold it for a moment first.\nIn the workspace, drag a block with your finger. Press and hold it to open its menu."
+    },
+    "look": {
+      "title": "Look around",
+      "text": "Drag an empty place to move the view. Use two fingers to make the blocks look bigger or smaller."
+    },
+    "bigger": {
+      "title": "Bigger blocks and words",
+      "text": "Open {window.openSettings}, then {window.settings.sections.look}. Change {window.settings.blockSize.label} or {window.settings.textSize.label}."
+    }
+  },
+  "keyboard": {
+    "title": "Keyboard and screen reader",
+    "about": "Do everything without a mouse.",
+    "around": {
+      "title": "Go around the window",
+      "text": "{window.shortcuts.rows.spaces.keys} go to the next or the previous part of the window. The Tab key moves inside a part.\nIn the blocks, the up and down arrows go from block to block. The right arrow goes inside a block, and the left arrow goes back out."
+    },
+    "add": {
+      "title": "Add a block",
+      "text": "In the blocks, press {window.shortcuts.rows.search.keys} to go to the search box.\nType the block's name.\nPress Enter to add the first block found."
+    },
+    "move": {
+      "title": "Move a block",
+      "text": "Go to the block and press Enter to pick it up.\nPress the arrow keys to choose a place.\nPress Enter to drop it, or Escape to put it back."
+    },
+    "change": {
+      "title": "Change a value",
+      "text": "Go to a slot with the arrow keys and press Enter. A small window opens, where you pick or type the value."
+    },
+    "play": {
+      "title": "Play and stop",
+      "text": "{window.shortcuts.rows.play.keys} plays. Escape closes what is open, or stops."
+    },
+    "reader": {
+      "title": "With a screen reader",
+      "text": "Each block says its name, its values and its place in the stack. The app also says what changed, like a block that moved or a block with a problem."
+    },
+    "all": {
+      "title": "Every key",
+      "text": "Press {window.help.open} and then {window.help.shortcuts} to see them all."
+    }
+  },
+  "problems": {
+    "title": "Fixing problems",
+    "about": "What to try when something goes wrong.",
+    "nothing": {
+      "title": "Nothing happens",
+      "text": "Look at the top of your stack. {window.play} only runs stacks with a {logic.start.label} block on top."
+    },
+    "quiet": {
+      "title": "There is no sound",
+      "text": "Check that the sound of your device is on. If you see “{sound.hints.tapToTurnOn}” at the bottom of the window, tap it. On a phone it is under {window.phone.tools}.\nThen look inside your notes. A {music.note.label} with no {music.pitch.label} and no drum in it is quiet."
+    },
+    "red": {
+      "title": "A block turned red",
+      "text": "That block could not do its job. The words beside it say why. Often a slot is empty: press it and pick a value. Then press {window.play} again."
+    },
+    "grey": {
+      "title": "A block is grey",
+      "text": "The plugin of that block is off. Open {window.openSettings}, then {window.settings.sections.plugins}, and turn it on."
+    },
+    "lost": {
+      "title": "My blocks are gone",
+      "text": "Press {editor.showAll} in the corner of the workspace. If they are still not there, look in the {editor.trash}, or press {window.undo}."
+    },
+    "missing": {
+      "title": "I can't find a block",
+      "text": "Some blocks don't show at first. Open {window.openSettings}, then {window.settings.sections.plugins}, and choose something else under {window.settings.whatYouMake.label}."
+    },
+    "slow": {
+      "title": "Find where it goes wrong",
+      "text": "{window.step} runs one block at a time. {window.slow} runs the program slowly. Watch which block lights up."
+    }
+  }
+}

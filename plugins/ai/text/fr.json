@@ -89,7 +89,10 @@
       "2": "Qu'as-tu essayé en premier ?"
     },
     "closing": "Merci d'avoir parlé de ton travail.",
-    "closingNext": "Merci d'avoir parlé de ton travail. La prochaine fois, tu veux : {nextStep}"
+    "closingNext": "Merci d'avoir parlé de ton travail. La prochaine fois, tu veux : {nextStep}",
+    "kept": "Résumé de ta dernière discussion",
+    "keptNote": "Gardé dans ce projet : toute personne à qui tu donnes le projet peut le lire.",
+    "removeKept": "Retirer le résumé"
   },
   "status": {
     "checking": "Vérification du serveur…",
@@ -135,5 +138,9 @@
     "add": "Ajouter comme nouvelle pile",
     "cancel": "Annuler",
     "done": "Dans ton projet. Annuler le retire."
+  },
+  "edits": {
+    "keepSummary": "garder le résumé",
+    "removeSummary": "retirer le résumé"
   }
 }

@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, Project } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, Project } from '@rbs/plugin-api';
 import type { ImportedSong } from '../../import-song/services';
 import type { FeatureCheck } from '../../server-check/services';
 import type { PreviewStep } from '../../sound/services';
@@ -19,17 +19,33 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-/** What Ask did: the songs it added, the programs it put, its Play presses, the blocks it showed and the tunes it played. */
+/** What Ask did: the songs it added, the programs it put, its Play presses, the blocks it showed, the tunes it played and its edit steps. */
 export type ToolRecord = {
   addedSongs: ImportedSong[];
   code: CodeRecord;
   plays: number;
   shownBlocks: string[];
   previews: PreviewStep[][];
+  edits: string[];
 };
 
 /** What Ask is shown with: the server check's answer, and the tool block it was opened from. */
 export type AskOptions = { check?: FeatureCheck; openedFrom?: string };
+
+// A program that knows only the edit step Ask's own code makes: changing plugin data.
+function keepProject(project: Project, edits: string[], tellChanged: () => void) {
+  let current = project;
+  const apply = (step: EditStep) => {
+    edits.push(step.label);
+    for (const change of step.changes) {
+      if (change.kind !== 'setPluginData') continue;
+      const { after } = change;
+      current = { ...current, pluginData: after === undefined ? {} : { [change.plugin]: after } };
+    }
+    tellChanged();
+  };
+  return { read: () => current, apply };
+}
 
 /** Shows Ask over this project, as if opened from `openedFrom`, with the server check giving `check`. */
 export async function showAsk(project: Project, options: AskOptions = {}): Promise<ToolRecord> {
@@ -39,10 +55,14 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
     plays: 0,
     shownBlocks: [],
     previews: [],
+    edits: [],
   };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.program = { ...base.program, read: () => project };
+  const kept = keepProject(project, record.edits, () => {
+    kernel.messages.send('program.changed', {});
+  });
+  base.program = { ...base.program, ...kept };
   base.tools.showBlock = (block) => record.shownBlocks.push(block);
   base.tools.play = () => {
     record.plays += 1;

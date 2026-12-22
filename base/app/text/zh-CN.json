@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "帮助",
+      "guide": "指南",
       "blockHelp": "积木帮助",
       "shortcuts": "键盘快捷键",
       "about": "关于"
+    },
+    "guide": {
+      "title": "指南",
+      "close": "关闭指南",
+      "search": "在指南中查找",
+      "noMatches": "没有符合的页面。",
+      "allPages": "所有页面",
+      "previous": "上一页",
+      "next": "下一页",
+      "blocksHidden": "其中一些积木现在不在你的积木盒里。想用它们，请在这里选别的：{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "积木帮助",
@@ -514,7 +525,9 @@
     "export": {
       "working": "正在制作 {name}…",
       "done": "{name} 做好了。",
-      "failed": "{name} 没能做出来。"
+      "failed": "{name} 没能做出来。",
+      "cancel": "取消",
+      "cancelled": "已取消{name}。"
     },
     "toolsList": {
       "search": "查找工具",

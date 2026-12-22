@@ -19,7 +19,7 @@ export type ProjectActionsProps = {
   // A merged project's blocks go beside the open project's; the editor knows how big those are.
   mergeSpot: () => Position;
   // A file that can't be opened or saved says so here.
-  notifications: Pick<NotificationStore, 'notify'>;
+  notifications: Pick<NotificationStore, 'notify' | 'dismiss' | 'showProgress'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };

@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "సహాయం",
+      "guide": "మార్గదర్శి",
       "blockHelp": "బ్లాక్ సహాయం",
       "shortcuts": "కీబోర్డ్ శార్ట్‌కట్లు",
       "about": "గురించి"
+    },
+    "guide": {
+      "title": "మార్గదర్శి",
+      "close": "మార్గదర్శిని మూసివేయి",
+      "search": "మార్గదర్శిలో వెతుకు",
+      "noMatches": "నీ వెతుకులాటకు సరిపోయే పేజీ లేదు.",
+      "allPages": "అన్ని పేజీలు",
+      "previous": "మునుపటిది",
+      "next": "తర్వాతిది",
+      "blocksHidden": "వీటిలో కొన్ని బ్లాక్‌లు ఇప్పుడు నీ పాలెట్లలో లేవు. వాటి కోసం ఇక్కడ వేరేది ఎంచుకో: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "బ్లాక్ సహాయం",
@@ -514,7 +525,8 @@
     "export": {
       "working": "{name} తయారు చేస్తున్నాం…",
       "done": "{name} సిద్ధంగా ఉంది.",
-      "failed": "{name} తయారు చేయలేకపోయాం."
+      "failed": "{name} తయారు చేయలేకపోయాం.",
+      "cancel": "రద్దు చేయి"
     },
     "toolsList": {
       "search": "ఉపకరణాన్ని వెతకండి",

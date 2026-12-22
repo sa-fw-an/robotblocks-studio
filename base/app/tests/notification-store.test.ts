@@ -59,3 +59,14 @@ test('dismiss takes one notification away by its id', () => {
 
   expect(wordsOf(store)).toEqual(['second']);
 });
+
+test('a notification with a bar moves in place and never leaves to make room', () => {
+  const { store, heard } = makeStore();
+  const working = store.notify({ kind: 'info', words: 'Making the file', progress: 0 });
+
+  store.showProgress(working, 0.5);
+  for (const words of ['one', 'two', 'three', 'four']) store.notify({ kind: 'info', words });
+
+  expect(store.read()[0]).toMatchObject({ words: 'Making the file', progress: 0.5 });
+  expect(heard[0]).toBe('polite: Making the file');
+});

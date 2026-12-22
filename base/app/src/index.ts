@@ -60,6 +60,7 @@ export { findMergeSpot } from './editor/merge-spot';
 export { makeKeyboardParts } from './editor/keyboard-parts';
 export type { BlockEditor, EditorState } from './editor/block-editor';
 export { BlockHelpList } from './editor/block-help-list';
+export { Guide } from './editor/guide';
 export { HiddenProblemNotice } from './editor/hidden-problem';
 export { findAddStartBlock } from './editor/add-start-block';
 export { showBlock } from './editor/show-block';

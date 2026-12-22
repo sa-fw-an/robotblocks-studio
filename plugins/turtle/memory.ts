@@ -75,11 +75,13 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     noteSteps: [],
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
-  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these.
+  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these; the Oscilloscope reads `penColor`.
   // A turtle not made yet is at home: the centre, facing up.
   statusFields: (thread, shared) => {
     const turtle = shared.turtles[thread.turtle];
-    return { x: turtle?.x ?? 0, y: turtle?.y ?? 0, heading: turtle?.heading ?? 0 };
+    const place = { x: turtle?.x ?? 0, y: turtle?.y ?? 0, heading: turtle?.heading ?? 0 };
+    if (turtle === undefined) return place;
+    return { ...place, penColor: { hue: turtle.hue, shade: turtle.shade, grey: turtle.grey } };
   },
 };
 

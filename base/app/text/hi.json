@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "मदद",
+      "guide": "मार्गदर्शिका",
       "blockHelp": "ब्लॉक मदद",
       "shortcuts": "कीबोर्ड शॉर्टकट्स",
       "about": "जानकारी"
+    },
+    "guide": {
+      "title": "मार्गदर्शिका",
+      "close": "मार्गदर्शिका बंद करो",
+      "search": "मार्गदर्शिका में खोजो",
+      "noMatches": "तुम्हारी खोज से कोई पन्ना नहीं मिला।",
+      "allPages": "सभी पन्ने",
+      "previous": "पिछला",
+      "next": "अगला",
+      "blocksHidden": "इनमें से कुछ ब्लॉक अभी तुम्हारे पैलेट में नहीं हैं। उन्हें पाने के लिए यहाँ कुछ और चुनो: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}।"
     },
     "blockHelp": {
       "title": "ब्लॉक मदद",
@@ -514,7 +525,9 @@
     "export": {
       "working": "{name} बन रहा है…",
       "done": "{name} तैयार है।",
-      "failed": "{name} बन नहीं सका।"
+      "failed": "{name} बन नहीं सका।",
+      "cancel": "रद्द करें",
+      "cancelled": "{name} रद्द किया गया।"
     },
     "toolsList": {
       "search": "टूल ढूंढें",

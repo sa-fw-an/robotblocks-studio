@@ -34,8 +34,7 @@ The three blocks keep their released names; `ask-modes.ts` reads which one opene
 Every mode shares one chat look (`tools/chat-window.tsx`):
 
 - The **log** (`tools/chat-log.tsx`): a list with `role="log"`, so a screen reader hears each new
-  message. The learner's are soft cards in the accent tint at the end of the line, the AI's at the
-  start. The chat scrolls to the newest message.
+  message. The learner's are at the end of the line, the AI's at the start. It scrolls to the newest.
 - **While the AI works** (`tools/thinking-card.tsx`), a card at the end says "Thinking…", then more
   after 10 seconds, 45 seconds and 2 minutes: only how long it takes, which is all the app knows.
 - **Stop** takes the place of Send while the AI works, and stops the server's model too.
@@ -52,9 +51,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
   word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
 - One **status line** (`role="status"`) says why Ask is off, or what Ask did. Under the
   box, a short line says that anything Ask puts in is one step that undo takes back.
-- **Nothing is kept** (`tools/use-chat.ts`): the chats live only while Ask is open. The server keeps
-  nothing either: the app sends the newest turns each time, at most a set count and number of
-  characters (`chat-history.ts`), oldest dropped first.
+- **No chat is kept** (`tools/use-chat.ts`), only Reflection's summary. The server keeps nothing: the
+  app sends the newest turns each time, up to a set size (`chat-history.ts`).
 
 ## Asking
 
@@ -130,6 +128,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **Mentor** picks who talks: the guide (the whole project), music or code. It goes with each message.
 - **Sum up now**, after at least one answer, asks for a short note of the talk, shown under a
   **Summary** title. The mentor's last question, not answered yet, is left out of what is sent.
+- **The summary is kept** in the project's plugin data (`kept-summary.ts`) by one edit step. It
+  shows before the next talk, says that whoever gets the project can read it, and can be removed.
 
 ## Needs
 

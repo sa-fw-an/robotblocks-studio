@@ -75,6 +75,8 @@ export type AppWindowProps = {
   // Every block the palettes show, with its help, for Help ▸ Block help.
   // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
   blockHelp: (showBlocks: () => void) => ReactNode;
+  // The pages of Help ▸ Guide, given the same way. Undefined while no plugin adds a page.
+  guide: ((showBlocks: () => void) => ReactNode) | undefined;
   // True while blocks are being dragged: on a phone the palette drawer then slides away.
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds.

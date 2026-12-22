@@ -89,7 +89,10 @@
       "2": "你最先试了什么？"
     },
     "closing": "谢谢你聊了聊你的作品。",
-    "closingNext": "谢谢你聊了聊你的作品。下次你想：{nextStep}"
+    "closingNext": "谢谢你聊了聊你的作品。下次你想：{nextStep}",
+    "kept": "你上次谈话的总结",
+    "keptNote": "总结保存在这个项目里,拿到项目的人都能看到。",
+    "removeKept": "移除总结"
   },
   "status": {
     "checking": "正在检查服务器…",
@@ -135,5 +138,9 @@
     "add": "添加为新的积木组",
     "cancel": "取消",
     "done": "已放进你的项目。撤销就能还原。"
+  },
+  "edits": {
+    "keepSummary": "保存总结",
+    "removeSummary": "移除总结"
   }
 }

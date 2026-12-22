@@ -8,5 +8,6 @@ export default {
   description: 'statistics.description',
   icon: 'rising',
   needs: ['tools'],
+  optionalNeeds: ['music'],
   group: 'tools',
 } satisfies PluginInfo;

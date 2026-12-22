@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "Kömək",
+      "guide": "Bələdçi",
       "blockHelp": "Blok haqqında kömək",
       "shortcuts": "Klaviatura qısayolları",
       "about": "Haqqında"
+    },
+    "guide": {
+      "title": "Bələdçi",
+      "close": "Bələdçini bağla",
+      "search": "Bələdçidə axtar",
+      "noMatches": "Axtarışına uyğun səhifə yoxdur.",
+      "allPages": "Bütün səhifələr",
+      "previous": "Əvvəlki",
+      "next": "Növbəti",
+      "blocksHidden": "Bu blokların bəziləri indi palitralarında yoxdur. Onları almaq üçün burada başqa bir şey seç: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blok haqqında kömək",
@@ -514,7 +525,9 @@
     "export": {
       "working": "{name} hazırlanır…",
       "done": "{name} hazırdır.",
-      "failed": "{name} hazırlana bilmədi."
+      "failed": "{name} hazırlana bilmədi.",
+      "cancel": "Ləğv et",
+      "cancelled": "{name} ləğv edildi."
     },
     "toolsList": {
       "search": "Alət tap",

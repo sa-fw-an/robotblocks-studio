@@ -1,0 +1,14 @@
+{
+  "name": "@rbs/plugin-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*"
+  },
+  "devDependencies": {
+    "@rbs/kernel": "workspace:*"
+  }
+}

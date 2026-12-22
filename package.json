@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --project=chromium app-opens editing drawing storage offline",
     "test:changed": "vitest run --changed main",
     "test:e2e:changed": "playwright test --only-changed=main",
     "format": "prettier --write .",

@@ -3,6 +3,7 @@ import type { BlockMenuItemDefinition } from './block-menu-items';
 import type { BlockDefinition } from './blocks';
 import type { ColorDefaults } from './colors';
 import type { ExporterDefinition } from './exporters';
+import type { HelpPageDefinition } from './help-pages';
 import type { Incoming, IncomingChanges } from './incoming';
 import type { PluginMemory } from './memory';
 import type { ProjectMenuItemDefinition } from './project-menu-items';
@@ -51,6 +52,8 @@ export type PluginContents = {
   settings?: SettingDefinition[];
   // Items in the project menu, after Examples….
   projectMenuItems?: ProjectMenuItemDefinition[];
+  // Pages in Help › Guide, in the order they are read.
+  helpPages?: HelpPageDefinition[];
   blockMenuItems?: BlockMenuItemDefinition[];
   // Alt shortcuts, like Alt+E. A key the base uses, or one another plugin gave first, does nothing.
   shortcuts?: ShortcutDefinition[];

@@ -28,6 +28,8 @@ type ChatWindowProps<Message extends ShownMessage> = {
   actions?: ToolAction[];
   // A row of the mode's own controls over the chat, like the mentor to talk with.
   tools?: ReactNode;
+  // What shows in the chat before its first message, like the summary of the last talk.
+  beforeChat?: ReactNode;
   // Words to say in the status line, like what putting a program in the project did.
   said?: string;
   isInputOff?: boolean;
@@ -166,6 +168,7 @@ export function ChatWindow<Message extends ShownMessage>(
     <div className="ai-chat">
       {props.tools}
       <div ref={scroll} className="ai-chat-scroll" tabIndex={-1}>
+        {chat.isBlank && props.beforeChat}
         <ChatMessages
           {...props}
           // A pressed starter or Try again goes away, so the focus moves to the chat, not off the page.

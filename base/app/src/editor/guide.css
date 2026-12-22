@@ -1,0 +1,137 @@
+/* The Guide: a list of pages, then one page to read. Colours come only from the theme's CSS variables. */
+.rbs-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row is a wide quiet button. Named this strongly so the dialog's own button look (dialogs.css) does not win. */
+.rbs-dialog .rbs-guide-list button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-block-end: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);
+  border-radius: 0;
+  background: transparent;
+  font-weight: inherit;
+  text-align: start;
+}
+
+.rbs-guide-list li:last-child button {
+  border-block-end: 0;
+}
+
+.rbs-guide-list span,
+.rbs-guide-about,
+.rbs-guide-turn-kind,
+.rbs-guide-hidden-stack p {
+  color: var(--ui-muted);
+}
+
+.rbs-guide-list span,
+.rbs-guide-hidden-stack p,
+.rbs-guide-turn-kind {
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-guide-page {
+  line-height: 1.6;
+}
+
+.rbs-dialog .rbs-guide-page .rbs-guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  /* Its arrow lines up with the page's words. */
+  margin-block: 0 0.5rem;
+  margin-inline: -0.5rem 0;
+  padding: 0 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-muted);
+}
+
+.rbs-guide-back .rbs-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The arrow points back the way the page reads. */
+[dir='rtl'] .rbs-guide-back .rbs-icon {
+  transform: scaleX(-1);
+}
+
+.rbs-guide-page h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+/* The title takes the focus only so a screen reader starts there; nobody can press it. */
+.rbs-guide-page h3:focus {
+  outline: none;
+}
+
+.rbs-guide-about {
+  margin: 0.25rem 0 0;
+}
+
+.rbs-guide-page h4 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-guide-page section p,
+.rbs-guide-page ol {
+  max-width: 65ch;
+  margin: 0 0 0.5rem;
+}
+
+.rbs-guide-page ol {
+  padding-inline-start: 1.5rem;
+}
+
+.rbs-guide-page li {
+  margin-block-end: 0.25rem;
+}
+
+.rbs-guide-hidden-stack {
+  margin-block: 0.5rem;
+}
+
+.rbs-guide-hidden-stack .rbs-palette-frame {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Right to left the stack is mirrored, as the palette row is; the words on the blocks are flipped back (editor.css). */
+[dir='rtl'] .rbs-guide-hidden-stack .rbs-palette-frame {
+  transform: scaleX(-1);
+}
+
+.rbs-guide-turns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-block-start: 2rem;
+}
+
+.rbs-dialog .rbs-guide-turns button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.rbs-dialog .rbs-guide-turns .rbs-guide-next {
+  grid-column: 2;
+  text-align: end;
+}

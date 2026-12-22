@@ -76,6 +76,7 @@
     "flow": "Igba",
     "action": "Edinam",
     "graphics": "Eserese",
+    "guide": "Ntuziaka",
     "takeTour": "Gaa njem nleta",
     "blockHelp": "Enyemaka ngọngọ",
     "shortcuts": "Ụzọ mkpirisi ahụigodo",
@@ -214,7 +215,7 @@
     },
     "help": {
       "title": "Enyemaka",
-      "text": "Bọtịnụ Enyemaka na-emeghe Enyemaka ngọngọ, nke na-akọwa ihe ngọngọ ọ bụla na-eme, Ụzọ mkpirisi ahụigodo, nwere igodo niile, na Banyere. Pịa ? na ngọngọ ka ịgụ enyemaka ya."
+      "text": "Bọtịnụ Enyemaka na-emeghe Enyemaka ngọngọ, nke na-akọwa ihe ngọngọ ọ bụla na-eme, Ụzọ mkpirisi ahụigodo, nwere igodo niile, na Banyere. Pịa ? na ngọngọ ka ịgụ enyemaka ya. Ntuziaka nwere ibe dị mkpirikpi ị ga-agụ, na blọk ị ga-anwale."
     },
     "keys": {
       "title": "Ahụigodo",
