@@ -1,22 +1,15 @@
 import { AMSynth, DuoSynth, FMSynth, Filter, Synth } from 'tone';
 import type { InputNode } from 'tone';
 import type { SynthDesign } from './services';
-import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
 import { FULL_AMOUNT } from './tone-effects';
 import { startPitchedVoice } from './tone-synths';
 import type { PitchedSynth } from './tone-synths';
 import type { ToneVoice } from './tone-voice';
 
-// Voices are counted as silent RELEASE_SECONDS after they end, so no release may be longer.
-function envelopeOf(design: SynthDesign): SynthDesign['envelope'] {
-  return { ...design.envelope, release: Math.min(design.envelope.release, RELEASE_SECONDS) };
-}
-
 // A timbre makes a Tone Synth, AMSynth, FMSynth or DuoSynth.
 function makeSynth(design: SynthDesign): PitchedSynth {
-  const envelope = envelopeOf(design);
-  const { synth } = design;
+  const { synth, envelope } = design;
   switch (synth.kind) {
     case 'oscillator':
       return new Synth({
@@ -26,7 +19,11 @@ function makeSynth(design: SynthDesign): PitchedSynth {
     case 'am':
       return new AMSynth({ envelope, harmonicity: synth.harmonicity });
     case 'fm':
-      return new FMSynth({ envelope, modulationIndex: synth.modulationIndex });
+      return new FMSynth({
+        envelope,
+        modulationIndex: synth.modulationIndex,
+        harmonicity: synth.harmonicity,
+      });
     case 'duo':
       return new DuoSynth({
         vibratoRate: synth.vibrato.rateHz,
@@ -37,22 +34,12 @@ function makeSynth(design: SynthDesign): PitchedSynth {
   }
 }
 
-// Partials replace the wave's own harmonics, on every oscillator that sounds the note.
-function setPartials(synth: PitchedSynth, partials: number[]): void {
-  if (partials.length === 0) return;
-  if (synth instanceof DuoSynth) {
-    synth.voice0.oscillator.partials = partials;
-    synth.voice1.oscillator.partials = partials;
-    return;
-  }
-  synth.oscillator.partials = partials;
-}
-
-// The timbre's own effects come first and the note's own vibrato wins.
+// The timbre's own effects come first. The note's own vibrato and partials win.
 function withDesignEffects(design: SynthDesign, request: VoiceRequest): VoiceRequest {
   return {
     ...request,
     vibrato: request.vibrato ?? design.vibrato,
+    partials: request.partials ?? design.partials,
     effects: [...design.effects, ...(request.effects ?? [])],
   };
 }
@@ -64,7 +51,6 @@ export function startDesignedVoice(
   output: InputNode,
 ): ToneVoice {
   const synth = makeSynth(design);
-  setPartials(synth, design.partials);
   const filters = design.filters.map(
     (filter) => new Filter(filter.hz, filter.kind, filter.rolloff),
   );

@@ -23,6 +23,7 @@ async function runRound(stage: FakeStage) {
       api.services.provide('stage', stage);
       api.services.provide('stage.sprites', makeFakeSprites(stage));
       api.services.provide('stage.pointer', OFF_STAGE_POINTER);
+      api.services.provide('stage.viewMenu', { offerSwitch: () => undefined });
     },
   });
   return runMusicProject('frere-jacques-round.json', [fakeStage, ...turtle]);

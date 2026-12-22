@@ -10,7 +10,7 @@ function findFamous(name: string) {
 }
 
 function emptyProgression(mode: Progression['key']['mode'], barCount: number): Progression {
-  return { key: { tonic: 'C', mode }, beatsPerBar: 4, beats: emptyBeats(barCount, 4) };
+  return { key: { tonic: 'C', mode }, beatsPerBar: 4, beats: emptyBeats(barCount, 4), cutOff: [] };
 }
 
 test('the pop progression fills the first beats with I, V, vi and IV, and empties the rest', () => {
@@ -25,8 +25,9 @@ test('in a minor key each chord takes its step: ii–V–I becomes ii°–V–i'
   expect(filled.beats.slice(0, 3)).toEqual(['ii°', 'V', 'i']);
 });
 
-test('chords past the last beat are left out', () => {
+test('chords past the last beat are kept as cut off', () => {
   const filled = fillWith(emptyProgression('major', 1), findFamous('canon'));
 
   expect(filled.beats).toEqual(['I', 'V', 'vi', 'iii']);
+  expect(filled.cutOff).toEqual(['IV', 'I', 'IV', 'V']);
 });

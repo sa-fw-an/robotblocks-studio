@@ -26,14 +26,23 @@ export type FileOpener = {
 /** A save file read without opening it: the checked project, or why it can't be read, like 'damaged' or 'newerFormat'. */
 export type ReadFileResult = { project: Project } | { problem: string };
 
+/** Runs just before Replace puts another project into the open one, so a plugin can keep a copy of the open one first.
+    `title` is the title of the project about to come in. The app waits for it before replacing. */
+export type ReplaceKeeper = (opening: { title: string }) => Promise<void>;
+
 /** Opening other kinds of files through the app's one Open a file…, and the open project's own save file. */
 export type FilesApi = {
   /** Adds a file opener. Gives back a function that removes it; it is removed anyway when the plugin stops. */
   addOpener(opener: FileOpener): () => void;
+  /** Adds a keeper that runs before Replace overwrites the open project. Gives back a function that removes it;
+      it is removed anyway when the plugin stops. */
+  beforeReplace(keep: ReplaceKeeper): () => void;
   /** The open project's save file, with its added files: the same bytes Save writes. */
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes through the same upgrades and repairs as opening, without opening them. Their added files are kept in this browser, so the project's `assets` can go in with `addAsset` changes. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   /** Opens save file bytes the way Open a file… does: it asks "Replace or merge?" and shows what the open check found. `title` names the file in that question. Gives back true once it replaced or merged; false after Cancel, or when the file couldn't open (the app says why). */
   openProject(file: { bytes: Uint8Array; title: string }): Promise<boolean>;
+  /** Draws a project's blocks as the editor shows them, as SVG text in the theme's colours now. The project need not be the open one, like one from `readFile`. Show it as an image, never as HTML in the page. */
+  blocksPicture(project: Project): string;
 };

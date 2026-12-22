@@ -1,14 +1,17 @@
 // @vitest-environment happy-dom
 import { expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile, writeSaveFile } from '@rbs/program';
-import type { ChooseForSameProject } from '../src/storage/index';
 import { hashBytes } from '../src/storage/asset-blobs';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
 
-const keepBoth: ChooseForSameProject = () => Promise.resolve('keepBoth');
-const replace: ChooseForSameProject = () => Promise.resolve('replace');
+function makeExample(title: string): string {
+  const now = '2020-01-01T00:00:00Z';
+  return JSON.stringify(makeEmptyProject({ id: 'p_example', title, now, appVersion: '0.1.0' }));
+}
+
+const NO_ASSET_FILE = () => Promise.resolve(undefined);
 
 test('the first start makes a new project and lists it in My Projects', async () => {
   const { storage, program } = await startStorage();
@@ -163,66 +166,85 @@ test('New on a blank project that has a title makes a new one', async () => {
   expect(await storage.listProjects()).toHaveLength(2);
 });
 
-test('a saved file opened again asks first, and keep both adds a second entry', async () => {
+test('a file opens into the open project, so My Projects keeps one card for it', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
-  const firstId = program.read().id;
+  const openId = program.read().id;
+  const projectText = JSON.stringify({ ...program.read(), id: 'p_friend', title: 'Rain' });
+  const file = writeSaveFile({ projectText, assetFiles: new Map() });
   program.apply(addSwim('b1'));
-  const saved = await storage.saveToFile('Untitled');
 
-  await storage.openFromFile(saved.bytes, keepBoth);
+  await storage.openFromFile(file);
 
-  expect(await storage.listProjects()).toHaveLength(2);
-  expect(saved.fileName).toBe('Untitled.rbs');
-  expect(program.read().id).not.toBe(firstId);
+  const projects = await storage.listProjects();
+  expect(projects.map((project) => [project.id, project.title])).toEqual([[openId, 'Rain']]);
+  expect(program.read().blocks.b1).toBeUndefined();
 });
 
-test('replace opens the file over the stored project with the same id', async () => {
+test('an example opens as a copy in the open project: its id and creation date stay, its title comes', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
-  const saved = await storage.saveToFile('Untitled');
+  const { id, created } = program.read();
+  program.apply(addSwim('b1'));
 
-  await storage.openFromFile(saved.bytes, replace);
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
 
-  expect((await storage.listProjects()).map((project) => project.id)).toEqual([program.read().id]);
+  const projects = await storage.listProjects();
+  expect(projects.map((project) => [project.id, project.title])).toEqual([[id, 'Swim']]);
+  expect(program.read().created).toBe(created);
 });
 
-test('an example opens as a copy: a new project in My Projects, with a new id and its title', async () => {
-  const { storage, program } = await startStorage();
+test("the plugins' keepers run before Replace, while the old blocks are still open", async () => {
+  const { storage, program, kernel } = await startStorage();
   await storage.openLastProject();
   program.apply(addSwim('b1'));
-  const example = makeEmptyProject({
-    id: 'p_example',
-    title: 'Swim',
-    now: '2020-01-01T00:00:00Z',
-    appVersion: '0.1.0',
+  const kept: unknown[] = [];
+  kernel.apiFor('sea').files.beforeReplace(({ title }) => {
+    kept.push([title, Object.keys(program.read().blocks)]);
+    return Promise.resolve();
   });
 
-  await storage.openExample(JSON.stringify(example), () => Promise.resolve(undefined));
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
 
-  const titles = (await storage.listProjects()).map((project) => project.title);
-  expect(titles).toContain('Swim');
-  expect(titles).toHaveLength(2);
-  expect(program.read().id).not.toBe('p_example');
-  expect(program.read().created).not.toBe('2020-01-01T00:00:00Z');
+  expect(kept).toEqual([['Swim', ['b1']]]);
 });
 
-test('opening an example over a blank project leaves no empty project behind in My Projects', async () => {
+test('Replace tells the plugins, with or without blocks to replace, and a file that can not open does not', async () => {
+  const { storage, program, kernel } = await startStorage();
+  await storage.openLastProject();
+  const { id } = program.read();
+  const replaced: unknown[] = [];
+  kernel.messages.on('app.projectReplaced', (message) => replaced.push(message.data));
+
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+  program.apply(addSwim('b1'));
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+  await expect(storage.openFromFile(new Uint8Array([1, 2, 3]))).rejects.toThrow();
+  await storage.openProject(id);
+
+  expect(replaced).toEqual([{ id }, { id }]);
+});
+
+test('a project with no blocks has nothing to keep, so the keepers are not asked', async () => {
+  const { storage, kernel } = await startStorage();
+  await storage.openLastProject();
+  const keep = vi.fn(() => Promise.resolve());
+  kernel.apiFor('sea').files.beforeReplace(keep);
+
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+
+  expect(keep).not.toHaveBeenCalled();
+});
+
+test('opening an example over a blank project fills that project, so no empty one is left behind', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
   const blankId = program.read().id;
-  const example = makeEmptyProject({
-    id: 'p_example',
-    title: 'Swim',
-    now: '2020-01-01T00:00:00Z',
-    appVersion: '0.1.0',
-  });
 
-  await storage.openExample(JSON.stringify(example), () => Promise.resolve(undefined));
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
 
   const projects = await storage.listProjects();
-  expect(projects.map((project) => project.title)).toEqual(['Swim']);
-  expect(projects.map((project) => project.id)).not.toContain(blankId);
+  expect(projects.map((project) => [project.id, project.title])).toEqual([[blankId, 'Swim']]);
 });
 
 test('opening a stored project over a blank one deletes the blank one and tells the plugins', async () => {
@@ -248,7 +270,7 @@ test('a file from an older app, opened and saved again, says this app saved it',
   const projectText = JSON.stringify({ ...program.read(), id: 'p_old', app: '0.0.1' });
   const file = writeSaveFile({ projectText, assetFiles: new Map() });
 
-  await storage.openFromFile(file, replace);
+  await storage.openFromFile(file);
   const saved = await storage.saveToFile('Untitled');
 
   expect(JSON.parse(readSaveFile(saved.bytes).projectText)).toMatchObject({ app: '0.1.0' });
@@ -270,7 +292,7 @@ test('Save → reopen from a file keeps its sounds and pictures, byte for byte',
   const projectText = JSON.stringify({ ...program.read(), id: 'p_bell', assets: [asset] });
   const file = writeSaveFile({ projectText, assetFiles: new Map([['assets/a1.wav', bell]]) });
 
-  await storage.openFromFile(file, replace);
+  await storage.openFromFile(file);
   const saved = await storage.saveToFile('Untitled');
 
   expect(readSaveFile(saved.bytes).assetFiles.get('assets/a1.wav')).toEqual(bell);
@@ -329,7 +351,7 @@ test('Export all and Import backup round-trip every project, preset and setting'
   const backup = await first.storage.exportAll();
 
   const second = await startStorage(makeMemoryDatabase());
-  await second.storage.importBackup(backup, keepBoth);
+  await second.storage.importBackup(backup, () => Promise.resolve('keepBoth'));
 
   expect(await second.storage.listProjects()).toEqual(await first.storage.listProjects());
   expect(await second.storage.appStorage.readUserSettings()).toEqual({ 'app.theme': 'dark' });

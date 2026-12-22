@@ -1,28 +1,35 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { ThinkingCard } from '../tools/thinking-card';
 
-const WORDS = { now: 'Thinking…', stillWorking: 'Still working on it.' };
+beforeEach(() => {
+  vi.useFakeTimers();
+  render(<ThinkingCard find={(key) => key} />);
+});
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
 
-test('the card says the AI is thinking as soon as it shows', () => {
-  render(<ThinkingCard words={WORDS} />);
+function waitSeconds(seconds: number) {
+  act(() => {
+    vi.advanceTimersByTime(seconds * 1000);
+  });
+}
 
-  expect(screen.getByText('Thinking…')).toBeDefined();
+test('the card says the AI is thinking as soon as it shows', () => {
+  expect(screen.getByText('status.asking')).toBeDefined();
 });
 
-test('after 10 seconds the card says the AI is still working', () => {
-  vi.useFakeTimers();
-  render(<ThinkingCard words={WORDS} />);
+test('the card says more as the wait grows: after 10 seconds, 45 seconds and 2 minutes', () => {
+  waitSeconds(10);
+  expect(screen.getByText('status.stillWorking')).toBeDefined();
 
-  act(() => {
-    vi.advanceTimersByTime(10_000);
-  });
+  waitSeconds(35);
+  expect(screen.getByText('status.slow')).toBeDefined();
 
-  expect(screen.getByText('Still working on it.')).toBeDefined();
+  waitSeconds(75);
+  expect(screen.getByText('status.verySlow')).toBeDefined();
 });

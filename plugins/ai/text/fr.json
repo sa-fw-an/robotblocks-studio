@@ -3,6 +3,7 @@
   "description": "Pose des questions à une IA sur ton projet : un indice quand ton programme ne marche pas, un air créé à partir de quelques mots, ou une discussion sur ce que tu as créé. Il faut le serveur partagé avec sa partie IA installée.",
   "tools": {
     "ask": "Demander",
+    "askButton": "Demander à l'IA",
     "askLine": "Des réponses sur ce projet"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Donne-moi un indice",
       "explain": "Explique mon projet",
-      "fix": "Répare-le"
+      "fix": "Répare-le",
+      "firstTune": "Crée un petit air pour commencer",
+      "firstDrawing": "Dessine une forme colorée",
+      "ideas": "Que puis-je créer ici ?",
+      "beat": "Ajoute un rythme de batterie à mon air",
+      "drawing": "Rends mon dessin plus coloré",
+      "next": "Que pourrais-je ajouter ensuite ?"
     },
     "tune": {
-      "happy": "Crée un air joyeux"
+      "happy": "Crée un air joyeux",
+      "calm": "Crée un air lent et calme",
+      "parts": "Crée un air à deux voix"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "Qu'as-tu essayé en premier ?"
     },
     "closing": "Merci d'avoir parlé de ton travail.",
-    "closingNext": "Merci d'avoir parlé de ton travail. La prochaine fois, tu veux : {nextStep}"
+    "closingNext": "Merci d'avoir parlé de ton travail. La prochaine fois, tu veux : {nextStep}",
+    "kept": "Résumé de ta dernière discussion",
+    "keptNote": "Gardé dans ce projet : toute personne à qui tu donnes le projet peut le lire.",
+    "removeKept": "Retirer le résumé"
   },
   "status": {
     "checking": "Vérification du serveur…",
     "asking": "Je réfléchis…",
-    "stillWorking": "J'y travaille encore. Une longue réponse peut prendre quelques minutes."
+    "stillWorking": "J'y travaille encore. Une longue réponse peut prendre quelques minutes.",
+    "slow": "C'est plus long que d'habitude. Tu peux continuer d'attendre ou appuyer sur Arrêter.",
+    "verySlow": "Pas de réponse depuis plus de 2 minutes. Tu peux continuer d'attendre, ou arrêter et réessayer plus tard."
   },
   "problems": {
     "noAnswer": "Le serveur n'a pas répondu. Vérifie qu'il est lancé, puis réessaie.",
@@ -112,7 +126,11 @@
     "note": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
     "save": "Enregistrer la discussion",
     "showBlocks": "Afficher ces blocs dans l'espace de travail",
-    "learnMore": "En savoir plus"
+    "learnMore": "En savoir plus",
+    "stop": "Arrêter la réponse",
+    "stopped": "Tu as arrêté cette réponse.",
+    "tryAgain": "Réessayer",
+    "edit": "Modifier le message"
   },
   "put": {
     "where": "Où doit-il aller ?",
@@ -120,5 +138,9 @@
     "add": "Ajouter comme nouvelle pile",
     "cancel": "Annuler",
     "done": "Dans ton projet. Annuler le retire."
+  },
+  "edits": {
+    "keepSummary": "garder le résumé",
+    "removeSummary": "retirer le résumé"
   }
 }

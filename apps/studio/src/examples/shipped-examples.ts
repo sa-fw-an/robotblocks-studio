@@ -1,4 +1,4 @@
-import type { ExampleProject } from '@rbs/app';
+import type { ExampleGroup, ExampleProject } from '@rbs/app';
 import exampleList from '../../examples/examples.json' with { type: 'json' };
 
 // Each example file loads only when it is picked, so the examples add nothing to the app's start.
@@ -10,6 +10,13 @@ const exampleFiles = import.meta.glob<string>(
 const exampleAssetFiles = import.meta.glob<string>('../../examples/assets/*', {
   query: '?url',
   import: 'default',
+});
+
+// The card pictures `pnpm example-pictures` draws. Each is fetched only when its card scrolls into view.
+const examplePictures = import.meta.glob<string>('../../examples/pictures/*.webp', {
+  query: '?url',
+  import: 'default',
+  eager: true,
 });
 
 function loaderFor(file: string): () => Promise<string> {
@@ -26,9 +33,17 @@ async function readAssetFile(path: string): Promise<Uint8Array | undefined> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+function readGroup(name: string): ExampleGroup {
+  if (name === 'songs' || name === 'sounds' || name === 'drawing' || name === 'games') return name;
+  throw new Error(`There is no example group called ${name}`);
+}
+
 /** The example projects that ship with the app (where they come from: NOTICE.md). */
 export const SHIPPED_EXAMPLES: readonly ExampleProject[] = exampleList.map((example) => ({
   title: example.title,
+  group: readGroup(example.group),
+  isStarter: 'isStarter' in example,
+  picture: examplePictures[`../../examples/pictures/${example.file.replace('.json', '.webp')}`],
   hasMissingBlocks: example.unsupported.length > 0,
   read: loaderFor(example.file),
   readAssetFile,

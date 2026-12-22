@@ -20,6 +20,11 @@ const COLORS = {
   cloudShadeDay: new THREE.Color(AIR.cloudShadeDay),
 };
 const SUN_DISTANCE = 150;
+// A dusty evening glows orange; the washed morning air is clear and blue.
+const EVENING_AIR = { dust: 9, blue: 3.6 };
+// A little of the last and first light always stays on the horizon.
+const NIGHT_AMOUNT = 0.88;
+const MORNING_AIR = { dust: 1.5, blue: 1.1 };
 
 /** Where the sun is in the sky, and how far into the morning the film is (0 to 1). */
 export type SunPlace = { elevation: number; azimuth: number; morning: number };
@@ -41,7 +46,7 @@ function updateLights(
 ): void {
   const { sun: sunLight, moon, sky } = world.lights;
   sunLight.position.copy(direction).multiplyScalar(SUN_DISTANCE).add(sunLight.target.position);
-  sunLight.intensity = 3.4 * daylight;
+  sunLight.intensity = (3.4 + 1.6 * sun.morning) * daylight;
   sunLight.color.lerpColors(
     COLORS.sunLow,
     COLORS.sunHigh,
@@ -67,12 +72,15 @@ function updateWater(
 /** Moves the sun, the light, the fog, the wind, the clouds and the water for one moment of the film. */
 export function updateWorld(world: World, seconds: number, sun: SunPlace): void {
   const direction = sunDirectionOf(sun);
-  world.sunPosition.copy(direction);
+  world.air.sunPosition.copy(direction);
+  world.air.night.value = NIGHT_AMOUNT * (1 - smoothstep(-2.5, 1.5, sun.elevation));
+  world.air.dust.value = THREE.MathUtils.lerp(EVENING_AIR.dust, MORNING_AIR.dust, sun.morning);
+  world.air.blue.value = THREE.MathUtils.lerp(EVENING_AIR.blue, MORNING_AIR.blue, sun.morning);
   const daylight = smoothstep(-1, 7, sun.elevation);
   updateLights(world, direction, sun, daylight);
   world.fog.color
     .lerpColors(COLORS.fogNight, COLORS.fogDusk, daylight)
-    .lerp(COLORS.fogDay, sun.morning * 0.65);
+    .lerp(COLORS.fogDay, sun.morning);
   world.wind.value = seconds;
   updateWater(world, seconds, direction, daylight);
   const morning = sun.morning;

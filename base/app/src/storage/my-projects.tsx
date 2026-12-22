@@ -6,6 +6,7 @@ import type { Registry } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile, Icon } from '@rbs/plugin-api';
+import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
@@ -19,6 +20,7 @@ import type { PickedFile } from './pick-file';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
+import { RecentlyDeleted } from './recently-deleted';
 import { useMyProjects } from './use-my-projects';
 import type { ListedProjects } from './use-my-projects';
 import { useOpening } from './use-opening';
@@ -83,11 +85,17 @@ function ProjectList(props: {
   listed: ListedProjects;
   findText: FindText;
   storage: ProjectStorage;
+  announcer: Pick<Announcer, 'announce'>;
   attempt: Attempt;
   openRow: (project: ProjectSummary) => Promise<void>;
 }) {
   const { storage, attempt, findText } = props;
   const { projects, backupIds } = props.listed;
+  async function deleteProject(project: ProjectSummary): Promise<void> {
+    await storage.deleteProject(project.id);
+    const title = project.title || findText('window.untitled');
+    props.announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
+  }
   if (projects.length === 0) {
     return <EmptyState icon="folder" words={findText('storage.noProjects')} />;
   }
@@ -100,7 +108,7 @@ function ProjectList(props: {
           findText={findText}
           onOpen={() => void props.openRow(project)}
           onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
-          onDelete={() => void attempt(() => storage.deleteProject(project.id))}
+          onDelete={() => void attempt(() => deleteProject(project))}
           onDownloadOldVersion={
             backupIds.has(project.id)
               ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
@@ -173,9 +181,9 @@ function openingActions(asking: Asking, attempt: Attempt) {
     });
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
-    openFile: (picked: PickedFile, choose: ChooseForSameProject) =>
+    openFile: (picked: PickedFile) =>
       openAndReport(() =>
-        openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked, choose),
+        openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked),
       ),
     startNewProject: () =>
       attempt(async () => {
@@ -202,7 +210,7 @@ export function MyProjects(props: MyProjectsProps) {
         <OpenFileButton
           findText={findText}
           endings={listOpenEndings(listFileOpeners(props.registry))}
-          open={(picked) => void openFile(picked, choose)}
+          open={(picked) => void openFile(picked)}
         />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
@@ -210,8 +218,16 @@ export function MyProjects(props: MyProjectsProps) {
         listed={listed}
         findText={findText}
         storage={storage}
+        announcer={props.announcer}
         attempt={attempt}
         openRow={openRow}
+      />
+      <RecentlyDeleted
+        deleted={listed.deleted}
+        storage={storage}
+        findText={findText}
+        announcer={props.announcer}
+        attempt={attempt}
       />
       <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
       {dialogs}

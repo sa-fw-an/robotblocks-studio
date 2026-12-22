@@ -43,6 +43,14 @@ export type NoteMarks = {
   hairpinEnd?: HairpinKind;
 };
 
+/** One verse's syllable under a note, and whether it is a whole word or begins, goes on with or ends one. */
+export type ScoreLyric = {
+  // 1 for the first verse.
+  verse: number;
+  text: string;
+  syllable: 'single' | 'begin' | 'middle' | 'end';
+};
+
 /** Where a written note came from, for the Live score: when it sounds, in seconds of run time, for how long, and the blocks that played it, in the order of its pitches and drums. A rest has no blocks. */
 export type NoteSource = {
   at: number;
@@ -71,6 +79,8 @@ export type WrittenNote = {
   // Only on the first note head after a change.
   change?: ScoreChange;
   marks?: NoteMarks;
+  // Only on the first note head of a note with words.
+  lyrics?: ScoreLyric[];
   // Only in the Live score's parts; a note split into tied heads gives each head its share of the time.
   source?: NoteSource;
 };

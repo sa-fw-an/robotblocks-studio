@@ -23,6 +23,39 @@ type PresetCardsProps = {
   choose: (id: string) => void;
 };
 
+type CardProps = {
+  preset: PresetCard;
+  groupName: string;
+  aboutId: string;
+  isChosen: boolean;
+  choose: () => void;
+};
+
+// The line about who the preset is for also shows as the card's tip, and screen readers read it with the card.
+function PresetCardOption({ preset, groupName, aboutId, isChosen, choose }: CardProps): ReactNode {
+  return (
+    <label className="rbs-preset-card" data-tip={preset.about}>
+      <input
+        type="radio"
+        name={groupName}
+        value={preset.id}
+        checked={isChosen}
+        aria-describedby={aboutId}
+        onChange={choose}
+      />
+      <span className="rbs-preset-icon">
+        <Icon name={isIconName(preset.icon) ? preset.icon : 'bookmark'} />
+      </span>
+      <span className="rbs-preset-card-words">
+        <span className="rbs-preset-title">{preset.title}</span>
+        <span id={aboutId} className="rbs-preset-about">
+          {preset.about}
+        </span>
+      </span>
+    </label>
+  );
+}
+
 // Radio buttons, so arrow keys move between cards and screen readers say which one is chosen.
 export function PresetCards({
   legend,
@@ -33,6 +66,7 @@ export function PresetCards({
 }: PresetCardsProps): ReactNode {
   const groupName = useId();
   const helpId = useId();
+  const aboutId = useId();
   return (
     <fieldset className="rbs-preset-group" aria-describedby={helpId}>
       <legend className="rbs-setting-name">{legend}</legend>
@@ -41,24 +75,16 @@ export function PresetCards({
       </p>
       <div className="rbs-preset-cards">
         {presets.map((preset) => (
-          <label key={preset.id} className="rbs-preset-card">
-            <input
-              type="radio"
-              name={groupName}
-              value={preset.id}
-              checked={preset.id === chosen}
-              onChange={() => {
-                choose(preset.id);
-              }}
-            />
-            <span className="rbs-preset-icon">
-              <Icon name={isIconName(preset.icon) ? preset.icon : 'bookmark'} />
-            </span>
-            <span className="rbs-preset-card-words">
-              <span className="rbs-preset-title">{preset.title}</span>
-              <span className="rbs-preset-about">{preset.about}</span>
-            </span>
-          </label>
+          <PresetCardOption
+            key={preset.id}
+            preset={preset}
+            groupName={groupName}
+            aboutId={`${aboutId}-${preset.id}`}
+            isChosen={preset.id === chosen}
+            choose={() => {
+              choose(preset.id);
+            }}
+          />
         ))}
       </div>
     </fieldset>

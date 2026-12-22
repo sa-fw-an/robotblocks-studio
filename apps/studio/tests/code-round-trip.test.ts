@@ -15,7 +15,7 @@ import type { TestBase } from './test-base';
 
 const OWNERS = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums', 'code'];
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
-// Opening and remaking every example takes a while, like the other tests that run every example.
+// Starting every plugin, and opening and remaking every example, takes a while on a busy computer.
 const EVERY_EXAMPLE_TIMEOUT = 120_000;
 
 function shapesOf(base: TestBase) {
@@ -41,16 +41,22 @@ function openProjectData(base: TestBase, project: Project): void {
   base.program.open(JSON.stringify(project));
 }
 
-test('every block with a code shape, holding its defaults, goes to code and reads back as the same block', async () => {
-  const base = await startTestBase(EVERY_PLUGIN);
-  const shapes = shapesOf(base);
-  const project = everyShapeProject(shapes);
+test(
+  'every block with a code shape, holding its defaults, goes to code and reads back as the same block',
+  async () => {
+    const base = await startTestBase(EVERY_PLUGIN);
+    const shapes = shapesOf(base);
+    const project = everyShapeProject(shapes);
 
-  const read = readCode(codeOf(base, project), shapes);
-  if ('problem' in read) throw read.problem;
+    const read = readCode(codeOf(base, project), shapes);
+    if ('problem' in read) throw read.problem;
 
-  expect(read.stacks.map((stack) => stack.blocks.map(readTree))).toEqual(stacksOf(project, shapes));
-});
+    expect(read.stacks.map((stack) => stack.blocks.map(readTree))).toEqual(
+      stacksOf(project, shapes),
+    );
+  },
+  EVERY_EXAMPLE_TIMEOUT,
+);
 
 test('code made into blocks in the real program writes the same code again, and one undo brings the old blocks back', async () => {
   const base = await startTestBase(EVERY_PLUGIN);

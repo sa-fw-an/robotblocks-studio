@@ -3,6 +3,7 @@
   "description": "L'area di disegno, il suo sfondo, le griglie e i colori.",
   "picture": "L'immagine del palco",
   "buttons": {
+    "view": "Vista",
     "grid": "Griglia",
     "clear": "Pulisci il palco",
     "clearTitle": "Pulire il palco?",

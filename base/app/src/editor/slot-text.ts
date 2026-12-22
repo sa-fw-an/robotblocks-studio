@@ -4,6 +4,8 @@ import type { FindSlotType } from './value-fit';
 
 // Text slots show about 20 characters, then "…"; the full text shows on focus and to screen readers.
 const SHORT_TEXT_LENGTH = 20;
+// Stands for a value only a plugin that is off can put into words.
+const UNKNOWN_VALUE = '…';
 
 /** A typed slot value as words, like `4`, `1/3` or `yes`. A plugin's slot type turns its own values into text. */
 export function slotValueText(
@@ -19,7 +21,7 @@ export function slotValueText(
   if (plugin !== undefined) return plugin.toText(value);
   if (typeof value === 'boolean') return findText(value ? 'editor.yes' : 'editor.no');
   if (typeof value === 'string' || typeof value === 'number') return String(value);
-  return JSON.stringify(value);
+  return UNKNOWN_VALUE;
 }
 
 /** The words cut to fit the slot, with "…" when they are longer. */

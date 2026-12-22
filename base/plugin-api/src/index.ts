@@ -29,6 +29,8 @@ export {
 export { drawOutline } from './block-outline';
 export type { OutlinePlan, SocketKind } from './block-outline';
 export type { BlockText } from './block-text';
+export { ChoiceMenu } from './choice-menu';
+export type { ChoiceMenuProps, MenuChoice, MenuChoiceGroup } from './choice-menu';
 export { useContractOnClose } from './close-motion';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
@@ -65,7 +67,14 @@ export {
 export type { Fraction } from './fraction';
 export { cellAfterKey, placeInside } from './grid-keys';
 export type { CellPlace, GridSize } from './grid-keys';
-export type { FileOpener, FilesApi, OpenedFile, OpenerResult, ReadFileResult } from './files';
+export type {
+  FileOpener,
+  FilesApi,
+  OpenedFile,
+  OpenerResult,
+  ReadFileResult,
+  ReplaceKeeper,
+} from './files';
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
@@ -74,6 +83,7 @@ export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './inc
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export { clearProjectChanges } from './clear-project';
+export { isUntouchedProject } from './untouched-project';
 export { makeIdMaker, newStacksStep } from './new-blocks';
 export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';
@@ -114,6 +124,7 @@ export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
 export { choicesNow } from './settings';
 export type { SettingDefinition, SettingsApi } from './settings';
+export type { HelpPageDefinition, HelpPagePart } from './help-pages';
 export type { ProjectMenuItemDefinition } from './project-menu-items';
 export type { ShortcutDefinition } from './shortcuts';
 export { assetIdOf, pluggedBlockId } from './slot-ids';

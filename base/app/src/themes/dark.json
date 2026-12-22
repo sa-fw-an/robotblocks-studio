@@ -2,10 +2,11 @@
   "ui": {
     "bg": "#0E0F15",
     "panel": "#16181F",
-    "border": "#282B36",
+    "border": "#3A3F4E",
     "text": "#E8E9F2",
     "muted": "#B4B8C6",
     "accent": "#8B93F8",
+    "selected": "#242739",
     "focus": "#8B93F8",
     "error": "#F08A7A",
     "warning": "#F0C46B",

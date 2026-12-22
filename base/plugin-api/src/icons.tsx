@@ -18,6 +18,8 @@ const ICON_PATHS = {
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   alert: 'M12 3 2 20h20zM12 10v4M12 17h.01',
   fullScreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  // Show all blocks: a lens with a whole block in it, so it can't be taken for full screen's corners.
+  showAll: 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM16 16l5 5M7.5 8h6v5h-6z',
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',
   palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -56,7 +58,23 @@ const ICON_PATHS = {
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  // One each for the tools that would otherwise share a picture.
+  chord:
+    'M15 19V3M12 6a3 2 0 1 0 0 4 3 2 0 0 0 0-4zM12 11.5a3 2 0 1 0 0 4 3 2 0 0 0 0-4zM12 17a3 2 0 1 0 0 4 3 2 0 0 0 0-4z',
+  rolledChord:
+    'M5 3c2.5 1.5 2.5 3 0 4.5s-2.5 3 0 4.5 2.5 3 0 4.5-2.5 3 0 4.5M15.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM15.5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM15.5 16.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  crossings:
+    'M7 3v2.5M7 10.5V21M17 3v10.5M17 18.5V21M3 8h1.5M9.5 8H21M3 16h11.5M19.5 16H21M7 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  faders: 'M6 4v16M12 4v16M18 4v16M3.5 14.5h5M9.5 8h5M15.5 12h5',
+  scope: 'M3 5h18v14H3zM6 12c1-4.5 3-4.5 4 0 .3 1.3.8 2 2 2s1.7-.7 2-2c1-4.5 3-4.5 4 0',
+  tuningFork: 'M8 3v6a4 4 0 0 0 8 0V3M12 13v8',
+  dividedCircle: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v4M21 12h-4M12 21v-4M3 12h4',
+  soundBars: 'M4 10v4M8 6.5v11M12 3v18M16 7.5v9M20 10v4',
+  barChart: 'M4 4v16h16M8.5 16v-4M13 16V7.5M17.5 16v-6',
+  scanBlock: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 11h8v4.5H8zM9.5 11V9M14.5 11V9',
   // A palette names one of these, or any icon above, to show beside its name.
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  span: 'M6.5 14.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17.5 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 15l6-6',
   loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
   bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
   box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
@@ -66,8 +84,8 @@ const ICON_PATHS = {
   quaver: 'M12 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM12 18V3c2 2 6 3 6 7',
   metronome: 'M9 3h6l4 18H5zM12 17l4-9M6 15h12',
   rising: 'M4 20v-4M9 20v-8M14 20V8M19 20V4',
-  sparkle:
-    'M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z',
+  trill:
+    'M3 7c1.5-2.5 3-2.5 4.5 0s3 2.5 4.5 0 3-2.5 4.5 0 3 2.5 4.5 0M9 14.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 17.5V11',
   speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
   cylinder:
     'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7',
@@ -96,9 +114,12 @@ const ICON_PATHS = {
   bookmark: 'M6 3h12v18l-6-4.5L6 21z',
   keyboard: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8',
   eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  eyeOff:
+    'M4 4l16 16M9.5 5.4A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.7M6 7.4A16 16 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
   compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
   globe:
     'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.5h.01',
   help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
   copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
   duplicate: 'M9 9h11v11H9zM15 9V4H4v11h5M14.5 12v5M12 14.5h5',
@@ -117,7 +138,7 @@ const ICON_PATHS = {
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
   // The project menu; New uses newFile.
   save: 'M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7',
-  saveCopy: 'M4 3h10l3 3v6M4 3v18h8M7 3v5h6V3M18 15v6M15 18h6',
+  saveCopy: 'M10 4v11M5 10l5 5 5-5M4 20h8M18 14v6M15 17h6',
   open: 'M3 6h6l2 2h8v3M3 6v13h15l3-8H6l-3 8',
   examples:
     'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
@@ -158,6 +179,8 @@ type IconButtonProps = {
   label: string;
   onClick: () => void;
   isDisabled?: boolean;
+  // Draws its words beside the icon too, for the toolbar, which shows them while it has room.
+  hasWords?: boolean;
 };
 
 /** A button that shows only an icon. Its words show as a tip on hover and on keyboard focus. */
@@ -166,6 +189,7 @@ export function IconButton({
   label,
   onClick,
   isDisabled = false,
+  hasWords = false,
 }: IconButtonProps): ReactNode {
   return (
     <button
@@ -177,6 +201,7 @@ export function IconButton({
       onClick={onClick}
     >
       <Icon name={icon} />
+      {hasWords && <span className="rbs-button-words">{label}</span>}
     </button>
   );
 }

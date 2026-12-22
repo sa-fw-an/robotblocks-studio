@@ -1,15 +1,16 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { ToolChoices } from '@rbs/plugin-api';
+import { Dropdown, ToolChoices } from '@rbs/plugin-api';
+import { SMALLEST_LENGTHS } from '../tap-rhythm';
 import type { Words } from './ruler-row';
 
-/** What a click on a piece does: split it, join it with the next, make it a rest, or tap a rhythm into it. */
-export type Mode = 'split' | 'join' | 'rest' | 'tap';
+/** What a click or a drag on a piece does: split it, join it with the next, move its end, or make it a rest. In `tap`, a click picks the ruler to tap into. */
+export type Mode = 'split' | 'join' | 'resize' | 'rest' | 'tap';
 
 /** How the rulers show: as rows, or as rings of a circle. */
 export type View = 'rows' | 'circle';
 
-const MODES: readonly Mode[] = ['split', 'join', 'rest', 'tap'];
+const MODES: readonly Mode[] = ['split', 'join', 'resize', 'rest', 'tap'];
 const VIEWS: readonly View[] = ['rows', 'circle'];
 // The number box takes 2 to 128 parts.
 const FEWEST_PARTS = 2;
@@ -19,9 +20,11 @@ type ModeBarProps = {
   words: Words;
   mode: Mode;
   parts: number;
+  smallestLength: number;
   view: View;
   onMode: (mode: Mode) => void;
   onParts: (parts: number) => void;
+  onSmallestLength: (smallestLength: number) => void;
   onView: (view: View) => void;
 };
 
@@ -55,7 +58,30 @@ function PartsBox({ words, parts, onParts }: Pick<ModeBarProps, 'words' | 'parts
   );
 }
 
-/** Picks what a click on a piece does, how many parts Split makes, and whether the rulers show as rows or a circle. */
+/** The smallest length a drag or a tap can make. */
+function SmallestLengthBox(
+  props: Pick<ModeBarProps, 'words' | 'smallestLength' | 'onSmallestLength'>,
+) {
+  const { words, smallestLength, onSmallestLength } = props;
+  return (
+    <span className="rhythm-maker-parts">
+      <span aria-hidden="true">{words('smallest')}</span>
+      <Dropdown
+        label={words('smallest')}
+        options={SMALLEST_LENGTHS.map((bottom) => ({
+          value: String(bottom),
+          label: `1/${String(bottom)}`,
+        }))}
+        value={String(smallestLength)}
+        onChange={(value) => {
+          onSmallestLength(Number(value));
+        }}
+      />
+    </span>
+  );
+}
+
+/** Picks what a click on a piece does, how many parts Split makes, the smallest length, and whether the rulers show as rows or a circle. */
 export function ModeBar(props: ModeBarProps): ReactNode {
   const { words } = props;
   return (
@@ -69,6 +95,7 @@ export function ModeBar(props: ModeBarProps): ReactNode {
         }}
       />
       {props.mode === 'split' && <PartsBox {...props} />}
+      {(props.mode === 'resize' || props.mode === 'tap') && <SmallestLengthBox {...props} />}
       <span className="rhythm-maker-view">
         <ToolChoices
           label={words('view')}

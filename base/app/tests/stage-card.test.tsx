@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { createPortal } from 'react-dom';
 import { afterEach, expect, onTestFinished, test } from 'vitest';
-import type { PieceDefinition, PlainValue } from '@rbs/plugin-api';
+import type { PieceButtonState, PieceDefinition, PlainValue } from '@rbs/plugin-api';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
@@ -227,6 +227,31 @@ test('a stage.buttons piece stays in the header in full screen', async () => {
   });
 
   expect(within(stageCard()).getByRole('button', { name: 'Net' })).toBeDefined();
+});
+
+test('a stage button shows as its watchButton says: greyed with why, then hidden', async () => {
+  let show: (state: PieceButtonState) => void = () => undefined;
+  const watched: PieceDefinition = {
+    ...NET_BUTTON,
+    watchButton: (_api, tell) => {
+      show = tell;
+      return () => undefined;
+    },
+  };
+  await showWindow({
+    contents: { ...SEA_WITH_PIECES, pieces: [...(SEA_WITH_PIECES.pieces ?? []), watched] },
+  });
+
+  act(() => {
+    show({ kind: 'greyed', why: 'The net is wet.' });
+  });
+  const net = within(stageCard()).getByRole('button', { name: 'Net' });
+  expect(net.getAttribute('aria-description')).toBe('The net is wet.');
+  act(() => {
+    show({ kind: 'hidden' });
+  });
+
+  expect(within(stageCard()).queryByRole('button', { name: 'Net' })).toBeNull();
 });
 
 const MENU_NAME = 'Nets';

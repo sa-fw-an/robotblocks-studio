@@ -104,7 +104,7 @@ function makeFakeNotes(hearers: Set<NoteHearer>): MusicNotesService {
         hearers.delete(hear);
       };
     },
-    isBuilding: () => false,
+    moveTiming: () => 'at-once',
     listenToTimes: () => () => undefined,
   };
 }
@@ -117,6 +117,7 @@ function standIns(stage: FakeStage, pointer: StagePointerService, hearers: Set<N
         api.services.provide('stage', stage);
         api.services.provide('stage.sprites', makeFakeSprites(stage));
         api.services.provide('stage.pointer', pointer);
+        api.services.provide('stage.viewMenu', { offerSwitch: () => undefined });
       },
     }),
     standIn('music', {

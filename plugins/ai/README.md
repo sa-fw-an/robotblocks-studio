@@ -19,26 +19,28 @@ The three blocks keep their released names; `ask-modes.ts` reads which one opene
 
 - One tool, `ask` (`tools/ask-view.tsx`), that first opens docked as a column beside the blocks
   (`opensDocked`). The **Ask** button in the toolbar (`toolbar.end`, speech bubble icon) opens it too.
-- **Modes**: chips on top pick Helper, Tune maker or Reflection. Each mode keeps its own chat while
+- **Modes**: a list on top picks Helper, Tune maker or Reflection. Each mode keeps its own chat while
   Ask is open, so switching back finds it as it was. **New chat** empties the chat of the mode
-  shown, and is off while it is empty.
+  shown, and stops its answer, as closing Ask does. It is off only while nothing has been asked.
 - **Save the chat** (`chat-file.ts`) downloads the chat of the mode shown as a text file: each
   message under who said it, with the program or tune the AI made.
-- **Starters**: chips over the box. A starter sends its own words, like a typed message. The Helper's
-  come hint first: Give me a hint, Explain my project, Fix it. A tune has its own mode, so the Helper
-  has no starter for one. The Tune maker's: Make a happy tune, then Make it slower and Add a drum
-  beat, which change the last tune and are off until the chat has one. Reflection's are Start
-  talking and Sum up now.
+- **Starters** (`tools/chat-starters.tsx`): a few things to ask fill a blank chat. A starter sends its
+  own words, and they go once the chat has begun. The Helper's suit the project (`starter-names.ts`):
+  ideas while it has only a start block, else up to 4, a hint first, with Fix it once a block has
+  failed. Reflection's is Start talking; **Sum up now** shows over the box after the first answer.
 
 ## The chat
 
 Every mode shares one chat look (`tools/chat-window.tsx`):
 
-- A hello on top that says what the mode can do.
-- The **log** (`tools/chat-log.tsx`): a list with `role="log"` and `aria-live="polite"`, so a
-  screen reader hears each new message. The learner's messages are soft cards in the accent tint at
-  the end of the line, the AI's at the start. While the AI thinks, a "Thinking…" line shows at the
-  end. The chat scrolls to the newest message.
+- The **log** (`tools/chat-log.tsx`): a list with `role="log"`, so a screen reader hears each new
+  message. The learner's are at the end of the line, the AI's at the start. It scrolls to the newest.
+- **While the AI works** (`tools/thinking-card.tsx`), a card at the end says "Thinking…", then more
+  after 10 seconds, 45 seconds and 2 minutes: only how long it takes, which is all the app knows.
+- **Stop** takes the place of Send while the AI works, and stops the server's model too.
+- **No answer** (`tools/unanswered-card.tsx`): when it was stopped or failed, the message stays, and a
+  card under it says why. **Try again** shows when that could help, so not for a wrong key. **Edit
+  the message** puts its words back in the box. A new message takes its place.
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's words are shown as text,
   never as HTML. Only two marks are read: lines that start with `- ` make a list, and `**words**`
   are bold. An empty line starts a new paragraph.
@@ -47,12 +49,10 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - The **box** (`tools/chat-input.tsx`): a text box that grows a little as you type, with an arrow
   Send button. Enter sends, Shift+Enter starts a new line, and Enter while an input method builds a
   word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
-- One **status line** (`role="status"`) says why Ask is off, a problem, or what Ask did. Under the
+- One **status line** (`role="status"`) says why Ask is off, or what Ask did. Under the
   box, a short line says that anything Ask puts in is one step that undo takes back.
-- **Nothing is kept** (`tools/use-chat.ts`): the chats live only while Ask is open. The server keeps
-  nothing either: the app sends the newest turns each time, at most a set count and number of
-  characters (`chat-history.ts`), oldest dropped first. A failed ask leaves the chat as it was and
-  gives the words back to the box, so you can send them again.
+- **No chat is kept** (`tools/use-chat.ts`), only Reflection's summary. The server keeps nothing: the
+  app sends the newest turns each time, up to a set size (`chat-history.ts`).
 
 ## Asking
 
@@ -128,6 +128,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **Mentor** picks who talks: the guide (the whole project), music or code. It goes with each message.
 - **Sum up now**, after at least one answer, asks for a short note of the talk, shown under a
   **Summary** title. The mentor's last question, not answered yet, is left out of what is sent.
+- **The summary is kept** in the project's plugin data (`kept-summary.ts`) by one edit step. It
+  shows before the next talk, says that whoever gets the project can read it, and can be removed.
 
 ## Needs
 

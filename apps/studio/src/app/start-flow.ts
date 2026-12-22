@@ -11,3 +11,9 @@ export function findStartScreen(values: Readonly<Record<string, PlainValue>>): S
   if (readPresetChoice(values).presetId === undefined) return 'picker';
   return 'none';
 }
+
+/** True when the address names something to open, like a shared link's `?id=rain-song`. */
+export function isLinkVisit(addressSearch: string): boolean {
+  const named = [...new URLSearchParams(addressSearch).values()];
+  return named.some((value) => value !== '');
+}

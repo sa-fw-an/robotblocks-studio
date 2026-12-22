@@ -30,13 +30,13 @@ style; each provider takes some of the values.
 A free tier is often full and answers busy (HTTP 429 or 503): the server gives `provider-busy`,
 and the app says the AI is busy and to try again in a minute. `AI_BACKUP_MODEL` names
 a second model on the same provider, with the same key and settings, that gets the question when
-the first one is busy. NVIDIA's free models, with a thinking one first and a backup:
+the first one is busy, is down, or has not answered in 45 seconds. NVIDIA's free models, with a thinking one first and a backup:
 
 ```sh
 AI_BASE_URL=https://integrate.api.nvidia.com/v1
 AI_MODEL=moonshotai/kimi-k3.1-pro
 AI_REASONING_EFFORT=low
-AI_BACKUP_MODEL=z-ai/glm-5.3-flash
+AI_BACKUP_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 ```
 
 Amazon Bedrock works through its OpenAI-style address, with a Bedrock API key:
@@ -52,12 +52,15 @@ AI_TOKENS_FIELD=max_completion_tokens
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
-  seconds (the app waits 370, enough for two asks: change both together), and gives the model's
-  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long` or
-  `no-credit`. `no-credit` is a 402, or an error whose code or type says the account has run out
+  seconds, or 45 when a backup model can take over (the app waits 370, enough for two asks: change both
+  together), and gives the model's
+  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
+  `no-credit` or `stopped`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
   Anthropic's `billing_error`): asking again won't help, unlike `provider-busy`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
+- **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
+  call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
 - `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
 - `ai-route.ts`: one tool's route. It checks the body first, so a body with a field missing or too
   long gets 400 `bad-request` and never counts. Then the limits (`ai-limits.ts`), shared by every

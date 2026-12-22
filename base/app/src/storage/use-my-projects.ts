@@ -3,6 +3,7 @@ import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { OpenerProblem } from './open-any-file';
+import type { DeletedProject } from './deleted-projects';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 
@@ -19,17 +20,24 @@ type MyProjectsParts = {
   announcer: Pick<Announcer, 'announce'>;
 };
 
-/** The stored projects, and the ids of those that have a backup from before an upgrade. */
-export type ListedProjects = { projects: ProjectSummary[]; backupIds: ReadonlySet<string> };
+/** The stored projects, the ids of those that have a backup from before an upgrade, and the deleted ones. */
+export type ListedProjects = {
+  projects: ProjectSummary[];
+  backupIds: ReadonlySet<string>;
+  deleted: DeletedProject[];
+};
+
+const NOTHING_LISTED: ListedProjects = { projects: [], backupIds: new Set(), deleted: [] };
 
 /** The My Projects list, and a way to run an action that refreshes it and shows file problems. */
 export function useMyProjects({ storage, findText, announcer }: MyProjectsParts) {
-  const [listed, setListed] = useState<ListedProjects>({ projects: [], backupIds: new Set() });
+  const [listed, setListed] = useState<ListedProjects>(NOTHING_LISTED);
   const [problemText, setProblemText] = useState('');
 
   const refresh = useCallback(async () => {
     const projects = await storage.listProjects();
-    setListed({ projects, backupIds: await storage.listUpgradeBackups() });
+    const backupIds = await storage.listUpgradeBackups();
+    setListed({ projects, backupIds, deleted: await storage.listDeletedProjects() });
   }, [storage]);
   useEffect(() => {
     void refresh();

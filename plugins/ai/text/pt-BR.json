@@ -3,6 +3,7 @@
   "description": "Pergunte a uma IA sobre o seu projeto: uma dica quando o programa dá errado, uma melodia feita a partir de algumas palavras, ou uma conversa sobre o que você fez. Precisa do servidor compartilhado com a parte de IA configurada.",
   "tools": {
     "ask": "Perguntar",
+    "askButton": "Perguntar à IA",
     "askLine": "Respostas sobre este projeto"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Me dê uma dica",
       "explain": "Explique meu projeto",
-      "fix": "Conserte"
+      "fix": "Conserte",
+      "firstTune": "Faça uma melodia curta para começar",
+      "firstDrawing": "Desenhe uma forma colorida",
+      "ideas": "O que posso criar aqui?",
+      "beat": "Adicione uma batida de bateria à minha melodia",
+      "drawing": "Deixe meu desenho mais colorido",
+      "next": "O que eu poderia adicionar agora?"
     },
     "tune": {
-      "happy": "Faça uma melodia alegre"
+      "happy": "Faça uma melodia alegre",
+      "calm": "Faça uma melodia lenta e calma",
+      "parts": "Faça uma melodia com duas vozes"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "O que você tentou primeiro?"
     },
     "closing": "Obrigado por falar sobre o seu trabalho.",
-    "closingNext": "Obrigado por falar sobre o seu trabalho. Da próxima vez, você quer: {nextStep}"
+    "closingNext": "Obrigado por falar sobre o seu trabalho. Da próxima vez, você quer: {nextStep}",
+    "kept": "Resumo da sua última conversa",
+    "keptNote": "Fica neste projeto, então quem receber o projeto pode ler.",
+    "removeKept": "Remover o resumo"
   },
   "status": {
     "checking": "Verificando o servidor…",
     "asking": "Pensando…",
-    "stillWorking": "Ainda estou trabalhando nisso. Uma resposta longa pode levar alguns minutos."
+    "stillWorking": "Ainda estou trabalhando nisso. Uma resposta longa pode levar alguns minutos.",
+    "slow": "Está demorando mais que o normal. Você pode continuar esperando ou tocar em Parar.",
+    "verySlow": "Mais de 2 minutos sem resposta. Você pode continuar esperando, ou parar e tentar mais tarde."
   },
   "problems": {
     "noAnswer": "O servidor não respondeu. Veja se ele está ligado e tente de novo.",
@@ -112,7 +126,11 @@
     "note": "Tudo o que Perguntar coloca é um passo só. Desfazer tira de volta.",
     "save": "Salvar a conversa",
     "showBlocks": "Mostrar estes blocos no espaço de trabalho",
-    "learnMore": "Saiba mais"
+    "learnMore": "Saiba mais",
+    "stop": "Parar a resposta",
+    "stopped": "Você parou esta resposta.",
+    "tryAgain": "Tentar de novo",
+    "edit": "Editar a mensagem"
   },
   "put": {
     "where": "Onde isso deve ficar?",
@@ -120,5 +138,9 @@
     "add": "Adicionar como nova sequência",
     "cancel": "Cancelar",
     "done": "Está no seu projeto. Desfazer tira de volta."
+  },
+  "edits": {
+    "keepSummary": "guardar o resumo",
+    "removeSummary": "remover o resumo"
   }
 }

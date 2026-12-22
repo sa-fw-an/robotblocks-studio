@@ -5,7 +5,8 @@ import { openApp, pickPreset } from './app-page';
 import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { dropdown } from './dropdown-page';
-import { acceptTurnOnPlugins } from './settings-page';
+import { chooseTheme } from './settings-page';
+import { openTool } from './tool-page';
 
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
@@ -22,7 +23,6 @@ async function openKeyboardBlock(page: Page): Promise<Locator> {
     mimeType: 'application/json',
     buffer: await readFile(KEYBOARD_DO_TO_SOL),
   });
-  await acceptTurnOnPlugins(page);
   const keyboardBlock = workspace(page).locator('[data-block="k1"]');
   await expect(keyboardBlock).toHaveAttribute('aria-label', /^music keyboard/);
   await keyboardBlock.click({ position: { x: 30, y: 12 } });
@@ -91,4 +91,38 @@ test('the Metronome counts in on the status line, and Clear in the more menu emp
   await tool.getByRole('menuitem', { name: 'Clear' }).click();
 
   await expect(notes).toHaveCount(0);
+});
+
+test('the computer keys play as soon as the tool opens, a picked note takes a new key, and Update blocks changes the same blocks', async ({
+  page,
+}) => {
+  const tool = await openKeyboardBlock(page);
+  const recorded = tool.getByRole('list', { name: 'Recorded notes' });
+
+  await page.keyboard.press('a', { delay: HOLD_MILLISECONDS });
+  await tool.getByRole('button', { name: 'Make blocks' }).click();
+  const count = await workspaceBlocks(page).count();
+  await recorded.getByRole('button', { name: 'do 4, play new keys for note 1' }).click();
+  await page.keyboard.press('d', { delay: HOLD_MILLISECONDS });
+  await expect(recorded).toContainText('mi 4');
+  await tool.getByRole('button', { name: 'Update blocks' }).click();
+
+  await expect(workspaceBlocks(page)).toHaveCount(count);
+});
+
+test('the white keys are lighter than the black keys in the Dark theme too', async ({ page }) => {
+  const keyboard = await openTool(page, 'Music keyboard');
+  await chooseTheme(page, 'Dark');
+
+  const [white, black] = await Promise.all(
+    [':not([data-black])', '[data-black]'].map((kind) =>
+      keyboard
+        .locator(`.music-keyboard-piano .music-keyboard-key${kind}`)
+        .first()
+        .evaluate((key) => Number(/\d+/.exec(getComputedStyle(key).backgroundColor)?.[0])),
+    ),
+  );
+
+  expect(white).toBeGreaterThan(200);
+  expect(black).toBeLessThan(50);
 });

@@ -7,6 +7,7 @@ import type {
   NoteSource,
   ScoreChange,
   ScoreDrum,
+  ScoreLyric,
   ScoreMeter,
   ScorePitch,
   ScoreTuplet,
@@ -20,6 +21,7 @@ export type ScoreEvent = {
   length: Fraction;
   change?: ScoreChange;
   marks?: NoteMarks;
+  lyrics?: ScoreLyric[];
   source?: NoteSource;
   // The places in `pitches` of those tied to the next event on their own.
   tiedPitches?: number[];
@@ -82,26 +84,32 @@ export function writeRest(
   }));
 }
 
-// Pitches tied on their own reach into the next event, so they go on the event's last head.
-function tieSinglePitches(last: WrittenNote, event: ScoreEvent): void {
-  if (event.tiedPitches !== undefined) last.tiedPitches = event.tiedPitches;
+// What goes on the event's last head: ties of single pitches, which reach into the next event, and the end of a slur or hairpin.
+function markLast(last: WrittenNote, { tiedPitches, marks }: ScoreEvent): void {
+  if (tiedPitches !== undefined) last.tiedPitches = tiedPitches;
+  const ends: NoteMarks = {
+    ...(marks?.slur === 'end' ? { slur: marks.slur } : {}),
+    ...(marks?.hairpinEnd === undefined ? {} : { hairpinEnd: marks.hairpinEnd }),
+  };
+  if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
 }
 
-/** Puts an event's change and markings on the note heads written for it: all on the first head, but the end of a slur or hairpin, and the ties of single pitches, on the last. */
+function markFirst(first: WrittenNote, { change, marks, lyrics }: ScoreEvent): void {
+  if (change !== undefined) first.change = change;
+  if (lyrics !== undefined) first.lyrics = lyrics;
+  if (marks === undefined) return;
+  const starts: NoteMarks = { ...marks };
+  if (starts.slur === 'end') delete starts.slur;
+  delete starts.hairpinEnd;
+  if (Object.keys(starts).length > 0) first.marks = starts;
+}
+
+/** Puts an event's change, markings and lyrics on the note heads written for it: all on the first head, but the end of a slur or hairpin, and the ties of single pitches, on the last. */
 export function markHeads(heads: readonly WrittenNote[], event: ScoreEvent): void {
   const [first, last] = [heads[0], heads.at(-1)];
   if (first === undefined || last === undefined) return;
-  if (event.change !== undefined) first.change = event.change;
-  tieSinglePitches(last, event);
-  if (event.marks === undefined) return;
-  const { slur, hairpinEnd, ...starts } = event.marks;
-  const startMarks: NoteMarks = { ...starts, ...(slur === 'start' ? { slur } : {}) };
-  if (Object.keys(startMarks).length > 0) first.marks = startMarks;
-  const ends: NoteMarks = {
-    ...(slur === 'end' ? { slur } : {}),
-    ...(hairpinEnd === undefined ? {} : { hairpinEnd }),
-  };
-  if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
+  markFirst(first, event);
+  markLast(last, event);
 }
 
 /** Gives each note head written for an event its share of the event's time, for the Live score: heads in order, from the event's start. */

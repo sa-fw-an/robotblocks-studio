@@ -38,6 +38,13 @@
     "hiddenFifths": "লুকানো পঞ্চম",
     "hiddenOctaves": "লুকানো অষ্টক"
   },
+  "intervals": {
+    "caption": "সবচেয়ে নিচু সুর থেকে ব্যবধান",
+    "notes": "সুর",
+    "interval": "ব্যবধান",
+    "semitones": "সেমিটোন",
+    "withOctaves": "{interval}, বাড়তি অষ্টক: {octaves}"
+  },
   "toolLine": "চলার সময় মান বদলাতে দেখো",
   "play": "বাজাও",
   "statusLine": {

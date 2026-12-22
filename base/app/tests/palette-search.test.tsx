@@ -47,6 +47,32 @@ test('search finds a block by its slot names last, after blocks whose label matc
   expect(foundBlocks()).toEqual(['word', 'say hi']);
 });
 
+test('search finds a block by another word for it, in the language on screen', async () => {
+  await mountEditor(emptyProject, { toy: { repeat: { searchWords: 'bucle, otra vez' } } });
+
+  search('bucle');
+  expect(foundBlocks()).toEqual(['repeat 4', 'repeat a step: repeat 2, step 0']);
+
+  search('loop');
+  expect(screen.getByText('No blocks match')).toBeDefined();
+});
+
+test('search shows an exact label first, then a block with exactly that search word', async () => {
+  await mountEditor(emptyProject);
+
+  search('play');
+
+  expect(foundBlocks().map((words) => words.split(' ')[0])).toEqual(['play', '+']);
+});
+
+test('the start of a search word comes after every label match', async () => {
+  await mountEditor(emptyProject);
+
+  search('ag');
+
+  expect(foundBlocks()).toEqual(['tag', 'repeat 4', 'repeat a step: repeat 2, step 0']);
+});
+
 test('Enter in the search box adds the top result in view as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
   search('word');

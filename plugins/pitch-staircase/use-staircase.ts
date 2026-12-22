@@ -18,7 +18,7 @@ function useKeptStairs({ api, toolWindow }: ToolProps) {
   });
   const [stairs, setStairs] = useState(first.stairs);
   const [added, setAdded] = useState<Stair[]>(first.added);
-  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  // Only a change is kept: opening the tool is none.
   const keepAdded = (next: Stair[]) => {
     setAdded(next);
     toolWindow.saveWork(stairsToSave(next));
@@ -43,7 +43,6 @@ export function useStaircase({ api, toolWindow }: ToolProps) {
     setStairs(changed);
     setIsMade(false);
     keepAdded([...added, stair]);
-    toolWindow.setUnsavedWork(true);
     const hertz = changed.map((each) => each.hz);
     player.play('stair', [[changed.indexOf(stair)]], hertz);
   };

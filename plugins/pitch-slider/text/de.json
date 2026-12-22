@@ -9,7 +9,7 @@
     "help": "Klicke, um den Tonhöhen-Schieberegler zu öffnen. Jeder Hertz-Block darin gibt einen Schieberegler von einer Oktave unter seiner Frequenz bis zu einer Oktave darüber."
   },
   "save": "Als Aktion speichern",
-  "hint": "Zieh einen Schieberegler oder benutze die Pfeiltasten, um einen Halbton weiterzugehen (mit Shift eine Oktave).",
+  "hint": "Zieh einen Schieberegler oder benutze die Pfeiltasten (Shift: eine Oktave).",
   "slider": "Schieberegler {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Nach oben",
@@ -17,11 +17,30 @@
   "reset": "Zurücksetzen",
   "actionName": "Schieberegler",
   "steps": {
-    "save": "Die Schieberegler als Aktion speichern"
+    "save": "Die Schieberegler als Aktion speichern",
+    "makeSlides": "Blöcke aus den aufgenommenen Bewegungen machen"
   },
   "toolDescription": "Schieb, um jede Tonhöhe zu finden",
   "play": "Spielen",
   "stop": "Anhalten",
   "playingStatus": "Spielt Schieberegler {number}",
-  "made": "Die Schieberegler-Aktion ist gemacht. Rückgängig nimmt sie zurück."
+  "made": "Die Schieberegler-Aktion ist gemacht. Rückgängig nimmt sie zurück.",
+  "record": "Aufnehmen",
+  "stopRecording": "Aufnahme stoppen",
+  "recording": "Aufnahme läuft. Zieh einen Schieberegler, und lass los für eine Pause.",
+  "recorded": "Aufgenommene Bewegungen",
+  "playRecording": "Aufnahme abspielen",
+  "playingRecording": "Die Aufnahme wird abgespielt",
+  "deleteRecording": "Löschen",
+  "stepSize": "Schrittgröße",
+  "stepSizes": {
+    "12": "Halbton",
+    "24": "Viertelton",
+    "120": "10 Cent",
+    "1200": "1 Cent"
+  },
+  "slidesMade": "Die Blöcke der Aufnahme sind gemacht. Rückgängig nimmt sie zurück.",
+  "slidesUpdated": "Die Blöcke der Aufnahme sind aktualisiert. Rückgängig nimmt es zurück.",
+  "updateBlocks": "Blöcke aktualisieren",
+  "makeBlocks": "Blöcke machen"
 }

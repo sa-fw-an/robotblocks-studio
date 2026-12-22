@@ -43,7 +43,6 @@ export function otherActions({ api, toolWindow }: ToolProps, staircase: Staircas
     icon: 'blocks',
     act: () => {
       saveStairs(api, staircase.stairs, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       staircase.setIsMade(true);
     },
   };

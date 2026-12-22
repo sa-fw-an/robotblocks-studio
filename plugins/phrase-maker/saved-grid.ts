@@ -25,7 +25,7 @@ function isRowNumber(saved: PlainValue, rowCount: number): saved is number {
   return typeof saved === 'number' && Number.isInteger(saved) && saved >= 0 && saved < rowCount;
 }
 
-// Kept data comes back from the user's settings, so each part is checked before it is used.
+// Kept data comes from a project file, so each part is checked before it is used.
 function readColumn(saved: PlainValue, rowCount: number): GridColumn | undefined {
   if (!isPlainObject(saved) || typeof saved.value !== 'string') return undefined;
   const { marked } = saved;

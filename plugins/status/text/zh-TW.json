@@ -38,6 +38,34 @@
     "hiddenFifths": "隱伏五度",
     "hiddenOctaves": "隱伏八度"
   },
+  "intervals": {
+    "caption": "從最低音算起的音程",
+    "notes": "音",
+    "interval": "音程",
+    "semitones": "半音",
+    "withOctaves": "{interval}，另加八度：{octaves}",
+    "names": {
+      "unison": "同度",
+      "minor2": "小二度",
+      "major2": "大二度",
+      "augmented2": "增二度",
+      "minor3": "小三度",
+      "major3": "大三度",
+      "diminished4": "減四度",
+      "perfect4": "純四度",
+      "augmented4": "增四度",
+      "tritone": "三全音",
+      "diminished5": "減五度",
+      "perfect5": "純五度",
+      "augmented5": "增五度",
+      "minor6": "小六度",
+      "major6": "大六度",
+      "diminished7": "減七度",
+      "minor7": "小七度",
+      "major7": "大七度",
+      "octave": "八度"
+    }
+  },
   "toolLine": "在執行時看數值變化",
   "play": "播放",
   "statusLine": {

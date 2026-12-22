@@ -12,12 +12,21 @@
       if (!location.pathname.endsWith('/') && !/\.[a-z]+$/i.test(location.pathname)) {
         location.replace(location.pathname + '/' + location.search + location.hash);
       }
+      // The window keeps the chosen theme here, for the splash's colours. The first visit is in Light.
+      document.documentElement.dataset.themeChoice =
+        localStorage.getItem('robotblocks-theme-choice') ?? 'light';
     </script>
+    <link rel="stylesheet" href="./src/splash.css" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="rbs-splash">
+        <img src="./favicon.svg" alt="" />
+        <p>RobotBlocks Studio</p>
+      </div>
+    </div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

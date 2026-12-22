@@ -68,7 +68,18 @@
     "start": "Başlangıç",
     "action": "eylem {name}",
     "missing": "{name} adında bir eylem yok",
-    "dynamic": "Ayrıca adı çalışırken bulunan bir eylemi de çağırıyor."
+    "dynamic": "Ayrıca adı çalışırken bulunan bir eylemi de çağırıyor.",
+    "filter": "Bir yığını adıyla bul",
+    "noMatches": "Bu adda bir yığın yok.",
+    "callsItself": "Kendini çağırıyor",
+    "callsItselfThrough": "{names} üzerinden kendini çağırıyor",
+    "loops": "Bu eylemler kendini çağırıyor: {names}",
+    "zoom": {
+      "label": "Yakınlaştırma",
+      "out": "Uzaklaştır",
+      "in": "Yakınlaştır",
+      "reset": "{percent}, normal boyuta dön"
+    }
   },
   "stop": "Durdur",
   "step": "Adım",

@@ -68,7 +68,18 @@
     "start": "開始",
     "action": "動作 {name}",
     "missing": "沒有叫做 {name} 的動作",
-    "dynamic": "它也會呼叫一個動作，這個動作的名字要在執行時才算出來。"
+    "dynamic": "它也會呼叫一個動作，這個動作的名字要在執行時才算出來。",
+    "filter": "用名字找積木堆",
+    "noMatches": "沒有這個名字的積木堆。",
+    "callsItself": "它會呼叫自己",
+    "callsItselfThrough": "它會透過 {names} 呼叫自己",
+    "loops": "這些動作會呼叫自己：{names}",
+    "zoom": {
+      "label": "縮放",
+      "out": "縮小",
+      "in": "放大",
+      "reset": "{percent}，回到正常大小"
+    }
   },
   "stop": "停止",
   "step": "單步",

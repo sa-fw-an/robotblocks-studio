@@ -22,7 +22,7 @@
   "splitNote": "Note {number} in zwei teilen",
   "delete": "Löschen",
   "deleteNote": "Note {number} löschen",
-  "hint": "Spiel die Tasten, um Noten aufzunehmen. Die Computertasten A bis ; und W bis P spielen sie auch.",
+  "hint": "Spiel die Tasten, um Noten aufzunehmen. Die Computertasten A bis ; und W bis P spielen sie auch, und Z fügt eine Pause ein.",
   "midi": {
     "ready": "MIDI verbinden",
     "connected": "MIDI verbunden",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Trommel",
     "add": "Die Taste hinzufügen"
-  }
+  },
+  "instrument": "Instrument",
+  "restKey": "Pause einfügen",
+  "changeKeys": "neue Tasten für Note {number} spielen",
+  "replaceHint": "Spiel die neue Taste oder den neuen Akkord für Note {number}. Escape behält die alte.",
+  "updated": "Die Notenblöcke sind aktualisiert. Rückgängig nimmt es zurück.",
+  "updateBlocks": "Blöcke aktualisieren"
 }

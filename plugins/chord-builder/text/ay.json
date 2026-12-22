@@ -181,5 +181,6 @@
   "more": "Juk'amp lurawinaka",
   "status": "{key}: {beats} p'ullpuqiyat {placed} mä tinkuq kunka katuki",
   "playingStatus": "Compás {bar}, p'ullpuqiy {beat} waqaski",
-  "made": "Tinkuq kunka bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+  "made": "Tinkuq kunka bloquenakaw luratawa. Paskayax kutt'ayaniwa.",
+  "cutOff": "Janiw mantxapxiti aka acordenaka: {count}. Imatäpxiwa, juk'amp p'ullpuqimp jan ukax compasamp kutt'anipxi."
 }

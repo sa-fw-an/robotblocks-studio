@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { ToolActions, ToolChoices, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import '../rhythm-maker.css';
 import { ModeBar } from './mode-bar';
 import type { View } from './mode-bar';
 import { rhythmMakerActions, rhythmMakerStatus } from './rhythm-maker-actions';
 import { RulerCircle } from './ruler-circle';
-import { RulerRow, rulerLength } from './ruler-row';
+import { rulerLength, soundName } from '../rulers';
+import { RulerRow } from './ruler-row';
 import type { Words } from './ruler-row';
+import { TapPad } from './tap-pad';
 import { useRhythmMaker } from './use-rhythm-maker';
 
 /** Finds the tool's words, putting values into marks like `{drum}`. */
@@ -24,27 +26,34 @@ type Maker = ReturnType<typeof useRhythmMaker>;
 
 // Each ruler is as long as its share of the longest one, so the rulers line up in time at any width.
 function longestLength(maker: Maker): number {
-  return Math.max(...maker.rulers.rulers.map(rulerLength));
+  return Math.max(...maker.shownRulers.map(rulerLength));
 }
 
 function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode {
   const longest = longestLength(maker);
   return (
     <ul className="rhythm-maker-rulers" aria-label={words('rulers')}>
-      {maker.rulers.rulers.map((ruler, index) => (
+      {maker.shownRulers.map((ruler, index) => (
         <RulerRow
           key={index}
           ruler={ruler}
           index={index}
           share={rulerLength(ruler) / longest}
           litPiece={maker.preview.lit.get(index)}
-          tapping={maker.tapping.tapping}
+          dragKind={maker.mode === 'rest' || maker.mode === 'tap' ? undefined : maker.mode}
+          smallestLength={maker.smallestLength}
           words={words}
           onPlay={() => {
             maker.playRuler(index, ruler);
           }}
           onPiece={(piece) => {
-            maker.pressPiece(index, ruler, piece);
+            maker.pressPiece(index, piece);
+          }}
+          onMoveEnd={(piece, steps) => {
+            maker.moveEnd(index, piece, steps);
+          }}
+          onDragged={(dragged) => {
+            maker.edit(index, () => dragged);
           }}
         />
       ))}
@@ -52,7 +61,40 @@ function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode 
   );
 }
 
-/** The Rhythm Maker: drum rulers you split, join, silence or tap into rhythms, hear, and save as blocks. */
+// Tap mode: which ruler the rhythm goes into, and the pad to tap it on.
+function TapPanel({ words, maker }: { words: Words; maker: Maker }): ReactNode {
+  const { tapping, tap, release, finish, cancel } = maker.tapping;
+  const ruler = maker.rulers.rulers[maker.tapRuler];
+  return (
+    <div className="rhythm-maker-tap-panel" role="group" aria-label={words('tap')}>
+      <ToolChoices
+        label={words('tapRuler')}
+        choices={maker.rulers.rulers.map((choice, index) => ({
+          value: String(index),
+          label: soundName(choice),
+        }))}
+        chosen={String(maker.tapRuler)}
+        onChoose={(value) => {
+          cancel();
+          maker.setTapRuler(Number(value));
+        }}
+      />
+      <TapPad
+        words={words}
+        tapping={tapping}
+        onStart={maker.startTapping}
+        onTap={() => {
+          if (ruler !== undefined) tap(ruler);
+        }}
+        onRelease={release}
+        onFinish={finish}
+        onCancel={cancel}
+      />
+    </div>
+  );
+}
+
+/** The Rhythm Maker: drum rulers you split, join, resize, silence or tap into rhythms, hear, and save as blocks. */
 export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = makeWords(api);
   const maker = useRhythmMaker(api, toolWindow);
@@ -65,19 +107,22 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
           words={words}
           mode={maker.mode}
           parts={maker.parts}
+          smallestLength={maker.smallestLength}
           view={view}
           onMode={maker.setMode}
           onParts={maker.setParts}
+          onSmallestLength={maker.setSmallestLength}
           onView={setView}
         />
+        {maker.mode === 'tap' && <TapPanel words={words} maker={maker} />}
         {view === 'circle' ? (
           <RulerCircle
-            rulers={maker.rulers.rulers}
+            rulers={maker.shownRulers}
             lit={maker.preview.lit}
-            tapping={maker.tapping.tapping}
             words={words}
             onPlay={maker.playRuler}
             onPiece={maker.pressPiece}
+            onMoveEnd={maker.moveEnd}
           />
         ) : (
           <RulerList words={words} maker={maker} />

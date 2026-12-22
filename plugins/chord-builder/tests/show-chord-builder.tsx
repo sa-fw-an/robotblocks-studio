@@ -19,14 +19,13 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 
 /** What the tool did: the steps it applied, the blocks it wrote, what it played, what it kept for its tool block
- * and for the whole tool, and its unsaved work. */
+ * and for the whole tool. */
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   keptWork: PlainValue[];
   keptForTool: PlainValue[];
-  unsavedWork: boolean[];
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
@@ -79,6 +78,10 @@ function projectWithToolBlock(bars: number): Project {
   };
 }
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   const emptyStep = (label: string): EditStep => ({
     label,
@@ -92,6 +95,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return emptyStep(label);
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => emptyStep(label),
     addActionStep: (_project, _action, label) => emptyStep(label),
   };
@@ -105,7 +111,6 @@ function fakeWindow(opening: Opening, record: ToolRecord): ToolWindow {
     savedWork: opening.savedWork,
     saveWork: (value) => record.keptWork.push(value),
     save: (value) => record.keptForTool.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -183,7 +188,6 @@ export async function showChordBuilder(opening: Opening = {}) {
     played: [],
     keptWork: [],
     keptForTool: [],
-    unsavedWork: [],
   };
   const kernel = await startTool(opening, record);
   render(

@@ -47,7 +47,7 @@
 
 .rbs-window[data-phone-view] .rbs-run-hint {
   flex-basis: 100%;
-  text-align: center;
+  justify-content: center;
 }
 
 /* The palette bar is a drawer over the workspace, opened from the bottom bar. */
@@ -135,7 +135,19 @@
 }
 
 .rbs-window[data-phone-view='tools'] .rbs-side-panels {
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A phone has no rail, so Add stays at the foot of its Tools tab while the tools scroll. */
+.rbs-side-panels .rbs-phone-add {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--rbs-touch);
+  margin: 0.5rem 0.625rem;
 }
 
 .rbs-side-panels .rbs-status-bar {
@@ -175,8 +187,9 @@
   cursor: pointer;
 }
 
-/* The open view's icon sits on a soft accent tile; its words turn the text colour. */
-.rbs-phone-bar button[aria-selected='true'],
+/* The open view's icon sits on a soft accent tile; its words turn the text colour. While the palette drawer
+   covers the view, only Palettes looks open. */
+.rbs-phone-bar button[aria-expanded='false'] + [role='tablist'] > button[aria-selected='true'],
 .rbs-phone-bar button[aria-expanded='true'] {
   color: var(--ui-text);
   font-weight: var(--rbs-weight-strong);
@@ -188,7 +201,11 @@
   border-radius: var(--rbs-radius-control);
 }
 
-.rbs-phone-bar button[aria-selected='true'] .rbs-icon,
+.rbs-phone-bar
+  button[aria-expanded='false']
+  + [role='tablist']
+  > button[aria-selected='true']
+  .rbs-icon,
 .rbs-phone-bar button[aria-expanded='true'] .rbs-icon {
   background: var(--rbs-surface-selected);
   color: var(--ui-accent);
@@ -203,9 +220,50 @@
   border-radius: 0;
 }
 
-/* A phone held upright shows the sections above the page; held sideways it keeps the two columns,
-   or a picked section's page would sit below the fold. */
+/* The narrowest phones leave out the title's arrow and the hairline after it, so a short name isn't cut. */
+@media (max-width: 379px) {
+  .rbs-window[data-phone-view] .rbs-title-name > .rbs-icon {
+    display: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title {
+    padding-inline-end: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title-words {
+    padding-inline-end: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-undo-redo {
+    padding-inline-start: 0;
+    border: none;
+  }
+}
+
+/* A phone held upright shows the search box and the sections' dropdown above the page; held sideways it keeps
+   the two columns. */
 @media (max-width: 599px) {
+  /* A title takes two smaller lines before it is cut. Its touch target runs down behind the save state. */
+  .rbs-window[data-phone-view] .rbs-title-name {
+    align-items: center;
+    padding-block-end: 1rem;
+    margin-block-end: 0;
+    font-size: var(--rbs-text-sm);
+    line-height: 1rem;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title-words {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title-save {
+    margin-block-start: -1rem;
+  }
+
   .rbs-window[data-phone-view] .rbs-settings-body {
     flex-direction: column;
     overflow: auto;
@@ -213,20 +271,36 @@
 
   .rbs-window[data-phone-view] .rbs-settings-sections {
     width: auto;
+    padding: 1rem 1rem 0.5rem;
     overflow: visible;
     border-inline-end: none;
-    border-block-end: 1px solid var(--ui-border);
+    background: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-group {
+    display: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-picker {
+    display: block;
+    padding-inline: 1rem;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-picker .rbs-dropdown {
+    width: 100%;
+    min-height: var(--rbs-touch);
+  }
+
+  /* While searching, the results come from every section, so no one section is named. */
+  .rbs-window[data-phone-view]
+    .rbs-settings-sections:has(input:not(:placeholder-shown))
+    + .rbs-settings-picker {
+    display: none;
   }
 
   .rbs-window[data-phone-view] .rbs-settings-page {
+    padding-inline: 1rem;
     overflow: visible;
-  }
-
-  /* While searching, the results sit right under the search box, not below every section's name. */
-  .rbs-window[data-phone-view]
-    .rbs-settings-sections:has(input:not(:placeholder-shown))
-    .rbs-settings-group {
-    display: none;
   }
 }
 

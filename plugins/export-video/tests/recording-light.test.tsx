@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { clockText, RecordingLight } from '../recording-light';
+import { clockText, RecordingControls, RecordingStatus } from '../recording-light';
 import { findRecording, toggleRecording } from '../recording-state';
 import { fakeRecordingBrowser } from './fake-recording';
 import { startRecording } from './start-recording';
@@ -22,7 +22,7 @@ test('a recording time shows as minutes and seconds', () => {
 test('nothing shows while nothing is recording', async () => {
   const { api } = await startRecording();
 
-  const { container } = render(<RecordingLight api={api} />);
+  const { container } = render(<RecordingControls api={api} />);
 
   expect(container.innerHTML).toBe('');
 });
@@ -30,7 +30,7 @@ test('nothing shows while nothing is recording', async () => {
 test('while recording, the light shows the time so far and a Stop button that saves', async () => {
   const browser = fakeRecordingBrowser();
   const { api } = await startRecording();
-  render(<RecordingLight api={api} />);
+  render(<RecordingControls api={api} />);
 
   await act(async () => {
     toggleRecording(api);
@@ -56,11 +56,27 @@ test('the time counts up once a second', async () => {
   });
   vi.useFakeTimers({ toFake: ['setInterval', 'performance'] });
   findRecording(api).startedAt = performance.now();
-  render(<RecordingLight api={api} />);
+  render(<RecordingControls api={api} />);
 
   act(() => {
     vi.advanceTimersByTime(3000);
   });
 
   expect(screen.getByText('0:03').textContent).toBe('0:03');
+});
+
+test('the status bar says Recording only while a recording runs', async () => {
+  fakeRecordingBrowser();
+  const { api } = await startRecording();
+  const { container } = render(<RecordingStatus api={api} />);
+  expect(container.innerHTML).toBe('');
+
+  await act(async () => {
+    toggleRecording(api);
+    await vi.waitFor(() => {
+      expect(findRecording(api).phase).toBe('recording');
+    });
+  });
+
+  expect(screen.getByText('export-video.record.recording')).toBeTruthy();
 });

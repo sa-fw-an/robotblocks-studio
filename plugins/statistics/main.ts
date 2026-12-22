@@ -12,7 +12,7 @@ export default definePlugin({
     {
       name: 'statistics',
       title: 'statistics.title',
-      icon: 'rising',
+      icon: 'barChart',
       description: 'statistics.toolLine',
       group: 'tools.check',
       color: 'data.heap',

@@ -99,5 +99,12 @@
     "meantone": "Ortatonlu (12 not)",
     "meantone-third": "1/3 komalı ortatonlu (19 not)",
     "meantone-quarter": "1/4 komalı ortatonlu (21 not)"
-  }
+  },
+  "ownModes": "Sənin ladların",
+  "saveOwn": "Ladı yadda saxla",
+  "replaceOwn": "Əvəz et",
+  "noOwn": "Burada bir lad saxla ki, bu brauzerdəki hər layihədə onu yenidən tapasan.",
+  "deleteOwn": "{name} ladını sil",
+  "deletedOwn": "{name} silindi.",
+  "putBack": "Geri qoy"
 }

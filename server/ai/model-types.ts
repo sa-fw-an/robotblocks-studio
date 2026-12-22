@@ -13,7 +13,8 @@ export type ModelProblem =
   | 'provider-down'
   | 'bad-answer'
   | 'too-long'
-  | 'no-credit';
+  | 'no-credit'
+  | 'stopped';
 
 /** The model's answer as text, or why there is none, with a detail for whoever runs the server, like `HTTP 401`. */
 export type ModelAnswer = { text: string } | { problem: ModelProblem; detail: string };

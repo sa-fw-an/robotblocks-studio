@@ -211,3 +211,42 @@ test('the run finishes only once its last drawing is due, and that drawing is al
   expect(shown).toEqual(['line']);
   expect(messages.at(-1)).toBe('run.finished');
 });
+
+test('the App hears about each booked drawing, and no more frames are needed once it has shown', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  await engine.play(1);
+  clock.advance(1);
+  engine.takeDueHighlights();
+  engine.showDueDrawings();
+  expect(engine.hasVisualsComing()).toBe(false);
+  let wakes = 0;
+  const stopListening = engine.onVisualsComing(() => (wakes += 1));
+
+  engine.time.bookVisual(0, () => undefined);
+
+  expect(wakes).toBe(1);
+  expect(engine.hasVisualsComing()).toBe(true);
+  engine.showDueDrawings();
+  expect(engine.hasVisualsComing()).toBe(false);
+
+  stopListening();
+  engine.time.bookVisual(0, () => undefined);
+  expect(wakes).toBe(1);
+});
+
+test('a paused run needs no frames for what is still to come, and resuming asks for them again', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(sayWaitSay));
+  await engine.play(1);
+  clock.advance(0);
+  expect(engine.hasVisualsComing()).toBe(true);
+  let wakes = 0;
+  engine.onVisualsComing(() => (wakes += 1));
+
+  engine.pause();
+  expect(engine.hasVisualsComing()).toBe(false);
+  expect(wakes).toBe(0);
+  engine.resume();
+
+  expect(engine.hasVisualsComing()).toBe(true);
+  expect(wakes).toBe(1);
+});

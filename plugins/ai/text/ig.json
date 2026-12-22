@@ -3,6 +3,7 @@
   "description": "Jụọ AI gbasara ọrụ gị: ndụmọdụ mgbe mmemme gị mehiere, egwu e mere site n'okwu ole na ole, ma ọ bụ mkparịta ụka gbasara ihe i mere. Ọ chọrọ sava a na-ekerịta nwere akụkụ AI ya ka a hazie ya.",
   "tools": {
     "ask": "Jụọ",
+    "askButton": "Jụọ AI",
     "askLine": "Azịza gbasara ọrụ a"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Nye m ndụmọdụ",
       "explain": "Kọwaa ọrụ m",
-      "fix": "Dozie ya"
+      "fix": "Dozie ya",
+      "firstTune": "Mee obere egwu iji malite",
+      "firstDrawing": "See ihe nwere ọtụtụ agba",
+      "ideas": "Gịnị ka m ga-emeli ebe a?",
+      "beat": "Tinye ụda ịgba n'egwu m",
+      "drawing": "Mee ka eserese m nwekwuo agba",
+      "next": "Gịnị ka m ga-atinye ọzọ?"
     },
     "tune": {
-      "happy": "Mee egwu obi ụtọ"
+      "happy": "Mee egwu obi ụtọ",
+      "calm": "Mee egwu dị nwayọ, dị jụụ",
+      "parts": "Mee egwu nwere akụkụ abụọ"
     }
   },
   "debugger": {
@@ -85,7 +94,9 @@
   "status": {
     "checking": "Ana m eleba sava anya…",
     "asking": "Ana m eche echiche…",
-    "stillWorking": "M ka na-arụ ya. Azịza ogologo nwere ike iwe nkeji ole na ole."
+    "stillWorking": "M ka na-arụ ya. Azịza ogologo nwere ike iwe nkeji ole na ole.",
+    "slow": "Nke a na-ewe oge karịa ka ọ na-adị. Ị nwere ike ịnọgide na-eche, ma ọ bụ pịa Kwụsị.",
+    "verySlow": "Azịza adịghị kemgbe ihe karịrị nkeji 2. Ị nwere ike ịnọgide na-eche, ma ọ bụ kwụsị ma nwaa ọzọ emechaa."
   },
   "problems": {
     "noAnswer": "Sava azaghị. Lelee na ọ na-agba, wee nwaa ọzọ.",
@@ -112,7 +123,11 @@
     "note": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
     "save": "Chekwaa mkparịta ụka ahụ",
     "showBlocks": "Gosi ngọngọ ndị a n'oghere ọrụ",
-    "learnMore": "Mụtakwuo"
+    "learnMore": "Mụtakwuo",
+    "stop": "Kwụsị azịza ahụ",
+    "stopped": "Ị kwụsịrị azịza a.",
+    "tryAgain": "Nwaa ọzọ",
+    "edit": "Dezie ozi ahụ"
   },
   "put": {
     "where": "Ebee ka o kwesịrị ịga?",

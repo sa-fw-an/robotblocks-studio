@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'sampler.title',
   description: 'sampler.description',
-  icon: 'speaker',
+  icon: 'soundBars',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

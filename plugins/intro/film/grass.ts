@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { FLOWER, GRASS_TINTS } from '../colors';
+import { addBackFaces } from './back-faces';
 import { distanceFromHillTop, groundHeight, isInLake, isKeptClear, TURTLE_HILL } from './land';
 import type { Spot } from './land';
 import { smoothstep } from './easing';
@@ -11,8 +12,8 @@ import type { Wind } from './wind';
 const CHUNK = 16;
 // The field reaches past the bottom of the first and last wide shots, so no bare edge shows there.
 const FIELD = { left: -64, right: 64, back: -48, front: 64 };
-const GRASS_PER_SQUARE_METRE = 34;
-const GRASS_LIMIT = 66000;
+const GRASS_PER_SQUARE_METRE = 46;
+const GRASS_LIMIT = 95000;
 const FLOWER_COUNT = 1400;
 const FLOWER_AREA = { left: -30, width: 60, back: -16, depth: 44 };
 // Where the camera looks closely: grass is thickest here and thins out with distance.
@@ -36,17 +37,6 @@ const isBare = (spot: Spot): boolean => isInLake(spot) || isKeptClear(spot);
 
 // The grass on the turtle's hill top is short, like a mown lawn, so the sleeping turtle stays in sight.
 const hillTrim = (spot: Spot): number => 0.3 + 0.7 * smoothstep(1.5, 4, distanceFromHillTop(spot));
-
-// Each triangle twice, once facing each way, both with the same normals. A two-sided material would turn
-// the normals round on the back face instead, so a blade or flower seen from behind would point down and go black.
-function addBackFaces(geometry: THREE.BufferGeometry): void {
-  const front = Array.from(geometry.getIndex()?.array ?? []);
-  const back: number[] = [];
-  for (let i = 0; i < front.length; i += 3) {
-    back.push(front[i] ?? 0, front[i + 2] ?? 0, front[i + 1] ?? 0);
-  }
-  geometry.setIndex([...front, ...back]);
-}
 
 // One blade: three bends from a wide base to a sharp tip, curving forward. uv.y goes 0 at the base to 1 at the tip.
 function bladeGeometry(): THREE.BufferGeometry {

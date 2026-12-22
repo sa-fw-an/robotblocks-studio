@@ -17,25 +17,30 @@
   "push": {
     "label": "empujar",
     "slots": { "value": "valor" },
-    "help": "Pone un valor encima de la pila."
+    "help": "Pone un valor encima de la pila.",
+    "searchWords": "lista, añadir, guardar"
   },
   "pop": {
     "label": "sacar",
-    "help": "Quita el valor de encima de la pila y lo devuelve. Una pila vacía da 0."
+    "help": "Quita el valor de encima de la pila y lo devuelve. Una pila vacía da 0.",
+    "searchWords": "lista, quitar, tomar"
   },
   "index": {
     "label": "índice de la pila",
     "slots": { "index": "índice" },
-    "help": "Devuelve el valor en este lugar de la pila, contando desde 1. -1 es el último valor."
+    "help": "Devuelve el valor en este lugar de la pila, contando desde 1. -1 es el último valor.",
+    "searchWords": "lista, elemento, leer"
   },
   "set-entry": {
     "label": "poner en la pila",
     "slots": { "index": "índice", "value": "valor" },
-    "help": "Pone un valor en este lugar de la pila, contando desde 1."
+    "help": "Pone un valor en este lugar de la pila, contando desde 1.",
+    "searchWords": "lista, elemento, cambiar"
   },
   "length": {
     "label": "largo de la pila",
-    "help": "Devuelve cuántos valores hay en la pila."
+    "help": "Devuelve cuántos valores hay en la pila.",
+    "searchWords": "lista, tamaño, contar"
   },
   "is-empty": {
     "label": "¿pila vacía?",
@@ -43,7 +48,8 @@
   },
   "empty": {
     "label": "vaciar pila",
-    "help": "Quita todos los valores de la pila."
+    "help": "Quita todos los valores de la pila.",
+    "searchWords": "lista, borrar, limpiar"
   },
   "reverse": {
     "label": "invertir pila",
@@ -51,7 +57,8 @@
   },
   "heap": {
     "label": "pila",
-    "help": "Devuelve toda la pila como texto, como [1, 2, 3]."
+    "help": "Devuelve toda la pila como texto, como [1, 2, 3].",
+    "searchWords": "lista, memoria"
   },
   "show-heap": {
     "label": "mostrar pila",
@@ -85,17 +92,20 @@
   "set": {
     "label": "fijar valor",
     "slots": { "name": "nombre", "key": "clave", "value": "valor" },
-    "help": "Guarda un valor bajo esta clave en el diccionario con este nombre."
+    "help": "Guarda un valor bajo esta clave en el diccionario con este nombre.",
+    "searchWords": "diccionario, guardar, clave"
   },
   "get": {
     "label": "obtener valor",
     "slots": { "name": "nombre", "key": "clave" },
-    "help": "Devuelve el valor bajo esta clave en el diccionario con este nombre, o 0 si no hay ninguno."
+    "help": "Devuelve el valor bajo esta clave en el diccionario con este nombre, o 0 si no hay ninguno.",
+    "searchWords": "diccionario, leer, clave"
   },
   "dictionary": {
     "label": "diccionario",
     "slots": { "name": "nombre" },
-    "help": "Devuelve todo el diccionario como texto, como {\"clave\": 0}."
+    "help": "Devuelve todo el diccionario como texto, como {\"clave\": 0}.",
+    "searchWords": "lista, guardar"
   },
   "show-dictionary": {
     "label": "mostrar diccionario",

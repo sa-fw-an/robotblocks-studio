@@ -9,7 +9,7 @@
     "help": "Clique pour ouvrir le Curseur de hauteur. Chaque bloc hertz à l'intérieur donne un curseur qui va d'une octave sous sa fréquence à une octave au-dessus."
   },
   "save": "Enregistrer comme action",
-  "hint": "Fais glisser un curseur, ou utilise les touches fléchées pour bouger d'un demi-ton (Maj pour une octave).",
+  "hint": "Fais glisser un curseur, ou utilise les touches fléchées (Maj pour une octave).",
   "slider": "Curseur {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Déplacer vers le haut",
@@ -17,11 +17,30 @@
   "reset": "Réinitialiser",
   "actionName": "curseur",
   "steps": {
-    "save": "Enregistrer les curseurs comme action"
+    "save": "Enregistrer les curseurs comme action",
+    "makeSlides": "Créer des blocs avec les glissements enregistrés"
   },
   "toolDescription": "Fais glisser pour trouver n'importe quelle hauteur",
   "play": "Jouer",
   "stop": "Arrêter",
   "playingStatus": "Lecture du curseur {number}",
-  "made": "Action du curseur de hauteur créée. Annuler la retire."
+  "made": "Action du curseur de hauteur créée. Annuler la retire.",
+  "record": "Enregistrer",
+  "stopRecording": "Arrêter l'enregistrement",
+  "recording": "Enregistrement en cours. Fais glisser un curseur, et relâche-le pour un silence.",
+  "recorded": "Glissements enregistrés",
+  "playRecording": "Jouer l'enregistrement",
+  "playingRecording": "Lecture des glissements enregistrés",
+  "deleteRecording": "Supprimer",
+  "stepSize": "Taille du pas",
+  "stepSizes": {
+    "12": "Demi-ton",
+    "24": "Quart de ton",
+    "120": "10 cents",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Blocs des glissements créés. Annuler les retire.",
+  "slidesUpdated": "Blocs des glissements mis à jour. Annuler revient en arrière.",
+  "updateBlocks": "Mettre à jour les blocs",
+  "makeBlocks": "Créer les blocs"
 }

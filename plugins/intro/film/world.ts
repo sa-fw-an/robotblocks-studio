@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js';
 import { AIR, GROUND, LIGHTS } from '../colors';
 import { smoothstep } from './easing';
 import { groundHeight, seeded } from './land';
@@ -11,6 +10,8 @@ import type { Background } from './mountains';
 import { fbm } from './noise';
 import { paintPixels } from './painted-texture';
 import { makeFlowers, makeGrass } from './grass';
+import { makeVisibleSky } from './sky';
+import type { SkyAir } from './sky';
 import { makeTown } from './town';
 import { makeTrees } from './trees';
 
@@ -20,7 +21,6 @@ const GROUND_SIZE = 560;
 const GROUND_STEPS = 260;
 const GROUND_DETAIL_REPEAT = 90;
 const GROUND_DETAIL_SIZE = 128;
-const SKY_SIZE = 3000;
 
 /** The lights the film changes over time. */
 type WorldLights = {
@@ -31,8 +31,7 @@ type WorldLights = {
 
 /** What the film changes in the world over time. */
 export type World = {
-  // Where the sun is, as a direction; the sky is drawn from it.
-  sunPosition: THREE.Vector3;
+  air: SkyAir;
   fog: THREE.FogExp2;
   wind: { value: number };
   lake: Lake;
@@ -131,23 +130,18 @@ function makeLights(scene: THREE.Scene): WorldLights {
   return { sun, moon, sky };
 }
 
-function makeSky(sunPosition: THREE.Vector3): Sky {
-  const sky = new Sky();
-  sky.scale.setScalar(SKY_SIZE);
-  const uniforms = sky.material.uniforms;
-  uniforms.turbidity = { value: 6 };
-  uniforms.rayleigh = { value: 2 };
-  uniforms.sunPosition = { value: sunPosition };
-  return sky;
-}
-
 /** Builds the whole world into `scene`: land, grass, flowers, trees, a lake, a town, mountains, clouds, sky and
     light. It uses one seeded list of random numbers, so it is the same every time. */
 export function buildWorld(scene: THREE.Scene): World {
   const random = seeded(WORLD_SEED);
   const wind = { value: 0 };
-  const sunPosition = new THREE.Vector3();
-  const sky = makeSky(sunPosition);
+  const air = {
+    sunPosition: new THREE.Vector3(),
+    dust: { value: 0 },
+    blue: { value: 0 },
+    night: { value: 0 },
+  };
+  const sky = makeVisibleSky(air);
   const fog = new THREE.FogExp2(AIR.fogDusk, FOG_DENSITY);
   scene.fog = fog;
   const background = { mountains: makeMountains(), clouds: makeClouds(random), haze: makeHaze() };
@@ -164,5 +158,5 @@ export function buildWorld(scene: THREE.Scene): World {
   scene.add(...makeGrass(random, wind), makeFlowers(random), ...makeTrees(random, wind));
   scene.add(...town.map((house) => house.house));
   const windows = town.map((house) => house.glass);
-  return { sunPosition, fog, wind, lake, background, lights: makeLights(scene), windows };
+  return { air, fog, wind, lake, background, lights: makeLights(scene), windows };
 }

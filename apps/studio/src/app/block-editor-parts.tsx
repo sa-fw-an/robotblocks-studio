@@ -1,12 +1,15 @@
 import { useMemo } from 'react';
 import {
   BlockHelpList,
+  Guide,
   HiddenProblemNotice,
   PaletteBar,
   Workspace,
   drawEditorBlocks,
+  findAddStartBlock,
   findMergeSpot,
   findToolOfStack,
+  hideOrShowBlocks,
   listPalettes,
   makeBlockEditor,
   makeFragments,
@@ -73,8 +76,11 @@ type EditorViews = Pick<
   AppWindowProps,
   | 'hiddenProblem'
   | 'showBlock'
+  | 'addStartBlock'
+  | 'hideOrShowBlocks'
   | 'palettes'
   | 'workspace'
+  | 'guide'
   | 'blockHelp'
   | 'blocksPicture'
   | 'mergeSpot'
@@ -87,10 +93,18 @@ export function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
     showBlock: (block) => {
       showBlock(editor, block);
     },
+    addStartBlock: findAddStartBlock(editor),
+    hideOrShowBlocks: () => {
+      hideOrShowBlocks(editor);
+    },
     palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
     workspace: <Workspace editor={editor} />,
+    guide:
+      editor.registry.helpPages.size === 0
+        ? undefined
+        : (showBlocks) => <Guide editor={editor} showBlocks={showBlocks} />,
     blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,
-    blocksPicture: () => drawEditorBlocks(editor, parts.source.read()),
+    blocksPicture: (project) => drawEditorBlocks(editor, project ?? parts.source.read()),
     mergeSpot: () => findMergeSpot(editor.layoutsFor(parts.source.read())),
   };
 }

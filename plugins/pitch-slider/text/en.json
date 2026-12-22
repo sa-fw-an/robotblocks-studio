@@ -6,10 +6,11 @@
   },
   "pitch-slider": {
     "label": "pitch slider",
-    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above."
+    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above.",
+    "searchWords": "glide, hertz, sound"
   },
   "save": "Save as action",
-  "hint": "Drag a slider, or use the arrow keys to move by a semitone (Shift for an octave).",
+  "hint": "Drag a slider, or use the arrow keys (Shift for an octave).",
   "slider": "Slider {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Move up",
@@ -17,11 +18,30 @@
   "reset": "Reset",
   "actionName": "slider",
   "steps": {
-    "save": "Save the sliders as an action"
+    "save": "Save the sliders as an action",
+    "makeSlides": "Make blocks of the recorded slides"
   },
   "toolDescription": "Slide to find any pitch",
   "play": "Play",
   "stop": "Stop",
   "playingStatus": "Playing slider {number}",
-  "made": "Made the pitch slider action. Undo takes it back."
+  "made": "Made the pitch slider action. Undo takes it back.",
+  "record": "Record",
+  "stopRecording": "Stop recording",
+  "recording": "Recording. Drag a slider to slide, and let go for a rest.",
+  "recorded": "Recorded slides",
+  "playRecording": "Play recording",
+  "playingRecording": "Playing the recorded slides",
+  "makeBlocks": "Make blocks",
+  "updateBlocks": "Update blocks",
+  "deleteRecording": "Delete",
+  "stepSize": "Step size",
+  "stepSizes": {
+    "12": "Semitone",
+    "24": "Quarter tone",
+    "120": "10 cents",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Made blocks of the recorded slides. Undo takes them back.",
+  "slidesUpdated": "Updated the blocks of the recorded slides. Undo takes it back."
 }

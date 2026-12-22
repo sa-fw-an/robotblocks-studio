@@ -26,6 +26,7 @@ export const SEA_WORDS: PlainObject = {
   count: 'Count',
   rendered: 'Rendered',
   nothing: 'Nothing',
+  long: 'Long',
   nothingToSave: 'There is nothing to save.',
 };
 

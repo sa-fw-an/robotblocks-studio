@@ -44,7 +44,6 @@ test('clicking a cell marks it, clears the rest of its step, and plays the note 
   expect(isMarked(1, 12)).toBe(true);
   expect(record.played.at(-1)?.hz).toBe(880);
   expect(record.played.at(-1)?.length).toBe(QUARTER_MILLISECONDS / 1000);
-  expect(record.unsavedWork).toEqual([true, true]);
 });
 
 test('the arrow keys move between cells and only one cell is a Tab stop', async () => {

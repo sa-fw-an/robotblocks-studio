@@ -75,19 +75,9 @@ test('a window keeps at least its minimum size, and stays inside the area', () =
   expect(place).toEqual({ x: 800, y: 0, width: 200, height: 600 });
 });
 
-test('new windows open stepped down from the corner, at least their minimum size', () => {
-  expect(firstPlace(0, { width: 200, height: 100 })).toEqual({
-    x: 16,
-    y: 16,
-    width: 420,
-    height: 320,
-  });
-  expect(firstPlace(1, { width: 500, height: 400 })).toEqual({
-    x: 48,
-    y: 48,
-    width: 500,
-    height: 400,
-  });
+test('new windows open stepped down from the corner, at least their minimum width, as tall as they need', () => {
+  expect(firstPlace(0, { width: 200, height: 100 })).toEqual({ x: 16, y: 16, width: 420 });
+  expect(firstPlace(1, { width: 500, height: 400 })).toEqual({ x: 48, y: 48, width: 500 });
 });
 
 test('broken stored memory is left out, so the tool opens as its definition says', () => {

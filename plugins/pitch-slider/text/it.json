@@ -9,7 +9,7 @@
     "help": "Clicca per aprire il Cursore dell'altezza. Ogni blocco hertz che ha dentro dà un cursore da un'ottava sotto la sua frequenza a un'ottava sopra."
   },
   "save": "Salva come azione",
-  "hint": "Trascina un cursore, o usa i tasti freccia per muoverti di un semitono (Shift per un'ottava).",
+  "hint": "Trascina un cursore, o usa i tasti freccia (Shift per un'ottava).",
   "slider": "Cursore {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Sposta su",
@@ -17,11 +17,30 @@
   "reset": "Azzera",
   "actionName": "cursore",
   "steps": {
-    "save": "Salva i cursori come azione"
+    "save": "Salva i cursori come azione",
+    "makeSlides": "Crea blocchi dagli scivolamenti registrati"
   },
   "toolDescription": "Scorri per trovare qualsiasi altezza",
   "play": "Suona",
   "stop": "Ferma",
   "playingStatus": "Sto suonando il cursore {number}",
-  "made": "Azione del cursore dell’altezza creata. Annulla la toglie."
+  "made": "Azione del cursore dell’altezza creata. Annulla la toglie.",
+  "record": "Registra",
+  "stopRecording": "Ferma la registrazione",
+  "recording": "Registrazione in corso. Trascina un cursore, e lascialo per una pausa.",
+  "recorded": "Scivolamenti registrati",
+  "playRecording": "Suona la registrazione",
+  "playingRecording": "Sto suonando gli scivolamenti registrati",
+  "deleteRecording": "Elimina",
+  "stepSize": "Ampiezza del passo",
+  "stepSizes": {
+    "12": "Semitono",
+    "24": "Quarto di tono",
+    "120": "10 centesimi",
+    "1200": "1 centesimo"
+  },
+  "slidesMade": "Blocchi degli scivolamenti creati. Annulla li toglie.",
+  "slidesUpdated": "Blocchi degli scivolamenti aggiornati. Annulla torna indietro.",
+  "updateBlocks": "Aggiorna blocchi",
+  "makeBlocks": "Crea blocchi"
 }

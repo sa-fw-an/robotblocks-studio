@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "积木",
+    "blocksHidden": "积木已隐藏",
+    "blocksShown": "积木已显示",
     "emptyWorkspace": "积木，空的",
     "stack": "第 {number} 组",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "保存于 {when}",
       "savedJustNow": "刚刚保存",
       "newProject": "新项目",
-      "newProjectAbout": "从一个空白工作空间开始",
+      "newProjectAbout": "从几个积木开始",
       "examples": "示例",
       "examplesAbout": "打开一个可以直接播放的项目",
       "myProjects": "我的项目",
-      "noProjects": "你做的项目都保存在这里，就在这个浏览器里。"
+      "noProjects": "你做的项目都保存在这里，就在这个浏览器里。",
+      "findProject": "查找项目",
+      "noProjectsMatch": "没有匹配的项目",
+      "projectMore": "{title} 的更多操作",
+      "renameProject": "重命名…",
+      "duplicateProject": "复制",
+      "downloadProject": "下载",
+      "deleteProject": "删除…",
+      "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
+    "errorDetails": {
+      "copy": "复制错误详情",
+      "copied": "错误详情已复制。里面没有你作品的任何内容。",
+      "notCopied": "无法复制错误详情。浏览器阻止了复制。"
+    },
     "spaces": {
       "toolbar": "工具栏",
       "palettes": "积木面板",
@@ -133,7 +148,9 @@
     "normal": "正常",
     "slow": "慢速",
     "speedNow": "{slow}（现在 {speed}）",
-    "noStartHint": "先添加一个“开始”积木，再按播放。",
+    "emptyHint": "把积木拖到这里，或打开{examples}。",
+    "noStartHint": "播放需要一个“开始”积木。",
+    "addStart": "添加“开始”积木",
     "runStatus": {
       "running": "正在运行",
       "paused": "已暂停",
@@ -144,7 +161,6 @@
       "saving": "正在保存…",
       "failed": "未保存"
     },
-    "seed": "种子 {seed}",
     "pieceFailed": "这部分停止工作了",
     "pieceOff": "{label}：{why}",
     "openSettings": "设置",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "帮助",
+      "guide": "指南",
       "blockHelp": "积木帮助",
       "shortcuts": "键盘快捷键",
       "about": "关于"
+    },
+    "guide": {
+      "title": "指南",
+      "close": "关闭指南",
+      "search": "在指南中查找",
+      "noMatches": "没有符合的页面。",
+      "allPages": "所有页面",
+      "previous": "上一页",
+      "next": "下一页",
+      "blocksHidden": "其中一些积木现在不在你的积木盒里。想用它们，请在这里选别的：{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "积木帮助",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "常规",
         "look": "外观和大小",
-        "plugins": "插件"
+        "online": "在线",
+        "plugins": "积木和工具"
       },
       "reset": "恢复默认",
       "scope": {
-        "user": "所有项目",
         "project": "这个项目"
       },
       "range": "从 {min} 到 {max}。",
@@ -262,14 +289,14 @@
       "label": "项目",
       "button": "{title}，项目菜单",
       "close": "关闭项目菜单",
-      "save": "保存",
-      "saveHelp": "在这台设备上保存为文件。",
-      "saveCopy": "保存副本",
-      "saveCopyHelp": "一个有相同积木的新文件。",
+      "save": "下载文件",
+      "saveHelp": "你的项目会自动保存。文件可以留着，也可以分享。",
+      "saveCopy": "下载副本",
+      "saveCopyHelp": "另一个文件，名称由你来取。",
       "open": "打开…",
       "openHelp": "从“我的项目”或文件打开项目。",
       "newProject": "新建",
-      "newProjectHelp": "从一个空白工作空间开始。",
+      "newProjectHelp": "从几个积木开始。",
       "examples": "示例…",
       "examplesHelp": "现成的项目，可以播放和修改。",
       "export": "导出…",
@@ -283,7 +310,16 @@
       "missingBlocks": "它的一些积木应用里还没有",
       "openFailed": "这个示例打不开。请确认已经联网，然后再试一次。",
       "search": "查找示例",
-      "noMatches": "没有符合搜索的示例。"
+      "noMatches": "没有符合搜索的示例。",
+      "show": "显示",
+      "groups": {
+        "all": "全部",
+        "starters": "入门推荐",
+        "songs": "歌曲",
+        "sounds": "节奏与音阶",
+        "drawing": "绘画",
+        "games": "游戏"
+      }
     },
     "shortcuts": {
       "title": "键盘快捷键",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "保存到文件"
+          "action": "下载文件"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "隐藏或显示侧边面板"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隐藏或显示积木"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+空格键",
           "action": "让舞台占满屏幕，或者放回它的窗口"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "在工具窗口中：播放或停止该工具"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "向上或向下移动视图"
@@ -489,7 +533,9 @@
     "export": {
       "working": "正在制作 {name}…",
       "done": "{name} 做好了。",
-      "failed": "{name} 没能做出来。"
+      "failed": "{name} 没能做出来。",
+      "cancel": "取消",
+      "cancelled": "已取消{name}。"
     },
     "toolsList": {
       "search": "查找工具",
@@ -529,10 +575,11 @@
       "blocks": "积木",
       "tools": "工具",
       "add": "添加",
-      "addTitle": "添加插件",
+      "moreBlocks": "更多积木",
+      "moreTools": "更多工具",
       "showPanel": "显示侧边面板",
       "hidePanel": "隐藏侧边面板",
-      "nothingToAdd": "所有插件都已经在你的组合里了"
+      "nothingToAdd": "这里的都已经在你的组合里了"
     },
     "phone": {
       "bar": "视图",
@@ -562,7 +609,17 @@
     "untitled": "未命名",
     "projectName": "项目名称",
     "noProjects": "还没有项目。新建一个开始吧。",
-    "deleteQuestion": "删除这个项目吗？删除后不能恢复。",
+    "deleteQuestion": "删除这个项目吗？{days} 天内可以在“我的项目”的“最近删除”中找回。",
+    "recentlyDeleted": {
+      "title": "最近删除",
+      "help": "删除的项目会连同里面的一切在这里保留 {days} 天，之后就永久消失。",
+      "none": "这里没有项目。",
+      "restore": "恢复",
+      "deleteForever": "永久删除",
+      "deleteForeverQuestion": "要永久删除这个项目吗？删除后不能恢复。",
+      "moved": "{title} 已移到“最近删除”。",
+      "restored": "{title} 已回到“我的项目”。"
+    },
     "exportAll": "全部导出",
     "importBackup": "导入备份…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "select": "选择积木",
+    "hideBlocks": "隐藏积木",
+    "showBlocks": "显示积木",
     "blockMenu": "积木菜单",
     "workspaceMenu": "工作空间菜单",
     "help": "帮助",

@@ -125,9 +125,12 @@ Every block needs a label, a name for each slot, and a help line in `text/en.jso
 "pause": {
   "label": "pause",
   "slots": { "seconds": "seconds" },
-  "help": "Waits this many seconds."
+  "help": "Waits this many seconds.",
+  "searchWords": "wait, rest, hold"
 }
 ```
+
+`searchWords` is optional: other words a learner may type to find the block, separated by a comma and a space. Translate the idea, not the word. Search shows a block whose label is exactly what was typed first, then blocks with exactly that search word.
 
 ## 9. An example (for blocks beginners use)
 

@@ -38,6 +38,13 @@
     "hiddenFifths": "छिपे पाँचवें",
     "hiddenOctaves": "छिपे ऑक्टेव"
   },
+  "intervals": {
+    "caption": "सबसे नीचे के सुर से अंतराल",
+    "notes": "सुर",
+    "interval": "अंतराल",
+    "semitones": "सेमीटोन",
+    "withOctaves": "{interval}, और ऑक्टेव: {octaves}"
+  },
   "toolLine": "चलते समय मानों को बदलते देखें",
   "play": "बजाएं",
   "statusLine": {

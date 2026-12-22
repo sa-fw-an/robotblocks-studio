@@ -1,0 +1,79 @@
+import type { ReplaceKeeper } from '@rbs/plugin-api';
+import type { AssetFiles, OpenProblem } from '@rbs/program';
+import { blobWrites } from './asset-blobs';
+import type { Autosave } from './autosave';
+import { forgetLeftBlankProject, isOpenProjectBlank } from './blank-project';
+import type { OtherTabs } from './other-tabs';
+import * as store from './project-store';
+import type { ProjectStorageParts } from './project-storage';
+
+/** The storage part's parts once it runs: what it was given, autosave and the other-tab warning. */
+export type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
+
+/** Where the id of the last opened project is kept, so the app opens it again next time. */
+export const LAST_PROJECT_KEY = 'lastProject';
+
+/** The open project as project file text. Every save says which version of the app saved it. */
+export function saveProjectText(running: Running): string {
+  running.program.setAppVersion(running.appVersion);
+  return running.program.save();
+}
+
+/** Opens project text in place of the open project. Anything waiting for the old project is saved first,
+    and a blank one left behind goes. */
+export async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
+  await running.autosave.flush();
+  const left = running.program.read();
+  const isLeftBlank = isOpenProjectBlank(running.program);
+  const problems = running.program.open(projectText);
+  const id = running.program.read().id;
+  running.otherTabs.announce(id);
+  await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
+  if (isLeftBlank) await forgetLeftBlankProject(running, left, id);
+  return problems;
+}
+
+/** Stores a project's files, then opens it and stores it as its own entry in My Projects.
+    The files go first, so the editor's thumbnails find them as soon as the project shows. */
+export async function openAsNewEntry(
+  running: Running,
+  projectText: string,
+  assetFiles: AssetFiles,
+): Promise<OpenProblem[]> {
+  await running.database.write(await blobWrites(store.assetsOf(projectText), assetFiles));
+  const problems = await openText(running, projectText);
+  await running.database.write(store.projectWrites(saveProjectText(running)));
+  return problems;
+}
+
+// Only a project with blocks the user made has anything worth keeping. Each keeper finishes before the next one starts.
+async function keepOldProject(running: Running, keepers: readonly ReplaceKeeper[], title: string) {
+  const { program } = running;
+  if (program.read().stacks.length === 0 || isOpenProjectBlank(program)) return;
+  for (const keep of keepers) await keep({ title });
+}
+
+/** Puts another project into the open one: its blocks, files, title and last change, under the open project's
+    id and creation date, so My Projects keeps one card for it. The plugins' keepers run first, so they can keep a
+    copy of the old one, like a save point, and `app.projectReplaced` tells plugins once it is done. The old device
+    file is forgotten: Save writes to it only if it is opened again. */
+export async function replaceOpenProject(
+  running: Running,
+  projectText: string,
+  assetFiles: AssetFiles,
+): Promise<OpenProblem[]> {
+  await running.autosave.flush();
+  const title = store.summaryOf(projectText)?.title ?? '';
+  await keepOldProject(running, running.replaceKeepers(), title);
+  const open = running.program.read();
+  const withId = store.withField(projectText, 'id', open.id);
+  const intoOpen = store.withField(withId, 'created', open.created);
+  await running.database.write([{ store: 'fileHandles', key: open.id, remove: true }]);
+  try {
+    return await openAsNewEntry(running, intoOpen, assetFiles);
+  } finally {
+    // Told even when storing fails after the project opened: the old one is gone from the screen by then.
+    const isReplaced = running.program.read() !== open;
+    if (isReplaced) running.messages.send('app.projectReplaced', { id: open.id });
+  }
+}

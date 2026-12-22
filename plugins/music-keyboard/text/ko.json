@@ -22,7 +22,7 @@
   "splitNote": "{number}번 음표를 둘로 나누기",
   "delete": "삭제",
   "deleteNote": "{number}번 음표 삭제",
-  "hint": "건반을 연주하면 음표가 녹음돼요. 컴퓨터 키보드의 A부터 ;까지, W부터 P까지로도 연주할 수 있어요.",
+  "hint": "건반을 연주하면 음표가 녹음돼요. 컴퓨터 키보드의 A부터 ;까지, W부터 P까지로도 연주할 수 있고, Z는 쉼표를 넣어요.",
   "midi": {
     "ready": "MIDI 연결하기",
     "connected": "MIDI 연결됨",
@@ -55,5 +55,11 @@
     "hertz": "헤르츠",
     "drum": "드럼",
     "add": "이 건반 추가"
-  }
+  },
+  "instrument": "악기",
+  "restKey": "쉼표 넣기",
+  "changeKeys": "{number}번 음표의 새 건반 연주하기",
+  "replaceHint": "{number}번 음표의 새 건반이나 화음을 연주하세요. Escape를 누르면 그대로 둬요.",
+  "updated": "음표 블록을 업데이트했어요. 실행 취소로 되돌릴 수 있어요.",
+  "updateBlocks": "블록 업데이트"
 }

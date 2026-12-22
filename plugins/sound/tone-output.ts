@@ -11,6 +11,8 @@ import type { ToneVoice } from './tone-voice';
 const UNLOCK_WAIT_SECONDS = 1;
 // Fades instead of cuts, because cutting a sound makes a click.
 const STEAL_FADE_SECONDS = 0.01;
+// About the time between two moves of a dragged slider, so a bend joins them without steps.
+const BEND_SECONDS = 0.03;
 // A voice is let go a little after its fade-out ends, so it is silent by then.
 const LET_GO_MARGIN_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
@@ -164,6 +166,9 @@ export function makeToneOutput(): ToneOutput {
     outputDelay: readOutputDelay,
     loadSample: (url) => loadSample(voices, url),
     startVoice: (request) => startVoice(voices, request),
+    bendVoice: (id, hz, at) => {
+      voices.playing.get(id)?.bend?.(hz, BEND_SECONDS, at);
+    },
     stopVoice: (id, at) => {
       voices.playing.get(id)?.fader.gain.rampTo(0, STEAL_FADE_SECONDS, at);
     },

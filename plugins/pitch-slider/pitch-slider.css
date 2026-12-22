@@ -1,8 +1,25 @@
 /* The Pitch Slider. Colours come only from the theme's CSS variables. */
 
-/* The sliders share the width, side by side in the middle; each one's track fills the height the window has. */
+/* The step size, the sliders, which take the height left, then the recording. */
 .pitch-slider-body {
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pitch-slider-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* The sliders share the width, side by side in the middle; each one's track fills the height the window has. */
+.pitch-slider-sliders {
+  display: flex;
+  flex: 1;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
@@ -60,4 +77,23 @@
       background-color var(--rbs-motion-fast) var(--rbs-ease-out),
       border-color var(--rbs-motion-fast) var(--rbs-ease-out);
   }
+}
+
+/* The recording's line of pitch over time, stretched to the card's width. */
+.pitch-slider-line {
+  width: 100%;
+  height: 3.75rem;
+}
+
+.pitch-slider-line path {
+  fill: none;
+  stroke: var(--ui-accent);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Time runs with the words, so the line starts at the right in a right-to-left language. */
+[dir='rtl'] .pitch-slider-line {
+  transform: scaleX(-1);
 }

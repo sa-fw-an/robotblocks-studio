@@ -9,7 +9,7 @@ export type { InstalledPlugin, ProgramSetup } from './program-setup';
 export { markStack } from './links';
 export { isFields } from './project-shape';
 export type { Fields } from './project-shape';
-export { ProjectFileError } from './read-project-file';
+export { ProjectFileError, readProjectFile } from './read-project-file';
 export type { ProjectFileProblem } from './read-project-file';
 export { readSaveFile, writeSaveFile, ZIP_ENTRY_TIME } from './save-file';
 export type { AssetFiles, SaveFileContents } from './save-file';

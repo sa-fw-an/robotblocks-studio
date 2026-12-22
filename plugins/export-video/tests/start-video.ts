@@ -100,6 +100,8 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
       },
       blocksPicture: () => '',
       playerPage: () => Promise.resolve(''),
+      showProgress: () => undefined,
+      signal: new AbortController().signal,
     };
     return exporter.run(ANY_PROJECT, ctx);
   };

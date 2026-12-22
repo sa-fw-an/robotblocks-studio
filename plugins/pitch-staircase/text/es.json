@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "escalera de tonos",
-    "help": "Haz clic para abrir la Escalera de tonos. Cada bloque de tono o de hercios que tenga dentro es un escalón; haz clic en un escalón para añadir otro a una razón de distancia."
+    "help": "Haz clic para abrir la Escalera de tonos. Cada bloque de tono o de hercios que tenga dentro es un escalón; haz clic en un escalón para añadir otro a una razón de distancia.",
+    "searchWords": "razón, hercios, escalones"
   },
   "playChord": "Tocar acorde",
   "playScale": "Tocar subiendo y bajando",

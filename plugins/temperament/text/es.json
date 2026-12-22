@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "temperamento",
-    "help": "Haz clic para abrir la herramienta Temperamento. Pon dentro un bloque poner temperamento para empezar desde su afinación."
+    "help": "Haz clic para abrir la herramienta Temperamento. Pon dentro un bloque poner temperamento para empezar desde su afinación.",
+    "searchWords": "afinación, entonación"
   },
   "tuning": "Temperamento",
   "base": "Altura base",

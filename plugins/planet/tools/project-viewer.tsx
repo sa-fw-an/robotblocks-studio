@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { SharedProject } from '../read-projects';
 import { makerLine } from './project-card';
+import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture, TagList } from './project-picture';
 import { sayWhen } from './relative-time';
 import { useTakeFocus } from './take-focus';
@@ -55,6 +56,9 @@ function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
         close={props.close}
         askToReport={props.askToReport}
       />
+      <p role="status" className="planet-status">
+        {planet.message}
+      </p>
       <p className="planet-quiet">{find('viewer.remixNote')}</p>
     </div>
   );
@@ -89,8 +93,9 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
         <ProjectPicture
           src={picture}
           alt={find('card.pictureAlt').replace('{title}', project.title)}
-          noPicture={find('card.noPicture')}
-        />
+        >
+          <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
+        </ProjectPicture>
         <ViewerWords {...props} titleId={titleId} />
       </div>
     </section>

@@ -26,7 +26,7 @@ export type Turtle = {
   controlPoint2: StagePoint;
 };
 
-/** One move or turn made inside a note, kept until the note's times are known: its turtle's stack, the stretches it
+/** One move or turn made inside a note, or between the notes of a tie or tuplet, kept until the note's times are known: its turtle's stack, the stretches it
  * went along in order, how its lines look, where it ends and faces then, and the degrees it turned on the way. */
 export type NoteStep = {
   stack: string;
@@ -37,6 +37,10 @@ export type NoteStep = {
   turned: number;
   // Fills and words made after this step in the note, drawn once its lines are whole.
   drawingsAfter: StageDrawing[];
+  // Made between two notes of a tie or tuplet, so it takes no time and is drawn as the next note starts.
+  isInstant: boolean;
+  // The number music gives the note it belongs to, once that note's blocks have run.
+  note: number | null;
 };
 
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
@@ -49,7 +53,7 @@ type TurtleThreadMemory = {
   isHollow: boolean;
   // null when no `wrap` block is around the blocks running: the project's wrap setting decides then.
   isWrapping: boolean | null;
-  // The moves and turns made inside the note being built, drawn once music plans the note.
+  // The moves and turns made for notes music has yet to time, drawn once it does.
   noteSteps: NoteStep[];
 };
 
@@ -71,11 +75,13 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     noteSteps: [],
   }),
   shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
-  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these.
+  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these; the Oscilloscope reads `penColor`.
   // A turtle not made yet is at home: the centre, facing up.
   statusFields: (thread, shared) => {
     const turtle = shared.turtles[thread.turtle];
-    return { x: turtle?.x ?? 0, y: turtle?.y ?? 0, heading: turtle?.heading ?? 0 };
+    const place = { x: turtle?.x ?? 0, y: turtle?.y ?? 0, heading: turtle?.heading ?? 0 };
+    if (turtle === undefined) return place;
+    return { ...place, penColor: { hue: turtle.hue, shade: turtle.shade, grey: turtle.grey } };
   },
 };
 

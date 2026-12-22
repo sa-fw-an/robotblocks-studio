@@ -39,6 +39,11 @@ vi.mock('tone', () => {
   function standIn(name: string) {
     return class {
       frequency = {
+        exponentialRampTo: (hz: number, seconds: number, time: number) => {
+          heard.calls.push(
+            `${name} bends to ${String(hz)} in ${String(seconds)} from ${String(time)}`,
+          );
+        },
         exponentialRampToValueAtTime: (hz: number, time: number) => {
           heard.calls.push(`${name} slides to ${String(hz)} by ${String(time)}`);
         },
@@ -115,6 +120,14 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
   expect(heard.calls).toEqual(
     expect.arrayContaining(['Synth plays [392,1,2]', 'Synth slides to 440 by 2.25']),
   );
+});
+
+test('a bend slides the synth from its pitch now', () => {
+  const voice = startSynthVoice('sine', NOTE, OUTPUT);
+
+  voice.bend?.(494, 0.03, 2.5);
+
+  expect(heard.calls).toContain('Synth bends to 494 in 0.03 from 2.5');
 });
 
 test('inside a crescendo the fader ramps over the note, so the voice ends at its end loudness', () => {

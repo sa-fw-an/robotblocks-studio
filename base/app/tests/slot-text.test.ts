@@ -16,6 +16,10 @@ test("a plugin slot type's text value is drawn in that slot type's words", () =>
   expect(slotValueText('sea.conch', 'sea.shell', findSlotType, findText)).toBe('conch');
 });
 
+test('a value only a plugin that is off can word draws as …, never as raw data', () => {
+  expect(slotValueText({ asset: 'a1' }, 'anything', findSlotType, findText)).toBe('…');
+});
+
 test('a base slot type draws text as it is', () => {
   expect(slotValueText('sea.conch', 'text', findSlotType, findText)).toBe('sea.conch');
 });

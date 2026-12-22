@@ -68,7 +68,18 @@
     "start": "Start",
     "action": "action {name}",
     "missing": "No action named {name}",
-    "dynamic": "It also calls an action whose name is worked out while it runs."
+    "dynamic": "It also calls an action whose name is worked out while it runs.",
+    "filter": "Find a stack by its name",
+    "noMatches": "No stack has that name.",
+    "callsItself": "It calls itself",
+    "callsItselfThrough": "It calls itself through {names}",
+    "loops": "These actions call themselves: {names}",
+    "zoom": {
+      "label": "Zoom",
+      "out": "Zoom out",
+      "in": "Zoom in",
+      "reset": "{percent}, back to normal size"
+    }
   },
   "stop": "Stop",
   "step": "Step",

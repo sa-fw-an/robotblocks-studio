@@ -92,13 +92,34 @@ export async function restoreFrom(
 ): Promise<string | undefined> {
   const saveFile = await (await openStorage(state)).readSaveFile(savePoint.id);
   if (saveFile === undefined) return 'missing';
-  return restoreSavePoint(state.api, saveFile);
+  const problem = await restoreSavePoint(state.api, saveFile);
+  if (problem === undefined) {
+    const { projectId, made } = savePoint;
+    state.api.messages.send('save-points.restored', { projectId, made });
+  }
+  return problem;
 }
 
-// A deleted project's save points can never be restored, so they go too.
+// A project deleted for good can never be opened again, so its save points go too.
 async function forgetProject(state: SavePointsState, projectId: string): Promise<void> {
   try {
     await (await openStorage(state)).removeProject(projectId);
+  } catch {
+    state.api.notify('storageFailed', { kind: 'error' });
+  }
+}
+
+// Named after what comes in, so the list says what this save point was kept before.
+function nameBeforeOpening(api: PluginApi, title: string): string {
+  if (title === '') return api.text.find('beforeOpeningUntitled');
+  return api.text.find('beforeOpening').replace('{title}', title);
+}
+
+/** Keeps the open project as a save point just before Replace puts another project in its place. A save point that
+    can't be written says so, and the project is replaced anyway, as the user asked. */
+async function keepBeforeReplace(state: SavePointsState, title: string): Promise<void> {
+  try {
+    await addSavePoint(state, nameBeforeOpening(state.api, title));
   } catch {
     state.api.notify('storageFailed', { kind: 'error' });
   }
@@ -112,7 +133,8 @@ export function listenToSavePoints(state: SavePointsState, listener: () => void)
   };
 }
 
-/** Starts the state for this plugin. Opening another project shows that project's save points in an open tool; deleting a project deletes its save points. */
+/** Starts the state for this plugin. Opening another project shows that project's save points in an open tool;
+    Replace keeps a save point of the old project first; deleting a project for good deletes its save points. */
 export function startSavePointsState(api: PluginApi): void {
   const shown: ShownSavePoints = { status: 'loading', projectId: '', savePoints: [] };
   const state: SavePointsState = { api, storage: undefined, shown, listeners: new Set() };
@@ -120,6 +142,7 @@ export function startSavePointsState(api: PluginApi): void {
   api.messages.on('program.opened', () => {
     if (state.listeners.size > 0) void loadSavePoints(state);
   });
+  api.files.beforeReplace(({ title }) => keepBeforeReplace(state, title));
   api.messages.on('app.projectDeleted', ({ data }) => {
     const projectId = isPlainObject(data) ? data.id : undefined;
     if (typeof projectId === 'string') void forgetProject(state, projectId);

@@ -32,6 +32,7 @@ export type WindowKeyParts = {
   kernel: Pick<Kernel, 'registry' | 'apiFor'>;
   // A shortcut that saves with an exporter, by full name, downloads the file as Export does.
   exportWith: (exporter: string) => void;
+  hideOrShowBlocks: () => void;
 };
 
 // Arriving in the workspace says how many blocks it holds, like "Workspace, 12 blocks".
@@ -53,7 +54,7 @@ function isFileAction(action: WindowKeyAction): action is 'save' | 'open' {
   return action === 'save' || action === 'open';
 }
 
-// Ctrl/Cmd+S writes back to the project's own file when it has one, like Settings › Save to a file.
+// Ctrl/Cmd+S writes back to the project's own file when it has one, like Download a file in the project menu.
 function doFileAction(action: 'save' | 'open', files: WindowKeyParts['files']): void {
   if (action === 'save') files.save('save');
   else files.open();
@@ -62,16 +63,19 @@ function doFileAction(action: 'save' | 'open', files: WindowKeyParts['files']): 
 // The stage remembers its size for each layout, so Shift Space changes the one shown now.
 type KeyParts = WindowKeyParts & { layoutSize: LayoutSize };
 
-type SettingAction = 'togglePalettes' | 'growOrShrinkStage';
+type ViewAction = 'togglePalettes' | 'growOrShrinkStage' | 'hideOrShowBlocks';
 
-// The keys that change a user setting, not the project or the run.
-function isSettingAction(action: WindowKeyAction): action is SettingAction {
-  return action === 'togglePalettes' || action === 'growOrShrinkStage';
+// The keys that change what shows, not the project or the run.
+function isViewAction(action: WindowKeyAction): action is ViewAction {
+  return (
+    action === 'togglePalettes' || action === 'growOrShrinkStage' || action === 'hideOrShowBlocks'
+  );
 }
 
-function doSettingAction(action: SettingAction, parts: KeyParts): void {
+function doViewAction(action: ViewAction, parts: KeyParts): void {
   // Focus in the panel moves to the rail's button that shows it again (rail/use-side-panel.ts).
   if (action === 'togglePalettes') togglePaletteBar(parts.userSettings);
+  else if (action === 'hideOrShowBlocks') parts.hideOrShowBlocks();
   else growOrShrinkStage(parts.userSettings, parts.layoutSize);
 }
 
@@ -95,8 +99,8 @@ function doAction(action: WindowKeyAction, parts: KeyParts, root: HTMLElement): 
     doFileAction(action, parts.files);
     return;
   }
-  if (isSettingAction(action)) {
-    doSettingAction(action, parts);
+  if (isViewAction(action)) {
+    doViewAction(action, parts);
     return;
   }
   if (isRunAction(action)) {

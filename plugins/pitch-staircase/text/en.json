@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "pitch staircase",
-    "help": "Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+    "help": "Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away.",
+    "searchWords": "ratio, hertz, steps"
   },
   "playChord": "Play chord",
   "playScale": "Play up and down",

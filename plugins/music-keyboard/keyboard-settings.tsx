@@ -2,15 +2,17 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
+import { InstrumentPicker } from './instrument-picker';
+import { HIGHEST_TEMPO, LOWEST_TEMPO, isTempo } from './tempo-limits';
 import type { MidiState } from './use-midi';
-
-const LOWEST_TEMPO = 30;
-const HIGHEST_TEMPO = 1000;
 
 type SettingsProps = {
   api: PluginApi;
   bpm: number;
   setBpm: (bpm: number) => void;
+  instrument: string;
+  setInstrument: (instrument: string) => void;
+  addRest: () => void;
   octave: number;
   setOctave: (octave: number) => void;
   midiState: MidiState;
@@ -44,7 +46,7 @@ function TempoBox({ api, bpm, setBpm }: SettingsProps): ReactNode {
         value={bpm}
         onChange={(event) => {
           const typed = Number(event.target.value);
-          if (typed >= LOWEST_TEMPO && typed <= HIGHEST_TEMPO) setBpm(typed);
+          if (isTempo(typed)) setBpm(typed);
         }}
       />
     </label>
@@ -93,11 +95,12 @@ function MidiButton({ api, midiState, connectMidi }: SettingsProps): ReactNode {
   );
 }
 
-/** The keyboard's settings above its keys: the tempo it records at, the metronome, its octave, adding a key, and MIDI. */
+/** The keyboard's settings above its keys: the tempo it records at, the instrument, the metronome, its octave, adding a key or a rest, and MIDI. */
 export function KeyboardSettings(props: SettingsProps): ReactNode {
   const { api } = props;
   return (
     <div className="music-keyboard-settings">
+      <InstrumentPicker {...props} />
       <TempoBox {...props} />
       <ToggleButton
         words={api.text.find('metronome')}
@@ -112,6 +115,9 @@ export function KeyboardSettings(props: SettingsProps): ReactNode {
         isOn={props.isAddingKey}
         toggle={props.toggleAddKey}
       />
+      <button type="button" aria-keyshortcuts="Z" onClick={props.addRest}>
+        {api.text.find('restKey')}
+      </button>
       <MidiButton {...props} />
     </div>
   );

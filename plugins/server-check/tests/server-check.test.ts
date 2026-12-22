@@ -182,3 +182,23 @@ test('call gives no-answer when no server address is set', async () => {
   });
   expect(fetchFake).not.toHaveBeenCalled();
 });
+
+test('call ends with no-answer, and closes its connection, when its stop signal aborts', async () => {
+  const signals: (AbortSignal | null | undefined)[] = [];
+  vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) => {
+    signals.push(signal);
+    return new Promise((_resolve, reject) => {
+      signal?.addEventListener('abort', () => {
+        reject(new Error('stopped'));
+      });
+    });
+  });
+  const check = await startServerCheck('http://localhost:8787');
+  const stop = new AbortController();
+
+  const answer = check.call('/ai/debug', { waitMs: 1000, stop: stop.signal });
+  stop.abort();
+
+  expect(await answer).toEqual({ isOk: false, error: 'no-answer' });
+  expect(signals[0]?.aborted).toBe(true);
+});

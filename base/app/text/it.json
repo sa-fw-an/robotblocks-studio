@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocchi",
+    "blocksHidden": "Blocchi nascosti",
+    "blocksShown": "Blocchi visibili",
     "emptyWorkspace": "Blocchi, vuoto",
     "stack": "Pila {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Salvato {when}",
       "savedJustNow": "Salvato proprio ora",
       "newProject": "Nuovo progetto",
-      "newProjectAbout": "Comincia con uno spazio di lavoro vuoto",
+      "newProjectAbout": "Comincia con qualche blocco da suonare",
       "examples": "Esempi",
       "examplesAbout": "Apri un progetto pronto da suonare",
       "myProjects": "I miei progetti",
-      "noProjects": "I progetti che crei restano qui, in questo browser."
+      "noProjects": "I progetti che crei restano qui, in questo browser.",
+      "findProject": "Trova un progetto",
+      "noProjectsMatch": "Nessun progetto corrisponde",
+      "projectMore": "Altro per {title}",
+      "renameProject": "Rinomina…",
+      "duplicateProject": "Duplica",
+      "downloadProject": "Scarica",
+      "deleteProject": "Elimina…",
+      "copyOf": "{title} copia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Qualcosa è andato storto. Se succede ancora, ricarica la pagina.",
+    "errorDetails": {
+      "copy": "Copia i dettagli dell'errore",
+      "copied": "Dettagli dell'errore copiati. Non contengono nulla del tuo progetto.",
+      "notCopied": "Non è stato possibile copiare i dettagli dell'errore. Il browser lo ha bloccato."
+    },
     "spaces": {
       "toolbar": "Barra degli strumenti",
       "palettes": "Tavolozze",
@@ -133,7 +148,9 @@
     "normal": "Normale",
     "slow": "Lento",
     "speedNow": "{slow} (ora {speed})",
-    "noStartHint": "Aggiungi un blocco Inizio, poi premi Suona.",
+    "emptyHint": "Trascina qui un blocco, oppure apri {examples}.",
+    "noStartHint": "Per suonare serve un blocco Inizio.",
+    "addStart": "Aggiungi un blocco Inizio",
     "runStatus": {
       "running": "In esecuzione",
       "paused": "In pausa",
@@ -144,7 +161,6 @@
       "saving": "Salvataggio…",
       "failed": "Non salvato"
     },
-    "seed": "Seme {seed}",
     "pieceFailed": "Questa parte ha smesso di funzionare",
     "pieceOff": "{label}: {why}",
     "openSettings": "Impostazioni",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Aiuto",
+      "guide": "Guida",
       "blockHelp": "Aiuto sui blocchi",
       "shortcuts": "Scorciatoie da tastiera",
       "about": "Informazioni"
+    },
+    "guide": {
+      "title": "Guida",
+      "close": "Chiudi la guida",
+      "search": "Cerca nella guida",
+      "noMatches": "Nessuna pagina corrisponde alla ricerca.",
+      "allPages": "Tutte le pagine",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "blocksHidden": "Alcuni di questi blocchi ora non sono nelle tue tavolozze. Per averli, scegli qualcos'altro in {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Aiuto sui blocchi",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Generale",
         "look": "Aspetto e dimensioni",
-        "plugins": "Plugin"
+        "online": "Online",
+        "plugins": "Blocchi e strumenti"
       },
       "reset": "Ripristina i valori predefiniti",
       "scope": {
-        "user": "Tutti i progetti",
         "project": "Questo progetto"
       },
       "range": "Da {min} a {max}.",
@@ -262,14 +289,14 @@
       "label": "Progetto",
       "button": "{title}, menu del progetto",
       "close": "Chiudi il menu del progetto",
-      "save": "Salva",
-      "saveHelp": "Tienilo come file su questo dispositivo.",
-      "saveCopy": "Salva una copia",
-      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "save": "Scarica un file",
+      "saveHelp": "Il tuo progetto si salva da solo. Il file è tuo, da tenere o condividere.",
+      "saveCopy": "Scarica una copia",
+      "saveCopyHelp": "Un secondo file, con il nome che scegli.",
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
-      "newProjectHelp": "Comincia con uno spazio di lavoro vuoto.",
+      "newProjectHelp": "Comincia con qualche blocco da suonare.",
       "examples": "Esempi…",
       "examplesHelp": "Progetti già pronti da suonare e cambiare.",
       "export": "Esporta…",
@@ -283,7 +310,16 @@
       "missingBlocks": "Alcuni dei suoi blocchi non sono ancora nell'app",
       "openFailed": "Non è stato possibile aprire questo esempio. Controlla di essere online, poi riprova.",
       "search": "Trova un esempio",
-      "noMatches": "Nessun esempio corrisponde alla tua ricerca."
+      "noMatches": "Nessun esempio corrisponde alla tua ricerca.",
+      "show": "Mostra",
+      "groups": {
+        "all": "Tutti",
+        "starters": "Per iniziare",
+        "songs": "Canzoni",
+        "sounds": "Ritmo e scale",
+        "drawing": "Disegno",
+        "games": "Giochi"
+      }
     },
     "shortcuts": {
       "title": "Scorciatoie da tastiera",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Salva in un file"
+          "action": "Scarica un file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Nascondi o mostra il pannello laterale"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Nascondi o mostra i blocchi"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Spazio",
           "action": "Il palco riempie lo schermo, o torna nella sua finestra"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Nella finestra di uno strumento: suona o ferma lo strumento"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Sposta la vista in su o in giù"
@@ -489,7 +533,9 @@
     "export": {
       "working": "Sto creando {name}…",
       "done": "{name} è pronto.",
-      "failed": "Non è stato possibile creare {name}."
+      "failed": "Non è stato possibile creare {name}.",
+      "cancel": "Annulla",
+      "cancelled": "{name} è stato annullato."
     },
     "toolsList": {
       "search": "Trova uno strumento",
@@ -529,10 +575,11 @@
       "blocks": "Blocchi",
       "tools": "Strumenti",
       "add": "Aggiungi",
-      "addTitle": "Aggiungi plugin",
+      "moreBlocks": "Altri blocchi",
+      "moreTools": "Altri strumenti",
       "showPanel": "Mostra il pannello laterale",
       "hidePanel": "Nascondi il pannello laterale",
-      "nothingToAdd": "Ogni plugin è già nel tuo set"
+      "nothingToAdd": "Tutto quello che è qui è già nel tuo set"
     },
     "phone": {
       "bar": "Viste",
@@ -562,7 +609,17 @@
     "untitled": "Senza nome",
     "projectName": "Nome del progetto",
     "noProjects": "Ancora nessun progetto. Creane uno nuovo per cominciare.",
-    "deleteQuestion": "Eliminare questo progetto? Non si può annullare.",
+    "deleteQuestion": "Eliminare questo progetto? Per {days} giorni puoi riprenderlo da Eliminati di recente, in I miei progetti.",
+    "recentlyDeleted": {
+      "title": "Eliminati di recente",
+      "help": "Un progetto eliminato aspetta qui {days} giorni, con tutto quello che contiene. Poi sparisce per sempre.",
+      "none": "Qui non aspetta niente.",
+      "restore": "Ripristina",
+      "deleteForever": "Elimina per sempre",
+      "deleteForeverQuestion": "Eliminare questo progetto per sempre? Non si può annullare.",
+      "moved": "{title} ora è in Eliminati di recente.",
+      "restored": "{title} è tornato in I miei progetti."
+    },
     "exportAll": "Esporta tutto",
     "importBackup": "Importa un backup…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "Ingrandisci",
     "zoomOut": "Rimpicciolisci",
     "select": "Seleziona blocchi",
+    "hideBlocks": "Nascondi blocchi",
+    "showBlocks": "Mostra blocchi",
     "blockMenu": "Menu del blocco",
     "workspaceMenu": "Menu dello spazio di lavoro",
     "help": "Aiuto",

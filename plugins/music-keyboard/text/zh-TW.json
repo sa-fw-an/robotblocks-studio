@@ -22,7 +22,7 @@
   "splitNote": "把第 {number} 個音符分成兩個",
   "delete": "刪除",
   "deleteNote": "刪除第 {number} 個音符",
-  "hint": "彈奏琴鍵來錄下音符。電腦鍵盤的 A 到 ; 和 W 到 P 也可以彈。",
+  "hint": "彈奏琴鍵來錄下音符。電腦鍵盤的 A 到 ; 和 W 到 P 也可以彈，Z 會加一個休止符。",
   "midi": {
     "ready": "連接 MIDI",
     "connected": "MIDI 已連接",
@@ -55,5 +55,11 @@
     "hertz": "赫茲",
     "drum": "鼓",
     "add": "新增這個鍵"
-  }
+  },
+  "instrument": "樂器",
+  "restKey": "加休止符",
+  "changeKeys": "為第 {number} 個音符彈新的琴鍵",
+  "replaceHint": "為第 {number} 個音符彈新的琴鍵或和弦。按 Escape 保持不變。",
+  "updated": "已更新音符積木。按復原就能變回來。",
+  "updateBlocks": "更新積木"
 }

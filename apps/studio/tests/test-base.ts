@@ -42,6 +42,7 @@ const quietSoundService: SoundService = {
   silence: () => undefined,
   stopInstrument: () => undefined,
   holdNow: () => undefined,
+  bendNow: () => undefined,
   releaseNow: () => undefined,
   playPreview: () => () => undefined,
 };
@@ -96,6 +97,7 @@ export async function startTestBase(
     openTool: toolWindows.openTool,
     showBlock: toolWindows.showBlock,
     showPalette: toolWindows.showPalette,
+    openSettings: toolWindows.openSettings,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors, notified };

@@ -27,21 +27,34 @@ function sizeOf(area: Area): number {
   return widthOf(area) * heightOf(area);
 }
 
+// A box on the page, as px from the workspace's starting edge and its top.
+function toWorkspaceArea(rect: DOMRect, workspace: HTMLElement, page: DOMRect): Area {
+  const isMirrored = isRightToLeft(workspace);
+  const fromLeft = distanceFromStart(page, rect.left, isMirrored);
+  const fromRight = distanceFromStart(page, rect.right, isMirrored);
+  return {
+    left: Math.min(fromLeft, fromRight),
+    right: Math.max(fromLeft, fromRight),
+    top: rect.top - page.top,
+    bottom: rect.bottom - page.top,
+  };
+}
+
+/** Where a page element that shows sits over the workspace. Undefined while either isn't shown. */
+export function areaInWorkspace(editor: BlockEditor, element: HTMLElement): Area | undefined {
+  const workspace = editor.elements.workspace;
+  const rect = element.getBoundingClientRect();
+  if (workspace === null || rect.width === 0) return undefined;
+  return toWorkspaceArea(rect, workspace, workspace.getBoundingClientRect());
+}
+
 // The page elements drawn over the blocks, like the stage card and the corner buttons, that show now.
 function listCovers(workspace: HTMLElement, page: DOMRect): Area[] {
-  const isMirrored = isRightToLeft(workspace);
   const covers: Area[] = [];
   for (const element of document.querySelectorAll<HTMLElement>('[data-covers-blocks]')) {
     const rect = element.getBoundingClientRect();
     if (rect.width === 0 || getComputedStyle(element).visibility === 'hidden') continue;
-    const fromLeft = distanceFromStart(page, rect.left, isMirrored);
-    const fromRight = distanceFromStart(page, rect.right, isMirrored);
-    covers.push({
-      left: Math.min(fromLeft, fromRight),
-      right: Math.max(fromLeft, fromRight),
-      top: rect.top - page.top,
-      bottom: rect.bottom - page.top,
-    });
+    covers.push(toWorkspaceArea(rect, workspace, page));
   }
   return covers;
 }

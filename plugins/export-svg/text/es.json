@@ -8,10 +8,12 @@
     "slots": {
       "file": "archivo"
     },
-    "help": "Guarda el dibujo del escenario tal como está ahora como archivo SVG."
+    "help": "Guarda el dibujo del escenario tal como está ahora como archivo SVG.",
+    "searchWords": "exportar, imagen, descargar"
   },
   "no-background": {
     "label": "sin fondo",
-    "help": "Deja el fondo fuera de los archivos SVG que guarda esta ejecución, para que el dibujo quede sobre un fondo transparente."
+    "help": "Deja el fondo fuera de los archivos SVG que guarda esta ejecución, para que el dibujo quede sobre un fondo transparente.",
+    "searchWords": "transparente, imagen"
   }
 }

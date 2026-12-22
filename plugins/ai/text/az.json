@@ -3,6 +3,7 @@
   "description": "Layihən haqqında süni intellektdən soruş: proqramın səhv işləyəndə ipucu, bir neçə sözdən yaradılmış melodiya və ya yaratdığın şey haqqında söhbət. Süni intellekt hissəsi qurulmuş ortaq server lazımdır.",
   "tools": {
     "ask": "Soruş",
+    "askButton": "Süni intellektdən soruş",
     "askLine": "Bu layihə haqqında cavablar"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Mənə ipucu ver",
       "explain": "Layihəmi izah et",
-      "fix": "Düzəlt"
+      "fix": "Düzəlt",
+      "firstTune": "Başlamaq üçün qısa melodiya yarat",
+      "firstDrawing": "Rəngarəng bir fiqur çək",
+      "ideas": "Burada nə yarada bilərəm?",
+      "beat": "Melodiyama zərb ritmi əlavə et",
+      "drawing": "Rəsmimi daha rəngarəng et",
+      "next": "Bundan sonra nə əlavə edə bilərəm?"
     },
     "tune": {
-      "happy": "Şən melodiya yarat"
+      "happy": "Şən melodiya yarat",
+      "calm": "Yavaş, sakit melodiya yarat",
+      "parts": "İki səsli melodiya yarat"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "Əvvəlcə nəyi sınadın?"
     },
     "closing": "İşin haqqında danışdığın üçün sağ ol.",
-    "closingNext": "İşin haqqında danışdığın üçün sağ ol. Növbəti dəfə etmək istədiyin: {nextStep}"
+    "closingNext": "İşin haqqında danışdığın üçün sağ ol. Növbəti dəfə etmək istədiyin: {nextStep}",
+    "kept": "Son söhbətinin xülasəsi",
+    "keptNote": "Bu layihədə saxlanılır, ona görə layihəni verdiyin hər kəs onu oxuya bilər.",
+    "removeKept": "Xülasəni sil"
   },
   "status": {
     "checking": "Server yoxlanılır…",
     "asking": "Düşünürəm…",
-    "stillWorking": "Hələ üzərində işləyirəm. Uzun cavab bir neçə dəqiqə çəkə bilər."
+    "stillWorking": "Hələ üzərində işləyirəm. Uzun cavab bir neçə dəqiqə çəkə bilər.",
+    "slow": "Bu, həmişəkindən uzun çəkir. Gözləyə və ya Dayandır düyməsini basa bilərsən.",
+    "verySlow": "2 dəqiqədən çoxdur cavab yoxdur. Gözləyə və ya dayandırıb sonra yenidən cəhd edə bilərsən."
   },
   "problems": {
     "noAnswer": "Server cavab vermədi. Onun işlədiyini yoxla, sonra yenidən cəhd et.",
@@ -112,7 +126,11 @@
     "note": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
     "save": "Söhbəti yadda saxla",
     "showBlocks": "Bu blokları iş sahəsində göstər",
-    "learnMore": "Ətraflı"
+    "learnMore": "Ətraflı",
+    "stop": "Cavabı dayandır",
+    "stopped": "Bu cavabı dayandırdın.",
+    "tryAgain": "Yenidən cəhd et",
+    "edit": "Mesajı düzəlt"
   },
   "put": {
     "where": "Hara qoyulsun?",
@@ -120,5 +138,9 @@
     "add": "Yeni dəstə kimi əlavə et",
     "cancel": "Ləğv et",
     "done": "Layihəndədir. Geri al onu geri qaytarır."
+  },
+  "edits": {
+    "keepSummary": "xülasəni saxla",
+    "removeSummary": "xülasəni sil"
   }
 }

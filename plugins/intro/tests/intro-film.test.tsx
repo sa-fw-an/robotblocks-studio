@@ -75,11 +75,11 @@ test('the film starts in the view, and the first caption comes at 0.7 seconds', 
   expect(screen.getByText('captions.quiet')).toBeTruthy();
 });
 
-test('at 21 seconds the film tells the base it has ended', async () => {
+test('at 21.5 seconds the film tells the base it has ended', async () => {
   const { end } = await showFilm();
 
   act(() => {
-    vi.advanceTimersByTime(21000);
+    vi.advanceTimersByTime(21500);
   });
 
   expect(end).toHaveBeenCalledOnce();
@@ -101,6 +101,25 @@ test('a browser without 3D tells the base the film cannot play', async () => {
   const { fail } = await showFilm();
 
   expect(fail).toHaveBeenCalledOnce();
+});
+
+test('a computer without a graphics card gets the still title at once, and never builds the film', async () => {
+  const processorDrawing = {
+    RENDERER: 1,
+    getExtension: () => null,
+    getParameter: () => 'Google SwiftShader',
+  };
+  const usual = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext') ?? {};
+  Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+    value: () => processorDrawing,
+    configurable: true,
+  });
+
+  const { fail } = await showFilm();
+
+  expect(fail).toHaveBeenCalledOnce();
+  expect(startFilmStandIn).not.toHaveBeenCalled();
+  Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', usual);
 });
 
 test('Sound is off at first, and pressing it switches it on without leaving the intro', async () => {

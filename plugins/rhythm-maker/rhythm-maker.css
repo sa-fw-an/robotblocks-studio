@@ -81,15 +81,33 @@
 
 /* Pieces sit edge to edge like a ruler's marks, in two alternating shades; each stays wide enough to press. */
 .rhythm-maker .rhythm-maker-piece {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
   flex-basis: 0;
-  min-width: 1.75rem;
+  min-width: 2rem;
   height: auto;
   padding: 0;
   overflow: hidden;
   border-radius: 0;
   border-inline-start-width: 0;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   white-space: nowrap;
+}
+
+/* A length shows whole or not at all: beside this full-height strip, one that doesn't fit wraps out of sight. */
+.rhythm-maker-piece::before {
+  height: 100%;
+  content: '';
+}
+
+.rhythm-maker-piece > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  padding-inline: 0.125rem;
 }
 
 .rhythm-maker .rhythm-maker-piece:first-child {
@@ -129,14 +147,9 @@
   border-style: dashed;
 }
 
-.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='playing'],
-.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='listening'] {
+.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='playing'] {
   background: var(--ui-accent);
   color: var(--ui-textOnColor);
-}
-
-.rbs-tool-body .rhythm-maker .rhythm-maker-piece[data-state='counting'] {
-  border-color: var(--ui-accent);
 }
 
 /* The circular view: one ring per ruler, its pieces as arcs, as big as the window has room for. */
@@ -196,15 +209,14 @@
   fill: var(--ui-muted);
 }
 
-.rhythm-maker-arc:is([data-state='playing'], [data-state='listening']) path {
+.rhythm-maker-arc[data-state='playing'] path {
   fill: var(--ui-accent);
 }
 
-.rhythm-maker-arc:is([data-state='playing'], [data-state='listening']) text {
+.rhythm-maker-arc[data-state='playing'] text {
   fill: var(--ui-textOnColor);
 }
 
-.rhythm-maker-arc[data-state='counting'] path,
 .rhythm-maker-arc:focus-visible path {
   stroke: var(--ui-focus);
   stroke-width: 3;
@@ -225,4 +237,44 @@
   transform: scaleX(-1);
   transform-box: fill-box;
   transform-origin: center;
+}
+
+/* A drag along the pieces edits them, so a finger's sideways drag must not scroll; up and down still does. */
+.rhythm-maker-pieces[data-drag] {
+  touch-action: pan-y;
+}
+
+.rbs-tool-body .rhythm-maker-pieces[data-drag='resize'] .rhythm-maker-piece {
+  cursor: ew-resize;
+}
+
+/* Tap mode: which ruler, then a pad big enough to hit without looking. */
+.rhythm-maker-tap-panel,
+.rhythm-maker-tap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.rhythm-maker-tap {
+  flex: 1 1 16rem;
+}
+
+.rhythm-maker .rhythm-maker-pad {
+  flex: 1;
+  min-width: 10rem;
+  height: 4.5rem;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+}
+
+.rbs-tool-body .rhythm-maker .rhythm-maker-pad[data-state] {
+  border-color: var(--ui-accent);
+}
+
+.rbs-tool-body .rhythm-maker .rhythm-maker-pad[data-state='listening']:active {
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
 }

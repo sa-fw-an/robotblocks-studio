@@ -1,12 +1,16 @@
 {
   "title": "Timbre",
   "description": "Diseña tu propio instrumento con un sintetizador, una envolvente y filtros, y tócalo con poner instrumento.",
+  "templates": {
+    "weighted-partials": "parciales con peso"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
       "name": "nombre"
     },
-    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento."
+    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento.",
+    "searchWords": "sonido, sintetizador, instrumento, efecto"
   },
   "oscillator": {
     "label": "oscilador",
@@ -20,7 +24,8 @@
       "square": "cuadrada",
       "triangle": "triangular",
       "sawtooth": "diente de sierra"
-    }
+    },
+    "searchWords": "onda, sintetizador, sonido"
   },
   "am-synth": {
     "label": "sintetizador AM",
@@ -32,7 +37,8 @@
   "fm-synth": {
     "label": "sintetizador FM",
     "slots": {
-      "modulation": "índice de modulación"
+      "modulation": "índice de modulación",
+      "harmonicity": "armonicidad"
     },
     "help": "Dentro de un bloque timbre: el instrumento es un modulador de frecuencia, una onda que cambia la altura de otra."
   },
@@ -52,7 +58,8 @@
       "sustain": "sostenido",
       "release": "liberación"
     },
-    "help": "Dentro de un bloque timbre: cómo sube cada nota, baja a su nivel de sostenido y se apaga, de 0 a 100."
+    "help": "Dentro de un bloque timbre: cómo sube cada nota, baja a su nivel de sostenido y se apaga, de 0 a 100.",
+    "searchWords": "ataque, caída, sostenido, liberación"
   },
   "filter": {
     "label": "filtro",
@@ -71,14 +78,19 @@
       "notch": "rechazo de banda",
       "allpass": "paso todo",
       "peaking": "pico"
-    }
+    },
+    "searchWords": "corte, apagar, tono"
   },
   "partial": {
     "label": "parcial",
     "slots": {
       "weight": "peso"
     },
-    "help": "Dentro de un bloque timbre: qué tan fuerte suena el siguiente armónico, de 0 a 1. El primer parcial es la nota misma."
+    "help": "Dentro de un bloque timbre o parciales con peso: qué tan fuerte suena el siguiente armónico, de 0 a 1. El primer parcial es la nota misma."
+  },
+  "weighted-partials": {
+    "label": "parciales con peso",
+    "help": "Toca las notas de adentro con un sintetizador hecho con los parciales que pongas antes: cada parcial dice qué tan fuerte suena el siguiente armónico. Los instrumentos grabados conservan su propio sonido."
   },
   "tool": {
     "title": "Timbre",
@@ -116,6 +128,7 @@
     "partials": "Parciales",
     "addPartial": "Añadir un parcial",
     "remove": "Quitar",
+    "fromBlocks": "Esto viene de otros bloques. Cámbialo en los bloques.",
     "noTimbre": "Este proyecto aún no tiene un bloque timbre.",
     "noInstrument": "Aún no hay instrumento.",
     "addTimbre": "Añadir un bloque timbre",

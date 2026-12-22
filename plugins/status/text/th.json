@@ -38,6 +38,34 @@
     "hiddenFifths": "คู่ 5 แฝง",
     "hiddenOctaves": "อ็อกเทฟแฝง"
   },
+  "intervals": {
+    "caption": "ขั้นคู่จากโน้ตที่ต่ำที่สุด",
+    "notes": "โน้ต",
+    "interval": "ขั้นคู่",
+    "semitones": "ครึ่งเสียง",
+    "withOctaves": "{interval} เพิ่มอ็อกเทฟ: {octaves}",
+    "names": {
+      "unison": "ยูนิซัน",
+      "minor2": "คู่ 2 ไมเนอร์",
+      "major2": "คู่ 2 เมเจอร์",
+      "augmented2": "คู่ 2 ออกเมนเทด",
+      "minor3": "คู่ 3 ไมเนอร์",
+      "major3": "คู่ 3 เมเจอร์",
+      "diminished4": "คู่ 4 ดิมินิชท์",
+      "perfect4": "คู่ 4 เพอร์เฟกต์",
+      "augmented4": "คู่ 4 ออกเมนเทด",
+      "tritone": "ไทรโทน",
+      "diminished5": "คู่ 5 ดิมินิชท์",
+      "perfect5": "คู่ 5 เพอร์เฟกต์",
+      "augmented5": "คู่ 5 ออกเมนเทด",
+      "minor6": "คู่ 6 ไมเนอร์",
+      "major6": "คู่ 6 เมเจอร์",
+      "diminished7": "คู่ 7 ดิมินิชท์",
+      "minor7": "คู่ 7 ไมเนอร์",
+      "major7": "คู่ 7 เมเจอร์",
+      "octave": "อ็อกเทฟ"
+    }
+  },
   "toolLine": "ดูค่าเปลี่ยนไปขณะที่ทำงาน",
   "play": "เล่น",
   "statusLine": {

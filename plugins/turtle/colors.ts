@@ -22,3 +22,5 @@ export const SHELL_COLORS = [
 export const SKIN_COLOR = '#A3D69B';
 export const INK_COLOR = '#262A33';
 export const EYE_SHINE_COLOR = '#FFFFFF';
+// The thin light edge round the turtle and the note mark. A white stage hides it; a dark one shows it.
+export const PICTURE_EDGE_COLOR = '#FFFFFF';

@@ -1,4 +1,4 @@
-import type { ServerCheckService } from '../server-check/services';
+import type { OffReason, ServerCheckService } from '../server-check/services';
 
 // Long enough to send a big save file on a slow line, short enough that a lost server doesn't hang the page.
 const ANSWER_WAIT_MS = 30_000;
@@ -23,11 +23,23 @@ export type PlanetCall = { path: string; method?: 'GET' | 'POST' | 'PUT'; body?:
 /** The text key for when the server or this computer's network does not answer. */
 export const NO_ANSWER = 'problems.noAnswer';
 
+// The text key for each reason Planet can't be used.
+const OFF_PROBLEMS: Readonly<Record<OffReason, string>> = {
+  noAddress: 'problems.notConnected',
+  noAnswer: NO_ANSWER,
+  featureOff: 'problems.off',
+};
+
+/** True for a problem that only changing the server in Settings can fix. */
+export function isFixedInSettings(problem: string): boolean {
+  return problem === OFF_PROBLEMS.noAddress || problem === OFF_PROBLEMS.featureOff;
+}
+
 /** The address Planet's routes start with, like `http://localhost:8787/api/github`, or the text key that says why there is none. */
 async function findPlanetAddress(server: ServerCheckService): Promise<Answer<string>> {
   const check = await server.checkFeature('planet');
   if (check.isOn) return { isOk: true, value: `${check.address}${PLANET_PATH}` };
-  return { isOk: false, problem: check.reason === 'noAnswer' ? NO_ANSWER : 'problems.off' };
+  return { isOk: false, problem: OFF_PROBLEMS[check.reason] };
 }
 
 function optionsFor({ method = 'GET', body }: PlanetCall): RequestInit {

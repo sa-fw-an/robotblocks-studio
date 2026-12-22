@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import { SEA_WITH_PIECES, Words } from './sea-pieces';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -53,7 +54,7 @@ test('Help ▸ Block help shows the editor’s list of blocks in a dialog', asyn
   const items = within(menu)
     .getAllByRole('menuitem')
     .map((item) => item.textContent);
-  expect(items).toEqual(['Block help', 'Keyboard shortcuts', 'About']);
+  expect(items).toEqual(['Guide', 'Block help', 'Keyboard shortcuts', 'About']);
 
   fireEvent.click(within(menu).getByRole('menuitem', { name: 'Block help' }));
   const dialog = screen.getByRole('dialog', { name: 'Block help' });
@@ -69,4 +70,38 @@ test('Help ▸ About shows the app version the join hands over, and the licence 
   expect(within(dialog).getByText(/AGPL-3\.0-or-later/)).toBeTruthy();
   expect(within(dialog).getByText(/In plain words/)).toBeTruthy();
   expect(within(dialog).getByText(/NOTICE\.md/)).toBeTruthy();
+});
+
+test("a plugin's help.menu piece comes first in the Help menu, and picking it calls its act with its own api", async () => {
+  const act = vi.fn();
+  const tide = { name: 'tide', space: 'help.menu', order: 0, label: 'sea.tide', act } as const;
+  await showWindow({ contents: { ...SEA_WITH_PIECES, pieces: [tide] } });
+
+  const items = within(openHelpMenu()).getAllByRole('menuitem');
+  expect(items.map((item) => item.textContent)).toEqual([
+    'Tide',
+    'Guide',
+    'Block help',
+    'Keyboard shortcuts',
+    'About',
+  ]);
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Tide' }));
+
+  expect(act).toHaveBeenCalledOnce();
+  expect(screen.queryByRole('menu', { name: 'Help' })).toBeNull();
+});
+
+test('a help.menu piece draws its view beside Help, like a dialog its item opens, but no button', async () => {
+  const tide = {
+    name: 'tide',
+    space: 'help.menu',
+    order: 0,
+    label: 'sea.tide',
+    act: () => undefined,
+    view: () => <Words text="The tide is in" />,
+  } as const;
+  await showWindow({ contents: { ...SEA_WITH_PIECES, pieces: [tide] } });
+
+  expect(screen.getByText('The tide is in')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Tide' })).toBeNull();
 });

@@ -1,10 +1,12 @@
-import type { PointerEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { MusicKeyService } from '../music/services';
+import { KeyButton } from './key-button';
+import { KeyRow } from './key-row';
 import { keyId, keyText } from './tool-keys';
-import type { ToolKey } from './tool-keys';
-import type { KeyHands } from './use-midi';
+import type { PlayingHands, ToolKey } from './tool-keys';
 
-type ExtraKeysProps = KeyHands & {
+type ExtraKeysProps = {
+  hands: PlayingHands;
   keys: readonly ToolKey[];
   heldKeys: readonly ToolKey[];
   label: string;
@@ -14,31 +16,31 @@ type ExtraKeysProps = KeyHands & {
 
 /** The tool block's hertz and drum keys, after the piano keys. Pressing plays one and holds it for recording. */
 export function ExtraKeys(props: ExtraKeysProps): ReactNode {
-  const { keys, heldKeys } = props;
+  const { keys, hands } = props;
   if (keys.length === 0) return null;
-  const heldIds = new Set(heldKeys.map(keyId));
+  const heldIds = new Set(props.heldKeys.map(keyId));
   return (
-    <div role="group" aria-label={props.label} className="music-keyboard-extra">
-      {keys.map((key) => (
-        <button
-          key={keyId(key)}
-          type="button"
-          aria-pressed={heldIds.has(keyId(key))}
-          className="music-keyboard-key"
-          onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            props.pressKey(key);
-          }}
-          onPointerUp={() => {
-            props.releaseKey(key);
-          }}
-          onPointerCancel={() => {
-            props.releaseKey(key);
-          }}
-        >
-          {keyText(key, props.hertzWords, props.musicKey)}
-        </button>
-      ))}
-    </div>
+    <KeyRow label={props.label} className="music-keyboard-extra" keyCount={keys.length}>
+      {(tabStop) =>
+        keys.map((key, index) => (
+          <KeyButton
+            key={keyId(key)}
+            isHeld={heldIds.has(keyId(key))}
+            isTabStop={index === tabStop}
+            press={() => {
+              hands.pressKey(key);
+            }}
+            release={() => {
+              hands.releaseKey(key);
+            }}
+            tap={() => {
+              hands.tapKey(key);
+            }}
+          >
+            {keyText(key, props.hertzWords, props.musicKey)}
+          </KeyButton>
+        ))
+      }
+    </KeyRow>
   );
 }

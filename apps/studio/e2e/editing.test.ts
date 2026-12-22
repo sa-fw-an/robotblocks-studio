@@ -68,7 +68,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 async function saveToFile(page: Page): Promise<Buffer> {
   await withoutFilePickers(page);
   const download = page.waitForEvent('download');
-  await chooseFromProjectMenu(page, 'Save');
+  await chooseFromProjectMenu(page, 'Download a file');
   const path = await (await download).path();
   const { readFile } = await import('node:fs/promises');
   return readFile(path);
@@ -88,7 +88,6 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
     mimeType: 'application/zip',
     buffer: saved,
   });
-  await page.getByRole('button', { name: 'Replace it' }).click();
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(2);
 

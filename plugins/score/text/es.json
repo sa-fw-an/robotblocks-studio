@@ -7,6 +7,7 @@
   "nothingPlayedYet": "Todavía no ha sonado ninguna nota en esta ejecución, así que no hay nada que guardar.",
   "record-notation": {
     "label": "grabar notación",
-    "help": "Empieza a grabar las notas que toca esta pila desde aquí, para los bloques de guardar. Cuando una pila graba, esos bloques escriben solo las notas grabadas."
+    "help": "Empieza a grabar las notas que toca esta pila desde aquí, para los bloques de guardar. Cuando una pila graba, esos bloques escriben solo las notas grabadas.",
+    "searchWords": "partitura, pentagrama"
   }
 }

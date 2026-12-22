@@ -3,7 +3,8 @@
   "description": "Turn a music file, like a MIDI, ABC or MusicXML file, into blocks that play the same music.",
   "import-music": {
     "label": "import music",
-    "help": "Click to open Import music. Choose a music file: each of its parts becomes a Start stack, and all of them play together."
+    "help": "Click to open Import music. Choose a music file: each of its parts becomes a Start stack, and all of them play together.",
+    "searchWords": "open, midi, sheet music, file"
   },
   "chooseFile": "Choose a music file",
   "addParts": "Add to project",

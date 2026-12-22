@@ -47,31 +47,31 @@
   scroll-margin-top: calc(var(--rbs-search-height) + 16px);
 }
 
-/* A palette lines up under its plugin's heading, and its blocks under the palette's swatch. A palette
-   can sit at level 1 or 2, so its blocks are found by their row names, not by their depth. */
+/* Each level steps in by one arrow's width: a palette's arrow sits under its heading's words, and its
+   blocks start under the palette's shape, so you can see what is inside what. */
 .rbs-palette-tree [aria-level='2'] {
-  padding-inline-start: 4px;
+  padding-inline-start: 22px;
 }
 
-.rbs-palette-tree :is([data-key^='block:'], [data-key^='template:']) {
-  padding-inline-start: 28px;
+.rbs-palette-tree [aria-level='3'] {
+  padding-inline-start: 46px;
 }
 
 /* A quiet guide line runs down from the open palette's arrow, beside its blocks. Right to left the
    block rows are mirrored (editor.css), so the line takes the physical left there, which the mirror
    turns into the right. */
-.rbs-palette-tree :is([data-key^='block:'], [data-key^='template:'])::before {
+.rbs-palette-tree [aria-level='3']::before {
   content: '';
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 11px;
+  inset-inline-start: 29px;
   width: 1px;
   background: var(--ui-border);
 }
 
-[dir='rtl'] .rbs-palette-tree :is([data-key^='block:'], [data-key^='template:'])::before {
+[dir='rtl'] .rbs-palette-tree [aria-level='3']::before {
   inset-inline-start: auto;
-  inset-inline-end: 11px;
+  inset-inline-end: 29px;
 }
 
 .rbs-tree-row {
@@ -129,8 +129,8 @@
   text-transform: uppercase;
 }
 
-/* Each later top row starts after a little room and a faint hairline, so the tree reads as groups, not
-   boxes. A plugin's lone palette is a top row too, so it never looks like part of the group above. */
+/* Each later plugin heading starts after a little room and a faint hairline, so the tree reads as groups,
+   not boxes. */
 .rbs-tree-row[aria-level='1']:not(:first-child) {
   margin-block-start: 8px;
   border-block-start: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);

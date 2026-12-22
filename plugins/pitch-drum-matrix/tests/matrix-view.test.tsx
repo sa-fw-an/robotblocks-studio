@@ -49,7 +49,7 @@ test('changing the key to F major while the matrix is open names the row la♯ 4
   expect(screen.getByRole('rowheader').textContent).toBe('ti♭ 4');
 });
 
-test('pressing a cell marks it, plays the pitch, then the drum, and marks unsaved work', async () => {
+test('pressing a cell marks it, plays the pitch, then the drum', async () => {
   vi.useFakeTimers();
   const record = await showMatrix();
 
@@ -63,7 +63,6 @@ test('pressing a cell marks it, plays the pitch, then the drum, and marks unsave
   ).toBe('true');
   expect(record.played.map((note) => note.hz)).toEqual([PITCHES.hertzOfSemitones(52)]);
   expect(record.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
-  expect(record.unsavedWork).toEqual([true]);
 });
 
 test('Make blocks is off until a cell is marked', async () => {
@@ -81,7 +80,6 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes eve
 
   expect(record.applied).toHaveLength(1);
   expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
 test('the marks are kept: closing the matrix and opening it again from its block brings them back', async () => {
@@ -163,7 +161,7 @@ test('after Make blocks the status line says what it made and that undo takes th
 });
 
 test('Clear is in the more menu and takes every drum away', async () => {
-  const record = await showMatrix();
+  await showMatrix();
   fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
@@ -171,5 +169,4 @@ test('Clear is in the more menu and takes every drum away', async () => {
 
   const cell = screen.getByRole('button', { name: 'mi 4, snare drum' });
   expect(cell.getAttribute('aria-pressed')).toBe('false');
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });

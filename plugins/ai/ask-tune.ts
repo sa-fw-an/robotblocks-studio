@@ -1,5 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import { askAi } from './ask-ai';
+import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 
@@ -19,15 +19,16 @@ function sentText(message: TuneMessage): string {
 export async function askTune(
   api: PluginApi,
   messages: readonly TuneMessage[],
+  stop: AbortSignal,
 ): Promise<ChatReply<TuneMessage>> {
   const sent = newestMessages(messages, 'learner', CHAT_CAP).map((message) => ({
     role: message.role,
     text: sentText(message),
   }));
-  const result = await askAi(api, '/ai/tune', { messages: sent });
-  if (!result.isAnswered) return { words: result.words };
+  const result = await askAi(api, '/ai/tune', { messages: sent }, stop);
+  if ('words' in result) return result;
   const { abc, answer } = result.answer;
-  if (typeof abc !== 'string') return { words: api.text.find('problems.badAnswer') };
+  if (typeof abc !== 'string') return badAnswer(api);
   const text = typeof answer === 'string' && answer !== '' ? answer : api.text.find('tune.made');
   return { message: { role: 'ai', text, abc } };
 }

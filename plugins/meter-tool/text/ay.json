@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: ch'amani p'ullpuqiynaka {beats}",
     "noStrong": "{sign}: janiw ch'amani p'ullpuqiyax utjkiti",
-    "made": "Compás kasta bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+    "made": "Compás kasta bloquenakaw luratawa. Paskayax kutt'ayaniwa.",
+    "updated": "Compás bloquenakaw machaqar tukuyata. Paskayax kutt'ayaniwa."
   },
   "more": "Juk'amp lurawinaka",
   "reset": "Herramienta bloquen compásapar kutt'ayaña",
   "steps": {
     "makeMeter": "Compás kasta bloquenak luraña"
-  }
+  },
+  "updateBlocks": "Bloquenak machaqar tukuyaña"
 }

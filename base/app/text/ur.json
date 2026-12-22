@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "بلاکس",
+    "blocksHidden": "بلاکس چھپے ہیں",
+    "blocksShown": "بلاکس نظر آ رہے ہیں",
     "emptyWorkspace": "بلاکس، خالی",
     "stack": "اسٹیک {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "محفوظ کیا: {when}",
       "savedJustNow": "ابھی محفوظ کیا",
       "newProject": "نیا پروجیکٹ",
-      "newProjectAbout": "خالی کام کی جگہ سے شروع کریں",
+      "newProjectAbout": "چند بلاکس سے شروع کریں",
       "examples": "مثالیں",
       "examplesAbout": "ایسا پروجیکٹ کھولیں جو چلنے کے لیے تیار ہے",
       "myProjects": "میرے پروجیکٹس",
-      "noProjects": "آپ کے بنائے ہوئے پروجیکٹس یہاں، اسی براؤزر میں رکھے جاتے ہیں۔"
+      "noProjects": "آپ کے بنائے ہوئے پروجیکٹس یہاں، اسی براؤزر میں رکھے جاتے ہیں۔",
+      "findProject": "پروجیکٹ تلاش کریں",
+      "noProjectsMatch": "کوئی پروجیکٹ نہیں ملا",
+      "projectMore": "{title} کے لیے مزید",
+      "renameProject": "نام بدلیں…",
+      "duplicateProject": "نقل بنائیں",
+      "downloadProject": "ڈاؤن لوڈ",
+      "deleteProject": "حذف کریں…",
+      "copyOf": "{title} کی نقل"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "کچھ گڑبڑ ہو گئی۔ اگر بار بار ہو تو صفحہ دوبارہ لوڈ کریں۔",
+    "errorDetails": {
+      "copy": "خرابی کی تفصیل کاپی کریں",
+      "copied": "خرابی کی تفصیل کاپی ہو گئی۔ اس میں آپ کے پروجیکٹ کا کچھ نہیں۔",
+      "notCopied": "خرابی کی تفصیل کاپی نہ ہو سکی۔ براؤزر نے روک دیا۔"
+    },
     "spaces": {
       "toolbar": "ٹول بار",
       "palettes": "پیلیٹ",
@@ -133,7 +148,9 @@
     "normal": "عام",
     "slow": "آہستہ",
     "speedNow": "{slow} (ابھی {speed})",
-    "noStartHint": "ایک شروع کریں بلاک لگائیں، پھر چلائیں دبائیں۔",
+    "emptyHint": "کوئی بلاک یہاں کھینچیں، یا {examples} کھولیں۔",
+    "noStartHint": "چلانے کے لیے ایک شروع کریں بلاک چاہیے۔",
+    "addStart": "شروع کریں بلاک لگائیں",
     "runStatus": {
       "running": "چل رہا ہے",
       "paused": "رکا ہوا",
@@ -144,7 +161,6 @@
       "saving": "محفوظ ہو رہا ہے…",
       "failed": "محفوظ نہیں ہوا"
     },
-    "seed": "بیج {seed}",
     "pieceFailed": "یہ حصہ کام کرنا بند کر گیا",
     "pieceOff": "{label}: {why}",
     "openSettings": "ترتیبات",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "مدد",
+      "guide": "رہنما",
       "blockHelp": "بلاک کی مدد",
       "shortcuts": "کی بورڈ شارٹ کٹ",
       "about": "تعارف"
+    },
+    "guide": {
+      "title": "رہنما",
+      "close": "رہنما بند کرو",
+      "search": "رہنما میں تلاش کرو",
+      "noMatches": "تمہاری تلاش سے کوئی صفحہ نہیں ملا۔",
+      "allPages": "تمام صفحے",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "blocksHidden": "ان میں سے کچھ بلاک ابھی تمہارے پیلیٹ میں نہیں ہیں۔ انہیں پانے کے لیے یہاں کچھ اور چنو: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}۔"
     },
     "blockHelp": {
       "title": "بلاک کی مدد",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "عام",
         "look": "شکل اور سائز",
-        "plugins": "پلگ ان"
+        "online": "آن لائن",
+        "plugins": "بلاکس اور ٹولز"
       },
       "reset": "پہلے جیسی ترتیبات پر واپس جائیں",
       "scope": {
-        "user": "سب پروجیکٹ",
         "project": "یہ پروجیکٹ"
       },
       "range": "{min} سے {max} تک۔",
@@ -262,14 +289,14 @@
       "label": "پروجیکٹ",
       "button": "{title}، پروجیکٹ مینو",
       "close": "پروجیکٹ مینو بند کریں",
-      "save": "محفوظ کریں",
-      "saveHelp": "اسے اس آلے پر فائل کے طور پر رکھیں۔",
-      "saveCopy": "ایک نقل محفوظ کریں",
-      "saveCopyHelp": "انہی بلاکس کے ساتھ ایک نئی فائل۔",
+      "save": "فائل ڈاؤن لوڈ کریں",
+      "saveHelp": "آپ کا پروجیکٹ خود محفوظ ہوتا رہتا ہے۔ فائل آپ کی ہے، رکھیں یا بانٹیں۔",
+      "saveCopy": "ایک نقل ڈاؤن لوڈ کریں",
+      "saveCopyHelp": "آپ کے چنے ہوئے نام سے دوسری فائل۔",
       "open": "کھولیں…",
       "openHelp": "میرے پروجیکٹس سے یا کسی فائل سے پروجیکٹ۔",
       "newProject": "نیا",
-      "newProjectHelp": "خالی کام کی جگہ سے شروع کریں۔",
+      "newProjectHelp": "چند بلاکس سے شروع کریں۔",
       "examples": "مثالیں…",
       "examplesHelp": "تیار پروجیکٹس جنہیں چلائیں اور بدلیں۔",
       "export": "برآمد کریں…",
@@ -283,7 +310,16 @@
       "missingBlocks": "اس کے کچھ بلاکس ابھی ایپ میں نہیں ہیں",
       "openFailed": "یہ مثال کھل نہیں سکی۔ دیکھیں کہ آپ آن لائن ہیں، پھر دوبارہ کوشش کریں۔",
       "search": "مثال تلاش کریں",
-      "noMatches": "کوئی مثال آپ کی تلاش سے میل نہیں کھاتی۔"
+      "noMatches": "کوئی مثال آپ کی تلاش سے میل نہیں کھاتی۔",
+      "show": "دکھائیں",
+      "groups": {
+        "all": "سب",
+        "starters": "شروعات کے لیے اچھے",
+        "songs": "گانے",
+        "sounds": "تال اور سرگم",
+        "drawing": "ڈرائنگ",
+        "games": "کھیل"
+      }
     },
     "shortcuts": {
       "title": "کی بورڈ شارٹ کٹ",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "فائل میں محفوظ کریں"
+          "action": "فائل ڈاؤن لوڈ کریں"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "سائیڈ پینل چھپائیں یا دکھائیں"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "بلاکس چھپائیں یا دکھائیں"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Space",
           "action": "اسٹیج کو پوری اسکرین پر دکھائیں، یا اسے اس کی کھڑکی میں واپس لائیں"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "کسی ٹول کی ونڈو میں: ٹول چلائیں یا روکیں"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "منظر اوپر یا نیچے ہلائیں"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} بن رہا ہے…",
       "done": "{name} تیار ہے۔",
-      "failed": "{name} بن نہیں سکا۔"
+      "failed": "{name} بن نہیں سکا۔",
+      "cancel": "منسوخ کریں",
+      "cancelled": "{name} منسوخ ہو گیا۔"
     },
     "toolsList": {
       "search": "ٹول تلاش کریں",
@@ -529,10 +575,11 @@
       "blocks": "بلاکس",
       "tools": "ٹولز",
       "add": "شامل کریں",
-      "addTitle": "پلگ ان شامل کریں",
+      "moreBlocks": "مزید بلاکس",
+      "moreTools": "مزید ٹولز",
       "showPanel": "سائیڈ پینل دکھائیں",
       "hidePanel": "سائیڈ پینل چھپائیں",
-      "nothingToAdd": "ہر پلگ ان پہلے سے آپ کے سیٹ میں ہے"
+      "nothingToAdd": "یہاں کی ہر چیز پہلے سے آپ کے سیٹ میں ہے"
     },
     "phone": {
       "bar": "منظر",
@@ -562,7 +609,17 @@
     "untitled": "بے نام",
     "projectName": "پروجیکٹ کا نام",
     "noProjects": "ابھی کوئی پروجیکٹ نہیں۔ شروع کرنے کے لیے نیا بنائیں۔",
-    "deleteQuestion": "یہ پروجیکٹ حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+    "deleteQuestion": "یہ پروجیکٹ حذف کریں؟ {days} دن تک آپ اسے میرے پروجیکٹس میں حال ہی میں حذف شدہ سے واپس لا سکتے ہیں۔",
+    "recentlyDeleted": {
+      "title": "حال ہی میں حذف شدہ",
+      "help": "حذف کیا ہوا پروجیکٹ اپنی ہر چیز کے ساتھ {days} دن یہاں رہتا ہے۔ پھر ہمیشہ کے لیے ختم ہو جاتا ہے۔",
+      "none": "یہاں کچھ نہیں ہے۔",
+      "restore": "بحال کریں",
+      "deleteForever": "ہمیشہ کے لیے حذف کریں",
+      "deleteForeverQuestion": "یہ پروجیکٹ ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+      "moved": "{title} اب حال ہی میں حذف شدہ میں ہے۔",
+      "restored": "{title} میرے پروجیکٹس میں واپس آ گیا۔"
+    },
     "exportAll": "سب برآمد کریں",
     "importBackup": "بیک اپ درآمد کریں…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "زوم ان",
     "zoomOut": "زوم آؤٹ",
     "select": "بلاکس چنیں",
+    "hideBlocks": "بلاکس چھپائیں",
+    "showBlocks": "بلاکس دکھائیں",
     "blockMenu": "بلاک مینو",
     "workspaceMenu": "کام کی جگہ کا مینو",
     "help": "مدد",

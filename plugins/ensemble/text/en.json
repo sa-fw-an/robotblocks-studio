@@ -20,7 +20,8 @@
   "set-name": {
     "label": "set name",
     "slots": { "name": "name" },
-    "help": "Gives this turtle a new name until the program stops."
+    "help": "Gives this turtle a new name until the program stops.",
+    "searchWords": "rename, turtle, call"
   },
   "thread-count": {
     "label": "turtle count",
@@ -39,27 +40,32 @@
   "as-thread": {
     "label": "set turtle",
     "slots": { "name": "name" },
-    "help": "The turtle with this name runs the blocks inside. Then this turtle carries on."
+    "help": "The turtle with this name runs the blocks inside. Then this turtle carries on.",
+    "searchWords": "tell, other, control"
   },
   "new-thread": {
     "label": "new turtle",
     "slots": { "name": "name" },
-    "help": "Makes a new start block with this name, and starts it. If the name is taken, it broadcasts the name instead."
+    "help": "Makes a new start block with this name, and starts it. If the name is taken, it broadcasts the name instead.",
+    "searchWords": "add, another, clone, sprite"
   },
   "start-thread": {
     "label": "start turtle",
     "slots": { "name": "name" },
-    "help": "Starts the start block of the turtle with this name."
+    "help": "Starts the start block of the turtle with this name.",
+    "searchWords": "run, begin, go"
   },
   "stop-thread": {
     "label": "stop turtle",
     "slots": { "name": "name" },
-    "help": "Stops the turtle with this name."
+    "help": "Stops the turtle with this name.",
+    "searchWords": "end, halt"
   },
   "sync": {
     "label": "turtle sync",
     "slots": { "name": "name" },
-    "help": "Waits until this turtle has caught up with the turtle with this name, so they keep time together."
+    "help": "Waits until this turtle has caught up with the turtle with this name, so they keep time together.",
+    "searchWords": "together, same time, wait"
   },
   "thread-x": {
     "label": "turtle x",

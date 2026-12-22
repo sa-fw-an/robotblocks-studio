@@ -5,21 +5,17 @@ type ButtonFace = { words: string; icon: ReactNode };
 
 type IconWordsButtonProps = { face: ButtonFace; isPressed: boolean; onPress: () => void };
 
-/** A small toolbar button that shows its icon. Its words are its name, shown as a tip on hover and on keyboard focus, and beside the icon on a touch screen, which has no hover. */
+/** A small toolbar button: its icon with its words beside it. */
 export function IconWordsButton({ face, isPressed, onPress }: IconWordsButtonProps) {
   return (
     <button
       type="button"
-      className="rbs-icon-button live-score-icon-button"
-      aria-label={face.words}
-      data-tip={face.words}
+      className="live-score-icon-button"
       aria-pressed={isPressed}
       onClick={onPress}
     >
       {face.icon}
-      <span className="live-score-words" aria-hidden="true">
-        {face.words}
-      </span>
+      {face.words}
     </button>
   );
 }

@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: güçlü vuruşlar {beats}",
     "noStrong": "{sign}: güçlü vuruş yok",
-    "made": "Ölçü blokları yapıldı. Geri Al onları kaldırır."
+    "made": "Ölçü blokları yapıldı. Geri Al onları kaldırır.",
+    "updated": "Ölçü blokları güncellendi. Geri Al eski haline döndürür."
   },
   "more": "Diğer işlemler",
   "reset": "Araç bloğunun ölçüsüne dön",
   "steps": {
     "makeMeter": "Ölçü blokları yap"
-  }
+  },
+  "updateBlocks": "Blokları güncelle"
 }

@@ -9,7 +9,8 @@
     "slots": {
       "value": "value"
     },
-    "help": "Sends a value back to the page that opened this app, at the address its link gave as outurl."
+    "help": "Sends a value back to the page that opened this app, at the address its link gave as outurl.",
+    "searchWords": "link, web, page"
   },
   "link-input": {
     "label": "link input",
@@ -20,7 +21,8 @@
     "slots": {
       "address": "address"
     },
-    "help": "Opens a project of this app in a new tab, like /?id=rain-song&run=true."
+    "help": "Opens a project of this app in a new tab, like /?id=rain-song&run=true.",
+    "searchWords": "link, web, page"
   },
   "open-palette": {
     "label": "open palette",

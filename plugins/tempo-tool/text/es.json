@@ -6,23 +6,31 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Haz clic para abrir la herramienta Tempo. Muestra un metrónomo por cada bloque poner tempo o tempo general que tenga dentro."
+    "help": "Haz clic para abrir la herramienta Tempo. Muestra un metrónomo por cada bloque poner tempo o tempo general que tenga dentro.",
+    "searchWords": "velocidad, bpm, metrónomo"
   },
   "play": "Tocar",
   "stop": "Parar",
   "makeBlocks": "Crear bloques",
+  "updateBlocks": "Actualizar bloques",
   "metronome": "Metrónomo {number}",
   "bpm": "Pulsos por minuto",
   "slower": "Más lento",
   "faster": "Más rápido",
   "tap": "Marcar",
   "tapAgain": "Marca otra vez",
+  "link": "Enlace en vivo con el programa",
+  "linkHint": "Los cambios aquí cambian al momento el bloque de tempo del programa, incluso mientras suena.",
+  "linkNeedsBlocks": "Pulsa antes Crear bloques: el enlace necesita en el programa un bloque de tempo por cada metrónomo.",
+  "keysHint": "Teclas: T marca el pulso, Arriba y Abajo cambian el tempo de 1 en 1, y con Mayúsculas una décima parte.",
   "toolLine": "Pon y siente el pulso",
   "slider": "Tempo",
   "status": {
     "ready": "Pulsa Tocar para oír el pulso, o márcalo tú.",
     "playing": "Sonando. Cambia un tempo y lo oirás al momento.",
-    "made": "Bloques poner tempo creados. Deshacer los quita."
+    "made": "Bloques poner tempo creados. Deshacer los quita.",
+    "updated": "Bloques de tempo actualizados. Deshacer lo revierte.",
+    "linked": "Enlazado: este es el tempo del programa, y al cambiarlo aquí cambia allí."
   },
   "names": {
     "largo": "Largo: muy lento",
@@ -33,6 +41,7 @@
     "presto": "Presto: muy rápido"
   },
   "steps": {
-    "makeTempo": "Crear bloques de tempo"
+    "makeTempo": "Crear bloques de tempo",
+    "changeTempo": "Cambiar el tempo"
   }
 }

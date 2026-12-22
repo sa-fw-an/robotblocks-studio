@@ -23,6 +23,20 @@ function isMaximizeKey(event: KeyboardEvent): boolean {
   return (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'm';
 }
 
+// `rbs-tool-play` is on the Play and Stop buttons of a tool's action bar.
+function pressPlayButton(frame: HTMLElement | null): void {
+  frame?.querySelector<HTMLButtonElement>('.rbs-tool-play:not(:disabled)')?.click();
+}
+
+function isToolPlayKey(event: KeyboardEvent): boolean {
+  return event.key === 'Enter' && event.altKey && !event.ctrlKey && !event.metaKey;
+}
+
+/** Gives a tool's window the focus, or the tool's own view when it hears keys, marked with `data-tool-keys`. */
+export function focusTool(frame: HTMLElement): void {
+  (frame.querySelector<HTMLElement>('[data-tool-keys]') ?? frame).focus();
+}
+
 function makeActions(setup: FrameSetup, look: FrameLook): HeaderActions {
   const { store, tool, memory, remember } = setup;
   return {
@@ -60,7 +74,7 @@ export function useToolFrame(setup: FrameSetup) {
   });
   useFocusReturn();
   useEffect(() => {
-    frame?.focus();
+    if (frame !== null) focusTool(frame);
   }, [frame]);
   const look = { isMaximized, setIsMaximized };
   const actions = makeActions(setup, look);
@@ -82,5 +96,13 @@ export function useToolFrame(setup: FrameSetup) {
     }
   }
 
-  return { setFrame, isMaximized, isMovable, moves, actions, hearKey };
+  // Heard on the way down, so a button or a cell that has focus doesn't also take Enter as its own press.
+  function hearPlayKey(event: KeyboardEvent): void {
+    if (!isToolPlayKey(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) pressPlayButton(frame);
+  }
+
+  return { setFrame, isMaximized, isMovable, moves, actions, hearKey, hearPlayKey };
 }

@@ -4,6 +4,8 @@ import { tupletCount } from '../grid';
 import { fillWords } from './fill-words';
 import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
 import type { DrawnGridProps } from './grid-columns';
+import { changeLengthByKey } from './length-keys';
+import { NoteEnd } from './note-end';
 
 // The lyrics row: a box under each note for the words sung on it.
 function LyricsRow(props: DrawnGridProps): ReactNode {
@@ -44,15 +46,20 @@ function ValueRow(props: DrawnGridProps): ReactNode {
             <button
               type="button"
               className="phrase-maker-value"
+              style={{ width: columnWidth(column, props.stretch) }}
               aria-pressed={isPicked(props.selection, 'column', columnIndex)}
               aria-label={fillWords(props.words('column'), { number: columnIndex + 1, value })}
               onClick={() => {
                 props.onSelect({ kind: 'column', index: columnIndex });
               }}
+              onKeyDown={(event) => {
+                changeLengthByKey(event, props, columnIndex);
+              }}
             >
               {tuplet > 1 && <span className="phrase-maker-tuplet">{tuplet}</span>}
               {value}
             </button>
+            <NoteEnd {...props} column={columnIndex} onDone={props.onChange} />
           </td>
         );
       })}

@@ -11,6 +11,31 @@
   overflow-y: auto;
 }
 
+/* A window dialog keeps its title on top and scrolls only its body, so a search box can stay under the title. */
+.rbs-dialog:has(> .rbs-dialog-body) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* No padding on top: a search box sticks right under the title, with no gap for the rows to show through. */
+.rbs-dialog-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 1.25rem 1.25rem;
+  overflow-y: auto;
+}
+
+.rbs-dialog-body:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+.rbs-dialog-body > :first-child {
+  margin-block-start: 0.75rem;
+}
+
 /* Buttons in a dialog, and a file picker drawn as one, are full touch targets
    in the theme's colours, so their words keep contrast. */
 .rbs-dialog button:not(.rbs-icon-button),
@@ -78,15 +103,11 @@
 
 /* The header stays at the top while a long dialog scrolls under it. */
 .rbs-dialog-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-inline: -1.25rem;
-  margin-block-end: 0.75rem;
   padding: 0.75rem 0.75rem 0.75rem 1.25rem;
   border-block-end: 1px solid var(--ui-border);
   background: var(--ui-panel);
@@ -182,36 +203,13 @@
 }
 
 /* The search box above the Tools, Export and Examples lists; it looks like the Settings search box (settings.css). */
-.rbs-list-search {
-  margin-block-end: 0.75rem;
-}
-
-/* The examples, one full-width button each; an example with missing blocks says so under its title. */
-.rbs-examples {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rbs-examples button {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  text-align: start;
-}
-
-.rbs-examples-missing {
-  color: var(--ui-muted);
-  font-size: 0.875em;
-}
-
-/* Without the dialog buttons' small margin, a full-width row keeps both side gutters even. */
-.rbs-dialog .rbs-examples button {
-  min-height: 3rem;
-  margin: 0;
+/* A list's search box stays at the top while the list scrolls under it, on a strip of the panel's colour. */
+.rbs-list-search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 0.25rem 0.75rem;
+  background: var(--ui-panel);
 }
 
 /* About: the app's name stands out, its version is quiet, then short sections of plain words. */
@@ -267,7 +265,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--ui-text) 18%, transparent);
+  background: var(--rbs-dim);
   pointer-events: none;
 }
 

@@ -9,7 +9,8 @@
     "slots": {
       "value": "valor"
     },
-    "help": "Envía un valor a la página que abrió esta app, a la dirección que su enlace dio como outurl."
+    "help": "Envía un valor a la página que abrió esta app, a la dirección que su enlace dio como outurl.",
+    "searchWords": "enlace, web, página"
   },
   "link-input": {
     "label": "entrada del enlace",
@@ -20,7 +21,8 @@
     "slots": {
       "address": "dirección"
     },
-    "help": "Abre un proyecto de esta app en una pestaña nueva, como /?id=rain-song&run=true."
+    "help": "Abre un proyecto de esta app en una pestaña nueva, como /?id=rain-song&run=true.",
+    "searchWords": "enlace, web, página"
   },
   "open-palette": {
     "label": "abrir paleta",

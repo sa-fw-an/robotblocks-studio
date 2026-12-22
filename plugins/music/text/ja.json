@@ -55,7 +55,8 @@
     "seventh": "7度",
     "down-third": "3度下",
     "down-sixth": "6度下",
-    "define-mode": "モードを定義する"
+    "define-mode": "モードを定義する",
+    "define-chord": "和音を定義する"
   },
   "errors": {
     "notNoteValue": "音の長さは 1/4 のような数でなければなりませんが、'{value}' でした。",
@@ -66,6 +67,7 @@
     "noAction": "'{name}' という名前のアクションはありません。",
     "notTemperament": "'{value}' はこのブロックで使える音律ではありません。オリジナルの音律には、オリジナル音律の設定に 1/1 9/8 5/4 のような比が必要です。",
     "notChoice": "'{value}' はこのブロックのえらべるものではありません。",
+    "noChord": "'{name}' という和音はありません。先に「和音を定義する」で作ってください。",
     "needsStage": "このブロックにはステージのプラグインが必要です。設定でオンにしてください。"
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "ステップ数"
     },
     "help": "最後の音の高さから、音階でこの数だけはなれた音をたします。sol の 1 つ後は la です。"
+  },
+  "relative-pitch": {
+    "label": "近い音の高さ",
+    "slots": {
+      "name": "名前",
+      "octave": "オクターヴ"
+    },
+    "help": "最後の音にいちばん近いオクターヴの音です。sol 4 の後の do は do 5 になります。「次」は1オクターヴ上、「前」は1オクターヴ下です。",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "今",
+      "next": "次",
+      "previous": "前"
+    }
   },
   "sharp": {
     "label": "シャープ ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "属七の和音（ドミナント・セブンス）",
       "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
       "diminished-seventh": "減七の和音",
-      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
+      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）",
+      "custom": "オリジナル"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "属七の和音（ドミナント・セブンス）",
       "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
       "diminished-seventh": "減七の和音",
-      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
+      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）",
+      "custom": "オリジナル"
     }
+  },
+  "define-chord": {
+    "label": "和音を定義する",
+    "slots": {
+      "name": "名前"
+    },
+    "help": "中の「和音の音」から、名前をつけて和音を作ります。その名前を「和音」や「アルペジオ」で使います。"
+  },
+  "chord-note": {
+    "label": "和音の音",
+    "slots": {
+      "steps": "音階のステップ数",
+      "semitones": "半音の数"
+    },
+    "help": "「和音を定義する」の中で使います。和音の音の1つで、根音から音階のステップ数と半音の数だけ上の音です。0 より小さいと下になります。"
   },
   "doubly": {
     "label": "2倍",

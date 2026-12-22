@@ -13,6 +13,8 @@ A `music.set-key` block inside `mode-wheel` picks the mode the wheel starts from
 modes. A `music.set-temperament` to one of music's equal temperaments, like `equal-19`, or to one of
 its tunings made of ratios, like `just`, picks the wheel's tuning, and the mode is set in it. Without
 either it starts from the last mode and tuning used in this browser, else from major in 12 steps.
+The mode on the wheel is kept in the project for the tool block, and comes back while the blocks
+inside it are the same.
 
 ## The tool
 
@@ -43,7 +45,11 @@ either it starts from the last mode and tuning used in this browser, else from m
 - Chips pick the six modes most used (major, minor, dorian, mixolydian and the two pentatonics);
   **Load a mode** lists the named modes, from music's `music.modes` service, in the order
   music gives them, in the wheel's steps. Picking one sets the wheel to it; **Undo** takes it back.
-- The middle names the mode: the first mode in that list with the same steps, else custom.
+- **Your modes** saves the wheel's mode, its steps and tuning, under the name typed (`own-modes.ts`). The
+  browser keeps them, so every project has them. A name puts its mode back on the wheel, **Replace** writes
+  over the mode of that name, and after a delete **Put it back** returns it.
+- The middle names the mode: the first mode in that list with the same steps, else a saved mode with
+  them, else custom.
 - **Save as .scl file** writes each pitch above the tonic in cents, the tuning's own, ending with
   the octave at 1200.00. **Save as .json file** writes `{ name, edo, pattern }`, where `edo` is the
   steps to the octave and `pattern` the steps between the notes, plus `temperament` in a tuning

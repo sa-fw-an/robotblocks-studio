@@ -7,6 +7,8 @@ import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts'
 
 // A model that thinks first, or one on a laptop like in Ollama, can take this long for one answer.
 const MODEL_WAIT_MS = 180_000;
+// With a backup model to turn to, a silent first model is given up on sooner, so nobody waits minutes.
+const WAIT_BEFORE_BACKUP_MS = 45_000;
 
 // A free tier that is busy for this minute often says when to come back. A short wait is asked once
 // more, so the app's second ask, like a fix for a program it can't read, still gets an answer.
@@ -43,13 +45,17 @@ function problemOf(status: number, errorBody: unknown): ModelProblem {
 }
 
 // No network, a wrong address and a provider too slow to answer all mean the same: it is down.
-async function send(call: ProviderCall): Promise<Response | undefined> {
+async function send(
+  call: ProviderCall,
+  waitMs: number,
+  hungUp: AbortSignal,
+): Promise<Response | undefined> {
   try {
     return await fetch(call.url, {
       method: 'POST',
       headers: call.headers,
       body: JSON.stringify(call.body),
-      signal: AbortSignal.timeout(MODEL_WAIT_MS),
+      signal: AbortSignal.any([AbortSignal.timeout(waitMs), hungUp]),
     });
   } catch {
     return undefined;
@@ -66,18 +72,31 @@ function busyWaitSeconds(response: Response): number | undefined {
   return seconds;
 }
 
-// Sends the call, and once more after the wait a busy provider asks for, if it is short.
-async function sendWaitingIfBusy(call: ProviderCall): Promise<Response | undefined> {
-  const response = await send(call);
-  const seconds = response === undefined ? undefined : busyWaitSeconds(response);
-  if (seconds === undefined) return response;
-  await wait(seconds * 1_000);
-  return send(call);
+// Waits this long, or until the caller hangs up.
+async function waitUnlessHungUp(ms: number, hungUp: AbortSignal): Promise<void> {
+  try {
+    await wait(ms, undefined, { signal: hungUp });
+  } catch {
+    // Hanging up only ends the wait: the ask after it sees the signal and stops.
+  }
 }
 
-async function readAnswer(response: Response): Promise<unknown> {
+// Sends the call, and once more after the wait a busy provider asks for, if it is short.
+async function sendWaitingIfBusy(
+  call: ProviderCall,
+  waitMs: number,
+  hungUp: AbortSignal,
+): Promise<Response | undefined> {
+  const response = await send(call, waitMs, hungUp);
+  const seconds = response === undefined ? undefined : busyWaitSeconds(response);
+  if (seconds === undefined) return response;
+  await waitUnlessHungUp(seconds * 1_000, hungUp);
+  return send(call, waitMs, hungUp);
+}
+
+async function readAnswer(response: Response | undefined): Promise<unknown> {
   try {
-    return await response.json();
+    return await response?.json();
   } catch {
     // A body that is not JSON is an answer of the wrong shape.
     return undefined;
@@ -85,13 +104,21 @@ async function readAnswer(response: Response): Promise<unknown> {
 }
 
 // Asks one model, in its provider's style, and gives its answer as text, or why there is none.
-async function askOneModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
+async function askOneModel(
+  config: AiConfig,
+  request: ModelRequest,
+  waitMs: number,
+  hungUp: AbortSignal,
+): Promise<ModelAnswer> {
   const isAnthropic = config.style === 'anthropic';
   const response = await sendWaitingIfBusy(
     isAnthropic ? anthropicCall(config, request) : openAiCall(config, request),
+    waitMs,
+    hungUp,
   );
-  if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   const answer = await readAnswer(response);
+  if (hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
+  if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   // The error body is read only to name the problem: it is never written out or sent on.
   if (!response.ok) {
     return {
@@ -110,11 +137,18 @@ async function askOneModel(config: AiConfig, request: ModelRequest): Promise<Mod
   return { text: text.trim() };
 }
 
-/** Asks the configured model, and the backup model when the first is busy, and gives the answer as
- * text, or why there is none. */
-export async function askModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
-  const answer = await askOneModel(config, request);
-  const isBusy = 'problem' in answer && answer.problem === 'provider-busy';
-  if (!isBusy || config.backupModel === undefined) return answer;
-  return askOneModel({ ...config, model: config.backupModel }, request);
+/** Asks the configured model, and the backup model when the first is busy or down, and gives the answer
+ * as text, or why there is none. When `hungUp` aborts, the call to the model stops at once. */
+export async function askModel(
+  config: AiConfig,
+  request: ModelRequest,
+  hungUp: AbortSignal,
+): Promise<ModelAnswer> {
+  if (config.backupModel === undefined) return askOneModel(config, request, MODEL_WAIT_MS, hungUp);
+  const answer = await askOneModel(config, request, WAIT_BEFORE_BACKUP_MS, hungUp);
+  const needsBackup =
+    'problem' in answer &&
+    (answer.problem === 'provider-busy' || answer.problem === 'provider-down');
+  if (!needsBackup) return answer;
+  return askOneModel({ ...config, model: config.backupModel }, request, MODEL_WAIT_MS, hungUp);
 }

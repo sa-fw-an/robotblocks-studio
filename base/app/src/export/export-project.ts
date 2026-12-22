@@ -20,14 +20,11 @@ export type ExportParts = {
   playerPage: (project: Project) => Promise<string>;
 };
 
-/** A file ready to download. */
-export type ExportedFile = { fileName: string; bytes: Uint8Array; type: string };
+/** A file ready to download. A `Blob`, as the browser may keep a long one out of memory. */
+export type ExportedFile = { fileName: string; contents: Blob };
 
-async function toBytes(made: Blob | Uint8Array | string): Promise<Uint8Array> {
-  if (typeof made === 'string') return new TextEncoder().encode(made);
-  if (made instanceof Uint8Array) return made;
-  return new Uint8Array(await made.arrayBuffer());
-}
+/** How the user follows a long export, and cancels it. */
+export type ExportWatch = Pick<ExportCtx, 'showProgress' | 'signal'>;
 
 /** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file,
  * or `undefined` when the exporter found nothing to save and has said so. */
@@ -35,6 +32,7 @@ export async function exportProject(
   parts: ExportParts,
   exporter: string,
   untitled: string,
+  watch: ExportWatch,
 ): Promise<ExportedFile | undefined> {
   const definition = parts.kernel.registry.exporters.get(exporter);
   if (definition === undefined) throw new Error(`There is no exporter called ${exporter}`);
@@ -49,11 +47,12 @@ export async function exportProject(
       }),
     blocksPicture: parts.blocksPicture,
     playerPage: () => parts.playerPage(project),
+    ...watch,
   };
   const made = await parts.whileExporting(() => definition.run(project, ctx));
   if (made === undefined) return undefined;
-  const bytes = await toBytes(made);
+  const part = made instanceof Uint8Array ? new Uint8Array(made) : made;
   const name = definition.fileName?.(project, ctx) ?? project.title;
   const fileName = fileNameFor(name, untitled, definition.extension);
-  return { fileName, bytes, type: definition.mimeType };
+  return { fileName, contents: new Blob([part], { type: definition.mimeType }) };
 }

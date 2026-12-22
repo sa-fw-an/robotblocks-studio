@@ -53,6 +53,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Under a setting whose value comes from a plugged block. */
+.timbre-plugged-note {
+  grid-column: 2 / 4;
+  font-size: var(--rbs-text-xs);
+}
+
 /* One filter or partial, set apart from the next by a thin line. */
 .timbre-row {
   display: grid;

@@ -7,7 +7,10 @@ test('the plugin loads and starts with only its needs, and adds Ask with its too
   expect(kernel.turnedOff).toEqual([]);
   expect([...kernel.registry.tools.keys()]).toEqual(['ai.ask']);
   expect(kernel.registry.tools.get('ai.ask')?.opensDocked).toBe(true);
-  expect(kernel.registry.pieces.get('ai.ask')?.space).toBe('toolbar.end');
+  expect(kernel.registry.pieces.get('ai.ask')).toMatchObject({
+    space: 'toolbar.end',
+    label: 'ai.tools.askButton',
+  });
 });
 
 test('each of the three tool blocks opens Ask', async () => {

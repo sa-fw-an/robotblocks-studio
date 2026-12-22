@@ -55,7 +55,8 @@
     "seventh": "七度",
     "down-third": "往下三度",
     "down-sixth": "往下六度",
-    "define-mode": "定義調式"
+    "define-mode": "定義調式",
+    "define-chord": "定義和弦"
   },
   "errors": {
     "notNoteValue": "音符時值必須是數字，像是 1/4，但收到的是「{value}」。",
@@ -66,6 +67,7 @@
     "noAction": "沒有叫做「{name}」的動作。",
     "notTemperament": "「{value}」不是這個積木能用的律制。自訂律制需要在自訂律制設定裡填上比率，像是 1/1 9/8 5/4。",
     "notChoice": "「{value}」不是這個積木的選項。",
+    "noChord": "沒有叫「{name}」的和弦。請先用定義和弦做出來。",
     "needsStage": "這個積木需要「舞台」外掛。請到設定裡打開它。"
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "步數"
     },
     "help": "加上從上一個音高往音階走這麼多步的音高：sol 之後走 1 步是 la。"
+  },
+  "relative-pitch": {
+    "label": "相對音高",
+    "slots": {
+      "name": "名稱",
+      "octave": "八度"
+    },
+    "help": "離上一個音符最近的八度裡的音高：sol 4 之後的 do 會演奏 do 5。「下一個」再高一個八度，「上一個」再低一個八度。",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "目前",
+      "next": "下一個",
+      "previous": "上一個"
+    }
   },
   "sharp": {
     "label": "升記號 ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "屬七和弦",
       "minor-major-seventh": "小大七和弦",
       "diminished-seventh": "減七和弦",
-      "half-diminished-seventh": "半減七和弦"
+      "half-diminished-seventh": "半減七和弦",
+      "custom": "自訂"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "屬七和弦",
       "minor-major-seventh": "小大七和弦",
       "diminished-seventh": "減七和弦",
-      "half-diminished-seventh": "半減七和弦"
+      "half-diminished-seventh": "半減七和弦",
+      "custom": "自訂"
     }
+  },
+  "define-chord": {
+    "label": "定義和弦",
+    "slots": {
+      "name": "名稱"
+    },
+    "help": "用裡面的和弦音做出一個和弦，並取一個名字。在和弦或琶音積木裡使用這個名字。"
+  },
+  "chord-note": {
+    "label": "和弦音",
+    "slots": {
+      "steps": "音階步數",
+      "semitones": "半音數"
+    },
+    "help": "放在定義和弦裡：和弦的一個音，比根音高這麼多音階步數和半音；小於 0 時比根音低。"
   },
   "doubly": {
     "label": "加倍",

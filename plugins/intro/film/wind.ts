@@ -41,14 +41,38 @@ export function bladeMaterial(wind: Wind): THREE.MeshStandardMaterial {
   return material;
 }
 
-/** A material for trees that lean in the wind. */
-export function treeMaterial(wind: Wind): THREE.MeshStandardMaterial {
-  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+function swayInWind(material: THREE.MeshStandardMaterial, wind: Wind): void {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uWind = wind;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform float uWind;')
       .replace('#include <begin_vertex>', TREE_SWAY);
+    // The leaf pictures hold premultiplied colours: divide the see-through amount back out.
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#ifdef USE_MAP
+        vec4 leaf = texture2D( map, vMapUv );
+        diffuseColor *= vec4( leaf.rgb / max( leaf.a, 0.01 ), leaf.a );
+      #endif`,
+    );
   };
+}
+
+/** A material for bark, leaning with its tree in the wind. */
+export function treeMaterial(wind: Wind): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+  swayInWind(material, wind);
+  return material;
+}
+
+/** A material for cards of leaves with `picture` on them, leaning with their tree in the wind. */
+export function leafMaterial(wind: Wind, picture: THREE.Texture): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    map: picture,
+    alphaTest: 0.35,
+    roughness: 0.8,
+  });
+  swayInWind(material, wind);
   return material;
 }

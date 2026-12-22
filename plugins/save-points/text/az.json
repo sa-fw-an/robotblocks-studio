@@ -28,5 +28,7 @@
   "restoreStep": "Yadda saxlama nöqtəsini bərpa et",
   "restoreFailed": "Bu yadda saxlama nöqtəsini bərpa etmək olmur. Layihən olduğu kimidir.",
   "storageFailed": "Yadda saxlama nöqtələrini bu brauzerə yazmaq mümkün olmadı. Onun yaddaşı dolu ola bilər.",
-  "toolLine": "Layihənin versiyalarını saxla və geri qaytar"
+  "toolLine": "Layihənin versiyalarını saxla və geri qaytar",
+  "beforeOpening": "{title} açılmazdan əvvəl",
+  "beforeOpeningUntitled": "Başqa layihə açılmazdan əvvəl"
 }

@@ -30,8 +30,8 @@
   width: 1rem;
   height: 1rem;
   border-radius: var(--rbs-radius-badge);
-  /* Off, the knob is in the quiet words' colour, so it stands out from its track (WCAG 1.4.11). */
-  background: var(--ui-muted);
+  /* Off, the knob is in the words' colour, so it stands out from its track (WCAG 1.4.11). */
+  background: var(--ui-text);
   box-shadow: 0 1px 2px var(--ui-shadow);
 }
 
