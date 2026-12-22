@@ -69,7 +69,11 @@ function ChoiceGroup(props: { group: MenuChoiceGroup; closeAndFocusButton: () =>
   const { heading, isOneOf, choices } = props.group;
   const headingId = useId();
   return (
-    <div role="group" aria-labelledby={heading === undefined ? undefined : headingId}>
+    <div
+      role="group"
+      className="rbs-menu-group"
+      aria-labelledby={heading === undefined ? undefined : headingId}
+    >
       {heading !== undefined && (
         <div id={headingId} role="presentation" className="rbs-dropdown-heading">
           {heading}
