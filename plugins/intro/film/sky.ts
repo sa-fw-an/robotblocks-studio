@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { AIR } from '../colors';
+import { disposeScene } from './dispose-scene';
 
 const SKY_SIZE = 3000;
 const SUN_DISK = 'L0 += ( vSunE * 19000.0 * Fex ) * sundisk;';
@@ -57,6 +58,18 @@ export const makeVisibleSky = (air: SkyAir): Sky => makeSky(air, SOFT_SUN_DISK);
     colours. `update` keeps it right as the sun moves, and `dispose` frees it. */
 export type SkyLight = { update: (seconds: number) => void; dispose: () => void };
 
+// The painter throws away its background's shader after each painting, and building it again stalls the film.
+// This unseen box uses the same shader, so the graphics card keeps it.
+function makeShaderKeeper(): THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial> {
+  const material = new THREE.MeshBasicMaterial({
+    side: THREE.BackSide,
+    depthTest: false,
+    depthWrite: false,
+    colorWrite: false,
+  });
+  return new THREE.Mesh(new THREE.BoxGeometry(), material);
+}
+
 /** Makes the sky's light for `scene`. */
 export function makeSkyLight(
   renderer: THREE.WebGLRenderer,
@@ -66,7 +79,8 @@ export function makeSkyLight(
   const painter = new THREE.PMREMGenerator(renderer);
   const skyScene = new THREE.Scene();
   const sky = makeSky(air, '');
-  skyScene.add(sky);
+  const shaderKeeper = makeShaderKeeper();
+  skyScene.add(sky, shaderKeeper);
   let picture: THREE.WebGLRenderTarget | undefined;
   let paintedAt = -Infinity;
   return {
@@ -81,8 +95,7 @@ export function makeSkyLight(
     dispose() {
       picture?.dispose();
       painter.dispose();
-      sky.geometry.dispose();
-      sky.material.dispose();
+      disposeScene(skyScene);
     },
   };
 }
