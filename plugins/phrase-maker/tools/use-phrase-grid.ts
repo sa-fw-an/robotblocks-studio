@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
-import type { BlockId, CellPlace, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, CellPlace, EditStep, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
@@ -69,11 +69,11 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
 
 // Adding, changing, removing or sorting rows also changes the tool block's mouth.
 // The tool block may have been deleted while the window was open; then the rows stay in the tool.
-function writeRows(api: PluginApi, grid: Grid, edit: RowsEdit): void {
+function rowsStep(api: PluginApi, grid: Grid, edit: RowsEdit): EditStep | undefined {
   const project = api.program.read();
-  if (project.blocks[edit.toolBlock] === undefined) return;
+  if (project.blocks[edit.toolBlock] === undefined) return undefined;
   const label = `phrase-maker.steps.${edit.label}`;
-  api.program.apply(makeRowsStep(project, grid.rows, { ...edit, label }));
+  return makeRowsStep(project, grid.rows, { ...edit, label });
 }
 
 function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
@@ -88,22 +88,18 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
   const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
-  // Opening the tool is no change, so it is not saved.
-  const isOpening = useRef(true);
-  useEffect(() => {
-    if (isOpening.current) {
-      isOpening.current = false;
-      return;
-    }
-    toolWindow.saveWork(gridToSave(grid, setup));
-  }, [grid]);
-  return { grid, setGrid };
+  // With a step that writes the rows into blocks, one undo takes back both.
+  const keepGrid = (next: Grid, step?: EditStep) => {
+    setGrid(next);
+    toolWindow.saveWork(gridToSave(next, setup), step);
+  };
+  return { grid, setGrid, keepGrid };
 }
 
 // The grid and the picked row or column. `change` changes them in the tool; `changeRows` also writes the rows.
 function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () => void) {
   const { openedFrom } = toolWindow;
-  const { grid, setGrid } = useKeptGrid({ api, toolWindow, optional });
+  const { grid, setGrid, keepGrid } = useKeptGrid({ api, toolWindow, optional });
   const [selection, setSelection] = useState<Selection>(undefined);
   // The picked row may be gone after an undo, so nothing stays picked.
   const takeRows = useCallback((replace: (grid: Grid) => Grid) => {
@@ -117,18 +113,19 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
     firstRows: grid.rows,
     takeRows,
   });
-  // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const change = (next: Grid, nextSelection: Selection = selection) => {
+  const change = (next: Grid, nextSelection: Selection = selection, step?: EditStep) => {
     stopPreview();
-    setGrid(next);
+    if (next !== grid) keepGrid(next, step);
     setSelection(nextSelection);
   };
   const changeRows = (next: Grid, label: string, nextSelection: Selection = selection) => {
-    change(next, nextSelection);
-    if (openedFrom !== undefined) {
-      toolBlock.noteWritten(next.rows);
-      writeRows(api, next, { toolBlock: openedFrom, plugins: optional, label });
+    if (openedFrom === undefined) {
+      change(next, nextSelection);
+      return;
     }
+    toolBlock.noteWritten(next.rows);
+    const step = rowsStep(api, next, { toolBlock: openedFrom, plugins: optional, label });
+    change(next, nextSelection, step);
   };
   return { grid, selection, setSelection, change, changeRows, isLinked: toolBlock.isLinked };
 }

@@ -1,12 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { Project, ToolWindow } from '@rbs/plugin-api';
+import type { PluginApi, Project, ToolWindow } from '@rbs/plugin-api';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
 import { makeProject } from './projects';
 import { startPhraseMaker } from './start-phrase-maker';
 
-function makeToolWindow(openedFrom?: string): ToolWindow {
-  return { ...makeToolWindowStandIn(), openedFrom };
+// Like the App's, it applies the edit step that comes with the work.
+export function makeToolWindow(api: PluginApi, openedFrom?: string): ToolWindow {
+  return {
+    ...makeToolWindowStandIn(),
+    openedFrom,
+    saveWork: (_work, step) => {
+      if (step !== undefined) api.program.apply(step);
+    },
+  };
 }
 
 export async function showPhraseMaker(
@@ -16,13 +23,15 @@ export async function showPhraseMaker(
   bpm?: number,
 ) {
   const started = await startPhraseMaker(project, hasDrums, bpm);
-  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow(openedFrom)} />);
+  render(
+    <PhraseMakerView api={started.api} toolWindow={makeToolWindow(started.api, openedFrom)} />,
+  );
   return started;
 }
 
 export async function showWithTurtle() {
   const started = await startPhraseMaker(makeProject(), true, undefined, { hasTurtle: true });
-  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow()} />);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow(started.api)} />);
   return started;
 }
 

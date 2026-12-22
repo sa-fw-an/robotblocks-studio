@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
-import { makeProject } from './projects';
+import { makeProject, makeToolProject } from './projects';
 import { startPhraseMaker } from './start-phrase-maker';
 
 afterEach(() => {
@@ -45,4 +45,20 @@ test('opening the window keeps nothing until a cell is clicked', async () => {
   expect(kept).toEqual([]);
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 1' }));
   expect(kept).toHaveLength(1);
+});
+
+test('a new row is kept and written into the tool block in one step, so one undo takes back both', async () => {
+  const started = await startPhraseMaker(makeToolProject([]));
+  const saves: { step: EditStep | undefined }[] = [];
+  const toolWindow: ToolWindow = {
+    ...makeToolWindowStandIn(),
+    openedFrom: 't1',
+    saveWork: (_work, step) => saves.push({ step }),
+  };
+  render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+
+  expect(saves.map(({ step }) => step?.label)).toEqual(['phrase-maker.steps.addRow']);
+  expect(started.record.applied).toEqual([]);
 });
