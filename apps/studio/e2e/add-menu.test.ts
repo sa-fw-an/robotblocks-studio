@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
+import { openApp, pickPreset, waitForStillPage } from './app-page';
 import { PHONES, controlsOffScreen, showView, smallControls } from './phone-page';
 
 const ADD_FILE = 'Add a picture, sound or data file…';
@@ -37,6 +37,7 @@ for (const phone of PHONES) {
       const menu = await openAddMenu(page);
 
       await expect(menu.getByRole('menuitem', { name: ADD_FILE })).toBeVisible();
+      await waitForStillPage(page);
       expect(await controlsOffScreen(page)).toEqual([]);
       expect(await smallControls(page)).toEqual([]);
     });
