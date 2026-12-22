@@ -7,11 +7,13 @@
   },
   "camera": {
     "label": "cámara",
-    "help": "Una imagen de lo que ve la cámara ahora, para los bloques mostrar y avatar. El navegador pide la cámara una vez al pulsar Reproducir."
+    "help": "Una imagen de lo que ve la cámara ahora, para los bloques mostrar y avatar. El navegador pide la cámara una vez al pulsar Reproducir.",
+    "searchWords": "foto, imagen, webcam"
   },
   "video": {
     "label": "vídeo",
-    "help": "Una imagen nueva de la cámara cada vez que se ejecuta. Muéstrala en un bucle por siempre para ver vídeo en movimiento."
+    "help": "Una imagen nueva de la cámara cada vez que se ejecuta. Muéstrala en un bucle por siempre para ver vídeo en movimiento.",
+    "searchWords": "película, reproducir"
   },
   "stop-camera": {
     "label": "detener cámara",

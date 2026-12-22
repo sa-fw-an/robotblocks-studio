@@ -9,6 +9,7 @@ import bottomBlock from './blocks/bottom';
 import widthBlock from './blocks/width';
 import heightBlock from './blocks/height';
 import fixedColorBlock from './blocks/fixed-color';
+import { ClearButton } from './clear-button';
 import { setAskingToClear } from './clear-question';
 import { ColorPicker } from './color-picker';
 import { colorFromText, colorToText } from './color-reading';
@@ -20,9 +21,10 @@ import { dropGrowingLines } from './stage-picture';
 import { startGrids } from './stage-grids';
 import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
-import { ClearButton, GridButton } from './stage-buttons';
 import { startSprites } from './stage-sprites';
 import { StageView } from './stage-view';
+import { ViewMenu } from './view-menu';
+import { startViewSwitches } from './view-switches';
 
 export default definePlugin({
   blocks: [
@@ -59,11 +61,11 @@ export default definePlugin({
       aspectRatio: STAGE_WIDTH / STAGE_HEIGHT,
     },
     {
-      name: 'grid',
+      name: 'view',
       space: 'stage.buttons',
       order: 100,
-      label: 'stage.buttons.grid',
-      view: GridButton,
+      label: 'stage.buttons.view',
+      view: ViewMenu,
     },
     {
       name: 'clear',
@@ -90,6 +92,7 @@ export default definePlugin({
     api.services.provide('stage.picture', makePictureService(api));
     startSprites(api);
     startGrids(api);
+    startViewSwitches(api);
     startPointer(api, () => readDefaultBackground(api));
   },
   run: {

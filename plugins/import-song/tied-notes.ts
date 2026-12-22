@@ -29,6 +29,8 @@ function joinFrom(
 ): ImportedNote {
   let length = first.length;
   let isStaccato = first.isStaccato === true;
+  // A tied note is sung on one syllable, which sits on the first of its notes with any.
+  let lyrics = first.lyrics;
   let last = first;
   while (last.isTiedToNext === true) {
     const end = addFractions(last.start, last.length);
@@ -37,9 +39,11 @@ function joinFrom(
     joined.add(next);
     length = addFractions(length, next.length);
     isStaccato ||= next.isStaccato === true;
+    lyrics ??= next.lyrics;
     last = next;
   }
-  return { ...first, length, isTiedToNext: false, isStaccato };
+  const whole = { ...first, length, isTiedToNext: false, isStaccato };
+  return lyrics === undefined ? whole : { ...whole, lyrics };
 }
 
 function joinPartTies(notes: readonly ImportedNote[]): ImportedNote[] {

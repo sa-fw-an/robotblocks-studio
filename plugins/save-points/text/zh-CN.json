@@ -28,5 +28,7 @@
   "restoreStep": "恢复存档点",
   "restoreFailed": "这个存档点恢复不了。你的项目保持原样。",
   "storageFailed": "存档点没能写进这个浏览器。它的存储空间可能满了。",
-  "toolLine": "保存并找回项目的不同版本"
+  "toolLine": "保存并找回项目的不同版本",
+  "beforeOpening": "打开 {title} 之前",
+  "beforeOpeningUntitled": "打开另一个项目之前"
 }

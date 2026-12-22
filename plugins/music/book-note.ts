@@ -28,6 +28,7 @@ function pitchBooking(
   if (note.endVolume !== null && note.neighbour === null) booking.endVolume = note.endVolume;
   if (note.vibrato !== null) booking.vibrato = note.vibrato;
   if (note.effects.length > 0) booking.effects = note.effects;
+  if (note.partials.length > 0) booking.partials = note.partials;
   if (note.glide !== null) {
     booking.glide = { fromHz: hz * note.glide.fromRatio, seconds: note.glide.seconds };
   }

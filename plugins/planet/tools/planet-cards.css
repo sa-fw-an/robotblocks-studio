@@ -52,19 +52,28 @@
   object-fit: cover;
 }
 
-.planet-picture.is-empty {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.375rem;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-xs);
+/* A project's blocks start at the corner and are cut off where the picture ends, so they stay big enough to
+   read. Blocks run left to right in every language. */
+.planet-picture.is-blocks {
+  position: relative;
+  overflow: hidden;
+  direction: ltr;
 }
 
-.planet-picture.is-empty .rbs-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  opacity: 0.6;
+.planet-picture.is-blocks img {
+  max-width: none;
+  transform-origin: 0 0;
+  transform: scale(var(--planet-blocks-scale, 0.85));
+}
+
+.planet-picture.is-blocks .rbs-icon {
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  max-width: 2.5rem;
+  height: auto;
+  margin: auto;
+  color: var(--ui-muted);
 }
 
 .planet-card-body {
@@ -223,6 +232,8 @@
 }
 
 .planet-viewer-body > .planet-picture {
+  --planet-blocks-scale: 1.5;
+
   max-height: 100%;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -280,6 +291,17 @@
 }
 
 .planet-action-row.is-end {
+  flex-basis: 100%;
+}
+
+/* The viewer covers the page's own status line, so it has one, which takes no room while it is quiet. */
+.planet-viewer-words .planet-status {
+  min-height: 0;
+  padding-block: 0;
+}
+
+/* The link shown to copy by hand takes its own row under the buttons. */
+.planet-link-field {
   flex-basis: 100%;
 }
 

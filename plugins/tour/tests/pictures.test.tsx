@@ -57,7 +57,7 @@ test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", (
   }
 });
 
-test("the help slide draws the toolbar's own Help, tour and Settings icons", () => {
+test("the help slide draws the toolbar's own Help and Settings icons, and the tour's in the menu", () => {
   const picture = showPicture('help');
 
   for (const name of ['help', 'compass', 'settings'] as const) {
@@ -85,7 +85,7 @@ test('the delete slide lights Delete in the block menu', () => {
   expect(picture.querySelector('.tour-lit-row')?.textContent).toBe('pictureWords.delete');
 });
 
-test("the stage window's header has Grid, Wrap and Clear, then minimize and maximize", () => {
+test("the stage window's header has View and Clear, then minimize and maximize", () => {
   const picture = showPicture('stageButtons');
 
   const icons = [...picture.querySelectorAll('.rbs-card-buttons .rbs-icon')].map((icon) =>
@@ -93,8 +93,7 @@ test("the stage window's header has Grid, Wrap and Clear, then minimize and maxi
   );
 
   expect(icons).toEqual([
-    'rbs-icon rbs-icon-grid',
-    'rbs-icon rbs-icon-wrapEdges',
+    'rbs-icon rbs-icon-eye',
     'rbs-icon rbs-icon-eraser',
     'rbs-icon rbs-icon-minimize',
     'rbs-icon rbs-icon-maximize',
@@ -127,12 +126,12 @@ test("the workspace menu lists Paste, Tidy up and Collapse all, in the block edi
   expect(rows).toEqual(['pictureWords.paste', 'pictureWords.tidyUp', 'pictureWords.collapseAll']);
 });
 
-test("the workspace's corner has Show all blocks with the window's four-corners icon", () => {
+test("the workspace's corner has Show all blocks with the window's own icon for it", () => {
   const picture = showPicture('workspace');
 
   const showAll = picture.querySelector('[aria-label="pictureWords.showAll"]');
 
-  expect(showAll?.querySelector('path')?.getAttribute('d')).toBe(windowIconPath('fullScreen'));
+  expect(showAll?.querySelector('path')?.getAttribute('d')).toBe(windowIconPath('showAll'));
 });
 
 test("Settings' sections are General, Look and size, and Plugins", () => {

@@ -24,7 +24,6 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -61,6 +60,10 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   return {
     listSetup: () => setup,
@@ -68,6 +71,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => ({
       label,
       source: 'tool',
@@ -89,7 +95,6 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     openedFrom: 'tool1',
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -146,7 +151,7 @@ export async function showStaircase(
   key = F_MAJOR_KEY,
   saved?: PlainValue,
 ) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [], kept: [] };
+  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, key);
   const toolWindow = fakeWindow(record, saved);
   render(<StaircaseView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

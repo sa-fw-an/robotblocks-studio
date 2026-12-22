@@ -3,7 +3,8 @@
   "description": "Convierte un archivo de música, como un archivo MIDI, ABC o MusicXML, en bloques que tocan la misma música.",
   "import-music": {
     "label": "importar música",
-    "help": "Haz clic para abrir Importar música. Elige un archivo de música: cada una de sus partes se convierte en una pila de Empezar, y todas suenan a la vez."
+    "help": "Haz clic para abrir Importar música. Elige un archivo de música: cada una de sus partes se convierte en una pila de Empezar, y todas suenan a la vez.",
+    "searchWords": "abrir, midi, partitura, archivo"
   },
   "chooseFile": "Elegir un archivo de música",
   "addParts": "Añadir al proyecto",

@@ -55,7 +55,8 @@
     "seventh": "yedili",
     "down-third": "aşağı üçlü",
     "down-sixth": "aşağı altılı",
-    "define-mode": "modu tanımla"
+    "define-mode": "modu tanımla",
+    "define-chord": "akoru tanımla"
   },
   "errors": {
     "notNoteValue": "Nota değeri 1/4 gibi bir sayı olmalı, ama '{value}' geldi.",
@@ -66,6 +67,7 @@
     "noAction": "'{name}' adında bir eylem yok.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
     "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
+    "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap.",
     "needsStage": "Bu blok için Sahne eklentisi gerekir. Onu Ayarlar'dan aç."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "adımlar"
     },
     "help": "Son perdeden dizinin bu kadar adım ötesindeki perdeyi ekler: sol'den sonra 1 adım la'dır."
+  },
+  "relative-pitch": {
+    "label": "göreli perde",
+    "slots": {
+      "name": "ad",
+      "octave": "oktav"
+    },
+    "help": "Son notaya en yakın oktavdaki perde: sol 4'ten sonra do, do 5 çalar. Sonraki bunun bir oktav üstü, önceki bir oktav altıdır.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si",
+      "current": "şimdiki",
+      "next": "sonraki",
+      "previous": "önceki"
+    }
   },
   "sharp": {
     "label": "diyez ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "dominant 7'li",
       "minor-major-seventh": "minör-majör 7'li",
       "diminished-seventh": "eksik 7'li",
-      "half-diminished-seventh": "yarı eksik 7'li"
+      "half-diminished-seventh": "yarı eksik 7'li",
+      "custom": "özel"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "dominant 7'li",
       "minor-major-seventh": "minör-majör 7'li",
       "diminished-seventh": "eksik 7'li",
-      "half-diminished-seventh": "yarı eksik 7'li"
+      "half-diminished-seventh": "yarı eksik 7'li",
+      "custom": "özel"
     }
+  },
+  "define-chord": {
+    "label": "akoru tanımla",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "İçindeki akor notalarından, adıyla bir akor yapar. Bu adı akor veya arpej bloğunda kullan."
+  },
+  "chord-note": {
+    "label": "akor notası",
+    "slots": {
+      "steps": "dizi adımları",
+      "semitones": "yarım tonlar"
+    },
+    "help": "Akoru tanımla bloğunun içinde: akorun bir notası, kök sesinden bu kadar dizi adımı ve yarım ton yukarıda, 0'dan küçükse aşağıda."
   },
   "doubly": {
     "label": "iki kat",

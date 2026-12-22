@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { PluginApi } from './api';
+import type { EditStep } from './edit-steps';
 import type { PlainValue } from './plain-value';
 import type { BlockId, Project } from './project';
 
@@ -14,10 +15,10 @@ export type ToolWindow = {
   saved: PlainValue | undefined;
   /** Keeps a plain value for this tool in this browser. */
   save(value: PlainValue): void;
-  // What this tool kept with `saveWork` for the tool block that opened it, in this project. Never kept in the project.
+  // What this tool kept in the project with `saveWork`, for the tool block that opened it.
   savedWork: PlainValue | undefined;
-  /** Keeps a plain value for this tool in this browser, for the tool block that opened it in this project. Only the newest 20 are kept. */
-  saveWork(value: PlainValue): void;
+  /** Keeps a plain value for this tool in the project, for the tool block that opened it. Each call is one edit step. Given an edit step, like one that makes blocks, both happen in that one step, so one undo takes both back. */
+  saveWork(value: PlainValue, step?: EditStep): void;
   /** Says whether the tool holds work not yet written as blocks, so closing asks first. */
   setUnsavedWork(hasUnsavedWork: boolean): void;
   /** Closes this window. While the tool has unsaved work, it asks first. */
@@ -35,7 +36,7 @@ export type ToolDefinition = {
   // The name of one of the base's tool icons. An unknown name shows the plain tool icon.
   icon?: string;
   view: ComponentType<ToolProps>;
-  // In CSS pixels. The window can't be made smaller than this.
+  // In CSS pixels. The window can't be made smaller than this. It opens taller when the tool's content needs it.
   minWidth: number;
   minHeight: number;
   // A full text key: the one line shown under the title and in the tools list.
@@ -63,6 +64,8 @@ export type ToolsApi = {
   showBlock(id: BlockId): void;
   /** Opens the side panel at a palette by its full name, like `logic.flow`, as choosing it in the rail does. */
   showPalette(fullName: string): void;
+  /** Opens Settings at Online, where the server address is, as the gear does. */
+  openSettings(): void;
   /** Starts a run exactly as the Play button does. Gives false, and plays nothing, when no stack starts on Play. */
   play(): Promise<boolean>;
   /** Plays a project the plugin made, like blocks read from code, without saving it: its edit steps go to a throwaway copy. Gives false, and plays nothing, when no stack starts on Play. */

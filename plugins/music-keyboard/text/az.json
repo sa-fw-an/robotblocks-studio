@@ -22,7 +22,7 @@
   "splitNote": "{number}-ci notanı ikiyə böl",
   "delete": "Sil",
   "deleteNote": "{number}-ci notanı sil",
-  "hint": "Notaları yazmaq üçün düymələri çal. Kompüterin A-dan ;-ə qədər və W-dan P-yə qədər düymələri də onları çalır.",
+  "hint": "Notaları yazmaq üçün düymələri çal. Kompüterin A-dan ;-ə qədər və W-dan P-yə qədər düymələri də onları çalır, Z isə pauza əlavə edir.",
   "midi": {
     "ready": "MIDI qoş",
     "connected": "MIDI qoşuldu",
@@ -55,5 +55,11 @@
     "hertz": "Hers",
     "drum": "Təbil",
     "add": "Düyməni əlavə et"
-  }
+  },
+  "instrument": "Alət",
+  "restKey": "Pauza əlavə et",
+  "changeKeys": "{number}-ci nota üçün yeni düymələr çal",
+  "replaceHint": "{number}-ci nota üçün yeni düyməni və ya akkordu çal. Escape əvvəlkini saxlayır.",
+  "updated": "Nota blokları yeniləndi. Geri al əvvəlki halına qaytarır.",
+  "updateBlocks": "Blokları yenilə"
 }

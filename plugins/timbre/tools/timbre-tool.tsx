@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import { findStackTops, listMouth } from '../mouth-chain';
+import { fillPlugged } from '../plugged-values';
 import { instrumentOf, readDesign } from '../read-designs';
 import { addTimbreStep } from '../timbre-edits';
 import { EffectsSection } from './effects-section';
@@ -11,6 +12,7 @@ import { FilterSection, PartialSection } from './list-sections';
 import { playPreview } from './play-preview';
 import type { SectionProps } from './section-props';
 import { SynthSection } from './synth-section';
+import { usePluggedValues } from './use-plugged-values';
 import './timbre-tool.css';
 
 // The tool edits the timbre block that opened it; opened from the Tools list, the first one in the project.
@@ -44,6 +46,17 @@ function NoTimbre({ api, addTimbre }: { api: PluginApi; addTimbre: () => void })
   );
 }
 
+function PlayAction({ api, instrument }: { api: PluginApi; instrument: string }): ReactNode {
+  const play = () => {
+    playPreview(api, instrument);
+  };
+  return (
+    <ToolActions
+      main={{ name: 'play', label: api.text.find('tool.play'), icon: 'play', act: play }}
+    />
+  );
+}
+
 function statusWords(api: PluginApi, isMade: boolean, instrument: string): string {
   if (isMade) return api.text.find('tool.made');
   return api.text.find('tool.useIt').replace('{name}', instrument);
@@ -69,10 +82,11 @@ function useAddTimbre(api: PluginApi) {
 export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   useRedrawOnProjectChange(api);
   const { isMade, addTimbre, clearMade } = useAddTimbre(api);
+  const pluggedValues = usePluggedValues(api);
   const project = api.program.read();
   const top = pickTimbre(project, toolWindow.openedFrom);
   if (top === undefined) return <NoTimbre api={api} addTimbre={addTimbre} />;
-  const links = listMouth(project, top);
+  const links = listMouth(project, top).map((link) => fillPlugged(link, pluggedValues));
   const design = readDesign(links.map((link) => link.block));
   const instrument = instrumentOf(project.blocks[top] ?? { name: 'timbre.timbre' });
   const props: SectionProps = {
@@ -83,14 +97,9 @@ export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
     design,
     apply: makeApply(api, clearMade),
   };
-  const play = () => {
-    playPreview(api, instrument);
-  };
   return (
     <div className="rbs-tool-recipe">
-      <ToolActions
-        main={{ name: 'play', label: api.text.find('tool.play'), icon: 'play', act: play }}
-      />
+      <PlayAction api={api} instrument={instrument} />
       <div className="rbs-tool-recipe-body timbre-columns">
         <div className="timbre-column">
           <SynthSection {...props} />

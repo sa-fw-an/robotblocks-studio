@@ -73,6 +73,7 @@ import commentBlock from './blocks/comment';
 import breakpointBlock from './blocks/breakpoint';
 import asFractionBlock from './blocks/as-fraction';
 import toLetterBlock from './blocks/to-letter';
+import { listActionTemplates } from './action-templates';
 import colors from './colors';
 import { adjustIncoming } from './incoming';
 import memory from './memory';
@@ -168,6 +169,7 @@ export default definePlugin({
     { name: 'extras', color: 'extras', icon: 'puzzle' },
   ],
   templates: LOGIC_TEMPLATES,
+  projectTemplates: listActionTemplates,
   colors,
   memory,
   messages: ['printed', 'passStarted', 'loopEnded'],

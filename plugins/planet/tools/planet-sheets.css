@@ -1,4 +1,4 @@
-/* The globe's menu, My projects with Time travel, and the dialogs' forms and How it works.
+/* The Planet menu, My projects with Time travel, and the dialogs' forms and How it works.
    Colours come only from the theme's CSS variables. */
 
 .planet-menu {
@@ -175,11 +175,6 @@
 
 .planet-moment-picture .planet-picture {
   border: none;
-}
-
-.planet-moment-picture .planet-picture.is-empty .rbs-icon {
-  width: 1rem;
-  height: 1rem;
 }
 
 .planet-moment.is-here .planet-moment-picture {

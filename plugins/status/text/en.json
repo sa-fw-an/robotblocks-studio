@@ -3,7 +3,8 @@
   "description": "A live table of each turtle's values, like its tempo and last pitch, while the program runs.",
   "status": {
     "label": "status",
-    "help": "Click to open the Status tool: a live table of each turtle's values while the program runs. Put print blocks inside, each holding a value like x or a variable, to pick the columns."
+    "help": "Click to open the Status tool: a live table of each turtle's values while the program runs. Put print blocks inside, each holding a value like x or a variable, to pick the columns.",
+    "searchWords": "watch, values, debug"
   },
   "nothingRunning": "Nothing is running. Press Play to see each turtle's values here.",
   "caption": "Each turtle's values while the program runs",
@@ -37,6 +38,34 @@
     "parallelOctaves": "parallel octaves",
     "hiddenFifths": "hidden fifths",
     "hiddenOctaves": "hidden octaves"
+  },
+  "intervals": {
+    "caption": "Intervals from the lowest note",
+    "notes": "Notes",
+    "interval": "Interval",
+    "semitones": "Semitones",
+    "withOctaves": "{interval}, octaves added: {octaves}",
+    "names": {
+      "unison": "unison",
+      "minor2": "minor 2nd",
+      "major2": "major 2nd",
+      "augmented2": "augmented 2nd",
+      "minor3": "minor 3rd",
+      "major3": "major 3rd",
+      "diminished4": "diminished 4th",
+      "perfect4": "perfect 4th",
+      "augmented4": "augmented 4th",
+      "tritone": "tritone",
+      "diminished5": "diminished 5th",
+      "perfect5": "perfect 5th",
+      "augmented5": "augmented 5th",
+      "minor6": "minor 6th",
+      "major6": "major 6th",
+      "diminished7": "diminished 7th",
+      "minor7": "minor 7th",
+      "major7": "major 7th",
+      "octave": "octave"
+    }
   },
   "toolLine": "Watch values change while it runs",
   "play": "Play",

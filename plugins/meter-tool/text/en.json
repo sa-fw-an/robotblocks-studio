@@ -6,11 +6,13 @@
   },
   "meter": {
     "label": "meter",
-    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter."
+    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter.",
+    "searchWords": "time signature, beats"
   },
   "play": "Play",
   "stop": "Stop",
   "makeBlocks": "Make blocks",
+  "updateBlocks": "Update blocks",
   "beats": "Beats in a bar",
   "beatValue": "Beat value",
   "beatValueTop": "Beat value, top number",
@@ -26,7 +28,8 @@
   "status": {
     "strong": "{sign}: strong beats {beats}",
     "noStrong": "{sign}: no strong beats",
-    "made": "Made the meter blocks. Undo takes them back."
+    "made": "Made the meter blocks. Undo takes them back.",
+    "updated": "Updated the meter blocks. Undo takes it back."
   },
   "more": "More actions",
   "reset": "Reset to the tool block's meter",

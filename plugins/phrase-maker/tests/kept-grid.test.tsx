@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
-import { makeProject } from './projects';
+import { makeProject, makeToolProject } from './projects';
 import { startPhraseMaker } from './start-phrase-maker';
 
 afterEach(() => {
@@ -14,15 +14,13 @@ afterEach(() => {
 async function showPhraseMaker(saved?: PlainValue) {
   const started = await startPhraseMaker(makeProject());
   const kept: PlainValue[] = [];
-  const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
     ...makeToolWindowStandIn(),
     savedWork: saved,
     saveWork: (value) => kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
   };
   render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
-  return { kept, unsavedWork };
+  return { kept };
 }
 
 function isMarked(name: string): boolean {
@@ -40,28 +38,27 @@ test('the marked cells are remembered: closing the window and opening it again b
   expect(isMarked('sol 4, note 2')).toBe(false);
 });
 
-// Each tool block keeps its own grid, so a window that brings cells back loses nothing when it closes.
-test('a window that brings kept cells back has no unsaved work, so closing it does not ask', async () => {
-  const { kept } = await showPhraseMaker();
-  fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 1' }));
-  cleanup();
-
-  const { unsavedWork } = await showPhraseMaker(kept.at(-1));
-
-  expect(unsavedWork).toEqual([]);
-});
-
-test('a window with nothing kept starts with no unsaved work', async () => {
-  const { unsavedWork } = await showPhraseMaker();
-
-  expect(unsavedWork).toEqual([]);
-});
-
-// Only the newest 20 kept works stay, so opening many tool blocks must not push out real work.
+// Looking at a tool must not change the project.
 test('opening the window keeps nothing until a cell is clicked', async () => {
   const { kept } = await showPhraseMaker();
 
   expect(kept).toEqual([]);
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, note 1' }));
   expect(kept).toHaveLength(1);
+});
+
+test('a new row is kept and written into the tool block in one step, so one undo takes back both', async () => {
+  const started = await startPhraseMaker(makeToolProject([]));
+  const saves: { step: EditStep | undefined }[] = [];
+  const toolWindow: ToolWindow = {
+    ...makeToolWindowStandIn(),
+    openedFrom: 't1',
+    saveWork: (_work, step) => saves.push({ step }),
+  };
+  render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+
+  expect(saves.map(({ step }) => step?.label)).toEqual(['phrase-maker.steps.addRow']);
+  expect(started.record.applied).toEqual([]);
 });

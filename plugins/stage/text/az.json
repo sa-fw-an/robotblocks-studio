@@ -3,6 +3,7 @@
   "description": "Rəsm sahəsi, onun fonu, torları və rəngləri.",
   "picture": "Səhnənin şəkli",
   "buttons": {
+    "view": "Görünüş",
     "grid": "Tor",
     "clear": "Səhnəni təmizlə",
     "clearTitle": "Səhnə təmizlənsin?",

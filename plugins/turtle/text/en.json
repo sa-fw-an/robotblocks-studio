@@ -24,42 +24,50 @@
   "forward": {
     "label": "forward",
     "slots": { "steps": "steps" },
-    "help": "Moves the turtle forward. With its pen down, it draws a line."
+    "help": "Moves the turtle forward. With its pen down, it draws a line.",
+    "searchWords": "move, go, walk, line"
   },
   "back": {
     "label": "back",
     "slots": { "steps": "steps" },
-    "help": "Moves the turtle backward, without turning round. With its pen down, it draws a line."
+    "help": "Moves the turtle backward, without turning round. With its pen down, it draws a line.",
+    "searchWords": "move, go, backward, reverse"
   },
   "left": {
     "label": "left",
     "slots": { "degrees": "degrees" },
-    "help": "Turns the turtle to the left by this many degrees."
+    "help": "Turns the turtle to the left by this many degrees.",
+    "searchWords": "turn, rotate, angle, spin"
   },
   "right": {
     "label": "right",
     "slots": { "degrees": "degrees" },
-    "help": "Turns the turtle to the right by this many degrees."
+    "help": "Turns the turtle to the right by this many degrees.",
+    "searchWords": "turn, rotate, angle, spin"
   },
   "set-heading": {
     "label": "set heading",
     "slots": { "degrees": "degrees" },
-    "help": "Turns the turtle to face this way: 0 is up, 90 is right, 180 is down and 270 is left."
+    "help": "Turns the turtle to face this way: 0 is up, 90 is right, 180 is down and 270 is left.",
+    "searchWords": "direction, angle, turn, point"
   },
   "set-xy": {
     "label": "set xy",
     "slots": { "x": "x", "y": "y" },
-    "help": "Moves the turtle to this place on the stage. The middle is x 0, y 0."
+    "help": "Moves the turtle to this place on the stage. The middle is x 0, y 0.",
+    "searchWords": "move, go to, position, place"
   },
   "arc": {
     "label": "arc",
     "slots": { "angle": "angle", "radius": "radius" },
-    "help": "Moves the turtle along part of a circle. A positive angle curves right, a negative one curves left."
+    "help": "Moves the turtle along part of a circle. A positive angle curves right, a negative one curves left.",
+    "searchWords": "circle, curve, round"
   },
   "bezier": {
     "label": "bezier",
     "slots": { "x": "x", "y": "y" },
-    "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2."
+    "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2.",
+    "searchWords": "curve, smooth"
   },
   "control-point-1": {
     "label": "control point 1",
@@ -73,13 +81,15 @@
   },
   "clear": {
     "label": "clear",
-    "help": "Clears this turtle's drawing and sends it home with a fresh pen. Other turtles' drawings stay."
+    "help": "Clears this turtle's drawing and sends it home with a fresh pen. Other turtles' drawings stay.",
+    "searchWords": "erase, wipe, clean, reset"
   },
   "wrap": {
     "label": "wrap",
     "slots": { "mode": "wrap" },
     "options": { "on": "on", "off": "off" },
-    "help": "With wrap on, a turtle that goes off one edge of the stage comes back on the other side, for the blocks inside."
+    "help": "With wrap on, a turtle that goes off one edge of the stage comes back on the other side, for the blocks inside.",
+    "searchWords": "edge, screen, around"
   },
   "x": {
     "label": "x",
@@ -91,63 +101,76 @@
   },
   "heading": {
     "label": "heading",
-    "help": "Gives the way the turtle faces, in degrees: 0 is up and 90 is right."
+    "help": "Gives the way the turtle faces, in degrees: 0 is up and 90 is right.",
+    "searchWords": "angle, direction"
   },
   "pen-up": {
     "label": "pen up",
-    "help": "Lifts the pen, so the turtle moves without drawing."
+    "help": "Lifts the pen, so the turtle moves without drawing.",
+    "searchWords": "stop drawing, lift"
   },
   "pen-down": {
     "label": "pen down",
-    "help": "Puts the pen down, so the turtle draws as it moves."
+    "help": "Puts the pen down, so the turtle draws as it moves.",
+    "searchWords": "draw, start drawing"
   },
   "set-pen-size": {
     "label": "set pen size",
     "slots": { "size": "size" },
-    "help": "Changes how thick the pen draws."
+    "help": "Changes how thick the pen draws.",
+    "searchWords": "thickness, line, width, thick"
   },
   "set-color": {
     "label": "set colour",
     "slots": { "color": "colour" },
-    "help": "Changes the pen colour."
+    "help": "Changes the pen colour.",
+    "searchWords": "color, paint, pen, draw"
   },
   "set-hue": {
     "label": "set hue",
     "slots": { "hue": "hue" },
-    "help": "Changes the pen colour round the colour wheel, from 0 to 100: 0 is red, 20 is yellow, 40 is green, 70 is blue and 90 is purple."
+    "help": "Changes the pen colour round the colour wheel, from 0 to 100: 0 is red, 20 is yellow, 40 is green, 70 is blue and 90 is purple.",
+    "searchWords": "color, rainbow"
   },
   "set-shade": {
     "label": "set shade",
     "slots": { "shade": "shade" },
-    "help": "Changes the pen colour from dark to light: 0 is black, 50 is the colour itself, 100 is white."
+    "help": "Changes the pen colour from dark to light: 0 is black, 50 is the colour itself, 100 is white.",
+    "searchWords": "light, dark, brightness"
   },
   "set-grey": {
     "label": "set grey",
     "slots": { "grey": "grey" },
-    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour.",
+    "searchWords": "gray, color, saturation"
   },
   "set-translucency": {
     "label": "set translucency",
     "slots": { "translucency": "translucency" },
-    "help": "Changes how see-through the pen is: 0 is solid, 100 can't be seen."
+    "help": "Changes how see-through the pen is: 0 is solid, 100 can't be seen.",
+    "searchWords": "transparent, opacity, see-through"
   },
   "fill": {
     "label": "fill",
-    "help": "Fills in the shape the turtle draws with the blocks inside, using the pen colour."
+    "help": "Fills in the shape the turtle draws with the blocks inside, using the pen colour.",
+    "searchWords": "paint, shape, solid"
   },
   "hollow-line": {
     "label": "hollow line",
-    "help": "Draws lines with a hollow centre, for the blocks inside."
+    "help": "Draws lines with a hollow centre, for the blocks inside.",
+    "searchWords": "outline, empty"
   },
   "set-font": {
     "label": "set font",
     "slots": { "font": "font" },
-    "help": "Changes the font that 'write' uses."
+    "help": "Changes the font that 'write' uses.",
+    "searchWords": "text, letters, typeface"
   },
   "write": {
     "label": "write",
     "slots": { "text": "text", "size": "size" },
-    "help": "Writes text on the stage where the turtle is, facing the way the turtle faces."
+    "help": "Writes text on the stage where the turtle is, facing the way the turtle faces.",
+    "searchWords": "text, words, label"
   },
   "color": {
     "label": "colour",

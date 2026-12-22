@@ -140,7 +140,10 @@ const PITCH: TemplateDefinition[] = [
 
 const MAJOR_SCALE_NUMBERS = [0, 2, 4, 5, 7, 9, 11];
 
-// The intervals palette: define mode starts with the major scale as pitch numbers.
+// Two fourths above the root, a chord the chord block's list doesn't have.
+const FOURTHS_CHORD = [0, 5, 10];
+
+// The intervals palette: define mode starts with the major scale as pitch numbers, and define chord with a chord of fourths.
 const INTERVALS: TemplateDefinition[] = [
   {
     name: 'define-mode',
@@ -155,6 +158,17 @@ const INTERVALS: TemplateDefinition[] = [
       },
     },
     insteadOf: 'music.define-mode',
+  },
+  {
+    name: 'define-chord',
+    palette: 'intervals',
+    block: {
+      name: 'music.define-chord',
+      inside: {
+        do: FOURTHS_CHORD.map((semitones) => ({ name: 'music.chord-note', slots: { semitones } })),
+      },
+    },
+    insteadOf: 'music.define-chord',
   },
 ];
 

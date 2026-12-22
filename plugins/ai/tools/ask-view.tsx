@@ -15,8 +15,12 @@ import { TuneChat } from './tune-chat';
 import { useAiCheck } from './use-ai-check';
 import { useChat } from './use-chat';
 
-/** What the bar does to the chat of the mode shown: empty it, or save it as a text file. */
-type ChatActions = { newChat: () => void; messages: readonly SavedMessage[] };
+/** What the bar does to the chat of the mode shown: empty it, unless it is blank, or save it as a text file. */
+type ChatActions = {
+  isBlank: boolean;
+  newChat: () => void;
+  messages: readonly SavedMessage[];
+};
 
 type AskBarProps = {
   api: PluginApi;
@@ -67,10 +71,9 @@ function ChatButton(props: {
 }
 
 // The mode to pick and what it does, then Save the chat and New chat, which act only on the chat of
-// the mode shown and are off while it is empty.
+// the mode shown. Save is off until there is an answer, New chat until something is asked.
 function AskBar({ api, mode, onMode, chat }: AskBarProps): ReactNode {
   const find = (key: string) => api.text.find(key);
-  const isEmpty = chat.messages.length === 0;
   return (
     <div className="ai-bar">
       <Dropdown
@@ -91,7 +94,7 @@ function AskBar({ api, mode, onMode, chat }: AskBarProps): ReactNode {
         <ChatButton
           label={find('chat.save')}
           icon="download"
-          isOff={isEmpty}
+          isOff={chat.messages.length === 0}
           act={() => {
             saveChat(api, mode, chat.messages);
           }}
@@ -99,7 +102,7 @@ function AskBar({ api, mode, onMode, chat }: AskBarProps): ReactNode {
         <ChatButton
           label={find('chat.newChat')}
           icon="newFile"
-          isOff={isEmpty}
+          isOff={chat.isBlank}
           act={chat.newChat}
         />
       </span>
@@ -117,14 +120,16 @@ export function AskView({ api, toolWindow }: ToolProps): ReactNode {
   const reflection = useReflectionChat(api, toolWindow);
   const chats: Record<AskMode, ChatActions> = {
     helper: {
+      isBlank: helper.isBlank,
       newChat: helper.newChat,
       messages: helper.messages.map((message) => ({ ...message, made: message.code })),
     },
     tune: {
+      isBlank: tune.isBlank,
       newChat: tune.newChat,
       messages: tune.messages.map((message) => ({ ...message, made: message.abc })),
     },
-    reflection: { newChat: reflection.chat.newChat, messages: reflection.chat.messages },
+    reflection: reflection.chat,
   };
   return (
     <div className="ai-ask">

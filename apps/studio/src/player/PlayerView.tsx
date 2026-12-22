@@ -1,22 +1,17 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import { useVisualFrames } from '@rbs/app';
 import type { RunSource } from '@rbs/app';
 import type { Base } from '../start-base';
 import words from './text/en.json';
 
-// Booked drawings show on screen frames, as in the app's window.
-function useDrawingFrames(base: Base): void {
-  useEffect(() => {
-    let frame = 0;
-    function showFrame(): void {
-      base.engine.showDueDrawings();
-      frame = requestAnimationFrame(showFrame);
-    }
-    frame = requestAnimationFrame(showFrame);
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [base]);
+// Booked drawings show on screen frames, as in the app's window. No blocks are drawn, so their glows are dropped.
+function useDrawingFrames({ engine }: Base): void {
+  const glows = useMemo(
+    () => ({ showDueHighlights: () => void engine.takeDueHighlights() }),
+    [engine],
+  );
+  useVisualFrames(engine, glows);
 }
 
 // Every piece a plugin puts in the stage space, like the stage itself.

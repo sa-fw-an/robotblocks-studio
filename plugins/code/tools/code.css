@@ -1,6 +1,7 @@
 /* The Code tool. Colours come only from the theme's CSS variables. */
 
 .code-tool {
+  flex-shrink: 1;
   height: 100%;
 }
 
@@ -263,14 +264,66 @@ textarea.code-lines {
   text-align: start;
 }
 
-/* The code map scrolls both ways when it is bigger than the window. */
+.code-map-controls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.code-map-controls input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.code-map-zoom {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+}
+
+.code-tool button.code-map-zoom-reset {
+  min-width: 3.25rem;
+  padding-inline: 0.25rem;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.code-map-loops {
+  flex: none;
+  margin: 0;
+  color: var(--ui-warning);
+  font-size: var(--rbs-text-sm);
+}
+
+.code-map-none {
+  margin: 0;
+  padding: 1rem;
+  color: var(--ui-muted);
+}
+
+/* The code map scrolls both ways when it is bigger than the window; the mouse can drag it too. */
 .code-map {
   flex: 1;
+  cursor: grab;
   min-height: 10rem;
   overflow: auto;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-bg);
+}
+
+.code-map:active {
+  cursor: grabbing;
+}
+
+.code-map:focus-visible {
+  outline: var(--rbs-focus-outline);
 }
 
 .code-map-picture {
@@ -292,6 +345,11 @@ textarea.code-lines {
   fill: none;
   stroke: var(--ui-error);
   stroke-dasharray: 4 3;
+}
+
+.code-map-box[data-loop='true'] rect {
+  stroke: var(--ui-warning);
+  stroke-width: 2;
 }
 
 .code-map-box text {
@@ -316,6 +374,15 @@ textarea.code-lines {
   stroke-width: 1.5;
 }
 
+.code-map-line[data-loop='true'] {
+  stroke: var(--ui-warning);
+  stroke-width: 2.5;
+}
+
 .code-map-arrow {
   fill: var(--ui-muted);
+}
+
+.code-map-arrow[data-loop='true'] {
+  fill: var(--ui-warning);
 }

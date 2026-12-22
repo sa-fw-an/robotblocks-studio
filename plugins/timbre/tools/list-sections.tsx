@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import { FILTER_KINDS, ROLLOFFS } from '../design-parts';
-import type { ChainLink } from '../mouth-chain';
+import type { FilledLink } from '../plugged-values';
 import { readFilter, readPartial } from '../read-designs';
 import { addBlockStep, removeBlockStep, setBlockSlotStep } from '../timbre-edits';
+import { pluggedWords } from './section-props';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
 
@@ -12,9 +13,13 @@ const LOWEST_HZ = 20;
 const HIGHEST_HZ = 5000;
 const WEIGHT_STEP = 0.05;
 
-function makeSlotSetter(props: SectionProps, id: BlockId, slot: string) {
-  return (value: PlainValue): void => {
-    props.apply((project) => setBlockSlotStep(project, props.top, { id, slot, value }));
+// How a setting changes its slot, and whether a plugged block gives its value instead.
+function settingOf(props: SectionProps, link: FilledLink, slot: string) {
+  return {
+    pluggedWords: pluggedWords(props.api, link, slot),
+    onCommit: (value: PlainValue): void => {
+      props.apply((project) => setBlockSlotStep(project, props.top, { id: link.id, slot, value }));
+    },
   };
 }
 
@@ -33,7 +38,7 @@ export function RemoveButton({ props, id }: { props: SectionProps; id: BlockId }
   );
 }
 
-function FilterRow({ props, link }: { props: SectionProps; link: ChainLink }): ReactNode {
+function FilterRow({ props, link }: { props: SectionProps; link: FilledLink }): ReactNode {
   const word = (key: string) => props.api.text.find(key);
   const filter = readFilter(link.block);
   const kinds = FILTER_KINDS.map((kind) => ({ value: kind, word: word(`filter.options.${kind}`) }));
@@ -44,13 +49,13 @@ function FilterRow({ props, link }: { props: SectionProps; link: ChainLink }): R
         label={word('filter.slots.type')}
         value={filter.kind}
         choices={kinds}
-        onCommit={makeSlotSetter(props, link.id, 'type')}
+        {...settingOf(props, link, 'type')}
       />
       <SettingChoice
         label={word('filter.slots.rolloff')}
         value={filter.rolloff}
         choices={rolloffs}
-        onCommit={makeSlotSetter(props, link.id, 'rolloff')}
+        {...settingOf(props, link, 'rolloff')}
       />
       <SettingSlider
         label={word('filter.slots.frequency')}
@@ -58,14 +63,14 @@ function FilterRow({ props, link }: { props: SectionProps; link: ChainLink }): R
         min={LOWEST_HZ}
         max={HIGHEST_HZ}
         step={1}
-        onCommit={makeSlotSetter(props, link.id, 'frequency')}
+        {...settingOf(props, link, 'frequency')}
       />
       <RemoveButton props={props} id={link.id} />
     </div>
   );
 }
 
-function PartialRow({ props, link }: { props: SectionProps; link: ChainLink }): ReactNode {
+function PartialRow({ props, link }: { props: SectionProps; link: FilledLink }): ReactNode {
   const weight = readPartial(link.block);
   return (
     <div className="timbre-row">
@@ -75,7 +80,7 @@ function PartialRow({ props, link }: { props: SectionProps; link: ChainLink }): 
         min={0}
         max={1}
         step={WEIGHT_STEP}
-        onCommit={makeSlotSetter(props, link.id, 'weight')}
+        {...settingOf(props, link, 'weight')}
       />
       <RemoveButton props={props} id={link.id} />
     </div>
@@ -87,7 +92,7 @@ type ListSectionProps = {
   blockName: string;
   legend: string;
   addWords: string;
-  Row: (row: { props: SectionProps; link: ChainLink }) => ReactNode;
+  Row: (row: { props: SectionProps; link: FilledLink }) => ReactNode;
 };
 
 function ListSection({ props, blockName, legend, addWords, Row }: ListSectionProps): ReactNode {

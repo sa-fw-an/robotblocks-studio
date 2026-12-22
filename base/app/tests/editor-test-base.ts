@@ -172,6 +172,11 @@ const TOY_CONTENTS: PluginContents = {
   ],
   colors: { moves: 'orange', sums: 'pink' },
   blockMenuItems: [HUSH_ITEM],
+  // A ready "say jump" for each action, by its name.
+  projectTemplates: (project) =>
+    Object.values(project.blocks)
+      .filter((block) => block.name === 'toy.action')
+      .map((block) => ({ name: 'toy.say', slots: { words: block.slots?.name ?? 'jump' } })),
   // A template right after its top block, repeat.
   templates: [
     {
@@ -192,12 +197,22 @@ export const TOY_TEXT = {
     start: { label: 'start', slots: { name: 'name' }, help: 'Starts on Play.' },
     step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },
     say: { label: 'say', slots: { words: 'words' }, help: 'Says words.' },
-    repeat: { label: 'repeat', slots: { times: 'times' }, help: 'Repeats.' },
+    repeat: {
+      label: 'repeat',
+      slots: { times: 'times' },
+      help: 'Repeats.',
+      searchWords: 'loop, again',
+    },
     'if-else': { label: 'if', mouths: { then: 'then', else: 'else' }, help: 'Chooses.' },
     stop: { label: 'stop', help: 'Stops.' },
     forever: { label: 'forever', help: 'Forever.' },
     tag: { label: 'tag', help: 'Works best inside repeat.' },
-    plus: { label: '+', slots: { left: 'left', right: 'right' }, help: 'Adds.' },
+    plus: {
+      label: '+',
+      slots: { left: 'left', right: 'right' },
+      help: 'Adds.',
+      searchWords: 'add, play',
+    },
     word: { label: 'word', help: 'A word.' },
     both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
     sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },

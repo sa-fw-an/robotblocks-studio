@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { closeHome, openApp } from './app-page';
+import { openApp } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { paletteRows, paletteTree } from './palette-page';
 import { middleOf, mouseDrag, touchDrag, touchSwipe } from './pointer-page';
@@ -155,7 +155,6 @@ test.describe('laptop, 1280 × 800', () => {
     await expect.poll(() => storedSetting(page, 'app.paletteBarWidth')).toBe(Number(wider));
 
     await page.reload();
-    await closeHome(page);
     await expect(bar).toHaveCSS('width', `${wider}px`);
   });
 });

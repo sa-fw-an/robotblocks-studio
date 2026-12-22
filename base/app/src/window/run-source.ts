@@ -24,6 +24,8 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
+  /** Whether the project has a stack that starts on Play. */
+  hasPlayStack: () => boolean;
   /** Plays a throwaway program, as a tool's own Play does, pausing at the `pauseAt` blocks. Gives false, and plays nothing, if no stack in it starts on Play. */
   playProgram: (program: ProgramApi, options?: PlayProjectOptions) => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does. */
@@ -56,11 +58,15 @@ function chooseSeed(project: Project): number {
   return typeof fixedSeed === 'number' ? fixedSeed : newSeed();
 }
 
+/** Whether a stack topped by this block runs when Play is pressed. */
+export function startsOnPlay(definition: BlockDefinition | undefined): boolean {
+  return definition?.shape === 'start' && definition.trigger === 'play';
+}
+
 function hasPlayStack(parts: RunParts, project: Project): boolean {
   return project.stacks.some((stack) => {
     const top = project.blocks[stack.top];
-    const definition = top === undefined ? undefined : parts.findBlock(top.name);
-    return definition?.shape === 'start' && definition.trigger === 'play';
+    return top !== undefined && startsOnPlay(parts.findBlock(top.name));
   });
 }
 
@@ -155,6 +161,7 @@ export function connectRun(parts: RunParts): RunSource {
     read: () => view,
     subscribe: listeners.subscribe,
     play: () => playIfAnyStarts(parts, exports, startWithSeed),
+    hasPlayStack: () => hasPlayStack(parts, parts.readProject()),
     playProgram: (program, options = {}) =>
       playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),
     async step() {

@@ -33,11 +33,7 @@ function useLetGoWhenAway(api: PluginApi, held: HeldKeys, releaseKey: (key: Tool
 }
 
 /** The keys held now and every finished press. A key press starts its sound and its timing; letting go ends the sound and records it. */
-export function useRecorder(
-  api: PluginApi,
-  instrument: string | undefined,
-  hearRecord: () => void,
-) {
+export function useRecorder(api: PluginApi, instrument: string) {
   const [presses, setPresses] = useState<Press[]>([]);
   const [heldKeys, setHeldKeys] = useState<ToolKey[]>([]);
   // Each key held now, by its id.
@@ -51,7 +47,6 @@ export function useRecorder(
     const press = { key, start, end: performance.now() };
     // Several keys of a chord can be let go before the next screen update, so each adds to the newest list.
     setPresses((recorded) => [...recorded, press]);
-    hearRecord();
   };
   useLetGoWhenAway(api, held, releaseKey);
   return {

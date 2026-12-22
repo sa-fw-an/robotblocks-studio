@@ -68,8 +68,6 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   consonantstepsizeup: { name: 'music.consonant-step-up', isValue: true },
   consonantstepsizedown: { name: 'music.consonant-step-down', isValue: true },
   setratio: { name: 'music.ratio-transpose', slots: ['ratio'], mouths: ['do'] },
-  chordinterval: { name: 'music.chord', slots: ['chord'], mouths: ['do'] },
-  arpeggio: { name: 'music.arpeggio', slots: ['chord'], mouths: ['do'] },
   // Doubly and ratio interval with an interval name plugged in are special rules (interval-blocks.ts).
   doubly: { name: 'music.doubly', slots: ['interval'], isValue: true },
   ratiointerval: { name: 'music.ratio-interval', slots: ['ratio'], mouths: ['do'] },

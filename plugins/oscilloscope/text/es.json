@@ -3,11 +3,15 @@
   "description": "Mira la forma del sonido de cada tortuga ahora, como ondas en movimiento.",
   "oscilloscope": {
     "label": "osciloscopio",
-    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido de cada tortuga ahora."
+    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido de cada tortuga ahora.",
+    "searchWords": "onda, ver sonido"
   },
   "zoomIn": "Acercar",
   "zoomOut": "Alejar",
   "pause": "Pausa",
+  "show": "Tortugas que se muestran",
+  "allTurtles": "Todas las tortugas",
+  "turtle": "Tortuga {thread}",
   "wave": "La onda del sonido de la tortuga {thread} ahora",
   "noSound": "Toca el proyecto para ver una onda por cada tortuga que suene.",
   "toolLine": "Mira la onda del sonido mientras suena",

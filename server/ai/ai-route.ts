@@ -37,28 +37,34 @@ function writeProblem(problem: string, detail: string): void {
 }
 
 /** The model's words, or the 502 reply for why there are none. */
-export async function askForText(config: AiConfig, request: ModelRequest): Promise<string | Reply> {
-  const answer = await askModel(config, request);
+export async function askForText(
+  config: AiConfig,
+  request: ModelRequest,
+  hungUp: AbortSignal,
+): Promise<string | Reply> {
+  const answer = await askModel(config, request, hungUp);
   if ('text' in answer) return answer.text;
   writeProblem(answer.problem, answer.detail);
   return { status: 502, body: { error: answer.problem } };
 }
 
-/** What a route asks about: the model's settings, the request, the tool, and the body it came from. */
+/** What a route asks about: the model's settings, the request, the tool, the body it came from, and
+ * the signal that aborts when the caller hangs up. */
 type Asking = {
   config: AiConfig;
   request: ModelRequest;
   tool: AiTool;
   body: JsonValue | undefined;
+  hungUp: AbortSignal;
 };
 
 // Asks the model, and once more if the tool can't use the first answer.
-async function askForReply({ config, request, tool, body }: Asking): Promise<Reply> {
-  const first = await askForText(config, request);
+async function askForReply({ config, request, tool, body, hungUp }: Asking): Promise<Reply> {
+  const first = await askForText(config, request, hungUp);
   if (typeof first !== 'string') return first;
   const reply = tool.toReply(first, body);
   if (!('problem' in reply)) return reply;
-  const second = await askForText(config, askAgain(request, first, reply.problem));
+  const second = await askForText(config, askAgain(request, first, reply.problem), hungUp);
   // When asking again fails, like a busy provider, the first words are still better than none.
   if (typeof second !== 'string') return tool.toReplyAnyway?.(first, body) ?? second;
   const secondReply = tool.toReply(second, body);
@@ -75,12 +81,12 @@ export function limitReply(problem: string): Reply {
 /** The route of one AI tool: checks the body before the limits (so junk can't use up asks), asks the
  * model, and asks once more, told what was wrong, when the tool can't use the model's words. */
 export function makeAiRoute(config: AiConfig, checkLimit: CheckLimit, tool: AiTool): Handler {
-  return async ({ body, callerAddress }) => {
+  return async ({ body, callerAddress, hungUp }) => {
     const request = tool.toRequest(body);
     if (request === undefined) return BAD_REQUEST;
     const problem = checkLimit(callerAddress);
     if (problem !== undefined) return limitReply(problem);
-    return askForReply({ config, request, tool, body });
+    return askForReply({ config, request, tool, body, hungUp });
   };
 }
 

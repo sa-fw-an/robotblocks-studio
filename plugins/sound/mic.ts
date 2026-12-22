@@ -1,4 +1,5 @@
 import type { EngineApi } from '@rbs/plugin-api';
+import { findPitch } from './find-pitch';
 import { letGo, makeMicRecording, startBrowserRecorder } from './mic-recording';
 import type { ClipRecorder } from './mic-recording';
 import type { MicReading, SoundMicService } from './services';
@@ -8,11 +9,10 @@ const SAMPLE_COUNT = 2048;
 const LOUDEST = 100;
 const SILENT: MicReading = { loudness: 0, hz: 0 };
 
-/** The open microphone as the service reads it: the sound wave now, and how loud each frequency is in decibels. */
+/** The open microphone as the service reads it: its latest stretch of the sound wave. */
 type MicInput = {
   sampleRate: number;
   readWave(into: Float32Array<ArrayBuffer>): void;
-  readSpectrum(into: Float32Array<ArrayBuffer>): void;
   close(): void;
 };
 
@@ -39,9 +39,6 @@ export const browserMicDevices: MicDevices = {
       readWave: (into) => {
         analyser.getFloatTimeDomainData(into);
       },
-      readSpectrum: (into) => {
-        analyser.getFloatFrequencyData(into);
-      },
       close: () => {
         source.disconnect();
         void context.close();
@@ -51,22 +48,21 @@ export const browserMicDevices: MicDevices = {
 };
 
 // Loudness is the wave's root mean square, times 100.
-function readLoudness(input: MicInput): number {
-  const wave = new Float32Array(SAMPLE_COUNT);
-  input.readWave(wave);
+function readLoudness(wave: Float32Array): number {
   const sum = wave.reduce((total, sample) => total + sample * sample, 0);
-  return Math.min(LOUDEST, Math.round(Math.sqrt(sum / SAMPLE_COUNT) * LOUDEST));
+  return Math.min(LOUDEST, Math.round(Math.sqrt(sum / wave.length) * LOUDEST));
 }
 
-// The pitch is the loudest frequency. Bin 0 is the steady offset, not a pitch, so it is skipped.
-function readHz(input: MicInput): number {
-  const spectrum = new Float32Array(SAMPLE_COUNT / 2);
-  input.readSpectrum(spectrum);
-  let loudest = 1;
-  for (let bin = 2; bin < spectrum.length; bin++) {
-    if ((spectrum[bin] ?? 0) > (spectrum[loudest] ?? 0)) loudest = bin;
-  }
-  return (loudest * input.sampleRate) / SAMPLE_COUNT;
+function readMic(input: MicInput): MicReading {
+  const wave = new Float32Array(SAMPLE_COUNT);
+  input.readWave(wave);
+  return {
+    loudness: readLoudness(wave),
+    // Finding a pitch takes about a million steps, so it is worked out only when asked for.
+    get hz() {
+      return findPitch(wave, input.sampleRate) ?? SILENT.hz;
+    },
+  };
 }
 
 // What the service holds between calls. `isWanted` is false once `close` is called, so a stream
@@ -119,7 +115,7 @@ export function makeMicService(
     read() {
       // An export must not depend on what the room sounds like now.
       if (state.input === undefined || engine.isRendering()) return SILENT;
-      return { loudness: readLoudness(state.input), hz: readHz(state.input) };
+      return readMic(state.input);
     },
     close() {
       state.isWanted = false;

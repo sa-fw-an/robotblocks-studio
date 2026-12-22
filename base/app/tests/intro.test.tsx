@@ -18,8 +18,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const WORDS = { ...BASE_ENGLISH, sea: { chapter: 'Chapter 1' } };
-const findText = makeFindText(WORDS, WORDS);
+const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
 
 type FilmControls = { end: () => void; fail: () => void; isStill: boolean; isGone: boolean };
 
@@ -41,7 +40,7 @@ function makeFilm(): { piece: PieceDefinition; controls: FilmControls } {
     space: 'intro',
     order: 0,
     label: 'sea.title',
-    intro: { view: Film, chapterLine: 'sea.chapter' },
+    intro: { view: Film },
   } satisfies PieceDefinition;
   return { piece, controls };
 }
@@ -134,7 +133,7 @@ test('Skip fades the film to black, hands over, frees the film, then fades up', 
   const { intro, counts, controls } = showFilm();
 
   fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
-  expect(intro.dataset.chapter).toBe('short');
+  expect(intro.dataset.leave).toBe('quick');
   act(() => {
     vi.advanceTimersByTime(349);
   });
@@ -145,27 +144,26 @@ test('Skip fades the film to black, hands over, frees the film, then fades up', 
 
   expect(counts.handedOver).toBe(1);
   expect(controls.isGone).toBe(true);
-  expect(screen.queryByText('Chapter 1')).toBeNull();
   act(() => {
     vi.advanceTimersByTime(500);
   });
   expect(counts.finished).toBe(1);
 });
 
-test('at its end the film fades to black with the chapter line, then hands over and fades up', () => {
+test('at its end the film fades to black with no words, then hands over and fades up', () => {
   const { intro, counts, controls } = showFilm();
 
   act(() => {
     controls.end();
   });
-  expect(intro.dataset.chapter).toBe('full');
-  expect(screen.getByText('Chapter 1')).toBeTruthy();
+  expect(intro.dataset.leave).toBe('slow');
+  expect(intro.textContent).toBe('Skip');
   act(() => {
-    vi.advanceTimersByTime(1400);
+    vi.advanceTimersByTime(900);
   });
   expect(counts.handedOver).toBe(1);
   act(() => {
-    vi.advanceTimersByTime(1399);
+    vi.advanceTimersByTime(699);
   });
   expect(counts.finished).toBe(0);
   act(() => {
@@ -179,10 +177,10 @@ test('any key skips the film, but Tab does not', () => {
   const { intro } = showFilm();
 
   fireEvent.keyDown(intro, { key: 'Tab' });
-  expect(intro.dataset.chapter).toBeUndefined();
+  expect(intro.dataset.leave).toBeUndefined();
   fireEvent.keyDown(intro, { key: 'Escape' });
 
-  expect(intro.dataset.chapter).toBe('short');
+  expect(intro.dataset.leave).toBe('quick');
 });
 
 test('a film that cannot play gives way to the still title', () => {
@@ -204,7 +202,7 @@ test('with reduced motion the film is asked for a still frame and leaves with a 
   act(() => {
     controls.end();
   });
-  expect(intro.dataset.chapter).toBe('plain');
+  expect(intro.dataset.leave).toBe('plain');
   act(() => {
     vi.advanceTimersByTime(200);
   });
@@ -225,7 +223,7 @@ test('a film whose own button takes focus as it shows keeps that focus', () => {
     space: 'intro',
     order: 0,
     label: 'sea.title',
-    intro: { view: FilmWithButton, chapterLine: 'sea.chapter' },
+    intro: { view: FilmWithButton },
   } satisfies PieceDefinition;
 
   showIntro([['sea.film', piece]]);

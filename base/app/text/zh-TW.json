@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "積木",
+    "blocksHidden": "積木已隱藏",
+    "blocksShown": "積木已顯示",
     "emptyWorkspace": "積木，空的",
     "stack": "積木串 {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "{when}儲存",
       "savedJustNow": "剛剛儲存",
       "newProject": "新專案",
-      "newProjectAbout": "從空白的工作區開始",
+      "newProjectAbout": "從幾個積木開始",
       "examples": "範例",
       "examplesAbout": "打開一個可以直接播放的專案",
       "myProjects": "我的專案",
-      "noProjects": "你做的專案會保存在這裡，就在這個瀏覽器裡。"
+      "noProjects": "你做的專案會保存在這裡，就在這個瀏覽器裡。",
+      "findProject": "尋找專案",
+      "noProjectsMatch": "沒有符合的專案",
+      "projectMore": "{title} 的更多操作",
+      "renameProject": "重新命名…",
+      "duplicateProject": "複製",
+      "downloadProject": "下載",
+      "deleteProject": "刪除…",
+      "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",
+    "errorDetails": {
+      "copy": "複製錯誤詳情",
+      "copied": "錯誤詳情已複製。裡面沒有你作品的任何內容。",
+      "notCopied": "無法複製錯誤詳情。瀏覽器阻止了複製。"
+    },
     "spaces": {
       "toolbar": "工具列",
       "palettes": "調色盤",
@@ -133,7 +148,9 @@
     "normal": "正常",
     "slow": "慢速",
     "speedNow": "{slow}（目前 {speed}）",
-    "noStartHint": "加一個「啟動」積木，然後按「播放」。",
+    "emptyHint": "把積木拖到這裡，或打開{examples}。",
+    "noStartHint": "播放需要一個「啟動」積木。",
+    "addStart": "加一個「啟動」積木",
     "runStatus": {
       "running": "執行中",
       "paused": "已暫停",
@@ -144,7 +161,6 @@
       "saving": "儲存中…",
       "failed": "未儲存"
     },
-    "seed": "種子 {seed}",
     "pieceFailed": "這個部分停止運作了",
     "pieceOff": "{label}: {why}",
     "openSettings": "設定",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "說明",
+      "guide": "指南",
       "blockHelp": "積木說明",
       "shortcuts": "鍵盤快速鍵",
       "about": "關於"
+    },
+    "guide": {
+      "title": "指南",
+      "close": "關閉指南",
+      "search": "在指南中尋找",
+      "noMatches": "沒有符合的頁面。",
+      "allPages": "所有頁面",
+      "previous": "上一頁",
+      "next": "下一頁",
+      "blocksHidden": "其中一些積木現在不在你的積木盒裡。想用它們，請在這裡選別的：{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "積木說明",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "一般",
         "look": "外觀和大小",
-        "plugins": "外掛"
+        "online": "線上",
+        "plugins": "積木和工具"
       },
       "reset": "恢復成預設值",
       "scope": {
-        "user": "所有專案",
         "project": "這個專案"
       },
       "range": "從 {min} 到 {max}。",
@@ -262,14 +289,14 @@
       "label": "專案",
       "button": "{title}，專案選單",
       "close": "關閉專案選單",
-      "save": "儲存",
-      "saveHelp": "把它存成這台裝置上的檔案。",
-      "saveCopy": "儲存副本",
-      "saveCopyHelp": "一個有相同積木的新檔案。",
+      "save": "下載檔案",
+      "saveHelp": "你的專案會自動儲存。檔案可以留著，也可以分享。",
+      "saveCopy": "下載副本",
+      "saveCopyHelp": "另一個檔案，名稱由你來取。",
       "open": "開啟…",
       "openHelp": "從「我的專案」或檔案開啟專案。",
       "newProject": "新增",
-      "newProjectHelp": "從空白的工作區開始。",
+      "newProjectHelp": "從幾個積木開始。",
       "examples": "範例…",
       "examplesHelp": "做好的專案，可以播放也可以修改。",
       "export": "匯出…",
@@ -283,7 +310,16 @@
       "missingBlocks": "它的一些積木還沒有加入這個 App",
       "openFailed": "這個範例打不開。請確認你有連上網路，然後再試一次。",
       "search": "尋找範例",
-      "noMatches": "沒有符合搜尋的範例。"
+      "noMatches": "沒有符合搜尋的範例。",
+      "show": "顯示",
+      "groups": {
+        "all": "全部",
+        "starters": "入門推薦",
+        "songs": "歌曲",
+        "sounds": "節奏與音階",
+        "drawing": "繪畫",
+        "games": "遊戲"
+      }
     },
     "shortcuts": {
       "title": "鍵盤快速鍵",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "儲存成檔案"
+          "action": "下載檔案"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "隱藏或顯示側邊面板"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隱藏或顯示積木"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Space",
           "action": "讓舞台佔滿螢幕，或放回它的視窗"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "在工具視窗中：播放或停止該工具"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "向上或向下移動畫面"
@@ -489,7 +533,9 @@
     "export": {
       "working": "正在製作 {name}…",
       "done": "{name} 做好了。",
-      "failed": "{name} 做不出來。"
+      "failed": "{name} 做不出來。",
+      "cancel": "取消",
+      "cancelled": "已取消{name}。"
     },
     "toolsList": {
       "search": "尋找工具",
@@ -529,10 +575,11 @@
       "blocks": "積木",
       "tools": "工具",
       "add": "新增",
-      "addTitle": "新增外掛",
+      "moreBlocks": "更多積木",
+      "moreTools": "更多工具",
       "showPanel": "顯示側邊面板",
       "hidePanel": "隱藏側邊面板",
-      "nothingToAdd": "每個外掛都已經在你的組合裡了"
+      "nothingToAdd": "這裡的都已經在你的組合裡了"
     },
     "phone": {
       "bar": "檢視",
@@ -562,7 +609,17 @@
     "untitled": "未命名",
     "projectName": "專案名稱",
     "noProjects": "還沒有專案。做一個新的來開始吧。",
-    "deleteQuestion": "要刪除這個專案嗎？刪除後無法復原。",
+    "deleteQuestion": "要刪除這個專案嗎？{days} 天內可以在「我的專案」的「最近刪除」中找回。",
+    "recentlyDeleted": {
+      "title": "最近刪除",
+      "help": "刪除的專案會連同裡面的一切在這裡保留 {days} 天，之後就永久消失。",
+      "none": "這裡沒有專案。",
+      "restore": "還原",
+      "deleteForever": "永久刪除",
+      "deleteForeverQuestion": "要永久刪除這個專案嗎？刪除後無法復原。",
+      "moved": "{title} 已移到「最近刪除」。",
+      "restored": "{title} 已回到「我的專案」。"
+    },
     "exportAll": "全部匯出",
     "importBackup": "匯入備份…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "放大",
     "zoomOut": "縮小",
     "select": "選取積木",
+    "hideBlocks": "隱藏積木",
+    "showBlocks": "顯示積木",
     "blockMenu": "積木選單",
     "workspaceMenu": "工作區選單",
     "help": "說明",

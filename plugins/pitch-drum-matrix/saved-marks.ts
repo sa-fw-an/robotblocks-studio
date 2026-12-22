@@ -20,7 +20,7 @@ function isSameTexts(saved: PlainValue | undefined, texts: readonly string[]): b
   return saved.every((text, index) => text === texts[index]);
 }
 
-// Kept data comes back from the user's settings, so each part is checked before it is used.
+// Kept data comes from a project file, so each part is checked before it is used.
 function readMarks(kept: PlainValue | undefined, drums: readonly string[]) {
   if (!isList(kept)) return undefined;
   const marks: (string | undefined)[] = [];

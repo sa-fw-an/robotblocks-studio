@@ -77,7 +77,7 @@
   }
 
   /* An icon's tip grows out of its button and shrinks back into it; each tip's origin is set beside its place. */
-  :is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
+  :is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card, .rbs-tool-play)[data-tip]::after {
     scale: var(--rbs-appear-scale);
     transition:
       opacity var(--rbs-motion-fast) var(--rbs-ease-out),
@@ -85,14 +85,13 @@
       visibility var(--rbs-motion-fast);
   }
 
-  :is(.rbs-icon-button, .rbs-square-button)[data-tip]:focus-visible::after {
+  /* Full size while hovered or focused. Whether the tip shows at all is set in toolbar.css. */
+  :is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card, .rbs-tool-play)[data-tip]:is(
+      :hover,
+      :focus-visible,
+      :has(:focus-visible)
+    )::after {
     scale: 1;
-  }
-
-  @media (hover: hover) {
-    :is(.rbs-icon-button, .rbs-square-button)[data-tip]:hover::after {
-      scale: 1;
-    }
   }
 
   /* A page of Settings slides up into place when it is picked. */

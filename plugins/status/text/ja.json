@@ -38,6 +38,34 @@
     "hiddenFifths": "かくれ5度",
     "hiddenOctaves": "かくれ8度"
   },
+  "intervals": {
+    "caption": "いちばん低い音からの音程",
+    "notes": "音",
+    "interval": "音程",
+    "semitones": "半音",
+    "withOctaves": "{interval}、加えるオクターブ: {octaves}",
+    "names": {
+      "unison": "ユニゾン",
+      "minor2": "短2度",
+      "major2": "長2度",
+      "augmented2": "増2度",
+      "minor3": "短3度",
+      "major3": "長3度",
+      "diminished4": "減4度",
+      "perfect4": "完全4度",
+      "augmented4": "増4度",
+      "tritone": "三全音",
+      "diminished5": "減5度",
+      "perfect5": "完全5度",
+      "augmented5": "増5度",
+      "minor6": "短6度",
+      "major6": "長6度",
+      "diminished7": "減7度",
+      "minor7": "短7度",
+      "major7": "長7度",
+      "octave": "オクターブ"
+    }
+  },
   "toolLine": "実行中に値が変わるのを見よう",
   "play": "実行",
   "statusLine": {

@@ -13,10 +13,11 @@ import {
   smallTextBoxes,
 } from './phone-page';
 import { chooseFromProjectMenu } from './project-menu-page';
+import { chooseSettingsSection } from './settings-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
-// A picked Settings page's heading sits just under the Settings header, not below the section list.
-const PAGE_TOP_MOST_PX = 160;
+// A picked Settings page's heading sits under the header, the search box and the sections' dropdown.
+const PAGE_TOP_MOST_PX = 240;
 // Sideways, the bottom bar is one 44 px touch target and its top line.
 const SHORT_BAR_MOST_PX = 46;
 // The side padding of a dialog that fills a phone's screen.
@@ -76,10 +77,11 @@ for (const phone of [...PHONES, SIDEWAYS]) {
     test('Every Settings section fits, with every control at least 44 px', async ({ page }) => {
       await openStudio(page);
       await openSettings(page);
-      const sections = page.locator('.rbs-settings-sections').getByRole('button');
+      const settings = page.getByRole('dialog', { name: 'Settings' });
+      const names = await page.locator('.rbs-settings-sections button').allTextContents();
 
-      for (const section of await sections.all()) {
-        await section.click();
+      for (const name of names) {
+        await chooseSettingsSection(settings, name);
         await expectFits(page);
       }
     });
@@ -88,7 +90,7 @@ for (const phone of [...PHONES, SIDEWAYS]) {
       await openStudio(page);
       await openSettings(page);
 
-      await page.getByRole('button', { name: 'Look and size' }).click();
+      await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Look and size');
 
       // The page slides up into place first, so the check waits for it to settle.
       const heading = page.getByRole('heading', { name: 'Look and size' });
@@ -100,12 +102,15 @@ for (const phone of [...PHONES, SIDEWAYS]) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: dialogs`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
-    test('Settings › Plugins fills the screen, fits, and scrolls to its last switch', async ({
+    test('Settings › Blocks and tools fills the screen, fits, and scrolls to its last switch', async ({
       page,
     }) => {
       await openStudio(page);
       await openSettings(page);
-      await page.getByRole('button', { name: 'Plugins', exact: true }).click();
+      await chooseSettingsSection(
+        page.getByRole('dialog', { name: 'Settings' }),
+        'Blocks and tools',
+      );
 
       await expectFillsScreen(page, 'Settings');
       await expectFits(page);
@@ -125,6 +130,27 @@ for (const phone of [...PHONES, SIDEWAYS]) {
         await expectTextBoxesInsideGutter(page, title);
         await page.keyboard.press('Escape');
       }
+    });
+  });
+}
+
+// The tails of letters may reach a pixel under the last line; a cut line hides far more.
+const LEAST_CUT_PX = 5;
+
+for (const phone of PHONES) {
+  test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: project title`, () => {
+    test.use({ viewport: phone, hasTouch: true, isMobile: true });
+
+    test("An example's two-word title shows whole in the toolbar", async ({ page }) => {
+      await openStudio(page);
+      await chooseFromProjectMenu(page, 'Examples…');
+      const examples = page.getByRole('dialog', { name: 'Examples' });
+      await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
+
+      const words = page.locator('.rbs-title-words');
+      await expect(words).toHaveText('Frere Jacques');
+      const hidden = await words.evaluate((title) => title.scrollHeight - title.clientHeight);
+      expect(hidden).toBeLessThan(LEAST_CUT_PX);
     });
   });
 }

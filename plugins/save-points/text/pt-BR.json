@@ -28,5 +28,7 @@
   "restoreStep": "Restaurar ponto de salvamento",
   "restoreFailed": "Não dá para restaurar este ponto de salvamento. O seu projeto está como estava.",
   "storageFailed": "Não foi possível gravar os pontos de salvamento neste navegador. O armazenamento pode estar cheio.",
-  "toolLine": "Guarde versões do seu projeto e traga de volta"
+  "toolLine": "Guarde versões do seu projeto e traga de volta",
+  "beforeOpening": "Antes de abrir {title}",
+  "beforeOpeningUntitled": "Antes de abrir outro projeto"
 }

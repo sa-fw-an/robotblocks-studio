@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
+import { goToBlocks } from '../planet-address';
 import type { MyProject, PlanetMemory } from '../planet-memory';
 import { findPlanet } from '../planet-state';
 import type { PlanetState, Shown } from '../planet-state';
@@ -52,6 +53,9 @@ export type Planet = PlanetActions & {
   hush: () => void;
 };
 
+// These opened a project, or added one to the project that is open, so the blocks come into view.
+const OPENED = ['done.opened', 'done.remixOpened', 'done.remixKept'];
+
 // One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the
 // Planet page closed, it is said as a notification. A task that went well is a good time to send drafts.
 function useTaskRunner(api: PluginApi, state: PlanetState) {
@@ -68,6 +72,7 @@ function useTaskRunner(api: PluginApi, state: PlanetState) {
       .then((key) => {
         say(key);
         setBusy(false);
+        if (OPENED.includes(key)) goToBlocks(state);
         const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
         if (!isPageOpen) api.notify(key);
         if (key.startsWith('done.') && navigator.onLine) void syncAndTell(api);

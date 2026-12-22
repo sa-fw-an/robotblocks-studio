@@ -38,7 +38,8 @@
 }
 
 /* The tempo reads big, like a metronome's dial, but is still a box to type in. */
-.rbs-tool-body .tempo-tool-number {
+/* Named by its type too, so it stays big on a phone, where the page sets every text box to 16 px. */
+.rbs-tool-body .tempo-tool-number[type='number'] {
   width: 5.5ch;
   min-height: 3rem;
   padding: 0;
@@ -72,4 +73,16 @@
 .tempo-tool-track {
   width: 100%;
   max-width: 20rem;
+}
+
+/* The live link and the keys, under the metronomes. */
+.tempo-tool-link {
+  margin-block-start: 0.75rem;
+}
+
+.tempo-tool-link p,
+.tempo-tool-keys {
+  margin: 0.25rem 0 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
 }

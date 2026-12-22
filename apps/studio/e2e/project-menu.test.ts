@@ -22,9 +22,24 @@ test('the project title opens the project menu, with the name box focused', asyn
 
   await expect(menu.getByRole('textbox', { name: 'Project name' })).toBeFocused();
   await expect(title(page)).toHaveAttribute('aria-expanded', 'true');
-  for (const item of ['Save', 'Save a copy', 'Open…', 'New', 'Examples…', 'Export…']) {
+  for (const item of [
+    'Download a file',
+    'Download a copy',
+    'Open…',
+    'New',
+    'Examples…',
+    'Export…',
+  ]) {
     await expect(menu.getByRole('button', { name: new RegExp(`^${item}`) }).first()).toBeVisible();
   }
+});
+
+test('the project menu never scrolls sideways, so nothing in it is cut off', async ({ page }) => {
+  const menu = await openMenu(page);
+
+  const overflow = await menu.evaluate((element) => element.scrollWidth - element.clientWidth);
+
+  expect(overflow).toBe(0);
 });
 
 test('Escape closes the project menu and gives the focus back to the title', async ({ page }) => {

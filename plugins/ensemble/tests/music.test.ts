@@ -4,11 +4,10 @@ import threadNotesPlayed from '../blocks/thread-notes-played';
 import threadPitch from '../blocks/thread-pitch';
 import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
 
-// Myrtle's stack s2 runs as thread 2, and has played this much so far.
+// Myrtle's stack s2 has played this much so far.
 function worldWithMyrtlePlaying() {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
-  world.threads = [{ id: 2, name: 'Myrtle', stack: 's2', home: 's2', time: 0, fields: {} }];
-  world.played[2] = {
+  world.played.s2 = {
     pitchNumber: 9,
     wholeNotesPlayed: { top: 3, bottom: 2 },
     noteValue: { top: 1, bottom: 8 },
@@ -26,9 +25,9 @@ test("turtle pitch number, notes played and note value read the named turtle's m
   expect(values).toEqual([9, { top: 3, bottom: 2 }, { top: 1, bottom: 8 }]);
 });
 
-test("a turtle whose thread isn't running now fails kindly", () => {
+test("a turtle that hasn't started fails kindly", () => {
   const world = worldWithMyrtlePlaying();
-  world.threads = [];
+  world.played = {};
 
   expect(() => runBlock(threadPitch, world, { name: 'Myrtle' })).toThrow(
     new FakeFailure('notRunning'),

@@ -3,7 +3,8 @@
   "description": "Un gráfico de los bloques que usa tu proyecto, y números sobre lo que toca y dibuja.",
   "statistics": {
     "label": "estadísticas",
-    "help": "Haz clic para abrir la herramienta Estadísticas: un gráfico de los bloques que usa tu proyecto, y números sobre las notas, los tambores y los movimientos de la tortuga que toca."
+    "help": "Haz clic para abrir la herramienta Estadísticas: un gráfico de los bloques que usa tu proyecto, y números sobre las notas, los tambores y los movimientos de la tortuga que toca.",
+    "searchWords": "contar, gráfico, informe"
   },
   "refresh": "Actualizar",
   "counted": "Estadísticas actualizadas.",
@@ -12,6 +13,7 @@
   "plugin": "Complemento",
   "blocks": "Bloques",
   "noBlocks": "Todavía no hay bloques. Añade algunos para verlos contados aquí.",
+  "ornaments": "Bloques de adorno:",
   "played": "Lo que tocó",
   "counting": "Tocando el proyecto en silencio para contar…",
   "notes": "Notas tocadas:",
@@ -20,6 +22,8 @@
   "highest": "Nota más aguda:",
   "noteNames": "Nombres de notas usados:",
   "listSeparator": ", ",
+  "rests": "Silencios:",
+  "duplets": "Notas en dosillos:",
   "triplets": "Notas en tresillos:",
   "quintuplets": "Notas en quintillos:",
   "drumHits": "Golpes de tambor:",

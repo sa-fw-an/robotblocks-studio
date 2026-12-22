@@ -39,15 +39,16 @@ import penBlueBlock from './blocks/pen-blue';
 import type { MusicNotesService } from '../music/services';
 import colors from './colors';
 import memory from './memory';
-import { drawNoteSteps } from './note-steps';
+import { noteTimesHearer } from './note-steps';
 import { showPlaying } from './playing-turtle';
+import { keepWaitingTurtles } from './waiting-turtles';
 import { wrapAtEdgesSetting } from './settings';
 import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
 import { followStartPlaces, forgetPlacesOnClear, letTurtlesBeDragged } from './turtle-dragging';
 import { turtleService } from './turtle-service';
 import { upgrades } from './upgrades';
-import { WrapButton } from './wrap-button';
+import { offerWrapSwitch } from './wrap-switch';
 
 // Only `start` gets these back from the services, so they are kept here for `stop`.
 let stopHearingNotes: (() => void) | undefined;
@@ -103,16 +104,6 @@ export default definePlugin({
   colors,
   memory,
   settings: [wrapAtEdgesSetting],
-  // Between the stage's Grid (100) and Clear (200).
-  pieces: [
-    {
-      name: 'wrap',
-      space: 'stage.buttons',
-      order: 150,
-      label: 'turtle.settings.wrapAtEdges.label',
-      view: WrapButton,
-    },
-  ],
   upgrades,
   start(api) {
     api.services.provide('turtle', turtleService);
@@ -120,11 +111,13 @@ export default definePlugin({
     stopHearingNotes = notes?.listen((ctx, start) => {
       showPlaying(api, ctx, start);
     });
-    stopHearingNoteTimes = notes?.listenToTimes(drawNoteSteps);
+    stopHearingNoteTimes = notes?.listenToTimes(noteTimesHearer);
     stopHearingClicks = showStackOnClick(api);
     stopDragging = letTurtlesBeDragged(api);
     followStartPlaces(api);
     forgetPlacesOnClear(api);
+    offerWrapSwitch(api);
+    keepWaitingTurtles(api);
   },
   stop() {
     stopHearingNotes?.();

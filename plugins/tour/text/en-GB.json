@@ -12,7 +12,7 @@
     "workspace": "This is the workspace. Snap blocks together here to make your program.",
     "play": "Press Play to run your program, and Stop to end it.",
     "stage": "The stage shows what your program draws and moves.",
-    "settings": "Settings holds your language, the look and size of the window, and the plugins. You can take this tour again from the button beside it."
+    "settings": "Settings holds your language, the look and size of the window, and the plugins. You can take this tour again from Help."
   },
   "slidesTitle": "Welcome tour",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "More",
     "settings": "Settings",
     "projectMenu": {
-      "save": "Save",
-      "saveHelp": "Keep it as a file on this device.",
-      "saveCopy": "Save a copy",
-      "saveCopyHelp": "A new file with the same blocks.",
+      "save": "Download a file",
+      "saveHelp": "Your project saves by itself. A file is yours to keep or share.",
+      "saveCopy": "Download a copy",
+      "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
-      "newProjectHelp": "Start with an empty workspace.",
+      "newProjectHelp": "Start with a few blocks to play.",
       "examples": "Examples…",
       "examplesHelp": "Ready-made projects to play and change.",
       "savePoints": "Save points…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Saved just now",
     "continue": "Continue",
     "newProject": "New project",
-    "newProjectAbout": "Start with an empty workspace",
+    "newProjectAbout": "Start with a few blocks to play",
     "examples": "Examples",
     "examplesAbout": "Open a project that is ready to play",
     "planet": "Planet",
@@ -76,6 +76,8 @@
     "flow": "Flow",
     "action": "Action",
     "graphics": "Graphics",
+    "guide": "Guide",
+    "takeTour": "Take a tour",
     "blockHelp": "Block help",
     "shortcuts": "Keyboard shortcuts",
     "about": "About",
@@ -92,8 +94,7 @@
     "zoomOut": "Zoom out",
     "zoomIn": "Zoom in",
     "stage": "Stage",
-    "grid": "Grid",
-    "wrap": "Turtles wrap at the stage edges",
+    "view": "View",
     "clear": "Clear the stage",
     "minimizeStage": "Minimise the stage",
     "maximizeStage": "Maximise the stage",
@@ -120,7 +121,7 @@
     "askStatus": "Anything Ask puts in is one step. Undo takes it back.",
     "general": "General",
     "look": "Look and size",
-    "plugins": "Plugins",
+    "plugins": "Blocks and tools",
     "theme": "Theme",
     "light": "Light",
     "dark": "Dark",
@@ -130,6 +131,14 @@
     "right": "right",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "These blocks are a small program. Drag blocks to snap them together or pull them apart.",
+    "changeTitle": "Change a value",
+    "change": "Press a number in a block and pick another one. Then press Play to see what changed.",
+    "findBlocks": "Each palette holds blocks. Open one, then drag a block out.",
+    "keepTitle": "Keep going",
+    "keep": "Your project saves by itself. Examples are in the menu under its name, and the full tour is in Help."
   },
   "slides": {
     "welcome": {
@@ -142,7 +151,7 @@
     },
     "picker": {
       "title": "Who's making today?",
-      "text": "The first time you come, you pick who's making today: Starter, Music, Art or Studio. Its blocks and tools show first. Change it any time in Settings › Plugins › What you make."
+      "text": "The first time you come, you pick who's making today: Starter, Music, Art or Studio. Its blocks and tools show first. Change it any time in Settings › Blocks and tools › What you make."
     },
     "home": {
       "title": "Home",
@@ -150,11 +159,11 @@
     },
     "toolbar": {
       "title": "The toolbar",
-      "text": "The project's name, Undo and Redo are at the start of the toolbar, the run buttons in the middle, and buttons like Help, the tour and Settings at the end. When the window is narrow, the buttons that don't fit move into More."
+      "text": "The project's name, Undo and Redo are at the start of the toolbar, the run buttons in the middle, and buttons like Help and Settings at the end. When the window is narrow, the buttons that don't fit move into More."
     },
     "projectMenu": {
       "title": "The project menu",
-      "text": "Press the project's name to rename it, or to Save it as a file, Save a copy, Open… another, start a New one, pick from Examples…, go back to one of its Save points… or Export… it. Your projects also save by themselves in this browser."
+      "text": "Press the project's name to rename it, or to Download a file, Download a copy, Open… another, start a New one, pick from Examples…, go back to one of its Save points… or Export… it. Your projects save by themselves in this browser."
     },
     "palettes": {
       "title": "Palettes",
@@ -186,7 +195,7 @@
     },
     "stageButtons": {
       "title": "Grid, Wrap and Clear",
-      "text": "The stage's own buttons: Grid draws grid lines behind the drawing, Wrap brings a turtle that goes off one edge back on the other side, and Clear erases the drawing."
+      "text": "The View menu at the top of the stage holds Grid and Wrap, and Clear is beside it: Grid draws grid lines behind the drawing, Wrap brings a turtle that goes off one edge back on the other side, and Clear erases the drawing."
     },
     "tools": {
       "title": "Tools",
@@ -194,7 +203,7 @@
     },
     "ask": {
       "title": "Ask",
-      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › General."
+      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › Online."
     },
     "planetLessons": {
       "title": "Planet and Lessons",
@@ -202,11 +211,11 @@
     },
     "settings": {
       "title": "Settings",
-      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Plugins. Add, at the foot of the rail, adds more plugins to your set."
+      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Blocks and tools. Add, at the foot of the rail, adds more plugins to your set."
     },
     "help": {
       "title": "Help",
-      "text": "The Help button opens Block help, which says what each block does, Keyboard shortcuts, with every key, and About. Press ? on a block to read its help."
+      "text": "The Help button opens Block help, which says what each block does, Keyboard shortcuts, with every key, and About. Press ? on a block to read its help. The Guide there has short pages to read, with blocks to try."
     },
     "keys": {
       "title": "Keyboard",

@@ -15,8 +15,8 @@ they work offline.
 
 ## How it works
 
-- A save point keeps the project's save file from `api.files.saveFile()`: the same bytes Save
-  writes, sounds and pictures included (`make-save-point.ts`). Beside it go the name, the time,
+- A save point keeps the project's save file from `api.files.saveFile()`: the same bytes
+  Download a file writes, sounds and pictures included (`make-save-point.ts`). Beside it go the name, the time,
   the project's id and its block count for the list.
 - Save points live in their own IndexedDB database, apart from the app's projects
   (`save-point-database.ts`). Each save point is one small record, found by its project's id;
@@ -30,7 +30,12 @@ they work offline.
   Then one edit step takes every stack, block and file out, sets the plugin data and settings
   that differ, and puts the read project's stacks, blocks and files in (`restore-step.ts`). So
   one Undo brings back the work from before it. The title stays as it is.
-- On `app.projectDeleted`, the deleted project's save points and their save files go too.
+- Before **Replace** puts another project into the open one, `api.files.beforeReplace` makes a
+  save point of the old blocks, named "Before opening" and the incoming title. The project keeps
+  its id, so the save point is in its list. If it can't be written, the plugin says so and the
+  project is replaced anyway.
+- On `app.projectDeleted`, sent when a project is deleted for good, its save points and their save files go
+  too. While the project waits in Recently deleted they stay, so a restored project still has them.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
   When the storage fails to open, the next action tries to open it again.
@@ -45,4 +50,4 @@ None.
 
 ## Messages it sends
 
-None.
+- `save-points.restored`, with `{ projectId, made }`: **Restore** put a save point back in the open project. `made` is when that save point was made. Planet uses it to see that the blocks are from before a Replace. The `save-points.restore` service doesn't send it.

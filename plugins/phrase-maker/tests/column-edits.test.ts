@@ -8,7 +8,9 @@ import {
   countDroppedNotes,
   duplicateColumn,
   findTuplet,
+  nearestLength,
   setTupletCount,
+  stepLength,
 } from '../column-edits';
 import { splitColumn, tupletCount } from '../grid';
 import type { Grid } from '../grid';
@@ -130,4 +132,16 @@ test('a tuplet can not hold notes shorter than 1/256', () => {
   expect(canSetTupletCount(grid, 0, 9)).toBe(false);
   expect(setTupletCount(grid, 0, 9)).toBe(grid);
   expect(canSetTupletCount(grid, 0, 5)).toBe(true);
+});
+
+test('a length snaps to the nearest plain or dotted note value', () => {
+  expect(nearestLength(0.27)).toEqual(QUARTER);
+  expect(nearestLength(0.36)).toEqual(makeFraction(3, 8));
+  expect(nearestLength(-1)).toEqual(makeFraction(1, 32));
+});
+
+test('a longer step takes a 1/4 note to a dotted 1/4, and a triplet note keeps its value', () => {
+  expect(valuesOf(stepLength(makeGrid(), 0, true))[0]).toBe('3/8');
+  expect(valuesOf(stepLength(makeGrid(), 0, false))[0]).toBe('3/16');
+  expect(valuesOf(stepLength(makeGrid(), 1, true))[1]).toBe('1/12');
 });

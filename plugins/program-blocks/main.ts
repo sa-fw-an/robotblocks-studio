@@ -8,6 +8,6 @@ import colors from './colors';
 
 export default definePlugin({
   blocks: [makeBlockBlock, connectBlockBlock, runBlockBlock, moveBlockBlock, deleteBlockBlock],
-  palettes: [{ name: 'program', color: 'program', icon: 'code' }],
+  palettes: [{ name: 'program', color: 'program', icon: 'blocks' }],
   colors,
 });

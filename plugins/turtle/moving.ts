@@ -5,7 +5,7 @@ import { linesWithPens } from './hollow-outline';
 import type { LineLook } from './hollow-outline';
 import memory from './memory';
 import type { Turtle } from './memory';
-import { isInNote, keepNoteStep } from './note-steps';
+import { isWaitingForNote, keepNoteStep } from './note-steps';
 import { wrapAtEdgesSetting } from './settings';
 import { showTurtle } from './sprites';
 import { isSamePoint, linesAlong, travelPieces } from './travel';
@@ -66,7 +66,7 @@ export function moveTurtle(
     turtle.x = end.x;
     turtle.y = end.y;
   }
-  if (isInNote(ctx)) {
+  if (isWaitingForNote(ctx)) {
     const { stack, x, y, heading } = turtle;
     const look = lookOf(ctx, turtle);
     keepNoteStep(ctx, { stack, pieces, look, end: { x, y }, heading, turned, drawingsAfter: [] });
@@ -87,7 +87,7 @@ export function moveForward(ctx: BlockCtx, steps: number): void {
 function turn(ctx: BlockCtx, degrees: number, turned: number): void {
   const turtle = findTurtle(ctx);
   turtle.heading = normalHeading(degrees);
-  if (isInNote(ctx)) {
+  if (isWaitingForNote(ctx)) {
     const { stack, x, y, heading } = turtle;
     const look = lookOf(ctx, turtle);
     const step = { stack, pieces: [], look, end: { x, y }, heading, turned, drawingsAfter: [] };

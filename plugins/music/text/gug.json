@@ -835,7 +835,8 @@
       "dominant-seventh": "7ha dominante",
       "minor-major-seventh": "7ha michĩve-guasuve",
       "diminished-seventh": "7ha momichĩmbyre",
-      "half-diminished-seventh": "7ha momichĩmbyre mbyte"
+      "half-diminished-seventh": "7ha momichĩmbyre mbyte",
+      "custom": "mboavarekoha"
     }
   },
   "arpeggio": {
@@ -865,7 +866,8 @@
       "dominant-seventh": "7ha dominante",
       "minor-major-seventh": "7ha michĩve-guasuve",
       "diminished-seventh": "7ha momichĩmbyre",
-      "half-diminished-seventh": "7ha momichĩmbyre mbyte"
+      "half-diminished-seventh": "7ha momichĩmbyre mbyte",
+      "custom": "mboavarekoha"
     }
   },
   "doubly": {

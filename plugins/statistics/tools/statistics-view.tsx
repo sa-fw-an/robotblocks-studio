@@ -14,6 +14,17 @@ function statusWords(api: PluginApi, { bars, played }: Statistics): string {
   return api.text.find('total').replace('{count}', String(total));
 }
 
+function OrnamentLine({ api, count }: { api: PluginApi; count: number }): ReactNode {
+  if (count === 0) return null;
+  return (
+    <ul className="statistics-numbers">
+      <li>
+        {api.text.find('ornaments')} <strong>{count}</strong>
+      </li>
+    </ul>
+  );
+}
+
 /** The Statistics tool: which plugins' blocks the project uses, and what one silent run of it played and drew. */
 export function StatisticsView({ api }: ToolProps): ReactNode {
   const find = (key: string) => api.text.find(key);
@@ -29,6 +40,7 @@ export function StatisticsView({ api }: ToolProps): ReactNode {
               {find('uses')}
             </h3>
             <BlockChart api={api} bars={bars} />
+            <OrnamentLine api={api} count={statistics.ornamentCount} />
           </section>
           <section aria-labelledby="statistics-played" className="rbs-tool-card">
             <h3 id="statistics-played" className="rbs-tool-heading">

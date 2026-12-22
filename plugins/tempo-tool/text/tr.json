@@ -22,7 +22,9 @@
   "status": {
     "ready": "Vuruşu duymak için Çal'a bas ya da onu kendin vur.",
     "playing": "Çalıyor. Bir tempoyu değiştir ve hemen dinle.",
-    "made": "Tempo ayarla blokları yapıldı. Geri Al onları geri alır."
+    "made": "Tempo ayarla blokları yapıldı. Geri Al onları geri alır.",
+    "updated": "Tempo blokları güncellendi. Geri Al eski haline döndürür.",
+    "linked": "Bağlı: bu programın temposu, burada değiştirirsen orada da değişir."
   },
   "names": {
     "largo": "Largo: çok yavaş",
@@ -33,6 +35,12 @@
     "presto": "Presto: çok hızlı"
   },
   "steps": {
-    "makeTempo": "Tempo blokları yap"
-  }
+    "makeTempo": "Tempo blokları yap",
+    "changeTempo": "Tempoyu değiştir"
+  },
+  "link": "Programla canlı bağlantı",
+  "linkHint": "Buradaki değişiklikler programın tempo bloğunu hemen değiştirir, çalarken bile.",
+  "linkNeedsBlocks": "Önce Blok yap'a bas: bağlantı için programda her metronoma bir tempo bloğu gerekir.",
+  "keysHint": "Tuşlar: T vuruşu tutar, Yukarı ve Aşağı tempoyu 1, Shift ile onda bir değiştirir.",
+  "updateBlocks": "Blokları güncelle"
 }

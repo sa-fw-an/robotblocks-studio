@@ -7,8 +7,7 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import type { ToolStore } from '../tools/tool-store';
-import type { DrawingEngine } from './due-visuals';
-import type { ExampleProject } from './ExamplesList';
+import type { ExampleProject } from './example-groups';
 import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
 import type { SettingsLinks } from '../plugins-screen/PluginsScreen';
@@ -31,12 +30,14 @@ export type AppWindowProps = {
   // The base's own messages, like `app.keyPressed`, go out here.
   messages: Pick<Kernel['messages'], 'send'>;
   // The run controls drive it, and the window shows its booked drawings on every screen frame.
-  engine: RunEngine & DrawingEngine;
+  engine: RunEngine;
   run: RunSource;
   project: ProjectSource;
   userSettings: UserSettings;
   // True on a later visit, when no start screen such as the intro covers the window, so Home opens at start.
   isHomeAtStart: boolean;
+  // True when the address names something to open, like a shared link's `?id=`, so the blocks show in place of Home.
+  isLinkVisit: boolean;
   findText: FindText;
   // The app's release version, which Help ▸ About shows; the join knows it from its build.
   appVersion: string;
@@ -65,27 +66,34 @@ export type AppWindowProps = {
   hiddenProblem: (showBlocks: () => void) => ReactNode;
   // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock`.
   showBlock: (block: BlockId) => void;
+  // Adds a block that starts on Play as a new stack and shows it. Undefined when no plugin that is on has one.
+  addStartBlock: (() => void) | undefined;
+  // Hides every block or shows them again, for Alt H.
+  hideOrShowBlocks: () => void;
   palettes: ReactNode;
   workspace: ReactNode;
   // Every block the palettes show, with its help, for Help ▸ Block help.
   // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
   blockHelp: (showBlocks: () => void) => ReactNode;
+  // The pages of Help ▸ Guide, given the same way. Undefined while no plugin adds a page.
+  guide: ((showBlocks: () => void) => ReactNode) | undefined;
   // True while blocks are being dragged: on a phone the palette drawer then slides away.
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds.
   toolStore: ToolStore;
   // Exporters get the blocks as an SVG; the editor that lays them out is the join's.
-  blocksPicture: () => string;
+  // Home's cards pass a stored project; with none it draws the open one.
+  blocksPicture: (project?: Project) => string;
   // The play-only page for the HTML exporter is the join's build, so the join fills it.
   playerPage: (project: Project) => Promise<string>;
   // Where a merged project's blocks go: right of the blocks now, from the editor's layout.
   mergeSpot: () => Position;
   // The browser's offer to install the app, which Settings › Project shows.
   installOffer: InstallOffer;
-  // The connection to the server, which Settings › General shows live.
+  // The connection to the server, which Settings › Online shows live.
   serverConnection: Pick<ServerApi, 'connection' | 'watchConnection'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
-  // The window hands its way of opening save files to the join, for a plugin's `api.files.openProject`.
-  keepProjectOpener: (openProject: FilesApi['openProject']) => void;
+  // The window hands its way of opening save files and of drawing blocks to the join, for a plugin's `api.files`.
+  keepWindowParts: (parts: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => void;
 };

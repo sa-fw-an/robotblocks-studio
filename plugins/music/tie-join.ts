@@ -51,6 +51,7 @@ function join(first: PlannedNote, second: PlannedNote): PlannedNote {
     wholeNotesBefore: first.wholeNotesBefore,
     noteValue: addFractions(first.noteValue, second.noteValue),
     helperStarts: [...first.helperStarts, ...second.helperStarts],
+    moves: [...first.moves, ...second.moves],
   };
 }
 

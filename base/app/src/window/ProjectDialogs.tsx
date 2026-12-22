@@ -14,6 +14,7 @@ function ExamplesDialog(props: ProjectDialogProps) {
   const { findText, close } = props;
   return (
     <WindowDialog
+      className="rbs-examples"
       title={findText('window.examples.title')}
       closeLabel={findText('window.examples.close')}
       close={close}

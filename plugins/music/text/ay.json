@@ -835,7 +835,8 @@
       "dominant-seventh": "dominante 7",
       "minor-major-seventh": "sullka-jila 7",
       "diminished-seventh": "disminuido 7ri",
-      "half-diminished-seventh": "chika disminuido 7"
+      "half-diminished-seventh": "chika disminuido 7",
+      "custom": "munañjama"
     }
   },
   "arpeggio": {
@@ -865,7 +866,8 @@
       "dominant-seventh": "dominante 7",
       "minor-major-seventh": "sullka-jila 7",
       "diminished-seventh": "disminuido 7ri",
-      "half-diminished-seventh": "chika disminuido 7"
+      "half-diminished-seventh": "chika disminuido 7",
+      "custom": "munañjama"
     }
   },
   "doubly": {

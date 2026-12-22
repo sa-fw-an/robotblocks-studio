@@ -38,13 +38,16 @@ test('a stack saved to My Blocks shows in the palette of a new project and drags
   await saveAsMyBlock(page, 'Four times');
 
   await chooseFromProjectMenu(page, 'New');
-  await expect(workspaceBlocks(page)).toHaveCount(0);
+  // The new project has only its first blocks, one stack from start.
+  await expect(workspaceBlocks(page).first()).toHaveAccessibleName(/^start/);
+  await expect(page.locator('.rbs-stack')).toHaveCount(1);
   await paletteTree(page).getByRole('treeitem', { name: 'My Blocks' }).click();
   const myBlock = paletteTree(page).getByRole('treeitem', { name: 'Four times' });
-  await mouseDrag(page, await middleOf(myBlock), await inWorkspace(page, { x: 240, y: 200 }));
+  await mouseDrag(page, await middleOf(myBlock), await inWorkspace(page, { x: 240, y: 480 }));
 
-  await expect(workspaceBlocks(page)).toHaveCount(1);
-  await expect(workspaceBlocks(page).first()).toHaveAccessibleName(/^repeat 4/);
+  const stacks = page.locator('.rbs-stack');
+  await expect(stacks).toHaveCount(2);
+  await expect(stacks.last().getByRole('treeitem').first()).toHaveAccessibleName(/^repeat 4/);
 });
 
 test('right to left, a My Block shows its name readable above its blocks', async ({ page }) => {

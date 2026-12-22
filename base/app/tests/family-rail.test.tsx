@@ -61,6 +61,7 @@ function showRail(options: { isOpen?: boolean; view?: SidePanelView; current?: s
       showPanel={() => {
         noted.shown += 1;
       }}
+      addButton={<button type="button">{findText('window.rail.add')}</button>}
     />,
   );
   return noted;
@@ -80,8 +81,9 @@ test('the rail has a button per palette, grouped by plugin, in each palette’s 
       .map((button) => button.textContent),
   ).toEqual(['Moves', 'Sums']);
   expect(within(rail()).getByRole('group', { name: 'Sea' }).textContent).toBe('Waves');
-  const shape = within(toys).getByRole('button', { name: 'Sums' }).querySelector('svg');
-  expect(shape?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
+  const sums = within(toys).getByRole('button', { name: 'Sums' });
+  const tile = sums.querySelector('.rbs-palette-tile');
+  expect(tile?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
 });
 
 test('pressing a palette asks the side panel to show it', () => {
@@ -99,15 +101,14 @@ test('the palette at the top of the side panel is marked as the current one', ()
   expect(screen.getByRole('button', { name: 'Moves' }).hasAttribute('aria-current')).toBe(false);
 });
 
-test('Tools and Add sit at the foot of the rail, and the one the panel shows is pressed', () => {
+test('Tools and Add sit at the foot of the rail, and Tools is pressed while the panel shows it', () => {
   const noted = showRail({ view: 'tools' });
   const buttons = within(rail()).getAllByRole('button');
 
   expect(buttons.slice(-2).map((button) => button.textContent)).toEqual(['Tools', 'Add']);
   expect(screen.getByRole('button', { name: 'Tools' }).getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getByRole('button', { name: 'Add' }).getAttribute('aria-pressed')).toBe('false');
-  fireEvent.click(screen.getByRole('button', { name: 'Add' }));
-  expect(noted.toggled).toEqual(['add']);
+  fireEvent.click(screen.getByRole('button', { name: 'Tools' }));
+  expect(noted.toggled).toEqual(['tools']);
 });
 
 test('while the side panel is hidden, a button at the top of the rail shows it again', () => {

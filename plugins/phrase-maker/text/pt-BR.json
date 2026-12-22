@@ -90,7 +90,8 @@
     "showLyrics": "Mostrar letra",
     "hideLyrics": "Esconder letra",
     "status": "Linhas: {rows} · notas: {notes} · marcadas: {marked}",
-    "playingStatus": "Tocando a nota {number} de {notes}"
+    "playingStatus": "Tocando a nota {number} de {notes}",
+    "hint": "Arraste pelas células para pintar; com o dedo, segure antes. Arraste o fim de uma nota para alongá-la."
   },
   "steps": {
     "save": "Salvar a frase como uma ação",

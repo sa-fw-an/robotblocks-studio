@@ -3,6 +3,7 @@
   "description": "Pregunta a una IA por tu proyecto: una pista cuando tu programa falla, una melodía hecha con pocas palabras, o una charla sobre lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
   "tools": {
     "ask": "Preguntar",
+    "askButton": "Preguntar a la IA",
     "askLine": "Respuestas sobre este proyecto"
   },
   "modes": {
@@ -15,23 +16,34 @@
     "helper": {
       "hint": "Dame una pista",
       "explain": "Explica mi proyecto",
-      "fix": "Arréglalo"
+      "fix": "Arréglalo",
+      "firstTune": "Haz una melodía corta para empezar",
+      "firstDrawing": "Dibuja una figura de colores",
+      "ideas": "¿Qué puedo crear aquí?",
+      "beat": "Añade un ritmo de batería a mi melodía",
+      "drawing": "Pon más colores en mi dibujo",
+      "next": "¿Qué podría añadir ahora?"
     },
     "tune": {
-      "happy": "Haz una melodía alegre"
+      "happy": "Haz una melodía alegre",
+      "calm": "Haz una melodía lenta y tranquila",
+      "parts": "Haz una melodía con dos voces"
     }
   },
   "debugger": {
     "label": "depurador IA",
-    "help": "Haz clic para abrir Preguntar como Ayudante: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero."
+    "help": "Haz clic para abrir Preguntar como Ayudante: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero.",
+    "searchWords": "ayuda, arreglar, error"
   },
   "tune-maker": {
     "label": "creador de melodías IA",
-    "help": "Haz clic para abrir Preguntar como Creador de melodías: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques."
+    "help": "Haz clic para abrir Preguntar como Creador de melodías: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques.",
+    "searchWords": "melodía, canción, componer"
   },
   "reflection": {
     "label": "reflexión IA",
-    "help": "Haz clic para abrir Preguntar para una Reflexión: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste."
+    "help": "Haz clic para abrir Preguntar para una Reflexión: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste.",
+    "searchWords": "mentor, charla, pensar"
   },
   "debug": {
     "question": "Haz una pregunta, o di qué crear o cambiar",
@@ -80,12 +92,17 @@
       "2": "¿Qué probaste primero?"
     },
     "closing": "Gracias por hablar de tu trabajo.",
-    "closingNext": "Gracias por hablar de tu trabajo. La próxima vez quieres: {nextStep}"
+    "closingNext": "Gracias por hablar de tu trabajo. La próxima vez quieres: {nextStep}",
+    "kept": "Resumen de tu última charla",
+    "keptNote": "Se guarda en este proyecto, así que quien reciba el proyecto puede leerlo.",
+    "removeKept": "Quitar el resumen"
   },
   "status": {
     "checking": "Comprobando el servidor…",
     "asking": "Pensando…",
-    "stillWorking": "Sigo trabajando. Una respuesta larga puede tardar unos minutos."
+    "stillWorking": "Sigo trabajando. Una respuesta larga puede tardar unos minutos.",
+    "slow": "Está tardando más de lo normal. Puedes seguir esperando o pulsar Detener.",
+    "verySlow": "Más de 2 minutos sin respuesta. Puedes seguir esperando, o detenerla y probar más tarde."
   },
   "problems": {
     "noAnswer": "El servidor no respondió. Comprueba que está en marcha y vuelve a intentarlo.",
@@ -112,7 +129,11 @@
     "note": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
     "save": "Guardar el chat",
     "showBlocks": "Mostrar estos bloques en el espacio de trabajo",
-    "learnMore": "Aprende más"
+    "learnMore": "Aprende más",
+    "stop": "Detener la respuesta",
+    "stopped": "Detuviste esta respuesta.",
+    "tryAgain": "Intentar de nuevo",
+    "edit": "Editar el mensaje"
   },
   "put": {
     "where": "¿Dónde lo pongo?",
@@ -120,5 +141,9 @@
     "add": "Añadir como pila nueva",
     "cancel": "Cancelar",
     "done": "En tu proyecto. Deshacer lo quita."
+  },
+  "edits": {
+    "keepSummary": "guardar el resumen",
+    "removeSummary": "quitar el resumen"
   }
 }

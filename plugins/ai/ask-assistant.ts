@@ -1,7 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
-import { askAi } from './ask-ai';
+import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 import { failureText } from './debug-question';
@@ -47,7 +47,7 @@ function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainO
   return { guide: code.guide(), code: code.write(), error, project, messages: sent };
 }
 
-/** The AI's answer, or words that say why there is none. */
+/** The AI's answer, or why there is none. */
 type Reply = ChatReply<AssistantMessage>;
 
 // The links come from outside the app, so only ones with a title and a plain web address are kept.
@@ -71,11 +71,15 @@ function readAnswer(api: PluginApi, answer: PlainObject): AssistantMessage | und
   return answer.canChange === true ? { ...message, canChange: true } : message;
 }
 
-async function askOnce(api: PluginApi, messages: readonly AssistantMessage[]): Promise<Reply> {
-  const result = await askAi(api, '/ai/debug', chatBody(api, messages));
-  if (!result.isAnswered) return { words: result.words };
+async function askOnce(
+  api: PluginApi,
+  messages: readonly AssistantMessage[],
+  stop: AbortSignal,
+): Promise<Reply> {
+  const result = await askAi(api, '/ai/debug', chatBody(api, messages), stop);
+  if ('words' in result) return result;
   const message = readAnswer(api, result.answer);
-  if (message === undefined) return { words: api.text.find('problems.badAnswer') };
+  if (message === undefined) return badAnswer(api);
   const { code } = result.answer;
   if (typeof code !== 'string') return { message };
   const problem = api.services.get<CodeService>('code').findProblem(code);
@@ -95,14 +99,12 @@ function fixRequest(problem: string): AssistantMessage {
 export async function askAssistant(
   api: PluginApi,
   messages: readonly AssistantMessage[],
+  stop: AbortSignal,
 ): Promise<Reply> {
-  const first = await askOnce(api, messages);
+  const first = await askOnce(api, messages, stop);
   if ('words' in first || first.message.problem === undefined) return first;
-  const second = await askOnce(api, [
-    ...messages,
-    first.message,
-    fixRequest(first.message.problem),
-  ]);
+  const withFix = [...messages, first.message, fixRequest(first.message.problem)];
+  const second = await askOnce(api, withFix, stop);
   const isFixed = 'message' in second && second.message.code !== undefined;
   if (!isFixed || second.message.problem !== undefined) return first;
   return second;

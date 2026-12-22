@@ -2,14 +2,21 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project } from '@rbs/plugin-api';
-import type { HitBooking, SoundService } from '../../sound/services';
+import type { HitBooking, PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { makeProject } from './projects';
 
 /** Everything the plugin asked of its stand-ins, so tests can check it. */
-type Asked = { applied: EditStep[]; hits: Omit<HitBooking, 'at'>[] };
+type Asked = { applied: EditStep[]; hits: Omit<HitBooking, 'at'>[]; previews: Preview[] };
+
+/** A preview the plugin booked, like the click to tap against. The test tells it which step sounds. */
+type Preview = {
+  steps: readonly PreviewStep[];
+  showStep: (step: number | undefined) => void;
+  isStopped: boolean;
+};
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
@@ -44,8 +51,15 @@ function makeFakeSound(asked: Asked): SoundService {
     silence: notInThisFake,
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
+    bendNow: notInThisFake,
     releaseNow: notInThisFake,
-    playPreview: notInThisFake,
+    playPreview: (steps, showStep) => {
+      const preview: Preview = { steps, showStep, isStopped: false };
+      asked.previews.push(preview);
+      return () => {
+        preview.isStopped = true;
+      };
+    },
   };
 }
 
@@ -60,7 +74,7 @@ function musicAt(bpm: number): CatalogEntry {
 
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
 export async function startRhythmMaker(project: Project = makeProject(), bpm = 90) {
-  const asked: Asked = { applied: [], hits: [] };
+  const asked: Asked = { applied: [], hits: [], previews: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {

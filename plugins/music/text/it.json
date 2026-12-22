@@ -55,7 +55,8 @@
     "seventh": "settima",
     "down-third": "terza sotto",
     "down-sixth": "sesta sotto",
-    "define-mode": "definisci modo"
+    "define-mode": "definisci modo",
+    "define-chord": "definisci accordo"
   },
   "errors": {
     "notNoteValue": "Il valore di una nota deve essere un numero, come 1/4, ma è arrivato '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "Non c'è nessuna azione chiamata '{name}'.",
     "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
     "notChoice": "'{value}' non è una delle scelte di questo blocco.",
+    "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo.",
     "needsStage": "Questo blocco ha bisogno del plugin Palco. Attivalo nelle Impostazioni."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "passi"
     },
     "help": "Aggiunge l'altezza che sta questo numero di passi della scala dopo l'ultima altezza: 1 dopo sol è la."
+  },
+  "relative-pitch": {
+    "label": "altezza relativa",
+    "slots": {
+      "name": "nome",
+      "octave": "ottava"
+    },
+    "help": "Un'altezza nell'ottava più vicina all'ultima nota: do dopo sol 4 suona do 5. Successiva è un'ottava sopra e precedente un'ottava sotto.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si",
+      "current": "attuale",
+      "next": "successiva",
+      "previous": "precedente"
+    }
   },
   "sharp": {
     "label": "diesis ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "settima di dominante",
       "minor-major-seventh": "settima minore-maggiore",
       "diminished-seventh": "settima diminuita",
-      "half-diminished-seventh": "settima semidiminuita"
+      "half-diminished-seventh": "settima semidiminuita",
+      "custom": "personalizzato"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "settima di dominante",
       "minor-major-seventh": "settima minore-maggiore",
       "diminished-seventh": "settima diminuita",
-      "half-diminished-seventh": "settima semidiminuita"
+      "half-diminished-seventh": "settima semidiminuita",
+      "custom": "personalizzato"
     }
+  },
+  "define-chord": {
+    "label": "definisci accordo",
+    "slots": {
+      "name": "nome"
+    },
+    "help": "Crea un accordo con le note di accordo che ha dentro, con un nome. Usa il nome in accordo o arpeggio."
+  },
+  "chord-note": {
+    "label": "nota di accordo",
+    "slots": {
+      "steps": "passi di scala",
+      "semitones": "semitoni"
+    },
+    "help": "Dentro definisci accordo: una nota dell'accordo, a questi passi di scala e semitoni sopra la fondamentale, o sotto se è meno di 0."
   },
   "doubly": {
     "label": "doppiamente",

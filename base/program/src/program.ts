@@ -2,6 +2,7 @@ import type { EditStep, Project, ProgramApi } from '@rbs/plugin-api';
 import { applyStep, isEmptyStep, reverseStep } from './apply-step';
 import { describeStep } from './changed-message';
 import type { ChangeSource } from './changed-message';
+import { joinVisit } from './join-visit';
 import { mergeProjectFile } from './merge-project';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
@@ -36,6 +37,8 @@ export type Program = ProgramApi & {
   setAppVersion(appVersion: string): void;
   // A rebuild hands over the new plugin set; the project and its undo history stay.
   changeSetup(setup: ProgramSetup): void;
+  // Starts a visit to a tool. The function it gives back joins the visit's last steps with this label into one undo step.
+  startVisit(label: string): () => void;
   // The run stopped or finished: its next edits start a new undo step.
   closeRunGroup(): void;
 };
@@ -108,6 +111,14 @@ function redo(state: ProgramState): void {
   applyFromHistory(state, step, 'redo');
 }
 
+// Undo keeps the same step objects, so the last step before the visit still marks where it began.
+function startVisit(state: ProgramState, label: string): () => void {
+  const lastBefore = state.undoSteps.at(-1);
+  return () => {
+    state.undoSteps = joinVisit(state.undoSteps, label, lastBefore);
+  };
+}
+
 function open(state: ProgramState, fileText: string): OpenProblem[] {
   const opened = openProjectFile(fileText, state.setup);
   state.project = opened.project;
@@ -170,6 +181,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     changeSetup: (newSetup) => {
       changeSetup(state, newSetup);
     },
+    startVisit: (label) => startVisit(state, label),
     closeRunGroup: () => {
       state.isRunGroupOpen = false;
     },

@@ -9,11 +9,10 @@ import { playChord } from './chord-sounds';
 import { writeSetupKey } from './key-step';
 import type { Key } from './keys';
 import {
-  changeBeatsPerBar,
   changeKey,
-  emptyBeats,
+  countBars,
   FIRST_BEATS_PER_BAR,
-  fitBeats,
+  fitBars,
   placeChord,
   progressionToSave,
   readSavedProgression,
@@ -33,10 +32,11 @@ function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
   const kept = saved ?? {
     key: FIRST_KEY,
     beatsPerBar: FIRST_BEATS_PER_BAR,
-    beats: emptyBeats(barCount, FIRST_BEATS_PER_BAR),
+    beats: [],
+    cutOff: [],
   };
   const started = changeKey(kept, readSetupKey(setup) ?? kept.key);
-  return { ...started, beats: fitBeats(started.beats, barCount, started.beatsPerBar) };
+  return fitBars(started, barCount, started.beatsPerBar);
 }
 
 /** The progression the tool shows, the chord picked to place next, and the changes a person makes. */
@@ -47,7 +47,6 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
   const change = (next: Progression) => {
     setProgression(next);
     toolWindow.saveWork(progressionToSave(next));
-    toolWindow.setUnsavedWork(next.beats.some((chord) => chord !== undefined));
   };
   return {
     progression,
@@ -68,13 +67,13 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
       setPicked(chordInMode(picked, key.mode));
     },
     changeBeatsPerBar: (beatsPerBar: number) => {
-      change(changeBeatsPerBar(progression, beatsPerBar));
+      change(fitBars(progression, countBars(progression), beatsPerBar));
     },
     fill: (famous: FamousProgression) => {
       change(fillWith(progression, famous));
     },
     clear: () => {
-      change({ ...progression, beats: progression.beats.map(() => undefined) });
+      change({ ...progression, beats: progression.beats.map(() => undefined), cutOff: [] });
     },
   };
 }

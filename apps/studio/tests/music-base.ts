@@ -26,6 +26,7 @@ function makeRecordingSound(bookings: Bookings): CatalogEntry {
     silence: () => undefined,
     stopInstrument: () => undefined,
     holdNow: () => undefined,
+    bendNow: () => undefined,
     releaseNow: () => undefined,
     playPreview: () => () => undefined,
   };

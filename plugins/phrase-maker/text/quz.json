@@ -90,7 +90,8 @@
     "showLyrics": "Taki simikunata rikuchiy",
     "hideLyrics": "Taki simikunata pakay",
     "status": "{rows} siq’ikuna · {notes} notakuna · {marked} marcasqa",
-    "playingStatus": "{notes} notakunamanta {number} kaq notata waqachishan"
+    "playingStatus": "{notes} notakunamanta {number} kaq notata waqachishan",
+    "hint": "Llimp’inaykipaq k’itikunapa hawanta aysay; ruk’anawanqa ñawpaqta ñit’iy. Notapa tukuyninta aysay aswan suniyananpaq."
   },
   "steps": {
     "save": "Frasta ruway hina waqaychay",

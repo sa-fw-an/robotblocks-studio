@@ -58,11 +58,12 @@ test('opening a project that needed no upgrade keeps no backup', async () => {
   expect(await storage.listUpgradeBackups()).toEqual(new Set());
 });
 
-test('deleting a project deletes its backup', async () => {
+test('deleting a project forever deletes its backup', async () => {
   const { storage } = await startWithStored('p_old', 0);
   await storage.openProject('p_old');
 
   await storage.deleteProject('p_old');
+  await storage.deleteProjectForever('p_old');
 
   expect(await storage.listUpgradeBackups()).toEqual(new Set());
 });

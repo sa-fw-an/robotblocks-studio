@@ -22,7 +22,7 @@
   "splitNote": "Kewaa ndetu {number} ụzọ abụọ",
   "delete": "Hichapụ",
   "deleteNote": "Hichapụ ndetu {number}",
-  "hint": "Kpọọ igodo ka ịdekọ ndetu. Igodo kọmputa A ruo ; na W ruo P na-akpọkwa ha.",
+  "hint": "Kpọọ igodo ka ịdekọ ndetu. Igodo kọmputa A ruo ; na W ruo P na-akpọkwa ha, Z na-etinye ezumike.",
   "midi": {
     "ready": "Jikọọ MIDI",
     "connected": "MIDI ejikọọla",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Drum",
     "add": "Tinye igodo ahụ"
-  }
+  },
+  "instrument": "Ngwa egwu",
+  "restKey": "Tinye ezumike",
+  "changeKeys": "kpọọ igodo ọhụrụ maka ndetu {number}",
+  "replaceHint": "Kpọọ igodo ma ọ bụ ụdọ ọhụrụ maka ndetu {number}. Escape na-edebe ya otú ọ dị.",
+  "updated": "Emelitela ngọngọ ndetu. Wepu na-eweghachi ya.",
+  "updateBlocks": "Melite ngọngọ"
 }

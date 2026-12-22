@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloque-kuéra",
+    "blocksHidden": "Bloque kañymby",
+    "blocksShown": "Bloque ojehecha",
     "emptyWorkspace": "Bloque-kuéra, nandi",
     "stack": "Rysýi {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Oñeñongatu {when}",
       "savedJustNow": "Oñeñongatu ko’ág̃aite",
       "newProject": "Proyecto pyahu",
-      "newProjectAbout": "Eñepyrũ peteĩ mba’apoha renda nandi reheve",
+      "newProjectAbout": "Eñepyrũ mbovymi bloque reheve",
       "examples": "Techapyrã",
       "examplesAbout": "Embojuruja peteĩ proyecto oĩmbáma ñembopu hag̃ua",
       "myProjects": "Che proyecto-kuéra",
-      "noProjects": "Umi proyecto rejapóva oñeñongatu ko’ápe, ko navegador-pe."
+      "noProjects": "Umi proyecto rejapóva oñeñongatu ko’ápe, ko navegador-pe.",
+      "findProject": "Eheka peteĩ proyecto",
+      "noProjectsMatch": "Ndaipóri proyecto ojojogua",
+      "projectMore": "Hetave {title}-pe guarã",
+      "renameProject": "Emoambue téra…",
+      "duplicateProject": "Mokõiguáva",
+      "downloadProject": "Mboguejy",
+      "deleteProject": "Mboguete…",
+      "copyOf": "{title} kópia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Oĩ mba’e ndoikóiva. Ojehu jeýramo, emyanyhẽ jey kuatiarogue.",
+    "errorDetails": {
+      "copy": "Ekopia jejavy rehegua",
+      "copied": "Oñekopiáma jejavy rehegua. Ndoguerekói mba'eve ne proyecto-gua.",
+      "notCopied": "Ndikatúi oñekopia jejavy rehegua. Kundahára ojoko."
+    },
     "spaces": {
       "toolbar": "Tembipuru’i ryru",
       "palettes": "Paleta-kuéra",
@@ -133,7 +148,9 @@
     "normal": "Jepiguáva",
     "slow": "Mbegue",
     "speedNow": "{slow} (ko’ág̃a {speed})",
-    "noStartHint": "Embojoapy peteĩ bloque Ñepyrũ, upéi emboguejy Embopu.",
+    "emptyHint": "Embosyryry peteĩ bloque ápe, térã eipe'a {examples}.",
+    "noStartHint": "Embopu hag̃ua oñeikotevẽ peteĩ bloque Ñepyrũ.",
+    "addStart": "Embojoapy bloque Ñepyrũ",
     "runStatus": {
       "running": "Omba’apo hína",
       "paused": "Opytu’u hína",
@@ -144,7 +161,6 @@
       "saving": "Oñeñongatu hína…",
       "failed": "Noñeñongatúi"
     },
-    "seed": "Ra’ỹi {seed}",
     "pieceFailed": "Ko pehẽ ndoikovéima",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ñemboheko",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Ñepytyvõ",
+      "guide": "Mboguataha",
       "blockHelp": "Bloque ñepytyvõ",
       "shortcuts": "Tecla pya’e",
       "about": "Rehegua"
+    },
+    "guide": {
+      "title": "Mboguataha",
+      "close": "Emboty mboguataha",
+      "search": "Eheka mboguatahápe",
+      "noMatches": "Ndaipóri kuatiarogue ojoguáva reheka vaʼekuépe.",
+      "allPages": "Opaite kuatiarogue",
+      "previous": "Mboyvegua",
+      "next": "Upeigua",
+      "blocksHidden": "Oĩ koʼã bloque ndaipóriva koʼág̃a ne paletakuérape. Rereko hag̃ua, eiporavo ambue mbaʼe ápe: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Bloque ñepytyvõ",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Opaichagua",
         "look": "Ta’ãngarupi ha tuichakue",
-        "plugins": "Plugin-kuéra"
+        "online": "Internet",
+        "plugins": "Bloque ha tembipuru’i"
       },
       "reset": "Emoĩ jey ypyguaicha",
       "scope": {
-        "user": "Opaite proyecto",
         "project": "Ko proyecto"
       },
       "range": "{min} guive {max} peve.",
@@ -262,14 +289,14 @@
       "label": "Proyecto",
       "button": "{title}, proyecto menú",
       "close": "Emboty proyecto menú",
-      "save": "Eñongatu",
-      "saveHelp": "Eñongatu archivo ramo ko mba’e’okápe.",
-      "saveCopy": "Eñongatu peteĩ kópia",
-      "saveCopyHelp": "Archivo pyahu umi bloque peteĩchagua reheve.",
+      "save": "Emboguejy peteĩ archivo",
+      "saveHelp": "Ne proyecto oñeñongatu ijeheguiete. Archivo nemba’e reñongatu térã rekuave’ẽ hag̃ua.",
+      "saveCopy": "Emboguejy peteĩ kópia",
+      "saveCopyHelp": "Archivo mokõiha, téra reiporavóva reheve.",
       "open": "Embojuruja…",
       "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
       "newProject": "Pyahu",
-      "newProjectHelp": "Eñepyrũ peteĩ mba’apoha renda nandi reheve.",
+      "newProjectHelp": "Eñepyrũ mbovymi bloque reheve.",
       "examples": "Techapyrã…",
       "examplesHelp": "Proyecto oĩmbáma embopu ha emoambue hag̃ua.",
       "export": "Eguenohẽ…",
@@ -319,7 +346,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Eñongatu peteĩ archivo-pe"
+          "action": "Emboguejy peteĩ archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +359,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Emokañy térã ehechauka panel ykegua"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Emokañy térã ehechauka bloque"
         },
         "help": {
           "keys": "?",
@@ -425,6 +456,10 @@
           "keys": "Shift+Espacio",
           "action": "Ñehechaukaha omyenyhẽ pantalla, térã ojevy iventánape"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Tembiporu ovetãme: embopu térã ejoko tembiporu"
+        },
         "pageUpDown": {
           "keys": "RePág, AvPág",
           "action": "Emongu’e pe jehecha yvate térã yvy gotyo"
@@ -489,7 +524,8 @@
     "export": {
       "working": "Ojejapo hína {name}…",
       "done": "{name} oĩmbáma.",
-      "failed": "{name} ndaikatúi ojejapo."
+      "failed": "{name} ndaikatúi ojejapo.",
+      "cancel": "Heja"
     },
     "toolsList": {
       "search": "Eheka peteĩ tembipuru’i",
@@ -529,10 +565,11 @@
       "blocks": "Bloque-kuéra",
       "tools": "Tembipuru’i",
       "add": "Embojoapy",
-      "addTitle": "Embojoapy plugin",
+      "moreBlocks": "Hetave bloque",
+      "moreTools": "Hetave tembipuru’i",
       "showPanel": "Ehechauka panel ykegua",
       "hidePanel": "Emokañy panel ykegua",
-      "nothingToAdd": "Opavave plugin oĩma ne aty’ípe"
+      "nothingToAdd": "Opavave ko’ápe oĩva oĩma ne aty’ípe"
     },
     "phone": {
       "bar": "Jehecha",
@@ -562,7 +599,17 @@
     "untitled": "Héra’ỹva",
     "projectName": "Proyecto réra",
     "noProjects": "Ndaipóri gueteri proyecto. Ejapo peteĩ pyahu eñepyrũ hag̃ua.",
-    "deleteQuestion": "Rembogue ko proyecto? Ndaikatumo’ãi oñembojevy.",
+    "deleteQuestion": "Rembogue ko proyecto? {days} ára aja ikatu reguerujey Oñembogue ramóva-gui, Che Proyecto-kuérape.",
+    "recentlyDeleted": {
+      "title": "Oñembogue ramóva",
+      "help": "Peteĩ proyecto oñembogueva oha'arõ ko'ápe {days} ára, opa mba'e orekóva reheve. Upéi oñembogue opa ára g̃uarã.",
+      "none": "Ndaipóri mba'eve ko'ápe.",
+      "restore": "Egueru jey",
+      "deleteForever": "Embogue opa ára g̃uarã",
+      "deleteForeverQuestion": "Rembogue ko proyecto opa ára g̃uarã? Ndaikatumo’ãi oñembojevy.",
+      "moved": "{title} oĩ ko'ág̃a Oñembogue ramóvape.",
+      "restored": "{title} oujey Che Proyecto-kuérape."
+    },
     "exportAll": "Eguenohẽmba",
     "importBackup": "Egueru ñongatu jey…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +688,8 @@
     "zoomIn": "Emotuichave",
     "zoomOut": "Emomichĩve",
     "select": "Eiporavo bloque",
+    "hideBlocks": "Emokañy bloque",
+    "showBlocks": "Ehechauka bloque",
     "blockMenu": "Bloque menú",
     "workspaceMenu": "Mba’apoha renda menú",
     "help": "Ñepytyvõ",

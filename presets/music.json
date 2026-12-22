@@ -3,7 +3,27 @@
   "formatVersion": 1,
   "id": "music",
   "name": "Music",
-  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "tour", "intro"],
+  "plugins": [
+    "logic",
+    "stage",
+    "turtle",
+    "sound",
+    "music",
+    "drums",
+    "tools",
+    "phrase-maker",
+    "rhythm-maker",
+    "music-keyboard",
+    "tempo-tool",
+    "lessons",
+    "save-points",
+    "score",
+    "export-wav",
+    "export-midi",
+    "tour",
+    "intro",
+    "guide"
+  ],
   "blocks": {
     "music": {
       "hide": [

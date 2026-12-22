@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { BLOCK_WORDS, CLASSIC_BLOCKS, SOFT_BLOCKS, TURTLE } from '../colors';
+import { BLOCK_WORDS, SOFT_BLOCKS, TURTLE } from '../colors';
 
 // The film copies these colours, because a plugin may not import the app's theme or another plugin's files.
 const lightTheme: unknown = JSON.parse(
@@ -18,11 +18,10 @@ function pairsOf(table: unknown, names: string[]) {
   );
 }
 
-test("the film's block colours are the Light theme's Soft and Classic ones", () => {
-  const theme = lightTheme as { blocks: unknown; softBlocks: unknown; blockText: string };
+test("the film's block colours are the Light theme's Soft ones", () => {
+  const theme = lightTheme as { softBlocks: unknown; blockText: string };
 
   expect(SOFT_BLOCKS).toEqual(pairsOf(theme.softBlocks, Object.keys(SOFT_BLOCKS)));
-  expect(CLASSIC_BLOCKS).toEqual(pairsOf(theme.blocks, Object.keys(CLASSIC_BLOCKS)));
   expect(BLOCK_WORDS).toBe(theme.blockText);
 });
 

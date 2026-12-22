@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   findNeedsThatAreOff,
   findPluginsThatNeed,
+  keepPluginsOff,
   readPresetFile,
   turnPluginsOff,
   turnPluginsOn,
@@ -46,4 +47,19 @@ test('turning on a plugin the preset lacks adds it to the changes', () => {
 test('turning plugins off keeps them in the changes as off', () => {
   const changes = turnPluginsOff({ pluginsOn: ['poems'], pluginsOff: [] }, ['poems', 'paint']);
   expect(changes).toEqual({ pluginsOn: [], pluginsOff: ['poems', 'paint'] });
+});
+
+// The preset had only paint when the user turned the speaker off; now it has rhymes too, which needs it.
+const grownPreset = { ...preset, plugins: ['paint', 'speaker', 'rhymes'] };
+
+test('a plugin the user turned off stays off when the preset grows by one that needs it', () => {
+  const changes = keepPluginsOff(catalog, grownPreset, { pluginsOn: [], pluginsOff: ['speaker'] });
+
+  expect(changes).toEqual({ pluginsOn: [], pluginsOff: ['speaker', 'poems', 'rhymes'] });
+});
+
+test('a plugin the user turned on themselves is never turned off for them', () => {
+  const stored = { pluginsOn: ['rhymes', 'poems'], pluginsOff: ['speaker'] };
+
+  expect(keepPluginsOff(catalog, grownPreset, stored)).toEqual(stored);
 });

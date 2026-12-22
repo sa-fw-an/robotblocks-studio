@@ -2,115 +2,124 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TREE } from '../colors';
 import { clamp01, smoothstep } from './easing';
-import { fbm } from './noise';
+import { addBackFaces } from './back-faces';
 
-const LEAF_MASSES = 12;
+// A tree's leaves are flat cards, each with a picture of a whole spray of leaves or a pine branch on it.
+const LEAF_CARDS = 210;
+const CLUMPS = 11;
+const LEAF_CARD_SIZE = 1.05;
+const PINE_HEIGHT = 5.8;
+const PINE_TIERS = 20;
+const UP = new THREE.Vector3(0, 1, 0);
 
-// Colours every point of a part: the part's colour times how much light `lightAt` says reaches that point.
-function colorPoints(
-  geometry: THREE.BufferGeometry,
-  color: THREE.Color,
-  lightAt: (point: THREE.Vector3) => number,
-) {
-  const position = geometry.getAttribute('position');
-  const colors: number[] = [];
-  const point = new THREE.Vector3();
-  for (let i = 0; i < position.count; i++) {
-    const light = lightAt(point.fromBufferAttribute(position, i));
-    colors.push(color.r * light, color.g * light, color.b * light);
-  }
+/** One kind of tree: its bare wood, and its leaves on cards. */
+export type TreeShape = { wood: THREE.BufferGeometry; leaves: THREE.BufferGeometry };
+
+function setColor(geometry: THREE.BufferGeometry, color: THREE.Color, light: number): void {
+  const count = geometry.getAttribute('position').count;
+  const colors = Array.from({ length: count }, () =>
+    color.clone().multiplyScalar(light).toArray(),
+  ).flat();
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+}
+
+// The cards are lit as one rounded crown, not as flat cards: every corner takes the crown's own direction.
+function setNormal(geometry: THREE.BufferGeometry, direction: THREE.Vector3): void {
+  const count = geometry.getAttribute('position').count;
+  const normals = Array.from({ length: count }, () => direction.toArray()).flat();
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+}
+
+function limb(from: THREE.Vector3, to: THREE.Vector3, thick: number, thin: number) {
+  const length = from.distanceTo(to);
+  const geometry = new THREE.CylinderGeometry(thin, thick, length, 7);
+  geometry.translate(0, length / 2, 0);
+  geometry.applyQuaternion(
+    new THREE.Quaternion().setFromUnitVectors(UP, to.clone().sub(from).normalize()),
+  );
+  geometry.translate(from.x, from.y, from.z);
+  setColor(geometry, new THREE.Color(TREE.bark), 1);
   return geometry;
 }
 
-// Paints a part of a tree: its colour darkens toward the bottom.
-function paint(
-  geometry: THREE.BufferGeometry,
-  color: THREE.Color,
-  centerY: number,
-  radius: number,
-) {
-  return colorPoints(geometry, color, (point) => {
-    const height = (point.y - centerY + radius) / (2 * radius);
-    return 0.55 + 0.45 * clamp01(height);
+function finishLeaves(cards: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const leaves = mergeGeometries(cards);
+  addBackFaces(leaves);
+  return leaves;
+}
+
+/** A broadleaf tree: a trunk with limbs that reach into a crown made of rounded clumps of leaves. */
+export function broadleafShape(random: () => number): TreeShape {
+  const middle = new THREE.Vector3(0, 3.7 + random() * 0.5, 0);
+  const reach = new THREE.Vector3(1.9 + random() * 0.4, 1.6 + random() * 0.4, 1.9 + random() * 0.4);
+  const clumps = Array.from({ length: CLUMPS }, () => {
+    const toward = new THREE.Vector3(random() * 2 - 1, random() * 1.7 - 0.7, random() * 2 - 1);
+    return toward.normalize().multiplyScalar(0.62).multiply(reach).add(middle);
   });
-}
-
-// One mass of leaves: a small sphere pushed in and out by fine noise, keeping smooth normals.
-function leafMass(radius: number, seed: number): THREE.SphereGeometry {
-  const sphere = new THREE.SphereGeometry(radius, 12, 9);
-  const position = sphere.getAttribute('position');
-  const point = new THREE.Vector3();
-  for (let i = 0; i < position.count; i++) {
-    point.fromBufferAttribute(position, i);
-    const push = 1 + (fbm(point.x * 3 + seed, point.y * 3 + point.z * 2, 3) - 0.5) * 0.5;
-    point.multiplyScalar(push);
-    position.setXYZ(i, point.x, point.y, point.z);
-  }
-  sphere.computeVertexNormals();
-  return sphere;
-}
-
-// Colours a leaf mass: darker deep inside the crown and underneath, where little light gets in.
-function shadeLeaves(geometry: THREE.BufferGeometry, color: THREE.Color, crown: Crown) {
-  return colorPoints(geometry, color, (point) => {
-    const outward = Math.hypot(
-      point.x / crown.across,
-      (point.y - crown.y) / crown.tall,
-      point.z / crown.across,
+  const fork = new THREE.Vector3(0, 2, 0);
+  const wood = [
+    limb(new THREE.Vector3(), fork, 0.24, 0.16),
+    ...clumps.slice(0, 6).map((clump) => limb(fork, clump, 0.11, 0.03)),
+  ];
+  const cards = Array.from({ length: LEAF_CARDS }, (_unused, i) => {
+    const clump = clumps[i % CLUMPS] ?? middle;
+    const toward = new THREE.Vector3(random() * 2 - 1, random() * 2 - 1, random() * 2 - 1);
+    toward.normalize();
+    const spot = clump.clone().addScaledVector(toward, 0.55 + random() * 0.35);
+    const size = LEAF_CARD_SIZE * (0.75 + random() * 0.5);
+    const card = new THREE.PlaneGeometry(size, size);
+    const facing = toward.clone().add(new THREE.Vector3(random() - 0.5, random(), random() - 0.5));
+    card.rotateZ(random() * Math.PI * 2);
+    card.applyQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), facing.normalize()),
     );
-    const height = (point.y - crown.y + crown.tall) / (2 * crown.tall);
-    return (0.35 + 0.65 * smoothstep(0.35, 1.05, outward)) * (0.7 + 0.3 * clamp01(height));
+    card.translate(spot.x, spot.y, spot.z);
+    const outward = spot.clone().sub(middle).divide(reach);
+    setNormal(card, toward.clone().multiplyScalar(0.5).add(outward).normalize());
+    // Little light gets deep inside the crown or underneath it.
+    const light =
+      (0.5 + 0.5 * smoothstep(0.35, 1.1, outward.length())) *
+      (0.7 + 0.3 * clamp01((outward.y + 1) / 2));
+    setColor(card, new THREE.Color(TREE.leaf), light);
+    return card;
   });
+  return { wood: mergeGeometries(wood), leaves: finishLeaves(cards) };
 }
 
-function trunk(height: number): THREE.BufferGeometry {
-  const geometry = new THREE.CylinderGeometry(0.14, 0.24, height, 8);
-  geometry.translate(0, height / 2, 0);
-  return paint(geometry, new THREE.Color(TREE.bark), height / 2, height);
-}
-
-/** A broadleaf crown's shape: its middle's height, and how far it reaches across and up from there. */
-type Crown = { y: number; across: number; tall: number };
-
-/** A broadleaf tree: a trunk and a crown of many leaf masses, each a slightly different green. */
-export function broadleafGeometry(random: () => number, seed: number): THREE.BufferGeometry {
-  const crown = {
-    y: 3.6 + random() * 0.4,
-    across: 1.6 + random() * 0.4,
-    tall: 1.4 + random() * 0.3,
-  };
-  const parts = [trunk(2.8)];
-  for (let i = 0; i < LEAF_MASSES; i++) {
-    const toward = new THREE.Vector3(random() * 2 - 1, random() * 1.6 - 0.6, random() * 2 - 1);
-    toward.normalize().multiplyScalar(0.45 + 0.45 * random());
-    const mass = leafMass(0.6 + random() * 0.45, seed + i * 3.1);
-    mass.translate(
-      toward.x * crown.across,
-      crown.y + toward.y * crown.tall,
-      toward.z * crown.across,
-    );
-    const green = new THREE.Color(TREE.leaf).offsetHSL(
-      (random() - 0.5) * 0.04,
-      0,
-      (random() - 0.5) * 0.06,
-    );
-    parts.push(shadeLeaves(mass, green, crown));
+/** A pine: a straight trunk and rings of drooping branches, shorter toward the top. */
+export function pineShape(random: () => number): TreeShape {
+  const cards: THREE.BufferGeometry[] = [];
+  for (let tier = 0; tier < PINE_TIERS; tier++) {
+    const up = tier / (PINE_TIERS - 1);
+    const count = Math.round(9 - 4 * up);
+    const length = 1.75 * (1 - up) ** 0.9 + 0.42;
+    for (let i = 0; i < count; i++) {
+      const branch = length * (0.8 + random() * 0.35);
+      const card = new THREE.PlaneGeometry(branch * 0.9, branch);
+      card.translate(0, branch / 2, 0);
+      // Low branches hang down; the ones at the top reach up.
+      card.rotateX(2.25 - 1.1 * up ** 2 + (random() - 0.5) * 0.25);
+      const angle = ((i + random() * 0.6 + tier * 0.5) / count) * Math.PI * 2;
+      card.rotateY(angle);
+      card.translate(0, 1 + up * (PINE_HEIGHT - 1.2), 0);
+      setNormal(card, new THREE.Vector3(Math.sin(angle), 0.6, Math.cos(angle)).normalize());
+      setColor(card, new THREE.Color(TREE.needle), 0.6 + 0.35 * up + random() * 0.2);
+      cards.push(card);
+    }
   }
-  return mergeGeometries(parts);
+  const wood = limb(new THREE.Vector3(), new THREE.Vector3(0, PINE_HEIGHT * 0.92, 0), 0.17, 0.02);
+  return { wood, leaves: finishLeaves(cards) };
 }
 
-/** A pine: a short trunk and four cones, each smaller. */
-export function pineGeometry(random: () => number): THREE.BufferGeometry {
-  const needle = new THREE.Color(TREE.needle);
-  const parts = [trunk(1.4)];
-  for (let i = 0; i < 4; i++) {
-    const radius = 1.4 - i * 0.28 + random() * 0.12;
-    const height = 1.9 - i * 0.2;
-    const cone = new THREE.ConeGeometry(radius, height, 11, 2);
-    const y = 1.6 + i * 1.0;
-    cone.translate((random() - 0.5) * 0.12, y, (random() - 0.5) * 0.12);
-    parts.push(paint(cone, needle, y, height / 2));
-  }
-  return mergeGeometries(parts);
+/** A pine for the far forest: three crossed cards, each with a picture of the whole tree. */
+export function farPineShape(): THREE.BufferGeometry {
+  const cards = [0, 1, 2].map((i) => {
+    const card = new THREE.PlaneGeometry(PINE_HEIGHT * 0.55, PINE_HEIGHT * 1.1);
+    card.translate(0, PINE_HEIGHT * 0.5, 0);
+    card.rotateY((i / 3) * Math.PI);
+    setNormal(card, new THREE.Vector3(0, 0.8, 0.6));
+    setColor(card, new THREE.Color(TREE.needle), 0.8);
+    return card;
+  });
+  return finishLeaves(cards);
 }

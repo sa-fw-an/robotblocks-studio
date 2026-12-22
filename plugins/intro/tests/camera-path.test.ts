@@ -1,16 +1,18 @@
+// @vitest-environment happy-dom
 import * as THREE from 'three';
 import { expect, test } from 'vitest';
 import { cameraAt, fieldOfViewFor } from '../film/camera-path';
 import type { Shot } from '../film/camera-path';
 import { DRAW_AT, DRAW_SECONDS, FILM_MS, STILL_AT } from '../film-times';
-import { groundHeight } from '../film/land';
+import { groundHeight, TURTLE_HILL } from '../film/land';
 import { STACK_HEIGHT } from '../film/story-blocks';
-import { DRAWING_CENTER, DRAWING_CORNER, turtlePath, walkAt } from '../film/turtle-walk';
+import { DRAWING_CENTER, DRAWING_CORNER } from '../film/logo-drawing';
+import { makeWalk, walkAt } from '../film/turtle-walk';
 
 const FRAME = 1 / 60;
 const WIDE = 1280 / 800;
 const PHONE = 412 / 891;
-const path = turtlePath();
+const { path } = makeWalk();
 const turtleAt = (seconds: number) => path.getPointAt(walkAt(seconds));
 const frames: Shot[] = Array.from({ length: (FILM_MS / 1000) * 60 }, (_unused, i) =>
   cameraAt(i * FRAME, turtleAt, WIDE),
@@ -101,21 +103,17 @@ test('on a wide screen the block stack shows whole beside the drawing while the 
   }
 });
 
-test('the whole drawing fits in the last wide shot, on a wide screen, a phone and a square screen', () => {
-  const corners = [DRAWING_CORNER, DRAWING_CENTER.clone().multiplyScalar(2).sub(DRAWING_CORNER)];
-  for (const aspect of [WIDE, 390 / 844, 390 / 708, PHONE, 1]) {
+test('the turtle is back in the picture, on its hill, in the last wide shot', () => {
+  for (const aspect of [WIDE, 390 / 844, PHONE, 1]) {
     const camera = new THREE.PerspectiveCamera(fieldOfViewFor(aspect), aspect, 0.5, 5000);
-    for (let seconds = STILL_AT - 0.5; seconds <= FILM_MS / 1000; seconds += 0.1) {
-      const shot = cameraAt(seconds, turtleAt, aspect);
-      camera.position.copy(shot.pos);
-      camera.lookAt(shot.look);
-      camera.updateMatrixWorld();
-      for (const corner of corners) {
-        const onScreen = corner.clone().project(camera);
+    const shot = cameraAt(STILL_AT, turtleAt, aspect);
+    camera.position.copy(shot.pos);
+    camera.lookAt(shot.look);
+    camera.updateMatrixWorld();
+    const onScreen = new THREE.Vector3(TURTLE_HILL.x, groundHeight(TURTLE_HILL), TURTLE_HILL.z);
+    onScreen.project(camera);
 
-        expect(Math.abs(onScreen.x)).toBeLessThan(0.92);
-        expect(Math.abs(onScreen.y)).toBeLessThan(0.8);
-      }
-    }
+    expect(Math.abs(onScreen.x)).toBeLessThan(0.92);
+    expect(Math.abs(onScreen.y)).toBeLessThan(0.8);
   }
 });

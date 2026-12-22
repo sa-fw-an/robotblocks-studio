@@ -22,8 +22,12 @@ test('a slider reaches from an octave below its starting frequency to an octave 
 test('a step moves a semitone, twelve move an octave, and the range’s ends hold', () => {
   const range = rangeOf(440);
 
-  expect(stepFrequency(440, 1, range)).toBeCloseTo(466.16, 2);
-  expect(stepFrequency(440, -12, range)).toBeCloseTo(220);
-  expect(stepFrequency(870, 12, range)).toBe(880);
-  expect(stepFrequency(225, -12, range)).toBe(220);
+  expect(stepFrequency(440, 1, range, 12)).toBeCloseTo(466.16, 2);
+  expect(stepFrequency(440, -12, range, 12)).toBeCloseTo(220);
+  expect(stepFrequency(870, 12, range, 12)).toBe(880);
+  expect(stepFrequency(225, -12, range, 12)).toBe(220);
+});
+
+test('with 1200 steps to the octave a step is one cent', () => {
+  expect(stepFrequency(440, 1, rangeOf(440), 1200)).toBeCloseTo(440.25, 2);
 });

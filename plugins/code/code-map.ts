@@ -1,10 +1,10 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 
 /** One stack in the map: its top block, its name, and whether it is an action others call by name. */
-type MapNode = { top: BlockId; name: string; isAction: boolean };
+export type MapNode = { top: BlockId; name: string; isAction: boolean };
 
 /** A call from one stack to an action by name. `to` is undefined when no action has that name. */
-type MapCall = { from: BlockId; name: string; to: BlockId | undefined };
+export type MapCall = { from: BlockId; name: string; to: BlockId | undefined };
 
 /** The stacks of the project, the calls between them, and the stacks with a call whose name is worked out while running. */
 export type CodeMap = { nodes: MapNode[]; calls: MapCall[]; dynamicCallers: BlockId[] };

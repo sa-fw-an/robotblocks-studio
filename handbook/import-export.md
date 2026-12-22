@@ -30,9 +30,11 @@ export default definePlugin({
 | `ctx.render()` | a headless run of the project: every booking (notes, lines…) and message, with its run time |
 | `ctx.blocksPicture()` | an SVG picture of the blocks |
 | `ctx.playerPage()` | a standalone play-only HTML page |
+| `ctx.showProgress(share)` | a bar with **Cancel**, moved to `share`, from 0 to 1. Only for files that take a while |
+| `ctx.signal` | aborted when the user presses Cancel. If you show a bar, check `ctx.signal.aborted` as you go, stop, and return `undefined` |
 | `ctx.api` | your plugin's `api`, for services |
 
-Return a `Blob`, bytes or text. The app names the file after the project.
+Return a `Blob`, bytes or text. For a big file return a `Blob`, which the browser may keep out of memory. The app names the file after the project.
 
 When there is nothing to save, like a project that plays no sound, say why with `ctx.api.notify` and return `undefined`. The app then downloads nothing and adds no message of its own.
 
@@ -80,6 +82,8 @@ A plugin can reach the project's own save file (`.rbs`) through `api.files`:
 | `api.files.saveFile()` | the open project's save file as bytes: the same bytes **Save** writes, with its sounds and pictures, and with every plugin it uses listed |
 | `api.files.readFile(bytes)` | `{ project }`: the project in those bytes, read, upgraded and repaired the way opening does, but **not** opened. Or `{ problem }`: why it can't be read, like `'damaged'` or `'newerFormat'` |
 | `api.files.openProject({ bytes, title })` | `true` once the project was replaced or merged; `false` after Cancel, or when the file can't be opened. It opens the bytes the way **Open a file…** does: it asks "Replace or merge?" (naming `title`) and shows what the open check found. A file that can't be opened shows the usual error notification |
+| `api.files.blocksPicture(project)` | SVG text of the project's blocks, as the editor draws them, in the theme's colours now. The project need not be open: pass one from `readFile`. A block whose plugin is off is grey. A project may come from someone else, so show the SVG as an image, like `<img src>` with a `blob:` address, and never put it in the page as HTML. Draw it again when the theme changes |
+| `api.files.beforeReplace(keep)` | a function that removes `keep` again. **Replace** puts another project into the open one, which keeps its id and its card in My Projects. Just before, while the old blocks are still open, the app calls `keep({ title })` with the title of the project coming in, and waits for it. Save points use it to keep a copy of the old project. It is only called when the open project has blocks |
 
 `readFile` keeps the file's sounds and pictures in this browser, so the project's `assets` can go straight into an edit step with `addAsset` changes. To put the read project in place of the open one, build one edit step that removes what is there now and adds what the read project holds. Then a single Undo brings the old project back.
 

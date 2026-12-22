@@ -1,6 +1,6 @@
-import { exportProject } from '@rbs/app';
 import type { ExportParts } from '@rbs/app';
 import { expect, test } from 'vitest';
+import { exportFile } from './export-base';
 import { openProject, readTestFile, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
@@ -28,7 +28,7 @@ function exportParts(base: TestBase): ExportParts {
 async function exportSvg(projectName: string): Promise<{ fileName: string; text: string }> {
   const base = await startTestBase(['logic', 'stage', 'turtle', 'export-svg']);
   openProject(base, readTestFile(`projects/${projectName}.json`));
-  const file = await exportProject(exportParts(base), 'export-svg.svg', 'Untitled');
+  const file = await exportFile(exportParts(base), 'export-svg.svg');
   if (file === undefined) throw new Error('The SVG exporter saved nothing');
   return { fileName: file.fileName, text: new TextDecoder().decode(file.bytes) };
 }

@@ -1,13 +1,14 @@
-import { INK_COLOR, SHELL_COLORS } from './colors';
+import { INK_COLOR, PICTURE_EDGE_COLOR, SHELL_COLORS } from './colors';
 
 // An eighth note (♪), drawn in a 20 × 24 box: a head in the turtle's shell colour, a stem and a flag.
 function drawNoteMark(shellColor: string): string {
-  const ink = `fill="none" stroke="${INK_COLOR}" stroke-width="2.2" stroke-linecap="round"`;
+  const lines = '<path d="M12.5 18 L12.5 3"/><path d="M12.5 3 Q18.5 6 17 12"/>';
+  const head = '<ellipse cx="8.5" cy="18.5" rx="5" ry="3.8" transform="rotate(-20 8.5 18.5)"/>';
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">',
-    `<path d="M12.5 18 L12.5 3" ${ink}/>`,
-    `<path d="M12.5 3 Q18.5 6 17 12" ${ink}/>`,
-    `<ellipse cx="8.5" cy="18.5" rx="5" ry="3.8" transform="rotate(-20 8.5 18.5)" fill="${shellColor}" stroke="${INK_COLOR}" stroke-width="1.8"/>`,
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24" stroke-linecap="round">',
+    `<g fill="none" stroke="${PICTURE_EDGE_COLOR}" stroke-width="4">${lines}${head}</g>`,
+    `<g fill="none" stroke="${INK_COLOR}" stroke-width="2.2">${lines}</g>`,
+    `<g fill="${shellColor}" stroke="${INK_COLOR}" stroke-width="1.8">${head}</g>`,
     '</svg>',
   ].join('');
 }

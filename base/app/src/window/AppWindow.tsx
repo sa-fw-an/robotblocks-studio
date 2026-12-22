@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import type { FindText } from '../find-text';
+import { flushSync } from 'react-dom';
 import { Notifications } from '../notifications/Notifications';
 import { HomeScreen } from '../start/HomeScreen';
+import { useAppAddress } from './use-app-address';
 import { useFileActions } from '../storage/index';
+import { useStoredOpener } from './use-stored-opener';
+import { SkipLinks } from './SkipLinks';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import { EmptyHint } from './EmptyHint';
 import type { BaseSettingValues } from './base-settings';
-import { useDrawingFrames } from './due-visuals';
+import { copyErrorDetails } from './error-details';
 import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
 import { useLayoutSize } from './layout-size';
@@ -21,7 +25,7 @@ import type { PieceParts } from './PieceView';
 import { SettingsButton } from './SettingsButton';
 import { PLUGINS_SECTION } from './setting-sections';
 import { useSettingsDoor } from './settings-door';
-import type { SettingsDoor, SettingsPlace } from './settings-door';
+import type { SettingsDoor } from './settings-door';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
@@ -43,16 +47,6 @@ import './phone.css';
 import './safe-area.css';
 import './look.css';
 import './motion.css';
-
-function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
-  return (
-    <div className="rbs-skip-links">
-      <a href="#rbs-workspace">{findText('window.skipToBlocks')}</a>
-      {hasStage && <a href="#rbs-stage">{findText('window.skipToStage')}</a>}
-      <a href="#run-controls">{findText('window.skipToRunControls')}</a>
-    </div>
-  );
-}
 
 // Reads the App's own settings and puts the theme, text size and the words' language on the page.
 function useBaseSettings(props: AppWindowProps): BaseSettingValues {
@@ -79,9 +73,12 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     storage: props.projectStorage,
     registry: props.kernel.registry,
   });
-  // Handed over after every draw, so the plugin's call always reaches this draw's questions.
+  // Handed over after every draw, so the plugin's call always reaches this draw's questions, and its editor.
   useEffect(() => {
-    props.keepProjectOpener(files.openProject);
+    props.keepWindowParts({
+      openProject: files.openProject,
+      blocksPicture: props.blocksPicture,
+    });
   });
   useWindowKeys(rootRef, {
     ...props,
@@ -91,13 +88,9 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     },
   });
   const fileDrop = useFileDrop(files.openFile);
-  useDrawingFrames(props.engine);
-  useFailureNotices(props.notifications, props.findText);
+  useFailureNotices(props);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
-
-// "Turn on tools" in a tools list with no tools opens Settings here.
-const TOOL_PLUGINS: SettingsPlace = { section: PLUGINS_SECTION, group: 'tools' };
 
 // The Stage tab shows only when a plugin fills the stage space.
 function phoneViews(hasStage: boolean): PhoneView[] {
@@ -139,6 +132,18 @@ type ToolbarSettings = {
   openHome: () => void;
 };
 
+// The block lands in the workspace, so on a phone the Blocks tab must show before the editor can place it.
+function startBlockAdder(props: AppWindowProps, choosePhoneView: (view: PhoneView) => void) {
+  const { addStartBlock } = props;
+  if (addStartBlock === undefined) return undefined;
+  return () => {
+    flushSync(() => {
+      choosePhoneView('blocks');
+    });
+    addStartBlock();
+  };
+}
+
 function drawToolbar(
   props: AppWindowProps,
   parts: PieceParts,
@@ -149,18 +154,20 @@ function drawToolbar(
       {...props}
       slowSeconds={settings.slowSeconds}
       openHome={settings.openHome}
+      addStartBlock={startBlockAdder(props, settings.choosePhoneView)}
       projectTitle={<ProjectTitle {...props} />}
       registry={props.kernel.registry}
       parts={parts}
       helpButton={
         <HelpButton
-          findText={props.findText}
+          parts={parts}
+          guide={props.guide}
           blockHelp={props.blockHelp}
           showBlocks={() => {
             settings.choosePhoneView('blocks');
           }}
           appVersion={props.appVersion}
-          shortcuts={props.kernel.registry.shortcuts}
+          registry={props.kernel.registry}
         />
       }
       settingsButton={<SettingsButton {...props} door={settings.settingsDoor} />}
@@ -168,23 +175,37 @@ function drawToolbar(
   );
 }
 
-// Home opens at the start of a later visit, and from the toolbar's icon.
-// Once it closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
+// Home opens at the start of a later visit, and from the toolbar's icon. Home, Examples and each project have an address.
+// Once Home closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
 function useHome(props: AppWindowProps) {
-  const [isOpen, setIsOpen] = useState(props.isHomeAtStart);
-  const home = isOpen && (
+  const stored = useStoredOpener(props);
+  const address = useAppAddress({
+    ...props,
+    ...stored,
+    onCovered: () => {
+      props.engine.stop();
+    },
+    onUncovered: () => {
+      props.messages.send('app.homeClosed', {});
+    },
+  });
+  const home = address.screen !== 'project' && (
     <HomeScreen
       {...props}
       close={() => {
-        setIsOpen(false);
-        props.messages.send('app.homeClosed', {});
+        address.go('project');
       }}
+      isExamplesOpen={address.screen === 'examples'}
+      openExamples={() => {
+        address.go('examples');
+      }}
+      closeExamples={address.closeExamples}
     />
   );
   return {
     home,
     open: () => {
-      setIsOpen(true);
+      address.go('home');
     },
   };
 }
@@ -212,13 +233,24 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
   return (
     <WindowMiddle
       {...props}
+      workspace={
+        <>
+          {props.workspace}
+          <EmptyHint {...props} />
+        </>
+      }
       registry={props.kernel.registry}
       parts={parts}
-      toolParts={{ ...props, store: props.toolStore }}
+      toolParts={{
+        ...props,
+        store: props.toolStore,
+        copyErrorDetails: (error) => void copyErrorDetails(props, error),
+      }}
       phoneStatusBar={middle.isPhone ? middle.statusBar : undefined}
       tellBlocksAdded={middle.phone.closePalettes}
-      turnOnTools={() => {
-        middle.settingsDoor.open(TOOL_PLUGINS);
+      openPhonePalettes={middle.phone.openPalettes}
+      openPluginGroup={(group) => {
+        middle.settingsDoor.open({ section: PLUGINS_SECTION, group });
       }}
     />
   );
@@ -235,7 +267,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
   const home = useHome(props);
-  const settingsDoor = useSettingsDoor();
+  const settingsDoor = useSettingsDoor(props.toolStore);
   return (
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />

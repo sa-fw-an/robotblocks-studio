@@ -19,7 +19,7 @@ import { usePiecesToMove } from './use-toolbar-fit';
 const TITLE_ORDER = 200;
 const UNDO_REDO_ORDER = 300;
 const HELP_ORDER = 850;
-// After the plugin pieces at the end, like the tour's at 890, and just before Settings.
+// After the plugin pieces at the end, and just before Settings.
 const MORE_ORDER = 895;
 const SETTINGS_ORDER = 900;
 
@@ -29,6 +29,8 @@ export type ToolbarProps = {
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
+  // Adds a block that starts on Play. Undefined when no plugin that is on has one.
+  addStartBlock: (() => void) | undefined;
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
@@ -108,6 +110,8 @@ export function Toolbar(props: ToolbarProps): ReactNode {
       <RunControls
         run={props.run}
         engine={props.engine}
+        project={props.project}
+        addStartBlock={props.addStartBlock}
         slowSeconds={props.slowSeconds}
         announcer={props.announcer}
         findText={parts.findText}

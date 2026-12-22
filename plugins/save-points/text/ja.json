@@ -28,5 +28,7 @@
   "restoreStep": "セーブポイントにもどす",
   "restoreFailed": "このセーブポイントにはもどせません。プロジェクトは前のままです。",
   "storageFailed": "このブラウザーにセーブポイントを書きこめませんでした。保存場所がいっぱいかもしれません。",
-  "toolLine": "プロジェクトのバージョンを残して、あとでもどそう"
+  "toolLine": "プロジェクトのバージョンを残して、あとでもどそう",
+  "beforeOpening": "{title} を開く前",
+  "beforeOpeningUntitled": "別のプロジェクトを開く前"
 }

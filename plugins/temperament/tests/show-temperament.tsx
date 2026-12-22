@@ -63,6 +63,10 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   return {
     listSetup: () => setup,
@@ -70,6 +74,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => ({
       label,
       source: 'tool',

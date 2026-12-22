@@ -1,5 +1,6 @@
 {
   "title": "星球",
+  "menuItem": "星球…",
   "description": "在网上分享项目，保存可以回到的时刻，还能找到、打开和改编别人分享的作品。",
   "toolLine": "分享项目，找到别人分享的作品",
   "home": {
@@ -9,7 +10,9 @@
     "screens": "显示",
     "back": "回到我的项目",
     "tutorial": "怎么用",
-    "search": "搜索项目和用户"
+    "search": "搜索项目和用户",
+    "openSettings": "打开设置",
+    "tryAgain": "再试一次"
   },
   "screens": {
     "explore": "探索",
@@ -42,13 +45,19 @@
     "loading": "正在查找项目…",
     "emptyTitle": "没有找到项目",
     "emptyText": "试试别的词，或者换个标签。",
-    "keptHere": "连不上星球。这些是这个浏览器上次看到的项目。"
+    "keptHere": "连不上星球。这些是这个浏览器上次看到的项目。",
+    "notConnectedTitle": "星球没有连接",
+    "offTitle": "这个服务器没有星球",
+    "offlineTitle": "你现在离线",
+    "offlineText": "等你重新上线后，分享的项目会再次显示。",
+    "failedTitle": "项目没有加载出来",
+    "firstTitle": "还没有人分享",
+    "firstText": "分享一个你的项目，它就会出现在这里。"
   },
   "card": {
     "by": "作者：{maker}",
     "noMaker": "作者：某人",
     "likes": "点赞：{count}",
-    "noPicture": "没有图片",
     "pictureAlt": "“{title}”的舞台",
     "remixedFrom": "改编自“{title}”"
   },
@@ -66,7 +75,10 @@
     "download": "下载",
     "report": "举报…",
     "reported": "已举报",
-    "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。"
+    "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "linkLabel": "从这里复制链接"
   },
   "mineList": {
     "label": "从这个浏览器跟踪的项目",
@@ -223,7 +235,7 @@
     "offered": "你的修改已经提供出去了。原作者可以采用它们。"
   },
   "problems": {
-    "off": "星球已关闭。请在设置里打开它。",
+    "off": "这个服务器没有开启星球。请在设置里换一个。",
     "noAnswer": "星球没有回应。过一会儿再试一次。",
     "tooMany": "一次太多了。等一会儿再试。",
     "wrongKey": "这个浏览器不能修改那个项目。",
@@ -235,10 +247,12 @@
     "noGoingBack": "回到过去需要存档点插件。请改为打开这个时刻。",
     "tooManyWaiting": "已经有 5 个保存在等待同步。请先上线把它们发出去。",
     "stillWaiting": "这个项目要先上线。",
-    "other": "服务器出了点问题。请再试一次。"
+    "other": "服务器出了点问题。请再试一次。",
+    "notConnected": "星球需要一个服务器。请在设置里添加它的地址。"
   },
   "link": {
     "pressPlay": "按“播放”来听这个项目。",
-    "play": "播放"
+    "play": "播放",
+    "notConnected": "这个链接会打开星球上的一个项目，但星球没有连接。请在设置里添加服务器，然后再打开一次链接。"
   }
 }

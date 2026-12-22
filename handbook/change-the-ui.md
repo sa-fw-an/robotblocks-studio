@@ -26,7 +26,8 @@ A tool is a window a user opens from a tool block or the tools list.
    }
    ```
 
-2. List it in `main.ts`:
+2. List it in `main.ts`. `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no
+   other tool or palette uses, or draw a new one there in the same line style:
 
    ```ts
    tools: [
@@ -34,25 +35,35 @@ A tool is a window a user opens from a tool block or the tools list.
    ],
    ```
 
+   The window opens as tall as your view needs, from `minHeight` up to the room in the workspace, until the user moves or
+   resizes it. So let the content set its own height, and set `minHeight` to the least that is still useful.
+
 3. To open it from a block, add a Start block with `trigger: 'tool'` and `tool: 'view'` on the `tools.tools` palette. See `plugins/status/` for a small real one.
 
    `toolWindow.openedFrom` is the tool block it was opened from. Each click on a tool block draws the view fresh, so reading it once when the view starts is enough. If the tool has unsaved work, the window asks before it starts again.
 
-To keep work in this browser after the window closes, use `toolWindow`:
+To keep work after the window closes, use `toolWindow`:
 
-- `saveWork(value)` keeps a plain value for the tool block that opened the window, in this
-  project. `savedWork` gives it back when the window opens again from that block. The newest 20
-  are kept. Check `savedWork` before you use it: it may be old or broken. See
-  `plugins/arpeggio/saved-marks.ts`.
-  Call `saveWork` only after the user changes something, never when the window opens, so
-  opening many tool blocks can't push out real work. See `plugins/arpeggio/use-arpeggio.ts`.
-  You may call it on every click: the window writes the newest work at most once a second, and
-  at once when it closes or the page hides.
-- `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
+- `saveWork(value)` keeps a plain value in the project, for the tool block that opened the window
+  (or for the tool itself, when it was opened from the tools list). `savedWork` gives it back when
+  the window opens again. Check `savedWork` before you use it: it comes from a project file, so it
+  may be old or broken. If the blocks inside the tool block set the tool up, keep that setup with
+  the work, and start again from the block when it has changed. See
+  `plugins/tempo-tool/saved-metronomes.ts`.
+  Call `saveWork` only after the user changes something, never when the window opens, so looking at
+  a tool never changes the project. See `plugins/arpeggio/use-arpeggio.ts`.
+  Each call is an edit step, so you may call it on every click. Calls within half a second of each
+  other are one undo step, so a drag is too. Undo and Redo draw an open tool again with the work of
+  that moment, and closing the tool joins its steps into one: a single Undo then takes the whole
+  visit back.
+  When a button also writes blocks, pass its edit step: `saveWork(value, step)`. Both are then one
+  undo step. See the `tools` service's `writeAgainStep` in `plugins/tools/README.md`.
+- `save(value)` and `saved` keep one value for the whole tool in this browser, like a size it was
+  set to. It is never kept in the project.
 
-Neither is ever kept in the project.
+A tool that hears keys anywhere in its window, like letters that play, marks its outer element with `data-tool-keys` and `tabIndex={-1}`. The window then gives it the focus when it opens, so its keys work at once. See `plugins/tempo-tool/tempo-view.tsx`.
 
-`toolWindow.setUnsavedWork(true)` marks work not yet written as blocks, so closing the window asks first. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
+`toolWindow.setUnsavedWork(true)` marks work that nothing keeps, so closing the window asks first. A tool that calls `saveWork` doesn't need it. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
 
 A tool reaches the rest of the window through `api.tools`:
 
@@ -61,6 +72,7 @@ A tool reaches the rest of the window through `api.tools`:
 | `api.tools.open(name)` | opens another of your plugin's tools, or brings it to the front |
 | `api.tools.showBlock(id)` | scrolls the editor to a block and makes it glow |
 | `api.tools.showPalette(fullName)` | opens the side panel at a palette, like `logic.flow` |
+| `api.tools.openSettings()` | opens Settings at Online, where the server address is |
 | `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
 | `api.tools.playProject(project, { pauseAt })` | plays a project your tool made, without saving it: its edit steps go to a throwaway copy. The run pauses each time it reaches a block in `pauseAt`, and `run.paused` names that block |
 | `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Continue, as the run buttons do |
@@ -106,7 +118,7 @@ Every button, box and dropdown in a tool window is already compact and in the th
 
 Every tool window follows one layout, the **tool recipe**, so a learner who knows one tool knows them all:
 
-1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end.
+1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end, which stays on the first row. On a phone, Undo in the bar shows only its icon.
 2. The work in the middle. It fills the window and reflows when the window is narrow or docked.
 3. A status line at the foot that says how things went.
 
@@ -116,7 +128,7 @@ The parts come from `@rbs/plugin-api`. They take your words as props, so every w
 
 | Part | What it draws |
 |---|---|
-| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu |
+| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
 | `ToolMoreMenu` | the ⋯ button and its menu. Arrows and Home and End move, Escape closes, and focus goes back to the button |
 | `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
 | `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |
@@ -171,7 +183,7 @@ pieces: [
     space: 'intro',
     order: 0,
     label: 'intro.title',
-    intro: { view: IntroFilm, chapterLine: 'intro.chapterLine' },
+    intro: { view: IntroFilm },
   },
 ],
 ```
@@ -183,28 +195,53 @@ The view gets `IntroProps`: `api`, `isStill`, `skipButton`, `end` and `fail`.
 - If it cannot play, like a browser without 3D, call `fail()`. The base shows its own still title instead.
 - Stop a button's press from reaching the intro (`stopPropagation`): any other press or key leaves it.
 
-The base owns leaving. Skip, a key or a press fades to black quickly. After `end()` it fades to black, shows
-the chapter line, and fades up into the next screen. The view goes once the screen is black, so free what it
+The base owns leaving. Skip, a key or a press fades to black quickly. After `end()` it fades to black more
+slowly, then up into the next screen. The view goes once the screen is black, so free what it
 holds when it goes. With no intro piece, or after `fail()`, the base shows a still title with the app's icon.
+
+## Add a button to the toolbar
+
+Keep the toolbar for the few things people need all the time: Ask AI, Help and Settings sit at its end. Most buttons have
+a better place, close to what they work on: the stage window, the Help menu, the Add menu or the project menu, all below.
+
+A piece with `act` and `icon` in the `toolbar.end` space gets a button from the base. Its `label` is drawn beside the
+icon while the toolbar has room. With less room only Play keeps its word, then only icons show, with the words as a tip, and with even less the
+button moves into More. See `plugins/ai/main.ts`.
 
 ## Add a button to the stage window
 
 A plugin can put buttons in the stage window's header, before minimize and maximize, in the `stage.buttons` space.
 They show in the window, in full screen and on a phone. Lower `order` comes first.
 
-- A piece with `act` and `icon` gets an icon button from the base, named by `label`.
+- A piece with `act` and `icon` gets an icon button from the base, named by `label`. Its `watchButton` can grey or hide
+  the button; see Record in `plugins/export-video/main.ts`.
 - A piece with `view` draws itself, like a button that opens a menu or asks first. Use the parts from
-  `@rbs/plugin-api`: `IconButton`, `Dropdown` with `icon`, and `DialogBox`.
+  `@rbs/plugin-api`: `IconButton`, `ChoiceMenu` and `DialogBox`.
 
 ```ts
 pieces: [
-  { name: 'grid', space: 'stage.buttons', order: 100, label: 'stage.buttons.grid', view: GridButton },
+  { name: 'view', space: 'stage.buttons', order: 100, label: 'stage.buttons.view', view: ViewMenu },
 ],
 ```
 
-See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a plain
-`rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
-`plugins/turtle/wrap-button.tsx`.
+See `plugins/stage/clear-button.tsx` and `plugins/stage/view-menu.tsx`. The header is narrow, so an on/off choice about
+how the stage looks or behaves goes in its View menu, not in a button of its own. Offer it from `start` with the
+`stage.viewMenu` service; see `plugins/turtle/wrap-switch.ts`.
+
+## Add an item to the Help menu or the Add menu
+
+A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. A piece in the `add.menu`
+space is an item of the rail's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
+tab. Put something there that adds to the project, like a picture. An item needs `label`, `icon` and `act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
+
+```ts
+pieces: [
+  { name: 'start', space: 'help.menu', order: 0, label: 'tour.start', icon: 'compass', view: TourView, act: openTour },
+],
+```
+
+See `plugins/tour/main.ts`, and `plugins/media/main.ts` for an item of Add. Give the focus back with `useFocusReturn`
+as a dialog closes: it goes to the menu's button.
 
 ## Add an item to a block's menu
 
@@ -247,7 +284,33 @@ projectMenuItems: [
 ],
 ```
 
-`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`.
+`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`. An item that can't always work gives `watchItem`
+to grey or hide itself; see `plugins/planet/main.ts`.
+
+## Add a page to the Guide
+
+Help › Guide shows short pages for people who make projects. Any plugin can add some. List them in `main.ts`:
+
+```ts
+helpPages: [
+  {
+    name: 'waves',
+    words: 'wiggle.waves',
+    parts: [
+      { words: 'wiggle.waves.first', isSteps: true, example: { name: 'wiggle.double' } },
+    ],
+  },
+],
+```
+
+- `words` is a full text key. A page has `title` and `about` under it, and a part has `title` and `text`.
+- Each line of a `text` is a paragraph, or a numbered step with `isSteps`.
+- Never type the name of a button or a block. Write its full text key in braces, like `{window.play}` or
+  `{logic.repeat.label}`, and the page shows the words the app shows, in every language.
+- `example` is a small stack, written like a template. The reader can drag it out or tap it. While the palettes hide
+  one of its blocks, it is only a picture, with a line on how to get the blocks.
+
+The app's own pages are in `plugins/guide/`.
 
 ## Add a keyboard shortcut
 
@@ -331,3 +394,20 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 
 - Test what a user sees with React Testing Library: render the view, press a button, check the text. See `plugins/status/tests/status-view.test.tsx`.
 - An e2e test in `apps/studio/e2e/` for anything that needs a real browser.
+
+## Addresses
+
+Each main screen has an address, so Back, Forward, reload and bookmarks work.
+
+| Screen | Address |
+|---|---|
+| Home | `#home` |
+| Examples, over Home | `#examples` |
+| A project | `#project/<id>` |
+| Planet, a plugin's page | `#planet` |
+
+- The base's addresses are read and written only in `base/app/src/window/app-address.ts`. `use-app-address.ts` beside it follows Back and Forward.
+- To add a screen, add it to `AddressScreen`, `readAddress` and `hashOf`, then show it in `AppWindow.tsx`.
+- The base leaves an address it doesn't know alone and shows the blocks under it, so a plugin's full page can keep its own. See `plugins/planet/planet-address.ts`.
+- Give an address only to something that fills the window. Settings, dialogs and tool windows have none, or Back would take many presses.
+- A project's address works only in the browser that keeps the project. Sharing goes through Planet.

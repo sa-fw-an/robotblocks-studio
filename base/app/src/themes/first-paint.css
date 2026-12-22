@@ -1,0 +1,30 @@
+/* The page and text colours of light.json, dark.json and high-contrast.json, for the splash that shows before any
+   code has loaded. A test keeps them the same. index.html puts the theme chosen on the last visit on the page. */
+:root {
+  --rbs-first-bg: #ecefea;
+  --rbs-first-text: #13201a;
+}
+
+:root[data-theme-choice='dark'] {
+  --rbs-first-bg: #0e0f15;
+  --rbs-first-text: #e8e9f2;
+}
+
+:root[data-theme-choice='high-contrast'] {
+  --rbs-first-bg: #000000;
+  --rbs-first-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme-choice='system'] {
+    --rbs-first-bg: #0e0f15;
+    --rbs-first-text: #e8e9f2;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme-choice='system'] {
+    --rbs-first-bg: #000000;
+    --rbs-first-text: #ffffff;
+  }
+}

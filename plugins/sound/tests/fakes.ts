@@ -18,6 +18,7 @@ export const TONE = { instrument: 'sound.sine', volume: 100 };
 type RecordedEvent =
   | ({ kind: 'start'; voice: number } & VoiceRequest)
   | { kind: 'stop'; voice: number; at: number }
+  | { kind: 'bend'; voice: number; hz: number; at: number }
   | { kind: 'masterVolume'; loudness: number; at: number }
   | { kind: 'silence'; fadeSeconds: number }
   | { kind: 'unlock' }
@@ -85,6 +86,7 @@ export function makeFakeOutput(): FakeOutput {
       nextVoice += 1;
       return nextVoice - 1;
     },
+    bendVoice: (voice, hz, at) => events.push({ kind: 'bend', voice, hz, at }),
     stopVoice: (voice, at) => events.push({ kind: 'stop', voice, at }),
     setMasterVolume: (loudness, at) => events.push({ kind: 'masterVolume', loudness, at }),
     ...fade,

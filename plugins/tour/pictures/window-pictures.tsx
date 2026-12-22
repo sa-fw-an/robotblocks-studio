@@ -35,7 +35,7 @@ const WORKSPACE_MENU: PictureRow[] = [
 const WORKSPACE_BUTTONS: PictureRow[] = [
   { icon: 'select', words: 'select' },
   { icon: 'trash', words: 'trash' },
-  { icon: 'fullScreen', words: 'showAll' },
+  { icon: 'showAll', words: 'showAll' },
   { icon: 'minus', words: 'zoomOut' },
   { icon: 'plus', words: 'zoomIn' },
 ];

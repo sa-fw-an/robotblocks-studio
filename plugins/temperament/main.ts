@@ -23,7 +23,7 @@ export default definePlugin({
       description: 'temperament.toolDescription',
       group: 'tools.pitch',
       color: 'music.tone',
-      icon: 'dial',
+      icon: 'tuningFork',
       view: TemperamentView,
       minWidth: 320,
       minHeight: 420,

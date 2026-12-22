@@ -25,7 +25,6 @@ export type ToolRecord = {
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   hits: Omit<HitBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -59,6 +58,10 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   return {
     listSetup: () => setup,
@@ -66,6 +69,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => ({
       label,
       source: 'tool',
@@ -87,7 +93,6 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     openedFrom: 'tool1',
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -159,7 +164,6 @@ export async function showMatrix(setup: FoundBlock[] = [], key = F_MAJOR_KEY, sa
     written: [],
     played: [],
     hits: [],
-    unsavedWork: [],
     kept: [],
   };
   const kernel = await startTool(setup, record, key);

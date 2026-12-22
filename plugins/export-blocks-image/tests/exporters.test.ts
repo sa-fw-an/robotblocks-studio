@@ -45,6 +45,8 @@ async function findExporter(
     render: () => Promise.reject(new Error('The blocks picture needs no render')),
     blocksPicture: () => PICTURE,
     playerPage: () => Promise.reject(new Error('The blocks picture needs no page')),
+    showProgress: () => undefined,
+    signal: new AbortController().signal,
   };
   return { exporter, ctx };
 }

@@ -9,7 +9,7 @@
     "help": "Pịa ka imepe Pitch slide. Ngọngọ hertz ọ bụla dị n'ime ya na-enye ihe mmịfe site n'otu octave n'okpuru ugboro ya ruo otu octave n'elu."
   },
   "save": "Chekwaa dị ka edinam",
-  "hint": "Dọkpụrụ ihe mmịfe, ma ọ bụ jiri igodo akụ bugharịa otu ọkara ụda (Shift maka otu octave).",
+  "hint": "Dọkpụrụ ihe mmịfe, ma ọ bụ jiri igodo akụ (Shift maka otu octave).",
   "slider": "Ihe mmịfe {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Bulie elu",
@@ -17,11 +17,30 @@
   "reset": "Tọgharịa",
   "actionName": "ihe mmịfe",
   "steps": {
-    "save": "Chekwa ihe mmịfe dị ka edinam"
+    "save": "Chekwa ihe mmịfe dị ka edinam",
+    "makeSlides": "Mee ngọngọ nke mmịfe edekọrọ"
   },
   "toolDescription": "Mịfee ka ịchọta pitch ọ bụla",
   "play": "Gwuo egwu",
   "stop": "Kwụsị",
   "playingStatus": "Na-akpọ ihe mmịfe {number}",
-  "made": "Emeela edinam pitch slide. Wepu na-eweghachi ya."
+  "made": "Emeela edinam pitch slide. Wepu na-eweghachi ya.",
+  "record": "Dekọọ",
+  "stopRecording": "Kwụsị ndekọ",
+  "recording": "Na-edekọ. Dọkpụrụ ihe mmịfe, hapụ ya maka ezumike.",
+  "recorded": "Mmịfe edekọrọ",
+  "playRecording": "Kpọọ ndekọ",
+  "playingRecording": "Na-akpọ mmịfe edekọrọ",
+  "deleteRecording": "Hichapụ",
+  "stepSize": "Nha nzọụkwụ",
+  "stepSizes": {
+    "12": "Ọkara ụda",
+    "24": "Otu ụzọ n'ụzọ anọ ụda",
+    "120": "Cent 10",
+    "1200": "Cent 1"
+  },
+  "slidesMade": "Emeela ngọngọ mmịfe. Wepu na-eweghachi ha.",
+  "slidesUpdated": "Emelitela ngọngọ mmịfe. Wepu na-eweghachi ya.",
+  "updateBlocks": "Melite ngọngọ",
+  "makeBlocks": "Mee ngọngọ"
 }

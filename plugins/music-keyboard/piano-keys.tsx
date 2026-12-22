@@ -1,6 +1,10 @@
-import type { CSSProperties, PointerEvent, ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { MusicKeyService } from '../music/services';
+import { KeyButton } from './key-button';
 import type { PianoKey } from './key-layout';
+import { KeyRow } from './key-row';
+import { pitchKey } from './tool-keys';
+import type { PlayingHands } from './tool-keys';
 
 // Widths in white keys: a black key is a little over two thirds of one, like on a piano. music-keyboard.css uses
 // the same share to keep a black key a full touch target on a phone.
@@ -12,8 +16,7 @@ type KeysProps = {
   heldKeys: readonly number[];
   label: string;
   musicKey: MusicKeyService;
-  pressKey: (semitone: number) => void;
-  releaseKey: (semitone: number) => void;
+  hands: PlayingHands;
 };
 
 type PlacedKey = { key: PianoKey; left: number; width: number };
@@ -48,39 +51,52 @@ function rowStyle(
   return { '--music-keyboard-white-keys': String(widthInWhiteKeys) };
 }
 
+type OnePianoKeyProps = KeysProps & { place: PlacedKey; total: number; isTabStop: boolean };
+
+function OnePianoKey({ place, total, isTabStop, ...props }: OnePianoKeyProps): ReactNode {
+  const { musicKey, hands } = props;
+  const { semitone, isBlack } = place.key;
+  const words = musicKey.pitchWordsInProjectKey(semitone);
+  return (
+    <KeyButton
+      name={words}
+      isBlack={isBlack}
+      isHeld={props.heldKeys.includes(semitone)}
+      isTabStop={isTabStop}
+      style={keyPlace(place, total)}
+      press={() => {
+        hands.pressKey(pitchKey(semitone));
+      }}
+      release={() => {
+        hands.releaseKey(pitchKey(semitone));
+      }}
+      tap={() => {
+        hands.tapKey(pitchKey(semitone));
+      }}
+    >
+      {isBlack ? '' : words.split(' ')[0]}
+    </KeyButton>
+  );
+}
+
 /** The piano keys shown. Pressing plays a key and holds it until it is let go, for recording. */
 export function PianoKeys(props: KeysProps): ReactNode {
-  const { keys, heldKeys, musicKey, pressKey, releaseKey } = props;
+  const { keys, label } = props;
   if (keys.length === 0) return null;
   const { placed, total } = placeKeys(keys);
-  const letGo = (semitone: number) => () => {
-    releaseKey(semitone);
-  };
   return (
-    <div role="group" aria-label={props.label} className="music-keyboard-piano">
-      <div className="music-keyboard-row" style={rowStyle(total)}>
-        {placed.map((place) => (
-          <button
-            key={place.key.semitone}
-            type="button"
-            className="music-keyboard-key"
-            data-black={place.key.isBlack || undefined}
-            aria-label={musicKey.pitchWordsInProjectKey(place.key.semitone)}
-            aria-pressed={heldKeys.includes(place.key.semitone)}
-            style={keyPlace(place, total)}
-            onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
-              event.currentTarget.setPointerCapture(event.pointerId);
-              pressKey(place.key.semitone);
-            }}
-            onPointerUp={letGo(place.key.semitone)}
-            onPointerCancel={letGo(place.key.semitone)}
-          >
-            {place.key.isBlack
-              ? ''
-              : musicKey.pitchWordsInProjectKey(place.key.semitone).split(' ')[0]}
-          </button>
-        ))}
-      </div>
-    </div>
+    <KeyRow label={label} className="music-keyboard-piano" keyCount={keys.length}>
+      {(tabStop) => (
+        <div className="music-keyboard-row" style={rowStyle(total)}>
+          {placed.map((place, index) => (
+            <OnePianoKey
+              key={place.key.semitone}
+              {...{ ...props, place, total }}
+              isTabStop={index === tabStop}
+            />
+          ))}
+        </div>
+      )}
+    </KeyRow>
   );
 }

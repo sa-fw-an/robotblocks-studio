@@ -3,7 +3,8 @@
   "description": "A chart of which blocks your project uses, and numbers about what it plays and draws.",
   "statistics": {
     "label": "statistics",
-    "help": "Click to open the Statistics tool: a chart of the blocks your project uses, and numbers about the notes, drums and turtle moves it plays."
+    "help": "Click to open the Statistics tool: a chart of the blocks your project uses, and numbers about the notes, drums and turtle moves it plays.",
+    "searchWords": "count, chart, report"
   },
   "refresh": "Refresh",
   "counted": "Statistics updated.",
@@ -12,6 +13,7 @@
   "plugin": "Plugin",
   "blocks": "Blocks",
   "noBlocks": "No blocks yet. Add some blocks to see them counted here.",
+  "ornaments": "Ornament blocks:",
   "played": "What it played",
   "counting": "Playing the project silently to count…",
   "notes": "Notes played:",
@@ -20,6 +22,8 @@
   "highest": "Highest note:",
   "noteNames": "Note names used:",
   "listSeparator": ", ",
+  "rests": "Rests:",
+  "duplets": "Notes in duplets:",
   "triplets": "Notes in triplets:",
   "quintuplets": "Notes in quintuplets:",
   "drumHits": "Drum hits:",

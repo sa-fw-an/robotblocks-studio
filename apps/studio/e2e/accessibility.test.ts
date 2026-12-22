@@ -52,7 +52,7 @@ const SCREENS: Screen[] = [
     },
   },
   {
-    name: 'Settings › Plugins with a question',
+    name: 'Settings › Blocks and tools with a question',
     open: async (page) => {
       await openPluginsPage(page);
       await page.getByRole('switch', { name: 'Sound' }).click();

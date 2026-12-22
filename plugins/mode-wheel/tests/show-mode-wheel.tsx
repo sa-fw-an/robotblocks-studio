@@ -24,7 +24,7 @@ export type ModeWheelRecord = {
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   saved: PlainValue[];
-  unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -57,6 +57,10 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
   return {
     listSetup: () => setup,
@@ -64,6 +68,9 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => ({
       label,
       source: 'tool',
@@ -79,13 +86,17 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
   };
 }
 
-function fakeWindow(saved: PlainValue | undefined, record: ModeWheelRecord): ToolWindow {
+function fakeWindow(
+  { saved, kept }: { saved?: PlainValue; kept?: PlainValue },
+  record: ModeWheelRecord,
+): ToolWindow {
   return {
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
     saved,
     save: (value) => record.saved.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    savedWork: kept,
+    saveWork: (value) => record.kept.push(value),
   };
 }
 
@@ -121,16 +132,20 @@ function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
 }
 
 /** Shows the Mode wheel with only its needs as stand-ins, opened from a tool block holding `setup`. */
-export async function showModeWheel(setup: FoundBlock[] = [], saved?: PlainValue) {
+export async function showModeWheel(
+  setup: FoundBlock[] = [],
+  saved?: PlainValue,
+  kept?: PlainValue,
+) {
   const record: ModeWheelRecord = {
     applied: [],
     written: [],
     played: [],
     saved: [],
-    unsavedWork: [],
+    kept: [],
   };
   const kernel = await startModeWheel(setup, record);
   const api = kernel.apiFor('mode-wheel');
-  render(<ModeWheelView api={api} toolWindow={fakeWindow(saved, record)} />);
+  render(<ModeWheelView api={api} toolWindow={fakeWindow({ saved, kept }, record)} />);
   return record;
 }

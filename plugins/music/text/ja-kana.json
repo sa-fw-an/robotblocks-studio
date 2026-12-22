@@ -55,7 +55,8 @@
     "seventh": "7どの おと",
     "down-third": "おんかいで3ど した",
     "down-sixth": "おんかいで6ど した",
-    "define-mode": "おんかいを ていぎ する"
+    "define-mode": "おんかいを ていぎ する",
+    "define-chord": "わおんを ていぎ する"
   },
   "errors": {
     "notNoteValue": "おんぷの あたいは 1/4 のような かず で ないと いけません。でも '{value}' でした。",
@@ -66,6 +67,7 @@
     "noAction": "'{name}' という アクションは ありません。",
     "notTemperament": "'{value}' は この ブロックで つかえる おんりつ では ありません。オリジナルの おんりつ には、「オリジナル おんりつ」の せっていに 1/1 9/8 5/4 のような ひが ひつようです。",
     "notChoice": "'{value}' は この ブロックの せんたくし では ありません。",
+    "noChord": "'{name}' という わおんは ありません。さきに「わおんを ていぎ する」で つくって ください。",
     "needsStage": "この ブロックには ステージ プラグインが ひつようです。せってい で オンに して ください。"
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "ステップ"
     },
     "help": "さいごの おとの たかさ から、おんかいで その かず だけ すすんだ おとの たかさを くわえます。sol の 1つ あと は la です。"
+  },
+  "relative-pitch": {
+    "label": "ちかい おとの たかさ",
+    "slots": {
+      "name": "なまえ",
+      "octave": "オクターヴの たかさ"
+    },
+    "help": "さいごの おんぷに いちばん ちかい オクターヴの おと です。sol 4 の あとの ド は、ド 5 に なります。「つぎ」は 1オクターヴ うえ、「まえ」は 1オクターヴ した です。",
+    "options": {
+      "do": "ド",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "いま",
+      "next": "つぎ",
+      "previous": "まえ"
+    }
   },
   "sharp": {
     "label": "シャープ ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "ドミナント セブンス",
       "minor-major-seventh": "マイナー メジャー セブンス",
       "diminished-seventh": "げんしちのわおん（ディミニッシュ・セブンス）",
-      "half-diminished-seventh": "ハーフ ディミニッシュ"
+      "half-diminished-seventh": "ハーフ ディミニッシュ",
+      "custom": "オリジナル"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "ドミナント セブンス",
       "minor-major-seventh": "マイナー メジャー セブンス",
       "diminished-seventh": "げんしちのわおん（ディミニッシュ・セブンス）",
-      "half-diminished-seventh": "ハーフ ディミニッシュ"
+      "half-diminished-seventh": "ハーフ ディミニッシュ",
+      "custom": "オリジナル"
     }
+  },
+  "define-chord": {
+    "label": "わおんを ていぎ する",
+    "slots": {
+      "name": "なまえ"
+    },
+    "help": "なかの「わおんの おと」から、なまえを つけて わおんを つくります。その なまえを「わおん」や「アルペジオ」で つかいます。"
+  },
+  "chord-note": {
+    "label": "わおんの おと",
+    "slots": {
+      "steps": "おんかいの ステップ",
+      "semitones": "はんおん"
+    },
+    "help": "「わおんを ていぎ する」の なかで つかいます：わおんの おとの ひとつ です。ねもとの おとから、おんかいの ステップと はんおんの かずだけ うえの おと です。0 より ちいさいと したに なります。"
   },
   "doubly": {
     "label": "じゅう",

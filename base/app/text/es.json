@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloques",
+    "blocksHidden": "Bloques ocultos",
+    "blocksShown": "Bloques visibles",
     "emptyWorkspace": "Bloques, vacío",
     "stack": "Pila {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,28 @@
       "savedWhen": "Guardado {when}",
       "savedJustNow": "Guardado hace un momento",
       "newProject": "Proyecto nuevo",
-      "newProjectAbout": "Empieza con un área de trabajo vacía",
+      "newProjectAbout": "Empieza con unos bloques para tocar",
       "examples": "Ejemplos",
       "examplesAbout": "Abre un proyecto listo para tocar",
       "myProjects": "Mis proyectos",
-      "noProjects": "Los proyectos que hagas se guardan aquí, en este navegador."
+      "noProjects": "Los proyectos que hagas se guardan aquí, en este navegador.",
+      "findProject": "Buscar un proyecto",
+      "noProjectsMatch": "Ningún proyecto coincide",
+      "projectMore": "Más para {title}",
+      "renameProject": "Cambiar nombre…",
+      "duplicateProject": "Duplicar",
+      "downloadProject": "Descargar",
+      "deleteProject": "Eliminar…",
+      "copyOf": "{title} copia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Ese proyecto no está en este navegador. Los proyectos se quedan en el navegador donde se crearon.",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
+    "errorDetails": {
+      "copy": "Copiar detalles del error",
+      "copied": "Detalles del error copiados. No llevan nada de tu proyecto.",
+      "notCopied": "No se pudieron copiar los detalles del error. El navegador lo impidió."
+    },
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",
@@ -122,10 +138,11 @@
       "blocks": "Bloques",
       "tools": "Herramientas",
       "add": "Añadir",
-      "addTitle": "Añadir plugins",
+      "moreBlocks": "Más bloques",
+      "moreTools": "Más herramientas",
       "showPanel": "Mostrar el panel lateral",
       "hidePanel": "Ocultar el panel lateral",
-      "nothingToAdd": "Todos los plugins ya están en tu conjunto"
+      "nothingToAdd": "Todo lo de aquí ya está en tu conjunto"
     },
     "phone": {
       "bar": "Vistas",
@@ -160,7 +177,9 @@
     "normal": "Normal",
     "slow": "Lento",
     "speedNow": "{slow} (ahora {speed})",
-    "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
+    "emptyHint": "Arrastra un bloque aquí o abre {examples}.",
+    "noStartHint": "Reproducir necesita un bloque de inicio.",
+    "addStart": "Agregar un bloque de inicio",
     "runStatus": {
       "running": "Funcionando",
       "paused": "En pausa",
@@ -171,7 +190,6 @@
       "saving": "Guardando…",
       "failed": "No guardado"
     },
-    "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ajustes",
@@ -182,9 +200,20 @@
     },
     "help": {
       "open": "Ayuda",
+      "guide": "Guía",
       "blockHelp": "Ayuda de bloques",
       "shortcuts": "Atajos de teclado",
       "about": "Acerca de"
+    },
+    "guide": {
+      "title": "Guía",
+      "close": "Cerrar la guía",
+      "search": "Buscar en la guía",
+      "noMatches": "Ninguna página coincide con tu búsqueda.",
+      "allPages": "Todas las páginas",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "blocksHidden": "Algunos de estos bloques no están ahora en tus paletas. Para tenerlos, elige otra cosa en {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Ayuda de bloques",
@@ -212,11 +241,11 @@
       "sections": {
         "general": "General",
         "look": "Aspecto y tamaño",
-        "plugins": "Complementos"
+        "online": "En línea",
+        "plugins": "Bloques y herramientas"
       },
       "reset": "Volver a lo original",
       "scope": {
-        "user": "Todos los proyectos",
         "project": "Este proyecto"
       },
       "range": "De {min} a {max}.",
@@ -289,14 +318,14 @@
       "label": "Proyecto",
       "button": "{title}, menú del proyecto",
       "close": "Cerrar el menú del proyecto",
-      "save": "Guardar",
-      "saveHelp": "Guárdalo como archivo en este dispositivo.",
-      "saveCopy": "Guardar una copia",
-      "saveCopyHelp": "Un archivo nuevo con los mismos bloques.",
+      "save": "Descargar un archivo",
+      "saveHelp": "Tu proyecto se guarda solo. El archivo es para guardarlo tú o compartirlo.",
+      "saveCopy": "Descargar una copia",
+      "saveCopyHelp": "Otro archivo, con el nombre que elijas.",
       "open": "Abrir…",
       "openHelp": "Un proyecto de Mis proyectos o un archivo.",
       "newProject": "Nuevo",
-      "newProjectHelp": "Empieza con un espacio de trabajo vacío.",
+      "newProjectHelp": "Empieza con unos bloques para tocar.",
       "examples": "Ejemplos…",
       "examplesHelp": "Proyectos listos para tocar y cambiar.",
       "export": "Exportar…",
@@ -310,7 +339,16 @@
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
       "search": "Buscar un ejemplo",
-      "noMatches": "Ningún ejemplo coincide con tu búsqueda."
+      "noMatches": "Ningún ejemplo coincide con tu búsqueda.",
+      "show": "Mostrar",
+      "groups": {
+        "all": "Todos",
+        "starters": "Para empezar",
+        "songs": "Canciones",
+        "sounds": "Ritmo y escalas",
+        "drawing": "Dibujo",
+        "games": "Juegos"
+      }
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",
@@ -350,7 +388,9 @@
     "export": {
       "working": "Creando {name}…",
       "done": "{name} está listo.",
-      "failed": "No se pudo crear {name}."
+      "failed": "No se pudo crear {name}.",
+      "cancel": "Cancelar",
+      "cancelled": "Se canceló {name}."
     },
     "toolsList": {
       "search": "Buscar una herramienta",
@@ -413,7 +453,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Guardar en un archivo"
+          "action": "Descargar un archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -426,6 +466,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Ocultar o mostrar el panel lateral"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Ocultar o mostrar los bloques"
         },
         "help": {
           "keys": "?",
@@ -519,6 +563,10 @@
           "keys": "Mayús+Espacio",
           "action": "El escenario llena la pantalla, o vuelve a su ventana"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "En la ventana de una herramienta: reproducir o parar la herramienta"
+        },
         "pageUpDown": {
           "keys": "RePág, AvPág",
           "action": "Mover la vista arriba o abajo"
@@ -562,7 +610,17 @@
     "untitled": "Sin nombre",
     "projectName": "Nombre del proyecto",
     "noProjects": "Todavía no hay proyectos. Crea uno nuevo para empezar.",
-    "deleteQuestion": "¿Borrar este proyecto? No se puede deshacer.",
+    "deleteQuestion": "¿Borrar este proyecto? Durante {days} días puedes recuperarlo en Borrados hace poco, dentro de Mis proyectos.",
+    "recentlyDeleted": {
+      "title": "Borrados hace poco",
+      "help": "Un proyecto borrado espera aquí {days} días, con todo lo que tiene. Después se borra para siempre.",
+      "none": "No hay nada esperando aquí.",
+      "restore": "Recuperar",
+      "deleteForever": "Borrar para siempre",
+      "deleteForeverQuestion": "¿Borrar este proyecto para siempre? No se puede deshacer.",
+      "moved": "{title} está ahora en Borrados hace poco.",
+      "restored": "{title} ha vuelto a Mis proyectos."
+    },
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
@@ -641,6 +699,8 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "select": "Seleccionar bloques",
+    "hideBlocks": "Ocultar bloques",
+    "showBlocks": "Mostrar bloques",
     "blockMenu": "Menú del bloque",
     "workspaceMenu": "Menú del área de trabajo",
     "help": "Ayuda",

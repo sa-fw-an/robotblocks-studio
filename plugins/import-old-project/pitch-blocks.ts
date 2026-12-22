@@ -8,7 +8,9 @@ import { asText, isLiteral, readLiteral, toPitchName } from './old-values';
 
 // A pitch typed with no octave is in octave 4, in the old app and in our pitch slot.
 const DEFAULT_OCTAVE = 4;
-const PITCH_NAME_BLOCKS = new Set(['solfege', 'notename', 'text']);
+const PITCH_NAME_BLOCKS = new Set(['solfege', 'notename', 'eastindiansolfege', 'text']);
+// The old words for an octave counted from the last note.
+const OCTAVE_WORDS = ['current', 'next', 'previous'];
 const SCALE_DEGREE = /^(\d+)\s*([♯♭#b]?)$/;
 // The holder that plays a scale degree with each accidental the old plus can join to it; natural needs none.
 const ACCIDENTAL_HOLDERS: Record<string, string | undefined> = {
@@ -91,9 +93,19 @@ function addScaleDegree(
   addBlock(conversion, id, { name: holder, inside: { do: `${id}d` } });
 }
 
-// The old scale degree name, like `3♭`, plays our scale degree inside a flat or sharp.
+// The old octave can be a word, like next, which places the pitch by the last note.
+function octaveWordOf(conversion: Conversion, octaveDock: number | null): string | undefined {
+  const octave = findBlock(conversion, octaveDock);
+  const word = octave?.name === 'text' ? asText(octave.value).trim().toLowerCase() : '';
+  return OCTAVE_WORDS.includes(word) ? word : undefined;
+}
+
+// The old scale degree name, like `3♭`, plays our scale degree inside a flat or sharp. Ours needs its octave as a number.
 function convertScaleDegree(conversion: Conversion, block: OldBlock, degreeText: string): Made {
   const [, octaveDock = null, nextDock = null] = docksOf(block);
+  if (octaveWordOf(conversion, octaveDock) !== undefined) {
+    return placeholder(conversion, block, true);
+  }
   const [, degree = '1', sign = ''] = SCALE_DEGREE.exec(degreeText) ?? [];
   const octave = slotValue(conversion, octaveDock, '') ?? DEFAULT_OCTAVE;
   const slots = { degree: Number(degree), octave };
@@ -127,6 +139,21 @@ function joinedDegreeOf(
   return parts.some((part) => part?.name === 'accidentalname') ? nameBlock : undefined;
 }
 
+// The pitch block's name and octave: our pitch, or our relative pitch when the octave is a word.
+function convertNamedPitch(conversion: Conversion, block: OldBlock): Made {
+  const [nameDock = null, octaveDock = null, nextDock = null] = docksOf(block);
+  const octave = octaveWordOf(conversion, octaveDock);
+  const name = octave === undefined ? undefined : pitchNameValue(conversion, nameDock);
+  if (octave !== undefined && name !== undefined) {
+    addBlock(conversion, ourId(block), { name: 'music.relative-pitch', slots: { name, octave } });
+    return { id: ourId(block), nextDock };
+  }
+  const pitch = readPitchPair(conversion, nameDock, octaveDock);
+  if (pitch === undefined) return placeholder(conversion, block, true);
+  addBlock(conversion, ourId(block), { name: 'music.pitch', slots: { pitch } });
+  return { id: ourId(block), nextDock };
+}
+
 // The old app plays a pitch named "rest" as a rest.
 function isRest(nameBlock: OldBlock | undefined): boolean {
   return nameBlock?.name === 'text' && asText(nameBlock.value).toLowerCase() === 'rest';
@@ -134,7 +161,7 @@ function isRest(nameBlock: OldBlock | undefined): boolean {
 
 /** The old pitch block: a name and an octave, or a scale degree and an octave. */
 export function convertPitch(conversion: Conversion, block: OldBlock): Made {
-  const [nameDock = null, octaveDock = null, nextDock = null] = docksOf(block);
+  const [nameDock = null, , nextDock = null] = docksOf(block);
   const nameBlock = findBlock(conversion, nameDock);
   if (nameBlock?.name === 'scaledegree2') {
     return convertScaleDegree(conversion, block, asText(nameBlock.value));
@@ -145,10 +172,7 @@ export function convertPitch(conversion: Conversion, block: OldBlock): Made {
     addBlock(conversion, ourId(block), { name: 'music.rest' });
     return { id: ourId(block), nextDock };
   }
-  const pitch = readPitchPair(conversion, nameDock, octaveDock);
-  if (pitch === undefined) return placeholder(conversion, block, true);
-  addBlock(conversion, ourId(block), { name: 'music.pitch', slots: { pitch } });
-  return { id: ourId(block), nextDock };
+  return convertNamedPitch(conversion, block);
 }
 
 /** The old random between two solfège names, like our random-solfege. Undefined for any other random. */

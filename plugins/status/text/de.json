@@ -38,6 +38,34 @@
     "hiddenFifths": "verdeckte Quinten",
     "hiddenOctaves": "verdeckte Oktaven"
   },
+  "intervals": {
+    "caption": "Intervalle ab dem tiefsten Ton",
+    "notes": "Töne",
+    "interval": "Intervall",
+    "semitones": "Halbtöne",
+    "withOctaves": "{interval}, Oktaven dazu: {octaves}",
+    "names": {
+      "unison": "Prime",
+      "minor2": "kleine Sekunde",
+      "major2": "große Sekunde",
+      "augmented2": "übermäßige Sekunde",
+      "minor3": "kleine Terz",
+      "major3": "große Terz",
+      "diminished4": "verminderte Quarte",
+      "perfect4": "reine Quarte",
+      "augmented4": "übermäßige Quarte",
+      "tritone": "Tritonus",
+      "diminished5": "verminderte Quinte",
+      "perfect5": "reine Quinte",
+      "augmented5": "übermäßige Quinte",
+      "minor6": "kleine Sexte",
+      "major6": "große Sexte",
+      "diminished7": "verminderte Septime",
+      "minor7": "kleine Septime",
+      "major7": "große Septime",
+      "octave": "Oktave"
+    }
+  },
   "toolLine": "Sieh zu, wie sich Werte beim Laufen ändern",
   "play": "Spielen",
   "statusLine": {

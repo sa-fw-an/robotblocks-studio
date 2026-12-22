@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page, Route } from '@playwright/test';
 import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 import { setServerAddress, turnOnPlugins } from './settings-page';
 
 /** The server address the tests set. Nothing listens there: every call is answered by `fakePlanet`. */
@@ -86,9 +87,9 @@ export async function openWithPlanet(page: Page): Promise<void> {
   await setServerAddress(page, FAKE_SERVER);
 }
 
-/** Opens the Planet menu from the globe. */
+/** Opens the Planet menu from Planet… in the project menu. */
 export async function openPlanetMenu(page: Page): Promise<Locator> {
-  await page.getByRole('button', { name: 'Planet', exact: true }).click();
+  await chooseFromProjectMenu(page, 'Planet…');
   return page.getByRole('menu', { name: 'Planet' });
 }
 
@@ -100,6 +101,19 @@ export async function planetPage(page: Page): Promise<Locator> {
   const planet = page.getByRole('dialog', { name: 'Planet', exact: true });
   await expect(planet).toBeVisible();
   return planet;
+}
+
+/** Opens Planet's page from the Planet menu. */
+export async function explorePlanet(page: Page): Promise<Locator> {
+  const menu = await openPlanetMenu(page);
+  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
+  return planetPage(page);
+}
+
+/** Opens Rain song from the Planet page. */
+export async function openRainSong(page: Page, planet: Locator): Promise<void> {
+  await planet.getByRole('button', { name: /Rain song/ }).click();
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
 }
 
 /** Tracks the open project from the Planet menu, with this name. */

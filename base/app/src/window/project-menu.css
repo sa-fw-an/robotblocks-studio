@@ -48,6 +48,12 @@
   border-block-end: 1px solid var(--ui-border);
 }
 
+/* The close button's tip would hang past the menu's edge and make it scroll sideways, so it hangs toward the inside. */
+.rbs-project-menu-head .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: var(--rbs-tip-end-origin);
+}
+
 .rbs-project-menu-name-field {
   display: grid;
   flex: 1;
@@ -108,6 +114,15 @@
   color: var(--ui-muted);
 }
 
+/* An item that is off greys its icon and name; its line, which says why, stays easy to read. */
+.rbs-project-menu-item[aria-disabled='true'] {
+  cursor: default;
+}
+
+.rbs-project-menu-item[aria-disabled='true'] :is(.rbs-icon, .rbs-project-menu-name) {
+  opacity: 0.4;
+}
+
 .rbs-project-menu-words {
   display: grid;
   flex: 1;
@@ -149,7 +164,7 @@
 }
 
 @media (hover: hover) {
-  .rbs-project-menu-item:hover,
+  .rbs-project-menu-item:not([aria-disabled='true']):hover,
   .rbs-project-menu-exports button:hover {
     background: var(--rbs-surface-hover);
   }

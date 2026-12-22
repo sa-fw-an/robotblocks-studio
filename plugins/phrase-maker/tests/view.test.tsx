@@ -10,8 +10,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test('Save as action applies one edit step holding the whole phrase, then the window has no unsaved work', async () => {
-  const { record, unsavedWork } = await showPhraseMaker();
+test('Save as action applies one edit step holding the whole phrase', async () => {
+  const { record } = await showPhraseMaker();
 
   fireEvent.click(cell('sol 4', 1));
   fireEvent.click(cell('mi 4', 2));
@@ -24,7 +24,6 @@ test('Save as action applies one edit step holding the whole phrase, then the wi
   expect(blocks?.filter((name) => name === 'music.note')).toHaveLength(7);
   expect(blocks?.filter((name) => name === 'music.pitch')).toHaveLength(2);
   expect(blocks?.filter((name) => name === 'music.rest')).toHaveLength(5);
-  expect(unsavedWork).toEqual([true, true, false]);
 });
 
 test('after Save as action the status line says what it made, until the grid changes', async () => {
@@ -159,4 +158,13 @@ test('Export saves the grid as a web page, and keeps its address until the downl
     vi.runAllTimers();
   });
   expect(revoke).toHaveBeenCalledWith('blob:test');
+});
+
+test("a note's value button is as wide as its cells, so the footer's columns line up with the grid's", async () => {
+  await showPhraseMaker();
+
+  const cellWidth = cell('sol 4', 1).style.width;
+
+  expect(cellWidth).not.toBe('');
+  expect(screen.getByRole('button', { name: /^Note 1,/ }).style.width).toBe(cellWidth);
 });

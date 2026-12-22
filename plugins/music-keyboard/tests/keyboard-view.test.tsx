@@ -19,7 +19,6 @@ test('pressing a key sounds it until it is let go, and letting go records it wit
   expect(record.held).toHaveLength(1);
   expect(record.released).toEqual(['music-keyboard/pitch 48']);
   expect(recordedNotes()).toEqual(['do 4 · 1/4']);
-  expect(record.unsavedWork).toEqual([true]);
 });
 
 test('Play plays each recorded note for its length, as the written blocks will', async () => {

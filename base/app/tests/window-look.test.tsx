@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { loadBaseWords } from '../src/window/languages';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
 import { showWindow } from './window-setup';
-import { addStart, SEA_WORDS } from './sea-pieces';
+import { SEA_WORDS } from './sea-pieces';
 import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
@@ -106,15 +106,13 @@ test('"A pseudo-language with reversed word order lays out correctly"', async ()
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
   const pseudo = makePseudoLanguage('en-x-reversed', english);
 
-  const { project } = await showWindow({ findText: makeFindText(pseudo, english) });
-  project.apply(addStart('b1'));
-  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  await showWindow({ findText: makeFindText(pseudo, english) });
 
   expect(screen.getByRole('navigation', { name: 'Views' })).toBeTruthy();
   expect(screen.getByRole('link', { name: 'blocks to Skip' })).toBeTruthy();
   expect(screen.getByText('project Untitled')).toBeTruthy();
-  // The seed's mark moved to the front, and the number went with it.
-  expect(await screen.findByText(/^\d+ Seed$/)).toBeTruthy();
+  // The mark for the project's name moved to the end, and the name went with it.
+  expect(screen.getByRole('button', { name: 'menu project project Untitled,' })).toBeTruthy();
 });
 
 test('"A right-to-left language lays out correctly": Arabic puts the page right to left, in Arabic words', async () => {
@@ -138,4 +136,13 @@ test('"A right-to-left pseudo-language lays out correctly": English words, with 
 
   expect(document.documentElement.dir).toBe('rtl');
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+});
+
+test('the chosen theme is kept for the splash of the next visit', async () => {
+  const { userSettings } = await showWindow();
+  expect(localStorage.getItem('robotblocks-theme-choice')).toBe('light');
+
+  await act(() => userSettings.change('app.theme', 'dark'));
+
+  expect(localStorage.getItem('robotblocks-theme-choice')).toBe('dark');
 });

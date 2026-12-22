@@ -64,7 +64,7 @@
 }
 
 .rbs-picker-backdrop:has(+ .is-sheet) {
-  background: color-mix(in srgb, var(--ui-text) 25%, transparent);
+  background: var(--rbs-dim);
 }
 
 /* Touch targets are at least 44 px on screen. */

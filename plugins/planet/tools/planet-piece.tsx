@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PieceProps } from '@rbs/plugin-api';
-import { GlobeMenu } from './globe-menu';
+import { PlanetMenu } from './planet-menu';
 import { PlanetDialog } from './planet-dialogs';
 import type { Dialog } from './planet-dialogs';
 import { PlanetPage } from './planet-page';
@@ -10,7 +10,7 @@ import './planet-page.css';
 import './planet-cards.css';
 import './planet-sheets.css';
 
-/** The globe piece's view: its menu, the Planet page and their dialogs, while each shows. The base draws the globe button. */
+/** Planet's view: its menu, the Planet page and their dialogs, while each shows. Planet… in the project menu opens it. */
 export function PlanetPiece({ api }: PieceProps): ReactNode {
   const planet = usePlanet(api);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -22,7 +22,7 @@ export function PlanetPiece({ api }: PieceProps): ReactNode {
   }, [isPageOpen]);
   return (
     <>
-      {shown === 'menu' && <GlobeMenu planet={planet} ask={setDialog} />}
+      {shown === 'menu' && <PlanetMenu planet={planet} ask={setDialog} />}
       {isPageOpen && <PlanetPage planet={planet} screen={shown} ask={setDialog} />}
       {dialog !== null && <PlanetDialog planet={planet} dialog={dialog} ask={setDialog} />}
     </>

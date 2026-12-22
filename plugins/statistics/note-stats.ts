@@ -1,5 +1,7 @@
 import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import { countDuplets } from './duplets';
+import type { Meter } from './duplets';
 
 /** A pitch that sounded: its name as music wrote it, like `sol 4`, and how high it sounded in hertz. */
 type HeardPitch = { text: string; hz: number };
@@ -11,6 +13,9 @@ export type NoteStats = {
   highest: HeardPitch | undefined;
   // Each name once, like `sol` or `B♭`, in the order first played.
   noteNames: string[];
+  // Notes with nothing that sounds, like one holding a `rest`.
+  restCount: number;
+  dupletCount: number;
   tripletCount: number;
   quintupletCount: number;
   drumHits: number;
@@ -42,8 +47,17 @@ function oddPartOf(noteValue: PlainValue | undefined): number {
 }
 
 function emptyNoteStats(): NoteStats {
-  const counts = { noteCount: 0, tripletCount: 0, quintupletCount: 0, drumHits: 0 };
-  return { ...counts, lowest: undefined, highest: undefined, noteNames: [] };
+  return {
+    noteCount: 0,
+    lowest: undefined,
+    highest: undefined,
+    noteNames: [],
+    restCount: 0,
+    dupletCount: 0,
+    tripletCount: 0,
+    quintupletCount: 0,
+    drumHits: 0,
+  };
 }
 
 function addPitch(stats: NoteStats, pitch: HeardPitch): void {
@@ -56,8 +70,10 @@ function addPitch(stats: NoteStats, pitch: HeardPitch): void {
 function addNote(stats: NoteStats, data: PlainObject): void {
   const pitches = heardPitches(data);
   const drumHits = isList(data.drums) ? data.drums.length : 0;
-  // A note with no pitch and no drum, like a rest inside a tuplet, sounded nothing.
-  if (pitches.length === 0 && drumHits === 0) return;
+  if (pitches.length === 0 && drumHits === 0) {
+    stats.restCount += 1;
+    return;
+  }
   if (pitches.length > 0) stats.noteCount += 1;
   stats.drumHits += drumHits;
   for (const pitch of pitches) addPitch(stats, pitch);
@@ -66,9 +82,9 @@ function addNote(stats: NoteStats, data: PlainObject): void {
   if (oddPart === QUINTUPLET_PART) stats.quintupletCount += 1;
 }
 
-/** Adds up every `music.notePlayed` message of a run: notes, lowest and highest pitch, names, tuplets and drum hits. */
-export function readNoteStats(messages: readonly SentMessage[]): NoteStats {
-  const stats = emptyNoteStats();
+/** Adds up every `music.notePlayed` message of a run: notes, lowest and highest pitch, names, rests, tuplets and drum hits. */
+export function readNoteStats(messages: readonly SentMessage[], startingMeter: Meter): NoteStats {
+  const stats = { ...emptyNoteStats(), dupletCount: countDuplets(messages, startingMeter) };
   for (const message of messages) {
     if (message.name === 'music.notePlayed' && isPlainObject(message.data)) {
       addNote(stats, message.data);

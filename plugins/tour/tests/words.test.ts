@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { SLIDES } from '../slides';
+import { WELCOME_SLIDES } from '../welcome-slides';
 import english from '../text/en.json' with { type: 'json' };
 
 type Words = { [key: string]: string | Words };
@@ -34,8 +35,8 @@ test("no language but British English keeps a slide's English sentences", () => 
   const englishWords = new Map(listWords(english));
   for (const file of languageFiles.filter((name) => name !== 'en-GB.json')) {
     const words = new Map(listWords(readLanguage(file)));
-    for (const slide of SLIDES) {
-      const text = `slides.${slide.name}.text`;
+    const slideTexts = SLIDES.map(({ name }) => `slides.${name}.text`);
+    for (const text of [...slideTexts, ...WELCOME_SLIDES.map((slide) => slide.text)]) {
       expect(words.get(text), `${file} ${text}`).not.toBe(englishWords.get(text));
     }
   }

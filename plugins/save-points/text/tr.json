@@ -28,5 +28,7 @@
   "restoreStep": "Kayıt noktasını geri yükle",
   "restoreFailed": "Bu kayıt noktası geri yüklenemiyor. Projen olduğu gibi duruyor.",
   "storageFailed": "Kayıt noktaları bu tarayıcıya yazılamadı. Depolama alanı dolu olabilir.",
-  "toolLine": "Projenin sürümlerini sakla ve geri getir"
+  "toolLine": "Projenin sürümlerini sakla ve geri getir",
+  "beforeOpening": "{title} açılmadan önce",
+  "beforeOpeningUntitled": "Başka bir proje açılmadan önce"
 }

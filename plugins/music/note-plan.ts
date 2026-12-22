@@ -2,6 +2,7 @@ import { addFractions, makeFraction, multiplyFractions, subtractFractions } from
 import type { Fraction } from '@rbs/plugin-api';
 import { barAt, beatOfBar } from './bar-place';
 import { findHelperStarts } from './beat-hooks';
+import { followTempoEdits } from './follow-tempo';
 import { notationOf } from './note-notation';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
@@ -34,6 +35,7 @@ type NoteSounds = Pick<
   | 'pan'
   | 'vibrato'
   | 'effects'
+  | 'partials'
   | 'glide'
 >;
 
@@ -116,6 +118,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     pan: thread.pan,
     vibrato: vibratoOf(thread, bpm),
     effects: thread.effects,
+    partials: thread.partials ?? [],
     glide: glideOf(thread, bpm, pitches),
   };
   stepCrescendo(thread);
@@ -132,6 +135,7 @@ function nextStartTime(player: Player, thread: MusicThreadMemory): number {
 
 function placeNote(player: Player, thread: MusicThreadMemory, noteValue: Fraction) {
   const startTime = nextStartTime(player, thread);
+  followTempoEdits(player.ctx, thread, startTime);
   const bpm = tempoAt(player.ctx, player.settings, thread, startTime);
   const stretch = stretchAt(thread, startTime, bpm);
   const before = thread.wholeNotesPlayed;
@@ -163,6 +167,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
     notation: notationOf(thread),
+    moves: [],
   };
 }
 
@@ -174,6 +179,7 @@ export function planSecondsNote(
 ): PlannedNote {
   const thread = player.ctx.memory(musicMemory);
   const start = nextStartTime(player, thread);
+  followTempoEdits(player.ctx, thread, start);
   const bpm = tempoAt(player.ctx, player.settings, thread, start);
   const place = thread.wholeNotesPlayed;
   const stretch = { seconds: start, wholeNotes: place, bpm };
@@ -198,5 +204,6 @@ export function planSecondsNote(
       meter,
     }),
     notation: notationOf(thread),
+    moves: [],
   };
 }

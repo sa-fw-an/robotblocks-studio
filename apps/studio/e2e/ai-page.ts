@@ -40,6 +40,8 @@ export async function startFakeProvider(answers: FakeAnswers): Promise<Server> {
     request.on('data', (chunk: Buffer) => (body += chunk.toString()));
     request.on('end', () => {
       // The whole call is searched, so the tool's rules are found wherever the style puts them.
+      // Left with no answer, so a test can press Stop.
+      if (body.includes('Take your time')) return;
       const content = answerFor(body, answers);
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content } }] }));
@@ -85,7 +87,7 @@ export async function openAsk(page: Page, mode = 'Helper', address = AI_SERVER):
   await pickPreset(page, 'Studio');
   await turnOnPlugins(page, ['Ask']);
   await setServerAddress(page, address);
-  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.getByRole('button', { name: 'Ask AI' }).click();
   const ask = page.getByRole('dialog', { name: 'Ask' });
   await expect(ask).toBeVisible();
   // The mode list closes when its button moves, so it opens once Ask has slid into place.

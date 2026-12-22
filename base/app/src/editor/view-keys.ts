@@ -52,7 +52,8 @@ function pressPageKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return true;
 }
 
-function focusSearch(editor: BlockEditor): void {
+/** Goes to the palette bar's search box. */
+export function focusSearch(editor: BlockEditor): void {
   editor.elements.palette?.querySelector<HTMLElement>('input[type="search"]')?.focus();
 }
 
