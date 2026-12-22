@@ -107,3 +107,17 @@ test('with no project at all, My projects says where projects will be', async ()
   expect(await screen.findByRole('heading', { name: 'My projects' })).toBeTruthy();
   expect(screen.getByText('Projects you make are kept here, in this browser.')).toBeTruthy();
 });
+
+test('a deleted project can be restored on Home', async () => {
+  const { window, harbourId } = await showHomeWithHarbourSong();
+  await chooseFromCardMenu('Delete…');
+  const question = await screen.findByRole('alertdialog', { name: 'Harbour song' });
+  fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+
+  fireEvent.click(await screen.findByText('Recently deleted'));
+  fireEvent.click(await screen.findByRole('button', { name: 'Restore Harbour song' }));
+
+  await screen.findByRole('button', { name: 'More for Harbour song' });
+  const ids = (await window.projectStorage.listProjects()).map((project) => project.id);
+  expect(ids).toContain(harbourId);
+});
