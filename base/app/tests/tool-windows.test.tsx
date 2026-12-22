@@ -185,7 +185,7 @@ test('a window brought to the front stays where it is, so a finger on its close 
   expect({ top: net.style.top, start: net.style.insetInlineStart }).toEqual(before);
 });
 
-test('"crash contained": a tool that throws says so, with Reopen and Close, and the window keeps working', async () => {
+test('"crash contained": a tool that throws says so, with Reopen, Close and Copy error details, and the window keeps working', async () => {
   const shown = await showWithTools();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
@@ -194,6 +194,7 @@ test('"crash contained": a tool that throws says so, with Reopen and Close, and 
   const dialog = screen.getByRole('dialog', { name: 'Crab' });
   expect(within(dialog).getByRole('alert').textContent).toContain('This tool stopped working.');
   expect(within(dialog).getByRole('button', { name: 'Reopen' })).toBeTruthy();
+  expect(within(dialog).getByRole('button', { name: 'Copy error details' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Undo' })).toBeTruthy();
 });
 

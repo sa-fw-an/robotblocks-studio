@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Bir şeyler ters gitti. Tekrar olursa sayfayı yeniden yükle.",
+    "errorDetails": {
+      "copy": "Hata ayrıntılarını kopyala",
+      "copied": "Hata ayrıntıları kopyalandı. İçinde projenden hiçbir şey yok.",
+      "notCopied": "Hata ayrıntıları kopyalanamadı. Tarayıcı izin vermedi."
+    },
     "spaces": {
       "toolbar": "Araç Çubuğu",
       "palettes": "Paletler",

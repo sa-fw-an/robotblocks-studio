@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Oĩ mba’e ndoikóiva. Ojehu jeýramo, emyanyhẽ jey kuatiarogue.",
+    "errorDetails": {
+      "copy": "Ekopia jejavy rehegua",
+      "copied": "Oñekopiáma jejavy rehegua. Ndoguerekói mba'eve ne proyecto-gua.",
+      "notCopied": "Ndikatúi oñekopia jejavy rehegua. Kundahára ojoko."
+    },
     "spaces": {
       "toolbar": "Tembipuru’i ryru",
       "palettes": "Paleta-kuéra",

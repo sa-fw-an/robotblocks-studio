@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Kunas jan walt'iwa. Wasitat jan walt'ani ukhaxa, uka página wasitat apkatam.",
+    "errorDetails": {
+      "copy": "Pantjawi yatiyäw apaqaña",
+      "copied": "Pantjawi yatiyäwix apaqatawa. Proyectomat janiw kunas utjkiti.",
+      "notCopied": "Pantjawi yatiyäwix janiw apaqasiskänti. Navegadoraw jark'i."
+    },
     "languageName": "Aymar aru",
     "direction": "ltr",
     "paletteWidth": "Paleta barra lankhu",

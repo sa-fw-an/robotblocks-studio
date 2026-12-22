@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",
+    "errorDetails": {
+      "copy": "複製錯誤詳情",
+      "copied": "錯誤詳情已複製。裡面沒有你作品的任何內容。",
+      "notCopied": "無法複製錯誤詳情。瀏覽器阻止了複製。"
+    },
     "spaces": {
       "toolbar": "工具列",
       "palettes": "調色盤",

@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "うまくいきませんでした。何度も起きるときは、ページを読みこみ直してください。",
+    "errorDetails": {
+      "copy": "エラーのくわしい情報をコピー",
+      "copied": "エラーのくわしい情報をコピーしました。プロジェクトの中身は入っていません。",
+      "notCopied": "エラーのくわしい情報をコピーできませんでした。ブラウザーが止めました。"
+    },
     "spaces": {
       "toolbar": "ツールバー",
       "palettes": "パレット",
