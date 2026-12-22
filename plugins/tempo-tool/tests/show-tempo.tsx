@@ -21,6 +21,7 @@ import english from '../text/en.json' with { type: 'json' };
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
 };
@@ -55,51 +56,63 @@ const PROJECT: Project = {
   blocks: {},
 };
 
-function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
+function notInThisFake(): never {
+  throw new Error('The Tempo tool should not need this');
+}
+
+function fakeTools(shown: Shown, record: ToolRecord): ToolsService {
   return {
-    listSetup: () => setup,
-    addStackStep: (_project, blocks, label) => {
+    listSetup: () => shown.setup ?? [],
+    blocksToUpdate: () => Object.keys(shown.blocks ?? {}),
+    writeAgainStep: (_project, { blocks, made, label }) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      record.writtenOver.push([...made]);
+      return { step: { label, source: 'tool', changes: [], focus: [] }, made: ['new1'] };
     },
-    addStacksStep: (_project, _stacks, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
-    addActionStep: (_project, _action, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
+    stillMade: notInThisFake,
+    addStackStep: notInThisFake,
+    addStacksStep: notInThisFake,
+    addActionStep: notInThisFake,
   };
 }
 
-function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
+// Takes the tempos an edit step types, so the tool reads them back, as from a real project.
+function typeTempos(blocks: Project['blocks'], step: EditStep): void {
+  for (const change of step.changes) {
+    if (change.kind !== 'setSlot' || change.after === undefined) continue;
+    const block = blocks[change.id];
+    if (block === undefined) continue;
+    blocks[change.id] = { ...block, slots: { ...block.slots, [change.slot]: change.after } };
+  }
+}
+
+function fakeWindow(record: ToolRecord, { saved, blocks = {} }: Shown): ToolWindow {
   return {
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
     savedWork: saved,
-    saveWork: (value) => record.kept.push(value),
+    saveWork: (value, step) => {
+      record.kept.push(value);
+      if (step === undefined) return;
+      record.applied.push(step);
+      typeTempos(blocks, step);
+    },
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord) {
+function startTool(shown: Shown, record: ToolRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
     ...base.program,
-    read: () => PROJECT,
-    apply: (step) => record.applied.push(step),
+    read: () => ({ ...PROJECT, blocks: shown.blocks ?? {} }),
   };
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', (api) => {
-        api.services.provide('tools', fakeTools(setup, record));
+        api.services.provide('tools', fakeTools(shown, record));
       }),
       standIn('music'),
       standIn('sound', (api) => {
@@ -114,10 +127,22 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
   });
 }
 
-/** Shows the Tempo tool with only its needs as stand-ins, opened from a tool block holding `setup`. */
-export async function showTempo(setup: FoundBlock[] = [], saved?: PlainValue) {
-  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
-  const kernel = await startTool(setup, record);
-  render(<TempoView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
+/** What the tool opens to: the tool block's own blocks, its kept work, and the program's tempo blocks it may change. */
+type Shown = {
+  setup?: FoundBlock[];
+  saved?: PlainValue | undefined;
+  blocks?: Project['blocks'];
+};
+
+/** Shows the Tempo tool with only its needs as stand-ins. */
+export async function showTempoIn(shown: Shown) {
+  const record: ToolRecord = { applied: [], written: [], writtenOver: [], played: [], kept: [] };
+  const kernel = await startTool(shown, record);
+  render(<TempoView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, shown)} />);
   return record;
+}
+
+/** Shows the Tempo tool opened from a tool block holding `setup`, in a program with no tempo blocks. */
+export async function showTempo(setup: FoundBlock[] = [], saved?: PlainValue) {
+  return showTempoIn({ setup, saved });
 }

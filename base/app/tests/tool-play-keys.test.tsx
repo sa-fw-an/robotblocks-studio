@@ -10,6 +10,7 @@ import { showWindow } from './window-setup';
 afterEach(cleanup);
 
 const LABEL = 'Name';
+const KEYS = 'Whistle keys';
 
 function WhistleView() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -21,6 +22,7 @@ function WhistleView() {
     <>
       <ToolActions main={{ name: 'play', label, icon: isPlaying ? 'stop' : 'play', act: toggle }} />
       <input aria-label={LABEL} />
+      <section data-tool-keys tabIndex={-1} aria-label={KEYS} />
     </>
   );
 }
@@ -34,11 +36,15 @@ const WHISTLE: ToolDefinition = {
   minHeight: 120,
 };
 
-test('Alt+Enter plays and stops the tool from anywhere in its window, and the button says so', async () => {
+async function openWhistle() {
   const shown = await showWindow({ contents: { ...SEA_WITH_PIECES, tools: [WHISTLE] } });
   act(() => {
     shown.toolStore.open('sea.whistle', {});
   });
+}
+
+test('Alt+Enter plays and stops the tool from anywhere in its window, and the button says so', async () => {
+  await openWhistle();
 
   fireEvent.keyDown(screen.getByRole('dialog', { name: 'Net' }), { key: 'Enter', altKey: true });
   const stop = screen.getByRole('button', { name: 'Stop whistle' });
@@ -47,4 +53,10 @@ test('Alt+Enter plays and stops the tool from anywhere in its window, and the bu
 
   fireEvent.keyDown(screen.getByRole('textbox', { name: LABEL }), { key: 'Enter', altKey: true });
   expect(screen.getByRole('button', { name: 'Play whistle' })).toBeTruthy();
+});
+
+test('a tool that hears keys has the focus as soon as its window opens', async () => {
+  await openWhistle();
+
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: KEYS }));
 });

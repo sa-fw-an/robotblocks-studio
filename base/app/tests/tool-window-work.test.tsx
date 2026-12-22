@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { EditStep, ToolDefinition, ToolProps } from '@rbs/plugin-api';
+import type { EditStep, Project, ToolDefinition, ToolProps } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
@@ -13,18 +13,22 @@ afterEach(() => {
 // The net tool's words, as its text file would hold them.
 const NET_WORDS = { done: 'Done', keep: 'Keep a knot', untie: 'Untie it', make: 'Make a net' };
 
-const MAKE_NET: EditStep = {
-  label: 'sea.net',
-  source: 'tool',
-  changes: [
-    { kind: 'addBlock', id: 'n1', block: { name: 'sea.wave' } },
-    { kind: 'addStack', index: 0, stack: { top: 'n1', x: 0, y: 0 } },
-  ],
-  focus: ['n1'],
-};
+function makeNet(project: Project): EditStep {
+  const index = project.stacks.length;
+  const id = `n${String(index)}`;
+  return {
+    label: 'sea.net',
+    source: 'tool',
+    changes: [
+      { kind: 'addBlock', id, block: { name: 'sea.wave' } },
+      { kind: 'addStack', index, stack: { top: id, x: 0, y: 0 } },
+    ],
+    focus: [id],
+  };
+}
 
 // A tool that shows the work it kept, and can keep some or close itself.
-function NetView({ toolWindow }: ToolProps) {
+function NetView({ api, toolWindow }: ToolProps) {
   const { savedWork } = toolWindow;
   const buttons = [
     {
@@ -42,7 +46,7 @@ function NetView({ toolWindow }: ToolProps) {
     {
       words: NET_WORDS.make,
       act: () => {
-        toolWindow.saveWork('made', MAKE_NET);
+        toolWindow.saveWork('made', makeNet(api.program.read()));
       },
     },
     {
@@ -152,6 +156,20 @@ test('work saved with an edit step is one undo step with it', async () => {
 
   expect(shown.project.read().stacks).toEqual([]);
   expect(kept('nothing')).toBeTruthy();
+});
+
+test('saves with edit steps close together, like a drag, are one undo step', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.make }));
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.make }));
+  expect(shown.project.read().stacks).toHaveLength(2);
+  await changeProject(() => {
+    shown.project.undo();
+  });
+
+  expect(shown.project.read().stacks).toEqual([]);
 });
 
 test('closing the tool joins its work into one undo step', async () => {

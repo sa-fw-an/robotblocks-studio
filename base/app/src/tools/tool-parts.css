@@ -215,6 +215,11 @@
   gap: 0.375rem;
 }
 
+/* Holds its tip, which tells the keys for Play and Stop. */
+.rbs-tool-play {
+  position: relative;
+}
+
 /* The ⋯ menu sits at the end of the bar, whatever comes before it. */
 .rbs-tool-more {
   position: relative;

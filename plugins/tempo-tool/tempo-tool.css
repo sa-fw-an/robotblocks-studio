@@ -73,3 +73,15 @@
   width: 100%;
   max-width: 20rem;
 }
+
+/* The live link and the keys, under the metronomes. */
+.tempo-tool-link {
+  margin-block-start: 0.75rem;
+}
+
+.tempo-tool-link p,
+.tempo-tool-keys {
+  margin: 0.25rem 0 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}

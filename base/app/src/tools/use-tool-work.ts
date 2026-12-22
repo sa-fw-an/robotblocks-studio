@@ -53,18 +53,17 @@ function useToolVisit({ project, place, label }: ToolWorkParts): void {
 
 // Keeps the work with an edit step at once, so there is never work waiting that a closed page could lose.
 function useSaveWork({ project, place, label }: ToolWorkParts): ToolWindow['saveWork'] {
-  const lastSave = useRef(-Infinity);
+  const lastSave = useRef({ time: -Infinity, label });
   const endAction = useRef<() => void>(() => undefined);
   return (work, step) => {
     const workStep = makeWorkStep(project.read(), place, work, label);
-    if (step !== undefined) {
-      project.apply({ ...step, changes: [...step.changes, ...workStep.changes] });
-      return;
-    }
-    const now = performance.now();
-    if (now - lastSave.current > ONE_ACTION_MS) endAction.current = project.startVisit(label);
-    lastSave.current = now;
-    project.apply(workStep);
+    const save = { time: performance.now(), label: step?.label ?? label };
+    const { time, label: lastLabel } = lastSave.current;
+    const isSameAction = save.time - time <= ONE_ACTION_MS && save.label === lastLabel;
+    if (!isSameAction) endAction.current = project.startVisit(save.label);
+    lastSave.current = save;
+    const blockChanges = step?.changes ?? [];
+    project.apply({ ...workStep, ...step, changes: [...blockChanges, ...workStep.changes] });
     endAction.current();
   };
 }
