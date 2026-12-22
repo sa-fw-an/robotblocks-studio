@@ -61,6 +61,14 @@ test('the action bar shows exactly one main action, and it comes first', () => {
   expect(buttons[0]?.className).toBe('rbs-tool-main');
 });
 
+test('Undo in the bar keeps its words apart from its icon, so a narrow window can show the icon alone', () => {
+  const undo: ToolAction = { ...makeAction('Undo'), icon: 'undo' };
+
+  const place = show(<ToolActions main={makeAction('Play')} others={[undo]} />);
+
+  expect(place.querySelector('.rbs-tool-undo .rbs-tool-words')?.textContent).toBe('Undo');
+});
+
 test('the more button opens a menu and focuses its first item', () => {
   const place = showBarWithMore();
   const opener = place.querySelector('[aria-haspopup="menu"]');
