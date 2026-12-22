@@ -1,10 +1,9 @@
 import { matchesGlob } from 'node:path';
 import { expect, test } from 'vitest';
-import config from '../../vitest.config.ts';
+import { TEST_FILES } from '../../vitest.config.ts';
 
 function isTestFile(path: string): boolean {
-  const patterns = config.test?.include ?? [];
-  return patterns.some((pattern) => matchesGlob(path, pattern));
+  return matchesGlob(path, TEST_FILES);
 }
 
 test('a .ts test file runs', () => {
