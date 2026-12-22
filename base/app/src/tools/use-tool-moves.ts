@@ -14,7 +14,7 @@ export const moveWindow: PlaceChange = (start, along, down) => ({
   y: start.y + down,
 });
 
-// A tool window always has a height of its own, so the 0 is never used.
+// useToolMoves gives a window its height before it is sized, so the 0 is never used.
 export const resizeWindow: PlaceChange = (start, along, down) => ({
   ...start,
   width: start.width + along,
@@ -28,6 +28,11 @@ type MoveParts = {
   remember: (place: ToolPlace) => void;
 };
 
+// From its first move or resize on, a window keeps the height it has now.
+function withHeight(place: CardPlace, frame: HTMLElement | null): CardPlace {
+  return { ...place, height: place.height ?? frame?.offsetHeight ?? 0 };
+}
+
 // Alt and arrow keys move the window; Alt, Shift and arrow keys resize it.
 const placeAfterToolKey: KeyMove = (start, event) => {
   const move = ARROW_MOVES[keyAsLeftToRight(event)];
@@ -40,10 +45,7 @@ function useFitTool(smallest: Size): FitCard<ToolPlace> {
   const { width, height } = smallest;
   return useCallback(
     (frame: HTMLElement, place: CardPlace) =>
-      keepInside({ ...place, height: place.height ?? frame.offsetHeight }, measureArea(frame), {
-        width,
-        height,
-      }),
+      keepInside(place, measureArea(frame), { width, height }),
     [width, height],
   );
 }
@@ -55,13 +57,16 @@ export function useToolMoves(parts: MoveParts) {
     place: parts.place,
     fit: useFitTool(parts.smallest),
     remember: parts.remember,
-    placeAfterKey: placeAfterToolKey,
+    placeAfterKey: (start, event) => placeAfterToolKey(withHeight(start, parts.frame), event),
   });
 
   // Right to left, a place counts from the right edge, so a pointer moving right moves along less.
   function followPointer(event: PointerEvent<HTMLElement>, change: PlaceChange): void {
     const sign = isRightToLeft(event.currentTarget) ? -1 : 1;
-    moves.followPointer(event, (start, moveX, moveY) => change(start, sign * moveX, moveY));
+    const { height } = withHeight(moves.shownPlace ?? parts.place, parts.frame);
+    moves.followPointer(event, (start, moveX, moveY) =>
+      change({ ...start, height }, sign * moveX, moveY),
+    );
   }
 
   return { shownPlace: moves.shownPlace ?? parts.place, moveByKey: moves.moveByKey, followPointer };

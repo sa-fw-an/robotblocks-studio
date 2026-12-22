@@ -1,6 +1,7 @@
 /* The Phrase Maker. Colours come only from the theme's CSS variables. */
 
 .phrase-maker {
+  flex-shrink: 1;
   height: 100%;
 }
 

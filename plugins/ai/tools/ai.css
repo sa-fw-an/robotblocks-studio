@@ -2,6 +2,7 @@
    Colours come only from the theme's CSS variables. */
 
 .ai-ask {
+  flex-shrink: 1;
   display: flex;
   flex-direction: column;
   height: 100%;
