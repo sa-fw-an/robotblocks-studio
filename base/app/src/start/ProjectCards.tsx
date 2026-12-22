@@ -163,7 +163,8 @@ function CardList({ shown, stored, open, isSearching, ...props }: CardListProps)
 }
 
 /** The heading and the projects kept in this browser, as cards. The open one is left out: the Continue card is
-    for it. So is a blank one, with no title, blocks or files: there is nothing in it to go back to. */
+    for it. So is a blank one: there is nothing in it to go back to. With no other
+    project the whole part is left out while the Continue card shows. */
 export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const { storage, findText } = props;
   const [search, setSearch] = useState('');
@@ -174,6 +175,9 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const worthACard = listed.projects.filter(
     (summary) => summary.id !== openId && isWorthACard(summary, stored),
   );
+  // The only project already has the Continue card, so an empty list under it would look like a loss.
+  const hasOnlyTheOpenOne = worthACard.length === 0 && !storage.isCurrentBlank();
+  if (hasOnlyTheOpenOne && problemText === '') return null;
   const hasSearchBox = worthACard.length > MOST_WITHOUT_SEARCH;
   const isSearching = hasSearchBox && search.trim() !== '';
   const shown = worthACard.filter(

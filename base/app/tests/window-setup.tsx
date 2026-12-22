@@ -113,10 +113,8 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = keepUserSettings(
-    fakeStorage.storage,
-    await fakeStorage.storage.readUserSettings(),
-  );
+  const { storage } = fakeStorage;
+  const userSettings = keepUserSettings(storage, await storage.readUserSettings());
   const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
@@ -129,7 +127,7 @@ async function startWindowParts(options: WindowOptions) {
     firstBlocks: options.firstBlocks,
   });
   // The fake keeps the settings and the save state, so tests can read and send them.
-  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
+  const projectStorage = { ...realStorage, appStorage: storage };
   return {
     kernel,
     program,
