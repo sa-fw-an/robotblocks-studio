@@ -120,7 +120,7 @@
     "askStatus": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
     "general": "Opaichagua",
     "look": "Ta’ãngarupi ha tuichakue",
-    "plugins": "Plugin-kuéra",
+    "plugins": "Bloque ha tembipuru’i",
     "theme": "Tema",
     "light": "Tesakã",
     "dark": "Pytũ",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Mávapa ojapo ko árape?",
-      "text": "Peteĩha jey reju jave, eiporavo mávapa ojapo ko árape: Ñepyrũrã, Mba’epu, Temiporã térã Estudio. Ibloque ha itembipuru’i ojehechauka raẽ. Ikatu emoambue oimeraẽ jave Ñemboheko › Plugin-kuéra › Mba’e rejapóva-pe."
+      "text": "Peteĩha jey reju jave, eiporavo mávapa ojapo ko árape: Ñepyrũrã, Mba’epu, Temiporã térã Estudio. Ibloque ha itembipuru’i ojehechauka raẽ. Ikatu emoambue oimeraẽ jave Ñemboheko › Bloque ha tembipuru’i › Mba’e rejapóva-pe."
     },
     "home": {
       "title": "Óga",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ñemboheko",
-      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Plugin-kuéra-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
+      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Bloque ha tembipuru’i-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
     },
     "help": {
       "title": "Ñepytyvõ",

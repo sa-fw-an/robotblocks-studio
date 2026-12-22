@@ -186,7 +186,7 @@
   color: var(--ui-text);
 }
 
-/* A choice card, in the welcome and in Settings › Plugins: an icon tile, then its words. */
+/* A choice card, in the welcome and in Settings › Blocks and tools: an icon tile, then its words. */
 :where(.rbs-preset-card, .rbs-welcome-choices button) {
   display: flex;
   align-items: flex-start;

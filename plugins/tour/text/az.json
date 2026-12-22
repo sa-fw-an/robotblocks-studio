@@ -120,7 +120,7 @@
     "askStatus": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
     "general": "Ümumi",
     "look": "Görünüş və ölçü",
-    "plugins": "Plaginlər",
+    "plugins": "Bloklar və alətlər",
     "theme": "Tema",
     "light": "Açıq",
     "dark": "Tünd",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Bu gün kim yaradır?",
-      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Plaginlər › Nə yaradırsan bölməsində dəyişə bilərsən."
+      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Bloklar və alətlər › Nə yaradırsan bölməsində dəyişə bilərsən."
     },
     "home": {
       "title": "Əsas səhifə",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Plaginlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
+      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Bloklar və alətlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
     },
     "help": {
       "title": "Kömək",

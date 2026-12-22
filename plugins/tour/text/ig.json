@@ -120,7 +120,7 @@
     "askStatus": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
     "general": "Izugbe",
     "look": "Ọdịdị na nha",
-    "plugins": "Ngwa mgbakwunye",
+    "plugins": "Ngọngọ na ngwaọrụ",
     "theme": "Isiokwu",
     "light": "Ìhè",
     "dark": "Ọchịchịrị",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Onye na-emepụta taa?",
-      "text": "Mgbe mbụ ị bịara, ị na-ahọrọ onye na-emepụta taa: Mmalite, Egwu, Nka ma ọ bụ Studio. Ngọngọ na ngwaọrụ ya na-apụta mbụ. Gbanwee ya mgbe ọ bụla na Ntọala › Ngwa mgbakwunye › Ihe ị na-eme."
+      "text": "Mgbe mbụ ị bịara, ị na-ahọrọ onye na-emepụta taa: Mmalite, Egwu, Nka ma ọ bụ Studio. Ngọngọ na ngwaọrụ ya na-apụta mbụ. Gbanwee ya mgbe ọ bụla na Ntọala › Ngọngọ na ngwaọrụ › Ihe ị na-eme."
     },
     "home": {
       "title": "Ụlọ",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ntọala",
-      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngwa mgbakwunye. Tinye, dị na ala ogwe ahụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
+      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngọngọ na ngwaọrụ. Tinye, dị na ala ogwe ahụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
     },
     "help": {
       "title": "Enyemaka",

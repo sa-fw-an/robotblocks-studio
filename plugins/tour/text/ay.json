@@ -120,7 +120,7 @@
     "askStatus": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
     "general": "Taqinitaki",
     "look": "Uñnaqa, jach'a jisk'a",
-    "plugins": "Pluginanaka",
+    "plugins": "Bloquenaka, herramientanaka",
     "theme": "Tema",
     "light": "Qhana",
     "dark": "Ch'amaka",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Khitis jichhürux luraski?",
-      "text": "Nayrïr kuti jutasax, khitis jichhürux luraski uk ajllïta: Qalltiri, Música, Arte jan ukax Estudio. Ukan bloquenakapa, herramientanakapa nayraqat uñstapxi. Kuna pachas mayjt'ayasma Wakicht'awinaka › Pluginanaka › Kuns luraskta ukan."
+      "text": "Nayrïr kuti jutasax, khitis jichhürux luraski uk ajllïta: Qalltiri, Música, Arte jan ukax Estudio. Ukan bloquenakapa, herramientanakapa nayraqat uñstapxi. Kuna pachas mayjt'ayasma Wakicht'awinaka › Bloquenaka, herramientanaka › Kuns luraskta ukan."
     },
     "home": {
       "title": "Uta",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Wakicht'awinaka",
-      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Pluginanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
+      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Bloquenaka, herramientanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
     },
     "help": {
       "title": "Yanapa",

@@ -14,7 +14,7 @@ test('with no tool on, the tools list says so, and Turn on tools opens Settings 
   await list.getByRole('button', { name: 'Turn on tools' }).click();
 
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await expect(settings.getByRole('heading', { name: 'Plugins', level: 3 })).toBeVisible();
+  await expect(settings.getByRole('heading', { name: 'Blocks and tools', level: 3 })).toBeVisible();
   await expect(settings.getByRole('region', { name: 'Tools', exact: true })).toBeInViewport();
 });
 
