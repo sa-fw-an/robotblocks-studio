@@ -181,5 +181,6 @@
   "more": "Más acciones",
   "status": "{key}: {placed} de {beats} tiempos tienen un acorde",
   "playingStatus": "Tocando el compás {bar}, tiempo {beat}",
-  "made": "Bloques de acordes creados. Deshacer los quita."
+  "made": "Bloques de acordes creados. Deshacer los quita.",
+  "cutOff": "Acordes que ya no caben: {count}. Se guardan y vuelven con más pulsos o compases."
 }
