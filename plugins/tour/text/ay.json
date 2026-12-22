@@ -39,10 +39,10 @@
     "more": "Juk'ampi",
     "settings": "Wakicht'awinaka",
     "projectMenu": {
-      "save": "waqaychay",
-      "saveHelp": "Aka aparaton mä archiwjam imaña.",
-      "saveCopy": "Mä copia waqaychaña",
-      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "save": "Mä archiwu apaqaña",
+      "saveHelp": "Proyectomax pachpakiw waqaychasi. Archiwux imañamataki jan ukax churañamatakiwa.",
+      "saveCopy": "Mä copia apaqaña",
+      "saveCopyHelp": "Payïr archiwu, kuna sutinïñapsa jumaw ajllta.",
       "open": "Jist'araña…",
       "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
       "newProject": "Machaqa",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Proyecto menú",
-      "text": "Proyecton sutip ch'iqt'am mayj sutimp sutichañataki, jan ukax mä archiwjam waqaychañataki, Mä copia waqaychaña, yaqha Jist'araña…, mä Machaqa qallta, Ejemplonaka… ukat ajllim, Waqaychañ chiqanaka… ukar kutt'am jan ukax Hurquña… ajllim. Proyectonakamax aka navegadoran pachpakiw waqaychasipxi."
+      "text": "Proyecton sutip ch'iqt'am mayj sutimp sutichañataki, jan ukax Mä archiwu apaqaña, Mä copia apaqaña, yaqha Jist'araña…, mä Machaqa qallta, Ejemplonaka… ukat ajllim, Waqaychañ chiqanaka… ukar kutt'am jan ukax Hurquña… ajllim. Proyectonakamax aka navegadoran pachpakiw waqaychasipxi."
     },
     "palettes": {
       "title": "Paletanaka",

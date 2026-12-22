@@ -39,10 +39,10 @@
     "more": "More",
     "settings": "Settings",
     "projectMenu": {
-      "save": "Save",
-      "saveHelp": "Keep it as a file on this device.",
-      "saveCopy": "Save a copy",
-      "saveCopyHelp": "A new file with the same blocks.",
+      "save": "Download a file",
+      "saveHelp": "Your project saves by itself. A file is yours to keep or share.",
+      "saveCopy": "Download a copy",
+      "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "The project menu",
-      "text": "Press the project's name to rename it, or to Save it as a file, Save a copy, Open… another, start a New one, pick from Examples…, go back to one of its Save points… or Export… it. Your projects also save by themselves in this browser."
+      "text": "Press the project's name to rename it, or to Download a file, Download a copy, Open… another, start a New one, pick from Examples…, go back to one of its Save points… or Export… it. Your projects save by themselves in this browser."
     },
     "palettes": {
       "title": "Palettes",

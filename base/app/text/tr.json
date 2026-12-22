@@ -270,10 +270,10 @@
       "label": "Proje",
       "button": "{title}, proje menüsü",
       "close": "Proje menüsünü kapat",
-      "save": "Kaydet",
-      "saveHelp": "Bu cihazda dosya olarak sakla.",
-      "saveCopy": "Kopyasını kaydet",
-      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "save": "Dosya indir",
+      "saveHelp": "Projen kendiliğinden kaydedilir. Dosya senindir; saklar ya da paylaşırsın.",
+      "saveCopy": "Kopya indir",
+      "saveCopyHelp": "Seçtiğin adla ikinci bir dosya.",
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Dosyaya kaydet"
+          "action": "Dosya indir"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

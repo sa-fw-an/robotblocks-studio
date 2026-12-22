@@ -39,10 +39,10 @@
     "more": "Daha fazla",
     "settings": "Ayarlar",
     "projectMenu": {
-      "save": "Kaydet",
-      "saveHelp": "Bu cihazda dosya olarak sakla.",
-      "saveCopy": "Kopyasını kaydet",
-      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "save": "Dosya indir",
+      "saveHelp": "Projen kendiliğinden kaydedilir. Dosya senindir; saklar ya da paylaşırsın.",
+      "saveCopy": "Kopya indir",
+      "saveCopyHelp": "Seçtiğin adla ikinci bir dosya.",
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Proje menüsü",
-      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan projeyi Kaydet ile dosya olarak saklayabilir, Kopyasını kaydet, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden de kaydedilir."
+      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan Dosya indir ve Kopya indir ile projeyi dosya olarak alabilir, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden kaydedilir."
     },
     "palettes": {
       "title": "Paletler",

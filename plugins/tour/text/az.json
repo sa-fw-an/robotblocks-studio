@@ -39,10 +39,10 @@
     "more": "Daha çox",
     "settings": "Ayarlar",
     "projectMenu": {
-      "save": "Yadda saxla",
-      "saveHelp": "Bu cihazda fayl kimi saxla.",
-      "saveCopy": "Nüsxəsini yadda saxla",
-      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "save": "Fayl endir",
+      "saveHelp": "Layihən özü yadda saxlanır. Fayl isə səninlə qalır və paylaşıla bilər.",
+      "saveCopy": "Nüsxə endir",
+      "saveCopyHelp": "Seçdiyin adla ikinci fayl.",
       "open": "Aç…",
       "openHelp": "Layihələrimdən və ya fayldan layihə.",
       "newProject": "Yeni",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Layihə menyusu",
-      "text": "Layihənin adına bas: adını dəyiş, onu fayl kimi Yadda saxla, Nüsxəsini yadda saxla, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü də yadda saxlanır."
+      "text": "Layihənin adına bas: adını dəyiş, Fayl endir, Nüsxə endir, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü yadda saxlanır."
     },
     "palettes": {
       "title": "Palitralar",

@@ -39,10 +39,10 @@
     "more": "Altro",
     "settings": "Impostazioni",
     "projectMenu": {
-      "save": "Salva",
-      "saveHelp": "Tienilo come file su questo dispositivo.",
-      "saveCopy": "Salva una copia",
-      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "save": "Scarica un file",
+      "saveHelp": "Il tuo progetto si salva da solo. Il file è tuo, da tenere o condividere.",
+      "saveCopy": "Scarica una copia",
+      "saveCopyHelp": "Un secondo file, con il nome che scegli.",
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Il menu del progetto",
-      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche Salva per tenerlo come file, Salva una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano anche da soli in questo browser."
+      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche usare Scarica un file, Scarica una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano da soli in questo browser."
     },
     "palettes": {
       "title": "Tavolozze",

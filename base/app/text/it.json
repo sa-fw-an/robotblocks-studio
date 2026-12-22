@@ -270,10 +270,10 @@
       "label": "Progetto",
       "button": "{title}, menu del progetto",
       "close": "Chiudi il menu del progetto",
-      "save": "Salva",
-      "saveHelp": "Tienilo come file su questo dispositivo.",
-      "saveCopy": "Salva una copia",
-      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "save": "Scarica un file",
+      "saveHelp": "Il tuo progetto si salva da solo. Il file è tuo, da tenere o condividere.",
+      "saveCopy": "Scarica una copia",
+      "saveCopyHelp": "Un secondo file, con il nome che scegli.",
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Salva in un file"
+          "action": "Scarica un file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

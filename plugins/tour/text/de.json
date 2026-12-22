@@ -39,10 +39,10 @@
     "more": "Mehr",
     "settings": "Einstellungen",
     "projectMenu": {
-      "save": "Speichern",
-      "saveHelp": "Als Datei auf diesem Gerät behalten.",
-      "saveCopy": "Kopie speichern",
-      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "save": "Datei herunterladen",
+      "saveHelp": "Dein Projekt speichert sich von selbst. Eine Datei kannst du behalten oder teilen.",
+      "saveCopy": "Kopie herunterladen",
+      "saveCopyHelp": "Eine zweite Datei unter einem Namen, den du wählst.",
       "open": "Öffnen…",
       "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
       "newProject": "Neu",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Das Projektmenü",
-      "text": "Drück auf den Namen des Projekts, um es umzubenennen. Dort kannst du es auch mit Speichern als Datei sichern, Kopie speichern, mit Öffnen… ein anderes holen, ein Neu anfangen, aus Beispiele… wählen, mit Speicherpunkte… zu einem früheren Stand zurückgehen oder es mit Exportieren… ausgeben. Deine Projekte speichern sich auch von selbst in diesem Browser."
+      "text": "Drück auf den Namen des Projekts, um es umzubenennen. Dort kannst du auch eine Datei herunterladen, eine Kopie herunterladen, mit Öffnen… ein anderes holen, ein Neu anfangen, aus Beispiele… wählen, mit Speicherpunkte… zu einem früheren Stand zurückgehen oder es mit Exportieren… ausgeben. Deine Projekte speichern sich von selbst in diesem Browser."
     },
     "palettes": {
       "title": "Paletten",

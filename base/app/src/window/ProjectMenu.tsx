@@ -34,9 +34,9 @@ function baseEntry(name: string, icon: IconName, act: () => void): MenuEntry {
   return { name, words: key, help: `${key}Help`, icon, act };
 }
 
-// Without file pickers every save is a new download, so Save a copy would do just what Save does.
+// Without file pickers every save is a new download, so Download a copy would do just what Download a file does.
 function listSaveEntries(files: FileActions): MenuEntry[] {
-  const save = baseEntry('save', 'save', () => {
+  const save = baseEntry('save', 'download', () => {
     files.save('save');
   });
   if (findFilePickers() === undefined) return [save];
@@ -209,8 +209,8 @@ function MenuHead(props: ProjectMenuProps): ReactNode {
   );
 }
 
-/** The menu that drops from the project title: the name box, Save, Save a copy, Open…, New,
- * Examples…, the plugins' items and Export…, each with one line of help. Escape and a press outside close it. */
+/** The menu that drops from the project title: the name box, Download a file, Download a copy,
+ * Open…, New, Examples…, the plugins' items and Export…, each with one line of help. Escape and a press outside close it. */
 export function ProjectMenu(props: ProjectMenuProps): ReactNode {
   const { parts, close } = props;
   const menu = useRef<HTMLDivElement>(null);

@@ -88,7 +88,7 @@ export function ToolbarPicture({ find }: { find: Find }): ReactNode {
 }
 
 const PROJECT_MENU: { icon: IconName; words: string }[] = [
-  { icon: 'save', words: 'projectMenu.save' },
+  { icon: 'download', words: 'projectMenu.save' },
   { icon: 'saveCopy', words: 'projectMenu.saveCopy' },
   { icon: 'open', words: 'projectMenu.open' },
   { icon: 'newFile', words: 'projectMenu.newProject' },

@@ -39,10 +39,10 @@
     "more": "Mais",
     "settings": "Configurações",
     "projectMenu": {
-      "save": "Salvar",
-      "saveHelp": "Guardar como arquivo neste aparelho.",
-      "saveCopy": "Salvar uma cópia",
-      "saveCopyHelp": "Um novo arquivo com os mesmos blocos.",
+      "save": "Baixar um arquivo",
+      "saveHelp": "O seu projeto é salvo sozinho. O arquivo é seu, para guardar ou compartilhar.",
+      "saveCopy": "Baixar uma cópia",
+      "saveCopyHelp": "Um segundo arquivo, com o nome que você escolher.",
       "open": "Abrir…",
       "openHelp": "Um projeto de Meus projetos ou um arquivo.",
       "newProject": "Novo",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "O menu do projeto",
-      "text": "Aperte o nome do projeto para mudar o nome dele. Ali você também pode Salvar como arquivo, Salvar uma cópia, Abrir… outro, começar um Novo, escolher em Exemplos…, voltar a um dos Pontos de salvamento… ou Exportar… o projeto. Os seus projetos também são salvos sozinhos neste navegador."
+      "text": "Aperte o nome do projeto para mudar o nome dele. Ali você também pode Baixar um arquivo, Baixar uma cópia, Abrir… outro, começar um Novo, escolher em Exemplos…, voltar a um dos Pontos de salvamento… ou Exportar… o projeto. Os seus projetos são salvos sozinhos neste navegador."
     },
     "palettes": {
       "title": "Paletas",
