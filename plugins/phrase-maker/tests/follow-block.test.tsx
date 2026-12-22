@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { Project, ProjectBlock, ToolWindow } from '@rbs/plugin-api';
+import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
 import { makeProject, makeToolProject } from './projects';
+import { makeToolWindow } from './show-phrase-maker';
 import { startPhraseMaker } from './start-phrase-maker';
 
 afterEach(cleanup);
@@ -20,11 +20,7 @@ function toolProject(rows: ProjectBlock[]): Project {
 
 async function openFromBlock(project: Project) {
   const started = await startPhraseMaker(project);
-  const toolWindow: ToolWindow = {
-    ...makeToolWindowStandIn(),
-    openedFrom: 't1',
-  };
-  render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow(started.api, 't1')} />);
   // Acts out the Program: the project changes, then program.changed comes after the step.
   const changeProject = async (next: Project) => {
     started.shown.project = next;

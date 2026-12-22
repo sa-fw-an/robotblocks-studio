@@ -60,7 +60,6 @@ test('opened from its block, a new row is written into the block, shown again on
   await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1);
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
-  await page.getByRole('alertdialog').getByRole('button', { name: 'Close' }).click();
   tool = await openFromBlock(page, 'p1', 'Phrase maker');
   await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
 

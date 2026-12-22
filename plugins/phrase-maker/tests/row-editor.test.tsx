@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { EditStep, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { MusicKeyService } from '../../music/services';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
@@ -13,14 +12,10 @@ import {
   G_FLAT_MAJOR_KEY,
 } from './pitches-stand-in';
 import { makeToolProject } from './projects';
+import { makeToolWindow } from './show-phrase-maker';
 import { startPhraseMaker } from './start-phrase-maker';
 
 afterEach(cleanup);
-
-const TOOL_WINDOW: ToolWindow = {
-  ...makeToolWindowStandIn(),
-  openedFrom: 't1',
-};
 
 // Opens the tool on one pitch row, in the project's key, and picks that row by its grid name.
 async function editRow(
@@ -30,7 +25,7 @@ async function editRow(
 ) {
   const project = makeToolProject([{ name: 'music.pitch', slots: { pitch } }]);
   const started = await startPhraseMaker(project, true, undefined, { musicKey });
-  render(<PhraseMakerView api={started.api} toolWindow={TOOL_WINDOW} />);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow(started.api, 't1')} />);
   fireEvent.click(screen.getByRole('button', { name: shown }));
   return started.record;
 }
@@ -142,7 +137,7 @@ test('changing the key to F major while the tool is open names the row la♯ 4 a
     { name: 'music.pitch', slots: { pitch: { name: 'la#', octave: 4 } } },
   ]);
   const started = await startPhraseMaker(project, true, undefined, { musicKey: key });
-  render(<PhraseMakerView api={started.api} toolWindow={TOOL_WINDOW} />);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow(started.api, 't1')} />);
   expect(screen.getByRole('rowheader').textContent).toBe('la♯ 4');
 
   act(changeToFMajor);
