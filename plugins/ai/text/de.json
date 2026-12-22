@@ -80,7 +80,10 @@
       "2": "Was hast du zuerst ausprobiert?"
     },
     "closing": "Danke, dass du über deine Arbeit gesprochen hast.",
-    "closingNext": "Danke, dass du über deine Arbeit gesprochen hast. Nächstes Mal willst du: {nextStep}"
+    "closingNext": "Danke, dass du über deine Arbeit gesprochen hast. Nächstes Mal willst du: {nextStep}",
+    "kept": "Zusammenfassung deines letzten Gesprächs",
+    "keptNote": "Sie bleibt in diesem Projekt. Wer das Projekt bekommt, kann sie lesen.",
+    "removeKept": "Zusammenfassung entfernen"
   },
   "status": {
     "checking": "Server wird geprüft…",
@@ -120,5 +123,9 @@
     "add": "Als neuen Blockstapel hinzufügen",
     "cancel": "Abbrechen",
     "done": "In deinem Projekt. Rückgängig nimmt es zurück."
+  },
+  "edits": {
+    "keepSummary": "Zusammenfassung behalten",
+    "removeSummary": "Zusammenfassung entfernen"
   }
 }

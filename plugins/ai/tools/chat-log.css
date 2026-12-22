@@ -38,6 +38,20 @@
   font-weight: var(--rbs-weight-strong);
 }
 
+/* The summary the project keeps from the last talk, shown before a new one. */
+.ai-kept {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ai-kept h3 {
+  margin: 0;
+  font-size: var(--rbs-text-md);
+}
+
 .ai-answer {
   display: grid;
   gap: 0.5rem;
