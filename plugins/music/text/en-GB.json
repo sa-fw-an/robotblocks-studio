@@ -333,6 +333,26 @@
     },
     "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
   },
+  "relative-pitch": {
+    "label": "relative pitch",
+    "slots": {
+      "name": "name",
+      "octave": "octave"
+    },
+    "help": "A pitch in the octave nearest the last note, so do after sol 4 plays do 5. Next is one octave above that and previous one below.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "current",
+      "next": "next",
+      "previous": "previous"
+    }
+  },
   "sharp": {
     "label": "sharp ♯",
     "help": "Makes the pitches inside it one semitone higher."

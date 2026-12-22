@@ -2,6 +2,7 @@ import type { LogicService } from '../logic/services';
 import type { StageGridsService } from '../stage/services';
 import { definePlugin } from '@rbs/plugin-api';
 import noteBlock from './blocks/note';
+import relativePitchBlock from './blocks/relative-pitch';
 import restBlock from './blocks/rest';
 import dotBlock from './blocks/dot';
 import tieBlock from './blocks/tie';
@@ -154,6 +155,7 @@ export default definePlugin({
     pitchNumberBlock,
     hertzBlock,
     stepPitchBlock,
+    relativePitchBlock,
     sharpBlock,
     flatBlock,
     currentPitchBlock,

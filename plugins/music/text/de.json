@@ -333,6 +333,26 @@
     },
     "help": "Fügt die Tonhöhe so viele Tonleiterschritte von der letzten Tonhöhe entfernt hinzu: 1 nach sol ist la."
   },
+  "relative-pitch": {
+    "label": "relative Tonhöhe",
+    "slots": {
+      "name": "Name",
+      "octave": "Oktave"
+    },
+    "help": "Eine Tonhöhe in der Oktave, die der letzten Note am nächsten ist: do nach sol 4 spielt do 5. Nächste ist eine Oktave darüber, vorige eine darunter.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "aktuelle",
+      "next": "nächste",
+      "previous": "vorige"
+    }
+  },
   "sharp": {
     "label": "erhöht ♯",
     "help": "Macht die Tonhöhen darin einen Halbton höher."

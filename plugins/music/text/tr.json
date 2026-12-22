@@ -333,6 +333,26 @@
     },
     "help": "Son perdeden dizinin bu kadar adım ötesindeki perdeyi ekler: sol'den sonra 1 adım la'dır."
   },
+  "relative-pitch": {
+    "label": "göreli perde",
+    "slots": {
+      "name": "ad",
+      "octave": "oktav"
+    },
+    "help": "Son notaya en yakın oktavdaki perde: sol 4'ten sonra do, do 5 çalar. Sonraki bunun bir oktav üstü, önceki bir oktav altıdır.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si",
+      "current": "şimdiki",
+      "next": "sonraki",
+      "previous": "önceki"
+    }
+  },
   "sharp": {
     "label": "diyez ♯",
     "help": "İçindeki perdeleri yarım ton tizleştirir."

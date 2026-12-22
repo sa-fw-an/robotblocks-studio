@@ -333,6 +333,26 @@
     },
     "help": "Coloca a altura que fica esse número de passos da escala depois da última altura: 1 depois de sol é la."
   },
+  "relative-pitch": {
+    "label": "altura relativa",
+    "slots": {
+      "name": "nome",
+      "octave": "oitava"
+    },
+    "help": "Uma altura na oitava mais próxima da última nota: do depois de sol 4 toca do 5. Próxima é uma oitava acima e anterior uma abaixo.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "atual",
+      "next": "próxima",
+      "previous": "anterior"
+    }
+  },
   "sharp": {
     "label": "sustenido ♯",
     "help": "Deixa as alturas de dentro um semitom mais altas."

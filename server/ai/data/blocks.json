@@ -3759,6 +3759,26 @@
     "help": "Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
   },
   {
+    "name": "music.relative-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "relative pitch",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      }
+    ],
+    "mouths": [],
+    "help": "A pitch in the octave nearest the last note, so do after sol 4 plays do 5. Next is one octave above that and previous one below."
+  },
+  {
     "name": "music.rest",
     "plugin": "Music",
     "palette": "Rhythm",
