@@ -81,6 +81,7 @@ export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './inc
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export { clearProjectChanges } from './clear-project';
+export { isUntouchedProject } from './untouched-project';
 export { makeIdMaker, newStacksStep } from './new-blocks';
 export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';

@@ -1,11 +1,21 @@
 import type { Kernel } from '@rbs/kernel';
+import { isUntouchedProject } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
+import type { Program } from '@rbs/program';
 import type { Database } from './database';
 import * as store from './project-store';
 
-/** True when nothing is in a project yet: no title, no blocks and no files. */
+/** True when nothing the user made is in a project yet: no title, no files, and no blocks but its untouched first ones. */
 export function isBlankProject(project: Project): boolean {
-  return project.title === '' && project.stacks.length === 0 && project.assets.length === 0;
+  if (project.title !== '' || project.assets.length > 0) return false;
+  return project.stacks.length === 0 || isUntouchedProject(project);
+}
+
+/** True when the project open now is blank. A change just made is in the undo history a moment before its time is written, so that counts too. */
+export function isOpenProjectBlank(program: Pick<Program, 'read' | 'canUndo'>): boolean {
+  const project = program.read();
+  const hasNewChange = project.stacks.length > 0 && program.canUndo();
+  return isBlankProject(project) && !hasNewChange;
 }
 
 type ForgetParts = { database: Database; messages: Pick<Kernel['messages'], 'send'> };
@@ -16,7 +26,7 @@ export async function forgetLeftBlankProject(
   left: Project,
   openId: string,
 ): Promise<void> {
-  if (left.id === openId || !isBlankProject(left)) return;
+  if (left.id === openId) return;
   // The project open at the very start is not stored yet, so there is nothing to forget.
   if ((await store.readProjectText(parts.database, left.id)) === undefined) return;
   await store.deleteProject(parts.database, left.id);

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isUntouchedProject } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { Lesson } from '../lesson';
 import { findMissingPlugins, openLessonStep } from '../open-lesson';
@@ -31,9 +32,10 @@ export function useLessonOpening(api: PluginApi) {
     setStatus(loadLesson(api, lesson));
     setScreen({ kind: 'lesson', number: lesson.number });
   };
-  // Opening a lesson replaces the workspace, so it asks first unless the workspace is empty.
+  // Opening a lesson replaces the workspace, so it asks first unless there is nothing of the user's in it.
   const askToOpen = (lesson: Lesson) => {
-    if (api.program.read().stacks.length === 0) open(lesson);
+    const project = api.program.read();
+    if (project.stacks.length === 0 || isUntouchedProject(project)) open(lesson);
     else setAsking(lesson);
   };
   const chooseHalf = (half: Half) => {
