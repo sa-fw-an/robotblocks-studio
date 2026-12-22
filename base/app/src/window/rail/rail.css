@@ -195,6 +195,15 @@
   padding: 4px 10px 16px;
 }
 
+/* The search box brings the room above it with it, so no row shows through over it as the list scrolls. */
+.rbs-side-panel-list:has(> .rbs-list-search-bar) {
+  padding-block-start: 0;
+}
+
+.rbs-side-panel-list > .rbs-list-search-bar {
+  padding-block-start: 0.5rem;
+}
+
 /* The Add view: each plugin the preset leaves out, with its colour, its one line and its switch. */
 .rbs-add-list {
   margin: 0;
