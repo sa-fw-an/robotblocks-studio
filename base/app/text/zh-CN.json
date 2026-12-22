@@ -105,7 +105,7 @@
       "savedWhen": "保存于 {when}",
       "savedJustNow": "刚刚保存",
       "newProject": "新项目",
-      "newProjectAbout": "从一个空白工作空间开始",
+      "newProjectAbout": "从几个积木开始",
       "examples": "示例",
       "examplesAbout": "打开一个可以直接播放的项目",
       "myProjects": "我的项目",
@@ -141,7 +141,9 @@
     "normal": "正常",
     "slow": "慢速",
     "speedNow": "{slow}（现在 {speed}）",
-    "noStartHint": "先添加一个“开始”积木，再按播放。",
+    "emptyHint": "把积木拖到这里，或打开{examples}。",
+    "noStartHint": "播放需要一个“开始”积木。",
+    "addStart": "添加“开始”积木",
     "runStatus": {
       "running": "正在运行",
       "paused": "已暂停",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "常规",
         "look": "外观和大小",
-        "plugins": "插件"
+        "online": "在线",
+        "plugins": "积木和工具"
       },
       "reset": "恢复默认",
       "scope": {
-        "user": "所有项目",
         "project": "这个项目"
       },
       "range": "从 {min} 到 {max}。",
@@ -270,14 +272,14 @@
       "label": "项目",
       "button": "{title}，项目菜单",
       "close": "关闭项目菜单",
-      "save": "保存",
-      "saveHelp": "在这台设备上保存为文件。",
-      "saveCopy": "保存副本",
-      "saveCopyHelp": "一个有相同积木的新文件。",
+      "save": "下载文件",
+      "saveHelp": "你的项目会自动保存。文件可以留着，也可以分享。",
+      "saveCopy": "下载副本",
+      "saveCopyHelp": "另一个文件，名称由你来取。",
       "open": "打开…",
       "openHelp": "从“我的项目”或文件打开项目。",
       "newProject": "新建",
-      "newProjectHelp": "从一个空白工作空间开始。",
+      "newProjectHelp": "从几个积木开始。",
       "examples": "示例…",
       "examplesHelp": "现成的项目，可以播放和修改。",
       "export": "导出…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "保存到文件"
+          "action": "下载文件"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "积木",
       "tools": "工具",
       "add": "添加",
-      "addTitle": "添加插件",
+      "moreBlocks": "更多积木",
+      "moreTools": "更多工具",
       "showPanel": "显示侧边面板",
       "hidePanel": "隐藏侧边面板",
-      "nothingToAdd": "所有插件都已经在你的组合里了"
+      "nothingToAdd": "这里的都已经在你的组合里了"
     },
     "phone": {
       "bar": "视图",

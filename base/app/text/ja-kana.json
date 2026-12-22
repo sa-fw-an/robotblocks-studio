@@ -105,7 +105,7 @@
       "savedWhen": "{when} に ほぞん",
       "savedJustNow": "いま ほぞん しました",
       "newProject": "あたらしい プロジェクト",
-      "newProjectAbout": "からっぽの ワークスペースで はじめる",
+      "newProjectAbout": "すこしの ブロックから はじめる",
       "examples": "プロジェクトの みほん",
       "examplesAbout": "すぐに じっこう できる プロジェクトを ひらく",
       "myProjects": "じぶんの プロジェクト",
@@ -130,10 +130,11 @@
       "blocks": "ブロック",
       "tools": "ツール",
       "add": "ついか",
-      "addTitle": "プラグインを ついか",
+      "moreBlocks": "ほかの ブロック",
+      "moreTools": "ほかの ツール",
       "showPanel": "サイド パネルを だす",
       "hidePanel": "サイド パネルを かくす",
-      "nothingToAdd": "プラグインは ぜんぶ もう はいって います"
+      "nothingToAdd": "ここに ある ものは ぜんぶ もう はいって います"
     },
     "phone": {
       "bar": "ひょうじ",
@@ -170,7 +171,9 @@
     "normal": "ふつう",
     "slow": "ゆっくり",
     "speedNow": "{slow}（いまは {speed}）",
-    "noStartHint": "スタート ブロックを ついかして、じっこうを おしてね。",
+    "emptyHint": "ブロックを ここに ドラッグするか、{examples}を ひらいてね。",
+    "noStartHint": "じっこうには スタート ブロックが いるよ。",
+    "addStart": "スタート ブロックを ついか",
     "runStatus": {
       "running": "じっこうちゅう",
       "paused": "いちじ ていしちゅう",
@@ -222,11 +225,11 @@
       "sections": {
         "general": "ぜんぱん",
         "look": "みためと おおきさ",
-        "plugins": "プラグイン"
+        "online": "オンライン",
+        "plugins": "ブロックと ツール"
       },
       "reset": "さいしょの せっていに もどす",
       "scope": {
-        "user": "すべての プロジェクト",
         "project": "この プロジェクト"
       },
       "range": "{min} から {max} まで。",
@@ -299,14 +302,14 @@
       "label": "プロジェクト",
       "button": "{title}、プロジェクト メニュー",
       "close": "プロジェクト メニューを とじる",
-      "save": "ほぞん する",
-      "saveHelp": "この きかいに ファイルとして のこします。",
-      "saveCopy": "コピーを ほぞん",
-      "saveCopyHelp": "おなじ ブロックの あたらしい ファイル。",
+      "save": "ファイルを ダウンロード",
+      "saveHelp": "プロジェクトは じぶんで ほぞん されます。ファイルは とって おいたり、わたしたり できます。",
+      "saveCopy": "コピーを ダウンロード",
+      "saveCopyHelp": "すきな なまえで もう ひとつ ファイルを つくります。",
       "open": "ひらく…",
       "openHelp": "じぶんの プロジェクトか ファイルから プロジェクトを ひらく。",
       "newProject": "あたらしく",
-      "newProjectHelp": "からっぽの ワークスペースで はじめる。",
+      "newProjectHelp": "すこしの ブロックから はじめる。",
       "examples": "みほん…",
       "examplesHelp": "じっこう したり かえたり できる できあがった プロジェクト。",
       "export": "エクスポート…",
@@ -356,7 +359,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "ファイルに ほぞん"
+          "action": "ファイルを ダウンロード"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

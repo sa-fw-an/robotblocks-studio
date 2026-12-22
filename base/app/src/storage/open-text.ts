@@ -2,7 +2,7 @@ import type { ReplaceKeeper } from '@rbs/plugin-api';
 import type { AssetFiles, OpenProblem } from '@rbs/program';
 import { blobWrites } from './asset-blobs';
 import type { Autosave } from './autosave';
-import { forgetLeftBlankProject } from './blank-project';
+import { forgetLeftBlankProject, isOpenProjectBlank } from './blank-project';
 import type { OtherTabs } from './other-tabs';
 import * as store from './project-store';
 import type { ProjectStorageParts } from './project-storage';
@@ -24,11 +24,12 @@ export function saveProjectText(running: Running): string {
 export async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
   await running.autosave.flush();
   const left = running.program.read();
+  const isLeftBlank = isOpenProjectBlank(running.program);
   const problems = running.program.open(projectText);
   const id = running.program.read().id;
   running.otherTabs.announce(id);
   await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
-  await forgetLeftBlankProject(running, left, id);
+  if (isLeftBlank) await forgetLeftBlankProject(running, left, id);
   return problems;
 }
 
@@ -45,16 +46,17 @@ export async function openAsNewEntry(
   return problems;
 }
 
-// Only a project with blocks has anything worth keeping. Each keeper finishes before the next one starts.
+// Only a project with blocks the user made has anything worth keeping. Each keeper finishes before the next one starts.
 async function keepOldProject(running: Running, keepers: readonly ReplaceKeeper[], title: string) {
-  if (running.program.read().stacks.length === 0) return;
+  const { program } = running;
+  if (program.read().stacks.length === 0 || isOpenProjectBlank(program)) return;
   for (const keep of keepers) await keep({ title });
 }
 
 /** Puts another project into the open one: its blocks, files, title and last change, under the open project's
     id and creation date, so My Projects keeps one card for it. The plugins' keepers run first, so they can keep a
-    copy of the old one, like a save point, and `app.projectReplaced` tells them once it is done. The old device file is forgotten: Save writes to it only if it is
-    opened again. */
+    copy of the old one, like a save point, and `app.projectReplaced` tells plugins once it is done. The old device
+    file is forgotten: Save writes to it only if it is opened again. */
 export async function replaceOpenProject(
   running: Running,
   projectText: string,

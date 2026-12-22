@@ -16,6 +16,7 @@ import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
 import { keepUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
+import type { FirstBlocks } from '../src/storage/index';
 import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { Program } from '@rbs/program';
@@ -31,6 +32,8 @@ type WindowOptions = {
   isLinkVisit?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
+  addStartBlock?: () => void;
+  firstBlocks?: () => FirstBlocks;
   examples?: readonly ExampleProject[];
 };
 
@@ -111,10 +114,8 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = keepUserSettings(
-    fakeStorage.storage,
-    await fakeStorage.storage.readUserSettings(),
-  );
+  const { storage } = fakeStorage;
+  const userSettings = keepUserSettings(storage, await storage.readUserSettings());
   const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
@@ -124,9 +125,10 @@ async function startWindowParts(options: WindowOptions) {
     onOpenElsewhere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => listReplaceKeepers(kernel.registry),
+    firstBlocks: options.firstBlocks,
   });
   // The fake keeps the settings and the save state, so tests can read and send them.
-  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
+  const projectStorage = { ...realStorage, appStorage: storage };
   return {
     kernel,
     program,
@@ -149,6 +151,7 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
+      <section data-plugin-group="blocks" />
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button
@@ -186,6 +189,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
+    addStartBlock: options.addStartBlock,
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,

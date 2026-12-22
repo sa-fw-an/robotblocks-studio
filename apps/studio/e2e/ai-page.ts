@@ -87,7 +87,7 @@ export async function openAsk(page: Page, mode = 'Helper', address = AI_SERVER):
   await pickPreset(page, 'Studio');
   await turnOnPlugins(page, ['Ask']);
   await setServerAddress(page, address);
-  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await page.getByRole('button', { name: 'Ask AI' }).click();
   const ask = page.getByRole('dialog', { name: 'Ask' });
   await expect(ask).toBeVisible();
   // The mode list closes when its button moves, so it opens once Ask has slid into place.

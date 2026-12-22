@@ -17,8 +17,8 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
 - **Thread memory:** which turtle the thread drives, and what the `fill`, `hollow-line` and `wrap`
   mouths have switched on.
 - **Project setting:** `wrapAtEdges`, on for new projects; an upgrade step to version 2 turns it off in older ones.
-- **Stage button:** Wrap (`wrap-button.tsx`) in `stage.buttons` switches `wrapAtEdges` as one undoable step.
-- **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's turtle at its start place on the stage as soon as its thread starts, before any block runs. A stack with no `start` block shows its turtle the first time the turtle moves.
+- **Stage View menu:** Wrap (`wrap-switch.ts`), offered through `stage.viewMenu`, switches `wrapAtEdges` as one undoable step.
+- **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's turtle at its start place on the stage as soon as its thread starts, before any block runs. A stack with no `start` block shows its turtle the first time the turtle moves. While stopped, each `start` stack's turtle already waits there, from when its project opens or its block is added until the stack is deleted (`waiting-turtles.ts`).
 
 Arcs and curves are drawn as many short straight steps. An arc takes one step for each 5 degrees. A bezier takes more steps the more it bends: at least 12, and 3 times the square root of how much longer the way through its control points is than the straight way (`curves.ts`).
 
@@ -117,7 +117,7 @@ An old project's start blocks bring their saved turtle place and heading through
 
 ## Needs
 
-- `stage`: the turtles draw on it, booking each line and each move of their picture at its run time. The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the stage and books its effects. `stage.pointer` tells it of clicks on a turtle and lets it be dragged.
+- `stage`: the turtles draw on it, booking each line and each move of their picture at its run time. The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the stage and books its effects. `stage.pointer` tells it of clicks on a turtle and lets it be dragged. `stage.viewMenu` shows its Wrap.
 
 ## Optional needs
 

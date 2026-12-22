@@ -105,7 +105,7 @@
       "savedWhen": "{when} waqaychatawa",
       "savedJustNow": "Jichhak waqaychatawa",
       "newProject": "Machaq proyecto",
-      "newProjectAbout": "Ch'usa irnaqañ chiqampi qalltaña",
+      "newProjectAbout": "Mä qawqha bloquenakampi qalltaña",
       "examples": "Ejemplonaka",
       "examplesAbout": "Waqachañatak wakicht'at mä proyecto jist'araña",
       "myProjects": "Proyectonakaja",
@@ -130,10 +130,11 @@
       "blocks": "Bloquenaka",
       "tools": "Herramientanaka",
       "add": "Yapxataña",
-      "addTitle": "Pluginanak yapxataña",
+      "moreBlocks": "Juk'amp bloquenaka",
+      "moreTools": "Juk'amp herramientanaka",
       "showPanel": "Thiyan panel uñacht'ayaña",
       "hidePanel": "Thiyan panel imantaña",
-      "nothingToAdd": "Taqi pluginanakax juma tamaman utjxiwa"
+      "nothingToAdd": "Taqi akankirinakax juma tamaman utjxiwa"
     },
     "phone": {
       "bar": "Uñjañanaka",
@@ -170,7 +171,9 @@
     "normal": "Sapakuti",
     "slow": "K'achata",
     "speedNow": "{slow} (jichhax {speed})",
-    "noStartHint": "Mä Qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am.",
+    "emptyHint": "Mä bloque akar qatatim, jan ukax {examples} jist'aram.",
+    "noStartHint": "Waqachiyatakix mä Qalltaña bloque munasi.",
+    "addStart": "Qalltaña bloque yapxataña",
     "runStatus": {
       "running": "Sarantaski",
       "paused": "Sayt'atawa",
@@ -222,11 +225,11 @@
       "sections": {
         "general": "Taqinitaki",
         "look": "Uñnaqa, jach'a jisk'a",
-        "plugins": "Pluginanaka"
+        "online": "Internet",
+        "plugins": "Bloquenaka, herramientanaka"
       },
       "reset": "Nayrir wakicht'awinakar kutt'ayaña",
       "scope": {
-        "user": "Taqi proyectonaka",
         "project": "Aka proyecto"
       },
       "range": "{min} ukat {max} kama.",
@@ -299,14 +302,14 @@
       "label": "Proyecto",
       "button": "{title}, proyecto menú",
       "close": "Proyecto menú wisq'ay",
-      "save": "waqaychay",
-      "saveHelp": "Aka aparaton mä archiwjam imaña.",
-      "saveCopy": "Mä copia waqaychaña",
-      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "save": "Mä archiwu apaqaña",
+      "saveHelp": "Proyectomax pachpakiw waqaychasi. Archiwux imañamataki jan ukax churañamatakiwa.",
+      "saveCopy": "Mä copia apaqaña",
+      "saveCopyHelp": "Payïr archiwu, kuna sutinïñapsa jumaw ajllta.",
       "open": "Jist'araña…",
       "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
       "newProject": "Machaqa",
-      "newProjectHelp": "Ch'usa irnaqañ chiqampi qalltaña.",
+      "newProjectHelp": "Mä qawqha bloquenakampi qalltaña.",
       "examples": "Ejemplonaka…",
       "examplesHelp": "Waqachañataki, mayjt'ayañatak wakicht'at proyectonaka.",
       "export": "Hurquña…",
@@ -356,7 +359,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Mä archiwur waqaychaña"
+          "action": "Mä archiwu apaqaña"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

@@ -2,9 +2,8 @@ import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { chooseFromProjectMenu } from './project-menu-page';
 
-// Opening over a project with blocks asks "Replace or merge?"; the helpers below replace, as opening did before.
-// The question shows at once, or the dialog it was opened from closes, or another question shows.
-async function replaceIfAsked(page: Page, openedFrom: Locator): Promise<void> {
+/** Answers Replace when opening over a project with blocks asks "Replace or merge?". The question shows at once, or the dialog it was opened from closes, or another question shows. */
+export async function replaceIfAsked(page: Page, openedFrom: Locator): Promise<void> {
   const question = page.getByRole('alertdialog', { name: 'Replace or merge?' });
   const anyQuestion = page.getByRole('alertdialog');
   await expect

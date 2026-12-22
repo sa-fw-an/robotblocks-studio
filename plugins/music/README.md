@@ -71,7 +71,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 ## Needs
 
 - `sound`: plays every note at its exact time.
-- `stage` (optional): `show-staff` shows its staff grid through the stage's `stage.grids` service. Without the stage, the block stops with an error. At start the plugin offers the six staffs in the stage window's Grid menu, under "Staffs" (`staff-choices.ts`). Chosen there, a staff shows no key signature, since no key is playing.
+- `stage` (optional): `show-staff` shows its staff grid through the stage's `stage.grids` service. Without the stage, the block stops with an error. At start the plugin offers the six staffs in the stage window's View menu, under "Staffs" (`staff-choices.ts`). Chosen there, a staff shows no key signature, since no key is playing.
 - Beat hooks start `logic.action` stacks by name, so they need the logic plugin's actions.
 
 ## Services it gives

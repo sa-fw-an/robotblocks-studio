@@ -21,6 +21,13 @@ export type AutosaveParts = {
   appVersion: string;
 };
 
+// Never the very time the project was made, as that would say it is still untouched.
+function changeTime(created: string): string {
+  const now = new Date();
+  if (now.toISOString() !== created) return now.toISOString();
+  return new Date(now.getTime() + 1).toISOString();
+}
+
 function isQuotaError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'QuotaExceededError';
 }
@@ -76,11 +83,15 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
   const timers = makeSaveTimers(saveNow);
 
+  function writeChangeTime(): void {
+    parts.program.setModified(changeTime(parts.source.read().created));
+  }
+
   // A failed write keeps the project safe in memory; the banner asks for a download.
   async function saveNow(): Promise<void> {
     timers.clear();
     saveStates.tell('saving');
-    parts.program.setModified(new Date().toISOString());
+    writeChangeTime();
     parts.program.setAppVersion(parts.appVersion);
     try {
       await parts.database.write(projectWrites(parts.program.save()));
@@ -98,7 +109,10 @@ export function startAutosave(parts: AutosaveParts): Autosave {
 
   // Only edits are saved: opening or renaming a project must not change its last-changed time.
   parts.source.subscribe((update) => {
-    if (update.kind === 'changed') timers.schedule();
+    if (update.kind !== 'changed') return;
+    // At once, not only at the save, so Home shows a project as changed straight after its first edit.
+    writeChangeTime();
+    timers.schedule();
   });
   saveWhenPageHides(flush);
   return {

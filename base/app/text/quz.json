@@ -105,7 +105,7 @@
       "savedWhen": "Waqaychasqa {when}",
       "savedJustNow": "Kunallan waqaychasqa",
       "newProject": "Nuevo proyecto",
-      "newProjectAbout": "Ch’usaq llamkana pampawan qallariy",
+      "newProjectAbout": "Wakin bloquekunawan qallariy",
       "examples": "Qhawarinakuna",
       "examplesAbout": "Waqachinapaq listo proyectota kichay",
       "myProjects": "Mis proyectos",
@@ -141,7 +141,9 @@
     "normal": "Sapa kuti hina",
     "slow": "Pisi pisi",
     "speedNow": "{slow} (kunan {speed})",
-    "noStartHint": "Huk Qallariy bloqueta yapay, chaymantataq Waqachiyta ñit’iy.",
+    "emptyHint": "Huk bloqueta kayman aysay, utaq {examples} kichay.",
+    "noStartHint": "Waqachinapaq huk Qallariy bloque necesitakun.",
+    "addStart": "Qallariy bloqueta yapay",
     "runStatus": {
       "running": "Purichkan",
       "paused": "Sayaykachisqa",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "Llapanpaq",
         "look": "Rikchaynin, sayaynin ima",
-        "plugins": "Yapanakuna"
+        "online": "Internet",
+        "plugins": "Bloquekuna, llamk’anakuna"
       },
       "reset": "Ñawpaq kasqanman kutichiy",
       "scope": {
-        "user": "Llapan proyectokuna",
         "project": "Kay proyecto"
       },
       "range": "{min} manta {max} kama.",
@@ -270,14 +272,14 @@
       "label": "Proyecto",
       "button": "{title}, proyectopa menún",
       "close": "Proyectopa menúnta wisq’ay",
-      "save": "waqaychay",
-      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
-      "saveCopy": "Huk copiata waqaychay",
-      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "save": "Huk archivota uraykachiy",
+      "saveHelp": "Proyectoykiqa kikillanmanta waqaychakun. Archivoqa qanpaq, waqaychanaykipaq utaq qunaykipaq.",
+      "saveCopy": "Huk copiata uraykachiy",
+      "saveCopyHelp": "Iskay ñiqin archivo, akllasqayki sutiwan.",
       "open": "Kichay…",
       "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
       "newProject": "Musuq",
-      "newProjectHelp": "Ch’usaq llamkana pampawan qallariy.",
+      "newProjectHelp": "Wakin bloquekunawan qallariy.",
       "examples": "Qhawarinakuna…",
       "examplesHelp": "Waqachinapaq, t’ikranapaq ima listo proyectokuna.",
       "export": "Hawaman hurquy…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Archivopi waqaychay"
+          "action": "Huk archivota uraykachiy"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "Bloquekuna",
       "tools": "Llamk’anakuna",
       "add": "Yapay",
-      "addTitle": "Yapanakunata yapay",
+      "moreBlocks": "Aswan bloquekuna",
+      "moreTools": "Aswan llamk’anakuna",
       "showPanel": "Waqta panelta rikuchiy",
       "hidePanel": "Waqta panelta pakay",
-      "nothingToAdd": "Llapan yapanakunaqa ñam huñuykipi kachkan"
+      "nothingToAdd": "Kaypi kaqkunaqa llapanmi ñam huñuykipi kachkan"
     },
     "phone": {
       "bar": "Qhawanakuna",

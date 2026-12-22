@@ -63,7 +63,7 @@ export type ToolsApi = {
   showBlock(id: BlockId): void;
   /** Opens the side panel at a palette by its full name, like `logic.flow`, as choosing it in the rail does. */
   showPalette(fullName: string): void;
-  /** Opens Settings at General, where the server address is, as the gear does. */
+  /** Opens Settings at Online, where the server address is, as the gear does. */
   openSettings(): void;
   /** Starts a run exactly as the Play button does. Gives false, and plays nothing, when no stack starts on Play. */
   play(): Promise<boolean>;

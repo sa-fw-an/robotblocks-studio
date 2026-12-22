@@ -54,7 +54,7 @@ Every plugin depends on `@rbs/plugin-api`. When you change it:
 ## Words and colours in the base
 
 - Words a user sees: `base/app/text/en.json`, plus `es.json` and `ar.json`.
-- Colours: only in `base/app/src/themes/` (`light.json`, `dark.json`, `high-contrast.json`).
+- Colours: only in `base/app/src/themes/` (`light.json`, `dark.json`, `high-contrast.json`). If you change a page or text colour, change it in `first-paint.css` too: the splash uses it before any code has loaded.
 
 ## Tests
 

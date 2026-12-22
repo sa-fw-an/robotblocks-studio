@@ -105,7 +105,7 @@
       "savedWhen": "Gespeichert {when}",
       "savedJustNow": "Gerade gespeichert",
       "newProject": "Neues Projekt",
-      "newProjectAbout": "Mit einem leeren Arbeitsplatz anfangen",
+      "newProjectAbout": "Mit ein paar Blöcken anfangen",
       "examples": "Beispiele",
       "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
       "myProjects": "Meine Projekte",
@@ -141,7 +141,9 @@
     "normal": "Normal",
     "slow": "Langsam",
     "speedNow": "{slow} (gerade {speed})",
-    "noStartHint": "Füge einen Starten-Block hinzu und drück dann Spielen.",
+    "emptyHint": "Zieh einen Block hierher oder öffne {examples}.",
+    "noStartHint": "Spielen braucht einen Starten-Block.",
+    "addStart": "Starten-Block hinzufügen",
     "runStatus": {
       "running": "Läuft",
       "paused": "Pausiert",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "Allgemein",
         "look": "Aussehen und Größe",
-        "plugins": "Plugins"
+        "online": "Online",
+        "plugins": "Blöcke und Werkzeuge"
       },
       "reset": "Auf Standard zurücksetzen",
       "scope": {
-        "user": "Alle Projekte",
         "project": "Dieses Projekt"
       },
       "range": "Von {min} bis {max}.",
@@ -270,14 +272,14 @@
       "label": "Projekt",
       "button": "{title}, Projektmenü",
       "close": "Projektmenü schließen",
-      "save": "Speichern",
-      "saveHelp": "Als Datei auf diesem Gerät behalten.",
-      "saveCopy": "Kopie speichern",
-      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "save": "Datei herunterladen",
+      "saveHelp": "Dein Projekt speichert sich von selbst. Eine Datei kannst du behalten oder teilen.",
+      "saveCopy": "Kopie herunterladen",
+      "saveCopyHelp": "Eine zweite Datei unter einem Namen, den du wählst.",
       "open": "Öffnen…",
       "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
       "newProject": "Neu",
-      "newProjectHelp": "Mit einem leeren Arbeitsplatz anfangen.",
+      "newProjectHelp": "Mit ein paar Blöcken anfangen.",
       "examples": "Beispiele…",
       "examplesHelp": "Fertige Projekte zum Spielen und Verändern.",
       "export": "Exportieren…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "In eine Datei speichern"
+          "action": "Datei herunterladen"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "Blöcke",
       "tools": "Werkzeuge",
       "add": "Hinzufügen",
-      "addTitle": "Plugins hinzufügen",
+      "moreBlocks": "Mehr Blöcke",
+      "moreTools": "Mehr Werkzeuge",
       "showPanel": "Seitenleiste zeigen",
       "hidePanel": "Seitenleiste verstecken",
-      "nothingToAdd": "Jedes Plugin ist schon in deiner Auswahl"
+      "nothingToAdd": "Alles hier ist schon in deiner Auswahl"
     },
     "phone": {
       "bar": "Ansichten",

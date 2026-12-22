@@ -60,6 +60,7 @@ export { makeKeyboardParts } from './editor/keyboard-parts';
 export type { BlockEditor, EditorState } from './editor/block-editor';
 export { BlockHelpList } from './editor/block-help-list';
 export { HiddenProblemNotice } from './editor/hidden-problem';
+export { findAddStartBlock } from './editor/add-start-block';
 export { showBlock } from './editor/show-block';
 export { PaletteBar } from './editor/palette-bar';
 export { findSpots } from './editor/spots';

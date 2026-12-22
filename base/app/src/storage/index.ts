@@ -11,6 +11,7 @@ export type { MyProjectsProps } from './my-projects';
 export type { ChooseForSameProject, SameProjectChoice } from './project-files';
 export { startProjectStorage } from './project-storage';
 export type { ReadAssetFile } from './example-assets';
+export type { FirstBlocks } from './new-project';
 export type { ProjectStorage, ProjectStorageParts } from './project-storage';
 export type { ProjectSummary } from './project-store';
 export { SaveStatus } from './save-status';

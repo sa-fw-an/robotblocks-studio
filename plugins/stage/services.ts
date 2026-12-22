@@ -222,16 +222,30 @@ export type StageRowGrid = {
   marks: readonly StageGridMark[];
 };
 
-/** A grid another plugin offers in the stage window's Grid menu. `name` is a full name, like `music.treble`. */
+/** A grid another plugin offers in the stage window's View menu. `name` is a full name, like `music.treble`. */
 export type StageGridChoice = { name: string; words: () => string; grid: () => StageRowGrid };
 
-/** Grids another plugin offers in the Grid menu, under one heading. `words` give the current language's words. */
+/** Grids another plugin offers in the View menu, under one heading. `words` give the current language's words. */
 export type StageGridOffer = { heading: () => string; choices: readonly StageGridChoice[] };
 
 /** The `stage.grids` service: grids other plugins make, shown in place of the stage's own grid. */
 export type StageGridsService = {
   /** Books showing a row grid at a run time. A `show-grid` block puts the stage's own grid back. */
   showRowGrid(at: number, grid: StageRowGrid): void;
-  /** Lists more grids in the stage window's Grid menu, after the stage's own. Call it in `start`. */
+  /** Lists more grids in the stage window's View menu, after the stage's own. Call it in `start`. */
   offerGrids(offer: StageGridOffer): void;
+};
+
+/** An on/off choice another plugin adds to the stage window's View menu. `name` is a full name, like `turtle.wrap`; `words` gives the current language's words. */
+export type StageViewSwitch = {
+  name: string;
+  words: () => string;
+  isOn: () => boolean;
+  press: () => void;
+};
+
+/** The `stage.viewMenu` service: more in the stage window's View menu, so its header stays short. */
+export type StageViewMenuService = {
+  /** Adds an on/off choice to the View menu, ticked while `isOn` says yes. Call it in `start`. */
+  offerSwitch(offered: StageViewSwitch): void;
 };

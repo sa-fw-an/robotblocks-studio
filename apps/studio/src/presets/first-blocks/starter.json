@@ -1,0 +1,16 @@
+{
+  "stacks": [{ "top": "b1", "x": 24, "y": 24 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "b2" } },
+    "b2": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b3" } },
+    "b3": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b4" },
+      "next": "b5"
+    },
+    "b4": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b5": { "name": "turtle.forward", "slots": { "steps": 250 }, "next": "b6" },
+    "b6": { "name": "turtle.right", "slots": { "degrees": 90 } }
+  }
+}

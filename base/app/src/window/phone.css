@@ -47,7 +47,7 @@
 
 .rbs-window[data-phone-view] .rbs-run-hint {
   flex-basis: 100%;
-  text-align: center;
+  justify-content: center;
 }
 
 /* The palette bar is a drawer over the workspace, opened from the bottom bar. */
@@ -135,7 +135,19 @@
 }
 
 .rbs-window[data-phone-view='tools'] .rbs-side-panels {
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A phone has no rail, so Add stays at the foot of its Tools tab while the tools scroll. */
+.rbs-side-panels .rbs-phone-add {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--rbs-touch);
+  margin: 0.5rem 0.625rem;
 }
 
 .rbs-side-panels .rbs-status-bar {

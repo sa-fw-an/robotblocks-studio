@@ -1,0 +1,23 @@
+/* The first visit's small card. It borrows the slides' look (tour-slides.css) and sits where welcome-tour.tsx puts it. */
+
+.tour-slides.tour-welcome {
+  inset: auto;
+  gap: 0.5rem;
+  width: min(23rem, calc(100vw - 24px));
+  height: auto;
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.tour-welcome .tour-words h3 {
+  font-size: 1rem;
+}
+
+/* Three lines are kept for the words, so the arrows don't jump between slides. */
+.tour-welcome .tour-words p:not(.tour-only-spoken) {
+  min-height: 4.5em;
+  font-size: 0.9375rem;
+}

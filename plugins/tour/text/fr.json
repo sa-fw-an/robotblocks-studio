@@ -12,7 +12,7 @@
     "workspace": "Voici l'espace de travail. Emboîte des blocs ici pour faire ton programme.",
     "play": "Appuie sur Jouer pour lancer ton programme, et sur Arrêter pour le finir.",
     "stage": "La scène montre ce que ton programme dessine et fait bouger.",
-    "settings": "Paramètres contient ta langue, l'apparence et la taille de la fenêtre, et les extensions. Tu peux refaire cette visite avec le bouton juste à côté."
+    "settings": "Paramètres contient ta langue, l'apparence et la taille de la fenêtre, et les extensions. Tu peux refaire cette visite depuis Aide."
   },
   "slidesTitle": "Visite de bienvenue",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "Plus",
     "settings": "Paramètres",
     "projectMenu": {
-      "save": "Enregistrer",
-      "saveHelp": "Le garder comme fichier sur cet appareil.",
-      "saveCopy": "Enregistrer une copie",
-      "saveCopyHelp": "Un nouveau fichier avec les mêmes blocs.",
+      "save": "Télécharger un fichier",
+      "saveHelp": "Ton projet s'enregistre tout seul. Le fichier est à garder ou à partager.",
+      "saveCopy": "Télécharger une copie",
+      "saveCopyHelp": "Un deuxième fichier, avec le nom que tu choisis.",
       "open": "Ouvrir…",
       "openHelp": "Un projet de Mes projets ou un fichier.",
       "newProject": "Nouveau",
-      "newProjectHelp": "Commencer avec un espace de travail vide.",
+      "newProjectHelp": "Commencer avec quelques blocs prêts à jouer.",
       "examples": "Exemples…",
       "examplesHelp": "Des projets tout prêts à jouer et à changer.",
       "savePoints": "Points de sauvegarde…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Enregistré à l'instant",
     "continue": "Continuer",
     "newProject": "Nouveau projet",
-    "newProjectAbout": "Commencer avec un espace de travail vide",
+    "newProjectAbout": "Commencer avec quelques blocs prêts à jouer",
     "examples": "Exemples",
     "examplesAbout": "Ouvrir un projet prêt à jouer",
     "planet": "Planète",
@@ -76,6 +76,7 @@
     "flow": "Flux",
     "action": "Action",
     "graphics": "Graphismes",
+    "takeTour": "Faire une visite",
     "blockHelp": "Aide des blocs",
     "shortcuts": "Raccourcis clavier",
     "about": "À propos",
@@ -92,8 +93,7 @@
     "zoomOut": "Dézoomer",
     "zoomIn": "Agrandir",
     "stage": "Scène",
-    "grid": "Grille",
-    "wrap": "Les tortues traversent les bords de la scène",
+    "view": "Affichage",
     "clear": "Effacer la scène",
     "minimizeStage": "Réduire la scène",
     "maximizeStage": "Agrandir la scène au maximum",
@@ -120,7 +120,7 @@
     "askStatus": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
     "general": "Général",
     "look": "Apparence et taille",
-    "plugins": "Extensions",
+    "plugins": "Blocs et outils",
     "theme": "Thème",
     "light": "Clair",
     "dark": "Sombre",
@@ -130,6 +130,14 @@
     "right": "droite",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Ces blocs sont un petit programme. Fais glisser des blocs pour les assembler ou les séparer.",
+    "changeTitle": "Change une valeur",
+    "change": "Appuie sur un nombre dans un bloc et choisis-en un autre. Puis appuie sur Jouer pour voir ce qui a changé.",
+    "findBlocks": "Chaque palette contient des blocs. Ouvre-en une, puis fais glisser un bloc.",
+    "keepTitle": "Continue",
+    "keep": "Ton projet s’enregistre tout seul. Les exemples sont dans le menu sous son nom, et la visite complète est dans Aide."
   },
   "slides": {
     "welcome": {
@@ -142,7 +150,7 @@
     },
     "picker": {
       "title": "Qui crée aujourd'hui ?",
-      "text": "La première fois que tu viens, tu choisis qui crée aujourd'hui : Débutant, Musique, Art ou Studio. Ses blocs et ses outils s'affichent en premier. Tu peux le changer quand tu veux dans Paramètres › Extensions › Ce que tu crées."
+      "text": "La première fois que tu viens, tu choisis qui crée aujourd'hui : Débutant, Musique, Art ou Studio. Ses blocs et ses outils s'affichent en premier. Tu peux le changer quand tu veux dans Paramètres › Blocs et outils › Ce que tu crées."
     },
     "home": {
       "title": "Accueil",
@@ -150,11 +158,11 @@
     },
     "toolbar": {
       "title": "La barre d'outils",
-      "text": "Le nom du projet, Annuler et Rétablir sont au début de la barre d'outils. Les boutons pour lancer sont au milieu. À la fin, il y a des boutons comme Aide, la visite et Paramètres. Quand la fenêtre est étroite, les boutons qui ne tiennent pas passent dans Plus."
+      "text": "Le nom du projet, Annuler et Rétablir sont au début de la barre d'outils. Les boutons pour lancer sont au milieu. À la fin, il y a des boutons comme Aide et Paramètres. Quand la fenêtre est étroite, les boutons qui ne tiennent pas passent dans Plus."
     },
     "projectMenu": {
       "title": "Le menu du projet",
-      "text": "Appuie sur le nom du projet pour le renommer. Tu peux aussi Enregistrer le projet comme fichier, Enregistrer une copie, Ouvrir… un autre projet, en commencer un Nouveau, choisir dans Exemples…, revenir à un de ses Points de sauvegarde… ou Exporter… le projet. Tes projets s'enregistrent aussi tout seuls dans ce navigateur."
+      "text": "Appuie sur le nom du projet pour le renommer. Tu peux aussi Télécharger un fichier, Télécharger une copie, Ouvrir… un autre projet, en commencer un Nouveau, choisir dans Exemples…, revenir à un de ses Points de sauvegarde… ou Exporter… le projet. Tes projets s'enregistrent tout seuls dans ce navigateur."
     },
     "palettes": {
       "title": "Palettes",
@@ -186,7 +194,7 @@
     },
     "stageButtons": {
       "title": "Grille, Traverser les bords et Effacer",
-      "text": "Les boutons de la scène : Grille dessine des lignes derrière le dessin, Traverser les bords fait revenir de l'autre côté une tortue qui sort par un bord, et Effacer efface le dessin."
+      "text": "Le menu Affichage, en haut de la scène, contient Grille et Traverser les bords, et Effacer est à côté : Grille dessine des lignes derrière le dessin, Traverser les bords fait revenir de l'autre côté une tortue qui sort par un bord, et Effacer efface le dessin."
     },
     "tools": {
       "title": "Outils",
@@ -194,7 +202,7 @@
     },
     "ask": {
       "title": "Demander",
-      "text": "Demander s'ouvre à côté de tes blocs. L'Assistant répond aux questions et peut créer ou réparer un projet, le Créateur d'airs crée des airs, et Réflexion parle de ce que tu as créé. Demander a besoin d'un serveur : ajoute son adresse dans Paramètres › Général."
+      "text": "Demander s'ouvre à côté de tes blocs. L'Assistant répond aux questions et peut créer ou réparer un projet, le Créateur d'airs crée des airs, et Réflexion parle de ce que tu as créé. Demander a besoin d'un serveur : ajoute son adresse dans Paramètres › En ligne."
     },
     "planetLessons": {
       "title": "Planète et Leçons",
@@ -202,7 +210,7 @@
     },
     "settings": {
       "title": "Paramètres",
-      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Extensions. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
+      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Blocs et outils. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
     },
     "help": {
       "title": "Aide",

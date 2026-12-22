@@ -10,6 +10,7 @@ test('saveFile gives the same bytes Save writes, with the plugins the project us
   const { storage, source } = await startStorage();
   await storage.openLastProject();
   source.apply(addSwim('b1'));
+  await messagesDelivered();
 
   const bytes = await storage.saveFile();
 

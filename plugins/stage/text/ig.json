@@ -3,6 +3,7 @@
   "description": "Ebe a na-ese ihe, ndabere ya na grid ya, na agba.",
   "picture": "Foto ogbo",
   "buttons": {
+    "view": "Nlele",
     "grid": "Grid",
     "clear": "Hichapụ ogbo",
     "clearTitle": "Ị̀ chọrọ ihichapụ ogbo?",

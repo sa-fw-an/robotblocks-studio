@@ -73,7 +73,7 @@ function pressKey(key: string): void {
   fireEvent.keyDown(document.body, { key, ctrlKey: true });
 }
 
-// Opens `file` with Ctrl+O, so the project keeps it for Save.
+// Opens `file` with Ctrl+O, so the project keeps it for the next save.
 async function openWithPicker(file: FakeFileHandle, saved: FakeFileHandle | 'closed') {
   const shown = await showStoredProject('Song');
   const pickers = stubPickers(file, saved);
@@ -120,16 +120,16 @@ test('the first save of a project with no file asks where to save it, named afte
   );
 });
 
-test('Save a copy in the project menu asks for a new file even when the project has one, and Save then uses the new one', async () => {
+test('Download a copy in the project menu asks for a new file even when the project has one, and Download a file then uses the new one', async () => {
   const old = makeProjectFile('Rain');
   const chosen = new FakeFileHandle('New.rbs');
   await openWithPicker(old, chosen);
 
-  chooseInProjectMenu('Save a copy');
+  chooseInProjectMenu('Download a copy');
   await waitFor(() => {
     expect(chosen.written).toHaveLength(1);
   });
-  chooseInProjectMenu('Save');
+  chooseInProjectMenu('Download a file');
 
   await waitFor(() => {
     expect(chosen.written).toHaveLength(2);
@@ -206,14 +206,14 @@ test('My Projects opens a file with the picker and keeps it for Save', async () 
   expect(await projectStorage.fileHandleOf(program.read().id)).toBe(rain);
 });
 
-test('Save a copy shows in the project menu only where the browser has file pickers', async () => {
+test('Download a copy shows in the project menu only where the browser has file pickers', async () => {
   await showStoredProject('Song');
-  expect(within(openProjectMenu()).queryByText('Save a copy')).toBeNull();
+  expect(within(openProjectMenu()).queryByText('Download a copy')).toBeNull();
   cleanup();
 
   stubPickers(makeProjectFile('Rain'), 'closed');
   await showStoredProject('Song');
-  expect(within(openProjectMenu()).getByText('Save a copy')).toBeTruthy();
+  expect(within(openProjectMenu()).getByText('Download a copy')).toBeTruthy();
 });
 
 test('deleting a project forgets its file', async () => {

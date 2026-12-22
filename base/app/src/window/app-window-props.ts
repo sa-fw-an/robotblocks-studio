@@ -67,6 +67,8 @@ export type AppWindowProps = {
   hiddenProblem: (showBlocks: () => void) => ReactNode;
   // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock`.
   showBlock: (block: BlockId) => void;
+  // Adds a block that starts on Play as a new stack and shows it. Undefined when no plugin that is on has one.
+  addStartBlock: (() => void) | undefined;
   palettes: ReactNode;
   workspace: ReactNode;
   // Every block the palettes show, with its help, for Help ▸ Block help.
@@ -85,7 +87,7 @@ export type AppWindowProps = {
   mergeSpot: () => Position;
   // The browser's offer to install the app, which Settings › Project shows.
   installOffer: InstallOffer;
-  // The connection to the server, which Settings › General shows live.
+  // The connection to the server, which Settings › Online shows live.
   serverConnection: Pick<ServerApi, 'connection' | 'watchConnection'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;

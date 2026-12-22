@@ -27,7 +27,8 @@ function sideWidth(widths: number[], itemGap: number): number {
   return total + itemGap * (widths.length - 1);
 }
 
-function fits(toolbar: ToolbarRoom, shown: ToolbarPieceRoom[], hasMore: boolean): boolean {
+/** Whether the toolbar holds its own items and these pieces, with More when `hasMore`. */
+export function fits(toolbar: ToolbarRoom, shown: ToolbarPieceRoom[], hasMore: boolean): boolean {
   const pieces = shown.map((piece) => piece.width);
   const more = hasMore ? [toolbar.moreWidth] : [];
   const start = sideWidth(toolbar.baseStart, toolbar.itemGap);

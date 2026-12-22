@@ -12,7 +12,10 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
+  /* Its own full width even when it opens near an edge, so it is measured, then placed, at the size it shows. */
+  width: max-content;
   min-width: 200px;
+  max-width: calc(100vw - 8px);
   padding: 4px;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);

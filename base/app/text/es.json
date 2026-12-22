@@ -105,7 +105,7 @@
       "savedWhen": "Guardado {when}",
       "savedJustNow": "Guardado hace un momento",
       "newProject": "Proyecto nuevo",
-      "newProjectAbout": "Empieza con un área de trabajo vacía",
+      "newProjectAbout": "Empieza con unos bloques para tocar",
       "examples": "Ejemplos",
       "examplesAbout": "Abre un proyecto listo para tocar",
       "myProjects": "Mis proyectos",
@@ -131,10 +131,11 @@
       "blocks": "Bloques",
       "tools": "Herramientas",
       "add": "Añadir",
-      "addTitle": "Añadir plugins",
+      "moreBlocks": "Más bloques",
+      "moreTools": "Más herramientas",
       "showPanel": "Mostrar el panel lateral",
       "hidePanel": "Ocultar el panel lateral",
-      "nothingToAdd": "Todos los plugins ya están en tu conjunto"
+      "nothingToAdd": "Todo lo de aquí ya está en tu conjunto"
     },
     "phone": {
       "bar": "Vistas",
@@ -169,7 +170,9 @@
     "normal": "Normal",
     "slow": "Lento",
     "speedNow": "{slow} (ahora {speed})",
-    "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
+    "emptyHint": "Arrastra un bloque aquí o abre {examples}.",
+    "noStartHint": "Reproducir necesita un bloque de inicio.",
+    "addStart": "Agregar un bloque de inicio",
     "runStatus": {
       "running": "Funcionando",
       "paused": "En pausa",
@@ -221,11 +224,11 @@
       "sections": {
         "general": "General",
         "look": "Aspecto y tamaño",
-        "plugins": "Complementos"
+        "online": "En línea",
+        "plugins": "Bloques y herramientas"
       },
       "reset": "Volver a lo original",
       "scope": {
-        "user": "Todos los proyectos",
         "project": "Este proyecto"
       },
       "range": "De {min} a {max}.",
@@ -298,14 +301,14 @@
       "label": "Proyecto",
       "button": "{title}, menú del proyecto",
       "close": "Cerrar el menú del proyecto",
-      "save": "Guardar",
-      "saveHelp": "Guárdalo como archivo en este dispositivo.",
-      "saveCopy": "Guardar una copia",
-      "saveCopyHelp": "Un archivo nuevo con los mismos bloques.",
+      "save": "Descargar un archivo",
+      "saveHelp": "Tu proyecto se guarda solo. El archivo es para guardarlo tú o compartirlo.",
+      "saveCopy": "Descargar una copia",
+      "saveCopyHelp": "Otro archivo, con el nombre que elijas.",
       "open": "Abrir…",
       "openHelp": "Un proyecto de Mis proyectos o un archivo.",
       "newProject": "Nuevo",
-      "newProjectHelp": "Empieza con un espacio de trabajo vacío.",
+      "newProjectHelp": "Empieza con unos bloques para tocar.",
       "examples": "Ejemplos…",
       "examplesHelp": "Proyectos listos para tocar y cambiar.",
       "export": "Exportar…",
@@ -422,7 +425,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Guardar en un archivo"
+          "action": "Descargar un archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

@@ -5,8 +5,8 @@ import type { Turtle } from './memory';
 import { turtlePicture } from './turtle-picture';
 import { turtleOfStack } from './turtles';
 
-// A stack topped by this block shows its turtle from the moment it starts.
-const TURTLE_START_BLOCK = 'logic.start';
+/** A stack topped by this block has a turtle on the stage from the start, even before it moves. */
+export const TURTLE_START_BLOCK = 'logic.start';
 
 // In stage units. The picture must stay clear at 32–40 px.
 const TURTLE_SIZE = 40;
@@ -14,12 +14,13 @@ const TURTLE_SIZE = 40;
 // A turtle's sprite id is this and its stack's top block id, like `turtle.s1`.
 const TURTLE_SPRITE = 'turtle.';
 
-// The sprite ids each stage is showing, so `reset` can take the old turtles off it.
+// The stacks whose turtles each stage is showing, so `reset` can take the old turtles off it.
 // A block reaches the stage through its ctx and `reset` through its api; both get the same service.
-const shownOnStage = new WeakMap<StageService, Set<string>>();
+const shownOnStage = new WeakMap<StageService, Set<BlockId>>();
 
-function shownSprites(stage: StageService): Set<string> {
-  const shown = shownOnStage.get(stage) ?? new Set<string>();
+/** The stacks whose turtles are on this stage now. */
+export function shownTurtles(stage: StageService): Set<BlockId> {
+  const shown = shownOnStage.get(stage) ?? new Set<BlockId>();
   shownOnStage.set(stage, shown);
   return shown;
 }
@@ -37,15 +38,13 @@ export function stackOfSprite(sprite: string | undefined): BlockId | undefined {
 
 /** Books the turtle's picture at a place, facing a heading, at a run time. */
 export function showTurtleAt(
-  ctx: Pick<BlockCtx, 'service'>,
+  stage: StageService,
   turtle: Turtle,
   at: number,
   pose: { x: number; y: number; heading: number },
 ): void {
-  const stage = ctx.service<StageService>('stage');
-  const id = turtleSpriteOf(turtle.stack);
-  shownSprites(stage).add(id);
-  stage.showSprite(at, id, {
+  shownTurtles(stage).add(turtle.stack);
+  stage.showSprite(at, turtleSpriteOf(turtle.stack), {
     image: turtlePicture(turtle.shell),
     at: { x: pose.x, y: pose.y },
     heading: pose.heading,
@@ -56,7 +55,7 @@ export function showTurtleAt(
 
 /** Books the turtle's picture where the turtle is now, at this thread's run time. */
 export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
-  showTurtleAt(ctx, turtle, ctx.now(), turtle);
+  showTurtleAt(ctx.service<StageService>('stage'), turtle, ctx.now(), turtle);
 }
 
 /** Puts a start stack's turtle at its start place on the stage when its thread starts, unless it is already made. */
@@ -71,7 +70,7 @@ export function showStartingTurtle(ctx: ThreadStartCtx): void {
 /** Takes every turtle off the stage before a Play, at run time 0. */
 export function hideTurtles(api: PluginApi): void {
   const stage = api.services.get<StageService>('stage');
-  const shown = shownSprites(stage);
-  for (const id of shown) stage.hideSprite(0, id);
+  const shown = shownTurtles(stage);
+  for (const stack of shown) stage.hideSprite(0, turtleSpriteOf(stack));
   shown.clear();
 }

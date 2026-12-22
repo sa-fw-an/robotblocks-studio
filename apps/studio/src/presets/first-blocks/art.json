@@ -1,0 +1,10 @@
+{
+  "stacks": [{ "top": "b1", "x": 24, "y": 24 }],
+  "blocks": {
+    "b1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "b2" } },
+    "b2": { "name": "turtle.right", "slots": { "degrees": 18 }, "next": "b3" },
+    "b3": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b4" } },
+    "b4": { "name": "turtle.forward", "slots": { "steps": 350 }, "next": "b5" },
+    "b5": { "name": "turtle.right", "slots": { "degrees": 144 } }
+  }
+}
