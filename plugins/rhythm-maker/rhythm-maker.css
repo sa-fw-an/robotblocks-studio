@@ -81,15 +81,33 @@
 
 /* Pieces sit edge to edge like a ruler's marks, in two alternating shades; each stays wide enough to press. */
 .rhythm-maker .rhythm-maker-piece {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
   flex-basis: 0;
-  min-width: 1.75rem;
+  min-width: 2rem;
   height: auto;
   padding: 0;
   overflow: hidden;
   border-radius: 0;
   border-inline-start-width: 0;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   white-space: nowrap;
+}
+
+/* A length shows whole or not at all: beside this full-height strip, one that doesn't fit wraps out of sight. */
+.rhythm-maker-piece::before {
+  height: 100%;
+  content: '';
+}
+
+.rhythm-maker-piece > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  padding-inline: 0.125rem;
 }
 
 .rhythm-maker .rhythm-maker-piece:first-child {
