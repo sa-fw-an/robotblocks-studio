@@ -54,7 +54,7 @@ function SidePanels(props: SidePanelsProps): ReactNode {
       <AddButton
         registry={props.registry}
         parts={parts}
-        isPhone
+        place="phone"
         isCurrent={false}
         showMoreBlocks={() => {
           openPluginGroup('blocks');
@@ -119,28 +119,21 @@ type WindowMiddleProps = {
 type SidePanelState = ReturnType<typeof useSidePanel>;
 type PhoneDrawer = Pick<WindowMiddleProps, 'tellBlocksAdded' | 'openPhonePalettes'>;
 
-// The palettes the palette bar shows, the one at its top, the rail's request to show one, and the link that
-// carries them to the palette bar and the workspace.
+// The palettes the palette bar shows, the rail's request to show one, and the link that carries them to the
+// palette bar and the workspace.
 function useRailPalettes(panel: SidePanelState, drawer: PhoneDrawer) {
   const [groups, setGroups] = useState<PaletteGroup[]>([]);
-  const [currentPalette, setCurrentPalette] = useState<string | undefined>(undefined);
   const [jump, setJump] = useState<PaletteJump | undefined>(undefined);
-  const isShowingBlocks = panel.isOpen && panel.view === 'blocks';
-  // Before the blocks first scroll, the first palette is the one at the top.
-  const firstPalette = groups[0]?.palettes[0]?.fullName;
   function openPalettes(): void {
     if (panel.isPhone) drawer.openPhonePalettes();
     else panel.show('blocks');
   }
   function choosePalette(palette: string): void {
     panel.show('blocks');
-    setCurrentPalette(palette);
     setJump({ palette });
   }
   return {
     groups,
-    topPalette: isShowingBlocks ? (currentPalette ?? firstPalette) : undefined,
-    setCurrentPalette,
     choosePalette,
     link: { jump, showPalettes: setGroups, tellBlocksAdded: drawer.tellBlocksAdded, openPalettes },
   };
@@ -151,19 +144,19 @@ function useShownPalettes(store: ToolStore, choosePalette: (palette: string) => 
   useEffect(() => store.listenForShownPalettes(choosePalette), [store, choosePalette]);
 }
 
-type WindowRailProps = WindowMiddleProps & {
+type WindowAddButtonProps = Pick<WindowMiddleProps, 'registry' | 'parts'> & {
   panel: SidePanelState;
-  rail: ReturnType<typeof useRailPalettes>;
 };
 
-// The rail with its Add button, whose More blocks and More tools show in the side panel.
-function WindowRail({ registry, parts, panel, rail }: WindowRailProps): ReactNode {
+// Add sits at the foot of the side panel, or of the rail while the panel is hidden. Its More blocks and More tools
+// show in the side panel.
+function WindowAddButton({ registry, parts, panel }: WindowAddButtonProps): ReactNode {
   const isShowingMore = panel.view === 'moreBlocks' || panel.view === 'moreTools';
-  const addButton = (
+  return (
     <AddButton
       registry={registry}
       parts={parts}
-      isPhone={false}
+      place={panel.isOpen ? 'panel' : 'rail'}
       isCurrent={panel.isOpen && isShowingMore}
       showMoreBlocks={() => {
         panel.show('moreBlocks');
@@ -173,24 +166,34 @@ function WindowRail({ registry, parts, panel, rail }: WindowRailProps): ReactNod
       }}
     />
   );
+}
+
+type WindowRailProps = WindowMiddleProps & {
+  panel: SidePanelState;
+  rail: ReturnType<typeof useRailPalettes>;
+};
+
+function WindowRail({ registry, parts, panel, rail }: WindowRailProps): ReactNode {
   return (
     <FamilyRail
       groups={rail.groups}
-      currentPalette={rail.topPalette}
-      view={panel.view}
-      isOpen={panel.isOpen}
+      isHidden={panel.isOpen}
       findText={parts.findText}
       choosePalette={rail.choosePalette}
-      toggleView={panel.toggle}
+      showTools={() => {
+        panel.show('tools');
+      }}
       showPanel={() => {
         panel.show(panel.view);
       }}
-      addButton={addButton}
+      addButton={
+        !panel.isOpen && <WindowAddButton registry={registry} parts={parts} panel={panel} />
+      }
     />
   );
 }
 
-/** The rail, the side panel, the workspace with the stage card over it, and the phone's panels. */
+/** The rail or the side panel, the workspace with the stage card over it, and the phone's panels. */
 export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   const { parts, userSettings } = props;
   const { findText } = parts;
@@ -212,7 +215,7 @@ export function WindowMiddle(props: WindowMiddleProps): ReactNode {
           turnOnTools={() => {
             props.openPluginGroup('tools');
           }}
-          tellTopPalette={rail.setCurrentPalette}
+          addButton={panel.isOpen && !panel.isPhone && <WindowAddButton {...props} panel={panel} />}
         />
         <WorkspaceSpace {...props} />
       </BlocksLinkContext>

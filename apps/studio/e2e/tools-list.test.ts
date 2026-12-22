@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { showView } from './phone-page';
-import { openToolsList, toolTitles } from './tool-page';
+import { openToolsList, toolsTab, toolTitles } from './tool-page';
 
 test('with no tool on, the tools list says so, and Turn on tools opens Settings at the Tools plugins', async ({
   page,
@@ -36,8 +36,7 @@ test('the Music preset comes with the core tools', async ({ page }) => {
 test('no tool shows over the search box as the list scrolls under it', async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Studio');
-  const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
-  await rail.getByRole('button', { name: 'Tools', exact: true }).click();
+  await toolsTab(page).click();
   const list = page.locator('.rbs-side-panel-list');
 
   await list.evaluate((element) => {

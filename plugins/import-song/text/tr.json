@@ -14,7 +14,7 @@
   "notReadable": "Bu dosya okunamadı.",
   "noNotes": "Bu şarkıda nota yok.",
   "manyBlocks": "Seçilen bölümler {count} blok yapıyor, bu {limit} sınırından fazla. Bu kadar büyük bir proje yavaş olabilir, bu yüzden daha az bölüm eklemek isteyebilirsin.",
-  "howItReads": "MIDI notaları en yakın 1/16 notaya ya da üçlemeye kayar. Her notanın ne kadar yüksek sesli olduğu, çarpma notaları ve diğer süslemeler dışarıda bırakılır.",
+  "howItReads": "Elle çalınmış bir MIDI dosyasında notalar en yakın 1/16 notaya ya da üçlemeye kayar. Perde bükmeleri, triller ve diğer süslemeler dışarıda bırakılır.",
   "tune": "Melodi",
   "tuneNumber": "Melodi {number}",
   "parts": "Bölümler",

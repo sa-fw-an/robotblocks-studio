@@ -72,9 +72,6 @@
     "blocks": "Bloquekuna",
     "hidePanel": "Waqta panelta pakay",
     "tools": "Llamk’anakuna",
-    "add": "Yapay",
-    "flow": "Purisqan",
-    "action": "Ruway",
     "graphics": "Siq’ikuna",
     "guide": "Pusaq",
     "takeTour": "Puriyta qallariy",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletakuna",
-      "text": "Ventanapa patanpi kaq siq’ipiqa sapa paletapaq huk botón kan. Hukta ñit’iy bloquenkunata Waqta panelpi rikunaykipaq, chaymanta huk bloqueta Llamkana pampaman aysay. Waqta panelta pakay bloqueykikunapaq aswan k’itita qonaykipaq."
+      "text": "Waqta panelqa bloquekunata hap’in, paletakunapi t’aqasqata. Huk paletata ñit’iy bloquenkunata rikunaykipaq, chaymanta huk bloqueta Llamkana pampaman aysay. Waqta panelta pakay bloqueykikunapaq aswan k’itita qonaykipaq: rantinpi huk ñañu siq’i rikhurin, sapa paletapaq huk botonniyuq, chay botonmi Waqta panelta wakmanta kichan."
     },
     "blockMenu": {
       "title": "Bloquepa menún",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Llamk’anakuna",
-      "text": "Llamk’anakuna, siq’ipa urayninpi, llapan llamk’anakunata t’aqakunapi rikuchin, Takita ruway hina. Celularpiqa, uraypi Llamk’anakuna pestañam. Sapa llamk’anaqa kikin ventananpi kichakun: ñawpaqta hatun ruwaynin, chaymanta llamk’aynin, uraypitaq huk kakusqan siq’i."
+      "text": "Llamk’anakuna pestañaqa, Waqta panelpa hanaqninpi, llapan llamk’anakunata t’aqakunapi rikuchin, Takita ruway hina. Celularpiqa, Llamk’anakuna pestañaqa uraypim kachkan. Sapa llamk’anaqa kikin ventananpi kichakun: ñawpaqta hatun ruwaynin, chaymanta llamk’aynin, uraypitaq huk kakusqan siq’i."
     },
     "ask": {
       "title": "Tapuy",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Allichanakuna",
-      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Bloquekuna, llamk’anakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
+      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Bloquekuna, llamk’anakuna nisqapi. Yapay, Waqta panelpa urayninpi, aswan yapanakunata huñuykiman yapan."
     },
     "help": {
       "title": "Yanapay",

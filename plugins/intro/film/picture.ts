@@ -4,7 +4,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-const MAX_PIXEL_RATIO = 1.5;
+// More pixels than this drop frames on a laptop with a sharp screen, and the film looks the same.
+const MAX_PIXEL_RATIO = 1.1;
 const SMOOTH_EDGES = 4;
 // The brightest spots, like the low sun and lit windows, spread a little light round them, as in a camera.
 const GLARE = { strength: 0.16, radius: 0.6, from: 0.92 };

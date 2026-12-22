@@ -52,10 +52,10 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 
 | Word | Means | Don't say |
 |---|---|---|
-| **rail** | The thin column at the window's edge: a button for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open their part in the side panel. | sidebar, nav |
-| **Add menu** | The menu the rail's Add opens: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
-| **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
-| **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |
+| **rail** | The thin column that takes the side panel's place while it is hidden: a button that shows the panel again, one for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open the side panel at their part. | sidebar, nav |
+| **Add menu** | The menu Add opens, at the foot of the side panel, or of the rail while the panel is hidden: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
+| **tools list** | Every tool the plugins add, in its tool group. The side panel's Tools tab shows it; on a phone it is the bottom bar's Tools tab. | tools menu |
+| **side panel** | The panel at the window's start edge, with a Blocks and a Tools tab, and Add at its foot. While it is hidden, the rail takes its place. | drawer, sidebar |
 | **Guide** | Help's short pages for people who make projects, with blocks to try. Plugins add its **help pages**. | manual, tutorial |
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
 | **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |
@@ -121,9 +121,10 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
+| **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
-| **mentor** | The AI that talks with the learner in AI Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
+| **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
 
 Planet's server keeps git's words. The window uses these instead:
 

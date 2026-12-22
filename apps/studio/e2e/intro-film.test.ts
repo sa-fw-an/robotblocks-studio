@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { intro, presetPicker } from './app-page';
 
+const TITLE_LOAD_MS = 1500;
+// The film paints its sky light 4 times a second, so this look sees several paintings.
+const FILM_LOOK_MS = 2000;
+
 test('a first visit plays the intro film, with Sound off, and Skip reaches the picker', async ({
   page,
 }) => {
@@ -28,6 +32,32 @@ test('pressing Sound switches it on and the film keeps playing', async ({ page }
     'true',
   );
   await expect(presetPicker(page)).toHaveCount(0);
+});
+
+test('the film builds no shader again and again while it plays, which would stall it', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const counted = window as unknown as { shadersBuilt: number };
+    counted.shadersBuilt = 0;
+    const link = Reflect.get(WebGL2RenderingContext.prototype, 'linkProgram');
+    WebGL2RenderingContext.prototype.linkProgram = function (program) {
+      counted.shadersBuilt += 1;
+      link.call(this, program);
+    };
+  });
+  const shadersBuilt = () =>
+    page.evaluate(() => (window as unknown as { shadersBuilt: number }).shadersBuilt);
+  await page.goto('/');
+  await expect(intro(page).getByText('Once, the world was quiet.')).toBeVisible();
+  // The title's letters build theirs early in the film, once their font has loaded.
+  await page.waitForTimeout(TITLE_LOAD_MS);
+  const before = await shadersBuilt();
+
+  await page.waitForTimeout(FILM_LOOK_MS);
+
+  expect(before).toBeGreaterThan(0);
+  expect(await shadersBuilt()).toBe(before);
 });
 
 test('the film plays to its end, then the picker comes up', async ({ page }) => {

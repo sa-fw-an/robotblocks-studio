@@ -14,7 +14,7 @@ Nothing.
 
 ## Services it gives
 
-- `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
+- `sound`: add and list instruments (`listTunedInstruments` lists only those that can play a pitch), load them, book notes and hits, stop one instrument at a time you give (`stopInstrument`), set the master volume, and silence everything. Types in `services.ts`.
   Previews play at once, outside any run: `playNow` and `hitNow` for a set length, and `holdNow` for a
   note that sounds until `releaseNow(channel)` lets go of its channel, like a key held down (at
   most 30 s). `bendNow(channel, hz)` slides a held note to another pitch without starting it again. Before its instrument has loaded, a held note plays a short 0.5 s preview instead,
@@ -23,9 +23,9 @@ Nothing.
   books every step on the sound clock (`preview.ts`), so the preview keeps time however busy the
   page is, and a page timer only tells `showStep` which step sounds. Its stop cancels the steps
   still to come; a sound already started rings out.
-- `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
+- `sound.scope`: `readWaves()` gives the latest 2048 samples of each thread that has made a sound, in the order they first sounded, for the Oscilloscope tool. It reads each thread before the master volume and limiter. A thread's analyser is made on its first read, and all are let go when the plugin is switched off (`tone-scope.ts`).
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export. In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
-- `sound.mic`: the one microphone, shared by the mic blocks and the tuner. `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100) and the pitch heard in Hz, or 0 when the sound has none; `close()` lets go. The pitch comes from the same YIN finder as `sound.pitch`, right to within 3 cents from 60 Hz to 1500 Hz. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.
+- `sound.mic`: the one microphone, shared by the mic blocks and the tuner. `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100) and the pitch heard in Hz, or 0 when the sound has none; `startRecording()` and `stopRecording()` record a clip, for the Sampler; `close()` lets go. The pitch comes from the same YIN finder as `sound.pitch`, right to within 3 cents from 60 Hz to 1500 Hz. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.
 - `sound.pitch`: `findPitch(bytes)` decodes a sound file in the browser and finds its main pitch in Hz, from its loudest 2048 samples, with the YIN method (`find-pitch.ts`). It gives undefined for silence or noise. The Sampler's tuner uses it.
 - `sound.output`: `captureStream()` sends the sound going to the speakers, after the master volume and limiter, into a new `MediaStream` too, for a live recording of the stage; `release()` stops it and its tracks (`tone-capture.ts`).
 - `sound.names`: `nameOf(instrument)` gives an instrument's words in the language shown, the same the instrument picker shows (`sound.flute` is "flute"); another plugin's instrument comes back by its full name. The Live score names its pitch staves with it.
@@ -43,15 +43,15 @@ Nothing.
 
 ## Messages it sends
 
-None yet.
+None.
 
 ## How it works
 
-- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` and `sound.render` services.
+- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the services above.
 - The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots. A headless run skips all of that and shows no "Loading sounds…": it only records, and `sound.render` loads what a WAV export needs into its own offline graph.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync. Stop drops the bookings still waiting, and a load that ends after Stop never holds up the next run.
-- In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played.
+- In a headless render (`api.engine.isRendering()`), notes, hits, stopped instruments and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit`, `sound.stopInstrument` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played.
 - What a note or hit plays on each kind of source, and which files a source loads, is in `source-sounds.ts`.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry partials (how loud each harmonic is, in place of a synth's own; a recording and a noise keep theirs), vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.

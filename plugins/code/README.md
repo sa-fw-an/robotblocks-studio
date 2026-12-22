@@ -124,8 +124,8 @@ plugins are switched on or off, so writing and reading the code never makes them
 
 ## Needs
 
-Nothing. It uses `api.program`, `api.blocks` and `api.tools`. With the logic plugin on, the
-console shows `logic.printed`, whose `block` gives the code line.
+Nothing. It uses `api.program`, `api.blocks` and `api.tools`. Optional `tools` groups Code in the
+tools list. Optional `logic` sends `logic.printed`, whose `block` gives the console its code line.
 
 ## Services it gives
 

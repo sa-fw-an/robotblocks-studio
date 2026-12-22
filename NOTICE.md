@@ -94,7 +94,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/turtle/settings.ts` | `WRAP` in `js/toolbar-ui.js` and the wrap choice in `js/turtle-painter.js` (wrapping at the edges is on by default) |
 | `plugins/turtle/turtle-keys.ts`, `blocks/get-value.ts`, `blocks/set-value.ts` | `GetDictBlock2`, `SetDictBlock2` and `TurtleKeyBlock` in `js/blocks/DictBlocks.js`, `_GetDict` and `SetDictValue` in `js/turtleactions/DictActions.js` |
 | `plugins/turtle/turtle-dragging.ts`, `start-places.ts`, `plugins/stage/sprite-drag.ts` | the turtle `pressmove` drag while not running in `js/turtles.js`; a start block's saved `xcor`, `ycor` and `heading` in `js/project-manager.js` and `addTurtleStageProps` in `js/turtles.js` |
-| `plugins/stage/stage-buttons.tsx`, `grid-menu.ts`, `plugins/music/staff-choices.ts` | the stage's Clear and Grid buttons in `js/turtles.js`; `_allClear` in `js/activity.js` and its confirmation in `js/activity/clear-confirmation.js`; the grid list of `piemenuGrid` in `js/piemenus.js` and `js/activity/grid-controller.js` |
+| `plugins/stage/clear-button.tsx`, `clear-question.ts`, `view-menu.tsx`, `grid-menu.ts`, `plugins/music/staff-choices.ts` | the stage's Clear and Grid buttons in `js/turtles.js`; `_allClear` in `js/activity.js` and its confirmation in `js/activity/clear-confirmation.js`; the grid list of `piemenuGrid` in `js/piemenus.js` and `js/activity/grid-controller.js` |
 | `plugins/web-links/` | `ReturnToURLBlock` in `js/blocks/ActionBlocks.js`; `OpenProjectBlock` and `OpenPaletteBlock` in `js/blocks/ProgramBlocks.js`; the `inurl` and `outurl` links of `js/project-manager.js` |
 
 ## Planet's server

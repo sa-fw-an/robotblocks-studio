@@ -18,7 +18,7 @@ The three blocks keep their released names; `ask-modes.ts` reads which one opene
 ## Ask
 
 - One tool, `ask` (`tools/ask-view.tsx`), that first opens docked as a column beside the blocks
-  (`opensDocked`). The **Ask** button in the toolbar (`toolbar.end`, speech bubble icon) opens it too.
+  (`opensDocked`). The **Ask AI** button in the toolbar (`toolbar.end`, speech bubble icon) opens it too.
 - **Modes**: a list on top picks Helper, Tune maker or Reflection. Each mode keeps its own chat while
   Ask is open, so switching back finds it as it was. **New chat** empties the chat of the mode
   shown, and stops its answer, as closing Ask does. It is off only while nothing has been asked.
@@ -42,7 +42,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
   card under it says why. **Try again** shows when that could help, so not for a wrong key. **Edit
   the message** puts its words back in the box. A new message takes its place.
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's words are shown as text,
-  never as HTML. Only two marks are read: lines that start with `- ` make a list, and `**words**`
+  never as HTML. Only two marks are read: lines that start with `- ` or `* ` make a list, and `**words**`
   are bold. An empty line starts a new paragraph.
 - **Block links** (`block-links.ts`): bold words that name blocks in the project, like `**repeat**`,
   are buttons. Pressing one makes each of those blocks glow in the workspace (`api.tools.showBlock`).
@@ -91,8 +91,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
   shows the problem, and the learner can ask again.
 - **The card** under a program (`tools/made-card.tsx`): **Put it in my project**, and **Show the
   code**, which shows the program as text a keyboard can scroll.
-- **Put it in my project** (`tools/use-put-program.ts`): in a project with blocks the card first
-  asks, in place, **Where should it go?** with **Replace my stack**, **Add as a new stack** and
+- **Put it in my project** (`tools/use-put-program.ts`): in a project with blocks of the learner's own
+  the card first asks, in place, **Where should it go?** with **Replace my stack**, **Add as a new stack** and
   **Cancel**. Then the `code` service puts the blocks in, in one edit step, so one undo takes them
   back, Ask presses Play (`api.tools.play`), and the card says the program is in the project.
 

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { openApp, pickPreset } from './app-page';
 import { openExample } from './open-project-page';
 import { openPluginsPage } from './settings-page';
+import { toolsTab } from './tool-page';
 import { overlaps, readStackBoxes, readStageBox } from './stack-boxes';
 
 type ExampleEntry = { title: string };
@@ -83,8 +84,7 @@ test('on a tablet an example and a lesson open with no stack under the stage win
   await waitForStacksToSettle(page);
   expect(await listStacksUnderStage(page)).toEqual([]);
 
-  const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
-  await rail.getByRole('button', { name: 'Tools', exact: true }).click();
+  await toolsTab(page).click();
   const sidePanel = page.getByRole('region', { name: 'Side panel' });
   await sidePanel.getByRole('button', { name: /^Lessons/ }).click();
   await page.getByRole('button', { name: /Echo Island/ }).click();

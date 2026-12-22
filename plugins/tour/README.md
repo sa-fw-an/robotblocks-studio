@@ -11,14 +11,14 @@ puts a ring around the part it talks about. Keep it at six slides or fewer.
 words, with previous and next arrows, a count and dots. It opens only from
 **Take a tour** in the Help menu. It keeps no setting. The slides are listed in `slides.ts`, in this
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the
-palettes in the rail and side panel, the block menu, delete with the trash and undo, the workspace, Play and Stop, Step and
+palettes in the side panel, the block menu, delete with the trash and undo, the workspace, Play and Stop, Step and
 Slow, the stage window and its tray, the stage's View and Clear, the tools list and the tool
 recipe, Ask, Planet and Lessons, Settings, Help, the keyboard, and the end. Which slides were seen
 is kept only while the tour is open, never stored, so slides can be added or removed freely.
 
 None of the pictures are image files: each is a small copy of the part of the window it talks
 about, built from the window's own pieces (`pictures/`): the toolbar and its menus
-(`toolbar-pictures.tsx`), the picker and Home (`start-pictures.tsx`), the rail, side panel and tool
+(`toolbar-pictures.tsx`), the picker and Home (`start-pictures.tsx`), the side panel and tool
 windows (`panel-pictures.tsx`), the stage (`stage-pictures.tsx`), and the workspace, its menus,
 Settings and the keyboard (`window-pictures.tsx`). The run buttons are the Plugin API's
 `RunButtons`, the very buttons the toolbar shows; a tool window's action bar, chips and status line

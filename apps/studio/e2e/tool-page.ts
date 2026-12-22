@@ -12,16 +12,14 @@ export async function openTool(page: Page, title: string): Promise<Locator> {
   return showTool(page, title);
 }
 
-/** The rail's Tools button. The rail can also hold a Tool blocks palette; this is the one that shows the tools list. */
-export function railToolsButton(page: Page): Locator {
+/** The side panel's Tools tab, which shows the tools list. */
+export function toolsTab(page: Page): Locator {
   return page
-    .getByRole('navigation', { name: 'Palettes and tools' })
-    .getByRole('button', { name: 'Tools', exact: true })
-    .and(page.locator('[aria-pressed]'));
+    .getByRole('region', { name: 'Side panel' })
+    .getByRole('button', { name: 'Tools', exact: true });
 }
 
-/** Opens the tools list: in the side panel with the rail's Tools button, or on a phone, which has no rail, in
- * the bottom bar's Tools tab. */
+/** Opens the tools list: in the side panel's Tools tab, or on a phone, in the bottom bar's Tools tab. */
 export async function openToolsList(page: Page): Promise<Locator> {
   if ((await bottomBar(page).count()) > 0) {
     await bottomBar(page).getByRole('tab', { name: 'Tools' }).click();
@@ -29,9 +27,7 @@ export async function openToolsList(page: Page): Promise<Locator> {
     await expect(tab.getByRole('searchbox', { name: 'Find a tool' })).toBeVisible();
     return tab;
   }
-  // Pressing it again would hide the list, so it is pressed only when the list isn't showing.
-  const toolsButton = railToolsButton(page);
-  if ((await toolsButton.getAttribute('aria-pressed')) !== 'true') await toolsButton.click();
+  await toolsTab(page).click();
   const list = page.getByRole('region', { name: 'Side panel' });
   await expect(list.getByRole('searchbox', { name: 'Find a tool' })).toBeVisible();
   return list;

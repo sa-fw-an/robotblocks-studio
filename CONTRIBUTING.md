@@ -13,7 +13,13 @@ pnpm install     # installs everything and sets up the git hooks
 pnpm check       # format, types, lint and unit tests: all must pass
 ```
 
-To see the app, build it and open the preview:
+To see the app while you work, start the dev server at <http://localhost:5173>:
+
+```sh
+pnpm --filter @rbs/studio dev
+```
+
+To see it as people get it, build it and open the preview at <http://localhost:4173>:
 
 ```sh
 pnpm build
@@ -50,8 +56,8 @@ The [handbook](handbook/README.md) has one short page for each kind of change: a
    pnpm check
    ```
 
-6. Commit. The git hooks format your files and check the commit message.
-7. Push the branch and open a pull request into `develop`. CI checks the commit messages, then runs format, types, lint, unit tests and the build. Once CI passes, merge it with **Create a merge commit** (squash and rebase are off). How CI works: [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md).
+6. Commit. The git hooks format and lint your files, and check the commit message.
+7. Push the branch and open a pull request into `develop`. Before the push, a hook runs the type check and the tests your change touches. CI checks the commit messages, and runs format, types, lint, unit tests and the build. Once CI passes, merge it with **Create a merge commit** (squash and rebase are off). How CI works: [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md).
 
 ## Commit messages
 

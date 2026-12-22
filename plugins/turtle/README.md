@@ -15,7 +15,7 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
   and a pen colour by turtle number (0, 10, 20…). A clicked stack keeps its turtle where it stopped. `clear` sends it to the centre.
 - **Plugin data:** `startPlaces`, a start place `{ x, y, heading }` for each stack, by its top block id (`start-places.ts`).
 - **Thread memory:** which turtle the thread drives, and what the `fill`, `hollow-line` and `wrap`
-  mouths have switched on.
+  mouths have switched on. The Status tool reads `x`, `y` and `heading`; the Oscilloscope reads `penColor`.
 - **Project setting:** `wrapAtEdges`, on for new projects; an upgrade step to version 2 turns it off in older ones.
 - **Stage View menu:** Wrap (`wrap-switch.ts`), offered through `stage.viewMenu`, switches `wrapAtEdges` as one undoable step.
 - **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's turtle at its start place on the stage as soon as its thread starts, before any block runs. A stack with no `start` block shows its turtle the first time the turtle moves. While stopped, each `start` stack's turtle already waits there, from when its project opens or its block is added until the stack is deleted (`waiting-turtles.ts`).
@@ -104,7 +104,7 @@ While the program is stopped, clicking or tapping a turtle on the stage glides t
 turtle's stack and makes its top block glow (`api.tools.showBlock`, `stack-showing.ts`). While a run
 goes on, paused too, a click belongs to the program, so `when turtle clicked` stacks (sensors) work
 as before; a program that listens for clicks keeps running until Stop. The turtles are painted on
-the stage's canvas, so they can't take keyboard focus, and there is no key for this yet.
+the stage's canvas, so they can't take keyboard focus, and there is no key for this.
 
 ## Dragging a turtle
 

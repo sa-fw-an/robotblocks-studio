@@ -1,30 +1,17 @@
 import { useState, useSyncExternalStore } from 'react';
-import type { ReactNode, UIEvent } from 'react';
+import type { ReactNode } from 'react';
 import type { Registry } from '@rbs/kernel';
-import type { IconName } from '@rbs/plugin-api';
+import { Icon } from '@rbs/plugin-api';
 import type { FindText } from '../../find-text';
 import { ToolsList } from '../../tools/ToolsList';
 import type { AppWindowProps } from '../app-window-props';
-import { CardHeader } from '../CardHeader';
-import type { CardButton } from '../CardHeader';
 import { paletteWidth, WIDTH_SETTINGS } from '../palette-width';
 import type { BarLayout } from '../palette-width';
 import { PaletteResizer } from '../PaletteResizer';
 import type { UserSettings } from '../user-settings';
 import { PluginSwitchList } from './PluginSwitchList';
-import type { SidePanelView } from './side-panel-view';
 import type { useSidePanel } from './use-side-panel';
-import './rail.css';
-
-// A palette's row counts as at the top once it is under the sticky search row and plugin heading.
-const TOP_ROW_OFFSET_PX = 96;
-
-const HEADER: Record<SidePanelView, { icon: IconName; title: string }> = {
-  blocks: { icon: 'palettes', title: 'window.rail.blocks' },
-  tools: { icon: 'toolGrid', title: 'window.rail.tools' },
-  moreBlocks: { icon: 'blocks', title: 'window.rail.moreBlocks' },
-  moreTools: { icon: 'toolGrid', title: 'window.rail.moreTools' },
-};
+import './side-panel.css';
 
 type SidePanelProps = {
   palettes: ReactNode;
@@ -35,8 +22,8 @@ type SidePanelProps = {
   openTool: (tool: string) => void;
   turnOnTools: () => void;
   pluginSwitches: AppWindowProps['pluginSwitches'];
-  // Told which palette is at the top of the blocks as they scroll, so the rail can mark it.
-  tellTopPalette: (palette: string | undefined) => void;
+  // The Add button, with the menu it opens, for the panel's foot. The rail has it while the panel is hidden.
+  addButton: ReactNode;
 };
 
 // The width shown: the drag's while one runs, else the width stored for this layout.
@@ -56,26 +43,12 @@ function usePanelWidth(userSettings: UserSettings, layout: BarLayout) {
   };
 }
 
-/** The last palette row whose top has scrolled up to the top of the blocks, or the first palette. */
-function paletteAtTop(scroller: HTMLElement): string | undefined {
-  const top = scroller.getBoundingClientRect().top + TOP_ROW_OFFSET_PX;
-  const rows = [...scroller.querySelectorAll<HTMLElement>('[data-palette]')];
-  const atTop = rows.findLast((row) => row.getBoundingClientRect().top <= top) ?? rows[0];
-  return atTop?.dataset.palette;
-}
-
 // The other views are drawn only while chosen. The blocks stay drawn, so their search and scroll are kept.
 function PanelBody(props: SidePanelProps): ReactNode {
   const { panel, findText } = props;
   return (
     <>
-      <div
-        className="rbs-palette-scroll"
-        hidden={panel.view !== 'blocks'}
-        onScroll={(event: UIEvent<HTMLElement>) => {
-          props.tellTopPalette(paletteAtTop(event.currentTarget));
-        }}
-      >
+      <div className="rbs-palette-scroll" hidden={panel.view !== 'blocks'}>
         {props.palettes}
       </div>
       {panel.view === 'tools' && (
@@ -90,6 +63,7 @@ function PanelBody(props: SidePanelProps): ReactNode {
       )}
       {(panel.view === 'moreBlocks' || panel.view === 'moreTools') && (
         <div className="rbs-side-panel-list">
+          <h2 className="rbs-side-panel-title">{findText(`window.rail.${panel.view}`)}</h2>
           <PluginSwitchList
             shows={panel.view === 'moreBlocks' ? 'blocks' : 'tools'}
             switches={props.pluginSwitches}
@@ -102,26 +76,47 @@ function PanelBody(props: SidePanelProps): ReactNode {
   );
 }
 
+const TABS = [
+  { view: 'blocks', icon: 'palettes' },
+  { view: 'tools', icon: 'toolGrid' },
+] as const;
+
+// Blocks and Tools, then the button that hides the panel. Neither is pressed while Add's plugins show.
 function PanelHeader({ panel, findText }: Pick<SidePanelProps, 'panel' | 'findText'>): ReactNode {
-  const header = HEADER[panel.view];
-  const hideButton: CardButton = {
-    name: 'hidePanel',
-    icon: 'hide',
-    label: findText('window.rail.hidePanel'),
-    press: panel.hide,
-  };
+  const hideWords = findText('window.rail.hidePanel');
   return (
-    <CardHeader
-      icon={header.icon}
-      title={findText(header.title)}
-      handle={undefined}
-      buttons={[hideButton]}
-    />
+    <div className="rbs-side-panel-header">
+      <div className="rbs-side-panel-tabs" role="group" aria-label={findText('window.rail.label')}>
+        {TABS.map(({ view, icon }) => (
+          <button
+            key={view}
+            type="button"
+            aria-pressed={panel.view === view}
+            onClick={() => {
+              panel.show(view);
+            }}
+          >
+            <Icon name={icon} />
+            <span>{findText(`window.rail.${view}`)}</span>
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="rbs-icon-button"
+        aria-label={hideWords}
+        data-tip={hideWords}
+        data-panel-button="hidePanel"
+        onClick={panel.hide}
+      >
+        <Icon name="hide" />
+      </button>
+    </div>
   );
 }
 
-/** The `palette.bar` space beside the rail: the blocks, the tools list or the plugins to add, under a header row.
-    It slides fully away and back, and its end edge resizes it. On a phone it is the bottom bar's blocks drawer. */
+/** The `palette.bar` space at the window's start edge: the blocks, the tools list or the plugins to add, under their tabs,
+    with Add at the foot. It slides fully away and back, and its end edge resizes it. On a phone it is the bottom bar's blocks drawer. */
 export function SidePanel(props: SidePanelProps): ReactNode {
   const { panel, findText } = props;
   const sizing = usePanelWidth(props.userSettings, panel.barLayout);
@@ -143,6 +138,7 @@ export function SidePanel(props: SidePanelProps): ReactNode {
         <div className="rbs-palette-slide" style={isClosed ? { width: sizing.width } : undefined}>
           {!panel.isPhone && <PanelHeader panel={panel} findText={findText} />}
           <PanelBody {...props} />
+          {props.addButton}
         </div>
       </section>
       {!panel.isPhone && !isClosed && (

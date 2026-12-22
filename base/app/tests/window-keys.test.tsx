@@ -145,10 +145,6 @@ test('F6 moves to the next space and Shift+F6 to the one before', async () => {
   screen.getByRole('banner').focus();
 
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
-  expect(document.activeElement).toBe(
-    screen.getByRole('navigation', { name: 'Palettes and tools' }),
-  );
-  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
   expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Side panel' }));
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
   expect(document.activeElement).toBe(screen.getByRole('main'));
@@ -167,25 +163,17 @@ test('arriving in the workspace with F6 says how many blocks it holds', async ()
   expect(announcer.read().polite).toBe('Workspace, 1 block');
 });
 
-test('F6 goes in the order toolbar, rail, side panel, workspace, stage, status, then round again', async () => {
+test('F6 goes in the order toolbar, side panel, workspace, stage, status, then round again', async () => {
   await showWindowWithStart();
   const names: (string | null)[] = [];
   screen.getByRole('contentinfo').focus();
 
-  for (let press = 0; press < 7; press++) {
+  for (let press = 0; press < 6; press++) {
     fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
     names.push(document.activeElement?.getAttribute('aria-label') ?? null);
   }
 
-  expect(names).toEqual([
-    'Toolbar',
-    'Palettes and tools',
-    'Side panel',
-    'Workspace',
-    'Stage',
-    'Status',
-    'Toolbar',
-  ]);
+  expect(names).toEqual(['Toolbar', 'Side panel', 'Workspace', 'Stage', 'Status', 'Toolbar']);
 });
 
 test("Alt+R plays and Alt+S stops, read by the key's place so a Mac's Alt letters work", async () => {

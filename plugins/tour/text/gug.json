@@ -72,9 +72,6 @@
     "blocks": "Bloque-kuéra",
     "hidePanel": "Emokañy panel ykegua",
     "tools": "Tembipuru’i",
-    "add": "Embojoapy",
-    "flow": "Syry",
-    "action": "Apopy",
     "graphics": "Ta’ãnga",
     "guide": "Mboguataha",
     "takeTour": "Eñepyrũ jehechauka",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paleta-kuéra",
-      "text": "Ovetã rembe’ýpe oĩva barra oguereko peteĩ votõ peteĩteĩ paletarã. Eikutu peteĩ rehecha hag̃ua ibloque Panel ykeguápe, upéi egueraha peteĩ bloque Mba’apoha rendápe. Emokañy panel ykegua ne bloque-kuéra oguereko hag̃ua tenda hetave."
+      "text": "Panel ykegua oguereko umi bloque, oñembyatýva paleta-pe. Eikutu peteĩ paleta rehecha hag̃ua ibloque, upéi egueraha peteĩ bloque Mba’apoha rendápe. Emokañy panel ykegua ne bloque-kuéra oguereko hag̃ua tenda hetave: hendaguépe oĩ peteĩ barra po’i, oguerekóva peteĩ votõ peteĩteĩ paletarã ombojuruja jeýva panel ykegua."
     },
     "blockMenu": {
       "title": "Bloque menú",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Tembipuru’i",
-      "text": "Tembipuru’i, barra ipahápe, ohechauka opavave tembipuru’i aty-aty, ha’eháicha Ejapo mba’epu. Celular-pe, ha’e Tembipuru’i pestaña iguýpe. Peteĩteĩ tembipuru’i ijuruja iñovetã teépe: raẽ ijapopy tenondegua, upéi imba’apo, ha iguýpe peteĩ henda rysýi."
+      "text": "Tembipuru’i pestaña, oĩva panel ykegua yvate gotyo, ohechauka opavave tembipuru’i aty-aty, ha’eháicha Ejapo mba’epu. Celular-pe, Tembipuru’i pestaña oĩ iguýpe. Peteĩteĩ tembipuru’i ijuruja iñovetã teépe: raẽ ijapopy tenondegua, upéi imba’apo, ha iguýpe peteĩ henda rysýi."
     },
     "ask": {
       "title": "Porandu",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Ñemboheko",
-      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Bloque ha tembipuru’i-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
+      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Bloque ha tembipuru’i-pe. Embojoapy, panel ykegua ipahápe, omoĩve plugin ne atýpe."
     },
     "help": {
       "title": "Ñepytyvõ",

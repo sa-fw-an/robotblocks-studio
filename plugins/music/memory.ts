@@ -15,6 +15,9 @@ export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number 
 /** How many beats make a bar, and the note value of one beat, like 4 and 1/4 for 4/4. */
 export type Meter = { beatsPerBar: number; beatValue: Fraction };
 
+/** Where the latest meter change started a new bar, and how many bars and beats came before it, after the pickup. */
+export type MeterStart = { place: Fraction; barsBefore: number; beatsBefore: number };
+
 /** One pitch ready to play: its hertz, the words the `music.notePlayed` message uses for it, the block that gave it,
  * and the semitones the Holders around that block raise its written pitch (null when not one even shift). */
 type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number | null };
@@ -155,6 +158,8 @@ export type MusicThreadMemory = {
   // The block that set `tempo`, so a change to that block is heard while the program plays.
   tempoSource: TempoSource | null;
   meter: Meter | null;
+  // Null until the meter changes after the pickup.
+  meterStart: MeterStart | null;
   key: Key | null;
   movableDo: boolean | null;
   instrument: string | null;
@@ -274,6 +279,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     tempo: null,
     tempoSource: null,
     meter: null,
+    meterStart: null,
     key: null,
     movableDo: null,
     instrument: null,

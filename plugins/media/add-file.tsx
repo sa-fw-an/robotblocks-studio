@@ -7,12 +7,12 @@ const ACCEPTED = 'image/*,audio/*,.json,.txt';
 /** Keeps a picked file in this browser and adds it to the project in one edit step, so one undo takes it away. */
 export async function addFile(api: PluginApi, file: File): Promise<void> {
   const bytes = new Uint8Array(await file.arrayBuffer());
-  // The store refuses a file that is too big or of a kind it doesn't keep; the user hears why and can pick another.
+  // The store refuses a file that is too big or of a kind it doesn't keep; the user is told why and can pick another.
   const asset = await api.assets
     .store({ name: file.name, type: file.type, bytes })
     .catch(() => undefined);
   if (asset === undefined) {
-    api.announce('add-file.refused', 'assertive');
+    api.notify('add-file.refused', { kind: 'warning' });
     return;
   }
   const isInProject = api.program.read().assets.some((added) => added.id === asset.id);

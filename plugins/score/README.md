@@ -1,7 +1,7 @@
 # score plugin
 
 Reads the notes a project plays as sheet music, so the LilyPond, ABC and MusicXML exporters write
-the same score. It adds no blocks and nothing on screen.
+the same score. It adds one block, `record-notation`, and nothing on screen.
 
 ## How it reads a render
 
@@ -81,10 +81,10 @@ the same score. It adds no blocks and nothing on screen.
   which shares 81 with the default electronic synth, reads back as that), and one
   without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
 
-## Not yet
+## Known limits
 
-- Other markings: swing and harmonics.
-- Notes inside notes as separate voices: a thread plays one note after another, so its part
+- Swing and harmonics get no markings.
+- Notes inside notes are not written as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 
 ## Blocks

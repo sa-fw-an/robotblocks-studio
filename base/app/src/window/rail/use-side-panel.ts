@@ -6,11 +6,11 @@ import { readSidePanelView, VIEW_SETTING } from './side-panel-view';
 import type { SidePanelView } from './side-panel-view';
 import type { UserSettings } from '../user-settings';
 
-// Focus was in the side panel, or was lost when the button holding it went away.
-function hadFocusInPanel(): boolean {
+// Focus was in the part that now hides, the side panel or the rail, or was lost with the button that held it.
+function hadFocusIn(hiddenPart: string): boolean {
   const active = document.activeElement;
   if (active === null || active === document.body) return true;
-  return document.getElementById('rbs-palette-bar')?.contains(active) ?? false;
+  return document.getElementById(hiddenPart)?.contains(active) ?? false;
 }
 
 // Hidden, focus goes to the rail's button that shows the panel again; shown again, to the panel's hide button.
@@ -20,8 +20,8 @@ function useFocusBack(isOpen: boolean): void {
   useEffect(() => {
     if (wasOpen.current === isOpen) return;
     wasOpen.current = isOpen;
-    if (!hadFocusInPanel()) return;
-    const button = isOpen ? '[data-card-button="hidePanel"]' : '[data-rail-button="showPanel"]';
+    if (!hadFocusIn(isOpen ? 'rbs-rail' : 'rbs-palette-bar')) return;
+    const button = isOpen ? '[data-panel-button="hidePanel"]' : '[data-rail-button="showPanel"]';
     document.querySelector<HTMLElement>(button)?.focus();
   }, [isOpen]);
 }
@@ -44,10 +44,5 @@ export function useSidePanel(userSettings: UserSettings) {
   function hide(): void {
     void userSettings.change(CLOSED_SETTING, true);
   }
-  // A second press on the rail's button for the view already shown hides the panel.
-  function toggle(next: SidePanelView): void {
-    if (isOpen && view === next) hide();
-    else show(next);
-  }
-  return { isPhone, barLayout, isOpen, view, show, hide, toggle };
+  return { isPhone, barLayout, isOpen, view, show, hide };
 }

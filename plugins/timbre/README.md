@@ -51,6 +51,8 @@ does with the `logic` plugin off. A value outside the slot's limits is kept to t
   `program.opened`, on every `program.changed` (only when a design really changed) and in
   `prepare`, which also loads them. So `set instrument` and the instrument picker find them, and a
   headless render records them like any other instrument.
+- When blocks are pasted or merged in, a timbre whose instrument the project already makes gets the
+  first free name, and the incoming blocks that play it follow (`incoming.ts`).
 
 ## The Timbre tool
 

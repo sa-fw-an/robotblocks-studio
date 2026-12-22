@@ -14,7 +14,7 @@
   "notReadable": "A pụghị ịgụ faịlụ ahụ.",
   "noNotes": "Egwu ahụ enweghị ndetu ọ bụla.",
   "manyBlocks": "Akụkụ ahọrọ na-eme ngọngọ {count}, karịa {limit}. Ọrụ buru ibu otu a nwere ike ịdị nwayọọ, ya mere ị nwere ike ịchọ itinye akụkụ ole na ole.",
-  "howItReads": "Ndetu MIDI na-aga na ndetu 1/16 kacha nso, ma ọ bụ atọ. Ụda ndetu ọ bụla, ndetu grace na ihe ịchọ mma ndị ọzọ ka a hapụrụ.",
+  "howItReads": "Na faịlụ MIDI e ji aka kpọọ, ndetu na-aga na ndetu 1/16 kacha nso, ma ọ bụ atọ. Mgbagọ pitch, trill na ihe ịchọ mma ndị ọzọ ka a hapụrụ.",
   "tune": "Egwu",
   "tuneNumber": "Egwu {number}",
   "parts": "Akụkụ egwu",
