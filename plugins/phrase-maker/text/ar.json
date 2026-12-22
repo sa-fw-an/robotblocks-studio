@@ -90,7 +90,8 @@
     "showLyrics": "إظهار كلمات الأغنية",
     "hideLyrics": "إخفاء كلمات الأغنية",
     "status": "{rows} صفوف · {notes} نوتات · {marked} محددة",
-    "playingStatus": "يعزف النوتة {number} من {notes}"
+    "playingStatus": "يعزف النوتة {number} من {notes}",
+    "hint": "اسحب فوق الخلايا لترسم، وبالإصبع اضغط مطولًا أولًا. اسحب نهاية النوتة لإطالتها."
   },
   "steps": {
     "save": "حفظ الجملة كإجراء",

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
-import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, CellPlace, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
 import type { Grid } from '../grid';
+import { isMarked } from '../paint-cells';
 import { spelledPitchWords } from '../pitches';
 import type { PitchWords } from '../pitches';
 import { playRow, secondsOf } from '../playback';
@@ -49,11 +50,11 @@ function previewInstrument(api: PluginApi, openedFrom: BlockId | undefined): str
 type Sounds = { voice: Voice; tempo: MusicTempoService };
 
 // Marking a cell plays its sound.
-function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): void {
-  const found = grid.rows[row];
-  const marked = grid.columns[column];
-  if (found === undefined || marked === undefined || !marked.marked.includes(row)) return;
-  playRow(sounds.voice, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
+function playIfMarked(sounds: Sounds, grid: Grid, place: CellPlace): void {
+  const found = grid.rows[place.row];
+  const column = grid.columns[place.column];
+  if (found === undefined || column === undefined || !isMarked(grid, place)) return;
+  playRow(sounds.voice, found, secondsOf(column.value, sounds.tempo.projectTempo()));
 }
 
 // One click is one edit step, so one undo takes the whole phrase back. The action can
@@ -150,9 +151,12 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const pitchWords = spelledPitchWords(music.pitches, music.key);
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
+  const hear = (shown: Grid, place: CellPlace) => {
+    playIfMarked({ voice, tempo }, shown, place);
+  };
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
-    playIfMarked({ voice, tempo }, next, column, row);
+    hear(next, { row, column });
     change(next);
   };
   // The status line says the action is made until the grid changes.
@@ -165,5 +169,5 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     exportGrid(api, grid, pitchWords);
   };
   const isMade = madeFrom === grid;
-  return { ...state, optional, preview, music, pitchWords, toggle, save, isMade, exportPage };
+  return { ...state, optional, preview, music, pitchWords, hear, toggle, save, isMade, exportPage };
 }

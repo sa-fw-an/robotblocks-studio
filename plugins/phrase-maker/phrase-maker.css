@@ -133,6 +133,57 @@
   background: var(--block-turtle-graphics-fill, var(--ui-text));
 }
 
+/* A drag across the cells paints them, so it selects no words, and a finger's hold opens no menu. */
+.phrase-maker-scroll {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* A note's end, to drag longer or shorter: a strip over the end of its value, with a small grip. */
+.phrase-maker-grid td {
+  position: relative;
+}
+
+.phrase-maker-end {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 0.75rem;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.phrase-maker-end::after {
+  position: absolute;
+  inset-block: 30%;
+  inset-inline-end: 1px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ui-border);
+  content: '';
+}
+
+.phrase-maker-scroll .phrase-maker-end {
+  width: 0.5rem;
+}
+
+.phrase-maker-scroll .phrase-maker-end::after {
+  background: transparent;
+}
+
+/* A finger on a marked cell unmarks or paints it; it drags the end under the note's value instead. */
+@media (pointer: coarse) {
+  .phrase-maker-scroll .phrase-maker-end {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .phrase-maker-end:hover::after {
+    background: var(--ui-text);
+  }
+}
+
 /* A word box keeps the tool's text box look and stays in its note's column; a long word ends in an ellipsis. */
 .phrase-maker .phrase-maker-lyrics input {
   display: block;
