@@ -13,7 +13,7 @@
   pointer-events: none;
 }
 
-.rbs-empty-hint button {
+.rbs-workspace .rbs-empty-hint button {
   padding: 0.25rem 0;
   border: 0;
   border-radius: var(--rbs-radius-control);
@@ -27,7 +27,7 @@
   pointer-events: auto;
 }
 
-.rbs-empty-hint button:focus-visible {
+.rbs-workspace .rbs-empty-hint button:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: var(--rbs-focus-offset);
 }
