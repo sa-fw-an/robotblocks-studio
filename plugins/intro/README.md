@@ -25,7 +25,8 @@ up beside it. It has no blocks.
 - **The light** comes from the sky itself: `film/sky.ts` paints a small picture of the sky every quarter
   second of film and lights everything with it, so dusk, night and morning each tint the whole world.
 - **The picture** (`film/picture.ts`) smooths edges and adds a little glare round the brightest spots. If the
-  first frames are slow, it drops the glare and the extra pixels, so slow computers get a lighter film.
+  first frames are slow, it drops the glare and the extra pixels, so slow computers get a lighter film. A computer
+  without a graphics card (`graphics-card.ts`) gets the base's still title, as building the film would freeze the page.
 - **The logo** is one set of outlines (`film/logo-shape.ts`, checked against the icon file). The turtle's walk
   follows them (`film/logo-drawing.ts`, `film/turtle-walk.ts`), and the solid parts grow in the same places,
   then fly to the title (`film/logo-flight.ts`).

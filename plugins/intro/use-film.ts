@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
 import type { Film, FilmWords } from './film/start-film';
+import { isDrawnByProcessor } from './graphics-card';
 
 // If the 3D world has not started by then, the intro gives up and the still title shows instead.
 const LOAD_LIMIT_MS = 15000;
@@ -17,7 +18,7 @@ async function loadAndStart(host: HTMLElement, words: FilmWords, isStill: boolea
 }
 
 /** Plays the 3D film in `host` while the view is shown, and frees it when the view goes. Calls `fail` if the
-    browser has no 3D, a file does not load, or it takes too long. */
+    browser has no 3D, the computer has no graphics card, a file does not load, or it takes too long. */
 export function useFilm(
   host: RefObject<HTMLDivElement | null>,
   words: FilmWords,
@@ -28,6 +29,10 @@ export function useFilm(
   useEffect(() => {
     const element = host.current;
     if (element === null) return;
+    if (isDrawnByProcessor()) {
+      fail();
+      return;
+    }
     let film: Film | undefined;
     let isGone = false;
     const giveUp = () => {
