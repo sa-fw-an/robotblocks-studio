@@ -17,7 +17,15 @@ function OpenTour({ api, tour, view }: { api: PluginApi; tour: TourState; view: 
     return <WelcomeTour api={api} tour={tour} slide={view.slide} />;
   }
   if (view.kind === 'slides') {
-    return <TourSlides api={api} tour={tour} slide={view.slide} close={tour.close} />;
+    return (
+      <TourSlides
+        api={api}
+        tour={tour}
+        slides={view.slides}
+        slide={view.slide}
+        close={tour.close}
+      />
+    );
   }
   return <TourCard api={api} steps={view.steps} end={tour.backToSlides} />;
 }

@@ -76,7 +76,7 @@
 }
 
 .tour-home .rbs-home-tiles {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 /* The side panel, cut off where the window's edge would go on. */
@@ -184,7 +184,7 @@
 /* On a phone the slide is narrow but tall, so wide pictures stack. */
 @media (max-width: 599px) {
   .tour-home .rbs-home-tiles {
-    grid-template-columns: repeat(2, 9rem);
+    grid-template-columns: 18rem;
   }
 
   /* One card a row, its picture beside its name, as the picker itself shows them on a phone. */
