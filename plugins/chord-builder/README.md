@@ -38,9 +38,13 @@ it starts in the key kept for that tool block, else C major.
   chord a beat, and empties the rest: pop (I–V–vi–IV), jazz (ii–V–I), 1950s (I–vi–IV–V), blues
   cadence (I–IV–I–V), canon (I–V–vi–iii–IV–I–IV–V) and modal cadence (i–IV–i)
   (`famous-progressions.ts`). Each chord takes its step in the key's mode, so ii–V–I is ii°–V–i
-  in minor. Chords past the last beat are left out.
+  in minor. Chords past the last beat are
+  kept as below.
 - **Beats in a bar** is a row of chips that picks 2, 3, 4 or 6 beats a bar, 4 to start with. A change keeps the bars
-  and the chords in order, so the last chords may be cut off.
+  and the chords in order.
+- **Chords that no longer fit**, after fewer beats a bar, a smaller `bars` or a long famous progression,
+  are kept in the project and come back when there is room. The status line says how many. Play and
+  Make blocks leave them out; **Clear** deletes them too.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the
   picked chord there and plays it; pressing a beat that holds that chord empties it.
   **Clear**, in the ⋯ menu, empties every beat.
@@ -60,10 +64,9 @@ it starts in the key kept for that tool block, else C major.
   takes the pitch blocks' colour. The status line says the key and how many beats hold a chord,
   or which beat is playing. In the tools list it is under Make music, in the pitch blocks'
   colour.
-- The key, the beats a bar and the chords are kept in this browser for the tool block after each
-  change (`toolWindow.saveWork`, one for each tool block in each project, the newest 20;
-  `progression.ts`), so closing the tool and opening it again from the same tool block brings them
-  back. Opening the tool is no change, so it keeps nothing. They are never kept in the project.
+- The key, the beats a bar and the chords are kept in the project for the tool block after each
+  change (`toolWindow.saveWork`, `progression.ts`), so closing the tool and opening it again from
+  the same tool block brings them back. Opening the tool is no change, so it keeps nothing.
 
 ## Needs
 

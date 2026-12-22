@@ -12,6 +12,7 @@
   "play": "Tocar",
   "stop": "Parar",
   "makeBlocks": "Crear bloques",
+  "updateBlocks": "Actualizar bloques",
   "beats": "Pulsos por compás",
   "beatValue": "Valor del pulso",
   "beatValueTop": "Valor del pulso, número de arriba",
@@ -27,7 +28,8 @@
   "status": {
     "strong": "{sign}: pulsos fuertes {beats}",
     "noStrong": "{sign}: sin pulsos fuertes",
-    "made": "Bloques de compás creados. Deshacer los quita."
+    "made": "Bloques de compás creados. Deshacer los quita.",
+    "updated": "Bloques de compás actualizados. Deshacer lo revierte."
   },
   "more": "Más acciones",
   "reset": "Volver al compás del bloque de la herramienta",

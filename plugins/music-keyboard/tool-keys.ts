@@ -24,3 +24,12 @@ export function keyText(key: ToolKey, hertzWords: string, musicKey: MusicKeyServ
   if (key.kind === 'hertz') return hertzWords.replace('{hertz}', String(key.hertz));
   return key.drum;
 }
+
+/** What playing a key does: a press starts it, a release ends it. A MIDI keyboard's keys do the same as the on-screen keys. */
+export type KeyHands = {
+  pressKey: (key: ToolKey) => void;
+  releaseKey: (key: ToolKey) => void;
+};
+
+/** The on-screen keys' hands: `tapKey` plays a key for one beat, for a press with no start and end. */
+export type PlayingHands = KeyHands & { tapKey: (key: ToolKey) => void };

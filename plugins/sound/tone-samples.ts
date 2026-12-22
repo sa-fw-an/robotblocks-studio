@@ -62,5 +62,13 @@ export function startSampleVoice(
   if (sound.kind !== 'sample') return { parts, fader, silentAt: at + buffer.duration };
   setPitch(source, request, sound.recordedHz);
   source.stop(at + length);
-  return { parts, fader, silentAt: at + length + SAMPLE_RELEASE_SECONDS };
+  const { recordedHz } = sound;
+  return {
+    parts,
+    fader,
+    silentAt: at + length + SAMPLE_RELEASE_SECONDS,
+    bend: (hz, seconds, bendAt) => {
+      source.playbackRate.exponentialRampTo(hz / recordedHz, seconds, bendAt);
+    },
+  };
 }

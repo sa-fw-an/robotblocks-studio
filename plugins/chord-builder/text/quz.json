@@ -181,5 +181,6 @@
   "more": "Aswan ruwaykuna",
   "status": "{key}: {beats} p’ullpuqiykunamanta {placed} tinkuq kunkata hap’inku",
   "playingStatus": "{bar} tupusqata, {beat} p’ullpuqiyta waqachichkan",
-  "made": "Tinkuq kunka bloquekunata ruwarqan. Paskayqa kutichinmi."
+  "made": "Tinkuq kunka bloquekunata ruwarqan. Paskayqa kutichinmi.",
+  "cutOff": "Manaña haykuq acordekuna: {count}. Waqaychasqan kanku, aswan p’ullpuqiykunawan utaq compaskunawan kutimunku."
 }

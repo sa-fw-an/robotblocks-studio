@@ -100,5 +100,12 @@
     "meantone": "Meantone (12 notes)",
     "meantone-third": "1/3-comma meantone (19 notes)",
     "meantone-quarter": "1/4-comma meantone (21 notes)"
-  }
+  },
+  "ownModes": "Your modes",
+  "saveOwn": "Save mode",
+  "replaceOwn": "Replace",
+  "noOwn": "Save a mode here to find it again in every project in this browser.",
+  "deleteOwn": "Delete {name}",
+  "deletedOwn": "Deleted {name}.",
+  "putBack": "Put it back"
 }

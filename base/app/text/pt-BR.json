@@ -446,6 +446,10 @@
           "keys": "Shift+Espaço",
           "action": "O palco ocupa a tela inteira, ou volta para a janela dele"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Na janela de uma ferramenta: executar ou parar a ferramenta"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Mover a visão para cima ou para baixo"

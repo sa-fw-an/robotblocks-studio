@@ -129,6 +129,7 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
     silence: notInThisFake,
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
+    bendNow: notInThisFake,
     releaseNow: notInThisFake,
     playPreview: notInThisFake,
   };

@@ -14,7 +14,7 @@ function isRow(mark: PlainValue): mark is number {
   );
 }
 
-// Kept data comes back from the user's settings, so each mark is checked before it is used.
+// Kept data comes from a project file, so each mark is checked before it is used.
 /** The kept marks, when there are as many steps as the tool block has now; else undefined. */
 export function restoreMarks(kept: PlainValue | undefined, stepCount: number): Marks | undefined {
   if (!isList(kept) || kept.length !== stepCount) return undefined;

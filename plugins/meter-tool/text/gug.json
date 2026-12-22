@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: tytýi mbarete {beats}",
     "noStrong": "{sign}: ndaipóri tytýi mbarete",
-    "made": "Ojejapo bloque ta’ãha. Ñembojevy oipe’a jey."
+    "made": "Ojejapo bloque ta’ãha. Ñembojevy oipe’a jey.",
+    "updated": "Oñembopyahu bloque ta’ãha. Ñembojevy ombojevy."
   },
   "more": "Ambue tembiapo",
   "reset": "Ejevy tembipuru bloque ta’ãha-pe",
   "steps": {
     "makeMeter": "Ejapo bloque ta’ãha"
-  }
+  },
+  "updateBlocks": "Embopyahu bloque"
 }

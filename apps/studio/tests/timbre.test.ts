@@ -30,6 +30,7 @@ function makeRecordingSound() {
     silence: () => undefined,
     stopInstrument: () => undefined,
     holdNow: () => undefined,
+    bendNow: () => undefined,
     releaseNow: () => undefined,
     playPreview: () => () => undefined,
   };

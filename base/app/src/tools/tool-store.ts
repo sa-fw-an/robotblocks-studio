@@ -31,6 +31,8 @@ export type ToolStore = {
   /** Brings a minimized window back from the tray, on top of the others. */
   restore: (tool: string) => void;
   setUnsavedWork: (tool: string, hasUnsavedWork: boolean) => void;
+  /** Another project opened: the tool block that opened this window isn't in it. */
+  forgetBlock: (tool: string) => void;
   /** Closes the window, or asks first while the tool has unsaved work. */
   askToClose: (tool: string) => void;
   /** The answer to that question: yes closes, no keeps the window open. */
@@ -162,6 +164,17 @@ function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void }
   };
 }
 
+function makeTrayActions(change: (next: Change) => void): Pick<ToolStore, 'minimize' | 'restore'> {
+  return {
+    minimize: (tool) => {
+      change((now) => update(now, tool, { isMinimized: true }));
+    },
+    restore: (tool) => {
+      change((now) => toFront(update(now, tool, { isMinimized: false }), tool));
+    },
+  };
+}
+
 /** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
 export function makeToolStore(): ToolStore {
   let open: readonly OpenTool[] = [];
@@ -179,14 +192,12 @@ export function makeToolStore(): ToolStore {
     bringToFront: (tool) => {
       change((now) => toFront(now, tool));
     },
-    minimize: (tool) => {
-      change((now) => update(now, tool, { isMinimized: true }));
-    },
-    restore: (tool) => {
-      change((now) => toFront(update(now, tool, { isMinimized: false }), tool));
-    },
+    ...makeTrayActions(change),
     setUnsavedWork: (tool, hasUnsavedWork) => {
       change((now) => update(now, tool, { hasUnsavedWork }));
+    },
+    forgetBlock: (tool) => {
+      change((now) => update(now, tool, { openedFrom: undefined }));
     },
     askToClose: (tool) => {
       change((now) => askToClose(now, tool));

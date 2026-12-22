@@ -47,6 +47,8 @@ export type SoundOutput = Clock & {
   // Fails if the file can't be had.
   loadSample(url: string): Promise<number>;
   startVoice(voice: VoiceRequest): number;
+  // Slides the voice's pitch to `hz` quickly from `at`. A voice with no pitch stays as it is.
+  bendVoice(voice: number, hz: number, at: number): void;
   // Fades the voice out quickly from `at`, for voice stealing.
   stopVoice(voice: number, at: number): void;
   setMasterVolume(loudness: number, at: number): void;

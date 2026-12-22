@@ -22,7 +22,7 @@
   "splitNote": "{number}. notayı ikiye böl",
   "delete": "Sil",
   "deleteNote": "{number}. notayı sil",
-  "hint": "Nota kaydetmek için tuşlara bas. Bilgisayarın A'dan ;'ye ve W'den P'ye kadar olan tuşları da onları çalar.",
+  "hint": "Nota kaydetmek için tuşlara bas. Bilgisayarın A'dan ;'ye ve W'den P'ye kadar olan tuşları da onları çalar, Z bir sus ekler.",
   "midi": {
     "ready": "MIDI bağla",
     "connected": "MIDI bağlandı",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Davul",
     "add": "Tuşu ekle"
-  }
+  },
+  "instrument": "Çalgı",
+  "restKey": "Sus ekle",
+  "changeKeys": "{number}. nota için yeni tuşlar çal",
+  "replaceHint": "{number}. nota için yeni tuşu ya da akoru çal. Escape eskisini korur.",
+  "updated": "Nota blokları güncellendi. Geri Al eski haline döndürür.",
+  "updateBlocks": "Blokları güncelle"
 }

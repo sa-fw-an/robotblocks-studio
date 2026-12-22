@@ -38,6 +38,7 @@ export function rhythmMakerActions(words: Words, maker: Maker): ToolActionsProps
 const HINTS: Record<Mode, string> = {
   split: 'splitHint',
   join: 'joinHint',
+  resize: 'resizeHint',
   rest: 'restHint',
   tap: 'tapHint',
 };
@@ -50,7 +51,7 @@ function countPieces(rulers: readonly Ruler[]) {
 /** The status line: tapping comes first, then playing, then what a save just made, else the pieces and what a click does now. */
 export function rhythmMakerStatus(words: Words, maker: Maker): string {
   const tapping = maker.tapping.tapping;
-  if (tapping !== undefined) return words(tapping.isListening ? 'tapNow' : 'countIn');
+  if (tapping !== undefined) return words(tapping.countIn === undefined ? 'tapNow' : 'countIn');
   if (maker.preview.isPlaying) return words('playing');
   if (maker.rulers.madeWords !== undefined) return words(maker.rulers.madeWords);
   const hint = words(HINTS[maker.mode], { parts: maker.parts });

@@ -446,6 +446,10 @@
           "keys": "Shift+空格键",
           "action": "让舞台占满屏幕，或者放回它的窗口"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "在工具窗口中：播放或停止该工具"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "向上或向下移动视图"

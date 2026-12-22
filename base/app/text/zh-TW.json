@@ -446,6 +446,10 @@
           "keys": "Shift+Space",
           "action": "讓舞台佔滿螢幕，或放回它的視窗"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "在工具視窗中：播放或停止該工具"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "向上或向下移動畫面"

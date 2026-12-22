@@ -446,6 +446,10 @@
           "keys": "Shift+Boşluq",
           "action": "Səhnəni bütün ekrana genişləndir və ya pəncərəsinə qaytar"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Alətin pəncərəsində: aləti səsləndir və ya dayandır"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Görünüşü yuxarı və ya aşağı sürüşdür"

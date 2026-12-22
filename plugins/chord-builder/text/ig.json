@@ -181,5 +181,6 @@
   "more": "Edinam ndị ọzọ",
   "status": "{key}: iti {placed} n'ime {beats} jidere ụdọ",
   "playingStatus": "Ana m egwu ogwe {bar}, iti {beat}",
-  "made": "Emeela ngọngọ ụdọ. Wepu na-eweghachi ha."
+  "made": "Emeela ngọngọ ụdọ. Wepu na-eweghachi ha.",
+  "cutOff": "Ụdọ na-adabaghịzi: {count}. A na-edebe ha, ha ga-alọta mgbe iti ma ọ bụ ogwe dị ọtụtụ."
 }

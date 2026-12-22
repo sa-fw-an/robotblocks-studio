@@ -542,6 +542,10 @@
           "keys": "Mayús+Espacio",
           "action": "El escenario llena la pantalla, o vuelve a su ventana"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "En la ventana de una herramienta: reproducir o parar la herramienta"
+        },
         "pageUpDown": {
           "keys": "RePág, AvPág",
           "action": "Mover la vista arriba o abajo"

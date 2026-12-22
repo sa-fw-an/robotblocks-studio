@@ -1,10 +1,4 @@
-import {
-  addFractions,
-  compareFractions,
-  makeFraction,
-  multiplyFractions,
-  subtractFractions,
-} from '@rbs/plugin-api';
+import { addFractions, fractionToNumber, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
 /** One piece of a ruler: how long it lasts, and whether it is silent. */
@@ -27,8 +21,6 @@ export function soundName(ruler: Ruler): string {
 
 // Pieces shorter than 1/256 are refused.
 const SHORTEST_BOTTOM = 256;
-// Each tap rounds to the nearest 1/16 note.
-const TAP_STEPS = 16;
 
 function replaceCells(ruler: Ruler, start: number, count: number, added: RulerCell[]): Ruler {
   return { ...ruler, cells: ruler.cells.toSpliced(start, count, ...added) };
@@ -66,28 +58,9 @@ export function joinWithNext(ruler: Ruler, cellIndex: number): Ruler {
   return replaceCells(ruler, cellIndex, 2, [joined]);
 }
 
-// Rounding each tap, not each gap, keeps small misses from adding up as the taps go on.
-function pieceUpToTap(used: Fraction, tap: number): Fraction {
-  return subtractFractions(makeFraction(Math.round(tap * TAP_STEPS), TAP_STEPS), used);
-}
-
-/** Splits a piece where the taps fell, in tap mode. Each tap is in whole notes after the piece starts. A tap that rounds onto the last split, or the start, is ignored. */
-export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly number[]): Ruler {
-  const cell = ruler.cells[cellIndex];
-  if (cell === undefined) return ruler;
-  const values: Fraction[] = [];
-  let used = makeFraction(0, 1);
-  for (const tap of taps) {
-    const gap = pieceUpToTap(used, tap);
-    if (gap.top <= 0) continue;
-    const after = addFractions(used, gap);
-    if (compareFractions(after, cell.value) >= 0) break;
-    values.push(gap);
-    used = after;
-  }
-  values.push(subtractFractions(cell.value, used));
-  const pieces = values.map((value) => ({ value, isRest: false }));
-  return replaceCells(ruler, cellIndex, 1, pieces);
+/** How long a ruler lasts, in whole notes. */
+export function rulerLength(ruler: Ruler): number {
+  return ruler.cells.reduce((total, cell) => total + fractionToNumber(cell.value), 0);
 }
 
 /** Where each piece starts, in whole notes from the ruler's start, and last of all where the ruler ends. */

@@ -446,6 +446,10 @@
           "keys": "Shift+Space",
           "action": "स्टेज पूर्ण स्क्रीनवर दाखवा, किंवा त्याच्या खिडकीत परत आणा"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "टूलच्या खिडकीत: टूल वाजवा किंवा थांबवा"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "दृश्य वर किंवा खाली हलवा"

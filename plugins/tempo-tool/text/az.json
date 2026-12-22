@@ -22,7 +22,9 @@
   "status": {
     "ready": "Ritmi eşitmək üçün Səsləndir düyməsini bas və ya onu özün vur.",
     "playing": "Çalınır. Tempi dəyiş və dərhal eşit.",
-    "made": "Tempi təyin et blokları yaradıldı. Geri al onları geri götürür."
+    "made": "Tempi təyin et blokları yaradıldı. Geri al onları geri götürür.",
+    "updated": "Temp blokları yeniləndi. Geri al əvvəlki halına qaytarır.",
+    "linked": "Bağlıdır: bu, proqramın tempidir, burada dəyişsən, orada da dəyişir."
   },
   "names": {
     "largo": "Largo: çox yavaş",
@@ -33,6 +35,12 @@
     "presto": "Presto: çox sürətli"
   },
   "steps": {
-    "makeTempo": "Temp blokları yarat"
-  }
+    "makeTempo": "Temp blokları yarat",
+    "changeTempo": "Tempi dəyiş"
+  },
+  "link": "Proqramla canlı bağlantı",
+  "linkHint": "Buradakı dəyişikliklər proqramın temp blokunu dərhal dəyişir, hətta çalarkən də.",
+  "linkNeedsBlocks": "Əvvəlcə Blok yarat düyməsini bas: bağlantı üçün proqramda hər metronoma bir temp bloku lazımdır.",
+  "keysHint": "Düymələr: T zərbi vurur, Yuxarı və Aşağı tempi 1, Shift ilə onda bir dəyişir.",
+  "updateBlocks": "Blokları yenilə"
 }

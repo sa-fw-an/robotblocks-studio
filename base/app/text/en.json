@@ -477,6 +477,10 @@
           "keys": "Shift+Space",
           "action": "Make the stage fill the screen, or put it back in its window"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "In a tool's window: play or stop the tool"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Move the view up or down"

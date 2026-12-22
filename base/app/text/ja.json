@@ -446,6 +446,10 @@
           "keys": "Shift+スペース",
           "action": "ステージを画面いっぱいにする、または窓にもどす"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "ツールのウィンドウで：ツールを再生か停止"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "見る場所を上か下に動かす"

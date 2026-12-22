@@ -99,5 +99,12 @@
     "meantone": "Mesotónica (12 nota)",
     "meantone-third": "1/3 coma mesotónica (19 nota)",
     "meantone-quarter": "1/4 coma mesotónica (21 nota)"
-  }
+  },
+  "ownModes": "Modoykikuna",
+  "saveOwn": "Modota waqaychay",
+  "replaceOwn": "Rantinpi churay",
+  "noOwn": "Kaypi huk modota waqaychay, kay navegadorpi llapan proyectokunapi tarinaykipaq.",
+  "deleteOwn": "{name} pichay",
+  "deletedOwn": "{name} pichasqaña.",
+  "putBack": "Kutichiy"
 }

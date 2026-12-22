@@ -6,6 +6,9 @@ import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
 import type { CustomTemperamentText } from './temperaments';
 
+/** The block that set a tempo, and the tempo typed in it then, in quarter notes a minute; null when a Value block worked it out. */
+export type TempoSource = { block: BlockId; typed: number | null };
+
 /** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift. */
 export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number };
 
@@ -149,6 +152,8 @@ export type MusicThreadMemory = {
   pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
   tempo: number | null;
+  // The block that set `tempo`, so a change to that block is heard while the program plays.
+  tempoSource: TempoSource | null;
   meter: Meter | null;
   key: Key | null;
   movableDo: boolean | null;
@@ -250,7 +255,7 @@ const LOUDEST_MASTER_VOLUME = 100;
 
 type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once.
-  masterTempo: { at: number; bpm: number }[];
+  masterTempo: { at: number; bpm: number; source: TempoSource | null }[];
   // The last `set-master-volume`, which the `volume` block gives.
   masterVolume: number;
   // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id.
@@ -267,6 +272,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     bar: 1,
     pickup: { top: 0, bottom: 1 },
     tempo: null,
+    tempoSource: null,
     meter: null,
     key: null,
     movableDo: null,
@@ -330,6 +336,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   },
   copyFromStarter: [
     'tempo',
+    'tempoSource',
     'meter',
     'key',
     'movableDo',

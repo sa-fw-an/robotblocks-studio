@@ -2,12 +2,13 @@ import type { Kernel } from '@rbs/kernel';
 import { isUntouchedProject } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import type { Program } from '@rbs/program';
+import { hasToolWork } from '../tools/tool-work';
 import type { Database } from './database';
 import * as store from './project-store';
 
-/** True when nothing the user made is in a project yet: no title, no files, and no blocks but its untouched first ones. */
+/** True when nothing the user made is in a project yet: no title, no files, no tool's work, and no blocks but its untouched first ones. */
 export function isBlankProject(project: Project): boolean {
-  if (project.title !== '' || project.assets.length > 0) return false;
+  if (project.title !== '' || project.assets.length > 0 || hasToolWork(project)) return false;
   return project.stacks.length === 0 || isUntouchedProject(project);
 }
 

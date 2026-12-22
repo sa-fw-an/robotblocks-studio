@@ -90,7 +90,8 @@
     "showLyrics": "Şarkı sözlerini göster",
     "hideLyrics": "Şarkı sözlerini gizle",
     "status": "{rows} satır · {notes} nota · {marked} işaretli",
-    "playingStatus": "{notes} notadan {number}. nota çalıyor"
+    "playingStatus": "{notes} notadan {number}. nota çalıyor",
+    "hint": "Boyamak için hücrelerin üzerinde sürükle; parmakla önce basılı tut. Uzatmak için notanın sonunu sürükle."
   },
   "steps": {
     "save": "Cümleyi eylem olarak kaydet",

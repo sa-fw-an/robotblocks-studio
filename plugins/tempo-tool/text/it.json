@@ -22,7 +22,9 @@
   "status": {
     "ready": "Premi Suona per sentire il battito, o battilo tu.",
     "playing": "Sto suonando. Cambia un tempo e lo senti subito.",
-    "made": "Ho creato i blocchi imposta tempo. Annulla li toglie."
+    "made": "Ho creato i blocchi imposta tempo. Annulla li toglie.",
+    "updated": "Blocchi del tempo aggiornati. Annulla torna indietro.",
+    "linked": "Collegato: questo è il tempo del programma, e cambiarlo qui lo cambia là."
   },
   "names": {
     "largo": "Largo: molto lento",
@@ -33,6 +35,12 @@
     "presto": "Presto: molto veloce"
   },
   "steps": {
-    "makeTempo": "Crea blocchi tempo"
-  }
+    "makeTempo": "Crea blocchi tempo",
+    "changeTempo": "Cambia il tempo"
+  },
+  "link": "Collegamento dal vivo con il programma",
+  "linkHint": "Le modifiche qui cambiano subito il blocco del tempo del programma, anche mentre suona.",
+  "linkNeedsBlocks": "Premi prima Crea blocchi: il collegamento ha bisogno di un blocco del tempo nel programma per ogni metronomo.",
+  "keysHint": "Tasti: T batte il tempo, Su e Giù cambiano il tempo di 1, con Shift di un decimo.",
+  "updateBlocks": "Aggiorna blocchi"
 }

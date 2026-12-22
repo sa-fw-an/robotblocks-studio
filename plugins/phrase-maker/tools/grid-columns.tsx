@@ -1,10 +1,11 @@
 import { fractionToNumber } from '@rbs/plugin-api';
+import type { CellPlace } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 import type { Grid, GridColumn } from '../grid';
 import type { PitchWords } from '../pitches';
 
 // A column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
-const WHOLE_NOTE_WIDTH_PX = 192;
+export const WHOLE_NOTE_WIDTH_PX = 192;
 const NARROWEST_COLUMN_PX = 44;
 // Each cell keeps 1 px of space on both sides (phrase-maker.css).
 export const CELL_SPACE_PX = 2;
@@ -20,12 +21,20 @@ export type GridTableProps = {
   words: (key: string) => string;
   pitchWords: PitchWords;
   onToggle: (column: number, row: number) => void;
+  // A stroke across cells or a new length, once it is done.
+  onChange: (grid: Grid) => void;
+  // Plays a marked cell.
+  hear: (grid: Grid, place: CellPlace) => void;
   onSelect: (selection: Selection) => void;
   onLyric: (column: number, lyric: string) => void;
 };
 
 /** What the grid and its footer are drawn with: the table's props and how much the note columns are widened to fill the area. */
-export type DrawnGridProps = GridTableProps & { stretch: number };
+export type DrawnGridProps = GridTableProps & {
+  stretch: number;
+  // Shows a grid while a drag goes on, without keeping it.
+  showDraft: (grid: Grid | undefined) => void;
+};
 
 /** How wide a note's cell is, in CSS pixels, widened by `stretch` so the grid fills its area. */
 export function columnWidth(column: GridColumn, stretch = 1): number {

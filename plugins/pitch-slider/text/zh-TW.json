@@ -9,7 +9,7 @@
     "help": "點一下打開音高滑桿。裡面的每個赫茲積木會變成一個滑桿，範圍從它的頻率低一個八度到高一個八度。"
   },
   "save": "儲存成動作",
-  "hint": "拖動滑桿，或用方向鍵一次移動一個半音（按住 Shift 一次移動一個八度）。",
+  "hint": "拖動滑桿，或用方向鍵（按住 Shift 一次移動一個八度）。",
   "slider": "滑桿 {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "上移",
@@ -17,11 +17,30 @@
   "reset": "重設",
   "actionName": "滑桿",
   "steps": {
-    "save": "把滑桿存成動作"
+    "save": "把滑桿存成動作",
+    "makeSlides": "把錄下的滑動做成積木"
   },
   "toolDescription": "滑動來找到任何音高",
   "play": "播放",
   "stop": "停止",
   "playingStatus": "正在播放滑桿 {number}",
-  "made": "已做成音高滑桿動作。按復原就能拿回來。"
+  "made": "已做成音高滑桿動作。按復原就能拿回來。",
+  "record": "錄製",
+  "stopRecording": "停止錄製",
+  "recording": "錄製中。拖動滑桿，放開就是休止。",
+  "recorded": "錄下的滑動",
+  "playRecording": "播放錄音",
+  "playingRecording": "正在播放錄下的滑動",
+  "deleteRecording": "刪除",
+  "stepSize": "步距",
+  "stepSizes": {
+    "12": "半音",
+    "24": "四分之一音",
+    "120": "10 音分",
+    "1200": "1 音分"
+  },
+  "slidesMade": "已做成滑動積木。按復原就能拿回來。",
+  "slidesUpdated": "已更新滑動積木。按復原就能變回來。",
+  "updateBlocks": "更新積木",
+  "makeBlocks": "做成積木"
 }

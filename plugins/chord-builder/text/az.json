@@ -181,5 +181,6 @@
   "more": "Başqa əməliyyatlar",
   "status": "{key}: {beats} zərbdən {placed} zərbdə akkord var",
   "playingStatus": "Səslənir: xanə {bar}, zərb {beat}",
-  "made": "Akkord blokları yaradıldı. Geri al onları geri qaytarır."
+  "made": "Akkord blokları yaradıldı. Geri al onları geri qaytarır.",
+  "cutOff": "Artıq sığmayan akkordlar: {count}. Onlar saxlanılır və daha çox zərb və ya xanə ilə geri gəlir."
 }

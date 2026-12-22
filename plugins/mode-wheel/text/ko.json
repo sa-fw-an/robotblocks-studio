@@ -99,5 +99,12 @@
     "meantone": "가온음률 (12음)",
     "meantone-third": "1/3 콤마 가온음률 (19음)",
     "meantone-quarter": "1/4 콤마 가온음률 (21음)"
-  }
+  },
+  "ownModes": "저장한 선법",
+  "saveOwn": "선법 저장",
+  "replaceOwn": "덮어쓰기",
+  "noOwn": "여기에 선법을 저장하면 이 브라우저의 모든 프로젝트에서 다시 쓸 수 있어요.",
+  "deleteOwn": "{name} 삭제",
+  "deletedOwn": "{name} 선법을 삭제했어요.",
+  "putBack": "되돌려 놓기"
 }

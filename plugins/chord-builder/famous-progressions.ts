@@ -1,6 +1,6 @@
 import { chordInMode } from './chords';
 import type { ChordName } from './chords';
-import { emptyBeats } from './progression';
+import { countBars, fitBars } from './progression';
 import type { Progression } from './progression';
 
 /** A well-known progression: its name, which is its text key, and its chords by their numerals in a major key. */
@@ -16,12 +16,9 @@ export const FAMOUS_PROGRESSIONS: readonly FamousProgression[] = [
   { name: 'modal', chords: ['i', 'IV', 'i'] },
 ];
 
-/** The progression with its beats emptied, then filled from the first with the famous progression's chords, each on its step in the key's mode: V–vi in A minor is V–VI. Chords past the last beat are left out. */
+/** The famous progression's chords from the first beat on, in place of the chords there were, each on its step in the key's mode: V–vi in A minor is V–VI. Chords past the last beat are cut off, but kept. */
 export function fillWith(progression: Progression, famous: FamousProgression): Progression {
-  const barCount = progression.beats.length / progression.beatsPerBar;
-  const beats = emptyBeats(barCount, progression.beatsPerBar).map((_empty, beat) => {
-    const chord = famous.chords[beat];
-    return chord === undefined ? undefined : chordInMode(chord, progression.key.mode);
-  });
-  return { ...progression, beats };
+  const beats = famous.chords.map((chord) => chordInMode(chord, progression.key.mode));
+  const filled = { ...progression, beats, cutOff: [] };
+  return fitBars(filled, countBars(progression), progression.beatsPerBar);
 }

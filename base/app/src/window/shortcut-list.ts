@@ -19,6 +19,7 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
       'paletteBar',
       'hideBlocks',
       'stageSize',
+      'toolPlay',
       'help',
     ],
   },

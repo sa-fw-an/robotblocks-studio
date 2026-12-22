@@ -181,5 +181,6 @@
   "more": "Mais ações",
   "status": "{key}: {placed} de {beats} batidas têm um acorde",
   "playingStatus": "Tocando o compasso {bar}, batida {beat}",
-  "made": "Os blocos de acordes foram feitos. Desfazer tira eles de volta."
+  "made": "Os blocos de acordes foram feitos. Desfazer tira eles de volta.",
+  "cutOff": "Acordes que não cabem mais: {count}. Eles ficam guardados e voltam com mais batidas ou compassos."
 }

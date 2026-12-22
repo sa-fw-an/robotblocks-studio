@@ -17,12 +17,11 @@ export function useArpeggio({ api, toolWindow }: ToolProps) {
   );
   const player = useArpeggioPlayer(api);
   const [isMade, setIsMade] = useState(false);
-  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  // Only a change is kept: opening the tool is none.
   const change = (changed: Marks) => {
     setMarks(changed);
     setIsMade(false);
     toolWindow.saveWork(marksToSave(changed));
-    toolWindow.setUnsavedWork(true);
   };
   // A new mark plays the first note moved up to it.
   const toggle = (step: number, semitones: number) => {

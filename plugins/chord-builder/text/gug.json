@@ -181,5 +181,6 @@
   "more": "Ambue tembiapo",
   "status": "{key}: {placed} {beats} tytýigui oguereko acorde",
   "playingStatus": "Opu hína compás {bar}, tytýi {beat}",
-  "made": "Ojejapo acorde bloque. Ñembojevy oipe’a jey."
+  "made": "Ojejapo acorde bloque. Ñembojevy oipe’a jey.",
+  "cutOff": "Acorde ndoikevéimava: {count}. Oñeñongatu, ha ou jey oĩramo hetave tytýi térã compás."
 }

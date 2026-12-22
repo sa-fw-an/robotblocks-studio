@@ -140,6 +140,8 @@ export type SoundService = {
   hitNow(hit: Omit<HitBooking, 'at'>): void;
   /** Starts a preview right now that sounds until `releaseNow` lets go of its channel, like a key held down. */
   holdNow(note: Omit<NoteBooking, 'at' | 'length'>): void;
+  /** Slides the previews held on this channel from their pitch now to this one, in a moment, so a dragged pitch glides without steps. */
+  bendNow(channel: string, hz: number): void;
   /** Fades out every preview on this channel that sounds now, like a key let go. */
   releaseNow(channel: string): void;
   /** Plays a tool's preview outside any run: the steps one after another, booked on the sound clock, telling `showStep` each step's place as it sounds, then undefined after the last. Gives back a stop, which cancels the steps still to come. */
