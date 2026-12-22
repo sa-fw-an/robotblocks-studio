@@ -20,6 +20,16 @@ test('notes that start and end together become one note with several pitches, lo
   expect(playedBlocks(song)).toEqual(['music.note 1', '  music.pitch do 4', '  music.pitch sol 4']);
 });
 
+test('a quarter tone is its written pitch in a transpose by half a semitone', () => {
+  const quarterSharp = { ...note(60.5, '0', '1/4'), pitch: { name: 'do', octave: 4 }, offset: 0.5 };
+
+  expect(playedBlocks({ changes: [], parts: [part([quarterSharp])] })).toEqual([
+    'music.note 1/4',
+    '  music.transpose 0.5',
+    '    music.pitch do 4',
+  ]);
+});
+
 test('a long note under two short ones is cut where they change, in a tie that holds it', () => {
   const long = note(C4, '0', '1/2');
   const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(G4, '1/4', '1/4')])] };

@@ -28,7 +28,8 @@ The file is read as UTF-8 text, without any library.
   signature; `Hp`, the bagpipes', has F♯ and C♯. Accidentals after the key, like `K:D =c`, change
   those letters; with `exp` they are the whole signature.
 - **Notes** (`abc-scan.ts` reads each line as the things in `abc-tokens.ts`; `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
-  double; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
+  double; `^/` and `_/` a quarter tone up and down, and `^3/2` or `_1/4` that many semitones, which
+  play as a pitch in `music.transpose`; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
   octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
   quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.
 - **Accidentals** hold to the bar line for their letter and octave only, as notation does; a

@@ -52,8 +52,11 @@ function soundBlocks(grid: SongGrid, segment: Segment, isDrums: boolean): NewBlo
     (first, second) => first.key - second.key,
   );
   return notes.map((note) => {
-    const pitch: SongPitch = note.pitch ?? grid.spellPitch(note.key - C0_KEY, key);
-    return { name: 'music.pitch', slots: { pitch } };
+    const offset = note.offset ?? 0;
+    const pitch: SongPitch = note.pitch ?? grid.spellPitch(note.key - offset - C0_KEY, key);
+    const pitchBlock: NewBlock = { name: 'music.pitch', slots: { pitch } };
+    if (offset === 0) return pitchBlock;
+    return { name: 'music.transpose', slots: { semitones: offset }, inside: { do: [pitchBlock] } };
   });
 }
 
