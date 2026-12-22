@@ -40,39 +40,34 @@ function listItems(props: AddButtonProps): MenuItem[] {
 
 /** The Add button and its menu: More blocks, More tools, then the plugins' `add.menu` pieces, like adding a picture. */
 export function AddButton(props: AddButtonProps): ReactNode {
-  const { parts } = props;
+  const { parts, isPhone } = props;
   const words = parts.findText('window.rail.add');
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const [menuAt, setMenuAt] = useState<Position>();
   const pieces = listPieces(props.registry, 'add.menu');
+  const items = [...listItems(props), ...listPieceItems(pieces, parts)];
+  const close = () => {
+    setMenuAt(undefined);
+  };
   return (
     <>
       <button
         ref={setButton}
         type="button"
-        className={props.isPhone ? 'rbs-phone-add' : 'rbs-rail-item'}
+        className={isPhone ? 'rbs-phone-add' : 'rbs-rail-item'}
         aria-current={props.isCurrent ? 'true' : undefined}
         aria-haspopup="menu"
         aria-expanded={menuAt !== undefined}
         onClick={(event) => {
-          setMenuAt(
-            menuAt === undefined ? menuPoint(event.currentTarget, props.isPhone) : undefined,
-          );
+          if (menuAt === undefined) setMenuAt(menuPoint(event.currentTarget, isPhone));
+          else close();
         }}
       >
         <Icon name="plus" />
         <span className="rbs-rail-words">{words}</span>
       </button>
       {menuAt !== undefined && (
-        <Menu
-          label={words}
-          at={menuAt}
-          items={[...listItems(props), ...listPieceItems(pieces, parts)]}
-          opener={button}
-          close={() => {
-            setMenuAt(undefined);
-          }}
-        />
+        <Menu label={words} at={menuAt} items={items} opener={button} close={close} />
       )}
       {pieces.map((placed) => (
         <PieceView key={placed.fullName} placed={placed} parts={parts} isInMenu />
