@@ -74,7 +74,10 @@
     "download": "Télécharger",
     "report": "Signaler…",
     "reported": "Signalé",
-    "remixNote": "Remixer crée une copie qui est à toi. Elle indique qui a fait la première."
+    "remixNote": "Remixer crée une copie qui est à toi. Elle indique qui a fait la première.",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "linkLabel": "Copie le lien ici"
   },
   "mineList": {
     "label": "Suivis depuis ce navigateur",

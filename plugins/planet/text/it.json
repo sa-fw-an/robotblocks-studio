@@ -74,7 +74,10 @@
     "download": "Scarica",
     "report": "Segnala…",
     "reported": "Segnalato",
-    "remixNote": "Remixa crea una copia che è tua. Dice chi ha fatto la prima."
+    "remixNote": "Remixa crea una copia che è tua. Dice chi ha fatto la prima.",
+    "copyLink": "Copia link",
+    "linkCopied": "Link copiato",
+    "linkLabel": "Copia il link da qui"
   },
   "mineList": {
     "label": "Seguiti da questo browser",

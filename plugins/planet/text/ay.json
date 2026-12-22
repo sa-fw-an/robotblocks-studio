@@ -74,7 +74,10 @@
     "download": "Apaqaña",
     "report": "Yatiyaña…",
     "reported": "Yatiyatawa",
-    "remixNote": "Machaqar lurañax jumankir mä copia luri. Khitis nayrïr luratayna uk qhanañchi."
+    "remixNote": "Machaqar lurañax jumankir mä copia luri. Khitis nayrïr luratayna uk qhanañchi.",
+    "copyLink": "Enlace apaqaña",
+    "linkCopied": "Enlacex apaqatawa",
+    "linkLabel": "Akat enlace apaqam"
   },
   "mineList": {
     "label": "Aka navegadorat arkata",

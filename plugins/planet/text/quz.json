@@ -74,7 +74,10 @@
     "download": "Uraykachiy",
     "report": "Willay…",
     "reported": "Willasqa",
-    "remixNote": "Chaqruyqa qampa kaq huk copiata ruran. Pi ñawpaq kaqta ruwasqanta nin."
+    "remixNote": "Chaqruyqa qampa kaq huk copiata ruran. Pi ñawpaq kaqta ruwasqanta nin.",
+    "copyLink": "T'inkita kikinchay",
+    "linkCopied": "T'inki kikinchasqa",
+    "linkLabel": "T'inkita kaymanta kikinchay"
   },
   "mineList": {
     "label": "Kay navegadormanta qatipasqa",

@@ -74,7 +74,10 @@
     "download": "下载",
     "report": "举报…",
     "reported": "已举报",
-    "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。"
+    "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "linkLabel": "从这里复制链接"
   },
   "mineList": {
     "label": "从这个浏览器跟踪的项目",

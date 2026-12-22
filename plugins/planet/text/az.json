@@ -74,7 +74,10 @@
     "download": "Endir",
     "report": "Şikayət et…",
     "reported": "Şikayət edildi",
-    "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır."
+    "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır.",
+    "copyLink": "Keçidi kopyala",
+    "linkCopied": "Keçid kopyalandı",
+    "linkLabel": "Keçidi buradan kopyala"
   },
   "mineList": {
     "label": "Bu brauzerdən izlənənlər",

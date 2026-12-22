@@ -29,6 +29,13 @@ export function readPlanetLink(search: string): PlanetLink | undefined {
   return { repoName, isPlaying: values.get('run')?.toLowerCase() === 'true' };
 }
 
+/** The link that opens a shared project in this app, like `https://app.example/?id=rain-song`. */
+export function linkToProject(repoName: string): string {
+  const address = new URL('./', location.href);
+  address.searchParams.set('id', repoName);
+  return address.href;
+}
+
 // Takes the link out of the address bar, so a reload or a plugin turned on later doesn't open it again.
 function forgetLink(): void {
   const address = new URL(location.href);
