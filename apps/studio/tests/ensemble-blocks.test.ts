@@ -11,7 +11,15 @@ function printOf(valueBlock: string, slots = {}) {
 }
 
 async function runStacks(...stacks: Parameters<typeof projectText>[0]) {
-  const base = await startTestBase(['logic', 'stage', 'turtle', 'data', 'ensemble']);
+  const base = await startTestBase([
+    'logic',
+    'sound',
+    'music',
+    'stage',
+    'turtle',
+    'data',
+    'ensemble',
+  ]);
   openProject(base, projectText(stacks));
   const result = await runHeadless(base.runParts, { seed: 1 });
   expect(result.errors).toEqual([]);
@@ -67,4 +75,19 @@ test('heap blocks inside as-thread use the heap of the turtle this thread drives
   );
 
   expect(printed).toEqual(['la', '0']);
+});
+
+test("a finished turtle's pitch number, notes played and note value are still its last ones", async () => {
+  const la = block('music.pitch', { pitch: { name: 'la', octave: 4 } });
+  const { printed } = await runStacks(
+    [block('music.note', { value: '1/8' }, [la])],
+    [
+      block('logic.wait', { seconds: 5 }),
+      printOf('ensemble.thread-pitch', { name: FIRST }),
+      printOf('ensemble.thread-notes-played', { name: FIRST }),
+      printOf('ensemble.thread-note-value', { name: FIRST }),
+    ],
+  );
+
+  expect(printed).toEqual(['9', '0.125', '0.125']);
 });

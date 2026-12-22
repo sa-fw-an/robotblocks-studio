@@ -272,4 +272,9 @@ export default definePlugin({
       .find<StageGridsService>('stage.grids')
       ?.offerGrids(staffOffer((key) => api.text.find(key)));
   },
+  run: {
+    threadStarted(_api, ctx) {
+      ctx.sharedMemory(memory).playedByStack[ctx.thread.stack] = ctx.memory(memory);
+    },
+  },
 });
