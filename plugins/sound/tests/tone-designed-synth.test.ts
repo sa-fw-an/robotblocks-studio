@@ -3,6 +3,7 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import type { SynthDesign } from '../services';
 import type { VoiceRequest } from '../sound-output';
 import { startDesignedVoice } from '../tone-designed-synth';
+import { startSynthVoice } from '../tone-synths';
 
 // What the Tone stand-ins were asked to do, in order.
 const heard = vi.hoisted(() => ({ calls: [] as string[] }));
@@ -88,13 +89,28 @@ test('an oscillator design is a synth of that wave and partial count, with its e
 
 test('the AM, FM and duo designs use their own settings', () => {
   startDesignedVoice({ ...PLAIN, synth: { kind: 'am', harmonicity: 3 } }, NOTE, OUTPUT);
-  startDesignedVoice({ ...PLAIN, synth: { kind: 'fm', modulationIndex: 15 } }, NOTE, OUTPUT);
+  const fm = { kind: 'fm', modulationIndex: 15, harmonicity: 3 } as const;
+  startDesignedVoice({ ...PLAIN, synth: fm }, NOTE, OUTPUT);
   const duo = { kind: 'duo', vibrato: { depth: 5, rateHz: 10 } } as const;
   startDesignedVoice({ ...PLAIN, synth: duo }, NOTE, OUTPUT);
 
   expect(madeWith('AMSynth')).toEqual([{ envelope: ENVELOPE, harmonicity: 3 }]);
-  expect(madeWith('FMSynth')).toEqual([{ envelope: ENVELOPE, modulationIndex: 15 }]);
+  expect(madeWith('FMSynth')).toEqual([
+    { envelope: ENVELOPE, modulationIndex: 15, harmonicity: 3 },
+  ]);
   expect(madeWith('DuoSynth')).toMatchObject([{ vibratoRate: 10, vibratoAmount: 0.05 }]);
+});
+
+test('an FM design with the block defaults is modulated like the ready-made FM instrument', () => {
+  const fm = { kind: 'fm', modulationIndex: 10, harmonicity: 1 } as const;
+
+  startSynthVoice('fm', NOTE, OUTPUT);
+
+  const { modulationIndex, harmonicity } = fm;
+  expect(madeWith('FMSynth')).toMatchObject([{ modulationIndex, harmonicity }]);
+  heard.calls.length = 0;
+  startDesignedVoice({ ...PLAIN, synth: fm }, NOTE, OUTPUT);
+  expect(madeWith('FMSynth')).toMatchObject([{ modulationIndex, harmonicity }]);
 });
 
 test('a release longer than half a second is cut to it, so voice counting stays right', () => {

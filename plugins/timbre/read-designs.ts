@@ -39,7 +39,11 @@ function readSynth(block: ProjectBlock): SynthDesign['synth'] {
     case 'timbre.am-synth':
       return { kind: 'am', harmonicity: readNumber(block, 'harmonicity') };
     case 'timbre.fm-synth':
-      return { kind: 'fm', modulationIndex: readNumber(block, 'modulation') };
+      return {
+        kind: 'fm',
+        modulationIndex: readNumber(block, 'modulation'),
+        harmonicity: readNumber(block, 'harmonicity'),
+      };
     case 'timbre.duo-synth': {
       const vibrato = { depth: readNumber(block, 'intensity'), rateHz: readNumber(block, 'rate') };
       return { kind: 'duo', vibrato };

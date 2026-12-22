@@ -15,9 +15,12 @@ The synth-design blocks do nothing when they run. They only count inside a `timb
 in its mouth:
 
 - `oscillator` (`type`: sine, square, triangle or sawtooth; `partials`, default 6), `am-synth`
-  (`harmonicity`, default 1), `fm-synth` (`modulation`, the modulation index, default 10) and
+  (`harmonicity`, default 1), `fm-synth` (`modulation`, the modulation index, default 10, and
+  `harmonicity`, default 1) and
   `duo-synth` (`rate` 10 and `intensity` 5, its vibrato) choose the synth. If there are several,
   the last one counts. With none, the timbre is a default oscillator.
+  The FM defaults are the ready-made `sound.fm`'s own numbers. An FM synth saved before it had a
+  harmonicity slot always sounded with 3, so the upgrade to version 2 gives it 3 (`upgrades.ts`).
 - `envelope` (`attack` 1, `decay` 50, `sustain` 60, `release` 1, each 0 to 100): times
   in hundredths of a second and a sustain level in percent. The sound plugin cuts a release over
   0.5 s to 0.5 s. With none, the defaults count.

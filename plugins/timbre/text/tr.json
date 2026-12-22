@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM synth",
     "slots": {
-      "modulation": "modülasyon indeksi"
+      "modulation": "modülasyon indeksi",
+      "harmonicity": "armoniklik"
     },
     "help": "Bir tını bloğunun içinde: enstrüman bir frekans modülatörüdür; bir dalga başka bir dalganın perdesini değiştirir."
   },

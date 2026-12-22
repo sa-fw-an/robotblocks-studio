@@ -28,8 +28,9 @@ export type SynthDesign = {
   synth:
     // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
     | { kind: 'oscillator'; wave: Wave; partialCount: number }
+    // `harmonicity` is how many times faster the changing wave is than the note.
     | { kind: 'am'; harmonicity: number }
-    | { kind: 'fm'; modulationIndex: number }
+    | { kind: 'fm'; modulationIndex: number; harmonicity: number }
     // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
     | { kind: 'duo'; vibrato: { depth: number; rateHz: number } };
   // How loud each harmonic is, 0 to 1, the note itself first. Empty keeps the synth's own wave.

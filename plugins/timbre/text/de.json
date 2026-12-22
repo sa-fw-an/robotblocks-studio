@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM-Synthesizer",
     "slots": {
-      "modulation": "Modulationsindex"
+      "modulation": "Modulationsindex",
+      "harmonicity": "Obertonverhältnis"
     },
     "help": "In einem Timbre-Block: Das Instrument ist ein Frequenzmodulator, bei dem eine Welle die Tonhöhe einer anderen ändert."
   },

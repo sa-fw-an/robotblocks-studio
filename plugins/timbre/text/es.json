@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "sintetizador FM",
     "slots": {
-      "modulation": "índice de modulación"
+      "modulation": "índice de modulación",
+      "harmonicity": "armonicidad"
     },
     "help": "Dentro de un bloque timbre: el instrumento es un modulador de frecuencia, una onda que cambia la altura de otra."
   },

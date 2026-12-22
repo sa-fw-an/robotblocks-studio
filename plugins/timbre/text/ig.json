@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM synth",
     "slots": {
-      "modulation": "ndeksi modulation"
+      "modulation": "ndeksi modulation",
+      "harmonicity": "nkwekọ"
     },
     "help": "N'ime ngọngọ timbre: ngwa egwu ahụ bụ frequency modulator, otu ebili na-agbanwe pitch nke ọzọ."
   },

@@ -4,10 +4,12 @@ import { forgetAddedDesigns, registerDesigns } from './register-designs';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 import { TimbreTool } from './tools/timbre-tool';
 import { adjustIncoming } from './incoming';
+import { upgrades } from './upgrades';
 
 export default definePlugin({
   blocks: Object.values(TIMBRE_BLOCKS),
   adjustIncoming,
+  upgrades,
   tools: [
     {
       name: 'timbre',

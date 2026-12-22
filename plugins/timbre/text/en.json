@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM synth",
     "slots": {
-      "modulation": "modulation index"
+      "modulation": "modulation index",
+      "harmonicity": "harmonicity"
     },
     "help": "Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
   },

@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM 合成器",
     "slots": {
-      "modulation": "调制指数"
+      "modulation": "调制指数",
+      "harmonicity": "谐波比"
     },
     "help": "在音色积木里：这个乐器是调频合成器，用一个波形改变另一个波形的音高。"
   },

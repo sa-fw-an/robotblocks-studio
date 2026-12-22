@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "tezlik modulyasiyalı sintezator",
     "slots": {
-      "modulation": "modulyasiya indeksi"
+      "modulation": "modulyasiya indeksi",
+      "harmonicity": "harmoniklik"
     },
     "help": "Tembr blokunun içində: musiqi aləti tezlik modulyatorudur, bir dalğa digərinin səs yüksəkliyini dəyişir."
   },
