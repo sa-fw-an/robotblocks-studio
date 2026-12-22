@@ -291,7 +291,16 @@
       "missingBlocks": "Alguns blocos dele ainda não estão no app",
       "openFailed": "Não foi possível abrir este exemplo. Veja se você está on-line e tente de novo.",
       "search": "Procurar um exemplo",
-      "noMatches": "Nenhum exemplo combina com a sua busca."
+      "noMatches": "Nenhum exemplo combina com a sua busca.",
+      "show": "Mostrar",
+      "groups": {
+        "all": "Todos",
+        "starters": "Para começar",
+        "songs": "Músicas",
+        "sounds": "Ritmo e escalas",
+        "drawing": "Desenho",
+        "games": "Jogos"
+      }
     },
     "shortcuts": {
       "title": "Atalhos de teclado",

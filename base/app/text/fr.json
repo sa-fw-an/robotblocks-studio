@@ -291,7 +291,16 @@
       "missingBlocks": "Certains de ses blocs ne sont pas encore dans l'appli",
       "openFailed": "Impossible d'ouvrir cet exemple. Vérifie que tu es en ligne, puis réessaie.",
       "search": "Trouver un exemple",
-      "noMatches": "Aucun exemple ne correspond à ta recherche."
+      "noMatches": "Aucun exemple ne correspond à ta recherche.",
+      "show": "Afficher",
+      "groups": {
+        "all": "Tous",
+        "starters": "Pour commencer",
+        "songs": "Chansons",
+        "sounds": "Rythme et gammes",
+        "drawing": "Dessin",
+        "games": "Jeux"
+      }
     },
     "shortcuts": {
       "title": "Raccourcis clavier",

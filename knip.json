@@ -12,10 +12,12 @@
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
+      "entry": ["example-pictures/draw-picture.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",
         "checks/**/*.ts",
+        "example-pictures/**/*.ts",
         "tests/**/*.ts",
         "e2e/**/*.ts"
       ]

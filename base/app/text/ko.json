@@ -291,7 +291,16 @@
       "missingBlocks": "이 예제의 블록 중 일부는 아직 앱에 없어요",
       "openFailed": "이 예제를 열 수 없었어요. 인터넷에 연결돼 있는지 확인하고 다시 해 보세요.",
       "search": "예제 찾기",
-      "noMatches": "찾는 예제가 없어요."
+      "noMatches": "찾는 예제가 없어요.",
+      "show": "보기",
+      "groups": {
+        "all": "전체",
+        "starters": "처음 해 보기 좋은 예제",
+        "songs": "노래",
+        "sounds": "리듬과 음계",
+        "drawing": "그림",
+        "games": "게임"
+      }
     },
     "shortcuts": {
       "title": "키보드 단축키",

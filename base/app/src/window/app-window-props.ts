@@ -8,7 +8,7 @@ import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import type { ToolStore } from '../tools/tool-store';
 import type { DrawingEngine } from './due-visuals';
-import type { ExampleProject } from './ExamplesList';
+import type { ExampleProject } from './example-groups';
 import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
 import type { SettingsLinks } from '../plugins-screen/PluginsScreen';
