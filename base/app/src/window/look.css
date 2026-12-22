@@ -138,7 +138,8 @@
   .rbs-tool-failed button,
   .rbs-settings-page-header button,
   .rbs-trash-panel button,
-  .rbs-my-block-form button
+  .rbs-my-block-form button,
+  .rbs-phone-add
 ) {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);

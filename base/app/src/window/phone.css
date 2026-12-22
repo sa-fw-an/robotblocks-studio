@@ -148,11 +148,6 @@
   gap: 0.5rem;
   min-height: var(--rbs-touch);
   margin: 0.5rem 0.625rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
 }
 
 .rbs-side-panels .rbs-status-bar {
