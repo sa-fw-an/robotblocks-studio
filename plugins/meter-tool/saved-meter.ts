@@ -11,9 +11,18 @@ function partsToSave({ beats, beatValue, strongBeats }: ToolMeter): PlainValue {
   };
 }
 
-/** The meter as the project keeps it, with the meter the tool block's own blocks gave. */
-export function meterToSave(meter: ToolMeter, setup: ToolMeter): PlainValue {
-  return { meter: partsToSave(meter), setup: partsToSave(setup) };
+/** The meter as the project keeps it, with the meter the blocks gave and the ids of the blocks the tool made. */
+export function meterToSave(
+  meter: ToolMeter,
+  setup: ToolMeter,
+  made: PlainValue | undefined,
+): PlainValue {
+  return { meter: partsToSave(meter), setup: partsToSave(setup), made: made ?? [] };
+}
+
+/** The ids of the blocks the tool made, as kept: the `tools` service checks them. */
+export function madeBlocksOf(kept: PlainValue | undefined): PlainValue | undefined {
+  return isPlainObject(kept) ? kept.made : undefined;
 }
 
 // Kept work comes from a project file, so each part is checked before it is used.
@@ -33,7 +42,7 @@ function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
   return JSON.stringify(partsToSave(first)) === JSON.stringify(partsToSave(second));
 }
 
-/** The kept meter, while the tool block's own meter is as it was then; else the setup. */
+/** The kept meter, while the blocks give the same meter as then; else the setup. */
 export function restoreMeter(kept: PlainValue | undefined, setup: ToolMeter): ToolMeter {
   if (!isPlainObject(kept)) return setup;
   const setupThen = readMeter(kept.setup);

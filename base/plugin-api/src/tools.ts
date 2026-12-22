@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { PluginApi } from './api';
+import type { EditStep } from './edit-steps';
 import type { PlainValue } from './plain-value';
 import type { BlockId, Project } from './project';
 
@@ -16,8 +17,8 @@ export type ToolWindow = {
   save(value: PlainValue): void;
   // What this tool kept in the project with `saveWork`, for the tool block that opened it.
   savedWork: PlainValue | undefined;
-  /** Keeps a plain value for this tool in the project, for the tool block that opened it. Each call is one edit step. */
-  saveWork(value: PlainValue): void;
+  /** Keeps a plain value for this tool in the project, for the tool block that opened it. Each call is one edit step. Given an edit step, like one that makes blocks, both happen in that one step, so one undo takes both back. */
+  saveWork(value: PlainValue, step?: EditStep): void;
   /** Says whether the tool holds work not yet written as blocks, so closing asks first. */
   setUnsavedWork(hasUnsavedWork: boolean): void;
   /** Closes this window. While the tool has unsaved work, it asks first. */

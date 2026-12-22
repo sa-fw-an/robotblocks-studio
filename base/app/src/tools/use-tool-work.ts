@@ -55,11 +55,16 @@ function useToolVisit({ project, place, label }: ToolWorkParts): void {
 function useSaveWork({ project, place, label }: ToolWorkParts): ToolWindow['saveWork'] {
   const lastSave = useRef(-Infinity);
   const endAction = useRef<() => void>(() => undefined);
-  return (work) => {
+  return (work, step) => {
+    const workStep = makeWorkStep(project.read(), place, work, label);
+    if (step !== undefined) {
+      project.apply({ ...step, changes: [...step.changes, ...workStep.changes] });
+      return;
+    }
     const now = performance.now();
     if (now - lastSave.current > ONE_ACTION_MS) endAction.current = project.startVisit(label);
     lastSave.current = now;
-    project.apply(makeWorkStep(project.read(), place, work, label));
+    project.apply(workStep);
     endAction.current();
   };
 }

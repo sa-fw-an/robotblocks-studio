@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
-import { showMeter } from './show-meter';
+import { showMeter, showMeterIn } from './show-meter';
 
 afterEach(() => {
   cleanup();
@@ -191,4 +191,37 @@ test("Reset in the ⋯ menu puts back the tool block's meter", async () => {
   fireEvent.click(screen.getByRole('menuitem', { name: "Reset to the tool block's meter" }));
 
   expect(strongBeats()).toEqual(['1']);
+});
+
+// A program in 3/4 whose strong beat runs `clap`, with a note under it.
+const WALTZ = {
+  m1: { name: 'music.set-meter', slots: { beats: 3, value: '1/4' }, next: 'm2' },
+  m2: { name: 'music.on-strong-beat', slots: { beat: 1, action: 'clap' }, next: 'm3' },
+  m3: { name: 'music.note' },
+};
+
+test('with one set-meter in the program, the tool starts from it, and Update blocks writes over it', async () => {
+  const record = await showMeterIn({ blocks: WALTZ, toUpdate: ['m1'] });
+  expect(screen.getAllByRole('button', { name: /^Beat / })).toHaveLength(3);
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 3' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Update blocks' }));
+
+  expect(record.writtenOver).toEqual([['m1', 'm2']]);
+  expect(record.written[0]?.map((block) => block.slots)).toEqual([
+    { beats: 3, value: '1/4' },
+    { beat: 1, action: 'clap' },
+    { beat: 3, action: 'clap' },
+  ]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Updated the meter blocks. Undo takes it back.',
+  );
+});
+
+test('the ids of the blocks made are kept, so the next Make blocks can find them', async () => {
+  const record = await showMeter();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.kept.at(-1)).toMatchObject({ made: ['new1'] });
 });
