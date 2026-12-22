@@ -197,17 +197,41 @@
   }
 }
 
+/* A toolbar button's words are drawn beside its icon only while the whole toolbar has room (use-toolbar-fit.ts). */
+.rbs-button-words {
+  display: none;
+}
+
+.rbs-toolbar[data-words] .rbs-toolbar-end .rbs-button-words {
+  display: inline;
+}
+
+.rbs-toolbar[data-words] .rbs-toolbar-end .rbs-icon-button {
+  gap: 0.375rem;
+  padding-inline: 0.625rem 0.75rem;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The tip would only repeat the words, but a greyed button's tip says why it is off. */
+.rbs-toolbar[data-words] .rbs-toolbar-end .rbs-icon-button:not([aria-disabled='true'])::after {
+  display: none;
+}
+
 .rbs-icon-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-/* A greyed button greys only its icon, so its tip, which says why, stays easy to read. */
+/* A greyed button greys only its icon and words, so its tip, which says why, stays easy to read. */
 .rbs-icon-button[aria-disabled='true'] {
   cursor: default;
 }
 
-.rbs-icon-button[aria-disabled='true'] .rbs-icon {
+.rbs-icon-button[aria-disabled='true'] :is(.rbs-icon, .rbs-button-words) {
   opacity: 0.4;
 }
 

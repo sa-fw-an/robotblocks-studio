@@ -8,7 +8,7 @@ import { AskView } from './tools/ask-view';
 // Ask opens docked as a column beside the blocks; this fits the mode chips, a few messages and the box to write in.
 const MIN_WIDTH = 340;
 const MIN_HEIGHT = 480;
-// Before Planet's button and Help, so Ask sits with the other places to go.
+// Just before Help (850).
 const ASK_ORDER = 830;
 
 // Ask asks the server's ai feature; the key stays on the server.
@@ -31,7 +31,7 @@ export default definePlugin({
       name: 'ask',
       space: 'toolbar.end',
       order: ASK_ORDER,
-      label: 'ai.tools.ask',
+      label: 'ai.tools.askButton',
       icon: 'chat',
       act: (api) => {
         api.tools.open('ask');

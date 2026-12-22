@@ -160,6 +160,8 @@ type IconButtonProps = {
   label: string;
   onClick: () => void;
   isDisabled?: boolean;
+  // Draws its words beside the icon too, for the toolbar, which shows them while it has room.
+  hasWords?: boolean;
 };
 
 /** A button that shows only an icon. Its words show as a tip on hover and on keyboard focus. */
@@ -168,6 +170,7 @@ export function IconButton({
   label,
   onClick,
   isDisabled = false,
+  hasWords = false,
 }: IconButtonProps): ReactNode {
   return (
     <button
@@ -179,6 +182,7 @@ export function IconButton({
       onClick={onClick}
     >
       <Icon name={icon} />
+      {hasWords && <span className="rbs-button-words">{label}</span>}
     </button>
   );
 }

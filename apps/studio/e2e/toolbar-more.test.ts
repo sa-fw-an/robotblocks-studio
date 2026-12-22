@@ -35,8 +35,23 @@ async function buttonsOutside(page: Page): Promise<string[]> {
 test('on a wide window every toolbar piece fits, so there is no More button', async ({ page }) => {
   await openWithAsk(page, WIDE);
 
-  await expect(toolbar(page).getByRole('button', { name: 'Ask' })).toBeVisible();
+  await expect(toolbar(page).getByRole('button', { name: 'Ask AI' })).toBeVisible();
   await expect(toolbar(page).getByRole('button', { name: 'More' })).toHaveCount(0);
+});
+
+test('the buttons at the end show their words while the toolbar has room, and only icons on a phone', async ({
+  page,
+}) => {
+  await openWithAsk(page, WIDE);
+  const settings = toolbar(page).getByRole('button', { name: 'Settings', exact: true });
+  await expect(settings.getByText('Settings')).toBeVisible();
+  await expect(toolbar(page).getByText('Ask AI')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await expect(settings).toBeVisible();
+  await expect(settings.getByText('Settings')).toBeHidden();
+  expect(await buttonsOutside(page)).toEqual([]);
 });
 
 test('on a narrow window plugin pieces move into More, and every button stays inside the toolbar', async ({
@@ -54,7 +69,7 @@ test('the Ask item in More opens Ask, as its own button does', async ({ page }) 
   await openWithAsk(page, NARROW);
 
   await toolbar(page).getByRole('button', { name: 'More' }).click();
-  await page.getByRole('menu', { name: 'More' }).getByRole('menuitem', { name: 'Ask' }).click();
+  await page.getByRole('menu', { name: 'More' }).getByRole('menuitem', { name: 'Ask AI' }).click();
 
   await expect(page.getByRole('dialog', { name: 'Ask' })).toBeVisible();
 });

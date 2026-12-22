@@ -28,7 +28,7 @@ test('a plugin’s toolbar button is as quiet as the window’s own, not the bro
   await openApp(page);
   await turnOnPlugins(page, ['Ask']);
   const settings = page.getByRole('button', { name: 'Settings', exact: true });
-  const ask = page.getByRole('button', { name: 'Ask', exact: true });
+  const ask = page.getByRole('button', { name: 'Ask AI' });
 
   const look = (button: typeof settings) =>
     button.evaluate((element) => {

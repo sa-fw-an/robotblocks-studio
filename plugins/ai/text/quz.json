@@ -3,6 +3,7 @@
   "description": "Proyectoykimanta huk IAta tapuy: programayki pantaptin yanapa yuyay, pisi simikunamanta ruwasqa taki, utaq ruwasqaykimanta rimanakuy. Rakinakusqa servidorta munan, IA rakinwan allichasqata.",
   "tools": {
     "ask": "Tapuy",
+    "askButton": "IA-ta tapuy",
     "askLine": "Kay proyectomanta kutichiykuna"
   },
   "modes": {

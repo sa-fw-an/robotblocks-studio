@@ -3,6 +3,7 @@
   "description": "Pergunte a uma IA sobre o seu projeto: uma dica quando o programa dá errado, uma melodia feita a partir de algumas palavras, ou uma conversa sobre o que você fez. Precisa do servidor compartilhado com a parte de IA configurada.",
   "tools": {
     "ask": "Perguntar",
+    "askButton": "Perguntar à IA",
     "askLine": "Respostas sobre este projeto"
   },
   "modes": {

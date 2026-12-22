@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PlacedPiece } from './piece-order';
-import { choosePiecesToMove } from './toolbar-fit';
+import { choosePiecesToMove, fits } from './toolbar-fit';
 import type { ToolbarPieceRoom, ToolbarRoom } from './toolbar-fit';
 
 /** The `data-rbs-target` of the More button, which the measuring leaves out: the fitting adds it. */
@@ -8,6 +8,8 @@ const MORE_TARGET = 'base.more';
 
 // More is an icon button, and every icon button is the touch size (--rbs-touch in window.css).
 const MORE_BUTTON_WIDTH = 44;
+// Pause and the gap before it, which join the run buttons during a run.
+const PAUSE_WIDTH = 48;
 // The toolbar CSS's own sizes: the run controls sit in the middle on a wide window and get their own row on an upright phone.
 const CENTERED_RUN_QUERY = '(min-width: 1024px)';
 const OWN_ROW_RUN_QUERY = '(max-width: 599px)';
@@ -19,6 +21,7 @@ function readPixels(value: string): number {
 }
 
 // Everything that stays put: the base's items and the pieces with no `act`, which can't move.
+// A piece that draws nothing now takes no room, not even a gap.
 function measureFixedItems(side: Element | null, movable: readonly string[]): number[] {
   if (side === null) return [];
   const items = [...side.querySelectorAll<HTMLElement>(':scope > [data-rbs-target]')];
@@ -27,7 +30,8 @@ function measureFixedItems(side: Element | null, movable: readonly string[]): nu
       const target = item.dataset.rbsTarget ?? '';
       return target !== MORE_TARGET && !movable.includes(target);
     })
-    .map((item) => item.offsetWidth);
+    .map((item) => item.offsetWidth)
+    .filter((width) => width > 0);
 }
 
 function measureToolbar(header: HTMLElement, movable: readonly string[]): ToolbarRoom {
@@ -66,11 +70,34 @@ function measurePieces(
   });
 }
 
+// Room the run buttons will need once Pause joins them, so pressing Play never takes the words away.
+function roomForPause(header: HTMLElement): number {
+  return header.querySelector('.rbs-run[data-state="stopped"]') === null ? 0 : PAUSE_WIDTH;
+}
+
+// Shows the words beside the end's icons, and takes them away again when they don't fit. The words change
+// widths, so they are tried on the page itself; it all happens before the paint, so nothing flickers.
+function showWordsIfTheyFit(
+  header: HTMLElement,
+  bare: ToolbarRoom,
+  pieces: PlacedPiece[],
+  movable: readonly string[],
+): void {
+  header.dataset.words = 'all';
+  const worded = measureToolbar(header, movable);
+  const shown = measurePieces(header, pieces, new Map());
+  // The start keeps the width it has without words, so words never squeeze the title.
+  const run = worded.run === 0 ? 0 : worded.run + roomForPause(header);
+  if (!fits({ ...worded, baseStart: bare.baseStart, run }, shown, false))
+    delete header.dataset.words;
+}
+
 function isSameList(first: string[], second: string[]): boolean {
   return first.length === second.length && first.every((name, index) => name === second[index]);
 }
 
-/** Which plugin pieces don't fit in the toolbar and move into More. It decides again when the toolbar changes size. */
+/** Which plugin pieces don't fit in the toolbar and move into More. When all fit, it also shows the buttons' words
+ * if there is room. It decides again when the toolbar changes size. */
 export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[]): string[] {
   const [moved, setMoved] = useState<string[]>([]);
   const [, setToolbarWidth] = useState(0);
@@ -89,9 +116,12 @@ export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[
   // After every drawing, before the paint: new pieces, words or a title change the widths too.
   useLayoutEffect(() => {
     if (header === null) return;
+    delete header.dataset.words;
     const shown = measurePieces(header, pieces, widths.current);
     const movable = shown.map((piece) => piece.fullName);
-    const next = choosePiecesToMove(measureToolbar(header, movable), shown);
+    const bare = measureToolbar(header, movable);
+    const next = choosePiecesToMove(bare, shown);
+    if (next.length === 0) showWordsIfTheyFit(header, bare, pieces, movable);
     setMoved((before) => (isSameList(before, next) ? before : next));
   });
   return moved;

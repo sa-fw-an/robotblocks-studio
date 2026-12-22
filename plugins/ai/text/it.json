@@ -3,6 +3,7 @@
   "description": "Chiedi a un'IA del tuo progetto: un suggerimento quando il programma non va, una melodia creata da poche parole, o una chiacchierata su quello che hai fatto. Serve il server condiviso con la sua parte IA configurata.",
   "tools": {
     "ask": "Chiedi",
+    "askButton": "Chiedi all'IA",
     "askLine": "Risposte su questo progetto"
   },
   "modes": {

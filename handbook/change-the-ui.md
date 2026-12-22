@@ -187,6 +187,15 @@ The base owns leaving. Skip, a key or a press fades to black quickly. After `end
 slowly, then up into the next screen. The view goes once the screen is black, so free what it
 holds when it goes. With no intro piece, or after `fail()`, the base shows a still title with the app's icon.
 
+## Add a button to the toolbar
+
+Keep the toolbar for the few things people need all the time: Ask AI, Help and Settings sit at its end. Most buttons have
+a better place, close to what they work on: the stage window, the Help menu, the Add menu or the project menu, all below.
+
+A piece with `act` and `icon` in the `toolbar.end` space gets a button from the base. Its `label` is drawn beside the
+icon while the toolbar has room. With less room only icons show, with the words as a tip, and with even less the
+button moves into More. See `plugins/ai/main.ts`.
+
 ## Add a button to the stage window
 
 A plugin can put buttons in the stage window's header, before minimize and maximize, in the `stage.buttons` space.
