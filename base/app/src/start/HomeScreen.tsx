@@ -1,7 +1,7 @@
 import './home.css';
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import type { Kernel } from '@rbs/kernel';
+import type { Kernel, Registry } from '@rbs/kernel';
 import { IconButton, useFocusReturn } from '@rbs/plugin-api';
 import type { Position, Project } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
@@ -26,6 +26,8 @@ type HomeScreenProps = {
   mergeSpot: () => Position;
   blocksPicture: (project?: Project) => string;
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
+  // The plugins' tiles come from here, without the plugins that are hidden now.
+  registry: Pick<Registry, 'pieces'>;
   close: () => void;
   // Examples shows over Home, at an address of its own.
   isExamplesOpen: boolean;
@@ -77,7 +79,7 @@ function Tiles(props: HomeScreenProps): ReactNode {
         press={props.openExamples}
       />
       <PluginTiles
-        registry={props.kernel.registry}
+        registry={props.registry}
         parts={{ kernel: props.kernel, findText }}
         leave={close}
       />

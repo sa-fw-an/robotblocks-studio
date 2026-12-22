@@ -18,10 +18,12 @@ import {
   makeKeyboardParts,
   makeLanguageFiles,
   readBaseSettings,
+  useHiddenPlugins,
   useVisualFrames,
 } from '@rbs/app';
 import type {
   Announcer,
+  AppWindowProps,
   BaseSettingValues,
   BlockEditor,
   EditorState,
@@ -38,6 +40,7 @@ import type {
 } from '@rbs/app';
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
+import { catalog } from '../catalog';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { makePlayerFile } from '../player/player-file';
@@ -57,6 +60,8 @@ import { makePluginSwitches } from './plugin-switches';
 import { PluginsSettings } from './PluginsSettings';
 import { findStartScreen, isLinkVisit } from './start-flow';
 import { editorViews, useEditor } from './block-editor-parts';
+
+const EVERY_PLUGIN = catalog.map(({ info }) => info);
 
 // Read as the page loads, since a plugin that opens a link takes it out of the address.
 const wasOpenedByLink = isLinkVisit(location.search);
@@ -161,7 +166,7 @@ type JoinedWindowProps = {
   findText: FindText;
   shownLanguage: string;
   editor: BlockEditor;
-  isDragging: boolean;
+  liveParts: Pick<AppWindowProps, 'hiddenPlugins' | 'isDragging'>;
 };
 
 // The window, with the editor, saving and the notices joined in.
@@ -193,7 +198,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} />}
       {...editorViews(parts, props.editor)}
-      isDragging={props.isDragging}
+      {...props.liveParts}
       toolStore={parts.toolStore}
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       installOffer={parts.installOffer}
@@ -213,7 +218,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const settings = useBaseSettings(parts);
   const shownLanguage = useShownLanguage(parts, settings.language);
   const findText = useFindText(parts, set, shownLanguage);
-  const editor = useEditor(parts, set, kernel, findText);
+  const hiddenPlugins = useHiddenPlugins(EVERY_PLUGIN, parts.serverConnector);
+  const editor = useEditor(parts, set, { kernel, findText, hiddenPlugins });
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.
   const isDragging = useIsDragging(parts);
@@ -229,7 +235,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           findText={findText}
           shownLanguage={shownLanguage}
           editor={editor}
-          isDragging={isDragging}
+          liveParts={{ hiddenPlugins, isDragging }}
         />
       </AccessProvider>
     </>

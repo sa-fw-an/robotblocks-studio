@@ -19,7 +19,7 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 - **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.
 - **For many people:** 27 languages, right to left too, with keyboard control, screen reader support, a high-contrast theme and a phone layout. You can install the app and use it offline.
 
-Two features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, and **Planet**, for sharing projects with their history. The live app has no server of its own, so they are off there until you set a server address in Settings.
+Two features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, and **Planet**, for sharing projects with their history. The live app has no server of its own, so they are hidden there until you set a server address in Settings.
 
 ## Run it on your computer
 

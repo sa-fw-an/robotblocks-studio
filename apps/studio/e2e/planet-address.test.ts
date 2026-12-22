@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { home } from './app-page';
 import { explorePlanet, fakePlanet, openRainSong, openWithPlanet, planetPage } from './planet-page';
-import { setServerAddress } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
 
 const FRERE_JACQUES = new URL('../examples/frere-jacques.json', import.meta.url);
@@ -23,9 +22,9 @@ async function openPlanetFromHome(page: Page) {
 test('Open Settings from a Planet opened at Home shows Settings over the blocks, with Planet one Back away', async ({
   page,
 }) => {
-  await fakePlanet(page);
+  // A server without Planet is a reason to open Settings.
+  await fakePlanet(page, {}, ['ai']);
   await openWithPlanet(page);
-  await setServerAddress(page, '');
   const planet = await openPlanetFromHome(page);
 
   await planet.getByRole('button', { name: 'Open Settings' }).click();
