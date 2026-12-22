@@ -29,6 +29,8 @@ export type ToolbarProps = {
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
+  // Adds a block that starts on Play. Undefined when no plugin that is on has one.
+  addStartBlock: (() => void) | undefined;
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
@@ -108,6 +110,8 @@ export function Toolbar(props: ToolbarProps): ReactNode {
       <RunControls
         run={props.run}
         engine={props.engine}
+        project={props.project}
+        addStartBlock={props.addStartBlock}
         slowSeconds={props.slowSeconds}
         announcer={props.announcer}
         findText={parts.findText}

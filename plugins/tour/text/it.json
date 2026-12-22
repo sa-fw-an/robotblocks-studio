@@ -46,7 +46,7 @@
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
-      "newProjectHelp": "Comincia con uno spazio di lavoro vuoto.",
+      "newProjectHelp": "Comincia con qualche blocco da suonare.",
       "examples": "Esempi…",
       "examplesHelp": "Progetti già pronti da suonare e cambiare.",
       "savePoints": "Punti di salvataggio…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Salvato proprio ora",
     "continue": "Continua",
     "newProject": "Nuovo progetto",
-    "newProjectAbout": "Comincia con uno spazio di lavoro vuoto",
+    "newProjectAbout": "Comincia con qualche blocco da suonare",
     "examples": "Esempi",
     "examplesAbout": "Apri un progetto pronto da suonare",
     "planet": "Pianeta",
@@ -130,6 +130,14 @@
     "right": "destra",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Questi blocchi sono un piccolo programma. Trascina i blocchi per unirli o staccarli.",
+    "changeTitle": "Cambia un valore",
+    "change": "Premi un numero in un blocco e scegline un altro. Poi premi Suona per vedere cosa è cambiato.",
+    "findBlocks": "Ogni tavolozza contiene blocchi. Aprine una, poi trascina fuori un blocco.",
+    "keepTitle": "Continua così",
+    "keep": "Il tuo progetto si salva da solo. Gli esempi sono nel menu sotto il suo nome, e la visita completa è in Aiuto."
   },
   "slides": {
     "welcome": {

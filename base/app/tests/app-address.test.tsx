@@ -1,5 +1,13 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useAppAddress } from '../src/window/use-app-address';
 import { addSwim, messagesDelivered } from './test-base';
@@ -138,7 +146,9 @@ test('a bookmark of a project that is not in this browser opens Home and says so
 test('Examples has its own address over Home', async () => {
   await showWindow(LATER_VISIT);
 
-  press(/^Examples/);
+  // The empty workspace under Home has an Examples button too.
+  const homeScreen = within(screen.getByRole('dialog', { name: 'Welcome back' }));
+  fireEvent.click(homeScreen.getByRole('button', { name: /^Examples/ }));
 
   expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
   expect(location.hash).toBe('#examples');
@@ -184,4 +194,31 @@ test('answering the first-visit picker puts Home under the first project', async
   expect(result.current.screen).toBe('project');
   expect(location.hash).toBe(`#project/${project.read().id}`);
   expect(history.length).toBe(entries + 1);
+});
+
+test('going Back to a new project left with only its first blocks shows Home, with no card for it', async () => {
+  const firstBlocks = {
+    stacks: [{ top: 'f1', x: 24, y: 24 }],
+    blocks: { f1: { name: 'sea.start' } },
+  };
+  const { program, projectStorage } = await showWindow({ firstBlocks: () => firstBlocks });
+  await act(async () => {
+    await projectStorage.openLastProject();
+    program.apply(addSwim('b1'));
+    await messagesDelivered();
+  });
+  const changed = program.read().id;
+  await act(() => projectStorage.newProject());
+  const untouched = program.read().id;
+  await act(async () => {
+    await projectStorage.openProject(changed);
+  });
+
+  await goTo(`#project/${untouched}`);
+
+  await waitFor(() => {
+    expect(home()).toBeTruthy();
+  });
+  expect(location.hash).toBe('#home');
+  expect((await projectStorage.listProjects()).map(({ id }) => id)).toEqual([changed]);
 });

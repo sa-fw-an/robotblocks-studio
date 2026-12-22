@@ -65,7 +65,7 @@ test('the menu lists Download a file, Download a copy, Open…, New, Examples…
     'Download a fileYour project saves by itself. A file is yours to keep or share.',
     'Download a copyA second file, under a name you choose.',
     'Open…A project from My projects or a file.',
-    'NewStart with an empty workspace.',
+    'NewStart with a few blocks to play.',
     'Examples…Ready-made projects to play and change.',
     'Export…A picture, a sound or a file.',
   ]);
@@ -77,7 +77,7 @@ test('without file pickers every save is a new download, so the menu has no Down
   expect(listItems(menu)).toEqual([
     'Download a fileYour project saves by itself. A file is yours to keep or share.',
     'Open…A project from My projects or a file.',
-    'NewStart with an empty workspace.',
+    'NewStart with a few blocks to play.',
     'Examples…Ready-made projects to play and change.',
   ]);
 });

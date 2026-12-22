@@ -46,7 +46,7 @@
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
-      "newProjectHelp": "Start with an empty workspace.",
+      "newProjectHelp": "Start with a few blocks to play.",
       "examples": "Examples…",
       "examplesHelp": "Ready-made projects to play and change.",
       "savePoints": "Save points…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Saved just now",
     "continue": "Continue",
     "newProject": "New project",
-    "newProjectAbout": "Start with an empty workspace",
+    "newProjectAbout": "Start with a few blocks to play",
     "examples": "Examples",
     "examplesAbout": "Open a project that is ready to play",
     "planet": "Planet",
@@ -130,6 +130,14 @@
     "right": "right",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "These blocks are a small program. Drag blocks to snap them together or pull them apart.",
+    "changeTitle": "Change a value",
+    "change": "Press a number in a block and pick another one. Then press Play to see what changed.",
+    "findBlocks": "Each palette holds blocks. Open one, then drag a block out.",
+    "keepTitle": "Keep going",
+    "keep": "Your project saves by itself. Examples are in the menu under its name, and the full tour is in Help."
   },
   "slides": {
     "welcome": {

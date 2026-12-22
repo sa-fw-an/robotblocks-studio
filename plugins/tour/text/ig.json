@@ -46,7 +46,7 @@
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
-      "newProjectHelp": "Bido na oghere ọrụ efu.",
+      "newProjectHelp": "Jiri ngọngọ ole na ole bido.",
       "examples": "Ihe atụ…",
       "examplesHelp": "Ọrụ emerelarị ị ga-agba ma gbanwee.",
       "savePoints": "Ebe nchekwa…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Echekwara ugbu a",
     "continue": "Gaa n'ihu",
     "newProject": "Ọrụ ọhụrụ",
-    "newProjectAbout": "Bido na oghere ọrụ efu",
+    "newProjectAbout": "Jiri ngọngọ ole na ole bido",
     "examples": "Ihe atụ",
     "examplesAbout": "Mepee ọrụ dị njikere ịgba",
     "planet": "Planet",
@@ -130,6 +130,14 @@
     "right": "nri",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Ngọngọ ndị a bụ obere mmemme. Dọrọ ngọngọ iji jikọta ha ma ọ bụ kewaa ha.",
+    "changeTitle": "Gbanwee uru",
+    "change": "Pịa nọmba dị na ngọngọ ma họrọ ọzọ. Mgbe ahụ pịa Gwuo egwu ka ịhụ ihe gbanwere.",
+    "findBlocks": "Paleti ọ bụla nwere ngọngọ. Mepee otu, wee dọpụta ngọngọ.",
+    "keepTitle": "Gaa n'ihu",
+    "keep": "Ọrụ gị na-echekwa onwe ya. Ihe atụ dị na menu dị n'okpuru aha ya, njem zuru ezu dịkwa na Enyemaka."
   },
   "slides": {
     "welcome": {

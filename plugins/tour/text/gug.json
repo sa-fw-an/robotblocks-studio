@@ -46,7 +46,7 @@
       "open": "Embojuruja…",
       "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
       "newProject": "Pyahu",
-      "newProjectHelp": "Eñepyrũ peteĩ mba’apoha renda nandi reheve.",
+      "newProjectHelp": "Eñepyrũ mbovymi bloque reheve.",
       "examples": "Techapyrã…",
       "examplesHelp": "Proyecto oĩmbáma embopu ha emoambue hag̃ua.",
       "savePoints": "Ñongatuha kyta…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Oñeñongatu ko’ág̃aite",
     "continue": "Eku’ejey",
     "newProject": "Proyecto pyahu",
-    "newProjectAbout": "Eñepyrũ peteĩ mba’apoha renda nandi reheve",
+    "newProjectAbout": "Eñepyrũ mbovymi bloque reheve",
     "examples": "Techapyrã",
     "examplesAbout": "Embojuruja peteĩ proyecto oĩmbáma ñembopu hag̃ua",
     "planet": "Planeta",
@@ -130,6 +130,14 @@
     "right": "akatúa",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Ko'ã bloque ha'e peteĩ programa michĩva. Embosyryry umi bloque embojoaju térã emboja'o hag̃ua.",
+    "changeTitle": "Emoambue peteĩ mba'e repy",
+    "change": "Emboguejy peteĩ papapy bloque-pe ha eiporavo ambue. Upéi emboguejy Embopu ehecha hag̃ua mba'épa iñambue.",
+    "findBlocks": "Opa paleta oguereko bloque. Eipe'a peteĩ, upéi embosyryry okápe peteĩ bloque.",
+    "keepTitle": "Eku'e gueteri",
+    "keep": "Ne proyecto oñeñongatu ijeheguiete. Techapyrã oĩ héra menú-pe, ha jeguata tuichavéva oĩ Ñepytyvõ-me."
   },
   "slides": {
     "welcome": {

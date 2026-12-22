@@ -46,7 +46,7 @@
       "open": "Jist'araña…",
       "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
       "newProject": "Machaqa",
-      "newProjectHelp": "Ch'usa irnaqañ chiqampi qalltaña.",
+      "newProjectHelp": "Mä qawqha bloquenakampi qalltaña.",
       "examples": "Ejemplonaka…",
       "examplesHelp": "Waqachañataki, mayjt'ayañatak wakicht'at proyectonaka.",
       "savePoints": "Waqaychañ chiqanaka…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Jichhak waqaychatawa",
     "continue": "Nayrar sartaña",
     "newProject": "Machaq proyecto",
-    "newProjectAbout": "Ch'usa irnaqañ chiqampi qalltaña",
+    "newProjectAbout": "Mä qawqha bloquenakampi qalltaña",
     "examples": "Ejemplonaka",
     "examplesAbout": "Waqachañatak wakicht'at mä proyecto jist'araña",
     "planet": "Planeta",
@@ -130,6 +130,14 @@
     "right": "kupi",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Aka bloquenakax mä jisk'a programawa. Bloquenak qatatim mayachañataki jan ukax jaljañataki.",
+    "changeTitle": "Mä valor mayjt'ayam",
+    "change": "Mä bloquen jakhupar ch'iqt'am ukat yaqha ajllim. Ukat Waqachiy ch'iqt'am kunas mayjt'i uk uñjañataki.",
+    "findBlocks": "Sapa paletan bloquenakaw utji. Mä paleta jist'aram, ukat mä bloque anqar qatatim.",
+    "keepTitle": "Sarantaskakim",
+    "keep": "Proyectomax jupapachaw imasi. Ejemplonakax sutip manqhan menunkiwa, taqpach uñacht'äwix Yanapankiwa."
   },
   "slides": {
     "welcome": {

@@ -85,3 +85,25 @@ test("a card's More menu duplicates its project as a copy", async () => {
 
   expect(await screen.findByRole('button', { name: /^Harbour song copy/ })).toBeTruthy();
 });
+
+test('My projects is left out while the only project is the one to continue', async () => {
+  const window = await showWindow();
+  await act(async () => {
+    await window.projectStorage.openLastProject();
+    window.program.apply(addSwim('b1'));
+    await messagesDelivered();
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Home' }));
+  await act(() => window.projectStorage.listProjects());
+
+  expect(screen.getByRole('button', { name: /Continue/ })).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: 'My projects' })).toBeNull();
+});
+
+test('with no project at all, My projects says where projects will be', async () => {
+  await showWindow({ isHomeAtStart: true });
+
+  expect(await screen.findByRole('heading', { name: 'My projects' })).toBeTruthy();
+  expect(screen.getByText('Projects you make are kept here, in this browser.')).toBeTruthy();
+});

@@ -46,7 +46,7 @@
       "open": "열기…",
       "openHelp": "내 프로젝트나 파일에서 프로젝트를 열어요.",
       "newProject": "새로 만들기",
-      "newProjectHelp": "빈 작업공간에서 시작해요.",
+      "newProjectHelp": "블록 몇 개로 시작해요.",
       "examples": "예제…",
       "examplesHelp": "바로 재생하고 바꿀 수 있는 프로젝트예요.",
       "savePoints": "저장 지점…",
@@ -64,7 +64,7 @@
     "savedJustNow": "방금 저장됨",
     "continue": "이어서 하기",
     "newProject": "새 프로젝트",
-    "newProjectAbout": "빈 작업공간에서 시작해요",
+    "newProjectAbout": "블록 몇 개로 시작해요",
     "examples": "예제",
     "examplesAbout": "바로 재생할 수 있는 프로젝트를 열어요",
     "planet": "플래닛",
@@ -130,6 +130,14 @@
     "right": "오른쪽으로",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "이 블록들은 작은 프로그램이에요. 블록을 끌어서 붙이거나 떼어 보세요.",
+    "changeTitle": "값 바꾸기",
+    "change": "블록의 숫자를 눌러 다른 수를 고르세요. 그런 다음 재생을 눌러 무엇이 바뀌었는지 보세요.",
+    "findBlocks": "팔레트마다 블록이 들어 있어요. 하나를 열고 블록을 끌어내세요.",
+    "keepTitle": "계속 만들기",
+    "keep": "프로젝트는 저절로 저장돼요. 예제는 프로젝트 이름의 메뉴에, 전체 둘러보기는 도움말에 있어요."
   },
   "slides": {
     "welcome": {

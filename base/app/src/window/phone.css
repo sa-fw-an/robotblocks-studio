@@ -47,7 +47,7 @@
 
 .rbs-window[data-phone-view] .rbs-run-hint {
   flex-basis: 100%;
-  text-align: center;
+  justify-content: center;
 }
 
 /* The palette bar is a drawer over the workspace, opened from the bottom bar. */

@@ -46,7 +46,7 @@
       "open": "Abrir…",
       "openHelp": "Un proyecto de Mis proyectos o un archivo.",
       "newProject": "Nuevo",
-      "newProjectHelp": "Empieza con un espacio de trabajo vacío.",
+      "newProjectHelp": "Empieza con unos bloques para tocar.",
       "examples": "Ejemplos…",
       "examplesHelp": "Proyectos listos para tocar y cambiar.",
       "savePoints": "Puntos de guardado…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Guardado hace un momento",
     "continue": "Continuar",
     "newProject": "Proyecto nuevo",
-    "newProjectAbout": "Empieza con un área de trabajo vacía",
+    "newProjectAbout": "Empieza con unos bloques para tocar",
     "examples": "Ejemplos",
     "examplesAbout": "Abre un proyecto listo para tocar",
     "planet": "Planeta",
@@ -130,6 +130,14 @@
     "right": "derecha",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Estos bloques son un programa pequeño. Arrastra bloques para unirlos o separarlos.",
+    "changeTitle": "Cambia un valor",
+    "change": "Pulsa un número de un bloque y elige otro. Luego pulsa Reproducir para ver qué cambió.",
+    "findBlocks": "Cada paleta guarda bloques. Abre una y arrastra un bloque fuera.",
+    "keepTitle": "Sigue creando",
+    "keep": "Tu proyecto se guarda solo. Los ejemplos están en el menú de su nombre, y la visita completa está en Ayuda."
   },
   "slides": {
     "welcome": {

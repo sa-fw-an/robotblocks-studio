@@ -46,7 +46,7 @@
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
-      "newProjectHelp": "Boş bir çalışma alanıyla başla.",
+      "newProjectHelp": "Birkaç blokla başla.",
       "examples": "Örnekler…",
       "examplesHelp": "Çalıp değiştirebileceğin hazır projeler.",
       "savePoints": "Kayıt noktaları…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Az önce kaydedildi",
     "continue": "Devam et",
     "newProject": "Yeni proje",
-    "newProjectAbout": "Boş bir çalışma alanıyla başla",
+    "newProjectAbout": "Birkaç blokla başla",
     "examples": "Örnekler",
     "examplesAbout": "Çalmaya hazır bir proje aç",
     "planet": "Gezegen",
@@ -130,6 +130,14 @@
     "right": "sağ",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Bu bloklar küçük bir program. Blokları birleştirmek ya da ayırmak için sürükle.",
+    "changeTitle": "Bir değeri değiştir",
+    "change": "Bir bloktaki sayıya bas ve başka bir sayı seç. Sonra neyin değiştiğini görmek için Çal'a bas.",
+    "findBlocks": "Her palette bloklar var. Birini aç, sonra bir bloğu dışarı sürükle.",
+    "keepTitle": "Devam et",
+    "keep": "Projen kendiliğinden kaydedilir. Örnekler adının altındaki menüde, turun tamamı Yardım'da."
   },
   "slides": {
     "welcome": {
