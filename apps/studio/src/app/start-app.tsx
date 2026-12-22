@@ -12,6 +12,7 @@ import {
   makeOpenReport,
   makeToolStore,
   readBaseSettings,
+  readProjectInAddress,
   showDueVisuals,
   watchInstallOffer,
 } from '@rbs/app';
@@ -98,7 +99,7 @@ async function startStorage(
     replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
     firstBlocks: () => firstBlocksFor(parts.setNow()),
   });
-  await storage.openLastProject();
+  await storage.openLastProject(readProjectInAddress());
   base.setStorage({
     saveFile: () => storage.saveFile(),
     readFile: (bytes) => storage.readFile(bytes),

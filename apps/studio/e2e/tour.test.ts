@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { home, openApp, openAppAtPicker, presetPicker } from './app-page';
+import { openApp, openAppAtPicker, presetPicker } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock } from './palette-page';
@@ -21,12 +21,6 @@ function pointerCard(page: Page): Locator {
 async function pickMusic(page: Page): Promise<void> {
   await presetPicker(page).getByRole('radio', { name: 'Music', exact: true }).click();
   await presetPicker(page).getByRole('button', { name: 'Start' }).click();
-}
-
-// A later visit opens at Home.
-async function reloadAndCloseHome(page: Page): Promise<void> {
-  await page.reload();
-  await home(page).getByRole('button', { name: 'Close Home' }).click();
 }
 
 // The compass button, or its item in More when the toolbar is too narrow for it.
@@ -118,7 +112,7 @@ for (const size of [
 
       await slides(page).getByRole('button', { name: 'Next slide' }).click();
       await expect(slides(page)).toContainText('Meet the turtle!');
-      await reloadAndCloseHome(page);
+      await page.reload();
 
       // The workspace shows the app is ready.
       await expect(workspace(page)).toBeVisible();

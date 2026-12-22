@@ -1,13 +1,18 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { PieceDefinition } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test } from 'vitest';
 import { addSwim, messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
   cleanup();
+});
+
+// Each test starts at the plain address, so a later visit opens at Home.
+beforeEach(() => {
+  history.replaceState(null, '', '/');
 });
 
 const LATER_VISIT = { isHomeAtStart: true };
