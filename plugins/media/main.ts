@@ -37,8 +37,8 @@ export default definePlugin({
   pieces: [
     {
       name: 'add-file',
-      space: 'toolbar.end',
-      order: 200,
+      space: 'add.menu',
+      order: 0,
       label: 'media.add-file.label',
       icon: 'addImage',
       view: AddFileInput,

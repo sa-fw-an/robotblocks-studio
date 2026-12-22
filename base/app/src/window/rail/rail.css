@@ -112,7 +112,14 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-.rbs-rail-item[aria-pressed='true'] > .rbs-icon {
+/* Add keeps its fill while its menu is open, so the menu reads as its own. */
+.rbs-rail .rbs-rail-item[aria-expanded='true'] {
+  background: var(--rbs-surface-hover);
+  color: var(--ui-text);
+}
+
+.rbs-rail-item[aria-pressed='true'] > .rbs-icon,
+.rbs-rail-item[aria-current='true'] > .rbs-icon {
   color: var(--ui-accent);
 }
 
@@ -176,7 +183,11 @@
   padding: 4px 10px 16px;
 }
 
-/* The Add view: each plugin the preset leaves out, with its colour, its one line and its switch. */
+/* More blocks and More tools: each plugin the preset leaves out, with its colour, its one line and its switch. */
+.rbs-add-heading {
+  padding: 14px 4px 2px;
+}
+
 .rbs-add-list {
   margin: 0;
   padding: 0;

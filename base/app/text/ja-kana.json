@@ -130,10 +130,11 @@
       "blocks": "ブロック",
       "tools": "ツール",
       "add": "ついか",
-      "addTitle": "プラグインを ついか",
+      "moreBlocks": "ほかの ブロック",
+      "moreTools": "ほかの ツール",
       "showPanel": "サイド パネルを だす",
       "hidePanel": "サイド パネルを かくす",
-      "nothingToAdd": "プラグインは ぜんぶ もう はいって います"
+      "nothingToAdd": "ここに ある ものは ぜんぶ もう はいって います"
     },
     "phone": {
       "bar": "ひょうじ",

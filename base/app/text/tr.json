@@ -537,10 +537,11 @@
       "blocks": "Bloklar",
       "tools": "Araçlar",
       "add": "Ekle",
-      "addTitle": "Eklenti ekle",
+      "moreBlocks": "Daha fazla blok",
+      "moreTools": "Daha fazla araç",
       "showPanel": "Yan paneli göster",
       "hidePanel": "Yan paneli gizle",
-      "nothingToAdd": "Her eklenti zaten setinde var"
+      "nothingToAdd": "Buradaki her şey zaten setinde var"
     },
     "phone": {
       "bar": "Görünümler",

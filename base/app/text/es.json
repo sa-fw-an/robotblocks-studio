@@ -130,10 +130,11 @@
       "blocks": "Bloques",
       "tools": "Herramientas",
       "add": "Añadir",
-      "addTitle": "Añadir plugins",
+      "moreBlocks": "Más bloques",
+      "moreTools": "Más herramientas",
       "showPanel": "Mostrar el panel lateral",
       "hidePanel": "Ocultar el panel lateral",
-      "nothingToAdd": "Todos los plugins ya están en tu conjunto"
+      "nothingToAdd": "Todo lo de aquí ya está en tu conjunto"
     },
     "phone": {
       "bar": "Vistas",

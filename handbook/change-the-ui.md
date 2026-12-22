@@ -206,10 +206,11 @@ See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a 
 `rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
 `plugins/turtle/wrap-button.tsx`.
 
-## Add an item to the Help menu
+## Add an item to the Help menu or the Add menu
 
-A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. It needs `label`, `icon` and
-`act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
+A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. A piece in the `add.menu`
+space is an item of the rail's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
+tab. Put something there that adds to the project, like a picture. An item needs `label`, `icon` and `act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
 
 ```ts
 pieces: [
@@ -217,7 +218,8 @@ pieces: [
 ],
 ```
 
-See `plugins/tour/main.ts`. Give the focus back with `useFocusReturn` as the dialog closes: it goes to Help.
+See `plugins/tour/main.ts`, and `plugins/media/main.ts` for an item of Add. Give the focus back with `useFocusReturn`
+as a dialog closes: it goes to the menu's button.
 
 ## Add an item to a block's menu
 

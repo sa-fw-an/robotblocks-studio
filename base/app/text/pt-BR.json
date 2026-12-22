@@ -537,10 +537,11 @@
       "blocks": "Blocos",
       "tools": "Ferramentas",
       "add": "Adicionar",
-      "addTitle": "Adicionar plugins",
+      "moreBlocks": "Mais blocos",
+      "moreTools": "Mais ferramentas",
       "showPanel": "Mostrar o painel lateral",
       "hidePanel": "Esconder o painel lateral",
-      "nothingToAdd": "Todos os plugins já estão no seu conjunto"
+      "nothingToAdd": "Tudo daqui já está no seu conjunto"
     },
     "phone": {
       "bar": "Visões",

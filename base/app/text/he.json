@@ -537,10 +537,11 @@
       "blocks": "בלוקים",
       "tools": "כלים",
       "add": "הוסף",
-      "addTitle": "הוסף תוספים",
+      "moreBlocks": "עוד בלוקים",
+      "moreTools": "עוד כלים",
       "showPanel": "הצג את לוח הצד",
       "hidePanel": "הסתר את לוח הצד",
-      "nothingToAdd": "כל התוספים כבר נמצאים בערכה שלך"
+      "nothingToAdd": "כל מה שכאן כבר נמצא בערכה שלך"
     },
     "phone": {
       "bar": "תצוגות",

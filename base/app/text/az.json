@@ -537,10 +537,11 @@
       "blocks": "Bloklar",
       "tools": "Alətlər",
       "add": "Əlavə et",
-      "addTitle": "Plagin əlavə et",
+      "moreBlocks": "Daha çox blok",
+      "moreTools": "Daha çox alət",
       "showPanel": "Yan paneli göstər",
       "hidePanel": "Yan paneli gizlət",
-      "nothingToAdd": "Bütün plaginlər artıq dəstindədir"
+      "nothingToAdd": "Buradakıların hamısı artıq dəstindədir"
     },
     "phone": {
       "bar": "Görünüşlər",

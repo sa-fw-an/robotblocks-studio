@@ -130,10 +130,11 @@
       "blocks": "Blocks",
       "tools": "Tools",
       "add": "Add",
-      "addTitle": "Add plugins",
+      "moreBlocks": "More blocks",
+      "moreTools": "More tools",
       "showPanel": "Show the side panel",
       "hidePanel": "Hide the side panel",
-      "nothingToAdd": "Every plugin is already in your set"
+      "nothingToAdd": "Everything here is already in your set"
     },
     "phone": {
       "bar": "Views",

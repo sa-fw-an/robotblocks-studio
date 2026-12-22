@@ -1,21 +1,14 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginGroup, PluginInfo } from '@rbs/plugin-api';
+import type { PluginInfo } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
 import { Icon, IconButton, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { hasSearch, inWordOrder } from '../window/word-order';
+import { inPluginGroups } from './plugin-groups';
+import type { GroupName } from './plugin-groups';
 import { listTitles } from './toggle-question';
 import type { PluginState } from './toggle-question';
-
-// The headings in the order the page shows them. A plugin with no group goes under Other.
-const GROUP_ORDER: readonly (PluginGroup | 'other')[] = [
-  'blocks',
-  'tools',
-  'files',
-  'app',
-  'other',
-];
 
 type PluginListProps = {
   state: PluginState;
@@ -87,7 +80,7 @@ function matchesSearch(state: PluginState, info: PluginInfo, search: string): bo
   return hasSearch(`${state.findText(info.title)} ${state.findText(info.description)}`, search);
 }
 
-type GroupProps = PluginListProps & { group: PluginGroup | 'other'; plugins: PluginInfo[] };
+type GroupProps = PluginListProps & { group: GroupName; plugins: PluginInfo[] };
 
 function PluginGroupList(props: GroupProps): ReactNode {
   const { state, group } = props;
@@ -128,9 +121,7 @@ export function PluginList(props: PluginListProps): ReactNode {
   if (shown.length === 0) {
     return <EmptyState icon="puzzle" words={state.findText('plugins.noMatches')} />;
   }
-  return GROUP_ORDER.map((group) => {
-    const plugins = shown.filter((info) => (info.group ?? 'other') === group);
-    if (plugins.length === 0) return null;
-    return <PluginGroupList key={group} {...props} group={group} plugins={plugins} />;
-  });
+  return inPluginGroups(shown, (info) => info).map(({ group, entries }) => (
+    <PluginGroupList key={group} {...props} group={group} plugins={entries} />
+  ));
 }

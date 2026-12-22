@@ -27,15 +27,15 @@ export async function addFile(api: PluginApi, file: File): Promise<void> {
   api.announce('add-file.added');
 }
 
-// The piece's file input, so its toolbar button and its More item both open the same browser picker.
+// The piece's file input, which its item in the Add menu presses.
 let fileInput: HTMLInputElement | null = null;
 
-/** Opens the browser's file picker: the piece's `act`, which its toolbar button and More item call. */
+/** Opens the browser's file picker: the piece's `act`, which its item in the Add menu calls. */
 export function pickFile(): void {
   fileInput?.click();
 }
 
-/** The add-file piece's view: the hidden file input. A picked file is added to the project. The base draws the button. */
+/** The add-file piece's view: the hidden file input. A picked file is added to the project. The base draws the menu item. */
 export function AddFileInput({ api }: PieceProps): ReactNode {
   return (
     <input

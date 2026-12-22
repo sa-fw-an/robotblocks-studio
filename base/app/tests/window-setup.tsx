@@ -148,6 +148,7 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
+      <section data-plugin-group="blocks" />
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button

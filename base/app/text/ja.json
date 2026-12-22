@@ -537,10 +537,11 @@
       "blocks": "ブロック",
       "tools": "ツール",
       "add": "追加",
-      "addTitle": "プラグインを追加",
+      "moreBlocks": "ほかのブロック",
+      "moreTools": "ほかのツール",
       "showPanel": "サイドパネルを見せる",
       "hidePanel": "サイドパネルをかくす",
-      "nothingToAdd": "プラグインはもう全部入っています"
+      "nothingToAdd": "ここにあるものはもう全部入っています"
     },
     "phone": {
       "bar": "表示",

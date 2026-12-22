@@ -69,9 +69,9 @@ test('pressing Tools again while the tools show hides the side panel', async () 
 });
 
 test('the blocks stay drawn, out of sight, while another view shows', async () => {
-  await showWindow({ stored: { 'app.sidePanel': 'add' } });
+  await showWindow({ stored: { 'app.sidePanel': 'moreTools' } });
 
-  expect(within(panel()).getByRole('heading', { name: 'Add plugins' })).toBeTruthy();
+  expect(within(panel()).getByRole('heading', { name: 'More tools' })).toBeTruthy();
   const blocks = panel().querySelector<HTMLElement>('.rbs-palette-scroll');
   expect(blocks?.hidden).toBe(true);
   expect(blocks?.textContent).toBe('palettes');

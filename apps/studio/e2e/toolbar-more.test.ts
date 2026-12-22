@@ -1,15 +1,21 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
+import { openApp } from './app-page';
 import { openTour } from './help-page';
+import { turnOnPlugins } from './settings-page';
 
-// So narrow that the Studio preset's movable piece, add-file, moves into More.
-// A 320 px phone still fits it, as the base draws their buttons as compact icon buttons.
+// So narrow that Ask, the one plugin button in the toolbar, moves into More. A 320 px phone still fits it.
 const NARROW = { width: 250, height: 700 };
 const WIDE = { width: 1440, height: 900 };
 
 function toolbar(page: Page) {
   return page.getByRole('banner', { name: 'Toolbar' });
+}
+
+async function openWithAsk(page: Page, size: { width: number; height: number }): Promise<void> {
+  await openApp(page);
+  await turnOnPlugins(page, ['Ask']);
+  await page.setViewportSize(size);
 }
 
 // No toolbar button may stick out past the toolbar's edges.
@@ -27,20 +33,16 @@ async function buttonsOutside(page: Page): Promise<string[]> {
 }
 
 test('on a wide window every toolbar piece fits, so there is no More button', async ({ page }) => {
-  await page.setViewportSize(WIDE);
-  await openApp(page);
-  await pickPreset(page, 'Studio');
+  await openWithAsk(page, WIDE);
 
-  await expect(toolbar(page).getByRole('button', { name: 'Add a picture' })).toBeVisible();
+  await expect(toolbar(page).getByRole('button', { name: 'Ask' })).toBeVisible();
   await expect(toolbar(page).getByRole('button', { name: 'More' })).toHaveCount(0);
 });
 
 test('on a narrow window plugin pieces move into More, and every button stays inside the toolbar', async ({
   page,
 }) => {
-  await page.setViewportSize(NARROW);
-  await openApp(page);
-  await pickPreset(page, 'Studio');
+  await openWithAsk(page, NARROW);
 
   await expect(toolbar(page).getByRole('button', { name: 'More' })).toBeVisible();
   await expect(toolbar(page).getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
@@ -48,21 +50,13 @@ test('on a narrow window plugin pieces move into More, and every button stays in
   expect(await buttonsOutside(page)).toEqual([]);
 });
 
-test('the add-file item in More opens the browser’s file picker, as its own button does', async ({
-  page,
-}) => {
-  await page.setViewportSize(NARROW);
-  await openApp(page);
-  await pickPreset(page, 'Studio');
+test('the Ask item in More opens Ask, as its own button does', async ({ page }) => {
+  await openWithAsk(page, NARROW);
 
   await toolbar(page).getByRole('button', { name: 'More' }).click();
-  const fileChooser = page.waitForEvent('filechooser');
-  await page
-    .getByRole('menu', { name: 'More' })
-    .getByRole('menuitem', { name: 'Add a picture, sound or data file…' })
-    .click();
+  await page.getByRole('menu', { name: 'More' }).getByRole('menuitem', { name: 'Ask' }).click();
 
-  expect((await fileChooser).isMultiple()).toBe(false);
+  await expect(page.getByRole('dialog', { name: 'Ask' })).toBeVisible();
 });
 
 test('Take a tour in the Help menu opens the tour, even on a narrow window', async ({ page }) => {

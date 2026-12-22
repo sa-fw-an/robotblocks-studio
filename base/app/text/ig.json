@@ -537,10 +537,11 @@
       "blocks": "Ngọngọ",
       "tools": "Ngwaọrụ",
       "add": "Tinye",
-      "addTitle": "Tinye ngwa mgbakwunye",
+      "moreBlocks": "Ngọngọ ndị ọzọ",
+      "moreTools": "Ngwaọrụ ndị ọzọ",
       "showPanel": "Gosi ogwe akụkụ",
       "hidePanel": "Zoo ogwe akụkụ",
-      "nothingToAdd": "Ngwa mgbakwunye niile adịlarị na setị gị"
+      "nothingToAdd": "Ihe niile dị ebe a adịlarị na setị gị"
     },
     "phone": {
       "bar": "Echiche",

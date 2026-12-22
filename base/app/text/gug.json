@@ -537,10 +537,11 @@
       "blocks": "Bloque-kuéra",
       "tools": "Tembipuru’i",
       "add": "Embojoapy",
-      "addTitle": "Embojoapy plugin",
+      "moreBlocks": "Hetave bloque",
+      "moreTools": "Hetave tembipuru’i",
       "showPanel": "Ehechauka panel ykegua",
       "hidePanel": "Emokañy panel ykegua",
-      "nothingToAdd": "Opavave plugin oĩma ne aty’ípe"
+      "nothingToAdd": "Opavave ko’ápe oĩva oĩma ne aty’ípe"
     },
     "phone": {
       "bar": "Jehecha",
