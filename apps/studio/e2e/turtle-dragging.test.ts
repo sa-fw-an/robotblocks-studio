@@ -13,8 +13,14 @@ function stage(page: Page) {
   return page.getByRole('img', { name: 'The stage picture' });
 }
 
-/** The middle of the leftmost turtle, in page pixels. */
+// A turtle whose costume picture is still loading isn't painted yet.
+async function waitForTurtle(page: Page): Promise<void> {
+  await expect.poll(async () => Number.isFinite((await leftTurtleShare(page)).x)).toBe(true);
+}
+
+/** The middle of the leftmost turtle, in page pixels, once a turtle shows. */
 async function leftTurtleMiddle(page: Page): Promise<{ x: number; y: number }> {
+  await waitForTurtle(page);
   const share = await leftTurtleShare(page);
   const box = await spriteCanvas(page).boundingBox();
   if (box === null) throw new Error('The stage is not on the page');
@@ -24,7 +30,7 @@ async function leftTurtleMiddle(page: Page): Promise<{ x: number; y: number }> {
 // Plays the Zelda example until its turtles show on the stage, then stops.
 async function playAndStop(page: Page) {
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(async () => Number.isFinite((await leftTurtleShare(page)).x)).toBe(true);
+  await waitForTurtle(page);
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
 }
 
