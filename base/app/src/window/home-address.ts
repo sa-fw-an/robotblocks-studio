@@ -21,7 +21,9 @@ function leaveHomeAddress(): void {
 
 /** Whether Home shows, kept in step with the address: Home is `#home`, so Back, Forward and reload work as on any page.
     `tellClosed` runs each time Home closes, however it closed. */
-export function useHomeAddress(isOpenAtStart: boolean, tellClosed: () => void) {
+export function useHomeAddress(isHomeAtStart: boolean, tellClosed: () => void) {
+  // Only the first answer counts: on a first visit it changes once the picker is answered, with the blocks in view.
+  const isOpenAtStart = useRef(isHomeAtStart).current;
   const [isOpen, setIsOpen] = useState(isOpenAtStart);
   // Read by the Back and Forward listener, which is added once.
   const isOpenNow = useRef(isOpenAtStart);
