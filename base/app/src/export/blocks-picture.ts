@@ -131,16 +131,20 @@ function pictureBox(stacks: readonly StackLayout[]) {
   return { left, top, width: right - left, height: bottom - top };
 }
 
-/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows. */
-export function drawBlocksPicture(stacks: readonly StackLayout[], findColor: FindColor): string {
+/** Draws laid-out stacks as one SVG file: the same outlines, words, font and colours the editor shows. */
+export function drawBlocksPicture(
+  stacks: readonly StackLayout[],
+  findColor: FindColor,
+  font: string,
+): string {
   const box = pictureBox(stacks);
-  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
+  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}" font-family="${escapeXml(font)}">`;
   const groups = stacks.map((stack) => stackElement(stack, findColor));
   return `${[opening, ...groups, '</svg>'].join('\n')}\n`;
 }
 
-// The window's look puts every theme variable on the page, so the picture has the colours on screen.
-function readPageColor(variable: string): string {
+// The window's look puts every theme variable on the page, so the picture has the colours and the font on screen.
+function readPageVariable(variable: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 }
 
@@ -149,5 +153,9 @@ export function drawEditorBlocks(
   editor: Pick<BlockEditor, 'layoutsFor'>,
   project: Project,
 ): string {
-  return drawBlocksPicture(editor.layoutsFor(project), readPageColor);
+  return drawBlocksPicture(
+    editor.layoutsFor(project),
+    readPageVariable,
+    readPageVariable('--rbs-font'),
+  );
 }
