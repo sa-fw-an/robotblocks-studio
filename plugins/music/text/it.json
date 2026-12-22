@@ -333,6 +333,26 @@
     },
     "help": "Aggiunge l'altezza che sta questo numero di passi della scala dopo l'ultima altezza: 1 dopo sol è la."
   },
+  "relative-pitch": {
+    "label": "altezza relativa",
+    "slots": {
+      "name": "nome",
+      "octave": "ottava"
+    },
+    "help": "Un'altezza nell'ottava più vicina all'ultima nota: do dopo sol 4 suona do 5. Successiva è un'ottava sopra e precedente un'ottava sotto.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si",
+      "current": "attuale",
+      "next": "successiva",
+      "previous": "precedente"
+    }
+  },
   "sharp": {
     "label": "diesis ♯",
     "help": "Alza di un semitono le altezze che ha dentro."

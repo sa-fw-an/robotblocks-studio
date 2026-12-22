@@ -110,3 +110,19 @@ test('an old ppp, saved as a set synth volume holder of 10, becomes our instrume
     slots: { instrument: 'sound.electronic-synth', volume: 10 },
   });
 });
+
+test('an old pitch whose octave is a word becomes our relative pitch', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['pitch', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['solfege', { value: 'fa♯' }], 0, 0, [1]],
+    [3, ['text', { value: 'next' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('relative.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'music.relative-pitch',
+    slots: { name: 'fa#', octave: 'next' },
+  });
+});

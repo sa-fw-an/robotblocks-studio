@@ -333,6 +333,26 @@
     },
     "help": "加上从上一个音高起、沿音阶走这么多级的音高：sol 之后走 1 级是 la。"
   },
+  "relative-pitch": {
+    "label": "相对音高",
+    "slots": {
+      "name": "名称",
+      "octave": "八度"
+    },
+    "help": "离上一个音符最近的八度里的音高：sol 4 之后的 do 会演奏 do 5。“下一个”再高一个八度，“上一个”再低一个八度。",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "当前",
+      "next": "下一个",
+      "previous": "上一个"
+    }
+  },
   "sharp": {
     "label": "升号 ♯",
     "help": "让里面的音高升高一个半音。"

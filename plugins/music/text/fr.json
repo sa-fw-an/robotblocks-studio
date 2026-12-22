@@ -333,6 +333,26 @@
     },
     "help": "Ajoute la hauteur située à ce nombre de pas de la gamme depuis la dernière hauteur : 1 après sol donne la."
   },
+  "relative-pitch": {
+    "label": "hauteur relative",
+    "slots": {
+      "name": "nom",
+      "octave": "octave"
+    },
+    "help": "Une hauteur dans l'octave la plus proche de la dernière note : do après sol 4 joue do 5. Suivante est une octave au-dessus et précédente une octave au-dessous.",
+    "options": {
+      "do": "do",
+      "re": "ré",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "si",
+      "current": "actuelle",
+      "next": "suivante",
+      "previous": "précédente"
+    }
+  },
   "sharp": {
     "label": "dièse ♯",
     "help": "Rend les hauteurs qu'il contient un demi-ton plus hautes."

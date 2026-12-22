@@ -35,7 +35,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
   (`unknown-drums.ts`). A drum name worked out while running stays as it is.
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
-  pitch (with octaves worked out while running, scale degrees with a sharp or flat, and "rest"),
+  pitch (with octaves worked out while running, an octave of `current`, `next` or `previous` as our
+  `relative-pitch`, scale degrees with a sharp or flat, and "rest"),
   rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
   value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
@@ -91,6 +92,9 @@ blocks work this way on purpose:
 - **The old hidden "set synth volume" holder** has no holder here, so it stays a placeholder.
 - **The old weighted partials** played a note an octave or more too high when a partial after the first
   weighed 1. Ours keeps the written pitch.
+- **The `current` octave** of a pitch 4 or 5 semitones from the last note was sometimes the farther
+  one, like mi after do going down to mi 3. Ours is always the nearest. A
+  scale degree with such an octave word stays a placeholder.
 - **The old debugger block** paused only in slow or step mode; our breakpoint pauses on any run.
 - **The old note value blocks of a turtle** gave 4 for a quarter note in some cases and 1/4 in
   others; ours always gives the note value, 1/4.

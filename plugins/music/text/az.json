@@ -333,6 +333,26 @@
     },
     "help": "Son səsdən qammada bu qədər pillə uzaqdakı səsi əlavə edir: sol-dan sonra 1 la deməkdir."
   },
+  "relative-pitch": {
+    "label": "nisbi səs yüksəkliyi",
+    "slots": {
+      "name": "ad",
+      "octave": "oktava"
+    },
+    "help": "Son nota ən yaxın oktavadakı səs: sol 4-dən sonra do, do 5 kimi çalınır. Növbəti ondan bir oktava yuxarı, əvvəlki isə bir oktava aşağıdır.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "cari",
+      "next": "növbəti",
+      "previous": "əvvəlki"
+    }
+  },
   "sharp": {
     "label": "diyez ♯",
     "help": "İçindəki səsləri bir yarımton yuxarı qaldırır."

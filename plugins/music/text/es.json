@@ -333,6 +333,26 @@
     },
     "help": "Agrega la altura que está a tantos pasos de la escala de la última altura: 1 después de sol es la."
   },
+  "relative-pitch": {
+    "label": "altura relativa",
+    "slots": {
+      "name": "nombre",
+      "octave": "octava"
+    },
+    "help": "Una altura en la octava más cercana a la última nota: do después de sol 4 suena como do 5. Siguiente es una octava más arriba y anterior una más abajo.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "actual",
+      "next": "siguiente",
+      "previous": "anterior"
+    }
+  },
   "sharp": {
     "label": "sostenido ♯",
     "help": "Sube un semitono las alturas de adentro."
