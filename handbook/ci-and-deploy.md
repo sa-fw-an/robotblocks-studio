@@ -61,7 +61,7 @@ The app uses relative paths, so the same build works on any host and in any fold
 |---|---|
 | ship a new version | Follow [release.md](release.md). Merging into `main` deploys it. |
 | take back a bad release | On the merged pull request that broke it, press **Revert**. Merge that into `develop`, then make a new release. |
-| the `deploy` job failed but `build` passed | **Actions › Deploy**, open the run, then **Re-run failed jobs**. Only the publishing runs again. |
+| the `deploy` job failed but `build` passed | **Actions › Deploy**, open the run, then **Re-run failed jobs**. Only the publishing runs again. GitHub keeps the built site for one day; after that, use **Run workflow**. |
 | deploy again without changes | **Actions › Deploy › Run workflow**, with the branch set to `main`. |
 | see why CI failed | Open the pull request, then **Details** next to the red check. Fix the code and push again; CI runs again by itself. |
 | re-run a check that failed by chance | On the failed run, **Re-run failed jobs**. |
