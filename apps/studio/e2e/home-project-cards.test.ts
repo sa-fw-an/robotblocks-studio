@@ -61,3 +61,14 @@ test("a card's More menu duplicates the project, then deletes the copy after ask
   await expect(home(page).getByRole('button', { name: new RegExp(`^${copy}`) })).toHaveCount(0);
   await expect(home(page).getByRole('button', { name: new RegExp(`^${EXAMPLE}`) })).toBeVisible();
 });
+
+test('on a desktop the Home tiles share one row', async ({ page }) => {
+  await openHomeWithExample(page);
+
+  const tops = await home(page)
+    .locator('.rbs-home-tile')
+    .evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().top));
+
+  expect(tops.length).toBeGreaterThan(1);
+  expect(new Set(tops).size).toBe(1);
+});

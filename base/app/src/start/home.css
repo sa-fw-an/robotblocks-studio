@@ -140,13 +140,22 @@
   margin-block-start: 1rem;
 }
 
+/* A desktop shows every tile in one row, however many the plugins add. */
+@media (min-width: 900px) {
+  .rbs-home-tiles {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
 .rbs-home-page .rbs-home-tile {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.875rem;
   width: 100%;
   min-height: 5.5rem;
-  padding: 0 1.25rem;
+  padding: 0.75rem 1rem;
   border-radius: var(--rbs-radius-panel);
 }
 
