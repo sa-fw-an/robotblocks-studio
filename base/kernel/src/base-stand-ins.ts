@@ -22,6 +22,18 @@ function notJoinedYet(): never {
   throw new Error('This part of the base is a stand-in here: it is not joined to the Kernel');
 }
 
+const NO_TOOLS: BaseParts['tools'] = {
+  open: notJoinedYet,
+  showBlock: notJoinedYet,
+  showPalette: notJoinedYet,
+  openSettings: notJoinedYet,
+  play: notJoinedYet,
+  playProject: notJoinedYet,
+  stop: notJoinedYet,
+  step: notJoinedYet,
+  resume: notJoinedYet,
+};
+
 /** Base parts that throw when used, except that no server is set: for loading plugins with no upper layers, as in a plugin's loads test. */
 export function makeBaseStandIns(): BaseParts {
   return {
@@ -30,19 +42,14 @@ export function makeBaseStandIns(): BaseParts {
     findText: notJoinedYet,
     announce: notJoinedYet,
     notify: notJoinedYet,
-    tools: {
-      open: notJoinedYet,
-      showBlock: notJoinedYet,
-      showPalette: notJoinedYet,
-      openSettings: notJoinedYet,
-      play: notJoinedYet,
-      playProject: notJoinedYet,
-      stop: notJoinedYet,
-      step: notJoinedYet,
-      resume: notJoinedYet,
-    },
+    tools: NO_TOOLS,
     server: makeNoServer(),
-    files: { saveFile: notJoinedYet, readFile: notJoinedYet, openProject: notJoinedYet },
+    files: {
+      saveFile: notJoinedYet,
+      readFile: notJoinedYet,
+      openProject: notJoinedYet,
+      blocksPicture: notJoinedYet,
+    },
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: {

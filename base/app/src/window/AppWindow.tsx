@@ -71,9 +71,12 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     storage: props.projectStorage,
     registry: props.kernel.registry,
   });
-  // Handed over after every draw, so the plugin's call always reaches this draw's questions.
+  // Handed over after every draw, so the plugin's call always reaches this draw's questions, and its editor.
   useEffect(() => {
-    props.keepProjectOpener(files.openProject);
+    props.keepWindowParts({
+      openProject: files.openProject,
+      blocksPicture: props.blocksPicture,
+    });
   });
   useWindowKeys(rootRef, {
     ...props,

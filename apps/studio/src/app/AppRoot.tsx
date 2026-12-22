@@ -198,8 +198,8 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       installOffer={parts.installOffer}
       serverConnection={parts.serverConnector}
       openReport={parts.openReport}
-      keepProjectOpener={(openProject) => {
-        set.base.setProjectOpener(openProject);
+      keepWindowParts={(windowParts) => {
+        set.base.setWindowParts(windowParts);
       }}
     />
   );

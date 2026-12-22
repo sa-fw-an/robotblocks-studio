@@ -212,7 +212,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     playerPage: () => Promise.resolve('<html>player</html>'),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
-    keepProjectOpener: (openProject: FilesApi['openProject']) => {
+    keepWindowParts: ({ openProject }: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => {
       parts.late.openProject = openProject;
     },
   };
