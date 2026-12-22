@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { openApp, pickPreset } from './app-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteTree } from './palette-page';
 import { bodyOf, middleOf } from './pointer-page';
 import { openPalettes } from './phone-page';
-import { TABLET, fingerDrag, fingerTap, openAppByTouch } from './touch-page';
+import { TABLET, fingerDrag, fingerTap } from './touch-page';
 
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
@@ -29,7 +30,8 @@ function startBlock(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await openAppByTouch(page, 'Studio');
+  await openApp(page);
+  await pickPreset(page, 'Studio');
 });
 
 test.describe('on a phone, a block from the palette', () => {
