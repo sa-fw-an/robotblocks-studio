@@ -162,6 +162,19 @@ for (const phone of PHONES) {
       expect(await sidewaysOverflow(page)).toBe(0);
     });
 
+    test('With the palette drawer open, only Palettes looks open in the bottom bar', async ({
+      page,
+    }) => {
+      await openApp(page);
+      const blocksIcon = bottomBar(page).getByRole('tab', { name: 'Blocks' }).locator('svg');
+      const stageIcon = bottomBar(page).getByRole('tab', { name: 'Stage' }).locator('svg');
+
+      await openPalettes(page);
+
+      const plain = await stageIcon.evaluate((icon) => getComputedStyle(icon).color);
+      await expect(blocksIcon).toHaveCSS('color', plain);
+    });
+
     for (const theme of THEMES) {
       test(`${DONE_WHEN} ${theme}: nothing sticks out sideways, and every control is on screen and at least 44 px`, async ({
         page,
