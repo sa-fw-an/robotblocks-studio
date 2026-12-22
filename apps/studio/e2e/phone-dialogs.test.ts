@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
+import { openTour } from './help-page';
 import { openPluginsPage } from './settings-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { openToolsList } from './tool-page';
@@ -8,7 +9,6 @@ import { touchSwipe } from './pointer-page';
 import {
   PHONES,
   PROJECT_DIALOGS,
-  openTour,
   dialogsThatDontFit,
   roundedBox,
   sidewaysOverflow,

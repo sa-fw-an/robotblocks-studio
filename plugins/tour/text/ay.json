@@ -12,7 +12,7 @@
     "workspace": "Akax irnaqañ chiqawa. Akan bloquenak mayachtam programam lurañataki.",
     "play": "Waqachiy ch'iqt'am programam lurayañataki, ukat Sayachiy tukuyañataki.",
     "stage": "Escenariox programamax kuns dibuji ukat kuns kuyuchi uk uñacht'ayi.",
-    "settings": "Wakicht'awinakax arumampi, ventanan uñnaqap jach'apampi, ukat pluginanak imi. Aka pusawix wasitat jak'apankir botón tuqiw lurasma."
+    "settings": "Wakicht'awinakax arumampi, ventanan uñnaqap jach'apampi, ukat pluginanak imi. Aka pusawix wasitat Yanapa tuqiw lurasma."
   },
   "slidesTitle": "Katuqañ pusawi",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Sarawi",
     "action": "Lurawi",
     "graphics": "Dibujonaka",
+    "takeTour": "Uñakipaña qalltaña",
     "blockHelp": "Bloque yanapa",
     "shortcuts": "Teclado jank'ak lurañanaka",
     "about": "Tuqita",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Herramienta barra",
-      "text": "Proyecton sutipa, Paskay, Wasitat luraña ukanakax Herramienta barran qalltapankiwa, lurayañ botonanakax taypinkiwa, ukat Yanapa, pusawi, Wakicht'awinaka botonanakax tukuyapankiwa. Ventanax jisk'a ukhax, jan mantki uka botonanakax Juk'ampi ukar sarapxi."
+      "text": "Proyecton sutipa, Paskay, Wasitat luraña ukanakax Herramienta barran qalltapankiwa, lurayañ botonanakax taypinkiwa, ukat Yanapa, Wakicht'awinaka botonanakax tukuyapankiwa. Ventanax jisk'a ukhax, jan mantki uka botonanakax Juk'ampi ukar sarapxi."
     },
     "projectMenu": {
       "title": "Proyecto menú",

@@ -12,7 +12,7 @@
     "workspace": "Burası çalışma alanı. Programını yapmak için blokları burada birbirine tak.",
     "play": "Programını çalıştırmak için Çal'a, bitirmek için Durdur'a bas.",
     "stage": "Sahne, programının çizdiklerini ve hareket ettirdiklerini gösterir.",
-    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, yanındaki düğmeden yeniden yapabilirsin."
+    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, Yardım menüsünden yeniden yapabilirsin."
   },
   "slidesTitle": "Hoş geldin turu",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Akış",
     "action": "Eylem",
     "graphics": "Grafik",
+    "takeTour": "Tura başla",
     "blockHelp": "Blok yardımı",
     "shortcuts": "Klavye kısayolları",
     "about": "Hakkında",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Araç çubuğu",
-      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım, tur ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
+      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
     },
     "projectMenu": {
       "title": "Proje menüsü",

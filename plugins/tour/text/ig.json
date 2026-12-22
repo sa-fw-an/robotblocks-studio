@@ -12,7 +12,7 @@
     "workspace": "Nke a bụ Oghere ọrụ. Jikọta ngọngọ ọnụ ebe a ka ị mee mmemme gị.",
     "play": "Pịa Gwuo egwu ka mmemme gị rụọ ọrụ, na Kwụsị ka ịkwụsị ya.",
     "stage": "Ogbo na-egosi ihe mmemme gị na-ese na ihe ọ na-ebugharị.",
-    "settings": "Ntọala jidere asụsụ gị, ọdịdị na nha windo ahụ, na ngwa mgbakwunye. Ị nwere ike ime njem a ọzọ site na bọtịnụ dị n'akụkụ ya."
+    "settings": "Ntọala jidere asụsụ gị, ọdịdị na nha windo ahụ, na ngwa mgbakwunye. Ị nwere ike ime njem a ọzọ site na Enyemaka."
   },
   "slidesTitle": "Njem nnabata",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Igba",
     "action": "Edinam",
     "graphics": "Eserese",
+    "takeTour": "Gaa njem nleta",
     "blockHelp": "Enyemaka ngọngọ",
     "shortcuts": "Ụzọ mkpirisi ahụigodo",
     "about": "Banyere",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Ogwe ngwaọrụ",
-      "text": "Aha ọrụ ahụ, Wepu na Mee ọzọ dị na mmalite Ogwe ngwaọrụ, bọtịnụ ndị na-agba ọrụ dị n'etiti, bọtịnụ dị ka Enyemaka, njem ahụ na Ntọala dị na njedebe. Mgbe windo dị warara, bọtịnụ ndị na-adabaghị na-abanye na Ndị ọzọ."
+      "text": "Aha ọrụ ahụ, Wepu na Mee ọzọ dị na mmalite Ogwe ngwaọrụ, bọtịnụ ndị na-agba ọrụ dị n'etiti, bọtịnụ dị ka Enyemaka na Ntọala dị na njedebe. Mgbe windo dị warara, bọtịnụ ndị na-adabaghị na-abanye na Ndị ọzọ."
     },
     "projectMenu": {
       "title": "Menu ọrụ",

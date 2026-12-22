@@ -12,7 +12,7 @@
     "workspace": "Kaymi llamkana pampa. Kaypi bloquekunata k’askachiy programaykita ruranaykipaq.",
     "play": "Waqachiyta ñit’iy programaykita purichinaykipaq, Sayachiytataq tukunaykipaq.",
     "stage": "Qhawana pampaqa programayki siq’isqanta kuyuchisqantapas rikuchin.",
-    "settings": "Allichanakunaqa simiykita, ventanapa rikchayninta sayayninta, yapanakunatapas hap’in. Kay puriyta wakmanta ruwayta atinki ladonpi botónmanta."
+    "settings": "Allichanakunaqa simiykita, ventanapa rikchayninta sayayninta, yapanakunatapas hap’in. Kay puriyta wakmanta ruwayta atinki Yanapay nisqamanta."
   },
   "slidesTitle": "Allin hamusqayki puriy",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Purisqan",
     "action": "Ruway",
     "graphics": "Siq’ikuna",
+    "takeTour": "Puriyta qallariy",
     "blockHelp": "Bloquepaq yanapay",
     "shortcuts": "Teclado usqhay ñankuna",
     "about": "Imamanta",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Llamk’anakunapa siq’in",
-      "text": "Proyectopa sutin, Paskay, Kaqmanta ruway ima Llamk’anakunapa siq’inpa qallariyninpi kashanku, purichina botónkuna chawpipi, Yanapay, puriy, Allichanakuna hina botónkunataq tukukuyninpi. Ventana k’iti kaptinqa, mana haykuq botónkuna Aswan nisqaman ripunku."
+      "text": "Proyectopa sutin, Paskay, Kaqmanta ruway ima Llamk’anakunapa siq’inpa qallariyninpi kashanku, purichina botónkuna chawpipi, Yanapay, Allichanakuna hina botónkunataq tukukuyninpi. Ventana k’iti kaptinqa, mana haykuq botónkuna Aswan nisqaman ripunku."
     },
     "projectMenu": {
       "title": "Proyectopa menún",

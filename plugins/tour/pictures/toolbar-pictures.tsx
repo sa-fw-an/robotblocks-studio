@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon, IconButton, RunButtons } from '@rbs/plugin-api';
+import { Icon, RunButtons } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { IGNORE, Menu, PictureButton, word } from './window-parts';
 import type { Find, PictureRow } from './window-parts';
@@ -71,8 +71,7 @@ function ToolbarStart({ find }: { find: Find }): ReactNode {
   );
 }
 
-/** The whole toolbar of a narrow window: Home and the project's name, the run buttons, Help, More and Settings.
-    The tour's own button has moved into More. */
+/** The whole toolbar of a narrow window: Home and the project's name, the run buttons, Help, More and Settings. */
 export function ToolbarPicture({ find }: { find: Find }): ReactNode {
   return (
     <header className="rbs-toolbar tour-toolbar">
@@ -121,6 +120,7 @@ export function ProjectMenuPicture({ find }: { find: Find }): ReactNode {
 
 // The Help button's menu, in its order and with its icons.
 const HELP_MENU: PictureRow[] = [
+  { icon: 'compass', words: 'takeTour' },
   { icon: 'blocks', words: 'blockHelp' },
   { icon: 'keyboard', words: 'shortcuts' },
   { icon: 'book', words: 'about' },
@@ -132,7 +132,6 @@ export function HelpMenuPicture({ find }: { find: Find }): ReactNode {
     <div className="tour-column">
       <div className="rbs-toolbar-end">
         <PictureButton find={find} icon="help" words="help" isLit />
-        <IconButton icon="compass" label={find('start')} onClick={IGNORE} />
         <PictureButton find={find} icon="settings" words="settings" />
       </div>
       <Menu find={find} rows={HELP_MENU} />

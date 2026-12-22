@@ -12,7 +12,7 @@
     "workspace": "Este es el área de trabajo. Une bloques aquí para hacer tu programa.",
     "play": "Pulsa Reproducir para ejecutar tu programa, y Detener para terminarlo.",
     "stage": "El escenario muestra lo que tu programa dibuja y mueve.",
-    "settings": "Ajustes guarda tu idioma, el aspecto y el tamaño de la ventana y los complementos. Puedes hacer esta visita otra vez con el botón de al lado."
+    "settings": "Ajustes guarda tu idioma, el aspecto y el tamaño de la ventana y los complementos. Puedes hacer esta visita otra vez desde Ayuda."
   },
   "slidesTitle": "Visita de bienvenida",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Flujo",
     "action": "Acción",
     "graphics": "Gráficos",
+    "takeTour": "Haz una visita",
     "blockHelp": "Ayuda de bloques",
     "shortcuts": "Atajos de teclado",
     "about": "Acerca de",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "La barra de herramientas",
-      "text": "El nombre del proyecto, Deshacer y Rehacer están al principio de la barra de herramientas. Los botones para ejecutar están en el centro. Al final hay botones como Ayuda, la visita y Ajustes. Si la ventana es estrecha, los botones que no caben pasan a Más."
+      "text": "El nombre del proyecto, Deshacer y Rehacer están al principio de la barra de herramientas. Los botones para ejecutar están en el centro. Al final hay botones como Ayuda y Ajustes. Si la ventana es estrecha, los botones que no caben pasan a Más."
     },
     "projectMenu": {
       "title": "El menú del proyecto",

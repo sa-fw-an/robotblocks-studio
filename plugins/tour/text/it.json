@@ -12,7 +12,7 @@
     "workspace": "Questo è lo spazio di lavoro. Qui unisci i blocchi per creare il tuo programma.",
     "play": "Premi Suona per eseguire il tuo programma, e Ferma per finirlo.",
     "stage": "Il palco mostra quello che il tuo programma disegna e muove.",
-    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita dal pulsante lì accanto."
+    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita da Aiuto."
   },
   "slidesTitle": "Visita di benvenuto",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Flusso",
     "action": "Azione",
     "graphics": "Grafica",
+    "takeTour": "Fai la visita",
     "blockHelp": "Aiuto sui blocchi",
     "shortcuts": "Scorciatoie da tastiera",
     "about": "Informazioni",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "La barra degli strumenti",
-      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto, la visita e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
+      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
     },
     "projectMenu": {
       "title": "Il menu del progetto",

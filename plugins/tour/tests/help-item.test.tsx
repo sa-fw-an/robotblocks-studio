@@ -11,7 +11,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-test('the toolbar piece’s act opens the tour slides, as its button does, so it works from More', async () => {
+test('picking Take a tour in the Help menu opens the tour slides', async () => {
   const kernel = await showTourButton();
   const piece = contents.pieces?.find((placed) => placed.name === 'start');
 
@@ -22,13 +22,14 @@ test('the toolbar piece’s act opens the tour slides, as its button does, so it
   expect(slidesWindow()).toBeDefined();
 });
 
-test('the piece gives its label and compass icon, and its view draws no toolbar button of its own', async () => {
+test('the Help menu item has its label and compass icon, and its view draws no button of its own', async () => {
   const kernel = await showTourButton();
   cleanup();
   const piece = contents.pieces?.find((placed) => placed.name === 'start');
 
   render(<TourView api={kernel.apiFor(info.name)} />);
 
+  expect(piece?.space).toBe('help.menu');
   expect(piece?.label).toBe('tour.start');
   expect(piece?.icon).toBe('compass');
   expect(screen.queryByRole('button')).toBeNull();

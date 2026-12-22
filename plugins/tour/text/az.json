@@ -12,7 +12,7 @@
     "workspace": "Bu iş sahəsidir. Proqramını yaratmaq üçün blokları burada bir-birinə birləşdir.",
     "play": "Proqramını icra etmək üçün Səsləndir, dayandırmaq üçün Dayandır düyməsini bas.",
     "stage": "Səhnə proqramının çəkdiyini və hərəkət etdirdiyini göstərir.",
-    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu onun yanındakı düymədən yenidən keçə bilərsən."
+    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu Kömək menyusundan yenidən keçə bilərsən."
   },
   "slidesTitle": "Salamlama turu",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Axın",
     "action": "Əməliyyat",
     "graphics": "Qrafika",
+    "takeTour": "Tanışlıq turuna başla",
     "blockHelp": "Blok haqqında kömək",
     "shortcuts": "Klaviatura qısayolları",
     "about": "Haqqında",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Alətlər paneli",
-      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək, tur və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
+      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
     },
     "projectMenu": {
       "title": "Layihə menyusu",
