@@ -192,3 +192,18 @@ test.describe('phone, 390 × 844', () => {
     await expect(rail(page)).toHaveCount(0);
   });
 });
+
+test('the side panel’s tabs show their whole words in the narrowest panel', async ({ page }) => {
+  await openApp(page);
+  const edge = page.getByRole('separator', { name: 'Palette bar width' });
+  await edge.focus();
+  for (let press = 0; press < 8; press++) await page.keyboard.press('ArrowLeft');
+  await expect(edge).toHaveAttribute('aria-valuenow', '200');
+
+  const words = page.locator('.rbs-side-panel-tabs button > span');
+  await expect(words).toHaveText(['Blocks', 'Tools']);
+  const isCut = await words.evaluateAll((all) =>
+    all.map((one) => one.scrollWidth > one.clientWidth),
+  );
+  expect(isCut).toEqual([false, false]);
+});

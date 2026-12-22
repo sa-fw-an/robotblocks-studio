@@ -7,7 +7,7 @@
   min-height: 0;
 }
 
-/* The header row stays; only the view under it scrolls (rail.css). */
+/* The header row stays; only the view under it scrolls (side-panel.css). */
 .rbs-palette-bar {
   display: flex;
   flex: none;

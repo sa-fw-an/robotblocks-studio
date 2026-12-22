@@ -233,7 +233,7 @@
 
 /* A quiet button with no edge, like the Settings sections and the side panel's Add. */
 .rbs-settings-group button,
-.rbs-panel-add {
+.rbs-palette-bar .rbs-panel-add {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
   border: none;

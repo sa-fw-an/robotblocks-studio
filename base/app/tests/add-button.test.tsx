@@ -58,7 +58,7 @@ test('an add.menu piece’s view stays on the page while the menu is closed, wit
 });
 
 for (const view of ['More blocks', 'More tools']) {
-  test(`${view} shows in the side panel, and marks Add in the rail`, async () => {
+  test(`${view} shows in the side panel, and marks Add`, async () => {
     await showWindow();
 
     fireEvent.click(within(openAddMenu()).getByRole('menuitem', { name: view }));

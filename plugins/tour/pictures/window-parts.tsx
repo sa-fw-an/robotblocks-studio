@@ -56,7 +56,7 @@ export function blockColors(colorName: string): { fill: string; stroke: string }
   return { fill: `var(${start}-fill)`, stroke: `var(${start}-stroke)` };
 }
 
-/** A card's header, like the stage window's or the side panel's: its icon, its name and its buttons. */
+/** A card's header, like the stage window's: its icon, its name and its buttons. */
 export function CardHeaderPicture(props: {
   icon: IconName;
   title: string;
