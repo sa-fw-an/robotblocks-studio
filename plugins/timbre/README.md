@@ -9,10 +9,10 @@ holds synth-design blocks; together they make an instrument named after the bloc
 | Palette | Blocks |
 |---|---|
 | Tools (`tools.tools`) | `timbre` (a tool block: a Start with the trigger `tool`, slot `name`, default `custom`) |
-| Tone (`music.tone`) | `oscillator`, `am-synth`, `fm-synth`, `duo-synth`, `envelope`, `filter`, `partial` |
+| Tone (`music.tone`) | `oscillator`, `am-synth`, `fm-synth`, `duo-synth`, `envelope`, `filter`, `partial`, `weighted-partials` |
 
-The synth-design blocks do nothing when they run. They only count inside a `timbre` block, straight
-in its mouth:
+The synth-design blocks count inside a `timbre` block, straight in its mouth, and do nothing when they
+run, except a `partial` inside `weighted-partials`:
 
 - `oscillator` (`type`: sine, square, triangle or sawtooth; `partials`, default 6), `am-synth`
   (`harmonicity`, default 1), `fm-synth` (`modulation`, the modulation index, default 10, and
@@ -31,6 +31,11 @@ in its mouth:
   each add their effect to every note of the instrument, in order, and the last `vibrato` gives it
   a vibrato. A vibrato rate of 1/16 wobbles 16 times a second, not in time
   with the tempo. The blocks inside an effect block's own mouth don't count.
+
+`weighted-partials` is a Holder for notes, not a design: the `partial` blocks in it say how loud each
+harmonic is in the notes after them, on any synth, a timbre's too. A recorded instrument keeps its own
+harmonics. Outside it the notes sound as before. It works through the `music` service's
+`playWithPartials` and `addPartial`.
 
 A slot may hold a plugged block, like `divide`. The plugin works it out in a silent run of its own,
 apart from the program: after each change, and once more at Play (`plugged-values.ts`). An export

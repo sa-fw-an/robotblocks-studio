@@ -1,6 +1,9 @@
 {
   "title": "Timbro",
   "description": "Progetta il tuo strumento con un sintetizzatore, un inviluppo e dei filtri, poi suonalo con imposta strumento.",
+  "templates": {
+    "weighted-partials": "parziali pesate"
+  },
   "timbre": {
     "label": "timbro",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "peso"
     },
-    "help": "Dentro un blocco timbro: quanto è forte l'armonico successivo, da 0 a 1. La prima parziale è la nota stessa."
+    "help": "Dentro un blocco timbro o parziali pesate: quanto è forte l'armonico successivo, da 0 a 1. La prima parziale è la nota stessa."
+  },
+  "weighted-partials": {
+    "label": "parziali pesate",
+    "help": "Suona le note che ha dentro con un sintetizzatore fatto dalle parziali messe prima: ogni parziale dice quanto è forte l'armonico successivo. Gli strumenti registrati mantengono il loro suono."
   },
   "tool": {
     "title": "Timbro",

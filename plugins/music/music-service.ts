@@ -7,6 +7,7 @@ import { FIRST_PITCH } from './pitch-names';
 import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitch-numbers';
 import { addToNote, emptyNote } from './play-note';
 import { playerForService, settingsOfApi } from './player';
+import { runMouthWith } from './run-mouth-with';
 import { isThreadSilent } from './stack-sound';
 import type { MusicService, PlayedSoFar } from './services';
 import { tuningOf } from './thread-state';
@@ -66,6 +67,13 @@ export function makeMusicService(api: PluginApi): MusicService {
     mapPitchesToDrum,
     setDrumVolume(ctx, drum, volume) {
       ctx.memory(musicMemory).drumVolumes[drum] = volume;
+    },
+    *playWithPartials(ctx) {
+      return yield* runMouthWith(ctx, 'partials', []);
+    },
+    addPartial(ctx, weight) {
+      const thread = ctx.memory(musicMemory);
+      if (thread.partials !== null) thread.partials = [...thread.partials, weight];
     },
     isSilent: isThreadSilent,
     readPlayed(ctx, thread) {

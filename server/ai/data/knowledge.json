@@ -219,7 +219,7 @@
     "id": "plugin:timbre",
     "kind": "plugin",
     "title": "Timbre",
-    "text": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument. Its blocks: AM synth, duo synth, envelope, filter, FM synth, oscillator, partial, timbre."
+    "text": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument. Its blocks: AM synth, duo synth, envelope, filter, FM synth, oscillator, partial, timbre, weighted partials."
   },
   {
     "id": "plugin:turtle",
@@ -2127,13 +2127,19 @@
     "id": "block:timbre.partial",
     "kind": "block",
     "title": "partial",
-    "text": "Block: partial (full name timbre.partial). Palette: , in the Timbre plugin. Slots: weight. Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "text": "Block: partial (full name timbre.partial). Palette: , in the Timbre plugin. Slots: weight. Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
   },
   {
     "id": "block:timbre.timbre",
     "kind": "block",
     "title": "timbre",
     "text": "Block: timbre (full name timbre.timbre). Palette: , in the Timbre plugin. Slots: name. It holds other blocks inside it. Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  {
+    "id": "block:timbre.weighted-partials",
+    "kind": "block",
+    "title": "weighted partials",
+    "text": "Block: weighted partials (full name timbre.weighted-partials). Palette: , in the Timbre plugin. It holds other blocks inside it. Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   {
     "id": "block:turtle.arc",

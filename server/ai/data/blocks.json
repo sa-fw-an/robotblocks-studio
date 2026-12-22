@@ -5431,7 +5431,7 @@
       }
     ],
     "mouths": [],
-    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "help": "Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
   },
   {
     "name": "timbre.timbre",
@@ -5453,6 +5453,22 @@
       }
     ],
     "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  {
+    "name": "timbre.weighted-partials",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "weighted partials",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   {
     "name": "turtle.arc",

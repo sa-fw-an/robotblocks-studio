@@ -45,6 +45,8 @@ function makeFakeMusic(happened: string[]): MusicService {
     },
     readPlayed: () => notInThisFake(),
     readPlayedByStack: () => notInThisFake(),
+    playWithPartials: () => notInThisFake(),
+    addPartial: () => notInThisFake(),
     isSilent: () => notInThisFake(),
   };
 }

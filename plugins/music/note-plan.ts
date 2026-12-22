@@ -34,6 +34,7 @@ type NoteSounds = Pick<
   | 'pan'
   | 'vibrato'
   | 'effects'
+  | 'partials'
   | 'glide'
 >;
 
@@ -116,6 +117,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     pan: thread.pan,
     vibrato: vibratoOf(thread, bpm),
     effects: thread.effects,
+    partials: thread.partials ?? [],
     glide: glideOf(thread, bpm, pitches),
   };
   stepCrescendo(thread);

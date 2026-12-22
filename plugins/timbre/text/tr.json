@@ -1,6 +1,9 @@
 {
   "title": "Tını",
   "description": "Bir synth, bir zarf ve filtrelerden kendi enstrümanını tasarla, sonra onu enstrümanı ayarla ile çal.",
+  "templates": {
+    "weighted-partials": "ağırlıklı partialler"
+  },
   "timbre": {
     "label": "tını",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "ağırlık"
     },
-    "help": "Bir tını bloğunun içinde: bir sonraki armoniğin ne kadar yüksek sesli olduğu, 0 ile 1 arasında. İlk partial notanın kendisidir."
+    "help": "Bir tını veya ağırlıklı partialler bloğunun içinde: bir sonraki armoniğin ne kadar yüksek sesli olduğu, 0 ile 1 arasında. İlk partial notanın kendisidir."
+  },
+  "weighted-partials": {
+    "label": "ağırlıklı partialler",
+    "help": "İçindeki notaları, önlerine koyduğun partiallerden yapılmış bir synth ile çalar: her partial bir sonraki armoniğin ne kadar yüksek sesli olduğunu söyler. Kaydedilmiş çalgılar kendi seslerini korur."
   },
   "tool": {
     "title": "Tını",

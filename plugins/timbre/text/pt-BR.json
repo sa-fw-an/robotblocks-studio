@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Crie o seu próprio instrumento a partir de um sintetizador, um envelope e filtros, e depois toque com definir instrumento.",
+  "templates": {
+    "weighted-partials": "parciais com peso"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "peso"
     },
-    "help": "Dentro de um bloco timbre: o volume do próximo harmônico, de 0 a 1. O primeiro parcial é a própria nota."
+    "help": "Dentro de um bloco timbre ou parciais com peso: o volume do próximo harmônico, de 0 a 1. O primeiro parcial é a própria nota."
+  },
+  "weighted-partials": {
+    "label": "parciais com peso",
+    "help": "Toca as notas de dentro com um sintetizador feito dos parciais colocados antes delas: cada parcial diz o volume do próximo harmônico. Instrumentos gravados mantêm o próprio som."
   },
   "tool": {
     "title": "Timbre",

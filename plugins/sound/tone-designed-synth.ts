@@ -34,22 +34,12 @@ function makeSynth(design: SynthDesign): PitchedSynth {
   }
 }
 
-// Partials replace the wave's own harmonics, on every oscillator that sounds the note.
-function setPartials(synth: PitchedSynth, partials: number[]): void {
-  if (partials.length === 0) return;
-  if (synth instanceof DuoSynth) {
-    synth.voice0.oscillator.partials = partials;
-    synth.voice1.oscillator.partials = partials;
-    return;
-  }
-  synth.oscillator.partials = partials;
-}
-
-// The timbre's own effects come first and the note's own vibrato wins.
+// The timbre's own effects come first. The note's own vibrato and partials win.
 function withDesignEffects(design: SynthDesign, request: VoiceRequest): VoiceRequest {
   return {
     ...request,
     vibrato: request.vibrato ?? design.vibrato,
+    partials: request.partials ?? design.partials,
     effects: [...design.effects, ...(request.effects ?? [])],
   };
 }
@@ -61,7 +51,6 @@ export function startDesignedVoice(
   output: InputNode,
 ): ToneVoice {
   const synth = makeSynth(design);
-  setPartials(synth, design.partials);
   const filters = design.filters.map(
     (filter) => new Filter(filter.hz, filter.kind, filter.rolloff),
   );

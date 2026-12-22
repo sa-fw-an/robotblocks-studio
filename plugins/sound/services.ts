@@ -91,6 +91,8 @@ export type NoteBooking = {
   vibrato?: { depth: number; rateHz: number };
   // `depth` and `amount` are 0 to 100. Effects apply in this order.
   effects?: SoundEffect[];
+  // How loud each harmonic is, 0 to 1, the note itself first, in place of a synth's own. A recording keeps its own.
+  partials?: number[];
   // The note starts at `fromHz` and slides to `hz` over `seconds`.
   glide?: { fromHz: number; seconds: number };
   // -100 is all the way left, 0 the middle, 100 all the way right.
