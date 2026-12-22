@@ -15,7 +15,7 @@ type ToolsListProps = {
   registry: Pick<Kernel['registry'], 'tools' | 'toolGroups'>;
   findText: FindText;
   open: (tool: string) => void;
-  // Opens Settings › Plugins at its Tools group, for when no tool is on.
+  // Opens Settings › Blocks and tools at its Tools group, for when no tool is on.
   turnOnTools: () => void;
 };
 

@@ -3,6 +3,7 @@
   "description": "El área de dibujo, su fondo, sus cuadrículas y los colores.",
   "picture": "La imagen del escenario",
   "buttons": {
+    "view": "Vista",
     "grid": "Cuadrícula",
     "clear": "Limpiar el escenario",
     "clearTitle": "¿Limpiar el escenario?",

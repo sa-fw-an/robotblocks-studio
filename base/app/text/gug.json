@@ -193,11 +193,11 @@
       "sections": {
         "general": "Opaichagua",
         "look": "Ta’ãngarupi ha tuichakue",
-        "plugins": "Plugin-kuéra"
+        "online": "Internet",
+        "plugins": "Bloque ha tembipuru’i"
       },
       "reset": "Emoĩ jey ypyguaicha",
       "scope": {
-        "user": "Opaite proyecto",
         "project": "Ko proyecto"
       },
       "range": "{min} guive {max} peve.",
@@ -270,10 +270,10 @@
       "label": "Proyecto",
       "button": "{title}, proyecto menú",
       "close": "Emboty proyecto menú",
-      "save": "Eñongatu",
-      "saveHelp": "Eñongatu archivo ramo ko mba’e’okápe.",
-      "saveCopy": "Eñongatu peteĩ kópia",
-      "saveCopyHelp": "Archivo pyahu umi bloque peteĩchagua reheve.",
+      "save": "Emboguejy peteĩ archivo",
+      "saveHelp": "Ne proyecto oñeñongatu ijeheguiete. Archivo nemba’e reñongatu térã rekuave’ẽ hag̃ua.",
+      "saveCopy": "Emboguejy peteĩ kópia",
+      "saveCopyHelp": "Archivo mokõiha, téra reiporavóva reheve.",
       "open": "Embojuruja…",
       "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
       "newProject": "Pyahu",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Eñongatu peteĩ archivo-pe"
+          "action": "Emboguejy peteĩ archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "Bloque-kuéra",
       "tools": "Tembipuru’i",
       "add": "Embojoapy",
-      "addTitle": "Embojoapy plugin",
+      "moreBlocks": "Hetave bloque",
+      "moreTools": "Hetave tembipuru’i",
       "showPanel": "Ehechauka panel ykegua",
       "hidePanel": "Emokañy panel ykegua",
-      "nothingToAdd": "Opavave plugin oĩma ne aty’ípe"
+      "nothingToAdd": "Opavave ko’ápe oĩva oĩma ne aty’ípe"
     },
     "phone": {
       "bar": "Jehecha",

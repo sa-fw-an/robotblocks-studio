@@ -53,7 +53,7 @@ function isFileAction(action: WindowKeyAction): action is 'save' | 'open' {
   return action === 'save' || action === 'open';
 }
 
-// Ctrl/Cmd+S writes back to the project's own file when it has one, like Settings › Save to a file.
+// Ctrl/Cmd+S writes back to the project's own file when it has one, like Download a file in the project menu.
 function doFileAction(action: 'save' | 'open', files: WindowKeyParts['files']): void {
   if (action === 'save') files.save('save');
   else files.open();

@@ -193,11 +193,11 @@
       "sections": {
         "general": "全般",
         "look": "見た目と大きさ",
-        "plugins": "プラグイン"
+        "online": "オンライン",
+        "plugins": "ブロックとツール"
       },
       "reset": "はじめの設定にもどす",
       "scope": {
-        "user": "すべてのプロジェクト",
         "project": "このプロジェクト"
       },
       "range": "{min} から {max} まで。",
@@ -270,10 +270,10 @@
       "label": "プロジェクト",
       "button": "{title}、プロジェクトメニュー",
       "close": "プロジェクトメニューを閉じる",
-      "save": "保存する",
-      "saveHelp": "このデバイスにファイルとして取っておきます。",
-      "saveCopy": "コピーを保存",
-      "saveCopyHelp": "同じブロックの新しいファイルです。",
+      "save": "ファイルをダウンロード",
+      "saveHelp": "プロジェクトは自動で保存されます。ファイルは取っておいたり、わたしたりできます。",
+      "saveCopy": "コピーをダウンロード",
+      "saveCopyHelp": "好きな名前で、もう1つファイルを作ります。",
       "open": "開く…",
       "openHelp": "自分のプロジェクトかファイルから開きます。",
       "newProject": "新しく作る",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "ファイルに保存"
+          "action": "ファイルをダウンロード"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "ブロック",
       "tools": "ツール",
       "add": "追加",
-      "addTitle": "プラグインを追加",
+      "moreBlocks": "ほかのブロック",
+      "moreTools": "ほかのツール",
       "showPanel": "サイドパネルを見せる",
       "hidePanel": "サイドパネルをかくす",
-      "nothingToAdd": "プラグインはもう全部入っています"
+      "nothingToAdd": "ここにあるものはもう全部入っています"
     },
     "phone": {
       "bar": "表示",

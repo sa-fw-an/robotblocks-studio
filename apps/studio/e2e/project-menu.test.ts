@@ -22,7 +22,14 @@ test('the project title opens the project menu, with the name box focused', asyn
 
   await expect(menu.getByRole('textbox', { name: 'Project name' })).toBeFocused();
   await expect(title(page)).toHaveAttribute('aria-expanded', 'true');
-  for (const item of ['Save', 'Save a copy', 'Open…', 'New', 'Examples…', 'Export…']) {
+  for (const item of [
+    'Download a file',
+    'Download a copy',
+    'Open…',
+    'New',
+    'Examples…',
+    'Export…',
+  ]) {
     await expect(menu.getByRole('button', { name: new RegExp(`^${item}`) }).first()).toBeVisible();
   }
 });

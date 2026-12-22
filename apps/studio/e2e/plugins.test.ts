@@ -36,7 +36,7 @@ async function flipSwitch(screen: Locator, name: string): Promise<void> {
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
-test('Settings › Plugins shows What you make and every switch in place, with no second dialog', async ({
+test('Settings › Blocks and tools shows What you make and every switch in place, with no second dialog', async ({
   page,
 }) => {
   await openApp(page);
@@ -81,7 +81,7 @@ test('the picker picks a preset, once per user', async ({ page }) => {
   await expect(screenAfterReload.getByRole('radio', { name: /Starter/ })).toBeChecked();
 });
 
-test('Every plugin can be turned on/off from Settings › Plugins without a reload of the page (only an app rebuild).', async ({
+test('Every plugin can be turned on/off from Settings › Blocks and tools without a reload of the page (only an app rebuild).', async ({
   page,
 }) => {
   await openApp(page);
@@ -102,12 +102,13 @@ test('Every plugin can be turned on/off from Settings › Plugins without a relo
 test('a plugin switch works with the keyboard alone', async ({ page }) => {
   await openApp(page);
   const screen = await openPluginsPage(page);
-  const drums = screen.getByRole('switch', { name: 'Drums' });
+  const lessons = screen.getByRole('switch', { name: 'Lessons' });
 
-  await drums.focus();
+  // Nothing needs Lessons, so its switch asks no question.
+  await lessons.focus();
   await page.keyboard.press('Space');
 
-  await expect(drums).not.toBeChecked();
+  await expect(lessons).not.toBeChecked();
 });
 
 test('Switching preset keeps the project; blocks from turned-off plugins show as placeholders.', async ({

@@ -3,6 +3,7 @@
   "description": "Ask an AI about your project: a hint when your program goes wrong, a tune made from a few words, or a talk about what you made. Needs the shared server with its AI part set up.",
   "tools": {
     "ask": "Ask",
+    "askButton": "Ask AI",
     "askLine": "Answers about this project"
   },
   "modes": {

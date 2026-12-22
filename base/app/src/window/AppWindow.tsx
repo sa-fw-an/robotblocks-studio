@@ -23,7 +23,7 @@ import type { PieceParts } from './PieceView';
 import { SettingsButton } from './SettingsButton';
 import { PLUGINS_SECTION } from './setting-sections';
 import { useSettingsDoor } from './settings-door';
-import type { SettingsDoor, SettingsPlace } from './settings-door';
+import type { SettingsDoor } from './settings-door';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
@@ -88,9 +88,6 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
-// "Turn on tools" in a tools list with no tools opens Settings here.
-const TOOL_PLUGINS: SettingsPlace = { section: PLUGINS_SECTION, group: 'tools' };
-
 // The Stage tab shows only when a plugin fills the stage space.
 function phoneViews(hasStage: boolean): PhoneView[] {
   return hasStage ? ['blocks', 'stage', 'tools'] : ['blocks', 'tools'];
@@ -146,13 +143,13 @@ function drawToolbar(
       parts={parts}
       helpButton={
         <HelpButton
-          findText={props.findText}
+          parts={parts}
           blockHelp={props.blockHelp}
           showBlocks={() => {
             settings.choosePhoneView('blocks');
           }}
           appVersion={props.appVersion}
-          shortcuts={props.kernel.registry.shortcuts}
+          registry={props.kernel.registry}
         />
       }
       settingsButton={<SettingsButton {...props} door={settings.settingsDoor} />}
@@ -223,8 +220,8 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
       toolParts={{ ...props, store: props.toolStore }}
       phoneStatusBar={middle.isPhone ? middle.statusBar : undefined}
       tellBlocksAdded={middle.phone.closePalettes}
-      turnOnTools={() => {
-        middle.settingsDoor.open(TOOL_PLUGINS);
+      openPluginGroup={(group) => {
+        middle.settingsDoor.open({ section: PLUGINS_SECTION, group });
       }}
     />
   );

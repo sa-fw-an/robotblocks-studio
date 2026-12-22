@@ -47,7 +47,7 @@ export default {
 
 - `needs`: plugins that must be on first, like `['stage']` if you draw.
 - `optionalNeeds`: plugins you use only if they are on.
-- `group`: the heading Settings › Plugins lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. With none it goes under Other.
+- `group`: the heading Settings › Blocks and tools lists the plugin under: `blocks` if it adds palettes, `tools` if it adds tool windows, `files` if it saves or opens files, or `app` for the app itself, like the intro. With none it goes under Other.
 - `version`: starts at 1. It goes up only when your saved data changes shape (see [add-a-block.md](add-a-block.md#released-names)).
 
 ## 3. Add a palette colour

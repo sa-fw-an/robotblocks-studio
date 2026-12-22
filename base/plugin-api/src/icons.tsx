@@ -18,6 +18,8 @@ const ICON_PATHS = {
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   alert: 'M12 3 2 20h20zM12 10v4M12 17h.01',
   fullScreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  // Show all blocks: a lens with a whole block in it, so it can't be taken for full screen's corners.
+  showAll: 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM16 16l5 5M7.5 8h6v5h-6z',
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',
   palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -117,7 +119,7 @@ const ICON_PATHS = {
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
   // The project menu; New uses newFile.
   save: 'M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7',
-  saveCopy: 'M4 3h10l3 3v6M4 3v18h8M7 3v5h6V3M18 15v6M15 18h6',
+  saveCopy: 'M10 4v11M5 10l5 5 5-5M4 20h8M18 14v6M15 17h6',
   open: 'M3 6h6l2 2h8v3M3 6v13h15l3-8H6l-3 8',
   examples:
     'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
@@ -158,6 +160,8 @@ type IconButtonProps = {
   label: string;
   onClick: () => void;
   isDisabled?: boolean;
+  // Draws its words beside the icon too, for the toolbar, which shows them while it has room.
+  hasWords?: boolean;
 };
 
 /** A button that shows only an icon. Its words show as a tip on hover and on keyboard focus. */
@@ -166,6 +170,7 @@ export function IconButton({
   label,
   onClick,
   isDisabled = false,
+  hasWords = false,
 }: IconButtonProps): ReactNode {
   return (
     <button
@@ -177,6 +182,7 @@ export function IconButton({
       onClick={onClick}
     >
       <Icon name={icon} />
+      {hasWords && <span className="rbs-button-words">{label}</span>}
     </button>
   );
 }

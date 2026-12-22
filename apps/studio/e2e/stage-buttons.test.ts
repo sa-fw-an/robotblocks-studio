@@ -1,29 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { openApp } from './app-page';
 
-test('the stage window has Grid and Clear before minimize and maximize', async ({ page }) => {
+test('the stage window has View and Clear before minimize and maximize', async ({ page }) => {
   await openApp(page);
 
   const header = page.locator('#rbs-stage .rbs-card-header');
 
-  await expect(header.getByRole('button', { name: 'Grid' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'View', exact: true })).toBeVisible();
   await expect(header.getByRole('button', { name: 'Clear the stage' })).toBeVisible();
 });
 
-test('the Grid menu lists the plane grids and the staffs, and ticks the chosen one', async ({
+test('the View menu lists the plane grids and the staffs, and ticks the chosen one', async ({
   page,
 }) => {
   await openApp(page);
 
-  await page.getByRole('button', { name: 'Grid' }).click();
-  await page.getByRole('option', { name: 'polar', exact: true }).click();
-  await page.getByRole('button', { name: 'Grid' }).click();
+  await page.getByRole('button', { name: 'View', exact: true }).click();
+  await page.getByRole('menuitemradio', { name: 'polar', exact: true }).click();
+  await page.getByRole('button', { name: 'View', exact: true }).click();
 
-  await expect(page.getByRole('option', { name: 'polar', exact: true })).toHaveAttribute(
-    'aria-selected',
+  await expect(page.getByRole('menuitemradio', { name: 'polar', exact: true })).toHaveAttribute(
+    'aria-checked',
     'true',
   );
-  await expect(page.getByRole('option', { name: 'grand staff' })).toBeVisible();
+  await expect(page.getByRole('menuitemradio', { name: 'grand staff' })).toBeVisible();
 });
 
 test('Clear asks first, and Cancel keeps the stage', async ({ page }) => {
@@ -38,23 +38,33 @@ test('Clear asks first, and Cancel keeps the stage', async ({ page }) => {
 
 test('Clear hides a grid chosen in the menu', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Grid' }).click();
-  await page.getByRole('option', { name: 'Cartesian', exact: true }).click();
+  await page.getByRole('button', { name: 'View', exact: true }).click();
+  await page.getByRole('menuitemradio', { name: 'Cartesian', exact: true }).click();
 
   await page.getByRole('button', { name: 'Clear the stage' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Clear' }).click();
-  await page.getByRole('button', { name: 'Grid' }).click();
+  await page.getByRole('button', { name: 'View', exact: true }).click();
 
-  await expect(page.getByRole('option', { name: 'none' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('menuitemradio', { name: 'none' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
 });
 
-test('the Wrap button shows on in a new project, and Undo takes a press back', async ({ page }) => {
+test('Wrap in the View menu is ticked in a new project, and Undo takes a press back', async ({
+  page,
+}) => {
   await openApp(page);
-  const wrap = page.getByRole('button', { name: 'Turtles wrap at the stage edges' });
+  const view = page.getByRole('button', { name: 'View', exact: true });
+  const wrap = page.getByRole('menuitemcheckbox', { name: 'Turtles wrap at the stage edges' });
 
-  await expect(wrap).toHaveAttribute('aria-pressed', 'true');
+  await view.click();
+  await expect(wrap).toHaveAttribute('aria-checked', 'true');
   await wrap.click();
-  await expect(wrap).toHaveAttribute('aria-pressed', 'false');
+  await view.click();
+  await expect(wrap).toHaveAttribute('aria-checked', 'false');
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(wrap).toHaveAttribute('aria-pressed', 'true');
+  await view.click();
+  await expect(wrap).toHaveAttribute('aria-checked', 'true');
 });

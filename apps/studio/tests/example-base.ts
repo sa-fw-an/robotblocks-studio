@@ -138,6 +138,7 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
         api.services.provide('stage.sprites', fakeSprites(stage));
         const grids: StageGridsService = { showRowGrid: ignore, offerGrids: ignore };
         api.services.provide('stage.grids', grids);
+        api.services.provide('stage.viewMenu', { offerSwitch: ignore });
         api.services.provide('stage.pointer', OFF_STAGE_POINTER);
       },
     }),

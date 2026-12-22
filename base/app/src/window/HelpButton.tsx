@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { ShortcutDefinition } from '@rbs/plugin-api';
+import type { Registry } from '@rbs/kernel';
 import type { FindText } from '../find-text';
 import type { MenuItem } from '../menu';
 import { AboutDialog } from './AboutDialog';
 import { MenuButton } from './MenuButton';
+import { listPieceItems } from './piece-menu-items';
+import { listPieces } from './piece-order';
+import { PieceView } from './PieceView';
+import type { PieceParts } from './PieceView';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
 
@@ -38,19 +42,20 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
 }
 
 type HelpButtonProps = {
-  findText: FindText;
+  parts: PieceParts;
   // The editor's list of every block with its help, which Block help shows. It closes Block help with `showBlocks`.
   blockHelp: (showBlocks: () => void) => ReactNode;
   // On a phone, an example taken out of Block help needs the Blocks tab to land in.
   showBlocks: () => void;
   // Shown in About.
   appVersion: string;
-  // The plugins' shortcuts, for Keyboard shortcuts.
-  shortcuts: ReadonlyMap<string, ShortcutDefinition>;
+  // The plugins' `help.menu` pieces, and their shortcuts for Keyboard shortcuts.
+  registry: Pick<Registry, 'pieces' | 'shortcuts'>;
 };
 
 function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
-  const { findText, close } = props;
+  const { close } = props;
+  const { findText } = props.parts;
   if (props.dialog === 'blockHelp') {
     return (
       <WindowDialog
@@ -66,7 +71,9 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
     );
   }
   if (props.dialog === 'shortcuts') {
-    return <ShortcutsDialog findText={findText} shortcuts={props.shortcuts} close={close} />;
+    return (
+      <ShortcutsDialog findText={findText} shortcuts={props.registry.shortcuts} close={close} />
+    );
   }
   if (props.dialog === 'about') {
     return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
@@ -74,17 +81,19 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
   return null;
 }
 
-/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About. */
+/** The toolbar's Help button and the Help menu it opens: the plugins' items, like a tour, then Block help, Keyboard shortcuts and About. */
 export function HelpButton(props: HelpButtonProps): ReactNode {
-  const { findText } = props;
+  const { parts, registry } = props;
+  const { findText } = parts;
   const [dialog, setDialog] = useState<HelpDialog>();
+  const pieces = listPieces(registry, 'help.menu');
   // The menu gives Help the focus before an item opens its dialog, so the dialog gives it back to Help as it closes.
   return (
     <>
       <MenuButton
         icon="help"
         label={findText('window.help.open')}
-        items={listItems(findText, setDialog)}
+        items={[...listPieceItems(pieces, parts), ...listItems(findText, setDialog)]}
       />
       <OpenDialog
         {...props}
@@ -93,6 +102,9 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
           setDialog(undefined);
         }}
       />
+      {pieces.map((placed) => (
+        <PieceView key={placed.fullName} placed={placed} parts={parts} isInMenu />
+      ))}
     </>
   );
 }

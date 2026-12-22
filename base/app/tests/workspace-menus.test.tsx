@@ -268,6 +268,14 @@ test('the workspace corner buttons draw the window icons, hidden from screen rea
   }
 });
 
+test("Show all blocks has an icon of its own, not full screen's corners", async () => {
+  await mountEditor(project);
+
+  const icon = screen.getByRole('button', { name: 'Show all blocks' }).querySelector('svg');
+
+  expect(icon?.classList.contains('rbs-icon-showAll')).toBe(true);
+});
+
 test('the workspace menu leaves out Show all blocks, Undo and Redo, whose buttons always show', async () => {
   const mounted = await mountEditor(project);
   mounted.source.apply({

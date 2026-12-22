@@ -1,15 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
+import { openTour } from './help-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { showTool } from './tool-page';
-import {
-  controlsOffScreen,
-  openPalettes,
-  openTour,
-  setSafeAreaInsets,
-  showView,
-} from './phone-page';
+import { controlsOffScreen, openPalettes, setSafeAreaInsets, showView } from './phone-page';
 import type { SafeAreaInsets } from './phone-page';
 
 // An iPhone's notch and home bar, upright and held sideways, in CSS pixels.

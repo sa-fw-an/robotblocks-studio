@@ -12,7 +12,7 @@
     "workspace": "Nke a bụ Oghere ọrụ. Jikọta ngọngọ ọnụ ebe a ka ị mee mmemme gị.",
     "play": "Pịa Gwuo egwu ka mmemme gị rụọ ọrụ, na Kwụsị ka ịkwụsị ya.",
     "stage": "Ogbo na-egosi ihe mmemme gị na-ese na ihe ọ na-ebugharị.",
-    "settings": "Ntọala jidere asụsụ gị, ọdịdị na nha windo ahụ, na ngwa mgbakwunye. Ị nwere ike ime njem a ọzọ site na bọtịnụ dị n'akụkụ ya."
+    "settings": "Ntọala jidere asụsụ gị, ọdịdị na nha windo ahụ, na ngwa mgbakwunye. Ị nwere ike ime njem a ọzọ site na Enyemaka."
   },
   "slidesTitle": "Njem nnabata",
   "slideCount": "{number}/{count}",
@@ -39,10 +39,10 @@
     "more": "Ndị ọzọ",
     "settings": "Ntọala",
     "projectMenu": {
-      "save": "Chekwa",
-      "saveHelp": "Debe ya dị ka faịlụ na ngwaọrụ a.",
-      "saveCopy": "Chekwaa otu oyiri",
-      "saveCopyHelp": "Faịlụ ọhụrụ nwere otu ngọngọ ahụ.",
+      "save": "Budata faịlụ",
+      "saveHelp": "Ọrụ gị na-echekwa onwe ya. Faịlụ bụ nke gị idebe ma ọ bụ ikesa.",
+      "saveCopy": "Budata otu oyiri",
+      "saveCopyHelp": "Faịlụ nke abụọ, n'aha ị họọrọ.",
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
@@ -76,6 +76,7 @@
     "flow": "Igba",
     "action": "Edinam",
     "graphics": "Eserese",
+    "takeTour": "Gaa njem nleta",
     "blockHelp": "Enyemaka ngọngọ",
     "shortcuts": "Ụzọ mkpirisi ahụigodo",
     "about": "Banyere",
@@ -92,8 +93,7 @@
     "zoomOut": "Mee ka ọ dị anya",
     "zoomIn": "Mee ka ọ dị nso",
     "stage": "Ogbo",
-    "grid": "Grid",
-    "wrap": "Mbe na-agafe n'akụkụ ọzọ na nsọtụ ogbo",
+    "view": "Nlele",
     "clear": "Hichapụ ogbo",
     "minimizeStage": "Mee ka ogbo dị obere",
     "maximizeStage": "Mee ka ogbo buo ibu",
@@ -120,7 +120,7 @@
     "askStatus": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
     "general": "Izugbe",
     "look": "Ọdịdị na nha",
-    "plugins": "Ngwa mgbakwunye",
+    "plugins": "Ngọngọ na ngwaọrụ",
     "theme": "Isiokwu",
     "light": "Ìhè",
     "dark": "Ọchịchịrị",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Onye na-emepụta taa?",
-      "text": "Mgbe mbụ ị bịara, ị na-ahọrọ onye na-emepụta taa: Mmalite, Egwu, Nka ma ọ bụ Studio. Ngọngọ na ngwaọrụ ya na-apụta mbụ. Gbanwee ya mgbe ọ bụla na Ntọala › Ngwa mgbakwunye › Ihe ị na-eme."
+      "text": "Mgbe mbụ ị bịara, ị na-ahọrọ onye na-emepụta taa: Mmalite, Egwu, Nka ma ọ bụ Studio. Ngọngọ na ngwaọrụ ya na-apụta mbụ. Gbanwee ya mgbe ọ bụla na Ntọala › Ngọngọ na ngwaọrụ › Ihe ị na-eme."
     },
     "home": {
       "title": "Ụlọ",
@@ -150,11 +150,11 @@
     },
     "toolbar": {
       "title": "Ogwe ngwaọrụ",
-      "text": "Aha ọrụ ahụ, Wepu na Mee ọzọ dị na mmalite Ogwe ngwaọrụ, bọtịnụ ndị na-agba ọrụ dị n'etiti, bọtịnụ dị ka Enyemaka, njem ahụ na Ntọala dị na njedebe. Mgbe windo dị warara, bọtịnụ ndị na-adabaghị na-abanye na Ndị ọzọ."
+      "text": "Aha ọrụ ahụ, Wepu na Mee ọzọ dị na mmalite Ogwe ngwaọrụ, bọtịnụ ndị na-agba ọrụ dị n'etiti, bọtịnụ dị ka Enyemaka na Ntọala dị na njedebe. Mgbe windo dị warara, bọtịnụ ndị na-adabaghị na-abanye na Ndị ọzọ."
     },
     "projectMenu": {
       "title": "Menu ọrụ",
-      "text": "Pịa aha ọrụ ahụ ka ịgbanwe aha ya, ma ọ bụ ka Chekwa ya dị ka faịlụ, Chekwaa otu oyiri, Mepee… ọzọ, bido Ọhụrụ, họrọ site na Ihe atụ…, laghachi na otu n'ime Ebe nchekwa… ya, ma ọ bụ Bupụ… ya. Ọrụ gị na-echekwakwa onwe ha na ihe nchọgharị a."
+      "text": "Pịa aha ọrụ ahụ ka ịgbanwe aha ya, ma ọ bụ ka Budata faịlụ, Budata otu oyiri, Mepee… ọzọ, bido Ọhụrụ, họrọ site na Ihe atụ…, laghachi na otu n'ime Ebe nchekwa… ya, ma ọ bụ Bupụ… ya. Ọrụ gị na-echekwakwa onwe ha na ihe nchọgharị a."
     },
     "palettes": {
       "title": "Paletị",
@@ -186,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Grid, Kechie na Hichapụ",
-      "text": "Bọtịnụ nke ogbo n'onwe ya: Grid na-ese ahịrị grid n'azụ eserese ahụ, Kechie na-eweghachi mbe nke si n'otu nsọtụ pụọ n'akụkụ nke ọzọ, Hichapụ na-ehichapụ eserese ahụ."
+      "text": "Menu Nlele dị n'elu ogbo nwere Grid na Kechie, Hichapụ dịkwa n'akụkụ ya: Grid na-ese ahịrị grid n'azụ eserese ahụ, Kechie na-eweghachi mbe nke si n'otu nsọtụ pụọ n'akụkụ nke ọzọ, Hichapụ na-ehichapụ eserese ahụ."
     },
     "tools": {
       "title": "Ngwaọrụ",
@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Jụọ",
-      "text": "Jụọ na-emeghe n'akụkụ ngọngọ gị. Onye enyemaka na-aza ajụjụ ma nwee ike ime ma ọ bụ dozie ọrụ, Onye na-emepụta egwu na-eme egwu, Ntụgharị uche na-ekwu maka ihe i mere. Jụọ chọrọ sava: tinye adreesị ya na Ntọala › Izugbe."
+      "text": "Jụọ na-emeghe n'akụkụ ngọngọ gị. Onye enyemaka na-aza ajụjụ ma nwee ike ime ma ọ bụ dozie ọrụ, Onye na-emepụta egwu na-eme egwu, Ntụgharị uche na-ekwu maka ihe i mere. Jụọ chọrọ sava: tinye adreesị ya na Ntọala › Ịntanetị."
     },
     "planetLessons": {
       "title": "Planet na Ihe ọmụmụ",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ntọala",
-      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngwa mgbakwunye. Tinye, dị na ala ogwe ahụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
+      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngọngọ na ngwaọrụ. Tinye, dị na ala ogwe ahụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
     },
     "help": {
       "title": "Enyemaka",

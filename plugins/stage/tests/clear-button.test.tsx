@@ -1,71 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import type { StageGridsService, StagePen, StageRowGrid } from '../services';
-import { ClearButton, GridButton } from '../stage-buttons';
+import { ClearButton } from '../clear-button';
+import type { StagePen } from '../services';
 import { startStageWorld } from './stage-world';
 
 afterEach(cleanup);
 
 const PEN: StagePen = { color: { hue: 0, shade: 50, grey: 100 }, translucency: 0, size: 5 };
 const LINE = { kind: 'line', points: [{ x: 0, y: 0 }], pen: PEN } as const;
-const STAFF: StageRowGrid = { rows: [{ y: 0, color: PEN.color, width: 3 }], marks: [] };
-
-async function showGridButton() {
-  const world = await startStageWorld();
-  world.api.services.get<StageGridsService>('stage.grids').offerGrids({
-    heading: () => 'Staffs',
-    choices: [{ name: 'music.treble', words: () => 'treble', grid: () => STAFF }],
-  });
-  render(<GridButton api={world.api} />);
-  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.grid' }));
-  return world;
-}
-
-function optionWords(): string[] {
-  return screen.getAllByRole('option').map((option) => option.textContent);
-}
-
-test("the Grid menu lists the stage's own grids, then the grids other plugins offer", async () => {
-  await showGridButton();
-
-  expect(optionWords()).toEqual([
-    'stage.show-grid.options.none',
-    'stage.show-grid.options.cartesian',
-    'stage.show-grid.options.polar',
-    'stage.show-grid.options.cartesian-polar',
-    'treble',
-  ]);
-});
-
-test('choosing a grid in the menu shows it at once, while the program is stopped', async () => {
-  const world = await showGridButton();
-
-  fireEvent.click(screen.getByRole('option', { name: 'stage.show-grid.options.polar' }));
-
-  expect(world.stage.picture.grid).toBe('polar');
-  expect(world.bookings).toEqual([]);
-});
-
-test('an offered grid chosen in the menu shows, and the menu ticks it', async () => {
-  const world = await showGridButton();
-
-  fireEvent.click(screen.getByRole('option', { name: 'treble' }));
-  await Promise.resolve();
-  fireEvent.click(screen.getByRole('button', { name: 'stage.buttons.grid' }));
-
-  expect(world.stage.picture.grid).toBe(STAFF);
-  expect(screen.getByRole('option', { name: 'treble' }).getAttribute('aria-selected')).toBe('true');
-});
-
-test('a grid chosen in the menu stays when Play starts again', async () => {
-  const world = await showGridButton();
-  fireEvent.click(screen.getByRole('option', { name: 'stage.show-grid.options.cartesian' }));
-
-  await world.playAgain();
-
-  expect(world.stage.picture.grid).toBe('cartesian');
-});
 
 // The question is asked while the program is stopped, unless a test says it runs.
 async function showClearButton(isRunning = false) {

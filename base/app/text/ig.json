@@ -193,11 +193,11 @@
       "sections": {
         "general": "Izugbe",
         "look": "Ọdịdị na nha",
-        "plugins": "Ngwa mgbakwunye"
+        "online": "Ịntanetị",
+        "plugins": "Ngọngọ na ngwaọrụ"
       },
       "reset": "Laghachi na ndabara",
       "scope": {
-        "user": "Ọrụ niile",
         "project": "Ọrụ a"
       },
       "range": "Site na {min} ruo {max}.",
@@ -270,10 +270,10 @@
       "label": "Ọrụ",
       "button": "{title}, menu ọrụ",
       "close": "Mechie menu ọrụ",
-      "save": "Chekwa",
-      "saveHelp": "Debe ya dị ka faịlụ na ngwaọrụ a.",
-      "saveCopy": "Chekwaa otu oyiri",
-      "saveCopyHelp": "Faịlụ ọhụrụ nwere otu ngọngọ ahụ.",
+      "save": "Budata faịlụ",
+      "saveHelp": "Ọrụ gị na-echekwa onwe ya. Faịlụ bụ nke gị idebe ma ọ bụ ikesa.",
+      "saveCopy": "Budata otu oyiri",
+      "saveCopyHelp": "Faịlụ nke abụọ, n'aha ị họọrọ.",
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Chekwaa na faịlụ"
+          "action": "Budata faịlụ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "Ngọngọ",
       "tools": "Ngwaọrụ",
       "add": "Tinye",
-      "addTitle": "Tinye ngwa mgbakwunye",
+      "moreBlocks": "Ngọngọ ndị ọzọ",
+      "moreTools": "Ngwaọrụ ndị ọzọ",
       "showPanel": "Gosi ogwe akụkụ",
       "hidePanel": "Zoo ogwe akụkụ",
-      "nothingToAdd": "Ngwa mgbakwunye niile adịlarị na setị gị"
+      "nothingToAdd": "Ihe niile dị ebe a adịlarị na setị gị"
     },
     "phone": {
       "bar": "Echiche",

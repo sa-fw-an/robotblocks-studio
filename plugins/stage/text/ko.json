@@ -3,6 +3,7 @@
   "description": "그림을 그리는 곳과 그 배경, 격자, 색이에요.",
   "picture": "무대 그림",
   "buttons": {
+    "view": "보기",
     "grid": "격자",
     "clear": "무대 지우기",
     "clearTitle": "무대를 지울까요?",

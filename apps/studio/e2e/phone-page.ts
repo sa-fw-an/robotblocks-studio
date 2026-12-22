@@ -25,21 +25,6 @@ export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Tools'): 
   await bottomBar(page).getByRole('tab', { name }).tap();
 }
 
-/** Opens the welcome tour from the toolbar: its own button, or on a narrow phone its item in More. */
-export async function openTour(page: Page): Promise<void> {
-  const toolbar = page.getByRole('banner', { name: 'Toolbar' });
-  const button = toolbar.getByRole('button', { name: 'Take a tour' });
-  if ((await button.count()) > 0) {
-    await button.click();
-    return;
-  }
-  await toolbar.getByRole('button', { name: 'More', exact: true }).click();
-  await page
-    .getByRole('menu', { name: 'More' })
-    .getByRole('menuitem', { name: 'Take a tour' })
-    .click();
-}
-
 /** Taps the middle of an element, as a finger would. */
 export async function tap(page: Page, target: Locator): Promise<void> {
   const at = await middleOf(target);

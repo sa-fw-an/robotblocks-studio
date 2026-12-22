@@ -12,7 +12,7 @@
     "workspace": "Das ist der Arbeitsplatz. Steck hier Blöcke zusammen, um dein Programm zu machen.",
     "play": "Drück Spielen, um dein Programm laufen zu lassen, und Anhalten, um es zu beenden.",
     "stage": "Die Bühne zeigt, was dein Programm zeichnet und bewegt.",
-    "settings": "In den Einstellungen findest du deine Sprache, das Aussehen und die Größe des Fensters und die Plugins. Mit dem Knopf daneben kannst du diese Tour noch einmal machen."
+    "settings": "In den Einstellungen findest du deine Sprache, das Aussehen und die Größe des Fensters und die Plugins. Unter Hilfe kannst du diese Tour noch einmal machen."
   },
   "slidesTitle": "Willkommens-Tour",
   "slideCount": "{number}/{count}",
@@ -39,10 +39,10 @@
     "more": "Mehr",
     "settings": "Einstellungen",
     "projectMenu": {
-      "save": "Speichern",
-      "saveHelp": "Als Datei auf diesem Gerät behalten.",
-      "saveCopy": "Kopie speichern",
-      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "save": "Datei herunterladen",
+      "saveHelp": "Dein Projekt speichert sich von selbst. Eine Datei kannst du behalten oder teilen.",
+      "saveCopy": "Kopie herunterladen",
+      "saveCopyHelp": "Eine zweite Datei unter einem Namen, den du wählst.",
       "open": "Öffnen…",
       "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
       "newProject": "Neu",
@@ -76,6 +76,7 @@
     "flow": "Ablauf",
     "action": "Aktion",
     "graphics": "Grafik",
+    "takeTour": "Mach eine Tour",
     "blockHelp": "Blockhilfe",
     "shortcuts": "Tastaturkürzel",
     "about": "Über",
@@ -92,8 +93,7 @@
     "zoomOut": "Verkleinern",
     "zoomIn": "Vergrößern",
     "stage": "Bühne",
-    "grid": "Raster",
-    "wrap": "Schildkröten kommen am gegenüberliegenden Bühnenrand wieder herein",
+    "view": "Ansicht",
     "clear": "Bühne leeren",
     "minimizeStage": "Die Bühne minimieren",
     "maximizeStage": "Die Bühne maximieren",
@@ -120,7 +120,7 @@
     "askStatus": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
     "general": "Allgemein",
     "look": "Aussehen und Größe",
-    "plugins": "Plugins",
+    "plugins": "Blöcke und Werkzeuge",
     "theme": "Design",
     "light": "Hell",
     "dark": "Dunkel",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Wer macht heute etwas?",
-      "text": "Beim ersten Besuch wählst du, wer heute etwas macht: Einsteiger, Musik, Kunst oder Studio. Die passenden Blöcke und Werkzeuge kommen zuerst. Du kannst das jederzeit ändern unter Einstellungen › Plugins › Was du machst."
+      "text": "Beim ersten Besuch wählst du, wer heute etwas macht: Einsteiger, Musik, Kunst oder Studio. Die passenden Blöcke und Werkzeuge kommen zuerst. Du kannst das jederzeit ändern unter Einstellungen › Blöcke und Werkzeuge › Was du machst."
     },
     "home": {
       "title": "Startseite",
@@ -150,11 +150,11 @@
     },
     "toolbar": {
       "title": "Die Symbolleiste",
-      "text": "Der Name des Projekts, Rückgängig und Wiederholen sind am Anfang der Symbolleiste. Die Knöpfe zum Ausführen sind in der Mitte. Am Ende sind Knöpfe wie Hilfe, die Tour und Einstellungen. Wenn das Fenster schmal ist, wandern die Knöpfe, die nicht passen, in Mehr."
+      "text": "Der Name des Projekts, Rückgängig und Wiederholen sind am Anfang der Symbolleiste. Die Knöpfe zum Ausführen sind in der Mitte. Am Ende sind Knöpfe wie Hilfe und Einstellungen. Wenn das Fenster schmal ist, wandern die Knöpfe, die nicht passen, in Mehr."
     },
     "projectMenu": {
       "title": "Das Projektmenü",
-      "text": "Drück auf den Namen des Projekts, um es umzubenennen. Dort kannst du es auch mit Speichern als Datei sichern, Kopie speichern, mit Öffnen… ein anderes holen, ein Neu anfangen, aus Beispiele… wählen, mit Speicherpunkte… zu einem früheren Stand zurückgehen oder es mit Exportieren… ausgeben. Deine Projekte speichern sich auch von selbst in diesem Browser."
+      "text": "Drück auf den Namen des Projekts, um es umzubenennen. Dort kannst du auch eine Datei herunterladen, eine Kopie herunterladen, mit Öffnen… ein anderes holen, ein Neu anfangen, aus Beispiele… wählen, mit Speicherpunkte… zu einem früheren Stand zurückgehen oder es mit Exportieren… ausgeben. Deine Projekte speichern sich von selbst in diesem Browser."
     },
     "palettes": {
       "title": "Paletten",
@@ -186,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Raster, Ränder verbinden und Leeren",
-      "text": "Die eigenen Knöpfe der Bühne: Raster zeichnet Linien hinter die Zeichnung, Ränder verbinden holt eine Schildkröte, die an einem Rand hinausläuft, auf der anderen Seite wieder herein, und Leeren löscht die Zeichnung."
+      "text": "Das Menü Ansicht oben an der Bühne enthält Raster und Ränder verbinden, Leeren steht daneben: Raster zeichnet Linien hinter die Zeichnung, Ränder verbinden holt eine Schildkröte, die an einem Rand hinausläuft, auf der anderen Seite wieder herein, und Leeren löscht die Zeichnung."
     },
     "tools": {
       "title": "Werkzeuge",
@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Fragen",
-      "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server: Trag seine Adresse unter Einstellungen › Allgemein ein."
+      "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server: Trag seine Adresse unter Einstellungen › Online ein."
     },
     "planetLessons": {
       "title": "Planet und Lektionen",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Einstellungen",
-      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Plugins. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
+      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Blöcke und Werkzeuge. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
     },
     "help": {
       "title": "Hilfe",

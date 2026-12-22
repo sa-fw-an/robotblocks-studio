@@ -7,22 +7,23 @@ import type { Shown } from '../planet-state';
 import type { Dialog } from './planet-dialogs';
 import type { Planet } from './use-planet';
 
-// The menu's gap below its button, and from the window's edge when it can't sit under it.
+// The menu's gap below the project's title, and its smallest gap from the window's edge.
 const GAP_PX = 6;
 const EDGE_PX = 12;
 
 type Item = { words: string; icon: IconName; act: () => void };
 
-// Under the globe button, its end edge lined up with the button's. Moved into More, it has no box: the corner then.
-function useSpot(menu: RefObject<HTMLDivElement | null>): CSSProperties {
-  const [spot, setSpot] = useState<CSSProperties>({ top: EDGE_PX, insetInlineEnd: EDGE_PX });
+// Under the project's title, whose menu opened it, its start edge lined up with the title's.
+function useSpot(): CSSProperties {
+  const [spot, setSpot] = useState<CSSProperties>({ top: EDGE_PX, insetInlineStart: EDGE_PX });
   useLayoutEffect(() => {
-    const button = menu.current?.closest('[data-rbs-target]')?.getBoundingClientRect();
-    if (button === undefined || button.width === 0) return;
+    const title = document.querySelector('[data-rbs-target="base.title"]');
+    if (title === null) return;
+    const box = title.getBoundingClientRect();
     const isRightToLeft = getComputedStyle(document.documentElement).direction === 'rtl';
-    const end = isRightToLeft ? button.left : window.innerWidth - button.right;
-    setSpot({ top: button.bottom + GAP_PX, insetInlineEnd: Math.max(EDGE_PX, end) });
-  }, [menu]);
+    const start = isRightToLeft ? window.innerWidth - box.right : box.left;
+    setSpot({ top: box.bottom + GAP_PX, insetInlineStart: Math.max(EDGE_PX, start) });
+  }, []);
   return spot;
 }
 
@@ -42,12 +43,10 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>, close: () => void): voi
   [...items].at((now + step) % items.length)?.focus();
 }
 
-// A press outside the menu closes it. A press on the globe button is left to the button, which closes it too.
 function useCloseOnPressOutside(menu: RefObject<HTMLDivElement | null>, close: () => void) {
   useEffect(() => {
     const press = (event: PointerEvent) => {
-      const item = menu.current?.closest('[data-rbs-target]');
-      if (event.target instanceof Node && item?.contains(event.target)) return;
+      if (event.target instanceof Node && menu.current?.contains(event.target)) return;
       close();
     };
     document.addEventListener('pointerdown', press);
@@ -144,8 +143,8 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
   ));
 }
 
-/** The globe's menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects and How it works. */
-export function GlobeMenu({
+/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects and How it works. */
+export function PlanetMenu({
   planet,
   ask,
 }: {
@@ -154,7 +153,7 @@ export function GlobeMenu({
 }): ReactNode {
   const menu = useRef<HTMLDivElement>(null);
   const headId = useId();
-  const spot = useSpot(menu);
+  const spot = useSpot();
   const close = () => {
     planet.state.show('nothing');
   };

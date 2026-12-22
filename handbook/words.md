@@ -41,7 +41,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **`ctx`** | The object a block's `run` gets. | context |
 | **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
-| **plugin group** | A heading Settings › Plugins lists plugins under: Blocks, Tools, Files, The app, or Other. A plugin names its own in `plugin.ts`. | category |
+| **plugin group** | A heading Settings › Blocks and tools lists plugins under: Blocks, Tools, Files, The app, or Other. A plugin names its own in `plugin.ts`. | category |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
 | **block menu item** | An item a plugin adds to the menu of one kind of block. Choosing it makes one edit step. | context action |
 | **colour name** | A name like `turtle.graphics` that a theme turns into a real colour. | |
@@ -50,7 +50,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 
 | Word | Means | Don't say |
 |---|---|---|
-| **rail** | The thin column at the window's edge: a button for each palette, grouped by plugin, then Tools and Add. A button opens its part in the side panel. | sidebar, nav |
+| **rail** | The thin column at the window's edge: a button for each palette, grouped by plugin, then Tools and Add. A palette and Tools open their part in the side panel. | sidebar, nav |
+| **Add menu** | The menu the rail's Add opens: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
 | **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
 | **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
@@ -58,8 +59,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **Home** | The screen of tiles shown first, before a tool or the blocks fill the window. Plugins add tiles in the `home` space. | dashboard, landing |
 | **address** | What the browser's address bar holds after `#`, for each screen: `#home`, `#examples` and `#project/<id>`, so Back, Forward, reload and bookmarks work. A plugin's full page may have its own, like `#planet`. Settings, dialogs and tool windows have none. See [change-the-ui.md](change-the-ui.md#addresses). | route, URL |
 | **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a fade into the next screen. | splash, onboarding |
-| **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Plugins › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |
-| **project menu** | The menu that opens from the project's title in the toolbar: its name, then Save, Save a copy (only where the browser has file pickers), Open, New, Examples, the plugins' items like Save points, and Export. It is the one home of these; Settings holds only settings. | file menu |
+| **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Blocks and tools › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |
+| **project menu** | The menu that opens from the project's title in the toolbar: its name, then Download a file, Download a copy (only where the browser has file pickers), Open, New, Examples, the plugins' items like Save points, and Export. It is the one home of these; Settings holds only settings. | file menu |
 | **tool group** | A heading the tools list sorts tools under, like Make or Listen. A plugin lists them in `toolGroups`. | category, section |
 | **dropdown** | A button that shows the current choice and opens a list to pick another. Every one in the app is the plugin API's `Dropdown`. | select, combobox |
 | **tool recipe** | The one layout every tool window follows: an action bar with one main action, the work, and a status line. See [change-the-ui.md](change-the-ui.md#the-tool-recipe). | template, layout kit |

@@ -28,21 +28,30 @@ async function watchWith(check: FeatureCheck): Promise<PieceButtonState[]> {
   return shown;
 }
 
-test('the globe is hidden while no server address is set', async () => {
+test('Planet… is hidden while no server address is set', async () => {
   expect((await watchWith({ isOn: false, reason: 'noAddress' })).at(-1)).toEqual({
     kind: 'hidden',
   });
 });
 
-test('the globe is greyed, saying why, while the server does not answer', async () => {
+test('Planet… is greyed, saying why, while the server does not answer', async () => {
   expect((await watchWith({ isOn: false, reason: 'noAnswer' })).at(-1)).toEqual({
     kind: 'greyed',
     why: 'off because noAnswer',
   });
 });
 
-test('the globe is ready when the server has Planet', async () => {
+test('Planet… is ready when the server has Planet', async () => {
   expect((await watchWith({ isOn: true, address: ADDRESS })).at(-1)).toEqual({ kind: 'ready' });
+});
+
+test('Planet… in the project menu opens the Planet menu', async () => {
+  const kernel = await startPlanet({ isOn: true, address: ADDRESS });
+  const api = kernel.apiFor('planet');
+
+  contents.projectMenuItems?.[0]?.act(api);
+
+  expect(findPlanet(api).readShown()).toBe('menu');
 });
 
 test('the tool opens the Planet page and closes its own window', async () => {

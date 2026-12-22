@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page, Route } from '@playwright/test';
 import { openApp } from './app-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 import { setServerAddress, turnOnPlugins } from './settings-page';
 
 /** The server address the tests set. Nothing listens there: every call is answered by `fakePlanet`. */
@@ -86,9 +87,9 @@ export async function openWithPlanet(page: Page): Promise<void> {
   await setServerAddress(page, FAKE_SERVER);
 }
 
-/** Opens the Planet menu from the globe. */
+/** Opens the Planet menu from Planet… in the project menu. */
 export async function openPlanetMenu(page: Page): Promise<Locator> {
-  await page.getByRole('button', { name: 'Planet', exact: true }).click();
+  await chooseFromProjectMenu(page, 'Planet…');
   return page.getByRole('menu', { name: 'Planet' });
 }
 
