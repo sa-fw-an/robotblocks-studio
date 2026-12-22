@@ -148,8 +148,9 @@ function hold(state: SoundState, note: Untimed<Omit<NoteBooking, 'length'>>): vo
 }
 
 function heldOn(state: SoundState, channel: string, now: number): Voice[] {
-  const sounding = soundingDuring(state.voices, now, now);
-  return sounding.filter((voice) => voice.channel === channel && voice.end > now);
+  return state.voices.filter(
+    (voice) => voice.channel === channel && voice.start <= now && voice.end > now,
+  );
 }
 
 function release(state: SoundState, channel: string): void {
