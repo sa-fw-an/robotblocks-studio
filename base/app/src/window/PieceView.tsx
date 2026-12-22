@@ -83,7 +83,7 @@ type SharedSpaceProps = {
   parts: PieceParts;
   // The toolbar's pieces that moved into More, by full name.
   moved?: readonly string[];
-  // The toolbar's button states, by full name.
+  // The button states of the space's pieces, by full name.
   buttons?: PieceButtons;
 };
 

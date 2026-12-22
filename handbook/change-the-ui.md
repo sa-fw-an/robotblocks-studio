@@ -192,7 +192,8 @@ holds when it goes. With no intro piece, or after `fail()`, the base shows a sti
 A plugin can put buttons in the stage window's header, before minimize and maximize, in the `stage.buttons` space.
 They show in the window, in full screen and on a phone. Lower `order` comes first.
 
-- A piece with `act` and `icon` gets an icon button from the base, named by `label`.
+- A piece with `act` and `icon` gets an icon button from the base, named by `label`. Its `watchButton` can grey or hide
+  the button; see Record in `plugins/export-video/main.ts`.
 - A piece with `view` draws itself, like a button that opens a menu or asks first. Use the parts from
   `@rbs/plugin-api`: `IconButton`, `Dropdown` with `icon`, and `DialogBox`.
 

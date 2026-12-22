@@ -33,7 +33,7 @@ export type IntroProps = {
 /** What an intro piece plays. */
 export type IntroDefinition = { view: ComponentType<IntroProps> };
 
-/** How a toolbar piece's button shows now: ready to press, greyed with words that say why, or hidden. */
+/** How a toolbar or stage piece's button shows now: ready to press, greyed with words that say why, or hidden. */
 export type PieceButtonState =
   { kind: 'ready' } | { kind: 'greyed'; why: string } | { kind: 'hidden' };
 
@@ -53,7 +53,7 @@ export type PieceDefinition = {
   // What pressing the piece's button or menu item does, which the base draws from `label` and `icon`. A toolbar button
   // moves into More when it doesn't fit. A piece without `act` draws itself and always stays; a menu space needs one.
   act?: (api: PluginApi) => void;
-  // Only for a toolbar piece with `act`: the base calls it once and draws the button as each `show` says, ready
+  // Only for a toolbar or stage piece with `act`: the base calls it once and draws the button as each `show` says, ready
   // until the first. It gives back a function that stops watching. Only a ready button can move into More.
   watchButton?: (api: PluginApi, show: (state: PieceButtonState) => void) => () => void;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view.
