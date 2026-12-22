@@ -16,7 +16,7 @@ export function* countNotesIn(ctx: BlockCtx, action: string): MayPause<NoteTally
   const kept = { ...thread };
   const collected: PlannedNote[] = [];
   // The blocks inside change copies, so a key, volume or note being built outside stays as it was.
-  Object.assign(thread, structuredClone(kept), { tied: collected });
+  Object.assign(thread, structuredClone(kept), { tied: collected, isCounting: true });
   yield* ctx.runStack(top);
   const tally = {
     notes: collected.length,

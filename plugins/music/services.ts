@@ -38,18 +38,26 @@ export type MusicService = {
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
 
-/** Hears the run times a note starts and ends, sounding or not: the ctx of the block that played it. */
-export type NoteTimesHearer = (ctx: BlockCtx, start: number, end: number) => void;
+/** When a move a block makes now happens: at once, across the note whose blocks are running, or between two notes that a tie or tuplet has yet to play. */
+export type MoveTiming = 'at-once' | 'in-note' | 'between-notes';
+
+/** Hears when the notes a thread builds play, sounding or not, so a move made inside one can take its time. */
+export type NoteTimesHearer = {
+  /** A note's blocks have run. Every move kept since the note before belongs to it, by this number. */
+  noteBuilt(ctx: BlockCtx, note: number): void;
+  /** The run times that note starts and ends. Inside a tie or tuplet they come once its mouth ends. */
+  noteTimed(ctx: BlockCtx, note: number, start: number, end: number): void;
+};
 
 // Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
   /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
-  /** Whether this thread is running the blocks inside a note now, outside a tie or tuplet, so its times come once the note is planned. */
-  isBuilding(ctx: BlockCtx): boolean;
-  /** Calls `hear` once each note a thread built is planned, outside a tie or tuplet, with its start and end. Gives back a function that stops it. */
-  listenToTimes(hear: NoteTimesHearer): () => void;
+  /** When a move this thread's block makes now happens, as the notes around the block decide. */
+  moveTiming(ctx: BlockCtx): MoveTiming;
+  /** Tells this hearer about each note a thread builds: first that it is built, then its times. Gives back a function that stops it. */
+  listenToTimes(hearer: NoteTimesHearer): () => void;
 };
 
 /** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo. */

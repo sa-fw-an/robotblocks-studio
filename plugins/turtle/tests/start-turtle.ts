@@ -104,7 +104,7 @@ function makeFakeNotes(hearers: Set<NoteHearer>): MusicNotesService {
         hearers.delete(hear);
       };
     },
-    isBuilding: () => false,
+    moveTiming: () => 'at-once',
     listenToTimes: () => () => undefined,
   };
 }

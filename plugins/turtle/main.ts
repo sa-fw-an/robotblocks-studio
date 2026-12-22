@@ -39,7 +39,7 @@ import penBlueBlock from './blocks/pen-blue';
 import type { MusicNotesService } from '../music/services';
 import colors from './colors';
 import memory from './memory';
-import { drawNoteSteps } from './note-steps';
+import { noteTimesHearer } from './note-steps';
 import { showPlaying } from './playing-turtle';
 import { wrapAtEdgesSetting } from './settings';
 import { hideTurtles, showStartingTurtle } from './sprites';
@@ -120,7 +120,7 @@ export default definePlugin({
     stopHearingNotes = notes?.listen((ctx, start) => {
       showPlaying(api, ctx, start);
     });
-    stopHearingNoteTimes = notes?.listenToTimes(drawNoteSteps);
+    stopHearingNoteTimes = notes?.listenToTimes(noteTimesHearer);
     stopHearingClicks = showStackOnClick(api);
     stopDragging = letTurtlesBeDragged(api);
     followStartPlaces(api);

@@ -56,6 +56,9 @@ export type Neighbour = { move: 'scalar' | 'semitone'; steps: number; value: Fra
 /** Inside `neighbour`, the note sounds as three parts: its pitches for `seconds`, these pitches for `seconds`, then its pitches again. */
 export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
 
+/** The run times the moves made inside one note take, and that note's number in its thread. */
+export type NoteMoves = { note: number; start: number; end: number };
+
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
   block: BlockId;
@@ -87,6 +90,8 @@ export type PlannedNote = {
   noteValue: Fraction;
   helperStarts: HelperStart[];
   notation: NoteNotation;
+  // One for each note block it came from: a note a tie joined has several, and a later part of an arpeggio none.
+  moves: NoteMoves[];
 };
 
 /** What sheet music writes on a note: a staccato or slur, a crescendo or decrescendo hairpin, and an accent. */
@@ -190,6 +195,10 @@ export type MusicThreadMemory = {
   instrumentVolumes: Record<string, number>;
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
+  // How many notes this thread has built, which numbers each one for `music.notes`.
+  notesBuilt: number;
+  // While `note-count` or `note-values-sum` runs an action only to count its notes.
+  isCounting: boolean;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
@@ -278,6 +287,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     mappingDrum: null,
     instrumentVolumes: {},
     pan: 0,
+    notesBuilt: 0,
+    isCounting: false,
     tied: null,
     beatHooks: [],
     swing: null,
