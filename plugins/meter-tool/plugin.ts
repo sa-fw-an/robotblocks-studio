@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'meter-tool.title',
   description: 'meter-tool.description',
-  icon: 'metronome',
+  icon: 'dividedCircle',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

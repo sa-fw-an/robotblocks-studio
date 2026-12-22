@@ -32,7 +32,7 @@ export default definePlugin({
       description: 'pitch-drum-matrix.toolDescription',
       group: 'tools.make',
       color: 'drums.drum',
-      icon: 'grid',
+      icon: 'crossings',
       view: MatrixView,
       minWidth: 320,
       minHeight: 260,

@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'timbre.title',
   description: 'timbre.description',
-  icon: 'wave',
+  icon: 'faders',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

@@ -50,7 +50,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 
 | Word | Means | Don't say |
 |---|---|---|
-| **rail** | The thin column at the window's edge: a button for each palette, grouped by plugin, then Tools and Add. A button opens its part in the side panel. | sidebar, nav |
+| **rail** | The thin column at the window's edge: a button for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A button opens its part in the side panel. | sidebar, nav |
 | **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
 | **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
