@@ -462,6 +462,10 @@
           "keys": "Shift+Space",
           "action": "Escenario pantalla taqpach phuqhantaña, jan ukax ventanapar kutt'ayaña"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Herramientan ventanapana: herramienta waqachaña jan ukax sayachaña"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Uñjaña alayar jan ukax aynachar apanaqaña"

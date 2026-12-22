@@ -433,6 +433,10 @@
           "keys": "Mayús+Espacio",
           "action": "Qhawana pampa llapan pantallata hunt’an, utaq ventananman kutin"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Herramientaq ventananpi: herramientata waqachiy utaq sayachiy"
+        },
         "pageUpDown": {
           "keys": "RePág, AvPág",
           "action": "Qhawayta hanaqman utaq uraman kuyuchiy"

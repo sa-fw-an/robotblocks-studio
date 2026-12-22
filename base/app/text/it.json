@@ -433,6 +433,10 @@
           "keys": "Shift+Spazio",
           "action": "Il palco riempie lo schermo, o torna nella sua finestra"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Nella finestra di uno strumento: suona o ferma lo strumento"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Sposta la vista in su o in giù"

@@ -433,6 +433,10 @@
           "keys": "Shift+Space",
           "action": "무대를 화면 가득 채우거나 원래 창으로 되돌려요"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "도구 창에서: 도구를 재생하거나 멈춰요"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "화면을 위나 아래로 옮기기"

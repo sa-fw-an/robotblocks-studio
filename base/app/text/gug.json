@@ -433,6 +433,10 @@
           "keys": "Shift+Espacio",
           "action": "Ñehechaukaha omyenyhẽ pantalla, térã ojevy iventánape"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Tembiporu ovetãme: embopu térã ejoko tembiporu"
+        },
         "pageUpDown": {
           "keys": "RePág, AvPág",
           "action": "Emongu’e pe jehecha yvate térã yvy gotyo"

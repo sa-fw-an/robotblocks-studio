@@ -433,6 +433,10 @@
           "keys": "Shift+Space",
           "action": "Mee ka ogbo jupụta ihuenyo, ma ọ bụ laghachi na windo ya"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Na windo ngwaọrụ: gwuo ngwaọrụ ma ọ bụ kwụsị ya"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Bugharịa echiche elu ma ọ bụ ala"
