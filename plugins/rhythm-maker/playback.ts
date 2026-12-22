@@ -30,11 +30,6 @@ export function secondsOf(value: Fraction, bpm: number): number {
   return fractionToNumber(value) * secondsPerWholeNote(bpm);
 }
 
-/** How many whole notes fit in this many seconds of the preview at this tempo. */
-export function wholeNotesIn(seconds: number, bpm: number): number {
-  return seconds / secondsPerWholeNote(bpm);
-}
-
 /** Plays the ruler's sound once now, for this long: a drum's hit, or an instrument's middle C. */
 export function playRulerSound(sound: SoundService, ruler: Ruler, seconds: number): void {
   const played = { channel: CHANNEL, instrument: ruler.sound, length: seconds, volume: VOLUME };

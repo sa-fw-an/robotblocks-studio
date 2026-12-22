@@ -121,3 +121,27 @@ for (const phone of PHONES) {
     expect(await sidewaysOverflow(page)).toBe(0);
   });
 }
+
+test('a rhythm tapped with Space against the click goes into the ruler, and a drag then moves the end of its last piece', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Rhythm maker');
+  await tool.getByRole('button', { name: 'Tap', exact: true }).click();
+  await tool.getByRole('button', { name: 'Start tapping' }).click();
+  await expect(tool.getByRole('button', { name: 'Tap here' })).toBeVisible();
+
+  await page.keyboard.press(' ');
+  await page.keyboard.press('Enter');
+
+  const lastPiece = tool.getByRole('button', { name: /^snare, piece/ }).last();
+  const before = await lastPiece.innerText();
+  await tool.getByRole('button', { name: 'Resize' }).click();
+  const box = await lastPiece.boundingBox();
+  if (box === null) throw new Error('The piece is not on the page');
+  await page.mouse.move(box.x + box.width - 4, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width + 80, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+
+  await expect(lastPiece).not.toHaveText(before);
+});

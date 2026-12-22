@@ -4,9 +4,8 @@ import { arcPath, pieceTurns, pointAt, ringOf } from '../circle-geometry';
 import type { PieceTurns, Ring } from '../circle-geometry';
 import { soundName } from '../rulers';
 import type { Ruler } from '../rulers';
-import { pieceState } from './ruler-row';
+import { pieceState, stepsOfKey } from './ruler-row';
 import type { Words } from './ruler-row';
-import type { Tapping } from './use-tapping';
 
 const SIZE = 320;
 // A piece's length is written on it only when there is room: more than 0.25 radians, on a ring over 20 px.
@@ -19,10 +18,10 @@ const START_MARK_SIZE = 4;
 type RulerCircleProps = {
   rulers: Ruler[];
   lit: ReadonlyMap<number, number>;
-  tapping: Tapping | undefined;
   words: Words;
   onPlay: (index: number, ruler: Ruler) => void;
-  onPiece: (index: number, ruler: Ruler, piece: number) => void;
+  onPiece: (index: number, piece: number) => void;
+  onMoveEnd: (index: number, piece: number, steps: number) => void;
 };
 
 type ArcProps = {
@@ -58,21 +57,20 @@ function PieceArc({ props, ruler, index, ring, piece, turns }: ArcProps): ReactN
     ring.outer - ring.inner > THINNEST_LABELLED_RING;
   const place = pointAt(ring, (ring.inner + ring.outer) / 2, (turns.from + turns.to) / 2);
   const press = () => {
-    props.onPiece(index, ruler, piece);
+    props.onPiece(index, piece);
   };
   return (
     <g
       role="button"
       tabIndex={0}
       className={arcClass(ruler, index, piece)}
-      data-state={pieceState(
-        { index, litPiece: props.lit.get(index), tapping: props.tapping },
-        piece,
-      )}
+      data-state={pieceState(props.lit.get(index), piece)}
       aria-label={props.words(cell.isRest ? 'restCell' : 'cell', label)}
       onClick={press}
       onKeyDown={(event) => {
         pressOnKey(event, press);
+        const steps = stepsOfKey(event);
+        if (steps !== 0) props.onMoveEnd(index, piece, steps);
       }}
     >
       <path d={arcPath(ring, turns)} />
