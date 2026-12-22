@@ -1,12 +1,15 @@
 import { listTemplateBlocks } from '@rbs/kernel';
 import type { Kernel, Registry } from '@rbs/kernel';
 import { pluginOfName } from '@rbs/plugin-api';
-import type { PaletteDefinition, TemplateDefinition } from '@rbs/plugin-api';
+import type { PaletteDefinition, TemplateBlock, TemplateDefinition } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 import { shortNameOf } from './full-name';
 
-/** One row of a palette: a block, or a template that drops in a small ready-made stack, by full name. */
-export type PaletteEntry = { kind: 'block' | 'template'; fullName: string };
+/** One row of a palette: a block, or a template that drops in a small ready-made stack, by full name.
+ * A project template is made from the open project, and goes by its top block's full name. */
+export type PaletteEntry =
+  | { kind: 'block' | 'template'; fullName: string }
+  | { kind: 'projectTemplate'; fullName: string; block: TemplateBlock };
 
 /** A palette as the palette bar shows it: its words, colour name, icon name and its entries, in order. */
 export type PaletteLook = {

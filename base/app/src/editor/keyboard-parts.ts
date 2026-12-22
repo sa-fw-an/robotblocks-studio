@@ -12,7 +12,7 @@ import { makeMoveStep } from './move-step';
 import { pullOutBeside } from './pull-out';
 import type { MovingBlocks } from './moving-blocks';
 import { findSpots } from './spots';
-import { templateToMoving } from './template-blocks';
+import { stackToMoving, templateToMoving } from './template-blocks';
 import { toWorld } from './workspace-view';
 
 // "New stack here" sits this far to the right of the stack it is beside.
@@ -31,6 +31,8 @@ function toMovingBlocks(
   }
   if (moving.kind === 'template')
     return templateToMoving(editor.registry, project, moving.fullName);
+  if (moving.kind === 'projectTemplate')
+    return stackToMoving(editor.registry, project, moving.block);
   const definition = editor.registry.blocks.get(moving.fullName);
   if (definition === undefined) return undefined;
   const loose = makeNewBlock(moving.fullName, definition, project);

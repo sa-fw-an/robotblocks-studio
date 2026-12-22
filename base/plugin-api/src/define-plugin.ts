@@ -13,7 +13,7 @@ import type { RunHooks } from './run-hooks';
 import type { SettingDefinition } from './settings';
 import type { ShortcutDefinition } from './shortcuts';
 import type { SlotTypeDefinition } from './slots';
-import type { TemplateDefinition } from './templates';
+import type { TemplateBlock, TemplateDefinition } from './templates';
 import type { ToolDefinition, ToolGroupDefinition } from './tools';
 
 /** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening. */
@@ -33,6 +33,8 @@ export type PluginContents = {
   palettes?: PaletteDefinition[];
   // Each sits right after its top block on the palette, or in place of the block it is `insteadOf`.
   templates?: TemplateDefinition[];
+  /** Ready-made stacks from the open project, like "do jump" for the action jump. Called after each edit, so keep it quick. They come last on the palette their top block is on. */
+  projectTemplates?: (project: Project) => TemplateBlock[];
   // From colors.ts. The theme decides the real colours; these are only for names it doesn't list.
   colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];
