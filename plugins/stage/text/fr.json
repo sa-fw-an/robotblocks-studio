@@ -3,6 +3,7 @@
   "description": "La zone de dessin, son fond, ses grilles et les couleurs.",
   "picture": "L'image de la scène",
   "buttons": {
+    "view": "Affichage",
     "grid": "Grille",
     "clear": "Effacer la scène",
     "clearTitle": "Effacer la scène ?",

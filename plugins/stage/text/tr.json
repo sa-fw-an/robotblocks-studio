@@ -3,6 +3,7 @@
   "description": "Çizim alanı, arka planı, ızgaraları ve renkler.",
   "picture": "Sahne resmi",
   "buttons": {
+    "view": "Görünüm",
     "grid": "Izgara",
     "clear": "Sahneyi temizle",
     "clearTitle": "Sahne temizlensin mi?",

@@ -3,6 +3,7 @@
   "description": "Eporandu peteĩ IA-pe ne proyecto rehe: peteĩ pista ne programa ndoikói jave, peteĩ purahéi ojejapóva ñe’ẽ mbovymígui, térã ñemongeta umi rejapova’ekuére. Oikotevẽ servidor ñemoherakuãva iIA pehẽ oñembosako’ivaéra.",
   "tools": {
     "ask": "Porandu",
+    "askButton": "Porandu IA-pe",
     "askLine": "Ñembohovái ko proyecto rehegua"
   },
   "modes": {

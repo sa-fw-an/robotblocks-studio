@@ -3,6 +3,7 @@
   "description": "繪圖區域、它的背景和格線，以及顏色。",
   "picture": "舞台的畫面",
   "buttons": {
+    "view": "檢視",
     "grid": "格線",
     "clear": "清空舞台",
     "clearTitle": "要清空舞台嗎？",

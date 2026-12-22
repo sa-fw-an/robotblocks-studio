@@ -72,6 +72,7 @@ export function RunControls(props: RunControlsProps): ReactNode {
       id="run-controls"
       data-rbs-target="run.controls"
       className="rbs-run"
+      data-state={status}
       role="group"
       aria-label={findText('window.runControls')}
       tabIndex={-1}

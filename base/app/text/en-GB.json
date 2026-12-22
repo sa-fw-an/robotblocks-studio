@@ -130,10 +130,11 @@
       "blocks": "Blocks",
       "tools": "Tools",
       "add": "Add",
-      "addTitle": "Add plugins",
+      "moreBlocks": "More blocks",
+      "moreTools": "More tools",
       "showPanel": "Show the side panel",
       "hidePanel": "Hide the side panel",
-      "nothingToAdd": "Every plugin is already in your set"
+      "nothingToAdd": "Everything here is already in your set"
     },
     "phone": {
       "bar": "Views",
@@ -222,11 +223,11 @@
       "sections": {
         "general": "General",
         "look": "Look and size",
-        "plugins": "Plugins"
+        "online": "Online",
+        "plugins": "Blocks and tools"
       },
       "reset": "Reset to defaults",
       "scope": {
-        "user": "All projects",
         "project": "This project"
       },
       "range": "From {min} to {max}.",
@@ -299,10 +300,10 @@
       "label": "Project",
       "button": "{title}, project menu",
       "close": "Close the project menu",
-      "save": "Save",
-      "saveHelp": "Keep it as a file on this device.",
-      "saveCopy": "Save a copy",
-      "saveCopyHelp": "A new file with the same blocks.",
+      "save": "Download a file",
+      "saveHelp": "Your project saves by itself. A file is yours to keep or share.",
+      "saveCopy": "Download a copy",
+      "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
@@ -356,7 +357,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Save to a file"
+          "action": "Download a file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

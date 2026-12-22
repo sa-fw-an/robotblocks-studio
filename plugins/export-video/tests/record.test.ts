@@ -18,13 +18,14 @@ async function recordUntilStarted(api: Parameters<typeof toggleRecording>[0]) {
   });
 }
 
-test('the plugin adds a Record button at the end of the toolbar', async () => {
+test("the plugin adds a Record button to the stage window's header, and a light to the status bar", async () => {
   const { kernel } = await startRecording();
 
   expect(kernel.registry.pieces.get('export-video.record')).toMatchObject({
-    space: 'toolbar.end',
+    space: 'stage.buttons',
     label: 'export-video.record.label',
   });
+  expect(kernel.registry.pieces.get('export-video.recording')?.space).toBe('status.bar');
 });
 
 test('Record films the window with its sound, and pressing it again saves a WebM file', async () => {

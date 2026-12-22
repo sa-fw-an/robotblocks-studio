@@ -44,8 +44,12 @@ async function openStudio(page: Page): Promise<void> {
   await pickPreset(page, 'Studio');
 }
 
-function toolbar(page: Page) {
-  return page.getByRole('banner', { name: 'Toolbar' });
+function stage(page: Page) {
+  return page.getByRole('region', { name: 'Stage' });
+}
+
+function statusBar(page: Page) {
+  return page.getByRole('contentinfo', { name: 'Status' });
 }
 
 test('Record films the window until Stop recording, then saves a WebM file and stops sharing', async ({
@@ -54,25 +58,25 @@ test('Record films the window until Stop recording, then saves a WebM file and s
   await page.addInitScript(fakeWindowSharing, false);
   await openStudio(page);
 
-  await toolbar(page).getByRole('button', { name: 'Record a live video' }).click();
-  await expect(toolbar(page).getByText('Recording', { exact: true })).toBeVisible();
-  await expect(toolbar(page).getByText('0:01')).toBeVisible();
+  await stage(page).getByRole('button', { name: 'Record a live video' }).click();
+  await expect(statusBar(page).getByText('Recording', { exact: true })).toBeVisible();
+  await expect(stage(page).getByText('0:01')).toBeVisible();
   const download = page.waitForEvent('download');
-  await toolbar(page).getByRole('button', { name: 'Stop recording' }).click();
+  await stage(page).getByRole('button', { name: 'Stop recording' }).click();
   const file = await readFile(await (await download).path());
 
   expect((await download).suggestedFilename()).toBe('Recording.webm');
   expect(file.subarray(0, WEBM_START.length).equals(WEBM_START)).toBe(true);
   await expect.poll(() => readTrackStates(page)).toEqual([['ended']]);
-  await expect(toolbar(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
+  await expect(stage(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
 });
 
 test('saying no to sharing the window says recording did not start', async ({ page }) => {
   await page.addInitScript(fakeWindowSharing, true);
   await openStudio(page);
 
-  await toolbar(page).getByRole('button', { name: 'Record a live video' }).click();
+  await stage(page).getByRole('button', { name: 'Record a live video' }).click();
 
   await expect(notification(page, "Recording didn't start.")).toBeVisible();
-  await expect(toolbar(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
+  await expect(stage(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
 });

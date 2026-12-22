@@ -2,6 +2,8 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { Registry } from '@rbs/kernel';
 import type { FindText } from '../../find-text';
+import { inPluginGroups } from '../../plugins-screen/plugin-groups';
+import type { GroupName } from '../../plugins-screen/plugin-groups';
 import type { AppWindowProps } from '../app-window-props';
 import { EmptyState } from '../EmptyState';
 import { inWordOrder } from '../word-order';
@@ -11,6 +13,8 @@ type PluginSwitches = AppWindowProps['pluginSwitches'];
 type PluginSwitch = PluginSwitches['list'][number];
 
 type PluginSwitchListProps = {
+  // More blocks lists the plugins that add blocks; More tools lists all the others.
+  shows: 'blocks' | 'tools';
   switches: PluginSwitches;
   registry: Pick<Registry, 'palettes'>;
   findText: FindText;
@@ -54,28 +58,52 @@ function SwitchRow({ entry, colorName, switches, findText }: SwitchRowProps): Re
   );
 }
 
-/** The side panel's Add view: each plugin the preset leaves out, A to Z, with what it adds and a switch.
-    Switching one rebuilds the app with it on or off. */
-export function PluginSwitchList({
-  switches,
-  registry,
-  findText,
-}: PluginSwitchListProps): ReactNode {
+type SwitchGroupProps = PluginSwitchListProps & {
+  group: GroupName;
+  entries: PluginSwitch[];
+  hasHeading: boolean;
+};
+
+function SwitchGroup(props: SwitchGroupProps): ReactNode {
+  const { findText, registry } = props;
+  const title = findText(`plugins.groups.${props.group}`);
+  return (
+    <section aria-label={title}>
+      {props.hasHeading && <h3 className="rbs-tool-heading rbs-add-heading">{title}</h3>}
+      <ul className="rbs-add-list">
+        {inWordOrder(props.entries, (entry) => findText(entry.info.title)).map((entry) => (
+          <SwitchRow
+            key={entry.info.name}
+            entry={entry}
+            colorName={colorOfPlugin(registry, entry.info.name)}
+            switches={props.switches}
+            findText={findText}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The side panel's More blocks and More tools: each plugin the preset leaves out, under its group's heading, A to Z,
+    with what it adds and a switch. Switching one rebuilds the app with it on or off. */
+export function PluginSwitchList(props: PluginSwitchListProps): ReactNode {
+  const { shows, switches, findText } = props;
   const extras = switches.list.filter((entry) => !entry.isInPreset);
-  if (extras.length === 0) {
+  const groups = inPluginGroups(extras, (entry) => entry.info).filter(
+    ({ group }) => (group === 'blocks') === (shows === 'blocks'),
+  );
+  if (groups.length === 0) {
     return <EmptyState icon="puzzle" words={findText('window.rail.nothingToAdd')} />;
   }
-  return (
-    <ul className="rbs-add-list">
-      {inWordOrder(extras, (entry) => findText(entry.info.title)).map((entry) => (
-        <SwitchRow
-          key={entry.info.name}
-          entry={entry}
-          colorName={colorOfPlugin(registry, entry.info.name)}
-          switches={switches}
-          findText={findText}
-        />
-      ))}
-    </ul>
-  );
+  // One heading alone would only repeat the panel's own title.
+  return groups.map(({ group, entries }) => (
+    <SwitchGroup
+      key={group}
+      {...props}
+      group={group}
+      entries={entries}
+      hasHeading={groups.length > 1}
+    />
+  ));
 }

@@ -16,7 +16,7 @@ function startingWith(name: string): RegExp {
   return new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
 }
 
-// "Save" also starts "Save a copy" and "Save points…", which come after it, so the first match is the one.
+// One item's words can start another's, so the first match in the menu's order is the one.
 function menuItem(page: Page, name: string): Locator {
   return projectMenu(page)
     .getByRole('button', { name: startingWith(name) })

@@ -12,7 +12,7 @@
     "workspace": "Akax irnaqañ chiqawa. Akan bloquenak mayachtam programam lurañataki.",
     "play": "Waqachiy ch'iqt'am programam lurayañataki, ukat Sayachiy tukuyañataki.",
     "stage": "Escenariox programamax kuns dibuji ukat kuns kuyuchi uk uñacht'ayi.",
-    "settings": "Wakicht'awinakax arumampi, ventanan uñnaqap jach'apampi, ukat pluginanak imi. Aka pusawix wasitat jak'apankir botón tuqiw lurasma."
+    "settings": "Wakicht'awinakax arumampi, ventanan uñnaqap jach'apampi, ukat pluginanak imi. Aka pusawix wasitat Yanapa tuqiw lurasma."
   },
   "slidesTitle": "Katuqañ pusawi",
   "slideCount": "{number}/{count}",
@@ -39,10 +39,10 @@
     "more": "Juk'ampi",
     "settings": "Wakicht'awinaka",
     "projectMenu": {
-      "save": "waqaychay",
-      "saveHelp": "Aka aparaton mä archiwjam imaña.",
-      "saveCopy": "Mä copia waqaychaña",
-      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "save": "Mä archiwu apaqaña",
+      "saveHelp": "Proyectomax pachpakiw waqaychasi. Archiwux imañamataki jan ukax churañamatakiwa.",
+      "saveCopy": "Mä copia apaqaña",
+      "saveCopyHelp": "Payïr archiwu, kuna sutinïñapsa jumaw ajllta.",
       "open": "Jist'araña…",
       "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
       "newProject": "Machaqa",
@@ -76,6 +76,7 @@
     "flow": "Sarawi",
     "action": "Lurawi",
     "graphics": "Dibujonaka",
+    "takeTour": "Uñakipaña qalltaña",
     "blockHelp": "Bloque yanapa",
     "shortcuts": "Teclado jank'ak lurañanaka",
     "about": "Tuqita",
@@ -92,8 +93,7 @@
     "zoomOut": "Jayachaña",
     "zoomIn": "Jak'achaña",
     "stage": "Escenario",
-    "grid": "Rejilla",
-    "wrap": "Turtunakax escenario thiyanakan muyuntapxi",
+    "view": "Uñtawi",
     "clear": "Escenario q'umachaña",
     "minimizeStage": "Escenario jisk'aptayaña",
     "maximizeStage": "Escenario jach'aptayaña",
@@ -120,7 +120,7 @@
     "askStatus": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
     "general": "Taqinitaki",
     "look": "Uñnaqa, jach'a jisk'a",
-    "plugins": "Pluginanaka",
+    "plugins": "Bloquenaka, herramientanaka",
     "theme": "Tema",
     "light": "Qhana",
     "dark": "Ch'amaka",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Khitis jichhürux luraski?",
-      "text": "Nayrïr kuti jutasax, khitis jichhürux luraski uk ajllïta: Qalltiri, Música, Arte jan ukax Estudio. Ukan bloquenakapa, herramientanakapa nayraqat uñstapxi. Kuna pachas mayjt'ayasma Wakicht'awinaka › Pluginanaka › Kuns luraskta ukan."
+      "text": "Nayrïr kuti jutasax, khitis jichhürux luraski uk ajllïta: Qalltiri, Música, Arte jan ukax Estudio. Ukan bloquenakapa, herramientanakapa nayraqat uñstapxi. Kuna pachas mayjt'ayasma Wakicht'awinaka › Bloquenaka, herramientanaka › Kuns luraskta ukan."
     },
     "home": {
       "title": "Uta",
@@ -150,11 +150,11 @@
     },
     "toolbar": {
       "title": "Herramienta barra",
-      "text": "Proyecton sutipa, Paskay, Wasitat luraña ukanakax Herramienta barran qalltapankiwa, lurayañ botonanakax taypinkiwa, ukat Yanapa, pusawi, Wakicht'awinaka botonanakax tukuyapankiwa. Ventanax jisk'a ukhax, jan mantki uka botonanakax Juk'ampi ukar sarapxi."
+      "text": "Proyecton sutipa, Paskay, Wasitat luraña ukanakax Herramienta barran qalltapankiwa, lurayañ botonanakax taypinkiwa, ukat Yanapa, Wakicht'awinaka botonanakax tukuyapankiwa. Ventanax jisk'a ukhax, jan mantki uka botonanakax Juk'ampi ukar sarapxi."
     },
     "projectMenu": {
       "title": "Proyecto menú",
-      "text": "Proyecton sutip ch'iqt'am mayj sutimp sutichañataki, jan ukax mä archiwjam waqaychañataki, Mä copia waqaychaña, yaqha Jist'araña…, mä Machaqa qallta, Ejemplonaka… ukat ajllim, Waqaychañ chiqanaka… ukar kutt'am jan ukax Hurquña… ajllim. Proyectonakamax aka navegadoran pachpakiw waqaychasipxi."
+      "text": "Proyecton sutip ch'iqt'am mayj sutimp sutichañataki, jan ukax Mä archiwu apaqaña, Mä copia apaqaña, yaqha Jist'araña…, mä Machaqa qallta, Ejemplonaka… ukat ajllim, Waqaychañ chiqanaka… ukar kutt'am jan ukax Hurquña… ajllim. Proyectonakamax aka navegadoran pachpakiw waqaychasipxi."
     },
     "palettes": {
       "title": "Paletanaka",
@@ -186,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Rejilla, Muyuntaña, Q'umachaña",
-      "text": "Escenarion pachpa botonanakapa: Rejilla ukax dibujo qhipan rejilla siqinak dibuji, Muyuntaña ukax mä thiyat mistki uka tortugar maysa thiyat kutt'ayi, ukat Q'umachaña ukax dibujo pichi."
+      "text": "Escenarion p'iqipankir Uñtawi menun Rejilla ukat Muyuntaña utji, Q'umachaña ukax jak'ankiwa: Rejilla ukax dibujo qhipan rejilla siqinak dibuji, Muyuntaña ukax mä thiyat mistki uka tortugar maysa thiyat kutt'ayi, ukat Q'umachaña ukax dibujo pichi."
     },
     "tools": {
       "title": "Herramientanaka",
@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Jiskt'aña",
-      "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki: direccionap Wakicht'awinaka › Taqinitaki ukan yapxatam."
+      "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki: direccionap Wakicht'awinaka › Internet ukan yapxatam."
     },
     "planetLessons": {
       "title": "Planeta, Yatichäwinaka",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Wakicht'awinaka",
-      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Pluginanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
+      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Bloquenaka, herramientanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
     },
     "help": {
       "title": "Yanapa",

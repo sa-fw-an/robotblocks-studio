@@ -3,6 +3,7 @@
   "description": "Proyectomat mä AI jiskt'am: programamax jan walt'ki ukhax mä amuyt'ayawi, juk'a arunakat lurat mä q'uchu, jan ukax luratamat mä aruskipäwi. Chikt'at servidor muni, AI chiqap wakichatampi.",
   "tools": {
     "ask": "Jiskt'aña",
+    "askButton": "IA jiskt'aña",
     "askLine": "Aka proyectot jaysawinaka"
   },
   "modes": {

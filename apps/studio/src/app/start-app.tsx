@@ -25,7 +25,7 @@ import {
 } from '@rbs/app/storage';
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
-import { choosePlugins, listReplaceKeepers } from '@rbs/kernel';
+import { choosePlugins, keepPluginsOff, listReplaceKeepers } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import type { PlainValue, ReplaceKeeper } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
@@ -239,7 +239,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const storedValues = await readUserSettings(database);
   const choice = readPresetChoice(storedValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
-  const first = { preset, changes: choice.changes };
+  const infos = catalog.map((entry) => entry.info);
+  const first = { preset, changes: keepPluginsOff(infos, preset, choice.changes) };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);

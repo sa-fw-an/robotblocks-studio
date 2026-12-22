@@ -17,6 +17,8 @@ type FamilyRailProps = {
   choosePalette: (palette: string) => void;
   toggleView: (view: SidePanelView) => void;
   showPanel: () => void;
+  // The Add button, with the menu it opens.
+  addButton: ReactNode;
 };
 
 type PaletteButtonProps = { palette: PaletteLook; isCurrent: boolean; choose: () => void };
@@ -74,7 +76,7 @@ function PaletteGroups(props: FamilyRailProps): ReactNode {
 }
 
 /** The rail at the window's start edge: a button per palette, in its colour, then Tools and Add at the foot.
-    Each opens the side panel; while the panel is hidden, a button at the top shows it again. */
+    A palette and Tools open the side panel, and Add opens a menu; while the panel is hidden, a button at the top shows it again. */
 export function FamilyRail(props: FamilyRailProps): ReactNode {
   const { findText, isOpen, view } = props;
   return (
@@ -101,14 +103,7 @@ export function FamilyRail(props: FamilyRailProps): ReactNode {
             props.toggleView('tools');
           }}
         />
-        <ViewButton
-          icon="plus"
-          words={findText('window.rail.add')}
-          isPressed={isOpen && view === 'add'}
-          press={() => {
-            props.toggleView('add');
-          }}
-        />
+        {props.addButton}
       </div>
     </nav>
   );

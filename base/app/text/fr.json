@@ -193,11 +193,11 @@
       "sections": {
         "general": "Général",
         "look": "Apparence et taille",
-        "plugins": "Extensions"
+        "online": "En ligne",
+        "plugins": "Blocs et outils"
       },
       "reset": "Remettre les valeurs par défaut",
       "scope": {
-        "user": "Tous les projets",
         "project": "Ce projet"
       },
       "range": "De {min} à {max}.",
@@ -270,10 +270,10 @@
       "label": "Projet",
       "button": "{title}, menu du projet",
       "close": "Fermer le menu du projet",
-      "save": "Enregistrer",
-      "saveHelp": "Le garder comme fichier sur cet appareil.",
-      "saveCopy": "Enregistrer une copie",
-      "saveCopyHelp": "Un nouveau fichier avec les mêmes blocs.",
+      "save": "Télécharger un fichier",
+      "saveHelp": "Ton projet s'enregistre tout seul. Le fichier est à garder ou à partager.",
+      "saveCopy": "Télécharger une copie",
+      "saveCopyHelp": "Un deuxième fichier, avec le nom que tu choisis.",
       "open": "Ouvrir…",
       "openHelp": "Un projet de Mes projets ou un fichier.",
       "newProject": "Nouveau",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Enregistrer dans un fichier"
+          "action": "Télécharger un fichier"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "Blocs",
       "tools": "Outils",
       "add": "Ajouter",
-      "addTitle": "Ajouter des extensions",
+      "moreBlocks": "Plus de blocs",
+      "moreTools": "Plus d'outils",
       "showPanel": "Afficher le panneau latéral",
       "hidePanel": "Masquer le panneau latéral",
-      "nothingToAdd": "Toutes les extensions sont déjà dans ton ensemble"
+      "nothingToAdd": "Tout ce qui est ici est déjà dans ton ensemble"
     },
     "phone": {
       "bar": "Vues",

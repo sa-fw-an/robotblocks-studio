@@ -12,7 +12,7 @@
     "workspace": "Kaymi llamkana pampa. Kaypi bloquekunata k’askachiy programaykita ruranaykipaq.",
     "play": "Waqachiyta ñit’iy programaykita purichinaykipaq, Sayachiytataq tukunaykipaq.",
     "stage": "Qhawana pampaqa programayki siq’isqanta kuyuchisqantapas rikuchin.",
-    "settings": "Allichanakunaqa simiykita, ventanapa rikchayninta sayayninta, yapanakunatapas hap’in. Kay puriyta wakmanta ruwayta atinki ladonpi botónmanta."
+    "settings": "Allichanakunaqa simiykita, ventanapa rikchayninta sayayninta, yapanakunatapas hap’in. Kay puriyta wakmanta ruwayta atinki Yanapay nisqamanta."
   },
   "slidesTitle": "Allin hamusqayki puriy",
   "slideCount": "{number}/{count}",
@@ -39,10 +39,10 @@
     "more": "Aswan",
     "settings": "Allichanakuna",
     "projectMenu": {
-      "save": "waqaychay",
-      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
-      "saveCopy": "Huk copiata waqaychay",
-      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "save": "Huk archivota uraykachiy",
+      "saveHelp": "Proyectoykiqa kikillanmanta waqaychakun. Archivoqa qanpaq, waqaychanaykipaq utaq qunaykipaq.",
+      "saveCopy": "Huk copiata uraykachiy",
+      "saveCopyHelp": "Iskay ñiqin archivo, akllasqayki sutiwan.",
       "open": "Kichay…",
       "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
       "newProject": "Musuq",
@@ -76,6 +76,7 @@
     "flow": "Purisqan",
     "action": "Ruway",
     "graphics": "Siq’ikuna",
+    "takeTour": "Puriyta qallariy",
     "blockHelp": "Bloquepaq yanapay",
     "shortcuts": "Teclado usqhay ñankuna",
     "about": "Imamanta",
@@ -92,8 +93,7 @@
     "zoomOut": "Huch’uyyachiy",
     "zoomIn": "Hatunyachiy",
     "stage": "Qhawana pampa",
-    "grid": "Rejilla",
-    "wrap": "Charapakuna escenario patakunapi muyunku",
+    "view": "Qhaway",
     "clear": "Escenariota pichay",
     "minimizeStage": "Qhawana pampata huch’uyyachiy",
     "maximizeStage": "Qhawana pampata aswan hatunyachiy",
@@ -120,7 +120,7 @@
     "askStatus": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
     "general": "Llapanpaq",
     "look": "Rikchaynin, sayaynin ima",
-    "plugins": "Yapanakuna",
+    "plugins": "Bloquekuna, llamk’anakuna",
     "theme": "Rikchay",
     "light": "K’anchay",
     "dark": "Tutayaq",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Pitaq kunan ruwanqa?",
-      "text": "Ñawpaq kuti hamuspaqa, pitaq kunan ruwanqa chayta akllanki: Qallariq, Taki, Siq’iy utaq Studio. Chaypa bloquenkuna llamk’anankunapas ñawpaqta rikhurinku. Mayqen pachapas t’ikrayta atinki Allichanakuna › Yapanakuna › Ima ruwasqayki nisqapi."
+      "text": "Ñawpaq kuti hamuspaqa, pitaq kunan ruwanqa chayta akllanki: Qallariq, Taki, Siq’iy utaq Studio. Chaypa bloquenkuna llamk’anankunapas ñawpaqta rikhurinku. Mayqen pachapas t’ikrayta atinki Allichanakuna › Bloquekuna, llamk’anakuna › Ima ruwasqayki nisqapi."
     },
     "home": {
       "title": "Wasi",
@@ -150,11 +150,11 @@
     },
     "toolbar": {
       "title": "Llamk’anakunapa siq’in",
-      "text": "Proyectopa sutin, Paskay, Kaqmanta ruway ima Llamk’anakunapa siq’inpa qallariyninpi kashanku, purichina botónkuna chawpipi, Yanapay, puriy, Allichanakuna hina botónkunataq tukukuyninpi. Ventana k’iti kaptinqa, mana haykuq botónkuna Aswan nisqaman ripunku."
+      "text": "Proyectopa sutin, Paskay, Kaqmanta ruway ima Llamk’anakunapa siq’inpa qallariyninpi kashanku, purichina botónkuna chawpipi, Yanapay, Allichanakuna hina botónkunataq tukukuyninpi. Ventana k’iti kaptinqa, mana haykuq botónkuna Aswan nisqaman ripunku."
     },
     "projectMenu": {
       "title": "Proyectopa menún",
-      "text": "Proyectopa sutinta ñit’iy sutinta t’ikranaykipaq, utaq archivo hina waqaychanaykipaq, Huk copiata waqaychay, hukta Kichay…, Musuqta qallariy, Qhawarinakuna… nisqamanta akllay, Waqaychana pachakuna… nisqaman kutiy utaq Hawaman hurquy… nisqawan hurquy. Proyectoykikunaqa kay navegadorpi kikillanmanta waqaychakunku."
+      "text": "Proyectopa sutinta ñit’iy sutinta t’ikranaykipaq, utaq Huk archivota uraykachiy, Huk copiata uraykachiy, hukta Kichay…, Musuqta qallariy, Qhawarinakuna… nisqamanta akllay, Waqaychana pachakuna… nisqaman kutiy utaq Hawaman hurquy… nisqawan hurquy. Proyectoykikunaqa kay navegadorpi kikillanmanta waqaychakunku."
     },
     "palettes": {
       "title": "Paletakuna",
@@ -186,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Rejilla, Matiy, Pichay",
-      "text": "Qhawana pampapa kikin botónninkuna: Rejillaqa siq’isqapa qhepanpi rejilla siq’ikunata siq’in, Matiyqa huk patanmanta lluqsiq tortugata huk ladomanta kutichimun, Pichaytaq siq’isqata pichan."
+      "text": "Qhawana pampapa umanpi Qhaway menupi Rejilla, Matiy ima kan, Pichaytaq ladonpi: Rejillaqa siq’isqapa qhepanpi rejilla siq’ikunata siq’in, Matiyqa huk patanmanta lluqsiq tortugata huk ladomanta kutichimun, Pichaytaq siq’isqata pichan."
     },
     "tools": {
       "title": "Llamk’anakuna",
@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Tapuy",
-      "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan: direccionninta Allichanakuna › Llapanpaq nisqapi yapay."
+      "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan: direccionninta Allichanakuna › Internet nisqapi yapay."
     },
     "planetLessons": {
       "title": "Planeta, Yachaqanakuna",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Allichanakuna",
-      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Yapanakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
+      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Bloquekuna, llamk’anakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
     },
     "help": {
       "title": "Yanapay",

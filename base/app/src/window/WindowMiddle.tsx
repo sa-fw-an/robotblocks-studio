@@ -1,4 +1,5 @@
 import type { Registry } from '@rbs/kernel';
+import type { PluginGroup } from '@rbs/plugin-api';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PaletteGroup } from '../palette-list';
@@ -11,6 +12,7 @@ import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
 import { BlocksLinkContext } from './rail/blocks-link';
 import type { PaletteJump } from './rail/blocks-link';
+import { AddButton } from './rail/AddButton';
 import { FamilyRail } from './rail/FamilyRail';
 import { SidePanel } from './rail/SidePanel';
 import { useSidePanel } from './rail/use-side-panel';
@@ -18,16 +20,16 @@ import { StageCard } from './StageCard';
 import type { UserSettings } from './user-settings';
 
 type SidePanelsProps = {
-  registry: Pick<Registry, 'tools' | 'toolGroups'>;
+  registry: Pick<Registry, 'pieces' | 'tools' | 'toolGroups'>;
   parts: PieceParts;
   phoneStatusBar: ReactNode;
   openTool: (tool: string) => void;
-  turnOnTools: () => void;
+  openPluginGroup: (group: PluginGroup) => void;
 };
 
-// Only a phone fills the side panels: its Tools tab, with the status items and then the tools list.
+// Only a phone fills the side panels: its Tools tab, with the status items, the tools list, then Add, as it has no rail.
 function SidePanels(props: SidePanelsProps): ReactNode {
-  const { parts } = props;
+  const { parts, openPluginGroup } = props;
   if (props.phoneStatusBar === undefined) return null;
   return (
     <aside
@@ -44,9 +46,23 @@ function SidePanels(props: SidePanelsProps): ReactNode {
           registry={props.registry}
           findText={parts.findText}
           open={props.openTool}
-          turnOnTools={props.turnOnTools}
+          turnOnTools={() => {
+            openPluginGroup('tools');
+          }}
         />
       </div>
+      <AddButton
+        registry={props.registry}
+        parts={parts}
+        isPhone
+        isCurrent={false}
+        showMoreBlocks={() => {
+          openPluginGroup('blocks');
+        }}
+        showMoreTools={() => {
+          openPluginGroup('tools');
+        }}
+      />
     </aside>
   );
 }
@@ -95,8 +111,8 @@ type WindowMiddleProps = {
   toolParts: ToolParts;
   // A tap in the palettes added blocks: a phone closes its drawer, so they show.
   tellBlocksAdded: () => void;
-  // Opens Settings › Plugins at its Tools group, from a tools list with no tool on.
-  turnOnTools: () => void;
+  // Opens Settings › Blocks and tools at one group, from a tools list with no tool on or a phone's Add menu.
+  openPluginGroup: (group: PluginGroup) => void;
 };
 
 type SidePanelState = ReturnType<typeof useSidePanel>;
@@ -129,6 +145,45 @@ function useShownPalettes(store: ToolStore, choosePalette: (palette: string) => 
   useEffect(() => store.listenForShownPalettes(choosePalette), [store, choosePalette]);
 }
 
+type WindowRailProps = WindowMiddleProps & {
+  panel: SidePanelState;
+  rail: ReturnType<typeof useRailPalettes>;
+};
+
+// The rail with its Add button, whose More blocks and More tools show in the side panel.
+function WindowRail({ registry, parts, panel, rail }: WindowRailProps): ReactNode {
+  const isShowingMore = panel.view === 'moreBlocks' || panel.view === 'moreTools';
+  const addButton = (
+    <AddButton
+      registry={registry}
+      parts={parts}
+      isPhone={false}
+      isCurrent={panel.isOpen && isShowingMore}
+      showMoreBlocks={() => {
+        panel.show('moreBlocks');
+      }}
+      showMoreTools={() => {
+        panel.show('moreTools');
+      }}
+    />
+  );
+  return (
+    <FamilyRail
+      groups={rail.groups}
+      currentPalette={rail.topPalette}
+      view={panel.view}
+      isOpen={panel.isOpen}
+      findText={parts.findText}
+      choosePalette={rail.choosePalette}
+      toggleView={panel.toggle}
+      showPanel={() => {
+        panel.show(panel.view);
+      }}
+      addButton={addButton}
+    />
+  );
+}
+
 /** The rail, the side panel, the workspace with the stage card over it, and the phone's panels. */
 export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   const { parts, userSettings } = props;
@@ -142,25 +197,15 @@ export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   return (
     <div className="rbs-middle">
       <BlocksLinkContext value={rail.link}>
-        {!panel.isPhone && (
-          <FamilyRail
-            groups={rail.groups}
-            currentPalette={rail.topPalette}
-            view={panel.view}
-            isOpen={panel.isOpen}
-            findText={findText}
-            choosePalette={rail.choosePalette}
-            toggleView={panel.toggle}
-            showPanel={() => {
-              panel.show(panel.view);
-            }}
-          />
-        )}
+        {!panel.isPhone && <WindowRail {...props} panel={panel} rail={rail} />}
         <SidePanel
           {...props}
           panel={panel}
           findText={findText}
           openTool={openTool}
+          turnOnTools={() => {
+            props.openPluginGroup('tools');
+          }}
           tellTopPalette={rail.setCurrentPalette}
         />
       </BlocksLinkContext>

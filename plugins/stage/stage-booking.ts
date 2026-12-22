@@ -9,6 +9,7 @@ import type {
   StageRowGrid,
   StageService,
   StageSprite,
+  StageViewSwitch,
 } from './services';
 import {
   addDrawing,
@@ -46,9 +47,10 @@ export type Stage = {
   // The sprite pictures the stage piece has loaded, kept until another project opens. A `data:`
   // picture goes as soon as no sprite has it.
   pictures: PictureCache;
-  // Grids other plugins offer in the stage window's Grid menu.
+  // Grids and switches other plugins offer in the stage window's View menu.
   gridOffers: StageGridOffer[];
-  // The row grid the Grid menu showed last, so the menu can tick it while it shows.
+  viewSwitches: StageViewSwitch[];
+  // The row grid the View menu showed last, so the menu can tick it while it shows.
   menuGrid: { name: string; grid: StageRowGrid } | undefined;
 };
 
@@ -147,6 +149,7 @@ export function startStage(api: PluginApi): void {
     rendered: makeRenderedPart(),
     pictures: new Map(),
     gridOffers: [],
+    viewSwitches: [],
     menuGrid: undefined,
   };
   stages.set(api, stage);

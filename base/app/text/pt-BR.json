@@ -193,11 +193,11 @@
       "sections": {
         "general": "Geral",
         "look": "Aparência e tamanho",
-        "plugins": "Plugins"
+        "online": "On-line",
+        "plugins": "Blocos e ferramentas"
       },
       "reset": "Voltar ao padrão",
       "scope": {
-        "user": "Todos os projetos",
         "project": "Este projeto"
       },
       "range": "De {min} a {max}.",
@@ -270,10 +270,10 @@
       "label": "Projeto",
       "button": "{title}, menu do projeto",
       "close": "Fechar o menu do projeto",
-      "save": "Salvar",
-      "saveHelp": "Guardar como arquivo neste aparelho.",
-      "saveCopy": "Salvar uma cópia",
-      "saveCopyHelp": "Um novo arquivo com os mesmos blocos.",
+      "save": "Baixar um arquivo",
+      "saveHelp": "O seu projeto é salvo sozinho. O arquivo é seu, para guardar ou compartilhar.",
+      "saveCopy": "Baixar uma cópia",
+      "saveCopyHelp": "Um segundo arquivo, com o nome que você escolher.",
       "open": "Abrir…",
       "openHelp": "Um projeto de Meus projetos ou um arquivo.",
       "newProject": "Novo",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Salvar em um arquivo"
+          "action": "Baixar um arquivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "Blocos",
       "tools": "Ferramentas",
       "add": "Adicionar",
-      "addTitle": "Adicionar plugins",
+      "moreBlocks": "Mais blocos",
+      "moreTools": "Mais ferramentas",
       "showPanel": "Mostrar o painel lateral",
       "hidePanel": "Esconder o painel lateral",
-      "nothingToAdd": "Todos os plugins já estão no seu conjunto"
+      "nothingToAdd": "Tudo daqui já está no seu conjunto"
     },
     "phone": {
       "bar": "Visões",

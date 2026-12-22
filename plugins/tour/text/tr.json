@@ -12,7 +12,7 @@
     "workspace": "Burası çalışma alanı. Programını yapmak için blokları burada birbirine tak.",
     "play": "Programını çalıştırmak için Çal'a, bitirmek için Durdur'a bas.",
     "stage": "Sahne, programının çizdiklerini ve hareket ettirdiklerini gösterir.",
-    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, yanındaki düğmeden yeniden yapabilirsin."
+    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, Yardım menüsünden yeniden yapabilirsin."
   },
   "slidesTitle": "Hoş geldin turu",
   "slideCount": "{number}/{count}",
@@ -39,10 +39,10 @@
     "more": "Daha fazla",
     "settings": "Ayarlar",
     "projectMenu": {
-      "save": "Kaydet",
-      "saveHelp": "Bu cihazda dosya olarak sakla.",
-      "saveCopy": "Kopyasını kaydet",
-      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "save": "Dosya indir",
+      "saveHelp": "Projen kendiliğinden kaydedilir. Dosya senindir; saklar ya da paylaşırsın.",
+      "saveCopy": "Kopya indir",
+      "saveCopyHelp": "Seçtiğin adla ikinci bir dosya.",
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
@@ -76,6 +76,7 @@
     "flow": "Akış",
     "action": "Eylem",
     "graphics": "Grafik",
+    "takeTour": "Tura başla",
     "blockHelp": "Blok yardımı",
     "shortcuts": "Klavye kısayolları",
     "about": "Hakkında",
@@ -92,8 +93,7 @@
     "zoomOut": "Uzaklaştır",
     "zoomIn": "Yakınlaştır",
     "stage": "Sahne",
-    "grid": "Izgara",
-    "wrap": "Kaplumbağalar sahne kenarlarında öbür taraftan çıkar",
+    "view": "Görünüm",
     "clear": "Sahneyi temizle",
     "minimizeStage": "Sahneyi küçült",
     "maximizeStage": "Sahneyi büyüt",
@@ -120,7 +120,7 @@
     "askStatus": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
     "general": "Genel",
     "look": "Görünüm ve boyut",
-    "plugins": "Eklentiler",
+    "plugins": "Bloklar ve araçlar",
     "theme": "Tema",
     "light": "Açık",
     "dark": "Koyu",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Bugün ne yapıyorsun?",
-      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Eklentiler › Ne yapıyorsun bölümünden değiştirebilirsin."
+      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Bloklar ve araçlar › Ne yapıyorsun bölümünden değiştirebilirsin."
     },
     "home": {
       "title": "Ana Sayfa",
@@ -150,11 +150,11 @@
     },
     "toolbar": {
       "title": "Araç çubuğu",
-      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım, tur ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
+      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
     },
     "projectMenu": {
       "title": "Proje menüsü",
-      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan projeyi Kaydet ile dosya olarak saklayabilir, Kopyasını kaydet, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden de kaydedilir."
+      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan Dosya indir ve Kopya indir ile projeyi dosya olarak alabilir, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden kaydedilir."
     },
     "palettes": {
       "title": "Paletler",
@@ -186,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Izgara, Sarma ve Temizle",
-      "text": "Sahnenin kendi düğmeleri: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
+      "text": "Sahnenin üstündeki Görünüm menüsünde Izgara ve Sarma var, Temizle ise yanında: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
     },
     "tools": {
       "title": "Araçlar",
@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Sor",
-      "text": "Sor, bloklarının yanında açılır. Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir, Melodi yapıcı melodiler yapar, Düşünme ise yaptıkların hakkında konuşur. Sor bir sunucuya ihtiyaç duyar: adresini Ayarlar › Genel'e ekle."
+      "text": "Sor, bloklarının yanında açılır. Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir, Melodi yapıcı melodiler yapar, Düşünme ise yaptıkların hakkında konuşur. Sor bir sunucuya ihtiyaç duyar: adresini Ayarlar › Çevrimiçi bölümüne ekle."
     },
     "planetLessons": {
       "title": "Gezegen ve Dersler",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Eklentiler'de bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
+      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Bloklar ve araçlar bölümünde bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
     },
     "help": {
       "title": "Yardım",

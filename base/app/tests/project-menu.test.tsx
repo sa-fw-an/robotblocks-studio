@@ -12,7 +12,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-// Chrome and Edge have file pickers, so Save can write back to a file and Save a copy picks a new one.
+// Chrome and Edge have file pickers, so Download a file can write back to a file and Download a copy picks a new one.
 function giveFilePickers(): void {
   vi.stubGlobal('showOpenFilePicker', vi.fn());
   vi.stubGlobal('showSaveFilePicker', vi.fn());
@@ -57,13 +57,13 @@ function listItems(menu: HTMLElement): (string | null)[] {
     .map((button) => button.textContent);
 }
 
-test('the menu lists Save, Save a copy, Open…, New, Examples… and Export…, each with a line of help', async () => {
+test('the menu lists Download a file, Download a copy, Open…, New, Examples… and Export…, each with a line of help', async () => {
   giveFilePickers();
   const { menu } = await openMenu(SEA_WITH_EXPORT);
 
   expect(listItems(menu)).toEqual([
-    'SaveKeep it as a file on this device.',
-    'Save a copyA new file with the same blocks.',
+    'Download a fileYour project saves by itself. A file is yours to keep or share.',
+    'Download a copyA second file, under a name you choose.',
     'Open…A project from My projects or a file.',
     'NewStart with an empty workspace.',
     'Examples…Ready-made projects to play and change.',
@@ -71,11 +71,11 @@ test('the menu lists Save, Save a copy, Open…, New, Examples… and Export…,
   ]);
 });
 
-test('without file pickers every save is a new download, so the menu has no Save a copy', async () => {
+test('without file pickers every save is a new download, so the menu has no Download a copy', async () => {
   const { menu } = await openMenu();
 
   expect(listItems(menu)).toEqual([
-    'SaveKeep it as a file on this device.',
+    'Download a fileYour project saves by itself. A file is yours to keep or share.',
     'Open…A project from My projects or a file.',
     'NewStart with an empty workspace.',
     'Examples…Ready-made projects to play and change.',
@@ -92,7 +92,7 @@ test('each item starts with its own icon, hidden from screen readers', async () 
     .map((button) => button.querySelector('svg.rbs-icon'));
 
   expect(icons.map((icon) => icon?.getAttribute('class'))).toEqual([
-    'rbs-icon rbs-icon-save',
+    'rbs-icon rbs-icon-download',
     'rbs-icon rbs-icon-saveCopy',
     'rbs-icon rbs-icon-open',
     'rbs-icon rbs-icon-newFile',

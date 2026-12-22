@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
-import { pluginIcon } from '@rbs/plugin-api';
 import type { PieceParts } from './PieceView';
-import type { MenuItem } from '../menu';
 import { MenuButton } from './MenuButton';
+import { listPieceItems } from './piece-menu-items';
 import type { PlacedPiece } from './piece-order';
 
 type MoreButtonProps = {
@@ -11,19 +10,13 @@ type MoreButtonProps = {
   moved: PlacedPiece[];
 };
 
-function listItems({ parts, moved }: MoreButtonProps): MenuItem[] {
-  return moved.map(({ plugin, piece }) => ({
-    words: parts.findText(piece.label),
-    icon: pluginIcon(piece.icon),
-    act: () => {
-      piece.act?.(parts.kernel.apiFor(plugin));
-    },
-  }));
-}
-
 /** The toolbar's More (⋯) button and its menu of the plugin pieces that don't fit. */
-export function MoreButton(props: MoreButtonProps): ReactNode {
+export function MoreButton({ parts, moved }: MoreButtonProps): ReactNode {
   return (
-    <MenuButton icon="more" label={props.parts.findText('window.more')} items={listItems(props)} />
+    <MenuButton
+      icon="more"
+      label={parts.findText('window.more')}
+      items={listPieceItems(moved, parts)}
+    />
   );
 }

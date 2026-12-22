@@ -15,8 +15,8 @@ they work offline.
 
 ## How it works
 
-- A save point keeps the project's save file from `api.files.saveFile()`: the same bytes Save
-  writes, sounds and pictures included (`make-save-point.ts`). Beside it go the name, the time,
+- A save point keeps the project's save file from `api.files.saveFile()`: the same bytes
+  Download a file writes, sounds and pictures included (`make-save-point.ts`). Beside it go the name, the time,
   the project's id and its block count for the list.
 - Save points live in their own IndexedDB database, apart from the app's projects
   (`save-point-database.ts`). Each save point is one small record, found by its project's id;

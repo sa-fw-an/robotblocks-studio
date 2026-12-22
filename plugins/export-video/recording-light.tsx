@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { IconButton } from '@rbs/plugin-api';
 import type { PieceProps } from '@rbs/plugin-api';
 import { findRecording, listenToRecording, toggleRecording } from './recording-state';
+import type { RecordingState } from './recording-state';
 import './recording-light.css';
 
 const SECONDS_PER_MINUTE = 60;
@@ -34,19 +35,26 @@ function RecordingTime({ startedAt }: { startedAt: number }): ReactNode {
   return <span className="export-video-time">{clockText(seconds)}</span>;
 }
 
-/** The Record piece's view: while recording, a red light, the time so far and Stop, where the Record button was. */
-export function RecordingLight({ api }: PieceProps): ReactNode {
-  const state = findRecording(api);
+// Whether a recording runs now, followed as it changes.
+function useIsRecording(state: RecordingState): boolean {
   const phase = useSyncExternalStore(
     (listener) => listenToRecording(state, listener),
     () => state.phase,
   );
-  if (phase !== 'recording') return null;
-  const words = api.text.find('record.recording');
+  return phase === 'recording';
+}
+
+/** The Record piece's view in the stage window's header: while recording, a red light, the time so far and Stop, where the Record button was. */
+export function RecordingControls({ api }: PieceProps): ReactNode {
+  const state = findRecording(api);
+  if (!useIsRecording(state)) return null;
   return (
-    <span className="export-video-recording" role="group" aria-label={words}>
+    <span
+      className="export-video-recording"
+      role="group"
+      aria-label={api.text.find('record.recording')}
+    >
       <span className="export-video-light" aria-hidden="true" />
-      <span className="export-video-words">{words}</span>
       <RecordingTime startedAt={state.startedAt} />
       <IconButton
         icon="stop"
@@ -55,6 +63,17 @@ export function RecordingLight({ api }: PieceProps): ReactNode {
           toggleRecording(api);
         }}
       />
+    </span>
+  );
+}
+
+/** The status bar's red light and "Recording", so a recording shows even while the stage window is minimized. */
+export function RecordingStatus({ api }: PieceProps): ReactNode {
+  if (!useIsRecording(findRecording(api))) return null;
+  return (
+    <span className="export-video-status">
+      <span className="export-video-light" aria-hidden="true" />
+      {api.text.find('record.recording')}
     </span>
   );
 }

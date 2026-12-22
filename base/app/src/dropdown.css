@@ -105,8 +105,34 @@
   background: var(--rbs-surface-hover);
 }
 
+/* A choice menu's row is a real button that holds the focus itself, so it takes the row's look back from the button's. */
+button.rbs-dropdown-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+button.rbs-dropdown-option:is(:hover, :focus) {
+  outline: none;
+  background: var(--rbs-surface-hover);
+}
+
+button.rbs-dropdown-option:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
+}
+
+/* A menu's groups are set apart by a hairline. */
+.rbs-dropdown-list[role='menu'] > * + * {
+  margin-block-start: 4px;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--ui-border);
+}
+
 /* The chosen row has a soft accent fill and a tick, never a stripe at its side. */
-.rbs-dropdown-option[aria-selected='true'] {
+.rbs-dropdown-option:is([aria-selected='true'], [aria-checked='true']) {
   background: var(--rbs-surface-selected);
 }
 

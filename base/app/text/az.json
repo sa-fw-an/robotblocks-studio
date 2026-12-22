@@ -193,11 +193,11 @@
       "sections": {
         "general": "Ümumi",
         "look": "Görünüş və ölçü",
-        "plugins": "Plaginlər"
+        "online": "Onlayn",
+        "plugins": "Bloklar və alətlər"
       },
       "reset": "Standart ayarlara qaytar",
       "scope": {
-        "user": "Bütün layihələr",
         "project": "Bu layihə"
       },
       "range": "{min} ilə {max} arasında.",
@@ -270,10 +270,10 @@
       "label": "Layihə",
       "button": "{title}, layihə menyusu",
       "close": "Layihə menyusunu bağla",
-      "save": "Yadda saxla",
-      "saveHelp": "Bu cihazda fayl kimi saxla.",
-      "saveCopy": "Nüsxəsini yadda saxla",
-      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "save": "Fayl endir",
+      "saveHelp": "Layihən özü yadda saxlanır. Fayl isə səninlə qalır və paylaşıla bilər.",
+      "saveCopy": "Nüsxə endir",
+      "saveCopyHelp": "Seçdiyin adla ikinci fayl.",
       "open": "Aç…",
       "openHelp": "Layihələrimdən və ya fayldan layihə.",
       "newProject": "Yeni",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Fayla yadda saxla"
+          "action": "Fayl endir"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +537,11 @@
       "blocks": "Bloklar",
       "tools": "Alətlər",
       "add": "Əlavə et",
-      "addTitle": "Plagin əlavə et",
+      "moreBlocks": "Daha çox blok",
+      "moreTools": "Daha çox alət",
       "showPanel": "Yan paneli göstər",
       "hidePanel": "Yan paneli gizlət",
-      "nothingToAdd": "Bütün plaginlər artıq dəstindədir"
+      "nothingToAdd": "Buradakıların hamısı artıq dəstindədir"
     },
     "phone": {
       "bar": "Görünüşlər",

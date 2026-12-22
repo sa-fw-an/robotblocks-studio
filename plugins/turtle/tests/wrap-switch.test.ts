@@ -1,19 +1,15 @@
-// @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeApiStandIns } from '@rbs/kernel';
 import type { EditStep, PlainValue, PluginApi, SettingDefinition } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
-import { WrapButton } from '../wrap-button';
+import { expect, test } from 'vitest';
+import type { StageViewMenuService, StageViewSwitch } from '../../stage/services';
+import { offerWrapSwitch } from '../wrap-switch';
 
-afterEach(cleanup);
-
-type ChangeListener = () => void;
-
-// A stand-in base that keeps the turtle's project settings and tells the button after each step, as the Program does.
+// A stand-in base that keeps the turtle's project settings and keeps what the turtle offers the stage's View menu.
 function makeWorld() {
   const stand = makeApiStandIns();
   const saved: Record<string, PlainValue> = {};
-  const listeners = new Set<ChangeListener>();
+  const offers: StageViewSwitch[] = [];
+  const viewMenu: StageViewMenuService = { offerSwitch: (offered) => offers.push(offered) };
   const applied: EditStep[] = [];
   const api: PluginApi = {
     ...stand,
@@ -33,21 +29,18 @@ function makeWorld() {
           if (change.kind === 'setSetting' && change.after !== undefined)
             saved[change.setting] = change.after;
         }
-        for (const hear of listeners) hear();
       },
     },
-    messages: {
-      ...stand.messages,
-      on(_name, listener) {
-        const hear = () => {
-          listener({ name: 'program.changed', data: null });
-        };
-        listeners.add(hear);
-        return () => listeners.delete(hear);
-      },
+    services: {
+      ...stand.services,
+      // Cast: the turtle asks for no other service here.
+      get: () => viewMenu as never,
     },
   };
-  return { api, applied };
+  offerWrapSwitch(api);
+  const wrap = offers[0];
+  if (wrap === undefined) throw new Error('The turtle offered no switch');
+  return { wrap, applied };
 }
 
 function emptyProject() {
@@ -67,23 +60,16 @@ function emptyProject() {
   };
 }
 
-function wrapButton(): HTMLElement {
-  return screen.getByRole('button', { name: 'settings.wrapAtEdges.label' });
-}
+test("Wrap in the stage's View menu is on in a new project, where turtles wrap", () => {
+  const { wrap } = makeWorld();
 
-test('the Wrap button shows on in a new project, where turtles wrap', () => {
-  const { api } = makeWorld();
-
-  render(<WrapButton api={api} />);
-
-  expect(wrapButton().getAttribute('aria-pressed')).toBe('true');
+  expect([wrap.words(), wrap.isOn()]).toEqual(['settings.wrapAtEdges.label', true]);
 });
 
 test('pressing Wrap turns wrapping off as one undoable step', () => {
-  const { api, applied } = makeWorld();
-  render(<WrapButton api={api} />);
+  const { wrap, applied } = makeWorld();
 
-  fireEvent.click(wrapButton());
+  wrap.press();
 
   expect(applied.map((step) => step.changes)).toEqual([
     [
@@ -96,5 +82,5 @@ test('pressing Wrap turns wrapping off as one undoable step', () => {
       },
     ],
   ]);
-  expect(wrapButton().getAttribute('aria-pressed')).toBe('false');
+  expect(wrap.isOn()).toBe(false);
 });

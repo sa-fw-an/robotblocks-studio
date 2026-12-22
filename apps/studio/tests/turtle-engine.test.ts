@@ -69,6 +69,7 @@ function catalogWithFakeStage(fake: FakeStage, makeStage: StageMaker): CatalogEn
     start(api) {
       api.services.provide('stage', makeStage(fake, api));
       api.services.provide('stage.pointer', OFF_STAGE_POINTER);
+      api.services.provide('stage.viewMenu', { offerSwitch: () => undefined });
     },
   });
   return [
