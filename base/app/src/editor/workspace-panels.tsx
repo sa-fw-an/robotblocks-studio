@@ -85,7 +85,7 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
       <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
-        kind="fullScreen"
+        kind="showAll"
         words={findText('editor.showAll')}
         onPress={() => {
           showAllBlocks(editor);

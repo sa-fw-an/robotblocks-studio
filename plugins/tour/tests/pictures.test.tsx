@@ -127,12 +127,12 @@ test("the workspace menu lists Paste, Tidy up and Collapse all, in the block edi
   expect(rows).toEqual(['pictureWords.paste', 'pictureWords.tidyUp', 'pictureWords.collapseAll']);
 });
 
-test("the workspace's corner has Show all blocks with the window's four-corners icon", () => {
+test("the workspace's corner has Show all blocks with the window's own icon for it", () => {
   const picture = showPicture('workspace');
 
   const showAll = picture.querySelector('[aria-label="pictureWords.showAll"]');
 
-  expect(showAll?.querySelector('path')?.getAttribute('d')).toBe(windowIconPath('fullScreen'));
+  expect(showAll?.querySelector('path')?.getAttribute('d')).toBe(windowIconPath('showAll'));
 });
 
 test("Settings' sections are General, Look and size, and Plugins", () => {
