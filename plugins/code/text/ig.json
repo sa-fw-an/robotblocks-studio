@@ -68,7 +68,13 @@
     "start": "Malite",
     "action": "edinam {name}",
     "missing": "Ọ dịghị edinam aha ya bụ {name}",
-    "dynamic": "Ọ na-akpọkwa edinam nke a na-achọpụta aha ya mgbe ọ na-arụ ọrụ."
+    "dynamic": "Ọ na-akpọkwa edinam nke a na-achọpụta aha ya mgbe ọ na-arụ ọrụ.",
+    "zoom": {
+      "label": "Nha nlele",
+      "out": "Mee ka ọ dị anya",
+      "in": "Mee ka ọ dị nso",
+      "reset": "{percent}, laghachi na nha nkịtị"
+    }
   },
   "stop": "Kwụsị",
   "step": "Nzọụkwụ",

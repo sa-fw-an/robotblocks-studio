@@ -68,7 +68,18 @@
     "start": "시작",
     "action": "행동 {name}",
     "missing": "{name}(이)라는 행동이 없어요",
-    "dynamic": "실행하는 동안 이름이 정해지는 행동도 불러요."
+    "dynamic": "실행하는 동안 이름이 정해지는 행동도 불러요.",
+    "filter": "이름으로 블록 더미 찾기",
+    "noMatches": "그런 이름의 블록 더미가 없어요.",
+    "callsItself": "자기 자신을 불러요",
+    "callsItselfThrough": "{names}을(를) 거쳐 자기 자신을 불러요",
+    "loops": "자기 자신을 부르는 행동: {names}",
+    "zoom": {
+      "label": "확대/축소",
+      "out": "축소",
+      "in": "확대",
+      "reset": "{percent}, 원래 크기로"
+    }
   },
   "stop": "정지",
   "step": "한 단계",

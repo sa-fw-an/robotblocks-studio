@@ -68,7 +68,18 @@
     "start": "Başla",
     "action": "əməliyyat {name}",
     "missing": "{name} adlı əməliyyat yoxdur",
-    "dynamic": "O, həmçinin adı işləyərkən tapılan bir əməliyyatı da çağırır."
+    "dynamic": "O, həmçinin adı işləyərkən tapılan bir əməliyyatı da çağırır.",
+    "filter": "Yığını adına görə tap",
+    "noMatches": "Bu adda yığın yoxdur.",
+    "callsItself": "Özünü çağırır",
+    "callsItselfThrough": "{names} vasitəsilə özünü çağırır",
+    "loops": "Bu əməliyyatlar özünü çağırır: {names}",
+    "zoom": {
+      "label": "Miqyas",
+      "out": "Uzaqlaşdır",
+      "in": "Yaxınlaşdır",
+      "reset": "{percent}, normal ölçüyə qaytar"
+    }
   },
   "stop": "Dayandır",
   "step": "Addım",
