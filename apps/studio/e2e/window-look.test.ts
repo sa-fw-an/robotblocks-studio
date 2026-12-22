@@ -26,8 +26,8 @@ test('a plugin’s toolbar button is as quiet as the window’s own, not the bro
   page,
 }) => {
   await openApp(page);
-  await turnOnPlugins(page, ['Ask']);
   await setServerAddress(page, SILENT_SERVER);
+  await turnOnPlugins(page, ['Ask']);
   // Setting the address left the pointer on Settings, which would show its hover look.
   await page.mouse.move(600, 400);
   const settings = page.getByRole('button', { name: 'Settings', exact: true });

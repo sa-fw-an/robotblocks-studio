@@ -89,8 +89,8 @@ export async function fakePlanet(
 /** Opens the app with Planet on, at the fake server. */
 export async function openWithPlanet(page: Page): Promise<void> {
   await openApp(page);
-  await turnOnPlugins(page, ['Planet']);
   await setServerAddress(page, FAKE_SERVER);
+  await turnOnPlugins(page, ['Planet']);
 }
 
 /** Opens the Planet menu from Planet… in the project menu. */

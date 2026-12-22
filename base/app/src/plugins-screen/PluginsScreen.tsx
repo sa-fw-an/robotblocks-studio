@@ -21,6 +21,8 @@ export type SettingsLinks = {
 /** What the Plugins page in Settings shows, and what it calls when the user changes the preset or a plugin. */
 export type PluginsScreenProps = PluginState &
   SettingsLinks & {
+    // Plugins with no row, as they need a server and no address is set.
+    hiddenPlugins: ReadonlySet<string>;
     presets: readonly PresetCard[];
     // Save as preset and Open preset write and read preset files; the join builds them, since a preset rebuilds the app.
     presetFiles: PresetActions;
@@ -32,6 +34,12 @@ export type PluginsScreenProps = PluginState &
     turnOff: (plugins: readonly string[]) => void;
     resetToPreset: () => void;
   };
+
+// The plugins with a row whose switch is off.
+function listOffPlugins({ catalog, on, hiddenPlugins }: PluginsScreenProps): string[] {
+  const names = catalog.map((info) => info.name);
+  return names.filter((name) => !on.includes(name) && !hiddenPlugins.has(name));
+}
 
 // A toggle with nothing to warn about happens at once; any other asks first.
 function useToggles(props: PluginsScreenProps) {
@@ -50,8 +58,7 @@ function useToggles(props: PluginsScreenProps) {
   }
   // Every plugin that is off comes on in one change; their needs are among them.
   function turnAllOn(): void {
-    const off = props.catalog.map((info) => info.name).filter((name) => !props.on.includes(name));
-    carryOut({ lines: [], plugins: off, isTurningOn: true });
+    carryOut({ lines: [], plugins: listOffPlugins(props), isTurningOn: true });
   }
   function turnAllOff(): void {
     const asked = askBeforeTurningAllOff(props);
@@ -86,7 +93,7 @@ type PluginToolsProps = {
 };
 
 function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): ReactNode {
-  const { findText, catalog, on } = props;
+  const { findText, on } = props;
   return (
     <div className="rbs-plugin-tools">
       <input
@@ -103,7 +110,7 @@ function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): R
         <ToolButton
           icon="plus"
           words={findText('plugins.turnAllOn')}
-          isDisabled={on.length === catalog.length}
+          isDisabled={listOffPlugins(props).length === 0}
           onClick={toggles.turnAllOn}
         />
         <ToolButton
@@ -176,6 +183,7 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
       )}
       <PluginList
         state={props}
+        hiddenPlugins={props.hiddenPlugins}
         chosen={props.chosen}
         search={search}
         toggle={toggles.toggle}

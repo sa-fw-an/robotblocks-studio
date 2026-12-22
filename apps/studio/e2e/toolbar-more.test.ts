@@ -14,9 +14,9 @@ function toolbar(page: Page) {
 
 async function openWithAsk(page: Page, size: { width: number; height: number }): Promise<void> {
   await openApp(page);
-  await turnOnPlugins(page, ['Ask']);
   // Ask shows only while a server address is set.
   await setServerAddress(page, SILENT_SERVER);
+  await turnOnPlugins(page, ['Ask']);
   await page.setViewportSize(size);
 }
 

@@ -54,7 +54,7 @@ So a plain `http://` address on another computer, typed in Settings, is blocked 
 
 ## Hidden while no server address is set
 
-Give your plugin `serverFeature: 'share'` in `plugin.ts`. While no server address is set, the window then hides its toolbar buttons, Home tiles, tools, blocks in the palettes, and its row in More blocks and More tools. They show as soon as an address is set (`base/app/src/window/hidden-plugins.ts`). A project that already has your blocks still shows them. A piece with no `act` still draws, so it can open a dialog that says a server is needed.
+Give your plugin `serverFeature: 'share'` in `plugin.ts`. While no server address is set, the window then hides its toolbar buttons, Home tiles, tools, blocks in the palettes, and its switch in Settings, More blocks and More tools. They show as soon as an address is set (`base/app/src/window/hidden-plugins.ts`). A project that already has your blocks still shows them. A piece with no `act` still draws, so it can open a dialog that says a server is needed.
 
 A server that is set but does not answer hides nothing: your plugin says why, as below.
 

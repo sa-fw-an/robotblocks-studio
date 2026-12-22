@@ -40,7 +40,6 @@ import type {
 } from '@rbs/app';
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
-import { catalog } from '../catalog';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { makePlayerFile } from '../player/player-file';
@@ -57,11 +56,9 @@ import type { PluginOffer } from './plugin-offer';
 import { OFFERED_LANGUAGES } from './offered-languages';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { makePluginSwitches } from './plugin-switches';
-import { PluginsSettings } from './PluginsSettings';
+import { CATALOG_INFOS, PluginsSettings } from './PluginsSettings';
 import { findStartScreen, isLinkVisit } from './start-flow';
 import { editorViews, useEditor } from './block-editor-parts';
-
-const EVERY_PLUGIN = catalog.map(({ info }) => info);
 
 // Read as the page loads, since a plugin that opens a link takes it out of the address.
 const wasOpenedByLink = isLinkVisit(location.search);
@@ -218,7 +215,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const settings = useBaseSettings(parts);
   const shownLanguage = useShownLanguage(parts, settings.language);
   const findText = useFindText(parts, set, shownLanguage);
-  const hiddenPlugins = useHiddenPlugins(EVERY_PLUGIN, parts.serverConnector);
+  const hiddenPlugins = useHiddenPlugins(CATALOG_INFOS, parts.serverConnector);
   const editor = useEditor(parts, set, { kernel, findText, hiddenPlugins });
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.

@@ -70,6 +70,7 @@ type HarnessProps = {
   chosen: string[];
   usedByProject?: string[];
   sectionNames?: string[];
+  hiddenPlugins?: ReadonlySet<string>;
   calls: Calls;
 };
 
@@ -81,6 +82,7 @@ function Harness(props: HarnessProps): ReactNode {
       on={withNeeds(chosen)}
       chosen={chosen}
       usedByProject={props.usedByProject ?? []}
+      hiddenPlugins={props.hiddenPlugins ?? new Set()}
       findText={findText}
       presets={PRESETS}
       chosenPreset="small"
@@ -125,6 +127,17 @@ test('every plugin has a row with an on/off switch that says whether it is on', 
   expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
   expect(pluginSwitch('Rhymes')).toHaveProperty('checked', false);
   expect(screen.getByText('Words that rhyme')).toBeTruthy();
+});
+
+test('a hidden plugin has no row, and Turn all on leaves it as it is', () => {
+  const calls: Calls = { turnedOn: [], turnedOff: [], presets: [], resets: 0, openedSections: [] };
+  render(<Harness chosen={[]} hiddenPlugins={new Set(['paint'])} calls={calls} />);
+
+  expect(screen.queryByRole('switch', { name: 'Paint' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Turn all on' }));
+
+  expect(calls.turnedOn.flat()).toContain('rhymes');
+  expect(calls.turnedOn.flat()).not.toContain('paint');
 });
 
 test('turning on a plugin whose needs are on turns it on at once', () => {

@@ -65,7 +65,12 @@ export async function setServerAddress(page: Page, address: string): Promise<voi
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await chooseSettingsSection(settings, 'Online');
-  await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
+  const box = settings.getByRole('textbox', { name: 'Server address' });
+  // Turning a plugin on just before rebuilds the app, which can swap the box while it is being filled.
+  await expect(async () => {
+    await box.fill(address);
+    await expect(box).toHaveValue(address, { timeout: 500 });
+  }).toPass();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await waitForStoredSettings(page);
