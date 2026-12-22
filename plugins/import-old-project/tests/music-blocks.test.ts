@@ -126,3 +126,19 @@ test('an old pitch whose octave is a word becomes our relative pitch', async () 
     slots: { name: 'fa#', octave: 'next' },
   });
 });
+
+test('an old pitch with an East Indian name becomes our pitch, which reads that name', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['pitch', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['eastindiansolfege', { value: 'pa' }], 0, 0, [1]],
+    [3, ['number', { value: 5 }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('sargam.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'music.pitch',
+    slots: { pitch: { name: 'pa', octave: 5 } },
+  });
+});
