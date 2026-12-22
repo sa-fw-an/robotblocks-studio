@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} বানানো হচ্ছে…",
       "done": "{name} তৈরি।",
-      "failed": "{name} বানানো গেল না।"
+      "failed": "{name} বানানো গেল না।",
+      "cancel": "বাতিল",
+      "cancelled": "{name} বাতিল হয়েছে।"
     },
     "toolsList": {
       "search": "টুল খোঁজো",

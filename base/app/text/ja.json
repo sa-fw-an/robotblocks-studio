@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} を作っています…",
       "done": "{name} ができました。",
-      "failed": "{name} を作れませんでした。"
+      "failed": "{name} を作れませんでした。",
+      "cancel": "キャンセル",
+      "cancelled": "{name} をキャンセルしました。"
     },
     "toolsList": {
       "search": "ツールをさがす",

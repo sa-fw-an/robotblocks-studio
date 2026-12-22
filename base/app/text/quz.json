@@ -508,7 +508,8 @@
     "export": {
       "working": "{name} ruwachkan…",
       "done": "{name} listoñam.",
-      "failed": "{name} mana ruwakuyta atirqanchu."
+      "failed": "{name} mana ruwakuyta atirqanchu.",
+      "cancel": "Cancelar"
     },
     "toolsList": {
       "search": "Huk llamk’anata maskay",

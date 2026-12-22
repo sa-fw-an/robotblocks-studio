@@ -537,7 +537,9 @@
     "export": {
       "working": "{name} を つくって います…",
       "done": "{name} が できました。",
-      "failed": "{name} を つくれませんでした。"
+      "failed": "{name} を つくれませんでした。",
+      "cancel": "やめる",
+      "cancelled": "{name} を やめました。"
     },
     "toolsList": {
       "search": "ツールを さがす",

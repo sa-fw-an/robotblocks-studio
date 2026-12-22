@@ -44,9 +44,24 @@ const NOTHING: ExporterDefinition = {
   },
 };
 
+// Shows its bar half full, then works until the user cancels.
+const LONG: ExporterDefinition = {
+  ...COUNT,
+  name: 'long',
+  label: 'sea.long',
+  run: (_project, ctx) => {
+    ctx.showProgress(0.5);
+    return new Promise((resolve) => {
+      ctx.signal.addEventListener('abort', () => {
+        resolve(undefined);
+      });
+    });
+  },
+};
+
 const SEA_WITH_EXPORTS: PluginContents = {
   ...SEA_WITH_PIECES,
-  exporters: [RENDERED, NOTHING, COUNT],
+  exporters: [RENDERED, NOTHING, COUNT, LONG],
 };
 
 // Opens the project menu and its Export… list, and gives back the list.
@@ -81,7 +96,12 @@ test('Export… lists the file types A to Z, each with its file ending', async (
     .getAllByRole('button')
     .map((button) => button.textContent);
 
-  expect(names).toEqual(['CountA .txt file', 'NothingA .txt file', 'RenderedA .mid file']);
+  expect(names).toEqual([
+    'CountA .txt file',
+    'LongA .txt file',
+    'NothingA .txt file',
+    'RenderedA .mid file',
+  ]);
 });
 
 test('picking a file type stops the program, exports this project and downloads it named after the project', async () => {
@@ -133,5 +153,21 @@ test('an exporter with nothing to save shows only its own message, and nothing d
     expect(notifications.read()).toHaveLength(1);
   });
   expect(screen.queryByText("Nothing couldn't be made.")).toBeNull();
+  expect(downloads).toEqual([]);
+});
+
+test('a long export shows a bar, and Cancel ends it with no download', async () => {
+  const downloads = catchDownloads();
+  const { list, announcer } = await openExports();
+  fireEvent.click(within(list).getByText('Long'));
+  const bar = await screen.findByRole('progressbar', { name: 'Making Long…' });
+  expect(bar).toHaveProperty('value', 0.5);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  await waitFor(() => {
+    expect(screen.queryByRole('progressbar')).toBeNull();
+  });
+  expect(announcer.read().polite).toBe('Long was cancelled.');
   expect(downloads).toEqual([]);
 });

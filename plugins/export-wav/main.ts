@@ -1,21 +1,20 @@
 import { definePlugin } from '@rbs/plugin-api';
-import type { SoundRenderService } from '../sound/services';
-import { writeWav } from './wav-file';
+import type { ExportCtx } from '@rbs/plugin-api';
+import { longestSeconds } from './longest-seconds';
+import { renderWav } from './render-wav';
+import { isSound, TAIL_SECONDS } from './sound-pieces';
 
-// CD quality, the rate most music programs expect.
-const SAMPLE_RATE = 44100;
-// The last notes and effects fade out in this tail.
-const TAIL_SECONDS = 1.5;
-// The offline renderer holds the whole song in memory, so a WAV is cut at 10 minutes on
-// computers and 3 minutes on phones and tablets. A `forever` program is cut there too.
-const COMPUTER_LONGEST_SECONDS = 600;
-const TOUCH_LONGEST_SECONDS = 180;
-// The bookings that make a sound: a note or a drum hit.
-const SOUNDS = ['sound.note', 'sound.hit'];
-
-// A finger as the main pointer means a phone or a tablet.
-function longestSeconds(): number {
-  return matchMedia('(pointer: coarse)').matches ? TOUCH_LONGEST_SECONDS : COMPUTER_LONGEST_SECONDS;
+// One headless render finds what plays and how long; the sound plugin then plays exactly those bookings offline.
+async function makeWav(ctx: ExportCtx): Promise<Blob | undefined> {
+  const longest = longestSeconds();
+  const render = await ctx.render({ maxTime: longest });
+  const bookings = render.bookings.filter((booking) => booking.name.startsWith('sound.'));
+  // A silent file would only puzzle the user, so the export stops and says why.
+  if (!bookings.some(isSound)) {
+    ctx.api.notify('nothingToSave', { kind: 'warning' });
+    return undefined;
+  }
+  return renderWav(ctx, bookings, Math.min(render.endTime + TAIL_SECONDS, longest));
 }
 
 export default definePlugin({
@@ -25,20 +24,7 @@ export default definePlugin({
       label: 'export-wav.label',
       extension: 'wav',
       mimeType: 'audio/wav',
-      // One render finds what plays and how long; the sound plugin then plays exactly those bookings offline.
-      async run(_project, ctx) {
-        const longest = longestSeconds();
-        const render = await ctx.render({ maxTime: longest });
-        const bookings = render.bookings.filter((booking) => booking.name.startsWith('sound.'));
-        // A silent file would only puzzle the user, so the export stops and says why.
-        if (!bookings.some((booking) => SOUNDS.includes(booking.name))) {
-          ctx.api.notify('nothingToSave', { kind: 'warning' });
-          return undefined;
-        }
-        const seconds = Math.min(render.endTime + TAIL_SECONDS, longest);
-        const renderer = ctx.api.services.get<SoundRenderService>('sound.render');
-        return writeWav(await renderer.renderOffline(bookings, seconds, SAMPLE_RATE));
-      },
+      run: (_project, ctx) => makeWav(ctx),
     },
   ],
 });

@@ -508,7 +508,9 @@
     "export": {
       "working": "יוצר את {name}…",
       "done": "{name} מוכן.",
-      "failed": "לא הצלחנו ליצור את {name}."
+      "failed": "לא הצלחנו ליצור את {name}.",
+      "cancel": "ביטול",
+      "cancelled": "{name} בוטל."
     },
     "toolsList": {
       "search": "חפש כלי",

@@ -1,7 +1,7 @@
-import { exportProject } from '@rbs/app';
 import { definePlugin } from '@rbs/plugin-api';
 import type { NoteBooking, SoundService } from '../../../plugins/sound/services';
 import { makeEnglishFindText } from '../src/player/player-words';
+import { exportFile } from './export-base';
 import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
 
 // A sound plugin that records each sound in a render, as the real one does, but needs no audio.
@@ -47,7 +47,7 @@ export async function exportSheetMusicNoticed(
   // Drum names in the files are words, so the exports are made in English, the app's first language.
   base.setWords(makeEnglishFindText());
   openProject(base, readTestFile(`projects/${projectFile}`));
-  const file = await exportProject(
+  const file = await exportFile(
     {
       kernel: base.kernel,
       readProject: () => base.program.read(),
@@ -60,7 +60,6 @@ export async function exportSheetMusicNoticed(
       playerPage: () => Promise.resolve(''),
     },
     exporter,
-    'Untitled',
   );
   if (file === undefined) throw new Error(`${exporter} saved nothing`);
   return { text: new TextDecoder().decode(file.bytes), notified: base.notified };

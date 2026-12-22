@@ -369,7 +369,9 @@
     "export": {
       "working": "Creando {name}…",
       "done": "{name} está listo.",
-      "failed": "No se pudo crear {name}."
+      "failed": "No se pudo crear {name}.",
+      "cancel": "Cancelar",
+      "cancelled": "Se canceló {name}."
     },
     "toolsList": {
       "search": "Buscar una herramienta",

@@ -508,7 +508,8 @@
     "export": {
       "working": "Ana m eme {name}…",
       "done": "{name} adịla njikere.",
-      "failed": "Enweghị ike ime {name}."
+      "failed": "Enweghị ike ime {name}.",
+      "cancel": "Kagbuo"
     },
     "toolsList": {
       "search": "Chọta ngwaọrụ",
