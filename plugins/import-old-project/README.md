@@ -27,7 +27,7 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 - **A plain rule** (`logic-rules.ts`, `art-rules.ts`, `music-rules.ts`, `sound-rules.ts`,
   `more-rules.ts`): our block's name, a slot for each argument and a mouth for each clamp. Literal
-  blocks (numbers, words, solfège, drum, noise, instrument, chord, temperament, filter and wave
+  blocks (numbers, words, solfège, East Indian pitch names, drum, noise, instrument, chord, temperament, filter and wave
   names, colours) become slot values (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`,
   `noise2` is `brown-noise`, `dominant 7th` is `dominant-seventh`, `just intonation` is `just`. A
   chord name the old app didn't know played its default chord, so it becomes `major`. A divide of

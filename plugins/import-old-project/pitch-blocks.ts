@@ -8,7 +8,7 @@ import { asText, isLiteral, readLiteral, toPitchName } from './old-values';
 
 // A pitch typed with no octave is in octave 4, in the old app and in our pitch slot.
 const DEFAULT_OCTAVE = 4;
-const PITCH_NAME_BLOCKS = new Set(['solfege', 'notename', 'text']);
+const PITCH_NAME_BLOCKS = new Set(['solfege', 'notename', 'eastindiansolfege', 'text']);
 // The old words for an octave counted from the last note.
 const OCTAVE_WORDS = ['current', 'next', 'previous'];
 const SCALE_DEGREE = /^(\d+)\s*([♯♭#b]?)$/;
