@@ -29,12 +29,12 @@ export function valueText(value: PlainValue, yesNo: { yes: string; no: string })
   return parts.length === 0 ? NO_VALUE : parts.join(' ');
 }
 
-// The Harmony row reads these, so the table leaves them out of its columns.
-const HARMONY_ONLY_FIELDS = ['music.sounding'];
+// Only the Harmony row and the Oscilloscope read these, so the table leaves them out of its columns.
+const HIDDEN_FIELDS = ['music.sounding', 'turtle.penColor'];
 
-/** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear, but those only the Harmony row reads. */
+/** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear, but those not made for the table. */
 export function listFields(threads: readonly ThreadStatus[]): string[] {
   const fields = new Set<string>();
   for (const thread of threads) for (const field of Object.keys(thread.fields)) fields.add(field);
-  return [...fields].filter((field) => !HARMONY_ONLY_FIELDS.includes(field));
+  return [...fields].filter((field) => !HIDDEN_FIELDS.includes(field));
 }

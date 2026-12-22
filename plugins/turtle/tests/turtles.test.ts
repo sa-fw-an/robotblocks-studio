@@ -91,11 +91,16 @@ test('shared memory starts with no turtles and no ♪, so Play sends every turtl
   expect(memory.shared).toEqual({ turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 });
 });
 
-test('the Status tool sees where the turtle a thread drives is and which way it faces', () => {
+test('the tools see where the turtle a thread drives is, which way it faces and its pen colour', () => {
   const thread = makeFakeThread(makeFakeRun(), 's1');
   runBlock(forward, thread, { steps: 40 });
 
   const fields = memory.statusFields?.(thread.ctx.memory(memory), thread.ctx.sharedMemory(memory));
 
-  expect(fields).toEqual({ x: 0, y: 40, heading: 0 });
+  expect(fields).toEqual({
+    x: 0,
+    y: 40,
+    heading: 0,
+    penColor: { hue: 0, shade: 50, grey: 100 },
+  });
 });
