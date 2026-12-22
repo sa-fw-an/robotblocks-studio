@@ -21,6 +21,9 @@ function noteLines(api: PluginApi, notes: NoteStats): Line[] {
     { label: find('highest'), value: notes.highest.text },
     { label: find('noteNames'), value: notes.noteNames.join(find('listSeparator')) },
   ];
+  if (notes.dupletCount > 0) {
+    lines.push({ label: find('duplets'), value: String(notes.dupletCount) });
+  }
   if (notes.tripletCount > 0) {
     lines.push({ label: find('triplets'), value: String(notes.tripletCount) });
   }
@@ -28,6 +31,10 @@ function noteLines(api: PluginApi, notes: NoteStats): Line[] {
     lines.push({ label: find('quintuplets'), value: String(notes.quintupletCount) });
   }
   return lines;
+}
+
+function restLines(api: PluginApi, restCount: number): Line[] {
+  return restCount === 0 ? [] : [{ label: api.text.find('rests'), value: String(restCount) }];
 }
 
 function moveLines(api: PluginApi, moves: MoveStats): Line[] {
@@ -49,6 +56,7 @@ function listLines(api: PluginApi, played: PlayedStats): Line[] {
   const seconds = played.seconds.toFixed(SECONDS_DECIMALS);
   return [
     ...noteLines(api, played.notes),
+    ...restLines(api, played.notes.restCount),
     drumLine(api, played.notes.drumHits),
     ...moveLines(api, played.moves),
     {

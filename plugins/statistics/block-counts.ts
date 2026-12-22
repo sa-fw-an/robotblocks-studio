@@ -23,3 +23,12 @@ export function countBlocksByPlugin(
     (first, second) => second.count - first.count || first.title.localeCompare(second.title),
   );
 }
+
+/** How many blocks from one palette, by its full name like `music.ornament`, the project uses. */
+export function countBlocksOfPalette(
+  project: Project,
+  palette: string,
+  paletteOf: (blockName: string) => string | undefined,
+): number {
+  return Object.values(project.blocks).filter(({ name }) => paletteOf(name) === palette).length;
+}
