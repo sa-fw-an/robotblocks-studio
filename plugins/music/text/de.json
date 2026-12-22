@@ -55,7 +55,8 @@
     "seventh": "Septime",
     "down-third": "Terz abwärts",
     "down-sixth": "Sexte abwärts",
-    "define-mode": "Modus festlegen"
+    "define-mode": "Modus festlegen",
+    "define-chord": "Akkord definieren"
   },
   "errors": {
     "notNoteValue": "Ein Notenwert muss eine Zahl sein, wie 1/4, aber hier steht '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "Es gibt keine Aktion mit dem Namen '{name}'.",
     "notTemperament": "'{value}' ist kein Temperament, das dieser Block benutzen kann. Ein eigenes braucht Verhältnisse wie 1/1 9/8 5/4 in der Einstellung für das eigene Temperament.",
     "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks.",
+    "noChord": "Es gibt keinen Akkord namens '{name}'. Mach ihn zuerst mit Akkord definieren.",
     "needsStage": "Dieser Block braucht das Plugin Bühne. Schalte es in den Einstellungen ein."
   },
   "settings": {
@@ -835,7 +837,8 @@
       "dominant-seventh": "Dominantseptakkord",
       "minor-major-seventh": "Moll-Dur-Septakkord",
       "diminished-seventh": "verminderter Septakkord",
-      "half-diminished-seventh": "halbverminderter Septakkord"
+      "half-diminished-seventh": "halbverminderter Septakkord",
+      "custom": "eigener"
     }
   },
   "arpeggio": {
@@ -865,8 +868,24 @@
       "dominant-seventh": "Dominantseptakkord",
       "minor-major-seventh": "Moll-Dur-Septakkord",
       "diminished-seventh": "verminderter Septakkord",
-      "half-diminished-seventh": "halbverminderter Septakkord"
+      "half-diminished-seventh": "halbverminderter Septakkord",
+      "custom": "eigener"
     }
+  },
+  "define-chord": {
+    "label": "Akkord definieren",
+    "slots": {
+      "name": "Name"
+    },
+    "help": "Macht aus den Akkordtönen darin einen Akkord mit einem Namen. Benutze den Namen in Akkord oder Arpeggio."
+  },
+  "chord-note": {
+    "label": "Akkordton",
+    "slots": {
+      "steps": "Tonleiterschritte",
+      "semitones": "Halbtöne"
+    },
+    "help": "In Akkord definieren: ein Ton des Akkords, so viele Tonleiterschritte und Halbtöne über seinem Grundton, oder darunter bei weniger als 0."
   },
   "doubly": {
     "label": "doppelt",

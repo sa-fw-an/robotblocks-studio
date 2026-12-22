@@ -835,7 +835,8 @@
       "dominant-seventh": "dominant nke asaa",
       "minor-major-seventh": "obere-isi nke asaa",
       "diminished-seventh": "belatara nke asaa",
-      "half-diminished-seventh": "ọkara belatara nke asaa"
+      "half-diminished-seventh": "ọkara belatara nke asaa",
+      "custom": "nke gị"
     }
   },
   "arpeggio": {
@@ -865,7 +866,8 @@
       "dominant-seventh": "dominant nke asaa",
       "minor-major-seventh": "obere-isi nke asaa",
       "diminished-seventh": "belatara nke asaa",
-      "half-diminished-seventh": "ọkara belatara nke asaa"
+      "half-diminished-seventh": "ọkara belatara nke asaa",
+      "custom": "nke gị"
     }
   },
   "doubly": {

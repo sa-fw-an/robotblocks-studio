@@ -220,6 +220,10 @@ export type MusicThreadMemory = {
   modes: Record<string, DefinedMode>;
   // While `define-mode` runs its mouth, the pitch numbers of the pitches inside are collected here instead of played.
   definingMode: number[] | null;
+  // Chords made by `define-chord`, by name.
+  chords: Record<string, ChordNote[]>;
+  // While `define-chord` runs its mouth, the chord notes inside are collected here.
+  definingChord: ChordNote[] | null;
   // Octaves added to every pitch from `set-octave` on, after its other changes.
   octaveShift: number;
   // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first.
@@ -301,6 +305,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchNumberZero: { name: 'C', octave: 4 },
     modes: {},
     definingMode: null,
+    chords: {},
+    definingChord: null,
     octaveShift: 0,
     pitchChanges: [],
     semitoneIntervals: [],
@@ -327,6 +333,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'volume',
     'temperament',
     'modes',
+    'chords',
     'pitchNumberZero',
   ],
   // For the status tool: where each thread is in the music, and how it sounds.

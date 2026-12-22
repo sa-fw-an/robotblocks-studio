@@ -46,10 +46,12 @@ import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
 import movableDoBlock from './blocks/movable-do';
 import scalarIntervalBlock from './blocks/scalar-interval';
+import defineChordBlock from './blocks/define-chord';
 import defineModeBlock from './blocks/define-mode';
 import semitoneIntervalBlock from './blocks/semitone-interval';
 import ratioIntervalBlock from './blocks/ratio-interval';
 import chordBlock from './blocks/chord';
+import chordNoteBlock from './blocks/chord-note';
 import arpeggioBlock from './blocks/arpeggio';
 import doublyBlock from './blocks/doubly';
 import setTemperamentBlock from './blocks/set-temperament';
@@ -183,6 +185,8 @@ export default definePlugin({
     ratioIntervalBlock,
     chordBlock,
     arpeggioBlock,
+    defineChordBlock,
+    chordNoteBlock,
     doublyBlock,
     setTemperamentBlock,
     keyBlock,

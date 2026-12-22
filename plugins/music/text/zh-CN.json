@@ -55,7 +55,8 @@
     "seventh": "七度",
     "down-third": "向下三度",
     "down-sixth": "向下六度",
-    "define-mode": "定义调式"
+    "define-mode": "定义调式",
+    "define-chord": "定义和弦"
   },
   "errors": {
     "notNoteValue": "音符时值必须是数字，比如 1/4，但收到的是“{value}”。",
@@ -66,6 +67,7 @@
     "noAction": "没有叫“{name}”的动作。",
     "notTemperament": "“{value}”不是这个积木能用的音律。自定义音律需要在自定义音律设置里写比率，比如 1/1 9/8 5/4。",
     "notChoice": "“{value}”不是这个积木的选项之一。",
+    "noChord": "没有叫“{name}”的和弦。请先用定义和弦做出它。",
     "needsStage": "这个积木需要舞台插件。请在设置里打开它。"
   },
   "settings": {
@@ -835,7 +837,8 @@
       "dominant-seventh": "属七和弦",
       "minor-major-seventh": "小大七和弦",
       "diminished-seventh": "减七和弦",
-      "half-diminished-seventh": "半减七和弦"
+      "half-diminished-seventh": "半减七和弦",
+      "custom": "自定义"
     }
   },
   "arpeggio": {
@@ -865,8 +868,24 @@
       "dominant-seventh": "属七和弦",
       "minor-major-seventh": "小大七和弦",
       "diminished-seventh": "减七和弦",
-      "half-diminished-seventh": "半减七和弦"
+      "half-diminished-seventh": "半减七和弦",
+      "custom": "自定义"
     }
+  },
+  "define-chord": {
+    "label": "定义和弦",
+    "slots": {
+      "name": "名称"
+    },
+    "help": "用里面的和弦音按名称做出一个和弦。在和弦或琶音里使用这个名称。"
+  },
+  "chord-note": {
+    "label": "和弦音",
+    "slots": {
+      "steps": "音阶级数",
+      "semitones": "半音数"
+    },
+    "help": "在定义和弦里：和弦的一个音，比根音高这么多音阶级数和半音；小于 0 时比根音低。"
   },
   "doubly": {
     "label": "双倍",

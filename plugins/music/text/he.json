@@ -55,7 +55,8 @@
     "seventh": "ספטימה",
     "down-third": "טרצה למטה",
     "down-sixth": "סקסטה למטה",
-    "define-mode": "הגדר מודוס"
+    "define-mode": "הגדר מודוס",
+    "define-chord": "הגדר אקורד"
   },
   "errors": {
     "notNoteValue": "ערך תו צריך להיות מספר, כמו 1/4, אבל התקבל '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "אין פעולה בשם '{name}'.",
     "notTemperament": "'{value}' הוא לא טמפרמנט שהבלוק הזה יכול להשתמש בו. טמפרמנט מותאם אישית צריך יחסים כמו 1/1 9/8 5/4 בהגדרת הטמפרמנט המותאם אישית.",
     "notChoice": "'{value}' הוא לא אחת מהבחירות של הבלוק הזה.",
+    "noChord": "אין אקורד בשם '{name}'. צור אותו קודם עם הגדר אקורד.",
     "needsStage": "הבלוק הזה צריך את התוסף במה. הפעל אותו בהגדרות."
   },
   "settings": {
@@ -835,7 +837,8 @@
       "dominant-seventh": "דומיננט 7",
       "minor-major-seventh": "מינור-מז'ור 7",
       "diminished-seventh": "ספטימה מוקטנת",
-      "half-diminished-seventh": "חצי מוקטן 7"
+      "half-diminished-seventh": "חצי מוקטן 7",
+      "custom": "מותאם אישית"
     }
   },
   "arpeggio": {
@@ -865,8 +868,24 @@
       "dominant-seventh": "דומיננט 7",
       "minor-major-seventh": "מינור-מז'ור 7",
       "diminished-seventh": "ספטימה מוקטנת",
-      "half-diminished-seventh": "חצי מוקטן 7"
+      "half-diminished-seventh": "חצי מוקטן 7",
+      "custom": "מותאם אישית"
     }
+  },
+  "define-chord": {
+    "label": "הגדר אקורד",
+    "slots": {
+      "name": "שם"
+    },
+    "help": "יוצר אקורד מתווי האקורד שבתוכו, לפי שם. השתמש בשם בבלוק אקורד או ארפג'ו."
+  },
+  "chord-note": {
+    "label": "תו אקורד",
+    "slots": {
+      "steps": "צעדי סולם",
+      "semitones": "חצאי טונים"
+    },
+    "help": "בתוך הגדר אקורד: תו אחד של האקורד, במספר כזה של צעדי סולם וחצאי טונים מעל תו היסוד, או מתחתיו אם המספר קטן מ-0."
   },
   "doubly": {
     "label": "כפליים",
