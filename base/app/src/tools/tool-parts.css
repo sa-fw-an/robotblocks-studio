@@ -226,6 +226,35 @@
   margin-inline-start: auto;
 }
 
+/* In an action bar it keeps its corner of the first row, also when the other buttons wrap. */
+.rbs-tool-actions:has(> .rbs-tool-more) {
+  position: relative;
+  padding-inline-end: 3.25rem;
+}
+
+.rbs-tool-actions > .rbs-tool-more {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+/* Undo's words stay for screen readers when a narrow window shows only its icon. */
+@container (max-width: 26rem) {
+  .rbs-tool-undo .rbs-tool-words {
+    position: absolute;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The smallest phones get tighter buttons, so three of them still share the row with the ⋯ menu. */
+@container (max-width: 23rem) {
+  .rbs-tool-body .rbs-tool-actions > button {
+    padding-inline: 0.5rem;
+  }
+}
+
 .rbs-tool-menu {
   position: absolute;
   inset-inline-end: 0;

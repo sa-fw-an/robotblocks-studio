@@ -113,7 +113,7 @@ Every button, box and dropdown in a tool window is already compact and in the th
 
 Every tool window follows one layout, the **tool recipe**, so a learner who knows one tool knows them all:
 
-1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end.
+1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end, which stays on the first row. On a phone, Undo in the bar shows only its icon.
 2. The work in the middle. It fills the window and reflows when the window is narrow or docked.
 3. A status line at the foot that says how things went.
 
