@@ -59,6 +59,20 @@ test('the old custom chord becomes a define chord just before the block that pla
   });
 });
 
+test('the old weighted partials holder becomes ours, with its partials and notes inside', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['harmonic', {}], 0, 0, [0, 2, null]],
+    [2, ['partial', {}], 0, 0, [1, 3, null]],
+    [3, ['number', { value: 0.2 }], 0, 0, [2]],
+  ];
+
+  const { project } = await openAsProject('partials.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'timbre.weighted-partials', inside: { do: 'b2' } });
+  expect(project.blocks.b2).toEqual({ name: 'timbre.partial', slots: { weight: 0.2 } });
+});
+
 test('doubly before an augmented interval adds a semitone, as the old block does', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],

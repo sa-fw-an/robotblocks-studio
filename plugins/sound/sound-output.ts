@@ -33,6 +33,7 @@ export type VoiceRequest = {
   endLoudness?: number;
   vibrato?: { depth: number; rateHz: number };
   effects?: SoundEffect[];
+  partials?: number[];
   glide?: { fromHz: number; seconds: number };
   // The thread's last note on this synth was still fading out, so this one carries straight on
   // from it, as one synth per thread does when it plays its next note.

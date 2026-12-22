@@ -73,6 +73,8 @@ export type PlannedNote = {
   pan: number;
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
+  // How loud each harmonic is, 0 to 1. Empty keeps the instrument's own.
+  partials: number[];
   glide: PlannedGlide | null;
   neighbour: PlannedNeighbour | null;
   // Inside a tie, the hertz of the pitches still sounding from the note before, which are not struck again.
@@ -211,6 +213,8 @@ export type MusicThreadMemory = {
   glide: { length: Fraction; lastHz: number | null } | null;
   // Each pitch inside plays as this harmonic instead: 1 is twice its hertz, 2 three times, 0 the pitch itself.
   harmonic: number;
+  // Inside timbre's `weighted-partials`, how loud each harmonic of a note is, 0 to 1, the note itself first; null outside.
+  partials: number[] | null;
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
@@ -300,6 +304,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     neighbour: null,
     glide: null,
     harmonic: 0,
+    partials: null,
     effects: [],
     temperament: null,
     pitchNumberZero: { name: 'C', octave: 4 },

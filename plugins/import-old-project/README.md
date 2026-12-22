@@ -89,6 +89,8 @@ blocks work this way on purpose:
 - **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
 - **An arc with a negative radius** turns the block red here.
 - **The old hidden "set synth volume" holder** has no holder here, so it stays a placeholder.
+- **The old weighted partials** played a note an octave or more too high when a partial after the first
+  weighed 1. Ours keeps the written pitch.
 - **The old debugger block** paused only in slow or step mode; our breakpoint pauses on any run.
 - **The old note value blocks of a turtle** gave 4 for a quarter note in some cases and 1/4 in
   others; ours always gives the note value, 1/4.

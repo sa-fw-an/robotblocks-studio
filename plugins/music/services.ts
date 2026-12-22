@@ -27,6 +27,10 @@ export type MusicService = {
   mapPitchesToDrum(ctx: BlockCtx, drum: string): MayPause<Signal | undefined>;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
+  /** Runs the block's `do` mouth, where the weights given with `addPartial` replace each synth's own harmonics (timbre's `weighted-partials`). */
+  playWithPartials(ctx: BlockCtx): MayPause<Signal | undefined>;
+  /** Sets how loud the next harmonic is, 0 to 1, in the notes after it inside `playWithPartials`; the first is the note itself. Outside, it does nothing. */
+  addPartial(ctx: BlockCtx, weight: number): void;
   /** What a running thread has played so far, for turtle's `get-value`. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
   /** What the thread of this start stack has played, for ensemble's blocks: so far, or by its end once it has ended. Undefined if the stack hasn't run. */

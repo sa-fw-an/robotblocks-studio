@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Crée ton propre instrument à partir d'un synthé, d'une enveloppe et de filtres, puis joue-le avec définir l'instrument.",
+  "templates": {
+    "weighted-partials": "partiels pondérés"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "poids"
     },
-    "help": "Dans un bloc timbre : le volume de l'harmonique suivante, de 0 à 1. Le premier partiel est la note elle-même."
+    "help": "Dans un bloc timbre ou partiels pondérés : le volume de l'harmonique suivante, de 0 à 1. Le premier partiel est la note elle-même."
+  },
+  "weighted-partials": {
+    "label": "partiels pondérés",
+    "help": "Joue les notes à l'intérieur avec un synthé fait des partiels placés avant elles : chaque partiel donne le volume de l'harmonique suivante. Les instruments enregistrés gardent leur son."
   },
   "tool": {
     "title": "Timbre",

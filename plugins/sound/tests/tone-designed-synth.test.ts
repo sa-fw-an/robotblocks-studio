@@ -165,3 +165,17 @@ test("the design's effects play before the note's own, and its vibrato when the 
   expect(madeWith('LFO')).toMatchObject([{ frequency: 16 }]);
   expect(heard.calls).toContain('Synth plays through 3 nodes');
 });
+
+test("a note's partials replace the harmonics of a ready-made synth", () => {
+  startSynthVoice('electronic', { ...NOTE, partials: [1, 0.2] }, OUTPUT);
+
+  expect(heard.calls).toContain('AMSynth partials [1,0.2]');
+});
+
+test("a note's partials win over its timbre's own", () => {
+  startDesignedVoice({ ...PLAIN, partials: [1, 1] }, { ...NOTE, partials: [1, 0.2] }, OUTPUT);
+
+  expect(heard.calls.filter((call) => call.includes('partials'))).toEqual([
+    'Synth partials [1,0.2]',
+  ]);
+});

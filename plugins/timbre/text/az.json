@@ -1,6 +1,9 @@
 {
   "title": "Tembr",
   "description": "Sintezator, zərf və filtrlərdən öz musiqi alətini qur, sonra onu musiqi alətini təyin et bloku ilə çal.",
+  "templates": {
+    "weighted-partials": "çəkili harmoniklər"
+  },
   "timbre": {
     "label": "tembr",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "çəki"
     },
-    "help": "Tembr blokunun içində: növbəti harmonikin nə qədər gur olduğu, 0-dan 1-ə qədər. Birinci tərkib hissəsi notanın özüdür."
+    "help": "Tembr və ya çəkili harmoniklər blokunun içində: növbəti harmonikin nə qədər gur olduğu, 0-dan 1-ə qədər. Birinci tərkib hissəsi notanın özüdür."
+  },
+  "weighted-partials": {
+    "label": "çəkili harmoniklər",
+    "help": "İçindəki notları onlardan əvvəl qoyduğun tərkib hissələrindən düzələn sintezatorla çalır: hər biri növbəti harmonikin nə qədər gur olduğunu deyir. Yazılmış alətlər öz səsini saxlayır."
   },
   "tool": {
     "title": "Tembr",

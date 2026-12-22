@@ -6,8 +6,24 @@ import { TimbreTool } from './tools/timbre-tool';
 import { adjustIncoming } from './incoming';
 import { upgrades } from './upgrades';
 
+// The note alone, then its second and third harmonics, each softer.
+const SOFTER_AND_SOFTER = [1, 0.2, 0.01];
+
 export default definePlugin({
   blocks: Object.values(TIMBRE_BLOCKS),
+  templates: [
+    {
+      name: 'weighted-partials',
+      palette: 'music.tone',
+      block: {
+        name: 'timbre.weighted-partials',
+        inside: {
+          do: SOFTER_AND_SOFTER.map((weight) => ({ name: 'timbre.partial', slots: { weight } })),
+        },
+      },
+      insteadOf: 'timbre.weighted-partials',
+    },
+  ],
   adjustIncoming,
   upgrades,
   tools: [

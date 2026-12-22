@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument.",
+  "templates": {
+    "weighted-partials": "weighted partials"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "weight"
     },
-    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "help": "Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+  },
+  "weighted-partials": {
+    "label": "weighted partials",
+    "help": "Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   "tool": {
     "title": "Timbre",

@@ -1,6 +1,9 @@
 {
   "title": "Klangfarbe",
   "description": "Gestalte dein eigenes Instrument aus einem Synthesizer, einer Hüllkurve und Filtern und spiel es dann mit Setze Instrument.",
+  "templates": {
+    "weighted-partials": "gewichtete Teiltöne"
+  },
   "timbre": {
     "label": "Timbre",
     "slots": {
@@ -79,7 +82,11 @@
     "slots": {
       "weight": "Stärke"
     },
-    "help": "In einem Timbre-Block: wie laut der nächste Oberton ist, von 0 bis 1. Der erste Teilton ist die Note selbst."
+    "help": "In einem Timbre-Block oder in gewichteten Teiltönen: wie laut der nächste Oberton ist, von 0 bis 1. Der erste Teilton ist die Note selbst."
+  },
+  "weighted-partials": {
+    "label": "gewichtete Teiltöne",
+    "help": "Spielt die Noten darin auf einem Synthesizer aus den Teiltönen, die du davor setzt: Jeder Teilton sagt, wie laut der nächste Oberton ist. Aufgenommene Instrumente behalten ihren Klang."
   },
   "tool": {
     "title": "Klangfarbe",
