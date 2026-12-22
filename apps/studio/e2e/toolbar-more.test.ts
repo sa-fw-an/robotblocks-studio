@@ -54,6 +54,18 @@ test('the buttons at the end show their words while the toolbar has room, and on
   expect(await buttonsOutside(page)).toEqual([]);
 });
 
+test('Play shows its word on a wide window and on a phone, where the run buttons have their own row', async ({
+  page,
+}) => {
+  await openApp(page);
+  const play = toolbar(page).getByRole('button', { name: 'Play' });
+
+  for (const size of [WIDE, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await expect(play.getByText('Play')).toBeVisible();
+  }
+});
+
 test('on a narrow window plugin pieces move into More, and every button stays inside the toolbar', async ({
   page,
 }) => {

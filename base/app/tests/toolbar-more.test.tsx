@@ -32,7 +32,7 @@ beforeEach(() => {
     if (this.classList.contains('rbs-run')) return RUN_WIDTH;
     if (!this.classList.contains('rbs-space-item')) return 0;
     if (this.childElementCount === 0) return 0;
-    const hasWords = this.closest('.rbs-toolbar[data-words] .rbs-toolbar-end') !== null;
+    const hasWords = this.closest('.rbs-toolbar[data-words="all"] .rbs-toolbar-end') !== null;
     return hasWords ? ITEM_WIDTH + WORDS_WIDTH : ITEM_WIDTH;
   });
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function width(
@@ -97,6 +97,13 @@ async function showToolbar(room: number): Promise<void> {
   await showWindow({ contents });
 }
 
+function resizeTo(room: number): void {
+  sizes.room = room;
+  act(() => {
+    for (const resized of resizeListeners) resized();
+  });
+}
+
 // A moved piece has no toolbar button, so its item is marked moved and holds only its view.
 function isMoved(name: string): boolean {
   const item = document.querySelector(`[data-rbs-target="sea.${name}"]`);
@@ -116,16 +123,15 @@ test('when every piece fits there is no More button', async () => {
 });
 
 // The end's six buttons take 180 px more with words, and Pause will need 48 px: 500 + 180 + 48 in all.
-test('the buttons at the end show their words only when all of them fit, with room for Pause', async () => {
+test('all the words show only when they fit with room for Pause, then Play’s alone, then none', async () => {
   await showToolbar(728);
   const toolbar = screen.getByRole('banner');
   expect(toolbar.dataset.words).toBe('all');
 
-  sizes.room = 727;
-  act(() => {
-    for (const resized of resizeListeners) resized();
-  });
+  resizeTo(727);
+  expect(toolbar.dataset.words).toBe('play');
 
+  resizeTo(547);
   expect(toolbar.dataset.words).toBeUndefined();
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
 });

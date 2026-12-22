@@ -75,21 +75,40 @@ function roomForPause(header: HTMLElement): number {
   return header.querySelector('.rbs-run[data-state="stopped"]') === null ? 0 : PAUSE_WIDTH;
 }
 
-// Shows the words beside the end's icons, and takes them away again when they don't fit. The words change
-// widths, so they are tried on the page itself; it all happens before the paint, so nothing flickers.
-function showWordsIfTheyFit(
+// Which buttons show their words beside their icons: all of them, or Play alone.
+type WordsShown = 'all' | 'play';
+
+// Whether the toolbar still fits with these words. They change widths, so they are tried on the page itself,
+// all before the paint, so nothing flickers.
+function doWordsFit(
   header: HTMLElement,
+  words: WordsShown,
   bare: ToolbarRoom,
   pieces: PlacedPiece[],
-  movable: readonly string[],
-): void {
-  header.dataset.words = 'all';
+): boolean {
+  header.dataset.words = words;
+  const movable = movableOf(pieces).map((placed) => placed.fullName);
   const worded = measureToolbar(header, movable);
   const shown = measurePieces(header, pieces, new Map());
   // The start keeps the width it has without words, so words never squeeze the title.
   const run = worded.run === 0 ? 0 : worded.run + roomForPause(header);
-  if (!fits({ ...worded, baseStart: bare.baseStart, run }, shown, false))
-    delete header.dataset.words;
+  return fits({ ...worded, baseStart: bare.baseStart, run }, shown, false);
+}
+
+// Play keeps its word the longest. With pieces in More, there is no room for words beside the end's icons.
+function showWordsThatFit(
+  header: HTMLElement,
+  bare: ToolbarRoom,
+  pieces: PlacedPiece[],
+  hasMore: boolean,
+): void {
+  if (!hasMore && doWordsFit(header, 'all', bare, pieces)) return;
+  // On its own row, as on a phone, the run always has room.
+  if (bare.run === 0 || (!hasMore && doWordsFit(header, 'play', bare, pieces))) {
+    header.dataset.words = 'play';
+    return;
+  }
+  delete header.dataset.words;
 }
 
 function isSameList(first: string[], second: string[]): boolean {
@@ -121,7 +140,7 @@ export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[
     const movable = shown.map((piece) => piece.fullName);
     const bare = measureToolbar(header, movable);
     const next = choosePiecesToMove(bare, shown);
-    if (next.length === 0) showWordsIfTheyFit(header, bare, pieces, movable);
+    showWordsThatFit(header, bare, pieces, next.length > 0);
     setMoved((before) => (isSameList(before, next) ? before : next));
   });
   return moved;

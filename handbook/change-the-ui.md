@@ -193,7 +193,7 @@ Keep the toolbar for the few things people need all the time: Ask AI, Help and S
 a better place, close to what they work on: the stage window, the Help menu, the Add menu or the project menu, all below.
 
 A piece with `act` and `icon` in the `toolbar.end` space gets a button from the base. Its `label` is drawn beside the
-icon while the toolbar has room. With less room only icons show, with the words as a tip, and with even less the
+icon while the toolbar has room. With less room only Play keeps its word, then only icons show, with the words as a tip, and with even less the
 button moves into More. See `plugins/ai/main.ts`.
 
 ## Add a button to the stage window
