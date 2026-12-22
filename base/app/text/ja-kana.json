@@ -170,6 +170,7 @@
     "normal": "ふつう",
     "slow": "ゆっくり",
     "speedNow": "{slow}（いまは {speed}）",
+    "emptyHint": "ブロックを ここに ドラッグするか、{examples}を ひらいてね。",
     "noStartHint": "スタート ブロックを ついかして、じっこうを おしてね。",
     "runStatus": {
       "running": "じっこうちゅう",

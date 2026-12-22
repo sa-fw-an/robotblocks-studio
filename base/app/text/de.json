@@ -141,6 +141,7 @@
     "normal": "Normal",
     "slow": "Langsam",
     "speedNow": "{slow} (gerade {speed})",
+    "emptyHint": "Zieh einen Block hierher oder öffne {examples}.",
     "noStartHint": "Füge einen Starten-Block hinzu und drück dann Spielen.",
     "runStatus": {
       "running": "Läuft",

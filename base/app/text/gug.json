@@ -141,6 +141,7 @@
     "normal": "Jepiguáva",
     "slow": "Mbegue",
     "speedNow": "{slow} (ko’ág̃a {speed})",
+    "emptyHint": "Embosyryry peteĩ bloque ápe, térã eipe'a {examples}.",
     "noStartHint": "Embojoapy peteĩ bloque Ñepyrũ, upéi emboguejy Embopu.",
     "runStatus": {
       "running": "Omba’apo hína",

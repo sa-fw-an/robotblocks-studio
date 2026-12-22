@@ -141,6 +141,7 @@
     "normal": "Sapa kuti hina",
     "slow": "Pisi pisi",
     "speedNow": "{slow} (kunan {speed})",
+    "emptyHint": "Huk bloqueta kayman aysay, utaq {examples} kichay.",
     "noStartHint": "Huk Qallariy bloqueta yapay, chaymantataq Waqachiyta ñit’iy.",
     "runStatus": {
       "running": "Purichkan",

@@ -141,6 +141,7 @@
     "normal": "Normale",
     "slow": "Lento",
     "speedNow": "{slow} (ora {speed})",
+    "emptyHint": "Trascina qui un blocco, oppure apri {examples}.",
     "noStartHint": "Aggiungi un blocco Inizio, poi premi Suona.",
     "runStatus": {
       "running": "In esecuzione",

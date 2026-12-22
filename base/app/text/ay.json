@@ -170,6 +170,7 @@
     "normal": "Sapakuti",
     "slow": "K'achata",
     "speedNow": "{slow} (jichhax {speed})",
+    "emptyHint": "Mä bloque akar qatatim, jan ukax {examples} jist'aram.",
     "noStartHint": "Mä Qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am.",
     "runStatus": {
       "running": "Sarantaski",

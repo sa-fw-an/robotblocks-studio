@@ -141,6 +141,7 @@
     "normal": "Normal",
     "slow": "Yavaş",
     "speedNow": "{slow} (şu an {speed})",
+    "emptyHint": "Buraya bir blok sürükle ya da {examples} bölümünü aç.",
     "noStartHint": "Bir başlangıç bloğu ekle, sonra Çal'a bas.",
     "runStatus": {
       "running": "Çalışıyor",
