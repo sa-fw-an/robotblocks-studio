@@ -3,6 +3,7 @@ import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { BLOCK_FONT_SIZE, MIN_BODY_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
 import { BLOCK_WORDS } from '../colors';
 import type { BlockPair } from '../colors';
+import { shapesOf } from './outline-shapes';
 import { canvasPen, makeCanvas } from './painted-texture';
 
 // The app's block outline stroke, and how deep a block is in the 3D world, in block units.
@@ -16,13 +17,6 @@ const LABEL_PIXELS = 8;
 const BLOCK_FONT = `${BLOCK_FONT_SIZE}px sans-serif`;
 const FRONT = BLOCK_DEPTH + BEVEL;
 
-function shapesOf(outline: string): THREE.Shape[] {
-  const svg = new SVGLoader().parse(
-    `<svg xmlns="http://www.w3.org/2000/svg"><path d="${outline}"/></svg>`,
-  );
-  return svg.paths.flatMap((path) => SVGLoader.createShapes(path));
-}
-
 // One geometry from many, keeping only their points; the normals are worked out again.
 function mergePositions(geometries: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const positions = geometries.flatMap((geometry) =>
@@ -34,13 +28,8 @@ function mergePositions(geometries: THREE.BufferGeometry[]): THREE.BufferGeometr
   return merged;
 }
 
-/** The dark band round the front of some shapes, like a block's outline. */
-export function frontOutline(
-  shapes: THREE.Shape[],
-  width: number,
-  color: string,
-  pointsPerCurve: number,
-) {
+// The dark band round the front of some shapes, like a block's outline.
+function frontOutline(shapes: THREE.Shape[], width: number, color: string, pointsPerCurve: number) {
   const style = SVGLoader.getStrokeStyle(width, color, 'round', 'round');
   const lines = shapes
     .flatMap((shape): THREE.Path[] => [shape, ...shape.holes])
@@ -65,7 +54,7 @@ export function blockBody(outline: string, colors: BlockPair): THREE.Group {
     color: colors.fill,
     roughness: 0.82,
     emissive: colors.fill,
-    emissiveIntensity: 0.22,
+    emissiveIntensity: 0.42,
   });
   const side = new THREE.MeshStandardMaterial({ color: colors.stroke, roughness: 0.8 });
   const slab = new THREE.Mesh(

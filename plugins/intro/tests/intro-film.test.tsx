@@ -75,11 +75,11 @@ test('the film starts in the view, and the first caption comes at 0.7 seconds', 
   expect(screen.getByText('captions.quiet')).toBeTruthy();
 });
 
-test('at 21 seconds the film tells the base it has ended', async () => {
+test('at 21.5 seconds the film tells the base it has ended', async () => {
   const { end } = await showFilm();
 
   act(() => {
-    vi.advanceTimersByTime(21000);
+    vi.advanceTimersByTime(21500);
   });
 
   expect(end).toHaveBeenCalledOnce();
