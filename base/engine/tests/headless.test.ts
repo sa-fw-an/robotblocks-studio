@@ -96,6 +96,7 @@ test('a forever program stops at the time limit', async () => {
   const result = await runHeadless(makeRunParts(foreverProject), { seed: 1, maxTime: 5 });
 
   expect(result.endReason).toBe('timeLimit');
+  expect(result.endTime).toBe(5);
   expect(saidWords(result.messages)).toHaveLength(6);
 });
 
