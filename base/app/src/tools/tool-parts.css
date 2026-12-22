@@ -240,6 +240,10 @@
 
 /* Undo's words stay for screen readers when a narrow window shows only its icon. */
 @container (max-width: 26rem) {
+  .rbs-tool-actions > .rbs-tool-undo {
+    min-width: var(--rbs-touch);
+  }
+
   .rbs-tool-undo .rbs-tool-words {
     position: absolute;
     width: 1px;

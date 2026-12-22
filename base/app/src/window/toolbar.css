@@ -271,6 +271,11 @@
   transform-origin: 50% 0;
 }
 
+/* A tool's Play is named by its words, so its keys, which `aria-keyshortcuts` gives, stay out of its name. */
+.rbs-tool-play[data-tip]::after {
+  content: attr(data-tip) / '';
+}
+
 :is(.rbs-icon-button, .rbs-square-button, .rbs-preset-card, .rbs-tool-play)[data-tip]:is(
     :focus-visible,
     :has(:focus-visible)
