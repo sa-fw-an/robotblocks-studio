@@ -8,7 +8,6 @@ import { PlanetPage } from './planet-page';
 import { usePlanet } from './use-planet';
 import './planet-page.css';
 import './planet-cards.css';
-import './planet-covers.css';
 import './planet-sheets.css';
 
 /** The globe piece's view: its menu, the Planet page and their dialogs, while each shows. The base draws the globe button. */

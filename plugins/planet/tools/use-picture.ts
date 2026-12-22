@@ -40,24 +40,25 @@ async function drawVersionPicture(
   return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
 }
 
-function usePromised(make: () => Promise<string | null>, name: string) {
-  const [picture, setPicture] = useState<string | null | undefined>(undefined);
+/** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
+export function usePromised<Value>(make: () => Promise<Value | null>, name: string) {
+  const [made, setMade] = useState<Value | null | undefined>(undefined);
   useEffect(() => {
     let isShown = true;
     void make().then(
-      (made) => {
-        if (isShown) setPicture(made);
+      (value) => {
+        if (isShown) setMade(value);
       },
       () => {
-        if (isShown) setPicture(null);
+        if (isShown) setMade(null);
       },
     );
     return () => {
       isShown = false;
     };
-    // The picture changes only with its name; `make` is a new function on every draw.
+    // The value changes only with its name; `make` is a new function on every draw.
   }, [name]);
-  return picture;
+  return made;
 }
 
 /** A project's picture on Planet as an address to show: undefined while it loads, null when it has none. */

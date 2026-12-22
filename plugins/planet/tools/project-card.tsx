@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { SharedProject } from '../read-projects';
+import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { useProjectPicture } from './use-picture';
 import type { Planet } from './use-planet';
@@ -19,11 +20,9 @@ export function ProjectCard({ planet, project, show }: ProjectCardProps): ReactN
   return (
     <li>
       <button type="button" className="planet-card" onClick={show}>
-        <ProjectPicture
-          src={picture}
-          alt={find('pictureAlt').replace('{title}', project.title)}
-          repoName={project.repoName}
-        />
+        <ProjectPicture src={picture} alt={find('pictureAlt').replace('{title}', project.title)}>
+          <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
+        </ProjectPicture>
         <span className="planet-card-body">
           <strong className="planet-card-title">{project.title}</strong>
           <span className="planet-card-meta">{makerLine(planet, project.maker)}</span>

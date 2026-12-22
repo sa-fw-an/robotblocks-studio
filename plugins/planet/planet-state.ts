@@ -4,6 +4,8 @@ import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, goToBlocks, takeHomesEntry } from './planet-address';
 import type { PlanetMemory } from './planet-memory';
+import { makeSharedBlocks } from './shared-blocks';
+import type { SharedBlocks } from './shared-blocks';
 
 /** What Planet shows now: nothing, the globe's menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
@@ -27,6 +29,8 @@ export type PlanetState = {
   hasUnsavedChanges: (project: Project) => boolean;
   /** Pictures already made or fetched, by a name like a repo's or a version's, so each is made once. */
   pictures: Map<string, Promise<string | null>>;
+  /** The projects read to draw their blocks. */
+  sharedBlocks: SharedBlocks;
   /** The drafts kept offline, opened the first time they are needed. */
   openDrafts: () => Promise<DraftStorage>;
 };
@@ -101,6 +105,7 @@ function makePlanetState(): PlanetState {
     },
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
+    sharedBlocks: makeSharedBlocks(),
     openDrafts: makeDraftOpener(),
   };
 }

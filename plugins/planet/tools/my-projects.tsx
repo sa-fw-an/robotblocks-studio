@@ -5,6 +5,7 @@ import { findTracked } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { EmptyState } from './empty-state';
 import type { Dialog } from './planet-dialogs';
+import { NoBlocks, ProjectBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { TextBox } from './text-box';
 import { TimeTravel } from './time-travel';
@@ -36,11 +37,13 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
           planet.state.showTimeTravel(mine.repoName);
         }}
       >
-        <ProjectPicture
-          src={picture}
-          alt={find('card.pictureAlt').replace('{title}', mine.title)}
-          repoName={mine.repoName}
-        />
+        <ProjectPicture src={picture} alt={find('card.pictureAlt').replace('{title}', mine.title)}>
+          {mine.ownerKey === null ? (
+            <NoBlocks />
+          ) : (
+            <ProjectBlocks parts={planet.parts} repoName={mine.repoName} />
+          )}
+        </ProjectPicture>
         <span className="planet-card-body">
           <strong className="planet-card-title">{mine.title}</strong>
           <span className="planet-card-meta">{statusOf(planet, mine)}</span>
