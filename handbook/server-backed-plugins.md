@@ -83,7 +83,7 @@ Don't ask the server yourself. The `server-check` plugin reads the connection, a
 
    `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
-   A real one: the `planet` plugin checks `planet` for its toolbar button (`plugins/planet/watch-planet.ts`).
+   A real one: the `planet` plugin checks `planet` for its item in the project menu (`plugins/planet/watch-planet.ts`).
 
 `whyOff` gives words in the app's language for each reason:
 
@@ -115,6 +115,8 @@ watchButton(api, show) {
   });
 },
 ```
+
+An item in the project menu may give `watchItem`, which works the same way: the base calls it each time the menu opens, and a greyed item says `why` in place of its help line. See `plugins/planet/main.ts`.
 
 ## Don't
 

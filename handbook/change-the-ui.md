@@ -263,7 +263,8 @@ projectMenuItems: [
 ],
 ```
 
-`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`.
+`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`. An item that can't always work gives `watchItem`
+to grey or hide itself; see `plugins/planet/main.ts`.
 
 ## Add a keyboard shortcut
 
