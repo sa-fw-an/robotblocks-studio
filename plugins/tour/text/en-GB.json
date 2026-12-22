@@ -12,7 +12,7 @@
     "workspace": "This is the workspace. Snap blocks together here to make your program.",
     "play": "Press Play to run your program, and Stop to end it.",
     "stage": "The stage shows what your program draws and moves.",
-    "settings": "Settings holds your language, the look and size of the window, and the plugins. You can take this tour again from the button beside it."
+    "settings": "Settings holds your language, the look and size of the window, and the plugins. You can take this tour again from Help."
   },
   "slidesTitle": "Welcome tour",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Flow",
     "action": "Action",
     "graphics": "Graphics",
+    "takeTour": "Take a tour",
     "blockHelp": "Block help",
     "shortcuts": "Keyboard shortcuts",
     "about": "About",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "The toolbar",
-      "text": "The project's name, Undo and Redo are at the start of the toolbar, the run buttons in the middle, and buttons like Help, the tour and Settings at the end. When the window is narrow, the buttons that don't fit move into More."
+      "text": "The project's name, Undo and Redo are at the start of the toolbar, the run buttons in the middle, and buttons like Help and Settings at the end. When the window is narrow, the buttons that don't fit move into More."
     },
     "projectMenu": {
       "title": "The project menu",

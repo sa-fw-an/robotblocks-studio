@@ -187,7 +187,7 @@ test('a wider toolbar brings the moved pieces back and More goes away', async ()
   expect(isMoved('boat')).toBe(false);
 });
 
-// A plugin's own "is its dialog open" state, like the tour's: `act` opens it and the view draws the dialog.
+// A plugin's own "is its dialog open" state, like a tool's: `act` opens it and the view draws the dialog.
 function makeDialogState() {
   let isOpen = false;
   const listeners = new Set<() => void>();
@@ -215,7 +215,7 @@ function makeDialogState() {
 const DIALOG_NAME = 'Tide dialog';
 const tideDialog = makeDialogState();
 
-// Like the tour: it takes the focus, Escape closes it, and it gives the focus back to what had it as it opened.
+// It takes the focus, Escape closes it, and it gives the focus back to what had it as it opened.
 function TideDialog(): ReactNode {
   useFocusReturn();
   const dialog = useRef<HTMLDivElement>(null);

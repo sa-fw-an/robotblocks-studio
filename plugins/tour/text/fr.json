@@ -12,7 +12,7 @@
     "workspace": "Voici l'espace de travail. Emboîte des blocs ici pour faire ton programme.",
     "play": "Appuie sur Jouer pour lancer ton programme, et sur Arrêter pour le finir.",
     "stage": "La scène montre ce que ton programme dessine et fait bouger.",
-    "settings": "Paramètres contient ta langue, l'apparence et la taille de la fenêtre, et les extensions. Tu peux refaire cette visite avec le bouton juste à côté."
+    "settings": "Paramètres contient ta langue, l'apparence et la taille de la fenêtre, et les extensions. Tu peux refaire cette visite depuis Aide."
   },
   "slidesTitle": "Visite de bienvenue",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Flux",
     "action": "Action",
     "graphics": "Graphismes",
+    "takeTour": "Faire une visite",
     "blockHelp": "Aide des blocs",
     "shortcuts": "Raccourcis clavier",
     "about": "À propos",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "La barre d'outils",
-      "text": "Le nom du projet, Annuler et Rétablir sont au début de la barre d'outils. Les boutons pour lancer sont au milieu. À la fin, il y a des boutons comme Aide, la visite et Paramètres. Quand la fenêtre est étroite, les boutons qui ne tiennent pas passent dans Plus."
+      "text": "Le nom du projet, Annuler et Rétablir sont au début de la barre d'outils. Les boutons pour lancer sont au milieu. À la fin, il y a des boutons comme Aide et Paramètres. Quand la fenêtre est étroite, les boutons qui ne tiennent pas passent dans Plus."
     },
     "projectMenu": {
       "title": "Le menu du projet",

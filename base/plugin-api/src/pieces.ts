@@ -2,10 +2,10 @@ import type { ComponentType, ReactNode } from 'react';
 import type { PluginApi } from './api';
 
 /** The window spaces a plugin may put pieces in; `home` holds tiles on the Home screen, `intro` plays over
-    the whole window on a first visit, and `stage.buttons` sits in the stage window's header, before its own
-    buttons. The palette bar, workspace, run controls and notifications are the base's. */
+    the whole window on a first visit, `stage.buttons` sits in the stage window's header, before its own
+    buttons, and a `help.menu` piece is an item of the Help menu. The palette bar, workspace, run controls and notifications are the base's. */
 export type PieceSpace =
-  'toolbar.end' | 'stage' | 'stage.buttons' | 'status.bar' | 'home' | 'intro';
+  'toolbar.end' | 'stage' | 'stage.buttons' | 'status.bar' | 'help.menu' | 'home' | 'intro';
 
 /** What the base hands a piece's view: the plugin's own `api`, nothing else. */
 export type PieceProps = { api: PluginApi };
@@ -41,10 +41,10 @@ export type PieceDefinition = {
   about?: string;
   // What the piece draws. A piece with `act` draws no toolbar button of its own, only what the button opens.
   view?: ComponentType<PieceProps>;
-  // A toolbar or stage button's icon, one of the base's icon names. An unknown name shows the plain plugin icon.
+  // A button's or menu item's icon, one of the base's icon names. An unknown name shows the plain plugin icon.
   icon?: string;
-  // What pressing a toolbar or stage button does. With it, the base draws the piece's button from `label` and `icon`, and
-  // moves it into More when the toolbar is too narrow. A piece without `act` draws itself and always stays.
+  // What pressing the piece's button or menu item does, which the base draws from `label` and `icon`. A toolbar button
+  // moves into More when it doesn't fit. A piece without `act` draws itself and always stays; a menu space needs one.
   act?: (api: PluginApi) => void;
   // Only for a toolbar piece with `act`: the base calls it once and draws the button as each `show` says, ready
   // until the first. It gives back a function that stops watching. Only a ready button can move into More.

@@ -12,7 +12,7 @@
     "workspace": "Kóva ha’e mba’apoha renda. Ejoaju bloque ko’ápe ejapo hag̃ua ne programa.",
     "play": "Eikutu Embopu emboguata hag̃ua ne programa, ha Joko emohu’ã hag̃ua.",
     "stage": "Ñehechaukaha ohechauka mba’épa ohai ha omongu’e ne programa.",
-    "settings": "Ñemboheko oguereko ne ñe’ẽ, ovetã ra’ãnga ha tuichakue, ha plugin. Ikatu rejapo jey ko jehechauka votõ ijykepegua guive."
+    "settings": "Ñemboheko oguereko ne ñe’ẽ, ovetã ra’ãnga ha tuichakue, ha plugin. Ikatu rejapo jey ko jehechauka Ñepytyvõ guive."
   },
   "slidesTitle": "Jehechauka ñemomaitei",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Syry",
     "action": "Apopy",
     "graphics": "Ta’ãnga",
+    "takeTour": "Eñepyrũ jehechauka",
     "blockHelp": "Bloque ñepytyvõ",
     "shortcuts": "Tecla pya’e",
     "about": "Rehegua",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "Tembipuru’i ryru",
-      "text": "Proyecto réra, Embojevy ha Japo jey oĩ Tembipuru’i ryru ñepyrũme, votõ omboguatáva mbytépe, ha votõ ha’eháicha Ñepytyvõ, jehechauka ha Ñemboheko ipahápe. Ovetã ipo’i jave, votõ ndoikekuaáiva oho Hetave-pe."
+      "text": "Proyecto réra, Embojevy ha Japo jey oĩ Tembipuru’i ryru ñepyrũme, votõ omboguatáva mbytépe, ha votõ ha’eháicha Ñepytyvõ ha Ñemboheko ipahápe. Ovetã ipo’i jave, votõ ndoikekuaáiva oho Hetave-pe."
     },
     "projectMenu": {
       "title": "Proyecto menú",

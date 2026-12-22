@@ -4,8 +4,7 @@ The welcome tour and the guided tour. It has no blocks.
 
 **The welcome tour** is a "Take a tour" window: 21 slides, each with a picture, a title and a few
 words, with previous and next arrows, a count and dots. It opens by itself only on the first
-visit, once the welcome is answered. After that it opens only from its toolbar button, the compass
-(in More on a narrow window). It keeps no setting. The slides are listed in `slides.ts`, in this
+visit, once the welcome is answered. After that it opens only from **Take a tour** in the Help menu. It keeps no setting. The slides are listed in `slides.ts`, in this
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the
 palettes in the rail and side panel, the block menu, delete with the trash and undo, the workspace, Play and Stop, Step and
 Slow, the stage window and its tray, the stage's Grid, Wrap and Clear, the tools list and the tool

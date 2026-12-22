@@ -155,13 +155,13 @@ function drawToolbar(
       parts={parts}
       helpButton={
         <HelpButton
-          findText={props.findText}
+          parts={parts}
           blockHelp={props.blockHelp}
           showBlocks={() => {
             settings.choosePhoneView('blocks');
           }}
           appVersion={props.appVersion}
-          shortcuts={props.kernel.registry.shortcuts}
+          registry={props.kernel.registry}
         />
       }
       settingsButton={<SettingsButton {...props} door={settings.settingsDoor} />}

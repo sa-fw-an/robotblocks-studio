@@ -12,7 +12,7 @@
     "workspace": "Este é o espaço de trabalho. Encaixe os blocos aqui para montar o seu programa.",
     "play": "Aperte Executar para rodar o seu programa e Parar para terminar.",
     "stage": "O palco mostra o que o seu programa desenha e move.",
-    "settings": "As Configurações guardam o seu idioma, a aparência e o tamanho da janela e os plugins. Você pode fazer este tour de novo pelo botão ao lado."
+    "settings": "As Configurações guardam o seu idioma, a aparência e o tamanho da janela e os plugins. Você pode fazer este tour de novo pelo menu Ajuda."
   },
   "slidesTitle": "Tour de boas-vindas",
   "slideCount": "{number}/{count}",
@@ -76,6 +76,7 @@
     "flow": "Fluxo",
     "action": "Ação",
     "graphics": "Gráficos",
+    "takeTour": "Faça um tour",
     "blockHelp": "Ajuda dos blocos",
     "shortcuts": "Atalhos de teclado",
     "about": "Sobre",
@@ -150,7 +151,7 @@
     },
     "toolbar": {
       "title": "A barra de ferramentas",
-      "text": "O nome do projeto, Desfazer e Refazer ficam no começo da barra de ferramentas. Os botões de execução ficam no meio. No fim ficam botões como Ajuda, o tour e Configurações. Quando a janela é estreita, os botões que não cabem vão para Mais."
+      "text": "O nome do projeto, Desfazer e Refazer ficam no começo da barra de ferramentas. Os botões de execução ficam no meio. No fim ficam botões como Ajuda e Configurações. Quando a janela é estreita, os botões que não cabem vão para Mais."
     },
     "projectMenu": {
       "title": "O menu do projeto",

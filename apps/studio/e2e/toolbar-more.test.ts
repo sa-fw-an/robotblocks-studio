@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
+import { openTour } from './help-page';
 
-// So narrow that both of the Studio preset's movable pieces, the tour and add-file, move into More.
-// A 320 px phone still fits them all, as the base draws their buttons as compact icon buttons.
+// So narrow that the Studio preset's movable piece, add-file, moves into More.
+// A 320 px phone still fits it, as the base draws their buttons as compact icon buttons.
 const NARROW = { width: 250, height: 700 };
 const WIDE = { width: 1440, height: 900 };
 
@@ -30,7 +31,7 @@ test('on a wide window every toolbar piece fits, so there is no More button', as
   await openApp(page);
   await pickPreset(page, 'Studio');
 
-  await expect(toolbar(page).getByRole('button', { name: 'Take a tour' })).toBeVisible();
+  await expect(toolbar(page).getByRole('button', { name: 'Add a picture' })).toBeVisible();
   await expect(toolbar(page).getByRole('button', { name: 'More' })).toHaveCount(0);
 });
 
@@ -64,18 +65,11 @@ test('the add-file item in More opens the browser’s file picker, as its own bu
   expect((await fileChooser).isMultiple()).toBe(false);
 });
 
-test('Take a tour in the More menu opens the tour, as its own button does', async ({ page }) => {
+test('Take a tour in the Help menu opens the tour, even on a narrow window', async ({ page }) => {
   await page.setViewportSize(NARROW);
   await openApp(page);
-  await pickPreset(page, 'Studio');
-  // A moved piece's button is not drawn at all; its More item calls the same act.
-  await expect(toolbar(page).getByRole('button', { name: 'Take a tour' })).toHaveCount(0);
 
-  await toolbar(page).getByRole('button', { name: 'More' }).click();
-  await page
-    .getByRole('menu', { name: 'More' })
-    .getByRole('menuitem', { name: 'Take a tour' })
-    .click();
+  await openTour(page);
 
   await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toBeVisible();
 });

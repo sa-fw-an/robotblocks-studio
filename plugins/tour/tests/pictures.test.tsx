@@ -57,7 +57,7 @@ test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", (
   }
 });
 
-test("the help slide draws the toolbar's own Help, tour and Settings icons", () => {
+test("the help slide draws the toolbar's own Help and Settings icons, and the tour's in the menu", () => {
   const picture = showPicture('help');
 
   for (const name of ['help', 'compass', 'settings'] as const) {

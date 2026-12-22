@@ -15,7 +15,8 @@ export type PieceParts = { kernel: Pick<Kernel, 'apiFor'>; findText: FindText };
 type PieceViewProps = {
   placed: PlacedPiece;
   parts: PieceParts;
-  isMoved?: boolean;
+  // Its button is an item in a menu, like More or Help, so only its view shows here.
+  isInMenu?: boolean;
   buttonState?: PieceButtonState;
 };
 
@@ -52,14 +53,14 @@ function pressOf(act: (api: PluginApi) => void, api: PluginApi): () => void {
 }
 
 /** One plugin piece. Its view gets its own plugin's `api` and nothing else. A piece with `act` gets
-    its toolbar button from the base, unless the button moved into More; its view stays either way. */
+    its button from the base, unless a menu has it as an item; its view stays either way. */
 export function PieceView(props: PieceViewProps): ReactNode {
-  const { placed, parts, isMoved = false, buttonState = { kind: 'ready' } } = props;
+  const { placed, parts, isInMenu = false, buttonState = { kind: 'ready' } } = props;
   const { act, icon, label, view: View } = placed.piece;
   const api = parts.kernel.apiFor(placed.plugin);
   return (
     <PieceBoundary failedLabel={parts.findText('window.pieceFailed')}>
-      {act !== undefined && !isMoved && (
+      {act !== undefined && !isInMenu && (
         <PieceButton
           icon={pluginIcon(icon)}
           label={parts.findText(label)}
@@ -103,7 +104,7 @@ export function SharedSpaceItems({
         <PieceView
           placed={placed}
           parts={parts}
-          isMoved={moved.includes(placed.fullName)}
+          isInMenu={moved.includes(placed.fullName)}
           buttonState={buttonStateOf(buttons, placed.fullName)}
         />
       ),
