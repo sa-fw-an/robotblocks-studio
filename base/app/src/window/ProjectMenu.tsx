@@ -2,14 +2,14 @@ import './project-menu.css';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { Icon, IconButton, pluginIcon, pluginOfName, useEnterKeys } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
+import { Icon, IconButton, useEnterKeys } from '@rbs/plugin-api';
 import { exportAndDownload } from '../export/export-download';
 import { useCloseOnPressOutside } from '../press-outside';
-import { findFilePickers } from '../storage/index';
 import type { FileActions } from '../storage/index';
 import { fillWords } from './language-files';
 import type { ProjectActionsProps } from './project-actions';
+import { listBaseEntries, usePluginEntries } from './project-menu-items';
+import type { MenuEntry } from './project-menu-items';
 import type { OpenDialog } from './ProjectDialogs';
 import { inWordOrder } from './word-order';
 
@@ -25,63 +25,17 @@ type ProjectMenuProps = {
   close: (isByKey: boolean) => void;
 };
 
-// `words` and `help` are text keys: the item's name and the one line under it.
-type MenuEntry = { name: string; words: string; help: string; icon: IconName; act: () => void };
-
-// The base's own entries find their words under `window.projectMenu`.
-function baseEntry(name: string, icon: IconName, act: () => void): MenuEntry {
-  const key = `window.projectMenu.${name}`;
-  return { name, words: key, help: `${key}Help`, icon, act };
-}
-
-// Without file pickers every save is a new download, so Download a copy would do just what Download a file does.
-function listSaveEntries(files: FileActions): MenuEntry[] {
-  const save = baseEntry('save', 'download', () => {
-    files.save('save');
-  });
-  if (findFilePickers() === undefined) return [save];
-  const saveCopy = baseEntry('saveCopy', 'saveCopy', () => {
-    files.save('saveAs');
-  });
-  return [save, saveCopy];
-}
-
-// A plugin's own items, like "Save points…". The menu has closed by now, so what the item opens takes the focus.
-function listPluginEntries(parts: ProjectActionsProps): MenuEntry[] {
-  const { kernel } = parts.exportParts;
-  return [...kernel.registry.projectMenuItems].map(([fullName, item]) => ({
-    name: fullName,
-    words: item.label,
-    help: item.help,
-    icon: pluginIcon(item.icon),
-    act: () => {
-      item.act(kernel.apiFor(pluginOfName(fullName)));
-    },
-  }));
-}
-
-function listEntries({ parts, files, openDialog }: ProjectMenuProps): MenuEntry[] {
-  return [
-    ...listSaveEntries(files),
-    baseEntry('open', 'open', () => {
-      openDialog('myProjects');
-    }),
-    baseEntry('newProject', 'newFile', () => void parts.storage.newProject()),
-    baseEntry('examples', 'examples', () => {
-      openDialog('examples');
-    }),
-    ...listPluginEntries(parts),
-  ];
-}
-
 // Each item closes the menu first, so the title has the focus back before what the item opens takes it.
+// An item that is off stays in the tab order and says why in place of its help line.
 function EntryButton({ entry, props }: { entry: MenuEntry; props: ProjectMenuProps }): ReactNode {
   const { findText } = props.parts;
   return (
     <button
       type="button"
       className="rbs-project-menu-item"
+      aria-disabled={entry.whyOff !== undefined}
       onClick={() => {
+        if (entry.whyOff !== undefined) return;
         flushSync(() => {
           props.close(true);
         });
@@ -91,7 +45,7 @@ function EntryButton({ entry, props }: { entry: MenuEntry; props: ProjectMenuPro
       <Icon name={entry.icon} />
       <span className="rbs-project-menu-words">
         <span className="rbs-project-menu-name">{findText(entry.words)}</span>
-        <span className="rbs-project-menu-help">{findText(entry.help)}</span>
+        <span className="rbs-project-menu-help">{entry.whyOff ?? findText(entry.help)}</span>
       </span>
     </button>
   );
@@ -228,6 +182,7 @@ export function ProjectMenu(props: ProjectMenuProps): ReactNode {
     close(true);
   }
   const label = parts.findText('window.projectMenu.label');
+  const entries = [...listBaseEntries(props), ...usePluginEntries(parts)];
   return (
     <div
       ref={menu}
@@ -238,7 +193,7 @@ export function ProjectMenu(props: ProjectMenuProps): ReactNode {
     >
       <MenuHead {...props} />
       <div className="rbs-project-menu-list">
-        {listEntries(props).map((entry) => (
+        {entries.map((entry) => (
           <EntryButton key={entry.name} entry={entry} props={props} />
         ))}
         {parts.exportParts.kernel.registry.exporters.size > 0 && <ExportEntry {...props} />}
