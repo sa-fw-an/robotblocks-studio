@@ -93,7 +93,8 @@ export function DropdownList(props: DropdownListProps): ReactNode {
   // A phone shows the list along the bottom of the screen, where a thumb reaches it.
   const [isSheet] = useState(() => button.current?.closest('[data-phone-view]') != null);
   const spot = useListSpot(list, button.current);
-  useCloseOnPageMove(list, button.current, props.close);
+  // The sheet stays where it is when its button moves, as while Settings is still sliding in.
+  useCloseOnPageMove(list, isSheet ? null : button.current, props.close);
   const pressKey = useListKeys({
     options,
     activeIndex,
