@@ -38,6 +38,34 @@
     "hiddenFifths": "숨은 5도",
     "hiddenOctaves": "숨은 8도"
   },
+  "intervals": {
+    "caption": "가장 낮은 음에서 잰 음정",
+    "notes": "음",
+    "interval": "음정",
+    "semitones": "반음",
+    "withOctaves": "{interval}, 더한 옥타브: {octaves}",
+    "names": {
+      "unison": "완전1도",
+      "minor2": "단2도",
+      "major2": "장2도",
+      "augmented2": "증2도",
+      "minor3": "단3도",
+      "major3": "장3도",
+      "diminished4": "감4도",
+      "perfect4": "완전4도",
+      "augmented4": "증4도",
+      "tritone": "셋온음",
+      "diminished5": "감5도",
+      "perfect5": "완전5도",
+      "augmented5": "증5도",
+      "minor6": "단6도",
+      "major6": "장6도",
+      "diminished7": "감7도",
+      "minor7": "단7도",
+      "major7": "장7도",
+      "octave": "옥타브"
+    }
+  },
   "toolLine": "실행하는 동안 값이 바뀌는 걸 봐요",
   "play": "재생",
   "statusLine": {

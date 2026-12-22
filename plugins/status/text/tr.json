@@ -38,6 +38,34 @@
     "hiddenFifths": "gizli beşliler",
     "hiddenOctaves": "gizli oktavlar"
   },
+  "intervals": {
+    "caption": "En pes notadan aralıklar",
+    "notes": "Notalar",
+    "interval": "Aralık",
+    "semitones": "Yarım ses",
+    "withOctaves": "{interval}, eklenen oktav: {octaves}",
+    "names": {
+      "unison": "birli",
+      "minor2": "küçük ikili",
+      "major2": "büyük ikili",
+      "augmented2": "artık ikili",
+      "minor3": "küçük üçlü",
+      "major3": "büyük üçlü",
+      "diminished4": "eksik dörtlü",
+      "perfect4": "tam dörtlü",
+      "augmented4": "artık dörtlü",
+      "tritone": "triton",
+      "diminished5": "eksik beşli",
+      "perfect5": "tam beşli",
+      "augmented5": "artık beşli",
+      "minor6": "küçük altılı",
+      "major6": "büyük altılı",
+      "diminished7": "eksik yedili",
+      "minor7": "küçük yedili",
+      "major7": "büyük yedili",
+      "octave": "oktav"
+    }
+  },
   "toolLine": "Çalışırken değerlerin değişmesini izle",
   "play": "Çal",
   "statusLine": {

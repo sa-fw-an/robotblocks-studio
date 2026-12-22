@@ -38,6 +38,34 @@
     "hiddenFifths": "קווינטות נסתרות",
     "hiddenOctaves": "אוקטבות נסתרות"
   },
+  "intervals": {
+    "caption": "מרווחים מהצליל הנמוך ביותר",
+    "notes": "צלילים",
+    "interval": "מרווח",
+    "semitones": "חצאי טונים",
+    "withOctaves": "{interval}, אוקטבות נוספות: {octaves}",
+    "names": {
+      "unison": "פרימה",
+      "minor2": "סקונדה קטנה",
+      "major2": "סקונדה גדולה",
+      "augmented2": "סקונדה מוגדלת",
+      "minor3": "טרצה קטנה",
+      "major3": "טרצה גדולה",
+      "diminished4": "קוורטה מוקטנת",
+      "perfect4": "קוורטה זכה",
+      "augmented4": "קוורטה מוגדלת",
+      "tritone": "טריטון",
+      "diminished5": "קווינטה מוקטנת",
+      "perfect5": "קווינטה זכה",
+      "augmented5": "קווינטה מוגדלת",
+      "minor6": "סקסטה קטנה",
+      "major6": "סקסטה גדולה",
+      "diminished7": "ספטימה מוקטנת",
+      "minor7": "ספטימה קטנה",
+      "major7": "ספטימה גדולה",
+      "octave": "אוקטבה"
+    }
+  },
   "toolLine": "צפה בערכים משתנים בזמן שזה רץ",
   "play": "נגן",
   "statusLine": {
