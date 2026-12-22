@@ -51,6 +51,7 @@ function makeFakeSound(asked: Asked): SoundService {
     silence: notInThisFake,
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
+    bendNow: notInThisFake,
     releaseNow: notInThisFake,
     playPreview: (steps, showStep) => {
       const preview: Preview = { steps, showStep, isStopped: false };

@@ -27,6 +27,7 @@ const recordingSound = definePlugin({
       silence: () => undefined,
       stopInstrument: () => undefined,
       holdNow: () => undefined,
+      bendNow: () => undefined,
       releaseNow: () => undefined,
       playPreview: () => () => undefined,
     };

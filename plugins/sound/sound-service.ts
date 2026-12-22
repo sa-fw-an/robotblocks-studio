@@ -145,11 +145,19 @@ function hold(state: SoundState, note: Untimed<Omit<NoteBooking, 'length'>>): vo
   preview(state, note.instrument, (source) => ({ ...note, length, ...asNote(source, note.hz) }));
 }
 
+function heldOn(state: SoundState, channel: string, now: number): Voice[] {
+  const sounding = soundingDuring(state.voices, now, now);
+  return sounding.filter((voice) => voice.channel === channel && voice.end > now);
+}
+
 function release(state: SoundState, channel: string): void {
   const now = state.time.now();
-  const sounding = soundingDuring(state.voices, now, now);
-  const held = sounding.filter((voice) => voice.channel === channel && voice.end > now);
-  stopVoices(state, held, now);
+  stopVoices(state, heldOn(state, channel, now), now);
+}
+
+function bend(state: SoundState, channel: string, hz: number): void {
+  const now = state.time.now();
+  for (const voice of heldOn(state, channel, now)) state.output.bendVoice(voice.id, hz, now);
 }
 
 // A preview plays at once, outside any run, so nothing is held while it loads.
@@ -272,7 +280,7 @@ function previewParts(state: SoundState): PreviewParts {
 // The previews a picker or a tool plays at once, outside any run.
 function makePreviews(
   state: SoundState,
-): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'releaseNow' | 'playPreview'> {
+): Pick<SoundService, 'playNow' | 'hitNow' | 'holdNow' | 'bendNow' | 'releaseNow' | 'playPreview'> {
   return {
     playPreview: (steps, showStep) => playPreview(previewParts(state), steps, showStep),
     playNow: (note) => {
@@ -283,6 +291,9 @@ function makePreviews(
     },
     holdNow: (note) => {
       hold(state, note);
+    },
+    bendNow: (channel, hz) => {
+      bend(state, channel, hz);
     },
     releaseNow: (channel) => {
       release(state, channel);
