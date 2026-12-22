@@ -44,6 +44,13 @@ test('the same words are measured again in another language, whose font may be w
   expect(measured).toEqual(['repeat', 'repeat']);
 });
 
+test("the measuring canvas has the window's font, the one block words are drawn in", () => {
+  fakeCanvas([]);
+  makePageTextMeasurer();
+
+  expect(document.body.querySelector('canvas')?.style.fontFamily).toBe('var(--rbs-font)');
+});
+
 test('the measuring canvas is on the page, so it takes the page language', () => {
   fakeCanvas([]);
   makePageTextMeasurer();

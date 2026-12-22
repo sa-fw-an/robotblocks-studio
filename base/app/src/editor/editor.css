@@ -51,7 +51,7 @@
   position: absolute;
   pointer-events: none;
   color: var(--block-text);
-  font-family: sans-serif;
+  font-family: var(--rbs-font);
   font-size: 15px;
 }
 

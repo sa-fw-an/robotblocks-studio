@@ -10,6 +10,8 @@ import { makeMemoryDatabase } from './memory-database';
 import { makeMemorySettings } from './editor-mount';
 import { TOY_TEXT, makeToyProject, makeToyWorld } from './editor-test-base';
 
+const FONT = 'sans-serif';
+
 // start { step 10, say "a < b & c" } and, beside it, if { } else { stop } with "+" in its slot.
 const PROJECT = makeToyProject(
   {
@@ -67,27 +69,33 @@ async function layoutsOf() {
 }
 
 test('the blocks picture matches its golden file: outlines, words, slots and a placeholder', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, FONT);
 
   const golden = readFileSync(new URL('blocks-picture.svg', import.meta.url), 'utf8');
   expect(picture).toBe(golden);
 });
 
+test("the picture's words are in the font it is given, the one their widths were measured in", async () => {
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, "'Avenir Next', sans-serif");
+
+  expect(picture).toContain(`font-family="'Avenir Next', sans-serif"`);
+});
+
 test('the blocks picture escapes words, so a project can never add markup to it', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, FONT);
 
   expect(picture).toContain('>a &lt; b &amp; c</text>');
   expect(picture).not.toContain('a < b');
 });
 
 test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, FONT);
 
   expect(picture).toMatch(/^<svg [^>]*viewBox="-16 -56 /);
 });
 
 test('a project with no blocks gives an empty picture of just the margin', () => {
-  expect(drawBlocksPicture([], findColor)).toContain(
+  expect(drawBlocksPicture([], findColor, FONT)).toContain(
     'width="32" height="32" viewBox="-16 -16 32 32"',
   );
 });

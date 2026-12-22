@@ -219,7 +219,7 @@
 /* wheel.tsx sets each word's size to fit its wedge, measured in the block font, so the words use that font. */
 .rbs-wheel-word {
   fill: var(--ui-text);
-  font-family: sans-serif;
+  font-family: var(--rbs-font);
   pointer-events: none;
 }
 
