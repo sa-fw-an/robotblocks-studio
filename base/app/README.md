@@ -8,15 +8,16 @@ It may import every layer below it.
 
 | Folder | What it holds |
 |---|---|
-| `src/window/` | the main window: top bar, run buttons, settings menu, dialogs |
+| `src/window/` | the main window: toolbar, run buttons, rail and side panel, stage window, tray, project menu, Settings, dialogs and addresses |
+| `src/start/` | the intro and Home |
 | `src/editor/` | the block editor: workspace, palettes, drag and drop, selection, trash, and the block and workspace menus (with the items plugins add to a block's menu) |
 | `src/pickers/` | the base's slot pickers: number pad, fraction wheel, lists, names and files |
 | `src/tools/` | tool windows that plugins open |
-| `src/plugins-screen/` | Settings' Plugins page, and the first-run welcome |
+| `src/plugins-screen/` | Settings' Blocks and tools page, and the preset picker on a first visit |
 | `src/themes/` | the light, dark and high-contrast themes; the only place for colour values |
-| `src/storage/` | saving projects and settings in the browser |
+| `src/storage/` | saving projects and settings in the browser, My Projects and Recently deleted |
 | `src/access/` | screen-reader announcements, and moving through blocks with the keyboard |
-| `src/export/` | the Export dialog |
+| `src/export/` | making and downloading an export, and the picture of the blocks |
 | `src/notifications/` | short notices |
 | `text/` | the base's words, one file per language |
 

@@ -1,9 +1,10 @@
-/* The rail, the side panel's parts and the small palette blocks. Colours come only from the theme. */
+/* The rail and the palettes' coloured tiles. Colours come only from the theme. */
 
 .rbs-rail {
   display: flex;
   flex: none;
   flex-direction: column;
+  box-sizing: border-box;
   width: 5.25rem;
   padding-block: 8px;
   background: var(--ui-panel);
@@ -13,6 +14,25 @@
 .rbs-rail:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: -2px;
+}
+
+/* While the side panel is open, the rail waits past the window's edge, out of reach. */
+.rbs-rail[data-closed] {
+  margin-inline-start: -5.25rem;
+  visibility: hidden;
+}
+
+/* It slides as the panel does (layout.css). Hiding, visibility waits for the slide to end. */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-rail {
+    transition: margin var(--rbs-motion-calm) var(--rbs-ease-out);
+  }
+
+  .rbs-rail[data-closed] {
+    transition:
+      margin var(--rbs-motion-calm) var(--rbs-ease-out),
+      visibility var(--rbs-motion-calm);
+  }
 }
 
 /* Only the palettes scroll, so Tools and Add always stay at the foot. */
@@ -99,28 +119,16 @@
   }
 }
 
-/* The palette at the top of the side panel, and the view the panel shows, get a soft accent fill. */
-.rbs-rail .rbs-rail-item[aria-current='true'],
-.rbs-rail .rbs-rail-item[aria-pressed='true'] {
-  background: var(--rbs-surface-selected);
-  color: var(--ui-text);
-  font-weight: var(--rbs-weight-strong);
-}
-
 /* Add keeps its fill while its menu is open, so the menu reads as its own. */
 .rbs-rail .rbs-rail-item[aria-expanded='true'] {
   background: var(--rbs-surface-hover);
   color: var(--ui-text);
 }
 
-.rbs-rail-item[aria-pressed='true'] > .rbs-icon,
-.rbs-rail-item[aria-current='true'] > .rbs-icon {
-  color: var(--ui-accent);
-}
-
-.rbs-rail-item:focus-visible {
+/* The outline stays inside its own button, clear of the ones beside it. */
+.rbs-rail .rbs-rail-item:focus-visible {
   outline: var(--rbs-focus-outline);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -158,85 +166,4 @@
 .rbs-tree-row > .rbs-palette-tile > .rbs-icon {
   width: 14px;
   height: 14px;
-}
-
-/* In the side panel the header is a calm row on the panel's own colour. Its icon lines up with the search
-   box's edge below (palette-tree.css pads the palettes 10 px). */
-.rbs-palette-bar .rbs-card-header {
-  padding-inline-start: 10px;
-  border-radius: 0;
-  background: var(--ui-panel);
-}
-
-.rbs-palette-slide {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-}
-
-/* look.css gives it the window's thin, quiet scrollbar. */
-.rbs-palette-scroll,
-.rbs-side-panel-list {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-}
-
-.rbs-palette-scroll[hidden] {
-  display: none;
-}
-
-.rbs-side-panel-list {
-  padding: 4px 10px 16px;
-}
-
-/* The search box brings the room above it with it, so no row shows through over it as the list scrolls. */
-.rbs-side-panel-list:has(> .rbs-list-search-bar) {
-  padding-block-start: 0;
-}
-
-.rbs-side-panel-list > .rbs-list-search-bar {
-  padding-block-start: 0.5rem;
-}
-
-/* More blocks and More tools: each plugin the preset leaves out, with its colour, its one line and its switch. */
-.rbs-add-heading {
-  padding: 14px 4px 2px;
-}
-
-.rbs-add-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rbs-add-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 4px;
-  border-block-end: 1px solid var(--ui-border);
-}
-
-.rbs-add-words {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.rbs-add-name {
-  font-size: var(--rbs-text-md);
-  font-weight: var(--rbs-weight-strong);
-}
-
-/* One line each, so the list stays easy to scan; a screen reader still reads it all. */
-.rbs-add-about {
-  overflow: hidden;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }

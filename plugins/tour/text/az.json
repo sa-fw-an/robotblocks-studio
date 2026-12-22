@@ -72,9 +72,6 @@
     "blocks": "Bloklar",
     "hidePanel": "Yan paneli gizlət",
     "tools": "Alətlər",
-    "add": "Əlavə et",
-    "flow": "Axın",
-    "action": "Əməliyyat",
     "graphics": "Qrafika",
     "guide": "Bələdçi",
     "takeTour": "Tanışlıq turuna başla",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Palitralar",
-      "text": "Pəncərənin kənarındakı zolaqda hər palitra üçün bir düymə var. Bloklarını yan paneldə görmək üçün birinə bas, sonra bloku iş sahəsinə sürüklə. Bloklarına daha çox yer açmaq üçün Yan paneli gizlət."
+      "text": "Yan panel palitralara bölünmüş blokları saxlayır. Bloklarını görmək üçün bir palitraya bas, sonra birini iş sahəsinə sürüklə. Bloklarına daha çox yer açmaq üçün paneli gizlət: onun yerinə nazik bir zolaq gəlir, orada hər palitra üçün paneli yenidən açan bir düymə var."
     },
     "blockMenu": {
       "title": "Blok menyusu",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Alətlər",
-      "text": "Zolağın aşağısındakı Alətlər bütün alətləri Musiqi yarat kimi qruplarla göstərir. Telefonda bu, aşağıdakı Alətlər vərəqidir. Alət öz pəncərəsində açılır: əvvəl əsas əməliyyatı, sonra işi, aşağıda isə vəziyyət sətri gəlir."
+      "text": "Yan panelin yuxarısındakı Alətlər vərəqi bütün alətləri Musiqi yarat kimi qruplarla göstərir. Telefonda Alətlər vərəqi aşağıdadır. Alət öz pəncərəsində açılır: əvvəl əsas əməliyyatı, sonra işi, aşağıda isə vəziyyət sətri gəlir."
     },
     "ask": {
       "title": "Soruş",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Bloklar və alətlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
+      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Bloklar və alətlər bölməsindədir. Yan panelin aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
     },
     "help": {
       "title": "Kömək",

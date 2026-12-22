@@ -30,6 +30,19 @@ test('the map has a node per stack and a call for each do block, found by its ac
   ]);
 });
 
+test('a call finds its action whatever the capitals and extra spaces in its name', () => {
+  const project = makeProject(
+    {
+      s1: { name: 'logic.start', inside: { do: 'c1' } },
+      c1: { name: 'logic.do', slots: { name: ' Jump' } },
+      a1: { name: 'logic.action', slots: { name: 'jump' } },
+    },
+    ['s1', 'a1'],
+  );
+
+  expect(readCodeMap(project).calls).toEqual([{ from: 's1', name: ' Jump', to: 'a1' }]);
+});
+
 test('a call whose name is plugged in from another block is a dynamic call', () => {
   const project = makeProject(
     {

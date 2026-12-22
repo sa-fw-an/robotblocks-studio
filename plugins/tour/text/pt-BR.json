@@ -72,9 +72,6 @@
     "blocks": "Blocos",
     "hidePanel": "Esconder o painel lateral",
     "tools": "Ferramentas",
-    "add": "Adicionar",
-    "flow": "Fluxo",
-    "action": "Ação",
     "graphics": "Gráficos",
     "guide": "Guia",
     "takeTour": "Faça um tour",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletas",
-      "text": "A barra na borda da janela tem um botão para cada paleta. Aperte um para ver os blocos dele no painel lateral e arraste um bloco para o espaço de trabalho. Esconda o painel lateral para dar mais espaço aos seus blocos."
+      "text": "O painel lateral guarda os blocos, agrupados em paletas. Aperte uma paleta para ver os blocos dela e arraste um para o espaço de trabalho. Esconda o painel para dar mais espaço aos seus blocos: uma barra estreita fica no lugar dele, com um botão para cada paleta que abre o painel de novo."
     },
     "blockMenu": {
       "title": "O menu do bloco",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Ferramentas",
-      "text": "Ferramentas, no pé da barra lateral, mostra todas as ferramentas em grupos, como Fazer música. No celular, é a aba Ferramentas embaixo. Cada ferramenta abre na sua própria janela: primeiro vem a ação principal, depois o trabalho e, embaixo, uma linha de status."
+      "text": "A aba Ferramentas, no topo do painel lateral, mostra todas as ferramentas em grupos, como Fazer música. No celular, a aba Ferramentas fica embaixo. Cada ferramenta abre na sua própria janela: primeiro vem a ação principal, depois o trabalho e, embaixo, uma linha de status."
     },
     "ask": {
       "title": "Perguntar",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Configurações",
-      "text": "Em Configurações ficam o tema e o tamanho dos blocos em Aparência e tamanho, o seu idioma em Geral, e O que você cria e cada plugin em Blocos e ferramentas. Adicionar, no pé da barra lateral, coloca mais plugins no seu conjunto."
+      "text": "Em Configurações ficam o tema e o tamanho dos blocos em Aparência e tamanho, o seu idioma em Geral, e O que você cria e cada plugin em Blocos e ferramentas. Adicionar, no pé do painel lateral, coloca mais plugins no seu conjunto."
     },
     "help": {
       "title": "Ajuda",

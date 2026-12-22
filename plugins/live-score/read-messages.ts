@@ -209,7 +209,7 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
 }
 
 /** A `music.meterChanged` message: its thread, the meter, and how long one bar now is, in whole notes. */
-type MeterChanged = {
+export type MeterChanged = {
   thread: number;
   meter: { beatsPerBar: number; beatValue: Fraction };
   barLength: Fraction;

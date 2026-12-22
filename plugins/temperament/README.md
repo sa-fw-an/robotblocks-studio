@@ -70,8 +70,8 @@ one it shows equal temperament from C4.
   a custom octave of 3/1, in the same edit step. A file that breaks these rules changes nothing,
   and the tool says what is wrong. The description is not kept.
 - A `.json` file holds `name`, `pitchNumber` (how many steps) and `ratios`: numbers from 1 up,
-  each higher than the last, ending with the octave. Importing one sets the custom temperament
-  and its octave, in one edit step; a file that breaks these rules changes nothing, and the tool
+  each higher than the last, ending with the octave. Importing one sets the steps and
+  octave of the same temperament a `.scl` file would, in one edit step; a file that breaks these rules changes nothing, and the tool
   says what is wrong. **Save as .json file** writes the temperament shown in the same shape.
 - **Save as .scl file** downloads the temperament shown as `temperament-<name>.scl`: its pitches
   above 1/1, then its octave (2/1, or the custom octave). A ratio written as a fraction stays one; any other is written in cents, to

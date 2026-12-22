@@ -10,9 +10,7 @@ async function openAddMenu(page: Page): Promise<Locator> {
   return page.getByRole('menu', { name: 'Add' });
 }
 
-test('Add in the rail opens the browser’s file picker for a picture, sound or data file', async ({
-  page,
-}) => {
+test('Add opens the browser’s file picker for a picture, sound or data file', async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Studio');
   const menu = await openAddMenu(page);

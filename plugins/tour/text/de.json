@@ -72,9 +72,6 @@
     "blocks": "Blöcke",
     "hidePanel": "Seitenleiste verstecken",
     "tools": "Werkzeuge",
-    "add": "Hinzufügen",
-    "flow": "Ablauf",
-    "action": "Aktion",
     "graphics": "Grafik",
     "guide": "Anleitung",
     "takeTour": "Mach eine Tour",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletten",
-      "text": "Die Leiste am Rand des Fensters hat einen Knopf für jede Palette. Drück einen, um seine Blöcke in der Seitenleiste zu sehen, und zieh dann einen Block auf den Arbeitsplatz. Versteck die Seitenleiste, damit deine Blöcke mehr Platz haben."
+      "text": "Die Seitenleiste enthält die Blöcke, nach Paletten geordnet. Drück auf eine Palette, um ihre Blöcke zu sehen, und zieh dann einen auf den Arbeitsplatz. Versteck die Seitenleiste, damit deine Blöcke mehr Platz haben: An ihre Stelle tritt eine schmale Leiste mit einem Knopf für jede Palette, der die Seitenleiste wieder öffnet."
     },
     "blockMenu": {
       "title": "Das Blockmenü",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Werkzeuge",
-      "text": "Werkzeuge, unten in der Leiste, zeigt alle Werkzeuge in Gruppen, zum Beispiel Musik machen. Auf dem Handy ist es der Tab Werkzeuge unten. Jedes Werkzeug öffnet sich in seinem eigenen Fenster: zuerst seine Hauptaktion, dann seine Arbeit und unten eine Statuszeile."
+      "text": "Der Tab Werkzeuge, oben in der Seitenleiste, zeigt alle Werkzeuge in Gruppen, zum Beispiel Musik machen. Auf dem Handy ist der Tab Werkzeuge unten. Jedes Werkzeug öffnet sich in seinem eigenen Fenster: zuerst seine Hauptaktion, dann seine Arbeit und unten eine Statuszeile."
     },
     "ask": {
       "title": "Fragen",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Einstellungen",
-      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Blöcke und Werkzeuge. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
+      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Blöcke und Werkzeuge. Hinzufügen, unten in der Seitenleiste, fügt deiner Auswahl mehr Plugins hinzu."
     },
     "help": {
       "title": "Hilfe",

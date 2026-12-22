@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
@@ -167,7 +167,9 @@ test('a selection copied and pasted keeps its layout', async () => {
 
   pressKey('c', true);
   fireEvent.keyDown(screen.getByRole('tree', { name: /^Blocks/ }), { key: 'v', ctrlKey: true });
-  await settle();
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(5);
+  });
 
   const [pastedRepeat, pastedSay] = mounted.source.read().stacks.slice(3);
   expect(pastedSay?.x).toBe((pastedRepeat?.x ?? 0) - 400);

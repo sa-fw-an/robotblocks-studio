@@ -14,7 +14,7 @@
   "notReadable": "Non è stato possibile leggere quel file.",
   "noNotes": "Quella canzone non ha note.",
   "manyBlocks": "Le parti scelte fanno {count} blocchi, più di {limit}. Un progetto così grande può essere lento, quindi forse è meglio aggiungere meno parti.",
-  "howItReads": "Le note MIDI si spostano alla nota da 1/16 o alla terzina più vicina. Quanto è forte ogni nota, le acciaccature e gli altri abbellimenti restano fuori.",
+  "howItReads": "In un file MIDI suonato a mano, le note si spostano alla nota da 1/16 o alla terzina più vicina. Le variazioni di intonazione (pitch bend), i trilli e gli altri abbellimenti restano fuori.",
   "tune": "Melodia",
   "tuneNumber": "Melodia {number}",
   "parts": "Parti",

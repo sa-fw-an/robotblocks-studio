@@ -53,6 +53,7 @@ export type Happened = {
   instruments: string[];
   steps: EditStep[];
   announced: string[];
+  notified: string[];
   visuals: (() => void)[];
 };
 
@@ -138,6 +139,7 @@ function makeBase(
   base.engine = { ...base.engine, isRendering: () => render.isOn };
   base.findText = (key) => key;
   base.announce = (words) => happened.announced.push(words);
+  base.notify = ({ words }) => happened.notified.push(words);
   base.assets = {
     read: () => Promise.resolve(hasBytes ? new Uint8Array([1, 2, 3]) : undefined),
     store: (file) => Promise.resolve({ ...PICTURE, name: file.name }),
@@ -165,6 +167,7 @@ function makeHappened(): Happened {
     instruments: [],
     steps: [],
     announced: [],
+    notified: [],
     visuals: [],
   };
 }

@@ -20,6 +20,10 @@ pnpm test:changed                         # tests touched by your changes
 pnpm check                                # everything, before you commit
 ```
 
+Before a push, a git hook runs the type check and the tests touched by your changes. CI runs every unit test.
+
+Plain test files share a process, so they finish sooner. A file that draws a page (`@vitest-environment happy-dom`) or uses `vi.mock` gets a process of its own (`vitest.config.ts`). In a plain test, undo what you change outside it, like a value on `process.env`.
+
 If a test can't see files you just added, clear the cache once: `pnpm vitest --clearCache`.
 
 ## Write a good test
@@ -113,16 +117,14 @@ Some tests compare a run with a saved `.trace` file in `apps/studio/tests/`. If 
 
 ## e2e tests
 
-e2e tests open the built app in Google Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. CI runs only a few of them, because GitHub's Linux machines differ from people's computers. Run them all before each release, and after a change to touch, layout or sound. You need Google Chrome installed. Build first:
+e2e tests open the built app in Google Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. CI doesn't run them, because GitHub's Linux machines differ from people's computers. Run them before each release, and after a change to touch, layout or sound. You need Google Chrome installed. Build first:
 
 ```sh
 pnpm build
 pnpm test:e2e                                       # all of them
-pnpm test:e2e:smoke                                 # the few that CI runs
+pnpm test:e2e:changed                               # only test files your changes touch
 pnpm exec playwright test apps/studio/e2e/my.test.ts  # one file
 ```
-
-The smoke test is named after "plug it in and see if it smokes": it only shows that the app opens, edits, draws, saves and works offline. Its files are listed in `test:e2e:smoke` in `package.json`. Keep it to a few minutes, and leave out sound, touch and anything that measures speed.
 
 Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `pickPreset`) and `apps/studio/e2e/open-project-page.ts` (`openExample`). Each `*-page.ts` file there holds the helpers for one part of the app. Find things by role and name, the way a screen reader does:
 

@@ -14,7 +14,7 @@
   "notReadable": "Impossible de lire ce fichier.",
   "noNotes": "Ce morceau n'a pas de notes.",
   "manyBlocks": "Les parties choisies font {count} blocs, plus que {limit}. Un projet aussi gros peut être lent, alors tu voudras peut-être ajouter moins de parties.",
-  "howItReads": "Les notes MIDI vont à la double croche ou au triolet le plus proche. La force de chaque note, les appoggiatures et les autres ornements sont laissés de côté.",
+  "howItReads": "Dans un fichier MIDI joué à la main, les notes vont à la double croche ou au triolet le plus proche. Les variations de hauteur (pitch bend), les trilles et les autres ornements sont laissés de côté.",
   "tune": "Air",
   "tuneNumber": "Air {number}",
   "parts": "Parties",

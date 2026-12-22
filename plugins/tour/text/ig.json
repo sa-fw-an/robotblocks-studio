@@ -72,9 +72,6 @@
     "blocks": "Ngọngọ",
     "hidePanel": "Zoo ogwe akụkụ",
     "tools": "Ngwaọrụ",
-    "add": "Tinye",
-    "flow": "Igba",
-    "action": "Edinam",
     "graphics": "Eserese",
     "guide": "Ntuziaka",
     "takeTour": "Gaa njem nleta",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletị",
-      "text": "Ogwe dị n'akụkụ windo nwere bọtịnụ maka paletị ọ bụla. Pịa otu ka ịhụ ngọngọ ya na Ogwe akụkụ, wee dọkpụrụ ngọngọ gaa na Oghere ọrụ. Zoo Ogwe akụkụ ka ngọngọ gị nwee ohere karịa."
+      "text": "Ogwe akụkụ jidere ngọngọ, ekewara na paletị. Pịa paletị ka ịhụ ngọngọ ya, wee dọkpụrụ otu gaa na Oghere ọrụ. Zoo Ogwe akụkụ ka ngọngọ gị nwee ohere karịa: ogwe dị warara na-anọchi ya, nke nwere bọtịnụ maka paletị ọ bụla na-emeghe Ogwe akụkụ ọzọ."
     },
     "blockMenu": {
       "title": "Menu ngọngọ",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Ngwaọrụ",
-      "text": "Ngwaọrụ, dị na ala ogwe ahụ, na-edepụta ngwaọrụ niile n'ìgwè, dị ka Mee egwu. Na ekwentị, ọ bụ taabụ Ngwaọrụ dị n'okpuru. Ngwaọrụ na-emeghe na windo nke ya: ihe bụ isi ọ na-eme na-ebu ụzọ, mgbe ahụ ọrụ ya, na ahịrị ọnọdụ n'okpuru."
+      "text": "Taabụ Ngwaọrụ, dị n'elu Ogwe akụkụ, na-edepụta ngwaọrụ niile n'ìgwè, dị ka Mee egwu. Na ekwentị, taabụ Ngwaọrụ dị n'okpuru. Ngwaọrụ na-emeghe na windo nke ya: ihe bụ isi ọ na-eme na-ebu ụzọ, mgbe ahụ ọrụ ya, na ahịrị ọnọdụ n'okpuru."
     },
     "ask": {
       "title": "Jụọ",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Ntọala",
-      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngọngọ na ngwaọrụ. Tinye, dị na ala ogwe ahụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
+      "text": "Ntọala nwere isiokwu na nha ngọngọ na Ọdịdị na nha, asụsụ gị na Izugbe, na Ihe ị na-eme na ngwa mgbakwunye niile na Ngọngọ na ngwaọrụ. Tinye, dị na ala Ogwe akụkụ, na-agbakwunye ngwa mgbakwunye ndị ọzọ na usoro gị."
     },
     "help": {
       "title": "Enyemaka",

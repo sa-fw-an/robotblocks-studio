@@ -66,14 +66,17 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 - **Left out:** the layout blocks (`vspace`, `hidden` …). The blocks below move up.
 - **A placeholder** for anything else: a block named `old-app.<old name>`, keeping its value as `value`,
   its arguments as `arg1`, `arg2` … and its clamps as `mouth1`, `mouth2` …. No plugin is called
-  `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs
-  . Pictures written into a placeholder's value are left out.
+  `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs.
+  Pictures written into a placeholder's value are left out.
 
 A start block the old app saved as muted (`"muted": true`) opens with music's **Mute** on, kept as
 music's plugin data. The old app saved no solo, so none comes over.
 
 A name the old start block kept (`"name": "conductor"`) becomes our start block's name, which names
 its turtle. The old app's default name, `start`, is no name, so it is left off.
+
+A turtle the old file saved away from the middle, or turned, starts there: its place is kept as
+turtle's plugin data, `startPlaces`.
 
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
@@ -89,7 +92,6 @@ blocks work this way on purpose:
   notes of its own stack, not every sound.
 - **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
 - **An arc with a negative radius** turns the block red here.
-- **The old hidden "set synth volume" holder** has no holder here, so it stays a placeholder.
 - **The old weighted partials** played a note an octave or more too high when a partial after the first
   weighed 1. Ours keeps the written pitch.
 - **The `current` octave** of a pitch 4 or 5 semitones from the last note was sometimes the farther
@@ -100,6 +102,8 @@ blocks work this way on purpose:
   others; ours always gives the note value, 1/4.
 - **Note to frequency** gives the exact hertz in the thread's temperament here; the old block
   rounded it to a whole number.
+- **A simple tuplet inside a tuplet** gave each of its notes the whole note value there; ours always
+  fits them into one, as outside.
 - **The app heap blocks** kept their heap under the name in their first slot, apart from the
   turtles' heaps. Ours read into and send the heap of their own stack, the one the other heap
   blocks use, so the name is left out. An address on another site turns the block red here.
@@ -117,9 +121,7 @@ file. A file over 20 MB, a web address or any other type is left out.
 With the project, the opener gives `reportLines`: lines for the open report, in this plugin's words
 (`report-words.ts`). One line counts the placeholders and names each old block once, like
 "This Music Blocks project uses 3 blocks this app doesn't have … : displaygrid, midi."
-Another names the save blocks that were left out, and says saving is in Export here. Another names
-the drum names that became the kick drum. Each
-placeholder on the workspace shows its name, `old-app.<old name>`, so it is easy to find.
+Another names the drum names that became the kick drum. Each placeholder on the workspace shows its name, `old-app.<old name>`, so it is easy to find.
 
 The open check finds each placeholder's plugin, `old-app`, missing. When an opener gives lines,
 the app shows them in place of its own "needs the … plugin" lines, so the report says "uses 3 blocks

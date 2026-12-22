@@ -8,13 +8,15 @@ plays it at any pitch.
 | Palette | Blocks |
 |---|---|
 | Tools (`tools.tools`) | `sampler` (a tool block: a Start with the trigger `tool`) |
-| Tone (`music.tone`) | `sample-instrument` |
+| Tone (`music.tone`) | `sample-instrument`, value `custom-sample` |
 
 - `sample-instrument` has the slots `name` (default `sample`), `file` (a sound in the project's
   assets), `pitch` (a note name, C to B with sharps, default C), `octave` (0 to 9, default 4)
   and `cents` (-50 to 50, default 0: plays the sample this many cents higher, as the cents slider sets it).
   It does nothing when it runs: wherever it sits, it makes the instrument `sampler.<name>`, named
   as the `sound.instrument` slot reads typed text (`My Voice` gives `sampler.my-voice`).
+- `custom-sample` has the slots `file`, `pitch` and `octave`. Plugged into `set instrument`, it plays that
+  sound file as an instrument, with no name needed. With no file it plays a simple synth.
 - `sampler` holds the `sample-instrument` block the Sampler tool edits.
 
 ## The instrument
@@ -29,6 +31,8 @@ plays it at any pitch.
   address is let go, so the page doesn't keep old sound files.
 - A sample with no file, or whose bytes this browser doesn't have, adds no instrument, so it plays
   the sound service's simple synth.
+- When blocks are pasted or merged in, a sample whose name is taken gets the first free name, and the
+  incoming blocks that play it follow (`incoming.ts`).
 
 ## The Sampler tool
 

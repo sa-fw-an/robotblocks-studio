@@ -113,13 +113,13 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
 test.describe('laptop, 1280 × 800, the side panel’s top', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('the header’s palette icon lines up with the search box under it', async ({ page }) => {
+  test('the tabs line up with the search box under them', async ({ page }) => {
     await openApp(page);
     const bar = page.getByRole('region', { name: 'Side panel' });
 
-    const icon = await bar.locator('.rbs-card-header > .rbs-icon-palettes').boundingBox();
+    const tabs = await bar.getByRole('group', { name: 'Palettes and tools' }).boundingBox();
     const searchBox = await bar.getByRole('searchbox').boundingBox();
-    expect(icon?.x).toBe(searchBox?.x);
+    expect(tabs?.x).toBe(searchBox?.x);
   });
 });
 
@@ -162,9 +162,7 @@ test.describe('laptop, 1280 × 800', () => {
 test.describe('laptop, 1280 × 800, hiding the side panel', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('hidden, the side panel gives all its room to the workspace, beside the rail', async ({
-    page,
-  }) => {
+  test('hidden, the side panel gives its room to the rail and the workspace', async ({ page }) => {
     await openApp(page);
     const workspaceSpace = page.locator('#rbs-workspace');
     const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
@@ -173,11 +171,11 @@ test.describe('laptop, 1280 × 800, hiding the side panel', () => {
     await page.keyboard.press('ControlOrMeta+b');
     await expect(paletteTree(page)).toBeHidden();
 
-    const railBox = await rail.boundingBox();
-    await expect
-      .poll(async () => (await workspaceSpace.boundingBox())?.x)
-      .toBe((railBox?.x ?? 0) + (railBox?.width ?? 0));
-    expect((await workspaceSpace.boundingBox())?.width ?? 0).toBeGreaterThan(openWidth + 200);
+    // The rail slides in to the window's edge, and the workspace starts where it ends.
+    await expect.poll(async () => (await rail.boundingBox())?.x).toBe(0);
+    const railWidth = (await rail.boundingBox())?.width;
+    await expect.poll(async () => (await workspaceSpace.boundingBox())?.x).toBe(railWidth);
+    expect((await workspaceSpace.boundingBox())?.width ?? 0).toBeGreaterThan(openWidth + 100);
   });
 });
 
