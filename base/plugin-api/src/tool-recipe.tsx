@@ -12,13 +12,21 @@ export type ToolAction = {
   isDisabled?: boolean;
 };
 
+// These keys type nothing in a box, and neither the editor nor the app uses them.
+const TOOL_PLAY_KEYS = 'Alt+Enter';
+
 const MENU_ITEMS = '[role="menuitem"]:not(:disabled)';
 
-function ActionButton({ action, className }: { action: ToolAction; className?: string }) {
+// The base's tool window presses the first `rbs-tool-play` button on Alt+Enter, so every tool plays and stops from the keyboard.
+function ActionButton({ action, className = '' }: { action: ToolAction; className?: string }) {
+  const isPlayButton = action.icon === 'play' || action.icon === 'stop';
+  const keys = isPlayButton ? TOOL_PLAY_KEYS : undefined;
   return (
     <button
       type="button"
-      className={className}
+      className={isPlayButton ? `${className} rbs-tool-play` : className}
+      aria-keyshortcuts={keys}
+      data-tip={keys}
       disabled={action.isDisabled ?? false}
       onClick={action.act}
     >

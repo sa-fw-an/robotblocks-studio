@@ -433,6 +433,10 @@
           "keys": "Shift+Space",
           "action": "ให้เวทีเต็มจอ หรือกลับไปอยู่ในหน้าต่างของมัน"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "ในหน้าต่างของเครื่องมือ: เล่นหรือหยุดเครื่องมือ"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "เลื่อนมุมมองขึ้นหรือลง"

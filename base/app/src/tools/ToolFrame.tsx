@@ -198,6 +198,7 @@ export function ToolFrame(props: ToolFrameProps): ReactNode {
       tabIndex={-1}
       hidden={props.isHidden}
       style={frameStyle(props, frame)}
+      onKeyDownCapture={frame.hearPlayKey}
       onKeyDown={frame.hearKey}
       onPointerDown={() => {
         store.bringToFront(tool);

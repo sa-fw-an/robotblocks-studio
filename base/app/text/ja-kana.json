@@ -462,6 +462,10 @@
           "keys": "Shift+スペース",
           "action": "ステージを がめん いっぱいに する、または まどに もどす"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "どうぐの ウィンドウで： どうぐを さいせい か ていし"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "みる ばしょを うえ か したに うごかす"

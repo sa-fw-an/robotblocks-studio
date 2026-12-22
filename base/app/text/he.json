@@ -433,6 +433,10 @@
           "keys": "Shift+רווח",
           "action": "הבמה ממלאת את המסך, או חוזרת לחלון שלה"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "בחלון של כלי: נגן או עצור את הכלי"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "הזז את התצוגה למעלה או למטה"

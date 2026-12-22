@@ -433,6 +433,10 @@
           "keys": "Shift+Boşluk",
           "action": "Sahne ekranı doldurur ya da penceresine geri döner"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Bir aracın penceresinde: aracı çal ya da durdur"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Görünümü yukarı ya da aşağı kaydır"

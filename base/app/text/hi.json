@@ -433,6 +433,10 @@
           "keys": "Shift+Space",
           "action": "मंच को पूरी स्क्रीन पर दिखाएं, या उसकी खिड़की में वापस लाएं"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "किसी टूल की विंडो में: टूल बजाएं या रोकें"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "दृश्य को ऊपर या नीचे हिलाएं"

@@ -433,6 +433,10 @@
           "keys": "Maj+Espace",
           "action": "La scène remplit l’écran, ou revient dans sa fenêtre"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Dans la fenêtre d'un outil : jouer ou arrêter l'outil"
+        },
         "pageUpDown": {
           "keys": "Pg préc, Pg suiv",
           "action": "Déplacer la vue vers le haut ou le bas"
