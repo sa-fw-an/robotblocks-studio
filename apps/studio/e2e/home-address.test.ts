@@ -1,40 +1,83 @@
 import { expect, test } from '@playwright/test';
-import { home, openApp } from './app-page';
+import type { Page } from '@playwright/test';
+import { answerPicker, home, openApp, openAppAtPicker } from './app-page';
+import { notification } from './notification-page';
 import { workspace } from './workspace-page';
 
-test('Home is its own page: Back goes to the blocks, Forward comes back, and a reload stays on Home', async ({
+function hash(page: Page): string {
+  return new URL(page.url()).hash;
+}
+
+test('Continue from Home opens the project at its own address, and Back returns to Home', async ({
   page,
 }) => {
   await openApp(page);
-  expect(new URL(page.url()).hash).toBe('');
-
-  await page.getByRole('button', { name: 'Home', exact: true }).click();
-  await expect(home(page)).toBeVisible();
-  expect(new URL(page.url()).hash).toBe('#home');
+  await expect(workspace(page)).toBeVisible();
+  expect(hash(page)).toMatch(/^#project\/.+/);
 
   await page.goBack();
-  await expect(home(page)).toHaveCount(0);
-  await expect(workspace(page)).toBeVisible();
+  await expect(home(page)).toBeVisible();
+  expect(hash(page)).toBe('#home');
 
   await page.goForward();
-  await expect(home(page)).toBeVisible();
-
-  await page.reload();
-  await expect(home(page)).toBeVisible();
-  expect(new URL(page.url()).hash).toBe('#home');
+  await expect(home(page)).toHaveCount(0);
+  await expect(workspace(page)).toBeVisible();
 });
 
-test('closing Home goes back over its entry, so Back from the blocks does not open Home again', async ({
+test('on a first visit too, Back from the first project goes to Home', async ({ page }) => {
+  await openAppAtPicker(page);
+  await answerPicker(page, 'Music');
+
+  await page.goBack();
+
+  await expect(home(page)).toBeVisible();
+});
+
+test('a reload stays where it was: in the project, or at Home', async ({ page }) => {
+  await openApp(page);
+  const project = hash(page);
+
+  await page.reload();
+  await expect(workspace(page)).toBeVisible();
+  await expect(home(page)).toHaveCount(0);
+  expect(hash(page)).toBe(project);
+
+  await page.getByRole('button', { name: 'Home', exact: true }).click();
+  await page.reload();
+  await expect(home(page)).toBeVisible();
+});
+
+test('Back from an example goes to Examples, then to Home', async ({ page }) => {
+  await openApp(page);
+  await page.goBack();
+  await home(page)
+    .getByRole('button', { name: /^Examples/ })
+    .click();
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
+  await expect(home(page)).toHaveCount(0);
+
+  await page.goBack();
+  await expect(examples).toBeVisible();
+
+  await page.goBack();
+  await expect(examples).toHaveCount(0);
+  await expect(home(page)).toBeVisible();
+});
+
+test('a bookmark of a project that is not in this browser opens Home and says so', async ({
   page,
 }) => {
   await openApp(page);
-  const before = await page.evaluate(() => history.length);
+  await page.goto('about:blank');
 
-  await page.getByRole('button', { name: 'Home', exact: true }).click();
-  await home(page).locator('.rbs-home-top button').click();
+  await page.goto('/#project/not-here');
 
-  await expect(home(page)).toHaveCount(0);
-  await expect.poll(() => new URL(page.url()).hash).toBe('');
-  expect(await page.evaluate(() => history.length)).toBe(before + 1);
-  expect(await page.evaluate(() => history.state === null)).toBe(true);
+  await expect(home(page)).toBeVisible();
+  await expect(
+    notification(
+      page,
+      "That project isn't in this browser. Projects stay in the browser they were made in.",
+    ),
+  ).toBeVisible();
 });

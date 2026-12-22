@@ -1,6 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { openLinkedProject } from './open-link';
-import { openExplore, openMenu, startPlanetState } from './planet-state';
+import { openExplore, openMenu, startPlanetState, stopPlanetState } from './planet-state';
 import { PlanetPiece } from './tools/planet-piece';
 import { PlanetTool } from './tools/planet-tool';
 import { startOnlineSync, stopOnlineSync } from './watch-online';
@@ -61,5 +61,6 @@ export default definePlugin({
   },
   stop(api) {
     stopOnlineSync(api);
+    stopPlanetState(api);
   },
 });

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { closeHome, openApp } from './app-page';
+import { openApp } from './app-page';
 import { chooseFromProjectMenu, projectMenuButton } from './project-menu-page';
 import { openSettings, openSettingsSection } from './settings-page';
 import { readStore } from './stored-settings-page';
@@ -29,7 +29,6 @@ test('a project setting changed in Settings is kept with the project after a rel
   await expect(keepDrawing).toBeChecked();
   await expect.poll(() => readStore(page, 'projects')).toContain('keepDrawing');
   await page.reload();
-  await closeHome(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await settings.getByRole('navigation').getByRole('button', { name: 'Stage' }).click();
 
