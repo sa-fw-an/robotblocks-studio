@@ -3,6 +3,7 @@
   "description": "Projen hakkında bir yapay zekâya sor: programın ters gittiğinde bir ipucu, birkaç kelimeden yapılan bir melodi ya da yaptığın şey hakkında bir sohbet. Yapay zekâ bölümü kurulmuş ortak sunucuya ihtiyaç duyar.",
   "tools": {
     "ask": "Sor",
+    "askButton": "Yapay zekâya sor",
     "askLine": "Bu proje hakkında cevaplar"
   },
   "modes": {

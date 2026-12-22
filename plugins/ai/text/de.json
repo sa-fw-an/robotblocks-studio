@@ -3,6 +3,7 @@
   "description": "Frag eine KI zu deinem Projekt: ein Tipp, wenn dein Programm schiefgeht, eine Melodie aus ein paar Wörtern oder ein Gespräch über das, was du gemacht hast. Braucht den gemeinsamen Server mit eingerichtetem KI-Teil.",
   "tools": {
     "ask": "Fragen",
+    "askButton": "KI fragen",
     "askLine": "Antworten zu diesem Projekt"
   },
   "modes": {

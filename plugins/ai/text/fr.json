@@ -3,6 +3,7 @@
   "description": "Pose des questions à une IA sur ton projet : un indice quand ton programme ne marche pas, un air créé à partir de quelques mots, ou une discussion sur ce que tu as créé. Il faut le serveur partagé avec sa partie IA installée.",
   "tools": {
     "ask": "Demander",
+    "askButton": "Demander à l'IA",
     "askLine": "Des réponses sur ce projet"
   },
   "modes": {

@@ -31,7 +31,9 @@ type PieceButtonProps = {
 // A greyed button stays in the tab order, so a keyboard or screen reader can still hear why it is off.
 function PieceButton({ icon, label, state, press, findText }: PieceButtonProps): ReactNode {
   if (state.kind === 'hidden') return null;
-  if (state.kind === 'ready') return <IconButton icon={icon} label={label} onClick={press} />;
+  if (state.kind === 'ready') {
+    return <IconButton icon={icon} label={label} onClick={press} hasWords />;
+  }
   return (
     <button
       type="button"
@@ -42,6 +44,7 @@ function PieceButton({ icon, label, state, press, findText }: PieceButtonProps):
       data-tip={fillWords(findText('window.pieceOff'), { label, why: state.why })}
     >
       <Icon name={icon} />
+      <span className="rbs-button-words">{label}</span>
     </button>
   );
 }

@@ -3,6 +3,7 @@
   "description": "Jụọ AI gbasara ọrụ gị: ndụmọdụ mgbe mmemme gị mehiere, egwu e mere site n'okwu ole na ole, ma ọ bụ mkparịta ụka gbasara ihe i mere. Ọ chọrọ sava a na-ekerịta nwere akụkụ AI ya ka a hazie ya.",
   "tools": {
     "ask": "Jụọ",
+    "askButton": "Jụọ AI",
     "askLine": "Azịza gbasara ọrụ a"
   },
   "modes": {

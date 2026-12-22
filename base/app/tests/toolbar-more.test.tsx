@@ -11,6 +11,8 @@ import { SEA_WITH_PIECES } from './sea-pieces';
 // happy-dom lays nothing out, so every toolbar item is 50 px wide, the run buttons 100 px together, and the toolbar `room` px.
 const ITEM_WIDTH = 50;
 const RUN_WIDTH = 100;
+// What a button's words add at the toolbar's end.
+const WORDS_WIDTH = 30;
 const sizes = { room: 1000 };
 const resizeListeners: (() => void)[] = [];
 const pressed: string[] = [];
@@ -28,7 +30,10 @@ beforeEach(() => {
     this: HTMLElement,
   ) {
     if (this.classList.contains('rbs-run')) return RUN_WIDTH;
-    return this.classList.contains('rbs-space-item') ? ITEM_WIDTH : 0;
+    if (!this.classList.contains('rbs-space-item')) return 0;
+    if (this.childElementCount === 0) return 0;
+    const hasWords = this.closest('.rbs-toolbar[data-words] .rbs-toolbar-end') !== null;
+    return hasWords ? ITEM_WIDTH + WORDS_WIDTH : ITEM_WIDTH;
   });
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function width(
     this: HTMLElement,
@@ -110,6 +115,21 @@ test('when every piece fits there is no More button', async () => {
   expect(isMoved('harbour')).toBe(false);
 });
 
+// The end's six buttons take 180 px more with words, and Pause will need 48 px: 500 + 180 + 48 in all.
+test('the buttons at the end show their words only when all of them fit, with room for Pause', async () => {
+  await showToolbar(728);
+  const toolbar = screen.getByRole('banner');
+  expect(toolbar.dataset.words).toBe('all');
+
+  sizes.room = 727;
+  act(() => {
+    for (const resized of resizeListeners) resized();
+  });
+
+  expect(toolbar.dataset.words).toBeUndefined();
+  expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+});
+
 test('the base draws a piece’s toolbar button from its label and icon, and the button calls its act', async () => {
   await showToolbar(500);
   const boat = screen.getByRole('button', { name: 'Boat' });
@@ -119,6 +139,21 @@ test('the base draws a piece’s toolbar button from its label and icon, and the
   expect(boat.className).toBe('rbs-icon-button');
   expect(boat.querySelector('.rbs-icon-compass')).not.toBeNull();
   expect(pressed).toEqual(['boat: Boat']);
+});
+
+test('a piece that draws nothing takes no room, so it pushes no button into More', async () => {
+  const quiet: PieceDefinition = {
+    name: 'quiet',
+    space: 'toolbar.end',
+    order: 10,
+    label: 'sea.net',
+    view: () => null,
+  };
+  sizes.room = 500;
+
+  await showWindow({ contents: { ...contents, pieces: [...contents.pieces, quiet] } });
+
+  expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
 });
 
 test('pieces that don’t fit move into More, the highest order first', async () => {
