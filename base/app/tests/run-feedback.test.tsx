@@ -3,6 +3,7 @@ import { act, cleanup } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { descriptionOf, findBlock, mountEditor } from './editor-mount';
+import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -18,30 +19,26 @@ function step(): HTMLElement {
   return findBlock('step 1');
 }
 
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) =>
-    requestAnimationFrame(() => {
-      resolve();
-    }),
-  );
+function showHighlight(mounted: MountedEditor, block: string | undefined): void {
+  mounted.run.highlights.push({ thread: 1, block });
+  act(() => {
+    mounted.editor.feedback.showDueHighlights();
+  });
 }
 
 test('the running block glows once its highlight is due', async () => {
   const mounted = await mountEditor(project);
 
-  mounted.run.highlights.push({ thread: 1, block: 'a1' });
-  await act(nextFrame);
+  showHighlight(mounted, 'a1');
 
   expect(step().querySelector('path')?.style.filter).toContain('--block-toy-moves-highlight');
 });
 
 test('the glow goes when its thread ends', async () => {
   const mounted = await mountEditor(project);
-  mounted.run.highlights.push({ thread: 1, block: 'a1' });
-  await act(nextFrame);
+  showHighlight(mounted, 'a1');
 
-  mounted.run.highlights.push({ thread: 1, block: undefined });
-  await act(nextFrame);
+  showHighlight(mounted, undefined);
 
   expect(step().querySelector('path')?.style.filter).toBe('');
 });

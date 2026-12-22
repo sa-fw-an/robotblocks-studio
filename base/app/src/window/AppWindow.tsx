@@ -8,7 +8,6 @@ import { useFileActions } from '../storage/index';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
 import type { BaseSettingValues } from './base-settings';
-import { useDrawingFrames } from './due-visuals';
 import { copyErrorDetails } from './error-details';
 import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
@@ -93,7 +92,6 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     },
   });
   const fileDrop = useFileDrop(files.openFile);
-  useDrawingFrames(props.engine);
   useFailureNotices(props);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }

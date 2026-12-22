@@ -7,7 +7,6 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import type { ToolStore } from '../tools/tool-store';
-import type { DrawingEngine } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
 import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
@@ -31,7 +30,7 @@ export type AppWindowProps = {
   // The base's own messages, like `app.keyPressed`, go out here.
   messages: Pick<Kernel['messages'], 'send'>;
   // The run controls drive it, and the window shows its booked drawings on every screen frame.
-  engine: RunEngine & DrawingEngine;
+  engine: RunEngine;
   run: RunSource;
   project: ProjectSource;
   userSettings: UserSettings;

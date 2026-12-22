@@ -2,7 +2,6 @@ import type { PlainObject, PlainValue, Project, RunState, SentMessage } from '@r
 import { makeEmptyProject } from '@rbs/program';
 import { vi } from 'vitest';
 import type { AppStorage, SaveState } from '../src/index';
-import type { DrawingEngine } from '../src/window/due-visuals';
 import type { RunEngine } from '../src/window/run-source';
 
 /** Pretends the screen is a phone: a narrow screen matches every `max-width` media query. Undo with `vi.unstubAllGlobals`. */
@@ -39,14 +38,13 @@ function playCall(seed: number, options?: Parameters<RunEngine['play']>[1]): (st
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunState = 'stopped';
   const calls: (string | number | undefined)[][] = [];
-  const drawings = { shown: 0 };
   function become(call: (string | number)[], next: RunState, message: string): Promise<void> {
     calls.push(call);
     status = next;
     messages.send(message);
     return Promise.resolve();
   }
-  const engine: RunEngine & DrawingEngine = {
+  const engine: RunEngine = {
     status: () => status,
     play: (seed, options) => become(playCall(seed, options), 'running', 'run.started'),
     step: (seed) => become(['step', seed], 'paused', 'run.paused'),
@@ -63,16 +61,13 @@ export function makeFakeEngine(messages: FakeMessages) {
     setSlow: (seconds) => {
       calls.push(['setSlow', seconds]);
     },
-    showDueDrawings: () => {
-      drawings.shown += 1;
-    },
   };
   // A run that ends by itself: the Engine stops and sends `run.finished`.
   function finish(): void {
     status = 'stopped';
     messages.send('run.finished');
   }
-  return { engine, calls, finish, drawings };
+  return { engine, calls, finish };
 }
 
 /** A project with one stack whose top block is `sea.start`, and any project settings. */
