@@ -13,8 +13,11 @@
   pointer-events: none;
 }
 
+/* A full touch target; the negative margin keeps the line's height. */
 .rbs-workspace .rbs-empty-hint button {
-  padding: 0.25rem 0;
+  min-height: var(--rbs-touch);
+  margin-block: -0.75rem;
+  padding: 0;
   border: 0;
   border-radius: var(--rbs-radius-control);
   background: none;
@@ -30,14 +33,6 @@
 .rbs-workspace .rbs-empty-hint button:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: var(--rbs-focus-offset);
-}
-
-/* A full touch target, without pushing the line's words apart. */
-@media (pointer: coarse) {
-  .rbs-workspace .rbs-empty-hint button {
-    min-height: var(--rbs-touch);
-    margin-block: -0.75rem;
-  }
 }
 
 /* The stage has its own tab on a phone, so the line gets the whole width. */
