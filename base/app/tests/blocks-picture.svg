@@ -33,6 +33,6 @@
 </g>
 <g transform="translate(300 200)">
 <path transform="translate(0 0)" d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6  V 26 A 6 6 0 0 1 64 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" fill="[--ui-border]" stroke="[--ui-muted]" stroke-width="2" stroke-linejoin="round"/>
-<text x="8" y="16" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">block</text>
+<text x="8" y="16" font-size="15" fill="[--block-placeholder-text]" text-anchor="start" dominant-baseline="central">block</text>
 </g>
 </svg>
