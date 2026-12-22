@@ -1,5 +1,5 @@
 import type { PlainObject, PluginApi } from '@rbs/plugin-api';
-import { askAi } from './ask-ai';
+import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 import { programOutline } from './program-outline';
@@ -25,9 +25,9 @@ export const MENTORS = ['guide', 'music', 'code'] as const;
 export type Mentor = (typeof MENTORS)[number];
 
 /** What the talk is about besides its messages: the mentor, and what the learner said last time they would try next. */
-type TalkSetting = { mentor: Mentor; previousNextStep: string };
+export type TalkSetting = { mentor: Mentor; previousNextStep: string };
 
-/** The mentor's reply: a message, words that say why there is none, or the end of the talk with the learner's next step. */
+/** The mentor's reply: a message, why there is none, or the end of the talk with the learner's next step. */
 type MentorReply = ChatReply<ReflectMessage> | { end: { nextStep: string } };
 
 // The server reads the whole talk, up to 24 messages, since it counts the turns.
@@ -70,7 +70,7 @@ function readTurn(api: PluginApi, answer: PlainObject, floorQuestion: string): M
     typeof engagement !== 'string' ||
     typeof simplified !== 'boolean'
   ) {
-    return { words: api.text.find('problems.badAnswer') };
+    return badAnswer(api);
   }
   // A floor request has no words: the app asks its own simple question instead.
   const text = typeof answer.answer === 'string' ? answer.answer : floorQuestion;
@@ -82,10 +82,11 @@ export async function askMentor(
   api: PluginApi,
   messages: readonly ReflectMessage[],
   setting: TalkSetting,
+  stop: AbortSignal,
 ): Promise<MentorReply> {
   const body = { ...talkBody(api, messages, setting), isEnding: false };
-  const result = await askAi(api, '/ai/reflect', body);
-  if (!result.isAnswered) return { words: result.words };
+  const result = await askAi(api, '/ai/reflect', body, stop);
+  if ('words' in result) return result;
   const learnerTurns = messages.filter((message) => message.role === 'learner').length;
   return readTurn(api, result.answer, api.text.find(`reflect.floor.${String(learnerTurns % 3)}`));
 }
@@ -95,11 +96,12 @@ export async function askSummary(
   api: PluginApi,
   messages: readonly ReflectMessage[],
   setting: TalkSetting,
+  stop: AbortSignal,
 ): Promise<ChatReply<ReflectMessage>> {
   const body = { ...talkBody(api, answeredTalk(messages), setting), isEnding: true };
-  const result = await askAi(api, '/ai/reflect', body);
-  if (!result.isAnswered) return { words: result.words };
+  const result = await askAi(api, '/ai/reflect', body, stop);
+  if ('words' in result) return result;
   const said = result.answer.answer;
-  if (typeof said !== 'string') return { words: api.text.find('problems.badAnswer') };
+  if (typeof said !== 'string') return badAnswer(api);
   return { message: { role: 'mentor', text: said, title: api.text.find('reflect.summary') } };
 }

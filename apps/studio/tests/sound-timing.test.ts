@@ -20,6 +20,7 @@ const quietOutput: SoundOutput = {
   outputDelay: () => 0,
   loadSample: () => Promise.resolve(0),
   startVoice: () => 0,
+  bendVoice: () => undefined,
   stopVoice: () => undefined,
   setMasterVolume: () => undefined,
   silence: () => Promise.resolve(),

@@ -8,10 +8,12 @@
     "slots": {
       "file": "file"
     },
-    "help": "Saves the stage's drawing as it is now as an SVG file."
+    "help": "Saves the stage's drawing as it is now as an SVG file.",
+    "searchWords": "export, picture, download"
   },
   "no-background": {
     "label": "no background",
-    "help": "Leaves the background out of the SVG files this run saves, so the drawing sits on a clear background."
+    "help": "Leaves the background out of the SVG files this run saves, so the drawing sits on a clear background.",
+    "searchWords": "transparent, picture"
   }
 }

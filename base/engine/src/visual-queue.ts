@@ -15,6 +15,10 @@ export function makeVisualQueue(): VisualQueue {
   return { highlights: [], drawings: [] };
 }
 
+export function isQueueEmpty(queue: VisualQueue): boolean {
+  return queue.highlights.length === 0 && queue.drawings.length === 0;
+}
+
 // Thread ids start again at 1 in every run, so nothing booked in an old run may reach a new one.
 export function clearVisualQueue(queue: VisualQueue): void {
   queue.highlights = [];

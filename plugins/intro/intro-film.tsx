@@ -77,7 +77,8 @@ function ContinueButton({ api, end }: { api: PluginApi; end: () => void }): Reac
   );
 }
 
-/** The intro film: a quiet dusk world wakes up as code blocks snap together, then the title drops in.
+/** The intro film: a quiet dusk world wakes up as code blocks snap together, the turtle draws the logo, and the title
+    comes up beside it.
     The 3D world plays in the middle; letterbox bars, captions, the title's line, Sound and Skip sit on top. */
 export function IntroFilm({ api, isStill, skipButton, end, fail }: IntroProps): ReactNode {
   const host = useRef<HTMLDivElement>(null);

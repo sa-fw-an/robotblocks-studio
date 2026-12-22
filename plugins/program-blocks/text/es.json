@@ -15,7 +15,8 @@
   "make-block": {
     "label": "crear bloque",
     "slots": { "name": "nombre", "inputs": "entrada" },
-    "help": "Crea un bloque nuevo y devuelve su id. Prueba note con una altura, una octava y una figura, como sol, 4, 4."
+    "help": "Crea un bloque nuevo y devuelve su id. Prueba note con una altura, una octava y una figura, como sol, 4, 4.",
+    "searchWords": "nuevo, código, fabricar"
   },
   "connect-block": {
     "label": "conectar bloques",
@@ -36,6 +37,7 @@
   "delete-block": {
     "label": "borrar bloque",
     "slots": { "block": "bloque" },
-    "help": "Borra el bloque con este id y todos los bloques de debajo y de dentro."
+    "help": "Borra el bloque con este id y todos los bloques de debajo y de dentro.",
+    "searchWords": "quitar, eliminar"
   }
 }

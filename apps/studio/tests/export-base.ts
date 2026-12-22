@@ -49,6 +49,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         silence: () => undefined,
         stopInstrument: () => undefined,
         holdNow: () => undefined,
+        bendNow: () => undefined,
         releaseNow: () => undefined,
         playPreview: () => () => undefined,
       };
@@ -87,6 +88,15 @@ export async function startExportBase(
   return { base, liveBookings, offlineRenders };
 }
 
+/** Makes one exporter's file, with nobody watching or cancelling, and gives back its bytes. */
+export async function exportFile(parts: ExportParts, exporter: string) {
+  const watch = { showProgress: () => undefined, signal: new AbortController().signal };
+  const file = await exportProject(parts, exporter, 'Untitled', watch);
+  if (file === undefined) return undefined;
+  const bytes = new Uint8Array(await file.contents.arrayBuffer());
+  return { fileName: file.fileName, type: file.contents.type, bytes };
+}
+
 /** Runs one exporter through the App's real Export… path, with the seed of a last run of 1. Gives back
  * `undefined` when the exporter finds nothing to save. */
 export function exportOrNothing(base: TestBase, exporter: string) {
@@ -101,7 +111,7 @@ export function exportOrNothing(base: TestBase, exporter: string) {
     blocksPicture: () => '',
     playerPage: () => Promise.resolve(''),
   };
-  return exportProject(parts, exporter, 'Untitled');
+  return exportFile(parts, exporter);
 }
 
 /** Like `exportOrNothing`, for a project that has something to save. */

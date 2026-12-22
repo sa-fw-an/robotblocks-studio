@@ -1,0 +1,26 @@
+@import '../../../base/app/src/themes/first-paint.css';
+
+/* The logo and name index.html shows at once. The app's first drawing takes the place of all of it. */
+.rbs-splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--rbs-first-bg);
+  color: var(--rbs-first-text);
+  font-family: var(--rbs-font);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rbs-splash img {
+  width: 72px;
+  height: 72px;
+}
+
+.rbs-splash p {
+  margin: 0;
+}

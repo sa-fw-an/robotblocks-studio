@@ -23,6 +23,17 @@ Nothing.
     blocks are `NewBlock`s from `@rbs/plugin-api`, written by its `newStacksStep`: a `NewBlock`
     may hold blocks in its mouths (`inside`) and Value blocks plugged into its slots (`plugged`),
     like a `logic.times` in a `music.hertz` block's `hz`.
+  - `writeAgainStep(project, { blocks, made, label, toolBlock })`: one edit step that writes the
+    blocks over the ones the tool made last time, in the same place, so a second Make blocks
+    changes them instead of adding more. `made` holds their ids. When any is gone or moved apart,
+    it adds a new stack. It gives back the step and the new ids; keep them with the tool's work:
+    `toolWindow.saveWork(work, step)`.
+  - `stillMade(project, kept)`: the kept ids, checked, while the blocks still stand one under
+    another; else none. A tool shows Update blocks instead of Make blocks then.
+  - `blocksToUpdate(project, kept, names)`: the blocks a tool should write over: the ones it made,
+    while they are there, else the program's only block with one of these names, like its one
+    `music.set-tempo`. None when there are several. Blocks in a tool block only set up a tool, so
+    they don't count.
   - `addStacksStep(project, stacks, label, toolBlock)`: the same for several stacks at once, side
     by side, left to right in the order given, so one undo takes them all back, like a MIDI
     file's parts.

@@ -21,11 +21,11 @@ test("Bedrock is called through its OpenAI-style address, with its API key and t
   });
   if (config === null) throw new Error('the settings above turn the ai feature on');
 
-  const answer = await askModel(config, {
-    system: 'Be kind.',
-    messages: [{ role: 'user', text: 'Hi' }],
-    maxTokens: 50,
-  });
+  const answer = await askModel(
+    config,
+    { system: 'Be kind.', messages: [{ role: 'user', text: 'Hi' }], maxTokens: 50 },
+    new AbortController().signal,
+  );
 
   const [url, init] = fetchFake.mock.calls[0] ?? [];
   expect(answer).toEqual({ text: 'Hello' });

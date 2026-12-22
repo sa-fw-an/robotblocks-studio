@@ -90,7 +90,8 @@
     "showLyrics": "歌詞を表示",
     "hideLyrics": "歌詞をかくす",
     "status": "{rows} 行 · {notes} 音符 · しるし {marked}",
-    "playingStatus": "{notes} 音符中 {number} 番目を鳴らしています"
+    "playingStatus": "{notes} 音符中 {number} 番目を鳴らしています",
+    "hint": "マスの上をドラッグしてぬります。指なら先に長押しします。音符の終わりをドラッグすると長くなります。"
   },
   "steps": {
     "save": "フレーズをアクションとして保存する",

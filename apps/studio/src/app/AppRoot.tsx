@@ -18,6 +18,7 @@ import {
   makeKeyboardParts,
   makeLanguageFiles,
   readBaseSettings,
+  useVisualFrames,
 } from '@rbs/app';
 import type {
   Announcer,
@@ -54,8 +55,11 @@ import { OFFERED_LANGUAGES } from './offered-languages';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { makePluginSwitches } from './plugin-switches';
 import { PluginsSettings } from './PluginsSettings';
-import { findStartScreen } from './start-flow';
+import { findStartScreen, isLinkVisit } from './start-flow';
 import { editorViews, useEditor } from './block-editor-parts';
+
+// Read as the page loads, since a plugin that opens a link takes it out of the address.
+const wasOpenedByLink = isLinkVisit(location.search);
 
 /** Everything the app root is handed once the base and storage have started. */
 export type AppParts = {
@@ -173,6 +177,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       project={parts.source}
       userSettings={parts.userSettings}
       isHomeAtStart={findStartScreen(parts.userSettings.read()) === 'none'}
+      isLinkVisit={wasOpenedByLink}
       findText={findText}
       appVersion={APP_VERSION}
       wordsLanguage={props.shownLanguage}
@@ -194,8 +199,8 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       installOffer={parts.installOffer}
       serverConnection={parts.serverConnector}
       openReport={parts.openReport}
-      keepProjectOpener={(openProject) => {
-        set.base.setProjectOpener(openProject);
+      keepWindowParts={(windowParts) => {
+        set.base.setWindowParts(windowParts);
       }}
     />
   );
@@ -212,6 +217,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.
   const isDragging = useIsDragging(parts);
+  useVisualFrames(set.base.engine, parts.editorState.feedback);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />

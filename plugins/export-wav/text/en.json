@@ -2,5 +2,16 @@
   "title": "WAV export",
   "description": "Saves the sound of your program as a WAV file, made faster than it plays.",
   "label": "WAV sound file",
-  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again."
+  "nothingToSave": "This project plays no sound yet, so there is nothing to save. Add a note or a drum, then export again.",
+  "live": {
+    "label": "Record the sound live (WAV)",
+    "help": "Plays your project and saves what you hear, with the microphone, mouse and keys",
+    "recording": "Recording sound",
+    "stop": "Stop recording the sound",
+    "started": "Recording the sound. Press Stop to finish.",
+    "saved": "The recording is saved.",
+    "cannotRecord": "This browser can't record sound.",
+    "nothingPlays": "No stack starts on Play, so there is nothing to record.",
+    "fileName": "Recording"
+  }
 }

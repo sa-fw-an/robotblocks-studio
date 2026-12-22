@@ -1,13 +1,18 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { PieceDefinition } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test } from 'vitest';
 import { addSwim, messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
   cleanup();
+});
+
+// Each test starts at the plain address, so a later visit opens at Home.
+beforeEach(() => {
+  history.replaceState(null, '', '/');
 });
 
 const LATER_VISIT = { isHomeAtStart: true };
@@ -120,7 +125,9 @@ test('New project on a blank project keeps it open and still closes Home', async
 test('Examples opens the examples over Home', async () => {
   await showWindow(LATER_VISIT);
 
-  fireEvent.click(screen.getByRole('button', { name: /Examples/ }));
+  // The empty workspace under Home has an Examples button too.
+  const homeScreen = within(screen.getByRole('dialog', { name: 'Welcome back' }));
+  fireEvent.click(homeScreen.getByRole('button', { name: /Examples/ }));
 
   expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
   expect(home()).toBeTruthy();
@@ -168,7 +175,7 @@ test('My projects lists the other stored projects, and a card opens one', async 
   });
   fireEvent.click(screen.getByRole('button', { name: 'Home' }));
 
-  fireEvent.click(await screen.findByRole('button', { name: /Harbour song/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Harbour song/ }));
 
   await waitFor(() => {
     expect(window.projectStorage.currentProject().id).toBe(firstId);

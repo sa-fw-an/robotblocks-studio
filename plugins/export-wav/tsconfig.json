@@ -4,5 +4,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["**/*.ts", "text/*.json", "package.json"]
+  "include": ["**/*.ts", "**/*.tsx", "text/*.json", "package.json"]
 }

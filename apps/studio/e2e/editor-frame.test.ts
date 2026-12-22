@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { closeHome, openApp } from './app-page';
+import { openApp } from './app-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { paletteBlock, paletteTree } from './palette-page';
 import { middleOf, mouseDrag } from './pointer-page';
@@ -97,15 +97,35 @@ test('Tools shows the tools list; a second press hides the panel, and the rail b
   await expect(sidePanel(page).getByRole('heading', { name: 'Tools' })).toBeVisible();
 });
 
+test("the side panel button's tip opens beside it, where the rail can't cut it off", async ({
+  page,
+}) => {
+  await openApp(page);
+  const tools = rail(page).getByRole('button', { name: 'Tools', exact: true });
+  await tools.click();
+  await tools.click();
+  const show = rail(page).getByRole('button', { name: 'Show the side panel' });
+
+  await show.hover();
+
+  // A tip is drawn by ::after, so its place is read from its style: its left edge, from the button's.
+  const tipLeft = await show.evaluate((button) =>
+    Number.parseFloat(getComputedStyle(button, '::after').left),
+  );
+  const buttonWidth = await show.evaluate((button) => button.getBoundingClientRect().width);
+  expect(tipLeft).toBeGreaterThanOrEqual(buttonWidth);
+  await expect(rail(page)).not.toHaveCSS('overflow', 'hidden');
+});
+
 test('the view the panel shows is remembered after a reload', async ({ page }) => {
   await openApp(page);
 
   await rail(page).getByRole('button', { name: 'Add', exact: true }).click();
-  await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
+  await page.getByRole('menuitem', { name: 'More tools' }).click();
+  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
   await page.reload();
-  await closeHome(page);
 
-  await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
+  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
   await expect(sidePanel(page).getByRole('switch').first()).toBeVisible();
 });
 

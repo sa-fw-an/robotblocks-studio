@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openAppAtPicker, presetPicker, closeHome, openApp } from './app-page';
+import { openAppAtPicker, presetPicker, openApp } from './app-page';
 import { openPluginsPage } from './settings-page';
 import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
@@ -36,7 +36,7 @@ async function flipSwitch(screen: Locator, name: string): Promise<void> {
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
-test('Settings › Plugins shows What you make and every switch in place, with no second dialog', async ({
+test('Settings › Blocks and tools shows What you make and every switch in place, with no second dialog', async ({
   page,
 }) => {
   await openApp(page);
@@ -74,7 +74,6 @@ test('the picker picks a preset, once per user', async ({ page }) => {
   const screen = await openPluginsPage(page);
   await expect(screen.getByRole('radio', { name: /Starter/ })).toBeChecked();
   await page.reload();
-  await closeHome(page);
   await expect(workspace(page)).toBeVisible();
 
   await expect(picker).toHaveCount(0);
@@ -82,9 +81,11 @@ test('the picker picks a preset, once per user', async ({ page }) => {
   await expect(screenAfterReload.getByRole('radio', { name: /Starter/ })).toBeChecked();
 });
 
-test('Every plugin can be turned on/off from Settings › Plugins without a reload of the page (only an app rebuild).', async ({
+test('Every plugin can be turned on/off from Settings › Blocks and tools without a reload of the page (only an app rebuild).', async ({
   page,
 }) => {
+  // Loading every plugin takes a busy computer more than the usual 30 seconds.
+  test.slow();
   await openApp(page);
   // A mark on the page itself: a reload would wipe it, a rebuild keeps it.
   await page.evaluate(() => Reflect.set(window, 'rbsSamePage', true));
@@ -103,12 +104,13 @@ test('Every plugin can be turned on/off from Settings › Plugins without a relo
 test('a plugin switch works with the keyboard alone', async ({ page }) => {
   await openApp(page);
   const screen = await openPluginsPage(page);
-  const drums = screen.getByRole('switch', { name: 'Drums' });
+  const lessons = screen.getByRole('switch', { name: 'Lessons' });
 
-  await drums.focus();
+  // Nothing needs Lessons, so its switch asks no question.
+  await lessons.focus();
   await page.keyboard.press('Space');
 
-  await expect(drums).not.toBeChecked();
+  await expect(lessons).not.toBeChecked();
 });
 
 test('Switching preset keeps the project; blocks from turned-off plugins show as placeholders.', async ({

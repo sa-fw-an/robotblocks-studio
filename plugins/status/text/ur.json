@@ -38,6 +38,13 @@
     "hiddenFifths": "چھپے ہوئے پانچویں",
     "hiddenOctaves": "چھپے ہوئے آکٹیو"
   },
+  "intervals": {
+    "caption": "سب سے نیچے سُر سے فاصلے",
+    "notes": "سُر",
+    "interval": "فاصلہ",
+    "semitones": "سیمی ٹون",
+    "withOctaves": "{interval}، مزید آکٹیو: {octaves}"
+  },
   "toolLine": "چلتے وقت قدروں کو بدلتے دیکھیں",
   "play": "چلائیں",
   "statusLine": {

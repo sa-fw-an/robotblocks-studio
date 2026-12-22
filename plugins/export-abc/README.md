@@ -20,6 +20,9 @@ of sheet music that many websites and programs show and play.
   bar line.
 - Chords in `[ ]`, ties as `-`, rests as `z`, tuplets as `(3:2:3`. A pitch of a chord tied on its
   own has its `-` inside the brackets, right after it: `[C-E]2`.
+- The words sung on the notes, as the score service finds them, in a `w:` line for each verse under
+  each line of music: `Twin-kle star *`, where `*` is a note with no words of its own. A sign with
+  a meaning there, like `|`, is written full-width.
 - Drum parts on a percussion clef, each drum on its staff line. The percussion line is a voice
   with one staff line (`clef=perc stafflines=1`), its sound named above the note (`"^gong"`)
   where the sound changes.

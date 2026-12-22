@@ -1,6 +1,6 @@
-import { exportProject } from '@rbs/app';
 import type { ExportParts } from '@rbs/app';
 import { expect, test } from 'vitest';
+import { exportFile } from './export-base';
 import { SAMPLE_PLUGIN } from './example-exporter';
 import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
@@ -29,7 +29,7 @@ function exportParts(base: TestBase): ExportParts {
 
 // The example exporter always has bookings to save.
 async function exportBookings(base: TestBase) {
-  const file = await exportProject(exportParts(base), 'sample.bookings', 'Untitled');
+  const file = await exportFile(exportParts(base), 'sample.bookings');
   if (file === undefined) throw new Error('The example exporter saved nothing');
   return file;
 }

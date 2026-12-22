@@ -4,6 +4,7 @@ import type { AiConfig } from './ai-config.ts';
 import type { CheckLimit } from './ai-limits.ts';
 import { askForText, BAD_REQUEST, limitReply } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
+import type { ModelRequest } from './model-types.ts';
 import { readModelTurn } from './reflect-guard.ts';
 import { afterModel, beforeModel } from './reflect-policy.ts';
 import { oneLine, reflectContext, reflectSystem } from './reflect-prompts.ts';
@@ -28,12 +29,17 @@ function transcript(talk: readonly TalkTurn[]): string {
     .join('\n');
 }
 
-async function summary(config: AiConfig, { talk }: ReflectBody): Promise<Reply> {
-  const text = await askForText(config, {
+async function summary(
+  config: AiConfig,
+  { talk }: ReflectBody,
+  hungUp: AbortSignal,
+): Promise<Reply> {
+  const request: ModelRequest = {
     system: SUMMARY_RULES,
     messages: [{ role: 'user', text: `The talk:\n${transcript(talk)}` }],
     maxTokens: SUMMARY_TOKENS,
-  });
+  };
+  const text = await askForText(config, request, hungUp);
   return typeof text === 'string' ? { status: 200, body: { answer: text } } : text;
 }
 
@@ -47,14 +53,19 @@ function turnReply(next: NextTurn | TalkEnd): Reply {
 }
 
 // One turn of the talk: one model call at most, and none when the talk has already ended.
-async function nextTurn(config: AiConfig, { work, talk }: ReflectBody): Promise<Reply> {
+async function nextTurn(
+  config: AiConfig,
+  { work, talk }: ReflectBody,
+  hungUp: AbortSignal,
+): Promise<Reply> {
   const before = beforeModel(talk);
   if ('end' in before) return turnReply(before.end);
-  const text = await askForText(config, {
+  const request: ModelRequest = {
     system: reflectSystem(before.phase),
     messages: [{ role: 'user', text: reflectContext(work, talk, before.phase) }],
     maxTokens: TURN_TOKENS,
-  });
+  };
+  const text = await askForText(config, request, hungUp);
   // A provider's problem, like a busy one, is the app's to say, as for every AI tool.
   if (typeof text !== 'string') return text;
   return turnReply(afterModel(talk, before.phase, readModelTurn(text)));
@@ -67,11 +78,11 @@ export function makeReflectRoute(
   checkLimit: CheckLimit,
   specs: BlockSpecs,
 ): Handler {
-  return async ({ body, callerAddress }) => {
+  return async ({ body, callerAddress, hungUp }) => {
     const read = readReflectBody(specs, body);
     if (read === undefined) return BAD_REQUEST;
     const problem = checkLimit(callerAddress);
     if (problem !== undefined) return limitReply(problem);
-    return read.isEnding ? summary(config, read) : nextTurn(config, read);
+    return read.isEnding ? summary(config, read, hungUp) : nextTurn(config, read, hungUp);
   };
 }

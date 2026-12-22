@@ -49,6 +49,11 @@ the same score. It adds no blocks and nothing on screen.
   `decrescendo`; one note alone gets neither. A dynamic mark (`ppp` to `fff`, each an eighth of
   the volume range, so the starting 50 is `mf`) is written where the volume moves to another
   mark, outside hairpins and accents. Drum parts get no markings.
+- **Lyrics** (`lyrics.ts`): the words typed in a `logic.print` block inside a note are sung on it,
+  as Phrase Maker and Import music write them; a second print block is the second verse. A `-` at
+  the end says the word goes on in the next note. A print block with a block plugged in only shows
+  a value, and `...` means no words, so neither is written. A note a tie joined takes the words of
+  its first note with any. Drum parts get no lyrics.
 - Rests side by side join into one silence, so a drum part writes a half rest, not two quarter
   rests. Tuplet rests stay in their tuplet.
 - A rest is split so it never hides a beat: each piece starts on a multiple of its own value, with
@@ -78,7 +83,7 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Not yet
 
-- Other markings: swing, harmonics, and print blocks as text on the score.
+- Other markings: swing and harmonics.
 - Notes inside notes as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 

@@ -50,6 +50,23 @@ test('picking 3 beats a bar gives each bar 3 beats', async () => {
   expect(within(grid).getAllByRole('button')).toHaveLength(6);
 });
 
+function pickBeats(beats: string): void {
+  const choices = within(screen.getByRole('group', { name: 'Beats in a bar' }));
+  fireEvent.click(choices.getByRole('button', { name: beats }));
+}
+
+test('chords that no longer fit are counted at the foot, kept, and come back with more beats', async () => {
+  const savedWork = { tonic: 'C', mode: 'major', beats: ['I', '', 'V', 'vi'] };
+  const record = await showChordBuilder({ bars: 1, savedWork });
+
+  pickBeats('2');
+
+  expect(screen.getByRole('status').textContent).toContain('Chords that no longer fit: 2.');
+  expect(record.keptWork.at(-1)).toMatchObject({ beats: ['I', '', 'V', 'vi'] });
+  pickBeats('4');
+  expect(beat(1, 4, 'vi')).toBeDefined();
+});
+
 test('a set-key block inside the tool block picks the key it starts in', async () => {
   await showChordBuilder({ setup: [SET_KEY_G] });
 
@@ -108,7 +125,6 @@ test('pressing a beat places the picked chord, plays it and keeps it for its too
 
   expect(beat(1, 2, 'IV').textContent).toBe('IV');
   expect(record.played).toHaveLength(6);
-  expect(record.unsavedWork).toEqual([true]);
   expect(record.keptWork.at(-1)).toEqual({
     tonic: 'C',
     mode: 'major',
@@ -170,7 +186,6 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
   ]);
   expect(rest?.inside?.do).toEqual([{ name: 'music.rest' }]);
   expect(record.written[0]).toHaveLength(6);
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
 test('Play plays each chord on its own beat and skips an empty beat', async () => {

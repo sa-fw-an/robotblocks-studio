@@ -40,3 +40,16 @@ test('before its instrument has loaded, a held preview plays a short sound, so n
 
   expect(events).toMatchObject([{ kind: 'start', length: 0.5 }]);
 });
+
+test('a bend slides only the preview held on its channel, without starting it again', async () => {
+  const { sound, events, clock } = await makeTestSound();
+  sound.holdNow({ ...TONE, channel: 'keys/a', hz: 440 });
+  sound.holdNow({ ...TONE, channel: 'keys/b', hz: 660 });
+  clock.now = 1;
+
+  sound.bendNow('keys/a', 452);
+
+  expect(events.filter((event) => event.kind !== 'start')).toEqual([
+    { kind: 'bend', voice: 0, hz: 452, at: 1 },
+  ]);
+});

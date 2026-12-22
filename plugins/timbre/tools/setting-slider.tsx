@@ -8,8 +8,15 @@ type SettingSliderProps = {
   min: number;
   max: number;
   step: number;
+  // The slot holds a plugged block, so the setting can't be moved here, and these words say why.
+  pluggedWords?: string | undefined;
   onCommit(value: number): void;
 };
+
+function PluggedNote({ words }: { words: string | undefined }): ReactNode {
+  if (words === undefined) return null;
+  return <span className="timbre-plugged-note">{words}</span>;
+}
 
 /** A slider for one setting. It changes the project once, when the drag or key press ends, so one undo takes it back. */
 export function SettingSlider(props: SettingSliderProps): ReactNode {
@@ -28,6 +35,7 @@ export function SettingSlider(props: SettingSliderProps): ReactNode {
         max={props.max}
         step={props.step}
         value={shown}
+        disabled={props.pluggedWords !== undefined}
         onChange={(event) => {
           setDraft(Number(event.target.value));
         }}
@@ -36,6 +44,7 @@ export function SettingSlider(props: SettingSliderProps): ReactNode {
         onBlur={commit}
       />
       <output>{shown}</output>
+      <PluggedNote words={props.pluggedWords} />
     </label>
   );
 }
@@ -44,6 +53,7 @@ type SettingChoiceProps = {
   label: string;
   value: string | number;
   choices: readonly { value: string | number; word: string }[];
+  pluggedWords?: string | undefined;
   onCommit(value: string | number): void;
 };
 
@@ -59,11 +69,13 @@ export function SettingChoice(props: SettingChoiceProps): ReactNode {
           label: choice.word,
         }))}
         value={String(props.value)}
+        isDisabled={props.pluggedWords !== undefined}
         onChange={(value) => {
           const picked = props.choices.find((choice) => String(choice.value) === value);
           if (picked !== undefined) props.onCommit(picked.value);
         }}
       />
+      <PluggedNote words={props.pluggedWords} />
     </label>
   );
 }

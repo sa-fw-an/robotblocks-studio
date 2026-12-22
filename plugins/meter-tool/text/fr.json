@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign} : temps forts {beats}",
     "noStrong": "{sign} : pas de temps forts",
-    "made": "Blocs de métrique créés. Annuler les retire."
+    "made": "Blocs de métrique créés. Annuler les retire.",
+    "updated": "Blocs de métrique mis à jour. Annuler revient en arrière."
   },
   "more": "Plus d'actions",
   "reset": "Revenir à la métrique du bloc de l'outil",
   "steps": {
     "makeMeter": "Créer des blocs de métrique"
-  }
+  },
+  "updateBlocks": "Mettre à jour les blocs"
 }

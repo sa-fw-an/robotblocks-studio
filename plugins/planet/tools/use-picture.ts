@@ -40,27 +40,28 @@ async function drawVersionPicture(
   return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
 }
 
-function usePromised(make: () => Promise<string | null>, name: string): string | null {
-  const [picture, setPicture] = useState<string | null>(null);
+/** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
+export function usePromised<Value>(make: () => Promise<Value | null>, name: string) {
+  const [made, setMade] = useState<Value | null | undefined>(undefined);
   useEffect(() => {
     let isShown = true;
     void make().then(
-      (made) => {
-        if (isShown) setPicture(made);
+      (value) => {
+        if (isShown) setMade(value);
       },
       () => {
-        if (isShown) setPicture(null);
+        if (isShown) setMade(null);
       },
     );
     return () => {
       isShown = false;
     };
-    // The picture changes only with its name; `make` is a new function on every draw.
+    // The value changes only with its name; `make` is a new function on every draw.
   }, [name]);
-  return picture;
+  return made;
 }
 
-/** A project's picture on Planet as an address to show, or null while it loads or when it has none. */
+/** A project's picture on Planet as an address to show: undefined while it loads, null when it has none. */
 export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture: boolean) {
   const name = `project:${repoName}`;
   const make = () =>
@@ -70,7 +71,7 @@ export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture
   return usePromised(make, `${name}:${String(hasPicture)}`);
 }
 
-/** A picture of one moment of a project of mine, drawn from its save, or null while it is drawn. */
+/** A picture of one moment of a project of mine, drawn from its save: undefined while it is drawn, null when it can't be. */
 export function useMomentPicture(parts: TaskParts, target: MyProject, moment: Moment) {
   const name = `moment:${target.repoName}:${idOf(moment)}`;
   return usePromised(

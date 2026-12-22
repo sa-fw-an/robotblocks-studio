@@ -122,12 +122,12 @@ function spelledAbove(
 }
 
 // Semitones are spelled by letters, so in a temperament like `equal-19` a major third above C is its own E.
-/** Moves a pitch to one note of a chord built on it: scale steps as `intervalPitch` does, or semitones spelled as their interval. */
+/** Moves a pitch to one note of a chord built on it: scale steps as `intervalPitch` does, then semitones spelled as their interval. */
 export function chordPitch(pitch: PitchValue, chordNote: ChordNote, tuning: Tuning): PitchValue {
-  if (chordNote.steps !== 0) return intervalPitch(pitch, chordNote.steps, tuning);
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitone === undefined) return pitch;
+  const stepped = chordNote.steps === 0 ? pitch : intervalPitch(pitch, chordNote.steps, tuning);
+  const semitone = semitoneOf(stepped, tuning);
+  if (chordNote.semitones === 0 || semitone === undefined) return stepped;
   const moved = semitone + chordNote.semitones;
-  const spelled = spelledAbove(pitch, chordNote.letters, moved, tuning);
-  return spelled ?? pitchFromSemitone(moved, styleOf(pitch), tuning);
+  const spelled = spelledAbove(stepped, chordNote.letters, moved, tuning);
+  return spelled ?? pitchFromSemitone(moved, styleOf(stepped), tuning);
 }

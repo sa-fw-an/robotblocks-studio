@@ -8,7 +8,7 @@ import { inWordOrder } from './word-order';
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };
 
-/** One section of the settings screen: the App's General or Look and size, or one plugin's, listed under Plugins. */
+/** One section of the settings screen: the App's General, Look and size or Online, or one plugin's, listed under Plugins. */
 export type SettingSection = {
   name: string;
   // A full text key for the section's title.
@@ -18,8 +18,11 @@ export type SettingSection = {
   entries: SettingEntry[];
 };
 
-/** General holds the server address and Install app too, which are not plain settings. */
+/** General holds Install app too, which is not a plain setting. */
 export const GENERAL_SECTION = 'general';
+
+/** Online holds the server address, with how its connection is. */
+export const ONLINE_SECTION = 'online';
 
 /** The Plugins section lists plugins to turn on; each plugin's own settings are sections under it. */
 export const PLUGINS_SECTION = 'plugins';
@@ -31,6 +34,7 @@ const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
     icon: 'eye',
     settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'],
   },
+  { name: ONLINE_SECTION, icon: 'globe', settings: [] },
   { name: PLUGINS_SECTION, icon: 'puzzle', settings: [] },
 ];
 

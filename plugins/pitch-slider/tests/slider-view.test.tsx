@@ -32,7 +32,17 @@ test('the up arrow moves a semitone and plays it for a beat at the project tempo
   expect(Number(slider('Slider 1').value)).toBeCloseTo(466.16, 2);
   expect(record.played).toHaveLength(1);
   expect(record.played[0]?.length).toBe(60 / TEMPO);
-  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('the sliders kept in the project come back, until the hertz blocks change', async () => {
+  const kept = { frequencies: [500], setup: [440] };
+
+  await showSlider([HERTZ_440], kept);
+  expect(slider('Slider 1').value).toBe('500');
+  cleanup();
+  await showSlider([HERTZ_220], kept);
+
+  expect(slider('Slider 1').value).toBe('220');
 });
 
 test('Shift with the down arrow moves an octave down', async () => {
@@ -43,13 +53,34 @@ test('Shift with the down arrow moves an octave down', async () => {
   expect(Number(slider('Slider 1').value)).toBeCloseTo(220);
 });
 
-test('dragging plays a tone as the slider moves', async () => {
+test('a drag holds one tone that bends with the slider, and ends when it is let go', async () => {
+  const record = await showSlider([HERTZ_440]);
+
+  fireEvent.pointerDown(slider('Slider 1'));
+  fireEvent.change(slider('Slider 1'), { target: { value: '500' } });
+  fireEvent.change(slider('Slider 1'), { target: { value: '520' } });
+  fireEvent.pointerUp(slider('Slider 1'));
+
+  expect(record.held).toEqual(['start 440', 'bend 500', 'bend 520', 'end']);
+  expect(record.played).toEqual([]);
+  expect(record.kept.at(-1)).toMatchObject({ frequencies: [520], setup: [440] });
+});
+
+test('a move with nothing held, like Page Up or a screen reader, plays a tone', async () => {
   const record = await showSlider([HERTZ_440]);
 
   fireEvent.change(slider('Slider 1'), { target: { value: '500' } });
 
-  expect(slider('Slider 1').value).toBe('500');
   expect(record.played.map((note) => note.hz)).toEqual([500]);
+});
+
+test('with a step size of a quarter tone the arrow keys move half a semitone', async () => {
+  await showSlider([HERTZ_440]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Quarter tone' }));
+  fireEvent.keyDown(slider('Slider 1'), { key: 'ArrowUp' });
+
+  expect(Number(slider('Slider 1').value)).toBeCloseTo(452.89, 2);
 });
 
 test('Move down then Reset goes back to the starting frequency', async () => {

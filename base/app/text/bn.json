@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ব্লক",
+    "blocksHidden": "ব্লক লুকানো আছে",
+    "blocksShown": "ব্লক দেখা যাচ্ছে",
     "emptyWorkspace": "ব্লক, খালি",
     "stack": "স্ট্যাক {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "সংরক্ষিত {when}",
       "savedJustNow": "এইমাত্র সংরক্ষিত",
       "newProject": "নতুন প্রকল্প",
-      "newProjectAbout": "খালি কর্মক্ষেত্র দিয়ে শুরু করো",
+      "newProjectAbout": "কয়েকটা ব্লক দিয়ে শুরু করো",
       "examples": "উদাহরণ",
       "examplesAbout": "চালানোর জন্য তৈরি একটা প্রকল্প খোলো",
       "myProjects": "আমার প্রকল্প",
-      "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।"
+      "noProjects": "তোমার বানানো প্রকল্পগুলো এখানে, এই ব্রাউজারে রাখা থাকে।",
+      "findProject": "একটি প্রকল্প খুঁজুন",
+      "noProjectsMatch": "কোনো প্রকল্প মেলেনি",
+      "projectMore": "{title}-এর জন্য আরও",
+      "renameProject": "নাম বদলান…",
+      "duplicateProject": "প্রতিলিপি",
+      "downloadProject": "ডাউনলোড",
+      "deleteProject": "মুছুন…",
+      "copyOf": "{title} প্রতিলিপি"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "কিছু একটা গোলমাল হয়েছে। বারবার হলে পেজটা আবার লোড করো।",
+    "errorDetails": {
+      "copy": "ভুলের বিবরণ কপি করো",
+      "copied": "ভুলের বিবরণ কপি হয়েছে। এতে তোমার প্রজেক্টের কিছু নেই।",
+      "notCopied": "ভুলের বিবরণ কপি করা যায়নি। ব্রাউজার আটকে দিয়েছে।"
+    },
     "spaces": {
       "toolbar": "টুলবার",
       "palettes": "প্যালেট",
@@ -133,7 +148,9 @@
     "normal": "স্বাভাবিক",
     "slow": "ধীরে",
     "speedNow": "{slow} (এখন {speed})",
-    "noStartHint": "“শুরু করো” ব্লক যোগ করো, তারপর “বাজাও” চাপো।",
+    "emptyHint": "একটা ব্লক এখানে টেনে আনো, অথবা {examples} খোলো।",
+    "noStartHint": "“বাজাও”-এর জন্য একটা “শুরু করো” ব্লক লাগে।",
+    "addStart": "“শুরু করো” ব্লক যোগ করো",
     "runStatus": {
       "running": "চলছে",
       "paused": "থেমে আছে",
@@ -144,7 +161,6 @@
       "saving": "সংরক্ষণ হচ্ছে…",
       "failed": "সংরক্ষিত হয়নি"
     },
-    "seed": "বীজ {seed}",
     "pieceFailed": "এই অংশটা কাজ করা বন্ধ করেছে",
     "pieceOff": "{label}: {why}",
     "openSettings": "সেটিংস",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "সাহায্য",
+      "guide": "নির্দেশিকা",
       "blockHelp": "ব্লকের সাহায্য",
       "shortcuts": "কীবোর্ড শর্টকাট",
       "about": "পরিচিতি"
+    },
+    "guide": {
+      "title": "নির্দেশিকা",
+      "close": "নির্দেশিকা বন্ধ করো",
+      "search": "নির্দেশিকায় খোঁজো",
+      "noMatches": "তোমার খোঁজের সঙ্গে কোনো পাতা মেলেনি।",
+      "allPages": "সব পাতা",
+      "previous": "আগের",
+      "next": "পরের",
+      "blocksHidden": "এই ব্লকগুলোর কয়েকটি এখন তোমার প্যালেটে নেই। পেতে হলে এখানে অন্য কিছু বেছে নাও: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}।"
     },
     "blockHelp": {
       "title": "ব্লকের সাহায্য",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "সাধারণ",
         "look": "চেহারা আর আকার",
-        "plugins": "প্লাগইন"
+        "online": "অনলাইন",
+        "plugins": "ব্লক আর টুল"
       },
       "reset": "আগের মতো করে দাও",
       "scope": {
-        "user": "সব প্রকল্প",
         "project": "এই প্রকল্প"
       },
       "range": "{min} থেকে {max} পর্যন্ত।",
@@ -262,14 +289,14 @@
       "label": "প্রকল্প",
       "button": "{title}, প্রকল্পের মেনু",
       "close": "প্রকল্পের মেনু বন্ধ করো",
-      "save": "সংরক্ষণ করুন",
-      "saveHelp": "এই ডিভাইসে ফাইল হিসেবে রেখে দাও।",
-      "saveCopy": "একটা কপি সংরক্ষণ করো",
-      "saveCopyHelp": "একই ব্লক দিয়ে একটা নতুন ফাইল।",
+      "save": "একটা ফাইল ডাউনলোড করো",
+      "saveHelp": "তোমার প্রকল্প নিজে থেকেই সংরক্ষিত হয়। ফাইলটা রেখে দিতে বা কাউকে দিতে পারো।",
+      "saveCopy": "একটা কপি ডাউনলোড করো",
+      "saveCopyHelp": "তোমার বাছা নামে আরেকটা ফাইল।",
       "open": "খোলো…",
       "openHelp": "“আমার প্রকল্প” বা কোনো ফাইল থেকে একটা প্রকল্প।",
       "newProject": "নতুন",
-      "newProjectHelp": "খালি কর্মক্ষেত্র দিয়ে শুরু করো।",
+      "newProjectHelp": "কয়েকটা ব্লক দিয়ে শুরু করো।",
       "examples": "উদাহরণ…",
       "examplesHelp": "চালানো আর বদলানোর জন্য তৈরি প্রকল্প।",
       "export": "এক্সপোর্ট…",
@@ -283,7 +310,16 @@
       "missingBlocks": "এর কিছু ব্লক এখনও অ্যাপে নেই",
       "openFailed": "এই উদাহরণটা খোলা গেল না। তুমি অনলাইনে আছ কি না দেখো, তারপর আবার চেষ্টা করো।",
       "search": "উদাহরণ খোঁজো",
-      "noMatches": "তোমার খোঁজের সাথে কোনো উদাহরণ মেলেনি।"
+      "noMatches": "তোমার খোঁজের সাথে কোনো উদাহরণ মেলেনি।",
+      "show": "দেখাও",
+      "groups": {
+        "all": "সব",
+        "starters": "শুরুর জন্য ভালো",
+        "songs": "গান",
+        "sounds": "তাল ও স্কেল",
+        "drawing": "আঁকা",
+        "games": "খেলা"
+      }
     },
     "shortcuts": {
       "title": "কীবোর্ড শর্টকাট",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "ফাইলে সংরক্ষণ করুন"
+          "action": "একটা ফাইল ডাউনলোড করো"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "পাশের প্যানেল লুকাও বা দেখাও"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ব্লক লুকাও বা দেখাও"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Space",
           "action": "মঞ্চকে পুরো পর্দা জুড়ে দেখাও, বা তার জানালায় ফিরিয়ে দাও"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "কোনো টুলের উইন্ডোতে: টুল বাজাও বা থামাও"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "দৃশ্য ওপরে বা নিচে সরাও"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} বানানো হচ্ছে…",
       "done": "{name} তৈরি।",
-      "failed": "{name} বানানো গেল না।"
+      "failed": "{name} বানানো গেল না।",
+      "cancel": "বাতিল",
+      "cancelled": "{name} বাতিল হয়েছে।"
     },
     "toolsList": {
       "search": "টুল খোঁজো",
@@ -529,10 +575,11 @@
       "blocks": "ব্লক",
       "tools": "টুল",
       "add": "যোগ করো",
-      "addTitle": "প্লাগইন যোগ করো",
+      "moreBlocks": "আরও ব্লক",
+      "moreTools": "আরও টুল",
       "showPanel": "পাশের প্যানেল দেখাও",
       "hidePanel": "পাশের প্যানেল লুকাও",
-      "nothingToAdd": "সব প্লাগইন আগেই তোমার সেটে আছে"
+      "nothingToAdd": "এখানকার সবই আগেই তোমার সেটে আছে"
     },
     "phone": {
       "bar": "দৃশ্য",
@@ -562,7 +609,17 @@
     "untitled": "নামহীন",
     "projectName": "প্রকল্পের নাম",
     "noProjects": "এখনও কোনো প্রকল্প নেই। শুরু করতে একটা নতুন বানাও।",
-    "deleteQuestion": "এই প্রকল্পটা মুছবে? এটা আর ফেরানো যাবে না।",
+    "deleteQuestion": "এই প্রকল্পটা মুছবে? {days} দিন পর্যন্ত আমার প্রকল্প-এর সদ্য মোছা থেকে ফেরত আনা যাবে।",
+    "recentlyDeleted": {
+      "title": "সদ্য মোছা",
+      "help": "মোছা প্রকল্প সবকিছু নিয়ে {days} দিন এখানে থাকে। তারপর চিরতরে মুছে যায়।",
+      "none": "এখানে কিছু নেই।",
+      "restore": "ফেরত আনো",
+      "deleteForever": "চিরতরে মুছে দাও",
+      "deleteForeverQuestion": "এই প্রকল্পটা চিরতরে মুছবে? এটা আর ফেরানো যাবে না।",
+      "moved": "{title} এখন সদ্য মোছা-তে আছে।",
+      "restored": "{title} আবার আমার প্রকল্প-এ ফিরেছে।"
+    },
     "exportAll": "সব এক্সপোর্ট করো",
     "importBackup": "ব্যাকআপ আনো…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "জুম ইন করুন",
     "zoomOut": "জুম আউট করুন",
     "select": "ব্লক বাছো",
+    "hideBlocks": "ব্লক লুকাও",
+    "showBlocks": "ব্লক দেখাও",
     "blockMenu": "ব্লকের মেনু",
     "workspaceMenu": "কর্মক্ষেত্রের মেনু",
     "help": "সাহায্য",

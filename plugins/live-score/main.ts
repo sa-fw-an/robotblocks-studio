@@ -3,10 +3,10 @@ import liveScoreBlock from './blocks/live-score';
 import { startScoreKeeper } from './score-keeper';
 import { LiveScoreView } from './tools/live-score-view';
 
-// Wide enough for every toolbar control in one row, and a few seconds of music beside the staff names
-//; tall enough for the toolbar, one staff at the default size, its room below and the status line.
+// Wide enough for a few seconds of music beside the staff names; tall enough for the toolbar on three rows,
+// one whole staff at the default size with its loop brackets, its room below and the status line.
 const MIN_WIDTH = 540;
-const MIN_HEIGHT = 340;
+const MIN_HEIGHT = 460;
 
 export default definePlugin({
   blocks: [liveScoreBlock],

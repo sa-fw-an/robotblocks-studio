@@ -5,6 +5,7 @@ import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
   HeadlessRender,
   PlainValue,
+  PluginContents,
   Project,
   ProjectBlock,
   SentMessage,
@@ -45,6 +46,16 @@ function renderOf(messages: SentMessage[], ending: Partial<HeadlessRender> = {})
   return { bookings: [], messages, endReason: 'finished', endTime: 2, ...ending };
 }
 
+// A stand-in for music: one block in the Ornament palette, and a project that starts in 6/8.
+const MUSIC: PluginContents = {
+  palettes: [{ name: 'ornament', color: 'ornament' }],
+  blocks: [{ name: 'staccato', palette: 'ornament', shape: 'command', run: () => undefined }],
+  start: (api) => {
+    const meter = { beatsPerBar: 6, beatValue: { top: 1, bottom: 8 } };
+    api.services.provide('music.settings', { startingMusic: () => ({ meter }) });
+  },
+};
+
 /** What the fake base holds: the project the tool reads, the render it gets, and what it announced. */
 type FakeBase = { project: Project; render: HeadlessRender; announced: string[] };
 
@@ -64,8 +75,9 @@ async function showStatistics(fake: FakeBase) {
         info: { ...tools, needs: [] },
         load: () => Promise.resolve({ palettes: [{ name: 'tools', color: 'tools' }] }),
       },
+      { info: { ...tools, name: 'music', needs: [] }, load: () => Promise.resolve(MUSIC) },
     ],
-    chosen: [info.name],
+    chosen: [info.name, 'music'],
     base,
     reportError: (error) => {
       throw error;
@@ -131,6 +143,30 @@ test('the numbers say what the run played and drew', async () => {
     'Turtles drew: 100 steps',
     'Run length: 2.0 seconds',
   ]);
+});
+
+test('the numbers say how many rests were played, and how many notes were in duplets', async () => {
+  const half = { hz: [392], drums: [], thread: 1, noteValue: '3/16' };
+  const messages = [
+    { ...half, pitches: ['sol 4'], wholeNotesPlayed: '0' },
+    { ...half, pitches: ['sol 4'], wholeNotesPlayed: '3/16' },
+    { ...half, pitches: [], hz: [], noteValue: '1/4', wholeNotesPlayed: '3/8' },
+  ].map((data) => ({ name: 'music.notePlayed', data }));
+  await showStatistics(fakeOf(MELODY, renderOf(messages)));
+
+  const lines = screen.getAllByRole('listitem').map((line) => line.textContent);
+  expect(lines).toContain('Rests: 1');
+  expect(lines).toContain('Notes in duplets: 2');
+});
+
+test('blocks from the Ornament palette are counted, and a project with none has no such line', async () => {
+  const staccatos = { s1: { name: 'music.staccato' }, s2: { name: 'music.staccato' } };
+  await showStatistics(fakeOf(projectOf(staccatos), renderOf([])));
+  expect(screen.getByText('Ornament blocks:', { exact: false }).textContent).toContain('2');
+
+  cleanup();
+  await showStatistics(fakeOf(MELODY, renderOf([])));
+  expect(screen.queryByText('Ornament blocks:', { exact: false })).toBeNull();
 });
 
 test('an empty project and a silent run say there is nothing to count', async () => {

@@ -28,5 +28,7 @@
   "restoreStep": "Waqaychañ chiqa kutt'ayaña",
   "restoreFailed": "Aka waqaychañ chiqax janiw kutt'ayaskaspati. Proyectomax kunjamätaynas ukhamakiwa.",
   "storageFailed": "Waqaychañ chiqanakax janiw aka navegadoran qillqantaskaspati. Waqaychañapax phuqhatäspawa.",
-  "toolLine": "Proyectoman versionanakap waqaycham ukat kutt'ayam"
+  "toolLine": "Proyectoman versionanakap waqaycham ukat kutt'ayam",
+  "beforeOpening": "{title} jist'arañkama",
+  "beforeOpeningUntitled": "Yaqha proyecto jist'arañkama"
 }

@@ -3,6 +3,7 @@
   "description": "Projen hakkında bir yapay zekâya sor: programın ters gittiğinde bir ipucu, birkaç kelimeden yapılan bir melodi ya da yaptığın şey hakkında bir sohbet. Yapay zekâ bölümü kurulmuş ortak sunucuya ihtiyaç duyar.",
   "tools": {
     "ask": "Sor",
+    "askButton": "Yapay zekâya sor",
     "askLine": "Bu proje hakkında cevaplar"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Bana bir ipucu ver",
       "explain": "Projemi açıkla",
-      "fix": "Düzelt"
+      "fix": "Düzelt",
+      "firstTune": "Başlangıç için kısa bir melodi yap",
+      "firstDrawing": "Rengârenk bir şekil çiz",
+      "ideas": "Burada ne yapabilirim?",
+      "beat": "Melodime davul ritmi ekle",
+      "drawing": "Çizimimi daha renkli yap",
+      "next": "Sırada ne ekleyebilirim?"
     },
     "tune": {
-      "happy": "Neşeli bir melodi yap"
+      "happy": "Neşeli bir melodi yap",
+      "calm": "Yavaş, sakin bir melodi yap",
+      "parts": "İki sesli bir melodi yap"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "İlk önce neyi denedin?"
     },
     "closing": "Çalışman hakkında konuştuğun için teşekkürler.",
-    "closingNext": "Çalışman hakkında konuştuğun için teşekkürler. Bir dahaki sefere yapmak istediğin: {nextStep}"
+    "closingNext": "Çalışman hakkında konuştuğun için teşekkürler. Bir dahaki sefere yapmak istediğin: {nextStep}",
+    "kept": "Son sohbetinin özeti",
+    "keptNote": "Bu projede saklanır; projeyi verdiğin herkes okuyabilir.",
+    "removeKept": "Özeti kaldır"
   },
   "status": {
     "checking": "Sunucu kontrol ediliyor…",
     "asking": "Düşünüyor…",
-    "stillWorking": "Hâlâ üzerinde çalışıyor. Uzun bir yanıt birkaç dakika sürebilir."
+    "stillWorking": "Hâlâ üzerinde çalışıyor. Uzun bir yanıt birkaç dakika sürebilir.",
+    "slow": "Bu, her zamankinden uzun sürüyor. Beklemeye devam edebilir ya da Durdur'a basabilirsin.",
+    "verySlow": "2 dakikadan uzun süredir yanıt yok. Beklemeye devam edebilir ya da durdurup sonra yeniden deneyebilirsin."
   },
   "problems": {
     "noAnswer": "Sunucu cevap vermedi. Çalıştığından emin ol, sonra tekrar dene.",
@@ -112,7 +126,11 @@
     "note": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
     "save": "Sohbeti kaydet",
     "showBlocks": "Bu blokları çalışma alanında göster",
-    "learnMore": "Daha fazla bilgi"
+    "learnMore": "Daha fazla bilgi",
+    "stop": "Yanıtı durdur",
+    "stopped": "Bu yanıtı durdurdun.",
+    "tryAgain": "Yeniden dene",
+    "edit": "Mesajı düzenle"
   },
   "put": {
     "where": "Nereye gitsin?",
@@ -120,5 +138,9 @@
     "add": "Yeni küme olarak ekle",
     "cancel": "İptal",
     "done": "Projende. Geri Al onu kaldırır."
+  },
+  "edits": {
+    "keepSummary": "özeti sakla",
+    "removeSummary": "özeti kaldır"
   }
 }

@@ -25,7 +25,7 @@ How to add a server feature: [server/README.md](../server/README.md).
 
 The **server address** comes from, in this order:
 
-1. **Settings ▸ General ▸ Server address**, typed by the person using the app.
+1. **Settings ▸ Online ▸ Server address**, typed by the person using the app.
 2. `VITE_RBS_SERVER` in `apps/studio/.env.local`, read by `pnpm build` and the dev server. Git never keeps that file. The build's check for outside addresses allows this one.
 
    ```sh
@@ -38,7 +38,7 @@ A plugin reads it with `api.server.address()`. It gives the address with no slas
 
 ## The connection
 
-The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › General shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
+The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › Online shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
 
 - A changed address closes the old connection and opens a new one by itself, half a second after the typing stops.
 - With no word from the server for a minute, or when it goes away, the connection is lost. The app tries again after 2 seconds, then waits twice as long after each failed try, up to 15 seconds.
@@ -81,9 +81,9 @@ Don't ask the server yourself. The `server-check` plugin reads the connection, a
    if (!answer.isOk) showMessage(wordsForError(answer.error));
    ```
 
-   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
+   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. To let the person stop a long call, pass `stop`, an `AbortSignal`: when it aborts, the call ends with `no-answer`, and the server hears that the caller hung up. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
-   A real one: the `planet` plugin checks `planet` for its toolbar button (`plugins/planet/watch-planet.ts`).
+   A real one: the `planet` plugin checks `planet` for its item in the project menu (`plugins/planet/watch-planet.ts`).
 
 `whyOff` gives words in the app's language for each reason:
 
@@ -115,6 +115,8 @@ watchButton(api, show) {
   });
 },
 ```
+
+An item in the project menu may give `watchItem`, which works the same way: the base calls it each time the menu opens, and a greyed item says `why` in place of its help line. See `plugins/planet/main.ts`.
 
 ## Don't
 

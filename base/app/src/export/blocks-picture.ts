@@ -4,7 +4,12 @@ import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
 import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from '../editor/geometry';
 import { shortText } from '../editor/slot-text';
-import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from '../themes/theme';
+import {
+  BLOCK_TEXT_VARIABLE,
+  blockColorVariables,
+  PLACEHOLDER_TEXT_VARIABLE,
+  uiColorVariable,
+} from '../themes/theme';
 
 /** Gives the colour a theme's CSS variable holds now, like `#D98A43` for `--block-logic-flow-fill`. */
 export type FindColor = (variable: string) => string;
@@ -46,6 +51,10 @@ function outlineColors(box: BlockBox, findColor: FindColor): { fill: string; str
   return { fill: findColor(variables.fill), stroke: findColor(variables.stroke) };
 }
 
+function wordsColor(box: BlockBox, findColor: FindColor): string {
+  return findColor(box.look === undefined ? PLACEHOLDER_TEXT_VARIABLE : BLOCK_TEXT_VARIABLE);
+}
+
 function valueBox(slot: SlotBox, stroke: string, findColor: FindColor): string[] {
   const middle = slot.x + VALUE_WORDS_START + (slot.boxWidth - VALUE_WORDS_START) / 2;
   const color = findColor(uiColorVariable('text'));
@@ -62,7 +71,7 @@ function valueBox(slot: SlotBox, stroke: string, findColor: FindColor): string[]
 }
 
 function slotElements(box: BlockBox, stroke: string, findColor: FindColor): string[] {
-  const color = findColor(BLOCK_TEXT_VARIABLE);
+  const color = wordsColor(box, findColor);
   const nameEnd = box.x + box.bodyWidth - PLUG_WIDTH - TEXT_PADDING;
   return box.slots.flatMap((slot) => {
     const name =
@@ -99,7 +108,7 @@ function hiddenCountElements(box: BlockBox, color: string): string[] {
 // The same parts the editor draws for a block: outline, label, mouth labels and slots (block-parts.tsx).
 function blockElements(box: BlockBox, findColor: FindColor): string[] {
   const { fill, stroke } = outlineColors(box, findColor);
-  const color = findColor(BLOCK_TEXT_VARIABLE);
+  const color = wordsColor(box, findColor);
   const isValue = box.shape === 'value' || box.shape === 'yes-no';
   const labelLeft = box.x + (isValue ? PLUG_WIDTH : 0) + TEXT_PADDING;
   const words = { size: BLOCK_FONT_SIZE, color, anchor: 'start' };

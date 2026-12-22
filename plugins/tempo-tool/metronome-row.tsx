@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import {
-  addTap,
   ballPlace,
   beatsGoneBy,
   fasterTempo,
@@ -21,10 +19,13 @@ const SLIDER_HIGHEST = 240;
 
 type RowProps = {
   api: PluginApi;
-  number: number;
+  index: number;
   bpm: number;
   elapsed: number;
   isPlaying: boolean;
+  // One tap is in, and the next one gives the tempo.
+  isTapWaiting: boolean;
+  tap: () => void;
   setTempo: (bpm: number) => void;
 };
 
@@ -79,19 +80,10 @@ function TempoBox({ api, bpm, setTempo }: Pick<RowProps, 'api' | 'bpm' | 'setTem
   );
 }
 
-function TapButton({ api, setTempo }: Pick<RowProps, 'api' | 'setTempo'>): ReactNode {
-  const [taps, setTaps] = useState<number[]>([]);
+function TapButton({ api, isTapWaiting, tap }: Pick<RowProps, 'api' | 'isTapWaiting' | 'tap'>) {
   return (
-    <button
-      type="button"
-      className="rbs-tool-quiet"
-      onClick={() => {
-        const tapped = addTap(taps, performance.now());
-        setTaps(tapped.times);
-        if (tapped.bpm !== undefined) setTempo(tapped.bpm);
-      }}
-    >
-      {api.text.find(taps.length === 1 ? 'tapAgain' : 'tap')}
+    <button type="button" className="rbs-tool-quiet" aria-keyshortcuts="T" onClick={tap}>
+      {api.text.find(isTapWaiting ? 'tapAgain' : 'tap')}
     </button>
   );
 }
@@ -142,9 +134,14 @@ function TempoSlider({
 export function MetronomeRow(props: RowProps): ReactNode {
   const { api, bpm, setTempo } = props;
   const find = (key: string) => api.text.find(key);
-  const label = find('metronome').replace('{number}', String(props.number));
+  const label = find('metronome').replace('{number}', String(props.index + 1));
   return (
-    <section role="group" aria-label={label} className="rbs-tool-card tempo-tool-card">
+    <section
+      role="group"
+      aria-label={label}
+      className="rbs-tool-card tempo-tool-card"
+      data-metronome={props.index}
+    >
       <h3 className="rbs-tool-heading">{label}</h3>
       <div className="tempo-tool-face">
         <StepButton
@@ -169,7 +166,7 @@ export function MetronomeRow(props: RowProps): ReactNode {
       <p className="tempo-tool-name">{find(`names.${tempoName(bpm)}`)}</p>
       <TempoSlider api={api} bpm={bpm} setTempo={setTempo} />
       <MetronomeBall bpm={bpm} elapsed={props.elapsed} isPlaying={props.isPlaying} />
-      <TapButton api={api} setTempo={setTempo} />
+      <TapButton api={api} isTapWaiting={props.isTapWaiting} tap={props.tap} />
     </section>
   );
 }

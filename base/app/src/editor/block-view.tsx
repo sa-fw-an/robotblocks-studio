@@ -2,6 +2,7 @@ import { Fragment, memo, useCallback, useId, useRef } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { NOTCH_DEPTH } from '@rbs/plugin-api';
 import { useBlockKeyboard } from '../access/access-hooks';
+import type { BlockLook } from '../block-looks';
 import { useGlide } from './block-glide';
 import {
   BlockWords,
@@ -45,8 +46,9 @@ export type BlockActions = {
   onHiddenCountTap: (box: BlockBox) => void;
 };
 
-function blockClass(status: BlockStatus): string {
+function blockClass(status: BlockStatus, look: BlockLook | undefined): string {
   const classes = ['rbs-block'];
+  if (look === undefined) classes.push('is-placeholder');
   if (status.failure !== undefined) classes.push('is-failed');
   if (status.isSelected) classes.push('is-selected');
   return classes.join(' ');
@@ -153,7 +155,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
       aria-selected={props.isSelected}
       aria-describedby={describedBy(id, props)}
       data-block={box.id}
-      className={blockClass(props)}
+      className={blockClass(props, box.look)}
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
       onPointerDown={(event) => {
         actions.onPress(box, event);

@@ -46,7 +46,7 @@ export async function answerPicker(page: Page, preset: string): Promise<void> {
     .click();
 }
 
-/** Closes Home, which covers the window at the start of a later visit, and after a reload. Its close
+/** Closes Home, which covers the window at the start of a later visit. A reload in a project stays there. Its close
  * button is found by its place, so this works in any language. */
 export async function closeHome(page: Page): Promise<void> {
   const homeScreen = page.locator('.rbs-home');
@@ -54,7 +54,7 @@ export async function closeHome(page: Page): Promise<void> {
   await expect(homeScreen).toHaveCount(0);
 }
 
-/** Switches to a preset in Settings › Plugins, after `openApp` has skipped the picker. Skip keeps the stored Music preset. */
+/** Switches to a preset in Settings › Blocks and tools, after `openApp` has skipped the picker. Skip keeps the stored Music preset. */
 export async function pickPreset(page: Page, preset: string): Promise<void> {
   if (preset === 'Skip') return;
   const screen = await openPluginsPage(page);

@@ -22,7 +22,8 @@ value the blocks inside the status block pick.
   `music.tempo` and `music.key` show music's fields. A value block shows the status field of its own full name, so any plugin can add one.
   Changes to these blocks show at once, even while the tool is open.
 - With none picked, the columns are every field any running thread shows, like `music.tempo`,
-  but `music.sounding`, which only the Harmony row reads.
+  but `music.sounding`, which only the Harmony row reads, and `turtle.penColor`, which the
+  Oscilloscope reads.
 - Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts`:
   music lists its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
   name key. The plugin has words for these fields; any other field shows its short name.
@@ -58,6 +59,11 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
   Parallel fifths or octaves: two voices move the same way from a perfect fifth or octave
   (compound and unison included) to the same one. Hidden fifths or octaves: the outer voices move
   the same way into a fifth or octave they did not form before, and the top voice leaps.
+- **Intervals:** a small table under the line lists the interval from the lowest note to each other
+  note, with its size in semitones (`intervals.ts`). It is named by letters as well as size: C to
+  G♯ in a C augmented triad is an augmented 5th, C to A♭ a minor 6th. A chord's notes are spelled
+  as the chord, other notes as the key settings spell them. A size whose letters have no usual
+  name gets the name of its size, and 6 semitones is then a tritone.
 - The row reads four times a second, so a chord shorter than that may not show, though the
   warnings still compare each chord with the one right before it.
 

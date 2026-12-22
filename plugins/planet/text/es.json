@@ -1,5 +1,6 @@
 {
   "title": "Planeta",
+  "menuItem": "Planeta…",
   "description": "Comparte proyectos en línea, guarda momentos a los que volver, y busca, abre y remezcla lo que comparten otros.",
   "toolLine": "Comparte proyectos y busca lo que comparten otros",
   "home": {
@@ -9,7 +10,9 @@
     "screens": "Mostrar",
     "back": "Volver a mi proyecto",
     "tutorial": "Cómo funciona",
-    "search": "Buscar proyectos y personas"
+    "search": "Buscar proyectos y personas",
+    "openSettings": "Abrir Ajustes",
+    "tryAgain": "Intentar de nuevo"
   },
   "screens": {
     "explore": "Explorar",
@@ -42,13 +45,19 @@
     "loading": "Buscando proyectos…",
     "emptyTitle": "No se encontraron proyectos",
     "emptyText": "Prueba otras palabras u otra etiqueta.",
-    "keptHere": "No se puede llegar a Planeta. Estos son los proyectos que este navegador vio la última vez."
+    "keptHere": "No se puede llegar a Planeta. Estos son los proyectos que este navegador vio la última vez.",
+    "notConnectedTitle": "Planeta no está conectado",
+    "offTitle": "Este servidor no tiene Planeta",
+    "offlineTitle": "Estás sin conexión",
+    "offlineText": "Los proyectos compartidos volverán cuando estés en línea.",
+    "failedTitle": "Los proyectos no se cargaron",
+    "firstTitle": "Aún no hay nada compartido",
+    "firstText": "Comparte uno de tus proyectos y aparecerá aquí."
   },
   "card": {
     "by": "de {maker}",
     "noMaker": "de alguien",
     "likes": "Me gusta: {count}",
-    "noPicture": "Sin imagen",
     "pictureAlt": "El escenario de «{title}»",
     "remixedFrom": "Remezcla de «{title}»"
   },
@@ -66,7 +75,10 @@
     "download": "Descargar",
     "report": "Denunciar…",
     "reported": "Denunciado",
-    "remixNote": "Remezclar hace una copia que es tuya. Dice quién hizo la primera."
+    "remixNote": "Remezclar hace una copia que es tuya. Dice quién hizo la primera.",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "linkLabel": "Copia el enlace desde aquí"
   },
   "mineList": {
     "label": "Seguidos desde este navegador",
@@ -223,7 +235,7 @@
     "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos."
   },
   "problems": {
-    "off": "Planeta está apagado. Enciéndelo en Ajustes.",
+    "off": "Este servidor funciona sin Planeta. Elige otro en Ajustes.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",
     "wrongKey": "Este navegador no puede cambiar ese proyecto.",
@@ -235,10 +247,12 @@
     "noGoingBack": "Volver atrás necesita el plugin Puntos de guardado. Abre el momento en su lugar.",
     "tooManyWaiting": "Ya hay 5 guardados esperando. Conéctate para enviarlos primero.",
     "stillWaiting": "Este proyecto espera a estar en línea primero.",
-    "other": "Algo salió mal en el servidor. Inténtalo de nuevo."
+    "other": "Algo salió mal en el servidor. Inténtalo de nuevo.",
+    "notConnected": "Planeta necesita un servidor. Añade su dirección en Ajustes."
   },
   "link": {
     "pressPlay": "Pulsa Reproducir para escuchar este proyecto.",
-    "play": "Reproducir"
+    "play": "Reproducir",
+    "notConnected": "Este enlace abre un proyecto de Planeta, pero Planeta no está conectado. Añade un servidor en Ajustes y abre el enlace otra vez."
   }
 }

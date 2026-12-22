@@ -9,7 +9,8 @@
     "slots": {
       "columns": "pasos"
     },
-    "help": "Haz clic para abrir la herramienta Arpegio, una cuadrícula con esta cantidad de pasos. Cada nota de dentro se toca una vez por paso, subida los semitonos del paso."
+    "help": "Haz clic para abrir la herramienta Arpegio, una cuadrícula con esta cantidad de pasos. Cada nota de dentro se toca una vez por paso, subida los semitonos del paso.",
+    "searchWords": "acorde roto, patrón"
   },
   "play": "Tocar",
   "stop": "Parar",

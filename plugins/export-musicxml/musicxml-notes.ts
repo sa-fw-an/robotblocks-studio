@@ -3,12 +3,14 @@ import type {
   HairpinKind,
   NoteMarks,
   ScoreDrum,
+  ScoreLyric,
   ScorePitch,
   ScoreTuplet,
   WrittenNote,
 } from '../score/services';
 import { noteheadElement, unpitchedElement } from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
+import { xmlText } from './xml-text';
 
 // MusicXML's name for each note head value, by the value's bottom: 4 is a quarter note.
 const TYPE_NAMES: Record<number, string> = {
@@ -60,6 +62,10 @@ function notationsElement(note: WrittenNote, ties: readonly string[], isFirstSou
   return notations.length === 0 ? '' : `<notations>${notations.join('')}</notations>`;
 }
 
+function lyricElement({ verse, text, syllable }: ScoreLyric): string {
+  return `<lyric number="${String(verse)}"><syllabic>${syllable}</syllabic><text>${xmlText(text)}</text></lyric>`;
+}
+
 /** How one `<note>` element of a note head is written: the note head, the sounds the head before ties into it,
  * the part's divisions and drum ids, and the drum it sounds, if any. */
 type NoteWriting = {
@@ -96,7 +102,7 @@ export function tiedSounds(note: WrittenNote): string[] {
 }
 
 // The order MusicXML asks for: duration, tie, instrument, voice, type, dots, time-modification,
-// notehead, then notations. A tie stops on the same sound it started on.
+// notehead, notations, then lyrics. A tie stops on the same sound it started on.
 function afterSound(writing: NoteWriting, headSound: HeadSound, isFirstSound: boolean): string {
   const { note, drum } = writing;
   const wasTied = writing.tiedBefore.includes(headSound.sound);
@@ -112,6 +118,7 @@ function afterSound(writing: NoteWriting, headSound: HeadSound, isFirstSound: bo
     timeModification(note.tuplet),
     drum === undefined ? '' : noteheadElement(drum),
     notationsElement(note, ties, isFirstSound),
+    ...(isFirstSound ? (note.lyrics ?? []).map(lyricElement) : []),
   ].join('');
 }
 

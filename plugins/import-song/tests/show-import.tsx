@@ -64,11 +64,18 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(record: ToolRecord): ToolsService {
   const step = (label: string): EditStep => ({ label, source: 'tool', changes: [], focus: [] });
   return {
     listSetup: () => [],
     addStackStep: (_project, _blocks, label) => step(label),
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, stacks, label) => {
       record.added.push(stacks.map((stack) => [...stack]));
       return step(label);

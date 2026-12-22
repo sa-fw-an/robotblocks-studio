@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import type { RenderedSound } from '../../sound/services';
-import { writeWav } from '../wav-file';
+import { wavHeader, wavSamples } from '../wav-file';
 
 const SAMPLE_RATE = 8000;
 
@@ -12,6 +12,13 @@ function makeFixedSound(): RenderedSound {
     Math.sin((2 * Math.PI * 440 * index) / SAMPLE_RATE),
   );
   return { sampleRate: SAMPLE_RATE, channels: [left, new Float32Array(length)] };
+}
+
+// The whole file of a sound: its header, then its samples.
+function writeWav({ sampleRate, channels }: RenderedSound): Uint8Array {
+  const frames = channels[0]?.length ?? 0;
+  const header = wavHeader({ sampleRate, channelCount: channels.length, frames });
+  return new Uint8Array([...header, ...new Uint8Array(wavSamples(channels, frames).buffer)]);
 }
 
 function headerOf(file: Uint8Array) {

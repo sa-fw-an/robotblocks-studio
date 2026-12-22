@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { closeHome, SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
+import { SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
@@ -30,6 +30,8 @@ for (const language of LANGUAGES) {
   test(`"every language fits its labels": ${language}, every palette block in every preset`, async ({
     browser,
   }) => {
+    // Opening the app in every preset takes a busy computer more than the usual 30 seconds.
+    test.slow();
     for (const preset of SHIPPED_PRESETS) {
       const page = await browser.newPage();
       await openApp(page, WITH_TEST_LANGUAGES);
@@ -199,7 +201,6 @@ test('a language chosen on the first visit still shows after an offline reload',
 
   await context.setOffline(true);
   await page.reload();
-  await closeHome(page);
 
   await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
 });

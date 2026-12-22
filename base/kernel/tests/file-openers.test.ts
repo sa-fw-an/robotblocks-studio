@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
-import { listFileOpeners } from '../src/index';
+import { listFileOpeners, listReplaceKeepers } from '../src/index';
 import { makePlugin, startTestPlugins } from './test-plugins';
 
 function makeOpener(extension: string): FileOpener {
@@ -38,4 +38,26 @@ test('a rebuild stops the old plugins, so their file openers go even while the o
   await kernel.rebuild([]);
 
   expect(listFileOpeners(kernel.registry)).toEqual([]);
+});
+
+test('replace keepers are listed in load order, and go when their plugin stops', async () => {
+  const catalog = [makePlugin('sea'), makePlugin('reef', { needs: ['sea'] })];
+  const kernel = await startTestPlugins(catalog, ['reef']);
+  const keepReef = () => Promise.resolve();
+  const keepSea = () => Promise.resolve();
+  kernel.apiFor('reef').files.beforeReplace(keepReef);
+  kernel.apiFor('sea').files.beforeReplace(keepSea);
+
+  expect(listReplaceKeepers(kernel.registry)).toEqual([keepSea, keepReef]);
+  await kernel.rebuild([]);
+  expect(listReplaceKeepers(kernel.registry)).toEqual([]);
+});
+
+test('the function beforeReplace gives back removes that keeper', async () => {
+  const kernel = await startTestPlugins([makePlugin('sea')], ['sea']);
+
+  const remove = kernel.apiFor('sea').files.beforeReplace(() => Promise.resolve());
+  remove();
+
+  expect(listReplaceKeepers(kernel.registry)).toEqual([]);
 });

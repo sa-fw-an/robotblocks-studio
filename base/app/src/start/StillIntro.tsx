@@ -5,7 +5,7 @@ import { findAppIcon } from './app-icon';
 import { leaveOnAnyKey } from './keys-that-stay';
 import { useLeave } from './use-leave';
 
-// The same times as the leave motion in intro.css: a slow fade like a chapter break, or a short one.
+// The same times as the leave motion in intro.css: a slow fade, or a short one.
 const LEAVE_TIMES = { full: 900, reduced: 150 };
 
 type StillIntroProps = { findText: FindText; finish: () => void };

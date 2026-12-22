@@ -6,6 +6,7 @@
     "text": "#FFFFFF",
     "muted": "#E0E0E0",
     "accent": "#00FFFF",
+    "selected": "#006363",
     "focus": "#FFFF00",
     "error": "#FF6666",
     "warning": "#FFAA00",
@@ -18,43 +19,43 @@
   "stageBrightness": 1,
   "blocks": {
     "logic.flow": {
-      "fill": "#FFFF00",
-      "stroke": "#CCCC00",
+      "fill": "#FFA033",
+      "stroke": "#87551B",
       "highlight": "#CCCC00"
     },
     "logic.action": {
       "fill": "#FFFF00",
-      "stroke": "#CCCC00",
+      "stroke": "#919100",
       "highlight": "#CCCC00"
     },
     "logic.boxes": {
-      "fill": "#FFFF00",
-      "stroke": "#CCCC00",
+      "fill": "#FFD9A8",
+      "stroke": "#8F7A5E",
       "highlight": "#CCCC00"
     },
     "logic.number": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "logic.boolean": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "logic.extras": {
       "fill": "#FFFFFF",
-      "stroke": "#CCCCCC",
+      "stroke": "#919191",
       "highlight": "#CCCCCC"
     },
     "tools.tools": {
       "fill": "#00FF00",
-      "stroke": "#00CC00",
+      "stroke": "#008F00",
       "highlight": "#00CC00"
     },
     "drums.drum": {
       "fill": "#00FFFF",
-      "stroke": "#00CCCC",
+      "stroke": "#009191",
       "highlight": "#00CCCC"
     },
     "stage.backdrop": {
@@ -63,98 +64,98 @@
       "highlight": "#E0E0E0"
     },
     "stage.stage": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "turtle.graphics": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "turtle.pen": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "music.rhythm": {
       "fill": "#FF8C9E",
-      "stroke": "#FFB3C1",
+      "stroke": "#854952",
       "highlight": "#FFD1DC"
     },
     "music.meter": {
       "fill": "#FF8C9E",
-      "stroke": "#FFB3C1",
+      "stroke": "#854952",
       "highlight": "#FFD1DC"
     },
     "music.pitch": {
       "fill": "#00FF00",
-      "stroke": "#00CC00",
+      "stroke": "#008F00",
       "highlight": "#00CC00"
     },
     "music.intervals": {
       "fill": "#00FF00",
-      "stroke": "#00CC00",
+      "stroke": "#008F00",
       "highlight": "#00CC00"
     },
     "music.tone": {
       "fill": "#00FFFF",
-      "stroke": "#00CCCC",
+      "stroke": "#009191",
       "highlight": "#00CCCC"
     },
     "music.ornament": {
       "fill": "#00FFFF",
-      "stroke": "#00CCCC",
+      "stroke": "#009191",
       "highlight": "#00CCCC"
     },
     "music.volume": {
       "fill": "#00FFFF",
-      "stroke": "#00CCCC",
+      "stroke": "#009191",
       "highlight": "#00CCCC"
     },
     "data.heap": {
-      "fill": "#FFFF00",
-      "stroke": "#CCCC00",
+      "fill": "#FFA033",
+      "stroke": "#87551B",
       "highlight": "#CCCC00"
     },
     "data.dictionary": {
-      "fill": "#FFFF00",
-      "stroke": "#CCCC00",
+      "fill": "#FFA033",
+      "stroke": "#87551B",
       "highlight": "#CCCC00"
     },
     "ensemble.ensemble": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "program-blocks.program": {
       "fill": "#FFFFFF",
-      "stroke": "#CCCCCC",
+      "stroke": "#919191",
       "highlight": "#CCCCCC"
     },
     "sensors.sensors": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "mic.mic": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "media.media": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "camera.camera": {
-      "fill": "#FF29FF",
-      "stroke": "#FF8CFF",
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
       "highlight": "#FFB3FF"
     },
     "web-links.links": {
       "fill": "#FFFFFF",
-      "stroke": "#CCCCCC",
+      "stroke": "#919191",
       "highlight": "#CCCCCC"
     }
   }

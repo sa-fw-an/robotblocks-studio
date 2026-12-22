@@ -1,4 +1,4 @@
-/** The stores in the browser database. `appState` holds what the app keeps for itself, like the last opened project. `backups` holds each project's stored text from before its last upgrade. `fileHandles` holds each project's device file, for Save. */
+/** The stores in the browser database. `appState` holds what the app keeps for itself, like the last opened project. `backups` holds each project's stored text from before its last upgrade. `fileHandles` holds each project's device file, for Save. `deletedProjects` holds the rows of deleted projects that can still be restored. */
 export type StoreName =
   | 'projectList'
   | 'projects'
@@ -7,7 +7,8 @@ export type StoreName =
   | 'viewState'
   | 'appState'
   | 'backups'
-  | 'fileHandles';
+  | 'fileHandles'
+  | 'deletedProjects';
 
 export const STORE_NAMES: readonly StoreName[] = [
   'projectList',
@@ -18,6 +19,7 @@ export const STORE_NAMES: readonly StoreName[] = [
   'appState',
   'backups',
   'fileHandles',
+  'deletedProjects',
 ];
 
 /** One write in a batch: put a value under a key, or take the key away. */

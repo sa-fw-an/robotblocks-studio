@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blöcke",
+    "blocksHidden": "Blöcke versteckt",
+    "blocksShown": "Blöcke sichtbar",
     "emptyWorkspace": "Blöcke, leer",
     "stack": "Blockstapel {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Gespeichert {when}",
       "savedJustNow": "Gerade gespeichert",
       "newProject": "Neues Projekt",
-      "newProjectAbout": "Mit einem leeren Arbeitsplatz anfangen",
+      "newProjectAbout": "Mit ein paar Blöcken anfangen",
       "examples": "Beispiele",
       "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
       "myProjects": "Meine Projekte",
-      "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt."
+      "noProjects": "Projekte, die du machst, werden hier in diesem Browser aufbewahrt.",
+      "findProject": "Projekt suchen",
+      "noProjectsMatch": "Keine passenden Projekte",
+      "projectMore": "Mehr zu {title}",
+      "renameProject": "Umbenennen…",
+      "duplicateProject": "Duplizieren",
+      "downloadProject": "Herunterladen",
+      "deleteProject": "Löschen…",
+      "copyOf": "{title} Kopie"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Etwas ist schiefgelaufen. Wenn das öfter passiert, lade die Seite neu.",
+    "errorDetails": {
+      "copy": "Fehlerdetails kopieren",
+      "copied": "Fehlerdetails kopiert. Aus deinem Projekt ist nichts dabei.",
+      "notCopied": "Die Fehlerdetails konnten nicht kopiert werden. Der Browser hat es verhindert."
+    },
     "spaces": {
       "toolbar": "Symbolleiste",
       "palettes": "Paletten",
@@ -133,7 +148,9 @@
     "normal": "Normal",
     "slow": "Langsam",
     "speedNow": "{slow} (gerade {speed})",
-    "noStartHint": "Füge einen Starten-Block hinzu und drück dann Spielen.",
+    "emptyHint": "Zieh einen Block hierher oder öffne {examples}.",
+    "noStartHint": "Spielen braucht einen Starten-Block.",
+    "addStart": "Starten-Block hinzufügen",
     "runStatus": {
       "running": "Läuft",
       "paused": "Pausiert",
@@ -144,7 +161,6 @@
       "saving": "Wird gespeichert…",
       "failed": "Nicht gespeichert"
     },
-    "seed": "Startwert {seed}",
     "pieceFailed": "Dieser Teil funktioniert nicht mehr",
     "pieceOff": "{label}: {why}",
     "openSettings": "Einstellungen",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Hilfe",
+      "guide": "Anleitung",
       "blockHelp": "Blockhilfe",
       "shortcuts": "Tastaturkürzel",
       "about": "Über"
+    },
+    "guide": {
+      "title": "Anleitung",
+      "close": "Anleitung schließen",
+      "search": "Anleitung durchsuchen",
+      "noMatches": "Keine Seite passt zu deiner Suche.",
+      "allPages": "Alle Seiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "blocksHidden": "Einige dieser Blöcke sind gerade nicht in deinen Paletten. Um sie zu bekommen, wähle etwas anderes unter {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blockhilfe",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Allgemein",
         "look": "Aussehen und Größe",
-        "plugins": "Plugins"
+        "online": "Online",
+        "plugins": "Blöcke und Werkzeuge"
       },
       "reset": "Auf Standard zurücksetzen",
       "scope": {
-        "user": "Alle Projekte",
         "project": "Dieses Projekt"
       },
       "range": "Von {min} bis {max}.",
@@ -262,14 +289,14 @@
       "label": "Projekt",
       "button": "{title}, Projektmenü",
       "close": "Projektmenü schließen",
-      "save": "Speichern",
-      "saveHelp": "Als Datei auf diesem Gerät behalten.",
-      "saveCopy": "Kopie speichern",
-      "saveCopyHelp": "Eine neue Datei mit denselben Blöcken.",
+      "save": "Datei herunterladen",
+      "saveHelp": "Dein Projekt speichert sich von selbst. Eine Datei kannst du behalten oder teilen.",
+      "saveCopy": "Kopie herunterladen",
+      "saveCopyHelp": "Eine zweite Datei unter einem Namen, den du wählst.",
       "open": "Öffnen…",
       "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
       "newProject": "Neu",
-      "newProjectHelp": "Mit einem leeren Arbeitsplatz anfangen.",
+      "newProjectHelp": "Mit ein paar Blöcken anfangen.",
       "examples": "Beispiele…",
       "examplesHelp": "Fertige Projekte zum Spielen und Verändern.",
       "export": "Exportieren…",
@@ -283,7 +310,16 @@
       "missingBlocks": "Einige seiner Blöcke gibt es in der App noch nicht",
       "openFailed": "Dieses Beispiel konnte nicht geöffnet werden. Prüfe, ob du online bist, und versuch es noch einmal.",
       "search": "Ein Beispiel finden",
-      "noMatches": "Kein Beispiel passt zu deiner Suche."
+      "noMatches": "Kein Beispiel passt zu deiner Suche.",
+      "show": "Anzeigen",
+      "groups": {
+        "all": "Alle",
+        "starters": "Gut für den Anfang",
+        "songs": "Lieder",
+        "sounds": "Rhythmus und Tonleitern",
+        "drawing": "Zeichnen",
+        "games": "Spiele"
+      }
     },
     "shortcuts": {
       "title": "Tastaturkürzel",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "In eine Datei speichern"
+          "action": "Datei herunterladen"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Seitenleiste verstecken oder zeigen"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blöcke verstecken oder zeigen"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Umschalt+Leertaste",
           "action": "Die Bühne füllt den Bildschirm, oder sie geht zurück in ihr Fenster"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Im Fenster eines Werkzeugs: das Werkzeug spielen oder anhalten"
+        },
         "pageUpDown": {
           "keys": "Bild↑, Bild↓",
           "action": "Die Ansicht nach oben oder unten verschieben"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} wird gemacht…",
       "done": "{name} ist fertig.",
-      "failed": "{name} konnte nicht gemacht werden."
+      "failed": "{name} konnte nicht gemacht werden.",
+      "cancel": "Abbrechen",
+      "cancelled": "{name} wurde abgebrochen."
     },
     "toolsList": {
       "search": "Ein Werkzeug finden",
@@ -529,10 +575,11 @@
       "blocks": "Blöcke",
       "tools": "Werkzeuge",
       "add": "Hinzufügen",
-      "addTitle": "Plugins hinzufügen",
+      "moreBlocks": "Mehr Blöcke",
+      "moreTools": "Mehr Werkzeuge",
       "showPanel": "Seitenleiste zeigen",
       "hidePanel": "Seitenleiste verstecken",
-      "nothingToAdd": "Jedes Plugin ist schon in deiner Auswahl"
+      "nothingToAdd": "Alles hier ist schon in deiner Auswahl"
     },
     "phone": {
       "bar": "Ansichten",
@@ -562,7 +609,17 @@
     "untitled": "Ohne Namen",
     "projectName": "Projektname",
     "noProjects": "Noch keine Projekte. Mach ein neues, um anzufangen.",
-    "deleteQuestion": "Dieses Projekt löschen? Das kann nicht rückgängig gemacht werden.",
+    "deleteQuestion": "Dieses Projekt löschen? {days} Tage lang kannst du es unter „Zuletzt gelöscht“ in „Meine Projekte“ zurückholen.",
+    "recentlyDeleted": {
+      "title": "Zuletzt gelöscht",
+      "help": "Ein gelöschtes Projekt wartet hier {days} Tage, mit allem, was darin ist. Danach ist es für immer weg.",
+      "none": "Hier wartet nichts.",
+      "restore": "Wiederherstellen",
+      "deleteForever": "Für immer löschen",
+      "deleteForeverQuestion": "Dieses Projekt für immer löschen? Das kann nicht rückgängig gemacht werden.",
+      "moved": "{title} ist jetzt unter „Zuletzt gelöscht“.",
+      "restored": "{title} ist zurück in „Meine Projekte“."
+    },
     "exportAll": "Alle exportieren",
     "importBackup": "Sicherung importieren…",
     "backupFileName": "robotblocks-sicherung.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "select": "Blöcke auswählen",
+    "hideBlocks": "Blöcke verstecken",
+    "showBlocks": "Blöcke zeigen",
     "blockMenu": "Blockmenü",
     "workspaceMenu": "Menü des Arbeitsplatzes",
     "help": "Hilfe",

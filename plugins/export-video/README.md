@@ -6,7 +6,7 @@ Adds two ways to make a video. They do different jobs, and their names say which
   stage, with the sound, just as Play shows and plays it. It is made faster than real time from a
   headless render, not recorded from the screen, so it is always smooth, but nothing the user does
   while it is made is in it.
-- **Record a live video**, a button at the end of the toolbar: a live recording of a run as it
+- **Record a live video**, a button in the stage window's header: a live recording of a run as it
   plays, so a run that uses the mouse, keys, microphone or camera can be filmed too, and so can
   the whole window.
 
@@ -34,8 +34,8 @@ Adds two ways to make a video. They do different jobs, and their names say which
 ## How Record works
 
 - Press **Record a live video** to start. While it records, the button gives way to a red light, the
-  time so far and **Stop recording**. Press Stop (or the Record button in More) to stop: the
-  video downloads as `Recording.webm` (`Recording.mp4` in Safari, which records only MP4).
+  time so far and **Stop recording**, and the status bar says **Recording**, so it shows even while
+  the stage is minimized. Press Stop to stop: the video downloads as `Recording.webm` (`Recording.mp4` in Safari, which records only MP4).
 - The setting **Record a video of** says what it films:
   - **The whole window, with sound** (the default): the browser asks which tab, window or screen
     to share, with this tab offered first, and films it with its sound. The browser's own "Stop
@@ -74,8 +74,9 @@ None.
 
 ## Pieces
 
-- `export-video.record` in `toolbar.end`: the Record button, and while recording, the light, time
+- `export-video.record` in `stage.buttons`: the Record button, and while recording, the light, time
   and Stop.
+- `export-video.recording` in `status.bar`: the light and "Recording" while a recording runs.
 
 ## Exporters
 

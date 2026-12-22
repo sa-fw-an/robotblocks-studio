@@ -11,6 +11,7 @@ import type {
   RunResult,
   Signal,
 } from '@rbs/plugin-api';
+import type { MoveTiming } from '../../music/services';
 import { makeFakeStage } from './fake-stage';
 import type { FakeStage } from './fake-stage';
 
@@ -21,12 +22,12 @@ export class FakeFailure extends Error {
   }
 }
 
-/** The run, as all threads see it: one stage, one shared memory per plugin, whether music is building a note,
+/** The run, as all threads see it: one stage, one shared memory per plugin, when music says a move happens,
  * the project's turtle settings by name (a setting not there reads as its default), and the project. */
 export type FakeRun = {
   stage: FakeStage;
   shared: Map<PluginMemory, PlainObject>;
-  isInNote: boolean;
+  moveTiming: MoveTiming;
   settings: Record<string, PlainValue>;
   project: Project;
 };
@@ -59,12 +60,12 @@ export type FakeThread = {
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
-  return { stage, shared: new Map(), isInNote: false, settings: {}, project: EMPTY_PROJECT };
+  return { stage, shared: new Map(), moveTiming: 'at-once', settings: {}, project: EMPTY_PROJECT };
 }
 
-// Music's `music.notes` as a turtle block asks it: only whether a note is being built.
+// Music's `music.notes` as a turtle block asks it: only when a move happens.
 function fakeService(run: FakeRun, name: string): object {
-  if (name === 'music.notes') return { isBuilding: () => run.isInNote };
+  if (name === 'music.notes') return { moveTiming: () => run.moveTiming };
   return run.stage;
 }
 

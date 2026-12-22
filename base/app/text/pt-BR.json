@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocos",
+    "blocksHidden": "Blocos escondidos",
+    "blocksShown": "Blocos visíveis",
     "emptyWorkspace": "Blocos, vazio",
     "stack": "Sequência {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Salvo {when}",
       "savedJustNow": "Salvo agora mesmo",
       "newProject": "Novo projeto",
-      "newProjectAbout": "Comece com um espaço de trabalho vazio",
+      "newProjectAbout": "Comece com alguns blocos prontos",
       "examples": "Exemplos",
       "examplesAbout": "Abra um projeto pronto para tocar",
       "myProjects": "Meus projetos",
-      "noProjects": "Os projetos que você faz ficam guardados aqui, neste navegador."
+      "noProjects": "Os projetos que você faz ficam guardados aqui, neste navegador.",
+      "findProject": "Encontrar um projeto",
+      "noProjectsMatch": "Nenhum projeto corresponde",
+      "projectMore": "Mais para {title}",
+      "renameProject": "Renomear…",
+      "duplicateProject": "Duplicar",
+      "downloadProject": "Baixar",
+      "deleteProject": "Excluir…",
+      "copyOf": "{title} cópia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Algo deu errado. Se continuar acontecendo, recarregue a página.",
+    "errorDetails": {
+      "copy": "Copiar detalhes do erro",
+      "copied": "Detalhes do erro copiados. Não há nada do seu projeto neles.",
+      "notCopied": "Não foi possível copiar os detalhes do erro. O navegador bloqueou."
+    },
     "spaces": {
       "toolbar": "Barra de ferramentas",
       "palettes": "Paletas",
@@ -133,7 +148,9 @@
     "normal": "Normal",
     "slow": "Devagar",
     "speedNow": "{slow} (agora {speed})",
-    "noStartHint": "Coloque um bloco iniciar e depois aperte Executar.",
+    "emptyHint": "Arraste um bloco para cá ou abra {examples}.",
+    "noStartHint": "Executar precisa de um bloco iniciar.",
+    "addStart": "Adicionar um bloco iniciar",
     "runStatus": {
       "running": "Executando",
       "paused": "Pausado",
@@ -144,7 +161,6 @@
       "saving": "Salvando…",
       "failed": "Não salvo"
     },
-    "seed": "Semente {seed}",
     "pieceFailed": "Esta parte parou de funcionar",
     "pieceOff": "{label}: {why}",
     "openSettings": "Configurações",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Ajuda",
+      "guide": "Guia",
       "blockHelp": "Ajuda dos blocos",
       "shortcuts": "Atalhos de teclado",
       "about": "Sobre"
+    },
+    "guide": {
+      "title": "Guia",
+      "close": "Fechar o guia",
+      "search": "Buscar no guia",
+      "noMatches": "Nenhuma página combina com sua busca.",
+      "allPages": "Todas as páginas",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "blocksHidden": "Alguns destes blocos não estão nas suas paletas agora. Para tê-los, escolha outra coisa em {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Ajuda dos blocos",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Geral",
         "look": "Aparência e tamanho",
-        "plugins": "Plugins"
+        "online": "On-line",
+        "plugins": "Blocos e ferramentas"
       },
       "reset": "Voltar ao padrão",
       "scope": {
-        "user": "Todos os projetos",
         "project": "Este projeto"
       },
       "range": "De {min} a {max}.",
@@ -262,14 +289,14 @@
       "label": "Projeto",
       "button": "{title}, menu do projeto",
       "close": "Fechar o menu do projeto",
-      "save": "Salvar",
-      "saveHelp": "Guardar como arquivo neste aparelho.",
-      "saveCopy": "Salvar uma cópia",
-      "saveCopyHelp": "Um novo arquivo com os mesmos blocos.",
+      "save": "Baixar um arquivo",
+      "saveHelp": "O seu projeto é salvo sozinho. O arquivo é seu, para guardar ou compartilhar.",
+      "saveCopy": "Baixar uma cópia",
+      "saveCopyHelp": "Um segundo arquivo, com o nome que você escolher.",
       "open": "Abrir…",
       "openHelp": "Um projeto de Meus projetos ou um arquivo.",
       "newProject": "Novo",
-      "newProjectHelp": "Comece com um espaço de trabalho vazio.",
+      "newProjectHelp": "Comece com alguns blocos prontos.",
       "examples": "Exemplos…",
       "examplesHelp": "Projetos prontos para tocar e mudar.",
       "export": "Exportar…",
@@ -283,7 +310,16 @@
       "missingBlocks": "Alguns blocos dele ainda não estão no app",
       "openFailed": "Não foi possível abrir este exemplo. Veja se você está on-line e tente de novo.",
       "search": "Procurar um exemplo",
-      "noMatches": "Nenhum exemplo combina com a sua busca."
+      "noMatches": "Nenhum exemplo combina com a sua busca.",
+      "show": "Mostrar",
+      "groups": {
+        "all": "Todos",
+        "starters": "Para começar",
+        "songs": "Músicas",
+        "sounds": "Ritmo e escalas",
+        "drawing": "Desenho",
+        "games": "Jogos"
+      }
     },
     "shortcuts": {
       "title": "Atalhos de teclado",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Salvar em um arquivo"
+          "action": "Baixar um arquivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Esconder ou mostrar o painel lateral"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Esconder ou mostrar os blocos"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Espaço",
           "action": "O palco ocupa a tela inteira, ou volta para a janela dele"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Na janela de uma ferramenta: executar ou parar a ferramenta"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Mover a visão para cima ou para baixo"
@@ -489,7 +533,9 @@
     "export": {
       "working": "Fazendo {name}…",
       "done": "{name} está pronto.",
-      "failed": "Não foi possível fazer {name}."
+      "failed": "Não foi possível fazer {name}.",
+      "cancel": "Cancelar",
+      "cancelled": "{name} foi cancelado."
     },
     "toolsList": {
       "search": "Procurar uma ferramenta",
@@ -529,10 +575,11 @@
       "blocks": "Blocos",
       "tools": "Ferramentas",
       "add": "Adicionar",
-      "addTitle": "Adicionar plugins",
+      "moreBlocks": "Mais blocos",
+      "moreTools": "Mais ferramentas",
       "showPanel": "Mostrar o painel lateral",
       "hidePanel": "Esconder o painel lateral",
-      "nothingToAdd": "Todos os plugins já estão no seu conjunto"
+      "nothingToAdd": "Tudo daqui já está no seu conjunto"
     },
     "phone": {
       "bar": "Visões",
@@ -562,7 +609,17 @@
     "untitled": "Sem nome",
     "projectName": "Nome do projeto",
     "noProjects": "Ainda não há projetos. Faça um novo para começar.",
-    "deleteQuestion": "Excluir este projeto? Isso não pode ser desfeito.",
+    "deleteQuestion": "Excluir este projeto? Por {days} dias você pode trazê-lo de volta em Excluídos há pouco, em Meus projetos.",
+    "recentlyDeleted": {
+      "title": "Excluídos há pouco",
+      "help": "Um projeto excluído espera aqui por {days} dias, com tudo o que tem. Depois some para sempre.",
+      "none": "Nada esperando aqui.",
+      "restore": "Restaurar",
+      "deleteForever": "Excluir para sempre",
+      "deleteForeverQuestion": "Excluir este projeto para sempre? Isso não pode ser desfeito.",
+      "moved": "{title} agora está em Excluídos há pouco.",
+      "restored": "{title} voltou para Meus projetos."
+    },
     "exportAll": "Exportar tudo",
     "importBackup": "Importar cópia de segurança…",
     "backupFileName": "robotblocks-copia-de-seguranca.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "Ampliar",
     "zoomOut": "Reduzir",
     "select": "Selecionar blocos",
+    "hideBlocks": "Esconder blocos",
+    "showBlocks": "Mostrar blocos",
     "blockMenu": "Menu do bloco",
     "workspaceMenu": "Menu do espaço de trabalho",
     "help": "Ajuda",

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest';
 import contents from '../main';
 import type { StagePen } from '../services';
-import { ClearButton } from '../stage-buttons';
+import { ClearButton } from '../clear-button';
 import { startStageWorld } from './stage-world';
 
 afterEach(cleanup);

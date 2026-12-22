@@ -1,49 +1,46 @@
-import { useRef, useState } from 'react';
-import type { ChatReply, SentMessage } from '../chat-history';
+import { useState } from 'react';
+import type { SentMessage } from '../chat-history';
+import { useAsk } from './use-ask';
+import type { AskChat, OpenAsk } from './use-ask';
 
-/** Where the chat is: waiting for the AI or not, and the words of the last problem, if any. */
-export type ChatState = { isThinking: boolean; problem: string | undefined };
-
-/** A chat with the AI, kept only in the open window. A failed ask leaves the chat as it was and
- * gives the learner's words back to the box, so they can send them again. */
+/** A chat with the AI, kept only in the open window. A message with no answer, stopped or failed, stays
+ * under the chat to try again or edit; the next message sent takes its place. */
 export function useChat<Message extends SentMessage>() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [pending, setPending] = useState<Message | undefined>();
-  const [state, setState] = useState<ChatState>({ isThinking: false, problem: undefined });
   const [draft, setDraft] = useState('');
-  // A reply that comes after New chat belongs to the old chat, so it is dropped.
-  const chatNumber = useRef(0);
+  const { open, state, start, stop, drop } = useAsk<Message>();
+  const unanswered = open?.message;
 
-  /** Asks the AI with the chat and the learner's new message, if any, then adds the AI's reply. */
-  const send = (
-    newMessage: Message | undefined,
-    ask: (sent: Message[]) => Promise<ChatReply<Message>>,
-  ) => {
-    const sent = newMessage === undefined ? messages : [...messages, newMessage];
-    const number = chatNumber.current;
-    setPending(newMessage);
-    // An ask with no message, like Reflection's summary, keeps what the learner is typing.
-    if (newMessage !== undefined) setDraft('');
-    setState({ isThinking: true, problem: undefined });
-    void ask(sent).then((reply) => {
-      if (number !== chatNumber.current) return;
-      setPending(undefined);
-      if ('words' in reply) {
-        setState({ isThinking: false, problem: reply.words });
-        if (newMessage !== undefined) setDraft(newMessage.text);
-        return;
-      }
-      setMessages([...sent, reply.message]);
-      setState({ isThinking: false, problem: undefined });
+  const startAsk = (next: OpenAsk<Message>) => {
+    const asked = next.message === undefined ? [] : [next.message];
+    start(next, [...messages, ...asked], (reply) => {
+      setMessages((current) => [...current, ...asked, reply]);
     });
   };
 
+  /** Asks the AI with the chat and the learner's new message, if any, then adds the AI's reply. */
+  const send = (message: Message | undefined, ask: AskChat<Message>) => {
+    // An ask with no message, like Reflection's summary, keeps what the learner is typing.
+    if (message !== undefined) setDraft('');
+    startAsk({ message, ask });
+  };
+
+  /** Asks again, the same way, what got no answer. */
+  const tryAgain = () => {
+    if (open !== undefined) startAsk(open);
+  };
+
+  /** Takes the message with no answer out of the chat and puts its words back in the box. */
+  const edit = () => {
+    const words = unanswered?.text ?? '';
+    setDraft(draft === '' ? words : `${words}\n${draft}`);
+    drop();
+  };
+
   const newChat = () => {
-    chatNumber.current += 1;
+    drop();
     setMessages([]);
-    setPending(undefined);
     setDraft('');
-    setState({ isThinking: false, problem: undefined });
   };
 
   /** Changes one message the chat already has, like marking a program as put in the project. */
@@ -51,6 +48,10 @@ export function useChat<Message extends SentMessage>() {
     setMessages((current) => current.map((message) => (message === old ? changed : message)));
   };
 
-  const shown = pending === undefined ? messages : [...messages, pending];
-  return { messages, shown, state, draft, setDraft, send, newChat, changeMessage };
+  const shown = unanswered === undefined ? messages : [...messages, unanswered];
+  // Nothing said and nothing asked yet: the place for starters.
+  const isBlank = shown.length === 0 && state.kind === 'ready';
+  const canEdit = unanswered !== undefined;
+  const actions = { setDraft, send, stop, tryAgain, edit, newChat, changeMessage };
+  return { messages, shown, isBlank, canEdit, state, draft, ...actions };
 }

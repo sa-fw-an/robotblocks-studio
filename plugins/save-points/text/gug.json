@@ -28,5 +28,7 @@
   "restoreStep": "Egueru jey ñongatuha kyta",
   "restoreFailed": "Ko ñongatuha kyta ndaikatúi ojegueru jey. Ne proyecto opyta oĩ haguéicha.",
   "storageFailed": "Ñongatuha kyta ndaikatúi ojehai ko navegador-pe. Iñongatuha ikatu henyhẽma.",
-  "toolLine": "Eñongatu ha egueru jey ne proyecto versión"
+  "toolLine": "Eñongatu ha egueru jey ne proyecto versión",
+  "beforeOpening": "Oñembojuruja mboyve {title}",
+  "beforeOpeningUntitled": "Ambue proyecto ojeabri mboyve"
 }

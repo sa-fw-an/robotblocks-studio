@@ -12,7 +12,7 @@
     "workspace": "Bu iş sahəsidir. Proqramını yaratmaq üçün blokları burada bir-birinə birləşdir.",
     "play": "Proqramını icra etmək üçün Səsləndir, dayandırmaq üçün Dayandır düyməsini bas.",
     "stage": "Səhnə proqramının çəkdiyini və hərəkət etdirdiyini göstərir.",
-    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu onun yanındakı düymədən yenidən keçə bilərsən."
+    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu Kömək menyusundan yenidən keçə bilərsən."
   },
   "slidesTitle": "Salamlama turu",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "Daha çox",
     "settings": "Ayarlar",
     "projectMenu": {
-      "save": "Yadda saxla",
-      "saveHelp": "Bu cihazda fayl kimi saxla.",
-      "saveCopy": "Nüsxəsini yadda saxla",
-      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "save": "Fayl endir",
+      "saveHelp": "Layihən özü yadda saxlanır. Fayl isə səninlə qalır və paylaşıla bilər.",
+      "saveCopy": "Nüsxə endir",
+      "saveCopyHelp": "Seçdiyin adla ikinci fayl.",
       "open": "Aç…",
       "openHelp": "Layihələrimdən və ya fayldan layihə.",
       "newProject": "Yeni",
-      "newProjectHelp": "Boş iş sahəsi ilə başla.",
+      "newProjectHelp": "Bir neçə blokla başla.",
       "examples": "Nümunələr…",
       "examplesHelp": "Səsləndirib dəyişmək üçün hazır layihələr.",
       "savePoints": "Yadda saxlama nöqtələri…",
@@ -64,7 +64,7 @@
     "savedJustNow": "İndicə yadda saxlanıb",
     "continue": "Davam et",
     "newProject": "Yeni layihə",
-    "newProjectAbout": "Boş iş sahəsi ilə başla",
+    "newProjectAbout": "Bir neçə blokla başla",
     "examples": "Nümunələr",
     "examplesAbout": "Səsləndirməyə hazır layihəni aç",
     "planet": "Planet",
@@ -76,6 +76,8 @@
     "flow": "Axın",
     "action": "Əməliyyat",
     "graphics": "Qrafika",
+    "guide": "Bələdçi",
+    "takeTour": "Tanışlıq turuna başla",
     "blockHelp": "Blok haqqında kömək",
     "shortcuts": "Klaviatura qısayolları",
     "about": "Haqqında",
@@ -92,8 +94,7 @@
     "zoomOut": "Uzaqlaşdır",
     "zoomIn": "Yaxınlaşdır",
     "stage": "Səhnə",
-    "grid": "Tor",
-    "wrap": "Tısbağalar səhnə kənarından o biri tərəfə keçir",
+    "view": "Görünüş",
     "clear": "Səhnəni təmizlə",
     "minimizeStage": "Səhnəni kiçilt",
     "maximizeStage": "Səhnəni böyüt",
@@ -120,7 +121,7 @@
     "askStatus": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
     "general": "Ümumi",
     "look": "Görünüş və ölçü",
-    "plugins": "Plaginlər",
+    "plugins": "Bloklar və alətlər",
     "theme": "Tema",
     "light": "Açıq",
     "dark": "Tünd",
@@ -130,6 +131,14 @@
     "right": "sağa dön",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Bu bloklar kiçik bir proqramdır. Blokları birləşdirmək və ya ayırmaq üçün sürüklə.",
+    "changeTitle": "Bir dəyəri dəyiş",
+    "change": "Blokdakı rəqəmə bas və başqasını seç. Sonra nəyin dəyişdiyini görmək üçün Səsləndir düyməsini bas.",
+    "findBlocks": "Hər palitrada bloklar var. Birini aç, sonra bir bloku çölə sürüklə.",
+    "keepTitle": "Davam et",
+    "keep": "Layihən özü yadda saxlanılır. Nümunələr adının altındakı menyudadır, tam tur isə Kömək bölməsindədir."
   },
   "slides": {
     "welcome": {
@@ -142,7 +151,7 @@
     },
     "picker": {
       "title": "Bu gün kim yaradır?",
-      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Plaginlər › Nə yaradırsan bölməsində dəyişə bilərsən."
+      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Bloklar və alətlər › Nə yaradırsan bölməsində dəyişə bilərsən."
     },
     "home": {
       "title": "Əsas səhifə",
@@ -150,11 +159,11 @@
     },
     "toolbar": {
       "title": "Alətlər paneli",
-      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək, tur və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
+      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
     },
     "projectMenu": {
       "title": "Layihə menyusu",
-      "text": "Layihənin adına bas: adını dəyiş, onu fayl kimi Yadda saxla, Nüsxəsini yadda saxla, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü də yadda saxlanır."
+      "text": "Layihənin adına bas: adını dəyiş, Fayl endir, Nüsxə endir, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü yadda saxlanır."
     },
     "palettes": {
       "title": "Palitralar",
@@ -186,7 +195,7 @@
     },
     "stageButtons": {
       "title": "Tor, Keçid və Təmizlə",
-      "text": "Səhnənin öz düymələri: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
+      "text": "Səhnənin başlığındakı Görünüş menyusunda Tor və Keçid var, Təmizlə isə yanındadır: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
     },
     "tools": {
       "title": "Alətlər",
@@ -194,7 +203,7 @@
     },
     "ask": {
       "title": "Soruş",
-      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır: ünvanını Ayarlar › Ümumi bölməsində əlavə et."
+      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır: ünvanını Ayarlar › Onlayn bölməsində əlavə et."
     },
     "planetLessons": {
       "title": "Planet və Dərslər",
@@ -202,11 +211,11 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Plaginlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
+      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Bloklar və alətlər bölməsindədir. Zolağın aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
     },
     "help": {
       "title": "Kömək",
-      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas."
+      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas. Bələdçidə oxumaq üçün qısa səhifələr və sınamaq üçün bloklar var."
     },
     "keys": {
       "title": "Klaviatura",

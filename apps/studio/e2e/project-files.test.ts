@@ -100,7 +100,6 @@ test('with file pickers, Ctrl/Cmd+O keeps the opened file and Ctrl/Cmd+S writes 
   await fakePickersWith(page, saved.bytes);
 
   await page.keyboard.press('ControlOrMeta+o');
-  await page.getByRole('alertdialog').getByRole('button', { name: 'Replace it' }).click();
   await renameByTitle(page, 'Rain', 'Rain again');
   await page.keyboard.press('ControlOrMeta+s');
 

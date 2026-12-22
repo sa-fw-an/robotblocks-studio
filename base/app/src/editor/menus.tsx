@@ -1,36 +1,19 @@
-import type { BlockId, Position } from '@rbs/plugin-api';
+import { useContext } from 'react';
+import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
-import {
-  copyToClipboard,
-  deleteBlocks,
-  duplicateBlocks,
-  pasteClipboard,
-  takeOutJustThis,
-} from './block-actions';
+import { copyToClipboard, deleteBlocks, duplicateBlocks, takeOutJustThis } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { pluginIcon } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
+import { BlocksLinkContext } from '../window/rail/blocks-link';
 import { isSlotHidden } from './block-form';
-import {
-  canCollapse,
-  makeCollapseAllStep,
-  makeExpandAllStep,
-  makeFoldStep,
-} from './collapse-steps';
+import { canCollapse, makeFoldStep } from './collapse-steps';
+import { always, findBlockOf } from './menu-entry';
+import type { MenuEntry, MenuFor } from './menu-entry';
 import { screenToWorld } from './pan-zoom';
-import { makeTidyStep } from './tidy-up';
-
-// What a menu item may depend on: the editor, and the block or the world point the menu is for.
-type MenuFor = { editor: BlockEditor; block: BlockId; world: Position };
-type MenuEntry = {
-  words: string;
-  icon: IconName;
-  isShown: (menu: MenuFor) => boolean;
-  act: (menu: MenuFor) => void;
-};
+import { listWorkspaceMenu } from './workspace-menu';
 
 function isRealBlock({ editor, block }: MenuFor): boolean {
   const saved = editor.source.read().blocks[block];
@@ -39,10 +22,6 @@ function isRealBlock({ editor, block }: MenuFor): boolean {
 
 function hasBlockBelow(menu: MenuFor): boolean {
   return isRealBlock(menu) && menu.editor.source.read().blocks[menu.block]?.next !== undefined;
-}
-
-function always(): boolean {
-  return true;
 }
 
 function showHelp({ editor, block }: MenuFor): void {
@@ -68,10 +47,6 @@ function deleteJustThis({ editor, block }: MenuFor): void {
 
 function takeOut({ editor, block }: MenuFor): void {
   takeOutJustThis(editor, block);
-}
-
-function findBlockOf(editor: BlockEditor) {
-  return (name: string) => editor.findLook(name)?.definition;
 }
 
 function isCollapsedBlock({ editor, block }: MenuFor): boolean {
@@ -119,48 +94,6 @@ const BLOCK_MENU: readonly MenuEntry[] = [
     isShown: isRealBlock,
     act: askMyBlockName,
   },
-];
-
-function hasClipboard({ editor }: MenuFor): boolean {
-  return editor.workspace.getState().clipboard !== undefined;
-}
-
-function paste({ editor, world }: MenuFor): void {
-  void pasteClipboard(editor, world);
-}
-
-function hasStacks({ editor }: MenuFor): boolean {
-  return editor.source.read().stacks.length > 0;
-}
-
-function tidyUp({ editor }: MenuFor): void {
-  const project = editor.source.read();
-  editor.source.apply(makeTidyStep(project, editor.layoutsFor(project)));
-}
-
-// Hidden when there is nothing to collapse or expand, as other items that don't apply are.
-function canCollapseAll({ editor }: MenuFor): boolean {
-  return makeCollapseAllStep(editor.source.read(), findBlockOf(editor)).changes.length > 0;
-}
-
-function collapseAll({ editor }: MenuFor): void {
-  editor.source.apply(makeCollapseAllStep(editor.source.read(), findBlockOf(editor)));
-}
-
-function canExpandAll({ editor }: MenuFor): boolean {
-  return makeExpandAllStep(editor.source.read()).changes.length > 0;
-}
-
-function expandAll({ editor }: MenuFor): void {
-  editor.source.apply(makeExpandAllStep(editor.source.read()));
-}
-
-// Show all blocks, Undo and Redo are left out: their buttons always show, in the corner and the toolbar.
-const WORKSPACE_MENU: readonly MenuEntry[] = [
-  { words: 'editor.paste', icon: 'paste', isShown: hasClipboard, act: paste },
-  { words: 'editor.tidyUp', icon: 'tidy', isShown: hasStacks, act: tidyUp },
-  { words: 'editor.collapseAll', icon: 'rollUp', isShown: canCollapseAll, act: collapseAll },
-  { words: 'editor.expandAll', icon: 'rollDown', isShown: canExpandAll, act: expandAll },
 ];
 
 // Adding an optional slot opens its picker; a picked value shows it.
@@ -224,14 +157,18 @@ function listPluginItems(editor: BlockEditor, block: BlockId): MenuItem[] {
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
   const menu = useStore(editor.workspace, (state) => state.menu);
+  const link = useContext(BlocksLinkContext);
   if (menu === undefined) return null;
   const isBlock = menu.kind === 'block';
   const menuFor: MenuFor = {
     editor,
     block: isBlock ? menu.block : '',
     world: isBlock ? screenToWorld(editor, menu.at) : menu.world,
+    openPalettes: () => {
+      link?.openPalettes();
+    },
   };
-  const items = (isBlock ? BLOCK_MENU : WORKSPACE_MENU)
+  const items = (isBlock ? BLOCK_MENU : listWorkspaceMenu(editor))
     .filter((entry) => entry.isShown(menuFor))
     .map((entry) => ({
       words: editor.findText(entry.words),

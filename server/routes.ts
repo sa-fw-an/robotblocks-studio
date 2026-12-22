@@ -2,9 +2,15 @@ import type { Router } from 'express';
 import type { Environment } from './config.ts';
 import type { JsonValue, Reply } from './json.ts';
 
-/** What a route gets: the address it was called at, the body already read as JSON, and the caller's
- * network address, like `127.0.0.1`. The body comes from outside: check it. */
-export type RouteRequest = { url: URL; body: JsonValue | undefined; callerAddress: string };
+/** What a route gets. The body, already read as JSON, comes from outside: check it. */
+export type RouteRequest = {
+  url: URL;
+  body: JsonValue | undefined;
+  // The caller's network address, like `127.0.0.1`.
+  callerAddress: string;
+  // Aborts when the caller hangs up, to stop long work nobody waits for.
+  hungUp: AbortSignal;
+};
 
 /** The code that answers one route. */
 export type Handler = (request: RouteRequest) => Promise<Reply>;

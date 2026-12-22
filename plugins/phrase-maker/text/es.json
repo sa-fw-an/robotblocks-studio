@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "creador de frases",
-    "help": "Haz clic para abrir el Creador de frases. Los bloques de tono, tambor y ritmo de dentro dan sus filas y columnas."
+    "help": "Haz clic para abrir el Creador de frases. Los bloques de tono, tambor y ritmo de dentro dan sus filas y columnas.",
+    "searchWords": "melodía, matriz, cuadrícula"
   },
   "tool": {
     "grid": "Cuadrícula de la frase",
@@ -90,7 +91,8 @@
     "showLyrics": "Mostrar letra",
     "hideLyrics": "Ocultar letra",
     "status": "{rows} filas · {notes} notas · {marked} marcadas",
-    "playingStatus": "Tocando la nota {number} de {notes}"
+    "playingStatus": "Tocando la nota {number} de {notes}",
+    "hint": "Arrastra por las celdas para pintar; con el dedo, mantén pulsado antes. Arrastra el final de una nota para alargarla."
   },
   "steps": {
     "save": "Guardar la frase como acción",

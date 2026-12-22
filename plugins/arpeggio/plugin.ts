@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'arpeggio.title',
   description: 'arpeggio.description',
-  icon: 'grid',
+  icon: 'rolledChord',
   needs: ['tools', 'music', 'sound', 'logic'],
   group: 'tools',
 } satisfies PluginInfo;

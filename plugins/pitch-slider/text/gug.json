@@ -9,7 +9,7 @@
     "help": "Eikutu embojuruja hag̃ua Pu mbosyryha. Peteĩteĩ hertz bloque oĩva ipype ome’ẽ peteĩ mbosyryha octava ifrecuencia guýpe guive octava ári peve."
   },
   "save": "Eñongatu apopy ramo",
-  "hint": "Eraha peteĩ mbosyryha, térã eipuru flecha tecla rehova peteĩ semitono (Shift peteĩ octava-pe g̃uarã).",
+  "hint": "Eraha peteĩ mbosyryha, térã eipuru flecha tecla (Shift peteĩ octava-pe g̃uarã).",
   "slider": "Mbosyryha {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Emongu’e yvate gotyo",
@@ -17,11 +17,30 @@
   "reset": "Emoñepyrũ jey",
   "actionName": "mbosyryha",
   "steps": {
-    "save": "Eñongatu mbosyryha apopy-icha"
+    "save": "Eñongatu mbosyryha apopy-icha",
+    "makeSlides": "Ejapo bloque umi syry ñongatupyrégui"
   },
   "toolDescription": "Embosyry rejuhu hag̃ua oimeraẽ pu",
   "play": "Embopu",
   "stop": "Joko",
   "playingStatus": "Oñembopu mbosyryha {number}",
-  "made": "Ojejapo pu mbosyryha apopy. Ñembojevy oipe’a jey."
+  "made": "Ojejapo pu mbosyryha apopy. Ñembojevy oipe’a jey.",
+  "record": "Eñongatu ñe’ẽpu",
+  "stopRecording": "Ejoko ñongatu",
+  "recording": "Oñeñongatu hína. Eraha peteĩ mbosyryha, ha epoi pytu’urã.",
+  "recorded": "Syry ñongatupyre",
+  "playRecording": "Embopu ñongatupyre",
+  "playingRecording": "Ombopu hína syry ñongatupyre",
+  "deleteRecording": "Embogue",
+  "stepSize": "Jeguata tuichakue",
+  "stepSizes": {
+    "12": "Semitono",
+    "24": "Tono irundyha",
+    "120": "10 cent",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Ojejapo syry bloque. Ñembojevy oipe’a jey.",
+  "slidesUpdated": "Oñembopyahu syry bloque. Ñembojevy ombojevy.",
+  "updateBlocks": "Embopyahu bloque",
+  "makeBlocks": "Ejapo bloque"
 }

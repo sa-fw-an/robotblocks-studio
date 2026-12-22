@@ -68,7 +68,13 @@
     "start": "Ñepyrũ",
     "action": "apopy {name}",
     "missing": "Ndaipóri apopy hérava {name}",
-    "dynamic": "Ohenói avei peteĩ apopy, héra ojejuhúva oñemboguata aja."
+    "dynamic": "Ohenói avei peteĩ apopy, héra ojejuhúva oñemboguata aja.",
+    "zoom": {
+      "label": "Tuichakue jehecha",
+      "out": "Emomichĩve",
+      "in": "Emotuichave",
+      "reset": "{percent}, ejevy tuichakue jepiguápe"
+    }
   },
   "stop": "Joko",
   "step": "Pykue",

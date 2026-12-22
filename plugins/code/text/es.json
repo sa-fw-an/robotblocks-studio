@@ -68,7 +68,18 @@
     "start": "Empezar",
     "action": "acción {name}",
     "missing": "No hay ninguna acción llamada {name}",
-    "dynamic": "También llama a una acción cuyo nombre se calcula mientras corre."
+    "dynamic": "También llama a una acción cuyo nombre se calcula mientras corre.",
+    "filter": "Busca una pila por su nombre",
+    "noMatches": "Ninguna pila tiene ese nombre.",
+    "callsItself": "Se llama a sí misma",
+    "callsItselfThrough": "Se llama a sí misma a través de {names}",
+    "loops": "Estas acciones se llaman a sí mismas: {names}",
+    "zoom": {
+      "label": "Zoom",
+      "out": "Alejar",
+      "in": "Acercar",
+      "reset": "{percent}, volver al tamaño normal"
+    }
   },
   "stop": "Parar",
   "step": "Paso",

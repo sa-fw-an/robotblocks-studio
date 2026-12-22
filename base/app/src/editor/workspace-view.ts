@@ -52,6 +52,8 @@ type WorkspaceView = {
   drag: DragState | undefined;
   menu: MenuState | undefined;
   helpBlock: BlockId | undefined;
+  // The help page open in the Guide, kept while the Guide is closed, so it opens again where the reader was.
+  guidePage: string | undefined;
   // A block whose "belongs inside" badge was tapped, so its message shows.
   warningBlock: BlockId | undefined;
   isTrashOpen: boolean;
@@ -62,6 +64,8 @@ type WorkspaceView = {
   // Select mode, from the Select button: a tap selects and a drag on empty space draws a box.
   isSelecting: boolean;
   selectionBox: SelectionBox | undefined;
+  // Hide blocks: every block is out of sight, to perform or look at the drawing.
+  isHidingBlocks: boolean;
 };
 
 export type WorkspaceViewStore = StoreApi<WorkspaceView>;
@@ -73,12 +77,14 @@ export function makeWorkspaceView(): WorkspaceViewStore {
     drag: undefined,
     menu: undefined,
     helpBlock: undefined,
+    guidePage: undefined,
     warningBlock: undefined,
     isTrashOpen: false,
     savingBlock: undefined,
     clipboard: undefined,
     isSelecting: false,
     selectionBox: undefined,
+    isHidingBlocks: false,
   }));
 }
 

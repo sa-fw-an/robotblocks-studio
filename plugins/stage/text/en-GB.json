@@ -3,6 +3,7 @@
   "description": "The drawing area, its background and grids, and colours.",
   "picture": "The stage picture",
   "buttons": {
+    "view": "View",
     "grid": "Grid",
     "clear": "Clear the stage",
     "clearTitle": "Clear the stage?",

@@ -149,12 +149,14 @@ test('Show the code shows the program as text', async () => {
   expect(screen.getByLabelText('The program as code').textContent).toBe(PROGRAM);
 });
 
-test('a failed ask leaves the chat as it was and gives the words back to the box', async () => {
+test('a failed ask keeps the message and says why under it, and Edit the message puts it back in the box', async () => {
   serverAnswers({ error: 'provider-busy' }, 502);
   await showAsk(MELODY);
 
   await send('Make a square');
   await screen.findByText('The AI is busy right now. Wait a minute, then ask again.');
+  expect(chatLines()[0]).toBe('YouMake a square');
+  fireEvent.click(screen.getByRole('button', { name: 'Edit the message' }));
 
   expect(chatLines()).toEqual([]);
   expect(screen.getByLabelText(BOX)).toHaveProperty('value', 'Make a square');

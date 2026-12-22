@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
+import { openTour } from './help-page';
 import { openPluginsPage } from './settings-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { openToolsList } from './tool-page';
@@ -8,7 +9,6 @@ import { touchSwipe } from './pointer-page';
 import {
   PHONES,
   PROJECT_DIALOGS,
-  openTour,
   dialogsThatDontFit,
   roundedBox,
   sidewaysOverflow,
@@ -89,21 +89,21 @@ for (const size of SIZES) {
   test.describe(`${size.name} phone, ${size.width} × ${size.height}, touched: sides`, () => {
     useTouchedPhone(size);
 
-    test('The Examples rows keep even gutters on both sides', async ({ page }) => {
+    test('The Examples cards keep even gutters on both sides', async ({ page }) => {
       const dialog = await openDialog(page, 'Examples…', 'Examples');
 
-      const gaps = await sideGaps(dialog, dialog.getByRole('listitem').first().getByRole('button'));
+      const gaps = await sideGaps(dialog, dialog.getByRole('list').first());
 
       expect(gaps.start).toBeGreaterThanOrEqual(DIALOG_GUTTER_PX);
       expect(gaps.end).toBe(gaps.start);
     });
 
-    test('Swiping sideways on Settings › Plugins keeps its title and search box inside the gutter', async ({
+    test('Swiping sideways on Settings › Blocks and tools keeps its title and search box inside the gutter', async ({
       page,
     }) => {
       const dialog = await openPluginsPage(page);
       await expect(dialog).toHaveCSS('opacity', '1');
-      const title = dialog.getByRole('heading', { name: 'Plugins', exact: true });
+      const title = dialog.getByRole('heading', { name: 'Blocks and tools', exact: true });
       const search = dialog.getByRole('searchbox', { name: 'Find a plugin' });
       const middle = await roundedBox(search);
 

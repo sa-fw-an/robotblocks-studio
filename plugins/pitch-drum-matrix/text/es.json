@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "matriz altura-tambor",
-    "help": "Haz clic para abrir la Matriz altura-tambor. Los bloques altura de dentro son sus filas y los bloques tambor sus columnas."
+    "help": "Haz clic para abrir la Matriz altura-tambor. Los bloques altura de dentro son sus filas y los bloques tambor sus columnas.",
+    "searchWords": "asignar, cuadrícula, percusión"
   },
   "play": "Tocar",
   "stop": "Parar",

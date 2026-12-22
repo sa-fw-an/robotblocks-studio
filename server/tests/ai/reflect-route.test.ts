@@ -39,7 +39,8 @@ function providerSays(text: string) {
 
 function ask(body: JsonValue, isAllowed = true) {
   const route = makeReflectRoute(CONFIG, () => (isAllowed ? undefined : 'too-many'), TEST_SPECS);
-  return route({ url: URL_OF_ROUTE, body, callerAddress: '::1' });
+  const hungUp = new AbortController().signal;
+  return route({ url: URL_OF_ROUTE, body, callerAddress: '::1', hungUp });
 }
 
 const START = { outline: 'start', mentor: 'music', messages: [], isEnding: false };

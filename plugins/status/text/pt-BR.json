@@ -38,6 +38,34 @@
     "hiddenFifths": "quintas ocultas",
     "hiddenOctaves": "oitavas ocultas"
   },
+  "intervals": {
+    "caption": "Intervalos a partir da nota mais grave",
+    "notes": "Notas",
+    "interval": "Intervalo",
+    "semitones": "Semitons",
+    "withOctaves": "{interval}, oitavas a mais: {octaves}",
+    "names": {
+      "unison": "uníssono",
+      "minor2": "segunda menor",
+      "major2": "segunda maior",
+      "augmented2": "segunda aumentada",
+      "minor3": "terça menor",
+      "major3": "terça maior",
+      "diminished4": "quarta diminuta",
+      "perfect4": "quarta justa",
+      "augmented4": "quarta aumentada",
+      "tritone": "trítono",
+      "diminished5": "quinta diminuta",
+      "perfect5": "quinta justa",
+      "augmented5": "quinta aumentada",
+      "minor6": "sexta menor",
+      "major6": "sexta maior",
+      "diminished7": "sétima diminuta",
+      "minor7": "sétima menor",
+      "major7": "sétima maior",
+      "octave": "oitava"
+    }
+  },
   "toolLine": "Veja os valores mudarem enquanto roda",
   "play": "Executar",
   "statusLine": {

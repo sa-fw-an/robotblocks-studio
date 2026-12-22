@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Ngọngọ",
+    "blocksHidden": "Ezoro ngọngọ",
+    "blocksShown": "A na-ahụ ngọngọ",
     "emptyWorkspace": "Ngọngọ, efu",
     "stack": "Ikpo {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Echekwara {when}",
       "savedJustNow": "Echekwara ugbu a",
       "newProject": "Ọrụ ọhụrụ",
-      "newProjectAbout": "Bido na oghere ọrụ efu",
+      "newProjectAbout": "Jiri ngọngọ ole na ole bido",
       "examples": "Ihe atụ",
       "examplesAbout": "Mepee ọrụ dị njikere ịgba",
       "myProjects": "Ọrụ m",
-      "noProjects": "Ọrụ ị mere na-anọ ebe a, n'ihe nchọgharị a."
+      "noProjects": "Ọrụ ị mere na-anọ ebe a, n'ihe nchọgharị a.",
+      "findProject": "Chọta ọrụ",
+      "noProjectsMatch": "Ọ dịghị ọrụ dabara",
+      "projectMore": "Ndị ọzọ maka {title}",
+      "renameProject": "Gbanwee aha…",
+      "duplicateProject": "Mepụtagharịa",
+      "downloadProject": "Budata",
+      "deleteProject": "Hichapụ…",
+      "copyOf": "{title} oyiri"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Ihe adịghị mma mere. Ọ bụrụ na ọ na-eme ọzọ, bugharịa peeji ahụ.",
+    "errorDetails": {
+      "copy": "Detuo nkọwa njehie",
+      "copied": "E detuola nkọwa njehie. O nweghị ihe ọ bụla sitere na ọrụ gị.",
+      "notCopied": "E nweghị ike idetuo nkọwa njehie. Ihe nchọgharị gbochiri ya."
+    },
     "spaces": {
       "toolbar": "Ogwe ngwaọrụ",
       "palettes": "Paletị",
@@ -133,7 +148,9 @@
     "normal": "Nkịtị",
     "slow": "Nwayọọ",
     "speedNow": "{slow} (ugbu a {speed})",
-    "noStartHint": "Tinye ngọngọ Bido, wee pịa Gwuo egwu.",
+    "emptyHint": "Dọrọ ngọngọ bịa ebe a, ma ọ bụ mepee {examples}.",
+    "noStartHint": "Gwuo egwu chọrọ ngọngọ Bido.",
+    "addStart": "Tinye ngọngọ Bido",
     "runStatus": {
       "running": "Ọ na-agba",
       "paused": "Akwụsịtụrụ",
@@ -144,7 +161,6 @@
       "saving": "Ana m echekwa…",
       "failed": "Echekwaghị"
     },
-    "seed": "Mkpụrụ {seed}",
     "pieceFailed": "Akụkụ a kwụsịrị ịrụ ọrụ",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ntọala",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Enyemaka",
+      "guide": "Ntuziaka",
       "blockHelp": "Enyemaka ngọngọ",
       "shortcuts": "Ụzọ mkpirisi ahụigodo",
       "about": "Banyere"
+    },
+    "guide": {
+      "title": "Ntuziaka",
+      "close": "Mechie Ntuziaka",
+      "search": "Chọọ na Ntuziaka",
+      "noMatches": "Enweghị ibe dabara na ihe ị na-achọ.",
+      "allPages": "Ibe niile",
+      "previous": "Nke gara aga",
+      "next": "Nke na-esote",
+      "blocksHidden": "Ụfọdụ n'ime blọk ndị a anọghị na paleti gị ugbu a. Iji nweta ha, họrọ ihe ọzọ na {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Enyemaka ngọngọ",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Izugbe",
         "look": "Ọdịdị na nha",
-        "plugins": "Ngwa mgbakwunye"
+        "online": "Ịntanetị",
+        "plugins": "Ngọngọ na ngwaọrụ"
       },
       "reset": "Laghachi na ndabara",
       "scope": {
-        "user": "Ọrụ niile",
         "project": "Ọrụ a"
       },
       "range": "Site na {min} ruo {max}.",
@@ -262,14 +289,14 @@
       "label": "Ọrụ",
       "button": "{title}, menu ọrụ",
       "close": "Mechie menu ọrụ",
-      "save": "Chekwa",
-      "saveHelp": "Debe ya dị ka faịlụ na ngwaọrụ a.",
-      "saveCopy": "Chekwaa otu oyiri",
-      "saveCopyHelp": "Faịlụ ọhụrụ nwere otu ngọngọ ahụ.",
+      "save": "Budata faịlụ",
+      "saveHelp": "Ọrụ gị na-echekwa onwe ya. Faịlụ bụ nke gị idebe ma ọ bụ ikesa.",
+      "saveCopy": "Budata otu oyiri",
+      "saveCopyHelp": "Faịlụ nke abụọ, n'aha ị họọrọ.",
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
-      "newProjectHelp": "Bido na oghere ọrụ efu.",
+      "newProjectHelp": "Jiri ngọngọ ole na ole bido.",
       "examples": "Ihe atụ…",
       "examplesHelp": "Ọrụ emerelarị ị ga-agba ma gbanwee.",
       "export": "Bupụ…",
@@ -319,7 +346,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Chekwaa na faịlụ"
+          "action": "Budata faịlụ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +359,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Zoo ma ọ bụ gosi ogwe akụkụ"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Zoo ma ọ bụ gosi ngọngọ"
         },
         "help": {
           "keys": "?",
@@ -425,6 +456,10 @@
           "keys": "Shift+Space",
           "action": "Mee ka ogbo jupụta ihuenyo, ma ọ bụ laghachi na windo ya"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Na windo ngwaọrụ: gwuo ngwaọrụ ma ọ bụ kwụsị ya"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Bugharịa echiche elu ma ọ bụ ala"
@@ -489,7 +524,8 @@
     "export": {
       "working": "Ana m eme {name}…",
       "done": "{name} adịla njikere.",
-      "failed": "Enweghị ike ime {name}."
+      "failed": "Enweghị ike ime {name}.",
+      "cancel": "Kagbuo"
     },
     "toolsList": {
       "search": "Chọta ngwaọrụ",
@@ -529,10 +565,11 @@
       "blocks": "Ngọngọ",
       "tools": "Ngwaọrụ",
       "add": "Tinye",
-      "addTitle": "Tinye ngwa mgbakwunye",
+      "moreBlocks": "Ngọngọ ndị ọzọ",
+      "moreTools": "Ngwaọrụ ndị ọzọ",
       "showPanel": "Gosi ogwe akụkụ",
       "hidePanel": "Zoo ogwe akụkụ",
-      "nothingToAdd": "Ngwa mgbakwunye niile adịlarị na setị gị"
+      "nothingToAdd": "Ihe niile dị ebe a adịlarị na setị gị"
     },
     "phone": {
       "bar": "Echiche",
@@ -562,7 +599,17 @@
     "untitled": "Enweghị aha",
     "projectName": "Aha ọrụ",
     "noProjects": "Ọ dịbeghị ọrụ ọ bụla. Mee nke ọhụrụ ka ịmalite.",
-    "deleteQuestion": "Hichapụ ọrụ a? A pụghị iweghachi ya.",
+    "deleteQuestion": "Hichapụ ọrụ a? Ruo ụbọchị {days} ị nwere ike iweghachite ya site na Ehichapụrụ ọhụrụ n'Ọrụ m.",
+    "recentlyDeleted": {
+      "title": "Ehichapụrụ ọhụrụ",
+      "help": "Ọrụ ehichapụrụ na-eche ebe a ụbọchị {days}, ya na ihe niile dị n'ime ya. Emesịa ọ ga-apụ kpamkpam.",
+      "none": "O nweghị ihe na-eche ebe a.",
+      "restore": "Weghachite",
+      "deleteForever": "Hichapụ kpamkpam",
+      "deleteForeverQuestion": "Hichapụ ọrụ a kpamkpam? A pụghị iweghachi ya.",
+      "moved": "{title} dị ugbu a na Ehichapụrụ ọhụrụ.",
+      "restored": "{title} alọghachila n'Ọrụ m."
+    },
     "exportAll": "Bupụ ha niile",
     "importBackup": "Bubata ndabere…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +688,8 @@
     "zoomIn": "Mee ka ọ dị nso",
     "zoomOut": "Mee ka ọ dị anya",
     "select": "Họrọ ngọngọ",
+    "hideBlocks": "Zoo ngọngọ",
+    "showBlocks": "Gosi ngọngọ",
     "blockMenu": "Menu ngọngọ",
     "workspaceMenu": "Menu oghere ọrụ",
     "help": "Enyemaka",

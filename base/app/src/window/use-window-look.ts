@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { lightTheme } from '../themes/theme';
 import type { BlockStyle } from '../themes/theme';
 import { THEMES } from '../themes/theme-list';
@@ -12,6 +12,9 @@ const TEXT_SCALES: Record<string, string> = {
   large: '112.5%',
   'extra-large': '125%',
 };
+
+// apps/studio/index.html reads this at the next visit, for the splash's colours.
+const THEME_CHOICE_KEY = 'robotblocks-theme-choice';
 
 /** What decides how the window looks: the user's choices, the colour defaults and the language. */
 export type WindowLook = {
@@ -44,6 +47,9 @@ function useThemeName(themeChoice: string): string {
 export function useWindowLook(look: WindowLook): void {
   const theme = THEMES[useThemeName(look.themeChoice)] ?? lightTheme;
   const { blockStyle, textSize, colorDefaults, language, direction } = look;
+  useEffect(() => {
+    localStorage.setItem(THEME_CHOICE_KEY, look.themeChoice);
+  }, [look.themeChoice]);
   // The whole page gets them, so pickers and menus drawn outside the window get them too.
   useLayoutEffect(() => {
     const page = document.documentElement;

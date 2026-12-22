@@ -117,8 +117,8 @@ test('the stage piece keeps the stage’s shape in the stage space', () => {
   });
 });
 
-test('the stage window gets a Grid and a Clear button, in that order', () => {
+test('the stage window gets a View and a Clear button, in that order', () => {
   const buttons = main.pieces?.filter((piece) => piece.space === 'stage.buttons');
 
-  expect(buttons?.map((piece) => piece.name)).toEqual(['grid', 'clear']);
+  expect(buttons?.map((piece) => piece.name)).toEqual(['view', 'clear']);
 });

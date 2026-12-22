@@ -12,8 +12,7 @@ import type { AiCheck } from './use-ai-check';
 import type { useChat } from './use-chat';
 import { useTunePlayer } from './use-tune-player';
 
-const STARTERS = ['happy'];
-// These change the last tune, so they are off until the chat has one.
+const STARTERS = ['happy', 'calm', 'parts'];
 
 type TuneChatProps = {
   api: PluginApi;
@@ -89,7 +88,7 @@ export function TuneChat({ api, check, chat }: TuneChatProps): ReactNode {
   const player = useTunePlayer(api);
   const send = (text: string) => {
     setSaid(undefined);
-    chat.send({ role: 'learner', text }, (sent) => askTune(api, sent));
+    chat.send({ role: 'learner', text }, (sent, stop) => askTune(api, sent, stop));
   };
   const addToProject = (message: TuneMessage, abc: string) => {
     const added = addTune(api, abc);
@@ -104,7 +103,7 @@ export function TuneChat({ api, check, chat }: TuneChatProps): ReactNode {
       words={tuneWords(api)}
       speakers={{ learner: api.text.find('chat.you'), ai: api.text.find('chat.ai') }}
       said={said}
-      starters={chat.shown.length === 0 ? sendingStarters(api, 'tune', STARTERS, send) : []}
+      starters={sendingStarters(api, 'tune', STARTERS, send)}
       renderMade={(message) => (
         <TuneCard
           api={api}

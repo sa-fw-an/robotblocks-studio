@@ -14,8 +14,40 @@ test('with no tool on, the tools list says so, and Turn on tools opens Settings 
   await list.getByRole('button', { name: 'Turn on tools' }).click();
 
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await expect(settings.getByRole('heading', { name: 'Plugins', level: 3 })).toBeVisible();
+  await expect(settings.getByRole('heading', { name: 'Blocks and tools', level: 3 })).toBeVisible();
   await expect(settings.getByRole('region', { name: 'Tools', exact: true })).toBeInViewport();
+});
+
+test('the Music preset comes with the core tools', async ({ page }) => {
+  await openApp(page);
+
+  const list = await openToolsList(page);
+
+  expect(await toolTitles(list)).toEqual([
+    'Lessons',
+    'Music keyboard',
+    'Phrase maker',
+    'Rhythm maker',
+    'Tempo',
+    'Save points',
+  ]);
+});
+
+test('no tool shows over the search box as the list scrolls under it', async ({ page }) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
+  await rail.getByRole('button', { name: 'Tools', exact: true }).click();
+  const list = page.locator('.rbs-side-panel-list');
+
+  await list.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  const [listTop, barTop] = await Promise.all(
+    [list, list.locator('.rbs-list-search-bar')].map(async (part) => (await part.boundingBox())?.y),
+  );
+
+  expect(barTop).toBe(listTop);
 });
 
 const PHONE = { width: 390, height: 844 };

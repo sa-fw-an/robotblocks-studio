@@ -1,11 +1,11 @@
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
-import { FamilyShape } from '../window/rail/family-shape';
+import { PaletteTile } from '../window/rail/PaletteTile';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { NumberedMyBlock } from './my-blocks';
 import { PaletteBlock } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
-import { PaletteTemplate } from './palette-templates';
+import { PaletteTemplate, ProjectTemplateRow } from './palette-templates';
 import { pressTreeKey, useRovingRow } from './tree-keys';
 import type { ToggleRow } from './tree-keys';
 
@@ -26,7 +26,8 @@ export function isPaletteKey(key: string): boolean {
 
 // Like `block:flow/logic.switch` or `template:flow/logic.switch`.
 function entryKey(palette: PaletteLook, entry: PaletteEntry): string {
-  return `${entry.kind}:${palette.fullName}/${entry.fullName}`;
+  const name = entry.kind === 'projectTemplate' ? JSON.stringify(entry.block) : entry.fullName;
+  return `${entry.kind}:${palette.fullName}/${name}`;
 }
 
 type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
@@ -34,23 +35,17 @@ type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
 // A block row or a template row: both add with a tap, a drag or Enter.
 function EntryRow({ entry, ...props }: EntryRowProps) {
   if (entry.kind === 'template') return <PaletteTemplate {...props} fullName={entry.fullName} />;
+  if (entry.kind === 'projectTemplate')
+    return <ProjectTemplateRow {...props} block={entry.block} />;
   return <PaletteBlock {...props} fullName={entry.fullName} />;
 }
 
-// A plugin with one palette gets no row of its own: its palette row sits at the top, so it opens once, not twice.
-function hasOwnRow(group: PaletteGroup): boolean {
-  return group.palettes.length > 1;
-}
-
-/** Every row that opens: each plugin with two or more palettes, each palette, and My Blocks once there is one. */
+/** Every row that opens: each plugin, each palette, and My Blocks once there is one. */
 export function everyOpeningRow(
   groups: PaletteGroup[],
   myBlocks: readonly NumberedMyBlock[],
 ): string[] {
-  const rows = groups.flatMap((group) => {
-    const palettes = group.palettes.map(paletteKey);
-    return hasOwnRow(group) ? [groupKey(group), ...palettes] : palettes;
-  });
+  const rows = groups.flatMap((group) => [groupKey(group), ...group.palettes.map(paletteKey)]);
   return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
 }
 
@@ -68,7 +63,6 @@ function listShownKeys(groups: PaletteGroup[], openKeys: string[]): string[] {
       if (!openKeys.includes(paletteKey(palette))) return [paletteKey(palette)];
       return [paletteKey(palette), ...palette.entries.map((entry) => entryKey(palette, entry))];
     });
-    if (!hasOwnRow(group)) return inside;
     if (!openKeys.includes(groupKey(group))) return [groupKey(group)];
     return [groupKey(group), ...inside];
   });
@@ -105,7 +99,7 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, palette }: R
       }}
     >
       <span className="rbs-tree-arrow" aria-hidden="true" />
-      {palette !== undefined && <FamilyShape colorName={palette.colorName} />}
+      {palette !== undefined && <PaletteTile icon={palette.icon} colorName={palette.colorName} />}
       <span className="rbs-tree-words">{words}</span>
     </li>
   );
@@ -123,18 +117,14 @@ type PaletteTreeProps = {
 
 type RowsParts = PaletteTreeProps & { tabKey: string | undefined };
 
-// A palette's row, then its blocks when it is open. It sits at level 1 when its plugin has no row of its own.
-function paletteRows(
-  { editor, openKeys, toggle, tabKey }: RowsParts,
-  palette: PaletteLook,
-  level: number,
-) {
+// A palette's row under its plugin's heading, then its blocks when it is open.
+function paletteRows({ editor, openKeys, toggle, tabKey }: RowsParts, palette: PaletteLook) {
   const isOpen = openKeys.includes(paletteKey(palette));
   const row = (
     <OpeningRow
       key={paletteKey(palette)}
       rowKey={paletteKey(palette)}
-      level={level}
+      level={2}
       words={palette.title}
       isOpen={isOpen}
       tabKey={tabKey}
@@ -149,16 +139,15 @@ function paletteRows(
       editor={editor}
       entry={entry}
       rowKey={entryKey(palette, entry)}
-      level={level + 1}
+      level={3}
       isTabStop={entryKey(palette, entry) === tabKey}
     />
   ));
   return [row, ...entries];
 }
 
-// A plugin's row, then its palettes' rows when it is open; or just the palette, when it is the only one.
+// Every plugin has its own heading, even with one palette, so the tree has the same shape all the way down.
 function groupRows(parts: RowsParts, group: PaletteGroup) {
-  if (!hasOwnRow(group)) return group.palettes.flatMap((palette) => paletteRows(parts, palette, 1));
   const isOpen = parts.openKeys.includes(groupKey(group));
   const row = (
     <OpeningRow
@@ -172,7 +161,7 @@ function groupRows(parts: RowsParts, group: PaletteGroup) {
     />
   );
   if (!isOpen) return [row];
-  return [row, ...group.palettes.flatMap((palette) => paletteRows(parts, palette, 2))];
+  return [row, ...group.palettes.flatMap((palette) => paletteRows(parts, palette))];
 }
 
 // The My Blocks heading, then the saved stacks when it is open.
@@ -204,7 +193,7 @@ function myBlockRows(parts: RowsParts) {
   return [row, ...blocks];
 }
 
-/** The palettes as a tree: a plugin with two or more palettes opens to them, each palette opens to its blocks; My Blocks last. */
+/** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks; My Blocks last. */
 export function PaletteTree(props: PaletteTreeProps) {
   const { groups, label, openKeys, toggle, myBlocks } = props;
   const shownKeys = [...listShownKeys(groups, openKeys), ...listMyBlockKeys(myBlocks, openKeys)];

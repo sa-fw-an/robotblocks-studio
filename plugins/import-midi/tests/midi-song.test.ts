@@ -78,10 +78,69 @@ test('notes exactly on the triplet lines stay triplets: three in a quarter note 
   ]);
 });
 
-test('a very short note lasts at least a 1/16 note', () => {
+// Notes one after another, each this many ticks long.
+function runOf(lengths: readonly number[]): number[] {
+  return lengths.flatMap((length) => [...noteOn(0, 60), ...noteOff(length, 60)]);
+}
+
+test('a note shorter than any note value lasts a 1/16 note', () => {
   expect(notesOf(songOf(midiFile(0, [[...noteOn(0, 60), ...noteOff(5, 60)]])))).toEqual([
     '60 0 1/16',
   ]);
+});
+
+test('written 1/32 and 1/64 notes keep their lengths', () => {
+  const [thirtySecond, sixtyFourth] = [QUARTER / 8, QUARTER / 16];
+
+  const song = songOf(midiFile(0, [runOf([thirtySecond, sixtyFourth, sixtyFourth, QUARTER])]));
+
+  expect(notesOf(song)).toEqual(['60 0 1/32', '60 1/32 1/64', '60 3/64 1/64', '60 1/16 1/4']);
+});
+
+test('a triplet of 1/16 notes stays a triplet', () => {
+  const sixth = QUARTER / 6;
+
+  expect(notesOf(songOf(midiFile(0, [runOf([sixth, sixth, sixth])])))).toEqual([
+    '60 0 1/24',
+    '60 1/24 1/24',
+    '60 1/12 1/24',
+  ]);
+});
+
+test('written notes that each end a little early still last to the next note', () => {
+  const early = 6;
+  const events = [0, early, early].flatMap((wait) => [
+    ...noteOn(wait, 60),
+    ...noteOff(QUARTER / 8 - early, 60),
+  ]);
+
+  const song = songOf(midiFile(0, [events]));
+
+  expect(notesOf(song).slice(0, 2)).toEqual(['60 0 1/32', '60 1/32 1/32']);
+});
+
+test('a part played by hand goes to the 1/16 grid, even where one note is near a 1/32 line', () => {
+  const quarter = QUARTER;
+  const starts = [14, quarter + 62, 2 * quarter - 21, 3 * quarter + 25, 4 * quarter + 18];
+  const events = starts.flatMap((start, index) => {
+    const before = starts[index - 1];
+    return [...noteOn(before === undefined ? start : start - before - 60, 60), ...noteOff(60, 60)];
+  });
+
+  const at = notesOf(songOf(midiFile(0, [events]))).map((note) => note.split(' ')[1]);
+
+  expect(at).toEqual(['0', '5/16', '1/2', '3/4', '1']);
+});
+
+test('how hard each key is struck becomes its volume, to the nearest 10', () => {
+  const events = [127, 64, 61, 1].flatMap((velocity) => [
+    ...noteOn(0, 60, 0, velocity),
+    ...noteOff(QUARTER, 60),
+  ]);
+
+  const [part] = songOf(midiFile(0, [events])).parts;
+
+  expect(part?.notes.map((note) => note.volume)).toEqual([100, 50, 50, 10]);
 });
 
 test('a format 0 file is split into a part for each channel, each played by its program', () => {

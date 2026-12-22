@@ -160,3 +160,18 @@ test('the status line says which instrument name plays the timbre', async () => 
 
   expect(screen.getByText('timbre.tool.useIt').getAttribute('role')).toBe('status');
 });
+
+test("a setting that a plugged block gives can't be moved, and says where it comes from", async () => {
+  const plugged = { name: 'timbre.envelope', slots: { attack: { block: 'v1' }, decay: 20 } };
+  await showTool(timbreProject('bell', [plugged]));
+
+  expect(screen.getByRole('slider', { name: /envelope\.slots\.attack/ })).toHaveProperty(
+    'disabled',
+    true,
+  );
+  expect(screen.getByText('timbre.tool.fromBlocks')).toBeDefined();
+  expect(screen.getByRole('slider', { name: 'timbre.envelope.slots.decay' })).toHaveProperty(
+    'disabled',
+    false,
+  );
+});

@@ -3,6 +3,7 @@
   "description": "絵をかく場所、その背景とグリッド、そして色です。",
   "picture": "ステージの絵",
   "buttons": {
+    "view": "表示",
     "grid": "グリッド",
     "clear": "ステージを消す",
     "clearTitle": "ステージを消しますか？",

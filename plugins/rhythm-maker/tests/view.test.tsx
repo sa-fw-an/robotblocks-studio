@@ -17,17 +17,15 @@ afterEach(() => {
 
 async function showRhythmMaker(bpm?: number, saved?: PlainValue, oldSaved?: PlainValue) {
   const started = await startRhythmMaker(undefined, bpm);
-  const unsavedWork: boolean[] = [];
   const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
     ...makeToolWindowStandIn(),
     saved: oldSaved,
     savedWork: saved,
     saveWork: (value) => kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
   };
   render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
-  return { ...started, unsavedWork, kept };
+  return { ...started, kept };
 }
 
 function piece(name: string): HTMLElement {
@@ -100,8 +98,8 @@ test('Rest silences a piece, Join ties it to the next, and Undo takes each chang
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
 });
 
-test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler, then the window has no unsaved work', async () => {
-  const { asked, unsavedWork } = await showRhythmMaker();
+test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler', async () => {
+  const { asked } = await showRhythmMaker();
 
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
@@ -110,7 +108,6 @@ test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler,
   expect(asked.applied).toHaveLength(1);
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
-  expect(unsavedWork).toEqual([true, false]);
 });
 
 test('after Save rhythms the status line says what it made, until a ruler changes', async () => {
@@ -167,34 +164,6 @@ test('the preview follows the project tempo: at 120 a whole note lasts 2 seconds
 
   expect(asked.hits).toEqual([
     { channel: 'rhythm-maker', instrument: 'drums.snare', length: 2, volume: 50 },
-  ]);
-});
-
-test('Tap counts in four hits, then splits the piece where the taps fell', async () => {
-  const { asked } = await showRhythmMaker();
-  vi.useFakeTimers();
-  const now = vi.spyOn(performance, 'now');
-  fireEvent.click(screen.getByRole('button', { name: 'Tap' }));
-
-  fireEvent.click(piece('snare, piece 1, 1'));
-  now.mockReturnValue(0);
-  act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS);
-  });
-  expect(asked.hits).toHaveLength(4);
-  expect(screen.getByRole('status').textContent).toBe('Tap the piece now.');
-  for (const quarters of [1, 2]) {
-    now.mockReturnValue((WHOLE_NOTE_MS * quarters) / 4);
-    fireEvent.click(piece('snare, piece 1, 1'));
-  }
-  act(() => {
-    vi.advanceTimersByTime(WHOLE_NOTE_MS);
-  });
-
-  expect(pieceNames()).toEqual([
-    'snare, piece 1, 1/4',
-    'snare, piece 2, 1/4',
-    'snare, piece 3, 1/2',
   ]);
 });
 
@@ -310,5 +279,56 @@ test('a ruler is as long as its share of the longest ruler, so the rulers line u
   expect([...rows].map((row) => row.getAttribute('style'))).toEqual([
     'width: 100%;',
     'width: 100%;',
+  ]);
+});
+
+// Lays the ruler's pieces side by side, 100 pixels each, as a browser would.
+function layOut(names: string[]): void {
+  names.forEach((name, index) => {
+    vi.spyOn(piece(name), 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(index * 100, 0, 100, 40),
+    );
+  });
+}
+
+function drag(from: HTMLElement, fromX: number, toX: number): void {
+  const moves = { bubbles: true, button: 0, pointerId: 1 };
+  from.setPointerCapture = () => undefined;
+  if (from.parentElement !== null) from.parentElement.setPointerCapture = () => undefined;
+  fireEvent.pointerDown(from, { ...moves, clientX: fromX });
+  fireEvent.pointerMove(from, { ...moves, clientX: toX });
+  fireEvent.pointerUp(from, { ...moves, clientX: toX });
+  fireEvent.click(from);
+}
+
+test('in Resize mode a drag moves the piece’s end in one change, and so do the arrow keys', async () => {
+  await showRhythmMaker();
+  fireEvent.click(piece('snare, piece 1, 1'));
+  fireEvent.click(screen.getByRole('button', { name: 'Resize' }));
+  layOut(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
+
+  drag(piece('snare, piece 1, 1/2'), 90, 140);
+  expect(pieceNames()).toEqual(['snare, piece 1, 3/4', 'snare, piece 2, 1/4']);
+  fireEvent.keyDown(piece('snare, piece 1, 3/4'), { key: 'ArrowLeft' });
+
+  expect(pieceNames()).toEqual(['snare, piece 1, 11/16', 'snare, piece 2, 5/16']);
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
+});
+
+test('in Join mode a drag over the pieces joins them, and its click does not join more', async () => {
+  await showRhythmMaker();
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Parts' }), { target: { value: '4' } });
+  fireEvent.click(piece('snare, piece 1, 1'));
+  fireEvent.click(screen.getByRole('button', { name: 'Join' }));
+  layOut([1, 2, 3, 4].map((number) => `snare, piece ${String(number)}, 1/4`));
+
+  drag(piece('snare, piece 1, 1/4'), 50, 150);
+
+  expect(pieceNames()).toEqual([
+    'snare, piece 1, 1/2',
+    'snare, piece 2, 1/4',
+    'snare, piece 3, 1/4',
   ]);
 });

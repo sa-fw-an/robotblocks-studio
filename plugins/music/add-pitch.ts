@@ -220,6 +220,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
     return;
   }
   thread.arpeggio.forEach((chordNote, index) => {
+    if (chordNote.isRest === true) return;
     const part = note.arpeggio[index] ?? {
       ...note,
       pitches: [],

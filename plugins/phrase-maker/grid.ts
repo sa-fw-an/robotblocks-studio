@@ -25,15 +25,25 @@ function replaceColumns(grid: Grid, start: number, count: number, added: GridCol
   return { ...grid, columns };
 }
 
+/** Marks the cell, or unmarks it. */
+export function markCell(
+  grid: Grid,
+  columnIndex: number,
+  rowIndex: number,
+  shouldMark: boolean,
+): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined || column.marked.includes(rowIndex) === shouldMark) return grid;
+  const marked = shouldMark
+    ? [...column.marked, rowIndex].toSorted((first, second) => first - second)
+    : column.marked.filter((row) => row !== rowIndex);
+  return replaceColumns(grid, columnIndex, 1, [{ ...column, marked }]);
+}
+
 /** Marks the cell, or unmarks it when it is marked. */
 export function toggleCell(grid: Grid, columnIndex: number, rowIndex: number): Grid {
-  const column = grid.columns[columnIndex];
-  if (column === undefined) return grid;
-  const isMarked = column.marked.includes(rowIndex);
-  const marked = isMarked
-    ? column.marked.filter((row) => row !== rowIndex)
-    : [...column.marked, rowIndex].toSorted((first, second) => first - second);
-  return replaceColumns(grid, columnIndex, 1, [{ ...column, marked }]);
+  const isMarked = grid.columns[columnIndex]?.marked.includes(rowIndex) ?? false;
+  return markCell(grid, columnIndex, rowIndex, !isMarked);
 }
 
 /** Unmarks every cell and empties the lyrics: the Clear button. Rows and columns stay. */

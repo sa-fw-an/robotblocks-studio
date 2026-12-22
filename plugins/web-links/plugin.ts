@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'web-links.title',
   description: 'web-links.description',
-  icon: 'globe',
+  icon: 'link',
   needs: [],
   group: 'blocks',
 } satisfies PluginInfo;

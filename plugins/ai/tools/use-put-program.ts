@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isUntouchedProject } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { CodeService, PutWay } from '../../code/services';
 
@@ -20,8 +21,11 @@ export function usePutProgram(api: PluginApi) {
     });
   };
 
-  /** True when the project has blocks, so putting a program in asks where it goes. */
-  const asksWhere = () => api.program.read().stacks.length > 0;
+  /** True when the project has blocks the user made, so putting a program in asks where it goes. */
+  const asksWhere = () => {
+    const project = api.program.read();
+    return project.stacks.length > 0 && !isUntouchedProject(project);
+  };
 
   const forget = () => {
     setSaid(undefined);

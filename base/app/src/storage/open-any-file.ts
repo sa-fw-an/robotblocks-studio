@@ -9,7 +9,6 @@ import { openProjectBytes, openProjectFile } from './open-choice';
 import type { FileOpening } from './open-choice';
 import { PROJECT_ENDINGS } from './pick-file';
 import type { PickedFile } from './pick-file';
-import type { ChooseForSameProject } from './project-files';
 import { summaryOf, withField } from './project-store';
 
 /** A file a plugin's opener couldn't open, with that plugin's words for why. */
@@ -78,11 +77,10 @@ async function openMadeProject(
   opening: AnyFileOpening,
   made: { text: string; title?: string; reportLines?: string[] },
   fileName: string,
-  choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
   const bytes = new TextEncoder().encode(withTitle(made.text, made.title));
   const project = { bytes, title: made.title ?? fileName, handle: undefined };
-  const problems = await openProjectBytes(opening, project, choose);
+  const problems = await openProjectBytes(opening, project);
   // The open check's report came with the opened message, before this await ended, so the plugin's lines go under it.
   if (problems !== undefined && made.reportLines !== undefined && made.reportLines.length > 0) {
     opening.openReport.showPluginLines(made.reportLines);
@@ -95,10 +93,9 @@ async function openMadeProject(
 export async function openAnyFile(
   opening: AnyFileOpening,
   picked: PickedFile,
-  choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
   const { file } = picked;
-  if (hasEnding(file.name, PROJECT_ENDINGS)) return openProjectFile(opening, picked, choose);
+  if (hasEnding(file.name, PROJECT_ENDINGS)) return openProjectFile(opening, picked);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const answer = await askOpeners(opening.openers, { name: file.name, bytes });
   if (answer === undefined) throw new ProjectFileError('notAProject');
@@ -107,5 +104,5 @@ export async function openAnyFile(
     throw new OpenerProblem(opening.findText(`${plugin}.${result.key}`));
   }
   if (result.kind === 'handled') return [];
-  return openMadeProject(opening, result, file.name, choose);
+  return openMadeProject(opening, result, file.name);
 }

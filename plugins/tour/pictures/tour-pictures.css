@@ -17,7 +17,9 @@
   gap: 1.5rem;
 }
 
+/* Small enough that a menu of five items fits under its button. */
 .tour-column {
+  zoom: 0.72;
   display: flex;
   flex-direction: column;
   align-items: flex-end;

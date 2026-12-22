@@ -13,16 +13,19 @@
   "when-key-pressed": {
     "label": "when key pressed",
     "slots": { "key": "key" },
-    "help": "Runs its stack each time a key is pressed while the program runs. Type a key, like a or ArrowUp, or leave it empty for any key."
+    "help": "Runs its stack each time a key is pressed while the program runs. Type a key, like a or ArrowUp, or leave it empty for any key.",
+    "searchWords": "keyboard, event, press"
   },
   "when-clicked": {
     "label": "when stage clicked",
-    "help": "Runs its stack each time the stage is clicked while the program runs."
+    "help": "Runs its stack each time the stage is clicked while the program runs.",
+    "searchWords": "event, mouse, press, touch"
   },
   "when-turtle-clicked": {
     "label": "when turtle clicked",
     "slots": { "turtle": "turtle" },
-    "help": "Runs its stack when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle."
+    "help": "Runs its stack when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle.",
+    "searchWords": "event, mouse, press, touch"
   },
   "when-cursor-over": {
     "label": "when cursor over turtle",
@@ -46,7 +49,8 @@
   },
   "key": {
     "label": "key",
-    "help": "The last key pressed, like a or ArrowLeft. Empty until a key is pressed."
+    "help": "The last key pressed, like a or ArrowLeft. Empty until a key is pressed.",
+    "searchWords": "keyboard, press"
   },
   "key-code": {
     "label": "key code",
@@ -54,23 +58,28 @@
   },
   "mouse-x": {
     "label": "cursor x",
-    "help": "Where the mouse is across the stage. 0 when it is off the stage."
+    "help": "Where the mouse is across the stage. 0 when it is off the stage.",
+    "searchWords": "mouse, position, touch"
   },
   "mouse-y": {
     "label": "cursor y",
-    "help": "Where the mouse is up and down the stage. 0 when it is off the stage."
+    "help": "Where the mouse is up and down the stage. 0 when it is off the stage.",
+    "searchWords": "mouse, position, touch"
   },
   "mouse-down": {
     "label": "mouse button",
-    "help": "Yes while the mouse button is pressed on the stage."
+    "help": "Yes while the mouse button is pressed on the stage.",
+    "searchWords": "click, press, touch"
   },
   "time": {
     "label": "time",
-    "help": "How many seconds this thread has been running."
+    "help": "How many seconds this thread has been running.",
+    "searchWords": "clock, timer, seconds"
   },
   "pixel-color": {
     "label": "pixel colour",
-    "help": "The colour of the stage under the turtle, as a hue from 0 to 100."
+    "help": "The colour of the stage under the turtle, as a hue from 0 to 100.",
+    "searchWords": "color, touching, sense"
   },
   "pixel-red": {
     "label": "pixel red",
@@ -87,10 +96,12 @@
   "ask": {
     "label": "ask",
     "slots": { "question": "question" },
-    "help": "Shows a question in a dialog and waits until it is answered. The answer block then gives what was typed."
+    "help": "Shows a question in a dialog and waits until it is answered. The answer block then gives what was typed.",
+    "searchWords": "question, input, type"
   },
   "answer": {
     "label": "answer",
-    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any."
+    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any.",
+    "searchWords": "reply, input, typed"
   }
 }

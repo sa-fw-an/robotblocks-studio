@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { MyProject } from '../planet-memory';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
+import { CopyLink } from './copy-link';
 import type { Dialog } from './planet-dialogs';
 import type { Planet } from './use-planet';
 
@@ -89,6 +90,7 @@ export function TravelActions(props: ActionsProps): ReactNode {
         actions={[mainAction(props), ...otherActions(props)]}
         isBusy={planet.isBusy}
       />
+      {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
     </>
   );
 }

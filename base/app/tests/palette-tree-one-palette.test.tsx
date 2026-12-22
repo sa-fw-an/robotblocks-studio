@@ -33,32 +33,32 @@ function row(name: string): HTMLElement {
   return within(screen.getByRole('tree', { name: 'Palettes' })).getByRole('treeitem', { name });
 }
 
-test('a plugin with one palette shows only the palette row, at the top level, with its blocks', async () => {
+test('a plugin with one palette still gets its own heading, with its palette and blocks under it', async () => {
   await mountOnePalette();
 
-  expect(screen.queryByRole('treeitem', { name: 'Toys' })).toBeNull();
-  expect(row('Moves').getAttribute('aria-level')).toBe('1');
+  expect(row('Toys').getAttribute('aria-level')).toBe('1');
+  expect(row('Moves').getAttribute('aria-level')).toBe('2');
   expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
-  expect(rows()[1]?.getAttribute('aria-level')).toBe('2');
+  expect(rows()[2]?.getAttribute('aria-level')).toBe('3');
 });
 
-test('a saved open row for the plugin of a lone palette changes nothing', async () => {
-  await mountOnePalette(['plugin:toy']);
+test('a closed heading of a lone palette hides the palette under it', async () => {
+  await mountOnePalette([]);
 
-  expect(rows()).toEqual([row('Moves')]);
-  expect(row('Moves').getAttribute('aria-expanded')).toBe('false');
+  expect(rows()).toEqual([row('Toys')]);
+  expect(row('Toys').getAttribute('aria-expanded')).toBe('false');
 });
 
-test('left on a closed lone palette row stays there, as no plugin row sits above it', async () => {
+test('left on a closed lone palette row moves to its plugin heading', async () => {
   await mountOnePalette(['plugin:toy']);
   row('Moves').focus();
 
   fireEvent.keyDown(row('Moves'), { key: 'ArrowLeft' });
 
-  expect(document.activeElement).toBe(row('Moves'));
+  expect(document.activeElement).toBe(row('Toys'));
 });
 
-test('a search that finds blocks in one palette of a plugin shows that palette at the top level', async () => {
+test('a search that finds blocks in one palette of a plugin shows it under the plugin heading', async () => {
   await mountEditor(makeToyProject({}, []));
 
   fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
@@ -66,7 +66,8 @@ test('a search that finds blocks in one palette of a plugin shows that palette a
   });
 
   const results = screen.getByRole('tree', { name: 'Search results' });
-  expect(within(results).queryByRole('treeitem', { name: 'Toys' })).toBeNull();
+  const toys = within(results).getByRole('treeitem', { name: 'Toys' });
   const sums = within(results).getByRole('treeitem', { name: 'Sums' });
-  expect(sums.getAttribute('aria-level')).toBe('1');
+  expect(toys.getAttribute('aria-level')).toBe('1');
+  expect(sums.getAttribute('aria-level')).toBe('2');
 });

@@ -1,4 +1,4 @@
-import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { addFractions, fractionToNumber, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { isLongEnough, tupletCount } from './grid';
 import type { Grid, GridColumn } from './grid';
@@ -66,6 +66,29 @@ export function changeLength(grid: Grid, columnIndex: number, value: Fraction): 
   const column = grid.columns[columnIndex];
   if (column === undefined || isInTuplet(column)) return grid;
   return { ...grid, columns: grid.columns.with(columnIndex, { ...column, value }) };
+}
+
+const LENGTHS_BY_SIZE = NOTE_LENGTHS.toSorted(
+  (first, second) => fractionToNumber(first) - fractionToNumber(second),
+);
+
+/** The note value closest to this many whole notes. */
+export function nearestLength(wholeNotes: number): Fraction {
+  const distance = (value: Fraction) => Math.abs(fractionToNumber(value) - wholeNotes);
+  return LENGTHS_BY_SIZE.reduce((nearest, value) =>
+    distance(value) < distance(nearest) ? value : nearest,
+  );
+}
+
+/** Makes a note one note value longer or shorter, like 1/4 to dotted 1/4. The longest and shortest stay. */
+export function stepLength(grid: Grid, columnIndex: number, isLonger: boolean): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined) return grid;
+  const now = fractionToNumber(column.value);
+  const value = isLonger
+    ? LENGTHS_BY_SIZE.find((length) => fractionToNumber(length) > now)
+    : LENGTHS_BY_SIZE.findLast((length) => fractionToNumber(length) < now);
+  return value === undefined ? grid : changeLength(grid, columnIndex, value);
 }
 
 /** Tells whether the column's tuplet can hold this many notes without a note shorter than 1/256. */

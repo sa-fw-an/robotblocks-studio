@@ -2,5 +2,16 @@
   "title": "Exportar WAV",
   "description": "Guarda el sonido de tu programa como un archivo WAV, hecho más rápido de lo que suena.",
   "label": "Archivo de sonido WAV",
-  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar."
+  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar.",
+  "live": {
+    "label": "Grabar el sonido en directo (WAV)",
+    "help": "Reproduce tu proyecto y guarda lo que oyes, con el micrófono, el ratón y las teclas",
+    "recording": "Grabando sonido",
+    "stop": "Detener la grabación del sonido",
+    "started": "Grabando el sonido. Pulsa Detener para terminar.",
+    "saved": "La grabación está guardada.",
+    "cannotRecord": "Este navegador no puede grabar sonido.",
+    "nothingPlays": "Ninguna pila empieza con Reproducir, así que no hay nada que grabar.",
+    "fileName": "Grabación"
+  }
 }

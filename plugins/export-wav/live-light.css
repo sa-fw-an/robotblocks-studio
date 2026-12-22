@@ -1,0 +1,40 @@
+/* The words and Stop that show in the toolbar while the sound is recorded. */
+
+.export-wav-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline-start: 0.625rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  white-space: nowrap;
+}
+
+/* The red light before the words. */
+.export-wav-words::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.375rem;
+  border-radius: 50%;
+  background: var(--ui-error);
+}
+
+/* A phone's toolbar has room only for Stop, so the light sits in its corner. */
+@media (width < 40rem) {
+  .export-wav-live {
+    position: relative;
+    padding: 0;
+  }
+
+  .export-wav-words {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0.25rem;
+    width: 0.5rem;
+    overflow: hidden;
+  }
+}

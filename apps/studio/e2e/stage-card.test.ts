@@ -108,3 +108,43 @@ test('the resize grip faces the workspace: on the left of a window in a right co
   expect(gapFromLeftEdge).toBeLessThanOrEqual(1);
   await expect(card.locator('.rbs-card-resize')).toHaveCSS('cursor', 'nesw-resize');
 });
+
+test("a narrow stage card keeps every header button inside the card's edge", async ({ page }) => {
+  await openApp(page);
+  const card = page.locator('.rbs-stage-card');
+  const NARROWEST = '200px';
+  await card.evaluate((element, width) => {
+    element.style.width = width;
+    element.style.minWidth = width;
+  }, NARROWEST);
+
+  const spill = await card.locator('.rbs-card-header').evaluate((header) => {
+    const edge = header.getBoundingClientRect().right;
+    const buttons = [...header.querySelectorAll('button')];
+    return Math.max(...buttons.map((button) => button.getBoundingClientRect().right)) - edge;
+  });
+
+  expect(spill).toBeLessThanOrEqual(0);
+});
+
+function isBrowserFull(page: Page): Promise<boolean> {
+  return page.evaluate(() => document.fullscreenElement !== null);
+}
+
+test('a maximized stage takes the browser to full screen, and leaving either one leaves both', async ({
+  page,
+}) => {
+  await openApp(page);
+  const card = page.locator('#rbs-stage');
+
+  await page.getByRole('button', { name: 'Maximize the stage' }).click();
+  await expect.poll(() => isBrowserFull(page)).toBe(true);
+  await page.evaluate(() => document.exitFullscreen());
+  await expect(card).toHaveAttribute('data-mode', 'card');
+
+  await page.keyboard.press('Shift+Space');
+  await expect.poll(() => isBrowserFull(page)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(card).toHaveAttribute('data-mode', 'card');
+  await expect.poll(() => isBrowserFull(page)).toBe(false);
+});

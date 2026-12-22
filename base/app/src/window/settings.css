@@ -80,6 +80,11 @@
   font-size: var(--rbs-text-md);
 }
 
+/* Only a phone held upright shows the sections as a dropdown (phone.css). */
+.rbs-settings-picker {
+  display: none;
+}
+
 .rbs-settings-group {
   display: grid;
   gap: 0.125rem;

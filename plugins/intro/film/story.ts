@@ -5,8 +5,8 @@ import { groundHeight } from './land';
 import { blockCenter, makeStoryStack, STACK_HEIGHT, updateStoryStack } from './story-blocks';
 import type { StoryStack } from './story-blocks';
 import { makeTurtle } from './turtle-model';
-import { makeTrail, placeTurtle, turtlePath } from './turtle-walk';
-import type { Walk } from './turtle-walk';
+import { makeWalk, makeWayHome, placeTurtle } from './turtle-walk';
+import type { WalkingTurtle } from './turtle-walk';
 
 const STACK_LEFT = -3;
 const RING_SECONDS = 1.2;
@@ -28,7 +28,7 @@ type FloatingNote = {
 };
 
 /** The story in the world: the block stack, a ring on the ground and a floating note for each block, and the walk. */
-export type Story = StoryStack & { ripples: Ripple[]; notes: FloatingNote[]; walk: Walk };
+export type Story = StoryStack & { ripples: Ripple[]; notes: FloatingNote[]; walk: WalkingTurtle };
 
 // A ring that spreads over the ground when a block snaps, in the block's colour.
 function makeRing(color: string): Ripple['ring'] {
@@ -74,11 +74,11 @@ function makeNotes(story: StoryStack): FloatingNote[] {
     });
 }
 
-function makeWalk(): Walk {
-  const path = turtlePath();
+function makeWalkingTurtle(): WalkingTurtle {
+  const walk = makeWalk();
   // A warm light that stays with the turtle, so it reads clearly from the moment it wakes.
   const key = new THREE.PointLight(LIGHTS.turtleKey, 0, 16, 1.6);
-  return { path, trail: makeTrail(path), model: makeTurtle(), key };
+  return { ...walk, wayHome: makeWayHome(walk.path.getPointAt(1)), model: makeTurtle(), key };
 }
 
 /** Builds the story into `scene`, with the blocks' words in `labels`. */
@@ -90,13 +90,13 @@ export function buildStory(scene: THREE.Scene, labels: readonly string[]): Story
     size: block.isDrum ? 14 : 7,
   }));
   const notes = makeNotes(stack);
-  const walk = makeWalk();
+  const walk = makeWalkingTurtle();
   scene.add(
     stack.stack,
     ...ripples.map((ripple) => ripple.ring),
     ...notes.map((item) => item.note),
   );
-  scene.add(walk.trail, walk.model.turtle, walk.key);
+  scene.add(...walk.lines.map((item) => item.line), walk.model.turtle, walk.key);
   return { ...stack, ripples, notes, walk };
 }
 

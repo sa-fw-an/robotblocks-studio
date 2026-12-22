@@ -68,12 +68,10 @@ function fileContent(parts: LayoutParts, row: SlotRow): BoxContent {
 
 function valueContent(parts: LayoutParts, row: SlotRow): BoxContent {
   if (row.definition.type === 'file') return fileContent(parts, row);
-  const fullText = slotValueText(
-    row.value,
-    row.definition.type,
-    parts.findSlotType,
-    parts.findText,
-  );
+  // With its plugin off, a file slot is not known as one, so a file is found by the value itself.
+  const fullText =
+    chosenAsset(parts.project, row.value)?.name ??
+    slotValueText(row.value, row.definition.type, parts.findSlotType, parts.findText);
   const width = parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
   return { fullText, file: undefined, width };
 }

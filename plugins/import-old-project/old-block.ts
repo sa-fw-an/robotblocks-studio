@@ -1,5 +1,7 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
+import { readCustomChord } from './custom-chord';
+import type { ChordStep } from './custom-chord';
 
 /** One block of an old project: `[id, name or [name, { value }], x, y, connections]`. */
 export type OldBlock = {
@@ -15,6 +17,8 @@ export type OldBlock = {
   startName: string | undefined;
   // The old app writes `"xcor"`, `"ycor"` and `"heading"` on a start block: where its turtle was when saved.
   startPlace: { x: number; y: number; heading: number } | undefined;
+  // The old app writes `"customChord"` on a chord name block that names the custom chord.
+  customChord: ChordStep[];
   x: number;
   y: number;
   // The block above or around it first, then its docks in the old app's order.
@@ -23,7 +27,7 @@ export type OldBlock = {
 
 type NameAndValue = Pick<
   OldBlock,
-  'name' | 'value' | 'isCollapsed' | 'isMuted' | 'startName' | 'startPlace'
+  'name' | 'value' | 'isCollapsed' | 'isMuted' | 'startName' | 'startPlace' | 'customChord'
 >;
 
 function isConnections(value: PlainValue | undefined): value is (number | null)[] {
@@ -44,6 +48,7 @@ function readNameAndValue(entry: PlainValue | undefined): NameAndValue | undefin
     isMuted: false,
     startName: undefined,
     startPlace: undefined,
+    customChord: [],
   };
   if (typeof entry === 'string') return { ...plain, name: entry };
   if (!isList(entry) || typeof entry[0] !== 'string') return undefined;
@@ -57,6 +62,7 @@ function readNameAndValue(entry: PlainValue | undefined): NameAndValue | undefin
     isMuted: extra.muted === true,
     startName: typeof extra.name === 'string' ? extra.name : undefined,
     startPlace: readStartPlace(extra),
+    customChord: readCustomChord(extra.customChord),
   };
 }
 

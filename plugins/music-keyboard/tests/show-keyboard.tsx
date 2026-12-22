@@ -23,11 +23,11 @@ import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   held: Omit<NoteBooking, 'at' | 'length'>[];
   released: string[];
   hits: Omit<HitBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -61,25 +61,24 @@ const PROJECT: Project = {
   blocks: {},
 };
 
+function notInThisFake(): never {
+  throw new Error('The Music keyboard should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   return {
     listSetup: () => setup,
-    addStackStep: (_project, blocks, label) => {
+    // The blocks written last are still there, so the next Make blocks writes over them.
+    stillMade: () => (record.written.length === 0 ? [] : ['new1']),
+    writeAgainStep: (_project, { blocks, made, label }) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      record.writtenOver.push([...made]);
+      return { step: { label, source: 'tool', changes: [], focus: [] }, made: ['new1'] };
     },
-    addStacksStep: (_project, _stacks, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
-    addActionStep: (_project, _action, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
+    blocksToUpdate: notInThisFake,
+    addStackStep: notInThisFake,
+    addStacksStep: notInThisFake,
+    addActionStep: notInThisFake,
   };
 }
 
@@ -88,8 +87,10 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
     savedWork: saved,
-    saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    saveWork: (value, step) => {
+      record.kept.push(value);
+      if (step !== undefined) record.applied.push(step);
+    },
   };
 }
 
@@ -120,23 +121,27 @@ function playInTime(
   };
 }
 
+function fakeSound(record: ToolRecord) {
+  return {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+    holdNow: (note: Omit<NoteBooking, 'at' | 'length'>) => record.held.push(note),
+    releaseNow: (channel: string) => record.released.push(channel),
+    listTunedInstruments: () => ['sound.electronic-synth', 'sound.piano'],
+    listInstruments: () => ['sound.piano', 'drums.snare', 'drums.kick'],
+    playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
+      playInTime(record, steps, showStep),
+  };
+}
+
 function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
     ...base.program,
     read: () => PROJECT,
-    apply: (step) => record.applied.push(step),
   };
-  const sound = {
-    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
-    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
-    holdNow: (note: Omit<NoteBooking, 'at' | 'length'>) => record.held.push(note),
-    releaseNow: (channel: string) => record.released.push(channel),
-    listInstruments: () => ['sound.piano', 'drums.snare', 'drums.kick'],
-    playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
-      playInTime(record, steps, showStep),
-  };
+  const sound = fakeSound(record);
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
@@ -150,6 +155,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
+        api.services.provide('sound.names', {
+          nameOf: (instrument: string) => instrument.replace('sound.', ''),
+        });
       }),
     ],
     chosen: [info.name],
@@ -170,11 +178,11 @@ export async function showKeyboard(
   const record: ToolRecord = {
     applied: [],
     written: [],
+    writtenOver: [],
     played: [],
     held: [],
     released: [],
     hits: [],
-    unsavedWork: [],
     kept: [],
   };
   const kernel = await startTool(setup, record, bpm, key);

@@ -22,7 +22,7 @@
   "splitNote": "Couper la note {number} en deux",
   "delete": "Supprimer",
   "deleteNote": "Supprimer la note {number}",
-  "hint": "Joue sur les touches pour enregistrer des notes. Les touches de l'ordinateur A à ; et W à P les jouent aussi.",
+  "hint": "Joue sur les touches pour enregistrer des notes. Les touches de l'ordinateur A à ; et W à P les jouent aussi, et Z ajoute un silence.",
   "midi": {
     "ready": "Connecter le MIDI",
     "connected": "MIDI connecté",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Tambour",
     "add": "Ajouter la touche"
-  }
+  },
+  "instrument": "Instrument",
+  "restKey": "Ajouter un silence",
+  "changeKeys": "jouer de nouvelles touches pour la note {number}",
+  "replaceHint": "Joue la nouvelle touche ou le nouvel accord pour la note {number}. Échap la garde comme avant.",
+  "updated": "Blocs de notes mis à jour. Annuler revient en arrière.",
+  "updateBlocks": "Mettre à jour les blocs"
 }

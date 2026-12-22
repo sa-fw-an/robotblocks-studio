@@ -40,7 +40,10 @@ export function WindowDialog(props: WindowDialogProps): ReactNode {
         <h2 id={titleId}>{title}</h2>
         <IconButton icon="close" label={closeLabel} onClick={close} />
       </div>
-      {props.children}
+      {/* The body is what scrolls, so the keyboard can reach it and scroll it with the arrow keys. */}
+      <div className="rbs-dialog-body" tabIndex={0}>
+        {props.children}
+      </div>
     </div>
   );
 }

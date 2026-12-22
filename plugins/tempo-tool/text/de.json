@@ -22,7 +22,9 @@
   "status": {
     "ready": "Drück Spielen, um den Takt zu hören, oder tippe ihn ein.",
     "playing": "Spielt. Ändere ein Tempo und hör es sofort.",
-    "made": "Die Tempo-Blöcke sind gemacht. Rückgängig nimmt sie wieder weg."
+    "made": "Die Tempo-Blöcke sind gemacht. Rückgängig nimmt sie wieder weg.",
+    "updated": "Die Tempo-Blöcke sind aktualisiert. Rückgängig nimmt es zurück.",
+    "linked": "Verbunden: Das ist das Tempo des Programms, und wenn du es hier änderst, ändert es sich dort."
   },
   "names": {
     "largo": "Largo: sehr langsam",
@@ -33,6 +35,12 @@
     "presto": "Presto: sehr schnell"
   },
   "steps": {
-    "makeTempo": "Tempo-Blöcke machen"
-  }
+    "makeTempo": "Tempo-Blöcke machen",
+    "changeTempo": "Das Tempo ändern"
+  },
+  "link": "Live mit dem Programm verbunden",
+  "linkHint": "Änderungen hier ändern den Tempo-Block des Programms sofort, auch während es spielt.",
+  "linkNeedsBlocks": "Drück zuerst Blöcke machen: Die Verbindung braucht für jedes Metronom einen Tempo-Block im Programm.",
+  "keysHint": "Tasten: T tippt den Schlag, Hoch und Runter ändern das Tempo um 1, mit Shift um ein Zehntel.",
+  "updateBlocks": "Blöcke aktualisieren"
 }

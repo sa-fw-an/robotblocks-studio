@@ -27,6 +27,8 @@ const PROJECT = {
   },
 };
 
+const COMMON_TIME = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } };
+
 async function renderProject() {
   const base = await startTestBase(['logic', 'stage', 'turtle', 'music', 'drums', 'statistics']);
   openProject(base, JSON.stringify(PROJECT));
@@ -37,7 +39,7 @@ async function renderProject() {
 test('the numbers read the notes the real music plugin plays', async () => {
   const render = await renderProject();
 
-  expect(readNoteStats(render.messages)).toMatchObject({
+  expect(readNoteStats(render.messages, COMMON_TIME)).toMatchObject({
     noteCount: 2,
     lowest: { text: 'sol 4' },
     highest: { text: 'do 5' },

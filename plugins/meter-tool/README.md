@@ -10,7 +10,7 @@ them; keep them as blocks.
 | Tools (`tools.tools`) | `meter` (Start, trigger `tool`): a click opens the Meter tool |
 
 The first `music.set-meter` block inside `meter` gives the meter the tool starts with. Without
-one it starts at 4/4. The `music.on-strong-beat` blocks inside give its strong beats; without any,
+one it starts from the program's own meter blocks (the ones Update blocks changes), else at 4/4. The `music.on-strong-beat` blocks inside give its strong beats; without any,
 the meter's own (below). `set-meter` holds only beats and a beat value, so a grouped meter like
 5/8 as 2+3 is 5 beats of 1/8 with strong beats 1 and 3, and comes back the same way.
 
@@ -34,6 +34,12 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
 - **Make blocks** writes `music.set-meter` (a whole beat value as a number, any other as text
   like `3/8`, as a note value slot saves it), then one `music.on-strong-beat` for each strong beat,
   running the action called `action`, in one edit step: one undo takes it back.
+- When the tool already made its blocks, or the program has exactly one `set-meter`, the button is
+  **Update blocks**: it writes over that `set-meter` and the `on-strong-beat` blocks right under it,
+  in place, and shows them, so there is never a second `set-meter`. Each strong beat keeps the
+  action it ran. With several `set-meter` blocks it can't know which one, so it adds new ones.
+- The meter is kept in the project for the tool block, and comes back while the blocks inside it are
+  the same (`saved-meter.ts`).
 
 ## Needs
 

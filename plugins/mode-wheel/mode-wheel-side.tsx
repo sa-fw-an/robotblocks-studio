@@ -4,6 +4,8 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { ModeInSteps } from '../music/services';
 import { invertSteps, rotateSteps, stepsOfOffsets } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
+import { findOwnMode } from './own-modes';
+import { OwnModes } from './own-modes-list';
 import { TuningPicker } from './tuning-picker';
 import type { useModeSteps } from './use-mode-wheel';
 
@@ -91,28 +93,27 @@ function ChangeButtons({ api, mode }: SideProps): ReactNode {
   );
 }
 
-/** The controls beside the wheel: pick the tuning and a mode, turn or invert it, and name it for Make blocks. */
+/** The controls beside the wheel: pick the tuning and a mode, turn or invert it, and name it, for Make blocks and to save it. */
 export function ModeWheelSide(props: SideProps): ReactNode {
-  const { api, name, setName } = props;
+  const { api, mode, name, setName } = props;
   return (
     <div className="mode-wheel-side">
-      <TuningPicker
-        api={api}
-        wheel={props.mode}
-        modes={props.modes}
-        ratioTunings={props.ratioTunings}
-      />
+      <TuningPicker api={api} wheel={mode} modes={props.modes} ratioTunings={props.ratioTunings} />
       <ModePicker {...props} />
       <ChangeButtons {...props} />
-      <label className="rbs-tool-field">
-        {api.text.find('name')}
-        <input
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-          }}
-        />
-      </label>
+      <OwnModes
+        api={api}
+        mode={mode.mode}
+        ownModes={mode.ownModes}
+        shown={findOwnMode(mode.ownModes, mode.mode)}
+        name={name}
+        setName={setName}
+        change={mode.changeOwnModes}
+        load={(own) => {
+          mode.retune({ steps: own.steps, tuning: own.tuning });
+          setName(own.name);
+        }}
+      />
     </div>
   );
 }

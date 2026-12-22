@@ -20,7 +20,7 @@ async function makeBlocksThenUndo(page: Page, tool: Locator, added: number): Pro
   const before = await workspaceBlocks(page).count();
   await tool.getByRole('button', { name: 'Make blocks' }).click();
   await expect(workspaceBlocks(page)).toHaveCount(before + added);
-  await tool.getByRole('button', { name: 'Make blocks' }).press('ControlOrMeta+z');
+  await tool.press('ControlOrMeta+z');
   await expect(workspaceBlocks(page)).toHaveCount(before);
 }
 

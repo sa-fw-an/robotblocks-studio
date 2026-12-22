@@ -6,7 +6,7 @@ import type { ToolKey } from './tool-keys';
 
 const PREVIEW_VOLUME = 60;
 // Without a set-instrument in the tool block's mouth, the keys play music's default instrument.
-const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
+export const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'music-keyboard';
 // A drum plays as recorded, so a press hits it for this long, however long the key is held.
 const DRUM_HIT_SECONDS = 0.5;
@@ -26,14 +26,10 @@ function hitDrum(api: PluginApi, drum: string, seconds: number): void {
 }
 
 // A key's note, without its length: a piano key in equal temperament from A4 = 440 Hz, or its hertz.
-function noteOf(
-  api: PluginApi,
-  key: ToolKey & { kind: 'pitch' | 'hertz' },
-  instrument: string | undefined,
-) {
+function noteOf(api: PluginApi, key: ToolKey & { kind: 'pitch' | 'hertz' }, instrument: string) {
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const hz = key.kind === 'hertz' ? key.hertz : pitches.hertzOfSemitones(key.semitone);
-  return { instrument: instrument ?? DEFAULT_INSTRUMENT, hz, volume: PREVIEW_VOLUME };
+  return { instrument, hz, volume: PREVIEW_VOLUME };
 }
 
 // Each held key has its own channel, so letting go of one key leaves the others of a chord sounding.
@@ -41,12 +37,12 @@ function channelOf(key: ToolKey): string {
   return `${PREVIEW_CHANNEL}/${keyId(key)}`;
 }
 
-/** A key's sound for this many seconds on the instrument, or the default one: a drum key hits its drum. */
+/** A key's sound for this many seconds on the instrument: a drum key hits its drum. */
 export function keySound(
   api: PluginApi,
   key: ToolKey,
   seconds: number,
-  instrument: string | undefined,
+  instrument: string,
 ): Omit<PreviewStep, 'seconds'> {
   const played = { channel: PREVIEW_CHANNEL, length: seconds };
   if (key.kind === 'drum') {
@@ -57,7 +53,7 @@ export function keySound(
 }
 
 /** Starts a key that sounds until `letGoOfKey`, as a piano key does while held. A drum key hits its drum. */
-export function holdKey(api: PluginApi, key: ToolKey, instrument: string | undefined): void {
+export function holdKey(api: PluginApi, key: ToolKey, instrument: string): void {
   if (key.kind === 'drum') {
     hitDrum(api, key.drum, DRUM_HIT_SECONDS);
     return;

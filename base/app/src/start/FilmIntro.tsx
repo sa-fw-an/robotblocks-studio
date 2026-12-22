@@ -4,8 +4,8 @@ import type { IntroDefinition, PluginApi } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { CURTAIN_COLORS } from '../themes/theme';
 import { FailureBoundary } from '../window/FailureBoundary';
-import { useChapterBreak } from './chapter-break';
 import { leaveOnAnyKey } from './keys-that-stay';
+import { useLeaveFilm } from './leave-film';
 
 type FilmIntroProps = {
   intro: IntroDefinition;
@@ -48,31 +48,22 @@ function PlayingView({ intro, api, findText, fail, isStill, end }: PlayingProps)
   );
 }
 
-// The curtain covers everything as the intro leaves; after a full film it shows the chapter line.
-function Curtain({ line }: { line: string | undefined }): ReactNode {
-  return (
-    <div className="rbs-intro-curtain" aria-hidden="true">
-      {line !== undefined && <p>{line}</p>}
-    </div>
-  );
-}
-
-/** A plugin's intro over the whole window. The base owns leaving: Skip, any key, a press, and the chapter break:
-    fade to black, the chapter line, then fade up into the next screen. The view goes once the screen is black. */
+/** A plugin's intro over the whole window. The base owns leaving: Skip, any key, a press, and the fade
+    to black and up into the next screen. The view goes once the screen is black. */
 export function FilmIntro(props: FilmIntroProps): ReactNode {
-  const { intro, findText } = props;
+  const { findText } = props;
   const screen = useRef<HTMLDivElement>(null);
   const isStill = useRef(isMotionReduced()).current;
-  const { phase, chapter, leave } = useChapterBreak(props);
+  const { phase, leaveKind, leave } = useLeaveFilm(props);
   // The intro takes focus to hear keys, unless the view already gave it to a button of its own, like Continue.
   useEffect(() => {
     if (screen.current?.contains(document.activeElement)) return;
     screen.current?.focus();
   }, []);
   const skip = () => {
-    leave(isStill ? 'plain' : 'short');
+    leave(isStill ? 'plain' : 'quick');
   };
-  const isViewShown = phase !== 'up' || chapter === 'plain';
+  const isViewShown = phase !== 'up' || leaveKind === 'plain';
   return (
     <div
       ref={screen}
@@ -82,7 +73,7 @@ export function FilmIntro(props: FilmIntroProps): ReactNode {
       aria-label={findText('window.start.appName')}
       tabIndex={-1}
       data-phase={phase}
-      data-chapter={chapter}
+      data-leave={leaveKind}
       style={{ background: CURTAIN_COLORS.background, color: CURTAIN_COLORS.words }}
       onKeyDown={leaveOnAnyKey(skip)}
       onClick={skip}
@@ -92,11 +83,11 @@ export function FilmIntro(props: FilmIntroProps): ReactNode {
           {...props}
           isStill={isStill}
           end={() => {
-            leave(isStill ? 'plain' : 'full');
+            leave(isStill ? 'plain' : 'slow');
           }}
         />
       )}
-      <Curtain line={chapter === 'full' ? findText(intro.chapterLine) : undefined} />
+      <div className="rbs-intro-curtain" aria-hidden="true" />
     </div>
   );
 }

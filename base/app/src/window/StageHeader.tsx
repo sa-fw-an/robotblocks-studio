@@ -6,6 +6,7 @@ import { SharedSpaceItems } from './PieceView';
 import type { PieceParts } from './PieceView';
 import type { StageCardMemory, StageMode } from './stage-card-place';
 import type { StageMoves } from './use-stage-moves';
+import { usePieceButtons } from './use-piece-buttons';
 
 type StageHeaderProps = {
   parts: PieceParts;
@@ -48,7 +49,8 @@ function modeButtons({ memory, modes, canMinimize, parts }: StageHeaderProps): C
 
 /** The stage window's header: its name, which moves the window, the plugins' buttons, and minimize and maximize. */
 export function StageHeader(props: StageHeaderProps): ReactNode {
-  const { parts } = props;
+  const { parts, buttonPieces } = props;
+  const buttons = usePieceButtons(buttonPieces, parts.kernel);
   return (
     <CardHeader
       icon="stage"
@@ -59,7 +61,9 @@ export function StageHeader(props: StageHeaderProps): ReactNode {
           : undefined
       }
       buttons={modeButtons(props)}
-      pieces={<SharedSpaceItems builtIns={[]} pieces={props.buttonPieces} parts={parts} />}
+      pieces={
+        <SharedSpaceItems builtIns={[]} pieces={buttonPieces} parts={parts} buttons={buttons} />
+      }
     />
   );
 }

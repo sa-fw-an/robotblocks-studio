@@ -181,5 +181,6 @@
   "more": "Altre azioni",
   "status": "{key}: {placed} battiti su {beats} hanno un accordo",
   "playingStatus": "Suono la battuta {bar}, battito {beat}",
-  "made": "Blocchi accordo creati. Annulla li toglie."
+  "made": "Blocchi accordo creati. Annulla li toglie.",
+  "cutOff": "Accordi che non ci stanno più: {count}. Restano salvati e tornano con più battiti o battute."
 }

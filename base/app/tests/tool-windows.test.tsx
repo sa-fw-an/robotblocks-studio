@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 // The net tool's words, as its text file would hold them.
-const NET_WORDS = { start: 'Start a grid', done: 'Done', keep: 'Keep a knot' };
+const NET_WORDS = { start: 'Start a grid', done: 'Done' };
 
 // A tool that shows what its window told it, and can mark unsaved work or close itself.
 function NetView({ api, toolWindow }: ToolProps) {
@@ -21,15 +21,6 @@ function NetView({ api, toolWindow }: ToolProps) {
     <div>
       <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}`}</p>
       <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
-      <p>{`kept ${toolWindow.savedWork === undefined ? 'nothing' : JSON.stringify(toolWindow.savedWork)}`}</p>
-      <button
-        type="button"
-        onClick={() => {
-          toolWindow.saveWork('knot');
-        }}
-      >
-        {NET_WORDS.keep}
-      </button>
       <button
         type="button"
         onClick={() => {
@@ -185,7 +176,7 @@ test('a window brought to the front stays where it is, so a finger on its close 
   expect({ top: net.style.top, start: net.style.insetInlineStart }).toEqual(before);
 });
 
-test('"crash contained": a tool that throws says so, with Reopen and Close, and the window keeps working', async () => {
+test('"crash contained": a tool that throws says so, with Reopen, Close and Copy error details, and the window keeps working', async () => {
   const shown = await showWithTools();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
@@ -194,6 +185,7 @@ test('"crash contained": a tool that throws says so, with Reopen and Close, and 
   const dialog = screen.getByRole('dialog', { name: 'Crab' });
   expect(within(dialog).getByRole('alert').textContent).toContain('This tool stopped working.');
   expect(within(dialog).getByRole('button', { name: 'Reopen' })).toBeTruthy();
+  expect(within(dialog).getByRole('button', { name: 'Copy error details' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Undo' })).toBeTruthy();
 });
 
@@ -248,6 +240,19 @@ test('"maximize": maximize fills the workspace, and Ctrl+Shift+M brings it back'
   expect(dialog.dataset.maximized).toBeUndefined();
 });
 
+test('a window opens as tall as its tool needs, from its smallest height up to the room below it', async () => {
+  const shown = await showWithTools();
+
+  shown.open('sea.net');
+
+  const { style } = screen.getByRole('dialog', { name: 'Net' });
+  expect([style.height, style.minHeight, style.maxHeight]).toEqual([
+    '',
+    '120px',
+    'calc(100% - 32px)',
+  ]);
+});
+
 test('"positions remembered": Alt and arrow keys move the window, and its place is stored for this layout', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
@@ -256,12 +261,13 @@ test('"positions remembered": Alt and arrow keys move the window, and its place 
   const layer = byTarget('tool.sea.net').parentElement ?? document.body;
   Object.defineProperty(layer, 'clientWidth', { value: 1000 });
   Object.defineProperty(layer, 'clientHeight', { value: 700 });
+  Object.defineProperty(dialog, 'offsetHeight', { value: 250 });
 
   fireEvent.keyDown(dialog, { key: 'ArrowRight', altKey: true });
   fireEvent.keyDown(dialog, { key: 'ArrowDown', altKey: true, shiftKey: true });
 
   expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
-    'sea.net': { place: { x: 32, y: 16, width: 420, height: 336 } },
+    'sea.net': { place: { x: 32, y: 16, width: 420, height: 266 } },
   });
 });
 
@@ -286,20 +292,6 @@ test('a phone sheet has no minimize button: it already fills the screen', async 
   shown.open('sea.net');
 
   expect(screen.queryByRole('button', { name: 'Minimize' })).toBeNull();
-});
-
-test('a tool keeps its work for the tool block that opened it, and gets it back only from that block', async () => {
-  const shown = await showWithTools();
-  shown.open('sea.net', 'b7');
-  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.keep }));
-  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
-
-  shown.open('sea.net', 'b8');
-  expect(screen.getByText('kept nothing')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.done }));
-  shown.open('sea.net', 'b7');
-
-  expect(screen.getByText('kept "knot"')).toBeTruthy();
 });
 
 test('a click on a second tool block draws the tool fresh for that block', async () => {

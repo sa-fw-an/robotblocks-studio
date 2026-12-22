@@ -34,6 +34,7 @@ export default definePlugin({
       },
     },
   ],
+  messages: ['restored'],
   start(api) {
     startSavePointsState(api);
     const restore: SavePointsRestoreService = {

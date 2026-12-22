@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { home, openApp, openAppAtPicker, presetPicker } from './app-page';
+import { openApp, openAppAtPicker, presetPicker } from './app-page';
+import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock } from './palette-page';
@@ -9,6 +10,7 @@ import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
 const SLIDE_COUNT = 21;
+const WELCOME_COUNT = 5;
 
 function slides(page: Page): Locator {
   return page.getByRole('dialog', { name: 'Welcome tour' });
@@ -23,28 +25,8 @@ async function pickMusic(page: Page): Promise<void> {
   await presetPicker(page).getByRole('button', { name: 'Start' }).click();
 }
 
-// A later visit opens at Home.
-async function reloadAndCloseHome(page: Page): Promise<void> {
-  await page.reload();
-  await home(page).getByRole('button', { name: 'Close Home' }).click();
-}
-
-// The compass button, or its item in More when the toolbar is too narrow for it.
-async function openTourFromToolbar(page: Page): Promise<void> {
-  const button = page.getByRole('button', { name: 'Take a tour' });
-  if ((await button.count()) > 0) {
-    await button.click();
-    return;
-  }
-  await page.getByRole('button', { name: 'More' }).click();
-  await page
-    .getByRole('menu', { name: 'More' })
-    .getByRole('menuitem', { name: 'Take a tour' })
-    .click();
-}
-
 async function startPointerTour(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
   await slides(page).getByRole('button', { name: 'Show me around' }).click();
   await expect(pointerCard(page)).toBeFocused();
 }
@@ -58,6 +40,16 @@ async function readAllSteps(page: Page): Promise<string[]> {
     words.push(await pointerCard(page).innerText());
   }
   return words;
+}
+
+// Whether two parts of the page cover each other.
+async function doOverlap(first: Locator, second: Locator): Promise<boolean> {
+  const one = await first.boundingBox();
+  const other = await second.boundingBox();
+  if (one === null || other === null) throw new Error('Both parts must be drawn');
+  const isBeside = one.x + one.width <= other.x || other.x + other.width <= one.x;
+  const isAboveOrBelow = one.y + one.height <= other.y || other.y + other.height <= one.y;
+  return !isBeside && !isAboveOrBelow;
 }
 
 // The parts of the open slide's picture that reach outside the picture's box, by class name.
@@ -106,24 +98,24 @@ for (const size of [
   test.describe(`on a ${size.name}`, () => {
     test.use({ viewport: size.viewport, hasTouch: size.isMobile, isMobile: size.isMobile });
 
-    test('the first visit: the picker opens the slides; a later visit does not, and the compass does', async ({
+    test('the first visit: the picker opens the slides; a later visit does not, and the Help menu does', async ({
       page,
     }) => {
       await openAppAtPicker(page);
       await pickMusic(page);
       await expect(slides(page)).toBeFocused();
-      await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
+      await expect(slides(page)).toContainText(`1/${WELCOME_COUNT}`);
       await expect(slides(page)).toContainText('Welcome to RobotBlocks Studio');
       expect(await controlsOffScreen(page)).toEqual([]);
 
       await slides(page).getByRole('button', { name: 'Next slide' }).click();
-      await expect(slides(page)).toContainText('Meet the turtle!');
-      await reloadAndCloseHome(page);
+      await expect(slides(page)).toContainText('Play and Stop');
+      await page.reload();
 
       // The workspace shows the app is ready.
       await expect(workspace(page)).toBeVisible();
       await expect(slides(page)).toHaveCount(0);
-      await openTourFromToolbar(page);
+      await openTour(page);
       await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
     });
 
@@ -133,6 +125,8 @@ for (const size of [
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openAppAtPicker(page);
       await pickMusic(page);
+      await page.keyboard.press('Escape');
+      await openTour(page);
 
       for (let slide = 1; slide <= SLIDE_COUNT; slide++) {
         await expect(slides(page)).toContainText(`${slide}/${SLIDE_COUNT}`);
@@ -144,6 +138,27 @@ for (const size of [
   });
 }
 
+for (const size of [
+  { name: 'laptop', viewport: { width: 1280, height: 720 } },
+  { name: 'tablet', viewport: { width: 1024, height: 768 } },
+]) {
+  test(`on a ${size.name} the welcome card covers neither the stage nor the blocks`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size.viewport);
+    await openAppAtPicker(page);
+    await pickMusic(page);
+    const stage = page.locator('[data-rbs-target="stage"]');
+
+    for (let slide = 1; slide <= WELCOME_COUNT; slide++) {
+      await expect(slides(page)).toContainText(`${slide}/${WELCOME_COUNT}`);
+      expect(await doOverlap(slides(page), stage), `slide ${slide}`).toBe(false);
+      expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
+      if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
+    }
+  });
+}
+
 test('on a phone the slides fill the screen as a sheet', async ({ browser }) => {
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
@@ -151,7 +166,7 @@ test('on a phone the slides fill the screen as a sheet', async ({ browser }) => 
     isMobile: true,
   });
   await openApp(page);
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
   await expect.poll(() => runningAnimations(page)).toEqual([]);
 
   const box = await slides(page).boundingBox();
@@ -190,11 +205,11 @@ test('"the tour plugin runs and skips hidden targets": a hidden stage is left ou
   expect(steps.join(' ')).not.toContain(STAGE_WORDS);
 });
 
-test('arrow keys move between slides, and Escape closes them with focus back on the tour button', async ({
+test('arrow keys move between slides, and Escape closes them with focus back on Help', async ({
   page,
 }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
 
   await page.keyboard.press('ArrowRight');
   await expect(slides(page).locator('[aria-live="polite"]')).toContainText(
@@ -203,12 +218,12 @@ test('arrow keys move between slides, and Escape closes them with focus back on 
   await page.keyboard.press('Escape');
 
   await expect(slides(page)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Take a tour' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeFocused();
 });
 
 test('the slides settle: no animation is left running after a slide change', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
   expect(await runningAnimations(page)).toContain('tour-open');
 
   await page.keyboard.press('ArrowRight');
@@ -219,7 +234,7 @@ test('the slides settle: no animation is left running after a slide change', asy
 test('with reduced motion the slides change with no animation at all', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
 
   await page.keyboard.press('ArrowRight');
 
@@ -233,7 +248,8 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
   await chooseLanguage(page, 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
-  await page.getByRole('button', { name: 'خذ جولة' }).click();
+  await page.getByRole('button', { name: 'مساعدة', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'خذ جولة' }).click();
   await page.keyboard.press('ArrowLeft');
 
   const window = page.getByRole('dialog', { name: 'جولة الترحيب' });
@@ -256,7 +272,7 @@ test("the delete slide's picture lists the real block menu's items, in its order
   const realItems = await page.getByRole('menuitem').allInnerTexts();
   await page.keyboard.press('Escape');
 
-  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await openTour(page);
   await goToSlide(page, 'Delete, trash and undo');
   const pictureItems = await slides(page).locator('.tour-menu button').allInnerTexts();
 

@@ -3,6 +3,7 @@
   "description": "A área de desenho, o fundo, as grades e as cores.",
   "picture": "A imagem do palco",
   "buttons": {
+    "view": "Exibição",
     "grid": "Grade",
     "clear": "Limpar o palco",
     "clearTitle": "Limpar o palco?",

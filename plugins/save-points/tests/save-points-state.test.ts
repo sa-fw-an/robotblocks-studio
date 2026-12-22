@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { listReplaceKeepers, makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
@@ -10,6 +10,7 @@ import {
   deleteSavePoint,
   findSavePointsState,
   loadSavePoints,
+  restoreFrom,
 } from '../save-points-state';
 import { makeFakeIndexedDb } from './fake-indexed-db';
 
@@ -35,9 +36,12 @@ async function startSavePoints() {
   vi.stubGlobal('indexedDB', makeFakeIndexedDb().indexedDB);
   const open = { project: projectWithId('p1') };
   const base = makeBaseStandIns();
-  base.program = { ...base.program, read: () => open.project };
+  base.program = { ...base.program, read: () => open.project, apply: () => undefined };
   base.files.saveFile = () => Promise.resolve(new Uint8Array([1, 2, 3]));
+  base.files.readFile = () => Promise.resolve({ project: open.project });
   base.notify = () => undefined;
+  base.findText = (fullKey) =>
+    fullKey === 'save-points.beforeOpening' ? 'Before {title}' : fullKey;
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: [info.name],
@@ -68,6 +72,19 @@ test('deleting two save points quickly deletes both', async () => {
 
   expect(await namesStoredFor('p1')).toEqual(['b']);
   expect(state.shown.savePoints.map((savePoint) => savePoint.name)).toEqual(['b']);
+});
+
+test('Restore tells other plugins which project came back, and from when', async () => {
+  const { state, kernel } = await startSavePoints();
+  await addSavePoint(state, 'verse');
+  const heard: unknown[] = [];
+  kernel.messages.on('save-points.restored', (message) => heard.push(message.data));
+  const [savePoint] = state.shown.savePoints;
+  if (savePoint === undefined) throw new Error('No save point was made');
+
+  await restoreFrom(state, savePoint);
+
+  expect(heard).toEqual([{ projectId: 'p1', made: savePoint.made }]);
 });
 
 test('a save point made just before another project opens stays with its own project', async () => {
@@ -114,4 +131,13 @@ test('storage that failed to open is tried again on the next load', async () => 
   await loadSavePoints(state);
 
   expect(state.shown.status).toBe('ready');
+});
+
+test('Replace keeps a save point of the old project first, named after the project coming in', async () => {
+  const { kernel } = await startSavePoints();
+  const [keep] = listReplaceKeepers(kernel.registry);
+
+  await keep?.({ title: 'Swim' });
+
+  expect(await namesStoredFor('p1')).toEqual(['Before Swim']);
 });

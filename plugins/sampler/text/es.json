@@ -7,7 +7,8 @@
   "sampler": {
     "label": "muestreador",
     "slots": {},
-    "help": "Haz clic para abrir la herramienta Muestreador, que prepara el instrumento de muestra de dentro."
+    "help": "Haz clic para abrir la herramienta Muestreador, que prepara el instrumento de muestra de dentro.",
+    "searchWords": "grabar, sonido, micrófono"
   },
   "sample-instrument": {
     "label": "muestra",
@@ -18,7 +19,8 @@
       "octave": "octava",
       "cents": "cents"
     },
-    "help": "Hace un instrumento con este nombre a partir de un archivo de sonido grabado a esta altura, para poner instrumento."
+    "help": "Hace un instrumento con este nombre a partir de un archivo de sonido grabado a esta altura, para poner instrumento.",
+    "searchWords": "sonido, grabación, instrumento"
   },
   "tool": {
     "title": "Muestreador",

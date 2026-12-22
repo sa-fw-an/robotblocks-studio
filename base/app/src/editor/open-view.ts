@@ -1,0 +1,111 @@
+import { useEffect } from 'react';
+import type { ProjectUpdate } from '../project-source';
+import { clamp } from '../window/card-place';
+import { overlaps } from './area';
+import type { Area } from './area';
+import type { BlockEditor } from './block-editor';
+import { areaInWorkspace } from './block-in-view';
+import type { StackLayout } from './layout-types';
+import type { Camera } from './workspace-view';
+
+const MARGIN = 40;
+const ZOOM_STEP = 0.05;
+const LEAST_ZOOM = 0.25;
+// Under this, the words on blocks are hard to read.
+const READABLE_ZOOM = 0.65;
+const LEAST_ZOOM_BELOW = 0.5;
+const GAP_BESIDE_STAGE = 8;
+
+// The stacks from their top left one, with the margin zoomed too, starting `down` px from the workspace's top.
+function viewFrom(layouts: readonly StackLayout[], zoom: number, down: number): Camera {
+  const left = Math.min(...layouts.map((stack) => stack.x));
+  const top = Math.min(...layouts.map((stack) => stack.y));
+  return { x: (MARGIN - left) * zoom, y: (MARGIN - top) * zoom + down, zoom };
+}
+
+function isUnderStage(stack: StackLayout, camera: Camera, stage: Area): boolean {
+  const left = stack.x * camera.zoom + camera.x;
+  const top = stack.y * camera.zoom + camera.y;
+  const right = left + stack.width * camera.zoom + GAP_BESIDE_STAGE;
+  const bottom = top + stack.height * camera.zoom + GAP_BESIDE_STAGE;
+  return overlaps({ left, top, right, bottom }, stage);
+}
+
+// The biggest view with every stack beside or under the stage window. Undefined when even the smallest is covered.
+function findViewBeside(layouts: readonly StackLayout[], fullSize: number, stage: Area) {
+  for (let zoom = fullSize; zoom >= LEAST_ZOOM; zoom -= ZOOM_STEP) {
+    const view = viewFrom(layouts, zoom, 0);
+    if (!layouts.some((stack) => isUnderStage(stack, view, stage))) return view;
+  }
+  return undefined;
+}
+
+// Every stack below the stage window, as big as the workspace's width lets them be. Very wide projects run off
+// the side instead of getting too small; nothing covers them there.
+function findViewBelow(layouts: readonly StackLayout[], fullSize: number, stage: Area): Camera {
+  const left = Math.min(...layouts.map((stack) => stack.x));
+  const right = Math.max(...layouts.map((stack) => stack.x + stack.width));
+  const fitZoom = stage.right / (right - left + 2 * MARGIN);
+  return viewFrom(layouts, clamp(fitZoom, LEAST_ZOOM_BELOW, fullSize), stage.bottom);
+}
+
+/** The view a project opens with: full size from its first stacks. When the stage would cover a stack, the
+ * stacks are made a little smaller to sit beside it or, when that is too small to read, moved below it. */
+export function findOpenView(
+  layouts: readonly StackLayout[],
+  fullSize: number,
+  stage: Area | undefined,
+): Camera {
+  if (layouts.length === 0) return { x: 0, y: 0, zoom: fullSize };
+  if (stage === undefined) return viewFrom(layouts, fullSize, 0);
+  const beside = findViewBeside(layouts, fullSize, stage);
+  if (beside !== undefined && beside.zoom >= READABLE_ZOOM) return beside;
+  const below = findViewBelow(layouts, fullSize, stage);
+  return beside !== undefined && beside.zoom >= below.zoom ? beside : below;
+}
+
+// Only a stage window over the blocks counts: on a phone the stage has a tab of its own.
+function findStage(editor: BlockEditor): Area | undefined {
+  const stage = document.querySelector<HTMLElement>('#rbs-stage[data-covers-blocks]');
+  return stage === null ? undefined : areaInWorkspace(editor, stage);
+}
+
+function showFromStart(editor: BlockEditor): void {
+  const camera = findOpenView(
+    editor.layoutsFor(editor.source.read()),
+    editor.workspace.getState().blockScale,
+    findStage(editor),
+  );
+  editor.workspace.setState({ camera });
+}
+
+// A tool can put a whole new set of blocks in place of the old ones, as opening a lesson does.
+function hasAllNewBlocks(editor: BlockEditor, update: ProjectUpdate): boolean {
+  if (update.kind === 'opened') return true;
+  if (update.kind !== 'changed' || update.change.source !== 'tool') return false;
+  const added = new Set(update.change.added);
+  const { stacks } = editor.source.read();
+  return stacks.length > 0 && stacks.every((stack) => added.has(stack.top));
+}
+
+/** Shows a project from its first stacks, clear of the stage, when it opens and when the workspace first shows. */
+export function useOpenView(editor: BlockEditor): void {
+  useEffect(() => {
+    let frame = 0;
+    // One frame later the window has drawn the project, so the stage is where it will stay.
+    function showSoon(): void {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        showFromStart(editor);
+      });
+    }
+    if (findStage(editor) !== undefined) showSoon();
+    const stopListening = editor.source.subscribe((update) => {
+      if (hasAllNewBlocks(editor, update)) showSoon();
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      stopListening();
+    };
+  }, [editor]);
+}

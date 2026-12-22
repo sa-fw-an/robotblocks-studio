@@ -32,8 +32,8 @@ export type WindowNotification = {
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets' | 'server'> & {
   /** Like `api.tools`, but `open` takes the tool's full name, like `phrase-maker.grid`. */
   tools: ToolsApi;
-  /** Like `api.files`, less `addOpener`, which the Kernel makes for each plugin. */
-  files: Omit<FilesApi, 'addOpener'>;
+  /** Like `api.files`, less `addOpener` and `beforeReplace`, which the Kernel makes for each plugin. */
+  files: Omit<FilesApi, 'addOpener' | 'beforeReplace'>;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default. */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it. */
@@ -166,20 +166,24 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
   };
 }
 
-// The list is the plugin's own, made in load order by `register`, so openers keep that order.
+// The list is the plugin's own, made in load order by `register`, so what it adds keeps that order.
+// Gives back a function that takes the item out again.
+function addToOwnList<Item>(lists: Map<string, Item[]>, me: string, item: Item): () => void {
+  const list = lists.get(me);
+  if (list === undefined) throw new Error(`${me} added to the files API while it is off`);
+  list.push(item);
+  return () => {
+    const at = list.indexOf(item);
+    if (at !== -1) list.splice(at, 1);
+  };
+}
+
 function makeFiles(plugin: LoadedPlugin, parts: KernelParts): FilesApi {
   const me = plugin.info.name;
   const registry = parts.registry;
   return {
-    addOpener(opener) {
-      const openers = registry.fileOpeners.get(me);
-      if (openers === undefined) throw new Error(`${me} added a file opener while it is off`);
-      openers.push(opener);
-      return () => {
-        const at = openers.indexOf(opener);
-        if (at !== -1) openers.splice(at, 1);
-      };
-    },
+    addOpener: (opener) => addToOwnList(registry.fileOpeners, me, opener),
+    beforeReplace: (keep) => addToOwnList(registry.replaceKeepers, me, keep),
     ...parts.base.files,
   };
 }

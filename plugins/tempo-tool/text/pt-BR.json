@@ -22,7 +22,9 @@
   "status": {
     "ready": "Aperte Executar para ouvir a batida, ou bata o ritmo.",
     "playing": "Tocando. Mude um tempo e ouça na mesma hora.",
-    "made": "Os blocos definir tempo foram criados. Desfazer tira eles."
+    "made": "Os blocos definir tempo foram criados. Desfazer tira eles.",
+    "updated": "Os blocos de tempo foram atualizados. Desfazer volta atrás.",
+    "linked": "Ligado: este é o tempo do programa, e mudar aqui muda lá."
   },
   "names": {
     "largo": "Largo: muito lento",
@@ -33,6 +35,12 @@
     "presto": "Presto: muito rápido"
   },
   "steps": {
-    "makeTempo": "Criar blocos de tempo"
-  }
+    "makeTempo": "Criar blocos de tempo",
+    "changeTempo": "Mudar o tempo"
+  },
+  "link": "Ligação ao vivo com o programa",
+  "linkHint": "Mudar aqui muda na hora o bloco de tempo do programa, mesmo enquanto ele toca.",
+  "linkNeedsBlocks": "Aperte Criar blocos primeiro: a ligação precisa de um bloco de tempo no programa para cada metrônomo.",
+  "keysHint": "Teclas: T bate o tempo, Para cima e Para baixo mudam o tempo em 1, com Shift em um décimo.",
+  "updateBlocks": "Atualizar blocos"
 }

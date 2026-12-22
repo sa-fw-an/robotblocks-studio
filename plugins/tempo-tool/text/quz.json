@@ -22,7 +22,9 @@
   "status": {
     "ready": "Waqachiyta ñit’iy p’ullpuqiyta uyarinaykipaq, utaq takaspa churay.",
     "playing": "Waqachishan. Huk tempota t’ikray, chaylla uyariy.",
-    "made": "Tempo churay bloquekuna ruwasqa. Paskayqa kutichin."
+    "made": "Tempo churay bloquekuna ruwasqa. Paskayqa kutichin.",
+    "updated": "Tempo bloquekunata musuqyachirqan. Paskayqa kutichinmi.",
+    "linked": "T’inkisqa: kayqa programapa temponmi, kaypi tikraptiyki chaypipas tikrakun."
   },
   "names": {
     "largo": "Largo: ancha pisi pisi",
@@ -33,6 +35,12 @@
     "presto": "Presto: ancha utqay"
   },
   "steps": {
-    "makeTempo": "Tempo bloquekunata ruway"
-  }
+    "makeTempo": "Tempo bloquekunata ruway",
+    "changeTempo": "Tempota tikray"
+  },
+  "link": "Programawan kawsaq t’inkiy",
+  "linkHint": "Kaypi tikrasqayki programapa tempo bloquenta chaylla tikran, waqachkaptinpas.",
+  "linkNeedsBlocks": "Ñawpaqta Bloquekunata ruway nisqata ñit’iy: t’inkiyqa programapi sapa metronomopaq huk tempo bloqueta munan.",
+  "keysHint": "Kichanakuna: T p’ullpuqiyta takan, Wichay Uray tempota 1 tikranku, Shiftwan chunka ñiqi t’aqa.",
+  "updateBlocks": "Bloquekunata musuqyachiy"
 }
