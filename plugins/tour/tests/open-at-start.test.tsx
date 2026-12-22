@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { SLIDES } from '../slides';
+import { listSlides } from '../slides';
 import { WELCOME_SLIDES } from '../welcome-slides';
 import english from '../text/en.json' with { type: 'json' };
 import { answerWelcome, closeHome, showTourButton, slidesWindow, startButton } from './show-tour';
@@ -39,5 +39,5 @@ test('after the first visit, the compass button opens all the slides', async () 
 
   fireEvent.click(startButton());
 
-  expect(slidesWindow().textContent).toContain(`1/${SLIDES.length}`);
+  expect(slidesWindow().textContent).toContain(`1/${listSlides(false).length}`);
 });

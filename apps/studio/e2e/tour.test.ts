@@ -9,7 +9,8 @@ import { bodyOf, middleOf, mouseDrag } from './pointer-page';
 import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
-const SLIDE_COUNT = 21;
+// Without a server, as here, the Ask and Planet slides are left out.
+const SLIDE_COUNT = 20;
 const WELCOME_COUNT = 5;
 
 function slides(page: Page): Locator {

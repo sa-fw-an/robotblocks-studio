@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { SlidePicture } from './pictures/slide-picture';
 import { fillCount, handleSlideKeys, SlideNav, SlidesHeader, useFocusOnOpen } from './slide-parts';
-import { listSlideSteps, SLIDES } from './slides';
+import { listSlides, listSlideSteps } from './slides';
 import type { Slide } from './slides';
 import { readStageLook } from './stage-look';
 import { listShownSteps, readViewport } from './tour-steps';
@@ -38,14 +38,14 @@ function SlidePictureView(props: MotionProps & { api: PluginApi; slide: Slide })
 
 // Keyed by slide, so the words rise in. The live region around them stays, so each slide is read out.
 function SlideWords(
-  props: MotionProps & { api: PluginApi; slide: Slide; number: number },
+  props: MotionProps & { api: PluginApi; slide: Slide; number: number; count: number },
 ): ReactNode {
   const { api, slide } = props;
   const className = useFirstClasses(props, 'tour-words');
   return (
     <div className={className}>
       <p className="tour-only-spoken">
-        {fillCount(api.text.find('slideCountSpoken'), props.number, SLIDES.length)}
+        {fillCount(api.text.find('slideCountSpoken'), props.number, props.count)}
       </p>
       <h3>{api.text.find(`slides.${slide.name}.title`)}</h3>
       <p>{api.text.find(`slides.${slide.name}.text`)}</p>
@@ -93,7 +93,9 @@ export function TourSlides(props: SlidesProps): ReactNode {
   const { api, tour, slide, close } = props;
   const windowRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  const current = SLIDES[slide] ?? SLIDES[0];
+  // Chosen once, so the count stays the same all the way through.
+  const [slides] = useState(() => listSlides(api.server.connection().kind !== 'off'));
+  const current = slides[slide] ?? slides[0];
   const motion = useSeenSlides(slide);
   useFocusOnOpen(windowRef);
   if (current === undefined) return null;
@@ -105,15 +107,22 @@ export function TourSlides(props: SlidesProps): ReactNode {
       aria-labelledby={titleId}
       tabIndex={-1}
       onKeyDown={(event) => {
-        handleSlideKeys(event, { slide, count: SLIDES.length, goTo: tour.goToSlide, close });
+        handleSlideKeys(event, { slide, count: slides.length, goTo: tour.goToSlide, close });
       }}
     >
       <SlidesHeader api={api} titleId={titleId} close={close} />
       <SlidePictureView key={`picture-${slide}`} api={api} slide={current} {...motion} />
       <div aria-live="polite">
-        <SlideWords key={slide} api={api} slide={current} number={slide + 1} {...motion} />
+        <SlideWords
+          key={slide}
+          api={api}
+          slide={current}
+          number={slide + 1}
+          count={slides.length}
+          {...motion}
+        />
       </div>
-      <SlideNav api={api} slide={slide} count={SLIDES.length} goTo={tour.goToSlide} close={close} />
+      <SlideNav api={api} slide={slide} count={slides.length} goTo={tour.goToSlide} close={close} />
       <div className="tour-footer">
         <ShowMeButton api={api} tour={tour} slide={current} />
       </div>
