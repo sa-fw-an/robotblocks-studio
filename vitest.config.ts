@@ -17,10 +17,13 @@ const NOT_UNIT_TESTS = [
   'scripts/plugin-template/**',
 ];
 
-// A file that swaps a module for a stand-in needs a process of its own, or files run beside it could get the stand-in too.
-const filesWithStandIns = globSync(TEST_FILES, { exclude: NOT_UNIT_TESTS }).filter((file) =>
-  readFileSync(file, 'utf8').includes('vi.mock('),
-);
+// A stand-in for a module, or a page with a press half done, would reach the next file in the same process.
+function needsOwnProcess(file: string): boolean {
+  const code = readFileSync(file, 'utf8');
+  return code.includes('vi.mock(') || code.includes('@vitest-environment happy-dom');
+}
+
+const ownProcessFiles = globSync(TEST_FILES, { exclude: NOT_UNIT_TESTS }).filter(needsOwnProcess);
 
 export default defineConfig({
   test: {
@@ -28,16 +31,16 @@ export default defineConfig({
     testTimeout: 20_000,
     exclude: NOT_UNIT_TESTS,
     projects: [
-      // Sharing a process saves starting a new one for each of about a thousand files.
+      // Sharing a process saves starting a new one for each file.
       {
         test: {
           name: 'shared',
           isolate: false,
           include: [TEST_FILES],
-          exclude: filesWithStandIns,
+          exclude: ownProcessFiles,
         },
       },
-      { test: { name: 'own process', include: filesWithStandIns } },
+      { test: { name: 'own process', include: ownProcessFiles } },
     ],
   },
 });
