@@ -54,11 +54,13 @@ AI_TOKENS_FIELD=max_completion_tokens
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
   seconds, or 45 when a backup model can take over (the app waits 370, enough for two asks: change both
   together), and gives the model's
-  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long` or
-  `no-credit`. `no-credit` is a 402, or an error whose code or type says the account has run out
+  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
+  `no-credit` or `stopped`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
   Anthropic's `billing_error`): asking again won't help, unlike `provider-busy`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
+- **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
+  call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
 - `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
 - `ai-route.ts`: one tool's route. It checks the body first, so a body with a field missing or too
   long gets 400 `bad-request` and never counts. Then the limits (`ai-limits.ts`), shared by every

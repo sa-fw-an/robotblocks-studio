@@ -102,7 +102,7 @@ test('Sum up asks for the summary and shows it under its title, with nothing mor
   expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
 });
 
-test('a failed ask keeps the talk as it was, and says why', async () => {
+test('a failed ask keeps the answer in the talk and says why, with Sum up now gone until it is sent', async () => {
   serverAnswers(QUESTION);
   await showReflection();
   await press('Start talking');
@@ -112,8 +112,8 @@ test('a failed ask keeps the talk as it was, and says why', async () => {
   await sendAnswer('A tune');
 
   await screen.findByText('The AI does not answer right now. Try again later.');
-  expect(talkLines()).toEqual(['MentorWhat did you make?']);
-  expect(screen.getByLabelText<HTMLInputElement>('Your answer').value).toBe('A tune');
+  expect(talkLines().slice(0, 2)).toEqual(['MentorWhat did you make?', 'YouA tune']);
+  expect(screen.queryByRole('button', { name: 'Sum up now' })).toBeNull();
 });
 
 test('Send is off while the answer box is empty or only spaces', async () => {

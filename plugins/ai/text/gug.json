@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Eme’ẽ chéve peteĩ pista",
       "explain": "Emyesakã che proyecto",
-      "fix": "Embopo’i"
+      "fix": "Embopo’i",
+      "firstTune": "Ejapo peteĩ purahéi mbyky eñepyrũ hag̃ua",
+      "firstDrawing": "Eha'ãnga peteĩ mba'e sa'yeta",
+      "ideas": "Mba'épa ikatu ajapo ko'ápe?",
+      "beat": "Embojoapy angu'a pu che purahéipe",
+      "drawing": "Emoĩve sa'y che ra'ãngápe",
+      "next": "Mba'épa ikatu ambojoapy upéi?"
     },
     "tune": {
-      "happy": "Ejapo peteĩ purahéi vy’apáva"
+      "happy": "Ejapo peteĩ purahéi vy’apáva",
+      "calm": "Ejapo peteĩ purahéi mbegue ha py'aguapýva",
+      "parts": "Ejapo peteĩ purahéi mokõi pehẽngue reheve"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Ojehecha hína servidor…",
     "asking": "Oñepy’amongeta hína…",
-    "stillWorking": "Ajapo gueteri. Mbohovái ipukúva ikatu ohasa mbovymi aravo'i."
+    "stillWorking": "Ajapo gueteri. Mbohovái ipukúva ikatu ohasa mbovymi aravo'i.",
+    "slow": "Kóva ohasa hetave aravo jepiguágui. Ikatu reha'arõ gueteri, térã ejopy Joko.",
+    "verySlow": "Ohasáma 2 aravo'i ndaipóri mbohovái. Ikatu reha'arõ gueteri, térã ejoko ha eñeha'ã jey upéi."
   },
   "problems": {
     "noAnswer": "Servidor nombohováii. Ehecha omba’apópa hína, ha eha’ã jey.",
@@ -112,7 +122,11 @@
     "note": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
     "save": "Eñongatu ñemongeta",
     "showBlocks": "Ehechauka ko’ã bloque mba’apoha rendápe",
-    "learnMore": "Eikuaave"
+    "learnMore": "Eikuaave",
+    "stop": "Ejoko mbohovái",
+    "stopped": "Rejoko ko mbohovái.",
+    "tryAgain": "Eñeha'ã jey",
+    "edit": "Emoambue ñe'ẽmondo"
   },
   "put": {
     "where": "Moõpa oho va’erã?",
