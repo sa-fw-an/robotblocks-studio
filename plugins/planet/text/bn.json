@@ -57,7 +57,6 @@
     "by": "বানিয়েছে {maker}",
     "noMaker": "বানিয়েছে কেউ একজন",
     "likes": "পছন্দ: {count}",
-    "noPicture": "কোনো ছবি নেই",
     "pictureAlt": "“{title}”-এর মঞ্চ",
     "remixedFrom": "“{title}” থেকে রিমিক্স করা"
   },

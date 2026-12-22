@@ -39,7 +39,7 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
         <ProjectPicture
           src={picture}
           alt={find('card.pictureAlt').replace('{title}', mine.title)}
-          noPicture={find('card.noPicture')}
+          repoName={mine.repoName}
         />
         <span className="planet-card-body">
           <strong className="planet-card-title">{mine.title}</strong>

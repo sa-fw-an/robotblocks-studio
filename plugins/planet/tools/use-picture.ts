@@ -40,8 +40,8 @@ async function drawVersionPicture(
   return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
 }
 
-function usePromised(make: () => Promise<string | null>, name: string): string | null {
-  const [picture, setPicture] = useState<string | null>(null);
+function usePromised(make: () => Promise<string | null>, name: string) {
+  const [picture, setPicture] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let isShown = true;
     void make().then(
@@ -60,7 +60,7 @@ function usePromised(make: () => Promise<string | null>, name: string): string |
   return picture;
 }
 
-/** A project's picture on Planet as an address to show, or null while it loads or when it has none. */
+/** A project's picture on Planet as an address to show: undefined while it loads, null when it has none. */
 export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture: boolean) {
   const name = `project:${repoName}`;
   const make = () =>
@@ -70,7 +70,7 @@ export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture
   return usePromised(make, `${name}:${String(hasPicture)}`);
 }
 
-/** A picture of one moment of a project of mine, drawn from its save, or null while it is drawn. */
+/** A picture of one moment of a project of mine, drawn from its save: undefined while it is drawn, null when it can't be. */
 export function useMomentPicture(parts: TaskParts, target: MyProject, moment: Moment) {
   const name = `moment:${target.repoName}:${idOf(moment)}`;
   return usePromised(

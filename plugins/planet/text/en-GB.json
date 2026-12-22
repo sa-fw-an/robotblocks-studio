@@ -57,7 +57,6 @@
     "by": "by {maker}",
     "noMaker": "by someone",
     "likes": "Likes: {count}",
-    "noPicture": "No picture",
     "pictureAlt": "The stage of “{title}”",
     "remixedFrom": "Remixed from “{title}”"
   },

@@ -57,7 +57,6 @@
     "by": "作者：{maker}",
     "noMaker": "作者：某人",
     "likes": "点赞：{count}",
-    "noPicture": "没有图片",
     "pictureAlt": "“{title}”的舞台",
     "remixedFrom": "改编自“{title}”"
   },

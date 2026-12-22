@@ -57,7 +57,6 @@
     "by": "von {maker}",
     "noMaker": "von jemandem",
     "likes": "Gefällt: {count}",
-    "noPicture": "Kein Bild",
     "pictureAlt": "Die Bühne von „{title}“",
     "remixedFrom": "Remix von „{title}“"
   },

@@ -22,7 +22,7 @@ export function ProjectCard({ planet, project, show }: ProjectCardProps): ReactN
         <ProjectPicture
           src={picture}
           alt={find('pictureAlt').replace('{title}', project.title)}
-          noPicture={find('noPicture')}
+          repoName={project.repoName}
         />
         <span className="planet-card-body">
           <strong className="planet-card-title">{project.title}</strong>

@@ -57,7 +57,6 @@
     "by": "作った人：{maker}",
     "noMaker": "作った人：だれか",
     "likes": "いいね：{count}",
-    "noPicture": "画像なし",
     "pictureAlt": "「{title}」のステージ",
     "remixedFrom": "「{title}」からリミックス"
   },

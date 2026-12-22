@@ -52,21 +52,6 @@
   object-fit: cover;
 }
 
-.planet-picture.is-empty {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.375rem;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-xs);
-}
-
-.planet-picture.is-empty .rbs-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  opacity: 0.6;
-}
-
 .planet-card-body {
   display: grid;
   gap: 0.125rem;

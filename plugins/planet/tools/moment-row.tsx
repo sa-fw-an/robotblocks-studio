@@ -91,7 +91,7 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
   const alt = planet.api.text
     .find('travel.pictureAlt')
     .replace('{message}', wordsOf(planet, moment));
-  return <ProjectPicture src={picture} alt={alt} noPicture="" />;
+  return <ProjectPicture src={picture} alt={alt} repoName={target.repoName} />;
 }
 
 /** One moment on Time travel's path: a small picture, what changed and when, and Go back or Open. */
