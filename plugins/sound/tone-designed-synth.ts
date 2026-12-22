@@ -1,22 +1,15 @@
 import { AMSynth, DuoSynth, FMSynth, Filter, Synth } from 'tone';
 import type { InputNode } from 'tone';
 import type { SynthDesign } from './services';
-import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
 import { FULL_AMOUNT } from './tone-effects';
 import { startPitchedVoice } from './tone-synths';
 import type { PitchedSynth } from './tone-synths';
 import type { ToneVoice } from './tone-voice';
 
-// Voices are counted as silent RELEASE_SECONDS after they end, so no release may be longer.
-function envelopeOf(design: SynthDesign): SynthDesign['envelope'] {
-  return { ...design.envelope, release: Math.min(design.envelope.release, RELEASE_SECONDS) };
-}
-
 // A timbre makes a Tone Synth, AMSynth, FMSynth or DuoSynth.
 function makeSynth(design: SynthDesign): PitchedSynth {
-  const envelope = envelopeOf(design);
-  const { synth } = design;
+  const { synth, envelope } = design;
   switch (synth.kind) {
     case 'oscillator':
       return new Synth({

@@ -57,3 +57,16 @@ test('designing an instrument again replaces what it plays from then on', async 
 
   expect(events.at(-1)).toMatchObject({ sound: { design: { synth: { kind: 'am' } } } });
 });
+
+test("a next note cuts a long release that still sounds 0.8 s after its note's end", async () => {
+  const { sound, events } = await makeTestSound();
+  const design = { ...BELL, envelope: { ...BELL.envelope, release: 1 } };
+  sound.registerInstrument('timbre.bell', { kind: 'designed-synth', design });
+  await sound.load(['timbre.bell']);
+  const note = { channel: 'one', instrument: 'timbre.bell', hz: 440, length: 1, volume: 50 };
+
+  sound.play({ ...note, at: 0 });
+  sound.play({ ...note, at: 1.8 });
+
+  expect(events).toContainEqual({ kind: 'stop', voice: 0, at: 1.8 });
+});

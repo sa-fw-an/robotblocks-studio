@@ -22,8 +22,8 @@ in its mouth:
   The FM defaults are the ready-made `sound.fm`'s own numbers. An FM synth saved before it had a
   harmonicity slot always sounded with 3, so the upgrade to version 2 gives it 3 (`upgrades.ts`).
 - `envelope` (`attack` 1, `decay` 50, `sustain` 60, `release` 1, each 0 to 100): times
-  in hundredths of a second and a sustain level in percent. The sound plugin cuts a release over
-  0.5 s to 0.5 s. With none, the defaults count.
+  in hundredths of a second and a sustain level in percent. With none, the defaults
+  count.
 - `filter` (`type`: highpass and 7 more; `rolloff`: -12, -24, -48 or -96; `frequency` 392 Hz).
   Each one adds a filter, in order.
 - `partial` (`weight`, 0 to 1). Each one weighs the next harmonic, the note itself first.

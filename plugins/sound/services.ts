@@ -35,7 +35,7 @@ export type SynthDesign = {
     | { kind: 'duo'; vibrato: { depth: number; rateHz: number } };
   // How loud each harmonic is, 0 to 1, the note itself first. Empty keeps the synth's own wave.
   partials: number[];
-  // Times in seconds, `sustain` 0 to 1. A release longer than any built-in synth's is cut to it.
+  // Times in seconds, `sustain` 0 to 1.
   envelope: { attack: number; decay: number; sustain: number; release: number };
   // The note plays through each filter in turn. `rolloff` is in decibels per octave.
   filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];

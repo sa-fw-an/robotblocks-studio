@@ -113,12 +113,17 @@ test('an FM design with the block defaults is modulated like the ready-made FM i
   expect(madeWith('FMSynth')).toMatchObject([{ modulationIndex, harmonicity }]);
 });
 
-test('a release longer than half a second is cut to it, so voice counting stays right', () => {
-  const longRelease = { ...ENVELOPE, release: 1 };
+test('a release longer than half a second is kept, and the voice lasts until it is over', () => {
+  const design = { ...PLAIN, envelope: { ...ENVELOPE, release: 1 } };
 
-  startDesignedVoice({ ...PLAIN, envelope: longRelease }, NOTE, OUTPUT);
+  const voice = startDesignedVoice(
+    design,
+    { ...NOTE, sound: { kind: 'designed-synth', design } },
+    OUTPUT,
+  );
 
-  expect(madeWith('Synth')).toMatchObject([{ envelope: { release: 0.5 } }]);
+  expect(madeWith('Synth')).toMatchObject([{ envelope: { release: 1 } }]);
+  expect(voice.silentAt).toBe(NOTE.at + NOTE.length + 1);
 });
 
 test('partials set the weight of each harmonic, on both voices of a duo', () => {
