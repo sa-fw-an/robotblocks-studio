@@ -68,7 +68,18 @@
     "start": "Starten",
     "action": "Aktion {name}",
     "missing": "Keine Aktion namens {name}",
-    "dynamic": "Sie ruft auch eine Aktion auf, deren Name erst beim Ausführen berechnet wird."
+    "dynamic": "Sie ruft auch eine Aktion auf, deren Name erst beim Ausführen berechnet wird.",
+    "filter": "Einen Stapel an seinem Namen finden",
+    "noMatches": "Kein Stapel hat diesen Namen.",
+    "callsItself": "Sie ruft sich selbst auf",
+    "callsItselfThrough": "Sie ruft sich über {names} selbst auf",
+    "loops": "Diese Aktionen rufen sich selbst auf: {names}",
+    "zoom": {
+      "label": "Zoom",
+      "out": "Verkleinern",
+      "in": "Vergrößern",
+      "reset": "{percent}, zurück zur normalen Größe"
+    }
   },
   "stop": "Anhalten",
   "step": "Schritt",

@@ -68,7 +68,13 @@
     "start": "Qalltaña",
     "action": "lurawi {name}",
     "missing": "Janiw {name} sutini lurawix utjkiti",
-    "dynamic": "Yaqha lurawsa jawsarakiwa, sutipax sarantkasin jakhuntatawa."
+    "dynamic": "Yaqha lurawsa jawsarakiwa, sutipax sarantkasin jakhuntatawa.",
+    "zoom": {
+      "label": "Jach'a jisk'a",
+      "out": "Jayachaña",
+      "in": "Jak'achaña",
+      "reset": "{percent}, sapakut jach'a jisk'apar kutt'aña"
+    }
   },
   "stop": "Sayachiy",
   "step": "Mä sarta",
