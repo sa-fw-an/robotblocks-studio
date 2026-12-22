@@ -1,7 +1,7 @@
 import { AMSynth, DuoSynth, FMSynth, LFO, NoiseSynth, Synth } from 'tone';
 import type { InputNode, ToneAudioNode } from 'tone';
 import type { SynthName } from './services';
-import { RELEASE_SECONDS } from './sound-output';
+import { RELEASE_SECONDS, releaseSecondsOf } from './sound-output';
 import type { VoiceRequest } from './sound-output';
 import { FULL_AMOUNT, makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
@@ -122,7 +122,7 @@ export function startPitchedVoice(
   triggerPitched(synth, request);
   const vibrato = addVibrato(synth, request);
   const parts = vibrato === undefined ? [synth] : [synth, vibrato];
-  const silentAt = request.at + request.length + RELEASE_SECONDS;
+  const silentAt = request.at + request.length + releaseSecondsOf(request.sound);
   return { parts: [...parts, ...between, ...effects, fader], fader, silentAt };
 }
 

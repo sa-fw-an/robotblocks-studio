@@ -1,4 +1,3 @@
-import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceSound } from './sound-output';
 
 // One limit for the whole app, so many threads can't make the audio crackle.
@@ -15,32 +14,30 @@ export type Voice = {
   start: number;
   // When the sound's length ends and its fade-out begins.
   end: number;
+  // When its fade-out is over.
+  silentAt: number;
 };
-
-function fadedOutBy(voice: Voice): number {
-  return voice.end + RELEASE_SECONDS;
-}
 
 function oldestFirst(voices: Voice[]): Voice[] {
   return voices.toSorted((first, second) => first.start - second.start);
 }
 
 // Bookings can be ahead in time (a tie books ahead), so count every voice in the span, not just started ones.
-/** The voices that sound at some time from clock time `start` until `end` and its fade-out. */
-export function soundingDuring(voices: Voice[], start: number, end: number): Voice[] {
-  return voices.filter((voice) => voice.start < end + RELEASE_SECONDS && fadedOutBy(voice) > start);
+/** The voices that sound at some time from clock time `start` until `silentAt`. */
+export function soundingDuring(voices: Voice[], start: number, silentAt: number): Voice[] {
+  return voices.filter((voice) => voice.start < silentAt && voice.silentAt > start);
 }
 
 /** The voices of this instrument that sound at clock time `at`. A voice that starts later isn't one. */
 export function voicesOfAt(voices: Voice[], instrument: string, at: number): Voice[] {
-  return soundingDuring(voices, at, at).filter(
-    (voice) => voice.instrument === instrument && voice.start <= at,
+  return voices.filter(
+    (voice) => voice.instrument === instrument && voice.start <= at && voice.silentAt > at,
   );
 }
 
 /** Forgets voices that have faded out by clock time `now`. */
 export function forgetFinished(voices: Voice[], now: number): Voice[] {
-  return voices.filter((voice) => fadedOutBy(voice) > now);
+  return voices.filter((voice) => voice.silentAt > now);
 }
 
 /** Which voice a new sound steals, in this order: fading, then same channel, then oldest. */
