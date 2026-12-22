@@ -49,7 +49,7 @@ test.afterAll(() => {
 
 const DEBUG_BOX = 'Ask a question, or say what to make or change';
 
-test('Ask opens docked from its toolbar button, as the Helper, with a hint as the first starter', async ({
+test('Ask opens docked from its toolbar button, as the Helper, with ideas for a blank project', async ({
   page,
 }) => {
   const ask = await openAsk(page);
@@ -58,7 +58,7 @@ test('Ask opens docked from its toolbar button, as the Helper, with a hint as th
     page.getByRole('complementary', { name: 'Docked tools' }).getByRole('dialog', { name: 'Ask' }),
   ).toBeVisible();
   const starters = ask.getByRole('group', { name: 'Quick starts' }).getByRole('button');
-  await expect(starters.first()).toHaveText('Give me a hint');
+  await expect(starters.first()).toHaveText('Make a short tune to start with');
 });
 
 test('the Helper answers a question as text with a list', async ({ page }) => {
@@ -72,6 +72,20 @@ test('the Helper answers a question as text with a list', async ({ page }) => {
   await expect(chat.locator('strong')).toHaveCount(1);
   await expect(chat.locator('strong')).toHaveText('repeat');
   await expect(chat.getByRole('listitem').last()).toHaveText('How many times does it run?');
+});
+
+test('Stop ends a slow answer and keeps the message, to edit', async ({ page }) => {
+  const ask = await openAsk(page);
+  const box = ask.getByRole('textbox', { name: DEBUG_BOX });
+  await box.fill('Take your time');
+  await ask.getByRole('button', { name: 'Send' }).click();
+
+  await ask.getByRole('button', { name: 'Stop the answer' }).click();
+
+  await expect(ask.getByText('You stopped this answer.')).toBeVisible();
+  await ask.getByRole('button', { name: 'Edit the message' }).click();
+  await expect(box).toHaveValue('Take your time');
+  await expect(box).toBeFocused();
 });
 
 test('the Helper makes a program and puts it in the project, asking where when there are blocks', async ({
@@ -114,7 +128,7 @@ test('Ask is off, and says why, when no server address is set', async ({ page })
   await expect(ask.getByRole('status')).toHaveText(/No server is set/);
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
   await expect(ask.getByRole('button', { name: 'Send' })).toBeDisabled();
-  await expect(ask.getByRole('button', { name: 'Give me a hint' })).toBeDisabled();
+  await expect(ask.getByRole('button', { name: 'What can I make here?' })).toBeDisabled();
 });
 
 test('the Tune maker makes a tune in the chat and adds it as blocks', async ({ page }) => {

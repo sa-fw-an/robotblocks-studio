@@ -23,7 +23,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ai-dots span {
-    animation: ai-dot-bounce 1.2s ease-in-out infinite;
+    animation: ai-dot-fade 1.2s ease-in-out infinite;
   }
 
   .ai-dots span:nth-child(2) {
@@ -35,16 +35,14 @@
   }
 }
 
-@keyframes ai-dot-bounce {
+@keyframes ai-dot-fade {
   0%,
   60%,
   100% {
-    opacity: 0.35;
-    transform: translateY(0);
+    opacity: 0.3;
   }
 
   30% {
-    opacity: 1;
-    transform: translateY(-0.25rem);
+    opacity: 0.9;
   }
 }

@@ -40,6 +40,8 @@ export async function startFakeProvider(answers: FakeAnswers): Promise<Server> {
     request.on('data', (chunk: Buffer) => (body += chunk.toString()));
     request.on('end', () => {
       // The whole call is searched, so the tool's rules are found wherever the style puts them.
+      // Left with no answer, so a test can press Stop.
+      if (body.includes('Take your time')) return;
       const content = answerFor(body, answers);
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content } }] }));
