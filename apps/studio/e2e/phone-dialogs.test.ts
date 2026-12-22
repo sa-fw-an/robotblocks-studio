@@ -89,10 +89,10 @@ for (const size of SIZES) {
   test.describe(`${size.name} phone, ${size.width} × ${size.height}, touched: sides`, () => {
     useTouchedPhone(size);
 
-    test('The Examples rows keep even gutters on both sides', async ({ page }) => {
+    test('The Examples cards keep even gutters on both sides', async ({ page }) => {
       const dialog = await openDialog(page, 'Examples…', 'Examples');
 
-      const gaps = await sideGaps(dialog, dialog.getByRole('listitem').first().getByRole('button'));
+      const gaps = await sideGaps(dialog, dialog.getByRole('list').first());
 
       expect(gaps.start).toBeGreaterThanOrEqual(DIALOG_GUTTER_PX);
       expect(gaps.end).toBe(gaps.start);

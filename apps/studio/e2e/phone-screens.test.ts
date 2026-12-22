@@ -134,6 +134,9 @@ for (const phone of [...PHONES, SIDEWAYS]) {
   });
 }
 
+// The tails of letters may reach a pixel under the last line; a cut line hides far more.
+const LEAST_CUT_PX = 5;
+
 for (const phone of PHONES) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: project title`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
@@ -146,7 +149,8 @@ for (const phone of PHONES) {
 
       const words = page.locator('.rbs-title-words');
       await expect(words).toHaveText('Frere Jacques');
-      expect(await words.evaluate((title) => title.scrollHeight - title.clientHeight)).toBe(0);
+      const hidden = await words.evaluate((title) => title.scrollHeight - title.clientHeight);
+      expect(hidden).toBeLessThan(LEAST_CUT_PX);
     });
   });
 }

@@ -6,6 +6,7 @@ import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { dropdown } from './dropdown-page';
 import { chooseTheme } from './settings-page';
+import { openTool } from './tool-page';
 
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
@@ -110,7 +111,7 @@ test('the computer keys play as soon as the tool opens, a picked note takes a ne
 });
 
 test('the white keys are lighter than the black keys in the Dark theme too', async ({ page }) => {
-  const keyboard = await openKeyboardBlock(page);
+  const keyboard = await openTool(page, 'Music keyboard');
   await chooseTheme(page, 'Dark');
 
   const [white, black] = await Promise.all(
