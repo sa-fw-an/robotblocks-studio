@@ -72,9 +72,6 @@
     "blocks": "Blocchi",
     "hidePanel": "Nascondi il pannello laterale",
     "tools": "Strumenti",
-    "add": "Aggiungi",
-    "flow": "Flusso",
-    "action": "Azione",
     "graphics": "Grafica",
     "guide": "Guida",
     "takeTour": "Fai la visita",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Tavolozze",
-      "text": "La barra sul bordo della finestra ha un pulsante per ogni tavolozza. Premine uno per vedere i suoi blocchi nel pannello laterale, poi trascina un blocco nello spazio di lavoro. Nascondi il pannello laterale per dare più spazio ai tuoi blocchi."
+      "text": "Il pannello laterale contiene i blocchi, raggruppati in tavolozze. Premi una tavolozza per vedere i suoi blocchi, poi trascinane uno nello spazio di lavoro. Nascondi il pannello per dare più spazio ai tuoi blocchi: al suo posto c'è una barra sottile, con un pulsante per ogni tavolozza che riapre il pannello."
     },
     "blockMenu": {
       "title": "Il menu del blocco",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Strumenti",
-      "text": "Strumenti, in fondo alla barra laterale, elenca tutti gli strumenti in gruppi, come Fai musica. Su un telefono, è la scheda Strumenti in basso. Ogni strumento si apre nella sua finestra: prima la sua azione principale, poi il suo lavoro, e in basso una riga di stato."
+      "text": "La scheda Strumenti, in cima al pannello laterale, elenca tutti gli strumenti in gruppi, come Fai musica. Su un telefono, la scheda Strumenti è in basso. Ogni strumento si apre nella sua finestra: prima la sua azione principale, poi il suo lavoro, e in basso una riga di stato."
     },
     "ask": {
       "title": "Chiedi",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Impostazioni",
-      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Blocchi e strumenti. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
+      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Blocchi e strumenti. Aggiungi, in fondo al pannello laterale, aggiunge altri plugin al tuo set."
     },
     "help": {
       "title": "Aiuto",

@@ -1,0 +1,194 @@
+/* The side panel's tabs, views and Add button. Colours come only from the theme. */
+
+/* The tabs line up with the search box's edge below (palette-tree.css pads the palettes 10 px). */
+.rbs-side-panel-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding-block: 8px 2px;
+  padding-inline: 10px 4px;
+}
+
+/* One sunken box with the chosen tab raised in the panel's colour, like a tool's tabs (tool-parts.css). */
+.rbs-side-panel-tabs {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+}
+
+.rbs-side-panel-tabs button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 1.875rem;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--rbs-radius-badge);
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rbs-side-panel-tabs button > .rbs-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.rbs-side-panel-tabs button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-side-panel-tabs button[aria-pressed='true'] {
+  border-color: var(--ui-border);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.rbs-side-panel-tabs button[aria-pressed='true'] > .rbs-icon {
+  color: var(--ui-accent);
+}
+
+@media (hover: hover) {
+  .rbs-side-panel-tabs button[aria-pressed='false']:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+@media (pointer: coarse) {
+  .rbs-side-panel-tabs button {
+    min-height: var(--rbs-touch);
+  }
+}
+
+.rbs-side-panel-title {
+  margin: 0;
+  padding: 10px 4px 4px;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* Add stays at the panel's foot, under a thin line, while the view above it scrolls (its look is in look.css). */
+.rbs-panel-add {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 10px 6px;
+}
+
+.rbs-panel-add::before {
+  content: '';
+  position: absolute;
+  inset-inline: -10px;
+  top: -7px;
+  height: 1px;
+  background: var(--ui-border);
+}
+
+@media (hover: hover) {
+  .rbs-panel-add:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+.rbs-panel-add[aria-expanded='true'],
+.rbs-panel-add[aria-current='true'] {
+  background: var(--rbs-surface-hover);
+  color: var(--ui-text);
+}
+
+.rbs-side-panel-header button:focus-visible,
+.rbs-panel-add:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+.rbs-palette-slide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* look.css gives it the window's thin, quiet scrollbar. */
+.rbs-palette-scroll,
+.rbs-side-panel-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rbs-palette-scroll[hidden] {
+  display: none;
+}
+
+.rbs-side-panel-list {
+  padding: 4px 10px 16px;
+}
+
+/* The search box brings the room above it with it, so no row shows through over it as the list scrolls. */
+.rbs-side-panel-list:has(> .rbs-list-search-bar) {
+  padding-block-start: 0;
+}
+
+.rbs-side-panel-list > .rbs-list-search-bar {
+  padding-block-start: 0.5rem;
+}
+
+/* More blocks and More tools: each plugin the preset leaves out, with its colour, its one line and its switch. */
+.rbs-add-heading {
+  padding: 14px 4px 2px;
+}
+
+.rbs-add-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-add-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rbs-add-name {
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* One line each, so the list stays easy to scan; a screen reader still reads it all. */
+.rbs-add-about {
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -72,9 +72,6 @@
     "blocks": "Bloques",
     "hidePanel": "Ocultar el panel lateral",
     "tools": "Herramientas",
-    "add": "Añadir",
-    "flow": "Flujo",
-    "action": "Acción",
     "graphics": "Gráficos",
     "guide": "Guía",
     "takeTour": "Haz una visita",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletas",
-      "text": "La barra del borde de la ventana tiene un botón para cada paleta. Pulsa uno para ver sus bloques en el panel lateral y arrastra un bloque al área de trabajo. Oculta el panel lateral para dar más sitio a tus bloques."
+      "text": "El panel lateral guarda los bloques, agrupados en paletas. Pulsa una paleta para ver sus bloques y arrastra uno al área de trabajo. Oculta el panel para dar más sitio a tus bloques: en su lugar queda una barra estrecha, con un botón para cada paleta que vuelve a abrir el panel."
     },
     "blockMenu": {
       "title": "El menú del bloque",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Herramientas",
-      "text": "Herramientas, al pie de la barra lateral, muestra todas las herramientas por grupos, como Hacer música. En un teléfono, es la pestaña Herramientas de abajo. Cada herramienta se abre en su propia ventana: primero su acción principal, luego su trabajo y abajo una línea de estado."
+      "text": "La pestaña Herramientas, en la parte de arriba del panel lateral, muestra todas las herramientas por grupos, como Hacer música. En un teléfono, la pestaña Herramientas está abajo. Cada herramienta se abre en su propia ventana: primero su acción principal, luego su trabajo y abajo una línea de estado."
     },
     "ask": {
       "title": "Preguntar",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Ajustes",
-      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Bloques y herramientas. Añadir, al pie de la barra lateral, añade más complementos a tu conjunto."
+      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Bloques y herramientas. Añadir, al pie del panel lateral, añade más complementos a tu conjunto."
     },
     "help": {
       "title": "Ayuda",

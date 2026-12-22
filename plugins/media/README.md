@@ -18,7 +18,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 
 ## Adding files
 
-**Add a picture, sound or data file…**, in the rail's Add menu (on a phone, Add at the foot of the Tools tab), picks a file, keeps its bytes in this browser (`api.assets.store`) and adds it to the project in one edit step (`addAsset`), so one undo takes it away. The file slots then list it. A file the store refuses (over 20 MB, or a type it doesn't keep) is not added, and screen readers hear why. JSON and text files are for the data plugin's `load-heap` and `load-dictionary`.
+**Add a picture, sound or data file…**, in the side panel's Add menu (on a phone, Add at the foot of the Tools tab), picks a file, keeps its bytes in this browser (`api.assets.store`) and adds it to the project in one edit step (`addAsset`), so one undo takes it away. The file slots then list it. A file the store refuses (over 20 MB, or a type it doesn't keep) is not added, and screen readers hear why. JSON and text files are for the data plugin's `load-heap` and `load-dictionary`.
 
 ## Needs
 

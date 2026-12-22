@@ -2,24 +2,15 @@ import type { ReactNode } from 'react';
 import { Icon, ToolActions, ToolChoices, ToolStatusLine } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { OneBlock, forwardBlock } from './block-pictures';
-import { CardHeaderPicture, IGNORE, PictureButton, blockColors, word } from './window-parts';
+import { IGNORE, PictureButton, blockColors, word } from './window-parts';
 import type { Find } from './window-parts';
 
-// Pictures of the rail, the side panel and the tool windows.
+// Pictures of the side panel and the tool windows.
 
 type Palette = { name: string; colorName: string; icon: IconName };
 
-// Two plugins' palettes, as the rail groups them; Graphics is the one shown in the side panel.
 const GRAPHICS: Palette = { name: 'graphics', colorName: 'turtle.graphics', icon: 'curve' };
-const RAIL_GROUPS: Palette[][] = [
-  [
-    { name: 'flow', colorName: 'logic.flow', icon: 'loop' },
-    { name: 'action', colorName: 'logic.action', icon: 'bolt' },
-  ],
-  [GRAPHICS],
-];
-
-// A palette's icon on a tile in its colour, as the rail and the side panel show it.
+// A palette's icon on a tile in its colour, as the side panel shows it.
 function PaletteTile({ palette }: { palette: Palette }): ReactNode {
   const { fill, stroke } = blockColors(palette.colorName);
   return (
@@ -32,54 +23,34 @@ function PaletteTile({ palette }: { palette: Palette }): ReactNode {
   );
 }
 
-function RailButton(props: { icon: ReactNode; words: string; isCurrent?: boolean }): ReactNode {
-  return (
-    <button type="button" className="rbs-rail-item" aria-current={props.isCurrent}>
-      {props.icon}
-      <span className="rbs-rail-words">{props.words}</span>
-    </button>
-  );
-}
+const TABS: { name: string; icon: IconName }[] = [
+  { name: 'blocks', icon: 'palettes' },
+  { name: 'tools', icon: 'toolGrid' },
+];
 
-/** The rail: a button for each palette in its colour, grouped by plugin, then Tools and Add at its foot. */
-function Rail({ find, view }: { find: Find; view: 'blocks' | 'tools' }): ReactNode {
+// The side panel's Blocks and Tools tabs, with Blocks chosen, then the button that hides the panel.
+function PanelTabs({ find }: { find: Find }): ReactNode {
   return (
-    <nav className="rbs-rail tour-rail">
-      <div className="rbs-rail-palettes">
-        {RAIL_GROUPS.map((group) => (
-          <div key={group[0]?.name} className="rbs-rail-group">
-            {group.map((palette) => (
-              <RailButton
-                key={palette.name}
-                icon={<PaletteTile palette={palette} />}
-                words={word(find, palette.name)}
-                isCurrent={view === 'blocks' && palette.name === 'graphics'}
-              />
-            ))}
-          </div>
+    <div className="rbs-side-panel-header">
+      <div className="rbs-side-panel-tabs">
+        {TABS.map((tab) => (
+          <button key={tab.name} type="button" aria-pressed={tab.name === 'blocks'}>
+            <Icon name={tab.icon} />
+            <span>{word(find, tab.name)}</span>
+          </button>
         ))}
       </div>
-      <div className="rbs-rail-views">
-        <RailButton
-          icon={<Icon name="toolGrid" />}
-          words={word(find, 'tools')}
-          isCurrent={view === 'tools'}
-        />
-        <RailButton icon={<Icon name="plus" />} words={word(find, 'add')} />
-      </div>
-    </nav>
+      <PictureButton find={find} icon="hide" words="hidePanel" isLit />
+    </div>
   );
 }
 
-/** The rail and the side panel showing the Graphics palette, with a block dragged out onto the workspace. */
-export function RailAndPanel({ find }: { find: Find }): ReactNode {
+/** The side panel showing the Graphics palette, with a block dragged out onto the workspace. */
+export function SidePanelPicture({ find }: { find: Find }): ReactNode {
   return (
     <div className="tour-row tour-window-edge">
-      <Rail find={find} view="blocks" />
       <div className="tour-panel">
-        <CardHeaderPicture icon="palettes" title={word(find, 'blocks')}>
-          <PictureButton find={find} icon="hide" words="hidePanel" isLit />
-        </CardHeaderPicture>
+        <PanelTabs find={find} />
         <span className="tour-palette-row">
           <PaletteTile palette={GRAPHICS} />
           {word(find, 'graphics')}
@@ -178,7 +149,7 @@ function ToolWindow({ find }: { find: Find }): ReactNode {
   );
 }
 
-/** The tools list, open from the rail, and a tool's window. */
+/** The tools list and a tool's window. */
 export function ToolsPicture({ find }: { find: Find }): ReactNode {
   return (
     <div className="tour-row tour-small">

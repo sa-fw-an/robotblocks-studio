@@ -72,9 +72,6 @@
     "blocks": "Bloklar",
     "hidePanel": "Yan paneli gizle",
     "tools": "Araçlar",
-    "add": "Ekle",
-    "flow": "Akış",
-    "action": "Eylem",
     "graphics": "Grafik",
     "guide": "Kılavuz",
     "takeTour": "Tura başla",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletler",
-      "text": "Pencerenin kenarındaki çubukta her palet için bir düğme vardır. Bloklarını yan panelde görmek için birine bas, sonra bir bloğu çalışma alanına sürükle. Bloklarına daha çok yer açmak için yan paneli gizle."
+      "text": "Yan panel, paletler hâlinde gruplanmış blokları tutar. Bloklarını görmek için bir palete bas, sonra birini çalışma alanına sürükle. Bloklarına daha çok yer açmak için paneli gizle: yerine ince bir çubuk gelir; bu çubukta her palet için paneli yeniden açan bir düğme vardır."
     },
     "blockMenu": {
       "title": "Blok menüsü",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Araçlar",
-      "text": "Çubuğun altındaki Araçlar, tüm araçları Müzik yap gibi gruplar hâlinde listeler. Telefonda bu, alttaki Araçlar sekmesidir. Her araç kendi penceresinde açılır: önce ana eylemi, sonra çalışması, en altta da bir durum satırı gelir."
+      "text": "Yan panelin üstündeki Araçlar sekmesi, tüm araçları Müzik yap gibi gruplar hâlinde listeler. Telefonda Araçlar sekmesi alttadır. Her araç kendi penceresinde açılır: önce ana eylemi, sonra çalışması, en altta da bir durum satırı gelir."
     },
     "ask": {
       "title": "Sor",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Bloklar ve araçlar bölümünde bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
+      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Bloklar ve araçlar bölümünde bulunur. Yan panelin altındaki Ekle, setine daha çok eklenti ekler."
     },
     "help": {
       "title": "Yardım",

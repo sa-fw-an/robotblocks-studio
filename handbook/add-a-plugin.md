@@ -162,7 +162,7 @@ pnpm build
 pnpm --filter @rbs/studio preview
 ```
 
-Open the app, open **Settings**, choose **Blocks and tools**, and switch on your plugin. Your palette shows in the rail.
+Open the app, open **Settings**, choose **Blocks and tools**, and switch on your plugin. Your palette shows in the side panel.
 
 ## Optional: put it in another preset
 
