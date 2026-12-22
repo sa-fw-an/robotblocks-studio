@@ -40,7 +40,7 @@ export type { ExampleProject } from './window/ExamplesList';
 export { watchInstallOffer } from './window/install-offer';
 export type { InstallOffer } from './window/install-offer';
 export { listBaseSettings, readBaseSettings } from './window/base-settings';
-export { showDueVisuals } from './window/due-visuals';
+export { showDueVisuals, useVisualFrames } from './window/due-visuals';
 export { settingValue, storedValue } from './window/setting-value';
 export type { BaseSettingValues } from './window/base-settings';
 export { BASE_ENGLISH, makeLanguageFiles } from './window/language-files';
