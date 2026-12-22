@@ -139,3 +139,12 @@ test('"A right-to-left pseudo-language lays out correctly": English words, with 
   expect(document.documentElement.dir).toBe('rtl');
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });
+
+test('the chosen theme is kept for the splash of the next visit', async () => {
+  const { userSettings } = await showWindow();
+  expect(localStorage.getItem('robotblocks-theme-choice')).toBe('light');
+
+  await act(() => userSettings.change('app.theme', 'dark'));
+
+  expect(localStorage.getItem('robotblocks-theme-choice')).toBe('dark');
+});

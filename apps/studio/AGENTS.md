@@ -8,6 +8,7 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 
 | Path | What |
 |---|---|
+| `index.html`, `src/splash.css` | the page, and the logo and name it shows until the app has loaded |
 | `src/start-base.ts` | creates the Kernel, Program and Engine and wires them together |
 | `src/catalog.ts` | finds every `plugins/*/plugin.ts` by itself |
 | `src/app/` | starts the App layer: settings, languages, the plugin set |
