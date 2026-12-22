@@ -85,6 +85,17 @@ test("a plugin's api.tools.showPalette brings the blocks back to the side panel"
   expect(within(panel()).getByRole('heading', { name: 'Blocks' })).toBeTruthy();
 });
 
+test("a plugin's api.tools.openSettings opens Settings at General", async () => {
+  const shown = await showWindow({});
+
+  act(() => {
+    shown.kernel.apiFor('sea').tools.openSettings();
+  });
+
+  const settings = screen.getByRole('dialog', { name: 'Settings' });
+  expect(within(settings).getByRole('heading', { name: 'General' })).toBeTruthy();
+});
+
 test('a view stored long ago that no longer exists starts on the blocks', async () => {
   await showWindow({ stored: { 'app.sidePanel': 'drawer' } });
 

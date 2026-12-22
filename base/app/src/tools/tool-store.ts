@@ -45,6 +45,10 @@ export type ToolStore = {
   showPalette: (palette: string) => void;
   /** Calls `listener` with each palette a plugin asks to show. Gives back a function that stops listening. */
   listenForShownPalettes: (listener: (palette: string) => void) => () => void;
+  /** Asks the window to open Settings, for a plugin's `api.tools.openSettings`. */
+  openSettings: () => void;
+  /** Calls `listener` each time a plugin asks for Settings. Gives back a function that stops listening. */
+  listenForSettings: (listener: () => void) => () => void;
 };
 
 type Change = (open: readonly OpenTool[]) => readonly OpenTool[];
@@ -136,6 +140,12 @@ function makePaletteShowing(): Pick<ToolStore, 'showPalette' | 'listenForShownPa
   };
 }
 
+// Plugins ask for Settings; the window listens and opens it.
+function makeSettingsOpening(): Pick<ToolStore, 'openSettings' | 'listenForSettings'> {
+  const { subscribe, tellAll } = makeListeners();
+  return { openSettings: tellAll, listenForSettings: subscribe };
+}
+
 // The views that redraw after each change to the store.
 function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void } {
   const listeners = new Set<() => void>();
@@ -189,5 +199,6 @@ export function makeToolStore(): ToolStore {
     },
     ...makeBlockShowing(),
     ...makePaletteShowing(),
+    ...makeSettingsOpening(),
   };
 }

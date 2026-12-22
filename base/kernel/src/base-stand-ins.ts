@@ -34,6 +34,7 @@ export function makeBaseStandIns(): BaseParts {
       open: notJoinedYet,
       showBlock: notJoinedYet,
       showPalette: notJoinedYet,
+      openSettings: notJoinedYet,
       play: notJoinedYet,
       playProject: notJoinedYet,
       stop: notJoinedYet,
