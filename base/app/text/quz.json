@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Yanapay",
+      "guide": "Pusaq",
       "blockHelp": "Bloquepaq yanapay",
       "shortcuts": "Teclado usqhay ñankuna",
       "about": "Imamanta"
+    },
+    "guide": {
+      "title": "Pusaq",
+      "close": "Pusaqta wisq’ay",
+      "search": "Pusaqpi maskay",
+      "noMatches": "Maskasqaykiman mana ima p’anqapas tupanchu.",
+      "allPages": "Llapan p’anqakuna",
+      "previous": "Ñawpaq",
+      "next": "Qatiq",
+      "blocksHidden": "Wakin bloquekuna manan kunan paletaykikunapichu. Paykunata tarinaykipaq, kaypi hukta akllay: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Bloquepaq yanapay",

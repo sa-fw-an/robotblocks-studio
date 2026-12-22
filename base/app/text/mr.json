@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "मदत",
+      "guide": "मार्गदर्शक",
       "blockHelp": "ब्लॉक मदत",
       "shortcuts": "कीबोर्ड शॉर्टकट",
       "about": "माहिती"
+    },
+    "guide": {
+      "title": "मार्गदर्शक",
+      "close": "मार्गदर्शक बंद करा",
+      "search": "मार्गदर्शकात शोधा",
+      "noMatches": "तुमच्या शोधाशी जुळणारे पान नाही.",
+      "allPages": "सर्व पाने",
+      "previous": "मागील",
+      "next": "पुढील",
+      "blocksHidden": "यातील काही ब्लॉक आत्ता तुमच्या पॅलेटमध्ये नाहीत. ते मिळवण्यासाठी येथे दुसरे काही निवडा: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "ब्लॉक मदत",

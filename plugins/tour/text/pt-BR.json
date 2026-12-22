@@ -76,6 +76,7 @@
     "flow": "Fluxo",
     "action": "Ação",
     "graphics": "Gráficos",
+    "guide": "Guia",
     "blockHelp": "Ajuda dos blocos",
     "shortcuts": "Atalhos de teclado",
     "about": "Sobre",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Ajuda",
-      "text": "O botão Ajuda abre Ajuda dos blocos, que diz o que cada bloco faz; Atalhos de teclado, com todas as teclas; e Sobre. Aperte ? em um bloco para ler a ajuda dele."
+      "text": "O botão Ajuda abre Ajuda dos blocos, que diz o que cada bloco faz; Atalhos de teclado, com todas as teclas; e Sobre. Aperte ? em um bloco para ler a ajuda dele. O Guia tem páginas curtas para ler, com blocos para experimentar."
     },
     "keys": {
       "title": "Teclado",

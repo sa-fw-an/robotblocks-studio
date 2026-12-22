@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Kömək",
+      "guide": "Bələdçi",
       "blockHelp": "Blok haqqında kömək",
       "shortcuts": "Klaviatura qısayolları",
       "about": "Haqqında"
+    },
+    "guide": {
+      "title": "Bələdçi",
+      "close": "Bələdçini bağla",
+      "search": "Bələdçidə axtar",
+      "noMatches": "Axtarışına uyğun səhifə yoxdur.",
+      "allPages": "Bütün səhifələr",
+      "previous": "Əvvəlki",
+      "next": "Növbəti",
+      "blocksHidden": "Bu blokların bəziləri indi palitralarında yoxdur. Onları almaq üçün burada başqa bir şey seç: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blok haqqında kömək",

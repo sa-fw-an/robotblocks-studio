@@ -192,9 +192,20 @@
     },
     "help": {
       "open": "Yanapa",
+      "guide": "Irpiri",
       "blockHelp": "Bloque yanapa",
       "shortcuts": "Teclado jank'ak lurañanaka",
       "about": "Tuqita"
+    },
+    "guide": {
+      "title": "Irpiri",
+      "close": "Irpiri jist’antaña",
+      "search": "Irpirin thaqhaña",
+      "noMatches": "Janiw kuna laphisa thaqhataman uñtasitäkiti.",
+      "allPages": "Taqpach laphinaka",
+      "previous": "Nayrïr",
+      "next": "Jutïr",
+      "blocksHidden": "Yaqhip blokenakaxa janiw jichhax paletanakamankkiti. Ukanak katuqañatakixa, akan yaqha ajlliña: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Bloque yanapa",

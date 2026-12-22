@@ -76,6 +76,7 @@
     "flow": "Axın",
     "action": "Əməliyyat",
     "graphics": "Qrafika",
+    "guide": "Bələdçi",
     "blockHelp": "Blok haqqında kömək",
     "shortcuts": "Klaviatura qısayolları",
     "about": "Haqqında",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Kömək",
-      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas."
+      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas. Bələdçidə oxumaq üçün qısa səhifələr və sınamaq üçün bloklar var."
     },
     "keys": {
       "title": "Klaviatura",

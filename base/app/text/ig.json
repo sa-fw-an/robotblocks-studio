@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Enyemaka",
+      "guide": "Ntuziaka",
       "blockHelp": "Enyemaka ngọngọ",
       "shortcuts": "Ụzọ mkpirisi ahụigodo",
       "about": "Banyere"
+    },
+    "guide": {
+      "title": "Ntuziaka",
+      "close": "Mechie Ntuziaka",
+      "search": "Chọọ na Ntuziaka",
+      "noMatches": "Enweghị ibe dabara na ihe ị na-achọ.",
+      "allPages": "Ibe niile",
+      "previous": "Nke gara aga",
+      "next": "Nke na-esote",
+      "blocksHidden": "Ụfọdụ n'ime blọk ndị a anọghị na paleti gị ugbu a. Iji nweta ha, họrọ ihe ọzọ na {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Enyemaka ngọngọ",

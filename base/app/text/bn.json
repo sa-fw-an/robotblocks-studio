@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "সাহায্য",
+      "guide": "নির্দেশিকা",
       "blockHelp": "ব্লকের সাহায্য",
       "shortcuts": "কীবোর্ড শর্টকাট",
       "about": "পরিচিতি"
+    },
+    "guide": {
+      "title": "নির্দেশিকা",
+      "close": "নির্দেশিকা বন্ধ করো",
+      "search": "নির্দেশিকায় খোঁজো",
+      "noMatches": "তোমার খোঁজের সঙ্গে কোনো পাতা মেলেনি।",
+      "allPages": "সব পাতা",
+      "previous": "আগের",
+      "next": "পরের",
+      "blocksHidden": "এই ব্লকগুলোর কয়েকটি এখন তোমার প্যালেটে নেই। পেতে হলে এখানে অন্য কিছু বেছে নাও: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}।"
     },
     "blockHelp": {
       "title": "ব্লকের সাহায্য",

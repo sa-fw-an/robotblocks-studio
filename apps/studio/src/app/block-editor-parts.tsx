@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import {
   BlockHelpList,
+  Guide,
   HiddenProblemNotice,
   PaletteBar,
   Workspace,
@@ -75,6 +76,7 @@ type EditorViews = Pick<
   | 'showBlock'
   | 'palettes'
   | 'workspace'
+  | 'guide'
   | 'blockHelp'
   | 'blocksPicture'
   | 'mergeSpot'
@@ -89,6 +91,10 @@ export function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
     },
     palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
     workspace: <Workspace editor={editor} />,
+    guide:
+      editor.registry.helpPages.size === 0
+        ? undefined
+        : (showBlocks) => <Guide editor={editor} showBlocks={showBlocks} />,
     blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,
     blocksPicture: (project) => drawEditorBlocks(editor, project ?? parts.source.read()),
     mergeSpot: () => findMergeSpot(editor.layoutsFor(parts.source.read())),

@@ -76,6 +76,7 @@
     "flow": "Purisqan",
     "action": "Ruway",
     "graphics": "Siq’ikuna",
+    "guide": "Pusaq",
     "blockHelp": "Bloquepaq yanapay",
     "shortcuts": "Teclado usqhay ñankuna",
     "about": "Imamanta",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Yanapay",
-      "text": "Yanapay botónqa Bloquepaq yanapayta kichan, sapa bloque imata ruwasqanta willan, Teclado usqhay ñankunata, llapan teclakunawan, Imamantatawan. Huk bloquepi ? ñit’iy yanapayninta ñawinchanaykipaq."
+      "text": "Yanapay botónqa Bloquepaq yanapayta kichan, sapa bloque imata ruwasqanta willan, Teclado usqhay ñankunata, llapan teclakunawan, Imamantatawan. Huk bloquepi ? ñit’iy yanapayninta ñawinchanaykipaq. Pusaqpi pisi rimayniyuq p’anqakuna kan, bloquekunatapas pruebanaykipaq."
     },
     "keys": {
       "title": "Teclado",
