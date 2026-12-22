@@ -7,6 +7,7 @@ import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ProjectSummary } from '../storage/index';
 import { isBlankProject } from '../storage/blank-project';
+import { RecentlyDeleted } from '../storage/recently-deleted';
 import { useMyProjects } from '../storage/use-my-projects';
 import { EmptyState } from '../window/EmptyState';
 import { ListSearch } from '../window/ListSearch';
@@ -164,7 +165,7 @@ function CardList({ shown, stored, open, isSearching, ...props }: CardListProps)
 
 /** The heading and the projects kept in this browser, as cards. The open one is left out: the Continue card is
     for it. So is a blank one: there is nothing in it to go back to. With no other
-    project the whole part is left out while the Continue card shows. */
+    project the cards are left out while the Continue card shows. The deleted projects are folded away at the end. */
 export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const { storage, findText } = props;
   const [search, setSearch] = useState('');
@@ -177,7 +178,8 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
   );
   // The only project already has the Continue card, so an empty list under it would look like a loss.
   const hasOnlyTheOpenOne = worthACard.length === 0 && !storage.isCurrentBlank();
-  if (hasOnlyTheOpenOne && problemText === '') return null;
+  const recentlyDeleted = <RecentlyDeleted {...props} deleted={listed.deleted} attempt={attempt} />;
+  if (hasOnlyTheOpenOne && problemText === '') return recentlyDeleted;
   const hasSearchBox = worthACard.length > MOST_WITHOUT_SEARCH;
   const isSearching = hasSearchBox && search.trim() !== '';
   const shown = worthACard.filter(
@@ -194,6 +196,7 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
       <ProjectsHead {...{ findText, hasSearchBox, search, setSearch }} />
       {problemText !== '' && <p className="rbs-home-problem">{problemText}</p>}
       <CardList {...props} {...{ shown, stored, open, isSearching, attempt }} />
+      {recentlyDeleted}
     </>
   );
 }
