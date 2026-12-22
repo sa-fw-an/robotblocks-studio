@@ -8,7 +8,7 @@ export default definePlugin({
     {
       name: 'scope',
       title: 'oscilloscope.title',
-      icon: 'wave',
+      icon: 'scope',
       description: 'oscilloscope.toolLine',
       group: 'tools.sound',
       color: 'music.tone',

@@ -33,7 +33,7 @@ export default definePlugin({
       description: 'arpeggio.toolDescription',
       group: 'tools.make',
       color: 'music.pitch',
-      icon: 'grid',
+      icon: 'rolledChord',
       view: ArpeggioView,
       minWidth: 400,
       minHeight: 560,

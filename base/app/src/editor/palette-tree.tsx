@@ -1,5 +1,5 @@
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
-import { FamilyShape } from '../window/rail/family-shape';
+import { PaletteTile } from '../window/rail/PaletteTile';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { NumberedMyBlock } from './my-blocks';
@@ -96,7 +96,7 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, palette }: R
       }}
     >
       <span className="rbs-tree-arrow" aria-hidden="true" />
-      {palette !== undefined && <FamilyShape colorName={palette.colorName} />}
+      {palette !== undefined && <PaletteTile icon={palette.icon} colorName={palette.colorName} />}
       <span className="rbs-tree-words">{words}</span>
     </li>
   );

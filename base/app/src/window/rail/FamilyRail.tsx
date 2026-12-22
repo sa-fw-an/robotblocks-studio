@@ -3,7 +3,7 @@ import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import type { FindText } from '../../find-text';
 import type { PaletteGroup, PaletteLook } from '../../palette-list';
-import { FamilyShape } from './family-shape';
+import { PaletteTile } from './PaletteTile';
 import type { SidePanelView } from './side-panel-view';
 import './rail.css';
 
@@ -29,7 +29,7 @@ function PaletteButton({ palette, isCurrent, choose }: PaletteButtonProps): Reac
       aria-current={isCurrent ? 'true' : undefined}
       onClick={choose}
     >
-      <FamilyShape colorName={palette.colorName} />
+      <PaletteTile icon={palette.icon} colorName={palette.colorName} />
       <span className="rbs-rail-words">{palette.title}</span>
     </button>
   );
@@ -73,7 +73,7 @@ function PaletteGroups(props: FamilyRailProps): ReactNode {
   );
 }
 
-/** The rail at the window's start edge: a button per palette, in its colour, then Tools and Add at the foot.
+/** The rail at the window's start edge: a button per palette, with its icon in its colour, then Tools and Add at the foot.
     Each opens the side panel; while the panel is hidden, a button at the top shows it again. */
 export function FamilyRail(props: FamilyRailProps): ReactNode {
   const { findText, isOpen, view } = props;

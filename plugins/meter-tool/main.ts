@@ -17,7 +17,7 @@ export default definePlugin({
     {
       name: 'meter',
       title: 'meter-tool.title',
-      icon: 'metronome',
+      icon: 'dividedCircle',
       description: 'meter-tool.toolLine',
       group: 'tools.time',
       color: 'music.meter',

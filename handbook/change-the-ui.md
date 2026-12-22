@@ -26,7 +26,8 @@ A tool is a window a user opens from a tool block or the tools list.
    }
    ```
 
-2. List it in `main.ts`:
+2. List it in `main.ts`. `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no
+   other tool or palette uses, or draw a new one there in the same line style:
 
    ```ts
    tools: [
