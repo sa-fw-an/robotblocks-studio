@@ -1,7 +1,7 @@
 /* The page and text colours of light.json, dark.json and high-contrast.json, for the splash that shows before any
    code has loaded. A test keeps them the same. index.html puts the theme chosen on the last visit on the page. */
 :root {
-  --rbs-first-bg: #f3f5f2;
+  --rbs-first-bg: #ecefea;
   --rbs-first-text: #13201a;
 }
 
