@@ -44,7 +44,7 @@ test("the tool opens at the tempo of the program's only tempo block, and updates
 test('with the live link on, each change is typed in the block at once', async () => {
   const blocks = oneTempoBlock();
   await showTempoIn({ blocks });
-  fireEvent.click(screen.getByRole('checkbox', { name: LINK }));
+  fireEvent.click(screen.getByRole('switch', { name: LINK }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Slower' }));
 
@@ -62,14 +62,14 @@ test('the live link comes back on, and shows a tempo typed in the block since', 
 
   await showTempoIn({ blocks: oneTempoBlock(), saved });
 
-  expect(screen.getByRole<HTMLInputElement>('checkbox', { name: LINK }).checked).toBe(true);
+  expect(screen.getByRole<HTMLInputElement>('switch', { name: LINK }).checked).toBe(true);
   expect(tempoShown()).toBe('100');
 });
 
 test('with no tempo block in the program the live link is off and says what it needs', async () => {
   await showTempo();
 
-  const link = screen.getByRole<HTMLInputElement>('checkbox', { name: LINK });
+  const link = screen.getByRole<HTMLInputElement>('switch', { name: LINK });
 
   expect(link.disabled).toBe(true);
   expect(screen.getByText(/Press Make blocks first/)).toBeTruthy();
