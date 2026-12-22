@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloquekuna",
+    "blocksHidden": "Bloquekuna pakasqa",
+    "blocksShown": "Bloquekuna rikukun",
     "emptyWorkspace": "Bloquekuna, ch’usaq",
     "stack": "Tawqa {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Imapas mana allinchu karqan. Kaqmanta kaqmanta kaptinqa, p’anqata kaqmanta cargay.",
+    "errorDetails": {
+      "copy": "Pantay willakuyta qillqay",
+      "copied": "Pantay willakuyqa qillqasqaña. Proyectoykimanta mana imapas kanchu.",
+      "notCopied": "Pantay willakuyqa mana qillqakurqanchu. Navegadormi hark'arqan."
+    },
     "spaces": {
       "toolbar": "Llamk’anakunapa siq’in",
       "palettes": "Paletakuna",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Waqta panelta pakay utaq rikuchiy"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Bloquekunata pakay utaq rikuchiy"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Mana sutiyuq",
     "projectName": "Proyectopa sutin",
     "noProjects": "Manaraq proyectokuna kanchu. Qallarinaykipaq musuqta ruway.",
-    "deleteQuestion": "Kay proyectota chinkachinki? Kayqa mana paskakuyta atinchu.",
+    "deleteQuestion": "Kay proyectota chinkachinki? {days} p'unchaymi Mis proyectos ukhupi Kunallan chinkachisqamanta kutichimuyta atinki.",
+    "recentlyDeleted": {
+      "title": "Kunallan chinkachisqa",
+      "help": "Chinkachisqa proyectoqa kaypi {days} p'unchay suyan, tukuy imantin. Chaymanta wiñaypaq chinkan.",
+      "none": "Kaypiqa mana imapas suyanchu.",
+      "restore": "Kutichimuy",
+      "deleteForever": "Wiñaypaq borrar",
+      "deleteForeverQuestion": "Kay proyectota wiñaypaq chinkachinki? Kayqa mana paskakuyta atinchu.",
+      "moved": "{title} kunan Kunallan chinkachisqapi kachkan.",
+      "restored": "{title} Mis proyectosman kutimun."
+    },
     "exportAll": "Llapanta hawaman hurquy",
     "importBackup": "Waqaychasqa copiata apamuy…",
     "backupFileName": "robotblocks-copia.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Hatunyachiy",
     "zoomOut": "Huch’uyyachiy",
     "select": "Bloquekunata akllay",
+    "hideBlocks": "Bloquekunata pakay",
+    "showBlocks": "Bloquekunata rikuchiy",
     "blockMenu": "Bloquepa menún",
     "workspaceMenu": "Llamkana pampapa menun",
     "help": "Yanapay",

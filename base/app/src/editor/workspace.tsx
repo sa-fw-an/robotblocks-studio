@@ -1,16 +1,16 @@
 import './editor.css';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
 import { useAccess } from '../access/access-provider';
-import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
 import { useAnnounceFailures } from './announce-failures';
 import { useAutoScroll } from './auto-scroll';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
+import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
@@ -57,14 +57,6 @@ function useWorkspaceSize(editor: BlockEditor): Size {
     };
   }, [editor]);
   return size;
-}
-
-// Highlights are applied once per screen frame, so a glow costs a class change at most.
-function useHighlightFrames(editor: BlockEditor): void {
-  const showFrame = useCallback(() => {
-    editor.feedback.showDueHighlights();
-  }, [editor]);
-  useScreenFrames(showFrame);
 }
 
 // Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first.
@@ -172,12 +164,14 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const pressEmptySpace = useWorkspaceGestures(editor);
   const tree = useWorkspaceTree();
   const access = useAccess().state;
-  useHighlightFrames(editor);
   useAutoScroll(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
+  useShowBlocksForWork(editor);
+  useAnnounceHiddenBlocks(editor);
+  const isHidingBlocks = useStore(editor.workspace, (state) => state.isHidingBlocks);
   return (
-    <div className="rbs-editor-workspace">
+    <div className="rbs-editor-workspace" data-blocks-hidden={isHidingBlocks || undefined}>
       <WorkspaceGrid editor={editor} />
       <div
         {...tree}

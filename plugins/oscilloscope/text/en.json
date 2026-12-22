@@ -3,7 +3,8 @@
   "description": "See the shape of each turtle's sound now, as moving waves.",
   "oscilloscope": {
     "label": "oscilloscope",
-    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now."
+    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now.",
+    "searchWords": "wave, scope, see sound"
   },
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",

@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloklar",
+    "blocksHidden": "Bloklar gizlendi",
+    "blocksShown": "Bloklar görünüyor",
     "emptyWorkspace": "Bloklar, boş",
     "stack": "Küme {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Bir şeyler ters gitti. Tekrar olursa sayfayı yeniden yükle.",
+    "errorDetails": {
+      "copy": "Hata ayrıntılarını kopyala",
+      "copied": "Hata ayrıntıları kopyalandı. İçinde projenden hiçbir şey yok.",
+      "notCopied": "Hata ayrıntıları kopyalanamadı. Tarayıcı izin vermedi."
+    },
     "spaces": {
       "toolbar": "Araç Çubuğu",
       "palettes": "Paletler",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Yan paneli gizle ya da göster"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blokları gizle ya da göster"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Adsız",
     "projectName": "Proje adı",
     "noProjects": "Henüz proje yok. Başlamak için yeni bir tane yap.",
-    "deleteQuestion": "Bu proje silinsin mi? Bu geri alınamaz.",
+    "deleteQuestion": "Bu proje silinsin mi? {days} gün boyunca onu Projelerim içindeki Son silinenler bölümünden geri alabilirsin.",
+    "recentlyDeleted": {
+      "title": "Son silinenler",
+      "help": "Silinen bir proje, içindeki her şeyle {days} gün burada bekler. Sonra tamamen silinir.",
+      "none": "Burada bekleyen bir şey yok.",
+      "restore": "Geri yükle",
+      "deleteForever": "Tamamen sil",
+      "deleteForeverQuestion": "Bu proje tamamen silinsin mi? Bu geri alınamaz.",
+      "moved": "{title} şimdi Son silinenler içinde.",
+      "restored": "{title} Projelerim içine geri döndü."
+    },
     "exportAll": "Hepsini dışa aktar",
     "importBackup": "Yedeği içe aktar…",
     "backupFileName": "robotblocks-yedek.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
     "select": "Blokları seç",
+    "hideBlocks": "Blokları gizle",
+    "showBlocks": "Blokları göster",
     "blockMenu": "Blok menüsü",
     "workspaceMenu": "Çalışma alanı menüsü",
     "help": "Yardım",

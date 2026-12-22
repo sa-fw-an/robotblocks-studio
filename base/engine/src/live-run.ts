@@ -28,6 +28,8 @@ export type LiveRun = {
   slowSeconds: number | undefined;
   lastSlowStep: number;
   visuals: VisualQueue;
+  // Woken when a visual is booked or run time moves on, so the App needs no screen frames in between.
+  frameListeners: Set<() => void>;
   // Goes up on every Stop and click, so a start still waiting for `prepare` knows it was cancelled.
   runNumber: number;
   // True while a start waits for `prepare`, so Stop can let plugins close what they opened.
@@ -35,8 +37,13 @@ export type LiveRun = {
 };
 
 // Pause and holds both stop run time; the offset catches up once neither is left.
-function isFrozen(live: LiveRun): boolean {
+export function isFrozen(live: LiveRun): boolean {
   return live.status === 'paused' || live.holds > 0;
+}
+
+/** Tells the App that there may be something to show on the next screen frame. */
+export function wakeFrames(live: LiveRun): void {
+  for (const listener of live.frameListeners) listener();
 }
 
 // Call before pausing or holding: remembers when run time stopped.
@@ -46,7 +53,9 @@ export function freezeRunTime(live: LiveRun): void {
 
 // Call after resuming or letting go: every thread moves on together by the frozen time.
 export function thawRunTime(live: LiveRun): void {
-  if (!isFrozen(live)) live.offset += live.runClock.now() - live.frozenAt;
+  if (isFrozen(live)) return;
+  live.offset += live.runClock.now() - live.frozenAt;
+  wakeFrames(live);
 }
 
 // None while held. In Slow mode none either: each slow step allows one.
@@ -57,6 +66,7 @@ export function freeBlocks(live: LiveRun): number {
 // Step stops run time at the stepped block, so its highlight and drawing show right away.
 export function freezeAtRunTime(live: LiveRun, runTime: number): void {
   live.frozenAt = runTime + live.offset;
+  wakeFrames(live);
 }
 
 // While frozen the offset only catches up later, so the frozen time must not count.

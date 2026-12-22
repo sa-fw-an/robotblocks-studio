@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { templateTextKey } from '../palette-list';
+import type { TemplateBlock } from '@rbs/plugin-api';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import type { BlockEditor } from './block-editor';
 import { findPluginsOff, myBlockToMoving } from './my-blocks';
@@ -7,32 +8,57 @@ import type { NumberedMyBlock } from './my-blocks';
 import { newBlocks } from './palette-blocks';
 import type { MakeMoving } from './palette-blocks';
 import { everyOpeningRow, PaletteTree } from './palette-tree';
-import { bestRank, byRank, rankFullName, rankLabel, SLOT_NAME } from './search-rank';
+import {
+  bestRank,
+  byRank,
+  rankFullName,
+  rankLabel,
+  rankSearchWords,
+  SLOT_NAME,
+} from './search-rank';
 import type { Ranked } from './search-rank';
-import { templateToMoving } from './template-blocks';
+import { stackToMoving, templateToMoving } from './template-blocks';
 
 /** What a search found: palettes with only their matching entries, and the matching My Blocks, best first. */
 export type SearchFound = { groups: PaletteGroup[]; myBlocks: NumberedMyBlock[] };
 
 // A template is found by its own words and by its top block.
 function topBlockName(editor: BlockEditor, entry: PaletteEntry): string {
-  if (entry.kind === 'block') return entry.fullName;
+  if (entry.kind !== 'template') return entry.fullName;
   return editor.registry.templates.get(entry.fullName)?.block.name ?? '';
+}
+
+// "do jump" is found by "jump", and by all of its words.
+function projectTemplateLabels(block: TemplateBlock, topLabel: string): string[] {
+  const values = Object.values(block.slots ?? {}).filter((value) => typeof value === 'string');
+  return [...values, [topLabel, ...values].join(' ')];
 }
 
 function entryLabels(editor: BlockEditor, entry: PaletteEntry): string[] {
   const topLabel = editor.findLook(topBlockName(editor, entry))?.text.label ?? '';
   if (entry.kind === 'block') return [topLabel];
+  if (entry.kind === 'projectTemplate') return projectTemplateLabels(entry.block, topLabel);
   return [editor.findText(templateTextKey(entry.fullName)), topLabel];
 }
 
-// Search matches the words in the current language and the full name, like `logic.repeat`,
-// then, last of all, the names of the top block's slots.
+// Not every block has search words, and findText gives a missing key back as it is.
+function findSearchWords(editor: BlockEditor, blockName: string): string {
+  const key = `${blockName}.searchWords`;
+  const found = editor.findText(key);
+  return found === key ? '' : found;
+}
+
+// Search matches the label and search words in the current language and the full name, like
+// `logic.repeat`, then, last of all, the names of the top block's slots.
 function rankEntry(editor: BlockEditor, entry: PaletteEntry, words: string): number | undefined {
-  const labelRanks = entryLabels(editor, entry).map((label) => rankLabel(label, words));
-  const rank = bestRank([...labelRanks, rankFullName(entry.fullName, words)]);
+  const topBlock = topBlockName(editor, entry);
+  const rank = bestRank([
+    ...entryLabels(editor, entry).map((label) => rankLabel(label, words)),
+    rankSearchWords(findSearchWords(editor, topBlock), words),
+    rankFullName(entry.fullName, words),
+  ]);
   if (rank !== undefined) return rank;
-  const slots = editor.findLook(topBlockName(editor, entry))?.text.slots ?? {};
+  const slots = editor.findLook(topBlock)?.text.slots ?? {};
   const isSlotMatch = Object.values(slots).some((slot) => slot.toLowerCase().includes(words));
   return isSlotMatch ? SLOT_NAME : undefined;
 }
@@ -68,17 +94,20 @@ function rankMyBlocks(myBlocks: readonly NumberedMyBlock[], words: string): Numb
 /** Searches the palettes and My Blocks, best match first. */
 export function searchPalettes(
   editor: BlockEditor,
+  palettes: readonly PaletteGroup[],
   query: string,
   myBlocks: readonly NumberedMyBlock[],
 ): SearchFound {
   const words = query.trim().toLowerCase();
-  const groups = byRank(editor.palettes.flatMap((group) => rankGroup(editor, group, words)));
+  const groups = byRank(palettes.flatMap((group) => rankGroup(editor, group, words)));
   return { groups, myBlocks: rankMyBlocks(myBlocks, words) };
 }
 
 function entryToMoving(editor: BlockEditor, entry: PaletteEntry) {
   if (entry.kind === 'block') return newBlocks(editor, entry.fullName);
-  return templateToMoving(editor.registry, editor.source.read(), entry.fullName);
+  const project = editor.source.read();
+  if (entry.kind === 'projectTemplate') return stackToMoving(editor.registry, project, entry.block);
+  return templateToMoving(editor.registry, project, entry.fullName);
 }
 
 // A My Block that needs a plugin that is off can't be used, just like its row.

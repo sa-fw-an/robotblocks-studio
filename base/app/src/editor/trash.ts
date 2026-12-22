@@ -7,8 +7,8 @@ import type { Fragments } from './fragments';
 import { keepTrash, readKeptTrash } from './trash-keeping';
 import type { ViewStates } from './trash-keeping';
 
-// The trash keeps the last 50 deletes per project; the oldest drop off.
-const TRASH_LIMIT = 50;
+// The trash keeps the last 100 deletes per project; the oldest drop off.
+const TRASH_LIMIT = 100;
 // A restored stack that would land exactly on another one is moved by this much, until the place is free.
 const RESTORE_NUDGE = 20;
 

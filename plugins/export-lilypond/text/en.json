@@ -33,6 +33,7 @@
     "slots": {
       "file": "file"
     },
-    "help": "Saves the music this run has played so far as a LilyPond file."
+    "help": "Saves the music this run has played so far as a LilyPond file.",
+    "searchWords": "export, sheet music, download"
   }
 }

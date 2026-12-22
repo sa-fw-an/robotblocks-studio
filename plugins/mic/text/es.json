@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "volumen",
-    "help": "Lo fuerte que el micrófono oye la sala ahora, de 0 a 100. El navegador pide el micrófono una vez al pulsar Reproducir."
+    "help": "Lo fuerte que el micrófono oye la sala ahora, de 0 a 100. El navegador pide el micrófono una vez al pulsar Reproducir.",
+    "searchWords": "micrófono, ruido, intensidad"
   },
   "pitch-heard": {
     "label": "altura oída",
-    "help": "La altura que el micrófono oye ahora, en hercios (Hz). 0 cuando no oye nada."
+    "help": "La altura que el micrófono oye ahora, en hercios (Hz). 0 cuando no oye nada.",
+    "searchWords": "micrófono, cantar, afinador"
   }
 }

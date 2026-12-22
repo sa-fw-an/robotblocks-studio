@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "בלוקים",
+    "blocksHidden": "הבלוקים מוסתרים",
+    "blocksShown": "הבלוקים מוצגים",
     "emptyWorkspace": "בלוקים, ריק",
     "stack": "רצף {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "משהו השתבש. אם זה קורה שוב ושוב, טען את הדף מחדש.",
+    "errorDetails": {
+      "copy": "העתק את פרטי השגיאה",
+      "copied": "פרטי השגיאה הועתקו. אין בהם דבר מהפרויקט שלך.",
+      "notCopied": "לא היה אפשר להעתיק את פרטי השגיאה. הדפדפן חסם זאת."
+    },
     "spaces": {
       "toolbar": "סרגל כלים",
       "palettes": "פלטות",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "הסתר או הצג את לוח הצד"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "הסתר או הצג את הבלוקים"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "ללא שם",
     "projectName": "שם הפרויקט",
     "noProjects": "עדיין אין פרויקטים. צור פרויקט חדש כדי להתחיל.",
-    "deleteQuestion": "למחוק את הפרויקט הזה? אי אפשר לבטל את זה.",
+    "deleteQuestion": "למחוק את הפרויקט הזה? במשך {days} ימים אפשר להחזיר אותו מ„נמחקו לאחרונה” שב„הפרויקטים שלי”.",
+    "recentlyDeleted": {
+      "title": "נמחקו לאחרונה",
+      "help": "פרויקט שנמחק מחכה כאן {days} ימים, עם כל מה שבו. אחר כך הוא נמחק לתמיד.",
+      "none": "שום דבר לא מחכה כאן.",
+      "restore": "שחזר",
+      "deleteForever": "מחק לתמיד",
+      "deleteForeverQuestion": "למחוק את הפרויקט הזה לתמיד? אי אפשר לבטל את זה.",
+      "moved": "{title} נמצא עכשיו ב„נמחקו לאחרונה”.",
+      "restored": "{title} חזר אל „הפרויקטים שלי”."
+    },
     "exportAll": "ייצא הכול",
     "importBackup": "ייבא גיבוי…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "הגדל",
     "zoomOut": "הקטן",
     "select": "בחר בלוקים",
+    "hideBlocks": "הסתר בלוקים",
+    "showBlocks": "הצג בלוקים",
     "blockMenu": "תפריט הבלוק",
     "workspaceMenu": "תפריט סביבת העבודה",
     "help": "עזרה",

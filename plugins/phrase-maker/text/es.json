@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "creador de frases",
-    "help": "Haz clic para abrir el Creador de frases. Los bloques de tono, tambor y ritmo de dentro dan sus filas y columnas."
+    "help": "Haz clic para abrir el Creador de frases. Los bloques de tono, tambor y ritmo de dentro dan sus filas y columnas.",
+    "searchWords": "melodía, matriz, cuadrícula"
   },
   "tool": {
     "grid": "Cuadrícula de la frase",

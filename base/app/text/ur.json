@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "بلاکس",
+    "blocksHidden": "بلاکس چھپے ہیں",
+    "blocksShown": "بلاکس نظر آ رہے ہیں",
     "emptyWorkspace": "بلاکس، خالی",
     "stack": "اسٹیک {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "کچھ گڑبڑ ہو گئی۔ اگر بار بار ہو تو صفحہ دوبارہ لوڈ کریں۔",
+    "errorDetails": {
+      "copy": "خرابی کی تفصیل کاپی کریں",
+      "copied": "خرابی کی تفصیل کاپی ہو گئی۔ اس میں آپ کے پروجیکٹ کا کچھ نہیں۔",
+      "notCopied": "خرابی کی تفصیل کاپی نہ ہو سکی۔ براؤزر نے روک دیا۔"
+    },
     "spaces": {
       "toolbar": "ٹول بار",
       "palettes": "پیلیٹ",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "سائیڈ پینل چھپائیں یا دکھائیں"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "بلاکس چھپائیں یا دکھائیں"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "بے نام",
     "projectName": "پروجیکٹ کا نام",
     "noProjects": "ابھی کوئی پروجیکٹ نہیں۔ شروع کرنے کے لیے نیا بنائیں۔",
-    "deleteQuestion": "یہ پروجیکٹ حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+    "deleteQuestion": "یہ پروجیکٹ حذف کریں؟ {days} دن تک آپ اسے میرے پروجیکٹس میں حال ہی میں حذف شدہ سے واپس لا سکتے ہیں۔",
+    "recentlyDeleted": {
+      "title": "حال ہی میں حذف شدہ",
+      "help": "حذف کیا ہوا پروجیکٹ اپنی ہر چیز کے ساتھ {days} دن یہاں رہتا ہے۔ پھر ہمیشہ کے لیے ختم ہو جاتا ہے۔",
+      "none": "یہاں کچھ نہیں ہے۔",
+      "restore": "بحال کریں",
+      "deleteForever": "ہمیشہ کے لیے حذف کریں",
+      "deleteForeverQuestion": "یہ پروجیکٹ ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+      "moved": "{title} اب حال ہی میں حذف شدہ میں ہے۔",
+      "restored": "{title} میرے پروجیکٹس میں واپس آ گیا۔"
+    },
     "exportAll": "سب برآمد کریں",
     "importBackup": "بیک اپ درآمد کریں…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "زوم ان",
     "zoomOut": "زوم آؤٹ",
     "select": "بلاکس چنیں",
+    "hideBlocks": "بلاکس چھپائیں",
+    "showBlocks": "بلاکس دکھائیں",
     "blockMenu": "بلاک مینو",
     "workspaceMenu": "کام کی جگہ کا مینو",
     "help": "مدد",

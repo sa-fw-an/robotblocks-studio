@@ -1,52 +1,95 @@
 // @vitest-environment happy-dom
-import { act, cleanup } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
-import { showDueVisuals } from '../src/index';
-import { showWindow } from './window-setup';
+import { cleanup, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { showDueVisuals, useVisualFrames } from '../src/index';
 
-afterEach(cleanup);
+// The screen frames asked for and not shown yet.
+let waitingFrames: (() => void)[] = [];
 
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) =>
-    requestAnimationFrame(() => {
-      resolve();
-    }),
-  );
+beforeEach(() => {
+  waitingFrames = [];
+  vi.stubGlobal('requestAnimationFrame', (showFrame: () => void) => waitingFrames.push(showFrame));
+  vi.stubGlobal('cancelAnimationFrame', () => {
+    waitingFrames = [];
+  });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function showNextFrame(): void {
+  for (const showFrame of waitingFrames.splice(0)) showFrame();
 }
 
-test('the window asks the engine to show due drawings on every screen frame', async () => {
-  const shown = await showWindow();
-  const before = shown.drawings.shown;
+// An engine with `coming` drawings booked, one of them due on each frame.
+function makeFakeEngine() {
+  const listeners = new Set<() => void>();
+  const drawings = { coming: 0, shown: 0 };
+  return {
+    drawings,
+    book(count: number) {
+      drawings.coming += count;
+      for (const listener of listeners) listener();
+    },
+    showDueDrawings() {
+      if (drawings.coming === 0) return;
+      drawings.coming -= 1;
+      drawings.shown += 1;
+    },
+    hasVisualsComing: () => drawings.coming > 0,
+    onVisualsComing(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}
 
-  await act(nextFrame);
-  await act(nextFrame);
+const NO_GLOWS = { showDueHighlights: () => undefined };
 
-  expect(shown.drawings.shown).toBeGreaterThanOrEqual(before + 2);
+test('with nothing to show, the window asks for no more screen frames', () => {
+  renderHook(() => {
+    useVisualFrames(makeFakeEngine(), NO_GLOWS);
+  });
+  showNextFrame();
+
+  expect(waitingFrames).toHaveLength(0);
 });
 
-test('due drawings keep showing after the run finishes', async () => {
-  const shown = await showWindow();
-  shown.finish();
-  const afterFinish = shown.drawings.shown;
+test('a booked drawing wakes the frames at once, and they go on until every drawing has shown', () => {
+  const engine = makeFakeEngine();
+  renderHook(() => {
+    useVisualFrames(engine, NO_GLOWS);
+  });
+  showNextFrame();
 
-  await act(nextFrame);
-  await act(nextFrame);
+  engine.book(1);
+  engine.book(1);
+  expect(waitingFrames).toHaveLength(1);
+  showNextFrame();
+  showNextFrame();
 
-  expect(shown.drawings.shown).toBeGreaterThanOrEqual(afterFinish + 2);
+  expect(engine.drawings.shown).toBe(2);
+  expect(waitingFrames).toHaveLength(0);
 });
 
-test('the screen frames stop when the window closes', async () => {
-  const shown = await showWindow();
-  cleanup();
-  const afterClose = shown.drawings.shown;
+test('the screen frames stop when the window closes', () => {
+  const engine = makeFakeEngine();
+  const { unmount } = renderHook(() => {
+    useVisualFrames(engine, NO_GLOWS);
+  });
+  engine.book(5);
 
-  await nextFrame();
-  await nextFrame();
+  unmount();
+  engine.book(1);
 
-  expect(shown.drawings.shown).toBe(afterClose);
+  expect(waitingFrames).toHaveLength(0);
 });
 
-test('the hidden-tab timer shows due drawings and due glows at once', () => {
+test('showing due visuals at once shows the drawings and the glows', () => {
   const shownParts: string[] = [];
 
   showDueVisuals(

@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ব্লক",
+    "blocksHidden": "ব্লক লুকানো আছে",
+    "blocksShown": "ব্লক দেখা যাচ্ছে",
     "emptyWorkspace": "ব্লক, খালি",
     "stack": "স্ট্যাক {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "কিছু একটা গোলমাল হয়েছে। বারবার হলে পেজটা আবার লোড করো।",
+    "errorDetails": {
+      "copy": "ভুলের বিবরণ কপি করো",
+      "copied": "ভুলের বিবরণ কপি হয়েছে। এতে তোমার প্রজেক্টের কিছু নেই।",
+      "notCopied": "ভুলের বিবরণ কপি করা যায়নি। ব্রাউজার আটকে দিয়েছে।"
+    },
     "spaces": {
       "toolbar": "টুলবার",
       "palettes": "প্যালেট",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "পাশের প্যানেল লুকাও বা দেখাও"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ব্লক লুকাও বা দেখাও"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "নামহীন",
     "projectName": "প্রকল্পের নাম",
     "noProjects": "এখনও কোনো প্রকল্প নেই। শুরু করতে একটা নতুন বানাও।",
-    "deleteQuestion": "এই প্রকল্পটা মুছবে? এটা আর ফেরানো যাবে না।",
+    "deleteQuestion": "এই প্রকল্পটা মুছবে? {days} দিন পর্যন্ত আমার প্রকল্প-এর সদ্য মোছা থেকে ফেরত আনা যাবে।",
+    "recentlyDeleted": {
+      "title": "সদ্য মোছা",
+      "help": "মোছা প্রকল্প সবকিছু নিয়ে {days} দিন এখানে থাকে। তারপর চিরতরে মুছে যায়।",
+      "none": "এখানে কিছু নেই।",
+      "restore": "ফেরত আনো",
+      "deleteForever": "চিরতরে মুছে দাও",
+      "deleteForeverQuestion": "এই প্রকল্পটা চিরতরে মুছবে? এটা আর ফেরানো যাবে না।",
+      "moved": "{title} এখন সদ্য মোছা-তে আছে।",
+      "restored": "{title} আবার আমার প্রকল্প-এ ফিরেছে।"
+    },
     "exportAll": "সব এক্সপোর্ট করো",
     "importBackup": "ব্যাকআপ আনো…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "জুম ইন করুন",
     "zoomOut": "জুম আউট করুন",
     "select": "ব্লক বাছো",
+    "hideBlocks": "ব্লক লুকাও",
+    "showBlocks": "ব্লক দেখাও",
     "blockMenu": "ব্লকের মেনু",
     "workspaceMenu": "কর্মক্ষেত্রের মেনু",
     "help": "সাহায্য",

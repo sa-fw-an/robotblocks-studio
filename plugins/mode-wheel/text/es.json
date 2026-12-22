@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "rueda de modos",
-    "help": "Haz clic para abrir la rueda de modos. Pon dentro un bloque poner tonalidad para empezar desde su modo."
+    "help": "Haz clic para abrir la rueda de modos. Pon dentro un bloque poner tonalidad para empezar desde su modo.",
+    "searchWords": "escala, tonalidad, círculo"
   },
   "wheel": "Pasos del modo",
   "play": "Tocar",

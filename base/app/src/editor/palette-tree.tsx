@@ -5,7 +5,7 @@ import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { NumberedMyBlock } from './my-blocks';
 import { PaletteBlock } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
-import { PaletteTemplate } from './palette-templates';
+import { PaletteTemplate, ProjectTemplateRow } from './palette-templates';
 import { pressTreeKey, useRovingRow } from './tree-keys';
 import type { ToggleRow } from './tree-keys';
 
@@ -26,7 +26,8 @@ export function isPaletteKey(key: string): boolean {
 
 // Like `block:flow/logic.switch` or `template:flow/logic.switch`.
 function entryKey(palette: PaletteLook, entry: PaletteEntry): string {
-  return `${entry.kind}:${palette.fullName}/${entry.fullName}`;
+  const name = entry.kind === 'projectTemplate' ? JSON.stringify(entry.block) : entry.fullName;
+  return `${entry.kind}:${palette.fullName}/${name}`;
 }
 
 type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
@@ -34,6 +35,8 @@ type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
 // A block row or a template row: both add with a tap, a drag or Enter.
 function EntryRow({ entry, ...props }: EntryRowProps) {
   if (entry.kind === 'template') return <PaletteTemplate {...props} fullName={entry.fullName} />;
+  if (entry.kind === 'projectTemplate')
+    return <ProjectTemplateRow {...props} block={entry.block} />;
   return <PaletteBlock {...props} fullName={entry.fullName} />;
 }
 

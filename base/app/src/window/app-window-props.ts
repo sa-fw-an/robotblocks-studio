@@ -7,7 +7,6 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import type { ToolStore } from '../tools/tool-store';
-import type { DrawingEngine } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
 import type { InstallOffer } from './install-offer';
 import type { OpenReport } from './open-report';
@@ -31,7 +30,7 @@ export type AppWindowProps = {
   // The base's own messages, like `app.keyPressed`, go out here.
   messages: Pick<Kernel['messages'], 'send'>;
   // The run controls drive it, and the window shows its booked drawings on every screen frame.
-  engine: RunEngine & DrawingEngine;
+  engine: RunEngine;
   run: RunSource;
   project: ProjectSource;
   userSettings: UserSettings;
@@ -69,6 +68,8 @@ export type AppWindowProps = {
   showBlock: (block: BlockId) => void;
   // Adds a block that starts on Play as a new stack and shows it. Undefined when no plugin that is on has one.
   addStartBlock: (() => void) | undefined;
+  // Hides every block or shows them again, for Alt H.
+  hideOrShowBlocks: () => void;
   palettes: ReactNode;
   workspace: ReactNode;
   // Every block the palettes show, with its help, for Help ▸ Block help.

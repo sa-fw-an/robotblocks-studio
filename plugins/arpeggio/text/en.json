@@ -9,7 +9,8 @@
     "slots": {
       "columns": "steps"
     },
-    "help": "Click to open the Arpeggio tool, a grid with this many steps. Each note inside is played once per step, moved up by the step's semitones."
+    "help": "Click to open the Arpeggio tool, a grid with this many steps. Each note inside is played once per step, moved up by the step's semitones.",
+    "searchWords": "broken chord, pattern"
   },
   "play": "Play",
   "stop": "Stop",

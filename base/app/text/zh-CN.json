@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "积木",
+    "blocksHidden": "积木已隐藏",
+    "blocksShown": "积木已显示",
     "emptyWorkspace": "积木，空的",
     "stack": "第 {number} 组",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
+    "errorDetails": {
+      "copy": "复制错误详情",
+      "copied": "错误详情已复制。里面没有你作品的任何内容。",
+      "notCopied": "无法复制错误详情。浏览器阻止了复制。"
+    },
     "spaces": {
       "toolbar": "工具栏",
       "palettes": "积木面板",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "隐藏或显示侧边面板"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隐藏或显示积木"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "未命名",
     "projectName": "项目名称",
     "noProjects": "还没有项目。新建一个开始吧。",
-    "deleteQuestion": "删除这个项目吗？删除后不能恢复。",
+    "deleteQuestion": "删除这个项目吗？{days} 天内可以在“我的项目”的“最近删除”中找回。",
+    "recentlyDeleted": {
+      "title": "最近删除",
+      "help": "删除的项目会连同里面的一切在这里保留 {days} 天，之后就永久消失。",
+      "none": "这里没有项目。",
+      "restore": "恢复",
+      "deleteForever": "永久删除",
+      "deleteForeverQuestion": "要永久删除这个项目吗？删除后不能恢复。",
+      "moved": "{title} 已移到“最近删除”。",
+      "restored": "{title} 已回到“我的项目”。"
+    },
     "exportAll": "全部导出",
     "importBackup": "导入备份…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "select": "选择积木",
+    "hideBlocks": "隐藏积木",
+    "showBlocks": "显示积木",
     "blockMenu": "积木菜单",
     "workspaceMenu": "工作空间菜单",
     "help": "帮助",

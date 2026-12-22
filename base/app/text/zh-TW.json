@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "積木",
+    "blocksHidden": "積木已隱藏",
+    "blocksShown": "積木已顯示",
     "emptyWorkspace": "積木，空的",
     "stack": "積木串 {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",
+    "errorDetails": {
+      "copy": "複製錯誤詳情",
+      "copied": "錯誤詳情已複製。裡面沒有你作品的任何內容。",
+      "notCopied": "無法複製錯誤詳情。瀏覽器阻止了複製。"
+    },
     "spaces": {
       "toolbar": "工具列",
       "palettes": "調色盤",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "隱藏或顯示側邊面板"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隱藏或顯示積木"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "未命名",
     "projectName": "專案名稱",
     "noProjects": "還沒有專案。做一個新的來開始吧。",
-    "deleteQuestion": "要刪除這個專案嗎？刪除後無法復原。",
+    "deleteQuestion": "要刪除這個專案嗎？{days} 天內可以在「我的專案」的「最近刪除」中找回。",
+    "recentlyDeleted": {
+      "title": "最近刪除",
+      "help": "刪除的專案會連同裡面的一切在這裡保留 {days} 天，之後就永久消失。",
+      "none": "這裡沒有專案。",
+      "restore": "還原",
+      "deleteForever": "永久刪除",
+      "deleteForeverQuestion": "要永久刪除這個專案嗎？刪除後無法復原。",
+      "moved": "{title} 已移到「最近刪除」。",
+      "restored": "{title} 已回到「我的專案」。"
+    },
     "exportAll": "全部匯出",
     "importBackup": "匯入備份…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "放大",
     "zoomOut": "縮小",
     "select": "選取積木",
+    "hideBlocks": "隱藏積木",
+    "showBlocks": "顯示積木",
     "blockMenu": "積木選單",
     "workspaceMenu": "工作區選單",
     "help": "說明",

@@ -6,7 +6,9 @@ import type { PieceParts } from './PieceView';
 import { StageHeader } from './StageHeader';
 import { cornerPlace, WORKSPACE_BUTTONS_ROOM } from './stage-card-place';
 import type { StageCardMemory } from './stage-card-place';
+import { useBrowserFullScreen } from './browser-full-screen';
 import { useLayoutSize } from './layout-size';
+import type { LayoutSize } from './layout-size';
 import { useMediaQuery } from './use-media-query';
 import { useStageModes } from './use-stage-modes';
 import { useStageMemory } from './use-stage-memory';
@@ -59,6 +61,7 @@ type ShownCardProps = StageCardProps & {
   chosen: PlacedPiece;
   memory: StageCardMemory;
   remember: (next: StageCardMemory) => void;
+  size: LayoutSize;
   // Docked on a portrait tablet, or filling the Stage tab on a phone: it can't move.
   isFixed: boolean;
   // On a phone the stage has its own tab, so there is no tray to minimize it to.
@@ -71,6 +74,12 @@ function ShownCard(props: ShownCardProps): ReactNode {
   const ratio = chosen.piece.aspectRatio ?? DEFAULT_STAGE_RATIO;
   const moves = useStageMoves({ card, memory, remember, ratio });
   const modes = useStageModes(card, memory, remember);
+  useBrowserFullScreen({
+    ...props,
+    leave: () => {
+      modes.changeMode('card');
+    },
+  });
   const isMovable = memory.mode === 'card' && !props.isFixed;
   const isMinimized = memory.mode === 'minimized';
   return (
@@ -115,6 +124,7 @@ export function StageCard(props: StageCardProps): ReactNode {
       chosen={chosen}
       memory={memory}
       remember={remember}
+      size={size}
       isFixed={isDocked || size === 'phone'}
       canMinimize={size !== 'phone'}
     />

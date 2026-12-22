@@ -1,11 +1,13 @@
 // How well some words match a search: a smaller rank shows first.
 const EXACT = 0;
-const STARTS = 1;
-const WORD_STARTS = 2;
-const CONTAINS = 3;
+const EXACT_SEARCH_WORD = 1;
+const STARTS = 2;
+const WORD_STARTS = 3;
+const CONTAINS = 4;
+const SEARCH_WORD_STARTS = 5;
 
-/** The rank of a match found only in a block's slot names: after every label match. */
-export const SLOT_NAME = 4;
+/** The rank of a match found only in a block's slot names: after every other match. */
+export const SLOT_NAME = 6;
 
 /** Something a search found, with how well it matched. */
 export type Ranked<Item> = { item: Item; rank: number };
@@ -26,6 +28,14 @@ export function rankLabel(label: string, words: string): number | undefined {
 export function rankFullName(fullName: string, words: string): number | undefined {
   if (fullName === words) return EXACT;
   return fullName.includes(words) ? CONTAINS : undefined;
+}
+
+/** How well a block's search words, like "loop, again" for repeat, match: a whole one comes right
+ * after an exact label, so "multiply" finds × first. The start of one comes after every label match. */
+export function rankSearchWords(searchWords: string, words: string): number | undefined {
+  const list = searchWords.toLowerCase().split(', ');
+  if (list.includes(words)) return EXACT_SEARCH_WORD;
+  return list.some((word) => word.startsWith(words)) ? SEARCH_WORD_STARTS : undefined;
 }
 
 /** The best of some ranks, or undefined when none matched. */

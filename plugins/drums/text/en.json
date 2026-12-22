@@ -65,21 +65,24 @@
     "slots": {
       "drum": "drum"
     },
-    "help": "Plays a drum. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+    "help": "Plays a drum. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note.",
+    "searchWords": "play, sound, beat, percussion"
   },
   "set-drum": {
     "label": "set drum",
     "slots": {
       "drum": "drum"
     },
-    "help": "Every pitch inside plays this drum instead, with the same rhythm."
+    "help": "Every pitch inside plays this drum instead, with the same rhythm.",
+    "searchWords": "percussion, beat, instrument"
   },
   "play-effect": {
     "label": "sound effect",
     "slots": {
       "effect": "effect"
     },
-    "help": "Plays a sound effect. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+    "help": "Plays a sound effect. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note.",
+    "searchWords": "play, noise, animal, cat"
   },
   "play-noise": {
     "label": "noise",
@@ -91,7 +94,8 @@
       "white-noise": "white noise",
       "pink-noise": "pink noise",
       "brown-noise": "brown noise"
-    }
+    },
+    "searchWords": "play, sound, static, hiss"
   },
   "set-drum-volume": {
     "label": "set drum volume",
@@ -99,7 +103,8 @@
       "drum": "drum",
       "volume": "volume"
     },
-    "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume."
+    "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume.",
+    "searchWords": "loud, quiet, percussion"
   },
   "fixed-drum": {
     "label": "drum",

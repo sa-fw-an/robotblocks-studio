@@ -32,15 +32,18 @@
   },
   "debugger": {
     "label": "AI debugger",
-    "help": "Click to open Ask as the Helper: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project."
+    "help": "Click to open Ask as the Helper: chat about your program, get a hint when it goes wrong, or ask it to make or change a whole project.",
+    "searchWords": "help, fix, mistake"
   },
   "tune-maker": {
     "label": "AI tune maker",
-    "help": "Click to open Ask as the Tune maker: chat about the tune you want, change it with a few words, and add it as blocks."
+    "help": "Click to open Ask as the Tune maker: chat about the tune you want, change it with a few words, and add it as blocks.",
+    "searchWords": "melody, song, compose"
   },
   "reflection": {
     "label": "AI reflection",
-    "help": "Click to open Ask for a Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned."
+    "help": "Click to open Ask for a Reflection: after you make a project, chat with a mentor about it, then get a summary of what you learned.",
+    "searchWords": "mentor, chat, think"
   },
   "debug": {
     "question": "Ask a question, or say what to make or change",

@@ -9,6 +9,7 @@ import { useCloseOnPressOutside } from '../press-outside';
 import { Icon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
+import { hideOrShowBlocks } from './hide-blocks';
 import { showAllBlocks, zoomStep } from './pan-zoom';
 
 /** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
@@ -76,12 +77,43 @@ function SelectButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The square buttons in the workspace corner: select, trash, show all blocks, zoom out and zoom in. */
-export function WorkspaceButtons(props: { editor: BlockEditor }) {
-  const { editor } = props;
-  const { findText } = editor;
+// One button for both ways, so a press keeps its focus. While the blocks are hidden it shows its words, as the way back.
+function HideBlocksButton({ editor }: { editor: BlockEditor }) {
+  const isHiding = useStore(editor.workspace, (state) => state.isHidingBlocks);
+  const words = editor.findText(isHiding ? 'editor.showBlocks' : 'editor.hideBlocks');
+  return (
+    <button
+      type="button"
+      className={isHiding ? 'rbs-square-button rbs-show-blocks' : 'rbs-square-button'}
+      aria-label={words}
+      data-tip={isHiding ? undefined : words}
+      onClick={() => {
+        hideOrShowBlocks(editor);
+      }}
+    >
+      <Icon name={isHiding ? 'eye' : 'eyeOff'} />
+      {isHiding && words}
+    </button>
+  );
+}
+
+/** The buttons in the workspace corner: hide blocks, select, trash, show all blocks, zoom out and zoom in.
+ * While the blocks are hidden only Show blocks is left. */
+export function WorkspaceButtons({ editor }: { editor: BlockEditor }) {
+  const isHiding = useStore(editor.workspace, (state) => state.isHidingBlocks);
   return (
     <div className="rbs-workspace-buttons" data-covers-blocks>
+      <HideBlocksButton editor={editor} />
+      {!isHiding && <BlockButtons editor={editor} />}
+    </div>
+  );
+}
+
+// The buttons that work on the blocks and the view of them.
+function BlockButtons({ editor }: { editor: BlockEditor }) {
+  const { findText } = editor;
+  return (
+    <>
       <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
@@ -105,7 +137,7 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
           zoomStep(editor, true);
         }}
       />
-    </div>
+    </>
   );
 }
 

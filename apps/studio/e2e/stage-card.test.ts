@@ -126,3 +126,25 @@ test("a narrow stage card keeps every header button inside the card's edge", asy
 
   expect(spill).toBeLessThanOrEqual(0);
 });
+
+function isBrowserFull(page: Page): Promise<boolean> {
+  return page.evaluate(() => document.fullscreenElement !== null);
+}
+
+test('a maximized stage takes the browser to full screen, and leaving either one leaves both', async ({
+  page,
+}) => {
+  await openApp(page);
+  const card = page.locator('#rbs-stage');
+
+  await page.getByRole('button', { name: 'Maximize the stage' }).click();
+  await expect.poll(() => isBrowserFull(page)).toBe(true);
+  await page.evaluate(() => document.exitFullscreen());
+  await expect(card).toHaveAttribute('data-mode', 'card');
+
+  await page.keyboard.press('Shift+Space');
+  await expect.poll(() => isBrowserFull(page)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(card).toHaveAttribute('data-mode', 'card');
+  await expect.poll(() => isBrowserFull(page)).toBe(false);
+});

@@ -18,34 +18,41 @@
   "image": {
     "label": "imagen",
     "slots": { "file": "archivo" },
-    "help": "Una imagen añadida al proyecto, para los bloques mostrar y avatar. Sin archivo elegido, no es ninguna imagen."
+    "help": "Una imagen añadida al proyecto, para los bloques mostrar y avatar. Sin archivo elegido, no es ninguna imagen.",
+    "searchWords": "foto, dibujo, cámara"
   },
   "show": {
     "label": "mostrar",
     "slots": { "size": "tamaño", "what": "qué" },
-    "help": "Muestra una imagen o un texto en la tortuga. Una imagen mide tamaño pasos de ancho; un texto, tamaño pasos de alto."
+    "help": "Muestra una imagen o un texto en la tortuga. Una imagen mide tamaño pasos de ancho; un texto, tamaño pasos de alto.",
+    "searchWords": "imagen, foto, texto"
   },
   "costume": {
     "label": "avatar",
     "slots": { "size": "tamaño", "picture": "imagen" },
-    "help": "Viste a la tortuga con una imagen de tamaño pasos de ancho. Sin imagen, la tortuga conserva su aspecto."
+    "help": "Viste a la tortuga con una imagen de tamaño pasos de ancho. Sin imagen, la tortuga conserva su aspecto.",
+    "searchWords": "disfraz, imagen, personaje, tortuga"
   },
   "clear-media": {
     "label": "borrar medios",
-    "help": "Quita las imágenes que mostró esta tortuga. El texto mostrado se queda hasta limpiar."
+    "help": "Quita las imágenes que mostró esta tortuga. El texto mostrado se queda hasta limpiar.",
+    "searchWords": "limpiar, quitar"
   },
   "speak": {
     "label": "decir",
     "slots": { "text": "texto" },
-    "help": "Lee el texto en voz alta con la voz del propio navegador."
+    "help": "Lee el texto en voz alta con la voz del propio navegador.",
+    "searchWords": "hablar, voz, leer en voz alta"
   },
   "play-sound-file": {
     "label": "reproducir archivo de sonido",
     "slots": { "file": "archivo" },
-    "help": "Reproduce un sonido añadido al proyecto, al compás de la música."
+    "help": "Reproduce un sonido añadido al proyecto, al compás de la música.",
+    "searchWords": "audio, canción, mp3, grabación"
   },
   "stop-sound-file": {
     "label": "detener archivos de sonido",
-    "help": "Detiene todos los archivos de sonido que suenan ahora, sin importar qué tortuga los inició."
+    "help": "Detiene todos los archivos de sonido que suenan ahora, sin importar qué tortuga los inició.",
+    "searchWords": "audio, silencio, parar"
   }
 }

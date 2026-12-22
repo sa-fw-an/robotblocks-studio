@@ -1,3 +1,4 @@
+import { LAYOUT_SIZES } from './layout-size';
 import type { LayoutSize } from './layout-size';
 import { readStageCardMemory, stageCardSetting, storedStageCard } from './stage-card-place';
 import type { UserSettings } from './user-settings';
@@ -23,4 +24,9 @@ export function leaveFullStage(
   if (memory.mode !== 'full') return false;
   void userSettings.change(setting, storedStageCard({ ...memory, mode: 'card' }));
   return true;
+}
+
+/** The stage goes back to its window in every layout size, as leaving full screen may change the size. */
+export function shrinkStageEverywhere(userSettings: Pick<UserSettings, 'read' | 'change'>): void {
+  for (const size of LAYOUT_SIZES) leaveFullStage(userSettings, size);
 }

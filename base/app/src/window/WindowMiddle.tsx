@@ -111,21 +111,27 @@ type WindowMiddleProps = {
   toolParts: ToolParts;
   // A tap in the palettes added blocks: a phone closes its drawer, so they show.
   tellBlocksAdded: () => void;
+  openPhonePalettes: () => void;
   // Opens Settings › Blocks and tools at one group, from a tools list with no tool on or a phone's Add menu.
   openPluginGroup: (group: PluginGroup) => void;
 };
 
 type SidePanelState = ReturnType<typeof useSidePanel>;
+type PhoneDrawer = Pick<WindowMiddleProps, 'tellBlocksAdded' | 'openPhonePalettes'>;
 
 // The palettes the palette bar shows, the one at its top, the rail's request to show one, and the link that
-// carries them to the palette bar.
-function useRailPalettes(panel: SidePanelState, tellBlocksAdded: () => void) {
+// carries them to the palette bar and the workspace.
+function useRailPalettes(panel: SidePanelState, drawer: PhoneDrawer) {
   const [groups, setGroups] = useState<PaletteGroup[]>([]);
   const [currentPalette, setCurrentPalette] = useState<string | undefined>(undefined);
   const [jump, setJump] = useState<PaletteJump | undefined>(undefined);
   const isShowingBlocks = panel.isOpen && panel.view === 'blocks';
   // Before the blocks first scroll, the first palette is the one at the top.
   const firstPalette = groups[0]?.palettes[0]?.fullName;
+  function openPalettes(): void {
+    if (panel.isPhone) drawer.openPhonePalettes();
+    else panel.show('blocks');
+  }
   function choosePalette(palette: string): void {
     panel.show('blocks');
     setCurrentPalette(palette);
@@ -136,7 +142,7 @@ function useRailPalettes(panel: SidePanelState, tellBlocksAdded: () => void) {
     topPalette: isShowingBlocks ? (currentPalette ?? firstPalette) : undefined,
     setCurrentPalette,
     choosePalette,
-    link: { jump, showPalettes: setGroups, tellBlocksAdded },
+    link: { jump, showPalettes: setGroups, tellBlocksAdded: drawer.tellBlocksAdded, openPalettes },
   };
 }
 
@@ -189,7 +195,7 @@ export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   const { parts, userSettings } = props;
   const { findText } = parts;
   const panel = useSidePanel(userSettings);
-  const rail = useRailPalettes(panel, props.tellBlocksAdded);
+  const rail = useRailPalettes(panel, props);
   useShownPalettes(props.toolParts.store, rail.choosePalette);
   const openTool = (tool: string) => {
     props.toolParts.store.open(tool);
@@ -208,8 +214,8 @@ export function WindowMiddle(props: WindowMiddleProps): ReactNode {
           }}
           tellTopPalette={rail.setCurrentPalette}
         />
+        <WorkspaceSpace {...props} />
       </BlocksLinkContext>
-      <WorkspaceSpace {...props} />
       <SidePanels {...props} openTool={openTool} />
       <DockedTools parts={props.toolParts} />
     </div>

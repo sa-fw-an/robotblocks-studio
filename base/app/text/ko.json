@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "블록",
+    "blocksHidden": "블록을 숨겼어요",
+    "blocksShown": "블록이 보여요",
     "emptyWorkspace": "블록, 비어 있음",
     "stack": "묶음 {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "문제가 생겼어요. 계속 그러면 페이지를 새로 고치세요.",
+    "errorDetails": {
+      "copy": "오류 정보 복사",
+      "copied": "오류 정보를 복사했어요. 프로젝트 내용은 들어 있지 않아요.",
+      "notCopied": "오류 정보를 복사하지 못했어요. 브라우저가 막았어요."
+    },
     "spaces": {
       "toolbar": "툴바",
       "palettes": "팔레트",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "옆 패널 숨기기 또는 보이기"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "블록 숨기기 또는 보이기"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "이름 없음",
     "projectName": "프로젝트 이름",
     "noProjects": "아직 프로젝트가 없어요. 새로 하나 만들어 시작해 보세요.",
-    "deleteQuestion": "이 프로젝트를 지울까요? 되돌릴 수 없어요.",
+    "deleteQuestion": "이 프로젝트를 지울까요? {days}일 동안은 내 프로젝트의 최근에 지운 것에서 되살릴 수 있어요.",
+    "recentlyDeleted": {
+      "title": "최근에 지운 것",
+      "help": "지운 프로젝트는 안에 있는 것까지 모두 {days}일 동안 여기에 있어요. 그다음에는 완전히 지워져요.",
+      "none": "여기에는 아무것도 없어요.",
+      "restore": "되살리기",
+      "deleteForever": "완전히 지우기",
+      "deleteForeverQuestion": "이 프로젝트를 완전히 지울까요? 되돌릴 수 없어요.",
+      "moved": "{title}: 이제 최근에 지운 것에 있어요.",
+      "restored": "{title}: 내 프로젝트로 돌아왔어요."
+    },
     "exportAll": "모두 내보내기",
     "importBackup": "백업 가져오기…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "확대",
     "zoomOut": "축소",
     "select": "블록 고르기",
+    "hideBlocks": "블록 숨기기",
+    "showBlocks": "블록 보이기",
     "blockMenu": "블록 메뉴",
     "workspaceMenu": "작업공간 메뉴",
     "help": "도움말",

@@ -22,7 +22,8 @@ export function hasSomethingOpen(editor: BlockEditor): boolean {
   return isOpen || editor.view.getState().openPicker !== undefined;
 }
 
-function closeEverything(editor: BlockEditor): void {
+/** Lets go of a drag, and closes the open menu, bubble and picker. */
+export function closeEverything(editor: BlockEditor): void {
   cancelDrag(editor);
   editor.workspace.setState({ menu: undefined, helpBlock: undefined, warningBlock: undefined });
   editor.view.setState({ openPicker: undefined });

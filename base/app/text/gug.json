@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloque-kuéra",
+    "blocksHidden": "Bloque kañymby",
+    "blocksShown": "Bloque ojehecha",
     "emptyWorkspace": "Bloque-kuéra, nandi",
     "stack": "Rysýi {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Oĩ mba’e ndoikóiva. Ojehu jeýramo, emyanyhẽ jey kuatiarogue.",
+    "errorDetails": {
+      "copy": "Ekopia jejavy rehegua",
+      "copied": "Oñekopiáma jejavy rehegua. Ndoguerekói mba'eve ne proyecto-gua.",
+      "notCopied": "Ndikatúi oñekopia jejavy rehegua. Kundahára ojoko."
+    },
     "spaces": {
       "toolbar": "Tembipuru’i ryru",
       "palettes": "Paleta-kuéra",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Emokañy térã ehechauka panel ykegua"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Emokañy térã ehechauka bloque"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Héra’ỹva",
     "projectName": "Proyecto réra",
     "noProjects": "Ndaipóri gueteri proyecto. Ejapo peteĩ pyahu eñepyrũ hag̃ua.",
-    "deleteQuestion": "Rembogue ko proyecto? Ndaikatumo’ãi oñembojevy.",
+    "deleteQuestion": "Rembogue ko proyecto? {days} ára aja ikatu reguerujey Oñembogue ramóva-gui, Che Proyecto-kuérape.",
+    "recentlyDeleted": {
+      "title": "Oñembogue ramóva",
+      "help": "Peteĩ proyecto oñembogueva oha'arõ ko'ápe {days} ára, opa mba'e orekóva reheve. Upéi oñembogue opa ára g̃uarã.",
+      "none": "Ndaipóri mba'eve ko'ápe.",
+      "restore": "Egueru jey",
+      "deleteForever": "Embogue opa ára g̃uarã",
+      "deleteForeverQuestion": "Rembogue ko proyecto opa ára g̃uarã? Ndaikatumo’ãi oñembojevy.",
+      "moved": "{title} oĩ ko'ág̃a Oñembogue ramóvape.",
+      "restored": "{title} oujey Che Proyecto-kuérape."
+    },
     "exportAll": "Eguenohẽmba",
     "importBackup": "Egueru ñongatu jey…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Emotuichave",
     "zoomOut": "Emomichĩve",
     "select": "Eiporavo bloque",
+    "hideBlocks": "Emokañy bloque",
+    "showBlocks": "Ehechauka bloque",
     "blockMenu": "Bloque menú",
     "workspaceMenu": "Mba’apoha renda menú",
     "help": "Ñepytyvõ",

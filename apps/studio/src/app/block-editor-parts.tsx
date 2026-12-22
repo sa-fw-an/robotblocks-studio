@@ -8,6 +8,7 @@ import {
   findAddStartBlock,
   findMergeSpot,
   findToolOfStack,
+  hideOrShowBlocks,
   listPalettes,
   makeBlockEditor,
   makeFragments,
@@ -75,6 +76,7 @@ type EditorViews = Pick<
   | 'hiddenProblem'
   | 'showBlock'
   | 'addStartBlock'
+  | 'hideOrShowBlocks'
   | 'palettes'
   | 'workspace'
   | 'blockHelp'
@@ -90,6 +92,9 @@ export function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
       showBlock(editor, block);
     },
     addStartBlock: findAddStartBlock(editor),
+    hideOrShowBlocks: () => {
+      hideOrShowBlocks(editor);
+    },
     palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
     workspace: <Workspace editor={editor} />,
     blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,

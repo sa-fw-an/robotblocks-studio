@@ -24,13 +24,14 @@ import {
 } from './live-controls';
 import type { PlayOptions } from './live-controls';
 import type { EngineParts, LiveRun } from './live-run';
-import { dueRunTime } from './live-run';
+import { dueRunTime, isFrozen, wakeFrames } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
 import { holdRunUntil } from './run-hold';
 import { listThreads } from './thread-list';
 import {
   bookDrawing,
   bookHighlight,
+  isQueueEmpty,
   makeVisualQueue,
   showDueDrawings,
   takeDueHighlights,
@@ -54,10 +55,14 @@ export type Engine = {
   holdRunUntil(ready: Promise<unknown>): Promise<void>;
   // The Program calls this after every edit step.
   checkRunningBlocks(): void;
-  // The App calls this on every screen frame and draws what it gets.
+  // The App calls this on each screen frame it asks for, and draws what it gets.
   takeDueHighlights(): Highlight[];
-  // The App calls this on every screen frame too: it shows every drawing that is due.
+  // The App calls this on the same screen frames: it shows every drawing that is due.
   showDueDrawings(): void;
+  // Calls `listener` when a visual is booked, or run time moves on after a pause: the App then asks for a screen frame.
+  onVisualsComing(listener: () => void): () => void;
+  // True while a booked visual will come due by itself, so the App needs the next screen frame too.
+  hasVisualsComing(): boolean;
   time: TimeApi;
   // Every thread of the live run, for the Status tool.
   listThreads(): ThreadStatus[];
@@ -81,6 +86,7 @@ function createLiveRun(parts: EngineParts): LiveRun {
       },
       bookHighlight: (runTime, highlight) => {
         bookHighlight(live.visuals, runTime, highlight);
+        wakeFrames(live);
       },
     }),
     parts,
@@ -93,6 +99,7 @@ function createLiveRun(parts: EngineParts): LiveRun {
     slowSeconds: undefined,
     lastSlowStep: -Infinity,
     visuals: makeVisualQueue(),
+    frameListeners: new Set(),
     runNumber: 0,
     isPreparing: false,
   };
@@ -108,6 +115,7 @@ function makeTimeApi(live: LiveRun): TimeApi {
     },
     bookVisual: (runTime, show) => {
       bookDrawing(live.visuals, runTime, show);
+      wakeFrames(live);
     },
   };
 }
@@ -144,6 +152,28 @@ function record(renders: Renders, booking: Booking): void {
   renders.running.bookings.push(booking);
 }
 
+type VisualsPart = Pick<
+  Engine,
+  'takeDueHighlights' | 'showDueDrawings' | 'onVisualsComing' | 'hasVisualsComing'
+>;
+
+// What the App's screen frames use.
+function makeVisualsPart(live: LiveRun): VisualsPart {
+  return {
+    takeDueHighlights: () => takeDueHighlights(live.visuals, dueRunTime(live)),
+    showDueDrawings: () => {
+      showDueDrawings(live.visuals, dueRunTime(live));
+    },
+    onVisualsComing: (listener) => {
+      live.frameListeners.add(listener);
+      return () => {
+        live.frameListeners.delete(listener);
+      };
+    },
+    hasVisualsComing: () => !isFrozen(live) && !isQueueEmpty(live.visuals),
+  };
+}
+
 export function createEngine(parts: EngineParts): Engine {
   const live = createLiveRun(parts);
   const renders: Renders = { running: undefined };
@@ -171,10 +201,7 @@ export function createEngine(parts: EngineParts): Engine {
     checkRunningBlocks: () => {
       endThreadsOnRemovedBlocks(live.state);
     },
-    takeDueHighlights: () => takeDueHighlights(live.visuals, dueRunTime(live)),
-    showDueDrawings: () => {
-      showDueDrawings(live.visuals, dueRunTime(live));
-    },
+    ...makeVisualsPart(live),
     time: makeTimeApi(live),
     listThreads: () => listThreads(live.state),
     render: (program, options) => render(live, renders, program, options),

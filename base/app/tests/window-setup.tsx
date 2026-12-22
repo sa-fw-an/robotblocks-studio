@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import type { FilesApi, PlainValue, PluginContents, ServerConnection } from '@rbs/plugin-api';
 import {
@@ -35,6 +36,8 @@ type WindowOptions = {
   addStartBlock?: () => void;
   firstBlocks?: () => FirstBlocks;
   examples?: readonly ExampleProject[];
+  hideOrShowBlocks?: () => void;
+  workspace?: ReactNode;
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
@@ -178,7 +181,6 @@ function editorStandIns(shownBlocks: string[]) {
     ),
     showBlock: (block: string) => shownBlocks.push(block),
     palettes: <Words text="palettes" />,
-    workspace: <Words text="workspace" />,
     blockHelp: () => <Words text="every block's help" />,
     isDragging: false,
   };
@@ -190,6 +192,8 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   return {
     ...editorStandIns(noted.shownBlocks),
     addStartBlock: options.addStartBlock,
+    workspace: options.workspace ?? <Words text="workspace" />,
+    hideOrShowBlocks: options.hideOrShowBlocks ?? (() => undefined),
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,

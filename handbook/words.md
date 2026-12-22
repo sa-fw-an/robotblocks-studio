@@ -21,6 +21,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **lazy slot** | A slot worked out only when the block asks, like the test in `while`. | |
 | **palette** | A group of blocks with one colour, like Graphics. | category, drawer |
 | **template** | A palette entry that drops in a small ready-made stack. | macro |
+| **project template** | A palette entry a plugin makes from the open project, like `do jump` for the action jump. | |
+| **hide blocks** | Put every block out of sight, to perform or look at the drawing. The project stays the same. Show blocks brings them back. | collapse |
 | **picker** | The small window that opens to choose a slot's value. | widget |
 | **quick picks** | The ready-made choices a picker offers. | presets |
 | **trigger** | What starts a Start block: Play, a call, a tool click, or a named trigger. | event |
@@ -76,6 +78,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **first blocks** | The small stack a new project starts with, so Play does something at once. They suit the preset and use only plugins that are on. | starter, template |
 | **untouched project** | A new project nobody has changed yet: its last-changed time is still the time it was made. | clean project |
 | **blank project** | A project with nothing the user made in it: no title, no files, and no stacks but an untouched project's first blocks. New turns a blank project into the new one instead of making another, opening a stored project deletes it, and Home shows no Continue or card for it. | empty project |
+| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days, with everything in it, before it is gone for good. | trash, bin |
 | **Replace** | Opening an example, a file or a Planet project in place of the open one. It goes into the open project, which keeps its id and its one card in My Projects; a save point keeps the old blocks first. Only New project (and Duplicate) adds a card. | overwrite |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |

@@ -106,7 +106,7 @@ async function startStorage(
   });
   void keepLoadedFilesOffline();
   // At start, before any edit, no undo step can still need a file the projects no longer use.
-  void storage.cleanUpUnusedFiles();
+  void storage.cleanUp();
   return storage;
 }
 

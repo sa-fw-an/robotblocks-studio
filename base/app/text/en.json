@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocks",
+    "blocksHidden": "Blocks hidden",
+    "blocksShown": "Blocks showing",
     "emptyWorkspace": "Blocks, empty",
     "stack": "Stack {number}",
     "nameWithValues": "{label} {values}",
@@ -122,6 +124,11 @@
     "pageTitle": "{title} – RobotBlocks Studio",
     "projectNotHere": "That project isn't in this browser. Projects stay in the browser they were made in.",
     "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
+    "errorDetails": {
+      "copy": "Copy error details",
+      "copied": "Error details copied. They hold nothing from your project.",
+      "notCopied": "The error details could not be copied. Your browser blocked it."
+    },
     "languageName": "English",
     "direction": "ltr",
     "paletteWidth": "Palette bar width",
@@ -374,6 +381,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Hide or show the side panel"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Hide or show the blocks"
+        },
         "help": {
           "keys": "?",
           "action": "Help for the focused block"
@@ -574,7 +585,17 @@
     "untitled": "Untitled",
     "projectName": "Project name",
     "noProjects": "No projects yet. Make a new one to start.",
-    "deleteQuestion": "Delete this project? This can't be undone.",
+    "deleteQuestion": "Delete this project? For {days} days you can get it back from Recently deleted in My Projects.",
+    "recentlyDeleted": {
+      "title": "Recently deleted",
+      "help": "A deleted project waits here for {days} days, with everything in it. Then it is gone for good.",
+      "none": "Nothing is waiting here.",
+      "restore": "Restore",
+      "deleteForever": "Delete forever",
+      "deleteForeverQuestion": "Delete this project for good? This can't be undone.",
+      "moved": "{title} is now in Recently deleted.",
+      "restored": "{title} is back in My Projects."
+    },
     "exportAll": "Export all",
     "importBackup": "Import backup…",
     "backupFileName": "robotblocks-backup.zip",
@@ -653,6 +674,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "select": "Select blocks",
+    "hideBlocks": "Hide blocks",
+    "showBlocks": "Show blocks",
     "blockMenu": "Block menu",
     "workspaceMenu": "Workspace menu",
     "help": "Help",

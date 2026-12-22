@@ -16,7 +16,13 @@ import { makeWorkKeeper } from './work-keeper';
 import type { WorkKeeper } from './work-keeper';
 
 /** What every tool window needs from the App. */
-export type ToolFrameParts = { store: ToolStore; findText: FindText; userSettings: UserSettings };
+export type ToolFrameParts = {
+  store: ToolStore;
+  findText: FindText;
+  userSettings: UserSettings;
+  // Copies what a bug report needs about a tool that stopped working.
+  copyErrorDetails: (error: unknown) => void;
+};
 
 /** One open tool, ready to show: its window, its definition and its plugin's api. */
 export type ShownTool = { open: OpenTool; definition: ToolDefinition; api: PluginApi };
@@ -115,6 +121,8 @@ function ToolBody(props: ToolFrameProps): ReactNode {
         failedWords={findText('window.tools.stopped')}
         closeWords={findText('window.tools.close')}
         reopenWords={findText('window.tools.reopen')}
+        copyWords={findText('window.errorDetails.copy')}
+        copyDetails={props.copyErrorDetails}
         close={() => {
           props.store.askToClose(shown.open.tool);
         }}
