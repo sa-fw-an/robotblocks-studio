@@ -17,10 +17,11 @@ at 392 Hz.
 
 - Each slider stands upright, low at the bottom, from an octave below its starting frequency to
   an octave above, with its frequency in hertz above it.
-- **Dragging** a slider changes the frequency smoothly and plays short tones as it moves.
-- The **arrow keys** on a slider, and **Move up** and **Move down**, move to the next semitone
-  of equal temperament (counted from the bottom of its range); **Shift** with an arrow moves an
-  octave. **Reset** goes back to the starting frequency. Each plays one beat at the project's
+- **Dragging** a slider holds one tone that glides with it, and ends when it is let go
+  (`holdNow`, `bendNow` and `releaseNow` of the `sound` service).
+- The **arrow keys** on a slider, and **Move up** and **Move down**, move by one **Step size**: a
+  semitone, a quarter tone, 10 cents or 1 cent (12, 24, 120 or 1200 equal steps to the octave, counted
+  from the bottom of its range). The browser keeps the choice. **Shift** with an arrow moves an octave. **Reset** goes back to the starting frequency. Each plays one beat at the project's
   tempo (`music.tempo`), through the `sound` service.
 - **Play** is the main action, first: it plays each slider's frequency in turn, each as long as
   the 1/8 note Save as action writes, as a `sound` preview booked on the sound clock. The
@@ -30,8 +31,13 @@ at 392 Hz.
   slider is playing, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales, in the pitch blocks' colour.
 - **Save as action** writes an action named `slider` (`slider1`… when taken) holding a 1/8
   `music.note` with a `music.hertz` for each slider, in one edit step.
-- The sliders are kept in the project for the tool block, and come back while the hertz blocks inside
-  it are the same (`saved-sliders.ts`).
+- **Record** remembers every slide until **Stop recording**: the pitch once each sixteenth note at the
+  project's tempo, a rest while no slider is held, and a pitch that stays as one long note
+  (`slide-path.ts`). The recorded slides show as a line of pitch over time, to play or delete.
+  **Make blocks** writes each slide as `music.note`s in a `music.glide` of 1/16, so it sounds as it
+  was drawn. While those blocks are there, **Update blocks** writes over them.
+- The sliders and the recording are kept in the project for the tool block. The sliders come back while
+  the hertz blocks inside it are the same (`saved-sliders.ts`).
 
 ## Needs
 

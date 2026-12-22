@@ -1,17 +1,13 @@
-import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
-import type { MusicTempoService } from '../music/services';
-import type { NoteBooking, PreviewStep, SoundService } from '../sound/services';
-import type { ToolsService } from '../tools/services';
+import type { BlockId, EditStep, PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { PreviewStep } from '../sound/services';
+import type { ToolsService, WrittenBlocks } from '../tools/services';
 import { readSetupFrequencies } from './frequencies';
+import { noteBlock, recordingBlocks } from './slide-blocks';
+import type { SlideStep } from './slide-path';
+import { beatSeconds, toneFor } from './slider-tones';
 
-const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
-const PREVIEW_CHANNEL = 'pitch-slider';
-const PREVIEW_VOLUME = 50;
-const SECONDS_PER_MINUTE = 60;
-// Each slider is saved as a 1/8 note; the hertz keep two decimals, as the label shows.
+// Each slider is saved as a 1/8 note. A beat is a quarter note, so that is half a beat.
 const SAVED_NOTE_VALUE = '1/8';
-const HUNDREDTHS = 100;
-// A beat is a quarter note, so a 1/8 note is half a beat.
 const SAVED_NOTE_BEATS = 0.5;
 
 /** The sliders' starting frequencies, from the tool block that opened the tool; none opened it from Settings › Tools…. */
@@ -20,51 +16,44 @@ export function readStartingFrequencies(api: PluginApi, toolBlock: BlockId | und
   return readSetupFrequencies(tools.listSetup(api.program.read(), toolBlock));
 }
 
-// A tone of `beats` beats at the project's tempo.
-function toneOf(api: PluginApi, hz: number, beats: number): Omit<NoteBooking, 'at'> {
-  const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
-  const length = (beats * SECONDS_PER_MINUTE) / tempo;
-  return {
-    channel: PREVIEW_CHANNEL,
-    instrument: PREVIEW_INSTRUMENT,
-    hz,
-    length,
-    volume: PREVIEW_VOLUME,
-  };
-}
-
-/** Plays a frequency now for `beats` beats at the project's tempo, as a preview. */
-export function playTone(api: PluginApi, hz: number, beats: number): void {
-  api.services.get<SoundService>('sound').playNow(toneOf(api, hz, beats));
-}
-
 /** What Play sounds: each slider's frequency in turn, as long as the 1/8 note Save as action writes. */
-export function playSteps(api: PluginApi, frequencies: readonly number[]): PreviewStep[] {
-  return frequencies.map((hz) => {
-    const tone = toneOf(api, hz, SAVED_NOTE_BEATS);
-    return { seconds: tone.length, notes: [tone], hits: [] };
-  });
+export function slidersPreview(api: PluginApi, frequencies: readonly number[]): PreviewStep[] {
+  const seconds = beatSeconds(api, SAVED_NOTE_BEATS);
+  return frequencies.map((hz) => ({
+    seconds,
+    notes: [{ ...toneFor(hz), length: seconds }],
+    hits: [],
+  }));
 }
 
-function noteBlock(hz: number): NewBlock {
-  const rounded = Math.round(hz * HUNDREDTHS) / HUNDREDTHS;
-  return {
-    name: 'music.note',
-    slots: { value: SAVED_NOTE_VALUE },
-    inside: { do: [{ name: 'music.hertz', slots: { hz: rounded } }] },
-  };
-}
-
-/** Writes an action holding a 1/8 note of each slider's frequency, in order, in one edit step. */
-export function saveFrequencies(
+/** The edit step that writes an action holding a 1/8 note of each slider's frequency, in order. */
+export function saveActionStep(
   api: PluginApi,
   frequencies: readonly number[],
   toolBlock: BlockId | undefined,
-): void {
+): EditStep {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');
-  const blocks = frequencies.map(noteBlock);
-  api.program.apply(
-    tools.addActionStep(api.program.read(), { word, blocks }, 'pitch-slider.steps.save', toolBlock),
-  );
+  const blocks = frequencies.map((hz) => noteBlock(hz, SAVED_NOTE_VALUE));
+  const label = 'pitch-slider.steps.save';
+  return tools.addActionStep(api.program.read(), { word, blocks }, label, toolBlock);
+}
+
+/** The edit step that writes the recording over the blocks made of it before, or as a new stack when those are gone. */
+export function writeRecordingStep(
+  api: PluginApi,
+  steps: readonly SlideStep[],
+  made: readonly BlockId[],
+  toolBlock: BlockId | undefined,
+): WrittenBlocks {
+  const tools = api.services.get<ToolsService>('tools');
+  const label = 'pitch-slider.steps.makeSlides';
+  const blocks = recordingBlocks(steps);
+  return tools.writeAgainStep(api.program.read(), { blocks, made, label, toolBlock });
+}
+
+/** The blocks made of the recording that are still there. */
+export function findRecordingBlocks(api: PluginApi, made: PlainValue | undefined): BlockId[] {
+  const tools = api.services.get<ToolsService>('tools');
+  return tools.stillMade(api.program.read(), made);
 }

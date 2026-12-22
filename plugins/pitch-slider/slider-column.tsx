@@ -1,54 +1,56 @@
-import { useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { rangeOf, stepFrequency, stepsForKey } from './frequencies';
+import { rangeOf, stepFrequency } from './frequencies';
 import type { SliderRange } from './frequencies';
-import { playTone } from './slider-blocks';
+import type { SlideHands } from './use-slide-recorder';
 
-// While dragging, a short tone sounds at most this often, so the sound follows the slider without piling up.
-const DRAG_TONE_MILLISECONDS = 120;
-const DRAG_TONE_BEATS = 0.25;
-const KEY_TONE_BEATS = 1;
 const UP_KEYS = ['ArrowUp', 'ArrowRight'];
 const DOWN_KEYS = ['ArrowDown', 'ArrowLeft'];
 
 type SliderProps = {
-  api: PluginApi;
   label: string;
   hertzText: string;
   hz: number;
   range: SliderRange;
+  stepsPerOctave: number;
+  hands: SlideHands;
   setHz: (hz: number) => void;
   moveTo: (hz: number) => void;
 };
 
-// The arrow keys move by semitones, not by the browser's own small steps.
-function FrequencySlider({ api, label, hertzText, hz, range, setHz, moveTo }: SliderProps) {
-  const lastDragTone = useRef(0);
+// The arrow keys move by the chosen step, not by the browser's own; Shift moves a whole octave.
+function FrequencySlider(props: SliderProps): ReactNode {
+  const { hz, range, hands, stepsPerOctave } = props;
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    // The tool window uses Alt with the arrows.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const isUp = UP_KEYS.includes(event.key);
     if (!isUp && !DOWN_KEYS.includes(event.key)) return;
     event.preventDefault();
-    const steps = stepsForKey(event.shiftKey);
-    moveTo(stepFrequency(hz, isUp ? steps : -steps, range));
+    const steps = event.shiftKey ? stepsPerOctave : 1;
+    props.moveTo(stepFrequency(hz, isUp ? steps : -steps, range, stepsPerOctave));
   };
   return (
     <input
       type="range"
-      aria-label={label}
-      aria-valuetext={hertzText}
+      aria-label={props.label}
+      aria-valuetext={props.hertzText}
       min={range.lowest}
       max={range.highest}
       step="any"
       value={hz}
       className="pitch-slider-track"
       onKeyDown={onKeyDown}
+      onPointerDown={() => {
+        hands.press(hz);
+      }}
+      onPointerUp={hands.letGo}
+      onPointerCancel={hands.letGo}
+      onBlur={hands.letGo}
       onChange={(event) => {
         const changed = Number(event.target.value);
-        setHz(changed);
-        if (performance.now() - lastDragTone.current < DRAG_TONE_MILLISECONDS) return;
-        lastDragTone.current = performance.now();
-        playTone(api, changed, DRAG_TONE_BEATS);
+        props.setHz(changed);
+        hands.slide(changed);
       }}
     />
   );
@@ -75,21 +77,24 @@ type ColumnProps = {
   number: number;
   hz: number;
   startingHz: number;
+  stepsPerOctave: number;
   isSounding: boolean;
+  hands: SlideHands;
   setHz: (hz: number) => void;
 };
 
 /** One slider from an octave below its starting frequency to an octave above, with Move up, Move down and Reset. */
 export function SliderColumn(props: ColumnProps): ReactNode {
-  const { api, number, hz, startingHz, setHz } = props;
+  const { api, number, hz, startingHz, stepsPerOctave, hands, setHz } = props;
   const range = rangeOf(startingHz);
   const moveTo = (changed: number) => {
     setHz(changed);
-    playTone(api, changed, KEY_TONE_BEATS);
+    hands.step(changed);
   };
   const label = api.text.find('slider').replace('{number}', String(number));
   const hertzText = api.text.find('hertz').replace('{hertz}', hz.toFixed(2));
-  const sliderProps = { api, label, hertzText, hz, range, setHz, moveTo };
+  const sliderProps = { label, hertzText, hz, range, stepsPerOctave, hands, setHz, moveTo };
+  const stepped = (steps: number) => stepFrequency(hz, steps, range, stepsPerOctave);
   return (
     <div
       role="group"
@@ -100,17 +105,9 @@ export function SliderColumn(props: ColumnProps): ReactNode {
       <span aria-hidden="true" className="pitch-slider-hertz">
         {hertzText}
       </span>
-      <MoveButton
-        words={api.text.find('moveUp')}
-        to={stepFrequency(hz, 1, range)}
-        moveTo={moveTo}
-      />
+      <MoveButton words={api.text.find('moveUp')} to={stepped(1)} moveTo={moveTo} />
       <FrequencySlider {...sliderProps} />
-      <MoveButton
-        words={api.text.find('moveDown')}
-        to={stepFrequency(hz, -1, range)}
-        moveTo={moveTo}
-      />
+      <MoveButton words={api.text.find('moveDown')} to={stepped(-1)} moveTo={moveTo} />
       <MoveButton words={api.text.find('reset')} to={startingHz} moveTo={moveTo} />
     </div>
   );
