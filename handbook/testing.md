@@ -22,7 +22,7 @@ pnpm check                                # everything, before you commit
 
 Before a push, a git hook runs the type check and the tests touched by your changes. CI runs every unit test.
 
-Test files share a process, so they finish sooner. A file that uses `vi.mock` gets a process of its own (`vitest.config.ts`). In the others, undo what you change outside the test, like a value on `window`.
+Plain test files share a process, so they finish sooner. A file that draws a page (`@vitest-environment happy-dom`) or uses `vi.mock` gets a process of its own (`vitest.config.ts`). In a plain test, undo what you change outside it, like a value on `process.env`.
 
 If a test can't see files you just added, clear the cache once: `pnpm vitest --clearCache`.
 
