@@ -50,7 +50,12 @@ test('Ask opens as the Helper, with its starters, a hint first', async () => {
     within(starters)
       .getAllByRole('button')
       .map((button) => button.textContent),
-  ).toEqual(['Give me a hint', 'Explain my project', 'Fix it']);
+  ).toEqual([
+    'Give me a hint',
+    'Explain my project',
+    'Add a drum beat to my tune',
+    'Make my drawing more colorful',
+  ]);
 });
 
 test("the chosen mode's line shows beside it, and each mode in the list has its own line", async () => {

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Dropdown, isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { askMentor, askSummary, MENTORS } from '../ask-mentor';
-import type { Mentor, ReflectMessage } from '../ask-mentor';
+import type { Mentor, ReflectMessage, TalkSetting } from '../ask-mentor';
 import type { ChatReply } from '../chat-history';
 import { ChatWindow } from './chat-window';
 import type { ChatWords } from './chat-window';
@@ -52,25 +52,35 @@ function closingOf(api: PluginApi, nextStep: string): ReflectMessage {
 export function useReflectionChat(api: PluginApi, toolWindow: ToolWindow) {
   const chat = useChat<ReflectMessage>();
   const [mentor, setMentor] = useState<Mentor>('guide');
-  // Kept here too, so a new talk in this same window already knows it.
-  const [nextStep, setNextStep] = useState(() => previousNextStep(toolWindow));
-  const setting = () => ({ mentor, previousNextStep: nextStep });
-  const askNext = async (sent: ReflectMessage[]): Promise<ChatReply<ReflectMessage>> => {
-    const reply = await askMentor(api, sent, setting());
+  // Read when asking, so Try again asks the mentor picked now, and a new talk in this same window
+  // already knows the last next step.
+  const setting = useRef<TalkSetting>({ mentor, previousNextStep: previousNextStep(toolWindow) });
+  const pickMentor = (picked: Mentor) => {
+    setting.current = { ...setting.current, mentor: picked };
+    setMentor(picked);
+  };
+  const askNext = async (
+    sent: ReflectMessage[],
+    stop: AbortSignal,
+  ): Promise<ChatReply<ReflectMessage>> => {
+    const reply = await askMentor(api, sent, setting.current, stop);
     if (!('end' in reply)) return reply;
     if (reply.end.nextStep !== '') {
-      setNextStep(reply.end.nextStep);
+      setting.current = { ...setting.current, previousNextStep: reply.end.nextStep };
       toolWindow.save({ nextStep: reply.end.nextStep });
     }
     return { message: closingOf(api, reply.end.nextStep) };
   };
   const askMentorNow = (isEnding: boolean) => {
-    chat.send(undefined, isEnding ? (sent) => askSummary(api, sent, setting()) : askNext);
+    chat.send(
+      undefined,
+      isEnding ? (sent, stop) => askSummary(api, sent, setting.current, stop) : askNext,
+    );
   };
   const answer = (text: string) => {
     chat.send({ role: 'learner', text }, askNext);
   };
-  return { chat, mentor, setMentor, askMentorNow, answer };
+  return { chat, mentor, pickMentor, askMentorNow, answer };
 }
 
 type ReflectionChatProps = {
@@ -79,28 +89,15 @@ type ReflectionChatProps = {
   talk: ReturnType<typeof useReflectionChat>;
 };
 
-type TalkState = { hasStarted: boolean; hasAnswer: boolean; isSummed: boolean };
-
-// Start talking asks the mentor's first question; Sum up now, after an answer, asks for the summary.
-function reflectionStarters(api: PluginApi, talk: ReflectionChatProps['talk'], state: TalkState) {
-  return [
-    {
-      name: 'start',
-      label: api.text.find('reflect.start'),
-      isDisabled: state.hasStarted,
-      act: () => {
-        talk.askMentorNow(false);
-      },
+// A button that asks the mentor with no words of the learner's: to start the talk, or to sum it up.
+function mentorAction(api: PluginApi, talk: ReflectionChatProps['talk'], name: 'start' | 'sumUp') {
+  return {
+    name,
+    label: api.text.find(`reflect.${name}`),
+    act: () => {
+      talk.askMentorNow(name === 'sumUp');
     },
-    {
-      name: 'sumUp',
-      label: api.text.find('reflect.sumUp'),
-      isDisabled: !state.hasAnswer || state.isSummed,
-      act: () => {
-        talk.askMentorNow(true);
-      },
-    },
-  ];
+  };
 }
 
 function reflectionWords(api: PluginApi): ChatWords {
@@ -113,13 +110,13 @@ function reflectionWords(api: PluginApi): ChatWords {
 
 /** Ask's Reflection: a talk with a mentor about the project, then a summary of what was made and learned. */
 export function ReflectionChat({ api, check, talk }: ReflectionChatProps): ReactNode {
-  const { messages } = talk.chat;
-  const state: TalkState = {
-    hasStarted: messages.length > 0,
-    hasAnswer: messages.some((message) => message.role === 'learner'),
-    // A summary or the closing ends the talk: New chat starts another.
-    isSummed: messages.at(-1)?.title !== undefined || messages.at(-1)?.isClosing === true,
-  };
+  const { messages, state } = talk.chat;
+  const hasAnswer = messages.some((message) => message.role === 'learner');
+  // A summary or the closing ends the talk: New chat starts another.
+  const isOver = messages.at(-1)?.title !== undefined || messages.at(-1)?.isClosing === true;
+  // An answer the mentor has not taken yet, stopped or failed, would be left out of a summary.
+  const isWaiting = state.kind === 'stopped' || state.kind === 'failed';
+  const canSumUp = hasAnswer && !isOver && !isWaiting;
   return (
     <ChatWindow
       api={api}
@@ -127,10 +124,10 @@ export function ReflectionChat({ api, check, talk }: ReflectionChatProps): React
       chat={talk.chat}
       words={reflectionWords(api)}
       speakers={{ mentor: api.text.find('reflect.mentor'), learner: api.text.find('chat.you') }}
-      tools={<MentorPicker api={api} mentor={talk.mentor} onPick={talk.setMentor} />}
-      starters={reflectionStarters(api, talk, state)}
-      // After the summary the talk is over: New chat starts another.
-      isInputOff={!state.hasStarted || state.isSummed}
+      tools={<MentorPicker api={api} mentor={talk.mentor} onPick={talk.pickMentor} />}
+      starters={[mentorAction(api, talk, 'start')]}
+      actions={canSumUp ? [mentorAction(api, talk, 'sumUp')] : []}
+      isInputOff={messages.length === 0 || isOver}
       renderMade={() => null}
       onSend={talk.answer}
     />

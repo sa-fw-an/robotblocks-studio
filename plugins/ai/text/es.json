@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Dame una pista",
       "explain": "Explica mi proyecto",
-      "fix": "Arréglalo"
+      "fix": "Arréglalo",
+      "firstTune": "Haz una melodía corta para empezar",
+      "firstDrawing": "Dibuja una figura de colores",
+      "ideas": "¿Qué puedo crear aquí?",
+      "beat": "Añade un ritmo de batería a mi melodía",
+      "drawing": "Pon más colores en mi dibujo",
+      "next": "¿Qué podría añadir ahora?"
     },
     "tune": {
-      "happy": "Haz una melodía alegre"
+      "happy": "Haz una melodía alegre",
+      "calm": "Haz una melodía lenta y tranquila",
+      "parts": "Haz una melodía con dos voces"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Comprobando el servidor…",
     "asking": "Pensando…",
-    "stillWorking": "Sigo trabajando. Una respuesta larga puede tardar unos minutos."
+    "stillWorking": "Sigo trabajando. Una respuesta larga puede tardar unos minutos.",
+    "slow": "Está tardando más de lo normal. Puedes seguir esperando o pulsar Detener.",
+    "verySlow": "Más de 2 minutos sin respuesta. Puedes seguir esperando, o detenerla y probar más tarde."
   },
   "problems": {
     "noAnswer": "El servidor no respondió. Comprueba que está en marcha y vuelve a intentarlo.",
@@ -112,7 +122,11 @@
     "note": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
     "save": "Guardar el chat",
     "showBlocks": "Mostrar estos bloques en el espacio de trabajo",
-    "learnMore": "Aprende más"
+    "learnMore": "Aprende más",
+    "stop": "Detener la respuesta",
+    "stopped": "Detuviste esta respuesta.",
+    "tryAgain": "Intentar de nuevo",
+    "edit": "Editar el mensaje"
   },
   "put": {
     "where": "¿Dónde lo pongo?",

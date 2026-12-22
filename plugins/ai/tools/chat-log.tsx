@@ -4,8 +4,7 @@ import type { SentMessage } from '../chat-history';
 import { AnswerText } from './answer-text';
 import type { LinkBlocks } from './answer-text';
 import './chat-log.css';
-import { ThinkingCard } from './thinking-card';
-import type { ThinkingWords } from './thinking-card';
+import type { ChatState } from './use-ask';
 
 /** A message as the log shows it: a summary, say, has a title over its words. */
 export type ShownMessage = SentMessage & { title?: string };
@@ -15,13 +14,14 @@ type ChatLogProps<Message extends ShownMessage> = {
   // Who said each message, by its role, like "You" and "AI".
   speakers: Readonly<Record<string, string>>;
   messages: readonly Message[];
-  // What the AI's card says while it works, or undefined when it is not working.
-  thinking: ThinkingWords | undefined;
+  state: ChatState;
   // What shows under an AI message, like the program it made, or nothing.
   renderMade: (message: Message) => ReactNode;
   // Bold words that name blocks become buttons that show those blocks.
   linkBlocks: LinkBlocks;
   linkTip: string;
+  // The last card, under the messages: the AI at work, or why there is no answer.
+  children: ReactNode;
 };
 
 /** The chat so far, as soft cards: the learner's at the end of the line, the AI's at the start. The
@@ -29,10 +29,9 @@ type ChatLogProps<Message extends ShownMessage> = {
 export function ChatLog<Message extends ShownMessage>(props: ChatLogProps<Message>): ReactNode {
   const log = useRef<HTMLOListElement>(null);
   const count = props.messages.length;
-  const isThinking = props.thinking !== undefined;
   useEffect(() => {
     log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' });
-  }, [count, isThinking]);
+  }, [count, props.state.kind]);
   return (
     <ol ref={log} className="ai-chat-log" role="log" aria-live="polite" aria-label={props.label}>
       {props.messages.map((message, index) => (
@@ -43,7 +42,7 @@ export function ChatLog<Message extends ShownMessage>(props: ChatLogProps<Messag
           {props.renderMade(message)}
         </li>
       ))}
-      {props.thinking !== undefined && <ThinkingCard words={props.thinking} />}
+      {props.children}
     </ol>
   );
 }

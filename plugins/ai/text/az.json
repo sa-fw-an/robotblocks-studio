@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Mənə ipucu ver",
       "explain": "Layihəmi izah et",
-      "fix": "Düzəlt"
+      "fix": "Düzəlt",
+      "firstTune": "Başlamaq üçün qısa melodiya yarat",
+      "firstDrawing": "Rəngarəng bir fiqur çək",
+      "ideas": "Burada nə yarada bilərəm?",
+      "beat": "Melodiyama zərb ritmi əlavə et",
+      "drawing": "Rəsmimi daha rəngarəng et",
+      "next": "Bundan sonra nə əlavə edə bilərəm?"
     },
     "tune": {
-      "happy": "Şən melodiya yarat"
+      "happy": "Şən melodiya yarat",
+      "calm": "Yavaş, sakit melodiya yarat",
+      "parts": "İki səsli melodiya yarat"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Server yoxlanılır…",
     "asking": "Düşünürəm…",
-    "stillWorking": "Hələ üzərində işləyirəm. Uzun cavab bir neçə dəqiqə çəkə bilər."
+    "stillWorking": "Hələ üzərində işləyirəm. Uzun cavab bir neçə dəqiqə çəkə bilər.",
+    "slow": "Bu, həmişəkindən uzun çəkir. Gözləyə və ya Dayandır düyməsini basa bilərsən.",
+    "verySlow": "2 dəqiqədən çoxdur cavab yoxdur. Gözləyə və ya dayandırıb sonra yenidən cəhd edə bilərsən."
   },
   "problems": {
     "noAnswer": "Server cavab vermədi. Onun işlədiyini yoxla, sonra yenidən cəhd et.",
@@ -112,7 +122,11 @@
     "note": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
     "save": "Söhbəti yadda saxla",
     "showBlocks": "Bu blokları iş sahəsində göstər",
-    "learnMore": "Ətraflı"
+    "learnMore": "Ətraflı",
+    "stop": "Cavabı dayandır",
+    "stopped": "Bu cavabı dayandırdın.",
+    "tryAgain": "Yenidən cəhd et",
+    "edit": "Mesajı düzəlt"
   },
   "put": {
     "where": "Hara qoyulsun?",
