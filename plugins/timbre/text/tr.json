@@ -117,6 +117,7 @@
     "partials": "Partialler",
     "addPartial": "Partial ekle",
     "remove": "Kaldır",
+    "fromBlocks": "Bu başka bloklardan geliyor. Onu bloklarda değiştir.",
     "noTimbre": "Bu projede henüz tını bloğu yok.",
     "addTimbre": "Tını bloğu ekle",
     "made": "Tını bloğu yapıldı. Geri Al onu kaldırır."

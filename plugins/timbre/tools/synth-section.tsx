@@ -3,6 +3,7 @@ import { ToolChoices } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { WAVES } from '../design-parts';
 import { chooseSynthStep, setSettingStep } from '../timbre-edits';
+import { pluggedWords } from './section-props';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
 
@@ -21,9 +22,14 @@ const MOST_MODULATION = 30;
 const MOST_VIBRATO_RATE = 30;
 const FULL = 100;
 
-function makeSetter(props: SectionProps, block: string, slot: string) {
-  return (value: PlainValue): void => {
-    props.apply((project) => setSettingStep(project, props.top, { block, slot, value }));
+// How a setting changes its slot, and whether a plugged block gives its value instead.
+function settingOf(props: SectionProps, block: string, slot: string) {
+  const link = props.links.findLast((each) => each.block.name === block);
+  return {
+    pluggedWords: pluggedWords(props.api, link, slot),
+    onCommit: (value: PlainValue): void => {
+      props.apply((project) => setSettingStep(project, props.top, { block, slot, value }));
+    },
   };
 }
 
@@ -38,7 +44,7 @@ function OscillatorSettings(props: SectionProps): ReactNode {
         label={word('oscillator.slots.type')}
         value={design.synth.wave}
         choices={waves}
-        onCommit={makeSetter(props, 'timbre.oscillator', 'type')}
+        {...settingOf(props, 'timbre.oscillator', 'type')}
       />
       <SettingSlider
         label={word('oscillator.slots.partials')}
@@ -46,7 +52,7 @@ function OscillatorSettings(props: SectionProps): ReactNode {
         min={0}
         max={MOST_PARTIALS}
         step={1}
-        onCommit={makeSetter(props, 'timbre.oscillator', 'partials')}
+        {...settingOf(props, 'timbre.oscillator', 'partials')}
       />
     </>
   );
@@ -66,7 +72,7 @@ function SynthSettings(props: SectionProps): ReactNode {
           min={0}
           max={MOST_HARMONICITY}
           step={0.5}
-          onCommit={makeSetter(props, 'timbre.am-synth', 'harmonicity')}
+          {...settingOf(props, 'timbre.am-synth', 'harmonicity')}
         />
       );
     case 'fm':
@@ -87,7 +93,7 @@ function FmSettings(props: SectionProps): ReactNode {
         min={0}
         max={MOST_MODULATION}
         step={1}
-        onCommit={makeSetter(props, 'timbre.fm-synth', 'modulation')}
+        {...settingOf(props, 'timbre.fm-synth', 'modulation')}
       />
       <SettingSlider
         label={api.text.find('fm-synth.slots.harmonicity')}
@@ -95,7 +101,7 @@ function FmSettings(props: SectionProps): ReactNode {
         min={0}
         max={MOST_HARMONICITY}
         step={0.5}
-        onCommit={makeSetter(props, 'timbre.fm-synth', 'harmonicity')}
+        {...settingOf(props, 'timbre.fm-synth', 'harmonicity')}
       />
     </>
   );
@@ -113,7 +119,7 @@ function DuoSettings(props: SectionProps): ReactNode {
         min={0}
         max={MOST_VIBRATO_RATE}
         step={1}
-        onCommit={makeSetter(props, 'timbre.duo-synth', 'rate')}
+        {...settingOf(props, 'timbre.duo-synth', 'rate')}
       />
       <SettingSlider
         label={api.text.find('duo-synth.slots.intensity')}
@@ -121,7 +127,7 @@ function DuoSettings(props: SectionProps): ReactNode {
         min={0}
         max={FULL}
         step={1}
-        onCommit={makeSetter(props, 'timbre.duo-synth', 'intensity')}
+        {...settingOf(props, 'timbre.duo-synth', 'intensity')}
       />
     </>
   );

@@ -117,6 +117,7 @@
     "partials": "Harmonik tərkib hissələri",
     "addPartial": "Harmonik tərkib hissəsi əlavə et",
     "remove": "Çıxar",
+    "fromBlocks": "Bu başqa bloklardan gəlir. Onu bloklarda dəyiş.",
     "noTimbre": "Bu layihədə hələ tembr bloku yoxdur.",
     "addTimbre": "Tembr bloku əlavə et",
     "made": "Tembr bloku yaradıldı. Geri al onu geri qaytarır."

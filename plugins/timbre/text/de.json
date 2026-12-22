@@ -117,6 +117,7 @@
     "partials": "Teiltöne",
     "addPartial": "Einen Teilton hinzufügen",
     "remove": "Entfernen",
+    "fromBlocks": "Das kommt von anderen Blöcken. Ändere es in den Blöcken.",
     "noTimbre": "Dieses Projekt hat noch keinen Timbre-Block.",
     "addTimbre": "Einen Timbre-Block hinzufügen",
     "made": "Ein Timbre-Block ist gemacht. Rückgängig nimmt ihn zurück."

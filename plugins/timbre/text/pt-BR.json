@@ -117,6 +117,7 @@
     "partials": "Parciais",
     "addPartial": "Adicionar um parcial",
     "remove": "Tirar",
+    "fromBlocks": "Isto vem de outros blocos. Mude nos blocos.",
     "noTimbre": "Este projeto ainda não tem um bloco timbre.",
     "addTimbre": "Adicionar um bloco timbre",
     "made": "Bloco timbre criado. Desfazer tira de volta."

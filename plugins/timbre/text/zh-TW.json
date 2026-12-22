@@ -117,6 +117,7 @@
     "partials": "分音",
     "addPartial": "加一個分音",
     "remove": "移除",
+    "fromBlocks": "這是從其他積木來的。請在積木裡修改。",
     "noTimbre": "這個專案還沒有音色積木。",
     "addTimbre": "加一個音色積木",
     "made": "已做好音色積木。按復原就能拿回來。"

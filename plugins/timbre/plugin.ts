@@ -8,5 +8,6 @@ export default {
   description: 'timbre.description',
   icon: 'wave',
   needs: ['tools', 'music', 'sound'],
+  optionalNeeds: ['logic'],
   group: 'tools',
 } satisfies PluginInfo;
