@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { pluginIcon } from '@rbs/plugin-api';
 import type { ShortcutDefinition } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { MenuItem } from '../menu';
 import { AboutDialog } from './AboutDialog';
 import { MenuButton } from './MenuButton';
+import { pieceMenuItems } from './piece-menu-items';
 import type { PlacedPiece } from './piece-order';
 import type { PieceParts } from './PieceView';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -38,17 +38,6 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
       },
     },
   ];
-}
-
-// A plugin's own help, like the tour, comes after the base's.
-function pluginItems({ pieces, parts }: Pick<HelpButtonProps, 'pieces' | 'parts'>): MenuItem[] {
-  return pieces.map(({ plugin, piece }) => ({
-    words: parts.findText(piece.label),
-    icon: pluginIcon(piece.icon),
-    act: () => {
-      piece.act?.(parts.kernel.apiFor(plugin));
-    },
-  }));
 }
 
 type HelpButtonProps = {
@@ -101,7 +90,7 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
       <MenuButton
         icon="help"
         label={findText('window.help.open')}
-        items={[...listItems(findText, setDialog), ...pluginItems(props)]}
+        items={[...listItems(findText, setDialog), ...pieceMenuItems(props.pieces, props.parts)]}
       />
       <OpenDialog
         {...props}
