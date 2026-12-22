@@ -35,6 +35,9 @@ A tool is a window a user opens from a tool block or the tools list.
    ],
    ```
 
+   The window opens as tall as your view needs, from `minHeight` up to the room in the workspace, until the user moves or
+   resizes it. So let the content set its own height, and set `minHeight` to the least that is still useful.
+
 3. To open it from a block, add a Start block with `trigger: 'tool'` and `tool: 'view'` on the `tools.tools` palette. See `plugins/status/` for a small real one.
 
    `toolWindow.openedFrom` is the tool block it was opened from. Each click on a tool block draws the view fresh, so reading it once when the view starts is enough. If the tool has unsaved work, the window asks before it starts again.

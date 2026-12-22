@@ -59,11 +59,17 @@ function makeToolWindow(props: ToolFrameProps, keeper: WorkKeeper): ToolWindow {
   };
 }
 
+// The room kept under a window that is as tall as its tool needs.
+const GAP_BELOW = 16;
+
 function frameStyle(props: ToolFrameProps, frame: Frame): CSSProperties {
   const style: CSSProperties = { zIndex: props.layer };
   if (!frame.isMovable) return style;
   const { x, y, width, height } = frame.moves.shownPlace;
-  return { ...style, insetInlineStart: x, top: y, width, height };
+  const place = { ...style, insetInlineStart: x, top: y, width };
+  if (height !== undefined) return { ...place, height };
+  const minHeight = props.shown.definition.minHeight;
+  return { ...place, minHeight, maxHeight: `calc(100% - ${y + GAP_BELOW}px)` };
 }
 
 function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
