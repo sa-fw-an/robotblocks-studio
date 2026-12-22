@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import { SEA_WITH_PIECES } from './sea-pieces';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -69,4 +70,19 @@ test('Help ▸ About shows the app version the join hands over, and the licence 
   expect(within(dialog).getByText(/AGPL-3\.0-or-later/)).toBeTruthy();
   expect(within(dialog).getByText(/In plain words/)).toBeTruthy();
   expect(within(dialog).getByText(/NOTICE\.md/)).toBeTruthy();
+});
+
+test("a plugin's `help` piece is the last item of the Help menu, and pressing it acts with the plugin's api", async () => {
+  const act = vi.fn();
+  const piece = { name: 'chart', space: 'help' as const, order: 100, label: 'sea.chart', act };
+  const pieces = [...(SEA_WITH_PIECES.pieces ?? []), piece];
+  const { kernel } = await showWindow({ contents: { ...SEA_WITH_PIECES, pieces } });
+
+  const items = within(openHelpMenu()).getAllByRole('menuitem');
+  const last = items.at(-1);
+  if (last === undefined) throw new Error('The Help menu is empty');
+  fireEvent.click(last);
+
+  expect(items).toHaveLength(4);
+  expect(act).toHaveBeenCalledWith(kernel.apiFor('sea'));
 });

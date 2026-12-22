@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Kay bloquekunaqa huch’uy programan. Bloquekunata aysay huñunapaq utaq t’aqanapaq.",
+    "changeTitle": "Huk chanin tikray",
+    "change": "Bloquepi yupayta ñit’iy, hukta akllay. Chaymanta Waqachiyta ñit’iy ima tikrasqanta qhawanapaq.",
+    "findBlocks": "Sapa paletapi bloquekuna kan. Hukta kichay, chaymanta huk bloqueta hawaman aysay.",
+    "keepTitle": "Ruwashallay",
+    "keep": "Proyectoyki kikillanmanta waqaychakun. Qhawarinakuna sutinpa menunpi kashan, lliw purina Yanapaypi kashan."
+  },
   "slides": {
     "welcome": {
       "title": "Allin hamusqayki RobotBlocks Studio nisqaman",

@@ -206,6 +206,17 @@ See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a 
 `rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
 `plugins/turtle/wrap-button.tsx`.
 
+## Add an item to the Help menu
+
+A plugin with its own help, like the tour, can add an item to the end of the Help menu, in the `help` space.
+The base draws it from `label` and `icon`, and pressing it calls `act`. Lower `order` comes first.
+
+```ts
+pieces: [
+  { name: 'help', space: 'help', order: 100, label: 'tour.start', icon: 'compass', act: openTour },
+],
+```
+
 ## Add an item to a block's menu
 
 A plugin can add an item to the menu that opens on one kind of block, even another plugin's block. Choosing the item makes one edit step, so undo takes it back. The plugin never changes the project itself: `act` gives back the step, and the app applies it.

@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Bu bloklar küçük bir program. Blokları birleştirmek ya da ayırmak için sürükle.",
+    "changeTitle": "Bir değeri değiştir",
+    "change": "Bir bloktaki sayıya bas ve başka bir sayı seç. Sonra neyin değiştiğini görmek için Çal'a bas.",
+    "findBlocks": "Her palette bloklar var. Birini aç, sonra bir bloğu dışarı sürükle.",
+    "keepTitle": "Devam et",
+    "keep": "Projen kendiliğinden kaydedilir. Örnekler adının altındaki menüde, turun tamamı Yardım'da."
+  },
   "slides": {
     "welcome": {
       "title": "RobotBlocks Studio'ya hoş geldin",

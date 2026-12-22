@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { pluginIcon } from '@rbs/plugin-api';
 import type { ShortcutDefinition } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { MenuItem } from '../menu';
 import { AboutDialog } from './AboutDialog';
 import { MenuButton } from './MenuButton';
+import type { PlacedPiece } from './piece-order';
+import type { PieceParts } from './PieceView';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
 
@@ -37,12 +40,26 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
   ];
 }
 
+// A plugin's own help, like the tour, comes after the base's.
+function pluginItems({ pieces, parts }: Pick<HelpButtonProps, 'pieces' | 'parts'>): MenuItem[] {
+  return pieces.map(({ plugin, piece }) => ({
+    words: parts.findText(piece.label),
+    icon: pluginIcon(piece.icon),
+    act: () => {
+      piece.act?.(parts.kernel.apiFor(plugin));
+    },
+  }));
+}
+
 type HelpButtonProps = {
   findText: FindText;
   // The editor's list of every block with its help, which Block help shows. It closes Block help with `showBlocks`.
   blockHelp: (showBlocks: () => void) => ReactNode;
   // On a phone, an example taken out of Block help needs the Blocks tab to land in.
   showBlocks: () => void;
+  // The plugins' own items, from the `help` space, and what their acts need.
+  pieces: PlacedPiece[];
+  parts: PieceParts;
   // Shown in About.
   appVersion: string;
   // The plugins' shortcuts, for Keyboard shortcuts.
@@ -74,7 +91,7 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
   return null;
 }
 
-/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About. */
+/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts, About, then the plugins' own items. */
 export function HelpButton(props: HelpButtonProps): ReactNode {
   const { findText } = props;
   const [dialog, setDialog] = useState<HelpDialog>();
@@ -84,7 +101,7 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
       <MenuButton
         icon="help"
         label={findText('window.help.open')}
-        items={listItems(findText, setDialog)}
+        items={[...listItems(findText, setDialog), ...pluginItems(props)]}
       />
       <OpenDialog
         {...props}

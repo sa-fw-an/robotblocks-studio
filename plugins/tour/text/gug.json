@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Ko'ã bloque ha'e peteĩ programa michĩva. Embosyryry umi bloque embojoaju térã emboja'o hag̃ua.",
+    "changeTitle": "Emoambue peteĩ mba'e repy",
+    "change": "Emboguejy peteĩ papapy bloque-pe ha eiporavo ambue. Upéi emboguejy Embopu ehecha hag̃ua mba'épa iñambue.",
+    "findBlocks": "Opa paleta oguereko bloque. Eipe'a peteĩ, upéi embosyryry okápe peteĩ bloque.",
+    "keepTitle": "Eku'e gueteri",
+    "keep": "Ne proyecto oñeñongatu ijeheguiete. Techapyrã oĩ héra menú-pe, ha jeguata tuichavéva oĩ Ñepytyvõ-me."
+  },
   "slides": {
     "welcome": {
       "title": "Eg̃uahẽ porãite RobotBlocks Studio-pe",

@@ -9,6 +9,7 @@ import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
 const SLIDE_COUNT = 21;
+const WELCOME_COUNT = 5;
 
 function slides(page: Page): Locator {
   return page.getByRole('dialog', { name: 'Welcome tour' });
@@ -52,6 +53,16 @@ async function readAllSteps(page: Page): Promise<string[]> {
     words.push(await pointerCard(page).innerText());
   }
   return words;
+}
+
+// Whether two parts of the page cover each other.
+async function doOverlap(first: Locator, second: Locator): Promise<boolean> {
+  const one = await first.boundingBox();
+  const other = await second.boundingBox();
+  if (one === null || other === null) throw new Error('Both parts must be drawn');
+  const isBeside = one.x + one.width <= other.x || other.x + other.width <= one.x;
+  const isAboveOrBelow = one.y + one.height <= other.y || other.y + other.height <= one.y;
+  return !isBeside && !isAboveOrBelow;
 }
 
 // The parts of the open slide's picture that reach outside the picture's box, by class name.
@@ -106,12 +117,12 @@ for (const size of [
       await openAppAtPicker(page);
       await pickMusic(page);
       await expect(slides(page)).toBeFocused();
-      await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
+      await expect(slides(page)).toContainText(`1/${WELCOME_COUNT}`);
       await expect(slides(page)).toContainText('Welcome to RobotBlocks Studio');
       expect(await controlsOffScreen(page)).toEqual([]);
 
       await slides(page).getByRole('button', { name: 'Next slide' }).click();
-      await expect(slides(page)).toContainText('Meet the turtle!');
+      await expect(slides(page)).toContainText('Play and Stop');
       await page.reload();
 
       // The workspace shows the app is ready.
@@ -127,6 +138,8 @@ for (const size of [
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openAppAtPicker(page);
       await pickMusic(page);
+      await page.keyboard.press('Escape');
+      await openTourFromToolbar(page);
 
       for (let slide = 1; slide <= SLIDE_COUNT; slide++) {
         await expect(slides(page)).toContainText(`${slide}/${SLIDE_COUNT}`);
@@ -137,6 +150,39 @@ for (const size of [
     });
   });
 }
+
+for (const size of [
+  { name: 'laptop', viewport: { width: 1280, height: 720 } },
+  { name: 'tablet', viewport: { width: 1024, height: 768 } },
+]) {
+  test(`on a ${size.name} the welcome card covers neither the stage nor the blocks`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size.viewport);
+    await openAppAtPicker(page);
+    await pickMusic(page);
+    const stage = page.locator('[data-rbs-target="stage"]');
+
+    for (let slide = 1; slide <= WELCOME_COUNT; slide++) {
+      await expect(slides(page)).toContainText(`${slide}/${WELCOME_COUNT}`);
+      expect(await doOverlap(slides(page), stage), `slide ${slide}`).toBe(false);
+      expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
+      if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
+    }
+  });
+}
+
+test('the Help menu opens all the slides', async ({ page }) => {
+  await openApp(page);
+
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  await page
+    .getByRole('menu', { name: 'Help' })
+    .getByRole('menuitem', { name: 'Take a tour' })
+    .click();
+
+  await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
+});
 
 test('on a phone the slides fill the screen as a sheet', async ({ browser }) => {
   const page = await browser.newPage({

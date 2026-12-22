@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "Ces blocs sont un petit programme. Fais glisser des blocs pour les assembler ou les séparer.",
+    "changeTitle": "Change une valeur",
+    "change": "Appuie sur un nombre dans un bloc et choisis-en un autre. Puis appuie sur Jouer pour voir ce qui a changé.",
+    "findBlocks": "Chaque palette contient des blocs. Ouvre-en une, puis fais glisser un bloc.",
+    "keepTitle": "Continue",
+    "keep": "Ton projet s’enregistre tout seul. Les exemples sont dans le menu sous son nom, et la visite complète est dans Aide."
+  },
   "slides": {
     "welcome": {
       "title": "Bienvenue dans RobotBlocks Studio",

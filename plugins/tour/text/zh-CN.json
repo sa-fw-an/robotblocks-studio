@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "这些积木是一个小程序。拖动积木可以拼接或拆开。",
+    "changeTitle": "改一个数值",
+    "change": "按积木里的数字，选另一个。再按播放，看看有什么变化。",
+    "findBlocks": "每个积木面板里都有积木。打开一个，再把积木拖出来。",
+    "keepTitle": "继续创作",
+    "keep": "你的项目会自动保存。示例在项目名称下的菜单里，完整导览在帮助里。"
+  },
   "slides": {
     "welcome": {
       "title": "欢迎来到 RobotBlocks Studio",

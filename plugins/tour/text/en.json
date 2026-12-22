@@ -131,6 +131,14 @@
     "keyF6": "F6",
     "keyTab": "Tab"
   },
+  "welcome": {
+    "snap": "These blocks are a small program. Drag blocks to snap them together or pull them apart.",
+    "changeTitle": "Change a value",
+    "change": "Press a number in a block and pick another one. Then press Play to see what changed.",
+    "findBlocks": "Each palette holds blocks. Open one, then drag a block out.",
+    "keepTitle": "Keep going",
+    "keep": "Your project saves by itself. Examples are in the menu under its name, and the full tour is in Help."
+  },
   "slides": {
     "welcome": {
       "title": "Welcome to RobotBlocks Studio",
