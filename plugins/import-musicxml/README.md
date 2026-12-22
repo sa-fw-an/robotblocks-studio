@@ -43,8 +43,8 @@ None. Import music's tool block is `import-song`'s.
   time; a mark on a note counts from that note's start. Notes before the first mark play at
   music's starting volume. Import music plays them in `set-volume`, `crescendo`, `decrescendo`,
   `accent` and `staccato` blocks.
-- **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
-  the nearest key, spelled by the key.
+- **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter`, like
+  0.5, plays as its written pitch in a `music.transpose` block.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
   a chord can be tied alone. A file that writes only `<tied>` is read the same way.
 - **Transposing instruments:** a `<transpose>` (`diatonic` letters and `chromatic` semitones, and

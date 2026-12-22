@@ -20,7 +20,8 @@ const MARK_VOLUMES = new Map([
 // a pitch is named by its letter, signs and octave, a drum by its staff place, and bars play once each.
 const TOOLS: ReaderTools = {
   writtenPitch: (letter, alter, octave) => {
-    const signs = alter > 0 ? '#'.repeat(alter) : 'b'.repeat(-alter);
+    const signCount = Math.trunc(alter);
+    const signs = signCount > 0 ? '#'.repeat(signCount) : 'b'.repeat(-signCount);
     const key = 12 + octave * 12 + (LETTER_STEPS[letter] ?? 0) + alter;
     return { key, pitch: { name: letter + signs, octave } };
   },
