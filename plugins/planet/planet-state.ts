@@ -122,6 +122,12 @@ export function toggleMenu(api: PluginApi): void {
   planet.show(planet.readShown() === 'menu' ? 'nothing' : 'menu');
 }
 
+/** Opens Settings, where the server address is. Settings opens under the Planet page, so that closes first. */
+export function openServerSettings(api: PluginApi): void {
+  findPlanet(api).show('nothing');
+  api.tools.openSettings();
+}
+
 /** The Home tile's press: opens Planet at Explore. */
 export function openExplore(api: PluginApi): void {
   findPlanet(api).show('explore');

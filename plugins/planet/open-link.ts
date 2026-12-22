@@ -1,6 +1,7 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import { findPlanet } from './planet-state';
+import { NO_ANSWER, isFixedInSettings } from './planet-request';
+import { findPlanet, openServerSettings } from './planet-state';
 import { openTask } from './tools/explore-tasks';
 
 /** What a link to the app asks of Planet: the project to open, by its repo, and whether to play it. */
@@ -49,6 +50,42 @@ function offerPlay(api: PluginApi): void {
   });
 }
 
+// The link is gone from the address by now, so its notification offers what helps: Settings, or another try.
+function tellProblem(api: PluginApi, link: PlanetLink, problem: string): void {
+  if (isFixedInSettings(problem)) {
+    const act = () => {
+      openServerSettings(api);
+    };
+    const words = problem === 'problems.off' ? problem : 'link.notConnected';
+    api.notify(words, { kind: 'warning', action: { label: 'page.openSettings', act } });
+  } else if (problem === NO_ANSWER) {
+    const act = () => {
+      void openLink(api, link);
+    };
+    api.notify(problem, { kind: 'warning', action: { label: 'page.tryAgain', act } });
+  } else {
+    api.notify(problem, { kind: 'warning' });
+  }
+}
+
+async function openLink(api: PluginApi, link: PlanetLink): Promise<void> {
+  const server = api.services.get<ServerCheckService>('server-check');
+  const parts = { api, server, planet: findPlanet(api) };
+  const key = await openTask(parts, { repoName: link.repoName, title: link.repoName });
+  if (key.startsWith('problems.')) {
+    tellProblem(api, link, key);
+  } else if (key !== 'done.opened') {
+    api.notify(key);
+  } else if (link.isPlaying) {
+    offerPlay(api);
+    // On a later visit Home covers the window as the app opens, so the offer comes again once it closes.
+    const stopListening = api.messages.on('app.homeClosed', () => {
+      stopListening();
+      offerPlay(api);
+    });
+  }
+}
+
 /** Opens the Planet project the page's address names, as Explore's Open does, then offers to play it when the link asks. */
 export async function openLinkedProject(api: PluginApi): Promise<void> {
   // Plugins also start in Node for tests, where there is no page address to read.
@@ -56,18 +93,5 @@ export async function openLinkedProject(api: PluginApi): Promise<void> {
   const link = readPlanetLink(location.search);
   if (link === undefined) return;
   forgetLink();
-  const server = api.services.get<ServerCheckService>('server-check');
-  const parts = { api, server, planet: findPlanet(api) };
-  const key = await openTask(parts, { repoName: link.repoName, title: link.repoName });
-  if (key !== 'done.opened') {
-    api.notify(key, { kind: key.startsWith('problems.') ? 'warning' : 'info' });
-    return;
-  }
-  if (!link.isPlaying) return;
-  offerPlay(api);
-  // On a later visit Home covers the window as the app opens, so the offer comes again once it closes.
-  const stopListening = api.messages.on('app.homeClosed', () => {
-    stopListening();
-    offerPlay(api);
-  });
+  await openLink(api, link);
 }

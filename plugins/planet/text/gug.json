@@ -9,7 +9,9 @@
     "screens": "Ehechauka",
     "back": "Ejevy che proyecto-pe",
     "tutorial": "Mba’éichapa omba’apo",
-    "search": "Eheka proyecto ha tapicha"
+    "search": "Eheka proyecto ha tapicha",
+    "openSettings": "Embojuruja Ñemboheko",
+    "tryAgain": "Eñeha'ã jey"
   },
   "screens": {
     "explore": "Ehecha",
@@ -42,7 +44,14 @@
     "loading": "Ojeheka proyecto…",
     "emptyTitle": "Ndojejuhúi proyecto",
     "emptyText": "Eñeha’ã ambue ñe’ẽ reheve, térã ambue etiqueta.",
-    "keptHere": "Ndaikatúi oñeg̃uahẽ Planeta-pe. Ko’ãva ha’e proyecto ko navegador ohecha va’ekue ipahaitépe."
+    "keptHere": "Ndaikatúi oñeg̃uahẽ Planeta-pe. Ko’ãva ha’e proyecto ko navegador ohecha va’ekue ipahaitépe.",
+    "notConnectedTitle": "Planeta ndojoajúi",
+    "offTitle": "Ko servidor ndorekói Planeta",
+    "offlineTitle": "Ndereíri internet-pe",
+    "offlineText": "Reike jeývo internet-pe, umi proyecto oñemoherakuãva ojehecha jeýta.",
+    "failedTitle": "Umi proyecto noñemyenyhẽi",
+    "firstTitle": "Noñemoherakuãi gueteri mba’eve",
+    "firstText": "Emoherakuã peteĩ ne proyecto ha ojehecháta ko’ápe."
   },
   "card": {
     "by": "{maker} rembiapo",
@@ -223,7 +232,7 @@
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra."
   },
   "problems": {
-    "off": "Planeta ogue hína. Emyendy Ñemboheko-pe.",
+    "off": "Ko servidor omba’apo Planeta’ỹre. Eiporavo ambue Ñemboheko-pe.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
     "wrongKey": "Ko navegador ndaikatúi omoambue upe proyecto.",
@@ -235,10 +244,12 @@
     "noGoingBack": "Rejevy hag̃ua oikotevẽ Ñongatuha kyta plugin. Embojuruja upe momento hendaguépe.",
     "tooManyWaiting": "5 ñongatupyre oha’arõma oñembojoja hag̃ua. Eike internet-pe emondo hag̃ua raẽ.",
     "stillWaiting": "Ko proyecto oha’arõ raẽ oike hag̃ua internet-pe.",
-    "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey."
+    "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey.",
+    "notConnected": "Planeta oikotevẽ peteĩ servidor. Emoĩ hu’ãha Ñemboheko-pe."
   },
   "link": {
     "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",
-    "play": "Embopu"
+    "play": "Embopu",
+    "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi. Emoĩ peteĩ servidor Ñemboheko-pe, upéi embojuruja jey joaju."
   }
 }

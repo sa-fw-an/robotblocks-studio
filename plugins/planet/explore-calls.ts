@@ -1,6 +1,6 @@
 import type { ServerCheckService } from '../server-check/services';
 import { findKeptList, keepList } from './browse-cache';
-import { askPlanet, checked, fetchPlanet } from './planet-request';
+import { askPlanet, checked, fetchPlanet, isFixedInSettings } from './planet-request';
 import type { Answer } from './planet-request';
 import { readLikes, readProjectPage, readTagManifest } from './read-projects';
 import type { ProjectPage, TagChoice } from './read-projects';
@@ -37,7 +37,8 @@ function listed(answer: Answer<unknown>, isKeptHere: boolean): Answer<ListedPage
   return page.isOk ? { isOk: true, value: { ...page.value, isKeptHere } } : page;
 }
 
-/** One page of the projects shown on Planet. When Planet can't be reached, the first page as last seen here. */
+/** One page of the projects shown on Planet. When Planet can't be reached, the first page as last seen here.
+ * With no server that has Planet, no projects: opening one could not work. */
 export async function listProjects(
   server: ServerCheckService,
   query: ListQuery,
@@ -47,6 +48,7 @@ export async function listProjects(
     keepList(query, answer.value);
     return listed(answer, false);
   }
+  if (isFixedInSettings(answer.problem)) return answer;
   const kept = findKeptList(query);
   return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
 }

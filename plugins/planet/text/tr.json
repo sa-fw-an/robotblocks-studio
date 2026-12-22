@@ -9,7 +9,9 @@
     "screens": "Göster",
     "back": "Projeme geri dön",
     "tutorial": "Nasıl çalışır",
-    "search": "Proje ve kişi ara"
+    "search": "Proje ve kişi ara",
+    "openSettings": "Ayarlar'ı aç",
+    "tryAgain": "Yeniden dene"
   },
   "screens": {
     "explore": "Keşfet",
@@ -42,7 +44,14 @@
     "loading": "Projeler bulunuyor…",
     "emptyTitle": "Proje bulunamadı",
     "emptyText": "Başka kelimeler ya da başka bir etiket dene.",
-    "keptHere": "Gezegen'e ulaşılamıyor. Bunlar, bu tarayıcının geçen sefer gördüğü projeler."
+    "keptHere": "Gezegen'e ulaşılamıyor. Bunlar, bu tarayıcının geçen sefer gördüğü projeler.",
+    "notConnectedTitle": "Gezegen bağlı değil",
+    "offTitle": "Bu sunucuda Gezegen yok",
+    "offlineTitle": "Çevrimdışısın",
+    "offlineText": "Yeniden çevrimiçi olduğunda paylaşılan projeler görünür.",
+    "failedTitle": "Projeler yüklenmedi",
+    "firstTitle": "Henüz bir şey paylaşılmadı",
+    "firstText": "Projelerinden birini paylaş, burada görünsün."
   },
   "card": {
     "by": "yapan: {maker}",
@@ -223,7 +232,7 @@
     "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir."
   },
   "problems": {
-    "off": "Gezegen kapalı. Onu Ayarlar'dan aç.",
+    "off": "Bu sunucu Gezegen olmadan çalışıyor. Ayarlar'dan başka birini seç.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
     "wrongKey": "Bu tarayıcı o projeyi değiştiremez.",
@@ -235,10 +244,12 @@
     "noGoingBack": "Geri gitmek için Kayıt noktaları eklentisi gerekir. Onun yerine anı aç.",
     "tooManyWaiting": "Zaten 5 kayıt eşitlenmeyi bekliyor. Önce onları göndermek için çevrimiçi ol.",
     "stillWaiting": "Bu proje önce çevrimiçi olmayı bekliyor.",
-    "other": "Sunucuda bir şeyler ters gitti. Yeniden dene."
+    "other": "Sunucuda bir şeyler ters gitti. Yeniden dene.",
+    "notConnected": "Gezegen'in bir sunucuya ihtiyacı var. Adresini Ayarlar'da ekle."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",
-    "play": "Çal"
+    "play": "Çal",
+    "notConnected": "Bu bağlantı Gezegen'deki bir projeyi açar, ama Gezegen bağlı değil. Ayarlar'da bir sunucu ekle, sonra bağlantıyı yeniden aç."
   }
 }
