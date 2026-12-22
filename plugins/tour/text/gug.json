@@ -76,6 +76,7 @@
     "flow": "Syry",
     "action": "Apopy",
     "graphics": "Ta’ãnga",
+    "guide": "Mboguataha",
     "blockHelp": "Bloque ñepytyvõ",
     "shortcuts": "Tecla pya’e",
     "about": "Rehegua",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Ñepytyvõ",
-      "text": "Votõ Ñepytyvõ ombojuruja Bloque ñepytyvõ, he’íva mba’épa ojapo peteĩteĩ bloque, Tecla pya’e, opavave tecla reheve, ha Rehegua. Eikutu ? peteĩ bloque ári emoñe’ẽ hag̃ua iñepytyvõ."
+      "text": "Votõ Ñepytyvõ ombojuruja Bloque ñepytyvõ, he’íva mba’épa ojapo peteĩteĩ bloque, Tecla pya’e, opavave tecla reheve, ha Rehegua. Eikutu ? peteĩ bloque ári emoñe’ẽ hag̃ua iñepytyvõ. Mboguatahápe oĩ kuatiarogue mbyky emoñeʼẽ hag̃ua, ha bloque rehaʼã hag̃ua."
     },
     "keys": {
       "title": "Teclado",

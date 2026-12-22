@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Ñepytyvõ",
+      "guide": "Mboguataha",
       "blockHelp": "Bloque ñepytyvõ",
       "shortcuts": "Tecla pya’e",
       "about": "Rehegua"
+    },
+    "guide": {
+      "title": "Mboguataha",
+      "close": "Emboty mboguataha",
+      "search": "Eheka mboguatahápe",
+      "noMatches": "Ndaipóri kuatiarogue ojoguáva reheka vaʼekuépe.",
+      "allPages": "Opaite kuatiarogue",
+      "previous": "Mboyvegua",
+      "next": "Upeigua",
+      "blocksHidden": "Oĩ koʼã bloque ndaipóriva koʼág̃a ne paletakuérape. Rereko hag̃ua, eiporavo ambue mbaʼe ápe: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Bloque ñepytyvõ",

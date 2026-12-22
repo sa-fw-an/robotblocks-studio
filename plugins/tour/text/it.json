@@ -76,6 +76,7 @@
     "flow": "Flusso",
     "action": "Azione",
     "graphics": "Grafica",
+    "guide": "Guida",
     "blockHelp": "Aiuto sui blocchi",
     "shortcuts": "Scorciatoie da tastiera",
     "about": "Informazioni",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Aiuto",
-      "text": "Il pulsante Aiuto apre Aiuto sui blocchi, che dice cosa fa ogni blocco, Scorciatoie da tastiera, con tutti i tasti, e Informazioni. Premi ? su un blocco per leggere il suo aiuto."
+      "text": "Il pulsante Aiuto apre Aiuto sui blocchi, che dice cosa fa ogni blocco, Scorciatoie da tastiera, con tutti i tasti, e Informazioni. Premi ? su un blocco per leggere il suo aiuto. La sua Guida ha pagine brevi da leggere, con blocchi da provare."
     },
     "keys": {
       "title": "Tastiera",

@@ -121,9 +121,10 @@ export function ProjectMenuPicture({ find }: { find: Find }): ReactNode {
 
 // The Help button's menu, in its order and with its icons.
 const HELP_MENU: PictureRow[] = [
+  { icon: 'book', words: 'guide' },
   { icon: 'blocks', words: 'blockHelp' },
   { icon: 'keyboard', words: 'shortcuts' },
-  { icon: 'book', words: 'about' },
+  { icon: 'info', words: 'about' },
 ];
 
 /** The end of the toolbar with the Help button lit and its menu open under it. */

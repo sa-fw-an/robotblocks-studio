@@ -76,6 +76,7 @@
     "flow": "Flux",
     "action": "Action",
     "graphics": "Graphismes",
+    "guide": "Guide",
     "blockHelp": "Aide des blocs",
     "shortcuts": "Raccourcis clavier",
     "about": "À propos",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Aide",
-      "text": "Le bouton Aide ouvre Aide des blocs, qui dit ce que fait chaque bloc, Raccourcis clavier, avec toutes les touches, et À propos. Appuie sur ? sur un bloc pour lire son aide."
+      "text": "Le bouton Aide ouvre Aide des blocs, qui dit ce que fait chaque bloc, Raccourcis clavier, avec toutes les touches, et À propos. Appuie sur ? sur un bloc pour lire son aide. Son Guide a de courtes pages à lire, avec des blocs à essayer."
     },
     "keys": {
       "title": "Clavier",

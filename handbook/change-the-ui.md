@@ -249,6 +249,31 @@ projectMenuItems: [
 
 `label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`.
 
+## Add a page to the Guide
+
+Help › Guide shows short pages for people who make projects. Any plugin can add some. List them in `main.ts`:
+
+```ts
+helpPages: [
+  {
+    name: 'waves',
+    words: 'wiggle.waves',
+    parts: [
+      { words: 'wiggle.waves.first', isSteps: true, example: { name: 'wiggle.double' } },
+    ],
+  },
+],
+```
+
+- `words` is a full text key. A page has `title` and `about` under it, and a part has `title` and `text`.
+- Each line of a `text` is a paragraph, or a numbered step with `isSteps`.
+- Never type the name of a button or a block. Write its full text key in braces, like `{window.play}` or
+  `{logic.repeat.label}`, and the page shows the words the app shows, in every language.
+- `example` is a small stack, written like a template. The reader can drag it out or tap it. While the palettes hide
+  one of its blocks, it is only a picture, with a line on how to get the blocks.
+
+The app's own pages are in `plugins/guide/`.
+
 ## Add a keyboard shortcut
 
 A plugin can give an Alt shortcut, like Alt+E. List it in `main.ts`:

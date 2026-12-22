@@ -28,6 +28,7 @@ It imports nothing from the other layers.
 | `pieces.ts` | buttons, panels, status items and Home tiles (`home`) a plugin puts in the window; buttons in the stage window's header (`stage.buttons`); a toolbar button can be ready, greyed with a reason, or hidden (`watchButton`); the first-visit intro (`intro` space, `IntroProps`: the base owns Skip, the fade into the next screen, reduced motion and the still fallback) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
 | `shortcuts.ts` | `ShortcutDefinition`: a plugin's Alt shortcut, like Alt+E. Its `keys` are Alt and one letter or digit, with Shift if wanted, read by where the key sits. It does nothing while typing, and the base's own keys always win. Help › Keyboard shortcuts lists it with the plugin's words |
+| `help-pages.ts` | `HelpPageDefinition`: a page a plugin adds to Help › Guide, with words and stacks of blocks to try |
 | `name-key.ts` | `nameKey`, the rule for when two names in name slots match |
 
 ## Rules

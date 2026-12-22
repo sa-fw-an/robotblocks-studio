@@ -156,6 +156,7 @@ function drawToolbar(
       helpButton={
         <HelpButton
           findText={props.findText}
+          guide={props.guide}
           blockHelp={props.blockHelp}
           showBlocks={() => {
             settings.choosePhoneView('blocks');

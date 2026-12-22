@@ -76,6 +76,7 @@
     "flow": "Flow",
     "action": "Action",
     "graphics": "Graphics",
+    "guide": "Guide",
     "blockHelp": "Block help",
     "shortcuts": "Keyboard shortcuts",
     "about": "About",
@@ -206,7 +207,7 @@
     },
     "help": {
       "title": "Help",
-      "text": "The Help button opens Block help, which says what each block does, Keyboard shortcuts, with every key, and About. Press ? on a block to read its help."
+      "text": "The Help button opens Block help, which says what each block does, Keyboard shortcuts, with every key, and About. Press ? on a block to read its help. The Guide there has short pages to read, with blocks to try."
     },
     "keys": {
       "title": "Keyboard",

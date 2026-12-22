@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "도움말",
+      "guide": "안내서",
       "blockHelp": "블록 도움말",
       "shortcuts": "키보드 단축키",
       "about": "정보"
+    },
+    "guide": {
+      "title": "안내서",
+      "close": "안내서 닫기",
+      "search": "안내서에서 찾기",
+      "noMatches": "찾는 말과 맞는 쪽이 없어요.",
+      "allPages": "모든 쪽",
+      "previous": "이전",
+      "next": "다음",
+      "blocksHidden": "이 블록 중 일부는 지금 팔레트에 없어요. 쓰려면 여기에서 다른 것을 고르세요: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "블록 도움말",

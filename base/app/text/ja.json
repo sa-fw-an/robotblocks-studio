@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "説明",
+      "guide": "ガイド",
       "blockHelp": "ブロックの説明",
       "shortcuts": "キーボードのショートカット",
       "about": "このアプリについて"
+    },
+    "guide": {
+      "title": "ガイド",
+      "close": "ガイドを閉じる",
+      "search": "ガイドの中を探す",
+      "noMatches": "合うページがありません。",
+      "allPages": "すべてのページ",
+      "previous": "前へ",
+      "next": "次へ",
+      "blocksHidden": "このブロックの一部は、今のパレットにありません。使うには、ここで別のものを選んでください: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "ブロックの説明",

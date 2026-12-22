@@ -192,9 +192,20 @@
     },
     "help": {
       "open": "せつめい",
+      "guide": "ガイド",
       "blockHelp": "ブロックの せつめい",
       "shortcuts": "キーボードのショートカット",
       "about": "RobotBlocks Studio に ついて"
+    },
+    "guide": {
+      "title": "ガイド",
+      "close": "ガイドを とじる",
+      "search": "ガイドの なかを さがす",
+      "noMatches": "あう ページが ありません。",
+      "allPages": "すべての ページ",
+      "previous": "まえへ",
+      "next": "つぎへ",
+      "blocksHidden": "この ブロックの いくつかは、いまの パレットに ありません。つかうには、ここで べつの ものを えらんでね: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "ブロックの せつめい",

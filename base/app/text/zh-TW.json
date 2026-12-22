@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "說明",
+      "guide": "指南",
       "blockHelp": "積木說明",
       "shortcuts": "鍵盤快速鍵",
       "about": "關於"
+    },
+    "guide": {
+      "title": "指南",
+      "close": "關閉指南",
+      "search": "在指南中尋找",
+      "noMatches": "沒有符合的頁面。",
+      "allPages": "所有頁面",
+      "previous": "上一頁",
+      "next": "下一頁",
+      "blocksHidden": "其中一些積木現在不在你的積木盒裡。想用它們，請在這裡選別的：{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "積木說明",

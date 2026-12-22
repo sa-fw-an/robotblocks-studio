@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Ajuda",
+      "guide": "Guia",
       "blockHelp": "Ajuda dos blocos",
       "shortcuts": "Atalhos de teclado",
       "about": "Sobre"
+    },
+    "guide": {
+      "title": "Guia",
+      "close": "Fechar o guia",
+      "search": "Buscar no guia",
+      "noMatches": "Nenhuma página combina com sua busca.",
+      "allPages": "Todas as páginas",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "blocksHidden": "Alguns destes blocos não estão nas suas paletas agora. Para tê-los, escolha outra coisa em {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Ajuda dos blocos",

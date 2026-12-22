@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "Hilfe",
+      "guide": "Anleitung",
       "blockHelp": "Blockhilfe",
       "shortcuts": "Tastaturkürzel",
       "about": "Über"
+    },
+    "guide": {
+      "title": "Anleitung",
+      "close": "Anleitung schließen",
+      "search": "Anleitung durchsuchen",
+      "noMatches": "Keine Seite passt zu deiner Suche.",
+      "allPages": "Alle Seiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "blocksHidden": "Einige dieser Blöcke sind gerade nicht in deinen Paletten. Um sie zu bekommen, wähle etwas anderes unter {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blockhilfe",

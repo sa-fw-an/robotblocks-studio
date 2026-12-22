@@ -163,9 +163,20 @@
     },
     "help": {
       "open": "ช่วยเหลือ",
+      "guide": "คู่มือ",
       "blockHelp": "วิธีใช้บล็อก",
       "shortcuts": "แป้นพิมพ์ลัด",
       "about": "เกี่ยวกับ"
+    },
+    "guide": {
+      "title": "คู่มือ",
+      "close": "ปิดคู่มือ",
+      "search": "ค้นหาในคู่มือ",
+      "noMatches": "ไม่มีหน้าที่ตรงกับคำค้น",
+      "allPages": "ทุกหน้า",
+      "previous": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "blocksHidden": "บล็อกบางอันยังไม่แสดงในจานบล็อกของคุณ ถ้าอยากได้ ให้เลือกอย่างอื่นใน {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "วิธีใช้บล็อก",
