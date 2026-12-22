@@ -14,12 +14,13 @@ export type OpenChoice = 'replace' | 'merge';
 /** A "Replace or merge?" question waiting for the user. Undefined is Cancel. */
 export type OpenQuestion = { title: string; answer: (choice: OpenChoice | undefined) => void };
 
-/** Asks "Replace or merge?" and waits. An open project without blocks has nothing to keep, so it is replaced at once. */
+/** Asks "Replace or merge?" and waits. An open project with no blocks, or only its untouched
+    first blocks, has nothing to keep, so it is replaced at once. */
 export function useOpenChoice(storage: ProjectStorage) {
   const [question, setQuestion] = useState<OpenQuestion>();
   function askHowToOpen(title: string): Promise<OpenChoice | undefined> {
-    if (Object.keys(storage.currentProject().blocks).length === 0)
-      return Promise.resolve('replace');
+    const hasBlocks = Object.keys(storage.currentProject().blocks).length > 0;
+    if (!hasBlocks || storage.isCurrentBlank()) return Promise.resolve('replace');
     return new Promise((resolve) => {
       setQuestion({
         title,

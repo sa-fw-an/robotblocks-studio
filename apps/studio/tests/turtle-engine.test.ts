@@ -102,6 +102,9 @@ async function startTurtles(
   });
   const problems = base.program.open(makeProjectText(stacks, plugged));
   if (problems.length > 0) throw new Error(`The project has problems: ${JSON.stringify(problems)}`);
+  // The turtles waiting before Play come once the opened message arrives. These tests are about what a run books.
+  await Promise.resolve();
+  stage.bookings.length = 0;
   return { base, clock, stage };
 }
 
@@ -132,6 +135,8 @@ test('Turtle drawings are booked on the clock (not drawn "now"), checked with a 
   await runLive(run);
 
   expect(bookingTimes(run.stage)).toEqual([
+    // Play takes the waiting turtle off, then its stack puts it at home.
+    ['hideSprite', 0],
     ['showSprite', 0],
     ['draw', 0],
     ['showSprite', 0],
@@ -152,6 +157,8 @@ test("Play puts every start stack's turtle at home before any of its blocks run"
       : booking.kind,
   );
   expect(places).toEqual([
+    'hideSprite',
+    'hideSprite',
     { id: 'turtle.s1', time: 0, at: { x: 0, y: 0 }, heading: 0 },
     { id: 'turtle.s2', time: 0, at: { x: 0, y: 0 }, heading: 0 },
   ]);
@@ -165,7 +172,10 @@ test('a headless run books the same drawings at the same times as a live run', a
   await runLive(live);
   await runHeadless(headless.base.runParts, { seed: 1 });
 
-  expect(headless.stage.bookings).toEqual(live.stage.bookings);
+  // Only the live run has a waiting turtle to take off its stage first.
+  const [first, ...drawings] = live.stage.bookings;
+  expect(first).toEqual({ at: 0, kind: 'hideSprite', id: 'turtle.s1' });
+  expect(headless.stage.bookings).toEqual(drawings);
 });
 
 test('Step mode moves every turtle one block at a time, in the fixed order.', async () => {

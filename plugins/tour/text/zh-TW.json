@@ -46,7 +46,7 @@
       "open": "開啟…",
       "openHelp": "從「我的專案」或檔案開啟專案。",
       "newProject": "新增",
-      "newProjectHelp": "從空白的工作區開始。",
+      "newProjectHelp": "從幾個積木開始。",
       "examples": "範例…",
       "examplesHelp": "做好的專案，可以播放也可以修改。",
       "savePoints": "存檔點…",
@@ -64,7 +64,7 @@
     "savedJustNow": "剛剛儲存",
     "continue": "繼續",
     "newProject": "新專案",
-    "newProjectAbout": "從空白的工作區開始",
+    "newProjectAbout": "從幾個積木開始",
     "examples": "範例",
     "examplesAbout": "打開一個可以直接播放的專案",
     "planet": "星球",
@@ -130,6 +130,14 @@
     "right": "右轉",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "這些積木是一個小程式。拖動積木可以接上或拆開。",
+    "changeTitle": "改一個數值",
+    "change": "按積木裡的數字，選另一個。再按「播放」，看看有什麼變化。",
+    "findBlocks": "每個調色盤裡都有積木。打開一個，再把積木拖出來。",
+    "keepTitle": "繼續創作",
+    "keep": "你的專案會自動儲存。範例在專案名稱下的選單裡，完整導覽在「說明」裡。"
   },
   "slides": {
     "welcome": {

@@ -16,9 +16,9 @@ export default definePlugin({
   ],
   start(api) {
     const tour = startTourState(api);
-    // Only the first visit opens the welcome tour by itself. After that, Help's item opens it.
+    // Only the first visit gets the short welcome tour. After that, Help's item opens all the slides.
     api.messages.on('app.welcomed', () => {
-      tour.openSlides();
+      tour.openWelcome();
     });
   },
 });

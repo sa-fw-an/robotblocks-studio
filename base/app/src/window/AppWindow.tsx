@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { Notifications } from '../notifications/Notifications';
 import { HomeScreen } from '../start/HomeScreen';
 import { useAppAddress } from './use-app-address';
@@ -8,6 +9,7 @@ import { useStoredOpener } from './use-stored-opener';
 import { SkipLinks } from './SkipLinks';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import { EmptyHint } from './EmptyHint';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import { useFailureNotices } from './failure-notices';
@@ -128,6 +130,18 @@ type ToolbarSettings = {
   openHome: () => void;
 };
 
+// The block lands in the workspace, so on a phone the Blocks tab must show before the editor can place it.
+function startBlockAdder(props: AppWindowProps, choosePhoneView: (view: PhoneView) => void) {
+  const { addStartBlock } = props;
+  if (addStartBlock === undefined) return undefined;
+  return () => {
+    flushSync(() => {
+      choosePhoneView('blocks');
+    });
+    addStartBlock();
+  };
+}
+
 function drawToolbar(
   props: AppWindowProps,
   parts: PieceParts,
@@ -138,6 +152,7 @@ function drawToolbar(
       {...props}
       slowSeconds={settings.slowSeconds}
       openHome={settings.openHome}
+      addStartBlock={startBlockAdder(props, settings.choosePhoneView)}
       projectTitle={<ProjectTitle {...props} />}
       registry={props.kernel.registry}
       parts={parts}
@@ -215,6 +230,12 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
   return (
     <WindowMiddle
       {...props}
+      workspace={
+        <>
+          {props.workspace}
+          <EmptyHint {...props} />
+        </>
+      }
       registry={props.kernel.registry}
       parts={parts}
       toolParts={{ ...props, store: props.toolStore }}

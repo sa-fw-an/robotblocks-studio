@@ -2,18 +2,21 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { listShownSteps, readViewport } from './tour-steps';
 import type { TourStep } from './tour-steps';
 
-/** What the tour shows now: nothing, the slides at one slide, or pointer steps that go back to that slide. */
+/** What the tour shows now: nothing, the short welcome at one slide, all the slides at one slide, or pointer steps that go back to that slide. */
 type TourView =
   | { kind: 'closed' }
+  | { kind: 'welcome'; slide: number }
   | { kind: 'slides'; slide: number }
   | { kind: 'pointer'; steps: readonly TourStep[]; backToSlide: number };
 
-/** The tour now. Help's item and the welcome open its slides; a slide's "Show me" starts pointer steps. */
+/** The tour now. The first visit opens its short welcome, and Help's item all its slides; a slide's "Show me" starts pointer steps. */
 export type TourState = {
   read: () => TourView;
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  /** Opens the slides at the first one. While the tour shows, nothing happens. */
+  /** Opens the short welcome of the first visit. */
+  openWelcome: () => void;
+  /** Opens all the slides at the first one, also in place of the welcome. While they show, nothing happens. */
   openSlides: () => void;
   goToSlide: (slide: number) => void;
   /** Points at each step whose target can be seen now, then comes back to this slide. With none, nothing happens. */
@@ -43,11 +46,14 @@ function makeTourState(): TourState {
         listeners.delete(listener);
       };
     },
+    openWelcome: () => {
+      change({ kind: 'welcome', slide: 0 });
+    },
     openSlides: () => {
-      if (view.kind === 'closed') change({ kind: 'slides', slide: 0 });
+      if (view.kind === 'closed' || view.kind === 'welcome') change({ kind: 'slides', slide: 0 });
     },
     goToSlide: (slide) => {
-      if (view.kind === 'slides') change({ kind: 'slides', slide });
+      if (view.kind === 'slides' || view.kind === 'welcome') change({ kind: view.kind, slide });
     },
     // Worked out once, as the steps start, so the step count stays the same all the way through.
     pointAt: (steps) => {
@@ -71,7 +77,7 @@ export function startTourState(api: PluginApi): TourState {
   return tour;
 }
 
-/** Opens the tour's slides: the Help menu's item does this. */
+/** Opens all the tour's slides: the Help menu's item does this. */
 export function openTour(api: PluginApi): void {
   findTour(api).openSlides();
 }

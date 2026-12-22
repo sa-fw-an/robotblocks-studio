@@ -52,6 +52,7 @@ type Progress = { distance: number; isDone: boolean; linesDone: number };
 
 // Each piece draws the next part of the lines, in the order the turtle went, and puts the turtle where it has got to.
 function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): void {
+  const stage = ctx.service<StageService>('stage');
   const turtle = turtleOfStack(ctx, step.stack);
   const length = travelLength(step.pieces);
   const count = Math.min(MOST_PIECES, Math.max(1, Math.ceil(seconds / PIECE_SECONDS)));
@@ -63,12 +64,11 @@ function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): v
     drawLinesUpTo(ctx, step, time, progress);
     const share = (index + 1) / count;
     const heading = normalHeading(step.heading - step.turned * (1 - share));
-    showTurtleAt(ctx, turtle, time, {
+    showTurtleAt(stage, turtle, time, {
       ...pointAfter(step.pieces, length * share, step.end),
       heading,
     });
   }
-  const stage = ctx.service<StageService>('stage');
   const lastTime = at + ((count - 1) / count) * seconds;
   for (const drawing of step.drawingsAfter) stage.draw(lastTime, drawing);
 }

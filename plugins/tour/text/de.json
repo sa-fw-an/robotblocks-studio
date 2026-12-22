@@ -46,7 +46,7 @@
       "open": "Öffnen…",
       "openHelp": "Ein Projekt aus Meine Projekte oder aus einer Datei.",
       "newProject": "Neu",
-      "newProjectHelp": "Mit einem leeren Arbeitsplatz anfangen.",
+      "newProjectHelp": "Mit ein paar Blöcken anfangen.",
       "examples": "Beispiele…",
       "examplesHelp": "Fertige Projekte zum Spielen und Verändern.",
       "savePoints": "Speicherpunkte…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Gerade gespeichert",
     "continue": "Weitermachen",
     "newProject": "Neues Projekt",
-    "newProjectAbout": "Mit einem leeren Arbeitsplatz anfangen",
+    "newProjectAbout": "Mit ein paar Blöcken anfangen",
     "examples": "Beispiele",
     "examplesAbout": "Öffne ein Projekt, das schon fertig zum Spielen ist",
     "planet": "Planet",
@@ -130,6 +130,14 @@
     "right": "rechts",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Diese Blöcke sind ein kleines Programm. Zieh Blöcke, um sie zusammenzustecken oder zu trennen.",
+    "changeTitle": "Ändere einen Wert",
+    "change": "Drück auf eine Zahl in einem Block und wähl eine andere. Drück dann Spielen und sieh, was sich geändert hat.",
+    "findBlocks": "Jede Palette enthält Blöcke. Öffne eine und zieh einen Block heraus.",
+    "keepTitle": "Mach weiter",
+    "keep": "Dein Projekt speichert sich selbst. Beispiele sind im Menü unter seinem Namen, die ganze Tour ist in der Hilfe."
   },
   "slides": {
     "welcome": {
