@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
+    "errorDetails": {
+      "copy": "نسخ تفاصيل الخطأ",
+      "copied": "نُسخت تفاصيل الخطأ. لا تحوي أي شيء من مشروعك.",
+      "notCopied": "تعذّر نسخ تفاصيل الخطأ. منع المتصفح ذلك."
+    },
     "languageName": "العربية",
     "direction": "rtl",
     "paletteWidth": "عرض شريط اللوحات",

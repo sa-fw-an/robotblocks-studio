@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "なにか うまく いきませんでした。なんども おきる ときは ページを よみこみなおしてね。",
+    "errorDetails": {
+      "copy": "エラーの くわしい ことを コピー",
+      "copied": "エラーの くわしい ことを コピーしました。プロジェクトの なかみは はいっていません。",
+      "notCopied": "コピーできませんでした。ブラウザーが とめました。"
+    },
     "languageName": "にほんご",
     "direction": "ltr",
     "paletteWidth": "パレット バーの はば",

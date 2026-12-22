@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Ihe adịghị mma mere. Ọ bụrụ na ọ na-eme ọzọ, bugharịa peeji ahụ.",
+    "errorDetails": {
+      "copy": "Detuo nkọwa njehie",
+      "copied": "E detuola nkọwa njehie. O nweghị ihe ọ bụla sitere na ọrụ gị.",
+      "notCopied": "E nweghị ike idetuo nkọwa njehie. Ihe nchọgharị gbochiri ya."
+    },
     "spaces": {
       "toolbar": "Ogwe ngwaọrụ",
       "palettes": "Paletị",

@@ -9,6 +9,7 @@ import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import { copyErrorDetails } from './error-details';
 import { useFailureNotices } from './failure-notices';
 import { useFileDrop } from './use-file-drop';
 import { useLayoutSize } from './layout-size';
@@ -93,7 +94,7 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   });
   const fileDrop = useFileDrop(files.openFile);
   useDrawingFrames(props.engine);
-  useFailureNotices(props.notifications, props.findText);
+  useFailureNotices(props);
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
@@ -204,7 +205,11 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
       {...props}
       registry={props.kernel.registry}
       parts={parts}
-      toolParts={{ ...props, store: props.toolStore }}
+      toolParts={{
+        ...props,
+        store: props.toolStore,
+        copyErrorDetails: (error) => void copyErrorDetails(props, error),
+      }}
       phoneStatusBar={middle.isPhone ? middle.statusBar : undefined}
       tellBlocksAdded={middle.phone.closePalettes}
       openPhonePalettes={middle.phone.openPalettes}

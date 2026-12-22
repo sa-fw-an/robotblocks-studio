@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Nəsə səhv getdi. Bu təkrarlanarsa, səhifəni yenidən yüklə.",
+    "errorDetails": {
+      "copy": "Xəta təfərrüatını kopyala",
+      "copied": "Xəta təfərrüatı kopyalandı. İçində layihəndən heç nə yoxdur.",
+      "notCopied": "Xəta təfərrüatı kopyalanmadı. Brauzer buna icazə vermədi."
+    },
     "spaces": {
       "toolbar": "Alətlər paneli",
       "palettes": "Palitralar",

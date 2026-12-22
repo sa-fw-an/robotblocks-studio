@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
+    "errorDetails": {
+      "copy": "复制错误详情",
+      "copied": "错误详情已复制。里面没有你作品的任何内容。",
+      "notCopied": "无法复制错误详情。浏览器阻止了复制。"
+    },
     "spaces": {
       "toolbar": "工具栏",
       "palettes": "积木面板",

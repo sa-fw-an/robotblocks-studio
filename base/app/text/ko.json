@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "문제가 생겼어요. 계속 그러면 페이지를 새로 고치세요.",
+    "errorDetails": {
+      "copy": "오류 정보 복사",
+      "copied": "오류 정보를 복사했어요. 프로젝트 내용은 들어 있지 않아요.",
+      "notCopied": "오류 정보를 복사하지 못했어요. 브라우저가 막았어요."
+    },
     "spaces": {
       "toolbar": "툴바",
       "palettes": "팔레트",

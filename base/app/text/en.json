@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
+    "errorDetails": {
+      "copy": "Copy error details",
+      "copied": "Error details copied. They hold nothing from your project.",
+      "notCopied": "The error details could not be copied. Your browser blocked it."
+    },
     "languageName": "English",
     "direction": "ltr",
     "paletteWidth": "Palette bar width",

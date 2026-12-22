@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
+    "errorDetails": {
+      "copy": "Copiar detalles del error",
+      "copied": "Detalles del error copiados. No llevan nada de tu proyecto.",
+      "notCopied": "No se pudieron copiar los detalles del error. El navegador lo impidió."
+    },
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",

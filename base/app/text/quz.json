@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Imapas mana allinchu karqan. Kaqmanta kaqmanta kaptinqa, p’anqata kaqmanta cargay.",
+    "errorDetails": {
+      "copy": "Pantay willakuyta qillqay",
+      "copied": "Pantay willakuyqa qillqasqaña. Proyectoykimanta mana imapas kanchu.",
+      "notCopied": "Pantay willakuyqa mana qillqakurqanchu. Navegadormi hark'arqan."
+    },
     "spaces": {
       "toolbar": "Llamk’anakunapa siq’in",
       "palettes": "Paletakuna",

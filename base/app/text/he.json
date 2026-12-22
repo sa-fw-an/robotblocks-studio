@@ -123,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "משהו השתבש. אם זה קורה שוב ושוב, טען את הדף מחדש.",
+    "errorDetails": {
+      "copy": "העתק את פרטי השגיאה",
+      "copied": "פרטי השגיאה הועתקו. אין בהם דבר מהפרויקט שלך.",
+      "notCopied": "לא היה אפשר להעתיק את פרטי השגיאה. הדפדפן חסם זאת."
+    },
     "spaces": {
       "toolbar": "סרגל כלים",
       "palettes": "פלטות",
