@@ -49,10 +49,9 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
   word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
 - One **status line** (`role="status"`) says why Ask is off, a problem, or what Ask did. Under the
   box, a short line says that anything Ask puts in is one step that undo takes back.
-- **Nothing is kept** (`tools/use-chat.ts`): the chats live only while Ask is open. The server keeps
-  nothing either: the app sends the newest turns each time, at most a set count and number of
-  characters (`chat-history.ts`), oldest dropped first. A failed ask leaves the chat as it was and
-  gives the words back to the box, so you can send them again.
+- **No chat is kept** (`tools/use-chat.ts`), only Reflection's summary: chats live while Ask is
+  open. The server keeps nothing either: the app sends the newest turns each time, up to a set size
+  (`chat-history.ts`). A failed ask gives the words back to the box, so you can send them again.
 
 ## Asking
 
@@ -128,6 +127,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **Mentor** picks who talks: the guide (the whole project), music or code. It goes with each message.
 - **Sum up now**, after at least one answer, asks for a short note of the talk, shown under a
   **Summary** title. The mentor's last question, not answered yet, is left out of what is sent.
+- **The summary is kept** in the project's plugin data (`kept-summary.ts`) by one edit step. It
+  shows before the next talk, says that whoever gets the project can read it, and can be removed.
 
 ## Needs
 

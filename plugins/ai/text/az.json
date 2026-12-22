@@ -80,7 +80,10 @@
       "2": "Əvvəlcə nəyi sınadın?"
     },
     "closing": "İşin haqqında danışdığın üçün sağ ol.",
-    "closingNext": "İşin haqqında danışdığın üçün sağ ol. Növbəti dəfə etmək istədiyin: {nextStep}"
+    "closingNext": "İşin haqqında danışdığın üçün sağ ol. Növbəti dəfə etmək istədiyin: {nextStep}",
+    "kept": "Son söhbətinin xülasəsi",
+    "keptNote": "Bu layihədə saxlanılır, ona görə layihəni verdiyin hər kəs onu oxuya bilər.",
+    "removeKept": "Xülasəni sil"
   },
   "status": {
     "checking": "Server yoxlanılır…",
@@ -120,5 +123,9 @@
     "add": "Yeni dəstə kimi əlavə et",
     "cancel": "Ləğv et",
     "done": "Layihəndədir. Geri al onu geri qaytarır."
+  },
+  "edits": {
+    "keepSummary": "xülasəni saxla",
+    "removeSummary": "xülasəni sil"
   }
 }

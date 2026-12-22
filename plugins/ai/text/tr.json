@@ -80,7 +80,10 @@
       "2": "İlk önce neyi denedin?"
     },
     "closing": "Çalışman hakkında konuştuğun için teşekkürler.",
-    "closingNext": "Çalışman hakkında konuştuğun için teşekkürler. Bir dahaki sefere yapmak istediğin: {nextStep}"
+    "closingNext": "Çalışman hakkında konuştuğun için teşekkürler. Bir dahaki sefere yapmak istediğin: {nextStep}",
+    "kept": "Son sohbetinin özeti",
+    "keptNote": "Bu projede saklanır; projeyi verdiğin herkes okuyabilir.",
+    "removeKept": "Özeti kaldır"
   },
   "status": {
     "checking": "Sunucu kontrol ediliyor…",
@@ -120,5 +123,9 @@
     "add": "Yeni küme olarak ekle",
     "cancel": "İptal",
     "done": "Projende. Geri Al onu kaldırır."
+  },
+  "edits": {
+    "keepSummary": "özeti sakla",
+    "removeSummary": "özeti kaldır"
   }
 }

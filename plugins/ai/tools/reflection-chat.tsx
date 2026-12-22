@@ -5,8 +5,10 @@ import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import { askMentor, askSummary, MENTORS } from '../ask-mentor';
 import type { Mentor, ReflectMessage } from '../ask-mentor';
 import type { ChatReply } from '../chat-history';
+import { keepSummaryStep } from '../kept-summary';
 import { ChatWindow } from './chat-window';
 import type { ChatWords } from './chat-window';
+import { KeptSummaryCard } from './kept-summary-card';
 import type { AiCheck } from './use-ai-check';
 import { useChat } from './use-chat';
 
@@ -64,8 +66,18 @@ export function useReflectionChat(api: PluginApi, toolWindow: ToolWindow) {
     }
     return { message: closingOf(api, reply.end.nextStep) };
   };
+  const sumUp = async (sent: ReflectMessage[]): Promise<ChatReply<ReflectMessage>> => {
+    const talkedAbout = api.program.read().id;
+    const reply = await askSummary(api, sent, setting());
+    const project = api.program.read();
+    // Another project may have been opened while the AI was writing.
+    if ('message' in reply && project.id === talkedAbout) {
+      api.program.apply(keepSummaryStep(project, reply.message.text));
+    }
+    return reply;
+  };
   const askMentorNow = (isEnding: boolean) => {
-    chat.send(undefined, isEnding ? (sent) => askSummary(api, sent, setting()) : askNext);
+    chat.send(undefined, isEnding ? sumUp : askNext);
   };
   const answer = (text: string) => {
     chat.send({ role: 'learner', text }, askNext);
@@ -128,6 +140,7 @@ export function ReflectionChat({ api, check, talk }: ReflectionChatProps): React
       words={reflectionWords(api)}
       speakers={{ mentor: api.text.find('reflect.mentor'), learner: api.text.find('chat.you') }}
       tools={<MentorPicker api={api} mentor={talk.mentor} onPick={talk.setMentor} />}
+      beforeChat={<KeptSummaryCard api={api} />}
       starters={reflectionStarters(api, talk, state)}
       // After the summary the talk is over: New chat starts another.
       isInputOff={!state.hasStarted || state.isSummed}

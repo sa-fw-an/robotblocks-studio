@@ -185,3 +185,48 @@ test('the end of the talk closes it with the next step, which the next talk send
   await press('Start talking');
   expect(sentBody(later)).toMatchObject({ previousNextStep: 'add drums', title: '' });
 });
+
+async function sumUpATalk() {
+  serverAnswers(QUESTION);
+  const record = await showReflection();
+  await press('Start talking');
+  await screen.findByText('What did you make?');
+  await sendAnswer('A tune');
+  await screen.findByText('A tune');
+  serverAnswers({ answer: '- You made a tune.' });
+  await press('Sum up now');
+  await screen.findByRole('heading', { name: 'Summary' });
+  return record;
+}
+
+test('the summary is kept with the project, in one step, and shows before the next talk', async () => {
+  const record = await sumUpATalk();
+
+  await press('New chat');
+
+  expect(record.edits).toEqual(['ai.edits.keepSummary']);
+  const kept = screen.getByRole('region', { name: 'Summary of your last talk' });
+  expect(kept.textContent).toContain('You made a tune.');
+  expect(kept.textContent).toContain('anyone you give the project to can read it');
+});
+
+test('the kept summary can be removed from the project', async () => {
+  const record = await sumUpATalk();
+  await press('New chat');
+
+  await press('Remove the summary');
+
+  expect(record.edits.at(-1)).toBe('ai.edits.removeSummary');
+  expect(screen.queryByRole('region', { name: 'Summary of your last talk' })).toBeNull();
+});
+
+test('a project that keeps a summary shows it as soon as Reflection opens', async () => {
+  serverAnswers(QUESTION);
+
+  await showAsk(
+    { ...PROJECT, pluginData: { ai: { summary: 'You drew a star.' } } },
+    { openedFrom: 'r9' },
+  );
+
+  expect(screen.getByText('You drew a star.')).toBeTruthy();
+});

@@ -146,4 +146,10 @@ test('Reflection asks a question, takes an answer, and sums up', async ({ page }
 
   await expect(ask.getByRole('heading', { name: 'Summary' })).toBeVisible();
   await expect(talk.getByRole('listitem').last()).toHaveText('You learned about repeat.');
+
+  // The project keeps the summary, so it shows before the next talk.
+  await ask.getByRole('button', { name: 'New chat' }).click();
+  await expect(ask.getByRole('region', { name: 'Summary of your last talk' })).toContainText(
+    'You learned about repeat.',
+  );
 });
