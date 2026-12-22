@@ -4,7 +4,7 @@ import { staffOffer } from '../staff-choices';
 
 const find = (key: string) => `words for ${key}`;
 
-test('the Grid menu offers every staff, under the staffs heading', () => {
+test('the View menu offers every staff, under the staffs heading', () => {
   const offer = staffOffer(find);
 
   expect(offer.heading()).toBe('words for staffs');
@@ -18,7 +18,7 @@ test('the Grid menu offers every staff, under the staffs heading', () => {
   ]);
 });
 
-test('a staff chosen from the Grid menu has five lines and no key signature', () => {
+test('a staff chosen from the View menu has five lines and no key signature', () => {
   const treble = staffOffer(find).choices[0];
 
   const grid = treble?.grid();

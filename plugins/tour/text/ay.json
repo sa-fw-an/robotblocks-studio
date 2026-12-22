@@ -93,8 +93,7 @@
     "zoomOut": "Jayachaña",
     "zoomIn": "Jak'achaña",
     "stage": "Escenario",
-    "grid": "Rejilla",
-    "wrap": "Turtunakax escenario thiyanakan muyuntapxi",
+    "view": "Uñtawi",
     "clear": "Escenario q'umachaña",
     "minimizeStage": "Escenario jisk'aptayaña",
     "maximizeStage": "Escenario jach'aptayaña",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Rejilla, Muyuntaña, Q'umachaña",
-      "text": "Escenarion pachpa botonanakapa: Rejilla ukax dibujo qhipan rejilla siqinak dibuji, Muyuntaña ukax mä thiyat mistki uka tortugar maysa thiyat kutt'ayi, ukat Q'umachaña ukax dibujo pichi."
+      "text": "Escenarion p'iqipankir Uñtawi menun Rejilla ukat Muyuntaña utji, Q'umachaña ukax jak'ankiwa: Rejilla ukax dibujo qhipan rejilla siqinak dibuji, Muyuntaña ukax mä thiyat mistki uka tortugar maysa thiyat kutt'ayi, ukat Q'umachaña ukax dibujo pichi."
     },
     "tools": {
       "title": "Herramientanaka",

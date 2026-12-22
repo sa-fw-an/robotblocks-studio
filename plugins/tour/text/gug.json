@@ -93,8 +93,7 @@
     "zoomOut": "Emomichĩve",
     "zoomIn": "Emotuichave",
     "stage": "Ñehechaukaha",
-    "grid": "Kuadrikula",
-    "wrap": "Karumbe ohasa escenario rembe'ýre ha osẽ ambue gotyo",
+    "view": "Jehecha",
     "clear": "Emopotĩ escenario",
     "minimizeStage": "Emomichĩmba ñehechaukaha",
     "maximizeStage": "Emotuichaite ñehechaukaha",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Kuadrikula, Jere ha Mopotĩ",
-      "text": "Ñehechaukaha votõ tee: Kuadrikula ohai kuadrikula rysýi ta’ãnga rapykuépe, Jere ogueru jey karumbe osẽva peteĩ rembe’ýgui ambue gotyo, ha Mopotĩ ombogue ta’ãnga."
+      "text": "Poravorã Jehecha, ñehechaukaha yvate gotyo, oguereko Kuadrikula ha Jere, ha Mopotĩ oĩ ijykére: Kuadrikula ohai kuadrikula rysýi ta’ãnga rapykuépe, Jere ogueru jey karumbe osẽva peteĩ rembe’ýgui ambue gotyo, ha Mopotĩ ombogue ta’ãnga."
     },
     "tools": {
       "title": "Tembipuru’i",

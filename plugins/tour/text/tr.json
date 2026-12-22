@@ -93,8 +93,7 @@
     "zoomOut": "Uzaklaştır",
     "zoomIn": "Yakınlaştır",
     "stage": "Sahne",
-    "grid": "Izgara",
-    "wrap": "Kaplumbağalar sahne kenarlarında öbür taraftan çıkar",
+    "view": "Görünüm",
     "clear": "Sahneyi temizle",
     "minimizeStage": "Sahneyi küçült",
     "maximizeStage": "Sahneyi büyüt",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Izgara, Sarma ve Temizle",
-      "text": "Sahnenin kendi düğmeleri: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
+      "text": "Sahnenin üstündeki Görünüm menüsünde Izgara ve Sarma var, Temizle ise yanında: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
     },
     "tools": {
       "title": "Araçlar",

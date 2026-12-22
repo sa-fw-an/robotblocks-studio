@@ -96,6 +96,11 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
       kernel.messages.send('program.opened', {});
       await Promise.resolve();
     },
+    // An edit, undo or redo, as the Program tells it.
+    changeProject: async () => {
+      kernel.messages.send('program.changed', {});
+      await Promise.resolve();
+    },
     pressStop: () => {
       contents.run?.stopped?.(api);
     },

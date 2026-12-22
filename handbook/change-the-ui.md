@@ -204,17 +204,17 @@ They show in the window, in full screen and on a phone. Lower `order` comes firs
 - A piece with `act` and `icon` gets an icon button from the base, named by `label`. Its `watchButton` can grey or hide
   the button; see Record in `plugins/export-video/main.ts`.
 - A piece with `view` draws itself, like a button that opens a menu or asks first. Use the parts from
-  `@rbs/plugin-api`: `IconButton`, `Dropdown` with `icon`, and `DialogBox`.
+  `@rbs/plugin-api`: `IconButton`, `ChoiceMenu` and `DialogBox`.
 
 ```ts
 pieces: [
-  { name: 'grid', space: 'stage.buttons', order: 100, label: 'stage.buttons.grid', view: GridButton },
+  { name: 'view', space: 'stage.buttons', order: 100, label: 'stage.buttons.view', view: ViewMenu },
 ],
 ```
 
-See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a plain
-`rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
-`plugins/turtle/wrap-button.tsx`.
+See `plugins/stage/clear-button.tsx` and `plugins/stage/view-menu.tsx`. The header is narrow, so an on/off choice about
+how the stage looks or behaves goes in its View menu, not in a button of its own. Offer it from `start` with the
+`stage.viewMenu` service; see `plugins/turtle/wrap-switch.ts`.
 
 ## Add an item to the Help menu or the Add menu
 

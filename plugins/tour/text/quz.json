@@ -93,8 +93,7 @@
     "zoomOut": "Huch’uyyachiy",
     "zoomIn": "Hatunyachiy",
     "stage": "Qhawana pampa",
-    "grid": "Rejilla",
-    "wrap": "Charapakuna escenario patakunapi muyunku",
+    "view": "Qhaway",
     "clear": "Escenariota pichay",
     "minimizeStage": "Qhawana pampata huch’uyyachiy",
     "maximizeStage": "Qhawana pampata aswan hatunyachiy",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Rejilla, Matiy, Pichay",
-      "text": "Qhawana pampapa kikin botónninkuna: Rejillaqa siq’isqapa qhepanpi rejilla siq’ikunata siq’in, Matiyqa huk patanmanta lluqsiq tortugata huk ladomanta kutichimun, Pichaytaq siq’isqata pichan."
+      "text": "Qhawana pampapa umanpi Qhaway menupi Rejilla, Matiy ima kan, Pichaytaq ladonpi: Rejillaqa siq’isqapa qhepanpi rejilla siq’ikunata siq’in, Matiyqa huk patanmanta lluqsiq tortugata huk ladomanta kutichimun, Pichaytaq siq’isqata pichan."
     },
     "tools": {
       "title": "Llamk’anakuna",

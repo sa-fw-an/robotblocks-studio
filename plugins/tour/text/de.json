@@ -93,8 +93,7 @@
     "zoomOut": "Verkleinern",
     "zoomIn": "Vergrößern",
     "stage": "Bühne",
-    "grid": "Raster",
-    "wrap": "Schildkröten kommen am gegenüberliegenden Bühnenrand wieder herein",
+    "view": "Ansicht",
     "clear": "Bühne leeren",
     "minimizeStage": "Die Bühne minimieren",
     "maximizeStage": "Die Bühne maximieren",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Raster, Ränder verbinden und Leeren",
-      "text": "Die eigenen Knöpfe der Bühne: Raster zeichnet Linien hinter die Zeichnung, Ränder verbinden holt eine Schildkröte, die an einem Rand hinausläuft, auf der anderen Seite wieder herein, und Leeren löscht die Zeichnung."
+      "text": "Das Menü Ansicht oben an der Bühne enthält Raster und Ränder verbinden, Leeren steht daneben: Raster zeichnet Linien hinter die Zeichnung, Ränder verbinden holt eine Schildkröte, die an einem Rand hinausläuft, auf der anderen Seite wieder herein, und Leeren löscht die Zeichnung."
     },
     "tools": {
       "title": "Werkzeuge",

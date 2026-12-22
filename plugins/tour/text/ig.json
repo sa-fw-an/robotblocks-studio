@@ -93,8 +93,7 @@
     "zoomOut": "Mee ka ọ dị anya",
     "zoomIn": "Mee ka ọ dị nso",
     "stage": "Ogbo",
-    "grid": "Grid",
-    "wrap": "Mbe na-agafe n'akụkụ ọzọ na nsọtụ ogbo",
+    "view": "Nlele",
     "clear": "Hichapụ ogbo",
     "minimizeStage": "Mee ka ogbo dị obere",
     "maximizeStage": "Mee ka ogbo buo ibu",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Grid, Kechie na Hichapụ",
-      "text": "Bọtịnụ nke ogbo n'onwe ya: Grid na-ese ahịrị grid n'azụ eserese ahụ, Kechie na-eweghachi mbe nke si n'otu nsọtụ pụọ n'akụkụ nke ọzọ, Hichapụ na-ehichapụ eserese ahụ."
+      "text": "Menu Nlele dị n'elu ogbo nwere Grid na Kechie, Hichapụ dịkwa n'akụkụ ya: Grid na-ese ahịrị grid n'azụ eserese ahụ, Kechie na-eweghachi mbe nke si n'otu nsọtụ pụọ n'akụkụ nke ọzọ, Hichapụ na-ehichapụ eserese ahụ."
     },
     "tools": {
       "title": "Ngwaọrụ",
