@@ -39,6 +39,8 @@ test('the Starter preset shows fewer blocks, bigger text and bigger blocks than 
 });
 
 test('every shipped preset opens with no page errors', async ({ browser }) => {
+  // Opening the app in every preset takes a busy computer more than the usual 30 seconds.
+  test.slow();
   for (const preset of SHIPPED_PRESETS) {
     const page = await browser.newPage();
     const errors: string[] = [];

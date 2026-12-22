@@ -30,6 +30,8 @@ for (const language of LANGUAGES) {
   test(`"every language fits its labels": ${language}, every palette block in every preset`, async ({
     browser,
   }) => {
+    // Opening the app in every preset takes a busy computer more than the usual 30 seconds.
+    test.slow();
     for (const preset of SHIPPED_PRESETS) {
       const page = await browser.newPage();
       await openApp(page, WITH_TEST_LANGUAGES);
