@@ -40,7 +40,7 @@ function SpeedButton({ words, isSlow, onSlowChange }: RunButtonsProps): ReactNod
   );
 }
 
-/** Play, Stop, Step and the Slow switch, as the toolbar's run buttons and the welcome tour both show them. */
+/** Play and Stop, then the quieter Step and Slow switch, as the toolbar's run buttons and the welcome tour both show them. */
 export function RunButtons(props: RunButtonsProps): ReactNode {
   const { words } = props;
   return (
@@ -53,11 +53,14 @@ export function RunButtons(props: RunButtonsProps): ReactNode {
         onClick={props.onPlay}
       >
         <Icon name="play" />
+        <span className="rbs-button-words">{words.play}</span>
       </button>
       <IconButton icon="stop" label={words.stop} onClick={props.onStop} />
       {props.pauseButton}
-      <IconButton icon="step" label={words.step} onClick={props.onStep} />
-      <SpeedButton {...props} />
+      <span className="rbs-run-quiet">
+        <IconButton icon="step" label={words.step} onClick={props.onStep} />
+        <SpeedButton {...props} />
+      </span>
     </>
   );
 }

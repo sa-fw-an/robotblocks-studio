@@ -108,11 +108,23 @@ test('the Slow switch says whether it is on, and its tip starts with its name an
   ]);
 });
 
-test('Play is an icon button: its name and tip are its words, which never crowd the tray', () => {
+test('Play draws its word beside its icon, and keeps it as its name and tip for when the word has no room', () => {
   showControls();
   const play = screen.getByRole('button', { name: 'Play' });
 
-  expect([play.dataset.tip, play.textContent]).toEqual(['Play', '']);
+  expect([play.getAttribute('aria-label'), play.dataset.tip, play.textContent]).toEqual([
+    'Play',
+    'Play',
+    'Play',
+  ]);
+});
+
+test('Step and Slow are set apart from Play and Stop, as the quieter buttons', () => {
+  showControls();
+  const isQuiet = (name: string) =>
+    screen.getByRole('button', { name }).closest('.rbs-run-quiet') !== null;
+
+  expect(['Play', 'Stop', 'Step', 'Slow'].filter(isQuiet)).toEqual(['Step', 'Slow']);
 });
 
 test('Step while stopped starts a run held before its first block', async () => {
