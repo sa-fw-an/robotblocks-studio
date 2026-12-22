@@ -181,6 +181,7 @@ function editorStandIns(shownBlocks: string[]) {
     ),
     showBlock: (block: string) => shownBlocks.push(block),
     palettes: <Words text="palettes" />,
+    guide: () => <Words text="the guide's pages" />,
     blockHelp: () => <Words text="every block's help" />,
     isDragging: false,
   };

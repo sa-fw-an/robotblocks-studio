@@ -38,6 +38,34 @@
     "hiddenFifths": "かくれ 5ど",
     "hiddenOctaves": "かくれ 8ど"
   },
+  "intervals": {
+    "caption": "いちばん ひくい おとからの おんてい",
+    "notes": "おと",
+    "interval": "おんてい",
+    "semitones": "はんおん",
+    "withOctaves": "{interval}、くわえる オクターブ: {octaves}",
+    "names": {
+      "unison": "ユニゾン",
+      "minor2": "たん 2ど",
+      "major2": "ちょう 2ど",
+      "augmented2": "ぞう 2ど",
+      "minor3": "たん 3ど",
+      "major3": "ちょう 3ど",
+      "diminished4": "げん 4ど",
+      "perfect4": "かんぜん 4ど",
+      "augmented4": "ぞう 4ど",
+      "tritone": "さんぜんおん",
+      "diminished5": "げん 5ど",
+      "perfect5": "かんぜん 5ど",
+      "augmented5": "ぞう 5ど",
+      "minor6": "たん 6ど",
+      "major6": "ちょう 6ど",
+      "diminished7": "げん 7ど",
+      "minor7": "たん 7ど",
+      "major7": "ちょう 7ど",
+      "octave": "オクターブ"
+    }
+  },
   "toolLine": "じっこう ちゅうに あたいが かわるのを みよう",
   "play": "じっこう",
   "statusLine": {

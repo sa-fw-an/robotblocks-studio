@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "مدد",
+      "guide": "رہنما",
       "blockHelp": "بلاک کی مدد",
       "shortcuts": "کی بورڈ شارٹ کٹ",
       "about": "تعارف"
+    },
+    "guide": {
+      "title": "رہنما",
+      "close": "رہنما بند کرو",
+      "search": "رہنما میں تلاش کرو",
+      "noMatches": "تمہاری تلاش سے کوئی صفحہ نہیں ملا۔",
+      "allPages": "تمام صفحے",
+      "previous": "پچھلا",
+      "next": "اگلا",
+      "blocksHidden": "ان میں سے کچھ بلاک ابھی تمہارے پیلیٹ میں نہیں ہیں۔ انہیں پانے کے لیے یہاں کچھ اور چنو: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}۔"
     },
     "blockHelp": {
       "title": "بلاک کی مدد",
@@ -514,7 +525,9 @@
     "export": {
       "working": "{name} بن رہا ہے…",
       "done": "{name} تیار ہے۔",
-      "failed": "{name} بن نہیں سکا۔"
+      "failed": "{name} بن نہیں سکا۔",
+      "cancel": "منسوخ کریں",
+      "cancelled": "{name} منسوخ ہو گیا۔"
     },
     "toolsList": {
       "search": "ٹول تلاش کریں",

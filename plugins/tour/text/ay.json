@@ -76,6 +76,7 @@
     "flow": "Sarawi",
     "action": "Lurawi",
     "graphics": "Dibujonaka",
+    "guide": "Irpiri",
     "takeTour": "Uñakipaña qalltaña",
     "blockHelp": "Bloque yanapa",
     "shortcuts": "Teclado jank'ak lurañanaka",
@@ -214,7 +215,7 @@
     },
     "help": {
       "title": "Yanapa",
-      "text": "Yanapa botonax Bloque yanapa jist'ari, ukax sapa bloquex kuns luri uk arsu, Teclado jank'ak lurañanaka, taqi teclanakampi, ukat Tuqita. Mä bloquen ? ch'iqt'am yanapap liyiñataki."
+      "text": "Yanapa botonax Bloque yanapa jist'ari, ukax sapa bloquex kuns luri uk arsu, Teclado jank'ak lurañanaka, taqi teclanakampi, ukat Tuqita. Mä bloquen ? ch'iqt'am yanapap liyiñataki. Irpirin jisk’a laphinakaw ullañatak utji, blokenakamp yant’añataki."
     },
     "keys": {
       "title": "Teclado",

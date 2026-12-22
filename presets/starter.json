@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "starter",
   "name": "Starter",
-  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "tour", "intro"],
+  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "guide", "tour", "intro"],
   "blocks": {
     "logic": {
       "only": [

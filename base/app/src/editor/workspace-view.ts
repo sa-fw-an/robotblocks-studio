@@ -52,6 +52,8 @@ type WorkspaceView = {
   drag: DragState | undefined;
   menu: MenuState | undefined;
   helpBlock: BlockId | undefined;
+  // The help page open in the Guide, kept while the Guide is closed, so it opens again where the reader was.
+  guidePage: string | undefined;
   // A block whose "belongs inside" badge was tapped, so its message shows.
   warningBlock: BlockId | undefined;
   isTrashOpen: boolean;
@@ -75,6 +77,7 @@ export function makeWorkspaceView(): WorkspaceViewStore {
     drag: undefined,
     menu: undefined,
     helpBlock: undefined,
+    guidePage: undefined,
     warningBlock: undefined,
     isTrashOpen: false,
     savingBlock: undefined,

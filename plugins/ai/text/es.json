@@ -92,7 +92,10 @@
       "2": "¿Qué probaste primero?"
     },
     "closing": "Gracias por hablar de tu trabajo.",
-    "closingNext": "Gracias por hablar de tu trabajo. La próxima vez quieres: {nextStep}"
+    "closingNext": "Gracias por hablar de tu trabajo. La próxima vez quieres: {nextStep}",
+    "kept": "Resumen de tu última charla",
+    "keptNote": "Se guarda en este proyecto, así que quien reciba el proyecto puede leerlo.",
+    "removeKept": "Quitar el resumen"
   },
   "status": {
     "checking": "Comprobando el servidor…",
@@ -138,5 +141,9 @@
     "add": "Añadir como pila nueva",
     "cancel": "Cancelar",
     "done": "En tu proyecto. Deshacer lo quita."
+  },
+  "edits": {
+    "keepSummary": "guardar el resumen",
+    "removeSummary": "quitar el resumen"
   }
 }

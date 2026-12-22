@@ -8,5 +8,6 @@ export default {
   description: 'oscilloscope.description',
   icon: 'wave',
   needs: ['tools', 'sound'],
+  optionalNeeds: ['stage'],
   group: 'tools',
 } satisfies PluginInfo;

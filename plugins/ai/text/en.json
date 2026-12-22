@@ -92,7 +92,10 @@
       "2": "What did you try first?"
     },
     "closing": "Thanks for talking about your work.",
-    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}"
+    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}",
+    "kept": "Summary of your last talk",
+    "keptNote": "Kept in this project, so anyone you give the project to can read it.",
+    "removeKept": "Remove the summary"
   },
   "status": {
     "checking": "Checking the server…",
@@ -138,5 +141,9 @@
     "add": "Add as a new stack",
     "cancel": "Cancel",
     "done": "In your project. Undo takes it back."
+  },
+  "edits": {
+    "keepSummary": "keep the summary",
+    "removeSummary": "remove the summary"
   }
 }

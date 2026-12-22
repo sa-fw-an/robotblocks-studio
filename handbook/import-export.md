@@ -30,9 +30,11 @@ export default definePlugin({
 | `ctx.render()` | a headless run of the project: every booking (notes, lines…) and message, with its run time |
 | `ctx.blocksPicture()` | an SVG picture of the blocks |
 | `ctx.playerPage()` | a standalone play-only HTML page |
+| `ctx.showProgress(share)` | a bar with **Cancel**, moved to `share`, from 0 to 1. Only for files that take a while |
+| `ctx.signal` | aborted when the user presses Cancel. If you show a bar, check `ctx.signal.aborted` as you go, stop, and return `undefined` |
 | `ctx.api` | your plugin's `api`, for services |
 
-Return a `Blob`, bytes or text. The app names the file after the project.
+Return a `Blob`, bytes or text. For a big file return a `Blob`, which the browser may keep out of memory. The app names the file after the project.
 
 When there is nothing to save, like a project that plays no sound, say why with `ctx.api.notify` and return `undefined`. The app then downloads nothing and adds no message of its own.
 

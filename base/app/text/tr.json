@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "Yardım",
+      "guide": "Kılavuz",
       "blockHelp": "Blok yardımı",
       "shortcuts": "Klavye kısayolları",
       "about": "Hakkında"
+    },
+    "guide": {
+      "title": "Kılavuz",
+      "close": "Kılavuzu kapat",
+      "search": "Kılavuzda ara",
+      "noMatches": "Aramana uyan sayfa yok.",
+      "allPages": "Tüm sayfalar",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "blocksHidden": "Bu blokların bazıları şu anda paletlerinde yok. Onları almak için şurada başka bir şey seç: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blok yardımı",
@@ -514,7 +525,9 @@
     "export": {
       "working": "{name} yapılıyor…",
       "done": "{name} hazır.",
-      "failed": "{name} yapılamadı."
+      "failed": "{name} yapılamadı.",
+      "cancel": "İptal",
+      "cancelled": "{name} iptal edildi."
     },
     "toolsList": {
       "search": "Araç bul",

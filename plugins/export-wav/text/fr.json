@@ -2,5 +2,16 @@
   "title": "Export WAV",
   "description": "Enregistre le son de ton programme en fichier WAV, créé plus vite qu'il ne joue.",
   "label": "Fichier son WAV",
-  "nothingToSave": "Ce projet ne joue encore aucun son, donc il n'y a rien à enregistrer. Ajoute une note ou un tambour, puis exporte à nouveau."
+  "nothingToSave": "Ce projet ne joue encore aucun son, donc il n'y a rien à enregistrer. Ajoute une note ou un tambour, puis exporte à nouveau.",
+  "live": {
+    "label": "Enregistrer le son en direct (WAV)",
+    "help": "Joue ton projet et enregistre ce que tu entends, avec le micro, la souris et les touches",
+    "recording": "Enregistrement du son",
+    "stop": "Arrêter l'enregistrement du son",
+    "started": "Enregistrement du son. Appuie sur Arrêter pour finir.",
+    "saved": "L'enregistrement est sauvegardé.",
+    "cannotRecord": "Ce navigateur ne peut pas enregistrer le son.",
+    "nothingPlays": "Aucune pile ne démarre avec Jouer, donc il n'y a rien à enregistrer.",
+    "fileName": "Enregistrement"
+  }
 }

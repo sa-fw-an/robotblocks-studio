@@ -30,6 +30,8 @@ async function exportedName(typed: string): Promise<string | undefined> {
     render: () => Promise.reject(new Error('A file name needs no render')),
     blocksPicture: () => '',
     playerPage: () => Promise.resolve(''),
+    showProgress: () => undefined,
+    signal: new AbortController().signal,
   };
   return kernel.registry.exporters.get('export-lilypond.lilypond')?.fileName?.(PROJECT, ctx);
 }

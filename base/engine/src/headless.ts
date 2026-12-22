@@ -25,6 +25,11 @@ export type HeadlessResult = {
 /** A headless run whose plugins are ready: what it has sent so far, and its engine state. */
 export type PreparedRun = { state: EngineState; messages: RunMessage[] };
 
+// A run cut short leaves threads that never ended, so their times count too.
+function furthestTime(state: EngineState): number {
+  return Math.max(state.latestTime, ...[...state.threads.values()].map((thread) => thread.time));
+}
+
 // No real clock: time jumps straight to the next waiting thread.
 function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
@@ -57,7 +62,9 @@ export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions):
   state.blocksAllowed = MAX_BLOCKS;
   const reason = runToEnd(state, options);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
-  const result = { messages, errors, bookings: state.bookings, endTime: state.latestTime };
+  const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
+  const endTime = Math.min(furthestTime(state), maxTime);
+  const result = { messages, errors, bookings: state.bookings, endTime };
   if (reason !== 'finished') return { ...result, endReason: reason };
   sendRunMessage(state, 'run.finished', {}, { runTime: state.latestTime });
   return { ...result, endReason: errors.length > 0 ? 'error' : 'finished' };

@@ -37,6 +37,8 @@ test('the HTML exporter saves the play-only page the app made, as an .html file'
       throw new Error('The page needs no blocks picture');
     },
     playerPage: () => Promise.resolve('<html>Song</html>'),
+    showProgress: () => undefined,
+    signal: new AbortController().signal,
   };
 
   const file = await exporter?.run(PROJECT, ctx);

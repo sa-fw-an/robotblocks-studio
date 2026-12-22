@@ -2,5 +2,16 @@
   "title": "WAV-Export",
   "description": "Speichert den Klang deines Programms als WAV-Datei, schneller gemacht, als es spielt.",
   "label": "WAV-Tondatei",
-  "nothingToSave": "Dieses Projekt spielt noch keinen Ton, deshalb gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere noch einmal."
+  "nothingToSave": "Dieses Projekt spielt noch keinen Ton, deshalb gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere noch einmal.",
+  "live": {
+    "label": "Den Ton live aufnehmen (WAV)",
+    "help": "Spielt dein Projekt und speichert, was du hörst, mit Mikrofon, Maus und Tasten",
+    "recording": "Ton wird aufgenommen",
+    "stop": "Tonaufnahme stoppen",
+    "started": "Der Ton wird aufgenommen. Drücke Anhalten, wenn du fertig bist.",
+    "saved": "Die Aufnahme ist gespeichert.",
+    "cannotRecord": "Dieser Browser kann keinen Ton aufnehmen.",
+    "nothingPlays": "Kein Stapel startet mit Spielen, also gibt es nichts aufzunehmen.",
+    "fileName": "Aufnahme"
+  }
 }

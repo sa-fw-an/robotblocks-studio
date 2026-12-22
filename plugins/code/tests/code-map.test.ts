@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import { readCodeMap } from '../code-map';
+import { filterCodeMap } from '../code-map-filter';
 import { layOutCodeMap } from '../code-map-layout';
+import { findLoops, isLoopCall } from '../code-map-loops';
 import { makeProject } from './make-project';
 
 const PROJECT = makeProject(
@@ -49,4 +51,53 @@ test('callers sit above the actions they call, and a missing action goes in a la
     'a1@1',
     'missing:fly@2',
   ]);
+});
+
+// Start calls ping, ping and pong call each other, pong calls beep, and beep calls nothing.
+const PING_PONG = makeProject(
+  {
+    s1: { name: 'logic.start', inside: { do: 'c1' } },
+    c1: { name: 'logic.do', slots: { name: 'ping' } },
+    a1: { name: 'logic.action', slots: { name: 'ping' }, inside: { do: 'c2' } },
+    c2: { name: 'logic.do', slots: { name: 'pong' } },
+    a2: { name: 'logic.action', slots: { name: 'pong' }, inside: { do: 'c3' } },
+    c3: { name: 'logic.do', slots: { name: 'ping' }, next: 'c4' },
+    c4: { name: 'logic.do', slots: { name: 'beep' } },
+    a3: { name: 'logic.action', slots: { name: 'beep' } },
+  },
+  ['s1', 'a1', 'a2', 'a3'],
+);
+
+test('an action that calls itself is a loop of its own', () => {
+  const map = readCodeMap(PROJECT);
+
+  expect([...findLoops(map)]).toEqual([['a1', []]]);
+});
+
+test('two actions that call each other are in one loop, and only the calls between them are part of it', () => {
+  const map = readCodeMap(PING_PONG);
+  const loops = findLoops(map);
+
+  expect(loops.get('a1')?.map(({ name }) => name)).toEqual(['pong']);
+  expect(loops.get('a2')?.map(({ name }) => name)).toEqual(['ping']);
+  expect(map.calls.map((call) => `${call.name}: ${String(isLoopCall(loops, call))}`)).toEqual([
+    'ping: false',
+    'pong: true',
+    'ping: true',
+    'beep: false',
+  ]);
+});
+
+test('a filter keeps the stacks whose name holds the words, and those they call or are called by', () => {
+  const shown = filterCodeMap(readCodeMap(PING_PONG), ' BEE ', (node) => node.name);
+
+  expect(shown.nodes.map(({ name }) => name)).toEqual(['pong', 'beep']);
+  expect(shown.calls.map(({ name }) => name)).toEqual(['beep']);
+});
+
+test('a filter finds an action nobody made by the name it is called by', () => {
+  const shown = filterCodeMap(readCodeMap(PROJECT), 'fly', (node) => node.name);
+
+  expect(shown.nodes.map(({ top }) => top)).toEqual(['s1']);
+  expect(shown.calls.map(({ name }) => name)).toEqual(['fly']);
 });

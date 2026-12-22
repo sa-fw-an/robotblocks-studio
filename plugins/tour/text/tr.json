@@ -76,6 +76,7 @@
     "flow": "Akış",
     "action": "Eylem",
     "graphics": "Grafik",
+    "guide": "Kılavuz",
     "takeTour": "Tura başla",
     "blockHelp": "Blok yardımı",
     "shortcuts": "Klavye kısayolları",
@@ -214,7 +215,7 @@
     },
     "help": {
       "title": "Yardım",
-      "text": "Yardım düğmesi; her bloğun ne yaptığını anlatan Blok yardımı'nı, tüm tuşlarıyla Klavye kısayolları'nı ve Hakkında'yı açar. Bir bloğun yardımını okumak için onun üstünde ? tuşuna bas."
+      "text": "Yardım düğmesi; her bloğun ne yaptığını anlatan Blok yardımı'nı, tüm tuşlarıyla Klavye kısayolları'nı ve Hakkında'yı açar. Bir bloğun yardımını okumak için onun üstünde ? tuşuna bas. Kılavuzda okunacak kısa sayfalar ve denenecek bloklar var."
     },
     "keys": {
       "title": "Klavye",

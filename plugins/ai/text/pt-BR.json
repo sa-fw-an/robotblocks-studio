@@ -89,7 +89,10 @@
       "2": "O que você tentou primeiro?"
     },
     "closing": "Obrigado por falar sobre o seu trabalho.",
-    "closingNext": "Obrigado por falar sobre o seu trabalho. Da próxima vez, você quer: {nextStep}"
+    "closingNext": "Obrigado por falar sobre o seu trabalho. Da próxima vez, você quer: {nextStep}",
+    "kept": "Resumo da sua última conversa",
+    "keptNote": "Fica neste projeto, então quem receber o projeto pode ler.",
+    "removeKept": "Remover o resumo"
   },
   "status": {
     "checking": "Verificando o servidor…",
@@ -135,5 +138,9 @@
     "add": "Adicionar como nova sequência",
     "cancel": "Cancelar",
     "done": "Está no seu projeto. Desfazer tira de volta."
+  },
+  "edits": {
+    "keepSummary": "guardar o resumo",
+    "removeSummary": "remover o resumo"
   }
 }

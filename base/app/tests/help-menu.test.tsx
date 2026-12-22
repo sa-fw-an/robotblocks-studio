@@ -54,7 +54,7 @@ test('Help ▸ Block help shows the editor’s list of blocks in a dialog', asyn
   const items = within(menu)
     .getAllByRole('menuitem')
     .map((item) => item.textContent);
-  expect(items).toEqual(['Block help', 'Keyboard shortcuts', 'About']);
+  expect(items).toEqual(['Guide', 'Block help', 'Keyboard shortcuts', 'About']);
 
   fireEvent.click(within(menu).getByRole('menuitem', { name: 'Block help' }));
   const dialog = screen.getByRole('dialog', { name: 'Block help' });

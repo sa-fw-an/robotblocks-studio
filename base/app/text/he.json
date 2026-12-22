@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "עזרה",
+      "guide": "מדריך",
       "blockHelp": "עזרה לבלוקים",
       "shortcuts": "קיצורי מקלדת",
       "about": "אודות"
+    },
+    "guide": {
+      "title": "מדריך",
+      "close": "סגירת המדריך",
+      "search": "חיפוש במדריך",
+      "noMatches": "אין דף שמתאים לחיפוש שלך.",
+      "allPages": "כל הדפים",
+      "previous": "הקודם",
+      "next": "הבא",
+      "blocksHidden": "חלק מהבלוקים האלה לא מופיעים עכשיו בלוחות שלך. כדי לקבל אותם, אפשר לבחור משהו אחר ב-{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "עזרה לבלוקים",
@@ -514,7 +525,9 @@
     "export": {
       "working": "יוצר את {name}…",
       "done": "{name} מוכן.",
-      "failed": "לא הצלחנו ליצור את {name}."
+      "failed": "לא הצלחנו ליצור את {name}.",
+      "cancel": "ביטול",
+      "cancelled": "{name} בוטל."
     },
     "toolsList": {
       "search": "חפש כלי",

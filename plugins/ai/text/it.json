@@ -89,7 +89,10 @@
       "2": "Cosa hai provato per primo?"
     },
     "closing": "Grazie per aver parlato del tuo lavoro.",
-    "closingNext": "Grazie per aver parlato del tuo lavoro. La prossima volta vuoi: {nextStep}"
+    "closingNext": "Grazie per aver parlato del tuo lavoro. La prossima volta vuoi: {nextStep}",
+    "kept": "Riassunto della tua ultima chiacchierata",
+    "keptNote": "Resta in questo progetto, quindi chi riceve il progetto può leggerlo.",
+    "removeKept": "Togli il riassunto"
   },
   "status": {
     "checking": "Controllo il server…",
@@ -135,5 +138,9 @@
     "add": "Aggiungi come nuova pila",
     "cancel": "Annulla",
     "done": "È nel tuo progetto. Annulla lo toglie."
+  },
+  "edits": {
+    "keepSummary": "tenere il riassunto",
+    "removeSummary": "togliere il riassunto"
   }
 }

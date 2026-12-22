@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "உதவி",
+      "guide": "வழிகாட்டி",
       "blockHelp": "தொகுதி உதவி",
       "shortcuts": "விசைப்பலகை குறுக்குவழிகள்",
       "about": "பற்றி"
+    },
+    "guide": {
+      "title": "வழிகாட்டி",
+      "close": "வழிகாட்டியை மூடு",
+      "search": "வழிகாட்டியில் தேடு",
+      "noMatches": "உன் தேடலுக்குப் பொருந்தும் பக்கம் இல்லை.",
+      "allPages": "எல்லாப் பக்கங்களும்",
+      "previous": "முந்தையது",
+      "next": "அடுத்தது",
+      "blocksHidden": "இவற்றில் சில தொகுதிகள் இப்போது உன் தட்டுகளில் இல்லை. அவற்றைப் பெற இங்கே வேறொன்றைத் தேர்ந்தெடு: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "தொகுதி உதவி",
@@ -514,7 +525,8 @@
     "export": {
       "working": "{name} உருவாக்குகிறது…",
       "done": "{name} தயார்.",
-      "failed": "{name} உருவாக்க முடியவில்லை."
+      "failed": "{name} உருவாக்க முடியவில்லை.",
+      "cancel": "ரத்து செய்"
     },
     "toolsList": {
       "search": "ஒரு கருவியைத் தேடு",

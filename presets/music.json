@@ -21,7 +21,8 @@
     "export-wav",
     "export-midi",
     "tour",
-    "intro"
+    "intro",
+    "guide"
   ],
   "blocks": {
     "music": {

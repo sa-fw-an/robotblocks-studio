@@ -203,9 +203,20 @@
     },
     "help": {
       "open": "Help",
+      "guide": "Guide",
       "blockHelp": "Block help",
       "shortcuts": "Keyboard shortcuts",
       "about": "About"
+    },
+    "guide": {
+      "title": "Guide",
+      "close": "Close the Guide",
+      "search": "Search the Guide",
+      "noMatches": "No pages match your search.",
+      "allPages": "All pages",
+      "previous": "Previous",
+      "next": "Next",
+      "blocksHidden": "Some of these blocks don't show in your palettes now. To get them, choose something else in {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Block help",
@@ -545,7 +556,9 @@
     "export": {
       "working": "Making {name}…",
       "done": "{name} is ready.",
-      "failed": "{name} couldn't be made."
+      "failed": "{name} couldn't be made.",
+      "cancel": "Cancel",
+      "cancelled": "{name} was cancelled."
     },
     "toolsList": {
       "search": "Find a tool",

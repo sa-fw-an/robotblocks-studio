@@ -201,9 +201,20 @@
     },
     "help": {
       "open": "Ayuda",
+      "guide": "Guía",
       "blockHelp": "Ayuda de bloques",
       "shortcuts": "Atajos de teclado",
       "about": "Acerca de"
+    },
+    "guide": {
+      "title": "Guía",
+      "close": "Cerrar la guía",
+      "search": "Buscar en la guía",
+      "noMatches": "Ninguna página coincide con tu búsqueda.",
+      "allPages": "Todas las páginas",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "blocksHidden": "Algunos de estos bloques no están ahora en tus paletas. Para tenerlos, elige otra cosa en {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Ayuda de bloques",
@@ -369,7 +380,9 @@
     "export": {
       "working": "Creando {name}…",
       "done": "{name} está listo.",
-      "failed": "No se pudo crear {name}."
+      "failed": "No se pudo crear {name}.",
+      "cancel": "Cancelar",
+      "cancelled": "Se canceló {name}."
     },
     "toolsList": {
       "search": "Buscar una herramienta",

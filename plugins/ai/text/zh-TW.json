@@ -89,7 +89,10 @@
       "2": "你最先試了什麼？"
     },
     "closing": "謝謝你聊聊你的作品。",
-    "closingNext": "謝謝你聊聊你的作品。下次你想要：{nextStep}"
+    "closingNext": "謝謝你聊聊你的作品。下次你想要：{nextStep}",
+    "kept": "你上次談話的總結",
+    "keptNote": "總結儲存在這個專案裡,拿到專案的人都能看到。",
+    "removeKept": "移除總結"
   },
   "status": {
     "checking": "正在檢查伺服器…",
@@ -135,5 +138,9 @@
     "add": "加成新的積木串",
     "cancel": "取消",
     "done": "已放進你的專案。按復原就能拿回來。"
+  },
+  "edits": {
+    "keepSummary": "儲存總結",
+    "removeSummary": "移除總結"
   }
 }

@@ -172,9 +172,20 @@
     },
     "help": {
       "open": "Aiuto",
+      "guide": "Guida",
       "blockHelp": "Aiuto sui blocchi",
       "shortcuts": "Scorciatoie da tastiera",
       "about": "Informazioni"
+    },
+    "guide": {
+      "title": "Guida",
+      "close": "Chiudi la guida",
+      "search": "Cerca nella guida",
+      "noMatches": "Nessuna pagina corrisponde alla ricerca.",
+      "allPages": "Tutte le pagine",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "blocksHidden": "Alcuni di questi blocchi ora non sono nelle tue tavolozze. Per averli, scegli qualcos'altro in {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Aiuto sui blocchi",
@@ -514,7 +525,9 @@
     "export": {
       "working": "Sto creando {name}…",
       "done": "{name} è pronto.",
-      "failed": "Non è stato possibile creare {name}."
+      "failed": "Non è stato possibile creare {name}.",
+      "cancel": "Annulla",
+      "cancelled": "{name} è stato annullato."
     },
     "toolsList": {
       "search": "Trova uno strumento",

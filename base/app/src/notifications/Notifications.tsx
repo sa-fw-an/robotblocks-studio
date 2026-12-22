@@ -21,10 +21,11 @@ type CardProps = {
 function useToastTimer({ notification, dismiss }: CardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const { id, kind, count } = notification;
+  const { id, kind, count, progress } = notification;
+  const isWorking = progress !== undefined;
   useEffect(() => {
     const wait = TOAST_MILLISECONDS[kind];
-    if (wait === undefined || isHovered || isFocused) return;
+    if (wait === undefined || isWorking || isHovered || isFocused) return;
     // A repeat counts up and starts the time again, since `count` changed.
     const timer = window.setTimeout(() => {
       dismiss(id);
@@ -32,7 +33,7 @@ function useToastTimer({ notification, dismiss }: CardProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [id, kind, count, isHovered, isFocused, dismiss]);
+  }, [id, kind, count, isWorking, isHovered, isFocused, dismiss]);
   return {
     onPointerEnter: () => {
       setIsHovered(true);
@@ -59,7 +60,7 @@ function Count({ count, findText }: { count: number; findText: FindText }): Reac
 
 function NotificationCard(props: CardProps): ReactNode {
   const { notification, findText, dismiss } = props;
-  const { action } = notification;
+  const { action, progress } = notification;
   const timer = useToastTimer(props);
   return (
     <div className="rbs-notification" data-kind={notification.kind} {...timer}>
@@ -72,13 +73,17 @@ function NotificationCard(props: CardProps): ReactNode {
           {action.words}
         </button>
       )}
-      <IconButton
-        icon="close"
-        label={findText('window.notifications.close')}
-        onClick={() => {
-          dismiss(notification.id);
-        }}
-      />
+      {progress === undefined ? (
+        <IconButton
+          icon="close"
+          label={findText('window.notifications.close')}
+          onClick={() => {
+            dismiss(notification.id);
+          }}
+        />
+      ) : (
+        <progress value={progress} aria-label={notification.words} />
+      )}
     </div>
   );
 }

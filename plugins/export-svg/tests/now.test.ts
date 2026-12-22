@@ -76,6 +76,8 @@ async function startWithStage(): Promise<ExportCtx> {
     render: notUsed,
     blocksPicture: notUsed,
     playerPage: notUsed,
+    showProgress: () => undefined,
+    signal: new AbortController().signal,
   };
 }
 

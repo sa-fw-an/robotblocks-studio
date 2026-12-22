@@ -201,9 +201,20 @@
     },
     "help": {
       "open": "مساعدة",
+      "guide": "الدليل",
       "blockHelp": "مساعدة الكتل",
       "shortcuts": "اختصارات لوحة المفاتيح",
       "about": "حول"
+    },
+    "guide": {
+      "title": "الدليل",
+      "close": "إغلاق الدليل",
+      "search": "ابحث في الدليل",
+      "noMatches": "لا توجد صفحات تطابق بحثك.",
+      "allPages": "كل الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "blocksHidden": "بعض هذه الكتل لا تظهر الآن في لوحاتك. لتحصل عليها، اختر شيئًا آخر في {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "مساعدة الكتل",
@@ -369,7 +380,9 @@
     "export": {
       "working": "جارٍ إنشاء {name}…",
       "done": "{name} جاهز.",
-      "failed": "تعذّر إنشاء {name}."
+      "failed": "تعذّر إنشاء {name}.",
+      "cancel": "إلغاء",
+      "cancelled": "أُلغي {name}."
     },
     "toolsList": {
       "search": "ابحث عن أداة",
