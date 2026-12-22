@@ -32,6 +32,14 @@
   outline-offset: var(--rbs-focus-offset);
 }
 
+/* A full touch target, without pushing the line's words apart. */
+@media (pointer: coarse) {
+  .rbs-workspace .rbs-empty-hint button {
+    min-height: var(--rbs-touch);
+    margin-block: -0.75rem;
+  }
+}
+
 /* The stage has its own tab on a phone, so the line gets the whole width. */
 .rbs-window[data-phone-view] .rbs-empty-hint {
   max-width: calc(100% - 3rem);
