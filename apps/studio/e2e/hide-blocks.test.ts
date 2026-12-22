@@ -27,3 +27,16 @@ test('adding a block while the blocks are hidden shows them', async ({ page }) =
 
   await expect(workspaceBlocks(page).first()).toBeVisible();
 });
+
+test('Search blocks in the workspace menu opens the hidden palettes and goes to their search box', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.keyboard.press('ControlOrMeta+KeyB');
+  await expect(page.getByRole('searchbox', { name: 'Search blocks' })).toBeHidden();
+
+  await page.locator('#rbs-workspace').click({ button: 'right', position: { x: 60, y: 400 } });
+  await page.getByRole('menuitem', { name: 'Search blocks' }).click();
+
+  await expect(page.getByRole('searchbox', { name: 'Search blocks' })).toBeFocused();
+});

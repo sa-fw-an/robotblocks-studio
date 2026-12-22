@@ -207,6 +207,7 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
       toolParts={{ ...props, store: props.toolStore }}
       phoneStatusBar={middle.isPhone ? middle.statusBar : undefined}
       tellBlocksAdded={middle.phone.closePalettes}
+      openPhonePalettes={middle.phone.openPalettes}
       turnOnTools={() => {
         middle.settingsDoor.open(TOOL_PLUGINS);
       }}

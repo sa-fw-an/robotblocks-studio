@@ -74,14 +74,18 @@
   translate: 100% 0;
 }
 
-/* The panel slides calmly; while an edge drag runs it follows the pointer at once. Visibility waits
-   for the slide to end before it hides the views. */
+/* The panel slides calmly; while an edge drag runs it follows the pointer at once. Hiding, visibility
+   waits for the slide to end; showing, the views can take the focus at once. */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-palette-bar:not([data-resizing]) {
     transition: width var(--rbs-motion-calm) var(--rbs-ease-out);
   }
 
   .rbs-palette-slide {
+    transition: translate var(--rbs-motion-calm) var(--rbs-ease-out);
+  }
+
+  .rbs-palette-bar[data-closed] .rbs-palette-slide {
     transition:
       translate var(--rbs-motion-calm) var(--rbs-ease-out),
       visibility var(--rbs-motion-calm);
