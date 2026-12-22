@@ -65,6 +65,8 @@ export type AppWindowProps = {
   hiddenProblem: (showBlocks: () => void) => ReactNode;
   // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock`.
   showBlock: (block: BlockId) => void;
+  // Hides every block or shows them again, for Alt H.
+  hideOrShowBlocks: () => void;
   palettes: ReactNode;
   workspace: ReactNode;
   // Every block the palettes show, with its help, for Help ▸ Block help.

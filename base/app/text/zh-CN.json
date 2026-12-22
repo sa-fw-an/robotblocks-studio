@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "积木",
+    "blocksHidden": "积木已隐藏",
+    "blocksShown": "积木已显示",
     "emptyWorkspace": "积木，空的",
     "stack": "第 {number} 组",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "隐藏或显示侧边面板"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隐藏或显示积木"
+        },
         "help": {
           "keys": "?",
           "action": "当前选中积木的帮助"
@@ -649,6 +655,8 @@
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "select": "选择积木",
+    "hideBlocks": "隐藏积木",
+    "showBlocks": "显示积木",
     "blockMenu": "积木菜单",
     "workspaceMenu": "工作空间菜单",
     "help": "帮助",

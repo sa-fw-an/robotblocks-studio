@@ -10,6 +10,7 @@ import { findCameraShowing, isBlockInView } from './block-in-view';
 import { glideCamera } from './camera-glide';
 import { makeExpandStep } from './collapse-steps';
 import { listHiddenProblems } from './hidden-blocks';
+import { showBlocks } from './hide-blocks';
 import type { HiddenProblem } from './hidden-blocks';
 import { failureSentence } from './run-feedback';
 import type { Failure } from './run-feedback';
@@ -34,7 +35,7 @@ export function useHiddenFailures(
   }, [editor, project, failed]);
 }
 
-// The first failed block that can't be seen: inside a collapsed block, or outside the view.
+// The first failed block that can't be seen: inside a collapsed block, outside the view, or with every block hidden.
 function findUnseenProblem(
   editor: BlockEditor,
   project: Project,
@@ -44,10 +45,11 @@ function findUnseenProblem(
   if (failed.length === 0) return undefined;
   const hidden = listHiddenProblems(project, failed);
   const layouts = editor.layoutsFor(project);
+  const { isHidingBlocks } = editor.workspace.getState();
   for (const block of failed) {
     const problem = hidden.find((candidate) => candidate.block === block);
     if (problem !== undefined) return problem;
-    if (!isBlockInView(editor, layouts, block)) return { block, hiding: [] };
+    if (isHidingBlocks || !isBlockInView(editor, layouts, block)) return { block, hiding: [] };
   }
   return undefined;
 }
@@ -55,6 +57,7 @@ function findUnseenProblem(
 // Expands what hides the block, as one edit step, glides the view to it if it is off screen, then focuses it.
 function showProblem(editor: BlockEditor, problem: HiddenProblem): void {
   const { block, hiding } = problem;
+  showBlocks(editor);
   if (hiding.length > 0) editor.source.apply(makeExpandStep(hiding, [block]));
   // Page focus goes into the blocks first, so the roving focus follows to the block once it is drawn.
   const focusBlock = () => {
@@ -76,12 +79,13 @@ type NoticeProps = {
 };
 
 /** "Problem in play — Show me" in the status bar while a failed block can't be seen: a collapsed block hides it,
- * or it is outside the view. Show me expands it and brings it into view, and puts focus on it. */
-export function HiddenProblemNotice({ editor, showBlocks }: NoticeProps): ReactNode {
+ * it is outside the view, or Hide blocks is on. Show me expands it and brings it into view, and puts focus on it. */
+export function HiddenProblemNotice({ editor, showBlocks: showBlocksTab }: NoticeProps): ReactNode {
   const project = useProject(editor.source);
   const failed = useStore(editor.feedback.store, (state) => state.failures);
-  // Read so the notice is worked out again after every pan and zoom.
+  // Read so the notice is worked out again after every pan and zoom, and when the blocks hide or show.
   useStore(editor.workspace, (state) => state.camera);
+  useStore(editor.workspace, (state) => state.isHidingBlocks);
   const problem = findUnseenProblem(editor, project, Object.keys(failed));
   if (problem === undefined) return null;
   const blockName = project.blocks[problem.block]?.name ?? '';
@@ -93,7 +97,7 @@ export function HiddenProblemNotice({ editor, showBlocks }: NoticeProps): ReactN
         type="button"
         onClick={() => {
           // The Blocks tab must show before page focus can move into it.
-          flushSync(showBlocks);
+          flushSync(showBlocksTab);
           showProblem(editor, problem);
         }}
       >

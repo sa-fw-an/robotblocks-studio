@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocks",
+    "blocksHidden": "Blocks hidden",
+    "blocksShown": "Blocks showing",
     "emptyWorkspace": "Blocks, empty",
     "stack": "Stack {number}",
     "nameWithValues": "{label} {values}",
@@ -370,6 +372,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Hide or show the side panel"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Hide or show the blocks"
+        },
         "help": {
           "keys": "?",
           "action": "Help for the focused block"
@@ -649,6 +655,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "select": "Select blocks",
+    "hideBlocks": "Hide blocks",
+    "showBlocks": "Show blocks",
     "blockMenu": "Block menu",
     "workspaceMenu": "Workspace menu",
     "help": "Help",

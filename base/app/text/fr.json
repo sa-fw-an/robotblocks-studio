@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocs",
+    "blocksHidden": "Blocs masqués",
+    "blocksShown": "Blocs visibles",
     "emptyWorkspace": "Blocs, vide",
     "stack": "Pile {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Masquer ou afficher le panneau latéral"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Masquer ou afficher les blocs"
+        },
         "help": {
           "keys": "?",
           "action": "Aide pour le bloc sélectionné"
@@ -649,6 +655,8 @@
     "zoomIn": "Agrandir",
     "zoomOut": "Dézoomer",
     "select": "Sélectionner des blocs",
+    "hideBlocks": "Masquer les blocs",
+    "showBlocks": "Afficher les blocs",
     "blockMenu": "Menu du bloc",
     "workspaceMenu": "Menu de l'espace de travail",
     "help": "Aide",

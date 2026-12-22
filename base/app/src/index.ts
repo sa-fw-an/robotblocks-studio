@@ -6,6 +6,7 @@ export type { NotificationStore } from './notifications/notification-store';
 export { LiveRegions } from './access/live-regions';
 export { useAnnounceOnce } from './access/use-announce-once';
 export { lookUpBlock } from './block-looks';
+export { hideOrShowBlocks } from './editor/hide-blocks';
 export { makeEditorView } from './editor-view';
 export type { EditorViewStore, SlotPlace } from './editor-view';
 export { makeFindText } from './find-text';

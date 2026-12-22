@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "積木",
+    "blocksHidden": "積木已隱藏",
+    "blocksShown": "積木已顯示",
     "emptyWorkspace": "積木，空的",
     "stack": "積木串 {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "隱藏或顯示側邊面板"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "隱藏或顯示積木"
+        },
         "help": {
           "keys": "?",
           "action": "目前選中積木的說明"
@@ -649,6 +655,8 @@
     "zoomIn": "放大",
     "zoomOut": "縮小",
     "select": "選取積木",
+    "hideBlocks": "隱藏積木",
+    "showBlocks": "顯示積木",
     "blockMenu": "積木選單",
     "workspaceMenu": "工作區選單",
     "help": "說明",

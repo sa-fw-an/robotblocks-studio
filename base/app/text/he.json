@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "בלוקים",
+    "blocksHidden": "הבלוקים מוסתרים",
+    "blocksShown": "הבלוקים מוצגים",
     "emptyWorkspace": "בלוקים, ריק",
     "stack": "רצף {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "הסתר או הצג את לוח הצד"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "הסתר או הצג את הבלוקים"
+        },
         "help": {
           "keys": "?",
           "action": "עזרה לבלוק שבפוקוס"
@@ -649,6 +655,8 @@
     "zoomIn": "הגדל",
     "zoomOut": "הקטן",
     "select": "בחר בלוקים",
+    "hideBlocks": "הסתר בלוקים",
+    "showBlocks": "הצג בלוקים",
     "blockMenu": "תפריט הבלוק",
     "workspaceMenu": "תפריט סביבת העבודה",
     "help": "עזרה",

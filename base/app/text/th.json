@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "บล็อก",
+    "blocksHidden": "ซ่อนบล็อกแล้ว",
+    "blocksShown": "แสดงบล็อกแล้ว",
     "emptyWorkspace": "บล็อก ว่างเปล่า",
     "stack": "ชุดบล็อก {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "ซ่อนหรือแสดงแผงด้านข้าง"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ซ่อนหรือแสดงบล็อก"
+        },
         "help": {
           "keys": "?",
           "action": "วิธีใช้ของบล็อกที่เลือกอยู่"
@@ -649,6 +655,8 @@
     "zoomIn": "ซูมเข้า",
     "zoomOut": "ซูมออก",
     "select": "เลือกบล็อก",
+    "hideBlocks": "ซ่อนบล็อก",
+    "showBlocks": "แสดงบล็อก",
     "blockMenu": "เมนูบล็อก",
     "workspaceMenu": "เมนูพื้นที่ทำงาน",
     "help": "ช่วยเหลือ",

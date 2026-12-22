@@ -31,6 +31,7 @@ type WindowOptions = {
   findText?: FindText;
   wordsLanguage?: string;
   examples?: readonly ExampleProject[];
+  hideOrShowBlocks?: () => void;
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
@@ -185,6 +186,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
+    hideOrShowBlocks: options.hideOrShowBlocks ?? (() => undefined),
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,

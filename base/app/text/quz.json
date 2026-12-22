@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloquekuna",
+    "blocksHidden": "Bloquekuna pakasqa",
+    "blocksShown": "Bloquekuna rikukun",
     "emptyWorkspace": "Bloquekuna, ch’usaq",
     "stack": "Tawqa {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Waqta panelta pakay utaq rikuchiy"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Bloquekunata pakay utaq rikuchiy"
+        },
         "help": {
           "keys": "?",
           "action": "Akllasqa bloquepaq yanapay"
@@ -649,6 +655,8 @@
     "zoomIn": "Hatunyachiy",
     "zoomOut": "Huch’uyyachiy",
     "select": "Bloquekunata akllay",
+    "hideBlocks": "Bloquekunata pakay",
+    "showBlocks": "Bloquekunata rikuchiy",
     "blockMenu": "Bloquepa menún",
     "workspaceMenu": "Llamkana pampapa menun",
     "help": "Yanapay",

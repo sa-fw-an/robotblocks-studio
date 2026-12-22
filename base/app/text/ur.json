@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "بلاکس",
+    "blocksHidden": "بلاکس چھپے ہیں",
+    "blocksShown": "بلاکس نظر آ رہے ہیں",
     "emptyWorkspace": "بلاکس، خالی",
     "stack": "اسٹیک {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "سائیڈ پینل چھپائیں یا دکھائیں"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "بلاکس چھپائیں یا دکھائیں"
+        },
         "help": {
           "keys": "?",
           "action": "چنے ہوئے بلاک کی مدد"
@@ -649,6 +655,8 @@
     "zoomIn": "زوم ان",
     "zoomOut": "زوم آؤٹ",
     "select": "بلاکس چنیں",
+    "hideBlocks": "بلاکس چھپائیں",
+    "showBlocks": "بلاکس دکھائیں",
     "blockMenu": "بلاک مینو",
     "workspaceMenu": "کام کی جگہ کا مینو",
     "help": "مدد",

@@ -7,6 +7,7 @@ import {
   drawEditorBlocks,
   findMergeSpot,
   findToolOfStack,
+  hideOrShowBlocks,
   listPalettes,
   makeBlockEditor,
   makeFragments,
@@ -73,6 +74,7 @@ type EditorViews = Pick<
   AppWindowProps,
   | 'hiddenProblem'
   | 'showBlock'
+  | 'hideOrShowBlocks'
   | 'palettes'
   | 'workspace'
   | 'blockHelp'
@@ -86,6 +88,9 @@ export function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
     hiddenProblem: (showBlocks) => <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />,
     showBlock: (block) => {
       showBlock(editor, block);
+    },
+    hideOrShowBlocks: () => {
+      hideOrShowBlocks(editor);
     },
     palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
     workspace: <Workspace editor={editor} />,
